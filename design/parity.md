@@ -64,7 +64,7 @@ Each run writes `web/test-results/parity/<page>-<state>.png`: mock | build at th
 Before its tests each spec renders its mocks into `web/test-results/parity/mocks/<page>/` (`web/tests/e2e/support/parity-mocks.ts`) and compares against those:
 
 - **BiS:** `node design/mocks/bis_facts.mjs <the spec's own baseURL> <out>/bis-facts.json`, then `ws_bis.py` with `FS_BIS_FACTS` and `FS_MOCK_OUT` pointing there. The URL is the spec's preview (`E2E_PORT`), never whatever holds another port; `bis_facts.mjs` without a URL stops with the exact command.
-- **Simulator:** `ws_sim.py` with `FS_DATA_ROOT` at the checkout and `FS_MOCK_OUT` there; the tool pages the same with `ws_simtools.py`.
+- **Simulator:** `node design/mocks/sim_facts.mjs <the spec's own baseURL> <out>/sim-facts.json` (the landing's best-in-slot set panel), then `ws_sim.py` with `FS_SIM_FACTS`, `FS_DATA_ROOT` at the checkout and `FS_MOCK_OUT` there; the tool pages draw with `ws_simtools.py` alone.
 
 The generators need `python3` (standard library only; Pillow is only for `ws_sim.py compare` and `ws_compose.py`). Rendering takes under a second for the simulator and a few seconds of page reads for BiS.
 
@@ -79,7 +79,7 @@ The committed `design/mocks/web/*.html` are what a reviewer reads and what the s
 npm run build && npm run preview -- --port 4500
 # from the repo root
 node design/mocks/bis_facts.mjs http://localhost:4500 && python3 design/mocks/ws_bis.py
-python3 design/mocks/ws_sim.py && python3 design/mocks/ws_simtools.py
+node design/mocks/sim_facts.mjs http://localhost:4500 && python3 design/mocks/ws_sim.py && python3 design/mocks/ws_simtools.py
 ```
 
 Then commit `design/mocks/web` (and `design/mocks/data/bis-facts.json`).

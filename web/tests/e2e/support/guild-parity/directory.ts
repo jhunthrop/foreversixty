@@ -47,7 +47,8 @@ async function route(page: Page, answers: Answers): Promise<void> {
       return r.fulfill(envelope(fixture('directory-rankings.json')));
     if (url.pathname === '/v1/guilds/recruiting')
       return r.fulfill(envelope(fixture('directory-recruiting.json')));
-    if (url.pathname === '/v1/guilds/featured') return r.fulfill(envelope(fixture('directory-featured.json')));
+    if (url.pathname === '/v1/guilds/featured')
+      return r.fulfill(envelope(fixture('directory-featured.json')));
     const file = answers.extra?.[url.pathname];
     if (file !== undefined) return r.fulfill(envelope(fixture(file)));
     return r.fallback();
