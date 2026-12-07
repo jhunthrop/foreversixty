@@ -34,9 +34,10 @@ type pageData struct {
 	TreeVersion  string
 }
 
-// The page column is the web Base layout's one `.page-column` with its foot gap (data-page-body;
-// web/src/layouts/Base.astro, global.css), so the shared build sits in the site's column, not edge to edge (premium spec
-// 2026-11-08 bug B4). The island mounts the planner read-only into #planner and draws the whole
+// Header opens the site's left-nav shell up to the web Base layout's one page frame
+// (`.page-column`, data-page-body; web/src/layouts/Base.astro) and Footer closes it, so <main>
+// sits where every site page's content does: in the site's column beside the side nav, not edge
+// to edge (premium spec 2026-11-08 bug B4). The island mounts the planner read-only into #planner and draws the whole
 // page head itself (the record's title, views, the answer); the record's title and views reach it
 // in data-build. Until it mounts, .b-reserve holds a screen's height so the footer, the only
 // thing under it, never paints in the first screen and then jumps (spec section 13).
@@ -60,13 +61,11 @@ var buildPage = template.Must(template.New("build").Parse(`<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <style>.b-reserve{min-height:100vh}</style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen">
 {{.Header}}
-<div class="page-column" data-page-body>
 <main id="main" tabindex="-1">
 <div id="planner" data-build='{{.BuildJSON}}' data-tree-version="{{.TreeVersion}}"><div class="b-reserve" aria-hidden="true"></div></div>
 </main>
-</div>
 {{.Footer}}
 <script type="module" src="{{.IslandURL}}"></script>
 </body>
@@ -137,9 +136,8 @@ var messagePage = template.Must(template.New("message").Parse(`<!doctype html>
 @media (min-width:768px){.b-title{font-size:var(--text-title);line-height:var(--text-title--line-height)}}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen">
 {{.Header}}
-<div class="page-column" data-page-body>
 <main id="main" tabindex="-1">
 <div class="b-band ui-band ui-band-end full-bleed" data-art="band">
 <div class="page-column">
@@ -160,7 +158,6 @@ var messagePage = template.Must(template.New("message").Parse(`<!doctype html>
 </div>
 </div>
 </main>
-</div>
 {{.Footer}}
 </body>
 </html>

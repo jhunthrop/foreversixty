@@ -35,45 +35,79 @@ or, when the site is built in another worktree, from api/ with
 then run go test ./internal/site again without -update. Its scripts load by stable path, /_chrome/<name>.js,
 which every site build writes (web/scripts/chrome-aliases.mjs), so a site deploy never strands them. -->`
 
-// The top of Base.astro's body: the skip link, then the band the bar floats over
-// (.site-top, ui/band.css) and the page frame inside it (.page-column, the one frame
-// every page's bar, body and footer share), both closing right after the site
-// <header> they hold.
+// Base.astro's body is the left-nav shell around the page's own content: the skip link, the
+// side nav, then the page column (.shell-page) with the phone bar, the band and the one page
+// frame (.page-column, data-page-body) whose slot holds the page; after the slot the frame
+// closes, the footer ends the column, and the shell's inline scripts follow. Base.astro brackets
+// the slot with two inert comments, so the cut is at the page's content whatever the shell
+// around it renders.
 const (
 	skipLinkStart = `<a href="#main"`
-	siteTopStart  = `<div class="site-top`
-	siteTopEnd    = "</header></div></div>"
+	contentStart  = "<!--fs:page-content-->"
+	contentEnd    = "<!--/fs:page-content-->"
+	bodyEnd       = "</body>"
 )
 
-// extractChrome pulls the site's chrome out of a built page. The header half is
-// the skip link and the .site-top band around the first <header> in the
-// document, so /b/{id} wears the same band under its bar; the footer is the
-// last <footer>, because a content page can carry its own (the /about page ends
-// with a sources <footer> inside its article).
+// extractChrome pulls the site's chrome out of a built page. The header half is everything the
+// shell renders from the skip link up to the page's content (it ends inside the open page
+// frame); the footer half is everything from the end of the content to </body> (the frame's
+// and the column's closing tags, the footer, the shell's scripts). Each half keeps its marker,
+// so the API page brackets its content as the site's pages do (the e2e support
+// shared-build-page.ts swaps a fresh build's chrome in by them). Either half carrying a <main>
+// is refused: the page's own content never belongs in the chrome, so a shell change that moves
+// the markers fails here instead of copying part of a page into every /b/{id}.
 func extractChrome(page string) (header, footer string, err error) {
+	if strings.Count(page, contentStart) != 1 || strings.Count(page, contentEnd) != 1 {
+		return "", "", fmt.Errorf("site: the page must carry %s and %s once each (web/src/layouts/Base.astro)", contentStart, contentEnd)
+	}
 	headerStart := strings.Index(page, skipLinkStart)
-	bandStart := strings.Index(page, siteTopStart)
-	headerEnd := strings.Index(page, siteTopEnd)
-	footerStart := strings.LastIndex(page, "<footer")
-	footerEnd := strings.LastIndex(page, "</footer>")
-	if headerStart < 0 || bandStart < headerStart || headerEnd < bandStart {
-		return "", "", fmt.Errorf("site: no skip link and %s...%s band in the page", siteTopStart, siteTopEnd)
+	open := strings.Index(page, contentStart)
+	closing := strings.Index(page, contentEnd)
+	end := strings.LastIndex(page, bodyEnd)
+	if headerStart < 0 || open < headerStart || closing < open || end < closing {
+		return "", "", fmt.Errorf("site: want the skip link, %s, %s and %s in that order", contentStart, contentEnd, bodyEnd)
 	}
-	// The side-nav shell (2026-12-06 left-nav plan) has no top bar: the first </header></div></div>
-	// closes inside the page body, after <main>. Refuse it rather than write a header half that
-	// carries part of a page into every /b/{id}.
-	if strings.Contains(page[headerStart:headerEnd], "<main") {
-		return "", "", fmt.Errorf("site: the header half reaches into <main>; the site shell changed, update extractChrome")
+	headerHalf := page[headerStart : open+len(contentStart)]
+	footerHalf := page[closing:end]
+	if strings.Contains(headerHalf, "<main") || strings.Contains(footerHalf, "<main") {
+		return "", "", fmt.Errorf("site: the chrome reaches into <main>; the site shell changed, update extractChrome")
 	}
-	if footerStart < 0 || footerEnd < footerStart {
-		return "", "", fmt.Errorf("site: no <footer>...</footer> in the page")
+	if !strings.Contains(footerHalf, "<footer") {
+		return "", "", fmt.Errorf("site: no site <footer> after the page's content")
 	}
 	art, err := rootArt(page)
 	if err != nil {
 		return "", "", err
 	}
-	header = stableScripts(art + page[headerStart:headerEnd+len(siteTopEnd)])
-	return header, stableScripts(page[footerStart : footerEnd+len("</footer>")]), nil
+	return stableScripts(art + strings.TrimSpace(headerHalf)), stableScripts(strings.TrimSpace(footerHalf)), nil
+}
+
+// TestExtractChromeCutsAtThePageContent: the halves are the shell either side of the slot, and a
+// page whose markers no longer bracket the content (a <main> outside them) is refused.
+func TestExtractChromeCutsAtThePageContent(t *testing.T) {
+	const art = `<html style="--art-band:url(/a.webp)"><body>`
+	shell := func(content string) string {
+		return art + `<a href="#main">Skip</a><nav>n</nav><div class="page-column" data-page-body>` +
+			content + `</div><footer>f</footer><script>s()</script></body></html>`
+	}
+	header, footer, err := extractChrome(shell(contentStart + `<main id="main">page</main>` + contentEnd))
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantHeader := `<style>:root{--art-band:url(/a.webp)}</style><a href="#main">Skip</a><nav>n</nav><div class="page-column" data-page-body>` + contentStart
+	if header != wantHeader || footer != contentEnd+`</div><footer>f</footer><script>s()</script>` {
+		t.Fatalf("header %q\nfooter %q", header, footer)
+	}
+	for name, page := range map[string]string{
+		"no markers":     shell(`<main id="main">page</main>`),
+		"main outside":   shell(`<main id="main">` + contentStart + `page` + contentEnd + `</main>`),
+		"markers twice":  shell(contentStart + contentEnd + contentStart + contentEnd),
+		"footer in page": art + `<a href="#main">Skip</a>` + contentStart + `<footer>f</footer>` + contentEnd + `</body>`,
+	} {
+		if _, _, err := extractChrome(page); err == nil {
+			t.Errorf("%s: extractChrome must refuse it", name)
+		}
+	}
 }
 
 // hashedScript is a built script's URL, /_astro/<name>.<8-character Vite hash>.js. The API's

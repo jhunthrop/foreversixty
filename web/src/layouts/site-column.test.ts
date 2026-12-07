@@ -82,7 +82,9 @@ describe('the single site column', () => {
       props: { title: 'Column', description: 'x', path: '/column' },
       slots: { default: '<main data-probe>body</main>' },
     });
-    expect(html).toMatch(/<div class="page-column"[^>]*>\s*<main data-probe>body<\/main>\s*<\/div>/);
+    expect(html).toMatch(
+      /<div class="page-column"[^>]*>\s*<!--fs:page-content-->\s*<main data-probe>body<\/main>\s*<!--\/fs:page-content-->\s*<\/div>/,
+    );
   });
 
   it('Base.astro puts the page column beside the side nav, and gives no page a column of its own', async () => {
@@ -112,7 +114,11 @@ describe('the single site column', () => {
     // band); what only the layout may do is wrap the page's slot.
     const wrappers = scannedFiles()
       .filter((file) => /^(pages|layouts)\//.test(relative(file)))
-      .filter((file) => /<div class="page-column"[^>]*>\s*<slot\s*\/>/.test(readFileSync(file, 'utf8')));
+      .filter((file) =>
+        /<div class="page-column"[^>]*>\s*(?:<!--fs:page-content-->\s*)?<slot\s*\/>/.test(
+          readFileSync(file, 'utf8'),
+        ),
+      );
     expect(wrappers.map(relative)).toEqual(['layouts/Base.astro']);
   });
 
