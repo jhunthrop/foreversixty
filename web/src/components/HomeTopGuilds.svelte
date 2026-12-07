@@ -1,13 +1,13 @@
 <!-- web/src/components/HomeTopGuilds.svelte -->
 <!-- The guild landing's Top guilds (web layout spec 2026-11-05 §6.1): the top five guilds by
      progression, from `GET /v1/rankings/guilds?kind=progress` (the one guild leaderboard kind that
-     needs no `encounter`), as ranked Rows (where the guild lives, its newest kill, "3/10 bosses down" as the directory cards say it), in the landing's
+     needs no `encounter`), as ranked Rows (where the guild lives, its newest kill, "Onyxia's Lair 1/1" as the directory cards say it), in the landing's
      Top guilds panel.
      Loading holds the five rows' height; a failure and an empty board are open lines. -->
 <script lang="ts">
   import EmptyState from './ui/EmptyState.svelte';
   import { guildHref, rulesetLabel } from '../lib/characters';
-  import { progressLine } from '../lib/guild/directory';
+  import { progressLine } from '../lib/guild/progress-line';
   import { fetchGuildRankings, type GuildRankingRow } from '../lib/rankings/api';
 
   import { homeTopGuildsCopy } from '../lib/rankings/copy';
@@ -73,7 +73,7 @@
       >
         {#snippet trail()}
           <span class="text-text text-right text-[14px] font-semibold tabular-nums"
-            >{progressLine(Math.round(row.value), row.bosses_total ?? 0) ||
+            >{progressLine(row.bosses_raid ?? '', row.kills ?? 0, row.bosses_total ?? 0) ||
               homeTopGuildsCopy.bossesDown(Math.round(row.value))}</span
           >
         {/snippet}

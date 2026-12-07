@@ -1,6 +1,7 @@
 // web/src/components/GuildLanding.test.ts
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
+import type { Me } from '../lib/account/api';
 import { guildLandingCopy } from '../lib/guild/copy';
 import GuildLanding from './GuildLanding.svelte';
 
@@ -26,7 +27,14 @@ describe('GuildLanding', () => {
 
   it('has a live status line and the officer line', () => {
     expect(body).toContain('role="status"');
-    expect(body).toContain(guildLandingCopy.officerLine);
+    expect(body).toContain(guildLandingCopy.officerLine(false));
+  });
+
+  it('never asks a signed-in player to sign in', () => {
+    const me = { characters: [], guilds: [] } as unknown as Me;
+    const signedIn = render(GuildLanding, { props: { me } }).body;
+    expect(signedIn).toContain(guildLandingCopy.officerLine(true));
+    expect(signedIn).not.toContain('Sign in and import');
   });
 
   it('puts the #claim anchor on the Run a guild? section, where the header’s Claim your guild lands', () => {

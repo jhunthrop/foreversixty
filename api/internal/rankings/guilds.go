@@ -49,8 +49,10 @@ type GuildRow struct {
 	Value       float64  `json:"value"`
 	EncounterID int64    `json:"encounter_id,omitempty"`
 	Kills       int      `json:"kills,omitempty"`
-	// BossesTotal is the first tier's boss count on a progress row, the
-	// same total the recruiting directory card divides by.
+	// BossesRaid, Kills and BossesTotal on a progress row are the guild's
+	// progress in the first-tier raid it has the most kills in
+	// (guilds.ProgressIn), the same line the recruiting directory card reads.
+	BossesRaid  string    `json:"bosses_raid,omitempty"`
 	BossesTotal int       `json:"bosses_total,omitempty"`
 	FoughtAt    time.Time `json:"fought_at"`
 	ReportID    string    `json:"report_id,omitempty"`
@@ -90,7 +92,8 @@ func (s *Store) GuildRankings(ctx context.Context, encounterID int64, kind, at s
 			 group by g.id, g.name, g.region, g.ruleset
 			 order by 4 asc limit $2`
 	case KindProgress:
-		query = `select g.name, g.region, g.ruleset, count(distinct m.encounter_id)::float8, min(m.fought_at)
+		query = `select g.name, g.region, g.ruleset, count(distinct m.encounter_id)::float8, min(m.fought_at),
+			   array_agg(distinct m.encounter_id)
 			 from fight_metrics m
 			 join reports r on r.id = m.report_id
 			 join guilds g on g.id = r.guild_id
@@ -113,12 +116,18 @@ func (s *Store) GuildRankings(ctx context.Context, encounterID int64, kind, at s
 	rank := 1
 	for rows.Next() {
 		var r GuildRow
-		if err := rows.Scan(&r.Guild.Name, &r.Guild.Region, &r.Guild.Ruleset, &r.Value, &r.FoughtAt); err != nil {
+		var killed []int64
+		dest := []any{&r.Guild.Name, &r.Guild.Region, &r.Guild.Ruleset, &r.Value, &r.FoughtAt}
+		if kind == KindProgress {
+			dest = append(dest, &killed)
+		}
+		if err := rows.Scan(dest...); err != nil {
 			return nil, fmt.Errorf("rankings: scan guild row: %w", err)
 		}
 		r.Rank, r.EncounterID = rank, encounterID
 		if kind == KindProgress {
-			r.EncounterID, r.Kills, r.BossesTotal = 0, int(r.Value), guilds.FirstTierBossCount()
+			p := guilds.ProgressIn(killed)
+			r.EncounterID, r.BossesRaid, r.Kills, r.BossesTotal = 0, p.Raid, p.Down, p.Total
 		}
 		rank++
 		out = append(out, r)

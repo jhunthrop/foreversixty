@@ -2,7 +2,7 @@
 <!-- The officers' Analytics tab (plan 2026-12-06-guild-analytics-and-previews, task 2): the last 30
      days of guild page views and how often the recruiting card was shown, applications started, the
      chart's legend and a tooltip per day (hover, focus with the arrow keys, or a tap), the class and
-     spec mix of signed-in viewers (a class shows from 3 viewers) and how the guild's page views
+     spec mix of signed-in viewers (applications started links to the Applications page) (a class shows from 3 viewers) and how the guild's page views
      compare with the other recruiting guilds on its realm type. Level II and III; below, one line
      naming the level that opens it and a link to the Support tab. Counted first-party only. -->
 <script lang="ts">
@@ -17,6 +17,7 @@
     supportHref,
     type GuildAnalytics,
   } from '../../lib/guild/analytics';
+  import { guildApplicationsHref } from '../../lib/characters';
   import { grouped } from '../../lib/format/number';
   import { LINK, classColor } from '../../lib/ui/primitives';
   import Section from '../ui/Section.svelte';
@@ -76,7 +77,13 @@
         value={grouped(analytics.applications)}
         label="Applications started"
         testid="guild-analytics-apps"
-      />
+      >
+        {#snippet note()}<a
+            class="{LINK} text-[13px]"
+            href={guildApplicationsHref(guildPath)}
+            data-testid="guild-analytics-apps-link">Review</a
+          >{/snippet}
+      </StatTile>
     </div>
 
     <Section title="Views by day" boxed>

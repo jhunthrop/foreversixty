@@ -2,10 +2,10 @@
 // web/src/components/ui/TabStrip.astro
 // The static twin of TabStrip.svelte's link tabs (site alignment spec 2026-10-29 D3, S7): a `nav`
 // of links in the shared underline recipe (lib/ui/tabs.ts), the current one aria-current="page".
-// Its one small script keeps the 24 px edge fades current and scrolls the current tab into view
+// Its one small script keeps the 40 px edge fades (each with its chevron) current and scrolls the current tab into view
 // in the strip (never the page); it never touches layout. `testid` names the nav itself; its fades
 // are `${testid}-fade-start` and `-fade-end`.
-import { TAB_STRIP, tabClass, tabStripFadeTestids, type TabItem } from '../../lib/ui/tabs';
+import { TAB_STRIP, TAB_STRIP_CHEVRON, tabClass, tabStripFadeTestids, type TabItem } from '../../lib/ui/tabs';
 
 interface Props {
   tabs: readonly TabItem[];
@@ -47,8 +47,12 @@ const fades = tabStripFadeTestids(testid);
       );
     })}
   </nav>
-  <div class={TAB_STRIP.fadeStart} aria-hidden="true" data-testid={fades.start}></div>
-  <div class={TAB_STRIP.fadeEnd} aria-hidden="true" data-testid={fades.end}></div>
+  <div class={TAB_STRIP.fadeStart} aria-hidden="true" data-testid={fades.start}>
+    {TAB_STRIP_CHEVRON.start}
+  </div>
+  <div class={TAB_STRIP.fadeEnd} aria-hidden="true" data-testid={fades.end}>
+    {TAB_STRIP_CHEVRON.end}
+  </div>
 </div>
 
 <script>

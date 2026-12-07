@@ -66,10 +66,11 @@ type DirectoryGuild struct {
 	Path      string        `json:"path"`
 	HeaderURL *string       `json:"header_url"`
 	UpdatedAt *time.Time    `json:"updated_at"`
-	// BossesDown and BossesTotal are the tier's progress as the link preview counts it
-	// (tierDown, public reports only): "3/10".
-	BossesDown  int `json:"bosses_down"`
-	BossesTotal int `json:"bosses_total"`
+	// BossesRaid, BossesDown and BossesTotal are the guild's progress in the first-tier raid it
+	// has the most kills in (ProgressIn, public reports only): "Onyxia's Lair 1/1".
+	BossesRaid  string `json:"bosses_raid"`
+	BossesDown  int    `json:"bosses_down"`
+	BossesTotal int    `json:"bosses_total"`
 	score       int
 	// zone is the guild's raid time zone.
 	zone string
@@ -369,7 +370,7 @@ func (s *Store) withCardFacts(ctx context.Context, rows []DirectoryGuild) ([]Dir
 	if err != nil {
 		return nil, err
 	}
-	down, err := s.tiersDown(ctx, ids, countedReports(false))
+	killed, err := s.tiersKilled(ctx, ids, countedReports(false))
 	if err != nil {
 		return nil, err
 	}
@@ -377,8 +378,8 @@ func (s *Store) withCardFacts(ctx context.Context, rows []DirectoryGuild) ([]Dir
 		if h, ok := hours[out[i].GuildID]; ok {
 			out[i].ReplyHours = &h
 		}
-		out[i].BossesDown = down[out[i].GuildID]
-		out[i].BossesTotal = len(lootBosses)
+		p := ProgressIn(killed[out[i].GuildID])
+		out[i].BossesRaid, out[i].BossesDown, out[i].BossesTotal = p.Raid, p.Down, p.Total
 	}
 	return out, nil
 }

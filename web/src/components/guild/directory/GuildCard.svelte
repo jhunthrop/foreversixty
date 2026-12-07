@@ -15,12 +15,12 @@
     languageName,
     lootLabel,
     playStyleLabel,
-    progressLine,
     scheduleLine,
     supportedBy,
     wantedChips,
     type DirectoryGuild,
   } from '../../../lib/guild/directory';
+  import { progressLine } from '../../../lib/guild/progress-line';
   import { replySpeedLine } from '../../../lib/guild/reply-speed';
   import { boostBadgeUrl } from '../../../lib/ui/assets';
   import { PLATE_SURFACE, classColor, frameClass } from '../../../lib/ui/primitives';
@@ -63,7 +63,7 @@
       `${guild.region.toUpperCase()} ${rulesetLabel(guild.ruleset)}`,
       languageName(guild.language),
       lootLabel(guild.loot),
-      progressLine(guild.bosses_down, guild.bosses_total) || null,
+      progressLine(guild.bosses_raid, guild.bosses_down, guild.bosses_total) || null,
     ].filter((f): f is string => f !== null),
   );
   const reply = $derived(replySpeedLine(guild.reply_hours));

@@ -52,6 +52,7 @@ describe('GuildAnalytics', () => {
     expect(markup.match(/role="listitem"/g)).toHaveLength(30);
     const words = text(markup);
     expect(words).toContain('Applications started');
+    expect(markup).toContain('href="/guild/us/normal/censored/applications"');
     expect(words).toContain('39 page views against a median of 20 for 12 recruiting guilds on US Normal.');
     expect(words).toContain('Priest');
     expect(words).not.toContain('—');

@@ -24,9 +24,10 @@
   } from '../../lib/guild/overview-api';
   import { checklistRows } from '../../lib/guild/overview-role-view';
   import {
-    downEncounterNames,
+    raidProgress,
     lastRaidProgressLine,
     raidNightDay,
+    type RaidProgress,
     type TierCounts,
   } from '../../lib/guild/overview-view';
   import { fetchGuildRaid } from '../../lib/guild/raids-api';
@@ -101,7 +102,7 @@
   const clock = minuteClock(() => now);
   const member = $derived(role !== 'public');
 
-  let progression = $state<{ named: number; names: string[] } | null>(null);
+  let progression = $state<RaidProgress | null>(null);
   let raidsPage = $state<GuildRaidsPage | null>(null);
   let bossIds = $state<ReadonlySet<number> | null>(null);
   let raid = $state<GuildRaidView | null>(null);
@@ -112,7 +113,7 @@
     if (guildId === null) return;
     void fetchGuildProgression(guildId)
       .then((page) => {
-        progression = { named: page.tier.named_encounters, names: downEncounterNames(page.encounters) };
+        progression = raidProgress(page.encounters);
         bossIds = bossIdsOf(page);
       })
       .catch(() => (progression = null));

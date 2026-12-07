@@ -43,13 +43,20 @@ export const TAB_STRIP = {
   disabled: 'border-transparent text-muted cursor-not-allowed',
   suffix: 'text-muted ml-1 text-[10px] tracking-normal normal-case',
   count: 'text-muted ml-2 text-[13px] font-normal tabular-nums',
+  /** A clipped edge fades over 40 px and carries a chevron, so a word cut at the edge reads as
+   *  "more this way" on a phone (persona gate r3, S-R3), not as a broken label. */
   fadeStart:
-    'pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-bg to-transparent opacity-0 ' +
-    'transition-opacity duration-150 motion-reduce:transition-none group-data-[fade-start]:opacity-100',
+    'pointer-events-none absolute inset-y-0 left-0 flex w-10 items-center justify-start bg-gradient-to-r ' +
+    'from-bg from-40% to-transparent text-strong text-[18px] leading-none opacity-0 transition-opacity ' +
+    'duration-150 motion-reduce:transition-none group-data-[fade-start]:opacity-100',
   fadeEnd:
-    'pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-bg to-transparent opacity-0 ' +
-    'transition-opacity duration-150 motion-reduce:transition-none group-data-[fade-end]:opacity-100',
+    'pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-end bg-gradient-to-l ' +
+    'from-bg from-40% to-transparent text-strong text-[18px] leading-none opacity-0 transition-opacity ' +
+    'duration-150 motion-reduce:transition-none group-data-[fade-end]:opacity-100',
 } as const;
+
+/** The chevron each edge fade carries. */
+export const TAB_STRIP_CHEVRON = { start: '‹', end: '›' } as const;
 
 /** A tab's classes for its state. */
 export function tabClass(current: boolean, disabled: boolean): string {

@@ -56,13 +56,14 @@ describe('GuildCard', () => {
       level: 1,
       pitch: 'Fixed three-night week.',
       reply_hours: 30,
+      bosses_raid: 'Barrow Deeps',
       bosses_down: 3,
       header_url: 'https://api.test/header.webp',
     });
     const body = render(GuildCard, { props: { guild } }).body;
     expect(body).toContain('Fixed three-night week.');
     expect(body).toContain('Usually replies within 2 days');
-    expect(body).toContain('3/10 bosses down');
+    expect(body).toContain('Barrow Deeps 3/10');
     expect(body).toContain('guild-card-header');
     expect(render(GuildCard, { props: { guild: { ...guild, level: 0 }, level: 0 } }).body).not.toContain(
       'guild-card-header',

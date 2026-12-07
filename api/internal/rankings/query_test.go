@@ -385,7 +385,10 @@ func TestGuildRankingsRankSpeedExecutionAndProgress(t *testing.T) {
 		Rows []GuildRow `json:"rows"`
 	}
 	h.data(h.get("/v1/rankings/guilds?kind=progress&phase=raids-1"), &out)
-	if len(out.Rows) != 1 || out.Rows[0].Kills != 1 || out.Rows[0].BossesTotal != guilds.FirstTierBossCount() {
+	// Encounter 9001 is no table boss: the row counts it but names the table's raid with none down.
+	want := guilds.ProgressIn([]int64{9001})
+	if len(out.Rows) != 1 || out.Rows[0].Value != 1 || out.Rows[0].BossesRaid != want.Raid ||
+		out.Rows[0].Kills != want.Down || out.Rows[0].BossesTotal != want.Total {
 		t.Fatalf("progress rows = %+v", out.Rows)
 	}
 	res := h.get("/v1/rankings/guilds?kind=speed")

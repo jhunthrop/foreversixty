@@ -7,7 +7,7 @@
        page routes on) whose click selects in place. `idPrefix` wires each tab to its panel:
        tab `${idPrefix}-tab-${id}` controls `${idPrefix}-panel-${id}`.
      - Link tabs (no `onSelect`): a `nav` of links, the current one `aria-current="page"`.
-     The strip scrolls sideways on a phone with a 24 px fade on a clipped edge, and the current
+     The strip scrolls sideways on a phone with a 40 px fade and a chevron on a clipped edge, and the current
      tab scrolls into view in the strip, never moving the page. TabStrip.astro is the static
      link-tab twin. `testid` names the strip itself (the scroller); its fades are
      `${testid}-fade-start` and `-fade-end`. Tailwind utilities only: the guild tabs mount client-side after a fetch. -->
@@ -15,6 +15,7 @@
   import { scrollFade } from '../../lib/scroll-fade';
   import {
     TAB_STRIP,
+    TAB_STRIP_CHEVRON,
     scrollTabIntoView,
     tabClass,
     tabIdForKey,
@@ -167,6 +168,8 @@
       {/each}
     </nav>
   {/if}
-  <div class={TAB_STRIP.fadeStart} aria-hidden="true" data-testid={fades.start}></div>
-  <div class={TAB_STRIP.fadeEnd} aria-hidden="true" data-testid={fades.end}></div>
+  <div class={TAB_STRIP.fadeStart} aria-hidden="true" data-testid={fades.start}>
+    {TAB_STRIP_CHEVRON.start}
+  </div>
+  <div class={TAB_STRIP.fadeEnd} aria-hidden="true" data-testid={fades.end}>{TAB_STRIP_CHEVRON.end}</div>
 </div>

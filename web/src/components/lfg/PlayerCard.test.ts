@@ -56,7 +56,10 @@ describe('PlayerCard', () => {
     const body = card();
     expect(body).toContain('/character/us/normal/solenne');
     expect(body).toContain('Solenne');
-    expect(body).toContain('Holy Priest · Level 60 · Healer');
+    expect(body).toContain('Holy Priest · Healer · Item level 62');
+    expect(card([], { character: { ...player.character, level: 58 } })).toContain(
+      'Holy Priest · Level 58 · Healer · Item level 62',
+    );
     expect(body).toMatch(/Can raid Wed and Thu, (8 to 11 pm|20:00 to 23:00)/);
     expect(body).not.toContain('your time');
     expect(body).toContain('Raided Onyxia every week on my last server.');
@@ -77,6 +80,8 @@ describe('PlayerCard', () => {
     expect(body).toContain('Onyxia');
     expect(body).toContain('465 HPS');
     expect(card([], { best_parse: null })).toContain('No boss kills logged');
+    const unranked = card([], { best_parse: { ...player.best_parse!, percentile: null } });
+    expect(unranked).toContain('aria-label="No parse"');
   });
 
   it('offers Invite to apply only to an officer of a recruiting guild', () => {

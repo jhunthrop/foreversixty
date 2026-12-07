@@ -84,7 +84,10 @@ export interface GuildRankingRow {
   guild: { name: string; ruleset: string; region: string };
   value: number;
   fought_at: string;
-  /** The first tier's boss count, on a Progress row only. */
+  /** On a Progress row only: the first-tier raid the guild has the most kills in, how many of its
+   *  bosses are down and how many it holds ("Onyxia's Lair 1/1"). */
+  bosses_raid?: string;
+  kills?: number;
   bosses_total?: number;
   /** Omitted on a Progress row, which spans every encounter. */
   report_id?: string;

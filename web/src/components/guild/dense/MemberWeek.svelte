@@ -208,8 +208,8 @@
     {/each}
     {#if myPerNight !== null && guildRate !== null}
       <div class="flex gap-x-10 pt-3">
-        <Figure value={myPerNight.toFixed(2)} label="Yours per night" size="sm" />
-        <Figure value={guildRate.toFixed(2)} label="Guild per night" size="sm" />
+        <Figure value={myPerNight.toFixed(2)} label="Your items per night" size="sm" />
+        <Figure value={guildRate.toFixed(2)} label="Guild items per raider night" size="sm" />
       </div>
     {/if}
   </Section>

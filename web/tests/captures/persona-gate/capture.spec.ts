@@ -112,6 +112,8 @@ const topGuild = (rank: number, name: string, foughtAt: string) => ({
   rank,
   guild: { name, ruleset: 'pvp', region: 'us' },
   value: 1,
+  bosses_raid: "Onyxia's Lair",
+  kills: 1,
   bosses_total: 1,
   fought_at: foughtAt,
 });

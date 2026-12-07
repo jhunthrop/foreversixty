@@ -12,7 +12,7 @@
   import { rowSub, stateTag } from '../../../lib/guild/raid-planner-view';
   import type { RosterRow } from '../../../lib/guild/raid-roster';
   import { phoneFacts, signed, type PlannerFacts } from '../../../lib/guild/planner-facts';
-  import { PLANNER_FACT_COLUMNS } from './planner-columns';
+  import { plannerFactColumns } from './planner-columns';
   import AttendanceStrip from '../dense/AttendanceStrip.svelte';
   import { classTone, ROW_ITEM } from '../../../lib/ui/primitives';
   import Crest from '../../ui/Crest.svelte';
@@ -30,12 +30,15 @@
     busy = false,
     refusal = null,
     facts = null,
+    readyKnown = true,
     stateNamed = false,
     onSetState,
   }: {
     row: RosterRow;
     /** The raider's figures; null draws no figure columns. */
     facts?: PlannerFacts | null;
+    /** Some row of the roster has a readiness read: the Ready column shows. */
+    readyKnown?: boolean;
     /** Replaces the spec line (a non-signer's `No Discord linked`). */
     sub?: string;
     /** The night counts roles (a raid or a run, not a guild event). */
@@ -110,7 +113,10 @@
         <Tag tone={tag.tone} testid="raid-roster-state">{tag.text}</Tag>
       {/if}
       {#if facts !== null}
-        <span class="hidden {PLANNER_FACT_COLUMNS} text-[14px] lg:grid" data-testid="raid-roster-facts">
+        <span
+          class="hidden {plannerFactColumns(readyKnown)} text-[14px] lg:grid"
+          data-testid="raid-roster-facts"
+        >
           <span class="flex justify-end"
             >{#if facts.cells !== null}<AttendanceStrip cells={facts.cells} />{/if}</span
           >
@@ -118,7 +124,8 @@
             {facts.itemLevel ?? '–'}{#if facts.itemLevelDelta !== null}
               <span class="text-muted ml-1 font-normal">{signed(facts.itemLevelDelta)}</span>{/if}
           </span>
-          {#if facts.short === null}<span class="text-muted">–</span>
+          {#if !readyKnown}<!-- No row has a readiness read: no Ready column. -->
+          {:else if facts.short === null}<span class="text-muted">–</span>
           {:else if facts.short === 0}<span class="text-kill" aria-label="Ready">✓</span>
           {:else}<span class="text-wipe" title={facts.why.join(', ')}>{raidCopy.missing(facts.short)}</span
             >{/if}
