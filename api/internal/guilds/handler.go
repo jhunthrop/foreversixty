@@ -195,6 +195,7 @@ func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	mux.HandleFunc("GET /v1/moderation/claims", s.moderationClaims)
 	mountCalendar(mux, s, trustedProxyHops)
 	mountRecruitRoutes(mux, s, trustedProxyHops)
+	mountViewRoutes(mux, s, trustedProxyHops)
 }
 
 // signupLimiter is the shared sign-up budget, built once when none was injected.

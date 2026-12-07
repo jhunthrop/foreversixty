@@ -97,6 +97,7 @@
   import TabStrip from './ui/TabStrip.svelte';
   import Skeleton from './ui/Skeleton.svelte';
   import { findMyGuild } from '../lib/guild/my-guild';
+  import { sendGuildView } from '../lib/guild/view-beacon';
   import { GUILD_LOADING } from '../lib/guild/layout';
 
   // Spec §8: "never all seven tabs' data fetched on first paint" extends to their own JS --
@@ -297,6 +298,13 @@
       : '',
   );
   const guildId = $derived(home?.guild.id ?? data?.guild.id ?? null);
+  /** The first-party view count (lib/guild/view-beacon.ts): once per guild this page shows. */
+  let viewCounted: number | null = null;
+  $effect(() => {
+    if (guildId === null || guildId === viewCounted) return;
+    viewCounted = guildId;
+    sendGuildView(guildId, 'page');
+  });
   /** Guild crest round (docs/contracts/2026-10-05-guild-crest-api.md): `home.guild` (the
    *  member-gated fetch) wins once it resolves -- it is the one place a just-saved/removed
    *  crest shows up without a reload (`onCrestChanged` below re-fetches `home`, nothing
