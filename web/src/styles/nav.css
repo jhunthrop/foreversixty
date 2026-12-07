@@ -1,576 +1,37 @@
 /* web/src/styles/nav.css
-   The site header and its character selector, built to design/specs/2026-10-09-nav-
-   character-selector.md and ported from the mock generator design/mocks/gen_nav.py (same
-   sizes, breakpoints and states). Plain CSS imported by global.css, so planner-island.css
-   (the one stylesheet the API's server-rendered /b/{id} page links) carries it too.
+   The character selector (design/specs/2026-10-09-nav-character-selector.md) as the side nav's
+   account control (plan 2026-12-06-left-nav-shell.md, mock design/mocks/leftnav: the `.acct`
+   block), and its popover and sheet. The shell itself (the side nav, the rail and the phone bar)
+   is styles/shell.css. Plain CSS imported by global.css, so planner-island.css carries it too.
 
-   Breakpoints, widest first:
-     1760+      the wide frame: the door icons and the "/" hint show; the short line joins the name
-     1441+      the bar fills the page frame (Base.astro's .page-column) like every page's content
-     1280-1439  Discord is the mark alone; selector 232px; the lookup keeps its "/" hint
-     1024-1279  tighter doors; selector 176px, second line "Spec - level"
-     560-1023   the 56px phone bar; the full name sits beside the crest; doors in the Menu
-     0-559      crest only (a chevron badge on it); the full name is the Menu's first row
-   The bar never wraps and never changes height with its state (tenet 13). */
+   Breakpoints: from 1280 the full control (crest, name, line two, chevron); 1024 to 1279 the
+   rail's crest alone; below 1024 the full control again inside the phone menu sheet. */
 
 @layer components {
-  /* ------------------------------------------------------------------ header */
-  /* The band the bar floats over (Base.astro's .site-top, a ui/band.css band starting at the top
-     of the page): --site-top-h is its height, the offset ui/PageHeader and ui/ControlBar continue
-     the band from. */
-  :root {
-    --site-top-h: 80px;
-  }
-  .site-top {
-    padding-top: 16px;
-  }
-  /* Round 5's floating bar (design/specs/2026-11-09-directions.md section 5): their rounded bar,
-     over the band and filling the one page frame (Base.astro wraps it in .page-column, the frame
-     the page body and the footer use, so its ends are the page's content edges on every page),
-     64 px, the nav-bar colour, one faint light edge, the panel radius. Left: our seal and name; then the doors in Archivo; right:
-     search and the one-line account control. */
-  .site-header {
-    position: relative;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    height: 64px;
-    padding: 0 8px 0 0;
-    border: 1px solid rgb(255 255 255 / 0.08);
-    border-radius: var(--radius-plate);
-    background: var(--color-nav-bar);
-    font-family: var(--font-nav);
-  }
-  .site-wordmark {
-    display: inline-flex;
-    align-self: stretch;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    margin-right: 2px;
-    padding: 0 18px;
-    border-right: 1px solid rgb(255 255 255 / 0.1);
-  }
-  .site-wordmark-seal {
-    width: 40px;
-    height: 40px;
-  }
-  .site-wordmark-type {
-    font-family: var(--font-title);
-    font-size: 25px;
-    line-height: 1;
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-cream);
-    white-space: nowrap;
-  }
-  .site-wordmark:hover .site-wordmark-type {
-    color: var(--color-strong);
-  }
-  .site-menu,
-  .site-doors {
-    display: contents;
-  }
-  .site-doors > * {
-    order: 2;
-  }
-  .site-group {
-    font-size: 17px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  /* One door: the link, its chevron toggle and its panel. The group is the full 80px bar
-     height (the nav's negative margin cancels the header padding), so the pointer never
-     leaves it crossing from the door down to the panel; the gold rule is a pseudo-element
-     on the bar's bottom edge, so opening a panel moves nothing (spec 2026-10-15 section 4). */
-  .site-group {
-    position: relative;
-    display: flex;
-    align-self: stretch;
-    align-items: center;
-  }
-  /* The current page: a cyan underline on the bar's bottom edge (their tab underline). */
-  .site-group:has(> .site-door[aria-current='page']) {
-    box-shadow: inset 0 -3px 0 var(--color-accent);
-  }
-  .site-menu-heading,
-  .site-menu-list {
-    display: none;
-  }
-  /* 8 px of padding each side, taken back by the margin, so the focus ring (2 px, inset 2 px)
-     leaves 4 px clear of the icon and the label without moving the bar. */
-  .site-door {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    margin-inline: -8px;
-    padding-inline: 8px;
-    color: var(--color-nav);
-  }
-  /* A door's custom icon (lib/ui/ui-icons.ts) leads its label in currentColor, so hover, open and
-     current colour it with the label. The bar shows it only where the doors keep one row with it
-     (the container query below); the labels never shrink to make room. */
-  .site-door-icon {
-    display: none;
-  }
-  /* A plain door (no sub-pages) fills its group's bar height, as a door with a panel does. */
-  .site-door-plain {
-    align-self: stretch;
-  }
-  .site-door:hover,
-  .site-door-toggle:hover {
-    color: var(--color-gold);
-  }
-  .site-door-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: rgb(255 255 255 / 0.7);
-    cursor: pointer;
-  }
-  .site-door[aria-expanded='true'],
-  .site-door[aria-expanded='true'] + .site-door-toggle {
-    color: var(--color-gold);
-  }
-  .site-door[aria-expanded='true'] + .site-door-toggle svg {
-    transform: rotate(180deg);
-  }
-  .site-group:has(.site-door[aria-expanded='true'])::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: var(--color-accent);
-  }
-  /* ------------------------------------------------------------- hover panels */
-  /* A door's panel is the overlay surface (`ui-overlay`, kind menu: ui/overlay.css); this places it. */
-  .site-panel {
-    position: absolute;
-    z-index: 60;
-    top: 100%;
-    left: -12px;
-    width: 560px;
-    padding: 10px;
-    text-transform: none;
-    letter-spacing: normal;
-    white-space: normal;
-  }
-  .site-panel[hidden] {
-    display: none;
-  }
-  .site-group[data-group='guides'] .site-panel {
-    width: 760px;
-  }
-  .site-panel-row,
-  .site-panel-class {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 8px 10px;
-    border-radius: 4px;
-    color: var(--color-strong);
-    font-weight: 400;
-  }
-  .site-panel-row:hover,
-  .site-panel-class:hover,
-  .site-panel-foot:hover {
-    background: var(--color-hover);
-  }
-  .site-panel-row:focus-visible,
-  .site-panel-class:focus-visible,
-  .site-panel-foot:focus-visible,
-  .site-door:focus-visible,
-  .site-door-toggle:focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: -2px;
-    background: var(--color-hover);
-  }
-  /* A door with a panel and its chevron read as one unit, so the door's focus ring takes the
-     chevron in (the chevron is its own button, with its own ring when it holds focus), at the
-     plain doors' full bar height. */
-  .site-door[aria-haspopup]:focus-visible {
-    outline: none;
-  }
-  .site-group:has(> .site-door[aria-haspopup]:focus-visible)::before {
-    content: '';
-    position: absolute;
-    top: 2px;
-    bottom: 2px;
-    left: -6px;
-    right: 0;
-    border: 2px solid var(--color-gold);
-    pointer-events: none;
-  }
-  .site-group:has(> .site-door[aria-haspopup]:focus-visible) > .site-door-toggle {
-    background: var(--color-hover);
-  }
-  .site-panel-icon {
-    flex-shrink: 0;
-    color: var(--color-gold);
-  }
-  .site-panel-discord {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: rgb(88 101 242 / 0.16);
-    color: #9aa4ff;
-  }
-  .site-panel-text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.3;
-  }
-  .site-panel-title,
-  .site-panel-class-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-strong);
-  }
-  .site-panel-class-name {
-    color: var(--c);
-  }
-  .site-panel-desc {
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--color-muted);
-  }
-  .site-panel-trail:empty {
-    display: none;
-  }
-  .site-panel-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2px;
-  }
-  .site-panel-crest {
-    width: 28px;
-    height: 28px;
-  }
-  .site-panel-foot {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 6px;
-    padding: 0 10px;
-    border-radius: 0 0 4px 4px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-gold);
-  }
-  .site-panel-foot:hover {
-    color: var(--color-gold-hover);
-  }
-  .site-right {
-    order: 3;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-shrink: 0;
-    margin-left: auto;
-    font-family: var(--font-body);
-  }
-  .site-menu-character,
-  .site-menu-button {
-    display: none;
-  }
-
-  /* Narrower desktops: the doors and the name tighten so the bar keeps one 64 px row. */
-  @media (max-width: 1439px) {
-    .site-header {
-      gap: 18px;
-    }
-    .site-wordmark {
-      padding: 0 14px;
-    }
-    .site-wordmark-type {
-      font-size: 22px;
-    }
-    .site-group {
-      font-size: 16px;
-    }
-  }
-  @media (max-width: 1279px) {
-    .site-header {
-      gap: 13px;
-    }
-    .site-wordmark {
-      gap: 8px;
-      padding: 0 12px;
-    }
-    .site-wordmark-seal {
-      width: 34px;
-      height: 34px;
-    }
-    /* Seven doors and the account need the room: the seal alone leads the bar here
-       (the name returns in the phone bar and from 1280). */
-    .site-wordmark-type {
-      display: none;
-    }
-    .site-group {
-      font-size: 15px;
-    }
-    .site-right {
-      gap: 6px;
-    }
-  }
-
-  /* The door icons need about 190 px (net of the doors closing up) the bar only has when it is this wide (measured signed in
-     with an 18-letter name on the wide frame, design/reviews/2026-11-09-nav-icons): below it the
-     bar is the labels alone. A size container from 1024 only: below that the account sheet is
-     fixed to the viewport, which a container would capture. */
-  @media (min-width: 1024px) {
-    .site-header {
-      container: site-bar / inline-size;
-    }
-  }
-  @container site-bar (min-width: 1600px) {
-    .site-door-icon {
-      display: block;
-    }
-    /* The doors close up 4 px each while they carry icons: the room a 1920 screen's bar lacks. */
-    .site-doors > .site-group {
-      margin-inline: -2px;
-    }
-  }
-
-  /* Below 768 the frame has no gutter (each surface keeps its own phone inset): the bar's is 8 px. */
-  @media (max-width: 767px) {
-    .site-header {
-      margin: 0 8px;
-    }
-  }
-
-  /* The phone bar: wordmark, selector crest, Menu button; the doors open beneath. */
-  @media (max-width: 1023px) {
-    .site-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      align-items: center;
-      gap: 0 8px;
-      height: 56px;
-      padding: 5px 6px 5px 0;
-    }
-    :root {
-      --site-top-h: 64px;
-    }
-    .site-top {
-      padding-top: 8px;
-    }
-    .site-header[data-menu-open] {
-      height: auto;
-    }
-    .site-wordmark {
-      gap: 8px;
-      height: 44px;
-      padding: 0 12px;
-      border-right: 0;
-    }
-    .site-wordmark-seal {
-      width: 34px;
-      height: 34px;
-    }
-    .site-wordmark-type {
-      display: inline;
-      font-size: 19px;
-    }
-    .site-right {
-      display: contents;
-    }
-    .site-menu-button {
-      grid-column: 3;
-      grid-row: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border: 0;
-      border-radius: 4px;
-      background: none;
-      color: var(--color-text);
-    }
-    .site-menu-button:hover {
-      color: var(--color-strong);
-    }
-    .site-menu-button[aria-expanded='true'] {
-      color: var(--color-gold);
-    }
-    .site-menu {
-      display: none;
-      grid-column: 1 / -1;
-      grid-row: 3;
-      padding: 12px 12px 14px;
-      font-family: var(--font-body);
-    }
-    .site-header[data-menu-open] .site-menu {
-      display: block;
-    }
-    .site-header[data-menu-open] .site-menu-character {
-      display: grid;
-    }
-    .site-menu-character {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      width: 100%;
-      grid-template-columns: 36px 1fr auto;
-      gap: 12px;
-      align-items: center;
-      min-height: 56px;
-      margin-top: 18px;
-      padding: 6px 12px 6px 8px;
-      border: 0;
-      border-radius: 6px;
-      background: none;
-      text-align: left;
-      color: var(--color-strong);
-    }
-    .site-menu-character:hover {
-      background: var(--color-hover);
-    }
-    .site-doors {
-      display: block;
-      align-self: auto;
-      margin: 0;
-    }
-    .site-group {
-      display: block;
-      padding-top: 10px;
-    }
-    .site-door,
-    .site-door-toggle,
-    .site-panel {
-      display: none;
-    }
-    /* A plain door is its own row in the Menu, the heading's place taken by the link. */
-    .site-group-plain {
-      padding-top: 4px;
-    }
-    .site-group-plain > .site-door-plain {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-inline: 0;
-      padding-inline: 0;
-      min-height: 44px;
-      font-size: 16px;
-      color: var(--color-strong);
-    }
-    /* Every Menu row leads with its door's icon: the plain doors' rows and the headed groups. */
-    .site-door-icon {
-      display: block;
-    }
-    /* A headed group's heading is a door too: the plain doors' row type, icon and ink. */
-    .site-menu-heading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      font-family: var(--font-body);
-      text-shadow: none;
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--color-strong);
-    }
-    .site-menu-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2px 12px;
-      text-transform: none;
-      letter-spacing: normal;
-      white-space: normal;
-    }
-    .site-menu-list .site-panel-foot {
-      grid-column: 1 / -1;
-      margin-top: 0;
-    }
-    .site-menu-list .site-panel-grid {
-      display: contents;
-    }
-    .site-menu-list .site-panel-class {
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 4px;
-      text-align: center;
-    }
-    .site-menu-list .site-panel-class .site-panel-desc {
-      display: none;
-    }
-    .site-menu-list .site-panel-desc {
-      font-size: 11px;
-    }
-    .site-group[data-group='guides'] .site-menu-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  /* A phone's Menu lists the Logs and Guild rows one to a line, so a row's line under its title
-     never wraps to four; the Guides grid keeps its three classes a row. */
-  @media (max-width: 559px) {
-    .site-group:not([data-group='guides']) .site-menu-list {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  /* Below 1024 the Menu lists the groups one full-width row each, Get set up last. */
-  @media (max-width: 1023px) {
-    .site-doors {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      column-gap: 12px;
-    }
-    .site-doors > .site-group {
-      flex: 0 0 100%;
-    }
-  }
-
   /* ------------------------------------------------------- character selector */
   .csel {
     position: relative;
+    margin: 12px 12px 6px;
   }
   .csel-btn {
     display: flex;
     align-items: center;
-    gap: 8px;
-    /* A fixed slot, so the bar never moves when /v1/me answers; inside it the label and its chevron
-       sit together at the left (the mock's "Thandrel 60 ⌄") and the rest is the bar's gap. */
-    width: 220px;
-    height: 44px;
-    padding: 0 8px 0 4px;
-    /* Round 5's one-line account control: no chip at rest, the medallion, the name in its class
-       colour, the short line muted, a chevron; hover and open lift the ground. */
-    border: 1px solid transparent;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: 0;
     border-radius: var(--radius-field);
-    background: none;
+    background: rgb(0 0 0 / 0.22);
     color: var(--color-strong);
     font: inherit;
     text-align: left;
     text-decoration: none;
   }
-  .csel-btn:hover {
-    background: rgb(255 255 255 / 0.06);
-    color: var(--color-strong);
-  }
-  .csel-btn:hover .csel-chev {
-    color: var(--color-strong);
-  }
+  .csel-btn:hover,
   .csel-btn[aria-expanded='true'] {
-    border-color: rgb(255 255 255 / 0.14);
-    background: rgb(255 255 255 / 0.08);
+    background: rgb(0 0 0 / 0.34);
+    color: var(--color-strong);
   }
   .csel-btn:focus-visible {
     outline: 2px solid var(--color-gold);
@@ -578,21 +39,17 @@
   }
   .csel-btn[aria-expanded='true'] .csel-chev {
     transform: rotate(180deg);
-    color: var(--color-strong);
-  }
-  .csel-btn:active {
-    background: rgb(255 255 255 / 0.1);
   }
   .csel-crestbox {
     position: relative;
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
   }
   .csel-crest {
     display: block;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
   }
   .csel-mark {
     position: absolute;
@@ -611,70 +68,53 @@
   .csel-mark[data-mark='failed'] {
     --mark-color: var(--color-wipe);
   }
-  .csel-badge {
-    display: none;
-    position: absolute;
-    left: 28px;
-    bottom: 3px;
-    width: 14px;
-    height: 14px;
-    border-radius: 999px;
-    background: var(--color-bg);
-    place-items: center;
-    color: var(--color-strong);
-  }
-  .csel-name-bar {
-    display: none;
-  }
-  .csel-text {
-    display: flex;
-    flex: 0 1 auto;
-    align-items: baseline;
-    gap: 6px;
-    min-width: 0;
-    line-height: 1.2;
-  }
-  /* The name keeps its full width; the short line gives way first. */
-  .csel-name {
-    flex-shrink: 0;
-    max-width: 100%;
-    min-width: 0;
-    font-size: 16px;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  /* One line: the long sub line ("Fury Warrior · 60") is the tooltip's; the bar shows the short
-     one ("Fury · 60"). */
+  /* Line two is the short line ("Survival · 56"); the long sub line is the signed-out and
+     account states' own ("or paste an export"). */
+  .csel-badge,
+  .csel-name-bar,
+  .csel-level,
   .csel-sub {
     display: none;
   }
-  .csel-sub-short,
-  .csel-level {
-    flex-shrink: 1;
+  .csel-btn.is-signed-out .csel-sub,
+  .csel-pre-out .csel-sub {
+    display: block;
+  }
+  /* Two lines, as the mock's account block: the name, then "Survival · 56". */
+  .csel-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    column-gap: 4px;
+    min-width: 0;
+  }
+  .csel-name {
+    flex: 0 0 100%;
     min-width: 0;
     font-size: 15px;
-    font-weight: 500;
-    color: rgb(255 255 255 / 0.6);
+    line-height: 19px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .csel-sub,
+  .csel-sub-short {
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 16px;
+    color: rgb(255 255 255 / 0.72);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  /* The level is two digits: it never gives way, the name and short line do. Its slot is held
-     before the level is known (rows.ts levelSlot), so the chevron stays put when it lands. */
-  .csel-level {
-    flex-shrink: 0;
-    min-width: 2ch;
     font-variant-numeric: tabular-nums;
   }
   .csel-chev {
     flex-shrink: 0;
-    color: var(--color-muted);
+    margin-left: auto;
+    color: rgb(255 255 255 / 0.72);
   }
   .csel-skeleton-ring {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 999px;
     flex-shrink: 0;
   }
@@ -682,8 +122,8 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 999px;
     background: rgb(255 255 255 / 0.08);
     color: var(--color-gold);
@@ -709,9 +149,9 @@
     display: block;
   }
 
-  /* Before hydration the slot is a link; the pre-paint script fills the name and nav.css
-     paints the crest from <html data-pointer-class>, so the first frame has the right
-     class, name and box. Only the matching variant of the three below is shown. */
+  /* Before hydration the slot is a link; the pre-paint script fills the name and this paints
+     the crest from <html data-pointer-class>, so the first frame has the right class, name and
+     box. Only the matching variant of the three below is shown. */
   html[data-pointer-class] .csel-pre .csel-pre-out,
   html[data-pointer-class] .csel-pre .csel-pre-skel,
   html:not([data-pointer-class]) .csel-pre .csel-pre-char,
@@ -719,19 +159,16 @@
   html:not([data-pointer-class])[data-session] .csel-pre .csel-pre-out {
     display: none;
   }
-  .csel-pre .csel-chev,
-  .csel-pre .csel-badge {
+  .csel-pre .csel-chev {
     visibility: hidden;
   }
-  /* The signed-out placeholder's chevron shows, so "Sign in" matches the hydrated button. */
   .csel-pre .csel-pre-out .csel-pre-out-chev {
     visibility: visible;
   }
   .csel-pre .csel-pre-crest {
     --c: var(--pointer-color, var(--color-line));
   }
-  .csel-pre .csel-name,
-  .csel-pre .csel-name-bar {
+  .csel-pre .csel-name {
     color: var(--pointer-color, var(--color-strong));
   }
   .csel-pre-char,
@@ -739,156 +176,24 @@
   .csel-pre-skel {
     display: contents;
   }
-
-  /* Signed out: one slot, two states, same width. */
-  .csel-btn.is-signed-out,
-  html:not([data-pointer-class]):not([data-session]) .csel-btn.csel-pre {
-    width: auto;
-  }
   .csel-btn.is-signed-out .csel-name {
     color: var(--color-strong);
   }
 
-  @media (max-width: 1279px) {
-    .csel-btn {
-      width: 184px;
-      gap: 6px;
-      padding: 0 6px 0 4px;
-    }
-    /* The bar's own 15px here: a 14-letter name fits whole beside the crest and the chevron. */
-    .csel-name {
-      font-size: 15px;
-    }
-    .csel-sub-short,
-    .csel-level {
-      display: none;
-    }
-    .csel-btn.is-signed-out {
-      width: 122px;
-      gap: 6px;
-      padding: 0 10px 0 8px;
-    }
-    .csel-btn.is-signed-out .csel-ghost {
-      width: 24px;
-      height: 24px;
-    }
-    .csel-btn.is-signed-out .csel-ghost svg {
-      width: 13px;
-      height: 13px;
-    }
-    .csel-btn.is-signed-out .csel-text {
-      max-width: none;
-    }
-    .csel-btn.is-signed-out .csel-sub {
-      display: none;
-    }
-  }
-
-  @media (max-width: 1023px) {
+  /* The rail (1024 to 1279): the crest alone, centred; the name is the button's title. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
     .csel {
-      display: contents;
+      margin-inline: 0;
     }
-    .csel-btn,
-    .csel-btn.is-signed-out {
-      grid-column: 2;
-      grid-row: 1;
-      width: auto;
-      height: 44px;
-      min-width: 44px;
-      margin: 0;
-      gap: 4px;
-      padding: 0;
+    .csel-btn {
       justify-content: center;
-      border: 0;
+      padding: 8px 0;
       background: none;
     }
-    .csel-btn:hover,
-    .csel-btn[aria-expanded='true'],
-    .csel-btn:active {
-      border: 0;
-      background: none;
-    }
-    .csel-chev,
-    .csel-text {
+    .csel-text,
+    .csel-chev {
       display: none;
     }
-    .csel-crestbox,
-    .csel-crest {
-      width: 36px;
-      height: 36px;
-    }
-    .csel-btn.is-signed-out .csel-ghost,
-    .csel-pre .csel-pre-out .csel-ghost {
-      width: 36px;
-      height: 36px;
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 45%, transparent);
-      background: color-mix(in srgb, var(--color-gold) 10%, transparent);
-    }
-    .csel-btn.is-signed-out .csel-ghost svg {
-      width: 18px;
-      height: 18px;
-    }
-    .csel-badge {
-      display: grid;
-    }
-  }
-  @media (min-width: 560px) and (max-width: 1023px) {
-    .csel-btn,
-    .csel-btn.is-signed-out {
-      gap: 10px;
-      padding: 0 6px 0 4px;
-    }
-    .csel-badge {
-      display: none;
-    }
-    .csel-btn .csel-chev {
-      display: block;
-    }
-    .csel-btn.is-signed-out .csel-chev {
-      display: none;
-    }
-    .csel-name-bar {
-      display: block;
-      max-width: min(200px, calc(100vw - 460px));
-      overflow: hidden;
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-    .csel-btn.is-signed-out .csel-name-bar {
-      display: none;
-    }
-  }
-
-  /* The phone Menu's first row: the same character, 36px crest, full name. */
-  .site-menu-character .csel-crest {
-    width: 36px;
-    height: 36px;
-  }
-  .csel-menu-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.2;
-  }
-  .csel-menu-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--color-strong);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .csel-menu-sub {
-    font-size: 12px;
-    color: var(--color-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .site-menu-character.csel-pre .csel-menu-name {
-    color: var(--pointer-color, var(--color-strong));
   }
 
   /* ----------------------------------------------------------- popover and sheet */
@@ -1428,160 +733,21 @@
       overscroll-behavior: contain;
     }
   }
+
+  /* From 1024 the popover opens beside the nav: the nav scrolls, so a panel inside it would clip. */
+  @media (min-width: 1024px) {
+    .csel-panel {
+      position: fixed;
+      top: 12px;
+      right: auto;
+      left: calc(var(--nav-w) + 8px);
+      max-height: calc(100vh - 24px);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-door-toggle svg,
   .csel-chev {
     transition: transform 120ms ease-out;
-  }
-}
-
-/* ---------------------------------------------------- compact character lookup
-   HeaderSearch.astro (Task L8.2 fix round 2 item 7): from 1024 a 44px magnifier in the bar,
-   the "/" hint beside it from 1280, opening a small panel under the bar; below 1024 the same
-   small Search is the Menu's first row. The bar keeps its one height either way. */
-@layer components {
-  .site-search {
-    position: relative;
-    display: flex;
-  }
-  .site-search-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-width: 44px;
-    height: 44px;
-    /* 11 px: the 10 px it had plus the pixel its retired edge took, so the box keeps its width. */
-    padding: 0 11px;
-    border: 0;
-    border-radius: 4px;
-    background: none;
-    color: var(--color-strong);
-  }
-  .site-search-button:hover,
-  .site-search-button[aria-expanded='true'] {
-    color: var(--color-gold);
-  }
-  .site-search-kbd {
-    /* The keycap is a tint, not an edge; 1 px more padding keeps its 20 px box. */
-    padding: 1px 6px;
-    border-radius: 3px;
-    background: rgb(255 255 255 / 0.06);
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 18px;
-  }
-  .site-search-panel {
-    position: absolute;
-    z-index: 50;
-    top: calc(100% + 10px);
-    right: 0;
-    width: 360px;
-    padding: 12px;
-  }
-  .site-search-panel[hidden] {
-    display: none;
-  }
-  .site-menu-search {
-    display: none;
-  }
-  /* The "/" hint shows only on the wide frame's bar (from 1760), where it has the room; round 5's
-     seven doors take the rest. */
-  @media (max-width: 1759px) {
-    .site-search-kbd {
-      display: none;
-    }
-  }
-  /* The account control's short line ("Fury · 60") likewise: on the 1248 px bar it would end in
-     an ellipsis beside most names, so it shows only on the wide frame's bar, which widens the
-     control to hold it whole. */
-  @media (max-width: 1759px) {
-    .csel-btn .csel-sub-short {
-      display: none;
-    }
-  }
-  @media (min-width: 1760px) {
-    .csel-btn:not(.is-signed-out) {
-      width: 264px;
-    }
-    .csel-btn .csel-level {
-      display: none;
-    }
-  }
-  @media (max-width: 1279px) {
-    .site-search-button {
-      padding: 0;
-    }
-  }
-  @media (max-width: 1023px) {
-    .site-search {
-      display: none;
-    }
-    .site-header[data-menu-open] .site-menu-search {
-      display: block;
-      margin-bottom: 12px;
-    }
-  }
-
-  /* The full name at every width (owner, 2026-10-10: one way to switch, the full name always).
-     The account control's slot is a floor, not a cap: a long name ("Frickin Laserbeams 60")
-     widens it instead of ending in an ellipsis. The pre-painted label carries the same name, so
-     the bar takes its width before first paint and nothing moves when /v1/me answers. */
-  @media (min-width: 1024px) {
-    .csel-btn:not(.is-signed-out) {
-      width: auto;
-      min-width: 220px;
-    }
-    /* Never an ellipsis: on a bar too short for a very long name (24 letters at 1024 to 1439),
-       the account side gives way first and the name breaks between its words onto a second
-       line inside the 44 px control. */
-    .site-right {
-      flex-shrink: 1;
-      min-width: 0;
-    }
-    .csel-btn:not(.is-signed-out) {
-      flex-shrink: 1;
-      height: auto;
-      min-height: 44px;
-    }
-    .csel-btn .csel-text {
-      flex-shrink: 1;
-    }
-    .csel-btn .csel-name {
-      flex-shrink: 1;
-      max-width: none;
-      overflow: visible;
-      text-overflow: clip;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      line-height: 1.15;
-    }
-  }
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .csel-btn:not(.is-signed-out) {
-      min-width: 184px;
-    }
-  }
-  @media (min-width: 1760px) {
-    .csel-btn:not(.is-signed-out) {
-      width: auto;
-      min-width: 264px;
-    }
-  }
-  /* The short line gives way long before the name does. */
-  @media (min-width: 1024px) {
-    .csel-btn .csel-sub-short {
-      flex-shrink: 100;
-    }
-  }
-  /* On the 1280 to 1759 bar the doors sit 16 px apart instead of 20: an 18-letter name with its
-     level ("Frickin Laserbeams 60") then holds one line. */
-  @media (min-width: 1280px) and (max-width: 1759px) {
-    .site-header {
-      gap: 16px;
-    }
   }
 }
