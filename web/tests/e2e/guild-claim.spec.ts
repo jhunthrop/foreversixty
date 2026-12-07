@@ -106,9 +106,10 @@ test('an unclaimed guild asks an officer first, then says "You hold" and where t
   expect(claimPosts).toBe(1);
   // Once the claim is held the page is about the claim.
   await expect(page.getByTestId('guild-claim-heading')).toContainText('The Last Watch · your claim');
-  // Then the setup checklist: the eight steps with their states, Start setup the one fill.
+  // Then the setup checklist: the seven steps with their states (the plan step went with the plans,
+  // 2026-12-06), Start setup the one fill.
   await expect(page.getByTestId('guild-claim-next')).toContainText('Set up The Last Watch');
-  await expect(page.getByTestId('guild-claim-setup-steps').locator('li')).toHaveCount(8);
+  await expect(page.getByTestId('guild-claim-setup-steps').locator('li')).toHaveCount(7);
   await expect(page.getByTestId('guild-claim-next-setup')).toHaveAttribute(
     'href',
     '/guild/us/hardcore/the-last-watch/setup',

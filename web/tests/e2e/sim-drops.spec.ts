@@ -7,7 +7,6 @@ import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test } from './support/test';
 import { bulkCopy } from '../../src/lib/sim/copy';
-import { openMoreSettings } from './support/sim-page';
 
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/builds?*'));
@@ -55,133 +54,6 @@ async function loadDrops(page: Page, code = FURY): Promise<void> {
   await addonInput.fill(code);
   await page.getByTestId('sim-addon-load').click();
   await expect(page.getByTestId('sim-source-picker')).toBeVisible();
-}
-
-const envelope = (data: unknown) => ({
-  status: 200,
-  contentType: 'application/json',
-  body: JSON.stringify({ data, error: null }),
-});
-
-const STUB_SIM_ID = 'zzzzzzzzzzz2';
-
-/**
- * A hand-built drops result with genuine, distinct deltas -- the checked-in fake engine
- * (browser lane) ties every combination with the equipped baseline exactly (same
- * `random_seed` and `iterations` for every request in a stage, `engine-fake.ts`'s own
- * header), so proving "Every upgrade" excludes a tie/downgrade and "Best here" names the
- * true best needs a result the fake engine did not compute. Dispatched through the premium
- * lane (`page.route`, real HTTP calls the engine never touches) so the production code
- * under test -- `DropResults.svelte`'s own `isUpgrade` filter, restored to `> 0` in fix
- * round 1 -- is exercised unmodified, and nothing about the fake engine's determinism
- * changes.
- *
- * Three combos, one boss (Ragnaros): +80 (the true best), +30 (a lesser but real upgrade,
- * proving "Best here" picks the leader rather than merely the only or first member), and an
- * exact tie at the already-equipped Arcanite Reaper (not an upgrade).
- */
-// `request.character` (required on the real `SimRequest` shape, `types.ts`) is what
-// `combos.ts`'s `planItHref` reads to build each row's "Plan it" link -- omitted here
-// before that link existed, a hand-built server-run stub with no `character` crashed
-// `DropResults.svelte` at render (`gearForCombo` reading `.gear` off `undefined`). Mirrors
-// FURY's own gear (head=12640, main_hand=12784) plus finger1=19325, the item one of this
-// stub's own combos names as an upgrade over it.
-const STUB_CHARACTER = {
-  name: 'Fury',
-  race: 'orc',
-  class: 'warrior',
-  level: 60,
-  talents: '0-5530515-',
-  gear: [
-    { slot: 'head', item_id: 12640 },
-    { slot: 'main_hand', item_id: 12784 },
-    { slot: 'finger1', item_id: 19325 },
-  ],
-  buffs: [],
-  consumes: [],
-};
-
-const STUB_RESULT = {
-  engine_version: 'test-engine',
-  request: {
-    engine_version: 'test-engine',
-    spec: 'warrior-fury',
-    iterations: 3000,
-    random_seed: 0,
-    character: STUB_CHARACTER,
-  },
-  lane: 'server',
-  dps: { mean: 1000, stddev: 50, error: 5, min: 900, max: 1100 },
-  iterations_run: 3000,
-  duration_ms: 500,
-  summary: {},
-  equipped: { mean: 1000, stddev: 50, error: 5, min: 900, max: 1100 },
-  stages: [{ iterations: 3000, combos: 3 }],
-  combos: [
-    {
-      substitutions: [
-        {
-          kind: 'item',
-          slot: 'finger1',
-          item_id: 19325,
-          name: 'Band of Accuria',
-          origin: 'drop:raid:molten-core:11502',
-          source_name: 'Ragnaros',
-        },
-      ],
-      dps: { mean: 1080, stddev: 50, error: 5, min: 980, max: 1180 },
-      delta: { mean: 80, stddev: 0, error: 8, min: 0, max: 0 },
-      group: 0,
-    },
-    {
-      substitutions: [
-        {
-          kind: 'item',
-          slot: 'head',
-          item_id: 16963,
-          name: 'Helm of Wrath',
-          origin: 'drop:raid:molten-core:11502',
-          source_name: 'Ragnaros',
-        },
-      ],
-      dps: { mean: 1030, stddev: 50, error: 5, min: 930, max: 1130 },
-      delta: { mean: 30, stddev: 0, error: 6, min: 0, max: 0 },
-      group: 1,
-    },
-    {
-      substitutions: [
-        {
-          kind: 'item',
-          slot: 'main_hand',
-          item_id: 12784,
-          name: 'Arcanite Reaper',
-          origin: 'drop:raid:molten-core:11502',
-          source_name: 'Ragnaros',
-        },
-      ],
-      dps: { mean: 1000, stddev: 50, error: 5, min: 900, max: 1100 },
-      delta: { mean: 0, stddev: 0, error: 5, min: 0, max: 0 },
-      group: 2,
-    },
-  ],
-};
-
-/**
- * Signs the visitor in as premium and answers the premium lane's own three routes --
- * `POST /v1/sims/run`, `GET /v1/sims/<id>/progress`, `GET /v1/sims/<id>` -- so
- * `runOnServer()` lands on `STUB_RESULT` without a real API anywhere. `runServerJob` always
- * waits one full `serverPollMs` (2,000ms, unconfigured here) before its first poll, so
- * callers give the run bar a generous timeout rather than the browser lane's own.
- */
-async function stubPremiumRun(page: Page): Promise<void> {
-  await page.route('**/v1/me', (route) =>
-    route.fulfill(envelope({ user: { premium: true }, characters: [], guilds: [] })),
-  );
-  await page.route('**/v1/sims/run', (route) => route.fulfill(envelope({ sim_id: STUB_SIM_ID })));
-  await page.route(`**/v1/sims/${STUB_SIM_ID}/progress`, (route) =>
-    route.fulfill(envelope({ state: 'done', iterations_done: 3000 })),
-  );
-  await page.route(`**/v1/sims/${STUB_SIM_ID}`, (route) => route.fulfill(envelope(STUB_RESULT)));
 }
 
 test('the picker groups every source kind and leaves quests off', async ({ page }) => {
@@ -254,66 +126,6 @@ test('picking a boss counts its drops, and running ranks them by source', async 
   // (contract 10.1 A6) -- the page does not re-join the origin id to loot.json.
   await expect(page.getByTestId('sim-drops-by-boss')).toContainText('Ragnaros');
   await expect(page.getByTestId('sim-drops-flat')).toBeVisible();
-});
-
-test('the flat list only lists genuine upgrades, and the boss card names the true best', async ({ page }) => {
-  await stubPremiumRun(page);
-  await loadDrops(page);
-  await page.getByTestId('sim-upcoming').check();
-  await page.getByTestId('sim-source-raid:molten-core:11502').check();
-  await openMoreSettings(page);
-  await expect(page.getByTestId('sim-server-run')).toBeVisible();
-  await page.getByTestId('sim-server-run').click();
-  await expect(page.getByTestId('sim-drops-flat')).toBeVisible({ timeout: 10_000 });
-
-  // Three drops came back: +80, +30 and an exact tie (the drop that is already equipped).
-  // Only the two genuine upgrades get a pin button -- a tie is not "an upgrade" (design
-  // 6.3; the production predicate is `> 0`, restored in fix round 1, Finding 1).
-  //
-  // The id is `<slot>:<item>`, not the item alone: a candidate fitting more than one slot
-  // carries `Candidate.Slot === ""` and can be tried in either of its slots, which is two
-  // rows with one item id (final whole-branch review, Minor 7).
-  await expect(page.getByTestId('sim-drops-pin-finger1:19325')).toBeVisible();
-  await expect(page.getByTestId('sim-drops-pin-head:16963')).toBeVisible();
-  await expect(page.getByTestId('sim-drops-pin-main_hand:12784')).toHaveCount(0);
-
-  await expect(page.getByTestId('sim-drops-by-boss')).toContainText(bulkCopy.dropsUpgrades(2, 3));
-  // "Best here" is the +80 drop specifically, not merely the first or only member of the
-  // group (fix round 1, Minor: two real upgrades under one boss, not one).
-  await expect(page.getByTestId('sim-drops-best')).toContainText('+80');
-});
-
-/**
- * Task 7 (spec 2026-09-25 §6): Droptimizer.svelte writes a small localStorage record on a
- * genuine top-row upgrade. The redesigned /sim answer's next action is the fixed "Find
- * upgrades in Top Gear ›" (spec 2026-11-06-sim §4.5), so a later plain sim names Top Gear
- * for the same character rather than reading the record back.
- */
-
-test('a drop pins into Top Gear, carrying its origin in the URL', async ({ page }) => {
-  await stubPremiumRun(page);
-  // Named, so the paste is a choice and becomes the current character (a nameless code never does).
-  await loadDrops(page, `${FURY}|who=Simfury:Realm`);
-  await page.getByTestId('sim-upcoming').check();
-  await page.getByTestId('sim-source-raid:molten-core:11502').check();
-  await openMoreSettings(page);
-  await expect(page.getByTestId('sim-server-run')).toBeVisible();
-  await page.getByTestId('sim-server-run').click();
-  await expect(page.getByTestId('sim-drops-pin-finger1:19325')).toBeVisible({ timeout: 10_000 });
-  await page.getByTestId('sim-drops-pin-finger1:19325').click();
-  await expect(page).toHaveURL(/\/sim\/gear\?.*pin=19325.*pinOrigin=drop.*pinName=Ragnaros/);
-  // No ?source=/?ref= rode along with the pin (the addon code was typed by hand, not
-  // arrived at through a source-carrying link) -- but `loadDrops` above already pasted FURY,
-  // which wrote the current-character pointer (current-character spec section 1: every
-  // successful load stamps it). A bare /sim/gear now restores that pointer rather than
-  // opening empty, so the pin lands on the restored character, not the switcher (updated
-  // from this test's pre-pointer assumption that nothing but the URL could carry a
-  // character across the navigation).
-  await expect(page.getByTestId('sim-character')).toBeVisible();
-  const row = page.getByTestId('sim-candidate-finger1-19325');
-  await expect(row).toBeVisible();
-  await expect(row.getByRole('checkbox')).toBeChecked();
-  await expect(row).toContainText(bulkCopy.pinned);
 });
 
 test('a pin arriving with a source-carrying link lands ticked, upgrading an existing row rather than duplicating it', async ({

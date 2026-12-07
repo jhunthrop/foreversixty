@@ -15,13 +15,7 @@ import { fileURLToPath } from 'node:url';
 import type { Page, Route } from '@playwright/test';
 import { meAddonFixture } from '../../../src/fixtures/me-addon';
 import type { Me } from '../../../src/lib/account/me-types';
-import type {
-  CoachFull,
-  CoachHistoryPage,
-  CoachRecent,
-  CoachTeaser,
-  LastRaid,
-} from '../../../src/lib/coach/types';
+import type { CoachFull, CoachHistoryPage, CoachRecent, LastRaid } from '../../../src/lib/coach/types';
 import { envelope } from './guild-billing';
 import { plantSessionHint, routeMeCell, SIGNED_OUT } from './subscribe-stubs';
 
@@ -190,16 +184,29 @@ export async function routeOnyxiaPull(page: Page): Promise<void> {
 
 // ---- viewers ------------------------------------------------------------------------------------
 
-export type ViewerKind = 'premium' | 'free' | 'officer' | 'stranger' | 'signedOut';
+export type ViewerKind = 'owner' | 'officer' | 'stranger' | 'signedOut';
 
 const OWN = {
   baelgrim: { key: KEY.baelgrim, region: 'us', ruleset: 'hardcore', name: 'Baelgrim', class: 'Warrior' },
   sunwick: { key: KEY.sunwick, region: 'us', ruleset: 'hardcore', name: 'Sunwick', class: 'Priest' },
 };
 
+/** The officer's verified officer rank in a guild: what makes a viewer an officer to the coach
+ *  (lib/coach/viewer.ts), with no character of their own in the log. */
+const OFFICER_GUILD: Me['guilds'][number] = {
+  id: 1,
+  region: 'us',
+  ruleset: 'hardcore',
+  name: 'OLYMPUS XXVII',
+  rank: 'officer',
+  verified: true,
+  verified_count: 12,
+};
+
 function meFor(kind: Exclude<ViewerKind, 'signedOut'>, owned: readonly (keyof typeof OWN)[]): Me {
   const characters = kind === 'officer' || kind === 'stranger' ? [] : owned.map((own) => OWN[own]);
-  return { ...meAddonFixture, characters: characters as unknown as Me['characters'] };
+  const guilds = kind === 'officer' ? [OFFICER_GUILD] : meAddonFixture.guilds;
+  return { ...meAddonFixture, characters: characters as unknown as Me['characters'], guilds };
 }
 
 /** Signs the visitor in as `kind` (the cookie hint plus `/v1/me`) and serves the Onyxia pull. */
@@ -220,7 +227,7 @@ export async function signInAs(
 // ---- the coach route ----------------------------------------------------------------------------
 
 /** A body for the coach route: an answer object, or a number for an HTTP error status. */
-export type CoachAnswer = CoachFull | CoachTeaser | number;
+export type CoachAnswer = CoachFull | number;
 
 export interface CoachStub {
   /** The answer to the panel's request (no `line`). */
@@ -306,10 +313,6 @@ export type StateId =
   | 'not-reviewable'
   | 'not-reviewable-short'
   | 'not-reviewable-spec'
-  | 'teaser-several'
-  | 'teaser-one'
-  | 'teaser-empty'
-  | 'teaser-no-first'
   | 'officer'
   | 'starter'
   | 'healer'
@@ -328,10 +331,6 @@ const STATE_FILES: Readonly<Record<StateId, string | number>> = {
   'not-reviewable': 'fury-not-reviewable-trash',
   'not-reviewable-short': 'fury-not-reviewable-short',
   'not-reviewable-spec': 'not-reviewable-spec',
-  'teaser-several': 'fury-teaser-several',
-  'teaser-one': 'fury-teaser-one',
-  'teaser-empty': 'fury-teaser-empty',
-  'teaser-no-first': 'fury-teaser-no-first',
   officer: 'fury-officer',
   starter: 'fury-starter',
   healer: 'holy-model',
@@ -343,7 +342,7 @@ const STATE_FILES: Readonly<Record<StateId, string | number>> = {
 export const STATES: Readonly<Record<StateId, CoachStub>> = Object.fromEntries(
   Object.entries(STATE_FILES).map(([id, file]) => [
     id,
-    { panel: typeof file === 'number' ? file : coachFixture<CoachFull | CoachTeaser>(file) },
+    { panel: typeof file === 'number' ? file : coachFixture<CoachFull>(file) },
   ]),
 ) as Record<StateId, CoachStub>;
 
@@ -367,21 +366,18 @@ const recentOf = (last_raid: LastRaid | null, pending = false): CoachRecent => (
   reviews: [],
 });
 
-export type AccountLineId = 'premium' | 'premium-one' | 'free' | 'pending' | 'clean' | 'none' | 'error';
+export type AccountLineId = 'several' | 'one' | 'pending' | 'clean' | 'none' | 'error';
 
-export const RECENT: Readonly<
-  Record<AccountLineId, { viewer: 'premium' | 'free'; recent: CoachRecent | number }>
-> = {
-  premium: { viewer: 'premium', recent: recentOf(lastRaid('last-raid-molten-core')) },
-  'premium-one': { viewer: 'premium', recent: recentOf(lastRaid('last-raid-onyxia')) },
-  free: { viewer: 'free', recent: recentOf(lastRaid('last-raid-molten-core')) },
-  pending: { viewer: 'premium', recent: recentOf(lastRaid('last-raid-clean'), true) },
-  clean: { viewer: 'premium', recent: recentOf(lastRaid('last-raid-clean')) },
-  none: { viewer: 'premium', recent: recentOf(null) },
-  error: { viewer: 'premium', recent: 500 },
+export const RECENT: Readonly<Record<AccountLineId, CoachRecent | number>> = {
+  several: recentOf(lastRaid('last-raid-molten-core')),
+  one: recentOf(lastRaid('last-raid-onyxia')),
+  pending: recentOf(lastRaid('last-raid-clean'), true),
+  clean: recentOf(lastRaid('last-raid-clean')),
+  none: recentOf(null),
+  error: 500,
 };
 
-/** The two stubs a Premium or free viewer needs on `/account`. */
+/** The devices stub a signed-in viewer needs on `/account`. */
 export async function routeAccountDevices(page: Page): Promise<void> {
   await page.route('**/v1/devices', (route) => route.fulfill(envelope([])));
 }

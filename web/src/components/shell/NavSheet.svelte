@@ -28,7 +28,13 @@
     nav?.setAttribute('aria-modal', String(next));
     if (next) nav?.setAttribute('role', 'dialog');
     else nav?.removeAttribute('role');
-    if (next) void tick().then(() => nav?.querySelector<HTMLElement>('[data-nav-close]')?.focus());
+    // Focus moves to the close button unless the opener already put it in the sheet (the "/"
+    // key focuses the lookup).
+    if (next)
+      void tick().then(() => {
+        if (nav?.contains(document.activeElement) !== true)
+          nav?.querySelector<HTMLElement>('[data-nav-close]')?.focus();
+      });
     else if (returnFocus) trigger?.focus();
   }
 

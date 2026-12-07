@@ -1,7 +1,8 @@
 // web/tests/e2e/coach-account.spec.ts
-// The account page's "last raid" coach line (design/specs/2026-10-28-log-coach.md section 3.3; premium
-// spec 2026-11-08 7.2 and G5): the Characters Plate's foot row in its four states with a raid, nothing
-// at all with no raid or on a failed read, and the privacy page's Log coach section.
+// The account page's "last raid" coach line (design/specs/2026-10-28-log-coach.md section 3.3): the
+// Characters Plate's foot row in its four states with a raid, nothing at all with no raid or on a
+// failed read, and the privacy page's Log coach section. Every signed-in owner reads the review
+// (2026-12-06, every tool free).
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { coachCopy } from '../../src/lib/coach/copy';
@@ -26,22 +27,21 @@ test.use({ timezoneId: ZONE });
 const line = (page: Page) => page.getByTestId('coach-last-raid');
 
 async function openAccount(page: Page, id: AccountLineId): Promise<void> {
-  const { viewer, recent } = RECENT[id];
-  await signInAs(page, viewer);
+  await signInAs(page, 'owner');
   await routeAccountDevices(page);
-  await routeRecent(page, recent);
+  await routeRecent(page, RECENT[id]);
   await gotoHydrated(page, '/account', 'account-characters');
 }
 
 /** The sentence the line should read, from the same module the page uses. */
 function expectedSentence(id: AccountLineId): string {
-  const { recent } = RECENT[id];
+  const recent = RECENT[id];
   if (typeof recent === 'number') return coachCopy.lastRaidError;
   const view = lastRaidLine(normalizeRecent(recent), ZONE);
   return view.segments.map((segment) => segment.text).join(SEPARATOR);
 }
 
-const readable: AccountLineId[] = ['premium', 'premium-one', 'free', 'pending', 'clean'];
+const readable: AccountLineId[] = ['several', 'one', 'pending', 'clean'];
 
 for (const id of readable) {
   test(`the ${id} line reads its sentence`, async ({ page }) => {
@@ -52,15 +52,12 @@ for (const id of readable) {
   });
 }
 
-test('the Premium line opens the review; the free line goes to /premium', async ({ page }) => {
-  await openAccount(page, 'premium');
+test('the line opens the review', async ({ page }) => {
+  await openAccount(page, 'several');
   await expect(page.getByTestId('coach-last-raid-link')).toHaveAttribute(
     'href',
     /\/reports\/fixture2abcd\?fight=3&tab=coach/,
   );
-  const free = await page.context().newPage();
-  await openAccount(free, 'free');
-  await expect(free.getByTestId('coach-last-raid-link')).toHaveAttribute('href', '/premium#coach');
 });
 
 for (const id of ['none', 'error'] as const) {
@@ -74,7 +71,7 @@ for (const id of ['none', 'error'] as const) {
 }
 
 test("the line is the Characters Plate's foot row, under the character rows", async ({ page }) => {
-  await openAccount(page, 'premium');
+  await openAccount(page, 'several');
   await expect(line(page)).toHaveAttribute('data-state', 'ready');
   const inPlate = page
     .getByTestId('account-characters')
@@ -90,7 +87,7 @@ test("the line is the Characters Plate's foot row, under the character rows", as
 
 test('axe finds nothing, and no control is under 44 px at 360', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await openAccount(page, 'premium');
+  await openAccount(page, 'several');
   await expect(line(page)).toHaveAttribute('data-state', 'ready');
   await expectNoAxeViolations(page, '[data-testid="coach-last-raid"]');
   expect(await shortControls(line(page))).toEqual([]);

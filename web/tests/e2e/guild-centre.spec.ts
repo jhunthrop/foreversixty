@@ -60,9 +60,9 @@ const [REGION, RULESET, SLUG] = FIXTURE_GUILD_CENTRE_PATH.split('/');
 const GUILD_URL = `/guild/${FIXTURE_GUILD_CENTRE_PATH}`;
 
 /** The capability words the API lists on a /v1/me guild entry (api guilds.Capabilities): the
- *  guild master holding the claim has all six, an officer four, a member none. */
+ *  guild master holding the claim has all five, an officer four, a member none. */
 function canFor(rank: 'leader' | 'officer' | 'member'): string[] {
-  if (rank === 'leader') return ['approve', 'remove', 'settings', 'award', 'billing', 'release'];
+  if (rank === 'leader') return ['approve', 'remove', 'settings', 'award', 'release'];
   if (rank === 'officer') return ['approve', 'remove', 'settings', 'award'];
   return [];
 }
@@ -73,7 +73,7 @@ function meFixture(
   battletag = 'Fixture#1234',
 ) {
   return {
-    user: { id: 7, battletag, email: null, role: 'user', anonymize: false, premium: false },
+    user: { id: 7, battletag, email: null, role: 'user', anonymize: false },
     characters:
       viewerName === null
         ? []
@@ -804,7 +804,7 @@ test.describe('roster at 390px: three blocks under the name, nothing past the ed
   });
 });
 
-test.describe('settings: billing and release belong to the guild master', () => {
+test.describe('settings: no billing, every tool free (2026-12-06)', () => {
   // The settings page is prerendered for the fixture guild The Last Watch (id 501) only.
   async function openSettings(page: Page, rank: 'leader' | 'officer'): Promise<void> {
     await page.route('**/v1/guilds/us/hardcore/the-last-watch', (route) =>
@@ -854,29 +854,13 @@ test.describe('settings: billing and release belong to the guild master', () => 
     await expect(page.getByTestId('guild-invite-make')).toBeVisible();
   }
 
-  test('the guild master sees the billing section', async ({ page }) => {
-    await openSettings(page, 'leader');
-    await expect(page.getByTestId('guild-settings-billing')).toBeVisible();
-    await expect(page.getByTestId('guild-settings-master-only')).toHaveCount(0);
-  });
-
-  // Launch pricing spec 3.2: every officer reads the Billing section, with no buttons, and the
-  // master-only line (6.2 "Read-only officer").
-  test('an officer reads billing with no controls and is told what only the guild master can do', async ({
-    page,
-  }) => {
-    await openSettings(page, 'officer');
-    const billing = page.getByTestId('guild-settings-billing');
-    await expect(billing).toBeVisible();
-    await expect(billing.getByTestId('guild-billing-chooser')).toHaveCount(0);
-    await expect(billing.getByTestId('guild-billing-subscribe')).toHaveCount(0);
-    await expect(billing.getByTestId('guild-manage-billing')).toHaveCount(0);
-    await expect(page.getByTestId('guild-settings-master-only')).toHaveText(
-      'The subscriber or the guild leader manages billing and seats.',
-    );
-    // Everything else on the page is still hers.
-    await expect(page.getByTestId('guild-invite-make')).toBeVisible();
-  });
+  for (const rank of ['leader', 'officer'] as const) {
+    test(`the ${rank} gets settings with no billing section`, async ({ page }) => {
+      await openSettings(page, rank);
+      await expect(page.getByTestId('guild-settings-billing')).toHaveCount(0);
+      await expect(page.getByTestId('guild-settings-master-only')).toHaveCount(0);
+    });
+  }
 });
 
 test.describe('readiness: worst-first sort and officer Nudge', () => {
@@ -1006,7 +990,6 @@ test('visiting a different guild sharing region/ruleset shows no role-line from 
           email: null,
           role: 'user',
           anonymize: false,
-          premium: false,
         },
         characters: [],
         guilds: [

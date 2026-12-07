@@ -48,7 +48,7 @@ async function openAccount(
   await signInMember(page, stages, seen);
   // The coach's last-raid line also reads on this page; without a stub its request hangs on
   // the test server and the line's loading skeleton stays up through the Discord steps.
-  await routeRecent(page, RECENT.none.recent);
+  await routeRecent(page, RECENT.none);
   await gotoHydrated(page, path, 'account');
   return seen;
 }

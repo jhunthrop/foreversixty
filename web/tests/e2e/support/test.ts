@@ -5,9 +5,10 @@
 // the test body is done. Routes a spec adds (page or context) win over these, since Playwright
 // tries the newest handler first and page routes before context routes.
 //
-// AMBIENT_READS below are the only exceptions: background reads that pages across the site make
-// whatever the spec is about, each with the one answer it gets when no spec stubs it. Every
-// other unstubbed request, and any unstubbed write, fails the test. A spec that cares about one
+// AMBIENT_READS and AMBIENT_BEACONS below are the only exceptions: background reads and view
+// beacons that pages across the site make whatever the spec is about, each with the one answer
+// it gets when no spec stubs it. Every other unstubbed request, and any other unstubbed write,
+// fails the test. A spec that cares about one
 // of these reads stubs it itself.
 import { test as base, type BrowserContext, type Page, type Route } from '@playwright/test';
 import { API_ORIGIN_GLOBS, DEAD_API_BASE, PRODUCTION_API_HOST } from '../../hermetic';
@@ -49,13 +50,25 @@ const AMBIENT_READS: readonly AmbientRead[] = [
   // below the page's own answer, each left out when it does not load.
   { path: /^\/v1\/(feed|home)$/, answer: unreachable },
   { path: /^\/v1\/guilds\/\d+\/home$/, answer: unreachable },
+  // The side nav's guild card reads the viewer's guild support level on every page (NavGuild).
+  { path: /^\/v1\/guilds\/\d+\/support$/, answer: unreachable },
+  // The home page's Featured guilds row.
+  { path: /^\/v1\/guilds\/featured$/, answer: unreachable },
+];
+
+/** POST beacons with a default answer, by path: fire-and-forget counts a page sends whatever the
+ *  spec is about. Every other unstubbed write fails the test. */
+const AMBIENT_BEACONS: readonly AmbientRead[] = [
+  // A guild page and a recruiting card count a view (first-party guild analytics, 2026-12-06).
+  { path: /^\/v1\/guilds\/\d+\/views$/, answer: unreachable },
 ];
 
 function ambientAnswer(route: Route): AmbientAnswer | null {
   const request = route.request();
-  if (request.method() !== 'GET') return null;
+  const method = request.method();
+  const listed = method === 'GET' ? AMBIENT_READS : method === 'POST' ? AMBIENT_BEACONS : [];
   const { pathname } = new URL(request.url());
-  return AMBIENT_READS.find((read) => read.path.test(pathname))?.answer ?? null;
+  return listed.find((read) => read.path.test(pathname))?.answer ?? null;
 }
 
 async function guardApi(context: BrowserContext, unstubbed: string[]): Promise<void> {

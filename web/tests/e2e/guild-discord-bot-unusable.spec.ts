@@ -49,8 +49,6 @@ async function open(page: Page, options: GuildBotStubOptions) {
   const seen = await stubGuildBot(page, options);
   await gotoHydrated(page, SETTINGS_GUILD_PATH, 'guild-settings');
   await expect(section(page).locator('h2')).toHaveText(guildDiscordCopy.heading);
-  // The Billing section sits above: its read settled, nothing above #discord moves after this.
-  await expect(page.getByTestId('guild-billing-planline')).toBeVisible();
   return seen;
 }
 
@@ -237,15 +235,8 @@ test.describe('15 · fix by saving the same channel', () => {
   });
 });
 
-test.describe('16 · no plan and frozen', () => {
-  // Owner ruling 2026-11-09: the bot is free for any claimed guild's officers, so a guild with no
-  // plan chooses a channel; only a frozen claim turns it off.
-  test('no plan: Choose a channel works, Open in Discord works', async ({ page }) => {
-    await open(page, { discord: unusable(permissions(['Send Messages'])), officerTools: false });
-    await expect(id(page, 'bot-choose-channel')).toBeEnabled();
-    await expect(id(page, 'bot-open')).toHaveAttribute('href', /^https:\/\/discord\.com\/channels\//);
-  });
-
+test.describe('16 · frozen', () => {
+  // The bot is free for any claimed guild's officers; only a frozen claim turns it off.
   test('frozen: Choose a channel is disabled, Open in Discord works', async ({ page }) => {
     await open(page, { discord: unusable(permissions(['Send Messages'])), frozen: true });
     await expect(id(page, 'bot-choose-channel')).toBeDisabled();

@@ -7,6 +7,7 @@ import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/test';
 import { tankFigureTexts, tankMetrics } from './support/bis-file';
 import { openBis, chooseControl } from './support/bis-page';
+import { offCentre, pageColumn } from './support/shell';
 
 const TANK_PAGE = '/bis/warrior/protection?band=60';
 const FIGURE_IDS = ['effective-health', 'dtps', 'chance-of-death', 'tps'] as const;
@@ -86,10 +87,9 @@ test('at 2000px the page stays centred and nothing scrolls sideways', async ({ p
   await expect(thisSet(page)).toBeVisible();
   const box = await page.getByTestId('bis-itinerary').boundingBox();
   expect(box).not.toBeNull();
-  const left = box?.x ?? 0;
-  const right = WIDE_VIEWPORT.width - left - (box?.width ?? 0);
-  expect(left).toBeGreaterThanOrEqual(0);
-  expect(Math.abs(left - right)).toBeLessThan(2);
+  // Centred in the page column beside the side nav (the left-nav shell, 2026-12-06).
+  expect(box?.x ?? 0).toBeGreaterThanOrEqual((await pageColumn(page)).x);
+  expect(await offCentre(page, box!)).toBeLessThan(2);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

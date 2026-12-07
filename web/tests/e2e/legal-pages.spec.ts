@@ -45,7 +45,7 @@ test.describe('legal pages', () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto('/privacy#log-coach');
     const rail = page.getByTestId('content-toc');
-    await expect(rail.getByRole('link')).toHaveCount(8);
+    await expect(rail.getByRole('link')).toHaveCount(9);
     await expect(rail.getByRole('link', { name: 'Log coach' })).toHaveAttribute('href', '#log-coach');
     await expect(page.locator('#log-coach')).toBeInViewport();
     await expect(rail.getByRole('link', { name: 'Log coach' })).toHaveAttribute('aria-current', 'location');

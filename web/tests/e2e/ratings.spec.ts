@@ -1,16 +1,17 @@
 // web/tests/e2e/ratings.spec.ts
-// /ratings is a static content page: no client JavaScript beyond the layout's character selector, no layout shift, and it must
+// /ratings is a static content page: no client JavaScript beyond the side nav's islands, no layout shift, and it must
 // publish every fact spec section 6.3 requires -- the weight table, the percentile-vs
 // -absolute rule, the cap in the coordinator's exact words, and that a rating comes only
 // from a public report.
 import { expect, test } from './support/test';
 import { ratingsPageCopy } from '../../src/lib/score/ratings-page';
 
-test("ships only the layout's character selector island", async ({ page }) => {
+test("ships no island of its own, only the side nav's", async ({ page }) => {
   await page.goto('/ratings');
-  const islands = page.locator('astro-island');
-  await expect(islands).toHaveCount(1);
-  await expect(islands.first()).toHaveAttribute('component-url', /CharacterSelector/);
+  await expect(page.locator('main astro-island')).toHaveCount(0);
+  await expect(page.locator('[data-site-nav] astro-island[component-url*="CharacterSelector"]')).toHaveCount(
+    1,
+  );
 });
 
 test('publishes the weight table for all three roles', async ({ page }) => {

@@ -92,26 +92,11 @@ async function loadRestoDruid(page: Page, route: string): Promise<void> {
   await expect(route === '/sim' ? simCharacter(page) : page.getByTestId('sim-character')).toBeVisible();
 }
 
-/** Fix round 1: signs the visitor in as premium, the same shape sim-drops.spec.ts's own
- *  `stubPremiumRun` uses, so `RunControl`'s "Run on servers" button renders at all --
- *  `{#if premium}` -- and its own `!simulated` gate can be asserted rather than the button
- *  simply being absent. */
-async function stubPremium(page: Page): Promise<void> {
-  await page.route('**/v1/me', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ data: { user: { premium: true }, characters: [], guilds: [] }, error: null }),
-    }),
-  );
-}
-
 // On /sim the answer says it (spec 2026-11-06-sim §5: "a spec the sim does not run: 45%,
 // aria-disabled, the answer says why").
 test('/sim: a Restoration Druid loads the head, but Run sim is disabled and the answer is honest', async ({
   page,
 }) => {
-  await stubPremium(page);
   await loadRestoDruid(page, '/sim');
 
   // The BLOCKER/MAJOR findings' first demand: the page still loads and still shows the
@@ -135,8 +120,8 @@ test('/sim: a Restoration Druid loads the head, but Run sim is disabled and the 
 
   // Final whole-branch review, C2 (healer review MAJOR, quoted verbatim: "'ROTATION --
   // Default for Restoration' is a false statement"): More settings' rotation reads the same
-  // honest line. Fix round 1: the premium "Run on our servers" is a second run path beside
-  // the primary one, so it is not offered for an unsimulated spec.
+  // honest line. The web runs sims in the browser only (2026-12-06), so no server run is
+  // offered either.
   await openMoreSettings(page);
   await expect(page.getByTestId('sim-rotation')).toContainText(simCopy.rotationNotSimulated('Restoration'));
   await expect(page.getByTestId('sim-server-run')).toHaveCount(0);

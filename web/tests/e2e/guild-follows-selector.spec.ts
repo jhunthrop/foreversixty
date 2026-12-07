@@ -2,7 +2,7 @@
 // The owner's 2026-11-01 report: on Employed Millennials' guild page the header selector moved
 // to Obnoxious Yell and the page kept showing Employed Millennials. Your guild's page follows
 // the selector (to the new character's guild, or to the landing for a guildless one); a guild
-// the visitor looked up stays. The header's Guild menu follows the current character strictly,
+// the visitor looked up stays. The side nav's guild follows the current character strictly,
 // and your character's own page moves to the newly chosen character. The guild and character
 // addresses are the ones the fixture build prerenders (lib/report/shell-paths.ts).
 import type { Page } from '@playwright/test';
@@ -100,7 +100,7 @@ test.describe('guild and character pages follow the header selector', () => {
     await expect(page).toHaveURL(/\/guild\/us\/hardcore\/iron-vanguard#roster$/);
   });
 
-  test('a guildless character goes to the find-or-claim landing, and the menu offers its doors', async ({
+  test('a guildless character goes to the find-or-claim landing, and the nav drops the guild', async ({
     page,
   }) => {
     await stubAccount(page);
@@ -112,14 +112,17 @@ test.describe('guild and character pages follow the header selector', () => {
 
     await expect(page).toHaveURL(/\/guild$/);
     await expect(page.getByTestId('guild-landing')).toBeVisible();
-    await expect(page.getByTestId('site-panel-row-roster')).toContainText('Find a guild');
-    await expect(page.getByTestId('site-panel-foot-guild')).toHaveText('Claim your guild');
+    // The side nav drops the guild block: a guildless character has Recruiting guilds alone.
+    await expect(page.getByTestId('nav-guild')).toHaveCount(0);
+    await expect(
+      page.getByTestId('primary-nav').getByRole('link', { name: 'Recruiting guilds', exact: true }),
+    ).toHaveAttribute('href', '/guild');
     // The landing does not send a guildless character back to the account's guild.
     await expect(page.locator('[data-site-header][data-session-guild="null"]')).toHaveCount(1);
     await expect(page).toHaveURL(/\/guild$/);
   });
 
-  test('a guild the visitor looked up stays put while the Guild menu follows', async ({ page }) => {
+  test('a guild the visitor looked up stays put while the nav guild follows', async ({ page }) => {
     await stubAccount(page);
     await storePointer(page, armoryPointer(BOW));
     await page.goto(`${LOOKED_UP_PATH}#roster`);
@@ -127,7 +130,7 @@ test.describe('guild and character pages follow the header selector', () => {
 
     await choose(page, IRONHIDE);
 
-    await expect(page.getByTestId('site-panel-row-roster')).toHaveAttribute(
+    await expect(page.getByTestId('nav-guild').locator('[data-guild-page="roster"]')).toHaveAttribute(
       'href',
       '/guild/us/hardcore/iron-vanguard#roster',
     );

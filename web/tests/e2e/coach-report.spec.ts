@@ -31,8 +31,8 @@ const DESKTOP = { width: 1280, height: 800 };
  *  The logs and reports spec (2026-11-07 section 6.1) puts the answer, the tab strip and the report bar
  *  above every tab, so the budget is the 800 px screen less an 80 px margin, no longer 640. */
 const FOLD_Y = 720;
-/** Spec 3.2 and 7: the phone strip's reserve by entitlement. */
-const STRIP_PHONE_PX = { premium: 52, free: 88 } as const;
+/** Spec 3.2 and 7: the phone strip's reserve. */
+const STRIP_PHONE_PX = 52;
 /** Where each anchor kind's chip lands in the report. */
 const LANDS: Readonly<Record<CoachAnchorKind, RegExp>> = {
   cast: /tab=casts/,
@@ -65,36 +65,9 @@ async function cardBottom(page: Page): Promise<number> {
     .evaluate((node) => node.getBoundingClientRect().bottom + window.scrollY);
 }
 
-test.describe('free owner', () => {
-  /** The teaser's count, read from the coach's own output rather than restated. */
-  const SEVERAL = coachFixture<{ finding_count: number }>('fury-teaser-several').finding_count;
-  test('the several teaser counts more than one finding', () => {
-    expect(SEVERAL).toBeGreaterThan(1);
-  });
+test.describe('owner', () => {
   test.beforeEach(async ({ page }) => {
-    await signInAs(page, 'free');
-    await routeCoach(page, STATES['teaser-several']);
-  });
-
-  test('opening the panel shows the teaser only', async ({ page }) => {
-    await page.goto(ROWS_URL);
-    await page.getByTestId('coach-row-open').click();
-    await expect(page).toHaveURL(/tab=coach/);
-    await expect(page.getByTestId('coach-teaser-count')).toHaveText(
-      fill(coachCopy.teaserCount, { n: SEVERAL }),
-    );
-    await expect(page.getByTestId('coach-teaser-first')).toHaveText(
-      fill(coachCopy.teaserFirst, { title: FIX_FIRST_TITLE }),
-    );
-    await expect(page.getByTestId('coach-title')).toHaveText(fill(coachCopy.titleModel, { Spec: 'Fury' }));
-
-    await expect(page.getByTestId('coach-review-body')).toHaveCount(0);
-  });
-});
-
-test.describe('Premium owner', () => {
-  test.beforeEach(async ({ page }) => {
-    await signInAs(page, 'premium');
+    await signInAs(page, 'owner');
   });
 
   test('the row line is the Fix first title, read-only, and opens the Coach tab', async ({ page }) => {
@@ -271,7 +244,7 @@ test.describe('Premium owner', () => {
 
   test('a healer reads their own review and the healing anchor', async ({ page }) => {
     const answer = coachFixture('holy-model');
-    await signInAs(page, 'premium', ['sunwick']);
+    await signInAs(page, 'owner', ['sunwick']);
     await routeCoach(page, STATES.healer);
     await openPanel(page, PANEL_URL(GUID.sunwick));
     await expect(page.getByTestId('coach-title')).toHaveText(fill(coachCopy.titleModel, { Spec: 'Holy' }));
@@ -289,17 +262,13 @@ test.describe('Premium owner', () => {
     await page.unrouteAll({ behavior: 'ignoreErrors' });
   });
 
-  test('the phone strip holds its reserve by entitlement: 52 px Premium, 88 px free', async ({ browser }) => {
-    for (const kind of ['premium', 'free'] as const) {
-      const page = await browser.newPage({ viewport: PHONE });
-      await signInAs(page, kind);
-      await routeCoach(page, STATES[kind === 'premium' ? 'ready-model' : 'teaser-several']);
-      await page.goto(ROWS_URL);
-      const line = page.getByTestId('coach-row-line');
-      await expect(line).toBeVisible();
-      expect(Math.round((await line.boundingBox())!.height)).toBe(STRIP_PHONE_PX[kind]);
-      await page.close();
-    }
+  test('the phone strip holds its 52 px reserve', async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await routeCoach(page, STATES['ready-model']);
+    await page.goto(ROWS_URL);
+    const line = page.getByTestId('coach-row-line');
+    await expect(line).toBeVisible();
+    expect(Math.round((await line.boundingBox())!.height)).toBe(STRIP_PHONE_PX);
   });
 
   test('axe finds nothing, and no control is under 44 px at 360', async ({ page }) => {
