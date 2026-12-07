@@ -111,12 +111,7 @@
       {/snippet}
     </Row>
     {#if claimPending}
-      <Row
-        title={claimHandoffCopy.claimPendingYours(guild.name)}
-        open
-        wrapTrail
-        testid="account-guild-claim"
-      >
+      <Row title={claimHandoffCopy.claimPendingYours(guild.name)} open wrapTrail testid="account-guild-claim">
         {#snippet trail()}
           {#if claimLink !== null}
             <button

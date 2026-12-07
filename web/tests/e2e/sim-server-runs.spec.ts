@@ -169,7 +169,6 @@ test('a failed run says why and offers no Run again: the web never starts a serv
   expect(stub.rerunRequests).toHaveLength(0);
 });
 
-
 for (const route of ['/sim/simfixtureab', '/sim/specs']) {
   test(`a payer on ${route} never reads the server list`, async ({ page }) => {
     await stubSignedIn(page, true);

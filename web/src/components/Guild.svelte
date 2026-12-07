@@ -186,8 +186,7 @@
   let showContestConfirm = $state(false);
 
   let myGuildMembership = $state<
-    | (Pick<MeGuild, 'claim'> & { rank: string; verified: boolean; can: string[] })
-    | null
+    (Pick<MeGuild, 'claim'> & { rank: string; verified: boolean; can: string[] }) | null
   >(null);
   let myCharacterKeys = $state<Set<string>>(new Set());
   /** The site's own record of each of the account's characters' spec (`/v1/me`), by character key: the

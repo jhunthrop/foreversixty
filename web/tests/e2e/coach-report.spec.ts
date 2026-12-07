@@ -87,7 +87,7 @@ test.describe('free owner', () => {
       fill(coachCopy.teaserFirst, { title: FIX_FIRST_TITLE }),
     );
     await expect(page.getByTestId('coach-title')).toHaveText(fill(coachCopy.titleModel, { Spec: 'Fury' }));
-    
+
     await expect(page.getByTestId('coach-review-body')).toHaveCount(0);
   });
 });

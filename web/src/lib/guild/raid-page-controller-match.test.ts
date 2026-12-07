@@ -63,7 +63,6 @@ describe('Match this log', () => {
     });
     stop();
   });
-
 });
 
 describe('Not this log', () => {
@@ -96,7 +95,6 @@ describe('Not this log', () => {
     expect(c.raid?.match).toBeNull();
     stop();
   });
-
 });
 
 describe('the live region', () => {

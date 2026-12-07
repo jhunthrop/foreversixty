@@ -65,9 +65,7 @@
     {/each}
   </ol>
   <div class="flex flex-col gap-3 pt-4 md:flex-row md:flex-wrap [&>*]:max-md:w-full">
-    <Button tone="primary" href={setupHref} testid="guild-claim-next-setup"
-      >{setupCopy.claim.start}</Button
-    >
+    <Button tone="primary" href={setupHref} testid="guild-claim-next-setup">{setupCopy.claim.start}</Button>
     <Button tone="ghost" href={`${guildBase}#roster`} testid="guild-claim-next-roster"
       >{guildClaimCopy.nextRoster}</Button
     >

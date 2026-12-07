@@ -72,7 +72,6 @@ describe('the attendance fix', () => {
     expect(c.night.fixLines[KEY]).toBe(attendanceCopy.errors.rows);
     stop();
   });
-
 });
 
 describe('Post to Discord', () => {

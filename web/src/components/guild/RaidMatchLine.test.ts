@@ -19,12 +19,7 @@ interface Options {
   how?: 'auto' | 'hand';
 }
 
-function html({
-  officer = false,
-  confirming = false,
-  viewer = CHICAGO,
-  how = 'auto',
-}: Options = {}): string {
+function html({ officer = false, confirming = false, viewer = CHICAGO, how = 'auto' }: Options = {}): string {
   return render(RaidMatchLine, {
     props: {
       match: raidMatch({ how }),

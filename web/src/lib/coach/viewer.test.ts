@@ -16,7 +16,9 @@ describe('viewerFromMe', () => {
     expect(viewerFromMe(null)).toBe(SIGNED_OUT_VIEWER);
   });
   it('reads officer from a verified officer rank in a guild, with no plan', () => {
-    const viewer = viewerFromMe(me({ guilds: [{ id: 2, name: 'OLYMPUS XXVII', rank: 'officer', verified: true }] as Me['guilds'] }));
+    const viewer = viewerFromMe(
+      me({ guilds: [{ id: 2, name: 'OLYMPUS XXVII', rank: 'officer', verified: true }] as Me['guilds'] }),
+    );
     expect(viewer).toMatchObject({ signedIn: true, officer: true });
     expect(viewer).not.toHaveProperty('premium');
   });
@@ -60,7 +62,9 @@ describe('coachTabListed', () => {
     expect(coachTabListed(viewerFromMe(me()), [{ name: 'Simfury' }])).toBe(false);
   });
   it('lists for an officer', () => {
-    const officer = viewerFromMe(me({ guilds: [{ id: 2, name: 'OLYMPUS XXVII', rank: 'officer', verified: true }] as Me['guilds'] }));
+    const officer = viewerFromMe(
+      me({ guilds: [{ id: 2, name: 'OLYMPUS XXVII', rank: 'officer', verified: true }] as Me['guilds'] }),
+    );
     expect(coachTabListed(officer, [{ name: 'Simfury' }])).toBe(true);
   });
   it('hides from the signed-out', () => {

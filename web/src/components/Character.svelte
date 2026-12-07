@@ -464,21 +464,13 @@
             </Row>
           {/each}
           {#if own !== null && scored}
-            <CharacterOwnerSections
-              path={resolved}
-              fights={data.history.length}
-              inPanel
-            />
+            <CharacterOwnerSections path={resolved} fights={data.history.length} inPanel />
           {/if}
         </Section></Ordered
       >
     {/if}
     {#if own !== null && scored && data.best.length === 0}
-      <Ordered order={5} span
-        ><CharacterOwnerSections
-          path={resolved}
-          fights={data.history.length}
-        /></Ordered
+      <Ordered order={5} span><CharacterOwnerSections path={resolved} fights={data.history.length} /></Ordered
       >
     {/if}
   </Page>

@@ -160,12 +160,8 @@
     'loading-engine': copy.bar.loadingEngine,
     disabled: copy.bar.runSim,
   };
-  const primaryTone = $derived(
-    primary === 'stop' || primary === 'loading-engine' ? 'secondary' : 'primary',
-  );
-  const primaryDisabled = $derived(
-    primary === 'loading-engine' || primary === 'disabled',
-  );
+  const primaryTone = $derived(primary === 'stop' || primary === 'loading-engine' ? 'secondary' : 'primary');
+  const primaryDisabled = $derived(primary === 'loading-engine' || primary === 'disabled');
 </script>
 
 <ControlBar

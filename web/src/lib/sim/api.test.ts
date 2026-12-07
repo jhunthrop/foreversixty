@@ -264,7 +264,11 @@ describe('caching through query.ts', () => {
 describe('engine version', () => {
   it('is what a saved request carries', async () => {
     await saveSim(
-      { ...fixtureResult, sim_id: undefined, request: { ...fixtureResult.request, engine_version: ENGINE_VERSION } },
+      {
+        ...fixtureResult,
+        sim_id: undefined,
+        request: { ...fixtureResult.request, engine_version: ENGINE_VERSION },
+      },
       TEST_API,
     );
     const sent = api.lastBody() as { request: { engine_version: string } };

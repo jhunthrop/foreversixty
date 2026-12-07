@@ -140,9 +140,7 @@ export async function stubGuildDiscord(
   await page.route(`**/v1/guilds/${region}/${ruleset}/the-last-watch`, (route) =>
     route.fulfill(envelope({ guild: SETTINGS_GUILD, progression: [], roster_best: [], reports: [] })),
   );
-  await page.route('**/v1/me', (route) =>
-    route.fulfill(envelope(meAsGuildOfficer(CLAIM_HOLDER_CAN).data)),
-  );
+  await page.route('**/v1/me', (route) => route.fulfill(envelope(meAsGuildOfficer(CLAIM_HOLDER_CAN).data)));
   await page.route(`**/v1/guilds/${id}/home`, (route) =>
     route.fulfill(envelope({ viewer: { officer_tools: options.officerTools ?? true } })),
   );

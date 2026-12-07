@@ -5,10 +5,7 @@ import { rowLineFor } from '../../lib/coach/row-line';
 import type { StripPhase } from '../../lib/coach/row-line';
 import CoachRowStrip from './CoachRowStrip.svelte';
 
-const props = (
-  answer: Parameters<typeof rowLineFor>[0],
-  phase: StripPhase = 'line',
-) => ({
+const props = (answer: Parameters<typeof rowLineFor>[0], phase: StripPhase = 'line') => ({
   phase,
   line: rowLineFor(answer),
   href: '?fight=3&tab=coach&source=P-1',

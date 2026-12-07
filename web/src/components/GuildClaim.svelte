@@ -383,10 +383,7 @@
                 </div>
               {/if}
             {:else if !eligible}
-              <ClaimMemberHandoff
-                {guildName}
-                url={claimLinkFor(path, claimOrigin)}
-              />
+              <ClaimMemberHandoff {guildName} url={claimLinkFor(path, claimOrigin)} />
             {/if}
             {@render contestOffer()}
           {/if}

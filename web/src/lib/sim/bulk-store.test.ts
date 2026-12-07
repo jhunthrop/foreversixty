@@ -4,12 +4,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createFakeEngine } from '../../fixtures/sim/engine-fake';
 import { createFakeWorker } from '../../test-support/fake-worker';
-import {
-  createSimApi,
-  FIXTURE_DATA_BUILD,
-  NEW_SIM_ID,
-  TEST_API,
-} from '../../test-support/sim-api';
+import { createSimApi, FIXTURE_DATA_BUILD, NEW_SIM_ID, TEST_API } from '../../test-support/sim-api';
 import { createBulkStore, MODE_OF_TOOL, TOOLS } from './bulk-store.svelte';
 import { validateBulk } from './candidates';
 import { bulkCopy, simCopy, weightsUnsupportedSpec } from './copy';
@@ -507,7 +502,6 @@ describe('stopping', () => {
     expect(s.message).toBe(simCopy.stopped);
     s.dispose();
   });
-
 });
 
 describe('the droptimizer’s sources', () => {

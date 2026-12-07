@@ -68,14 +68,7 @@
   {:else if drop !== null}
     {#if drop.award !== null}
       <p class="text-muted pb-1 text-[13px]" data-testid="guild-loot-closed">{CLOSED_LINE}</p>
-      <DecisionRow
-        decision={drop.award}
-        {build}
-        {shipsIcon}
-        {timeZone}
-        {onUndo}
-        undoDisabled={busy}
-      />
+      <DecisionRow decision={drop.award} {build} {shipsIcon} {timeZone} {onUndo} undoDisabled={busy} />
     {/if}
     {#each drop.candidates as candidate (candidate.character_key)}
       <LootCandidate

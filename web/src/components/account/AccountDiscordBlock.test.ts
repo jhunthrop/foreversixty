@@ -57,7 +57,6 @@ const isOn = (body: string, testid: string): boolean => tagOf(body, testid).incl
 const isDisabled = (body: string, testid: string): boolean => tagOf(body, testid).includes('disabled=""');
 
 describe('AccountDiscordBlock', () => {
-
   it.each([true, false])('off (no notifications key, entitled %s): renders nothing at all', (entitled) => {
     const { notifications: _omitted, ...bare } = meWith(entitled, { discord: null });
     expect(text(html(bare)).trim()).toBe('');
@@ -299,7 +298,6 @@ describe('connect state', () => {
   it('uses no Discord branding', () => {
     expect(body).not.toMatch(/blurple|5865f2|<img/i);
   });
-
 });
 
 describe('connect state, status line', () => {

@@ -110,9 +110,7 @@
       ? '/login'
       : `/login?next=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`,
   );
-  const historyHref = $derived(
-    pick.ownKey !== null ? `/character/${pick.ownKey}#coach` : null,
-  );
+  const historyHref = $derived(pick.ownKey !== null ? `/character/${pick.ownKey}#coach` : null);
 </script>
 
 <!-- The tab's reserve (640 px desktop, 420 px phone) lives here, not on the card: a one-line

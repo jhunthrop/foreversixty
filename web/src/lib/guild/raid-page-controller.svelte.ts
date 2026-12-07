@@ -392,7 +392,7 @@ export class RaidPageController {
       this.editing = false;
       return { ok: true };
     } catch (thrown) {
-        return submitRefusal(thrown);
+      return submitRefusal(thrown);
     }
   };
 }

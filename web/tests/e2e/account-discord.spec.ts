@@ -9,10 +9,7 @@
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import {
-  DISCORD_NAME_LIMIT,
-  notificationsCopy as copy,
-} from '../../src/lib/account/notifications-copy';
+import { DISCORD_NAME_LIMIT, notificationsCopy as copy } from '../../src/lib/account/notifications-copy';
 import { RECENT, routeRecent } from './support/coach-stubs';
 import { gotoHydrated } from './support/hydrated';
 import {
@@ -130,7 +127,6 @@ test.describe('paste form', () => {
     const fieldTop = (await input(page).boundingBox())?.y ?? 0;
     expect(lastStepTop).toBeLessThan(fieldTop);
   });
-
 });
 
 test.describe('saved webhook', () => {

@@ -72,9 +72,7 @@ export class AssignmentActions {
       const field = thrown instanceof GuildApiError ? thrown.fields?.character_keys : undefined;
       this.slotLine = {
         slot,
-        message:
-          field ??
-          this.host.failedLine(thrown, assignmentsCopy.saveFailed),
+        message: field ?? this.host.failedLine(thrown, assignmentsCopy.saveFailed),
       };
       return false;
     } finally {

@@ -61,13 +61,7 @@ describe('discordHintState (spec 4.1 precedence)', () => {
   });
 
   it('has a floor for every hint state, and none for none', () => {
-    expect(Object.keys(DISCORD_FLOORS).sort()).toEqual([
-      'connect',
-      'form',
-      'none',
-      'off',
-      'saved',
-    ]);
+    expect(Object.keys(DISCORD_FLOORS).sort()).toEqual(['connect', 'form', 'none', 'off', 'saved']);
     expect(DISCORD_FLOORS.none).toEqual({ lg: 0, stack: 0 });
     for (const state of ['connect', 'form', 'saved', 'off'] as const) {
       expect(DISCORD_FLOORS[state].lg).toBeGreaterThan(0);

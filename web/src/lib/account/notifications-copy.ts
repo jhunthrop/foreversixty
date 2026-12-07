@@ -147,5 +147,4 @@ export const notificationsCopy = {
   switchedOff: 'Switched off after 5 failed posts in a row.',
   lastError: (error: string): string => `Last error from Discord: ${withFullStop(shortenDiscordText(error))}`,
   switchedOffFix: 'Fixed it in Discord? Test and switch on. If the webhook is gone, make a new one.',
-
 } as const;

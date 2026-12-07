@@ -79,7 +79,6 @@
     joined === null && signedIn && (!alreadyIn || peek?.joins_as?.on_roster === true),
   );
 
-
   async function onJoin(): Promise<void> {
     busy = true;
     error = '';

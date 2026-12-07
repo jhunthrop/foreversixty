@@ -6,13 +6,7 @@
 import { invalidate } from '../data/query';
 import { API_BASE_URL } from '../planner/config';
 import { listMySims, markSimSeen } from './api';
-import {
-  POLL_INTERVAL_MS,
-  hasInFlight,
-  markLive,
-  newlyFinished,
-  withSeen,
-} from './server-runs-poll';
+import { POLL_INTERVAL_MS, hasInFlight, markLive, newlyFinished, withSeen } from './server-runs-poll';
 import type { SimListRow } from './types';
 
 /** Every `mine=1` list shares this prefix; the same one saveSim clears after a save. */

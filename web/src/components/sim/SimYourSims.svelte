@@ -59,7 +59,6 @@
   /** Each run against the run of its setup before it, from every row read, not only the shown five. */
   const deltas = $derived(runDeltas(rows ?? []));
   const signed = (delta: number): string => `${delta >= 0 ? '+' : '−'}${oneDecimal(Math.abs(delta))}`;
-
 </script>
 
 <!-- The header's "finished" line links here (/sim#server-runs). -->

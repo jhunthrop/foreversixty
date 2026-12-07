@@ -4,13 +4,7 @@ import creators from '../../../tests/e2e/fixtures/creators/creators.json';
 import me from '../../../tests/e2e/fixtures/creators/me.json';
 import page from '../../../tests/e2e/fixtures/creators/statements.json';
 import requests from '../../../tests/e2e/fixtures/creators/requests.json';
-import {
-  adminCreatorsCopy,
-  applyCopy,
-  creatorStatsCopy,
-  payoutsCopy,
-  programCopy,
-} from './copy';
+import { adminCreatorsCopy, applyCopy, creatorStatsCopy, payoutsCopy, programCopy } from './copy';
 import { emptyForm, formFromCreator, formFromRequest, inputFromForm } from './form';
 import {
   canApprove,

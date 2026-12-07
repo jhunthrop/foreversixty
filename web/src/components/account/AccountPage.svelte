@@ -346,7 +346,6 @@
       session.refresh();
     });
   };
-
 </script>
 
 <div class="flex flex-col" data-testid="account">

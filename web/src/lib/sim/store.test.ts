@@ -1,11 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeEngine } from '../../fixtures/sim/engine-fake';
-import {
-  FIXTURE_BUILD_ID,
-  createSimApi,
-  envelope,
-} from '../../test-support/sim-api';
+import { FIXTURE_BUILD_ID, createSimApi, envelope } from '../../test-support/sim-api';
 import { simCopy } from './copy';
 import { withPreset, withTargets, type BuffPresetId } from './settings';
 import { createSimStore } from './store.svelte';
@@ -298,7 +294,6 @@ describe('createSimStore', () => {
       expect(sim.buildRequest()?.preset).toBe('bare');
       await sim.run();
       expect(sent.map(presetOf)).toContain('bare');
-
     });
 
     // Round 10 (owner ruling 6): "Apply to the page" rebuilt the lists as Custom and dropped
@@ -315,7 +310,6 @@ describe('createSimStore', () => {
       expect(sim.buildRequest()?.preset).toBe('bare');
       await sim.run();
       expect(sent.map(presetOf).at(-1)).toBe('bare');
-
 
       await sim.applyRequest({ ...request, preset: 'raid' });
       expect(sim.buildRequest()?.preset).toBe('raid');

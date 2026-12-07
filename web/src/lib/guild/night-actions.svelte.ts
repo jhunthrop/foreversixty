@@ -69,10 +69,7 @@ export class NightActions {
       this.host.applyRaid(fresh);
       return true;
     } catch (thrown) {
-      this.setLine(
-        characterKey,
-        this.host.failedLine(thrown, attendanceCopy.errors.rows),
-      );
+      this.setLine(characterKey, this.host.failedLine(thrown, attendanceCopy.errors.rows));
       return false;
     } finally {
       this.setFixing(characterKey, undefined);

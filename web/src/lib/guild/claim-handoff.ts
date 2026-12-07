@@ -19,7 +19,10 @@ export const claimHandoffCopy = {
 } as const;
 
 /** The guild's claim page on the site. */
-export function claimLinkFor(path: Pick<CharacterPath, 'region' | 'ruleset' | 'slug'>, origin = SITE_ORIGIN): string {
+export function claimLinkFor(
+  path: Pick<CharacterPath, 'region' | 'ruleset' | 'slug'>,
+  origin = SITE_ORIGIN,
+): string {
   return `${origin}/guild/${path.region}/${path.ruleset}/${encodeURIComponent(path.slug)}/claim`;
 }
 

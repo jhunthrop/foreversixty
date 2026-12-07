@@ -121,12 +121,14 @@
 
   // A step this page has no words for (one an older API still sends) is left out.
   const items = $derived(
-    (setup?.steps ?? []).filter((s) => Object.hasOwn(setupCopy.titles, s.key)).map((s, i) => ({
-      key: s.key,
-      n: i + 1,
-      mark: stepMark(s.state, s.key === next),
-      title: setupCopy.titles[s.key],
-    })),
+    (setup?.steps ?? [])
+      .filter((s) => Object.hasOwn(setupCopy.titles, s.key))
+      .map((s, i) => ({
+        key: s.key,
+        n: i + 1,
+        mark: stepMark(s.state, s.key === next),
+        title: setupCopy.titles[s.key],
+      })),
   );
   const stepOf = (key: string): SetupStep | undefined => setup?.steps.find((s) => s.key === key);
 </script>

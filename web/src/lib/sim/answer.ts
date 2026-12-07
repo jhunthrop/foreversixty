@@ -16,19 +16,11 @@ import type { Estimate, SimResult } from './types';
 
 export type AnswerTone = 'gold' | 'strong' | 'muted';
 
-export type PrimaryAction =
-  'run' | 'run-again' | 'try-again' | 'stop' | 'loading-engine' | 'disabled';
+export type PrimaryAction = 'run' | 'run-again' | 'try-again' | 'stop' | 'loading-engine' | 'disabled';
 
 export interface AnswerModel {
   /** Which state, for the page's test hooks and its actions. */
-  state:
-    | 'none'
-    | 'not-simulated'
-    | 'loading-engine'
-    | 'running'
-    | 'stopped'
-    | 'failed'
-    | 'result';
+  state: 'none' | 'not-simulated' | 'loading-engine' | 'running' | 'stopped' | 'failed' | 'result';
   label: string;
   figure?: { value: string; tone: AnswerTone; unit: boolean };
   /** The first caption; `bold` is its lead (the band), drawn in --color-text. */

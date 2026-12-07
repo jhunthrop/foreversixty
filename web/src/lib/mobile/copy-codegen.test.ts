@@ -139,7 +139,10 @@ describe('mobile copy codegen', () => {
   });
 
   it("never words a plan: no app string says 'Premium'", () => {
-    const app = JSON.parse(readFileSync('../apps/shared/copy/en.json', 'utf8')).strings as Record<string, unknown>;
+    const app = JSON.parse(readFileSync('../apps/shared/copy/en.json', 'utf8')).strings as Record<
+      string,
+      unknown
+    >;
     const offenders = Object.entries(app)
       .filter(([, value]) => /premium/i.test(JSON.stringify(value)))
       .map(([key]) => key);

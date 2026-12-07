@@ -38,7 +38,6 @@ describe('Set up the guild', () => {
     expect(primaries(body)).toBe(1);
     expect(body).toContain(`href="${BASE.setupHref}"`);
   });
-
 });
 
 describe('sign-in', () => {
