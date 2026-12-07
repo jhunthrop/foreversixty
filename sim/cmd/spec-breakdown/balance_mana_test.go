@@ -8,7 +8,7 @@ import (
 
 // A bare-band Balance druid has no Innervate below 40 and no consumables,
 // and its Starfire filler spent half of a 180 s fight out of mana (about 90 s
-// at band 30). Improved Wrath halves Wrath's cost and cast time, so the
+// at band 30). Starlight Wrath halves Wrath's cost and cuts its cast time, so the
 // rotation falls back to Wrath while the pool is behind the fight's pace and
 // Innervate is cooling down.
 func TestBareBalanceDruidsDoNotSpendHalfTheFightOutOfMana(t *testing.T) {

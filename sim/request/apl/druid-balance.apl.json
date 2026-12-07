@@ -112,7 +112,7 @@
       }
     },
     {
-      "notes": "When Moonfire is not ticking on the target. With Improved Moonfire and Nature's Splendor it is worth its global.",
+      "notes": "When Moonfire is not ticking on the target. With Moon and Stars and Nature's Splendor it is worth its global.",
       "action": {
         "condition": {
           "not": {
@@ -193,7 +193,7 @@
       }
     },
     {
-      "notes": "Before Starfire at 20 it is your filler; from 20 only while your mana is behind the fight, and from 40 only while Innervate is on cooldown. With Improved Wrath it is quick and cheap, and once Starfire arrives it costs a fraction of a Starfire's mana for half the cast, so you keep casting instead of running dry.",
+      "notes": "Before Starfire at 20 it is your filler; from 20 only while your mana is behind the fight, and from 40 only while Innervate is on cooldown. With Starlight Wrath it is quick and cheap, and once Starfire arrives it costs a fraction of a Starfire's mana for half the cast, so you keep casting instead of running dry.",
       "action": {
         "condition": {
           "or": {

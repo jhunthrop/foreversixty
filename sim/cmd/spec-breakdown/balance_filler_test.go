@@ -43,7 +43,7 @@ func TestBalanceBelowTwentyCastsWrathWhileManaIsAhead(t *testing.T) {
 			}
 		}
 	}
-	// Wrath is a 1.5 s cast with Improved Wrath 5/5: about 35 fit in 60 s
+	// Wrath is a 1.5 s cast with Starlight Wrath 5/5: about 35 fit in 60 s
 	// beside the Moonfires. The idle card cast three.
 	if wraths < 30 {
 		t.Errorf("level 14, 60 s with mana ahead: %.1f Wraths cast, want at least 30 (the card idles while mana is ahead)", wraths)

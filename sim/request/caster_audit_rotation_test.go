@@ -201,7 +201,7 @@ func TestShadowCastsDarkSacrificeWhenManaIsBehind(t *testing.T) {
 }
 
 // Sim audit round 13: Balance opens like the other casters, with a Wrath
-// timed to finish on the pull (1.5 s with Improved Wrath 5/5, then its
+// timed to finish on the pull (1.5 s with Starlight Wrath 5/5, then its
 // flight), instead of starting its first cast at the pull.
 func TestBalanceOpensWithAPrePullWrath(t *testing.T) {
 	const wrathRank8 = 9912
