@@ -7,7 +7,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	simapi "github.com/jhunthrop/foreversixty/sim/api"
@@ -32,18 +31,12 @@ func TestTheSimulatorRoutesAreMountedWhenTheServiceIs(t *testing.T) {
 	}
 }
 
-// fakeJobRunner and fakeEntitlementer are the minimum a sims.Service
+// fakeJobRunner and planNothing are the minimum a sims.Service
 // needs to mount POST /v1/sims/run at all - the one route whose
 // registration depends on runtime state rather than always being there.
 type fakeJobRunner struct{}
 
 func (fakeJobRunner) Run(context.Context, ...string) error { return nil }
-
-type fakeEntitlementer struct{}
-
-func (fakeEntitlementer) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	return false, entitlements.ReasonNoPlan, nil
-}
 
 // planNothing satisfies sims.Planner for the mount check, which never
 // plans anything.
@@ -55,8 +48,8 @@ func (planNothing) Plan(context.Context, simapi.SimRequest) (simapi.PlanSummary,
 
 // TestTheSaveMineAndRunRoutesAreMounted rounds out the mount check
 // above: POST /v1/sims and GET /v1/sims are always there, and POST
-// /v1/sims/run only when the service carries a job runner and an
-// accounts reader. A POST to an unmounted path is a 404 the rest of
+// /v1/sims/run only when the service carries a job runner and a
+// planner. A POST to an unmounted path is a 404 the rest of
 // this suite could not otherwise tell apart from a 405 or a session
 // check running.
 func TestTheSaveMineAndRunRoutesAreMounted(t *testing.T) {
@@ -81,22 +74,22 @@ func TestTheSaveMineAndRunRoutesAreMounted(t *testing.T) {
 	w = httptest.NewRecorder()
 	h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/v1/sims/run", strings.NewReader("{}")))
 	if w.Code != http.StatusNotFound {
-		t.Errorf("POST /v1/sims/run status %d, want 404 without Jobs and Accounts", w.Code)
+		t.Errorf("POST /v1/sims/run status %d, want 404 without Jobs and a Planner", w.Code)
 	}
 
 	w = httptest.NewRecorder()
 	h.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/v1/sims/abcdefghijkl/rerun", strings.NewReader("{}")))
 	if w.Code != http.StatusNotFound {
-		t.Errorf("POST /v1/sims/{id}/rerun status %d, want 404 without Jobs and Accounts", w.Code)
+		t.Errorf("POST /v1/sims/{id}/rerun status %d, want 404 without Jobs and a Planner", w.Code)
 	}
 
 	withRun := NewRouter(Deps{Version: "test", Sims: &sims.Service{
-		Jobs: fakeJobRunner{}, Accounts: fakeEntitlementer{}, Planner: planNothing{},
+		Jobs: fakeJobRunner{}, Planner: planNothing{},
 	}})
 	w = httptest.NewRecorder()
 	withRun.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/v1/sims/run", strings.NewReader("{}")))
 	if w.Code == http.StatusNotFound {
-		t.Error("POST /v1/sims/run is not mounted when Jobs and Accounts are both set")
+		t.Error("POST /v1/sims/run is not mounted when Jobs and a Planner are both set")
 	}
 }
 

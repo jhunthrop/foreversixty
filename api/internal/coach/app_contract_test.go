@@ -35,8 +35,6 @@ func TestAppContractCoachNight(t *testing.T) {
 	at := capsNow.Add(-24 * time.Hour)
 	f.rate(t, f.furyKey, 1, at)
 	contract.AssertFixture(t, "coach.night", f.raw(t, user(f.premium), f.nightPath(), http.StatusOK), contract.Options{})
-	contract.AssertFixture(t, "coach.night.error-premium-required",
-		f.raw(t, user(f.freeOwner), f.nightPath(), http.StatusForbidden), contract.Options{})
 }
 
 func TestAppContractCoachFight(t *testing.T) {

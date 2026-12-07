@@ -17,7 +17,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 // fakeGateway is Stripe in memory: accounts, invoices, refunds and transfers.
@@ -150,7 +149,7 @@ func newHarness(t *testing.T) *harness {
 		}
 	}
 	h := &harness{t: t, pool: pool, gw: newFakeGateway(), now: at("2026-12-09T12:00:00Z"), logs: &bytes.Buffer{}}
-	h.svc = &Service{Store: &Store{Pool: pool}, Entitlements: &entitlements.Store{Pool: pool}, Gateway: h.gw,
+	h.svc = &Service{Store: &Store{Pool: pool}, Gateway: h.gw,
 		PublicBaseURL: "https://foreversixty.gg", PayoutsEnabled: true,
 		Log: slog.New(slog.NewTextHandler(h.logs, nil)), Now: func() time.Time { return h.now }}
 	h.mux = http.NewServeMux()

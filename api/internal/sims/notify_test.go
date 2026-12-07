@@ -1,22 +1,14 @@
 package sims
 
 import (
-	"context"
 	"errors"
 	"testing"
 
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/sim/runner"
 )
 
 const hookURL = "https://discord.com/api/webhooks/1/token"
-
-type allowAll struct{}
-
-func (allowAll) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	return true, entitlements.ReasonEntitled, nil
-}
 
 // withWebhook saves a webhook for the harness owner and returns the
 // deliverer and the poster that records what it sends.
@@ -37,7 +29,7 @@ func (h *harness) withWebhook(t *testing.T) (*notify.Deliverer, *notify.FakePost
 	}
 	poster := &notify.FakePoster{}
 	return &notify.Deliverer{
-		Store: st, Sealer: sealer, Entitlements: allowAll{}, Poster: poster,
+		Store: st, Sealer: sealer, Poster: poster,
 		PublicBaseURL: "https://foreversixty.gg",
 	}, poster
 }

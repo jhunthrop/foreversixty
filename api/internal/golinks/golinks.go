@@ -60,12 +60,11 @@ type Link struct {
 }
 
 // FunnelRow is one link's funnel: people's clicks (bots apart), the accounts that arrived
-// through it, how many of those linked a character, and how many hold Premium now.
+// through it, and how many of those linked a character.
 type FunnelRow struct {
 	Link
 	Clicks    int64 `json:"clicks"`
 	BotClicks int64 `json:"bot_clicks"`
 	SignIns   int64 `json:"sign_ins"`
 	Linked    int64 `json:"linked"`
-	Premium   int64 `json:"premium"`
 }

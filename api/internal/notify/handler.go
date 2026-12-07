@@ -13,7 +13,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/copygen"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 )
 
@@ -38,19 +37,11 @@ var (
 	errMissingEvents = errors.New("notify: all three event keys are required")
 )
 
-// Entitlementer answers whether an account may use a feature. It has the
-// shape sims.Entitlementer has (entitlements.Store satisfies both); it is
-// declared here because sims will import this package for its own posts.
-type Entitlementer interface {
-	Can(ctx context.Context, userID int64, feature entitlements.Feature) (bool, entitlements.Reason, error)
-}
-
 // Service serves the notification routes and answers /v1/me's block.
 type Service struct {
-	Store        *Store
-	Sealer       *Sealer
-	Entitlements Entitlementer
-	Poster       Poster
+	Store  *Store
+	Sealer *Sealer
+	Poster Poster
 	// OAuth is the Discord application's OAuth; nil leaves the one-click
 	// connect off (no routes, connect false in /v1/me).
 	OAuth OAuthClient
@@ -82,12 +73,12 @@ func Mount(mux *http.ServeMux, s *Service) {
 }
 
 // DiscordBlock implements auth.NotificationsView.
-func (s *Service) DiscordBlock(ctx context.Context, userID int64, entitled bool) (*auth.DiscordBlock, error) {
+func (s *Service) DiscordBlock(ctx context.Context, userID int64) (*auth.DiscordBlock, error) {
 	w, ok, err := s.Store.Get(ctx, userID, KindDiscord)
 	if err != nil || !ok {
 		return nil, err
 	}
-	return blockOf(w, entitled), nil
+	return blockOf(w), nil
 }
 
 type putRequest struct {
@@ -124,9 +115,6 @@ func decodePut(w http.ResponseWriter, r *http.Request) (putRequest, map[EventNam
 func (s *Service) put(w http.ResponseWriter, r *http.Request) {
 	actor := auth.ActorFrom(r.Context())
 	httpx.CachePrivateNoStore(w)
-	if !s.entitled(w, r, actor) {
-		return
-	}
 	req, events, err := decodePut(w, r)
 	if err != nil {
 		httpx.WriteError(w, r, http.StatusBadRequest, "invalid", invalidBodyMessage, nil)
@@ -223,9 +211,6 @@ func (s *Service) remove(w http.ResponseWriter, r *http.Request) {
 func (s *Service) test(w http.ResponseWriter, r *http.Request) {
 	actor := auth.ActorFrom(r.Context())
 	httpx.CachePrivateNoStore(w)
-	if !s.entitled(w, r, actor) {
-		return
-	}
 	hook, url, err := s.openSaved(r.Context(), actor.UserID)
 	if errors.Is(err, ErrNotFound) {
 		httpx.WriteError(w, r, http.StatusNotFound, "not_found", "no webhook is saved", nil)
@@ -287,24 +272,9 @@ func truncateRunes(text string, limit int) string {
 	return text
 }
 
-// entitled reports whether the actor holds the notifications feature, and
-// has already written the refusal when not.
-func (s *Service) entitled(w http.ResponseWriter, r *http.Request, actor auth.Actor) bool {
-	allowed, _, err := s.Entitlements.Can(r.Context(), actor.UserID, entitlements.FeatureNotifications)
-	if err != nil {
-		s.fail(w, r, "premium", err)
-		return false
-	}
-	if !allowed {
-		httpx.WriteError(w, r, http.StatusPaymentRequired, "premium_required",
-			"Discord messages are part of Premium", nil)
-	}
-	return allowed
-}
-
 // answerBlock writes the member's current block as the PUT answer.
 func (s *Service) answerBlock(w http.ResponseWriter, r *http.Request, userID int64) {
-	block, err := s.DiscordBlock(r.Context(), userID, true)
+	block, err := s.DiscordBlock(r.Context(), userID)
 	if err != nil || block == nil {
 		s.fail(w, r, "read block", err)
 		return
@@ -360,13 +330,8 @@ func (s *Service) logOpenFailure(err error) {
 
 // connectedURLToRemove is the URL of the connected webhook to delete from
 // Discord once its row is gone (read first, as the row holds the token). It is
-// empty for a member whose plan has lapsed, who deletes nothing in Discord, and
-// for a pasted webhook, which is never touched.
+// empty for a pasted webhook, which is never touched.
 func (s *Service) connectedURLToRemove(ctx context.Context, userID int64) string {
-	allowed, _, err := s.Entitlements.Can(ctx, userID, entitlements.FeatureNotifications)
-	if err != nil || !allowed {
-		return ""
-	}
 	return s.connectedURL(ctx, userID)
 }
 

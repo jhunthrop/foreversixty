@@ -8,8 +8,6 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
-
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 // ErrNotFound is the answer for a slug no link has.
@@ -85,12 +83,11 @@ func (s *Store) Create(ctx context.Context, l Link) (Link, error) {
 	return l, nil
 }
 
-// funnelSQL is every link's funnel, oldest link first. Premium is the entitlements package's
-// own rule, so the table and the site agree on who holds it.
-var funnelSQL = `
+// funnelSQL is every link's funnel, oldest link first.
+const funnelSQL = `
 	select l.slug, l.target, l.label, l.created_at,
 	  coalesce(c.clicks, 0), coalesce(c.bot_clicks, 0),
-	  coalesce(a.sign_ins, 0), coalesce(a.linked, 0), coalesce(a.premium, 0)
+	  coalesce(a.sign_ins, 0), coalesce(a.linked, 0)
 	from go_links l
 	left join (
 	  select slug, sum(clicks)::bigint as clicks, sum(bot_clicks)::bigint as bot_clicks
@@ -98,8 +95,7 @@ var funnelSQL = `
 	) c on c.slug = l.slug
 	left join (
 	  select u.first_touch_slug as slug, count(*) as sign_ins,
-	    count(*) filter (where exists (select 1 from characters ch where ch.user_id = u.id)) as linked,
-	    count(*) filter (where ` + entitlements.PremiumSQL("u.id") + `) as premium
+	    count(*) filter (where exists (select 1 from characters ch where ch.user_id = u.id)) as linked
 	  from users u where u.first_touch_slug is not null group by u.first_touch_slug
 	) a on a.slug = l.slug
 	order by l.created_at, l.slug`
@@ -115,7 +111,7 @@ func (s *Store) Funnel(ctx context.Context) ([]FunnelRow, error) {
 	for rows.Next() {
 		var r FunnelRow
 		if err := rows.Scan(&r.Slug, &r.Target, &r.Label, &r.CreatedAt,
-			&r.Clicks, &r.BotClicks, &r.SignIns, &r.Linked, &r.Premium); err != nil {
+			&r.Clicks, &r.BotClicks, &r.SignIns, &r.Linked); err != nil {
 			return nil, fmt.Errorf("golinks: funnel: %w", err)
 		}
 		out = append(out, r)

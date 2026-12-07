@@ -78,11 +78,10 @@ func TestReportCountsActivesNewReturningAndRetentionWithoutInternalAccounts(t *t
 	ctx := context.Background()
 	exec(t, s, `insert into users (id, battletag, role, created_at) values
 		(78, 'owner#1', 'admin', '2026-10-01T12:00:00Z'),
-		(99, 'comped#1', 'user', '2026-10-01T12:00:00Z'),
+		(99, 'staff#1', 'admin', '2026-10-01T12:00:00Z'),
 		(1, 'new#1', 'user', '2026-11-13T08:00:00Z'),
 		(2, 'back#1', 'user', '2026-11-02T08:00:00Z'),
 		(3, 'gone#1', 'user', '2026-11-02T09:00:00Z')`)
-	exec(t, s, `insert into entitlements (user_id, plan, source, status) values (99, 'premium', 'grant', 'active')`)
 	exec(t, s, `insert into user_active_days (user_id, day, surfaces, backfilled) values
 		(2, '2026-11-02', 1, true), (3, '2026-11-02', 1, true), (2, '2026-11-03', 1, true),
 		(2, '2026-11-10', 2, false), (78, '2026-11-13', 1, false), (99, '2026-11-13', 2, false),

@@ -91,7 +91,7 @@ func (f *t31) historyPath(cursor string) string {
 	return "/v1/characters/" + f.furyKey + "/coach/history?cursor=" + cursor
 }
 
-func TestNightRoute_PremiumOwnerOnly(t *testing.T) {
+func TestNightRoute_OwnerOnly(t *testing.T) {
 	f := newT31(t)
 	at := capsNow.Add(-24 * time.Hour)
 	f.rate(t, f.furyKey, 1, at)
@@ -104,7 +104,7 @@ func TestNightRoute_PremiumOwnerOnly(t *testing.T) {
 	if m["finding_count"].(float64) < 2 || h.Get("Cache-Control") != "private, no-store" {
 		t.Fatalf("%v %q", m, h.Get("Cache-Control"))
 	}
-	if code, _, body := f.call(t, user(f.freeOwner), f.nightPath()); code != http.StatusForbidden || asMap(t, body)["code"] != codeNoPlan {
+	if code, _, body := f.call(t, user(f.freeOwner), f.nightPath()); code != http.StatusOK || asMap(t, body)["stem"] == "" {
 		t.Fatalf("free owner: %d %v", code, body)
 	}
 	if code, _, body := f.call(t, user(f.stranger), f.nightPath()); code != http.StatusNotFound || asMap(t, body)["code"] != codeNotFound {
@@ -135,27 +135,6 @@ func TestRecent_LastRaidWithin14Days(t *testing.T) {
 	f.rate(t, f.furyKey, 1, capsNow.Add(-15*24*time.Hour))
 	if got := f.recent(t, f.premium)["last_raid"]; got != nil {
 		t.Fatalf("a raid 15 days ago is no last raid: %v", got)
-	}
-}
-
-func TestRecent_FreeGetsCountAndFirstNoReviews(t *testing.T) {
-	f := newT31(t)
-	at := capsNow.Add(-2 * 24 * time.Hour)
-	f.rate(t, f.furyKey, 1, at)
-	f.rate(t, f.furyKey, 2, at.Add(time.Hour))
-	f.seedReviews(t, 3)
-	body := f.recent(t, f.freeOwner)
-	raid := asMap(t, body["last_raid"])
-	first := asMap(t, raid["first"])
-	if first["stem"] == "" || first["of"] != 2.0 || body["pending"] != false {
-		t.Fatalf("%v", body)
-	}
-	one, _ := Night([]NightFight{{FightIndex: 1, Pack: f.pack(t)}})
-	if raid["finding_count"] != float64(2*one.FindingCount) {
-		t.Fatalf("finding_count %v, want twice %d", raid["finding_count"], one.FindingCount)
-	}
-	if reviews, ok := body["reviews"].([]any); !ok || len(reviews) != 0 {
-		t.Fatalf("a free account gets []: %#v", body["reviews"])
 	}
 }
 
@@ -269,19 +248,9 @@ func TestHistory_BadCursorIs400(t *testing.T) {
 	}
 }
 
-func TestHistory_NoPlanIs403(t *testing.T) {
-	f := newT31(t)
-	f.seedReviews(t, 2)
-	code, _, body := f.call(t, user(f.freeOwner), f.historyPath(""))
-	m := asMap(t, body)
-	if code != http.StatusForbidden || m["code"] != codeNoPlan || m["reviews"] != nil {
-		t.Fatalf("%d %v", code, m)
-	}
-}
-
 func TestHistory_NotOwnerIs404(t *testing.T) {
 	f := newT31(t)
-	f.ent.coach[f.stranger] = true
+
 	code, _, body := f.call(t, user(f.stranger), f.historyPath(""))
 	_, _, unknown := f.call(t, user(f.stranger), "/v1/characters/us/normal/nobody/coach/history")
 	if code != http.StatusNotFound || asMap(t, body)["code"] != asMap(t, unknown)["code"] {
@@ -393,13 +362,12 @@ func TestNightLinesFor_FlaggedOrHiddenReportHasNoLines(t *testing.T) {
 
 func TestAnyCoachHolder(t *testing.T) {
 	f := newT31(t)
-	f.rate(t, f.furyKey, 1, capsNow.Add(-time.Hour))
 	if any, err := f.svc.AnyCoachHolder(context.Background(), t30Report); err != nil || any {
-		t.Fatalf("the free owner holds no log_coach: %v %v", any, err)
+		t.Fatalf("no rated owner yet: %v %v", any, err)
 	}
-	f.linkCharacter(t, f.premium, true)
+	f.rate(t, f.furyKey, 1, capsNow.Add(-time.Hour))
 	if any, err := f.svc.AnyCoachHolder(context.Background(), t30Report); err != nil || !any {
-		t.Fatalf("the premium owner holds it: %v %v", any, err)
+		t.Fatalf("every owner holds the coach: %v %v", any, err)
 	}
 }
 

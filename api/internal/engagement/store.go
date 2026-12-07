@@ -28,12 +28,9 @@ func (s *Store) MarkActive(ctx context.Context, userID int64, day time.Time, sur
 	return nil
 }
 
-// internalUsers is every account kept out of the figures: the owner (role admin) and every
-// account holding a granted Premium (the Caffeine members and other comped accounts).
+// internalUsers is every account kept out of the figures: the owner (role admin).
 const internalUsers = `internal_users as (
   select id as user_id from users where role = 'admin'
-  union
-  select user_id from entitlements where source = 'grant' and plan = 'premium' and user_id is not null
 )`
 
 // periodCounts is the aggregate one daily or weekly row carries over p (start, surfaces): every

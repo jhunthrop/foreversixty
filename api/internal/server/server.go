@@ -12,7 +12,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/app"
 	"github.com/jhunthrop/foreversixty/api/internal/apptesters"
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/billing"
 	"github.com/jhunthrop/foreversixty/api/internal/bnetimport"
 	"github.com/jhunthrop/foreversixty/api/internal/builds"
 	"github.com/jhunthrop/foreversixty/api/internal/coach"
@@ -24,7 +23,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/golinks"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
-	"github.com/jhunthrop/foreversixty/api/internal/linkedrole"
 	"github.com/jhunthrop/foreversixty/api/internal/livesurface"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
@@ -32,7 +30,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/rankings"
 	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
-	"github.com/jhunthrop/foreversixty/api/internal/seats"
 	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/api/internal/site"
@@ -76,13 +73,9 @@ type Deps struct {
 	Sims     *sims.Service
 	Notify   *notify.Service
 	Rating   *rating.Service
-	Billing  *billing.Service
-	// Seats serves the Premium seat routes; nil leaves them unmounted.
-	Seats *seats.Service
 	// DiscordBot serves the signed interactions endpoint; nil leaves it unmounted.
 	DiscordBot *discordbot.Service
-	// LinkedRole serves the Discord Linked Roles verification start; nil leaves it unmounted.
-	LinkedRole *linkedrole.Handler
+
 	// Coach serves the log coach's routes; nil leaves them unmounted.
 	Coach *coach.Service
 	// Tiles serves the Discord panel's item tiles; nil leaves the route unmounted.
@@ -179,18 +172,11 @@ func NewRouter(d Deps) http.Handler {
 	if d.Rating != nil {
 		rating.Mount(mux, d.Rating)
 	}
-	if d.Billing != nil {
-		billing.Mount(mux, d.Billing, d.TrustedProxyHops)
-	}
-	if d.Seats != nil {
-		seats.Mount(mux, d.Seats, d.TrustedProxyHops)
-	}
+
 	if d.DiscordBot != nil {
 		discordbot.Mount(mux, d.DiscordBot, d.TrustedProxyHops)
 	}
-	if d.LinkedRole != nil {
-		linkedrole.Mount(mux, d.LinkedRole, d.TrustedProxyHops)
-	}
+
 	if d.Coach != nil {
 		coach.Mount(mux, d.Coach)
 		coach.MountLines(mux, d.Coach)

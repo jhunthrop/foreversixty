@@ -14,14 +14,13 @@ const (
 	CapRemove   = "remove"
 	CapSettings = "settings"
 	CapAward    = "award"
-	CapBilling  = "billing"
 	CapRelease  = "release"
 )
 
 // Capabilities is the one statement of what a viewer may do in guild g, in the order the
 // words are listed above. Officers (a verified officer or leader rank) approve, remove,
 // change settings and award; a moderator changes settings, removes and releases a claim
-// from outside the guild. Billing and releasing the claim belong to the account holding
+// from outside the guild. Releasing the claim belongs to the account holding
 // the claim, the guild master on the site, and to nobody else: an officer approved by the
 // addon's rank alone is not a second guild master, and the claim, not the rank, is what
 // makes one. The routes that gate those actions read the same facts (verifiedOfficerOrLeader,
@@ -38,19 +37,11 @@ func Capabilities(g Guild, actorID int64, moderator, verifiedOfficer bool) []str
 	if verifiedOfficer {
 		out = append(out, CapAward)
 	}
-	if mayBill(claimant, verifiedOfficer) {
-		out = append(out, CapBilling)
-	}
+
 	if claimant || moderator {
 		out = append(out, CapRelease)
 	}
 	return out
-}
-
-// mayBill is who may bill a guild: the account holding its claim, with a verified officer or
-// leader rank there. Capabilities' billing word and SubscribeStep's ready step both read it.
-func mayBill(claimant, verifiedOfficer bool) bool {
-	return claimant && verifiedOfficer
 }
 
 // Capabilities reads userID's standing in guildID and answers Capabilities for it. A

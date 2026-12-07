@@ -32,14 +32,10 @@ const (
 	RosterPending   Kind = "roster.pending"
 	RaidShort       Kind = "raid.short"
 	RaidLateChange  Kind = "raid.late_change"
-	PremiumSeat     Kind = "premium.seat"
-	BillingFailed   Kind = "billing.failed"
-	// BillingTrialEnding is the free trial's reminder a few days before its first charge.
-	BillingTrialEnding Kind = "billing.trial_ending"
-	GameMilestone      Kind = "game.milestone"
-	GuildSimPassed     Kind = "guildsim.passed"
-	TierMoved          Kind = "tier.moved"
-	GuildApplicant     Kind = "guild.applicant"
+	GameMilestone   Kind = "game.milestone"
+	GuildSimPassed  Kind = "guildsim.passed"
+	TierMoved       Kind = "tier.moved"
+	GuildApplicant  Kind = "guild.applicant"
 )
 
 // Channel is one way a notification reaches a player.
@@ -63,7 +59,6 @@ const (
 	WhoInLate   = "in_and_late"
 	WhoRaiders  = "raiders"
 	WhoOfficers = "officers"
-	WhoPayer    = "payer"
 	WhoEveryone = "everyone"
 )
 
@@ -110,9 +105,6 @@ var Catalogue = []Spec{
 	{Kind: RosterPending, Who: WhoOfficers, DefaultOn: true, Officer: true},
 	{Kind: RaidShort, Who: WhoOfficers, DefaultOn: true, Officer: true},
 	{Kind: RaidLateChange, Who: WhoOfficers, DefaultOn: true, Officer: true},
-	{Kind: PremiumSeat, Who: WhoPlayer, DefaultOn: true},
-	{Kind: BillingFailed, Who: WhoPayer, DefaultOn: true},
-	{Kind: BillingTrialEnding, Who: WhoPayer, DefaultOn: true},
 	{Kind: GameMilestone, Who: WhoEveryone, DefaultOn: true},
 	// guildsim.passed is the Guild ladder group, off by default (spec 2026-11-08-app-flows F4).
 	{Kind: GuildSimPassed, Who: WhoPlayer, DefaultOn: false},

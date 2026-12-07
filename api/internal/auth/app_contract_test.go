@@ -4,7 +4,6 @@ import (
 	"io"
 	"net/http"
 	"testing"
-	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/contract"
 )
@@ -68,16 +67,6 @@ func TestAppContractMe(t *testing.T) {
 		t.Errorf("Cache-Control = %q, want private, no-cache", got)
 	}
 	contract.AssertFixture(t, "me", appBody(t, res, http.StatusOK), contract.Options{Optional: meOptional})
-}
-
-func TestAppContractMePremium(t *testing.T) {
-	h := newHarness(t)
-	uid := h.seedRaider(t, "contract-premium@example.com")
-	h.seedStripePremium(t, uid, "premium_founder_yearly", 4000, time.Now().Add(24*time.Hour))
-
-	contract.AssertFixture(t, "me.premium",
-		appBody(t, h.sessionRequest(t, http.MethodGet, "/v1/me", uid), http.StatusOK),
-		contract.Options{Optional: meOptional})
 }
 
 func TestAppContractMeNewAccount(t *testing.T) {

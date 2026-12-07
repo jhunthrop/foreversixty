@@ -14,7 +14,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/rankings"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
@@ -33,20 +32,14 @@ type Service struct {
 	Store    *Store
 	Reports  *reports.Store
 	Accounts Accounts
-	// Owners and Entitlements back GET .../history; without both the route is not mounted.
-	Owners       Owners
-	Entitlements Entitlementer
-	Log          *slog.Logger
+	// Owners backs GET .../history; without it the route is not mounted.
+	Owners Owners
+	Log    *slog.Logger
 }
 
 // Owners answers whether an account owns a character. auth.Store satisfies it.
 type Owners interface {
 	OwnsCharacter(ctx context.Context, userID int64, key string) (bool, error)
-}
-
-// Entitlementer answers whether an account may use a feature. entitlements.Store satisfies it.
-type Entitlementer interface {
-	Can(ctx context.Context, userID int64, feature entitlements.Feature) (bool, entitlements.Reason, error)
 }
 
 func (s *Service) logger() *slog.Logger {
@@ -65,7 +58,7 @@ func (s *Service) fail(w http.ResponseWriter, r *http.Request, op string, err er
 func Mount(mux *http.ServeMux, s *Service) {
 	mux.HandleFunc("GET /v1/reports/{id}/fights/{n}/ratings", s.fightRatings)
 	mux.HandleFunc("GET /v1/characters/{region}/{ruleset}/{name}/rating", s.characterRating)
-	if s.Owners != nil && s.Entitlements != nil {
+	if s.Owners != nil {
 		mux.HandleFunc("GET /v1/characters/{region}/{ruleset}/{name}/history", auth.RequireSession(s.characterHistory))
 	}
 }
@@ -273,16 +266,6 @@ func (s *Service) characterHistory(w http.ResponseWriter, r *http.Request) {
 	}
 	if !owns || anon {
 		httpx.WriteError(w, r, http.StatusNotFound, "not_found", "no such character", nil)
-		return
-	}
-	allowed, _, err := s.Entitlements.Can(r.Context(), actor.UserID, entitlements.FeatureHistory)
-	if err != nil {
-		s.fail(w, r, "history", err, "could not check your account just now")
-		return
-	}
-	if !allowed {
-		httpx.WriteError(w, r, http.StatusPaymentRequired, "premium_required",
-			"character history is a premium feature", nil)
 		return
 	}
 	h, err := s.Store.ReadOwnerHistory(r.Context(), playerKey)

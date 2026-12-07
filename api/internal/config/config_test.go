@@ -281,7 +281,7 @@ func getenvFrom(env map[string]string) func(string) string {
 	return func(k string) string { return env[k] }
 }
 
-func TestStripeConfiguredRequiresBothKeys(t *testing.T) {
+func TestStripeConfiguredFollowsTheSecretKey(t *testing.T) {
 	env := baseEnv()
 	c, err := Load(getenvFrom(env))
 	if err != nil {
@@ -295,16 +295,8 @@ func TestStripeConfiguredRequiresBothKeys(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if c.StripeConfigured() {
-		t.Fatal("secret key alone must not report configured")
-	}
-	env["STRIPE_WEBHOOK_SECRET"] = "whsec_x"
-	c, err = Load(getenvFrom(env))
-	if err != nil {
-		t.Fatal(err)
-	}
 	if !c.StripeConfigured() {
-		t.Fatal("both keys present should report configured")
+		t.Fatal("the secret key should report configured")
 	}
 }
 

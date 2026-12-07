@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 const (
@@ -46,15 +45,14 @@ func newAPIWith(t *testing.T, oauth OAuthClient, configure func(*Service)) *apiH
 	}
 	poster := &FakePoster{LookupChannelID: testChan}
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
-	ents := &entitlements.Store{Pool: pool}
 	svc := &Service{
-		Store: &Store{Pool: pool}, Sealer: sealer, Entitlements: ents,
+		Store: &Store{Pool: pool}, Sealer: sealer,
 		Poster: poster, PublicBaseURL: "https://foreversixty.gg", Log: quiet, OAuth: oauth,
 	}
 	authStore := &auth.Store{Pool: pool}
 	authn := &auth.Authenticator{Store: authStore, Log: quiet}
 	accounts := &auth.Service{
-		Store: authStore, Auth: authn, Entitlements: ents,
+		Store: authStore, Auth: authn,
 		Notifications: svc, PublicBaseURL: "https://foreversixty.gg", Log: quiet,
 	}
 	if configure != nil {
@@ -72,24 +70,6 @@ func newAPIWith(t *testing.T, oauth OAuthClient, configure func(*Service)) *apiH
 		t.Fatal(err)
 	}
 	return &apiHarness{svc: svc, poster: poster, server: srv, uid: uid, session: sess.ID, t: t}
-}
-
-func (h *apiHarness) premium() {
-	h.t.Helper()
-	pool := h.svc.Store.Pool
-	if _, err := pool.Exec(context.Background(),
-		`insert into entitlements (user_id, plan, source, status) values ($1, 'premium', 'grant', 'active')
-		 on conflict do nothing`, h.uid); err != nil {
-		h.t.Fatal(err)
-	}
-}
-
-func (h *apiHarness) lapse() {
-	h.t.Helper()
-	if _, err := h.svc.Store.Pool.Exec(context.Background(),
-		`delete from entitlements where user_id = $1`, h.uid); err != nil {
-		h.t.Fatal(err)
-	}
 }
 
 func (h *apiHarness) call(method, path, body string) (int, string, http.Header) {
@@ -148,7 +128,6 @@ func (h *apiHarness) me() (map[string]json.RawMessage, string) {
 
 func (h *apiHarness) saveHook() {
 	h.t.Helper()
-	h.premium()
 	if status, raw, _ := h.call("PUT", "/v1/notifications/discord", putBody(testHook, true, true)); status != 200 {
 		h.t.Fatalf("save status %d: %s", status, raw)
 	}
@@ -207,7 +186,6 @@ func TestMeReadsNullBeforeAnythingIsSavedAndAfterDelete(t *testing.T) {
 
 func TestBadURLsAreRefusedWithoutEchoingTheInput(t *testing.T) {
 	h := newAPI(t)
-	h.premium()
 	for _, bad := range []string{
 		"https://evil.example/api/webhooks/1/abcSECRET",
 		"http://discord.com/api/webhooks/1/abc",
@@ -228,7 +206,6 @@ func TestBadURLsAreRefusedWithoutEchoingTheInput(t *testing.T) {
 
 func TestLookupFailureIs422AndStoresNothing(t *testing.T) {
 	h := newAPI(t)
-	h.premium()
 	h.poster.LookupErr = &DiscordError{Status: 404, Body: "Unknown Webhook"}
 	status, raw, _ := h.call("PUT", "/v1/notifications/discord", putBody(testHook, true, true))
 	var e errEnv
@@ -242,27 +219,8 @@ func TestLookupFailureIs422AndStoresNothing(t *testing.T) {
 	}
 }
 
-func TestFreeMembersGet402OnPutAndTestButMayDelete(t *testing.T) {
-	h := newAPI(t)
-	for _, c := range []struct{ method, path, body string }{
-		{"PUT", "/v1/notifications/discord", putBody(testHook, true, true)},
-		{"POST", "/v1/notifications/discord/test", ""},
-	} {
-		status, raw, _ := h.call(c.method, c.path, c.body)
-		var e errEnv
-		_ = json.Unmarshal([]byte(raw), &e)
-		if status != 402 || e.Error.Code != "premium_required" {
-			t.Fatalf("%s: %d %s", c.method, status, raw)
-		}
-	}
-	if status, _, _ := h.call("DELETE", "/v1/notifications/discord", ""); status != 204 {
-		t.Fatalf("delete status %d", status)
-	}
-}
-
 func TestEventsOnlyPut(t *testing.T) {
 	h := newAPI(t)
-	h.premium()
 	if status, _, _ := h.call("PUT", "/v1/notifications/discord", putBody("", true, true)); status != 404 {
 		t.Fatalf("no row: status %d, want 404", status)
 	}
@@ -292,8 +250,6 @@ func TestBlockReasons(t *testing.T) {
 		}
 		return *env.Data.DisabledReason
 	}
-	h.lapse()
-	// A lapsed member cannot PUT, so read the block through /v1/me.
 	meReason := func() string {
 		data, _ := h.me()
 		var n struct {
@@ -306,16 +262,15 @@ func TestBlockReasons(t *testing.T) {
 		return *n.Discord.DisabledReason
 	}
 	if got := meReason(); got != "failed five times" {
-		t.Fatalf("disabled and lapsed: %q", got)
+		t.Fatalf("disabled: %q", got)
 	}
 	if _, err := pool.Exec(context.Background(),
 		`update notification_webhooks set failures = 0, disabled_at = null where user_id = $1`, h.uid); err != nil {
 		t.Fatal(err)
 	}
-	if got := meReason(); got != "plan lapsed" {
-		t.Fatalf("lapsed: %q", got)
+	if got := meReason(); got != "" {
+		t.Fatalf("re-enabled: %q", got)
 	}
-	h.premium()
 	if got := reason(); got != "" {
 		t.Fatalf("healthy: %q", got)
 	}
@@ -387,7 +342,6 @@ func TestFailedTestIs502LeavesCountersAndTruncates(t *testing.T) {
 
 func TestTestWithoutARowIs404(t *testing.T) {
 	h := newAPI(t)
-	h.premium()
 	if status, _, _ := h.call("POST", "/v1/notifications/discord/test", ""); status != 404 {
 		t.Fatalf("status %d", status)
 	}
@@ -412,7 +366,7 @@ func TestMeOmitsNotificationsWhenOff(t *testing.T) {
 	authStore := &auth.Store{Pool: pool}
 	authn := &auth.Authenticator{Store: authStore, Log: quiet}
 	mux := http.NewServeMux()
-	auth.Mount(mux, &auth.Service{Store: authStore, Auth: authn, Entitlements: &entitlements.Store{Pool: pool}, Log: quiet}, 0)
+	auth.Mount(mux, &auth.Service{Store: authStore, Auth: authn, Log: quiet}, 0)
 	srv := httptest.NewServer(authn.Middleware(mux))
 	defer srv.Close()
 	sess, err := authStore.CreateSession(context.Background(), seedUser(t, pool), "email", auth.SessionTTL)
@@ -482,7 +436,6 @@ func TestMalformedPutBodiesAre400(t *testing.T) {
 
 func TestPutIsLimitedToTenPerMinute(t *testing.T) {
 	h := newAPI(t)
-	h.premium()
 	for i := 1; i <= 10; i++ {
 		if status, _, _ := h.call("PUT", "/v1/notifications/discord", putBody(testHook, true, true)); status != 200 {
 			t.Fatalf("call %d status %d", i, status)

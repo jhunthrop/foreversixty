@@ -22,12 +22,6 @@ const (
 	invitePath     = "/creators/onboarding?invite="
 )
 
-// Entitlements is the creator Premium (entitlements.Store satisfies it).
-type Entitlements interface {
-	GrantCreatorPremium(ctx context.Context, userID int64, actor string) (bool, error)
-	EndCreatorPremium(ctx context.Context, userID int64, actor string) (bool, error)
-}
-
 // ErrPayoutsOff: the server's payout switch (CREATOR_PAYOUTS) is off.
 var ErrPayoutsOff = errors.New("creators: payouts are switched off on this server")
 
@@ -40,11 +34,13 @@ var ErrConnectDenied = errors.New("creators: the stripe payouts key is missing o
 
 // Service is the program's operations over the store and Stripe.
 type Service struct {
-	Store        *Store
-	Entitlements Entitlements
+	Store *Store
 	// Gateway is nil when Stripe is not configured: codes, onboarding and payouts answer ErrStripeOff.
 	Gateway       Gateway
 	PublicBaseURL string
+	// ConnectWebhookSecret (STRIPE_CONNECT_WEBHOOK_SECRET) checks the Connect endpoint's events;
+	// empty leaves the webhook route unmounted.
+	ConnectWebhookSecret string
 	// PayoutsEnabled is CREATOR_PAYOUTS: off, a statement can be read but never approved.
 	PayoutsEnabled bool
 	// connectDenied is CheckConnect's answer at startup: the key cannot reach Connect.
@@ -113,7 +109,7 @@ type FieldError struct{ Fields map[string]string }
 func (e *FieldError) Error() string { return "creators: invalid fields" }
 
 // Add makes a creator: the go link and the code, and, for an approved
-// applicant, the bound account with its creator Premium.
+// applicant, the bound account.
 func (s *Service) Add(ctx context.Context, in AddInput) (Creator, error) {
 	starts, capCents, bad := validate(&in.Input, true)
 	if len(bad) > 0 {
@@ -139,43 +135,9 @@ func (s *Service) Add(ctx context.Context, in AddInput) (Creator, error) {
 	return s.Store.Creator(ctx, c.ID)
 }
 
-// bind sets the creator's own account and gives it creator Premium (never over a paid plan).
+// bind sets the creator's own account.
 func (s *Service) bind(ctx context.Context, creatorID, userID int64) error {
-	before, err := s.Store.Creator(ctx, creatorID)
-	if err != nil {
-		return err
-	}
-	if err := s.Store.Bind(ctx, creatorID, userID); err != nil {
-		return err
-	}
-	if err := s.endPrevious(ctx, creatorID, before.UserID, userID); err != nil {
-		return err
-	}
-	return s.grant(ctx, creatorID, userID)
-}
-
-func (s *Service) grant(ctx context.Context, creatorID, userID int64) error {
-	if s.Entitlements == nil {
-		return nil
-	}
-	granted, err := s.Entitlements.GrantCreatorPremium(ctx, userID, actor(creatorID))
-	if err != nil {
-		return fmt.Errorf("creators: grant premium: %w", err)
-	}
-	s.logger().Info("creators", "op", "grant_premium", "creator_id", creatorID, "user_id", userID, "granted", granted)
-	return nil
-}
-
-// endPrevious ends the creator Premium of the account a creator was bound to before, when the
-// creator now belongs to another account.
-func (s *Service) endPrevious(ctx context.Context, creatorID int64, previous *int64, now int64) error {
-	if previous == nil || *previous == now || s.Entitlements == nil {
-		return nil
-	}
-	if _, err := s.Entitlements.EndCreatorPremium(ctx, *previous, actor(creatorID)); err != nil {
-		return fmt.Errorf("creators: end previous premium: %w", err)
-	}
-	return nil
+	return s.Store.Bind(ctx, creatorID, userID)
 }
 
 // CheckConnect runs once at startup while payouts are on: a key that cannot list connected
@@ -196,8 +158,6 @@ func (s *Service) CheckConnect(ctx context.Context) {
 // ConnectDenied reports the startup check's answer.
 func (s *Service) ConnectDenied() bool { return s.connectDenied.Load() }
 
-func actor(creatorID int64) string { return "creator_program:" + strconv.FormatInt(creatorID, 10) }
-
 // Edit changes a creator's name, channel, start date and cap.
 func (s *Service) Edit(ctx context.Context, id int64, in Input) (Creator, error) {
 	starts, capCents, bad := validate(&in, false)
@@ -210,16 +170,10 @@ func (s *Service) Edit(ctx context.Context, id int64, in Input) (Creator, error)
 	return s.Store.Creator(ctx, id)
 }
 
-// Remove takes a creator out of the program and ends its creator Premium (a paid plan is untouched).
+// Remove takes a creator out of the program.
 func (s *Service) Remove(ctx context.Context, id int64) error {
-	c, err := s.Store.End(ctx, id)
-	if err != nil {
+	if _, err := s.Store.End(ctx, id); err != nil {
 		return err
-	}
-	if c.UserID != nil && s.Entitlements != nil {
-		if _, err := s.Entitlements.EndCreatorPremium(ctx, *c.UserID, actor(id)); err != nil {
-			return fmt.Errorf("creators: end premium: %w", err)
-		}
 	}
 	s.logger().Info("creators", "op", "remove", "creator_id", id)
 	return nil
@@ -256,20 +210,10 @@ func (s *Service) InviteName(ctx context.Context, token string) (string, error) 
 	return c.Name, err
 }
 
-// AcceptInvite binds the signed-in account to the invite's creator and gives it creator Premium.
+// AcceptInvite binds the signed-in account to the invite's creator.
 func (s *Service) AcceptInvite(ctx context.Context, token string, userID int64) (Creator, error) {
-	before, err := s.Store.InviteCreator(ctx, hashToken(token), s.now())
-	if err != nil {
-		return Creator{}, err
-	}
 	c, err := s.Store.AcceptInvite(ctx, hashToken(token), userID, s.now())
 	if err != nil {
-		return Creator{}, err
-	}
-	if err := s.endPrevious(ctx, c.ID, before.UserID, userID); err != nil {
-		return Creator{}, err
-	}
-	if err := s.grant(ctx, c.ID, userID); err != nil {
 		return Creator{}, err
 	}
 	s.logger().Info("creators", "op", "accept_invite", "creator_id", c.ID, "user_id", userID)

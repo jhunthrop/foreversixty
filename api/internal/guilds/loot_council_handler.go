@@ -13,9 +13,7 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
-	"github.com/jhunthrop/foreversixty/api/internal/refusal"
 )
 
 const (
@@ -64,12 +62,8 @@ func (s *Service) councilOfficerGate(w http.ResponseWriter, r *http.Request, gui
 }
 
 // councilOfficerWrite is the gate every council officer write shares after the officer check:
-// the Raid guild plan, then the claim freeze.
+// the claim freeze.
 func (s *Service) councilOfficerWrite(w http.ResponseWriter, r *http.Request, guildID int64, op, failMessage string) bool {
-	actor := auth.ActorFrom(r.Context())
-	if !s.requireGuildPlan(w, r, guildID, actor.UserID, entitlements.FeatureRaidGuildTools, refusal.AwardPlanRequired, op, failMessage) {
-		return false
-	}
 	return s.officerNotFrozen(w, r, guildID, op, failMessage)
 }
 

@@ -143,8 +143,6 @@ const (
 	// return lands on the checklist instead of settings.
 	StateKindBotInstallSetup = "bot_install_setup"
 	StateKindLink            = "link"
-	// StateKindLinkedRole is the Discord Linked Roles verification (package linkedrole).
-	StateKindLinkedRole = "linked_role"
 )
 
 // CreateConnectState stores a guild-webhook state for userID connecting guildID.

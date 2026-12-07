@@ -100,7 +100,6 @@ func assertCapExceededBody(t *testing.T, res *http.Response, cap, combinations i
 // over-cap summary would.
 func TestABulkRunPastTheLanesCapIsRefusedWithBothNumbers(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	h.planner.err = simapi.ErrCapExceeded{Cap: simapi.Caps[simapi.LaneServer], Combinations: 31200}
 
 	res := h.json(http.MethodPost, "/v1/sims/run", bulkBody(t))
@@ -117,7 +116,6 @@ func TestABulkRunPastTheLanesCapIsRefusedWithBothNumbers(t *testing.T) {
 // returns). checkSize must answer the identical body either way.
 func TestABulkRunPastTheLanesCapViaAnOverCapSummaryIsAlsoRefused(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	h.planner.summary = simapi.PlanSummary{
 		Kind: simapi.KindGear, Combinations: 31200,
 		Cap: simapi.Caps[simapi.LaneServer], IterationsTotal: 100,
@@ -138,7 +136,6 @@ func TestABulkRunPastTheLanesCapViaAnOverCapSummaryIsAlsoRefused(t *testing.T) {
 // sized.
 func TestAPlannerFailureThatIsNotACapBreachFailsTheSubmit(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	h.planner.err = errAnyway
 
 	res := h.json(http.MethodPost, "/v1/sims/run", bulkBody(t))
@@ -155,7 +152,6 @@ func TestAPlannerFailureThatIsNotACapBreachFailsTheSubmit(t *testing.T) {
 
 func TestTheServerSetsTheCapItself(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	if res := h.json(http.MethodPost, "/v1/sims/run", bulkBody(t)); res.StatusCode != http.StatusAccepted {
 		t.Fatalf("status %d, want 202", res.StatusCode)
 	}
@@ -170,7 +166,6 @@ func TestTheServerSetsTheCapItself(t *testing.T) {
 
 func TestAPlainRunIsNeverPlanned(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	if res := h.json(http.MethodPost, "/v1/sims/run", runBody(t)); res.StatusCode != http.StatusAccepted {
 		t.Fatalf("status %d, want 202", res.StatusCode)
 	}
@@ -179,24 +174,33 @@ func TestAPlainRunIsNeverPlanned(t *testing.T) {
 	}
 }
 
-func TestAnAccountWithoutPremiumIsAnswered402(t *testing.T) {
+// TestSimsDailyCap: the run past the cap is a 429 sims_daily_cap; another account still runs.
+func TestSimsDailyCap(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = false
+	h.service.DailyCap = 2
+	for i := range 2 {
+		if res := h.json(http.MethodPost, "/v1/sims/run", runBody(t)); res.StatusCode != http.StatusAccepted {
+			t.Fatalf("run %d: status %d, want 202", i+1, res.StatusCode)
+		}
+	}
 	res := h.json(http.MethodPost, "/v1/sims/run", runBody(t))
-	if res.StatusCode != http.StatusPaymentRequired {
-		t.Fatalf("status %d, want 402", res.StatusCode)
+	if res.StatusCode != http.StatusTooManyRequests {
+		t.Fatalf("third run: status %d, want 429", res.StatusCode)
 	}
-	if code := h.errorCode(res); code != "premium_required" {
-		t.Fatalf("code %q, want premium_required", code)
+	if code := h.errorCode(res); code != CodeDailyCap {
+		t.Fatalf("code %q, want %s", code, CodeDailyCap)
 	}
-	if ran := h.jobs.Ran(); len(ran) != 0 {
-		t.Fatalf("a job was started for a non-premium account: %v", ran)
+	if ran := h.jobs.Ran(); len(ran) != 2 {
+		t.Fatalf("jobs started = %v, want 2", ran)
+	}
+	h.actor.UserID = h.otherUser()
+	if res := h.json(http.MethodPost, "/v1/sims/run", runBody(t)); res.StatusCode != http.StatusAccepted {
+		t.Fatalf("another account: status %d, want 202", res.StatusCode)
 	}
 }
 
 func TestAPremiumRunIsQueuedDispatchedAndPollable(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	res := h.json(http.MethodPost, "/v1/sims/run", runBody(t))
 	if res.StatusCode != http.StatusAccepted {
 		t.Fatalf("status %d, want 202", res.StatusCode)
@@ -247,7 +251,6 @@ func TestAPremiumRunIsQueuedDispatchedAndPollable(t *testing.T) {
 
 func TestARunTheEnvelopeRejectsIsRefused(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	b, err := json.Marshal(simapi.SimRequest{
 		Spec: "warrior-fury", Iterations: defaultIterations,
 		Source: simapi.CharacterSource{Kind: simapi.SourceManual},
@@ -264,7 +267,6 @@ func TestARunTheEnvelopeRejectsIsRefused(t *testing.T) {
 
 func TestARunNobodyCanStartIsRecordedAsFailed(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	h.jobs.Err = errAnyway
 	res := h.json(http.MethodPost, "/v1/sims/run", runBody(t))
 	if res.StatusCode != http.StatusBadGateway {
@@ -294,7 +296,6 @@ func (j cancelingJobs) Run(ctx context.Context, args ...string) error {
 
 func TestARunNobodyCanStartIsRecordedAsFailedEvenWhenTheRequestContextIsDone(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 
 	ctx, cancel := context.WithCancel(auth.WithActor(context.Background(), h.actor))
 	h.service.Jobs = cancelingJobs{cancel: cancel}
@@ -320,7 +321,6 @@ func TestARunNobodyCanStartIsRecordedAsFailedEvenWhenTheRequestContextIsDone(t *
 
 func TestABulkRunPastTheBudgetIsRefusedWithItsEstimate(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	// Exactly four thousand seconds of engine time, whatever the
 	// benchmark's current figure is.
 	h.planner.summary = simapi.PlanSummary{
@@ -374,7 +374,6 @@ func weightsBody(t *testing.T, iterations int, stats []string, reference string)
 // still queued exactly as before.
 func TestALegalWeightsRunIsQueuedAfterASizeCheck(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	body := weightsBody(t, defaultIterations, []string{"strength", "crit"}, "crit")
 	if res := h.json(http.MethodPost, "/v1/sims/run", body); res.StatusCode != http.StatusAccepted {
 		t.Fatalf("status %d, want 202", res.StatusCode)
@@ -436,7 +435,6 @@ func TestAWeightsRunPastTheBudgetIsRefusedWithItsEstimate(t *testing.T) {
 
 func TestTheRunRouteNeedsASession(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	h.anonymous()
 	if res := h.json(http.MethodPost, "/v1/sims/run", runBody(t)); res.StatusCode != http.StatusUnauthorized {
 		t.Fatalf("status %d, want 401", res.StatusCode)
@@ -450,7 +448,6 @@ func TestTheRunRouteNeedsASession(t *testing.T) {
 // queuing (and dispatching) another job.
 func TestARunRouteBudgetIsPerAccountNotPerRequest(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	for i := 0; i < simsRunPerMinute; i++ {
 		res := h.json(http.MethodPost, "/v1/sims/run", runBody(t))
 		if res.StatusCode != http.StatusAccepted {
@@ -486,7 +483,6 @@ func TestARunRouteBudgetIsPerAccountNotPerRequest(t *testing.T) {
 // answers 429 and dispatches nothing.
 func TestARerunSpendsTheSameAccountBudgetAsARun(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	failedServerRun(h, "rerunbudget1")
 	for i := 0; i < simsRunPerMinute; i++ {
 		res := h.do(http.MethodPost, "/v1/sims/rerunbudget1/rerun", "", nil)

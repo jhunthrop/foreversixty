@@ -63,15 +63,10 @@ func TestRegisterRefusesRaidsTheCallerMayNotSee(t *testing.T) {
 	h.want(res, raw, http.StatusNotFound)
 }
 
-func TestRegisterASimNeedsServerSimsAndYourOwnRun(t *testing.T) {
+func TestRegisterASimNeedsYourOwnRun(t *testing.T) {
 	h := newHarness(t).withStore()
 	body := fmt.Sprintf(`{"kind":"sim","platform":"android","push_token":%q,"object_id":"k3v9q2m8x1ab"}`, fcmToken)
 	res, raw := h.do(http.MethodPost, "/v1/me/live-activities", body)
-	contract.AssertFixture(t, "live.register.error-premium-required",
-		h.want(res, raw, http.StatusPaymentRequired), contract.Options{})
-
-	h.ent.premium = true
-	res, raw = h.do(http.MethodPost, "/v1/me/live-activities", body)
 	h.want(res, raw, http.StatusNotFound)
 
 	h.sims.owned["k3v9q2m8x1ab"] = true

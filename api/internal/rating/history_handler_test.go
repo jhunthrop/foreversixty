@@ -8,20 +8,13 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
-
-type stubEntitlements struct{ allowed bool }
-
-func (s stubEntitlements) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	return s.allowed, "", nil
-}
 
 const historyPath = "/v1/characters/us/normal/Histowner/history"
 
 // historyFixture links us/normal/histowner to a fresh account and returns the service, the
 // owner's id and a second account's id.
-func historyFixture(t *testing.T, entitled bool) (*Service, int64, int64) {
+func historyFixture(t *testing.T) (*Service, int64, int64) {
 	t.Helper()
 	svc, rs := newTestService(t)
 	pool := rs.Pool
@@ -44,7 +37,6 @@ func historyFixture(t *testing.T, entitled bool) (*Service, int64, int64) {
 		pool.Exec(ctx, `delete from users where email in ('history-owner@example.com','history-other@example.com')`)
 	})
 	svc.Owners = &auth.Store{Pool: pool}
-	svc.Entitlements = stubEntitlements{allowed: entitled}
 	return svc, ids[0], ids[1]
 }
 
@@ -61,7 +53,7 @@ func getHistory(svc *Service, userID int64) *httptest.ResponseRecorder {
 }
 
 func TestCharacterHistoryServesTheOwnerEveryArray(t *testing.T) {
-	svc, owner, _ := historyFixture(t, true)
+	svc, owner, _ := historyFixture(t)
 	rec := getHistory(svc, owner)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d: %s", rec.Code, rec.Body)
@@ -85,29 +77,22 @@ func TestCharacterHistoryServesTheOwnerEveryArray(t *testing.T) {
 	}
 }
 
-func TestCharacterHistoryIs402ForAnUnentitledOwner(t *testing.T) {
-	svc, owner, _ := historyFixture(t, false)
-	if rec := getHistory(svc, owner); rec.Code != http.StatusPaymentRequired {
-		t.Fatalf("status = %d, want 402", rec.Code)
-	}
-}
-
 func TestCharacterHistoryIs404ForAnotherAccount(t *testing.T) {
-	svc, _, other := historyFixture(t, true)
+	svc, _, other := historyFixture(t)
 	if rec := getHistory(svc, other); rec.Code != http.StatusNotFound {
 		t.Fatalf("status = %d, want 404", rec.Code)
 	}
 }
 
 func TestCharacterHistoryIs401WhenAnonymous(t *testing.T) {
-	svc, _, _ := historyFixture(t, true)
+	svc, _, _ := historyFixture(t)
 	if rec := getHistory(svc, 0); rec.Code != http.StatusUnauthorized {
 		t.Fatalf("status = %d, want 401", rec.Code)
 	}
 }
 
 func TestCharacterHistoryIs404ForAnAnonymisedOwner(t *testing.T) {
-	svc, owner, _ := historyFixture(t, true)
+	svc, owner, _ := historyFixture(t)
 	if _, err := svc.Store.Pool.Exec(context.Background(),
 		`update users set anonymize = true where id = $1`, owner); err != nil {
 		t.Fatal(err)
@@ -118,16 +103,8 @@ func TestCharacterHistoryIs404ForAnAnonymisedOwner(t *testing.T) {
 }
 
 func TestCharacterHistoryIsNotMountedWithoutOwners(t *testing.T) {
-	svc, owner, _ := historyFixture(t, true)
+	svc, owner, _ := historyFixture(t)
 	svc.Owners = nil
-	if rec := getHistory(svc, owner); rec.Code != http.StatusNotFound {
-		t.Fatalf("status = %d, want 404 (route unmounted)", rec.Code)
-	}
-}
-
-func TestCharacterHistoryIsNotMountedWithoutEntitlements(t *testing.T) {
-	svc, owner, _ := historyFixture(t, true)
-	svc.Entitlements = nil
 	if rec := getHistory(svc, owner); rec.Code != http.StatusNotFound {
 		t.Fatalf("status = %d, want 404 (route unmounted)", rec.Code)
 	}

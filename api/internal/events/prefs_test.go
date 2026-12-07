@@ -13,8 +13,8 @@ func TestEveryKindHasOneSpec(t *testing.T) {
 		}
 		seen[s.Kind] = true
 	}
-	if len(seen) != 26 {
-		t.Fatalf("catalogue has %d kinds, want the plan's 20, the ruling's two, the flows spec's three and the trial reminder", len(seen))
+	if len(seen) != 23 {
+		t.Fatalf("catalogue has %d kinds, want the plan's 20, the ruling's two and the flows spec's three, less the billing kinds", len(seen))
 	}
 	if s, _ := Lookup(RaidStarting); !s.QuietExempt {
 		t.Fatal("raid.starting must be exempt from quiet hours")

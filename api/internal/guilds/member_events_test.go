@@ -81,13 +81,8 @@ func TestTheNightsSummaryOffersTheCoachToAHolder(t *testing.T) {
 		}
 		return got[0].Data
 	}
-	if summary()["coach_ready"] != "false" {
-		t.Fatal("an officer-views grant is no log coach")
-	}
-	// The coach is personal Premium, asked the way the coach asks it.
-	exec(`insert into entitlements (user_id, plan, source, status) values ($1, 'premium', 'grant', 'active')`, w.member)
 	if summary()["coach_ready"] != "true" {
-		t.Fatal("a Premium member holds the coach")
+		t.Fatal("every member holds the coach")
 	}
 }
 

@@ -47,28 +47,6 @@ func (s *Service) CodeIsLive(ctx context.Context, code string) (bool, error) {
 	return s.Store.CodeIsLive(ctx, NormalizeCode(code))
 }
 
-// CodeTrialDays is the free month a creator's code gives (billing's checkout reads it).
-func (s *Service) CodeTrialDays() int64 { return CodeTrialDays }
-
-// CheckoutCompleted is billing's hook on a completed Checkout: the creator code checkout carried in
-// the subscription's metadata attributes the buyer, and the session's first invoice is recorded at
-// once, because Stripe may deliver invoice.paid before this event and that invoice would be missed.
-func (s *Service) CheckoutCompleted(ctx context.Context, userID int64, code string, at time.Time, invoiceID string) error {
-	if code != "" {
-		ok, err := s.Store.AttributeCode(ctx, userID, NormalizeCode(code), at)
-		if err != nil {
-			return err
-		}
-		if ok {
-			s.logger().Info("creators", "op", "attribute", "source", "code", "user_id", userID)
-		}
-	}
-	if invoiceID == "" {
-		return nil
-	}
-	return s.InvoicePaid(ctx, userID, invoiceID)
-}
-
 // InvoicePaid is billing's hook on invoice.paid for the paying account. Only a creator's player
 // costs a Stripe read; anyone else is one database lookup.
 func (s *Service) InvoicePaid(ctx context.Context, userID int64, invoiceID string) error {
@@ -118,7 +96,7 @@ func (s *Service) ChargeRefunded(ctx context.Context, chargeID string) error {
 	return s.Store.RecordRefunds(ctx, r, refunds)
 }
 
-// AccountUpdated is billing's hook on a connected account's account.updated: the status is
+// AccountUpdated is the Connect webhook's hook on a connected account's account.updated: the status is
 // re-read from Stripe rather than trusted from the event.
 func (s *Service) AccountUpdated(ctx context.Context, accountID string) error {
 	if s.Gateway == nil || accountID == "" {

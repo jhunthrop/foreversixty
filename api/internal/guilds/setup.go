@@ -26,15 +26,14 @@ const (
 	StepInviteLink       = "invite_link"
 	StepAddonSync        = "addon_sync"
 	StepReportVisibility = "report_visibility"
-	StepLinkedRole       = "linked_role"
 )
 
 // SetupSteps is every step in order; the migration's check lists the same keys.
 var SetupSteps = []string{StepOfficerRanks, StepDiscordBot, StepRecruiting, StepRaidSchedule,
-	StepInviteLink, StepAddonSync, StepReportVisibility, StepLinkedRole}
+	StepInviteLink, StepAddonSync, StepReportVisibility}
 
 // confirmableSteps take a "done" mark: their done cannot be read from the data alone.
-var confirmableSteps = []string{StepOfficerRanks, StepInviteLink, StepReportVisibility, StepLinkedRole}
+var confirmableSteps = []string{StepOfficerRanks, StepInviteLink, StepReportVisibility}
 
 // A step's state.
 const (
@@ -53,12 +52,8 @@ const (
 	syncWindow = 14 * 24 * time.Hour
 	// rankSampleNames is how many names each rank line carries.
 	rankSampleNames = 3
-	// setupNamesShown is how many names the readiness preview and the unsynced list carry.
+	// setupNamesShown is how many names the unsynced list carries.
 	setupNamesShown = 8
-	// plan words for SetupView.Plan.
-	planNone      = "none"
-	planGuild     = "guild"
-	planRaidGuild = "raid_guild"
 )
 
 // ErrSetupStep is an unknown step, or a done mark on a step whose done is derived only.
@@ -69,11 +64,9 @@ type SetupView struct {
 	Steps []SetupStepView `json:"steps"`
 	// Done counts the done steps; Finished is every step done or skipped (the checklist then
 	// leaves the settings page and the claim page).
-	Done     int  `json:"done"`
-	Total    int  `json:"total"`
-	Finished bool `json:"finished"`
-	// Plan is "none", "guild" or "raid_guild".
-	Plan       string          `json:"plan"`
+	Done       int             `json:"done"`
+	Total      int             `json:"total"`
+	Finished   bool            `json:"finished"`
 	Ranks      SetupRanks      `json:"ranks"`
 	Discord    SetupDiscord    `json:"discord"`
 	Recruiting SetupRecruiting `json:"recruiting"`
@@ -83,19 +76,6 @@ type SetupView struct {
 	// DefaultVisibility is the guild's default for new uploads (guilds.default_visibility), a
 	// setting, not a report's visibility: the step reads no report.
 	DefaultVisibility string `json:"visibility"`
-	// Readiness is what the Raid guild readiness board would flag for the next raid, counts
-	// only, for a guild without Raid guild; nil with Raid guild or no raid ahead.
-	Readiness *SetupReadiness `json:"readiness"`
-}
-
-// SetupReadiness is the readiness board's counts for the next raid: the raiders signed In or
-// Late and how many of them have something to fix.
-type SetupReadiness struct {
-	RaidTitle string `json:"raid_title"`
-	Signed    int    `json:"signed"`
-	Failing   int    `json:"failing"`
-	// Names are the first failing raiders, without what they fail: the board itself is Raid guild.
-	Names []string `json:"names"`
 }
 
 // SetupStepView is one step and its state; Marked is true when the state came from a mark.
@@ -194,7 +174,7 @@ func (s *Service) Setup(ctx context.Context, guildID, viewerID int64) (SetupView
 
 // setupFacts reads every step's facts.
 func (s *Service) setupFacts(ctx context.Context, g Guild, viewerID int64) (SetupView, error) {
-	v := SetupView{DefaultVisibility: g.DefaultVisibility, Plan: s.setupPlan(ctx, g.ID, viewerID)}
+	v := SetupView{DefaultVisibility: g.DefaultVisibility}
 	v.Invite.Made = g.InviteTokenRotatedAt != nil
 	v.Ranks.OfficerMaxRankIndex = g.OfficerMaxRankIndex
 	steps := []func() error{
@@ -210,44 +190,7 @@ func (s *Service) setupFacts(ctx context.Context, g Guild, viewerID int64) (Setu
 			return SetupView{}, fmt.Errorf("guilds: setup %d: %w", g.ID, err)
 		}
 	}
-	if v.Plan != planRaidGuild && v.Schedule.Next != nil {
-		preview, err := s.setupReadiness(ctx, g.ID)
-		if err != nil {
-			return SetupView{}, fmt.Errorf("guilds: setup %d: %w", g.ID, err)
-		}
-		v.Readiness = preview
-	}
 	return v, nil
-}
-
-// setupReadiness is the next raid's readiness counts, the board's own rule (readinessAnswerOf).
-func (s *Service) setupReadiness(ctx context.Context, guildID int64) (*SetupReadiness, error) {
-	now := time.Now()
-	raid, found, err := s.Store.NextRaid(ctx, guildID, now)
-	if err != nil || !found {
-		return nil, err
-	}
-	view, err := s.Store.Readiness(ctx, guildID, true, &raid)
-	if err != nil {
-		return nil, err
-	}
-	ans := readinessAnswerOf(raid, view, now)
-	return &SetupReadiness{RaidTitle: raid.Title, Signed: ans.Signed, Failing: ans.Failing,
-		Names: failingNames(view.Rows, setupNamesShown)}, nil
-}
-
-// failingNames is the first n readiness rows with something to fix, by name.
-func failingNames(rows []ReadinessRow, n int) []string {
-	out := []string{}
-	for _, row := range rows {
-		if len(out) == n {
-			break
-		}
-		if row.Failing > 0 || row.NoExport {
-			out = append(out, row.Name)
-		}
-	}
-	return out
 }
 
 // withSteps derives each step's state from the facts and the marks.
@@ -288,18 +231,6 @@ func (v SetupView) derivedDone() map[string]bool {
 		StepAddonSync:        v.Sync.Accounts > 0 && v.Sync.Synced*2 >= v.Sync.Accounts,
 		StepReportVisibility: v.DefaultVisibility != defaultVisibility,
 	}
-}
-
-// setupPlan names the guild's plan as the viewer's entitlements read it; a failed read is
-// logged and reads as no plan (the checklist never fails on it).
-func (s *Service) setupPlan(ctx context.Context, guildID, viewerID int64) string {
-	if s.raidGuildTools(ctx, guildID, viewerID) {
-		return planRaidGuild
-	}
-	if s.officerTools(ctx, guildID, viewerID) {
-		return planGuild
-	}
-	return planNone
 }
 
 func (s *Service) setupDiscord(ctx context.Context, guildID, viewerID int64) (SetupDiscord, error) {

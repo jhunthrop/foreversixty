@@ -87,7 +87,7 @@ func TestTheSetupCommandsAreRouted(t *testing.T) {
 	for _, job := range allCommands() {
 		routed[job.name] = true
 	}
-	for _, name := range []string{"discord-emoji", "stripe-setup"} {
+	for _, name := range []string{"discord-emoji"} {
 		if !routed[name] {
 			t.Errorf("%s is not routed", name)
 		}

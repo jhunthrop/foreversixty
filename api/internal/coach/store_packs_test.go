@@ -83,10 +83,6 @@ func TestPackFor_PreparingIsNotCached(t *testing.T) {
 	if body["status"] != "preparing" || len(f.jobs.Ran()) != 0 {
 		t.Fatalf("%v jobs %v", body, f.jobs.Ran())
 	}
-	_, _, body = f.get(t, user(f.freeOwner), "")
-	if body["status"] != "preparing" || body["finding_count"] != float64(0) {
-		t.Fatalf("the teaser says preparing too: %v", body)
-	}
 }
 
 func TestPackFor_WarnsWhenABuildHasNoTables(t *testing.T) {

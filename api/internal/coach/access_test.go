@@ -17,7 +17,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/jobs"
 	"github.com/jhunthrop/foreversixty/api/internal/llm"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
@@ -37,20 +36,6 @@ type fakeOwners map[int64]map[string]bool
 
 func (f fakeOwners) OwnsCharacter(_ context.Context, userID int64, key string) (bool, error) {
 	return f[userID][key], nil
-}
-
-// fakeEnt grants log_coach to coach users and officer_views per guild.
-type fakeEnt struct {
-	coach    map[int64]bool
-	officers map[int64]map[int64]bool // guild -> user
-}
-
-func (f fakeEnt) Can(_ context.Context, userID int64, feat entitlements.Feature) (bool, entitlements.Reason, error) {
-	return feat == entitlements.FeatureLogCoach && f.coach[userID], "", nil
-}
-
-func (f fakeEnt) CanForGuild(_ context.Context, guildID, userID int64, feat entitlements.Feature) (bool, entitlements.Reason, error) {
-	return feat == entitlements.FeatureOfficerViews && f.officers[guildID][userID], "", nil
 }
 
 // fakeRanker makes every listed user a member of every guild.
@@ -87,13 +72,13 @@ func (b *fakeBucket) reads() int {
 // t30 is the fight route's world: one public report with the Fury warrior's pull, and
 // the accounts the tests view it as.
 type t30 struct {
-	pool                               *pgxpool.Pool
-	svc                                *Service
-	jobs                               *jobs.Fake
-	llm                                *llm.Fake
-	bucket                             *fakeBucket
-	owners                             fakeOwners
-	ent                                fakeEnt
+	pool   *pgxpool.Pool
+	svc    *Service
+	jobs   *jobs.Fake
+	llm    *llm.Fake
+	bucket *fakeBucket
+	owners fakeOwners
+
 	ranker                             fakeRanker
 	furyKey                            string
 	freeOwner, premium, stranger, mod  int64
@@ -104,8 +89,7 @@ type t30 struct {
 func newT30(t *testing.T) *t30 {
 	t.Helper()
 	pool := capsPool(t)
-	f := &t30{pool: pool, jobs: &jobs.Fake{}, llm: &llm.Fake{}, owners: fakeOwners{}, ranker: fakeRanker{},
-		ent: fakeEnt{coach: map[int64]bool{}, officers: map[int64]map[int64]bool{}}}
+	f := &t30{pool: pool, jobs: &jobs.Fake{}, llm: &llm.Fake{}, owners: fakeOwners{}, ranker: fakeRanker{}}
 	f.seedDB(t)
 	sum := furyThreeFindings(t).Fight
 	raw, err := json.Marshal(sum)
@@ -170,10 +154,19 @@ func (f *t30) seedUsers(t *testing.T) {
 	f.officerB = capsUser(t, f.pool, "t30-officer-b@example.com")
 	f.owners[f.freeOwner] = map[string]bool{f.furyKey: true}
 	f.owners[f.premium] = map[string]bool{f.furyKey: true}
-	f.ent.coach[f.premium] = true
-	f.ent.officers[f.guildA] = map[int64]bool{f.officerA: true}
-	f.ent.officers[f.guildB] = map[int64]bool{f.officerB: true}
+	f.verifyOfficer(t, f.guildA, f.officerA)
+	f.verifyOfficer(t, f.guildB, f.officerB)
 	f.linkCharacter(t, f.freeOwner, true)
+}
+
+// verifyOfficer makes userID a verified officer of the guild.
+func (f *t30) verifyOfficer(t *testing.T, guildID, userID int64) {
+	t.Helper()
+	if _, err := f.pool.Exec(context.Background(), `insert into guild_members (guild_id, user_id, rank, verified_at)
+		values ($1, $2, 'officer', $3) on conflict (guild_id, user_id) do update set rank = 'officer', verified_at = excluded.verified_at`,
+		guildID, userID, capsNow); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // linkCharacter makes userID the character's account, a guild-A member verified or not.
@@ -201,7 +194,7 @@ func (f *t30) service(t *testing.T, coachDir string, validated bool) *Service {
 	now := func() time.Time { return capsNow }
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
 	return &Service{
-		Store: store, Reports: &reports.Store{Pool: f.pool}, Accounts: f.ranker, Owners: f.owners, Entitlements: f.ent,
+		Store: store, Reports: &reports.Store{Pool: f.pool}, Accounts: f.ranker, Owners: f.owners,
 		Summaries: f.bucket, Tables: &FileTables{BuildsDir: repoBuilds, CoachDir: coachDir},
 		Refs: &Resolver{Pool: &Pool{DB: f.pool}, Sims: &SimRefs{DB: f.pool, Jobs: &jobs.Fake{}},
 			Validated: fakeValidated{"warrior-fury": validated}, EngineVersion: "t30-engine", BuildAt: func(time.Time) string { return "t30-build" }},
@@ -252,14 +245,14 @@ func furyRowOf(t *testing.T, roster []summary.RosterRow) summary.RosterRow {
 	return summary.RosterRow{}
 }
 
-func TestAccess_OwnerFreeIsTeaserPremiumIsFull(t *testing.T) {
+func TestAccess_EveryOwnerIsFull(t *testing.T) {
 	f := newT30(t)
 	ctx := context.Background()
 	for _, c := range []struct {
 		actor auth.Actor
 		want  Access
 	}{
-		{user(f.freeOwner), AccessTeaser}, {user(f.premium), AccessFull}, {user(f.stranger), AccessNone},
+		{user(f.freeOwner), AccessFull}, {user(f.premium), AccessFull}, {user(f.stranger), AccessNone},
 		{auth.Actor{}, AccessNone}, {user(f.officerA), AccessOfficer}, {user(f.officerB), AccessNone},
 		{auth.Actor{UserID: f.mod, Role: "moderator"}, AccessOfficer},
 	} {

@@ -10,7 +10,6 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/jhunthrop/foreversixty/api/internal/config"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/llm"
 )
 
@@ -51,39 +50,29 @@ type Verdict struct {
 	Until   time.Time
 }
 
-// TierSource names the plan whose price bounds an account's spend (entitlements.Store's
-// PlanTier): a guild tier, entitlements.PlanPremium, or "" for none.
-type TierSource interface {
-	PlanTier(ctx context.Context, userID int64) (string, error)
-}
-
 // Caps enforces the kill switch, the daily spend cap, and each account's caps: its daily
-// generations, its daily spend and its monthly spend by plan tier. Days and months are UTC.
+// generations, its daily spend and its monthly spend. Days and months are UTC.
 type Caps struct {
 	DB          *pgxpool.Pool
 	Enabled     bool
 	SpendCapUSD float64
 	PerAccount  int
 	Account     config.AccountSpendCaps
-	Tiers       TierSource
 	Now         func() time.Time
 }
 
 // NewCaps builds Caps from the coach configuration so the switch and limits
-// cannot drift from it. A nil pool, tier source or clock is an error, not a later panic.
-func NewCaps(cfg config.CoachConfig, pool *pgxpool.Pool, tiers TierSource, now func() time.Time) (*Caps, error) {
+// cannot drift from it. A nil pool or clock is an error, not a later panic.
+func NewCaps(cfg config.CoachConfig, pool *pgxpool.Pool, now func() time.Time) (*Caps, error) {
 	if pool == nil {
 		return nil, errors.New("coach: caps need a database pool")
-	}
-	if tiers == nil {
-		return nil, errors.New("coach: caps need a plan tier source")
 	}
 	if now == nil {
 		return nil, errors.New("coach: caps need a clock")
 	}
 	return &Caps{
 		DB: pool, Enabled: cfg.Enabled, SpendCapUSD: cfg.DailySpendCapUSD,
-		PerAccount: cfg.DailyReviewsPerAccount, Account: cfg.AccountSpendCaps, Tiers: tiers, Now: now,
+		PerAccount: cfg.DailyReviewsPerAccount, Account: cfg.AccountSpendCaps, Now: now,
 	}, nil
 }
 
@@ -177,36 +166,20 @@ func (c *Caps) precheck(ctx context.Context, day time.Time, accountID int64) (Ve
 	return c.accountSpendVerdict(ctx, day, accountID)
 }
 
-// accountSpendVerdict refuses an account whose month (by its plan tier) or day is spent;
-// the month is named first, since it holds longer.
+// accountSpendVerdict refuses an account whose month or day is spent; the month is named
+// first, since it holds longer.
 func (c *Caps) accountSpendVerdict(ctx context.Context, day time.Time, accountID int64) (Verdict, error) {
-	tier, err := c.Tiers.PlanTier(ctx, accountID)
-	if err != nil {
-		return Verdict{Refusal: RefusalError}, fmt.Errorf("coach: read the account's plan tier: %w", err)
-	}
 	var today, month float64
 	if err := c.DB.QueryRow(ctx, accountSpendSQL, accountID, day, monthStart(day)).Scan(&today, &month); err != nil {
 		return Verdict{Refusal: RefusalError}, fmt.Errorf("coach: read the account's spend: %w", err)
 	}
 	switch {
-	case month >= c.monthlyCap(tier):
+	case month >= c.Account.MonthlyUSD:
 		return c.accountCap(day, CapPeriodMonth), nil
 	case today >= c.Account.DailyUSD:
 		return c.accountCap(day, CapPeriodDay), nil
 	}
 	return Verdict{}, nil
-}
-
-// monthlyCap is tier's monthly cap; an account with no plan (a moderator) gets Premium's,
-// the lowest.
-func (c *Caps) monthlyCap(tier string) float64 {
-	switch tier {
-	case entitlements.TierRaidGuild:
-		return c.Account.MonthlyRaidGuildUSD
-	case entitlements.TierGuild:
-		return c.Account.MonthlyGuildUSD
-	}
-	return c.Account.MonthlyPremiumUSD
 }
 
 // accountCap is the account-cap verdict for period, lifting the next UTC day or month.

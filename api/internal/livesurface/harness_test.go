@@ -14,7 +14,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 )
 
@@ -63,15 +62,6 @@ func (f *fakeSims) OwnsServerRun(_ context.Context, _ int64, id string) (bool, e
 	return f.owned[id], nil
 }
 
-type fakeEntitlements struct{ premium bool }
-
-func (f *fakeEntitlements) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	if f.premium {
-		return true, "", nil
-	}
-	return false, entitlements.ReasonNoPlan, nil
-}
-
 // harness serves the routes with fakes for everything but the token store, which is real
 // when TEST_DATABASE_URL is set.
 type harness struct {
@@ -80,21 +70,21 @@ type harness struct {
 	accounts *fakeAccounts
 	raids    *fakeRaids
 	sims     *fakeSims
-	ent      *fakeEntitlements
-	actor    auth.Actor
-	server   *httptest.Server
-	pool     *pgxpool.Pool
+
+	actor  auth.Actor
+	server *httptest.Server
+	pool   *pgxpool.Pool
 }
 
 func newHarness(t *testing.T) *harness {
 	t.Helper()
 	h := &harness{
 		t: t, accounts: &fakeAccounts{}, raids: &fakeRaids{byKey: map[string]guilds.WidgetRaid{}, raidEnd: map[int64]time.Time{}},
-		sims: &fakeSims{owned: map[string]bool{}}, ent: &fakeEntitlements{},
+		sims:  &fakeSims{owned: map[string]bool{}},
 		actor: auth.Actor{UserID: 1, Role: "user", Method: "device", DeviceID: "ph", DeviceKind: auth.DeviceKindApp},
 	}
 	h.svc = &Service{
-		Accounts: h.accounts, Raids: h.raids, Sims: h.sims, Entitlements: h.ent,
+		Accounts: h.accounts, Raids: h.raids, Sims: h.sims,
 		Now: func() time.Time { return testNow },
 	}
 	mux := http.NewServeMux()

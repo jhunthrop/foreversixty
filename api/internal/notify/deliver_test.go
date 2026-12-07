@@ -8,25 +8,17 @@ import (
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 const deliverURL = "https://discord.com/api/webhooks/123456789/SECRET-TOKEN"
 
-type fakeEnts struct{ allowed bool }
-
-func (f *fakeEnts) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	return f.allowed, entitlements.ReasonEntitled, nil
-}
-
 type deliverRig struct {
 	d      *Deliverer
 	poster *FakePoster
-	ents   *fakeEnts
-	store  *Store
-	uid    int64
-	logs   *bytes.Buffer
+
+	store *Store
+	uid   int64
+	logs  *bytes.Buffer
 }
 
 func newDeliverRig(t *testing.T, events map[EventName]bool) *deliverRig {
@@ -45,9 +37,9 @@ func newDeliverRig(t *testing.T, events map[EventName]bool) *deliverRig {
 	if err := st.Save(context.Background(), SaveInput{UserID: uid, Kind: KindDiscord, ChannelID: "555", TokenBox: box, Events: events, Source: SourcePasted}); err != nil {
 		t.Fatal(err)
 	}
-	rig := &deliverRig{poster: &FakePoster{}, ents: &fakeEnts{allowed: true}, store: st, uid: uid, logs: &bytes.Buffer{}}
+	rig := &deliverRig{poster: &FakePoster{}, store: st, uid: uid, logs: &bytes.Buffer{}}
 	rig.d = &Deliverer{
-		Store: st, Sealer: sealer, Entitlements: rig.ents, Poster: rig.poster,
+		Store: st, Sealer: sealer, Poster: rig.poster,
 		PublicBaseURL: "https://foreversixty.gg", Log: slog.New(slog.NewTextHandler(rig.logs, nil)),
 	}
 	return rig
@@ -84,18 +76,13 @@ func TestDeliverPostsOnceAndRecordsSuccess(t *testing.T) {
 	}
 }
 
-func TestDeliverSkipsWhenOffLapsedOrDisabled(t *testing.T) {
+func TestDeliverSkipsWhenOffOrDisabled(t *testing.T) {
 	t.Run("event off", func(t *testing.T) {
 		r := newDeliverRig(t, map[EventName]bool{EventSimFinished: false, EventUploadParsed: true})
 		_ = r.deliver(t, EventSimFinished)
 		assertNoPost(t, r)
 	})
-	t.Run("lapsed", func(t *testing.T) {
-		r := newDeliverRig(t, bothEvents)
-		r.ents.allowed = false
-		_ = r.deliver(t, EventSimFinished)
-		assertNoPost(t, r)
-	})
+
 	t.Run("disabled", func(t *testing.T) {
 		r := newDeliverRig(t, bothEvents)
 		r.poster.PostErr = &DiscordError{Status: 500}
@@ -241,21 +228,6 @@ func TestAnUnreachableDiscordStoresAPlainSentence(t *testing.T) {
 	if w := r.webhook(t); w.Failures != 1 || w.LastError != "Discord could not be reached." {
 		t.Fatalf("webhook = %+v", w)
 	}
-}
-
-func TestAnErroredDeliveryLogsItsCause(t *testing.T) {
-	r := newDeliverRig(t, bothEvents)
-	r.d.Entitlements = errEnts{}
-	r.d.deliverQuietly(context.Background(), r.uid, Embed{}, EventSimFinished)
-	if out := r.logs.String(); !strings.Contains(out, "outcome=error") || !strings.Contains(out, "entitlement store down") {
-		t.Fatalf("log = %q", out)
-	}
-}
-
-type errEnts struct{}
-
-func (errEnts) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	return false, "", errors.New("entitlement store down")
 }
 
 func TestTheDefaultPostTimeoutIsFiveSeconds(t *testing.T) {

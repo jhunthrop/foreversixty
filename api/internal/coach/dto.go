@@ -8,22 +8,6 @@ import (
 // Answer statuses beyond the pack's own (§17.2).
 const statusWriting = "writing"
 
-// teaserDTO is everything a free owner is sent (§17.2, experience spec §10.2), plus the
-// spec's display label the strip and panel title need before any review text.
-type teaserDTO struct {
-	Status       string          `json:"status"`
-	Access       Access          `json:"access"`
-	Spec         string          `json:"spec"`
-	FindingCount int             `json:"finding_count"`
-	FixFirst     *teaserFirstDTO `json:"fix_first"`
-}
-
-type teaserFirstDTO struct {
-	Title   string `json:"title"`
-	Code    Code   `json:"code"`
-	SpellID *int64 `json:"spell_id"`
-}
-
 // fullDTO is the full and officer answer (§17.2), plus access.
 type fullDTO struct {
 	ReportID    string               `json:"report_id"`
@@ -124,36 +108,6 @@ type served struct {
 	persona    Persona
 	hasPersona bool
 	at         time.Time
-}
-
-// teaserOf is the free owner's answer: the count, and the first thing to fix with its
-// code and first spell.
-func teaserOf(p Pack) teaserDTO {
-	t := teaserDTO{Status: string(p.Status), Access: AccessTeaser, Spec: p.Context.SpecLabel, FindingCount: len(p.Findings)}
-	for _, f := range p.Findings {
-		if f.Rank == 1 {
-			t.FixFirst = &teaserFirstDTO{Title: f.Title, Code: f.Code, SpellID: firstSpell(p, f)}
-		}
-	}
-	return t
-}
-
-// firstSpell is the finding's first anchor spell, else its first named spell; nil when it
-// names none.
-func firstSpell(p Pack, f Finding) *int64 {
-	for _, id := range f.Anchors {
-		for _, a := range p.Anchors {
-			if a.ID == id && a.SpellID != 0 {
-				spell := a.SpellID
-				return &spell
-			}
-		}
-	}
-	if len(f.Facts.Spells) > 0 {
-		spell := f.Facts.Spells[0].ID
-		return &spell
-	}
-	return nil
 }
 
 // fullOf is the full or officer answer for one row.

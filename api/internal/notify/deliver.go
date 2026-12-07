@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/copygen"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 // SimEvents is what the sims job tells; nil-safe at the call site.
@@ -24,7 +23,6 @@ type UploadEvents interface {
 type Deliverer struct {
 	Store         *Store
 	Sealer        *Sealer
-	Entitlements  Entitlementer
 	Poster        Poster
 	PublicBaseURL string
 	// APIBaseURL is the API origin the ringed crest thumbnail is served from.
@@ -45,7 +43,7 @@ const (
 // Deliverer returns a Deliverer sharing the service's wiring.
 func (s *Service) Deliverer() *Deliverer {
 	return &Deliverer{
-		Store: s.Store, Sealer: s.Sealer, Entitlements: s.Entitlements,
+		Store: s.Store, Sealer: s.Sealer,
 		Poster: s.Poster, PublicBaseURL: s.PublicBaseURL, APIBaseURL: s.APIBaseURL, Log: s.Log,
 	}
 }
@@ -92,8 +90,7 @@ func (d *Deliverer) deliverQuietly(ctx context.Context, userID int64, embed Embe
 }
 
 // Deliver posts embed when the member has a live webhook with every needed
-// event on (the first names the event in the log) and still holds the
-// entitlement. Skips are silent successes. needs must name at least one
+// event on (the first names the event in the log). Skips are silent successes. needs must name at least one
 // event. The error it returns never holds the URL, token or message text.
 func (d *Deliverer) Deliver(ctx context.Context, userID int64, embed Embed, needs ...EventName) error {
 	if len(needs) == 0 {
@@ -104,13 +101,6 @@ func (d *Deliverer) Deliver(ctx context.Context, userID int64, embed Embed, need
 		return err
 	}
 	if !found || hook.DisabledAt != nil || !allOn(hook.Events, needs) {
-		return nil
-	}
-	allowed, _, err := d.Entitlements.Can(ctx, userID, entitlements.FeatureNotifications)
-	if err != nil {
-		return err
-	}
-	if !allowed {
 		return nil
 	}
 	box, err := d.Store.TokenBox(ctx, userID, KindDiscord)

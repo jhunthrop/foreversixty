@@ -9,7 +9,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/server"
@@ -19,7 +18,7 @@ import (
 // encryption key there is nothing to seal webhook tokens with, so the
 // feature is off: no routes and no /v1/me block. notify.Service itself is
 // the auth.NotificationsView, so no adapter sits between them.
-func newNotifyService(cfg config.Config, pool *pgxpool.Pool, ents notify.Entitlementer, log *slog.Logger) *notify.Service {
+func newNotifyService(cfg config.Config, pool *pgxpool.Pool, log *slog.Logger) *notify.Service {
 	if len(cfg.NotifyEncryptionKey) == 0 {
 		log.Warn("notify", "state", "notifications off", "effect", "no Discord routes, no /v1/me block")
 		return nil
@@ -30,7 +29,7 @@ func newNotifyService(cfg config.Config, pool *pgxpool.Pool, ents notify.Entitle
 		return nil
 	}
 	return &notify.Service{
-		Store: &notify.Store{Pool: pool}, GuildStore: &notify.GuildStore{Pool: pool}, Sealer: sealer, Entitlements: ents,
+		Store: &notify.Store{Pool: pool}, GuildStore: &notify.GuildStore{Pool: pool}, Sealer: sealer,
 		Poster: notify.NewHTTPPoster(notify.AvatarURL(cfg.PublicBaseURL)), PublicBaseURL: cfg.PublicBaseURL, APIBaseURL: cfg.APIBaseURL, Log: log,
 		OAuth: newDiscordOAuth(cfg), CookieSecure: strings.HasPrefix(cfg.APIBaseURL, "https://"),
 	}
@@ -56,8 +55,7 @@ func newJobGuilds(cfg config.Config, pool *pgxpool.Pool, log *slog.Logger) *guil
 		return g
 	}
 	if router := newEventsRouter(context.Background(), cfg, pool, nil, log); router != nil {
-		// The night's raid.summary names the coach notes to an account that holds the coach.
-		g.Events, g.Entitlements = router, &entitlements.Store{Pool: pool}
+		g.Events = router
 	}
 	return g
 }
@@ -65,8 +63,8 @@ func newJobGuilds(cfg config.Config, pool *pgxpool.Pool, log *slog.Logger) *guil
 // wireNotify builds the notify service into deps and connects it to the
 // accounts and guilds services it talks to. It leaves deps.Notify nil when
 // notifications are off.
-func wireNotify(cfg config.Config, pool *pgxpool.Pool, ents notify.Entitlementer, accounts *auth.Service, deps *server.Deps, log *slog.Logger) {
-	deps.Notify = newNotifyService(cfg, pool, ents, log)
+func wireNotify(cfg config.Config, pool *pgxpool.Pool, accounts *auth.Service, deps *server.Deps, log *slog.Logger) {
+	deps.Notify = newNotifyService(cfg, pool, log)
 	if deps.Notify == nil {
 		return
 	}

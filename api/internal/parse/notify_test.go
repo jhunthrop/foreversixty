@@ -5,18 +5,11 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 )
 
 const hookURL = "https://discord.com/api/webhooks/1/token"
-
-type allowAll struct{}
-
-func (allowAll) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	return true, entitlements.ReasonEntitled, nil
-}
 
 // notifying wires a saved webhook for the report's owner into d.
 func notifying(t *testing.T, d *Deps, reportID string) *notify.FakePoster {
@@ -45,7 +38,7 @@ func notifyingWith(t *testing.T, d *Deps, reportID string, events map[notify.Eve
 	}
 	poster := &notify.FakePoster{}
 	d.Notify = &notify.Deliverer{
-		Store: st, Sealer: sealer, Entitlements: allowAll{}, Poster: poster,
+		Store: st, Sealer: sealer, Poster: poster,
 		PublicBaseURL: "https://foreversixty.gg",
 	}
 	return poster

@@ -26,9 +26,6 @@ const (
 	DefaultCapCents = 50000
 	// MaxCapCents bounds what the owner may type (the creators migration's check).
 	MaxCapCents = 1000000
-	// CodeTrialDays is the free month a creator's code gives at checkout, on Premium or a guild plan
-	// (billing reads it through CodeTrialDays()).
-	CodeTrialDays = 30
 )
 
 // The windows the rules read.

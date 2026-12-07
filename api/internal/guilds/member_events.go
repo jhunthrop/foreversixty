@@ -15,7 +15,6 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/events"
 )
 
@@ -206,11 +205,9 @@ func (s *Service) summaryFor(ctx context.Context, facts RaidPostFacts, uid int64
 	e.Title = fmt.Sprintf(summaryCopy.Title, p.Title)
 	lines := []string{summaryCopy.Report}
 	e.Data["report_id"] = reportID
-	e.Data["coach_ready"] = "false"
-	if s.holdsCoach(ctx, facts.GuildID, uid) {
-		lines = append(lines, summaryCopy.Coach)
-		e.Data["coach_ready"] = "true"
-	}
+	// The log coach is free for every account.
+	lines = append(lines, summaryCopy.Coach)
+	e.Data["coach_ready"] = "true"
 	if len(loot) > 0 {
 		names, ids := make([]string, 0, len(loot)), make([]string, 0, len(loot))
 		for _, l := range loot {
@@ -228,20 +225,6 @@ func (s *Service) summaryFor(ctx context.Context, facts RaidPostFacts, uid int64
 	}
 	e.Body = strings.Join(lines, " ")
 	return e
-}
-
-// holdsCoach is whether the account holds the log coach, the personal check the coach itself
-// makes (a guild seat counts there); a failed ask is false.
-func (s *Service) holdsCoach(ctx context.Context, guildID, uid int64) bool {
-	if s.Entitlements == nil {
-		return false
-	}
-	ok, _, err := s.Entitlements.Can(ctx, uid, entitlements.FeatureLogCoach)
-	if err != nil {
-		s.logger().Warn("guilds", "op", "event_raid_summary_coach", "guild_id", guildID, "err", err)
-		return false
-	}
-	return ok
 }
 
 // nightLoot is each award of the guild's attached to the report, with its winner's account.

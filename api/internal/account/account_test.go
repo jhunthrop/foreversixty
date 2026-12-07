@@ -6,10 +6,6 @@ import (
 	"slices"
 	"strings"
 	"testing"
-
-	stripe "github.com/stripe/stripe-go/v82"
-
-	"github.com/jhunthrop/foreversixty/api/internal/billing"
 )
 
 func TestConfirmedTakesTheBattletagOrTheWordInAnyCase(t *testing.T) {
@@ -39,13 +35,11 @@ func TestConfirmedTakesTheBattletagOrTheWordInAnyCase(t *testing.T) {
 
 func TestObligationMessageNamesEveryGuildAndItsFix(t *testing.T) {
 	got := ObligationMessage([]Obligation{
-		{GuildName: "Olympus XXVII", Claim: true, GuildPlan: true},
+		{GuildName: "Olympus XXVII", Claim: true},
 		{GuildName: "Ashen Verdict", Claim: true},
-		{GuildName: "Night Watch", GuildPlan: true},
 	})
 	for _, want := range []string{
 		"You hold the claim on Olympus XXVII and Ashen Verdict. Release the claim on your account page first",
-		"You pay for the Guild plan of Olympus XXVII and Night Watch, so deleting your account would end it",
 	} {
 		if !strings.Contains(got, want) {
 			t.Errorf("message %q\nlacks %q", got, want)
@@ -65,9 +59,6 @@ func TestDeleteRemovesTheAccountsOwnAndKeepsWhatIsShared(t *testing.T) {
 	other := seedUser(t, pool, "Thandrel#1894", "user")
 	guild := seedGuild(t, pool, "Olympus XXVII", other)
 
-	// Billing: own Premium, live at Stripe.
-	seedPremium(t, pool, victim, "sub_prem")
-	r.liveSubscription("sub_prem")
 	// Sign-ins, devices, Discord.
 	exec(t, pool, `insert into sessions (id, user_id, method, expires_at) values ('sess-v', $1, 'bnet', now() + interval '1 day')`, victim)
 	exec(t, pool, `insert into sessions (id, user_id, method, expires_at) values ('sess-o', $1, 'bnet', now() + interval '1 day')`, other)
@@ -137,24 +128,7 @@ func TestDeleteRemovesTheAccountsOwnAndKeepsWhatIsShared(t *testing.T) {
 			}
 		}
 	})
-	t.Run("billing", func(t *testing.T) {
-		if !slices.Equal(r.gateway.CanceledNow, []string{"sub_prem"}) {
-			t.Fatalf("cancelled now = %v, want the Premium subscription", r.gateway.CanceledNow)
-		}
-		if len(r.gateway.CanceledAtPeriodEnd) != 0 {
-			t.Fatalf("cancelled at period end = %v, want an immediate cancel", r.gateway.CanceledAtPeriodEnd)
-		}
-		if n := count(t, pool, `select count(*) from stripe_customers where stripe_customer_id = 'cus_sub_prem'`); n != 0 {
-			t.Fatal("the link to the Stripe customer is still stored")
-		}
-		if n := count(t, pool, `select count(*) from entitlements where stripe_subscription_id = 'sub_prem'`); n != 0 {
-			t.Fatal("the Premium entitlement is still there")
-		}
-	})
 	t.Run("discord", func(t *testing.T) {
-		if !slices.Equal(r.discord.revoked, []int64{victim}) {
-			t.Fatalf("revoked = %v, want the account", r.discord.revoked)
-		}
 		for _, q := range []string{`select count(*) from discord_links where discord_user_id = 'd-v'`,
 			`select count(*) from discord_role_links where discord_user_id = 'd-v'`} {
 			if n := count(t, pool, q); n != 0 {
@@ -265,14 +239,12 @@ func TestDeleteRemovesTheAccountsOwnAndKeepsWhatIsShared(t *testing.T) {
 func TestATypedConfirmationThatDoesNotMatchChangesNothing(t *testing.T) {
 	r := newRig(t)
 	victim := seedUser(t, r.pool, "Felsnap#1234", "user")
-	seedPremium(t, r.pool, victim, "sub_prem")
-	r.liveSubscription("sub_prem")
 	for _, typed := range []string{"Felsnap", "delete my account", "Thandrel#1894"} {
 		if _, err := r.svc.Delete(context.Background(), victim, typed); !errors.Is(err, ErrConfirmMismatch) {
 			t.Fatalf("Delete(%q) err = %v, want ErrConfirmMismatch", typed, err)
 		}
 	}
-	if !userExists(t, r.pool, victim) || len(r.gateway.CanceledNow) != 0 || len(r.discord.revoked) != 0 {
+	if !userExists(t, r.pool, victim) {
 		t.Fatal("a refused confirmation changed something")
 	}
 }
@@ -295,8 +267,6 @@ func TestTheGuildClaimHolderIsRefusedUntilTheClaimIsReleased(t *testing.T) {
 	r := newRig(t)
 	gm := seedUser(t, r.pool, "Thandrel#1894", "user")
 	guild := seedGuild(t, r.pool, "Olympus XXVII", gm)
-	seedPremium(t, r.pool, gm, "sub_prem")
-	r.liveSubscription("sub_prem")
 
 	_, err := r.svc.Delete(context.Background(), gm, "delete")
 	var obligation *ObligationError
@@ -304,8 +274,8 @@ func TestTheGuildClaimHolderIsRefusedUntilTheClaimIsReleased(t *testing.T) {
 		obligation.Guilds[0].GuildName != "Olympus XXVII" {
 		t.Fatalf("err = %v, want the claim on Olympus XXVII", err)
 	}
-	if !userExists(t, r.pool, gm) || len(r.gateway.CanceledNow) != 0 {
-		t.Fatal("a refused deletion cancelled or deleted something")
+	if !userExists(t, r.pool, gm) {
+		t.Fatal("a refused deletion deleted something")
 	}
 
 	exec(t, r.pool, `update guilds set claimed_by = null where id = $1`, guild) // Release claim
@@ -314,35 +284,6 @@ func TestTheGuildClaimHolderIsRefusedUntilTheClaimIsReleased(t *testing.T) {
 	}
 	if userExists(t, r.pool, gm) {
 		t.Fatal("the account is still there")
-	}
-}
-
-func TestAGuildPlanPayerIsRefusedUnlessThePlanIsAlreadyEnding(t *testing.T) {
-	r := newRig(t)
-	gm := seedUser(t, r.pool, "Thandrel#1894", "user")
-	payer := seedUser(t, r.pool, "Felsnap#1234", "user")
-	guild := seedGuild(t, r.pool, "Olympus XXVII", gm)
-	seedGuildPlan(t, r.pool, guild, payer, "sub_guild", false)
-	r.liveSubscription("sub_guild")
-
-	_, err := r.svc.Delete(context.Background(), payer, "delete")
-	var obligation *ObligationError
-	if !errors.As(err, &obligation) || !obligation.Guilds[0].GuildPlan || obligation.Guilds[0].Claim {
-		t.Fatalf("err = %v, want the guild plan obligation", err)
-	}
-	if len(r.gateway.CanceledNow) != 0 {
-		t.Fatal("the guild's plan was cancelled by a refused deletion")
-	}
-
-	exec(t, r.pool, `update entitlements set cancel_at_period_end = true where stripe_subscription_id = 'sub_guild'`)
-	if _, err := r.svc.Delete(context.Background(), payer, "delete"); err != nil {
-		t.Fatalf("with the plan already ending: %v", err)
-	}
-	if !slices.Equal(r.gateway.CanceledNow, []string{"sub_guild"}) {
-		t.Fatalf("cancelled now = %v, want the ending plan ended", r.gateway.CanceledNow)
-	}
-	if n := count(t, r.pool, `select count(*) from entitlements where guild_id = $1 and billing_user_id is null`, guild); n != 1 {
-		t.Fatal("the guild's plan row should stay, its payer unlinked, for the webhook to close")
 	}
 }
 
@@ -357,51 +298,13 @@ func TestStaffAccountsAreClosedBySupport(t *testing.T) {
 	}
 }
 
-func TestAFailedStripeCancelDeletesNothing(t *testing.T) {
-	t.Run("no gateway", func(t *testing.T) {
-		r := newRig(t)
-		victim := seedUser(t, r.pool, "Felsnap#1234", "user")
-		seedPremium(t, r.pool, victim, "sub_prem")
-		r.svc.Billing = &billing.Service{Store: &billing.Store{Pool: r.pool}} // Stripe not configured
-		if _, err := r.svc.Delete(context.Background(), victim, "delete"); !errors.Is(err, ErrBilling) {
-			t.Fatalf("err = %v, want ErrBilling", err)
-		}
-		if !userExists(t, r.pool, victim) || len(r.discord.revoked) != 0 {
-			t.Fatal("something was deleted although the subscription was not cancelled")
-		}
-	})
-	t.Run("stripe refuses", func(t *testing.T) {
-		r := newRig(t)
-		victim := seedUser(t, r.pool, "Felsnap#1234", "user")
-		seedPremium(t, r.pool, victim, "sub_prem")
-		r.liveSubscription("sub_prem")
-		r.gateway.CancelErr = errors.New("stripe: api_error")
-		if _, err := r.svc.Delete(context.Background(), victim, "delete"); !errors.Is(err, ErrBilling) {
-			t.Fatalf("err = %v, want ErrBilling", err)
-		}
-		if !userExists(t, r.pool, victim) {
-			t.Fatal("the account was deleted although Stripe refused the cancel")
-		}
-	})
-}
-
-func TestASubscriptionStripeAlreadyEndedIsNotCancelledAgain(t *testing.T) {
+// TestDeleteAccountWithoutBilling: an old Premium row from before the free release neither
+// blocks the deletion nor reaches Stripe.
+func TestDeleteAccountWithoutBilling(t *testing.T) {
 	r := newRig(t)
 	victim := seedUser(t, r.pool, "Felsnap#1234", "user")
-	seedPremium(t, r.pool, victim, "sub_prem")
-	r.gateway.Subscriptions["sub_prem"] = &stripe.Subscription{ID: "sub_prem", Status: stripe.SubscriptionStatusCanceled}
-	if _, err := r.svc.Delete(context.Background(), victim, "delete"); err != nil {
-		t.Fatal(err)
-	}
-	if len(r.gateway.CanceledNow) != 0 {
-		t.Fatalf("cancelled now = %v, want no call for an ended subscription", r.gateway.CanceledNow)
-	}
-}
-
-func TestADiscordFailureDoesNotStopTheDeletion(t *testing.T) {
-	r := newRig(t)
-	victim := seedUser(t, r.pool, "Felsnap#1234", "user")
-	r.discord.err = errors.New("linkedrole: discord call failed")
+	exec(t, r.pool, `insert into entitlements (user_id, plan, source, status, stripe_subscription_id, billing_user_id)
+		values ($1, 'premium', 'stripe', 'active', 'sub_old', $1)`, victim)
 	if _, err := r.svc.Delete(context.Background(), victim, "delete"); err != nil {
 		t.Fatal(err)
 	}

@@ -8,7 +8,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jhunthrop/foreversixty/api/internal/billing/catalog"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/textfmt"
@@ -53,7 +52,7 @@ func (s *Service) readinessReply(ctx context.Context, guildID int64, viewer *int
 		return Reply{}, fmt.Errorf("discordbot: readiness path: %w", err)
 	}
 	ans, err := s.readinessFor(ctx, guildID, *viewer, raw)
-	if refusal, ok := s.readinessRefusal(err, guildName, checkoutGuildURL(s.d.PublicBaseURL, guildID)); ok {
+	if refusal, ok := readinessRefusal(err, guildName); ok {
 		refusal.Update = update
 		return refusal, nil
 	}
@@ -92,35 +91,15 @@ func (s *Service) readinessFor(ctx context.Context, guildID, viewer int64, raw s
 	return s.d.Guilds.RaidReadiness(ctx, guildID, viewer, id)
 }
 
-// checkoutGuildURL opens the checkout's guild step with the Raid guild plan chosen for guildID,
-// where an officer subscribes or moves the guild up.
-func checkoutGuildURL(base string, guildID int64) string {
-	return base + catalog.CheckoutPath + "?plan=raid_guild&interval=yearly&guild_id=" + strconv.FormatInt(guildID, 10)
-}
-
 // readinessRefusal is the sentence for a gate's refusal; ok is false for any other error.
-func (s *Service) readinessRefusal(err error, guildName, billing string) (Reply, bool) {
-	planLink := func(label string) Component {
-		return Component{Kind: KindButton, Style: StyleLink, Label: label, URL: billing}
-	}
+func readinessRefusal(err error, guildName string) (Reply, bool) {
 	switch {
 	case errors.Is(err, guilds.ErrNotOfficer):
 		return pressReply(fill(officerCopy.NotOfficer, "{Guild}", guildName), false), true
-	case errors.Is(err, guilds.ErrRaidGuildGranted):
-		return grantedPlanReply(), true
-	case errors.Is(err, guilds.ErrRaidGuildRequired):
-		return pressReply(officerCopy.RaidGuild, false, planLink(officerCopy.MoveToRaidGuild)), true
 	case errors.Is(err, guilds.ErrClaimContested):
 		return pressReply(officerCopy.Frozen, false), true
 	}
 	return Reply{}, false
-}
-
-// grantedPlanReply answers a Raid guild feature on a plan Forever Sixty granted: there is no
-// upgrade to buy, so it asks us on Discord in the site's words (copy.ts grantedMove).
-func grantedPlanReply() Reply {
-	return pressReply(officerCopy.GrantedMove, false,
-		Component{Kind: KindButton, Style: StyleLink, Label: officerCopy.AskUsOnDiscord, URL: CommunityDiscordInvite})
 }
 
 // readinessEmbed is the board summary: who signed, who has something to fix, and the first ten

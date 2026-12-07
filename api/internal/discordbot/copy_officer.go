@@ -40,12 +40,6 @@ var officerCopy = struct {
 	ToFix, ReadinessMore, Board string
 	// The refusals: a member, an unlinked viewer, a frozen claim.
 	NotOfficer, ReadinessUnlinked, Frozen string
-	// RaidGuild and MoveToRaidGuild (Task 14's addition) answer a Guild-tier guild: the board is
-	// part of Raid guild (launch pricing §3.2.8, the site's GuildPlanGate sentence).
-	RaidGuild, MoveToRaidGuild string
-	// GrantedMove and AskUsOnDiscord answer a Guild plan Forever Sixty granted: no Move to
-	// buy, so it asks us (the site's guildGateCopy.grantedMove, word for word).
-	GrantedMove, AskUsOnDiscord string
 }{
 	ReportPrefix:          copygen.DiscordOfficerReportPrefix,
 	KillOrder:             copygen.DiscordOfficerKillOrder,
@@ -83,10 +77,6 @@ var officerCopy = struct {
 	NotOfficer:            copygen.DiscordOfficerNotOfficer,
 	ReadinessUnlinked:     copygen.DiscordOfficerReadinessUnlinked,
 	Frozen:                copygen.DiscordOfficerFrozen,
-	RaidGuild:             copygen.DiscordOfficerRaidGuild,
-	MoveToRaidGuild:       copygen.DiscordOfficerMoveToRaidGuild,
-	GrantedMove:           copygen.DiscordOfficerGrantedMove,
-	AskUsOnDiscord:        copygen.DiscordOfficerAskUsOnDiscord,
 }
 
 // CommunityDiscordInvite is the Forever Sixty Discord invite, web/src/data/links.json's

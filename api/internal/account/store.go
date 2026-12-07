@@ -9,7 +9,6 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/jhunthrop/foreversixty/api/internal/billing"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 )
 
@@ -34,8 +33,6 @@ type Obligation struct {
 	GuildName string
 	// Claim: the account holds the guild's claim (the guild master on the site).
 	Claim bool
-	// GuildPlan: the account pays for the guild's live Guild plan, not already set to end.
-	GuildPlan bool
 }
 
 // Erased is what the transaction removed that needs work outside the database.
@@ -72,19 +69,11 @@ func readAccount(ctx context.Context, q querier, sql string, id int64) (Account,
 	return a, nil
 }
 
-// obligationsSQL is every guild whose claim the account holds or whose live Guild plan it
-// pays for. A plan the payer already set to end at its period end is not an obligation: the
-// guild was told it is ending, and the deletion only ends it sooner.
+// obligationsSQL is every guild whose claim the account holds.
 const obligationsSQL = `
-	select g.id, g.name, coalesce(g.claimed_by = $1, false) as claim,
-	  exists (select 1 from entitlements e
-	          where e.guild_id = g.id and e.billing_user_id = $1 and not e.cancel_at_period_end
-	            and ` + billing.LiveStripeSQL + `) as guild_plan
+	select g.id, g.name, true as claim
 	from guilds g
 	where g.claimed_by = $1
-	   or exists (select 1 from entitlements e
-	              where e.guild_id = g.id and e.billing_user_id = $1 and not e.cancel_at_period_end
-	                and ` + billing.LiveStripeSQL + `)
 	order by lower(g.name), g.id`
 
 // Obligations lists the guilds that block the deletion; none means it may go ahead.
@@ -101,7 +90,7 @@ func readObligations(ctx context.Context, q querier, userID int64) ([]Obligation
 	var out []Obligation
 	for rows.Next() {
 		var o Obligation
-		if err := rows.Scan(&o.GuildID, &o.GuildName, &o.Claim, &o.GuildPlan); err != nil {
+		if err := rows.Scan(&o.GuildID, &o.GuildName, &o.Claim); err != nil {
 			return nil, fmt.Errorf("account: guild obligations of %d: %w", userID, err)
 		}
 		out = append(out, o)

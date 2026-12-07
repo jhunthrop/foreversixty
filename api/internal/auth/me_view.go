@@ -16,9 +16,8 @@ type NotificationsBlock struct {
 // NotificationsView is the part of the notify service the account read needs. It is an
 // interface because notify imports this package.
 type NotificationsView interface {
-	// DiscordBlock answers the member's saved channel, or nil when none is saved. entitled
-	// is their notifications entitlement, which decides whether a kept webhook reads as lapsed.
-	DiscordBlock(ctx context.Context, userID int64, entitled bool) (*DiscordBlock, error)
+	// DiscordBlock answers the member's saved channel, or nil when none is saved.
+	DiscordBlock(ctx context.Context, userID int64) (*DiscordBlock, error)
 	// ConnectEnabled reports whether the one-click connect is configured.
 	ConnectEnabled() bool
 }
@@ -39,7 +38,7 @@ type Me struct {
 	// MainCharacterKey is the account's chosen main, omitted until chosen.
 	MainCharacterKey *string `json:"main_character_key,omitempty"`
 	// FinishedSims are the caller's unseen finished server runs, newest first, at most three.
-	// Always present; empty unless the caller holds the server_sims entitlement.
+	// Always present.
 	FinishedSims []FinishedSim `json:"finished_sims"`
 	// ServerSims is omitted when no sims store is configured.
 	ServerSims *ServerSimsView `json:"server_sims,omitempty"`
@@ -51,18 +50,17 @@ type Me struct {
 	DiscordLink *DiscordLinkBlock `json:"discord_link"`
 	// DiscordLinkSuggested names a guild whose bot a link would unlock; only while unlinked.
 	DiscordLinkSuggested *string `json:"discord_link_suggested"`
-	// SeatViews adds seat, seat_offer and ended_seat; each is omitted while absent.
-	SeatViews
+
 	// CreatorView adds creator and creator_requests (me_creator.go); each is omitted while it says nothing.
 	CreatorView
 }
 
 // buildNotifications resolves the notifications half of /v1/me; nil when the feature is off.
-func (s *Service) buildNotifications(ctx context.Context, userID int64, entitled bool) (*NotificationsBlock, error) {
+func (s *Service) buildNotifications(ctx context.Context, userID int64) (*NotificationsBlock, error) {
 	if s.Notifications == nil {
 		return nil, nil
 	}
-	discord, err := s.Notifications.DiscordBlock(ctx, userID, entitled)
+	discord, err := s.Notifications.DiscordBlock(ctx, userID)
 	if err != nil {
 		return nil, fmt.Errorf("auth: me: notifications: %w", err)
 	}

@@ -330,7 +330,7 @@ func TestAckSaysWhatBecameOfTheNewestSimRequest(t *testing.T) {
 		want    string
 	}{
 		{"queued", true, "queued"},
-		{"needs premium", false, "needs_premium"},
+		{"over the daily cap", false, "daily_cap"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			h := newOutboxHarness(t, c.allowed)

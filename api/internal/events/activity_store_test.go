@@ -99,13 +99,13 @@ func TestActivityFiltersByGroup(t *testing.T) {
 	st := &Store{Pool: pool}
 	uid := seedUser(t, pool, "g")
 	ctx := context.Background()
-	recordAll(t, st, uid, RaidPosted, RaidShort, SimFinished, BandEntered, CoachReady, BillingFailed)
+	recordAll(t, st, uid, RaidPosted, RaidShort, SimFinished, BandEntered, CoachReady, GuildApproved)
 	cases := map[Group][]Kind{
 		GroupRaids:   {RaidPosted},
 		GroupOfficer: {RaidShort},
 		GroupGear:    {BandEntered, SimFinished},
 		GroupLogs:    {CoachReady},
-		GroupAccount: {BillingFailed},
+		GroupAccount: {GuildApproved},
 		GroupLadder:  {},
 	}
 	for g, want := range cases {

@@ -152,6 +152,18 @@ func (s *Store) Save(ctx context.Context, id string, userID *int64, title string
 	return nil
 }
 
+// ServerRunsToday counts the server-lane runs userID started on now's UTC day.
+func (s *Store) ServerRunsToday(ctx context.Context, userID int64, now time.Time) (int, error) {
+	day := now.UTC().Truncate(24 * time.Hour)
+	var n int
+	if err := s.Pool.QueryRow(ctx,
+		`select count(*) from sims where user_id = $1 and lane = $2 and created_at >= $3 and created_at < $4`,
+		userID, simapi.LaneServer, day, day.Add(24*time.Hour)).Scan(&n); err != nil {
+		return 0, fmt.Errorf("sims: server runs today for %d: %w", userID, err)
+	}
+	return n, nil
+}
+
 // Queue writes the placeholder row a server run starts from, so the
 // page has something to poll before the job has produced anything and
 // the job has the request to read back.

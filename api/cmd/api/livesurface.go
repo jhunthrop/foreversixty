@@ -10,7 +10,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/app"
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/livesurface"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
@@ -21,12 +20,12 @@ const liveSweepEvery = time.Hour
 
 // liveSurfaceWiring is what the mobile live surfaces read.
 type liveSurfaceWiring struct {
-	cfg     config.Config
-	pool    *pgxpool.Pool
-	auth    *auth.Store
-	guilds  *guilds.Service
-	sims    *sims.Store
-	entitle *entitlements.Store
+	cfg    config.Config
+	pool   *pgxpool.Pool
+	auth   *auth.Store
+	guilds *guilds.Service
+	sims   *sims.Store
+
 	// homes is the Home answer (APP_API); nil leaves the snapshot's upgrades null.
 	homes *app.Service
 	log   *slog.Logger
@@ -44,7 +43,7 @@ func newLiveSurface(ctx context.Context, w liveSurfaceWiring) *livesurface.Servi
 	tokens := &livesurface.Store{Pool: w.pool}
 	go sweepLiveRegistrations(ctx, tokens, w.log)
 	svc := &livesurface.Service{
-		Accounts: w.auth, Raids: w.guilds, Sims: w.sims, Entitlements: w.entitle, Tokens: tokens, Log: w.log,
+		Accounts: w.auth, Raids: w.guilds, Sims: w.sims, Tokens: tokens, Log: w.log,
 	}
 	if w.homes != nil {
 		svc.Upgrades = livesurface.HomeUpgrades{Homes: w.homes}
