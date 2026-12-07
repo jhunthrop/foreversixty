@@ -31,7 +31,7 @@ const connect = (state: ConnectPageState) => (page: Page) => openConnectState(pa
 
 /** Each view: how to open it and its directions mock (none: the build alone). */
 const VIEWS: ReadonlyArray<{ view: string; open: (page: Page) => Promise<void>; mock?: string }> = [
-  { view: 'account', open: account('account-premium'), mock: 'b4-account' },
+  { view: 'account', open: account('account-linked'), mock: 'b4-account' },
   { view: 'account-free', open: account('account') },
   { view: 'account-new', open: account('account-new') },
   { view: 'account-out', open: (page) => signedOut(page, '/account') },

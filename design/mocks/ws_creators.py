@@ -217,14 +217,11 @@ def facts(rows: list[dict]) -> str:
     return '<dl class="kv">' + ''.join(f'<dt>{e(f["label"])}</dt><dd>{e(f["value"])}{sub(f)}</dd>' for f in rows) + '</dl>'
 
 
-def lane(section_id: str, first: bool) -> str:
+def lane(section_id: str) -> str:
     ln = next((x for x in PR['lanes'] if x['section'] == section_id), None)
     if ln is None:
         return ''
-    html = LaneBlock(e(ln['label']), facts(ln['figures']))
-    if first:
-        html += LaneBlock(e(PR['examplesLabel']), facts(PG['examples']), e(PR['examplesNote']))
-    return f'<div class="cr-lane">{html}</div>'
+    return f'<div class="cr-lane">{LaneBlock(e(ln["label"]), facts(ln["figures"]))}</div>'
 
 
 def program() -> str:
@@ -235,8 +232,8 @@ def program() -> str:
     head = PageHeader(e(PR['pageTitle']), answer=f'<div class="cr-ans">{answer}{_Button(e(PR["apply"]), primary=True)}</div>')
     toc = Toc(e(PR['contentsLabel']), [(e(s['title']), s['id']) for s in PR['sections']], PR['sections'][0]['id'])
     lead = f'<div class="cr-lead" data-region="{REGION["intro"]}">{paragraphs([PR["lead"]])}</div>'
-    body = (lead + ''.join(ReadingSection(e(s['title']), paragraphs(s['paragraphs']), lane(s['id'], i == 0), s['id'])
-                           for i, s in enumerate(PR['sections']))
+    body = (lead + ''.join(ReadingSection(e(s['title']), paragraphs(s['paragraphs']), lane(s['id']), s['id'])
+                           for s in PR['sections'])
             + ReadingSection(e(PR['applySection']['title']),
                              paragraphs(PR['applySection']['paragraphs']) + f'<div class="cr-apply">{_Button(e(PR["applyAction"]), primary=True)}</div>',
                              '', PR['applySection']['id']))
