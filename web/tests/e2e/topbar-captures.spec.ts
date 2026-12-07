@@ -69,7 +69,23 @@ async function openHome(page: Page, size: Size, viewer: Viewer = 'member', bar: 
   await page.waitForLoadState('networkidle');
 }
 
+/** Every image on screen has loaded and decoded. A panel's icons are lazy and start loading only
+ *  when it opens, so a shot taken at once can catch an empty frame (the member's loot row did). */
+async function imagesOnScreenReady(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const onScreen = [...document.images].filter((img) => {
+      const box = img.getBoundingClientRect();
+      return (
+        box.width > 0 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth
+      );
+    });
+    // decode() settles once the image has loaded and decoded; a broken one rejects (its socket shows).
+    return Promise.all(onScreen.map((img) => img.decode().catch(() => undefined)));
+  });
+}
+
 async function shoot(page: Page, name: string): Promise<void> {
+  await imagesOnScreenReady(page);
   mkdirSync(OUT, { recursive: true });
   await page.screenshot({ path: path.join(OUT, `${name}.png`), animations: 'disabled', caret: 'hide' });
 }
