@@ -456,33 +456,7 @@ body{display:flex;flex-direction:column;min-height:100vh}.fs-foot{margin-top:aut
 .st-grid{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.st-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
 .st-stack{display:flex;flex-direction:column;gap:6px}.st-foot{max-width:900px}.st-foot .tedit-f{border-top:0;padding-inline:0}
 .st-tabs{max-width:390px}.st-tabs .tedit-tabs{display:flex}.st-tabs .tedit-tree:not(.on){display:none}.st-tabs .tedit-cols{grid-template-columns:minmax(0,1fr)}.st-tabs .tedit-tree{border-left:0!important}
-</style><style>@media(min-width:900px){.head .ans[data-region]{min-width:0}}.pc:has(>.layout-wb){padding-bottom:0}</style><style>
-/* page-level layout only (no surfaces) */
-.stack{display:flex;flex-direction:column;gap:12px;min-width:0}.stack.tight{gap:6px}
-.acts{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
-.lede{font-size:15px;line-height:24px;max-width:72ch}.t-small{max-width:80ch}
-.fd{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pcol .rprose.ruled li,.plan .rprose.ruled li{padding-block:8px}.pcol .rprose.lane,.plan .rprose.lane{font-size:15px;line-height:22px}
-.pcol .btn{align-self:flex-start}
-@media(max-width:767px){.pcol .btn{align-self:stretch}}
-.ans-who{display:flex;align-items:center;gap:12px}.ans-who b{display:block;font:700 18px/22px var(--font-body)}.ans-links{display:flex;gap:16px;flex-wrap:wrap;font-size:16px}  /* the links take the page head's 16 px */
-@media(min-width:900px){.head .ans:has(>.ans-plan),.head .ans:has(>.ans-who){min-width:300px}.ans-who{justify-content:flex-end;text-align:right}.ans-links{justify-content:flex-end}}
-.ans-plan{display:flex;flex-direction:column;gap:2px}.ans-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-@media(min-width:900px){.ans-plan{align-items:flex-end}.ans-line{justify-content:flex-end}}
-.coach .opening{font-size:15px;line-height:23px}
-.coach .who{display:flex;gap:12px;align-items:center}.coach .who b{font:700 16px/20px var(--font-body);color:var(--strong)}
-.alert{color:var(--strong)}.wipe-t{color:var(--wipe)}
-.rowsel{display:flex;align-items:center;gap:8px}
-.swt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
-.planfig{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.dev .row .sub{white-space:normal}
-.msg{display:flex;flex-direction:column;gap:12px}
-@media(max-width:1023px){.btn.sm{height:44px}}
-@media(max-width:767px){.cbar .pc{padding-block:0;min-height:0}}   /* the phone bar is its 48 px line, as the built ControlBar */
-.ck-on{display:flex;flex-direction:column;gap:4px;padding:20px 24px 12px}.ck-on .m0{margin:0}
-.ck-on-t{margin:0;font:400 24px/30px var(--font-title);letter-spacing:-.015em;color:var(--strong)}.ck-next{display:flex;flex-direction:column;padding:0 8px 12px}
-.statesheet{display:grid;gap:40px}.st-grid{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.st-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
-</style><style>
+</style><style>@media(min-width:900px){.head .ans[data-region]{min-width:0}}.pc:has(>.layout-wb){padding-bottom:0}</style><style>.acts{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}</style><style>
 /* ---- Page: one column, four layouts ---- */
 .layout-split{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);align-items:start}
 @media(min-width:1024px){.layout-split{grid-template-columns:minmax(0,1fr) 340px}}
@@ -1056,7 +1030,7 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
 .pdf-icon{position:absolute;inset:6%;width:88%;height:88%;box-sizing:border-box;border:2px solid var(--qb);border-radius:3px;box-shadow:0 0 0 1px #000;background:#100a06}
 .pdf-covered{filter:grayscale(1) brightness(.55)}
 .pdf-slot.pdf-sel::after{content:'';position:absolute;inset:-4%;border:2px solid #f3eee2;border-radius:6px;box-shadow:0 0 0 1px #000}
-.pdf-medal{position:absolute;display:flex;align-items:center;justify-content:center}.pdf-medal img{width:92%;height:92%;border-radius:50%;object-fit:cover}
+.pdf-medal{position:absolute;display:flex;align-items:center;justify-content:center}.pdf-medal img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pdf-title{position:absolute;display:flex;align-items:center;gap:2cqw;margin:0;padding:0 2.2cqw;color:#f3eee2;font:400 3.4cqw/1 var(--font-title);
   letter-spacing:-.015em;text-shadow:0 1px 2px #000;white-space:nowrap}
 .pdf-meta{font:600 2.3cqw var(--font-body);color:#e3dfd9}
