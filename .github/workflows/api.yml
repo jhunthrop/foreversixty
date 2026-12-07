@@ -258,17 +258,21 @@ jobs:
     env:
       IMAGE: us-east1-docker.pkg.dev/foreversixty/api/api:${{ github.sha }}
     steps:
+      # Before the checkout: the full tree (data/builds) leaves too little disk for setup-gcloud,
+      # and the runner died there with no log (2026-12-07, twice). Runs from / since there is no
+      # checkout to run in yet.
+      - name: Free runner disk for the checkout and the build context
+        working-directory: /
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker system prune -af >/dev/null
+          df -h / | tail -1
       - uses: actions/checkout@v4
       - uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOYER_SA }}
       - uses: google-github-actions/setup-gcloud@v2
-      - name: Free runner disk for the build context
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
-          docker system prune -af >/dev/null
-          df -h / | tail -1
       - run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
       - uses: docker/setup-buildx-action@v3
         # Read once, here, from the same two files the engine stage
