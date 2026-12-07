@@ -232,7 +232,7 @@ def signup_line(m: dict, f: dict, officer: bool, sub: str = '') -> str:
     else:
         state = Tag(m['state'].title(), {'in': 'kill', 'late': 'gold', 'bench': 'muted', 'out': 'muted'}[m['state']]) if m.get('state') else ''
     return Row(m["name"], f"<span class=\"pl1\">{line}</span>" + why + note, lead=crest_img(m['class'], 28), title_color=C[m['class']], trail=state + facts_cells(f), link=False,
-               slim=True, selected=m.get('own', False))
+               slim=True, selected=m.get('own', False), fit=officer)
 
 
 def signup_groups(raid: dict, facts: dict, officer: bool) -> str:
@@ -240,8 +240,8 @@ def signup_groups(raid: dict, facts: dict, officer: bool) -> str:
     on = [m for m in rows if m['state'] == 'in']
     groups = [(label, [m for m in on if m['group'] == g]) for label, g in [('Tanks', 'tank'), ('Healers', 'healer'), ('Melee', 'melee'), ('Ranged', 'ranged')]]
     groups += [(label, [m for m in rows if m['state'] == st]) for label, st in [('Late', 'late'), ('Bench', 'bench'), ('Out', 'out')]]
-    head = (f'<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:4px">{legend_html() if officer else "<span></span>"}'
-            f'<span aria-hidden="true" style="{FACT_GRID};font:700 12px/16px var(--font-body);color:var(--muted)">'
+    head = (f'<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-top:4px">{legend_html() if officer else "<span></span>"}'
+            f'<span aria-hidden="true" style="{FACT_GRID};margin-left:auto;font:700 12px/16px var(--font-body);color:var(--muted)">'
             + ''.join(f'<span>{h}</span>' for h in ('Last 5', 'Item level', 'Ready', 'Rating', '30 nights')) + '</span></div>')
     return head + ''.join(RowGroup(label, len(ms), [signup_line(m, facts[m['character_key']], officer) for m in ms])
                           for label, ms in groups if ms or label in ('Tanks', 'Healers', 'Melee', 'Ranged'))

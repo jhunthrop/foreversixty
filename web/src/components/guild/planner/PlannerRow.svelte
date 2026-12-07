@@ -2,7 +2,8 @@
 <!-- One sign-up on the raid planner (web layout spec 2026-11-05 §7.2): the class crest, the name in
      its class colour, `Holy Paladin · Healer`, the account's other answered characters and the note,
      then the state. A member reads the state as a Tag; an officer gets the in-row In / Late / Bench /
-     Out control, which writes the same sign-up the Discord buttons write (its own line on phone).
+     Out control, which writes the same sign-up the Discord buttons write. The control and the
+     figures wrap beside the name, and a narrow row puts them on their own line (Row `fit`).
      While a change saves the control shows it pressed; a refusal reverts it. From 1024 the row
      also carries its figures (PlannerFacts) in fixed columns under the roster's one head line. -->
 <script lang="ts">
@@ -71,7 +72,7 @@
     title={row.name}
     titleTone={classTone(row.class)}
     selected={row.own}
-    wrapTrail={officer}
+    wrapTrail={officer || facts !== null ? 'fit' : false}
     density={facts === null ? 'default' : 'slim'}
   >
     {#snippet lead()}<Crest cls={row.class} size={28} />{/snippet}

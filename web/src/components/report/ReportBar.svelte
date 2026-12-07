@@ -299,9 +299,11 @@
     }
     /* One row at 1440 (logs lane review 2026-11-09): a fitted field sizes to its longest option
        (a player's full name, a custom window), so past the Fight the face is capped and a long
-       value ends in an ellipsis; the open list still shows it whole. */
+       value ends in an ellipsis; the open list still shows it whole. The cap fits the five fields
+       and Filters in the page column beside the 248 px side nav (2026-12-07): "Every ability"
+       still reads whole, a longer name ends in its ellipsis. */
     .report-bar-group:not([data-testid='report-fight-group']) :global(.sel-fit) {
-      max-width: 150px;
+      max-width: 104px;
     }
     .report-bar-label {
       display: none;
