@@ -5,6 +5,7 @@
 @import '../components/ui/band.css';
 @import '../components/ui/overlay.css';
 @import './nav.css';
+@import './shell.css';
 @import './typeahead.css';
 @import './crest.css';
 @import '../components/ui/select.css';
@@ -226,13 +227,19 @@ label:has(input[type='checkbox']:disabled) {
   }
 }
 
+/* The page column's width beside the side nav (styles/shell.css sets --nav-w): what a full-bleed
+   band spans. */
+:root {
+  --shell-w: calc(100vw - var(--nav-w, 0px));
+}
+
 @layer components {
   /* Break a band out of the column to the full viewport width (its background runs edge to
      edge); the column is centred, so the standard 50% - 50vw offset lands exactly on the
      viewport edges. Put `.page-column` on the band's inner element for its content. */
   .full-bleed {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
+    width: var(--shell-w);
+    margin-inline: calc(50% - var(--shell-w) / 2);
   }
   /* Reading and form measures: a narrower, centred measure inside the column. */
   .measure-form,

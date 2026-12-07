@@ -10,7 +10,7 @@ import '../styles/fonts.css';
 // happens before first paint on most connections; Vite gives them the same hashed URL
 // fonts.css's own @font-face rules reference (../assets/fonts/*-subset.woff2), so no extra
 // bytes are fetched. Open Sans 400 and 600 are the body and the footer and selector weight on
-// every page; Archivo 600 is the bar's doors; Marcellus is the bar's name and every heading
+// every page; Archivo 600 is the nav's doors; Marcellus is the nav's name and every heading
 // (round 5), so all four are preloaded. An unpreloaded face arrives late enough to shift the
 // header or footer (the Lighthouse CLS budget).
 //
@@ -26,9 +26,12 @@ import { inlineArt } from '../lib/ui/art-inline';
 import { MOBILE_UA } from '../lib/setup/visitor-platform';
 import type { BandArt } from '../lib/ui/primitives';
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import SideNav from '../components/shell/SideNav.astro';
+import PhoneBar from '../components/shell/PhoneBar.astro';
+import NavGuild from '../components/shell/NavGuild.svelte';
 import Footer from '../components/Footer.astro';
 import CharacterSelector from '../components/nav/CharacterSelector.svelte';
+import { SHELL_PAGE_ID } from '../lib/shell/config';
 
 import { SITE_NAME, SITE_URL, pageTitle, toJsonLd, websiteLd } from '../lib/seo';
 import { isNoindexPath } from '../lib/noindex-paths.mjs';
@@ -98,8 +101,8 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
     <meta name="description" content={description} data-og="description" />
     <link rel="canonical" href={`${site}${canonicalPath}`} data-og="canonical" />
     {noindex && <meta name="robots" content="noindex" />}
-    {/* The faces every page paints first (round 5): Open Sans body, Archivo in the bar, Marcellus
-        in the bar's name and every heading. */}
+    {/* The faces every page paints first (round 5): Open Sans body, Archivo in the nav, Marcellus
+        in the nav's name and every heading. */}
     <link rel="preload" href={openSans400Url} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={openSans600Url} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={archivo600Url} as="font" type="font/woff2" crossorigin />
@@ -304,38 +307,43 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
       }
     </script>
   </head>
-  <body class="min-h-screen flex flex-col">
+  <body class="min-h-screen">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-[18px] focus:top-[18px] focus:z-50 focus:inline-flex focus:items-center focus:h-11 focus:px-4 focus:rounded-field focus:bg-bg focus:text-gold focus:font-semibold focus:outline-2 focus:outline-gold"
     >
       Skip to content
     </a>
-    {/* The band the floating bar sits over (nav.css .site-top); ui/PageHeader continues it. The bar
-        sits in the one page frame (.page-column), as the page body and the footer do. */}
-    <div class="site-top ui-band ui-band-end" data-art={art}>
-      <div class="page-column">
-        <Header path={path}>
-          {/* Every page carries the same character selector (owner 2026-10-04: "it should always
+    {/* The left-nav shell (plan 2026-12-06-left-nav-shell.md, styles/shell.css): the side nav and
+        the page column. The band starts at the top of the page column (ui/PageHeader continues
+        it), the page body sits in the one page frame (.page-column) and the footer ends the
+        column. Below 1024 the phone bar leads the column and its Menu opens the nav as a sheet. */}
+    <div class="app">
+      <SideNav path={path}>
+        {/* Every page carries the same character selector (owner 2026-10-04: "it should always
             be on and always be the same"). The island hydrates after load
             (src/directives/idle-after-load.ts); until then it is a link the scripts below have
-            already filled from the stored pointer. It also renders the phone Menu's first row. */}
-          <CharacterSelector client:idle-after-load slot="session" />
-        </Header>
+            already filled from the stored pointer. */}
+        <CharacterSelector client:idle-after-load slot="session" />
+        <NavGuild client:idle-after-load slot="guild" />
+      </SideNav>
+      <div class="shell-page" id={SHELL_PAGE_ID}>
+        <PhoneBar />
+        <div class="site-top ui-band" data-art={art}></div>
+        {/* A fixed breath above the footer (owner 2026-11-09), whatever the page's last block is. */}
+        <div class="page-column" data-page-body>
+          <slot />
+        </div>
+        <Footer />
       </div>
     </div>
-    {/* A fixed breath above the footer (owner 2026-11-09), whatever the page's last block is. */}
-    <div class="page-column" data-page-body>
-      <slot />
-    </div>
-    <Footer />
     <script
       is:inline
       data-me-storage-key={meStorageKey}
       data-me-ttl-ms={ME_TTL_MS}
       data-me-version={ME_QUERY_VERSION}
     >
-      // The character selector's server-rendered link and the phone Menu's first row, filled
+      // The character selector's server-rendered link, filled
       // from the stored pointer before first paint: the name and `{Spec} {Class} · {level}`
       // (the pointer's label is "Name · Fury Warrior"; the level comes from the cached
       // `/v1/me` entry query.ts/api.ts wrote, when it names this character). Mirrors

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guild boost badge: three directions</title>
+<style>
+@font-face{font-family:'Marcellus';src:url('../../../web/src/assets/fonts/marcellus-400-subset.woff2') format('woff2')}
+@font-face{font-family:'Open Sans';src:url('../../../web/src/assets/fonts/open-sans-400-subset.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Open Sans';src:url('../../../web/src/assets/fonts/open-sans-700-subset.woff2') format('woff2');font-weight:700}
+:root{--raised:#170e09;--cream:#f3eee2;--muted:#8b8784;--text:#e3dfd9;--panel-edge:rgba(130,112,91,.55)}
+*{box-sizing:border-box}
+body{margin:0;background:#67563a url('../../../web/public/art/ground.webp') 0 0/1600px;color:var(--text);font:15px/22px 'Open Sans',Arial,sans-serif;padding:32px 48px 64px}
+h1{font:400 26px/30px 'Marcellus',serif;color:var(--cream);margin:0 0 4px}
+.lead{color:#e2dcd3;margin:0 0 24px;max-width:80ch}
+.dir{border:1px solid #000;border-radius:10px;background:var(--raised);box-shadow:0 0 0 1px var(--panel-edge);margin-bottom:22px;overflow:hidden}
+.dir h2{font:400 22px/28px 'Marcellus',serif;color:var(--cream);margin:0;padding:16px 20px 2px}
+.dir p{margin:0;padding:0 20px 14px;color:var(--muted);max-width:90ch}
+.row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2c241f}
+.lv{padding:18px 20px;border-right:1px solid #2c241f;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lv:last-child{border-right:0}
+.lv .n{font-weight:700;color:#fff}
+.lv .s{font-size:13px;color:var(--muted)}
+.sizes{display:flex;align-items:flex-end;gap:18px}
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2c241f;background:#100a06}
+.ctx>div{padding:14px 20px;border-right:1px solid #2c241f;font-size:15px}
+.ctx>div:last-child{border-right:0}
+.ctx .l{font-size:12px;color:var(--muted);margin-bottom:6px}
+.band{background:#054562 url('../../../web/public/art/band-1200.webp') center/cover;position:relative}
+.band::before{content:"";position:absolute;inset:0;background:rgba(5,58,84,.38)}
+.band>*{position:relative}
+.gname{font:400 20px 'Marcellus',serif;color:var(--cream)}
+.b{display:inline-block;vertical-align:middle;margin-left:6px}
+</style>
+</head>
+<body>
+<h1>Guild boost badge</h1>
+<p class="lead">Three directions in the site's own materials: the seal's gold and teal enamel. Each one is shown at 64, 28 and 18 px, then in a guild name, in a player row and on the blue band. Pick one, or mix them, and the winner gets painted in the same art pipeline as the seal.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- metals -->
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset=".22" stop-color="#f7d36a"/><stop offset=".5" stop-color="#c8902a"/><stop offset=".72" stop-color="#7a4f12"/><stop offset="1" stop-color="#e8b84a"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#dfe5ec"/><stop offset=".5" stop-color="#8c96a3"/><stop offset=".75" stop-color="#4b535e"/><stop offset="1" stop-color="#c9d1da"/></linearGradient>
+  <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9ad"/><stop offset=".25" stop-color="#d9935a"/><stop offset=".5" stop-color="#94562a"/><stop offset=".75" stop-color="#4e2a10"/><stop offset="1" stop-color="#c07a3e"/></linearGradient>
+  <linearGradient id="goldEdge" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#9a6418"/><stop offset="1" stop-color="#4a2c08"/></linearGradient>
+  <!-- enamel and gem -->
+  <radialGradient id="enamel" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#5fe0dc"/><stop offset=".35" stop-color="#1f9a9c"/><stop offset=".75" stop-color="#0f6064"/><stop offset="1" stop-color="#04343a"/></radialGradient>
+  <linearGradient id="facetA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8fff8"/><stop offset="1" stop-color="#2fb5b3"/></linearGradient>
+  <linearGradient id="facetB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd6d2"/><stop offset="1" stop-color="#0c5a5e"/></linearGradient>
+  <linearGradient id="facetC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8486"/><stop offset="1" stop-color="#03292e"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffec71" stop-opacity=".7"/><stop offset=".6" stop-color="#f7b90a" stop-opacity=".18"/><stop offset="1" stop-color="#f7b90a" stop-opacity="0"/></radialGradient>
+  <filter id="drop" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.2" flood-color="#000" flood-opacity=".7"/></filter>
+
+  <!-- A: the gem. A cut teal gem in a metal setting; the setting grows with the level. -->
+  <g id="gemcore">
+   <path d="M32 14 L44 24 L40 44 L24 44 L20 24 Z" fill="url(#facetC)"/>
+   <path d="M32 14 L44 24 L32 28 Z" fill="url(#facetA)"/>
+   <path d="M32 14 L20 24 L32 28 Z" fill="#7ff0ea"/>
+   <path d="M20 24 L32 28 L24 44 Z" fill="url(#facetB)"/>
+   <path d="M44 24 L32 28 L40 44 Z" fill="#137174"/>
+   <path d="M32 28 L24 44 L40 44 Z" fill="#0a4c50"/>
+   <path d="M26 19 L31 16.5 L29 21 Z" fill="#fff" opacity=".85"/>
+  </g>
+  <symbol id="a1" viewBox="0 0 64 64"><g filter="url(#drop)"><path d="M32 8 L50 22 L45 50 L19 50 L14 22 Z" fill="url(#bronze)"/><path d="M32 11 L47 23 L43 47.5 L21 47.5 L17 23 Z" fill="#2a160a"/><use href="#gemcore"/></g></symbol>
+  <symbol id="a2" viewBox="0 0 64 64"><g filter="url(#drop)">
+   <path d="M6 30 L16 22 L14 36 Z M58 30 L48 22 L50 36 Z" fill="url(#gold)"/>
+   <path d="M32 6 L52 21 L46.5 52 L17.5 52 L12 21 Z" fill="url(#gold)"/><path d="M32 9.5 L48.5 22.5 L44 49 L20 49 L15.5 22.5 Z" fill="#2a160a"/><use href="#gemcore"/></g></symbol>
+  <symbol id="a3" viewBox="0 0 64 64"><circle cx="32" cy="31" r="31" fill="url(#glow)"/><g filter="url(#drop)">
+   <path d="M2 28 L15 17 L12 33 L6 34 Z M62 28 L49 17 L52 33 L58 34 Z" fill="url(#gold)"/>
+   <path d="M8 40 L16 36 L17 44 Z M56 40 L48 36 L47 44 Z" fill="url(#gold)"/>
+   <path d="M26 6 L32 1 L38 6 L35 8 L32 6 L29 8 Z" fill="url(#gold)"/>
+   <path d="M32 6 L52 21 L46.5 53 L17.5 53 L12 21 Z" fill="url(#gold)"/><path d="M32 9.5 L48.5 22.5 L44 50 L20 50 L15.5 22.5 Z" fill="#2a160a"/><use href="#gemcore"/>
+   <circle cx="47" cy="13" r="1.4" fill="#fff"/><path d="M47 9 L47.6 12.4 L51 13 L47.6 13.6 L47 17 L46.4 13.6 L43 13 L46.4 12.4 Z" fill="#fff8d6"/></g></symbol>
+
+  <!-- B: the shield. Teal enamel in a beveled metal shield with an engraved numeral; III takes a crown. -->
+  <symbol id="b1" viewBox="0 0 64 64"><g filter="url(#drop)"><path d="M32 4 L54 12 V30 C54 44 44 54 32 60 C20 54 10 44 10 30 V12 Z" fill="url(#bronze)"/><path d="M32 8.5 L50 15 V30 C50 42 42 50.5 32 55.5 C22 50.5 14 42 14 30 V15 Z" fill="url(#enamel)"/><path d="M32 8.5 L50 15 V22 C40 18 24 18 14 22 V15 Z" fill="#fff" opacity=".14"/><text x="32" y="40" text-anchor="middle" font-family="Marcellus,serif" font-size="20" fill="url(#bronze)" stroke="#2a160a" stroke-width=".6">I</text></g></symbol>
+  <symbol id="b2" viewBox="0 0 64 64"><g filter="url(#drop)"><path d="M32 4 L54 12 V30 C54 44 44 54 32 60 C20 54 10 44 10 30 V12 Z" fill="url(#gold)"/><path d="M32 8.5 L50 15 V30 C50 42 42 50.5 32 55.5 C22 50.5 14 42 14 30 V15 Z" fill="url(#enamel)"/><path d="M32 8.5 L50 15 V22 C40 18 24 18 14 22 V15 Z" fill="#fff" opacity=".16"/><text x="32" y="40" text-anchor="middle" font-family="Marcellus,serif" font-size="19" fill="url(#gold)" stroke="#2a160a" stroke-width=".6">II</text></g></symbol>
+  <symbol id="b3" viewBox="0 0 64 64"><circle cx="32" cy="33" r="31" fill="url(#glow)"/><g filter="url(#drop)"><path d="M20 10 L23 2 L28 7 L32 0 L36 7 L41 2 L44 10 Z" fill="url(#gold)"/><circle cx="32" cy="3" r="1.6" fill="#7ff0ea"/><path d="M32 8 L55 15 V32 C55 46 45 56 32 62 C19 56 9 46 9 32 V15 Z" fill="url(#gold)"/><path d="M32 12.5 L51 18 V32 C51 44 43 52.5 32 57.5 C21 52.5 13 44 13 32 V18 Z" fill="url(#enamel)"/><path d="M32 12.5 L51 18 V25 C40 21 24 21 13 25 V18 Z" fill="#fff" opacity=".18"/><text x="32" y="43" text-anchor="middle" font-family="Marcellus,serif" font-size="17" fill="url(#gold)" stroke="#2a160a" stroke-width=".6">III</text></g></symbol>
+
+  <!-- C: the medallion. The seal's own form: a struck metal coin, teal enamel centre, laurels at II and III. -->
+  <g id="laurel"><g fill="url(#gold)"><ellipse cx="9" cy="40" rx="2.6" ry="5" transform="rotate(-35 9 40)"/><ellipse cx="6.5" cy="31" rx="2.6" ry="5" transform="rotate(-10 6.5 31)"/><ellipse cx="7.5" cy="22" rx="2.4" ry="4.6" transform="rotate(18 7.5 22)"/><ellipse cx="55" cy="40" rx="2.6" ry="5" transform="rotate(35 55 40)"/><ellipse cx="57.5" cy="31" rx="2.6" ry="5" transform="rotate(10 57.5 31)"/><ellipse cx="56.5" cy="22" rx="2.4" ry="4.6" transform="rotate(-18 56.5 22)"/></g></g>
+  <symbol id="c1" viewBox="0 0 64 64"><g filter="url(#drop)"><circle cx="32" cy="32" r="22" fill="url(#bronze)"/><circle cx="32" cy="32" r="18.5" fill="url(#goldEdge)" opacity=".5"/><circle cx="32" cy="32" r="17" fill="url(#enamel)"/><path d="M18 26 A16 16 0 0 1 46 26 A20 10 0 0 0 18 26Z" fill="#fff" opacity=".22"/><text x="32" y="39" text-anchor="middle" font-family="Marcellus,serif" font-size="19" fill="url(#bronze)" stroke="#2a160a" stroke-width=".6">I</text></g></symbol>
+  <symbol id="c2" viewBox="0 0 64 64"><g filter="url(#drop)"><use href="#laurel"/><circle cx="32" cy="32" r="22" fill="url(#gold)"/><circle cx="32" cy="32" r="18.5" fill="url(#goldEdge)" opacity=".5"/><circle cx="32" cy="32" r="17" fill="url(#enamel)"/><path d="M18 26 A16 16 0 0 1 46 26 A20 10 0 0 0 18 26Z" fill="#fff" opacity=".22"/><text x="32" y="39" text-anchor="middle" font-family="Marcellus,serif" font-size="18" fill="url(#gold)" stroke="#2a160a" stroke-width=".6">II</text></g></symbol>
+  <symbol id="c3" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="url(#glow)"/><g filter="url(#drop)"><use href="#laurel"/><path d="M24 9 L27 4 L32 8 L37 4 L40 9 Z" fill="url(#gold)"/><circle cx="32" cy="32" r="22" fill="url(#gold)"/><g fill="#fff6c4">
+   <circle cx="32" cy="12.5" r="1"/><circle cx="51.5" cy="32" r="1"/><circle cx="32" cy="51.5" r="1"/><circle cx="12.5" cy="32" r="1"/></g><circle cx="32" cy="32" r="18.5" fill="url(#goldEdge)" opacity=".5"/><circle cx="32" cy="32" r="17" fill="url(#enamel)"/><path d="M18 26 A16 16 0 0 1 46 26 A20 10 0 0 0 18 26Z" fill="#fff" opacity=".22"/><text x="32" y="38.5" text-anchor="middle" font-family="Marcellus,serif" font-size="15" fill="url(#gold)" stroke="#2a160a" stroke-width=".6">III</text></g></symbol>
+ </defs>
+</svg>
+
+<div id="dirs"></div>
+
+<script>
+const DIRS=[
+ ['a','A. The gem','A cut teal gem in a metal setting, the way Discord shows a boost. Bronze at I, gold with side points at II, gold with wings, a crown and a glint at III. Reads as "boosted" at a glance, with no number to decode at 18 px.'],
+ ['b','B. The shield','A beveled metal shield with the seal\'s teal enamel and an engraved Roman numeral; III wears a crown and a soft glow. The most WoW of the three: it reads like a guild crest or an achievement.'],
+ ['c','C. The medallion','The seal\'s own form, so it belongs to the brand: a struck coin with teal enamel and a raised numeral. Laurels at II, laurels, a crown and studs at III.'],
+];
+const META=[['Level I','2 boosts'],['Level II','7 boosts'],['Level III','14 boosts']];
+const svg=(id,s)=>`<svg width="${s}" height="${s}" class="b"><use href="#${id}"/></svg>`;
+document.getElementById('dirs').innerHTML=DIRS.map(([k,t,p])=>`
+ <section class="dir"><h2>${t}</h2><p>${p}</p>
+  <div class="row">${[1,2,3].map(i=>`<div class="lv"><div class="sizes">${svg(k+i,64)}${svg(k+i,28)}${svg(k+i,18)}</div><div class="n">${META[i-1][0]}</div><div class="s">${META[i-1][1]}</div></div>`).join('')}</div>
+  <div class="ctx">
+   <div><div class="l">A guild card</div><span class="gname">Ember Covenant</span>${svg(k+3,26)}</div>
+   <div><div class="l">A player row</div><b style="color:#aad372">Frickin Laserbeams</b> <span style="color:#8b8784">&lt;Censored&gt;</span>${svg(k+2,20)}</div>
+   <div class="band"><div class="l" style="color:#fff">On the band</div><span class="gname">Censored</span>${svg(k+2,30)}</div>
+  </div>
+ </section>`).join('');
+</script>
+</body>
+</html>

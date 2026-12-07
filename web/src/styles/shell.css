@@ -1,0 +1,404 @@
+/* web/src/styles/shell.css
+   The left-nav app shell (plan 2026-12-06-left-nav-shell.md), built from the mock
+   design/mocks/leftnav/template.html: Base.astro's two-column grid (.app), the side nav
+   (components/shell/SideNav.astro), the 72 px icon rail from 1024 to 1279 and, below 1024, the
+   56 px phone bar whose Menu opens the same nav as a sheet (components/shell/NavSheet.svelte).
+
+   Breakpoints, widest first:
+     1280+      the side nav, 248 px: the brand, the account control, search, the doors with labels
+     1024-1279  the rail, 72 px: icons only, each label a tooltip on hover and focus; the guild's
+                sub-pages fold into its door
+     0-1023     no column: the phone bar, and the nav as a sheet from the left */
+
+@layer components {
+  :root {
+    --nav-w: 248px;
+    /* No floating bar above the band any more: the bands start at the top of the page column. */
+    --site-top-h: 0px;
+    --nav-ink-muted: rgb(255 255 255 / 0.72);
+    --nav-ink-quiet: rgb(255 255 255 / 0.6);
+    --nav-rule: rgb(255 255 255 / 0.08);
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: var(--nav-w) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+  /* The page column: a page wider than it scrolls inside its own container, never the shell. */
+  .shell-page {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .shell-page > [data-page-body] {
+    flex: 1 0 auto;
+  }
+
+  /* ------------------------------------------------------------------ side nav */
+  .side {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--color-nav-bar) 94%, transparent),
+        color-mix(in srgb, var(--color-nav-bar) 97%, transparent)
+      ),
+      var(--art-band, none) center top / cover,
+      var(--art-band-phone, none) center top / cover,
+      var(--color-nav-bar);
+    border-right: 1px solid color-mix(in srgb, var(--color-teal-edge) 45%, transparent);
+    color: var(--color-strong);
+  }
+  .side-top {
+    display: flex;
+    align-items: center;
+    height: 72px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--nav-rule);
+  }
+  .brand {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    padding: 0 18px;
+    color: var(--color-strong);
+    text-decoration: none;
+  }
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+  .brand-name {
+    font: 400 23px/1 var(--font-title);
+    letter-spacing: -0.015em;
+    color: var(--color-cream);
+    white-space: nowrap;
+  }
+  .side-close {
+    display: none;
+  }
+
+  /* The character lookup: the mock's quiet "Search /" field. */
+  .find {
+    position: relative;
+    margin: 6px 12px 4px;
+  }
+  .find input {
+    width: 100%;
+    height: 40px;
+    padding: 0 34px 0 37px;
+    border: 0;
+    border-radius: var(--radius-field);
+    background: rgb(0 0 0 / 0.25);
+    color: var(--color-strong);
+    font: 14px var(--font-body);
+  }
+  .find input::placeholder {
+    color: var(--nav-ink-muted);
+  }
+  .find input:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  .find-box {
+    position: absolute;
+    top: 0;
+    left: 11px;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    color: var(--nav-ink-muted);
+    pointer-events: none;
+  }
+  .find kbd {
+    position: absolute;
+    top: 11px;
+    right: 10px;
+    padding: 0 5px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 4px;
+    color: var(--nav-ink-muted);
+    font: 500 11px/16px var(--font-mono);
+    pointer-events: none;
+  }
+  .find input:focus ~ kbd,
+  .find input:not(:placeholder-shown) ~ kbd {
+    display: none;
+  }
+  .find-status:empty {
+    display: none;
+  }
+  .find-status {
+    margin: 4px 2px 0;
+    font-size: 13px;
+    color: var(--color-strong);
+  }
+
+  /* The doors. */
+  .grp {
+    padding: 12px 10px 2px;
+  }
+  .grp-h {
+    margin: 0;
+    padding: 0 10px 6px;
+    font: 600 12px/16px var(--font-body);
+    color: var(--nav-ink-quiet);
+  }
+  .door {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 42px;
+    padding: 0 10px;
+    border-radius: var(--radius-field);
+    font: 600 16px var(--font-nav);
+    color: var(--color-strong);
+    text-decoration: none;
+  }
+  .door > svg {
+    opacity: 0.95;
+  }
+  .door:hover {
+    background: rgb(255 255 255 / 0.07);
+    color: var(--color-strong);
+  }
+  .door[aria-current] {
+    background: var(--color-selected);
+    box-shadow: var(--shadow-selected-bar);
+  }
+  .door:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: -2px;
+  }
+  .door-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .door-count {
+    margin-left: auto;
+    font: 600 12px var(--font-body);
+    color: var(--nav-ink-quiet);
+  }
+  /* The viewer's guild's sub-pages, indented under its door on a hairline. */
+  .subs {
+    margin: 2px 0 4px 21px;
+    padding-left: 12px;
+    border-left: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .subs .door {
+    height: 36px;
+    font: 600 14.5px var(--font-body);
+    color: rgb(255 255 255 / 0.86);
+  }
+  .door .crest {
+    width: 22px;
+    height: 22px;
+  }
+  .foot {
+    margin-top: auto;
+    padding: 12px 10px 14px;
+    border-top: 1px solid var(--nav-rule);
+  }
+
+  /* ------------------------------------------------------------------ phone bar */
+  .phonebar {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------------ the rail */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    :root {
+      --nav-w: 72px;
+    }
+    .brand {
+      justify-content: center;
+      padding: 0;
+    }
+    .brand-name,
+    .grp-h,
+    .door-count,
+    .subs,
+    .find kbd {
+      display: none;
+    }
+    .grp,
+    .foot {
+      padding-inline: 8px;
+    }
+    .door {
+      justify-content: center;
+      padding: 0;
+    }
+    /* The label is the door's tooltip: fixed, so the nav's scroll box never clips it, at the
+       door's own height beside the rail. */
+    .door-label {
+      position: fixed;
+      left: calc(var(--nav-w) + 8px);
+      z-index: 70;
+      display: none;
+      margin-top: -2px;
+      padding: 6px 9px;
+      border-radius: var(--radius-tooltip);
+      background: var(--color-bg);
+      box-shadow:
+        0 0 0 1px var(--color-panel-edge),
+        var(--shadow-overlay);
+      font: 600 13px var(--font-body);
+      color: var(--color-strong);
+      pointer-events: none;
+    }
+    .door:hover .door-label,
+    .door:focus-visible .door-label {
+      display: block;
+    }
+    /* The lookup folds to its magnifier; focused, it opens over the page at the nav's width. */
+    .find {
+      margin-inline: 12px;
+    }
+    .find input {
+      padding: 0;
+      color: transparent;
+    }
+    .find input::placeholder {
+      color: transparent;
+    }
+    .find-box {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .find:focus-within {
+      width: 280px;
+      z-index: 70;
+    }
+    .find:focus-within input {
+      padding: 0 12px 0 37px;
+      background: var(--color-bg);
+      box-shadow: 0 0 0 1px var(--color-panel-edge);
+      color: var(--color-strong);
+    }
+    .find:focus-within input::placeholder {
+      color: var(--color-muted);
+    }
+    .find:focus-within .find-box {
+      left: 11px;
+      transform: none;
+    }
+    .side {
+      overflow: visible;
+    }
+  }
+
+  /* ------------------------------------------------------------ phone and sheet */
+  @media (max-width: 1023px) {
+    :root {
+      --nav-w: 0px;
+    }
+    .app {
+      display: block;
+    }
+    .phonebar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 56px;
+      padding: 0 16px;
+      background: var(--color-nav-bar);
+      border-bottom: 1px solid black;
+    }
+    .phonebar-brand {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      color: var(--color-strong);
+      text-decoration: none;
+    }
+    .phonebar-brand span {
+      font: 400 20px var(--font-title);
+      color: var(--color-cream);
+      white-space: nowrap;
+    }
+    /* Over crest.css's own display: the crest shows only with a stored character. */
+    .phonebar .phonebar-crest {
+      display: none;
+      width: 32px;
+      height: 32px;
+      --c: var(--pointer-color);
+      background-image: var(--pointer-crest, none);
+      background-size: cover;
+    }
+    html[data-pointer-class] .phonebar .phonebar-crest {
+      display: inline-block;
+    }
+    /* The sheet: the same nav, fixed at the left over a scrim. */
+    .side {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 50;
+      width: min(320px, 88%);
+      height: 100dvh;
+      visibility: hidden;
+      transform: translateX(-100%);
+      box-shadow: var(--shadow-overlay);
+    }
+    html[data-nav-open] .side {
+      visibility: visible;
+      transform: none;
+    }
+    html[data-nav-open] body {
+      overflow: hidden;
+    }
+    html[data-nav-open] .shell-page::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgb(0 0 0 / 0.65);
+    }
+    .side-close {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: 10px;
+      border: 0;
+      border-radius: var(--radius-field);
+      background: none;
+      color: var(--color-strong);
+    }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .side {
+      transition:
+        transform 180ms ease-out,
+        visibility 0s linear 180ms;
+    }
+    html[data-nav-open] .side {
+      transition: transform 180ms ease-out;
+    }
+  }
+
+  @media print {
+    .side,
+    .phonebar {
+      display: none;
+    }
+    .app {
+      display: block;
+    }
+  }
+}
