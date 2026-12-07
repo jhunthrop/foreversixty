@@ -36,6 +36,9 @@ B = DATA_ROOT / 'data/builds' / BUILD
 CUR = DATA_ROOT / 'data/curated'
 RES = json.loads((DATA_ROOT / 'web/src/fixtures/sim/result-full.json').read_text())
 REQ, CHAR, SUM = RES['request'], RES['request']['character'], RES['summary']
+# The landing's "Sim a best-in-slot set" figures: the committed data/sim-facts.json, or FS_SIM_FACTS (the parity spec's own,
+# read by sim_facts.mjs from the build it serves).
+SIM_FACTS = json.loads(Path(os.environ.get('FS_SIM_FACTS') or Path(__file__).resolve().parent / 'data/sim-facts.json').read_text())
 
 
 def copy_string(module: str, key: str) -> str:
@@ -478,18 +481,15 @@ def rotation_section(ran: bool = True) -> str:
     return Section('Rotation', body, Link(f'{SPEC_ROW["name"]} guide &rsaquo;'))
 
 
-def history_section(state: str = 'ready', server: bool = False) -> str:
-    """Your sims. `server`: a payer's list, where server runs are rows of the same list (no panel of their own): a titled run
-    names its spec and age (SimYourSims + ServerRunRow); the gate's three runs are server runs."""
+def history_section(state: str = 'ready') -> str:
+    """Your sims: every member's runs are rows of one list (server runs for every member since 2026-12-06): a titled run
+    names its age (SimYourSims + ServerRunRow); the gate's three runs."""
     if state == 'empty':
         return Section('Your sims', '<p class="empty-open">Nothing saved yet. Run a sim and press Save.</p>')
     if state == 'failed':
         return Section('Your sims', f'<p class="empty-open">Your sims did not load. {Link("Try again")}</p>')
-    if server:
-        rows = [Row(t, f'<time>{a}</time>', trail=(Figure(f'{v} DPS', size='sm') if v else ''))
-                for (t, _, _, v), a in zip(HISTORY, SERVER_AGES)]
-        return Section('Your sims', Rows(rows, open_=True), Link('All &rsaquo;'))
-    rows = [Row(t, d if s == SPEC_LABEL else f'{s} &middot; {d}', trail=(Figure(v, unit='DPS', size='sm') if v else '')) for t, s, d, v in HISTORY]
+    rows = [Row(t, f'<time>{a}</time>', trail=(Figure(f'{v} DPS', size='sm') if v else ''))
+            for (t, _, _, v), a in zip(HISTORY, SERVER_AGES)]
     return Section('Your sims', Rows(rows, open_=True), Link('All &rsaquo;'))
 
 
@@ -850,7 +850,7 @@ def answer_failed(label: str, reason: str, fix: str = '') -> str:
 
 def result_page_body(saved: bool) -> str:
     main = Section('Damage by ability', ability_table(), frame='framed', flush=True) + timeline_section() + gear_section() + talents_section() + rage_section() + buffs_section()
-    rail = spread_section() + ('' if saved else history_section(server=True)) + this_run_section() + rotation_section()
+    rail = spread_section() + ('' if saved else history_section()) + this_run_section() + rotation_section()
     return Page('split', main, rail)
 
 
@@ -882,6 +882,11 @@ main{padding-bottom:80px}@media(min-width:1024px){main{padding-bottom:104px}}
 .gear-row .src.ench{color:#1eff00}
 @container (min-width:760px){.gear-grid{grid-template-columns:minmax(0,640px) minmax(240px,1fr);align-items:start}}
 @container (max-width:422.98px){.gear-rows{display:none}}
+/* SimGearSection: the stats two up, three from a 480 px column, two again beside the doll (760), three from 1100 */
+.gear-stats .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+@container (min-width:480px){.gear-stats .figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:760px){.gear-stats .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:1100px){.gear-stats .figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .empty-open{padding:12px 0;color:var(--muted);font-size:14px}
 .btn.is-off{opacity:.45;pointer-events:none}
 button.link{background:none;border:0;padding:0;cursor:pointer;font:600 14px/20px var(--font-body);color:var(--gold)}
@@ -895,6 +900,13 @@ input.field{font:400 14px/20px var(--font-body);color:var(--strong)}input.field:
 @media(max-width:1023px){.pc .layout-split{display:flex;flex-direction:column;align-items:stretch;gap:var(--section-gap)}.pc .layout-split section{min-width:0;max-width:100%}.pc .layout-split>.main,.pc .layout-split>.rail{display:contents}[data-region=section-damage-by-ability]{order:1}[data-region=section-dps-spread]{order:2}[data-region=section-timeline]{order:3}[data-region=section-gear]{order:4}[data-region=section-talents]{order:5}[data-region=section-rage]{order:6}[data-region=section-buffs-and-debuffs]{order:7}[data-region=section-this-run]{order:8}[data-region=section-rotation]{order:9}[data-region=section-your-sims]{order:10}}
 .statesheet{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}.statesheet>section{min-width:0}.statesheet>section>h2{margin-bottom:8px}
 .cls-links{display:flex;gap:4px 16px;flex-wrap:wrap;padding-top:2px}.cls-links .link{font-size:14px;line-height:18px}
+/* SimLanding: one block per spec, the sim link and DPS, Guide and BiS on the first line's right, the strongest stats under it */
+/* the rail's rows are open (no side padding) and start-aligned (Row `open`, `align="start"`) */
+.bss-grid .row{align-items:start;padding-inline:0}
+.bss-list{display:flex;flex-direction:column;gap:12px;padding-top:2px}.bss{display:flex;flex-direction:column}
+.bss-l{display:flex;align-items:baseline;column-gap:12px}.bss-n{display:flex;flex:1;min-width:0;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.bss-n .link{font:600 14px/20px var(--font-body);white-space:nowrap}.bss-d{font:600 14px/20px var(--font-body);font-variant-numeric:tabular-nums;color:var(--strong)}
+.bss-x{display:flex;flex-shrink:0;gap:12px;font-size:13px;line-height:20px}.bss-x a{color:var(--muted)}.bss-s{font-size:13px;line-height:20px;color:var(--muted)}
 /* round 5 panels (ui/Section `panel`): the body starts right under the head row, so the open-section top gaps above go */
 .pn-b>.rail-body,.pn-b>.two{padding-top:0}.pn-b>.figs+.two{padding-top:8px}.pn-b>.tl-tools{margin-top:0}.rot .rows .row{border-bottom:0}.rk-s{white-space:nowrap}.am .rk-s{margin-left:4px}
 .formrow label.f>.t-label:empty{display:none}
@@ -947,15 +959,20 @@ def landing_out() -> str:
     ways = '<div class="ways-fill">' + Rows([Row('Your characters', trail=Button('Sign in with Battle.net'), link=False),
                  Row('A planner build', trail=Form('A planner build', [('', Input('foreversixty.gg/b/&hellip;', 'A planner build', grow=True), True)], Button('Load')), link=False),
                  Row('A logged fight', trail=Form('A logged fight', [('', Input('foreversixty.gg/reports/&hellip;?fight=2', 'A logged fight', grow=True), True)], Button('Load')), link=False)], open_=True) + '</div>'
-    rows = []
-    for c in CLASSES:
-        specs = [s for s in SPECS if s['class_slug'] == c['slug'] and s['role'] == 'dps']
-        if specs:
-            links = ''.join(f'<a class="link" href="#">{s["name"]} &rsaquo;</a>' for s in specs)
-            rows.append(Row(c['name'], f'<span class="cls-links">{links}</span>', lead=crest_img(c['slug'], 32), title_color=CLASS_COLOR[c['slug']], link=False))
+    sets = SIM_FACTS['bis_sets']
+    rows = [Row(escape(c['name']), f'<span class="bss-list">{"".join(bis_set_spec(s) for s in c["specs"])}</span>',
+                lead=crest_img(c['name'].lower(), 32), title_color=CLASS_COLOR[c['name'].lower()], link=False) for c in sets['classes']]
     main = (Section('Sim your character', paste, panel=True) + Section('Other ways in', ways, panel=True)
-            + Section('Sim a best-in-slot set', RowGrid(rows, 3), panel=True))
+            + Section(escape(sets['title']), f'<div class="bss-grid">{RowGrid(rows, 3)}</div>', action=Link(escape(sets['action']) + ' &rsaquo;'), meta=escape(sets['meta']), panel=True))
     return finish('Simulator', head + Ledger(main), None)
+
+
+def bis_set_spec(spec: dict) -> str:
+    """One spec of the best-in-slot rail (SimLanding.svelte): the set's sim link and DPS, Guide and BiS, the strongest stats."""
+    dps = f'<span class="bss-d">{escape(spec["dps"])}</span>' if spec['dps'] else ''
+    stats = f'<span class="bss-s">{escape(spec["stats"])}</span>' if spec['stats'] else ''
+    return (f'<span class="bss"><span class="bss-l"><span class="bss-n"><a class="link" href="#">{escape(spec["name"])} &rsaquo;</a>{dps}</span>'
+            f'<span class="bss-x"><a href="#">{escape(spec["guide"])}</a><a href="#">{escape(spec["bis"])}</a></span></span>{stats}</span>')
 
 
 def Ledger(main: str) -> str:

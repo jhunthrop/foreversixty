@@ -111,6 +111,33 @@ function readFacts() {
           action: text(q('[data-testid="bis-pre-raid-toggle"]', where)),
         }
       : null,
+    install: text(q('[data-testid="bis-install-addon"]')),
+    // The spec page's Leveling fold (BisLeveling.astro): the bands the doll's faction shows, each one's
+    // armour and weapon rows (slot, name, quality, source, or the empty slot's line).
+    leveling: q('[data-testid="bis-leveling"]')
+      ? {
+          title: text(q('[data-testid="bis-leveling"] h2')),
+          bands: qa('[data-testid="bis-leveling"] .bis-leveling-band')
+            .filter((b) => b.offsetParent !== null)
+            .map((b) => ({
+              label: text(q(".ui-lane-label", b)),
+              blocks: qa(".guide-bis-block", b).map((blk) =>
+                qa(".ui-item-row", blk).map((r) => {
+                  const name = q("[data-testid^='item-hover-']", r);
+                  const src = q("img", r)?.getAttribute("src") ?? "";
+                  return {
+                    slot: text(q(".ui-item-row-label", r)),
+                    name: text(name),
+                    quality: name ? rarity(name) : null,
+                    line: text(q(".ui-item-row-src", r)),
+                    empty: name ? "" : text(q(".min-w-0 > .text-muted", r)),
+                    icon: src ? src.split("/").pop().replace(/\.\w+$/, "") : null,
+                  };
+                }),
+              ),
+            })),
+        }
+      : null,
     itinerary: {
       label: q('[data-testid="bis-itinerary"]').getAttribute("aria-label"),
       stops: qa(".bis-stop").map((s) => ({

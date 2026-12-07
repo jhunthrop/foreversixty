@@ -41,7 +41,7 @@ def token_hex(css: str) -> str:
 PAGE_CSS = '''<style>
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:0 20px 12px;font-size:13px;color:var(--muted)}
 .legend b{font:700 13px/20px var(--font-body)}
-.pager{display:flex;gap:16px;align-items:center;justify-content:flex-end;padding:12px 20px 16px;border-top:1px solid var(--line-soft);font-size:14px}
+.pager{display:flex;gap:16px;align-items:center;justify-content:flex-end;padding:24px 20px 16px;border-top:1px solid var(--line-soft);font-size:14px}
 .pin{border-bottom:1px solid var(--line)}
 .empty{padding:4px 20px 20px}.empty .es{display:flex;flex-direction:column;gap:4px;padding:4px 0}.empty .ln{color:var(--strong);font-weight:600}
 .empty .fl{font-size:14px;line-height:20px;color:var(--muted)}.empty .act{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap;margin-top:12px}

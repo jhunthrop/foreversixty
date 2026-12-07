@@ -8,7 +8,7 @@
 //  - the compare: the band entry of data/builds/<build>/bis/<spec>.json through bandEntryFor, diffAgainstBand,
 //    bandDiffStatus, bandForPanel, bandForLevel, bandRangeLabel;
 //  - the copy: lib/planner/copy.ts (plannerCopy, plannerHeaderCopy, plannerCharacterCardCopy, bandCompareCopy),
-//    lib/addon/copy.ts (import and Copy for the game), lib/addon/cta-copy.ts, lib/planner/rules.ts `messages`,
+//    lib/addon/copy.ts (import and Copy for the game), lib/addon/cta-copy.ts, lib/addon/install-link.ts, lib/planner/rules.ts `messages`,
 //    lib/planner/score-unit.ts, lib/sim/planner-copy.ts, lib/planner/share.ts, lib/planner/tree-source.ts,
 //    lib/planner/load.ts DATA_LOAD_FAILED, lib/planner/send-state.ts sendActionFor (every send state);
 //  - the signed-in character: web/tests/e2e/fixtures/home/me-34.json (Felsnap, a level 34 Dwarf Beast Mastery hunter).
@@ -64,6 +64,7 @@ import { bandRangeLabel } from ${src("src/lib/planner/band-title.ts")};
 import { plannerCopy, plannerHeaderCopy, plannerCharacterCardCopy, bandCompareCopy } from ${src("src/lib/planner/copy.ts")};
 import { addonCopy } from ${src("src/lib/addon/copy.ts")};
 import { ctaCopy } from ${src("src/lib/addon/cta-copy.ts")};
+import { INSTALL_ADDON_LINK } from ${src("src/lib/addon/install-link.ts")};
 import { plannerSimCopy } from ${src("src/lib/sim/planner-copy.ts")};
 import { RATE_LIMIT_MESSAGE, SAVE_FAILED_MESSAGE, sharedFields } from ${src("src/lib/planner/share.ts")};
 import { treeSourceNotice } from ${src("src/lib/planner/tree-source.ts")};
@@ -266,7 +267,7 @@ export default {
     addon: { copyForGame: addonCopy.copyForGame, copiedForGame: addonCopy.copiedForGame, copyFailed: addonCopy.copyFailed, buildCodeLabel: addonCopy.buildCodeLabel, addonCodeHint: addonCopy.addonCodeHint,
       importTitle: addonCopy.importTitle, importPlaceholder: addonCopy.importPlaceholder, importAction: addonCopy.importAction, importNoExport: addonCopy.importNoExport, importGetAddon: addonCopy.importGetAddon,
       importOrderApproximated: addonCopy.importOrderApproximated, importSwitching: addonCopy.importSwitchingClass('Priest'), importOlder: addonCopy.importOlderBuild('1.60.1.70630', BUILD), importDropped: addonCopy.importDropped('Lacerate') },
-    cta: ctaCopy, rate_limit: RATE_LIMIT_MESSAGE, save_failed: SAVE_FAILED_MESSAGE, tree_source: treeSourceNotice(BUILD), load_failed: DATA_LOAD_FAILED,
+    cta: ctaCopy, install_addon: INSTALL_ADDON_LINK, rate_limit: RATE_LIMIT_MESSAGE, save_failed: SAVE_FAILED_MESSAGE, tree_source: treeSourceNotice(BUILD), load_failed: DATA_LOAD_FAILED,
     load_failed_detail: plannerCopy.loadFailedDetail(BUILD), read_only: READ_ONLY_REASON,
     sim_done: plannerSimCopy.buildSimDone('612', 'f048630de'), points_to_go: plannerSimCopy.plannerDpsPointsToGo(31) },
 };`;

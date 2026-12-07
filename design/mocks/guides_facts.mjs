@@ -57,6 +57,7 @@ import { guidesCopy } from ${src("src/lib/guides/copy.ts")};
 import { bandSlug } from ${src("src/lib/bis/band-path.ts")};
 import { pillLabelFor } from ${src("src/lib/sources.ts")};
 import { addonCopy } from ${src("src/lib/addon/copy.ts")};
+import { INSTALL_ADDON_LINK } from ${src("src/lib/addon/install-link.ts")};
 import { answerCopy } from ${src("src/lib/account/answer-copy.ts")};
 import { descriptorLines } from ${src("src/lib/character-header/descriptor.ts")};
 import { answerDetail } from ${src("src/lib/guides/guide-answer.ts")};
@@ -148,7 +149,7 @@ export async function run(entries, SPECS, CLASSES) {
   const who = (me) => { const c = me.characters[0]; const d = descriptorLines(c); return { name: c.name, class: c.class, spec: c.spec, level: c.level, race: c.race, faction: c.faction, identity: d.identity, level_line: d.level, detail: answerDetail(c.level, d.identity, c.class), talents_at: guidesCopy.talentsAtLevel(c.level) }; };
   return { build, copy: strip(guidesCopy), tier_answer: strip(answerCopy), sections: [...SPEC_SECTIONS].map((s) => ({ title: s, id: slugify(s) })),
     index, landings, guides, coverage, me: { hunter34: who(me34), survival34: { ...who(meSurvival), next: nextOf(guides['hunter/survival'], 34) }, survival60: who(meSurvival60), warrior60: who(me60), mage60: who(meMage) },
-    source_labels: Object.fromEntries(['blizzard', 'datamined', 'community', 'site'].map((k) => [k, pillLabelFor(k)])), setup_title: addonCopy.setupPageTitle,
+    source_labels: Object.fromEntries(['blizzard', 'datamined', 'community', 'site'].map((k) => [k, pillLabelFor(k)])), setup_title: addonCopy.setupPageTitle, install_addon: INSTALL_ADDON_LINK.label,
     fns: { foldShow: guidesCopy.foldShow('%s'), signedInCallout: { bm: guidesCopy.signedInCallout('Beast Mastery', 'Hunter'), survival: guidesCopy.signedInCallout('Survival', 'Hunter'), fury: guidesCopy.signedInCallout('Fury', 'Warrior') },
       unknown: answerCopy.unknown('Felsnap'),
       levelRangeLabel: Object.fromEntries([20, 30, 40, 50, 60].map((b) => [b, guidesCopy.levelRangeLabel(b)])),

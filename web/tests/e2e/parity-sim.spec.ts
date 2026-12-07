@@ -38,10 +38,10 @@ test.describe('Simulator mock parity at 1440', () => {
   test.use({ viewport: CONFIG.viewport });
 
   let mocks = '';
-  // eslint-disable-next-line no-empty-pattern -- Playwright reads a hook's fixtures from its pattern
-  test.beforeAll(({}, testInfo) => {
+  test.beforeAll(({ baseURL }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'the parity mocks are desktop captures');
-    mocks = renderSimMocks();
+    if (baseURL === undefined) throw new Error('parity-sim: the spec needs its preview baseURL');
+    mocks = renderSimMocks(baseURL);
   });
 
   for (const state of CONFIG.states) {
