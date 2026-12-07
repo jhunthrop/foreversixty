@@ -72,7 +72,7 @@ func activityQuery(r *http.Request) (ActivityQuery, map[string]string) {
 	q := ActivityQuery{Group: Group(v.Get("group")), Limit: DefaultActivityLimit}
 	fields := map[string]string{}
 	if q.Group != "" && !KnownGroup(q.Group) {
-		fields["group"] = "raids, gear, logs, ladder, tiers, officer or account"
+		fields["group"] = "raids, gear, logs, ladder, tiers, officer, account or messages"
 	}
 	if s := v.Get("before"); s != "" {
 		n, err := strconv.ParseInt(s, 10, 64)

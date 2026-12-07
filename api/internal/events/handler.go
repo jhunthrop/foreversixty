@@ -21,9 +21,11 @@ type PrefsStore interface {
 	SaveSettings(ctx context.Context, userID int64, change SettingsChange) error
 }
 
-// Handler serves GET and PATCH /v1/me/notifications and, with Activity set, the Activity
-// inbox (GET /v1/me/activity, POST /v1/me/activity/read).
+// Handler serves, with Store set, GET and PATCH /v1/me/notifications and, with Activity set,
+// the Activity inbox (GET /v1/me/activity, POST /v1/me/activity/read).
 type Handler struct {
+	// Store is the notification choices; nil (APP_NOTIFICATIONS_ENABLED off) leaves their routes
+	// unmounted while the bell's Activity routes serve every signed-in web session.
 	Store PrefsStore
 	// Activity is the inbox; nil leaves its routes unmounted.
 	Activity ActivityStore
@@ -32,8 +34,10 @@ type Handler struct {
 
 // Mount adds the preference and inbox routes. A session or a device token reaches them.
 func Mount(mux *http.ServeMux, h *Handler) {
-	mux.HandleFunc("GET /v1/me/notifications", auth.Require(h.get))
-	mux.HandleFunc("PATCH /v1/me/notifications", auth.Require(h.patch))
+	if h.Store != nil {
+		mux.HandleFunc("GET /v1/me/notifications", auth.Require(h.get))
+		mux.HandleFunc("PATCH /v1/me/notifications", auth.Require(h.patch))
+	}
 	if h.Activity != nil {
 		mountActivity(mux, h)
 	}

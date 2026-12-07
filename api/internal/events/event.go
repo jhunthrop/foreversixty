@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/url"
+	"strings"
 )
 
 // AudienceKind is how an event's recipients are found.
@@ -61,7 +63,10 @@ type Event struct {
 	Title     string
 	Body      string
 	// Link is the deep link, an https://foreversixty.gg/... URL the apps open.
-	Link     string
+	Link string
+	// WebLink is the web page the bell opens, a site path ("/guild/us/normal/x/applications?app=4");
+	// "" takes Link's path when that is a web page (webLink).
+	WebLink  string
 	Thread   string
 	Collapse string
 	Actions  []Action
@@ -96,6 +101,32 @@ func (e Event) activityBody() string {
 		return *e.ActivityBody
 	}
 	return e.Body
+}
+
+// appPathPrefix starts the apps' own pages (/app/guild/{id}/...), which the web lacks.
+const appPathPrefix = "/app/"
+
+// webLink is the web page of the Activity row: WebLink, else Link's path (with its query and
+// anchor) when Link is a web page; nil when the row has none, and the web never shows it.
+func (e Event) webLink() *string {
+	if e.WebLink != "" {
+		return &e.WebLink
+	}
+	return WebLinkOf(e.Link)
+}
+
+// WebLinkOf is link's site path, nil when link is empty, not a URL or an app-only page.
+func WebLinkOf(link string) *string {
+	if link == "" {
+		return nil
+	}
+	u, err := url.Parse(link)
+	if err != nil || !strings.HasPrefix(u.Path, "/") || strings.HasPrefix(u.Path, appPathPrefix) {
+		return nil
+	}
+	u.Scheme, u.Host, u.User = "", "", nil
+	out := u.String()
+	return &out
 }
 
 var errNoDedupe = errors.New("events: an event needs a dedupe key")
