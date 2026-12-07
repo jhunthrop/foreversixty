@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (human, 000000000000000000-51400001000000000-000000000000000000)
 
-Set DPS (verified): 39.9. Weights run: 3.5s. Verify run: 2.8s. 198 eligible items had no known source.
+Set DPS (verified): 39.9. Weights run: 2.0s. Verify run: 1.9s. 198 eligible items had no known source.
 
 Race sweep: gnome 40.4 ± 0.1, human 39.9 ± 0.1, high-order-skyborne 39.7 ± 0.1 (dps); gnome beats the guide race human by 0.5 (1.25%) ± 0.1, beyond error.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 198, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (human, 000000000000000000-54500001230100000-000000000000000000)
 
-Set DPS (verified): 80.0. Weights run: 3.6s. Verify run: 5.1s. 326 eligible items had no known source.
+Set DPS (verified): 80.0. Weights run: 2.4s. Verify run: 3.3s. 326 eligible items had no known source.
 
 Race sweep: gnome 80.4 ± 0.1, human 80.0 ± 0.1, high-order-skyborne 78.0 ± 0.1 (dps); gnome beats the guide race human by 0.4 (0.49%) ± 0.2, beyond error.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 326, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (human, 000000000000000000-54500001230133031-000000000000000000)
 
-Set DPS (verified): 159.9. Weights run: 3.9s. Verify run: 7.2s. 456 eligible items had no known source.
+Set DPS (verified): 159.9. Weights run: 2.4s. Verify run: 4.3s. 457 eligible items had no known source.
 
 Race sweep: human 159.9 ± 0.3, gnome 159.0 ± 0.3, high-order-skyborne 155.1 ± 0.3 (dps); the guide race human is best.
 
@@ -100,11 +100,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 40:** head: Papal Fez; neck: Glowing Eye of Mordresh; shoulder: Inquisitor's Shawl; back: Icy Cloak; chest: Dreamweave Vest; hands: Dreamweave Gloves; waist: Fiery Cord; finger2: Philanthropist's Ring; trinket1: Ankh of Life; trinket2: Enriched Seal; main_hand: Staff of Jordan; ranged: Ragefire Wand
 
-No-known-source sample (15 of 456, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
+No-known-source sample (15 of 457, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
 
 ### Band 50 (human, 230002000000000000-54500001230133031-003000000000000000)
 
-Set DPS (verified): 261.1. Weights run: 3.9s. Verify run: 5.4s. 599 eligible items had no known source.
+Set DPS (verified): 261.1. Weights run: 2.5s. Verify run: 3.4s. 601 eligible items had no known source.
 
 Race sweep: human 261.1 ± 0.4, gnome 258.9 ± 0.4, high-order-skyborne 252.4 ± 0.4 (dps); the guide race human is best.
 
@@ -132,13 +132,13 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 50:** head: Eye of Flame; neck: Arcane Crystal Pendant; shoulder: Kentic Amice; back: Spritecaster Cape; chest: Embrace of the Wind Serpent; wrist: Netherflame Cuffs; hands: Fiery Gloves; waist: Ban'thok Sash; legs: Spellshock Leggings; feet: Fiery Sandals; finger1: Brainlash; finger2: Cyclopean Band; trinket1: Fire Ruby; trinket2: Thunderbrew's Boot Flask; main_hand: Blade of Eternal Darkness; off_hand: Truesilver Conduit; ranged: Pyric Caduceus
 
-No-known-source sample (15 of 599, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 601, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ### Band 60 (human, 230105200100000000-55500201230133031-003000000000000000)
 
-Set DPS (verified): 408.4. Weights run: 4.5s. Verify run: 37.5s. 1438 eligible items had no known source.
+Set DPS (verified): 399.9. Weights run: 2.7s. Verify run: 24.8s. 1445 eligible items had no known source.
 
-Race sweep: human 408.4 ± 0.7, gnome 404.6 ± 0.7, high-order-skyborne 394.2 ± 0.7 (dps); the guide race human is best.
+Race sweep: human 399.9 ± 0.7, gnome 396.5 ± 0.7, high-order-skyborne 387.1 ± 0.7 (dps); the guide race human is best.
 
 Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): spell_power=1.000 ± 0.003, intellect=0.581 ± 0.049, crit=0.441 ± 0.035 per rating point (14 rating = 1%, 6.177 per %), hit=1.207 ± 0.072 per rating point (10 rating = 1%, 12.073 per %), spell_haste=not significant (-3.764 ± 0.955), spell_penetration=not significant (0.000 ± 0.000), fire_power=0.836 ± 0.003, spirit=not significant (1.228 ± 0.618), mp5=not significant (1.065 ± 0.645)
 
@@ -146,65 +146,63 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 |---|---|---|---|---|---|
 | head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | 61.0 spell_power points (14.22 DPS) | yes | Field Marshal's Coronet (231604, -1.08 DPS) [pvp]; Eye of Flame (3075, -1.63 DPS) [world_drop]; Crimson Felt Hat (18727, -3.02 DPS) [dungeon] |
 | neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | 28.7 spell_power points (6.69 DPS) | yes | Star of Mystaria (12103, -0.09 DPS) [dungeon]; Nacreous Shell Necklace (22403, -0.70 DPS) [dungeon]; Dragon's Eye (10829, -1.47 DPS) [dungeon] |
-| shoulder | Devout Mantle (16695) | Blackrock Spire: Solakar Flamewreath [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Argent Shoulders (19059, +0.00 DPS) [crafted]; Lieutenant Commander's Silk Mantle (227102, +0.00 DPS) [pvp]; Field Marshal's Silk Spaulders (231602, +0.00 DPS) [pvp] |
+| shoulder | Shroud of the Nathrezim (18720) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Argent Shoulders (19059, +0.00 DPS) [crafted]; Lieutenant Commander's Silk Mantle (227102, +0.00 DPS) [pvp]; Field Marshal's Silk Spaulders (231602, +0.00 DPS) [pvp] |
 | back | Arcanoweave Cloak (272411) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shroud of the Exile (15421, -1.47 DPS) [quest]; Spritecaster Cape (11623, -1.83 DPS) [dungeon]; Crystalline Threaded Cape (20697, -2.42 DPS) [world] |
-| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Embrace of the Wind Serpent (12462, +0.00 DPS) [world]; Field Marshal's Silk Vestments (231603, +0.00 DPS) [pvp]; Robes of the Exalted (13346, -1.12 DPS) [dungeon] |
-| wrist | Dryad's Wrist Bindings (19595) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wyrmthalak's Shackles (13958, -2.29 DPS) [quest]; Marshal's Silk Bracers (16438, -2.78 DPS) [pvp]; Netherflame Cuffs (254065, -3.30 DPS) [crafted] |
-| hands | Devout Gloves (16692) | Stratholme: Archivist Galford [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Marshal's Silk Gloves (16440, +0.00 DPS) [vendor]; Sorcerer's Gauntlets (226930, +0.00 DPS) [quest]; Marshal's Silk Gauntlets (231608, +0.00 DPS) [vendor] |
-| waist | Devout Belt (16696) | Blackrock Spire: Blackhand Summoner [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Marshal's Silk Sash (16439, +0.00 DPS) [pvp]; Thuzadin Sash (18740, +0.00 DPS) [dungeon]; Magician's Cord (272393, +0.00 DPS) [vendor] |
-| legs | Devout Skirt (16694) | Stratholme: Baron Rivendare [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Magister's Leggings (16687, +0.00 DPS) [dungeon]; Sentinel's Silk Leggings (22752, +0.00 DPS) [rep]; Marshal's Silk Leggings (231605, +0.00 DPS) [pvp] |
-| feet | Devout Sandals (16691) | Stratholme: Maleki the Pallid [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wolfrunner Shoes (13101, +0.00 DPS) [world_drop]; Mooncloth Boots (15802, +0.00 DPS) [crafted]; Marshal's Silk Footwraps (231606, +0.00 DPS) [pvp] |
-| finger1 | Blessed Band of Light (272407) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Maiden's Circle (13001, +0.00 DPS) [world_drop]; The Postmaster's Seal (13392, +0.00 DPS) [dungeon]; Rune Band of Wizardry (22339, +0.00 DPS) [dungeon] |
-| finger2 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | The Postmaster's Seal (13392, -2.22 DPS) [dungeon]; Maiden's Circle (13001, -2.23 DPS) [world_drop]; Rune Band of Wizardry (22339, -2.55 DPS) [dungeon] |
-| trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Ankh of Life (1713, +0.00 DPS) [world_drop]; Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Evonice's Landin' Pilla (18951, +0.00 DPS) [quest] |
-| trinket2 | Weakness Analyzer (272438) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Ankh of Life (1713, -0.76 DPS) [world_drop]; Evonice's Landin' Pilla (18951, -1.33 DPS) [quest]; Smolderweb's Eye (13213, -1.38 DPS) [dungeon] |
-| main_hand | Sageblade (22383) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Headmaster's Charge (13937, +0.00 DPS) [dungeon]; Dancing Sliver (15854, +0.00 DPS) [quest]; Ironbark Staff (20069, -0.11 DPS) [rep] |
-| off_hand | Tome of Fiery Arcana (19311) | Stormpike Guard [rep] | 30.9 spell_power points (7.21 DPS) | yes | Grand Marshal's Tome of Power (234589, +0.00 DPS) [pvp]; Therazane's Touch (19315, -0.45 DPS) [rep]; Scepter of Interminable Focus (22329, -0.86 DPS) [dungeon] |
-| ranged | Oblivion's Touch (18761) | Scholomance: Death Knight Darkreaver [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bonecreeper Stylus (13938, +0.00 DPS) [dungeon]; Ritssyn's Wand of Bad Mojo (22408, -0.09 DPS) [dungeon]; Brilliant Wand (249385, -0.85 DPS) [crafted] |
+| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Field Marshal's Silk Vestments (231603, +0.00 DPS) [pvp]; Robes of the Exalted (13346, -1.12 DPS) [dungeon]; Embrace of the Wind Serpent (12462, -7.00 DPS, sim-verified) [world] |
+| wrist | Dryad's Wrist Bindings (19595) | Silverwing Sentinels [rep] | 35.2 spell_power points (8.21 DPS) | yes | Wyrmthalak's Shackles (13958, -2.29 DPS) [quest]; Marshal's Silk Bracers (16438, -2.78 DPS) [pvp]; Netherflame Cuffs (254065, -3.30 DPS) [crafted] |
+| hands | Sorcerer's Gloves (226942) | Just Compensation [quest] | 44.5 spell_power points (10.36 DPS) | yes | Sorcerer's Gauntlets (226930, -0.29 DPS) [quest]; Marshal's Silk Gloves (16440, -1.02 DPS) [vendor]; Marshal's Silk Gauntlets (231608, -1.02 DPS) [vendor] |
+| waist | Magician's Cord (272393) | Pix Xizzix [vendor] | 32.9 spell_power points (7.67 DPS) | yes | Thuzadin Sash (18740, -0.11 DPS) [dungeon]; Marshal's Silk Sash (16439, -0.27 DPS) [pvp]; Wisdom of the Timbermaw (19047, -0.64 DPS) [crafted] |
+| legs | The Postmaster's Trousers (13389) | Stratholme: Postmaster Malown [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Sentinel's Silk Leggings (22752, +0.00 DPS) [rep]; Marshal's Silk Leggings (231605, +0.00 DPS) [pvp]; Magister's Leggings (16687, -6.38 DPS, sim-verified) [dungeon] |
+| feet | The Postmaster's Treads (13391) | Stratholme: Postmaster Malown [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Mooncloth Boots (15802, +0.00 DPS) [crafted]; Marshal's Silk Footwraps (231606, +0.00 DPS) [pvp]; Wolfrunner Shoes (13101, -7.83 DPS, sim-verified) [world_drop] |
+| finger1 | The Postmaster's Seal (13392) | Stratholme: Postmaster Malown [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -0.06 DPS) [vendor]; Rune Band of Wizardry (22339, -1.03 DPS) [dungeon]; Naglering (11669, -19.98 DPS, sim-verified) [dungeon] |
+| finger2 | Maiden's Circle (13001) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -0.05 DPS) [vendor]; Rune Band of Wizardry (22339, -1.02 DPS) [dungeon]; Brainlash (6440, -1.51 DPS) [dungeon] |
+| trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Ankh of Life (1713, +0.00 DPS) [world_drop]; Weakness Analyzer (272438, +0.00 DPS) [vendor]; Second Wind (11819, -4.98 DPS, sim-verified) [dungeon] |
+| trinket2 | Eye of the Beast (13968) | General Drakkisath's Demise [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Ankh of Life (1713, +0.00 DPS) [world_drop]; Second Wind (11819, +0.00 DPS) [dungeon]; Weakness Analyzer (272438, +0.00 DPS) [vendor] |
+| main_hand | Blade of Eternal Darkness (17780) | Maraudon: Princess Theradras [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Dancing Sliver (15854, +0.00 DPS) [quest]; Sageblade (22383, +0.00 DPS) [crafted]; Headmaster's Charge (13937, -9.16 DPS, sim-verified) [dungeon] |
+| off_hand | Tome of Fiery Arcana (19311) | Stormpike Guard [rep] | 30.9 spell_power points (7.21 DPS) | yes | Grand Marshal's Tome of Power (234589, +0.00 DPS) [pvp]; Therazane's Touch (19315, -0.45 DPS) [rep]; Scepter of Interminable Focus (22329, -0.99 DPS) [dungeon] |
+| ranged | Oblivion's Touch (18761) | Scholomance: Death Knight Darkreaver [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bonecreeper Stylus (13938, +0.00 DPS) [dungeon]; Ritssyn's Wand of Bad Mojo (22408, -0.08 DPS) [dungeon]; Brilliant Wand (249385, -0.87 DPS) [crafted] |
 
-**New at 60:** head: Spellweaver's Turban; neck: Jeweled Amulet of Cainwyn; shoulder: Devout Mantle; back: Arcanoweave Cloak; chest: Robe of the Archmage; wrist: Dryad's Wrist Bindings; hands: Devout Gloves; waist: Devout Belt; legs: Devout Skirt; feet: Devout Sandals; finger1: Blessed Band of Light; finger2: Channeler's Ring; trinket1: Burst of Knowledge; trinket2: Weakness Analyzer; main_hand: Sageblade; off_hand: Tome of Fiery Arcana; ranged: Oblivion's Touch
+**New at 60:** head: Spellweaver's Turban; neck: Jeweled Amulet of Cainwyn; shoulder: Shroud of the Nathrezim; back: Arcanoweave Cloak; chest: Robe of the Archmage; wrist: Dryad's Wrist Bindings; hands: Sorcerer's Gloves; waist: Magician's Cord; legs: The Postmaster's Trousers; feet: The Postmaster's Treads; finger1: The Postmaster's Seal; finger2: Maiden's Circle; trinket1: Burst of Knowledge; trinket2: Eye of the Beast; off_hand: Tome of Fiery Arcana; ranged: Oblivion's Touch
 
-No-known-source sample (15 of 1438, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1445, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ### Band 60, raid preset (human, 050105200100000000-55500201230133031-003000000000000000)
 
-Set DPS (verified): 817.5. Weights run: 5.0s. Verify run: 28.5s. 1438 eligible items had no known source.
+Set DPS (verified): 818.7. Weights run: 3.0s. Verify run: 20.4s. 1445 eligible items had no known source.
 
-Race sweep: gnome 819.4 ± 0.8, human 817.5 ± 0.8, high-order-skyborne 797.3 ± 0.8 (dps); gnome beats the guide race human by 1.9 (0.23%) ± 1.2, beyond error.
+Race sweep: gnome 820.5 ± 0.8, human 818.7 ± 0.8, high-order-skyborne 799.2 ± 0.8 (dps); gnome beats the guide race human by 1.8 (0.22%) ± 1.2, beyond error.
 
-1 slot(s) kept a confirmed-stats item over one whose stats the client has not confirmed (within the sim error).
-
-Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): spell_power=1.000 ± 0.001, intellect=0.498 ± 0.046, crit=0.741 ± 0.056 per rating point (14 rating = 1%, 10.375 per %), hit=1.650 ± 0.112 per rating point (10 rating = 1%, 16.500 per %), spell_haste=not significant (-4.686 ± 1.302), spell_penetration=not significant (0.000 ± 0.000), fire_power=0.864 ± 0.002, spirit=not significant (0.271 ± 0.251), mp5=not significant (-0.382 ± 0.373)
+Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): spell_power=1.000 ± 0.001, intellect=0.458 ± 0.046, crit=0.813 ± 0.056 per rating point (14 rating = 1%, 11.388 per %), hit=1.641 ± 0.112 per rating point (10 rating = 1%, 16.412 per %), spell_haste=-5.778 ± 1.338, spell_penetration=not significant (0.000 ± 0.000), fire_power=0.864 ± 0.002, spirit=not significant (0.325 ± 0.230), mp5=not significant (0.085 ± 0.374)
 
 | Slot | Item | Source | Score (spell_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | 53.0 spell_power points (31.36 DPS) | yes | Field Marshal's Coronet (231604, +0.00 DPS) [pvp]; Sorcerer's Crown (226935, -5.44 DPS) [quest]; Eye of Flame (3075, -5.91 DPS, sim-verified) [world_drop] |
-| neck | Nacreous Shell Necklace (22403) | Stratholme: Cannon Master Willey [dungeon] | 29.5 spell_power points (17.44 DPS) | yes | Star of Mystaria (12103, -4.23 DPS, sim-verified) [dungeon]; Lady Maye's Pendant (14558, -5.33 DPS) [world_drop]; Arcane Crystal Pendant (20037, -6.21 DPS) [quest] |
-| shoulder | Mantle of the Timbermaw (19050) | Tailoring [crafted] | 33.9 spell_power points (20.02 DPS) | yes | Field Marshal's Silk Spaulders (231602, -0.01 DPS) [pvp]; Lieutenant Commander's Silk Mantle (227102, -1.13 DPS) [pvp]; Burial Shawl (18681, -4.56 DPS, sim-verified) [dungeon] |
-| back | Arcanoweave Cloak (272411) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shroud of the Exile (15421, -10.41 DPS) [quest]; Spritecaster Cape (11623, -10.57 DPS) [dungeon]; Crystalline Threaded Cape (20697, -11.29 DPS, sim-verified) [world] |
-| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Field Marshal's Silk Vestments (231603, -1.70 DPS) [pvp]; Knight-Captain's Silk Tunic (227108, -8.96 DPS) [pvp]; Alanna's Embrace (13314, -20.08 DPS, sim-verified) [dungeon] |
-| wrist | Dryad's Wrist Bindings (19595) | Silverwing Sentinels [rep] | 27.9 spell_power points (16.49 DPS) | yes | Netherflame Cuffs (254065, -6.98 DPS) [crafted]; Runecloth Cuffs (254123, -7.04 DPS) [crafted]; Manacle Cuffs (11962, -7.93 DPS) [quest] |
-| hands | Sorcerer's Gauntlets (226930) | Just Compensation [quest] | 37.9 spell_power points (22.42 DPS) | yes | Gloves of Spell Mastery (14146, -1.88 DPS) [crafted]; Marshal's Silk Gloves (16440, -2.12 DPS) [vendor]; Marshal's Silk Gauntlets (231608, -2.12 DPS) [vendor] |
-| waist | Ban'thok Sash (11662) | Blackrock Depths: Ok'thor the Breaker [dungeon] | 33.5 spell_power points (19.80 DPS) | yes | Magician's Cord (272393, -1.49 DPS) [vendor]; Highlander's Cloth Girdle (20047, -3.62 DPS) [rep]; Clutch of Andros (13956, -4.45 DPS) [dungeon] |
-| legs | Sentinel's Silk Leggings (237815) | Illiyana Moonblaze [vendor] | 57.7 spell_power points (34.14 DPS) | yes | Marshal's Silk Leggings (231605, -2.77 DPS) [pvp]; Knight-Captain's Silk Legguards (227109, -9.78 DPS) [pvp]; Skyshroud Leggings (13170, -12.86 DPS) [dungeon] |
-| feet | Kayser's Boots of Precision (22231) | Blackrock Spire: War Master Voone [dungeon] | 29.5 spell_power points (17.42 DPS) | yes | Marshal's Silk Footwraps (231606, +0.00 DPS) [pvp]; Fire Striders (13369, -1.80 DPS) [dungeon]; Sergeant Major's Dreadweave Boots (220891, -5.70 DPS, sim-verified) [vendor] |
-| finger1 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune Band of Wizardry (22339, -1.27 DPS) [dungeon]; Maiden's Circle (13001, -6.82 DPS) [world_drop]; Naglering (11669, -24.50 DPS, sim-verified) [dungeon] |
-| finger2 | Don Julio's Band (19325) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune Band of Wizardry (22339, +0.00 DPS) [dungeon]; Maiden's Circle (13001, -2.22 DPS) [world_drop]; Songstone of Ironforge (12543, -3.19 DPS) [quest] |
-| trinket1 | Weakness Analyzer (272438) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, -0.89 DPS) [dungeon]; Frozen Heart of the Mountain (249469, -1.86 DPS) [crafted]; Evonice's Landin' Pilla (18951, -12.54 DPS, sim-verified) [quest] |
-| trinket2 | Eye of the Beast (13968) | General Drakkisath's Demise [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted]; Evonice's Landin' Pilla (18951, -8.65 DPS, sim-verified) [quest] |
-| main_hand | Ironbark Staff (20069) | The League of Arathor [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Stave (234571, -1.78 DPS) [pvp]; Staff of Jordan (873, -11.11 DPS) [world_drop]; Elemental Mage Staff (944, -15.52 DPS, sim-verified) [world_drop] |
+| head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | 53.6 spell_power points (31.71 DPS) | yes | Field Marshal's Coronet (231604, +0.00 DPS) [pvp]; Eye of Flame (3075, -4.89 DPS, sim-verified) [world_drop]; Sorcerer's Crown (226935, -5.79 DPS) [quest] |
+| neck | Nacreous Shell Necklace (22403) | Stratholme: Cannon Master Willey [dungeon] | 29.1 spell_power points (17.19 DPS) | yes | Star of Mystaria (12103, -1.34 DPS) [dungeon]; Lady Maye's Pendant (14558, -5.54 DPS) [world_drop]; Arcane Crystal Pendant (20037, -6.11 DPS) [quest] |
+| shoulder | Mantle of the Timbermaw (19050) | Tailoring [crafted] | 34.3 spell_power points (20.30 DPS) | yes | Field Marshal's Silk Spaulders (231602, -0.50 DPS) [pvp]; Lieutenant Commander's Silk Mantle (227102, -0.96 DPS) [pvp]; Shroud of the Nathrezim (18720, -3.56 DPS) [dungeon] |
+| back | Arcanoweave Cloak (272411) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Crystalline Threaded Cape (20697, -8.38 DPS, sim-verified) [world]; Shroud of the Exile (15421, -10.18 DPS) [quest]; Spritecaster Cape (11623, -10.27 DPS) [dungeon] |
+| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Field Marshal's Silk Vestments (231603, -1.63 DPS) [pvp]; Knight-Captain's Silk Tunic (227108, -8.92 DPS) [pvp]; Alanna's Embrace (13314, -20.53 DPS, sim-verified) [dungeon] |
+| wrist | Dryad's Wrist Bindings (19595) | Silverwing Sentinels [rep] | 27.9 spell_power points (16.51 DPS) | yes | Netherflame Cuffs (254065, -7.02 DPS) [crafted]; Runecloth Cuffs (254123, -7.31 DPS) [crafted]; Manacle Cuffs (11962, -8.32 DPS) [quest] |
+| hands | Sorcerer's Gloves (226942) | Just Compensation [quest] | 38.1 spell_power points (22.51 DPS) | yes | Sorcerer's Gauntlets (226930, -0.19 DPS) [quest]; Gloves of Spell Mastery (14146, -1.01 DPS) [crafted]; Marshal's Silk Gloves (16440, -2.34 DPS) [vendor] |
+| waist | Ban'thok Sash (11662) | Blackrock Depths: Ok'thor the Breaker [dungeon] | 33.0 spell_power points (19.50 DPS) | yes | Magician's Cord (272393, -1.77 DPS) [vendor]; Highlander's Cloth Girdle (20047, -2.87 DPS) [rep]; Clutch of Andros (13956, -4.66 DPS) [dungeon] |
+| legs | Sentinel's Silk Leggings (237815) | Illiyana Moonblaze [vendor] | 59.4 spell_power points (35.09 DPS) | yes | Marshal's Silk Leggings (231605, -3.29 DPS) [pvp]; Knight-Captain's Silk Legguards (227109, -10.38 DPS) [pvp]; Skyshroud Leggings (13170, -14.10 DPS) [dungeon] |
+| feet | Kayser's Boots of Precision (22231) | Blackrock Spire: War Master Voone [dungeon] | 28.7 spell_power points (16.94 DPS) | yes | Marshal's Silk Footwraps (231606, +0.00 DPS) [pvp]; Sergeant Major's Dreadweave Boots (220891, -0.07 DPS) [vendor]; Fire Striders (13369, -1.16 DPS) [dungeon] |
+| finger1 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Don Julio's Band (19325, -2.38 DPS) [rep]; Maiden's Circle (13001, -5.12 DPS) [world_drop]; Naglering (11669, -18.50 DPS, sim-verified) [dungeon] |
+| finger2 | Rune Band of Wizardry (22339) | Blackrock Spire: Lord Valthalak [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Don Julio's Band (19325, -0.95 DPS) [rep]; Maiden's Circle (13001, -3.70 DPS) [world_drop]; Don Mauricio's Band of Domination (22433, -4.15 DPS) [dungeon] |
+| trinket1 | Weakness Analyzer (272438) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -1.91 DPS) [crafted]; Fire Ruby (20036, -3.60 DPS, sim-verified) [quest]; Cannonball Runner (13382, -5.79 DPS) [dungeon] |
+| trinket2 | Smolderweb's Eye (13213) | Blackrock Spire: Mother Smolderweb [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -0.97 DPS) [crafted]; Fire Ruby (20036, -2.55 DPS) [quest]; Shard of the Splithooves (10659, -8.01 DPS, sim-verified) [quest] |
+| main_hand | Ironbark Staff (20069) | The League of Arathor [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Stave (234571, -1.97 DPS) [pvp]; Elemental Mage Staff (944, -10.58 DPS, sim-verified) [world_drop]; Lord Valthalak's Staff of Command (22335, -11.60 DPS) [dungeon] |
 | off_hand | - | - |  |  |  |
-| ranged | Brilliant Wand (249385) | Enchanting [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bonecreeper Stylus (13938, +0.00 DPS) [dungeon]; Oblivion's Touch (18761, +0.00 DPS) [dungeon]; Pyric Caduceus (11748, -0.32 DPS) [dungeon] |
+| ranged | Bonecreeper Stylus (13938) | Scholomance: Darkmaster Gandling [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Oblivion's Touch (18761, -0.64 DPS) [dungeon]; Brilliant Wand (249385, -0.67 DPS) [crafted]; Pyric Caduceus (11748, -0.73 DPS) [dungeon] |
 
-**New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Robe of the Archmage; wrist: Dryad's Wrist Bindings; hands: Sorcerer's Gauntlets; legs: Sentinel's Silk Leggings; feet: Kayser's Boots of Precision; finger1: Channeler's Ring; finger2: Don Julio's Band; trinket1: Weakness Analyzer; trinket2: Eye of the Beast; main_hand: Ironbark Staff; ranged: Brilliant Wand
+**New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Robe of the Archmage; wrist: Dryad's Wrist Bindings; hands: Sorcerer's Gloves; legs: Sentinel's Silk Leggings; feet: Kayser's Boots of Precision; finger1: Channeler's Ring; finger2: Rune Band of Wizardry; trinket1: Weakness Analyzer; trinket2: Smolderweb's Eye; main_hand: Ironbark Staff; ranged: Bonecreeper Stylus
 
-No-known-source sample (15 of 1438, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1445, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ## Horde
 
 ### Band 20 (undead, 000000000000000000-51400001000000000-000000000000000000)
 
-Set DPS (verified): 40.3. Weights run: 3.5s. Verify run: 4.0s. 192 eligible items had no known source.
+Set DPS (verified): 40.3. Weights run: 2.0s. Verify run: 2.6s. 192 eligible items had no known source.
 
 Race sweep: undead 40.3 ± 0.1, orc 39.2 ± 0.1, troll 39.0 ± 0.1 (dps); the guide race undead is best.
 
@@ -236,7 +234,7 @@ No-known-source sample (15 of 192, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (undead, 000000000000000000-54500001230100000-000000000000000000)
 
-Set DPS (verified): 80.2. Weights run: 3.6s. Verify run: 6.3s. 318 eligible items had no known source.
+Set DPS (verified): 80.2. Weights run: 2.4s. Verify run: 4.0s. 318 eligible items had no known source.
 
 Race sweep: undead 80.2 ± 0.1, orc 78.5 ± 0.1, troll 77.4 ± 0.1 (dps); the guide race undead is best.
 
@@ -268,7 +266,7 @@ No-known-source sample (15 of 318, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (undead, 000000000000000000-54500001230133031-000000000000000000)
 
-Set DPS (verified): 158.8. Weights run: 3.9s. Verify run: 7.5s. 448 eligible items had no known source.
+Set DPS (verified): 158.8. Weights run: 2.4s. Verify run: 4.5s. 449 eligible items had no known source.
 
 Race sweep: undead 158.8 ± 0.3, orc 156.7 ± 0.3, troll 154.5 ± 0.3 (dps); the guide race undead is best.
 
@@ -296,11 +294,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 40:** head: Miner's Hat of the Deep; neck: Triune Amulet; shoulder: Inquisitor's Shawl; back: Long Silken Cloak; chest: Dreamweave Vest; hands: Dreamweave Gloves; waist: Fiery Cord; finger1: Philanthropist's Ring; finger2: Advisor's Ring; trinket1: Ankh of Life; trinket2: Darkspear Voodoo Seal; main_hand: Staff of Jordan; ranged: Ragefire Wand
 
-No-known-source sample (15 of 448, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring; 5010 Inscribed Gold Ring; 5742 Gemstone Dagger
+No-known-source sample (15 of 449, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring; 5010 Inscribed Gold Ring; 5742 Gemstone Dagger
 
 ### Band 50 (undead, 230002000000000000-54500001230133031-003000000000000000)
 
-Set DPS (verified): 257.9. Weights run: 3.9s. Verify run: 5.6s. 591 eligible items had no known source.
+Set DPS (verified): 257.9. Weights run: 2.5s. Verify run: 3.5s. 593 eligible items had no known source.
 
 Race sweep: undead 257.9 ± 0.4, orc 255.9 ± 0.4, troll 252.2 ± 0.4 (dps); the guide race undead is best.
 
@@ -328,71 +326,69 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 50:** head: Eye of Flame; neck: Arcane Crystal Pendant; shoulder: Kentic Amice; back: Spritecaster Cape; chest: Embrace of the Wind Serpent; wrist: Netherflame Cuffs; hands: Fiery Gloves; waist: Ban'thok Sash; legs: Senior Designer's Pantaloons; feet: Fiery Sandals; finger1: Brainlash; finger2: Cyclopean Band; trinket1: Fire Ruby; trinket2: Ankh of Life; main_hand: Blade of Eternal Darkness; off_hand: Truesilver Conduit; ranged: Pyric Caduceus
 
-No-known-source sample (15 of 591, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant
+No-known-source sample (15 of 593, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant
 
 ### Band 60 (undead, 230105200100000000-55500201230133031-003000000000000000)
 
-Set DPS (verified): 401.8. Weights run: 4.5s. Verify run: 39.1s. 1432 eligible items had no known source.
+Set DPS (verified): 398.0. Weights run: 2.7s. Verify run: 24.1s. 1439 eligible items had no known source.
 
-Race sweep: undead 401.8 ± 0.7, orc 396.4 ± 0.7, troll 394.4 ± 0.7 (dps); the guide race undead is best.
+Race sweep: undead 398.0 ± 0.7, orc 393.3 ± 0.7, troll 390.6 ± 0.7 (dps); the guide race undead is best.
 
-Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): spell_power=1.000 ± 0.003, intellect=1.435 ± 0.060, crit=0.629 ± 0.047 per rating point (14 rating = 1%, 8.802 per %), hit=1.170 ± 0.090 per rating point (10 rating = 1%, 11.700 per %), spell_haste=not significant (1.283 ± 1.177), spell_penetration=not significant (0.000 ± 0.000), fire_power=0.847 ± 0.002, spirit=not significant (0.462 ± 0.437), mp5=not significant (0.809 ± 0.606)
+Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): spell_power=1.000 ± 0.003, intellect=1.451 ± 0.059, crit=0.608 ± 0.051 per rating point (14 rating = 1%, 8.516 per %), hit=1.110 ± 0.091 per rating point (10 rating = 1%, 11.099 per %), spell_haste=not significant (2.259 ± 1.163), spell_penetration=not significant (0.000 ± 0.000), fire_power=0.847 ± 0.003, spirit=not significant (0.213 ± 0.448), mp5=not significant (1.048 ± 0.630)
 
 | Slot | Item | Source | Score (spell_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
 | head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Sorcerer's Crown (226935, +0.00 DPS) [quest]; Champion's Silk Cowl (227105, +0.00 DPS) [pvp]; Warlord's Silk Cowl (231601, +0.00 DPS) [pvp] |
-| neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Lady Maye's Pendant (14558, +0.00 DPS) [world_drop]; Nacreous Shell Necklace (22403, -1.56 DPS) [dungeon]; Beads of Ogre Mojo (22149, -2.28 DPS) [quest] |
+| neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Lady Maye's Pendant (14558, +0.00 DPS) [world_drop]; Nacreous Shell Necklace (22403, -0.91 DPS) [dungeon]; Beads of Ogre Mojo (22149, -1.37 DPS) [quest] |
 | shoulder | Devout Mantle (16695) | Blackrock Spire: Solakar Flamewreath [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Mantle of the Timbermaw (19050, +0.00 DPS) [crafted]; Warlord's Silk Amice (231594, +0.00 DPS) [pvp]; Darkspear Shoulderpads (272103, +0.00 DPS) [vendor] |
-| back | Arcanoweave Cloak (272411) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shroud of the Exile (15421, -3.52 DPS) [quest]; Royal Tribunal Cloak (13376, -4.11 DPS) [dungeon]; Crystalline Threaded Cape (20697, -4.93 DPS) [world] |
-| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warlord's Silk Raiment (231596, +0.00 DPS) [pvp]; Sorcerer's Robes (226932, -3.32 DPS) [quest]; Legionnaire's Silk Tunic (227106, -3.49 DPS) [pvp] |
-| wrist | Dryad's Wrist Bindings (19595) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | General's Silk Cuffs (16538, -1.77 DPS) [pvp]; Manacle Cuffs (11962, -3.00 DPS) [quest]; Funeral Cuffs (12626, -3.89 DPS) [dungeon] |
-| hands | Devout Gloves (16692) | Stratholme: Archivist Galford [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | General's Silk Handguards (16540, +0.00 DPS) [vendor]; Sorcerer's Gauntlets (226930, +0.00 DPS) [quest]; Raider Handwraps (272097, +0.00 DPS) [vendor] |
-| waist | Devout Belt (16696) | Blackrock Spire: Blackhand Summoner [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Clutch of Andros (13956, +0.00 DPS) [dungeon]; General's Silk Sash (16537, +0.00 DPS) [pvp]; Magician's Cord (272393, +0.00 DPS) [vendor] |
+| back | Arcanoweave Cloak (272411) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Royal Tribunal Cloak (13376, -3.76 DPS) [dungeon]; Shroud of the Exile (15421, -3.84 DPS) [quest]; Crystalline Threaded Cape (20697, -4.63 DPS) [world] |
+| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warlord's Silk Raiment (231596, +0.00 DPS) [pvp]; Legionnaire's Silk Tunic (227106, -3.83 DPS) [pvp]; Sorcerer's Robes (226932, -4.06 DPS) [quest] |
+| wrist | Dryad's Wrist Bindings (19595) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | General's Silk Cuffs (16538, -1.94 DPS) [pvp]; Manacle Cuffs (11962, -2.27 DPS) [quest]; Funeral Cuffs (12626, -3.15 DPS) [dungeon] |
+| hands | Devout Gloves (16692) | Stratholme: Archivist Galford [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | General's Silk Handguards (16540, +0.00 DPS) [vendor]; Sorcerer's Gloves (226942, +0.00 DPS) [quest]; Raider Handwraps (272097, +0.00 DPS) [vendor] |
+| waist | Devout Belt (16696) | Blackrock Spire: Blackhand Summoner [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Ban'thok Sash (11662, +0.00 DPS) [dungeon]; Clutch of Andros (13956, +0.00 DPS) [dungeon]; Magician's Cord (272393, +0.00 DPS) [vendor] |
 | legs | Devout Skirt (16694) | Stratholme: Baron Rivendare [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Outrider's Silk Leggings (22747, +0.00 DPS) [rep]; Legionnaire's Silk Legguards (227107, +0.00 DPS) [pvp]; General's Silk Trousers (231595, +0.00 DPS) [pvp] |
 | feet | Devout Sandals (16691) | Stratholme: Maleki the Pallid [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Dragonrider Boots (18102, +0.00 DPS) [dungeon]; Kayser's Boots of Precision (22231, +0.00 DPS) [dungeon]; General's Silk Boots (231597, +0.00 DPS) [pvp] |
 | finger1 | The Postmaster's Seal (13392) | Stratholme: Postmaster Malown [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Eye of Orgrimmar (12545, +0.00 DPS) [quest]; Maiden's Circle (13001, +0.00 DPS) [world_drop]; Seal of Rivendare (13345, +0.00 DPS) [dungeon] |
-| finger2 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Seal of Rivendare (13345, -4.43 DPS) [dungeon]; Maiden's Circle (13001, -5.01 DPS) [world_drop]; Eye of Orgrimmar (12545, -6.03 DPS) [quest] |
+| finger2 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Seal of Rivendare (13345, -2.78 DPS) [dungeon]; Maiden's Circle (13001, -3.94 DPS) [world_drop]; Eye of Orgrimmar (12545, -4.39 DPS) [quest] |
 | trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Fire Ruby (20036, +0.00 DPS) [quest]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted] |
-| trinket2 | Weakness Analyzer (272438) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Fire Ruby (20036, -2.25 DPS) [quest]; Smolderweb's Eye (13213, -2.31 DPS) [dungeon]; Frozen Heart of the Mountain (249469, -2.74 DPS) [crafted] |
+| trinket2 | Weakness Analyzer (272438) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Fire Ruby (20036, -2.20 DPS) [quest]; Smolderweb's Eye (13213, -2.47 DPS) [dungeon]; Frozen Heart of the Mountain (249469, -2.87 DPS) [crafted] |
 | main_hand | Sageblade (22383) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Elemental Mage Staff (944, +0.00 DPS) [world_drop]; Ironbark Staff (20220, +0.00 DPS) [rep]; High Warlord's War Staff (234549, +0.00 DPS) [pvp] |
-| off_hand | Tome of Fiery Arcana (19311) | Frostwolf Clan [rep] | 31.3 spell_power points (11.48 DPS) | yes | High Warlord's Tome of Destruction (234563, +0.00 DPS) [pvp]; High Warlord's Tome of Mending (234564, +0.00 DPS) [pvp]; Scepter of Interminable Focus (22329, -0.67 DPS) [dungeon] |
-| ranged | Bonecreeper Stylus (13938) | Scholomance: Darkmaster Gandling [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Oblivion's Touch (18761, +0.00 DPS) [dungeon]; Brilliant Wand (249385, -0.84 DPS) [crafted]; Ritssyn's Wand of Bad Mojo (22408, -2.17 DPS) [dungeon] |
+| off_hand | Tome of Fiery Arcana (19311) | Frostwolf Clan [rep] | 31.3 spell_power points (11.23 DPS) | yes | High Warlord's Tome of Destruction (234563, +0.00 DPS) [pvp]; High Warlord's Tome of Mending (234564, +0.00 DPS) [pvp]; Therazane's Touch (19315, -0.84 DPS) [rep] |
+| ranged | Bonecreeper Stylus (13938) | Scholomance: Darkmaster Gandling [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Oblivion's Touch (18761, +0.00 DPS) [dungeon]; Brilliant Wand (249385, -0.86 DPS) [crafted]; Ritssyn's Wand of Bad Mojo (22408, -2.13 DPS) [dungeon] |
 
 **New at 60:** head: Spellweaver's Turban; neck: Jeweled Amulet of Cainwyn; shoulder: Devout Mantle; back: Arcanoweave Cloak; chest: Robe of the Archmage; wrist: Dryad's Wrist Bindings; hands: Devout Gloves; waist: Devout Belt; legs: Devout Skirt; feet: Devout Sandals; finger1: The Postmaster's Seal; finger2: Channeler's Ring; trinket1: Burst of Knowledge; trinket2: Weakness Analyzer; main_hand: Sageblade; off_hand: Tome of Fiery Arcana; ranged: Bonecreeper Stylus
 
-No-known-source sample (15 of 1432, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant
+No-known-source sample (15 of 1439, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant
 
 ### Band 60, raid preset (undead, 050105200100000000-55500201230133031-003000000000000000)
 
-Set DPS (verified): 805.6. Weights run: 5.0s. Verify run: 27.9s. 1432 eligible items had no known source.
+Set DPS (verified): 806.2. Weights run: 3.0s. Verify run: 20.0s. 1439 eligible items had no known source.
 
-Race sweep: undead 805.6 ± 0.8, orc 802.6 ± 0.8, troll 796.4 ± 0.8 (dps); the guide race undead is best.
+Race sweep: undead 806.2 ± 0.8, orc 802.3 ± 0.8, troll 796.1 ± 0.8 (dps); the guide race undead is best.
 
-1 slot(s) kept a confirmed-stats item over one whose stats the client has not confirmed (within the sim error).
-
-Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): spell_power=1.000 ± 0.001, intellect=0.498 ± 0.046, crit=0.741 ± 0.056 per rating point (14 rating = 1%, 10.375 per %), hit=1.650 ± 0.112 per rating point (10 rating = 1%, 16.500 per %), spell_haste=not significant (-4.686 ± 1.302), spell_penetration=not significant (0.000 ± 0.000), fire_power=0.864 ± 0.002, spirit=not significant (0.271 ± 0.251), mp5=not significant (-0.382 ± 0.373)
+Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): spell_power=1.000 ± 0.001, intellect=0.458 ± 0.046, crit=0.813 ± 0.056 per rating point (14 rating = 1%, 11.388 per %), hit=1.641 ± 0.112 per rating point (10 rating = 1%, 16.412 per %), spell_haste=-5.778 ± 1.338, spell_penetration=not significant (0.000 ± 0.000), fire_power=0.864 ± 0.002, spirit=not significant (0.325 ± 0.230), mp5=not significant (0.085 ± 0.374)
 
 | Slot | Item | Source | Score (spell_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | 53.0 spell_power points (31.36 DPS) | yes | Warlord's Silk Cowl (231601, +0.00 DPS) [pvp]; Sorcerer's Crown (226935, -5.44 DPS) [quest]; Eye of Flame (3075, -7.06 DPS, sim-verified) [world_drop] |
-| neck | Nacreous Shell Necklace (22403) | Stratholme: Cannon Master Willey [dungeon] | 29.5 spell_power points (17.44 DPS) | yes | Star of Mystaria (12103, -1.57 DPS) [dungeon]; Lady Maye's Pendant (14558, -5.33 DPS) [world_drop]; Arcane Crystal Pendant (20037, -6.21 DPS) [quest] |
-| shoulder | Mantle of the Timbermaw (19050) | Tailoring [crafted] | 33.9 spell_power points (20.02 DPS) | yes | Warlord's Silk Amice (231594, -0.01 DPS) [pvp]; Champion's Silk Mantle (227104, -1.13 DPS) [pvp]; Burial Shawl (18681, -3.97 DPS, sim-verified) [dungeon] |
-| back | Arcanoweave Cloak (272411) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shroud of the Exile (15421, -10.41 DPS) [quest]; Spritecaster Cape (11623, -10.57 DPS) [dungeon]; Crystalline Threaded Cape (20697, -11.03 DPS, sim-verified) [world] |
-| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warlord's Silk Raiment (231596, -1.70 DPS) [pvp]; Legionnaire's Silk Tunic (227106, -8.96 DPS) [pvp]; Alanna's Embrace (13314, -23.62 DPS, sim-verified) [dungeon] |
-| wrist | Dryad's Wrist Bindings (19595) | Warsong Outriders [rep] | 27.9 spell_power points (16.49 DPS) | yes | Netherflame Cuffs (254065, -6.98 DPS) [crafted]; Runecloth Cuffs (254123, -7.04 DPS) [crafted]; Manacle Cuffs (11962, -7.93 DPS) [quest] |
-| hands | Sorcerer's Gauntlets (226930) | Just Compensation [quest] | 37.9 spell_power points (22.42 DPS) | yes | Gloves of Spell Mastery (14146, -1.88 DPS) [crafted]; General's Silk Handguards (16540, -2.12 DPS) [vendor]; General's Silk Gauntlets (231599, -2.12 DPS) [vendor] |
-| waist | Ban'thok Sash (11662) | Blackrock Depths: Ok'thor the Breaker [dungeon] | 33.5 spell_power points (19.80 DPS) | yes | Defiler's Cloth Girdle (20163, -3.62 DPS) [rep]; Magician's Cord (272393, -4.11 DPS, sim-verified) [vendor]; Clutch of Andros (13956, -4.45 DPS) [dungeon] |
-| legs | Outrider's Silk Leggings (22747) | Warsong Outriders [rep] | 40.2 spell_power points (23.76 DPS) | yes | Legionnaire's Silk Legguards (227107, +0.00 DPS) [pvp]; General's Silk Trousers (231595, +0.00 DPS) [pvp]; Skyshroud Leggings (13170, -2.48 DPS) [dungeon] |
-| feet | Kayser's Boots of Precision (22231) | Blackrock Spire: War Master Voone [dungeon] | 29.5 spell_power points (17.42 DPS) | yes | General's Silk Boots (231597, +0.00 DPS) [pvp]; First Sergeant's Dreadweave Boots (220909, -0.29 DPS) [vendor]; Fire Striders (13369, -1.80 DPS) [dungeon] |
-| finger1 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune Band of Wizardry (22339, -1.27 DPS) [dungeon]; Maiden's Circle (13001, -6.82 DPS) [world_drop]; Naglering (11669, -23.14 DPS, sim-verified) [dungeon] |
-| finger2 | Don Julio's Band (19325) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune Band of Wizardry (22339, +0.00 DPS) [dungeon]; Maiden's Circle (13001, -2.22 DPS) [world_drop]; Eye of Orgrimmar (12545, -3.19 DPS) [quest] |
-| trinket1 | Smolderweb's Eye (13213) | Blackrock Spire: Mother Smolderweb [dungeon] | sim-verified (+11.2 DPS vs the runner-up, not corroborated against the finished set) | yes | Frozen Heart of the Mountain (249469, -0.98 DPS) [crafted]; Fire Ruby (20036, -2.60 DPS) [quest]; Rune of the Guard Captain (19120, -2.93 DPS) [quest] |
-| trinket2 | Weakness Analyzer (272438) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -1.86 DPS) [crafted]; Fire Ruby (20036, -3.56 DPS, sim-verified) [quest]; Rune of the Guard Captain (19120, -3.81 DPS) [quest] |
-| main_hand | Ironbark Staff (20220) | The Defilers [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's War Staff (234549, -1.78 DPS) [pvp]; Staff of Jordan (873, -11.11 DPS) [world_drop]; Elemental Mage Staff (944, -15.37 DPS, sim-verified) [world_drop] |
+| head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | 53.6 spell_power points (31.71 DPS) | yes | Warlord's Silk Cowl (231601, +0.00 DPS) [pvp]; Eye of Flame (3075, -4.97 DPS, sim-verified) [world_drop]; Sorcerer's Crown (226935, -5.79 DPS) [quest] |
+| neck | Nacreous Shell Necklace (22403) | Stratholme: Cannon Master Willey [dungeon] | 29.1 spell_power points (17.19 DPS) | yes | Star of Mystaria (12103, -1.34 DPS) [dungeon]; Lady Maye's Pendant (14558, -5.54 DPS) [world_drop]; Arcane Crystal Pendant (20037, -6.11 DPS) [quest] |
+| shoulder | Mantle of the Timbermaw (19050) | Tailoring [crafted] | 34.3 spell_power points (20.30 DPS) | yes | Warlord's Silk Amice (231594, -0.50 DPS) [pvp]; Champion's Silk Mantle (227104, -0.96 DPS) [pvp]; Shroud of the Nathrezim (18720, -4.15 DPS, sim-verified) [dungeon] |
+| back | Arcanoweave Cloak (272411) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shroud of the Exile (15421, -10.18 DPS) [quest]; Spritecaster Cape (11623, -10.27 DPS) [dungeon]; Crystalline Threaded Cape (20697, -12.27 DPS, sim-verified) [world] |
+| chest | Robe of the Archmage (14152) | Tailoring [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warlord's Silk Raiment (231596, -1.63 DPS) [pvp]; Legionnaire's Silk Tunic (227106, -8.92 DPS) [pvp]; Alanna's Embrace (13314, -23.29 DPS, sim-verified) [dungeon] |
+| wrist | Dryad's Wrist Bindings (19595) | Warsong Outriders [rep] | 27.9 spell_power points (16.51 DPS) | yes | Netherflame Cuffs (254065, -7.02 DPS) [crafted]; Runecloth Cuffs (254123, -7.31 DPS) [crafted]; Manacle Cuffs (11962, -8.32 DPS) [quest] |
+| hands | Sorcerer's Gloves (226942) | Just Compensation [quest] | 38.1 spell_power points (22.51 DPS) | yes | Sorcerer's Gauntlets (226930, -0.19 DPS) [quest]; Gloves of Spell Mastery (14146, -1.01 DPS) [crafted]; General's Silk Handguards (16540, -2.34 DPS) [vendor] |
+| waist | Ban'thok Sash (11662) | Blackrock Depths: Ok'thor the Breaker [dungeon] | 33.0 spell_power points (19.50 DPS) | yes | Magician's Cord (272393, -1.77 DPS) [vendor]; Defiler's Cloth Girdle (20163, -2.87 DPS) [rep]; Clutch of Andros (13956, -4.66 DPS) [dungeon] |
+| legs | Outrider's Silk Leggings (22747) | Warsong Outriders [rep] | 39.9 spell_power points (23.62 DPS) | yes | Legionnaire's Silk Legguards (227107, +0.00 DPS) [pvp]; General's Silk Trousers (231595, +0.00 DPS) [pvp]; Skyshroud Leggings (13170, -2.63 DPS) [dungeon] |
+| feet | Kayser's Boots of Precision (22231) | Blackrock Spire: War Master Voone [dungeon] | 28.7 spell_power points (16.94 DPS) | yes | General's Silk Boots (231597, +0.00 DPS) [pvp]; First Sergeant's Dreadweave Boots (220909, -0.07 DPS) [vendor]; Fire Striders (13369, -1.16 DPS) [dungeon] |
+| finger1 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Don Julio's Band (19325, -2.38 DPS) [rep]; Maiden's Circle (13001, -5.12 DPS) [world_drop]; Naglering (11669, -21.00 DPS, sim-verified) [dungeon] |
+| finger2 | Rune Band of Wizardry (22339) | Blackrock Spire: Lord Valthalak [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Don Julio's Band (19325, -0.95 DPS) [rep]; Maiden's Circle (13001, -3.70 DPS) [world_drop]; Don Mauricio's Band of Domination (22433, -4.15 DPS) [dungeon] |
+| trinket1 | Smolderweb's Eye (13213) | Blackrock Spire: Mother Smolderweb [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -0.97 DPS) [crafted]; Fire Ruby (20036, -2.55 DPS) [quest]; Rune of the Guard Captain (19120, -2.91 DPS) [quest] |
+| trinket2 | Weakness Analyzer (272438) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -1.91 DPS) [crafted]; Fire Ruby (20036, -3.54 DPS, sim-verified) [quest]; Rune of the Guard Captain (19120, -3.85 DPS) [quest] |
+| main_hand | Ironbark Staff (20220) | The Defilers [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's War Staff (234549, -1.97 DPS) [pvp]; Lord Valthalak's Staff of Command (22335, -11.60 DPS) [dungeon]; Elemental Mage Staff (944, -12.41 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
-| ranged | Bonecreeper Stylus (13938) | Scholomance: Darkmaster Gandling [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Oblivion's Touch (18761, -0.59 DPS) [dungeon]; Brilliant Wand (249385, -0.62 DPS) [crafted]; Pyric Caduceus (11748, -0.96 DPS) [dungeon] |
+| ranged | Bonecreeper Stylus (13938) | Scholomance: Darkmaster Gandling [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Oblivion's Touch (18761, -0.64 DPS) [dungeon]; Brilliant Wand (249385, -0.68 DPS) [crafted]; Pyric Caduceus (11748, -0.76 DPS) [dungeon] |
 
-**New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Robe of the Archmage; wrist: Dryad's Wrist Bindings; hands: Sorcerer's Gauntlets; legs: Outrider's Silk Leggings; feet: Kayser's Boots of Precision; finger1: Channeler's Ring; finger2: Don Julio's Band; trinket1: Smolderweb's Eye; trinket2: Weakness Analyzer; main_hand: Ironbark Staff; ranged: Bonecreeper Stylus
+**New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Robe of the Archmage; wrist: Dryad's Wrist Bindings; hands: Sorcerer's Gloves; legs: Outrider's Silk Leggings; feet: Kayser's Boots of Precision; finger1: Channeler's Ring; finger2: Rune Band of Wizardry; trinket1: Smolderweb's Eye; trinket2: Weakness Analyzer; main_hand: Ironbark Staff; ranged: Bonecreeper Stylus
 
-No-known-source sample (15 of 1432, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant
+No-known-source sample (15 of 1439, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant
 
