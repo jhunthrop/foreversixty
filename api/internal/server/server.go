@@ -23,6 +23,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/golinks"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
+	"github.com/jhunthrop/foreversixty/api/internal/lfg"
 	"github.com/jhunthrop/foreversixty/api/internal/livesurface"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
@@ -110,6 +111,8 @@ type Deps struct {
 	// OptOuts serves the "Remove my character" page's calls (POST /v1/directory/opt-out/...);
 	// nil leaves them unmounted.
 	OptOuts *directory.OptOuts
+	// Lfg serves Looking for guild (internal/lfg); nil leaves its routes unmounted.
+	Lfg *lfg.Service
 	// Engagement serves the owner's daily and weekly actives and retention (/admin/activity).
 	Engagement *engagement.Service
 
@@ -223,6 +226,9 @@ func NewRouter(d Deps) http.Handler {
 	}
 	if d.Engagement != nil {
 		engagement.Mount(mux, d.Engagement)
+	}
+	if d.Lfg != nil {
+		lfg.Mount(mux, d.Lfg)
 	}
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, http.StatusNotFound, "not_found", "no such route", nil)

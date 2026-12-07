@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
+	"github.com/jhunthrop/foreversixty/api/internal/schedule"
 )
 
 const (
@@ -39,7 +40,7 @@ const (
 )
 
 // noClock marks an unset after or before filter.
-const noClock = -1
+const noClock = schedule.NoClock
 
 // directoryRoles maps the role filter's words to the raid roles specs carry.
 var directoryRoles = map[string]string{"tank": RoleTank, "healer": RoleHealer, "damage": RoleDPS}
@@ -92,8 +93,11 @@ type DirectoryQuery struct {
 }
 
 // hasTimeFilter reports whether the viewer asked for days or hours.
-func (q DirectoryQuery) hasTimeFilter() bool {
-	return len(q.Days) > 0 || q.After != noClock || q.Before != noClock
+func (q DirectoryQuery) hasTimeFilter() bool { return q.timeFilter().Asks() }
+
+// timeFilter is q's days and hours.
+func (q DirectoryQuery) timeFilter() schedule.Filter {
+	return schedule.Filter{Days: q.Days, After: q.After, Before: q.Before}
 }
 
 const directorySQL = `
@@ -152,10 +156,10 @@ func matchDirectory(cands []DirectoryGuild, q DirectoryQuery, now time.Time) []D
 		if !ok {
 			continue
 		}
-		d.ScheduleLocal = localSchedule(d.ScheduleLocal, guildLocation(&d.zone), q.Loc, now)
+		d.ScheduleLocal = schedule.Local(d.ScheduleLocal, guildLocation(&d.zone), q.Loc, now)
 		d.Matched = true
 		if q.hasTimeFilter() {
-			if len(d.ScheduleLocal) > 0 && !scheduleFits(d.ScheduleLocal, q) {
+			if len(d.ScheduleLocal) > 0 && !schedule.Fits(d.ScheduleLocal, q.timeFilter()) {
 				continue
 			}
 			d.Matched = len(d.ScheduleLocal) > 0
@@ -171,68 +175,47 @@ func matchDirectory(cands []DirectoryGuild, q DirectoryQuery, now time.Time) []D
 	return out
 }
 
-// wantedMatch reports whether a wanted list takes what q asks for (an empty list takes
-// everyone), and scores 1 when the list names it outright.
+// wantedMatch reports whether a wanted list takes what q asks for (WantedFits).
 func wantedMatch(wanted []WantedEntry, q DirectoryQuery) (int, bool) {
-	if q.Spec == nil && q.Class == "" && q.Role == "" {
+	return WantedFits(wanted, q.Spec, q.Class, q.Role)
+}
+
+// WantedFits reports whether a wanted list takes a spec, class and role (each optional; the
+// role is tank, healer or damage). An empty list takes everyone, and so does an empty ask; the
+// score is 1 when the list names it outright. Looking for guild's matchers read it too.
+func WantedFits(wanted []WantedEntry, spec *raidspec.Spec, class, role string) (int, bool) {
+	if spec == nil && class == "" && role == "" {
 		return 0, true
 	}
 	if len(wanted) == 0 {
 		return 0, true
 	}
 	for _, w := range wanted {
-		if entryTakes(w, q) {
+		if entryTakes(w, spec, class, role) {
 			return 1, true
 		}
 	}
 	return 0, false
 }
 
-// entryTakes reports whether one wanted line takes q's spec, class and role.
-func entryTakes(w WantedEntry, q DirectoryQuery) bool {
-	if q.Spec != nil && (w.Class != q.Spec.Class || (w.Spec != nil && *w.Spec != q.Spec.Key)) {
+// entryTakes reports whether one wanted line takes the spec, class and role.
+func entryTakes(w WantedEntry, spec *raidspec.Spec, class, role string) bool {
+	if spec != nil && (w.Class != spec.Class || (w.Spec != nil && *w.Spec != spec.Key)) {
 		return false
 	}
-	if q.Class != "" && w.Class != q.Class {
+	if class != "" && w.Class != class {
 		return false
 	}
-	if q.Role == "" {
+	if role == "" {
 		return true
 	}
-	role := directoryRoles[q.Role]
+	want := directoryRoles[role]
 	if w.Spec != nil {
 		sp, ok := raidspec.ByKey(*w.Spec)
-		return ok && sp.Role == role
+		return ok && sp.Role == want
 	}
 	for _, sp := range raidspec.ForClass(w.Class) {
-		if sp.Role == role {
-			return true
-		}
-	}
-	return false
-}
-
-// scheduleFits reports whether any local slot falls on one of q's days and starts within its hours.
-func scheduleFits(local []RecruitSlot, q DirectoryQuery) bool {
-	for _, s := range local {
-		start := clockMinutes(s.Start)
-		if len(q.Days) > 0 && !containsInt(q.Days, s.Day) {
-			continue
-		}
-		if q.After != noClock && start < q.After {
-			continue
-		}
-		if q.Before != noClock && start > q.Before {
-			continue
-		}
-		return true
-	}
-	return false
-}
-
-func containsInt(xs []int, x int) bool {
-	for _, v := range xs {
-		if v == x {
+		if sp.Role == want {
 			return true
 		}
 	}

@@ -16,6 +16,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
+	"github.com/jhunthrop/foreversixty/api/internal/schedule"
 )
 
 // directoryParams are the parameters only the directory reads; any one of them switches
@@ -122,10 +123,10 @@ func parseTimes(p url.Values, q *DirectoryQuery) *errParam {
 		into *int
 	}{{"after", &q.After}, {"before", &q.Before}} {
 		if v := p.Get(f.name); v != "" {
-			if !validClock(v) {
+			if !schedule.ValidClock(v) {
 				return &errParam{f.name, "a time like 19:00"}
 			}
-			*f.into = clockMinutes(v)
+			*f.into = schedule.Clock(v)
 		}
 	}
 	return nil

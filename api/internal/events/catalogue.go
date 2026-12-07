@@ -40,6 +40,8 @@ const (
 	ApplicationMessage Kind = "application.message"
 	// ApplicationMessageOfficer is the applicant's message, to the guild's officers.
 	ApplicationMessageOfficer Kind = "application.message.officer"
+	// LfgInvite is an officer's invite to apply, to a player looking for a guild.
+	LfgInvite Kind = "lfg.invite"
 )
 
 // Channel is one way a notification reaches a player.
@@ -120,6 +122,9 @@ var Catalogue = []Spec{
 	// message reaches the applicant, the applicant's reaches the officers.
 	{Kind: ApplicationMessage, Who: WhoPlayer, DefaultOn: true},
 	{Kind: ApplicationMessageOfficer, Who: WhoOfficers, DefaultOn: true, Officer: true},
+	// Looking for guild (plan 2026-12-06-looking-for-guild Task 1): a recruiting guild's officer
+	// invites the listed player to apply.
+	{Kind: LfgInvite, Who: WhoPlayer, DefaultOn: true},
 }
 
 // Lookup is kind's catalogue entry; ok is false for a kind the catalogue does not name.

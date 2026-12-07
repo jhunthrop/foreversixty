@@ -244,6 +244,12 @@ func (o *OptOuts) remove(ctx context.Context, region string, id int64, method st
 		`delete from character_directory where region = $1 and bnet_character_id = $2`, region, id); err != nil {
 		return fmt.Errorf("directory: opt-out delete %s/%d: %w", region, id, err)
 	}
+	// A character that leaves the directory leaves Looking for guild too, at once.
+	if _, err := tx.Exec(ctx,
+		`delete from lfg_listings where character_key in
+		   (select key from characters where region = $1 and bnet_character_id = $2)`, region, id); err != nil {
+		return fmt.Errorf("directory: opt-out listing %s/%d: %w", region, id, err)
+	}
 	if _, err := tx.Exec(ctx,
 		`update directory_optout_codes set verified_at = coalesce(verified_at, now())
 		  where region = $1 and bnet_character_id = $2`, region, id); err != nil {
