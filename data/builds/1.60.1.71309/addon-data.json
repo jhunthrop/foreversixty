@@ -101482,9 +101482,9 @@
                   "source": "The Deadmines: Edwin VanCleef"
                 },
                 {
-                  "item_id": 2316,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 2059,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -101500,7 +101500,7 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 252434,
+                  "item_id": 252491,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 }
@@ -101513,14 +101513,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 14569,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 4794,
                   "source_kind": "vendor",
                   "source": "Bernard Brubaker"
+                },
+                {
+                  "item_id": 14569,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -101531,14 +101531,14 @@
               "chance": 0.0234,
               "alternatives": [
                 {
+                  "item_id": 5970,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Lord Serpentis"
+                },
+                {
                   "item_id": 14572,
                   "source_kind": "world_drop",
                   "source": "World drop"
-                },
-                {
-                  "item_id": 252494,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
                 }
               ]
             },
@@ -101554,7 +101554,7 @@
                   "source": "Leatherworking"
                 },
                 {
-                  "item_id": 5780,
+                  "item_id": 4249,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 }
@@ -101608,9 +101608,9 @@
                   "source": "Hezrul Bloodmark"
                 },
                 {
-                  "item_id": 12054,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 1156,
+                  "source_kind": "dungeon",
+                  "source": "The Deadmines: Gilnid"
                 }
               ]
             },
@@ -101626,9 +101626,9 @@
                   "source": "Hezrul Bloodmark"
                 },
                 {
-                  "item_id": 12054,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 1156,
+                  "source_kind": "dungeon",
+                  "source": "The Deadmines: Gilnid"
                 }
               ]
             },
@@ -101639,23 +101639,29 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 2236,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 6448,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Skum"
                 },
+                {
+                  "item_id": 3490,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
+                }
+              ]
+            },
+            "off_hand": {
+              "item_id": 2236,
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "chance": null,
+              "alternatives": [
                 {
                   "item_id": 6448,
                   "source_kind": "dungeon",
                   "source": "Wailing Caverns: Skum"
                 }
               ]
-            },
-            "off_hand": {
-              "item_id": 251485,
-              "source_kind": "quest",
-              "source": "A Frightened Request",
-              "chance": null,
-              "alternatives": []
             },
             "ranged": {
               "item_id": 13136,
@@ -101664,14 +101670,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11304,
-                  "source_kind": "vendor",
-                  "source": "Naela Trance"
-                },
-                {
                   "item_id": 4369,
                   "source_kind": "crafted",
                   "source": "Engineering"
+                },
+                {
+                  "item_id": 4576,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             }
@@ -101709,17 +101715,17 @@
             20429,
             277210,
             1935,
-            251485,
+            2236,
             13136
           ]
         },
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 2.076,
-          "crit": 0.631,
-          "hit": 0.792,
-          "melee_haste": 3.453
+          "agility": 2.079,
+          "crit": 0.635,
+          "hit": 0.809,
+          "melee_haste": 3.502
         },
         "hit_to_cap": {
           "alliance": {
@@ -102319,10 +102325,10 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.606,
-          "crit": 0.625,
-          "hit": 1.025,
-          "melee_haste": 3.783
+          "agility": 1.608,
+          "crit": 0.629,
+          "hit": 1.05,
+          "melee_haste": 3.844
         },
         "hit_to_cap": {
           "alliance": {
@@ -102941,10 +102947,10 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.634,
-          "crit": 0.949,
-          "hit": 1.574,
-          "melee_haste": 7.952
+          "agility": 1.637,
+          "crit": 0.961,
+          "hit": 1.646,
+          "melee_haste": 8.096
         },
         "hit_to_cap": {
           "alliance": {
@@ -103550,14 +103556,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11629,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Houndmaster Grebmar"
-                },
-                {
                   "item_id": 10624,
                   "source_kind": "dungeon",
                   "source": "Sunken Temple: Atal'ai Warrior"
+                },
+                {
+                  "item_id": 13039,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             }
@@ -103604,10 +103610,10 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.71,
-          "crit": 1.379,
-          "hit": 2.106,
-          "melee_haste": 8.918
+          "agility": 1.712,
+          "crit": 1.396,
+          "hit": 2.211,
+          "melee_haste": 9.161
         },
         "hit_to_cap": {
           "alliance": {
@@ -103641,20 +103647,20 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 12587,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Warchief Rend Blackhand",
+              "item_id": 226829,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 13404,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: The Unforgiven"
-                },
                 {
                   "item_id": 227055,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                },
+                {
+                  "item_id": 231545,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
               ]
             },
@@ -103665,27 +103671,27 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 11933,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
+                },
+                {
                   "item_id": 22150,
                   "source_kind": "quest",
                   "source": "Falrin's Vendetta"
-                },
-                {
-                  "item_id": 22340,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 271955,
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12927,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Pyroguard Emberseer"
+                  "item_id": 20059,
+                  "source_kind": "rep",
+                  "source": "The League of Arathor"
                 },
                 {
                   "item_id": 227054,
@@ -103695,38 +103701,38 @@
               ]
             },
             "back": {
-              "item_id": 272414,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 13340,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Baron Rivendare",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 13340,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
-                },
                 {
                   "item_id": 20073,
                   "source_kind": "rep",
                   "source": "The League of Arathor"
+                },
+                {
+                  "item_id": 272414,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
             "chest": {
-              "item_id": 15056,
+              "item_id": 252483,
               "source_kind": "crafted",
               "source": "Leatherworking",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 226825,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
-                {
                   "item_id": 231543,
                   "source_kind": "pvp",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
+                },
+                {
+                  "item_id": 226825,
+                  "source_kind": "quest",
+                  "source": "Saving the Best for Last"
                 }
               ]
             },
@@ -103737,14 +103743,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12966,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: The Beast"
-                },
-                {
                   "item_id": 16460,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 13120,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -103755,9 +103761,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 15063,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 16396,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 7 · Knight-Lieutenant · Alliance"
                 },
                 {
                   "item_id": 231544,
@@ -103773,32 +103779,32 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20045,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
-                },
-                {
                   "item_id": 16458,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 19044,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
             "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 237818,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 23299,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 8 · Knight-Captain · Alliance"
-                },
                 {
                   "item_id": 231548,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 23299,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 8 · Knight-Captain · Alliance"
                 }
               ]
             },
@@ -103875,9 +103881,9 @@
               ]
             },
             "trinket2": {
-              "item_id": 13965,
-              "source_kind": "quest",
-              "source": "General Drakkisath's Demise",
+              "item_id": 249469,
+              "source_kind": "crafted",
+              "source": "Enchanting",
               "chance": null,
               "alternatives": [
                 {
@@ -103886,9 +103892,9 @@
                   "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 13382,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
+                  "item_id": 13965,
+                  "source_kind": "quest",
+                  "source": "General Drakkisath's Demise"
                 }
               ]
             },
@@ -103915,7 +103921,13 @@
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
-              "alternatives": []
+              "alternatives": [
+                {
+                  "item_id": 19100,
+                  "source_kind": "rep",
+                  "source": "Stormpike Guard"
+                }
+              ]
             },
             "ranged": {
               "item_id": 12653,
@@ -103929,65 +103941,65 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 12651,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
+                  "item_id": 19107,
+                  "source_kind": "quest",
+                  "source": "Korrak the Bloodrager"
                 }
               ]
             }
           },
           "horde": {
             "head": {
-              "item_id": 19984,
+              "item_id": 226829,
               "source_kind": "quest",
-              "source": "The Azure Key",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 226829,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
                 {
                   "item_id": 227057,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Champion · Horde"
+                },
+                {
+                  "item_id": 231553,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
             },
             "neck": {
-              "item_id": 15411,
+              "item_id": 22150,
               "source_kind": "quest",
-              "source": "In Dreams",
+              "source": "Falrin's Vendetta",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22150,
+                  "item_id": 15411,
                   "source_kind": "quest",
-                  "source": "Falrin's Vendetta"
+                  "source": "In Dreams"
                 },
                 {
-                  "item_id": 22340,
+                  "item_id": 12103,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
+                  "source": "Stratholme: Balnazzar"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 272105,
+              "source_kind": "vendor",
+              "source": "Creeg Bothunk",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 20194,
-                  "source_kind": "rep",
-                  "source": "The Defilers"
-                },
                 {
                   "item_id": 227056,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Champion · Horde"
+                },
+                {
+                  "item_id": 231551,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
             },
@@ -104010,9 +104022,9 @@
               ]
             },
             "chest": {
-              "item_id": 15056,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 226825,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
                 {
@@ -104021,27 +104033,27 @@
                   "source": "PvP rank 13 · Warlord · Horde"
                 },
                 {
-                  "item_id": 252483,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 227060,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Legionnaire · Horde"
                 }
               ]
             },
             "wrist": {
-              "item_id": 19587,
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
+              "item_id": 226830,
+              "source_kind": "quest",
+              "source": "An Earnest Proposition",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 12966,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: The Beast"
+                },
                 {
                   "item_id": 16559,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 13120,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -104052,9 +104064,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 16499,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 7 · Blood Guard · Horde"
+                  "item_id": 15063,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 },
                 {
                   "item_id": 231555,
@@ -104064,46 +104076,46 @@
               ]
             },
             "waist": {
-              "item_id": 272395,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 226832,
+              "source_kind": "quest",
+              "source": "Just Compensation",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 16557,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
+                },
                 {
                   "item_id": 20190,
                   "source_kind": "rep",
                   "source": "The Defilers"
+                }
+              ]
+            },
+            "legs": {
+              "item_id": 18736,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Fleshflayer Ghoul",
+              "chance": 0.000465,
+              "alternatives": [
+                {
+                  "item_id": 227059,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Legionnaire · Horde"
                 },
                 {
-                  "item_id": 16557,
+                  "item_id": 231554,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · General · Horde"
                 }
               ]
             },
-            "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 15062,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                },
-                {
-                  "item_id": 227059,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 8 · Legionnaire · Horde"
-                }
-              ]
-            },
             "feet": {
-              "item_id": 13210,
+              "item_id": 16711,
               "source_kind": "dungeon",
-              "source": "Blackrock Spire: Halycon",
-              "chance": 0.14,
+              "source": "Scholomance: Rattlegore",
+              "chance": 0.16,
               "alternatives": [
                 {
                   "item_id": 12553,
@@ -104111,9 +104123,9 @@
                   "source": "Blackrock Depths: Princess Moira Bronzebeard "
                 },
                 {
-                  "item_id": 16711,
+                  "item_id": 22231,
                   "source_kind": "dungeon",
-                  "source": "Scholomance: Rattlegore"
+                  "source": "Blackrock Spire: War Master Voone"
                 }
               ]
             },
@@ -104129,9 +104141,9 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "item_id": 272406,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -104147,31 +104159,13 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
+                  "item_id": 22339,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "source": "Blackrock Spire: Lord Valthalak"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 19120,
-              "source_kind": "quest",
-              "source": "Job Opening: Guard Captain of Revantusk Village",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
-                  "item_id": 249469,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
-                }
-              ]
-            },
-            "trinket2": {
               "item_id": 11815,
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Emperor Dagran Thaurissan",
@@ -104183,9 +104177,27 @@
                   "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 249469,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 13965,
+              "source_kind": "quest",
+              "source": "For The Horde!",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
+                },
+                {
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
                 }
               ]
             },
@@ -104208,14 +104220,20 @@
               ]
             },
             "off_hand": {
-              "item_id": 14555,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 12783,
+              "source_kind": "crafted",
+              "source": "Blacksmithing",
               "chance": null,
-              "alternatives": []
+              "alternatives": [
+                {
+                  "item_id": 14555,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                }
+              ]
             },
             "ranged": {
-              "item_id": 12653,
+              "item_id": 12651,
               "source_kind": "dungeon",
               "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
               "chance": 0.08,
@@ -104226,9 +104244,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 19107,
-                  "source_kind": "quest",
-                  "source": "The Legend of Korrak"
+                  "item_id": 12653,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
                 }
               ]
             }
@@ -104236,56 +104254,57 @@
         },
         "new_at_band": {
           "alliance": [
-            12587,
+            226829,
             15411,
-            15058,
-            272414,
-            15056,
+            271955,
+            13340,
+            252483,
             19587,
             272395,
-            15057,
+            237818,
             13210,
             19325,
             272408,
             11815,
-            13965,
             12590,
             14555,
             12653
           ],
           "horde": [
-            15411,
-            15058,
+            226829,
+            22150,
+            272105,
             272414,
-            15056,
-            19587,
-            272395,
-            15057,
-            13210,
+            226825,
+            226830,
+            226832,
+            18736,
+            16711,
             19325,
             272408,
             11815,
+            13965,
             12590,
-            14555,
-            12653
+            12783,
+            12651
           ]
         },
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.783,
-          "crit": 2.0,
-          "hit": 3.996,
-          "melee_haste": 33.441
+          "agility": 1.486,
+          "crit": 1.305,
+          "hit": 1.343,
+          "melee_haste": 12.186
         },
         "hit_to_cap": {
           "alliance": {
             "hit": [
-              0.5,
+              0.1,
               9.0
             ],
             "white": [
-              19.5,
+              19.1,
               28.0
             ],
             "spell": null,
@@ -104293,11 +104312,11 @@
           },
           "horde": {
             "hit": [
-              0.3,
+              0.0,
               9.0
             ],
             "white": [
-              19.3,
+              17.3,
               28.0
             ],
             "spell": null,
@@ -104758,41 +104777,47 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 5351,
-                  "source_kind": "quest",
-                  "source": "Hezrul Bloodmark"
-                },
-                {
                   "item_id": 12054,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 1156,
+                  "source_kind": "dungeon",
+                  "source": "The Deadmines: Gilnid"
                 }
               ]
             },
             "main_hand": {
+              "item_id": 2236,
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 6448,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Skum"
+                },
+                {
+                  "item_id": 3490,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
+                }
+              ]
+            },
+            "off_hand": {
               "item_id": 1935,
               "source_kind": "dungeon",
               "source": "Shadowfang Keep",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 2236,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 6448,
                   "source_kind": "dungeon",
                   "source": "Wailing Caverns: Skum"
                 }
               ]
-            },
-            "off_hand": {
-              "item_id": 251485,
-              "source_kind": "quest",
-              "source": "A Frightened Request",
-              "chance": null,
-              "alternatives": []
             },
             "ranged": {
               "item_id": 13136,
@@ -104845,18 +104870,18 @@
             10402,
             20429,
             277210,
+            2236,
             1935,
-            251485,
             13136
           ]
         },
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.767,
-          "crit": 0.458,
-          "hit": 0.574,
-          "melee_haste": 3.295
+          "agility": 1.77,
+          "crit": 0.461,
+          "hit": 0.592,
+          "melee_haste": 3.347
         },
         "hit_to_cap": {
           "alliance": {
@@ -105450,10 +105475,10 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.644,
-          "crit": 0.629,
-          "hit": 0.875,
-          "melee_haste": 4.783
+          "agility": 1.648,
+          "crit": 0.633,
+          "hit": 0.886,
+          "melee_haste": 4.807
         },
         "hit_to_cap": {
           "alliance": {
@@ -106072,10 +106097,10 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.705,
-          "crit": 0.938,
-          "hit": 1.306,
-          "melee_haste": 6.758
+          "agility": 1.708,
+          "crit": 0.943,
+          "hit": 1.326,
+          "melee_haste": 6.809
         },
         "hit_to_cap": {
           "alliance": {
@@ -106187,14 +106212,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 15064,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                },
-                {
                   "item_id": 11193,
                   "source_kind": "quest",
                   "source": "Tremors of the Earth"
+                },
+                {
+                  "item_id": 15064,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
@@ -106205,14 +106230,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 252540,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
+                },
+                {
                   "item_id": 14672,
                   "source_kind": "world_drop",
                   "source": "World drop"
-                },
-                {
-                  "item_id": 19508,
-                  "source_kind": "dungeon",
-                  "source": "Scarlet Monastery: High Inquisitor Fairbanks"
                 }
               ]
             },
@@ -106228,9 +106253,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 252547,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 220856,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 5 · Sergeant Major · Alliance"
                 }
               ]
             },
@@ -106259,14 +106284,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 8262,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 9652,
                   "source_kind": "quest",
                   "source": "Saving Sharpbeak"
+                },
+                {
+                  "item_id": 8262,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -106373,13 +106398,7 @@
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 10750,
-                  "source_kind": "quest",
-                  "source": "The God Hakkar"
-                }
-              ]
+              "alternatives": []
             },
             "ranged": {
               "item_id": 2100,
@@ -106735,10 +106754,10 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.543,
-          "crit": 0.979,
-          "hit": 1.201,
-          "melee_haste": 3.998
+          "agility": 1.611,
+          "crit": 1.107,
+          "hit": 1.422,
+          "melee_haste": 5.642
         },
         "hit_to_cap": {
           "alliance": {
@@ -106801,58 +106820,58 @@
                   "source": "Falrin's Vendetta"
                 },
                 {
-                  "item_id": 22340,
+                  "item_id": 11933,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
+                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 20059,
+              "source_kind": "rep",
+              "source": "The League of Arathor",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 271955,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
+                },
                 {
                   "item_id": 227054,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Lieutenant Commander · Alliance"
-                },
-                {
-                  "item_id": 231547,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
               ]
             },
             "back": {
-              "item_id": 272414,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 13340,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Baron Rivendare",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 13340,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
-                },
                 {
                   "item_id": 20073,
                   "source_kind": "rep",
                   "source": "The League of Arathor"
+                },
+                {
+                  "item_id": 272414,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
             "chest": {
-              "item_id": 15056,
+              "item_id": 252483,
               "source_kind": "crafted",
               "source": "Leatherworking",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 226825,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
+                  "item_id": 252484,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 },
                 {
                   "item_id": 231543,
@@ -106873,9 +106892,9 @@
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
                 {
-                  "item_id": 12966,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: The Beast"
+                  "item_id": 13120,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -106886,9 +106905,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 15063,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 16396,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 7 · Knight-Lieutenant · Alliance"
                 },
                 {
                   "item_id": 231544,
@@ -106904,40 +106923,40 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20045,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
-                },
-                {
                   "item_id": 16458,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 20045,
+                  "source_kind": "rep",
+                  "source": "The League of Arathor"
                 }
               ]
             },
             "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 237818,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 23299,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 8 · Knight-Captain · Alliance"
-                },
                 {
                   "item_id": 231548,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 23299,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 8 · Knight-Captain · Alliance"
                 }
               ]
             },
             "feet": {
-              "item_id": 16711,
+              "item_id": 13210,
               "source_kind": "dungeon",
-              "source": "Scholomance: Rattlegore",
-              "chance": 0.16,
+              "source": "Blackrock Spire: Halycon",
+              "chance": 0.14,
               "alternatives": [
                 {
                   "item_id": 12553,
@@ -106945,9 +106964,9 @@
                   "source": "Blackrock Depths: Princess Moira Bronzebeard "
                 },
                 {
-                  "item_id": 231546,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 16711,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Rattlegore"
                 }
               ]
             },
@@ -106963,9 +106982,9 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "item_id": 19514,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
                 }
               ]
             },
@@ -106981,9 +107000,9 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "item_id": 19514,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
                 }
               ]
             },
@@ -106999,16 +107018,16 @@
                   "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 13382,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 249470,
-              "source_kind": "crafted",
-              "source": "Enchanting",
+              "item_id": 13965,
+              "source_kind": "quest",
+              "source": "General Drakkisath's Demise",
               "chance": null,
               "alternatives": [
                 {
@@ -107017,9 +107036,9 @@
                   "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 13965,
-                  "source_kind": "quest",
-                  "source": "General Drakkisath's Demise"
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             },
@@ -107048,27 +107067,27 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12783,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 19100,
+                  "source_kind": "rep",
+                  "source": "Stormpike Guard"
                 }
               ]
             },
             "ranged": {
-              "item_id": 12651,
+              "item_id": 12653,
               "source_kind": "dungeon",
               "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
               "chance": 0.08,
               "alternatives": [
                 {
-                  "item_id": 2100,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 19107,
+                  "source_kind": "quest",
+                  "source": "Korrak the Bloodrager"
                 },
                 {
-                  "item_id": 12653,
+                  "item_id": 22318,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
+                  "source": "Blackrock Depths: Arena Spoils"
                 }
               ]
             }
@@ -107099,32 +107118,32 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 11933,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
+                },
+                {
                   "item_id": 22150,
                   "source_kind": "quest",
                   "source": "Falrin's Vendetta"
-                },
-                {
-                  "item_id": 22340,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 20194,
+              "source_kind": "rep",
+              "source": "The Defilers",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 227056,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Champion · Horde"
-                },
                 {
                   "item_id": 272105,
                   "source_kind": "vendor",
                   "source": "Creeg Bothunk"
+                },
+                {
+                  "item_id": 227056,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Champion · Horde"
                 }
               ]
             },
@@ -107147,20 +107166,20 @@
               ]
             },
             "chest": {
-              "item_id": 15056,
+              "item_id": 252483,
               "source_kind": "crafted",
               "source": "Leatherworking",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231549,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                },
-                {
                   "item_id": 252484,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
+                },
+                {
+                  "item_id": 231549,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
             },
@@ -107189,14 +107208,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 14640,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance"
-                },
-                {
                   "item_id": 16499,
                   "source_kind": "pvp",
                   "source": "PvP rank 7 · Blood Guard · Horde"
+                },
+                {
+                  "item_id": 231555,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
                 }
               ]
             },
@@ -107219,7 +107238,7 @@
               ]
             },
             "legs": {
-              "item_id": 15057,
+              "item_id": 15062,
               "source_kind": "crafted",
               "source": "Leatherworking",
               "chance": null,
@@ -107381,30 +107400,30 @@
           "alliance": [
             226829,
             15411,
-            15058,
-            272414,
-            15056,
+            20059,
+            13340,
+            252483,
             19587,
             272395,
-            15057,
-            16711,
+            237818,
+            13210,
             19325,
             272408,
             11815,
-            249470,
+            13965,
             12590,
             14555,
-            12651
+            12653
           ],
           "horde": [
             226829,
             15411,
-            15058,
+            20194,
             13340,
-            15056,
+            252483,
             19587,
             272395,
-            15057,
+            15062,
             13210,
             19325,
             272408,
@@ -107418,19 +107437,19 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.95,
-          "crit": 2.117,
-          "hit": 2.852,
-          "melee_haste": 13.704
+          "agility": 1.472,
+          "crit": 1.082,
+          "hit": 1.289,
+          "melee_haste": 10.786
         },
         "hit_to_cap": {
           "alliance": {
             "hit": [
-              0.0,
+              1.0,
               9.0
             ],
             "white": [
-              18.8,
+              20.0,
               28.0
             ],
             "spell": null,
@@ -107438,11 +107457,11 @@
           },
           "horde": {
             "hit": [
-              0.3,
+              0.0,
               9.0
             ],
             "white": [
-              19.3,
+              18.3,
               28.0
             ],
             "spell": null,
@@ -107915,29 +107934,35 @@
               ]
             },
             "main_hand": {
+              "item_id": 2236,
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 6448,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Skum"
+                },
+                {
+                  "item_id": 3490,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
+                }
+              ]
+            },
+            "off_hand": {
               "item_id": 1935,
               "source_kind": "dungeon",
               "source": "Shadowfang Keep",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 2236,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 6448,
                   "source_kind": "dungeon",
                   "source": "Wailing Caverns: Skum"
                 }
               ]
-            },
-            "off_hand": {
-              "item_id": 251485,
-              "source_kind": "quest",
-              "source": "A Frightened Request",
-              "chance": null,
-              "alternatives": []
             },
             "ranged": {
               "item_id": 13136,
@@ -107990,18 +108015,18 @@
             10402,
             20429,
             277210,
+            2236,
             1935,
-            251485,
             13136
           ]
         },
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.774,
-          "crit": 0.451,
-          "hit": 0.568,
-          "melee_haste": 2.468
+          "agility": 1.78,
+          "crit": 0.455,
+          "hit": 0.587,
+          "melee_haste": 2.51
         },
         "hit_to_cap": {
           "alliance": {
@@ -108136,9 +108161,9 @@
                   "source": "Leatherworking"
                 },
                 {
-                  "item_id": 270032,
-                  "source_kind": "quest",
-                  "source": "Blackfathom Villainy"
+                  "item_id": 6410,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -108149,12 +108174,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 7359,
+                  "item_id": 4253,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 },
                 {
-                  "item_id": 4253,
+                  "item_id": 7359,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 }
@@ -108185,14 +108210,14 @@
               "chance": 0.6,
               "alternatives": [
                 {
-                  "item_id": 13114,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 9509,
                   "source_kind": "dungeon",
                   "source": "Gnomeregan"
+                },
+                {
+                  "item_id": 13114,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -108288,14 +108313,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 273033,
-                  "source_kind": "world",
-                  "source": "Atrexis the Grave Knight"
-                },
-                {
                   "item_id": 2098,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 273033,
+                  "source_kind": "world",
+                  "source": "Atrexis the Grave Knight"
                 }
               ]
             }
@@ -108367,9 +108392,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 6314,
+                  "item_id": 6449,
                   "source_kind": "dungeon",
-                  "source": "Shadowfang Keep: Wolf Master Nandos"
+                  "source": "Wailing Caverns: Skum"
                 }
               ]
             },
@@ -108403,9 +108428,9 @@
                   "source": "Leatherworking"
                 },
                 {
-                  "item_id": 270032,
-                  "source_kind": "quest",
-                  "source": "Blackfathom Villainy"
+                  "item_id": 6410,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -108416,12 +108441,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 7359,
+                  "item_id": 4253,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 },
                 {
-                  "item_id": 4253,
+                  "item_id": 7359,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 }
@@ -108470,14 +108495,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 252439,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                },
-                {
                   "item_id": 4055,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 16977,
+                  "source_kind": "quest",
+                  "source": "Warsong Supplies"
                 }
               ]
             },
@@ -108549,14 +108574,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 273033,
-                  "source_kind": "world",
-                  "source": "Atrexis the Grave Knight"
-                },
-                {
                   "item_id": 2098,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 273033,
+                  "source_kind": "world",
+                  "source": "Atrexis the Grave Knight"
                 }
               ]
             }
@@ -108601,9 +108626,9 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.652,
-          "crit": 0.624,
-          "hit": 0.93
+          "agility": 1.672,
+          "crit": 0.644,
+          "hit": 0.977
         },
         "hit_to_cap": {
           "alliance": {
@@ -109222,9 +109247,9 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.711,
-          "crit": 0.944,
-          "hit": 1.567
+          "agility": 1.74,
+          "crit": 0.982,
+          "hit": 1.654
         },
         "hit_to_cap": {
           "alliance": {
@@ -109336,14 +109361,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 15064,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                },
-                {
                   "item_id": 11193,
                   "source_kind": "quest",
                   "source": "Tremors of the Earth"
+                },
+                {
+                  "item_id": 15064,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
@@ -109408,27 +109433,27 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 9652,
-                  "source_kind": "quest",
-                  "source": "Saving Sharpbeak"
-                },
-                {
                   "item_id": 8262,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 9652,
+                  "source_kind": "quest",
+                  "source": "Saving Sharpbeak"
                 }
               ]
             },
             "feet": {
-              "item_id": 252469,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 17728,
+              "source_kind": "dungeon",
+              "source": "Maraudon: Rotgrip",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17728,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Rotgrip"
+                  "item_id": 252469,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 },
                 {
                   "item_id": 252468,
@@ -109713,15 +109738,15 @@
               ]
             },
             "feet": {
-              "item_id": 252469,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 17728,
+              "source_kind": "dungeon",
+              "source": "Maraudon: Rotgrip",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17728,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Rotgrip"
+                  "item_id": 252469,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 },
                 {
                   "item_id": 252468,
@@ -109853,7 +109878,7 @@
             13120,
             11686,
             220858,
-            252469,
+            17728,
             17713,
             19516,
             249470,
@@ -109871,7 +109896,7 @@
             13120,
             11686,
             220859,
-            252469,
+            17728,
             17713,
             19511,
             249470,
@@ -109884,9 +109909,9 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.57,
-          "crit": 1.045,
-          "hit": 1.85
+          "agility": 1.593,
+          "crit": 1.088,
+          "hit": 1.956
         },
         "hit_to_cap": {
           "alliance": {
@@ -109920,20 +109945,20 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 19984,
+              "item_id": 226829,
               "source_kind": "quest",
-              "source": "The Azure Key",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 226829,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
                 {
                   "item_id": 227055,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                },
+                {
+                  "item_id": 231545,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
               ]
             },
@@ -109956,9 +109981,9 @@
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 271955,
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
               "chance": null,
               "alternatives": [
                 {
@@ -109992,20 +110017,20 @@
               ]
             },
             "chest": {
-              "item_id": 15056,
+              "item_id": 252483,
               "source_kind": "crafted",
               "source": "Leatherworking",
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 252484,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
+                },
+                {
                   "item_id": 231543,
                   "source_kind": "pvp",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
-                },
-                {
-                  "item_id": 252483,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
                 }
               ]
             },
@@ -110028,9 +110053,9 @@
               ]
             },
             "hands": {
-              "item_id": 271948,
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force",
+              "item_id": 867,
+              "source_kind": "world_drop",
+              "source": "World drop",
               "chance": null,
               "alternatives": [
                 {
@@ -110052,32 +110077,32 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20045,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
-                },
-                {
                   "item_id": 16458,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 19044,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
             "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 237818,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 15062,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                },
                 {
                   "item_id": 231548,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 15062,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
@@ -110194,7 +110219,13 @@
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
-              "alternatives": []
+              "alternatives": [
+                {
+                  "item_id": 19100,
+                  "source_kind": "rep",
+                  "source": "Stormpike Guard"
+                }
+              ]
             },
             "ranged": {
               "item_id": 12653,
@@ -110203,14 +110234,14 @@
               "chance": 0.08,
               "alternatives": [
                 {
-                  "item_id": 19107,
-                  "source_kind": "quest",
-                  "source": "Korrak the Bloodrager"
-                },
-                {
                   "item_id": 2100,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 19107,
+                  "source_kind": "quest",
+                  "source": "Korrak the Bloodrager"
                 }
               ]
             }
@@ -110235,38 +110266,38 @@
               ]
             },
             "neck": {
-              "item_id": 22150,
+              "item_id": 15411,
               "source_kind": "quest",
-              "source": "Falrin's Vendetta",
+              "source": "In Dreams",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 11933,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
-                },
                 {
                   "item_id": 22340,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Lord Valthalak"
+                },
+                {
+                  "item_id": 22150,
+                  "source_kind": "quest",
+                  "source": "Falrin's Vendetta"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 272105,
+              "source_kind": "vendor",
+              "source": "Creeg Bothunk",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20175,
+                  "item_id": 20194,
                   "source_kind": "rep",
                   "source": "The Defilers"
                 },
                 {
-                  "item_id": 272105,
-                  "source_kind": "vendor",
-                  "source": "Creeg Bothunk"
+                  "item_id": 227056,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Champion · Horde"
                 }
               ]
             },
@@ -110289,7 +110320,7 @@
               ]
             },
             "chest": {
-              "item_id": 15056,
+              "item_id": 252483,
               "source_kind": "crafted",
               "source": "Leatherworking",
               "chance": null,
@@ -110300,9 +110331,9 @@
                   "source": "PvP rank 13 · Warlord · Horde"
                 },
                 {
-                  "item_id": 252484,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 226825,
+                  "source_kind": "quest",
+                  "source": "Saving the Best for Last"
                 }
               ]
             },
@@ -110325,20 +110356,20 @@
               ]
             },
             "hands": {
-              "item_id": 867,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 15063,
+              "source_kind": "crafted",
+              "source": "Leatherworking",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 16499,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 7 · Blood Guard · Horde"
-                },
                 {
                   "item_id": 231555,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 272100,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -110349,19 +110380,19 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 20190,
+                  "source_kind": "rep",
+                  "source": "The Defilers"
+                },
+                {
                   "item_id": 16557,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 19044,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
                 }
               ]
             },
             "legs": {
-              "item_id": 15057,
+              "item_id": 15062,
               "source_kind": "crafted",
               "source": "Leatherworking",
               "chance": null,
@@ -110379,20 +110410,20 @@
               ]
             },
             "feet": {
-              "item_id": 13210,
+              "item_id": 12553,
               "source_kind": "dungeon",
-              "source": "Blackrock Spire: Halycon",
-              "chance": 0.14,
+              "source": "Blackrock Depths: Princess Moira Bronzebeard ",
+              "chance": null,
               "alternatives": [
-                {
-                  "item_id": 12553,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
                 {
                   "item_id": 16711,
                   "source_kind": "dungeon",
                   "source": "Scholomance: Rattlegore"
+                },
+                {
+                  "item_id": 231552,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
                 }
               ]
             },
@@ -110408,9 +110439,9 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 19510,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 13098,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: General Drakkisath"
                 }
               ]
             },
@@ -110426,16 +110457,16 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 19510,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 13098,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: General Drakkisath"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 19120,
+              "item_id": 13965,
               "source_kind": "quest",
-              "source": "Job Opening: Guard Captain of Revantusk Village",
+              "source": "For The Horde!",
               "chance": null,
               "alternatives": [
                 {
@@ -110451,9 +110482,9 @@
               ]
             },
             "trinket2": {
-              "item_id": 13965,
+              "item_id": 19120,
               "source_kind": "quest",
-              "source": "For The Horde!",
+              "source": "Job Opening: Guard Captain of Revantusk Village",
               "chance": null,
               "alternatives": [
                 {
@@ -110493,27 +110524,27 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19099,
-                  "source_kind": "rep",
-                  "source": "Frostwolf Clan"
+                  "item_id": 12783,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
             "ranged": {
-              "item_id": 12653,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
-              "chance": 0.08,
+              "item_id": 2100,
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "chance": null,
               "alternatives": [
+                {
+                  "item_id": 18680,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance"
+                },
                 {
                   "item_id": 19107,
                   "source_kind": "quest",
                   "source": "The Legend of Korrak"
-                },
-                {
-                  "item_id": 2100,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             }
@@ -110521,14 +110552,14 @@
         },
         "new_at_band": {
           "alliance": [
+            226829,
             15411,
-            15058,
+            271955,
             13340,
-            15056,
+            252483,
             19587,
-            271948,
             272395,
-            15057,
+            237818,
             13210,
             19325,
             272408,
@@ -110540,39 +110571,38 @@
           ],
           "horde": [
             226829,
-            22150,
-            15058,
+            15411,
+            272105,
             13340,
-            15056,
+            252483,
             19587,
+            15063,
             272395,
-            15057,
-            13210,
+            15062,
+            12553,
             19325,
             272408,
-            19120,
             13965,
             12590,
-            14555,
-            12653
+            14555
           ]
         },
         "weights": {
           "attack_power": 1.0,
           "strength": 1.0,
-          "agility": 1.494,
-          "crit": 1.099,
-          "hit": 0.917,
-          "melee_haste": 6.143
+          "agility": 1.526,
+          "crit": 1.189,
+          "hit": 0.948,
+          "melee_haste": 6.914
         },
         "hit_to_cap": {
           "alliance": {
             "hit": [
-              2.0,
+              1.0,
               9.0
             ],
             "white": [
-              21.0,
+              20.0,
               28.0
             ],
             "spell": null,
@@ -110580,11 +110610,11 @@
           },
           "horde": {
             "hit": [
-              0.3,
+              0.0,
               9.0
             ],
             "white": [
-              19.3,
+              17.3,
               28.0
             ],
             "spell": null,
@@ -148798,27 +148828,27 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 13404,
-              "source_kind": "dungeon",
-              "source": "Stratholme: The Unforgiven",
+              "item_id": 226829,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 226829,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
                 {
                   "item_id": 227055,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                },
+                {
+                  "item_id": 231545,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
               ]
             },
             "neck": {
-              "item_id": 15411,
+              "item_id": 22150,
               "source_kind": "quest",
-              "source": "In Dreams",
+              "source": "Falrin's Vendetta",
               "chance": null,
               "alternatives": [
                 {
@@ -148827,22 +148857,22 @@
                   "source": "Blackrock Spire: Lord Valthalak"
                 },
                 {
-                  "item_id": 22150,
-                  "source_kind": "quest",
-                  "source": "Falrin's Vendetta"
+                  "item_id": 12103,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 271955,
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20059,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
+                  "item_id": 12927,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Pyroguard Emberseer"
                 },
                 {
                   "item_id": 227054,
@@ -148858,21 +148888,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13340,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "item_id": 3475,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
-                  "item_id": 20073,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
+                  "item_id": 272415,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
             "chest": {
-              "item_id": 15056,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 226825,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
                 {
@@ -148881,34 +148911,34 @@
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 252483,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 227058,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Knight-Captain · Alliance"
                 }
               ]
             },
             "wrist": {
-              "item_id": 19587,
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
+              "item_id": 226830,
+              "source_kind": "quest",
+              "source": "An Earnest Proposition",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 12966,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: The Beast"
+                },
                 {
                   "item_id": 16460,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 13120,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
             "hands": {
-              "item_id": 271948,
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force",
+              "item_id": 226850,
+              "source_kind": "quest",
+              "source": "Just Compensation",
               "chance": null,
               "alternatives": [
                 {
@@ -148917,9 +148947,9 @@
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
                 {
-                  "item_id": 226828,
-                  "source_kind": "quest",
-                  "source": "Just Compensation"
+                  "item_id": 271949,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
                 }
               ]
             },
@@ -148942,20 +148972,20 @@
               ]
             },
             "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 237818,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 18736,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Fleshflayer Ghoul"
+                },
                 {
                   "item_id": 231548,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 237818,
-                  "source_kind": "vendor",
-                  "source": "Illiyana Moonblaze"
                 }
               ]
             },
@@ -148966,14 +148996,14 @@
               "chance": 0.16,
               "alternatives": [
                 {
+                  "item_id": 22231,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: War Master Voone"
+                },
+                {
                   "item_id": 12553,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
-                {
-                  "item_id": 231546,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
                 }
               ]
             },
@@ -148989,9 +149019,9 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "item_id": 272406,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -149007,9 +149037,9 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
+                  "item_id": 22339,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "source": "Blackrock Spire: Lord Valthalak"
                 }
               ]
             },
@@ -149068,11 +149098,17 @@
               ]
             },
             "off_hand": {
-              "item_id": 14555,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 12783,
+              "source_kind": "crafted",
+              "source": "Blacksmithing",
               "chance": null,
-              "alternatives": []
+              "alternatives": [
+                {
+                  "item_id": 14555,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                }
+              ]
             },
             "ranged": {
               "item_id": 2100,
@@ -149081,14 +149117,701 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 12651,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
+                },
+                {
+                  "item_id": 18680,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance"
+                }
+              ]
+            }
+          },
+          "horde": {
+            "head": {
+              "item_id": 16707,
+              "source_kind": "dungeon",
+              "source": "Scholomance: Darkmaster Gandling",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 227057,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Champion · Horde"
+                },
+                {
+                  "item_id": 231553,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Warlord · Horde"
+                }
+              ]
+            },
+            "neck": {
+              "item_id": 22150,
+              "source_kind": "quest",
+              "source": "Falrin's Vendetta",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 22340,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Lord Valthalak"
+                },
+                {
+                  "item_id": 12103,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
+                }
+              ]
+            },
+            "shoulder": {
+              "item_id": 16708,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Cannon Master Willey",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 12927,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Pyroguard Emberseer"
+                },
+                {
+                  "item_id": 227056,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Champion · Horde"
+                }
+              ]
+            },
+            "back": {
+              "item_id": 272414,
+              "source_kind": "vendor",
+              "source": "Pix Xizzix",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 272411,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                },
+                {
+                  "item_id": 272415,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "chest": {
+              "item_id": 252483,
+              "source_kind": "crafted",
+              "source": "Leatherworking",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231549,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Warlord · Horde"
+                },
+                {
+                  "item_id": 227060,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Legionnaire · Horde"
+                }
+              ]
+            },
+            "wrist": {
+              "item_id": 16710,
+              "source_kind": "dungeon",
+              "source": "Scholomance: Scholomance Occultist",
+              "chance": 0.06329,
+              "alternatives": [
+                {
+                  "item_id": 12966,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: The Beast"
+                },
+                {
+                  "item_id": 16559,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
+                }
+              ]
+            },
+            "hands": {
+              "item_id": 16712,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231555,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 272100,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
+                }
+              ]
+            },
+            "waist": {
+              "item_id": 272395,
+              "source_kind": "vendor",
+              "source": "Pix Xizzix",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 20190,
+                  "source_kind": "rep",
+                  "source": "The Defilers"
+                },
+                {
+                  "item_id": 16557,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
+                }
+              ]
+            },
+            "legs": {
+              "item_id": 18736,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Fleshflayer Ghoul",
+              "chance": 0.000465,
+              "alternatives": [
+                {
+                  "item_id": 227059,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Legionnaire · Horde"
+                },
+                {
+                  "item_id": 231554,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
+                }
+              ]
+            },
+            "feet": {
+              "item_id": 16711,
+              "source_kind": "dungeon",
+              "source": "Scholomance: Rattlegore",
+              "chance": 0.16,
+              "alternatives": [
+                {
+                  "item_id": 12553,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
+                },
+                {
+                  "item_id": 231552,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
+                }
+              ]
+            },
+            "finger1": {
+              "item_id": 19325,
+              "source_kind": "rep",
+              "source": "Frostwolf Clan",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 17713,
+                  "source_kind": "dungeon",
+                  "source": "Maraudon: Princess Theradras"
+                },
+                {
+                  "item_id": 272406,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "finger2": {
+              "item_id": 272408,
+              "source_kind": "vendor",
+              "source": "Pix Xizzix",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 17713,
+                  "source_kind": "dungeon",
+                  "source": "Maraudon: Princess Theradras"
+                },
+                {
+                  "item_id": 22339,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Lord Valthalak"
+                }
+              ]
+            },
+            "trinket1": {
+              "item_id": 11815,
+              "source_kind": "dungeon",
+              "source": "Blackrock Depths: Emperor Dagran Thaurissan",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
+                },
+                {
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 13965,
+              "source_kind": "quest",
+              "source": "For The Horde!",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
+                },
+                {
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
+                }
+              ]
+            },
+            "main_hand": {
+              "item_id": 12590,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Warchief Rend Blackhand",
+              "chance": 0.01,
+              "alternatives": [
+                {
+                  "item_id": 234556,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 14 · High Warlord · Horde"
+                },
+                {
+                  "item_id": 235478,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 14 · High Warlord · Horde"
+                }
+              ]
+            },
+            "off_hand": {
+              "item_id": 12783,
+              "source_kind": "crafted",
+              "source": "Blacksmithing",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 14555,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                }
+              ]
+            },
+            "ranged": {
+              "item_id": 12651,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
+              "chance": 0.08,
+              "alternatives": [
+                {
+                  "item_id": 2100,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
+                  "item_id": 18680,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance"
+                }
+              ]
+            }
+          }
+        },
+        "new_at_band": {
+          "alliance": [
+            226829,
+            22150,
+            271955,
+            272414,
+            226825,
+            226830,
+            226850,
+            272395,
+            237818,
+            16711,
+            19325,
+            272408,
+            13965,
+            11815,
+            12590,
+            12783,
+            2100
+          ],
+          "horde": [
+            16707,
+            22150,
+            16708,
+            272414,
+            252483,
+            16710,
+            16712,
+            272395,
+            18736,
+            16711,
+            19325,
+            272408,
+            11815,
+            13965,
+            12590,
+            12783,
+            12651
+          ]
+        },
+        "weights": {
+          "attack_power": 1.0,
+          "strength": 1.1,
+          "agility": 2.251,
+          "crit": 2.448,
+          "hit": 5.417,
+          "melee_haste": 41.723
+        },
+        "hit_to_cap": {
+          "alliance": {
+            "hit": [
+              0.0,
+              9.0
+            ],
+            "white": [
+              17.2,
+              28.0
+            ],
+            "spell": null,
+            "school": null
+          },
+          "horde": {
+            "hit": [
+              0.0,
+              9.0
+            ],
+            "white": [
+              15.6,
+              28.0
+            ],
+            "spell": null,
+            "school": null
+          }
+        }
+      }
+    ],
+    "rogue-combat": [
+      {
+        "level": 60,
+        "factions": {
+          "alliance": {
+            "head": {
+              "item_id": 226829,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 227055,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                },
+                {
+                  "item_id": 231545,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                }
+              ]
+            },
+            "neck": {
+              "item_id": 15411,
+              "source_kind": "quest",
+              "source": "In Dreams",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 22150,
+                  "source_kind": "quest",
+                  "source": "Falrin's Vendetta"
+                },
+                {
+                  "item_id": 22340,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Lord Valthalak"
+                }
+              ]
+            },
+            "shoulder": {
+              "item_id": 271955,
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 20059,
+                  "source_kind": "rep",
+                  "source": "The League of Arathor"
+                },
+                {
+                  "item_id": 227054,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                }
+              ]
+            },
+            "back": {
+              "item_id": 13340,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Baron Rivendare",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 20073,
+                  "source_kind": "rep",
+                  "source": "The League of Arathor"
+                },
+                {
+                  "item_id": 272414,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "chest": {
+              "item_id": 226825,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231543,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                },
+                {
+                  "item_id": 252484,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
+                }
+              ]
+            },
+            "wrist": {
+              "item_id": 226830,
+              "source_kind": "quest",
+              "source": "An Earnest Proposition",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 16460,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 19589,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
+                }
+              ]
+            },
+            "hands": {
+              "item_id": 226850,
+              "source_kind": "quest",
+              "source": "Just Compensation",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231544,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 271949,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
+                }
+              ]
+            },
+            "waist": {
+              "item_id": 272395,
+              "source_kind": "vendor",
+              "source": "Pix Xizzix",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 16458,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 19044,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
+                }
+              ]
+            },
+            "legs": {
+              "item_id": 237818,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231548,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 18736,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Fleshflayer Ghoul"
+                }
+              ]
+            },
+            "feet": {
+              "item_id": 12553,
+              "source_kind": "dungeon",
+              "source": "Blackrock Depths: Princess Moira Bronzebeard ",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231546,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 13210,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Halycon"
+                }
+              ]
+            },
+            "finger1": {
+              "item_id": 19325,
+              "source_kind": "rep",
+              "source": "Stormpike Guard",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 17713,
+                  "source_kind": "dungeon",
+                  "source": "Maraudon: Princess Theradras"
+                },
+                {
+                  "item_id": 19514,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
+                }
+              ]
+            },
+            "finger2": {
+              "item_id": 272408,
+              "source_kind": "vendor",
+              "source": "Pix Xizzix",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 17713,
+                  "source_kind": "dungeon",
+                  "source": "Maraudon: Princess Theradras"
+                },
+                {
+                  "item_id": 19514,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
+                }
+              ]
+            },
+            "trinket1": {
+              "item_id": 13213,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Mother Smolderweb",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
+                },
+                {
+                  "item_id": 11815,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 13965,
+              "source_kind": "quest",
+              "source": "General Drakkisath's Demise",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 11815,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
+                },
+                {
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
+                }
+              ]
+            },
+            "main_hand": {
+              "item_id": 12590,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Warchief Rend Blackhand",
+              "chance": 0.01,
+              "alternatives": [
+                {
+                  "item_id": 234582,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 14 · Grand Marshal · Alliance"
+                },
+                {
+                  "item_id": 235479,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 14 · Grand Marshal · Alliance"
+                }
+              ]
+            },
+            "off_hand": {
+              "item_id": 14555,
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 19100,
+                  "source_kind": "rep",
+                  "source": "Stormpike Guard"
+                }
+              ]
+            },
+            "ranged": {
+              "item_id": 12653,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
+              "chance": 0.08,
+              "alternatives": [
+                {
+                  "item_id": 2100,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 19107,
                   "source_kind": "quest",
                   "source": "Korrak the Bloodrager"
-                },
-                {
-                  "item_id": 12653,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
                 }
               ]
             }
@@ -149113,9 +149836,9 @@
               ]
             },
             "neck": {
-              "item_id": 15411,
+              "item_id": 22150,
               "source_kind": "quest",
-              "source": "In Dreams",
+              "source": "Falrin's Vendetta",
               "chance": null,
               "alternatives": [
                 {
@@ -149124,16 +149847,16 @@
                   "source": "Blackrock Spire: Lord Valthalak"
                 },
                 {
-                  "item_id": 22150,
-                  "source_kind": "quest",
-                  "source": "Falrin's Vendetta"
+                  "item_id": 11933,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 272105,
+              "source_kind": "vendor",
+              "source": "Creeg Bothunk",
               "chance": null,
               "alternatives": [
                 {
@@ -149149,9 +149872,9 @@
               ]
             },
             "back": {
-              "item_id": 272414,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 13340,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Baron Rivendare",
               "chance": null,
               "alternatives": [
                 {
@@ -149160,16 +149883,16 @@
                   "source": "The Defilers"
                 },
                 {
-                  "item_id": 11626,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: High Interrogator Gerstahn "
+                  "item_id": 272414,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
             "chest": {
-              "item_id": 15056,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 226825,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
                 {
@@ -149185,9 +149908,9 @@
               ]
             },
             "wrist": {
-              "item_id": 19587,
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
+              "item_id": 226830,
+              "source_kind": "quest",
+              "source": "An Earnest Proposition",
               "chance": null,
               "alternatives": [
                 {
@@ -149196,16 +149919,16 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 13120,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 19589,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
                 }
               ]
             },
             "hands": {
-              "item_id": 272099,
-              "source_kind": "vendor",
-              "source": "Creeg Bothunk",
+              "item_id": 226850,
+              "source_kind": "quest",
+              "source": "Just Compensation",
               "chance": null,
               "alternatives": [
                 {
@@ -149214,9 +149937,9 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 226828,
-                  "source_kind": "quest",
-                  "source": "Just Compensation"
+                  "item_id": 272100,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -149239,33 +149962,33 @@
               ]
             },
             "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
+              "item_id": 18736,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Fleshflayer Ghoul",
+              "chance": 0.000465,
               "alternatives": [
-                {
-                  "item_id": 227059,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 8 · Legionnaire · Horde"
-                },
                 {
                   "item_id": 231554,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 227059,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Legionnaire · Horde"
                 }
               ]
             },
             "feet": {
-              "item_id": 12553,
+              "item_id": 16711,
               "source_kind": "dungeon",
-              "source": "Blackrock Depths: Princess Moira Bronzebeard ",
-              "chance": null,
+              "source": "Scholomance: Rattlegore",
+              "chance": 0.16,
               "alternatives": [
                 {
-                  "item_id": 16711,
+                  "item_id": 12553,
                   "source_kind": "dungeon",
-                  "source": "Scholomance: Rattlegore"
+                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
                 },
                 {
                   "item_id": 231552,
@@ -149286,9 +150009,9 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "item_id": 19510,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
                 }
               ]
             },
@@ -149304,40 +150027,40 @@
                   "source": "Maraudon: Princess Theradras"
                 },
                 {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "item_id": 19510,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 13965,
-              "source_kind": "quest",
-              "source": "For The Horde!",
+              "item_id": 11815,
+              "source_kind": "dungeon",
+              "source": "Blackrock Depths: Emperor Dagran Thaurissan",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 11815,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
-                },
                 {
                   "item_id": 13213,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Mother Smolderweb"
+                },
+                {
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 19120,
-              "source_kind": "quest",
-              "source": "Job Opening: Guard Captain of Revantusk Village",
+              "item_id": 249470,
+              "source_kind": "crafted",
+              "source": "Enchanting",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
                 },
                 {
                   "item_id": 249469,
@@ -149378,20 +150101,20 @@
               ]
             },
             "ranged": {
-              "item_id": 2100,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
+              "item_id": 12653,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
+              "chance": 0.08,
               "alternatives": [
+                {
+                  "item_id": 2100,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
                 {
                   "item_id": 19107,
                   "source_kind": "quest",
                   "source": "The Legend of Korrak"
-                },
-                {
-                  "item_id": 12653,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
                 }
               ]
             }
@@ -149399,51 +150122,51 @@
         },
         "new_at_band": {
           "alliance": [
-            13404,
-            15411,
-            15058,
-            272414,
-            15056,
-            19587,
-            271948,
-            272395,
-            15057,
-            16711,
-            19325,
-            272408,
-            13965,
-            11815,
-            12590,
-            14555,
-            2100
-          ],
-          "horde": [
             226829,
             15411,
-            15058,
-            272414,
-            15056,
-            19587,
-            272099,
+            271955,
+            13340,
+            226825,
+            226830,
+            226850,
             272395,
-            15057,
+            237818,
             12553,
             19325,
             272408,
+            13213,
             13965,
-            19120,
             12590,
             14555,
-            2100
+            12653
+          ],
+          "horde": [
+            226829,
+            22150,
+            272105,
+            13340,
+            226825,
+            226830,
+            226850,
+            272395,
+            18736,
+            16711,
+            19325,
+            272408,
+            11815,
+            249470,
+            12590,
+            14555,
+            12653
           ]
         },
         "weights": {
           "attack_power": 1.0,
           "strength": 1.1,
-          "agility": 1.913,
-          "crit": 1.698,
-          "hit": 1.639,
-          "melee_haste": 13.131
+          "agility": 1.829,
+          "crit": 1.427,
+          "hit": 1.425,
+          "melee_haste": 13.198
         },
         "hit_to_cap": {
           "alliance": {
@@ -149452,7 +150175,7 @@
               9.0
             ],
             "white": [
-              17.7,
+              18.5,
               28.0
             ],
             "spell": null,
@@ -149460,11 +150183,11 @@
           },
           "horde": {
             "hit": [
-              0.3,
+              0.0,
               9.0
             ],
             "white": [
-              19.3,
+              17.2,
               28.0
             ],
             "spell": null,
@@ -149473,7 +150196,7 @@
         }
       }
     ],
-    "rogue-combat": [
+    "rogue-subtlety": [
       {
         "level": 60,
         "factions": {
@@ -149503,21 +150226,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22340,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
-                },
-                {
                   "item_id": 22150,
                   "source_kind": "quest",
                   "source": "Falrin's Vendetta"
+                },
+                {
+                  "item_id": 12103,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 271955,
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
               "chance": null,
               "alternatives": [
                 {
@@ -149533,15 +150256,15 @@
               ]
             },
             "back": {
-              "item_id": 272414,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 13340,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Baron Rivendare",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13340,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "item_id": 272414,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
                   "item_id": 20073,
@@ -149551,27 +150274,27 @@
               ]
             },
             "chest": {
-              "item_id": 15056,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 226825,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 226825,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
                 {
                   "item_id": 231543,
                   "source_kind": "pvp",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
+                },
+                {
+                  "item_id": 252484,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
             "wrist": {
-              "item_id": 19587,
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
+              "item_id": 226830,
+              "source_kind": "quest",
+              "source": "An Earnest Proposition",
               "chance": null,
               "alternatives": [
                 {
@@ -149580,16 +150303,16 @@
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
                 {
-                  "item_id": 12966,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: The Beast"
+                  "item_id": 19589,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
                 }
               ]
             },
             "hands": {
-              "item_id": 271948,
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force",
+              "item_id": 226850,
+              "source_kind": "quest",
+              "source": "Just Compensation",
               "chance": null,
               "alternatives": [
                 {
@@ -149598,9 +150321,9 @@
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
                 {
-                  "item_id": 15063,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 271949,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
                 }
               ]
             },
@@ -149611,45 +150334,45 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 16458,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
                   "item_id": 20045,
                   "source_kind": "rep",
                   "source": "The League of Arathor"
+                },
+                {
+                  "item_id": 16458,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · Marshal · Alliance"
                 }
               ]
             },
             "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 237818,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 18736,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Fleshflayer Ghoul"
-                },
                 {
                   "item_id": 231548,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 23299,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 8 · Knight-Captain · Alliance"
                 }
               ]
             },
             "feet": {
-              "item_id": 12553,
+              "item_id": 16711,
               "source_kind": "dungeon",
-              "source": "Blackrock Depths: Princess Moira Bronzebeard ",
-              "chance": null,
+              "source": "Scholomance: Rattlegore",
+              "chance": 0.16,
               "alternatives": [
                 {
-                  "item_id": 16711,
+                  "item_id": 12553,
                   "source_kind": "dungeon",
-                  "source": "Scholomance: Rattlegore"
+                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
                 },
                 {
                   "item_id": 231546,
@@ -149701,14 +150424,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
                   "item_id": 13382,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Cannon Master Willey"
+                },
+                {
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             },
@@ -149788,14 +150511,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13404,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: The Unforgiven"
-                },
-                {
                   "item_id": 227057,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Champion · Horde"
+                },
+                {
+                  "item_id": 231553,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
             },
@@ -149806,21 +150529,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22340,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
-                },
-                {
                   "item_id": 22150,
                   "source_kind": "quest",
                   "source": "Falrin's Vendetta"
+                },
+                {
+                  "item_id": 12103,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 272105,
+              "source_kind": "vendor",
+              "source": "Creeg Bothunk",
               "chance": null,
               "alternatives": [
                 {
@@ -149836,45 +150559,45 @@
               ]
             },
             "back": {
-              "item_id": 272414,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 13340,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Baron Rivendare",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 13340,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
-                },
                 {
                   "item_id": 20068,
                   "source_kind": "rep",
                   "source": "The Defilers"
+                },
+                {
+                  "item_id": 272414,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
             "chest": {
-              "item_id": 15056,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 226825,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 226825,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
                 {
                   "item_id": 231549,
                   "source_kind": "pvp",
                   "source": "PvP rank 13 · Warlord · Horde"
+                },
+                {
+                  "item_id": 252484,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
             "wrist": {
-              "item_id": 19587,
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
+              "item_id": 226830,
+              "source_kind": "quest",
+              "source": "An Earnest Proposition",
               "chance": null,
               "alternatives": [
                 {
@@ -149883,16 +150606,16 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 12966,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: The Beast"
+                  "item_id": 19589,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
                 }
               ]
             },
             "hands": {
-              "item_id": 272099,
-              "source_kind": "vendor",
-              "source": "Creeg Bothunk",
+              "item_id": 226850,
+              "source_kind": "quest",
+              "source": "Just Compensation",
               "chance": null,
               "alternatives": [
                 {
@@ -149901,9 +150624,9 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 15063,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 272100,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -149914,21 +150637,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20190,
-                  "source_kind": "rep",
-                  "source": "The Defilers"
-                },
-                {
                   "item_id": 16557,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 19044,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
             "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 22740,
+              "source_kind": "rep",
+              "source": "Warsong Outriders",
               "chance": null,
               "alternatives": [
                 {
@@ -150027,9 +150750,9 @@
                   "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 19120,
-                  "source_kind": "quest",
-                  "source": "Job Opening: Guard Captain of Revantusk Village"
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             },
@@ -150063,384 +150786,6 @@
                   "source": "Blacksmithing"
                 }
               ]
-            },
-            "ranged": {
-              "item_id": 12651,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
-              "chance": 0.08,
-              "alternatives": [
-                {
-                  "item_id": 2100,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
-                  "item_id": 18680,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance"
-                }
-              ]
-            }
-          }
-        },
-        "new_at_band": {
-          "alliance": [
-            226829,
-            15411,
-            15058,
-            272414,
-            15056,
-            19587,
-            271948,
-            272395,
-            15057,
-            12553,
-            19325,
-            272408,
-            11815,
-            13965,
-            12590,
-            14555,
-            12651
-          ],
-          "horde": [
-            226829,
-            15411,
-            15058,
-            272414,
-            15056,
-            19587,
-            272099,
-            272395,
-            15057,
-            16711,
-            19325,
-            272408,
-            11815,
-            13965,
-            12590,
-            14555,
-            12651
-          ]
-        },
-        "weights": {
-          "attack_power": 1.0,
-          "strength": 1.1,
-          "agility": 2.432,
-          "crit": 2.573,
-          "hit": 3.557,
-          "melee_haste": 17.092
-        },
-        "hit_to_cap": {
-          "alliance": {
-            "hit": [
-              0.1,
-              9.0
-            ],
-            "white": [
-              19.1,
-              28.0
-            ],
-            "spell": null,
-            "school": null
-          },
-          "horde": {
-            "hit": [
-              0.0,
-              9.0
-            ],
-            "white": [
-              18.8,
-              28.0
-            ],
-            "spell": null,
-            "school": null
-          }
-        }
-      }
-    ],
-    "rogue-subtlety": [
-      {
-        "level": 60,
-        "factions": {
-          "alliance": {
-            "head": {
-              "item_id": 13404,
-              "source_kind": "dungeon",
-              "source": "Stratholme: The Unforgiven",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227055,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
-                },
-                {
-                  "item_id": 231545,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
-                }
-              ]
-            },
-            "neck": {
-              "item_id": 15411,
-              "source_kind": "quest",
-              "source": "In Dreams",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 22340,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
-                },
-                {
-                  "item_id": 22150,
-                  "source_kind": "quest",
-                  "source": "Falrin's Vendetta"
-                }
-              ]
-            },
-            "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227054,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
-                },
-                {
-                  "item_id": 231547,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
-                }
-              ]
-            },
-            "back": {
-              "item_id": 13340,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 272414,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
-                  "item_id": 20073,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
-                }
-              ]
-            },
-            "chest": {
-              "item_id": 15056,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 226825,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
-                {
-                  "item_id": 231543,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
-                }
-              ]
-            },
-            "wrist": {
-              "item_id": 19587,
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 16460,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 12966,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: The Beast"
-                }
-              ]
-            },
-            "hands": {
-              "item_id": 271948,
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231544,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 15063,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                }
-              ]
-            },
-            "waist": {
-              "item_id": 272395,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 20045,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
-                },
-                {
-                  "item_id": 16458,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                }
-              ]
-            },
-            "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 18736,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Fleshflayer Ghoul"
-                },
-                {
-                  "item_id": 231548,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                }
-              ]
-            },
-            "feet": {
-              "item_id": 16711,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Rattlegore",
-              "chance": 0.16,
-              "alternatives": [
-                {
-                  "item_id": 12553,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
-                {
-                  "item_id": 231546,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                }
-              ]
-            },
-            "finger1": {
-              "item_id": 19325,
-              "source_kind": "rep",
-              "source": "Stormpike Guard",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 17713,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
-                },
-                {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 272408,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 17713,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
-                },
-                {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
-                }
-              ]
-            },
-            "trinket1": {
-              "item_id": 11815,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Emperor Dagran Thaurissan",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
-                  "item_id": 13382,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
-                }
-              ]
-            },
-            "trinket2": {
-              "item_id": 13965,
-              "source_kind": "quest",
-              "source": "General Drakkisath's Demise",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
-                  "item_id": 13382,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
-                }
-              ]
-            },
-            "main_hand": {
-              "item_id": 12590,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Warchief Rend Blackhand",
-              "chance": 0.01,
-              "alternatives": [
-                {
-                  "item_id": 234582,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 14 · Grand Marshal · Alliance"
-                },
-                {
-                  "item_id": 235479,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 14 · Grand Marshal · Alliance"
-                }
-              ]
-            },
-            "off_hand": {
-              "item_id": 14555,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
-              "alternatives": []
             },
             "ranged": {
               "item_id": 2100,
@@ -150460,322 +150805,38 @@
                 }
               ]
             }
-          },
-          "horde": {
-            "head": {
-              "item_id": 226829,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227057,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Champion · Horde"
-                },
-                {
-                  "item_id": 231553,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                }
-              ]
-            },
-            "neck": {
-              "item_id": 15411,
-              "source_kind": "quest",
-              "source": "In Dreams",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 22340,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
-                },
-                {
-                  "item_id": 22150,
-                  "source_kind": "quest",
-                  "source": "Falrin's Vendetta"
-                }
-              ]
-            },
-            "shoulder": {
-              "item_id": 15058,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227056,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Champion · Horde"
-                },
-                {
-                  "item_id": 231551,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                }
-              ]
-            },
-            "back": {
-              "item_id": 272414,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13340,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
-                },
-                {
-                  "item_id": 20068,
-                  "source_kind": "rep",
-                  "source": "The Defilers"
-                }
-              ]
-            },
-            "chest": {
-              "item_id": 15056,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 226825,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
-                },
-                {
-                  "item_id": 231549,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                }
-              ]
-            },
-            "wrist": {
-              "item_id": 19587,
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 16559,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 12966,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: The Beast"
-                }
-              ]
-            },
-            "hands": {
-              "item_id": 272099,
-              "source_kind": "vendor",
-              "source": "Creeg Bothunk",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231555,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 15063,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                }
-              ]
-            },
-            "waist": {
-              "item_id": 272395,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 20190,
-                  "source_kind": "rep",
-                  "source": "The Defilers"
-                },
-                {
-                  "item_id": 16557,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                }
-              ]
-            },
-            "legs": {
-              "item_id": 15057,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 18736,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Fleshflayer Ghoul"
-                },
-                {
-                  "item_id": 231554,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                }
-              ]
-            },
-            "feet": {
-              "item_id": 16711,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Rattlegore",
-              "chance": 0.16,
-              "alternatives": [
-                {
-                  "item_id": 231552,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 17728,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Rotgrip"
-                }
-              ]
-            },
-            "finger1": {
-              "item_id": 19325,
-              "source_kind": "rep",
-              "source": "Frostwolf Clan",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 17713,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
-                },
-                {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 272408,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 17713,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
-                },
-                {
-                  "item_id": 13098,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
-                }
-              ]
-            },
-            "trinket1": {
-              "item_id": 13965,
-              "source_kind": "quest",
-              "source": "For The Horde!",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
-                  "item_id": 19120,
-                  "source_kind": "quest",
-                  "source": "Job Opening: Guard Captain of Revantusk Village"
-                }
-              ]
-            },
-            "trinket2": {
-              "item_id": 11815,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Emperor Dagran Thaurissan",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
-                  "item_id": 19120,
-                  "source_kind": "quest",
-                  "source": "Job Opening: Guard Captain of Revantusk Village"
-                }
-              ]
-            },
-            "main_hand": {
-              "item_id": 12590,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Warchief Rend Blackhand",
-              "chance": 0.01,
-              "alternatives": [
-                {
-                  "item_id": 234556,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 14 · High Warlord · Horde"
-                },
-                {
-                  "item_id": 235478,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 14 · High Warlord · Horde"
-                }
-              ]
-            },
-            "off_hand": {
-              "item_id": 14555,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 12783,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
-                }
-              ]
-            },
-            "ranged": {
-              "item_id": 12651,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Shadow Hunter Vosh'gajin",
-              "chance": 0.08,
-              "alternatives": [
-                {
-                  "item_id": 2100,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
-                  "item_id": 18680,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance"
-                }
-              ]
-            }
           }
         },
         "new_at_band": {
           "alliance": [
-            13404,
+            226829,
             15411,
-            15058,
+            271955,
             13340,
-            15056,
-            19587,
-            271948,
+            226825,
+            226830,
+            226850,
             272395,
-            15057,
+            237818,
+            16711,
+            19325,
+            272408,
+            11815,
+            13965,
+            12590,
+            14555,
+            12651
+          ],
+          "horde": [
+            226829,
+            15411,
+            272105,
+            13340,
+            226825,
+            226830,
+            226850,
+            272395,
+            22740,
             16711,
             19325,
             272408,
@@ -150784,34 +150845,15 @@
             12590,
             14555,
             2100
-          ],
-          "horde": [
-            226829,
-            15411,
-            15058,
-            272414,
-            15056,
-            19587,
-            272099,
-            272395,
-            15057,
-            16711,
-            19325,
-            272408,
-            13965,
-            11815,
-            12590,
-            14555,
-            12651
           ]
         },
         "weights": {
           "attack_power": 1.0,
           "strength": 1.1,
-          "agility": 2.392,
-          "crit": 2.513,
-          "hit": 3.556,
-          "melee_haste": 15.221
+          "agility": 2.413,
+          "crit": 2.553,
+          "hit": 3.625,
+          "melee_haste": 15.216
         },
         "hit_to_cap": {
           "alliance": {
@@ -150820,7 +150862,7 @@
               9.0
             ],
             "white": [
-              18.7,
+              18.3,
               28.0
             ],
             "spell": null,
@@ -150828,11 +150870,11 @@
           },
           "horde": {
             "hit": [
-              0.0,
+              0.2,
               9.0
             ],
             "white": [
-              18.8,
+              19.2,
               28.0
             ],
             "spell": null,
@@ -174521,6 +174563,7 @@
     "12590": "Felstriker",
     "12592": "Blackblade of Shahram",
     "12602": "Draconian Deflector",
+    "12603": "Nightbrace Tunic",
     "12606": "Crystallized Girdle",
     "12618": "Enchanted Thorium Breastplate",
     "12620": "Enchanted Thorium Helm",
@@ -174854,7 +174897,6 @@
     "14869": "Warleader's Bracers",
     "15048": "Blue Dragonscale Breastplate",
     "15051": "Black Dragonscale Shoulders",
-    "15056": "Stormshroud Armor",
     "15057": "Stormshroud Pants",
     "15058": "Stormshroud Shoulders",
     "15060": "Living Leggings",
@@ -174997,6 +175039,9 @@
     "16695": "Devout Mantle",
     "16696": "Devout Belt",
     "16697": "Devout Bracers",
+    "16705": "Dreadmist Wraps",
+    "16707": "Shadowcraft Cap",
+    "16708": "Shadowcraft Spaulders",
     "16710": "Shadowcraft Bracers",
     "16711": "Shadowcraft Boots",
     "16712": "Shadowcraft Gloves",
@@ -175261,6 +175306,7 @@
     "19578": "Berserker Bracers",
     "19582": "Windtalker's Wristguards",
     "19587": "Forest Stalker's Bracers",
+    "19589": "Forest Stalker's Bracers",
     "19595": "Dryad's Wrist Bindings",
     "19969": "Nat Pagle's Extreme Anglin' Boots",
     "19982": "Duskbat Drape",
@@ -175601,10 +175647,10 @@
     "226776": "Feralheart Vest",
     "226777": "Feralheart Hands",
     "226825": "Darkmantle Tunic",
-    "226828": "Darkmantle Grips",
     "226829": "Darkmantle Cap",
     "226830": "Darkmantle Bracers",
     "226832": "Darkmantle Belt",
+    "226850": "Darkmantle Gloves",
     "226860": "Crown of Heroism",
     "226861": "Gauntlets of Heroism",
     "226862": "Breastplate of Heroism",
@@ -175653,7 +175699,9 @@
     "227055": "Lieutenant Commander's Leather Helm",
     "227056": "Champion's Leather Shoulders",
     "227057": "Champion's Leather Helm",
+    "227058": "Knight-Captain's Leather Chestpiece",
     "227059": "Legionnaire's Leather Legguards",
+    "227060": "Legionnaire's Leather Chestpiece",
     "227066": "Lieutenant Commander's Chain Helm",
     "227073": "Legionnaire's Chain Legguards",
     "227090": "Champion's Dreadweave Cowl",
@@ -176309,6 +176357,7 @@
     "271945": "Theramore Handwraps",
     "271946": "Theramore Handwraps",
     "271948": "Theramore Gloves",
+    "271949": "Theramore Gloves",
     "271950": "Theramore Handguards",
     "271953": "Theramore Shoulderpads",
     "271954": "Theramore Shoulders",
@@ -176339,6 +176388,7 @@
     "272095": "Raider Gauntlets",
     "272097": "Raider Handwraps",
     "272099": "Raider Gloves",
+    "272100": "Raider Gloves",
     "272101": "Raider Handguards",
     "272103": "Darkspear Shoulderpads",
     "272104": "Darkspear Shoulders",
@@ -176365,6 +176415,7 @@
     "272411": "Arcanoweave Cloak",
     "272413": "Drape of Recovery",
     "272414": "Howler's Furs",
+    "272415": "Stalwart Cloak",
     "272427": "Howling Idol",
     "272429": "Idol of Synthesis",
     "272431": "Tidal Totem",
