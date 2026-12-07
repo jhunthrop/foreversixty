@@ -102,6 +102,10 @@
   .find-close {
     display: none;
   }
+  /* The browser's own clear button: the lookup's sheet has its close, Escape clears elsewhere. */
+  .find input::-webkit-search-cancel-button {
+    appearance: none;
+  }
   .find input {
     width: 100%;
     height: 40px;
@@ -323,7 +327,9 @@
   .top-sp {
     flex: 1;
   }
-  .top-phone {
+  /* The phone's own controls (Menu, the seal, Search) hide from 1024; scoped to the bar so it
+     outranks .tb-btn's display. */
+  .top .top-phone {
     display: none;
   }
   .top-brand {
@@ -589,8 +595,11 @@
       gap: 2px;
       padding: 0 8px 0 6px;
     }
-    .top-phone {
+    .top .top-phone {
       display: flex;
+    }
+    .top .tb-btn.top-phone {
+      display: grid;
     }
     .find,
     .top-vr,

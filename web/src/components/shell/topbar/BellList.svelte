@@ -121,8 +121,9 @@
           <span class="bar-pop-row-body"
             >{#if row.segments !== undefined}<FeedSentence
                 segments={row.segments}
-              />{:else}{row.body}{/if}{#if row.figure !== undefined}
-              · <b class="bar-pop-figure">{row.figure} DPS</b>{/if}</span
+              />{:else}{row.body}{/if}{#if row.figure !== undefined}&#32;·&#32;<b class="bar-pop-figure"
+                >{row.figure} DPS</b
+              >{/if}</span
           >
           {#if item.change !== null}
             <span class="bar-pop-row-body"

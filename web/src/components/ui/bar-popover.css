@@ -241,8 +241,16 @@
   }
   /* The phone sheet's head: the two tabs, full width, under the bar. */
   .bar-pop-sheet-head {
-    padding-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 16px 0 0;
     border-bottom: 1px solid var(--color-line-soft);
+  }
+  .bar-pop-sheet-head > :not(h2, button) {
+    flex: 1;
+    min-width: 0;
   }
   /* --------------------------------------------------------------- the Boost popover */
   /* The empty level ring for a guild at level 0 (the badge's place; 26 in the bar, 48 here). */
