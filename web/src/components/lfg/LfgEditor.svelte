@@ -1,24 +1,24 @@
 <!-- web/src/components/lfg/LfgEditor.svelte -->
 <!-- The listing editor (plan 2026-12-06-looking-for-guild, task 2): pick one of your characters,
      then its role and spec, the days and hours you can raid (your own clock), a note, language,
-     play style and the weekly match emails. Saving lists the character for 30 days; Refresh
-     starts the 30 days again in one click; Stop looking deletes the listing. Match emails need an
+     play style and the weekly match emails. Saving (the one primary) lists the character for 30
+     days; "Keep listed 30 more days" starts them again in one click and reads "Kept" for about
+     two seconds; the Stop looking text button deletes the listing. Dates read "4 Jan". Match emails need an
      email on the account, and the switch says so when there is none. -->
 <script lang="ts">
   import type { MeCharacter } from '../../lib/account/me-types';
-  import { viewerZone } from '../../lib/dates';
+  import { viewerZone, zonedDayMonth } from '../../lib/dates';
   import { GuildApiError } from '../../lib/guild/api';
   import {
     HALF_HOURS,
     LANGUAGES,
     PLAY_STYLES,
     ROLES,
-    WEEK,
-    dayShort,
     languageName,
     type PlayStyle,
   } from '../../lib/guild/directory';
   import {
+    LISTING_DAYS,
     NOTE_MAX,
     deleteListing,
     draftOf,
@@ -26,6 +26,7 @@
     inputOf,
     putListing,
     refreshListing,
+    wallClock,
     type LfgListing,
     type LfgRole,
     type MyLfg,
@@ -33,11 +34,12 @@
   import { specsForClass } from '../../lib/guild/raid-spec';
   import { FIELD_LABEL } from '../../lib/ui/field';
   import { withRetry } from '../../lib/ui/copy';
+  import { COPIED_VISIBLE_MS } from '../../lib/ui/copy-feedback';
   import Button from '../ui/Button.svelte';
-  import Chips from '../ui/Chips.svelte';
   import Field from '../ui/Field.svelte';
   import Select from '../ui/Select.svelte';
   import Switch from '../ui/Switch.svelte';
+  import DayChips from './DayChips.svelte';
 
   let {
     characters,
@@ -46,6 +48,7 @@
     save = putListing,
     remove = deleteListing,
     refresh = refreshListing,
+    onListings,
   }: {
     characters: MeCharacter[];
     mine: MyLfg;
@@ -53,6 +56,8 @@
     save?: typeof putListing;
     remove?: typeof deleteListing;
     refresh?: typeof refreshListing;
+    /** The account's listings after every write, so the page header can follow. */
+    onListings?: (listings: LfgListing[]) => void;
   } = $props();
 
   // The editor keeps its own copy of the listings once it starts writing.
@@ -66,6 +71,7 @@
   let draft = $state(draftOf(mine.listings.find((l) => l.character_key === key) ?? null));
   let busy = $state<'save' | 'refresh' | 'remove' | null>(null);
   let line = $state<string | null>(null);
+  let kept = $state(false);
 
   const mail = $derived(emailSwitch(mine.email_verified));
   const characterOptions = $derived(characters.map((c) => ({ value: c.key, label: c.name })));
@@ -73,15 +79,9 @@
     { value: '', label: 'Any spec' },
     ...specsForClass(current?.class ?? '').map((s) => ({ value: s.spec, label: s.name })),
   ]);
+  const hourOptions = HALF_HOURS.map((h) => ({ value: h.value, label: wallClock(h.value) }));
   const languages = LANGUAGES.map((code) => ({ value: code, label: languageName(code) }));
-  const chips = $derived(
-    WEEK.map((day) => ({ id: String(day), label: dayShort(day), on: draft.days.includes(day) })),
-  );
-  const until = $derived(
-    listing === null
-      ? null
-      : new Date(listing.expires_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
-  );
+  const until = $derived(listing === null ? null : zonedDayMonth(listing.expires_at, tz));
 
   function pick(next: string): void {
     key = next;
@@ -89,8 +89,7 @@
     line = null;
   }
 
-  function toggleDay(id: string): void {
-    const day = Number(id);
+  function toggleDay(day: number): void {
     draft.days = draft.days.includes(day)
       ? draft.days.filter((d) => d !== day)
       : [...draft.days, day].sort((a, b) => a - b);
@@ -100,18 +99,27 @@
     listings = [...listings.filter((l) => l.character_key !== next.character_key), next];
   }
 
+  function showKept(): void {
+    kept = true;
+    setTimeout(() => (kept = false), COPIED_VISIBLE_MS);
+  }
+
   async function run(kind: 'save' | 'refresh' | 'remove', done: string): Promise<void> {
     busy = kind;
     line = null;
     try {
       if (kind === 'save') keep(await save(key, inputOf(draft, tz)));
-      if (kind === 'refresh') keep(await refresh(key));
+      if (kind === 'refresh') {
+        keep(await refresh(key));
+        showKept();
+      }
       if (kind === 'remove') {
         await remove(key);
         listings = listings.filter((l) => l.character_key !== key);
         draft = draftOf(null);
       }
       line = done;
+      onListings?.($state.snapshot(listings));
     } catch (error) {
       line = error instanceof GuildApiError ? error.message : withRetry('That did not work.');
     } finally {
@@ -168,16 +176,16 @@
     </div>
     <div class="flex flex-col gap-[6px]">
       <span class={FIELD_LABEL}>Can raid on</span>
-      <Chips {chips} label="Can raid on" onToggle={toggleDay} testid="lfg-edit-days" />
+      <DayChips days={draft.days} label="Can raid on" onToggle={toggleDay} testid="lfg-edit-days" />
     </div>
     <div class="flex flex-wrap items-end gap-3">
       <div class="flex flex-col gap-[6px]">
         <label class={FIELD_LABEL} for="lfg-edit-start">From</label>
-        <Select id="lfg-edit-start" size="compact" options={HALF_HOURS} bind:value={draft.start} />
+        <Select id="lfg-edit-start" size="compact" options={hourOptions} bind:value={draft.start} />
       </div>
       <div class="flex flex-col gap-[6px]">
         <label class={FIELD_LABEL} for="lfg-edit-end">Until</label>
-        <Select id="lfg-edit-end" size="compact" options={HALF_HOURS} bind:value={draft.end} />
+        <Select id="lfg-edit-end" size="compact" options={hourOptions} bind:value={draft.end} />
       </div>
       <p class="text-muted pb-2 text-[13px]">Your time ({tz}). Guilds see it in theirs.</p>
     </div>
@@ -214,19 +222,20 @@
         tone="primary"
         busy={busy === 'save'}
         disabled={busy !== null}
-        onclick={() => void run('save', 'Listed for 30 days.')}
+        onclick={() => void run('save', `Listed for ${LISTING_DAYS} days.`)}
         testid="lfg-edit-save">{listing === null ? 'Start looking' : 'Save'}</Button
       >
       {#if listing !== null}
         <Button
           tone="secondary"
           busy={busy === 'refresh'}
-          disabled={busy !== null}
-          onclick={() => void run('refresh', 'Listed for another 30 days.')}
-          testid="lfg-edit-refresh">Refresh</Button
+          disabled={busy !== null || kept}
+          onclick={() => void run('refresh', `Listed for another ${LISTING_DAYS} days.`)}
+          testid="lfg-edit-refresh">{kept ? 'Kept' : `Keep listed ${LISTING_DAYS} more days`}</Button
         >
         <Button
-          tone="secondary"
+          tone="ghost"
+          class="ml-1"
           busy={busy === 'remove'}
           disabled={busy !== null}
           onclick={() => void run('remove', 'You are no longer listed.')}

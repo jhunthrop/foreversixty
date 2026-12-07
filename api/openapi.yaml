@@ -6021,7 +6021,7 @@ components:
     LfgPlayer:
       type: object
       description: One Looking for guild row; availability_local is in the viewer's tz.
-      required: [character, role, availability_local, note, language, play_style, updated_at]
+      required: [character, role, availability_local, note, language, play_style, updated_at, best_parse]
       properties:
         character:
           type: object
@@ -6043,6 +6043,19 @@ components:
         language: { type: string }
         play_style: { type: [string, 'null'] }
         updated_at: { type: string, format: date-time }
+        best_parse:
+          description: The character's best boss kill in any public report (the applicant's read); null when none.
+          oneOf:
+            - type: object
+              required: [metric, value, percentile, encounter, report_id, fight_index]
+              properties:
+                metric: { type: string, enum: [dps, hps] }
+                value: { type: number }
+                percentile: { type: [number, "null"] }
+                encounter: { type: string }
+                report_id: { type: string }
+                fight_index: { type: integer }
+            - { type: "null" }
     DirectoryGuild:
       type: object
       description: >-

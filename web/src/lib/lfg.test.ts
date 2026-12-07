@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { EMPTY_FILTERS, filtersFromSearch, filtersToSearch } from './guild/directory';
-import { activeLine, draftOf, emailSwitch, inputOf, inviteRefusal, listingPath } from './lfg';
+import {
+  activeLine,
+  draftOf,
+  emailSwitch,
+  inputOf,
+  inviteRefusal,
+  listingPath,
+  nightsHours,
+  parseLine,
+} from './lfg';
 
 describe('Looking for guild filters', () => {
   it('round-trip through the URL', () => {
@@ -72,11 +81,46 @@ describe('listing editor', () => {
 
 describe('words', () => {
   it('words the invite refusals and recency', () => {
-    expect(inviteRefusal('already_invited')).toMatch(/30 days/);
-    expect(inviteRefusal('invite_budget')).toMatch(/20 invites/);
+    expect(inviteRefusal('already_invited')).toEqual({
+      line: 'Already invited. Your guild can invite them again 30 days after the last one.',
+      invited: true,
+    });
+    expect(inviteRefusal('invite_budget')).toEqual({
+      line: "Your guild has sent all 20 of today's invites. More tomorrow.",
+      invited: false,
+    });
+    expect(inviteRefusal('boom').invited).toBe(false);
     const now = new Date('2026-12-09T12:00:00Z');
     expect(activeLine('2026-12-09T08:00:00Z', now)).toBe('Active today');
     expect(activeLine('2026-12-08T08:00:00Z', now)).toBe('Active yesterday');
     expect(activeLine('2026-12-06T08:00:00Z', now)).toBe('Active 3 days ago');
+  });
+
+  it('writes the raid hours in the viewer clock with the end time', () => {
+    const week = [
+      { day: 2, start: '19:30', end: '23:00' },
+      { day: 4, start: '19:30', end: '23:00' },
+    ];
+    expect(nightsHours(week, 'en-US')).toBe('7:30 to 11 pm');
+    expect(nightsHours(week, 'en-GB')).toBe('19:30 to 23:00');
+    expect(nightsHours([{ day: 6, start: '11:00', end: '14:00' }], 'en-US')).toBe('11 am to 2 pm');
+    expect(nightsHours([...week, { day: 6, start: '14:00', end: '18:00' }], 'en-US')).toBe(
+      '7:30 to 11 pm, 2 to 6 pm',
+    );
+    expect(nightsHours([], 'en-US')).toBe('');
+  });
+
+  it('writes the best parse with its unit and fight link', () => {
+    expect(parseLine(null)).toBeNull();
+    expect(
+      parseLine({
+        metric: 'hps',
+        value: 465.4,
+        percentile: 91,
+        encounter: 'Onyxia',
+        report_id: 'abc',
+        fight_index: 4,
+      }),
+    ).toEqual({ percentile: 91, encounter: 'Onyxia', figure: '465 HPS', href: '/reports/abc?fight=4' });
   });
 });

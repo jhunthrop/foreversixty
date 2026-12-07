@@ -1,14 +1,25 @@
 <!-- web/src/components/lfg/PlayerCard.svelte -->
 <!-- One player looking for a guild (design/mocks/leftnav, Looking for guild, without the live
      marker): the class crest, the name in class colour linking to the character page, spec,
-     class and level; faction, realm type and play style; the week they can raid in the viewer's
-     clock beside a Looking tag; their note; when they last updated. An officer of a recruiting
-     guild gets "Invite to apply" (the guild picked when they run several); no one else sees it. -->
+     class and level; faction, realm type and play style; the week they can raid beside its hours
+     in the viewer's clock; their note; their best boss kill (percentile, boss, figure, linked to
+     the fight) and when they last updated. An officer of a recruiting guild gets "Invite to
+     apply" (the guild picked when they run several); no one else sees it. -->
 <script lang="ts">
   import { rulesetLabel } from '../../lib/characters';
-  import { languageName, playStyleLabel, scheduleLine } from '../../lib/guild/directory';
+  import { languageName, playStyleLabel } from '../../lib/guild/directory';
   import { GuildApiError } from '../../lib/guild/api';
-  import { ROLE_LABELS, activeLine, inviteRefusal, type InviteGuild, type LfgPlayer } from '../../lib/lfg';
+  import {
+    ROLE_LABELS,
+    activeLine,
+    inviteRefusal,
+    nightsHours,
+    nightsLabel,
+    parseLine,
+    type InviteGuild,
+    type LfgPlayer,
+  } from '../../lib/lfg';
+  import { parseFigure } from '../../lib/report/format';
   import { SPEC_BY_KEY } from '../../lib/sim/specs';
   import { classDisplayName } from '../../lib/sim/spec-label';
   import { PLATE_SURFACE, classColor } from '../../lib/ui/primitives';
@@ -16,7 +27,6 @@
   import Crest from '../ui/Crest.svelte';
   import Divided from '../ui/Divided.svelte';
   import Select from '../ui/Select.svelte';
-  import Tag from '../ui/Tag.svelte';
   import WeekStrip from '../ui/WeekStrip.svelte';
 
   let {
@@ -52,8 +62,11 @@
       c.item_level === null ? null : `Item level ${c.item_level}`,
     ].filter((f): f is string => f !== null),
   );
-  const when = $derived(scheduleLine(player.availability_local));
   const days = $derived(player.availability_local.map((s) => s.day));
+  const hours = $derived(nightsHours(player.availability_local));
+  const stripLabel = $derived(nightsLabel(player.availability_local));
+  const parse = $derived(parseLine(player.best_parse));
+  const rank = $derived(parse?.percentile == null ? null : parseFigure(parse.percentile));
 
   let guildId = $state('');
   let status = $state<'idle' | 'sending' | 'sent'>('idle');
@@ -69,8 +82,9 @@
       status = 'sent';
       line = 'Invite sent. They hear about it in the app and on Discord.';
     } catch (error) {
-      status = 'idle';
-      line = inviteRefusal(error instanceof GuildApiError ? error.code : '');
+      const refusal = inviteRefusal(error instanceof GuildApiError ? error.code : '');
+      status = refusal.invited ? 'sent' : 'idle';
+      line = refusal.line;
     }
   }
 </script>
@@ -91,13 +105,12 @@
   <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 px-4 text-[13.5px]">
     {#each facts as fact (fact)}<span>{fact}</span>{/each}
   </div>
-  <div class="flex items-end justify-between gap-2.5 px-4 py-3">
-    <WeekStrip {days} label={when === '' ? 'No raid days set' : `Can raid ${when}`} />
-    <Tag tone="success">Looking</Tag>
+  <div class="flex flex-wrap items-end gap-x-3 gap-y-1 px-4 py-3" data-testid="player-card-when">
+    <WeekStrip {days} label={stripLabel} />
+    {#if hours !== ''}
+      <span class="text-text text-[13.5px] leading-[16px] tabular-nums" aria-hidden="true">{hours}</span>
+    {/if}
   </div>
-  {#if when !== ''}
-    <div class="text-text px-4 pb-2 text-[13px]" data-testid="player-card-when">Can raid {when}</div>
-  {/if}
   {#if player.note !== ''}
     <p class="text-text px-4 pb-3 text-[13.5px] leading-[20px] break-words" data-testid="player-card-note">
       {player.note}
@@ -115,7 +128,7 @@
         />
       {/if}
       <Button
-        tone="primary"
+        tone="secondary"
         size="sm"
         disabled={status === 'sent'}
         busy={status === 'sending'}
@@ -127,9 +140,25 @@
   {/if}
   <div class="text-muted mt-auto px-4 pb-2.5 text-[13px]">
     <Divided gap={0}>
-      <div class="flex justify-between gap-2.5">
-        <span>{c.region.toUpperCase()} {rulesetLabel(c.ruleset)}</span>
-        <span>{activeLine(player.updated_at, now)}</span>
+      <div class="flex w-full justify-between gap-2.5">
+        {#if parse !== null}
+          <a
+            class="flex min-w-0 gap-1.5 truncate hover:underline"
+            href={parse.href}
+            data-testid="player-card-parse"
+          >
+            {#if rank !== null}
+              <b style:color={rank.color} aria-label={rank.label}>{rank.text}</b>
+              <span aria-hidden="true">·</span>
+            {/if}
+            <span class="text-text truncate">{parse.encounter}</span>
+            <span aria-hidden="true">·</span>
+            <span class="shrink-0 tabular-nums">{parse.figure}</span>
+          </a>
+        {:else}
+          <span>No boss kills logged</span>
+        {/if}
+        <span class="shrink-0">{activeLine(player.updated_at, now)}</span>
       </div>
     </Divided>
   </div>
