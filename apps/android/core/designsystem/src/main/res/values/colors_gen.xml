@@ -8,7 +8,7 @@
     <color name="fs_hover">#FF241B15</color>
     <color name="fs_line">#FF3D342D</color>
     <color name="fs_kill">#FF7FD48A</color>
-    <!-- color.forever.tealEdge: c: the primary button's edge and Premium (their Subscribe, exactly). -->
+    <!-- color.forever.tealEdge: c: the primary button's edge (the site's primary button, exactly). -->
     <color name="fs_teal_edge">#FF408076</color>
     <!-- color.forever.seal: The flat seal's turquoise (design/assets/brand/seal-flat): Android's notification accent, behind the small icon in FCM's default notification and the app's own builders. -->
     <color name="fs_seal">#FF2C8A9E</color>

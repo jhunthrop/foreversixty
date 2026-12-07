@@ -191,7 +191,7 @@ var ColorForeverCream2 = color.NRGBA{R: 0xFC, G: 0xED, B: 0xCF, A: 0xFF}
 // c: the primary button (their Buy Now).
 var ColorForeverTeal = color.NRGBA{R: 0x0F, G: 0x60, B: 0x64, A: 0xFF}
 
-// c: the primary button's edge and Premium (their Subscribe, exactly).
+// c: the primary button's edge (the site's primary button, exactly).
 var ColorForeverTealEdge = color.NRGBA{R: 0x40, G: 0x80, B: 0x76, A: 0xFF}
 
 // s: the current tab's underline and the chart accent; as --color-selected-mark, every selected,
