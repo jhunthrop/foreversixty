@@ -124,6 +124,10 @@ func (s *Service) signUp(ctx context.Context, cmd SignupCommand, skipUnchanged b
 	if err != nil {
 		return SignupResult{}, err
 	}
+	late, err := s.lateChangeBefore(ctx, raid, cmd, char)
+	if err != nil {
+		return SignupResult{}, err
+	}
 	wrote := true
 	if skipUnchanged {
 		result.Moved, wrote, err = s.Store.UpsertSignupIfChanged(ctx, sg)
@@ -147,14 +151,27 @@ func (s *Service) signUp(ctx context.Context, cmd SignupCommand, skipUnchanged b
 		s.markRaid(ctx, raid.ID)
 	}
 	s.raidActivity(ctx, raid.ID)
-	if cmd.State == SignupOut {
-		s.publishLateChange(ctx, raid, char.CharacterKey, char.Name, time.Now())
+	if late != nil {
+		s.publishLateChange(ctx, raid, *late, time.Now())
 	}
 	if was != nil && *was != cmd.State {
 		s.publishRosterMoved(ctx, raid, char.userID, char.Name, *was, cmd.State)
 	}
 	result.Raid, err = s.signupRaidView(ctx, cmd)
 	return result, err
+}
+
+// lateChangeBefore is the raid.late_change an Out answer may tell, read before the write so it
+// carries the earlier answer; nil for any other answer, or with no events to publish.
+func (s *Service) lateChangeBefore(ctx context.Context, raid Raid, cmd SignupCommand, char raidRosterChar) (*lateChange, error) {
+	if s.Events == nil || cmd.State != SignupOut {
+		return nil, nil
+	}
+	was, err := s.Store.signupState(ctx, raid.ID, char.CharacterKey)
+	if err != nil {
+		return nil, err
+	}
+	return &lateChange{key: char.CharacterKey, name: char.Name, class: char.Class, was: was}, nil
 }
 
 // signupRole is the role a sign-up takes: the asked one, else the role the character's

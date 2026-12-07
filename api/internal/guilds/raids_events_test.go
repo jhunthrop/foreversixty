@@ -79,7 +79,8 @@ func TestRaidEventsReadPlainlyAndThreadPerRaid(t *testing.T) {
 	if posted.Audience.Kind != events.ToGuildMembers || posted.Data["raid_id"] != "9" {
 		t.Fatalf("posted %+v", posted)
 	}
-	if e := raidShortEvent(3, p, reminderLead, unansweredUnknown, false); e.Body != "12 of 40 signed, 24 hours out." || e.Audience.Kind != events.ToGuildOfficers {
+	if e := raidShortEvent(3, p, reminderLead, unansweredUnknown, false); e.Body != "12 of 40 signed, 24 hours out." ||
+		e.Title != "Onyxia's Lair: 28 short" || e.Audience.Kind != events.ToGuildOfficers {
 		t.Fatalf("short %+v", e)
 	}
 	moved := raidChangedEvent(3, p, false)
@@ -92,8 +93,18 @@ func TestRaidEventsReadPlainlyAndThreadPerRaid(t *testing.T) {
 	if raidNudgeEvent(3, p, []int64{1}).DedupeKey == raidNudgeEvent(3, later, []int64{1}).DedupeKey {
 		t.Fatal("a moved raid is not nudged again")
 	}
-	if e := lateChangeEvent(3, p, "k", "Kraggor", 5*time.Hour); e.Body != "Kraggor changed to Out, 5 hours before the start." {
-		t.Fatalf("late %q", e.Body)
+	late := lateChangeEvent(3, p, lateChange{key: "k", name: "Kraggor", class: "warrior", was: SignupIn}, 5*time.Hour)
+	if late.Body != "Kraggor changed to Can't come (was I'm in), 5 hours before the start." || late.Data["class"] != "warrior" ||
+		late.Crest != "warrior" || len(late.Segments) == 0 || late.Segments[0].Class != "warrior" {
+		t.Fatalf("late %+v", late)
+	}
+	if e := lateChangeEvent(3, p, lateChange{key: "k", name: "Kraggor", class: "warrior"}, time.Hour); e.Body != "Kraggor answered Can't come, 1 hour before the start." {
+		t.Fatalf("late without a prior answer %q", e.Body)
+	}
+	// Every raid event carries its start, so the web writes it in the viewer's zone and folds a
+	// raid's rows.
+	if posted.Data["starts_at"] != "2026-11-05T02:00:00Z" || late.Data["starts_at"] != "2026-11-05T02:00:00Z" {
+		t.Fatalf("starts_at %q %q", posted.Data["starts_at"], late.Data["starts_at"])
 	}
 	if e := rosterSetEvent(3, p, 7, SignupBench, time.Unix(1, 0)); e.Body != raidEventCopy.RosterBench || e.Audience.UserIDs[0] != 7 {
 		t.Fatalf("roster %+v", e)
@@ -152,6 +163,35 @@ func TestRaidShortBodyNamesShortRolesAndUnanswered(t *testing.T) {
 				t.Fatalf("body %q, want %q", got, c.want)
 			}
 		})
+	}
+}
+
+// raid.short's title names the worst role gap (top bar spec, section 9 item 7).
+func TestRaidShortTitleNamesTheWorstGap(t *testing.T) {
+	healers := samplePosted()
+	healers.Target = &notify.RoleTarget{Tanks: 2, Healers: 8}
+	healers.Roster = []notify.RosterLine{
+		{Name: "Brakka", Class: "warrior", Spec: "Protection", Role: "tank", State: "in"},
+		{Name: "Mirelle", Class: "priest", Spec: "Holy", Role: "healer", State: "in"},
+	}
+	oneTank := samplePosted()
+	oneTank.Target = &notify.RoleTarget{Tanks: 1}
+	ranged := samplePosted()
+	ranged.Target = &notify.RoleTarget{Ranged: 3}
+	cases := []struct {
+		name string
+		p    notify.RaidPosted
+		want string
+	}{
+		{"the biggest gap, not the first", healers, "Onyxia's Lair: 7 healers short"},
+		{"one", oneTank, "Onyxia's Lair: 1 tank short"},
+		{"ranged has no plural s", ranged, "Onyxia's Lair: 3 ranged short"},
+		{"no target counts the seats", samplePosted(), "Onyxia's Lair: 28 short"},
+	}
+	for _, c := range cases {
+		if got := raidShortEvent(3, c.p, reminderLead, 0, false).Title; got != c.want {
+			t.Errorf("%s: %q, want %q", c.name, got, c.want)
+		}
 	}
 }
 
@@ -336,7 +376,8 @@ func TestAnOutInsideADayTellsTheOfficers(t *testing.T) {
 	w.signup(t, raid.ID, memberKeyA, `{"state":"in"}`)
 	w.signup(t, raid.ID, memberKeyA, `{"state":"out"}`)
 	late := pub.waitFor(t, events.RaidLateChange, 1)[0]
-	if late.Audience.Kind != events.ToGuildOfficers || !strings.HasPrefix(late.Body, "Kraggor changed to Out") {
+	if late.Audience.Kind != events.ToGuildOfficers || !strings.HasPrefix(late.Body, "Kraggor changed to Can't come (was I'm in), ") ||
+		late.Data["class"] != "warrior" {
 		t.Fatalf("late %+v", late)
 	}
 	// A week out, an Out tells nobody.

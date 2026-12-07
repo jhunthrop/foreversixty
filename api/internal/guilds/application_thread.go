@@ -82,6 +82,7 @@ func (s *Service) applicationMessageEvent(g Guild, a Application, m ApplicationM
 		e.Audience = events.Audience{Kind: events.ToGuildOfficers, GuildID: a.GuildID}
 		e.Title = fmt.Sprintf(applicationThreadCopy.ToOfficers, applicantLine(a.Character))
 		e.Link = base + ApplicantPagePath(a.GuildID, a.ID)
+		e.WebLink = ApplicationWebPath(GuildPagePath(g), a.ID)
 	}
 	e.DedupeKey = string(e.Kind) + ":" + strconv.FormatInt(m.ID, 10)
 	return e
