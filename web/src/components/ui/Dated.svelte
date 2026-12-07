@@ -65,6 +65,7 @@
 
 <style>
   .ui-dated {
+    --dated-lane-min: 240px;
     border-bottom: 1px solid var(--color-line-soft);
     scroll-margin-top: 72px;
   }
@@ -181,7 +182,9 @@
     .ui-dated--o,
     .ui-dated-s,
     .ui-dated-o {
-      grid-template-columns: 120px var(--measure-reading) minmax(0, 1fr);
+      /* The page column beside the side nav can be ~1030 px at 1280: the body gives way to keep
+         the lane readable, never the lane to nothing. */
+      grid-template-columns: 120px minmax(0, var(--measure-reading)) minmax(var(--dated-lane-min), 1fr);
       column-gap: var(--gap);
     }
     .ui-dated--o .ui-dated-w {

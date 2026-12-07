@@ -110,19 +110,21 @@
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
+  /* The icon and the "/" hint centre on the field, whatever its height (44 px on a finger). */
   .find-box {
     position: absolute;
     top: 0;
+    bottom: 0;
     left: 11px;
     display: flex;
     align-items: center;
-    height: 40px;
     color: var(--nav-ink-muted);
     pointer-events: none;
   }
   .find kbd {
     position: absolute;
-    top: 11px;
+    top: 50%;
+    translate: 0 -50%;
     right: 10px;
     padding: 0 5px;
     border: 1px solid rgb(255 255 255 / 0.25);
@@ -380,6 +382,8 @@
     .phonebar-brand {
       display: flex;
       flex: 1;
+      /* The whole bar's height: the home link is a 56 px target, not the seal's 34. */
+      align-self: stretch;
       align-items: center;
       gap: 10px;
       min-width: 0;
@@ -448,6 +452,16 @@
     }
     html[data-nav-open] .side {
       transition: transform 180ms ease-out;
+    }
+  }
+
+  /* A finger's target (design system: 44 px minimum hit targets): on a coarse pointer every door,
+     guild sub-page and the lookup clear 44 px, whatever the width or window height. */
+  @media (pointer: coarse) {
+    .door,
+    .subs .door,
+    .find input {
+      height: 44px;
     }
   }
 
