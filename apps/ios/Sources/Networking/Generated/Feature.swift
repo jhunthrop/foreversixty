@@ -16,8 +16,6 @@ public enum Feature: String, CaseIterable, Sendable {
     case talents = "talents"
     /// F7: Push notifications and their settings
     case notifications = "notifications"
-    /// F8: See plans, where the storefront allows a web checkout link
-    case premiumLink = "premium_link"
     /// F12: One search for items, characters, guides and talents, and the item page
     case search = "search"
     /// F14: Home-screen and lock-screen widgets, the raid and server-sim Live Activities, ongoing notifications
@@ -47,7 +45,6 @@ public enum Feature: String, CaseIterable, Sendable {
         case .sims: false
         case .talents: false
         case .notifications: false
-        case .premiumLink: false
         case .search: false
         case .widgets: false
         case .reports: false

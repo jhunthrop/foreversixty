@@ -39,14 +39,6 @@ enum AccountCopy {
         }
     }
 
-    static func consequence(_ consequence: DeletionConsequence) -> String {
-        switch consequence {
-        case .premiumPlan: Copy.sharedAccountDeleteLosePremium
-        case .founderPrice: Copy.sharedAccountDeleteLoseFounder
-        case let .seat(guild): Copy.sharedAccountDeleteLoseSeat(guild: guild)
-        }
-    }
-
     /// The field's label: the account's BattleTag, or the word when it has none.
     static func deletionPrompt(battleTag: String?) -> String {
         Copy.sharedAccountDeleteConfirmLabel(word: DeletionConfirmation.expected(battleTag: battleTag))

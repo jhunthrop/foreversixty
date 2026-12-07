@@ -137,4 +137,12 @@ describe('mobile copy codegen', () => {
     const app = JSON.stringify({ strings: { 'a.bC': 'x', 'a.b.c': 'y' } });
     expect(() => buildCatalog(app)).toThrow(/share the Go name ABC/);
   });
+
+  it("never words a plan: no app string says 'Premium'", () => {
+    const app = JSON.parse(readFileSync('../apps/shared/copy/en.json', 'utf8')).strings as Record<string, unknown>;
+    const offenders = Object.entries(app)
+      .filter(([, value]) => /premium/i.test(JSON.stringify(value)))
+      .map(([key]) => key);
+    expect(offenders).toEqual([]);
+  });
 });

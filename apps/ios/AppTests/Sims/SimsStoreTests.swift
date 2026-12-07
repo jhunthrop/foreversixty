@@ -116,14 +116,14 @@ struct SimsStoreTests {
         #expect(service.reruns.count == 1)
     }
 
-    @Test func runAgain_onALapsedPlan_saysPremium() async throws {
+    @Test func runAgain_atTheDailyCap_saysSo() async throws {
         let service = FakeSimsService()
-        let refusal = try RaidFixture.error("sims.rerun.error-premium-required", status: 402)
+        let refusal = APIError.server(status: 429, body: ErrorBody(code: "sims_daily_cap", message: "Daily cap"), requestID: nil)
         service.rerunAnswer = { _ throws(APIError) in throw refusal }
         let store = store(service)
         await store.load()
         await store.runAgain("b7nf5x1pa3le")
-        #expect(store.rerun["b7nf5x1pa3le"] == .lapsed)
+        #expect(store.rerun["b7nf5x1pa3le"] == .capped)
     }
 
     @Test func markSeen_clearsTheDot() async throws {

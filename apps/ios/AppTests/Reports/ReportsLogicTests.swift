@@ -208,11 +208,10 @@ struct ReportsLogicTests {
 
     // MARK: F10.4 coach
 
-    @Test func coach_asksOnlyWithLogCoachAndAKill() throws {
+    @Test func coach_asksOnlyWithAKill() throws {
         let me = try ReportsTestData.me()
-        #expect(Coach.player(logCoach: true, me: me) == "us/pvp/gorvash")
-        #expect(Coach.player(logCoach: false, me: me) == nil)
-        #expect(Coach.player(logCoach: true, me: try ReportsTestData.meWithoutKill()) == nil)
+        #expect(Coach.player(me: me) == "us/pvp/gorvash")
+        #expect(Coach.player(me: try ReportsTestData.meWithoutKill()) == nil)
     }
 
     @Test func coach_sectionsPresentInOrder() throws {

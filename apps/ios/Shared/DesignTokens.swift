@@ -144,7 +144,7 @@ public enum FSColor {
     public static let cream2 = Color(tokenHex: 0xFCEDCF)
     /// c: the primary button (their Buy Now).
     public static let teal = Color(tokenHex: 0x0F6064)
-    /// c: the primary button's edge and Premium (their Subscribe, exactly).
+    /// c: the primary button's edge (the site's primary button, exactly).
     public static let tealEdge = Color(tokenHex: 0x408076)
     /// s: the current tab's underline and the chart accent; as --color-selected-mark, every
     /// selected, current and own mark (the bar, the underline, the Yours tag's edge).

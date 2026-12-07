@@ -39,7 +39,6 @@ struct ProfileMenuSummary: Equatable {
     struct AccountFacts: Equatable {
         /// The groups the player gets, each on or off (`GET /v1/me/notifications`); nil until loaded.
         var notifications: [NotificationGroupsSummary.Row]?
-        var plan: String?
         var devices: Int?
         var offlineBytes: Int64?
         /// The newest signed-in device's name, for `3 signed in · newest iPhone 17`.
@@ -94,8 +93,6 @@ struct ProfileMenuSummary: Equatable {
         switch destination {
         case .notifications:
             Row(destination: destination, title: Copy.menuNotifications, line: notificationsLine(facts.notifications))
-        case .plan:
-            Row(destination: destination, title: Copy.menuPlan, line: facts.plan ?? "")
         case .devices:
             Row(destination: destination, title: Copy.menuDevices, line: devicesLine(facts.devices, newest: facts.newestDevice))
         case .offlineData:

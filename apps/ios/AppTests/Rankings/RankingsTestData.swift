@@ -39,9 +39,9 @@ enum RankingsTestData {
     )
 
     /// The signed-in account on the board: Lightningbolltz and its alt Sparkwick.
-    static func account(history: Bool = false) -> RankingsAccount {
+    static func account() -> RankingsAccount {
         RankingsAccount(
-            signedIn: true, characterKeys: ["us/normal/lightningbolltz", "us/normal/sparkwick"], current: lightning, history: history
+            signedIn: true, characterKeys: ["us/normal/lightningbolltz", "us/normal/sparkwick"], current: lightning
         )
     }
 

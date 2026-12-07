@@ -22,7 +22,6 @@ struct AppConfigStoreTests {
             #expect(config.isEnabled(feature) == feature.bundledDefault)
         }
         #expect(config.requiresUpdate(version: "0.0.1") == false)
-        #expect(config.mayLinkToWebCheckout(storefront: "US") == false)
     }
 
     @Test("the API's answer switches features, and a key it leaves out keeps the default")
@@ -32,8 +31,6 @@ struct AppConfigStoreTests {
         #expect(config.isEnabled(.raids))
         #expect(config.isEnabled(.signIn) == false)
         #expect(config.isEnabled(.sims) == Feature.sims.bundledDefault)
-        #expect(config.mayLinkToWebCheckout(storefront: "us"))
-        #expect(config.mayLinkToWebCheckout(storefront: "DE") == false)
     }
 
     @Test("the answer is cached, so the next launch reads it offline")

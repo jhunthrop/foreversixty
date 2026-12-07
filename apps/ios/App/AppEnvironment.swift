@@ -17,8 +17,6 @@ struct AppEnvironment {
     let session: SessionStore
     /// This build's version and build number (apps/VERSION, lane P2); You's version line reads it.
     let identity: ClientIdentity
-    /// Lane F8: whether See plans may link to web checkout here (decision P, fail closed).
-    let plansLink: PlansLink
     /// Lane F12: the site's static files on this phone, per build (spec Wave 3 §14), shared by
     /// the tooltip, search and the item page; F9 and F15 reuse it. Cleared at sign-out.
     let staticData: StaticDataStore
@@ -37,8 +35,7 @@ struct AppEnvironment {
         updateGate: UpdateGate = UpdateGate(),
         bundle: Bundle = .main,
         configCache: any AppConfigCache = UserDefaultsAppConfigCache(),
-        account: AccountStorage = .device,
-        storefront: any StorefrontReading = StorefrontLaunch.reader
+        account: AccountStorage = .device
     ) {
         let sessionTokens = SessionTokenSource(tokens)
         self.identity = identity
@@ -55,9 +52,6 @@ struct AppEnvironment {
         self.staticData = staticData
         self.searchIndex = SearchIndexReader(store: staticData)
         let recentSearches = UserDefaultsRecentSearches()
-        self.plansLink = PlansLink(appConfig: appConfig, storefront: storefront) {
-            appConfig.isAvailable(.premiumLink, mode: mode, isDebugBuild: Self.isDebugBuild)
-        }
         let widgets = WidgetRefresher(
             calls: LiveWidgetCalls(client: client),
             iconBuild: { appConfig.current?.activeBuild ?? BundledBuild.read() },

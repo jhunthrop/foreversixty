@@ -63,14 +63,12 @@ struct SignedOutPanel: View {
 }
 
 /// The menu's Settings (flows spec 3, F10): the account rows the You tab had (characters, Discord,
-/// plan, devices, live surfaces, calendar, offline data, help, about, sign out, delete account),
+/// devices, live surfaces, calendar, offline data, help, about, sign out, delete account),
 /// pushed under the tab the menu was opened on. Signed out the menu has no Settings row.
 struct SettingsScreen: View {
     let session: SessionStore
     /// You's version line and About's version (`AccountCopy.version`).
     let version: String
-    /// Lane F8: See plans and Manage billing, where the store allows them.
-    let plansLink: PlansLink
     /// Lane F14: whether the widgets switch is on, so Settings lists Live surfaces.
     var liveSurfaces = false
     /// Lane F14: the Live Activities redraw when a switch changes.
@@ -85,32 +83,30 @@ struct SettingsScreen: View {
         if let me = session.phase.me {
             let summary = YouSummary(me: me, current: session.currentCharacter, deviceCount: deviceCount, version: version)
             YouView(
-                summary: summary, mayLink: plansLink.mayLink, showsLiveSurfaces: liveSurfaces, showsCalendar: calendar != nil,
+                summary: summary, showsLiveSurfaces: liveSurfaces, showsCalendar: calendar != nil,
                 showsOfflineData: offlineData != nil
             ) {
                 Task { await session.signOut() }
             }
             .navigationDestination(for: YouRoute.self) { route in
                 AccountRouteScreen(
-                    route: route, me: me, summary: summary, session: session, plansLink: plansLink,
+                    route: route, me: me, summary: summary, session: session,
                     onLiveSettingsChange: onLiveSettingsChange, calendar: calendar, offlineData: offlineData
                 ) { deviceCount = $0 }
             }
             .task { deviceCount = (try? await session.devices())?.count }
-            .task { await plansLink.resolve() }
         } else {
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity).background(FSColor.bg)
         }
     }
 }
 
-/// One account screen, by route: Settings' rows and the menu's Plan, Devices and Offline data.
+/// One account screen, by route: Settings' rows and the menu's Devices and Offline data.
 struct AccountRouteScreen: View {
     let route: YouRoute
     let me: Me
     let summary: YouSummary
     let session: SessionStore
-    let plansLink: PlansLink
     var onLiveSettingsChange: () -> Void = {}
     var calendar: (extras: GuildExtrasDependencies, sync: CalendarSyncController)?
     var offlineData: (@MainActor () -> OfflineDataModel)?
@@ -118,12 +114,11 @@ struct AccountRouteScreen: View {
 
     var body: some View {
         switch route {
-        case .plan: PlanView(plan: summary.plan, mayLink: plansLink.mayLink)
         case .devices: DevicesScreen(session: session, onCountChange: onDevices)
         case .deleteAccount: DeleteAccountScreen(session: session)
         case .about: AboutView(version: summary.version)
         case .liveSurfaces:
-            LiveSurfacesScreen(showsSim: me.entitlements.serverSims, onChange: onLiveSettingsChange)
+            LiveSurfacesScreen(showsSim: true, onChange: onLiveSettingsChange)
         case .calendar:
             if let calendar {
                 CalendarRoute(extras: calendar.extras, sync: calendar.sync, account: String(me.user.id))

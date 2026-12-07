@@ -27,14 +27,14 @@ enum AppTab: String, CaseIterable, Identifiable {
 /// the menu was opened on.
 enum MenuDestination: String, Hashable, Identifiable, CaseIterable {
     case guides, tiers, patchNotes, sims, reports, planner, rankings
-    case notifications, plan, devices, offlineData, settings
+    case notifications, devices, offlineData, settings
 
     var id: String { rawValue }
 
     /// The tools a signed-out visitor can use.
     static let signedOutTools: [MenuDestination] = [.guides, .tiers, .patchNotes, .planner, .rankings]
     static let tools: [MenuDestination] = [.guides, .tiers, .patchNotes, .sims, .reports, .planner, .rankings]
-    static let account: [MenuDestination] = [.notifications, .plan, .devices, .offlineData, .settings]
+    static let account: [MenuDestination] = [.notifications, .devices, .offlineData, .settings]
 }
 
 /// The shell's state: the selected tab, the profile menu, and what the menu pushed on each tab.

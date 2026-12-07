@@ -49,12 +49,6 @@ struct SimsLogicTests {
         #expect(!ServerRuns.visible(Array(many.prefix(5))).hasMore)
     }
 
-    @Test func section_showsForPremiumOrOldServerRows() throws {
-        #expect(ServerRuns.showsSection(entitled: true, serverRows: []))
-        #expect(ServerRuns.showsSection(entitled: false, serverRows: try rows()))
-        #expect(!ServerRuns.showsSection(entitled: false, serverRows: []))
-    }
-
     @Test func poll_asksOnlyAboutRunsInFlight() throws {
         #expect(ServerRuns.inFlightIDs(try rows(), now: Self.now) == ["q8wd2c9vh4tz"])
     }
@@ -68,8 +62,8 @@ struct SimsLogicTests {
         #expect(!ServerRuns.hasEnded(plain))
     }
 
-    @Test func rerun_402IsALapsedPlan() throws {
-        #expect(RerunStatus.refused(try RaidFixture.error("sims.rerun.error-premium-required", status: 402)) == .lapsed)
+    @Test func rerun_429DailyCapIsCapped() throws {
+        #expect(RerunStatus.refused(.server(status: 429, body: ErrorBody(code: "sims_daily_cap", message: "Daily cap"), requestID: nil)) == .capped)
         #expect(RerunStatus.refused(try RaidFixture.error("sims.rerun.error-not-found", status: 404)) == .failed)
         #expect(RerunStatus.refused(.transport("offline")) == .failed)
         #expect(RerunStatus.pending.isLocked && RerunStatus.started.isLocked && !RerunStatus.failed.isLocked)

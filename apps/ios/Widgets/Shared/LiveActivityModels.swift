@@ -66,7 +66,7 @@ extension RaidActivityAttributes.ContentState {
     var targetDate: Date { inviteDate ?? startDate }
 }
 
-/// A server sim's Live Activity (spec §5.6; fixture surface.live-sim-update.apns). Premium only:
+/// A server sim's Live Activity (spec §5.6; fixture surface.live-sim-update.apns).
 /// it exists only for a server run, which needs `server_sims`.
 struct SimActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable, Sendable {

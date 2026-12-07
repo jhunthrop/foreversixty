@@ -85,9 +85,9 @@ final class LiveActivityController {
     // MARK: Sim
 
     /// Follows the in-flight server runs the sims poll knows: one activity each, updated at most
-    /// every 15 seconds, `Finished` (an hour) or `Failed` at the end. Only for `server_sims`.
-    func syncSims(_ runs: [SimLiveRun], entitled: Bool) async {
-        guard entitled, settings.simProgress else { return }
+    /// every 15 seconds, `Finished` (an hour) or `Failed` at the end.
+    func syncSims(_ runs: [SimLiveRun]) async {
+        guard settings.simProgress else { return }
         let running = SimActivities.runningIDs()
         for run in runs {
             let stale = now().addingTimeInterval(Self.simUpdateEvery * 4)

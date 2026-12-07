@@ -2015,17 +2015,6 @@
         }
       }
     },
-    "coach.premium": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium"
-          }
-        }
-      }
-    },
     "coach.preparing": {
       "extractionState": "manual",
       "localizations": {
@@ -8514,17 +8503,6 @@
         }
       }
     },
-    "menu.plan": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan"
-          }
-        }
-      }
-    },
     "menu.planner": {
       "extractionState": "manual",
       "localizations": {
@@ -9182,17 +9160,6 @@
         }
       }
     },
-    "notif.event.billingFailed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Payment failed"
-          }
-        }
-      }
-    },
     "notif.event.bisChanged": {
       "extractionState": "manual",
       "localizations": {
@@ -9266,17 +9233,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phase and raid dates"
-          }
-        }
-      }
-    },
-    "notif.event.premiumSeat": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium seat from your guild"
           }
         }
       }
@@ -10287,63 +10243,6 @@
         }
       }
     },
-    "plan.a11y.free": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan, Free"
-          }
-        }
-      }
-    },
-    "plan.a11y.manage": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manage billing on foreversixty.gg, opens in browser"
-          }
-        }
-      }
-    },
-    "plan.a11y.row": {
-      "comment": "Arguments: 1 line (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan, %1$@"
-          }
-        }
-      }
-    },
-    "plan.a11y.rowFounder": {
-      "comment": "Arguments: 1 line (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan, %1$@, Founder"
-          }
-        }
-      }
-    },
-    "plan.a11y.seePlans": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan, Free, See plans, opens in browser"
-          }
-        }
-      }
-    },
     "plan.a11yCell": {
       "comment": "Arguments: 1 name (string), 2 n (int), 3 max (int)",
       "extractionState": "manual",
@@ -10701,139 +10600,6 @@
         }
       }
     },
-    "plan.ends": {
-      "comment": "Arguments: 1 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium · ends %1$@"
-          }
-        }
-      }
-    },
-    "plan.feature.coach": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coach: what to fix first after every logged raid."
-          }
-        }
-      }
-    },
-    "plan.feature.discord": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Discord message when a sim or log is done."
-          }
-        }
-      }
-    },
-    "plan.feature.history": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Forever Score and boss parses over time."
-          }
-        }
-      }
-    },
-    "plan.feature.serverSims": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Server sims finish with the tab closed."
-          }
-        }
-      }
-    },
-    "plan.feature.supporter": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Supporter mark on your characters and roster."
-          }
-        }
-      }
-    },
-    "plan.founder": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Founder"
-          }
-        }
-      }
-    },
-    "plan.founderNote": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Founder price, kept while your plan stays active."
-          }
-        }
-      }
-    },
-    "plan.freeForAll": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raid sign-ups, best in slot, talents and your character are free for everyone, in the app and on the web."
-          }
-        }
-      }
-    },
-    "plan.given.grantNoEnd": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Given by Forever Sixty. Nothing is billed to you."
-          }
-        }
-      }
-    },
-    "plan.given.grantUntil": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Given by Forever Sixty. It ends on its own; nothing is billed to you."
-          }
-        }
-      }
-    },
-    "plan.includes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What your plan includes"
-          }
-        }
-      }
-    },
     "plan.left": {
       "comment": "Arguments: 1 n (int)",
       "extractionState": "manual",
@@ -10881,65 +10647,6 @@
         }
       }
     },
-    "plan.line.endsThenSeat": {
-      "comment": "Arguments: 1 date (string), 2 guild (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium · ends %1$@ · then a seat from %2$@"
-          }
-        }
-      }
-    },
-    "plan.line.grantNoEnd": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium · granted, no end date"
-          }
-        }
-      }
-    },
-    "plan.line.grantUntil": {
-      "comment": "Arguments: 1 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium · granted until %1$@"
-          }
-        }
-      }
-    },
-    "plan.line.renewsPrice": {
-      "comment": "Arguments: 1 date (string), 2 price (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium · renews %1$@ · %2$@"
-          }
-        }
-      }
-    },
-    "plan.line.seat": {
-      "comment": "Arguments: 1 guild (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium · a seat from %1$@"
-          }
-        }
-      }
-    },
     "plan.loadedNote": {
       "comment": "Arguments: 1 band (string)",
       "extractionState": "manual",
@@ -10948,28 +10655,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loaded the %1$@ build. The order shown is one way to level into it: the main tree first, each talent as soon as its row opens."
-          }
-        }
-      }
-    },
-    "plan.manage": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manage billing on foreversixty.gg"
-          }
-        }
-      }
-    },
-    "plan.managedOnWeb": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Billing is managed on foreversixty.gg."
           }
         }
       }
@@ -11003,41 +10688,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plan a build"
-          }
-        }
-      }
-    },
-    "plan.premium": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium"
-          }
-        }
-      }
-    },
-    "plan.price.monthly": {
-      "comment": "Arguments: 1 amount (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ a month"
-          }
-        }
-      }
-    },
-    "plan.price.yearly": {
-      "comment": "Arguments: 1 amount (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ a year"
           }
         }
       }
@@ -11215,18 +10865,6 @@
         }
       }
     },
-    "plan.renews": {
-      "comment": "Arguments: 1 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premium · renews %1$@"
-          }
-        }
-      }
-    },
     "plan.reset": {
       "extractionState": "manual",
       "localizations": {
@@ -11257,18 +10895,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear"
-          }
-        }
-      }
-    },
-    "plan.seatGivenBy": {
-      "comment": "Arguments: 1 name (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Given by %1$@. It lasts while the guild's plan does; nothing is billed to you."
           }
         }
       }
@@ -11617,17 +11243,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mention in Discord"
-          }
-        }
-      }
-    },
-    "push.action.openBilling": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open billing"
           }
         }
       }
@@ -19909,6 +19524,17 @@
         }
       }
     },
+    "sims.dailyCap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've reached today's sim limit. Try again tomorrow."
+          }
+        }
+      }
+    },
     "sims.empty": {
       "extractionState": "manual",
       "localizations": {
@@ -20021,28 +19647,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finished %1$@"
-          }
-        }
-      }
-    },
-    "sims.footer.free": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start a sim on foreversixty.gg/sim and it shows here."
-          }
-        }
-      }
-    },
-    "sims.footer.premium": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start a sim on foreversixty.gg/sim. Server runs keep going after you close the app."
           }
         }
       }
@@ -20165,17 +19769,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Older finished runs are in Your sims below."
-          }
-        }
-      }
-    },
-    "sims.premiumLine": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Server sims are part of Premium."
           }
         }
       }
@@ -22391,28 +21984,6 @@
         }
       }
     },
-    "you.plan": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan"
-          }
-        }
-      }
-    },
-    "you.plan.free": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Free"
-          }
-        }
-      }
-    },
     "you.privacy": {
       "extractionState": "manual",
       "localizations": {
@@ -22420,17 +21991,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy"
-          }
-        }
-      }
-    },
-    "you.seePlans": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See plans"
           }
         }
       }

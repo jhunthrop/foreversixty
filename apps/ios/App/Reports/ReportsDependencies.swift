@@ -35,16 +35,13 @@ struct ReportsAccount: Equatable, Sendable {
     let signedIn: Bool
     let characters: [AccountCharacter]
     let currentClass: String?
-    /// `entitlements.log_coach`.
-    let logCoach: Bool
 
-    static let signedOut = ReportsAccount(signedIn: false, characters: [], currentClass: nil, logCoach: false)
+    static let signedOut = ReportsAccount(signedIn: false, characters: [], currentClass: nil)
 
     static func of(_ me: Me?, current: AccountCharacter?) -> ReportsAccount {
         guard let me else { return .signedOut }
         return ReportsAccount(
-            signedIn: true, characters: me.characters, currentClass: current?.className,
-            logCoach: me.entitlements.logCoach
+            signedIn: true, characters: me.characters, currentClass: current?.className
         )
     }
 }

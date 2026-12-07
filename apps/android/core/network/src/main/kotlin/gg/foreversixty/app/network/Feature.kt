@@ -17,8 +17,6 @@ enum class Feature(val key: String, val bundledDefault: Boolean) {
     Talents("talents", false),
     /** F7: Push notifications and their settings */
     Notifications("notifications", false),
-    /** F8: See plans, where the storefront allows a web checkout link */
-    PremiumLink("premium_link", false),
     /** F12: One search for items, characters, guides and talents, and the item page */
     Search("search", false),
     /** F14: Home-screen and lock-screen widgets, the raid and server-sim Live Activities, ongoing notifications */

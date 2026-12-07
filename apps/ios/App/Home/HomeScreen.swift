@@ -79,7 +79,6 @@ struct HomeTab: View {
         } else if let me, let character {
             HomeCharacterScreen(
                 character: HomeCharacter(character),
-                serverSims: me.entitlements.serverSims,
                 reportsAccount: ReportsAccount.of(me, current: character),
                 rankingsAccount: RankingsAccount.of(me, current: character),
                 dependencies: dependencies,
@@ -130,9 +129,7 @@ struct HomeTab: View {
 /// Home for one character: the answer and the item sheet.
 struct HomeCharacterScreen: View {
     let character: HomeCharacter
-    /// `entitlements.server_sims`, for Sims' Server runs section (lane F5).
-    let serverSims: Bool
-    /// Lane F10: who reads Your reports (crests, the coach card's `log_coach`).
+    /// Lane F10: who reads Your reports (crests, the coach card).
     let reportsAccount: ReportsAccount
     /// Lane F11: who reads Rankings (the aim, your row, the `You` tags, Parse history).
     let rankingsAccount: RankingsAccount
@@ -156,7 +153,6 @@ struct HomeCharacterScreen: View {
 
     init(
         character: HomeCharacter,
-        serverSims: Bool = false,
         reportsAccount: ReportsAccount = .signedOut,
         rankingsAccount: RankingsAccount = .signedOut,
         dependencies: HomeDependencies,
@@ -165,7 +161,6 @@ struct HomeCharacterScreen: View {
     ) {
         self.open = open
         self.character = character
-        self.serverSims = serverSims
         self.reportsAccount = reportsAccount
         self.rankingsAccount = rankingsAccount
         self.dependencies = dependencies
@@ -286,7 +281,7 @@ struct HomeCharacterScreen: View {
     @ViewBuilder
     private var sims: some View {
         if let deps = dependencies.sims, let simsRouter {
-            SimsScreen(dependencies: deps, entitled: serverSims, router: simsRouter)
+            SimsScreen(dependencies: deps, router: simsRouter)
         }
     }
 

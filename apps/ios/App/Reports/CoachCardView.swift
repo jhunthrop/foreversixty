@@ -2,7 +2,7 @@ import DesignSystem
 import Models
 import SwiftUI
 
-/// F10.4, Premium only: the night's review printed as given, or the coach's own busy and error words.
+/// F10.4: the night's review printed as given, or the coach's own busy and error words.
 struct CoachCard: View {
     let state: CoachState
     let clock: ReportsClock
@@ -31,17 +31,7 @@ struct CoachCard: View {
     }
 
     private func head(_ review: CoachReview) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .firstTextBaseline) {
-                title(review)
-                Spacer(minLength: 8)
-                TagView(text: Copy.coachPremium, color: FSColor.gold)
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                TagView(text: Copy.coachPremium, color: FSColor.gold)
-                title(review)
-            }
-        }
+        title(review)
     }
 
     private func title(_ review: CoachReview) -> some View {
