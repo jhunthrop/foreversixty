@@ -1891,7 +1891,7 @@ components:
       description: >-
         A guild the account belongs to (Go auth.Guild). can lists what you may do there: draw a
         control exactly when its word is present, never from the rank.
-      required: [id, region, ruleset, name, verified, verified_count, can, crest_url, faction, roster_count, claim, verify, covered, subscribe]
+      required: [id, region, ruleset, name, verified, verified_count, can, crest_url, faction, roster_count, claim, verify]
       properties:
         id: { type: integer, format: int64 }
         region: { type: string }
@@ -1905,8 +1905,6 @@ components:
         roster_count: { type: [integer, "null"] }
         claim: { $ref: '#/components/schemas/OpenObject', description: Go auth.GuildClaimView. }
         verify: { $ref: '#/components/schemas/OpenObject', description: Go auth.GuildVerifyView. }
-        covered: { $ref: '#/components/schemas/OpenObject', description: Go auth.GuildCoveredView. }
-        subscribe: { $ref: '#/components/schemas/OpenObject', description: Go auth.GuildSubscribeView. }
         rank: { type: string }
         consent: { type: string }
         plan: { $ref: '#/components/schemas/GuildPlan' }

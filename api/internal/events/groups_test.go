@@ -39,7 +39,7 @@ func TestGroupsMatchTheAppsSettings(t *testing.T) {
 		GroupLadder:  {GuildSimPassed},
 		GroupTiers:   {TierMoved},
 		GroupOfficer: {RosterPending, RaidShort, RaidLateChange, GuildApplicant, ApplicationMessageOfficer},
-		GroupAccount: {CharacterLinked, GuildApproved, ApplicationMessage},
+		GroupAccount: {CharacterLinked, GuildApproved, ApplicationMessage, LfgInvite},
 	}
 	for g, want := range cases {
 		if got := KindsOf(g); !slices.Equal(got, want) {

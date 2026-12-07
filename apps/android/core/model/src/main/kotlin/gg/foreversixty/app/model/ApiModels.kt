@@ -62,10 +62,6 @@ data class AccountGuild(
     @SerialName("claim") val claim: JsonElement? = null,
     /** Go auth.GuildVerifyView. */
     @SerialName("verify") val verify: JsonElement? = null,
-    /** Go auth.GuildCoveredView. */
-    @SerialName("covered") val covered: JsonElement? = null,
-    /** Go auth.GuildSubscribeView. */
-    @SerialName("subscribe") val subscribe: JsonElement? = null,
     @SerialName("rank") val rank: String? = null,
     @SerialName("consent") val consent: String? = null,
     @SerialName("plan") val plan: GuildPlan? = null,

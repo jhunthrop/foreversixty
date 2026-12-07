@@ -125,10 +125,6 @@ public struct AccountGuild: Codable, Sendable, Equatable {
     public let claim: JSONValue?
     /// Go auth.GuildVerifyView.
     public let verify: JSONValue?
-    /// Go auth.GuildCoveredView.
-    public let covered: JSONValue?
-    /// Go auth.GuildSubscribeView.
-    public let subscribe: JSONValue?
     public let rank: String?
     public let consent: String?
     public let plan: GuildPlan?
@@ -148,8 +144,6 @@ public struct AccountGuild: Codable, Sendable, Equatable {
         rosterCount: Int? = nil,
         claim: JSONValue? = nil,
         verify: JSONValue? = nil,
-        covered: JSONValue? = nil,
-        subscribe: JSONValue? = nil,
         rank: String? = nil,
         consent: String? = nil,
         plan: GuildPlan? = nil,
@@ -168,8 +162,6 @@ public struct AccountGuild: Codable, Sendable, Equatable {
         self.rosterCount = rosterCount
         self.claim = claim
         self.verify = verify
-        self.covered = covered
-        self.subscribe = subscribe
         self.rank = rank
         self.consent = consent
         self.plan = plan
@@ -191,8 +183,6 @@ public struct AccountGuild: Codable, Sendable, Equatable {
         rosterCount = try c.decodeIfPresent(Int.self, forKey: .rosterCount)
         claim = try c.decodeIfPresent(JSONValue.self, forKey: .claim)
         verify = try c.decodeIfPresent(JSONValue.self, forKey: .verify)
-        covered = try c.decodeIfPresent(JSONValue.self, forKey: .covered)
-        subscribe = try c.decodeIfPresent(JSONValue.self, forKey: .subscribe)
         rank = try c.decodeIfPresent(String.self, forKey: .rank)
         consent = try c.decodeIfPresent(String.self, forKey: .consent)
         plan = try c.decodeIfPresent(GuildPlan.self, forKey: .plan)

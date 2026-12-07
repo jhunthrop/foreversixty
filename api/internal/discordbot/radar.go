@@ -10,6 +10,7 @@ import (
 	"context"
 	"strconv"
 
+	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/lfg"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
@@ -19,11 +20,11 @@ import (
 var radarCopy = struct {
 	Author, Level, Role, Availability, Footer string
 }{
-	Author:       "Recruitment Radar · looking for a guild",
-	Level:        "Level",
-	Role:         "Role",
-	Availability: "Can raid (your guild's time)",
-	Footer:       "Fits {Guild}. Invite them from Looking for guild.",
+	Author:       copygen.DiscordRadarAuthor,
+	Level:        copygen.DiscordRadarLevel,
+	Role:         copygen.DiscordRadarRole,
+	Availability: copygen.DiscordRadarAvailability,
+	Footer:       copygen.DiscordRadarFooter,
 }
 
 // maxRadarNoteRunes bounds the player's note on the card (the listing holds at most 300).

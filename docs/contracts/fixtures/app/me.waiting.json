@@ -106,9 +106,7 @@
         "faction": "horde",
         "roster_count": 24,
         "claim": null,
-        "verify": null,
-        "covered": null,
-        "subscribe": null
+        "verify": null
       }
     ],
     "user": {

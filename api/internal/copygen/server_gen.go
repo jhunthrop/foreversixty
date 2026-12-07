@@ -443,6 +443,21 @@ const DiscordBandLabelsP1 = "level 60 Phase 1 raid"
 // DiscordLookupPointsWord is discord.lookup.pointsWord: points
 const DiscordLookupPointsWord = "points"
 
+// DiscordRadarAuthor is discord.radar.author: Recruitment Radar · looking for a guild
+const DiscordRadarAuthor = "Recruitment Radar · looking for a guild"
+
+// DiscordRadarLevel is discord.radar.level: Level
+const DiscordRadarLevel = "Level"
+
+// DiscordRadarRole is discord.radar.role: Role
+const DiscordRadarRole = "Role"
+
+// DiscordRadarAvailability is discord.radar.availability: Can raid (your guild's time)
+const DiscordRadarAvailability = "Can raid (your guild's time)"
+
+// DiscordRadarFooter is discord.radar.footer: Fits {Guild}. Invite them from Looking for guild.
+const DiscordRadarFooter = "Fits {Guild}. Invite them from Looking for guild."
+
 // DiscordOfficerReportPrefix is discord.officer.reportPrefix: Report:
 const DiscordOfficerReportPrefix = "Report: "
 
