@@ -59,6 +59,12 @@ type Guild struct {
 	// CrestKey is the R2 object key of this guild's uploaded crest (crest.go), nil
 	// when none is set - the header then falls back to the faction emblem.
 	CrestKey *string
+	// HeaderKey is the R2 key of the guild's header image (header.go), nil when none is set;
+	// Tag the guild's 2 to 5 character tag. Both show only at SupportLevel >= HeaderMinLevel.
+	HeaderKey *string
+	Tag       *string
+	// SupportLevel is the guild's effective support level (support package), 0 to 3.
+	SupportLevel int
 }
 
 // pendingActive reports whether g carries a claim pending within the
@@ -123,11 +129,12 @@ func (s *Store) getGuild(ctx context.Context, id int64) (Guild, error) {
 		`select id, region, ruleset, name, default_visibility, claimed_by, claimed_at, claim_pending_by,
 		        claim_requested_at, claim_contested_at, claim_contested_by, claim_reopened_at,
 		        officer_max_rank_index, raider_rank_indexes, invite_token_rotated_at, invite_rotated_by, faction,
-		        crest_key
+		        crest_key, header_key, tag, support_level
 		 from guilds where id = $1`, id).
 		Scan(&g.ID, &g.Region, &g.Ruleset, &g.Name, &g.DefaultVisibility, &g.ClaimedBy, &g.ClaimedAt,
 			&g.ClaimPendingBy, &g.ClaimRequestedAt, &g.ClaimContestedAt, &g.ClaimContestedBy, &g.ClaimReopenedAt,
-			&g.OfficerMaxRankIndex, &g.RaiderRankIndexes, &g.InviteTokenRotatedAt, &g.InviteRotatedBy, &g.Faction, &g.CrestKey)
+			&g.OfficerMaxRankIndex, &g.RaiderRankIndexes, &g.InviteTokenRotatedAt, &g.InviteRotatedBy, &g.Faction, &g.CrestKey,
+			&g.HeaderKey, &g.Tag, &g.SupportLevel)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Guild{}, ErrNotFound
 	}

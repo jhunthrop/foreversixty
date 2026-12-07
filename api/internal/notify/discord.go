@@ -39,6 +39,9 @@ type Embed struct {
 	AuthorIcon string
 	// Thumbnail is an absolute image URL; empty omits it.
 	Thumbnail string
+	// Image is the embed's large image, an absolute URL (a supported guild's header on its raid
+	// posts); empty omits it.
+	Image string
 	// Timestamp is the moment the event finished; the zero time omits it.
 	Timestamp time.Time
 	// Color is the embed's side stripe; zero omits it.
@@ -141,6 +144,7 @@ type embedJSON struct {
 	Footer      *footerJSON `json:"footer,omitempty"`
 	Author      *authorJSON `json:"author,omitempty"`
 	Thumbnail   *imageJSON  `json:"thumbnail,omitempty"`
+	Image       *imageJSON  `json:"image,omitempty"`
 	Timestamp   string      `json:"timestamp,omitempty"`
 	Color       int         `json:"color,omitempty"`
 }
@@ -206,6 +210,9 @@ func (e Embed) wire() embedJSON {
 	out := embedJSON{Title: e.Title, Description: e.Description, URL: e.URL, Color: e.Color}
 	if e.Thumbnail != "" {
 		out.Thumbnail = &imageJSON{URL: e.Thumbnail}
+	}
+	if e.Image != "" {
+		out.Image = &imageJSON{URL: e.Image}
 	}
 	if !e.Timestamp.IsZero() {
 		out.Timestamp = e.Timestamp.UTC().Format(time.RFC3339)
