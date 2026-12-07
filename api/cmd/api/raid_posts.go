@@ -18,7 +18,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/discordbot"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/events"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
@@ -102,18 +101,18 @@ func newRaidPostsServices(cfg config.Config, pool *pgxpool.Pool, log *slog.Logge
 	if err != nil {
 		return raidPostsServices{}, fmt.Errorf("trees: %w", err)
 	}
-	entStore := &entitlements.Store{Pool: pool}
+
 	guildStore, err := newGuildStore(cfg, pool, treeData, log)
 	if err != nil {
 		return raidPostsServices{}, err
 	}
 	guildService := &guilds.Service{
-		Store:    guildStore,
-		Accounts: &auth.Store{Pool: pool, Log: log}, Supporters: entStore, Entitlements: entStore,
+		Store:         guildStore,
+		Accounts:      &auth.Store{Pool: pool, Log: log},
 		PublicBaseURL: cfg.PublicBaseURL, Log: log,
 	}
 	deps := server.Deps{Guilds: guildService}
-	if n := newNotifyService(cfg, pool, entStore, log); n != nil {
+	if n := newNotifyService(cfg, pool, log); n != nil {
 		deps.Notify = n
 		wireGuildRaidChannel(n, guildService)
 	}

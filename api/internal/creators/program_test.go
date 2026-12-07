@@ -51,7 +51,7 @@ func TestAttributionFirstTouchWindowAndSelf(t *testing.T) {
 	if ok, _ := h.svc.Store.AttributeLink(ctx, self, a.Slug, signup.Add(-time.Hour)); !ok {
 		t.Fatal("setup: the account should count before it is bound")
 	}
-	if err := h.svc.bind(ctx, a.ID, self); err != nil {
+	if err := h.svc.Store.Bind(ctx, a.ID, self); err != nil {
 		t.Fatal(err)
 	}
 	if _, ok, _ := h.svc.Store.PlayerCreator(ctx, self); ok {
@@ -274,7 +274,8 @@ func formatInt(n int64) string {
 	return string(b)
 }
 
-func TestCreatorPremiumGrantAndItsEnd(t *testing.T) {
+// TestCreatorInviteIsSingleUse: an invite binds one account, and a used one is refused.
+func TestCreatorInviteIsSingleUse(t *testing.T) {
 	h := newHarness(t)
 	ctx := context.Background()
 	c := h.creator("grimbrew", "2026-11-08")
@@ -290,37 +291,10 @@ func TestCreatorPremiumGrantAndItsEnd(t *testing.T) {
 	if _, err := h.svc.AcceptInvite(ctx, token, h.user(h.now)); !errors.Is(err, ErrBadInvite) {
 		t.Fatalf("a used invite = %v", err)
 	}
-	source := func(id int64) (string, string) {
-		var src, status string
-		h.pool.QueryRow(ctx, `select source, status from entitlements where user_id = $1 and plan = 'premium'`, id).Scan(&src, &status)
-		return src, status
-	}
-	if src, status := source(uid); src != "creator" || status != "active" {
-		t.Fatalf("after accepting = %s %s", src, status)
-	}
-	if err := h.svc.Remove(ctx, c.ID); err != nil {
-		t.Fatal(err)
-	}
-	if src, status := source(uid); src != "creator" || status != "canceled" {
-		t.Fatalf("after removing = %s %s", src, status)
-	}
-
-	// A paid subscription is never replaced, and removing the creator leaves it alone.
-	paid := h.user(at("2026-11-01T00:00:00Z"))
-	h.exec(`insert into entitlements (user_id, plan, source, status, stripe_subscription_id, billing_user_id)
-		values ($1, 'premium', 'stripe', 'active', 'sub_paid', $1)`, paid)
-	d := h.creator("lunawick", "2026-11-08")
-	if err := h.svc.bind(ctx, d.ID, paid); err != nil {
-		t.Fatal(err)
-	}
-	if src, status := source(paid); src != "stripe" || status != "active" {
-		t.Fatalf("a paid plan after the grant = %s %s", src, status)
-	}
-	if err := h.svc.Remove(ctx, d.ID); err != nil {
-		t.Fatal(err)
-	}
-	if src, status := source(paid); src != "stripe" || status != "active" {
-		t.Fatalf("a paid plan after removal = %s %s", src, status)
+	var bound int
+	h.pool.QueryRow(ctx, `select count(*) from creators where id = $1 and user_id = $2`, c.ID, uid).Scan(&bound)
+	if bound != 1 {
+		t.Fatal("the invite did not bind the account")
 	}
 }
 
@@ -519,7 +493,7 @@ func TestCreatorPagesAndStripeLinks(t *testing.T) {
 	ctx := context.Background()
 	c := h.creator("grimbrew", "2026-11-08")
 	uid := h.user(at("2026-11-01T00:00:00Z"))
-	if err := h.svc.bind(ctx, c.ID, uid); err != nil {
+	if err := h.svc.Store.Bind(ctx, c.ID, uid); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := h.svc.Dashboard(ctx, uid); !errors.Is(err, ErrNotPayable) {

@@ -13,7 +13,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/coach"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/jobs"
 	"github.com/jhunthrop/foreversixty/api/internal/llm"
 	"github.com/jhunthrop/foreversixty/api/internal/r2"
@@ -30,13 +29,13 @@ type runnerFactory func(ctx context.Context, job string) (jobs.Runner, error)
 // coachWiring is what mountCoach takes from serve: the concrete stores serve already builds.
 // newRunner is nil in production (Cloud Run in cfg's sim-job project and region).
 type coachWiring struct {
-	cfg       config.Config
-	pool      *pgxpool.Pool
-	deps      *server.Deps
-	rating    *rating.Store
-	reports   *reports.Store
-	auth      *auth.Store
-	entitle   *entitlements.Store
+	cfg     config.Config
+	pool    *pgxpool.Pool
+	deps    *server.Deps
+	rating  *rating.Store
+	reports *reports.Store
+	auth    *auth.Store
+
 	sims      *sims.Store
 	summaries coach.Getter
 	log       *slog.Logger
@@ -99,7 +98,7 @@ func newCoachService(ctx context.Context, w coachWiring) (*coach.Service, error)
 	if err := readableDir(w.cfg.Coach.DataDir); err != nil {
 		return nil, fmt.Errorf("COACH_DATA_DIR: %w", err)
 	}
-	caps, err := coach.NewCaps(w.cfg.Coach, w.pool, w.entitle, time.Now)
+	caps, err := coach.NewCaps(w.cfg.Coach, w.pool, time.Now)
 	if err != nil {
 		return nil, err
 	}
@@ -110,7 +109,7 @@ func newCoachService(ctx context.Context, w coachWiring) (*coach.Service, error)
 	tables := coachTables(w.cfg, w.sims)
 	store := &coach.Store{DB: w.pool}
 	return &coach.Service{
-		Store: store, Reports: w.reports, Accounts: w.auth, Owners: w.auth, Entitlements: w.entitle,
+		Store: store, Reports: w.reports, Accounts: w.auth, Owners: w.auth,
 		Summaries: w.summaries, Tables: tables, Refs: coachRefs(ctx, w, tables),
 		Talents:  &coach.ExportTalents{DB: w.pool, BuildsDir: w.cfg.TreeDataDir},
 		Personas: &coach.Personas{Dir: w.cfg.Coach.DataDir},

@@ -9,9 +9,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	stripe "github.com/stripe/stripe-go/v82"
 
-	"github.com/jhunthrop/foreversixty/api/internal/billing"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
 )
 
@@ -94,21 +92,6 @@ func seedGuild(t *testing.T, pool *pgxpool.Pool, name string, claimant int64) in
 	return id
 }
 
-// seedGuildPlan gives the guild a Stripe Guild plan billed to payer.
-func seedGuildPlan(t *testing.T, pool *pgxpool.Pool, guildID, payer int64, subID string, endingAtPeriodEnd bool) {
-	t.Helper()
-	exec(t, pool, `insert into entitlements (guild_id, plan, tier, source, status, stripe_subscription_id, billing_user_id, cancel_at_period_end)
-		values ($1, 'guild', 'guild', 'stripe', 'active', $2, $3, $4)`, guildID, subID, payer, endingAtPeriodEnd)
-}
-
-// seedPremium gives the account its own Stripe Premium.
-func seedPremium(t *testing.T, pool *pgxpool.Pool, userID int64, subID string) {
-	t.Helper()
-	exec(t, pool, `insert into entitlements (user_id, plan, source, status, stripe_subscription_id, billing_user_id)
-		values ($1, 'premium', 'stripe', 'active', $2, $1)`, userID, subID)
-	exec(t, pool, `insert into stripe_customers (user_id, stripe_customer_id) values ($1, $2)`, userID, "cus_"+subID)
-}
-
 // seedReport makes a report owned by owner with one fight, one raw chunk and one metric row
 // for playerKey.
 func seedReport(t *testing.T, pool *pgxpool.Pool, id string, owner int64, visibility string, guildID *int64, playerKey string) {
@@ -137,20 +120,6 @@ func seedCharacter(t *testing.T, pool *pgxpool.Pool, key string, owner int64, so
 	exec(t, pool, `insert into character_syncs (character_key, source, outcome) values ($1, 'blizzard', 'ok')`, key)
 }
 
-// fakeRevoker records the accounts whose Discord role it was asked to revoke.
-type fakeRevoker struct {
-	mu      sync.Mutex
-	revoked []int64
-	err     error
-}
-
-func (f *fakeRevoker) Revoke(_ context.Context, userID int64) error {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	f.revoked = append(f.revoked, userID)
-	return f.err
-}
-
 // fakeObjects records deleted object keys.
 type fakeObjects struct {
 	mu      sync.Mutex
@@ -164,32 +133,23 @@ func (f *fakeObjects) Delete(_ context.Context, key string) error {
 	return nil
 }
 
-// rig is a Service over the test database with Stripe's fake gateway (never live keys).
+// rig is a Service over the test database.
 type rig struct {
 	pool    *pgxpool.Pool
 	svc     *Service
-	gateway *billing.FakeGateway
-	discord *fakeRevoker
 	objects *fakeObjects
 }
 
 func newRig(t *testing.T) rig {
 	t.Helper()
 	pool := testPool(t)
-	gateway := &billing.FakeGateway{Subscriptions: map[string]*stripe.Subscription{}}
-	r := rig{pool: pool, gateway: gateway, discord: &fakeRevoker{}, objects: &fakeObjects{}}
+	r := rig{pool: pool, objects: &fakeObjects{}}
 	r.svc = &Service{
 		Store:   &Store{Pool: pool},
-		Billing: &billing.Service{Store: &billing.Store{Pool: pool}, Gateway: gateway},
-		Discord: r.discord, Objects: r.objects,
-		Now: func() time.Time { return time.Date(2026, 11, 7, 21, 41, 0, 0, time.UTC) },
+		Objects: r.objects,
+		Now:     func() time.Time { return time.Date(2026, 11, 7, 21, 41, 0, 0, time.UTC) },
 	}
 	return r
-}
-
-// liveSubscription registers an active subscription at the fake Stripe.
-func (r rig) liveSubscription(id string) {
-	r.gateway.Subscriptions[id] = &stripe.Subscription{ID: id, Status: stripe.SubscriptionStatusActive}
 }
 
 func userExists(t *testing.T, pool *pgxpool.Pool, id int64) bool {

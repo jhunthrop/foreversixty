@@ -5,9 +5,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"io"
 	"time"
+
+	"github.com/jhunthrop/foreversixty/api/internal/character"
 
 	"github.com/jhunthrop/foreversixty/logs/engine/store"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"

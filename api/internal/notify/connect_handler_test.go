@@ -114,7 +114,6 @@ func (h *apiHarness) assertNothingStored() {
 
 func TestConnectRedirectsToDiscordWithAStateCookie(t *testing.T) {
 	h := newAPIWithOAuth(t, connectFake())
-	h.premium()
 	cookie, state := h.startConnect()
 	if state == "" || cookie.Value != state {
 		t.Fatalf("state %q, cookie %q", state, cookie.Value)
@@ -126,7 +125,6 @@ func TestConnectRedirectsToDiscordWithAStateCookie(t *testing.T) {
 
 func TestConnectIs404WhenUnconfigured(t *testing.T) {
 	h := newAPI(t)
-	h.premium()
 	res, _ := h.get("/v1/notifications/discord/connect")
 	if res.StatusCode != http.StatusNotFound {
 		t.Fatalf("status %d, want 404", res.StatusCode)
@@ -136,24 +134,9 @@ func TestConnectIs404WhenUnconfigured(t *testing.T) {
 	}
 }
 
-func TestConnectRedirectsToFailedWithoutEntitlement(t *testing.T) {
-	h := newAPIWithOAuth(t, connectFake())
-	res, loc := h.get("/v1/notifications/discord/connect")
-	if res.StatusCode != http.StatusFound {
-		t.Fatalf("status %d", res.StatusCode)
-	}
-	h.assertOutcome(loc, "failed")
-	for _, c := range res.Cookies() {
-		if c.Name == discordStateCookie {
-			t.Fatal("a state cookie was set for an unentitled member")
-		}
-	}
-}
-
 func TestCallbackStoresAConnectedWebhookAndRedirectsConnected(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	var logs bytes.Buffer
 	h.svc.Log = slog.New(slog.NewTextHandler(&logs, nil))
 	cookie, state := h.startConnect()
@@ -195,7 +178,6 @@ func TestCallbackStoresAConnectedWebhookAndRedirectsConnected(t *testing.T) {
 
 func TestCallbackWithoutCodeIsDenied(t *testing.T) {
 	h := newAPIWithOAuth(t, connectFake())
-	h.premium()
 	cookie, state := h.startConnect()
 	_, loc := h.callback("state="+url.QueryEscape(state), cookie)
 	h.assertOutcome(loc, "denied")
@@ -204,7 +186,6 @@ func TestCallbackWithoutCodeIsDenied(t *testing.T) {
 
 func TestCallbackAccessDeniedIsDenied(t *testing.T) {
 	h := newAPIWithOAuth(t, connectFake())
-	h.premium()
 	cookie, state := h.startConnect()
 	_, loc := h.callback("error=access_denied&state="+url.QueryEscape(state), cookie)
 	h.assertOutcome(loc, "denied")
@@ -214,7 +195,6 @@ func TestCallbackAccessDeniedIsDenied(t *testing.T) {
 func TestCallbackWithWrongStateIsFailedAndStoresNothing(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	cookie, _ := h.startConnect()
 	_, loc := h.callback("code="+authCode+"&state=forged", cookie)
 	h.assertOutcome(loc, "failed")
@@ -229,7 +209,6 @@ func TestCallbackWithWrongStateIsFailedAndStoresNothing(t *testing.T) {
 func TestCallbackWithoutTheStateCookieIsFailed(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	cookie, state := h.startConnect()
 	query := "code=" + authCode + "&state=" + url.QueryEscape(state)
 	_, loc := h.callback(query, cookie)
@@ -247,7 +226,6 @@ func TestCallbackWithoutTheStateCookieIsFailed(t *testing.T) {
 func TestCallbackWithAMismatchedStateCookieIsFailed(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	_, state := h.startConnect()
 	other := &http.Cookie{Name: discordStateCookie, Value: "another-browsers-state"}
 	_, loc := h.callback("code="+authCode+"&state="+url.QueryEscape(state), other)
@@ -269,20 +247,6 @@ func TestConnectAndCallbackWithoutASessionRedirectToFailed(t *testing.T) {
 	}
 }
 
-func TestCallbackLapsedSinceConnectIsFailedWithoutAnExchange(t *testing.T) {
-	fake := connectFake()
-	h := newAPIWithOAuth(t, fake)
-	h.premium()
-	cookie, state := h.startConnect()
-	h.lapse()
-	_, loc := h.callback("code="+authCode+"&state="+url.QueryEscape(state), cookie)
-	h.assertOutcome(loc, "failed")
-	h.assertNothingStored()
-	if len(fake.Codes()) != 0 {
-		t.Fatal("a lapsed member's code was exchanged")
-	}
-}
-
 func TestCallbackOrphanedWebhookIsDeletedFromDiscord(t *testing.T) {
 	cases := map[string]OAuthWebhook{
 		"empty channel id": {ID: "111222333444555666", Token: connectedToken, URL: connectedHook, GuildID: connectedGuild},
@@ -291,7 +255,6 @@ func TestCallbackOrphanedWebhookIsDeletedFromDiscord(t *testing.T) {
 	for name, hook := range cases {
 		t.Run(name, func(t *testing.T) {
 			h := newAPIWithOAuth(t, &FakeOAuthClient{Webhook: hook})
-			h.premium()
 			var logs bytes.Buffer
 			h.svc.Log = slog.New(slog.NewTextHandler(&logs, nil))
 			cookie, state := h.startConnect()
@@ -309,7 +272,6 @@ func TestCallbackOrphanedWebhookIsDeletedFromDiscord(t *testing.T) {
 func TestCallbackOrphanWithAnUnparseableURLIsDeletedFromItsIDAndToken(t *testing.T) {
 	hook := OAuthWebhook{ID: "111222333444555666", Token: connectedToken, URL: "https://evil.example/x", ChannelID: testChan}
 	h := newAPIWithOAuth(t, &FakeOAuthClient{Webhook: hook})
-	h.premium()
 	var logs bytes.Buffer
 	h.svc.Log = slog.New(slog.NewTextHandler(&logs, nil))
 	cookie, state := h.startConnect()
@@ -353,7 +315,6 @@ func TestCallbackExchangeFailureIsFailed(t *testing.T) {
 				fake.Err = errors.New("exchange failed")
 			}
 			h := newAPIWithOAuth(t, fake)
-			h.premium()
 			var logs bytes.Buffer
 			h.svc.Log = slog.New(slog.NewTextHandler(&logs, nil))
 			cookie, state := h.startConnect()
@@ -375,7 +336,6 @@ func (h *apiHarness) connectWith(fake *FakeOAuthClient) {
 func TestSuccessfulConnectLogsNeitherSecretsNorTheSealedBox(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	var logs bytes.Buffer
 	h.svc.Log = slog.New(slog.NewTextHandler(&logs, nil))
 	h.connectWith(fake)
@@ -389,7 +349,6 @@ func TestSuccessfulConnectLogsNeitherSecretsNorTheSealedBox(t *testing.T) {
 func TestReconnectDeletesTheOldWebhookFromDiscordAfterSaving(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	h.connectWith(fake)
 	// Turn one event off: a reconnect keeps the member's events.
 	events := map[EventName]bool{EventSimFinished: false, EventUploadParsed: true, EventUploadPrivate: true}
@@ -427,7 +386,6 @@ func TestReconnectOverAPastedWebhookDeletesNothingInDiscord(t *testing.T) {
 func TestPastingOverAConnectedWebhookDeletesItFromDiscord(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	h.connectWith(fake)
 	if status, raw, _ := h.call("PUT", "/v1/notifications/discord", putBody(testHook, true, true)); status != 200 {
 		t.Fatalf("status %d: %s", status, raw)
@@ -443,7 +401,6 @@ func TestPastingOverAConnectedWebhookDeletesItFromDiscord(t *testing.T) {
 func TestRemoveDeletesAConnectedWebhookFromDiscordButNotAPastedOne(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	h.connectWith(fake)
 	h.poster.DeleteErr = errors.New("discord is down") // best effort: the row still goes
 	if status, _, _ := h.call("DELETE", "/v1/notifications/discord", ""); status != 204 {
@@ -466,7 +423,6 @@ func TestRemoveDeletesAConnectedWebhookFromDiscordButNotAPastedOne(t *testing.T)
 func TestRemoveDeletesTheRowBeforeCallingDiscord(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	h.connectWith(fake)
 	rowStoredAtDelete := true
 	h.poster.OnDelete = func(string) {
@@ -483,25 +439,9 @@ func TestRemoveDeletesTheRowBeforeCallingDiscord(t *testing.T) {
 	}
 }
 
-func TestLapsedRemoveDeletesNothingInDiscord(t *testing.T) {
-	fake := connectFake()
-	h := newAPIWithOAuth(t, fake)
-	h.premium()
-	h.connectWith(fake)
-	h.lapse()
-	if status, _, _ := h.call("DELETE", "/v1/notifications/discord", ""); status != 204 {
-		t.Fatalf("status %d", status)
-	}
-	if got := h.poster.Deletes(); len(got) != 0 {
-		t.Fatalf("a lapsed remove deleted from Discord: %v", got)
-	}
-	h.assertNothingStored()
-}
-
 func TestMeCarriesConnectSourceAndGuildID(t *testing.T) {
 	fake := connectFake()
 	h := newAPIWithOAuth(t, fake)
-	h.premium()
 	data, _ := h.me()
 	if string(data["notifications"]) != `{"connect":true,"discord":null}` {
 		t.Fatalf("notifications = %s", data["notifications"])

@@ -85,25 +85,6 @@ func TestFightCoach_FlaggedAnswersFlagged(t *testing.T) {
 	f.noJobNoCall(t)
 }
 
-func TestFightCoach_FreeOwnerGetsOnlyTheTeaser(t *testing.T) {
-	f := newT30(t)
-	code, _, body := f.get(t, user(f.freeOwner), "")
-	if code != http.StatusOK || body["access"] != "teaser" || body["finding_count"] == nil || body["spec"] != "Fury" || len(body) != 5 {
-		t.Fatalf("%d %v", code, body)
-	}
-	if _, leaks := body["review"]; leaks {
-		t.Fatal("the gate is on the server")
-	}
-	first, ok := body["fix_first"].(map[string]any)
-	if !ok || first["title"] == "" || first["code"] == "" || len(first) != 3 {
-		t.Fatalf("fix_first carries title, code and spell_id: %v", body["fix_first"])
-	}
-	if _, has := first["spell_id"]; !has {
-		t.Fatalf("spell_id is sent, null when there is none: %v", first)
-	}
-	f.noJobNoCall(t)
-}
-
 func TestFightCoach_PremiumMissQueuesAndAnswersWriting(t *testing.T) {
 	f := newT30(t)
 	code, _, body := f.get(t, user(f.premium), "")

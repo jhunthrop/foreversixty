@@ -33,16 +33,6 @@ func TestCouncilReadsAreOfficerOnly(t *testing.T) {
 	}
 }
 
-func TestCouncilVotesNeedThePlan(t *testing.T) {
-	w := newRaidWorld(t, false)
-	w.as(w.officer)
-	expectError(t, w.putVote("", memberKeyA, `"yes"`), http.StatusForbidden, "guild_plan_required")
-	// Reading the council is history, never locked.
-	if res := w.h.do(http.MethodGet, w.path("/loot/nights"), ""); res.StatusCode != http.StatusOK {
-		t.Fatalf("nights without a plan = %d", res.StatusCode)
-	}
-}
-
 func TestCouncilVoteBodyIsChecked(t *testing.T) {
 	w := newRaidWorld(t, true)
 	w.as(w.officer)
@@ -77,8 +67,7 @@ func TestAMemberFlagsOnlyTheirOwnCharacters(t *testing.T) {
 func TestAnOfficerFlagsOnARaidersBehalfWithThePlan(t *testing.T) {
 	w := newRaidWorld(t, false)
 	w.as(w.officer)
-	expectError(t, w.putInterest(memberKeyA, `"ms"`), http.StatusForbidden, "guild_plan_required")
-	w.grantPlan(t)
+
 	if res := w.putInterest(memberKeyA, `"ms"`); res.StatusCode != http.StatusOK {
 		t.Fatalf("officer flag = %d: %s", res.StatusCode, readBody(res))
 	}

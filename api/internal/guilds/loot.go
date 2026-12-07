@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/rating/presence"
 	"github.com/jhunthrop/foreversixty/api/internal/textfmt"
@@ -487,38 +486,6 @@ type lootAwardInput struct {
 	// MsOs ("ms" or "os") and Reason (at most 200 characters) are the decision record.
 	MsOs   *string `json:"ms_os"`
 	Reason *string `json:"reason"`
-}
-
-// requireGuildPlan writes the refusal and returns false unless the officer's guild holds
-// feature. It runs after the officer check, so a member never learns the plan state. A guild
-// with no plan (or no Entitlements wired) gets guild_plan_required; a guild on a plan that
-// covers the officer views but not feature (the Guild tier asking for Raid guild tools) gets
-// raid_guild_required, which the web maps to the Raid guild sentence. A failed lookup is a
-// server error, not a refusal.
-func (s *Service) requireGuildPlan(w http.ResponseWriter, r *http.Request, guildID, userID int64, feature entitlements.Feature, message, op, failMessage string) bool {
-	code := "guild_plan_required"
-	if s.Entitlements != nil {
-		ok, _, err := s.Entitlements.CanForGuild(r.Context(), guildID, userID, feature)
-		if err != nil {
-			s.fail(w, r, op, err, failMessage)
-			return false
-		}
-		if ok {
-			return true
-		}
-		if feature != entitlements.FeatureOfficerViews {
-			covered, _, err := s.Entitlements.CanForGuild(r.Context(), guildID, userID, entitlements.FeatureOfficerViews)
-			if err != nil {
-				s.fail(w, r, op, err, failMessage)
-				return false
-			}
-			if covered {
-				code = "raid_guild_required"
-			}
-		}
-	}
-	httpx.WriteError(w, r, http.StatusForbidden, code, message, nil)
-	return false
 }
 
 func (s *Service) createLootAward(w http.ResponseWriter, r *http.Request) {

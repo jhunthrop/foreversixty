@@ -21,7 +21,7 @@ func TestReadinessGate(t *testing.T) {
 		button string
 	}{
 		{guilds.ErrNotOfficer, segment(7, olympus), ""},
-		{guilds.ErrRaidGuildRequired, segment(10, nil), segment(11, nil)},
+
 		{guilds.ErrClaimContested, segment(9, nil), ""},
 	} {
 		w.og.readyErr = c.err
@@ -36,20 +36,13 @@ func TestReadinessGate(t *testing.T) {
 			}
 		}
 	}
-	w.og.readyErr = guilds.ErrRaidGuildGranted
-	rep := w.run(t, pressDiscord, "readiness")
-	if rep.Message.Content != segment(13, nil) {
-		t.Errorf("granted: %q, want %q", rep.Message.Content, segment(13, nil))
-	}
-	if b := rep.Message.Components[0][0]; b.Label != segment(14, nil) || b.URL != CommunityDiscordInvite {
-		t.Errorf("granted: button %+v, want %q to the Discord invite", b, segment(14, nil))
-	}
+
 	w.og.readyErr = nil
 	w.og.readiness = guilds.ReadinessAnswer{}
 	if got := w.run(t, pressDiscord, "readiness").Message.Content; got != commandCopy.RaidNone {
 		t.Fatalf("none planned = %q", got)
 	}
-	rep = w.run(t, strangerDiscord, "readiness")
+	rep := w.run(t, strangerDiscord, "readiness")
 	if rep.Message.Content != segment(8, olympus) || rep.Message.Components[0][0].Label != linkCopy.LinkButton {
 		t.Fatalf("unlinked = %+v", rep.Message)
 	}

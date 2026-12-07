@@ -10,29 +10,25 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
+
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	simapi "github.com/jhunthrop/foreversixty/sim/api"
 )
 
-// Entitlementer answers whether an account may use a feature.
-// entitlements.Store satisfies it; tests use a stub so the handler can
-// be exercised without an entitlements table.
-type Entitlementer interface {
-	Can(ctx context.Context, userID int64, feature entitlements.Feature) (bool, entitlements.Reason, error)
-}
+// CodeDailyCap is the refusal an account over its server sims for the UTC day gets (429).
+const CodeDailyCap = "sims_daily_cap"
 
 // failCompensationTimeout bounds the compensating write below: it
 // deliberately runs on a context the request's own cancellation
 // cannot touch, so it needs its own bound instead.
 const failCompensationTimeout = 5 * time.Second
 
-// run dispatches one premium server-lane sim. The row is written
+// run dispatches one server-lane sim. The row is written
 // before the job is started, so the job has the request to read and
 // the page has something to poll.
 func (s *Service) run(w http.ResponseWriter, r *http.Request) {
 	actor := auth.ActorFrom(r.Context())
-	if !s.entitled(w, r, actor) {
+	if !s.underDailyCap(w, r, actor) {
 		return
 	}
 	var req simapi.SimRequest
@@ -48,7 +44,7 @@ func (s *Service) run(w http.ResponseWriter, r *http.Request) {
 // the same checks and writes run applies; the failed row is left as it is.
 func (s *Service) rerun(w http.ResponseWriter, r *http.Request) {
 	actor := auth.ActorFrom(r.Context())
-	if !s.entitled(w, r, actor) {
+	if !s.underDailyCap(w, r, actor) {
 		return
 	}
 	req, err := s.Store.FailedRequest(r.Context(), r.PathValue("id"), actor.UserID)
@@ -62,20 +58,37 @@ func (s *Service) rerun(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// entitled reports whether the actor may run on our servers, and has
-// already written the refusal when not.
-func (s *Service) entitled(w http.ResponseWriter, r *http.Request, actor auth.Actor) bool {
-	allowed, _, err := s.Accounts.Can(r.Context(), actor.UserID, entitlements.FeatureServerSims)
+// underDailyCap reports whether the actor may start another server run today (UTC), and
+// has already written the refusal (429 sims_daily_cap) when not.
+func (s *Service) underDailyCap(w http.ResponseWriter, r *http.Request, actor auth.Actor) bool {
+	ok, err := s.withinDailyCap(r.Context(), actor.UserID)
 	if err != nil {
-		s.fail(w, r, "premium", err, "could not check your account just now")
+		s.fail(w, r, "daily_cap", err, "could not check your account just now")
 		return false
 	}
-	if !allowed {
-		// 402, not 403: the account is fine, the feature is paid for.
-		httpx.WriteError(w, r, http.StatusPaymentRequired, "premium_required",
-			"running on our servers is a premium feature", nil)
+	if !ok {
+		httpx.WriteError(w, r, http.StatusTooManyRequests, CodeDailyCap,
+			"you have run the most server sims allowed today; more open at midnight UTC", nil)
 	}
-	return allowed
+	return ok
+}
+
+// now is the cap's clock: Now, else time.Now.
+func (s *Service) now() time.Time {
+	if s.Now != nil {
+		return s.Now()
+	}
+	return time.Now()
+}
+
+// withinDailyCap reports whether userID has started fewer than DailyCap server runs this
+// UTC day.
+func (s *Service) withinDailyCap(ctx context.Context, userID int64) (bool, error) {
+	n, err := s.Store.ServerRunsToday(ctx, userID, s.now())
+	if err != nil {
+		return false, err
+	}
+	return n < s.DailyCap, nil
 }
 
 // startRun checks a decoded request against the server lane, queues it
@@ -168,7 +181,7 @@ func (s *Service) dispatch(w http.ResponseWriter, r *http.Request, id string) bo
 // bounds something pathological rather than budgeting the work.
 //
 // api/README.md deploys the service with --timeout 30, and this check
-// starts only after the premium lookup, the body decode and validation
+// starts only after the daily cap lookup, the body decode and validation
 // have each had their share of that budget - so a bound of thirty
 // seconds is the request timeout, not a bound under it, and a plan
 // that ran to its own deadline would be killed by Cloud Run first.

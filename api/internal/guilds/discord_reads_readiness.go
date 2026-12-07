@@ -3,8 +3,7 @@
 // The read behind the Discord bot's /readiness (spec 2026-10-27-discord-bot §3.3.3): the
 // readiness board cut to the guild's next raid (the Readiness tab's next-raid filter, Store.
 // Readiness), summarised. It is an officer view, gated on every call as the officer routes are:
-// rank, the guild plan and the claim freeze (officerGateFor), then the Raid guild tools the
-// board belongs to (launch pricing §3.2.8, requireGuildPlan's feature).
+// rank and the claim freeze (officerGateFor).
 package guilds
 
 import (
@@ -13,8 +12,6 @@ import (
 	"fmt"
 	"strings"
 	"time"
-
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 const (
@@ -35,8 +32,8 @@ type ReadinessAnswer struct {
 	More    int
 }
 
-// NextRaidReadiness is the next raid's readiness for viewerID. It refuses with ErrNotOfficer,
-// ErrRaidGuildRequired (ErrRaidGuildGranted on a granted plan) or ErrClaimContested.
+// NextRaidReadiness is the next raid's readiness for viewerID. It refuses with ErrNotOfficer
+// or ErrClaimContested.
 func (s *Service) NextRaidReadiness(ctx context.Context, guildID, viewerID int64, now time.Time) (ReadinessAnswer, error) {
 	if err := s.readinessGate(ctx, guildID, viewerID); err != nil {
 		return ReadinessAnswer{}, err
@@ -70,9 +67,7 @@ func (s *Service) RaidReadiness(ctx context.Context, guildID, viewerID, raidID i
 	return readinessAnswerOf(raid, view, time.Now()), nil
 }
 
-// readinessGate is the officer gate (officerGateFor), then the Raid guild tools: the board
-// stays Raid guild when the bot went free (owner ruling 2026-11-09), so a free or Guild-tier
-// guild gets ErrRaidGuildRequired and its upgrade link.
+// readinessGate is the officer gate (officerGateFor).
 func (s *Service) readinessGate(ctx context.Context, guildID, viewerID int64) error {
 	if err := s.officerGateFor(ctx, guildID, viewerID); err != nil {
 		if errors.Is(err, ErrNotYourCharacter) {
@@ -80,37 +75,7 @@ func (s *Service) readinessGate(ctx context.Context, guildID, viewerID int64) er
 		}
 		return err
 	}
-	if s.Entitlements == nil {
-		return ErrRaidGuildRequired
-	}
-	ok, _, err := s.Entitlements.CanForGuild(ctx, guildID, viewerID, entitlements.FeatureRaidGuildTools)
-	if err != nil {
-		return fmt.Errorf("guilds: raid guild tools: %w", err)
-	}
-	if ok {
-		return nil
-	}
-	granted, err := s.Store.planGranted(ctx, guildID)
-	if err != nil {
-		return err
-	}
-	if granted {
-		return ErrRaidGuildGranted
-	}
-	return ErrRaidGuildRequired
-}
-
-// planGranted reports whether the guild's plan is one Forever Sixty granted
-// (entitlements.GrantedWholePlan); false when the plan read is not wired.
-func (s *Store) planGranted(ctx context.Context, guildID int64) (bool, error) {
-	if s.Plans == nil {
-		return false, nil
-	}
-	plans, err := s.Plans.GuildBillings(ctx, []int64{guildID})
-	if err != nil {
-		return false, fmt.Errorf("guilds: plan granted: %w", err)
-	}
-	return entitlements.GrantedWholePlan(plans[guildID]), nil
+	return nil
 }
 
 func readinessAnswerOf(raid Raid, view ReadinessView, now time.Time) ReadinessAnswer {

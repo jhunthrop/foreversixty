@@ -10,7 +10,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/creators"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/server"
 )
 
@@ -19,22 +18,22 @@ const connectCheckBudget = 20 * time.Second
 
 // creatorsWiring is what wireCreators reads from serve.
 type creatorsWiring struct {
-	cfg           config.Config
-	pool          *pgxpool.Pool
-	deps          *server.Deps
-	entitle       *entitlements.Store
+	cfg  config.Config
+	pool *pgxpool.Pool
+	deps *server.Deps
+
 	accounts      *auth.Service
 	authenticator *auth.Authenticator
 	log           *slog.Logger
 }
 
 // wireCreators builds the creator program (design/specs/2026-11-08-creator-program.md) on the
-// deployment's own Stripe key and hooks it into the tracked links, sign-in visits, /v1/me and
-// billing's checkout and webhook. Run it after wireBilling.
+// deployment's own Stripe key and hooks it into the tracked links, sign-in visits and /v1/me,
+// and serves the Connect webhook.
 func wireCreators(w creatorsWiring) {
 	store := &creators.Store{Pool: w.pool}
 	svc := &creators.Service{
-		Store: store, Entitlements: w.entitle, PublicBaseURL: w.cfg.PublicBaseURL,
+		Store: store, PublicBaseURL: w.cfg.PublicBaseURL, ConnectWebhookSecret: w.cfg.StripeConnectWebhookSecret,
 		PayoutsEnabled: w.cfg.CreatorPayouts, Log: w.log,
 	}
 	if w.cfg.StripeConfigured() {
@@ -51,10 +50,7 @@ func wireCreators(w creatorsWiring) {
 	if w.deps.GoLinks != nil {
 		w.deps.GoLinks.Arrivals = svc
 	}
-	if w.deps.Billing != nil {
-		w.deps.Billing.Creators = svc
-		w.deps.Billing.ConnectWebhookSecret = w.cfg.StripeConnectWebhookSecret
-	}
+
 	w.accounts.Creators = store
 	w.authenticator.Visits = auth.AddVisitHook(w.authenticator.Visits, svc)
 }

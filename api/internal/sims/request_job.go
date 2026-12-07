@@ -21,7 +21,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/activity"
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
+
 	"github.com/jhunthrop/foreversixty/api/internal/fs1"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	simapi "github.com/jhunthrop/foreversixty/sim/api"
@@ -54,7 +54,7 @@ const SimRequestWindow = time.Hour
 const (
 	RequestQueued           = "queued"
 	RequestDuplicate        = "duplicate"
-	RequestPremiumRequired  = "premium_required"
+	RequestDailyCap         = "daily_cap"
 	RequestUnavailable      = "unavailable"
 	RequestUnknownCharacter = "unknown_character"
 	RequestInvalid          = "invalid"
@@ -67,10 +67,10 @@ const (
 // for a character with no sim-input, or one this deployment cannot run at
 // all, says nothing about the request itself.
 const (
-	SimRequestStateQueued       = "queued"
-	SimRequestStateNeedsPremium = "needs_premium"
-	SimRequestStateDuplicate    = "duplicate"
-	SimRequestStateInvalid      = "invalid"
+	SimRequestStateQueued    = "queued"
+	SimRequestStateDailyCap  = "daily_cap"
+	SimRequestStateDuplicate = "duplicate"
+	SimRequestStateInvalid   = "invalid"
 	// SimRequestStateDone and SimRequestStateFailed are read from the request's run, never
 	// stored: its sims row is done, or errored.
 	SimRequestStateDone   = "done"
@@ -105,17 +105,17 @@ func (r AddonSimRequest) Validate() error {
 // export that carried it is already stored, and a request that cannot run
 // must not fail the sync. Only a database failure is an error.
 func (s *Service) RequestFromAddon(ctx context.Context, userID int64, characterKey string, in AddonSimRequest) (string, error) {
-	if s.Jobs == nil || s.Accounts == nil {
-		// POST /v1/sims/run is not mounted without both either.
+	if s.Jobs == nil {
+		// POST /v1/sims/run is not mounted without it either.
 		return RequestUnavailable, nil
 	}
-	allowed, _, err := s.Accounts.Can(ctx, userID, entitlements.FeatureServerSims)
+	allowed, err := s.withinDailyCap(ctx, userID)
 	if err != nil {
-		return "", fmt.Errorf("sims: check server sims for %d: %w", userID, err)
+		return "", fmt.Errorf("sims: check the daily cap for %d: %w", userID, err)
 	}
 	if !allowed {
-		s.recordRefusal(ctx, userID, characterKey, in.RequestedAt, SimRequestStateNeedsPremium)
-		return RequestPremiumRequired, nil
+		s.recordRefusal(ctx, userID, characterKey, in.RequestedAt, SimRequestStateDailyCap)
+		return RequestDailyCap, nil
 	}
 	_, ref, ok, err := s.Store.SimInput(ctx, characterKey)
 	if err != nil {
@@ -202,8 +202,8 @@ func (s *Service) recordRefusal(ctx context.Context, userID int64, characterKey,
 // was the reason: the caller records this one as a duplicate, so the ack
 // says why nothing happened, while the same request posted again is the
 // first request and is not recorded twice. Only a request that started a
-// run counts against the window: one refused for want of premium, say, may
-// run once the account can, and one whose run errored (the job failed, or
+// run counts against the window: one refused by the daily cap, say, may
+// run once the day turns, and one whose run errored (the job failed, or
 // could not start) does not hold the window either, so the player can ask
 // again at once. The same request posted again is still the same request
 // whatever became of its run, so a run that could not start is not started
@@ -256,7 +256,7 @@ func (s *Store) QueueAddonRequest(ctx context.Context, id string, userID int64, 
 }
 
 // RecordAddonRequest records an in-game request that started no run, with the
-// state that says why (SimRequestStateNeedsPremium, SimRequestStateDuplicate,
+// state that says why (SimRequestStateDailyCap, SimRequestStateDuplicate,
 // SimRequestStateInvalid),
 // for the inbox ack. A request already recorded as having started a run keeps
 // that record.

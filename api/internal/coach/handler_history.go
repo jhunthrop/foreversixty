@@ -12,7 +12,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/rating/presence"
 )
@@ -140,11 +139,11 @@ func decodeCursor(s string) (*historyKey, error) {
 }
 
 // history is GET /v1/characters/{region}/{ruleset}/{name}/coach/history?cursor=: the owner
-// only (404 otherwise, the body of an unknown character), log_coach only (403 no_plan).
+// only (404 otherwise, the body of an unknown character).
 func (s *Service) history(w http.ResponseWriter, r *http.Request) {
 	httpx.CachePrivateNoStore(w)
 	key, ok := s.ownedCharacter(w, r)
-	if !ok || !s.hasCoach(w, r) {
+	if !ok {
 		return
 	}
 	after, err := decodeCursor(r.URL.Query().Get("cursor"))
@@ -182,25 +181,4 @@ func (s *Service) ownedCharacter(w http.ResponseWriter, r *http.Request) (string
 		httpx.WriteError(w, r, http.StatusNotFound, codeNotFound, "no such character", nil)
 	}
 	return key, owns
-}
-
-// hasCoach answers 403 no_plan unless the viewer holds log_coach.
-func (s *Service) hasCoach(w http.ResponseWriter, r *http.Request) bool {
-	can, err := s.canCoach(r.Context(), auth.ActorFrom(r.Context()).UserID)
-	if err != nil {
-		s.linesFail(w, r, "entitlement", err)
-		return false
-	}
-	if !can {
-		httpx.WriteError(w, r, http.StatusForbidden, codeNoPlan, "the coach is a Premium feature", nil)
-	}
-	return can
-}
-
-func (s *Service) canCoach(ctx context.Context, userID int64) (bool, error) {
-	can, _, err := s.Entitlements.Can(ctx, userID, entitlements.FeatureLogCoach)
-	if err != nil {
-		return false, fmt.Errorf("coach: entitlement: %w", err)
-	}
-	return can, nil
 }

@@ -17,7 +17,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/mail"
 	"golang.org/x/oauth2"
 )
@@ -40,7 +39,6 @@ func newHarness(t *testing.T) *harness {
 	a := &Authenticator{Store: store, Log: quiet}
 	svc := &Service{
 		Store: store, Auth: a, Mailer: mailer, Log: quiet, EmailSignIn: true,
-		Entitlements:  &entitlements.Store{Pool: store.Pool},
 		PublicBaseURL: "https://foreversixty.gg", APIBaseURL: "https://api.foreversixty.gg",
 	}
 	mux := http.NewServeMux()
@@ -812,7 +810,9 @@ func TestAMailerFailureIs500AndTheLinkIsNotClaimedSent(t *testing.T) {
 	}
 }
 
-func TestMeIncludesEntitlementsAndDefaultsToAllFalseWithNoRows(t *testing.T) {
+// TestMeEntitlementsAllOn: the deprecated block keeps old app builds working: every feature
+// true, the supporter mark false and no billing key.
+func TestMeEntitlementsAllOn(t *testing.T) {
 	h := newHarness(t)
 	uid := h.seedUser(t, "me-entitlements@example.com")
 	res := h.sessionRequest(t, http.MethodGet, "/v1/me", uid)
@@ -821,115 +821,20 @@ func TestMeIncludesEntitlementsAndDefaultsToAllFalseWithNoRows(t *testing.T) {
 		t.Fatalf("status = %d", res.StatusCode)
 	}
 	var body struct {
-		Entitlements struct {
-			ServerSims    bool `json:"server_sims"`
-			SupporterMark bool `json:"supporter_mark"`
-			Billing       *struct {
-				Status string `json:"status"`
-			} `json:"billing"`
-		} `json:"entitlements"`
+		Entitlements map[string]any `json:"entitlements"`
 	}
 	h.decode(t, res, &body)
-	if body.Entitlements.ServerSims || body.Entitlements.SupporterMark {
-		t.Fatalf("a fresh account must show every feature false: %+v", body.Entitlements)
+	for _, k := range []string{"server_sims", "retention", "multi_compare", "history", "notifications",
+		"officer_views", "roster_check", "log_coach"} {
+		if body.Entitlements[k] != true {
+			t.Errorf("%s = %v, want true", k, body.Entitlements[k])
+		}
 	}
-	if body.Entitlements.Billing != nil {
-		t.Fatalf("billing should be nil with no entitlement row, got %+v", body.Entitlements.Billing)
+	if body.Entitlements["supporter_mark"] != false {
+		t.Errorf("supporter_mark = %v, want false", body.Entitlements["supporter_mark"])
 	}
-}
-
-func (h *harness) meLogCoach(t *testing.T, uid int64) bool {
-	t.Helper()
-	var body struct {
-		Entitlements struct {
-			LogCoach bool `json:"log_coach"`
-		} `json:"entitlements"`
-	}
-	h.decode(t, h.sessionRequest(t, http.MethodGet, "/v1/me", uid), &body)
-	return body.Entitlements.LogCoach
-}
-
-func TestMeLogCoachIsFalseForAFreeAccount(t *testing.T) {
-	h := newHarness(t)
-	uid := h.seedUser(t, "me-log-coach-free@example.com")
-	if h.meLogCoach(t, uid) {
-		t.Fatal("a free account must not carry log_coach")
-	}
-}
-
-func TestMeLogCoachIsTrueForAVerifiedSeatHolder(t *testing.T) {
-	h := newHarness(t)
-	gid := h.seedGuild(t, "Coach Seat Guild")
-	if _, err := h.svc.Store.Pool.Exec(t.Context(),
-		`insert into entitlements (guild_id, plan, source, status, tier) values ($1, 'guild', 'grant', 'active', 'guild')`,
-		gid); err != nil {
-		t.Fatal(err)
-	}
-	uid := h.seedUser(t, "me-log-coach-seat@example.com")
-	h.seedGuildMember(t, gid, uid, "member", true)
-	if h.meLogCoach(t, uid) {
-		t.Fatal("a guild member without a seat must not carry log_coach")
-	}
-	if _, err := h.svc.Store.Pool.Exec(t.Context(),
-		`insert into premium_seats (guild_id, slot, state, holder_user_id, given_at, movable_at)
-		 values ($1, 1, 'held', $2, now(), now() + interval '30 days')`, gid, uid); err != nil {
-		t.Fatal(err)
-	}
-	if !h.meLogCoach(t, uid) {
-		t.Fatal("a verified seat holder on an active guild plan must carry log_coach")
-	}
-}
-
-func TestMeReflectsAnActivePersonalPremiumEntitlement(t *testing.T) {
-	h := newHarness(t)
-	uid := h.seedUser(t, "me-active-premium@example.com")
-	if _, err := h.svc.Store.Pool.Exec(t.Context(),
-		`insert into entitlements (user_id, plan, source, status) values ($1, 'premium', 'grant', 'active')`,
-		uid); err != nil {
-		t.Fatal(err)
-	}
-	res := h.sessionRequest(t, http.MethodGet, "/v1/me", uid)
-	var body struct {
-		Entitlements struct {
-			ServerSims bool `json:"server_sims"`
-			LogCoach   bool `json:"log_coach"`
-			Billing    *struct {
-				Status string `json:"status"`
-			} `json:"billing"`
-		} `json:"entitlements"`
-	}
-	h.decode(t, res, &body)
-	if !body.Entitlements.ServerSims || !body.Entitlements.LogCoach {
-		t.Fatalf("server_sims and log_coach should be true: %+v", body.Entitlements)
-	}
-	if body.Entitlements.Billing == nil || body.Entitlements.Billing.Status != "active" {
-		t.Fatalf("billing = %+v", body.Entitlements.Billing)
-	}
-}
-
-func TestMeTreatsAnExpiredPersonalGrantAsCanceled(t *testing.T) {
-	h := newHarness(t)
-	uid := h.seedUser(t, "me-expired-grant@example.com")
-	if _, err := h.svc.Store.Pool.Exec(t.Context(),
-		`insert into entitlements (user_id, plan, source, status, current_period_end)
-		 values ($1, 'premium', 'grant', 'active', now() - interval '1 day')`, uid); err != nil {
-		t.Fatal(err)
-	}
-	var body struct {
-		Entitlements struct {
-			ServerSims    bool `json:"server_sims"`
-			SupporterMark bool `json:"supporter_mark"`
-			Billing       *struct {
-				Status string `json:"status"`
-			} `json:"billing"`
-		} `json:"entitlements"`
-	}
-	h.decode(t, h.sessionRequest(t, http.MethodGet, "/v1/me", uid), &body)
-	if body.Entitlements.ServerSims || body.Entitlements.SupporterMark {
-		t.Fatalf("an expired grant must unlock nothing: %+v", body.Entitlements)
-	}
-	if body.Entitlements.Billing == nil || body.Entitlements.Billing.Status != "canceled" {
-		t.Fatalf("billing = %+v, want status canceled like an ended Stripe row", body.Entitlements.Billing)
+	if _, ok := body.Entitlements["billing"]; ok {
+		t.Errorf("billing present: %v", body.Entitlements["billing"])
 	}
 }
 
@@ -985,14 +890,9 @@ func oneUnseenRunOfTwoThisMonth() fakeSims {
 	}}
 }
 
-func TestMeListsUnseenFinishedServerRunsForAPayer(t *testing.T) {
+func TestMeListsUnseenFinishedServerRuns(t *testing.T) {
 	h := newHarness(t)
 	uid := h.seedUser(t, "me-sims-payer@example.com")
-	if _, err := h.svc.Store.Pool.Exec(t.Context(),
-		`insert into entitlements (user_id, plan, source, status) values ($1, 'premium', 'grant', 'active')`,
-		uid); err != nil {
-		t.Fatal(err)
-	}
 	h.svc.Sims = oneUnseenRunOfTwoThisMonth()
 	body, _ := h.meSims(t, uid)
 	if len(body.FinishedSims) != 1 || body.FinishedSims[0].SimID != "sim-1" ||
@@ -1022,209 +922,12 @@ func TestMeCapsFinishedSimsAtThree(t *testing.T) {
 	}
 }
 
-func TestMeOmitsFinishedSimsForANonPayer(t *testing.T) {
-	h := newHarness(t)
-	uid := h.seedUser(t, "me-sims-free@example.com")
-	h.svc.Sims = oneUnseenRunOfTwoThisMonth()
-	body, raw := h.meSims(t, uid)
-	if !strings.Contains(raw, `"finished_sims":[]`) {
-		t.Fatalf("finished_sims must be [] for a non-payer: %s", raw)
-	}
-	if body.ServerSims == nil || body.ServerSims.RunsThisMonth != 2 {
-		t.Fatalf("a non-payer still sees the true count: %+v", body.ServerSims)
-	}
-}
-
 func TestMeWorksWithNoSimsStoreConfigured(t *testing.T) {
 	h := newHarness(t)
 	uid := h.seedUser(t, "me-sims-none@example.com")
 	_, raw := h.meSims(t, uid)
 	if !strings.Contains(raw, `"finished_sims":[]`) || strings.Contains(raw, `"server_sims":{`) {
 		t.Fatalf("want finished_sims [] and no server_sims key: %s", raw)
-	}
-}
-
-func TestMeShowsGuildPlanOnlyToAVerifiedOfficer(t *testing.T) {
-	h := newHarness(t)
-	gid := h.seedGuild(t, "me-guild-plan")
-	if _, err := h.svc.Store.Pool.Exec(t.Context(),
-		`insert into entitlements (guild_id, tier, plan, source, status) values ($1, 'raid_guild', 'guild', 'grant', 'active')`,
-		gid); err != nil {
-		t.Fatal(err)
-	}
-	officer := h.seedUser(t, "me-guild-officer@example.com")
-	h.seedGuildMember(t, gid, officer, "officer", true)
-	member := h.seedUser(t, "me-guild-member@example.com")
-	h.seedGuildMember(t, gid, member, "member", true)
-
-	type meBody struct {
-		Guilds []struct {
-			ID   int64 `json:"id"`
-			Plan *struct {
-				Status string `json:"status"`
-			} `json:"plan,omitempty"`
-		} `json:"guilds"`
-	}
-	decode := func(uid int64) meBody {
-		res := h.sessionRequest(t, http.MethodGet, "/v1/me", uid)
-		var b meBody
-		h.decode(t, res, &b)
-		return b
-	}
-	oBody := decode(officer)
-	if len(oBody.Guilds) != 1 || oBody.Guilds[0].Plan == nil || oBody.Guilds[0].Plan.Status != "active" {
-		t.Fatalf("officer's guilds = %+v", oBody.Guilds)
-	}
-	mBody := decode(member)
-	if len(mBody.Guilds) != 1 || mBody.Guilds[0].Plan != nil {
-		t.Fatalf("non-officer must not see Plan: %+v", mBody.Guilds)
-	}
-}
-
-func TestMeGuildPlanScope(t *testing.T) {
-	tests := []struct {
-		name      string
-		insert    string
-		wantPlan  bool
-		wantScope string
-	}{
-		{"live scoped grant", `insert into entitlements (guild_id, tier, plan, source, status, current_period_end, features) values ($1, 'raid_guild', 'guild','grant','active', now()+interval '30 days','{officer_views}')`, true, "officer_tools"},
-		{"expired scoped grant", `insert into entitlements (guild_id, tier, plan, source, status, current_period_end, features) values ($1, 'raid_guild', 'guild','grant','active', now()-interval '1 day','{officer_views}')`, false, ""},
-		{"whole plan", `insert into entitlements (guild_id, tier, plan, source, status) values ($1, 'raid_guild', 'guild','stripe','active')`, true, "plan"},
-	}
-	for i, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			h := newHarness(t)
-			gid := h.seedGuild(t, fmt.Sprintf("me-scope-%d", i))
-			if _, err := h.svc.Store.Pool.Exec(t.Context(), tc.insert, gid); err != nil {
-				t.Fatal(err)
-			}
-			officer := h.seedUser(t, fmt.Sprintf("me-scope-%d@example.com", i))
-			h.seedGuildMember(t, gid, officer, "officer", true)
-			var body struct {
-				Guilds []struct {
-					Plan *struct {
-						Scope            string  `json:"scope"`
-						BilledBy         string  `json:"billed_by"`
-						CurrentPeriodEnd *string `json:"current_period_end"`
-					} `json:"plan,omitempty"`
-				} `json:"guilds"`
-			}
-			h.decode(t, h.sessionRequest(t, http.MethodGet, "/v1/me", officer), &body)
-			if len(body.Guilds) != 1 {
-				t.Fatalf("guilds = %+v", body.Guilds)
-			}
-			plan := body.Guilds[0].Plan
-			if !tc.wantPlan {
-				if plan != nil {
-					t.Fatalf("want no plan, got %+v", plan)
-				}
-				return
-			}
-			if plan == nil || plan.Scope != tc.wantScope {
-				t.Fatalf("plan = %+v, want scope %q", plan, tc.wantScope)
-			}
-			if tc.wantScope == "officer_tools" && (plan.BilledBy != "" || plan.CurrentPeriodEnd == nil) {
-				t.Fatalf("scoped grant: billed_by %q, period end %v", plan.BilledBy, plan.CurrentPeriodEnd)
-			}
-		})
-	}
-}
-
-func TestMeScopedGrantOverACanceledStripeRowNamesNoBillingContact(t *testing.T) {
-	h := newHarness(t)
-	gid := h.seedGuild(t, "me-grant-over-stripe")
-	payer := h.seedUser(t, "me-grant-over-stripe-payer@example.com")
-	if _, err := h.svc.Store.Pool.Exec(t.Context(), `
-		insert into entitlements (guild_id, tier, plan, source, status, billing_user_id, cancel_at_period_end, stripe_subscription_id)
-		values ($1, 'raid_guild', 'guild', 'stripe', 'canceled', $2, true, 'sub_me_grant_over')`, gid, payer); err != nil {
-		t.Fatal(err)
-	}
-	until := time.Now().Add(30 * 24 * time.Hour)
-	es := &entitlements.Store{Pool: h.svc.Store.Pool}
-	if err := es.Grant(t.Context(), entitlements.Subject{GuildID: &gid}, entitlements.PlanGuild, &until, nil, "n", "a",
-		[]string{entitlements.FeatureScopeOfficerViews}); err != nil {
-		t.Fatal(err)
-	}
-	officer := h.seedUser(t, "me-grant-over-stripe-officer@example.com")
-	h.seedGuildMember(t, gid, officer, "officer", true)
-	var body struct {
-		Guilds []struct {
-			Plan *struct {
-				Scope    string `json:"scope"`
-				BilledBy string `json:"billed_by"`
-			} `json:"plan,omitempty"`
-		} `json:"guilds"`
-	}
-	h.decode(t, h.sessionRequest(t, http.MethodGet, "/v1/me", officer), &body)
-	if len(body.Guilds) != 1 || body.Guilds[0].Plan == nil {
-		t.Fatalf("guilds = %+v", body.Guilds)
-	}
-	if p := body.Guilds[0].Plan; p.Scope != "officer_tools" || p.BilledBy != "" {
-		t.Fatalf("plan = %+v, want officer_tools billed by nobody", p)
-	}
-}
-
-// TestMeWorksWithNoEntitlementsStoreConfigured covers the nil-Entitlements
-// success path: a harness that never sets Service.Entitlements (mirrors
-// the doc comment on Service.Entitlements and reports.Service.Guilds's
-// own nil-safety pattern) must still answer /v1/me with 200 and a
-// zero-valued EntitlementsView, and attachGuildPlans must leave every
-// Guild.Plan nil even for a verified officer of a guild that does have
-// an active plan in the database — the nil check has to short-circuit
-// before ever asking, not merely happen to find nothing.
-func TestMeWorksWithNoEntitlementsStoreConfigured(t *testing.T) {
-	h := newHarness(t)
-	h.svc.Entitlements = nil
-
-	gid := h.seedGuild(t, "me-guild-no-entitlements-store")
-	if _, err := h.svc.Store.Pool.Exec(t.Context(),
-		`insert into entitlements (guild_id, tier, plan, source, status) values ($1, 'raid_guild', 'guild', 'grant', 'active')`,
-		gid); err != nil {
-		t.Fatal(err)
-	}
-	officer := h.seedUser(t, "me-no-entitlements-store@example.com")
-	h.seedGuildMember(t, gid, officer, "officer", true)
-
-	res := h.sessionRequest(t, http.MethodGet, "/v1/me", officer)
-	if res.StatusCode != http.StatusOK {
-		res.Body.Close()
-		t.Fatalf("status = %d, want 200 with no panic or error even though Entitlements is nil", res.StatusCode)
-	}
-	var body struct {
-		Entitlements struct {
-			ServerSims    bool `json:"server_sims"`
-			Retention     bool `json:"retention"`
-			MultiCompare  bool `json:"multi_compare"`
-			History       bool `json:"history"`
-			Notifications bool `json:"notifications"`
-			OfficerViews  bool `json:"officer_views"`
-			RosterCheck   bool `json:"roster_check"`
-			LogCoach      bool `json:"log_coach"`
-			SupporterMark bool `json:"supporter_mark"`
-			Billing       *struct {
-				Status string `json:"status"`
-			} `json:"billing"`
-		} `json:"entitlements"`
-		Guilds []struct {
-			ID   int64 `json:"id"`
-			Plan *struct {
-				Status string `json:"status"`
-			} `json:"plan,omitempty"`
-		} `json:"guilds"`
-	}
-	h.decode(t, res, &body)
-	ev := body.Entitlements
-	if ev.ServerSims || ev.Retention || ev.MultiCompare || ev.History || ev.Notifications ||
-		ev.OfficerViews || ev.RosterCheck || ev.LogCoach || ev.SupporterMark {
-		t.Fatalf("a nil Entitlements store must answer every feature false: %+v", ev)
-	}
-	if ev.Billing != nil {
-		t.Fatalf("billing should be nil with no Entitlements store, got %+v", ev.Billing)
-	}
-	if len(body.Guilds) != 1 || body.Guilds[0].Plan != nil {
-		t.Fatalf("attachGuildPlans must leave Plan nil with no Entitlements store, even for a "+
-			"verified officer of a guild with an active plan row: %+v", body.Guilds)
 	}
 }
 

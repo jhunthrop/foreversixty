@@ -218,26 +218,20 @@ type Guild struct {
 	Verified bool   `json:"verified"`
 	// VerifiedCount is the live count of distinct verified accounts in the guild, leader included.
 	VerifiedCount int `json:"verified_count"`
-	// Plan is non-nil only when this guild currently has an active guild
-	// plan and the caller is a verified officer/leader of it (spec §1.4;
-	// Ruling C — a non-officer member sees the features it unlocks, not
-	// the billing detail).
-	Plan *GuildBillingView `json:"plan,omitempty"`
+
 	// Can lists what this account may do in the guild, the words guilds.Capabilities defines
 	// ("approve", "remove", "settings", "award", "billing", "release"); empty for a plain member.
 	// The page draws a control exactly when its word is here, never from the rank.
 	Can []string `json:"can"`
 	// The fields below are GuildStanding's facts (guild_standing.go), filled by attachStanding.
 	// They stay zero when no Standing source is wired, the older shape.
-	RulesetLabel string              `json:"ruleset_label,omitempty"`
-	Slug         string              `json:"slug,omitempty"`
-	CrestURL     *string             `json:"crest_url"`
-	Faction      *string             `json:"faction"`
-	RosterCount  *int                `json:"roster_count"`
-	Claim        *GuildClaimView     `json:"claim"`
-	Verify       *GuildVerifyView    `json:"verify"`
-	Covered      *GuildCoveredView   `json:"covered"`
-	Subscribe    *GuildSubscribeView `json:"subscribe"`
+	RulesetLabel string           `json:"ruleset_label,omitempty"`
+	Slug         string           `json:"slug,omitempty"`
+	CrestURL     *string          `json:"crest_url"`
+	Faction      *string          `json:"faction"`
+	RosterCount  *int             `json:"roster_count"`
+	Claim        *GuildClaimView  `json:"claim"`
+	Verify       *GuildVerifyView `json:"verify"`
 }
 
 // Store is every account read and write. One type rather than one per

@@ -10,17 +10,15 @@ import (
 	"golang.org/x/oauth2/google"
 
 	"github.com/jhunthrop/foreversixty/api/internal/addon"
-	"github.com/jhunthrop/foreversixty/api/internal/billing"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/events"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/push"
-	"github.com/jhunthrop/foreversixty/api/internal/seats"
 	"github.com/jhunthrop/foreversixty/api/internal/server"
 )
 
 func producerDeps() server.Deps {
-	return server.Deps{Guilds: &guilds.Service{}, Addon: &addon.Service{}, Billing: &billing.Service{}, Seats: &seats.Service{}}
+	return server.Deps{Guilds: &guilds.Service{}, Addon: &addon.Service{}}
 }
 
 func TestWireEventsIsDarkWithoutTheFlag(t *testing.T) {
@@ -48,7 +46,7 @@ func TestConnectProducersReachesEveryProducer(t *testing.T) {
 	deps := producerDeps()
 	router := &events.Router{}
 	connectProducers(&deps, router, "https://foreversixty.gg")
-	if deps.Guilds.Events != router || deps.Addon.Events != router || deps.Billing.Events != router || deps.Seats.Events != router ||
+	if deps.Guilds.Events != router || deps.Addon.Events != router ||
 		deps.Addon.PublicBaseURL != "https://foreversixty.gg" {
 		t.Fatalf("%+v", deps)
 	}

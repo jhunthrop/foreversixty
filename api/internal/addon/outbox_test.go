@@ -12,7 +12,6 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/sim/enginever"
 )
@@ -36,11 +35,12 @@ func (r *recordingJobs) count() int {
 	return len(r.calls)
 }
 
-// entitled answers every server-sims question with allowed.
-type entitled bool
-
-func (e entitled) Can(context.Context, int64, entitlements.Feature) (bool, entitlements.Reason, error) {
-	return bool(e), "", nil
+// dailyCapFor is the sims daily cap for a harness: room to spare when allowed, none otherwise.
+func dailyCapFor(allowed bool) int {
+	if allowed {
+		return 60
+	}
+	return 0
 }
 
 type outboxHarness struct {
@@ -63,7 +63,7 @@ func newOutboxHarnessOn(t *testing.T, allowed bool, engineVersion string) *outbo
 	h.server.Close()
 	jobs := &recordingJobs{}
 	simSvc := &sims.Service{
-		Store: &sims.Store{Pool: h.pool}, Jobs: jobs, Accounts: entitled(allowed),
+		Store: &sims.Store{Pool: h.pool}, Jobs: jobs, DailyCap: dailyCapFor(allowed),
 		EngineVersion: engineVersion,
 	}
 	mux := http.NewServeMux()
@@ -112,7 +112,7 @@ func withOutbox(outbox string) string {
 }
 
 // simRequests is the character's recorded requests that started a run; a
-// refused one is recorded too (state needs_premium, duplicate or invalid, for
+// refused one is recorded too (state daily_cap, duplicate or invalid, for
 // the inbox ack) and is read by refusedRequests.
 func (h *outboxHarness) simRequests() []struct{ requestedAt, simID string } {
 	h.t.Helper()
@@ -253,18 +253,18 @@ func TestASecondSimRequestWithinTheHourIsDeduplicated(t *testing.T) {
 	}
 }
 
-func TestASimRequestWithoutServerSimsQueuesNothing(t *testing.T) {
+func TestASimRequestOverTheDailyCapQueuesNothing(t *testing.T) {
 	h := newOutboxHarness(t, false)
 	out := h.post(withOutbox(string(contractFixture(t, "outbox-v1.json"))))
-	if out.Outbox.SimRequest != "premium_required" || out.Outbox.Export != "stored" {
+	if out.Outbox.SimRequest != "daily_cap" || out.Outbox.Export != "stored" {
 		t.Fatalf("outbox = %+v, want the export stored and the sim refused", out.Outbox)
 	}
 	if n := len(h.simRequests()); n != 0 || h.jobs.count() != 0 {
 		t.Fatalf("sim requests = %d, job calls = %d, want none", n, h.jobs.count())
 	}
 	// The refusal is recorded, so the inbox ack can say why nothing happened.
-	if got := h.refusedRequests(); len(got) != 1 || got[0] != [2]string{"2026-11-04 14:10", "needs_premium"} {
-		t.Fatalf("refused requests = %v, want the request as needs_premium", got)
+	if got := h.refusedRequests(); len(got) != 1 || got[0] != [2]string{"2026-11-04 14:10", "daily_cap"} {
+		t.Fatalf("refused requests = %v, want the request as daily_cap", got)
 	}
 }
 

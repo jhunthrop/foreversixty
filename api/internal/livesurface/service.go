@@ -19,7 +19,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 )
@@ -48,20 +47,14 @@ type Sims interface {
 	OwnsServerRun(ctx context.Context, userID int64, id string) (bool, error)
 }
 
-// Entitlements answers whether the caller holds a Premium feature (entitlements.Store).
-type Entitlements interface {
-	Can(ctx context.Context, userID int64, feature entitlements.Feature) (bool, entitlements.Reason, error)
-}
-
 // Service serves the live-surface routes.
 type Service struct {
-	Accounts     Accounts
-	Raids        Raids
-	Upgrades     Upgrades
-	Sims         Sims
-	Entitlements Entitlements
-	Tokens       *Store
-	Log          *slog.Logger
+	Accounts Accounts
+	Raids    Raids
+	Upgrades Upgrades
+	Sims     Sims
+	Tokens   *Store
+	Log      *slog.Logger
 	// Now is the clock; nil reads time.Now.
 	Now func() time.Time
 	// RegisterLimiter is the per-account registration budget; nil uses the default.

@@ -47,17 +47,12 @@ func capsUser(t *testing.T, pool *pgxpool.Pool, email string) int64 {
 	return id
 }
 
-// fakeTiers is each account's plan tier; an account it does not name has no plan.
-type fakeTiers map[int64]string
-
-func (f fakeTiers) PlanTier(_ context.Context, userID int64) (string, error) { return f[userID], nil }
-
 // testAccountCaps are the config defaults.
-var testAccountCaps = config.AccountSpendCaps{MonthlyPremiumUSD: 1, MonthlyGuildUSD: 2.5, MonthlyRaidGuildUSD: 4, DailyUSD: 0.15}
+var testAccountCaps = config.AccountSpendCaps{MonthlyUSD: 1, DailyUSD: 0.15}
 
 func newCaps(pool *pgxpool.Pool) *Caps {
 	return &Caps{DB: pool, Enabled: true, SpendCapUSD: 25, PerAccount: 30, Account: testAccountCaps,
-		Tiers: fakeTiers{}, Now: func() time.Time { return capsNow }}
+		Now: func() time.Time { return capsNow }}
 }
 
 func mustAdmit(t *testing.T, c *Caps, id int64) Refusal {
@@ -282,17 +277,14 @@ func TestAdmit_DatabaseErrorFailsClosed(t *testing.T) {
 func TestNewCaps_CopiesConfigAndRejectsNil(t *testing.T) {
 	pool := capsPool(t)
 	cfg := config.CoachConfig{Enabled: true, DailySpendCapUSD: 7, DailyReviewsPerAccount: 3, AccountSpendCaps: testAccountCaps}
-	c, err := NewCaps(cfg, pool, fakeTiers{}, time.Now)
+	c, err := NewCaps(cfg, pool, time.Now)
 	if err != nil || !c.Enabled || c.SpendCapUSD != 7 || c.PerAccount != 3 || c.Account != testAccountCaps {
 		t.Fatalf("%+v %v", c, err)
 	}
-	if _, err := NewCaps(cfg, pool, fakeTiers{}, nil); err == nil {
+	if _, err := NewCaps(cfg, pool, nil); err == nil {
 		t.Fatal("nil clock accepted")
 	}
-	if _, err := NewCaps(cfg, nil, fakeTiers{}, time.Now); err == nil {
+	if _, err := NewCaps(cfg, nil, time.Now); err == nil {
 		t.Fatal("nil pool accepted")
-	}
-	if _, err := NewCaps(cfg, pool, nil, time.Now); err == nil {
-		t.Fatal("nil tier source accepted")
 	}
 }

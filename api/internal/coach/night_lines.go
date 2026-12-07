@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/rating/presence"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 )
@@ -162,15 +161,11 @@ func (s *Service) nightOf(ctx context.Context, rep reports.Report, playerKey str
 }
 
 // NightLinesFor serves Discord (Task 32): one line per character the viewer owns in the
-// report, three at most, and none for a viewer without log_coach or for a report the night
-// route would refuse (flagged, or one the viewer may not view). The characters share one
+// report, three at most, and none for a report the night route would refuse (flagged, or
+// one the viewer may not view). The characters share one
 // deadline and are read in parallel; a character not finished by it is Pending (its packs
 // warm in the background), so the lines that are ready always post.
 func (s *Service) NightLinesFor(ctx context.Context, userID int64, reportID string, budget time.Duration) ([]CoachLine, error) {
-	can, err := s.canCoach(ctx, userID)
-	if err != nil || !can {
-		return nil, err
-	}
 	rep, err := s.Reports.Get(ctx, reportID)
 	if errors.Is(err, reports.ErrNotFound) {
 		return nil, nil
@@ -244,31 +239,13 @@ func (s *Service) ownedInReport(ctx context.Context, userID int64, reportID stri
 }
 
 // AnyCoachHolder answers notify's raid-night sentence (Task 32): whether any account owning
-// a character with a rated fight in the report holds log_coach. Only an evidence report
+// a character with a rated fight in the report exists (the coach is free). Only an evidence report
 // (presence.EvidenceReport) has the sentence: it is posted to the guild's channel, so a
 // private report (open only to its uploader) and a flagged one never carry it.
 func (s *Service) AnyCoachHolder(ctx context.Context, reportID string) (bool, error) {
-	rows, err := s.Store.DB.Query(ctx, holdersInReportSQL, reportID)
-	if err != nil {
+	var any bool
+	if err := s.Store.DB.QueryRow(ctx, "select exists ("+holdersInReportSQL+")", reportID).Scan(&any); err != nil {
 		return false, fmt.Errorf("coach: holders in %s: %w", reportID, err)
 	}
-	var users []int64
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return false, fmt.Errorf("coach: holders in %s: %w", reportID, err)
-		}
-		users = append(users, id)
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return false, fmt.Errorf("coach: holders in %s: %w", reportID, err)
-	}
-	for _, id := range users {
-		if can, _, err := s.Entitlements.Can(ctx, id, entitlements.FeatureLogCoach); err != nil || can {
-			return can, err
-		}
-	}
-	return false, nil
+	return any, nil
 }

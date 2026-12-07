@@ -63,6 +63,9 @@ const (
 // of this service.
 const defaultTrustedProxyHops = 1
 
+// defaultSimsDailyCap is SIMS_DAILY_CAP's default: server sim runs per account per UTC day.
+const defaultSimsDailyCap = 60
+
 type Config struct {
 	Port     string
 	MailFrom string
@@ -104,6 +107,10 @@ type Config struct {
 	// are trusted to append to X-Forwarded-For; see httpx.RateLimit. 0
 	// ignores X-Forwarded-For entirely and rate-limits by RemoteAddr.
 	TrustedProxyHops int
+
+	// SimsDailyCap (SIMS_DAILY_CAP, default 60) is how many server sim runs one account may
+	// start per UTC day, across the run and rerun routes and addon requests. 0 refuses all.
+	SimsDailyCap int
 
 	// R2AccountID, R2AccessKeyID, R2SecretAccessKey and R2Bucket address
 	// the Cloudflare R2 bucket that holds every report file. With the id
@@ -183,12 +190,9 @@ type Config struct {
 	SimJobRegion  string
 	SimJobProject string
 
-	// StripeSecretKey, StripeWebhookSecret and StripeEnvironment configure
-	// billing. Absent, billing routes answer 503 rather than the API
-	// failing to start (coordinator's lane constraint — no Stripe keys
-	// exist yet).
-	StripeSecretKey     string
-	StripeWebhookSecret string
+	// StripeSecretKey and StripeEnvironment configure the creator program's Stripe reads.
+	// Absent, the program answers without Stripe rather than the API failing to start.
+	StripeSecretKey string
 	// StripeConnectWebhookSecret (STRIPE_CONNECT_WEBHOOK_SECRET) is the Connect endpoint's secret on
 	// the same webhook URL: account.updated for creators' payout accounts. Optional.
 	StripeConnectWebhookSecret string
@@ -198,14 +202,7 @@ type Config struct {
 	// CreatorPayouts (CREATOR_PAYOUTS=true) lets the owner approve creator payouts, which makes
 	// Stripe transfers. Off by default: statements read, nothing can be paid.
 	CreatorPayouts bool
-	// OurRenewalEmails (OUR_RENEWAL_EMAILS=true) has billing-daily send our own yearly renewal
-	// notice. Off by default: Stripe sends the upcoming-renewal email (premium-trial spec 0C).
-	OurRenewalEmails bool
-	// PremiumTrial (PREMIUM_TRIAL=true) turns on the free trial (design/specs/2026-11-08-premium-trial.md):
-	// a first Premium checkout trials catalog.PremiumTrialDays, and billing sends the trial reminder
-	// and the first-charge receipt. Off by default until the trial's pages ship: a creator's code
-	// still gives its free month, and nothing else about checkout changes.
-	PremiumTrial bool
+
 	// StripeEnvironment is "test" or "live", from STRIPE_ENVIRONMENT. It
 	// must be "live" exactly when PublicBaseURL is the production origin
 	// (see ValidateStripeKeyEnvironment) — this is a separate value from
@@ -325,6 +322,12 @@ func Load(getenv func(string) string) (Config, error) {
 		c.TrustedProxyHops = hops
 	}
 
+	simsCap, err := parseIntDefault(getenv, "SIMS_DAILY_CAP", defaultSimsDailyCap)
+	if err != nil {
+		return Config{}, err
+	}
+	c.SimsDailyCap = simsCap
+
 	c.R2AccountID = getenv("R2_ACCOUNT_ID")
 	c.R2AccessKeyID = getenv("R2_ACCESS_KEY_ID")
 	c.R2SecretAccessKey = getenv("R2_SECRET_ACCESS_KEY")
@@ -376,12 +379,11 @@ func Load(getenv func(string) string) (Config, error) {
 	}
 
 	c.StripeSecretKey = getenv("STRIPE_SECRET_KEY")
-	c.StripeWebhookSecret = getenv("STRIPE_WEBHOOK_SECRET")
+
 	c.StripeConnectWebhookSecret = getenv("STRIPE_CONNECT_WEBHOOK_SECRET")
 	c.StripePayoutsKey = getenv("STRIPE_PAYOUTS_KEY")
 	c.CreatorPayouts = getenv("CREATOR_PAYOUTS") == "true"
-	c.OurRenewalEmails = getenv("OUR_RENEWAL_EMAILS") == "true"
-	c.PremiumTrial = getenv("PREMIUM_TRIAL") == "true"
+
 	c.StripeEnvironment = getenv("STRIPE_ENVIRONMENT")
 
 	key, err := decodeNotifyKey(getenv("NOTIFY_ENCRYPTION_KEY"))
@@ -579,11 +581,9 @@ func (c Config) BattleNetConfigured() bool {
 // production (spec §3).
 const productionBaseURL = brand.SiteOrigin
 
-// StripeConfigured reports whether billing can be offered: both the
-// secret key and the webhook secret are present. Absent, the billing
-// routes answer 503 rather than the deployment failing to start.
+// StripeConfigured reports whether a Stripe secret key is present.
 func (c Config) StripeConfigured() bool {
-	return c.StripeSecretKey != "" && c.StripeWebhookSecret != ""
+	return c.StripeSecretKey != ""
 }
 
 // ValidateStripeKeyEnvironment is the spec §3 startup check, scoped by

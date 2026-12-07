@@ -75,10 +75,7 @@ func (s *Service) fightCoach(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, "pack", err)
 		return
 	}
-	if access == AccessTeaser {
-		httpx.WriteOK(w, r, http.StatusOK, teaserOf(l.pack))
-		return
-	}
+
 	sv, err := s.serve(r.Context(), req, l, account)
 	if err != nil {
 		s.fail(w, r, "serve", err)

@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 )
 
@@ -66,9 +65,7 @@ func (s *Service) register(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, http.StatusUnprocessableEntity, "invalid", "check the fields", fields)
 		return
 	}
-	if req.Kind == KindSim && !s.premium(w, r, actor.UserID) {
-		return
-	}
+
 	expires, err := s.objectExpiry(r.Context(), actor.UserID, req)
 	if errors.Is(err, errNotFound) {
 		httpx.WriteError(w, r, http.StatusNotFound, "not_found", "no such "+req.Kind, nil)
@@ -105,20 +102,6 @@ func (s *Service) unregister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
-}
-
-// premium reports whether the caller holds server_sims, having written the 402 when not.
-func (s *Service) premium(w http.ResponseWriter, r *http.Request, userID int64) bool {
-	ok, _, err := s.Entitlements.Can(r.Context(), userID, entitlements.FeatureServerSims)
-	if err != nil {
-		s.fail(w, r, "live_premium", err, "could not check your account just now")
-		return false
-	}
-	if !ok {
-		httpx.WriteError(w, r, http.StatusPaymentRequired, "premium_required",
-			"server sims are part of Premium", nil)
-	}
-	return ok
 }
 
 // objectExpiry checks the object is the caller's to follow and answers when its registration

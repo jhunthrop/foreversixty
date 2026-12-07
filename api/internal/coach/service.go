@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/character"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/jobs"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
 	"github.com/jhunthrop/foreversixty/api/internal/rating"
@@ -29,13 +28,12 @@ const ReviewJobCommand = "coach-review"
 
 // Service serves the coach routes and runs the coach-review job.
 type Service struct {
-	Store        *Store
-	Reports      *reports.Store
-	Accounts     reports.GuildRanker
-	Owners       Owners
-	Entitlements Entitlementer
-	Summaries    Getter
-	Tables       TableSource
+	Store     *Store
+	Reports   *reports.Store
+	Accounts  reports.GuildRanker
+	Owners    Owners
+	Summaries Getter
+	Tables    TableSource
 	// Talents reads the character's talents for the cooldowns they shorten (F1, F7); nil,
 	// or a failed read, leaves them unknown.
 	Talents  TalentSource
@@ -62,12 +60,6 @@ type Service struct {
 // Owners answers whether an account owns a character. auth.Store satisfies it.
 type Owners interface {
 	OwnsCharacter(ctx context.Context, userID int64, key string) (bool, error)
-}
-
-// Entitlementer answers feature questions. entitlements.Store satisfies it.
-type Entitlementer interface {
-	Can(ctx context.Context, userID int64, f entitlements.Feature) (bool, entitlements.Reason, error)
-	CanForGuild(ctx context.Context, guildID, userID int64, f entitlements.Feature) (bool, entitlements.Reason, error)
 }
 
 // Getter reads one object out of the bucket. *r2.Client satisfies it.

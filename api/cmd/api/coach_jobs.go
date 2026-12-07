@@ -12,7 +12,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/coach"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/jobs"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
@@ -53,7 +52,7 @@ func runCoachReview(ctx context.Context, log *slog.Logger, args []string) error 
 func jobWiring(cfg config.Config, pool *pgxpool.Pool, bucket coach.Getter, log *slog.Logger) coachWiring {
 	return coachWiring{
 		cfg: cfg, pool: pool, reports: &reports.Store{Pool: pool},
-		auth: &auth.Store{Pool: pool, Log: log}, entitle: &entitlements.Store{Pool: pool},
+		auth: &auth.Store{Pool: pool, Log: log},
 		sims: &sims.Store{Pool: pool}, summaries: bucket, log: log, newRunner: jobRunners(cfg),
 	}
 }

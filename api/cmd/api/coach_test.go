@@ -19,7 +19,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/coach"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/jobs"
 	"github.com/jhunthrop/foreversixty/api/internal/llm"
@@ -79,7 +78,7 @@ func testWiring(t *testing.T, buf *bytes.Buffer, runners *boundJobs) coachWiring
 	return coachWiring{
 		cfg: cfg, pool: pool, deps: &server.Deps{Guilds: &guilds.Service{}},
 		rating: &rating.Store{Pool: pool}, reports: &reports.Store{Pool: pool}, auth: &auth.Store{Pool: pool},
-		entitle: &entitlements.Store{Pool: pool}, sims: &sims.Store{Pool: pool}, summaries: fakeBucket{},
+		sims: &sims.Store{Pool: pool}, summaries: fakeBucket{},
 		log: slog.New(slog.NewTextHandler(buf, nil)), newRunner: runners.factory,
 	}
 }

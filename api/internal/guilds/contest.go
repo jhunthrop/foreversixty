@@ -34,6 +34,14 @@ var (
 // month.
 const claimUpheldCooldown = 30 * 24 * time.Hour
 
+// The claim states a guild reports.
+const (
+	ClaimStateUnclaimed = "unclaimed"
+	ClaimStatePending   = "pending"
+	ClaimStateClaimed   = "claimed"
+	ClaimStateContested = "contested"
+)
+
 // ClaimStateView is the claim state object GET /v1/guilds/{id}/settings
 // and GET /v1/guilds/{id}/home both expose (2026-09-21 security review
 // response, spec §2.4's amendment). Frozen (added by the second review

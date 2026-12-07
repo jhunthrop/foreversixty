@@ -1891,23 +1891,25 @@ components:
         you_are_billing_contact: { type: boolean }
     Entitlements:
       type: object
-      description: Every Premium feature pre-resolved for the caller (Go auth.EntitlementsView). A feature is available exactly when its flag is true.
-      required: [server_sims, retention, multi_compare, history, notifications, officer_views, roster_check, log_coach, supporter_mark, personal_portal, billing]
+      description: The feature flags app builds before the free release read (Go auth.EntitlementsView). Always true since 2026-12. Kept for app builds before the free release.
+      deprecated: true
+      required: [server_sims, retention, multi_compare, history, notifications, officer_views, roster_check, log_coach, supporter_mark, personal_portal]
       properties:
-        server_sims: { type: boolean }
-        retention: { type: boolean }
-        multi_compare: { type: boolean }
-        history: { type: boolean }
-        notifications: { type: boolean }
-        officer_views: { type: boolean }
-        roster_check: { type: boolean }
-        log_coach: { type: boolean }
-        supporter_mark: { type: boolean }
-        personal_portal: { type: boolean }
-        billing: { oneOf: [{ $ref: '#/components/schemas/Billing' }, { type: "null" }] }
+        server_sims: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        retention: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        multi_compare: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        history: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        notifications: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        officer_views: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        roster_check: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        log_coach: { type: boolean, deprecated: true, description: Always true since 2026-12. Kept for app builds before the free release. }
+        supporter_mark: { type: boolean, deprecated: true, description: Always false until support levels ship. }
+        personal_portal: { type: boolean, deprecated: true, description: Always false since 2026-12. }
+        billing: { oneOf: [{ $ref: '#/components/schemas/Billing' }, { type: "null" }], deprecated: true, description: Never sent since 2026-12. }
     Billing:
       type: object
-      description: The caller's personal plan (Go auth.BillingView). The apps never show a purchase flow.
+      deprecated: true
+      description: The caller's personal plan (Go auth.BillingView). Never sent since 2026-12.
       required: [plan, source, status, current_period_end, cancel_at_period_end]
       properties:
         plan: { type: string }
@@ -2245,8 +2247,8 @@ components:
           properties:
             role: { type: string }
             verified: { type: boolean }
-            officer_tools: { type: boolean }
-            raid_guild_tools: { type: boolean }
+            officer_tools: { type: boolean, deprecated: true, description: "True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release." }
+            raid_guild_tools: { type: boolean, deprecated: true, description: "True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release." }
             verify:
               type: object
               title: GuildHomeVerify
@@ -7753,7 +7755,7 @@ paths:
             planner estimates the run past the job's budget (error.fields
             carries estimate_sec and budget_sec, also as decimal strings).
         '401': { description: Sign in first }
-        '402': { description: 'premium_required: running on our servers is a premium feature' }
+        '429': { description: 'sims_daily_cap: the account started its server sims for the UTC day (SIMS_DAILY_CAP)' }
         '502': { description: The run was recorded but could not be started }
   /v1/notifications/discord:
     put:
@@ -7792,7 +7794,6 @@ paths:
                       data: { $ref: '#/components/schemas/DiscordBlock' }
         '400': { description: 'invalid: the body is malformed or the URL is not a Discord webhook URL (the message never echoes it)' }
         '401': { description: Sign in first }
-        '402': { description: 'premium_required: Discord messages are part of Premium' }
         '404': { description: 'not_found: an events-only change with no webhook saved' }
         '422': { description: 'invalid: the URL parsed but Discord did not accept it; nothing is stored' }
         '429': { description: 'rate_limited: more than 10 saves in a minute' }
@@ -7840,7 +7841,6 @@ paths:
       responses:
         '204': { description: Posted }
         '401': { description: Sign in first }
-        '402': { description: 'premium_required' }
         '404': { description: 'not_found: no webhook saved' }
         '429': { description: 'rate_limited: more than 5 tests in a minute' }
         '502': { description: "upstream: Discord answered with an error; error.message is its own message (or the status text), URL and token removed, at most 140 characters" }
@@ -7916,8 +7916,8 @@ paths:
         '401':
           description: "No session or device token, or a dead one"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '402':
-          description: "premium_required: running on our servers is a premium feature"
+        '429':
+          description: "sims_daily_cap: the account started its server sims for the UTC day (SIMS_DAILY_CAP)"
           x-fixtures: [sims.rerun.error-premium-required]
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
@@ -8092,7 +8092,6 @@ paths:
       responses:
         '200': { description: "The history", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
         '401': { description: 'Not signed in' }
-        '402': { description: 'premium_required: character history is a premium feature' }
         '404': { description: 'not_found: not the owner, or an anonymised character' }
   /v1/characters/{region}/{ruleset}/{name}:
     get:
@@ -8306,8 +8305,8 @@ paths:
         run (the same sims row and job POST /v1/sims/run starts, built from the request's own
         gear code) unless that character already has the same request, or any request in the
         last hour whose run has not failed ("duplicate"; a run that failed does not hold the
-        hour, so the player can ask again at once); an account without server sims gets
-        "premium_required", a
+        hour, so the player can ask again at once); an account past its daily server sims gets
+        "daily_cap", a
         deployment that cannot start the job "unavailable". Its `roster_snapshot` is stored for
         the guild the exporting character belongs to, and only that guild ("not_in_guild"
         otherwise); a newer snapshot replaces the guild's last one. GET /v1/guilds/{id}/home
@@ -8382,7 +8381,7 @@ paths:
             { stored, outbox? } where stored counts the exports written (the list, plus the
             outbox's own export when the list did not already carry that character) and outbox,
             present when the body carried one, is { status: "read" | "ignored", export?: "stored" |
-            "unknown_character", sim_request?: "queued" | "duplicate" | "premium_required" |
+            "unknown_character", sim_request?: "queued" | "duplicate" | "daily_cap" |
             "unavailable" | "unknown_character" | "invalid" | "not_started", roster_snapshot?:
             "stored" | "not_in_guild" | "unknown_character" | "invalid", dropped_members?: the
             number of snapshot members left out for failing validation (absent when none) }, each
@@ -8650,7 +8649,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
         '403':
-          description: "forbidden, guild_plan_required or raid_guild_required"
+          description: "forbidden"
           x-fixtures: [guild.raid.patch.error-forbidden]
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
@@ -8775,7 +8774,7 @@ paths:
                 allOf:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
-        '403': { description: "forbidden or guild_plan_required", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: "forbidden", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '404': { description: "No such raid or character", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "claim_contested", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '422': { description: "invalid: no excused, or no attendance row for the character", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
@@ -8809,7 +8808,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
         '400': { description: "invalid: the body is not JSON", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
-        '403': { description: "forbidden or guild_plan_required", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: "forbidden", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '404': { description: "No such raid (also to a signed-out caller)", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "conflict: the raid has no matched log; or claim_contested", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '422': { description: "invalid: status, or the character is not a verified raider of the guild", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
@@ -8832,7 +8831,7 @@ paths:
                 allOf:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
-        '403': { description: "forbidden or guild_plan_required", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: "forbidden", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '404': { description: "No such raid", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "conflict: the raid has no matched log; or claim_contested", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/{id}/raids/{raid}/report/post:
@@ -8864,7 +8863,7 @@ paths:
                     properties:
                       data: { type: object, required: [posted_at], properties: { posted_at: { type: string, format: date-time } } }
         '400': { description: "invalid: the body is not JSON", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
-        '403': { description: "forbidden or guild_plan_required", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: "forbidden", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '404': { description: "No such raid", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "conflict (not done, or the log is not public), already_posted, not_posted (a repost of a report never posted), or claim_contested", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '502': { description: "post_failed: the post reached no channel; try again", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
@@ -8905,7 +8904,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/SignupAnswer' } } }
         '403':
-          description: "forbidden (the message is the sentence to show) or guild_plan_required"
+          description: "forbidden (the message is the sentence to show)"
           x-fixtures: [guild.signup.error-forbidden, guild.signup.error-plan-required]
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
@@ -8979,7 +8978,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
         '403':
-          description: "forbidden or guild_plan_required"
+          description: "forbidden"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
           description: "No such raid"
@@ -9006,7 +9005,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
         '403':
-          description: "forbidden or guild_plan_required"
+          description: "forbidden"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
           description: "No such raid"
@@ -9057,7 +9056,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidPingResult' } } }
         '403':
-          description: "forbidden or guild_plan_required"
+          description: "forbidden"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
           description: "No such raid"
@@ -9096,7 +9095,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
         '403':
-          description: "forbidden or guild_plan_required"
+          description: "forbidden"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
           description: "No such raid, or no such encounter or slot in the raid's zone"
@@ -9125,7 +9124,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidView' } } }
         '403':
-          description: "forbidden or guild_plan_required"
+          description: "forbidden"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
           description: "No such raid, encounter or slot"
@@ -9156,7 +9155,7 @@ paths:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RaidAssignmentPostResult' } } }
         '403':
-          description: "forbidden or guild_plan_required"
+          description: "forbidden"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
           description: "No such raid"
@@ -9564,7 +9563,7 @@ paths:
                           character_key: { type: string }
                           votes: { $ref: '#/components/schemas/LootCouncilVotes' }
         '400': { description: "invalid (body, night, item or character)", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
-        '403': { description: "forbidden (not an officer), guild_plan_required or raid_guild_required", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: "forbidden (not an officer)", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "voting_closed (the drop is awarded on that night) or claim_contested", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/{id}/loot/interest:
     get:
@@ -9614,7 +9613,7 @@ paths:
                           character_key: { type: string }
                           ms_os: { type: [string, "null"], enum: [ms, os, null] }
         '400': { description: "invalid", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
-        '403': { description: "forbidden (not a member, or another's character), guild_plan_required or raid_guild_required", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: "forbidden (not a member, or another's character)", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "voting_closed or claim_contested", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/{id}/loot/awards:
     post:
@@ -9644,7 +9643,7 @@ paths:
                           award_id: { type: integer, format: int64 }
                           status: { type: string, enum: [awarded] }
         '400': { description: "invalid (item, character, raid, night, ms_os or a reason over 200 characters)", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
-        '403': { description: "forbidden, guild_plan_required or raid_guild_required", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: "forbidden", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "claim_contested", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/{id}/export/loot.csv:
     get:
@@ -10026,10 +10025,6 @@ paths:
                   - { type: object, properties: { data: { $ref: '#/components/schemas/LiveActivityRegistered' } } }
         '400':
           description: "invalid: a body that is not JSON"
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '402':
-          description: "premium_required: a sim registration without server_sims"
-          x-fixtures: [live.register.error-premium-required]
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '404':
           description: "not_found: a raid you may not see, one that has ended, or a sim that is not yours"

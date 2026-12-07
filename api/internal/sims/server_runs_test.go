@@ -104,7 +104,6 @@ func TestSeenMarksTheOwnersDoneRunAndRefusesOthers(t *testing.T) {
 
 func TestRerunStartsTheFailedRunsStoredRequest(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	old := failedServerRun(h, "ccccccccccc1")
 
 	res := h.do(http.MethodPost, "/v1/sims/ccccccccccc1/rerun", "", nil)
@@ -151,7 +150,6 @@ func TestRerunStartsTheFailedRunsStoredRequest(t *testing.T) {
 
 func TestRerunRefusesADoneRowAndAnotherUsersRow(t *testing.T) {
 	h := newHarness(t)
-	h.entitlements.allowed = true
 	finishedServerRun(h, "ddddddddddd1", "warrior-fury")
 	failedServerRun(h, "ddddddddddd2")
 
@@ -167,14 +165,15 @@ func TestRerunRefusesADoneRowAndAnotherUsersRow(t *testing.T) {
 	}
 }
 
-func TestRerunIsGatedByTheEntitlement(t *testing.T) {
+func TestRerunIsHeldToTheDailyCap(t *testing.T) {
 	h := newHarness(t)
+	h.service.DailyCap = 0
 	failedServerRun(h, "eeeeeeeeeee1")
 	res := h.do(http.MethodPost, "/v1/sims/eeeeeeeeeee1/rerun", "", nil)
-	if res.StatusCode != http.StatusPaymentRequired {
-		t.Fatalf("status %d, want 402", res.StatusCode)
+	if res.StatusCode != http.StatusTooManyRequests {
+		t.Fatalf("status %d, want 429", res.StatusCode)
 	}
-	if code := h.errorCode(res); code != "premium_required" {
+	if code := h.errorCode(res); code != CodeDailyCap {
 		t.Fatalf("code %q", code)
 	}
 }

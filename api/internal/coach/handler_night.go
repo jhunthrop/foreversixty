@@ -13,7 +13,7 @@ import (
 // Codes the night, recent and history routes answer with.
 const (
 	codeNotFound = "not_found"
-	codeNoPlan   = "no_plan"
+
 	codeFlagged  = "flagged"
 	codeInvalid  = "invalid"
 	codeInternal = "internal"
@@ -67,17 +67,15 @@ func (s *Service) nightLine(w http.ResponseWriter, r *http.Request) {
 		FindingCount: line.FindingCount, FightIndex: line.FightIndex})
 }
 
-// ownerGate lets AccessFull through; the teaser (an owner without log_coach) is 403
-// no_plan; an officer, a moderator and anyone else get the 404 of an unknown report. A
-// flagged report answers 404 flagged, but only to a viewer who may see it.
+// ownerGate lets AccessFull through; an officer, a moderator and anyone else get the 404 of
+// an unknown report. A flagged report answers 404 flagged, but only to a viewer who may see it.
 func ownerGate(w http.ResponseWriter, r *http.Request, rep reports.Report, access Access) bool {
 	switch {
 	case access != AccessNone && rep.Flagged != nil:
 		httpx.WriteError(w, r, http.StatusNotFound, codeFlagged, "this report is flagged", nil)
 	case access == AccessFull:
 		return true
-	case access == AccessTeaser:
-		httpx.WriteError(w, r, http.StatusForbidden, codeNoPlan, "the coach is a Premium feature", nil)
+
 	default:
 		httpx.WriteError(w, r, http.StatusNotFound, codeNotFound, "no such report", nil)
 	}

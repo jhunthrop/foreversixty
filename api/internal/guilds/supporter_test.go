@@ -8,7 +8,6 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 // seedVerifiedMember seeds a verified guild character with its export and derived membership.
@@ -32,45 +31,6 @@ func (h *httpHarness) roster(guildID, viewerID int64) map[string]RosterRow {
 		byKey[row.CharacterKey] = row
 	}
 	return byKey
-}
-
-func TestRosterRowsCarryTheSupporterMark(t *testing.T) {
-	h := newHTTPHarness(t)
-	h.svc.Supporters = &entitlements.Store{Pool: h.pool}
-	gid := seedGuild(t, h.pool, "Forever")
-	leader := seedUser(t, h.pool, "supporter-leader@example.com")
-	member := seedUser(t, h.pool, "supporter-member@example.com")
-	leaderKey := seedVerifiedMember(t, h, gid, leader, "supleader", "leader")
-	memberKey := seedVerifiedMember(t, h, gid, member, "supmember", "member")
-	if _, err := h.pool.Exec(context.Background(),
-		`insert into entitlements (guild_id, tier, plan, source, status) values ($1, 'raid_guild', 'guild', 'stripe', 'active')`, gid); err != nil {
-		t.Fatal(err)
-	}
-
-	if _, err := h.pool.Exec(context.Background(),
-		`insert into premium_seats (guild_id, slot, state, holder_user_id, given_at, movable_at)
-		 values ($1, 1, 'held', $2, now(), now() + interval '30 days')`, gid, member); err != nil {
-		t.Fatal(err)
-	}
-
-	rows := h.roster(gid, leader)
-	if !rows[memberKey].Supporter {
-		t.Errorf("%s holds a seat: supporter = false, want true", memberKey)
-	}
-	if rows[leaderKey].Supporter {
-		t.Errorf("%s has no seat: supporter = true, want false (membership grants nothing)", leaderKey)
-	}
-
-	if _, err := h.pool.Exec(context.Background(),
-		`update entitlements set status = 'canceled' where guild_id = $1`, gid); err != nil {
-		t.Fatal(err)
-	}
-	rows = h.roster(gid, leader)
-	for _, key := range []string{leaderKey, memberKey} {
-		if rows[key].Supporter {
-			t.Errorf("%s under a canceled guild plan: supporter = true, want false", key)
-		}
-	}
 }
 
 func TestRosterSupporterIsFalseWithoutAService(t *testing.T) {

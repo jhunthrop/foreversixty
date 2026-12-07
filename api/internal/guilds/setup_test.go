@@ -51,7 +51,7 @@ func stateOf(v SetupView, step string) string {
 func TestSetupStartsAtToDoAndIsOfficerOnly(t *testing.T) {
 	w := newRaidWorld(t, false)
 	v := w.setup(t)
-	if v.Total != len(SetupSteps) || len(v.Steps) != len(SetupSteps) || v.Finished || v.Plan != planNone {
+	if v.Total != len(SetupSteps) || len(v.Steps) != len(SetupSteps) || v.Finished {
 		t.Fatalf("fresh = %+v", v)
 	}
 	for i, s := range v.Steps {
@@ -59,7 +59,7 @@ func TestSetupStartsAtToDoAndIsOfficerOnly(t *testing.T) {
 			t.Fatalf("step %d = %s, want %s", i, s.Key, SetupSteps[i])
 		}
 	}
-	for _, step := range []string{StepOfficerRanks, StepRecruiting, StepRaidSchedule, StepInviteLink, StepReportVisibility, StepLinkedRole} {
+	for _, step := range []string{StepOfficerRanks, StepRecruiting, StepRaidSchedule, StepInviteLink, StepReportVisibility} {
 		if got := stateOf(v, step); got != SetupTodo {
 			t.Errorf("%s = %s, want todo", step, got)
 		}
@@ -94,12 +94,8 @@ func TestSetupDerivesFromTheGuildsData(t *testing.T) {
 			t.Errorf("%s = %s, want done", step, got)
 		}
 	}
-	if v.Plan != planRaidGuild || v.Schedule.Planned != 1 || v.Schedule.Next == nil || v.Schedule.Next.PostedAt != nil ||
-		v.Invite.Joined != 1 {
-		t.Fatalf("facts = plan %s, schedule %+v, invite %+v", v.Plan, v.Schedule, v.Invite)
-	}
-	if v.Readiness != nil {
-		t.Fatalf("a Raid guild gets no preview: %+v", v.Readiness)
+	if v.Schedule.Planned != 1 || v.Schedule.Next == nil || v.Schedule.Next.PostedAt != nil || v.Invite.Joined != 1 {
+		t.Fatalf("facts = schedule %+v, invite %+v", v.Schedule, v.Invite)
 	}
 	if len(v.Ranks.Ranks) != 2 || v.Ranks.Ranks[0].RankIndex != 0 || v.Ranks.Ranks[0].Members != 1 ||
 		v.Ranks.Ranks[1].Members != 4 || v.Ranks.Ranks[1].AtSixty != 3 ||
@@ -120,7 +116,7 @@ func TestSetupDiscordStepReadsTheWebhookWithoutTheBot(t *testing.T) {
 
 func TestSetupMarksSkipConfirmAndUndo(t *testing.T) {
 	w := newRaidWorld(t, false)
-	if v := w.mark(t, StepLinkedRole, SetupSkipped, http.StatusOK); stateOf(v, StepLinkedRole) != SetupSkipped {
+	if v := w.mark(t, StepRecruiting, SetupSkipped, http.StatusOK); stateOf(v, StepRecruiting) != SetupSkipped {
 		t.Fatalf("skip = %+v", v.Steps)
 	}
 	if v := w.mark(t, StepOfficerRanks, SetupDone, http.StatusOK); stateOf(v, StepOfficerRanks) != SetupDone || v.Done != 1 {
@@ -142,9 +138,9 @@ func TestSetupMarksSkipConfirmAndUndo(t *testing.T) {
 		t.Fatalf("all skipped = %+v", v)
 	}
 	w.setContested(t, true)
-	w.mark(t, StepLinkedRole, SetupDone, http.StatusConflict)
+	w.mark(t, StepInviteLink, SetupDone, http.StatusConflict)
 	w.as(w.member)
-	if res := w.h.do(http.MethodPut, w.path("/setup/%s", StepLinkedRole), `{"state":"done"}`); res.StatusCode != http.StatusForbidden {
+	if res := w.h.do(http.MethodPut, w.path("/setup/%s", StepInviteLink), `{"state":"done"}`); res.StatusCode != http.StatusForbidden {
 		t.Fatalf("member mark = %d", res.StatusCode)
 	}
 }
@@ -164,18 +160,6 @@ func TestSpecClassName(t *testing.T) {
 		if got := specClassName(c.spec, c.class); got != c.want {
 			t.Errorf("specClassName(%v, %q) = %q, want %q", c.spec, c.class, got, c.want)
 		}
-	}
-}
-
-// A guild without Raid guild sees what the readiness board would flag for its next raid.
-func TestSetupPreviewsReadinessWithoutRaidGuild(t *testing.T) {
-	w := newRaidWorld(t, false)
-	raid := w.createRaid(t)
-	w.as(w.member)
-	w.signup(t, raid.ID, memberKeyA, `{"state":"in"}`)
-	v := w.setup(t)
-	if v.Readiness == nil || v.Readiness.Signed != 1 || v.Readiness.RaidTitle == "" || v.Readiness.Names == nil {
-		t.Fatalf("preview = %+v", v.Readiness)
 	}
 }
 

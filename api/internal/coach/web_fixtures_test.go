@@ -111,12 +111,6 @@ func furyWorked(t *testing.T) Input {
 	return furyNight(t, seededAt(food("Grilled Squid")), bloodthirstWithGaps(webFuryGaps), span(40_000, 45_000), span(165_000, 174_000))
 }
 
-// furyOneFinding is the worked example with the flask brought and the bar never full.
-func furyOneFinding(t *testing.T) Input {
-	t.Helper()
-	return furyNight(t, fullKit(), bloodthirstWithGaps(webFuryGaps))
-}
-
 // furyClean is everything brought and Bloodthirst on cooldown: nothing to fix.
 func furyClean(t *testing.T) Input {
 	t.Helper()
@@ -324,7 +318,7 @@ func webFixtures(t *testing.T) map[string]any {
 	noSpec.Row.Spec = ""
 	short.Fight = withDuration(short.Fight, 25_000)
 	preparing.Refs = Refs{SimPreparing: true}
-	clean, oneFinding, raidBuff := furyClean(t), furyOneFinding(t), furyRaidBuff(t)
+	clean, raidBuff := furyClean(t), furyRaidBuff(t)
 	historyFirst, historyOlder := webHistoryPages(webHistoryItems(t, workedPack, furyDoc, fury))
 
 	return map[string]any{
@@ -340,10 +334,6 @@ func webFixtures(t *testing.T) map[string]any {
 		"fury-not-reviewable-trash.json": withStatus(trash, fury, StatusNotReviewable),
 		"fury-not-reviewable-short.json": withStatus(short, fury, StatusNotReviewable),
 		"not-reviewable-spec.json":       withStatus(noSpec, fury, StatusNotReviewable),
-		"fury-teaser-several.json":       teaserOf(workedPack),
-		"fury-teaser-one.json":           teaserOf(Review(oneFinding)),
-		"fury-teaser-empty.json":         teaserOf(Review(clean)),
-		"fury-teaser-no-first.json":      teaserOf(Review(raidBuff)),
 		"holy-model.json":                webAnswer(holyIn, webHolyKey, AccessFull, modelOf(holyDoc, holy)),
 		"holy-rules.json":                webAnswer(holyIn, webHolyKey, AccessFull, rulesOf(holyPack, holy)),
 		"last-raid-molten-core.json":     webNight(webMCZone, moltenCoreNightPacks(t)),

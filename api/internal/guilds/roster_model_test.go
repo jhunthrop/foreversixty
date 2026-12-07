@@ -174,7 +174,7 @@ func TestCapabilitiesTable(t *testing.T) {
 		{"an officer in an unclaimed guild", Guild{}, false, true,
 			[]string{CapApprove, CapRemove, CapSettings, CapAward}},
 		{"the guild master holding the claim", claimedBy(me), false, true,
-			[]string{CapApprove, CapRemove, CapSettings, CapAward, CapBilling, CapRelease}},
+			[]string{CapApprove, CapRemove, CapSettings, CapAward, CapRelease}},
 		{"a claimant who lost their rank may still release", claimedBy(me), false, false, []string{CapRelease}},
 		{"a moderator", claimedBy(other), true, false, []string{CapRemove, CapSettings, CapRelease}},
 	}
@@ -252,7 +252,7 @@ func TestStoreCapabilitiesReadsTheViewersStanding(t *testing.T) {
 		uid  int64
 		want []string
 	}{
-		{"the guild master", master, []string{CapApprove, CapRemove, CapSettings, CapAward, CapBilling, CapRelease}},
+		{"the guild master", master, []string{CapApprove, CapRemove, CapSettings, CapAward, CapRelease}},
 		{"an officer", officer, []string{CapApprove, CapRemove, CapSettings, CapAward}},
 		{"a member", member, []string{}},
 		{"an officer nobody has approved", waitingOfficer, []string{}},
@@ -415,7 +415,6 @@ func TestLootCountsAnInvitedMemberAsACandidate(t *testing.T) {
 	real := realTreesStore(t)
 	h.store.Trees, h.store.DataDir = real.Trees, real.DataDir
 	gid := seedGuild(t, h.pool, "Forever")
-	grantOfficerTools(t, h, gid)
 	seedHunterCharacter(t, h, gid, "inv-loot-member@example.com", "us/hardcore/invlootmember", 21524)
 
 	invitee := seedUser(t, h.pool, "inv-loot-invitee@example.com")

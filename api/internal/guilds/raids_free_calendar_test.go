@@ -7,7 +7,6 @@ package guilds
 
 import (
 	"net/http"
-	"strings"
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
@@ -33,25 +32,4 @@ func TestTheRaidCalendarIsFreeForAClaimedGuildsOfficers(t *testing.T) {
 		t.Fatalf("post now = %d: %s", res.StatusCode, readBody(res))
 	}
 	w.statusAction(t, raid.ID, "cancel")
-}
-
-// The raid tools beyond the calendar still answer guild_plan_required on a free guild.
-func TestTheRaidToolsKeepTheGuildPlan(t *testing.T) {
-	w := newRaidWorld(t, false)
-	raid := w.createRaids(t, raidBody(futureStart(), 0))[0]
-	w.as(w.officer)
-	for _, c := range []struct{ method, path, body string }{
-		{http.MethodPut, "/raids/%d/comp-target", `{"tanks":2,"healers":8,"melee":10,"ranged":20}`},
-		{http.MethodPost, "/raids/%d/ping", ""},
-	} {
-		res := w.h.do(c.method, w.path(c.path, raid.ID), c.body)
-		if body := readBody(res); res.StatusCode != http.StatusForbidden || !strings.Contains(body, "guild_plan_required") {
-			t.Errorf("%s %s = %d: %s", c.method, c.path, res.StatusCode, body)
-		}
-	}
-	// A member still cannot write the calendar.
-	w.as(w.member)
-	if res := w.h.do(http.MethodPost, w.path("/raids/%d/lock", raid.ID), ""); res.StatusCode != http.StatusForbidden {
-		t.Fatalf("member lock = %d", res.StatusCode)
-	}
 }

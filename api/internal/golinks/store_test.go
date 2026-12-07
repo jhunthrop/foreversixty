@@ -161,7 +161,7 @@ func TestStoreFunnelFollowsEachLinksAccounts(t *testing.T) {
 	if got == nil || reddit == nil {
 		t.Fatalf("funnel is missing a link: %+v", rows)
 	}
-	want := FunnelRow{Link: got.Link, Clicks: 3, BotClicks: 1, SignIns: 3, Linked: 2, Premium: 1}
+	want := FunnelRow{Link: got.Link, Clicks: 3, BotClicks: 1, SignIns: 3, Linked: 2}
 	if *got != want {
 		t.Fatalf("funnel row = %+v, want %+v", *got, want)
 	}

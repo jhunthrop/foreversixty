@@ -25,15 +25,15 @@ const maxBody = 1 << 10
 // The answers' words. The guild sentences follow the guild-owner decision recorded in
 // docs/superpowers/specs/2026-11-07-account-delete-design.md ("Guild owner decision").
 const (
-	msgInvalid      = "send what you typed to confirm"
-	msgMismatch     = "Type your BattleTag or delete to confirm."
-	fieldConfirm    = "your BattleTag or delete"
-	msgStaff        = "Staff accounts are closed by support. Email help@foreversixty.gg."
-	msgBilling      = "Could not cancel your subscription just now, so nothing was deleted. Try again in a few minutes."
-	msgFailed       = "could not delete your account just now"
-	msgGone         = "this account no longer exists"
-	claimSentence   = "You hold the claim on %s. Release the claim on your account page first, so the in-game guild master can claim it again."
-	planSentence    = "You pay for the Guild plan of %s, so deleting your account would end it for the whole guild right away, with no refund. Have another officer take over billing on the guild page, or cancel the plan from Manage billing, before you delete."
+	msgInvalid   = "send what you typed to confirm"
+	msgMismatch  = "Type your BattleTag or delete to confirm."
+	fieldConfirm = "your BattleTag or delete"
+	msgStaff     = "Staff accounts are closed by support. Email help@foreversixty.gg."
+
+	msgFailed     = "could not delete your account just now"
+	msgGone       = "this account no longer exists"
+	claimSentence = "You hold the claim on %s. Release the claim on your account page first, so the in-game guild master can claim it again."
+
 	guildNamesField = "guilds"
 )
 
@@ -88,26 +88,20 @@ func (h *Handler) refuse(w http.ResponseWriter, r *http.Request, err error) {
 		httpx.WriteError(w, r, http.StatusConflict, "staff_account", msgStaff, nil)
 	case errors.Is(err, ErrNotFound):
 		httpx.WriteError(w, r, http.StatusUnauthorized, "unauthorized", msgGone, nil)
-	case errors.Is(err, ErrBilling):
-		h.Service.logger().Error("account", "op", "delete", "stage", "billing", "user_id", auth.ActorFrom(r.Context()).UserID, "err", err)
-		httpx.WriteError(w, r, http.StatusServiceUnavailable, "billing_unavailable", msgBilling, nil)
+
 	default:
 		h.Service.logger().Error("account", "op", "delete", "user_id", auth.ActorFrom(r.Context()).UserID, "err", err)
 		httpx.WriteError(w, r, http.StatusInternalServerError, "internal", msgFailed, nil)
 	}
 }
 
-// ObligationMessage is the refusal's sentence: one for the claims held, one for the plans
-// paid, each naming its guilds.
+// ObligationMessage is the refusal's sentence for the claims held, naming their guilds.
 func ObligationMessage(guilds []Obligation) string {
-	var parts []string
-	if names := guildNames(guilds, func(o Obligation) bool { return o.Claim }, ""); names != "" {
-		parts = append(parts, fmt.Sprintf(claimSentence, names))
+	names := guildNames(guilds, func(o Obligation) bool { return o.Claim }, "")
+	if names == "" {
+		return ""
 	}
-	if names := guildNames(guilds, func(o Obligation) bool { return o.GuildPlan }, ""); names != "" {
-		parts = append(parts, fmt.Sprintf(planSentence, names))
-	}
-	return strings.Join(parts, " ")
+	return fmt.Sprintf(claimSentence, names)
 }
 
 // guildNames lists the names of the guilds keep picks: joined by sep, or as prose ("A, B

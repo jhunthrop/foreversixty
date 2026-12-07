@@ -13,7 +13,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 // raidChar is one character a raid test seeds: a guild_characters row plus its characters row.
@@ -50,7 +49,6 @@ func newRaidWorld(t *testing.T, withPlan bool) raidWorld {
 		raidChar{memberKeyB, "Sunderfel", "mage", true},
 		raidChar{memberKeyC, "Unverifiedalt", "rogue", false})
 	w.member2 = w.seedRaider(t, "member2@example.com", "member", raidChar{member2Key, "Mirelle", "priest", true})
-	h.svc.Entitlements = &entitlements.Store{Pool: h.pool}
 	if withPlan {
 		if _, err := h.pool.Exec(t.Context(), scopedGrantSQL, gid); err != nil {
 			t.Fatal(err)

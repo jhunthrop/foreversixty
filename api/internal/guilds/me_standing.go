@@ -81,10 +81,7 @@ func (s *Store) GuildStanding(ctx context.Context, viewerID int64, guildIDs []in
 	if err != nil {
 		return nil, err
 	}
-	plan, err := s.planViews(ctx, viewerID, guildIDs, claims, approvers)
-	if err != nil {
-		return nil, err
-	}
+
 	for _, id := range identities {
 		claim, verified := claims[id.id], verify[id.id]
 		st := auth.GuildStanding{
@@ -94,8 +91,6 @@ func (s *Store) GuildStanding(ctx context.Context, viewerID int64, guildIDs []in
 			Slug:         character.Slug(id.name),
 			CrestURL:     CrestURL(s.APIBaseURL, id.id, id.crestKey),
 			Faction:      id.faction,
-			Subscribe:    plan.subscribe[id.id],
-			Covered:      plan.covered[id.id],
 		}
 		if id.snapshot {
 			// Everyone on the guild: the Roster list (names in game without an account
@@ -107,34 +102,6 @@ func (s *Store) GuildStanding(ctx context.Context, viewerID int64, guildIDs []in
 		out[id.id] = st
 	}
 	return out, nil
-}
-
-// standingPlanViews is the two plan-backed views of each guild.
-type standingPlanViews struct {
-	subscribe map[int64]*auth.GuildSubscribeView
-	covered   map[int64]*auth.GuildCoveredView
-}
-
-// planViews reads every guild's plan row once and answers both plan-backed views from it. With
-// no plan reader wired both stay nil, the older /v1/me shape.
-func (s *Store) planViews(ctx context.Context, viewerID int64, guildIDs []int64,
-	claims map[int64]auth.GuildClaimView, approvers map[int64]approverFact) (standingPlanViews, error) {
-	if s.Plans == nil {
-		return standingPlanViews{}, nil
-	}
-	plans, err := s.Plans.GuildBillings(ctx, guildIDs)
-	if err != nil {
-		return standingPlanViews{}, err
-	}
-	subscribe, err := s.subscribeViews(ctx, viewerID, guildIDs, claims, approvers, plans)
-	if err != nil {
-		return standingPlanViews{}, err
-	}
-	covered, err := s.coveredViews(ctx, viewerID, guildIDs, plans)
-	if err != nil {
-		return standingPlanViews{}, err
-	}
-	return standingPlanViews{subscribe: subscribe, covered: covered}, nil
 }
 
 // identityRows reads every guild's identity and newest snapshot in one query.

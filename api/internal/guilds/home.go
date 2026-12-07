@@ -858,8 +858,9 @@ func (s *Service) home(w http.ResponseWriter, r *http.Request) {
 	}
 	s.markSupporters(r.Context(), view.Roster, view.Pending)
 	if verifiedOfficer {
-		view.Viewer.OfficerTools = s.officerTools(r.Context(), guildID, actor.UserID)
-		view.Viewer.RaidGuildTools = s.raidGuildTools(r.Context(), guildID, actor.UserID)
+		// Deprecated flags kept for app builds before the free release: true exactly for officers.
+		view.Viewer.OfficerTools = true
+		view.Viewer.RaidGuildTools = true
 	}
 	httpx.CachePrivate(w)
 	httpx.WriteOK(w, r, http.StatusOK, view)

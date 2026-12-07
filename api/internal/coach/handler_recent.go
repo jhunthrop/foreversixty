@@ -71,9 +71,8 @@ func (s *Service) recentLine(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Service) recentReviews(ctx context.Context, userID int64, keys []string) ([]historyItem, error) {
-	can, err := s.canCoach(ctx, userID)
-	if err != nil || !can || len(keys) == 0 {
-		return []historyItem{}, err
+	if len(keys) == 0 {
+		return []historyItem{}, nil
 	}
 	return s.storedReviews(ctx, keys, nil, historyPageSize)
 }

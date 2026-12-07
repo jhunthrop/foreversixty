@@ -41,7 +41,7 @@ func mountRaidPostNowRoute(mux *http.ServeMux, s *Service, officerLimit func(htt
 }
 
 func (s *Service) postRaidNow(w http.ResponseWriter, r *http.Request) {
-	guildID, raid, ok := s.calendarRaid(w, r, raidPostNowOp)
+	guildID, raid, ok := s.officerRaid(w, r, raidPostNowOp)
 	if !ok {
 		return
 	}

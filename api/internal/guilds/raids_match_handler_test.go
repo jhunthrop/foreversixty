@@ -203,11 +203,6 @@ func TestMatchRoutesRefuseMembersAndNeedThePlanAndHonourTheFreeze(t *testing.T) 
 	for _, rt := range routes {
 		expectError(t, w.h.do(rt.method, rt.path, rt.body), http.StatusConflict, "claim_contested")
 	}
-	w.setContested(t, false)
-	w.dropPlan(t)
-	for _, rt := range routes {
-		expectError(t, w.h.do(rt.method, rt.path, rt.body), http.StatusForbidden, "guild_plan_required")
-	}
 }
 
 func TestDeleteMatchClearsTheLogAndRestoresTheStatus(t *testing.T) {

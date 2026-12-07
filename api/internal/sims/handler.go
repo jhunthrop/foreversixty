@@ -40,7 +40,7 @@ const (
 	// JSON with a gear list in it, so 256 KB is generous.
 	maxRequestBytes = 256 << 10
 	// SimRunJobCommand is the argument the image dispatches on for one
-	// premium run, the way ParseJobCommand does for an upload.
+	// server run, the way ParseJobCommand does for an upload.
 	SimRunJobCommand = "sim-run"
 	// maxTitle bounds the name a member may give a saved sim, in
 	// runes.
@@ -56,26 +56,24 @@ const (
 	// this is a per-account cost cap on top of the router-wide 300/min
 	// per-IP budget (night-api-security finding, LOW - a compromised
 	// session could otherwise run up real compute cost from a rotating
-	// set of addresses). The route already gates on
-	// entitlements.FeatureServerSims (a personal premium or guild plan)
-	// before this is ever reached, and that check is a plain yes/no -
-	// there is no further numeric entitlement tier within "entitled" to
-	// key a larger or smaller budget off, so every entitled account
-	// shares this one cap.
+	// set of addresses). The daily cap (Service.DailyCap) bounds the day.
 	simsRunPerMinute = 6
 )
 
 // Service serves the simulator routes.
 type Service struct {
 	Store *Store
-	// Accounts answers the server-sims entitlement question. Nil means
-	// the premium lane is not offered.
-	Accounts Entitlementer
-	// Jobs starts the premium lane's Cloud Run job. Nil means the
-	// deployment cannot reach it, and the premium lane is not offered.
+	// DailyCap is how many server runs one account may start per UTC day
+	// (config SIMS_DAILY_CAP); past it the run routes answer 429
+	// sims_daily_cap and addon requests record daily_cap.
+	DailyCap int
+	// Now is the clock the daily cap reads; time.Now when nil.
+	Now func() time.Time
+	// Jobs starts the server lane's Cloud Run job. Nil means the
+	// deployment cannot reach it, and the server lane is not offered.
 	Jobs jobs.Runner
 	// Planner counts a bulk or weights request before it is queued. Nil
-	// means the premium lane cannot size one, and the run route is not
+	// means the server lane cannot size one, and the run route is not
 	// mounted: accepting a request we cannot bound would be worse than
 	// not offering the route.
 	Planner runner.Planner
@@ -94,8 +92,8 @@ type Service struct {
 
 // Mount registers every simulator route. POST /v1/sims/run is mounted
 // only when this deployment can actually dispatch it; without the job
-// runner, the accounts store or the planner there is nothing behind
-// it, and a 404 is a truer answer than a 500.
+// runner or the planner there is nothing behind it, and a 404 is a
+// truer answer than a 500.
 func Mount(mux *http.ServeMux, s *Service) {
 	mux.HandleFunc("POST /v1/sims", s.save)
 	mux.HandleFunc("GET /v1/sims", auth.RequireSession(s.mine))
@@ -104,7 +102,7 @@ func Mount(mux *http.ServeMux, s *Service) {
 	mux.HandleFunc("POST /v1/sims/{id}/seen", auth.RequireSession(s.seen))
 	mux.HandleFunc("GET /v1/specs", s.specs)
 	mux.HandleFunc("GET /v1/characters/{region}/{ruleset}/{name}/sim-input", s.simInput)
-	if s.Jobs != nil && s.Accounts != nil && s.Planner != nil {
+	if s.Jobs != nil && s.Planner != nil {
 		limit := httpx.RateLimitByKey(simsRunPerMinute, time.Minute, auth.AccountRateLimitKey)
 		mux.Handle("POST /v1/sims/run", limit(auth.RequireSession(s.run)))
 		mux.Handle("POST /v1/sims/{id}/rerun", limit(auth.RequireSession(s.rerun)))

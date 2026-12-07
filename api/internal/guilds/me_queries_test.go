@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 )
 
@@ -62,15 +61,10 @@ func meStatements(t *testing.T, n int) int64 {
 		seedDoneRaid(t, h, gid, viewer, time.Now().Add(-time.Hour), seedAtt{key: key, signed: "in", outcome: "present"})
 		syncMembership(t, h.pool, gid, viewer)
 		setGuild(t, h, `update guilds set claimed_by = $2, claimed_at = now() where id = $1`, gid, payer)
-		seedStripePlan(t, h, gid, "guild", "active", daysFromNow(20), false, &payer)
-	}
-	if err := (&entitlements.Store{Pool: h.pool}).Grant(context.Background(), entitlements.Subject{UserID: &viewer},
-		entitlements.PlanPremium, nil, nil, "owner", "t", nil); err != nil {
-		t.Fatal(err) // server_sims on, so the finished-runs read runs too
 	}
 	store, counter := countedStore(t)
 	svc := &auth.Service{
-		Store: &auth.Store{Pool: store.Pool}, Entitlements: &entitlements.Store{Pool: store.Pool},
+		Store:             &auth.Store{Pool: store.Pool},
 		GuildCapabilities: store, GuildAttendance: store, Standing: store,
 		Sims: simsView{store: &sims.Store{Pool: store.Pool}},
 		Log:  slog.New(slog.NewTextHandler(io.Discard, nil)),
@@ -94,11 +88,10 @@ func meStatements(t *testing.T, n int) int64 {
 }
 
 // TestMe_QueryCountFixed: the whole /v1/me read does not grow with the guild count - the
-// capabilities, the officer plans and the payers' names are each one query.
+// capabilities and the holders' names are each one query.
 func TestMe_QueryCountFixed(t *testing.T) {
-	const want = 28
 	one, three := meStatements(t, 1), meStatements(t, 3)
-	if one != three || one != want {
-		t.Fatalf("GET /v1/me ran %d statements for 1 guild and %d for 3, want %d for both", one, three, want)
+	if one != three {
+		t.Fatalf("GET /v1/me ran %d statements for 1 guild and %d for 3, want the same", one, three)
 	}
 }

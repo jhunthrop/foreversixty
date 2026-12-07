@@ -16,7 +16,6 @@ import (
 	"golang.org/x/oauth2/google"
 
 	"github.com/jhunthrop/foreversixty/api/internal/config"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/events"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/push"
@@ -88,7 +87,7 @@ func newFCMSender(ctx context.Context, project string) (*push.FCMSender, error) 
 // newJobNotifier is the sim and parse jobs' notify port: their events through the router.
 // It is nil when the router has no channel, so the jobs' optional Notify stays a true nil.
 func newJobNotifier(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, log *slog.Logger) *notify.EventProducer {
-	n := newNotifyService(cfg, pool, &entitlements.Store{Pool: pool}, log)
+	n := newNotifyService(cfg, pool, log)
 	router := newEventsRouter(ctx, cfg, pool, n, log)
 	if router == nil {
 		return nil
@@ -126,10 +125,5 @@ func connectProducers(deps *server.Deps, router events.Publisher, publicBaseURL 
 	if deps.Addon != nil {
 		deps.Addon.Events, deps.Addon.PublicBaseURL = router, publicBaseURL
 	}
-	if deps.Billing != nil {
-		deps.Billing.Events = router
-	}
-	if deps.Seats != nil {
-		deps.Seats.Events = router
-	}
+
 }

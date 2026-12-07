@@ -48,6 +48,9 @@ func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 		return strconv.FormatInt(id, 10), id != 0
 	})
 	mux.Handle("POST /v1/creators/application", perAddress(auth.RequireSession(perAccount(http.HandlerFunc(s.apply)).ServeHTTP)))
+	if s.ConnectWebhookSecret != "" {
+		mux.HandleFunc("POST "+WebhookPath, s.webhook)
+	}
 }
 
 // fail answers an error: the program's own errors as what they mean, anything else as a 500 with

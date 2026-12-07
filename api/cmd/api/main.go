@@ -111,12 +111,6 @@ func main() {
 				os.Exit(1)
 			}
 			return
-		case "grant":
-			if err := runGrant(context.Background(), log, os.Args[2:]); err != nil {
-				log.Error("grant", "err", err)
-				os.Exit(1)
-			}
-			return
 		case "grant-rank":
 			if err := runGrantRank(context.Background(), log, os.Args[2:]); err != nil {
 				log.Error("grant-rank", "err", err)
@@ -129,45 +123,15 @@ func main() {
 				os.Exit(1)
 			}
 			return
-		case "grandfather-officer-tools":
-			if err := runGrandfatherOfficerTools(context.Background(), log, os.Args[2:]); err != nil {
-				log.Error("grandfather-officer-tools", "err", err)
-				os.Exit(1)
-			}
-			return
 		case "backfill-report":
 			if err := runBackfillReport(context.Background(), log, os.Args[2:]); err != nil {
 				log.Error("backfill-report", "err", err)
 				os.Exit(1)
 			}
 			return
-		case "revoke":
-			if err := runRevoke(context.Background(), log, os.Args[2:]); err != nil {
-				log.Error("revoke", "err", err)
-				os.Exit(1)
-			}
-			return
-		case "stripe-archive-prices":
-			if err := runStripeArchivePrices(context.Background(), log, os.Args[2:]); err != nil {
-				log.Error("stripe-archive-prices", "err", err)
-				os.Exit(1)
-			}
-			return
-		case "billing-daily":
-			if err := runBillingDaily(context.Background(), log); err != nil {
-				log.Error("billing-daily", "err", err)
-				os.Exit(1)
-			}
-			return
 		case "raid-posts":
 			if err := runRaidPosts(context.Background(), log); err != nil {
 				log.Error("raid-posts", "err", err)
-				os.Exit(1)
-			}
-			return
-		case "stripe-reconcile":
-			if err := runStripeReconcile(context.Background(), log); err != nil {
-				log.Error("stripe-reconcile", "err", err)
 				os.Exit(1)
 			}
 			return
@@ -595,14 +559,12 @@ func serve(log *slog.Logger) error {
 	guildStore.Accounts = authStore
 	// A member who rejoins by invite gets his synced characters back through the addon sync.
 	guildStore.Exports = &addon.Store{Pool: pool, Log: log}
-	roleSyncer := linkedRoleSyncer(cfg, pool, log)
-	entStore := entitlementsStore(pool, roleSyncer)
 	authenticator := &auth.Authenticator{
 		Store: authStore, CookieDomain: cfg.SessionCookieDomain,
 		Secure: strings.HasPrefix(cfg.PublicBaseURL, "https://"), Log: log,
 	}
 	accounts := &auth.Service{
-		Store: authStore, Auth: authenticator, Mailer: mailer, Entitlements: entStore,
+		Store: authStore, Auth: authenticator, Mailer: mailer,
 		GuildCapabilities: guildStore, GuildAttendance: guildStore, Standing: guildStore, Sims: simsAccountView{store: simStore},
 		PublicBaseURL: cfg.PublicBaseURL, APIBaseURL: cfg.APIBaseURL, Log: log,
 	}
@@ -656,7 +618,7 @@ func serve(log *slog.Logger) error {
 	client := objects(cfg, log)
 
 	guildService := &guilds.Service{
-		Store: guildStore, Accounts: authStore, Supporters: entStore, Entitlements: entStore,
+		Store: guildStore, Accounts: authStore,
 		PublicBaseURL: cfg.PublicBaseURL, Log: log,
 	}
 	deps := server.Deps{
@@ -664,7 +626,7 @@ func serve(log *slog.Logger) error {
 		Subscribe: subscribeSvc, Builds: buildsSvc, Site: siteDeps,
 		Auth: authenticator, Accounts: accounts,
 		Reports:  newReportsService(reportStore, authStore, guildStore, rankStore, guildService, cfg, log),
-		Rankings: &rankings.Service{Store: rankStore, Log: log, Supporters: entStore},
+		Rankings: &rankings.Service{Store: rankStore, Log: log},
 		Addon: &addon.Service{
 			Store: &addon.Store{Pool: pool, Log: log}, Builds: buildStore, Data: treeData,
 			Accounts: authStore, Guilds: guildStore, Sims: simStore, Assignments: guildStore, Log: log,
@@ -672,7 +634,7 @@ func serve(log *slog.Logger) error {
 		Guilds: guildService,
 		Rating: &rating.Service{
 			Store: ratingStore, Reports: reportStore, Accounts: authStore,
-			Owners: authStore, Entitlements: entStore, Log: log,
+			Owners: authStore, Log: log,
 		},
 		GoLinks: &golinks.Service{Links: &golinks.Store{Pool: pool}, Log: log},
 		AppTesters: &apptesters.Service{
@@ -692,11 +654,11 @@ func serve(log *slog.Logger) error {
 	deps.Addon.RaidRosters = guildService
 	// own_score: each of the account's characters' own Forever Score, hidden or not.
 	deps.Addon.OwnScores = ownScores{ratingStore}
-	deps.Coach = mountCoach(ctx, coachWiring{cfg: cfg, pool: pool, deps: &deps, rating: ratingStore, reports: reportStore, auth: authStore, entitle: entStore, sims: simStore, summaries: bucketOrNil(client), log: log})
+	deps.Coach = mountCoach(ctx, coachWiring{cfg: cfg, pool: pool, deps: &deps, rating: ratingStore, reports: reportStore, auth: authStore, sims: simStore, summaries: bucketOrNil(client), log: log})
 
 	layouts := talentLayouts(cfg.TreeDataDir, treeData, log)
 	deps.Sims = &sims.Service{
-		Store: simStore, Accounts: entStore, Planner: simEngine(log),
+		Store: simStore, DailyCap: cfg.SimsDailyCap, Planner: simEngine(log),
 		EngineVersion: enginever.Version, Talents: layouts, Log: log,
 	}
 	// The addon outbox's sim requests start the same server runs; the
@@ -715,17 +677,14 @@ func serve(log *slog.Logger) error {
 		}
 		log.Info("app", "state", "APP_API is on", "effect", "the app home and config routes are mounted")
 	}
-	wireNotify(cfg, pool, entStore, accounts, &deps, log)
+	wireNotify(cfg, pool, accounts, &deps, log)
 	deps.LiveSurface = newLiveSurface(ctx, liveSurfaceWiring{cfg: cfg, pool: pool, auth: authStore,
-		guilds: guildService, sims: simStore, entitle: entStore, homes: deps.App, log: log})
+		guilds: guildService, sims: simStore, homes: deps.App, log: log})
 	wireLivePusher(ctx, cfg, pool, guildService, log)
 	wireDiscord(ctx, cfg, pool, &deps, accounts, treeData, log)
-	wireLinkedRole(ctx, cfg, roleSyncer, &deps, log)
 
-	accounts.Seats = wireBilling(billingWiring{cfg: cfg, pool: pool, deps: &deps, entitle: entStore, authStore: authStore,
-		guildStore: guildStore, mailer: mailer, log: log})
-	deps.Account = accountHandler(pool, deps.Billing, roleSyncer, client, authenticator, log)
-	// After every producer exists (guilds, addon, billing, seats): the events router reaches them all.
+	deps.Account = accountHandler(pool, client, authenticator, log)
+	// After every producer exists (guilds, addon): the events router reaches them all.
 	publisher := wireEvents(ctx, cfg, pool, &deps, log)
 
 	var sampler *parse.Worker
@@ -780,7 +739,7 @@ func serve(log *slog.Logger) error {
 		events: publisher, log: log}, &deps)
 	wireBnetRefresh(ctx, cfg, accounts, authenticator, log)
 	wireDirectoryRoutes(pool, accounts, &deps)
-	wireCreators(creatorsWiring{cfg: cfg, pool: pool, deps: &deps, entitle: entStore, accounts: accounts,
+	wireCreators(creatorsWiring{cfg: cfg, pool: pool, deps: &deps, accounts: accounts,
 		authenticator: authenticator, log: log})
 	srv := &http.Server{
 		Addr:              net.JoinHostPort(cfg.ListenHost, cfg.Port),

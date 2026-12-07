@@ -12,7 +12,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/mail"
 	"github.com/jhunthrop/foreversixty/api/internal/textx"
@@ -100,11 +99,7 @@ type Service struct {
 	Auth   *Authenticator
 	BNet   *BattleNet
 	Mailer mail.Mailer
-	// Entitlements answers GET /v1/me's Entitlements block and each
-	// guild's Plan field. Nil is safe (every field reads as its zero
-	// value, every Guild.Plan stays nil) for a test harness that does
-	// not exercise billing.
-	Entitlements *entitlements.Store
+
 	// GuildCapabilities answers each guild entry's Can list on GET /v1/me. Nil is safe (every
 	// list reads empty) for a harness that does not mount guilds; guilds.Store satisfies it.
 	GuildCapabilities GuildCapabilities
@@ -119,8 +114,7 @@ type Service struct {
 	Notifications NotificationsView
 	// DiscordLinks answers GET /v1/me's Discord link fields. Nil means the bot is off.
 	DiscordLinks DiscordLinkView
-	// Seats answers GET /v1/me's seat, seat_offer and ended_seat. Nil means they are left out.
-	Seats SeatFactsSource
+
 	// Creators answers GET /v1/me's creator and creator_requests. Nil leaves them out.
 	Creators CreatorFacts
 	// Standing answers each guilds[] entry's identity and step facts on GET /v1/me. Nil means
@@ -392,23 +386,28 @@ type ServerSimsView struct {
 	RunsThisMonth int `json:"runs_this_month"`
 }
 
-// EntitlementsView is every Can() feature pre-resolved for the caller,
-// plus their own personal billing state.
+// EntitlementsView is the feature block app builds before the free release read.
+//
+// Deprecated: every feature is free since 2026-12, so every feature flag is true for any
+// signed-in account. Kept for app builds before the free release; SupporterMark and
+// PersonalPortal read false (plan 3 fills the supporter mark).
 type EntitlementsView struct {
-	ServerSims    bool         `json:"server_sims"`
-	Retention     bool         `json:"retention"`
-	MultiCompare  bool         `json:"multi_compare"`
-	History       bool         `json:"history"`
-	Notifications bool         `json:"notifications"`
-	OfficerViews  bool         `json:"officer_views"`
-	RosterCheck   bool         `json:"roster_check"`
-	LogCoach      bool         `json:"log_coach"`
-	SupporterMark bool         `json:"supporter_mark"`
-	Billing       *BillingView `json:"billing"`
-	// PersonalPortal is true when the account's personal row carries a Stripe subscription
-	// id, whatever its source or status: a person who once paid and was then granted still
-	// has a Stripe history for the billing portal to show.
+	ServerSims     bool `json:"server_sims"`
+	Retention      bool `json:"retention"`
+	MultiCompare   bool `json:"multi_compare"`
+	History        bool `json:"history"`
+	Notifications  bool `json:"notifications"`
+	OfficerViews   bool `json:"officer_views"`
+	RosterCheck    bool `json:"roster_check"`
+	LogCoach       bool `json:"log_coach"`
+	SupporterMark  bool `json:"supporter_mark"`
 	PersonalPortal bool `json:"personal_portal"`
+}
+
+// allFeaturesOn is the entitlements block every signed-in account reads.
+var allFeaturesOn = EntitlementsView{
+	ServerSims: true, Retention: true, MultiCompare: true, History: true, Notifications: true,
+	OfficerViews: true, RosterCheck: true, LogCoach: true,
 }
 
 func (s *Service) me(w http.ResponseWriter, r *http.Request) {
@@ -441,23 +440,15 @@ func (s *Service) loadMe(ctx context.Context, userID int64, moderator bool) (Me,
 	if err != nil {
 		return Me{}, err
 	}
-	facts := s.seatFacts(ctx, u.ID)
-	if guilds, err = s.attachGuildPlans(ctx, guilds, u.ID, facts.HeldGuildIDs); err != nil {
-		return Me{}, err
-	}
 	if guilds, err = s.attachGuildCapabilities(ctx, guilds, u.ID, moderator); err != nil {
 		return Me{}, err
 	}
 	guilds = s.attachStanding(ctx, u.ID, guilds)
-	ev, err := s.buildEntitlementsView(ctx, u.ID)
+	finished, serverSims, err := s.buildSimsView(ctx, u.ID)
 	if err != nil {
 		return Me{}, err
 	}
-	finished, serverSims, err := s.buildSimsView(ctx, u.ID, ev.ServerSims)
-	if err != nil {
-		return Me{}, err
-	}
-	notifications, err := s.buildNotifications(ctx, u.ID, ev.Notifications)
+	notifications, err := s.buildNotifications(ctx, u.ID)
 	if err != nil {
 		return Me{}, err
 	}
@@ -470,84 +461,32 @@ func (s *Service) loadMe(ctx context.Context, userID int64, moderator bool) (Me,
 		return Me{}, err
 	}
 	return Me{
-		User: u, Characters: chars, Guilds: guilds, Entitlements: ev,
+		User: u, Characters: chars, Guilds: guilds, Entitlements: allFeaturesOn,
 		BnetImportedAt: rfc3339Ptr(u.BnetImportedAt), MainCharacterKey: u.MainCharacterKey,
 		BnetImport:   bnetImportViewOf(u, time.Now()),
 		FinishedSims: finished, ServerSims: serverSims, Notifications: notifications,
 		DiscordLinkAvailable: link.available, DiscordLink: link.block, DiscordLinkSuggested: link.suggested,
-		SeatViews:   seatViewsOf(facts, ev.Billing),
 		CreatorView: creatorView,
 	}, nil
 }
 
-// buildSimsView resolves the sims half of /v1/me. The finished list is only read for a
-// caller who holds server_sims (a lapsed payer's unseen rows stay unseen, unannounced); the
-// monthly count is a true fact for everyone. Without a sims store it is an empty list and nil.
-func (s *Service) buildSimsView(ctx context.Context, userID int64, entitled bool) ([]FinishedSim, *ServerSimsView, error) {
+// buildSimsView resolves the sims half of /v1/me: the unseen finished runs and the monthly
+// count. Without a sims store it is an empty list and nil.
+func (s *Service) buildSimsView(ctx context.Context, userID int64) ([]FinishedSim, *ServerSimsView, error) {
 	finished := []FinishedSim{}
 	if s.Sims == nil {
 		return finished, nil, nil
 	}
-	if entitled {
-		rows, err := s.Sims.FinishedUnseen(ctx, userID, finishedSimsLimit)
-		if err != nil {
-			return nil, nil, fmt.Errorf("auth: me: finished sims: %w", err)
-		}
-		finished = append(finished, rows...)
+	rows, err := s.Sims.FinishedUnseen(ctx, userID, finishedSimsLimit)
+	if err != nil {
+		return nil, nil, fmt.Errorf("auth: me: finished sims: %w", err)
 	}
+	finished = append(finished, rows...)
 	n, err := s.Sims.RunsThisMonth(ctx, userID)
 	if err != nil {
 		return nil, nil, fmt.Errorf("auth: me: runs this month: %w", err)
 	}
 	return finished, &ServerSimsView{RunsThisMonth: n}, nil
-}
-
-// entitlementFeatures pairs every gated Feature with the EntitlementsView
-// field it sets, so buildEntitlementsView is one loop; Premium resolves once
-// and fans out to every standard feature.
-var entitlementFeatures = []struct {
-	feature entitlements.Feature
-	set     func(*EntitlementsView, bool)
-}{
-	{entitlements.FeatureServerSims, func(v *EntitlementsView, ok bool) { v.ServerSims = ok }},
-	{entitlements.FeatureRetention, func(v *EntitlementsView, ok bool) { v.Retention = ok }},
-	{entitlements.FeatureMultiCompare, func(v *EntitlementsView, ok bool) { v.MultiCompare = ok }},
-	{entitlements.FeatureHistory, func(v *EntitlementsView, ok bool) { v.History = ok }},
-	{entitlements.FeatureNotifications, func(v *EntitlementsView, ok bool) { v.Notifications = ok }},
-	{entitlements.FeatureOfficerViews, func(v *EntitlementsView, ok bool) { v.OfficerViews = ok }},
-	{entitlements.FeatureRosterCheck, func(v *EntitlementsView, ok bool) { v.RosterCheck = ok }},
-	{entitlements.FeatureLogCoach, func(v *EntitlementsView, ok bool) { v.LogCoach = ok }},
-}
-
-func (s *Service) buildEntitlementsView(ctx context.Context, userID int64) (EntitlementsView, error) {
-	var ev EntitlementsView
-	if s.Entitlements == nil {
-		return ev, nil
-	}
-	supporter, err := s.Entitlements.IsSupporter(ctx, userID)
-	if err != nil {
-		return EntitlementsView{}, fmt.Errorf("auth: me: supporter: %w", err)
-	}
-	ev.SupporterMark = supporter
-	for _, f := range entitlementFeatures {
-		ok := supporter
-		if !f.feature.Standard() {
-			ok, _, err = s.Entitlements.Can(ctx, userID, f.feature)
-			if err != nil {
-				return EntitlementsView{}, fmt.Errorf("auth: me: entitlements: %w", err)
-			}
-		}
-		f.set(&ev, ok)
-	}
-	b, err := s.Entitlements.PersonalBilling(ctx, userID)
-	if err != nil {
-		return EntitlementsView{}, fmt.Errorf("auth: me: billing: %w", err)
-	}
-	if b != nil {
-		ev.Billing = personalBillingView(b)
-		ev.PersonalPortal = b.StripeSubscriptionID != ""
-	}
-	return ev, nil
 }
 
 // attachGuildCapabilities fills Guild.Can for every guild the account belongs to, from the
@@ -577,8 +516,7 @@ func (s *Service) attachGuildCapabilities(ctx context.Context, guilds []Guild, u
 }
 
 // rfc3339Ptr formats t as an RFC 3339 string pointer, nil in, nil out —
-// EntitlementsView/GuildBillingView's CurrentPeriodEnd shape (spec §1.4:
-// "null for a grant with no expiry").
+// a nullable timestamp's wire shape.
 func rfc3339Ptr(t *time.Time) *string {
 	if t == nil {
 		return nil

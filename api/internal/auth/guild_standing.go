@@ -1,8 +1,8 @@
 // api/internal/auth/guild_standing.go
 //
 // The guild facts GET /v1/me adds to each guilds[] entry beyond membership itself (spec
-// design/specs/2026-10-27-subscribe-and-join.md §8): identity, claim, verify, covered and
-// subscribe. guilds.Store answers them in one read; this package only names the shapes and
+// design/specs/2026-10-27-subscribe-and-join.md §8): identity, claim and verify.
+// guilds.Store answers them in one read; this package only names the shapes and
 // copies them onto the entries.
 package auth
 
@@ -22,27 +22,6 @@ type GuildVerifyView struct {
 	HasApprover bool `json:"has_approver"` // at least one verified officer or leader
 }
 
-// GuildCoveredView is what covers the guild today, for any account with a character in it.
-type GuildCoveredView struct {
-	Tier        string  `json:"tier"`  // "guild" | "raid_guild"
-	State       string  `json:"state"` // "trial" | "active" | "ending" | "past_due" | "lapsed"
-	EndsAt      *string `json:"ends_at"`
-	BilledBy    string  `json:"billed_by"` // "" for a grant and for a viewer with no verified character
-	YouPay      bool    `json:"you_pay"`
-	YouHoldSeat bool    `json:"you_hold_seat"`
-	SeatsGiven  int     `json:"seats_given"`
-	SeatsTotal  int     `json:"seats_total"`
-}
-
-// GuildSubscribeView is the one step the guild card offers the viewer.
-type GuildSubscribeView struct {
-	Step           string  `json:"step"`
-	TrialUsed      *bool   `json:"trial_used"`
-	AvailableAt    *string `json:"available_at"`
-	Reason         *string `json:"reason"`
-	OtherGuildName *string `json:"other_guild_name"`
-}
-
 // GuildStanding is everything GuildStandingSource knows about one guild for one viewer.
 type GuildStanding struct {
 	// RulesetLabel is the guild's ruleset as the site words it ("Hardcore"); Slug is the guild
@@ -54,8 +33,6 @@ type GuildStanding struct {
 	RosterCount  *int    // the home's counts.on_roster (everyone on it, no-account names included); nil without a snapshot
 	Claim        *GuildClaimView
 	Verify       *GuildVerifyView
-	Covered      *GuildCoveredView
-	Subscribe    *GuildSubscribeView
 }
 
 // GuildStandingSource answers each guild's standing for a viewer in one read. It is an
@@ -83,7 +60,7 @@ func (s *Service) attachStanding(ctx context.Context, userID int64, gs []Guild) 
 	for i, g := range gs {
 		if st, ok := standing[g.ID]; ok {
 			g.RulesetLabel, g.Slug, g.CrestURL, g.Faction, g.RosterCount = st.RulesetLabel, st.Slug, st.CrestURL, st.Faction, st.RosterCount
-			g.Claim, g.Verify, g.Covered, g.Subscribe = st.Claim, st.Verify, st.Covered, st.Subscribe
+			g.Claim, g.Verify = st.Claim, st.Verify
 		}
 		out[i] = g
 	}

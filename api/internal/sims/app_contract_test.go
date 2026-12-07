@@ -109,10 +109,11 @@ func TestAppContractSimRerun(t *testing.T) {
 	h := newHarness(t)
 	failedServerRun(h, "ccccccccccc1")
 
+	h.service.DailyCap = 0
 	contract.AssertFixture(t, "sims.rerun.error-premium-required",
-		body(t, h.do(http.MethodPost, "/v1/sims/ccccccccccc1/rerun", "", nil), http.StatusPaymentRequired), contract.Options{})
+		body(t, h.do(http.MethodPost, "/v1/sims/ccccccccccc1/rerun", "", nil), http.StatusTooManyRequests), contract.Options{})
 
-	h.entitlements.allowed = true
+	h.service.DailyCap = testDailyCap
 	contract.AssertFixture(t, "sims.rerun",
 		body(t, h.do(http.MethodPost, "/v1/sims/ccccccccccc1/rerun", "", nil), http.StatusAccepted), contract.Options{})
 	contract.AssertFixture(t, "sims.rerun.error-not-found",

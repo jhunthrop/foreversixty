@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 )
 
@@ -68,17 +67,6 @@ func (s *Service) browserSession(h http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
-// entitledToConnect reports whether the member may connect; an entitlement
-// error is logged and reads as no.
-func (s *Service) entitledToConnect(r *http.Request, userID int64) bool {
-	allowed, _, err := s.Entitlements.Can(r.Context(), userID, entitlements.FeatureNotifications)
-	if err != nil {
-		s.logger().Error("notify", "id", httpx.RequestIDFrom(r.Context()), "op", "connect premium", "err", err)
-		return false
-	}
-	return allowed
-}
-
 func (s *Service) stateCookie(value string, maxAge int) *http.Cookie {
 	return &http.Cookie{
 		Name: discordStateCookie, Value: value, Path: callbackPath,
@@ -88,10 +76,6 @@ func (s *Service) stateCookie(value string, maxAge int) *http.Cookie {
 
 func (s *Service) connect(w http.ResponseWriter, r *http.Request) {
 	httpx.CachePrivateNoStore(w)
-	if !s.entitledToConnect(r, auth.ActorFrom(r.Context()).UserID) {
-		s.accountRedirect(w, r, outcomeFailed)
-		return
-	}
 	state := auth.NewSessionID()
 	http.SetCookie(w, s.stateCookie(state, discordStateTTL))
 	http.Redirect(w, r, s.OAuth.AuthURL(state), http.StatusFound)
@@ -112,10 +96,6 @@ func (s *Service) callback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	userID := auth.ActorFrom(r.Context()).UserID
-	if !s.entitledToConnect(r, userID) {
-		s.accountRedirect(w, r, outcomeFailed)
-		return
-	}
 	save := func(ctx context.Context, hook OAuthWebhook) error { return s.saveConnected(ctx, userID, hook) }
 	if err := s.exchangeAndSave(r.Context(), code, save); err != nil {
 		s.logger().Warn("notify", "id", httpx.RequestIDFrom(r.Context()), "op", "connect", "err", err)

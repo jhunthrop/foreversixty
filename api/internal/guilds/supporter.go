@@ -3,7 +3,6 @@ package guilds
 import (
 	"context"
 
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 )
 
@@ -50,25 +49,4 @@ func distinctOwners(lists [][]RosterRow) []int64 {
 		}
 	}
 	return owners
-}
-
-// Entitlements answers whether a user holds a per-guild feature; nil means nobody does.
-type Entitlements interface {
-	CanForGuild(ctx context.Context, guildID, userID int64, feature entitlements.Feature) (bool, entitlements.Reason, error)
-	// Can answers a personal feature (the log coach), as the coach itself asks it.
-	Can(ctx context.Context, userID int64, feature entitlements.Feature) (bool, entitlements.Reason, error)
-}
-
-// officerTools reports whether the officer views are unlocked for guildID. Like the
-// supporter mark, a failed ask never takes the home down: it reads false and logs at warn.
-func (s *Service) officerTools(ctx context.Context, guildID, userID int64) bool {
-	if s.Entitlements == nil {
-		return false
-	}
-	ok, _, err := s.Entitlements.CanForGuild(ctx, guildID, userID, entitlements.FeatureOfficerViews)
-	if err != nil {
-		s.logger().Warn("guilds", "id", httpx.RequestIDFrom(ctx), "op", "officer_tools", "guild_id", guildID, "err", err)
-		return false
-	}
-	return ok
 }

@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 )
 
 // exportFixture is a guild with one officer who is signed in to the harness.
@@ -26,7 +25,6 @@ type exportFixture struct {
 func newExportFixture(t *testing.T, guildName string) exportFixture {
 	t.Helper()
 	h := newHTTPHarness(t)
-	h.svc.Entitlements = &entitlements.Store{Pool: h.pool}
 	gid := seedGuild(t, h.pool, guildName)
 	officer := seedUser(t, h.pool, fmt.Sprintf("export-officer-%d@example.com", gid))
 	seedVerifiedMember(t, h, gid, officer, fmt.Sprintf("exportofficer%d", gid), "officer")

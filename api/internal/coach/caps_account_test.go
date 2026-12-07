@@ -8,7 +8,6 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/jhunthrop/foreversixty/api/internal/entitlements"
 	"github.com/jhunthrop/foreversixty/api/internal/llm"
 )
 
@@ -71,34 +70,6 @@ func TestAdmit_MonthlyCapSumsTheMonthsDays(t *testing.T) {
 	c.Now = func() time.Time { return time.Date(2026, 11, 2, 9, 0, 0, 0, time.UTC) }
 	if r := mustAdmit(t, c, uid); r != RefusalNone {
 		t.Fatalf("next month: %q", r)
-	}
-}
-
-func TestAdmit_MonthlyCapIsTheAccountsTier(t *testing.T) {
-	pool := capsPool(t)
-	c := newCaps(pool)
-	cases := []struct {
-		tier string
-		cap  float64
-	}{
-		{"", testAccountCaps.MonthlyPremiumUSD},
-		{entitlements.PlanPremium, testAccountCaps.MonthlyPremiumUSD},
-		{entitlements.TierGuild, testAccountCaps.MonthlyGuildUSD},
-		{entitlements.TierRaidGuild, testAccountCaps.MonthlyRaidGuildUSD},
-	}
-	tiers := fakeTiers{}
-	c.Tiers = tiers
-	for i, tc := range cases {
-		uid := capsUser(t, pool, "tier"+string(rune('a'+i))+"@example.com")
-		tiers[uid] = tc.tier
-		spendOn(t, pool, "2026-10-01", uid, tc.cap-0.01)
-		if r := mustAdmit(t, c, uid); r != RefusalNone {
-			t.Fatalf("%q just under %v: %q", tc.tier, tc.cap, r)
-		}
-		spendOn(t, pool, "2026-10-02", uid, 0.01)
-		if v := mustAdmitVerdict(t, c, uid); v.Refusal != RefusalAccountCap || v.Period != CapPeriodMonth {
-			t.Fatalf("%q at %v: %+v", tc.tier, tc.cap, v)
-		}
 	}
 }
 
