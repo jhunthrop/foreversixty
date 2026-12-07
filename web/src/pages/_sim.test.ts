@@ -56,11 +56,11 @@ describe('the sim shell', () => {
 
   it('ships no Astro island for the simulator itself, so nothing competes with the standalone bundle', async () => {
     const html = await container.renderToString(Sim);
-    // The one <astro-island> present is Base's `session` slot mounting Account
-    // client:load, the same header account widget every other `session` page (e.g.
+    // Three <astro-island>s are present: Base's shell slots (character selector, guild nav) and the `session` slot mounting Account
+    // client:load (the header account widget every other `session` page, e.g.
     // logs.astro) carries -- unrelated to the simulator, which is mounted only by
     // sim-island.js below. A second island here would mean SimView got mounted twice.
-    expect(html.match(/<astro-island/g) ?? []).toHaveLength(1);
+    expect(html.match(/<astro-island/g) ?? []).toHaveLength(3);
   });
 });
 
@@ -126,16 +126,5 @@ describe('the shells', () => {
     expect(fixture).not.toContain('current-character-bar');
     const other = await render('abcdefghijkl');
     expect(other).toContain('data-testid="sim-saved-skeleton"');
-  });
-});
-
-// The server runs list now sits in the rail's Your sims (spec 2026-11-06-sim), which moves
-// nothing in the main column: no reserved box. The hint stays for the header's Premium door.
-describe('the server sims hint', () => {
-  it('the pre-paint script stamps data-server-sims from the cached /v1/me', async () => {
-    const html = await container.renderToString(Sim);
-    expect(html).toContain("root.dataset.serverSims = '1'");
-    expect(html).toContain('entitlements.server_sims === true');
-    expect(html).not.toContain('server-runs-shell-reserve');
   });
 });

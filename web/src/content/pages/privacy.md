@@ -42,7 +42,7 @@ month.
 
 Match emails are a separate switch, only for an account with an email address on file. With it
 on, we email you at most once a week with up to three recruiting guilds that fit. Every email
-has a link that switches them off in one click.
+ends with an unsubscribe link.
 
 ## Stripe
 

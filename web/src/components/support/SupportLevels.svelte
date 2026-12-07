@@ -22,14 +22,13 @@
   } = $props();
 </script>
 
-<div class="grid grid-cols-1 min-[1100px]:grid-cols-3" data-testid="support-levels">
+<div class="grid grid-cols-1 gap-3 p-3 min-[1100px]:grid-cols-3" data-testid="support-levels">
   {#each SUPPORT.levels as threshold (threshold.level)}
     {@const unlocked = !showState || level >= threshold.level}
     <div
       class={[
-        'border-line-soft flex flex-col gap-3 border-b p-5 last:border-b-0',
-        'min-[1100px]:border-r min-[1100px]:border-b-0 min-[1100px]:last:border-r-0',
-        showState && level === threshold.level && 'bg-selected shadow-selected-bar',
+        'rounded-field flex flex-col gap-3 p-5',
+        showState && level === threshold.level && 'ring-gold ring-1',
       ]}
       data-testid={`support-level-${threshold.level}`}
     >

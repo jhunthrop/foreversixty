@@ -1008,7 +1008,7 @@
       <img
         src={home.guild.header_url}
         alt=""
-        class="rounded-plate aspect-[4/1] max-h-[240px] w-full object-cover"
+        class="rounded-field aspect-[4/1] max-h-[240px] w-full object-cover"
         data-testid="guild-header-image"
       />
     {/if}

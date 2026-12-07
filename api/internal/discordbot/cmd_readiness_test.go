@@ -72,7 +72,7 @@ func TestReadinessGate(t *testing.T) {
 		t.Fatalf("one = %q", got)
 	}
 	w.og.readiness = guilds.ReadinessAnswer{Raid: &raid}
-	if got := w.run(t, pressDiscord, "readiness").Message.Embeds[0]; got.Description != segment(12, nil) || len(got.Fields) != 0 {
+	if got := w.run(t, pressDiscord, "readiness").Message.Embeds[0]; got.Description != segment(10, nil) || len(got.Fields) != 0 {
 		t.Fatalf("nobody signed = %+v", got)
 	}
 	w.og.readiness = guilds.ReadinessAnswer{Raid: &raid, Signed: 23}

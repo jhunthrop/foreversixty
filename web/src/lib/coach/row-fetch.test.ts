@@ -13,8 +13,7 @@ const report = { reportId: 'abc123', fight: boss, firstFight: 1 };
 const owner = viewerFromMe({
   user: { id: 1 },
   characters: [{ key: 'us/pvp/bow-jackzon', ruleset: 'pvp', name: 'Bow Jackzon' }],
-  guilds: [],
-  entitlements: { log_coach: true, officer_views: true },
+  guilds: [{ verified: true, rank: 'officer' }],
 } as unknown as Me);
 
 describe('lineRequestFor', () => {

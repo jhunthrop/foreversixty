@@ -110,8 +110,6 @@
         "roster_count": 24,
         "claim": null,
         "verify": null,
-        "covered": null,
-        "subscribe": null,
         "plan": {
           "scope": "plan",
           "tier": "guild",

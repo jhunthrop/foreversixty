@@ -7,6 +7,7 @@ import { query } from '../data/query';
 import { grouped } from '../format/number';
 import { classDisplayName, specLabel } from '../sim/spec-label';
 import { rulesetLabel } from '../characters';
+import { weekdayDayMonth } from '../dates';
 import { call, GUILD_TTL_MS } from './api';
 
 export interface AnalyticsDay {
@@ -86,19 +87,12 @@ export interface DayBar {
   cardHeight: number;
 }
 
-const DAY_LABEL = new Intl.DateTimeFormat('en-GB', {
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-  timeZone: 'UTC',
-});
-
 /** The 30 bars, each day's page views and card impressions stacked against the busiest day. */
 export function dayBars(days: readonly AnalyticsDay[]): DayBar[] {
   const top = Math.max(1, ...days.map((d) => d.page_views + d.card_views));
   return days.map((d) => ({
     day: d.day,
-    label: DAY_LABEL.format(new Date(`${d.day}T00:00:00Z`)),
+    label: weekdayDayMonth(new Date(`${d.day}T00:00:00Z`), 'UTC', new Date(`${d.day}T00:00:00Z`)),
     page: d.page_views,
     card: d.card_views,
     pageHeight: d.page_views / top,

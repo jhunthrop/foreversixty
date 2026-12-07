@@ -62,10 +62,6 @@ data class AccountGuild(
     @SerialName("claim") val claim: JsonElement? = null,
     /** Go auth.GuildVerifyView. */
     @SerialName("verify") val verify: JsonElement? = null,
-    /** Go auth.GuildCoveredView. */
-    @SerialName("covered") val covered: JsonElement? = null,
-    /** Go auth.GuildSubscribeView. */
-    @SerialName("subscribe") val subscribe: JsonElement? = null,
     @SerialName("rank") val rank: String? = null,
     @SerialName("consent") val consent: String? = null,
     @SerialName("plan") val plan: GuildPlan? = null,
@@ -260,7 +256,7 @@ data class Attendance(
     @SerialName("nights") val nights: Int,
 )
 
-/** The caller's personal plan (Go auth.BillingView). The apps never show a purchase flow. */
+/** The caller's personal plan (Go auth.BillingView). Never sent since 2026-12. */
 @Serializable
 data class Billing(
     @SerialName("plan") val plan: String,
@@ -903,19 +899,30 @@ data class DiscordOutcome(
     @SerialName("reason") val reason: String? = null,
 )
 
-/** Every Premium feature pre-resolved for the caller (Go auth.EntitlementsView). A feature is available exactly when its flag is true. */
+/** The feature flags app builds before the free release read (Go auth.EntitlementsView). Always true since 2026-12. Kept for app builds before the free release. */
 @Serializable
 data class Entitlements(
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("server_sims") val serverSims: Boolean,
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("retention") val retention: Boolean,
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("multi_compare") val multiCompare: Boolean,
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("history") val history: Boolean,
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("notifications") val notifications: Boolean,
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("officer_views") val officerViews: Boolean,
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("roster_check") val rosterCheck: Boolean,
+    /** Always true since 2026-12. Kept for app builds before the free release. */
     @SerialName("log_coach") val logCoach: Boolean,
+    /** Always false until support levels ship. */
     @SerialName("supporter_mark") val supporterMark: Boolean,
+    /** Always false since 2026-12. */
     @SerialName("personal_portal") val personalPortal: Boolean,
+    /** Never sent since 2026-12. */
     @SerialName("billing") val billing: Billing? = null,
 )
 
@@ -1312,6 +1319,12 @@ data class GuildHomeGuild(
     @SerialName("name") val name: String,
     @SerialName("faction") val faction: String? = null,
     @SerialName("crest_url") val crestUrl: String? = null,
+    /** The guild's effective support level. */
+    @SerialName("support_level") val supportLevel: Int? = null,
+    /** The guild's header image, null below support level 1. */
+    @SerialName("header_url") val headerUrl: String? = null,
+    /** The guild's 2 to 5 character tag, null below support level 1. */
+    @SerialName("tag") val tag: String? = null,
 )
 
 @Serializable
@@ -1323,7 +1336,9 @@ data class GuildHomeVerify(
 data class GuildHomeViewer(
     @SerialName("role") val role: String,
     @SerialName("verified") val verified: Boolean,
+    /** True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release. */
     @SerialName("officer_tools") val officerTools: Boolean,
+    /** True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release. */
     @SerialName("raid_guild_tools") val raidGuildTools: Boolean,
     @SerialName("verify") val verify: GuildHomeVerify,
     @SerialName("character_key") val characterKey: String? = null,

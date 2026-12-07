@@ -75,7 +75,7 @@ describe('GuildSupport', () => {
       }).body,
     );
     expect(byTestid(d, 'support-boosts-line')?.textContent).toContain('4 more for level III');
-    expect(d.querySelectorAll('[data-testid="support-supporters"] li')).toHaveLength(4);
+    expect(d.querySelectorAll('[data-testid="support-supporters"] > div')).toHaveLength(4);
     expect(byTestid(d, 'support-level-2')?.textContent).toContain('Unlocked');
     expect(byTestid(d, 'support-level-3')?.textContent).toContain('4 to go');
   });

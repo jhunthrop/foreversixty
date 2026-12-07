@@ -15,8 +15,7 @@ const meWith = (officer: boolean): Me =>
       { key: 'us/normal/bow-jackzon', name: 'Bow Jackzon' },
       { key: 'us/normal/thrall', name: 'Thrall' },
     ],
-    guilds: [],
-    entitlements: { officer_views: officer },
+    guilds: officer ? [{ verified: true, rank: 'officer' }] : [],
   }) as unknown as Me;
 
 describe('pickPlayer', () => {

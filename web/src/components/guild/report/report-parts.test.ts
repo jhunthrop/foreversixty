@@ -132,11 +132,6 @@ describe('ReportAttendance', () => {
     expect(count(body, 'raid-attendance-back')).toBe(1);
   });
 
-  it('disables the fix in officer-read-only and names the gate', () => {
-    const body = html(ReportAttendance, { ...props, officer: true, readOnly: true });
-    expect(body).toMatch(/disabled[^>]*aria-describedby="gate"[^>]*data-testid="raid-attendance-back"/);
-  });
-
   it('shows a refused fix under its row', () => {
     const body = html(ReportAttendance, { ...props, officer: true, lines: { k2: 'That did not save.' } });
     expect(body).toMatch(/role="alert"[^>]*data-testid="raid-attendance-line">That did not save./);
@@ -194,13 +189,10 @@ describe('ReportDiscord', () => {
     expect(body).toContain('raid-report-posted');
   });
 
-  it('points at Settings without a channel, and disables Post in officer-read-only', () => {
+  it('points at Settings without a channel', () => {
     const none = html(ReportDiscord, { ...base, connected: false });
     expect(none).not.toContain('raid-report-post"');
     expect(none).toContain('href="/g/settings"');
-    expect(html(ReportDiscord, { ...base, officerTools: false })).toMatch(
-      /disabled[^>]*data-testid="raid-report-post"/,
-    );
   });
 });
 

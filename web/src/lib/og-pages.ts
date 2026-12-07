@@ -39,6 +39,8 @@ export const STATIC_OG_PAGES: Readonly<Record<string, OgContent>> = {
   character: { title: 'Character', kicker: SITE_KICKER },
   characters: { title: 'Look up a character', kicker: SITE_KICKER },
   setup: { title: 'Get set up', kicker: 'Addon · companion · apps' },
+  'looking-for-guild': { title: 'Looking for guild', kicker: SITE_KICKER },
+  support: { title: 'Support Forever Sixty', kicker: SITE_KICKER },
   connect: { title: 'Connect your companion', kicker: SITE_KICKER },
   account: { title: 'Your account', kicker: SITE_KICKER },
   login: { title: 'Sign in', kicker: SITE_KICKER },

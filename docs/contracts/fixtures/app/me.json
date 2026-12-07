@@ -72,16 +72,15 @@
     "discord_link_available": false,
     "discord_link_suggested": null,
     "entitlements": {
-      "billing": null,
-      "history": false,
-      "log_coach": false,
-      "multi_compare": false,
-      "notifications": false,
-      "officer_views": false,
+      "history": true,
+      "log_coach": true,
+      "multi_compare": true,
+      "notifications": true,
+      "officer_views": true,
       "personal_portal": false,
-      "retention": false,
-      "roster_check": false,
-      "server_sims": false,
+      "retention": true,
+      "roster_check": true,
+      "server_sims": true,
       "supporter_mark": false
     },
     "finished_sims": [],
@@ -106,9 +105,7 @@
         "faction": "horde",
         "roster_count": 38,
         "claim": null,
-        "verify": null,
-        "covered": null,
-        "subscribe": null
+        "verify": null
       }
     ],
     "user": {

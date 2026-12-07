@@ -135,7 +135,7 @@ func webhookPosts() []webhookPost {
 	return []webhookPost{
 		{"webhook-test", "webhook: Send test message", notify.TestEmbed(reviewSite,
 			map[notify.EventName]bool{notify.EventSimFinished: true, notify.EventUploadParsed: true}, at)},
-		{"webhook-sim", "webhook: a server sim finished", notify.SimFinishedEmbed(reviewSite, notify.SimFinished{
+		{"webhook-sim", "webhook: a server sim finished", notify.SimFinishedEmbed(reviewSite, reviewSite, notify.SimFinished{
 			SimID: "abc123", Spec: "warrior-fury", Character: "Kraggor", DPS: 1234.5, Headline: "+41 DPS from Vis'kag",
 			Title: "BiS check", CreatedAt: at.Add(-48 * time.Second), FinishedAt: at})},
 		{"webhook-log", "webhook: a log finished parsing", notify.UploadParsedEmbed(reviewSite, notify.UploadParsed{
