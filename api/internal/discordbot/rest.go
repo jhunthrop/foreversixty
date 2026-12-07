@@ -54,6 +54,8 @@ type REST interface {
 	FollowUp(ctx context.Context, interactionToken string, m Message) error
 	// AddMemberRole gives a server member a role (the bot needs Manage Roles, above the role).
 	AddMemberRole(ctx context.Context, serverID, userID, roleID string) error
+	// RemoveMemberRole takes a role from a server member.
+	RemoveMemberRole(ctx context.Context, serverID, userID, roleID string) error
 	// OpenDM is the bot's direct-message channel with a Discord user.
 	OpenDM(ctx context.Context, userID string) (string, error)
 }
@@ -333,6 +335,11 @@ func (r *HTTPREST) ServerLayout(ctx context.Context, serverID string) (ServerLay
 func (r *HTTPREST) AddMemberRole(ctx context.Context, serverID, userID, roleID string) error {
 	path := "/guilds/" + url.PathEscape(serverID) + "/members/" + url.PathEscape(userID) + "/roles/" + url.PathEscape(roleID)
 	return r.do(ctx, call{method: http.MethodPut, path: path, botAuth: true})
+}
+
+func (r *HTTPREST) RemoveMemberRole(ctx context.Context, serverID, userID, roleID string) error {
+	path := "/guilds/" + url.PathEscape(serverID) + "/members/" + url.PathEscape(userID) + "/roles/" + url.PathEscape(roleID)
+	return r.do(ctx, call{method: http.MethodDelete, path: path, botAuth: true})
 }
 
 func (r *HTTPREST) OpenDM(ctx context.Context, userID string) (string, error) {

@@ -202,6 +202,8 @@ type Config struct {
 	// CreatorPayouts (CREATOR_PAYOUTS=true) lets the owner approve creator payouts, which makes
 	// Stripe transfers. Off by default: statements read, nothing can be paid.
 	CreatorPayouts bool
+	// Support is guild support's server switch and Stripe values (loadSupport).
+	Support SupportConfig
 
 	// StripeEnvironment is "test" or "live", from STRIPE_ENVIRONMENT. It
 	// must be "live" exactly when PublicBaseURL is the production origin
@@ -408,7 +410,37 @@ func Load(getenv func(string) string) (Config, error) {
 	if c.Push, err = loadPush(getenv); err != nil {
 		return c, err
 	}
+	if c.Support, err = loadSupport(getenv, c.StripeSecretKey); err != nil {
+		return c, err
+	}
 
+	return c, nil
+}
+
+// SupportConfig is guild support's switch and its Stripe values.
+type SupportConfig struct {
+	// Enabled (SUPPORT_ENABLED=true) mounts the support routes; off, they answer 404.
+	Enabled bool
+	// PriceID (STRIPE_SUPPORT_PRICE_ID) is the one boost price, $3.50 a month.
+	PriceID string
+	// WebhookSecret (STRIPE_SUPPORT_WEBHOOK_SECRET) signs POST /v1/support/webhook.
+	WebhookSecret string
+}
+
+// loadSupport reads the support variables; with the switch on, the key, price and webhook
+// secret are all required, so a half-set deployment fails at start.
+func loadSupport(getenv func(string) string, stripeKey string) (SupportConfig, error) {
+	c := SupportConfig{
+		Enabled:       getenv("SUPPORT_ENABLED") == "true",
+		PriceID:       getenv("STRIPE_SUPPORT_PRICE_ID"),
+		WebhookSecret: getenv("STRIPE_SUPPORT_WEBHOOK_SECRET"),
+	}
+	if !c.Enabled {
+		return c, nil
+	}
+	if stripeKey == "" || c.PriceID == "" || c.WebhookSecret == "" {
+		return c, errors.New("config: SUPPORT_ENABLED=true needs STRIPE_SECRET_KEY, STRIPE_SUPPORT_PRICE_ID and STRIPE_SUPPORT_WEBHOOK_SECRET")
+	}
 	return c, nil
 }
 

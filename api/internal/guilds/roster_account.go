@@ -111,5 +111,6 @@ func (s *Service) removeMember(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.logger().Info("guilds", "op", op, "guild_id", guildID, "target_user_id", target, "user_id", actor.UserID)
+	s.supportLeft(r.Context(), guildID)
 	httpx.WriteOK(w, r, http.StatusOK, map[string]string{"status": "removed"})
 }

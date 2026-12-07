@@ -54,6 +54,9 @@ type Service struct {
 	R2 Objects
 	// Supporters adds the supporter mark to the home roster; nil means nobody shows it.
 	Supporters Supporters
+	// Support stops renewal of a support whose character left the roster (support.Service); nil
+	// leaves it to the daily reconcile.
+	Support SupportLeaver
 
 	// Discord is the guild's raid channel (notify); nil leaves settings.discord out and
 	// every raid view's discord block false.

@@ -172,6 +172,15 @@ type MessageEntry struct {
 	Attendance *int   `json:"attendance,omitempty"`
 	Discipline *int   `json:"discipline,omitempty"`
 
+	// messageSupportThanks and messageSupportRoster (support_messages.go): GuildName as on guild;
+	// SupportID names the support the thanks is for (the addon posts each once), Boosts its
+	// boosts; SupportLevel is the guild's level and Supporters its supporters' names, comma
+	// separated, so the message stays flat for the companion. Pointers keep other types free of them.
+	SupportID    int64  `json:"support_id,omitempty"`
+	Boosts       int    `json:"boosts,omitempty"`
+	SupportLevel *int   `json:"level,omitempty"`
+	Supporters   string `json:"supporters,omitempty"`
+
 	// messageAck: when the site last received the character's export. On a weights message from an
 	// in-game run it is the export that request was made on (the ack's value back then);
 	// absent on a website run and a request recorded before migration 0038.
@@ -501,6 +510,7 @@ func (s *Service) messages(ctx context.Context, userID int64, now time.Time) []M
 	out = append(out, s.raidSignupMessages(ctx, sortedExportKeys(byKey), now)...)
 	out = append(out, s.raidRosterMessages(ctx, userID, sortedExportKeys(byKey), now)...)
 	out = append(out, s.ownScoreMessages(ctx, sortedExportKeys(byKey))...)
+	out = append(out, s.supportMessages(ctx, sortedExportKeys(byKey), now)...)
 	out = append(out, s.ackMessages(ctx, userID)...)
 	return out
 }

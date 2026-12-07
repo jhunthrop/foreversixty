@@ -27,6 +27,7 @@ var characterKeyColumns = []struct{ table, column string }{
 	{"guild_raid_attendance", "character_key"},
 	{"guild_raid_attendance_overrides", "character_key"},
 	{"guild_raid_signups", "character_key"},
+	{"guild_supports", "character_key"},
 	{"loot_awards", "character_key"},
 	{"loot_interest", "character_key"},
 	{"loot_votes", "character_key"},

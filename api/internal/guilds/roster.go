@@ -321,6 +321,7 @@ func (s *Service) removeCharacter(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.logger().Info("guilds", "op", "character_remove", "guild_id", guildID, "character_key", key, "user_id", actor.UserID)
+	s.supportLeft(r.Context(), guildID)
 	httpx.WriteOK(w, r, http.StatusOK, map[string]string{"status": "removed"})
 }
 
@@ -369,6 +370,7 @@ func (s *Service) leaveGuild(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, "leave", err, "could not leave that guild just now")
 	default:
 		s.logger().Info("guilds", "op", "leave", "guild_id", guildID, "user_id", actor.UserID)
+		s.supportLeft(r.Context(), guildID)
 		httpx.WriteOK(w, r, http.StatusOK, map[string]string{"status": "left"})
 	}
 }

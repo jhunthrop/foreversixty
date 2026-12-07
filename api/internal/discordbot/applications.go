@@ -13,6 +13,19 @@ import (
 // OutcomeNoBot, no linked account OutcomeNotLinked, and Discord refusing (the user is not in the
 // server, the role is above the bot's, the bot lacks Manage Roles) OutcomeDiscordRefuse.
 func (s *Service) GrantGuildRole(ctx context.Context, guildID, userID int64, roleID string) (string, error) {
+	return s.changeGuildRole(ctx, guildID, userID, roleID, s.d.REST.AddMemberRole, guilds.OutcomeGranted)
+}
+
+// RemoveGuildRole takes roleID, in the guild's own Discord server, from the account's linked
+// Discord user (guild support's Supporter role when support ends); the outcomes are
+// GrantGuildRole's, OutcomeRemoved when it was taken.
+func (s *Service) RemoveGuildRole(ctx context.Context, guildID, userID int64, roleID string) (string, error) {
+	return s.changeGuildRole(ctx, guildID, userID, roleID, s.d.REST.RemoveMemberRole, guilds.OutcomeRemoved)
+}
+
+// changeGuildRole finds the guild's server and the account's Discord user and makes one role call.
+func (s *Service) changeGuildRole(ctx context.Context, guildID, userID int64, roleID string,
+	call func(ctx context.Context, serverID, userID, roleID string) error, done string) (string, error) {
 	in, found, err := s.d.Store.InstallFor(ctx, guildID)
 	if err != nil {
 		return "", err
@@ -27,10 +40,10 @@ func (s *Service) GrantGuildRole(ctx context.Context, guildID, userID int64, rol
 	if !linked {
 		return guilds.OutcomeNotLinked, nil
 	}
-	if err := s.d.REST.AddMemberRole(ctx, in.ServerID, link.DiscordUserID, roleID); err != nil {
+	if err := call(ctx, in.ServerID, link.DiscordUserID, roleID); err != nil {
 		return refusedOr(err)
 	}
-	return guilds.OutcomeGranted, nil
+	return done, nil
 }
 
 // DirectMessage implements guilds.ApplicationBot: it DMs text to the account's linked Discord

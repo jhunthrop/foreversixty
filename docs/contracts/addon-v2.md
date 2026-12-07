@@ -412,6 +412,15 @@ Notes for the reader:
   parts `gear`, `experience`, `parses`, `attendance`, `discipline` (each a number, absent when the
   record has none). Sent for every character of an account with a record, hidden or not; the
   addon reads it only when the Data addon has nothing for the character itself.
+- **`support_thanks`** (added 2026-12-06, guild support): one per new support, addressed to the
+  supporting character, sent for 7 days after the support starts. Flat: `support_id`,
+  `guild_name`, `boosts`. The addon posts one guild-chat line per `support_id` from that character
+  ("{name} is now supporting the guild on Forever Sixty") and remembers the id, so a message
+  delivered again is never posted twice.
+- **`support_roster`** (added 2026-12-06, guild support): per character in a guild with a support
+  level or counted supporters. Flat: `guild_name`, `level` (0 to 3), `supporters` (the counted
+  supporters' character names, comma separated, most boosts first). The player tooltip shows a
+  "Supporter" line for a listed name.
 - **`raid_roster`** (added 2026-11-13, the hub's Guild Sign-ups and Officer roster; spec
   `design/specs/2026-11-13-addon-hub.md` section 9): one message per raid that `raid_signup`
   lists (planned or locked, not over, starting within 7 days), for each of the account's

@@ -16,6 +16,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/directory"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
+	"github.com/jhunthrop/foreversixty/api/internal/support"
 	"github.com/jhunthrop/foreversixty/api/internal/synclog"
 )
 
@@ -208,6 +209,10 @@ func (s *Service) rekeyIfNeeded(ctx context.Context, tx pgx.Tx, userID int64, re
 	// The account's chosen main follows its character to the new key.
 	if _, err := tx.Exec(ctx, `update users set main_character_key = $1 where main_character_key = $2`, newKey, oldKey); err != nil {
 		return fmt.Errorf("bnetimport: rekey main %s: %w", oldKey, err)
+	}
+	// A guild support follows its character too, so the leave rule does not read it as gone.
+	if err := support.RekeyCharacter(ctx, tx, oldKey, newKey); err != nil {
+		return err
 	}
 	s.logger().Info("bnetimport", "op", "rekey", "old_key", oldKey, "new_key", newKey)
 	return nil
