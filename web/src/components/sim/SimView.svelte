@@ -72,7 +72,6 @@
   import SimSaveActions from './SimSaveActions.svelte';
   import SimToolTabs from './SimToolTabs.svelte';
 
-  import { grouped } from '../../lib/format/number';
   let {
     simId = '',
     inlineResult = null,

@@ -12,7 +12,7 @@ function run(id: string, dps: number): Record<string, unknown> {
   return { sim_id: id, spec: 'mage-frost', title: 'Frost night', dps, finished_at: '2026-10-24T11:00:00Z' };
 }
 
-async function stubMe(page: Page, finished: unknown[], server = true): Promise<string[]> {
+async function stubMe(page: Page, finished: unknown[]): Promise<string[]> {
   const seen: string[] = [];
   const me = ownerMeAnswer();
   const data = me.data as Record<string, unknown>;
@@ -82,7 +82,7 @@ test('no unseen runs, or no server sims: no line', async ({ page }) => {
   await expect(page.getByTestId('finished-sim-line')).toHaveCount(0);
 
   await page.unroute('**/v1/me');
-  await stubMe(page, [run('sim-1', 1204)], false);
+  await stubMe(page, [run('sim-1', 1204)]);
   await page.reload();
   await expect(page.getByTestId('bis-answer')).toHaveAttribute('data-state', 'ready');
   await expect(page.getByTestId('finished-sim-line')).toHaveCount(0);

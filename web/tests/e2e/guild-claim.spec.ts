@@ -243,14 +243,6 @@ const LAST_WATCH = {
 const lastWatchMe = (guild: Parameters<typeof stepGuild>[0]): Me =>
   buildMe({ guilds: [stepGuild({ ...LAST_WATCH, ...guild })] });
 
-const unclaimedSettings = {
-  default_visibility: 'guild',
-  officer_max_rank_index: 1,
-  claimed_by: null,
-  claim_pending: null,
-  claim: { state: 'unclaimed', frozen: false },
-  invite: { rotated_at: null, url: null, made_by: null },
-};
 const FORBIDDEN = {
   status: 403,
   contentType: 'application/json',

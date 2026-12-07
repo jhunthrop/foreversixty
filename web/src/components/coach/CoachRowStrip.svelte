@@ -5,7 +5,7 @@
      icon, a `›` at the far right. Presentational: CoachRowLine owns
      the fetch. A strip that is loading holds its height so the list never moves. -->
 <script lang="ts">
-  import { COACH_SEPARATOR, coachCopy } from '../../lib/coach/copy';
+  import { coachCopy } from '../../lib/coach/copy';
   import type { IconUrl } from '../../lib/coach/names';
   import { STRIP_RESERVE, type RowLine, type StripPhase } from '../../lib/coach/row-line';
   import SpellIcon from '../ui/SpellIcon.svelte';

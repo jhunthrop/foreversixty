@@ -73,7 +73,6 @@
   } = $props();
 
   /** The space between the gate's two parts, an expression so block-edge trimming keeps it. */
-  const WORD_SPACE = ' ';
   /** A refused press's line stays this long, then the band is back at rest. */
   const STATUS_LINE_MS = 6000;
 
