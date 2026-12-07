@@ -84,10 +84,10 @@ func TestRecruitCardIsPublicAndOfficersEditIt(t *testing.T) {
 		`{"wanted":[{"class":"deathknight"}]}`,
 		`{"wanted":[{"class":"priest","spec":"paladin-holy"}]}`,
 		`{"discord_role_id":"abc"}`,
-		fmt.Sprintf(`{"pitch":%q}`, string(make([]byte, 501))),
+		fmt.Sprintf(`{"pitch":%q}`, strings.Repeat("a", 501)),
 	} {
-		if got := h.status(http.MethodPatch, path, bad); got != http.StatusBadRequest {
-			t.Fatalf("patch %s = %d, want 400", bad, got)
+		if got := h.status(http.MethodPatch, path, bad); got != http.StatusUnprocessableEntity {
+			t.Fatalf("patch %s = %d, want 422", bad, got)
 		}
 	}
 	body := `{"open":true,"pitch":"Two nights a week.","raid_nights":"Tue and Thu, 8 pm server",

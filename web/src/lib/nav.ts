@@ -51,7 +51,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   {
     id: 'guilds',
     label: 'Guilds',
-    doors: [door('Find a guild', '/guild', 'guild')],
+    doors: [door('Recruiting guilds', '/guild', 'guild')],
   },
 ];
 

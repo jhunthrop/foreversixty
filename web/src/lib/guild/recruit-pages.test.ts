@@ -182,7 +182,19 @@ describe('the applications page', () => {
     const saveCard = vi.fn(async () => ({ card: buildMockRecruitCard(false), discord_role_id: null }));
     const p = page(me('officer'), { saveCard });
     await p.start();
-    const ok = await p.saveCard({ open: false, pitch: ' x ', nights: '', wanted: [], roleId: '' });
+    const ok = await p.saveCard({
+      open: false,
+      pitch: ' x ',
+      nights: '',
+      wanted: [],
+      roleId: '',
+      playStyle: 'casual',
+      loot: '',
+      language: 'en',
+      raidDays: [3],
+      start: '20:00',
+      end: '23:00',
+    });
     expect(ok).toBe(true);
     expect(saveCard).toHaveBeenCalledWith(2024, {
       open: false,
@@ -190,6 +202,10 @@ describe('the applications page', () => {
       raid_nights: '',
       wanted: [],
       discord_role_id: '',
+      play_style: 'casual',
+      loot: '',
+      language: 'en',
+      schedule: [{ day: 3, start: '20:00', end: '23:00' }],
     });
     expect(p.card?.open).toBe(false);
     expect(p.list?.discord_role_id).toBeNull();
