@@ -45,6 +45,11 @@ export interface RecruitCard {
     faction: 'alliance' | 'horde' | null;
     crest_url: string | null;
     path: string;
+    /** The guild's effective support level, 0 to 3; absent from an API that predates support. */
+    support_level?: number;
+    /** Level I perks, null below level 1. */
+    header_url?: string | null;
+    tag?: string | null;
   };
   /** Verified accounts. */
   members: number;
@@ -61,6 +66,8 @@ export interface RecruitCard {
   wanted: RecruitWanted[];
   officers: RecruitOfficer[];
   updated_at: string | null;
+  /** The guild's usual reply time in hours (lib/guild/reply-speed.ts), null with too few answers. */
+  reply_hours?: number | null;
 }
 
 export interface RecruitSettings {
@@ -367,5 +374,53 @@ export function deleteMemberNote(
 ): Promise<{ status: 'removed' }> {
   return write<{ status: 'removed' }>(guildId, `${memberPath(guildId, account)}/notes/${noteId}`, apiBase, {
     method: 'DELETE',
+  });
+}
+
+/** One message on an application's thread (api application_messages.go). */
+export interface ApplicationMessage {
+  id: number;
+  application_id: number;
+  author_role: 'applicant' | 'officer';
+  author_name: string;
+  /** The viewer wrote it. */
+  own: boolean;
+  /** Plain text, rendered escaped. */
+  body: string;
+  created_at: string;
+}
+
+/** GET …/applications/{app}/messages: oldest first; `closed` once the thread takes no more. */
+export interface ApplicationThread {
+  messages: ApplicationMessage[];
+  closed: boolean;
+  /** When a decided application's thread closes (14 days after the decision); null otherwise. */
+  closes_at: string | null;
+  /** The viewer's side of the thread. */
+  role: 'applicant' | 'officer';
+}
+
+/** The most characters one message takes. */
+export const APPLICATION_MESSAGE_MAX = 1000;
+
+/** The applicant or the guild's officers: the thread. Never cached (it is a conversation). */
+export function fetchApplicationThread(
+  guildId: number,
+  appId: number,
+  apiBase: string = API_BASE_URL,
+): Promise<ApplicationThread> {
+  return call<ApplicationThread>(`${appPath(guildId, appId)}/messages`, apiBase);
+}
+
+/** The applicant or an officer: posts one message, answering it. */
+export function postApplicationMessage(
+  guildId: number,
+  appId: number,
+  body: string,
+  apiBase: string = API_BASE_URL,
+): Promise<ApplicationMessage> {
+  return call<ApplicationMessage>(`${appPath(guildId, appId)}/messages`, apiBase, {
+    method: 'POST',
+    body: { body },
   });
 }

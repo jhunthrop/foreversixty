@@ -1,6 +1,7 @@
 <!-- web/src/components/guild/recruit/MyApplication.svelte -->
 <!-- The viewer's own application as one open Row: the character, where it stands in a sentence,
-     when it was sent or decided, and Withdraw while it waits. -->
+     when it was sent or decided, and Withdraw while it waits; under it the thread with the officers
+     (ApplicationThread). -->
 <script lang="ts">
   import type { GuildApplication } from '../../../lib/guild/recruit-api';
   import { recruitCopy as copy } from '../../../lib/guild/recruit-copy';
@@ -11,9 +12,11 @@
   import Row from '../../ui/Row.svelte';
   import Section from '../../ui/Section.svelte';
   import Tag from '../../ui/Tag.svelte';
+  import ApplicationThread from '../applications/ApplicationThread.svelte';
 
   let {
     application,
+    guildId,
     guildName,
     viewerTimezone,
     busy,
@@ -21,6 +24,7 @@
     onWithdraw,
   }: {
     application: GuildApplication;
+    guildId: number;
     guildName: string;
     viewerTimezone: string;
     busy: boolean;
@@ -58,4 +62,7 @@
     {/snippet}
   </Row>
   {#if error !== ''}<p class="text-wipe text-[13px]" role="alert">{error}</p>{/if}
+  <div class="border-line-soft mt-3 border-t pt-3">
+    <ApplicationThread {guildId} applicationId={application.id} testid="guild-recruit-thread" />
+  </div>
 </Section>

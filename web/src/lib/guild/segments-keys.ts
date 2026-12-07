@@ -3,7 +3,13 @@
 // itself is the one segmented control's (lib/ui/segmented.ts).
 import type { GuildSignupState } from './api';
 
-export const SIGNUP_STATES = ['in', 'late', 'bench', 'out'] as const satisfies readonly GuildSignupState[];
+export const SIGNUP_STATES = [
+  'in',
+  'late',
+  'bench',
+  'maybe',
+  'out',
+] as const satisfies readonly GuildSignupState[];
 
 /** The roving tab stop: the checked segment, else the first. */
 export function tabbableSegment(value: GuildSignupState | null): number {

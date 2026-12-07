@@ -1,5 +1,5 @@
 <!-- web/src/components/guild/SignupSegments.svelte -->
-<!-- In · Late · Bench · Out (spec 3.3, 3.4, 4; owner decision D11): the sign-up's states drawn by
+<!-- In · Late · Bench · Maybe · Out (spec 3.3, 3.4, 4; owner decision D11; Maybe, plan 2026-12-06): the sign-up's states drawn by
      the one segmented primitive (ui/Segmented), so the site's sign-up and every other in-row choice
      share a look and a keyboard model. Full width on phone. -->
 <script lang="ts">
