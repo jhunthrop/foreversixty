@@ -89,7 +89,7 @@ struct CalendarDiff: Equatable, Sendable {
 /// mapping in; the writes and deletes out.
 enum CalendarPlan {
     /// The viewer's best answer, In over Late over Bench over Out.
-    private static let order: [SignupState] = [.signedIn, .late, .bench, .out]
+    private static let order: [SignupState] = [.signedIn, .late, .bench, .maybe, .out]
 
     static func best(of states: [String]) -> SignupState? {
         let given = Set(states.compactMap(SignupState.init(rawValue:)))
@@ -101,6 +101,7 @@ enum CalendarPlan {
         case .signedIn: Copy.calendarEventIn
         case .late: Copy.calendarEventLate
         case .bench: Copy.calendarEventBench
+        case .maybe: Copy.raidStateMaybe
         case .out: Copy.calendarEventOut
         case nil: Copy.calendarEventNotSigned
         }

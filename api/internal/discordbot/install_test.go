@@ -25,6 +25,23 @@ type fakeGuilds struct {
 	// decided records each Decide; decideErr is its answer.
 	decided   []fakeDecision
 	decideErr error
+	// messages records each PostApplicationMessage; messageErr is its answer.
+	messages   []fakeThreadMessage
+	messageErr error
+}
+
+type fakeThreadMessage struct {
+	guildID, appID, userID int64
+	role, body             string
+}
+
+func (f *fakeGuilds) PostApplicationMessage(_ context.Context, guildID, appID, userID int64, role, body string,
+	_ *string) (guilds.ApplicationMessage, error) {
+	if f.messageErr != nil {
+		return guilds.ApplicationMessage{}, f.messageErr
+	}
+	f.messages = append(f.messages, fakeThreadMessage{guildID, appID, userID, role, body})
+	return guilds.ApplicationMessage{ApplicationID: appID, AuthorRole: role, Body: body}, nil
 }
 
 type fakeDecision struct {

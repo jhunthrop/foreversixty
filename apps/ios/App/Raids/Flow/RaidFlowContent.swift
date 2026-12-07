@@ -248,7 +248,7 @@ struct NotAnsweredRow: Equatable, Identifiable {
 
 /// A filter chip: Not answered (preselected), In, Late, Bench, Out, All, each with its count.
 enum NotAnsweredFilter: String, CaseIterable, Identifiable, Sendable {
-    case notAnswered, signedIn = "in", late, bench, out, all
+    case notAnswered, signedIn = "in", late, bench, maybe, out, all
 
     var id: String { rawValue }
 
@@ -258,6 +258,7 @@ enum NotAnsweredFilter: String, CaseIterable, Identifiable, Sendable {
         case .signedIn: SignupState.signedIn.label
         case .late: SignupState.late.label
         case .bench: SignupState.bench.label
+        case .maybe: SignupState.maybe.label
         case .out: SignupState.out.label
         case .all: Copy.raidNaAll
         }
@@ -269,6 +270,7 @@ enum NotAnsweredFilter: String, CaseIterable, Identifiable, Sendable {
         case .signedIn: .signedIn
         case .late: .late
         case .bench: .bench
+        case .maybe: .maybe
         case .out: .out
         case .notAnswered, .all: nil
         }

@@ -119,7 +119,7 @@ func TestAppContractSignup(t *testing.T) {
 	contract.AssertFixture(t, "guild.signup.error-forbidden",
 		guildBody(t, w.putSignup(raid.ID, member2Key, `{"state":"in"}`), http.StatusForbidden), contract.Options{})
 	contract.AssertFixture(t, "guild.signup.error-invalid",
-		guildBody(t, w.putSignup(raid.ID, memberKeyA, `{"state":"maybe"}`), http.StatusUnprocessableEntity), contract.Options{})
+		guildBody(t, w.putSignup(raid.ID, memberKeyA, `{"state":"perhaps"}`), http.StatusUnprocessableEntity), contract.Options{})
 	contract.AssertFixture(t, "guild.signup.error-character-not-found",
 		guildBody(t, w.putSignup(raid.ID, "us/hardcore/nobody", `{"state":"in"}`), http.StatusNotFound), contract.Options{})
 }

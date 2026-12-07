@@ -35,8 +35,8 @@ var applicationCopy = struct {
 	Failed:       copygen.FirstPickMainFailed,
 }
 
-// applicationButtons are the post's row: Accept, Decline, the review link and the character's
-// page (its gear and logs).
+// applicationButtons are the post's row: Accept, Decline, Reply, the review link and the
+// character's page (its gear and logs).
 func applicationButtons(id int64, reviewURL, characterURL string) ActionRow {
 	idText := strconv.FormatInt(id, 10)
 	return ActionRow{
@@ -44,6 +44,7 @@ func applicationButtons(id int64, reviewURL, characterURL string) ActionRow {
 			CustomID: strings.Join([]string{prefixApplication, applicationAccept, idText}, idSeparator)},
 		{Kind: KindButton, Style: StyleSecondary, Label: applicationCopy.Decline,
 			CustomID: strings.Join([]string{prefixApplication, applicationReject, idText}, idSeparator)},
+		replyButton(id),
 		{Kind: KindButton, Style: StyleLink, Label: applicationCopy.Review, URL: reviewURL},
 		{Kind: KindButton, Style: StyleLink, Label: applicationCopy.Character, URL: characterURL},
 	}

@@ -21,6 +21,9 @@ type GuildService interface {
 	RaidPostFacts(ctx context.Context, raidID int64) (guilds.RaidPostFacts, bool, error)
 	// Decide accepts or declines an application as officerID, the site's own decision.
 	Decide(ctx context.Context, guildID, officerID, id int64, accept bool) (guilds.Decision, error)
+	// PostApplicationMessage adds a message to an application's thread, the site's own write.
+	PostApplicationMessage(ctx context.Context, guildID, appID, userID int64, role, body string,
+		discordMessageID *string) (guilds.ApplicationMessage, error)
 	// SignUp is the site's own sign-up, with its per-account limit.
 	SignUp(ctx context.Context, cmd guilds.SignupCommand) (guilds.SignupResult, error)
 	// SaveRaidSpec stores the spec the actor's own character brings to the guild's raids.

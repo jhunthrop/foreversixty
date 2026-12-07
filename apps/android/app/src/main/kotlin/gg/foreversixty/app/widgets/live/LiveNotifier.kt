@@ -128,7 +128,7 @@ class LiveNotifier(private val context: Context) {
                 if (countdownMillis < URGENT_MILLIS) setTextColor(R.id.live_countdown, FsColor.wipe.toArgb())
                 if (answers.isEmpty() || content.line == null) setViewVisibility(R.id.live_line, View.GONE) else setTextViewText(R.id.live_line, content.line)
                 if (answers.isEmpty()) setViewVisibility(R.id.live_answers, View.GONE)
-                SignupState.entries.zip(ANSWER_VIEWS).zip(answers) { (state, view), action ->
+                SignupState.QUICK.zip(ANSWER_VIEWS).zip(answers) { (state, view), action ->
                     setTextViewText(view, action.title)
                     setOnClickPendingIntent(view, action.actionIntent)
                     if (state == content.answer) {
@@ -141,7 +141,7 @@ class LiveNotifier(private val context: Context) {
         /** Inside 10 minutes the countdown turns red (the pull is close). */
         private const val URGENT_MILLIS = 10L * 60 * 1000
 
-        /** The answer pills, in SignupState's order (In, Late, Bench, Out). */
+        /** The answer pills, in SignupState.QUICK's order (In, Late, Bench, Out). */
         private val ANSWER_VIEWS = listOf(R.id.live_in, R.id.live_late, R.id.live_bench, R.id.live_out)
 
         fun simNotification(context: Context, sim: SimLive, content: SimLiveContent): Notification {

@@ -19,7 +19,7 @@ const lastWeekMissed = "missed"
 const lastWeekWindow = 8 * 24 * time.Hour
 
 // signupRank orders an account's answers best first, as its row reads them.
-var signupRank = map[string]int{SignupIn: 0, SignupLate: 1, SignupBench: 2, SignupOut: 3}
+var signupRank = map[string]int{SignupIn: 0, SignupLate: 1, SignupBench: 2, SignupMaybe: 3, SignupOut: 4}
 
 // groupRoles is the sign-up role a roster group plays.
 var groupRoles = map[string]string{"tank": RoleTank, "healer": RoleHealer, "melee": RoleDPS, "ranged": RoleDPS}

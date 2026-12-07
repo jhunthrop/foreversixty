@@ -38,6 +38,7 @@ func mountRecruitRoutes(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	mux.HandleFunc("DELETE /v1/guilds/{id}/applications/{app}/vote", auth.RequireSession(s.deleteVote))
 	mux.HandleFunc("POST /v1/guilds/{id}/applications/{app}/accept", auth.RequireSession(s.decideRoute(true)))
 	mux.HandleFunc("POST /v1/guilds/{id}/applications/{app}/decline", auth.RequireSession(s.decideRoute(false)))
+	mountApplicationThreadRoutes(mux, s, trustedProxyHops)
 	mountMemberRoutes(mux, s)
 }
 
@@ -230,6 +231,7 @@ func (s *Service) withdraw(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		s.fail(w, r, "withdraw", err, applyFailMessage)
 	default:
+		s.closeApplicationThread(r.Context(), guildID, a.ID)
 		httpx.WriteOK(w, r, http.StatusOK, a)
 	}
 }

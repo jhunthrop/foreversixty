@@ -361,6 +361,7 @@
     <string name="raid_state_in">In</string>
     <string name="raid_state_late">Late</string>
     <string name="raid_state_bench">Bench</string>
+    <string name="raid_state_maybe">Maybe</string>
     <string name="raid_state_out">Out</string>
     <string name="raid_role_tank">Tank</string>
     <string name="raid_role_healer">Healer</string>
@@ -388,6 +389,7 @@
     <string name="raid_group_dps">DPS</string>
     <string name="raid_group_late">Late</string>
     <string name="raid_group_bench">Bench</string>
+    <string name="raid_group_maybe">Maybe</string>
     <string name="raid_group_out">Out</string>
     <string name="raid_group_notSigned">Not signed up</string>
     <string name="raid_emptyRole_tank">No tanks yet.</string>
@@ -1905,6 +1907,11 @@
     <string name="gear_crafter_other">a crafter</string>
     <string name="items_sheet_nextRaid">Next raid: %1$s, %2$s</string>
     <string name="items_sheet_guildFailed">Who needs it did not load.</string>
+    <string name="shared_raid_answer_going">Going</string>
+    <string name="shared_raid_answer_late">Late</string>
+    <string name="shared_raid_answer_bench">Bench</string>
+    <string name="shared_raid_answer_maybe">Maybe</string>
+    <string name="shared_raid_answer_cant">Can\'t</string>
     <string name="shared_cta_getAddonAndCompanion">Get the addon and companion</string>
     <string name="shared_cta_installAddonAndCompanion">Install the addon and the companion</string>
     <string name="shared_cta_installAddonAndCompanionInline">install the addon and the companion</string>

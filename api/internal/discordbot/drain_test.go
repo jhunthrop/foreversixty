@@ -241,7 +241,7 @@ func TestDrainCreatesThenCoalesces(t *testing.T) {
 	w.enqueue(t, w.raidID)
 	w.drain(t)
 	creates := w.callsOf("CreateMessage")
-	if len(creates) != 1 || creates[0].ChannelID != postChannel || len(creates[0].Message.Components) != 1 {
+	if len(creates) != 1 || creates[0].ChannelID != postChannel || len(creates[0].Message.Components) != 2 {
 		t.Fatalf("creates = %+v", creates)
 	}
 	if r, _ := w.row(t, w.raidID); r.messageID == nil || *r.messageID != "m1" || r.dirty || r.wake == nil {

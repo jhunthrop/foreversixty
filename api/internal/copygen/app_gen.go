@@ -989,6 +989,9 @@ const RaidStateLate = "Late"
 // RaidStateBench is raid.state.bench: Bench
 const RaidStateBench = "Bench"
 
+// RaidStateMaybe is raid.state.maybe: Maybe
+const RaidStateMaybe = "Maybe"
+
 // RaidStateOut is raid.state.out: Out
 const RaidStateOut = "Out"
 
@@ -1069,6 +1072,9 @@ const RaidGroupLate = "Late"
 
 // RaidGroupBench is raid.group.bench: Bench
 const RaidGroupBench = "Bench"
+
+// RaidGroupMaybe is raid.group.maybe: Maybe
+const RaidGroupMaybe = "Maybe"
 
 // RaidGroupOut is raid.group.out: Out
 const RaidGroupOut = "Out"

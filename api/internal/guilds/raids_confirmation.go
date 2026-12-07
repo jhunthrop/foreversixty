@@ -31,7 +31,7 @@ var confirmationCopy = struct {
 	NameOnly:  "%s.",
 	Moved:     " %s moved to Bench.",
 	States: map[string]string{
-		SignupIn: "In", SignupLate: "Late", SignupBench: "on the Bench", SignupOut: "Out",
+		SignupIn: "In", SignupLate: "Late", SignupBench: "on the Bench", SignupMaybe: "a Maybe", SignupOut: "Out",
 	},
 }
 

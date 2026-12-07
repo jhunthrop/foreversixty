@@ -6827,6 +6827,8 @@ public struct RaidCounts: Codable, Sendable, Equatable {
     public let signedIn: Int
     public let late: Int
     public let bench: Int?
+    /// Maybe answers; outside every confirmed total
+    public let maybe: Int?
     public let signedOut: Int?
     public let tanks: Int
     public let healers: Int
@@ -6843,6 +6845,7 @@ public struct RaidCounts: Codable, Sendable, Equatable {
         signedIn: Int,
         late: Int,
         bench: Int? = nil,
+        maybe: Int? = nil,
         signedOut: Int? = nil,
         tanks: Int,
         healers: Int,
@@ -6855,6 +6858,7 @@ public struct RaidCounts: Codable, Sendable, Equatable {
         self.signedIn = signedIn
         self.late = late
         self.bench = bench
+        self.maybe = maybe
         self.signedOut = signedOut
         self.tanks = tanks
         self.healers = healers
@@ -6869,6 +6873,7 @@ public struct RaidCounts: Codable, Sendable, Equatable {
         case signedIn = "in"
         case late
         case bench
+        case maybe
         case signedOut = "out"
         case tanks
         case healers
@@ -7193,6 +7198,8 @@ public struct RaidNightComing: Codable, Sendable, Equatable {
     public let inCount: Int
     public let late: Int
     public let bench: Int
+    /// Maybe answers; outside every confirmed total
+    public let maybe: Int?
     public let out: Int
     public let tanks: [RaidNightPerson]
     public let healers: [RaidNightPerson]
@@ -7202,6 +7209,7 @@ public struct RaidNightComing: Codable, Sendable, Equatable {
         inCount: Int,
         late: Int,
         bench: Int,
+        maybe: Int? = nil,
         out: Int,
         tanks: [RaidNightPerson] = [],
         healers: [RaidNightPerson] = [],
@@ -7210,6 +7218,7 @@ public struct RaidNightComing: Codable, Sendable, Equatable {
         self.inCount = inCount
         self.late = late
         self.bench = bench
+        self.maybe = maybe
         self.out = out
         self.tanks = tanks
         self.healers = healers
@@ -7220,6 +7229,7 @@ public struct RaidNightComing: Codable, Sendable, Equatable {
         case inCount = "in"
         case late
         case bench
+        case maybe
         case out
         case tanks
         case healers
@@ -7231,6 +7241,7 @@ public struct RaidNightComing: Codable, Sendable, Equatable {
         inCount = try c.decode(Int.self, forKey: .inCount)
         late = try c.decode(Int.self, forKey: .late)
         bench = try c.decode(Int.self, forKey: .bench)
+        maybe = try c.decodeIfPresent(Int.self, forKey: .maybe)
         out = try c.decode(Int.self, forKey: .out)
         tanks = try c.decodeIfPresent([RaidNightPerson].self, forKey: .tanks) ?? []
         healers = try c.decodeIfPresent([RaidNightPerson].self, forKey: .healers) ?? []
@@ -8641,6 +8652,8 @@ public struct RecruitingGuild: Codable, Sendable, Equatable {
     public let schedule: String
     public let needs: String
     public let crestUrl: String?
+    /// Median hours from application to the first officer message or decision over the last 90 days; null with fewer than 3 answered.
+    public let replyHours: Int?
 
     public init(
         guildId: Int64,
@@ -8648,7 +8661,8 @@ public struct RecruitingGuild: Codable, Sendable, Equatable {
         faction: String,
         schedule: String,
         needs: String,
-        crestUrl: String? = nil
+        crestUrl: String? = nil,
+        replyHours: Int? = nil
     ) {
         self.guildId = guildId
         self.name = name
@@ -8656,6 +8670,7 @@ public struct RecruitingGuild: Codable, Sendable, Equatable {
         self.schedule = schedule
         self.needs = needs
         self.crestUrl = crestUrl
+        self.replyHours = replyHours
     }
 }
 

@@ -58,6 +58,10 @@ type REST interface {
 	RemoveMemberRole(ctx context.Context, serverID, userID, roleID string) error
 	// OpenDM is the bot's direct-message channel with a Discord user.
 	OpenDM(ctx context.Context, userID string) (string, error)
+	// StartThread starts a public thread from a message; the thread's channel id.
+	StartThread(ctx context.Context, channelID, messageID, name string) (string, error)
+	// ArchiveThread archives and locks a thread.
+	ArchiveThread(ctx context.Context, threadID string) error
 }
 
 // APIError is a non-2xx answer from Discord. It never carries a credential.
@@ -354,4 +358,27 @@ func (r *HTTPREST) OpenDM(ctx context.Context, userID string) (string, error) {
 		return "", errors.New("discordbot: direct message channel answered without an id")
 	}
 	return out.ID, nil
+}
+
+// threadArchiveMinutes is a started thread's auto-archive after inactivity: a week.
+const threadArchiveMinutes = 10080
+
+func (r *HTTPREST) StartThread(ctx context.Context, channelID, messageID, name string) (string, error) {
+	var out struct {
+		ID string `json:"id"`
+	}
+	path := "/channels/" + url.PathEscape(channelID) + "/messages/" + url.PathEscape(messageID) + "/threads"
+	body := map[string]any{"name": name, "auto_archive_duration": threadArchiveMinutes}
+	if err := r.do(ctx, call{method: http.MethodPost, path: path, botAuth: true, body: body, out: &out}); err != nil {
+		return "", err
+	}
+	if out.ID == "" {
+		return "", errors.New("discordbot: thread answered without an id")
+	}
+	return out.ID, nil
+}
+
+func (r *HTTPREST) ArchiveThread(ctx context.Context, threadID string) error {
+	body := map[string]bool{"archived": true, "locked": true}
+	return r.do(ctx, call{method: http.MethodPatch, path: "/channels/" + url.PathEscape(threadID), botAuth: true, body: body})
 }

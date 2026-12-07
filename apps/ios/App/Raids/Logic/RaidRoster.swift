@@ -65,7 +65,7 @@ struct RosterRow: Identifiable, Equatable, Sendable {
 /// Bench, Out and Not signed up. Within a group: class in the game's order, then name.
 struct RosterGroups: Equatable, Sendable {
     enum Kind: String, CaseIterable, Sendable {
-        case tanks, healers, dps, late, bench, out
+        case tanks, healers, dps, late, bench, maybe, out
 
         var label: String {
             switch self {
@@ -74,6 +74,7 @@ struct RosterGroups: Equatable, Sendable {
             case .dps: Copy.raidGroupDps
             case .late: Copy.raidGroupLate
             case .bench: Copy.raidGroupBench
+            case .maybe: Copy.raidGroupMaybe
             case .out: Copy.raidGroupOut
             }
         }
@@ -84,7 +85,7 @@ struct RosterGroups: Equatable, Sendable {
             case .tanks: Copy.raidEmptyRoleTank
             case .healers: Copy.raidEmptyRoleHealer
             case .dps: Copy.raidEmptyRoleDps
-            case .late, .bench, .out: nil
+            case .late, .bench, .maybe, .out: nil
             }
         }
     }
@@ -112,6 +113,7 @@ struct RosterGroups: Equatable, Sendable {
             Group(kind: .dps, rows: inState(.signedIn, role: "dps")),
             Group(kind: .late, rows: inState(.late)),
             Group(kind: .bench, rows: inState(.bench)),
+            Group(kind: .maybe, rows: inState(.maybe)),
             Group(kind: .out, rows: inState(.out)),
         ]
         groups = all.filter { !$0.rows.isEmpty || $0.kind.emptyLine != nil }

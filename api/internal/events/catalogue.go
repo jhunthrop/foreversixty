@@ -36,6 +36,10 @@ const (
 	GuildSimPassed  Kind = "guildsim.passed"
 	TierMoved       Kind = "tier.moved"
 	GuildApplicant  Kind = "guild.applicant"
+	// ApplicationMessage is an officer's message on the applicant's own application.
+	ApplicationMessage Kind = "application.message"
+	// ApplicationMessageOfficer is the applicant's message, to the guild's officers.
+	ApplicationMessageOfficer Kind = "application.message.officer"
 )
 
 // Channel is one way a notification reaches a player.
@@ -112,6 +116,10 @@ var Catalogue = []Spec{
 	{Kind: TierMoved, Who: WhoPlayer, DefaultOn: false},
 	// guild.applicant tells the officers someone applied (spec 2026-11-08-app-flows F3).
 	{Kind: GuildApplicant, Who: WhoOfficers, DefaultOn: true, Officer: true},
+	// The application thread (plan 2026-12-06-applications-and-signups Task 1): an officer's
+	// message reaches the applicant, the applicant's reaches the officers.
+	{Kind: ApplicationMessage, Who: WhoPlayer, DefaultOn: true},
+	{Kind: ApplicationMessageOfficer, Who: WhoOfficers, DefaultOn: true, Officer: true},
 }
 
 // Lookup is kind's catalogue entry; ok is false for a kind the catalogue does not name.

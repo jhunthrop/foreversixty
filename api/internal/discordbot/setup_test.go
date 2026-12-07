@@ -106,7 +106,7 @@ func TestPostApplicationUsesTheRecruitingChannel(t *testing.T) {
 		t.Fatalf("embed = %+v", e)
 	}
 	row := sent.Message.Components[0]
-	if len(row) != 4 || row[0].CustomID != "gapp:accept:5" || row[2].URL != post.ReviewURL || !strings.Contains(row[2].Label, "Review") {
+	if len(row) != 5 || row[0].CustomID != "gapp:accept:5" || row[3].URL != post.ReviewURL || !strings.Contains(row[3].Label, "Review") {
 		t.Fatalf("row = %+v", row)
 	}
 }

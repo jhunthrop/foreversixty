@@ -59,7 +59,7 @@ class NotAnsweredTest {
     fun `a mark In moves the counts and closes the role's gap`() {
         val c = content(mapOf("us/pvp/sennah" to SignupState.In))
         assertEquals(SignupState.In, c.rows.first { it.name == "Sennah" }.marked)
-        assertEquals("In 24", c.chips[1].title)
+        assertEquals("Going 24", c.chips[1].title)
         assertEquals("healers short by 1", c.facts.last())
     }
 

@@ -18,7 +18,7 @@ import kotlin.math.ceil
 enum class RaidSurfaceState { SignedOut, NoCharacter, NoGuild, NoRaid, Raid }
 
 /** The foot tag's kind, which picks its colour: kill for In and Late, gold to act, wipe when cancelled. */
-enum class TagKind { In, Late, Bench, Out, NotSignedUp, ChooseSpec, Locked, Cancelled }
+enum class TagKind { In, Late, Bench, Maybe, Out, NotSignedUp, ChooseSpec, Locked, Cancelled }
 
 /** Every word and figure the raid surfaces draw, from one snapshot and one clock. */
 data class RaidFigures(
@@ -286,6 +286,7 @@ class WidgetFigures(private val res: Resources, private val zone: ZoneId = ZoneI
         SignupState.In -> TagKind.In
         SignupState.Late -> TagKind.Late
         SignupState.Bench -> TagKind.Bench
+        SignupState.Maybe -> TagKind.Maybe
         SignupState.Out -> TagKind.Out
     }
 

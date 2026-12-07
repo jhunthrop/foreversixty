@@ -2568,6 +2568,8 @@ data class RaidCounts(
     @SerialName("in") val signedIn: Int,
     @SerialName("late") val late: Int,
     @SerialName("bench") val bench: Int? = null,
+    /** Maybe answers; outside every confirmed total */
+    @SerialName("maybe") val maybe: Int? = null,
     @SerialName("out") val signedOut: Int? = null,
     @SerialName("tanks") val tanks: Int,
     @SerialName("healers") val healers: Int,
@@ -2711,6 +2713,8 @@ data class RaidNightComing(
     @SerialName("in") val inCount: Int,
     @SerialName("late") val late: Int,
     @SerialName("bench") val bench: Int,
+    /** Maybe answers; outside every confirmed total */
+    @SerialName("maybe") val maybe: Int? = null,
     @SerialName("out") val out: Int,
     @SerialName("tanks") val tanks: List<RaidNightPerson> = emptyList(),
     @SerialName("healers") val healers: List<RaidNightPerson> = emptyList(),
@@ -3217,6 +3221,8 @@ data class RecruitingGuild(
     @SerialName("schedule") val schedule: String,
     @SerialName("needs") val needs: String,
     @SerialName("crest_url") val crestUrl: String? = null,
+    /** Median hours from application to the first officer message or decision over the last 90 days; null with fewer than 3 answered. */
+    @SerialName("reply_hours") val replyHours: Int? = null,
 )
 
 @Serializable

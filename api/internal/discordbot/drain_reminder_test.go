@@ -114,10 +114,10 @@ func TestReminderRepliesWhenTheChannelMovedOn(t *testing.T) {
 	if want := notify.ReminderLine(w.facts.by[w.raidID].Post.RaidPosted); m.Content != want || m.ReplyTo != "m1" || len(m.Embeds) != 0 {
 		t.Fatalf("reply = %+v, want content %q", m, want)
 	}
-	if len(m.Components) != 1 || len(m.Components[0]) != 5 {
+	if len(m.Components) != 2 || len(m.Components[0]) != 5 || len(m.Components[1]) != 1 {
 		t.Fatalf("reply components = %+v", m.Components)
 	}
-	for _, c := range m.Components[0][:4] {
+	for _, c := range m.Components[0] {
 		if !strings.HasPrefix(c.CustomID, "raid:") || c.Disabled {
 			t.Fatalf("reply button = %+v", c)
 		}

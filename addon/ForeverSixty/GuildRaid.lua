@@ -29,10 +29,25 @@ local SEP = L.dialogSeparator
 --- The inbox message the answers read (contract 3); Codec.inboxMessages reads only the kinds it lists.
 GuildRaid.SIGNUP_KIND = "raid_signup"
 Codec.MESSAGE_TYPES[GuildRaid.SIGNUP_KIND] = true
---- The four answers, in the site's, the apps' and Discord's order.
-GuildRaid.ANSWERS = { "in", "late", "bench", "out" }
---- Each answer's colour (the web's raid page: In green, Late the client gold, Bench plain, Out warning).
-GuildRaid.ANSWER_HEX = { ["in"] = "success", late = "clientGold", bench = "body", out = "warning" }
+--- The five answers, in the site's, the apps' and Discord's order.
+GuildRaid.ANSWERS = { "in", "late", "bench", "maybe", "out" }
+--- Each answer's colour (the web's raid page: In green, Late the client gold, Bench and Maybe plain,
+--- Out warning).
+GuildRaid.ANSWER_HEX = { ["in"] = "success", late = "clientGold", bench = "body", maybe = "muted", out = "warning" }
+--- What an answer this build does not know (a later site's) reads as.
+GuildRaid.UNKNOWN_ANSWER = "bench"
+
+--- The answer as this build shows it: a known one as it is, any other non-empty one as Bench, nil
+--- (or empty) as "none". Pure.
+function GuildRaid.knownAnswer(answer)
+	if GuildRaid.ANSWER_HEX[answer] ~= nil then
+		return answer
+	end
+	if type(answer) == "string" and answer ~= "" and answer ~= "none" then
+		return GuildRaid.UNKNOWN_ANSWER
+	end
+	return "none"
+end
 --- A raid this close to its start (or running) is tonight's; one further out is the next raid.
 GuildRaid.TONIGHT_SECONDS = 18 * 60 * 60
 
@@ -115,7 +130,7 @@ function GuildRaid.answerOf(signup, pending)
 	if signup == nil then
 		return { role = role }
 	end
-	local answer = GuildRaid.ANSWER_HEX[signup.answer] ~= nil and signup.answer or "none"
+	local answer = GuildRaid.knownAnswer(signup.answer)
 	return { answer = answer, at = answer ~= "none" and confirmedAt or nil, role = role }
 end
 
@@ -245,7 +260,7 @@ function GuildRaid.signups(roster)
 	end
 	local counts = {}
 	for _, answer in ipairs(GuildRaid.ANSWERS) do
-		counts[#counts + 1] = { text = string.format(L.guildCount, roster.signups[answer], L.guildAnswers[answer]),
+		counts[#counts + 1] = { text = string.format(L.guildCount, roster.signups[answer] or 0, L.guildAnswers[answer]),
 			hex = GuildRaid.ANSWER_HEX[answer] }
 	end
 	counts[#counts + 1] = { text = string.format(L.guildCountNone, roster.signups.none), hex = "body" }

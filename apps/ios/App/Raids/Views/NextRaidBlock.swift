@@ -242,7 +242,7 @@ struct RaidAnswerButtons: View {
     }
 
     var body: some View {
-        let rows = isGrid ? [Array(SignupState.allCases.prefix(2)), Array(SignupState.allCases.suffix(2))] : [SignupState.allCases]
+        let rows = isGrid ? [Array(SignupState.allCases.prefix(3)), Array(SignupState.allCases.dropFirst(3))] : [SignupState.allCases]
         VStack(spacing: 0) {
             ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                 if index > 0 { FSColor.rule.frame(height: FSStroke.hairline) }

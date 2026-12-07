@@ -105,7 +105,7 @@ class CalendarPlanner(private val res: Resources, private val clock: RaidClock) 
         return CalendarPlan(upserts, deletes)
     }
 
-    /** The best answer of the viewer's characters: In, then Late, Bench, Out. */
+    /** The best answer of the viewer's characters: In, then Late, Bench, Maybe, Out. */
     private fun bestState(raid: RaidView): SignupState? =
         raid.viewer.characters.mapNotNull { SignupState.of(it.state) }.minByOrNull { it.ordinal }
 
@@ -114,6 +114,7 @@ class CalendarPlanner(private val res: Resources, private val clock: RaidClock) 
         SignupState.In -> R.string.calendar_event_in
         SignupState.Late -> R.string.calendar_event_late
         SignupState.Bench -> R.string.calendar_event_bench
+        SignupState.Maybe -> R.string.raid_state_maybe
         SignupState.Out -> R.string.calendar_event_out
         null -> R.string.calendar_event_notSigned
     }

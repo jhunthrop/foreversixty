@@ -42,7 +42,7 @@ func (s *Service) commandRoutes() map[string]Handler {
 func (s *Service) componentRoutes() map[string]Handler {
 	return map[string]Handler{raidIDPrefix: s.press, pickIDPrefix: s.pick, shareIDPrefix: s.share, prefixBis: componentsV2Flow(s.bisPress()), prefixChar: componentsV2Flow(s.charPress()), prefixSignup: s.signupPress(), prefixAttendance: s.attendancePress(),
 		prefixReadiness: s.readinessPress(), prefixReport: s.reportPress(), prefixSpec: s.specPress(),
-		prefixApplication: s.applicationPress}
+		prefixApplication: s.applicationRoute}
 }
 
 // autocompleteRoutes maps a command's name to its suggester.

@@ -84,6 +84,7 @@ func ownStateSentence(own *guilds.NextRaidOwn, cands []guilds.SignupCandidate, n
 		guilds.SignupIn:    {commandCopy.RaidInNameless, commandCopy.RaidIn},
 		guilds.SignupLate:  {commandCopy.RaidLateNameless, commandCopy.RaidLate},
 		guilds.SignupBench: {commandCopy.RaidBenchNameless, commandCopy.RaidBench},
+		guilds.SignupMaybe: {commandCopy.RaidMaybeNameless, commandCopy.RaidMaybe},
 		guilds.SignupOut:   {commandCopy.RaidOutNameless, commandCopy.RaidOut},
 	}
 	pair, ok := templates[own.State]

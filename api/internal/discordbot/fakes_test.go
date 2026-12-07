@@ -117,6 +117,19 @@ func (f *FakeREST) OpenDM(_ context.Context, userID string) (string, error) {
 	return "dm-" + userID, nil
 }
 
+// StartThread answers "thread-" and the message id as the thread.
+func (f *FakeREST) StartThread(_ context.Context, channelID, messageID, name string) (string, error) {
+	if err := f.record(RESTCall{Method: "StartThread", ChannelID: channelID, MessageID: messageID,
+		Message: Message{Content: name}}); err != nil {
+		return "", err
+	}
+	return "thread-" + messageID, nil
+}
+
+func (f *FakeREST) ArchiveThread(_ context.Context, threadID string) error {
+	return f.record(RESTCall{Method: "ArchiveThread", ChannelID: threadID})
+}
+
 // FakeOAuth records codes and returns scripted answers.
 type FakeOAuth struct {
 	mu          sync.Mutex

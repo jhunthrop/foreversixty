@@ -48,11 +48,11 @@ func memberText(raw string) string {
 	return notify.EscapeWithin(notify.Collapse(raw), memberTextMax, memberTextOut)
 }
 
-// stateWord is the sign-up state as the post's buttons say it.
+// stateWord is the sign-up state as a sentence says it ("is In").
 func stateWord(state string) string {
 	for _, s := range signUpStates {
 		if s.State == state {
-			return s.Label
+			return s.Word
 		}
 	}
 	return state
@@ -340,6 +340,8 @@ func (s *Service) outcome(ctx context.Context, a signupAsk, res guilds.SignupRes
 		return a.reply(text, append(change, linkButton(pressCopy.NoteButton, s.noteURL(ctx, a.RaidID)))...)
 	case guilds.SignupBench:
 		return a.reply(fill(pressCopy.BenchSaved, raid...), change...)
+	case guilds.SignupMaybe:
+		return a.reply(fill(pressCopy.MaybeSaved, raid...), change...)
 	}
 	return a.reply(fill(pressCopy.OutSaved, raid...))
 }
@@ -360,6 +362,8 @@ func alreadySentence(state string, raid []string, noRoles bool) string {
 	switch state {
 	case guilds.SignupBench:
 		return fill(pressCopy.AlreadyBench, raid...)
+	case guilds.SignupMaybe:
+		return fill(pressCopy.AlreadyMaybe, raid...)
 	case guilds.SignupOut:
 		return fill(pressCopy.AlreadyOut, raid...)
 	}

@@ -211,7 +211,7 @@ fun RosterRowView(row: RosterRow, officer: Boolean, error: String?, move: (Signu
 fun placeMenuItems(state: SignupState?): List<Triple<Int, SignupState, Boolean>> = when (state) {
     SignupState.In -> listOf(Triple(R.string.officer_move_bench, SignupState.Bench, false), Triple(R.string.officer_move_remove, SignupState.Out, true))
     SignupState.Bench -> listOf(Triple(R.string.officer_move_in, SignupState.In, false), Triple(R.string.officer_move_remove, SignupState.Out, true))
-    SignupState.Late -> listOf(Triple(R.string.officer_move_in, SignupState.In, false), Triple(R.string.officer_move_bench, SignupState.Bench, false))
+    SignupState.Late, SignupState.Maybe -> listOf(Triple(R.string.officer_move_in, SignupState.In, false), Triple(R.string.officer_move_bench, SignupState.Bench, false))
     SignupState.Out, null -> listOf(Triple(R.string.officer_move_addIn, SignupState.In, false), Triple(R.string.officer_move_addBench, SignupState.Bench, false))
 }
 

@@ -20,9 +20,11 @@ import (
 // one key for every class among the sign-ups and the verified roster not yet signed, zeros
 // included (spec 2026-11-05 §4.1); DPS stays for the readiness page and older clients.
 type RaidCounts struct {
-	In      int            `json:"in"`
-	Late    int            `json:"late"`
-	Bench   int            `json:"bench"`
+	In    int `json:"in"`
+	Late  int `json:"late"`
+	Bench int `json:"bench"`
+	// Maybe counts the Maybe answers, outside every confirmed total.
+	Maybe   int            `json:"maybe"`
 	Out     int            `json:"out"`
 	Tanks   int            `json:"tanks"`
 	Healers int            `json:"healers"`
@@ -345,8 +347,9 @@ func buildRaidView(r Raid, signups []Signup, vc raidViewContext) (RaidView, erro
 	return v, nil
 }
 
-// placeRank orders an account's places: In over Late over Bench over Out (accountPlaces' order).
-var placeRank = map[string]int{SignupIn: 0, SignupLate: 1, SignupBench: 2, SignupOut: 3}
+// placeRank orders an account's places: In over Late over Bench over Maybe over Out
+// (accountPlaces' order).
+var placeRank = map[string]int{SignupIn: 0, SignupLate: 1, SignupBench: 2, SignupMaybe: 3, SignupOut: 4}
 
 // onePerAccount is each account's best sign-up, in signups' order: a player who switched from
 // their main to an alt (R3 benched the main) is one In, not an In and a Bench. Ties keep the
@@ -484,6 +487,8 @@ func countSignups(signups []Signup) RaidCounts {
 			c.LateGroups.add(raidspec.Group(sg.Class, sg.Spec, sg.Role))
 		case SignupBench:
 			c.Bench++
+		case SignupMaybe:
+			c.Maybe++
 		case SignupOut:
 			c.Out++
 		}

@@ -142,10 +142,11 @@ object RaidPagesFixtures {
         facts = listOf("Olympus XXVII", "Wed 6 Jan, 8:00 pm CST", "healers short by 3"),
         chips = listOf(
             NotAnsweredChip(NotAnsweredFilter.NotAnswered, "Not answered 4"),
-            NotAnsweredChip(NotAnsweredFilter.In, "In 19"),
+            NotAnsweredChip(NotAnsweredFilter.In, "Going 19"),
             NotAnsweredChip(NotAnsweredFilter.Late, "Late 3"),
             NotAnsweredChip(NotAnsweredFilter.Bench, "Bench 2"),
-            NotAnsweredChip(NotAnsweredFilter.Out, "Out 3"),
+            NotAnsweredChip(NotAnsweredFilter.Maybe, "Maybe 0"),
+            NotAnsweredChip(NotAnsweredFilter.Out, "Can't 3"),
             NotAnsweredChip(NotAnsweredFilter.All, "All 31"),
         ),
         filter = NotAnsweredFilter.NotAnswered,

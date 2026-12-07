@@ -90,6 +90,7 @@ type RaidNightComing struct {
 	In      int               `json:"in"`
 	Late    int               `json:"late"`
 	Bench   int               `json:"bench"`
+	Maybe   int               `json:"maybe"`
 	Out     int               `json:"out"`
 	Tanks   []RaidNightPerson `json:"tanks"`
 	Healers []RaidNightPerson `json:"healers"`
@@ -231,7 +232,7 @@ func raidNightCharacter(c ChecklistCharacter) RaidNightCharacter {
 // raidNightAnswers is your answer (your character's row, else your account's) and who is coming.
 func raidNightAnswers(view RaidView, key string) (RaidNightYou, RaidNightComing) {
 	you := RaidNightYou{}
-	coming := RaidNightComing{In: view.Counts.In, Late: view.Counts.Late, Bench: view.Counts.Bench, Out: view.Counts.Out,
+	coming := RaidNightComing{In: view.Counts.In, Late: view.Counts.Late, Bench: view.Counts.Bench, Maybe: view.Counts.Maybe, Out: view.Counts.Out,
 		Tanks: []RaidNightPerson{}, Healers: []RaidNightPerson{}, Damage: []RaidNightPerson{}}
 	for _, sg := range view.Signups {
 		if sg.CharacterKey == key || (sg.Own && you.State == nil) {

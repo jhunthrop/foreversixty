@@ -28,6 +28,7 @@ type RosterSignups struct {
 	In        int `json:"in"`
 	Late      int `json:"late"`
 	Bench     int `json:"bench"`
+	Maybe     int `json:"maybe"`
 	Out       int `json:"out"`
 	NotSigned int `json:"none"`
 }
@@ -46,7 +47,7 @@ type RosterJobs struct {
 	Total int `json:"total"`
 }
 
-// RaidRosterMember is one row of an officer's roster: Answer is in, late, bench, out or none.
+// RaidRosterMember is one row of an officer's roster: Answer is in, late, bench, maybe, out or none.
 type RaidRosterMember struct {
 	Name   string `json:"name"`
 	Class  string `json:"class"`
@@ -87,7 +88,7 @@ func raidRosterEntry(r guilds.AddonRaidRoster) MessageEntry {
 	m := MessageEntry{
 		Type: messageRaidRoster, Character: r.CharacterKey, RaidID: r.RaidID, Raid: r.ZoneName, Title: r.Title,
 		StartsAt: r.StartsAt.UTC().Format(time.RFC3339), Size: r.Size,
-		Signups: &RosterSignups{In: r.Counts.In, Late: r.Counts.Late, Bench: r.Counts.Bench, Out: r.Counts.Out,
+		Signups: &RosterSignups{In: r.Counts.In, Late: r.Counts.Late, Bench: r.Counts.Bench, Maybe: r.Counts.Maybe, Out: r.Counts.Out,
 			NotSigned: r.Counts.NotSigned},
 		Roles: rosterRoles(r.Coming, r.Wanted), Jobs: &jobs,
 	}

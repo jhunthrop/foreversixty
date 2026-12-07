@@ -19,9 +19,9 @@ var pressCopy = struct {
 	// Outcomes. InSaved plus Count is the spec's In sentence; CountOpen is the count of a raid
 	// whose size is unknown. {Date} is the raid's day, "Thu 10 Dec", in the guild's raid zone,
 	// so a guild with two raids of one title a week can tell which the press landed on.
-	InSaved, Count, CountOpen, LateSaved, NoteButton, BenchSaved, OutSaved, Moved string
-	// Already is for In and Late; AlreadyBench and AlreadyOut have no role.
-	Already, AlreadyBench, AlreadyOut string
+	InSaved, Count, CountOpen, LateSaved, NoteButton, BenchSaved, MaybeSaved, OutSaved, Moved string
+	// Already is for In and Late; AlreadyBench, AlreadyMaybe and AlreadyOut have no role.
+	Already, AlreadyBench, AlreadyMaybe, AlreadyOut string
 	// NoRaid answers /signup with nothing planned.
 	NoRaid string
 }{
@@ -47,10 +47,12 @@ var pressCopy = struct {
 	LateSaved:         copygen.DiscordPressLateSaved,
 	NoteButton:        copygen.DiscordPressNoteButton,
 	BenchSaved:        copygen.DiscordPressBenchSaved,
+	MaybeSaved:        copygen.DiscordPressMaybeSaved,
 	OutSaved:          copygen.DiscordPressOutSaved,
 	Moved:             copygen.DiscordPressMoved,
 	Already:           copygen.DiscordPressAlready,
 	AlreadyBench:      copygen.DiscordPressAlreadyBench,
+	AlreadyMaybe:      copygen.DiscordPressAlreadyMaybe,
 	AlreadyOut:        copygen.DiscordPressAlreadyOut,
 	NoRaid:            copygen.RaidsEmpty,
 }

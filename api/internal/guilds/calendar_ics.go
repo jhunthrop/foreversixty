@@ -27,7 +27,7 @@ const calendarRefresh = "PT1H"
 const icsLineOctets = 75
 
 // stateWords are the answers as the event title says them.
-var stateWords = map[string]string{"in": "In", "late": "Late", "bench": "Bench", "out": "Out"}
+var stateWords = map[string]string{"in": "In", "late": "Late", "bench": "Bench", "maybe": "Maybe", "out": "Out"}
 
 // notSignedUp is the title's answer when none of the player's characters answered.
 const notSignedUp = "Not signed up"

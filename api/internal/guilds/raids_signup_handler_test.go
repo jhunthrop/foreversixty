@@ -159,7 +159,7 @@ func TestSignupValidation(t *testing.T) {
 	w.as(w.member)
 	cases := []struct{ name, body, field string }{
 		{"no state", `{}`, "state"},
-		{"unknown state", `{"state":"maybe"}`, "state"},
+		{"unknown state", `{"state":"perhaps"}`, "state"},
 		{"unknown role", `{"state":"in","role":"bard"}`, "role"},
 		{"long note", fmt.Sprintf(`{"state":"in","note":%q}`, strings.Repeat("n", 141)), "note"},
 	}

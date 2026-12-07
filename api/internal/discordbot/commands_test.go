@@ -74,7 +74,7 @@ func checkChoices(t *testing.T, cmds []Command) {
 	for _, ch := range byName["signup.status"].Choices {
 		statuses = append(statuses, ch.Name)
 	}
-	if strings.Join(statuses, ",") != "In,Late,Bench,Out" {
+	if strings.Join(statuses, ",") != "Going,Late,Bench,Maybe,Can't" {
 		t.Errorf("status choices = %v", statuses)
 	}
 	if n := len(byName["bis.slot"].Choices); n != 17 {

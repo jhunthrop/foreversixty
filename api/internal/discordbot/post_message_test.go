@@ -59,27 +59,30 @@ func TestPostStatePrecedence(t *testing.T) {
 func TestPostMessageRows(t *testing.T) {
 	now := postStart
 	for _, state := range []notify.RaidPostState{notify.PostOpen, notify.PostMoved} {
-		row := PostMessage(testPost(state), testRaidURL, testNightURL, now).Components[0]
-		wantStyles := []ButtonStyle{StyleSecondary, StyleSecondary, StyleSecondary, StyleSecondary, StyleLink}
-		wantIDs := []string{"raid:42:in", "raid:42:late", "raid:42:bench", "raid:42:out", ""}
-		if len(row) != 5 {
-			t.Fatalf("%s: %d components", state, len(row))
+		rows := PostMessage(testPost(state), testRaidURL, testNightURL, now).Components
+		wantIDs := []string{"raid:42:in", "raid:42:late", "raid:42:bench", "raid:42:maybe", "raid:42:out"}
+		wantLabels := []string{"Going", "Late", "Bench", "Maybe", "Can't"}
+		if len(rows) != 2 || len(rows[0]) != 5 || len(rows[1]) != 1 {
+			t.Fatalf("%s: rows %+v", state, rows)
 		}
-		for i, c := range row {
-			if c.Style != wantStyles[i] || c.CustomID != wantIDs[i] || c.Disabled {
+		for i, c := range rows[0] {
+			if c.Style != StyleSecondary || c.CustomID != wantIDs[i] || c.Label != wantLabels[i] || c.Disabled {
 				t.Fatalf("%s button %d = %+v", state, i, c)
 			}
 		}
+		if rows[1][0].Style != StyleLink || rows[1][0].URL != testRaidURL {
+			t.Fatalf("%s link = %+v", state, rows[1][0])
+		}
 	}
 	for _, state := range []notify.RaidPostState{notify.PostLocked, notify.PostEnded} {
-		row := PostMessage(testPost(state), testRaidURL, testNightURL, now).Components[0]
-		for i, c := range row[:4] {
+		rows := PostMessage(testPost(state), testRaidURL, testNightURL, now).Components
+		for i, c := range rows[0] {
 			if !c.Disabled {
 				t.Fatalf("%s button %d is live", state, i)
 			}
 		}
-		if row[4].Disabled || row[4].URL != testRaidURL {
-			t.Fatalf("%s link = %+v", state, row[4])
+		if link := rows[1][0]; link.Disabled || link.URL != testRaidURL {
+			t.Fatalf("%s link = %+v", state, link)
 		}
 	}
 	cancelled := PostMessage(testPost(notify.PostCancelled), testRaidURL, testNightURL, now).Components[0]
@@ -97,7 +100,7 @@ func TestRaidCustomIDRoundTrip(t *testing.T) {
 	if raidID, state, ok := parseRaidCustomID(id); !ok || raidID != 42 || state != "late" {
 		t.Fatalf("parse %q = %d %q %v", id, raidID, state, ok)
 	}
-	for _, bad := range []string{"", "raid:x:in", "raid:42", "pick:42:in", "raid:0:in", "raid:42:", "raid:42:in:x", "raid:42:maybe"} {
+	for _, bad := range []string{"", "raid:x:in", "raid:42", "pick:42:in", "raid:0:in", "raid:42:", "raid:42:in:x", "raid:42:perhaps"} {
 		if _, _, ok := parseRaidCustomID(bad); ok {
 			t.Fatalf("%q parsed", bad)
 		}
@@ -129,7 +132,7 @@ func hostileKills() []notify.KillLine {
 
 func TestEmptyLinksAreLeftOut(t *testing.T) {
 	open := PostMessage(testPost(notify.PostOpen), "", "", postStart)
-	if len(open.Components[0]) != 4 {
+	if len(open.Components) != 1 || len(open.Components[0]) != 5 {
 		t.Fatalf("open row = %+v", open.Components[0])
 	}
 	for _, state := range []notify.RaidPostState{notify.PostCancelled, notify.PostDone} {

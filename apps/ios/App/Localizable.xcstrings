@@ -12349,6 +12349,17 @@
         }
       }
     },
+    "raid.group.maybe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maybe"
+          }
+        }
+      }
+    },
     "raid.group.notSigned": {
       "extractionState": "manual",
       "localizations": {
@@ -13491,6 +13502,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Late"
+          }
+        }
+      }
+    },
+    "raid.state.maybe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maybe"
           }
         }
       }
@@ -19127,6 +19149,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supporter"
+          }
+        }
+      }
+    },
+    "shared.raid.answer.bench": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bench"
+          }
+        }
+      }
+    },
+    "shared.raid.answer.cant": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't"
+          }
+        }
+      }
+    },
+    "shared.raid.answer.going": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Going"
+          }
+        }
+      }
+    },
+    "shared.raid.answer.late": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Late"
+          }
+        }
+      }
+    },
+    "shared.raid.answer.maybe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maybe"
           }
         }
       }

@@ -5,7 +5,7 @@
     "code": "invalid",
     "message": "check the highlighted fields",
     "fields": {
-      "state": "Pick In, Late, Bench or Out."
+      "state": "Pick Going, Late, Bench, Maybe or Can't."
     }
   },
   "request_id": "9f2c41d07ab3e655"
