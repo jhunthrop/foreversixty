@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"testing"
 	"time"
+
+	"github.com/jhunthrop/foreversixty/api/internal/schedule"
 )
 
 // patchField answers the PATCH status and, on a 422, the field the error names.
@@ -101,12 +103,12 @@ func TestLocalScheduleCrossesMidnightForTheViewer(t *testing.T) {
 	berlin, _ := time.LoadLocation("Europe/Berlin")
 	now := time.Date(2026, 12, 6, 12, 0, 0, 0, utc)
 	// Saturday 01:30 UTC is Friday 19:30 in Chicago.
-	got := localSchedule([]RecruitSlot{{Day: 6, Start: "01:30", End: "04:00"}}, utc, chicago, now)
+	got := schedule.Local([]RecruitSlot{{Day: 6, Start: "01:30", End: "04:00"}}, utc, chicago, now)
 	if len(got) != 1 || got[0] != (RecruitSlot{Day: 5, Start: "19:30", End: "22:00"}) {
 		t.Fatalf("chicago = %+v", got)
 	}
 	// Wednesday 20:00 Chicago is Thursday 03:00 in Berlin.
-	got = localSchedule([]RecruitSlot{{Day: 3, Start: "20:00", End: "23:00"}}, chicago, berlin, now)
+	got = schedule.Local([]RecruitSlot{{Day: 3, Start: "20:00", End: "23:00"}}, chicago, berlin, now)
 	if len(got) != 1 || got[0] != (RecruitSlot{Day: 4, Start: "03:00", End: "06:00"}) {
 		t.Fatalf("berlin = %+v", got)
 	}

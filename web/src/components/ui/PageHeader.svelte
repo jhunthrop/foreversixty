@@ -26,6 +26,7 @@
     tone = 'strong',
     crumb,
     crest,
+    titleMark,
     meta,
     lead,
     answer,
@@ -43,6 +44,8 @@
     /** A link back up (the raid's guild), small, on the band above the title. */
     crumb?: Snippet;
     crest?: Snippet;
+    /** A small mark inside the title after the name (a supported guild's level badge). */
+    titleMark?: Snippet;
     /** The one fact line: strings and Tags, separated by space. */
     meta?: Snippet;
     /** The page's one sentence under the meta line (the Lead type, 17/26, max 62ch). */
@@ -87,6 +90,12 @@
             {#if pending}<span class="skeleton-block ui-title-skeleton" aria-hidden="true"></span>
               {#if secondHead}<p class="sr-only" data-testid={titleTestid}>{title}</p>
               {:else}<h1 class="sr-only" data-testid={titleTestid}>{title}</h1>{/if}
+            {:else if titleMark}<div class="ui-title-row">
+                <h1 class="ui-title" style:color={titleColor(tone)} data-testid={titleTestid}>
+                  {title}
+                </h1>
+                {@render titleMark()}
+              </div>
             {:else}<h1 class="ui-title" style:color={titleColor(tone)} data-testid={titleTestid}>
                 {title}
               </h1>{/if}
@@ -190,6 +199,11 @@
     letter-spacing: var(--tracking-heading);
     overflow-wrap: anywhere;
     margin: 0;
+  }
+  .ui-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .ui-title-skeleton {
     display: block;

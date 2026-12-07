@@ -78,6 +78,10 @@ func embeddedCrest(classSlug string) (image.Image, error) {
 	return embeddedImage("assets/crests/" + classSlug + ".webp")
 }
 
+// FactionMark is the 72 px faction emblem ("alliance" or "horde"), for a card that composes a
+// guild's mark when it has no crest of its own.
+func FactionMark(faction string) (image.Image, error) { return factionMark(faction) }
+
 func factionMark(faction string) (image.Image, error) {
 	return embeddedImage("assets/faction/" + faction + ".webp")
 }

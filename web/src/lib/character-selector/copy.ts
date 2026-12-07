@@ -73,6 +73,9 @@ export const selectorCopy = {
     profile: 'Character page',
     account: 'Account',
     accountHref: '/account',
+    /** The Looking for guild listing editor (plan 2026-12-06-looking-for-guild). */
+    lfg: 'Looking for guild',
+    lfgHref: '/looking-for-guild#looking',
     /** The account menu's Get set up row, signed in or out (round 5: it left the bar's doors). */
     setUp: 'Get set up',
     setUpHref: '/setup',

@@ -112,6 +112,8 @@ const distDir = join(webRoot, 'dist');
 const contractFixtures = fileURLToPath(new URL('../docs/contracts/fixtures', import.meta.url));
 // The words the site and both apps share (apps/shared/copy/shared.json, lib/copy/shared.ts).
 const sharedCopy = fileURLToPath(new URL('../apps/shared/copy', import.meta.url));
+// Guild support's numbers and perks (data/support.json), read by the API, bot and addon too.
+const supportData = fileURLToPath(new URL('../data/support.json', import.meta.url));
 
 // CF_PAGES is set only inside a Cloudflare Pages build, so local and CI builds keep working
 // against the placeholder community links while a deploy fails fast and names the file.
@@ -220,7 +222,8 @@ export default defineConfig({
     // The Forever Score's labels and tier colours are the addon's, read from the contract
     // fixture both sides pin (docs/contracts/fixtures/score-labels.json, lib/score/). A build
     // bundles it like any import; `astro dev` serves it to the browser only from an allowed
-    // directory, and Vite's default allows nothing above web/. The shared copy catalog likewise.
-    server: { fs: { allow: [webRoot, contractFixtures, sharedCopy] } },
+    // directory, and Vite's default allows nothing above web/. The shared copy catalog and
+    // data/support.json likewise.
+    server: { fs: { allow: [webRoot, contractFixtures, sharedCopy, supportData] } },
   },
 });

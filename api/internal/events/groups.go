@@ -42,6 +42,7 @@ var kindGroups = map[Kind]Group{
 	GuildApplicant:            GroupOfficer,
 	ApplicationMessageOfficer: GroupOfficer,
 	ApplicationMessage:        GroupAccount,
+	LfgInvite:                 GroupAccount,
 	CharacterLinked:           GroupAccount,
 	GuildApproved:             GroupAccount,
 	GuildSimPassed:            GroupLadder,

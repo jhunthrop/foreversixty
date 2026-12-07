@@ -96,37 +96,13 @@ func (s *Store) CrestKey(ctx context.Context, guildID int64) (*string, error) {
 // key that was previously stored (nil when none was) so the caller can delete that
 // now-orphaned R2 object once the new one is safely recorded.
 func (s *Store) SetCrest(ctx context.Context, guildID int64, key string) (*string, error) {
-	var previous *string
-	err := s.Pool.QueryRow(ctx, `
-		with prev as (select crest_key from guilds where id = $1)
-		update guilds set crest_key = $2, crest_updated_at = now()
-		where id = $1
-		returning (select crest_key from prev)`, guildID, key).Scan(&previous)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return nil, ErrNotFound
-	}
-	if err != nil {
-		return nil, fmt.Errorf("guilds: set crest for %d: %w", guildID, err)
-	}
-	return previous, nil
+	return s.swapImageKey(ctx, guildID, crestImage, &key)
 }
 
 // ClearCrest clears guildID's crest key, reporting the key that was previously
 // stored (nil when none was) so the caller can delete that R2 object.
 func (s *Store) ClearCrest(ctx context.Context, guildID int64) (*string, error) {
-	var previous *string
-	err := s.Pool.QueryRow(ctx, `
-		with prev as (select crest_key from guilds where id = $1)
-		update guilds set crest_key = null, crest_updated_at = now()
-		where id = $1
-		returning (select crest_key from prev)`, guildID).Scan(&previous)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return nil, ErrNotFound
-	}
-	if err != nil {
-		return nil, fmt.Errorf("guilds: clear crest for %d: %w", guildID, err)
-	}
-	return previous, nil
+	return s.swapImageKey(ctx, guildID, crestImage, nil)
 }
 
 // deleteOrphanedCrest removes key from R2, logging rather than failing the request
@@ -165,27 +141,8 @@ func (s *Service) putCrest(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	r.Body = http.MaxBytesReader(w, r.Body, maxCrestUploadBytes)
-	if err := r.ParseMultipartForm(maxCrestUploadBytes); err != nil {
-		httpx.WriteError(w, r, http.StatusBadRequest, "invalid",
-			"that upload is too large or is not valid multipart form data", nil)
-		return
-	}
-	defer func() {
-		if r.MultipartForm != nil {
-			_ = r.MultipartForm.RemoveAll()
-		}
-	}()
-	file, _, err := r.FormFile("image")
-	if err != nil {
-		httpx.WriteError(w, r, http.StatusBadRequest, "invalid",
-			"send the image as a multipart field named \"image\"", nil)
-		return
-	}
-	defer file.Close()
-	data, err := io.ReadAll(file)
-	if err != nil {
-		s.fail(w, r, "crest_put", err, "could not save that crest just now")
+	data, ok := s.readImageUpload(w, r, "crest_put", "could not save that crest just now")
+	if !ok {
 		return
 	}
 

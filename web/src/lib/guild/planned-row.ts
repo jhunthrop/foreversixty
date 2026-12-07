@@ -17,7 +17,7 @@ import { raidBreakdownLine } from './raid-comp';
 import { dayMonth, longDay, weekdayShort } from '../dates';
 
 const MINUTE_MS = 60_000;
-const STATE_ORDER: readonly GuildSignupState[] = ['in', 'late', 'bench', 'out'];
+const STATE_ORDER: readonly GuildSignupState[] = ['in', 'late', 'bench', 'maybe', 'out'];
 
 export type RaidChipStatus = GuildRaidStatus | 'ended';
 

@@ -7,10 +7,12 @@ import {
   guildClaimShellMeta,
   guildInviteShellMeta,
   guildSettingsShellMeta,
+  guildPreviewImage,
   guildShellMeta,
   rankingsShellMeta,
   reportShellMeta,
   simShellMeta,
+  SITE_CARD,
   titleize,
 } from './og-meta';
 
@@ -78,6 +80,7 @@ describe('shell unfurl values', () => {
           { kills: 0, pull_count: 12 },
         ],
       },
+      API,
     );
     expect(shell.title).toBe('The Last Watch · Normal EU · Forever Sixty');
     // Only the first row has been killed at all (kills: 3 > 0); the second (kills: 0) has
@@ -94,8 +97,29 @@ describe('shell unfurl values', () => {
         guild: { name: 'The Last Watch', region: 'eu', ruleset: 'normal' },
         progression: [{ kills: 3, pull_count: 12 }],
       },
+      API,
     );
     expect(shell.description).toBe('1 boss down over 12 pulls.');
+  });
+
+  it('points a level II guild at its own preview, versioned', () => {
+    const head = {
+      guild: { id: 42, name: 'Censored', region: 'us', ruleset: 'normal', preview_version: 'ab12cd34ef56' },
+    };
+    const shell = guildShellMeta({ region: 'us', ruleset: 'normal', slug: 'censored' }, head, API);
+    expect(shell.image).toBe(`${API}/v1/guilds/42/og.png?v=ab12cd34ef56`);
+  });
+
+  it('gives a level I guild the site card', () => {
+    const head = {
+      guild: { id: 42, name: 'Censored', region: 'us', ruleset: 'normal', preview_version: null },
+    };
+    expect(guildShellMeta({ region: 'us', ruleset: 'normal', slug: 'censored' }, head, API).image).toBe(
+      SITE_CARD,
+    );
+    expect(guildPreviewImage({ guild: { name: 'Censored', region: 'us', ruleset: 'normal' } }, API)).toBe(
+      SITE_CARD,
+    );
   });
 });
 

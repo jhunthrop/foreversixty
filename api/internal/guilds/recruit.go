@@ -20,6 +20,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
 	"github.com/jhunthrop/foreversixty/api/internal/rating/presence"
+	"github.com/jhunthrop/foreversixty/api/internal/schedule"
 )
 
 const (
@@ -81,6 +82,11 @@ type RecruitGuild struct {
 	Faction  *string `json:"faction"`
 	CrestURL *string `json:"crest_url"`
 	Path     string  `json:"path"`
+	// SupportLevel is the guild's effective support level; HeaderURL and Tag its level I perks,
+	// null below level 1 (header.go).
+	SupportLevel int     `json:"support_level"`
+	HeaderURL    *string `json:"header_url"`
+	Tag          *string `json:"tag"`
 }
 
 // RecruitCard is GET /v1/guilds/{id}/recruit.
@@ -171,9 +177,11 @@ func (s *Store) RecruitCard(ctx context.Context, guildID int64) (RecruitCard, er
 	if err != nil {
 		return RecruitCard{}, err
 	}
+	perks := supportPerksOf(s.APIBaseURL, g)
 	card := RecruitCard{
 		Guild: RecruitGuild{ID: g.ID, Name: g.Name, Region: g.Region, Ruleset: g.Ruleset, Faction: g.Faction,
-			CrestURL: CrestURL(s.APIBaseURL, g.ID, g.CrestKey), Path: GuildPagePath(g)},
+			CrestURL: CrestURL(s.APIBaseURL, g.ID, g.CrestKey), Path: GuildPagePath(g),
+			SupportLevel: g.SupportLevel, HeaderURL: perks.HeaderURL, Tag: perks.Tag},
 		Open: f.open, Pitch: f.pitch, Wanted: f.wanted, UpdatedAt: f.updatedAt,
 		PlayStyle: f.playStyle, Loot: f.loot, Language: f.language, Schedule: f.schedule,
 	}
@@ -235,7 +243,7 @@ func (s *Store) recruitNights(ctx context.Context, guildID int64, f recruitField
 	// No raid planned: the weekly schedule stands in with its next few start times.
 	if len(out.Upcoming) == 0 && len(f.schedule) > 0 {
 		out.Upcoming = append(out.Upcoming,
-			slotStarts(f.schedule, guildLocation(f.timezone), time.Now(), recruitScheduleUpcoming)...)
+			schedule.Starts(f.schedule, guildLocation(f.timezone), time.Now(), recruitScheduleUpcoming)...)
 	}
 	return out, nil
 }

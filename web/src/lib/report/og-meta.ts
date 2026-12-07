@@ -40,8 +40,9 @@ export interface ShellMeta {
 }
 
 /**
- * Only the report has a rendered card: the API draws one per report the way it draws build
- * cards. The other three shells take the site's own static card, which is already built by
+ * The report and a level II or III guild have a rendered card: the API draws one per report the
+ * way it draws build cards, and one per supported guild (guildPreviewImage). The other shells
+ * take the site's own static card, which is already built by
  * src/pages/og/[...path].png.ts and needs no per-row rendering.
  */
 export const SITE_CARD = `${SITE_BASE_URL}/og/index.png`;
@@ -112,11 +113,29 @@ export function characterShellMeta(path: CharacterPath, head: CharacterHead): Sh
 
 /** The head of GET /v1/guilds/{region}/{ruleset}/{name}. */
 export interface GuildHead {
-  guild: { name: string; region: string; ruleset: string };
+  guild: {
+    name: string;
+    region: string;
+    ruleset: string;
+    id?: number;
+    /** The v of the guild's own link preview at level II and III; null or absent below. */
+    preview_version?: string | null;
+  };
   progression?: { kills: number; pull_count?: number }[];
 }
 
-export function guildShellMeta(path: CharacterPath, head: GuildHead): ShellMeta {
+/**
+ * A level II or III guild's own link preview, drawn by the API (GET /v1/guilds/{id}/og.png), its
+ * `v` the hash of everything it shows so a rename or a new level reaches a fresh image; any other
+ * guild takes the site's card. The API sends `preview_version` only from level II.
+ */
+export function guildPreviewImage(head: GuildHead, apiBase: string): string {
+  const { id, preview_version: version } = head.guild;
+  if (id === undefined || version === undefined || version === null || version === '') return SITE_CARD;
+  return `${apiBase}/v1/guilds/${id}/og.png?v=${encodeURIComponent(version)}`;
+}
+
+export function guildShellMeta(path: CharacterPath, head: GuildHead, apiBase: string): ShellMeta {
   const rows = head.progression ?? [];
   // "N bosses down" counts distinct bosses killed at least once, not total kill events: a
   // boss farmed repeatedly in one progression row is still one boss down.
@@ -125,7 +144,7 @@ export function guildShellMeta(path: CharacterPath, head: GuildHead): ShellMeta 
   return {
     title: `${head.guild.name} · ${rulesetLabel(path.ruleset)} ${path.region.toUpperCase()} · Forever Sixty`,
     description: `${plural(kills, 'boss down', 'bosses down')} over ${plural(pulls, 'pull', 'pulls')}.`,
-    image: SITE_CARD,
+    image: guildPreviewImage(head, apiBase),
     canonical: `${SITE_BASE_URL}/guild/${path.region}/${path.ruleset}/${path.slug}`,
   };
 }

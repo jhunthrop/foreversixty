@@ -12,8 +12,8 @@ export const NOTE_MAX = 140;
 export const NOTE_COUNTER_FROM = 120;
 /** A pressed In, Late or Bench that waits for the spec pick is dropped after this long out of focus. */
 export const SPEC_ASK_IDLE_MS = 60_000;
-/** The sign-up states that carry a spec; Out never needs one. */
-const SPEC_STATES: readonly GuildSignupState[] = ['in', 'late', 'bench'];
+/** The sign-up states that carry a spec (the API's own rule); Out never needs one. */
+const SPEC_STATES: readonly GuildSignupState[] = ['in', 'late', 'bench', 'maybe'];
 /** How long `Saved.` stays. */
 export const SAVED_LINE_MS = 4000;
 

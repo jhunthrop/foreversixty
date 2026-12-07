@@ -1,0 +1,21 @@
+---
+// web/src/pages/looking-for-guild.astro
+// /looking-for-guild: players who want a guild (plan 2026-12-06-looking-for-guild, task 2). The
+// whole page is the island: the list is per viewer (their time zone, an officer's invites).
+import Base from '../layouts/Base.astro';
+import LfgDirectory from '../components/lfg/LfgDirectory.svelte';
+---
+
+<Base
+  title="Looking for guild"
+  description="WoW: Forever players looking for a guild, with their role, spec and the nights they can raid in your time zone."
+  path="/looking-for-guild"
+>
+  <main
+    id="main"
+    tabindex="-1"
+    class="flex flex-col gap-[22px] px-(--page-inset) pt-4 pb-10 md:gap-8 md:pt-0"
+  >
+    <LfgDirectory client:after-paint />
+  </main>
+</Base>

@@ -3,6 +3,7 @@
 // (2026-11-05-guild-raid-comp.md 7), in one module: constants where the words are fixed, functions
 // where the data fills them. No number is typed into prose; raid-copy.test.ts reads the spec tables
 // themselves, so a drift in either file fails.
+import { sharedRaidAnswerMaybe } from '../copy/shared/raid.generated';
 import type {
   GuildRaidGroup,
   GuildRaidRole,
@@ -59,10 +60,18 @@ export const raidCopy = {
     ranged: 'Ranged',
     late: 'Late',
     bench: 'Bench',
+    maybe: sharedRaidAnswerMaybe,
     out: 'Out',
     notSigned: 'Not signed up',
   },
-  segments: { in: 'In', late: 'Late', bench: 'Bench', out: 'Out' },
+  /** The five answers; Maybe in the shared copy's words (apps/shared/copy). */
+  segments: {
+    in: 'In',
+    late: 'Late',
+    bench: 'Bench',
+    maybe: sharedRaidAnswerMaybe,
+    out: 'Out',
+  } satisfies Record<GuildSignupState, string>,
   roleLabels: { tank: 'Tank', healer: 'Healer', dps: 'DPS' } satisfies Record<GuildRaidRole, string>,
   /** Beside a sign-up control: the role the answer carries ("as DPS"). */
   signingAs: (role: string): string => `as ${role}`,
@@ -266,6 +275,7 @@ const SIGNED_UP_STATE_WORDS: Record<GuildSignupState, string> = {
   in: raidCopy.segments.in,
   late: raidCopy.segments.late,
   bench: raidCopy.segments.bench,
+  maybe: raidCopy.segments.maybe,
   out: raidCopy.segments.out,
 };
 
@@ -558,6 +568,7 @@ export function copyList(
     ...inLines,
     namesLine(heads.late, inState('late'), comp),
     namesLine(heads.bench, inState('bench'), comp),
+    namesLine(heads.maybe, inState('maybe'), comp),
     namesLine(heads.out, inState('out'), comp),
   ];
   const classes = comp.classes.filter((c) => c.count > 0).map((c) => `${c.name} ${c.count}`);

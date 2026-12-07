@@ -26,6 +26,7 @@
   import WeekStrip from '../../ui/WeekStrip.svelte';
   import FrameCorners from '../../ui/FrameCorners.svelte';
   import Tag from '../../ui/Tag.svelte';
+  import { cardViewBeacon } from '../../../lib/guild/view-beacon';
 
   let {
     guild,
@@ -68,6 +69,7 @@
   href={guild.path}
   data-testid="guild-card"
   data-level={level}
+  use:cardViewBeacon={guild.guild_id}
 >
   {#if frame === 'lead'}<FrameCorners />{/if}
   {#if featured}

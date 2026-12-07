@@ -1,0 +1,85 @@
+// web/src/lib/support.test.ts
+// Guild support's pure rules: the level a count of boosts earns, the next level, the badge file,
+// the card's frame, the price lines and the "Supported by" names, all from data/support.json.
+import { describe, expect, it } from 'vitest';
+import config from '../../../data/support.json';
+import {
+  SUPPORT,
+  formatPrice,
+  levelFor,
+  levelPriceLine,
+  nextLevel,
+  nextLevelLine,
+  progressPercent,
+  supportBadgeSrc,
+  supportFrame,
+  supportSummary,
+  supportedBy,
+} from './support';
+import { replySpeedLine } from './guild/reply-speed';
+import { tagError, tagLabel } from './guild/header-api';
+
+describe('support levels', () => {
+  it('reads the one config file', () => {
+    expect(SUPPORT.priceCents).toBe(config.price_cents);
+    expect(SUPPORT.levels).toEqual(config.levels);
+  });
+
+  it('earns I at 3, II at 5 and III at 10 boosts', () => {
+    expect([0, 2, 3, 4, 5, 9, 10, 40].map(levelFor)).toEqual([0, 0, 1, 1, 2, 2, 3, 3]);
+  });
+
+  it('names the next level and the boosts still needed', () => {
+    expect(nextLevel(6)).toEqual({ level: 3, boostsNeeded: 4 });
+    expect(nextLevel(12)).toBeNull();
+    expect(nextLevelLine(6)).toBe('4 more for level III');
+    expect(nextLevelLine(10)).toBe('');
+  });
+
+  it('summarises the nav card and fills the meter against level III', () => {
+    expect(supportSummary(4, 6)).toBe('4 supporters · 6 boosts · 4 more for level III');
+    expect(progressPercent(6)).toBe(60);
+    expect(progressPercent(25)).toBe(100);
+  });
+
+  it('picks a sharp badge file and none at level 0', () => {
+    expect(supportBadgeSrc(2, 56)).toBe('/art/boost/boost-2-128.webp');
+    expect(supportBadgeSrc(1, 20)).toBe('/art/boost/boost-1-40.webp');
+    expect(supportBadgeSrc(0, 56)).toBeNull();
+  });
+
+  it('frames a card at II and leads at III', () => {
+    expect([0, 1, 2, 3].map(supportFrame)).toEqual(['plain', 'plain', 'framed', 'lead']);
+  });
+
+  it('prices a level in total', () => {
+    expect(formatPrice(350)).toBe('$3.50');
+    expect(formatPrice(3500)).toBe('$35');
+    expect(levelPriceLine({ level: 1, boosts: 3 })).toBe('3 boosts · $10.50 a month in total');
+  });
+
+  it('lists four names then "and N more"', () => {
+    expect(supportedBy(['a', 'b', 'c', 'd', 'e', 'f'])).toEqual({ shown: ['a', 'b', 'c', 'd'], more: 2 });
+    expect(supportedBy(['a', 'b'])).toEqual({ shown: ['a', 'b'], more: 0 });
+  });
+});
+
+describe('reply speed', () => {
+  it('counts hours under 48, else days, and nothing without a figure', () => {
+    expect(replySpeedLine(6)).toBe('Usually replies within 6 hours');
+    expect(replySpeedLine(1)).toBe('Usually replies within 1 hour');
+    expect(replySpeedLine(60)).toBe('Usually replies within 3 days');
+    expect(replySpeedLine(null)).toBe('');
+  });
+});
+
+describe('guild tag', () => {
+  it('takes 2 to 5 letters or digits, or nothing', () => {
+    expect(tagError('FRV')).toBe('');
+    expect(tagError('')).toBe('');
+    expect(tagError('A')).not.toBe('');
+    expect(tagError('too-long')).not.toBe('');
+    expect(tagLabel('FRV')).toBe('<FRV>');
+    expect(tagLabel(null)).toBe('');
+  });
+});

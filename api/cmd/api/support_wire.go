@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"time"
 
@@ -10,6 +11,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/addon"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/discordbot"
+	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/server"
 	"github.com/jhunthrop/foreversixty/api/internal/support"
 )
@@ -82,7 +84,8 @@ func (m supportMessages) Rosters(ctx context.Context, keys []string) ([]addon.Su
 	return out, err
 }
 
-// runSupportDaily is the support-daily job: one reconcile pass, its counts logged.
+// runSupportDaily is the support-daily job: one reconcile pass, its counts logged, then the
+// guild views purge (rows past their retention and every day salt before today).
 func runSupportDaily(ctx context.Context, log *slog.Logger, _ []string) error {
 	cfg, pool, err := start(ctx)
 	if err != nil {
@@ -99,5 +102,7 @@ func runSupportDaily(ctx context.Context, log *slog.Logger, _ []string) error {
 	svc := newSupport(cfg, pool, nil, bot, log)
 	res, err := svc.Reconcile(ctx)
 	log.Info(support.JobCommand, "synced", res.Synced, "ended", res.Ended, "guilds", res.Guilds, "failed", res.Failed)
-	return err
+	purged, purgeErr := (&guilds.Store{Pool: pool}).PurgeViews(ctx, time.Now())
+	log.Info(support.JobCommand, "guild_views_purged", purged)
+	return errors.Join(err, purgeErr)
 }

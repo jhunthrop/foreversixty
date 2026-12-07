@@ -2276,6 +2276,9 @@ components:
             name: { type: string }
             faction: { type: [string, "null"] }
             crest_url: { type: [string, "null"], format: uri }
+            support_level: { type: integer, minimum: 0, maximum: 3, description: "The guild's effective support level." }
+            header_url: { type: [string, "null"], description: "The guild's header image, null below support level 1." }
+            tag: { type: [string, "null"], description: "The guild's 2 to 5 character tag, null below support level 1." }
         viewer:
           type: object
           title: GuildHomeViewer
@@ -5778,6 +5781,9 @@ components:
             faction: { type: [string, "null"], enum: [alliance, horde, null] }
             crest_url: { type: [string, "null"] }
             path: { type: string, description: "The guild page's site path." }
+            support_level: { type: integer, minimum: 0, maximum: 3, description: "The guild's effective support level." }
+            header_url: { type: [string, "null"], description: "The guild's header image, null below support level 1." }
+            tag: { type: [string, "null"], description: "The guild's 2 to 5 character tag, null below support level 1." }
         members: { type: integer }
         open: { type: boolean, description: "Whether applications are open." }
         pitch: { type: string, maxLength: 500 }
@@ -5984,6 +5990,59 @@ components:
         featured: { type: array, items: { $ref: '#/components/schemas/DirectoryGuild' } }
         total: { type: integer }
         page: { type: integer }
+    LfgListing:
+      type: object
+      description: A player's Looking for guild listing for one character (owner view).
+      required: [character_key, role, spec, availability, timezone, note, language, play_style, email_matches, updated_at, expires_at]
+      properties:
+        character_key: { type: string }
+        role: { type: string, enum: [tank, healer, damage] }
+        spec: { type: [string, 'null'] }
+        availability: { type: array, maxItems: 7, items: { $ref: '#/components/schemas/RecruitSlot' } }
+        timezone: { type: string, description: The IANA zone the availability is in. }
+        note: { type: string, maxLength: 300 }
+        language: { type: string }
+        play_style: { type: [string, 'null'], enum: [casual, semi_hardcore, hardcore, null] }
+        email_matches: { type: boolean }
+        updated_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+    LfgListingInput:
+      type: object
+      required: [role]
+      properties:
+        role: { type: string, enum: [tank, healer, damage] }
+        spec: { type: [string, 'null'] }
+        availability: { type: array, maxItems: 7, items: { $ref: '#/components/schemas/RecruitSlot' } }
+        timezone: { type: string }
+        note: { type: string, maxLength: 300 }
+        language: { type: string }
+        play_style: { type: [string, 'null'] }
+        email_matches: { type: boolean }
+    LfgPlayer:
+      type: object
+      description: One Looking for guild row; availability_local is in the viewer's tz.
+      required: [character, role, availability_local, note, language, play_style, updated_at]
+      properties:
+        character:
+          type: object
+          required: [key, name, class, spec, level, faction, region, ruleset, path, item_level]
+          properties:
+            key: { type: string }
+            name: { type: string }
+            class: { type: string }
+            spec: { type: [string, 'null'] }
+            level: { type: [integer, 'null'] }
+            faction: { type: [string, 'null'] }
+            region: { type: string }
+            ruleset: { type: string }
+            path: { type: string }
+            item_level: { type: [integer, 'null'] }
+        role: { type: string }
+        availability_local: { type: array, items: { $ref: '#/components/schemas/RecruitSlot' } }
+        note: { type: string }
+        language: { type: string }
+        play_style: { type: [string, 'null'] }
+        updated_at: { type: string, format: date-time }
     DirectoryGuild:
       type: object
       description: >-
@@ -8406,6 +8465,301 @@ paths:
         '422':
           description: "invalid, with the parameter"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/views:
+    post:
+      operationId: recordGuildView
+      summary: The web's first-party view beacon for a guild page or recruiting card
+      description: >-
+        Body { source: page or card, character?: the signed-in viewer's selected character key }.
+        One row per guild, UTC day, source and viewer, the viewer sha256(day salt, account id or IP
+        and user agent); raw IPs are never stored. A beacon whose Referer is not a page of the site
+        (a guild page for source page) is dropped. 204 for every well-formed beacon, counted or
+        not; 422 for a bad source; rate limited per IP (120 a minute).
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: GuildViewBeacon
+              required: [source]
+              properties:
+                source: { type: string, enum: [page, card] }
+                character: { type: string }
+      responses:
+        '204': { description: "Accepted" }
+        '404':
+          description: "not_found, a bad id"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '422':
+          description: "invalid source"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '429':
+          description: "rate_limited"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/analytics:
+    get:
+      operationId: getGuildAnalytics
+      summary: The officers' last 30 days of views (level II and III)
+      description: >-
+        Officers and the guild master only (403 otherwise). Below level II the answer is
+        { locked: true, unlock_level: 2 }. Otherwise days (30 rows, UTC, oldest first), the totals,
+        applications started, the class and spec mix of signed-in viewers (a class or spec shows
+        only with 3 or more viewers, each a distinct viewer a day) and compare, the guild's page
+        views against the median of the other recruiting guilds in its region and ruleset.
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        '200':
+          description: "The guild's analytics, or locked"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        title: GuildAnalytics
+                        required: [locked, page_views, card_views, applications]
+                        properties:
+                          locked: { type: boolean }
+                          unlock_level: { type: integer }
+                          page_views: { type: integer }
+                          card_views: { type: integer }
+                          applications: { type: integer }
+                          days:
+                            type: array
+                            items:
+                              type: object
+                              title: GuildAnalyticsDay
+                              required: [day, page_views, card_views]
+                              properties:
+                                day: { type: string, format: date }
+                                page_views: { type: integer }
+                                card_views: { type: integer }
+                          classes:
+                            type: array
+                            items:
+                              type: object
+                              title: GuildAnalyticsClass
+                              required: [class, viewers, specs]
+                              properties:
+                                class: { type: string }
+                                viewers: { type: integer }
+                                specs:
+                                  type: array
+                                  items:
+                                    type: object
+                                    title: GuildAnalyticsSpec
+                                    required: [spec, viewers]
+                                    properties:
+                                      spec: { type: string }
+                                      viewers: { type: integer }
+                          compare:
+                            type: object
+                            title: GuildAnalyticsCompare
+                            required: [page_views, median, guilds, region, ruleset]
+                            properties:
+                              page_views: { type: integer }
+                              median: { type: [number, "null"] }
+                              guilds: { type: integer }
+                              region: { type: string }
+                              ruleset: { type: string }
+        '403':
+          description: "forbidden, not an officer"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '404':
+          description: "not_found"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/og.png:
+    get:
+      operationId: getGuildPreviewImage
+      summary: A guild's 1200 x 630 link preview image (public)
+      description: >-
+        Level II and III: the guild's header art (the cave art without one) under the veil, its
+        crest, name, region and ruleset, progression, recruiting needs and support badge. Any
+        other level: the site's brand card. v (the guild page's preview_version) only busts
+        caches. Cached a day.
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+        - { name: v, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: "The PNG"
+          content: { image/png: { schema: { type: string, format: binary } } }
+        '404':
+          description: "not_found"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/lfg:
+    get:
+      operationId: listLookingForGuild
+      summary: Looking for guild, the players who want a guild (public)
+      description: >-
+        Live listings (unexpired, the character still its lister's), newest first, filtered by
+        role, class, spec, faction, region, ruleset, language and play_style, and by days, after
+        and before in the viewer's tz (a listing with no availability is never dropped by them).
+        invite_from is the signed-in viewer's recruiting guilds as an officer, empty otherwise, so
+        the answer is never cached. 422 invalid naming the parameter.
+      x-authenticated: false
+      parameters:
+        - { name: role, in: query, schema: { type: string, enum: [tank, healer, damage] } }
+        - { name: class, in: query, schema: { type: string } }
+        - { name: spec, in: query, schema: { type: string } }
+        - { name: faction, in: query, schema: { type: string, enum: [alliance, horde] } }
+        - { name: region, in: query, schema: { type: string } }
+        - { name: ruleset, in: query, schema: { type: string } }
+        - { name: days, in: query, schema: { type: string }, description: Comma list of 0 (Sunday) to 6. }
+        - { name: after, in: query, schema: { type: string } }
+        - { name: before, in: query, schema: { type: string } }
+        - { name: tz, in: query, schema: { type: string } }
+        - { name: language, in: query, schema: { type: string } }
+        - { name: play_style, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 48 } }
+      responses:
+        '200':
+          description: "One page of players"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [players, total, page, invite_from]
+                        properties:
+                          players: { type: array, items: { $ref: '#/components/schemas/LfgPlayer' } }
+                          total: { type: integer }
+                          page: { type: integer }
+                          invite_from:
+                            type: array
+                            items: { type: object, required: [guild_id, name], properties: { guild_id: { type: integer }, name: { type: string } } }
+        '422':
+          description: "invalid, with the parameter"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/lfg/unsubscribe:
+    get:
+      operationId: unsubscribeMatchEmails
+      summary: The match emails' one-click unsubscribe (no sign-in)
+      description: >-
+        Clears email_matches on every listing of the token's player, then 303 to
+        /looking-for-guild?emails=off on the site. A token that is not one the server issued is
+        400 bad_token.
+      x-authenticated: false
+      parameters:
+        - { name: token, in: query, required: true, schema: { type: string } }
+      responses:
+        '303': { description: "Unsubscribed; to the site" }
+        '400': { description: "bad_token", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/me/lfg:
+    get:
+      operationId: myLookingForGuild
+      summary: The account's own listings, expired ones included, and whether match emails can be on
+      x-authenticated: true
+      responses:
+        '200':
+          description: "The account's listings"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [listings, email_verified]
+                        properties:
+                          listings: { type: array, items: { $ref: '#/components/schemas/LfgListing' } }
+                          email_verified: { type: boolean }
+        '401': { description: "Not signed in", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/characters/{region}/{ruleset}/{name}/lfg:
+    parameters:
+      - { name: region, in: path, required: true, schema: { type: string } }
+      - { name: ruleset, in: path, required: true, schema: { type: string } }
+      - { name: name, in: path, required: true, schema: { type: string } }
+    put:
+      operationId: putLookingForGuild
+      summary: Switch the character's listing on or change it (owner only)
+      description: >-
+        Starts the listing's 30 days again. 403 forbidden for another account's character, 422
+        invalid naming the field (a note over 300 characters, a spec of another class), 422
+        no_verified_email when email_matches is on without an email on the account.
+      x-authenticated: true
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/LfgListingInput' } } }
+      responses:
+        '200':
+          description: "The stored listing"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties: { data: { $ref: '#/components/schemas/LfgListing' } }
+        '403': { description: "Not your character", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '422': { description: "invalid or no_verified_email", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    delete:
+      operationId: deleteLookingForGuild
+      summary: Switch the listing off; the row is deleted
+      x-authenticated: true
+      responses:
+        '200': { description: "Off", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '403': { description: "Not your character", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/characters/{region}/{ruleset}/{name}/lfg/refresh:
+    parameters:
+      - { name: region, in: path, required: true, schema: { type: string } }
+      - { name: ruleset, in: path, required: true, schema: { type: string } }
+      - { name: name, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: refreshLookingForGuild
+      summary: Start the listing's 30 days again (one click)
+      x-authenticated: true
+      responses:
+        '200':
+          description: "The refreshed listing"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties: { data: { $ref: '#/components/schemas/LfgListing' } }
+        '404': { description: "No listing", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/guilds/{id}/lfg-invites:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      operationId: inviteToApply
+      summary: An officer invites a listed player to apply
+      description: >-
+        For a verified officer or leader of a recruiting guild (403 otherwise). The player hears
+        through the events router (lfg.invite) with a link to the guild's recruit page. 404 when
+        the character has no live listing, 409 already_invited inside 30 days, 429 invite_budget
+        past 20 invites in the guild's UTC day.
+      x-authenticated: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [character_key], properties: { character_key: { type: string } } }
+      responses:
+        '201': { description: "Invited", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '403': { description: "Not an officer of a recruiting guild", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '404': { description: "Not looking", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '409': { description: "already_invited", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '429': { description: "invite_budget", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/search:
     get:
       operationId: searchGuilds
@@ -8439,7 +8793,7 @@ paths:
   /v1/guilds/{region}/{ruleset}/{name}:
     get:
       summary: A guild's progression, roster bests, and reports
-      description: "progression[] rows are { encounter, encounter_id, difficulty, kills, pull_count, first_kill_at? }; roster_best[] rows are { player, encounter, encounter_id, metric, value, fought_at, execution_score? }, where execution_score is defined in schema ExecutionScore."
+      description: "guild is { id, name, region, ruleset, faction, crest_url, support_level, preview_version }: support_level 0 to 3, preview_version the v of GET /v1/guilds/{id}/og.png at level II and III, null below. progression[] rows are { encounter, encounter_id, difficulty, kills, pull_count, first_kill_at? }; roster_best[] rows are { player, encounter, encounter_id, metric, value, fought_at, execution_score? }, where execution_score is defined in schema ExecutionScore."
       parameters:
         - { name: region, in: path, required: true, schema: { type: string, enum: [us, eu, kr, tw, cn] } }
         - { name: ruleset, in: path, required: true, schema: { type: string, enum: [normal, pvp, rp, hardcore] } }
@@ -11023,6 +11377,51 @@ paths:
         '410':
           description: Expired or used
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/header:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    put:
+      summary: Upload the guild's header image
+      operationId: putGuildHeader
+      description: >-
+        Session, verified officer or leader. Multipart field "image" (PNG, JPEG or WebP, 2 MB,
+        at least 800 x 200), cropped to 4:1 and stored as a 1600 x 400 WebP. Shown from support
+        level 1 (guild page, recruiting card, Discord raid posts).
+      responses:
+        '200': { description: "header_url" }
+        '400': { description: Not a usable image, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: Not an officer, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    delete:
+      summary: Remove the guild's header image
+      operationId: deleteGuildHeader
+      responses:
+        '204': { description: Removed }
+        '403': { description: Not an officer, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/guilds/{id}/header.webp:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: The guild's header image (public, immutable)
+      operationId: getGuildHeaderImage
+      responses:
+        '200': { description: The WebP }
+        '404': { description: No header, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/guilds/{id}/tag:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    put:
+      summary: Set the guild's tag
+      operationId: putGuildTag
+      description: Session, verified officer or leader. 2 to 5 letters or digits; an empty tag clears it. Shown from support level 1.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [tag], additionalProperties: false, properties: { tag: { type: string } } }
+      responses:
+        '200': { description: "tag" }
+        '403': { description: Not an officer, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '422': { description: Not 2 to 5 letters or digits, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/{id}/support:
     parameters:
       - { name: id, in: path, required: true, schema: { type: integer } }

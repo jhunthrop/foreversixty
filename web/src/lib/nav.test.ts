@@ -25,7 +25,10 @@ describe('side nav model', () => {
       ['Your reports', '/reports'],
       ['Rankings', '/rankings'],
     ]);
-    expect(pairs(guilds.doors)).toEqual([['Recruiting guilds', '/guild']]);
+    expect(pairs(guilds.doors)).toEqual([
+      ['Recruiting guilds', '/guild'],
+      ['Looking for guild', '/looking-for-guild'],
+    ]);
     expect(pairs(NAV_FOOTER)).toEqual([
       ['Get set up', '/setup'],
       ['Account', '/account'],
@@ -56,7 +59,7 @@ describe('side nav model', () => {
     expect(isCurrent(home, '/bis')).toBe(false);
   });
 
-  it("lists the guild's pages, Settings for officers only", () => {
+  it("lists the guild's pages, Analytics and Settings for officers only", () => {
     expect(GUILD_PAGES.map((p) => p.label)).toEqual([
       'Overview',
       'Raid nights',
@@ -64,9 +67,11 @@ describe('side nav model', () => {
       'Applications',
       'Loot council',
       'Readiness',
+      'Analytics',
+      'Support',
       'Settings',
     ]);
-    expect(GUILD_PAGES.filter((p) => p.officer).map((p) => p.id)).toEqual(['settings']);
+    expect(GUILD_PAGES.filter((p) => p.officer).map((p) => p.id)).toEqual(['analytics', 'settings']);
   });
 
   it('links a guild page as a hash tab, Applications as its sub-route', () => {

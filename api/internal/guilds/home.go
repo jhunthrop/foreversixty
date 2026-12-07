@@ -75,6 +75,11 @@ type GuildIdentity struct {
 	// CrestURL is this guild's uploaded crest (docs/contracts/2026-10-05-guild-crest-api.md),
 	// or null when none is set - the header then falls back to the faction logo.
 	CrestURL *string `json:"crest_url"`
+	// SupportLevel is the guild's effective support level, 0 to 3; HeaderURL and Tag are its
+	// level I perks, null below level 1 (header.go).
+	SupportLevel int     `json:"support_level"`
+	HeaderURL    *string `json:"header_url"`
+	Tag          *string `json:"tag"`
 }
 
 type HomeReport struct {
@@ -793,6 +798,8 @@ func (s *Store) Home(ctx context.Context, guildID, userID int64, verified, moder
 		AddonSnapshot: addonSnapshot, Members: members, Counts: counts,
 		AttendanceSource: source,
 	}
+	perks := supportPerksOf(s.APIBaseURL, g)
+	view.Guild.SupportLevel, view.Guild.HeaderURL, view.Guild.Tag = g.SupportLevel, perks.HeaderURL, perks.Tag
 	if view.Standing != nil {
 		view.Standing.NeedsRaid = needs
 	}

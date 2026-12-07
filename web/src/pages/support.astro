@@ -1,0 +1,66 @@
+---
+// web/src/pages/support.astro
+// /support: the public explainer for guild support (plan 2026-12-06-guild-support.md Task 5).
+// Everything on Forever Sixty is free; members support their guild with 1 to 10 boosts a month,
+// and the guild's boosts set its level. The levels, prices and perks come from data/support.json
+// (lib/support.ts), the one file the API, bot and addon read too. /premium and /checkout land here.
+import Base from '../layouts/Base.astro';
+import Page from '../components/ui/Page.svelte';
+import PageHeader from '../components/ui/PageHeader.svelte';
+import Plate from '../components/ui/Plate.svelte';
+import Section from '../components/ui/Section.svelte';
+import Button from '../components/ui/Button.svelte';
+import SupportBadge from '../components/support/SupportBadge.svelte';
+import SupportLevels from '../components/support/SupportLevels.svelte';
+import { formatPrice, SUPPORT } from '../lib/support';
+
+const TITLE = 'Support your guild';
+const price = formatPrice(SUPPORT.priceCents);
+const lead = `Everything on Forever Sixty is free. Members can support their guild with 1 to ${SUPPORT.maxBoosts} boosts a month at ${price} each, and the guild's boosts unlock its level.`;
+const steps = [
+  'Open your guild on Forever Sixty and choose Support.',
+  `Pick how many boosts to give, 1 to ${SUPPORT.maxBoosts}, and the character in the guild they come from.`,
+  'Boosts renew each month until you stop them, then run to the end of the month you paid for.',
+  'If that character leaves the guild, renewal stops and the boosts count until the month ends.',
+];
+---
+
+<Base title={TITLE} description={lead} path="/support">
+  <main id="main" tabindex="-1" data-testid="support-page">
+    <Page layout="ledger" testid="support-page-body">
+      <PageHeader slot="header" title={TITLE} lead={lead}>
+        <div slot="actions">
+          <Button tone="primary" href="/guild" testid="support-find-guild">
+            Find your guild
+          </Button>
+        </div>
+      </PageHeader>
+      <Section
+        title="Guild levels"
+        meta="Each level keeps everything before it"
+        testid="support-levels-section"
+      >
+        <Plate frame="framed">
+          <SupportLevels level={0} boosts={0} showState={false} />
+        </Plate>
+      </Section>
+      <Section title="Yours from your first boost" boxed testid="support-perks-section">
+        <ul class="m-0 flex list-none flex-col gap-2 p-0 py-2 text-[14px]">
+          {(SUPPORT.perks.all ?? []).map((perk) => (
+            <li class="flex items-center gap-2">
+              <SupportBadge level={1} size={20} />
+              {perk}
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section title="How it works" boxed testid="support-how-section">
+        <ol class="m-0 flex flex-col gap-2 py-2 pl-5 text-[14px]">
+          {steps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </Section>
+    </Page>
+  </main>
+</Base>
