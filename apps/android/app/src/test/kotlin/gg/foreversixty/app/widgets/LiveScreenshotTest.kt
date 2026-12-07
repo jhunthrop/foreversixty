@@ -147,12 +147,12 @@ class LiveScreenshotTest {
 
     @Test
     fun liveSurfacesSettings() = settings("and-live-settings", large = false) {
-        LiveSurfacesSection(raidOn = true, simOn = true, showsSim = true, onRaid = {}, onSim = {})
+        LiveSurfacesSection(raidOn = true, simOn = true, onRaid = {}, onSim = {})
     }
 
     @Test
     fun liveSurfacesSettingsLarge() = settings("and-live-settings-fs2", large = true) {
-        LiveSurfacesSection(raidOn = true, simOn = true, showsSim = true, onRaid = {}, onSim = {})
+        LiveSurfacesSection(raidOn = true, simOn = true, onRaid = {}, onSim = {})
     }
 }
 

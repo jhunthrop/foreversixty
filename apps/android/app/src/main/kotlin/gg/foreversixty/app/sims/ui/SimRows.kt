@@ -34,7 +34,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -172,7 +171,6 @@ fun ServerRunRowView(
     progress: SimProgress?,
     rerun: RerunStatus,
     offline: Boolean,
-    mayLinkToPlans: Boolean,
     actions: SimsActions,
 ) {
     val res = LocalResources.current
@@ -190,14 +188,14 @@ fun ServerRunRowView(
                 Box(Modifier.padding(top = 2.dp)) { SimStateLine(face, copy, now) }
             }
             if (progress != null && face.state.isInFlight) SimProgressBar(progress)
-            if (face.state == ServerRunState.Failed) FailedControls(face, rerun, offline, mayLinkToPlans, actions)
+            if (face.state == ServerRunState.Failed) FailedControls(face, rerun, offline, actions)
         }
         if (face.state.isDone) Box(Modifier.heightIn(min = 36.dp), contentAlignment = Alignment.Center) { SimChevron() }
     }
 }
 
 @Composable
-private fun FailedControls(face: SimRowFace, rerun: RerunStatus, offline: Boolean, mayLinkToPlans: Boolean, actions: SimsActions) {
+private fun FailedControls(face: SimRowFace, rerun: RerunStatus, offline: Boolean, actions: SimsActions) {
     val title = stringResource(
         when (rerun) {
             RerunStatus.Pending -> R.string.sims_runAgainPending
@@ -215,22 +213,7 @@ private fun FailedControls(face: SimRowFace, rerun: RerunStatus, offline: Boolea
         when {
             offline -> Text(stringResource(R.string.sims_offline), style = ScaledType.meta, color = FsColor.muted)
             rerun == RerunStatus.Failed -> Text(stringResource(R.string.sims_runAgainFailed), style = ScaledType.meta, color = FsColor.wipe)
-            rerun == RerunStatus.Lapsed -> LapsedLine(mayLinkToPlans, actions.openPlans)
-        }
-    }
-}
-
-@Composable
-private fun LapsedLine(mayLinkToPlans: Boolean, openPlans: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.sims_premiumLine), style = ScaledType.meta, color = FsColor.wipe, modifier = Modifier.weight(1f, fill = false))
-        if (mayLinkToPlans) {
-            Text(
-                buildAnnotatedString { withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) { append(stringResource(R.string.you_seePlans)) } },
-                style = ScaledType.meta.copy(fontWeight = ScaledType.bodyStrong.fontWeight),
-                color = FsColor.gold,
-                modifier = Modifier.heightIn(min = SimsLayout.runAgainHeight).clickable(onClick = openPlans).padding(vertical = 14.dp),
-            )
+            rerun == RerunStatus.Capped -> Text(stringResource(R.string.sims_dailyCap), style = ScaledType.meta, color = FsColor.wipe)
         }
     }
 }

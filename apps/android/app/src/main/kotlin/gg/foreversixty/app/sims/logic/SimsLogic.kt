@@ -80,8 +80,6 @@ object ServerRuns {
         return newestFirst.take(MAX_VISIBLE) to (newestFirst.size > MAX_VISIBLE)
     }
 
-    /** The section shows for a Premium account, or one that still has server rows (a lapsed plan). */
-    fun showsSection(entitled: Boolean, serverRows: List<SimRow>): Boolean = entitled || serverRows.isNotEmpty()
 
     /** The rows the poll asks about: queued or running. */
     fun inFlightIds(rows: List<SimRow>, now: Instant): List<String> =
@@ -101,16 +99,17 @@ object ServerRuns {
 
 /** What a failed row's `Run again` shows (the site's `RerunStatus`). */
 enum class RerunStatus {
-    Idle, Pending, Started, Failed, Lapsed;
+    Idle, Pending, Started, Failed, Capped;
 
     /** The button cannot be pressed again while it starts or once it started. */
     val isLocked: Boolean get() = this == Pending || this == Started
 
     companion object {
-        private const val PAYMENT_REQUIRED = 402
+        private const val TOO_MANY_REQUESTS = 429
+        private const val DAILY_CAP_CODE = "sims_daily_cap"
 
-        /** A refused rerun: 402 is a lapsed plan, anything else could not start. */
+        /** A refused rerun: 429 `sims_daily_cap` is today's limit, anything else could not start. */
         fun refused(error: ApiError): RerunStatus =
-            if (error is ApiError.Server && error.status == PAYMENT_REQUIRED) Lapsed else Failed
+            if (error is ApiError.Server && error.status == TOO_MANY_REQUESTS && error.code == DAILY_CAP_CODE) Capped else Failed
     }
 }

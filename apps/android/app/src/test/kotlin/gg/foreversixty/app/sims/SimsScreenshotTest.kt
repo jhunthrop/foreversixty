@@ -72,7 +72,7 @@ class SimsScreenshotTest {
         compose.onRoot().captureRoboImage("src/test/screenshots/sims/$name.png", roborazziOptions = STRICT_SNAPSHOT)
     }
 
-    private fun list(name: String, phase: SimsPhase, state: SimsListState = SimsListState(entitled = true), large: Boolean = false) =
+    private fun list(name: String, phase: SimsPhase, state: SimsListState = SimsListState(), large: Boolean = false) =
         capture(name, large) { SimsList(phase, state, specs, SimsTestData.BUILD, now) }
 
     private fun result(name: String, phase: SimResultPhase, looks: Boolean = true, large: Boolean = false) =
@@ -83,27 +83,27 @@ class SimsScreenshotTest {
     // F5.1 Sims
 
     @Test @Config(qualifiers = PIXEL_9_TALL)
-    fun premium() = list("sims-premium-and", SimsPhase.Loaded(SimsTestData.content()), SimsListState(true, progress = bulk))
+    fun server() = list("sims-server-and", SimsPhase.Loaded(SimsTestData.content()), SimsListState(progress = bulk))
 
     @Test @Config(qualifiers = PIXEL_9_XL)
-    fun premiumLarge() = list("sims-premium-large-and", SimsPhase.Loaded(SimsTestData.content()), SimsListState(true, progress = bulk), large = true)
+    fun serverLarge() = list("sims-server-large-and", SimsPhase.Loaded(SimsTestData.content()), SimsListState(progress = bulk), large = true)
 
     @Test
-    fun free() = list("sims-free-and", SimsPhase.Loaded(SimsTestData.content(server = emptyList(), mine = listOf(SimsTestData.browserRow))), SimsListState(false))
+    fun free() = list("sims-free-and", SimsPhase.Loaded(SimsTestData.content(server = emptyList(), mine = listOf(SimsTestData.browserRow))), SimsListState())
 
     @Test @Config(qualifiers = PIXEL_9_TALL)
-    fun lapsed() = list(
-        "sims-lapsed-and", SimsPhase.Loaded(SimsTestData.content()),
-        SimsListState(false, rerun = mapOf("b7nf5x1pa3le" to RerunStatus.Lapsed), mayLinkToPlans = true),
+    fun capped() = list(
+        "sims-capped-and", SimsPhase.Loaded(SimsTestData.content()),
+        SimsListState(rerun = mapOf("b7nf5x1pa3le" to RerunStatus.Capped)),
     )
 
     @Test @Config(qualifiers = PIXEL_9_TALL)
     fun runAgainStates() {
         val failed = SimsTestData.row("b7nf5x1pa3le")
         val rows = (0 until 4).map { failed.copy(simId = "f$it") }
-        val rerun = mapOf("f0" to RerunStatus.Pending, "f1" to RerunStatus.Started, "f2" to RerunStatus.Failed, "f3" to RerunStatus.Lapsed)
+        val rerun = mapOf("f0" to RerunStatus.Pending, "f1" to RerunStatus.Started, "f2" to RerunStatus.Failed, "f3" to RerunStatus.Capped)
         val content = SimsContent(rows, listOf(SimsTestData.browserRow), 1, 1, null)
-        list("sims-rerun-states-and", SimsPhase.Loaded(content), SimsListState(true, rerun = rerun))
+        list("sims-rerun-states-and", SimsPhase.Loaded(content), SimsListState(rerun = rerun))
     }
 
     @Test fun loading() = list("sims-loading-and", SimsPhase.Loading)
@@ -117,7 +117,7 @@ class SimsScreenshotTest {
 
     @Test @Config(qualifiers = PIXEL_9_TALL)
     fun pageFailed() = list(
-        "sims-page-failed-and", SimsPhase.Loaded(SimsTestData.content().copy(total = 200)), SimsListState(true, pageFailed = true),
+        "sims-page-failed-and", SimsPhase.Loaded(SimsTestData.content().copy(total = 200)), SimsListState(pageFailed = true),
     )
 
     // F5.3 A result

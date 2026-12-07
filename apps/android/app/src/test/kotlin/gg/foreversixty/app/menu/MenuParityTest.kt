@@ -128,7 +128,6 @@ object MenuFixtures {
         notifications = NotificationsLine.account(RaidFixture.load(NotificationSettings.serializer(), "app.notifications")).let { account ->
             NotificationsLine.line(resources(), account.keys.toList(), account, account.keys.toList())
         },
-        plan = "Premium · Founder price",
         devices = 3,
         newestDevice = "Pixel 9",
         offlineData = "26.6 MB",

@@ -20,14 +20,13 @@ import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.R
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.ScaledType
-import gg.foreversixty.app.designsystem.Tag
 import gg.foreversixty.app.designsystem.quietCard
 import gg.foreversixty.app.model.CoachReview
 import gg.foreversixty.app.reports.logic.CoachPhase
 import gg.foreversixty.app.reports.logic.CoachSection
 import gg.foreversixty.app.reports.logic.ReportsCopy
 
-/** F10.4: Premium only, and only with a night line. The coach's words are printed as given. */
+/** F10.4: only with a night line. The coach's words are printed as given. */
 @Composable
 fun CoachCard(phase: CoachPhase, copy: ReportsCopy, retry: () -> Unit) {
     if (phase == CoachPhase.Hidden) return
@@ -63,7 +62,6 @@ private fun Review(review: CoachReview, copy: ReportsCopy) {
             stringResource(R.string.coach_title, review.spec), style = ScaledType.sec, color = FsColor.strong,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
-        Tag(stringResource(R.string.coach_premium), FsColor.gold)
     }
     CoachSection.of(review).forEach { section -> Section(section) }
     Text(copy.coachFooter(review.reviewedAt, review.basisLabels), style = ScaledType.meta, color = FsColor.muted)

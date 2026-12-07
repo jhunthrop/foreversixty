@@ -215,7 +215,7 @@ class ReportsScreenshotTest {
         assertTrue(feature.navigator.open(requireNotNull(DeepLink.parse(DeepLink.Report(ReportsTestData.ID).url()))))
         assertTrue(feature.navigator.showsList && feature.navigator.wantsHome)
         assertEquals(ReportsTestData.ID, feature.navigator.report?.id)
-        capture("report-deeplink-and", scrolls = false) { ReportsRoute(feature, ReportsTestData.viewer(premium = false), signIn = {}, onBack = {}) }
+        capture("report-deeplink-and", scrolls = false) { ReportsRoute(feature, ReportsTestData.viewer(), signIn = {}, onBack = {}) }
     }
 }
 

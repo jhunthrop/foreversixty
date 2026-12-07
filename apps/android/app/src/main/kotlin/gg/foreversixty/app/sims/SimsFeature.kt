@@ -86,8 +86,6 @@ class SimsFeature(
     private val statics: StaticDataClient,
     val catalog: ItemCatalog,
     private val isAvailable: () -> Boolean,
-    /** Lane F8's rule: See plans only where the storefront may link to web checkout (fail closed). */
-    val mayLinkToPlans: suspend () -> Boolean = { false },
     /** Lane F15: whether a failed refresh is offline or stale. */
     val connectivity: Connectivity = Connectivity.Unknown,
 ) {
@@ -113,11 +111,10 @@ class SimsFeature(
     }
 }
 
-/** F5.1 pushed on Home, and F5.3 over it; [entitled] is `entitlements.server_sims`. */
+/** F5.1 pushed on Home, and F5.3 over it */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SimsRoute(feature: SimsFeature, entitled: Boolean, onBack: () -> Unit) {
-    val context = LocalContext.current
+fun SimsRoute(feature: SimsFeature, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val res = LocalResources.current
     val store = remember(feature) {
@@ -127,7 +124,6 @@ fun SimsRoute(feature: SimsFeature, entitled: Boolean, onBack: () -> Unit) {
         })
     }
     val build by produceState<String?>(null, feature) { value = feature.iconBuild() }
-    val plans by produceState(false, feature) { value = feature.mayLinkToPlans() }
     var refreshing by remember { mutableStateOf(false) }
     var active by remember { mutableStateOf(true) }
     LaunchedEffect(store) { store.load() }
@@ -154,7 +150,6 @@ fun SimsRoute(feature: SimsFeature, entitled: Boolean, onBack: () -> Unit) {
         runAgain = { id -> scope.launch { store.runAgain(id) } },
         retry = { scope.launch { store.load() } },
         loadMore = { scope.launch { store.loadMore() } },
-        openPlans = { context.openInBrowser(gg.foreversixty.app.account.AccountLinks.PREMIUM) },
     )
     PushedScreen(stringResource(R.string.sims_title), stringResource(R.string.common_back), onBack) {
         PullToRefreshBox(
@@ -165,7 +160,7 @@ fun SimsRoute(feature: SimsFeature, entitled: Boolean, onBack: () -> Unit) {
             Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 SimsList(
                     store.phase,
-                    SimsListState(entitled, store.progress, store.rerun, store.pageFailed, plans),
+                    SimsListState(store.progress, store.rerun, store.pageFailed),
                     feature.specs, build, feature.now(), actions,
                 )
             }

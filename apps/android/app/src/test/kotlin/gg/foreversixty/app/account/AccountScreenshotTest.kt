@@ -19,7 +19,6 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import gg.foreversixty.app.auth.session.AccountActionOutcome
-import gg.foreversixty.app.auth.session.DeletionConsequence
 import gg.foreversixty.app.auth.session.DeviceList
 import gg.foreversixty.app.auth.session.DeviceRow
 import gg.foreversixty.app.auth.session.SignInFailure
@@ -31,7 +30,6 @@ import gg.foreversixty.app.model.Device
 import gg.foreversixty.app.model.Me
 import gg.foreversixty.app.navigation.ForeverTab
 import gg.foreversixty.app.navigation.ForeverTabScaffold
-import gg.foreversixty.app.premium.PlanSummary
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -101,8 +99,6 @@ class AccountScreenshotTest {
 
     @Test fun `you free`() = tab("you-free", ForeverTab.Home) { You(me("me.json")) }
 
-    @Test fun `you premium`() = tab("you-premium", ForeverTab.Home) { You(me("me.premium.json")) }
-
     @Test fun `sign out confirmation`() = screen("you-signout-confirm") { You(me("me.json"), confirming = true) }
 
     @Test fun `devices`() = tab("devices-default", ForeverTab.Home) {
@@ -120,8 +116,6 @@ class AccountScreenshotTest {
     }
 
     @Test fun `delete account, free`() = delete("delete-free", "me.json")
-
-    @Test fun `delete account, Premium founder`() = delete("delete-premium", "me.premium.json")
 
     @Test fun `delete account, seat holder`() = delete("delete-seat", "me.seat.json")
 
@@ -143,9 +137,8 @@ class AccountScreenshotTest {
 
     private fun delete(name: String, file: String, typed: String = "", outcome: AccountActionOutcome? = null) {
         val me = me(file)
-        val consequences = DeletionConsequence.of(me)
         tab(name, ForeverTab.Home) {
-            DeleteAccountScreen(consequences, me.user.battletag, typed, {}, deleting = false, outcome = outcome, onDelete = {}, back = {})
+            DeleteAccountScreen(me.user.battletag, typed, {}, deleting = false, outcome = outcome, onDelete = {}, back = {})
         }
         // The same state scrolled to its end: the BattleTag field, the button and the outcome are the step under review.
         compose.onNode(hasScrollAction()).performTouchInput { repeat(SCROLL_SWIPES) { swipeUp() } }
@@ -162,12 +155,11 @@ class AccountScreenshotTest {
         YouScreen(
             summary = YouSummary(
                 battletag = me.user.battletag.orEmpty(),
-                plan = PlanSummary.of(me, Instant.parse("2025-11-01T00:00:00Z")),
                 character = CharacterLine(current.name, current.className, AccountCopy.place(current)),
                 devices = "This phone and 2 more",
                 version = VERSION,
             ),
-            actions = YouActions({}, {}, {}, {}, {}, {}, {}, {}),
+            actions = YouActions({}, {}, {}, {}, {}, {}),
             confirmingSignOut = confirming,
             back = {},
         )

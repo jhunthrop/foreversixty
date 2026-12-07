@@ -2,7 +2,6 @@ package gg.foreversixty.app.auth
 
 import gg.foreversixty.app.auth.session.AccountActionOutcome
 import gg.foreversixty.app.auth.session.CharacterSelection
-import gg.foreversixty.app.auth.session.DeletionConsequence
 import gg.foreversixty.app.auth.session.FixtureBrowser
 import gg.foreversixty.app.auth.session.MemoryValue
 import gg.foreversixty.app.auth.session.RelativeAge
@@ -281,25 +280,5 @@ class SessionManagerTest {
     private fun meOf(name: String): Me {
         val root = ApiJson.parseToJsonElement(fixture(name)).jsonObject
         return ApiJson.decodeFromJsonElement(Me.serializer(), requireNotNull(root["data"]))
-    }
-
-    @Test
-    fun `a free account with no guild plan or seat loses only its data`() {
-        assertTrue(DeletionConsequence.of(meOf("me.json")).isEmpty())
-    }
-
-    @Test
-    fun `a founder Premium plan names the plan and the founder price`() {
-        assertEquals(listOf(DeletionConsequence.PremiumPlan, DeletionConsequence.FounderPrice), DeletionConsequence.of(meOf("me.premium.json")))
-    }
-
-    @Test
-    fun `a guild plan the account pays for is not a line, the server refuses it`() {
-        assertTrue(DeletionConsequence.of(meOf("me.guild-payer.json")).isEmpty())
-    }
-
-    @Test
-    fun `a seat held from a guild ends`() {
-        assertEquals(listOf(DeletionConsequence.Seat("OLYMPUS XXVII")), DeletionConsequence.of(meOf("me.seat.json")))
     }
 }

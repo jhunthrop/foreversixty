@@ -54,8 +54,8 @@ object RankingsTestData {
     /** Sparkwick, the off-page character (204th): another character of the same account. */
     val sparkwick = lightningbolltz.copy(key = "us/normal/sparkwick", name = "Sparkwick")
 
-    fun viewer(current: ViewerCharacter = lightningbolltz, history: Boolean = true): RankingsViewer = RankingsViewer(
-        signedIn = true, current = current, accountKeys = setOf(lightningbolltz.key, sparkwick.key), history = history,
+    fun viewer(current: ViewerCharacter = lightningbolltz): RankingsViewer = RankingsViewer(
+        signedIn = true, current = current, accountKeys = setOf(lightningbolltz.key, sparkwick.key),
     )
 }
 

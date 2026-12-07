@@ -43,7 +43,6 @@ class AppConfigRepositoryTest {
 
         Feature.entries.forEach { assertEquals(it.key, it.bundledDefault, repo.isEnabled(it)) }
         assertFalse(repo.requiresUpdate("0.0.1"))
-        assertFalse(repo.mayLinkToWebCheckout("US"))
     }
 
     @Test
@@ -54,8 +53,6 @@ class AppConfigRepositoryTest {
         assertTrue(repo.isEnabled(Feature.Raids))
         assertFalse(repo.isEnabled(Feature.SignIn))
         assertEquals(Feature.Sims.bundledDefault, repo.isEnabled(Feature.Sims))
-        assertTrue(repo.mayLinkToWebCheckout("us"))
-        assertFalse(repo.mayLinkToWebCheckout("DE"))
     }
 
     @Test

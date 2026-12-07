@@ -55,16 +55,13 @@ data class SimsActions(
     val runAgain: (String) -> Unit = {},
     val retry: () -> Unit = {},
     val loadMore: () -> Unit = {},
-    val openPlans: () -> Unit = {},
 )
 
 /** What the list draws besides its phase. */
 data class SimsListState(
-    val entitled: Boolean,
     val progress: Map<String, SimProgress> = emptyMap(),
     val rerun: Map<String, RerunStatus> = emptyMap(),
     val pageFailed: Boolean = false,
-    val mayLinkToPlans: Boolean = false,
 )
 
 /** F5.1 as drawn from a phase: stateless, so screenshots drive every state. */
@@ -86,9 +83,7 @@ fun SimsList(phase: SimsPhase, state: SimsListState, specs: SpecCatalog, build: 
 @Composable
 private fun Loaded(content: SimsContent, state: SimsListState, specs: SpecCatalog, build: String?, now: Instant, copy: SimsCopy, actions: SimsActions) {
     Column(Modifier.padding(horizontal = 16.dp).padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
-        if (ServerRuns.showsSection(state.entitled, content.serverRows) || content.serverFailed) {
-            ServerSection(content, state, specs, build, now, copy, actions)
-        }
+        ServerSection(content, state, specs, build, now, copy, actions)
         MineSection(content, state, specs, build, now, copy, actions)
     }
 }
@@ -109,7 +104,7 @@ private fun ServerSection(content: SimsContent, state: SimsListState, specs: Spe
                         ServerRunRowView(
                             SimRowFace(row, specs, now, copy), copy, now, build,
                             progress = id?.let { state.progress[it] }, rerun = id?.let { state.rerun[it] } ?: RerunStatus.Idle,
-                            offline = content.offlineSince != null && !content.stale, mayLinkToPlans = state.mayLinkToPlans, actions = actions,
+                            offline = content.offlineSince != null && !content.stale, actions = actions,
                         )
                     }
                     if (hasMore) {

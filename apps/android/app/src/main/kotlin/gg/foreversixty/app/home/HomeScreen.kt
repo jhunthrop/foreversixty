@@ -120,13 +120,12 @@ class HomeDependencies(
             isSimsOn: () -> Boolean = { false },
             isReportsOn: () -> Boolean = { false },
             isRankingsOn: () -> Boolean = { false },
-            mayLinkToPlans: suspend () -> Boolean = { false },
             connectivity: Connectivity = Connectivity.of(context),
             isOn: () -> Boolean,
         ): HomeDependencies {
             val engine = ForeverHttpClient.engineFor(config, AssetFixtureSource(context.assets))
             val catalog = ItemCatalog(statics)
-            val sims = SimsFeature(context, client, StaticDataClient(engine), catalog, isSimsOn, mayLinkToPlans, connectivity)
+            val sims = SimsFeature(context, client, StaticDataClient(engine), catalog, isSimsOn, connectivity)
             return HomeDependencies(
                 accountApi = accountApi,
                 client = client,
@@ -172,7 +171,7 @@ fun HomeRoute(
         val character = session.currentCharacter(phase, picked)
         if (character != null) {
             val reports = HomeReports(ReportsViewer.of(sessionMe, character.key), signIn, RankingsViewer.of(sessionMe, character.key))
-            HomeCharacterScreen(HomeCharacter.from(character), dependencies, openBis, sessionMe.entitlements.serverSims, reports, flows) {
+            HomeCharacterScreen(HomeCharacter.from(character), dependencies, openBis, reports, flows) {
                 RootSearchBar(onSearch) { ProfileBar(session) }
             }
             return
@@ -193,7 +192,7 @@ private fun HomeFromMe(dependencies: HomeDependencies, openBis: () -> Unit, sign
     val character = (answer as? ApiResult.Success)?.data?.mainCharacter
     if (answer is ApiResult.Success && character != null) {
         val reports = HomeReports(ReportsViewer.of(answer.data, character.key), signIn, RankingsViewer.of(answer.data, character.key))
-        HomeCharacterScreen(HomeCharacter.from(character), dependencies, openBis, answer.data.entitlements.serverSims, reports, flows, topBar)
+        HomeCharacterScreen(HomeCharacter.from(character), dependencies, openBis, reports, flows, topBar)
         return
     }
     Column(Modifier.fillMaxSize().screenGround()) {
@@ -218,7 +217,6 @@ fun HomeCharacterScreen(
     character: HomeCharacter,
     dependencies: HomeDependencies,
     openBis: () -> Unit,
-    serverSims: Boolean = false,
     reports: HomeReports = HomeReports(),
     flows: HomeFlows = HomeFlows(),
     topBar: @Composable () -> Unit = {},
@@ -240,7 +238,7 @@ fun HomeCharacterScreen(
 
     val sims = dependencies.sims
     if (sims != null && sims.navigator.showsList) {
-        SimsRoute(sims, serverSims, onBack = { sims.navigator.showsList = false })
+        SimsRoute(sims, onBack = { sims.navigator.showsList = false })
     } else if (reportsFeature != null && reportsFeature.navigator.showsList) {
         ReportsRoute(reportsFeature, reports.viewer, reports.signIn, onBack = { reportsFeature.navigator.showsList = false })
     } else if (rankingsFeature != null && (rankingsFeature.navigator.showsBoard || rankingsFeature.navigator.character != null)) {

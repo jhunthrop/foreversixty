@@ -109,11 +109,10 @@ class CharacterLogicTest {
         assertEquals("Elemental · first seen 10 Dec", copy().buildMeta("Elemental", p.buildsSeen.first().firstSeen))
     }
 
-    @Test fun `parse history only on your own character with history`() {
+    @Test fun `parse history only on your own character`() {
         val viewer = RankingsTestData.viewer()
         assertTrue(CharacterCard.showsParseHistory(RankingsTestData.yours(), viewer))
         assertFalse(CharacterCard.showsParseHistory(RankingsTestData.voltaris(), viewer))
-        assertFalse(CharacterCard.showsParseHistory(RankingsTestData.yours(), viewer.copy(history = false)))
     }
 
     @Test fun `the share link is the web character page`() {

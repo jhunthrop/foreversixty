@@ -177,8 +177,6 @@ class MainActivity : ComponentActivity() {
      * shows F1.3 and then signed in or F1.4; the feature lanes open their screens from the others.
      */
     private fun handleAppLink(intent: Intent?) {
-        // Lane F8 review captures, debug builds only: the storefront country to show (`GB`, `none`).
-        if (BuildConfig.DEBUG) intent?.getStringExtra(gg.foreversixty.app.premium.DebugStorefront.EXTRA)?.let { gg.foreversixty.app.premium.DebugStorefront.code = it }
         // Review captures, debug builds only (round 4 a2): fixture states (`guild.raid-badge=officer`).
         if (BuildConfig.DEBUG) intent?.getStringExtra(DebugFixtures.EXTRA)?.let { DebugFixtures.variants = DebugFixtures.parse(it) }
         if (BuildConfig.DEBUG && intent?.hasExtra(DebugFixtures.LATENCY_EXTRA) == true) {

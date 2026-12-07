@@ -91,17 +91,14 @@ data class RankingsViewer(
     val current: ViewerCharacter?,
     /** Every character of the account: each one's row wears the `You` tag. */
     val accountKeys: Set<String>,
-    /** `entitlements.history`: your own character page shows `Parse history`. */
-    val history: Boolean,
 ) {
     companion object {
-        val SignedOut = RankingsViewer(signedIn = false, current = null, accountKeys = emptySet(), history = false)
+        val SignedOut = RankingsViewer(signedIn = false, current = null, accountKeys = emptySet())
 
         fun of(me: Me, currentKey: String?): RankingsViewer = RankingsViewer(
             signedIn = true,
             current = me.characters.firstOrNull { it.key == currentKey }?.let(ViewerCharacter::of),
             accountKeys = me.characters.map { it.key }.toSet(),
-            history = me.entitlements.history,
         )
     }
 }

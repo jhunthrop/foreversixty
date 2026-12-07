@@ -106,10 +106,6 @@ class AppConfigRepository(private val client: ApiClient, private val cache: AppC
         return AppVersion.isBelow(version, minimum)
     }
 
-    /** Whether the storefront country may show See plans (`web_checkout_regions`). */
-    fun mayLinkToWebCheckout(storefront: String): Boolean =
-        current?.webCheckoutRegions?.any { it.equals(storefront, ignoreCase = true) } ?: false
-
     private fun decode(json: String): AppConfig? = try {
         ApiJson.decodeFromString(AppConfig.serializer(), json)
     } catch (e: SerializationException) {

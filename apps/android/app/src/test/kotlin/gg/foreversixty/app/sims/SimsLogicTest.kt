@@ -71,12 +71,6 @@ class SimsLogicTest {
         assertFalse(ServerRuns.visible(many.take(5)).second)
     }
 
-    @Test fun `section shows for premium or old server rows`() {
-        assertTrue(ServerRuns.showsSection(true, emptyList()))
-        assertTrue(ServerRuns.showsSection(false, SimsTestData.list().rows))
-        assertFalse(ServerRuns.showsSection(false, emptyList()))
-    }
-
     @Test fun `poll asks only about runs in flight`() {
         assertEquals(listOf("q8wd2c9vh4tz"), ServerRuns.inFlightIds(SimsTestData.list().rows, now))
     }
@@ -89,8 +83,8 @@ class SimsLogicTest {
         assertFalse(ServerRuns.hasEnded(plain))
     }
 
-    @Test fun `rerun 402 is a lapsed plan`() {
-        assertEquals(RerunStatus.Lapsed, RerunStatus.refused(RaidFixture.error("sims.rerun.error-premium-required", 402)))
+    @Test fun `rerun 429 daily cap is capped`() {
+        assertEquals(RerunStatus.Capped, RerunStatus.refused(ApiError.Server(429, "sims_daily_cap", "Daily cap", emptyMap(), "req")))
         assertEquals(RerunStatus.Failed, RerunStatus.refused(RaidFixture.error("sims.rerun.error-not-found", 404)))
         assertEquals(RerunStatus.Failed, RerunStatus.refused(offline))
         assertTrue(RerunStatus.Pending.isLocked && RerunStatus.Started.isLocked && !RerunStatus.Failed.isLocked)
@@ -164,12 +158,12 @@ class SimsLogicTest {
         assertEquals(1, service.reruns.size)
     }
 
-    @Test fun `run again on a lapsed plan says premium`() = runTest {
-        val service = FakeSimsService().apply { rerunAnswer = { fail(RaidFixture.error("sims.rerun.error-premium-required", 402)) } }
+    @Test fun `run again at the daily cap says so`() = runTest {
+        val service = FakeSimsService().apply { rerunAnswer = { fail(ApiError.Server(429, "sims_daily_cap", "Daily cap", emptyMap(), "req")) } }
         val store = store(service)
         store.load()
         store.runAgain("b7nf5x1pa3le")
-        assertEquals(RerunStatus.Lapsed, store.rerun["b7nf5x1pa3le"])
+        assertEquals(RerunStatus.Capped, store.rerun["b7nf5x1pa3le"])
     }
 
     @Test fun `mark seen clears the dot`() = runTest {

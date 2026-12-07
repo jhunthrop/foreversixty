@@ -60,7 +60,6 @@ enum class MenuDestination {
     Planner,
     Rankings,
     Notifications,
-    Plan,
     Devices,
     OfflineData,
     Settings,
@@ -70,6 +69,6 @@ enum class MenuDestination {
         /** The Tools rows a signed-out player sees (the menu-out mock). */
         val signedOutTools = listOf(Guides, Tiers, PatchNotes, Planner, Rankings)
         val tools = listOf(Guides, Tiers, PatchNotes, Sims, Logs, Planner, Rankings)
-        val account = listOf(Notifications, Plan, Devices, OfflineData, Settings)
+        val account = listOf(Notifications, Devices, OfflineData, Settings)
     }
 }

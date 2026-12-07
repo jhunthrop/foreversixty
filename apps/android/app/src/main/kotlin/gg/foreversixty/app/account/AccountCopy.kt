@@ -8,7 +8,6 @@ import androidx.compose.ui.res.stringResource
 import gg.foreversixty.app.R
 import gg.foreversixty.app.auth.session.AccountActionOutcome
 import gg.foreversixty.app.auth.session.DeletionConfirmation
-import gg.foreversixty.app.auth.session.DeletionConsequence
 import gg.foreversixty.app.auth.session.DeviceRow
 import gg.foreversixty.app.auth.session.RelativeAge
 import gg.foreversixty.app.auth.session.SignInFailure
@@ -73,13 +72,6 @@ object AccountCopy {
         is AccountActionOutcome.Refused -> outcome.message
         AccountActionOutcome.Failed -> stringResource(R.string.shared_account_delete_failed)
         null, AccountActionOutcome.Done, AccountActionOutcome.NeedsBrowser, AccountActionOutcome.ConfirmMismatch -> null
-    }
-
-    @Composable
-    fun consequence(consequence: DeletionConsequence): String = when (consequence) {
-        DeletionConsequence.PremiumPlan -> stringResource(R.string.shared_account_delete_lose_premium)
-        DeletionConsequence.FounderPrice -> stringResource(R.string.shared_account_delete_lose_founder)
-        is DeletionConsequence.Seat -> stringResource(R.string.shared_account_delete_lose_seat, consequence.guild)
     }
 
     /** `Version 0.1.0 (1) · data 1.60.1.70658`, without the data part before the config answers. */
