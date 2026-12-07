@@ -85,9 +85,11 @@ describe('PlannerRow', () => {
     expect(body).not.toContain('data-testid="raid-roster-state"');
   });
 
-  it('gives an officer the state control on its own phone line, and a refusal line', () => {
+  it('gives an officer the state control on its own line in a narrow row, and a refusal line', () => {
     const body = row({ officer: true, refusal: 'Did not save.' });
-    expect(body).toContain('max-md:col-span-full');
+    // Row `fit`: the name keeps a floor and the trail wraps, onto its own line under 640 px of row.
+    expect(body).toContain('minmax(10rem,1fr)');
+    expect(body).toContain('@max-[40rem]:col-span-full');
     expect(body).toMatch(/aria-checked="true"[^>]*data-testid="raid-roster-state-us\/pvp\/ironbrand-late"/);
     expect(body).toMatch(/role="alert" data-testid="raid-roster-refusal">Did not save./);
   });

@@ -7,7 +7,10 @@
      side padding for rows in an open Section on S0. `foot` is a full-width line of controls under
      the body, for a row in a narrow rail (a link row never takes one). `fillTrail` gives the
      title a 180 px label column and the trail the rest of the row, a control at full width (the
-     sim landing's "A planner build | field, Load"); below 768 the trail takes its own line. -->
+     sim landing's "A planner build | field, Load"); below 768 the trail takes its own line.
+     `wrapTrail="fit"` sizes by the row itself (a container query): the body keeps a 160 px floor
+     and the trail's pieces wrap inside it, right aligned; a row under 640 px puts the trail on its
+     own line (the planner's sign-up choices and figures, in whatever column the row lands). -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { rowElement, titleColor, type TitleTone } from '../../lib/ui/primitives';
@@ -45,8 +48,9 @@
     density?: 'default' | 'slim';
     open?: boolean;
     /** Below 768 the trail takes its own line under the body (an in-row Segmented); `xl`, below
-     *  1280 (a trail of figures and actions too wide for a split page's main column). */
-    wrapTrail?: boolean | 'xl';
+     *  1280 (a trail of figures and actions too wide for a split page's main column); `fit`, by
+     *  the row's own width, the trail's pieces wrapping beside a body that never squeezes away. */
+    wrapTrail?: boolean | 'xl' | 'fit';
     /** The title in a 180 px label column, the trail filling the rest (a field and its button). */
     fillTrail?: boolean;
     testid?: string;
@@ -80,7 +84,14 @@
     'ui-row border-line-soft relative grid gap-x-3 border-b last:border-b-0',
     align === 'start' ? 'items-start' : 'items-center',
     fillTrail && 'ui-row-fill',
-    hasLead ? 'grid-cols-[auto_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]',
+    wrapTrail === 'fit'
+      ? [
+          '@container',
+          hasLead ? 'grid-cols-[auto_minmax(10rem,1fr)_auto]' : 'grid-cols-[minmax(10rem,1fr)_auto]',
+        ]
+      : hasLead
+        ? 'grid-cols-[auto_minmax(0,1fr)_auto]'
+        : 'grid-cols-[minmax(0,1fr)_auto]',
     // A narrow phone row with nothing at its right gives the body that column and its gap.
     !trail &&
       (hasLead ? 'max-[600px]:grid-cols-[auto_minmax(0,1fr)]' : 'max-[600px]:grid-cols-[minmax(0,1fr)]'),
@@ -118,11 +129,13 @@
     class={[
       'flex items-center gap-3',
       fillTrail && 'ui-row-trail',
-      wrapTrail === 'xl'
-        ? 'max-xl:col-span-full max-xl:mt-2 xl:justify-self-end'
-        : wrapTrail
-          ? 'max-md:col-span-full max-md:mt-2 md:justify-self-end'
-          : 'justify-self-end',
+      wrapTrail === 'fit'
+        ? 'flex-wrap justify-end gap-y-1 justify-self-end @max-[40rem]:col-span-full @max-[40rem]:mt-2 @max-[40rem]:justify-self-stretch'
+        : wrapTrail === 'xl'
+          ? 'max-xl:col-span-full max-xl:mt-2 xl:justify-self-end'
+          : wrapTrail
+            ? 'max-md:col-span-full max-md:mt-2 md:justify-self-end'
+            : 'justify-self-end',
       !trail && 'max-[600px]:hidden',
     ]}
     >{#if trail}{@render trail()}{/if}</span

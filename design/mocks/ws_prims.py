@@ -46,6 +46,9 @@ PRIM_CSS = '''
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 16px;min-height:56px;border-bottom:1px solid var(--line-soft);position:relative}
 .row:last-child{border-bottom:0}
 .row.nolead{grid-template-columns:minmax(0,1fr) auto}
+.row.fit{container-type:inline-size;grid-template-columns:auto minmax(10rem,1fr) auto}.row.fit.nolead{grid-template-columns:minmax(10rem,1fr) auto}
+.row.fit .trail{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+@container (max-width:40rem){.row.fit .trail{grid-column:1/-1;justify-self:stretch;margin-top:8px}}
 .row .b{min-width:0}.row .ttl{font:700 15px/20px var(--font-body);color:var(--strong)}
 .row .sub{font-size:13px;line-height:18px;color:var(--muted)}
 .row .trail{display:flex;gap:12px;align-items:center;justify-self:end}
@@ -119,8 +122,11 @@ def Field(label: str, grow: bool = False) -> str:
     return f'<span class="field{" grow" if grow else ""}">{label}</span>'
 
 
-def Row(title: str, sub: str = '', lead: str = '', trail: str = '', title_color: str = '', rank: str = '', link: bool = True, selected: bool = False, foot: str = '', slim: bool = False) -> str:
-    cls = 'row' + ('' if lead or rank else ' nolead') + (' cur' if selected else '') + (' slim' if slim else '')
+def Row(title: str, sub: str = '', lead: str = '', trail: str = '', title_color: str = '', rank: str = '', link: bool = True, selected: bool = False, foot: str = '', slim: bool = False,
+        fit: bool = False) -> str:
+    """fit: the built Row's wrapTrail="fit" (a container query on the row): the body keeps a 160 px floor, the trail's pieces wrap
+    inside it, and a row under 640 px puts the trail on its own line."""
+    cls = 'row' + ('' if lead or rank else ' nolead') + (' cur' if selected else '') + (' slim' if slim else '') + (' fit' if fit else '')
     tag = 'a' if link else 'div'
     href = ' href="#"' if link else ''
     color = f' style="color:{title_color}"' if title_color else ''

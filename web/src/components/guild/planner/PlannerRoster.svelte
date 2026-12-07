@@ -64,10 +64,10 @@
       <EmptyState message="Nobody has signed up yet." testid="raid-roster-empty" />
     {:else}
       {#if facts !== null}
-        <div class="hidden items-center justify-between gap-4 pt-1 lg:flex">
+        <div class="hidden flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-1 lg:flex">
           {#if nightsKnown}<AttendanceStrip legend />{:else}<span></span>{/if}
           <span
-            class="{plannerFactColumns(readyKnown)} text-label text-muted grid font-bold"
+            class="{plannerFactColumns(readyKnown)} text-label text-muted ml-auto grid font-bold"
             aria-hidden="true"
           >
             {#each plannerFactHeads(readyKnown) as head, i (head)}<span
