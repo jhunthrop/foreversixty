@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 
 
-from ws_prims import (EmptyState, Select, SignupRow, RowGroup, control_bar, seg, Button, Figures, Link, Page, PageHeader, Row, Rows, Section, Segmented, StatRow, StatTable, Tag, TabStrip,
+from ws_prims import (EmptyState, Select, SignupRow, RowGroup, control_bar, seg, Button, Figures, Link, Page, PageHeader, Row, Rows, Section, Segmented, SignupSegmented, StatRow, StatTable, Tag, TabStrip,
                       build_page, crest_img, icon, write)
 import ws_prims
 from guild_data import C
@@ -131,7 +131,7 @@ def raids() -> str:
 
 
 RAIDS_CSS = (RAIDS_PRIM.replace('minmax(max-content,1.2fr)', 'minmax(340px,1.2fr)')
-             + '<style>.nbtn{all:unset;cursor:pointer;font:700 14px/18px var(--font-body);color:var(--strong)}'
+             + '<style>.nbtn{all:unset;display:inline-block;min-height:24px;cursor:pointer;font:700 14px/18px var(--font-body);color:var(--strong)}'
              '.nopen{padding:4px 16px 12px 56px;border-bottom:1px solid var(--line-soft)}.nopen>a{display:inline-flex;align-items:center;min-height:36px;font-size:13px}'
              '.nopen p{line-height:20px}.nopen ul{list-style:none;margin:0;padding:0;max-width:560px}'
              '.nopen .pl{display:grid;grid-template-columns:minmax(0,1fr) 48px 56px;align-items:center;gap:12px;min-height:32px;font-size:13px}'
@@ -140,7 +140,6 @@ RAIDS_CSS = (RAIDS_PRIM.replace('minmax(max-content,1.2fr)', 'minmax(340px,1.2fr
 
 # ---- the raid planner (raid 45)
 ROLE_WORD = {'tank': 'Tank', 'healer': 'Healer', 'dps': 'DPS'}
-SIGNUP_WORDS = ['In', 'Late', 'Bench', 'Out']
 CELL_GLYPH = {'present': '&#10003;', 'bench': 'B', 'absent': '&times;', 'none': ''}
 CELL_WORD = {'present': 'Present', 'bench': 'Bench', 'absent': 'Absent', 'none': 'Before joining'}
 FACT_GRID = ('display:grid;grid-template-columns:84px 72px 64px 48px 64px;column-gap:12px;align-items:center;text-align:right;'
@@ -149,7 +148,6 @@ PLANNER_CSS = ('<style>.att{display:inline-flex;gap:2px;vertical-align:middle}.a
                'font-style:normal;text-align:center;color:#07090d}.att i.present{background:var(--kill)}.att i.absent{background:var(--wipe)}'
                '.att i.bench{background:var(--gold)}.att i.none{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}'
                '.att-legend{display:inline-flex;flex-wrap:wrap;gap:4px 8px;font-size:12px;color:var(--muted)}.att-key{display:inline-flex;gap:4px;align-items:center}'
-               '.sgr .g.spec{grid-template-columns:minmax(180px,1fr) auto 220px;gap:16px}.sgr .g.spec>input{grid-column:1/-1}'
                '.pl1{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>')
 
 
@@ -230,7 +228,7 @@ def signup_line(m: dict, f: dict, officer: bool, sub: str = '') -> str:
     why = f'<span class="wipe" style="display:block">{", ".join(f["why"])}</span>' if f['why'] else ''
     note = f'<span style="display:block;color:var(--text)">{m["note"]}</span>' if m.get('note') else ''
     if officer:
-        state = Segmented([(w, w.lower() == m.get('state')) for w in SIGNUP_WORDS], small=True)
+        state = SignupSegmented(m.get('state'), small=True)
     else:
         state = Tag(m['state'].title(), {'in': 'kill', 'late': 'gold', 'bench': 'muted', 'out': 'muted'}[m['state']]) if m.get('state') else ''
     return Row(m["name"], f"<span class=\"pl1\">{line}</span>" + why + note, lead=crest_img(m['class'], 28), title_color=C[m['class']], trail=state + facts_cells(f), link=False,
@@ -269,7 +267,7 @@ def planner(officer: bool = True) -> str:
     bar = control_bar([('Group by', seg([('Status', False, None, ''), ('Role', True, None, ''), ('Class', False, None, '')], label='Group by'))],
                       'Group by role', label='Sign-up grouping')
     own = '<ul>' + SignupRow(crest_img(you['class'], 32), you['name'], C[you['class']], f"{you['spec']} {you['class'].title()}",
-                             Segmented([(w, w.lower() == you['state']) for w in SIGNUP_WORDS]), Select(f"{you['spec']} &middot; {ROLE_WORD[you['role']]}")) + '</ul>'
+                             SignupSegmented(you['state']), Select(f"{you['spec']} &middot; {ROLE_WORD[you['role']]}")) + '</ul>'
     signups = Section('Sign-ups', f'<div role="region" aria-label="Sign-ups">{signup_groups(raid, facts, officer)}</div>', meta=f"{signed}/{raid['size']}",
                       panel=True)
     main = Section('Your sign-up', own, named=True, panel=True) + signups
@@ -298,7 +296,7 @@ def planner(officer: bool = True) -> str:
                if officer else '')
     hdr = PageHeader(raid['title'], ALLIANCE, meta=[Tag('Planned'), planner_when(raid),
                                                     f"<b class=\"strong\">{signed} of {raid['size']} signed up</b> &middot; {n['in']} In &middot; {n['late']} Late &middot; {n['bench']} Bench"],
-                     actions=actions, tabs=TabStrip(gd.TABS if officer else [t for t in gd.TABS if t != 'Settings'], 'Raids'),
+                     actions=actions, tabs=TabStrip(gd.TABS if officer else gd.MEMBER_TABS, 'Raids'),
                      crumb=f'<a href="#">&lsaquo; {gd.GUILD} &middot; Raids</a>')
     body = f'<div style="padding-bottom:40px">{hdr + bar + Page("split", main, rail, sticky_rail=True, panels=True)}</div>{GUILD_CSS}'
     who = VIEW_OFFICER if officer else VIEW_MEMBER
@@ -399,35 +397,51 @@ def applicant_row(a: tuple) -> str:
                     f'{days} d', f'{yes}&ndash;{no} <span class="mute">of {VOTERS}</span>', actions], bar=False, primary_phone=f'{pct} &middot; {days} d')
 
 
+def recruit_terms(card: dict) -> str:
+    """RecruitEdit's third field: play style, loot rules and language, "Not set" for an unset one (recruit-copy card.notSet)."""
+    styles = {'casual': 'Casual', 'semi_hardcore': 'Semi-hardcore', 'hardcore': 'Progression raiding'}
+    loots = {'loot_council': 'Loot council', 'dkp': 'DKP', 'epgp': 'EPGP', 'soft_reserve': 'Soft reserve', 'master_loot': 'Master loot'}
+    languages = {'en': 'English', 'de': 'Deutsch', 'fr': 'Fran&ccedil;ais', 'es': 'Espa&ntilde;ol'}
+    return ' &middot; '.join([styles.get(card.get('play_style') or '', 'Not set'), loots.get(card.get('loot') or '', 'Not set'),
+                              languages.get(card.get('language') or 'en', card.get('language') or 'en')])
+
+
 GROUP_SEAT = {'tank': 'Tank', 'healer': 'Healer', 'melee': 'Melee', 'ranged': 'Ranged'}
-APPLICANT_GRID = ('<span style="display:grid;grid-template-columns:72px 76px 56px;column-gap:12px;align-items:center;text-align:right;'
+APPLICANT_GRID = ('<span style="display:grid;grid-template-columns:72px 112px 56px;column-gap:12px;align-items:center;text-align:right;'
                   'font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap">')
 APPLICANT_ACTIONS = '<span style="display:flex;align-items:center;justify-content:flex-end;gap:8px;width:272px">'
-# The percentile's quality colour as a swatch beside the strong figure (ApplicantRow): text in the colour fails contrast.
-SWATCH_CSS = ('<style>.pswatch{display:inline-block;width:4px;height:12px;border-radius:2px;margin-right:4px}'
-              '.pswatch.p-orange{background:#ff8000}.pswatch.p-purple{background:#a335ee}.pswatch.p-blue{background:#0070ff}'
-              '.pswatch.p-green{background:#1eff00}.pswatch.p-grey{background:#8c8c8c}</style>')
+# The percentile in its parse colour (ApplicantRow, report/format parseFigure).
+PARSE_CSS = ('<style>.app-block .p-grey{color:#9d9d9d}.app-block .p-green{color:#1eff00}.app-block .p-blue{color:#0070dd}'
+             '.app-block .p-purple{color:#a335ee}.app-block .p-orange{color:#ff8000}</style>')
 
 
 def applicant_row(a: dict, short: dict) -> str:
-    """One open application (ApplicantRow from 1280): spec and the seat it fills, availability then the message; the figures
-    (item level against the median, best percentile and figure, days waiting), the votes, Accept and Decline."""
+    """One open application (ApplicantRow from 1280): the Row (spec and the seat it fills; the figures, the votes, Accept and
+    Decline), then under it the availability and message, the best kill linked, and the Messages disclosure."""
     c = a['character']
     seat = short.get(c['group'])
     fill = (f' <span class="gold" style="white-space:nowrap">{GROUP_WORD[GROUP_SEAT[c["group"]]]}, {seat} short</span>' if seat
             else f' <span class="mute" style="white-space:nowrap">{GROUP_WORD[GROUP_SEAT[c["group"]]]}, full</span>')
-    avail = f"Can raid: {a['availability']} &middot; " if a['availability'] else ''
-    sub = f"{c['spec_name']}{fill}<br>{avail}{a['message'] or 'No message.'}"
     parse = c['best_parse']
     pct = round(parse['percentile'])
     days = (datetime.fromisoformat(D.NOW.replace('Z', '+00:00')) - datetime.fromisoformat(a['created_at'].replace('Z', '+00:00'))).days
     figs = (APPLICANT_GRID + f'<span><b>{c["item_level"]}</b> <span class="mute">{c["item_level"] - D.MEDIAN_ILVL:+d}</span></span>'
-            f'<span><i class="pswatch {parse_class(pct)}"></i>'
-            f'<b>{pct}</b> <span class="mute">{parse["value"]:.0f}</span></span><span>{days} d</span></span>')
+            f'<span><b class="{parse_class(pct)}">{pct}</b><span class="mute"> &middot; {parse["value"]:.0f} {parse["metric"].upper()}</span></span>'
+            f'<span>{days} d</span></span>')
     # ui/Votes wraps (flex-wrap): in the 272 px action column its chips and line stack, as the build lays them out.
     votes = _votes(a['votes']['yes'], a['votes']['no'], a['votes']['voters']).replace('display:flex;', 'display:inline-flex;flex-wrap:wrap;flex:0 0 76px;min-width:0;row-gap:4px;', 1)
     acts = APPLICANT_ACTIONS + votes + _act('Accept') + Button('Decline', small=True, tone='ghost', act=True) + '</span>'
-    return Row(c['name'], sub, lead=crest_img(c['class'], 28), title_color=C[c['class']], trail=figs + acts, link=False, slim=True)
+    row = Row(c['name'], f"{c['spec_name']}{fill}", lead=crest_img(c['class'], 28), title_color=C[c['class']], trail=figs + acts, link=False, slim=True)
+    avail = f"Can raid: {a['availability']} &middot; " if a['availability'] else ''
+    sheet = (f'<div class="app-sheet"><p>{avail}{a["message"] or "No message."}</p>'
+             f'<p class="t-small">Best kill <a class="link" href="#">{parse["encounter"]}</a></p>{ws_prims.Disclosure("Messages", "")}</div>')
+    return f'<div class="app-block">{row}{sheet}</div>'
+
+
+# ApplicantRow: the sheet under the row sits at the name's edge, one rule under the block.
+APPS_CSS = ('<style>.app-block{border-bottom:1px solid var(--line-soft)}.app-block:last-child{border-bottom:0}.app-block>.row{border-bottom:0}'
+            '.app-sheet{display:flex;flex-direction:column;gap:4px;padding:0 0 8px 40px;font-size:14px;line-height:20px}'
+            '.app-sheet p{margin:0;max-width:72ch}.app-sheet .disc>summary{font-size:14px}</style>')
 
 
 def applications() -> str:
@@ -439,15 +453,16 @@ def applications() -> str:
     short = {'tank' if g == 'Tank' else 'healer' if g == 'Healer' else g.lower(): n for g, n in ((g, gap_of(g)) for g in D.GROUPS) if n > 0}
     head = ('<div aria-hidden="true" style="display:flex;justify-content:flex-end;column-gap:12px;padding-bottom:4px">'
             + APPLICANT_GRID.replace('font-size:14px', 'font:700 12px/16px var(--font-body);color:var(--muted)')
-            + '<span>Item level</span><span>Best %</span><span>Waiting</span></span><span style="width:272px"></span></div>')
-    plate = f'<div role="region" aria-label="Open applications">{head}{Rows([applicant_row(a, short) for a in pending])}</div>'
+            + '<span>Item level</span><span>Best kill</span><span>Waiting</span></span><span style="width:272px"></span></div>')
+    plate = f'<div role="region" aria-label="Open applications">{head}<div>{"".join(applicant_row(a, short) for a in pending)}</div></div>'
     main = Section('Open applications', plate, panel=True)
     gaps = Rows([Row(GROUP_WORD[g], f"{D.group_counts(g)['in'] + D.group_counts(g)['late']} of {D.COMP_TARGET[D.GROUP_TARGET[g]]} &middot; "
                      f"{sum(1 for a in pending if a['character']['group'] == g.lower())} applying",
                      trail=f'<span class="wipe" style="font-weight:700">{gap_of(g)} short</span>', link=False, slim=True)
                  for g in D.GROUPS if gap_of(g) > 0], list_=True)
     wanted = ', '.join(w[2] for w in WANTED)
-    card = Rows([Row('Looking for', wanted, trail=_act('Edit'), link=False), Row('Raid nights', gd.RECRUIT_NIGHTS, trail=_act('Edit'), link=False)],
+    card = Rows([Row('Looking for', wanted, trail=_act('Edit'), link=False), Row('Raid nights', gd.RECRUIT_NIGHTS, trail=_act('Edit'), link=False),
+                 Row('Play style, loot rules and language', recruit_terms(fixture('dense-recruit.json')), trail=_act('Edit'), link=False)],
                 open_=True)
     record = Rows([Row(f"{a['character']['name']} {a['status']}", f"{a['votes']['yes']} yes, {a['votes']['no']} no of {a['votes']['voters']} officers &middot; by {a['decided_by']['name']}",
                        link=False, slim=True) for a in decided], open_=True)
@@ -455,7 +470,7 @@ def applications() -> str:
             + Section('Recent decisions', record, panel=True))
     views = TabStrip(['Members', 'Applications'], 'Applications').replace('strip-tabs ph-tabs', 'strip-tabs', 1)
     hdr = PageHeader(gd.GUILD, '', ws_prims.Emblem('alliance', 56), meta=[band_facts(None)], tabs=TabStrip(gd.TABS, 'Roster') + views)
-    return build_page('Guild applications, dense', _view(hdr + Page('split', main, rail, panels=True)) + _ROLE_CSS + SWATCH_CSS, 'Guild',
+    return build_page('Guild applications, dense', _view(hdr + Page('split', main, rail, panels=True)) + _ROLE_CSS + PARSE_CSS + APPS_CSS, 'Guild',
                       VIEW_OFFICER)
 
 
@@ -488,37 +503,6 @@ def recruit() -> str:
 
 
 # ---- Settings
-def seat_rows(view: dict) -> str:
-    """The plan's Premium seats (GuildSeats): a held seat movable now, the open seats with Give seat."""
-    out = []
-    for seat in view['seats']:
-        if seat['holder'] is None:
-            who = '<span class="sp-empty" aria-hidden="true"></span><span class="t-small" style="font-size:14px">Open seat</span>'
-            give = _act('Give seat', small=False).replace('<button ', '<button aria-expanded="false" ', 1)
-            out.append(f'<li class="sp-seat"><div class="sp-who">{who}</div><div></div><span>{give}</span></li>')
-            continue
-        h = seat['holder']
-        who = (f'{crest_img(h["class"], 32).replace("<img ", "<img aria-hidden=\"true\" ", 1)}<div><b style="color:{C[h["class"]]}">{h["name"]}</b>'
-               f'<div class="t-small" style="font-size:12px">Given {WS.day(seat["given_at"])}</div></div>')
-        move = _act('Move seat', small=False).replace('<button ', '<button aria-expanded="false" ', 1)
-        out.append(f'<li class="sp-seat"><div class="sp-who">{who}</div>{WS.p("Can move now")}<span>{move}</span></li>')
-    return f'<ul class="sp-seats">{"".join(out)}</ul>'
-
-
-def plan_section(view: dict) -> str:
-    """GuildBillingSection: the founder Raid guild billed to the viewer, Manage billing, Who pays, the seats. One frame."""
-    plan = view['billing']
-    end = datetime.fromisoformat(plan['current_period_end'].replace('Z', '+00:00'))
-    renews = f"Renews {end.day - 1} {end:%b %Y} &middot; ${plan['amount_cents'] // 100} a year"
-    given = sum(1 for x in view['seats'] if x['holder'] is not None)
-    rows = Rows([Row(renews, trail=Tag('Founder'), link=False), Row('Billed to you.', link=False)], open_=True)
-    who = Rows([Row('Who pays', trail=_act('Transfer the plan'), link=False)], open_=True)
-    seats = (f'<div style="display:flex;flex-direction:column;gap:8px;padding-top:20px"><h3 class="sp-h3">Premium seats '
-             f'<span class="t-small" style="font-weight:400;font-size:13px">{given} of {len(view["seats"])} given</span></h3>{seat_rows(view)}</div>')
-    return Section('Guild plan', WS.body(rows + f'<div class="sp-btns" style="padding-bottom:12px">{_act("Manage billing")}</div>' + who + seats),
-                   meta='Raid guild', panel=True)
-
-
 def discord_bot_section(settings_view: dict) -> str:
     """GuildDiscordBot, installed: where raids post, the linked members, its three actions."""
     b = settings_view['discord']['bot']
@@ -546,6 +530,42 @@ def settings_facts(setup: dict) -> str:
     return f'<div style="padding-bottom:8px">{Rows(rows, list_=True)}</div>'
 
 
+def raider_ranks(ranks: dict) -> str:
+    """GuildRaiderRanks (a SettingsRow, open): the label and what it drives, the unset summary, a checkbox per synced rank
+    (lib/guild/raider-ranks.ts words) and the Save, idle until a tick changes."""
+    officer_max = ranks['officer_max_rank_index']
+    rows = []
+    for r in ranks['ranks']:
+        i = r['rank_index']
+        role = 'Guild master' if i == 0 else 'Officer' if i <= officer_max else ''
+        more = r['members'] - len(r['names'])
+        sub = f"{r['members']} on the roster &middot; {', '.join(r['names'])}" + (f'&nbsp;+{more}' if more > 0 else '')
+        title = f'Rank {i}' + (f'<span class="mute" style="font-weight:400"> &middot; {role}</span>' if role else '')
+        rows.append(f'<label class="rr-row"><input type="checkbox"><span class="rr-txt"><span class="strong" style="font-weight:600">{title}</span>'
+                    f'<span class="mute" style="font-size:13px">{sub}</span></span></label>')
+    return (f'<div class="rr"><span class="strong" style="font-weight:600">Raider ranks</span>'
+            f'<span class="mute" style="font-size:12px;line-height:16px">Ticked ranks count as raiders in the addon&rsquo;s Guild and Officer tabs.</span>'
+            f'<p class="strong" style="margin:0;padding-top:8px;font-size:14px;line-height:20px">Not set. The addon counts every level 60 as a raider.</p>'
+            f'<fieldset class="rr-list"><legend class="sp-sr">Counts as a raider</legend>{"".join(rows)}</fieldset>'
+            f'<div style="padding-top:8px">{_act("Save").replace("<button ", "<button disabled ", 1)}</div></div>')
+
+
+def header_section() -> str:
+    """GuildHeaderSettings, below the split at the page inset: the level I note, Choose a header and Save header, the tag form."""
+    choose = '<label class="btn sm" style="cursor:pointer">Choose a header<input class="sp-file" type="file" aria-label="Header image"></label>'
+    tag = (f'<form class="hs-tag"><label class="f"><span class="t-label">Guild tag</span><input class="field">'
+           f'<span class="t-small" style="font-size:12px">2 to 5 letters or digits, shown beside members&rsquo; names.</span></label>{_act("Save tag", submit=True)}</form>')
+    inner = (WS.p('These show once the guild reaches support level I.') + f'<div class="sp-btns" style="padding-top:0">{choose}'
+             f'{_act("Save header").replace("<button ", "<button disabled ", 1)}</div>' + tag)
+    return Section('Header and tag', f'<div style="display:flex;flex-direction:column;gap:12px">{inner}</div>', panel=True)
+
+
+RANKS_CSS = ('<style>.rr{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--line-soft)}'
+             '.rr-list{border:0;margin:0;padding:4px 0 0}.rr-row{display:flex;align-items:flex-start;gap:12px;padding:4px 0;font-size:14px;line-height:20px}'
+             '.rr-row input{margin-top:3px}.rr-txt{display:flex;flex-direction:column;min-width:0}'
+             '.hs-tag{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}.hs-tag .f{display:flex;flex-direction:column;width:280px}.hs-tag .field{height:36px}</style>')
+
+
 def members_section(settings_view: dict, setup: dict) -> str:
     holder = settings_view['claimed_by']
     claimed = (f'<p style="font-size:13px;line-height:20px;margin:0">Claimed by {crest_img(holder["class"], 20).replace("<img ", "<img aria-hidden=\"true\" ", 1)} '
@@ -555,28 +575,30 @@ def members_section(settings_view: dict, setup: dict) -> str:
               f'{WS.p(f"Made {WS.day(settings_view["invite"]["rotated_at"])} by <b style=\"color:{C[holder["class"]]}\">{holder["name"]}</b>.")}{_act("Make a new link")}</div>')
     rank = Row('Officer ranks', trail=f'<input class="field sp-in" type="number" aria-label="Officer ranks" value="{settings_view["officer_max_rank_index"]}" style="width:72px">'
                + _act('Save').replace('<button ', '<button disabled ', 1), link=False)
+    ranks = raider_ranks(setup['ranks'])
     vis = Row('Default report visibility', trail=f'<span style="display:inline-block;width:160px">{WS._select("Guild only")}</span>', link=False)
-    return Section('Members and access', WS.body(claimed + settings_facts(setup) + invite + Rows([rank, vis], open_=True)), panel=True)
+    return Section('Members and access', WS.body(claimed + settings_facts(setup) + invite + Rows([rank], open_=True) + ranks + Rows([vis], open_=True)), panel=True)
 
 
 def settings() -> str:
-    """The officer's Settings tab (GuildSettingsTab), the bot installed: the setup line naming the step left, the plan and Discord;
-    Members and access with the standing facts, then Records and crest. Drawn from dense-settings, dense-billing and dense-setup."""
-    settings_view, billing, setup = fixture('dense-settings.json'), fixture('dense-billing.json'), fixture('dense-setup.json')
+    """The officer's Settings tab (GuildSettingsTab), the bot installed: the setup line naming the step left, Discord; Members
+    and access with the standing facts and the raider ranks, then Records and crest; Header and tag under the split. Drawn from
+    dense-settings and dense-setup."""
+    settings_view, setup = fixture('dense-settings.json'), fixture('dense-setup.json')
     left = [SETUP_TITLES[x['key']] for x in setup['steps'] if x['state'] == 'todo'][:2]
     line = ' &middot; '.join(['Setup', f"{setup['done']} of {setup['total']} done", *left])
     notice = f'<div class="pc" style="padding-bottom:12px"><p class="notice neutral">{line} {Link("Continue setup &rsaquo;")}</p></div>'
-    main = plan_section(billing) + discord_bot_section(settings_view)
+    main = discord_bot_section(settings_view)
     rail = members_section(settings_view, setup) + WS.records_section(crest=True)
     hdr = head('Settings', True) + '<h2 class="sp-sr">Guild settings</h2>'
-    return build_page('Guild settings, dense', _view(hdr + notice + Page('split', main, rail, panels=True) + WS.NOTICE_LINE + WS._CSS) + _ROLE_CSS,
+    return build_page('Guild settings, dense', _view(hdr + notice + Page('split', main, rail, panels=True) + WS.NOTICE_LINE
+                                                       + f'<div class="pc" style="padding-top:var(--section-gap,64px)">{header_section()}</div>' + WS._CSS) + _ROLE_CSS + RANKS_CSS,
                       'Guild', VIEW_OFFICER)
 
 
 # lib/guild/setup-copy titles.
 SETUP_TITLES = {'officer_ranks': 'Officer ranks', 'discord_bot': 'Discord bot', 'recruiting': 'Recruiting', 'raid_schedule': 'Raid schedule',
-                'invite_link': 'Guild invite link', 'addon_sync': 'Addon and companion', 'report_visibility': 'Report visibility',
-                'linked_role': 'Discord linked role'}
+                'invite_link': 'Guild invite link', 'addon_sync': 'Addon and companion', 'report_visibility': 'Report visibility'}
 
 
 PAGES = {'web-guild-dense-raids': raids, 'web-guild-dense-planner': planner, 'web-guild-dense-raid-member': lambda: planner(False),

@@ -14,9 +14,9 @@ import guild_overview_fixtures as F
 import guild_states_fixtures as S
 from guild_data import ALLIANCE, C, GUILD, TABS
 import guild_data as gd
-from ws_guild2 import _view, ch, hdr, pad
+from ws_guild2 import NONE_DOWN, _view, ch, hdr, last_raid, pad, progression_line
 from ws_lib import REGION
-from ws_prims import (EmptyState, Button, Countdown, Emblem, FeedRow, Link, Notice, Page, PageHeader, Row, Rows, Section, TabStrip, Tally, build_page,
+from ws_prims import (Button, Countdown, Emblem, FactLine, FeedRow, Link, Notice, Page, PageHeader, Section, TabStrip, Tally, build_page,
                       crest_img, icon)
 
 RAIDS = [('Barrow Deeps', 'spell_shadow_raisedead'), ('Hyjal Summit', 'spell_nature_timestop'), ("Onyxia's Lair", 'inv_misc_head_dragon_black')]
@@ -31,8 +31,8 @@ STATES_CSS = '''
 .w1{display:flex;flex-direction:column;gap:16px}.w1 .spread{display:flex;flex-direction:column;gap:8px}
 .w1 .step{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.w1 .step p{margin:0;font-size:15px;line-height:24px}
 .w1 .step .go{display:flex;flex-wrap:wrap;align-items:center;gap:16px}.w1 .step .go .link{display:inline-flex;align-items:center;min-height:44px}
-.w1 .profs{margin:0;font-size:14px;line-height:20px;color:var(--muted)}.w1 .profs b{color:var(--strong);font-weight:600}
-.lvl{padding-top:12px;font-size:14px;line-height:20px;color:var(--text)}
+.w1 .profs{margin:0;font-size:13px;line-height:20px;color:var(--muted)}.w1 .profs b{color:var(--strong);font-weight:600}
+.lvl{padding-top:12px;margin-bottom:46px;font-size:14px;line-height:20px;color:var(--text)}
 .muted-line{margin:0;padding-top:12px;font-size:14px;line-height:20px;color:var(--muted)}.plate .muted-line{padding-top:0;font-size:13px}
 '''
 
@@ -94,7 +94,7 @@ def professions(levels: dict) -> str:
         names = sorted(holders[prof])
         more = len(names) - 3
         facts.append(f"{prof}: {', '.join(names[:3])}{f' +{more}' if more > 0 else ''}")
-    return f'<p class="profs"><b>Professions</b> {" &middot; ".join(facts)}</p>' if facts else ''
+    return f'<p class="profs"><b>Professions</b> {FactLine(facts)}</p>' if facts else ''
 
 
 def step(sentence: str, go: str) -> str:
@@ -120,18 +120,6 @@ def activity(feed: dict, now: str) -> str:
         name, rest = r['segments'][0], r['segments'][1]['text']
         rows += FeedRow(crest_img(r['crest'], 40), f'<b style="color:{C[name["class"]]}">{name["text"]}</b>{rest}', ago(r['at'], now), 'Your guild')
     return Section('Guild activity', f'<div>{rows}</div>', panel=True)
-
-
-def last_raid(progression: str, logged: bool) -> str:
-    if logged:
-        n = O.last_raid_counts()
-        row = Row(f'{O.ZONE_NAME} &middot; raid night', f"{F.day_label(O.LAST_RAID_AT)} &middot; 1 boss ({O.BOSS}) &middot; {n['kills']} kill &middot; {n['wipes']} wipe",
-                  trail='<span class="gold" style="font-weight:600">Report &rsaquo;</span>')
-        body = Rows([row], open_=True)
-    else:
-        body = EmptyState('No raid logged yet.', 'Get the companion')  # LastRaid.svelte: the companion fills it
-    return Section('Last raid', body, meta=progression, panel=True)
-
 
 
 def head(officer: bool, tabs: list[str] | None = None, raiders: int | None = gd.RAIDERS) -> str:
@@ -165,7 +153,7 @@ def low_level():
     go = Button('Level as Subtlety', primary=True, small=True)
     sentence = f'<span style="color:{C[cls]};font-weight:600">{name}</span> is level {S.LOW_LEVEL}, {60 - S.LOW_LEVEL} levels to 60.'
     main = raids_countdown(S.PRE_NOW) + week_one('Before raids open', levels, step(sentence, go)) + activity(S.pre_feed(), S.PRE_NOW)
-    rail = last_raid('No boss down this tier yet.', False)
+    rail = last_raid(NONE_DOWN, False)
     body = head(False) + leveling_line(name, S.LOW_LEVEL) + Page('split', main, rail, sticky_rail=True, panels=True)
     return page('Guild, low-level member', body, (name, cls, 'Subtlety Rogue &middot; 23'))
 
@@ -178,7 +166,7 @@ def no_raid():
     sentence = f'<span style="color:{C[cls]};font-weight:600">{name}</span> is level 60. Check your gear before the first raid.'
     main = (raids_countdown(S.OPEN_NOW) + week_one('Your first raid', levels, step(sentence, go), meta='Your first logged night starts the progression board.')
             + activity(S.open_feed(), S.OPEN_NOW))
-    rail = last_raid('No boss down this tier yet.', False)
+    rail = last_raid(NONE_DOWN, False)
     body = head(False) + Page('split', main, rail, sticky_rail=True, panels=True)
     return page('Guild, no raid yet', body, (name, cls, 'Holy Priest &middot; 60'))
 
@@ -186,7 +174,7 @@ def no_raid():
 def public():
     """A signed-in visitor in no guild: the recruiting line, the last raid, and the roster closed to them."""
     notice = Notice(f'{GUILD} is recruiting.', Link('See what they look for &rsaquo;'))
-    main = notice + last_raid('1 of 1 named bosses down: Onyxia.', True)
+    main = notice + last_raid(progression_line())
     gate = Section('Roster', '<p class="muted-line">Roster is for members of this guild. None of your characters is on it.</p>')
     body = head(True, tabs=['Overview', 'Raids', 'Progression'], raiders=None)
     body += Page('split', main, '', sticky_rail=False, panels=True) + f'<div class="pc" style="padding-top:61px">{gate}</div>'

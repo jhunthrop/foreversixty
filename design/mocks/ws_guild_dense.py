@@ -10,9 +10,9 @@ from statistics import median
 from zoneinfo import ZoneInfo
 
 import ws_prims
-from ws_prims import (Button, Figures, Link, Page, PageHeader, Row, Rows, Section, Segmented, SpellIcon, StatRow, StatTable, TabStrip,
+from ws_prims import (Button, Figures, Link, Page, PageHeader, Row, Rows, Section, Segmented, SignupSegmented, SpellIcon, StatRow, StatTable, TabStrip,
                       Emblem, build_page, crest_img, icon, write)
-from guild_data import C, TABS
+from guild_data import C, MEMBER_TABS, TABS
 import guild_data as gd
 import guild_dense_data as D
 import guild_dense_fixtures as F
@@ -26,7 +26,7 @@ ws_prims.PRIM_CSS += '''
 .st-r .nm .sub .m .btn{display:inline-flex;margin-top:6px}.fig .cap{border:0;padding:0;background:none;font-size:12px;color:var(--muted)}
 .fchip.done{border-color:transparent;color:var(--muted)}
 .st.dense .st-r{min-height:40px;padding:4px 16px}.st.dense .st-h{padding:10px 16px 8px}.st.dense .st-r .f{font-size:14px}
-.st.dense .st-r .nm b{font-size:14px;line-height:18px}.st.dense .st-r .nm .sub{font-size:12px;line-height:16px}
+.st.dense .st-r .nm b{font-size:14px;line-height:18px}.st.dense .st-r .nm .sub{font-size:12px;line-height:16px}.st.dense .st-r .nm .sub b{font-size:inherit;line-height:inherit}
 .st.dense .st-r.grp{min-height:34px;background:rgba(255,255,255,.03)}.st.dense .st-r.grp .nm b{font-size:13px;color:var(--muted)}
 .st-r.sel{background:var(--hover);box-shadow:inset 3px 0 0 var(--gold)}
 .st-r .f.kill,.st-r .f .kill{color:var(--kill)}.st-r .f.wipe,.st-r .f .wipe{color:var(--wipe)}.st-r .f .gold{color:var(--gold)}.st-r .f .mute{color:var(--muted);font-weight:400}
@@ -103,7 +103,7 @@ def last_night_raiders() -> list[D.Raider]:
 
 def head(active: str, officer: bool = True, answer: str = '') -> str:
     """The guild's head (Guild.svelte): crest, the band line, the answer slot, the role's tabs."""
-    shown = TABS if officer else [t for t in TABS if t != 'Settings']
+    shown = TABS if officer else MEMBER_TABS
     return PageHeader(gd.GUILD, '', Emblem('alliance', 64), meta=[band_facts(len(D.ROSTER))], answer=answer,
                       tabs=TabStrip(shown, active, tablist=True))
 
@@ -288,7 +288,7 @@ def your_week() -> str:
     me = D.BY_NAME[D.MEMBER]
     st = F.standing(D.MEMBER)
     you = Row(me.name, f'{me.spec} {me.cls.title()} &middot; Healer', lead=crest_img(me.cls, 36), title_color=C[me.cls],
-              trail=Segmented([(w, w == 'In') for w in ('In', 'Late', 'Bench', 'Out')], small=True), link=False)
+              trail=SignupSegmented('in', small=True), link=False)
     rank, of = healer_rank(me)
     won = D.items_won(me.name)
     figs = Figures([fig(str(me.ilvl), 'Item level', f"Holy Priest {['1st', '2nd', '3rd'][st['rank_by_item_level'] - 1]} of {st['same_spec_count']}"),

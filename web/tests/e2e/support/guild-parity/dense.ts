@@ -60,7 +60,6 @@ function answers(viewer: Viewer): ReadonlyArray<[RegExp, (url: URL) => string]> 
     [/^\/loot\/nights$/, () => 'dense-loot-nights.json'],
     [/^\/members\/[^/]+\/profile$/, () => 'dense-profile-member.json'],
     [/^\/settings$/, () => 'dense-settings.json'],
-    [/^\/billing$/, () => 'dense-billing.json'],
     [/^\/loot\/drops\/\d+\/candidates$/, (url) => `dense-loot-drop-${url.pathname.split('/').at(-2)}.json`],
   ];
 }

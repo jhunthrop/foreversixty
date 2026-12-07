@@ -32,17 +32,12 @@
     },
     {
       "key": "report_visibility",
-      "state": "done",
-      "marked": false
-    },
-    {
-      "key": "linked_role",
       "state": "todo",
       "marked": false
     }
   ],
-  "done": 7,
-  "total": 8,
+  "done": 6,
+  "total": 7,
   "finished": false,
   "plan": "raid_guild",
   "ranks": {

@@ -253,6 +253,13 @@ def Segmented(items: list[tuple[str, bool]], small: bool = False) -> str:
     return seg([(a, on, None, '') for a, on in items], 'sm' if small else '')
 
 
+def FactLine(facts: list[str]) -> str:
+    """guild/FactLine.svelte: each fact one nowrap piece carrying its own trailing dot, so a wrap moves whole facts."""
+    last = len(facts) - 1
+    return ' '.join(f'<span style="white-space:nowrap">{f}{"" if i == last else "<span class=muted>&nbsp;&middot;</span>"}</span>'
+                    for i, f in enumerate(facts))
+
+
 def EmptyState(message: str, action: str | None = None) -> str:
     """The shared empty line (ui/EmptyState.svelte, component audit cluster 10): a region whose data loaded with nothing in it,
     the muted sentence at 44 px and at most one gold link that leads to what would fill it."""
@@ -1536,7 +1543,7 @@ PRIM_CSS += '''
 .sgr{border-bottom:1px solid var(--line-soft);padding-top:12px;list-style:none}.sgr:last-child{border-bottom:0}
 .sgr .g{display:grid;grid-template-columns:minmax(180px,1fr) auto minmax(200px,1.4fr);align-items:center;gap:4px 16px;min-height:68px}
 .sgr .who{display:flex;gap:12px;align-items:center;min-width:0}.sgr .who p{margin:0}.sgr .nm{font:700 14px/20px var(--font-body)}.sgr .ws{font-size:12px;color:var(--muted)}
-.sgr .g.spec{grid-template-columns:minmax(180px,1fr) auto 220px minmax(200px,1.4fr)}
+.sgr .g.spec{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.sgr .g.spec>span{max-width:260px}
 .sgr input{height:44px;width:100%;min-width:0;border:1px solid var(--line-warm);border-radius:4px;background:var(--raised);color:var(--text);padding:0 12px;font-size:13px}
 .sgr .seg a{height:44px}
 '''

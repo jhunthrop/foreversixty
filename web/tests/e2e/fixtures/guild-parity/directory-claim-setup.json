@@ -34,15 +34,10 @@
       "key": "report_visibility",
       "state": "todo",
       "marked": false
-    },
-    {
-      "key": "linked_role",
-      "state": "todo",
-      "marked": false
     }
   ],
   "done": 1,
-  "total": 8,
+  "total": 7,
   "finished": false,
   "plan": "none",
   "ranks": {

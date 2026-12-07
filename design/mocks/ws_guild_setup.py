@@ -3,7 +3,7 @@ and the settings tab's way back to it. Composed only from ws_prims primitives; t
 ws_guild2.all_pages().
 
   setup                  right after the claim: the invite link made at claim time, every other step to do.
-  setup-mixed            later: five steps done, the linked role skipped, recruiting and the raid schedule to do.
+  setup-mixed            later: five steps done, recruiting and the raid schedule to do.
   claim-done             the claim page after a claim: the old Next buttons become a "Set up <guild>" panel and Start setup.
   settings-setup-row     the settings tab with one slim row at the top of the main column: Setup, 5 of 8 done, Continue setup.
 
@@ -37,7 +37,6 @@ PLANNED = 2
 RENEWS = '6 Jan 2027'
 INVITE_PASTE = f'Join {GUILD} on Forever Sixty and sign up for raids: {JOIN_LINK}'
 ADDON_PASTE = 'Get the Forever Sixty addon and companion so your gear and the roster sync: foreversixty.gg/setup'
-ROLE_PATH = 'Give Premium members a role in your server: Server Settings, Roles, the role, Links, Add requirement, Forever Sixty Premium.'
 BOT_LINE = 'Raid posts with In, Late, Bench and Out buttons, /raid, /signup, /bis and /char. Free.'
 
 FREE = ['The Discord bot and raid posts with sign-up buttons', 'Sign-ups and attendance from them', 'The recruiting channel',
@@ -53,7 +52,6 @@ STATE_GLYPH = {DONE: '&#10003;', SKIPPED: '&#8211;'}
 _CSS = '''<style>
 .gs .row{align-items:start}.gs .row>span:first-child{padding-top:1px}
 .gs .row .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.gs .row .ttl .gs-opt{font:400 13px/20px var(--font-body);color:var(--muted)}
 .gs .row .ttl .gs-fact{font:400 14px/20px var(--font-body);color:var(--muted)}
 .gs .row .sub{font-size:14px;line-height:20px;margin-top:4px}
 .gs .row .trail{align-self:start;min-height:28px}
@@ -100,7 +98,6 @@ class Step:
     facts: str = ''
     controls: str = ''
     done_facts: str = ''
-    optional: bool = False
 
 
 def mark(n: int, state: str, xs: bool = False) -> str:
@@ -131,11 +128,10 @@ def ctl(html: str) -> str:
 
 def step_row(s: Step) -> str:
     tag = Tag(*STATE_TAG[s.state])
-    opt = '<span class="gs-opt">Optional</span>' if s.optional else ''
     if s.state == TODO:
-        return Row(f'{s.title}{opt}{tag}', s.facts, lead=mark(s.n, s.state), trail=quiet('Skip'), link=False, foot=s.controls)
+        return Row(f'{s.title}{tag}', s.facts, lead=mark(s.n, s.state), trail=quiet('Skip'), link=False, foot=s.controls)
     line = fact(s.done_facts) if s.state == DONE and s.done_facts else ''
-    row = Row(f'{s.title}{opt}{tag}{line}', lead=mark(s.n, s.state), trail=quiet('Change' if s.state == DONE else 'Undo'), link=False)
+    row = Row(f'{s.title}{tag}{line}', lead=mark(s.n, s.state), trail=quiet('Change' if s.state == DONE else 'Undo'), link=False)
     return row.replace('class="row', 'class="row gs-one', 1)
 
 
@@ -194,18 +190,14 @@ def visibility_step(state: str) -> Step:
     return Step(7, 'Report visibility', state, 'Raid reports are Public', controls, 'Public')
 
 
-def role_step(state: str) -> Step:
-    return Step(8, 'Discord linked role', state, ROLE_PATH, ctl(_act('Done', small=False)), 'Premium role linked', optional=True)
-
-
 def fresh_steps() -> list[Step]:
     return [ranks_step(TODO), bot_step(TODO), recruit_step(TODO, False), schedule_step(TODO, False), invite_step(DONE), addon_step(TODO),
-            visibility_step(TODO), role_step(TODO)]
+            visibility_step(TODO)]
 
 
 def mixed_steps() -> list[Step]:
     return [ranks_step(DONE), bot_step(DONE), recruit_step(TODO, True), schedule_step(TODO, True), invite_step(DONE), addon_step(DONE),
-            visibility_step(DONE), role_step(SKIPPED)]
+            visibility_step(DONE)]
 
 
 def count(steps: list[Step], state: str) -> int:

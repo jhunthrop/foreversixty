@@ -90,7 +90,7 @@ def claim_settings() -> dict:
             'invite': {'rotated_at': None, 'url': None, 'made_by': None}}
 
 
-SETUP_KEYS = ['officer_ranks', 'discord_bot', 'recruiting', 'raid_schedule', 'invite_link', 'addon_sync', 'report_visibility', 'linked_role']
+SETUP_KEYS = ['officer_ranks', 'discord_bot', 'recruiting', 'raid_schedule', 'invite_link', 'addon_sync', 'report_visibility']
 
 
 def claim_setup() -> dict:
@@ -105,11 +105,22 @@ def claim_setup() -> dict:
             'sync': {'synced': 0, 'accounts': gd.RAIDERS, 'window_days': 14, 'missing': []}, 'visibility': 'guild', 'readiness': None}
 
 
+def recruiting() -> dict:
+    """GET /v1/guilds/recruiting: the directory with no recruiting guild, so the landing draws its empty list."""
+    return {'guilds': [], 'featured': [], 'total': 0, 'page': 1}
+
+
+def featured() -> dict:
+    """GET /v1/guilds/featured: no supported guild to feature."""
+    return {'guilds': []}
+
+
 def fixtures() -> dict[str, object]:
     """File name to JSON body."""
     return {'directory-rankings.json': rankings(), 'directory-me-in.json': me_in(), 'directory-me-join.json': me_join(),
             'directory-invite.json': invite_peek(), 'directory-me-claim.json': me_claim(), 'directory-claim-settings.json': claim_settings(),
-            'directory-claim-setup.json': claim_setup()}
+            'directory-claim-setup.json': claim_setup(),
+            'directory-recruiting.json': recruiting(), 'directory-featured.json': featured()}
 
 
 def writer(write) -> list[Path]:
