@@ -742,6 +742,7 @@ func serve(log *slog.Logger) error {
 	wireCreators(creatorsWiring{cfg: cfg, pool: pool, deps: &deps, accounts: accounts,
 		authenticator: authenticator, log: log})
 	wireSupport(cfg, pool, &deps, log)
+	wireLfg(cfg, pool, publisher, &deps, log)
 	srv := &http.Server{
 		Addr:              net.JoinHostPort(cfg.ListenHost, cfg.Port),
 		Handler:           server.NewRouter(deps),

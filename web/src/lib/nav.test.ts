@@ -25,7 +25,10 @@ describe('side nav model', () => {
       ['Your reports', '/reports'],
       ['Rankings', '/rankings'],
     ]);
-    expect(pairs(guilds.doors)).toEqual([['Recruiting guilds', '/guild']]);
+    expect(pairs(guilds.doors)).toEqual([
+      ['Recruiting guilds', '/guild'],
+      ['Looking for guild', '/looking-for-guild'],
+    ]);
     expect(pairs(NAV_FOOTER)).toEqual([
       ['Get set up', '/setup'],
       ['Account', '/account'],

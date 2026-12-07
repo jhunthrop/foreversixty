@@ -25,6 +25,7 @@
     ICON_MANAGE,
     ICON_PASTE_EXPORT,
     ICON_RANKINGS,
+    ICON_SEARCH,
     ICON_SEND,
     ICON_SETUP,
     ICON_SIGN_OUT,
@@ -46,6 +47,7 @@
     addon: ICON_DOWNLOAD,
     profile: ICON_CHARACTER,
     account: ICON_MANAGE,
+    lfg: ICON_SEARCH,
     setUp: ICON_SETUP,
     creator: ICON_RANKINGS,
     requests: ICON_SEND,
@@ -229,6 +231,13 @@
       <span class="csel-tile">{@render glyph(TILE_ICONS.account)}</span>
       <span class="csel-arow-text">
         <span class="csel-arow-title">{words.account}</span>
+      </span>
+      {@render chevron()}
+    </a>
+    <a class="csel-arow" href={words.lfgHref} data-testid="selector-row-lfg">
+      <span class="csel-tile">{@render glyph(TILE_ICONS.lfg)}</span>
+      <span class="csel-arow-text">
+        <span class="csel-arow-title">{words.lfg}</span>
       </span>
       {@render chevron()}
     </a>

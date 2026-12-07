@@ -5984,6 +5984,59 @@ components:
         featured: { type: array, items: { $ref: '#/components/schemas/DirectoryGuild' } }
         total: { type: integer }
         page: { type: integer }
+    LfgListing:
+      type: object
+      description: A player's Looking for guild listing for one character (owner view).
+      required: [character_key, role, spec, availability, timezone, note, language, play_style, email_matches, updated_at, expires_at]
+      properties:
+        character_key: { type: string }
+        role: { type: string, enum: [tank, healer, damage] }
+        spec: { type: [string, 'null'] }
+        availability: { type: array, maxItems: 7, items: { $ref: '#/components/schemas/RecruitSlot' } }
+        timezone: { type: string, description: The IANA zone the availability is in. }
+        note: { type: string, maxLength: 300 }
+        language: { type: string }
+        play_style: { type: [string, 'null'], enum: [casual, semi_hardcore, hardcore, null] }
+        email_matches: { type: boolean }
+        updated_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+    LfgListingInput:
+      type: object
+      required: [role]
+      properties:
+        role: { type: string, enum: [tank, healer, damage] }
+        spec: { type: [string, 'null'] }
+        availability: { type: array, maxItems: 7, items: { $ref: '#/components/schemas/RecruitSlot' } }
+        timezone: { type: string }
+        note: { type: string, maxLength: 300 }
+        language: { type: string }
+        play_style: { type: [string, 'null'] }
+        email_matches: { type: boolean }
+    LfgPlayer:
+      type: object
+      description: One Looking for guild row; availability_local is in the viewer's tz.
+      required: [character, role, availability_local, note, language, play_style, updated_at]
+      properties:
+        character:
+          type: object
+          required: [key, name, class, spec, level, faction, region, ruleset, path, item_level]
+          properties:
+            key: { type: string }
+            name: { type: string }
+            class: { type: string }
+            spec: { type: [string, 'null'] }
+            level: { type: [integer, 'null'] }
+            faction: { type: [string, 'null'] }
+            region: { type: string }
+            ruleset: { type: string }
+            path: { type: string }
+            item_level: { type: [integer, 'null'] }
+        role: { type: string }
+        availability_local: { type: array, items: { $ref: '#/components/schemas/RecruitSlot' } }
+        note: { type: string }
+        language: { type: string }
+        play_style: { type: [string, 'null'] }
+        updated_at: { type: string, format: date-time }
     DirectoryGuild:
       type: object
       description: >-
@@ -8538,6 +8591,169 @@ paths:
         '404':
           description: "not_found"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/lfg:
+    get:
+      operationId: listLookingForGuild
+      summary: Looking for guild, the players who want a guild (public)
+      description: >-
+        Live listings (unexpired, the character still its lister's), newest first, filtered by
+        role, class, spec, faction, region, ruleset, language and play_style, and by days, after
+        and before in the viewer's tz (a listing with no availability is never dropped by them).
+        invite_from is the signed-in viewer's recruiting guilds as an officer, empty otherwise, so
+        the answer is never cached. 422 invalid naming the parameter.
+      x-authenticated: false
+      parameters:
+        - { name: role, in: query, schema: { type: string, enum: [tank, healer, damage] } }
+        - { name: class, in: query, schema: { type: string } }
+        - { name: spec, in: query, schema: { type: string } }
+        - { name: faction, in: query, schema: { type: string, enum: [alliance, horde] } }
+        - { name: region, in: query, schema: { type: string } }
+        - { name: ruleset, in: query, schema: { type: string } }
+        - { name: days, in: query, schema: { type: string }, description: Comma list of 0 (Sunday) to 6. }
+        - { name: after, in: query, schema: { type: string } }
+        - { name: before, in: query, schema: { type: string } }
+        - { name: tz, in: query, schema: { type: string } }
+        - { name: language, in: query, schema: { type: string } }
+        - { name: play_style, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 48 } }
+      responses:
+        '200':
+          description: "One page of players"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [players, total, page, invite_from]
+                        properties:
+                          players: { type: array, items: { $ref: '#/components/schemas/LfgPlayer' } }
+                          total: { type: integer }
+                          page: { type: integer }
+                          invite_from:
+                            type: array
+                            items: { type: object, required: [guild_id, name], properties: { guild_id: { type: integer }, name: { type: string } } }
+        '422':
+          description: "invalid, with the parameter"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/lfg/unsubscribe:
+    get:
+      operationId: unsubscribeMatchEmails
+      summary: The match emails' one-click unsubscribe (no sign-in)
+      description: >-
+        Clears email_matches on every listing of the token's player, then 303 to
+        /looking-for-guild?emails=off on the site. A token that is not one the server issued is
+        400 bad_token.
+      x-authenticated: false
+      parameters:
+        - { name: token, in: query, required: true, schema: { type: string } }
+      responses:
+        '303': { description: "Unsubscribed; to the site" }
+        '400': { description: "bad_token", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/me/lfg:
+    get:
+      operationId: myLookingForGuild
+      summary: The account's own listings, expired ones included, and whether match emails can be on
+      x-authenticated: true
+      responses:
+        '200':
+          description: "The account's listings"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [listings, email_verified]
+                        properties:
+                          listings: { type: array, items: { $ref: '#/components/schemas/LfgListing' } }
+                          email_verified: { type: boolean }
+        '401': { description: "Not signed in", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/characters/{region}/{ruleset}/{name}/lfg:
+    parameters:
+      - { name: region, in: path, required: true, schema: { type: string } }
+      - { name: ruleset, in: path, required: true, schema: { type: string } }
+      - { name: name, in: path, required: true, schema: { type: string } }
+    put:
+      operationId: putLookingForGuild
+      summary: Switch the character's listing on or change it (owner only)
+      description: >-
+        Starts the listing's 30 days again. 403 forbidden for another account's character, 422
+        invalid naming the field (a note over 300 characters, a spec of another class), 422
+        no_verified_email when email_matches is on without an email on the account.
+      x-authenticated: true
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/LfgListingInput' } } }
+      responses:
+        '200':
+          description: "The stored listing"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties: { data: { $ref: '#/components/schemas/LfgListing' } }
+        '403': { description: "Not your character", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '422': { description: "invalid or no_verified_email", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    delete:
+      operationId: deleteLookingForGuild
+      summary: Switch the listing off; the row is deleted
+      x-authenticated: true
+      responses:
+        '200': { description: "Off", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '403': { description: "Not your character", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/characters/{region}/{ruleset}/{name}/lfg/refresh:
+    parameters:
+      - { name: region, in: path, required: true, schema: { type: string } }
+      - { name: ruleset, in: path, required: true, schema: { type: string } }
+      - { name: name, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: refreshLookingForGuild
+      summary: Start the listing's 30 days again (one click)
+      x-authenticated: true
+      responses:
+        '200':
+          description: "The refreshed listing"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties: { data: { $ref: '#/components/schemas/LfgListing' } }
+        '404': { description: "No listing", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/guilds/{id}/lfg-invites:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      operationId: inviteToApply
+      summary: An officer invites a listed player to apply
+      description: >-
+        For a verified officer or leader of a recruiting guild (403 otherwise). The player hears
+        through the events router (lfg.invite) with a link to the guild's recruit page. 404 when
+        the character has no live listing, 409 already_invited inside 30 days, 429 invite_budget
+        past 20 invites in the guild's UTC day.
+      x-authenticated: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [character_key], properties: { character_key: { type: string } } }
+      responses:
+        '201': { description: "Invited", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '403': { description: "Not an officer of a recruiting guild", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '404': { description: "Not looking", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '409': { description: "already_invited", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '429': { description: "invite_budget", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/search:
     get:
       operationId: searchGuilds

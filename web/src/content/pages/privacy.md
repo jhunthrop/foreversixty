@@ -23,6 +23,27 @@ which of our links, if any, an account first arrived from.
 Anything sourced from Blizzard's Developer API is kept for at most thirty days, per
 Blizzard's own Developer API Terms of Use, and is never sold or placed behind a paywall.
 
+## Looking for guild
+
+Looking for guild is off until you switch it on for a character. While it is on, anyone can see
+that character on the Looking for guild page with its class, spec, level, faction and realm
+type, and the role, raid days and hours, note, language and play style you entered. Switch it
+off and the listing is deleted at once; a listing you do not refresh is hidden after 30 days.
+Removing a character from the directory removes its listing too.
+
+Officers of recruiting guilds can invite a listed character to apply. The invite reaches you
+the way your notification settings say, and we keep a record of which guild invited which
+character and when.
+
+Guilds at support level II and III get the Recruitment Radar: once a day the bot posts a few
+listed players who fit the guild to its officers' recruiting channel on Discord, with what the
+listing shows. We keep a record of who was shown to which guild so no one is shown twice in a
+month.
+
+Match emails are a separate switch, only for an account with an email address on file. With it
+on, we email you at most once a week with up to three recruiting guilds that fit. Every email
+has a link that switches them off in one click.
+
 ## Stripe
 
 Stripe pays creators in the creator program through Stripe Connect. The payout account is set

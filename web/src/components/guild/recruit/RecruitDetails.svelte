@@ -6,6 +6,7 @@
 <script lang="ts">
   import type { CardDraft } from '../../../lib/guild/applications-view';
   import {
+    HALF_HOURS,
     LANGUAGES,
     LOOT_RULES,
     PLAY_STYLES,
@@ -23,10 +24,6 @@
   let { draft = $bindable() }: { draft: CardDraft } = $props();
 
   const NONE = { value: '', label: copy.card.notSet };
-  const HALF_HOURS = Array.from({ length: 48 }, (_, i) => {
-    const clock = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 === 0 ? '00' : '30'}`;
-    return { value: clock, label: clock };
-  });
   const languages = LANGUAGES.map((code) => ({ value: code, label: languageName(code) }));
   const chips = $derived(
     WEEK.map((day) => ({ id: String(day), label: dayShort(day), on: draft.raidDays.includes(day) })),

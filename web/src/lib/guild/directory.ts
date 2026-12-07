@@ -49,6 +49,12 @@ export const WEEK = [1, 2, 3, 4, 5, 6, 0] as const;
 const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 const DAY_LETTER = ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as const;
 
+/** Every half hour of a day as a select's options ("00:00" to "23:30"), for raid and play hours. */
+export const HALF_HOURS: Option[] = Array.from({ length: 48 }, (_, i) => {
+  const clock = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 === 0 ? '00' : '30'}`;
+  return { value: clock, label: clock };
+});
+
 export function dayShort(day: number): string {
   return DAY_SHORT[day] ?? '';
 }

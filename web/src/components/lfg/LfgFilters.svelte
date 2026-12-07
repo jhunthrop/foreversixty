@@ -1,0 +1,100 @@
+<!-- web/src/components/lfg/LfgFilters.svelte -->
+<!-- The Looking for guild filters (design/mocks/leftnav, Looking for guild): realm, faction, role,
+     class, the days the viewer's guild raids (day chips, the viewer's own clock), play style and
+     language. The same URL shape and option tables as the Recruiting guilds filters; the parent
+     owns the state and every change answers new filters back at page 1. -->
+<script lang="ts">
+  import { REGIONS, RULESETS } from '../../lib/characters';
+  import {
+    EMPTY_FILTERS,
+    LANGUAGES,
+    PLAY_STYLES,
+    ROLES,
+    WEEK,
+    dayShort,
+    hasFilters,
+    languageName,
+    type DirectoryFilters,
+  } from '../../lib/guild/directory';
+  import { classDisplayName } from '../../lib/sim/spec-label';
+  import { CLASS_SLUGS } from '../../lib/ui/primitives';
+  import { FIELD_LABEL } from '../../lib/ui/field';
+  import Button from '../ui/Button.svelte';
+  import Chips from '../ui/Chips.svelte';
+  import Select from '../ui/Select.svelte';
+
+  let { filters, onChange }: { filters: DirectoryFilters; onChange: (next: DirectoryFilters) => void } =
+    $props();
+
+  const ANY = { value: '', label: 'Any' };
+  type TextFilter = 'region' | 'ruleset' | 'faction' | 'role' | 'class' | 'playStyle' | 'language';
+  const fields: { key: TextFilter; label: string; options: { value: string; label: string }[] }[] = [
+    {
+      key: 'region',
+      label: 'Region',
+      options: [ANY, ...REGIONS.map((r) => ({ value: r, label: r.toUpperCase() }))],
+    },
+    {
+      key: 'ruleset',
+      label: 'Ruleset',
+      options: [ANY, ...RULESETS.map((r) => ({ value: r.id, label: r.label }))],
+    },
+    {
+      key: 'faction',
+      label: 'Faction',
+      options: [ANY, { value: 'alliance', label: 'Alliance' }, { value: 'horde', label: 'Horde' }],
+    },
+    { key: 'role', label: 'Role', options: [ANY, ...ROLES] },
+    {
+      key: 'class',
+      label: 'Class',
+      options: [ANY, ...CLASS_SLUGS.map((c) => ({ value: c, label: classDisplayName(c) }))],
+    },
+    { key: 'playStyle', label: 'Play style', options: [ANY, ...PLAY_STYLES] },
+    {
+      key: 'language',
+      label: 'Language',
+      options: [ANY, ...LANGUAGES.map((l) => ({ value: l, label: languageName(l) }))],
+    },
+  ];
+
+  const chips = $derived(
+    WEEK.map((day) => ({ id: String(day), label: dayShort(day), on: filters.days.includes(day) })),
+  );
+
+  function set(key: TextFilter, value: string): void {
+    onChange({ ...filters, [key]: value, page: 1 });
+  }
+
+  function toggleDay(id: string): void {
+    const day = Number(id);
+    const days = filters.days.includes(day) ? filters.days.filter((d) => d !== day) : [...filters.days, day];
+    onChange({ ...filters, days: days.sort((a, b) => a - b), page: 1 });
+  }
+</script>
+
+<div class="flex flex-col gap-3.5" data-testid="lfg-filters">
+  <div class="flex flex-col gap-[6px]">
+    <span class={FIELD_LABEL}>Can raid on</span>
+    <Chips {chips} label="Can raid on" onToggle={toggleDay} testid="lfg-days" />
+  </div>
+  {#each fields as field (field.key)}
+    <div class="flex flex-col gap-[6px]">
+      <label class={FIELD_LABEL} for={`lfg-${field.key}`}>{field.label}</label>
+      <Select
+        id={`lfg-${field.key}`}
+        size="compact"
+        options={field.options}
+        bind:value={() => filters[field.key], (value) => set(field.key, value)}
+      />
+    </div>
+  {/each}
+  {#if hasFilters(filters)}
+    <Button
+      size="sm"
+      tone="secondary"
+      onclick={() => onChange({ ...EMPTY_FILTERS, days: [] })}
+      testid="lfg-clear">Clear filters</Button
+    >
+  {/if}
+</div>

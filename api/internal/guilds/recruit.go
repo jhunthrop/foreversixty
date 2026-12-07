@@ -20,6 +20,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
 	"github.com/jhunthrop/foreversixty/api/internal/rating/presence"
+	"github.com/jhunthrop/foreversixty/api/internal/schedule"
 )
 
 const (
@@ -235,7 +236,7 @@ func (s *Store) recruitNights(ctx context.Context, guildID int64, f recruitField
 	// No raid planned: the weekly schedule stands in with its next few start times.
 	if len(out.Upcoming) == 0 && len(f.schedule) > 0 {
 		out.Upcoming = append(out.Upcoming,
-			slotStarts(f.schedule, guildLocation(f.timezone), time.Now(), recruitScheduleUpcoming)...)
+			schedule.Starts(f.schedule, guildLocation(f.timezone), time.Now(), recruitScheduleUpcoming)...)
 	}
 	return out, nil
 }

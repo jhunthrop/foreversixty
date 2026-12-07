@@ -1,0 +1,53 @@
+import { render } from 'svelte/server';
+import { describe, expect, it } from 'vitest';
+import type { LfgPlayer } from '../../lib/lfg';
+import PlayerCard from './PlayerCard.svelte';
+
+const player: LfgPlayer = {
+  character: {
+    key: 'us/normal/solenne',
+    name: 'Solenne',
+    class: 'priest',
+    spec: 'priest-holy',
+    level: 60,
+    faction: 'horde',
+    region: 'us',
+    ruleset: 'normal',
+    path: '/character/us/normal/solenne',
+    item_level: 62,
+  },
+  role: 'healer',
+  availability_local: [
+    { day: 3, start: '20:00', end: '23:00' },
+    { day: 4, start: '20:00', end: '23:00' },
+  ],
+  note: 'Raided Onyxia every week on my last server.',
+  language: 'en',
+  play_style: 'semi_hardcore',
+  updated_at: '2026-12-09T08:00:00Z',
+};
+
+const now = new Date('2026-12-09T12:00:00Z');
+
+function card(inviteFrom: { guild_id: number; name: string }[] = []): string {
+  return render(PlayerCard, { props: { player, inviteFrom, now, onInvite: async () => undefined } }).body;
+}
+
+describe('PlayerCard', () => {
+  it('shows crest, name, spec, level, availability in the viewer zone and the note', () => {
+    const body = card();
+    expect(body).toContain('/character/us/normal/solenne');
+    expect(body).toContain('Solenne');
+    expect(body).toContain('Holy Priest · Level 60 · Healer');
+    expect(body).toContain('Can raid Wed and Thu at 20:00 your time');
+    expect(body).toContain('Raided Onyxia every week on my last server.');
+    expect(body).toContain('Semi-hardcore');
+    expect(body).toContain('Active today');
+    expect(body).toMatch(/crest/i);
+  });
+
+  it('offers Invite to apply only to an officer of a recruiting guild', () => {
+    expect(card()).not.toContain('Invite to apply');
+    expect(card([{ guild_id: 7, name: 'Censored' }])).toContain('Invite to apply');
+  });
+});
