@@ -6,6 +6,7 @@
 // island reads the path at runtime and the Worker rewrites the head).
 import Base from '../../layouts/Base.astro';
 import GuildShell from '../GuildShell.svelte';
+import GuildLandingShell from '../GuildLandingShell.svelte';
 import { guildLandingCopy } from '../../lib/guild/copy';
 
 interface Props {
@@ -27,7 +28,7 @@ const description = landing
     tabindex="-1"
     class="guild-main flex flex-col gap-[22px] px-(--page-inset) pt-4 pb-10 md:gap-8 md:pt-0"
   >
-    {landing ? <GuildShell client:after-paint path={LANDING_PATH} /> : <GuildShell client:after-paint />}
+    {landing ? <GuildLandingShell client:after-paint /> : <GuildShell client:after-paint />}
   </main>
 </Base>
 

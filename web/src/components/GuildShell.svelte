@@ -3,9 +3,10 @@
      is the one place that picks which of the guild views to render, by reading the
      path -- passed as a prop so this is testable with svelte/server's render (which never
      sees `window`) and falling back to window.location.pathname at runtime, the same
-     pattern Guild.svelte's own `resolved` already uses. The guild page and the landing ship
-     with this island; the raid, settings, claim and join views are route-level chunks, each
-     held at its own loading height while it loads, with a retry if the chunk fails. -->
+     pattern Guild.svelte's own `resolved` already uses. The guild page ships with this island;
+     the raid, settings, claim and join views are route-level chunks, each held at its own
+     loading height while it loads, with a retry if the chunk fails. The bare /guild page is its
+     own island (GuildLandingShell); the landing here is a chunk too, for /guild/ alone. -->
 <script lang="ts">
   import {
     guildHref,
@@ -21,13 +22,12 @@
     parseGuildSetupPath,
   } from '../lib/characters';
   import { createLazyComponent, type LazyLoadState } from '../lib/report/lazy-component.svelte';
-  import { onCurrentCharacterSwitch } from '../lib/current-character-events';
   import Guild from './Guild.svelte';
-  import GuildLanding from './GuildLanding.svelte';
+  import GuildViewFrame from './guild/GuildViewFrame.svelte';
   import LoadError from './ui/LoadError.svelte';
   import Skeleton from './ui/Skeleton.svelte';
   import { GUILD_LOADING } from '../lib/guild/layout';
-  import { GUILD_BANDLESS_TOP, GUILD_VIEW_MIN, RAID_BAND_MIN } from '../lib/guild/raid-layout';
+  import { GUILD_BANDLESS_TOP, RAID_BAND_MIN } from '../lib/guild/raid-layout';
   import { guildClaimCopy, guildSettingsCopy } from '../lib/guild/copy';
   import { raidCopy } from '../lib/guild/raid-copy';
   import PageHeader from './ui/PageHeader.svelte';
@@ -44,6 +44,7 @@
   const recruitLazy = createLazyComponent(() => import('./guild/recruit/GuildRecruit.svelte'));
   const applicationsLazy = createLazyComponent(() => import('./guild/recruit/GuildApplications.svelte'));
   const profileLazy = createLazyComponent(() => import('./guild/recruit/GuildMemberProfile.svelte'));
+  const landingLazy = createLazyComponent(() => import('./GuildLanding.svelte'));
 
   let { path = null }: { path?: string | null } = $props();
 
@@ -59,19 +60,9 @@
   const memberPath = $derived(parseGuildMemberPath(resolvedPath));
   const guildPath = $derived(parseGuildPath(resolvedPath));
 
-  // Every guild view follows the header selector (character-selector/follow-page.ts): your guild
-  // moves to the new character's, a guild you looked up stays. The work loads on the first choice.
-  $effect(() =>
-    onCurrentCharacterSwitch((change) => {
-      void import('../lib/character-selector/follow-page-run').then(({ followGuildPage }) =>
-        followGuildPage(change),
-      );
-    }),
-  );
-
   $effect(() => {
-    if (isGuildLandingPath(resolvedPath)) return;
-    if (claimPath !== null) claimLazy.load();
+    if (isGuildLandingPath(resolvedPath)) landingLazy.load();
+    else if (claimPath !== null) claimLazy.load();
     else if (settingsPath !== null) settingsLazy.load();
     else if (setupPath !== null) setupLazy.load();
     else if (inviteToken !== null) joinLazy.load();
@@ -91,11 +82,13 @@
   {/if}
 {/snippet}
 
-<!-- One screen tall from the first paint (the server's markup), so the footer starts below the fold
-     and no view's growth moves it into or out of the viewport. The gap is main's own. -->
-<div class="flex flex-col gap-[22px] md:gap-8 {GUILD_VIEW_MIN}" data-testid="guild-view">
+<GuildViewFrame>
   {#if isGuildLandingPath(resolvedPath)}
-    <GuildLanding />
+    {#if landingLazy.current}
+      <landingLazy.current />
+    {:else}
+      {@render chunkPending(landingLazy, 'guild-landing-chunk', GUILD_VIEW_LOADING)}
+    {/if}
   {:else if claimPath !== null}
     {#if claimLazy.current}
       <claimLazy.current path={claimPath} />
@@ -174,4 +167,4 @@
   {:else}
     <Guild path={guildPath} />
   {/if}
-</div>
+</GuildViewFrame>

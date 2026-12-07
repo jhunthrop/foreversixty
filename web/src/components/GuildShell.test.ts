@@ -2,6 +2,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { GUILD_LOADING } from '../lib/guild/layout';
 import { GUILD_VIEW_MIN, RAID_BAND_MIN } from '../lib/guild/raid-layout';
+import GuildLandingShell from './GuildLandingShell.svelte';
 import GuildShell from './GuildShell.svelte';
 
 // Guild.svelte only reaches `status === 'ready'`/`'missing'` (and their testids) inside an
@@ -83,12 +84,21 @@ describe('GuildShell', () => {
     }
   });
 
-  it('renders the landing for the bare /guild path and /guild/', () => {
+  it('holds the landing chunk for /guild/ in the guild view frame, never the guild page', () => {
     for (const path of ['/guild', '/guild/']) {
       const { body } = render(GuildShell, { props: { path } });
-      expect(body).toContain('data-testid="guild-landing"');
+      expect(body).toContain('data-testid="guild-landing-chunk-skeleton"');
+      expect(body).toContain(GUILD_VIEW_MIN);
       expect(body).not.toContain('data-testid="guild-skeleton"');
     }
+  });
+
+  it('server-renders the whole landing in its own island for the bare /guild page', () => {
+    const { body } = render(GuildLandingShell, { props: {} });
+    expect(body).toContain('data-testid="guild-view"');
+    expect(body).toContain(GUILD_VIEW_MIN);
+    expect(body).toContain('data-testid="guild-landing"');
+    expect(body).toContain('data-testid="guild-directory"');
   });
 
   it('keeps the missing branch for a malformed address such as /guild/eu', () => {

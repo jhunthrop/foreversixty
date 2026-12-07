@@ -95,8 +95,8 @@ const BUDGETS = [
 // Rankings, Character and GuildShell are ordinary `client:load` Astro islands, not
 // standalone Vite builds, so Astro emits them under dist/_astro/ with a content hash in
 // the filename (e.g. Rankings.xBviRjNL.js) rather than the fixed name the two budgets
-// above match on. GuildShell is the client-side router guild.astro and
-// guild/[...path].astro mount (Task 11): it statically imports Guild, GuildClaim,
+// above match on. GuildShell is the client-side router the guild shell page mounts (Task 11;
+// the bare /guild page mounts GuildLandingShell since 2026-12-06): it statically imported Guild, GuildClaim,
 // GuildSettings and GuildJoin, so its chunk carries all four views' weight, not just the
 // one plain-guild page's -- still ~7 KB gzipped today, comfortably under budget. None of
 // their pages are in lighthouserc.json's collect.url, so nothing else in CI catches a
@@ -152,7 +152,20 @@ const PAGE_ISLAND_BUDGETS = [
   // +32 bytes (character directory review, 2026-11-14): 17,190 against 17,184 once the officer's Discord
   // pick mark became one shared component (guild/DiscordPickMark) on the raid roster, the Roster board
   // and the account table: its chunk name joins the shell's preload map; the shell itself is unchanged.
+  // Not raised for the 2026-12-06 workstream, which read 20,724 against this line (closure 128,380):
+  // the Recruiting guilds directory (Directory, its filters, the landing around it, ~4.7 KB gzipped)
+  // had made the /guild landing, which the shell imported statically, the bulk of the growth. The
+  // bare /guild page is now its own island (GuildLandingShell, below) and the shell's /guild/ branch
+  // loads the landing as a chunk; the fixture build reads 15,837 (closure 103,081), the real-data
+  // build 15,849 (103,100).
   { component: 'GuildShell', limitBytes: 16 * 1024 + 832, closureLimitBytes: 141532 },
+  // The bare /guild page's own island (2026-12-06): the landing with the Recruiting guilds directory
+  // in GuildViewFrame, server-rendered whole. The entry is the frame alone (220 bytes gzipped on the
+  // fixture build) because the landing is a chunk GuildShell's /guild/ branch also loads; 6 KB holds
+  // the landing inlining back here (~5 KB) if that branch ever goes. The closure carries the landing,
+  // measured 92,994 on the fixture build and 96,244 on the deploy's real-data build, with the usual
+  // ~2% slack over the larger.
+  { component: 'GuildLandingShell', limitBytes: 6 * 1024, closureLimitBytes: 98200 },
   // Lane bis-tooltip-host (2026-09-29): one BisTooltipHost per /bis/<class>/<spec> page
   // replaces roughly 840 per-row ItemHover islands with delegated document-level listeners
   // plus the same lazy-loaded ItemTooltip.svelte panel ItemHover already used -- no data,
