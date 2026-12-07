@@ -77,35 +77,37 @@ const currentOf = (door: NavDoor): 'page' | undefined => (isCurrent(door, path) 
     />
     <kbd aria-hidden="true">{copy.slashKey}</kbd>
     <div class="typeahead" data-typeahead>
-      <ul id={`${SEARCH_ID}-listbox`} class="typeahead-list ui-overlay" data-kind="menu" role="listbox" hidden />
+      <ul
+        id={`${SEARCH_ID}-listbox`}
+        class="typeahead-list ui-overlay"
+        data-kind="menu"
+        role="listbox"
+        hidden
+      />
     </div>
     <p id={`${SEARCH_ID}-status`} class="find-status" role="status"></p>
   </form>
   <nav id="primary-nav" aria-label="Primary" data-testid="primary-nav">
-    {
-      NAV_SECTIONS.map((section) => (
-        <div class="grp" data-section={section.id}>
-          {section.label !== undefined && <h2 class="grp-h">{section.label}</h2>}
-          {section.doors.map((door) => (
-            <a href={door.href} class="door" aria-current={currentOf(door)}>
-              <Icon icon={UI_ICONS[door.icon]} size={DOOR_ICON_PX} />
-              <span class="door-label">{door.label}</span>
-            </a>
-          ))}
-          {section.id === 'guilds' && <slot name="guild" />}
-        </div>
-      ))
-    }
+    {NAV_SECTIONS.map((section) => (
+      <div class="grp" data-section={section.id}>
+        {section.label !== undefined && <h2 class="grp-h">{section.label}</h2>}
+        {section.doors.map((door) => (
+          <a href={door.href} class="door" aria-current={currentOf(door)}>
+            <Icon icon={UI_ICONS[door.icon]} size={DOOR_ICON_PX} />
+            <span class="door-label">{door.label}</span>
+          </a>
+        ))}
+        {section.id === 'guilds' && <slot name="guild" />}
+      </div>
+    ))}
   </nav>
   <div class="foot">
-    {
-      NAV_FOOTER.map((door) => (
-        <a href={door.href} class="door" aria-current={currentOf(door)}>
-          <Icon icon={UI_ICONS[door.icon]} size={DOOR_ICON_PX} />
-          <span class="door-label">{door.label}</span>
-        </a>
-      ))
-    }
+    {NAV_FOOTER.map((door) => (
+      <a href={door.href} class="door" aria-current={currentOf(door)}>
+        <Icon icon={UI_ICONS[door.icon]} size={DOOR_ICON_PX} />
+        <span class="door-label">{door.label}</span>
+      </a>
+    ))}
   </div>
   <script>
     import { afterPaint } from '../../lib/after-paint';
@@ -113,9 +115,9 @@ const currentOf = (door: NavDoor): 'page' | undefined => (isCurrent(door, path) 
 
     // The lookup's wiring and the "/" key run after first paint (W.16: the module chain cost
     // LCP on every page); a lookup submitted before then is held and replayed.
-    const releases = [...document.querySelectorAll<HTMLFormElement>('[data-site-nav] form[data-character-search]')].map(
-      (form) => holdSubmitUntilWired(form),
-    );
+    const releases = [
+      ...document.querySelectorAll<HTMLFormElement>('[data-site-nav] form[data-character-search]'),
+    ].map((form) => holdSubmitUntilWired(form));
     afterPaint(() => {
       void import('../../lib/shell/nav-wiring').then((m) => {
         m.wireNav();

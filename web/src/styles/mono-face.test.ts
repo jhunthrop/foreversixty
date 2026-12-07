@@ -14,7 +14,8 @@ const STYLED_EXTENSIONS = new Set(['.astro', '.svelte', '.ts', '.css']);
 
 /** Every place the code face may appear, with what it sets. */
 const ALLOWED = new Map<string, number>([
-  ['styles/nav.css', 2], // the header export paste box and the search box's "/" key hint
+  ['styles/nav.css', 1], // the header export paste box
+  ['styles/shell.css', 1], // the shell's search box "/" key hint
   ['components/Guild.svelte', 1], // <code> a guild address
   ['components/Upload.svelte', 3], // WoWCombatLog.txt in both drop zones, the chosen file name
   ['components/AddonPasteBox.svelte', 1], // the addon export paste box

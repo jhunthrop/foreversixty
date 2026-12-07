@@ -58,7 +58,14 @@ describe('NavGuild', () => {
   it('shows a member six pages without Settings, the guild door first', () => {
     const doc = pages(MEMBER);
     expect(doc.querySelector('[data-testid="nav-guild-door"]')?.getAttribute('href')).toBe(GUILD);
-    expect(labels(doc)).toEqual(['Overview', 'Raid nights', 'Roster', 'Applications', 'Loot council', 'Readiness']);
+    expect(labels(doc)).toEqual([
+      'Overview',
+      'Raid nights',
+      'Roster',
+      'Applications',
+      'Loot council',
+      'Readiness',
+    ]);
     expect(doc.querySelector('[data-guild-page="raids"]')?.getAttribute('href')).toBe(`${GUILD}#raids`);
   });
 

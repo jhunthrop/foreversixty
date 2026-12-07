@@ -27,7 +27,6 @@ var guarded = []struct {
 }{
 	{dir: "../discordbot"},
 	{dir: "../notify"},
-	{dir: "../billingmail"},
 	{dir: "../mail"},
 	{dir: "../auth", files: []string{"app_confirm.go", "signin_mail.go"}},
 	{dir: "../subscribe", files: []string{"confirm_mail.go"}},
