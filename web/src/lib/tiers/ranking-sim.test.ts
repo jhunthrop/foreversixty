@@ -11,9 +11,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import RankRow from '../../components/ui/RankRow.svelte';
 import activeBuild from '../../data/active-build.json';
 import { bandEntry, loadBisFile, readSpecCatalog } from '../bis/load';
+import { bandReachesTrees } from '../bis/sim-link';
 import type { BisBand, BisFile, Faction } from '../bis/types';
 import { loadTalentFile } from '../guides/build-tree';
 import { classRows, raceRows } from '../planner/reference';
+import { indexTalents } from '../planner/rules';
 import { SLOTS, type Slot, type TalentFile } from '../planner/types';
 import { characterFromFs1, MAX_LEVEL, type SimCharacter } from '../sim/character';
 import { loadPresetSets, raidSetAt } from '../sim/preset-sets';
@@ -123,7 +125,7 @@ describe('View ranking sim reproduces the tier number', () => {
   const data = loadTierData();
   const dpsSpecs = readSpecCatalog().filter((entry) => isSimulatedSpec(entry.spec));
 
-  it('gives every published DPS spec a row with a sim link, and no tank or healer row one', () => {
+  it('gives every published DPS spec a row, a sim link where its trees reach the band, and no tank or healer row one', () => {
     for (const faction of FACTIONS) {
       const lists = data.lists[faction];
       expect(lists.dps.length).toBeGreaterThan(0);
@@ -132,7 +134,14 @@ describe('View ranking sim reproduces the tier number', () => {
         return file !== null && bandEntry(file, MAX_LEVEL, faction) !== undefined;
       });
       expect(lists.dps.map((row) => row.spec).sort()).toEqual(published.map((entry) => entry.spec).sort());
-      expect(lists.dps.every((row) => row.simHref !== undefined)).toBe(true);
+      // A band carried onto a client that renamed or removed its talents can be cut by the
+      // active trees until the ranking re-spends it; /sim would run another build, so no link.
+      for (const row of lists.dps) {
+        const band = bandEntry(loadBisFile(row.spec, BUILD)!, MAX_LEVEL, faction)!;
+        const reaches = bandReachesTrees(band, indexTalents(talentsFor(row.classSlug)));
+        expect(row.simHref !== undefined, `${faction} ${row.spec}: sim link`).toBe(reaches);
+      }
+      expect(lists.dps.some((row) => row.simHref !== undefined)).toBe(true);
       expect([...lists.tank, ...lists.healer].every((row) => row.simHref === undefined)).toBe(true);
     }
   });
@@ -141,7 +150,7 @@ describe('View ranking sim reproduces the tier number', () => {
     const escape = (href: string) => href.replaceAll('&', '&amp;');
     for (const faction of FACTIONS) {
       const rows = data.lists[faction].dps;
-      for (const row of rows) {
+      for (const row of rows.filter((entry) => entry.simHref !== undefined)) {
         const body = render(RankRow, { props: rankRowProps(row, rows) }).body;
         const simAnchor = new RegExp(
           `<a[^>]*href="${escapeRegExp(escape(row.simHref!))}"[^>]*data-testid="tier-number"`,
@@ -154,7 +163,7 @@ describe('View ranking sim reproduces the tier number', () => {
 
   for (const faction of FACTIONS) {
     it(`sends the ranker's request for every ${faction} DPS row`, () => {
-      for (const row of data.lists[faction].dps) {
+      for (const row of data.lists[faction].dps.filter((entry) => entry.simHref !== undefined)) {
         const file = loadBisFile(row.spec, BUILD)!;
         const band = bandEntry(file, MAX_LEVEL, faction)!;
         const label = `${row.spec} ${faction}`;

@@ -99,4 +99,12 @@ describe('rankingSimHrefFor', () => {
       rankingSimHrefFor(band({ preset: 'raid', spec: 'warrior-protection' }), index, 'b'),
     ).toBeUndefined();
   });
+
+  it('gives no link for a band its trees cut: /sim would run another build', () => {
+    // Flurry with nothing above it, as a carry onto a reshaped tree can leave a band.
+    expect(
+      rankingSimHrefFor(band({ preset: 'raid', talents: '0000000-5500001' }), index, 'b'),
+    ).toBeUndefined();
+    expect(rankingSimHrefFor(band({ preset: 'raid', talents: '0000000-5500000' }), index, 'b')).toBeDefined();
+  });
 });

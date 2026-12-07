@@ -52,6 +52,23 @@ function reachableTreeRanks(band: BisBand, index: TalentIndex): number[][] {
   return bandTreeRanksFrom(talentsString(index, order));
 }
 
+/** One tree's ranks with its trailing unranked talents dropped, so "55" and "5500000" compare equal. */
+function spentRanks(tree: readonly number[]): number[] {
+  const last = tree.findLastIndex((rank) => rank > 0);
+  return tree.slice(0, last + 1);
+}
+
+/**
+ * Whether `index`'s trees reach every point the band spends. A band carried onto a client that
+ * renamed or removed its talents (bis_carry.py re-keys by name and drops the rest) can be a gate
+ * short until the ranking re-spends it; its cut build is not the one the figure was ranked on.
+ */
+export function bandReachesTrees(band: BisBand, index: TalentIndex): boolean {
+  const reachable = reachableTreeRanks(band, index).map(spentRanks);
+  const spent = bandTreeRanksFrom(band.talents).map(spentRanks);
+  return JSON.stringify(reachable) === JSON.stringify(spent);
+}
+
 /** The band's whole set as one FS1 v2 code, over the class's talent trees `index`. */
 export function bandSimCode(band: BisBand, index: TalentIndex, dataBuild: string): string {
   const gearSlots = bandGearSlots(band);
@@ -84,18 +101,23 @@ export function rankingSimHref(band: BisBand, index: TalentIndex, dataBuild: str
 
 /**
  * Whether the simulator can rerun the band's published figure: the level 60 raid-ready band
- * of a damage spec. /sim's defaults at 60 are exactly that preset and the ranker's fight; a
- * bare band would run with the raid buffs on, a leveling band against another fight, and a
- * tank's damage taken or a healer's healing is not a number the browser sim produces
- * (RunControl runs damage specs only).
+ * of a damage spec whose talents the active trees reach. /sim's defaults at 60 are exactly that
+ * preset and the ranker's fight; a bare band would run with the raid buffs on, a leveling band
+ * against another fight, and a tank's damage taken or a healer's healing is not a number the
+ * browser sim produces (RunControl runs damage specs only). A band its trees cut
+ * (`bandReachesTrees`) would run another build, and /sim, naming the spec from the talents,
+ * can open it as another spec altogether.
  */
-export function reproducesOnSim(band: BisBand): boolean {
+export function reproducesOnSim(band: BisBand, index: TalentIndex): boolean {
   return (
-    isSimulatedSpec(band.spec) && presetOf(band) === RAID_PRESET && bandTopLevel(band.band) === MAX_LEVEL
+    isSimulatedSpec(band.spec) &&
+    presetOf(band) === RAID_PRESET &&
+    bandTopLevel(band.band) === MAX_LEVEL &&
+    bandReachesTrees(band, index)
   );
 }
 
 /** "View ranking sim" where the run reproduces the band's figure (`reproducesOnSim`), else `undefined`. */
 export function rankingSimHrefFor(band: BisBand, index: TalentIndex, dataBuild: string): string | undefined {
-  return reproducesOnSim(band) ? rankingSimHref(band, index, dataBuild) : undefined;
+  return reproducesOnSim(band, index) ? rankingSimHref(band, index, dataBuild) : undefined;
 }
