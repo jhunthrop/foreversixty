@@ -5,7 +5,12 @@
 // <surface>-<width>.png; the INDEX.md there lists each one. Run from web/ (see the config).
 import type { Page } from '@playwright/test';
 import { test } from '@playwright/test';
-import { buildMockHome, buildMockGuildPage, VIEWER_MEMBER, VIEWER_OFFICER } from '../../../src/fixtures/guild/mock-guild';
+import {
+  buildMockHome,
+  buildMockGuildPage,
+  VIEWER_MEMBER,
+  VIEWER_OFFICER,
+} from '../../../src/fixtures/guild/mock-guild';
 import { buildMockOfficerApplications } from '../../../src/fixtures/guild/mock-recruit';
 import { stubRecruit } from '../../e2e/support/guild-recruit';
 import {
@@ -44,10 +49,50 @@ const feedRow = (id: string, kind: string, tag: string, crest: string, segments:
   segments,
 });
 const FEED_ROWS = [
-  feedRow('1', 'guild_raid', 'your_guild', 'warrior', [{ text: 'Kraggor', style: 'name', class: 'warrior' }, { text: ' and Olympus XXVII cleared ' }, { text: "Onyxia's Lair", style: 'strong' }], '2026-12-06T04:10:00Z'),
-  feedRow('2', 'ranking_top', 'rankings', 'mage', [{ text: 'Pyrewisp', style: 'name', class: 'mage' }, { text: ' took the top Fire Mage parse on ' }, { text: 'Onyxia', style: 'strong' }], '2026-12-06T02:30:00Z'),
-  feedRow('3', 'log_upload', 'logs', 'priest', [{ text: 'Lightbrand', style: 'name', class: 'priest' }, { text: ' uploaded a log of ' }, { text: 'Onyxia', style: 'strong' }], '2026-12-05T23:50:00Z'),
-  feedRow('4', 'bis_change', 'best_in_slot', 'rogue', [{ text: 'Combat Rogue best in slot updated for level 60' }], '2026-12-05T20:00:00Z'),
+  feedRow(
+    '1',
+    'guild_raid',
+    'your_guild',
+    'warrior',
+    [
+      { text: 'Kraggor', style: 'name', class: 'warrior' },
+      { text: ' and Olympus XXVII cleared ' },
+      { text: "Onyxia's Lair", style: 'strong' },
+    ],
+    '2026-12-06T04:10:00Z',
+  ),
+  feedRow(
+    '2',
+    'ranking_top',
+    'rankings',
+    'mage',
+    [
+      { text: 'Pyrewisp', style: 'name', class: 'mage' },
+      { text: ' took the top Fire Mage parse on ' },
+      { text: 'Onyxia', style: 'strong' },
+    ],
+    '2026-12-06T02:30:00Z',
+  ),
+  feedRow(
+    '3',
+    'log_upload',
+    'logs',
+    'priest',
+    [
+      { text: 'Lightbrand', style: 'name', class: 'priest' },
+      { text: ' uploaded a log of ' },
+      { text: 'Onyxia', style: 'strong' },
+    ],
+    '2026-12-05T23:50:00Z',
+  ),
+  feedRow(
+    '4',
+    'bis_change',
+    'best_in_slot',
+    'rogue',
+    [{ text: 'Combat Rogue best in slot updated for level 60' }],
+    '2026-12-05T20:00:00Z',
+  ),
 ];
 
 const topGuild = (rank: number, name: string, value: number) => ({
@@ -85,7 +130,11 @@ async function overlayMe(page: Page, scene: Scene): Promise<void> {
   );
   await page.route(`**/v1/guilds/${fx.GUILD_ID}/support`, (route) =>
     scene.support === undefined || scene.support === null
-      ? route.fulfill({ status: 404, contentType: 'application/json', body: '{"ok":false,"data":null,"error":{"code":"not_found","message":"Not found."},"request_id":"r"}' })
+      ? route.fulfill({
+          status: 404,
+          contentType: 'application/json',
+          body: '{"ok":false,"data":null,"error":{"code":"not_found","message":"Not found."},"request_id":"r"}',
+        })
       : route.fulfill(envelope(scene.support)),
   );
 }
@@ -98,9 +147,7 @@ async function base(page: Page, scene: Scene): Promise<void> {
     await page.context().addCookies([{ name: 'fs_csrf', value: 'token', domain: 'localhost', path: '/' }]);
   }
   await overlayMe(page, scene);
-  await page.route('**/v1/rankings/guilds*', (route) =>
-    route.fulfill(envelope({ rows: TOP_GUILDS })),
-  );
+  await page.route('**/v1/rankings/guilds*', (route) => route.fulfill(envelope({ rows: TOP_GUILDS })));
   await page.route('**/v1/feed*', (route) => route.fulfill(envelope({ rows: FEED_ROWS, next_cursor: null })));
   await page.addInitScript(() => {
     const hide = document.createElement('style');
@@ -229,7 +276,9 @@ eachWidth('guild support tab, member who has boosted', PAIR, async (page, width)
 
 eachWidth('guild analytics tab, officer', PAIR, async (page, width) => {
   await memberGuild(page, fx.supportView(), 'officer');
-  await page.route(`**/v1/guilds/${fx.GUILD_ID}/analytics`, (route) => route.fulfill(envelope(fx.analytics())));
+  await page.route(`**/v1/guilds/${fx.GUILD_ID}/analytics`, (route) =>
+    route.fulfill(envelope(fx.analytics())),
+  );
   await open(page, width, `${fx.GUILD_URL}#analytics`);
   await page.getByTestId('guild-analytics').waitFor({ timeout: LOAD_MS });
   await shot(page, 'guild-analytics', width);

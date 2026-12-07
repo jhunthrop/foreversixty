@@ -62,7 +62,12 @@ export const MY_BOOST: NonNullable<SupportView['mine']> = {
 export type Viewer = 'officer' | 'member';
 
 const VIEWERS = {
-  officer: { name: 'Kraggor', cls: 'warrior', rank: 'leader', can: ['approve', 'remove', 'settings', 'award'] },
+  officer: {
+    name: 'Kraggor',
+    cls: 'warrior',
+    rank: 'leader',
+    can: ['approve', 'remove', 'settings', 'award'],
+  },
   member: { name: 'Zulmara', cls: 'hunter', rank: 'member', can: [] },
 } as const;
 
@@ -172,8 +177,12 @@ const LEVEL_III: DirectoryGuild[] = [
     loot: 'epgp',
     members: 112,
     header_url: FEATURED_ART[0],
-    pitch: 'Clearing every Tier 1 raid on a fixed three-night week. Flasks on the pull, parses reviewed Friday.',
-    wanted: [want('priest', 'priest-holy', 'Holy Priest', 'Two for the 40-man'), want('warrior', 'warrior-protection', 'Protection Warrior')],
+    pitch:
+      'Clearing every Tier 1 raid on a fixed three-night week. Flasks on the pull, parses reviewed Friday.',
+    wanted: [
+      want('priest', 'priest-holy', 'Holy Priest', 'Two for the 40-man'),
+      want('warrior', 'warrior-protection', 'Protection Warrior'),
+    ],
     schedule_local: [...WEEKNIGHTS, { day: 0, start: '19:00', end: '22:00' }],
   }),
   row({
@@ -185,7 +194,8 @@ const LEVEL_III: DirectoryGuild[] = [
     loot: 'soft_reserve',
     members: 96,
     header_url: FEATURED_ART[1],
-    pitch: 'Relaxed on pace, strict on prep. Soft reserve, a real loot sheet and a Discord that is never dead.',
+    pitch:
+      'Relaxed on pace, strict on prep. Soft reserve, a real loot sheet and a Discord that is never dead.',
     wanted: [want('mage', 'mage-fire', 'Fire Mage'), want('druid', 'druid-restoration', 'Restoration Druid')],
   }),
   row({
@@ -200,7 +210,10 @@ const LEVEL_III: DirectoryGuild[] = [
     members: 128,
     header_url: FEATURED_ART[2],
     pitch: 'Server-first attempts on every boss. Two raid teams, one roster, DKP with public standings.',
-    wanted: [want('rogue', 'rogue-combat', 'Combat Rogue'), want('warlock', 'warlock-destruction', 'Destruction Warlock')],
+    wanted: [
+      want('rogue', 'rogue-combat', 'Combat Rogue'),
+      want('warlock', 'warlock-destruction', 'Destruction Warlock'),
+    ],
   }),
 ];
 
@@ -214,7 +227,10 @@ const REST: DirectoryGuild[] = [
     members: 24,
     header_url: HEADER_ART,
     pitch: 'Two nights a week, flasks on every pull, loot by council with the numbers shown.',
-    wanted: [want('paladin', 'paladin-holy', 'Holy Paladin', 'Two for the heal rotation'), want('mage', null, null)],
+    wanted: [
+      want('paladin', 'paladin-holy', 'Holy Paladin', 'Two for the heal rotation'),
+      want('mage', null, null),
+    ],
   }),
   row({
     guild_id: 42,
@@ -239,7 +255,10 @@ const REST: DirectoryGuild[] = [
     loot: 'gdkp',
     members: 47,
     pitch: 'Newer guild, steady core. Looking for a second healer and any tank.',
-    wanted: [want('priest', 'priest-holy', 'Holy Priest'), want('warrior', 'warrior-protection', 'Protection Warrior')],
+    wanted: [
+      want('priest', 'priest-holy', 'Holy Priest'),
+      want('warrior', 'warrior-protection', 'Protection Warrior'),
+    ],
   }),
   row({
     guild_id: 44,
@@ -265,7 +284,12 @@ const REST: DirectoryGuild[] = [
 ];
 
 export function directory(): Directory {
-  return { guilds: [...LEVEL_III, ...REST], featured: LEVEL_III, total: LEVEL_III.length + REST.length, page: 1 };
+  return {
+    guilds: [...LEVEL_III, ...REST],
+    featured: LEVEL_III,
+    total: LEVEL_III.length + REST.length,
+    page: 1,
+  };
 }
 
 /** The home page's Featured places: level II and III guilds. */
@@ -310,12 +334,57 @@ function player(
 export function lfgPage(officer: boolean): LfgPage {
   return {
     players: [
-      player('Solenne', 'paladin', 'Holy', 'healer', 66, 'Healed Onyxia 40 times on my last guild. Want a raid that starts on time.', [2, 4, 0], 'semi_hardcore'),
-      player('Brannock', 'warrior', 'Protection', 'tank', 64, 'Main tank, 9k health raid-buffed. Will bring my own consumables.', [1, 3, 5], 'hardcore'),
-      player('Tessaly', 'mage', 'Fire', 'damage', 63, 'Fire mage, parsing 90+ on trash. Weekdays after 8 pm.', [2, 3, 4], 'semi_hardcore'),
-      player('Wulfric', 'rogue', 'Combat', 'damage', 61, 'Looking for a casual home. Can raid Sunday and one weeknight.', [0, 3], 'casual'),
+      player(
+        'Solenne',
+        'paladin',
+        'Holy',
+        'healer',
+        66,
+        'Healed Onyxia 40 times on my last guild. Want a raid that starts on time.',
+        [2, 4, 0],
+        'semi_hardcore',
+      ),
+      player(
+        'Brannock',
+        'warrior',
+        'Protection',
+        'tank',
+        64,
+        'Main tank, 9k health raid-buffed. Will bring my own consumables.',
+        [1, 3, 5],
+        'hardcore',
+      ),
+      player(
+        'Tessaly',
+        'mage',
+        'Fire',
+        'damage',
+        63,
+        'Fire mage, parsing 90+ on trash. Weekdays after 8 pm.',
+        [2, 3, 4],
+        'semi_hardcore',
+      ),
+      player(
+        'Wulfric',
+        'rogue',
+        'Combat',
+        'damage',
+        61,
+        'Looking for a casual home. Can raid Sunday and one weeknight.',
+        [0, 3],
+        'casual',
+      ),
       player('Maribeth', 'priest', 'Holy', 'healer', 65, '', [2, 4], 'semi_hardcore'),
-      player('Orrin', 'druid', 'Restoration', 'healer', 62, 'Resto druid, innervate on every call.', [1, 2, 4, 6], 'hardcore'),
+      player(
+        'Orrin',
+        'druid',
+        'Restoration',
+        'healer',
+        62,
+        'Resto druid, innervate on every call.',
+        [1, 2, 4, 6],
+        'hardcore',
+      ),
     ],
     total: 6,
     page: 1,
@@ -372,10 +441,38 @@ export function analytics(): GuildAnalytics {
     card_views: days.reduce((sum, d) => sum + d.card_views, 0),
     applications: 9,
     classes: [
-      { class: 'priest', viewers: 34, specs: [{ spec: 'priest-holy', viewers: 27 }, { spec: 'priest-shadow', viewers: 7 }] },
-      { class: 'warrior', viewers: 29, specs: [{ spec: 'warrior-protection', viewers: 18 }, { spec: 'warrior-fury', viewers: 11 }] },
-      { class: 'mage', viewers: 22, specs: [{ spec: 'mage-fire', viewers: 15 }, { spec: 'mage-frost', viewers: 7 }] },
-      { class: 'druid', viewers: 17, specs: [{ spec: 'druid-restoration', viewers: 12 }, { spec: 'druid-feral', viewers: 5 }] },
+      {
+        class: 'priest',
+        viewers: 34,
+        specs: [
+          { spec: 'priest-holy', viewers: 27 },
+          { spec: 'priest-shadow', viewers: 7 },
+        ],
+      },
+      {
+        class: 'warrior',
+        viewers: 29,
+        specs: [
+          { spec: 'warrior-protection', viewers: 18 },
+          { spec: 'warrior-fury', viewers: 11 },
+        ],
+      },
+      {
+        class: 'mage',
+        viewers: 22,
+        specs: [
+          { spec: 'mage-fire', viewers: 15 },
+          { spec: 'mage-frost', viewers: 7 },
+        ],
+      },
+      {
+        class: 'druid',
+        viewers: 17,
+        specs: [
+          { spec: 'druid-restoration', viewers: 12 },
+          { spec: 'druid-feral', viewers: 5 },
+        ],
+      },
       { class: 'rogue', viewers: 12, specs: [{ spec: 'rogue-combat', viewers: 12 }] },
     ],
     compare: { page_views: pageViews, median: 168, guilds: 18, region: 'us', ruleset: 'pvp' },
@@ -396,9 +493,30 @@ export function applicationThread(): ApplicationThread {
     closed: false,
     closes_at: null,
     messages: [
-      message(1, 'officer', 'Vexlash', true, 'Thanks for applying. Can you make Tuesday 8 pm server for a trial on Onyxia?', '2026-12-03T01:10:00Z'),
-      message(2, 'applicant', 'Ashenveil', false, 'Yes, Tuesday works. I have the fire resistance gear for the whelps and can main-heal or tank-heal.', '2026-12-03T02:45:00Z'),
-      message(3, 'officer', 'Vexlash', true, 'Good. Whisper me in game when you are in the raid group and I will send the invite.', '2026-12-03T14:20:00Z'),
+      message(
+        1,
+        'officer',
+        'Vexlash',
+        true,
+        'Thanks for applying. Can you make Tuesday 8 pm server for a trial on Onyxia?',
+        '2026-12-03T01:10:00Z',
+      ),
+      message(
+        2,
+        'applicant',
+        'Ashenveil',
+        false,
+        'Yes, Tuesday works. I have the fire resistance gear for the whelps and can main-heal or tank-heal.',
+        '2026-12-03T02:45:00Z',
+      ),
+      message(
+        3,
+        'officer',
+        'Vexlash',
+        true,
+        'Good. Whisper me in game when you are in the raid group and I will send the invite.',
+        '2026-12-03T14:20:00Z',
+      ),
     ],
   };
 }
