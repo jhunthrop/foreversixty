@@ -5839,6 +5839,27 @@ components:
                 report_id: { type: string }
                 fight_index: { type: integer }
             - { type: "null" }
+    ApplicationMessage:
+      type: object
+      required: [id, application_id, author_role, author_name, own, body, created_at]
+      properties:
+        id: { type: integer, format: int64 }
+        application_id: { type: integer, format: int64 }
+        author_role: { type: string, enum: [applicant, officer] }
+        author_name:
+          type: string
+          description: The applicant's character, or the officer's main in the guild ("" when none)
+        own: { type: boolean, description: "The reader wrote it" }
+        body: { type: string, description: "Plain text, render escaped" }
+        created_at: { type: string, format: date-time }
+    ApplicationThread:
+      type: object
+      required: [messages, closed, closes_at, role]
+      properties:
+        messages: { type: array, items: { $ref: '#/components/schemas/ApplicationMessage' } }
+        closed: { type: boolean, description: "New messages are refused (withdrawn, or 14 days after the decision)" }
+        closes_at: { type: string, format: date-time, nullable: true, description: "When a decided application's thread closes" }
+        role: { type: string, enum: [applicant, officer], description: "The reader's side" }
     GuildApplication:
       type: object
       description: One application as its applicant reads it.
@@ -11413,6 +11434,75 @@ paths:
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '409':
           description: "application_closed: already decided or withdrawn"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/applications/{app}/messages:
+    get:
+      summary: The application's message thread, oldest first (the applicant and the guild's verified officers only)
+      operationId: getGuildApplicationThread
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+        - { name: app, in: path, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        '200':
+          description: "The thread"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - { type: object, properties: { data: { $ref: '#/components/schemas/ApplicationThread' } } }
+        '401':
+          description: "Not signed in"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '403':
+          description: "Neither the applicant nor a verified officer of the guild"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '404':
+          description: "No such application in this guild"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+    post:
+      summary: Add a message to the application's thread; mirrored to the recruiting channel's Discord thread
+      operationId: postGuildApplicationMessage
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+        - { name: app, in: path, required: true, schema: { type: integer, format: int64 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 1000, description: "Plain text; trimmed" }
+      responses:
+        '201':
+          description: "The message"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - { type: object, properties: { data: { $ref: '#/components/schemas/ApplicationMessage' } } }
+        '400':
+          description: "Body is not JSON"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '401':
+          description: "Not signed in"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '403':
+          description: "Neither the applicant nor a verified officer of the guild"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '404':
+          description: "No such application in this guild"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '409':
+          description: "thread_closed: withdrawn, or decided more than 14 days ago"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '422':
+          description: "invalid: empty, over 1000 characters, or control characters"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
   /v1/guilds/{id}/applications/{app}/vote:
     put:
