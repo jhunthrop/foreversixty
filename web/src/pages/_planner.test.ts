@@ -42,9 +42,10 @@ describe('planner.astro', () => {
     for (const tree of trees) expect(html).toMatch(new RegExp(`<h2[^>]*>${tree.name}</h2>`));
   });
 
-  it('mounts exactly four islands', async () => {
-    // Planner.svelte, the shell's character selector and guild nav, and the header's session link:
+  it('mounts exactly five islands', async () => {
+    // Planner.svelte and Base's four shell islands: the guild nav, the phone Menu (NavSheet), the
+    // top bar's TopBarTools and the character selector.
     const html = await container.renderToString(Planner);
-    expect(html.match(/<astro-island/g) ?? []).toHaveLength(4);
+    expect(html.match(/<astro-island/g) ?? []).toHaveLength(5);
   });
 });

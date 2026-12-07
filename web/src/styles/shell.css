@@ -315,14 +315,12 @@
     border-bottom: 1px solid black;
     color: var(--color-strong);
   }
+  /* Its row is the page frame: TopBar.astro gives it .page-column (global.css), the one column. */
   .top-in {
     display: flex;
     align-items: center;
     gap: 6px;
     height: 100%;
-    max-width: var(--page-max);
-    margin: 0 auto;
-    padding: 0 var(--page-gutter);
   }
   .top-sp {
     flex: 1;
@@ -593,7 +591,6 @@
     /* The top bar is the phone bar: Menu, the seal and the name, Search, the bell, the crest. */
     .top-in {
       gap: 2px;
-      padding: 0 8px 0 6px;
     }
     .top .top-phone {
       display: flex;
@@ -728,5 +725,13 @@
     .app {
       display: block;
     }
+  }
+}
+
+/* The phone bar's own inset (spec 8.2), outside the layer as .page-column is: TopBar.astro's row is
+   the page column, and the column's unlayered tablet gutter would otherwise beat a layered rule. */
+@media (max-width: 1023px) {
+  .top .top-in {
+    padding: 0 8px 0 6px;
   }
 }

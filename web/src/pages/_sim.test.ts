@@ -56,11 +56,13 @@ describe('the sim shell', () => {
 
   it('ships no Astro island for the simulator itself, so nothing competes with the standalone bundle', async () => {
     const html = await container.renderToString(Sim);
-    // Three <astro-island>s are present: Base's shell slots (character selector, guild nav) and the `session` slot mounting Account
-    // client:load (the header account widget every other `session` page, e.g.
-    // logs.astro) carries -- unrelated to the simulator, which is mounted only by
-    // sim-island.js below. A second island here would mean SimView got mounted twice.
-    expect(html.match(/<astro-island/g) ?? []).toHaveLength(3);
+    // Four <astro-island>s are present, all of them Base's shell: the guild nav, the phone Menu
+    // (NavSheet), the top bar's TopBarTools and the character selector. None is the simulator,
+    // which is mounted only by sim-island.js; TopBarTools hydrates after load and idle, behind the
+    // bundle. A fifth island here would mean SimView got mounted as an island too.
+    const islands = html.match(/<astro-island[^>]*>/g) ?? [];
+    expect(islands).toHaveLength(4);
+    expect(islands.filter((tag) => /component-url="[^"]*\/components\/sim\//.test(tag))).toEqual([]);
   });
 });
 

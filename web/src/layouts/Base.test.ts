@@ -58,7 +58,7 @@ describe('Base layout', () => {
     expect(html).toContain('"alternateName":"foreversixty.gg"');
   });
 
-  it('renders the side nav once, no header bar, and the page body in the page column', async () => {
+  it('renders the side nav once, the top bar once above the page body, and the body in the page column', async () => {
     const container = await createPageContainer();
     const html = await container.renderToString(Base, {
       props: { title: 'Sim', description: 'x', path: '/sim' },
@@ -66,9 +66,11 @@ describe('Base layout', () => {
     });
     const doc = new JSDOM(html).window.document;
     expect(doc.querySelectorAll('aside.side')).toHaveLength(1);
-    expect(doc.querySelector('header.site-header')).toBeNull();
+    // The top bar (spec 2026-12-07-top-bar.md) is the one header: it replaced the phone bar.
+    expect(doc.querySelectorAll('header')).toHaveLength(1);
+    expect(doc.querySelector('.shell-page > header[data-top-bar]')).not.toBeNull();
     expect(doc.querySelector('.shell-page [data-page-body] > main#main')).not.toBeNull();
-    expect(doc.querySelector('.shell-page [data-testid="phone-bar"]')).not.toBeNull();
+    expect(doc.querySelector('[data-testid="phone-bar"]')).toBeNull();
     const skip = [...doc.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Skip to content');
     expect(skip?.getAttribute('href')).toBe('#main');
     expect(doc.querySelector('#primary-nav [aria-current="page"]')?.textContent?.trim()).toBe('Sim');
