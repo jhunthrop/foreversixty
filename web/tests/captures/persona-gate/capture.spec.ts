@@ -225,9 +225,9 @@ eachWidth('guilds directory filtered', [1440, 390], async (page, width) => {
 
 // ---- 3. looking for guild -----------------------------------------------------------------
 
-async function lfgScene(page: Page, listed: boolean): Promise<void> {
+async function lfgScene(page: Page, listed: boolean, officer = false): Promise<void> {
   await base(page, { who: null, me: fx.meUnguilded() });
-  await page.route('**/v1/lfg*', (route) => route.fulfill(envelope(fx.lfgPage(false))));
+  await page.route('**/v1/lfg*', (route) => route.fulfill(envelope(fx.lfgPage(officer))));
   await page.route('**/v1/me/lfg', (route) => route.fulfill(envelope(fx.myLfg(listed))));
 }
 
@@ -235,6 +235,27 @@ eachWidth('lfg directory', WIDE, async (page, width) => {
   await lfgScene(page, false);
   await open(page, width, '/looking-for-guild');
   await shot(page, 'lfg-directory', width);
+});
+
+eachWidth('lfg directory with the viewer listed', PAIR, async (page, width) => {
+  await lfgScene(page, true);
+  await open(page, width, '/looking-for-guild');
+  await page.getByText('Edit your listing').waitFor({ timeout: LOAD_MS });
+  await shot(page, 'lfg-directory-listed', width);
+});
+
+eachWidth('lfg directory, officer invite', PAIR, async (page, width) => {
+  await lfgScene(page, false, true);
+  await open(page, width, '/looking-for-guild');
+  await shot(page, 'lfg-directory-officer', width);
+});
+
+eachWidth('lfg filters sheet', [390], async (page, width) => {
+  await lfgScene(page, false);
+  await open(page, width, '/looking-for-guild?role=healer&days=2,4');
+  await page.getByTestId('lfg-filters-open').click();
+  await page.getByTestId('lfg-filters-sheet').waitFor({ timeout: LOAD_MS });
+  await shot(page, 'lfg-filters-sheet', width);
 });
 
 eachWidth('lfg own listing editor', PAIR, async (page, width) => {

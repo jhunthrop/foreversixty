@@ -36,4 +36,36 @@ describe('LfgEditor', () => {
     expect(body).toContain('Start looking');
     expect(body).toContain('Holy');
   });
+
+  it('gives a listed character one primary, Keep listed and a Stop looking text button', () => {
+    const body = render(LfgEditor, {
+      props: {
+        characters,
+        tz: 'America/Chicago',
+        mine: {
+          email_verified: true,
+          listings: [
+            {
+              character_key: 'us/normal/solenne',
+              role: 'healer',
+              spec: 'priest-holy',
+              availability: [{ day: 2, start: '19:30', end: '23:00' }],
+              timezone: 'America/Chicago',
+              note: '',
+              language: 'en',
+              play_style: null,
+              email_matches: false,
+              updated_at: '2026-12-05T18:00:00Z',
+              expires_at: '2027-01-04T18:00:00Z',
+            },
+          ],
+        },
+      },
+    }).body;
+    expect(body).toContain('Listed until 4 Jan');
+    expect(body).toContain('Keep listed 30 more days');
+    expect(body).not.toContain('>Refresh<');
+    expect(body.match(/bg-teal /g)?.length).toBe(1);
+    expect(body).toMatch(/text-gold[^"]*"[^>]*data-testid="lfg-edit-remove"/);
+  });
 });

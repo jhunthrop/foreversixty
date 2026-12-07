@@ -10,8 +10,6 @@
     LANGUAGES,
     PLAY_STYLES,
     ROLES,
-    WEEK,
-    dayShort,
     hasFilters,
     languageName,
     type DirectoryFilters,
@@ -20,11 +18,19 @@
   import { CLASS_SLUGS } from '../../lib/ui/primitives';
   import { FIELD_LABEL } from '../../lib/ui/field';
   import Button from '../ui/Button.svelte';
-  import Chips from '../ui/Chips.svelte';
   import Select from '../ui/Select.svelte';
+  import DayChips from './DayChips.svelte';
 
-  let { filters, onChange }: { filters: DirectoryFilters; onChange: (next: DirectoryFilters) => void } =
-    $props();
+  let {
+    filters,
+    onChange,
+    idPrefix = 'lfg',
+  }: {
+    filters: DirectoryFilters;
+    onChange: (next: DirectoryFilters) => void;
+    /** The controls' id prefix, distinct when the panel and the phone Sheet are both in the page. */
+    idPrefix?: string;
+  } = $props();
 
   const ANY = { value: '', label: 'Any' };
   type TextFilter = 'region' | 'ruleset' | 'faction' | 'role' | 'class' | 'playStyle' | 'language';
@@ -58,31 +64,26 @@
     },
   ];
 
-  const chips = $derived(
-    WEEK.map((day) => ({ id: String(day), label: dayShort(day), on: filters.days.includes(day) })),
-  );
-
   function set(key: TextFilter, value: string): void {
     onChange({ ...filters, [key]: value, page: 1 });
   }
 
-  function toggleDay(id: string): void {
-    const day = Number(id);
+  function toggleDay(day: number): void {
     const days = filters.days.includes(day) ? filters.days.filter((d) => d !== day) : [...filters.days, day];
-    onChange({ ...filters, days: days.sort((a, b) => a - b), page: 1 });
+    onChange({ ...filters, days: [...days].sort((a, b) => a - b), page: 1 });
   }
 </script>
 
-<div class="flex flex-col gap-3.5" data-testid="lfg-filters">
+<div class="flex flex-col gap-3.5" data-testid={`${idPrefix}-filters`}>
   <div class="flex flex-col gap-[6px]">
     <span class={FIELD_LABEL}>Can raid on</span>
-    <Chips {chips} label="Can raid on" onToggle={toggleDay} testid="lfg-days" />
+    <DayChips days={filters.days} label="Can raid on" onToggle={toggleDay} testid={`${idPrefix}-days`} />
   </div>
   {#each fields as field (field.key)}
     <div class="flex flex-col gap-[6px]">
-      <label class={FIELD_LABEL} for={`lfg-${field.key}`}>{field.label}</label>
+      <label class={FIELD_LABEL} for={`${idPrefix}-${field.key}`}>{field.label}</label>
       <Select
-        id={`lfg-${field.key}`}
+        id={`${idPrefix}-${field.key}`}
         size="compact"
         options={field.options}
         bind:value={() => filters[field.key], (value) => set(field.key, value)}
@@ -94,7 +95,7 @@
       size="sm"
       tone="secondary"
       onclick={() => onChange({ ...EMPTY_FILTERS, days: [] })}
-      testid="lfg-clear">Clear filters</Button
+      testid={`${idPrefix}-clear`}>Clear filters</Button
     >
   {/if}
 </div>

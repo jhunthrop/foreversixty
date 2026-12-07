@@ -336,9 +336,15 @@ func newestEvidenceFight(keyRef string) string {
 		order by m.fought_at desc limit 1`
 }
 
+// BestParsesOf is each named character's single best boss-kill parse across every evidence
+// report, the applicant's read: keyed by character key, a character with none absent.
+func (s *Store) BestParsesOf(ctx context.Context, keys []string) (map[string]BestParse, error) {
+	return s.bestParsesWhere(ctx, "m.player_key = any($1)", keys)
+}
+
 // withBestParses sets each character's best parse.
 func (s *Store) withBestParses(ctx context.Context, keys []string, chars map[string]ApplicantCharacter) (map[string]ApplicantCharacter, error) {
-	best, err := s.bestParsesWhere(ctx, "m.player_key = any($1)", keys)
+	best, err := s.BestParsesOf(ctx, keys)
 	if err != nil {
 		return nil, err
 	}

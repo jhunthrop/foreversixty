@@ -5,11 +5,16 @@
 // URL shape, lib/guild/directory.ts) without loot rules; the viewer's zone rides every read, so
 // availability comes back in the viewer's own clock. Values mirror api/internal/lfg.
 import { API_BASE_URL } from './planner/config';
-import { viewerZone } from './dates';
+import { clock, viewerZone } from './dates';
 import { call } from './guild/api';
+import { outputFigure, outputUnit } from './guild/output-figure';
+import type { ApplicantBestParse } from './guild/recruit-api';
+import { reportHref } from './rankings/rank-row-view';
 import { withRetry } from './ui/copy';
 import {
   DIRECTORY_PAGE,
+  WEEK,
+  dayShort,
   directoryQuery,
   type DirectoryFilters,
   type PlayStyle,
@@ -44,6 +49,8 @@ export interface LfgPlayer {
   language: string;
   play_style: PlayStyle | null;
   updated_at: string;
+  /** The character's best boss kill in any public report; null when none. */
+  best_parse: ApplicantBestParse | null;
 }
 
 export interface InviteGuild {
@@ -81,6 +88,28 @@ export interface MyLfg {
 }
 
 export const LFG_PAGE = DIRECTORY_PAGE;
+
+/** How long a save or a "keep listed" keeps a listing up (the API's). */
+export const LISTING_DAYS = 30;
+
+/** Whether any of the account's listings is still up at `now`. */
+export function hasLiveListing(listings: readonly LfgListing[], now: Date = new Date()): boolean {
+  return listings.some((l) => new Date(l.expires_at).getTime() > now.getTime());
+}
+
+/** The filters in use, the day set counting once: the phone's "Filters · 3". Loot is not an LFG filter. */
+export function filterCount(filters: DirectoryFilters): number {
+  const fields = [
+    filters.region,
+    filters.ruleset,
+    filters.faction,
+    filters.role,
+    filters.class,
+    filters.playStyle,
+    filters.language,
+  ];
+  return fields.filter((v) => v !== '').length + (filters.days.length > 0 ? 1 : 0);
+}
 
 export function fetchLfg(
   filters: DirectoryFilters,
@@ -126,18 +155,78 @@ export function inviteToApply(
   });
 }
 
-/** What an invite's refusal says, by the API's code. */
-export function inviteRefusal(code: string): string {
+/** A guild's invites per UTC day and its wait before inviting the same player again (the API's). */
+export const INVITES_PER_DAY = 20;
+export const INVITE_REPEAT_DAYS = 30;
+
+/** What an invite's refusal says, by the API's code, and whether the player stands invited. */
+export function inviteRefusal(code: string): { line: string; invited: boolean } {
   switch (code) {
     case 'already_invited':
-      return 'Your guild invited them in the last 30 days.';
+      return {
+        line: `Already invited. Your guild can invite them again ${INVITE_REPEAT_DAYS} days after the last one.`,
+        invited: true,
+      };
     case 'invite_budget':
-      return 'Your guild has sent its 20 invites for today.';
+      return {
+        line: `Your guild has sent all ${INVITES_PER_DAY} of today's invites. More tomorrow.`,
+        invited: false,
+      };
     case 'not_found':
-      return 'They are no longer looking.';
+      return { line: 'They are no longer looking.', invited: false };
+    case 'forbidden':
+      return { line: 'Only officers of a recruiting guild can invite.', invited: false };
     default:
-      return withRetry('Could not send the invite.');
+      return { line: withRetry('Could not send the invite.'), invited: false };
   }
+}
+
+/** A "19:30" wall-clock time in the viewer's hour cycle: "7:30 pm", or "19:30" on a 24-hour clock. */
+export function wallClock(hhmm: string, locale?: string): string {
+  const [hours, minutes] = hhmm.split(':').map(Number);
+  return clock(new Date(Date.UTC(2000, 0, 1, hours, minutes)), 'UTC', { locale });
+}
+
+/** One range in the viewer's clock: "7:30 to 11 pm" (the half of the day once when both share it),
+ *  "11 am to 2 pm", "19:30 to 23:00". */
+function hoursRange(start: string, end: string, locale?: string): string {
+  const from = wallClock(start, locale);
+  const to = wallClock(end, locale);
+  const [fromTime, fromHalf] = from.split(' ');
+  return fromHalf !== undefined && to.endsWith(` ${fromHalf}`) ? `${fromTime} to ${to}` : `${from} to ${to}`;
+}
+
+/** The hours beside the week strip, one range per distinct pair of times. */
+export function nightsHours(slots: readonly RecruitSlot[], locale?: string): string {
+  const pairs = new Map(slots.map((s) => [`${s.start}-${s.end}`, s]));
+  return [...pairs.values()].map((s) => hoursRange(s.start, s.end, locale)).join(', ');
+}
+
+/** The week strip's spoken label: "Can raid Tue, Thu and Sun, 7:30 to 11 pm", Monday first. */
+export function nightsLabel(slots: readonly RecruitSlot[], locale?: string): string {
+  if (slots.length === 0) return 'No raid days set';
+  const lit = new Set(slots.map((s) => s.day));
+  const days = WEEK.filter((d) => lit.has(d)).map(dayShort);
+  const list = days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days.at(-1)}` : days[0];
+  return `Can raid ${list}, ${nightsHours(slots, locale)}`;
+}
+
+/** The card's best parse: the percentile (null when unranked), the boss, "465 HPS" and its fight. */
+export interface ParseLine {
+  percentile: number | null;
+  encounter: string;
+  figure: string;
+  href: string;
+}
+
+export function parseLine(parse: ApplicantBestParse | null): ParseLine | null {
+  if (parse === null) return null;
+  return {
+    percentile: parse.percentile,
+    encounter: parse.encounter,
+    figure: `${outputFigure(parse.value)} ${outputUnit(parse.metric)}`,
+    href: reportHref({ report_id: parse.report_id, fight_index: parse.fight_index }),
+  };
 }
 
 export const ROLE_LABELS: Record<LfgRole, string> = { tank: 'Tank', healer: 'Healer', damage: 'Damage' };

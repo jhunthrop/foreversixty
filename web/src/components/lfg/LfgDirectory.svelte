@@ -1,7 +1,9 @@
 <!-- web/src/components/lfg/LfgDirectory.svelte -->
 <!-- Looking for guild (plan 2026-12-06-looking-for-guild, task 2; design/mocks/leftnav without the
-     Live now strip): the band with "I'm looking too", the listing editor under it when opened (or
-     on /looking-for-guild#looking), then the filters in a left column from 1280 px beside the count,
+     Live now strip): the band with "I'm looking too" ("Edit your listing", secondary, once the
+     viewer has a live listing), the listing editor under it when opened (or on
+     /looking-for-guild#looking), then the filters (behind a "Filters · n" Sheet below 1024 px, in a
+     left column from 1280 px) beside the count,
      the player cards newest first and paging. The filters live in the page URL; the viewer's zone
      rides every read. An officer of a recruiting guild gets "Invite to apply" on every card. -->
 <script lang="ts">
@@ -15,8 +17,19 @@
     hasFilters,
     type DirectoryFilters,
   } from '../../lib/guild/directory';
-  import { LFG_PAGE, fetchLfg, fetchMyLfg, inviteToApply, type LfgPage, type MyLfg } from '../../lib/lfg';
+  import {
+    LFG_PAGE,
+    fetchLfg,
+    fetchMyLfg,
+    filterCount,
+    hasLiveListing,
+    inviteToApply,
+    type LfgListing,
+    type LfgPage,
+    type MyLfg,
+  } from '../../lib/lfg';
   import Button from '../ui/Button.svelte';
+  import Sheet from '../ui/Sheet.svelte';
   import EmptyState from '../ui/EmptyState.svelte';
   import LoadError from '../ui/LoadError.svelte';
   import Notice from '../ui/Notice.svelte';
@@ -40,8 +53,11 @@
   let me = $state<Me | null | undefined>(undefined);
   let mine = $state<MyLfg | null>(null);
   let emailsOff = $state(false);
+  let sheetOpen = $state(false);
   let ticket = 0;
 
+  const listed = $derived(mine !== null && hasLiveListing(mine.listings));
+  const filterTotal = $derived(filterCount(filters));
   const pages = $derived(result === null ? 1 : Math.max(1, Math.ceil(result.total / LFG_PAGE)));
 
   async function read(): Promise<void> {
@@ -64,16 +80,27 @@
     void read();
   }
 
-  async function openEditor(): Promise<void> {
-    editing = true;
+  /** The viewer and their listings, read once: the header action and the editor both need them. */
+  async function loadMine(): Promise<void> {
+    if (me !== undefined) return;
     me = await fetchMeOnce().catch(() => null);
     if (me !== null) mine = await fetchMyLfg().catch(() => ({ listings: [], email_verified: false }));
+  }
+
+  function openEditor(): void {
+    editing = true;
+    void loadMine();
+  }
+
+  function listingsChanged(listings: LfgListing[]): void {
+    if (mine !== null) mine = { ...mine, listings };
   }
 
   onMount(() => {
     filters = filtersFromSearch(window.location.search);
     emailsOff = new URLSearchParams(window.location.search).get('emails') === 'off';
-    if (window.location.hash === EDITOR_HASH) void openEditor();
+    if (window.location.hash === EDITOR_HASH) openEditor();
+    else void loadMine();
     void read();
   });
 </script>
@@ -83,8 +110,8 @@
     <PageHeader title="Looking for guild" testid="lfg-head">
       {#snippet meta()}Players who want a guild, with the nights they can raid in your time zone{/snippet}
       {#snippet actions()}
-        <Button tone="primary" onclick={() => void openEditor()} testid="lfg-looking-too"
-          >I'm looking too</Button
+        <Button tone={listed ? 'secondary' : 'primary'} onclick={openEditor} testid="lfg-looking-too"
+          >{listed ? 'Edit your listing' : "I'm looking too"}</Button
         >
       {/snippet}
     </PageHeader>
@@ -94,7 +121,7 @@
       <Notice tone="neutral" text="Match emails are off. Your listing stays up." testid="lfg-emails-off" />
     {/if}
     {#if editing}
-      <Section title="Your listing" panel frame="framed" anchor="looking" testid="lfg-editor-section">
+      <Section title="Your listing" panel anchor="looking" testid="lfg-editor-section">
         {#if me === undefined || (me !== null && mine === null)}
           <Skeleton lines={4} label="Loading your characters" />
         {:else if me === null}
@@ -103,14 +130,31 @@
             <Button href={battlenetStartUrl('/looking-for-guild#looking')}>Sign in with Battle.net</Button>
           </div>
         {:else if mine !== null}
-          <LfgEditor characters={me.characters} {mine} {tz} />
+          <LfgEditor characters={me.characters} {mine} {tz} onListings={listingsChanged} />
         {/if}
       </Section>
     {/if}
     <section class="lfg-dir" aria-label="Players looking for a guild" data-testid="lfg-directory">
-      <Plate flush={false} label="Filters" testid="lfg-filters-panel">
-        <LfgFiltersPanel {filters} onChange={apply} />
-      </Plate>
+      <div class="lfg-dir-filters">
+        <Plate flush={false} label="Filters" testid="lfg-filters-panel">
+          <LfgFiltersPanel {filters} onChange={apply} />
+        </Plate>
+      </div>
+      <div class="lfg-dir-filter-button">
+        <Button tone="secondary" onclick={() => (sheetOpen = true)} testid="lfg-filters-open"
+          >{filterTotal === 0 ? 'Filters' : `Filters · ${filterTotal}`}</Button
+        >
+      </div>
+      <Sheet open={sheetOpen} title="Filters" onclose={() => (sheetOpen = false)} testid="lfg-filters-sheet">
+        <LfgFiltersPanel {filters} onChange={apply} idPrefix="lfg-sheet" />
+        {#snippet foot()}
+          <Button tone="primary" onclick={() => (sheetOpen = false)} testid="lfg-filters-done"
+            >{result === null
+              ? 'Show players'
+              : `Show ${result.total} ${result.total === 1 ? 'player' : 'players'}`}</Button
+          >
+        {/snippet}
+      </Sheet>
       <div class="flex min-w-0 flex-col gap-4">
         <div class="flex flex-wrap items-baseline gap-2.5" role="status">
           {#if result !== null}
@@ -172,16 +216,32 @@
 </div>
 
 <style>
+  /* Below 1024 the filters fold behind one "Filters · n" button that opens the Sheet, so the
+     players follow the header; from 1024 the panel sits above the list, from 1280 beside it. */
   .lfg-dir {
     display: grid;
-    gap: 26px;
+    gap: 16px;
     align-items: start;
+  }
+  .lfg-dir-filters {
+    display: none;
+  }
+  @media (width >= 1024px) {
+    .lfg-dir {
+      gap: 26px;
+    }
+    .lfg-dir-filters {
+      display: block;
+    }
+    .lfg-dir-filter-button {
+      display: none;
+    }
   }
   @media (width >= 1280px) {
     .lfg-dir {
       grid-template-columns: 260px minmax(0, 1fr);
     }
-    .lfg-dir > :global(:first-child) {
+    .lfg-dir-filters {
       position: sticky;
       top: 16px;
     }

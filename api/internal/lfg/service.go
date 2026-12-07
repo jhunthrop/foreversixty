@@ -27,6 +27,8 @@ type Service struct {
 	Store *Store
 	// Events tells a player of an officer's invite; nil sends nothing (the invite still counts).
 	Events events.Publisher
+	// Parses reads each listed character's best parse; nil leaves every card without one.
+	Parses ParseReader
 	// PublicBaseURL makes the invite's link absolute.
 	PublicBaseURL string
 	Log           *slog.Logger
@@ -48,6 +50,11 @@ func (s *Service) log() *slog.Logger {
 	return slog.Default()
 }
 
+// ParseReader is the best boss-kill parse of each named character (guilds.Store.BestParsesOf).
+type ParseReader interface {
+	BestParsesOf(ctx context.Context, keys []string) (map[string]guilds.BestParse, error)
+}
+
 // Query is a validated directory request; Filter and Loc are the viewer's days, hours and zone.
 type Query struct {
 	Role, Class, Spec, Faction, Region, Ruleset, Language, PlayStyle string
@@ -65,6 +72,8 @@ type Player struct {
 	Language          string          `json:"language"`
 	PlayStyle         *string         `json:"play_style"`
 	UpdatedAt         time.Time       `json:"updated_at"`
+	// BestParse is the character's best boss kill in any evidence report; null when none.
+	BestParse *guilds.BestParse `json:"best_parse"`
 }
 
 // Page is the directory's answer. InviteFrom is the viewer's recruiting guilds as an officer,
@@ -95,11 +104,38 @@ func (s *Service) Directory(ctx context.Context, q Query, viewer int64) (Page, e
 	}
 	from := min((q.Page-1)*q.Limit, len(players))
 	to := min(from+q.Limit, len(players))
-	out := Page{Players: players[from:to], Total: len(players), Page: q.Page, InviteFrom: []InviteGuild{}}
+	shown, err := s.withParses(ctx, players[from:to])
+	if err != nil {
+		return Page{}, err
+	}
+	out := Page{Players: shown, Total: len(players), Page: q.Page, InviteFrom: []InviteGuild{}}
 	if viewer != 0 {
 		if out.InviteFrom, err = s.Store.OfficerGuilds(ctx, viewer); err != nil {
 			return Page{}, err
 		}
+	}
+	return out, nil
+}
+
+// withParses is the page's rows with each character's best parse, one read for the page.
+func (s *Service) withParses(ctx context.Context, rows []Player) ([]Player, error) {
+	if s.Parses == nil || len(rows) == 0 {
+		return rows, nil
+	}
+	keys := make([]string, len(rows))
+	for i, r := range rows {
+		keys[i] = r.Character.Key
+	}
+	best, err := s.Parses.BestParsesOf(ctx, keys)
+	if err != nil {
+		return nil, fmt.Errorf("lfg: best parses: %w", err)
+	}
+	out := make([]Player, len(rows))
+	for i, r := range rows {
+		if bp, ok := best[r.Character.Key]; ok {
+			r.BestParse = &bp
+		}
+		out[i] = r
 	}
 	return out, nil
 }
