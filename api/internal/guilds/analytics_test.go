@@ -28,7 +28,6 @@ func seedViews(t *testing.T, h *httpHarness, guildID int64, day time.Time, sourc
 	}
 }
 
-
 func TestAnalyticsLockedBelowLevelTwo(t *testing.T) {
 	h := newHTTPHarness(t)
 	gid := seedGuild(t, h.pool, "Small")

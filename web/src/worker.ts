@@ -480,7 +480,7 @@ async function shellHead(url: URL, env: Env): Promise<ShellHead | null> {
       `${env.API_BASE_URL}/v1/guilds/${guildView.region}/${guildView.ruleset}/${guildView.slug}`,
     );
     if (data === null) return null;
-    return { meta: guildShellMeta(guildView, data), indexable: false };
+    return { meta: guildShellMeta(guildView, data, env.API_BASE_URL), indexable: false };
   }
 
   // No API call at all (plan ruling 6): there is no unauthenticated endpoint to resolve an
@@ -496,7 +496,7 @@ async function shellHead(url: URL, env: Env): Promise<ShellHead | null> {
       `${env.API_BASE_URL}/v1/guilds/${guild.region}/${guild.ruleset}/${guild.slug}`,
     );
     if (data === null) return null;
-    return { meta: guildShellMeta(guild, data), indexable: true };
+    return { meta: guildShellMeta(guild, data, env.API_BASE_URL), indexable: true };
   }
 
   return null;

@@ -177,6 +177,11 @@ type GuildIdentity struct {
 	// CrestURL is this guild's uploaded crest (docs/contracts/2026-10-05-guild-crest-api.md),
 	// or null when none is set - the header then falls back to the faction logo.
 	CrestURL *string `json:"crest_url"`
+	// SupportLevel is the guild's support level, 0 to 3.
+	SupportLevel int `json:"support_level"`
+	// PreviewVersion is the v of the guild's own link preview (GET /v1/guilds/{id}/og.png) at
+	// level II and III; null below, where the page takes the site's card.
+	PreviewVersion *string `json:"preview_version"`
 }
 
 // GuildReportLimit is how many recent reports the guild page lists.
@@ -199,6 +204,15 @@ func (s *Store) Guild(ctx context.Context, region, ruleset, name string) (Guild,
 		return Guild{}, false, fmt.Errorf("rankings: read guild: %w", err)
 	}
 	out.Guild.CrestURL = guilds.CrestURL(s.APIBaseURL, out.Guild.ID, crestKey)
+	facts, err := (&guilds.Store{Pool: s.Pool}).PreviewFacts(ctx, out.Guild.ID)
+	if err != nil {
+		return Guild{}, false, fmt.Errorf("rankings: guild preview: %w", err)
+	}
+	out.Guild.SupportLevel = facts.Level
+	if facts.Custom() {
+		v := facts.Version()
+		out.Guild.PreviewVersion = &v
+	}
 
 	prog, err := s.Pool.Query(ctx,
 		`select f.encounter_id, coalesce(f.difficulty, 0),

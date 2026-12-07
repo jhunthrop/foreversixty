@@ -32,16 +32,24 @@ const (
 	cornerFile  = "art/corner-filigree.svg"
 	linkFile    = "art/og-art.jpg"
 	navSealFile = "art/seal-flat-small.svg"
+	caveFile    = "art/cave-1600.webp"
 )
+
+// boostFiles are the painted support badges, levels I to III, at 128 px.
+var boostFiles = [3]string{"art/boost-1-128.webp", "art/boost-2-128.webp", "art/boost-3-128.webp"}
 
 // ArtSources maps each embedded file to the site file it copies, from the repo root.
 var ArtSources = map[string]string{
-	sealFile:    "web/public/seal-400.png",
-	groundFile:  "web/public/art/ground.webp",
-	bandFile:    "web/public/art/band-1200.webp",
-	cornerFile:  "design/assets/ornaments/corner-filigree.svg",
-	linkFile:    "web/public/art/og-art.jpg",
-	navSealFile: "web/public/art/seal-flat-small.svg",
+	sealFile:      "web/public/seal-400.png",
+	groundFile:    "web/public/art/ground.webp",
+	bandFile:      "web/public/art/band-1200.webp",
+	cornerFile:    "design/assets/ornaments/corner-filigree.svg",
+	linkFile:      "web/public/art/og-art.jpg",
+	navSealFile:   "web/public/art/seal-flat-small.svg",
+	caveFile:      "web/public/art/cave-1600.webp",
+	boostFiles[0]: "web/public/art/boost/boost-1-128.webp",
+	boostFiles[1]: "web/public/art/boost/boost-2-128.webp",
+	boostFiles[2]: "web/public/art/boost/boost-3-128.webp",
 }
 
 //go:embed art
@@ -76,7 +84,20 @@ var (
 	groundImage = sync.OnceValues(func() (image.Image, error) { return decodeArt(groundFile) })
 	bandImage   = sync.OnceValues(func() (image.Image, error) { return decodeArt(bandFile) })
 	linkImage   = sync.OnceValues(func() (image.Image, error) { return decodeArt(linkFile) })
+	caveImage   = sync.OnceValues(func() (image.Image, error) { return decodeArt(caveFile) })
 )
+
+// CaveArt is the cave mouth and its lava glow, 1600 x 845: the site's guild header art when a
+// guild has no header image of its own (web/src/lib/ui/assets.ts CAVE_ART).
+func CaveArt() (image.Image, error) { return caveImage() }
+
+// BoostBadge is the painted support badge for level 1 to 3, at 128 px.
+func BoostBadge(level int) (image.Image, error) {
+	if level < 1 || level > len(boostFiles) {
+		return nil, fmt.Errorf("brand: no boost badge for level %d", level)
+	}
+	return decodeArt(boostFiles[level-1])
+}
 
 // NavSealSVG is the flat seal the site's header bar draws at 40 px (web/src/lib/ui/assets.ts
 // sealFor), as SVG source, for an HTML page that inlines it.

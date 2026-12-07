@@ -245,13 +245,22 @@ func background() (*image.RGBA, error) {
 	if err != nil {
 		return nil, err
 	}
+	return backgroundOf(art), nil
+}
+
+// backgroundOf is art covering the card (scaled to fill, centred, the overflow cropped) under
+// the night veil and the scrim.
+func backgroundOf(art image.Image) *image.RGBA {
 	img := image.NewRGBA(image.Rect(0, 0, Width, Height))
-	brand.PlaceImage(img, image.Point{}, Width, Height, art, nil)
+	b := art.Bounds()
+	scale := math.Max(float64(Width)/float64(b.Dx()), float64(Height)/float64(b.Dy()))
+	w, h := int(math.Ceil(float64(b.Dx())*scale)), int(math.Ceil(float64(b.Dy())*scale))
+	brand.PlaceImage(img, image.Pt((Width-w)/2, (Height-h)/2), w, h, art, nil)
 	veil := brand.ColorBaseNight
 	veil.A = uint8(math.Round(veilAlpha * 255))
 	brand.FillRect(img, img.Bounds(), veil)
 	scrim(img)
-	return img, nil
+	return img
 }
 
 // scrim darkens the art's lower part under the card's lines, from nothing at scrimTop to

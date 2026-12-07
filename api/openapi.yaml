@@ -8406,6 +8406,138 @@ paths:
         '422':
           description: "invalid, with the parameter"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/views:
+    post:
+      operationId: recordGuildView
+      summary: The web's first-party view beacon for a guild page or recruiting card
+      description: >-
+        Body { source: page or card, character?: the signed-in viewer's selected character key }.
+        One row per guild, UTC day, source and viewer, the viewer sha256(day salt, account id or IP
+        and user agent); raw IPs are never stored. A beacon whose Referer is not a page of the site
+        (a guild page for source page) is dropped. 204 for every well-formed beacon, counted or
+        not; 422 for a bad source; rate limited per IP (120 a minute).
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              title: GuildViewBeacon
+              required: [source]
+              properties:
+                source: { type: string, enum: [page, card] }
+                character: { type: string }
+      responses:
+        '204': { description: "Accepted" }
+        '404':
+          description: "not_found, a bad id"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '422':
+          description: "invalid source"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '429':
+          description: "rate_limited"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/analytics:
+    get:
+      operationId: getGuildAnalytics
+      summary: The officers' last 30 days of views (level II and III)
+      description: >-
+        Officers and the guild master only (403 otherwise). Below level II the answer is
+        { locked: true, unlock_level: 2 }. Otherwise days (30 rows, UTC, oldest first), the totals,
+        applications started, the class and spec mix of signed-in viewers (a class or spec shows
+        only with 3 or more viewers, each a distinct viewer a day) and compare, the guild's page
+        views against the median of the other recruiting guilds in its region and ruleset.
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        '200':
+          description: "The guild's analytics, or locked"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        title: GuildAnalytics
+                        required: [locked, page_views, card_views, applications]
+                        properties:
+                          locked: { type: boolean }
+                          unlock_level: { type: integer }
+                          page_views: { type: integer }
+                          card_views: { type: integer }
+                          applications: { type: integer }
+                          days:
+                            type: array
+                            items:
+                              type: object
+                              title: GuildAnalyticsDay
+                              required: [day, page_views, card_views]
+                              properties:
+                                day: { type: string, format: date }
+                                page_views: { type: integer }
+                                card_views: { type: integer }
+                          classes:
+                            type: array
+                            items:
+                              type: object
+                              title: GuildAnalyticsClass
+                              required: [class, viewers, specs]
+                              properties:
+                                class: { type: string }
+                                viewers: { type: integer }
+                                specs:
+                                  type: array
+                                  items:
+                                    type: object
+                                    title: GuildAnalyticsSpec
+                                    required: [spec, viewers]
+                                    properties:
+                                      spec: { type: string }
+                                      viewers: { type: integer }
+                          compare:
+                            type: object
+                            title: GuildAnalyticsCompare
+                            required: [page_views, median, guilds, region, ruleset]
+                            properties:
+                              page_views: { type: integer }
+                              median: { type: [number, "null"] }
+                              guilds: { type: integer }
+                              region: { type: string }
+                              ruleset: { type: string }
+        '403':
+          description: "forbidden, not an officer"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '404':
+          description: "not_found"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/og.png:
+    get:
+      operationId: getGuildPreviewImage
+      summary: A guild's 1200 x 630 link preview image (public)
+      description: >-
+        Level II and III: the guild's header art (the cave art without one) under the veil, its
+        crest, name, region and ruleset, progression, recruiting needs and support badge. Any
+        other level: the site's brand card. v (the guild page's preview_version) only busts
+        caches. Cached a day.
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+        - { name: v, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: "The PNG"
+          content: { image/png: { schema: { type: string, format: binary } } }
+        '404':
+          description: "not_found"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
   /v1/guilds/search:
     get:
       operationId: searchGuilds
@@ -8439,7 +8571,7 @@ paths:
   /v1/guilds/{region}/{ruleset}/{name}:
     get:
       summary: A guild's progression, roster bests, and reports
-      description: "progression[] rows are { encounter, encounter_id, difficulty, kills, pull_count, first_kill_at? }; roster_best[] rows are { player, encounter, encounter_id, metric, value, fought_at, execution_score? }, where execution_score is defined in schema ExecutionScore."
+      description: "guild is { id, name, region, ruleset, faction, crest_url, support_level, preview_version }: support_level 0 to 3, preview_version the v of GET /v1/guilds/{id}/og.png at level II and III, null below. progression[] rows are { encounter, encounter_id, difficulty, kills, pull_count, first_kill_at? }; roster_best[] rows are { player, encounter, encounter_id, metric, value, fought_at, execution_score? }, where execution_score is defined in schema ExecutionScore."
       parameters:
         - { name: region, in: path, required: true, schema: { type: string, enum: [us, eu, kr, tw, cn] } }
         - { name: ruleset, in: path, required: true, schema: { type: string, enum: [normal, pvp, rp, hardcore] } }
