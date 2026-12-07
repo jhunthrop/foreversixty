@@ -14,6 +14,7 @@ import {
 } from './api';
 import type { AwardRecord } from './loot-council-api';
 import type { GuildRaidGroup } from './api';
+import type { LootRule, PlayStyle, RecruitSlot } from './directory';
 
 export type ApplicationStatus = 'pending' | 'accepted' | 'declined' | 'withdrawn';
 export type ApplicationVote = 'yes' | 'no';
@@ -61,6 +62,13 @@ export interface RecruitCard {
   wanted: RecruitWanted[];
   officers: RecruitOfficer[];
   updated_at: string | null;
+  /** The structured details (migration 0112); absent from a fixture that predates them. */
+  play_style?: PlayStyle | null;
+  loot?: LootRule | null;
+  /** ISO 639-1, `en` by default. */
+  language?: string;
+  /** The weekly raids in the guild's raid time zone. */
+  schedule?: RecruitSlot[];
 }
 
 export interface RecruitSettings {
@@ -81,6 +89,11 @@ export interface RecruitPatch {
   raid_nights?: string;
   wanted?: RecruitWantedInput[];
   discord_role_id?: string;
+  /** '' clears play style and loot; language '' resets it to en. */
+  play_style?: PlayStyle | '';
+  loot?: LootRule | '';
+  language?: string;
+  schedule?: RecruitSlot[];
 }
 
 export interface ApplicantBestParse {

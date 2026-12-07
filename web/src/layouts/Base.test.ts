@@ -4,6 +4,7 @@
 // container throws NoMatchingRenderer rather than rendering an empty shell.
 import { createPageContainer } from '../test-support/page-container';
 import { describe, expect, it } from 'vitest';
+import { JSDOM } from 'jsdom';
 import Base from './Base.astro';
 
 describe('Base layout', () => {
@@ -55,5 +56,21 @@ describe('Base layout', () => {
       '<title data-og="title">Forever Sixty · Play your class better in World of Warcraft: Forever</title>',
     );
     expect(html).toContain('"alternateName":"foreversixty.gg"');
+  });
+
+  it('renders the side nav once, no header bar, and the page body in the page column', async () => {
+    const container = await createPageContainer();
+    const html = await container.renderToString(Base, {
+      props: { title: 'Sim', description: 'x', path: '/sim' },
+      slots: { default: '<main id="main" tabindex="-1">body</main>' },
+    });
+    const doc = new JSDOM(html).window.document;
+    expect(doc.querySelectorAll('aside.side')).toHaveLength(1);
+    expect(doc.querySelector('header.site-header')).toBeNull();
+    expect(doc.querySelector('.shell-page [data-page-body] > main#main')).not.toBeNull();
+    expect(doc.querySelector('.shell-page [data-testid="phone-bar"]')).not.toBeNull();
+    const skip = [...doc.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Skip to content');
+    expect(skip?.getAttribute('href')).toBe('#main');
+    expect(doc.querySelector('#primary-nav [aria-current="page"]')?.textContent?.trim()).toBe('Sim');
   });
 });

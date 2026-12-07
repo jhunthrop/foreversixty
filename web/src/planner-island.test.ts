@@ -1,7 +1,7 @@
 // web/src/planner-island.test.ts
 // planner-island.css is the only stylesheet the API's server-rendered /b/{id} page links,
 // and that page draws the site's header and footer around the planner with the site's own
-// utility classes. Nothing in the island's module graph imports Header.astro or Footer.astro,
+// utility classes. Nothing in the island's module graph imports SideNav.astro or Footer.astro,
 // so the only thing keeping their classes in the emitted file is Tailwind's source scan --
 // which is a build-time heuristic, not a dependency. This test pins it: every class those two
 // components render has to come out of the island build as a selector.
@@ -22,7 +22,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { build } from 'vite';
 import Footer from './components/Footer.astro';
-import Header from './components/Header.astro';
+import SideNav from './components/shell/SideNav.astro';
 
 const WEB_ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -137,9 +137,9 @@ describe('planner-island.css', () => {
   });
 
   // `sentinel` is a class the component is known to render, so a broken extraction cannot
-  // pass vacuously. The header styles through nav.css classes; the footer through utilities.
+  // pass vacuously. The side nav styles through shell.css classes; the footer through utilities.
   for (const [name, component, sentinel] of [
-    ['Header', Header, 'site-header'],
+    ['SideNav', SideNav, 'side'],
     ['Footer', Footer, 'px-(--page-inset)'],
   ] as const) {
     it(`covers every class ${name} renders`, async () => {

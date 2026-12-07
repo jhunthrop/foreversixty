@@ -97,6 +97,12 @@ type RecruitCard struct {
 	// ReplyHours is how fast the guild usually answers an application (reply_speed.go), null
 	// with fewer than three answered in 90 days.
 	ReplyHours *int `json:"reply_hours"`
+	// PlayStyle and Loot are null until the officers choose; Language is an ISO 639-1 code;
+	// Schedule is the weekly raids in the guild's raid time zone (recruit_details.go).
+	PlayStyle *string       `json:"play_style"`
+	Loot      *string       `json:"loot"`
+	Language  string        `json:"language"`
+	Schedule  []RecruitSlot `json:"schedule"`
 }
 
 // recruitFields is the guild's officer-edited recruiting columns.
@@ -107,16 +113,22 @@ type recruitFields struct {
 	roleID        *string
 	timezone      *string
 	updatedAt     *time.Time
+	playStyle     *string
+	loot          *string
+	language      string
+	schedule      []RecruitSlot
 }
 
 func (s *Store) recruitFields(ctx context.Context, guildID int64) (recruitFields, error) {
 	var f recruitFields
-	var wanted []byte
+	var wanted, schedule []byte
 	err := s.Pool.QueryRow(ctx, `
 		select recruit_open, recruit_pitch, recruit_nights, recruit_wanted, recruit_discord_role_id,
-		       nullif(raid_timezone, ''), recruit_updated_at
+		       nullif(raid_timezone, ''), recruit_updated_at, recruit_play_style, recruit_loot,
+		       recruit_language, recruit_schedule
 		from guilds where id = $1`, guildID).
-		Scan(&f.open, &f.pitch, &f.nights, &wanted, &f.roleID, &f.timezone, &f.updatedAt)
+		Scan(&f.open, &f.pitch, &f.nights, &wanted, &f.roleID, &f.timezone, &f.updatedAt,
+			&f.playStyle, &f.loot, &f.language, &schedule)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return f, ErrNotFound
 	}
@@ -127,6 +139,9 @@ func (s *Store) recruitFields(ctx context.Context, guildID int64) (recruitFields
 		return f, fmt.Errorf("guilds: recruit wanted: %w", err)
 	}
 	f.wanted = describeWanted(f.wanted)
+	if err := json.Unmarshal(schedule, &f.schedule); err != nil {
+		return f, fmt.Errorf("guilds: recruit schedule: %w", err)
+	}
 	return f, nil
 }
 
@@ -160,6 +175,7 @@ func (s *Store) RecruitCard(ctx context.Context, guildID int64) (RecruitCard, er
 		Guild: RecruitGuild{ID: g.ID, Name: g.Name, Region: g.Region, Ruleset: g.Ruleset, Faction: g.Faction,
 			CrestURL: CrestURL(s.APIBaseURL, g.ID, g.CrestKey), Path: GuildPagePath(g)},
 		Open: f.open, Pitch: f.pitch, Wanted: f.wanted, UpdatedAt: f.updatedAt,
+		PlayStyle: f.playStyle, Loot: f.loot, Language: f.language, Schedule: f.schedule,
 	}
 	if card.Members, err = s.verifiedAccounts(ctx, guildID); err != nil {
 		return RecruitCard{}, err
@@ -216,6 +232,11 @@ func (s *Store) recruitNights(ctx context.Context, guildID int64, f recruitField
 	for _, t := range starts {
 		out.Upcoming = append(out.Upcoming, t.UTC())
 	}
+	// No raid planned: the weekly schedule stands in with its next few start times.
+	if len(out.Upcoming) == 0 && len(f.schedule) > 0 {
+		out.Upcoming = append(out.Upcoming,
+			slotStarts(f.schedule, guildLocation(f.timezone), time.Now(), recruitScheduleUpcoming)...)
+	}
 	return out, nil
 }
 
@@ -263,6 +284,11 @@ type RecruitPatch struct {
 	RaidNights    *string        `json:"raid_nights"`
 	Wanted        *[]WantedEntry `json:"wanted"`
 	DiscordRoleID *string        `json:"discord_role_id"`
+	// PlayStyle and Loot "" clear the choice; Language "" resets it to en.
+	PlayStyle *string        `json:"play_style"`
+	Loot      *string        `json:"loot"`
+	Language  *string        `json:"language"`
+	Schedule  *[]RecruitSlot `json:"schedule"`
 }
 
 // validate trims the words and checks every rule, failing on the first field that breaks one.
@@ -295,6 +321,29 @@ func (p RecruitPatch) validate() (RecruitPatch, error) {
 			return p, err
 		}
 		out.Wanted = &wanted
+	}
+	return out.validateDetails()
+}
+
+// validateDetails checks the structured details (recruit_details.go).
+func (p RecruitPatch) validateDetails() (RecruitPatch, error) {
+	out := p
+	var err error
+	if out.PlayStyle, err = validChoice("play_style", p.PlayStyle, RecruitPlayStyles); err != nil {
+		return p, err
+	}
+	if out.Loot, err = validChoice("loot", p.Loot, RecruitLootRules); err != nil {
+		return p, err
+	}
+	if out.Language, err = validLanguage(p.Language); err != nil {
+		return p, err
+	}
+	if p.Schedule != nil {
+		schedule, err := validSchedule(*p.Schedule)
+		if err != nil {
+			return p, err
+		}
+		out.Schedule = &schedule
 	}
 	return out, nil
 }
@@ -333,10 +382,15 @@ func (s *Store) UpdateRecruit(ctx context.Context, guildID int64, in RecruitPatc
 	if err != nil {
 		return err
 	}
-	var wanted []byte
+	var wanted, schedule []byte
 	if p.Wanted != nil {
 		if wanted, err = json.Marshal(*p.Wanted); err != nil {
 			return fmt.Errorf("guilds: recruit wanted: %w", err)
+		}
+	}
+	if p.Schedule != nil {
+		if schedule, err = json.Marshal(*p.Schedule); err != nil {
+			return fmt.Errorf("guilds: recruit schedule: %w", err)
 		}
 	}
 	tag, err := s.Pool.Exec(ctx, `
@@ -347,8 +401,13 @@ func (s *Store) UpdateRecruit(ctx context.Context, guildID int64, in RecruitPatc
 		  recruit_wanted = coalesce($5::jsonb, recruit_wanted),
 		  recruit_discord_role_id = case when $6::text is null then recruit_discord_role_id
 		                                 else nullif($6::text, '') end,
+		  recruit_play_style = case when $7::text is null then recruit_play_style else nullif($7::text, '') end,
+		  recruit_loot = case when $8::text is null then recruit_loot else nullif($8::text, '') end,
+		  recruit_language = coalesce($9, recruit_language),
+		  recruit_schedule = coalesce($10::jsonb, recruit_schedule),
 		  recruit_updated_at = now()
-		where id = $1`, guildID, p.Open, p.Pitch, p.RaidNights, wanted, p.DiscordRoleID)
+		where id = $1`, guildID, p.Open, p.Pitch, p.RaidNights, wanted, p.DiscordRoleID,
+		p.PlayStyle, p.Loot, p.Language, schedule)
 	if err != nil {
 		return fmt.Errorf("guilds: update recruit: %w", err)
 	}

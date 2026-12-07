@@ -1,6 +1,6 @@
 <!-- web/src/components/ui/PageHeader.svelte -->
 <!-- The compact title band, once per page (round 5, design/specs/2026-11-09-directions.md: "no big
-     headers"): the painted blue band continued from the floating bar above it (nav.css .site-top),
+     headers"): the painted blue band at the top of the page column (Base.astro's .site-top starts it),
      and in it a crest, the Title in Marcellus 26/30 (21/25 below 768) in cream or the class, spec or
      faction colour, an optional Lead sentence directly under the title, then one meta line of facts and Tags, and at the right the
      page's answer, its actions, or both. A notice line and a TabStrip may sit under it on the band.
@@ -119,6 +119,13 @@
 <style>
   .ui-page-header {
     padding: 16px var(--page-inset) 14px;
+  }
+  /* From 1024 the band starts at the top of the page column beside the side nav, with no bar
+     above it: the mock's 26 px over the title (design/mocks/leftnav). */
+  @media (min-width: 1024px) {
+    .ui-page-header {
+      padding-top: 26px;
+    }
   }
   .ui-page-header-tabs {
     margin-top: 12px;

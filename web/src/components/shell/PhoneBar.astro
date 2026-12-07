@@ -1,0 +1,19 @@
+---
+// web/src/components/shell/PhoneBar.astro
+// Below 1024 (plan 2026-12-06-left-nav-shell.md): the 56 px bar on the nav colour with the
+// painted seal, the name, the current character's crest (painted from <html
+// data-pointer-class> before any island, styles/crest.css) and the Menu button, which opens the
+// side nav as a sheet (NavSheet.svelte). Hidden from 1024 (styles/shell.css).
+import { SEAL } from '../../lib/ui/seal';
+import { SITE_NAME } from '../../lib/seo';
+import NavSheet from './NavSheet.svelte';
+---
+
+<div class="phonebar" data-testid="phone-bar">
+  <a href="/" class="phonebar-brand">
+    <img src={SEAL.painted88} width="34" height="34" alt="" loading="eager" decoding="async" />
+    <span>{SITE_NAME}</span>
+  </a>
+  <span class="crest phonebar-crest" aria-hidden="true"></span>
+  <NavSheet client:load />
+</div>

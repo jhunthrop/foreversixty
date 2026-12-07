@@ -19,7 +19,9 @@
   import Field from '../../ui/Field.svelte';
   import Section from '../../ui/Section.svelte';
   import Switch from '../../ui/Switch.svelte';
+  import RecruitDetails from './RecruitDetails.svelte';
   import WantedEditor from './WantedEditor.svelte';
+  import { languageName, lootLabel, playStyleLabel } from '../../../lib/guild/directory';
 
   let {
     card,
@@ -49,6 +51,15 @@
   const fields = $derived([
     { key: 'wanted', title: copy.card.wanted, sub: wantedSummary(card.wanted) },
     { key: 'nights', title: copy.card.nights, sub: card.raid_nights.text ?? copy.card.noNights },
+    {
+      key: 'details',
+      title: `${copy.card.playStyle}, ${copy.card.loot.toLowerCase()} and ${copy.card.language.toLowerCase()}`,
+      sub: [
+        playStyleLabel(card.play_style ?? null) ?? copy.card.notSet,
+        lootLabel(card.loot ?? null) ?? copy.card.notSet,
+        languageName(card.language ?? 'en'),
+      ].join(' · '),
+    },
   ]);
 
   function save(event: SubmitEvent): void {
@@ -108,6 +119,7 @@
         bind:value={draft.nights}
         testid="guild-recruit-edit-nights"
       />
+      <RecruitDetails bind:draft />
       <WantedEditor bind:lines={draft.wanted} />
       <Field
         id="guild-recruit-edit-role"

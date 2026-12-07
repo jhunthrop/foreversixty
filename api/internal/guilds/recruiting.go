@@ -211,8 +211,13 @@ func recruitingQuery(w http.ResponseWriter, r *http.Request) (RecruitingQuery, b
 	return q, ok
 }
 
-// recruiting is GET /v1/guilds/recruiting.
+// recruiting is GET /v1/guilds/recruiting: the legacy list the apps read, or the web's directory
+// (recruiting_directory.go) when the request carries a directory parameter.
 func (s *Service) recruiting(w http.ResponseWriter, r *http.Request) {
+	if isDirectoryRequest(r.URL.Query()) {
+		s.directory(w, r)
+		return
+	}
 	q, ok := recruitingQuery(w, r)
 	if !ok {
 		return

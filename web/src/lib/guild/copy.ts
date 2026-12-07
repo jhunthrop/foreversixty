@@ -330,14 +330,17 @@ export const guildRosterAddonCopy = {
   separator: '·',
 } as const;
 
-/** The bare `/guild` landing: the lookup, the top guilds and the officer line. */
+/** The bare `/guild` landing, Recruiting guilds: the lookup, the directory, the top guilds and the
+ *  officer line. */
 export const guildLandingCopy = {
   /** The bare /guild page's <title> and meta description, written for search. */
-  docTitle: 'Find a WoW Forever Guild: Progress, Roster and Raids',
+  docTitle: 'Recruiting WoW Forever Guilds by Class and Raid Night',
   docDescription:
-    'Look up any World of Warcraft: Forever guild by name and realm: progression per boss, kill dates, the roster and its raid nights, from logs and the Forever Sixty addon.',
+    'World of Warcraft: Forever guilds recruiting now, by class, role, raid days in your time zone, play style, loot rules and language. Or look up any guild by name.',
   eyebrow: 'Guild',
-  heading: 'Guilds',
+  heading: 'Recruiting guilds',
+  /** The meta line under the heading. */
+  meta: 'Guilds that need your class on nights you can raid. Supported guilds rank higher among the ones that fit.',
   lookupHeading: 'Open a guild',
   mineHeading: 'Your guilds',
   /** A Your guilds row's line: where the guild lives and, when the API counts it, its roster. */

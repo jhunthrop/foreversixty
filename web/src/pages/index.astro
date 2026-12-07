@@ -27,6 +27,7 @@ import HomeGrid from '../components/home/HomeGrid.svelte';
 import HomeHowToStart from '../components/home/HomeHowToStart.svelte';
 import HomeSignedIn from '../components/home/HomeSignedIn.svelte';
 import HomeAbout from '../components/home/HomeAbout.svelte';
+import FeaturedGuilds from '../components/home/FeaturedGuilds.svelte';
 import { aboutView } from '../lib/home/about';
 import { loadAboutFacts } from '../lib/home/about-load';
 import activeBuild from '../data/active-build.json';
@@ -66,7 +67,10 @@ const about = aboutView(loadAboutFacts(raidsOpen));
         />
         <HomeHowToStart slot="rail" {signInHref} />
         <HomeFirstRaids slot="rail" client:idle-after-load {raidsOpen} {raids} build={activeBuild.build} />
-        <HomeAbout slot="foot" view={about} />
+        <div slot="foot" class="flex flex-col gap-(--section-gap)">
+          <FeaturedGuilds client:idle-after-load />
+          <HomeAbout view={about} />
+        </div>
       </HomeGrid>
     </div>
     <HomeSignedIn client:idle-after-load {floor} {raidsOpen} {raids} />
@@ -97,5 +101,10 @@ const about = aboutView(loadAboutFacts(raidsOpen));
   .home-out .ui-band[data-art='hero'] header.ui-page-header {
     min-height: 0;
     padding-top: 16px;
+  }
+  @media (min-width: 1024px) {
+    .home-out .ui-band[data-art='hero'] header.ui-page-header {
+      padding-top: 26px;
+    }
   }
 </style>

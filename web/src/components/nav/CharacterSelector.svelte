@@ -29,7 +29,6 @@
   } from '../../lib/character-selector/rows';
   import { createSelectorState } from '../../lib/character-selector/selector-state.svelte';
   import Crest from '../ui/Crest.svelte';
-  import SelectorMenuRow from './SelectorMenuRow.svelte';
   import SelectorPanel from './SelectorPanel.svelte';
 
   const SHEET_QUERY = '(max-width: 1023px)';
@@ -107,10 +106,6 @@
   function close(returnFocus: boolean): void {
     open = false;
     if (returnFocus) void tick().then(() => trigger?.focus());
-  }
-
-  function openFromMenuRow(): void {
-    window.dispatchEvent(new Event(OPEN_SELECTOR_EVENT));
   }
 
   function toggle(): void {
@@ -304,13 +299,6 @@
       <Icon icon={ICON_CHEVRON_DOWN} size={14} class="csel-chev" />
     </button>
   {/if}
-
-  <SelectorMenuRow
-    closed={selector.closed}
-    {current}
-    accountName={selector.accountName}
-    onopen={openFromMenuRow}
-  />
 
   {#if open}
     {#if sheet}

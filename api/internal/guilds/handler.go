@@ -119,6 +119,7 @@ func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	// Public, like the guild page itself: the router's per-client limit is its rate limit.
 	mux.HandleFunc("GET /v1/guilds/search", s.searchGuilds)
 	mux.HandleFunc("GET /v1/guilds/recruiting", s.recruiting)
+	mux.HandleFunc("GET /v1/guilds/featured", s.featured)
 	mux.HandleFunc("GET /v1/me/raid-nights/{raid}", auth.RequireSession(s.raidNight))
 	mux.HandleFunc("GET /v1/characters/{region}/{ruleset}/{name}/ready", auth.RequireSession(s.readyCheck))
 	mux.HandleFunc("GET /v1/guilds/{id}/settings", auth.RequireSession(s.getSettings))

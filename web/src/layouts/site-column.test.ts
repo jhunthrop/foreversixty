@@ -1,6 +1,6 @@
 // The owner's rule: one centred page frame for the whole site, one width on every page at a given
 // viewport (2026-11-10: "consistent width for every experience"). `.page-column` (global.css) is
-// the frame: Base.astro puts the header bar, the page body and the footer in it, a full-bleed band
+// the frame: Base.astro puts the page body and the footer in it, a full-bleed band
 // breaks out with `.full-bleed` and puts its content back with `.page-column`, and no page or
 // component declares a page-level container, a frame width or a frame gutter of its own. A narrower
 // measure inside the frame is named: the `.measure-*` classes, or ui/Page's `reading` and `form`.
@@ -47,8 +47,6 @@ const FORBIDDEN: ReadonlyArray<{ pattern: RegExp; why: string }> = [
 const ALLOWED: Readonly<Record<string, readonly RegExp[]>> = {
   // The item tooltip sizes itself to the viewport, minus a margin.
   'components/ItemTooltip.svelte': [/calc\(100vw_-_32px\)/],
-  // The header bar's phone name clamp reads the viewport, not a page container.
-  'styles/nav.css': [/calc\(100vw - 460px\)/],
   // The frame's own width and gutter (web layout spec 2026-11-05 §3.2): the tokens, not a container.
   'styles/tokens.css': [/clamp\(1600px, 100vw - 160px, 1792px\)/, /--page-(?:max|gutter):/],
   // The frame itself, the breakout, and the clip that keeps it from adding a scrollbar.
@@ -87,15 +85,14 @@ describe('the single site column', () => {
     expect(html).toMatch(/<div class="page-column"[^>]*>\s*<main data-probe>body<\/main>\s*<\/div>/);
   });
 
-  it('Base.astro puts the header bar in the same frame, and gives no page a column of its own', async () => {
+  it('Base.astro puts the page column beside the side nav, and gives no page a column of its own', async () => {
     const container = await createPageContainer();
     const html = await container.renderToString(Base, {
       props: { title: 'Column', description: 'x', path: '/column' },
       slots: { default: '<main data-probe>body</main>' },
     });
-    expect(html).toMatch(
-      /<div class="site-top[^"]*"[^>]*>\s*<div class="page-column">\s*<header class="site-header"/,
-    );
+    expect(html).toMatch(/<div class="app"[^>]*>\s*<aside[^>]*class="side"/);
+    expect(html).toMatch(/<div class="shell-page"[^>]*>[\s\S]*<div class="page-column" data-page-body/);
     expect(html).not.toMatch(/data-column/);
   });
 
