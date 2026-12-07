@@ -367,46 +367,42 @@ Both run the same image as the API, dispatched on their first argument.
       --image <the API image> --region us-east1 --args sim-validate \
       --cpu 4 --memory 4Gi --task-timeout 30m
 
-## Stripe: going live
+## Guild support: Stripe and jobs
 
-Billing is off until the three `STRIPE_*` variables exist on the Cloud Run service; the
-deploy workflow touches no Stripe secret or switch (the creator program's `STRIPE_PAYOUTS_KEY` and
-`CREATOR_PAYOUTS` included), so each is set once by hand and survives every deploy.
-The account runs Stripe's Managed Payments (Stripe is the merchant of record and handles
-sales tax), which is why `stripe-setup` gives every product a tax code. In order:
+Guild support (members boosting their guild at $3.50 a boost a month) is the only thing Stripe
+sells. The account runs Stripe's Managed Payments (Stripe is the merchant of record and handles
+sales tax), so every support subscription starts in Checkout, never through the API. The deploy
+workflow touches no Stripe secret or switch, so each below is set once by hand and survives
+every deploy. Live since 2026-12-07:
 
-1. Activate the Stripe account (identity, bank account, statement descriptor `FOREVERSIXTY`).
-2. Put the live secret key in Secret Manager, never in a shell history or a chat:
-   `gcloud secrets create STRIPE_SECRET_KEY --project foreversixty --data-file=<file>` (then
-   delete the file). The sandbox key is `STRIPE_SECRET_KEY_TEST`.
-3. Create the products, prices and the Customer Portal configuration in live mode with the
-   same command the sandbox got, from a shell whose `STRIPE_SECRET_KEY` is read from Secret
-   Manager and `STRIPE_ENVIRONMENT=live`; `PUBLIC_BASE_URL=https://foreversixty.gg` so the
-   portal links the real legal pages: `go run ./cmd/api stripe-setup`. It is idempotent.
-4. Create the webhook endpoint for `https://api.foreversixty.gg/v1/billing/webhook` through the
-   API, not the Dashboard, with `api_version` set to the version stripe-go was built for
-   (`stripe.APIVersion`, `2025-08-27.basil` for v82): the library rejects an event of any other
-   version as unverifiable, and a Dashboard-made endpoint gets the account's newer default.
-   Events: `checkout.session.completed`, `customer.subscription.created`,
-   `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid` and
-   `invoice.payment_failed`. Put its signing secret in Secret Manager as
-   `STRIPE_WEBHOOK_SECRET` without it ever touching a terminal.
-5. Wire the service, which restarts it with billing on:
-   `gcloud run services update api --region us-east1 --update-secrets STRIPE_SECRET_KEY=STRIPE_SECRET_KEY:latest,STRIPE_WEBHOOK_SECRET=STRIPE_WEBHOOK_SECRET:latest --update-env-vars STRIPE_ENVIRONMENT=live`
-6. Create the `stripe-reconcile` job and its nightly schedule (below), then buy and cancel one
-   real Premium month yourself and refund it in the Dashboard: the webhook lands, the account
-   page shows Premium, the portal cancels it at period end.
+- Product `prod_fs_guild_boost` "Guild boost", tax code `txcd_10000000`; one monthly price of
+  350 USD, lookup key `fs_guild_boost_monthly`, tax behaviour unspecified (as verified in test
+  mode). Its id is the secret `STRIPE_SUPPORT_PRICE_ID`.
+- Webhook endpoint `https://api.foreversixty.gg/v1/support/webhook`, made through the API (not
+  the Dashboard) with `api_version` `2025-08-27.basil`, the version stripe-go v82 verifies;
+  events `checkout.session.completed`, `customer.subscription.updated`,
+  `customer.subscription.deleted`, `invoice.paid`, `charge.refunded`. Its signing secret went
+  straight into Secret Manager as `STRIPE_SUPPORT_WEBHOOK_SECRET`, never through a terminal.
+- The service: `--update-secrets STRIPE_SUPPORT_WEBHOOK_SECRET=STRIPE_SUPPORT_WEBHOOK_SECRET:latest,STRIPE_SUPPORT_PRICE_ID=STRIPE_SUPPORT_PRICE_ID:latest --update-env-vars SUPPORT_ENABLED=true`.
+  Off (the default), the support routes answer 404.
+- The old Premium, Guild and Raid guild products and prices are archived, and the old billing
+  webhook (`/v1/billing/webhook`) is disabled.
 
-The entitlements/billing lane adds two more, both cheap and short-lived — `stripe-setup` is
-run by hand once per mode (see "First-time setup" above); `stripe-reconcile` is scheduled
-nightly the same way `sim-validate` already is:
+Three Cloud Run jobs carry the guild features. Each has the `raid-posts` job's env, secrets,
+Cloud SQL connection (`trycommish:us-east1:commish-pg`) and gen2 environment;
+`support-daily` also has the two support secrets and `SUPPORT_ENABLED=true`. When copying env
+from another job, keep `LLM_REASONING=off` a string: YAML reads a bare `off` as false and the
+config check rejects it.
 
-    gcloud run jobs create stripe-reconcile \
-      --image <the API image> --region us-east1 --args stripe-reconcile \
-      --cpu 1 --memory 512Mi --task-timeout 5m
+| Job | Scheduler job | Schedule (UTC) | What it does |
+| --- | --- | --- | --- |
+| `support-daily` | `support-daily-nightly` | `15 5 * * *` | reconciles supports with Stripe, ends lapsed ones, recomputes levels |
+| `recruit-radar` | `recruit-radar-daily` | `0 17 * * *` | posts matching players to supported guilds' recruiting channels |
+| `match-mail` | `match-mail-weekly` | `0 16 * * 2` | weekly guild match emails to opted-in players |
 
-    gcloud scheduler jobs create http stripe-reconcile-nightly \
-      --schedule "0 4 * * *" --uri "https://us-east1-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/foreversixty/jobs/stripe-reconcile:run" \
+    gcloud scheduler jobs create http support-daily-nightly \
+      --schedule "15 5 * * *" --time-zone Etc/UTC \
+      --uri "https://us-east1-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/foreversixty/jobs/support-daily:run" \
       --http-method POST --oauth-service-account-email api-runtime@foreversixty.iam.gserviceaccount.com
 
 ## Creator program
