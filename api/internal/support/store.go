@@ -9,6 +9,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 )
 
 // Statuses a row counts toward the guild's level with. incomplete also blocks a second
@@ -20,8 +22,8 @@ const (
 	StatusCanceled   = "canceled"
 )
 
-// countedSQL is the SQL list of counted statuses.
-const countedSQL = `('active', 'past_due')`
+// countedSQL is the SQL list of counted statuses, the one list the recruiting directory also reads.
+const countedSQL = guilds.SupportCountedSQL
 
 // liveSQL is the SQL list of statuses the one-per-account-per-guild index covers.
 const liveSQL = `('active', 'past_due', 'incomplete')`

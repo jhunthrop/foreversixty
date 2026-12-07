@@ -5951,6 +5951,44 @@ components:
         role_outcome: { type: [string, "null"] }
         dm_outcome: { type: [string, "null"] }
         sheet: { $ref: '#/components/schemas/ApplicantSheet' }
+    RecruitingDirectory:
+      type: object
+      description: GET /v1/guilds/recruiting in directory mode.
+      required: [guilds, featured, total, page]
+      properties:
+        guilds: { type: array, items: { $ref: '#/components/schemas/DirectoryGuild' } }
+        featured: { type: array, items: { $ref: '#/components/schemas/DirectoryGuild' } }
+        total: { type: integer }
+        page: { type: integer }
+    DirectoryGuild:
+      type: object
+      description: >-
+        A directory row: the legacy RecruitingGuild fields with their meaning (faction "" when
+        unknown, needs "" with no spec or role asked), then the card. schedule_local is the
+        weekly schedule in the viewer's tz.
+      required: [guild_id, name, faction, schedule, needs, crest_url, region, ruleset, level, supporters, play_style, loot, language, schedule_local, schedule_matched, pitch, wanted, members, path, header_url, updated_at]
+      properties:
+        guild_id: { type: integer, format: int64 }
+        name: { type: string }
+        faction: { type: string }
+        schedule: { type: string }
+        needs: { type: string }
+        crest_url: { type: [string, "null"] }
+        region: { type: string }
+        ruleset: { type: string }
+        level: { type: integer, minimum: 0, maximum: 3 }
+        supporters: { type: integer }
+        play_style: { type: [string, "null"] }
+        loot: { type: [string, "null"] }
+        language: { type: string }
+        schedule_local: { type: array, items: { $ref: '#/components/schemas/RecruitSlot' } }
+        schedule_matched: { type: boolean }
+        pitch: { type: string }
+        wanted: { type: array, items: { $ref: '#/components/schemas/RecruitWanted' } }
+        members: { type: integer }
+        path: { type: string }
+        header_url: { type: [string, "null"] }
+        updated_at: { type: [string, "null"], format: date-time }
     RecruitingGuilds:
       type: object
       required: [rows]
@@ -8281,6 +8319,15 @@ paths:
         first start of its planned raids over the next two weeks in its raid time zone ("Wed and
         Sat, 8:00 pm CST"), "" with neither; needs is the spec's role (damage, healer, tank).
         Cached 60 s. 400 bad_request on an unknown spec, faction, region or ruleset.
+
+        Directory mode (the web's Recruiting guilds): any of page, limit, role, class, days,
+        after, before, tz, play_style, loot or language switches the answer to a
+        RecruitingDirectory and makes spec and faction optional. days (comma list 0-6, 0 =
+        Sunday), after and before (HH:MM, a raid's start) are in tz (IANA, default UTC). A
+        guild with no weekly schedule is never dropped by a day or hour filter; it sorts after
+        the guilds whose schedule fits. Ranked by support level, then match, then the newest
+        recruiting edit; featured is up to 3 level III matches rotated daily. limit defaults to
+        20, at most 48. 422 invalid naming the parameter.
       operationId: listRecruitingGuilds
       tags: [app]
       x-authenticated: false
@@ -8304,6 +8351,35 @@ paths:
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RecruitingGuilds' } } }
         '400':
           description: "bad_request, with the field"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/featured:
+    get:
+      operationId: listFeaturedGuilds
+      summary: The home page's Featured places (public)
+      description: >-
+        Up to n (default and at most 4) recruiting guilds at support level II or III, rotated
+        daily; the directory's filters narrow it when given. Cached 60 s. 422 invalid naming the
+        parameter.
+      x-authenticated: false
+      parameters:
+        - { name: n, in: query, schema: { type: integer, minimum: 1, maximum: 4 } }
+      responses:
+        '200':
+          description: "The featured guilds"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [guilds]
+                        properties:
+                          guilds: { type: array, items: { $ref: '#/components/schemas/DirectoryGuild' } }
+        '422':
+          description: "invalid, with the parameter"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
   /v1/guilds/search:
     get:
