@@ -42,6 +42,9 @@ const (
 	ApplicationMessageOfficer Kind = "application.message.officer"
 	// LfgInvite is an officer's invite to apply, to a player looking for a guild.
 	LfgInvite Kind = "lfg.invite"
+	// RaidNotReady tells the officers which signed raiders are not raid-ready, at raid.short's
+	// lead.
+	RaidNotReady Kind = "raid.not_ready"
 )
 
 // Channel is one way a notification reaches a player.
@@ -125,6 +128,9 @@ var Catalogue = []Spec{
 	// Looking for guild (plan 2026-12-06-looking-for-guild Task 1): a recruiting guild's officer
 	// invites the listed player to apply.
 	{Kind: LfgInvite, Who: WhoPlayer, DefaultOn: true},
+	// The readiness alert (owner 2026-12-07): signed raiders the Readiness page has short of
+	// something, once per raid at raid.short's lead.
+	{Kind: RaidNotReady, Who: WhoOfficers, DefaultOn: true, Officer: true},
 }
 
 // Lookup is kind's catalogue entry; ok is false for a kind the catalogue does not name.

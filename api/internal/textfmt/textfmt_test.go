@@ -157,6 +157,21 @@ func TestRaidClockNamesTheZone(t *testing.T) {
 	check(t, "RaidClock UTC", pull, RaidClock(pull, Location("")), "2:30 am UTC")
 }
 
+func TestPossessiveTakesAnApostropheAloneAfterS(t *testing.T) {
+	cases := map[string]string{
+		"Frickin Laserbeams": "Frickin Laserbeams'",
+		"Gorvash":            "Gorvash's",
+		"Ilsas":              "Ilsas'",
+		"BRAKKAS":            "BRAKKAS'",
+		"":                   "",
+	}
+	for name, want := range cases {
+		if got := Possessive(name); got != want {
+			t.Errorf("Possessive(%q) = %q, want %q", name, got, want)
+		}
+	}
+}
+
 func TestLocationFallsBackToUTC(t *testing.T) {
 	for _, name := range []string{"", "Not/AZone"} {
 		if got := Location(name); got != time.UTC {

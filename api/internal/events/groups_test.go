@@ -25,6 +25,10 @@ func TestEveryCatalogueKindHasAGroup(t *testing.T) {
 
 func TestOfficerKindsAreTheOfficerGroup(t *testing.T) {
 	for _, s := range Catalogue {
+		// The applicant's message to the officers is an officer kind in the messages group.
+		if s.Kind == ApplicationMessageOfficer {
+			continue
+		}
 		if s.Officer != (GroupOf(s.Kind) == GroupOfficer) {
 			t.Errorf("%s: officer %v, group %s", s.Kind, s.Officer, GroupOf(s.Kind))
 		}
@@ -33,13 +37,14 @@ func TestOfficerKindsAreTheOfficerGroup(t *testing.T) {
 
 func TestGroupsMatchTheAppsSettings(t *testing.T) {
 	cases := map[Group][]Kind{
-		GroupRaids:   {RaidPosted, RaidSignupNudge, RaidChanged, RaidRosterSet, RaidRosterMoved, RaidStarting},
-		GroupGear:    {BandEntered, BisChanged, LootAwarded, SimFinished, GameMilestone},
-		GroupLogs:    {ReportReady, RaidSummary, CoachReady, RankingBest},
-		GroupLadder:  {GuildSimPassed},
-		GroupTiers:   {TierMoved},
-		GroupOfficer: {RosterPending, RaidShort, RaidLateChange, GuildApplicant, ApplicationMessageOfficer},
-		GroupAccount: {CharacterLinked, GuildApproved, ApplicationMessage, LfgInvite},
+		GroupRaids:    {RaidPosted, RaidSignupNudge, RaidChanged, RaidRosterSet, RaidRosterMoved, RaidStarting},
+		GroupGear:     {BandEntered, BisChanged, LootAwarded, SimFinished, GameMilestone},
+		GroupLogs:     {ReportReady, RaidSummary, CoachReady, RankingBest},
+		GroupLadder:   {GuildSimPassed},
+		GroupTiers:    {TierMoved},
+		GroupOfficer:  {RosterPending, RaidShort, RaidLateChange, GuildApplicant, RaidNotReady},
+		GroupAccount:  {CharacterLinked, GuildApproved},
+		GroupMessages: {ApplicationMessage, ApplicationMessageOfficer, LfgInvite},
 	}
 	for g, want := range cases {
 		if got := KindsOf(g); !slices.Equal(got, want) {

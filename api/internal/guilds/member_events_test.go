@@ -23,15 +23,18 @@ func TestApprovingACharacterTellsItsAccount(t *testing.T) {
 	}
 }
 
+// onyxiaEncounter is Onyxia's encounter id, a loot table boss.
+const onyxiaEncounter = 1084
+
 func TestALootAwardTellsTheWinner(t *testing.T) {
 	w, pub := eventsWorld(t)
-	w.h.svc.publishLootAwarded(context.Background(), w.gid, 41, memberKeyA, 17078)
+	w.h.svc.publishLootAwarded(context.Background(), w.gid, 41, memberKeyA, onyxiaEncounter, 17078)
 	got := pub.waitFor(t, events.LootAwarded, 1)[0]
-	if got.Audience.UserIDs[0] != w.member || got.DedupeKey != "loot.awarded:41" || !strings.HasPrefix(got.Body, "Kraggor was awarded") {
+	if got.Audience.UserIDs[0] != w.member || got.DedupeKey != "loot.awarded:41" || !strings.HasSuffix(got.Body, " to you, Onyxia's Lair") {
 		t.Fatalf("loot %+v", got)
 	}
 	// An award to no roster character tells nobody.
-	w.h.svc.publishLootAwarded(context.Background(), w.gid, 42, "invite:99", 17078)
+	w.h.svc.publishLootAwarded(context.Background(), w.gid, 42, "invite:99", onyxiaEncounter, 17078)
 	pub.waitFor(t, events.LootAwarded, 1)
 }
 
@@ -87,12 +90,14 @@ func TestTheNightsSummaryOffersTheCoachToAHolder(t *testing.T) {
 }
 
 func TestLootSegmentsStyleTheNameAndItem(t *testing.T) {
-	segs := lootSegments("Gorvash", "warrior", "Deathbringer", 17068, 4, "Olympus")
-	if got := events.SegmentsText(segs); got != "Gorvash was awarded Deathbringer by Olympus." {
+	segs := lootSegments("Deathbringer", 17068, 4, "Onyxia's Lair")
+	if got := events.SegmentsText(segs); got != "Deathbringer to you, Onyxia's Lair" {
 		t.Fatalf("text %q", got)
 	}
-	if segs[0].Style != events.StyleName || segs[0].Class != "warrior" || segs[2].Style != events.StyleItem ||
-		*segs[2].ItemID != 17068 || *segs[2].Quality != 4 {
+	if segs[0].Style != events.StyleItem || *segs[0].ItemID != 17068 || *segs[0].Quality != 4 {
 		t.Fatalf("segments %+v", segs)
+	}
+	if got := events.SegmentsText(lootSegments("Deathbringer", 17068, 4, "")); got != "Deathbringer to you" {
+		t.Fatalf("no zone %q", got)
 	}
 }

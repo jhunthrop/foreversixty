@@ -449,7 +449,7 @@ public extension Endpoint where Response == NotificationSettings {
 }
 
 public extension Endpoint where Response == ActivityPage {
-    /// GET /v1/me/activity: The player's Activity inbox (dark, APP_NOTIFICATIONS_ENABLED)
+    /// GET /v1/me/activity: The player's Activity inbox
     static func getActivity(group: String? = nil, before: Int64? = nil, limit: Int? = nil) -> Endpoint {
         Endpoint(method: .get, path: "/v1/me/activity", query: [
             group.map { URLQueryItem(name: "group", value: "\($0)") },
@@ -460,7 +460,7 @@ public extension Endpoint where Response == ActivityPage {
 }
 
 public extension Endpoint where Response == ActivityUnread {
-    /// POST /v1/me/activity/read: Mark the player's Activity read through a row (dark, APP_NOTIFICATIONS_ENABLED)
+    /// POST /v1/me/activity/read: Mark the player's Activity read through a row
     static func markActivityRead(_ body: ActivityReadRequest) throws(APIError) -> Endpoint {
         try .json(.post, "/v1/me/activity/read", body: body)
     }

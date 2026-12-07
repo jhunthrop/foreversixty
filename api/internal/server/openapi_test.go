@@ -58,6 +58,7 @@ func TestOpenAPIListsEveryRoute(t *testing.T) {
 		"/v1/directory/opt-out/code", "/v1/directory/opt-out/status", "/v1/directory/opt-out/account",
 		"/v1/guilds/{id}/support", "/v1/guilds/{id}/support/checkout", "/v1/guilds/{id}/support/discord-role", "/v1/support/webhook",
 		"/v1/lfg", "/v1/lfg/unsubscribe", "/v1/me/lfg", "/v1/characters/{region}/{ruleset}/{name}/lfg", "/v1/characters/{region}/{ruleset}/{name}/lfg/refresh", "/v1/guilds/{id}/lfg-invites",
+		"/v1/me/activity", "/v1/me/activity/read", "/v1/me/inbox", "/v1/me/inbox/{thread}/read", "/v1/me/unread",
 	}
 	for _, p := range requiredPaths {
 		if _, ok := paths[p]; !ok {

@@ -2113,12 +2113,16 @@ components:
           items:
             type: object
             title: GuildSearchRow
-            required: [name, region, ruleset, path]
+            required: [name, region, ruleset, path, crest_url, faction, members, support_level]
             properties:
               name: { type: string }
               region: { type: string }
               ruleset: { type: string }
               path: { type: string, description: "The guild page's site path, /guild/{region}/{ruleset}/{slug}" }
+              crest_url: { type: [string, "null"], description: "The guild's uploaded crest; null draws the faction's crest." }
+              faction: { type: [string, "null"], enum: [alliance, horde, null], description: "The guild's majority faction; null when unresolved." }
+              members: { type: integer, minimum: 0, description: "Verified member accounts." }
+              support_level: { type: integer, minimum: 0, maximum: 3, description: "The guild's support level; the typeahead draws the painted badge from level 1." }
     SimInput:
       type: object
       description: >-
@@ -4511,8 +4515,8 @@ components:
               kind: { type: string, description: "The catalogue's name: raid.posted, raid.starting, sim.finished, ..." }
               group:
                 type: string
-                enum: [raids, gear, logs, ladder, tiers, officer, account]
-                description: "The kind's group (events.GroupOf); always sent, optional so an older body still decodes."
+                enum: [raids, gear, logs, ladder, tiers, officer, account, messages]
+                description: "The kind's group (events.GroupOf); always sent, optional so an older body still decodes. messages holds application.message, application.message.officer and lfg.invite."
               who: { type: string, description: "player, guild_members, signed_up, in_and_late, raiders, officers, payer, everyone" }
               officer: { type: boolean, description: Show only to officers. }
               quiet_exempt: { type: boolean }
@@ -4553,19 +4557,37 @@ components:
       type: object
       description: >-
         One notification event the player was a recipient of, recorded whatever their push and
-        Discord choices and quiet hours. Show copy from title and body; open link on a tap.
-      required: [id, kind, group, title, body, link, occurred_at, read, icon]
+        Discord choices and quiet hours. Show copy from title and body; open link on a tap (the
+        apps) or web_link (the site).
+      required: [id, kind, group, title, body, link, web_link, data, occurred_at, read, icon]
       properties:
         id: { type: integer, format: int64, description: "Rising; the cursor of before and through." }
         kind: { type: string, description: "The catalogue's name: raid.posted, sim.finished, ..." }
         group:
           type: string
           description: >-
-            raids, gear, logs, ladder, tiers, officer or account. The app shows the first six as
-            filters and account rows under All only; treat an unknown group as account.
+            raids, gear, logs, ladder, tiers, officer, account or messages. The app shows the first
+            six as filters and account rows under All only; treat an unknown group as account.
+            messages rows (application.message, application.message.officer, lfg.invite) come only
+            with group=messages: All leaves them out, as the site's bell does.
         title: { type: string }
         body: { type: string }
         link: { type: string, description: "The deep link, an https://foreversixty.gg/... URL; empty when there is none." }
+        web_link:
+          type: [string, "null"]
+          description: >-
+            Where the site opens the row: a site path with its query or anchor
+            (/guild/us/pvp/olympus-xxvii/raids/311, .../applications?app=12, .../readiness), never
+            an /app/ path; null when the row has no page on the site. Rows written before web
+            links carry their link's path.
+        data:
+          type: object
+          additionalProperties: { type: string }
+          description: >-
+            The event's facts as strings, {} when it has none: guild_id, raid_id and starts_at
+            (RFC 3339, UTC) on the raid kinds, so the site writes the time in the viewer's zone;
+            class, the class slug of the player the row names (raid.late_change, guild.applicant);
+            guild_id and application_id on the application kinds.
         occurred_at: { type: string, format: date-time, description: "RFC 3339, UTC" }
         read: { type: boolean }
         icon:
@@ -4578,7 +4600,8 @@ components:
             guildsim.passed the passer's spec icon (ability_warrior_innerrage for a Fury warrior).
             Any other row, and rows written before icons, its group's: raids inv_misc_book_09,
             gear inv_misc_bag_10, logs inv_misc_book_11, ladder inv_misc_pocketwatch_01, tiers
-            inv_misc_book_09, officer inv_scroll_08, account inv_misc_gear_01.
+            inv_misc_book_09, officer inv_scroll_08, account inv_misc_gear_01, messages
+            inv_scroll_07.
         segments:
           type: array
           items: { $ref: '#/components/schemas/FeedSegment' }
@@ -4588,12 +4611,98 @@ components:
             plain body: loot.awarded and guildsim.passed carry it.
         crest: { type: string, description: "The class slug of the other player the row is about (guildsim.passed's passer); absent otherwise." }
         figure: { type: number, description: "The row's number when it has one: sim.finished's DPS, guildsim.passed's figure; the body then leaves it out (sim.finished keeps its headline, maybe empty; guildsim.passed the lead). Absent otherwise." }
+    InboxGuild:
+      type: object
+      required: [id, name, crest_url, faction, path]
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        crest_url: { type: [string, "null"], description: "The guild's crest; null: draw the faction's." }
+        faction: { type: [string, "null"], enum: [alliance, horde, null] }
+        path: { type: string, description: "The guild page's site path, /guild/{region}/{ruleset}/{slug}." }
+    InboxCharacter:
+      type: object
+      description: The applicant's (or the invited) character, each part null when unknown.
+      required: [character_key, name, class, spec, spec_name, group, level, item_level]
+      properties:
+        character_key: { type: string }
+        name: { type: string }
+        class: { type: [string, "null"] }
+        spec: { type: [string, "null"] }
+        spec_name: { type: [string, "null"] }
+        group: { type: [string, "null"], description: "tank, healer, melee or ranged." }
+        level: { type: [integer, "null"] }
+        item_level: { type: [integer, "null"] }
+    InboxMessage:
+      type: object
+      required: [body, author, own, at]
+      properties:
+        body: { type: string }
+        author: { type: string, enum: [applicant, officer], description: "Whose side wrote it." }
+        own: { type: boolean, description: "The reader's side wrote it." }
+        at: { type: string, format: date-time }
+    InboxRow:
+      type: object
+      description: >-
+        One conversation: an application's thread (the reader's own, or one in a guild the reader
+        is a verified officer or leader of that is pending or has messages), or an invite to apply
+        the reader has not answered by applying.
+      required: [thread, kind, side, application_id, guild, character, status, last_message, updated_at, unread, web_link]
+      properties:
+        thread: { type: string, description: "application-{id} or invite-{guild_id}; the {thread} of POST /v1/me/inbox/{thread}/read." }
+        kind: { type: string, enum: [application, invite] }
+        side: { type: string, enum: [applicant, officer, invited], description: "The reader's side of the thread." }
+        application_id: { type: [integer, "null"], format: int64, description: "null on an invite." }
+        guild: { $ref: '#/components/schemas/InboxGuild' }
+        character: { oneOf: [{ $ref: '#/components/schemas/InboxCharacter' }, { type: "null" }] }
+        status: { type: [string, "null"], enum: [pending, accepted, declined, withdrawn, null], description: "The application's; null on an invite." }
+        last_message: { oneOf: [{ $ref: '#/components/schemas/InboxMessage' }, { type: "null" }], description: "The thread's last message; with none yet, the application's note as the applicant's; null on an invite or an empty note." }
+        updated_at: { type: string, format: date-time }
+        unread: { type: integer, description: "The other side's messages after the reader's last read; 0 or 1 on an invite." }
+        web_link: { type: string, description: "An officer's: {guild path}/applications?app={id}. The applicant's and the invited: {guild path}/recruit." }
+    InboxView:
+      type: object
+      required: [rows, unread, officer_guilds]
+      properties:
+        rows: { type: array, items: { $ref: '#/components/schemas/InboxRow' }, description: "Newest first, at most 30." }
+        unread: { type: integer, description: "Every row's unread summed: the Messages badge." }
+        officer_guilds: { type: array, items: { $ref: '#/components/schemas/InboxGuild' }, description: "The guilds the reader is a verified officer or leader of, for the panel's guild filter." }
+    InboxUnread:
+      type: object
+      required: [unread]
+      properties:
+        unread: { type: integer, description: "The reader's message count left after the read." }
+    BarNextRaid:
+      type: object
+      required: [guild_id, raid_id, zone, zone_name, title, starts_at, own_state, signed, size, path]
+      properties:
+        guild_id: { type: integer, format: int64 }
+        raid_id: { type: integer, format: int64 }
+        zone: { type: string, description: "The zone key (onyxia, molten_core, ...); empty when the raid has none." }
+        zone_name: { type: string, description: "The zone as players name it, else the raid's title." }
+        title: { type: string }
+        starts_at: { type: string, format: date-time }
+        own_state: { type: [string, "null"], enum: [in, late, bench, maybe, out, null], description: "The answer of character_key, null when unanswered or no character_key was sent." }
+        signed: { type: integer, description: "In plus Late." }
+        size: { type: [integer, "null"], description: "The raid's size, null when unknown." }
+        path: { type: string, description: "The raid page's site path." }
+    UnreadView:
+      type: object
+      required: [notifications, messages, by_group, next_raid]
+      properties:
+        notifications: { type: integer, description: "Unread Activity rows, messages left out: the bell's badge." }
+        messages: { type: integer, description: "Unread messages over every inbox thread: the Messages badge (InboxView.unread)." }
+        by_group:
+          type: object
+          description: "Unread Activity rows per group, every group but messages present (0 when none): raids, gear, logs, ladder, tiers, officer, account."
+          additionalProperties: { type: integer }
+        next_raid: { oneOf: [{ $ref: '#/components/schemas/BarNextRaid' }, { type: "null" }], description: "The soonest planned or locked raid within 7 days of a guild the reader is a verified member of (guild_id narrows to one); null when none." }
     ActivityPage:
       type: object
       required: [rows, unread, next_before]
       properties:
         rows: { type: array, items: { $ref: '#/components/schemas/ActivityRow' }, description: Newest first. }
-        unread: { type: integer, description: "The account's whole unread count, for the tab badge; not the page's." }
+        unread: { type: integer, description: "The account's whole unread count, for the tab badge; not the page's. Leaves out the messages group, as All does." }
         next_before: { type: [integer, "null"], format: int64, description: "The before of the next page; null on the last page." }
     ActivityReadRequest:
       type: object
@@ -4604,7 +4713,7 @@ components:
       type: object
       required: [unread]
       properties:
-        unread: { type: integer, description: "The account's unread count after the change." }
+        unread: { type: integer, description: "The account's unread count after the change, messages left out." }
     PushTokenRequest:
       type: object
       required: [platform, token]
@@ -8808,8 +8917,9 @@ paths:
         contains match on the guild's name over every guild that has a page (any guild the
         site knows); the text matches literally (% and _ are not wildcards). region and ruleset
         narrow it when given. At most 5 rows: names that start with the text first, then by
-        name. Each row is { name, region, ruleset, path }, path the guild page's site path
-        (/guild/{region}/{ruleset}/{slug}, the site's guildHref slug). rows is never null.
+        name. Each row is { name, region, ruleset, path, crest_url, faction, members, support_level },
+        path the guild page's site path (/guild/{region}/{ruleset}/{slug}, the site's guildHref
+        slug); the rest is what the top bar's typeahead draws. rows is never null.
       parameters:
         - { name: q, in: query, required: true, schema: { type: string, minLength: 3, maxLength: 40 }, description: "Trimmed first; 3 to 40 characters." }
         - { name: region, in: query, schema: { type: string, enum: [us, eu, kr, tw, cn] } }
@@ -10377,16 +10487,18 @@ paths:
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
   /v1/me/activity:
     get:
-      summary: The player's Activity inbox (dark, APP_NOTIFICATIONS_ENABLED)
+      summary: The player's Activity inbox
       description: >-
-        Session or device token. Every notification event the player got, newest first, whatever
-        their channel choices, kept 90 days. Cache-Control no-store.
+        Session or device token; mounted for every signed-in session (the site's bell), whatever
+        APP_NOTIFICATIONS_ENABLED says. Every notification event the player got, newest first,
+        whatever their channel choices, kept 90 days. All (no group) leaves out the messages
+        group. Cache-Control no-store.
       operationId: getActivity
       tags: [app]
       parameters:
         - $ref: '#/components/parameters/XApp'
         - $ref: '#/components/parameters/XAppInstall'
-        - { name: group, in: query, schema: { type: string, enum: [raids, gear, logs, ladder, tiers, officer, account] }, description: Omitted for All. }
+        - { name: group, in: query, schema: { type: string, enum: [raids, gear, logs, ladder, tiers, officer, account, messages] }, description: "Omitted for All, which leaves out messages." }
         - { name: before, in: query, schema: { type: integer, format: int64, minimum: 1 }, description: The next_before of a previous page. }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 30 } }
       responses:
@@ -10408,8 +10520,11 @@ paths:
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
   /v1/me/activity/read:
     post:
-      summary: Mark the player's Activity read through a row (dark, APP_NOTIFICATIONS_ENABLED)
-      description: Session or device token. Marks every row with an id at or below through read.
+      summary: Mark the player's Activity read through a row
+      description: >-
+        Session or device token; mounted for every signed-in session. Marks every row with an id
+        at or below through read, messages left out (a thread's messages are read by POST
+        /v1/me/inbox/{thread}/read or by reading the thread).
       operationId: markActivityRead
       tags: [app]
       requestBody:
@@ -10435,6 +10550,70 @@ paths:
         '401':
           description: "Not signed in"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/me/inbox:
+    get:
+      operationId: getInbox
+      summary: The top bar's Messages panel, one row per conversation
+      description: >-
+        Session or device token; mounted for every signed-in session. Application threads on
+        both sides and unanswered invites to apply, newest first, with each thread's unread.
+        Cache-Control private, no-store.
+      x-authenticated: true
+      responses:
+        '200':
+          description: "The reader's conversations"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - { type: object, properties: { data: { $ref: '#/components/schemas/InboxView' } } }
+        '401': { description: "Not signed in", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/me/inbox/{thread}/read:
+    post:
+      operationId: readInboxThread
+      summary: Mark one conversation read
+      description: >-
+        Session or device token. Reads an application thread through its last message for the
+        reader's side (reading the thread's messages does the same), and the thread's
+        application.message, application.message.officer or lfg.invite Activity rows.
+      x-authenticated: true
+      parameters:
+        - { name: thread, in: path, required: true, schema: { type: string }, description: "application-{id} or invite-{guild_id}, an InboxRow's thread." }
+      responses:
+        '200':
+          description: "The message count left"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - { type: object, properties: { data: { $ref: '#/components/schemas/InboxUnread' } } }
+        '401': { description: "Not signed in", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '404': { description: "not_found: no such thread, or not one of the reader's sides", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/me/unread:
+    get:
+      operationId: getUnread
+      summary: The top bar's badges and next raid
+      description: >-
+        Session or device token; mounted for every signed-in session. The bell's and Messages'
+        unread counts, the bell's per-group counts and the next raid. Cache-Control private,
+        no-store.
+      x-authenticated: true
+      parameters:
+        - { name: guild_id, in: query, schema: { type: integer, format: int64, minimum: 1 }, description: "Narrows next_raid to this guild (the selected character's)." }
+        - { name: character_key, in: query, schema: { type: string }, description: "Whose answer own_state is." }
+      responses:
+        '200':
+          description: "The counts"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - { type: object, properties: { data: { $ref: '#/components/schemas/UnreadView' } } }
+        '400': { description: "bad_request: guild_id is not a positive integer", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '401': { description: "Not signed in", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/me/push-tokens:
     post:
       summary: Register this device's push token (dark, APP_NOTIFICATIONS_ENABLED; device token only)

@@ -6,13 +6,21 @@
         "name": "Lifecycle Test",
         "region": "us",
         "ruleset": "pvp",
-        "path": "/guild/us/pvp/lifecycle-test"
+        "path": "/guild/us/pvp/lifecycle-test",
+        "crest_url": "https://api.foreversixty.gg/v1/guilds/41/crest.webp?v=3f9a1c2e",
+        "faction": "horde",
+        "members": 38,
+        "support_level": 2
       },
       {
         "name": "The Lifecycle Club",
         "region": "us",
         "ruleset": "hardcore",
-        "path": "/guild/us/hardcore/the-lifecycle-club"
+        "path": "/guild/us/hardcore/the-lifecycle-club",
+        "crest_url": null,
+        "faction": null,
+        "members": 0,
+        "support_level": 0
       }
     ]
   },

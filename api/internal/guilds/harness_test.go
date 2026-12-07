@@ -16,6 +16,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
+	"github.com/jhunthrop/foreversixty/api/internal/events"
 )
 
 func testPool(t *testing.T) *pgxpool.Pool {
@@ -89,7 +90,7 @@ func newHTTPHarness(t *testing.T) *httpHarness {
 	accounts := &auth.Store{Pool: pool}
 	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
 	store := &Store{Pool: pool}
-	svc := &Service{Store: store, Accounts: accounts, Log: quiet}
+	svc := &Service{Store: store, Accounts: accounts, Log: quiet, Inbox: &events.Store{Pool: pool}}
 	mux := http.NewServeMux()
 	Mount(mux, svc, 0)
 	h := &httpHarness{t: t, pool: pool, store: store, svc: svc}

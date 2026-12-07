@@ -84,6 +84,9 @@ type Service struct {
 	limiterOnce   sync.Once
 	// Events publishes the player notifications (events.Router); nil publishes nothing.
 	Events events.Publisher
+	// Inbox is the Activity inbox the top bar's reads count and mark (events.Store); nil leaves
+	// /v1/me/inbox and /v1/me/unread unmounted.
+	Inbox ActivityInbox
 	// LiveRaids starts and ends the raid Live Activities; nil sends none.
 	LiveRaids LiveRaids
 	// Coach reads the raid night's coach teaser; nil leaves it null.
@@ -106,6 +109,9 @@ type Service struct {
 // rankings.Mount; this package only ever mutates or serves a signed-in
 // member's own view.
 func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
+	if s.Inbox != nil {
+		mountTopBarRoutes(mux, s)
+	}
 	mux.HandleFunc("POST /v1/guilds/{id}/claim", auth.RequireSession(s.claim))
 	mux.HandleFunc("POST /v1/guilds/{id}/claim/confirm", auth.RequireSession(s.confirmClaim))
 	mux.HandleFunc("POST /v1/guilds/{id}/claim/release", auth.RequireSession(s.releaseClaim))

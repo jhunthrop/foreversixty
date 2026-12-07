@@ -78,7 +78,7 @@ data class ActiveBuild(
 data class ActivityPage(
     /** Newest first. */
     @SerialName("rows") val rows: List<ActivityRow> = emptyList(),
-    /** The account's whole unread count, for the tab badge; not the page's. */
+    /** The account's whole unread count, for the tab badge; not the page's. Leaves out the messages group, as All does. */
     @SerialName("unread") val unread: Int,
     /** The before of the next page; null on the last page. */
     @SerialName("next_before") val nextBefore: Long? = null,
@@ -90,23 +90,27 @@ data class ActivityReadRequest(
     @SerialName("through") val through: Long,
 )
 
-/** One notification event the player was a recipient of, recorded whatever their push and Discord choices and quiet hours. Show copy from title and body; open link on a tap. */
+/** One notification event the player was a recipient of, recorded whatever their push and Discord choices and quiet hours. Show copy from title and body; open link on a tap (the apps) or web_link (the site). */
 @Serializable
 data class ActivityRow(
     /** Rising; the cursor of before and through. */
     @SerialName("id") val id: Long,
     /** The catalogue's name: raid.posted, sim.finished, ... */
     @SerialName("kind") val kind: String,
-    /** raids, gear, logs, ladder, tiers, officer or account. The app shows the first six as filters and account rows under All only; treat an unknown group as account. */
+    /** raids, gear, logs, ladder, tiers, officer, account or messages. The app shows the first six as filters and account rows under All only; treat an unknown group as account. messages rows (application.message, application.message.officer, lfg.invite) come only with group=messages: All leaves them out, as the site's bell does. */
     @SerialName("group") val group: String,
     @SerialName("title") val title: String,
     @SerialName("body") val body: String,
     /** The deep link, an https://foreversixty.gg/... URL; empty when there is none. */
     @SerialName("link") val link: String,
+    /** Where the site opens the row: a site path with its query or anchor (/guild/us/pvp/olympus-xxvii/raids/311, .../applications?app=12, .../readiness), never an /app/ path; null when the row has no page on the site. Rows written before web links carry their link's path. */
+    @SerialName("web_link") val webLink: String? = null,
+    /** The event's facts as strings, {} when it has none: guild_id, raid_id and starts_at (RFC 3339, UTC) on the raid kinds, so the site writes the time in the viewer's zone; class, the class slug of the player the row names (raid.late_change, guild.applicant); guild_id and application_id on the application kinds. */
+    @SerialName("data") val data: Map<String, String> = emptyMap(),
     /** RFC 3339, UTC */
     @SerialName("occurred_at") val occurredAt: String,
     @SerialName("read") val read: Boolean,
-    /** The row's icon, a name under /data/{build}/icons, always sent, as the app mocks draw them: loot.awarded the item's; raid kinds and report.ready the instance's (inv_misc_head_dragon_black for Onyxia's Lair, inv_misc_book_09 for one with none); sim.finished inv_misc_pocketwatch_01; bis.changed and tier.moved inv_misc_book_09; guildsim.passed the passer's spec icon (ability_warrior_innerrage for a Fury warrior). Any other row, and rows written before icons, its group's: raids inv_misc_book_09, gear inv_misc_bag_10, logs inv_misc_book_11, ladder inv_misc_pocketwatch_01, tiers inv_misc_book_09, officer inv_scroll_08, account inv_misc_gear_01. */
+    /** The row's icon, a name under /data/{build}/icons, always sent, as the app mocks draw them: loot.awarded the item's; raid kinds and report.ready the instance's (inv_misc_head_dragon_black for Onyxia's Lair, inv_misc_book_09 for one with none); sim.finished inv_misc_pocketwatch_01; bis.changed and tier.moved inv_misc_book_09; guildsim.passed the passer's spec icon (ability_warrior_innerrage for a Fury warrior). Any other row, and rows written before icons, its group's: raids inv_misc_book_09, gear inv_misc_bag_10, logs inv_misc_book_11, ladder inv_misc_pocketwatch_01, tiers inv_misc_book_09, officer inv_scroll_08, account inv_misc_gear_01, messages inv_scroll_07. */
     @SerialName("icon") val icon: String,
     /** The body styled as the feed's rows are (names in class colour, items with quality and id, strong figures); its texts joined are the body. Absent on a row that has only the plain body: loot.awarded and guildsim.passed carry it. */
     @SerialName("segments") val segments: List<FeedSegment>? = null,
@@ -118,7 +122,7 @@ data class ActivityRow(
 
 @Serializable
 data class ActivityUnread(
-    /** The account's unread count after the change. */
+    /** The account's unread count after the change, messages left out. */
     @SerialName("unread") val unread: Int,
 )
 
@@ -2316,7 +2320,7 @@ data class NotificationChoice(
 data class NotificationEvent(
     /** The catalogue's name: raid.posted, raid.starting, sim.finished, ... */
     @SerialName("kind") val kind: String,
-    /** The kind's group (events.GroupOf); always sent, optional so an older body still decodes. */
+    /** The kind's group (events.GroupOf); always sent, optional so an older body still decodes. messages holds application.message, application.message.officer and lfg.invite. */
     @SerialName("group") val group: String? = null,
     /** player, guild_members, signed_up, in_and_late, raiders, officers, payer, everyone */
     @SerialName("who") val who: String,

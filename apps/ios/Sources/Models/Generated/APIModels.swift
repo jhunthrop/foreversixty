@@ -204,7 +204,7 @@ public struct ActiveBuild: Codable, Sendable, Equatable {
 public struct ActivityPage: Codable, Sendable, Equatable {
     /// Newest first.
     public let rows: [ActivityRow]
-    /// The account's whole unread count, for the tab badge; not the page's.
+    /// The account's whole unread count, for the tab badge; not the page's. Leaves out the messages group, as All does.
     public let unread: Int
     /// The before of the next page; null on the last page.
     public let nextBefore: Int64?
@@ -238,22 +238,26 @@ public struct ActivityReadRequest: Codable, Sendable, Equatable {
     }
 }
 
-/// One notification event the player was a recipient of, recorded whatever their push and Discord choices and quiet hours. Show copy from title and body; open link on a tap.
+/// One notification event the player was a recipient of, recorded whatever their push and Discord choices and quiet hours. Show copy from title and body; open link on a tap (the apps) or web_link (the site).
 public struct ActivityRow: Codable, Sendable, Equatable {
     /// Rising; the cursor of before and through.
     public let id: Int64
     /// The catalogue's name: raid.posted, sim.finished, ...
     public let kind: String
-    /// raids, gear, logs, ladder, tiers, officer or account. The app shows the first six as filters and account rows under All only; treat an unknown group as account.
+    /// raids, gear, logs, ladder, tiers, officer, account or messages. The app shows the first six as filters and account rows under All only; treat an unknown group as account. messages rows (application.message, application.message.officer, lfg.invite) come only with group=messages: All leaves them out, as the site's bell does.
     public let group: String
     public let title: String
     public let body: String
     /// The deep link, an https://foreversixty.gg/... URL; empty when there is none.
     public let link: String
+    /// Where the site opens the row: a site path with its query or anchor (/guild/us/pvp/olympus-xxvii/raids/311, .../applications?app=12, .../readiness), never an /app/ path; null when the row has no page on the site. Rows written before web links carry their link's path.
+    public let webLink: String?
+    /// The event's facts as strings, {} when it has none: guild_id, raid_id and starts_at (RFC 3339, UTC) on the raid kinds, so the site writes the time in the viewer's zone; class, the class slug of the player the row names (raid.late_change, guild.applicant); guild_id and application_id on the application kinds.
+    public let data: [String: String]
     /// RFC 3339, UTC
     public let occurredAt: Date
     public let read: Bool
-    /// The row's icon, a name under /data/{build}/icons, always sent, as the app mocks draw them: loot.awarded the item's; raid kinds and report.ready the instance's (inv_misc_head_dragon_black for Onyxia's Lair, inv_misc_book_09 for one with none); sim.finished inv_misc_pocketwatch_01; bis.changed and tier.moved inv_misc_book_09; guildsim.passed the passer's spec icon (ability_warrior_innerrage for a Fury warrior). Any other row, and rows written before icons, its group's: raids inv_misc_book_09, gear inv_misc_bag_10, logs inv_misc_book_11, ladder inv_misc_pocketwatch_01, tiers inv_misc_book_09, officer inv_scroll_08, account inv_misc_gear_01.
+    /// The row's icon, a name under /data/{build}/icons, always sent, as the app mocks draw them: loot.awarded the item's; raid kinds and report.ready the instance's (inv_misc_head_dragon_black for Onyxia's Lair, inv_misc_book_09 for one with none); sim.finished inv_misc_pocketwatch_01; bis.changed and tier.moved inv_misc_book_09; guildsim.passed the passer's spec icon (ability_warrior_innerrage for a Fury warrior). Any other row, and rows written before icons, its group's: raids inv_misc_book_09, gear inv_misc_bag_10, logs inv_misc_book_11, ladder inv_misc_pocketwatch_01, tiers inv_misc_book_09, officer inv_scroll_08, account inv_misc_gear_01, messages inv_scroll_07.
     public let icon: String
     /// The body styled as the feed's rows are (names in class colour, items with quality and id, strong figures); its texts joined are the body. Absent on a row that has only the plain body: loot.awarded and guildsim.passed carry it.
     public let segments: [FeedSegment]?
@@ -269,6 +273,8 @@ public struct ActivityRow: Codable, Sendable, Equatable {
         title: String,
         body: String,
         link: String,
+        webLink: String? = nil,
+        data: [String: String] = [:],
         occurredAt: Date,
         read: Bool,
         icon: String,
@@ -282,6 +288,8 @@ public struct ActivityRow: Codable, Sendable, Equatable {
         self.title = title
         self.body = body
         self.link = link
+        self.webLink = webLink
+        self.data = data
         self.occurredAt = occurredAt
         self.read = read
         self.icon = icon
@@ -289,10 +297,28 @@ public struct ActivityRow: Codable, Sendable, Equatable {
         self.crest = crest
         self.figure = figure
     }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(Int64.self, forKey: .id)
+        kind = try c.decode(String.self, forKey: .kind)
+        group = try c.decode(String.self, forKey: .group)
+        title = try c.decode(String.self, forKey: .title)
+        body = try c.decode(String.self, forKey: .body)
+        link = try c.decode(String.self, forKey: .link)
+        webLink = try c.decodeIfPresent(String.self, forKey: .webLink)
+        data = try c.decodeIfPresent([String: String].self, forKey: .data) ?? [:]
+        occurredAt = try c.decode(Date.self, forKey: .occurredAt)
+        read = try c.decode(Bool.self, forKey: .read)
+        icon = try c.decode(String.self, forKey: .icon)
+        segments = try c.decodeIfPresent([FeedSegment].self, forKey: .segments)
+        crest = try c.decodeIfPresent(String.self, forKey: .crest)
+        figure = try c.decodeIfPresent(Double.self, forKey: .figure)
+    }
 }
 
 public struct ActivityUnread: Codable, Sendable, Equatable {
-    /// The account's unread count after the change.
+    /// The account's unread count after the change, messages left out.
     public let unread: Int
 
     public init(
@@ -6157,7 +6183,7 @@ public struct NotificationChoice: Codable, Sendable, Equatable {
 public struct NotificationEvent: Codable, Sendable, Equatable {
     /// The catalogue's name: raid.posted, raid.starting, sim.finished, ...
     public let kind: String
-    /// The kind's group (events.GroupOf); always sent, optional so an older body still decodes.
+    /// The kind's group (events.GroupOf); always sent, optional so an older body still decodes. messages holds application.message, application.message.officer and lfg.invite.
     public let group: String?
     /// player, guild_members, signed_up, in_and_late, raiders, officers, payer, everyone
     public let who: String

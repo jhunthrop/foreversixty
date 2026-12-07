@@ -117,10 +117,15 @@ func newRaidPostsServices(cfg config.Config, pool *pgxpool.Pool, log *slog.Logge
 		wireGuildRaidChannel(n, guildService)
 	}
 	svc := raidPostsServices{Guilds: guildService}
-	if router := newEventsRouter(context.Background(), cfg, pool, deps.Notify, log); cfg.Push.Enabled && router != nil {
+	// The scheduled raid events reach the Activity inbox (the web's bell) whatever the flag; the
+	// per-player nudges and the live pushes wait for it.
+	if router := newEventsRouter(context.Background(), cfg, pool, deps.Notify, log); router != nil {
 		store := &events.Store{Pool: pool}
-		guildService.Events, guildService.Nudges = router, store
-		wireLivePusher(context.Background(), cfg, pool, guildService, log)
+		guildService.Events = router
+		if cfg.Push.Enabled {
+			guildService.Nudges = store
+			wireLivePusher(context.Background(), cfg, pool, guildService, log)
+		}
 		svc.Events, svc.Prune = guildService, store
 	}
 	if !botEnabled(cfg, deps, log) {

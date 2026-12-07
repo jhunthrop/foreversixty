@@ -20,13 +20,15 @@ import (
 
 // memberEventCopy is the words of the member notifications.
 var memberEventCopy = struct {
-	ApprovedTitle, ApprovedBody, LootTitle, LootBody, LootBodyNamed string
+	ApprovedTitle, ApprovedBody, LootTitle, LootMine, LootMineNoZone, LootUnnamed string
 }{
 	ApprovedTitle: "Approved to %s",
 	ApprovedBody:  "An officer approved %s to the roster.",
 	LootTitle:     "Loot awarded",
-	LootBody:      "%s was awarded loot by %s.",
-	LootBodyNamed: "%s was awarded %s by %s.",
+	// loot.awarded goes to the winner alone: "Dragonstalker's Helm to you, Onyxia's Lair".
+	LootMine:       "%s to you, %s",
+	LootMineNoZone: "%s to you",
+	LootUnnamed:    "Loot",
 }
 
 // rosterCharacter is one roster row's owner and display name.
@@ -107,16 +109,23 @@ func (s *Service) publishApproved(ctx context.Context, guildID int64, keys []str
 	})
 }
 
-// lootSegments is loot.awarded's named body styled: the character in its class colour, the
-// item in its quality.
-func lootSegments(name, class, item string, itemID, quality int, guild string) []events.Segment {
-	return events.Segmentf(memberEventCopy.LootBodyNamed,
-		events.Name(name, class), events.Item(item, itemID, quality), events.Text(guild))
+// lootSegments is loot.awarded's body styled, the item in its quality, then the raid's zone
+// when known: "Dragonstalker's Helm to you, Onyxia's Lair".
+func lootSegments(item string, itemID, quality int, zone string) []events.Segment {
+	return lootBody(events.Item(item, itemID, quality), zone)
+}
+
+// lootBody is the winner's line around item, a styled item or the plain word Loot.
+func lootBody(item events.Segment, zone string) []events.Segment {
+	if zone == "" {
+		return events.Segmentf(memberEventCopy.LootMineNoZone, item)
+	}
+	return events.Segmentf(memberEventCopy.LootMine, item, events.Text(zone))
 }
 
 // publishLootAwarded tells the account of the character an award went to. An award to an
 // invited member's stand-in row names no roster character, so it tells nobody.
-func (s *Service) publishLootAwarded(ctx context.Context, guildID, awardID int64, characterKey string, itemID int) {
+func (s *Service) publishLootAwarded(ctx context.Context, guildID, awardID int64, characterKey string, encounterID int64, itemID int) {
 	s.background(ctx, func(ctx context.Context) []events.Event {
 		g, err := s.Store.getGuild(ctx, guildID)
 		if err != nil {
@@ -135,12 +144,13 @@ func (s *Service) publishLootAwarded(ctx context.Context, guildID, awardID int64
 		e.Kind, e.Audience = events.LootAwarded, events.Users(c.UserID)
 		e.DedupeKey = fmt.Sprintf("loot.awarded:%d", awardID)
 		e.Title = memberEventCopy.LootTitle
-		e.Body = fmt.Sprintf(memberEventCopy.LootBody, c.Name, g.Name)
+		zone := bossRaidName(encounterID)
+		e.Segments = lootBody(events.Text(memberEventCopy.LootUnnamed), zone)
 		if item, ok := s.Store.ItemIn(s.Store.BisBuild(), c.Class, itemID); ok && item.Name != "" {
-			e.Segments = lootSegments(c.Name, c.Class, item.Name, itemID, item.Quality, g.Name)
-			e.Body = events.SegmentsText(e.Segments)
+			e.Segments = lootSegments(item.Name, itemID, item.Quality, zone)
 			e.Icon = item.Icon
 		}
+		e.Body = events.SegmentsText(e.Segments)
 		e.Data["item_id"] = strconv.Itoa(itemID)
 		return []events.Event{e}
 	})

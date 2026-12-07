@@ -161,4 +161,8 @@ func TestTheCharacterNameIsEscapedInTheSimTitle(t *testing.T) {
 	if want := `A\*b\_c's Frost Mage sim finished`; e.Title != want {
 		t.Fatalf("title = %q, want %q", e.Title, want)
 	}
+	e = SimFinishedEmbed(testBase, testAPI, SimFinished{Spec: "mage-frost", Character: "Frickin Laserbeams"})
+	if want := "Frickin Laserbeams' Frost Mage sim finished"; e.Title != want {
+		t.Fatalf("title = %q, want %q", e.Title, want)
+	}
 }

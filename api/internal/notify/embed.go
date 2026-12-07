@@ -229,8 +229,10 @@ func simTitle(character string, spec specs.Spec, known bool) string {
 	}
 	label := spec.FullName
 	if name := collapse(character); name != "" {
-		return copygen.Fill(embedCopy.SimTitleNamed,
-			"{name}", escapedWithin(name, maxCharacterRunes, maxCharacterRunes), "{spec}", label)
+		escaped := escapedWithin(name, maxCharacterRunes, maxCharacterRunes)
+		title := copygen.Fill(embedCopy.SimTitleNamed, "{name}", escaped, "{spec}", label)
+		// The house possessive: a name ending in s takes the apostrophe alone.
+		return strings.Replace(title, escaped+"'s", textfmt.Possessive(escaped), 1)
 	}
 	return copygen.Fill(embedCopy.SimTitle, "{spec}", label)
 }

@@ -12,13 +12,14 @@ const (
 
 // groupIcons is each group's icon for a row its producer gave none.
 var groupIcons = map[Group]string{
-	GroupRaids:   IconBook,
-	GroupGear:    "inv_misc_bag_10",
-	GroupLogs:    "inv_misc_book_11",
-	GroupLadder:  IconSim,
-	GroupTiers:   IconBook,
-	GroupOfficer: "inv_scroll_08",
-	GroupAccount: "inv_misc_gear_01",
+	GroupRaids:    IconBook,
+	GroupGear:     "inv_misc_bag_10",
+	GroupLogs:     "inv_misc_book_11",
+	GroupLadder:   IconSim,
+	GroupTiers:    IconBook,
+	GroupOfficer:  "inv_scroll_08",
+	GroupAccount:  "inv_misc_gear_01",
+	GroupMessages: "inv_scroll_07",
 }
 
 // kindIcons is the icon of the kinds that always draw the same one, so a row stored without it

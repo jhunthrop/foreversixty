@@ -29,35 +29,39 @@ import (
 // shows a member.
 var raidEventCopy = struct {
 	Posted, SignedOf, SignedOpen, Nudge, Moved, Cancelled, RosterIn, RosterBench, RosterOther string
-	Starting, Minute, Minutes, Short, ShortRole, ShortNotIn, LateChange                       string
+	Starting, Minute, Minutes, Short, ShortRole, ShortNotIn, LateChange, LateAnswer           string
+	ShortTitle, ShortTitleSeats                                                               string
 	MovedIn, MovedBench, MovedLate, MovedMaybe, MovedOut                                      string
 	ActionIn, ActionLate, ActionBench, ActionOut                                              string
 }{
-	Posted:      "%s. %s.",
-	SignedOf:    "%d of %d signed",
-	SignedOpen:  "%d signed",
-	Nudge:       "%s is today at %s. Are you coming?",
-	Moved:       "Moved to %s.",
-	Cancelled:   "This raid was cancelled.",
-	RosterIn:    "The roster is set. You are In.",
-	RosterBench: "The roster is set. You are on the bench.",
-	RosterOther: "The roster is set.",
-	Starting:    "Starts in %s.",
-	Minute:      "1 minute",
-	Minutes:     "%d minutes",
-	Short:       "%s, %s out.",
-	ShortRole:   "%s %d of %d",
-	ShortNotIn:  "%d not answered",
-	LateChange:  "%s changed to Out, %s before the start.",
-	MovedIn:     "An officer moved %s to In.",
-	MovedBench:  "An officer moved %s to the bench.",
-	MovedLate:   "An officer marked %s Late.",
-	MovedMaybe:  "An officer marked %s Maybe.",
-	MovedOut:    "An officer took %s off the roster.",
-	ActionIn:    "In",
-	ActionLate:  "Late",
-	ActionBench: "Bench",
-	ActionOut:   "Out",
+	Posted:          "%s. %s.",
+	SignedOf:        "%d of %d signed",
+	SignedOpen:      "%d signed",
+	Nudge:           "%s is today at %s. Are you coming?",
+	Moved:           "Moved to %s.",
+	Cancelled:       "This raid was cancelled.",
+	RosterIn:        "The roster is set. You are In.",
+	RosterBench:     "The roster is set. You are on the bench.",
+	RosterOther:     "The roster is set.",
+	Starting:        "Starts in %s.",
+	Minute:          "1 minute",
+	Minutes:         "%d minutes",
+	Short:           "%s, %s out.",
+	ShortRole:       "%s %d of %d",
+	ShortNotIn:      "%d not answered",
+	LateChange:      "%s changed to %s (was %s), %s before the start.",
+	LateAnswer:      "%s answered %s, %s before the start.",
+	ShortTitle:      "%s: %d %s short",
+	ShortTitleSeats: "%s: %d short",
+	MovedIn:         "An officer moved %s to In.",
+	MovedBench:      "An officer moved %s to the bench.",
+	MovedLate:       "An officer marked %s Late.",
+	MovedMaybe:      "An officer marked %s Maybe.",
+	MovedOut:        "An officer took %s off the roster.",
+	ActionIn:        "In",
+	ActionLate:      "Late",
+	ActionBench:     "Bench",
+	ActionOut:       "Out",
 }
 
 // SignupCharacterPlaceholder stands for the account's character in an action's path: the app
@@ -98,8 +102,57 @@ func raidEvent(kind events.Kind, guildID int64, p notify.RaidPosted, key string,
 	return events.Event{
 		Kind: kind, Audience: aud, DedupeKey: key, Title: p.Title, Link: p.RaidURL, Icon: zoneicons.For(p.Zone),
 		Thread: events.RaidThread(p.RaidID), Collapse: events.RaidCollapse(kind, p.RaidID),
-		Data: map[string]string{"guild_id": strconv.FormatInt(guildID, 10), "raid_id": strconv.FormatInt(p.RaidID, 10)},
+		// starts_at lets the web write the time in the viewer's zone and fold a raid's rows; the
+		// title and body's own times (raidWhen) are for push and Discord.
+		Data: map[string]string{"guild_id": strconv.FormatInt(guildID, 10), "raid_id": strconv.FormatInt(p.RaidID, 10),
+			"starts_at": p.StartsAt.UTC().Format(time.RFC3339)},
 	}
+}
+
+// signupWords is each sign-up state in the raid card's own words.
+var signupWords = map[string]string{
+	SignupIn: "I'm in", SignupLate: "Late", SignupBench: "Bench", SignupMaybe: "Maybe", SignupOut: "Can't come",
+}
+
+// zoneName is the raid's zone as a player names it, the raid's title when the zone is unknown.
+func zoneName(p notify.RaidPosted) string {
+	if z, ok := ZoneByKey(p.Zone); ok && z.Name != "" {
+		return z.Name
+	}
+	return p.Title
+}
+
+// roleNouns is each roster group's noun, one and many: "1 healer", "2 healers", "3 ranged".
+var roleNouns = map[string][2]string{
+	raidspec.GroupTank: {"tank", "tanks"}, raidspec.GroupHealer: {"healer", "healers"},
+	raidspec.GroupMelee: {"melee", "melee"}, raidspec.GroupRanged: {"ranged", "ranged"},
+}
+
+// shortTitle is raid.short's title: the zone and the worst role gap ("Hyjal Summit: 2 healers
+// short"), else the seats left below the size ("Onyxia's Lair: 28 short").
+func shortTitle(p notify.RaidPosted, short []notify.RoleShort) string {
+	zone := zoneName(p)
+	if worst, ok := worstGap(short); ok {
+		gap := worst.Want - worst.Have
+		nouns := roleNouns[worst.Group]
+		noun := nouns[1]
+		if gap == 1 {
+			noun = nouns[0]
+		}
+		return fmt.Sprintf(raidEventCopy.ShortTitle, zone, gap, noun)
+	}
+	return fmt.Sprintf(raidEventCopy.ShortTitleSeats, zone, p.Size-p.Counts.In-p.Counts.Late)
+}
+
+// worstGap is the short role furthest below its target, the first in roster order on a tie.
+func worstGap(short []notify.RoleShort) (notify.RoleShort, bool) {
+	var worst notify.RoleShort
+	for _, r := range short {
+		if r.Want-r.Have > worst.Want-worst.Have {
+			worst = r
+		}
+	}
+	return worst, worst.Want > worst.Have
 }
 
 // raidKey is a dedupe key of kind for the raid at its current start, so a moved raid is told
@@ -182,6 +235,7 @@ func raidShortEvent(guildID int64, p notify.RaidPosted, lead time.Duration, unan
 	e := raidEvent(events.RaidShort, guildID, p, raidKey(events.RaidShort, p),
 		events.Audience{Kind: events.ToGuildOfficers, GuildID: guildID})
 	short := notify.ShortRoles(p)
+	e.Title = shortTitle(p, short)
 	var gaps []string
 	for _, r := range short {
 		gaps = append(gaps, fmt.Sprintf(raidEventCopy.ShortRole, r.Name, r.Have, r.Want))
@@ -250,10 +304,29 @@ func joinSentences(sentences ...string) string {
 	return strings.Join(out, " ")
 }
 
-func lateChangeEvent(guildID int64, p notify.RaidPosted, characterKey, name string, before time.Duration) events.Event {
-	e := raidEvent(events.RaidLateChange, guildID, p, raidKey(events.RaidLateChange, p, characterKey),
+// lateChange is the raider who answered Can't come close to the start: the character, its class
+// (the name's colour) and its answer before ("" when it had none).
+type lateChange struct {
+	key, name, class, was string
+}
+
+// lateChangeEvent tells the officers in the raid card's words, the earlier answer beside it:
+// "Uzi changed to Can't come (was I'm in), 3 hours before the start."
+func lateChangeEvent(guildID int64, p notify.RaidPosted, c lateChange, before time.Duration) events.Event {
+	e := raidEvent(events.RaidLateChange, guildID, p, raidKey(events.RaidLateChange, p, c.key),
 		events.Audience{Kind: events.ToGuildOfficers, GuildID: guildID})
-	e.Body = fmt.Sprintf(raidEventCopy.LateChange, name, roundedHours(before))
+	name := events.Name(c.name, c.class)
+	out, hours := events.Text(signupWords[SignupOut]), events.Text(roundedHours(before))
+	if was, ok := signupWords[c.was]; ok && c.was != SignupOut {
+		e.Segments = events.Segmentf(raidEventCopy.LateChange, name, out, events.Text(was), hours)
+	} else {
+		e.Segments = events.Segmentf(raidEventCopy.LateAnswer, name, out, hours)
+	}
+	e.Body = events.SegmentsText(e.Segments)
+	e.Crest = c.class
+	if c.class != "" {
+		e.Data["class"] = c.class
+	}
 	return e
 }
 
@@ -372,7 +445,7 @@ func (s *Service) rosterSetEvents(ctx context.Context, raid Raid) []events.Event
 const lateChangeWindow = 24 * time.Hour
 
 // publishLateChange tells the officers a raider answered Out inside the window.
-func (s *Service) publishLateChange(ctx context.Context, raid Raid, characterKey, name string, now time.Time) {
+func (s *Service) publishLateChange(ctx context.Context, raid Raid, c lateChange, now time.Time) {
 	before := raid.StartsAt.Sub(now)
 	if before <= 0 || before > lateChangeWindow {
 		return
@@ -382,7 +455,7 @@ func (s *Service) publishLateChange(ctx context.Context, raid Raid, characterKey
 		if !ok {
 			return nil
 		}
-		return []events.Event{lateChangeEvent(facts.GuildID, facts.Post.RaidPosted, characterKey, name, before)}
+		return []events.Event{lateChangeEvent(facts.GuildID, facts.Post.RaidPosted, c, before)}
 	})
 }
 

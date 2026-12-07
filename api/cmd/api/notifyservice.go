@@ -47,13 +47,10 @@ func newDiscordOAuth(cfg config.Config) notify.OAuthClient {
 
 // newJobGuilds is the guilds service a job tells of a completed report
 // (reports.Completed), on the job's own pool. It carries no Discord
-// poster; with the app notifications on it publishes the night's
-// report.ready to the raiders.
+// poster; it publishes the night's report.ready to the raiders (their
+// Activity inbox, and push with the app notifications on).
 func newJobGuilds(cfg config.Config, pool *pgxpool.Pool, log *slog.Logger) *guilds.Service {
 	g := &guilds.Service{Store: &guilds.Store{Pool: pool}, PublicBaseURL: cfg.PublicBaseURL, Log: log}
-	if !cfg.Push.Enabled {
-		return g
-	}
 	if router := newEventsRouter(context.Background(), cfg, pool, nil, log); router != nil {
 		g.Events = router
 	}

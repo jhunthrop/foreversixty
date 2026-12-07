@@ -34,11 +34,17 @@ func TestApplyPublishesTheApplicantToOfficers(t *testing.T) {
 	if want := fmt.Sprintf("https://foreversixty.gg/app/guild/%d/applicants/%d", gid, a.ID); e.Link != want {
 		t.Fatalf("link %q, want %q", e.Link, want)
 	}
-	if !strings.HasPrefix(e.Title, "New applicant: mirelle") {
+	if e.Title != "mirelle applied" {
 		t.Fatalf("title %q", e.Title)
 	}
-	if e.Body == "" || e.Data["guild_id"] != strconv.FormatInt(gid, 10) || e.Data["application_id"] != strconv.FormatInt(a.ID, 10) ||
-		e.Data["applicant_name"] != "mirelle" || e.Data["applicant"] != strings.TrimPrefix(e.Title, "New applicant: ") {
+	// The web opens the Applications page with the application open; the name draws in its class
+	// colour from the crest.
+	if want := fmt.Sprintf("/guild/us/hardcore/heralds/applications?app=%d", a.ID); e.WebLink != want {
+		t.Fatalf("web link %q, want %q", e.WebLink, want)
+	}
+	if e.Body == "" || e.Crest != "paladin" || e.Data["class"] != "paladin" ||
+		e.Data["guild_id"] != strconv.FormatInt(gid, 10) || e.Data["application_id"] != strconv.FormatInt(a.ID, 10) ||
+		e.Data["applicant_name"] != "mirelle" || !strings.HasPrefix(e.Data["applicant"], "mirelle") {
 		t.Fatalf("event %+v", e)
 	}
 	if len(e.Actions) != 2 || e.Actions[1].ID != "application_decline" || e.Actions[1].Method != http.MethodPost ||
@@ -67,23 +73,22 @@ func TestApplicantActionsAcceptAndDecline(t *testing.T) {
 }
 
 func TestApplicantCopy(t *testing.T) {
-	spec, class, level := "Holy", "Priest", 60
-	c := ApplicantCharacter{Name: "Mirelle", SpecName: &spec, Class: &class, Level: &level}
-	if got := applicantTitle(c); got != "New applicant: Mirelle, Holy Priest 60" {
+	spec, class, level, group, ilvl := "Holy", "priest", 60, "healer", 63
+	c := ApplicantCharacter{Name: "Mirelle", SpecName: &spec, Class: &class, Level: &level, Group: &group, ItemLevel: &ilvl}
+	if got := applicantTitle(c); got != "Mirelle applied" {
 		t.Fatalf("title %q", got)
 	}
-	if got := applicantTitle(ApplicantCharacter{Name: "Ashen"}); got != "New applicant: Ashen" {
-		t.Fatalf("bare title %q", got)
+	if got := applicantBody("Heralds", Application{Character: c}); got != "Holy Priest 60 · Healer · 63 item level" {
+		t.Fatalf("body %q", got)
 	}
-	if got := applicantBody("Heralds", Application{Message: "  "}); got != "Applied to Heralds." {
-		t.Fatalf("empty body %q", got)
+	bare := ApplicantCharacter{Name: "Ashen", Class: &class}
+	if got := applicantBody("Heralds", Application{Character: bare}); got != "Priest" {
+		t.Fatalf("bare body %q", got)
 	}
-	long := ""
-	for range 50 {
-		long += "abcde "
+	if got := applicantBody("Heralds", Application{Character: ApplicantCharacter{Name: "Ashen"}}); got != "Applied to Heralds." {
+		t.Fatalf("unknown body %q", got)
 	}
-	got := applicantBody("Heralds", Application{Message: long})
-	if r := []rune(got); len(r) > applicantBodyMax+1 || r[len(r)-1] != '…' {
-		t.Fatalf("long body %q", got)
+	if got := applicantLine(c); got != "Mirelle, Holy Priest 60" {
+		t.Fatalf("line %q", got)
 	}
 }

@@ -3,8 +3,9 @@
 // The events router's wiring, shared by serve and the jobs: the account webhook is the
 // Discord channel whenever notifications are on (as before the router), and push joins
 // only with APP_NOTIFICATIONS_ENABLED=1 and at least one sender: FCM as the runtime
-// identity, APNs once its key is set. Until then the
-// new routes stay unmounted and no producer beyond the sim and parse jobs publishes.
+// identity, APNs once its key is set. The Activity inbox records every routed event whatever
+// the flag, so the web's bell (design/specs/2026-12-07-top-bar.md) reads it before app push;
+// the notification choices and push token routes stay unmounted until the flag is on.
 package main
 
 import (
@@ -22,8 +23,9 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/server"
 )
 
-// newEventsRouter builds the router over n's webhook (n nil: no Discord channel) and, when
-// the flag is on, the push senders. It is nil when no channel exists at all.
+// newEventsRouter builds the router over n's webhook (n nil: no Discord channel), when the
+// flag is on the push senders, and the Activity inbox over pool. It is nil only with no pool
+// and no channel.
 func newEventsRouter(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, n *notify.Service, log *slog.Logger) *events.Router {
 	sinks := map[events.Channel]events.Sink{}
 	if n != nil {
@@ -34,8 +36,11 @@ func newEventsRouter(ctx context.Context, cfg config.Config, pool *pgxpool.Pool,
 			sinks[events.ChannelPush] = &push.Sink{Store: &push.Store{Pool: pool}, Senders: senders, Log: log}
 		}
 	}
-	if len(sinks) == 0 {
-		return nil
+	if pool == nil {
+		if len(sinks) == 0 {
+			return nil
+		}
+		return &events.Router{Store: &events.Store{}, Sinks: sinks, Log: log}
 	}
 	store := &events.Store{Pool: pool}
 	return &events.Router{Store: store, Sinks: sinks, Inbox: store, Log: log}
@@ -95,19 +100,23 @@ func newJobNotifier(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, 
 	return &notify.EventProducer{Publisher: router, PublicBaseURL: cfg.PublicBaseURL, Log: log}
 }
 
-// wireEvents connects serve's producers and, with the flag on, mounts the preference, Activity
-// inbox and push token routes and lets a device token answer a raid sign-up. deps.Notify must already
-// be wired. It answers the router for the producers wired later (the activity loop), nil when
-// the flag is off or no channel exists.
+// wireEvents mounts the Activity inbox for every signed-in session and connects serve's
+// producers to the router; with the flag on it also mounts the notification choices and push
+// token routes and lets a device token answer a raid sign-up. deps.Notify must already be
+// wired. It answers the router for the producers wired later (the activity loop), nil when no
+// router exists.
 func wireEvents(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, deps *server.Deps, log *slog.Logger) events.Publisher {
-	if !cfg.Push.Enabled {
-		return nil
-	}
 	store := &events.Store{Pool: pool}
-	deps.Notifications = &events.Handler{Store: store, Activity: store, Log: log}
-	deps.PushTokens = &push.Handler{Store: &push.Store{Pool: pool}, Log: log}
+	deps.Notifications = &events.Handler{Activity: store, Log: log}
 	if deps.Guilds != nil {
-		deps.Guilds.AppSignups = true
+		deps.Guilds.Inbox = store
+	}
+	if cfg.Push.Enabled {
+		deps.Notifications.Store = store
+		deps.PushTokens = &push.Handler{Store: &push.Store{Pool: pool}, Log: log}
+		if deps.Guilds != nil {
+			deps.Guilds.AppSignups = true
+		}
 	}
 	router := newEventsRouter(ctx, cfg, pool, deps.Notify, log)
 	if router == nil {
