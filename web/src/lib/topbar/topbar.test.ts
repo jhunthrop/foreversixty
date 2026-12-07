@@ -5,8 +5,17 @@ import {
   fixtureSupport,
   fixtureThreads,
   fixtureUnread,
+  TOPBAR_DENSE_NOW,
+  TOPBAR_DENSE_WORLD,
 } from '../../fixtures/topbar';
-import { activityDataOf, normaliseActivity, normaliseInbox, normaliseUnread, unreadPath } from './api';
+import {
+  activityDataOf,
+  fetchInbox,
+  normaliseActivity,
+  normaliseInbox,
+  normaliseUnread,
+  unreadPath,
+} from './api';
 import { bellItems, bellTabs, inTab, needsYou, newestId, rowTime } from './bell';
 import {
   boostHeadLine,
@@ -22,6 +31,7 @@ import { countedName, pillText, risingLine, signupWord } from './copy';
 import { inboxRow, inboxRows } from './inbox';
 import { nextRaidView, raidDay } from './next-raid';
 import { UnreadState } from './unread.svelte';
+import { SUPPORT } from '../support';
 
 const NOW = new Date(2026, 11, 10, 18, 5);
 /** The fixture's Activity rows as the web keeps them, read through the edge. */
@@ -58,7 +68,7 @@ describe('normalising the answers', () => {
       next_raid: null,
     });
     const raid = normaliseUnread(fixtureUnread(NOW)).next_raid;
-    expect(raid).toMatchObject({ zone: 'hyjal', zone_name: 'Hyjal Summit' });
+    expect(raid).toMatchObject({ zone: 'hyjal-summit', zone_name: 'Hyjal Summit' });
     expect(normaliseUnread({ next_raid: { ...raid, zone_name: undefined } }).next_raid?.zone_name).toBe(
       'Hyjal Summit',
     );
@@ -105,6 +115,32 @@ describe('normalising the answers', () => {
   });
 });
 
+describe('the reads', () => {
+  it('give every request a deadline, so a hung read ends in the error state', async () => {
+    let signal: AbortSignal | null = null;
+    const answer = {
+      ok: true,
+      data: { rows: [], unread: 0, officer_guilds: [] },
+      error: null,
+      request_id: 'r',
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (request: Request) => {
+        signal = request.signal;
+        return new Response(JSON.stringify(answer), { headers: { 'content-type': 'application/json' } });
+      }),
+    );
+    try {
+      await fetchInbox('http://api.test');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    expect(signal).toBeInstanceOf(AbortSignal);
+    expect(signal!.aborted).toBe(false);
+  });
+});
+
 describe('the next raid', () => {
   it('reads today, tomorrow, then the night date', () => {
     expect(raidDay(new Date(2026, 11, 10, 20), NOW)).toBe('today');
@@ -134,17 +170,23 @@ describe('the next raid', () => {
 
 describe('the bell', () => {
   const unread = fixtureUnread(NOW);
-  it('has an Officer tab for officers only and its counts are the API groups', () => {
+  it('has an Officer tab for officers only, and each count is its unread rows', () => {
+    const rows = parsedRows().filter((row) => !row.read);
+    const counted = (group: string) => rows.filter((row) => row.group === group).length;
     expect(bellTabs(unread, true).map((t) => `${t.label} ${t.count}`)).toEqual([
-      'All 3',
+      `All ${rows.length}`,
+      'Raids 0',
+      `Gear ${counted('gear')}`,
+      'Logs 0',
+      `Officer ${counted('officer')}`,
+    ]);
+    const member = fixtureUnread(NOW, {}, { viewer: 'member' });
+    expect(bellTabs(member, false).map((t) => `${t.label} ${t.count}`)).toEqual([
+      'All 2',
       'Raids 1',
       'Gear 1',
       'Logs 0',
-      'Officer 1',
     ]);
-    expect(
-      bellTabs({ ...unread, by_group: { ...unread.by_group, officer: 0 } }, false).map((t) => t.id),
-    ).not.toContain('officer');
   });
   it('shows any other group holding unread rows, so the tabs add up to All', () => {
     const by_group = { raids: 1, gear: 0, logs: 0, ladder: 2, tiers: 0, officer: 0, account: 1 };
@@ -153,25 +195,41 @@ describe('the bell', () => {
     const [all, ...groups] = tabs;
     expect(groups.reduce((sum, tab) => sum + tab.count, 0)).toBe(all.count);
   });
-  it('folds a raid into one row titled by its newest state, with the change and the rest counted', () => {
-    const items = bellItems(parsedRows(), 'all');
-    const hyjal = items[0];
+  it("folds a raid's short row and its late answers into one row: the newest change and the rest counted", () => {
+    const hyjal = bellItems(parsedRows(), 'all', NOW).find((item) => item.row.kind === 'raid.short')!;
     expect(hyjal.row.title).toBe('Hyjal Summit: 2 healers short');
-    expect(hyjal.change?.id).toBe(107);
+    expect(hyjal.row.body).toBe('Healer 3 of 5, 3 not answered. 17 of 20 signed, 24 hours out.');
+    expect(hyjal.change?.body).toBe("Uzi Uzi changed to Can't come (was I'm in), 2 hours before the start.");
     expect(hyjal.earlier).toBe(1);
-    expect(hyjal.ids).toEqual([108, 107, 101]);
+    expect(hyjal.ids).toHaveLength(3);
   });
-  it('puts needs-you rows above the viewer results, newest first', () => {
-    const kinds = bellItems(parsedRows(), 'all').map((item) => item.row.kind);
+  it('on raid day leads with the readiness alert, then needs-you rows, then the rest, newest first', () => {
+    const kinds = bellItems(parsedRows(), 'all', NOW).map((item) => item.row.kind);
     expect(kinds).toEqual([
-      'raid.short',
       'raid.not_ready',
       'guild.applicant',
+      'roster.pending',
+      'raid.short',
       'loot.awarded',
       'sim.finished',
     ]);
+    const dayBefore = new Date(NOW.getTime() - 24 * 3_600_000);
+    expect(bellItems(parsedRows(), 'all', dayBefore)[0].row.kind).not.toBe('raid.not_ready');
     expect(needsYou('roster.pending')).toBe(true);
     expect(needsYou('sim.finished')).toBe(false);
+  });
+  it('names the first three not raid-ready with their shortfalls, the rest counted, and opens Readiness', () => {
+    const notReady = parsedRows().find((row) => row.kind === 'raid.not_ready')!;
+    expect(notReady.title).toBe('Hyjal Summit: 4 not raid-ready');
+    expect(notReady.body).toBe(
+      'Kraggor: 2 enchants missing, no food · Ironhide: no flask or elixir · Pinewhisper: 3 talent points unspent · and 1 more',
+    );
+    expect(notReady.segments?.filter((s) => s.style === 'name').map((s) => s.class)).toEqual([
+      'warrior',
+      'warrior',
+      'druid',
+    ]);
+    expect(notReady.web_link).toBe('/guild/us/normal/censored#readiness');
   });
   it('shows the readiness alert under Raids and Officer, never a message row', () => {
     const notReady = parsedRows().find((row) => row.kind === 'raid.not_ready')!;
@@ -180,28 +238,56 @@ describe('the bell', () => {
     expect(inTab(notReady, 'gear')).toBe(false);
     expect(inTab({ ...notReady, group: 'messages', kind: 'application.message' }, 'all')).toBe(false);
   });
+  it("gives a member none of the officers' rows, and loot that is theirs", () => {
+    const rows = fixtureActivityRows(NOW, { viewer: 'member' });
+    expect(rows.map((row) => row.kind)).toEqual(['raid.roster_set', 'loot.awarded']);
+    const dense = fixtureActivityRows(TOPBAR_DENSE_NOW, { world: TOPBAR_DENSE_WORLD, viewer: 'member' });
+    expect(dense.find((row) => row.kind === 'loot.awarded')?.body).toBe(
+      "Shard of the Scale to you, Onyxia's Lair",
+    );
+  });
   it('writes a time in minutes today, then yesterday, then the night date', () => {
     expect(rowTime(new Date(NOW.getTime() - 5 * 60_000).toISOString(), NOW)).toBe('5 min ago');
     expect(rowTime(new Date(2026, 11, 9, 20).toISOString(), NOW)).toBe('yesterday');
     expect(rowTime(new Date(2026, 11, 2, 20).toISOString(), NOW)).toBe('Wed 2 Dec');
-    expect(newestId(parsedRows())).toBe(108);
+    const rows = parsedRows();
+    expect(newestId(rows)).toBe(Math.max(...rows.map((row) => row.id)));
     expect(newestId([])).toBeNull();
   });
 });
 
+describe('the dense world agrees with the guild page under the bar', () => {
+  it("names raid 45, its start and its signed count, and the Readiness board's six", () => {
+    const unread = fixtureUnread(TOPBAR_DENSE_NOW, {}, { world: TOPBAR_DENSE_WORLD });
+    expect(unread.next_raid).toMatchObject({
+      raid_id: 45,
+      zone_name: "Onyxia's Lair",
+      starts_at: '2027-01-14T02:00:00.000Z',
+      signed: 29,
+      size: 40,
+    });
+    const rows = fixtureActivityRows(TOPBAR_DENSE_NOW, { world: TOPBAR_DENSE_WORLD });
+    expect(rows.find((row) => row.kind === 'raid.short')?.body).toContain('Healer 6 of 9');
+    expect(rows.find((row) => row.kind === 'raid.not_ready')?.title).toBe("Onyxia's Lair: 6 not raid-ready");
+  });
+});
+
 describe('messages', () => {
-  it("draws an officer's applicant with role and item level, no guild name for one guild", () => {
+  it("draws an officer's applicant with spec and item level, no role word, no guild name for one guild", () => {
     const row = inboxRow(fixtureThreads(NOW)[0], 1);
     expect(row.title).toBe('Merrowyn');
-    expect(row.detail).toBe('Restoration Druid 60 · Healer · 63 item level');
+    expect(row.detail).toBe('Restoration Druid 60 · 63 item level');
     expect(row.status).toEqual({ word: 'Pending', tone: 'muted' });
     expect(inboxRow(fixtureThreads(NOW)[0], 2).detail.endsWith(' · Censored')).toBe(true);
+    const [thread] = fixtureThreads(NOW);
+    const noSpec = { ...thread, character: { ...thread.character!, spec: null, spec_name: null } };
+    expect(inboxRow(noSpec, 1).detail).toBe('Druid 60 · Healer · 63 item level');
   });
   it('prefixes the viewer’s own last message and keeps rows newest first', () => {
     const rows = inboxRows([...fixtureThreads(NOW)].reverse(), 1);
     expect(rows.map((r) => r.thread)).toEqual(['application-31', 'application-28', 'application-25']);
     expect(rows[2].preview.startsWith('You: ')).toBe(true);
-    expect(rows[2].detail).toBe('Frost Mage 58 · Ranged');
+    expect(rows[2].detail).toBe('Frost Mage 58');
   });
   it('draws the applicant view and an invite with the guild', () => {
     const [thread] = fixtureThreads(NOW);
@@ -228,6 +314,9 @@ describe('boost', () => {
     expect(boostName('Censored', fixtureSupport(false)).endsWith('. Boost')).toBe(true);
     expect(boostHeadLine(fixtureSupport(true))).toBe('Level II · 6 boosts');
   });
+  it("serves data/support.json's level III perks", () => {
+    expect(fixtureSupport(true).perks['3']).toEqual(SUPPORT.perks['3']);
+  });
   it('lists the next level and its perks, and the track ticks', () => {
     expect(nextPerks(fixtureSupport(true))).toMatchObject({ more: 4, level: 'III' });
     expect(nextPerks({ ...fixtureSupport(true), boosts: 10, level: 3 })).toBeNull();
@@ -249,13 +338,14 @@ describe('boost', () => {
 });
 
 describe('UnreadState', () => {
+  const ALL = fixtureUnread(NOW).notifications;
   it('reads on start, again on focus, keeps the counts on a failure and announces a rise', async () => {
     const listeners = new Map<string, () => void>();
     const fetch = vi
       .fn()
       .mockResolvedValueOnce(fixtureUnread(NOW))
       .mockRejectedValueOnce(new Error('down'))
-      .mockResolvedValueOnce(fixtureUnread(NOW, { notifications: 5 }));
+      .mockResolvedValueOnce(fixtureUnread(NOW, { notifications: ALL + 2 }));
     const state = new UnreadState({
       fetch,
       target: {
@@ -267,9 +357,9 @@ describe('UnreadState', () => {
       visible: () => true,
     });
     const stop = state.start();
-    await vi.waitFor(() => expect(state.summary?.notifications).toBe(3));
+    await vi.waitFor(() => expect(state.summary?.notifications).toBe(ALL));
     await state.refresh();
-    expect(state.summary?.notifications).toBe(3);
+    expect(state.summary?.notifications).toBe(ALL);
     await state.refresh();
     expect(state.announcement).toBe('2 new notifications');
     state.setNotifications(0);

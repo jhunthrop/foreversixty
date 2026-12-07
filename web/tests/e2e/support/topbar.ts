@@ -12,6 +12,7 @@ import {
   fixtureInbox,
   fixtureSupport,
   fixtureUnread,
+  type TopBarScene,
 } from '../../../src/fixtures/topbar';
 import type { UnreadSummary } from '../../../src/lib/topbar/api-types';
 import { type FixtureCharacter, armoryPointer, signInWith, storePointer } from './selector';
@@ -43,14 +44,12 @@ export interface TopBarStubs {
   unreadQueries: string[];
 }
 
-export interface TopBarOptions {
+export interface TopBarOptions extends TopBarScene {
   now?: Date;
   /** Overrides on the unread answer (counts, no next raid ...). */
   unread?: Partial<UnreadSummary>;
   /** The viewer already boosts the guild. */
   mine?: boolean;
-  /** The guild whose support the Boost control reads (default the fixture's Censored). */
-  guildId?: number;
 }
 
 /** Signs in the fixture viewer, an officer (or a member) of Censored, pointing at the hunter. */
@@ -77,6 +76,7 @@ export async function signInAsOfficer(page: Page, can: readonly string[] = OFFIC
 /** Answers every top bar route from the fixture. */
 export async function stubTopBar(page: Page, options: TopBarOptions = {}): Promise<TopBarStubs> {
   const now = options.now ?? new Date();
+  const scene: TopBarScene = { world: options.world, viewer: options.viewer };
   const writes: string[] = [];
   const record = (route: Route): void => {
     const request = route.request();
@@ -85,19 +85,19 @@ export async function stubTopBar(page: Page, options: TopBarOptions = {}): Promi
   const unreadQueries: string[] = [];
   await page.route('**/v1/me/unread*', (route) => {
     unreadQueries.push(new URL(route.request().url()).search.replace(/^\?/, ''));
-    return json(route, fixtureUnread(now, options.unread));
+    return json(route, fixtureUnread(now, options.unread, scene));
   });
-  await page.route('**/v1/me/activity*', (route) => json(route, fixtureActivity(now)));
+  await page.route('**/v1/me/activity*', (route) => json(route, fixtureActivity(now, {}, scene)));
   await page.route('**/v1/me/activity/read', (route) => {
     record(route);
     return json(route, { unread: 0 });
   });
-  await page.route('**/v1/me/inbox', (route) => json(route, fixtureInbox(now)));
+  await page.route('**/v1/me/inbox', (route) => json(route, fixtureInbox(now, {}, scene)));
   await page.route('**/v1/me/inbox/*/read', (route) => {
     record(route);
     return json(route, { unread: 0 });
   });
-  await page.route(`**/v1/guilds/${options.guildId ?? TOPBAR_GUILD.id}/support`, (route) =>
+  await page.route(`**/v1/guilds/${(options.world?.guild ?? TOPBAR_GUILD).id}/support`, (route) =>
     json(route, fixtureSupport(options.mine ?? false)),
   );
   await page.route('**/v1/guilds/search*', (route) => json(route, { rows: FIXTURE_GUILD_HITS }));

@@ -19,12 +19,12 @@ export const topbarCopy = {
   searchClose: 'Close search',
   charactersGroup: 'Characters',
   guildsGroup: 'Guilds',
-  /** The typeahead's footer: a row that opens the full lookup (verdicts r2: never an explainer). */
-  allResults: (query: string): string => `All results for ${query}`,
+  /** The typeahead's footer: the row that opens the full lookup (spec 4.2). */
+  allResults: (query: string): string => `Enter looks up characters named ${query}`,
   notifications: 'Notifications',
   messages: 'Messages',
   /** The Messages button's tooltip (ruling 13.5). */
-  messagesTip: 'Messages (applications and invites)',
+  messagesTip: 'Messages',
   markAllRead: 'Mark all read',
   nextRaid: 'Next raid',
   nothingNew: 'Nothing new',

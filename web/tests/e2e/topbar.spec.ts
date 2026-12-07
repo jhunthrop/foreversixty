@@ -5,7 +5,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { signedOut } from './support/selector';
-import { TOPBAR_GUILD } from '../../src/fixtures/topbar';
+import { TOPBAR_GUILD, fixtureUnread } from '../../src/fixtures/topbar';
+import { TOPBAR_REQUEST_TIMEOUT_MS } from '../../src/lib/topbar/limits';
 import { signInAsOfficer, stubTopBar } from './support/topbar';
 
 const bar = (page: Page) => page.getByTestId('top-bar');
@@ -35,8 +36,9 @@ test.describe('the bar on a desktop', () => {
     await expect(raid).toContainText("You're In");
     // Not boosting yet: the control asks (spec 4.3); the tooltip carries the level.
     await expect(page.getByTestId('topbar-boost')).toContainText('Boost');
-    await expect(page.getByTestId('topbar-messages-count')).toHaveText('1');
-    await expect(page.getByTestId('topbar-bell-count')).toHaveText('3');
+    const unread = fixtureUnread(new Date());
+    await expect(page.getByTestId('topbar-messages-count')).toHaveText(String(unread.messages));
+    await expect(page.getByTestId('topbar-bell-count')).toHaveText(String(unread.notifications));
     expect(Math.round((await bar(page).boundingBox())!.height)).toBe(56);
   });
 
@@ -56,11 +58,43 @@ test.describe('the bar on a desktop', () => {
     await panel.getByTestId('bell-tab-officer').click();
     await expect(notReady).toBeVisible();
     await expect(panel.locator('[data-testid="bell-row"][data-kind="guild.applicant"]')).toBeVisible();
+    // The Officer tab's count is its rows: the folded raid stands for its short row and both
+    // late answers ("and 1 earlier update"), then the readiness alert, the approvals, the applicant.
+    await expect(panel.getByTestId('bell-tab-officer')).toContainText(
+      String(fixtureUnread(new Date()).by_group.officer),
+    );
     await panel.getByTestId('bell-tab-gear').click();
     await expect(notReady).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(panel).toHaveCount(0);
     await expect(bell(page)).toBeFocused();
+  });
+
+  test("on raid day the readiness alert leads, names the raiders and opens the guild's Readiness", async ({
+    page,
+  }) => {
+    // A clock where the raid, 2 h out, is today in every zone the suite runs in.
+    const morning = new Date('2027-01-13T15:00:00Z');
+    await page.clock.setFixedTime(morning);
+    await signInAsOfficer(page);
+    await stubTopBar(page, { now: morning });
+    await page.goto('/guides');
+    await bell(page).click();
+    const first = page.getByTestId('bell-panel').getByTestId('bell-row').first();
+    await expect(first).toHaveAttribute('data-kind', 'raid.not_ready');
+    await expect(first).toContainText('Kraggor: 2 enchants missing, no food · Ironhide: no flask or elixir');
+    await expect(first).toContainText('and 1 more');
+    await expect(first).toHaveAttribute('href', `${TOPBAR_GUILD.path}#readiness`);
+  });
+
+  test('a read that hangs ends in the error state, not an endless skeleton', async ({ page }) => {
+    await signInAsOfficer(page);
+    await stubTopBar(page);
+    await page.route('**/v1/me/activity*', () => new Promise<void>(() => undefined));
+    await page.goto('/guides');
+    await bell(page).click();
+    await expect(page.getByTestId('bell-loading')).toBeVisible();
+    await expect(page.getByTestId('bell-error')).toBeVisible({ timeout: TOPBAR_REQUEST_TIMEOUT_MS + 5_000 });
   });
 
   test('the bell marks what it showed as seen after a second', async ({ page }) => {
@@ -111,14 +145,22 @@ test.describe('the bar on a desktop', () => {
     await expect(page.getByTestId('boost-panel').getByTestId('boost-mine')).toContainText('You give');
   });
 
-  test('a member gets no Messages and no Officer tab', async ({ page }) => {
+  test("a member's bell holds only their rows: no Officer tab, and the counts are the rows", async ({
+    page,
+  }) => {
     await signInAsOfficer(page, []);
-    // The API counts no officer rows for a member.
-    const by_group = { raids: 1, gear: 1, logs: 0, ladder: 0, tiers: 0, officer: 0, account: 0 };
-    await stubTopBar(page, { unread: { notifications: 2, by_group } });
+    await stubTopBar(page, { viewer: 'member' });
     await page.goto('/guides');
+    const unread = fixtureUnread(new Date(), {}, { viewer: 'member' });
+    await expect(page.getByTestId('topbar-bell-count')).toHaveText(String(unread.notifications));
     await bell(page).click();
-    await expect(page.getByTestId('bell-tab-officer')).toHaveCount(0);
+    const panel = page.getByTestId('bell-panel');
+    await expect(panel.getByTestId('bell-tab-officer')).toHaveCount(0);
+    const rows = panel.getByTestId('bell-row');
+    await expect(rows).toHaveCount(unread.notifications);
+    for (const kind of ['raid.not_ready', 'guild.applicant', 'raid.short', 'roster.pending'])
+      await expect(panel.locator(`[data-kind="${kind}"]`)).toHaveCount(0);
+    await expect(panel.getByTestId('bell-tab-all')).toContainText(String(unread.notifications));
     // A member with characters still has Messages: their own applications.
     await expect(page.getByTestId('topbar-messages')).toBeVisible();
   });
@@ -131,7 +173,7 @@ test.describe('the bar on a desktop', () => {
     await expect(page.getByTestId('topbar-boost')).toHaveCount(0);
   });
 
-  test('the lookup lists characters and guilds, then All results', async ({ page }) => {
+  test('the lookup lists characters and guilds, then the row that looks the name up', async ({ page }) => {
     await signedOut(page);
     await stubTopBar(page);
     await page.route('**/v1/characters/search*', (route) =>
@@ -182,7 +224,10 @@ test.describe('the phone bar', () => {
     await expect(page.getByTestId('top-search-button')).toBeVisible();
     await expect(page.getByTestId('topbar-messages')).toBeHidden();
     await expect(page.getByTestId('topbar-boost')).toBeHidden();
-    await expect(page.getByTestId('topbar-bell-count')).toHaveText('4');
+    const unread = fixtureUnread(new Date());
+    await expect(page.getByTestId('topbar-bell-count')).toHaveText(
+      String(unread.notifications + unread.messages),
+    );
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
     expect(fits).toBe(true);
   });

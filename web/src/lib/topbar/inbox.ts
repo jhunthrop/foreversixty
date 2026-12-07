@@ -1,7 +1,8 @@
 // web/src/lib/topbar/inbox.ts
 // The Messages panel's rows (spec 2026-12-07-top-bar.md 5.2), pure: one row per conversation,
 // newest first. An officer sees the applicant (ringed crest, name in class colour, "{Spec} {Class}
-// {level} · {Role} · {ilvl} item level", the guild's name only for an officer of two or more
+// {level} · {ilvl} item level", the role only when the spec is unknown, the guild's name only for
+// an officer of two or more
 // guilds); an applicant sees the guild; an invite to apply reads "{Guild} invited you to apply".
 // The last message is one line, "You: " when the viewer wrote it.
 import classes from '../../data/classes.json';
@@ -63,12 +64,14 @@ const STATUS_WORDS: Readonly<Record<ThreadStatus, { word: string; tone: StatusTo
 function characterLine(thread: InboxThread, showGuild: boolean): string {
   const c = thread.character;
   if (c === null) return '';
-  const who = [specOf(c), className(c.class), c.level === null ? '' : String(c.level)]
+  const spec = specOf(c);
+  const who = [spec, className(c.class), c.level === null ? '' : String(c.level)]
     .filter((part) => part !== '')
     .join(' ');
   return [
     who,
-    c.group === null ? '' : (ROLE_WORDS[c.group] ?? ''),
+    // The spec names the role ("Restoration Druid" heals); the role word stands in only without it.
+    spec !== '' || c.group === null ? '' : (ROLE_WORDS[c.group] ?? ''),
     c.item_level === null ? '' : `${c.item_level} item level`,
     showGuild ? thread.guild.name : '',
   ]

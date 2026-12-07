@@ -37,7 +37,7 @@
   } = $props();
 
   let tab = $state<string>('all');
-  const items = $derived(bellItems(bell.rows, tab as BellTabView['id']));
+  const items = $derived(bellItems(bell.rows, tab as BellTabView['id'], now));
   const strip = $derived(
     tabs.map((t) => ({
       id: t.id,

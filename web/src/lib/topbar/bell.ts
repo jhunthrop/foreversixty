@@ -95,8 +95,21 @@ function foldedItem(rows: readonly ActivityRow[]): BellItem {
   };
 }
 
-/** The tab's rows as items, folded and in the bell's order. */
-export function bellItems(rows: readonly ActivityRow[], tab: BellTab): readonly BellItem[] {
+/** On its raid's own day the readiness alert leads the list, under the pinned Next raid and
+ *  ahead of the raid's folded updates: it is the thing to act on hours before the pull. */
+function pinnedOnRaidDay(row: ActivityRow, now: Date): boolean {
+  const starts = row.data.starts_at;
+  return row.kind === 'raid.not_ready' && starts !== undefined && sameLocalDay(new Date(starts), now);
+}
+
+/** Whether two moments fall on the same day in the viewer's own zone. */
+function sameLocalDay(a: Date, b: Date): boolean {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+/** The tab's rows as items, folded and in the bell's order: the raid-day readiness alert, the
+ *  needs-you rows, then the rest, newest first within each. */
+export function bellItems(rows: readonly ActivityRow[], tab: BellTab, now: Date): readonly BellItem[] {
   const groups = new Map<string, ActivityRow[]>();
   const items: BellItem[] = [];
   for (const row of rows) {
@@ -109,7 +122,10 @@ export function bellItems(rows: readonly ActivityRow[], tab: BellTab): readonly 
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
   for (const folded of groups.values()) items.push(foldedItem(folded));
-  const band = (item: BellItem): number => (needsYou(item.row.kind) ? 0 : 1);
+  const band = (item: BellItem): number => {
+    if (pinnedOnRaidDay(item.row, now)) return 0;
+    return needsYou(item.row.kind) ? 1 : 2;
+  };
   return items.sort((a, b) => band(a) - band(b) || b.row.id - a.row.id);
 }
 

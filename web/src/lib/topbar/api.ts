@@ -6,6 +6,7 @@
 // strings become numbers here. The shapes live in ./api-types.ts.
 import { requestEnvelope } from '../account/api';
 import { API_BASE_URL } from '../planner/config';
+import { TOPBAR_REQUEST_TIMEOUT_MS } from './limits';
 import {
   ACTIVITY_GROUPS,
   UNREAD_GROUPS,
@@ -140,7 +141,10 @@ async function read(
   apiBase: string,
   init: { method?: string; body?: unknown } = {},
 ): Promise<unknown> {
-  const { data } = await requestEnvelope<unknown>(path, apiBase, init);
+  const { data } = await requestEnvelope<unknown>(path, apiBase, {
+    ...init,
+    signal: AbortSignal.timeout(TOPBAR_REQUEST_TIMEOUT_MS),
+  });
   return data;
 }
 

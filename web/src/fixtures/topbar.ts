@@ -1,279 +1,409 @@
 // web/src/fixtures/topbar.ts
 // The top bar's fixture answers (spec 2026-12-07-top-bar.md, mock design/mocks/topbar), shared by
-// the unit tests, the e2e stubs (tests/e2e/support/topbar.ts) and the build screenshots, so every
-// one shows the same evening: Censored (level II, 6 boosts) raids Hyjal Summit tonight, 2 h out,
-// 17 of 20 signed and 2 healers short. The viewer is Frickin Laserbeams, Survival Hunter 60, an
-// officer. Times are relative to `now`, so a run on any day reads the same. Every answer is the
-// API's own shape (api/openapi.yaml), Activity rows with their data as strings, so the e2e stubs
-// serve them as they are and the unit tests read them through the edge (lib/topbar/api.ts).
+// the unit tests, the e2e stubs (tests/e2e/support/topbar.ts) and the build screenshots. Each answer
+// is built from a world (./topbar-worlds.ts: a guild, its next raid and what was said about it) in
+// the API's own words and shapes (api/openapi.yaml; the copy of api/internal/guilds raids_events.go,
+// raids_not_ready.go, applicant_event.go, member_events.go), so the bell says what the API would.
+// The unread counts are counted from the viewer's own rows, so a tab's count is its rows and All is
+// the bell's pill. Activity data travels as strings, as the API sends it; the unit tests read the
+// rows through the edge (lib/topbar/api.ts).
 import type {
+  ActivityGroup,
   ActivityPageWire,
   ActivityRowWire,
+  ActivitySegment,
   GuildSearchHit,
-  InboxCharacter,
+  InboxGuild,
   InboxPage,
   InboxThread,
+  UnreadGroup,
   UnreadSummary,
 } from '../lib/topbar/api-types';
+import { UNREAD_GROUPS } from '../lib/topbar/api-types';
 import type { SupportView } from '../lib/support-api';
+import { TOPBAR_WORLD, type FixtureApplicant, type FixtureLoot, type TopBarWorld } from './topbar-worlds';
 
-export const TOPBAR_GUILD = {
-  id: 7,
-  name: 'Censored',
-  region: 'us',
-  ruleset: 'normal',
-  path: '/guild/us/normal/censored',
-} as const;
+export { TOPBAR_DENSE_NOW, TOPBAR_DENSE_WORLD, TOPBAR_WORLD, type TopBarWorld } from './topbar-worlds';
+
+/** The default world's guild: Censored. */
+export const TOPBAR_GUILD = TOPBAR_WORLD.guild;
+
+export type TopBarViewer = 'officer' | 'member';
+
+/** Whose evening: the world (default Censored's) and the viewer (default its officer). */
+export interface TopBarScene {
+  world?: TopBarWorld;
+  viewer?: TopBarViewer;
+}
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
-const iso = (now: Date, offsetMs: number): string => new Date(now.getTime() + offsetMs).toISOString();
+const iso = (at: Date): string => at.toISOString();
+const ago = (now: Date, ms: number): Date => new Date(now.getTime() - ms);
+const sceneOf = (scene: TopBarScene): Required<TopBarScene> => ({
+  world: scene.world ?? TOPBAR_WORLD,
+  viewer: scene.viewer ?? 'officer',
+});
 
-export function fixtureUnread(now: Date, overrides: Partial<UnreadSummary> = {}): UnreadSummary {
+/** The API's words (raids_events.go raidEventCopy, raids_not_ready.go notReadyCopy, and the rest). */
+const API_COPY = {
+  shortTitle: (zone: string, gap: number, noun: string) => `${zone}: ${gap} ${noun} short`,
+  shortRole: (role: string, have: number, want: number) => `${role} ${have} of ${want}`,
+  notAnswered: (n: number) => `${n} not answered`,
+  short: (signed: string, hours: string) => `${signed}, ${hours} out.`,
+  signedOf: (signed: number, size: number) => `${signed} of ${size} signed`,
+  lateChange: (was: string, hours: string) =>
+    ` changed to Can't come (was ${was}), ${hours} before the start.`,
+  lateAnswer: (hours: string) => ` answered Can't come, ${hours} before the start.`,
+  notReadyTitle: (zone: string, n: number) => `${zone}: ${n} not raid-ready`,
+  notReadyNamed: 3,
+  separator: ' · ',
+  more: (n: number) => `and ${n} more`,
+  pendingTitle: (guild: string) => `${guild}: roster approvals`,
+  pendingBody: (n: number) =>
+    n === 1 ? '1 character is waiting for approval.' : `${n} characters are waiting for approval.`,
+  applied: (name: string) => `${name} applied`,
+  itemLevel: (n: number) => `${n} item level`,
+  rosterIn: 'The roster is set. You are In.',
+  lootTitle: 'Loot awarded',
+  lootMine: ' to you, ',
+  simTitle: 'Sim finished',
+  simBody: (spec: string) => `${spec} at 60`,
+} as const;
+
+/** roundedHours: "under an hour", "1 hour", "5 hours". */
+function roundedHours(ms: number): string {
+  const h = Math.floor(ms / HOUR);
+  if (h < 1) return 'under an hour';
+  return h === 1 ? '1 hour' : `${h} hours`;
+}
+
+const capitalize = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);
+const text = (value: string): ActivitySegment => ({ text: value });
+const name = (value: string, cls: string): ActivitySegment => ({ text: value, style: 'name', class: cls });
+const bodyOf = (segments: readonly ActivitySegment[]): string => segments.map((s) => s.text).join('');
+
+type RowDraft = Omit<ActivityRowWire, 'id'>;
+
+/** The fields every raid row shares (raidEvent): the raid page, the zone's icon, its data. */
+function raidRow(world: TopBarWorld, now: Date): Pick<RowDraft, 'web_link' | 'icon' | 'data' | 'link'> {
+  const { guild, raid } = world;
   return {
-    notifications: 3,
-    messages: 1,
-    by_group: { raids: 1, gear: 1, logs: 0, ladder: 0, tiers: 0, officer: 1, account: 0 },
+    link: '',
+    web_link: `${guild.path}/raids/${raid.id}`,
+    icon: raid.icon,
+    data: { guild_id: String(guild.id), raid_id: String(raid.id), starts_at: iso(raid.startsAt(now)) },
+  };
+}
+
+/** raid.short, written 24 hours out: the worst gap titles it, every gap and the signed count in it. */
+function shortRow(world: TopBarWorld, now: Date): RowDraft {
+  const { raid } = world;
+  const at = ago(raid.startsAt(now), 24 * HOUR);
+  const worst = raid.gaps.reduce((top, gap) => (gap.want - gap.have > top.want - top.have ? gap : top));
+  const gap = worst.want - worst.have;
+  const gaps = [
+    ...raid.gaps.map((g) => API_COPY.shortRole(g.role, g.have, g.want)),
+    ...(raid.unanswered > 0 ? [API_COPY.notAnswered(raid.unanswered)] : []),
+  ];
+  const signed = API_COPY.signedOf(raid.in + raid.late, raid.size);
+  return {
+    ...raidRow(world, now),
+    kind: 'raid.short',
+    group: 'officer',
+    title: API_COPY.shortTitle(raid.zoneName, gap, worst.nouns[gap === 1 ? 0 : 1]),
+    body: `${gaps.join(', ')}. ${API_COPY.short(signed, roundedHours(24 * HOUR))}`,
+    occurred_at: iso(at),
+    read: false,
+  };
+}
+
+/** raid.late_change: who answered Can't come inside the last 24 hours. */
+function lateRows(world: TopBarWorld, now: Date): RowDraft[] {
+  const start = world.raid.startsAt(now);
+  return world.raid.changes.map((change) => {
+    const at = ago(now, change.minutesAgo * MIN);
+    const hours = roundedHours(start.getTime() - at.getTime());
+    const segments = [
+      name(change.name, change.class),
+      text(change.was === null ? API_COPY.lateAnswer(hours) : API_COPY.lateChange(change.was, hours)),
+    ];
+    const base = raidRow(world, now);
+    return {
+      ...base,
+      kind: 'raid.late_change',
+      group: 'officer',
+      title: world.raid.zoneName,
+      body: bodyOf(segments),
+      segments,
+      crest: change.class,
+      data: { ...base.data, class: change.class },
+      occurred_at: iso(at),
+      read: false,
+    };
+  });
+}
+
+/** raid.not_ready, with raid.short: the first three by name with their shortfalls, then the rest
+ *  counted; it opens the guild's Readiness tab. */
+function notReadyRow(world: TopBarWorld, now: Date): RowDraft {
+  const { raid, guild } = world;
+  const at = ago(raid.startsAt(now), 24 * HOUR);
+  const named = raid.notReady.slice(0, API_COPY.notReadyNamed);
+  const segments: ActivitySegment[] = named.flatMap((r, i) => [
+    ...(i > 0 ? [text(API_COPY.separator)] : []),
+    name(r.name, r.class),
+    text(`: ${r.lacks.join(', ')}`),
+  ]);
+  const rest = raid.notReady.length - named.length;
+  if (rest > 0) segments.push(text(API_COPY.separator + API_COPY.more(rest)));
+  return {
+    ...raidRow(world, now),
+    kind: 'raid.not_ready',
+    group: 'officer',
+    title: API_COPY.notReadyTitle(raid.zoneName, raid.notReady.length),
+    body: bodyOf(segments),
+    segments,
+    web_link: `${guild.path}#readiness`,
+    occurred_at: iso(new Date(at.getTime() + 1000)),
+    read: false,
+  };
+}
+
+/** roster.pending, today's run: the characters waiting for approval. */
+function pendingRow(world: TopBarWorld, now: Date): RowDraft {
+  const { guild } = world;
+  return {
+    kind: 'roster.pending',
+    group: 'officer',
+    title: API_COPY.pendingTitle(guild.name),
+    body: API_COPY.pendingBody(world.pendingApprovals),
+    link: '',
+    web_link: guild.path,
+    occurred_at: iso(ago(now, 8 * HOUR)),
+    read: false,
+    // No icon of its own: the officer group's (events.IconOf).
+    icon: 'inv_scroll_08',
+    data: { guild_id: String(guild.id) },
+  };
+}
+
+/** applicantBody: "Destruction Warlock 60 · Ranged · 60 item level". */
+function applicantBody(a: FixtureApplicant): string {
+  return [
+    `${a.specName} ${capitalize(a.class)} ${a.level}`,
+    capitalize(a.group),
+    ...(a.itemLevel === null ? [] : [API_COPY.itemLevel(a.itemLevel)]),
+  ].join(API_COPY.separator);
+}
+
+/** guild.applicant for the newest application. */
+function applicantRow(world: TopBarWorld, now: Date): RowDraft {
+  const { guild } = world;
+  const a = world.applicants[0];
+  return {
+    kind: 'guild.applicant',
+    group: 'officer',
+    title: API_COPY.applied(a.name),
+    body: applicantBody(a),
+    crest: a.class,
+    link: '',
+    web_link: `${guild.path}/applications?app=${a.applicationId}`,
+    occurred_at: iso(a.at(now)),
+    read: a.unread === 0,
+    icon: 'inv_scroll_08',
+    data: { guild_id: String(guild.id), application_id: String(a.applicationId), class: a.class },
+  };
+}
+
+/** loot.awarded to the viewer: "Dragonstalker's Helm to you, Onyxia's Lair". */
+function lootRow(world: TopBarWorld, now: Date, loot: FixtureLoot): RowDraft {
+  const segments: ActivitySegment[] = [
+    { text: loot.item, style: 'item', quality: loot.quality, item_id: loot.itemId },
+    text(API_COPY.lootMine + loot.zone),
+  ];
+  return {
+    kind: 'loot.awarded',
+    group: 'gear',
+    title: API_COPY.lootTitle,
+    body: bodyOf(segments),
+    segments,
+    quality: loot.quality,
+    link: '',
+    web_link: world.guild.path,
+    occurred_at: iso(loot.at(now)),
+    read: loot.read,
+    icon: loot.icon,
+    data: { guild_id: String(world.guild.id), item_id: String(loot.itemId) },
+  };
+}
+
+/** raid.roster_set to a raider placed In. */
+function rosterSetRow(world: TopBarWorld, now: Date): RowDraft {
+  const at = ago(now, 50 * MIN);
+  return {
+    ...raidRow(world, now),
+    kind: 'raid.roster_set',
+    group: 'raids',
+    title: world.raid.zoneName,
+    body: API_COPY.rosterIn,
+    occurred_at: iso(at),
+    read: false,
+  };
+}
+
+/** sim.finished, read: the officer's own sim from yesterday. */
+function simRow(world: TopBarWorld, now: Date): RowDraft {
+  return {
+    kind: 'sim.finished',
+    group: 'gear',
+    title: API_COPY.simTitle,
+    body: API_COPY.simBody(world.officer.sim.spec),
+    figure: world.officer.sim.dps,
+    link: '',
+    web_link: '/sim',
+    occurred_at: iso(ago(now, 26 * HOUR)),
+    read: true,
+    icon: 'inv_misc_pocketwatch_01',
+    data: {},
+  };
+}
+
+/** A row with no web page (the app's only): the bell leaves it out. */
+function appOnlyRow(now: Date): RowDraft {
+  return {
+    kind: 'report.ready',
+    group: 'logs',
+    title: 'Report ready',
+    body: 'A row the site has no page for: the bell leaves it out.',
+    link: 'https://foreversixty.gg/app/reports/x',
+    web_link: null,
+    occurred_at: iso(ago(now, 27 * HOUR)),
+    read: true,
+    icon: 'inv_misc_book_11',
+    data: {},
+  };
+}
+
+/** Ids rise with time, as the API's do. */
+function withIds(drafts: readonly RowDraft[]): ActivityRowWire[] {
+  return [...drafts]
+    .sort((a, b) => a.occurred_at.localeCompare(b.occurred_at))
+    .map((draft, i) => ({ id: 100 + i, ...draft }))
+    .reverse();
+}
+
+/** The viewer's Activity rows, newest first. An officer hears the raid's shortfall, the late
+ *  answers, who is not ready, the approvals and the applicant; a member only what is theirs. */
+export function fixtureActivityRows(now: Date, scene: TopBarScene = {}): ActivityRowWire[] {
+  const { world, viewer } = sceneOf(scene);
+  if (viewer === 'member') return withIds([rosterSetRow(world, now), lootRow(world, now, world.member.loot)]);
+  return withIds([
+    shortRow(world, now),
+    notReadyRow(world, now),
+    ...lateRows(world, now),
+    pendingRow(world, now),
+    applicantRow(world, now),
+    lootRow(world, now, world.officer.loot),
+    simRow(world, now),
+    appOnlyRow(now),
+  ]);
+}
+
+/** Each unread group's count from the rows (UnreadCounts), so the tabs add up to All. */
+function unreadCounts(rows: readonly ActivityRowWire[]): Pick<UnreadSummary, 'notifications' | 'by_group'> {
+  const by = Object.fromEntries(UNREAD_GROUPS.map((group) => [group, 0])) as Record<UnreadGroup, number>;
+  for (const row of rows) {
+    const group: ActivityGroup = row.group;
+    if (!row.read && group !== 'messages') by[group] += 1;
+  }
+  return { notifications: Object.values(by).reduce((sum, n) => sum + n, 0), by_group: by };
+}
+
+const threadUnread = (world: TopBarWorld): number => world.applicants.reduce((sum, a) => sum + a.unread, 0);
+
+export function fixtureUnread(
+  now: Date,
+  overrides: Partial<UnreadSummary> = {},
+  scene: TopBarScene = {},
+): UnreadSummary {
+  const { world, viewer } = sceneOf(scene);
+  const { guild, raid } = world;
+  return {
+    ...unreadCounts(fixtureActivityRows(now, scene)),
+    messages: viewer === 'officer' ? threadUnread(world) : 0,
     next_raid: {
-      guild_id: TOPBAR_GUILD.id,
-      raid_id: 41,
-      zone: 'hyjal',
-      zone_name: 'Hyjal Summit',
-      title: 'Hyjal Summit',
-      starts_at: iso(now, 2 * HOUR),
-      own_state: 'in',
-      signed: 17,
-      size: 20,
-      path: `${TOPBAR_GUILD.path}/raids/41`,
+      guild_id: guild.id,
+      raid_id: raid.id,
+      zone: raid.zone,
+      zone_name: raid.zoneName,
+      title: raid.zoneName,
+      starts_at: iso(raid.startsAt(now)),
+      own_state: raid.ownState,
+      signed: raid.in + raid.late,
+      size: raid.size,
+      path: `${guild.path}/raids/${raid.id}`,
     },
     ...overrides,
   };
 }
 
-const raidData = (now: Date) => ({
-  guild_id: String(TOPBAR_GUILD.id),
-  raid_id: '41',
-  starts_at: iso(now, 2 * HOUR),
-});
-
-/** The officer's bell: the folded Hyjal row (short, the late change, one earlier update), the
- *  readiness alert, Merrowyn applied, the loot and the read sim. */
-export function fixtureActivityRows(now: Date): ActivityRowWire[] {
-  const raidPath = `${TOPBAR_GUILD.path}/raids/41`;
-  return [
-    {
-      id: 108,
-      kind: 'raid.short',
-      group: 'raids',
-      title: 'Hyjal Summit: 2 healers short',
-      body: 'Healer 3 of 5. 17 of 20 signed, 2 hours out.',
-      link: '',
-      web_link: raidPath,
-      occurred_at: iso(now, -5 * MIN),
-      read: false,
-      icon: 'spell_nature_timestop',
-      data: raidData(now),
-    },
-    {
-      id: 107,
-      kind: 'raid.late_change',
-      group: 'raids',
-      title: 'Hyjal Summit',
-      body: "Uzi Uzi changed to Can't come (was I'm in).",
-      segments: [
-        { text: 'Uzi Uzi', style: 'name', class: 'warrior' },
-        { text: " changed to Can't come (was I'm in)." },
-      ],
-      link: '',
-      web_link: raidPath,
-      occurred_at: iso(now, -9 * MIN),
-      read: false,
-      icon: 'spell_nature_timestop',
-      data: raidData(now),
-    },
-    {
-      id: 101,
-      kind: 'roster.pending',
-      group: 'officer',
-      title: 'Hyjal Summit: roster not set',
-      body: 'Set the roster before the start.',
-      link: '',
-      web_link: raidPath,
-      occurred_at: iso(now, -3 * HOUR),
-      read: false,
-      icon: 'spell_nature_timestop',
-      data: raidData(now),
-    },
-    {
-      id: 106,
-      kind: 'raid.not_ready',
-      group: 'officer',
-      title: 'Hyjal Summit: 3 not raid-ready',
-      body: 'Missing fire resistance, flasks or enchants.',
-      link: '',
-      web_link: `${TOPBAR_GUILD.path}#readiness`,
-      occurred_at: iso(now, -11 * MIN),
-      read: false,
-      icon: 'spell_nature_timestop',
-      data: raidData(now),
-    },
-    {
-      id: 105,
-      kind: 'guild.applicant',
-      group: 'officer',
-      title: 'Merrowyn applied',
-      body: 'Restoration Druid 60 · Healer · 63 item level',
-      segments: [{ text: 'Restoration Druid 60 · Healer · 63 item level' }],
-      crest: 'druid',
-      link: '',
-      web_link: `${TOPBAR_GUILD.path}/applications?app=31`,
-      occurred_at: iso(now, -12 * MIN),
-      read: false,
-      icon: 'inv_scroll_08',
-      data: { guild_id: String(TOPBAR_GUILD.id), application_id: '31', class: 'druid' },
-    },
-    {
-      id: 104,
-      kind: 'loot.awarded',
-      group: 'gear',
-      title: 'Loot awarded',
-      body: "Dragonstalker's Helm to you, Onyxia's Lair",
-      segments: [
-        { text: "Dragonstalker's Helm", style: 'item', quality: 4, item_id: 16939 },
-        { text: " to you, Onyxia's Lair" },
-      ],
-      quality: 4,
-      link: '',
-      web_link: '/character/us/normal/frickin-laserbeams#bis',
-      occurred_at: iso(now, -20 * HOUR),
-      read: false,
-      icon: 'inv_helmet_05',
-      data: {},
-    },
-    {
-      id: 99,
-      kind: 'sim.finished',
-      group: 'logs',
-      title: 'Sim finished',
-      body: 'Survival Hunter at 60',
-      figure: 292,
-      link: '',
-      web_link: '/sim',
-      occurred_at: iso(now, -26 * HOUR),
-      read: true,
-      icon: 'inv_misc_pocketwatch_01',
-      data: {},
-    },
-    {
-      id: 98,
-      kind: 'report.ready',
-      group: 'logs',
-      title: 'Report ready',
-      body: 'A row the site has no page for: the bell leaves it out.',
-      link: 'https://foreversixty.gg/app/reports/x',
-      web_link: null,
-      occurred_at: iso(now, -27 * HOUR),
-      read: true,
-      icon: 'inv_misc_book_11',
-      data: {},
-    },
-  ];
+export function fixtureActivity(
+  now: Date,
+  overrides: Partial<ActivityPageWire> = {},
+  scene: TopBarScene = {},
+): ActivityPageWire {
+  const rows = fixtureActivityRows(now, scene);
+  return { rows, unread: unreadCounts(rows).notifications, next_before: null, ...overrides };
 }
 
-export function fixtureActivity(now: Date, overrides: Partial<ActivityPageWire> = {}): ActivityPageWire {
-  return { rows: fixtureActivityRows(now), unread: 3, next_before: null, ...overrides };
-}
-
-const guildLine = {
-  id: TOPBAR_GUILD.id,
-  name: TOPBAR_GUILD.name,
+const guildLine = (world: TopBarWorld): InboxGuild => ({
+  id: world.guild.id,
+  name: world.guild.name,
   crest_url: null,
-  faction: 'horde' as const,
-  path: TOPBAR_GUILD.path,
-};
-
-const applicant = (
-  name: string,
-  cls: string,
-  spec: string,
-  specName: string,
-  level: number,
-  group: string,
-  itemLevel: number | null,
-): InboxCharacter => ({
-  character_key: `us/normal/${name.toLowerCase()}`,
-  name,
-  class: cls,
-  spec,
-  spec_name: specName,
-  group,
-  level,
-  item_level: itemLevel,
+  faction: world.guild.faction,
+  path: world.guild.path,
 });
 
-/** The officer's threads: Merrowyn pending with one unread, Kettleblack accepted, Tamsin declined
- *  with the officer's own word last. */
-export function fixtureThreads(now: Date): InboxThread[] {
-  return [
-    {
-      thread: 'application-31',
-      kind: 'application',
-      side: 'officer',
-      application_id: 31,
-      character: applicant('Merrowyn', 'druid', 'restoration', 'Restoration', 60, 'healer', 63),
-      guild: guildLine,
-      status: 'pending',
-      last_message: {
-        body: 'I can raid Wed and Sun, Thursdays from 9 once the kids are down.',
-        author: 'applicant',
-        own: false,
-        at: iso(now, -12 * MIN),
-      },
-      updated_at: iso(now, -12 * MIN),
-      unread: 1,
-      web_link: `${TOPBAR_GUILD.path}/applications?app=31`,
+/** The officer's threads, one per application, newest first. */
+export function fixtureThreads(now: Date, world: TopBarWorld = TOPBAR_WORLD): InboxThread[] {
+  const { guild } = world;
+  return world.applicants.map((a) => ({
+    thread: `application-${a.applicationId}`,
+    kind: 'application',
+    side: 'officer',
+    application_id: a.applicationId,
+    character: {
+      character_key: `${guild.region}/${guild.ruleset}/${a.name.toLowerCase()}`,
+      name: a.name,
+      class: a.class,
+      spec: a.spec,
+      spec_name: a.specName,
+      group: a.group,
+      level: a.level,
+      item_level: a.itemLevel,
     },
-    {
-      thread: 'application-28',
-      kind: 'application',
-      side: 'officer',
-      application_id: 28,
-      character: applicant('Kettleblack', 'rogue', 'combat', 'Combat', 60, 'melee', 61),
-      guild: guildLine,
-      status: 'accepted',
-      last_message: {
-        body: 'Thanks, see you Sunday.',
-        author: 'applicant',
-        own: false,
-        at: iso(now, -30 * HOUR),
-      },
-      updated_at: iso(now, -30 * HOUR),
-      unread: 0,
-      web_link: `${TOPBAR_GUILD.path}/applications?app=28`,
-    },
-    {
-      thread: 'application-25',
-      kind: 'application',
-      side: 'officer',
-      application_id: 25,
-      character: applicant('Tamsin', 'mage', 'frost', 'Frost', 58, 'ranged', null),
-      guild: guildLine,
-      status: 'declined',
-      last_message: {
-        body: 'Come back at 60 with Onyxia attuned.',
-        author: 'officer',
-        own: true,
-        at: iso(now, -72 * HOUR),
-      },
-      updated_at: iso(now, -72 * HOUR),
-      unread: 0,
-      web_link: `${TOPBAR_GUILD.path}/applications?app=25`,
-    },
-  ];
+    guild: guildLine(world),
+    status: a.status,
+    last_message: { ...a.last, at: iso(a.at(now)) },
+    updated_at: iso(a.at(now)),
+    unread: a.unread,
+    web_link: `${guild.path}/applications?app=${a.applicationId}`,
+  }));
 }
 
-export function fixtureInbox(now: Date, overrides: Partial<InboxPage> = {}): InboxPage {
-  return { rows: fixtureThreads(now), unread: 1, officer_guilds: [guildLine], ...overrides };
+/** GET /v1/me/inbox: the officer's application threads; a member has none. */
+export function fixtureInbox(
+  now: Date,
+  overrides: Partial<InboxPage> = {},
+  scene: TopBarScene = {},
+): InboxPage {
+  const { world, viewer } = sceneOf(scene);
+  const page: InboxPage =
+    viewer === 'officer'
+      ? { rows: fixtureThreads(now, world), unread: threadUnread(world), officer_guilds: [guildLine(world)] }
+      : { rows: [], unread: 0, officer_guilds: [] };
+  return { ...page, ...overrides };
 }
 
 /** Censored's support: level II, 6 boosts; `mine` names the viewer's own (null: not supporting). */
@@ -307,12 +437,14 @@ export function fixtureSupport(mine: boolean): SupportView {
       { level: 2, boosts: 5 },
       { level: 3, boosts: 10 },
     ],
+    // data/support.json's level III perks as the API answers them (the e2e stubs load this file
+    // in Node, which cannot import that JSON without an import attribute).
     perks: {
       '3': [
         'Crowned badge and a recruiting card with gold corners',
         'The Featured row at the top of Recruiting guilds',
         'Recruitment Radar at 10 a day',
-        'Match emails to players looking for a guild like yours',
+        'Match emails to guildless players',
       ],
     },
   };

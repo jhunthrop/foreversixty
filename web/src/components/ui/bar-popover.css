@@ -114,6 +114,7 @@
     display: block;
     font-weight: 600;
     line-height: 20px;
+    text-wrap: pretty;
   }
   .bar-pop-row.is-unread .bar-pop-row-title {
     font-weight: 700;
@@ -125,6 +126,8 @@
     font-size: 13.5px;
     line-height: 19px;
     color: var(--color-muted);
+    /* No line ends on a lone word ("out.", "level") beside the time column. */
+    text-wrap: pretty;
   }
   .bar-pop-one {
     overflow: hidden;
@@ -185,6 +188,20 @@
   .bar-pop-tabs {
     padding: 0 10px;
     border-bottom: 1px solid var(--color-line-soft);
+  }
+  /* A tab's unread count is the bar's 18 px count pill in a quiet tone: a number, not a footnote. */
+  .bar-pop-tabs .tab-count {
+    display: inline-block;
+    min-width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--color-line);
+    color: var(--color-strong);
+    font: 700 11.5px/18px var(--font-body);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
   }
   .bar-pop-row-more {
     display: block;

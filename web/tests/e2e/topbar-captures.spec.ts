@@ -5,27 +5,29 @@
 //   TOPBAR_CAPTURE=1 E2E_SKIP_BUILD=1 E2E_PORT=4391 \
 //     npx playwright test tests/e2e/topbar-captures.spec.ts --project=desktop --workers=4
 //
-// The guild is the dense Olympus XXVII (support/guild-parity/dense.ts: its fixtures, its clock,
-// Sat 9 Jan 2027 4:00 pm CST); the bar's reads answer from src/fixtures/topbar.ts against the same
-// clock. Each shot writes design/reviews/2026-12-07-top-bar/build/<name>.png; the side-by-sides
-// with the mocks are build/compare-<name>.png, the mock left and the build right.
-import { existsSync, mkdirSync } from 'node:fs';
+// The guild is the dense Olympus XXVII (support/guild-parity/dense.ts: its fixtures) on the day of
+// its Onyxia's Lair night, Wed 13 Jan 2027 2:00 pm CST (TOPBAR_DENSE_NOW); the bar's reads answer
+// from the same world (src/fixtures/topbar-worlds.ts TOPBAR_DENSE_WORLD), so the bar, its rows and
+// the guild page under them name the same raid, start and counts. Each shot writes
+// design/reviews/2026-12-07-top-bar/build/<name>.png; the side-by-sides with the mocks are
+// build/compare-<name>.png, the mock left and the build right.
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { openGuildState } from './support/guild-parity';
-import { DENSE_NOW } from './support/guild-parity/dense';
 import { GUILD_PARITY_ZONE } from './support/guild-parity/clock';
 import { REPO_ROOT, prepareParityPage } from './support/parity';
 import { stubTopBar, type TopBarOptions } from './support/topbar';
-import { fixtureActivity, fixtureInbox } from '../../src/fixtures/topbar';
+import {
+  TOPBAR_DENSE_NOW,
+  TOPBAR_DENSE_WORLD,
+  fixtureActivity,
+  fixtureInbox,
+} from '../../src/fixtures/topbar';
 
 const REVIEWS = path.join(REPO_ROOT, 'design/reviews/2026-12-07-top-bar');
 const OUT = path.join(REVIEWS, 'build');
-/** The dense fixture's guild (support/guild-parity/dense.ts). */
-const DENSE_GUILD_ID = 2;
-
 type Viewer = 'officer' | 'member';
 
 interface Size {
@@ -45,12 +47,18 @@ const json = (data: unknown) => ({
   body: JSON.stringify({ ok: true, data, error: null, request_id: 'r' }),
 });
 
+const DENSE = { now: TOPBAR_DENSE_NOW, world: TOPBAR_DENSE_WORLD } as const;
+
 async function openGuild(page: Page, size: Size, viewer: Viewer = 'officer', bar: TopBarOptions = {}) {
   await page.setViewportSize(size);
   await prepareParityPage(page);
-  await stubTopBar(page, { now: DENSE_NOW, guildId: DENSE_GUILD_ID, mine: true, ...bar });
+  await stubTopBar(page, { ...DENSE, viewer, mine: true, ...bar });
   await openGuildState(page, viewer === 'officer' ? 'dense-officer' : 'dense-member');
+  // The dense opener pins its own clock (Sat 9 Jan); the captures read raid day.
+  await page.clock.setFixedTime(TOPBAR_DENSE_NOW);
+  await page.reload();
   await expect(page.getByTestId('topbar-bell')).toBeVisible();
+  await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -66,11 +74,12 @@ async function shoot(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: path.join(OUT, `${name}.png`), animations: 'disabled', caret: 'hide' });
 }
 
-/** The mock left, the build right, at the same scale, labelled. */
+/** The mock left, the build right, at the same scale, labelled. The images go in as data URLs:
+ *  a page set from a string has no file access, so file:// images draw as broken. */
 async function sideBySide(page: Page, mock: string, build: string, out: string): Promise<void> {
   const mockPath = path.join(REVIEWS, `${mock}.png`);
   if (!existsSync(mockPath)) return;
-  const img = (file: string) => pathToFileURL(file).href;
+  const img = (file: string) => `data:image/png;base64,${readFileSync(file).toString('base64')}`;
   await page.setViewportSize({ width: 2900, height: 1200 });
   await page.setContent(
     `<body style="margin:0;background:#111;color:#ddd;font:600 16px sans-serif;display:flex;gap:20px;padding:10px">
@@ -119,12 +128,7 @@ test.describe('Top bar captures', () => {
   });
 
   test('bell-open-member-1280', async ({ page }) => {
-    await openHome(page, { width: 1280, height: 900 }, 'member', {
-      unread: {
-        notifications: 2,
-        by_group: { raids: 1, gear: 1, logs: 0, ladder: 0, tiers: 0, officer: 0, account: 0 },
-      },
-    });
+    await openHome(page, { width: 1280, height: 900 }, 'member');
     await openBell(page);
     await expect(page.getByTestId('bell-row').first()).toBeVisible();
     await shoot(page, 'bell-open-member-1280');
@@ -133,10 +137,12 @@ test.describe('Top bar captures', () => {
   test('bell-99plus-1440', async ({ page }) => {
     await openGuild(page, DESKTOP, 'officer', { unread: { notifications: 120, messages: 14 } });
     await page.route('**/v1/me/activity*', (route) =>
-      route.fulfill(json(fixtureActivity(DENSE_NOW, { unread: 120, next_before: 90 }))),
+      route.fulfill(json(fixtureActivity(TOPBAR_DENSE_NOW, { unread: 120, next_before: 90 }, DENSE))),
     );
     await openBell(page);
-    await expect(page.getByTestId('bell-older')).toBeVisible();
+    // The list scrolled to its end, where Show older waits under the first page.
+    await page.getByTestId('bell-older').scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('bell-older')).toBeInViewport();
     await shoot(page, 'bell-99plus-1440');
   });
 
@@ -172,6 +178,13 @@ test.describe('Top bar captures', () => {
     await shoot(page, 'bell-empty-1440');
   });
 
+  test('bell-open-2000', async ({ page }) => {
+    await openGuild(page, WIDE);
+    await openBell(page);
+    await expect(page.getByTestId('bell-row').first()).toBeVisible();
+    await shoot(page, 'bell-open-2000');
+  });
+
   test('inbox-open-1440', async ({ page }) => {
     await openGuild(page, DESKTOP);
     await page.getByTestId('topbar-messages').click();
@@ -182,7 +195,7 @@ test.describe('Top bar captures', () => {
   test('inbox-empty-1440', async ({ page }) => {
     await openHome(page, LAPTOP, 'member', { unread: { messages: 0 } });
     await page.route('**/v1/me/inbox', (route) =>
-      route.fulfill(json(fixtureInbox(DENSE_NOW, { rows: [], unread: 0 }))),
+      route.fulfill(json(fixtureInbox(TOPBAR_DENSE_NOW, { rows: [], unread: 0 }, DENSE))),
     );
     await page.getByTestId('topbar-messages').click();
     await expect(page.getByTestId('inbox-empty')).toBeVisible();
@@ -235,6 +248,12 @@ test.describe('Top bar captures', () => {
     await page.getByTestId('site-search-input').fill('Ember');
     await expect(page.locator('.top .typeahead-guild').first()).toBeVisible();
     await shoot(page, 'search-typeahead-1440');
+    // The keyboard walk: down past the characters onto the first guild, its row selected.
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('.top .typeahead-guild[aria-selected="true"]')).toHaveCount(1);
+    await shoot(page, 'search-typeahead-keyboard-1440');
   });
 
   test('focus-1440', async ({ page }) => {

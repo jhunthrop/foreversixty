@@ -42,7 +42,8 @@ export const TAB_STRIP = {
   idle: 'border-transparent text-nav hover:text-strong',
   disabled: 'border-transparent text-muted cursor-not-allowed',
   suffix: 'text-muted ml-1 text-[10px] tracking-normal normal-case',
-  count: 'text-muted ml-2 text-[13px] font-normal tabular-nums',
+  /** `tab-count` lets a host restyle the count (the bell draws it as its 18 px pill). */
+  count: 'tab-count text-muted ml-2 text-[13px] font-normal tabular-nums',
   /** A clipped edge fades over 40 px and carries a chevron, so a word cut at the edge reads as
    *  "more this way" on a phone (persona gate r3, S-R3), not as a broken label. */
   fadeStart:
