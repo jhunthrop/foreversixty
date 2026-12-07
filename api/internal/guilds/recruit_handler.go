@@ -118,7 +118,7 @@ func (s *Service) patchRecruit(w http.ResponseWriter, r *http.Request) {
 	err := s.Store.UpdateRecruit(r.Context(), guildID, in)
 	switch {
 	case errors.As(err, &invalid):
-		httpx.WriteError(w, r, http.StatusBadRequest, "invalid", "that is not a valid recruiting setting",
+		httpx.WriteError(w, r, http.StatusUnprocessableEntity, "invalid", "that is not a valid recruiting setting",
 			map[string]string{invalid.Field: invalid.Rule})
 		return
 	case errors.Is(err, ErrNotFound):
