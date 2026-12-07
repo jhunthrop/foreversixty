@@ -18,6 +18,7 @@
 - The creator program stays: applications, codes, attribution (`LinkArrival`, `Visited`), statements and Stripe Connect Express payouts. Only its billing hooks (`CodeTrialDays`, `CheckoutCompleted`, the creator Premium grant) go; plan 3 attaches codes to support checkout.
 - No database table is dropped in this plan. Code stops reading and writing the billing tables; a later owner-confirmed migration drops them.
 - Copy: no em dashes; "Premium" appears nowhere a player can see.
+- Server sims (owner 2026-12-06): the website runs sims in the browser only. Server runs stay, free under the daily cap, for the addon, the iOS and Android apps and Battle.net import sims; the web never starts, reruns or bulk-queues one.
 - URLs stay stable: `/premium`, `/premium/*` and `/checkout*` 301 to `/guild` (plan 3 repoints them at the support page).
 - Only the deployed API migrates. Lanes never push (batch landings); targeted tests only, CI runs full suites.
 - Production writes (Stripe, Discord, Cloud Scheduler) happen only in Task 9, each confirmed by the owner first.
@@ -87,7 +88,7 @@
 
 **Files:**
 - Delete: `web/src/pages/premium.astro`, `web/src/pages/premium/`, `web/src/components/premium/`, `web/src/components/checkout/`, `web/src/components/guild/billing/`, `web/src/lib/billing/`, `web/src/lib/premium-nav.ts`, `web/src/components/ui/GuildPlanGate.svelte`, `CheckoutLauncher.svelte`, `AccountPremiumBlock.svelte`, `setup/SetupPlanRail.svelte`, and the page tests `web/src/pages/_premium.test.ts`, `_checkout.test.ts`
-- Modify: `web/src/lib/nav.ts` (drop `PREMIUM_NAV_ITEM`), `web/src/components/Header.astro` (door at :177 and the pre-paint hide script at :68-100), the five `GuildPlanGate` call sites (`GuildReadiness`, `GuildLoot`, `RaidOfficerRow`, `GuildRaids`, `report/RaidNightReport`), `Guild.svelte`, `planner/RaidPlanner.svelte`, sim `ServerRunRow`, `MoreSettingsSheet`, `tools/BulkRunBar`, `lib/coach/viewer.ts`, `last-raid.ts`, account pages and `components/account/discord/*` (linked role), `web/public/_redirects`
+- Modify: `web/src/lib/nav.ts` (drop `PREMIUM_NAV_ITEM`), `web/src/components/Header.astro` (door at :177 and the pre-paint hide script at :68-100), the five `GuildPlanGate` call sites (`GuildReadiness`, `GuildLoot`, `RaidOfficerRow`, `GuildRaids`, `report/RaidNightReport`), `Guild.svelte`, `planner/RaidPlanner.svelte`, sim `ServerRunRow`, `MoreSettingsSheet`, `tools/BulkRunBar` (every "run on server", rerun-on-server and bulk server path removed; bulk runs queue browser runs or the control goes; the web may still list results of runs started from the addon or apps), `lib/coach/viewer.ts`, `last-raid.ts`, account pages and `components/account/discord/*` (linked role), `web/public/_redirects`
 - Modify: `web/src/content/pages/terms.md`, `privacy.md` (remove paid plans, trials, refunds; keep the creator program and Stripe Connect wording)
 - Test: the vitest files beside each touched component; `web/src/pages/_shells.test.ts`
 
@@ -95,7 +96,7 @@
 - Consumes: Task 2 contract (the web may keep reading `entitlements` nowhere: delete every read).
 - Produces: no web code imports from `lib/billing`, `premium-nav` or `GuildPlanGate`.
 
-- [ ] **Step 1: Test** `web/src/lib/nav.test.ts`: no door has `href` starting `/premium`. A redirects test (extend the existing `_redirects` test if one exists, else add `web/src/pages/_redirects.test.ts`): `/premium`, `/premium/checkout`, `/checkout` each map to `/guild` with 301. Component tests for the five gate sites render the officer tool for an officer with no plan.
+- [ ] **Step 1: Test** `web/src/lib/nav.test.ts`: no door has `href` starting `/premium`. A redirects test (extend the existing `_redirects` test if one exists, else add `web/src/pages/_redirects.test.ts`): `/premium`, `/premium/checkout`, `/checkout` each map to `/guild` with 301. `web/src/components/sim` tests: no control posts to `/v1/sims/run` or `/v1/sims/{id}/rerun` (assert against the fetch mock). Component tests for the five gate sites render the officer tool for an officer with no plan.
 - [ ] **Step 2: Run** `cd web && npx vitest run src/lib/nav.test.ts src/pages/_redirects.test.ts src/components/guild`, expect FAIL.
 - [ ] **Step 3: Delete and edit as listed;** an officer-only section keeps its officer condition. `grep -rniE "premium|GuildPlanGate|guild_plan|subscribe|checkout" web/src` returns only changelog entries (history stays) and guide prose unrelated to the plan.
 - [ ] **Step 4: Run** the same vitest command plus `npx astro check`, expect PASS.
