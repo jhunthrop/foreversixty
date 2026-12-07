@@ -756,7 +756,7 @@ describe("BuildDialog, copy mode's model", function()
 	it("says a sim failed, in place of the request's state, when the newest result carries failed", function()
 		local failed = model({ ack = ACK, simFailed = true })
 		assert.are.equal(L.dialogSimFailed, failed.sim)
-		assert.are.equal("Sim failed \194\183 ask again", L.dialogSimFailed)
+		assert.are.equal("Sim could not run", L.dialogSimFailed)
 		assert.are.equal(L.dialogSimQueued ~= nil and model({ ack = ACK }).sim, model({ ack = ACK }).sim)
 		assert.are_not.equal(L.dialogSimFailed, model({ ack = ACK, simFailed = false }).sim)
 		-- Nothing about it beside a /fs link page.

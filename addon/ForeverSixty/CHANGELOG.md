@@ -1,5 +1,9 @@
 # Forever Sixty
 
+## 2.0.61
+
+Data for client build 1.60.1.71309, released: 2.0.60 carried the same data but its release checks stopped on two out-of-date tests.
+
 ## 2.0.60
 
 Data for client build 1.60.1.71309: the item, talent and spell tables the addon ships were regenerated for the new client by the client watcher. Nothing else changed.

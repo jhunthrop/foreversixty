@@ -179,7 +179,7 @@ describe("the chip as the launcher", function()
 		local Chip, Hub = require("Chip"), require("Hub")
 		Chip.refresh(Options.data)
 		assert.is_truthy(Chip.current.line:find("^Onyxia's Lair "))
-		assert.is_truthy(Chip.current.line:find("In", 1, true))
+		assert.is_truthy(Chip.current.line:find(require("Locale").guildAnswers["in"], 1, true))
 		assert.are.equal("guild", Chip.current.opens)
 		assert.are.same({}, Hub.waitingOf(Hub.tab("guild")))
 		-- The hover says how long until the pull, under the raid's line.
