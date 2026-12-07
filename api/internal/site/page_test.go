@@ -28,12 +28,13 @@ func TestBuildPageSitsInTheSitesPageColumn(t *testing.T) {
 	if strings.Count(body, `data-page-body`) != 1 {
 		t.Fatal("the page declares the site column around its body exactly once, as Base.astro does")
 	}
-	// The bar sits in the same frame as the body (Base.astro, owner 2026-11-10: one width on every page).
-	if !strings.Contains(body, `<div class="page-column"><header class="site-header"`) {
-		t.Fatal("the site header bar sits in the one page frame, as on every site page")
-	}
-	if !strings.Contains(body, `<div class="site-top ui-band ui-band-end" data-art="band">`) {
-		t.Fatal("the bar floats on the site's band, as on every site page")
+	// The left-nav shell (Base.astro, plan 2026-12-06-left-nav-shell.md): the side nav beside the
+	// page column, which the phone bar leads and the footer ends.
+	nav := strings.Index(body, `data-site-nav`)
+	pageColumn := strings.Index(body, `<div class="shell-page"`)
+	footer := strings.Index(body, `<footer`)
+	if nav < 0 || pageColumn < nav || column < pageColumn || footer < planner {
+		t.Fatal("the build sits in the site's shell: the side nav, then the page column, the body and the footer")
 	}
 	// Until the island mounts, a screen-high reserve keeps the footer out of the first screen.
 	if !strings.Contains(body, `<div class="b-reserve" aria-hidden="true"></div></div>`) {

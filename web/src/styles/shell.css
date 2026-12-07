@@ -370,6 +370,11 @@
     .app {
       display: block;
     }
+    /* Without the grid the column no longer stretches to the screen: a short page (the API's
+       /b/{id} message page) would end its footer mid-screen over the bare ground. */
+    .shell-page {
+      min-height: 100vh;
+    }
     .phonebar {
       display: flex;
       align-items: center;

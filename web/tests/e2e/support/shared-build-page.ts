@@ -14,11 +14,25 @@ import { routePlannerState } from './planner-page';
 const WEB_ROOT = path.join(import.meta.dirname, '..', '..', '..');
 const FIXTURES = path.join(WEB_ROOT, 'tests', 'e2e', 'fixtures', 'shared-build');
 
-/** The first site <header> and the last <footer> of a page (api/internal/site chrome_test.go's rule). */
+/** Base.astro's inert markers around the page's content (api/internal/site chrome_test.go). */
+const SKIP_LINK = '<a href="#main"';
+const CONTENT_START = '<!--fs:page-content-->';
+const CONTENT_END = '<!--/fs:page-content-->';
+const FOOTER_END = '</footer>';
+
+/** The shell before and after a page's content: the skip link to the content, the content's end to the site footer's end. */
 function chromeOf(html: string): { header: string; footer: string } {
-  const header = html.slice(html.indexOf('<header'), html.indexOf('</header>') + '</header>'.length);
-  const footer = html.slice(html.lastIndexOf('<footer'), html.lastIndexOf('</footer>') + '</footer>'.length);
-  return { header, footer };
+  const open = html.indexOf(CONTENT_START);
+  const close = html.indexOf(CONTENT_END);
+  const skip = html.indexOf(SKIP_LINK);
+  const footerEnd = html.lastIndexOf(FOOTER_END);
+  if (skip < 0 || open < skip || close < open || footerEnd < close) {
+    throw new Error('shared-build-page: no skip link, page-content markers and footer, in that order');
+  }
+  return {
+    header: html.slice(skip, open + CONTENT_START.length),
+    footer: html.slice(close, footerEnd + FOOTER_END.length),
+  };
 }
 
 /** The API page with this build's chrome in place of the copy it was rendered with. */

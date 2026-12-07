@@ -331,8 +331,14 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
         <PhoneBar />
         <div class="site-top ui-band" data-art={art}></div>
         {/* A fixed breath above the footer (owner 2026-11-09), whatever the page's last block is. */}
+        {/* The API's /b/{id} page wears this shell around its own content: chrome_test.go
+            (api/internal/site) cuts a built page at the two inert comments around the slot;
+            everything above the first is its header half, everything below the second its
+            footer half. */}
         <div class="page-column" data-page-body>
+          <!--fs:page-content-->
           <slot />
+          <!--/fs:page-content-->
         </div>
         <Footer />
       </div>
