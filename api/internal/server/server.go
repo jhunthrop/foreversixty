@@ -34,6 +34,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/api/internal/site"
 	"github.com/jhunthrop/foreversixty/api/internal/subscribe"
+	"github.com/jhunthrop/foreversixty/api/internal/support"
 )
 
 // routerRequestsPerMinute is the router-wide per-IP request budget. 300 (was 120
@@ -94,6 +95,9 @@ type Deps struct {
 	GoLinks *golinks.Service
 	// Creators serves the creator program (internal/creators); nil leaves its routes unmounted.
 	Creators *creators.Service
+	// Support serves guild support (internal/support); nil (SUPPORT_ENABLED off) leaves its routes
+	// unmounted, so they answer 404.
+	Support *support.Service
 	// Activity serves the site feed (GET /v1/feed) and the home blocks (GET /v1/home); nil
 	// leaves them unmounted.
 	Activity *activity.Service
@@ -201,6 +205,9 @@ func NewRouter(d Deps) http.Handler {
 	}
 	if d.Creators != nil {
 		creators.Mount(mux, d.Creators, d.TrustedProxyHops)
+	}
+	if d.Support != nil {
+		support.Mount(mux, d.Support)
 	}
 	if d.Activity != nil {
 		activity.Mount(mux, d.Activity)

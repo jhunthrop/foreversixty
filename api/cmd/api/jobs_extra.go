@@ -19,7 +19,7 @@ type jobCommand struct {
 // budget): a new command is a row here, never another case.
 var extraJobs = slices.Concat([]jobCommand{
 	{rating.RebuildPreparationJobCommand, runRebuildPreparation},
-}, coachJobs, directoryJobs)
+}, coachJobs, directoryJobs, supportJobs)
 
 // setupCommands are run by hand from a checkout, never as Cloud Run jobs, so the deploy does
 // not move them; main runs them through the same table runner.

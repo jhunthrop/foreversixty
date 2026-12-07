@@ -2,6 +2,7 @@ package guilds
 
 import (
 	"context"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 )
@@ -34,6 +35,28 @@ func (s *Service) markSupporters(ctx context.Context, lists ...[]RosterRow) {
 			rows[i].Supporter = answers[rows[i].ownerUserID]
 		}
 	}
+}
+
+// SupportLeaver stops renewal of a guild's supports whose character is no longer on its roster
+// (support.Service.GuildLeft).
+type SupportLeaver interface {
+	GuildLeft(ctx context.Context, guildID int64)
+}
+
+// supportLeaveBudget bounds the background Stripe work after a character leaves.
+const supportLeaveBudget = 30 * time.Second
+
+// supportLeft runs the support leave rule for guildID in the background, so the roster answer
+// never waits on Stripe; the daily reconcile is the backstop when it fails.
+func (s *Service) supportLeft(ctx context.Context, guildID int64) {
+	if s.Support == nil {
+		return
+	}
+	work, cancel := context.WithTimeout(context.WithoutCancel(ctx), supportLeaveBudget)
+	go func() {
+		defer cancel()
+		s.Support.GuildLeft(work, guildID)
+	}()
 }
 
 // distinctOwners lists each owning account of the rows once, skipping unowned rows.

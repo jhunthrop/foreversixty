@@ -47,6 +47,19 @@ func (s *Service) CodeIsLive(ctx context.Context, code string) (bool, error) {
 	return s.Store.CodeIsLive(ctx, NormalizeCode(code))
 }
 
+// CodeRedeemed is guild support's hook when a checkout that carried code completes: the account
+// becomes the creator's player when the rules allow (Store.AttributeCode).
+func (s *Service) CodeRedeemed(ctx context.Context, userID int64, code string) error {
+	ok, err := s.Store.AttributeCode(ctx, userID, NormalizeCode(code), s.now())
+	if err != nil {
+		return err
+	}
+	if ok {
+		s.logger().Info("creators", "op", "attribute", "source", "code", "user_id", userID)
+	}
+	return nil
+}
+
 // InvoicePaid is billing's hook on invoice.paid for the paying account. Only a creator's player
 // costs a Stripe read; anyone else is one database lookup.
 func (s *Service) InvoicePaid(ctx context.Context, userID int64, invoiceID string) error {

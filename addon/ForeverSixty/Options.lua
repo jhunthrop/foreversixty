@@ -45,6 +45,7 @@ local _ = ns.OfficerTab or require("OfficerTab")
 local LootCouncil = ns.LootCouncil or require("LootCouncil")
 local RaidDrops = ns.RaidDrops or require("RaidDrops")
 local SiteStatus = ns.SiteStatus or require("SiteStatus")
+local Support = ns.Support or require("Support")
 local Sources = ns.Sources or require("Sources")
 local Onboarding = ns.Onboarding or require("Onboarding")
 
@@ -499,6 +500,8 @@ function Options.onEvent(_, event, ...)
 		SiteStatus.afterEnteringWorld(Options.data, ...)
 		-- The first open: Me's Set up on the first login of a new tour version (spec 4.1).
 		Hub.afterEnteringWorld(...)
+		-- Guild support: this character's one thank-you line in guild chat per new support.
+		Support.afterEnteringWorld()
 	end
 	if Options.REWARD_EVENTS[event] then
 		RewardMarks.onEvent(event, ...)

@@ -21,6 +21,7 @@ local Theme = ns.Theme or require("Theme")
 local Prefs = ns.Prefs or require("Prefs")
 local Score = ns.Score or require("Score")
 local Export = ns.Export or require("Export")
+local Support = ns.Support or require("Support")
 
 local PlayerTooltip = {}
 
@@ -79,6 +80,15 @@ function PlayerTooltip.section(record, shift, now)
 	end
 	return out
 end
+--- The "Supporter" line for a player who supports the viewer's guild (Support.isSupporter), in the
+--- body colour; nil for anyone else. Pure.
+function PlayerTooltip.supporterLine(isSupporter)
+	if not isSupporter then
+		return nil
+	end
+	return line(L.supporterLine, "tooltipBody")
+end
+
 --- The line that opens our lines on a player's tooltip (owner ruling 2026-11-14, spec section 7): the
 --- player's ringed crest, where the addon ships one for the class, else the seal, then "Forever Sixty".
 --- Pure.
@@ -140,6 +150,11 @@ local function addLines(tooltip, unit)
 		return
 	end
 	local lines = PlayerTooltip.section(Score.forCharacter(name, realm), Theme.shiftDown(), Score.clock())
+	local supporter = PlayerTooltip.supporterLine(
+		Support.isSupporter(_G.ForeverSixtyInbox, Export.characterKey(), name))
+	if supporter ~= nil then
+		lines[#lines + 1] = supporter
+	end
 	if #lines == 0 then
 		return
 	end

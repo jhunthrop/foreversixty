@@ -1481,6 +1481,42 @@ components:
               player: { type: integer, format: int64, description: The account id; never a name. }
               on: { type: string, format: date }
               amount_cents: { type: integer, format: int64 }
+    GuildSupport:
+      type: object
+      required: [level, boosts, override, next, supporters, mine, price_cents, currency, max_boosts, levels, perks]
+      properties:
+        level: { type: integer, description: Effective level 0 to 3 (the higher of earned and override) }
+        boosts: { type: integer, description: Counted boosts (active and past_due) }
+        override: { type: integer, nullable: true }
+        supporter_role_id: { type: string, nullable: true, description: The Discord Supporter role (PUT .../support/discord-role sets it) }
+        next:
+          type: object
+          nullable: true
+          properties: { level: { type: integer }, boosts_needed: { type: integer } }
+        supporters:
+          type: array
+          items:
+            type: object
+            properties: { character: { type: string }, class: { type: string }, boosts: { type: integer } }
+        mine:
+          type: object
+          nullable: true
+          properties:
+            character: { type: string }
+            boosts: { type: integer }
+            status: { type: string }
+            renews_at: { type: string, format: date-time, nullable: true }
+            cancel_at_period_end: { type: boolean }
+        price_cents: { type: integer }
+        currency: { type: string }
+        max_boosts: { type: integer }
+        levels:
+          type: array
+          items: { type: object, properties: { level: { type: integer }, boosts: { type: integer } } }
+        perks:
+          type: object
+          description: Perk lines keyed "all", "1", "2", "3"
+          additionalProperties: { type: array, items: { type: string } }
     CreatorMe:
       type: object
       description: >-
@@ -10865,6 +10901,151 @@ paths:
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
         '410':
           description: Expired or used
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/support:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: The guild's support (public)
+      operationId: getGuildSupport
+      description: >-
+        Mounted with SUPPORT_ENABLED only (404 otherwise). Level, counted boosts, the owner's
+        override, the next level, the counted supporters, the viewer's own support (null signed
+        out or not supporting), and data/support.json's price, levels and perks.
+      responses:
+        '200':
+          description: The support view
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/GuildSupport' }
+        '404':
+          description: No such guild
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+    patch:
+      summary: Change your boosts
+      operationId: changeGuildSupport
+      description: Session. Sets the quantity with proration and clears a pending cancel; answers the view.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [boosts], properties: { boosts: { type: integer, minimum: 1, maximum: 10 } } }
+      responses:
+        '200':
+          description: The support view
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/GuildSupport' }
+        '404':
+          description: not_supporting
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '422':
+          description: invalid (fields.boosts)
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+    delete:
+      summary: Stop your support renewing
+      operationId: cancelGuildSupport
+      description: Session. Cancel at period end; it counts until then. Answers the view.
+      responses:
+        '200':
+          description: The support view
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/GuildSupport' }
+        '404':
+          description: not_supporting
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/support/checkout:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    post:
+      summary: Start a support Checkout
+      operationId: startGuildSupportCheckout
+      description: >-
+        Session. The character must be the account's own on the guild's roster. A Stripe
+        Checkout Session (Managed Payments, quantity adjustable 1 to 10); the support row is
+        written from the webhook.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [character_key, boosts]
+              properties:
+                character_key: { type: string }
+                boosts: { type: integer, minimum: 1, maximum: 10 }
+                code: { type: string, description: A creator code }
+      responses:
+        '200':
+          description: The Checkout URL
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { type: object, properties: { url: { type: string } } }
+        '403':
+          description: not_member
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '409':
+          description: already_supporting
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '422':
+          description: invalid (fields.boosts, fields.character_key) or code
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/support/discord-role:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    put:
+      summary: Set the guild's Discord Supporter role
+      operationId: setGuildSupporterRole
+      description: Session, a verified officer. role_id "" clears it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [role_id], properties: { role_id: { type: string } } }
+      responses:
+        '200':
+          description: Saved
+          content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } }
+        '403':
+          description: forbidden
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '422':
+          description: invalid (fields.role_id)
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/support/webhook:
+    post:
+      summary: Stripe guild support webhook
+      operationId: supportWebhook
+      description: >-
+        Signed with STRIPE_SUPPORT_WEBHOOK_SECRET; each event id handled once. checkout.session.completed,
+        customer.subscription.created/updated/deleted, invoice.paid, charge.refunded.
+      responses:
+        '200':
+          description: Handled
+          content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } }
+        '400':
+          description: Bad signature
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
   /v1/creators/me:
     get:

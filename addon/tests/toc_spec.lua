@@ -23,6 +23,8 @@ describe("the TOC", function()
 		"RaidAssign.lua",
 		-- Comms reads Progress, Score, Gear and Theme, so it loads after Score.
 		"Score.lua",
+		-- Guild support's inbox messages: the thank-you line and the tooltip's Supporter (reads Codec).
+		"Support.lua",
 		-- The newest last_raid message read for the window (the Rotation tab, Me's weakest boss).
 		"LastRaid.lua",
 		"Comms.lua", "Inspect.lua", "EnchantPlan.lua",

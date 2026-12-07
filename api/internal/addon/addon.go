@@ -521,6 +521,9 @@ type Service struct {
 	// OwnScores produces the own_score messages (own_score.go): each of the account's
 	// characters' own Forever Score. Nil sends none.
 	OwnScores OwnScoreSource
+	// Support produces the support_thanks and support_roster messages (support_messages.go).
+	// Nil sends none.
+	Support SupportSource
 	// OptOutCodes removes from the character directory each guildmate whose public guild note
 	// carries their "Remove my character" code (directory.OptOuts); nil ignores the codes.
 	OptOutCodes OptOutCodeVerifier

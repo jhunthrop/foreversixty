@@ -18,6 +18,7 @@ import (
 // The DiscordOutcome words: what the bot did, or why it did nothing.
 const (
 	OutcomeGranted       = "granted"
+	OutcomeRemoved       = "removed"
 	OutcomeSent          = "sent"
 	OutcomeNoRoleSet     = "no_role_set"
 	OutcomeNoBot         = "no_bot"

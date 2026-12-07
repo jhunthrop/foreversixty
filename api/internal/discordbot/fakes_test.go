@@ -105,6 +105,10 @@ func (f *FakeREST) AddMemberRole(_ context.Context, serverID, userID, roleID str
 	return f.record(RESTCall{Method: "AddMemberRole", ServerID: serverID, UserID: userID, RoleID: roleID})
 }
 
+func (f *FakeREST) RemoveMemberRole(_ context.Context, serverID, userID, roleID string) error {
+	return f.record(RESTCall{Method: "RemoveMemberRole", ServerID: serverID, UserID: userID, RoleID: roleID})
+}
+
 // OpenDM answers "dm-" and the user id as the channel.
 func (f *FakeREST) OpenDM(_ context.Context, userID string) (string, error) {
 	if err := f.record(RESTCall{Method: "OpenDM", UserID: userID}); err != nil {
