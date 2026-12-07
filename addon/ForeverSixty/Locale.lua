@@ -312,6 +312,10 @@ local L = {
 	-- The player tooltip's score line when the record is older than a week (spec 2.5):
 	-- "Forever Score 1240 (13 Oct)".
 	scoreDated = "Forever Score %d (%s)",
+	-- Guild support (Support.lua): the one guild-chat line the supporter's own client posts for a
+	-- new support, and the player tooltip's line for a supporter of the viewer's guild.
+	supportThanksLine = "%s is now supporting the guild on Forever Sixty",
+	supporterLine = "Supporter",
 	-- The score before a message in chat, in the tier colour, then a muted badgeMark
 	-- (surfaces/ChatBadges.lua): "FS 1240 · testing". Fix round 2: never in square brackets,
 	-- which read as an item link.
