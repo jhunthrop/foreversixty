@@ -71,11 +71,6 @@ def applications() -> dict:
             'discord_role_id': '123456789012345678'}
 
 
-def billing() -> dict:
-    base = json.loads((OUT / 'settings-billing.json').read_text())
-    return {**base, 'verified_count': len(D.ROSTER)}
-
-
 def settings() -> dict:
     """The bot installed, 31 of the 40 raiders linked to Discord."""
     base = json.loads((OUT / 'settings-settings-bot.json').read_text())
@@ -84,10 +79,9 @@ def settings() -> dict:
 
 
 def setup() -> dict:
-    """The setup checklist five nights in: everything done but the linked Discord role."""
-    keys = ['officer_ranks', 'discord_bot', 'recruiting', 'raid_schedule', 'invite_link', 'addon_sync', 'report_visibility',
-            'linked_role']
-    steps = [{'key': k, 'state': 'todo' if k == 'linked_role' else 'done', 'marked': False} for k in keys]
+    """The setup checklist five nights in: everything done but the report visibility."""
+    keys = ['officer_ranks', 'discord_bot', 'recruiting', 'raid_schedule', 'invite_link', 'addon_sync', 'report_visibility']
+    steps = [{'key': k, 'state': 'todo' if k == 'report_visibility' else 'done', 'marked': False} for k in keys]
     synced = [r for r in D.ROSTER if r.seen_days < 7]
     return {'steps': steps, 'done': len(keys) - 1, 'total': len(keys), 'finished': False, 'plan': 'raid_guild',
             'ranks': {'officer_max_rank_index': 1, 'officers': 1 + len(gd.OFFICERS),
@@ -108,7 +102,7 @@ def setup() -> dict:
 
 def tabs_fixtures() -> dict[str, object]:
     return {'dense-recruit.json': recruit_card(), 'dense-applications.json': applications(),
-            'dense-applications-mine.json': {'rows': []}, 'dense-billing.json': billing(), 'dense-settings.json': settings(),
+            'dense-applications-mine.json': {'rows': []}, 'dense-settings.json': settings(),
             'dense-setup.json': setup()}
 
 

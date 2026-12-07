@@ -19,7 +19,7 @@ from html import escape
 from pathlib import Path
 
 from ws_lib import control_bar, sel, seg
-from ws_prims import Facts, ItemRow, ItemTip, PaperdollFrame, Plate, Section, build_page, icon, write
+from ws_prims import Facts, ItemRow, ItemTip, LaneBlock, PaperdollFrame, Plate, Section, build_page, icon, write
 
 HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / 'web/bis-parity.json').read_text())
@@ -54,6 +54,10 @@ BIS_CSS = '''
 .bis-stop h2{display:flex;align-items:baseline;gap:10px;padding:4px 0 8px;font:400 22px/28px var(--font-title);letter-spacing:-.015em;color:#f3eee2}
 .bis-stop h2 span{font:600 14px/1 var(--font-body);color:var(--text)}
 .irow .tr .g .v{color:#32ae88}
+/* BisLeveling.astro: one panel under the itinerary, the bands one column, three from 1100 */
+.bis-leveling{margin-top:var(--section-gap)}
+.bis-lv-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 40px}@media(min-width:1100px){.bis-lv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bis-lv-items,.bis-lv-block{display:flex;flex-direction:column}
 '''
 
 
@@ -110,11 +114,16 @@ def side(f: dict) -> str:
     facts = Facts([(escape(x['label']), escape(x['value'])) for x in st['facts']]) if st['facts'] else ''
     parts.append(Section(escape(st['title']), f'<div class="bis-side-body">{facts}{lines}{link}</div>', boxed=True))
     w = f['where']
+    # web BisSide: the one Install the addon link closes Where to go, or stands alone when there are no stops
+    install = f'<a class="bis-side-link" href="#">{escape(f["install"])}</a>' if f.get('install') else ''
     if w:
         # web BisSide: one jump chip per stop
         stops = ''.join(f'<a class="bis-stop-chip" href="#">{escape(s["title"])}</a>' for s in w['stops'])
         action = f'<p style="margin-top:10px"><a class="bis-side-link" href="#">{escape(w["action"])}</a></p>' if w['action'] else ''
-        parts.append(Section(escape(w['title']), f'<div class="bis-side-body bis-stops">{stops}</div>{action}', boxed=True))
+        tail = f'<div style="margin-top:12px">{install}</div>' if install else ''
+        parts.append(Section(escape(w['title']), f'<div class="bis-side-body bis-stops">{stops}</div>{action}{tail}', boxed=True))
+    elif install:
+        parts.append(install)
     return f'<div class="bis-side">{"".join(parts)}</div>'
 
 
@@ -133,10 +142,36 @@ def itinerary(f: dict) -> str:
     return f'<div class="bis-route">{Plate(stops, label=escape(it["label"]))}</div>'
 
 
+LEVELING_ICON_PX = 36   # GuideBisPanel's ItemRow iconSize
+
+
+def leveling_row(r: dict) -> str:
+    """One GuideBisPanel row: the item in its quality colour with its source, or the empty slot's muted line (no tooltip)."""
+    if not r['name']:
+        empty = f'<span class="muted">{escape(r["empty"])}</span>'
+        tile = f'<span class="ic" style="width:{LEVELING_ICON_PX}px;height:{LEVELING_ICON_PX}px"></span>'
+        return ItemRow(empty, 1, tile, '', escape(r['slot'])).replace(' role="button" tabindex="0"', '', 1)
+    tile = icon(r['icon'], LEVELING_ICON_PX) if r['icon'] else f'<span class="ic" style="width:{LEVELING_ICON_PX}px;height:{LEVELING_ICON_PX}px"></span>'
+    return ItemRow(escape(r['name']), QUALITY.get(r['quality'], 1), tile, escape(r['line']), escape(r['slot']))
+
+
+def leveling(f: dict) -> str:
+    """The spec page's Leveling fold (BisLeveling.astro): one panel under the itinerary, a band per column from 1100,
+    each band a LaneBlock of its armour block then its weapons block."""
+    lv = f.get('leveling')
+    if not lv:
+        return ''
+    bands = ''.join(
+        '<div class="bis-lv-band">' + LaneBlock(escape(b['label']), '<div class="bis-lv-items">' + ''.join(
+            f'<div class="bis-lv-block">{"".join(leveling_row(r) for r in blk)}</div>' for blk in b['blocks']) + '</div>') + '</div>'
+        for b in lv['bands'])
+    return f'<div class="bis-leveling">{Section(escape(lv["title"]), f"<div class=\"bis-lv-grid\">{bands}</div>", panel=True, named=True)}</div>'
+
+
 def render(f: dict) -> str:
     figure = (f['figure']['value'], f['figure']['unit']) if f['figure'] else None
     doll = PaperdollFrame(f['slots'], f['title'], f['meta'], figure, centre(f), f['frameLabel'], list_centre=centre(f))
-    body = (controls(f) + f'<div class="pc bis-pg"><div class="bis-top"><div class="bis-doll">{doll}</div>{side(f)}</div>{itinerary(f)}</div>'
+    body = (controls(f) + f'<div class="pc bis-pg"><div class="bis-top"><div class="bis-doll">{doll}</div>{side(f)}</div>{itinerary(f)}{leveling(f)}</div>'
             + f'<style>{BIS_CSS}</style>')
     return build_page(f'{f["title"]} (mock, {f["id"]})', body, nav='Tools',
                       note='Parity mock (round 5, the paperdoll). Data from design/mocks/data/bis-facts.json; layout from the 2026-11-09 directions spec.')

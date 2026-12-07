@@ -239,9 +239,25 @@ PRIM_CSS += '''
 '''
 
 
+# The sign-up's five answers in the site's order (web lib/guild/segments-keys.ts SIGNUP_STATES, raid-copy segments).
+SIGNUP_CHOICES: tuple[tuple[str, str], ...] = (('in', 'In'), ('late', 'Late'), ('bench', 'Bench'), ('maybe', 'Maybe'), ('out', 'Out'))
+
+
+def SignupSegmented(own: str | None, small: bool = False) -> str:
+    """The sign-up's one Segmented (guild/SignupSegments.svelte), `own` the answer it holds (a state key, or None)."""
+    return Segmented([(label, own == key) for key, label in SIGNUP_CHOICES], small)
+
+
 def Segmented(items: list[tuple[str, bool]], small: bool = False) -> str:
     """An inline choice of one among few (sign-up In / Late / Bench). Same look as the ControlBar's segmented control."""
     return seg([(a, on, None, '') for a, on in items], 'sm' if small else '')
+
+
+def FactLine(facts: list[str]) -> str:
+    """guild/FactLine.svelte: each fact one nowrap piece carrying its own trailing dot, so a wrap moves whole facts."""
+    last = len(facts) - 1
+    return ' '.join(f'<span style="white-space:nowrap">{f}{"" if i == last else "<span class=muted>&nbsp;&middot;</span>"}</span>'
+                    for i, f in enumerate(facts))
 
 
 def EmptyState(message: str, action: str | None = None) -> str:
@@ -421,6 +437,8 @@ PRIM_CSS += '''
 .st-h .t-label{letter-spacing:.06em;min-width:0}
 .st .stc{display:grid;column-gap:12px;align-items:center;grid-template-columns:28px var(--st-name) var(--st-bar) repeat(var(--n),var(--st-fig))}
 .st.nobar .stc{grid-template-columns:28px var(--st-name) repeat(var(--n),var(--st-fig))}
+.st.noicon .stc>:first-child{display:none}.st.noicon .stc{grid-template-columns:var(--st-name) var(--st-bar) repeat(var(--n),var(--st-fig))}
+.st.noicon.nobar .stc{grid-template-columns:var(--st-name) repeat(var(--n),var(--st-fig))}
 .st-h{padding:12px 16px 10px;border-bottom:1px solid var(--line-soft)}.st-h .r{text-align:right}.st-h .on{color:var(--strong)}.st-h .on::after{content:" \\25BE";color:var(--gold)}
 .st-r{min-height:56px;padding:8px 16px;border-bottom:1px solid var(--line-soft)}.st-r:last-child{border-bottom:0}.st-r:hover,.st-r.hov{background:var(--hover)}
 .st-r .nm{min-width:0}.st-r .nm b{font:700 15px/20px var(--font-body);color:var(--strong)}.st-r .nm .rk{font-size:13px;color:var(--muted);font-weight:400;margin-left:4px}
@@ -429,7 +447,7 @@ PRIM_CSS += '''
 .st-r .f.p .m{display:none}
 .st-r.tot{min-height:44px}.st-r.tot .f,.st-r.tot .nm{font-size:13px;color:var(--muted);font-weight:400}
 .st.open .st-r,.st.open .st-h{padding-inline:0}
-@media(max-width:1023px){.st .st-h{display:none}.st .stc,.st.nobar .stc{grid-template-columns:28px minmax(0,1fr) auto}.st-r .br,.st-r .f:not(.p){display:none}.st-r .f.p .m{display:block;font-size:13px;font-weight:400;color:var(--muted)}.st-r .nm .sub .m{display:inline}.st.open .st-r .br{display:block;grid-column:2/-1;padding-top:6px}.st.open .st-r .f.p{grid-row:1;grid-column:3}.st.open .stc{row-gap:0}}
+@media(max-width:1023px){.st .st-h{display:none}.st .stc,.st.nobar .stc{grid-template-columns:28px minmax(0,1fr) auto}.st-r .br,.st-r .f:not(.p){display:none}.st-r .f.p .m{display:block;font-size:13px;font-weight:400;color:var(--muted)}.st-r .nm .sub .m{display:inline}.st.open .st-r .br{display:block;grid-column:2/-1;padding-top:6px}.st.open .st-r .f.p{grid-row:1;grid-column:3}.st.open .stc{row-gap:0}.st.noicon .stc,.st.noicon.nobar .stc{grid-template-columns:minmax(0,1fr) auto}.st.noicon.open .st-r .br{grid-column:1/-1}.st.noicon.open .st-r .f.p{grid-column:2}}
 .kv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);margin:0}
 .kv dt,.kv dd{padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:14px;line-height:20px;margin:0}
 .kv dt{color:var(--muted);padding-right:16px}.kv dd{color:var(--strong);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.kv dd small{display:block;font-weight:400;color:var(--muted);font-size:13px}
@@ -445,11 +463,12 @@ PRIM_CSS += '''
 
 
 def StatTable(heads: list[tuple[str, bool]], rows: list[str], n_figs: int, bar: bool = True, open_: bool = False, sort: str = '',
-              sortable: tuple[str, ...] = ()) -> str:
+              sortable: tuple[str, ...] = (), icons: bool = True) -> str:
     """A numeric table. heads: (label, right_aligned) for icon, name, [bar], figures; `sort` names the sorted head and
     `sortable` the heads that are sort buttons. An ARIA table (as the built ui/StatTable): the heads are columnheaders, a
     sortable one holds a button and carries aria-sort; the icon and bar cells are decorative (aria-hidden). A table whose
-    heads are all empty (the open Rage and aura lists) draws no head row."""
+    heads are all empty (the open Rage and aura lists) draws no head row. `icons=False` (built `icons={false}`): the icon
+    cell leaves the layout and the grid drops its track, so the name leads."""
     def head(i, t, r):
         if i == 0 or not t:
             return f'<span class="t-label" aria-hidden="true">{t}</span>'
@@ -458,7 +477,7 @@ def StatTable(heads: list[tuple[str, bool]], rows: list[str], n_figs: int, bar: 
         return f'<span class="t-label{" r" if r else ""}{" on" if t == sort and t else ""}" role="columnheader"{srt}>{inner}</span>'
     h = ''.join(head(i, t, r) for i, (t, r) in enumerate(heads))
     head_row = f'<div class="st-h stc" role="row">{h}</div>' if any(t for t, _ in heads) else ''
-    cls = 'st' + ('' if bar else ' nobar') + (' open' if open_ else '')
+    cls = 'st' + ('' if bar else ' nobar') + (' open' if open_ else '') + ('' if icons else ' noicon')
     return f'<div class="{cls}" style="--n:{n_figs}" data-n="{n_figs}" role="table">{head_row}{"".join(rows)}</div>'
 
 
@@ -1325,7 +1344,7 @@ PRIM_CSS += '''
 .dated-n{font-size:16px;line-height:26px;color:var(--text);margin:0}
 .dated-l{min-width:0;display:flex;flex-direction:column;gap:10px}
 .dated-c{font-size:13px;line-height:20px;color:var(--muted);margin:0}
-@media(min-width:1280px){.dated{grid-template-columns:120px var(--measure-reading) minmax(0,1fr)}.dated-w{flex-direction:column;align-items:flex-start;gap:8px}.dated-l{padding-top:2px}}
+@media(min-width:1280px){.dated{grid-template-columns:120px minmax(0,var(--measure-reading)) minmax(240px,1fr)}.dated-w{flex-direction:column;align-items:flex-start;gap:8px}.dated-l{padding-top:2px}}
 .dated-g>.sec-h>.t-small{margin-left:auto}
 .cans-row{display:flex;align-items:center;gap:12px}.cans-who{display:flex;flex-direction:column;min-width:0}.cans-name{font:700 18px/22px var(--font-body)}
 .cans-links{display:flex;gap:4px 16px;flex-wrap:wrap}
@@ -1340,7 +1359,7 @@ PRIM_CSS += '''
 .dated-f>summary:hover h3{color:var(--gold-hover)}
 .dated-f>summary>.d{font:600 14px/20px var(--font-body);font-variant-numeric:tabular-nums;color:var(--muted)}
 .dated-o{display:grid;grid-template-columns:minmax(0,1fr);gap:10px var(--gap);padding:0 0 24px}
-@media(min-width:1280px){.dated-f>summary,.dated-o{grid-template-columns:120px var(--measure-reading) minmax(0,1fr);column-gap:var(--gap)}.dated-f>summary{grid-template-areas:'d h g'}.dated-o>.dated-b{grid-column:2}}
+@media(min-width:1280px){.dated-f>summary,.dated-o{grid-template-columns:120px minmax(0,var(--measure-reading)) minmax(240px,1fr);column-gap:var(--gap)}.dated-f>summary{grid-template-areas:'d h g'}.dated-o>.dated-b{grid-column:2}}
 .dated-g>.sec-h+.dated-list>.dated-f:first-child>summary{padding-top:20px}
 '''
 
@@ -1524,7 +1543,7 @@ PRIM_CSS += '''
 .sgr{border-bottom:1px solid var(--line-soft);padding-top:12px;list-style:none}.sgr:last-child{border-bottom:0}
 .sgr .g{display:grid;grid-template-columns:minmax(180px,1fr) auto minmax(200px,1.4fr);align-items:center;gap:4px 16px;min-height:68px}
 .sgr .who{display:flex;gap:12px;align-items:center;min-width:0}.sgr .who p{margin:0}.sgr .nm{font:700 14px/20px var(--font-body)}.sgr .ws{font-size:12px;color:var(--muted)}
-.sgr .g.spec{grid-template-columns:minmax(180px,1fr) auto 220px minmax(200px,1.4fr)}
+.sgr .g.spec{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.sgr .g.spec>span{max-width:260px}
 .sgr input{height:44px;width:100%;min-width:0;border:1px solid var(--line-warm);border-radius:4px;background:var(--raised);color:var(--text);padding:0 12px;font-size:13px}
 .sgr .seg a{height:44px}
 '''

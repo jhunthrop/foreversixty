@@ -334,7 +334,9 @@ def spec_page(gid: str, kind: str = 'out', me_key: str = '', level: int = 60, op
     g = F['guides'][gid]
     me = F['me'].get(me_key) if me_key else None
     ans = '' if kind == 'out' else answer(kind, me, g)
-    head = PageHeader(e(g['title']), CLASS_COLOR[g['classSlug']], crest_img(g['classSlug'], 56), [e(g['meta'])], ans)
+    # The head's one action: Install the addon (lib/addon/install-link.ts, [spec].astro's actions slot).
+    head = PageHeader(e(g['title']), CLASS_COLOR[g['classSlug']], crest_img(g['classSlug'], 56), [e(g['meta'])], ans,
+                      actions=Link(rsaquo(F['install_addon'])))
     gp = dict(g)
     if partial:   # FORCED (spec 5.3): no rotation entry, no weights, no ranked BiS file, no extras, no ladder (none occurs at 70790)
         gp = {**g, 'band': {**g['band'], 'rotation': [], 'stats': []}}

@@ -55,7 +55,7 @@ def score_panel() -> str:
                     [f'{R["sample"]["components"][c["key"]]:,}', f'{R["component_max"][c["key"]]:,}'],
                     Meter(R['sample']['components'][c['key']] / R['component_max'][c['key']]),
                     primary_phone=f'of {R["component_max"][c["key"]]}') for c in SC['components']]
-    table = StatTable([('', False), ('Part', False), ('Of its top', False), ('Points', True), ('Top', True)], rows, 2, open_=True)
+    table = StatTable([('', False), ('Part', False), ('Of its top', False), ('Points', True), ('Top', True)], rows, 2, open_=True, icons=False)
     body = f'<div class="parts">{table}</div>' + f'<p class="t-small muted" style="padding-top:12px">{escape(SC["explainerLaunch"])}</p>'
     return Section(escape(SC['explainerHeading']), body, meta=escape(R['copy']['sampleNote']), panel=True, frame='framed')
 
@@ -77,7 +77,7 @@ def reference_panels() -> str:
     measures = {c['part']: c['body'] for c in pc['components']}
     wrows = [StatRow('', f'<b>{w["component"]}</b>', escape(measures.get(w['component'], '')), [str(w['dps']), str(w['healer']), str(w['tank'])],
                      primary_phone=f'Healer {w["healer"]} &middot; Tank {w["tank"]}', bar=False) for w in R['weights']]
-    weights = StatTable([('', False), ('Component', False), ('DPS', True), ('Healer', True), ('Tank', True)], wrows, 3, bar=False)
+    weights = StatTable([('', False), ('Component', False), ('DPS', True), ('Healer', True), ('Tank', True)], wrows, 3, bar=False, icons=False)
     rules = Rows([Row(escape(r['title']), escape(r['body']), link=False) for r in pc['rules']], open_=True)
     return (Section('Weights, by role', weights, meta=escape(pc['adjustable']), panel=True, flush=True)
             + Section('How a fight is judged', rules, panel=True))

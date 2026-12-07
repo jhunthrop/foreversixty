@@ -62,7 +62,11 @@ SLUG = 'olympus-xxvii'
 
 ALLIANCE = '#6fb1ff'
 GUILD = 'Olympus XXVII'
-TABS = ['Overview', 'Roster', 'Raids', 'Progression', 'Readiness', 'Loot', 'Settings']
+# GuildTabs.svelte: an officer's tabs (no Support: the parity fixtures run without guild support); a member's drop the
+# officer-only ones.
+TABS = ['Overview', 'Roster', 'Raids', 'Progression', 'Readiness', 'Loot', 'Analytics', 'Settings']
+OFFICER_ONLY_TABS = ('Analytics', 'Settings')
+MEMBER_TABS = [t for t in TABS if t not in OFFICER_ONLY_TABS]
 C = CLASS_COLOR
 # seed roster (api/cmd/seedguild/roster.go): name, class, spec, role, ilvl, sign-up state
 R = [('Thornwicke', 'warrior', 'Protection', 'Tank', 62, 'in'), ('Ironbrand', 'paladin', 'Holy', 'Healer', 63, 'in'), ('Valomira', 'paladin', 'Holy', 'Healer', 60, 'in'), ('Seraphine', 'paladin', 'Retribution', 'Melee', 65, 'in'),

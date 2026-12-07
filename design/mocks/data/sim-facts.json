@@ -1,0 +1,194 @@
+{
+ "bis_sets": {
+  "title": "Sim a best-in-slot set",
+  "meta": "Level 60 sets, raid buffed, single target. Strongest stat = 1.00.",
+  "action": "All stat weights",
+  "classes": [
+   {
+    "name": "Warrior",
+    "specs": [
+     {
+      "name": "Arms",
+      "dps": "954.7 DPS",
+      "stats": "Hit 1.00·Crit 0.46·Strength 0.35",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Fury",
+      "dps": "1,053.1 DPS",
+      "stats": "Strength 1.00·Hit 0.91·Crit 0.91",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Paladin",
+    "specs": [
+     {
+      "name": "Retribution",
+      "dps": "838.2 DPS",
+      "stats": "Hit 1.00·Crit 0.52·Strength 0.41",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Hunter",
+    "specs": [
+     {
+      "name": "Beast Mastery",
+      "dps": "977.9 DPS",
+      "stats": "Hit 1.00·Agility 0.75·Crit 0.71",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Marksmanship",
+      "dps": "1,093.0 DPS",
+      "stats": "Agility 1.00·Crit 0.81·Intellect 0.37",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Survival",
+      "dps": "1,058.0 DPS",
+      "stats": "Agility 1.00·Crit 0.90·Hit 0.68",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Rogue",
+    "specs": [
+     {
+      "name": "Assassination",
+      "dps": "957.8 DPS",
+      "stats": "Agility 1.00·Crit 0.89·Hit 0.86",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Combat",
+      "dps": "932.6 DPS",
+      "stats": "Hit 1.00·Crit 0.72·Agility 0.68",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Subtlety",
+      "dps": "926.0 DPS",
+      "stats": "Hit 1.00·Crit 0.71·Agility 0.67",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Priest",
+    "specs": [
+     {
+      "name": "Shadow",
+      "dps": "799.7 DPS",
+      "stats": "Hit 1.00·Spell power 0.86·Crit 0.82",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Shaman",
+    "specs": [
+     {
+      "name": "Elemental",
+      "dps": "763.0 DPS",
+      "stats": "Hit 1.00·Spell power 0.78·Nature power 0.68",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Enhancement",
+      "dps": "910.4 DPS",
+      "stats": "Crit 1.00·Strength 0.92·Intellect 0.69",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Mage",
+    "specs": [
+     {
+      "name": "Arcane",
+      "dps": "807.4 DPS",
+      "stats": "Hit 1.00·Spell power 0.61·Intellect 0.60",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Fire",
+      "dps": "817.5 DPS",
+      "stats": "Hit 1.00·Spell power 0.61·Fire power 0.52",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Frost",
+      "dps": "700.8 DPS",
+      "stats": "Hit 1.00·Spell power 0.72·Frost power 0.58",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Warlock",
+    "specs": [
+     {
+      "name": "Affliction",
+      "dps": "775.0 DPS",
+      "stats": "Spell power 1.00·Hit 0.70·Crit 0.70",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Demonology",
+      "dps": "816.7 DPS",
+      "stats": "Hit 1.00·Spell power 0.82·Crit 0.79",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Destruction",
+      "dps": "890.2 DPS",
+      "stats": "Hit 1.00·Spell power 0.82·Crit 0.56",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   },
+   {
+    "name": "Druid",
+    "specs": [
+     {
+      "name": "Balance",
+      "dps": "745.6 DPS",
+      "stats": "Hit 1.00·Spell power 0.97·Crit 0.73",
+      "guide": "Guide",
+      "bis": "BiS"
+     },
+     {
+      "name": "Feral",
+      "dps": "1,100.0 DPS",
+      "stats": "Agility 1.00·Strength 0.96·Hit 0.80",
+      "guide": "Guide",
+      "bis": "BiS"
+     }
+    ]
+   }
+  ]
+ }
+}

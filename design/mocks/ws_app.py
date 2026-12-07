@@ -141,13 +141,19 @@ def devices(platform: str) -> str:
     return app_page(platform, page(body, 'Devices'), 'home', back='Home', title='Devices')
 
 
-DELETE_STATES = {
-    'free': ('Delete your account', ['Your characters, sims, builds and logs you uploaded', 'Your guild sign-ups and your place on guild rosters',
-                                     'Your devices: every phone and the companion are signed out'], ''),
-    'premium': ('Delete your account', ['Your characters, sims, builds and logs you uploaded', 'Your guild sign-ups and your place on guild rosters',
-                                        'Your devices: every phone and the companion are signed out'],
-                'Your Premium ends when the account is deleted. Cancel the subscription in the App Store or Google Play first, or you are billed again.'),
-}
+# The apps' Delete account screen (iOS DeleteAccountView, Android DeleteAccountScreen) in the shared catalog's words: one screen
+# for every account (Premium was removed 2026-12-06), what is deleted, what is kept, then the typed confirmation. The BattleTag
+# is the app fixture's (docs/contracts/fixtures/app/me.json), the account the apps' delete-free snapshots draw.
+SHARED_COPY = json.loads((ROOT / 'apps/shared/copy/shared.json').read_text())['strings']
+DELETE_BATTLETAG = json.loads((ROOT / 'docs/contracts/fixtures/app/me.json').read_text())['data']['user']['battletag']
+
+
+def _delete_copy(key: str) -> str:
+    return escape(SHARED_COPY[f'shared.account.delete.{key}'])
+
+
+def _delete_group(title_key: str, keys: list[str]) -> str:
+    return Section(_delete_copy(title_key), Rows([Row(_delete_copy(k), link=False, slim=True) for k in keys], open_=True))
 
 
 def delete(state: str):
@@ -161,13 +167,14 @@ def delete(state: str):
             n = Notice('That did not go through. Nothing was deleted. Try again.', tone='neutral')
             body = title('Delete your account') + n + '<div class="stack">' + Button('Try again', primary=True) + Button('Cancel') + '</div>'
             return app_page(platform, page(body, 'Delete your account'), 'home', back='Home')
-        head, lose, warn = DELETE_STATES[state]
-        rows = Rows([Row(x, link=False, slim=True) for x in lose], open_=True)
-        body = (title(head) + '<p class="t-lead" style="margin-top:8px">This removes your characters, sims and guild sign-ups. It cannot be undone.</p>'
-                + Section('What goes', rows)
-                + (Notice(warn) if warn else '')
-                + Section('When', '<p class="t-small" style="padding-top:12px">At once from the app and the site. Backups clear within 30 days.</p>')
-                + '<div class="stack">' + Button('Delete my account', tone='danger') + Button('Cancel') + '</div>')
+        head = _delete_copy('title')
+        label = escape(SHARED_COPY['shared.account.delete.confirmLabel'].replace('{word}', DELETE_BATTLETAG))
+        confirm = (f'<div class="plate" style="padding:16px;margin-top:16px"><label class="f"><span class="t-label">{label}</span>'
+                   f'<input class="field" aria-label="{label}"></label><div class="stack">{Button(_delete_copy("button"), tone="danger")}</div></div>')
+        body = (title(head) + f'<p class="t-lead" style="margin-top:8px">{_delete_copy("intro")}</p>'
+                + _delete_group('deleted.title', ['deleted.identity', 'deleted.discord', 'deleted.private', 'deleted.guild'])
+                + _delete_group('kept.title', ['kept.billing', 'kept.reports', 'kept.characters', 'kept.builds'])
+                + confirm + f'<p class="t-small" style="margin-top:16px">{_delete_copy("email")}</p>')
         return app_page(platform, page(body, head), 'home', back='Home', title=head)
     return b
 
@@ -363,7 +370,6 @@ SCREENS: dict = {
     'account-error': W('web-account-error', 'home', back='Home'),
     'devices': devices,
     'delete-free': delete('free'),
-    'delete-premium': delete('premium'),
     'delete-failed': delete('failed'),
     'delete-done': delete('done'),
     'offline-data': offline('ready'),

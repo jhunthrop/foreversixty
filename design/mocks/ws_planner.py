@@ -210,6 +210,9 @@ def in_game(st: dict, send: dict | None, copy_state: str = 'idle', plain_block: 
             note = f'<p class="pl-note {tone}"{role}>{e(n["text"])}{link}</p>' + (f'<p class="t-small">{e(n["detail"])}</p>' if n.get('detail') else '')
         body += f'<div class="pl-acts">{btn}{sec_btn}</div>{note}'
         body += (f'<div class="pl-acts">{copy_btn}</div><p class="t-small">{Link(e(P["pasteHint"]) + " &rsaquo;")}</p>' if copy_btn else '') + failed
+    if send is not None:
+        # Signed in, the one Install the addon link (lib/addon/install-link.ts) closes the handoff.
+        body += f'<p>{Link(e(C["install_addon"]["label"]) + " &rsaquo;")}</p>'
     else:
         body += (f'<div class="pl-acts">{copy_btn}</div><p class="t-small">{Link(e(P["pasteHint"]) + " &rsaquo;")}</p>' if copy_btn else '') + failed
         # With Import under it, Import's own line carries the addon link (h-audit 2026-11-09).

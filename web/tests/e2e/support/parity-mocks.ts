@@ -55,11 +55,19 @@ export function renderBisMocks(baseURL: string): string {
 
 /**
  * The simulator mocks from the files the spec serves (support/sim-parity.ts: the fixture run
- * and data/builds/<active build>, both in this checkout). Returns the folder that holds them.
+ * and data/builds/<active build>, both in this checkout) and, from the build at `baseURL` (the
+ * spec's own preview), the landing's best-in-slot set figures (sim_facts.mjs). Returns the folder
+ * that holds them.
  */
-export function renderSimMocks(): string {
+export function renderSimMocks(baseURL: string): string {
   const dir = freshDir('sim');
-  run(PYTHON, [path.join(GENERATORS, 'ws_sim.py')], { FS_DATA_ROOT: REPO_ROOT, FS_MOCK_OUT: dir });
+  const facts = path.join(dir, 'sim-facts.json');
+  run('node', [path.join(GENERATORS, 'sim_facts.mjs'), baseURL, facts]);
+  run(PYTHON, [path.join(GENERATORS, 'ws_sim.py')], {
+    FS_DATA_ROOT: REPO_ROOT,
+    FS_MOCK_OUT: dir,
+    FS_SIM_FACTS: facts,
+  });
   return dir;
 }
 

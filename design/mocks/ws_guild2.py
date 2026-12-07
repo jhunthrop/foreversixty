@@ -3,7 +3,7 @@ member profile. Composed only from ws_prims primitives. Data shapes: api/cmd/see
 In / Late / Bench, loot candidates, readiness, attendance, raid report). Modules whose data source is not confirmed carry a Gap marker.
 """
 from ws_prims import *  # noqa: F403
-from ws_prims import (Page, PageHeader, Section, Plate, Rows, Row, Figures, Figure, Meter, Tag, Button, Link, TabStrip, Select, Notice, Segmented, Grid, Tally,
+from ws_prims import (Page, PageHeader, Section, Plate, Rows, Row, Figures, Figure, Meter, Tag, Button, Link, TabStrip, Select, Notice, Segmented, SignupSegmented, Grid, Tally,
                       Checklist, Votes, Gap, build_page, crest_img, icon, write, Emblem, RowGroup, Prose, control_bar, seg, SignupRow, ButtonRow,
                       SpellIcon, DisclosureButton, VoteButtons, Toggle, Entries, Inspector, Live, Split, RowsSlim, Disclosure, ItemRow)
 
@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 import guild_overview_data as O
 import guild_overview_fixtures as F
-from guild_data import ALLIANCE, GUILD, NOW, TABS, ZONE, C, R, STATE_TAG  # noqa: F401
+from guild_data import ALLIANCE, GUILD, MEMBER_TABS, NOW, TABS, ZONE, C, R, STATE_TAG  # noqa: F401
 import guild_data as gd
 import guild_raid
 import guild_report_data as rd
@@ -43,7 +43,7 @@ def band_facts(raiders: int | None = gd.RAIDERS) -> str:
 def hdr(tabs_active='Overview', officer=True, tabs=None, raiders: int | None = gd.RAIDERS, sub: str = ''):
     """The guild's head as the built Guild.svelte draws it: the faction crest, the one band line, the role's tabs as a tablist
     (hash tabs on one URL); `sub` is the Roster's sub-view row (Members, Applications: link tabs), its current view."""
-    shown = tabs or (TABS if officer else [t for t in TABS if t != 'Settings'])
+    shown = tabs or (TABS if officer else MEMBER_TABS)
     views = TabStrip(['Members', 'Applications'], sub).replace('strip-tabs ph-tabs', 'strip-tabs', 1) if sub else ''
     return PageHeader(GUILD, '', Emblem('alliance', 64), meta=[band_facts(raiders)], tabs=TabStrip(shown, tabs_active, tablist=True) + views)
 
@@ -83,7 +83,7 @@ def next_raid(officer):
         _, cls, spec, role, _, state = ch(name)
         word = {'in': 'In', 'late': 'Late', 'bench': 'Bench'}[state]
         you = Row(name, f'{spec} {cls.title()} &middot; level 60 &middot; you are <strong>{word}</strong> as {GROUP_ROLE_WORD[role]}', lead=crest_img(cls, 36),
-                  title_color=C[cls], trail=Segmented([(w, w.lower() == state) for w in ('In', 'Late', 'Bench', 'Out')], small=True), link=False)
+                  title_color=C[cls], trail=SignupSegmented(state, small=True), link=False)
     tally = ''
     if officer:
         view = F.raid_view(O.OFFICER, True)
@@ -105,17 +105,27 @@ def comp_grid(counts: dict, target: dict | None = None) -> str:
     return Grid(['Need', 'In', 'Short'], rows, caption='Comp against the target', edge=True)
 
 
-def last_raid(meta_line: str) -> str:
-    counts = O.last_raid_counts()
-    at = guild_time(O.LAST_RAID_AT)
-    facts = [day_label(at), f'{counts["kills"]} boss ({O.BOSS})', f'{counts["kills"]} kill', f'{counts["wipes"]} wipe']
-    row = Row(f'{O.ZONE_NAME} &middot; raid night', ' &middot; '.join(facts), trail='<span class="gold" style="font-weight:600">Report &rsaquo;</span>')
-    return Section('Last raid', Rows([row], open_=True), meta=meta_line, panel=True)
+NONE_DOWN = 'No boss down this tier yet'  # overview-view.ts NONE_DOWN
+
+
+def last_raid(progress: str, logged: bool = True) -> str:
+    """LastRaid.svelte: the night as one Row linking the report (or the empty line that leads to the companion), then the
+    guild's progress as its own muted line ("Progress: Onyxia's Lair 1/1")."""
+    if logged:
+        counts = O.last_raid_counts()
+        facts = [day_label(guild_time(O.LAST_RAID_AT)), f'{counts["kills"]} boss ({O.BOSS})', f'{counts["kills"]} kill', f'{counts["wipes"]} wipe']
+        body = Rows([Row(f'{O.ZONE_NAME} &middot; raid night', ' &middot; '.join(facts),
+                         trail='<span class="gold" style="font-weight:600">Report &rsaquo;</span>')], open_=True)
+    else:
+        body = EmptyState('No raid logged yet.', 'Get the companion')
+    line = f'<p class="muted" style="margin-top:8px;font-size:13px;line-height:20px">Progress: <span class="strong">{progress}</span></p>'
+    return Section('Last raid', body + line, panel=True)
 
 
 def progression_line() -> str:
+    """raidProgressLine: "Onyxia's Lair 1/1", or the no-kill line."""
     t = F.tier()
-    return f"{t['down']} of {t['named_encounters']} named bosses down: {O.BOSS}."
+    return f"{O.ZONE_NAME} {t['down']}/{t['named_encounters']}" if t['down'] > 0 else NONE_DOWN
 
 
 def checklist_rows() -> list[tuple]:
@@ -210,7 +220,6 @@ def landing_officer():
 
 ROLE_WORD = {'tank': 'Tank', 'healer': 'Healer', 'dps': 'DPS'}
 CLASS_ORDER = ['warrior', 'paladin', 'hunter', 'rogue', 'priest', 'shaman', 'mage', 'warlock', 'druid']
-SIGNUP_WORDS = ['In', 'Late', 'Bench', 'Out']
 
 
 def planner_sub(m):
@@ -219,7 +228,7 @@ def planner_sub(m):
 
 
 def signup_segments(state):
-    return Segmented([(w, w.lower() == state) for w in SIGNUP_WORDS], small=True)
+    return SignupSegmented(state, small=True)
 
 
 def planner_row(m, sub=''):
@@ -272,7 +281,7 @@ def raid_planner(edited=None):
     signed = n['in'] + n['late']
     bar = control_bar([('Group by', seg([('Status', False, None, ''), ('Role', True, None, ''), ('Class', False, None, '')], label='Group by'))], 'Group by role',
                       label='Sign-up grouping')
-    own = '<ul>' + SignupRow(crest_img(you['class'], 32), you['name'], C[you['class']], f"{you['spec']} {you['class'].title()}", Segmented([(w, w.lower() == you['state']) for w in SIGNUP_WORDS]),
+    own = '<ul>' + SignupRow(crest_img(you['class'], 32), you['name'], C[you['class']], f"{you['spec']} {you['class'].title()}", SignupSegmented(you['state']),
                              Select(f"{you['spec']} &middot; {ROLE_WORD[you['role']]}")) + '</ul>'
     not_signed = [planner_row({**by[r['name']], 'state': None}, planner_sub(by[r['name']]) + ('' if r['discord_linked'] else ' &middot; No Discord linked'))
                   for r in raid['not_signed_raiders']]
@@ -310,7 +319,7 @@ def band_line(viewer: str) -> str:
     word = {'in': 'In', 'late': 'Late', 'bench': 'Bench'}[state]
     n = nxt['counts']['in'] + nxt['counts']['late']
     sentence = f"<p class=\"t-small\">{at.strftime('%A')} {clock_label(at)}, you are <strong>{word}</strong> as {GROUP_ROLE_WORD[role]}, {n} of {nxt['size']} signed up.</p>"
-    segs = Segmented([(w, w.lower() == state) for w in ('In', 'Late', 'Bench', 'Out')], small=True).replace('<a href="#" role="radio"', '<button type="button" role="radio"').replace('</a>', '</button>')
+    segs = SignupSegmented(state, small=True).replace('<a href="#" role="radio"', '<button type="button" role="radio"').replace('</a>', '</button>')
     return (f'<div class="pc" style="padding-bottom:13px">' + Plate(f'<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:8px 20px">'
             f'{sentence}<span style="display:flex;align-items:center;gap:16px">{segs}{Link("Open the raid &rsaquo;")}</span></div>') + '</div>')
 

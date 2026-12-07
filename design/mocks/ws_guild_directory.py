@@ -1,10 +1,13 @@
 """Guild mocks, the guild landing (/guild), join and claim (GUILD-ALL lane, 2026-11-07). Composed only from ws_prims primitives; the data
 is guild_directory_fixtures.py's, which guild_fixtures.py writes for the build. Registered in ws_guild2.all_pages().
 
-- Landing (web layout spec 2026-11-05 section 6.1): PageHeader "Guilds" with the shipped lead, then Page split. Main: Open a guild (a
-  FormRow: name Field, region and ruleset Selects side by side, one primary Button) and Top guilds (a panel, ranked link Rows: where,
-  the newest kill, the bosses down). Rail: Your guilds (signed in with guilds: open link Rows, the guild's mark, its roster, the rank
-  Tag); signed out, Run a guild? (the line and the sign-in Button).
+- Landing, the recruiting directory (GuildLanding over guild/directory/Directory, plan 2026-12-06-recruiting-guilds): PageHeader
+  "Recruiting guilds" with its meta line; the count line; the results (here empty: the API answers no recruiting guild) beside the
+  Filters Plate (the seven raid days as even Chips, then eight Selects); under them three columns: Open a guild (a FormRow: name
+  Field, region and ruleset Selects side by side, one Button), Your guilds (signed in with guilds: open link Rows, the guild's mark,
+  its roster, the rank Tag) or, signed out, Run a guild? (the line and the sign-in Button), and Top guilds (ranked link Rows: where,
+  the first kill, the bosses down). Signed in, the class filter starts on the character's class, so the empty line is the filtered
+  one with Clear filters.
 - Join: the guild's PageHeader (faction crest, the faction-colour name, the realm line), then the form measure with one Section, Your
   invite: who invited you, the character you join as (an open Row), what joining does, Join and Not now.
 - Claim (the holder's read): the back link, PageHeader "Olympus XXVII · your claim", Page split. Main: Claim (the state sentence and
@@ -16,7 +19,7 @@ from zoneinfo import ZoneInfo
 import guild_data as gd
 import guild_directory_fixtures as D
 from guild_data import ALLIANCE, C, GUILD
-from ws_prims import (Button, Emblem, Page, PageForm, PageHeader, Row, Rows, Section, Tag, build_page, crest_img, emblem)
+from ws_prims import (Button, Emblem, EmptyState, Page, PageForm, PageHeader, Plate, Row, Rows, Section, Tag, build_page, crest_img, emblem)
 
 _OFFICER_LINE = 'Sign in and import your character, then open the guild page and choose Claim this guild.'
 _PROSE = 'style="font-size:14px;line-height:22px"'
@@ -32,7 +35,18 @@ _CSS = ('<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin
         '.dir-place{display:flex;gap:12px}@media(max-width:767px){.dir-place>*{flex:1}.dir-place select.field{width:100%}}'
         '.dir-trail{display:flex;align-items:center;gap:12px}.dir-trail .meter{width:96px}.dir-trail b{text-align:right;font-weight:600;font-size:14px;white-space:nowrap}'
         '.backlink{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--muted);text-decoration:underline}'
-        'button.backlink{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}</style>')
+        'button.backlink{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}'
+        # Directory.svelte: the results beside the 340 px filters from 1024; the three sections under them from 1280.
+        '.dir-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:28px;gap:22px 28px;align-items:start}'
+        '.dir-below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}'
+        '.dir-count{display:flex;align-items:baseline;gap:10px;min-height:28px}.dir-count .n{font:400 22px/28px var(--font-title);color:var(--cream)}'
+        '.dir-count .w{font-size:15px;color:var(--muted)}'
+        '.dir-filters{display:flex;flex-direction:column;gap:14px}.dir-filters .f{display:flex;flex-direction:column;gap:6px}.dir-filters .t-label{line-height:20px}'
+        '.dir-filters select.field{width:100%;height:44px;font:inherit;color:var(--strong)}'
+        '.dir-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}'
+        '.dir-days button{min-height:36px;border:1px solid var(--line-warm);border-radius:4px;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:0}'
+        '.dir-empty{display:flex;flex-direction:column;gap:4px;padding:4px 0}.dir-empty p{margin:0}'
+        '.dir-empty .more{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}</style>')
 
 
 def _act(label: str, primary: bool = False, tone: str = '', submit: bool = False) -> str:
@@ -61,8 +75,8 @@ def lookup(ruleset: str) -> str:
     name = '<label class="f grow"><span class="t-label">Guild name</span><input class="field grow" placeholder="Guild name"></label>'
     place = f'<div class="dir-place">{_select("Region", "US", "r")}{_select("Ruleset", ruleset, "s")}</div>'
     form = (f'<form class="formrow" aria-label="Open a guild">{name}{place}'
-            f'<span>{_act("Open guild", primary=True, submit=True)}</span></form>')
-    return Section('Open a guild', form, panel=True, frame='framed')
+            f'<span>{_act("Open guild", submit=True)}</span></form>')
+    return Section('Open a guild', form, panel=True)
 
 
 def _day(iso: str) -> str:
@@ -72,26 +86,59 @@ def _day(iso: str) -> str:
 
 
 def top_guilds() -> str:
-    """Ranked rows: where each guild lives and its newest kill, the bosses down at the right (no bar: the counts carry it)."""
-    rows = [Row(n, f'{r.upper()} {D.RULESET_WORD[rs]} &middot; last kill {_day(D.FOUGHT_AT[n])}', rank=str(i + 1),
+    """Ranked rows: where each guild lives and its first kill, the bosses down at the right (no bar: the counts carry it)."""
+    rows = [Row(n, f'{r.upper()} {D.RULESET_WORD[rs]} &middot; first kill {_day(D.FOUGHT_AT[n])}', rank=str(i + 1),
                 trail=f'<span class="dir-trail"><b>{v} {"boss" if v == 1 else "bosses"} down</b></span>')
             for i, (n, r, rs, v) in enumerate(D.TOP)]
     return Section('Top guilds', f'<div role="group" aria-label="Top guilds">{Rows(rows)}</div>', panel=True)
 
 
+# DirectoryFilters: the eight Selects after the raid days, each starting on Any.
+_FILTERS = ('Region', 'Ruleset', 'Faction', 'Needs my role', 'Needs my class', 'Play style', 'Loot rules', 'Language')
+_DAYS = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
+
+
+def filters(cls: str | None) -> str:
+    """The Filters Plate: I can raid on (Clear filters beside it while a filter is set), the day Chips, the Selects."""
+    clear = '<button type="button" class="link" style="font-size:13px">Clear filters</button>' if cls else ''
+    days = ''.join(f'<button type="button" aria-pressed="false">{d}</button>' for d in _DAYS)
+    selects = ''.join(f'<label class="f"><span class="t-label">{label}</span><select class="field sel">'
+                      f'<option selected>{cls.title() if cls and label == "Needs my class" else "Any"}</option></select></label>'
+                      for label in _FILTERS)
+    head = f'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="t-label">I can raid on</span>{clear}</div>'
+    return Plate(f'<div class="dir-filters"><div class="f">{head}<div class="dir-days" role="group" aria-label="I can raid on">{days}</div></div>'
+                 f'{selects}</div>', label='Filters')
+
+
+def results(filtered: bool) -> str:
+    """The count line and the empty results: the API answers no recruiting guild (guild_directory_fixtures.recruiting)."""
+    words = 'guilds fit your filters, best fit first' if filtered else 'guilds recruiting, best fit first'
+    count = f'<div class="dir-count" role="status"><span class="n">0</span><span class="w">{words}</span></div>'
+    if filtered:
+        empty = ('<div class="dir-empty"><p class="strong" style="font-weight:600">No recruiting guild fits these filters.</p>'
+                 '<p class="muted" style="font-size:14px;line-height:20px">Fewer days or any class usually finds some.</p>'
+                 f'<div class="more">{_act("Clear filters")}</div></div>')
+    else:
+        empty = EmptyState('No guild is recruiting yet.')
+    return count, empty
+
+
 def landing(signed_in: bool):
-    """Signed in, the lookup starts on the account's first guild's region and ruleset (US PvP)."""
-    rail = ''
+    """Signed in, the lookup starts on the account's first guild's region and ruleset (US PvP) and the class filter on the alt's."""
     if signed_in:
         rows = [Row(n, f'{r.upper()} {D.RULESET_WORD[rs]} &middot; {D.MINE_SEEN[n][1]} members', trail=Tag(rank.title(), 'muted'),
                     lead=f'<img src="{emblem(D.MINE_SEEN[n][0])}" alt="" width="28" height="28" style="width:28px;height:28px;object-fit:contain">')
                 for n, r, rs, rank in D.MINE]
-        rail += Section('Your guilds', Rows(rows, open_=True), panel=True)
+        middle = Section('Your guilds', Rows(rows, open_=True), panel=True)
     else:  # a player already in a guild is not asked to run one
-        rail += Section('Run a guild?', f'<div class="dir-col"><p {_PROSE}>{_OFFICER_LINE}</p>{Button("Sign in with Battle.net")}</div>', panel=True)
-    body = PageHeader('Guilds') + Page('split', lookup('PvP' if signed_in else 'Normal') + top_guilds(), rail, panels=True)
+        middle = Section('Run a guild?', f'<div class="dir-col"><p {_PROSE}>{_OFFICER_LINE}</p>{Button("Sign in with Battle.net")}</div>', panel=True)
+    count, empty = results(signed_in)
+    directory = (f'<section aria-label="Recruiting guilds" style="display:flex;flex-direction:column;gap:16px">{count}'
+                 f'<div class="dir-body"><div>{empty}</div><div>{filters(D.ALT[1] if signed_in else None)}</div></div>'
+                 f'<div class="dir-below">{lookup("PvP" if signed_in else "Normal")}{middle}{top_guilds()}</div></section>')
+    body = PageHeader('Recruiting guilds', meta=['Guilds that need your class on nights you can raid.']) + Page('ledger', directory)
     who = (D.ALT[0], D.ALT[1], f'{D.ALT[1].title()} &middot; {D.ALT[2]}') if signed_in else None
-    return build_page('Guilds', _view(body) + _CSS, 'Guild', who)
+    return build_page('Recruiting guilds', _view(body) + _CSS, 'Guild', who)
 
 
 def join():
