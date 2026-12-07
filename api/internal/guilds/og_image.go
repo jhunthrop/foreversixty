@@ -49,8 +49,8 @@ type PreviewFacts struct {
 	Faction         *string
 	Level           int
 	CrestKey        *string
-	// HeaderKey is the guild's header image (guilds.header_key, added by the header-image
-	// lane); nil draws the cave art. Not read until that column lands.
+	// HeaderKey is the guild's header image (guilds.header_key, migration 0117); nil draws the
+	// cave art.
 	HeaderKey   *string
 	Progression string
 	// Recruiting is the needs line, "" when the guild is not recruiting.
@@ -91,9 +91,10 @@ func (s *Store) PreviewFacts(ctx context.Context, guildID int64) (PreviewFacts, 
 	var open bool
 	var wanted []byte
 	err := s.Pool.QueryRow(ctx, `
-		select name, region, ruleset, faction, support_level, crest_key, recruit_open, recruit_wanted
+		select name, region, ruleset, faction, support_level, crest_key, header_key, recruit_open,
+		       recruit_wanted
 		from guilds where id = $1`, guildID).
-		Scan(&p.Name, &p.Region, &p.Ruleset, &p.Faction, &p.Level, &p.CrestKey, &open, &wanted)
+		Scan(&p.Name, &p.Region, &p.Ruleset, &p.Faction, &p.Level, &p.CrestKey, &p.HeaderKey, &open, &wanted)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return p, ErrNotFound
 	}
