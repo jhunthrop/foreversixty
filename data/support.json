@@ -1,0 +1,39 @@
+{
+  "price_cents": 350,
+  "currency": "usd",
+  "max_boosts": 10,
+  "levels": [
+    { "level": 1, "boosts": 3 },
+    { "level": 2, "boosts": 5 },
+    { "level": 3, "boosts": 10 }
+  ],
+  "perks": {
+    "all": [
+      "Supporter badge on your character, on the site and in the addon tooltip",
+      "Supporter role in the guild's Discord",
+      "A thank-you line in guild chat through the addon"
+    ],
+    "1": [
+      "Bronze badge",
+      "Logo on the recruiting card",
+      "Header image on the card and the guild page",
+      "\"Supported by\" with names on the guild page",
+      "Guild tag beside members' names",
+      "Header image on Discord raid posts",
+      "A higher place in recruiting search"
+    ],
+    "2": [
+      "Gold badge and a framed card",
+      "Recruitment Radar: 5 matching players a day in the officers' Discord channel",
+      "Featured places on the home page",
+      "Guild analytics: who looked, and how you compare",
+      "A custom link preview image"
+    ],
+    "3": [
+      "Crowned badge and the lead card",
+      "The Featured row at the top of Recruiting guilds",
+      "Recruitment Radar at 10 a day",
+      "Match emails to players looking for a guild like yours"
+    ]
+  }
+}
