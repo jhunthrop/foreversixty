@@ -1,14 +1,13 @@
 // web/tests/e2e/parity-account.spec.ts
-// /account against its mocks (design/parity.md, design/specs/2026-11-08-premium-account.md section
-// 14): a free account with one character, an account with none, and Thandrel on Premium with a
-// guild, a device and Discord linked, at 1440 and 390, each region (head, head-title, head-meta,
-// head-answer with a character, the Characters plate and every Section, Delete account last in the
-// rail) compared for its blocks and
-// box (support/parity.ts). The mocks are rendered before the tests from the copy modules and the
-// fixtures this spec serves (support/account-page.ts), at the mocks' pinned clock. A side-by-side
-// per state and width lands in test-results/parity/account-<state>-<width>.png. `account-delete`
-// is the free account with the Delete account dialog open over it (region `dialog`). Desktop project
-// only: the 390 run is a 390 px desktop viewport, as the mock renders are.
+// /account against its mocks (design/parity.md; mocks design/mocks/ws_account.py): an account with
+// one character, an account with none, and Thandrel with a guild, a device and Discord linked, at
+// 1440 and 390, each region (head, head-title, the Characters plate and every Section, Delete
+// account last in the rail) compared for its blocks and box (support/parity.ts). The mocks are
+// rendered before the tests from the copy modules and the fixtures this spec serves
+// (support/account-page.ts), at the mocks' pinned clock. A side-by-side per state and width lands
+// in test-results/parity/account-<state>-<width>.png. `account-delete` is the first account with
+// the Delete account dialog open over it (region `dialog`). Desktop project only: the 390 run is a
+// 390 px desktop viewport, as the mock renders are.
 import { test, expect } from './support/test';
 import {
   captureOutlined,
@@ -37,7 +36,7 @@ const STATES: readonly {
 }[] = [
   { id: 'account', state: 'account', mock: 'web-account' },
   { id: 'account-new', state: 'account-new', mock: 'web-account-new' },
-  { id: 'account-premium', state: 'account-premium', mock: 'web-account-premium' },
+  { id: 'account-linked', state: 'account-linked', mock: 'web-account-linked' },
   { id: 'account-delete', state: 'account', mock: 'web-account-delete', act: openAccountDeleteDialog },
 ];
 const WIDTHS = [1440, 390] as const;
@@ -51,32 +50,8 @@ const HEIGHT = 1000;
  * parity-setup and parity-connect list too.
  */
 const MOCK_HEAD_INSET = { failures: ['head:box'], why: "the mock's 18 px head inset below 768" };
-const PREMIUM_ROWS = (regions: readonly string[]): string[] => regions.map((region) => `${region}:box`);
 const EXPECTED_DRIFT: Readonly<Record<string, { failures: readonly string[]; why: string }>> = {
   ...Object.fromEntries(STATES.map(({ id }) => [`${id}-390`, MOCK_HEAD_INSET])),
-  // A Premium account's site header has no Premium link; the mock's chrome draws one. Its saved Discord block and
-  // the guild block above it are the shared settings rows (ui/Row, ui/Switch), each a few px taller than ws_prims
-  // draws them; since the mock's Tag took the built 22 px (2026-11-10) only the panels further down move past the
-  // 8 px tolerance.
-  'account-premium-1440': {
-    failures: ['site-header:inventory', ...PREMIUM_ROWS(['site-footer'])],
-    why: 'the Premium header drops its Premium link; the settings rows run taller than the mock draws them',
-  },
-  'account-premium-390': {
-    failures: [
-      'head:box',
-      ...PREMIUM_ROWS([
-        'section-you',
-        'plate#5',
-        'section-plan',
-        'plate#6',
-        'section-delete-account',
-        'plate#7',
-        'site-footer',
-      ]),
-    ],
-    why: "the mock's 18 px head inset below 768; the settings rows run taller than the mock draws them",
-  },
 };
 
 test.describe('/account mock parity', () => {

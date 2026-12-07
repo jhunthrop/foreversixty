@@ -225,6 +225,8 @@ FIGURE = fnum(MEAN)
 ERR_LINE = f"<b>&plusmn; {BAND:.1f} DPS</b>"   # the 95% band, in DPS, unlabelled (2026-11-09 head contract)
 PRECISION = {500: 'Fast', 3000: 'Normal', 10000: 'High'}[REQ['iterations']]          # lib/sim/precision.ts PRECISION_ITERATIONS
 PRECISION_LABEL = f"{PRECISION}, {REQ['iterations']:,} runs"
+# The run bar's choice: web sims run in the browser at Normal (lib/sim/page-copy.ts precisionOptions.normal)
+BAR_PRECISION = "Normal, 3,000 runs"
 LANE_LABEL = ''   # the one head contract (2026-11-09): a finished result names no lane; the label's row is held
 DAMAGE_KEYS = {a['name'] for a in SUM['damage_done'][0]['abilities'] if a['total'] > 0}
 DAMAGE_SCHOOLS = {'physical' if (a.get('school') or 1) & 1 else 'other' for a in SUM['damage_done'][0]['abilities'] if a['total'] > 0}
@@ -764,7 +766,7 @@ def buffs_section() -> str:
 
 
 # ------------------------------------------------------------------------------------------------ head, bar, pages
-TOOLS = ['Quick sim', 'Top gear', 'Droptimizer', 'Talents', 'Weights', 'Spec support']
+TOOLS = ['Quick Sim', 'Top Gear', 'Droptimizer', 'Talents', 'Weights', 'Spec support']   # lib/sim/copy.ts tab labels
 
 
 def run_bar(state: str = 'ready', open_m: bool = False) -> str:
@@ -780,7 +782,7 @@ def run_bar(state: str = 'ready', open_m: bool = False) -> str:
     more = '<button type="button" class="link">More settings</button>'   # it opens the sheet: a button, as the build
     end = f'<span class="bar-end">{more}{btn}</span>'
     bar = control_bar([('Fight', sel(FIGHT_STYLE)), ('Length', sel(clock(FIGHT['duration_sec']))), ('Targets', sel(str(FIGHT['targets']))), ('Buffs', buffs),
-                       ('Precision', sel(PRECISION_LABEL))], summary, end=end, open_m=open_m)
+                       ('Precision', sel(BAR_PRECISION))], summary, end=end, open_m=open_m, labels_from=1920)
     bar = bar.replace('</div></details>', f'<span class="more-m">{more}</span></div></details>', 1)
     return bar.replace('<div class="bar-d">', '<div class="bar-d is-run">', 1) if off else bar
 
@@ -792,7 +794,7 @@ def you_header(answer: str, actions: str = '') -> str:
     # The parity gate's character: a linked addon export (`who=`) with no capture date, the default source: no source line.
     meta = [f'{RACE} {SPEC_LABEL} &middot; Level {CHAR["level"]} &middot; {SPLIT} talents &middot; item level {ilvl():.1f}']
     return PageHeader('Thandrel', CLASS_COLOR[CLS], crest=crest_img(CLS, 56), meta=meta, answer=answer, actions=actions,
-                      tabs=TabStrip(TOOLS, 'Quick sim'))
+                      tabs=TabStrip(TOOLS, 'Quick Sim'))
 
 
 def since_last(last: tuple = LAST_SIM) -> str:
@@ -938,7 +940,7 @@ def finish(title: str, body: str, who) -> str:
 
 # ---- 1. /sim, signed out, no character
 def landing_out() -> str:
-    head = PageHeader('Simulator', tabs=TabStrip(TOOLS, 'Quick sim'), lead=copy_string('lib/sim/page-copy.ts', 'lead'))
+    head = PageHeader('Simulator', tabs=TabStrip(TOOLS, 'Quick Sim'), lead=copy_string('lib/sim/page-copy.ts', 'lead'))
     paste = (Form('Addon export or build code', [('', Input('FS1:&hellip;', 'Addon export or build code', grow=True), True)], Button('Run', primary=True))
              + f'<p class="t-small paste-hint">In game: /fs copy, then paste here. {Link("Get set up &rsaquo;")}</p>')
     # ui/Row `fillTrail`: a 180 px label column, the control filling the rest (the field grows, Load beside it)

@@ -87,7 +87,10 @@ APP_CSS = '''
 @media(min-width:0px){.pc{padding-inline:16px!important}}
 .t-label,.cdn .eb,.frow .wh .k,.rgrp>h3,.menu .mg,.rprose .glabel,.gridm .h,.cdn .clk>span>span{text-transform:none!important;letter-spacing:.01em!important}
 .cdn .clk>span>span,.frow .wh .k{font-size:12px!important}
-.fs-chrome{display:none!important}
+/* the web shell is the app's own frame: its wrappers step aside so <main> is the body's one column, the nav and footer go */
+body{display:flex;flex-direction:column}
+.fs-chrome,.fs-chrome>[data-fs-body],.fs-chrome .app,.fs-chrome .shell-page{display:contents!important}
+.fs-chrome .side,.fs-chrome .phonebar,.fs-chrome .site-top,.fs-chrome footer{display:none!important}
 /* the phone paperdoll cell (spec 3.4 Paperdoll): the slot label sits above the name so the name and source get the width */
 .cell{grid-template-columns:40px minmax(0,1fr) auto!important;row-gap:0}
 .cell>.lb{grid-column:2;grid-row:1;flex-direction:row!important;gap:8px;font-size:12px!important;line-height:16px!important}

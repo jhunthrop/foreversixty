@@ -241,7 +241,7 @@ def characters_page() -> str:
 
 
 def login_page() -> str:
-    """/login signed out: the form page as /account signed out draws it (ws_premium account_page('out')), one Plate holding the
+    """/login signed out: the form page as /account signed out draws it (ws_account account_page('out')), one Plate holding the
     reason, the Battle.net button, what Battle.net shares, and the reserved status line. Copy: lib/account/signin-copy.ts."""
     L = C['login']
     inner = (f'<div class="lg-in"><p class="lede">{e(L["reason"])}</p>{Button(e(L["action"]), primary=True)}'

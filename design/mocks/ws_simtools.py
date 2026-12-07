@@ -36,7 +36,7 @@ SPECS = json.loads((DATA_ROOT / 'data/curated/specs.json').read_text())
 CLASS_NAME = S.CLASS_NAME
 QUALITY = S.QUALITY
 
-TITLES = {'gear': 'Top gear', 'talents': 'Talents', 'drops': 'Droptimizer', 'weights': 'Weights', 'specs': 'Spec support'}
+TITLES = {'gear': 'Top Gear', 'talents': 'Talents', 'drops': 'Droptimizer', 'weights': 'Weights', 'specs': 'Spec support'}
 
 
 # Round 5 (lane P6): every block is a Section panel (web ui/Section `panel`; tools/ToolSection), the page's primary object the
@@ -213,7 +213,7 @@ def talent_builds(plated: bool = False) -> str:
 
 def gear() -> str:
     # The other ways to add a candidate stack under the grid; the rail holds the item search alone (TopGear.svelte).
-    return finish('Top gear', head('gear') + run_bar('gear')
+    return finish('Top Gear', head('gear') + run_bar('gear')
                   + split([character_line(), candidates(), consumables(), whole_sets(), talent_builds()], [item_search()]))
 
 
@@ -368,7 +368,7 @@ def gear_empty() -> str:
     ways = Rows([Row('From a build', 'Paste a planner link, saved or not, or a saved build id.', trail=form('From a build', 'foreversixty.gg/b/&hellip;'), link=False),
                  Row('From a logged fight', 'Paste a report link, or open a fight from a report and choose Sim this fight.', trail=form('From a logged fight', 'foreversixty.gg/reports/&hellip;?fight=2'), link=False),
                  Row('Your characters', 'Sign in with Battle.net to find your characters, with their gear and talents ready to sim.', trail=S.Button('Sign in with Battle.net'), link=False)], open_=True)
-    return finish('Top gear', head('gear') + ledger(Section('From the addon', paste, frame='framed'), Section('Other ways in', ways)))
+    return finish('Top Gear', head('gear') + ledger(Section('From the addon', paste, frame='framed'), Section('Other ways in', ways)))
 
 
 # ---- Spec support (SpecGrid): every damage spec on the Plate, "Not yet" until a parse is measured; healers and tanks open below

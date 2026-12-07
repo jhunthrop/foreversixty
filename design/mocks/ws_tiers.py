@@ -59,8 +59,15 @@ def load(faction: str) -> tuple[list[dict], dict]:
                      'race': ' '.join(w.capitalize() for w in b['race'].split('-')), 'set': b['set_dps'],
                      'm': b.get('metrics') or {}, 'low': bool(b.get('weights_low_confidence'))})
     newest = max(files, key=lambda f: f['generated_at'])
-    heal = next((f['heal_profile']['duration_sec'] for f in files if f.get('heal_profile')), None)
-    meta = {'updated': datetime.strptime(newest['generated_at'][:10], '%Y-%m-%d'), 'preset': files[0]['presets']['raid']['label'], 'heal_sec': heal}
+    healers = [r for r in rows if r['role'] == 'healer']
+    # tier-list.ts healerBasisOf: the raid fight once every healer band publishes it, the gear fight until then
+    raid = bool(healers) and all('raid_fight' in r['m'] for r in healers)
+    heal = (healers[0]['m']['raid_fight']['duration_sec'] if raid
+            else next((f['heal_profile']['duration_sec'] for f in files if f.get('heal_profile')), None))
+    if raid:
+        rows = [{**r, 'set': r['m']['raid_fight']['hps'], 'raid': True} if r['role'] == 'healer' else r for r in rows]
+    meta = {'updated': datetime.strptime(newest['generated_at'][:10], '%Y-%m-%d'), 'preset': files[0]['presets']['raid']['label'],
+            'heal_sec': heal, 'raid': raid}
     return rows, meta
 
 
@@ -71,6 +78,8 @@ def list_label(role: str, faction: str) -> str:
 
 def heal_points(r: dict):
     m = r['m']
+    if r.get('raid'):
+        return [(m['raid_fight']['hps'], m['raid_fight']['hps_error'])]
     if 'hps_error' not in m or not m.get('hps_at_bounds'):
         return None
     return [(r['set'], m['hps_error'])] + [(x['hps'], x['hps_error']) for x in m['hps_at_bounds']]
@@ -145,7 +154,9 @@ def row_html(r: dict, rows: list[dict], ranked_: bool, you: bool = False, state:
         lead = r['rank'] == 1
         gap = '' if lead else f"+{r['gap']:.1f}%"
     else:
-        figs = [(fnum(r['metric'], role), '', '', False)]
+        # a DPS row's figure opens the ranking sim behind it (tier-row-view.ts simLinkOf)
+        value = fnum(r['metric'], role)
+        figs = [(f'<a href="#">{value}</a>' if role == 'dps' else value, '', '', False)]
         lead = ranked_ and r['rank'] == 1 and r['gap'] == 0
         if not ranked_:
             gap = f"&minus;{r['gap']:.1f}%" if r['gap'] else '0.0%'
@@ -193,10 +204,22 @@ def fight_length(seconds: int) -> str:
 
 def meta_line(role: str, meta: dict) -> str:
     """tier-copy.ts metaLine, then the Updated stamp."""
-    fight = ([f'level {TANK_BOSS_LEVEL}'] if role == 'tank'
+    fight = ([f'vs a level {TANK_BOSS_LEVEL} boss'] if role == 'tank'
              else [fight_length(meta['heal_sec'])] if role == 'healer'
-             else [f'level {TANK_BOSS_LEVEL}', fight_length(DPS_FIGHT_SECONDS)])
+             else [f'vs a level {TANK_BOSS_LEVEL} boss', fight_length(DPS_FIGHT_SECONDS)])
     return ' &middot; '.join(['Best in slot, raid buffs', *fight, f'Updated {meta["updated"].strftime("%-d %b")}'])
+
+
+HEALER_LEAD_SHORT = 'HPS is effective healing. Shields count for what they soak, and buffs on others are not counted.'
+
+
+def lead(role: str, meta: dict) -> str:
+    """tier-copy.ts lead: the healer list's sentence under the title, naming its fight."""
+    if role != 'healer':
+        return ''
+    fight = ('Ranked on one healer&rsquo;s share of a Molten Core or Onyxia kill, so it reads lower than your meter.' if meta['raid']
+             else 'Ranked on a stand-in fight, not a boss, that runs every healer dry. A Molten Core or Onyxia kill replaces it with the next update.')
+    return f'{fight} {HEALER_LEAD_SHORT}'
 
 
 def bar(role: str, faction: str, open_m: bool = False) -> str:
@@ -231,6 +254,9 @@ PAGE_CSS = '''<style>
 .tc .ca{display:flex;flex-wrap:wrap;gap:16px;font:400 15px/24px var(--font-body)}
 .tier-quiet{margin:0;font:400 15px/24px var(--font-body)}
 .tiers-end{padding-bottom:var(--section-gap)}
+/* the rail beside the list from 1760 only (TierPage.astro splitFrom 1760: the tank row needs the column's full width
+   beside the side nav); below it the spec panel stacks above the list */
+@media(max-width:1759px){.tiers-end .layout-split{grid-template-columns:minmax(0,1fr)}.tiers-end .layout-split>.rail{order:-1}}
 .statesheet{display:grid;gap:32px}.statesheet h2{margin-bottom:10px}
 </style>'''
 
@@ -241,7 +267,7 @@ def tiers_page(role: str, faction: str = 'alliance', signed_in: bool = False, op
     rows, meta = data[faction]
     lists = {r: ranked(rows, r) for r in ('dps', 'tank', 'healer')}
     lst, ranked_ = lists[role]
-    header = PageHeader('Tier list at 60', meta=[meta_line(role, meta)])
+    header = PageHeader('Tier list at 60', meta=[meta_line(role, meta)], lead=lead(role, meta))
     plate = Plate(the_list(lst, role, ranked_, YOU_SPEC if signed_in else '', hover_spec), list_label(role, faction))
     inner = card(role, lists, signed_in, answer_state)
     # Signed in, the spec sits on a hairline plate (TierSpecCard.astro); signed out, a quiet link.

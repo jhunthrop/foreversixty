@@ -74,7 +74,7 @@ var buildPage = template.Must(template.New("build").Parse(`<!doctype html>
 
 // askSenderLine closes the not-found page's sentence (premium spec 2026-11-08 ruling
 // Q12). The headings and their sentences are handler.go's; the two actions' words are written in
-// the template, where design/mocks/ws_premium.py reads the planner's.
+// the template, where design/mocks/ws_shared_build.py reads the planner's.
 const askSenderLine = "Ask whoever sent it for a fresh link."
 
 // The system Button's primary recipe at its md size and the flat link (web/src/lib/ui/button.ts
@@ -115,7 +115,7 @@ type messageData struct {
 // the guides' builds as a link. The band, the column and the frame are global classes
 // planner-island.css carries (ui/band.css, global.css, the surface recipes); PageHeader's and
 // Page's own scoped rules are restated here because this page renders no Svelte. The parity spec
-// (web/tests/e2e/parity-b.spec.ts) holds it to the mock (design/mocks/ws_premium.py b_page).
+// (web/tests/e2e/parity-b.spec.ts) holds it to the mock (design/mocks/ws_shared_build.py message_page).
 var messagePage = template.Must(template.New("message").Parse(`<!doctype html>
 <html lang="en">
 <head>
@@ -134,6 +134,7 @@ var messagePage = template.Must(template.New("message").Parse(`<!doctype html>
 .b-panel p{margin:0}
 .b-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
 @media (min-width:768px){.b-title{font-size:var(--text-title);line-height:var(--text-title--line-height)}}
+@media (min-width:1024px){.b-head{padding-top:26px}}
 </style>
 </head>
 <body class="min-h-screen">

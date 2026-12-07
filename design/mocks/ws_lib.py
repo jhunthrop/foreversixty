@@ -145,18 +145,18 @@ section>.sec-h:has(+ .sbox){border-bottom:0}
 .insp-s h3,.irow.slot .lbl{font-family:var(--font-body);letter-spacing:0;text-transform:none}
 .head{padding-block:16px 14px}
 @media(min-width:900px){.head{padding-block:16px 14px}}
+/* from 1024 the band starts at the top of the page column beside the side nav: 26 px over the title (ui/PageHeader) */
+@media(min-width:1024px){.head{padding-top:26px}.ph-crumb{padding-top:14px}}
 .ph-tabs{margin-top:12px;border-top:1px solid rgba(255,255,255,.14)}
 .band-r5{background:var(--band);border-bottom:1px solid #000}
-.fs-chrome:not(.fs-foot){padding-top:16px;background:var(--band)}
-@media(max-width:1023px){.fs-chrome:not(.fs-foot){padding-top:8px}}
 /* the last band piece fades into the ground over --band-fade (web ui/band.css); over a last control bar the band above
    it carries the fade under the bar, so a stuck bar keeps a clean foot */
 :root{--band-fade:120px;--band-bar-reach:calc(var(--bar-h) + 1px)}
 @media(max-width:767px){:root{--band-fade:64px;--band-bar-reach:49px}}
 body{isolation:isolate}
-:is(.band-r5:not(:has(~ .band-r5,~ .cbar)),.band-r5:has(~ .cbar):not(:has(~ .cbar ~ .band-r5)),body:not(:has(main .band-r5,main .cbar)) .fs-chrome:not(.fs-foot),body:not(:has(main .band-r5)):has(main .cbar) .fs-chrome:not(.fs-foot)){--band-reach:var(--band-fade);position:relative;background:none;border-bottom:0}
-:is(.band-r5:not(:has(~ .band-r5,~ .cbar)),.band-r5:has(~ .cbar):not(:has(~ .cbar ~ .band-r5)),body:not(:has(main .band-r5,main .cbar)) .fs-chrome:not(.fs-foot),body:not(:has(main .band-r5)):has(main .cbar) .fs-chrome:not(.fs-foot))::before{content:"";position:absolute;inset:0 0 calc(-1*var(--band-reach));z-index:-1;pointer-events:none;background:var(--band);mask-image:linear-gradient(#000 calc(100% - var(--band-fade)),rgba(0,0,0,.82) calc(100% - var(--band-fade)*.75),rgba(0,0,0,.5) calc(100% - var(--band-fade)*.5),rgba(0,0,0,.18) calc(100% - var(--band-fade)*.25),transparent)}
-:is(.band-r5:has(~ .cbar):not(:has(~ .cbar ~ .band-r5)),body:not(:has(main .band-r5)):has(main .cbar) .fs-chrome:not(.fs-foot)){--band-reach:calc(var(--band-bar-reach) + var(--band-fade))}
+:is(.band-r5:not(:has(~ .band-r5,~ .cbar)),.band-r5:has(~ .cbar):not(:has(~ .cbar ~ .band-r5))){--band-reach:var(--band-fade);position:relative;background:none;border-bottom:0}
+:is(.band-r5:not(:has(~ .band-r5,~ .cbar)),.band-r5:has(~ .cbar):not(:has(~ .cbar ~ .band-r5)))::before{content:"";position:absolute;inset:0 0 calc(-1*var(--band-reach));z-index:-1;pointer-events:none;background:var(--band);mask-image:linear-gradient(#000 calc(100% - var(--band-fade)),rgba(0,0,0,.82) calc(100% - var(--band-fade)*.75),rgba(0,0,0,.5) calc(100% - var(--band-fade)*.5),rgba(0,0,0,.18) calc(100% - var(--band-fade)*.25),transparent)}
+.band-r5:has(~ .cbar):not(:has(~ .cbar ~ .band-r5)){--band-reach:calc(var(--band-bar-reach) + var(--band-fade))}
 .cbar:not(:has(~ .band-r5)){border-bottom:0}
 .plate{background:var(--raised);border:1px solid #000;border-radius:10px;box-shadow:0 0 0 1px rgba(130,112,91,.55)}
 .cbar{background:var(--band);border-block:1px solid rgba(255,255,255,.14)}
@@ -194,14 +194,20 @@ def control_bar(groups: list[tuple[str, str]], summary: str, end: str = '', open
             f'<details class="bar-m"{" open" if open_m else ""}><summary><span>{summary}</span><span class="chg">Change &#9662;</span></summary><div class="stack">{m}</div></details></div></div>')
 
 
-# ---- the site chrome: the shipped header and footer, captured from the build ----------------------------------
-# web/tests/e2e/chrome-capture.spec.ts writes data/chrome/: chrome.css (the site CSS that styles them, scoped under
-# .fs-chrome) and one <mock>.json per parity state (the exact header and footer the build draws in that state) plus
-# four templates. A mock with no capture of its own takes a template: signed out, or signed in with its `who`.
+# ---- the site chrome: the shipped left-nav shell, captured from the build ------------------------------------
+# web/tests/e2e/chrome-capture.spec.ts writes data/chrome/: chrome.css (the site CSS that styles the shell: the custom
+# properties, and every other rule scoped to .fs-chrome and stopped at the mock's <main>) and one <mock>.json per parity
+# state (the exact shell the build draws in that state, cut where the page body sits: `header` before it, `footer`
+# after it) plus four templates. A mock with no capture of its own takes a template: signed out, or signed in with its
+# `who`. The mock's <main> stands where Base.astro's page body is (.shell-page's [data-page-body]), full width of the
+# page column, so the mock's own .pc and bands take the build's column.
 CHROME = Path(__file__).resolve().parent / 'data' / 'chrome'
 _CHROME_MARK = '<!--fs-chrome:%s-->'
-_TEMPLATE_WHO = ('Felsnap', 'hunter', '34')
-# Base.astro's body: a full-height column with the footer pushed to the bottom of a short page.
+# The signed-in templates and the character each was captured with (home fixtures): name, class, spec, level.
+# template-in is Felsnap (me-34, no guild); template-guild is Thandrel (me-60, Olympus XXVII), whose side nav also draws
+# his guild's door. A mock for another character takes template-in with the character swapped in.
+_TEMPLATES_IN = {'Felsnap': ('template-in', ('Felsnap', 'hunter', 'Beast Mastery', '34')),
+                 'Thandrel': ('template-guild', ('Thandrel', 'warrior', 'Fury', '60'))}
 # The page body's breath above the footer (web global.css [data-page-body], owner 2026-11-09): 40 px, 64 from 1024.
 PAGE_FOOT_GAP, PAGE_FOOT_GAP_LG = 40, 64
 
@@ -213,28 +219,33 @@ def main_foot_padding(own: str = '0px') -> str:
             f'@media(min-width:1024px){{main{{padding-bottom:calc({own} + {PAGE_FOOT_GAP_LG}px)}}}}')
 
 
-_BODY_CSS = ('body{display:flex;flex-direction:column;min-height:100vh}.fs-foot{margin-top:auto}' + main_foot_padding())   # the character template-in.json was captured with (home fixtures)
+# The page body fills the page column down to the footer (styles/shell.css .shell-page > [data-page-body]).
+_BODY_CSS = '.shell-page>main{flex:1 0 auto;min-width:0}' + main_foot_padding()
 
 
 def _chrome_file(name: str) -> dict:
     return json.loads((CHROME / f'{name}.json').read_text())
 
 
-def _with_who(chrome: dict, who: tuple) -> dict:
-    """template-in with another character: the chip's name, class crest and "Class · level" line."""
+def _with_who(who: tuple) -> dict:
+    """The signed-in template for `who`: its own capture, or template-in with the selector's name, class crest and colour,
+    and its class and level lines swapped."""
     name, cls, sub = who
-    level = (re.findall(r'\d+', sub) or [_TEMPLATE_WHO[2]])[-1]
-    tname, tcls, tlevel = _TEMPLATE_WHO
-    swap = {tname: name, f'{tcls.capitalize()} · {tlevel}': f'{cls.capitalize()} · {level}',
-            f'{tcls.capitalize()}, level {tlevel}': f'{cls.capitalize()}, level {level}'}
+    template, captured = _TEMPLATES_IN.get(name, _TEMPLATES_IN['Felsnap'])
+    chrome = _chrome_file(template)
+    if captured[0] == name:
+        return chrome
+    level = (re.findall(r'\d+', sub) or [captured[3]])[-1]
+    tname, tcls, tspec, tlevel = captured
+    cap, tcap = cls.capitalize(), tcls.capitalize()
+    swap = {tname: name, f'{tspec} {tcap}': cap, f'{tspec} · {tlevel}': f'{cap} · {level}', f'{tcap} · {tlevel}': f'{cap} · {level}',
+            f'level {tlevel}': f'level {level}', f'>{tlevel}<': f'>{level}<', f'crests/{tcls}.webp': f'crests/{cls}.webp',
+            f'--color-class-{tcls}': f'--color-class-{cls}'}
     header = chrome['header']
     for old, new in swap.items():
         header = header.replace(old, new)
-    # the chip's own crest(s) come before the menu panels' nine
-    head, cut, tail = header.partition('class="site-menu"')
-    head = head.replace(f'crests/{tcls}.webp', f'crests/{cls}.webp')
     html = {**chrome['html'], 'data-pointer-class': cls}
-    return {**chrome, 'header': head + cut + tail, 'html': html}
+    return {**chrome, 'header': header, 'html': html}
 
 
 def chrome_for(mock: str, who: tuple | None, state: str = '') -> dict:
@@ -244,19 +255,26 @@ def chrome_for(mock: str, who: tuple | None, state: str = '') -> dict:
         return json.loads(own.read_text())
     if state:
         return _chrome_file(f'template-{state}')
-    return _with_who(_chrome_file('template-in'), who) if who else _chrome_file('template-out')
+    return _with_who(who) if who else _chrome_file('template-out')
 
 
 def page(title: str, body: str, nav: str = '', who: tuple | None = None, note: str = '', chrome_state: str = '') -> str:
-    """The mock's page. Its header and footer are filled in by `write`, which knows the mock's name."""
+    """The mock's page. Its shell is filled in by `write`, which knows the mock's name."""
     n = note or 'Layout mock. Sample content for layout only; the build renders every figure from data. Spec: design/specs/2026-11-05-web-layout.md.'
     mark = _CHROME_MARK % json.dumps({'who': list(who) if who else None, 'state': chrome_state, 'nav': nav})
     return ('<!doctype html><html lang="en"%%HTML_ATTRS%%><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>%s</title>'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Marcellus&family=Open+Sans:wght@400;600;700&display=swap">'
-            '<style>%%CHROME_CSS%%</style><style>%s%s</style></head><body>%s<div class="fs-chrome"><div data-fs-body%%BODY_ATTRS%%>%%HEADER%%</div></div>'
-            '<main>%s</main><!-- %s --><style data-system="round5">%s</style><div class="fs-chrome fs-foot"><div data-fs-body%%BODY_ATTRS%%>%%FOOTER%%</div></div></body></html>'
+            '<style>%%CHROME_CSS%%</style><style>%s%s</style></head><body>%s<div class="fs-chrome"><div data-fs-body%%BODY_ATTRS%%>%%HEADER%%'
+            '<main>%s</main><!-- %s --><style data-system="round5">%s</style>%%FOOTER%%</div></div></body></html>'
             % (title, CSS, _BODY_CSS, mark, body, n, ROUND5_CSS))
+
+
+def _mark_door(header: str, nav: str) -> str:
+    """A template marks the door of the page it was captured on: mark the mock's own instead, as the build does for its path."""
+    header = header.replace(' aria-current="page"', '')
+    door = re.search(r'<a href="#" class="door"(?=>(?:(?!</a>).)*?<span class="door-label">%s</span>)' % re.escape(nav), header, re.S)
+    return header if door is None else header[:door.end()] + ' aria-current="page"' + header[door.end():]
 
 
 def _fill_chrome(name: str, html: str) -> str:
@@ -266,19 +284,16 @@ def _fill_chrome(name: str, html: str) -> str:
     spec = json.loads(found.group(1))
     chrome = chrome_for(name, tuple(spec['who']) if spec['who'] else None, spec['state'])
     if spec.get('nav') and not (CHROME / f'{name.removesuffix(".html")}.json').exists():
-        # a template marks no door: mark the mock's own, as the build does for its path
-        door = f'data-door="{spec["nav"].lower()}"'
-        chrome = {**chrome, 'header': chrome['header'].replace(door, f'{door} aria-current="page"', 1)}
-    attrs = ''.join(f' {k}="{escape(v, quote=True)}"' for k, v in chrome['html'].items())
+        chrome = {**chrome, 'header': _mark_door(chrome['header'], spec['nav'])}
+    # The captures point the site's files at web/public from design/mocks/web; a mock rendered elsewhere (FS_MOCK_OUT, the
+    # parity specs' test-time mocks) gets the path from its own folder.
+    public = os.path.relpath(Path(__file__).resolve().parents[2] / 'web' / 'public', OUT)
+    local = lambda text: text.replace('../../../web/public', public)
+    attrs = ''.join(f' {k}="{escape(local(v), quote=True)}"' for k, v in chrome['html'].items())
     body_attrs = ''.join(f' {k}="{escape(v, quote=True)}"' for k, v in chrome.get('body', {}).items())
     css = (CHROME / 'chrome.css').read_text()
-    # The captures point images at the site's files from design/mocks/web; a mock rendered elsewhere
-    # (FS_MOCK_OUT, the parity specs' test-time mocks) gets the path from its own folder.
-    public = os.path.relpath(Path(__file__).resolve().parents[2] / 'web' / 'public', OUT)
-    header, footer = (chrome[k].replace('../../../web/public', public) for k in ('header', 'footer'))
-    chrome = {**chrome, 'header': header, 'footer': footer}
     return (html.replace(found.group(0), '').replace('%HTML_ATTRS%', attrs).replace('%BODY_ATTRS%', body_attrs).replace('%CHROME_CSS%', css)
-            .replace('%HEADER%', chrome['header']).replace('%FOOTER%', chrome['footer']))
+            .replace('%HEADER%', local(chrome['header'])).replace('%FOOTER%', local(chrome['footer'])))
 
 
 def write(name: str, html: str) -> Path:

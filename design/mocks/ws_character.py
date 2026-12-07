@@ -49,6 +49,8 @@ CHAR_CSS = '''
 .dspk{display:inline-block;width:64px}.bspk{display:inline-block;width:48px}.wait-plate{margin-top:16px;width:100%;padding:0 16px}.disc.dlink>summary{color:var(--gold);font-size:15px}.disc.dlink>summary::before{display:none}.wait{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--gold);font-weight:600}
 .sum-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:20px}.notice.facts{gap:4px 20px}
 .frow .st{color:var(--strong)}
+/* the standing value (CharacterStanding's trail): strong, 14 px semibold, tabular, never the link row's gold */
+.trail b.st{color:var(--strong);font:600 14px/20px var(--font-body);font-variant-numeric:tabular-nums}
 /* round 5 (lane P9): the split from 1280, the frame centred at 640, the answer's sim link beside its figure, the parts' bars */
 .char-pg{padding-bottom:48px}.char-pg .frow .k:empty{display:none}
 .doll-c{display:flex;justify-content:center}.doll-w{width:100%;max-width:640px}

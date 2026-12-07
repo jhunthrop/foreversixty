@@ -356,12 +356,11 @@ SCREENS: dict = {
     'guild-loot': W('web-guild-loot', 'guild', back='Guild'),
     'raid-night-live': raid_night('live'),
     'raid-night-signup': raid_night('signup'),
-    # You, account, premium, system
+    # You, account, system
     'account': W('web-account', 'home', back='Home'),
-    'account-premium': W('web-account-premium', 'home', back='Home'),
+    'account-linked': W('web-account-linked', 'home', back='Home'),
     'account-loading': W('web-account-loading', 'home', back='Home'),
     'account-error': W('web-account-error', 'home', back='Home'),
-    'premium': W('web-premium-free', 'home', back='Plan'),
     'devices': devices,
     'delete-free': delete('free'),
     'delete-premium': delete('premium'),

@@ -2,8 +2,7 @@
 // modules, never retyped:
 //   node design/mocks/creators_facts.mjs [out.json]  ->  design/mocks/data/creators-facts.json (or out.json)
 // Bundles web/src/lib/creators/{copy,model}.ts with esbuild (from web/node_modules): `page` is the public /creators page
-// (the program's sections and figures, the head's answer, the Apply path, the worked examples at today's prices through
-// lib/creators/model.ts earningsRows); the rest are the program's pages over the sample creators the e2e and parity specs
+// (the program's sections and figures, the head's answer, the Apply path); the rest are the program's pages over the sample creators the e2e and parity specs
 // serve (web/tests/e2e/fixtures/creators/*.json). Their clock is 2026-12-09 (November closed, December open).
 import { createRequire } from "node:module";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -20,7 +19,6 @@ const src = (p) => JSON.stringify(WEB + p);
 const entry = `
 import * as copy from ${src("src/lib/creators/copy.ts")};
 import * as m from ${src("src/lib/creators/model.ts")};
-import { founderOpen } from ${src("src/lib/billing/plans.ts")};
 import creators from ${src("tests/e2e/fixtures/creators/creators.json")};
 import page from ${src("tests/e2e/fixtures/creators/statements.json")};
 const statements = page.statements;
@@ -47,9 +45,8 @@ const first = statements[0];
 const lines = first.lines.map(m.lineText);
 
 export default {
-  // The public page, as its build computes it (founder prices while the window is open).
-  page: { program: strip(copy.programCopy), terms: copy.PROGRAM_TERMS, applyHref: copy.CREATORS_APPLY_PATH,
-    examples: m.earningsRows(founderOpen(new Date())) },
+  // The public page, as its build computes it.
+  page: { program: strip(copy.programCopy), terms: copy.PROGRAM_TERMS, applyHref: copy.CREATORS_APPLY_PATH },
   admin: {
     copy: strip(a), meta: a.tableMeta(creators.length), rows: adminRows, editTitle: a.editTitle(creators[0].name),
     fields: Object.values(a.fields).map((f) => strip(f)),

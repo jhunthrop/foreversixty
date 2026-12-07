@@ -1,17 +1,20 @@
 // web/tests/e2e/chrome-capture.spec.ts
-// Not a test: the tool that keeps the mocks' site header and footer the shipped ones
-// (design/parity.md, "The site chrome"). Skipped unless CHROME_CAPTURE=1:
+// Not a test: the tool that keeps the mocks' site shell the shipped one (design/parity.md, "The
+// site chrome"). Skipped unless CHROME_CAPTURE=1:
 //
 //   CHROME_CAPTURE=1 npx playwright test tests/e2e/chrome-capture.spec.ts --project=desktop
 //
-// For every parity state (and four templates: signed out, signed in, signed in with no
+// For every parity state (and five templates: signed out, signed in, signed in with a guild, signed in with no
 // character, the session loading) it opens the built page as the parity spec does, waits for
-// the header's island to hydrate, and writes
-// design/mocks/data/chrome/<mock>.json: the <html> attributes and the header and footer
-// markup, scripts removed and images inlined. design/mocks/data/chrome/chrome.css holds the
-// site CSS that styles them, scoped under .fs-chrome so it never reaches a mock's own blocks.
-// The mock library (design/mocks/ws_lib.py) draws its header and footer from these files.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// the side nav's islands to hydrate, and writes design/mocks/data/chrome/<mock>.json: the <html>
+// attributes and the left-nav shell (Base.astro's .app: the side nav, the phone bar, the band's
+// top and the footer) cut where the page body sits, as `header` (everything before the page
+// body) and `footer` (everything after it), scripts removed and links to `#`.
+// design/mocks/data/chrome/chrome.css holds the site CSS that styles the shell: the custom
+// properties as the site sets them, and every other rule scoped to `.fs-chrome` and stopped at
+// the mock's <main> (@scope), so it never reaches a mock's own blocks.
+// The mock library (design/mocks/ws_lib.py) draws its shell from these files.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Browser, Page } from '@playwright/test';
 import { test } from './support/test';
@@ -24,6 +27,7 @@ import { openTiersState, type TiersParityState } from './support/tiers-parity';
 import { openRankingsState, type RankingsParityState } from './support/rankings-parity';
 import { openPagesState } from './support/pages-page';
 import { openGuildState } from './support/guild-parity';
+import { openAccountState, renderAccountMocks, type AccountPageState } from './support/account-page';
 import { REPO_ROOT, readParityConfig, waitForChromeHydrated } from './support/parity';
 
 const OUT = path.join(REPO_ROOT, 'design/mocks/data/chrome');
@@ -35,19 +39,30 @@ interface Capture {
   body: Record<string, string>;
   header: string;
   footer: string;
+  /** Rules that stay global: custom properties on html or :root, keyframes, registered properties. */
+  globalCss: string;
+  /** Every other kept rule, written from :scope (the mock's .fs-chrome). */
   css: string;
 }
 
-/** Runs in the page: the chrome's markup and every CSS rule that styles it, scoped. */
+/** Where the page body sits in the captured shell: ws_lib puts the mock's <main> there. */
+const PAGE_MARK = 'fs:mock-page';
+
+/** Runs in the page: the shell's markup and every CSS rule that styles it, scoped. */
 async function capture(page: Page): Promise<Capture> {
-  return page.evaluate(async () => {
-    // The header as the page frame holds it (Base.astro's .page-column around the bar): the mock's
-    // bar then sits on the frame's edges as the site's does.
-    const bar = document.querySelector('[data-site-header]');
-    const roots = [bar?.closest('.page-column') ?? bar, document.querySelector('footer')].filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    const SCOPE = '.fs-chrome';
+  return page.evaluate(async (mark) => {
+    // The shell (Base.astro's .app) without the page body: the body is the mock's own <main>, so
+    // neither its markup nor the rules only it uses are kept.
+    const shell = document.querySelector<HTMLElement>('.app');
+    const pageBody = document.querySelector('[data-page-body]');
+    if (shell === null || pageBody === null || !shell.contains(pageBody)) {
+      throw new Error('chrome capture: no .app shell around a [data-page-body] (Base.astro)');
+    }
+    pageBody.replaceWith(document.createComment(mark));
+    const roots = [shell];
+    // Inside @scope (.fs-chrome) a rule reaches the root itself only through :scope (a selector without it is read
+    // as one under the root), so every kept rule is written from :scope.
+    const SCOPE = ':scope';
     const pseudo = /(?<!\\)::?[a-zA-Z-]+(?:\((?:[^()]|\([^()]*\))*\))?/g;
     const matches = (selector: string): boolean => {
       const plain = selector.replace(pseudo, '').trim() || '*';
@@ -113,46 +128,56 @@ async function capture(page: Page): Promise<Capture> {
       }
       return out;
     };
-    const walk = (rules: CSSRuleList): string => {
-      let css = '';
+    interface Walked {
+      global: string;
+      scoped: string;
+    }
+    const wrap = (at: string, inner: string): string =>
+      inner === '' ? '' : `${at}{${inner.replace(/\n/g, '')}}\n`;
+    const walk = (rules: CSSRuleList): Walked => {
+      const out: Walked = { global: '', scoped: '' };
       for (const rule of Array.from(rules)) {
         if (rule instanceof CSSStyleRule) {
           const list = splitList(rule.selectorText);
           if (list.every((s) => /^(html|:root|:host)(\[[^\]]*\])*$/.test(s))) {
             const props = customProps(rule.style);
-            if (props !== '') css += `${rule.selectorText}{${props}}\n`;
+            if (props !== '') out.global += `${rule.selectorText}{${props}}\n`;
             continue;
           }
           const kept = list
             .filter(matches)
             .map(scoped)
             .filter((s): s is string => s !== null);
-          if (kept.length > 0) css += nested(kept.join(','), rule);
-        } else if (rule instanceof CSSMediaRule) {
+          if (kept.length > 0) out.scoped += nested(kept.join(','), rule);
+        } else if (rule instanceof CSSMediaRule || rule instanceof CSSSupportsRule) {
+          const at = `${rule instanceof CSSMediaRule ? '@media' : '@supports'} ${rule.conditionText}`;
           const inner = walk(rule.cssRules);
-          if (inner !== '') css += `@media ${rule.conditionText}{${inner.replace(/\n/g, '')}}\n`;
-        } else if (rule instanceof CSSSupportsRule) {
-          const inner = walk(rule.cssRules);
-          if (inner !== '') css += `@supports ${rule.conditionText}{${inner.replace(/\n/g, '')}}\n`;
+          out.global += wrap(at, inner.global);
+          out.scoped += wrap(at, inner.scoped);
         } else if (rule instanceof CSSLayerBlockRule || rule instanceof CSSContainerRule) {
-          css += walk(rule.cssRules);
+          const inner = walk(rule.cssRules);
+          out.global += inner.global;
+          out.scoped += inner.scoped;
         } else if (rule instanceof CSSKeyframesRule || rule instanceof CSSPropertyRule) {
-          css += `${rule.cssText.replace(/\n/g, ' ')}\n`;
+          out.global += `${rule.cssText.replace(/\n/g, ' ')}\n`;
         }
       }
-      return css;
+      return out;
     };
     // What the chrome inherits from <body> on the site (the mock's body is its own).
-    const body = getComputedStyle(document.body);
+    const bodyStyle = getComputedStyle(document.body);
     // Unitless, as the site sets it: a px value would be inherited as is by smaller text.
     const lineHeight =
-      body.lineHeight === 'normal'
+      bodyStyle.lineHeight === 'normal'
         ? 'normal'
-        : String(parseFloat(body.lineHeight) / parseFloat(body.fontSize));
-    let css = `${SCOPE}{font-family:${body.fontFamily};font-size:${body.fontSize};line-height:${lineHeight};color:${body.color};letter-spacing:${body.letterSpacing}}\n`;
+        : String(parseFloat(bodyStyle.lineHeight) / parseFloat(bodyStyle.fontSize));
+    let css = `${SCOPE}{font-family:${bodyStyle.fontFamily};font-size:${bodyStyle.fontSize};line-height:${lineHeight};color:${bodyStyle.color};letter-spacing:${bodyStyle.letterSpacing}}\n`;
+    let globalCss = '';
     for (const sheet of Array.from(document.styleSheets)) {
       try {
-        css += walk(sheet.cssRules);
+        const walked = walk(sheet.cssRules);
+        globalCss += walked.global;
+        css += walked.scoped;
       } catch {
         // A cross-origin sheet (none today) has no readable rules.
       }
@@ -191,24 +216,59 @@ async function capture(page: Page): Promise<Capture> {
           .filter((a) => a.name.startsWith('data-'))
           .map((a) => [a.name, a.value]),
       );
+    // <html>'s art properties (Base.astro's artStyle), the site's files from design/mocks/web/.
+    const artStyle = (document.documentElement.getAttribute('style') ?? '').replace(
+      /url\((['"]?)\//g,
+      'url($1../../../web/public/',
+    );
+    const [header, footer] = (await clean(shell)).split(`<!--${mark}-->`);
     return {
-      html: dataAttrs(document.documentElement),
+      html: { ...dataAttrs(document.documentElement), ...(artStyle === '' ? {} : { style: artStyle }) },
       body: dataAttrs(document.body),
-      header: await clean(roots[0]),
-      footer: await clean(roots[1]),
+      header,
+      footer,
+      globalCss,
       css,
     };
-  });
+  }, PAGE_MARK);
 }
 
 /** The CSS of every capture, in first-seen order: pages load different bundles. */
+const GLOBAL_RULES = new Set<string>();
 const CSS_RULES = new Set<string>();
+
+function addRules(into: Set<string>, css: string): void {
+  for (const rule of css.split('\n')) if (rule.trim() !== '') into.add(rule);
+}
+
+/** The scoped rules reach the shell and stop at the mock's <main>, which keeps its own CSS. */
+function chromeCss(): string {
+  return `${[...GLOBAL_RULES].join('\n')}\n@scope (.fs-chrome) to (main) {\n${[...CSS_RULES].join('\n')}\n}\n`;
+}
+
+const ART_DIR = path.join(REPO_ROOT, 'web/public/art');
+
+/** Base.astro inlines the page's phone art as a data URL: point it back at its file. */
+function unInlineArt(style: string): string {
+  const files = new Map(
+    readdirSync(ART_DIR)
+      .filter((file) => file.endsWith('.webp'))
+      .map((file) => [readFileSync(path.join(ART_DIR, file)).toString('base64'), file]),
+  );
+  return style.replace(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g, (whole, data: string) => {
+    const file = files.get(data);
+    return file === undefined ? whole : `../../../web/public/art/${file}`;
+  });
+}
 
 function write(name: string, value: Capture): void {
   mkdirSync(OUT, { recursive: true });
-  for (const rule of value.css.split('\n')) if (rule.trim() !== '') CSS_RULES.add(rule);
-  writeFileSync(path.join(OUT, 'chrome.css'), `${[...CSS_RULES].join('\n')}\n`);
-  const { html, body, header, footer } = value;
+  addRules(GLOBAL_RULES, value.globalCss);
+  addRules(CSS_RULES, value.css);
+  writeFileSync(path.join(OUT, 'chrome.css'), chromeCss());
+  const { body, header, footer } = value;
+  const html =
+    value.html.style === undefined ? value.html : { ...value.html, style: unInlineArt(value.html.style) };
   writeFileSync(
     path.join(OUT, `${name.replace(/\.html$/, '')}.json`),
     `${JSON.stringify({ html, body, header, footer }, null, 1)}\n`,
@@ -218,6 +278,8 @@ function write(name: string, value: Capture): void {
 const TEMPLATES: Record<string, HomeState> = {
   'template-out': {},
   'template-in': { me: 'me-34.json', feed: 'feed-34.json', home: 'home-34.json' },
+  // Thandrel in Olympus XXVII: the side nav also draws his guild's door (ws_lib _TEMPLATES_IN).
+  'template-guild': { me: 'me-60.json', feed: 'feed-60.json', home: 'home-60.json' },
   'template-new': { me: 'me-new.json' },
   'template-pending': { me: 'pending' },
 };
@@ -295,8 +357,27 @@ test.describe('site chrome capture', () => {
   });
 
   test('guild', async ({ browser }) => {
-    const states = readParityConfig('guild-parity.json').states.map((s): [string, string] => [s.mock, s.id]);
+    // parity-guild.spec.ts's states: guild-parity.json, then the dense tabs guild-dense.json marks `parity`
+    // (the side nav lists the guild's own tabs on these pages).
+    const dense = readParityConfig('guild-dense.json').states.filter((s) => s.parity === true);
+    const states = [...readParityConfig('guild-parity.json').states, ...dense].map((s): [string, string] => [
+      s.mock,
+      s.id,
+    ]);
     await each(browser, states, openGuildState);
+  });
+
+  test('account', async ({ browser }) => {
+    // parity-account.spec.ts's states (the delete state is the first account under its dialog): the facts the
+    // states serve come from the account mocks' render.
+    const states: [string, AccountPageState][] = [
+      ['web-account', 'account'],
+      ['web-account-new', 'account-new'],
+      ['web-account-linked', 'account-linked'],
+      ['web-account-delete', 'account'],
+    ];
+    renderAccountMocks(states.map(([mock]) => mock));
+    await each(browser, states, openAccountState);
   });
 
   test('character', async ({ browser }) => {

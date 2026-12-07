@@ -10,7 +10,7 @@ The mock library (`design/mocks/ws_lib.py` `REGION`, emitted by `ws_lib` and `ws
 
 | Region | Built by | What it holds |
 |---|---|---|
-| `site-header` | `Header.astro` | The site header: wordmark, the doors, search, the account chip |
+| `site-header` | `shell/SideNav.astro` | The side nav: the seal and name, the account control, the lookup, the doors (hidden below 1024, where the phone bar's Menu opens it as a sheet) |
 | `site-footer` | `Footer.astro` | The site footer |
 | `head` | `PageHeader` | The whole page head |
 | `head-title` | `PageHeader` | Crest, title, meta line |
@@ -120,9 +120,13 @@ write `web/tests/e2e/fixtures/guild-parity/dense-*.json`; `support/guild-parity/
 
 `web/tests/e2e/parity-admin.spec.ts`: `admin-links` (the owner, Thandrel from `fixtures/home/me-60.json` with role admin, and the three links `admin-links.spec.ts` serves) at 1440 against `web-admin-links.html`. Test-time render: `node design/mocks/billing_facts.mjs <out>/billing-facts.json`, then `ws_billing.py` with `FS_BILLING_FACTS` and `FS_MOCK_OUT` (the facts bundle `admin-copy.ts` and `funnel.ts`, the guild billing and seats copy and the notifications copy). The same generator draws one reference that is not a page state: `web-account-discord-paste.html` (the account's Discord paste form). The guild settings Billing tab is drawn and gated by the guild settings mock.
 
+## The account states
+
+`web/tests/e2e/parity-account.spec.ts`: `account` (Felsnap, one Battle.net character, no device, Discord not linked), `account-new` (no character), `account-linked` (Thandrel, an officer of Olympus XXVII, one companion, Discord linked with a channel connected) and `account-delete` (the first account under the Delete account dialog), at 1440 and 390, against `web-account*.html` from `design/mocks/ws_account.py` (the page is `components/account/AccountPage.svelte`: main Characters, Guild, Devices, Discord; rail You, Delete account). Test-time render: `node design/mocks/account_facts.mjs <out>/account-facts.json`, then `ws_account.py` with `FS_ACCOUNT_FACTS` and `FS_MOCK_OUT` (`renderAccountMocks` in `support/account-page.ts`); the spec serves the build the same `/v1/me` and `/v1/devices` bodies the facts hold.
+
 ## The site chrome
 
-Every mock's header and footer are the shipped ones, not drawings: `web/tests/e2e/chrome-capture.spec.ts` (a tool, skipped unless `CHROME_CAPTURE=1`) opens each parity state as its spec does and writes `design/mocks/data/chrome/<mock>.json` (the header and footer markup, scripts removed, links to `#`, images pointing at `web/public`) and `chrome.css` (the site CSS that styles them, scoped under `.fs-chrome`). `ws_lib.write` fills each mock from its own capture, or from a template (`template-out`, `template-in` with the mock's character, `template-new`, `template-pending`). After a change to the header or footer, rebuild and recapture, then regenerate the mocks:
+Every mock's shell is the shipped one, not a drawing: `web/tests/e2e/chrome-capture.spec.ts` (a tool, skipped unless `CHROME_CAPTURE=1`) opens each parity state as its spec does and writes `design/mocks/data/chrome/<mock>.json` and `chrome.css`. The JSON holds `<html>`'s attributes (its art properties included) and Base.astro's left-nav shell (`.app`: the side nav, the phone bar, the band's top and the footer) cut where the page body sits: `header` is everything before it, `footer` everything after it (scripts removed, links to `#`, images pointing at `web/public`). `chrome.css` holds the site CSS that styles the shell: the custom properties as the site sets them, then every other rule inside `@scope (.fs-chrome) to (main)`, written from `:scope`, so it styles the shell and never a mock's own blocks. `ws_lib.write` fills each mock from its own capture, or from a template (`template-out`, `template-in` with the mock's character, `template-guild` for Thandrel in his guild, `template-new`, `template-pending`), and puts the mock's `<main>` where the page body is, so the mock's column is the build's at every width (248 px nav from 1280, the 72 px rail from 1024, the phone bar below). Capture the whole set in one run (the CSS is the union of every state's), after a change to the shell, and regenerate the mocks:
 
     cd web && npm run build && CHROME_CAPTURE=1 E2E_SKIP_BUILD=1 npx playwright test tests/e2e/chrome-capture.spec.ts --project=desktop
     python3 design/mocks/ws_bis.py && python3 design/mocks/ws_tiers.py && python3 design/mocks/ws_sim.py && python3 design/mocks/ws_home.py && python3 design/mocks/ws_guild2.py
