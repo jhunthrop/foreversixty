@@ -96,7 +96,7 @@ func TestNotReadyEventNamesUpToThreeRaiders(t *testing.T) {
 	if want := "Kraggor: 2 enchants missing, no food · Mirelle: no export yet · Uzi: nothing shared · and 2 more"; e.Body != want {
 		t.Fatalf("body %q, want %q", e.Body, want)
 	}
-	if e.Segments[0].Class != "warrior" || e.WebLink != "/guild/us/hardcore/olympus/readiness" ||
+	if e.Segments[0].Class != "warrior" || e.WebLink != "/guild/us/hardcore/olympus#readiness" ||
 		e.DedupeKey != raidKey(events.RaidNotReady, p) || e.Data["starts_at"] != "2026-12-09T02:00:00Z" {
 		t.Fatalf("event %+v", e)
 	}
@@ -125,7 +125,7 @@ func TestRunEventScheduleTellsTheOfficersWhoIsNotReady(t *testing.T) {
 		!strings.HasPrefix(got[0].Title, "Onyxia's Lair: ") || got[0].Audience.Kind != events.ToGuildOfficers {
 		t.Fatalf("not ready %+v", got)
 	}
-	if strings.HasSuffix(got[0].WebLink, "/readiness") == false {
+	if !strings.HasSuffix(got[0].WebLink, "#readiness") {
 		t.Fatalf("web link %q", got[0].WebLink)
 	}
 }

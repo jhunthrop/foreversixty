@@ -38,8 +38,9 @@ var notReadyCopy = struct {
 	NotAttuned:       "not attuned",
 }
 
-// readinessPagePath is the guild's Readiness page on the site.
-func readinessPagePath(g Guild) string { return GuildPagePath(g) + "/readiness" }
+// readinessPagePath is the guild page open on its Readiness tab (the site routes guild tabs by
+// hash; there is no /readiness page).
+func readinessPagePath(g Guild) string { return GuildPagePath(g) + "#readiness" }
 
 // notReadyRaider is a signed raider short of something, in the board's order.
 type notReadyRaider struct {
