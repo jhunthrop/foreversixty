@@ -37,7 +37,7 @@
     display: flex;
     flex: 1 0 max(min(300px, 86%), calc((100% - 32px) / 3));
     min-width: 0;
-    max-width: 560px;
+    max-width: calc((100% - 16px) / 2);
     scroll-snap-align: start;
   }
   .featured-cell > :global(*) {

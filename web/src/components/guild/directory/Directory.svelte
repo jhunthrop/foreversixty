@@ -138,7 +138,7 @@
       {:else if result !== null}
         {#if result.guilds.length > 0}
           <div
-            class="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4"
+            class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4"
             data-testid="directory-results"
           >
             {#each result.guilds as guild (guild.guild_id)}
