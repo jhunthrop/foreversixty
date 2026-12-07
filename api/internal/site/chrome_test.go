@@ -59,6 +59,12 @@ func extractChrome(page string) (header, footer string, err error) {
 	if headerStart < 0 || bandStart < headerStart || headerEnd < bandStart {
 		return "", "", fmt.Errorf("site: no skip link and %s...%s band in the page", siteTopStart, siteTopEnd)
 	}
+	// The side-nav shell (2026-12-06 left-nav plan) has no top bar: the first </header></div></div>
+	// closes inside the page body, after <main>. Refuse it rather than write a header half that
+	// carries part of a page into every /b/{id}.
+	if strings.Contains(page[headerStart:headerEnd], "<main") {
+		return "", "", fmt.Errorf("site: the header half reaches into <main>; the site shell changed, update extractChrome")
+	}
 	if footerStart < 0 || footerEnd < footerStart {
 		return "", "", fmt.Errorf("site: no <footer>...</footer> in the page")
 	}
