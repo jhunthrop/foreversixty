@@ -136,7 +136,7 @@ def test_enchants_carry_the_stats_their_equip_spells_grant():
 
 
 def test_random_suffixes_are_empty():
-    """ItemRandomSuffix 404s on this build; an empty field is the honest answer."""
+    """This build's simdb.bin predates suffixes.json feeding the field (2026-12-07)."""
     assert list(database().random_suffixes) == []
 
 
@@ -211,12 +211,8 @@ def test_item_hit_and_crit_are_percentages_not_combat_rating_points():
 
 def test_sim_items_carry_the_four_fields_contract_10_3_adds():
     items = database().items
-    assert sum(1 for item in items if item.faction_restriction) >= (
-        EXPECTED_FACTION_RESTRICTED
-    )
-    assert sum(1 for item in items if item.random_suffix_options) >= (
-        EXPECTED_WITH_SUFFIX_OPTIONS
-    )
+    assert sum(1 for item in items if item.faction_restriction) >= (EXPECTED_FACTION_RESTRICTED)
+    assert sum(1 for item in items if item.random_suffix_options) >= (EXPECTED_WITH_SUFFIX_OPTIONS)
     # Dreadnaught Breastplate (22416), also pinned in
     # test_a_set_piece_carries_its_armour_and_its_set -- `item.required_level
     # >= 0` would pass even if the field were never populated, since the

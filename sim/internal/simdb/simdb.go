@@ -136,7 +136,9 @@ func Weapon(id int32) (WeaponDamage, bool) {
 // (UnequipUnknown): a character can wear a quality-1 keepsake ring or a
 // totem the sim never scores, and the engine panics on an id it cannot
 // find rather than skipping it. The site's strip already names such an
-// item "not simmed", so the honest run is the one without it.
+// item "not simmed", so the honest run is the one without it. A random
+// suffix the database does not carry is dropped the same way
+// (DropUnknownSuffixes), for the same panic ("No random suffix with id").
 func Attach(req *proto.RaidSimRequest) error {
 	db, err := load()
 	if err != nil {
@@ -149,7 +151,7 @@ func Attach(req *proto.RaidSimRequest) error {
 		for _, player := range party.Players {
 			if player != nil {
 				player.Database = db
-				if _, err := UnequipUnknown(player); err != nil {
+				if err := wearOnlyKnown(player); err != nil {
 					return err
 				}
 			}
@@ -182,6 +184,56 @@ func UnequipUnknown(player *proto.Player) ([]int32, error) {
 	return removed, nil
 }
 
+// wearOnlyKnown strips everything the player wears that the engine would
+// panic on: an item the database lacks, then a suffix it lacks.
+func wearOnlyKnown(player *proto.Player) error {
+	if _, err := UnequipUnknown(player); err != nil {
+		return err
+	}
+	_, err := DropUnknownSuffixes(player)
+	return err
+}
+
+// suffixIDs is the set of random suffix ids the embedded database carries,
+// built once beside it: what DropUnknownSuffixes checks a worn suffix against.
+var suffixIDs = sync.OnceValues(func() (map[int32]struct{}, error) {
+	db, err := load()
+	if err != nil {
+		return nil, err
+	}
+	ids := make(map[int32]struct{}, len(db.RandomSuffixes))
+	for _, suffix := range db.RandomSuffixes {
+		ids[suffix.Id] = struct{}{}
+	}
+	return ids, nil
+})
+
+// DropUnknownSuffixes clears the random suffix of every worn item whose
+// suffix id the embedded database lacks, keeping the item and its enchant,
+// and reports the ids it cleared, in slot order. The engine panics on a
+// suffix it cannot find, and a character imported from Blizzard names one
+// for every suffixed item it wears with an enchant on it.
+func DropUnknownSuffixes(player *proto.Player) ([]int32, error) {
+	if player == nil || player.Equipment == nil {
+		return nil, nil
+	}
+	known, err := suffixIDs()
+	if err != nil {
+		return nil, err
+	}
+	var dropped []int32
+	for i, spec := range player.Equipment.Items {
+		if spec == nil || spec.RandomSuffix == 0 {
+			continue
+		}
+		if _, ok := known[spec.RandomSuffix]; !ok {
+			dropped = append(dropped, spec.RandomSuffix)
+			player.Equipment.Items[i] = &proto.ItemSpec{Id: spec.Id, Enchant: spec.Enchant}
+		}
+	}
+	return dropped, nil
+}
+
 // AttachWeights puts the database on a stat weights request's player,
 // which is the same door as Attach's: proto.Player.Database, folded in
 // by core.NewCharacter. A weights run equips the character the same
@@ -192,7 +244,7 @@ func AttachWeights(req *proto.StatWeightsRequest) error {
 		return err
 	}
 	if req != nil && req.Player != nil {
-		if _, err := UnequipUnknown(req.Player); err != nil {
+		if err := wearOnlyKnown(req.Player); err != nil {
 			return err
 		}
 	}

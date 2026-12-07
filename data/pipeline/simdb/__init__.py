@@ -15,9 +15,12 @@ Two things the interface contract lists cannot be fields of that message:
   for regenerating that file is written beside the protobuf as
   `simconsumes.json`; `simdb.bin` stays exactly the engine's message.
 
-`random_suffixes` is emitted empty: `ItemRandomSuffix` 404s on build
-1.60.1.69893, Forever re-itemises the world anyway, and the contract does not
-ask for suffixes.
+`random_suffixes` is the build's `suffixes.json`, which `python -m pipeline
+loot` writes from the fork's own table (`ItemRandomSuffix` 404s on the client).
+A worn item names its suffix id, and the engine panics on one it cannot find:
+until 2026-12-07 this field was empty and every Blizzard-imported character
+wearing an enchanted "of the Monkey" item crashed the browser sim. A build
+`loot` never ran for has no suffixes.json and an empty field.
 
 `SimItem.random_suffix_options` and `.faction_restriction` (contract 10.3)
 come from `items.json`'s fork-derived columns instead, which `python -m
@@ -76,6 +79,7 @@ from pipeline.simdb.shield_block import (
     shield_block_values,
     with_shield_block,
 )
+from pipeline.simdb.statmap import stat_array
 from pipeline.simdb.weapons import load_weapon_curves
 from pipeline.simproto import pb
 
@@ -197,6 +201,19 @@ def _fork_columns(build_dir: Path) -> dict[int, tuple[list[int], str]]:
             "this build"
         )
     return columns
+
+
+def _random_suffixes(build_dir: Path) -> list[pb.ItemRandomSuffix]:
+    """`suffixes.json` as the engine's rows; none for a build `loot` never ran for."""
+    from pipeline.loot import SUFFIXES  # circular at module scope; see _fork_columns
+
+    path = build_dir / SUFFIXES
+    if not path.exists():
+        return []
+    return [
+        pb.ItemRandomSuffix(id=int(row["id"]), name=row["name"], stats=stat_array(row["stats"]))
+        for row in sorted(json.loads(path.read_text(encoding="utf-8")), key=lambda row: row["id"])
+    ]
 
 
 def _optional(raw: Path, name: str) -> list[dict[str, str]]:
@@ -343,6 +360,7 @@ def build_sim_database(
 
     database = pb.SimDatabase(
         items=items,
+        random_suffixes=_random_suffixes(build_dir),
         enchants=build_sim_enchants(
             read_csv(raw / "SpellItemEnchantment.csv"),
             effects_by_spell,
@@ -354,11 +372,12 @@ def build_sim_database(
     consumables = build_consumables(sparse_rows, item_rows, item_effect_rows, link_rows)
     logger.info(
         "simdb: %d items (%d with an on-equip bonus, %d with weapon damage), "
-        "%d enchants, %d consumables",
+        "%d enchants, %d random suffixes, %d consumables",
         len(database.items),
         len(equip),
         sum(1 for item in database.items if item.weapon_speed),
         len(database.enchants),
+        len(database.random_suffixes),
         len(consumables),
     )
     return database, consumables, sources

@@ -199,6 +199,45 @@ func TestAttachUnequipsAnItemTheDatabaseLacks(t *testing.T) {
 	}
 }
 
+// A worn item's random suffix ("of the Monkey") the database carries no row
+// for used to reach the engine and panic it ("No random suffix with id"),
+// which the page shows as "The engine hit a bug running this character".
+// Every Blizzard-imported character with an enchanted suffixed green carried
+// one. Attach drops that suffix, keeps the item and its enchant, and leaves
+// a suffix the database does carry alone.
+func TestAttachDropsASuffixTheDatabaseLacks(t *testing.T) {
+	db, err := load()
+	if err != nil {
+		t.Skip("embedded database unavailable:", err)
+	}
+	known := db.Items[0].Id
+	const unknownSuffix int32 = 1_999_999
+	player := &proto.Player{Equipment: &proto.EquipmentSpec{Items: []*proto.ItemSpec{
+		{Id: known, Enchant: 1900, RandomSuffix: unknownSuffix}, {}, nil,
+	}}}
+	req := &proto.RaidSimRequest{Raid: &proto.Raid{Parties: []*proto.Party{{Players: []*proto.Player{player}}}}}
+	if err := Attach(req); err != nil {
+		t.Fatal(err)
+	}
+	got := player.Equipment.Items[0]
+	if got.Id != known || got.Enchant != 1900 {
+		t.Errorf("the item or its enchant was dropped with the suffix: %v", got)
+	}
+	if got.RandomSuffix != 0 {
+		t.Errorf("the unknown suffix %d reached the engine", got.RandomSuffix)
+	}
+
+	if len(db.RandomSuffixes) == 0 {
+		return
+	}
+	carried := db.RandomSuffixes[0].Id
+	kept := &proto.Player{Equipment: &proto.EquipmentSpec{Items: []*proto.ItemSpec{{Id: known, RandomSuffix: carried}}}}
+	dropped, err := DropUnknownSuffixes(kept)
+	if err != nil || len(dropped) != 0 || kept.Equipment.Items[0].RandomSuffix != carried {
+		t.Errorf("DropUnknownSuffixes dropped the carried suffix %d: %v, %v", carried, dropped, err)
+	}
+}
+
 // TestKnownAgreesWithUnequipUnknown locks Known's own contract to
 // UnequipUnknown's real behaviour: an id Known reports true for must
 // survive Attach on a character wearing it, and one it reports false

@@ -9,6 +9,7 @@ from pipeline.manifest import verify, write_manifest
 from pipeline.normalize import write_json
 from pipeline.normalize.items import normalize_items
 from pipeline.simdb import build_consumables, write_sim_database
+from pipeline.simdb.statmap import stat_keys
 from pipeline.simproto import pb
 
 HERE = Path(__file__).parent
@@ -91,8 +92,29 @@ def test_the_set_name_comes_from_the_normalized_sets_file(build_dir: Path):
     assert (helm.set_id, helm.set_name) == (209, "Battlegear of Might")
 
 
-def test_random_suffixes_are_deliberately_empty(build_dir: Path):
+def test_a_build_loot_never_ran_for_has_no_random_suffixes(build_dir: Path):
     assert list(parsed(write_sim_database("9.9.9.9", root=build_dir.parent)).random_suffixes) == []
+
+
+def test_random_suffixes_are_the_builds_suffixes_json(build_dir: Path):
+    """An item's suffix the engine cannot find panics the whole run.
+
+    A Blizzard-imported character names a suffix id from suffixes.json for every
+    enchanted "of the Monkey" item it wears, so the database carries every row of it.
+    """
+    rows = [
+        {"id": 6, "name": "of Strength", "stats": {"strength": 1.0}},
+        {"id": 1547, "name": "of the Monkey", "stats": {"agility": 7.0, "stamina": 7.0}},
+    ]
+    (build_dir / "suffixes.json").write_text(json.dumps(rows))
+    items = json.loads((build_dir / "items.json").read_text())
+    items[0]["suffixes"] = [6, 1547]
+    (build_dir / "items.json").write_text(json.dumps(items))
+
+    suffixes = parsed(write_sim_database("9.9.9.9", root=build_dir.parent)).random_suffixes
+
+    assert [(row.id, row.name) for row in suffixes] == [(6, "of Strength"), (1547, "of the Monkey")]
+    assert stat_keys(suffixes[1].stats) == {"agility": 7.0, "stamina": 7.0}
 
 
 def test_two_runs_are_byte_identical(build_dir: Path):
