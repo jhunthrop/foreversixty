@@ -352,12 +352,13 @@ const REST: DirectoryGuild[] = [
     guild_id: 44,
     name: 'Ashfall Remnant',
     path: '/guild/us/pvp/ashfall-remnant',
+    faction: 'alliance',
     play_style: 'casual',
     members: 21,
     reply_hours: null,
     updated_at: '2026-12-15T20:00:00Z',
     schedule_local: nights([5, 6], '20:00', '23:00'),
-    wanted: [want('druid', 'druid-feral', 'Feral Druid')],
+    wanted: [want('druid', 'druid-feral', 'Feral Druid'), want('paladin', 'paladin-holy', 'Holy Paladin')],
     schedule_matched: false,
   }),
   row({
@@ -760,9 +761,13 @@ export const RAID_NOTES_MD =
 export function raidSeeds(base: readonly SignupSeed[], alt: string, viewer: string): SignupSeed[] {
   const kept = base
     .filter((s) => s.name !== alt)
-    .map((s) =>
-      s.name === 'Kraggor' ? { ...s, note: 'Bringing fire protection potions for the raid.' } : s,
-    );
+    .map((s): SignupSeed => {
+      if (s.name === 'Kraggor') return { ...s, note: 'Bringing fire protection potions for the raid.' };
+      // One Maybe on the default night, so the home card and the overview carry the count.
+      if (s.name === 'Frostnettle')
+        return { ...s, state: 'maybe', note: 'Might be travelling, will know Monday.' };
+      return s;
+    });
   return kept.some((s) => s.name === viewer) ? kept : [...kept, { name: viewer, state: 'in' }];
 }
 

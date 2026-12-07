@@ -499,7 +499,7 @@ export class RaidStub {
     const current = keyOf(OWN_NAMES[this.viewer][0]);
     const mine = view.signups.filter((s) => s.own);
     const own = mine.find((s) => s.character_key === current) ?? mine[0];
-    const { in: inCount, late, tanks, healers, dps, melee, ranged } = view.counts;
+    const { in: inCount, late, maybe, tanks, healers, dps, melee, ranged } = view.counts;
     return {
       id: next.id,
       zone: next.zone,
@@ -509,7 +509,7 @@ export class RaidStub {
       status: next.status === 'locked' ? 'locked' : 'planned',
       size: next.size,
       guild_timezone: this.guildTimezone,
-      counts: { in: inCount, late, tanks, healers, dps, melee, ranged },
+      counts: { in: inCount, late, maybe, tanks, healers, dps, melee, ranged },
       own:
         own === undefined
           ? null

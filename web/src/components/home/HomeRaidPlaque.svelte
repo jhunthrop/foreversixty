@@ -10,7 +10,14 @@
   import { pressSignup } from '../../lib/guild/signup-save';
   import { minuteClock } from '../../lib/ui/minute-clock.svelte';
   import { homeBCopy } from '../../lib/home/home-b-view';
-  import { countdownFigures, raidWhen, plaqueCopy, roleCounts, signupFigures } from '../../lib/home/plaque';
+  import {
+    countdownFigures,
+    needLine,
+    raidWhen,
+    plaqueCopy,
+    roleCounts,
+    signupFigures,
+  } from '../../lib/home/plaque';
   import { LINK } from '../../lib/ui/primitives';
   import { REGION } from '../../lib/ui/regions';
   import BigFigures from '../ui/BigFigures.svelte';
@@ -132,7 +139,7 @@
             <li
               class="text-text before:border-frame-line flex items-baseline gap-[10px] py-[3px] text-[15px] leading-[22px] before:size-[11px] before:flex-none before:translate-y-px before:border before:content-['']"
             >
-              {need}
+              {needLine(need)}
             </li>
           {/each}
         </ul>

@@ -1,7 +1,14 @@
 // The raid plaque's facts and words (lib/home/plaque.ts, round 5 home).
 import { describe, expect, it } from 'vitest';
-import { countdownFigures, raidWhen, roleCounts, signupFigures, signupRole } from './plaque';
+import { countdownFigures, needLine, raidWhen, roleCounts, signupFigures, signupRole } from './plaque';
 import type { NextRaidView } from '../guild/api';
+
+describe('needLine', () => {
+  it('starts each listed need with a capital', () => {
+    expect(needLine('no enchant: Feet')).toBe('No enchant: Feet');
+    expect(needLine('3 gear upgrades waiting (+23.8 DPS)')).toBe('3 gear upgrades waiting (+23.8 DPS)');
+  });
+});
 
 const NOW = new Date('2026-11-06T18:00:00Z');
 const COUNTS: NextRaidView['counts'] = {

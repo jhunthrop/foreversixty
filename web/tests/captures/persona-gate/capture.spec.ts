@@ -4,6 +4,9 @@
 // The clock is Wed 23 Dec 2026 (fixtures.ts: raids opened 9 Dec, the guild has played since).
 // Not a test of behaviour. PNGs go to design/reviews/2026-12-06-persona-gate/ as
 // <surface>-<width>.png; the INDEX.md there lists each one. Run from web/ (see the config).
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { test } from '@playwright/test';
 import {
@@ -150,8 +153,22 @@ async function overlayMe(page: Page, scene: Scene): Promise<void> {
   );
 }
 
+/** The fixture sync writes 1 px stand-ins for the catalogue icons; the captures serve the build's
+ *  real icons from data/builds so no icon frame paints empty. */
+const BUILDS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../data/builds');
+const ICON_PATH = /\/data\/([^/]+)\/icons\/([a-z0-9_]+\.webp)$/;
+
+async function serveRealIcons(page: Page): Promise<void> {
+  await page.route(ICON_PATH, (route) => {
+    const [, build, file] = ICON_PATH.exec(new URL(route.request().url()).pathname) ?? [];
+    const real = build === undefined ? '' : path.join(BUILDS_DIR, build, 'icons', file);
+    return real !== '' && existsSync(real) ? route.fulfill({ path: real }) : route.fallback();
+  });
+}
+
 async function base(page: Page, scene: Scene): Promise<void> {
   await page.route(DEAD_API, (route) => route.abort('connectionrefused'));
+  await serveRealIcons(page);
   await page.clock.install({ time: fx.CAPTURE_NOW });
   await page.clock.resume();
   if (scene.who !== null || scene.me !== undefined) {
@@ -436,6 +453,8 @@ eachWidth('guild applications with a message thread, officer', PAIR, async (page
   await base(page, { who: 'officer', support: fx.supportFor('officer') });
   await stubRecruit(page, { viewer: 'officer' });
   await page.route('**/v1/me', (route) => route.fulfill(envelope(fx.meFor('officer'))));
+  // The guild's own home read: the header wears the tag and the raider count like every tab.
+  await guildScene(page, { who: 'officer', guildDressing: true }, null);
   await overviewReads(page, 'officer');
   await page.route(`**/v1/guilds/${fx.GUILD_ID}/applications`, (route) =>
     route.fulfill(envelope(fx.shiftApplicationDates(fx.officerApplications(buildMockOfficerApplications())))),
@@ -484,7 +503,10 @@ eachWidth('signed-in nav with guild section and support card', [1440], async (pa
 
 test('signed-in nav on a laptop screen @1440', async ({ page }) => {
   await memberGuild(page);
-  await open(page, 1440, '/', LAPTOP_HEIGHT);
+  // The home's islands load on a tall window first, then the window drops to a laptop's height.
+  await open(page, 1440, '/', TALL_NAV_HEIGHT);
+  await page.getByTestId('home-raid-prep').waitFor({ timeout: LOAD_MS });
+  await sizeTo(page, 1440, LAPTOP_HEIGHT);
   await page.getByTestId('nav-support').waitFor({ timeout: LOAD_MS });
   await shot(page, 'nav-signed-in-viewport', 1440, false);
 });

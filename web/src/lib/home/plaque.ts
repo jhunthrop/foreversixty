@@ -81,3 +81,10 @@ export function raidWhen(iso: string, timeZone: string, locale: string = viewerL
   const at = new Date(iso);
   return `${longDay(at, timeZone)} · ${clock(at, timeZone, { locale })}`;
 }
+
+/** A need the API lists before the raid, as a line of its own: `No enchant: Feet`. The API words
+ *  each as a phrase for a sentence (`no enchant: Feet`); the plaque lists them, so each starts
+ *  with a capital, as the guild checklist's lines do. */
+export function needLine(need: string): string {
+  return need.charAt(0).toUpperCase() + need.slice(1);
+}
