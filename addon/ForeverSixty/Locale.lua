@@ -846,6 +846,7 @@ L.dialogSimFailed = "Sim could not run"
 L.dialogSimState = {
 	duplicate = "Sim already running this hour",
 	invalid = "Sim request invalid",
+	daily_cap = "Daily sim limit reached, try again tomorrow",
 }
 -- The dialog's render check (spec section 2.4): off screen turns it off; no keyboard is a note.
 L.diagDialogOff = "The build dialog did not open on screen; /fs printed the commands instead."
