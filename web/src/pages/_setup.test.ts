@@ -292,7 +292,8 @@ describe('/setup: what it does in the game (L8.3)', () => {
   it('sits in main after the plate, before the rail', () => {
     const plate = html.indexOf('data-region="plate"');
     const surfaces = html.indexOf('data-testid="setup-surfaces"');
-    const rail = html.indexOf('<aside');
+    // The page's own rail: the first <aside> after the side nav (Base.astro's shell).
+    const rail = html.indexOf('<aside', html.indexOf('data-page-body'));
     expect(surfaces).toBeGreaterThan(plate);
     expect(rail).toBeGreaterThan(surfaces);
     expect(html.indexOf('id="paste"')).toBeGreaterThan(rail);
