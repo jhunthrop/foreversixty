@@ -47,6 +47,8 @@ export interface TopBarOptions {
   unread?: Partial<UnreadSummary>;
   /** The viewer already boosts the guild. */
   mine?: boolean;
+  /** The guild whose support the Boost control reads (default the fixture's Censored). */
+  guildId?: number;
 }
 
 /** Signs in the fixture viewer, an officer (or a member) of Censored, pointing at the hunter. */
@@ -89,7 +91,7 @@ export async function stubTopBar(page: Page, options: TopBarOptions = {}): Promi
     record(route);
     return json(route, { unread: 0 });
   });
-  await page.route(`**/v1/guilds/${TOPBAR_GUILD.id}/support`, (route) =>
+  await page.route(`**/v1/guilds/${options.guildId ?? TOPBAR_GUILD.id}/support`, (route) =>
     json(route, fixtureSupport(options.mine ?? false)),
   );
   await page.route('**/v1/guilds/search*', (route) => json(route, { rows: FIXTURE_GUILD_HITS }));
