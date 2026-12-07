@@ -68,6 +68,35 @@ func TestGuildSearchSuggestsGuildsByName(t *testing.T) {
 	}
 }
 
+// The top bar's typeahead draws a guild row from its crest (null: the faction's), faction,
+// verified member count and support level (top bar spec, section 9 item 6).
+func TestGuildSearchRowsCarryTheTypeaheadsFacts(t *testing.T) {
+	h := newHTTPHarness(t)
+	h.store.APIBaseURL = "https://api.foreversixty.gg"
+	crested := seedGuild(t, h.pool, "Crest Holders")
+	plain := seedGuild(t, h.pool, "Crest Seekers")
+	if _, err := h.pool.Exec(t.Context(), `update guilds set crest_key = 'guilds/1/crest-abc.webp', faction = 'horde',
+		support_level = 2 where id = $1`, crested); err != nil {
+		t.Fatal(err)
+	}
+	seedVerifiedMember(t, h, crested, seedUser(t, h.pool, "crest-a@example.com"), "cresta", "member")
+	seedVerifiedMember(t, h, crested, seedUser(t, h.pool, "crest-b@example.com"), "crestb", "officer")
+	seedCharacter(t, h.pool, crested, seedUser(t, h.pool, "crest-c@example.com"), "us/hardcore/crestc", "member", false)
+	h.actor = auth.Actor{}
+	hits := searchHits(t, h, url.Values{"q": {"crest"}})
+	if len(hits) != 2 {
+		t.Fatalf("hits %+v", hits)
+	}
+	c, p := hits[0], hits[1]
+	if c.CrestURL == nil || !strings.HasPrefix(*c.CrestURL, "https://api.foreversixty.gg/") || c.Faction == nil || *c.Faction != "horde" ||
+		c.Members != 2 || c.SupportLevel != 2 {
+		t.Fatalf("crested %+v", c)
+	}
+	if p.CrestURL != nil || p.Faction != nil || p.Members != 0 || p.SupportLevel != 0 {
+		t.Fatalf("plain %+v (id %d)", p, plain)
+	}
+}
+
 // The handler's row has exactly the contract fixture's keys.
 func TestGuildSearchMatchesItsFixture(t *testing.T) {
 	h := newHTTPHarness(t)

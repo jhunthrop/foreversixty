@@ -2113,12 +2113,16 @@ components:
           items:
             type: object
             title: GuildSearchRow
-            required: [name, region, ruleset, path]
+            required: [name, region, ruleset, path, crest_url, faction, members, support_level]
             properties:
               name: { type: string }
               region: { type: string }
               ruleset: { type: string }
               path: { type: string, description: "The guild page's site path, /guild/{region}/{ruleset}/{slug}" }
+              crest_url: { type: [string, "null"], description: "The guild's uploaded crest; null draws the faction's crest." }
+              faction: { type: [string, "null"], enum: [alliance, horde, null], description: "The guild's majority faction; null when unresolved." }
+              members: { type: integer, minimum: 0, description: "Verified member accounts." }
+              support_level: { type: integer, minimum: 0, maximum: 3, description: "The guild's support level; the typeahead draws the painted badge from level 1." }
     SimInput:
       type: object
       description: >-
@@ -8808,8 +8812,9 @@ paths:
         contains match on the guild's name over every guild that has a page (any guild the
         site knows); the text matches literally (% and _ are not wildcards). region and ruleset
         narrow it when given. At most 5 rows: names that start with the text first, then by
-        name. Each row is { name, region, ruleset, path }, path the guild page's site path
-        (/guild/{region}/{ruleset}/{slug}, the site's guildHref slug). rows is never null.
+        name. Each row is { name, region, ruleset, path, crest_url, faction, members, support_level },
+        path the guild page's site path (/guild/{region}/{ruleset}/{slug}, the site's guildHref
+        slug); the rest is what the top bar's typeahead draws. rows is never null.
       parameters:
         - { name: q, in: query, required: true, schema: { type: string, minLength: 3, maxLength: 40 }, description: "Trimmed first; 3 to 40 characters." }
         - { name: region, in: query, schema: { type: string, enum: [us, eu, kr, tw, cn] } }

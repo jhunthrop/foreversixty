@@ -1,6 +1,7 @@
 // api/internal/guilds/guild_search.go
 //
-// GET /v1/guilds/search: the guild lookup's "Did you mean" for a stranger. Public, behind the
+// GET /v1/guilds/search: the guild lookup's "Did you mean" for a stranger, and the top bar's
+// Guilds group (design/specs/2026-12-07-top-bar.md section 4.2). Public, behind the
 // router's per-client limit like every other public guild read: a case-insensitive contains
 // match on the guild name over every guild that has a page (any guilds row), prefix matches
 // first, then by name, at most guildSearchLimit rows.
@@ -29,12 +30,18 @@ const (
 	guildSearchCacheSeconds = 60
 )
 
-// GuildSearchHit is one "Did you mean" row: the guild and its page's site path (GuildPagePath).
+// GuildSearchHit is one "Did you mean" row: the guild and its page's site path (GuildPagePath),
+// and what the top bar's typeahead draws: the crest (null: the faction's), the faction (null
+// unresolved), the verified member count and the support level, 0 to 3.
 type GuildSearchHit struct {
-	Name    string `json:"name"`
-	Region  string `json:"region"`
-	Ruleset string `json:"ruleset"`
-	Path    string `json:"path"`
+	Name         string  `json:"name"`
+	Region       string  `json:"region"`
+	Ruleset      string  `json:"ruleset"`
+	Path         string  `json:"path"`
+	CrestURL     *string `json:"crest_url"`
+	Faction      *string `json:"faction"`
+	Members      int     `json:"members"`
+	SupportLevel int     `json:"support_level"`
 }
 
 // GuildSearch is a validated search: Text trimmed, Region and Ruleset empty or valid.
@@ -48,7 +55,8 @@ var likeEscaper = strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`)
 // searchGuildsSQL: a contains match on lower(name), the realm filters when given, prefix
 // matches first, then name, region and ruleset for a stable order.
 const searchGuildsSQL = `
-select g.name, g.region, g.ruleset
+select g.id, g.name, g.region, g.ruleset, g.crest_key, g.faction, g.support_level,
+       (select count(*) from guild_members m where m.guild_id = g.id and m.verified_at is not null)
 from guilds g
 where lower(g.name) like '%' || lower($1) || '%'
   and ($2 = '' or g.region = $2)
@@ -66,10 +74,12 @@ func (s *Store) SearchGuilds(ctx context.Context, q GuildSearch) ([]GuildSearchH
 	hits := []GuildSearchHit{}
 	for rows.Next() {
 		var g Guild
-		if err := rows.Scan(&g.Name, &g.Region, &g.Ruleset); err != nil {
+		var members int
+		if err := rows.Scan(&g.ID, &g.Name, &g.Region, &g.Ruleset, &g.CrestKey, &g.Faction, &g.SupportLevel, &members); err != nil {
 			return nil, fmt.Errorf("guilds: search: %w", err)
 		}
-		hits = append(hits, GuildSearchHit{Name: g.Name, Region: g.Region, Ruleset: g.Ruleset, Path: GuildPagePath(g)})
+		hits = append(hits, GuildSearchHit{Name: g.Name, Region: g.Region, Ruleset: g.Ruleset, Path: GuildPagePath(g),
+			CrestURL: CrestURL(s.APIBaseURL, g.ID, g.CrestKey), Faction: g.Faction, Members: members, SupportLevel: g.SupportLevel})
 	}
 	return hits, rows.Err()
 }
