@@ -49,6 +49,14 @@ var (
 	ErrUnknownMailToken = errors.New("lfg: unknown unsubscribe token")
 )
 
+// ErrInviteMismatch is an invite to a character who could never join the guild: Field names the
+// first realm fact they do not share ("region", "ruleset" or "faction").
+type ErrInviteMismatch struct{ Field string }
+
+func (e ErrInviteMismatch) Error() string {
+	return "lfg: the character's " + e.Field + " is not the guild's"
+}
+
 // Input is the editor's body for PUT .../lfg.
 type Input struct {
 	Role         string          `json:"role"`

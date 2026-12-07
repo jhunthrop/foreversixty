@@ -55,8 +55,6 @@
   const wanted = $derived(wantedChips(guild.wanted));
   const faction = $derived(guild.faction === 'alliance' || guild.faction === 'horde' ? guild.faction : null);
   const style = $derived(playStyleLabel(guild.play_style));
-  /** "· Semi-hardcore", kept on one line; the line breaks before it, never inside it. */
-  const styleTail = $derived(style === null ? '' : `· ${style}`);
   const members = $derived(`${guild.members} ${guild.members === 1 ? 'member' : 'members'}`);
   const mark = $derived(guildMarkSrc({ crest_url: guild.crest_url, faction }));
   const facts = $derived(
@@ -103,9 +101,13 @@
       <div class="font-title text-cream text-[18px] leading-[22px] [overflow-wrap:anywhere]">
         {guild.name}
       </div>
-      <div class="text-muted mt-0.5 text-[13px] leading-[18px]">
-        <span class="inline-block whitespace-nowrap">{members}</span>
-        {#if style}<span class="inline-block whitespace-nowrap">{styleTail}</span>{/if}
+      <!-- Each fact keeps its leading dot; the line's own start clips it, so a wrapped line never
+           opens on a separator. -->
+      <div class="guild-card-meta text-muted mt-0.5 text-[13px] leading-[18px]">
+        <span class="guild-card-meta-items">
+          <span>{members}</span>
+          {#if style}<span>{style}</span>{/if}
+        </span>
       </div>
     </div>
     {#if badge !== null}
@@ -171,6 +173,24 @@
   }
   .guild-card:hover .font-title {
     text-decoration: underline;
+  }
+  .guild-card-meta {
+    overflow: hidden;
+  }
+  .guild-card-meta-items {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -14px;
+  }
+  .guild-card-meta-items > span {
+    position: relative;
+    padding-left: 14px;
+    white-space: nowrap;
+  }
+  .guild-card-meta-items > span::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
   }
   .guild-card-header {
     border-radius: calc(var(--radius-plate) - 1px) calc(var(--radius-plate) - 1px) 0 0;

@@ -2,7 +2,7 @@
 <!-- Private checks (web layout spec 2026-11-05 §7.3): one open Row per check, a round mark for its
      state (done, to do, missing) and, on a check that is not done, a link to its fix. The member's
      pre-raid list, later "Before you raid" on the character page. A row with a fix is not itself a
-     link: the fix is the row's one action (Row's href xor action rule). -->
+     link: the fix is the row's one action (Row's href xor action rule). An empty sub draws no sub-line. -->
 <script lang="ts">
   import { LINK } from '../../lib/ui/primitives';
   import { MARK, type MarkTone } from '../../lib/ui/cells';
@@ -27,7 +27,7 @@
   {#each items as item (item.key)}
     <Row
       title={item.title}
-      sub={item.sub}
+      sub={item.sub === '' ? undefined : item.sub}
       open
       testid={testid === undefined ? undefined : `${testid}-${item.key}`}
     >

@@ -216,6 +216,8 @@ type NextRaidCounts struct {
 	DPS     int `json:"dps"`
 	Melee   int `json:"melee"`
 	Ranged  int `json:"ranged"`
+	// Maybe counts the Maybe answers, outside the band count.
+	Maybe int `json:"maybe"`
 }
 
 // NextRaidOwn is the viewer's own sign-up for the next raid.
@@ -593,6 +595,7 @@ func (s *Store) nextRaidView(ctx context.Context, guildID, viewerID int64, heade
 		StartsAt: raid.StartsAt.UTC(), Status: raid.Status, Size: zone.Size, GuildTimezone: vc.timezone,
 		Counts: NextRaidCounts{
 			In: c.In, Late: c.Late, Tanks: c.Tanks, Healers: c.Healers, DPS: c.DPS, Melee: c.Melee, Ranged: c.Ranged,
+			Maybe: c.Maybe,
 		},
 		Own: ownSignup(signups, vc, headerKey),
 	}, nil

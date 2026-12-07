@@ -5,10 +5,15 @@ import {
   draftOf,
   emailSwitch,
   inputOf,
+  invitableFrom,
+  inviteMismatch,
   inviteRefusal,
   listingPath,
+  mismatchLine,
   nightsHours,
   parseLine,
+  type InviteGuild,
+  type LfgCharacter,
 } from './lfg';
 
 describe('Looking for guild filters', () => {
@@ -79,6 +84,47 @@ describe('listing editor', () => {
   });
 });
 
+describe('invite to apply across realms', () => {
+  const horde: InviteGuild = {
+    guild_id: 2,
+    name: 'Olympus XXVII',
+    region: 'us',
+    ruleset: 'pvp',
+    faction: 'horde',
+  };
+  const solenne: LfgCharacter = {
+    key: 'us/pvp/solenne',
+    name: 'Solenne',
+    class: 'paladin',
+    spec: 'paladin-holy',
+    level: 60,
+    faction: 'alliance',
+    region: 'us',
+    ruleset: 'pvp',
+    path: '/character/us/pvp/solenne',
+    item_level: 66,
+  };
+
+  it('offers only the guilds the character could join', () => {
+    const alliance = { ...horde, guild_id: 3, faction: 'alliance' as const };
+    expect(invitableFrom([horde, alliance], solenne)).toEqual([alliance]);
+    expect(invitableFrom([{ ...horde, faction: null }], solenne)).toHaveLength(1);
+    expect(inviteMismatch(horde, { ...solenne, faction: null })).toBeNull();
+  });
+
+  it('names the first fact they do not share, region then ruleset then faction', () => {
+    expect(mismatchLine(horde, solenne)).toBe('Solenne is Alliance; your guild is Horde.');
+    expect(mismatchLine(horde, { ...solenne, region: 'eu' })).toBe(
+      'Solenne plays in EU; your guild is in US.',
+    );
+    expect(inviteMismatch(horde, { ...solenne, ruleset: 'normal' })).toBe('ruleset');
+    expect(mismatchLine(horde, { ...solenne, faction: 'horde' })).toBeNull();
+    expect(inviteRefusal('invite_mismatch', { guild: horde, character: solenne }).line).toBe(
+      'Solenne is Alliance; your guild is Horde.',
+    );
+  });
+});
+
 describe('words', () => {
   it('words the invite refusals and recency', () => {
     expect(inviteRefusal('already_invited')).toEqual({
@@ -90,6 +136,10 @@ describe('words', () => {
       invited: false,
     });
     expect(inviteRefusal('boom').invited).toBe(false);
+    expect(inviteRefusal('invite_mismatch')).toEqual({
+      line: 'They could never join your guild.',
+      invited: false,
+    });
     const now = new Date('2026-12-09T12:00:00Z');
     expect(activeLine('2026-12-09T08:00:00Z', now)).toBe('Active today');
     expect(activeLine('2026-12-08T08:00:00Z', now)).toBe('Active yesterday');

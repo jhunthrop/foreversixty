@@ -39,6 +39,9 @@ describe('standingFacts', () => {
 
   it('counts nights before the guild logs raids, and leaves out a place with no peers', () => {
     const guild = { id: 2, name: 'G', verified: true, attendance: { present: 1, nights: 2 } };
+    expect(
+      standingFacts({ ...STANDING, spec: 'Marksmanship', class: 'hunter' }, undefined, undefined),
+    ).toEqual([{ n: '#2', text: 'of 4 guild Marksmanship Hunters by item level' }]);
     expect(standingFacts({ ...STANDING, same_spec_count: 1 }, guild, undefined)).toEqual([
       { n: '1', text: 'of 2 raid nights attended' },
     ]);

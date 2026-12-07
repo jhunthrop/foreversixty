@@ -25,6 +25,7 @@ export interface ChecklistRow {
   key: ChecklistItem['key'];
   tone: MarkTone;
   title: string;
+  /** Empty when the title and the mark say it all: no sub-line restates them. */
   sub: string;
   fix: { label: string; href: string } | null;
 }
@@ -41,7 +42,7 @@ function levelRow(item: ChecklistItem, zone: string): ChecklistRow {
       key: item.key,
       tone: 'ok',
       title: `Level ${need}`,
-      sub: `You are level ${item.level ?? need}.`,
+      sub: '',
       fix: null,
     };
   const sub = item.level === undefined ? 'Your level is not on file yet.' : `You are level ${item.level}.`;
@@ -54,8 +55,7 @@ function questAttunementRow(item: ChecklistItem, zone: string): ChecklistRow {
   const reward = item.key_item?.name;
   const title = `Attuned to ${zone}`;
   if (item.state === 'ok') {
-    const sub =
-      reward === undefined ? 'Attunement chain done.' : `Attunement chain done. Keep the ${reward} on you.`;
+    const sub = reward === undefined ? '' : `Keep the ${reward} on you.`;
     return { key: item.key, tone: 'ok', title, sub, fix: null };
   }
   const keep = reward === undefined ? '' : ` and keep the ${reward} in your bags`;
@@ -110,7 +110,7 @@ function fireResistanceRow(item: ChecklistItem): ChecklistRow {
     key: item.key,
     tone: 'ok',
     title: `Fire resistance ${item.resistance ?? 0}`,
-    sub: 'From your gear and buffs when you last synced.',
+    sub: '',
     fix: null,
   };
 }
@@ -121,7 +121,7 @@ function gearRow(item: ChecklistItem, bis: string | null): ChecklistRow {
       key: item.key,
       tone: 'ok',
       title: 'Best in slot',
-      sub: 'Every slot is your best in slot.',
+      sub: '',
       fix: null,
     };
   const upgrades = item.upgrades ?? item.slots?.length ?? 0;
@@ -130,7 +130,7 @@ function gearRow(item: ChecklistItem, bis: string | null): ChecklistRow {
     key: item.key,
     tone: 'warn',
     title: `${counted(upgrades, 'slot')} ${upgrades === 1 ? 'is' : 'are'} not best in slot`,
-    sub: slots.length > 0 ? `${listWords(slots.map(slotWord))}.` : 'The BiS list shows the swaps.',
+    sub: slots.length > 0 ? `${listWords(slots.map(slotWord))}.` : '',
     fix: bis === null ? null : { label: 'Fix in the BiS list', href: bis },
   };
 }

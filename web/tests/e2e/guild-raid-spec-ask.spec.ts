@@ -28,8 +28,9 @@ test.use({ timezoneId: CHICAGO });
 
 const SIGNUP_PUTS = /signups\/us\/pvp\/zulmara$/;
 const PHONE = { width: 360, height: 800 };
-/** Raid comp spec 3.2: a phone strip row is at most 180 px. */
-const PHONE_ROW_MAX = 180;
+/** Raid comp spec 3.2, raised for the spec picker's own full-width line (persona gate
+ *  2026-12-06 r2 M5): a phone strip row is at most 230 px. */
+const PHONE_ROW_MAX = 230;
 /** Raid comp spec 3.2 (amended 2026-11-05, guild round 2): below 768 the spec face shows the spec
  *  alone, so the Who line carries the role; from 768 the face carries it and the Who line does not. */
 const WIDE_FROM = 768;

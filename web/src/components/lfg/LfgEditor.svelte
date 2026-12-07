@@ -187,7 +187,7 @@
         <label class={FIELD_LABEL} for="lfg-edit-end">Until</label>
         <Select id="lfg-edit-end" size="compact" options={hourOptions} bind:value={draft.end} />
       </div>
-      <p class="text-muted pb-2 text-[13px]">Your time ({tz}). Guilds see it in theirs.</p>
+      <p class="text-muted pb-2 text-[13px]">Your time ({tz})</p>
     </div>
     <Field
       id="lfg-edit-note"

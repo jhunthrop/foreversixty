@@ -70,6 +70,8 @@ describe('reply speed', () => {
     expect(replySpeedLine(6)).toBe('Usually replies within 6 hours');
     expect(replySpeedLine(1)).toBe('Usually replies within 1 hour');
     expect(replySpeedLine(60)).toBe('Usually replies within 3 days');
+    expect(replySpeedLine(40)).toBe('Usually replies within 2 days');
+    expect(replySpeedLine(23)).toBe('Usually replies within 23 hours');
     expect(replySpeedLine(null)).toBe('');
   });
 });

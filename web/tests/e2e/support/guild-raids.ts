@@ -334,6 +334,7 @@ function counts(
     late: n('late'),
     bench: n('bench'),
     out: n('out'),
+    maybe: n('maybe'),
     tanks: inGroup('tank'),
     healers: inGroup('healer'),
     dps: inGroup('melee') + inGroup('ranged'),

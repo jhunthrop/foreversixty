@@ -163,3 +163,35 @@ func TestInviteRules(t *testing.T) {
 		t.Fatalf("invite_from: %+v", got.InviteFrom)
 	}
 }
+
+func TestInviteRefusesACharacterWhoCouldNeverJoin(t *testing.T) {
+	h := newHarness(t)
+	officer := h.user("")
+	g := h.guild("Censored", 2, officer)
+	cases := []struct {
+		region, ruleset, faction, field string
+	}{
+		{"us", "normal", "alliance", "faction"},
+		{"us", "hardcore", "horde", "ruleset"},
+		{"eu", "normal", "horde", "region"},
+	}
+	for _, c := range cases {
+		p := h.user("")
+		key := c.region + "/" + c.ruleset + "/solenne"
+		h.exec(`insert into characters (key, region, ruleset, name, class, user_id, level, faction)
+			values ($1, $2, $3, 'solenne', 'priest', $4, 60, $5)`, key, c.region, c.ruleset, p, c.faction)
+		h.list(p, key, healer())
+		w := h.call("POST", fmt.Sprintf("/v1/guilds/%d/lfg-invites", g), officer, map[string]string{"character_key": key})
+		if w.Code != http.StatusUnprocessableEntity || !strings.Contains(w.Body.String(), `"invite_mismatch"`) ||
+			!strings.Contains(w.Body.String(), `"field":"`+c.field+`"`) {
+			t.Fatalf("%s: %d %s", key, w.Code, w.Body)
+		}
+	}
+	if len(h.events.sent) != 0 {
+		t.Fatalf("a refused invite told the player: %+v", h.events.sent)
+	}
+	got := h.directoryPage("", officer).InviteFrom
+	if len(got) != 1 || got[0].Region != "us" || got[0].Ruleset != "normal" || got[0].Faction == nil || *got[0].Faction != "horde" {
+		t.Fatalf("invite_from realm: %+v", got)
+	}
+}

@@ -4,6 +4,7 @@
 // an officer's invite to apply. The directory's filters are the Recruiting guilds filters (one
 // URL shape, lib/guild/directory.ts) without loot rules; the viewer's zone rides every read, so
 // availability comes back in the viewer's own clock. Values mirror api/internal/lfg.
+import { rulesetLabel } from './characters';
 import { API_BASE_URL } from './planner/config';
 import { clock, viewerZone } from './dates';
 import { call } from './guild/api';
@@ -56,6 +57,10 @@ export interface LfgPlayer {
 export interface InviteGuild {
   guild_id: number;
   name: string;
+  region: string;
+  ruleset: string;
+  /** Null when the guild's faction is unknown; it then never refuses a character. */
+  faction: 'alliance' | 'horde' | null;
 }
 
 export interface LfgPage {
@@ -160,8 +165,56 @@ export const INVITES_PER_DAY = 20;
 export const INVITE_REPEAT_DAYS = 30;
 
 /** What an invite's refusal says, by the API's code, and whether the player stands invited. */
-export function inviteRefusal(code: string): { line: string; invited: boolean } {
+export type InviteMismatch = 'region' | 'ruleset' | 'faction';
+
+/**
+ * The first realm fact the character does not share with the guild, the API's invite_mismatch
+ * rule: region, then ruleset, then faction (an unknown faction on either side never refuses).
+ */
+export function inviteMismatch(guild: InviteGuild, character: LfgCharacter): InviteMismatch | null {
+  if (guild.region !== character.region) return 'region';
+  if (guild.ruleset !== character.ruleset) return 'ruleset';
+  if (guild.faction !== null && character.faction !== null && guild.faction !== character.faction) {
+    return 'faction';
+  }
+  return null;
+}
+
+/** The guilds of the officer's that this character could join, the ones an invite can come from. */
+export function invitableFrom(guilds: readonly InviteGuild[], character: LfgCharacter): InviteGuild[] {
+  return guilds.filter((g) => inviteMismatch(g, character) === null);
+}
+
+const FACTION_NAMES = { alliance: 'Alliance', horde: 'Horde' } as const;
+
+/** Why the character could never join the guild: "Solenne is Alliance; your guild is Horde." */
+export function mismatchLine(guild: InviteGuild, character: LfgCharacter): string | null {
+  const who = character.name;
+  switch (inviteMismatch(guild, character)) {
+    case 'region':
+      return `${who} plays in ${character.region.toUpperCase()}; your guild is in ${guild.region.toUpperCase()}.`;
+    case 'ruleset':
+      return `${who} plays ${rulesetLabel(character.ruleset)}; your guild plays ${rulesetLabel(guild.ruleset)}.`;
+    case 'faction':
+      return character.faction === null || guild.faction === null
+        ? null
+        : `${who} is ${FACTION_NAMES[character.faction]}; your guild is ${FACTION_NAMES[guild.faction]}.`;
+    default:
+      return null;
+  }
+}
+
+/** The invite's answer line; `about` words invite_mismatch with the character and the guild. */
+export function inviteRefusal(
+  code: string,
+  about?: { guild: InviteGuild; character: LfgCharacter },
+): { line: string; invited: boolean } {
   switch (code) {
+    case 'invite_mismatch':
+      return {
+        line: (about && mismatchLine(about.guild, about.character)) ?? 'They could never join your guild.',
+        invited: false,
+      };
     case 'already_invited':
       return {
         line: `Already invited. Your guild can invite them again ${INVITE_REPEAT_DAYS} days after the last one.`,

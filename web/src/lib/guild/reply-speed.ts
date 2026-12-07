@@ -4,8 +4,8 @@
 // as one line. The recruiting card and the directory's guild cards read it from here.
 import { counted } from '../plural';
 
-/** Under this many hours the line counts hours, else days. */
-const HOURS_LIMIT = 48;
+/** Under a day the line counts hours; players count anything longer in days. */
+const HOURS_LIMIT = 24;
 const HOURS_PER_DAY = 24;
 
 /** "Usually replies within 6 hours", "within 3 days"; "" with no figure. */

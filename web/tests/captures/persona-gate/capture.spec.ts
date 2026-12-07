@@ -13,7 +13,11 @@ import {
   VIEWER_OFFICER,
 } from '../../../src/fixtures/guild/mock-guild';
 import { buildMockLootNights } from '../../../src/fixtures/guild/mock-loot-council';
-import { buildMockOfficerApplications, buildMockRecruitCard } from '../../../src/fixtures/guild/mock-recruit';
+import {
+  buildMockOfficerApplications,
+  buildMockProfile,
+  buildMockRecruitCard,
+} from '../../../src/fixtures/guild/mock-recruit';
 import { stubRecruit } from '../../e2e/support/guild-recruit';
 import {
   MEMBER_ALT,
@@ -34,6 +38,8 @@ const PAIR = [1440, 390] as const;
 const WIDE = [1440, 390, 2000] as const;
 const DEAD_API = '**/127.0.0.1:9/**';
 const VIEWPORT_HEIGHT = 1000;
+/** A laptop screen: the viewport-only shots show what sits above the fold. */
+const LAPTOP_HEIGHT = 900;
 const TALL_NAV_HEIGHT = 1400;
 const LOAD_MS = 30_000;
 const SETTLE_LONG_MS = 1200;
@@ -97,18 +103,21 @@ const FEED_ROWS = [
   ),
 ];
 
-const topGuild = (rank: number, name: string, value: number) => ({
+/** The first tier's boss table holds Onyxia only, so every guild on the board is 1/1; the
+ *  kill dates tell them apart (Olympus XXVII's last kill was Sun 20 Dec, 9 pm Chicago). */
+const topGuild = (rank: number, name: string, foughtAt: string) => ({
   rank,
   guild: { name, ruleset: 'pvp', region: 'us' },
-  value,
-  fought_at: '2026-12-22T04:00:00Z',
+  value: 1,
+  bosses_total: 1,
+  fought_at: foughtAt,
 });
 const TOP_GUILDS = [
-  topGuild(1, 'Stoneward Collective', 3),
-  topGuild(2, 'Cinderfall Assembly', 3),
-  topGuild(3, 'Hollow Oak Chapter', 2),
-  topGuild(4, 'Olympus XXVII', 1),
-  topGuild(5, 'Dunmere Reavers', 1),
+  topGuild(1, 'Stoneward Collective', '2026-12-11T03:40:00Z'),
+  topGuild(2, 'Cinderfall Assembly', '2026-12-12T04:15:00Z'),
+  topGuild(3, 'Hollow Oak Chapter', '2026-12-14T03:05:00Z'),
+  topGuild(4, 'Olympus XXVII', '2026-12-21T03:10:00Z'),
+  topGuild(5, 'Dunmere Reavers', '2026-12-22T04:20:00Z'),
 ];
 
 type Who = Fx | null;
@@ -169,11 +178,34 @@ async function guildScene(page: Page, scene: Scene, stub: RaidStub | null): Prom
     const guild = scene.guildDressing
       ? { ...home.guild, support_level: 2, header_url: fx.HEADER_ART, tag: 'OLY' }
       : home.guild;
-    return route.fulfill(envelope({ ...home, guild }));
+    // The member's needs read the same gear as the overview's checklist.
+    const standing =
+      scene.who === 'member' && home.standing != null
+        ? { ...home.standing, needs_before_next_raid: fx.MEMBER_NEEDS }
+        : home.standing;
+    return route.fulfill(envelope({ ...home, guild, standing }));
   });
+  await page.route(/\/v1\/home\?/, (route) => route.fulfill(envelope(fx.homeAnswer())));
   await page.route('**/v1/guilds/us/pvp/olympus-xxvii', (route) =>
     route.fulfill(envelope(buildMockGuildPage())),
   );
+}
+
+/** The member's own week: her profile and the two Onyxia nights matched to guild raids. */
+async function memberWeekReads(page: Page, stub: RaidStub): Promise<void> {
+  await page.route(`**/v1/guilds/${fx.GUILD_ID}/members/me/profile`, (route) =>
+    route.fulfill(envelope(fx.memberProfile(buildMockProfile(VIEWER_MEMBER)))),
+  );
+  await page.route(new RegExp(`/v1/guilds/${fx.GUILD_ID}/raids(\\?.*)?$`), (route) =>
+    route.request().method() === 'GET'
+      ? route.fulfill(envelope(fx.withPastRaidIds(stub.raidsPage())))
+      : route.fallback(),
+  );
+  for (const id of fx.PAST_RAID_IDS) {
+    await page.route(`**/v1/guilds/${fx.GUILD_ID}/raids/${id}`, (route) =>
+      route.fulfill(envelope(fx.pastNight(stub.view(ONYXIA_ID), id))),
+    );
+  }
 }
 
 /** The reads the overview and the applications page make beyond the raids stub's own. */
@@ -240,13 +272,21 @@ eachWidth('home signed out', PAIR, async (page, width) => {
 async function directoryScene(page: Page): Promise<void> {
   // An unguilded viewer: a guild member's /guild opens their own guild instead of the directory.
   await base(page, { who: null, me: fx.meUnguilded() });
-  await page.route('**/v1/guilds/recruiting*', (route) => route.fulfill(envelope(fx.directory())));
+  await page.route('**/v1/guilds/recruiting*', (route) =>
+    route.fulfill(envelope(fx.directory(new URL(route.request().url()).searchParams.get('class') ?? ''))),
+  );
 }
 
 eachWidth('guilds directory', WIDE, async (page, width) => {
   await directoryScene(page);
   await open(page, width, '/guild');
   await shot(page, 'guilds-directory', width);
+});
+
+test('guilds directory above the fold @1440', async ({ page }) => {
+  await directoryScene(page);
+  await open(page, 1440, '/guild', LAPTOP_HEIGHT);
+  await shot(page, 'guilds-directory-viewport', 1440, false);
 });
 
 eachWidth('guilds directory filtered', [1440, 390], async (page, width) => {
@@ -267,7 +307,8 @@ eachWidth('guilds directory filter sheet', [390], async (page, width) => {
 
 async function lfgScene(page: Page, listed: boolean, officer = false): Promise<void> {
   await base(page, { who: null, me: officer ? fx.meFor('officer') : fx.meUnguilded() });
-  await page.route('**/v1/lfg*', (route) => route.fulfill(envelope(fx.lfgPage(officer))));
+  // Solenne's own card shows once she is listed, and to an officer browsing the players.
+  await page.route('**/v1/lfg*', (route) => route.fulfill(envelope(fx.lfgPage(officer, listed || officer))));
   await page.route('**/v1/me/lfg', (route) => route.fulfill(envelope(fx.myLfg(listed))));
 }
 
@@ -323,6 +364,7 @@ async function memberGuild(
   await overlayMe(page, scene);
   await guildScene(page, scene, stub);
   await overviewReads(page, who);
+  if (who === 'member') await memberWeekReads(page, stub);
 }
 
 eachWidth('guild overview', PAIR, async (page, width) => {
@@ -336,6 +378,13 @@ eachWidth('guild support tab, member who has not boosted', PAIR, async (page, wi
   await open(page, width, `${fx.GUILD_URL}#support`);
   await page.getByTestId('guild-support').waitFor({ timeout: LOAD_MS });
   await shot(page, 'guild-support-not-boosted', width);
+});
+
+test('guild support tab above the fold @390', async ({ page }) => {
+  await memberGuild(page, 'member', fx.supportView(null));
+  await open(page, 390, `${fx.GUILD_URL}#support`);
+  await page.getByTestId('guild-support').scrollIntoViewIfNeeded();
+  await shot(page, 'guild-support-viewport', 390, false);
 });
 
 eachWidth('guild support tab, member who stopped boosting', PAIR, async (page, width) => {
@@ -360,6 +409,26 @@ eachWidth('guild analytics tab, officer', PAIR, async (page, width) => {
   await open(page, width, `${fx.GUILD_URL}#analytics`);
   await page.getByTestId('guild-analytics').waitFor({ timeout: LOAD_MS });
   await shot(page, 'guild-analytics', width);
+});
+
+/** The chart's day tooltip, opened by the pointer and then by the keyboard (Tab, Arrow keys). */
+test('guild analytics tooltip by hover and keyboard @1440', async ({ page }) => {
+  await memberGuild(page, 'officer');
+  await page.route(`**/v1/guilds/${fx.GUILD_ID}/analytics`, (route) =>
+    route.fulfill(envelope(fx.analytics())),
+  );
+  await open(page, 1440, `${fx.GUILD_URL}#analytics`);
+  const bars = page.getByTestId('guild-analytics-bar');
+  await bars.nth(24).hover();
+  await page.getByTestId('guild-analytics-tip').waitFor({ timeout: LOAD_MS });
+  await page.getByTestId('guild-analytics').scrollIntoViewIfNeeded();
+  await shot(page, 'guild-analytics-tip-hover', 1440, false);
+  await page.mouse.move(0, 0);
+  await bars.first().focus();
+  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowLeft');
+  await page.getByTestId('guild-analytics-tip').waitFor({ timeout: LOAD_MS });
+  await shot(page, 'guild-analytics-tip-keyboard', 1440, false);
 });
 
 eachWidth('guild applications with a message thread, officer', PAIR, async (page, width) => {
@@ -411,6 +480,13 @@ eachWidth('signed-in nav with guild section and support card', [1440], async (pa
   await open(page, width, '/', TALL_NAV_HEIGHT);
   await page.getByTestId('nav-support').waitFor({ timeout: LOAD_MS });
   await shot(page, 'nav-signed-in', width);
+});
+
+test('signed-in nav on a laptop screen @1440', async ({ page }) => {
+  await memberGuild(page);
+  await open(page, 1440, '/', LAPTOP_HEIGHT);
+  await page.getByTestId('nav-support').waitFor({ timeout: LOAD_MS });
+  await shot(page, 'nav-signed-in-viewport', 1440, false);
 });
 
 test('phone nav sheet open @390', async ({ page }) => {

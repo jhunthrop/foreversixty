@@ -15,6 +15,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/engine"
+	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/metrics"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 )
@@ -384,7 +385,7 @@ func TestGuildRankingsRankSpeedExecutionAndProgress(t *testing.T) {
 		Rows []GuildRow `json:"rows"`
 	}
 	h.data(h.get("/v1/rankings/guilds?kind=progress&phase=raids-1"), &out)
-	if len(out.Rows) != 1 || out.Rows[0].Kills != 1 {
+	if len(out.Rows) != 1 || out.Rows[0].Kills != 1 || out.Rows[0].BossesTotal != guilds.FirstTierBossCount() {
 		t.Fatalf("progress rows = %+v", out.Rows)
 	}
 	res := h.get("/v1/rankings/guilds?kind=speed")

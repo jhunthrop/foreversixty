@@ -60,7 +60,11 @@ func characterKey(r *http.Request) (string, bool) {
 
 func (s *Service) fail(w http.ResponseWriter, r *http.Request, op string, err error) {
 	var bad ErrInvalid
+	var mismatch ErrInviteMismatch
 	switch {
+	case errors.As(err, &mismatch):
+		httpx.WriteError(w, r, http.StatusUnprocessableEntity, "invite_mismatch",
+			"that character could never join your guild", map[string]string{"field": mismatch.Field})
 	case errors.As(err, &bad):
 		httpx.WriteError(w, r, http.StatusUnprocessableEntity, "invalid", "that is not a valid "+bad.Field,
 			map[string]string{bad.Field: bad.Rule})

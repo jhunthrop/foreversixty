@@ -17,9 +17,7 @@ function standing(overrides: Partial<GuildHomeStanding> = {}): GuildHomeStanding
 
 describe('standingSentence', () => {
   it('ranks by item level among same-spec peers', () => {
-    expect(standingSentence(standing())).toBe(
-      '2 of 3 Marksmanship Hunters this week by item level (66 ilvl)',
-    );
+    expect(standingSentence(standing())).toBe('2 of 3 Marksmanship Hunters this week by item level, 66');
   });
 
   it('says nothing when there is exactly one ranked peer: no "the only" gloss', () => {
@@ -28,7 +26,7 @@ describe('standingSentence', () => {
 
   it('prints the spec as a player says it, never the camel-cased export name', () => {
     expect(standingSentence(standing({ spec: 'BeastMastery', same_spec_count: 2 }))).toBe(
-      '2 of 2 Beast Mastery Hunters this week by item level (66 ilvl)',
+      '2 of 2 Beast Mastery Hunters this week by item level, 66',
     );
   });
 

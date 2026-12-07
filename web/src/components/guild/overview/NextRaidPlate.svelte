@@ -1,7 +1,8 @@
 <!-- web/src/components/guild/overview/NextRaidPlate.svelte -->
 <!-- Next raid (batch 3 mock), a panel: the raid's Row (its icon, the guild's time and the viewer's own,
      the countdown), then the viewer's own Row (`you`: RaidBandLine's row, which writes the same sign-up
-     the Discord buttons write). Officers also get the In, Late, Bench and Not signed figures and the
+     the Discord buttons write). Officers also get the In, Late, Bench, Maybe (once answered) and Not
+     signed figures and the
      planner link. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
@@ -43,6 +44,9 @@
       <Figure value={String(raid.counts.in)} label="In" tone="kill" />
       <Figure value={String(raid.counts.late)} label="Late" tone="gold" />
       <Figure value={String(raid.counts.bench)} label="Bench" />
+      {#if (raid.counts.maybe ?? 0) > 0}
+        <Figure value={String(raid.counts.maybe)} label="Maybe" />
+      {/if}
       <Figure
         value={String(raid.not_signed_raiders?.length ?? raid.not_signed.length)}
         label="Not signed"

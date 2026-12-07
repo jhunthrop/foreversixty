@@ -15,8 +15,6 @@
     TOP_LEVEL_BOOSTS,
     levelNumeral,
   } from '../../lib/support';
-  import { UI_ICONS } from '../../lib/ui/ui-icons';
-  import Icon from '../ui/Icon.svelte';
   import type { SupportView } from '../../lib/support-api';
   import EmptyState from '../ui/EmptyState.svelte';
   import Plate from '../ui/Plate.svelte';
@@ -26,6 +24,7 @@
   import SupportBadge from './SupportBadge.svelte';
   import SupportControls, { type SupportCharacter } from './SupportControls.svelte';
   import SupportLevels from './SupportLevels.svelte';
+  import SupportPerks from './SupportPerks.svelte';
 
   let {
     guildId,
@@ -65,16 +64,7 @@
       </Plate>
     </Section>
     <Section title="Yours from your first boost" boxed>
-      <div class="flex items-start gap-3 py-2">
-        <SupportBadge level={1} size={28} />
-        <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[14px]" data-testid="support-perks-all">
-          {#each SUPPORT.perks.all ?? [] as perk (perk)}
-            <li class="flex items-start gap-[9px]">
-              <span class="text-gain mt-[3px]"><Icon icon={UI_ICONS.check} size={16} /></span>{perk}
-            </li>
-          {/each}
-        </ul>
-      </div>
+      <SupportPerks />
     </Section>
   </div>
 

@@ -30,6 +30,8 @@ describe('floor', () => {
     const bis = buildFloor(inputs).find((row) => row.id === 'floor:bis:warrior-fury');
     expect(bis?.segments.map((s) => s.text).join('')).toBe('Best in slot refreshed for Fury Warrior');
     expect(bis?.spec).toBe('warrior-fury');
+    expect(bis?.crest).toBe('warrior');
+    expect(buildFloor(inputs).find((row) => row.id === 'floor:guide:warrior-fury')?.crest).toBe('warrior');
   });
 
   it('tags a BiS refresh Best in slot, the same tag the API gives a bis_change row', () => {

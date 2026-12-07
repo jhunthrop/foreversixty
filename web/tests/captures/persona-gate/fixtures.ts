@@ -5,11 +5,19 @@
 import { GUILD, GUILD_ID } from '../../../src/fixtures/guild/mock-guild';
 import type { GuildAnalytics } from '../../../src/lib/guild/analytics';
 import type { Directory, DirectoryGuild } from '../../../src/lib/guild/directory';
-import type { ApplicationThread } from '../../../src/lib/guild/recruit-api';
+import type { GuildRaidView, GuildRaidsPage } from '../../../src/lib/guild/api';
 import type { GuildChecklist, GuildOfficerActions } from '../../../src/lib/guild/overview-api';
-import type { OfficerApplications, RecruitCard } from '../../../src/lib/guild/recruit-api';
+import type {
+  ApplicationThread,
+  MemberProfile,
+  OfficerApplications,
+  ProfileAttendance,
+  RecruitCard,
+} from '../../../src/lib/guild/recruit-api';
+import type { HomeAnswer } from '../../../src/lib/home/home-answer';
 import type { LfgPage, LfgPlayer, MyLfg } from '../../../src/lib/lfg';
 import type { SupportView } from '../../../src/lib/support-api';
+import { raidReport } from '../../../src/test-support/report-fixtures';
 import { GUILD_URL } from '../../e2e/support/officer-tools';
 import type { SignupSeed } from '../../e2e/support/guild-raids';
 
@@ -180,6 +188,11 @@ const WEEKNIGHTS = [
   { day: 2, start: '20:00', end: '23:00' },
   { day: 4, start: '20:00', end: '23:00' },
 ];
+const nights = (days: number[], start: string, end: string) => days.map((day) => ({ day, start, end }));
+
+/** The first tier's boss table (api/internal/guilds/raid_bosses_table.go) holds Onyxia only, so a
+ *  live card reads its progress out of 1. */
+const TIER_BOSSES = 1;
 
 type RowSeed = Partial<DirectoryGuild> & Pick<DirectoryGuild, 'guild_id' | 'name' | 'path'>;
 
@@ -205,7 +218,7 @@ function row(seed: RowSeed): DirectoryGuild {
     updated_at: '2026-12-21T18:00:00Z',
     reply_hours: 40,
     bosses_down: 0,
-    bosses_total: 10,
+    bosses_total: TIER_BOSSES,
     ...seed,
   };
 }
@@ -217,9 +230,9 @@ const want = (cls: string, spec: string | null, specName: string | null, note = 
   note,
 });
 
-/** What Olympus XXVII asks for, on its directory card and on its own public card alike. */
+/** What Olympus XXVII (Horde) asks for, on its directory card and on its own public card alike. */
 const OLYMPUS_WANTED = [
-  want('paladin', 'paladin-holy', 'Holy Paladin', 'Two for the heal rotation'),
+  want('shaman', 'shaman-restoration', 'Restoration Shaman', 'Two for the heal rotation'),
   want('mage', null, null),
 ];
 
@@ -231,15 +244,17 @@ const LEVEL_III: DirectoryGuild[] = [
     faction: 'alliance',
     level: 3,
     supporters: 11,
-    bosses_down: 3,
+    bosses_down: 1,
     play_style: 'hardcore',
     loot: 'epgp',
     members: 112,
     header_url: FEATURED_ART[0],
+    reply_hours: 6,
+    updated_at: '2026-12-23T02:00:00Z',
     pitch:
-      'Clearing every Tier 1 raid on a fixed three-night week. Flasks on the pull, parses reviewed Friday.',
+      'Pushing Barrow Deeps and Hyjal on a fixed three-night week. Flasks on the pull, parses reviewed Friday.',
     wanted: [
-      want('priest', 'priest-holy', 'Holy Priest', 'Two for the 40-man'),
+      want('paladin', 'paladin-holy', 'Holy Paladin', 'Two for the 40-man'),
       want('warrior', 'warrior-protection', 'Protection Warrior'),
     ],
     schedule_local: [...WEEKNIGHTS, { day: 0, start: '19:00', end: '22:00' }],
@@ -250,9 +265,12 @@ const LEVEL_III: DirectoryGuild[] = [
     path: '/guild/us/pvp/hollow-oak-chapter',
     level: 3,
     supporters: 13,
-    bosses_down: 2,
+    bosses_down: 1,
     loot: 'soft_reserve',
     members: 96,
+    reply_hours: 14,
+    updated_at: '2026-12-22T15:00:00Z',
+    schedule_local: nights([1, 3], '19:30', '22:30'),
     header_url: FEATURED_ART[1],
     pitch:
       'Relaxed on pace, strict on prep. Soft reserve, a real loot sheet and a Discord that is never dead.',
@@ -265,15 +283,18 @@ const LEVEL_III: DirectoryGuild[] = [
     faction: 'alliance',
     level: 3,
     supporters: 10,
-    bosses_down: 3,
+    bosses_down: 1,
     play_style: 'hardcore',
     loot: 'dkp',
     members: 128,
     header_url: FEATURED_ART[2],
+    reply_hours: 3,
+    updated_at: '2026-12-23T09:00:00Z',
+    schedule_local: nights([2, 3, 4], '20:30', '23:30'),
     pitch: 'Server-first attempts on every boss. Two raid teams, one roster, DKP with public standings.',
     wanted: [
       want('rogue', 'rogue-combat', 'Combat Rogue'),
-      want('warlock', 'warlock-destruction', 'Destruction Warlock'),
+      want('paladin', 'paladin-retribution', 'Retribution Paladin'),
     ],
   }),
 ];
@@ -288,6 +309,7 @@ const REST: DirectoryGuild[] = [
     bosses_down: 1,
     members: 24,
     header_url: HEADER_ART,
+    reply_hours: 20,
     pitch: 'Two nights a week, flasks on every pull, loot by council with the numbers shown.',
     wanted: OLYMPUS_WANTED,
   }),
@@ -300,6 +322,10 @@ const REST: DirectoryGuild[] = [
     play_style: 'casual',
     loot: 'master_loot',
     members: 58,
+    bosses_down: 1,
+    reply_hours: 52,
+    updated_at: '2026-12-19T22:00:00Z',
+    schedule_local: nights([1, 3], '21:00', '23:30'),
     header_url: FEATURED_ART[0],
     pitch: 'Weeknight raiders with day jobs. We clear Onyxia on time and go to bed.',
     wanted: [want('hunter', 'hunter-marksmanship', 'Marksmanship Hunter'), want('shaman', null, null)],
@@ -313,9 +339,12 @@ const REST: DirectoryGuild[] = [
     supporters: 3,
     loot: 'soft_reserve',
     members: 47,
+    reply_hours: 30,
+    updated_at: '2026-12-20T17:00:00Z',
+    schedule_local: nights([2, 4, 6], '19:00', '22:00'),
     pitch: 'Newer guild, steady core. Looking for a second healer and any tank.',
     wanted: [
-      want('priest', 'priest-holy', 'Holy Priest'),
+      want('paladin', 'paladin-holy', 'Holy Paladin'),
       want('warrior', 'warrior-protection', 'Protection Warrior'),
     ],
   }),
@@ -325,6 +354,9 @@ const REST: DirectoryGuild[] = [
     path: '/guild/us/pvp/ashfall-remnant',
     play_style: 'casual',
     members: 21,
+    reply_hours: null,
+    updated_at: '2026-12-15T20:00:00Z',
+    schedule_local: nights([5, 6], '20:00', '23:00'),
     wanted: [want('druid', 'druid-feral', 'Feral Druid')],
     schedule_matched: false,
   }),
@@ -337,14 +369,23 @@ const REST: DirectoryGuild[] = [
     loot: 'epgp',
     language: 'de',
     members: 73,
+    reply_hours: 72,
+    updated_at: '2026-12-22T19:00:00Z',
+    schedule_local: nights([0, 2, 4], '19:00', '22:00'),
     pitch: 'Deutschsprachige Raidgilde, drei Abende pro Woche.',
-    wanted: [want('rogue', null, null), want('mage', 'mage-arcane', 'Arcane Mage')],
+    wanted: [want('rogue', null, null), want('paladin', null, null)],
   }),
 ];
 
-export function directory(): Directory {
-  // The API leaves the Featured guilds out of the ranked list; the total counts each guild once.
-  return { guilds: REST, featured: LEVEL_III, total: LEVEL_III.length + REST.length, page: 1 };
+const wants = (cls: string) => (g: DirectoryGuild) => cls === '' || g.wanted.some((w) => w.class === cls);
+
+/** The directory read for `?class=`: like the API, the class filter narrows the Featured row and
+ *  the ranked list alike (the other filters are not applied). The API leaves the Featured guilds
+ *  out of the ranked list; the total counts each guild once. */
+export function directory(cls = ''): Directory {
+  const featured = LEVEL_III.filter(wants(cls));
+  const guilds = REST.filter(wants(cls));
+  return { guilds, featured, total: featured.length + guilds.length, page: 1 };
 }
 
 /** The home page's Featured guilds: three, one row from 1024 px. */
@@ -354,117 +395,167 @@ export function featuredGuilds(): DirectoryGuild[] {
 
 // ---- looking for guild --------------------------------------------------------------------
 
-/** A best boss kill: [percentile or null, boss, figure]; the metric follows the role. */
-type ParseFx = [number | null, string, number] | null;
+/** A best boss kill: [percentile or null, figure]. The first tier's only logged boss is Onyxia
+ *  (Barrow Deeps and Hyjal Summit are not in the client's boss table yet). */
+type ParseFx = [number | null, number] | null;
 
-function player(
-  name: string,
-  cls: string,
+interface PlayerSeed {
+  name: string;
+  cls: string;
   /** The spec's slug inside its class ("holy"); the API sends the key, "paladin-holy". */
-  spec: string,
-  role: LfgPlayer['role'],
-  itemLevel: number,
-  note: string,
-  days: number[],
-  playStyle: LfgPlayer['play_style'],
-  parse: ParseFx,
-): LfgPlayer {
+  spec: string;
+  role: LfgPlayer['role'];
+  itemLevel: number;
+  note: string;
+  days: number[];
+  /** The evening the player can raid, local time. */
+  hours: [start: string, end: string];
+  playStyle: LfgPlayer['play_style'];
+  parse: ParseFx;
+  faction: 'alliance' | 'horde';
+  /** When the listing was last touched ("Active today", "Active 3 days ago"). */
+  updatedAt: string;
+}
+
+function player(seed: PlayerSeed): LfgPlayer {
+  const slug = seed.name.toLowerCase();
   return {
     character: {
-      key: `us/pvp/${name.toLowerCase()}`,
-      name,
-      class: cls,
-      spec: `${cls}-${spec}`,
+      key: `us/pvp/${slug}`,
+      name: seed.name,
+      class: seed.cls,
+      spec: `${seed.cls}-${seed.spec}`,
       level: 60,
-      faction: cls === 'paladin' || cls === 'hunter' ? 'alliance' : 'horde',
+      faction: seed.faction,
       region: 'us',
       ruleset: 'pvp',
-      path: `/character/us/pvp/${name.toLowerCase()}`,
-      item_level: itemLevel,
+      path: `/character/us/pvp/${slug}`,
+      item_level: seed.itemLevel,
     },
-    role,
-    availability_local: days.map((day) => ({ day, start: '19:30', end: '23:00' })),
-    note,
+    role: seed.role,
+    availability_local: seed.days.map((day) => ({ day, start: seed.hours[0], end: seed.hours[1] })),
+    note: seed.note,
     language: 'en',
-    play_style: playStyle,
-    updated_at: '2026-12-21T20:00:00Z',
+    play_style: seed.playStyle,
+    updated_at: seed.updatedAt,
     best_parse:
-      parse === null
+      seed.parse === null
         ? null
         : {
-            metric: role === 'healer' ? 'hps' : 'dps',
-            value: parse[2],
-            percentile: parse[0],
-            encounter: parse[1],
-            report_id: `fx-${name.toLowerCase()}`,
+            metric: seed.role === 'healer' ? 'hps' : 'dps',
+            value: seed.parse[1],
+            percentile: seed.parse[0],
+            encounter: 'Onyxia',
+            report_id: `fx-${slug}`,
             fight_index: 7,
           },
   };
 }
 
-export function lfgPage(officer: boolean): LfgPage {
+/** The viewer's own character in the no-guild scenes; listed only once she has a listing. */
+const VIEWER_LFG = 'Solenne';
+
+const LFG_PLAYERS: PlayerSeed[] = [
+  {
+    name: VIEWER_LFG,
+    cls: 'paladin',
+    spec: 'holy',
+    role: 'healer',
+    itemLevel: 66,
+    note: 'Healed Onyxia 40 times on my last guild. Want a raid that starts on time.',
+    days: [2, 4, 0],
+    hours: ['19:30', '23:00'],
+    playStyle: 'semi_hardcore',
+    parse: [91, 465],
+    faction: 'alliance',
+    updatedAt: '2026-12-23T15:00:00Z',
+  },
+  {
+    name: 'Brannock',
+    cls: 'warrior',
+    spec: 'protection',
+    role: 'tank',
+    itemLevel: 64,
+    note: 'Main tank, 9k health raid-buffed. Will bring my own consumables.',
+    days: [1, 3, 5],
+    hours: ['20:00', '23:30'],
+    playStyle: 'hardcore',
+    parse: [68, 412],
+    faction: 'horde',
+    updatedAt: '2026-12-22T20:00:00Z',
+  },
+  {
+    name: 'Tessaly',
+    cls: 'mage',
+    spec: 'fire',
+    role: 'damage',
+    itemLevel: 63,
+    note: 'Fire mage, parsing 80+ on Onyxia. Weekdays after 8 pm.',
+    days: [2, 3, 4],
+    hours: ['20:00', '23:00'],
+    playStyle: 'semi_hardcore',
+    parse: [84, 702],
+    faction: 'horde',
+    updatedAt: '2026-12-23T03:00:00Z',
+  },
+  {
+    name: 'Wulfric',
+    cls: 'rogue',
+    spec: 'combat',
+    role: 'damage',
+    itemLevel: 61,
+    note: 'Looking for a casual home. Can raid Sunday and one weeknight.',
+    days: [0, 3],
+    hours: ['18:00', '21:00'],
+    playStyle: 'casual',
+    parse: null,
+    faction: 'horde',
+    updatedAt: '2026-12-18T20:00:00Z',
+  },
+  {
+    name: 'Maribeth',
+    cls: 'priest',
+    spec: 'holy',
+    role: 'healer',
+    itemLevel: 65,
+    note: '',
+    days: [2, 4],
+    hours: ['19:00', '22:30'],
+    playStyle: 'semi_hardcore',
+    parse: [null, 388],
+    faction: 'alliance',
+    updatedAt: '2026-12-20T20:00:00Z',
+  },
+  {
+    name: 'Orrin',
+    cls: 'shaman',
+    spec: 'restoration',
+    role: 'healer',
+    itemLevel: 62,
+    note: 'Resto shaman, Mana Tide on every pull.',
+    days: [1, 2, 4, 6],
+    hours: ['20:30', '23:30'],
+    playStyle: 'hardcore',
+    parse: [57, 341],
+    faction: 'horde',
+    updatedAt: '2026-12-21T20:00:00Z',
+  },
+];
+
+/**
+ * The Looking for guild read. `withViewer` keeps Solenne's own card (she has a listing, or the
+ * viewer is an officer browsing); the no-listing scene leaves her out. An officer of
+ * Olympus XXVII (Horde, US PvP) may invite.
+ */
+export function lfgPage(officer: boolean, withViewer: boolean): LfgPage {
+  const players = LFG_PLAYERS.filter((p) => withViewer || p.name !== VIEWER_LFG).map(player);
   return {
-    players: [
-      player(
-        'Solenne',
-        'paladin',
-        'holy',
-        'healer',
-        66,
-        'Healed Onyxia 40 times on my last guild. Want a raid that starts on time.',
-        [2, 4, 0],
-        'semi_hardcore',
-        [91, 'Onyxia', 465],
-      ),
-      player(
-        'Brannock',
-        'warrior',
-        'protection',
-        'tank',
-        64,
-        'Main tank, 9k health raid-buffed. Will bring my own consumables.',
-        [1, 3, 5],
-        'hardcore',
-        [68, 'Magmadar', 412],
-      ),
-      player(
-        'Tessaly',
-        'mage',
-        'fire',
-        'damage',
-        63,
-        'Fire mage, parsing 90+ on Onyxia and Magmadar. Weekdays after 8 pm.',
-        [2, 3, 4],
-        'semi_hardcore',
-        [84, 'Lucifron', 702],
-      ),
-      player(
-        'Wulfric',
-        'rogue',
-        'combat',
-        'damage',
-        61,
-        'Looking for a casual home. Can raid Sunday and one weeknight.',
-        [0, 3],
-        'casual',
-        null,
-      ),
-      player('Maribeth', 'priest', 'holy', 'healer', 65, '', [2, 4], 'semi_hardcore', [null, 'Onyxia', 388]),
-      player(
-        'Orrin',
-        'druid',
-        'restoration',
-        'healer',
-        62,
-        'Resto druid, innervate on every call.',
-        [1, 2, 4, 6],
-        'hardcore',
-        [57, 'Gehennas', 341],
-      ),
-    ],
-    total: 6,
+    players,
+    total: players.length,
     page: 1,
-    invite_from: officer ? [{ guild_id: GUILD_ID, name: GUILD.name }] : [],
+    invite_from: officer
+      ? [{ guild_id: GUILD_ID, name: GUILD.name, region: 'us', ruleset: 'pvp', faction: 'horde' }]
+      : [],
   };
 }
 
@@ -613,7 +704,7 @@ export function publicCard(card: RecruitCard): RecruitCard {
     loot: 'loot_council',
     language: 'en',
     schedule: WEEKNIGHTS,
-    reply_hours: 40,
+    reply_hours: 20,
   };
 }
 
@@ -695,21 +786,150 @@ function shiftDates<T>(value: T, dates: Readonly<Record<string, string>>): T {
 export const shiftApplicationDates = <T>(value: T): T => shiftDates(value, APPLICATION_DATES);
 export const shiftLootNights = <T>(value: T): T => shiftDates(value, LOOT_NIGHT_DATES);
 
-/** The mock applicants, with their own words and their own parses: a Holy Paladin healing since
- *  the opening, a Destruction Warlock whose best kill is a damage figure. */
+/** The mock's Holy Paladin as the Restoration Shaman a Horde guild can take. */
+const asShaman = <T>(value: T): T =>
+  JSON.parse(
+    JSON.stringify(value)
+      .replaceAll('Holy Paladin', 'Restoration Shaman')
+      .replaceAll('"paladin"', '"shaman"'),
+  ) as T;
+
+/** The mock applicants, with their own words and their own parses: a Restoration Shaman (the
+ *  guild is Horde) healing since the opening, a Destruction Warlock whose best kill is a damage
+ *  figure. The days the applicant can raid travel as `availability`, so the message leaves them out. */
 export function officerApplications(apps: OfficerApplications): OfficerApplications {
   const rows = apps.rows.map((row, i) => {
     if (i === 0) {
       return {
-        ...row,
-        message: 'Healing since the opening, and my guild is going on break. I can raid Tue and Thu.',
+        ...asShaman(row),
+        message: 'Healing since the opening, and my guild is going on break. Mana Tide on every pull.',
       };
     }
     if (i === 1 && row.character.best_parse !== null) {
-      const parse = { ...row.character.best_parse, value: 548.2, percentile: 78, encounter: 'Magmadar' };
+      const parse = { ...row.character.best_parse, value: 548.2, percentile: 78, encounter: 'Onyxia' };
       return { ...row, character: { ...row.character, best_parse: parse } };
     }
     return row;
   });
   return { ...apps, rows };
+}
+
+// ---- the member's own week: home sim, profile and two past nights ---------------------------
+
+/** What the API would list before the next raid for Zulmara: the same gear gap and the same
+ *  missing enchant (Feet) the overview's checklist reads, in the API's own wording. */
+export const MEMBER_NEEDS = ['3 gear upgrades waiting (+23.8 DPS)', 'no enchant: Feet'];
+
+/** `/v1/home` for Zulmara: her import was simmed on 21 Dec. */
+export function homeAnswer(): HomeAnswer {
+  return {
+    import_sim: { state: 'done', dps: 702.6, simmed_at: '2026-12-21T19:00:00Z', sim_id: 'fx-zulmara' },
+    spec_week: null,
+    movers: null,
+    guild_sims: null,
+  };
+}
+
+/** The two Onyxia nights (15 and 20 Dec) the overview's Your nights reads, newest first. */
+const PAST_NIGHTS = [
+  {
+    raidId: 202,
+    date: '2026-12-20',
+    startsAt: '2026-12-21T02:00:00Z',
+    dps: 611.4,
+    rating: 71,
+    pct: 74,
+    killMs: 251_000,
+  },
+  {
+    raidId: 201,
+    date: '2026-12-15',
+    startsAt: '2026-12-16T02:00:00Z',
+    dps: 574.9,
+    rating: 64,
+    pct: 63,
+    killMs: 268_000,
+  },
+] as const;
+export const PAST_RAID_IDS = PAST_NIGHTS.map((n) => n.raidId);
+
+/** The raid list with the two Onyxia nights matched to their guild raids. */
+export function withPastRaidIds(page: GuildRaidsPage): GuildRaidsPage {
+  const ids = new Map<string, number>(PAST_NIGHTS.map((n) => [n.date, n.raidId]));
+  return {
+    ...page,
+    rows: page.rows.map((row) => ({ ...row, raid_id: ids.get(row.created_at.slice(0, 10)) ?? null })),
+  };
+}
+
+/** A done Onyxia night's view: Zulmara's own parse, the kill, and no deaths for her. */
+export function pastNight(view: GuildRaidView, raidId: number): GuildRaidView {
+  const night = PAST_NIGHTS.find((n) => n.raidId === raidId) ?? PAST_NIGHTS[0];
+  const base = raidReport();
+  return {
+    ...view,
+    id: night.raidId,
+    starts_at: night.startsAt,
+    status: 'done',
+    report: {
+      ...base,
+      parses: [
+        {
+          character_key: 'us/pvp/zulmara',
+          name: 'Zulmara',
+          class: 'hunter',
+          role: 'dps',
+          encounter_id: 1084,
+          encounter: 'Onyxia',
+          fight_index: 4,
+          metric: 'dps',
+          value: night.dps,
+          rating: night.rating,
+          percentile: night.pct,
+        },
+      ],
+      kill_order: base.kill_order.map((k) => ({ ...k, kill_ms: night.killMs })),
+      deaths: [],
+    },
+  };
+}
+
+/** Her eight raid nights, 10 to 22 Dec (mock-guild NIGHTS), the 11th missed; 15 and 20 Dec are
+ *  the Onyxia kills the past views carry. */
+const PROFILE_NIGHTS: ProfileAttendance['nights'] = [
+  ['2026-12-11', 203, 'present'],
+  ['2026-12-12', 204, 'absent'],
+  ['2026-12-14', 205, 'present'],
+  ['2026-12-16', 201, 'present'],
+  ['2026-12-17', 206, 'late'],
+  ['2026-12-19', 207, 'present'],
+  ['2026-12-21', 202, 'present'],
+  ['2026-12-23', 208, 'present'],
+].map(([day, raidId, outcome]) => ({
+  raid_id: raidId as number,
+  starts_at: `${day as string}T02:00:00Z`,
+  outcome: outcome as ProfileAttendance['nights'][number]['outcome'],
+  excused: false,
+}));
+
+/** Zulmara's profile with her nights and her helm dated inside the story (raids opened 9 Dec). */
+export function memberProfile(profile: MemberProfile): MemberProfile {
+  return {
+    ...profile,
+    attendance: {
+      source: 'raids',
+      last_4: { present: 4, nights: 4 },
+      last_30: { present: 7, nights: 8 },
+      nights: PROFILE_NIGHTS,
+      streak: 5,
+    },
+    loot: {
+      ...profile.loot,
+      items: profile.loot.items.map((item) => ({
+        ...item,
+        raid_id: 202,
+        awarded_at: '2026-12-21T03:10:00Z',
+      })),
+    },
+  };
 }

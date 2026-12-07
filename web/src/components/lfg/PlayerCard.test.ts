@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
-import type { LfgPlayer } from '../../lib/lfg';
+import type { InviteGuild, LfgPlayer } from '../../lib/lfg';
 import PlayerCard from './PlayerCard.svelte';
 
 const player: LfgPlayer = {
@@ -37,7 +37,15 @@ const player: LfgPlayer = {
 
 const now = new Date('2026-12-09T12:00:00Z');
 
-function card(inviteFrom: { guild_id: number; name: string }[] = [], over: Partial<LfgPlayer> = {}): string {
+const censored: InviteGuild = {
+  guild_id: 7,
+  name: 'Censored',
+  region: 'us',
+  ruleset: 'normal',
+  faction: 'horde',
+};
+
+function card(inviteFrom: InviteGuild[] = [], over: Partial<LfgPlayer> = {}): string {
   return render(PlayerCard, {
     props: { player: { ...player, ...over }, inviteFrom, now, onInvite: async () => undefined },
   }).body;
@@ -73,6 +81,14 @@ describe('PlayerCard', () => {
 
   it('offers Invite to apply only to an officer of a recruiting guild', () => {
     expect(card()).not.toContain('Invite to apply');
-    expect(card([{ guild_id: 7, name: 'Censored' }])).toContain('Invite to apply');
+    expect(card([censored])).toContain('Invite to apply');
+  });
+
+  it('offers no invite to a character who could never join, and says why', () => {
+    const body = card([{ ...censored, faction: 'alliance' }]);
+    expect(body).not.toContain('Invite to apply');
+    expect(body).toContain('Solenne is Horde; your guild is Alliance.');
+    expect(card([{ ...censored, ruleset: 'hardcore' }])).not.toContain('Invite to apply');
+    expect(card([{ ...censored, faction: null }])).toContain('Invite to apply');
   });
 });

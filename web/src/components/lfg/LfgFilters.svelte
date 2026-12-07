@@ -2,7 +2,8 @@
 <!-- The Looking for guild filters (design/mocks/leftnav, Looking for guild): realm, faction, role,
      class, the days the viewer's guild raids (day chips, the viewer's own clock), play style and
      language. The same URL shape and option tables as the Recruiting guilds filters; the parent
-     owns the state and every change answers new filters back at page 1. -->
+     owns the state and every change answers new filters back at page 1. "Clear filters" is the
+     Recruiting guilds reset: a text link at the right of the first label row. -->
 <script lang="ts">
   import { REGIONS, RULESETS } from '../../lib/characters';
   import {
@@ -15,9 +16,8 @@
     type DirectoryFilters,
   } from '../../lib/guild/directory';
   import { classDisplayName } from '../../lib/sim/spec-label';
-  import { CLASS_SLUGS } from '../../lib/ui/primitives';
+  import { CLASS_SLUGS, LINK } from '../../lib/ui/primitives';
   import { FIELD_LABEL } from '../../lib/ui/field';
-  import Button from '../ui/Button.svelte';
   import Select from '../ui/Select.svelte';
   import DayChips from './DayChips.svelte';
 
@@ -76,7 +76,17 @@
 
 <div class="flex flex-col gap-3.5" data-testid={`${idPrefix}-filters`}>
   <div class="flex flex-col gap-[6px]">
-    <span class={FIELD_LABEL}>Can raid on</span>
+    <div class="flex items-baseline justify-between gap-3">
+      <span class={FIELD_LABEL}>Can raid on</span>
+      {#if hasFilters(filters)}
+        <button
+          type="button"
+          class="{LINK} text-[13px]"
+          onclick={() => onChange({ ...EMPTY_FILTERS, days: [] })}
+          data-testid={`${idPrefix}-clear`}>Clear filters</button
+        >
+      {/if}
+    </div>
     <DayChips days={filters.days} label="Can raid on" onToggle={toggleDay} testid={`${idPrefix}-days`} />
   </div>
   {#each fields as field (field.key)}
@@ -90,12 +100,4 @@
       />
     </div>
   {/each}
-  {#if hasFilters(filters)}
-    <Button
-      size="sm"
-      tone="secondary"
-      onclick={() => onChange({ ...EMPTY_FILTERS, days: [] })}
-      testid={`${idPrefix}-clear`}>Clear filters</Button
-    >
-  {/if}
 </div>

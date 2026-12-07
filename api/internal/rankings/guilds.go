@@ -44,11 +44,14 @@ func ValidKind(k string) bool {
 
 // GuildRow is one line of a guild leaderboard.
 type GuildRow struct {
-	Rank        int       `json:"rank"`
-	Guild       GuildRef  `json:"guild"`
-	Value       float64   `json:"value"`
-	EncounterID int64     `json:"encounter_id,omitempty"`
-	Kills       int       `json:"kills,omitempty"`
+	Rank        int      `json:"rank"`
+	Guild       GuildRef `json:"guild"`
+	Value       float64  `json:"value"`
+	EncounterID int64    `json:"encounter_id,omitempty"`
+	Kills       int      `json:"kills,omitempty"`
+	// BossesTotal is the first tier's boss count on a progress row, the
+	// same total the recruiting directory card divides by.
+	BossesTotal int       `json:"bosses_total,omitempty"`
 	FoughtAt    time.Time `json:"fought_at"`
 	ReportID    string    `json:"report_id,omitempty"`
 	FightIndex  int       `json:"fight_index,omitempty"`
@@ -115,7 +118,7 @@ func (s *Store) GuildRankings(ctx context.Context, encounterID int64, kind, at s
 		}
 		r.Rank, r.EncounterID = rank, encounterID
 		if kind == KindProgress {
-			r.EncounterID, r.Kills = 0, int(r.Value)
+			r.EncounterID, r.Kills, r.BossesTotal = 0, int(r.Value), guilds.FirstTierBossCount()
 		}
 		rank++
 		out = append(out, r)

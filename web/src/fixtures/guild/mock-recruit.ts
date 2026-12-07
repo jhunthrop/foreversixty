@@ -127,19 +127,26 @@ export function buildMockOfficerApplications(): OfficerApplications {
         { yes: 2, no: 0, voters: 3, mine: 'yes' },
         {
           message_count: 3,
-          last_message_from: 'applicant',
+          last_message_from: 'officer',
           sheet: {
             score: 74,
             sim: { value: 612.4, unit: 'hps' },
-            attunement: { zone_name: 'Molten Core', state: 'ok', item: null },
+            attunement: { zone_name: "Onyxia's Lair", state: 'ok', item: null },
             enchants: { slots: 4, enchanted: 3, missing: ['feet'] },
             bis_gap: { pieces: 5, list: 'Holy Paladin, 60 raid' },
-            history: [],
+            history: [
+              { guild_name: 'Stoneward Collective', raids: 4, last_raid_at: '2026-12-17T02:00:00Z' },
+              { guild_name: 'Ashfall Remnant', raids: 2, last_raid_at: '2026-12-11T02:00:00Z' },
+            ],
             exported_at: '2026-12-01T19:00:00Z',
           },
         },
       ),
-      officerRow(second, { yes: 1, no: 1, voters: 3, mine: null }),
+      officerRow(
+        second,
+        { yes: 1, no: 1, voters: 3, mine: null },
+        { message_count: 1, last_message_from: 'applicant' },
+      ),
       officerRow(
         decided,
         { yes: 3, no: 0, voters: 3, mine: 'yes' },
@@ -229,13 +236,13 @@ export function buildMockProfile(name = 'Zulmara', officer = false): MemberProfi
     readiness,
     upgrades: [
       {
-        slot: 'hands',
-        item_id: 16852,
-        name: "Giantstalker's Gloves",
-        source: 'Molten Core: Shazzrah',
+        slot: 'head',
+        item_id: 16939,
+        name: "Dragonstalker's Helm",
+        source: "Onyxia's Lair: Onyxia",
         gain_dps: 11.4,
       },
-      { slot: 'waist', item_id: 16851, name: "Giantstalker's Belt", source: 'Molten Core', gain_dps: null },
+      { slot: 'neck', item_id: 18404, name: 'Onyxia Tooth Pendant', source: "Onyxia's Lair", gain_dps: null },
     ],
     ...(officer ? { notes: buildMockNotes() } : {}),
   };

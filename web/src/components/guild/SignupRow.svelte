@@ -1,6 +1,7 @@
 <!-- web/src/components/guild/SignupRow.svelte -->
-<!-- Phone (< 768): who at the left of line 1 with the 176 px spec picker at its right, the
-     segments on line 2, the note on line 3, then the status line: at most 180 px (spec-ask e2e).
+<!-- Phone (< 768): who on line 1, the spec picker on its own full-width line 2 (persona gate
+     2026-12-06 r2 M5: a 176 px field cut "Marksmanship"), the segments, the note, then the status
+     line: at most 230 px (spec-ask e2e). A row that asks no spec skips line 2.
      From 768 a raid row is two lines inside its panel at any width: who and the segments, then the
      spec picker under who and the note under the segments. -->
 <!-- One character's row of the sign-up strip (raids spec 3.3, raid comp spec 3.2): who (crest, name,
@@ -265,16 +266,12 @@
 {:else}
   <li bind:this={rowEl} class="{ROW_ITEM} pt-1.5 md:pt-3" aria-busy={busy} data-testid={`signup-row-${key}`}>
     <div
-      class="grid grid-cols-[minmax(0,1fr)_176px] items-center gap-x-2 gap-y-1 md:min-h-[68px] md:gap-4 {asksSpec
+      class="grid grid-cols-1 items-center gap-x-2 gap-y-1 md:min-h-[68px] md:gap-4 {asksSpec
         ? 'md:grid-cols-[minmax(0,1fr)_auto] md:gap-y-2'
         : 'md:grid-cols-[minmax(180px,1fr)_auto_minmax(200px,1.4fr)]'}"
       data-testid={`signup-grid-${key}`}
     >
-      <div
-        class="col-start-1 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 {asksSpec
-          ? ''
-          : 'col-span-2'}"
-      >
+      <div class="col-start-1 row-start-1 flex min-w-0 items-center gap-3">
         <Crest cls={character.class} size={32} />
         <div class="min-w-0">
           <p class="truncate">
@@ -288,7 +285,7 @@
           </p>
         </div>
       </div>
-      <div class="col-span-2 row-start-2 md:col-span-1 md:col-start-2 md:row-start-1">
+      <div class="{asksSpec ? 'row-start-3' : 'row-start-2'} md:col-start-2 md:row-start-1">
         <SignupSegments
           value={shownState}
           pending={askedState}
@@ -301,9 +298,7 @@
         />
       </div>
       {#if asksSpec}
-        <div
-          class="col-start-2 row-start-1 flex w-[176px] min-w-0 md:col-start-1 md:row-start-2 md:w-auto md:max-w-[260px]"
-        >
+        <div class="col-start-1 row-start-2 flex w-full min-w-0 md:row-start-2 md:w-auto md:max-w-[260px]">
           <Select
             id={specId}
             class="w-full"
@@ -322,9 +317,9 @@
         </div>
       {/if}
       <div
-        class="relative col-span-2 row-start-3 {asksSpec
-          ? 'md:col-span-1 md:col-start-2 md:row-start-2'
-          : 'md:col-span-1 md:col-start-3 md:row-start-1'}"
+        class="relative {asksSpec
+          ? 'row-start-4 md:col-start-2 md:row-start-2'
+          : 'row-start-3 md:col-start-3 md:row-start-1'}"
       >
         <input
           type="text"

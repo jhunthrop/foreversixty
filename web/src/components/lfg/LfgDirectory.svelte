@@ -217,7 +217,8 @@
 
 <style>
   /* Below 1024 the filters fold behind one "Filters · n" button that opens the Sheet, so the
-     players follow the header; from 1024 the panel sits above the list, from 1280 beside it. */
+     players follow the header; from 1024 the panel sits above the list, from 1280 beside it at the
+     Recruiting guilds rail width (340 px), so the seven day chips keep room for their labels. */
   .lfg-dir {
     display: grid;
     gap: 16px;
@@ -239,7 +240,7 @@
   }
   @media (width >= 1280px) {
     .lfg-dir {
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: 340px minmax(0, 1fr);
     }
     .lfg-dir-filters {
       position: sticky;

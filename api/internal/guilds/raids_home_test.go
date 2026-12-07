@@ -48,6 +48,8 @@ func TestHomeNextRaid(t *testing.T) {
 	w.signup(t, raid.ID, memberKeyB, `{"state":"in"}`)
 	w.as(w.member2)
 	w.signup(t, raid.ID, member2Key, `{"state":"late","role":"healer"}`)
+	w.as(w.officer)
+	w.signup(t, raid.ID, officerKey, `{"state":"maybe"}`)
 
 	raw, _ = w.homeNextRaid(t, w.member)
 	if err := json.Unmarshal(raw, &next); err != nil {
@@ -59,7 +61,7 @@ func TestHomeNextRaid(t *testing.T) {
 	if next.Status != RaidPlanned {
 		t.Fatalf("status = %q, want planned", next.Status)
 	}
-	if next.Counts != (NextRaidCounts{In: 1, Late: 1, Tanks: 0, Healers: 0, DPS: 1, Ranged: 1}) {
+	if next.Counts != (NextRaidCounts{In: 1, Late: 1, Tanks: 0, Healers: 0, DPS: 1, Ranged: 1, Maybe: 1}) {
 		t.Fatalf("counts = %+v", next.Counts)
 	}
 }

@@ -4,7 +4,8 @@
      class and level; faction, realm type and play style; the week they can raid beside its hours
      in the viewer's clock; their note; their best boss kill (percentile, boss, figure, linked to
      the fight) and when they last updated. An officer of a recruiting guild gets "Invite to
-     apply" (the guild picked when they run several); no one else sees it. -->
+     apply" (the guild picked when they run several) only from guilds of the character's region,
+     ruleset and faction; no one else sees it. -->
 <script lang="ts">
   import { rulesetLabel } from '../../lib/characters';
   import { languageName, playStyleLabel } from '../../lib/guild/directory';
@@ -12,7 +13,9 @@
   import {
     ROLE_LABELS,
     activeLine,
+    invitableFrom,
     inviteRefusal,
+    mismatchLine,
     nightsHours,
     nightsLabel,
     parseLine,
@@ -71,7 +74,12 @@
   let guildId = $state('');
   let status = $state<'idle' | 'sending' | 'sent'>('idle');
   let line = $state<string | null>(null);
-  const picked = $derived(guildId === '' ? (inviteFrom[0]?.guild_id ?? 0) : Number(guildId));
+  // Only the officer's guilds this character could join offer the invite; with none, one quiet
+  // line says why instead (the API refuses the rest as invite_mismatch).
+  const invitable = $derived(invitableFrom(inviteFrom, c));
+  const cannotJoin = $derived(inviteFrom.length === 0 ? null : mismatchLine(inviteFrom[0], c));
+  const picked = $derived(guildId === '' ? (invitable[0]?.guild_id ?? 0) : Number(guildId));
+  const pickedGuild = $derived(invitable.find((g) => g.guild_id === picked));
 
   async function invite(): Promise<void> {
     if (onInvite === undefined || picked === 0) return;
@@ -82,7 +90,10 @@
       status = 'sent';
       line = 'Invite sent. They hear about it in the app and on Discord.';
     } catch (error) {
-      const refusal = inviteRefusal(error instanceof GuildApiError ? error.code : '');
+      const refusal = inviteRefusal(
+        error instanceof GuildApiError ? error.code : '',
+        pickedGuild === undefined ? undefined : { guild: pickedGuild, character: c },
+      );
       status = refusal.invited ? 'sent' : 'idle';
       line = refusal.line;
     }
@@ -116,14 +127,16 @@
       {player.note}
     </p>
   {/if}
-  {#if inviteFrom.length > 0}
+  {#if invitable.length === 0 && cannotJoin !== null}
+    <p class="text-muted px-4 pb-3 text-[13px]" data-testid="player-card-invite-mismatch">{cannotJoin}</p>
+  {:else if invitable.length > 0}
     <div class="flex flex-wrap items-center gap-2.5 px-4 pb-3" data-testid="player-card-invite">
-      {#if inviteFrom.length > 1}
+      {#if invitable.length > 1}
         <Select
           id={`invite-guild-${c.key}`}
           size="compact"
           label="Invite to"
-          options={inviteFrom.map((g) => ({ value: String(g.guild_id), label: g.name }))}
+          options={invitable.map((g) => ({ value: String(g.guild_id), label: g.name }))}
           bind:value={guildId}
         />
       {/if}

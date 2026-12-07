@@ -67,6 +67,13 @@ export function isGuildRowCurrent(row: NavGuildRow, pathname: string, hash: stri
   return rowHash === '' || tabIdOfHash(hash) === rowHash;
 }
 
+/** True on the guild's own pages (its path or any sub-path, `/raids/7`, `/applications`): only
+ *  there does the nav open the guild's sub-pages, so elsewhere Support and Account stay in view. */
+export function isOnGuildPages(view: NavGuildView, pathname: string): boolean {
+  const path = bare(pathname);
+  return path === view.href || path.startsWith(`${view.href}/`);
+}
+
 /** True on the guild's Overview: its own path with no tab named (or `#overview`). */
 export function isGuildDoorCurrent(view: NavGuildView, pathname: string, hash: string): boolean {
   const tab = tabIdOfHash(hash);

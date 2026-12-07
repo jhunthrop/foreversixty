@@ -163,11 +163,11 @@
   const planHref = $derived(nextRaid === null ? '#raids' : guildRaidHref(guildPath, nextRaid.id));
 </script>
 
-{#snippet lastRaid(withProgression = true)}
+{#snippet lastRaid()}
   <LastRaid
     report={last === null ? null : { ...last, day: raidNightDay(last.created_at) }}
     facts={lastFacts}
-    progression={showCounts && withProgression ? progressionLine : ''}
+    progression={showCounts ? progressionLine : ''}
   />
 {/snippet}
 
@@ -268,7 +268,7 @@
             now={clock.now}
           />
         {/if}
-        {@render lastRaid(false)}
+        {@render lastRaid()}
       {/snippet}
     </Page>
   {/if}

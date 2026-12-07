@@ -24,11 +24,12 @@ describe('the raid plaque', () => {
     expect(countdownFigures(NOW, NOW)).toEqual([]);
   });
 
-  it('reads in, late and the four roles', () => {
+  it('reads in, late, maybe once answered, and the four roles', () => {
     expect(signupFigures(COUNTS)).toEqual([
       { value: '18', label: 'in' },
       { value: '3', label: 'late' },
     ]);
+    expect(signupFigures({ ...COUNTS, maybe: 4 }).at(-1)).toEqual({ value: '4', label: 'maybe' });
     expect(roleCounts(COUNTS).map((r) => `${r.n} ${r.word}`)).toEqual([
       '3 tanks',
       '6 healers',

@@ -1,8 +1,8 @@
 <!-- web/src/components/home/HomeRaidPlaque.svelte -->
 <!-- The raid plaque (round 5, the page's one ornate panel on the cave art): the guild's next raid,
-     its day and time, the clock in days and hours, in and late, the role counts, your place in the guild (item level among
+     its day and time, the clock in days and hours, in, late and maybe, the role counts, your place in the guild (item level among
      your spec, raids attended), the guild's own sign-up control (In, Late, Bench, Out), and Before
-     the pull at the right. A choice saves at once through the one sign-up save
+     the raid at the right. A choice saves at once through the one sign-up save
      (lib/guild/signup-save.ts); with no role to sign as, the raid page instead. -->
 <script lang="ts">
   import { raidCopy } from '../../lib/guild/raid-copy';
@@ -36,7 +36,7 @@
     guildId: number;
     guild: string;
     raid: NextRaidView;
-    /** Before the pull: the character's own list from the guild's standing. */
+    /** Before the raid: the character's own list from the guild's standing. */
     needs: readonly string[];
     /** You in the guild: your item level place among your spec, raids attended. */
     standing: readonly HomeFact[];

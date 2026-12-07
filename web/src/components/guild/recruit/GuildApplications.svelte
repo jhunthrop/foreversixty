@@ -50,6 +50,9 @@
   let gaps = $state<readonly CompGapRow[] | null>(null);
   let nextAt = $state<string | null>(null);
   let median = $state<number | null>(null);
+  /** The guild page head's own tag and raider count, so this head reads the same. */
+  let tag = $state<string | null>(null);
+  let raiders = $state<number | undefined>(undefined);
   $effect(() => {
     const guildId = p.context?.guild.id;
     if (guildId === undefined || p.load !== 'ready') return;
@@ -57,6 +60,8 @@
       try {
         const home = await fetchGuildHome(guildId);
         median = medianItemLevel(home.roster);
+        tag = home.guild.tag ?? null;
+        raiders = home.summary?.raiders;
         const next = home.next_raid;
         if (next == null) return;
         const raid = await fetchGuildRaid(guildId, next.id);
@@ -106,7 +111,8 @@
       <GuildViewHeader
         guild={context.guild}
         {guildPath}
-        facts={bandFacts(rulesetLabel(path.ruleset), path.region)}
+        facts={bandFacts(rulesetLabel(path.ruleset), path.region, raiders)}
+        {tag}
         tabRole="officer"
         views="applications"
         testid="guild-applications-head"
