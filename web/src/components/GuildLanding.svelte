@@ -1,4 +1,6 @@
 <!-- web/src/components/GuildLanding.svelte -->
+<!-- Recruiting guilds (plan 2026-12-06-recruiting-guilds): the name lookup stays on top, Your guilds,
+     the claim and Top guilds in the rail, then the recruiting directory under it at full width. -->
 <!-- The bare `/guild` page (web layout spec 2026-11-05 §6.1 Landing, §7.1 signed-in landing): where
      the header's Guild door lands a visitor with no guild of their own. PageHeader, then a split
      Page: Open a guild (a FormRow) and Top guilds (the one Plate); the rail holds Your guilds when
@@ -23,6 +25,7 @@
   import Select from './ui/Select.svelte';
   import HomeTopGuilds from './HomeTopGuilds.svelte';
   import GuildLandingMine from './guild/GuildLandingMine.svelte';
+  import Directory from './guild/directory/Directory.svelte';
 
   /** The session, when a test hands one in; the page reads its own on mount. */
   let { me: givenMe = null }: { me?: Me | null } = $props();
@@ -96,7 +99,9 @@
 
 <div data-testid="guild-landing">
   {#snippet header()}
-    <PageHeader title={copy.heading} testid="guild-landing-head" />
+    <PageHeader title={copy.heading} testid="guild-landing-head">
+      {#snippet meta()}{copy.meta}{/snippet}
+    </PageHeader>
   {/snippet}
   {#snippet rail()}
     <GuildLandingMine rows={mine} />
@@ -118,6 +123,9 @@
         </div>
       </Section>
     {/if}
+    <Section title={copy.topHeading} panel testid="guild-landing-top">
+      <HomeTopGuilds label={copy.topHeading} />
+    </Section>
   {/snippet}
   <Page layout="split" panels {header} {rail} testid="guild-landing-page">
     <Section title={copy.lookupHeading} panel frame="framed" testid="guild-lookup-card">
@@ -162,8 +170,8 @@
       </FormRow>
       <p class="text-strong min-h-[1lh] pt-2 text-[13px] empty:hidden" role="status">{status}</p>
     </Section>
-    <Section title={copy.topHeading} panel testid="guild-landing-top">
-      <HomeTopGuilds label={copy.topHeading} />
-    </Section>
+  </Page>
+  <Page testid="guild-directory-page">
+    <Directory />
   </Page>
 </div>

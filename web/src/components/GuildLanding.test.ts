@@ -7,8 +7,8 @@ import GuildLanding from './GuildLanding.svelte';
 describe('GuildLanding', () => {
   const { body } = render(GuildLanding, { props: {} });
 
-  it('has the Guilds heading, no lead and a Top guilds section', () => {
-    expect(body).toMatch(/<h1[^>]*>Guilds<\/h1>/);
+  it('has the Recruiting guilds heading, no lead and a Top guilds section', () => {
+    expect(body).toMatch(/<h1[^>]*>Recruiting guilds<\/h1>/);
     expect(body).not.toContain('ui-page-header-lead');
     expect(body).toMatch(/<h2[^>]*>(?:<!--.*?-->|\s)*Top guilds(?:<!--.*?-->|\s)*<\/h2>/);
     expect(body).toContain('home-top-guilds');
