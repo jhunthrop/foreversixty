@@ -8,7 +8,7 @@
 // has no Go toolchain; `make engine-pin` writes both, version.test.ts asserts they agree,
 // and web.yml runs that test.
 
-export const ENGINE_VERSION = 'f9385b498';
+export const ENGINE_VERSION = 'a28617d1f';
 
 /**
  * The directory the browser artifacts were published under for THIS page build: the engine

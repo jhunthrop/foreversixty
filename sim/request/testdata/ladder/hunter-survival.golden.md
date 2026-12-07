@@ -106,7 +106,7 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 | 38 | 0000000000000000-0000000000000000-500230230050222120 | main_hand:869 off_hand:6829 ranged:2825 | 123.0 | 8 | other:attack/2=85.6, other:attack/1=52.1, spell:14263=20.5, spell:1317257=19.7, spell:14269=13.6 | {SpellID: 10610} |
 | 40 | 0000000000000000-0000000000000000-500230230050222131 | main_hand:2164 off_hand:9465 ranged:2825 | 127.0 | 8 | other:attack/2=104.5, other:attack/1=83.0, spell:14263=21.6, spell:1317257=19.0, spell:14269=16.2 | {SpellID: 10610} |
 | 50 | 5000000000000000-0030000000000000-500230230050222151 | main_hand:2163 off_hand:6660 ranged:2824 | 185.2 | 8 | other:attack/2=175.0, other:attack/1=106.2, spell:14265=20.4, spell:14270=20.4, spell:1317257=18.5 | {SpellID: 10610} |
-| 60 | 5000000000000000-0050052010000000-500230230050222151 | main_hand:22736 off_hand:23054 ranged:22811 | 345.8 | 8 | other:attack/2=79.4, other:attack/1=55.6, spell:14266=21.1, spell:1317257=20.2, spell:14271=13.5 | {SpellID: 10610} |
+| 60 | 5000000000000000-0050052010000000-500230230050222151 | main_hand:22736 off_hand:23054 ranged:22811 | 331.4 | 8 | other:attack/2=79.4, other:attack/1=55.6, spell:14266=21.1, spell:1317257=20.2, spell:14271=13.5 | {SpellID: 10610} |
 
 ## Learned but unused (informational)
 

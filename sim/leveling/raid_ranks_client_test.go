@@ -93,8 +93,20 @@ func TestRaidDebuffRanksMatchTheClient(t *testing.T) {
 
 	client := loadClassFrom(t, trueshotAuraSpellconstDir, "warlock")
 	assertRanks(t, "Curse of the Elements damage", client, core.CurseOfTheElementsDamageRanks, auraModDamagePercentTaken, miscAllMagic, false)
-	assertRanks(t, "Hunter's Mark", loadClassFrom(t, trueshotAuraSpellconstDir, "hunter"), core.HuntersMarkRanks, auraModRangedAPAttacker, 0, false)
+	assertRanks(t, "Hunter's Mark", loadClassFrom(t, activeSpellconstDir(t), "hunter"), core.HuntersMarkRanks, auraModRangedAPAttacker, 0, false)
 	assertRanks(t, "Judgement of the Crusader", loadClassFrom(t, trueshotAuraSpellconstDir, "paladin"), core.JudgementOfTheCrusaderRanks, auraModDamageTakenFlat, miscHoly, false)
+}
+
+// activeSpellconstDir is the active build's spellconst. Hunter's Mark reads
+// it: client 1.60.1.71309 cut the ranks from 26/59/98/143 to 15/35/60/90
+// ranged attack power, which the engine follows.
+func activeSpellconstDir(t *testing.T) string {
+	t.Helper()
+	build, err := ReadActiveBuild("../..")
+	if err != nil {
+		t.Fatalf("reading the active build: %v", err)
+	}
+	return "../../data/builds/" + build + "/spellconst/"
 }
 
 // Forever's Curse of Recklessness gives the target no attack power: its

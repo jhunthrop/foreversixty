@@ -17,12 +17,11 @@ import (
 // moving a number.
 const clientSpellconstDir = "../../data/builds/1.60.1.70009/spellconst/"
 
-// trueshotAuraSpellconstDir is the build Trueshot Aura's ranks are pinned
-// against: client 1.60.1.70707 cut them to 15/22/30/40/50, and the
-// server's 70753 hotfix push (2026-11-03) raised them to 20/35/50/75/100,
-// which the engine follows. The 70753 spellconst carries the push once
-// simconst runs over the layered raw/ (pipeline.hotfix_push). The other
-// buffs stay on 70009, whose armor rows this reader still decodes.
+// trueshotAuraSpellconstDir is the 70753 spellconst (the server's hotfix
+// push layered over the client's SpellEffect rows) that the raid buff and
+// debuff ranks are pinned against. Trueshot Aura and Hunter's Mark, which
+// client 1.60.1.71309 changed, read the active build instead
+// (activeSpellconstDir).
 const trueshotAuraSpellconstDir = "../../data/builds/1.60.1.70753/spellconst/"
 
 // SpellEffect aura codes and misc values the buffs use.
@@ -141,7 +140,8 @@ func TestBattleShoutRanksMatchTheClient(t *testing.T) {
 }
 
 func TestTrueshotAuraRanksMatchTheClient(t *testing.T) {
-	assertRanks(t, "Trueshot Aura", loadClassFrom(t, trueshotAuraSpellconstDir, "hunter"), core.TrueshotAuraRanks, auraModRangedAttackPower, 0, false)
+	// Client 1.60.1.71309 cut the ranks to 15/30/45/65/90, which the engine follows.
+	assertRanks(t, "Trueshot Aura", loadClassFrom(t, activeSpellconstDir(t), "hunter"), core.TrueshotAuraRanks, auraModRangedAttackPower, 0, false)
 }
 
 func TestDevotionAuraRanksMatchTheClient(t *testing.T) {

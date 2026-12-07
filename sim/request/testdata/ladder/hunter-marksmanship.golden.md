@@ -100,13 +100,13 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 0000000000000000-0010000000000000-000000000000000000 | main_hand:1927 off_hand:1287 ranged:3036 | 37.2 | 4 | other:shoot=80.2, spell:3044=26.6, spell:13549=8.0, spell:1130=2.4, other:move=1.0 | {SpellID: 2643} |
-| 20 | 0000000000000000-0050150000000000-000000000000000000 | main_hand:2236 off_hand:1292 ranged:3021 | 64.7 | 5 | other:shoot=74.3, spell:14282=13.3, spell:13550=11.9, spell:19434=5.6, spell:1130=2.5 | - |
-| 30 | 0000000000000000-0050552001300000-000000000000000000 | main_hand:6692 off_hand:23168 ranged:274748 | 95.7 | 6 | other:shoot=75.6, spell:19434=15.8, spell:1978=13.0, spell:14283=8.1, spell:14323=2.5 | - |
-| 38 | 0000000000000000-0050552001521030-000000000000000000 | main_hand:869 off_hand:6829 ranged:2825 | 127.6 | 6 | other:shoot=78.2, spell:19434=19.7, spell:14284=8.8, spell:13552=5.3, spell:14323=2.5 | - |
-| 40 | 0000000000000000-0050552001521050-000000000000000000 | main_hand:2164 off_hand:9465 ranged:2825 | 143.4 | 6 | other:shoot=78.9, spell:19434=19.6, spell:14284=9.1, spell:13552=5.1, spell:14324=2.4 | {SpellID: 1310687} |
-| 50 | 5320000000000000-0050552001521050-000000000000000000 | main_hand:2163 off_hand:6660 ranged:2824 | 193.4 | 6 | other:shoot=88.2, spell:19434=20.6, spell:14285=11.4, spell:13551=7.1, spell:14324=2.5 | {SpellID: 1310785} |
-| 60 | 5320000500000000-0050552001521050-500000000000000000 | main_hand:22736 off_hand:23054 ranged:22811 | 320.4 | 6 | other:shoot=83.5, spell:14287=15.0, spell:20904=5.1, spell:13555=3.1, spell:14325=2.5 | {SpellID: 1310786} |
+| 10 | 0000000000000000-0010000000000000-000000000000000000 | main_hand:1927 off_hand:1287 ranged:3036 | 35.7 | 4 | other:shoot=80.2, spell:3044=26.6, spell:13549=8.0, spell:1130=2.4, other:move=1.0 | {SpellID: 2643} |
+| 20 | 0000000000000000-0050150000000000-000000000000000000 | main_hand:2236 off_hand:1292 ranged:3021 | 63.1 | 5 | other:shoot=74.3, spell:14282=13.3, spell:13550=11.9, spell:19434=5.6, spell:1130=2.5 | - |
+| 30 | 0000000000000000-0050552001300000-000000000000000000 | main_hand:6692 off_hand:23168 ranged:274748 | 92.8 | 6 | other:shoot=75.6, spell:19434=15.8, spell:1978=13.0, spell:14283=8.1, spell:14323=2.5 | - |
+| 38 | 0000000000000000-0050552001521030-000000000000000000 | main_hand:869 off_hand:6829 ranged:2825 | 124.0 | 6 | other:shoot=78.2, spell:19434=19.7, spell:14284=8.8, spell:13552=5.3, spell:14323=2.5 | - |
+| 40 | 0000000000000000-0050552001521050-000000000000000000 | main_hand:2164 off_hand:9465 ranged:2825 | 138.8 | 6 | other:shoot=78.9, spell:19434=19.6, spell:14284=9.1, spell:13552=5.1, spell:14324=2.4 | {SpellID: 1310687} |
+| 50 | 5320000000000000-0050552001521050-000000000000000000 | main_hand:2163 off_hand:6660 ranged:2824 | 186.4 | 6 | other:shoot=88.2, spell:19434=20.6, spell:14285=11.4, spell:13551=7.1, spell:14324=2.5 | {SpellID: 1310785} |
+| 60 | 5320000500000000-0050552001521050-500000000000000000 | main_hand:22736 off_hand:23054 ranged:22811 | 308.9 | 6 | other:shoot=83.5, spell:14287=15.0, spell:20904=5.1, spell:13555=3.1, spell:14325=2.5 | {SpellID: 1310786} |
 
 ## Learned but unused (informational)
 
