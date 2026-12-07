@@ -25,6 +25,7 @@
     onToggle,
     testid,
     chipTestid = testid,
+    even = false,
   }: {
     chips: readonly Chip[];
     /** The group's accessible name ("Show", "Starting points"). */
@@ -33,10 +34,19 @@
     testid?: string;
     /** Each chip's test id prefix (`<prefix>-<id>`), when the group's own id lives on a wrapper. */
     chipTestid?: string;
+    /** One row of equal columns, one per chip, at every width (the seven raid days). */
+    even?: boolean;
   } = $props();
 </script>
 
-<div class="ui-chips" role="group" aria-label={label} data-testid={testid}>
+<div
+  class="ui-chips"
+  class:ui-chips-even={even}
+  style:--chips-count={even ? chips.length : undefined}
+  role="group"
+  aria-label={label}
+  data-testid={testid}
+>
   {#each chips as chip (chip.id)}
     <button
       type="button"

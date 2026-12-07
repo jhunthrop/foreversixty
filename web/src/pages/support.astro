@@ -45,17 +45,19 @@ const steps = [
         </Plate>
       </Section>
       <Section title="Yours from your first boost" boxed testid="support-perks-section">
-        <ul class="m-0 flex list-none flex-col gap-2 p-0 py-2 text-[14px]">
-          {(SUPPORT.perks.all ?? []).map((perk) => (
-            <li class="flex items-center gap-2">
-              <SupportBadge level={1} size={20} />
-              {perk}
-            </li>
-          ))}
-        </ul>
+        <div class="flex items-start gap-4 py-2">
+          <span class="shrink-0">
+            <SupportBadge level={1} size={28} />
+          </span>
+          <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[14px] leading-5">
+            {(SUPPORT.perks.all ?? []).map((perk) => (
+              <li>{perk}</li>
+            ))}
+          </ul>
+        </div>
       </Section>
-      <Section title="How it works" boxed testid="support-how-section">
-        <ol class="m-0 flex flex-col gap-2 py-2 pl-5 text-[14px]">
+      <Section title="Paying and renewals" boxed testid="support-how-section">
+        <ol class="m-0 flex list-decimal flex-col gap-2 py-2 pl-5 text-[14px] leading-5">
           {steps.map((step) => (
             <li>{step}</li>
           ))}

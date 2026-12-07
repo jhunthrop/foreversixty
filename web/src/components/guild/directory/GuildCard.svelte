@@ -1,9 +1,12 @@
 <!-- web/src/components/guild/directory/GuildCard.svelte -->
-<!-- One recruiting guild (design/mocks/leftnav, Recruiting guilds): crest, name, size and play
-     style, the painted support badge in the corner from level I; where it plays, its language and
-     loot; the raid week in the viewer's clock; the classes it wants; "Supported by N members".
-     Level II wears the framed panel, level III the lead panel with its corners. No glows, no gold
-     names: the badge and the frame carry the level. Reused by the home page's Featured places. -->
+<!-- One recruiting guild (design/mocks/leftnav, Recruiting guilds; persona gate 2026-12-06): the
+     header image from level I, crest, name (it wraps, never truncates), size and play style, the
+     painted support badge from level I; on the Featured row a "Featured" tag beside the raid week;
+     where it plays, its language, loot and tier progress; the guild's own pitch in two lines; the
+     raid week in the viewer's clock; one chip per wanted line ("Holy Priest", the note on hover);
+     the reply speed and "Supported by N members". Level II wears the framed panel, level III the
+     lead panel, its content inset clear of the corner flourishes. No glows, no gold names: the
+     badge and the frame carry the level. Reused by the home page's Featured guilds. -->
 <script lang="ts">
   import { rulesetLabel } from '../../../lib/characters';
   import {
@@ -12,13 +15,15 @@
     languageName,
     lootLabel,
     playStyleLabel,
+    progressLine,
     scheduleLine,
     supportedBy,
+    wantedChips,
     type DirectoryGuild,
   } from '../../../lib/guild/directory';
+  import { replySpeedLine } from '../../../lib/guild/reply-speed';
   import { boostBadgeUrl } from '../../../lib/ui/assets';
   import { PLATE_SURFACE, classColor, frameClass } from '../../../lib/ui/primitives';
-  import { classDisplayName } from '../../../lib/sim/spec-label';
   import Crest from '../../ui/Crest.svelte';
   import FactionCrest from '../../character/FactionCrest.svelte';
   import { guildMarkSrc } from '../../../lib/guild/mark';
@@ -47,43 +52,65 @@
   const badge = $derived(badgeLevel(level));
   const raidDays = $derived(guild.schedule_local.map((s) => s.day));
   const when = $derived(scheduleLine(guild.schedule_local) || guild.schedule);
-  const classes = $derived([...new Set(guild.wanted.map((w) => w.class))]);
+  const wanted = $derived(wantedChips(guild.wanted));
   const faction = $derived(guild.faction === 'alliance' || guild.faction === 'horde' ? guild.faction : null);
   const style = $derived(playStyleLabel(guild.play_style));
-  const loot = $derived(lootLabel(guild.loot));
-  const sizeLine = $derived(
-    `${guild.members} ${guild.members === 1 ? 'member' : 'members'}${style ? ` · ${style}` : ''}`,
-  );
+  /** "· Semi-hardcore", kept on one line; the line breaks before it, never inside it. */
+  const styleTail = $derived(style === null ? '' : `· ${style}`);
+  const members = $derived(`${guild.members} ${guild.members === 1 ? 'member' : 'members'}`);
   const mark = $derived(guildMarkSrc({ crest_url: guild.crest_url, faction }));
   const facts = $derived(
     [
+      faction === null ? null : faction === 'alliance' ? 'Alliance' : 'Horde',
       `${guild.region.toUpperCase()} ${rulesetLabel(guild.ruleset)}`,
       languageName(guild.language),
-      loot,
+      lootLabel(guild.loot),
+      progressLine(guild.bosses_down, guild.bosses_total) || null,
     ].filter((f): f is string => f !== null),
   );
+  const reply = $derived(replySpeedLine(guild.reply_hours));
+  const supported = $derived(badge === null ? '' : supportedBy(guild.supporters));
+  const header = $derived(badge === null ? null : guild.header_url);
+  /** The lead panel's corners take the card's edges: its rows sit further in. */
+  const inset = $derived(frame === 'lead' ? 'px-6' : 'px-4');
 </script>
 
 <a
   class="{PLATE_SURFACE} {frameClass(frame)} guild-card flex flex-col"
+  class:pb-2={frame === 'lead'}
   href={guild.path}
   data-testid="guild-card"
   data-level={level}
   use:cardViewBeacon={guild.guild_id}
 >
   {#if frame === 'lead'}<FrameCorners />{/if}
-  {#if featured}
-    <div class="text-gold px-4 pt-3 text-[12px] font-bold" data-testid="guild-card-featured">Featured</div>
+  {#if header !== null}
+    <img
+      class="guild-card-header h-[72px] w-full object-cover"
+      src={header}
+      alt=""
+      loading="lazy"
+      data-testid="guild-card-header"
+    />
   {/if}
-  <div class="flex items-center gap-3 px-4 pt-4 pb-2">
+  <div
+    class="flex items-center gap-3 {inset} pb-2"
+    class:pt-4={frame !== 'lead'}
+    class:pt-6={frame === 'lead'}
+  >
     <FactionCrest {faction} src={mark} small />
-    <div class="min-w-0">
-      <div class="font-title text-cream truncate text-[18px] leading-[22px]">{guild.name}</div>
-      <div class="text-muted mt-0.5 text-[13px] leading-[18px]">{sizeLine}</div>
+    <div class="min-w-0 flex-1">
+      <div class="font-title text-cream text-[18px] leading-[22px] [overflow-wrap:anywhere]">
+        {guild.name}
+      </div>
+      <div class="text-muted mt-0.5 text-[13px] leading-[18px]">
+        <span class="inline-block whitespace-nowrap">{members}</span>
+        {#if style}<span class="inline-block whitespace-nowrap">{styleTail}</span>{/if}
+      </div>
     </div>
     {#if badge !== null}
       <img
-        class="ml-auto size-14 flex-none self-start"
+        class="size-14 flex-none self-start"
         src={boostBadgeUrl(badge, 64)}
         srcset={`${boostBadgeUrl(badge, 64)} 1x, ${boostBadgeUrl(badge, 128)} 2x`}
         alt={`Level ${badge} guild`}
@@ -94,42 +121,47 @@
       />
     {/if}
   </div>
-  <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 px-4 text-[13.5px]">
-    {#if faction !== null}
-      <span>{faction === 'alliance' ? 'Alliance' : 'Horde'}</span>
-    {/if}
+  <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 {inset} text-[13.5px]">
     {#each facts as fact (fact)}<span>{fact}</span>{/each}
   </div>
-  <div class="flex items-end justify-between gap-2.5 px-4 py-3">
+  {#if guild.pitch.trim() !== ''}
+    <p class="text-text m-0 {inset} line-clamp-2 pt-2 text-[13.5px] leading-5" data-testid="guild-card-pitch">
+      {guild.pitch}
+    </p>
+  {/if}
+  <div class="flex items-end justify-between gap-2.5 {inset} py-3">
     <WeekStrip days={raidDays} label={when === '' ? 'No raid days set' : `Raids ${when}`} />
-    {#if fits}<Tag tone="gold">Fits your nights</Tag>{/if}
+    {#if featured || fits}
+      <span class="flex flex-wrap justify-end gap-1.5">
+        {#if featured}<span data-testid="guild-card-featured"><Tag tone="gold">Featured</Tag></span>{/if}
+        {#if fits}<Tag tone="gold">Fits your nights</Tag>{/if}
+      </span>
+    {/if}
   </div>
   {#if when !== ''}
-    <div class="text-text px-4 pb-2 text-[13px]" data-testid="guild-card-when">{when}</div>
+    <div class="text-text {inset} pb-2 text-[13px]" data-testid="guild-card-when">{when}</div>
   {/if}
-  {#if classes.length > 0}
-    <div class="flex flex-wrap gap-2.5 px-4 pb-3.5">
-      {#each classes as cls (cls)}
-        <span
-          class="inline-flex items-center gap-1.5 text-[13px] font-bold"
-          style={`color: ${classColor(cls)}`}><Crest {cls} size={24} />{classDisplayName(cls)}</span
-        >
-      {/each}
+  <div class="flex flex-wrap gap-x-2.5 gap-y-1.5 {inset} pb-3.5" data-testid="guild-card-wanted">
+    {#each wanted as want (want.key)}
+      <span
+        class="inline-flex items-center gap-1.5 text-[13px] font-bold"
+        style={`color: ${classColor(want.cls)}`}
+        title={want.note === '' ? undefined : want.note}><Crest cls={want.cls} size={24} />{want.label}</span
+      >
+    {:else}
+      <span class="text-muted text-[13px]">Open to every class</span>
+    {/each}
+  </div>
+  {#if reply !== '' || supported !== ''}
+    <div class="text-muted mt-auto {inset} pb-2.5 text-[13px]">
+      <Divided gap={0}>
+        <div class="flex flex-wrap justify-between gap-x-2.5 pt-2">
+          <span data-testid="guild-card-reply">{reply}</span>
+          {#if supported !== ''}<span data-testid="guild-card-supported">{supported}</span>{/if}
+        </div>
+      </Divided>
     </div>
   {/if}
-  <div class="text-muted mt-auto px-4 pb-2.5 text-[13px]">
-    <Divided gap={0}>
-      <div class="flex justify-between gap-2.5">
-        <span
-          >{guild.wanted.length === 0
-            ? 'Open to every class'
-            : `Wants ${classes.length} ${classes.length === 1 ? 'class' : 'classes'}`}</span
-        >
-        {#if badge !== null}<span data-testid="guild-card-supported">{supportedBy(guild.supporters)}</span
-          >{/if}
-      </div>
-    </Divided>
-  </div>
 </a>
 
 <style>
@@ -139,5 +171,8 @@
   }
   .guild-card:hover .font-title {
     text-decoration: underline;
+  }
+  .guild-card-header {
+    border-radius: calc(var(--radius-plate) - 1px) calc(var(--radius-plate) - 1px) 0 0;
   }
 </style>

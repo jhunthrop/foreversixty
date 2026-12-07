@@ -154,6 +154,9 @@ function row(seed: RowSeed): DirectoryGuild {
     members: 40,
     header_url: null,
     updated_at: '2026-12-05T18:00:00Z',
+    reply_hours: 40,
+    bosses_down: 0,
+    bosses_total: 10,
     ...seed,
   };
 }
@@ -284,42 +287,33 @@ const REST: DirectoryGuild[] = [
 ];
 
 export function directory(): Directory {
-  return {
-    guilds: [...LEVEL_III, ...REST],
-    featured: LEVEL_III,
-    total: LEVEL_III.length + REST.length,
-    page: 1,
-  };
+  // The API leaves the Featured guilds out of the ranked list; the total counts each guild once.
+  return { guilds: REST, featured: LEVEL_III, total: LEVEL_III.length + REST.length, page: 1 };
 }
 
-/** The home page's Featured places: level II and III guilds. */
+/** The home page's Featured guilds: three, one row from 1024 px. */
 export function featuredGuilds(): DirectoryGuild[] {
-  return [...LEVEL_III, ...REST.slice(0, 1)];
+  return LEVEL_III;
 }
 
 // ---- looking for guild --------------------------------------------------------------------
 
-/** A best boss kill: [percentile or null, boss, figure]; the metric follows the role. */
-type ParseFx = [number | null, string, number] | null;
-
 function player(
   name: string,
   cls: string,
-  /** The spec's slug inside its class ("holy"); the API sends the key, "paladin-holy". */
   spec: string,
   role: LfgPlayer['role'],
   itemLevel: number,
   note: string,
   days: number[],
   playStyle: LfgPlayer['play_style'],
-  parse: ParseFx,
 ): LfgPlayer {
   return {
     character: {
       key: `us/pvp/${name.toLowerCase()}`,
       name,
       class: cls,
-      spec: `${cls}-${spec}`,
+      spec,
       level: 60,
       faction: cls === 'paladin' || cls === 'hunter' ? 'alliance' : 'horde',
       region: 'us',
@@ -333,17 +327,6 @@ function player(
     language: 'en',
     play_style: playStyle,
     updated_at: '2026-12-05T20:00:00Z',
-    best_parse:
-      parse === null
-        ? null
-        : {
-            metric: role === 'healer' ? 'hps' : 'dps',
-            value: parse[2],
-            percentile: parse[0],
-            encounter: parse[1],
-            report_id: `fx-${name.toLowerCase()}`,
-            fight_index: 7,
-          },
   };
 }
 
@@ -353,58 +336,53 @@ export function lfgPage(officer: boolean): LfgPage {
       player(
         'Solenne',
         'paladin',
-        'holy',
+        'Holy',
         'healer',
         66,
         'Healed Onyxia 40 times on my last guild. Want a raid that starts on time.',
         [2, 4, 0],
         'semi_hardcore',
-        [91, 'Onyxia', 465],
       ),
       player(
         'Brannock',
         'warrior',
-        'protection',
+        'Protection',
         'tank',
         64,
         'Main tank, 9k health raid-buffed. Will bring my own consumables.',
         [1, 3, 5],
         'hardcore',
-        [68, 'Magmadar', 412],
       ),
       player(
         'Tessaly',
         'mage',
-        'fire',
+        'Fire',
         'damage',
         63,
         'Fire mage, parsing 90+ on trash. Weekdays after 8 pm.',
         [2, 3, 4],
         'semi_hardcore',
-        [84, 'Lucifron', 702],
       ),
       player(
         'Wulfric',
         'rogue',
-        'combat',
+        'Combat',
         'damage',
         61,
         'Looking for a casual home. Can raid Sunday and one weeknight.',
         [0, 3],
         'casual',
-        null,
       ),
-      player('Maribeth', 'priest', 'holy', 'healer', 65, '', [2, 4], 'semi_hardcore', [null, 'Onyxia', 388]),
+      player('Maribeth', 'priest', 'Holy', 'healer', 65, '', [2, 4], 'semi_hardcore'),
       player(
         'Orrin',
         'druid',
-        'restoration',
+        'Restoration',
         'healer',
         62,
         'Resto druid, innervate on every call.',
         [1, 2, 4, 6],
         'hardcore',
-        [57, 'Gehennas', 341],
       ),
     ],
     total: 6,

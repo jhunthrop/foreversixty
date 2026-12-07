@@ -7,7 +7,7 @@ import {
   SUPPORT,
   formatPrice,
   levelFor,
-  levelPriceLine,
+  levelPriceLines,
   nextLevel,
   nextLevelLine,
   progressPercent,
@@ -55,7 +55,8 @@ describe('support levels', () => {
   it('prices a level in total', () => {
     expect(formatPrice(350)).toBe('$3.50');
     expect(formatPrice(3500)).toBe('$35');
-    expect(levelPriceLine({ level: 1, boosts: 3 })).toBe('3 boosts · $10.50 a month in total');
+    expect(levelPriceLines({ level: 1, boosts: 3 })).toEqual(['3 boosts', '$10.50 a month']);
+    expect(levelPriceLines({ level: 3, boosts: 10 })).toEqual(['10 boosts', '$35 a month']);
   });
 
   it('lists four names then "and N more"', () => {

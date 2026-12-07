@@ -7,7 +7,8 @@
 // other classes, a schedule that misses the viewer's days and hours); a guild with no structured
 // schedule is never dropped by a day or hour filter it cannot answer, it only sorts after the
 // guilds that match. Ranking: support level (3 to 0), then match score, then recruit_updated_at.
-// Featured: up to 3 level III guilds among the matches, rotated daily.
+// Featured: up to 3 level III guilds among the matches, rotated daily, left out of the
+// ranked pages so no guild shows twice.
 package guilds
 
 import (
@@ -65,7 +66,11 @@ type DirectoryGuild struct {
 	Path      string        `json:"path"`
 	HeaderURL *string       `json:"header_url"`
 	UpdatedAt *time.Time    `json:"updated_at"`
-	score     int
+	// BossesDown and BossesTotal are the tier's progress as the link preview counts it
+	// (tierDown, public reports only): "3/10".
+	BossesDown  int `json:"bosses_down"`
+	BossesTotal int `json:"bosses_total"`
+	score       int
 	// zone is the guild's raid time zone.
 	zone string
 }
@@ -106,7 +111,7 @@ select g.id, g.name, g.region, g.ruleset, coalesce(g.faction, ''), g.crest_key, 
        (select count(*) from guild_supports gs where gs.guild_id = g.id and gs.status in ` + SupportCountedSQL + `),
        g.recruit_play_style, g.recruit_loot, g.recruit_language, g.recruit_schedule, g.recruit_pitch,
        (select count(*) from guild_members m where m.guild_id = g.id and m.verified_at is not null),
-       g.recruit_updated_at
+       g.recruit_updated_at, g.header_key
 from guilds g
 where g.recruit_open and g.support_level >= $1
   and ($2 = '' or g.faction = $2) and ($3 = '' or g.region = $3) and ($4 = '' or g.ruleset = $4)
@@ -124,16 +129,20 @@ func (s *Store) directoryCandidates(ctx context.Context, q DirectoryQuery) ([]Di
 	var out []DirectoryGuild
 	for rows.Next() {
 		var d DirectoryGuild
-		var crest *string
+		var crest, header *string
 		var wanted, schedule []byte
 		var level int16
 		if err := rows.Scan(&d.GuildID, &d.Name, &d.Region, &d.Ruleset, &d.Faction, &crest, &d.Schedule,
 			&wanted, &d.zone, &level, &d.Supporters, &d.PlayStyle, &d.Loot, &d.Language, &schedule, &d.Pitch,
-			&d.Members, &d.UpdatedAt); err != nil {
+			&d.Members, &d.UpdatedAt, &header); err != nil {
 			return nil, fmt.Errorf("guilds: directory: %w", err)
 		}
 		d.Level = int(level)
 		d.CrestURL = CrestURL(s.APIBaseURL, d.GuildID, crest)
+		// The header image on the card is a level I perk.
+		if d.Level >= HeaderMinLevel {
+			d.HeaderURL = HeaderURL(s.APIBaseURL, d.GuildID, header)
+		}
 		d.Path = GuildPagePath(Guild{Region: d.Region, Ruleset: d.Ruleset, Name: d.Name})
 		if err := json.Unmarshal(wanted, &d.Wanted); err != nil {
 			return nil, fmt.Errorf("guilds: directory wanted %d: %w", d.GuildID, err)
@@ -286,41 +295,67 @@ func (s *Store) FeaturedGuilds(ctx context.Context, q DirectoryQuery, now time.T
 	if err != nil {
 		return nil, err
 	}
-	picked := rotate(rows, now, n)
-	return s.withScheduleWords(ctx, picked)
+	return s.withCardFacts(ctx, rotate(rows, now, n))
 }
 
-// Directory answers one page of q's matches and the Featured row.
+// Directory answers one page of q's matches and the Featured row. The Featured guilds are left
+// out of the ranked pages (they show once, in the row), so the pages page the rest; Total counts
+// every match once.
 func (s *Store) Directory(ctx context.Context, q DirectoryQuery, now time.Time) (Directory, error) {
 	rows, err := s.matched(ctx, q, now)
 	if err != nil {
 		return Directory{}, err
 	}
-	var top []DirectoryGuild
-	for _, d := range rows {
-		if d.Level >= directoryFeaturedLevel {
-			top = append(top, d)
-		}
-	}
-	featured, err := s.withScheduleWords(ctx, rotate(top, now, directoryFeatured))
+	picked := rotate(featuredCandidates(rows), now, directoryFeatured)
+	ranked := withoutGuilds(rows, picked)
+	featured, err := s.withCardFacts(ctx, picked)
 	if err != nil {
 		return Directory{}, err
 	}
-	from := min((q.Page-1)*q.Limit, len(rows))
-	to := min(from+q.Limit, len(rows))
-	page, err := s.withScheduleWords(ctx, rows[from:to])
+	from := min((q.Page-1)*q.Limit, len(ranked))
+	to := min(from+q.Limit, len(ranked))
+	page, err := s.withCardFacts(ctx, ranked[from:to])
 	if err != nil {
 		return Directory{}, err
 	}
 	return Directory{Guilds: page, Featured: featured, Total: len(rows), Page: q.Page}, nil
 }
 
-// withScheduleWords fills the schedule words of rows whose officers wrote none from their
-// planned raids (the legacy row's rule), for the rows answered only.
-func (s *Store) withScheduleWords(ctx context.Context, rows []DirectoryGuild) ([]DirectoryGuild, error) {
+// featuredCandidates is the rows at the Featured row's level, rank kept.
+func featuredCandidates(rows []DirectoryGuild) []DirectoryGuild {
+	var top []DirectoryGuild
+	for _, d := range rows {
+		if d.Level >= directoryFeaturedLevel {
+			top = append(top, d)
+		}
+	}
+	return top
+}
+
+// withoutGuilds is rows less the guilds in drop, order kept.
+func withoutGuilds(rows, drop []DirectoryGuild) []DirectoryGuild {
+	skip := make(map[int64]bool, len(drop))
+	for _, d := range drop {
+		skip[d.GuildID] = true
+	}
+	out := make([]DirectoryGuild, 0, len(rows))
+	for _, d := range rows {
+		if !skip[d.GuildID] {
+			out = append(out, d)
+		}
+	}
+	return out
+}
+
+// withCardFacts fills what the card shows beyond the match, for the rows answered only: the
+// schedule words of rows whose officers wrote none (from their planned raids, the legacy row's
+// rule), the reply speed, and the tier's progress as the link preview counts it.
+func (s *Store) withCardFacts(ctx context.Context, rows []DirectoryGuild) ([]DirectoryGuild, error) {
 	out := make([]DirectoryGuild, len(rows))
 	copy(out, rows)
+	ids := make([]int64, len(out))
 	for i := range out {
+		ids[i] = out[i].GuildID
 		if out[i].Schedule != "" {
 			continue
 		}
@@ -329,6 +364,21 @@ func (s *Store) withScheduleWords(ctx context.Context, rows []DirectoryGuild) ([
 			return nil, err
 		}
 		out[i].Schedule = words
+	}
+	hours, err := s.ReplyHours(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	down, err := s.tiersDown(ctx, ids, countedReports(false))
+	if err != nil {
+		return nil, err
+	}
+	for i := range out {
+		if h, ok := hours[out[i].GuildID]; ok {
+			out[i].ReplyHours = &h
+		}
+		out[i].BossesDown = down[out[i].GuildID]
+		out[i].BossesTotal = len(lootBosses)
 	}
 	return out, nil
 }

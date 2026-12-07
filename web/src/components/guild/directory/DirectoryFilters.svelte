@@ -2,7 +2,8 @@
 <!-- The Recruiting guilds filters (design/mocks/leftnav, Recruiting guilds): realm, faction, the
      days the viewer can raid (day chips, their own clock), the role and class the guild must
      want, play style, loot rules and language. The parent owns the state; every change answers a
-     new DirectoryFilters back at page 1. -->
+     new DirectoryFilters back at page 1. The seven days sit in one row at every width; "Clear
+     filters" is a text link beside the first label, shown while any filter is set. -->
 <script lang="ts">
   import { REGIONS, RULESETS } from '../../../lib/characters';
   import {
@@ -18,14 +19,21 @@
     type DirectoryFilters,
   } from '../../../lib/guild/directory';
   import { classDisplayName } from '../../../lib/sim/spec-label';
-  import { CLASS_SLUGS } from '../../../lib/ui/primitives';
+  import { CLASS_SLUGS, LINK } from '../../../lib/ui/primitives';
   import { FIELD_LABEL } from '../../../lib/ui/field';
-  import Button from '../../ui/Button.svelte';
   import Chips from '../../ui/Chips.svelte';
   import Select from '../../ui/Select.svelte';
 
-  let { filters, onChange }: { filters: DirectoryFilters; onChange: (next: DirectoryFilters) => void } =
-    $props();
+  let {
+    filters,
+    onChange,
+    idPrefix = 'directory',
+  }: {
+    filters: DirectoryFilters;
+    onChange: (next: DirectoryFilters) => void;
+    /** Field ids start with it, so the rail panel and the phone sheet never share an id. */
+    idPrefix?: string;
+  } = $props();
 
   const ANY = { value: '', label: 'Any' };
   type TextFilter = Exclude<keyof DirectoryFilters, 'days' | 'page'>;
@@ -77,26 +85,28 @@
 
 <div class="flex flex-col gap-3.5" data-testid="directory-filters">
   <div class="flex flex-col gap-[6px]">
-    <span class={FIELD_LABEL} id="directory-days-label">I can raid on</span>
-    <Chips {chips} label="I can raid on" onToggle={toggleDay} testid="directory-days" />
+    <div class="flex items-baseline justify-between gap-3">
+      <span class={FIELD_LABEL} id={`${idPrefix}-days-label`}>I can raid on</span>
+      {#if hasFilters(filters)}
+        <button
+          type="button"
+          class="{LINK} text-[13px]"
+          onclick={() => onChange({ ...EMPTY_FILTERS, days: [] })}
+          data-testid="directory-clear">Clear filters</button
+        >
+      {/if}
+    </div>
+    <Chips {chips} even label="I can raid on" onToggle={toggleDay} testid="directory-days" />
   </div>
   {#each fields as field (field.key)}
     <div class="flex flex-col gap-[6px]">
-      <label class={FIELD_LABEL} for={`directory-${field.key}`}>{field.label}</label>
+      <label class={FIELD_LABEL} for={`${idPrefix}-${field.key}`}>{field.label}</label>
       <Select
-        id={`directory-${field.key}`}
+        id={`${idPrefix}-${field.key}`}
         size="compact"
         options={field.options}
         bind:value={() => filters[field.key], (value) => set(field.key, value)}
       />
     </div>
   {/each}
-  {#if hasFilters(filters)}
-    <Button
-      size="sm"
-      tone="secondary"
-      onclick={() => onChange({ ...EMPTY_FILTERS, days: [] })}
-      testid="directory-clear">Clear filters</Button
-    >
-  {/if}
 </div>

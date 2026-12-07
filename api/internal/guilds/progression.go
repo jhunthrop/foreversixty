@@ -189,14 +189,40 @@ func (s *Store) Progression(ctx context.Context, guildID int64, member bool) (Pr
 // selects (countedReports): the one figure the Progression tab's tier bar, the Overview and the
 // page header all read, so they never disagree.
 func (s *Store) tierDown(ctx context.Context, guildID int64, counted string) (int, error) {
-	var down int
-	if err := s.Pool.QueryRow(ctx, `
-		select count(distinct f.encounter_id) from fights f join reports r on r.id = f.report_id
-		where r.guild_id = $1 and f.kill and f.encounter_id = any($2) and `+counted,
-		guildID, allLoot.encounters).Scan(&down); err != nil {
-		return 0, fmt.Errorf("guilds: tier down: %w", err)
+	down, err := s.tiersDown(ctx, []int64{guildID}, counted)
+	if err != nil {
+		return 0, err
 	}
-	return down, nil
+	return down[guildID], nil
+}
+
+// tiersDown is tierDown for many guilds in one read (the recruiting directory's cards); a guild
+// with no kill is absent from the map.
+func (s *Store) tiersDown(ctx context.Context, guildIDs []int64, counted string) (map[int64]int, error) {
+	out := map[int64]int{}
+	if len(guildIDs) == 0 {
+		return out, nil
+	}
+	rows, err := s.Pool.Query(ctx, `
+		select r.guild_id, count(distinct f.encounter_id) from fights f join reports r on r.id = f.report_id
+		where r.guild_id = any($1) and f.kill and f.encounter_id = any($2) and `+counted+`
+		group by r.guild_id`, guildIDs, allLoot.encounters)
+	if err != nil {
+		return nil, fmt.Errorf("guilds: tier down: %w", err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var down int
+		if err := rows.Scan(&id, &down); err != nil {
+			return nil, fmt.Errorf("guilds: tier down: %w", err)
+		}
+		out[id] = down
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("guilds: tier down: %w", err)
+	}
+	return out, nil
 }
 
 // encounterProgress reads one named encounter's standing from the reports counted selects

@@ -8,7 +8,8 @@ import type { PanelFrame } from '../ui/primitives';
 import type { BoostLevel } from '../ui/assets';
 import { API_BASE_URL } from '../planner/config';
 import { isRegion, isRuleset } from '../characters';
-import { viewerZone } from '../dates';
+import { viewerLocale, viewerZone, wallClockRange, wallClock } from '../dates';
+import { classDisplayName } from '../sim/spec-label';
 import { call } from './api';
 import type { RecruitWanted } from './recruit-api';
 
@@ -17,10 +18,12 @@ export interface Option<T extends string = string> {
   label: string;
 }
 
+/** Play styles. The stored `hardcore` reads "Progression raiding" so it never reads as the
+ *  Hardcore ruleset; the value stays for the rows and links that already carry it. */
 export const PLAY_STYLES = [
   { value: 'casual', label: 'Casual' },
   { value: 'semi_hardcore', label: 'Semi-hardcore' },
-  { value: 'hardcore', label: 'Hardcore' },
+  { value: 'hardcore', label: 'Progression raiding' },
 ] as const satisfies readonly Option[];
 
 export const LOOT_RULES = [
@@ -28,7 +31,6 @@ export const LOOT_RULES = [
   { value: 'dkp', label: 'DKP' },
   { value: 'epgp', label: 'EPGP' },
   { value: 'soft_reserve', label: 'Soft reserve' },
-  { value: 'gdkp', label: 'GDKP' },
   { value: 'master_loot', label: 'Master loot' },
 ] as const satisfies readonly Option[];
 
@@ -49,10 +51,11 @@ export const WEEK = [1, 2, 3, 4, 5, 6, 0] as const;
 const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 const DAY_LETTER = ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as const;
 
-/** Every half hour of a day as a select's options ("00:00" to "23:30"), for raid and play hours. */
+/** Every half hour of a day as a select's options (values "00:00" to "23:30"), for raid and play
+ *  hours, labelled in the viewer's hour cycle ("7:30 pm" or "19:30"). */
 export const HALF_HOURS: Option[] = Array.from({ length: 48 }, (_, i) => {
   const clock = `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 === 0 ? '00' : '30'}`;
-  return { value: clock, label: clock };
+  return { value: clock, label: wallClock(clock) };
 });
 
 export function dayShort(day: number): string {
@@ -111,10 +114,18 @@ export interface DirectoryGuild {
   wanted: RecruitWanted[];
   members: number;
   path: string;
+  /** Set from level I only (the header image perk). */
   header_url: string | null;
   updated_at: string | null;
+  /** The usual reply time in hours (lib/guild/reply-speed.ts); null under three answers. */
+  reply_hours: number | null;
+  /** The tier's progress from public reports, as the link preview counts it. */
+  bosses_down: number;
+  bosses_total: number;
 }
 
+/** The Featured row (up to 3) is left out of the ranked `guilds` on every page; `total` counts
+ *  every match once, so the count line matches the cards. */
 export interface Directory {
   guilds: DirectoryGuild[];
   featured: DirectoryGuild[];
@@ -229,7 +240,7 @@ export function hasFilters(filters: DirectoryFilters): boolean {
 }
 
 export const DIRECTORY_PAGE = 24;
-export const HOME_FEATURED = 4;
+export const HOME_FEATURED = 3;
 
 export function fetchDirectory(
   filters: DirectoryFilters,
@@ -263,12 +274,82 @@ export function supportedBy(count: number): string {
   return `Supported by ${count} ${count === 1 ? 'member' : 'members'}`;
 }
 
-/** "Wed, Thu and Sun at 20:00 your time" from the viewer-zone schedule; "" without one. */
-export function scheduleLine(slots: readonly RecruitSlot[]): string {
+/** "Tue, Thu and Sun". */
+function dayList(days: readonly string[]): string {
+  return days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days.at(-1)}` : (days[0] ?? '');
+}
+
+/**
+ * The viewer-zone schedule in the viewer's own clock (the shared `wallClockRange`), read Monday
+ * first: "Wed, Thu and Sun, 8 to 11 pm your time" when every night keeps the same hours, else each
+ * night with its own ("Tue 8 to 11 pm, Sun 7 to 10 pm your time"); "" without a schedule. Looking
+ * for guild reads it for a player's nights too.
+ */
+export function scheduleLine(slots: readonly RecruitSlot[], locale: string = viewerLocale()): string {
   if (slots.length === 0) return '';
   const weekIndex = (day: number): number => (day + 6) % 7;
   const ordered = [...slots].sort((a, b) => weekIndex(a.day) - weekIndex(b.day));
-  const days = ordered.map((s) => dayShort(s.day)).filter((d, i, all) => all.indexOf(d) === i);
-  const list = days.length > 1 ? `${days.slice(0, -1).join(', ')} and ${days.at(-1)}` : days[0];
-  return `${list} at ${ordered[0].start} your time`;
+  const hours = (s: RecruitSlot): string => wallClockRange(s.start, s.end, locale);
+  const first = hours(ordered[0]);
+  if (ordered.every((s) => hours(s) === first)) {
+    const days = ordered.map((s) => dayShort(s.day)).filter((d, i, all) => all.indexOf(d) === i);
+    return `${dayList(days)}, ${first} your time`;
+  }
+  return `${ordered.map((s) => `${dayShort(s.day)} ${hours(s)}`).join(', ')} your time`;
+}
+
+/** One wanted line as the card's chip: "Holy Priest", or the class alone when any spec will do. */
+export interface WantedChip {
+  key: string;
+  cls: string;
+  label: string;
+  /** The officers' note, shown on hover; "" without one. */
+  note: string;
+}
+
+export function wantedChips(wanted: readonly RecruitWanted[]): WantedChip[] {
+  return wanted.map((w) => ({
+    key: `${w.class}/${w.spec ?? ''}`,
+    cls: w.class,
+    label: w.spec_name ?? classDisplayName(w.class),
+    note: w.note,
+  }));
+}
+
+/** "3/10 bosses down"; "" before the first kill or without a tier. */
+export function progressLine(down: number, total: number): string {
+  return down > 0 && total > 0 ? `${down}/${total} bosses down` : '';
+}
+
+/** The words after the count: "guilds recruiting, best fit first", or with any filter set
+ *  "guilds fit your filters, best fit first". */
+export function countWords(total: number, filtered: boolean): string {
+  const noun = total === 1 ? 'guild' : 'guilds';
+  return filtered
+    ? `${noun} ${total === 1 ? 'fits' : 'fit'} your filters, best fit first`
+    : `${noun} recruiting, best fit first`;
+}
+
+/** How many ranked pages the directory has: the Featured guilds sit outside the pages. */
+export function directoryPages(
+  result: Pick<Directory, 'total' | 'featured'>,
+  perPage = DIRECTORY_PAGE,
+): number {
+  return Math.max(1, Math.ceil((result.total - result.featured.length) / perPage));
+}
+
+/** How many filters are set, for the phone's "Filters · n" button. */
+export function filterCount(filters: DirectoryFilters): number {
+  const text = (Object.keys(KEYS) as TextKey[]).filter((key) => filters[key] !== '').length;
+  return text + (filters.days.length > 0 ? 1 : 0);
+}
+
+/**
+ * The filters a page opens with: the URL's own when it holds any, else the class of the viewer's
+ * current character (the header's pointer), so the header's "Guilds that need your class" holds
+ * from the first paint; it shows as a set filter and clears like any other. No character: none.
+ */
+export function defaultFilters(fromUrl: DirectoryFilters, classSlug: string | null): DirectoryFilters {
+  if (hasFilters(fromUrl) || classSlug === null || !allowed('class', classSlug)) return fromUrl;
+  return { ...fromUrl, class: classSlug };
 }

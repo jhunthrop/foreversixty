@@ -36,6 +36,12 @@ describe('the raid plaque', () => {
       '5 ranged',
     ]);
     expect(roleCounts({ ...COUNTS, melee: undefined, ranged: undefined })).toHaveLength(2);
+    expect(roleCounts({ ...COUNTS, tanks: 1, healers: 1 }).map((r) => `${r.n} ${r.word}`)).toEqual([
+      '1 tank',
+      '1 healer',
+      '7 melee',
+      '5 ranged',
+    ]);
   });
 
   it('signs up as the saved role, else the spec, else a one-role class', () => {

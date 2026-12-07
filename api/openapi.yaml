@@ -5822,7 +5822,7 @@ components:
         updated_at: { type: [string, "null"], format: date-time }
         reply_hours: { type: [integer, "null"], minimum: 1, description: "Median hours from application to the first officer message or decision over the last 90 days; null with fewer than 3 answered." }
         play_style: { type: [string, "null"], enum: [casual, semi_hardcore, hardcore, null] }
-        loot: { type: [string, "null"], enum: [loot_council, dkp, epgp, soft_reserve, gdkp, master_loot, null] }
+        loot: { type: [string, "null"], enum: [loot_council, dkp, epgp, soft_reserve, master_loot, null] }
         language: { type: string, pattern: '^[a-z]{2}$', description: ISO 639-1, en by default. }
         schedule: { type: array, maxItems: 7, items: { $ref: '#/components/schemas/RecruitSlot' }, description: "Weekly raids in the guild's raid_timezone." }
     RecruitSlot:
@@ -5847,7 +5847,7 @@ components:
         "" clear them; language "" resets it to en. A bad field is a 422 naming it.
       properties:
         play_style: { type: string, enum: [casual, semi_hardcore, hardcore, ""] }
-        loot: { type: string, enum: [loot_council, dkp, epgp, soft_reserve, gdkp, master_loot, ""] }
+        loot: { type: string, enum: [loot_council, dkp, epgp, soft_reserve, master_loot, ""] }
         language: { type: string }
         schedule: { type: array, maxItems: 7, items: { $ref: '#/components/schemas/RecruitSlot' } }
         open: { type: boolean }
@@ -5989,7 +5989,9 @@ components:
           description: The newest message's author role, applicant or officer; null with no messages
     RecruitingDirectory:
       type: object
-      description: GET /v1/guilds/recruiting in directory mode.
+      description: >-
+        GET /v1/guilds/recruiting in directory mode. featured (up to 3 level III guilds, rotated
+        daily) is left out of the ranked guilds on every page; total counts every match once.
       required: [guilds, featured, total, page]
       properties:
         guilds: { type: array, items: { $ref: '#/components/schemas/DirectoryGuild' } }
@@ -6067,8 +6069,10 @@ components:
       description: >-
         A directory row: the legacy RecruitingGuild fields with their meaning (faction "" when
         unknown, needs "" with no spec or role asked), then the card. schedule_local is the
-        weekly schedule in the viewer's tz.
-      required: [guild_id, name, faction, schedule, needs, crest_url, region, ruleset, level, supporters, play_style, loot, language, schedule_local, schedule_matched, pitch, wanted, members, path, header_url, updated_at]
+        weekly schedule in the viewer's tz. header_url is set from level I only. reply_hours is the
+        median reply time over 90 days (null under three answers); bosses_down of bosses_total is
+        the tier's progress from public reports, as the link preview counts it.
+      required: [guild_id, name, faction, schedule, needs, crest_url, reply_hours, region, ruleset, level, supporters, play_style, loot, language, schedule_local, schedule_matched, pitch, wanted, members, path, header_url, updated_at, bosses_down, bosses_total]
       properties:
         guild_id: { type: integer, format: int64 }
         name: { type: string }
@@ -6091,6 +6095,9 @@ components:
         path: { type: string }
         header_url: { type: [string, "null"] }
         updated_at: { type: [string, "null"], format: date-time }
+        reply_hours: { type: [integer, "null"] }
+        bosses_down: { type: integer, minimum: 0 }
+        bosses_total: { type: integer, minimum: 0 }
     RecruitingGuilds:
       type: object
       required: [rows]
