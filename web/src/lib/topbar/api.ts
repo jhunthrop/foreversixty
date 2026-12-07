@@ -1,21 +1,25 @@
 // web/src/lib/topbar/api.ts
-// The top bar's reads and writes (spec 2026-12-07-top-bar.md section 9): the unread counts and next
-// raid, the Activity inbox and its read mark, the message threads and a thread's read mark. Every
-// answer is normalised at this edge, so a field the API leaves out reads as zero or null and the
-// panels never draw `undefined`. The shapes live in ./api-types.ts.
+// The top bar's reads and writes (spec 2026-12-07-top-bar.md section 9, api/openapi.yaml): the
+// unread counts and next raid, the Activity inbox and its read mark, the message threads and a
+// thread's read mark, the guild search. Every answer is normalised at this edge, so a field the API
+// leaves out reads as zero or null and the panels never draw `undefined`; an Activity row's data
+// strings become numbers here. The shapes live in ./api-types.ts.
 import { requestEnvelope } from '../account/api';
 import { API_BASE_URL } from '../planner/config';
 import {
   ACTIVITY_GROUPS,
-  COUNTED_GROUPS,
+  UNREAD_GROUPS,
+  type ActivityData,
   type ActivityGroup,
   type ActivityPage,
   type ActivityRow,
-  type CountedGroup,
   type GuildSearchHit,
+  type InboxGuild,
   type InboxPage,
   type InboxThread,
   type NextRaidSummary,
+  type UnreadGroup,
+  type UnreadQuery,
   type UnreadSummary,
 } from './api-types';
 
@@ -28,17 +32,20 @@ const count = (value: unknown): number =>
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
+const text = (value: unknown): string => (typeof value === 'string' ? value : '');
+
 function nextRaidOf(value: unknown): NextRaidSummary | null {
-  if (!isRecord(value) || typeof value.starts_at !== 'string' || typeof value.zone !== 'string') return null;
-  return value as unknown as NextRaidSummary;
+  if (!isRecord(value) || typeof value.starts_at !== 'string' || typeof value.path !== 'string') return null;
+  const raid = value as unknown as NextRaidSummary;
+  return { ...raid, zone: text(value.zone), zone_name: text(value.zone_name) || text(value.title) };
 }
 
 /** The unread read's answer with every count present and never negative. */
 export function normaliseUnread(value: unknown): UnreadSummary {
   const raw = isRecord(value) ? value : {};
   const groups = isRecord(raw.by_group) ? raw.by_group : {};
-  const byGroup = Object.fromEntries(COUNTED_GROUPS.map((group) => [group, count(groups[group])])) as Record<
-    CountedGroup,
+  const byGroup = Object.fromEntries(UNREAD_GROUPS.map((group) => [group, count(groups[group])])) as Record<
+    UnreadGroup,
     number
   >;
   return {
@@ -52,17 +59,39 @@ export function normaliseUnread(value: unknown): UnreadSummary {
 const groupOf = (value: unknown): ActivityGroup =>
   ACTIVITY_GROUPS.includes(value as ActivityGroup) ? (value as ActivityGroup) : 'account';
 
-/** A row the web can open: a `web_link` that is a site path. The rest are left out (spec 9.2). */
+/** A whole positive id from the API's string (or number); undefined otherwise. */
+function idOf(value: unknown): number | undefined {
+  const n = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value;
+  return typeof n === 'number' && Number.isInteger(n) && n > 0 ? n : undefined;
+}
+
+/** ActivityRow.data's strings, the ids as numbers; a fact that does not parse is left out. */
+export function activityDataOf(value: unknown): ActivityData {
+  if (!isRecord(value)) return {};
+  const starts = text(value.starts_at);
+  const facts: ActivityData = {
+    guild_id: idOf(value.guild_id),
+    raid_id: idOf(value.raid_id),
+    application_id: idOf(value.application_id),
+    starts_at: starts !== '' && !Number.isNaN(Date.parse(starts)) ? starts : undefined,
+    class: text(value.class) || undefined,
+  };
+  return Object.fromEntries(Object.entries(facts).filter(([, fact]) => fact !== undefined)) as ActivityData;
+}
+
+/** A row the web can open: a `web_link` that is a site path (null or none is left out, spec 9.2). */
 function activityRowOf(value: unknown): ActivityRow | null {
   if (!isRecord(value) || typeof value.id !== 'number' || typeof value.title !== 'string') return null;
-  const link = typeof value.web_link === 'string' ? value.web_link : '';
+  const link = text(value.web_link);
   if (!link.startsWith('/')) return null;
   return {
     ...(value as unknown as ActivityRow),
     group: groupOf(value.group),
-    body: typeof value.body === 'string' ? value.body : '',
+    body: text(value.body),
+    link: text(value.link),
     web_link: link,
     read: value.read === true,
+    data: activityDataOf(value.data),
   };
 }
 
@@ -76,19 +105,33 @@ export function normaliseActivity(value: unknown): ActivityPage {
   };
 }
 
+function guildOf(value: unknown): InboxGuild | null {
+  if (!isRecord(value) || typeof value.id !== 'number' || typeof value.name !== 'string') return null;
+  return {
+    id: value.id,
+    name: value.name,
+    crest_url: typeof value.crest_url === 'string' ? value.crest_url : null,
+    faction: value.faction === 'alliance' || value.faction === 'horde' ? value.faction : null,
+    path: text(value.path),
+  };
+}
+
 function threadOf(value: unknown): InboxThread | null {
-  if (!isRecord(value) || typeof value.id !== 'number' || !isRecord(value.guild)) return null;
-  const link = typeof value.web_link === 'string' ? value.web_link : '';
-  if (!link.startsWith('/')) return null;
-  return { ...(value as unknown as InboxThread), unread: count(value.unread), web_link: link };
+  if (!isRecord(value) || typeof value.thread !== 'string' || value.thread === '') return null;
+  const guild = guildOf(value.guild);
+  const link = text(value.web_link);
+  if (guild === null || !link.startsWith('/')) return null;
+  return { ...(value as unknown as InboxThread), guild, unread: count(value.unread), web_link: link };
 }
 
 export function normaliseInbox(value: unknown): InboxPage {
   const raw = isRecord(value) ? value : {};
-  const threads = Array.isArray(raw.threads) ? raw.threads : [];
+  const rows = Array.isArray(raw.rows) ? raw.rows : [];
+  const officerGuilds = Array.isArray(raw.officer_guilds) ? raw.officer_guilds : [];
   return {
-    threads: threads.map(threadOf).filter((thread): thread is InboxThread => thread !== null),
+    rows: rows.map(threadOf).filter((thread): thread is InboxThread => thread !== null),
     unread: count(raw.unread),
+    officer_guilds: officerGuilds.map(guildOf).filter((guild): guild is InboxGuild => guild !== null),
   };
 }
 
@@ -108,12 +151,12 @@ function guildHitOf(value: unknown): GuildSearchHit | null {
   const faction = value.faction === 'alliance' || value.faction === 'horde' ? value.faction : null;
   return {
     name: value.name,
-    region: typeof value.region === 'string' ? value.region : '',
-    ruleset: typeof value.ruleset === 'string' ? value.ruleset : '',
+    region: text(value.region),
+    ruleset: text(value.ruleset),
     path: value.path,
     crest_url: typeof value.crest_url === 'string' ? value.crest_url : null,
     faction,
-    members: typeof value.members === 'number' ? value.members : null,
+    members: count(value.members),
     support_level: count(value.support_level),
   };
 }
@@ -128,12 +171,12 @@ export const GUILD_SEARCH_MIN = 3;
 
 /** GET /v1/guilds/search?q= (contains, at most 5 rows); [] under three letters. */
 export async function searchGuildHits(
-  text: string,
+  query: string,
   signal: AbortSignal,
   apiBase: string = API_BASE_URL,
 ): Promise<GuildSearchHit[]> {
-  if (text.trim().length < GUILD_SEARCH_MIN) return [];
-  const params = new URLSearchParams({ q: text.trim() });
+  if (query.trim().length < GUILD_SEARCH_MIN) return [];
+  const params = new URLSearchParams({ q: query.trim() });
   const { data } = await requestEnvelope<unknown>(`/v1/guilds/search?${params.toString()}`, apiBase, {
     credentials: 'omit',
     signal,
@@ -141,9 +184,22 @@ export async function searchGuildHits(
   return normaliseGuildHits(data);
 }
 
+/** The unread read's path: `guild_id` narrows the next raid, `character_key` names whose answer. */
+export function unreadPath(query: UnreadQuery = {}): string {
+  const params = new URLSearchParams();
+  if (query.guildId != null) params.set('guild_id', String(query.guildId));
+  if (query.characterKey != null && query.characterKey !== '')
+    params.set('character_key', query.characterKey);
+  const search = params.toString();
+  return search === '' ? '/v1/me/unread' : `/v1/me/unread?${search}`;
+}
+
 /** GET /v1/me/unread. */
-export async function fetchUnread(apiBase: string = API_BASE_URL): Promise<UnreadSummary> {
-  return normaliseUnread(await read('/v1/me/unread', apiBase));
+export async function fetchUnread(
+  query: UnreadQuery = {},
+  apiBase: string = API_BASE_URL,
+): Promise<UnreadSummary> {
+  return normaliseUnread(await read(unreadPath(query), apiBase));
 }
 
 /** GET /v1/me/activity, All (the bell filters its pages itself), from `before` when given. */
@@ -167,8 +223,9 @@ export async function fetchInbox(apiBase: string = API_BASE_URL): Promise<InboxP
   return normaliseInbox(await read('/v1/me/inbox', apiBase));
 }
 
-/** POST /v1/me/inbox/{thread}/read. Answers the messages unread count left. */
-export async function markThreadRead(thread: number, apiBase: string = API_BASE_URL): Promise<number> {
-  const data = await read(`/v1/me/inbox/${thread}/read`, apiBase, { method: 'POST' });
+/** POST /v1/me/inbox/{thread}/read, `thread` the row's own (`application-12`). Answers the
+ *  messages count left. */
+export async function markThreadRead(thread: string, apiBase: string = API_BASE_URL): Promise<number> {
+  const data = await read(`/v1/me/inbox/${encodeURIComponent(thread)}/read`, apiBase, { method: 'POST' });
   return count(isRecord(data) ? data.unread : 0);
 }

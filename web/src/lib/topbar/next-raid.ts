@@ -47,7 +47,7 @@ export function nextRaidView(
   const { word, tone } = signupWord(raid.own_state);
   return {
     href: raid.path,
-    zone: raid.zone,
+    zone: raid.zone_name,
     when: `${raidDay(start, now)} ${clock(start, zone)}`,
     stateWord: word,
     stateTone: tone,

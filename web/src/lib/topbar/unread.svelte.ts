@@ -3,7 +3,7 @@
 // paint, again on window focus and every 60 s while the tab is visible. A failed read keeps the
 // last counts (none before the first answer): the bar never shows an error. A panel that marks
 // rows read sets the count it gets back at once.
-import type { UnreadSummary } from './api-types';
+import { UNREAD_GROUPS, type UnreadGroup, type UnreadSummary } from './api-types';
 import { risingLine } from './copy';
 
 /** How often a visible tab asks again. */
@@ -54,7 +54,11 @@ export class UnreadState {
   /** The notifications count a read mark answered; the group counts clear with All at 0. */
   setNotifications(left: number): void {
     if (this.summary === null) return;
-    const groups = left === 0 ? { raids: 0, gear: 0, logs: 0, officer: 0 } : this.summary.by_group;
+    const cleared = Object.fromEntries(UNREAD_GROUPS.map((group) => [group, 0])) as Record<
+      UnreadGroup,
+      number
+    >;
+    const groups = left === 0 ? cleared : this.summary.by_group;
     this.summary = { ...this.summary, notifications: left, by_group: groups };
   }
 

@@ -116,7 +116,7 @@ export function guildDetail(hit: GuildSearchHit): string {
   return [
     hit.faction === null ? '' : FACTION_WORDS[hit.faction],
     hit.region === '' ? '' : `${hit.region.toUpperCase()} ${rulesetLabel(hit.ruleset)}`,
-    hit.members === null ? '' : `${hit.members} member${hit.members === 1 ? '' : 's'}`,
+    `${hit.members} member${hit.members === 1 ? '' : 's'}`,
   ]
     .filter((part) => part !== '')
     .join(' · ');

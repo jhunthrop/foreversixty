@@ -3,7 +3,7 @@
 // 5.4): the first page on open, "Show older" past it, the read mark once the bell has been open a
 // second (rows keep their bar until it closes) and Mark all read at once. Each answers the count
 // it leaves to the bar's UnreadState.
-import type { ActivityRow, InboxThread } from './api-types';
+import type { ActivityRow, InboxPage, InboxThread } from './api-types';
 import { newestId } from './bell';
 import type { SupportView } from '../support-api';
 
@@ -91,14 +91,17 @@ export class BellState {
 }
 
 export interface InboxDeps {
-  fetch: () => Promise<{ threads: readonly InboxThread[] }>;
-  markRead: (thread: number) => Promise<number>;
+  fetch: () => Promise<Pick<InboxPage, 'rows' | 'officer_guilds'>>;
+  /** POST /v1/me/inbox/{thread}/read with the row's own `thread` (`application-12`). */
+  markRead: (thread: string) => Promise<number>;
   onUnread: (left: number) => void;
 }
 
 export class InboxState {
   load = $state<PanelLoad>('loading');
   threads = $state<readonly InboxThread[]>([]);
+  /** The guilds the reader is an officer of; with two or more a row names its guild. */
+  officerGuilds = $state(0);
   private readonly deps: InboxDeps;
 
   constructor(deps: InboxDeps) {
@@ -108,7 +111,9 @@ export class InboxState {
   async open(): Promise<void> {
     this.load = 'loading';
     try {
-      this.threads = (await this.deps.fetch()).threads;
+      const page = await this.deps.fetch();
+      this.threads = page.rows;
+      this.officerGuilds = page.officer_guilds.length;
       this.load = 'ready';
     } catch {
       this.load = 'failed';
@@ -116,7 +121,7 @@ export class InboxState {
   }
 
   /** Reading a thread reads it: marked as the row opens. */
-  read(thread: number): void {
+  read(thread: string): void {
     void this.deps
       .markRead(thread)
       .then((left) => this.deps.onUnread(left))

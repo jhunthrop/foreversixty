@@ -20,7 +20,9 @@
   import { navGuildOf } from '../../lib/shell/nav-guild';
   import { progressPercent } from '../../lib/support';
   import { watchGuildSupport, type SupportView } from '../../lib/support-api';
+  import { selectedCharacter } from '../../lib/account/hero-character';
   import { fetchUnread, normaliseUnread } from '../../lib/topbar/api';
+  import type { UnreadQuery } from '../../lib/topbar/api-types';
   import {
     boostName,
     boostTip,
@@ -46,8 +48,11 @@
     ttlMs: ME_TTL_MS,
     version: ME_QUERY_VERSION,
   });
+  // The current guild's next raid and the current character's answer to it (BarNextRaid.own_state);
+  // read when each poll runs, so a switch of character is in the next answer.
+  let unreadQuery: UnreadQuery = {};
   const unread = new UnreadState({
-    fetch: () => fetchUnread(),
+    fetch: () => fetchUnread(unreadQuery),
     // `start` runs in an effect only, so the server render never touches it.
     target: globalThis as unknown as Window,
     visible: () => document.visibilityState === 'visible',
@@ -102,6 +107,8 @@
 
   $effect(() => {
     if (me === null) return;
+    // Asks again at once when the current character (and so the guild and the answer) changes.
+    unreadQuery = { guildId: guild?.id ?? null, characterKey: selectedCharacter(pointer, me)?.key ?? null };
     return unread.start();
   });
 

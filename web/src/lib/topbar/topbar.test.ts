@@ -6,7 +6,7 @@ import {
   fixtureThreads,
   fixtureUnread,
 } from '../../fixtures/topbar';
-import { normaliseActivity, normaliseInbox, normaliseUnread } from './api';
+import { activityDataOf, normaliseActivity, normaliseInbox, normaliseUnread, unreadPath } from './api';
 import { bellItems, bellTabs, inTab, needsYou, newestId, rowTime } from './bell';
 import {
   boostHeadLine,
@@ -24,6 +24,8 @@ import { nextRaidView, raidDay } from './next-raid';
 import { UnreadState } from './unread.svelte';
 
 const NOW = new Date(2026, 11, 10, 18, 5);
+/** The fixture's Activity rows as the web keeps them, read through the edge. */
+const parsedRows = () => normaliseActivity(fixtureActivity(NOW)).rows;
 
 describe('the count pill and names', () => {
   it('draws nothing at 0, the number to 99, then 99+', () => {
@@ -52,10 +54,21 @@ describe('normalising the answers', () => {
     expect(normaliseUnread({ notifications: 2 })).toEqual({
       notifications: 2,
       messages: 0,
-      by_group: { raids: 0, gear: 0, logs: 0, officer: 0 },
+      by_group: { raids: 0, gear: 0, logs: 0, ladder: 0, tiers: 0, officer: 0, account: 0 },
       next_raid: null,
     });
-    expect(normaliseUnread(fixtureUnread(NOW)).next_raid?.zone).toBe('Hyjal Summit');
+    const raid = normaliseUnread(fixtureUnread(NOW)).next_raid;
+    expect(raid).toMatchObject({ zone: 'hyjal', zone_name: 'Hyjal Summit' });
+    expect(normaliseUnread({ next_raid: { ...raid, zone_name: undefined } }).next_raid?.zone_name).toBe(
+      'Hyjal Summit',
+    );
+  });
+  it('asks for the current guild and character', () => {
+    expect(unreadPath()).toBe('/v1/me/unread');
+    expect(unreadPath({ guildId: 7, characterKey: 'us/normal/frickin' })).toBe(
+      '/v1/me/unread?guild_id=7&character_key=us%2Fnormal%2Ffrickin',
+    );
+    expect(unreadPath({ guildId: null, characterKey: '' })).toBe('/v1/me/unread');
   });
   it('leaves out an Activity row the web cannot open', () => {
     const rows = fixtureActivityRows(NOW);
@@ -63,16 +76,32 @@ describe('normalising the answers', () => {
       ...fixtureActivity(NOW),
       rows: [...rows, { ...rows[0], id: 1, web_link: '' }],
     });
-    expect(page.rows).toHaveLength(rows.length);
+    expect(page.rows).toHaveLength(rows.filter((row) => row.web_link !== null).length);
+    expect(page.rows.map((row) => row.id)).not.toContain(98);
     expect(normaliseActivity(null)).toEqual({ rows: [], unread: 0, next_before: null });
+  });
+  it("parses a row's data from strings and drops what is not a fact", () => {
+    expect(
+      activityDataOf({ guild_id: '7', raid_id: '41', starts_at: '2026-12-10T20:00:00Z', class: 'druid' }),
+    ).toEqual({ guild_id: 7, raid_id: 41, starts_at: '2026-12-10T20:00:00Z', class: 'druid' });
+    expect(activityDataOf({ raid_id: '4x', starts_at: 'soon', application_id: '' })).toEqual({});
+    expect(activityDataOf(null)).toEqual({});
   });
   it('reads an unknown group as account, and a thread without a link is left out', () => {
     const [row] = normaliseActivity({ rows: [{ ...fixtureActivityRows(NOW)[0], group: 'weird' }] }).rows;
     expect(row.group).toBe('account');
     const threads = fixtureThreads(NOW);
-    expect(normaliseInbox({ threads: [...threads, { ...threads[0], web_link: 'x' }] }).threads).toHaveLength(
-      3,
-    );
+    const page = normaliseInbox({
+      rows: [...threads, { ...threads[0], web_link: 'x' }, { ...threads[0], thread: undefined }],
+      unread: 1,
+      officer_guilds: [threads[0].guild],
+    });
+    expect(page.rows.map((row) => row.thread)).toEqual([
+      'application-31',
+      'application-28',
+      'application-25',
+    ]);
+    expect(page.officer_guilds).toHaveLength(1);
   });
 });
 
@@ -111,12 +140,21 @@ describe('the bell', () => {
       'Raids 1',
       'Gear 1',
       'Logs 0',
-      'Officer 2',
+      'Officer 1',
     ]);
-    expect(bellTabs(unread, false).map((t) => t.id)).not.toContain('officer');
+    expect(
+      bellTabs({ ...unread, by_group: { ...unread.by_group, officer: 0 } }, false).map((t) => t.id),
+    ).not.toContain('officer');
+  });
+  it('shows any other group holding unread rows, so the tabs add up to All', () => {
+    const by_group = { raids: 1, gear: 0, logs: 0, ladder: 2, tiers: 0, officer: 0, account: 1 };
+    const tabs = bellTabs({ ...unread, notifications: 4, by_group }, false);
+    expect(tabs.map((t) => t.label)).toEqual(['All', 'Raids', 'Gear', 'Logs', 'Ladder', 'Account']);
+    const [all, ...groups] = tabs;
+    expect(groups.reduce((sum, tab) => sum + tab.count, 0)).toBe(all.count);
   });
   it('folds a raid into one row titled by its newest state, with the change and the rest counted', () => {
-    const items = bellItems(fixtureActivityRows(NOW), 'all');
+    const items = bellItems(parsedRows(), 'all');
     const hyjal = items[0];
     expect(hyjal.row.title).toBe('Hyjal Summit: 2 healers short');
     expect(hyjal.change?.id).toBe(107);
@@ -124,7 +162,7 @@ describe('the bell', () => {
     expect(hyjal.ids).toEqual([108, 107, 101]);
   });
   it('puts needs-you rows above the viewer results, newest first', () => {
-    const kinds = bellItems(fixtureActivityRows(NOW), 'all').map((item) => item.row.kind);
+    const kinds = bellItems(parsedRows(), 'all').map((item) => item.row.kind);
     expect(kinds).toEqual([
       'raid.short',
       'raid.not_ready',
@@ -136,7 +174,7 @@ describe('the bell', () => {
     expect(needsYou('sim.finished')).toBe(false);
   });
   it('shows the readiness alert under Raids and Officer, never a message row', () => {
-    const notReady = fixtureActivityRows(NOW).find((row) => row.kind === 'raid.not_ready')!;
+    const notReady = parsedRows().find((row) => row.kind === 'raid.not_ready')!;
     expect(inTab(notReady, 'raids')).toBe(true);
     expect(inTab(notReady, 'officer')).toBe(true);
     expect(inTab(notReady, 'gear')).toBe(false);
@@ -146,7 +184,7 @@ describe('the bell', () => {
     expect(rowTime(new Date(NOW.getTime() - 5 * 60_000).toISOString(), NOW)).toBe('5 min ago');
     expect(rowTime(new Date(2026, 11, 9, 20).toISOString(), NOW)).toBe('yesterday');
     expect(rowTime(new Date(2026, 11, 2, 20).toISOString(), NOW)).toBe('Wed 2 Dec');
-    expect(newestId(fixtureActivityRows(NOW))).toBe(108);
+    expect(newestId(parsedRows())).toBe(108);
     expect(newestId([])).toBeNull();
   });
 });
@@ -161,13 +199,13 @@ describe('messages', () => {
   });
   it('prefixes the viewer’s own last message and keeps rows newest first', () => {
     const rows = inboxRows([...fixtureThreads(NOW)].reverse(), 1);
-    expect(rows.map((r) => r.id)).toEqual([31, 28, 25]);
+    expect(rows.map((r) => r.thread)).toEqual(['application-31', 'application-28', 'application-25']);
     expect(rows[2].preview.startsWith('You: ')).toBe(true);
     expect(rows[2].detail).toBe('Frost Mage 58 · Ranged');
   });
   it('draws the applicant view and an invite with the guild', () => {
     const [thread] = fixtureThreads(NOW);
-    const mine = inboxRow({ ...thread, viewer_side: 'applicant' }, 0);
+    const mine = inboxRow({ ...thread, side: 'applicant' }, 0);
     expect(mine.title).toBe('Censored');
     expect(mine.detail).toBe('Your application · Restoration 60');
     expect(inboxRow({ ...thread, kind: 'invite', status: null, character: null }, 0).title).toBe(

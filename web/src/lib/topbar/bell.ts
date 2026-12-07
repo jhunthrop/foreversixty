@@ -4,9 +4,9 @@
 // results, newest first in each band), a raid's unread updates folded into one row, and each row's
 // time. The officer readiness alert `raid.not_ready` shows under both Raids and Officer.
 import { compactAgo, dayWord, nightDate } from '../dates';
-import type { ActivityRow, CountedGroup, UnreadSummary } from './api-types';
+import type { ActivityRow, UnreadGroup, UnreadSummary } from './api-types';
 
-export type BellTab = 'all' | CountedGroup;
+export type BellTab = 'all' | UnreadGroup;
 
 export interface BellTabView {
   id: BellTab;
@@ -20,14 +20,23 @@ const TAB_LABELS: Readonly<Record<BellTab, string>> = {
   raids: 'Raids',
   gear: 'Gear',
   logs: 'Logs',
+  ladder: 'Ladder',
+  tiers: 'Tiers',
   officer: 'Officer',
+  account: 'Account',
 };
 
-/** All, Raids, Gear, Logs, and Officer for an officer, each with its unread count. */
+/** The tabs every viewer has (spec 5.1); Officer joins them for an officer. */
+const STANDING_TABS: readonly UnreadGroup[] = ['raids', 'gear', 'logs'];
+/** The other groups: a tab only while they hold unread rows, so the tab counts always add to All. */
+const OCCASIONAL_TABS: readonly UnreadGroup[] = ['ladder', 'tiers', 'officer', 'account'];
+
+/** All, Raids, Gear, Logs, Officer for an officer, and any other group with unread rows, each
+ *  with its count: the group counts add up to All (UnreadView.by_group). */
 export function bellTabs(unread: UnreadSummary, officer: boolean): readonly BellTabView[] {
-  const groups: readonly CountedGroup[] = officer
-    ? ['raids', 'gear', 'logs', 'officer']
-    : ['raids', 'gear', 'logs'];
+  const shown = (group: UnreadGroup): boolean =>
+    STANDING_TABS.includes(group) || (group === 'officer' && officer) || unread.by_group[group] > 0;
+  const groups = [...STANDING_TABS, ...OCCASIONAL_TABS].filter(shown);
   return [
     { id: 'all', label: TAB_LABELS.all, count: unread.notifications },
     ...groups.map((id) => ({ id, label: TAB_LABELS[id], count: unread.by_group[id] })),
@@ -35,7 +44,7 @@ export function bellTabs(unread: UnreadSummary, officer: boolean): readonly Bell
 }
 
 /** Kinds that show under a tab besides their own group's. */
-const ALSO_UNDER: Readonly<Record<string, readonly CountedGroup[]>> = {
+const ALSO_UNDER: Readonly<Record<string, readonly UnreadGroup[]>> = {
   'raid.not_ready': ['raids', 'officer'],
 };
 
@@ -68,7 +77,7 @@ export interface BellItem {
 }
 
 function foldKey(row: ActivityRow): string | null {
-  const raid = row.data?.raid_id;
+  const raid = row.data.raid_id;
   return !row.read && FOLDED_KINDS.has(row.kind) && raid !== undefined ? `raid:${raid}` : null;
 }
 

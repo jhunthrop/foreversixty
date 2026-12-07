@@ -3,11 +3,14 @@
 // the unit tests, the e2e stubs (tests/e2e/support/topbar.ts) and the build screenshots, so every
 // one shows the same evening: Censored (level II, 6 boosts) raids Hyjal Summit tonight, 2 h out,
 // 17 of 20 signed and 2 healers short. The viewer is Frickin Laserbeams, Survival Hunter 60, an
-// officer. Times are relative to `now`, so a run on any day reads the same.
+// officer. Times are relative to `now`, so a run on any day reads the same. Every answer is the
+// API's own shape (api/openapi.yaml), Activity rows with their data as strings, so the e2e stubs
+// serve them as they are and the unit tests read them through the edge (lib/topbar/api.ts).
 import type {
-  ActivityPage,
-  ActivityRow,
+  ActivityPageWire,
+  ActivityRowWire,
   GuildSearchHit,
+  InboxCharacter,
   InboxPage,
   InboxThread,
   UnreadSummary,
@@ -30,11 +33,12 @@ export function fixtureUnread(now: Date, overrides: Partial<UnreadSummary> = {})
   return {
     notifications: 3,
     messages: 1,
-    by_group: { raids: 1, gear: 1, logs: 0, officer: 2 },
+    by_group: { raids: 1, gear: 1, logs: 0, ladder: 0, tiers: 0, officer: 1, account: 0 },
     next_raid: {
       guild_id: TOPBAR_GUILD.id,
       raid_id: 41,
-      zone: 'Hyjal Summit',
+      zone: 'hyjal',
+      zone_name: 'Hyjal Summit',
       title: 'Hyjal Summit',
       starts_at: iso(now, 2 * HOUR),
       own_state: 'in',
@@ -46,11 +50,15 @@ export function fixtureUnread(now: Date, overrides: Partial<UnreadSummary> = {})
   };
 }
 
-const raidData = (now: Date) => ({ guild_id: TOPBAR_GUILD.id, raid_id: 41, starts_at: iso(now, 2 * HOUR) });
+const raidData = (now: Date) => ({
+  guild_id: String(TOPBAR_GUILD.id),
+  raid_id: '41',
+  starts_at: iso(now, 2 * HOUR),
+});
 
 /** The officer's bell: the folded Hyjal row (short, the late change, one earlier update), the
  *  readiness alert, Merrowyn applied, the loot and the read sim. */
-export function fixtureActivityRows(now: Date): ActivityRow[] {
+export function fixtureActivityRows(now: Date): ActivityRowWire[] {
   const raidPath = `${TOPBAR_GUILD.path}/raids/41`;
   return [
     {
@@ -122,7 +130,7 @@ export function fixtureActivityRows(now: Date): ActivityRow[] {
       occurred_at: iso(now, -12 * MIN),
       read: false,
       icon: 'inv_scroll_08',
-      data: { guild_id: TOPBAR_GUILD.id, application_id: 31 },
+      data: { guild_id: String(TOPBAR_GUILD.id), application_id: '31', class: 'druid' },
     },
     {
       id: 104,
@@ -140,6 +148,7 @@ export function fixtureActivityRows(now: Date): ActivityRow[] {
       occurred_at: iso(now, -20 * HOUR),
       read: false,
       icon: 'inv_helmet_05',
+      data: {},
     },
     {
       id: 99,
@@ -153,11 +162,25 @@ export function fixtureActivityRows(now: Date): ActivityRow[] {
       occurred_at: iso(now, -26 * HOUR),
       read: true,
       icon: 'inv_misc_pocketwatch_01',
+      data: {},
+    },
+    {
+      id: 98,
+      kind: 'report.ready',
+      group: 'logs',
+      title: 'Report ready',
+      body: 'A row the site has no page for: the bell leaves it out.',
+      link: 'https://foreversixty.gg/app/reports/x',
+      web_link: null,
+      occurred_at: iso(now, -27 * HOUR),
+      read: true,
+      icon: 'inv_misc_book_11',
+      data: {},
     },
   ];
 }
 
-export function fixtureActivity(now: Date, overrides: Partial<ActivityPage> = {}): ActivityPage {
+export function fixtureActivity(now: Date, overrides: Partial<ActivityPageWire> = {}): ActivityPageWire {
   return { rows: fixtureActivityRows(now), unread: 3, next_before: null, ...overrides };
 }
 
@@ -169,70 +192,80 @@ const guildLine = {
   path: TOPBAR_GUILD.path,
 };
 
+const applicant = (
+  name: string,
+  cls: string,
+  spec: string,
+  specName: string,
+  level: number,
+  group: string,
+  itemLevel: number | null,
+): InboxCharacter => ({
+  character_key: `us/normal/${name.toLowerCase()}`,
+  name,
+  class: cls,
+  spec,
+  spec_name: specName,
+  group,
+  level,
+  item_level: itemLevel,
+});
+
+/** The officer's threads: Merrowyn pending with one unread, Kettleblack accepted, Tamsin declined
+ *  with the officer's own word last. */
 export function fixtureThreads(now: Date): InboxThread[] {
   return [
     {
-      id: 31,
+      thread: 'application-31',
       kind: 'application',
-      viewer_side: 'officer',
-      character: {
-        name: 'Merrowyn',
-        class: 'druid',
-        spec: 'restoration',
-        level: 60,
-        group: 'healer',
-        item_level: 63,
-      },
+      side: 'officer',
+      application_id: 31,
+      character: applicant('Merrowyn', 'druid', 'restoration', 'Restoration', 60, 'healer', 63),
       guild: guildLine,
       status: 'pending',
       last_message: {
-        text: 'I can raid Wed and Sun, Thursdays from 9 once the kids are down.',
-        author_side: 'applicant',
+        body: 'I can raid Wed and Sun, Thursdays from 9 once the kids are down.',
+        author: 'applicant',
+        own: false,
         at: iso(now, -12 * MIN),
       },
-      at: iso(now, -12 * MIN),
+      updated_at: iso(now, -12 * MIN),
       unread: 1,
       web_link: `${TOPBAR_GUILD.path}/applications?app=31`,
     },
     {
-      id: 28,
+      thread: 'application-28',
       kind: 'application',
-      viewer_side: 'officer',
-      character: {
-        name: 'Kettleblack',
-        class: 'rogue',
-        spec: 'combat',
-        level: 60,
-        group: 'melee',
-        item_level: 61,
-      },
+      side: 'officer',
+      application_id: 28,
+      character: applicant('Kettleblack', 'rogue', 'combat', 'Combat', 60, 'melee', 61),
       guild: guildLine,
       status: 'accepted',
-      last_message: { text: 'Thanks, see you Sunday.', author_side: 'applicant', at: iso(now, -30 * HOUR) },
-      at: iso(now, -30 * HOUR),
+      last_message: {
+        body: 'Thanks, see you Sunday.',
+        author: 'applicant',
+        own: false,
+        at: iso(now, -30 * HOUR),
+      },
+      updated_at: iso(now, -30 * HOUR),
       unread: 0,
       web_link: `${TOPBAR_GUILD.path}/applications?app=28`,
     },
     {
-      id: 25,
+      thread: 'application-25',
       kind: 'application',
-      viewer_side: 'officer',
-      character: {
-        name: 'Tamsin',
-        class: 'mage',
-        spec: 'frost',
-        level: 58,
-        group: 'ranged',
-        item_level: null,
-      },
+      side: 'officer',
+      application_id: 25,
+      character: applicant('Tamsin', 'mage', 'frost', 'Frost', 58, 'ranged', null),
       guild: guildLine,
       status: 'declined',
       last_message: {
-        text: 'Come back at 60 with Onyxia attuned.',
-        author_side: 'officer',
+        body: 'Come back at 60 with Onyxia attuned.',
+        author: 'officer',
+        own: true,
         at: iso(now, -72 * HOUR),
       },
-      at: iso(now, -72 * HOUR),
+      updated_at: iso(now, -72 * HOUR),
       unread: 0,
       web_link: `${TOPBAR_GUILD.path}/applications?app=25`,
     },
@@ -240,7 +273,7 @@ export function fixtureThreads(now: Date): InboxThread[] {
 }
 
 export function fixtureInbox(now: Date, overrides: Partial<InboxPage> = {}): InboxPage {
-  return { threads: fixtureThreads(now), unread: 1, ...overrides };
+  return { rows: fixtureThreads(now), unread: 1, officer_guilds: [guildLine], ...overrides };
 }
 
 /** Censored's support: level II, 6 boosts; `mine` names the viewer's own (null: not supporting). */

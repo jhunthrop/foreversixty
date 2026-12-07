@@ -120,7 +120,10 @@ test.describe('Top bar captures', () => {
 
   test('bell-open-member-1280', async ({ page }) => {
     await openHome(page, { width: 1280, height: 900 }, 'member', {
-      unread: { notifications: 2, by_group: { raids: 1, gear: 1, logs: 0, officer: 0 } },
+      unread: {
+        notifications: 2,
+        by_group: { raids: 1, gear: 1, logs: 0, ladder: 0, tiers: 0, officer: 0, account: 0 },
+      },
     });
     await openBell(page);
     await expect(page.getByTestId('bell-row').first()).toBeVisible();
@@ -155,7 +158,11 @@ test.describe('Top bar captures', () => {
 
   test('bell-empty-1440', async ({ page }) => {
     await openHome(page, LAPTOP, 'member', {
-      unread: { notifications: 0, messages: 0, by_group: { raids: 0, gear: 0, logs: 0, officer: 0 } },
+      unread: {
+        notifications: 0,
+        messages: 0,
+        by_group: { raids: 0, gear: 0, logs: 0, ladder: 0, tiers: 0, officer: 0, account: 0 },
+      },
     });
     await page.route('**/v1/me/activity*', (route) =>
       route.fulfill(json({ rows: [], unread: 0, next_before: null })),
@@ -175,7 +182,7 @@ test.describe('Top bar captures', () => {
   test('inbox-empty-1440', async ({ page }) => {
     await openHome(page, LAPTOP, 'member', { unread: { messages: 0 } });
     await page.route('**/v1/me/inbox', (route) =>
-      route.fulfill(json(fixtureInbox(DENSE_NOW, { threads: [], unread: 0 }))),
+      route.fulfill(json(fixtureInbox(DENSE_NOW, { rows: [], unread: 0 }))),
     );
     await page.getByTestId('topbar-messages').click();
     await expect(page.getByTestId('inbox-empty')).toBeVisible();

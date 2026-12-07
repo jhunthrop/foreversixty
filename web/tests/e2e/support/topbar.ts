@@ -39,6 +39,8 @@ export const OFFICER_CAN = ['approve', 'remove', 'settings', 'award'] as const;
 export interface TopBarStubs {
   /** Every POST the bar sent, as `path body`. */
   writes: string[];
+  /** The query of every unread read (`guild_id=7&character_key=...`). */
+  unreadQueries: string[];
 }
 
 export interface TopBarOptions {
@@ -80,7 +82,11 @@ export async function stubTopBar(page: Page, options: TopBarOptions = {}): Promi
     const request = route.request();
     writes.push(`${new URL(request.url()).pathname} ${request.postData() ?? ''}`.trim());
   };
-  await page.route('**/v1/me/unread', (route) => json(route, fixtureUnread(now, options.unread)));
+  const unreadQueries: string[] = [];
+  await page.route('**/v1/me/unread*', (route) => {
+    unreadQueries.push(new URL(route.request().url()).search.replace(/^\?/, ''));
+    return json(route, fixtureUnread(now, options.unread));
+  });
   await page.route('**/v1/me/activity*', (route) => json(route, fixtureActivity(now)));
   await page.route('**/v1/me/activity/read', (route) => {
     record(route);
@@ -95,5 +101,5 @@ export async function stubTopBar(page: Page, options: TopBarOptions = {}): Promi
     json(route, fixtureSupport(options.mine ?? false)),
   );
   await page.route('**/v1/guilds/search*', (route) => json(route, { rows: FIXTURE_GUILD_HITS }));
-  return { writes };
+  return { writes, unreadQueries };
 }

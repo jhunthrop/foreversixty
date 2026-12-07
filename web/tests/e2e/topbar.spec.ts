@@ -25,7 +25,10 @@ test.describe('the bar on a desktop', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
   test('shows the next raid, Boost, Messages and Notifications with their counts', async ({ page }) => {
-    await officerPage(page);
+    const stubs = await officerPage(page);
+    // The read names the current guild and character, so the API answers that character's sign-up.
+    expect(stubs.unreadQueries[0]).toContain(`guild_id=${TOPBAR_GUILD.id}`);
+    expect(stubs.unreadQueries[0]).toContain('character_key=');
     const raid = page.getByTestId('topbar-next-raid');
     await expect(raid).toHaveAttribute('href', `${TOPBAR_GUILD.path}/raids/41`);
     await expect(raid).toContainText('Hyjal Summit');
@@ -110,7 +113,9 @@ test.describe('the bar on a desktop', () => {
 
   test('a member gets no Messages and no Officer tab', async ({ page }) => {
     await signInAsOfficer(page, []);
-    await stubTopBar(page);
+    // The API counts no officer rows for a member.
+    const by_group = { raids: 1, gear: 1, logs: 0, ladder: 0, tiers: 0, officer: 0, account: 0 };
+    await stubTopBar(page, { unread: { notifications: 2, by_group } });
     await page.goto('/guides');
     await bell(page).click();
     await expect(page.getByTestId('bell-tab-officer')).toHaveCount(0);

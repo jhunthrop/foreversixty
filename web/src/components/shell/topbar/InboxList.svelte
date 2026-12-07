@@ -26,8 +26,8 @@
     now: Date;
   } = $props();
 
-  const rows = $derived(inboxRows(inbox.threads, guildCount));
-  const times = $derived(new Map(inbox.threads.map((thread) => [thread.id, thread.at])));
+  const rows = $derived(inboxRows(inbox.threads, Math.max(guildCount, inbox.officerGuilds)));
+  const times = $derived(new Map(inbox.threads.map((thread) => [thread.thread, thread.updated_at])));
 </script>
 
 <div class="bar-pop-list" data-testid="inbox-list">
@@ -50,13 +50,13 @@
   {:else if rows.length === 0}
     <p class="bar-pop-line" data-testid="inbox-empty">{copy.noMessages}</p>
   {:else}
-    {#each rows as row (row.id)}
+    {#each rows as row (row.thread)}
       <a
         class="bar-pop-row"
         class:is-unread={row.unread > 0}
         href={row.href}
         data-testid="inbox-row"
-        onclick={() => inbox.read(row.id)}
+        onclick={() => inbox.read(row.thread)}
       >
         {#if row.lead.kind === 'class'}
           <Crest cls={row.lead.cls} size={36} />
@@ -75,7 +75,7 @@
           {#if row.preview !== ''}<span class="bar-pop-row-body bar-pop-one">{row.preview}</span>{/if}
         </span>
         <span class="bar-pop-row-side">
-          <span>{rowTime(times.get(row.id) ?? '', now)}</span>
+          <span>{rowTime(times.get(row.thread) ?? '', now)}</span>
           {#if row.unread > 0}<span class="bar-pill" aria-label={`${row.unread} unread`}
               >{pillText(row.unread)}</span
             >{/if}
