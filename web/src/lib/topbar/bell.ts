@@ -1,0 +1,117 @@
+// web/src/lib/topbar/bell.ts
+// The bell's list (spec 2026-12-07-top-bar.md 5.1), pure: the filter tabs and their counts, which
+// rows a tab shows, the order (needs-you first: officer and raid kinds above the viewer's own
+// results, newest first in each band), a raid's unread updates folded into one row, and each row's
+// time. The officer readiness alert `raid.not_ready` shows under both Raids and Officer.
+import { compactAgo, dayWord, nightDate } from '../dates';
+import type { ActivityRow, CountedGroup, UnreadSummary } from './api-types';
+
+export type BellTab = 'all' | CountedGroup;
+
+export interface BellTabView {
+  id: BellTab;
+  label: string;
+  /** The tab's unread count; 0 draws none. */
+  count: number;
+}
+
+const TAB_LABELS: Readonly<Record<BellTab, string>> = {
+  all: 'All',
+  raids: 'Raids',
+  gear: 'Gear',
+  logs: 'Logs',
+  officer: 'Officer',
+};
+
+/** All, Raids, Gear, Logs, and Officer for an officer, each with its unread count. */
+export function bellTabs(unread: UnreadSummary, officer: boolean): readonly BellTabView[] {
+  const groups: readonly CountedGroup[] = officer ? ['raids', 'gear', 'logs', 'officer'] : ['raids', 'gear', 'logs'];
+  return [
+    { id: 'all', label: TAB_LABELS.all, count: unread.notifications },
+    ...groups.map((id) => ({ id, label: TAB_LABELS[id], count: unread.by_group[id] })),
+  ];
+}
+
+/** Kinds that show under a tab besides their own group's. */
+const ALSO_UNDER: Readonly<Record<string, readonly CountedGroup[]>> = {
+  'raid.not_ready': ['raids', 'officer'],
+};
+
+export function inTab(row: ActivityRow, tab: BellTab): boolean {
+  if (row.group === 'messages') return false;
+  if (tab === 'all') return true;
+  return row.group === tab || (ALSO_UNDER[row.kind] ?? []).includes(tab);
+}
+
+/** Needs-you kinds lead the list: an applicant, a raid's state, the roster. */
+export function needsYou(kind: string): boolean {
+  return kind === 'guild.applicant' || kind.startsWith('raid.') || kind.startsWith('roster.');
+}
+
+/** The raid updates that fold into one row per raid. */
+const FOLDED_KINDS = new Set(['raid.short', 'raid.late_change', 'roster.pending', 'raid.changed']);
+/** The kinds that name the raid's state: the folded row's title. */
+const STATE_KINDS = new Set(['raid.short', 'roster.pending']);
+
+export interface BellItem {
+  /** The row drawn: the newest state row of a folded raid, else the row itself. */
+  row: ActivityRow;
+  /** Every row this item stands for; opening it marks them all read. */
+  ids: readonly number[];
+  /** The newest sign-up change under the counts line, on a folded raid. */
+  change: ActivityRow | null;
+  /** Folded rows not drawn as a line: "and 1 earlier update". */
+  earlier: number;
+  unread: boolean;
+}
+
+function foldKey(row: ActivityRow): string | null {
+  const raid = row.data?.raid_id;
+  return !row.read && FOLDED_KINDS.has(row.kind) && raid !== undefined ? `raid:${raid}` : null;
+}
+
+function foldedItem(rows: readonly ActivityRow[]): BellItem {
+  const newest = [...rows].sort((a, b) => b.id - a.id);
+  const lead = newest.find((row) => STATE_KINDS.has(row.kind)) ?? newest[0];
+  const change = newest.find((row) => row.kind === 'raid.late_change' && row !== lead) ?? null;
+  const drawn = 1 + (change === null ? 0 : 1);
+  return {
+    row: lead,
+    ids: newest.map((row) => row.id),
+    change,
+    earlier: Math.max(0, rows.length - drawn),
+    unread: true,
+  };
+}
+
+/** The tab's rows as items, folded and in the bell's order. */
+export function bellItems(rows: readonly ActivityRow[], tab: BellTab): readonly BellItem[] {
+  const groups = new Map<string, ActivityRow[]>();
+  const items: BellItem[] = [];
+  for (const row of rows) {
+    if (!inTab(row, tab)) continue;
+    const key = foldKey(row);
+    if (key === null) {
+      items.push({ row, ids: [row.id], change: null, earlier: 0, unread: !row.read });
+      continue;
+    }
+    groups.set(key, [...(groups.get(key) ?? []), row]);
+  }
+  for (const folded of groups.values()) items.push(foldedItem(folded));
+  const band = (item: BellItem): number => (needsYou(item.row.kind) ? 0 : 1);
+  return items.sort((a, b) => band(a) - band(b) || b.row.id - a.row.id);
+}
+
+/** "5 min ago" today, "yesterday", then the night date. */
+export function rowTime(at: string, now: Date): string {
+  const d = new Date(at);
+  const word = dayWord(d, now);
+  if (word === 'today') return compactAgo(d, now);
+  if (word === 'yesterday') return word;
+  return nightDate(d, now);
+}
+
+/** The newest row's id: what reading the list marks read through. */
+export function newestId(rows: readonly ActivityRow[]): number | null {
+  return rows.reduce<number | null>((top, row) => (top === null || row.id > top ? row.id : top), null);
+}

@@ -1,0 +1,213 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  fixtureActivity,
+  fixtureActivityRows,
+  fixtureSupport,
+  fixtureThreads,
+  fixtureUnread,
+} from '../../fixtures/topbar';
+import { normaliseActivity, normaliseInbox, normaliseUnread } from './api';
+import { bellItems, bellTabs, inTab, needsYou, newestId, rowTime } from './bell';
+import { boostHeadLine, boostName, boostTip, boostWord, nextPerks, readHidden, trackTicks, writeHidden } from './boost';
+import { countedName, pillText, risingLine, signupWord } from './copy';
+import { inboxRow, inboxRows } from './inbox';
+import { nextRaidView, raidDay } from './next-raid';
+import { UnreadState } from './unread.svelte';
+
+const NOW = new Date(2026, 11, 10, 18, 5);
+
+describe('the count pill and names', () => {
+  it('draws nothing at 0, the number to 99, then 99+', () => {
+    expect(pillText(0)).toBe('');
+    expect(pillText(3)).toBe('3');
+    expect(pillText(99)).toBe('99');
+    expect(pillText(120)).toBe('99+');
+  });
+  it('says the count in the accessible name and announces only a rise', () => {
+    expect(countedName('Notifications', 3)).toBe('Notifications, 3 unread');
+    expect(countedName('Messages', 0)).toBe('Messages');
+    expect(risingLine(null, 3)).toBe('');
+    expect(risingLine(3, 3)).toBe('');
+    expect(risingLine(3, 4)).toBe('1 new notification');
+    expect(risingLine(1, 4)).toBe('3 new notifications');
+  });
+  it("writes the sign-up in the raid card's words", () => {
+    expect(signupWord('in')).toEqual({ word: "You're In", tone: 'in' });
+    expect(signupWord(null)).toEqual({ word: 'Sign up', tone: 'answer' });
+    expect(signupWord('out').word).toBe("Can't come");
+  });
+});
+
+describe('normalising the answers', () => {
+  it('fills missing counts with 0 and drops a malformed next raid', () => {
+    expect(normaliseUnread({ notifications: 2 })).toEqual({
+      notifications: 2,
+      messages: 0,
+      by_group: { raids: 0, gear: 0, logs: 0, officer: 0 },
+      next_raid: null,
+    });
+    expect(normaliseUnread(fixtureUnread(NOW)).next_raid?.zone).toBe('Hyjal Summit');
+  });
+  it('leaves out an Activity row the web cannot open', () => {
+    const rows = fixtureActivityRows(NOW);
+    const page = normaliseActivity({ ...fixtureActivity(NOW), rows: [...rows, { ...rows[0], id: 1, web_link: '' }] });
+    expect(page.rows).toHaveLength(rows.length);
+    expect(normaliseActivity(null)).toEqual({ rows: [], unread: 0, next_before: null });
+  });
+  it('reads an unknown group as account, and a thread without a link is left out', () => {
+    const [row] = normaliseActivity({ rows: [{ ...fixtureActivityRows(NOW)[0], group: 'weird' }] }).rows;
+    expect(row.group).toBe('account');
+    const threads = fixtureThreads(NOW);
+    expect(normaliseInbox({ threads: [...threads, { ...threads[0], web_link: 'x' }] }).threads).toHaveLength(3);
+  });
+});
+
+describe('the next raid', () => {
+  it('reads today, tomorrow, then the night date', () => {
+    expect(raidDay(new Date(2026, 11, 10, 20), NOW)).toBe('today');
+    expect(raidDay(new Date(2026, 11, 11, 20), NOW)).toBe('tomorrow');
+    expect(raidDay(new Date(2026, 11, 16, 20), NOW)).toBe('Wed 16 Dec');
+  });
+  it('writes the bar and the bell lines from the summary', () => {
+    const view = nextRaidView(fixtureUnread(NOW).next_raid, NOW, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    expect(view).toMatchObject({ zone: 'Hyjal Summit', stateWord: "You're In", signed: '17 of 20 signed', until: 'in 2 h' });
+    expect(view?.when.startsWith('today ')).toBe(true);
+  });
+  it('is absent outside the next 7 days', () => {
+    const far = { ...fixtureUnread(NOW).next_raid!, starts_at: new Date(2026, 11, 20).toISOString() };
+    expect(nextRaidView(far, NOW)).toBeNull();
+    expect(nextRaidView(null, NOW)).toBeNull();
+  });
+});
+
+describe('the bell', () => {
+  const unread = fixtureUnread(NOW);
+  it('has an Officer tab for officers only and its counts are the API groups', () => {
+    expect(bellTabs(unread, true).map((t) => `${t.label} ${t.count}`)).toEqual([
+      'All 3',
+      'Raids 1',
+      'Gear 1',
+      'Logs 0',
+      'Officer 2',
+    ]);
+    expect(bellTabs(unread, false).map((t) => t.id)).not.toContain('officer');
+  });
+  it('folds a raid into one row titled by its newest state, with the change and the rest counted', () => {
+    const items = bellItems(fixtureActivityRows(NOW), 'all');
+    const hyjal = items[0];
+    expect(hyjal.row.title).toBe('Hyjal Summit: 2 healers short');
+    expect(hyjal.change?.id).toBe(107);
+    expect(hyjal.earlier).toBe(1);
+    expect(hyjal.ids).toEqual([108, 107, 101]);
+  });
+  it('puts needs-you rows above the viewer results, newest first', () => {
+    const kinds = bellItems(fixtureActivityRows(NOW), 'all').map((item) => item.row.kind);
+    expect(kinds).toEqual(['raid.short', 'raid.not_ready', 'guild.applicant', 'loot.awarded', 'sim.finished']);
+    expect(needsYou('roster.pending')).toBe(true);
+    expect(needsYou('sim.finished')).toBe(false);
+  });
+  it('shows the readiness alert under Raids and Officer, never a message row', () => {
+    const notReady = fixtureActivityRows(NOW).find((row) => row.kind === 'raid.not_ready')!;
+    expect(inTab(notReady, 'raids')).toBe(true);
+    expect(inTab(notReady, 'officer')).toBe(true);
+    expect(inTab(notReady, 'gear')).toBe(false);
+    expect(inTab({ ...notReady, group: 'messages', kind: 'application.message' }, 'all')).toBe(false);
+  });
+  it('writes a time in minutes today, then yesterday, then the night date', () => {
+    expect(rowTime(new Date(NOW.getTime() - 5 * 60_000).toISOString(), NOW)).toBe('5 min ago');
+    expect(rowTime(new Date(2026, 11, 9, 20).toISOString(), NOW)).toBe('yesterday');
+    expect(rowTime(new Date(2026, 11, 2, 20).toISOString(), NOW)).toBe('Wed 2 Dec');
+    expect(newestId(fixtureActivityRows(NOW))).toBe(108);
+    expect(newestId([])).toBeNull();
+  });
+});
+
+describe('messages', () => {
+  it("draws an officer's applicant with role and item level, no guild name for one guild", () => {
+    const row = inboxRow(fixtureThreads(NOW)[0], 1);
+    expect(row.title).toBe('Merrowyn');
+    expect(row.detail).toBe('Restoration Druid 60 · Healer · 63 item level');
+    expect(row.status).toEqual({ word: 'Pending', tone: 'muted' });
+    expect(inboxRow(fixtureThreads(NOW)[0], 2).detail.endsWith(' · Censored')).toBe(true);
+  });
+  it('prefixes the viewer’s own last message and keeps rows newest first', () => {
+    const rows = inboxRows([...fixtureThreads(NOW)].reverse(), 1);
+    expect(rows.map((r) => r.id)).toEqual([31, 28, 25]);
+    expect(rows[2].preview.startsWith('You: ')).toBe(true);
+    expect(rows[2].detail).toBe('Frost Mage 58 · Ranged');
+  });
+  it('draws the applicant view and an invite with the guild', () => {
+    const [thread] = fixtureThreads(NOW);
+    const mine = inboxRow({ ...thread, viewer_side: 'applicant' }, 0);
+    expect(mine.title).toBe('Censored');
+    expect(mine.detail).toBe('Your application · Restoration 60');
+    expect(inboxRow({ ...thread, kind: 'invite', status: null, character: null }, 0).title).toBe(
+      'Censored invited you to apply',
+    );
+  });
+});
+
+describe('boost', () => {
+  it('says Boost when not supporting and the level when supporting', () => {
+    expect(boostWord(fixtureSupport(false))).toBe('Boost');
+    expect(boostWord(fixtureSupport(true))).toBe('Level II');
+    expect(boostWord({ ...fixtureSupport(true), level: 0 })).toBe('Boost');
+  });
+  it('names the guild, level and boosts in the tip and the accessible name', () => {
+    expect(boostTip('Censored', fixtureSupport(true))).toBe('Censored, level II, 6 of 10 boosts');
+    expect(boostName('Censored', fixtureSupport(true))).toBe('Censored, level II, 6 of 10 boosts. You support it.');
+    expect(boostName('Censored', fixtureSupport(false)).endsWith('. Boost')).toBe(true);
+    expect(boostHeadLine(fixtureSupport(true))).toBe('Level II · 6 boosts');
+  });
+  it('lists the next level and its perks, and the track ticks', () => {
+    expect(nextPerks(fixtureSupport(true))).toMatchObject({ more: 4, level: 'III' });
+    expect(nextPerks({ ...fixtureSupport(true), boosts: 10, level: 3 })).toBeNull();
+    expect(trackTicks().map((t) => t.label)).toEqual(['0', 'I · 3', 'II · 5', 'III · 10']);
+  });
+  it('keeps the hidden choice per account', () => {
+    const map = new Map<string, string>();
+    const store = {
+      getItem: (k: string) => map.get(k) ?? null,
+      setItem: (k: string, v: string) => void map.set(k, v),
+      removeItem: (k: string) => void map.delete(k),
+    };
+    writeHidden(store, 78, true);
+    expect(readHidden(store, 78)).toBe(true);
+    expect(readHidden(store, 79)).toBe(false);
+    writeHidden(store, 78, false);
+    expect(readHidden(store, 78)).toBe(false);
+  });
+});
+
+describe('UnreadState', () => {
+  it('reads on start, again on focus, keeps the counts on a failure and announces a rise', async () => {
+    const listeners = new Map<string, () => void>();
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(fixtureUnread(NOW))
+      .mockRejectedValueOnce(new Error('down'))
+      .mockResolvedValueOnce(fixtureUnread(NOW, { notifications: 5 }));
+    const state = new UnreadState({
+      fetch,
+      target: {
+        addEventListener: (name: string, fn: () => void) => void listeners.set(name, fn),
+        removeEventListener: () => undefined,
+        setInterval: () => 1,
+        clearInterval: () => undefined,
+      } as never,
+      visible: () => true,
+    });
+    const stop = state.start();
+    await vi.waitFor(() => expect(state.summary?.notifications).toBe(3));
+    await state.refresh();
+    expect(state.summary?.notifications).toBe(3);
+    await state.refresh();
+    expect(state.announcement).toBe('2 new notifications');
+    state.setNotifications(0);
+    expect(state.summary?.by_group.officer).toBe(0);
+    state.setMessages(0);
+    expect(state.summary?.messages).toBe(0);
+    expect(listeners.has('focus')).toBe(true);
+    stop();
+  });
+});

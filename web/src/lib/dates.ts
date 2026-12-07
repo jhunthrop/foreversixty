@@ -110,6 +110,20 @@ export function compactAgo(d: Date, now: Date = new Date()): string {
   return formatDate(d);
 }
 
+/**
+ * `compactAgo`'s counterpart for a moment ahead: "in 12 min", "in 2 h", "in 3 d" (whole units,
+ * rounded down, so a raid 2 h 50 min out reads "in 2 h"); "now" once it is under a minute away or
+ * past. An unreadable date renders as nothing.
+ */
+export function compactIn(d: Date, now: Date = new Date()): string {
+  if (Number.isNaN(d.getTime())) return '';
+  const ahead = d.getTime() - now.getTime();
+  if (ahead < MINUTE_MS) return 'now';
+  if (ahead < HOUR_MS) return `in ${Math.floor(ahead / MINUTE_MS)} min`;
+  if (ahead < DAY_MS) return `in ${Math.floor(ahead / HOUR_MS)} h`;
+  return `in ${Math.floor(ahead / DAY_MS)} d`;
+}
+
 const RELATIVE_DAY_CEILING_DAYS = 14;
 
 /**

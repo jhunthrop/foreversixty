@@ -3,6 +3,7 @@ import {
   wallClock,
   wallClockRange,
   compactAgo,
+  compactIn,
   dateOnlyWord,
   dayWord,
   formatDate,
@@ -242,6 +243,18 @@ describe('compactAgo', () => {
   it('reads a timestamp ahead of the clock as just now, and an invalid one as nothing', () => {
     expect(compactAgo(new Date(now.getTime() + 60_000), now)).toBe('just now');
     expect(compactAgo(new Date('nope'), now)).toBe('');
+  });
+});
+
+describe('compactIn', () => {
+  const now = new Date('2026-12-10T00:00:00Z');
+  const ahead = (ms: number) => new Date(now.getTime() + ms);
+  it('reads a moment ahead in whole units, now once it arrives', () => {
+    expect(compactIn(ahead(12 * 60_000), now)).toBe('in 12 min');
+    expect(compactIn(ahead(2 * 3_600_000 + 50 * 60_000), now)).toBe('in 2 h');
+    expect(compactIn(ahead(3 * 86_400_000), now)).toBe('in 3 d');
+    expect(compactIn(ahead(-60_000), now)).toBe('now');
+    expect(compactIn(new Date('nope'), now)).toBe('');
   });
 });
 
