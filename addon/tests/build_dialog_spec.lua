@@ -931,11 +931,12 @@ describe("BuildDialog, copy mode's model", function()
 		local older = { export_seen_at = "2026-10-09T20:00:00Z", sim_request_state = "queued" }
 		assert.are.equal("Sim queued for the 9 Oct 20:00 copy.", model({ ack = older }).sim)
 		assert.are.equal(L.dialogSimQueued, model({ ack = { sim_request_state = "queued" } }).sim)
-		for _, state in ipairs({ "needs_premium", "duplicate", "invalid" }) do
+		for _, state in ipairs({ "duplicate", "invalid" }) do
 			assert.are.equal(L.dialogSimState[state],
 				model({ ack = { export_seen_at = ACK.export_seen_at, sim_request_state = state } }).sim)
 		end
-		assert.is_nil(model({ ack = { sim_request_state = "exploded" } }).sim)
+		assert.are.equal(L.dialogSimFailed, model({ ack = { sim_request_state = "needs_premium" } }).sim)
+		assert.are.equal(L.dialogSimFailed, model({ ack = { sim_request_state = "exploded" } }).sim)
 		assert.is_nil(model({ ack = ACK }).sim)
 	end)
 

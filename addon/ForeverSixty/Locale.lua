@@ -284,7 +284,7 @@ local L = {
 	siteName = SITE,
 	addonVersion = "v%s",
 
-	-- Outside the window (premium pass, 2026-09-21): item tooltips, the
+	-- Outside the window (polish pass, 2026-09-21): item tooltips, the
 	-- minimap's tooltip
 	-- and compartment, the keybind, and /fs help. Appended, never
 	-- interleaved with the keys above, so a merge with the window lane's
@@ -842,8 +842,8 @@ L.dialogSimDoneQueued = "Sim done from %s · a new sim is queued"
 L.dialogCopyThe = "the %s copy"
 L.dialogCopyYesterday = "yesterday's %s copy"
 L.dialogNextStep = "%s"
+L.dialogSimFailed = "Sim could not run"
 L.dialogSimState = {
-	needs_premium = "Sim needs a premium account",
 	duplicate = "Sim already running this hour",
 	invalid = "Sim request invalid",
 }

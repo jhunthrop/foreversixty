@@ -58,7 +58,7 @@ Prefs.DEFAULTS = {
 	-- turn it on a second time.
 	autoSave = true,
 	-- On by default: the tooltip line is what makes the platform's value
-	-- visible outside the addon's own frames (design "Addon premium pass").
+	-- visible outside the addon's own frames (design "Addon polish pass").
 	tooltip = true,
 	-- Off by default (design section 4: "off until the account has a
 	-- level-60 export"): stat-weight breakdowns and cap call-outs are
