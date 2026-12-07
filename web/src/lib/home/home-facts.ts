@@ -10,6 +10,7 @@ import type { AttendanceSource } from '../guild/attendance-contract';
 import type { MeCharacterGuild } from '../account/me-types';
 import type { GuildSimRow, MoverRow, Movers } from './home-answer';
 import { figureText } from './home-b-view';
+import { classDisplayName } from '../sim/spec-label';
 
 /** One fact on a line: a strong figure and the words after it (`#2` `of 4 Fury Warriors by item level`). */
 export interface HomeFact {
@@ -46,7 +47,7 @@ export function standingFacts(
 ): HomeFact[] {
   const facts: HomeFact[] = [];
   if (standing && standing.same_spec_count > 1) {
-    const spec = `${standing.spec} ${standing.class}s`;
+    const spec = `${standing.spec} ${classDisplayName(standing.class.toLowerCase())}s`;
     facts.push({
       n: `#${standing.rank_by_item_level}`,
       text: factsCopy.byItemLevel(standing.same_spec_count, spec),

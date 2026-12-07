@@ -4,7 +4,7 @@
 // invented player activity. Pure: lib/home/floor-load.ts gathers the inputs.
 import type { FeedRow } from './feed';
 import { FIRST_RAIDS } from '../first-raids';
-import { specLabel } from '../sim/spec-label';
+import { classOfSpec, specLabel } from '../sim/spec-label';
 
 export interface FloorInputs {
   /** The first raid opening, while it is still ahead (dates.json role `raids`). */
@@ -25,6 +25,14 @@ const CHANGELOG_ICON = 'inv_misc_book_09';
 
 function row(partial: Omit<FeedRow, 'crest' | 'quality' | 'date_only'> & Partial<FeedRow>): FeedRow {
   return { crest: null, quality: null, date_only: false, ...partial };
+}
+
+/** A spec's row leads with its class crest, as the API's class rows do: the crest is drawn by
+ *  the site itself, so it never waits on an icon file the build may not ship. Null for an
+ *  unknown spec, which then falls back to the icon. */
+function specCrest(spec: string): string | null {
+  const cls = classOfSpec(spec);
+  return cls === '' ? null : cls;
 }
 
 function raidRow(at: string): FeedRow {
@@ -53,6 +61,7 @@ function specRows(inputs: FloorInputs): FeedRow[] {
       icon: file.icon,
       href: file.href,
       spec: file.spec,
+      crest: specCrest(file.spec),
       segments: [
         { text: 'Best in slot refreshed', style: 'strong' },
         { text: ` for ${specLabel(file.spec)}` },
@@ -68,6 +77,7 @@ function specRows(inputs: FloorInputs): FeedRow[] {
       icon: guide.icon,
       href: guide.href,
       spec: guide.spec,
+      crest: specCrest(guide.spec),
       segments: [{ text: `${specLabel(guide.spec)} guide`, style: 'strong' }, { text: ' updated' }],
     }),
   );

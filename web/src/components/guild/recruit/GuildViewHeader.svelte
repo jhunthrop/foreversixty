@@ -30,6 +30,7 @@
     lead,
     views,
     meta: metaContent,
+    tag = null,
     testid,
   }: {
     guild: GuildViewGuild;
@@ -49,6 +50,8 @@
     views?: 'members' | 'applications';
     /** The meta line as markup (a Tag), in place of the facts. */
     meta?: Snippet;
+    /** The guild's tag ("OLY") beside the badge, as on the guild page's own head; from level I. */
+    tag?: string | null;
     testid: string;
   } = $props();
 
@@ -66,7 +69,7 @@
   const guildTitle = $derived(title === undefined);
 </script>
 
-{#snippet marks()}{#if support !== null}<GuildTitleMarks level={support.level} />{/if}{/snippet}
+{#snippet marks()}{#if support !== null}<GuildTitleMarks level={support.level} {tag} />{/if}{/snippet}
 {#snippet notice()}<SupportedBy supporters={support?.supporters ?? []} />{/snippet}
 
 {#snippet crest()}{#if lead}{@render lead()}{:else}<FactionCrest

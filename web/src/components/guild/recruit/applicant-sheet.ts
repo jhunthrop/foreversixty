@@ -1,6 +1,7 @@
 // web/src/components/guild/recruit/applicant-sheet.ts
 // The applicant sheet on an officer's application row, in short facts (Forever Score, the latest
-// sim, attunement to the next raid, enchants, the gap to the spec's raid list), the kill's link
+// sim, attunement to the next raid, enchants, the gap to the spec's raid list, the guilds raided
+// with), the kill's link
 // and the thread toggle's words. Pure.
 import { counted } from '../../../lib/plural';
 import { outputFigure, outputUnit } from '../../../lib/guild/output-figure';
@@ -25,12 +26,24 @@ function enchantsFact(sheet: ApplicantSheet): string {
   return `Enchants ${e.enchanted} of ${e.slots}${missing}`;
 }
 
+/** The list's spec: the API names the list "Holy Paladin, 60 raid"; players say "Holy Paladin BiS". */
+function bisListSpec(list: string): string {
+  return list.split(',')[0]?.trim() ?? list;
+}
+
 function bisFact(sheet: ApplicantSheet): string {
   const gap = sheet.bis_gap;
   if (gap === null) return '';
+  const spec = bisListSpec(gap.list);
   return gap.pieces === 0
-    ? `Best in slot for ${gap.list}`
-    : `${counted(gap.pieces, 'piece')} short of ${gap.list}`;
+    ? `Best in slot for ${spec}`
+    : `${counted(gap.pieces, 'piece')} short of ${spec} BiS`;
+}
+
+/** The other guilds the character raided with: "Raided with Stoneward Collective, Ashfall Remnant". */
+function historyFact(sheet: ApplicantSheet): string {
+  const names = sheet.history.map((row) => row.guild_name).filter((name) => name !== '');
+  return names.length === 0 ? '' : `Raided with ${names.join(', ')}`;
 }
 
 /** The sheet's facts in reading order, each with its unit named; none when the sheet is absent. */
@@ -42,6 +55,7 @@ export function sheetFacts(sheet: ApplicantSheet | null | undefined): string[] {
     attunementFact(sheet),
     enchantsFact(sheet),
     bisFact(sheet),
+    historyFact(sheet),
   ].filter((fact) => fact !== '');
 }
 

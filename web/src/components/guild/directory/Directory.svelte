@@ -1,10 +1,10 @@
 <!-- web/src/components/guild/directory/Directory.svelte -->
 <!-- Recruiting guilds (plan 2026-12-06-recruiting-guilds, task 3; persona gate 2026-12-06): the
      answer first. The count, then the Featured row as its own row of up to 3 (it scrolls sideways
-     where 3 do not fit, never 2 + 1), then the ranked cards with the filters at the top of a 340 px
-     rail from 1024 px and the page's own side panels (`aside`) under them. Below 1024 the filters
-     sit behind one "Filters · n" button that opens the shared Sheet, and the side panels follow the
-     results. The Featured guilds are not repeated in the ranked list (the API leaves them out), so
+     where 3 do not fit, never 2 + 1), then the ranked cards with the filters alone in a sticky 340 px
+     rail from 1024 px. The page's own panels (`aside`) follow the list as one full-width row: three
+     across from 1280 px, two (then one) below, so no rail column runs empty beside the list. Below
+     1024 the filters sit behind one "Filters · n" button that opens the shared Sheet. The Featured guilds are not repeated in the ranked list (the API leaves them out), so
      the count matches the cards. The filters live in the page URL, so a filtered list is a link;
      with none in the URL the list opens on the current character's class. The viewer's zone rides
      every read. Filters that match nothing say so and offer to clear them. -->
@@ -46,7 +46,7 @@
     tz?: string;
     /** The current character's class slug, the default class filter; null with no character. */
     currentClass?: () => string | null;
-    /** The page's side panels: under the filters in the rail, after the results on a phone. */
+    /** The page's own panels: one full-width row after the results. */
     aside?: Snippet;
   } = $props();
 
@@ -169,15 +169,15 @@
         {/if}
       {/if}
     </div>
-    <div class="flex min-w-0 flex-col gap-[22px]">
-      <div class="max-lg:hidden">
-        <Plate flush={false} label="Filters" testid="directory-filters-panel">
-          {@render panel('directory')}
-        </Plate>
-      </div>
-      {#if aside}{@render aside()}{/if}
+    <div class="directory-rail max-lg:hidden">
+      <Plate flush={false} label="Filters" testid="directory-filters-panel">
+        {@render panel('directory')}
+      </Plate>
     </div>
   </div>
+  {#if aside}
+    <div class="directory-below" data-testid="directory-below">{@render aside()}</div>
+  {/if}
   <Sheet
     open={sheetOpen}
     title="Filters"
@@ -201,10 +201,29 @@
     gap: 22px;
     align-items: start;
   }
+  .directory-below {
+    display: grid;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (width >= 768px) {
+    .directory-below {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   @media (width >= 1024px) {
     .directory-body {
       grid-template-columns: minmax(0, 1fr) 340px;
       column-gap: 28px;
+    }
+    .directory-rail {
+      position: sticky;
+      top: 16px;
+    }
+  }
+  @media (width >= 1280px) {
+    .directory-below {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

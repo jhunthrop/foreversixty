@@ -8668,7 +8668,15 @@ paths:
                           page: { type: integer }
                           invite_from:
                             type: array
-                            items: { type: object, required: [guild_id, name], properties: { guild_id: { type: integer }, name: { type: string } } }
+                            items:
+                              type: object
+                              required: [guild_id, name, region, ruleset, faction]
+                              properties:
+                                guild_id: { type: integer }
+                                name: { type: string }
+                                region: { type: string }
+                                ruleset: { type: string }
+                                faction: { type: string, enum: [alliance, horde], nullable: true, description: Null when unknown; it then never refuses a character. }
         '422':
           description: "invalid, with the parameter"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
@@ -8773,7 +8781,9 @@ paths:
         For a verified officer or leader of a recruiting guild (403 otherwise). The player hears
         through the events router (lfg.invite) with a link to the guild's recruit page. 404 when
         the character has no live listing, 409 already_invited inside 30 days, 429 invite_budget
-        past 20 invites in the guild's UTC day.
+        past 20 invites in the guild's UTC day, 422 invite_mismatch when the character could never
+        join the guild (details.field names the first of region, ruleset or faction it does not
+        share; an unknown faction on either side never refuses).
       x-authenticated: true
       requestBody:
         required: true
@@ -8785,6 +8795,7 @@ paths:
         '403': { description: "Not an officer of a recruiting guild", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '404': { description: "Not looking", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '409': { description: "already_invited", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '422': { description: "invite_mismatch, with the field", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '429': { description: "invite_budget", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/search:
     get:

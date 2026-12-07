@@ -1,6 +1,6 @@
 // web/src/lib/home/plaque.ts
 // Home's raid plaque (design/specs/2026-11-09-directions.md, Home): the guild's next raid with its
-// clock, sign-ups, role counts and Before the pull (the sign-up is the guild's SignupSegments); with no guild raid,
+// clock, sign-ups, role counts and Before the raid (the sign-up is the guild's SignupSegments); with no guild raid,
 // the first raids opening. Pure: components/home/HomeGuildRaid.svelte and HomeFirstRaids.svelte
 // read it, the unit tests pin it.
 import type { GuildRaidRole, NextRaidView } from '../guild/api';
@@ -17,9 +17,11 @@ export interface PlaqueFigure {
 }
 
 export const plaqueCopy = {
-  beforePull: 'Before the pull',
+  /** The guild overview's own heading for the same list. */
+  beforePull: 'Before the raid',
   in: 'in',
   late: 'late',
+  maybe: 'maybe',
   firstRaids: 'First raids open',
   raidsOpen: 'Raids open now',
   signUpFailed: withRetry('Could not save your sign-up.'),
@@ -38,11 +40,13 @@ export function countdownFigures(target: Date, now: Date): PlaqueFigure[] {
   return clockParts(target, now).map((part) => ({ value: part.value, label: part.unit }));
 }
 
-/** Signed up and late. */
+/** Signed up, late and, once anyone answered it, maybe. */
 export function signupFigures(counts: NextRaidView['counts']): PlaqueFigure[] {
+  const maybe = counts.maybe ?? 0;
   return [
     { value: String(counts.in), label: plaqueCopy.in },
     { value: String(counts.late), label: plaqueCopy.late },
+    ...(maybe > 0 ? [{ value: String(maybe), label: plaqueCopy.maybe }] : []),
   ];
 }
 
@@ -76,4 +80,11 @@ export function signupRole(
 export function raidWhen(iso: string, timeZone: string, locale: string = viewerLocale()): string {
   const at = new Date(iso);
   return `${longDay(at, timeZone)} · ${clock(at, timeZone, { locale })}`;
+}
+
+/** A need the API lists before the raid, as a line of its own: `No enchant: Feet`. The API words
+ *  each as a phrase for a sentence (`no enchant: Feet`); the plaque lists them, so each starts
+ *  with a capital, as the guild checklist's lines do. */
+export function needLine(need: string): string {
+  return need.charAt(0).toUpperCase() + need.slice(1);
 }

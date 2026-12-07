@@ -21,7 +21,7 @@ export function standingSentence(standing: GuildHomeStanding): string {
   if (standing.same_spec_count <= 1) return '';
   return (
     `${standing.rank_by_item_level} of ${standing.same_spec_count} ${spec} ${className}s ` +
-    `this week by item level (${standing.item_level} ilvl)`
+    `this week by item level, ${standing.item_level}`
   );
 }
 

@@ -84,6 +84,8 @@ export interface GuildRankingRow {
   guild: { name: string; ruleset: string; region: string };
   value: number;
   fought_at: string;
+  /** The first tier's boss count, on a Progress row only. */
+  bosses_total?: number;
   /** Omitted on a Progress row, which spans every encounter. */
   report_id?: string;
   fight_index?: number;

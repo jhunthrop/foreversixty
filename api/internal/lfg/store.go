@@ -193,15 +193,19 @@ func (s *Store) live(ctx context.Context, q Query, now time.Time) ([]listed, err
 	return out, rows.Err()
 }
 
-// InviteGuild is a recruiting guild the viewer may invite players to.
+// InviteGuild is a recruiting guild the viewer may invite players to, with the realm facts a
+// character must share to join it (Faction null when the guild's is unknown).
 type InviteGuild struct {
-	ID   int64  `json:"guild_id"`
-	Name string `json:"name"`
+	ID      int64   `json:"guild_id"`
+	Name    string  `json:"name"`
+	Region  string  `json:"region"`
+	Ruleset string  `json:"ruleset"`
+	Faction *string `json:"faction"`
 }
 
 // OfficerGuilds is every recruiting guild the account is a verified officer or leader of.
 func (s *Store) OfficerGuilds(ctx context.Context, userID int64) ([]InviteGuild, error) {
-	rows, err := s.Pool.Query(ctx, `select g.id, g.name from guild_members m join guilds g on g.id = m.guild_id
+	rows, err := s.Pool.Query(ctx, `select g.id, g.name, g.region, g.ruleset, g.faction from guild_members m join guilds g on g.id = m.guild_id
 		where m.user_id = $1 and m.verified_at is not null and m.rank in ('officer', 'leader') and g.recruit_open
 		order by g.name`, userID)
 	if err != nil {
@@ -232,18 +236,22 @@ func (s *Store) Invite(ctx context.Context, guildID int64, key string, by int64,
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
 	var out Invited
-	var region, ruleset string
-	if err := tx.QueryRow(ctx, `select name, region, ruleset from guilds where id = $1 for update`, guildID).
-		Scan(&out.GuildName, &region, &ruleset); err != nil {
+	var guild, player realm
+	if err := tx.QueryRow(ctx, `select name, region, ruleset, faction from guilds where id = $1 for update`, guildID).
+		Scan(&out.GuildName, &guild.Region, &guild.Ruleset, &guild.Faction); err != nil {
 		return Invited{}, fmt.Errorf("lfg: invite guild %d: %w", guildID, err)
 	}
-	err = tx.QueryRow(ctx, `select l.user_id, c.name `+liveListing+` and l.character_key = $2`, now, key).
-		Scan(&out.UserID, &out.Character)
+	err = tx.QueryRow(ctx, `select l.user_id, c.name, c.region, c.ruleset, c.faction `+liveListing+
+		` and l.character_key = $2`, now, key).
+		Scan(&out.UserID, &out.Character, &player.Region, &player.Ruleset, &player.Faction)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Invited{}, ErrNoListing
 	}
 	if err != nil {
 		return Invited{}, fmt.Errorf("lfg: invite listing: %w", err)
+	}
+	if field := guild.mismatch(player); field != "" {
+		return Invited{}, ErrInviteMismatch{Field: field}
 	}
 	var repeat bool
 	var today int
@@ -263,8 +271,29 @@ func (s *Store) Invite(ctx context.Context, guildID int64, key string, by int64,
 		guildID, key, now, by); err != nil {
 		return Invited{}, fmt.Errorf("lfg: invite insert: %w", err)
 	}
-	out.GuildPath = guildPath(region, ruleset, out.GuildName)
+	out.GuildPath = guildPath(guild.Region, guild.Ruleset, out.GuildName)
 	return out, tx.Commit(ctx)
+}
+
+// realm is where a guild or character lives: a character joins only a guild of its own region,
+// ruleset and faction.
+type realm struct {
+	Region, Ruleset string
+	Faction         *string
+}
+
+// mismatch names the first realm fact c does not share with the guild g ("region", "ruleset" or
+// "faction"), empty when it may join. An unknown faction on either side never refuses.
+func (g realm) mismatch(c realm) string {
+	switch {
+	case g.Region != c.Region:
+		return "region"
+	case g.Ruleset != c.Ruleset:
+		return "ruleset"
+	case g.Faction != nil && c.Faction != nil && *g.Faction != *c.Faction:
+		return "faction"
+	}
+	return ""
 }
 
 // dayStart is the start of now's UTC day, the day the budgets count in.

@@ -1,7 +1,14 @@
 // The raid plaque's facts and words (lib/home/plaque.ts, round 5 home).
 import { describe, expect, it } from 'vitest';
-import { countdownFigures, raidWhen, roleCounts, signupFigures, signupRole } from './plaque';
+import { countdownFigures, needLine, raidWhen, roleCounts, signupFigures, signupRole } from './plaque';
 import type { NextRaidView } from '../guild/api';
+
+describe('needLine', () => {
+  it('starts each listed need with a capital', () => {
+    expect(needLine('no enchant: Feet')).toBe('No enchant: Feet');
+    expect(needLine('3 gear upgrades waiting (+23.8 DPS)')).toBe('3 gear upgrades waiting (+23.8 DPS)');
+  });
+});
 
 const NOW = new Date('2026-11-06T18:00:00Z');
 const COUNTS: NextRaidView['counts'] = {
@@ -24,11 +31,12 @@ describe('the raid plaque', () => {
     expect(countdownFigures(NOW, NOW)).toEqual([]);
   });
 
-  it('reads in, late and the four roles', () => {
+  it('reads in, late, maybe once answered, and the four roles', () => {
     expect(signupFigures(COUNTS)).toEqual([
       { value: '18', label: 'in' },
       { value: '3', label: 'late' },
     ]);
+    expect(signupFigures({ ...COUNTS, maybe: 4 }).at(-1)).toEqual({ value: '4', label: 'maybe' });
     expect(roleCounts(COUNTS).map((r) => `${r.n} ${r.word}`)).toEqual([
       '3 tanks',
       '6 healers',

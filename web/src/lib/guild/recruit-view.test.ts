@@ -280,8 +280,8 @@ describe('the member profile', () => {
 
   it('names the next upgrades with the slot, where they drop and the gain in the BiS unit', () => {
     expect(upgradeRows(profile).map((row) => [row.itemId, row.name, row.sub, row.gain])).toEqual([
-      [16852, "Giantstalker's Gloves", 'Hands · Molten Core: Shazzrah', { value: '+11.4', unit: 'DPS' }],
-      [16851, "Giantstalker's Belt", 'Waist · Molten Core', { value: 'Not simmed', tone: 'muted' }],
+      [16939, "Dragonstalker's Helm", "Head · Onyxia's Lair: Onyxia", { value: '+11.4', unit: 'DPS' }],
+      [18404, 'Onyxia Tooth Pendant', "Neck · Onyxia's Lair", { value: 'Not simmed', tone: 'muted' }],
     ]);
     const healer = { ...profile.readiness!, gear_gap: { ...profile.readiness!.gear_gap!, unit: null } };
     expect(upgradeRows({ ...profile, readiness: healer }).map((row) => row.gain)).toEqual([null, null]);

@@ -1100,7 +1100,7 @@ export interface NextRaidView {
   status?: 'planned' | 'locked';
   size: number | null;
   guild_timezone: string | null;
-  counts: Pick<GuildRaidCounts, 'in' | 'late' | 'tanks' | 'healers' | 'dps' | 'melee' | 'ranged'>;
+  counts: Pick<GuildRaidCounts, 'in' | 'late' | 'maybe' | 'tanks' | 'healers' | 'dps' | 'melee' | 'ranged'>;
   /** The current character's sign-up; `null` while unsigned. `note` travels with it. */
   own: { character_key: string; state: GuildSignupState; role: GuildRaidRole; note?: string } | null;
 }

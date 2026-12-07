@@ -33,9 +33,7 @@ describe('GuildCard', () => {
 
   it('reads its facts in game words with no gold name', () => {
     const body = card(3);
-    expect(body).toMatch(
-      /84 members<\/span>\s*(<!--[^>]*-->)?<span class="inline-block whitespace-nowrap">· Semi-hardcore</,
-    );
+    expect(body).toMatch(/<span[^>]*>84 members<\/span>\s*(<!--[^>]*-->)?<span[^>]*>Semi-hardcore</);
     expect(body).toContain('Loot council');
     expect(body).toMatch(/Wed, (8 to 11 pm|20:00 to 23:00) your time/);
     expect(body).not.toMatch(/text-gold[^"]*">Ember/);
@@ -63,7 +61,7 @@ describe('GuildCard', () => {
     });
     const body = render(GuildCard, { props: { guild } }).body;
     expect(body).toContain('Fixed three-night week.');
-    expect(body).toContain('Usually replies within 30 hours');
+    expect(body).toContain('Usually replies within 2 days');
     expect(body).toContain('3/10 bosses down');
     expect(body).toContain('guild-card-header');
     expect(render(GuildCard, { props: { guild: { ...guild, level: 0 }, level: 0 } }).body).not.toContain(

@@ -125,7 +125,20 @@
   const sizerLabels = $derived(
     fit ? [...options.map((option) => option.label), placeholder ?? '', emptyLabel ?? ''] : [],
   );
-  const anyIcon = $derived(fit && options.some((option) => option.icon !== undefined));
+  const anyIcon = $derived(fit && options.some((option) => (option.icon?.src ?? '') !== ''));
+  /** The src of a picked icon that failed to load: its frame is dropped, never drawn empty. */
+  let brokenIcon = $state('');
+  /** The picked option's icon when it has an image that loads; an empty frame never paints. */
+  const faceIcon = $derived.by(() => {
+    const icon = picked?.icon;
+    if (icon === undefined || loading || icon.src === '' || icon.src === brokenIcon) return undefined;
+    return icon;
+  });
+  let faceImage = $state<HTMLImageElement | undefined>(undefined);
+  $effect(() => {
+    // A server-rendered image that failed before hydration: complete with nothing decoded.
+    if (faceImage?.complete && faceImage.naturalWidth === 0) brokenIcon = faceImage.getAttribute('src') ?? '';
+  });
   const footJson = $derived(footActions.length === 0 ? undefined : JSON.stringify(footActions));
   const showsError = $derived(error !== undefined || invalid);
   const describedIds = $derived(
@@ -276,17 +289,19 @@
     {/if}
     <!-- aria-disabled marks a disabled field's dimmed face as the disabled control's text. -->
     <span class="sel-face" aria-hidden="true" aria-disabled={disabled ? 'true' : undefined}>
-      {#if picked?.icon !== undefined && !loading}
-        <span class="sel-icon" data-kind={picked.icon.kind} style:--sel-quality={qualityBorder(picked.icon)}>
-          {#if picked.icon.src !== ''}<img
-              src={picked.icon.src}
-              alt=""
-              width="20"
-              height="20"
-              decoding="async"
-              class={picked.icon.kind === 'crest' ? CREST_CLASS : undefined}
-              style:--c={crestRing(picked.icon, picked.colour)}
-            />{/if}
+      {#if faceIcon !== undefined}
+        <span class="sel-icon" data-kind={faceIcon.kind} style:--sel-quality={qualityBorder(faceIcon)}>
+          <img
+            bind:this={faceImage}
+            src={faceIcon.src}
+            alt=""
+            width="20"
+            height="20"
+            decoding="async"
+            class={faceIcon.kind === 'crest' ? CREST_CLASS : undefined}
+            style:--c={crestRing(faceIcon, picked?.colour)}
+            onerror={() => (brokenIcon = faceIcon.src)}
+          />
         </span>
       {/if}
       {#snippet faceLabel()}
@@ -297,7 +312,7 @@
       {#if fit}
         <!-- Every label the field can show, invisible in the label's own grid cell, so the field
              is as wide as its longest value and the picked one never truncates. -->
-        <span class="sel-fit" class:has-icon={anyIcon && picked?.icon === undefined}>
+        <span class="sel-fit" class:has-icon={anyIcon && faceIcon === undefined}>
           {@render faceLabel()}
           {#each sizerLabels as text, index (index)}<span class="sel-sizer" aria-hidden="true">{text}</span
             >{/each}

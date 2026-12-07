@@ -120,9 +120,20 @@ describe('checklistRows', () => {
       ]),
     );
     expect(rows.map((row) => row.sub)).toEqual([
-      'Attunement chain done. Keep the Drakefire Amulet on you.',
+      'Keep the Drakefire Amulet on you.',
       'You carry Flask of the Titans and Nightfin Soup.',
     ]);
+  });
+
+  it('draws no sub-line that only restates a passing title or the fix link', () => {
+    const rows = checklistRows(
+      checklist([
+        { key: 'level', state: 'ok', required_level: 60, level: 60 },
+        { key: 'fire_resistance', state: 'ok', resistance: 55 },
+        { key: 'gear_gap', state: 'fail', upgrades: 3 },
+      ]),
+    );
+    expect(rows.map((row) => row.sub)).toEqual(['', '', '']);
   });
 
   it('never words a row with an em dash or a floor', () => {

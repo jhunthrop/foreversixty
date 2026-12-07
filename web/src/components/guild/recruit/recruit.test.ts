@@ -159,7 +159,7 @@ describe('the applications page', () => {
     expect(out).toContain('Holy Paladin · Item level 63 · Best kill 91 · 465 HPS');
     expect(out).toContain('href="/reports/abc?fight=3"');
     expect(out).toContain(
-      'Forever Score 74 · Sim 612 HPS · Attuned to Molten Core · Enchants 3 of 4, none on Feet · 5 pieces short of Holy Paladin, 60 raid',
+      "Forever Score 74 · Sim 612 HPS · Attuned to Onyxia's Lair · Enchants 3 of 4, none on Feet · 5 pieces short of Holy Paladin BiS · Raided with Stoneward Collective, Ashfall Remnant",
     );
     expect(out).toContain('Messages (3)');
     expect(out).toContain('Applicant replied');
