@@ -444,7 +444,7 @@ func TestTheStubbedRoutesAreMountedAndAnswer404(t *testing.T) {
 func TestTheRunRouteIsNotMountedWithoutJobsAndAccounts(t *testing.T) {
 	svc := &Service{Store: &Store{}, EngineVersion: testEngine}
 	mux := http.NewServeMux()
-	Mount(mux, svc)
+	Mount(mux, svc, 0)
 	req := httptest.NewRequest(http.MethodPost, "/v1/sims/run", strings.NewReader(`{}`))
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
@@ -464,7 +464,7 @@ func TestTheRunRouteIsNotMountedWithoutJobsAndAccounts(t *testing.T) {
 // TestTheSaveMineAndRunRoutesAreMounted covers that.)
 func TestTheRunRouteNeedsAPlannerToo(t *testing.T) {
 	mux := http.NewServeMux()
-	Mount(mux, &Service{Jobs: &jobs.Fake{}, DailyCap: 1})
+	Mount(mux, &Service{Jobs: &jobs.Fake{}, DailyCap: 1}, 0)
 	w := httptest.NewRecorder()
 	mux.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/v1/sims/run", strings.NewReader("{}")))
 	if w.Code != http.StatusMethodNotAllowed {

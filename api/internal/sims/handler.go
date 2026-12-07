@@ -93,8 +93,10 @@ type Service struct {
 // Mount registers every simulator route. POST /v1/sims/run is mounted
 // only when this deployment can actually dispatch it; without the job
 // runner or the planner there is nothing behind it, and a 404 is a
-// truer answer than a 500.
-func Mount(mux *http.ServeMux, s *Service) {
+// truer answer than a 500. POST /v1/sims/crashes carries its own hourly
+// per-IP limiter (crash.go).
+func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
+	mountCrashes(mux, s, trustedProxyHops)
 	mux.HandleFunc("POST /v1/sims", s.save)
 	mux.HandleFunc("GET /v1/sims", auth.RequireSession(s.mine))
 	mux.HandleFunc("GET /v1/sims/{id}", s.get)

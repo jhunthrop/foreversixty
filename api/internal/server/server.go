@@ -173,7 +173,7 @@ func NewRouter(d Deps) http.Handler {
 		guilds.Mount(mux, d.Guilds, d.TrustedProxyHops)
 	}
 	if d.Sims != nil {
-		sims.Mount(mux, d.Sims)
+		sims.Mount(mux, d.Sims, d.TrustedProxyHops)
 	}
 	if d.Notify != nil {
 		notify.Mount(mux, d.Notify)

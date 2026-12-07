@@ -96,7 +96,7 @@ func newHarness(t *testing.T) *harness {
 	}
 
 	mux := http.NewServeMux()
-	Mount(mux, h.service)
+	Mount(mux, h.service, 0)
 	h.server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		mux.ServeHTTP(w, r.WithContext(auth.WithActor(r.Context(), h.actor)))
 	}))

@@ -8035,6 +8035,36 @@ paths:
         '401':
           description: "No session or device token, or a dead one"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/sims/crashes:
+    post:
+      summary: Report a browser sim the engine panicked on
+      description: >-
+        The page sends this once per distinct crash so the next one names itself.
+        It carries what ran and how it failed, never who ran it: no character,
+        gear or account. Logged as one structured line (op browser_crash); 20 per
+        address per hour.
+      operationId: reportSimCrash
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [spec, build, engine_version, stack]
+              properties:
+                spec: { type: string, description: 'A spec key, e.g. hunter-beast-mastery' }
+                preset: { type: string, enum: ['', raid, bare] }
+                build: { type: string, pattern: '^\d+\.\d+\.\d+\.\d+$' }
+                engine_version: { type: string, pattern: '^[0-9a-f]{7,40}$' }
+                stack:
+                  type: array
+                  minItems: 1
+                  maxItems: 40
+                  items: { type: string, maxLength: 400 }
+      responses:
+        '202': { description: Logged }
+        '400': { description: The body is not a well-formed crash report }
+        '429': { description: More than 20 reports from this address in an hour }
   /v1/sims/run:
     post:
       summary: Run a sim on our servers (premium)
