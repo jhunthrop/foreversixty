@@ -50,7 +50,6 @@ import gg.foreversixty.app.model.mainCharacter
 import gg.foreversixty.app.navigation.ForeverTab
 import gg.foreversixty.app.navigation.ForeverTabScaffold
 import gg.foreversixty.app.network.ApiError
-import gg.foreversixty.app.premium.PlanSummary
 import gg.foreversixty.app.raids.MemoryRaidCache
 import gg.foreversixty.app.raids.RaidFixture
 import gg.foreversixty.app.raids.RaidTime
@@ -311,12 +310,11 @@ class GuildScreenshotTest {
             YouScreen(
                 summary = YouSummary(
                     battletag = me.user.battletag.orEmpty(),
-                    plan = PlanSummary.of(me, Instant.parse("2025-11-01T00:00:00Z")),
                     character = CharacterLine(current.name, current.className, AccountCopy.place(current)),
                     devices = "This phone and 2 more",
                     version = "Version 0.1.0 (1) · data 1.60.1.70658",
                 ),
-                actions = YouActions({}, {}, {}, {}, {}, {}, {}, {}, onCalendar = {}),
+                actions = YouActions({}, {}, {}, {}, {}, {}, onCalendar = {}),
             )
         }
     }

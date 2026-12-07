@@ -8,8 +8,6 @@ import SwiftUI
 /// the Notifications, Characters and Discord rows.
 struct YouSummary: Equatable {
     let battletag: String
-    /// Lane F8: the plan in the site's words.
-    let plan: PlanSummary
     /// The current character and where it plays (`Gorvash`, `US · PvP`).
     let character: CharacterLine?
     /// `This iPhone and 2 more`, nil until the device list answers.
@@ -23,18 +21,16 @@ struct YouSummary: Equatable {
         let place: String
     }
 
-    init(battletag: String, plan: PlanSummary, character: CharacterLine?, devices: String?, version: String) {
+    init(battletag: String, character: CharacterLine?, devices: String?, version: String) {
         self.battletag = battletag
-        self.plan = plan
         self.character = character
         self.devices = devices
         self.version = version
     }
 
-    init(me: Me, current: AccountCharacter?, deviceCount: Int?, version: String, now: Date = .now) {
+    init(me: Me, current: AccountCharacter?, deviceCount: Int?, version: String) {
         self.init(
             battletag: me.user.battletag ?? "",
-            plan: PlanSummary(me: me, now: now),
             character: current.map { CharacterLine(name: $0.name, className: $0.className, place: AccountCopy.place($0)) },
             devices: deviceCount.map { Copy.youDevicesSub(device: Copy.accountDeviceWord, n: max(0, $0 - 1)) },
             version: version
@@ -43,7 +39,6 @@ struct YouSummary: Equatable {
 }
 
 enum YouRoute: Hashable {
-    case plan
     case devices
     case deleteAccount
     case about
@@ -58,8 +53,6 @@ enum YouRoute: Hashable {
 /// The You tab. Pure: the snapshot tests render it with a summary.
 struct YouView: View {
     let summary: YouSummary
-    /// Lane F8: whether the store allows the link to web checkout (`PlansLink`).
-    var mayLink = false
     /// Lane F14: the Live surfaces row, behind the widgets switch.
     var showsLiveSurfaces = false
     /// Lane F16: the Calendar row, while `guild_extras` is on.
@@ -97,12 +90,10 @@ struct YouView: View {
     private var rows: some View {
         VStack(alignment: .leading, spacing: FSSpace.space5) {
             VStack(spacing: 0) {
-                PlanRow(plan: summary.plan, mayLink: mayLink)
                 if let character = summary.character {
-                    Divider().overlay(FSColor.lineSoft)
                     characterRow(character)
+                    Divider().overlay(FSColor.lineSoft)
                 }
-                Divider().overlay(FSColor.lineSoft)
                 NavigationLink(value: YouRoute.devices) {
                     AccountRow(icon: "iphone", title: Copy.youDevices, subtitle: summary.devices, chevron: true)
                 }

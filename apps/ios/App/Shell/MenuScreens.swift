@@ -9,7 +9,7 @@ extension RootView {
         let session = environment.session
         let me = signInAvailable ? session.phase.me : nil
         let summary = ProfileMenuSummary(
-            me: me, current: me == nil ? nil : session.currentCharacter, facts: menuFacts(me),
+            me: me, current: me == nil ? nil : session.currentCharacter, facts: .init(),
             version: AccountCopy.version(environment.identity, data: environment.appConfig.current?.activeBuild), now: Date()
         )
         return ProfileMenuView(
@@ -43,17 +43,6 @@ extension RootView {
         .environment(\.portraitSource, RemotePortraitSource.shared)
     }
 
-    /// The Account rows' second lines from what the app already knows.
-    private func menuFacts(_ me: Me?) -> ProfileMenuSummary.AccountFacts {
-        guard let me else { return .init() }
-        return .init(
-            notifications: nil,
-            plan: PlanSummary(me: me, now: Date()).row,
-            devices: nil,
-            offlineBytes: nil
-        )
-    }
-
     /// A menu row's screen, pushed under the tab the menu was opened on.
     @ViewBuilder
     func menuScreen(_ destination: MenuDestination) -> some View {
@@ -71,7 +60,7 @@ extension RootView {
             )
         case .sims:
             if let deps = HomeDependencies.live(environment).sims {
-                SimsScreen(dependencies: deps, entitled: session?.phase.me?.entitlements.serverSims ?? false, router: simsRouter)
+                SimsScreen(dependencies: deps, router: simsRouter)
             }
         case .reports:
             if let deps = HomeDependencies.live(environment).reports {
@@ -92,17 +81,17 @@ extension RootView {
             YourBuildsScreen(dependencies: plannerRouter.dependencies, router: plannerRouter, newBuild: plannerNewBuild())
         case .notifications:
             NotificationSettingsScreen(service: LiveNotificationSettingsService(client: environment.client))
-        case .plan, .devices, .offlineData:
+        case .devices, .offlineData:
             if let me = session?.phase.me {
                 AccountRouteScreen(
                     route: Self.accountRoute(destination), me: me,
                     summary: YouSummary(me: me, current: session?.currentCharacter, deviceCount: nil, version: menuVersion),
-                    session: environment.session, plansLink: environment.plansLink, offlineData: offlineData
+                    session: environment.session, offlineData: offlineData
                 )
             }
         case .settings:
             SettingsScreen(
-                session: environment.session, version: menuVersion, plansLink: environment.plansLink,
+                session: environment.session, version: menuVersion,
                 liveSurfaces: environment.isAvailable(.widgets),
                 onLiveSettingsChange: { Task { await environment.liveActivities.syncRaid(WidgetSnapshotStore.shared().load()) } },
                 calendar: guildExtras.map { ($0, calendarSync) },
@@ -127,7 +116,7 @@ extension RootView {
         switch destination {
         case .devices: .devices
         case .offlineData: .offlineData
-        default: .plan
+        default: .devices
         }
     }
 }

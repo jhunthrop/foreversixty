@@ -267,9 +267,9 @@ enum Coach {
     static let writing = "writing"
     static let preparing = "preparing"
 
-    /// The character to ask about: only with `log_coach`, the first in /me with a kill.
-    static func player(logCoach: Bool, me: ReportMe?) -> String? {
-        guard logCoach, let me else { return nil }
+    /// The character to ask about: the first in /me with a kill.
+    static func player(me: ReportMe?) -> String? {
+        guard let me else { return nil }
         return me.characters.first { !$0.fights.isEmpty }?.key
     }
 

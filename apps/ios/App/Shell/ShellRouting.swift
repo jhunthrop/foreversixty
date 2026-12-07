@@ -75,11 +75,10 @@ extension RootView {
         openRaids(.raid(guild: guild.id, raid: raid))
     }
 
-    /// The account screens a link names (`/app/you/notifications`, `/app/you/plan`).
+    /// The account screens a link names (`/app/you/notifications`).
     static func accountDestination(_ link: DeepLink) -> MenuDestination? {
         switch link {
         case .notifications: .notifications
-        case .plan: .plan
         default: nil
         }
     }

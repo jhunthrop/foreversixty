@@ -43,11 +43,6 @@ struct AccountSnapshotTests {
         snap(PushedScreen(back: AppTab.home.title) { YouView(summary: summary) {} }, "you-free")
     }
 
-    @Test func youPremium() throws {
-        let summary = try Self.summary("me.premium.json")
-        snap(PushedScreen(back: AppTab.home.title) { YouView(summary: summary) {} }, "you-premium")
-    }
-
     @Test func about() {
         snap(PushedScreen(back: Copy.youTitle) { AboutView(version: Self.version) }, "about-default")
     }
@@ -65,7 +60,6 @@ struct AccountSnapshotTests {
 
     @Test func deleteFree() throws { snap(try deleteView("me.json"), "delete-free") }
 
-    @Test func deletePremium() throws { snap(try deleteView("me.premium.json"), "delete-premium") }
 
     @Test func deleteSeat() throws { snap(try deleteView("me.seat.json"), "delete-seat") }
 
@@ -101,7 +95,6 @@ struct AccountSnapshotTests {
         let me = try Self.me(file)
         return PushedScreen(back: Copy.youTitle) {
             DeleteAccountView(
-                consequences: DeletionConsequence.of(me),
                 battleTag: me.user.battletag,
                 typed: .constant(typed),
                 isDeleting: false,

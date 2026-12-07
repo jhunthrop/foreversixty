@@ -206,7 +206,7 @@ struct RankingsSnapshotTests {
 
     @Test func character_yours() throws {
         snap(try page(profile(try RankingsTestData.lightningbolltz()), name: "Lightningbolltz", items: try RankingsTestData.items(),
-                      account: RankingsTestData.account(history: true)), "character-yours-ios", keyWindow: true)
+                      account: RankingsTestData.account()), "character-yours-ios", keyWindow: true)
     }
 
     @Test func character_large() throws {

@@ -14,7 +14,6 @@ enum PushLanding {
         static let lootAwarded = "loot.awarded"
         static let gear: Set<String> = ["bis.changed", "band.entered", "game.milestone"]
         static let characterLinked = "character.linked"
-        static let account: Set<String> = ["billing.failed", "premium.seat"]
         /// An officer's: a new guild application; the tap opens its review.
         static let guildApplicant = "guild.applicant"
     }
@@ -65,8 +64,6 @@ enum PushLanding {
             return applicant(data: data).map { .link(.guildApplicant(guild: $0.guild, application: $0.application)) }
         case Kind.characterLinked:
             return data["character_key"].map { .character(key: $0) }
-        case _ where Kind.account.contains(kind):
-            return .link(.plan)
         default:
             guard let guild, let raid else { return nil }
             // The ids win; the server's app link for the same raid still says what to press (`state=`, `spec=ask`).

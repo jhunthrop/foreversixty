@@ -3,12 +3,10 @@ import DesignSystem
 import SwiftUI
 
 /// You › Delete account (App Store guideline 5.1.1(v)): what is deleted and what is kept, in the
-/// web dialog's words; what else ends for this account (its plan, founder price, seat); then the
+/// web dialog's words; then the
 /// typed confirmation (the BattleTag, or delete) and the destructive button, enabled only once the
 /// field matches by the server's rule (`DeletionConfirmation`). Pure over its inputs.
 struct DeleteAccountView: View {
-    /// The lines that apply to this account (`DeletionConsequence.of`), in order.
-    let consequences: [DeletionConsequence]
     let battleTag: String?
     @Binding var typed: String
     let isDeleting: Bool
@@ -17,7 +15,6 @@ struct DeleteAccountView: View {
     let onDelete: () -> Void
 
     static let deletedItems = [
-        Copy.sharedAccountDeleteDeletedSubscription,
         Copy.sharedAccountDeleteDeletedIdentity,
         Copy.sharedAccountDeleteDeletedDiscord,
         Copy.sharedAccountDeleteDeletedPrivate,
@@ -31,7 +28,6 @@ struct DeleteAccountView: View {
         Copy.sharedAccountDeleteKeptBuilds,
     ]
 
-    private var consequenceLines: [String] { consequences.map(AccountCopy.consequence) }
     private var canDelete: Bool { !isDeleting && DeletionConfirmation.matches(typed, battleTag: battleTag) }
 
     var body: some View {
@@ -50,9 +46,6 @@ struct DeleteAccountView: View {
             Text(Copy.sharedAccountDeleteIntro).font(ScaledType.body).foregroundStyle(FSColor.strong)
             group(Copy.sharedAccountDeleteDeletedTitle, Self.deletedItems, glyph: "minus")
             group(Copy.sharedAccountDeleteKeptTitle, Self.keptItems, glyph: "checkmark", tint: FSColor.muted)
-            if !consequenceLines.isEmpty {
-                group(Copy.sharedAccountDeleteLoseTitle, consequenceLines, glyph: "exclamationmark.circle")
-            }
             confirmation
             Text(Copy.sharedAccountDeleteEmail).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
         }
@@ -138,7 +131,6 @@ struct DeleteAccountScreen: View {
 
     var body: some View {
         DeleteAccountView(
-            consequences: session.phase.me.map(DeletionConsequence.of) ?? [],
             battleTag: session.phase.me?.user.battletag,
             typed: $typed,
             isDeleting: isDeleting,

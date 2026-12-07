@@ -59,20 +59,16 @@ import gg.foreversixty.app.designsystem.ScaledType
 import gg.foreversixty.app.designsystem.Tag
 import gg.foreversixty.app.designsystem.classColor
 import gg.foreversixty.app.designsystem.quietCard
-import gg.foreversixty.app.premium.PlanRow
-import gg.foreversixty.app.premium.PlanSummary
 
 /** The current character and where it plays (`Gorvash`, `US · PvP`). */
 data class CharacterLine(val name: String, val className: String?, val place: String)
 
 /**
- * What the You tab shows, already worded (spec F8.1: the account head; Plan, Character and
+ * What the You tab shows, already worded (spec F8.1: the account head; Character and
  * Devices; Privacy, Terms and About; Sign out; Delete account; the version line).
  */
 data class YouSummary(
     val battletag: String,
-    /** Lane F8: the plan in the site's words. */
-    val plan: PlanSummary,
     val character: CharacterLine?,
     /** `This phone and 2 more`, null until the device list answers. */
     val devices: String?,
@@ -82,9 +78,6 @@ data class YouSummary(
 
 /** What the You tab's rows open. */
 class YouActions(
-    /** Lane F8: `See plans` opens foreversixty.gg/premium; a Premium row opens the Plan screen. */
-    val onSeePlans: () -> Unit,
-    val onPlan: () -> Unit,
     val onDevices: () -> Unit,
     val onPrivacy: () -> Unit,
     val onTerms: () -> Unit,
@@ -105,7 +98,6 @@ class YouActions(
 fun YouScreen(
     summary: YouSummary,
     actions: YouActions,
-    mayLink: Boolean = false,
     confirmingSignOut: Boolean = false,
     /** Lane F14: the Live surfaces card, drawn while the `widgets` switch is on. */
     liveSurfaces: (@Composable () -> Unit)? = null,
@@ -122,12 +114,10 @@ fun YouScreen(
             }
         }
         AccountCard {
-            PlanRow(summary.plan, mayLink, actions.onSeePlans, actions.onPlan)
             summary.character?.let {
-                HorizontalDivider(color = FsColor.lineSoft)
                 CharacterRow(it)
+                HorizontalDivider(color = FsColor.lineSoft)
             }
-            HorizontalDivider(color = FsColor.lineSoft)
             AccountRow(painterResource(R.drawable.ic_smartphone), stringResource(R.string.you_devices), subtitle = summary.devices, chevron = true, onClick = actions.onDevices)
             actions.onCalendar?.let { onCalendar ->
                 HorizontalDivider(color = FsColor.lineSoft)

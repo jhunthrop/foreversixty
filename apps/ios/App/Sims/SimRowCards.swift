@@ -11,7 +11,6 @@ struct ServerRunRowView: View {
     let progress: SimProgress?
     let rerun: RerunStatus
     let offline: Bool
-    let mayLinkToPlans: Bool
     let actions: SimsActions
 
     var body: some View {
@@ -60,15 +59,8 @@ struct ServerRunRowView: View {
         } else if rerun == .failed {
             Text(Copy.simsRunAgainFailed).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
                 .accessibilityAddTraits(.isStaticText)
-        } else if rerun == .lapsed {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(Copy.simsPremiumLine).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
-                if mayLinkToPlans {
-                    Button(Copy.youSeePlans, action: actions.openPlans)
-                        .font(ScaledType.meta.weight(.semibold)).underline().foregroundStyle(FSColor.gold)
-                        .frame(minHeight: SimsLayout.runAgainHeight)
-                }
-            }
+        } else if rerun == .capped {
+            Text(Copy.simsDailyCap).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
         }
     }
 

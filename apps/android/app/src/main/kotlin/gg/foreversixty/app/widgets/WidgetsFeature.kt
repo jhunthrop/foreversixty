@@ -40,8 +40,6 @@ class WidgetsFeature(
     raids: RaidService,
     signedIn: suspend () -> Boolean,
     currentCharacter: () -> String?,
-    /** `entitlements.server_sims`: the sim surface exists only for a server run (spec §1.1). */
-    private val serverSims: () -> Boolean,
     /** The data build the zone icons are served from (/data/{build}/icons), for the raid notification. */
     private val iconBuild: suspend () -> String? = { null },
     private val now: () -> Instant = Instant::now,
@@ -54,7 +52,7 @@ class WidgetsFeature(
 
     val refresher = WidgetRefresher(service, store, signedIn, currentCharacter, now) { redraw() }
     val signup = WidgetSignup(raids, store, refresher, now, redraw = { redraw() })
-    val settings = LiveSurfaceSettings(store, serverSims) { syncRaidLive() }
+    val settings = LiveSurfaceSettings(store) { syncRaidLive() }
 
     fun figures(): WidgetFigures = WidgetFigures(context.resources)
 
@@ -96,7 +94,7 @@ class WidgetsFeature(
     }
 
     private suspend fun showSim(sim: SimLive) {
-        if (!serverSims() || !store.liveSetting(LiveKind.Sim) || !throttle.allows(sim, now())) return
+        if (!store.liveSetting(LiveKind.Sim) || !throttle.allows(sim, now())) return
         notifier.showSim(sim, SimLiveContent.of(sim, context.resources))
         if (sim.state == SimLive.State.Running) registrations.start(LiveKind.Sim, sim.simId) else registrations.end(LiveKind.Sim)
     }
@@ -145,12 +143,8 @@ class WidgetsFeature(
 /** You › Live surfaces (spec §5.6 Rules): two switches, both on by default. */
 class LiveSurfaceSettings(
     private val store: WidgetStore,
-    private val serverSims: () -> Boolean,
     private val onChanged: suspend () -> Unit,
 ) {
-    /** The sim switch shows only to an account that can run on the servers. */
-    val showsSim: Boolean get() = serverSims()
-
     suspend fun isOn(kind: LiveKind): Boolean = store.liveSetting(kind)
 
     suspend fun set(kind: LiveKind, on: Boolean) {

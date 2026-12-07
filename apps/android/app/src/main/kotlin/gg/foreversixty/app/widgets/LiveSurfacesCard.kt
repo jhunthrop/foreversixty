@@ -42,7 +42,7 @@ fun LiveSurfacesCard(settings: LiveSurfaceSettings) {
         sim = settings.isOn(LiveKind.Sim)
     }
     LiveSurfacesSection(
-        raidOn = raid, simOn = sim, showsSim = settings.showsSim,
+        raidOn = raid, simOn = sim,
         onRaid = { on -> raid = on; scope.launch { settings.set(LiveKind.Raid, on) } },
         onSim = { on -> sim = on; scope.launch { settings.set(LiveKind.Sim, on) } },
     )
@@ -50,7 +50,7 @@ fun LiveSurfacesCard(settings: LiveSurfaceSettings) {
 
 /** The card itself: `Live surfaces`, then one switch row each, both on by default. */
 @Composable
-fun LiveSurfacesSection(raidOn: Boolean, simOn: Boolean, showsSim: Boolean, onRaid: (Boolean) -> Unit, onSim: (Boolean) -> Unit) {
+fun LiveSurfacesSection(raidOn: Boolean, simOn: Boolean, onRaid: (Boolean) -> Unit, onSim: (Boolean) -> Unit) {
     Column {
         Text(
             stringResource(R.string.live_settings), style = FsType.label, color = FsColor.muted,
@@ -58,10 +58,8 @@ fun LiveSurfacesSection(raidOn: Boolean, simOn: Boolean, showsSim: Boolean, onRa
         )
         AccountCard {
             SwitchRow(stringResource(R.string.live_raidSetting), raidOn, onRaid)
-            if (showsSim) {
-                HorizontalDivider(color = FsColor.lineSoft)
-                SwitchRow(stringResource(R.string.live_simSetting), simOn, onSim)
-            }
+            HorizontalDivider(color = FsColor.lineSoft)
+            SwitchRow(stringResource(R.string.live_simSetting), simOn, onSim)
         }
     }
 }

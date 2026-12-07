@@ -12,7 +12,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -29,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.R
 import gg.foreversixty.app.auth.session.AccountActionOutcome
 import gg.foreversixty.app.auth.session.DeletionConfirmation
-import gg.foreversixty.app.auth.session.DeletionConsequence
 import gg.foreversixty.app.designsystem.BrandButton
 import gg.foreversixty.app.designsystem.BrandButtonKind
 import gg.foreversixty.app.designsystem.FsColor
@@ -37,7 +35,6 @@ import gg.foreversixty.app.designsystem.FsSpace
 import gg.foreversixty.app.designsystem.ScaledType
 
 private val DELETED_ITEMS = listOf(
-    R.string.shared_account_delete_deleted_subscription,
     R.string.shared_account_delete_deleted_identity,
     R.string.shared_account_delete_deleted_discord,
     R.string.shared_account_delete_deleted_private,
@@ -53,14 +50,12 @@ private val KEPT_ITEMS = listOf(
 
 /**
  * You › Delete account (App Store guideline 5.1.1(v), and the same in the Play app): what is
- * deleted and what is kept, in the web dialog's words; what else ends for this account (its plan,
- * founder price, seat); then the typed confirmation (the BattleTag, or delete) and the destructive
+ * deleted and what is kept, in the web dialog's words; then the typed confirmation (the BattleTag, or delete) and the destructive
  * button, enabled only once the field matches by the server's rule ([DeletionConfirmation]).
  * [outcome] is the last attempt's when it did not delete; null before the first try.
  */
 @Composable
 fun DeleteAccountScreen(
-    consequences: List<DeletionConsequence>,
     battleTag: String?,
     typed: String,
     onTyped: (String) -> Unit,
@@ -70,13 +65,11 @@ fun DeleteAccountScreen(
     /** Back to the screen under this one: the title moves into the band bar (round 5). */
     back: (() -> Unit)? = null,
 ) {
-    val lines = consequences.map { AccountCopy.consequence(it) }
     val canDelete = !deleting && DeletionConfirmation.matches(typed, battleTag)
     AccountPage(stringResource(R.string.shared_account_delete_title), back) {
         Text(stringResource(R.string.shared_account_delete_intro), style = ScaledType.body, color = FsColor.strong)
         BulletGroup(stringResource(R.string.shared_account_delete_deleted_title), DELETED_ITEMS.map { stringResource(it) }, Icons.Filled.Close)
         BulletGroup(stringResource(R.string.shared_account_delete_kept_title), KEPT_ITEMS.map { stringResource(it) }, Icons.Filled.Check, FsColor.muted)
-        if (lines.isNotEmpty()) BulletGroup(stringResource(R.string.shared_account_delete_lose_title), lines, Icons.Outlined.Info)
         // The confirmation on one Plate: the field, its failure in wipe and the button read on the panel's dark.
         AccountCard {
             Column(Modifier.padding(FsSpace.space4), verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {

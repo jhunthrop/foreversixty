@@ -40,9 +40,9 @@ object ReportsTestData {
     fun meters(): FightMeters = RaidFixture.load(FightMeters.serializer(), "reports.meters")
     fun night(): CoachNight = RaidFixture.load(CoachNight.serializer(), "coach.night")
     fun coach(): CoachReview = RaidFixture.load(CoachReview.serializer(), "coach.fight")
-    fun account(premium: Boolean): Me = RaidFixture.load(Me.serializer(), if (premium) "me.premium" else "me")
+    fun account(): Me = RaidFixture.load(Me.serializer(), "me")
 
-    fun viewer(premium: Boolean = true): ReportsViewer = ReportsViewer.of(account(premium), ME_KEY)
+    fun viewer(): ReportsViewer = ReportsViewer.of(account(), ME_KEY)
 
     /** The night without its kill: fight 9 and its /me row dropped. */
     fun onlyWipes(): Report = report().let { r -> r.copy(fights = r.fights.filter { it.index != KILL_FIGHT }) }

@@ -217,7 +217,7 @@ describe("the v2 wire contracts, addon side", function()
 		end)
 
 		it("names the ack's sim request state from contract 3's list", function()
-			local states = set({ "queued", "needs_premium", "duplicate", "invalid", "done", "failed" })
+			local states = set({ "queued", "duplicate", "invalid", "done", "failed" })
 			assert.is_true(states[messageOf("ack").sim_request_state] == true)
 		end)
 

@@ -94,7 +94,7 @@ struct CharacterView: View {
                 let planner = actions.openPlanner.flatMap { open in CharacterPage.plannerLink(profile).map { link in { open(link) } } }
                 section(Copy.charBuilds) { buildRows(builds, openPlanner: planner) }
             }
-            if account.history, CharacterPage.isYours(profile.character, keys: Set(account.characterKeys)) {
+            if CharacterPage.isYours(profile.character, keys: Set(account.characterKeys)) {
                 linkRow(Copy.charParseHistory, action: actions.openHistory)
             }
         }

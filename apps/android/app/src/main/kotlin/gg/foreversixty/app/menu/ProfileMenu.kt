@@ -58,10 +58,9 @@ import gg.foreversixty.app.flows.FlowRule
 import gg.foreversixty.app.flows.SUB
 import gg.foreversixty.app.model.AccountCharacter
 
-/** The lines the menu's rows carry that come from elsewhere (the plan, the devices, offline data). */
+/** The lines the menu's rows carry that come from elsewhere (the devices, offline data). */
 data class MenuLines(
     val notifications: String? = null,
-    val plan: String? = null,
     val devices: Int? = null,
     /** The most recently used device other than this one (round 2), for `3 signed in · newest Pixel 9`. */
     val newestDevice: String? = null,
@@ -395,7 +394,6 @@ private fun labelOf(destination: MenuDestination): Int = when (destination) {
     MenuDestination.Planner -> R.string.menu_planner
     MenuDestination.Rankings -> R.string.menu_rankings
     MenuDestination.Notifications -> R.string.menu_notifications
-    MenuDestination.Plan -> R.string.menu_plan
     MenuDestination.Devices -> R.string.menu_devices
     MenuDestination.OfflineData -> R.string.menu_offlineData
     MenuDestination.Settings -> R.string.menu_settings
@@ -404,7 +402,6 @@ private fun labelOf(destination: MenuDestination): Int = when (destination) {
 @Composable
 private fun accountLine(destination: MenuDestination, lines: MenuLines): String? = when (destination) {
     MenuDestination.Notifications -> lines.notifications
-    MenuDestination.Plan -> lines.plan
     MenuDestination.Devices -> lines.devices?.let { count ->
         lines.newestDevice?.let { stringResource(R.string.menu_devices_lineNewest, count, it) } ?: stringResource(R.string.menu_devices_line, count)
     }

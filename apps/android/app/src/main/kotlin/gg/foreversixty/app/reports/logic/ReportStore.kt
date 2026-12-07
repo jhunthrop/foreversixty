@@ -33,7 +33,7 @@ sealed interface ParsesPhase {
     data object Failed : ParsesPhase
 }
 
-/** The coach card (spec F10.4): hidden unless Premium with a night line. */
+/** The coach card (spec F10.4): hidden without a night line. */
 sealed interface CoachPhase {
     data object Hidden : CoachPhase
     data object Loading : CoachPhase
@@ -141,9 +141,8 @@ class ReportStore(
         }
     }
 
-    /** Premium only: the first character with fights, their night line, then that pull's review. */
+    /** The first character with fights, their night line, then that pull's review. */
     suspend fun loadCoach(me: ReportMe) {
-        if (!viewer.logCoach) return
         val player = Parses.coachPlayer(me) ?: return
         val night = when (val answer = service.coachNight(id, player)) {
             is ApiResult.Success -> answer.data ?: run { coach = CoachPhase.Hidden; return }

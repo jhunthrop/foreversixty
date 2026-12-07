@@ -15,20 +15,15 @@ struct SimResultRoute: Hashable, Identifiable {
 /// pushes F5.3 for a finished row.
 struct SimsScreen: View {
     let dependencies: SimsDependencies
-    /// `entitlements.server_sims` from the account's `/v1/me`.
-    let entitled: Bool
     /// Home's sim navigation: the pushed result lives here, so a link can push it too.
     @Bindable var router: SimsRouter
 
     @State private var store: SimsStore
     @State private var build: String?
-    @State private var mayLinkToPlans = false
-    @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
-    init(dependencies: SimsDependencies, entitled: Bool, router: SimsRouter) {
+    init(dependencies: SimsDependencies, router: SimsRouter) {
         self.dependencies = dependencies
-        self.entitled = entitled
         self.router = router
         _store = State(initialValue: SimsStore(service: dependencies.service, cache: dependencies.cache, now: dependencies.now).connected())
     }
@@ -36,8 +31,8 @@ struct SimsScreen: View {
     var body: some View {
         ScrollView {
             SimsListView(
-                phase: store.phase, entitled: entitled, progress: store.progress, rerun: store.rerun,
-                pageFailed: store.pageFailed, mayLinkToPlans: mayLinkToPlans, specs: dependencies.specs,
+                phase: store.phase, progress: store.progress, rerun: store.rerun,
+                pageFailed: store.pageFailed, specs: dependencies.specs,
                 build: build, now: dependencies.now(), actions: actions
             )
         }
@@ -49,7 +44,6 @@ struct SimsScreen: View {
         }
         .task {
             build = await dependencies.iconBuild()
-            mayLinkToPlans = await dependencies.mayLinkToPlans()
             await store.load()
             await followLiveRuns()
         }
@@ -61,8 +55,7 @@ struct SimsScreen: View {
             open: { row in row.simId.map { router.result = SimResultRoute(id: $0, row: row) } },
             runAgain: { id in Task { await store.runAgain(id) } },
             retry: { Task { await store.load() } },
-            loadMore: { Task { await store.loadMore() } },
-            openPlans: { openURL(AccountLinks.premium) }
+            loadMore: { Task { await store.loadMore() } }
         )
     }
 

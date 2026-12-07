@@ -219,21 +219,13 @@ class ReportsLogicTest {
 
     // Report, parses and coach
 
-    @Test fun `premium viewer gets the coach of the first character with fights`() = runTest {
+    @Test fun `signed-in viewer gets the coach of the first character with fights`() = runTest {
         val service = FakeReportsService()
         val store = store(service)
         store.load()
         assertTrue(store.parses is ParsesPhase.Loaded)
         assertTrue(store.coach is CoachPhase.Ready)
         assertEquals(listOf("report", "me", "night ${ReportsTestData.ME_KEY}", "coach 9 ${ReportsTestData.ME_KEY}"), service.calls)
-    }
-
-    @Test fun `free viewer makes no coach call`() = runTest {
-        val service = FakeReportsService()
-        val store = store(service, ReportsTestData.viewer(premium = false))
-        store.load()
-        assertEquals(CoachPhase.Hidden, store.coach)
-        assertEquals(listOf("report", "me"), service.calls)
     }
 
     @Test fun `signed out shows no parses and calls nothing but the report`() = runTest {

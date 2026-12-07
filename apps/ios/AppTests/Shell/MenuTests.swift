@@ -56,7 +56,7 @@ enum MenuTestData {
 
     static let facts = ProfileMenuSummary.AccountFacts(
         notifications: notifications,
-        plan: "Premium · Founder price", devices: 3, offlineBytes: 26_600_000,
+        devices: 3, offlineBytes: 26_600_000,
         newestDevice: "iPhone 17"
     )
     static let version = "Version 0.1.0 (7) · data 1.60.1.70790"
@@ -199,7 +199,6 @@ struct AppShellTests {
     @Test("account links land under Home")
     func accountLinks() {
         #expect(RootView.accountDestination(.notifications) == .notifications)
-        #expect(RootView.accountDestination(.plan) == .plan)
         #expect(RootView.accountDestination(.guides) == nil)
     }
 }

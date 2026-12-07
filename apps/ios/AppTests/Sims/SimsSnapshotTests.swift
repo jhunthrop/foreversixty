@@ -36,14 +36,14 @@ struct SimsSnapshotTests {
     }
 
     private func list(
-        _ phase: SimsPhase, entitled: Bool = true, progress: [String: SimProgress] = [:],
-        rerun: [String: RerunStatus] = [:], pageFailed: Bool = false, plans: Bool = false
+        _ phase: SimsPhase, progress: [String: SimProgress] = [:],
+        rerun: [String: RerunStatus] = [:], pageFailed: Bool = false
     ) -> some View {
         pushed(back: Copy.tabHome) {
             ScrollView {
                 SimsListView(
-                    phase: phase, entitled: entitled, progress: progress, rerun: rerun, pageFailed: pageFailed,
-                    mayLinkToPlans: plans, specs: specs, build: SimsTestData.build, now: now
+                    phase: phase, progress: progress, rerun: rerun, pageFailed: pageFailed,
+                    specs: specs, build: SimsTestData.build, now: now
                 )
             }
             .screenGround()
@@ -79,32 +79,32 @@ struct SimsSnapshotTests {
 
     // MARK: F5.1 Sims
 
-    @Test func sims_premium() throws {
-        snap(list(.loaded(try SimsTestData.content()), progress: bulkProgress), "sims-premium-ios", height: 1100)
+    @Test func sims_server() throws {
+        snap(list(.loaded(try SimsTestData.content()), progress: bulkProgress), "sims-server-ios", height: 1100)
     }
 
-    @Test func sims_premium_large() throws {
-        snap(list(.loaded(try SimsTestData.content()), progress: bulkProgress), "sims-premium-large-ios", height: 2600, large: true)
+    @Test func sims_server_large() throws {
+        snap(list(.loaded(try SimsTestData.content()), progress: bulkProgress), "sims-server-large-ios", height: 2600, large: true)
     }
 
     @Test func sims_free() throws {
         let mine = [SimsTestData.browserRow]
-        snap(list(.loaded(try SimsTestData.content(server: [], mine: mine)), entitled: false), "sims-free-ios")
+        snap(list(.loaded(try SimsTestData.content(server: [], mine: mine))), "sims-free-ios")
     }
 
-    @Test func sims_lapsed() throws {
-        snap(list(.loaded(try SimsTestData.content()), entitled: false, rerun: ["b7nf5x1pa3le": .lapsed], plans: true), "sims-lapsed-ios", height: 1100)
+    @Test func sims_capped() throws {
+        snap(list(.loaded(try SimsTestData.content()), rerun: ["b7nf5x1pa3le": .capped]), "sims-capped-ios", height: 1100)
     }
 
     @Test func sims_runAgainStates() throws {
         let failed = try SimsTestData.row("b7nf5x1pa3le")
-        let rows = [RerunStatus.pending, .started, .failed, .lapsed].enumerated().map { index, _ in
+        let rows = [RerunStatus.pending, .started, .failed, .capped].enumerated().map { index, _ in
             SimRow(
                 simId: "f\(index)", spec: failed.spec, kind: failed.kind, state: "error", createdAt: failed.createdAt,
                 title: failed.title, lane: "server", finishedAt: failed.finishedAt, failureReason: failed.failureReason, seen: true
             )
         }
-        let rerun: [String: RerunStatus] = ["f0": .pending, "f1": .started, "f2": .failed, "f3": .lapsed]
+        let rerun: [String: RerunStatus] = ["f0": .pending, "f1": .started, "f2": .failed, "f3": .capped]
         let content = SimsContent(serverRows: rows, mine: [SimsTestData.browserRow], total: 1, page: 1, offlineSince: nil)
         snap(list(.loaded(content), rerun: rerun), "sims-rerun-states-ios", height: 1300)
     }

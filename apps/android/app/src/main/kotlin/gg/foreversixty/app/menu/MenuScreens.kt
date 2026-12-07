@@ -42,8 +42,6 @@ import gg.foreversixty.app.guides.GuidesRoute
 import gg.foreversixty.app.guides.logic.GuidesSegment
 import gg.foreversixty.app.navigation.ShellFeatures
 import gg.foreversixty.app.network.ApiResult
-import gg.foreversixty.app.premium.PlanCopy
-import gg.foreversixty.app.premium.PlanSummary
 import gg.foreversixty.app.rankings.RankingsReports
 import gg.foreversixty.app.rankings.RankingsRoute
 import gg.foreversixty.app.rankings.logic.RankingsViewer
@@ -129,7 +127,6 @@ private fun MenuContent(account: AccountDeps?, open: Boolean, act: ((((MenuDesti
     val notifications = remember(open, officer, res, notificationGroups) { NotificationsLine.line(res, context, notificationGroups, officer) }
     val lines = MenuLines(
         notifications = notifications,
-        plan = me?.let { PlanCopy.line(PlanSummary.of(it, Instant.now()).row) },
         devices = devices?.size,
         newestDevice = devices?.firstOrNull { !it.isThisDevice }?.name,
         offlineData = offlineSize,
@@ -182,7 +179,7 @@ fun MenuScreen(features: ShellFeatures, destination: MenuDestination, onPickClas
                 planner = features.planner,
             ) { BackButton(onBack) }
         }
-        MenuDestination.Sims -> features.home.sims?.let { SimsRoute(it, me?.entitlements?.serverSims == true, onBack) }
+        MenuDestination.Sims -> features.home.sims?.let { SimsRoute(it, onBack) }
         MenuDestination.Logs -> features.home.reports?.let { ReportsRoute(it, reportsViewer, signIn, onBack) }
         MenuDestination.Rankings -> features.home.rankings?.let { rankings ->
             val viewer = me?.let { RankingsViewer.of(it, current?.key) } ?: RankingsViewer.SignedOut
@@ -211,7 +208,6 @@ fun MenuScreen(features: ShellFeatures, destination: MenuDestination, onPickClas
                 LaunchedEffect(Unit) { onBack() }
             }
         }
-        MenuDestination.Plan -> account?.let { AccountRoute(it, AccountPage.Plan, onPickClass, onBack) }
         MenuDestination.Devices -> account?.let { AccountRoute(it, AccountPage.Devices, onPickClass, onBack) }
         MenuDestination.OfflineData -> account?.let { AccountRoute(it, AccountPage.OfflineData, onPickClass, onBack) }
         MenuDestination.Settings -> account?.let { AccountRoute(it, AccountPage.Settings, onPickClass, onBack) }

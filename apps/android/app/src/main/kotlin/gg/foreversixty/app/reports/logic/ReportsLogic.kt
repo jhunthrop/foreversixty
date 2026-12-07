@@ -29,20 +29,18 @@ enum class ReportState {
 /** Who reads the reports: the session's account, or nobody (a deep-linked public report). */
 data class ReportsViewer(
     val signedIn: Boolean,
-    /** `entitlements.log_coach`: the coach card's one gate. */
-    val logCoach: Boolean,
     /** The account's characters, key to class slug, for the logging character's crest. */
     val classes: Map<String, String>,
     /** The account's current character's class, when the logging character is not one of them. */
     val fallbackClass: String?,
 ) {
     companion object {
-        val SignedOut = ReportsViewer(signedIn = false, logCoach = false, classes = emptyMap(), fallbackClass = null)
+        val SignedOut = ReportsViewer(signedIn = false, classes = emptyMap(), fallbackClass = null)
 
         /** The signed-in account ([me]), with [currentKey] its current character. */
         fun of(me: Me, currentKey: String?): ReportsViewer {
             val classes = me.characters.mapNotNull { c -> c.className?.let { c.key to it } }.toMap()
-            return ReportsViewer(true, me.entitlements.logCoach, classes, currentKey?.let { classes[it] })
+            return ReportsViewer(true, classes, currentKey?.let { classes[it] })
         }
     }
 }

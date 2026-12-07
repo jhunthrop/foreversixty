@@ -89,8 +89,8 @@ object CharacterCard {
 
     fun isYours(profile: CharacterProfile, viewer: RankingsViewer): Boolean = profile.character.key in viewer.accountKeys
 
-    /** `Parse history` shows only on your own character with `entitlements.history`. */
-    fun showsParseHistory(profile: CharacterProfile, viewer: RankingsViewer): Boolean = viewer.history && isYours(profile, viewer)
+    /** `Parse history` shows only on your own character. */
+    fun showsParseHistory(profile: CharacterProfile, viewer: RankingsViewer): Boolean = isYours(profile, viewer)
 
     /** The spec the card is about: the gear's spec from the catalogue, else the newest best's spec. */
     fun specName(profile: CharacterProfile, specs: SpecCatalog): String? =

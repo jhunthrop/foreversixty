@@ -121,7 +121,7 @@ object FsColor {
     val cream2 = Color(0xFFFCEDCF)
     // c: the primary button (their Buy Now).
     val teal = Color(0xFF0F6064)
-    // c: the primary button's edge and Premium (their Subscribe, exactly).
+    // c: the primary button's edge (the site's primary button, exactly).
     val tealEdge = Color(0xFF408076)
     // s: the current tab's underline and the chart accent; as --color-selected-mark, every
     // selected, current and own mark (the bar, the underline, the Yours tag's edge).

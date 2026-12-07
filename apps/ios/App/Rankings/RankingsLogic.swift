@@ -56,14 +56,13 @@ struct RankingsCharacter: Equatable, Hashable, Sendable {
 }
 
 /// The viewer: signed in or not, every character of the account (the `You` tag), the current
-/// one (the board's aim and your row) and `entitlements.history` (Parse history).
+/// one (the board's aim and your row) and Parse history.
 struct RankingsAccount: Equatable, Sendable {
     let signedIn: Bool
     let characterKeys: [String]
     let current: RankingsCharacter?
-    let history: Bool
 
-    static let signedOut = RankingsAccount(signedIn: false, characterKeys: [], current: nil, history: false)
+    static let signedOut = RankingsAccount(signedIn: false, characterKeys: [], current: nil)
 
     static func of(_ me: Me?, current: AccountCharacter?) -> RankingsAccount {
         guard let me else { return .signedOut }
@@ -72,8 +71,7 @@ struct RankingsAccount: Equatable, Sendable {
             characterKeys: me.characters.map(\.key),
             current: current.map {
                 RankingsCharacter(key: $0.key, name: $0.name, className: $0.className, spec: $0.spec, ruleset: $0.ruleset)
-            },
-            history: me.entitlements.history
+            }
         )
     }
 }

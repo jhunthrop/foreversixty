@@ -883,8 +883,8 @@ local function seenLine(ack, savedAt, clock, copiedAt)
 end
 
 --- The ack's sim request state in words: "Sim queued for the 22:30 copy. The result arrives
---- when you next log in." (the export the ack is for), or the other three states' words;
---- nothing for a state this addon does not know.
+--- when you next log in." (the export the ack is for), or the other states' words;
+--- the generic failure line for a state this addon does not know.
 local function simLine(ack, clock)
 	local state = ack.sim_request_state
 	if state == "queued" then
@@ -901,7 +901,14 @@ local function simLine(ack, clock)
 	if type(state) ~= "string" then
 		return nil
 	end
-	return L.dialogSimState[state]
+	if L.dialogSimState[state] ~= nil then
+		return L.dialogSimState[state]
+	end
+	-- A state an older or newer server sends (a retired one included): the generic line.
+	if state ~= "done" and state ~= "failed" then
+		return L.dialogSimFailed
+	end
+	return nil
 end
 
 --- "Sim done · your sim weights are in use" while the weights message is undated (today's

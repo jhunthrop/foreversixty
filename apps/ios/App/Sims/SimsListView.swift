@@ -8,17 +8,14 @@ struct SimsActions {
     var runAgain: (String) -> Void = { _ in }
     var retry: () -> Void = {}
     var loadMore: () -> Void = {}
-    var openPlans: () -> Void = {}
 }
 
 /// F5.1 as drawn from a phase: stateless, so snapshots drive every state.
 struct SimsListView: View {
     let phase: SimsPhase
-    let entitled: Bool
     let progress: [String: SimProgress]
     let rerun: [String: RerunStatus]
     var pageFailed = false
-    var mayLinkToPlans = false
     let specs: SpecCatalog
     let build: String?
     let now: Date
@@ -49,9 +46,7 @@ struct SimsListView: View {
             StaleStrip(time: OfflineStamp.format(since, now: now), retry: actions.retry)
         }
         VStack(alignment: .leading, spacing: 22) {
-            if ServerRuns.showsSection(entitled: entitled, serverRows: content.serverRows) || content.serverFailed {
-                serverSection(content)
-            }
+            serverSection(content)
             mineSection(content)
         }
         .padding(.horizontal, 16)
@@ -74,7 +69,7 @@ struct SimsListView: View {
                     ServerRunRowView(
                         face: SimRowFace(row, specs: specs, now: now), now: now, build: build,
                         progress: row.simId.flatMap { progress[$0] }, rerun: row.simId.flatMap { rerun[$0] } ?? .idle,
-                        offline: content.offlineSince != nil, mayLinkToPlans: mayLinkToPlans, actions: actions
+                        offline: content.offlineSince != nil, actions: actions
                     )
                 } footer: {
                     if visible.hasMore {

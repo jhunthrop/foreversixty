@@ -1672,11 +1672,8 @@ enum Copy {
         format("sims.ranServer", date)
     }
 
-    /// Start a sim on foreversixty.gg/sim. Server runs keep going after you close the app.
-    static var simsFooterPremium: String { text("sims.footer.premium") }
-
-    /// Start a sim on foreversixty.gg/sim and it shows here.
-    static var simsFooterFree: String { text("sims.footer.free") }
+    /// You've reached today's sim limit. Try again tomorrow.
+    static var simsDailyCap: String { text("sims.dailyCap") }
 
     /// No sims yet. Start one on foreversixty.gg/sim and it shows here.
     static var simsEmpty: String { text("sims.empty") }
@@ -1692,9 +1689,6 @@ enum Copy {
 
     /// Could not start it again. Try again.
     static var simsRunAgainFailed: String { text("sims.runAgainFailed") }
-
-    /// Server sims are part of Premium.
-    static var simsPremiumLine: String { text("sims.premiumLine") }
 
     /// The gear it ran
     static var simsGear: String { text("sims.gear") }
@@ -1999,12 +1993,6 @@ enum Copy {
     /// Someone drops to Out inside a day
     static var notifEventLateChange: String { text("notif.event.lateChange") }
 
-    /// Premium seat from your guild
-    static var notifEventPremiumSeat: String { text("notif.event.premiumSeat") }
-
-    /// Payment failed
-    static var notifEventBillingFailed: String { text("notif.event.billingFailed") }
-
     /// Phase and raid dates
     static var notifEventMilestone: String { text("notif.event.milestone") }
 
@@ -2074,9 +2062,6 @@ enum Copy {
 
     /// Open
     static var pushActionOpenLoot: String { text("push.action.openLoot") }
-
-    /// Open billing
-    static var pushActionOpenBilling: String { text("push.action.openBilling") }
 
     /// Bench
     static var pushActionBench: String { text("push.action.bench") }
@@ -2266,9 +2251,6 @@ enum Copy {
 
     /// All off
     static var menuNotificationsOff: String { text("menu.notifications.off") }
-
-    /// Plan
-    static var menuPlan: String { text("menu.plan") }
 
     /// Devices
     static var menuDevices: String { text("menu.devices") }
@@ -2492,15 +2474,6 @@ enum Copy {
     /// Signed in with Battle.net
     static var youSignedInWith: String { text("you.signedInWith") }
 
-    /// Plan
-    static var youPlan: String { text("you.plan") }
-
-    /// Free
-    static var youPlanFree: String { text("you.plan.free") }
-
-    /// See plans
-    static var youSeePlans: String { text("you.seePlans") }
-
     /// Raids, logs, sims and dates
     static var youNotificationsSub: String { text("you.notifications.sub") }
 
@@ -2624,115 +2597,6 @@ enum Copy {
 
     /// Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc.
     static var aboutNotAffiliated: String { text("about.notAffiliated") }
-
-    /// What your plan includes
-    static var planIncludes: String { text("plan.includes") }
-
-    /// Coach: what to fix first after every logged raid.
-    static var planFeatureCoach: String { text("plan.feature.coach") }
-
-    /// Server sims finish with the tab closed.
-    static var planFeatureServerSims: String { text("plan.feature.serverSims") }
-
-    /// Your Forever Score and boss parses over time.
-    static var planFeatureHistory: String { text("plan.feature.history") }
-
-    /// A Discord message when a sim or log is done.
-    static var planFeatureDiscord: String { text("plan.feature.discord") }
-
-    /// A Supporter mark on your characters and roster.
-    static var planFeatureSupporter: String { text("plan.feature.supporter") }
-
-    /// Manage billing on foreversixty.gg
-    static var planManage: String { text("plan.manage") }
-
-    /// Billing is managed on foreversixty.gg.
-    static var planManagedOnWeb: String { text("plan.managedOnWeb") }
-
-    /// Raid sign-ups, best in slot, talents and your character are free for everyone, in the app and on the web.
-    static var planFreeForAll: String { text("plan.freeForAll") }
-
-    /// Premium · renews {date}
-    static func planRenews(date: String) -> String {
-        format("plan.renews", date)
-    }
-
-    /// Premium · ends {date}
-    static func planEnds(date: String) -> String {
-        format("plan.ends", date)
-    }
-
-    /// Given by {name}. It lasts while the guild's plan does; nothing is billed to you.
-    static func planSeatGivenBy(name: String) -> String {
-        format("plan.seatGivenBy", name)
-    }
-
-    /// Founder
-    static var planFounder: String { text("plan.founder") }
-
-    /// Founder price, kept while your plan stays active.
-    static var planFounderNote: String { text("plan.founderNote") }
-
-    /// Premium
-    static var planPremium: String { text("plan.premium") }
-
-    /// Premium · renews {date} · {price}
-    static func planLineRenewsPrice(date: String, price: String) -> String {
-        format("plan.line.renewsPrice", date, price)
-    }
-
-    /// Premium · ends {date} · then a seat from {guild}
-    static func planLineEndsThenSeat(date: String, guild: String) -> String {
-        format("plan.line.endsThenSeat", date, guild)
-    }
-
-    /// Premium · granted until {date}
-    static func planLineGrantUntil(date: String) -> String {
-        format("plan.line.grantUntil", date)
-    }
-
-    /// Premium · granted, no end date
-    static var planLineGrantNoEnd: String { text("plan.line.grantNoEnd") }
-
-    /// Premium · a seat from {guild}
-    static func planLineSeat(guild: String) -> String {
-        format("plan.line.seat", guild)
-    }
-
-    /// Given by Forever Sixty. It ends on its own; nothing is billed to you.
-    static var planGivenGrantUntil: String { text("plan.given.grantUntil") }
-
-    /// Given by Forever Sixty. Nothing is billed to you.
-    static var planGivenGrantNoEnd: String { text("plan.given.grantNoEnd") }
-
-    /// {amount} a year
-    static func planPriceYearly(amount: String) -> String {
-        format("plan.price.yearly", amount)
-    }
-
-    /// {amount} a month
-    static func planPriceMonthly(amount: String) -> String {
-        format("plan.price.monthly", amount)
-    }
-
-    /// Plan, Free, See plans, opens in browser
-    static var planA11ySeePlans: String { text("plan.a11y.seePlans") }
-
-    /// Plan, Free
-    static var planA11yFree: String { text("plan.a11y.free") }
-
-    /// Plan, {line}
-    static func planA11yRow(line: String) -> String {
-        format("plan.a11y.row", line)
-    }
-
-    /// Plan, {line}, Founder
-    static func planA11yRowFounder(line: String) -> String {
-        format("plan.a11y.rowFounder", line)
-    }
-
-    /// Manage billing on foreversixty.gg, opens in browser
-    static var planA11yManage: String { text("plan.a11y.manage") }
 
     /// Update Forever Sixty
     static var updateRequiredTitle: String { text("update.required.title") }
@@ -3948,9 +3812,6 @@ enum Copy {
     static func coachTitle(spec: String) -> String {
         format("coach.title", spec)
     }
-
-    /// Premium
-    static var coachPremium: String { text("coach.premium") }
 
     /// Fix first
     static var coachFixFirst: String { text("coach.fixFirst") }

@@ -1373,11 +1373,8 @@ const SimsSavedBrowser = "Saved from the browser · {date}"
 // SimsRanServer is sims.ranServer: Ran on the server · {date}
 const SimsRanServer = "Ran on the server · {date}"
 
-// SimsFooterPremium is sims.footer.premium: Start a sim on foreversixty.gg/sim. Server runs keep going after you close the app.
-const SimsFooterPremium = "Start a sim on foreversixty.gg/sim. Server runs keep going after you close the app."
-
-// SimsFooterFree is sims.footer.free: Start a sim on foreversixty.gg/sim and it shows here.
-const SimsFooterFree = "Start a sim on foreversixty.gg/sim and it shows here."
+// SimsDailyCap is sims.dailyCap: You've reached today's sim limit. Try again tomorrow.
+const SimsDailyCap = "You've reached today's sim limit. Try again tomorrow."
 
 // SimsEmpty is sims.empty: No sims yet. Start one on foreversixty.gg/sim and it shows here.
 const SimsEmpty = "No sims yet. Start one on foreversixty.gg/sim and it shows here."
@@ -1393,9 +1390,6 @@ const SimsRunAgainDone = "Started"
 
 // SimsRunAgainFailed is sims.runAgainFailed: Could not start it again. Try again.
 const SimsRunAgainFailed = "Could not start it again. Try again."
-
-// SimsPremiumLine is sims.premiumLine: Server sims are part of Premium.
-const SimsPremiumLine = "Server sims are part of Premium."
 
 // SimsGear is sims.gear: The gear it ran
 const SimsGear = "The gear it ran"
@@ -1652,12 +1646,6 @@ const NotifEventRaidShort = "A raid is short a day before"
 // NotifEventLateChange is notif.event.lateChange: Someone drops to Out inside a day
 const NotifEventLateChange = "Someone drops to Out inside a day"
 
-// NotifEventPremiumSeat is notif.event.premiumSeat: Premium seat from your guild
-const NotifEventPremiumSeat = "Premium seat from your guild"
-
-// NotifEventBillingFailed is notif.event.billingFailed: Payment failed
-const NotifEventBillingFailed = "Payment failed"
-
 // NotifEventMilestone is notif.event.milestone: Phase and raid dates
 const NotifEventMilestone = "Phase and raid dates"
 
@@ -1720,9 +1708,6 @@ const PushActionOpenList = "Open the list"
 
 // PushActionOpenLoot is push.action.openLoot: Open
 const PushActionOpenLoot = "Open"
-
-// PushActionOpenBilling is push.action.openBilling: Open billing
-const PushActionOpenBilling = "Open billing"
 
 // PushActionBench is push.action.bench: Bench
 const PushActionBench = "Bench"
@@ -1888,9 +1873,6 @@ const MenuNotificationsSomeOff = "{groups} off"
 
 // MenuNotificationsOff is menu.notifications.off: All off
 const MenuNotificationsOff = "All off"
-
-// MenuPlan is menu.plan: Plan
-const MenuPlan = "Plan"
 
 // MenuDevices is menu.devices: Devices
 const MenuDevices = "Devices"
@@ -2078,15 +2060,6 @@ const YouTitle = "You"
 // YouSignedInWith is you.signedInWith: Signed in with Battle.net
 const YouSignedInWith = "Signed in with Battle.net"
 
-// YouPlan is you.plan: Plan
-const YouPlan = "Plan"
-
-// YouPlanFree is you.plan.free: Free
-const YouPlanFree = "Free"
-
-// YouSeePlans is you.seePlans: See plans
-const YouSeePlans = "See plans"
-
 // YouNotificationsSub is you.notifications.sub: Raids, logs, sims and dates
 const YouNotificationsSub = "Raids, logs, sims and dates"
 
@@ -2194,93 +2167,6 @@ const MenuOutTitle = "Forever Sixty"
 
 // AboutNotAffiliated is about.notAffiliated: Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc.
 const AboutNotAffiliated = "Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc."
-
-// PlanIncludes is plan.includes: What your plan includes
-const PlanIncludes = "What your plan includes"
-
-// PlanFeatureCoach is plan.feature.coach: Coach: what to fix first after every logged raid.
-const PlanFeatureCoach = "Coach: what to fix first after every logged raid."
-
-// PlanFeatureServerSims is plan.feature.serverSims: Server sims finish with the tab closed.
-const PlanFeatureServerSims = "Server sims finish with the tab closed."
-
-// PlanFeatureHistory is plan.feature.history: Your Forever Score and boss parses over time.
-const PlanFeatureHistory = "Your Forever Score and boss parses over time."
-
-// PlanFeatureDiscord is plan.feature.discord: A Discord message when a sim or log is done.
-const PlanFeatureDiscord = "A Discord message when a sim or log is done."
-
-// PlanFeatureSupporter is plan.feature.supporter: A Supporter mark on your characters and roster.
-const PlanFeatureSupporter = "A Supporter mark on your characters and roster."
-
-// PlanManage is plan.manage: Manage billing on foreversixty.gg
-const PlanManage = "Manage billing on foreversixty.gg"
-
-// PlanManagedOnWeb is plan.managedOnWeb: Billing is managed on foreversixty.gg.
-const PlanManagedOnWeb = "Billing is managed on foreversixty.gg."
-
-// PlanFreeForAll is plan.freeForAll: Raid sign-ups, best in slot, talents and your character are free for everyone, in the app and on the web.
-const PlanFreeForAll = "Raid sign-ups, best in slot, talents and your character are free for everyone, in the app and on the web."
-
-// PlanRenews is plan.renews: Premium · renews {date}
-const PlanRenews = "Premium · renews {date}"
-
-// PlanEnds is plan.ends: Premium · ends {date}
-const PlanEnds = "Premium · ends {date}"
-
-// PlanSeatGivenBy is plan.seatGivenBy: Given by {name}. It lasts while the guild's plan does; nothing is billed to you.
-const PlanSeatGivenBy = "Given by {name}. It lasts while the guild's plan does; nothing is billed to you."
-
-// PlanFounder is plan.founder: Founder
-const PlanFounder = "Founder"
-
-// PlanFounderNote is plan.founderNote: Founder price, kept while your plan stays active.
-const PlanFounderNote = "Founder price, kept while your plan stays active."
-
-// PlanPremium is plan.premium: Premium
-const PlanPremium = "Premium"
-
-// PlanLineRenewsPrice is plan.line.renewsPrice: Premium · renews {date} · {price}
-const PlanLineRenewsPrice = "Premium · renews {date} · {price}"
-
-// PlanLineEndsThenSeat is plan.line.endsThenSeat: Premium · ends {date} · then a seat from {guild}
-const PlanLineEndsThenSeat = "Premium · ends {date} · then a seat from {guild}"
-
-// PlanLineGrantUntil is plan.line.grantUntil: Premium · granted until {date}
-const PlanLineGrantUntil = "Premium · granted until {date}"
-
-// PlanLineGrantNoEnd is plan.line.grantNoEnd: Premium · granted, no end date
-const PlanLineGrantNoEnd = "Premium · granted, no end date"
-
-// PlanLineSeat is plan.line.seat: Premium · a seat from {guild}
-const PlanLineSeat = "Premium · a seat from {guild}"
-
-// PlanGivenGrantUntil is plan.given.grantUntil: Given by Forever Sixty. It ends on its own; nothing is billed to you.
-const PlanGivenGrantUntil = "Given by Forever Sixty. It ends on its own; nothing is billed to you."
-
-// PlanGivenGrantNoEnd is plan.given.grantNoEnd: Given by Forever Sixty. Nothing is billed to you.
-const PlanGivenGrantNoEnd = "Given by Forever Sixty. Nothing is billed to you."
-
-// PlanPriceYearly is plan.price.yearly: {amount} a year
-const PlanPriceYearly = "{amount} a year"
-
-// PlanPriceMonthly is plan.price.monthly: {amount} a month
-const PlanPriceMonthly = "{amount} a month"
-
-// PlanA11ySeePlans is plan.a11y.seePlans: Plan, Free, See plans, opens in browser
-const PlanA11ySeePlans = "Plan, Free, See plans, opens in browser"
-
-// PlanA11yFree is plan.a11y.free: Plan, Free
-const PlanA11yFree = "Plan, Free"
-
-// PlanA11yRow is plan.a11y.row: Plan, {line}
-const PlanA11yRow = "Plan, {line}"
-
-// PlanA11yRowFounder is plan.a11y.rowFounder: Plan, {line}, Founder
-const PlanA11yRowFounder = "Plan, {line}, Founder"
-
-// PlanA11yManage is plan.a11y.manage: Manage billing on foreversixty.gg, opens in browser
-const PlanA11yManage = "Manage billing on foreversixty.gg, opens in browser"
 
 // UpdateRequiredTitle is update.required.title: Update Forever Sixty
 const UpdateRequiredTitle = "Update Forever Sixty"
@@ -3259,9 +3145,6 @@ const MetersA11yMine = "{row}, your character"
 
 // CoachTitle is coach.title: Your {spec} coach
 const CoachTitle = "Your {spec} coach"
-
-// CoachPremium is coach.premium: Premium
-const CoachPremium = "Premium"
 
 // CoachFixFirst is coach.fixFirst: Fix first
 const CoachFixFirst = "Fix first"

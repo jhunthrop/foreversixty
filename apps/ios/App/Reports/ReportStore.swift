@@ -27,7 +27,7 @@ enum ParsesState: Equatable, Sendable {
     case hidden, loading, loaded(ReportMe), failed
 }
 
-/// Loads one report (cache first), the viewer's parses, and the Premium coach card.
+/// Loads one report (cache first), the viewer's parses, and the coach card.
 @MainActor
 @Observable
 final class ReportStore {
@@ -110,10 +110,9 @@ final class ReportStore {
         }
     }
 
-    /// Only with `log_coach`: the night line for the first character with a kill, then that
-    /// line's pull review. A free account makes no coach call at all.
+    /// The night line for the first character with a kill, then that line's pull review.
     func loadCoach() async {
-        guard case let .loaded(me) = parses, let player = Coach.player(logCoach: account.logCoach, me: me) else {
+        guard case let .loaded(me) = parses, let player = Coach.player(me: me) else {
             coach = .hidden
             return
         }

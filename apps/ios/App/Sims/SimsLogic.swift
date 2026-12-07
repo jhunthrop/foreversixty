@@ -69,11 +69,6 @@ enum ServerRuns {
         return (Array(newestFirst.prefix(maxVisible)), newestFirst.count > maxVisible)
     }
 
-    /// The section shows for a Premium account, or one that still has server rows (a lapsed plan).
-    static func showsSection(entitled: Bool, serverRows: [SimRow]) -> Bool {
-        entitled || !serverRows.isEmpty
-    }
-
     /// The rows the poll asks about: queued or running.
     static func inFlightIDs(_ rows: [SimRow], now: Date) -> [String] {
         rows.filter { state($0, now: now).isInFlight }.compactMap(\.simId)
@@ -93,14 +88,16 @@ enum ServerRuns {
 
 /// What a failed row's `Run again` shows (the site's `RerunStatus`).
 enum RerunStatus: Equatable, Sendable {
-    case idle, pending, started, failed, lapsed
+    case idle, pending, started, failed, capped
 
-    /// A refused rerun: 402 is a lapsed plan, anything else could not start.
+    /// A refused rerun: 429 `sims_daily_cap` is today's limit, anything else could not start.
     static func refused(_ error: APIError) -> RerunStatus {
-        if case let .server(status, _, _) = error, status == 402 { return .lapsed }
+        if case let .server(status, body, _) = error, status == 429, body.code == dailyCapCode { return .capped }
         return .failed
     }
 
     /// The button cannot be pressed again while it starts or once it started.
+    static let dailyCapCode = "sims_daily_cap"
+
     var isLocked: Bool { self == .pending || self == .started }
 }

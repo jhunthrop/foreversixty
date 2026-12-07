@@ -69,10 +69,6 @@ public final class AppConfigStore: Sendable {
         return AppVersion.isBelow(version, minimum)
     }
 
-    /// Whether the storefront country may show See plans (`web_checkout_regions`).
-    public func mayLinkToWebCheckout(storefront country: String) -> Bool {
-        current?.webCheckoutRegions.contains { $0.caseInsensitiveCompare(country) == .orderedSame } ?? false
-    }
 }
 
 /// Dotted version strings compared part by part as numbers: "1.10.0" is above "1.9.2".
