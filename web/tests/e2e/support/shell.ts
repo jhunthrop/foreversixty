@@ -1,7 +1,8 @@
 // web/tests/e2e/support/shell.ts
-// The left-nav shell (plan 2026-12-06-left-nav-shell.md) for specs that measure or drive it: the
-// page column beside the side nav, which is what a page centres in now, and the phone Menu, which
-// below 1024 is the only way to the account control and the character lookup.
+// The shell (plan 2026-12-06-left-nav-shell.md, top bar spec 2026-12-07-top-bar.md) for specs that
+// measure or drive it: the page column beside the side nav, which is what a page centres in now,
+// the phone Menu (the nav as a drawer below 1024) and the phone's Search button, which opens the
+// top bar's lookup as a sheet. The account control is in the top bar at every width.
 import { expect, type Page } from '@playwright/test';
 import { PHONE_QUERY, SHELL_NAV_ID, SHELL_PAGE_ID } from '../../../src/lib/shell/config';
 
@@ -27,8 +28,8 @@ export async function offCentre(page: Page, box: { x: number; width: number }): 
   return Math.abs(left - right);
 }
 
-/** Below 1024 the nav (with the account control and the lookup) is a sheet behind the Menu
- *  button: opens it once the button has hydrated. Does nothing from 1024, where the nav shows. */
+/** Below 1024 the nav's doors are a sheet behind the Menu button: opens it once the button has
+ *  hydrated. Does nothing from 1024, where the nav shows. */
 export async function openPhoneNav(page: Page): Promise<void> {
   const phone = await page.evaluate((query) => window.matchMedia(query).matches, PHONE_QUERY);
   if (!phone) return;
@@ -45,4 +46,15 @@ export async function closePhoneNav(page: Page): Promise<void> {
   if (!(await button.isVisible()) || (await button.getAttribute('aria-expanded')) !== 'true') return;
   await page.keyboard.press('Escape');
   await expect(button).toHaveAttribute('aria-expanded', 'false');
+}
+
+/** Below 1024 the top bar's lookup is a sheet behind its Search button: opens it once the bar is
+ *  wired. Does nothing from 1024, where the lookup shows in the bar. */
+export async function openPhoneSearch(page: Page): Promise<void> {
+  const phone = await page.evaluate((query) => window.matchMedia(query).matches, PHONE_QUERY);
+  if (!phone) return;
+  await expect(page.locator('[data-top-bar][data-header-wired]')).toHaveCount(1);
+  const button = page.getByTestId('top-search-button');
+  if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+  await expect(page.getByTestId('site-search-input')).toBeFocused();
 }

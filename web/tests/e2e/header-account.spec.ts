@@ -6,7 +6,6 @@
 // the sheet fitting 360 px and the bar not moving when the panel opens.
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { openPhoneNav } from './support/shell';
 import { OBNOXIOUS, armoryPointer, keyOf, signInWith, signedOut, storePointer } from './support/selector';
 
 const ACCOUNT_ME = { user: { battletag: 'Hunthrop#1894' } };
@@ -16,6 +15,7 @@ const control = (page: Page) => page.getByTestId('character-selector');
 const panel = (page: Page) => page.getByTestId('selector-panel');
 const rows = (page: Page) => panel(page).getByTestId('selector-account-rows');
 const nav = (page: Page) => page.locator('[data-site-nav]');
+const bar = (page: Page) => page.getByTestId('top-bar');
 
 async function signedInPage(page: Page, me: Record<string, unknown> = {}): Promise<void> {
   await signInWith(page, [OBNOXIOUS], [], me);
@@ -99,25 +99,27 @@ test.describe('the account panel, signed in', () => {
     }
   });
 
-  test('opening the panel shifts nothing in the nav', async ({ page }) => {
+  test('opening the panel shifts nothing in the bar', async ({ page }) => {
     await signedInPage(page);
-    const before = await nav(page).boundingBox();
+    const before = await bar(page).boundingBox();
     const controlBefore = await control(page).boundingBox();
     await control(page).click();
     await expect(panel(page)).toBeVisible();
-    expect(await nav(page).boundingBox()).toEqual(before);
+    expect(await bar(page).boundingBox()).toEqual(before);
     expect(await control(page).boundingBox()).toEqual(controlBefore);
   });
 
-  test('the panel opens beside the side nav, 8 px past its edge, and stays in the viewport', async ({
+  test('the panel drops from the account control, right edges aligned, and stays in the viewport', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 2000, height: 900 });
     await signedInPage(page);
     await control(page).click();
     const box = (await panel(page).boundingBox())!;
-    const side = (await nav(page).boundingBox())!;
-    expect(Math.abs(box.x - (side.x + side.width + 8))).toBeLessThanOrEqual(1);
+    const owner = (await control(page).boundingBox())!;
+    const top = (await bar(page).boundingBox())!;
+    expect(Math.abs(box.x + box.width - (owner.x + owner.width))).toBeLessThanOrEqual(1);
+    expect(box.y).toBeGreaterThanOrEqual(top.y + top.height);
     expect(box.y + box.height).toBeLessThanOrEqual(900);
     expect(box.width).toBe(380);
   });
@@ -243,7 +245,6 @@ test.describe('the account sheet on a phone', () => {
     await signInWith(page, [OBNOXIOUS], [], ACCOUNT_ME);
     await storePointer(page, armoryPointer(OBNOXIOUS));
     await page.goto('/guides');
-    await openPhoneNav(page);
     await expect(control(page)).toBeVisible();
     await control(page).click();
     const sheet = (await panel(page).boundingBox())!;
@@ -271,7 +272,6 @@ test.describe('the account sheet on a phone', () => {
     await signInWith(page, many, [], ACCOUNT_ME);
     await storePointer(page, armoryPointer(many[0]));
     await page.goto('/guides');
-    await openPhoneNav(page);
     await control(page).click();
     const sheet = (await panel(page).boundingBox())!;
     expect(sheet.y).toBeGreaterThanOrEqual(0);
@@ -292,7 +292,6 @@ test.describe('the account sheet on a phone', () => {
   }) => {
     await signedOut(page);
     await page.goto('/guides');
-    await openPhoneNav(page);
     await expect(control(page)).toHaveAttribute('aria-label', /Sign in/);
     await control(page).click();
     await expect(panel(page).getByTestId('selector-sign-in-bnet')).toBeVisible();

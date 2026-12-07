@@ -129,9 +129,12 @@ test.describe('the list', () => {
     await expect(panel(page).getByText('Your characters')).toBeVisible();
     await expect(panel(page).getByTestId('selector-manage')).toHaveAttribute('href', '/account#characters');
     const box = (await panel(page).boundingBox())!;
-    const nav = (await page.locator('[data-site-nav]').boundingBox())!;
+    const control = (await selector(page).boundingBox())!;
+    const bar = (await page.getByTestId('top-bar').boundingBox())!;
     expect(box.width).toBe(380);
-    expect(Math.round(box.x)).toBe(Math.round(nav.x + nav.width + 8));
+    // Under the top bar's account control, its right edge on the control's (spec 2026-12-07 4.7).
+    expect(Math.abs(box.x + box.width - (control.x + control.width))).toBeLessThanOrEqual(1);
+    expect(box.y).toBeGreaterThanOrEqual(bar.y + bar.height);
   });
 
   test('marks a stale character, a failed one with Retry, and Retry only when the API reports an error', async ({
@@ -596,7 +599,7 @@ test.describe('before the island hydrates', () => {
     await expect(link.locator('.csel-pre-char .csel-sub')).toHaveText('Warrior');
     await expect(link.locator('.csel-pre-crest')).toHaveCSS('background-image', /crests\/warrior\.webp/);
     const pre = (await link.boundingBox())!;
-    const nav = (await page.locator('[data-site-nav]').boundingBox())!;
-    expect(pre.x + pre.width).toBeLessThanOrEqual(nav.x + nav.width);
+    const bar = (await page.getByTestId('top-bar').boundingBox())!;
+    expect(pre.x + pre.width).toBeLessThanOrEqual(bar.x + bar.width);
   });
 });

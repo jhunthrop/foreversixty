@@ -1,21 +1,22 @@
 // web/tests/e2e/nav.spec.ts
 // The left-nav shell (plan 2026-12-06-left-nav-shell.md, mock design/mocks/leftnav/template.html):
 // the doors of lib/nav.ts in their sections with aria-current, the 248 px side nav from 1280, the
-// 72 px icon rail from 1024 to 1279, and below 1024 the 56 px phone bar whose Menu opens the nav
-// as a sheet. "Sign in" sits in the nav on every page. The selector's own behaviours are in
-// nav-selector.spec.ts.
+// 72 px icon rail from 1024 to 1279, and below 1024 the top bar as the 56 px phone bar whose Menu
+// opens the nav as a sheet. "Sign in" sits in the top bar on every page (top bar spec 2026-12-07).
+// The selector's own behaviours are in nav-selector.spec.ts; the bar's tools in topbar.spec.ts.
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { gotoHydrated } from './support/hydrated';
 import { OBNOXIOUS, armoryPointer, signInWith, signedOut, storePointer } from './support/selector';
 import { guildHref } from '../../src/lib/characters';
-import { NAV_FOOTER, NAV_SECTIONS } from '../../src/lib/nav';
+import { NAV_SECTIONS } from '../../src/lib/nav';
 
 const SIDE_NAV_PX = 248;
 const RAIL_PX = 72;
 const PHONE_BAR_MAX_PX = 60;
 
 const sideNav = (page: Page) => page.locator('[data-site-nav]');
+const topBar = (page: Page) => page.getByTestId('top-bar');
 const primaryNav = (page: Page) => page.getByTestId('primary-nav');
 const door = (page: Page, label: string) =>
   primaryNav(page).locator('a.door', {
@@ -39,7 +40,7 @@ test.describe('the side nav', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
-  test("holds lib/nav.ts's doors in order, the section labels and the footer, with no Menu button", async ({
+  test("holds lib/nav.ts's doors in order and the section labels, no footer and no Menu button", async ({
     page,
   }) => {
     await page.goto('/');
@@ -47,8 +48,8 @@ test.describe('the side nav', () => {
     expect(labels).toEqual(NAV_SECTIONS.flatMap((section) => section.doors.map((d) => d.label)));
     const headings = await primaryNav(page).locator('.grp-h').allTextContents();
     expect(headings).toEqual(NAV_SECTIONS.flatMap((section) => (section.label ? [section.label] : [])));
-    const footer = await sideNav(page).locator('.foot a.door .door-label').allTextContents();
-    expect(footer).toEqual(NAV_FOOTER.map((d) => d.label));
+    await expect(sideNav(page).locator('.foot')).toHaveCount(0);
+    await expect(sideNav(page).locator('form[data-character-search]')).toHaveCount(0);
     await expect(primaryNav(page).locator('a[href^="/premium"]')).toHaveCount(0);
     await expect(page.getByTestId('menu-button')).toBeHidden();
   });
@@ -130,7 +131,7 @@ test.describe('phone nav', () => {
     page,
   }) => {
     await gotoHydrated(page, '/', 'menu-button');
-    const bar = page.getByTestId('phone-bar');
+    const bar = topBar(page);
     const button = page.getByTestId('menu-button');
     await expect(primaryNav(page)).not.toBeInViewport();
     await expect(button).toHaveAttribute('aria-expanded', 'false');
@@ -186,16 +187,14 @@ test.describe('phone nav', () => {
 });
 
 test.describe('sign in on every page', () => {
-  test.skip(() => test.info().project.name !== 'desktop', 'the side nav shows the control from 1280');
+  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
   test.use({ viewport: { width: 1440, height: 900 } });
 
   for (const path of ['/', '/planner', '/sim', '/guides', '/setup']) {
-    test(`${path} shows Sign in in the nav`, async ({ page }) => {
+    test(`${path} shows Sign in in the top bar`, async ({ page }) => {
       await signedOut(page);
       await page.goto(path);
-      await expect(
-        sideNav(page).getByRole('button', { name: 'Sign in or choose a character' }),
-      ).toBeVisible();
+      await expect(topBar(page).getByRole('button', { name: 'Sign in or choose a character' })).toBeVisible();
     });
   }
 
@@ -203,7 +202,7 @@ test.describe('sign in on every page', () => {
     await signedOut(page);
     await page.goto('/guides');
     await expect(page.locator('astro-island[component-url*="CharacterSelector"]')).toHaveCount(1);
-    await sideNav(page).getByRole('button', { name: 'Sign in or choose a character' }).click();
+    await topBar(page).getByRole('button', { name: 'Sign in or choose a character' }).click();
     await expect(page.getByTestId('selector-sign-in-bnet')).toHaveAttribute('href', /battlenet/);
   });
 });

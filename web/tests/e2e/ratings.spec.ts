@@ -6,10 +6,10 @@
 import { expect, test } from './support/test';
 import { ratingsPageCopy } from '../../src/lib/score/ratings-page';
 
-test("ships no island of its own, only the side nav's", async ({ page }) => {
+test("ships no island of its own, only the shell's", async ({ page }) => {
   await page.goto('/ratings');
   await expect(page.locator('main astro-island')).toHaveCount(0);
-  await expect(page.locator('[data-site-nav] astro-island[component-url*="CharacterSelector"]')).toHaveCount(
+  await expect(page.locator('[data-top-bar] astro-island[component-url*="CharacterSelector"]')).toHaveCount(
     1,
   );
 });

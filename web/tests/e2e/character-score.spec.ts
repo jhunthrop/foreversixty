@@ -195,7 +195,7 @@ test('"/" opens the header lookup on a page without its own box, and it routes t
   await headerWired(page);
   await page.locator('body').click({ position: { x: 5, y: 300 } });
   await page.keyboard.press('/');
-  // One lookup in the side nav at every width; below 1024 "/" opens the phone sheet first.
+  // One lookup in the top bar at every width; below 1024 "/" opens the phone's search sheet first.
   const input = page.getByTestId('site-search-input');
   await expect(input).toBeFocused();
   await input.fill('Elyra Duskvale-Hardcore');

@@ -1,6 +1,6 @@
 import { expect, test } from './support/test';
 import { signedOut } from './support/selector';
-import { offCentre, openPhoneNav, pageColumn } from './support/shell';
+import { offCentre, pageColumn } from './support/shell';
 
 // design/DESIGN-SYSTEM.md: "Second screen first ... 44px minimum hit targets",
 // "Page gutter 48px desktop, 18px phone". 360x800 is the narrowest phone we design for.
@@ -39,11 +39,7 @@ test('a content page carries the same character selector as every other page', a
   await signedOut(page);
   await page.goto('/guides');
   await expect(page.locator('astro-island[component-url*="CharacterSelector"]')).toHaveCount(1);
-  await openPhoneNav(page);
-  await page
-    .locator('[data-site-nav]')
-    .getByRole('button', { name: 'Sign in or choose a character' })
-    .click();
+  await page.locator('[data-top-bar]').getByRole('button', { name: 'Sign in or choose a character' }).click();
   await expect(page.getByTestId('selector-sign-in-bnet')).toHaveAttribute('href', /battlenet/);
 });
 

@@ -52,6 +52,11 @@ const AMBIENT_READS: readonly AmbientRead[] = [
   { path: /^\/v1\/guilds\/\d+\/home$/, answer: unreachable },
   // The side nav's guild card reads the viewer's guild support level on every page (NavGuild).
   { path: /^\/v1\/guilds\/\d+\/support$/, answer: unreachable },
+  // The top bar's unread counts and next raid, polled on every page signed in (spec 2026-12-07 9.1):
+  // out of reach, the bell and Messages draw without a pill.
+  { path: /^\/v1\/me\/unread$/, answer: unreachable },
+  // The top bar's lookup asks for guilds beside characters once three letters are typed.
+  { path: /^\/v1\/guilds\/search$/, answer: unreachable },
   // The home page's Featured guilds row.
   { path: /^\/v1\/guilds\/featured$/, answer: unreachable },
 ];

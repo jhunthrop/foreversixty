@@ -9,7 +9,6 @@ import { ACTIVE_BUILD } from './support/active-build';
 import { expectClass, raceSelect, shareBuild } from './support/planner';
 import { gotoSim, simCharacter } from './support/sim-page';
 import { simPageCopy } from '../../src/lib/sim/page-copy';
-import { openPhoneNav } from './support/shell';
 
 // The fixture Fury Warrior every other /sim* spec in this suite already pastes (grepped
 // across tests/e2e for `FS1:`) -- a known-good FS1 v2 code for the fixture data build,
@@ -58,7 +57,6 @@ test.describe('current character', () => {
     await expect(simCharacter(page)).toBeVisible();
 
     // Chosen in this visit: the selector says nothing about a restore.
-    await openPhoneNav(page);
     await page.getByTestId('character-selector').click();
     await expect(page.getByTestId('selector-panel')).toBeVisible();
     await expect(page.getByTestId('selector-restored')).toHaveCount(0);
@@ -68,7 +66,6 @@ test.describe('current character', () => {
     const later = await context.newPage();
     await later.goto('/sim');
     await expect(simCharacter(later)).toBeVisible();
-    await openPhoneNav(later);
     await later.getByTestId('character-selector').click();
     await expect(later.getByTestId('selector-restored')).toContainText('Restored your last character');
     await later.getByTestId('selector-forget').click();

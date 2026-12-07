@@ -4,7 +4,6 @@
 // /logs). Runs in both the desktop and the mobile project.
 import { apiUnreachable, expect, test } from './support/test';
 import { signInWith } from './support/selector';
-import { openPhoneNav } from './support/shell';
 
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/devices'));
@@ -19,7 +18,6 @@ test.describe('the header of a signed-in account with no characters', () => {
   test('shows the battletag and "No characters yet", never "Sign in"', async ({ page }) => {
     await signInWith(page, []);
     await page.goto('/guides');
-    await openPhoneNav(page);
     const control = page.getByTestId('character-selector');
     await expect(control).toBeVisible();
     await expect(control).toContainText('Fixture#1');
@@ -34,7 +32,6 @@ test.describe('the header of a signed-in account with no characters', () => {
   test('opens the signed-in empty panel with Get set up and Your account', async ({ page }) => {
     await signInWith(page, []);
     await page.goto('/guides');
-    await openPhoneNav(page);
     await page.getByTestId('character-selector').click();
     const panel = page.getByTestId('selector-panel');
     await expect(panel).toContainText(

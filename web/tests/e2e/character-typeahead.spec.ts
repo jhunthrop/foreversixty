@@ -6,7 +6,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { assertNoHorizontalScroll } from './support/phone-scroll';
-import { openPhoneNav } from './support/shell';
+import { openPhoneSearch } from './support/shell';
 import { CHARACTER_PATH, stubCharacter } from './support/character-fixture';
 
 const ROWS = [
@@ -51,7 +51,8 @@ async function wired(page: Page): Promise<void> {
   await expect(page.locator('form[data-character-search]:not([data-typeahead-wired])')).toHaveCount(0);
 }
 
-const options = (scope: Locator): Locator => scope.locator('a[role="option"]');
+// The character rows (the top bar's list also ends with its "All results" row).
+const options = (scope: Locator): Locator => scope.locator('a[role="option"]:not(.typeahead-all)');
 
 async function expectThreeRows(scope: Locator): Promise<void> {
   const rows = options(scope);
@@ -112,15 +113,15 @@ test.describe('the lookup page box', () => {
   });
 });
 
-test.describe('the side nav lookup', () => {
-  test.skip(() => test.info().project.name !== 'desktop', 'side nav layout only');
+test.describe('the top bar lookup', () => {
+  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
   test('lists the matches under the search and a click opens the second', async ({ page }) => {
     await stubSearch(page);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/guides');
     await wired(page);
-    const form = page.locator('[data-site-nav] form[data-character-search]');
+    const form = page.locator('[data-top-bar] form[data-character-search]');
     const input = page.getByTestId('site-search-input');
     await input.fill('bo');
 
@@ -139,13 +140,13 @@ test.describe('the side nav lookup', () => {
     await page.goto('/guides');
     await wired(page);
     await page.getByTestId('site-search-input').fill('bo');
-    await expect(options(page.locator('[data-site-nav] form[data-character-search]'))).toHaveCount(3);
+    await expect(options(page.locator('[data-top-bar] form[data-character-search]'))).toHaveCount(3);
     expect(asked[0]).not.toContain('region=');
     expect(asked[0]).not.toContain('ruleset=');
   });
 });
 
-test.describe('the phone Menu', () => {
+test.describe('the phone search sheet', () => {
   test.skip(() => test.info().project.name !== 'mobile', 'phone layout only');
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -153,8 +154,8 @@ test.describe('the phone Menu', () => {
     await stubSearch(page);
     await page.goto('/characters');
     await wired(page);
-    await openPhoneNav(page);
-    const form = page.locator('[data-site-nav] form[data-character-search]');
+    await openPhoneSearch(page);
+    const form = page.locator('[data-top-bar] form[data-character-search]');
     await page.getByTestId('site-search-input').fill('bo');
     await expectThreeRows(form);
     await assertNoHorizontalScroll(page, 390);

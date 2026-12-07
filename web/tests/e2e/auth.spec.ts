@@ -1,7 +1,6 @@
 // web/tests/e2e/auth.spec.ts
 import { expect, test } from './support/test';
 import { meBnetFixture } from '../../src/fixtures/me-bnet';
-import { openPhoneNav } from './support/shell';
 
 const ME = {
   ok: true,
@@ -33,7 +32,6 @@ test('a signed-out visitor is offered Battle.net as the one sign-in route', asyn
     route.fulfill(fulfil({ ok: false, data: null, error: null, request_id: 'r' }, 401)),
   );
   await page.goto('/login');
-  await openPhoneNav(page);
 
   await expect(page.getByRole('button', { name: 'Sign in or choose a character' })).toBeVisible();
   await expect(page.getByTestId('battlenet')).toHaveAttribute(
@@ -75,7 +73,6 @@ test('the account page lists devices, pairs one, and shows the character', async
 
   await page.goto('/account');
 
-  await openPhoneNav(page);
   await expect(page.getByTestId('character-selector')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByText('Raid PC')).toBeVisible();
