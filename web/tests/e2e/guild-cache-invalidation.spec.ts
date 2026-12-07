@@ -117,10 +117,9 @@ test('joining by invite lands on the member view, not the cached stranger view',
   // 2. Join through the invite, then open the guild from the joined state.
   await page.goto(`/guild/invite/${INVITE_TOKEN}`);
   await page.getByTestId('guild-join-button').click();
-  // The joined state, from the fresh /v1/me: a member's plan line stays empty (join-plan.ts:
-  // officers only; the block keeps the line's height).
+  // The joined state, from the fresh /v1/me (no plan line: every guild tool is free, 2026-12-06).
   await expect(page.getByTestId('guild-join-open')).toBeVisible();
-  await expect(page.getByTestId('guild-join-plan')).toHaveText('');
+  await expect(page.getByTestId('guild-join-plan')).toHaveCount(0);
   await expect(page.getByTestId('guild-join-button')).toHaveCount(0);
   await page.getByTestId('guild-join-open').click();
   await expect(page).toHaveURL(/\/guild\/us\/pvp\/olympus-xxvii/);

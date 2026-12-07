@@ -22,7 +22,6 @@ test('on a phone the footer carries its seven links as 44px targets, the fan-mad
     'Get set up',
     'Addon',
     'Discord',
-    'Premium',
     'Creators',
     'Report a bug',
     'Privacy',

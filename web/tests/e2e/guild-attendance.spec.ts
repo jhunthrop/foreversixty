@@ -4,7 +4,7 @@
 // the poll that turns it done; the match picker's keyboard, races and closing; the clear confirm;
 // the raid report (web layout spec 2026-11-05 §7.2): the answer figures, a pull's deaths, DPS and
 // HPS, consumables by pull, the attendance fix and the summary; Your night and a member's own rows;
-// R-A3 (no "no-show"); Copy, Post and Post again; officer-read-only; the roster chip; the readiness
+// R-A3 (no "no-show"); Copy, Post and Post again; the roster chip; the readiness
 // next-raid filter; axe; the 44 px floor at 360. The API is stubbed by support/guild-attendance.ts.
 import type { Page } from '@playwright/test';
 import { expect, test, apiUnreachable, GUILD_OVERVIEW_READS } from './support/test';
@@ -433,30 +433,6 @@ test.describe('a member (R-A1, R-A3)', () => {
   });
 });
 
-test('officer-read-only: match, clear, the fix and Post disabled; Copy live', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  const stub = await openRaid(page, officerDone({ officerTools: false, discordConnected: true }));
-  await expect(page.getByTestId('raid-not-this-log')).toBeDisabled();
-  await expect(page.getByTestId('raid-report-post')).toBeDisabled();
-  await openFixRows(page);
-  const fixes = page.locator('select[data-testid^="raid-attendance-fix-"]');
-  await expect(fixes).toHaveCount(allAttendance().length);
-  // A done raid draws no officer row; the gate sentence shows once, above the report.
-  await expect(page.getByTestId('raid-officer-row')).toHaveCount(0);
-  await expect(page.locator('#officer-tools-gate-raids')).toHaveCount(1);
-  await expect(page.getByTestId('guild-raids-plan-gate-report')).toBeVisible();
-  expect(await fixes.evaluateAll((nodes) => nodes.every((n) => (n as HTMLSelectElement).disabled))).toBe(
-    true,
-  );
-  await page.getByTestId('raid-report-copy').click();
-  await expect(page.getByTestId('raid-report-copy')).toHaveText(attendanceCopy.report.copied);
-  expect(stub.writes).toEqual([]);
-
-  const ended = await context.newPage();
-  await openRaid(ended, { viewer: 'officer', officerTools: false });
-  await expect(ended.getByTestId('raid-match-open')).toBeDisabled();
-});
-
 test.describe('the roster chip (§3.6)', () => {
   test('raid mode: two windows and No raid nights yet, no footnote', async ({ page }) => {
     await stubGuildAttendance(page, { viewer: 'member', attendanceSource: 'raids' });
@@ -526,7 +502,6 @@ test.describe('axe (§9)', () => {
     ['done, officer', officerDone({ discordConnected: true }), AFTER_END],
     ['done, member', { viewer: 'member', nights: DONE }, AFTER_END],
     ['done, member no-show', { viewer: 'member', nights: memberNoShow() }, AFTER_END],
-    ['done, officer-read-only', officerDone({ officerTools: false, discordConnected: true }), AFTER_END],
   ];
   for (const [name, options, at] of states) {
     test(`the raid page is clean: ${name}`, async ({ page }) => {

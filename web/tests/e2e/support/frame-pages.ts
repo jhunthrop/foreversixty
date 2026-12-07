@@ -73,7 +73,7 @@ export const FRAME_PAGES: readonly FramePage[] = [
   { id: 'setup', open: (page) => openSetupState(page, 'out') },
   { id: 'connect', open: (page) => openConnectState(page, 'signed-out') },
   { id: 'login', open: plain('/login') },
-  { id: 'premium', open: plain('/premium') },
+  { id: 'support', open: plain('/support') },
   { id: 'characters', open: plain('/characters') },
   { id: 'ratings', open: plain('/ratings') },
   { id: 'creators', open: plain('/creators') },
@@ -86,9 +86,9 @@ export const FRAME_PAGES: readonly FramePage[] = [
   { id: 'b-unavailable', open: plain('/b-unavailable') },
 ];
 
-/** The coach's panel on the worked Onyxia pull, a Premium viewer with the full review. */
+/** The coach's panel on the worked Onyxia pull, the owner with the full review. */
 async function openCoach(page: Page): Promise<void> {
-  await signInAs(page, 'premium');
+  await signInAs(page, 'owner');
   await routeCoach(page, STATES['ready-model']);
   await gotoHydrated(page, PANEL_URL(), 'coach-panel');
 }

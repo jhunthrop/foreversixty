@@ -1,9 +1,11 @@
 // web/tests/e2e/guild-landing.spec.ts
-// The bare /guild landing: the header's Guild door lands here. A lookup by name, the top
-// guilds, and a redirect to the member's own guild when the session has a verified one.
+// The bare /guild landing, Recruiting guilds in the side nav: a lookup by name above the
+// directory (stubbed empty here; the directory's own behaviours are in guild-directory.spec.ts),
+// the top guilds, and a redirect to the member's own guild when the session has a verified one.
 import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test, GUILD_OVERVIEW_READS } from './support/test';
 import { choose, nativeSelect } from './support/select';
+import { stubDirectory } from './support/guild-directory';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
@@ -19,6 +21,7 @@ function envelope(data: unknown) {
 }
 
 async function stubRankings(page: Page): Promise<void> {
+  await stubDirectory(page);
   await page.route('**/v1/rankings/guilds*', (route) =>
     route.fulfill(
       envelope({
@@ -76,8 +79,9 @@ test.describe('guild landing', () => {
     await stubSignedOut(page);
     await page.goto('/guild');
     await page.getByLabel('Guild name').fill('  The Last Watch ');
-    await choose(nativeSelect(page, 'Region'), 'eu');
-    await choose(nativeSelect(page, 'Ruleset'), 'normal');
+    const lookup = page.getByTestId('guild-lookup');
+    await choose(nativeSelect(lookup, 'Region'), 'eu');
+    await choose(nativeSelect(lookup, 'Ruleset'), 'normal');
     await page.getByRole('button', { name: 'Open guild' }).click();
     await expect(page).toHaveURL(/\/guild\/eu\/normal\/the-last-watch$/);
   });
@@ -93,7 +97,6 @@ test.describe('guild landing', () => {
             email: null,
             role: 'user',
             anonymize: false,
-            premium: false,
           },
           characters: [
             {

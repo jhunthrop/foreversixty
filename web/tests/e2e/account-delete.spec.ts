@@ -95,10 +95,8 @@ test.describe('delete account', () => {
     await expect(page.getByTestId('account-delete-kept').getByRole('listitem')).toHaveText(
       copy.kept.map((line) => line.text),
     );
-    await expect(dialog(page).getByRole('link', { name: 'refund policy' })).toHaveAttribute(
-      'href',
-      '/refunds',
-    );
+    // Nothing is sold any more (2026-12-06), so the dialog has no refund policy to point at.
+    await expect(dialog(page).getByRole('link', { name: 'refund policy' })).toHaveCount(0);
     await expect(field(page)).toHaveAttribute('autocomplete', 'off');
     await expect(field(page)).toHaveAttribute('spellcheck', 'false');
     await expect(field(page)).toHaveAttribute('autocapitalize', 'off');

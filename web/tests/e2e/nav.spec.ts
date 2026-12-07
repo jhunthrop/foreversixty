@@ -1,61 +1,124 @@
 // web/tests/e2e/nav.spec.ts
-// The primary nav's behaviours: the four doors of spec 2026-10-15-grouped-header.md, no Reference disclosure, a grid that opens beneath the phone
-// bar instead of a horizontally scrolling row, and "Sign in" on every page. The selector's
-// own behaviours are in nav-selector.spec.ts.
+// The left-nav shell (plan 2026-12-06-left-nav-shell.md, mock design/mocks/leftnav/template.html):
+// the doors of lib/nav.ts in their sections with aria-current, the 248 px side nav from 1280, the
+// 72 px icon rail from 1024 to 1279, and below 1024 the 56 px phone bar whose Menu opens the nav
+// as a sheet. "Sign in" sits in the nav on every page. The selector's own behaviours are in
+// nav-selector.spec.ts.
+import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { signedOut } from './support/selector';
+import { gotoHydrated } from './support/hydrated';
+import { OBNOXIOUS, armoryPointer, signInWith, signedOut, storePointer } from './support/selector';
+import { guildHref } from '../../src/lib/characters';
+import { NAV_FOOTER, NAV_SECTIONS } from '../../src/lib/nav';
+
+const SIDE_NAV_PX = 248;
+const RAIL_PX = 72;
+const PHONE_BAR_MAX_PX = 60;
+
+const sideNav = (page: Page) => page.locator('[data-site-nav]');
+const primaryNav = (page: Page) => page.getByTestId('primary-nav');
+const door = (page: Page, label: string) =>
+  primaryNav(page).locator('a.door', {
+    has: page.locator('.door-label', { hasText: new RegExp(`^${label}$`) }),
+  });
 
 test.describe('aria-current', () => {
   test('the Sim door carries aria-current=page on /sim', async ({ page }) => {
     await page.goto('/sim');
-    await expect(
-      page.getByTestId('primary-nav').locator('a.site-door', { hasText: /^Sim$/ }),
-    ).toHaveAttribute('aria-current', 'page');
+    await expect(door(page, 'Sim')).toHaveAttribute('aria-current', 'page');
   });
 
   test('the Guides door carries aria-current=page on a guide sub-path', async ({ page }) => {
     await page.goto('/guides/warrior');
-    await expect(
-      page.getByTestId('primary-nav').locator('a.site-door', { hasText: 'Guides' }),
-    ).toHaveAttribute('aria-current', 'page');
+    await expect(door(page, 'Guides')).toHaveAttribute('aria-current', 'page');
+    await expect(door(page, 'Home')).not.toHaveAttribute('aria-current', 'page');
   });
 });
 
-test.describe('desktop header', () => {
+test.describe('the side nav', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
-  test('the seal and name, the doors, the session and Premium sit left to right, with no Menu button', async ({
+  test("holds lib/nav.ts's doors in order, the section labels and the footer, with no Menu button", async ({
     page,
   }) => {
     await page.goto('/');
-    const mark = (await page.getByRole('banner').getByRole('link', { name: 'Forever Sixty' }).boundingBox())!;
-    const firstDoor = (await page.locator('.site-group').first().boundingBox())!;
-    const lastDoor = (await page.locator('.site-group[data-group="guild"]').boundingBox())!;
-    const account = (await page.getByTestId('selector-root').boundingBox())!;
-    const premium = (await page.getByTestId('nav-premium').boundingBox())!;
-    expect(mark.x + mark.width).toBeLessThanOrEqual(firstDoor.x);
-    expect(lastDoor.x + lastDoor.width).toBeLessThanOrEqual(account.x);
-    expect(account.x + account.width).toBeLessThanOrEqual(premium.x);
+    const labels = await primaryNav(page).locator('a.door .door-label').allTextContents();
+    expect(labels).toEqual(NAV_SECTIONS.flatMap((section) => section.doors.map((d) => d.label)));
+    const headings = await primaryNav(page).locator('.grp-h').allTextContents();
+    expect(headings).toEqual(NAV_SECTIONS.flatMap((section) => (section.label ? [section.label] : [])));
+    const footer = await sideNav(page).locator('.foot a.door .door-label').allTextContents();
+    expect(footer).toEqual(NAV_FOOTER.map((d) => d.label));
+    await expect(primaryNav(page).locator('a[href^="/premium"]')).toHaveCount(0);
     await expect(page.getByTestId('menu-button')).toBeHidden();
   });
 
-  test('the bar and the tab carry the flat seal as SVG, crisp at every density (owner 2026-11-10)', async ({
+  test('is 248 px wide, pinned left, with the page beside it', async ({ page }) => {
+    await page.goto('/guides');
+    const nav = (await sideNav(page).boundingBox())!;
+    expect(nav.x).toBe(0);
+    expect(Math.round(nav.width)).toBe(SIDE_NAV_PX);
+    const main = (await page.locator('main').first().boundingBox())!;
+    expect(main.x).toBeGreaterThanOrEqual(SIDE_NAV_PX);
+    await expect(page.getByTestId('nav-brand')).toHaveAttribute('href', '/');
+  });
+
+  test('the page does not scroll sideways', async ({ page }) => {
+    await page.goto('/');
+    const fits = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    );
+    expect(fits).toBe(true);
+  });
+});
+
+test.describe("the viewer's guild", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
+
+  const GUILD = { id: 1, region: 'us', ruleset: 'normal', name: 'OLYMPUS XXVII', verified: true };
+
+  async function signedInWithGuild(page: Page, can: string[]): Promise<void> {
+    const line = { guild: { id: GUILD.id, name: GUILD.name, verified: true } };
+    await signInWith(page, [{ ...OBNOXIOUS, ...line }], [{ ...GUILD, rank: 'Member', can }]);
+    await storePointer(page, armoryPointer(OBNOXIOUS));
+    await page.goto('/guides');
+  }
+
+  test("the guild's name opens its page and its pages follow under it; Settings is for officers", async ({
     page,
   }) => {
-    await page.goto('/');
-    const seal = page.locator('.site-wordmark-seal');
-    await expect(seal).toHaveAttribute('src', '/art/seal-flat-small.svg');
-    const box = (await seal.boundingBox())!;
-    expect([box.width, box.height]).toEqual([40, 40]);
-    expect(Number.isInteger(box.x) && Number.isInteger(box.y)).toBe(true);
-    expect(await seal.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
-      'href',
-      '/favicon.svg',
-    );
-    const favicon = await page.request.get('/favicon.svg');
-    expect(favicon.ok()).toBe(true);
+    await signedInWithGuild(page, []);
+    const base = guildHref(GUILD.region, GUILD.ruleset, GUILD.name);
+    const guild = page.getByTestId('nav-guild');
+    await expect(guild.getByTestId('nav-guild-door')).toHaveAttribute('href', base);
+    await expect(guild.getByTestId('nav-guild-door')).toContainText(GUILD.name);
+    await expect(guild.locator('[data-guild-page="roster"]')).toHaveAttribute('href', `${base}#roster`);
+    await expect(guild.locator('[data-guild-page="settings"]')).toHaveCount(0);
+  });
+
+  test('an officer also gets Settings', async ({ page }) => {
+    await signedInWithGuild(page, ['approve', 'remove', 'settings', 'award']);
+    await expect(page.getByTestId('nav-guild').locator('[data-guild-page="settings"]')).toBeVisible();
+  });
+
+  test('signed out there is no guild block', async ({ page }) => {
+    await signedOut(page);
+    await page.goto('/guides');
+    await expect(door(page, 'Recruiting guilds')).toBeVisible();
+    await expect(page.getByTestId('nav-guild')).toHaveCount(0);
+  });
+});
+
+test.describe('the rail', () => {
+  test.use({ viewport: { width: 1100, height: 900 } });
+  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
+
+  test('from 1024 to 1279 the nav is the 72 px icon rail and the labels are hidden', async ({ page }) => {
+    await page.goto('/guides');
+    expect(Math.round((await sideNav(page).boundingBox())!.width)).toBe(RAIL_PX);
+    await expect(door(page, 'Guides').locator('svg')).toBeVisible();
+    await expect(page.getByTestId('menu-button')).toBeHidden();
   });
 });
 
@@ -63,87 +126,75 @@ test.describe('phone nav', () => {
   test.use({ viewport: { width: 360, height: 800 } });
   test.skip(() => test.info().project.name !== 'mobile', 'phone layout only');
 
-  test('the closed header is one 56px bar and the menu opens the doors beneath it', async ({ page }) => {
-    await page.goto('/');
-    const header = page.getByRole('banner');
-    const nav = page.getByTestId('primary-nav');
+  test('the closed bar is one 56 px bar and the Menu opens the nav as a sheet; Escape closes it', async ({
+    page,
+  }) => {
+    await gotoHydrated(page, '/', 'menu-button');
+    const bar = page.getByTestId('phone-bar');
     const button = page.getByTestId('menu-button');
-    await expect(nav).toBeHidden();
+    await expect(primaryNav(page)).not.toBeInViewport();
     await expect(button).toHaveAttribute('aria-expanded', 'false');
-    expect((await header.boundingBox())!.height).toBeLessThanOrEqual(60);
+    expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(PHONE_BAR_MAX_PX);
     await button.click();
-    await expect(nav).toBeVisible();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(door(page, 'Planner')).toBeInViewport();
     await page.keyboard.press('Escape');
-    await expect(nav).toBeHidden();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(button).toBeFocused();
   });
 
-  test('the four groups and their rows are visible without horizontal scroll', async ({ page }) => {
-    await page.goto('/');
+  test('the open sheet lists every door without sideways scroll, no two links touching', async ({ page }) => {
+    await gotoHydrated(page, '/', 'menu-button');
     await page.getByTestId('menu-button').click();
-    const nav = page.getByTestId('primary-nav');
-    const { scrollWidth, clientWidth } = await nav.evaluate((element) => ({
-      scrollWidth: element.scrollWidth,
-      clientWidth: element.clientWidth,
-    }));
-    expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 1);
     for (const label of ['Planner', 'Best in slot', 'Sim', 'Upload a log', 'Rankings', 'Tier list']) {
-      // Sim alone: the Logs rows' descriptions also say "simulated".
-      await expect(nav.getByRole('link', { name: label === 'Sim' ? /^Sim$/ : label })).toBeVisible();
+      await expect(door(page, label)).toBeVisible();
     }
-  });
-
-  test('the page does not scroll sideways with the grouped nav', async ({ page }) => {
-    await page.goto('/');
-    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-    }));
-    expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
-  });
-
-  // Fix round (night-site-ux, 2026-09-28): a label too wide for its grid column once spilled
-  // into its neighbour -- the two links visually ran together as "LEVELING BISGET SET UP"
-  // with no gap between them, even though each link's own tap target box was still correctly
-  // positioned and separately clickable. A visibility check
-  // alone can't catch this (both links are still individually "visible"), so this compares
-  // actual rendered boxes directly.
-  test('no two nav links visually overlap or touch', async ({ page }) => {
-    await page.goto('/');
-    await page.getByTestId('menu-button').click();
-    const nav = page.getByTestId('primary-nav');
-    const boxes = await nav.locator('a').evaluateAll((links) =>
-      links.map((link) => {
-        const r = link.getBoundingClientRect();
-        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
-      }),
-    );
+    const fits = await sideNav(page).evaluate((element) => element.scrollWidth <= element.clientWidth + 1);
+    expect(fits).toBe(true);
+    const boxes = await primaryNav(page)
+      .locator('a')
+      .evaluateAll((links) =>
+        links.map((link) => {
+          const r = link.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        }),
+      );
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
         const a = boxes[i];
         const b = boxes[j];
-        const overlapsHorizontally = a.left < b.right && b.left < a.right;
-        const overlapsVertically = a.top < b.bottom && b.top < a.bottom;
-        expect(overlapsHorizontally && overlapsVertically, `nav links ${i} and ${j} overlap`).toBe(false);
+        const overlaps = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        expect(overlaps, `nav links ${i} and ${j} overlap`).toBe(false);
       }
     }
+  });
+
+  test('the close button closes the sheet', async ({ page }) => {
+    await gotoHydrated(page, '/', 'menu-button');
+    await page.getByTestId('menu-button').click();
+    await sideNav(page).locator('[data-nav-close]').click();
+    await expect(page.getByTestId('menu-button')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('the page does not scroll sideways', async ({ page }) => {
+    await page.goto('/');
+    const fits = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    );
+    expect(fits).toBe(true);
   });
 });
 
 test.describe('sign in on every page', () => {
+  test.skip(() => test.info().project.name !== 'desktop', 'the side nav shows the control from 1280');
+  test.use({ viewport: { width: 1440, height: 900 } });
+
   for (const path of ['/', '/planner', '/sim', '/guides', '/setup']) {
-    test(`${path} shows Sign in in the header`, async ({ page }) => {
-      await page.route('**/v1/me', (route) =>
-        route.fulfill({
-          status: 401,
-          contentType: 'application/json',
-          body: '{"ok":false,"data":null,"error":null,"request_id":"r"}',
-        }),
-      );
+    test(`${path} shows Sign in in the nav`, async ({ page }) => {
+      await signedOut(page);
       await page.goto(path);
       await expect(
-        page.getByRole('banner').getByRole('button', { name: 'Sign in or choose a character' }),
+        sideNav(page).getByRole('button', { name: 'Sign in or choose a character' }),
       ).toBeVisible();
     });
   }
@@ -152,7 +203,7 @@ test.describe('sign in on every page', () => {
     await signedOut(page);
     await page.goto('/guides');
     await expect(page.locator('astro-island[component-url*="CharacterSelector"]')).toHaveCount(1);
-    await page.getByRole('banner').getByRole('button', { name: 'Sign in or choose a character' }).click();
+    await sideNav(page).getByRole('button', { name: 'Sign in or choose a character' }).click();
     await expect(page.getByTestId('selector-sign-in-bnet')).toHaveAttribute('href', /battlenet/);
   });
 });

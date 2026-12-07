@@ -24,6 +24,7 @@ import {
 } from './support/selector';
 import { guidesCopy } from '../../src/lib/guides/copy';
 import { slugify, SPEC_SECTIONS } from '../../src/lib/guides/sections';
+import { closePhoneNav, openPhoneNav } from './support/shell';
 
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
@@ -53,6 +54,7 @@ const bisPanel = (page: Page) => page.getByTestId('guide-bis').locator('[data-bi
 
 /** Picks `character` in the header selector, as a visitor switches. */
 async function chooseInSelector(page: Page, character: FixtureCharacter): Promise<void> {
+  await openPhoneNav(page);
   await page.getByTestId('character-selector').click();
   await page
     .getByTestId('selector-panel')
@@ -61,6 +63,7 @@ async function chooseInSelector(page: Page, character: FixtureCharacter): Promis
     .first()
     .click();
   await expect(page.getByTestId('selector-name')).toHaveText(character.name);
+  await closePhoneNav(page);
 }
 
 async function noSidewaysScroll(page: Page): Promise<void> {

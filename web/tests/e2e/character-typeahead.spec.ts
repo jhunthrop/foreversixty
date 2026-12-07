@@ -1,11 +1,12 @@
 // web/tests/e2e/character-typeahead.spec.ts
 // The suggestion list under both character lookup boxes (design/specs/2026-10-15-character-
-// typeahead.md): the home page's full box, the header's compact one on the bar and in the
-// phone Menu. GET /v1/characters/search is routed to a fixture of three rows -- two with a
+// typeahead.md): the lookup page's full box and the side nav's search, which below 1024 is in
+// the phone Menu's sheet. GET /v1/characters/search is routed to a fixture of three rows -- two with a
 // class and level, one with nulls -- and to nothing for "zz".
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { assertNoHorizontalScroll } from './support/phone-scroll';
+import { openPhoneNav } from './support/shell';
 import { CHARACTER_PATH, stubCharacter } from './support/character-fixture';
 
 const ROWS = [
@@ -60,7 +61,8 @@ async function expectThreeRows(scope: Locator): Promise<void> {
   await expect(rows.nth(0)).toContainText('Shadow Priest · 60');
   await expect(rows.nth(0)).toContainText('US Hardcore');
   await expect(rows.nth(1).locator('img')).toHaveAttribute('src', '/icons/hd/crests/mage.webp');
-  await expect(rows.nth(2).locator('img')).toHaveCount(0);
+  // A row with no class draws the neutral crest (one crest language), never a class's.
+  await expect(rows.nth(2).locator('img')).toHaveClass(/\bcrest-none\b/);
   await expect(rows.nth(2)).toContainText('EU PvP');
   for (const row of await rows.all()) expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 }
@@ -110,25 +112,24 @@ test.describe('the lookup page box', () => {
   });
 });
 
-test.describe('the header lookup', () => {
-  test.skip(() => test.info().project.name !== 'desktop', 'bar layout only');
+test.describe('the side nav lookup', () => {
+  test.skip(() => test.info().project.name !== 'desktop', 'side nav layout only');
 
-  test('opens from the bar, lists the matches and a click opens the second', async ({ page }) => {
+  test('lists the matches under the search and a click opens the second', async ({ page }) => {
     await stubSearch(page);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/guides');
     await wired(page);
-    await page.getByTestId('site-search-toggle').click();
-    const panel = page.locator('[data-header-search-panel]');
+    const form = page.locator('[data-site-nav] form[data-character-search]');
     const input = page.getByTestId('site-search-input');
     await input.fill('bo');
 
-    await expectThreeRows(panel);
-    const form = await panel.boundingBox();
-    const list = await panel.locator('[role="listbox"]').boundingBox();
-    expect(list!.y).toBeGreaterThan(form!.y);
+    await expectThreeRows(form);
+    const box = await input.boundingBox();
+    const list = await form.locator('[role="listbox"]').boundingBox();
+    expect(list!.y).toBeGreaterThan(box!.y);
 
-    await options(panel).nth(1).click();
+    await options(form).nth(1).click();
     await expect(page).toHaveURL(/\/character\/us\/normal\/bolt$/);
   });
 
@@ -137,9 +138,8 @@ test.describe('the header lookup', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/guides');
     await wired(page);
-    await page.getByTestId('site-search-toggle').click();
     await page.getByTestId('site-search-input').fill('bo');
-    await expect(options(page.locator('[data-header-search-panel]'))).toHaveCount(3);
+    await expect(options(page.locator('[data-site-nav] form[data-character-search]'))).toHaveCount(3);
     expect(asked[0]).not.toContain('region=');
     expect(asked[0]).not.toContain('ruleset=');
   });
@@ -153,12 +153,12 @@ test.describe('the phone Menu', () => {
     await stubSearch(page);
     await page.goto('/characters');
     await wired(page);
-    await page.getByTestId('menu-button').click();
-    const menuBox = page.locator('.site-menu-search');
-    await page.getByTestId('site-menu-search-input').fill('bo');
-    await expectThreeRows(menuBox);
+    await openPhoneNav(page);
+    const form = page.locator('[data-site-nav] form[data-character-search]');
+    await page.getByTestId('site-search-input').fill('bo');
+    await expectThreeRows(form);
     await assertNoHorizontalScroll(page, 390);
-    const list = await menuBox.locator('[role="listbox"]').boundingBox();
+    const list = await form.locator('[role="listbox"]').boundingBox();
     expect(list!.x + list!.width).toBeLessThanOrEqual(390);
   });
 });
