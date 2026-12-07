@@ -1,6 +1,7 @@
 // web/tests/captures/persona-gate/capture.spec.ts
 // Screenshots of every surface the 2026-12-06 free-app and guild-boosts workstream added or
 // changed, for the persona gate (ux-designer, wow-player, ai-slop, info-density, guild-officer).
+// The clock is Wed 23 Dec 2026 (fixtures.ts: raids opened 9 Dec, the guild has played since).
 // Not a test of behaviour. PNGs go to design/reviews/2026-12-06-persona-gate/ as
 // <surface>-<width>.png; the INDEX.md there lists each one. Run from web/ (see the config).
 import type { Page } from '@playwright/test';
@@ -11,10 +12,11 @@ import {
   VIEWER_MEMBER,
   VIEWER_OFFICER,
 } from '../../../src/fixtures/guild/mock-guild';
-import { buildMockOfficerApplications } from '../../../src/fixtures/guild/mock-recruit';
+import { buildMockLootNights } from '../../../src/fixtures/guild/mock-loot-council';
+import { buildMockOfficerApplications, buildMockRecruitCard } from '../../../src/fixtures/guild/mock-recruit';
 import { stubRecruit } from '../../e2e/support/guild-recruit';
 import {
-  NOW,
+  MEMBER_ALT,
   ONYXIA_ID,
   ONYXIA_SIGNUPS,
   stubGuildRaids,
@@ -59,7 +61,7 @@ const FEED_ROWS = [
       { text: ' and Olympus XXVII cleared ' },
       { text: "Onyxia's Lair", style: 'strong' },
     ],
-    '2026-12-06T04:10:00Z',
+    '2026-12-20T21:10:00Z',
   ),
   feedRow(
     '2',
@@ -71,7 +73,7 @@ const FEED_ROWS = [
       { text: ' took the top Fire Mage parse on ' },
       { text: 'Onyxia', style: 'strong' },
     ],
-    '2026-12-06T02:30:00Z',
+    '2026-12-22T17:30:00Z',
   ),
   feedRow(
     '3',
@@ -83,7 +85,7 @@ const FEED_ROWS = [
       { text: ' uploaded a log of ' },
       { text: 'Onyxia', style: 'strong' },
     ],
-    '2026-12-05T23:50:00Z',
+    '2026-12-22T23:50:00Z',
   ),
   feedRow(
     '4',
@@ -91,7 +93,7 @@ const FEED_ROWS = [
     'best_in_slot',
     'rogue',
     [{ text: 'Combat Rogue best in slot updated for level 60' }],
-    '2026-12-05T20:00:00Z',
+    '2026-12-21T20:00:00Z',
   ),
 ];
 
@@ -99,7 +101,7 @@ const topGuild = (rank: number, name: string, value: number) => ({
   rank,
   guild: { name, ruleset: 'pvp', region: 'us' },
   value,
-  fought_at: '2026-12-05T04:00:00Z',
+  fought_at: '2026-12-22T04:00:00Z',
 });
 const TOP_GUILDS = [
   topGuild(1, 'Stoneward Collective', 3),
@@ -141,7 +143,7 @@ async function overlayMe(page: Page, scene: Scene): Promise<void> {
 
 async function base(page: Page, scene: Scene): Promise<void> {
   await page.route(DEAD_API, (route) => route.abort('connectionrefused'));
-  await page.clock.install({ time: NOW });
+  await page.clock.install({ time: fx.CAPTURE_NOW });
   await page.clock.resume();
   if (scene.who !== null || scene.me !== undefined) {
     await page.context().addCookies([{ name: 'fs_csrf', value: 'token', domain: 'localhost', path: '/' }]);
@@ -172,6 +174,36 @@ async function guildScene(page: Page, scene: Scene, stub: RaidStub | null): Prom
   await page.route('**/v1/guilds/us/pvp/olympus-xxvii', (route) =>
     route.fulfill(envelope(buildMockGuildPage())),
   );
+}
+
+/** The reads the overview and the applications page make beyond the raids stub's own. */
+async function overviewReads(page: Page, who: Fx): Promise<void> {
+  await page.route(`**/v1/guilds/${fx.GUILD_ID}/me/checklist*`, (route) =>
+    route.fulfill(envelope(fx.checklist())),
+  );
+  await page.route(`**/v1/guilds/${fx.GUILD_ID}/officer/actions`, (route) =>
+    route.fulfill(envelope(fx.officerActions())),
+  );
+  await page.route(`**/v1/guilds/${fx.GUILD_ID}/loot/nights*`, (route) =>
+    route.fulfill(envelope(fx.shiftLootNights(buildMockLootNights(who === 'officer')))),
+  );
+  await page.route(`**/v1/guilds/${fx.GUILD_ID}/recruit`, (route) =>
+    route.request().method() === 'GET'
+      ? route.fulfill(envelope(fx.publicCard(buildMockRecruitCard())))
+      : route.fallback(),
+  );
+}
+
+/** Onyxia's Lair on the next raid night, the viewer signed up on one character. */
+function nextRaid(who: Fx, seeds?: SignupSeed[]) {
+  const viewer = who === 'officer' ? VIEWER_OFFICER : VIEWER_MEMBER;
+  return storedRaid({
+    id: ONYXIA_ID,
+    starts_at: fx.NEXT_RAID_STARTS_AT,
+    notes_html: fx.RAID_NOTES_HTML,
+    notes: fx.RAID_NOTES_MD,
+    seeds: seeds ?? fx.raidSeeds(ONYXIA_SIGNUPS, MEMBER_ALT, viewer),
+  });
 }
 
 async function open(page: Page, width: number, url: string, height = VIEWPORT_HEIGHT): Promise<void> {
@@ -223,10 +255,18 @@ eachWidth('guilds directory filtered', [1440, 390], async (page, width) => {
   await shot(page, 'guilds-directory-filtered', width);
 });
 
+eachWidth('guilds directory filter sheet', [390], async (page, width) => {
+  await directoryScene(page);
+  await open(page, width, '/guild?role=healer&days=2,4&play_style=semi_hardcore');
+  await page.getByTestId('directory-filters-open').click();
+  await page.getByTestId('directory-filters-sheet').waitFor({ timeout: LOAD_MS });
+  await shot(page, 'guilds-directory-filters-sheet', width);
+});
+
 // ---- 3. looking for guild -----------------------------------------------------------------
 
 async function lfgScene(page: Page, listed: boolean, officer = false): Promise<void> {
-  await base(page, { who: null, me: fx.meUnguilded() });
+  await base(page, { who: null, me: officer ? fx.meFor('officer') : fx.meUnguilded() });
   await page.route('**/v1/lfg*', (route) => route.fulfill(envelope(fx.lfgPage(officer))));
   await page.route('**/v1/me/lfg', (route) => route.fulfill(envelope(fx.myLfg(listed))));
 }
@@ -267,36 +307,53 @@ eachWidth('lfg own listing editor', PAIR, async (page, width) => {
 
 // ---- 4. guild page ------------------------------------------------------------------------
 
-async function memberGuild(page: Page, support: Scene['support'], who: Fx = 'member'): Promise<void> {
+async function memberGuild(
+  page: Page,
+  who: Fx = 'member',
+  support: Scene['support'] = fx.supportFor(who),
+  seeds?: SignupSeed[],
+): Promise<void> {
   const scene: Scene = { who, support, guildDressing: true };
   await base(page, scene);
-  const stub = await stubGuildRaids(page, { viewer: who, officerTools: who === 'officer' });
+  const stub = await stubGuildRaids(page, {
+    viewer: who,
+    officerTools: who === 'officer',
+    raids: [nextRaid(who, seeds)],
+  });
   await overlayMe(page, scene);
   await guildScene(page, scene, stub);
+  await overviewReads(page, who);
 }
 
 eachWidth('guild overview', PAIR, async (page, width) => {
-  await memberGuild(page, fx.supportView());
+  await memberGuild(page);
   await open(page, width, fx.GUILD_URL);
   await shot(page, 'guild-overview', width);
 });
 
 eachWidth('guild support tab, member who has not boosted', PAIR, async (page, width) => {
-  await memberGuild(page, fx.supportView(null));
+  await memberGuild(page, 'member', fx.supportView(null));
   await open(page, width, `${fx.GUILD_URL}#support`);
   await page.getByTestId('guild-support').waitFor({ timeout: LOAD_MS });
   await shot(page, 'guild-support-not-boosted', width);
 });
 
+eachWidth('guild support tab, member who stopped boosting', PAIR, async (page, width) => {
+  await memberGuild(page, 'member', fx.supportView(fx.MEMBER_BOOST_STOPPED));
+  await open(page, width, `${fx.GUILD_URL}#support`);
+  await page.getByTestId('guild-support').waitFor({ timeout: LOAD_MS });
+  await shot(page, 'guild-support-stopped', width);
+});
+
 eachWidth('guild support tab, member who has boosted', PAIR, async (page, width) => {
-  await memberGuild(page, fx.supportView(fx.MY_BOOST));
+  await memberGuild(page, 'member', fx.supportView(fx.MEMBER_BOOST));
   await open(page, width, `${fx.GUILD_URL}#support`);
   await page.getByTestId('guild-support').waitFor({ timeout: LOAD_MS });
   await shot(page, 'guild-support-boosted', width);
 });
 
 eachWidth('guild analytics tab, officer', PAIR, async (page, width) => {
-  await memberGuild(page, fx.supportView(), 'officer');
+  await memberGuild(page, 'officer');
   await page.route(`**/v1/guilds/${fx.GUILD_ID}/analytics`, (route) =>
     route.fulfill(envelope(fx.analytics())),
   );
@@ -307,11 +364,12 @@ eachWidth('guild analytics tab, officer', PAIR, async (page, width) => {
 
 eachWidth('guild applications with a message thread, officer', PAIR, async (page, width) => {
   // base first: its dead-API abort must be the lowest-priority route.
-  await base(page, { who: 'officer', support: fx.supportView() });
+  await base(page, { who: 'officer', support: fx.supportFor('officer') });
   await stubRecruit(page, { viewer: 'officer' });
   await page.route('**/v1/me', (route) => route.fulfill(envelope(fx.meFor('officer'))));
+  await overviewReads(page, 'officer');
   await page.route(`**/v1/guilds/${fx.GUILD_ID}/applications`, (route) =>
-    route.fulfill(envelope(buildMockOfficerApplications())),
+    route.fulfill(envelope(fx.shiftApplicationDates(fx.officerApplications(buildMockOfficerApplications())))),
   );
   await page.route(`**/v1/guilds/${fx.GUILD_ID}/applications/41/messages`, (route) =>
     route.fulfill(envelope(fx.applicationThread())),
@@ -323,21 +381,17 @@ eachWidth('guild applications with a message thread, officer', PAIR, async (page
   await shot(page, 'guild-applications-thread', width);
 });
 
+const MAYBE_STATES = new Set(['Soulgrave', 'Frostnettle', VIEWER_MEMBER]);
 const MAYBE_SEEDS: SignupSeed[] = [
-  ...ONYXIA_SIGNUPS.filter((s) => s.name !== 'Soulgrave' && s.name !== 'Frostnettle'),
+  ...fx.raidSeeds(ONYXIA_SIGNUPS, MEMBER_ALT, VIEWER_MEMBER).filter((s) => !MAYBE_STATES.has(s.name)),
   { name: 'Soulgrave', state: 'maybe', note: 'Work shift ends at 8, probably there by 8:30.' },
   { name: 'Frostnettle', state: 'maybe' },
   { name: 'Grimvow', state: 'maybe', note: 'Waiting on a babysitter.' },
-  { name: VIEWER_MEMBER, state: 'maybe', note: 'Will confirm Thursday.' },
+  { name: VIEWER_MEMBER, state: 'maybe', note: 'Will confirm Sunday.' },
 ];
 
 eachWidth('raid sign-ups with Maybe', PAIR, async (page, width) => {
-  const raid = storedRaid({ id: ONYXIA_ID, seeds: MAYBE_SEEDS });
-  const scene: Scene = { who: 'member', support: fx.supportView(), guildDressing: true };
-  await base(page, scene);
-  const stub = await stubGuildRaids(page, { viewer: 'member', raids: [raid] });
-  await overlayMe(page, scene);
-  await guildScene(page, scene, stub);
+  await memberGuild(page, 'member', fx.supportFor('member'), MAYBE_SEEDS);
   await open(page, width, `${fx.GUILD_URL}/raids/${ONYXIA_ID}`);
   await shot(page, 'guild-raid-maybe', width);
 });
@@ -353,14 +407,14 @@ eachWidth('support explainer', PAIR, async (page, width) => {
 // ---- 6. signed-in nav ---------------------------------------------------------------------
 
 eachWidth('signed-in nav with guild section and support card', [1440], async (page, width) => {
-  await memberGuild(page, fx.supportView());
+  await memberGuild(page);
   await open(page, width, '/', TALL_NAV_HEIGHT);
   await page.getByTestId('nav-support').waitFor({ timeout: LOAD_MS });
   await shot(page, 'nav-signed-in', width);
 });
 
 test('phone nav sheet open @390', async ({ page }) => {
-  await memberGuild(page, fx.supportView());
+  await memberGuild(page);
   await open(page, 390, '/', TALL_NAV_HEIGHT);
   await page.getByTestId('menu-button').click();
   await page.getByTestId('nav-support').waitFor({ timeout: LOAD_MS });

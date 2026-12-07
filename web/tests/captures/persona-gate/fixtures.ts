@@ -6,13 +6,26 @@ import { GUILD, GUILD_ID } from '../../../src/fixtures/guild/mock-guild';
 import type { GuildAnalytics } from '../../../src/lib/guild/analytics';
 import type { Directory, DirectoryGuild } from '../../../src/lib/guild/directory';
 import type { ApplicationThread } from '../../../src/lib/guild/recruit-api';
+import type { GuildChecklist, GuildOfficerActions } from '../../../src/lib/guild/overview-api';
+import type { OfficerApplications, RecruitCard } from '../../../src/lib/guild/recruit-api';
 import type { LfgPage, LfgPlayer, MyLfg } from '../../../src/lib/lfg';
 import type { SupportView } from '../../../src/lib/support-api';
 import { GUILD_URL } from '../../e2e/support/officer-tools';
+import type { SignupSeed } from '../../e2e/support/guild-raids';
 
 export { GUILD, GUILD_ID, GUILD_URL };
 
+// The story every capture tells: Forever raids opened Wed 9 Dec 2026, and the mock guild's raid
+// history (src/fixtures/guild/mock-guild.ts: nights from 10 to 22 Dec, Onyxia down on the 15th)
+// is real play, so "today" is Wed 23 Dec 2026, noon in Chicago. Nothing is dated before the
+// 9 Dec opening as a kill, parse or raid, and every "next raid" lies after today.
+export const CAPTURE_NOW = new Date('2026-12-23T18:00:00Z');
+/** The guild's next raid: Onyxia's Lair, Tue 29 Dec 2026, 8:00 pm Chicago. */
+export const NEXT_RAID_STARTS_AT = '2026-12-30T02:00:00Z';
+const FOLLOWING_RAID_STARTS_AT = '2027-01-01T02:00:00Z';
+
 const PRICE_CENTS = 350;
+const MEMBER_CLASS = 'hunter';
 const LEVEL_BOOSTS = [
   { level: 1, boosts: 3 },
   { level: 2, boosts: 5 },
@@ -31,31 +44,67 @@ const SUPPORTERS: SupportView['supporters'] = [
   { character: 'Windtalon', class: 'hunter', boosts: 1, level: 2 },
 ];
 
-/** Level II: five supporters, six boosts, four short of level III. */
+const LEVEL_THREE_BOOSTS = 10;
+
+/**
+ * The support read for a viewer. `mine` is the viewer's own boost; a viewer who already boosts
+ * (Kraggor) is one of the five supporters and adds nothing, any other viewer's boosts join the
+ * list and the total. The level follows the thresholds (I at 3, II at 5, III at 10).
+ */
 export function supportView(mine: SupportView['mine'] = null): SupportView {
+  const listed = mine !== null && SUPPORTERS.some((s) => s.character === mine.character);
+  const supporters =
+    mine === null || listed
+      ? SUPPORTERS
+      : [...SUPPORTERS, { character: mine.character, class: MEMBER_CLASS, boosts: mine.boosts, level: 2 }];
+  const boosts = supporters.reduce((sum, s) => sum + s.boosts, 0);
+  const level = [...LEVEL_BOOSTS].reverse().find((l) => boosts >= l.boosts)?.level ?? 0;
+  const nextLevel = LEVEL_BOOSTS.find((l) => l.boosts > boosts);
   return {
-    level: 2,
-    boosts: 6,
+    level,
+    boosts,
     override: null,
     supporter_role_id: null,
-    next: { level: 3, boosts_needed: 4 },
-    supporters: SUPPORTERS,
+    next:
+      nextLevel === undefined ? null : { level: nextLevel.level, boosts_needed: nextLevel.boosts - boosts },
+    supporters,
     mine,
     price_cents: PRICE_CENTS,
     currency: 'usd',
-    max_boosts: 10,
+    max_boosts: LEVEL_THREE_BOOSTS,
     levels: [...LEVEL_BOOSTS],
     perks: {},
   };
 }
 
-export const MY_BOOST: NonNullable<SupportView['mine']> = {
+/** The member viewer boosts twice from 10 Dec, renewing monthly. */
+export const MEMBER_BOOST: NonNullable<SupportView['mine']> = {
   character: 'Zulmara',
   boosts: 2,
   status: 'active',
-  renews_at: '2027-01-06T00:00:00Z',
+  renews_at: '2027-01-10T00:00:00Z',
   cancel_at_period_end: false,
 };
+
+/** The member pressed Stop boosting: the boosts run to the period end and then drop away. */
+export const MEMBER_BOOST_STOPPED: NonNullable<SupportView['mine']> = {
+  ...MEMBER_BOOST,
+  cancel_at_period_end: true,
+};
+
+/** The officer is one of the five supporters already (two boosts), so the Boost button is gone. */
+export const OFFICER_BOOST: NonNullable<SupportView['mine']> = {
+  character: 'Kraggor',
+  boosts: 2,
+  status: 'active',
+  renews_at: '2027-01-08T00:00:00Z',
+  cancel_at_period_end: false,
+};
+
+/** The support view each viewer gets in a scene. */
+export function supportFor(viewer: Viewer): SupportView {
+  return supportView(viewer === 'officer' ? OFFICER_BOOST : null);
+}
 
 // ---- me -----------------------------------------------------------------------------------
 
@@ -153,7 +202,7 @@ function row(seed: RowSeed): DirectoryGuild {
     wanted: [],
     members: 40,
     header_url: null,
-    updated_at: '2026-12-05T18:00:00Z',
+    updated_at: '2026-12-21T18:00:00Z',
     reply_hours: 40,
     bosses_down: 0,
     bosses_total: 10,
@@ -168,6 +217,12 @@ const want = (cls: string, spec: string | null, specName: string | null, note = 
   note,
 });
 
+/** What Olympus XXVII asks for, on its directory card and on its own public card alike. */
+const OLYMPUS_WANTED = [
+  want('paladin', 'paladin-holy', 'Holy Paladin', 'Two for the heal rotation'),
+  want('mage', null, null),
+];
+
 const LEVEL_III: DirectoryGuild[] = [
   row({
     guild_id: 31,
@@ -176,6 +231,7 @@ const LEVEL_III: DirectoryGuild[] = [
     faction: 'alliance',
     level: 3,
     supporters: 11,
+    bosses_down: 3,
     play_style: 'hardcore',
     loot: 'epgp',
     members: 112,
@@ -194,6 +250,7 @@ const LEVEL_III: DirectoryGuild[] = [
     path: '/guild/us/pvp/hollow-oak-chapter',
     level: 3,
     supporters: 13,
+    bosses_down: 2,
     loot: 'soft_reserve',
     members: 96,
     header_url: FEATURED_ART[1],
@@ -208,6 +265,7 @@ const LEVEL_III: DirectoryGuild[] = [
     faction: 'alliance',
     level: 3,
     supporters: 10,
+    bosses_down: 3,
     play_style: 'hardcore',
     loot: 'dkp',
     members: 128,
@@ -227,13 +285,11 @@ const REST: DirectoryGuild[] = [
     path: GUILD_URL,
     level: 2,
     supporters: 5,
+    bosses_down: 1,
     members: 24,
     header_url: HEADER_ART,
     pitch: 'Two nights a week, flasks on every pull, loot by council with the numbers shown.',
-    wanted: [
-      want('paladin', 'paladin-holy', 'Holy Paladin', 'Two for the heal rotation'),
-      want('mage', null, null),
-    ],
+    wanted: OLYMPUS_WANTED,
   }),
   row({
     guild_id: 42,
@@ -255,7 +311,7 @@ const REST: DirectoryGuild[] = [
     faction: 'alliance',
     level: 1,
     supporters: 3,
-    loot: 'gdkp',
+    loot: 'soft_reserve',
     members: 47,
     pitch: 'Newer guild, steady core. Looking for a second healer and any tank.',
     wanted: [
@@ -331,7 +387,7 @@ function player(
     note,
     language: 'en',
     play_style: playStyle,
-    updated_at: '2026-12-05T20:00:00Z',
+    updated_at: '2026-12-21T20:00:00Z',
     best_parse:
       parse === null
         ? null
@@ -377,7 +433,7 @@ export function lfgPage(officer: boolean): LfgPage {
         'fire',
         'damage',
         63,
-        'Fire mage, parsing 90+ on trash. Weekdays after 8 pm.',
+        'Fire mage, parsing 90+ on Onyxia and Magmadar. Weekdays after 8 pm.',
         [2, 3, 4],
         'semi_hardcore',
         [84, 'Lucifron', 702],
@@ -430,8 +486,8 @@ export function myLfg(listed: boolean): MyLfg {
             language: 'en',
             play_style: 'semi_hardcore',
             email_matches: true,
-            updated_at: '2026-12-05T20:00:00Z',
-            expires_at: '2027-01-04T20:00:00Z',
+            updated_at: '2026-12-21T20:00:00Z',
+            expires_at: '2027-01-20T20:00:00Z',
           },
         ]
       : [],
@@ -443,7 +499,7 @@ export function myLfg(listed: boolean): MyLfg {
 
 const DAYS = 30;
 const DAY_MS = 86_400_000;
-const LAST_DAY = Date.parse('2026-12-06T00:00:00Z');
+const LAST_DAY = Date.parse('2026-12-23T00:00:00Z');
 const QUIET_BASE = 6;
 const WAVE_AMPLITUDE = 5;
 
@@ -519,15 +575,15 @@ export function applicationThread(): ApplicationThread {
         'Vexlash',
         true,
         'Thanks for applying. Can you make Tuesday 8 pm server for a trial on Onyxia?',
-        '2026-12-03T01:10:00Z',
+        '2026-12-21T01:10:00Z',
       ),
       message(
         2,
         'applicant',
         'Ashenveil',
         false,
-        'Yes, Tuesday works. I have the fire resistance gear for the whelps and can main-heal or tank-heal.',
-        '2026-12-03T02:45:00Z',
+        'Yes, Tuesday works. I have fire resistance gear for Deep Breath and can main-heal or tank-heal.',
+        '2026-12-21T02:45:00Z',
       ),
       message(
         3,
@@ -535,8 +591,125 @@ export function applicationThread(): ApplicationThread {
         'Vexlash',
         true,
         'Good. Whisper me in game when you are in the raid group and I will send the invite.',
-        '2026-12-03T14:20:00Z',
+        '2026-12-21T14:20:00Z',
       ),
     ],
   };
+}
+
+// ---- the guild overview's own reads ---------------------------------------------------------
+
+/** The public card Olympus XXVII's officers filled in: the same words as its directory card. */
+export function publicCard(card: RecruitCard): RecruitCard {
+  return {
+    ...card,
+    raid_nights: {
+      ...card.raid_nights,
+      upcoming: [NEXT_RAID_STARTS_AT, FOLLOWING_RAID_STARTS_AT],
+    },
+    wanted: OLYMPUS_WANTED,
+    updated_at: '2026-12-21T18:00:00Z',
+    play_style: 'semi_hardcore',
+    loot: 'loot_council',
+    language: 'en',
+    schedule: WEEKNIGHTS,
+    reply_hours: 40,
+  };
+}
+
+/** The member's own checklist for the next raid: three ready, two to fix. */
+export function checklist(): GuildChecklist {
+  return {
+    character: {
+      character_key: 'us/pvp/zulmara',
+      name: 'Zulmara',
+      class: 'hunter',
+      spec: 'Marksmanship',
+      level: 60,
+    },
+    raid: { id: 7, zone_key: 'raid:onyxias-lair', zone_name: "Onyxia's Lair" },
+    verdict: 'almost',
+    items: [
+      { key: 'level', state: 'ok', level: 60, required_level: 60 },
+      { key: 'gear_gap', state: 'fail', upgrades: 3, gain_dps: 23.8, unit: 'dps' },
+      { key: 'enchants', state: 'fail', slots: ['chest', 'feet', 'wrist'], missing_slots: ['feet'] },
+      {
+        key: 'flask_food',
+        state: 'ok',
+        supplies: [
+          { id: 13510, name: 'Flask of the Titans', kind: 'flask', count: 2 },
+          { id: 13931, name: 'Nightfin Soup', kind: 'food', count: 20 },
+        ],
+      },
+      { key: 'fire_resistance', state: 'ok', resistance: 55 },
+    ],
+  };
+}
+
+/** The officer's to-do glance: one approval, two open applications, three not signed up. */
+export function officerActions(): GuildOfficerActions {
+  return {
+    approvals: { count: 1, names: ['Quillbright'] },
+    applications: { count: 2, names: ['Ashenveil', 'Quillbright'] },
+    not_signed: { raid_id: 7, count: 3, names: ['Grimvow', 'Mendwhisper', 'Shadowquill'] },
+    drops_to_award: { tracked: true, count: 2, raid_id: 12, label: 'Onyxia, Sun 20 Dec', awarded: 1 },
+  };
+}
+
+// ---- the next raid ------------------------------------------------------------------------
+
+/** Fire resistance is for Onyxia's Deep Breath; the whelps are melee adds. */
+export const RAID_NOTES_HTML =
+  '<p>Bring <strong>fire protection potions</strong> and flasks.</p><ul><li>Fire resistance on everyone for Deep Breath</li><li>Whelps: AoE on the side groups</li></ul><p>Strategy: <a href="https://foreversixty.gg/guides">the guide</a>.</p>';
+export const RAID_NOTES_MD =
+  'Bring **fire protection potions** and flasks.\n\n- Fire resistance on everyone for Deep Breath\n- Whelps: AoE on the side groups\n\nStrategy: [the guide](https://foreversixty.gg/guides).';
+
+/** The sign-ups with the viewer on one character (the alt is not signed up) and Kraggor's note
+ *  naming what Onyxia asks for. */
+export function raidSeeds(base: readonly SignupSeed[], alt: string, viewer: string): SignupSeed[] {
+  const kept = base
+    .filter((s) => s.name !== alt)
+    .map((s) =>
+      s.name === 'Kraggor' ? { ...s, note: 'Bringing fire protection potions for the raid.' } : s,
+    );
+  return kept.some((s) => s.name === viewer) ? kept : [...kept, { name: viewer, state: 'in' }];
+}
+
+/** Mock applications and loot nights the fixtures date before the 9 Dec opening move into the
+ *  weeks after it. */
+const APPLICATION_DATES: Readonly<Record<string, string>> = {
+  '2026-12-01': '2026-12-19',
+  '2026-12-02': '2026-12-20',
+  '2026-12-03': '2026-12-20',
+  '2026-12-04': '2026-12-21',
+  '2026-12-05': '2026-12-22',
+};
+const LOOT_NIGHT_DATES: Readonly<Record<string, string>> = { '2026-12-08': '2026-12-13' };
+const ISO_DAY = /\d{4}-\d{2}-\d{2}/g;
+
+function shiftDates<T>(value: T, dates: Readonly<Record<string, string>>): T {
+  const text = JSON.stringify(value).replace(ISO_DAY, (day) => dates[day] ?? day);
+  return JSON.parse(text) as T;
+}
+
+export const shiftApplicationDates = <T>(value: T): T => shiftDates(value, APPLICATION_DATES);
+export const shiftLootNights = <T>(value: T): T => shiftDates(value, LOOT_NIGHT_DATES);
+
+/** The mock applicants, with their own words and their own parses: a Holy Paladin healing since
+ *  the opening, a Destruction Warlock whose best kill is a damage figure. */
+export function officerApplications(apps: OfficerApplications): OfficerApplications {
+  const rows = apps.rows.map((row, i) => {
+    if (i === 0) {
+      return {
+        ...row,
+        message: 'Healing since the opening, and my guild is going on break. I can raid Tue and Thu.',
+      };
+    }
+    if (i === 1 && row.character.best_parse !== null) {
+      const parse = { ...row.character.best_parse, value: 548.2, percentile: 78, encounter: 'Magmadar' };
+      return { ...row, character: { ...row.character, best_parse: parse } };
+    }
+    return row;
+  });
+  return { ...apps, rows };
 }
