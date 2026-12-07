@@ -96,7 +96,7 @@ final class BackfillCaptureTests: XCTestCase {
         tapSteps(app, "Late", "home-signup-02-late")
         tapSteps(app, "30 min", "home-signup-03-late-30")
         tapSteps(app, "Bench", "home-signup-04-bench")
-        tapSteps(app, "In", "home-signup-05-in")
+        tapSteps(app, "Going", "home-signup-05-in")
         tapSteps(app, "Gear", "home-06-gear-link")
     }
 
@@ -106,8 +106,8 @@ final class BackfillCaptureTests: XCTestCase {
         save("raid-01-top")
         tapSteps(app, "Late", "raid-signup-02-late")
         tapSteps(app, "30 min", "raid-signup-03-late-30")
-        tapSteps(app, "Out", "raid-signup-04-out")
-        tapSteps(app, "In", "raid-signup-05-in")
+        tapSteps(app, "Can't", "raid-signup-04-out")
+        tapSteps(app, "Going", "raid-signup-05-in")
         app.swipeUp()
         sleep(1)
         save("raid-06-scrolled")

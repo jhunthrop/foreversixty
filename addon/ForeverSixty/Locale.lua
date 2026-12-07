@@ -1294,7 +1294,7 @@ L.guildInHours = "in %d h %d min"
 L.guildInMinutes = "in %d min"
 L.guildNow = "now"
 L.guildYourSignup = "Your sign-up:"
-L.guildAnswers = { ["in"] = "In", late = "Late", bench = "Bench", out = "Out" }
+L.guildAnswers = { ["in"] = "Going", late = "Late", bench = "Bench", maybe = "Maybe", out = "Can't" }
 L.guildNotSigned = "Not signed up"
 L.guildOnRoster = "On the roster"
 L.guildRoles = { tank = "Tank", healer = "Healer", dps = "DPS" }

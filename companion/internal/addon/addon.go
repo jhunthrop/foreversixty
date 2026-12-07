@@ -121,6 +121,7 @@ type RosterSignups struct {
 	In        int `json:"in"`
 	Late      int `json:"late"`
 	Bench     int `json:"bench"`
+	Maybe     int `json:"maybe"`
 	Out       int `json:"out"`
 	NotSigned int `json:"none"`
 }
@@ -617,8 +618,8 @@ func renderRaidRoster(b *strings.Builder, in string, m Message) {
 		field(b, in, "size", strconv.Itoa(*m.Size))
 	}
 	if s := m.Signups; s != nil {
-		field(b, in, "signups", fmt.Sprintf(`{ ["in"] = %d, ["late"] = %d, ["bench"] = %d, ["out"] = %d, ["none"] = %d }`,
-			s.In, s.Late, s.Bench, s.Out, s.NotSigned))
+		field(b, in, "signups", fmt.Sprintf(`{ ["in"] = %d, ["late"] = %d, ["bench"] = %d, ["maybe"] = %d, ["out"] = %d, ["none"] = %d }`,
+			s.In, s.Late, s.Bench, s.Maybe, s.Out, s.NotSigned))
 	}
 	b.WriteString(in + "[\"roles\"] = {\n")
 	for _, r := range m.Roles {

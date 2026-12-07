@@ -95,6 +95,9 @@ const DiscordCommandRaidLate = "{Name} is Late as {Role}."
 // DiscordCommandRaidBench is discord.command.raidBench: {Name} is on the Bench.
 const DiscordCommandRaidBench = "{Name} is on the Bench."
 
+// DiscordCommandRaidMaybe is discord.command.raidMaybe: {Name} is a Maybe.
+const DiscordCommandRaidMaybe = "{Name} is a Maybe."
+
 // DiscordCommandRaidOut is discord.command.raidOut: {Name} is Out.
 const DiscordCommandRaidOut = "{Name} is Out."
 
@@ -109,6 +112,9 @@ const DiscordCommandRaidLateNameless = "You are Late as {Role}."
 
 // DiscordCommandRaidBenchNameless is discord.command.raidBenchNameless: You are on the Bench.
 const DiscordCommandRaidBenchNameless = "You are on the Bench."
+
+// DiscordCommandRaidMaybeNameless is discord.command.raidMaybeNameless: You are a Maybe.
+const DiscordCommandRaidMaybeNameless = "You are a Maybe."
 
 // DiscordCommandRaidOutNameless is discord.command.raidOutNameless: You are Out.
 const DiscordCommandRaidOutNameless = "You are Out."
@@ -647,6 +653,9 @@ const DiscordPressNoteButton = "Add a note"
 // DiscordPressBenchSaved is discord.press.benchSaved: {Name} is on the Bench for {Title}, {Date}.
 const DiscordPressBenchSaved = "{Name} is on the Bench for {Title}, {Date}."
 
+// DiscordPressMaybeSaved is discord.press.maybeSaved: {Name} is a Maybe for {Title}, {Date}.
+const DiscordPressMaybeSaved = "{Name} is a Maybe for {Title}, {Date}."
+
 // DiscordPressOutSaved is discord.press.outSaved: {Name} is Out for {Title}, {Date}.
 const DiscordPressOutSaved = "{Name} is Out for {Title}, {Date}."
 
@@ -658,6 +667,9 @@ const DiscordPressAlready = "{Name} is already {State} as {Role} for {Title}, {D
 
 // DiscordPressAlreadyBench is discord.press.alreadyBench: {Name} is already on the Bench for {Title}, {Date}.
 const DiscordPressAlreadyBench = "{Name} is already on the Bench for {Title}, {Date}."
+
+// DiscordPressAlreadyMaybe is discord.press.alreadyMaybe: {Name} is already a Maybe for {Title}, {Date}.
+const DiscordPressAlreadyMaybe = "{Name} is already a Maybe for {Title}, {Date}."
 
 // DiscordPressAlreadyOut is discord.press.alreadyOut: {Name} is already Out for {Title}, {Date}.
 const DiscordPressAlreadyOut = "{Name} is already Out for {Title}, {Date}."
@@ -994,6 +1006,9 @@ const DiscordRosterLate = "Late · {n}"
 
 // DiscordRosterBench is discord.roster.bench: Bench · {n}
 const DiscordRosterBench = "Bench · {n}"
+
+// DiscordRosterMaybe is discord.roster.maybe: Maybe · {n}
+const DiscordRosterMaybe = "Maybe · {n}"
 
 // DiscordRosterOut is discord.roster.out: Out · {n}
 const DiscordRosterOut = "Out · {n}"

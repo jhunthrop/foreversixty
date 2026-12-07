@@ -74,7 +74,7 @@ final class GuildTabCaptureTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["guild-raids-open"].waitForExistence(timeout: Self.appears), "no Raids open line")
         let late = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Late")).firstMatch
         if late.waitForExistence(timeout: Self.appears) { tapSteps(late, "leveler-02-answer-late") }
-        let answerIn = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "In")).firstMatch
+        let answerIn = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Going")).firstMatch
         if answerIn.exists { tapSteps(answerIn, "leveler-03-answer-in") }
         let roster = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Roster")).firstMatch
         if reveal(app, roster) {

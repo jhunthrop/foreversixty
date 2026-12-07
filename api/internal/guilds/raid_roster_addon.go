@@ -19,7 +19,7 @@ import (
 // AddonRosterCounts are a raid's answers, one per account (the raid page's own counting), and
 // the verified accounts of the guild that have not answered at all.
 type AddonRosterCounts struct {
-	In, Late, Bench, Out, NotSigned int
+	In, Late, Bench, Maybe, Out, NotSigned int
 }
 
 // AddonRosterMember is one row of an officer's roster: a sign-up (the account's best place) or a
@@ -151,7 +151,7 @@ func notSignedAccounts(vc raidViewContext, signups []Signup) int {
 func addonRoster(v RaidView, target *CompTarget, notSigned int, officer bool) AddonRaidRoster {
 	r := AddonRaidRoster{
 		RaidID: v.ID, ZoneName: v.ZoneName, Title: v.Title, StartsAt: v.StartsAt, Size: v.Size, Officer: officer,
-		Counts: AddonRosterCounts{In: v.Counts.In, Late: v.Counts.Late, Bench: v.Counts.Bench, Out: v.Counts.Out,
+		Counts: AddonRosterCounts{In: v.Counts.In, Late: v.Counts.Late, Bench: v.Counts.Bench, Maybe: v.Counts.Maybe, Out: v.Counts.Out,
 			NotSigned: notSigned},
 		Coming: RoleCounts{
 			Tanks: v.Counts.Tanks + v.Counts.LateGroups.Tanks, Healers: v.Counts.Healers + v.Counts.LateGroups.Healers,

@@ -21,6 +21,8 @@ const (
 	SignupIn    = "in"
 	SignupLate  = "late"
 	SignupBench = "bench"
+	// SignupMaybe counts toward no confirmed total or comp and is listed in its own group.
+	SignupMaybe = "maybe"
 	SignupOut   = "out"
 )
 

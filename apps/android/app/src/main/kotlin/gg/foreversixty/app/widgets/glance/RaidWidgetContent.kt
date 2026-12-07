@@ -120,7 +120,7 @@ private fun Label(text: String, modifier: GlanceModifier = GlanceModifier) {
 private fun Answers(figures: RaidFigures, characterKey: String?) {
     val context = LocalContext.current
     Row {
-        SignupState.entries.forEachIndexed { index, state ->
+        SignupState.QUICK.forEachIndexed { index, state ->
             if (index > 0) Spacer(GlanceModifier.width(6.dp))
             val checked = figures.checked == state
             val failed = figures.notSaved == state

@@ -252,9 +252,9 @@ func validateSignup(req signupRequest) (signupRequest, map[string]string) {
 		fields["spec"] = "Choose a spec."
 	}
 	switch req.State {
-	case SignupIn, SignupLate, SignupBench, SignupOut:
+	case SignupIn, SignupLate, SignupBench, SignupMaybe, SignupOut:
 	default:
-		fields["state"] = "Pick In, Late, Bench or Out."
+		fields["state"] = "Pick Going, Late, Bench, Maybe or Can't."
 	}
 	switch req.Role {
 	case "", RoleTank, RoleHealer, RoleDPS:

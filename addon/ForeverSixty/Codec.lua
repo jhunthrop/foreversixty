@@ -1153,15 +1153,17 @@ function Codec.lastRaidZone(message)
 	return nonEmpty(message.zone), nonEmpty(message.zone_key)
 end
 
---- The four answer counts and the not-signed count a raid_roster's `signups` must carry.
+--- The four answer counts and the not-signed count a raid_roster's `signups` must carry; Maybe is
+--- read when the site sends it (0 from a site before it).
 local ROSTER_COUNTS = { "in", "late", "bench", "out", "none" }
+local ROSTER_COUNTS_OPTIONAL = { "maybe" }
 
 local function isCount(value)
 	return type(value) == "number" and value >= 0 and value == math.floor(value)
 end
 
 --- A raid_roster message as the tabs read it, or nil when it is not one this build can show:
---- { raidId, raid, title, startsAt, size, signups = { in, late, bench, out, none },
+--- { raidId, raid, title, startsAt, size, signups = { in, late, bench, maybe, out, none },
 ---   coming (in + late), roles = { { role, coming, wanted } }, jobs = { held, total },
 ---   members, assignments }. members and assignments are nil unless the site sent them (an
 --- officer's inbox). A role or member entry that is not well formed is left out. Pure.
@@ -1177,6 +1179,9 @@ function Codec.readRaidRoster(message)
 			return nil
 		end
 		signups[key] = message.signups[key]
+	end
+	for _, key in ipairs(ROSTER_COUNTS_OPTIONAL) do
+		signups[key] = isCount(message.signups[key]) and message.signups[key] or 0
 	end
 	local roles = {}
 	for _, role in ipairs(type(message.roles) == "table" and message.roles or {}) do

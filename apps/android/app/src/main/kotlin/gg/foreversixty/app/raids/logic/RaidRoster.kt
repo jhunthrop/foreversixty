@@ -42,6 +42,7 @@ enum class RosterKind(@param:StringRes val label: Int, @param:StringRes val empt
     Dps(R.string.raid_group_dps, R.string.raid_emptyRole_dps),
     Late(R.string.raid_group_late, null),
     Bench(R.string.raid_group_bench, null),
+    Maybe(R.string.raid_group_maybe, null),
     Out(R.string.raid_group_out, null),
 }
 
@@ -68,6 +69,7 @@ class RosterGroups(raid: RaidView, overrides: Map<String, SignupState?> = emptyM
             RosterGroup(RosterKind.Dps, inState(SignupState.In, "dps")),
             RosterGroup(RosterKind.Late, inState(SignupState.Late)),
             RosterGroup(RosterKind.Bench, inState(SignupState.Bench)),
+            RosterGroup(RosterKind.Maybe, inState(SignupState.Maybe)),
             RosterGroup(RosterKind.Out, inState(SignupState.Out)),
         ).filter { it.rows.isNotEmpty() || it.kind.emptyLine != null }
         notSigned = rows.filter { it.state == null }

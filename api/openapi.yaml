@@ -2445,6 +2445,7 @@ components:
         in: { type: integer, x-name: signedIn }
         late: { type: integer }
         bench: { type: integer }
+        maybe: { type: integer, description: "Maybe answers; outside every confirmed total" }
         out: { type: integer, x-name: signedOut }
         tanks: { type: integer }
         healers: { type: integer }
@@ -2484,7 +2485,7 @@ components:
               required: [character_key, state, role, note]
               properties:
                 character_key: { type: string }
-                state: { type: string, enum: [in, late, bench, out] }
+                state: { type: string, enum: [in, late, bench, maybe, out] }
                 role: { type: string, enum: [tank, healer, dps] }
                 note: { type: string }
                 late_minutes: { type: [integer, "null"], description: 'How late a Late answer said it would be: 15, 30 or 60; null for a Late with no minutes and for every other state.' }
@@ -2961,7 +2962,7 @@ components:
               class: { type: string, x-name: className }
               spec: { type: string }
               role: { type: string, enum: [tank, healer, dps] }
-              state: { type: string, enum: [in, late, bench, out] }
+              state: { type: string, enum: [in, late, bench, maybe, out] }
               note: { type: string }
               late_minutes: { type: [integer, "null"], description: 'How late a Late answer said it would be: 15, 30 or 60; null for a Late with no minutes and for every other state.' }
               own: { type: boolean }
@@ -2983,7 +2984,7 @@ components:
                     class: { type: string, x-name: className }
                     spec: { type: string }
                     spec_key: { type: [string, "null"] }
-                    state: { type: string, enum: [in, late, bench, out] }
+                    state: { type: string, enum: [in, late, bench, maybe, out] }
               spec_name: { type: string, description: "The spec's display name (specs.json name), e.g. Fury. Lane F4 contract, handler pending." }
               spec_icon: { type: string, description: "The spec's talent-tab icon stem, /data/{build}/icons/{stem}.webp. Lane F4 contract, handler pending." }
               discord_picked_by: { type: string, description: "The Discord name of the Discord-only account that picked this character from the guild's directory roster on Discord, until a Battle.net sign-in confirms it; officers see it marked. Absent for every other character." }
@@ -3024,7 +3025,7 @@ components:
                   class: { type: string, x-name: className }
                   spec: { type: string }
                   verified: { type: boolean }
-                  state: { type: [string, "null"], enum: [in, late, bench, out, null] }
+                  state: { type: [string, "null"], enum: [in, late, bench, maybe, out, null] }
                   role: { type: string }
                   raid_spec: { type: [string, "null"] }
                   spec_key: { type: [string, "null"], description: The specs.json key of spec; null when it does not resolve. }
@@ -3548,7 +3549,7 @@ components:
       type: object
       required: [state]
       properties:
-        state: { type: string, enum: [in, late, bench, out] }
+        state: { type: string, enum: [in, late, bench, maybe, out] }
         role: { type: string, enum: ["", tank, healer, dps], description: Empty takes the spec's default. }
         note: { type: string, maxLength: 140, description: The PUT writes note; leaving it out clears the stored note. }
         spec: { type: string, description: 'A specs.json key such as "warrior-fury", saved as the raid spec first.' }
@@ -3748,7 +3749,7 @@ components:
           title: RaidNightYou
           required: [state, late_minutes, note]
           properties:
-            state: { type: [string, "null"], enum: [in, late, bench, out, null] }
+            state: { type: [string, "null"], enum: [in, late, bench, maybe, out, null] }
             late_minutes: { type: [integer, "null"] }
             note: { type: string }
         coming:
@@ -3760,6 +3761,7 @@ components:
             in: { type: integer, x-name: inCount }
             late: { type: integer }
             bench: { type: integer }
+            maybe: { type: integer, description: "Maybe answers; outside every confirmed total" }
             out: { type: integer }
             tanks: { type: array, items: { $ref: '#/components/schemas/RaidNightPerson' } }
             healers: { type: array, items: { $ref: '#/components/schemas/RaidNightPerson' } }
@@ -5494,7 +5496,7 @@ components:
       type: object
       required: [state, spec, role]
       properties:
-        state: { type: [string, "null"], enum: [in, late, bench, out, null] }
+        state: { type: [string, "null"], enum: [in, late, bench, maybe, out, null] }
         spec: { type: [string, "null"], description: "The raid spec's name; null means the widget shows `Choose a spec`." }
         role: { type: string, enum: [tank, healer, dps] }
     WidgetLastRaid:

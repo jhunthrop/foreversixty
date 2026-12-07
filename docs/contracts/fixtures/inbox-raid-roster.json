@@ -10,6 +10,7 @@
     "in": 10,
     "late": 2,
     "bench": 1,
+    "maybe": 0,
     "out": 3,
     "none": 16
   },

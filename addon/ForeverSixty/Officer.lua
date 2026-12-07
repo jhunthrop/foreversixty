@@ -35,8 +35,17 @@ Officer.OLD_REPORT = 24 * 3600
 Officer.ASK_EVERY = 60
 --- The roster's filters: raiders (the default), everyone, raiders not signed up, raiders online.
 Officer.FILTERS = { raiders = true, all = true, unsigned = true, online = true }
---- The sign-up order the default sort uses: In, Late, Bench, Out, then not signed.
-Officer.ANSWER_ORDER = { ["in"] = 1, late = 2, bench = 3, out = 4, none = 5 }
+--- The sign-up order the default sort uses: In, Late, Bench, Maybe, Out, then not signed.
+Officer.ANSWER_ORDER = { ["in"] = 1, late = 2, bench = 3, maybe = 4, out = 5, none = 6 }
+
+--- A member's answer as the roster shows it: a known one as it is, an answer this build does not
+--- know (a later site's) as Bench, none without one. Pure.
+function Officer.answerOf(member)
+	if member == nil or type(member.answer) ~= "string" or member.answer == "" then
+		return "none"
+	end
+	return Officer.ANSWER_ORDER[member.answer] ~= nil and member.answer or "bench"
+end
 --- The columns a heading click sorts by; a number sorts high to low first.
 Officer.NUMERIC = { score = true, attendance = true, gap = true, enchants = true, ilvl = true }
 --- The most pushes kept per guild, one per class.
@@ -131,7 +140,7 @@ local function rowOf(entry, input, answers)
 	end
 	if answers ~= nil then
 		local member = answers[short:lower()]
-		row.answer = member ~= nil and Officer.ANSWER_ORDER[member.answer] ~= nil and member.answer or "none"
+		row.answer = Officer.answerOf(member)
 		row.role = member ~= nil and member.role or nil
 	end
 	local live, state, age = liveOf(entry, input)

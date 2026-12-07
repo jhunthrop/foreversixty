@@ -209,11 +209,11 @@ func signupRows(raids []guilds.Raid, views map[int64]guilds.RaidView, verified [
 	if len(verified) > 1 {
 		rows = append(rows, ActionRow{signupCharSelect(verified, p, pickedNoRoles(raids, p))})
 	}
-	buttons := make(ActionRow, 0, len(signUpStates)+1)
+	buttons := make(ActionRow, 0, len(signUpStates))
 	for _, st := range signUpStates {
 		buttons = append(buttons, answerButton(st.Label, signupCardID(st.State, p)))
 	}
-	return append(rows, rowOf(append(buttons, linkButton(postCopy.RaidPage, raidURL))...)...)
+	return append(rows, answerRows(buttons, linkButton(postCopy.RaidPage, raidURL))...)
 }
 
 func raidSelect(raids []guilds.Raid, views map[int64]guilds.RaidView, p signupPicks) Component {

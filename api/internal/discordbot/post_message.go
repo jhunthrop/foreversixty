@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/copygen"
+	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 )
 
@@ -25,12 +26,20 @@ const (
 	statusLocked    = "locked"
 )
 
-// signUpStates are the four sign-up buttons, in row order.
-var signUpStates = []struct{ State, Label string }{
-	{"in", "In"},
-	{"late", "Late"},
-	{"bench", "Bench"},
-	{"out", "Out"},
+// signUpStates are the five sign-up buttons, in row order: Label is the button's answer
+// (Going, Late, Bench, Maybe, Can't), Word the state as a sentence says it ("is In").
+var signUpStates = []struct{ State, Label, Word string }{
+	{guilds.SignupIn, copygen.SharedRaidAnswerGoing, copygen.RaidStateIn},
+	{guilds.SignupLate, copygen.SharedRaidAnswerLate, copygen.RaidStateLate},
+	{guilds.SignupBench, copygen.SharedRaidAnswerBench, copygen.RaidStateBench},
+	{guilds.SignupMaybe, copygen.SharedRaidAnswerMaybe, copygen.RaidStateMaybe},
+	{guilds.SignupOut, copygen.SharedRaidAnswerCant, copygen.RaidStateOut},
+}
+
+// answerRows are the sign-up answers on one row and the link after them on its own: five
+// answers fill a Discord row.
+func answerRows(answers ActionRow, link Component) []ActionRow {
+	return append([]ActionRow{answers}, rowOf(link)...)
 }
 
 // postCopy is the words of the post's buttons.
@@ -71,13 +80,13 @@ func postRows(p notify.RaidPost, raidURL, nightURL string) []ActionRow {
 		return rowOf(linkButton(postCopy.RaidPage, raidURL))
 	}
 	live := p.State == notify.PostOpen || p.State == notify.PostMoved || p.State == notify.PostTomorrow
-	row := make(ActionRow, 0, len(signUpStates)+1)
+	row := make(ActionRow, 0, len(signUpStates))
 	for _, s := range signUpStates {
 		answer := answerButton(s.Label, raidCustomID(p.RaidID, s.State))
 		answer.Disabled = !live
 		row = append(row, answer)
 	}
-	return rowOf(append(row, linkButton(postCopy.RaidPage, raidURL))...)
+	return answerRows(row, linkButton(postCopy.RaidPage, raidURL))
 }
 
 // answerButton is one of the four sign-up answers. All four share the neutral Secondary style:

@@ -17,7 +17,7 @@ var rosterCopy = struct {
 	OfTarget                      string // a group heading with its target: {heading}, {want}
 	OverTarget                    string // a group past its target: {heading}, {want} the target, {over}
 	In                            string // a guild event's In list; takes {n}
-	Late, Bench, Out              string // each takes {n}
+	Late, Bench, Maybe, Out       string // each takes {n}
 	Continued                     string
 	Empty                         string
 	More                          string // {n}
@@ -27,7 +27,8 @@ var rosterCopy = struct {
 }{
 	Tanks: copygen.DiscordRosterTanks, Healers: copygen.DiscordRosterHealers, Melee: copygen.DiscordRosterMelee, Ranged: copygen.DiscordRosterRanged,
 	OfTarget: copygen.DiscordRosterOfTarget, OverTarget: copygen.DiscordRosterOverTarget,
-	In: copygen.DiscordRosterIn, Late: copygen.DiscordRosterLate, Bench: copygen.DiscordRosterBench, Out: copygen.DiscordRosterOut,
+	In: copygen.DiscordRosterIn, Late: copygen.DiscordRosterLate, Bench: copygen.DiscordRosterBench,
+	Maybe: copygen.DiscordRosterMaybe, Out: copygen.DiscordRosterOut,
 	Continued: "\u200b", Empty: copygen.DiscordRaidSignedNone, More: copygen.DiscordRosterMore, OutJoin: ", ", Sep: " · ",
 	EmojiFormat: "<:%s:%s> %s",
 }
@@ -49,6 +50,7 @@ const (
 	rosterIn    = "in"
 	rosterLate  = "late"
 	rosterBench = "bench"
+	rosterMaybe = "maybe"
 	rosterOut   = "out"
 )
 
@@ -77,19 +79,19 @@ var rosterGroups = []rosterGroup{
 
 // rosterLimits are the caps the embed guard tightens (spec §P.9.5).
 type rosterLimits struct {
-	group       []int // lines per group, Tanks to Ranged
-	late, bench int
-	outChars    int
+	group              []int // lines per group, Tanks to Ranged
+	late, bench, maybe int
+	outChars           int
 }
 
 func defaultLimits() rosterLimits {
 	most := fieldLines * groupFieldsMax
-	return rosterLimits{group: []int{most, most, most, most}, late: listLines, bench: listLines, outChars: fieldValueMax}
+	return rosterLimits{group: []int{most, most, most, most}, late: listLines, bench: listLines, maybe: listLines, outChars: fieldValueMax}
 }
 
 // rosterFields are the groups, Late, Bench and Out of the post (spec §P.9.2), with the guard
-// keeping the whole embed under Discord's 6000: while over 5900, the tail of Out, then Bench,
-// then the largest group becomes `and {n} more`.
+// keeping the whole embed under Discord's 6000: while over 5900, the tail of Out, then Maybe,
+// then Bench, then the largest group becomes `and {n} more`.
 // noRoles draws a guild event's one plain list (eventRosterFields) instead.
 func rosterFields(roster []RosterLine, marks Marks, target *RoleTarget, fixed int, noRoles bool) []EmbedField {
 	lim := defaultLimits()
@@ -110,6 +112,8 @@ func (l *rosterLimits) tighten(roster []RosterLine) bool {
 	switch {
 	case l.outChars > 0 && countState(roster, rosterOut) > 0:
 		l.outChars = max(0, l.outChars-200)
+	case l.maybe > 1 && countState(roster, rosterMaybe) > 1:
+		l.maybe--
 	case l.bench > 1 && countState(roster, rosterBench) > 1:
 		l.bench--
 	case l.late > 1 && countState(roster, rosterLate) > 1:
@@ -178,14 +182,15 @@ func rosterFieldsWithin(roster []RosterLine, marks Marks, target *RoleTarget, li
 }
 
 // eventRosterFields are a guild event's sign-ups (events spec §3.5): no role groups and no spec,
-// one list grouped In, Late and Bench, each `{Name} · {Class}` and drawn only when someone is in
+// one list grouped In, Late, Bench and Maybe, each `{Name} · {Class}` and drawn only when someone is in
 // it, then Out by name as on a raid.
 func eventRosterFields(roster []RosterLine, _ Marks, lim rosterLimits) []EmbedField {
 	var fields []EmbedField
 	for _, list := range []struct {
 		label, state string
 		most         int
-	}{{rosterCopy.In, rosterIn, lim.group[0]}, {rosterCopy.Late, rosterLate, lim.late}, {rosterCopy.Bench, rosterBench, lim.bench}} {
+	}{{rosterCopy.In, rosterIn, lim.group[0]}, {rosterCopy.Late, rosterLate, lim.late}, {rosterCopy.Bench, rosterBench, lim.bench},
+		{rosterCopy.Maybe, rosterMaybe, lim.maybe}} {
 		rows := sortedState(roster, list.state)
 		if len(rows) == 0 {
 			continue
@@ -202,13 +207,13 @@ func eventRosterFields(roster []RosterLine, _ Marks, lim rosterLimits) []EmbedFi
 	return fields
 }
 
-// listFields are Late and Bench, each only when someone is in it.
+// listFields are Late, Bench and Maybe, each only when someone is in it.
 func listFields(roster []RosterLine, marks Marks, lim rosterLimits) []EmbedField {
 	var fields []EmbedField
 	for _, list := range []struct {
 		label, state string
 		most         int
-	}{{rosterCopy.Late, rosterLate, lim.late}, {rosterCopy.Bench, rosterBench, lim.bench}} {
+	}{{rosterCopy.Late, rosterLate, lim.late}, {rosterCopy.Bench, rosterBench, lim.bench}, {rosterCopy.Maybe, rosterMaybe, lim.maybe}} {
 		if rows := sortedState(roster, list.state); len(rows) > 0 {
 			fields = append(fields, EmbedField{Name: counted(list.label, len(rows)),
 				Value: fitValue(capped(lines(rows, marks), list.most)), Inline: true})

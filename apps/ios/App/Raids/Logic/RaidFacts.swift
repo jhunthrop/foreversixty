@@ -1,22 +1,23 @@
 import Foundation
 import Models
 
-/// A sign-up answer, as the API spells it.
+/// A sign-up answer, as the API spells it, in the answers' order: Going, Late, Bench, Maybe, Can't.
 enum SignupState: String, CaseIterable, Sendable, Identifiable {
-    case signedIn = "in", late, bench, out
+    case signedIn = "in", late, bench, maybe, out
 
     var id: String { rawValue }
 
     var label: String {
         switch self {
-        case .signedIn: Copy.raidStateIn
-        case .late: Copy.raidStateLate
-        case .bench: Copy.raidStateBench
-        case .out: Copy.raidStateOut
+        case .signedIn: Copy.sharedRaidAnswerGoing
+        case .late: Copy.sharedRaidAnswerLate
+        case .bench: Copy.sharedRaidAnswerBench
+        case .maybe: Copy.sharedRaidAnswerMaybe
+        case .out: Copy.sharedRaidAnswerCant
         }
     }
 
-    /// In, Late and Bench carry a spec; Out never asks (spec F4.3).
+    /// In, Late, Bench and Maybe carry a spec; Out never asks (spec F4.3).
     var carriesSpec: Bool { self != .out }
 
     /// In and Late draw kill green when checked; Bench and Out draw warm.
@@ -160,7 +161,7 @@ struct RaidFacts: Sendable {
         guard let own = ordered.first(where: { $0.state != nil }), let state = own.state.flatMap(SignupState.init) else {
             return .notSigned
         }
-        if state == .bench || state == .out { return .signed(state.label) }
+        if state == .bench || state == .maybe || state == .out { return .signed(state.label) }
         return .signed(Copy.raidsChipSigned(state: state.label, role: RaidRole.label(own.role)))
     }
 

@@ -34,8 +34,14 @@ func (w *pressWorld) signupCardPress(t *testing.T, id string, values ...string) 
 	return rep
 }
 
+// buttonsOf is the card's answers row: the first row of buttons that press (the link row has none).
 func buttonsOf(m Message) []Component {
-	return m.Components[len(m.Components)-1]
+	for _, row := range m.Components {
+		if len(row) > 0 && row[0].Kind == KindButton && row[0].CustomID != "" {
+			return row
+		}
+	}
+	return nil
 }
 
 func TestBareSignupCard(t *testing.T) {
@@ -43,11 +49,11 @@ func TestBareSignupCard(t *testing.T) {
 		w := newPressWorld(t)
 		w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true)
 		rep := w.bareSignup(t)
-		if len(rep.Message.Components) != 1 || len(rep.Message.Embeds) != 1 || rep.Update {
+		if len(rep.Message.Components) != 2 || len(rep.Message.Embeds) != 1 || rep.Update {
 			t.Fatalf("card = %+v", rep)
 		}
-		row := rep.Message.Components[0]
-		want := []string{"In", "Late", "Bench", "Out", "Raid page"}
+		row := append(append(ActionRow{}, rep.Message.Components[0]...), rep.Message.Components[1]...)
+		want := []string{"Going", "Late", "Bench", "Maybe", "Can't", "Raid page"}
 		if len(row) != len(want) {
 			t.Fatalf("row = %+v", row)
 		}
@@ -56,12 +62,12 @@ func TestBareSignupCard(t *testing.T) {
 				t.Fatalf("button %d = %q, want %q", i, row[i].Label, label)
 			}
 		}
-		for i, b := range row[:4] {
+		for i, b := range row[:5] {
 			if b.Style != StyleSecondary {
 				t.Fatalf("answer %d style = %d, want Secondary: no answer reads as chosen", i, b.Style)
 			}
 		}
-		if row[4].Style != StyleLink {
+		if row[5].Style != StyleLink {
 			t.Fatalf("styles = %+v", row)
 		}
 		if got, want := row[0].CustomID, fmt.Sprintf("gsgn:1:in:%d:%s", w.raidID, keyZulmara); got != want {
@@ -76,7 +82,7 @@ func TestBareSignupCard(t *testing.T) {
 		later := w.addRaid(t, w.gid, w.raidStart.Add(24*time.Hour))
 		rep := w.bareSignup(t)
 		rows := rep.Message.Components
-		if len(rows) != 3 {
+		if len(rows) != 4 {
 			t.Fatalf("rows = %+v", rows)
 		}
 		raids, chars := rows[0][0], rows[1][0]

@@ -84,7 +84,7 @@ func TestAnswerFromAddonRefusals(t *testing.T) {
 	}{
 		{"unknown raid", AddonRaidAnswer{UserID: w.member, CharacterKey: memberKeyA, RaidID: raid.ID + 999, State: SignupIn}, AddonAnswerNotFound},
 		{"another's character", AddonRaidAnswer{UserID: w.member, CharacterKey: member2Key, RaidID: raid.ID, State: SignupIn}, AddonAnswerNotYours},
-		{"bad answer", AddonRaidAnswer{UserID: w.member, CharacterKey: memberKeyA, RaidID: raid.ID, State: "maybe"}, AddonAnswerInvalid},
+		{"bad answer", AddonRaidAnswer{UserID: w.member, CharacterKey: memberKeyA, RaidID: raid.ID, State: "perhaps"}, AddonAnswerInvalid},
 	}
 	for _, c := range cases {
 		c.in.AnsweredAt = time.Now()

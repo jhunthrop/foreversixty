@@ -14,9 +14,9 @@ var commandCopy = struct {
 	// or a guild event; {kind} is its kind word from kindWords.
 	RaidFallback string
 	// The viewer's state sentences on /raid.
-	RaidIn, RaidLate, RaidBench, RaidOut, RaidUnsigned string
+	RaidIn, RaidLate, RaidBench, RaidMaybe, RaidOut, RaidUnsigned string
 	// The same sentences when the signed character cannot be named.
-	RaidInNameless, RaidLateNameless, RaidBenchNameless, RaidOutNameless string
+	RaidInNameless, RaidLateNameless, RaidBenchNameless, RaidMaybeNameless, RaidOutNameless string
 	// HelpTitle heads /help; HelpLine is one command's line.
 	HelpTitle, HelpLine string
 }{
@@ -26,11 +26,13 @@ var commandCopy = struct {
 	RaidIn:            copygen.DiscordCommandRaidIn,
 	RaidLate:          copygen.DiscordCommandRaidLate,
 	RaidBench:         copygen.DiscordCommandRaidBench,
+	RaidMaybe:         copygen.DiscordCommandRaidMaybe,
 	RaidOut:           copygen.DiscordCommandRaidOut,
 	RaidUnsigned:      copygen.DiscordCommandRaidUnsigned,
 	RaidInNameless:    copygen.DiscordCommandRaidInNameless,
 	RaidLateNameless:  copygen.DiscordCommandRaidLateNameless,
 	RaidBenchNameless: copygen.DiscordCommandRaidBenchNameless,
+	RaidMaybeNameless: copygen.DiscordCommandRaidMaybeNameless,
 	RaidOutNameless:   copygen.DiscordCommandRaidOutNameless,
 	HelpTitle:         copygen.DiscordCommandHelpTitle,
 	HelpLine:          copygen.DiscordCommandHelpLine,

@@ -114,7 +114,7 @@ func (s *Store) CalendarRaids(ctx context.Context, userID int64, now time.Time) 
 		       g.name, g.region, g.ruleset, coalesce(g.raid_timezone, ''),
 		       (select count(*) from guild_raid_signups s where s.raid_id = r.id and s.state in ('in', 'late')),
 		       coalesce((select s.state from guild_raid_signups s where s.raid_id = r.id and s.signed_by = $1
-		                 order by array_position(array['in','late','bench','out'], s.state) limit 1), '')
+		                 order by array_position(array['in','late','bench','maybe','out'], s.state) limit 1), '')
 		from guild_raids r
 		join guild_members gm on gm.guild_id = r.guild_id and gm.user_id = $1 and gm.verified_at is not null
 		join guilds g on g.id = r.guild_id

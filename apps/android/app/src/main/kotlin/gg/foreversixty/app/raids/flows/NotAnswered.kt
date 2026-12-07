@@ -17,6 +17,7 @@ enum class NotAnsweredFilter(val state: SignupState?) {
     In(SignupState.In),
     Late(SignupState.Late),
     Bench(SignupState.Bench),
+    Maybe(SignupState.Maybe),
     Out(SignupState.Out),
     All(null),
 }

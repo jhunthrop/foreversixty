@@ -90,7 +90,7 @@ func (s *Service) raidSpecTarget(ctx context.Context, cmd RaidSpecCommand) (raid
 }
 
 func isRespecState(state string) bool {
-	return state == SignupIn || state == SignupLate || state == SignupBench
+	return state == SignupIn || state == SignupLate || state == SignupBench || state == SignupMaybe
 }
 
 // respecSignup moves the character's In, Late or Bench row for the raid to its spec and role
@@ -99,8 +99,8 @@ func (s *Store) respecSignup(ctx context.Context, raidID int64, char raidRosterC
 	var state string
 	err := s.Pool.QueryRow(ctx, `
 		update guild_raid_signups set
-		  spec = case when state in ('in', 'late', 'bench') then $3 else spec end,
-		  role = case when state in ('in', 'late', 'bench') then $4 else role end
+		  spec = case when state in ('in', 'late', 'bench', 'maybe') then $3 else spec end,
+		  role = case when state in ('in', 'late', 'bench', 'maybe') then $4 else role end
 		where raid_id = $1 and character_key = $2
 		returning state`, raidID, char.CharacterKey, char.Spec, role).Scan(&state)
 	if errors.Is(err, pgx.ErrNoRows) {

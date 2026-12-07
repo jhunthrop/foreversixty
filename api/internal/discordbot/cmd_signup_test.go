@@ -123,7 +123,7 @@ func TestSignupCommand(t *testing.T) {
 	t.Run("an unknown status or raid fails", func(t *testing.T) {
 		w := newPressWorld(t)
 		w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true)
-		wantReply(t, w.signupCmd(t, opt(optStatus, "maybe")), pressCopy.Failure, false)
+		wantReply(t, w.signupCmd(t, opt(optStatus, "perhaps")), pressCopy.Failure, false)
 		wantReply(t, w.signupCmd(t, opt(optStatus, "in"), opt(optRaid, "Onyxia")), pressCopy.Failure, false)
 	})
 }

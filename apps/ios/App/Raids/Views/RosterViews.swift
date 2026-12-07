@@ -171,7 +171,7 @@ struct PlaceMenu: View {
         switch state {
         case .signedIn: [(Copy.officerMoveBench, .bench, false), (Copy.officerMoveRemove, .out, true)]
         case .bench: [(Copy.officerMoveIn, .signedIn, false), (Copy.officerMoveRemove, .out, true)]
-        case .late: [(Copy.officerMoveIn, .signedIn, false), (Copy.officerMoveBench, .bench, false)]
+        case .late, .maybe: [(Copy.officerMoveIn, .signedIn, false), (Copy.officerMoveBench, .bench, false)]
         case .out, nil: [(Copy.officerMoveAddIn, .signedIn, false), (Copy.officerMoveAddBench, .bench, false)]
         }
     }

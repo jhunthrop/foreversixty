@@ -30,7 +30,7 @@ import (
 var raidEventCopy = struct {
 	Posted, SignedOf, SignedOpen, Nudge, Moved, Cancelled, RosterIn, RosterBench, RosterOther string
 	Starting, Minute, Minutes, Short, ShortRole, ShortNotIn, LateChange                       string
-	MovedIn, MovedBench, MovedLate, MovedOut                                                  string
+	MovedIn, MovedBench, MovedLate, MovedMaybe, MovedOut                                      string
 	ActionIn, ActionLate, ActionBench, ActionOut                                              string
 }{
 	Posted:      "%s. %s.",
@@ -52,6 +52,7 @@ var raidEventCopy = struct {
 	MovedIn:     "An officer moved %s to In.",
 	MovedBench:  "An officer moved %s to the bench.",
 	MovedLate:   "An officer marked %s Late.",
+	MovedMaybe:  "An officer marked %s Maybe.",
 	MovedOut:    "An officer took %s off the roster.",
 	ActionIn:    "In",
 	ActionLate:  "Late",
@@ -392,7 +393,7 @@ func rosterMovedEvent(guildID int64, p notify.RaidPosted, userID int64, name, wa
 		raidKey(events.RaidRosterMoved, p, name, was, now, strconv.FormatInt(at.UnixNano(), 10)), events.Users(userID))
 	format := map[string]string{
 		SignupIn: raidEventCopy.MovedIn, SignupBench: raidEventCopy.MovedBench,
-		SignupLate: raidEventCopy.MovedLate, SignupOut: raidEventCopy.MovedOut,
+		SignupLate: raidEventCopy.MovedLate, SignupMaybe: raidEventCopy.MovedMaybe, SignupOut: raidEventCopy.MovedOut,
 	}[now]
 	e.Body = fmt.Sprintf(format, name)
 	return e
@@ -443,7 +444,7 @@ func (s *Store) signupState(ctx context.Context, raidID int64, characterKey stri
 func (s *Store) signupRole(ctx context.Context, raidID int64, characterKey string) (string, error) {
 	var role string
 	err := s.Pool.QueryRow(ctx, `select role from guild_raid_signups
-		where raid_id = $1 and character_key = $2 and state in ('in', 'late', 'bench')`,
+		where raid_id = $1 and character_key = $2 and state in ('in', 'late', 'bench', 'maybe')`,
 		raidID, characterKey).Scan(&role)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return "", nil
@@ -459,7 +460,7 @@ func (s *Store) signupRole(ctx context.Context, raidID int64, characterKey strin
 func (s *Store) accountPlaces(ctx context.Context, raidID int64) (map[int64]string, error) {
 	rows, err := s.Pool.Query(ctx, `
 		select distinct on (signed_by) signed_by, state from guild_raid_signups where raid_id = $1
-		order by signed_by, case state when 'in' then 0 when 'late' then 1 when 'bench' then 2 else 3 end`, raidID)
+		order by signed_by, case state when 'in' then 0 when 'late' then 1 when 'bench' then 2 when 'maybe' then 3 else 4 end`, raidID)
 	if err != nil {
 		return nil, fmt.Errorf("guilds: account places: %w", err)
 	}

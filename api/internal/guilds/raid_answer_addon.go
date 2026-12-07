@@ -59,7 +59,7 @@ func refusedFor(reason string) AddonAnswerOutcome {
 // AnswerFromAddon applies one answer from the game. Refusals are outcomes; only a failed read
 // or write is an error.
 func (s *Service) AnswerFromAddon(ctx context.Context, a AddonRaidAnswer) (AddonAnswerOutcome, error) {
-	if !slices.Contains([]string{SignupIn, SignupLate, SignupBench, SignupOut}, a.State) ||
+	if !slices.Contains([]string{SignupIn, SignupLate, SignupBench, SignupMaybe, SignupOut}, a.State) ||
 		!validLateMinutes(a.State, a.LateMinutes) || a.AnsweredAt.IsZero() {
 		return refusedFor(AddonAnswerInvalid), nil
 	}

@@ -13,7 +13,7 @@ enum WidgetRaidState: Equatable, Sendable {
 
 /// The foot tag's kind, which picks its colour: kill for In, gold for an ask, wipe for Cancelled.
 enum WidgetTagKind: String, Equatable, Sendable {
-    case `in`, late, bench, out, notSignedUp, chooseSpec, locked, cancelled
+    case `in`, late, bench, maybe, out, notSignedUp, chooseSpec, locked, cancelled
 }
 
 /// How far away a moment is, in the one rounding every surface uses: minutes left is
@@ -177,6 +177,7 @@ struct WidgetFigures: Equatable, Sendable {
         case "in": return .in
         case "late": return .late
         case "bench": return .bench
+        case "maybe": return .maybe
         case "out": return .out
         default: return .notSignedUp
         }
@@ -187,6 +188,7 @@ struct WidgetFigures: Equatable, Sendable {
         case "in": Copy.raidStateIn
         case "late": Copy.raidStateLate
         case "bench": Copy.raidStateBench
+        case "maybe": Copy.raidStateMaybe
         case "out": Copy.raidStateOut
         default: nil
         }
@@ -206,6 +208,7 @@ struct WidgetFigures: Equatable, Sendable {
         case .in: Copy.widgetAnswer(state: Copy.raidStateIn, role: role)
         case .late: Copy.raidStateLate
         case .bench: Copy.raidStateBench
+        case .maybe: Copy.raidStateMaybe
         case .out: Copy.raidStateOut
         case .notSignedUp: Copy.widgetNotSignedUp
         case .chooseSpec: Copy.widgetChooseSpec

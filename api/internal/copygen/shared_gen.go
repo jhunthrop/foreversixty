@@ -2,6 +2,21 @@
 
 package copygen
 
+// SharedRaidAnswerGoing is shared.raid.answer.going: Going
+const SharedRaidAnswerGoing = "Going"
+
+// SharedRaidAnswerLate is shared.raid.answer.late: Late
+const SharedRaidAnswerLate = "Late"
+
+// SharedRaidAnswerBench is shared.raid.answer.bench: Bench
+const SharedRaidAnswerBench = "Bench"
+
+// SharedRaidAnswerMaybe is shared.raid.answer.maybe: Maybe
+const SharedRaidAnswerMaybe = "Maybe"
+
+// SharedRaidAnswerCant is shared.raid.answer.cant: Can't
+const SharedRaidAnswerCant = "Can't"
+
 // SharedCtaGetAddonAndCompanion is shared.cta.getAddonAndCompanion: Get the addon and companion
 const SharedCtaGetAddonAndCompanion = "Get the addon and companion"
 

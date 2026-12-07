@@ -14,7 +14,8 @@ const (
 	ToUsers AudienceKind = "users"
 	// ToGuildMembers is every verified member account of the guild.
 	ToGuildMembers AudienceKind = "guild_members"
-	// ToUnanswered is the guild's verified member accounts with no sign-up on the raid.
+	// ToUnanswered is the guild's verified member accounts with no sign-up on the raid, or only
+	// Maybe answers: the day-before nudge asks them too.
 	ToUnanswered AudienceKind = "unanswered"
 	// ToRaidSigned is every account with a sign-up row on the raid.
 	ToRaidSigned AudienceKind = "raid_signed"

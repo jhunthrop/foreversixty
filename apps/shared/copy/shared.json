@@ -1,6 +1,11 @@
 {
   "$schema-note": "Words the site and both apps show (design/specs/2026-11-07-mobile-redesign.md section 2.2): one catalog, keys shared.*, the same value grammar as en.json. The web modules read it (web/src/lib/copy/shared.ts) and keep their own names and exports; web/scripts/gen-mobile-copy.mjs generates it into both apps beside en.json (Copy.shared* on iOS, R.string.shared_* on Android). A word that appears on the site and in an app lives here, never in en.json.",
   "strings": {
+    "shared.raid.answer.going": "Going",
+    "shared.raid.answer.late": "Late",
+    "shared.raid.answer.bench": "Bench",
+    "shared.raid.answer.maybe": "Maybe",
+    "shared.raid.answer.cant": "Can't",
     "shared.cta.getAddonAndCompanion": "Get the addon and companion",
     "shared.cta.installAddonAndCompanion": "Install the addon and the companion",
     "shared.cta.installAddonAndCompanionInline": "install the addon and the companion",

@@ -36,7 +36,8 @@ var audienceSQL = map[AudienceKind]string{
 	ToUnanswered: `select gm.user_id from guild_members gm
 		where gm.guild_id = $1 and gm.verified_at is not null
 		  and exists (select 1 from guild_raids r where r.id = $2 and r.guild_id = $1)
-		  and not exists (select 1 from guild_raid_signups s where s.raid_id = $2 and s.signed_by = gm.user_id)`,
+		  and not exists (select 1 from guild_raid_signups s
+		    where s.raid_id = $2 and s.signed_by = gm.user_id and s.state <> 'maybe')`,
 }
 
 // Recipients resolves a to account ids, each once, in ascending order.

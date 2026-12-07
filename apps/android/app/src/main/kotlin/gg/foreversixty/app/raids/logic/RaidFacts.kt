@@ -7,21 +7,25 @@ import gg.foreversixty.app.model.RaidView
 import gg.foreversixty.app.model.RaidViewerCharacter
 import java.time.Instant
 
-/** A sign-up answer, as the API spells it. */
+/** A sign-up answer, as the API spells it, in the answers' order: Going, Late, Bench, Maybe, Can't. */
 enum class SignupState(val wire: String, @param:StringRes val label: Int) {
-    In("in", R.string.raid_state_in),
-    Late("late", R.string.raid_state_late),
-    Bench("bench", R.string.raid_state_bench),
-    Out("out", R.string.raid_state_out),
+    In("in", R.string.shared_raid_answer_going),
+    Late("late", R.string.shared_raid_answer_late),
+    Bench("bench", R.string.shared_raid_answer_bench),
+    Maybe("maybe", R.string.shared_raid_answer_maybe),
+    Out("out", R.string.shared_raid_answer_cant),
     ;
 
-    /** In, Late and Bench carry a spec; Out never asks (spec F4.3). */
+    /** In, Late, Bench and Maybe carry a spec; Out never asks (spec F4.3). */
     val carriesSpec: Boolean get() = this != Out
 
     /** In and Late draw kill green when checked; Bench and Out draw warm. */
     val isComing: Boolean get() = this == In || this == Late
 
     companion object {
+        /** The four answers the push actions, the live notification and the widget carry; Maybe is answered in the app. */
+        val QUICK: List<SignupState> = listOf(In, Late, Bench, Out)
+
         fun of(wire: String?): SignupState? = entries.firstOrNull { it.wire == wire }
     }
 }

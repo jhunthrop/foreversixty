@@ -23,8 +23,17 @@ var (
 		{copygen.DiscordCommandsPhaseLevel20, "20"}, {copygen.DiscordCommandsPhaseLevel30, "30"}, {copygen.DiscordCommandsPhaseLevel40, "40"}, {copygen.DiscordCommandsPhaseLevel50, "50"},
 		{copygen.DiscordCommandsPhaseLevel60, "60"}, {copygen.DiscordCommandsPhaseRaid, "p1"},
 	}
-	statusChoices = []Choice{{"In", "in"}, {"Late", "late"}, {"Bench", "bench"}, {"Out", "out"}}
+	statusChoices = statusChoicesOf()
 )
+
+// statusChoicesOf is /signup's status option: the five answers, named as the buttons name them.
+func statusChoicesOf() []Choice {
+	out := make([]Choice, len(signUpStates))
+	for i, s := range signUpStates {
+		out[i] = Choice{s.Label, s.State}
+	}
+	return out
+}
 
 // slotChoicesOf is the gear slots as choices, named by their words and valued by their keys.
 func slotChoicesOf(slots []upgrades.Slot) []Choice {

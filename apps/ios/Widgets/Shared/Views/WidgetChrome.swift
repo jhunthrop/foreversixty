@@ -85,7 +85,7 @@ struct WidgetTag: View {
         case .in: FSColor.kill
         case .notSignedUp, .chooseSpec: FSColor.gold
         case .cancelled: FSColor.wipe
-        case .late, .bench, .out, .locked: FSColor.muted
+        case .late, .bench, .maybe, .out, .locked: FSColor.muted
         }
     }
 }

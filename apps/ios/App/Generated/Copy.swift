@@ -1218,6 +1218,9 @@ enum Copy {
     /// Bench
     static var raidStateBench: String { text("raid.state.bench") }
 
+    /// Maybe
+    static var raidStateMaybe: String { text("raid.state.maybe") }
+
     /// Out
     static var raidStateOut: String { text("raid.state.out") }
 
@@ -1304,6 +1307,9 @@ enum Copy {
 
     /// Bench
     static var raidGroupBench: String { text("raid.group.bench") }
+
+    /// Maybe
+    static var raidGroupMaybe: String { text("raid.group.maybe") }
 
     /// Out
     static var raidGroupOut: String { text("raid.group.out") }
@@ -6561,6 +6567,21 @@ enum Copy {
 
     /// Who needs it did not load.
     static var itemsSheetGuildFailed: String { text("items.sheet.guildFailed") }
+
+    /// Going
+    static var sharedRaidAnswerGoing: String { text("shared.raid.answer.going") }
+
+    /// Late
+    static var sharedRaidAnswerLate: String { text("shared.raid.answer.late") }
+
+    /// Bench
+    static var sharedRaidAnswerBench: String { text("shared.raid.answer.bench") }
+
+    /// Maybe
+    static var sharedRaidAnswerMaybe: String { text("shared.raid.answer.maybe") }
+
+    /// Can't
+    static var sharedRaidAnswerCant: String { text("shared.raid.answer.cant") }
 
     /// Get the addon and companion
     static var sharedCtaGetAddonAndCompanion: String { text("shared.cta.getAddonAndCompanion") }
