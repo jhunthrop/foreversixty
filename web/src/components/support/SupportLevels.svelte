@@ -34,18 +34,18 @@
       data-testid={`support-level-${threshold.level}`}
     >
       <div class="flex items-center gap-3">
-        <SupportBadge level={threshold.level} size={72} />
-        <div class="min-w-0">
+        <span class="shrink-0"><SupportBadge level={threshold.level} size={72} /></span>
+        <div class="flex min-w-0 flex-1 flex-col items-start gap-1">
           <h3 class="text-strong m-0 text-[16px] leading-5 font-bold">
             Level {levelNumeral(threshold.level)}
           </h3>
           <div class="text-muted text-[13px]">{levelPriceLine(threshold)}</div>
-        </div>
-        {#if showState}<span class="ml-auto">
+          {#if showState}
             {#if unlocked}<Tag tone="success">Unlocked</Tag>{:else}<Tag tone="gold"
                 >{threshold.boosts - boosts} to go</Tag
               >{/if}
-          </span>{/if}
+          {/if}
+        </div>
       </div>
       <ul class="m-0 flex list-none flex-col gap-[9px] p-0 text-[14px]">
         {#each SUPPORT.perks[String(threshold.level)] ?? [] as perk (perk)}
