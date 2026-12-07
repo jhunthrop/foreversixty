@@ -390,14 +390,15 @@ test.describe('choosing a character', () => {
     await storePointer(page, armoryPointer(inOlympus));
     await page.goto('/rankings');
     await ready(page);
+    // Off the guild's own pages the card is the guild's door alone (its pages fold away).
     const guildName = page.getByTestId('nav-guild-door');
-    const roster = page.getByTestId('nav-guild').locator('[data-guild-page="roster"]');
     await expect(guildName).toContainText('OLYMPUS XXVII');
-    await expect(roster).toHaveAttribute('href', '/guild/us/normal/olympus-xxvii#roster');
+    await expect(guildName).toHaveAttribute('href', '/guild/us/normal/olympus-xxvii');
+    await expect(page.getByTestId('nav-guild').locator('[data-guild-page]')).toHaveCount(0);
 
     await choose(page, bow);
     await expect(guildName).toContainText('Employed Millennials');
-    await expect(roster).toHaveAttribute('href', '/guild/us/normal/employed-millennials#roster');
+    await expect(guildName).toHaveAttribute('href', '/guild/us/normal/employed-millennials');
 
     // Forgetting the pointer settles back on the first guild.
     await page.evaluate(() => {
@@ -405,7 +406,7 @@ test.describe('choosing a character', () => {
       window.dispatchEvent(new Event('fs:current-character'));
     });
     await expect(guildName).toContainText('OLYMPUS XXVII');
-    await expect(roster).toHaveAttribute('href', '/guild/us/normal/olympus-xxvii#roster');
+    await expect(guildName).toHaveAttribute('href', '/guild/us/normal/olympus-xxvii');
   });
 
   test('a faction shows as its real emblem with its name, never an abstract mark', async ({ page }) => {

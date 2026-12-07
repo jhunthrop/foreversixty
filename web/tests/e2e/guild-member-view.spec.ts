@@ -112,6 +112,9 @@ test.describe('the side nav', () => {
     await stub(page, 'unverified');
     await page.goto('/');
     await expect(guildCard(page).getByTestId('nav-guild-door')).toHaveAttribute('href', GUILD_PATH);
+    // The guild's pages show under its door on the guild's own pages only.
+    await expect(guildCard(page).locator('[data-guild-page]')).toHaveCount(0);
+    await page.goto(GUILD_PATH);
     await expect(guildCard(page).locator('[data-guild-page="roster"]')).toHaveAttribute(
       'href',
       `${GUILD_PATH}#roster`,
@@ -121,7 +124,7 @@ test.describe('the side nav', () => {
 
   test('gives an officer the guild settings', async ({ page }) => {
     await stub(page, 'officer');
-    await page.goto('/');
+    await page.goto(GUILD_PATH);
     await expect(guildCard(page).locator('[data-guild-page="settings"]')).toHaveAttribute(
       'href',
       `${GUILD_PATH}#settings`,

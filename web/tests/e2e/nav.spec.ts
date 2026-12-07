@@ -5,7 +5,7 @@
 // opens the nav as a sheet. "Sign in" sits in the top bar on every page (top bar spec 2026-12-07).
 // The selector's own behaviours are in nav-selector.spec.ts; the bar's tools in topbar.spec.ts.
 import type { Page } from '@playwright/test';
-import { expect, test } from './support/test';
+import { GUILD_OVERVIEW_READS, apiUnreachable, expect, test } from './support/test';
 import { gotoHydrated } from './support/hydrated';
 import { OBNOXIOUS, armoryPointer, signInWith, signedOut, storePointer } from './support/selector';
 import { guildHref } from '../../src/lib/characters';
@@ -78,28 +78,34 @@ test.describe("the viewer's guild", () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
   const GUILD = { id: 1, region: 'us', ruleset: 'normal', name: 'OLYMPUS XXVII', verified: true };
+  const BASE = guildHref(GUILD.region, GUILD.ruleset, GUILD.name);
 
-  async function signedInWithGuild(page: Page, can: string[]): Promise<void> {
+  async function signedInWithGuild(page: Page, can: string[], path = '/guides'): Promise<void> {
     const line = { guild: { id: GUILD.id, name: GUILD.name, verified: true } };
     await signInWith(page, [{ ...OBNOXIOUS, ...line }], [{ ...GUILD, rank: 'Member', can }]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    // The guild's own page reads go unanswered: the nav is the subject here, not the page.
+    await apiUnreachable(page, `**/v1/guilds/${GUILD.region}/${GUILD.ruleset}/*`, ...GUILD_OVERVIEW_READS);
+    await page.goto(path);
   }
 
-  test("the guild's name opens its page and its pages follow under it; Settings is for officers", async ({
-    page,
-  }) => {
+  test("the guild's name opens its page; elsewhere its pages stay folded away", async ({ page }) => {
     await signedInWithGuild(page, []);
-    const base = guildHref(GUILD.region, GUILD.ruleset, GUILD.name);
     const guild = page.getByTestId('nav-guild');
-    await expect(guild.getByTestId('nav-guild-door')).toHaveAttribute('href', base);
+    await expect(guild.getByTestId('nav-guild-door')).toHaveAttribute('href', BASE);
     await expect(guild.getByTestId('nav-guild-door')).toContainText(GUILD.name);
-    await expect(guild.locator('[data-guild-page="roster"]')).toHaveAttribute('href', `${base}#roster`);
+    await expect(guild.locator('[data-guild-page]')).toHaveCount(0);
+  });
+
+  test("on the guild's page its pages follow under it; Settings is for officers", async ({ page }) => {
+    await signedInWithGuild(page, [], BASE);
+    const guild = page.getByTestId('nav-guild');
+    await expect(guild.locator('[data-guild-page="roster"]')).toHaveAttribute('href', `${BASE}#roster`);
     await expect(guild.locator('[data-guild-page="settings"]')).toHaveCount(0);
   });
 
   test('an officer also gets Settings', async ({ page }) => {
-    await signedInWithGuild(page, ['approve', 'remove', 'settings', 'award']);
+    await signedInWithGuild(page, ['approve', 'remove', 'settings', 'award'], BASE);
     await expect(page.getByTestId('nav-guild').locator('[data-guild-page="settings"]')).toBeVisible();
   });
 
