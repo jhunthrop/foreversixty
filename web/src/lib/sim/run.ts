@@ -10,6 +10,7 @@
 // Every failure a player can cause or see becomes one of two SimRunErrors: a stop they
 // asked for, or an engine that could not run this character.
 import { simCopy } from './copy';
+import { reportEngineCrash, type CrashReporter } from './crash-report';
 import { combineEstimate, EMPTY_ESTIMATE, type ShardProgress } from './estimate';
 import { relativeError } from './precision';
 import type {
@@ -117,6 +118,7 @@ export function runSim(
   input: RunInput,
   onUpdate: (update: RunUpdate) => void,
   now: () => number = () => Date.now(),
+  reportCrash: CrashReporter = reportEngineCrash,
 ): RunHandle {
   const callbackId = nextCallbackId();
   const total = input.iterations;
@@ -198,12 +200,11 @@ export function runSim(
   }
 
   const result = execute().catch((cause: unknown) => {
-    throw new SimRunError(
-      cancelled ? simCopy.stopped : simCopy.failed,
-      cancelled,
-      cancelled ? '' : detailOf(cause),
-      { cause },
-    );
+    const detail = cancelled ? '' : detailOf(cause);
+    // A panic is sent to the API (crash-report.ts) so the next one names itself; every
+    // other failure already says what to change, and a stop is not a failure.
+    if (!cancelled) reportCrash(detail, { spec: input.spec, preset: input.preset });
+    throw new SimRunError(cancelled ? simCopy.stopped : simCopy.failed, cancelled, detail, { cause });
   });
 
   return {

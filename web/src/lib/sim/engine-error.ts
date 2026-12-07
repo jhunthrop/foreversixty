@@ -28,6 +28,11 @@ const UNSUPPORTED_SPEC = /unsupported spec: "([^"]*)"/;
 /** The adapter's own wrapper around a recovered panic, or the dump that follows it. */
 const ENGINE_PANIC = /runtime error:|Stack Trace:|goroutine \d+ \[/;
 
+/** True when the engine's failure text is a recovered Go panic, not words meant for a player. */
+export function isEnginePanic(detail: string): boolean {
+  return ENGINE_PANIC.test(detail);
+}
+
 /**
  * The engine's raw failure text, or the honest sentence when it names an unsupported spec.
  * Everything else -- an unknown buff id, a duplicate summary row, a cancel, a plain network
@@ -38,7 +43,7 @@ const ENGINE_PANIC = /runtime error:|Stack Trace:|goroutine \d+ \[/;
 export function humaniseEngineError(detail: string): string {
   // A Go panic is not the engine's words to a player, it is a goroutine dump with the build
   // machine's own file paths in it. It is the second shape that is never shown verbatim.
-  if (ENGINE_PANIC.test(detail)) return simCopy.engineCrashed;
+  if (isEnginePanic(detail)) return simCopy.engineCrashed;
   const match = UNSUPPORTED_SPEC.exec(detail);
   return match === null ? detail : simCopy.engineUnsupportedSpec(specLabel(match[1]));
 }

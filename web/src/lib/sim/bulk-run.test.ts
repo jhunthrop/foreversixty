@@ -167,6 +167,20 @@ describe('runBulk', () => {
     p.terminate();
   });
 
+  it('reports an engine panic with the request’s spec and preset', async () => {
+    const panic = 'runtime error: invalid memory address or nil pointer dereference\nStack Trace:';
+    const engine = createFakeEngine({ tickMs: 0, ticks: 1, failWith: panic });
+    const p = createPool({ hardwareConcurrency: 2, spawn: () => createFakeWorker(engine) });
+    const report = vi.fn();
+    const request = { ...gearRequest(), preset: 'raid' as const };
+    await runBulk(p, request, () => {}, undefined, report).result.catch(() => null);
+    expect(report).toHaveBeenCalledWith(expect.stringContaining('runtime error:'), {
+      spec: request.spec,
+      preset: 'raid',
+    });
+    p.terminate();
+  });
+
   it('stamps the browser lane and the wall clock', async () => {
     const p = pool();
     const clock = vi.fn().mockReturnValueOnce(1000).mockReturnValue(4500);

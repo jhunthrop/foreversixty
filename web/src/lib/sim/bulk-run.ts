@@ -23,6 +23,7 @@
 // task 4): their answers are consumed as the discriminated values they already are, never
 // re-parsed as a second copy of JSON the pool parsed for us.
 import { bulkCopy, simCopy } from './copy';
+import { reportEngineCrash, type CrashReporter } from './crash-report';
 import {
   STAGES_BY_PRECISION,
   type BulkRequest,
@@ -33,7 +34,7 @@ import {
   type WeightsRequest,
 } from './bulk-types';
 import type { RequestValidationError } from './engine';
-import type { SimResult } from './types';
+import type { SimRequest, SimResult } from './types';
 import type { SimPool } from './worker';
 
 /** The planner refused: the list is bigger than the lane allows, and by this much. */
@@ -119,13 +120,16 @@ function detailOf(cause: unknown): string {
  * player asked for this, there is nothing to explain); anything else reads as
  * `bulkCopy.bulkFailed` with the engine's own words attached.
  */
-function toRunError(cancelled: boolean, cause: unknown): BulkRunError {
-  return new BulkRunError(
-    cancelled ? simCopy.stopped : bulkCopy.bulkFailed,
-    cancelled,
-    cancelled ? '' : detailOf(cause),
-    { cause },
-  );
+function toRunError(
+  cancelled: boolean,
+  cause: unknown,
+  request: SimRequest,
+  reportCrash: CrashReporter,
+): BulkRunError {
+  const detail = cancelled ? '' : detailOf(cause);
+  // A panic is sent to the API (crash-report.ts), the same as a plain run's (run.ts).
+  if (!cancelled) reportCrash(detail, { spec: request.spec, preset: request.preset });
+  return new BulkRunError(cancelled ? simCopy.stopped : bulkCopy.bulkFailed, cancelled, detail, { cause });
 }
 
 /**
@@ -201,6 +205,7 @@ export function runBulk(
   request: BulkRequest,
   onProgress: (progress: BulkProgress) => void,
   now: () => number = () => Date.now(),
+  reportCrash: CrashReporter = reportEngineCrash,
 ): BulkRunHandle {
   const callbackId = nextCallbackId();
   // `BulkSpec.precision` is `string` on the wire (types.ts mirrors the Go tag loosely);
@@ -293,7 +298,7 @@ export function runBulk(
 
   const result = execute().catch((cause: unknown) => {
     if (cause instanceof BulkCapError || cause instanceof BulkRunError) throw cause;
-    throw toRunError(canceller.cancelled(), cause);
+    throw toRunError(canceller.cancelled(), cause, request, reportCrash);
   });
 
   return {
@@ -312,6 +317,7 @@ export function runWeightsRun(
   request: WeightsRequest,
   onTick: (iterationsDone: number) => void,
   now: () => number = () => Date.now(),
+  reportCrash: CrashReporter = reportEngineCrash,
 ): BulkRunHandle {
   const callbackId = nextCallbackId();
   const canceller = createCanceller(pool, callbackId);
@@ -329,7 +335,7 @@ export function runWeightsRun(
       duration_ms: Math.round(now() - startedAt),
     };
   })().catch((cause: unknown) => {
-    throw toRunError(canceller.cancelled(), cause);
+    throw toRunError(canceller.cancelled(), cause, request, reportCrash);
   });
 
   return {

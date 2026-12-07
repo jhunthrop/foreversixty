@@ -21,6 +21,7 @@ import {
   fetchSpecs,
   listMySims,
   markSimSeen,
+  reportSimCrash,
   saveSim,
 } from './api';
 import { simCopy } from './copy';
@@ -273,6 +274,26 @@ describe('engine version', () => {
     );
     const sent = api.lastBody() as { request: { engine_version: string } };
     expect(sent.request.engine_version).toBe(ENGINE_VERSION);
+  });
+});
+
+describe('reportSimCrash', () => {
+  it('posts the report without credentials, so it carries no account', async () => {
+    const fetchSpy = vi.fn<GlobalFetch>(async () => envelope({ logged: true }, 202));
+    vi.stubGlobal('fetch', fetchSpy);
+    const report = {
+      spec: 'hunter-beast-mastery',
+      preset: 'bare' as const,
+      build: '1.60.1.71037',
+      engine_version: ENGINE_VERSION,
+      stack: ['runtime error: invalid memory address', 'Stack Trace:'],
+    };
+    await reportSimCrash(report, TEST_API);
+    const sent = fetchSpy.mock.calls[0][0] as Request;
+    expect(sent.url).toBe(`${TEST_API}/v1/sims/crashes`);
+    expect(sent.method).toBe('POST');
+    expect(sent.credentials).toBe('omit');
+    expect(await sent.json()).toEqual(report);
   });
 });
 

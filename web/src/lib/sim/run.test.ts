@@ -165,6 +165,34 @@ describe('runSim', () => {
     pool.terminate();
   });
 
+  it('reports an engine panic with what ran, so the next crash names itself', async () => {
+    const panic =
+      'adapter: the engine reported an error: No random suffix with id: 6\nStack Trace:\ngoroutine 9 [running]:';
+    const pool = createPool({
+      hardwareConcurrency: 1,
+      spawn: () => createFakeWorker(createFakeEngine({ tickMs: 0, failWith: panic })),
+    });
+    const report = vi.fn();
+    await runSim(pool, { ...input, preset: 'bare' }, () => {}, undefined, report).result.catch(() => null);
+    expect(report).toHaveBeenCalledWith(panic, { spec: 'warrior-fury', preset: 'bare' });
+    pool.terminate();
+  });
+
+  it('reports nothing for a run the player stopped', async () => {
+    vi.useFakeTimers();
+    const pool = createPool({ hardwareConcurrency: 2, spawn: () => fakeWorker(20) });
+    const report = vi.fn();
+    const handle = runSim(pool, input, () => {}, undefined, report);
+    const settled = handle.result.catch(() => null);
+    await vi.advanceTimersByTimeAsync(25);
+    handle.cancel();
+    await vi.advanceTimersByTimeAsync(200);
+    await settled;
+    expect(report).not.toHaveBeenCalled();
+    pool.terminate();
+    vi.useRealTimers();
+  });
+
   it('never asks for more shards than there are iterations', async () => {
     const pool = createPool({ hardwareConcurrency: 8, spawn: () => fakeWorker() });
     const result = await runSim(pool, { ...input, iterations: 3 }, () => {}).result;

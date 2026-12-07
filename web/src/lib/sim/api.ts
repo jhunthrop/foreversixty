@@ -13,6 +13,7 @@ import type { CharacterPath } from '../characters';
 import { invalidate, query } from '../data/query';
 import { API_BASE_URL } from '../planner/config';
 import type { BuildRecord } from '../planner/types';
+import type { CrashReport } from './crash-report';
 import { bulkCopy, simCopy } from './copy';
 import { landingCopy } from './landing-copy';
 import type { KindFilter } from './history';
@@ -111,6 +112,18 @@ export async function saveSim(
   // caller was last looking at.
   invalidate(`${apiBase}/v1/sims?mine=1`);
   return data.sim_id;
+}
+
+/**
+ * Logs a browser sim the engine panicked on (lib/sim/crash-report.ts). Sent without
+ * credentials: the report names what ran, never who ran it.
+ */
+export async function reportSimCrash(report: CrashReport, apiBase: string = API_BASE_URL): Promise<void> {
+  await requestEnvelope<{ logged: boolean }>('/v1/sims/crashes', apiBase, {
+    method: 'POST',
+    body: report,
+    credentials: 'omit',
+  });
 }
 
 export function fetchSim(simId: string, apiBase: string = API_BASE_URL): Promise<SimResult> {
