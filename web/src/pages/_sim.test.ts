@@ -128,14 +128,3 @@ describe('the shells', () => {
     expect(other).toContain('data-testid="sim-saved-skeleton"');
   });
 });
-
-// The server runs list now sits in the rail's Your sims (spec 2026-11-06-sim), which moves
-// nothing in the main column: no reserved box. The hint stays for the header's Premium door.
-describe('the server sims hint', () => {
-  it('the pre-paint script stamps data-server-sims from the cached /v1/me', async () => {
-    const html = await container.renderToString(Sim);
-    expect(html).toContain("root.dataset.serverSims = '1'");
-    expect(html).toContain('entitlements.server_sims === true');
-    expect(html).not.toContain('server-runs-shell-reserve');
-  });
-});

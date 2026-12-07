@@ -647,7 +647,7 @@ public struct Attendance: Codable, Sendable, Equatable {
     }
 }
 
-/// The caller's personal plan (Go auth.BillingView). The apps never show a purchase flow.
+/// The caller's personal plan (Go auth.BillingView). Never sent since 2026-12.
 public struct Billing: Codable, Sendable, Equatable {
     public let plan: String
     public let source: String
@@ -2342,18 +2342,29 @@ public struct DiscordOutcome: Codable, Sendable, Equatable {
     }
 }
 
-/// Every Premium feature pre-resolved for the caller (Go auth.EntitlementsView). A feature is available exactly when its flag is true.
+/// The feature flags app builds before the free release read (Go auth.EntitlementsView). Always true since 2026-12. Kept for app builds before the free release.
 public struct Entitlements: Codable, Sendable, Equatable {
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let serverSims: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let retention: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let multiCompare: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let history: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let notifications: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let officerViews: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let rosterCheck: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let logCoach: Bool
+    /// Always false until support levels ship.
     public let supporterMark: Bool
+    /// Always false since 2026-12.
     public let personalPortal: Bool
+    /// Never sent since 2026-12.
     public let billing: Billing?
 
     public init(
@@ -3489,7 +3500,9 @@ public struct GuildHomeVerify: Codable, Sendable, Equatable {
 public struct GuildHomeViewer: Codable, Sendable, Equatable {
     public let role: String
     public let verified: Bool
+    /// True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release.
     public let officerTools: Bool
+    /// True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release.
     public let raidGuildTools: Bool
     public let verify: GuildHomeVerify
     public let characterKey: String?

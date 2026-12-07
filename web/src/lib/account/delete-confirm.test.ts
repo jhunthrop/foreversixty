@@ -36,12 +36,15 @@ describe('confirmMatches (the server rule: BattleTag or "delete", trimmed, any c
 });
 
 describe('lineParts', () => {
-  it('splits the refund line around its link', () => {
-    const [refund] = accountPageCopy.deleteDialog.deleted;
-    expect(lineParts(refund)).toEqual({
-      before: 'Any Premium subscription is cancelled at once. There is no automatic refund; the ',
+  it('splits a line around its link', () => {
+    const line = {
+      text: 'Read the refund policy first.',
       link: { label: 'refund policy', href: '/refunds' },
-      after: ' applies.',
+    };
+    expect(lineParts(line)).toEqual({
+      before: 'Read the ',
+      link: { label: 'refund policy', href: '/refunds' },
+      after: ' first.',
     });
   });
 
@@ -54,9 +57,9 @@ describe('lineParts', () => {
 });
 
 describe('the dialog copy', () => {
-  it('lists five deleted and four kept lines, with no em dash', () => {
+  it('lists four deleted and four kept lines, with no em dash', () => {
     const d = accountPageCopy.deleteDialog;
-    expect(d.deleted).toHaveLength(5);
+    expect(d.deleted).toHaveLength(4);
     expect(d.kept).toHaveLength(4);
     expect(d.confirmLabel('Felsnap#1234')).toBe('Type Felsnap#1234 to confirm');
     expect(d.mismatch('delete')).toBe('Type delete to confirm.');

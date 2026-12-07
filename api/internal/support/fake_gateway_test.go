@@ -100,7 +100,9 @@ type fakeCreators struct {
 	refunds  []string
 }
 
-func (c *fakeCreators) CodeIsLive(_ context.Context, code string) (bool, error) { return c.live[code], nil }
+func (c *fakeCreators) CodeIsLive(_ context.Context, code string) (bool, error) {
+	return c.live[code], nil
+}
 
 func (c *fakeCreators) CodeRedeemed(_ context.Context, userID int64, code string) error {
 	c.mu.Lock()

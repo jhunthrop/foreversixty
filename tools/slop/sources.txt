@@ -14,8 +14,6 @@
 + api/internal/notify
 + api/internal/coach
 + api/internal/guilds
-+ api/internal/billing
-+ api/internal/billingmail
 + api/internal/digest
 + addon/ForeverSixty
 + companion/ui/copy.js

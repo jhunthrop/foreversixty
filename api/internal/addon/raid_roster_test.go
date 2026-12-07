@@ -28,9 +28,9 @@ func fixtureRoster(officer bool) guilds.AddonRaidRoster {
 	return guilds.AddonRaidRoster{
 		CharacterKey: contractCharacter, RaidID: 42, ZoneName: "Onyxia's Lair", Title: "Onyxia",
 		StartsAt: time.Date(2026, 12, 10, 2, 0, 0, 0, time.UTC), Size: &size, Officer: officer,
-		Counts: guilds.AddonRosterCounts{In: 10, Late: 2, Bench: 1, Out: 3, NotSigned: 16},
-		Coming: guilds.RoleCounts{Tanks: 2, Healers: 4, Melee: 2, Ranged: 4},
-		Wanted: &guilds.RoleCounts{Tanks: 2, Healers: 8, Melee: 10, Ranged: 20},
+		Counts:     guilds.AddonRosterCounts{In: 10, Late: 2, Bench: 1, Out: 3, NotSigned: 16},
+		Coming:     guilds.RoleCounts{Tanks: 2, Healers: 4, Melee: 2, Ranged: 4},
+		Wanted:     &guilds.RoleCounts{Tanks: 2, Healers: 8, Melee: 10, Ranged: 20},
 		JobsFilled: 1, Jobs: 2,
 		Members: []guilds.AddonRosterMember{
 			{Name: "Thornhide", Class: "warrior", Answer: "in", Group: "tank"},

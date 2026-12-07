@@ -17,7 +17,9 @@ func (f *fakeSupport) Thanks(_ context.Context, _ []string, since time.Time) ([]
 	return f.thanks, nil
 }
 
-func (f *fakeSupport) Rosters(context.Context, []string) ([]SupportRoster, error) { return f.rosters, nil }
+func (f *fakeSupport) Rosters(context.Context, []string) ([]SupportRoster, error) {
+	return f.rosters, nil
+}
 
 func TestSupportMessagesAreFlatAndAddressed(t *testing.T) {
 	now := time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC)
