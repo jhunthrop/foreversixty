@@ -1,0 +1,342 @@
+/* web/src/components/ui/bar-popover.css
+   ui/BarPopover's box and the parts every top bar panel shares (spec 2026-12-07-top-bar.md
+   section 5): the overlay surface from ui/overlay.css, placed 8 px under the bar (`--top-h`), its
+   list scrolling inside at most min(520px, 100vh - 140px); below 1024 the full-height sheet under
+   the bar. The parts: the head (a Marcellus 20/24 cream title and a right-hand action), the list's
+   rows with the one unread signal (the 3 px accent bar on the left edge, the title in white 700),
+   the muted group label, the one-line state and the foot. Imported by global.css: the panels mount
+   only on a press, so a scoped style would never reach the built CSS. */
+
+@layer components {
+  .bar-popover {
+    position: fixed;
+    z-index: 60;
+    top: calc(var(--top-h) + 8px);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--top-h) - 24px);
+    color: var(--color-text);
+    text-align: left;
+  }
+  .bar-popover.is-sheet {
+    top: var(--top-h);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    max-height: none;
+    border-radius: 0;
+    border-inline: 0;
+    border-bottom: 0;
+    box-shadow: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bar-pop-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 12px 16px 8px;
+  }
+  .bar-pop-title {
+    margin: 0;
+    font: 400 20px/24px var(--font-title);
+    letter-spacing: -0.015em;
+    color: var(--color-cream);
+  }
+  .bar-pop-title:focus {
+    outline: none;
+  }
+  .bar-pop-title:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  .bar-pop-action {
+    margin-left: auto;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    font: 600 14px var(--font-body);
+    color: var(--color-gold);
+  }
+  .bar-pop-action:hover {
+    color: var(--color-gold-hover);
+  }
+  .bar-pop-list {
+    flex: 1 1 auto;
+    max-height: min(520px, 100vh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .bar-popover.is-sheet .bar-pop-list {
+    max-height: none;
+  }
+  .bar-pop-label {
+    padding: 10px 16px 4px;
+    font: 600 12px/16px var(--font-body);
+    color: var(--color-muted);
+  }
+  .bar-pop-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+    min-height: 44px;
+    padding: 11px 16px;
+    border-top: 1px solid var(--color-line-soft);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .bar-pop-label + .bar-pop-row,
+  .bar-pop-row:first-child {
+    border-top: 0;
+  }
+  .bar-pop-row:hover,
+  .bar-pop-row:focus-visible {
+    background: var(--color-hover);
+    color: var(--color-text);
+  }
+  .bar-pop-row:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: -2px;
+  }
+  .bar-pop-row.is-unread::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--color-accent);
+  }
+  .bar-pop-row.is-pinned {
+    background: rgb(0 0 0 / 0.18);
+  }
+  .bar-pop-row-title {
+    display: block;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .bar-pop-row.is-unread .bar-pop-row-title {
+    font-weight: 700;
+    color: var(--color-strong);
+  }
+  .bar-pop-row-body {
+    display: block;
+    margin-top: 1px;
+    font-size: 13.5px;
+    line-height: 19px;
+    color: var(--color-muted);
+  }
+  .bar-pop-one {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bar-pop-row-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 12.5px;
+    line-height: 20px;
+    color: var(--color-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-pop-line {
+    padding: 14px 16px 16px;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .bar-pop-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--color-line-soft);
+    font-size: 14px;
+  }
+  .bar-pop-skel {
+    display: grid;
+    grid-template-columns: 36px 1fr 56px;
+    gap: 12px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--color-line-soft);
+  }
+  .bar-pop-skel i {
+    display: block;
+    border-radius: var(--radius-icon);
+    background: var(--color-hover);
+  }
+  /* The 18 px count pill: the nav's Applications pill, ringed in the bar's ground when it sits on
+     an icon. */
+  .bar-pill {
+    display: inline-block;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--color-warn);
+    color: var(--color-strong);
+    font: 700 11.5px/18px var(--font-body);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-pop-tabs {
+    padding: 0 10px;
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  .bar-pop-row-more {
+    display: block;
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+  .bar-pop-state {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .bar-pop-state[data-tone='in'],
+  .bar-pop-figure,
+  .bar-pop-status[data-tone='gain'] {
+    font-weight: 700;
+    color: var(--color-gain);
+  }
+  .bar-pop-state[data-tone='answer'] {
+    color: var(--color-gold);
+  }
+  .bar-pop-status {
+    font-size: 12.5px;
+    line-height: 16px;
+    color: var(--color-muted);
+  }
+  .bar-pop-older {
+    display: flex;
+    justify-content: center;
+    padding: 4px 16px 12px;
+  }
+  .bar-pop-link {
+    font-weight: 600;
+    color: var(--color-gold);
+    text-decoration: none;
+  }
+  .bar-pop-link:hover {
+    color: var(--color-gold-hover);
+  }
+  /* "Hide from the bar": the secondary text at full contrast, never a disabled grey (ux r2). */
+  .bar-pop-quiet {
+    border: 0;
+    background: none;
+    padding: 4px 0;
+    font: 600 14px var(--font-body);
+    color: var(--color-text);
+  }
+  .bar-pop-quiet:hover {
+    color: var(--color-strong);
+  }
+  /* A guild's name in a row: the guild voice (Marcellus, cream). */
+  .bar-pop-guild {
+    font: 400 15px var(--font-title);
+    color: var(--color-cream);
+  }
+  /* The phone sheet's head: the two tabs, full width, under the bar. */
+  .bar-pop-sheet-head {
+    padding-top: 4px;
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  /* --------------------------------------------------------------- the Boost popover */
+  /* The empty level ring for a guild at level 0 (the badge's place; 26 in the bar, 48 here). */
+  .boost-ring {
+    display: inline-block;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35);
+  }
+  .boost-ring-lg {
+    width: 48px;
+    height: 48px;
+    box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.3);
+  }
+  .boost-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px 12px;
+  }
+  .boost-head .bar-pop-title {
+    font: 400 20px var(--font-title);
+    color: var(--color-cream);
+  }
+  .boost-line {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .boost-track {
+    position: relative;
+    height: 8px;
+    margin: 4px 16px 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-raised);
+  }
+  .boost-track i {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+  }
+  .boost-track u {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--color-bg);
+  }
+  .boost-ticks {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 16px 0;
+    font-size: 11.5px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .boost-next {
+    margin: 12px 16px 0;
+    font-size: 14px;
+    color: var(--color-text);
+  }
+  .boost-next b {
+    color: var(--color-strong);
+  }
+  .boost-perks {
+    margin: 4px 16px 0;
+    padding-left: 18px;
+    list-style: disc;
+    font-size: 13.5px;
+    line-height: 20px;
+    color: var(--color-text);
+  }
+  .boost-by {
+    margin: 12px 16px 0;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .boost-mine,
+  .boost-buy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 16px 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line-soft);
+    font-size: 14px;
+    color: var(--color-text);
+  }
+  .boost-buy span {
+    color: var(--color-muted);
+  }
+}

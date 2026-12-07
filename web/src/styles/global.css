@@ -4,6 +4,7 @@
 @import '../components/ui/panel.css';
 @import '../components/ui/band.css';
 @import '../components/ui/overlay.css';
+@import '../components/ui/bar-popover.css';
 @import './nav.css';
 @import './shell.css';
 @import './typeahead.css';
