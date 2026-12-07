@@ -75,7 +75,7 @@ Level III (10 boosts): crowned badge (`boost-3`) and lead card (`.ui-lead` with 
 - Recruiting card gains play style, loot rules, language and structured raid days and hours (nights stay as display text derived from the structure).
 - Looking for guild: a player marks a character as looking, with role, spec, availability, a note and optional stream link. A page lists them with filters and a Live now strip for those streaming. Opt-in only; a player can switch it off and the listing disappears.
 - Applications gain a message thread between applicant and officers, mirrored to the recruiting Discord channel.
-- Live now (owner 2026-12-06: real Twitch and YouTube integration, in this pass). See the next section.
+- Live now: designed below, but deferred (owner 2026-12-06: leave it as mocked for now). Plan 5 ships Looking for guild without the strip or live markers.
 - Reply speed: median time from application to decision over 90 days, shown on the card.
 - Sign-ups gain Maybe: Going, Late, Bench, Maybe, Can't, on web, bot and addon.
 
@@ -100,7 +100,7 @@ Where it shows:
 
 Setup the owner does: create the Twitch developer application (client id and secret) and a YouTube Data API v3 key in the foreversixty Google project; both go into Secret Manager as `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `YOUTUBE_API_KEY`. The API fails at startup with a clear message if live status is switched on without them, and the feature has a server switch.
 
-Ships with plan 5 (Looking for guild), as its own task group.
+Deferred: stays in the mock only until the owner asks for it; it becomes its own plan after plan 7.
 
 ### Billing today, creators, comps (owner 2026-12-06)
 - Stripe holds no subscriptions, active or ever. Nothing to migrate or refund: the Premium, Guild and Raid guild products, prices, seats, trials, trial reminders, plan transfer and checkout are deleted outright, in plan 1.
