@@ -43,9 +43,14 @@ func (s *Service) getApplicationThread(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	t, err := s.ApplicationThread(r.Context(), guildID, appID, auth.ActorFrom(r.Context()).UserID)
+	uid := auth.ActorFrom(r.Context()).UserID
+	t, err := s.ApplicationThread(r.Context(), guildID, appID, uid)
 	if s.writeThreadError(w, r, "application_thread", err) {
 		return
+	}
+	// Reading the thread reads it in the Messages panel too; a failed mark never fails the read.
+	if err := s.markThreadRead(r.Context(), uid, appID); err != nil {
+		s.logger().Warn("guilds", "op", "application_thread_read", "application_id", appID, "err", err)
 	}
 	httpx.CachePrivateNoStore(w)
 	httpx.WriteOK(w, r, http.StatusOK, t)

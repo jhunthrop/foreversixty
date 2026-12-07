@@ -21,10 +21,15 @@ func producerDeps() server.Deps {
 	return server.Deps{Guilds: &guilds.Service{}, Addon: &addon.Service{}}
 }
 
+// Without the flag the web's bell still reads the Activity inbox; the notification choices, push
+// tokens and app sign-ups stay dark.
 func TestWireEventsIsDarkWithoutTheFlag(t *testing.T) {
 	deps := producerDeps()
 	wireEvents(context.Background(), config.Config{}, nil, &deps, slog.Default())
-	if deps.Notifications != nil || deps.PushTokens != nil || deps.Guilds.AppSignups || deps.Guilds.Events != nil {
+	if deps.Notifications == nil || deps.Notifications.Activity == nil || deps.Guilds.Inbox == nil {
+		t.Fatal("the Activity inbox is not mounted for the web")
+	}
+	if deps.Notifications.Store != nil || deps.PushTokens != nil || deps.Guilds.AppSignups || deps.Guilds.Events != nil {
 		t.Fatalf("lit without the flag: %+v", deps)
 	}
 }
@@ -33,7 +38,7 @@ func TestWireEventsMountsTheRoutesWithTheFlag(t *testing.T) {
 	deps := producerDeps()
 	cfg := config.Config{Push: config.PushConfig{Enabled: true}}
 	wireEvents(context.Background(), cfg, nil, &deps, slog.Default())
-	if deps.Notifications == nil || deps.PushTokens == nil || !deps.Guilds.AppSignups {
+	if deps.Notifications == nil || deps.Notifications.Store == nil || deps.PushTokens == nil || !deps.Guilds.AppSignups {
 		t.Fatal("the flag did not mount the routes")
 	}
 	// No sender keys and no Discord: no channel, so no producer publishes.
