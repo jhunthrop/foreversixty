@@ -50,7 +50,7 @@ sources:
 ### Strengths
 
 - Barrage, Mortal Shots and Ranged Weapon Specialization all boost Aimed Shot and Multi-Shot, the shots on your shared cooldown
-- No pet to keep alive in a raid: Lone Wolf puts 20% on everything you do instead
+- No pet to keep alive in a raid: Lone Wolf puts 15% on everything you do instead
 - Improved Tracking adds 5% damage against most raid bosses, whenever you track the boss's type
 - Careful Aim turns Intellect into attack power
 
@@ -62,7 +62,7 @@ sources:
 ### In a raid
 
 - **Role:** Ranged physical DPS
-- **Brings:** Heart of the Lion (10% stats and a flat attack power bonus for everyone near you), Trueshot Aura (100 ranged attack power at 60 for your party and raid), Hunter's Mark on the boss
+- **Brings:** Heart of the Lion (10% stats and a flat attack power bonus for everyone near you), Trueshot Aura (90 ranged attack power at 60 for your party and raid), Hunter's Mark on the boss
 
 ## Talents and builds
 
@@ -76,7 +76,7 @@ There are two builds. You level with the pet: thirty-one points in Marksmanship 
 - **Efficiency** (5 points): 15% off every shot, so you reach the end of a long fight still shooting
 - **Deadly Aspects** (5 points): auto shots under Aspect of the Hawk have a 10% chance to speed your ranged attacks by 30% for 12 seconds
 - **Improved Tracking** (5 points): 5% more damage against the creature type you are tracking
-- **Lone Wolf** (1 point, raid build): 20% more damage with every attack while no pet is out, in the raid build
+- **Lone Wolf** (1 point, raid build): 15% more damage with every attack while no pet is out, in the raid build
 - **Improved Stings** (2 points, raid build): 13% more Serpent Sting damage
 - **Surefooted** (3 points, raid build): 3% hit in the raid build
 - **Sniper Shot** (1 point, raid build): weapon damage plus 590 at rank 3 on a 4 second cast and its own 15 second cooldown, the hardest hit you have
@@ -85,7 +85,7 @@ There are two builds. You level with the pet: thirty-one points in Marksmanship 
 
 Improved Tracking only works while you track the target's type, and Track covers Beasts, Demons, Dragonkin, Elementals, Giants, Humanoids and Undead. Most raid bosses are one of those; the boss's tooltip names its type, and on a boss of any other type the talent does nothing. Set it before the pull, and swap on trash with mixed types.
 
-In a raid the pet does less than Lone Wolf. Forever's pets copy only a tenth of your attack power and take no stat buffs from other players, so the 20% on everything you do is worth more than the cat with Unleashed Fury behind it. Survivalist is the way to Surefooted. While leveling, keep the pet: it holds what you pull.
+In a raid the pet is worth no more than Lone Wolf. Forever's pets copy only a tenth of your attack power and take no stat buffs from other players, so the cat gains you nothing over 15% on everything you do, and Lone Wolf also spares you a pet that dies to a cleave, Mend Pet and a Growl that pulls the boss off your tank. Survivalist is the way to Surefooted. While leveling, keep the pet: it holds what you pull.
 
 ## Rotation and priority
 
@@ -100,13 +100,13 @@ In a raid the pet does less than Lone Wolf. Forever's pets copy only a tenth of 
 - Stay outside 8 yards. Inside it you cannot shoot at all.
 - On a movement phase, fire Arcane Shot and Multi-Shot on the run while the mana holds, and plant your feet the moment you can.
 
-**Mana.** Keep Serpent Sting rolling and refresh it only as it runs out, and fill the gaps with Arcane Shot. Both carry your ranged attack power in Forever. When the mana runs low, Multi-Shot goes first; keep Sniper Shot and Arcane Shot going and the sting rolling to the end, since the sting is the best damage for its mana you have and Arcane Shot is next. Drink a Major Mana Potion before you need it.
+**Mana.** Keep Serpent Sting rolling and refresh it only as it runs out, and fill the gaps with Arcane Shot. Both carry your ranged attack power in Forever. When the mana runs low, Multi-Shot goes first; keep Sniper Shot and Arcane Shot going and the sting rolling to the end, since the sting is the best damage for its mana you have. Drink a Major Mana Potion before you need it.
 
 **The pet.** Level with a cat and train it the top ranks of Claw, Bite and Growl as you go. In a raid with the raid build, leave it dismissed. If you raid with the leveling build instead, turn off Growl (right-click it on the pet bar) and send the cat to the boss's back.
 
 **Threat.** Feign Death when you get close to the tank's threat, not after the boss turns. It can be resisted: if it says Resisted, you still have all your threat.
 
-**Trash.** Multi-Shot hits three targets. Volley is a mana-heavy channel, worth it only on a big pack that lives through it. Lay Freezing Trap before the pull. Explosive Trap under a pack the tank is holding hits everything within 10 yards, and at 60 it costs even more than Volley, so save it for the same big packs.
+**Trash.** Multi-Shot hits three targets. Volley is a mana-heavy channel on a 30 second cooldown, worth it only on a big pack that lives through it. Lay Freezing Trap before the pull. Explosive Trap under a pack the tank is holding hits everything within 10 yards, and at 60 it costs even more than Volley, so save it for the same big packs.
 
 **Utility.** Tranquilizing Shot (bought from your trainer at 60, so you do not wait on Lucifron's tome) removes a boss's frenzy, and on a frenzying boss it is a raid job that someone is assigned to: if it is you, it comes before any damage. Distracting Shot puts a big lump of threat on a loose add, enough to pull it off a healer and onto you. Bring it to your tank and let him take it from you. Freezing Trap takes care of anything loose in the back line.
 

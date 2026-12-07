@@ -63,7 +63,7 @@ sources:
 ### In a raid
 
 - **Role:** Ranged physical DPS with a pet
-- **Brings:** Heart of the Lion (10% stats and a flat attack power bonus for everyone near you), Trueshot Aura (100 ranged attack power at 60 for your party and raid), Hunter's Mark on the boss
+- **Brings:** Heart of the Lion (10% stats and a flat attack power bonus for everyone near you), Trueshot Aura (90 ranged attack power at 60 for your party and raid), Hunter's Mark on the boss
 
 ## Talents and builds
 
@@ -102,7 +102,7 @@ The raid build moves two points out of Efficiency and the four in Improved Track
 
 **Threat.** A Beast Mastery hunter with Bestial Wrath up can pass a fresh tank in the opening seconds. Watch your threat and Feign Death before you reach the tank, not after the boss turns. Feign Death can be resisted: if it says Resisted, you still have all your threat. The pet keeps its own threat, which is fine, since it sits behind the boss.
 
-**Trash.** Multi-Shot hits three targets and is your AoE on most packs. Volley is a mana-heavy channel, worth it only on a big pack that lives through it. Lay Freezing Trap before the pull; any damage breaks it. Explosive Trap under a pack the tank is holding hits everything within 10 yards, and at 60 it costs even more than Volley, so save it for the same big packs.
+**Trash.** Multi-Shot hits three targets and is your AoE on most packs. Volley is a mana-heavy channel on a 30 second cooldown, worth it only on a big pack that lives through it. Lay Freezing Trap before the pull; any damage breaks it. Explosive Trap under a pack the tank is holding hits everything within 10 yards, and at 60 it costs even more than Volley, so save it for the same big packs.
 
 **Utility.** Tranquilizing Shot (bought from your trainer at 60, so you do not wait on Lucifron's tome) removes a boss's frenzy, and on a frenzying boss it is a raid job that someone is assigned to: if it is you, it comes before any damage. Distracting Shot puts a big lump of threat on a loose add, enough to pull it off a healer and onto you. Bring it to your tank and let him take it from you. Freezing Trap takes care of anything loose in the back line.
 

@@ -30,7 +30,7 @@ This is the best Marksmanship Hunter on Forever. Marksmanship's damage is your o
 - Keep Serpent Sting rolling and refresh it only as it runs out, and fill the gaps with Arcane Shot.
 - Arcane Shot to fill a gap; from eighteen, only with the shared cooldown over a global away or under a quarter mana.
 - Feign Death from thirty, before you reach the tank's threat, not after the boss turns. If it says Resisted, you still have all your threat.
-- Volley from forty is a mana-heavy channel, worth it only on a big pack that lives through it.
+- Volley from forty is a mana-heavy channel on a thirty second cooldown, worth it only on a big pack that lives through it.
 - Freezing Trap from twenty is your crowd control, laid before the pull.
 - Explosive Trap from thirty-four under a pack the tank is holding hits everything within ten yards. At sixty it costs more than Volley, so save it for the same big packs.
 - Tranquilizing Shot removes a boss's frenzy, and on a frenzying boss it is a raid job that someone is assigned to: if it is you, it comes before any damage.

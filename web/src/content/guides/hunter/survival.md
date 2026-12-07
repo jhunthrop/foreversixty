@@ -48,7 +48,7 @@ sources:
 
 ### Strengths
 
-- Lone Wolf's 20% damage on every attack, with no pet to keep alive
+- Lone Wolf's 15% damage on every attack, with no pet to keep alive
 - Expose Prey opens Mongoose Bite off your own hits on a marked target, so it fires even on a boss that never swings at you
 - Resourcefulness takes 60% off Raptor Strike, Mongoose Bite, Strider Kick, Wing Clip and your traps, so your mana goes a long way
 - Rapid Fire speeds your melee swings

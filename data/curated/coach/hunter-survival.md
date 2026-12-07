@@ -25,7 +25,7 @@ This is the best Survival Hunter on Forever. Survival is a melee spec in Forever
 - Raptor Strike on every swing it is ready. At twenty-six to twenty-nine, forty to fifty-two and fifty-six to fifty-nine an older rank does nearly the same for less mana; the guide's rank list gives the rank for each level and race, a rank lower on a Horde character. Lacerate costs full price, so the mana goes there and into traps.
 - Mongoose Bite the moment it lights up after a dodge. From thirty-five, Expose Prey also opens it off your hits on a marked target.
 - Lacerate from thirty whenever its bleed has fallen off.
-- Strider Kick from thirty on its own short cooldown, ahead of Immolation Trap.
+- Strider Kick from thirty on its eight second cooldown, ahead of Immolation Trap.
 - Immolation Trap on cooldown.
 - Wing Clip only with a Windfury Totem in the group, on a global with nothing else ready. Without the totem it loses damage.
 - Rapid Fire from twenty-six on the pull with your trinkets. Add Elune's Light, Blood Fury or Berserking if your race has one.
