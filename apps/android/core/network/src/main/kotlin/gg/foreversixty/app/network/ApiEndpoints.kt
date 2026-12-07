@@ -327,11 +327,11 @@ object ApiEndpoints {
     fun updateNotificationSettings(body: NotificationsPatch): Endpoint<NotificationSettings> =
         Endpoint(HttpMethod.Patch, "/v1/me/notifications", NotificationSettings.serializer(), body = ApiJson.encodeToString(NotificationsPatch.serializer(), body))
 
-    /** GET /v1/me/activity: The player's Activity inbox (dark, APP_NOTIFICATIONS_ENABLED) */
+    /** GET /v1/me/activity: The player's Activity inbox */
     fun getActivity(group: String? = null, before: Long? = null, limit: Int? = null): Endpoint<ActivityPage> =
         Endpoint(HttpMethod.Get, "/v1/me/activity", ActivityPage.serializer(), query = listOfNotNull(group?.let { "group" to it }, before?.let { "before" to it.toString() }, limit?.let { "limit" to it.toString() }))
 
-    /** POST /v1/me/activity/read: Mark the player's Activity read through a row (dark, APP_NOTIFICATIONS_ENABLED) */
+    /** POST /v1/me/activity/read: Mark the player's Activity read through a row */
     fun markActivityRead(body: ActivityReadRequest): Endpoint<ActivityUnread> =
         Endpoint(HttpMethod.Post, "/v1/me/activity/read", ActivityUnread.serializer(), body = ApiJson.encodeToString(ActivityReadRequest.serializer(), body))
 

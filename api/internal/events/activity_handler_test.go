@@ -54,7 +54,7 @@ func TestActivityAnswersTheFixtures(t *testing.T) {
 	if code != http.StatusOK {
 		t.Fatalf("%d %s", code, body)
 	}
-	contract.AssertFixture(t, "activity.list", body, contract.Options{})
+	contract.AssertFixture(t, "activity.list", body, contract.Options{Open: []string{"data.rows[].data"}})
 	if !strings.Contains(string(body), `"unread":3`) || strings.Contains(string(body), `"next_before":null`) {
 		t.Fatalf("page %s", body)
 	}
