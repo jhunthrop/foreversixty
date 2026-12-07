@@ -33,6 +33,7 @@
     gaps = null,
     median = null,
     now = new Date(),
+    focused = false,
     onVote,
     onDecide,
   }: {
@@ -46,6 +47,8 @@
     /** The guild's median item level; null leaves the delta off. */
     median?: number | null;
     now?: Date;
+    /** Opened from a link (`?app={id}`): the thread starts open and the row scrolls into view. */
+    focused?: boolean;
     onVote: (vote: ApplicationVote | null) => void;
     onDecide: (decision: 'accept' | 'decline') => void;
   } = $props();
@@ -55,9 +58,20 @@
   const fill = $derived(seatFill(character, gaps));
   const facts = $derived(sheetFacts(application.sheet));
   let threadOpen = $state(false);
+  let block: HTMLDivElement | undefined = $state();
+  $effect(() => {
+    if (!focused) return;
+    threadOpen = true;
+    block?.scrollIntoView({ block: 'start' });
+  });
 </script>
 
-<div class="last:border-b-0 [&>.ui-row]:border-b-0" data-testid={`guild-application-block-${application.id}`}>
+<div
+  class="last:border-b-0 [&>.ui-row]:border-b-0"
+  data-testid={`guild-application-block-${application.id}`}
+  data-focused={focused ? '' : undefined}
+  bind:this={block}
+>
   <Row
     title={character.name}
     titleTone={classTone(character.class ?? '')}

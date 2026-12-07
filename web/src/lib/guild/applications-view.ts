@@ -23,6 +23,17 @@ import type { LootRule, PlayStyle, RecruitSlot } from './directory';
 
 const SEP = ' · ';
 
+/** The query parameter that opens one application (the bell's and Messages' links, top bar spec 9). */
+export const APPLICATION_PARAM = 'app';
+
+/** `?app=31` reads 31; anything else (missing, not a positive whole number) reads null. */
+export function focusedApplication(search: string): number | null {
+  const raw = new URLSearchParams(search).get(APPLICATION_PARAM);
+  if (raw === null || !/^\d+$/.test(raw)) return null;
+  const id = Number(raw);
+  return id > 0 ? id : null;
+}
+
 /** "465 HPS": the kill's figure with its unit. */
 export function killFigure(parse: Pick<ApplicantBestParse, 'metric' | 'value'>): string {
   return `${outputFigure(parse.value)} ${outputUnit(parse.metric)}`;

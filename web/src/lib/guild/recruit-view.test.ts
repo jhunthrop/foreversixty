@@ -15,6 +15,7 @@ import {
   decisionTitle,
   discordLines,
   draftOf,
+  focusedApplication,
   patchOf,
   roleIdError,
   specOptions,
@@ -360,5 +361,16 @@ describe('the member profile', () => {
     );
     expect(noteSub(profile.notes![0], TZ)).toBe('Kraggor · Sat 5 Dec');
     expect(noteSub({ ...profile.notes![0], author: null }, TZ)).toBe('An officer · Sat 5 Dec');
+  });
+});
+
+describe('focusedApplication (?app={id}, top bar spec 9)', () => {
+  it('reads a positive whole id and nothing else', () => {
+    expect(focusedApplication('?app=31')).toBe(31);
+    expect(focusedApplication('?tab=x&app=7')).toBe(7);
+    expect(focusedApplication('')).toBeNull();
+    expect(focusedApplication('?app=0')).toBeNull();
+    expect(focusedApplication('?app=3x')).toBeNull();
+    expect(focusedApplication('?app=-2')).toBeNull();
   });
 });

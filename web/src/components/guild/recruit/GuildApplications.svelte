@@ -10,7 +10,12 @@
   import { untrack } from 'svelte';
   import { guildHref, guildRecruitHref, rulesetLabel, type CharacterPath } from '../../../lib/characters';
   import { bandFacts } from '../../../lib/guild/fact-line';
-  import { decisionTitle, discordLines, splitApplications } from '../../../lib/guild/applications-view';
+  import {
+    decisionTitle,
+    discordLines,
+    focusedApplication,
+    splitApplications,
+  } from '../../../lib/guild/applications-view';
   import { ApplicationsPage } from '../../../lib/guild/applications-page.svelte';
   import { liveApplicationsDeps } from '../../../lib/guild/guild-view-deps';
   import { fetchGuildHome } from '../../../lib/guild/api';
@@ -45,6 +50,8 @@
   const guildPath = $derived(guildHref(path.region, path.ruleset, guildName || path.slug));
   const split = $derived(p.list === null ? null : splitApplications(p.list));
   const decided = $derived(p.lastDecision);
+  /** `?app={id}`: the application the bell or Messages opened, its thread open and scrolled to. */
+  const focused = typeof window === 'undefined' ? null : focusedApplication(window.location.search);
 
   /** The next raid's seats against its comp target, and its start; null until read (or none planned). */
   let gaps = $state<readonly CompGapRow[] | null>(null);
@@ -183,6 +190,7 @@
                   {median}
                   {application}
                   guildId={context.guild.id}
+                  focused={focused === application.id}
                   busy={p.busyId === application.id}
                   error={p.rowError?.id === application.id ? p.rowError.text : ''}
                   onVote={(vote) => void p.vote(application.id, vote)}
