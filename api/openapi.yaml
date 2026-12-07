@@ -1488,6 +1488,7 @@ components:
         level: { type: integer, description: Effective level 0 to 3 (the higher of earned and override) }
         boosts: { type: integer, description: Counted boosts (active and past_due) }
         override: { type: integer, nullable: true }
+        supporter_role_id: { type: string, nullable: true, description: The Discord Supporter role (PUT .../support/discord-role sets it) }
         next:
           type: object
           nullable: true

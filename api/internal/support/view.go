@@ -23,17 +23,19 @@ type Mine struct {
 // View is GET /v1/guilds/{id}/support: the guild's level and boosts, the next level, the
 // counted supporters, the viewer's own support, and the numbers and perks from support.json.
 type View struct {
-	Level      int                 `json:"level"`
-	Boosts     int                 `json:"boosts"`
-	Override   *int                `json:"override"`
-	Next       *Next               `json:"next"`
-	Supporters []Supporter         `json:"supporters"`
-	Mine       *Mine               `json:"mine"`
-	PriceCents int                 `json:"price_cents"`
-	Currency   string              `json:"currency"`
-	MaxBoosts  int                 `json:"max_boosts"`
-	Levels     []Threshold         `json:"levels"`
-	Perks      map[string][]string `json:"perks"`
+	Level    int  `json:"level"`
+	Boosts   int  `json:"boosts"`
+	Override *int `json:"override"`
+	// SupporterRoleID is the guild's Discord Supporter role, null with none set.
+	SupporterRoleID *string             `json:"supporter_role_id"`
+	Next            *Next               `json:"next"`
+	Supporters      []Supporter         `json:"supporters"`
+	Mine            *Mine               `json:"mine"`
+	PriceCents      int                 `json:"price_cents"`
+	Currency        string              `json:"currency"`
+	MaxBoosts       int                 `json:"max_boosts"`
+	Levels          []Threshold         `json:"levels"`
+	Perks           map[string][]string `json:"perks"`
 }
 
 // View reads the guild's support for viewerID (0: signed out); ok is false for no such guild.
@@ -47,7 +49,7 @@ func (s *Service) View(ctx context.Context, guildID, viewerID int64) (View, bool
 		return View{}, false, err
 	}
 	v := View{
-		Level: g.Level, Boosts: g.Boosts, Override: g.Override, Supporters: supporters,
+		Level: g.Level, Boosts: g.Boosts, Override: g.Override, SupporterRoleID: g.DiscordRoleID, Supporters: supporters,
 		PriceCents: Settings.PriceCents, Currency: Settings.Currency, MaxBoosts: Settings.MaxBoosts,
 		Levels: Settings.Levels, Perks: Settings.Perks,
 	}
