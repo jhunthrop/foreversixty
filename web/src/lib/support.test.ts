@@ -13,7 +13,7 @@ import {
   progressPercent,
   supportBadgeSrc,
   supportFrame,
-  supportSummary,
+  supportCardLine,
   supportedBy,
 } from './support';
 import { replySpeedLine } from './guild/reply-speed';
@@ -37,7 +37,7 @@ describe('support levels', () => {
   });
 
   it('summarises the nav card and fills the meter against level III', () => {
-    expect(supportSummary(4, 6)).toBe('4 supporters · 6 boosts · 4 more for level III');
+    expect(supportCardLine(6)).toBe('6 boosts · 4 more for level III');
     expect(progressPercent(6)).toBe(60);
     expect(progressPercent(25)).toBe(100);
   });

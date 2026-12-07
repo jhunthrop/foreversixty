@@ -77,6 +77,40 @@
     cursor: default;
     user-select: none;
   }
+  /* The top bar's two groups (spec 2026-12-07-top-bar.md 4.2): a small caps label over each, a
+     guild row in the guild voice with its level badge at the right, and the all-results foot. */
+  .typeahead-label {
+    padding: 10px 10px 4px;
+    color: var(--color-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .typeahead-guild .typeahead-crest {
+    width: 32px;
+    height: 32px;
+  }
+  .typeahead-gname {
+    overflow: hidden;
+    color: var(--color-cream);
+    font: 400 15px var(--font-title);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .typeahead-badge {
+    flex: none;
+    margin-left: auto;
+  }
+  .typeahead-all {
+    justify-content: flex-start;
+    color: var(--color-gold);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .typeahead-all:hover {
+    color: var(--color-gold-hover);
+  }
   @media (prefers-reduced-motion: no-preference) {
     .typeahead-row,
     .typeahead-crest {

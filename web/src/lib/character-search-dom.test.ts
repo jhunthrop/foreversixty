@@ -4,7 +4,8 @@
 // "Look up another character" prefill (name, region, ruleset, then focus), and the check that
 // keeps "/" from stealing a key someone is typing.
 import { describe, expect, it } from 'vitest';
-import { focusIfIdle, isTypingTarget, LOOKUP_NAME_PARAM, prefillFromQuery } from './character-search-dom';
+import { focusIfIdle, isTypingTarget, prefillFromQuery } from './character-search-dom';
+import { LOOKUP_NAME_PARAM } from './character-search';
 import { scoreCopy } from './score/copy';
 
 function form(): HTMLFormElement {

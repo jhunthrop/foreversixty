@@ -8,7 +8,16 @@ import {
 } from '../../fixtures/topbar';
 import { normaliseActivity, normaliseInbox, normaliseUnread } from './api';
 import { bellItems, bellTabs, inTab, needsYou, newestId, rowTime } from './bell';
-import { boostHeadLine, boostName, boostTip, boostWord, nextPerks, readHidden, trackTicks, writeHidden } from './boost';
+import {
+  boostHeadLine,
+  boostName,
+  boostTip,
+  boostWord,
+  nextPerks,
+  readHidden,
+  trackTicks,
+  writeHidden,
+} from './boost';
 import { countedName, pillText, risingLine, signupWord } from './copy';
 import { inboxRow, inboxRows } from './inbox';
 import { nextRaidView, raidDay } from './next-raid';
@@ -50,7 +59,10 @@ describe('normalising the answers', () => {
   });
   it('leaves out an Activity row the web cannot open', () => {
     const rows = fixtureActivityRows(NOW);
-    const page = normaliseActivity({ ...fixtureActivity(NOW), rows: [...rows, { ...rows[0], id: 1, web_link: '' }] });
+    const page = normaliseActivity({
+      ...fixtureActivity(NOW),
+      rows: [...rows, { ...rows[0], id: 1, web_link: '' }],
+    });
     expect(page.rows).toHaveLength(rows.length);
     expect(normaliseActivity(null)).toEqual({ rows: [], unread: 0, next_before: null });
   });
@@ -58,7 +70,9 @@ describe('normalising the answers', () => {
     const [row] = normaliseActivity({ rows: [{ ...fixtureActivityRows(NOW)[0], group: 'weird' }] }).rows;
     expect(row.group).toBe('account');
     const threads = fixtureThreads(NOW);
-    expect(normaliseInbox({ threads: [...threads, { ...threads[0], web_link: 'x' }] }).threads).toHaveLength(3);
+    expect(normaliseInbox({ threads: [...threads, { ...threads[0], web_link: 'x' }] }).threads).toHaveLength(
+      3,
+    );
   });
 });
 
@@ -69,8 +83,17 @@ describe('the next raid', () => {
     expect(raidDay(new Date(2026, 11, 16, 20), NOW)).toBe('Wed 16 Dec');
   });
   it('writes the bar and the bell lines from the summary', () => {
-    const view = nextRaidView(fixtureUnread(NOW).next_raid, NOW, Intl.DateTimeFormat().resolvedOptions().timeZone);
-    expect(view).toMatchObject({ zone: 'Hyjal Summit', stateWord: "You're In", signed: '17 of 20 signed', until: 'in 2 h' });
+    const view = nextRaidView(
+      fixtureUnread(NOW).next_raid,
+      NOW,
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+    );
+    expect(view).toMatchObject({
+      zone: 'Hyjal Summit',
+      stateWord: "You're In",
+      signed: '17 of 20 signed',
+      until: 'in 2 h',
+    });
     expect(view?.when.startsWith('today ')).toBe(true);
   });
   it('is absent outside the next 7 days', () => {
@@ -102,7 +125,13 @@ describe('the bell', () => {
   });
   it('puts needs-you rows above the viewer results, newest first', () => {
     const kinds = bellItems(fixtureActivityRows(NOW), 'all').map((item) => item.row.kind);
-    expect(kinds).toEqual(['raid.short', 'raid.not_ready', 'guild.applicant', 'loot.awarded', 'sim.finished']);
+    expect(kinds).toEqual([
+      'raid.short',
+      'raid.not_ready',
+      'guild.applicant',
+      'loot.awarded',
+      'sim.finished',
+    ]);
     expect(needsYou('roster.pending')).toBe(true);
     expect(needsYou('sim.finished')).toBe(false);
   });
@@ -155,7 +184,9 @@ describe('boost', () => {
   });
   it('names the guild, level and boosts in the tip and the accessible name', () => {
     expect(boostTip('Censored', fixtureSupport(true))).toBe('Censored, level II, 6 of 10 boosts');
-    expect(boostName('Censored', fixtureSupport(true))).toBe('Censored, level II, 6 of 10 boosts. You support it.');
+    expect(boostName('Censored', fixtureSupport(true))).toBe(
+      'Censored, level II, 6 of 10 boosts. You support it.',
+    );
     expect(boostName('Censored', fixtureSupport(false)).endsWith('. Boost')).toBe(true);
     expect(boostHeadLine(fixtureSupport(true))).toBe('Level II · 6 boosts');
   });

@@ -2,7 +2,11 @@
 // The top bar's words (spec 2026-12-07-top-bar.md sections 4 and 5), in one place: the labels,
 // the panels' headings and states, the count pill and the accessible names. Game words, no
 // explainers.
-import { sharedRaidAnswerBench, sharedRaidAnswerLate, sharedRaidAnswerMaybe } from '../copy/shared/raid.generated';
+import {
+  sharedRaidAnswerBench,
+  sharedRaidAnswerLate,
+  sharedRaidAnswerMaybe,
+} from '../copy/shared/raid.generated';
 import type { SignupState } from './api-types';
 
 /** The pill caps at this; above it, `99+`. */

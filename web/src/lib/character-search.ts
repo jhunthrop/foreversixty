@@ -14,6 +14,9 @@ import {
 
 /** The region and ruleset a search starts on, the same pair the site's placeholder character
  *  and the addon fixtures use (lib/character-header/placeholder.ts). */
+/** The query parameter a "Look up another character" link fills the lookup box with. */
+export const LOOKUP_NAME_PARAM = 'character';
+
 export const DEFAULT_REGION: Region = 'us';
 export const DEFAULT_RULESET: Ruleset = 'normal';
 

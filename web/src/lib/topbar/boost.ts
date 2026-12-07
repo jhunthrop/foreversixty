@@ -53,7 +53,9 @@ export function trackTicks(): readonly TrackTick[] {
 }
 
 /** The next level's line and perks, or null at the top level. */
-export function nextPerks(view: SupportView): { more: number; level: string; perks: readonly string[] } | null {
+export function nextPerks(
+  view: SupportView,
+): { more: number; level: string; perks: readonly string[] } | null {
   const next = nextLevel(view.boosts);
   if (next === null) return null;
   const perks = view.perks[String(next.level)] ?? SUPPORT.perks[String(next.level)] ?? [];

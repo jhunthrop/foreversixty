@@ -6,7 +6,16 @@
 
 /** The Activity groups. `messages` is the Messages panel's own and never part of All (spec 9.3);
  *  ladder, tiers and account show under All only. */
-export const ACTIVITY_GROUPS = ['raids', 'gear', 'logs', 'ladder', 'tiers', 'officer', 'account', 'messages'] as const;
+export const ACTIVITY_GROUPS = [
+  'raids',
+  'gear',
+  'logs',
+  'ladder',
+  'tiers',
+  'officer',
+  'account',
+  'messages',
+] as const;
 export type ActivityGroup = (typeof ACTIVITY_GROUPS)[number];
 
 /** The bell's filter tabs that carry their own unread count (`by_group`). */

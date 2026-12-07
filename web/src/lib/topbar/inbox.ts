@@ -35,7 +35,9 @@ export interface InboxRowView {
   id: number;
   href: string;
   /** Ringed class crest (officer view) or the guild's mark (applicant view, invite). */
-  lead: { kind: 'class'; cls: string | null } | { kind: 'guild'; crestUrl: string | null; faction: 'alliance' | 'horde' | null };
+  lead:
+    | { kind: 'class'; cls: string | null }
+    | { kind: 'guild'; crestUrl: string | null; faction: 'alliance' | 'horde' | null };
   /** The name in class colour, or the guild's name in Marcellus. */
   title: string;
   titleClass: string | null;
@@ -83,9 +85,19 @@ export function inboxRow(thread: InboxThread, guildCount: number): InboxRowView 
     status: thread.status === null ? null : STATUS_WORDS[thread.status],
     unread: thread.unread,
   };
-  const guildLead = { kind: 'guild', crestUrl: thread.guild.crest_url, faction: thread.guild.faction } as const;
+  const guildLead = {
+    kind: 'guild',
+    crestUrl: thread.guild.crest_url,
+    faction: thread.guild.faction,
+  } as const;
   if (thread.kind === 'invite')
-    return { ...base, lead: guildLead, title: `${thread.guild.name} invited you to apply`, titleClass: null, detail: '' };
+    return {
+      ...base,
+      lead: guildLead,
+      title: `${thread.guild.name} invited you to apply`,
+      titleClass: null,
+      detail: '',
+    };
   if (thread.viewer_side === 'applicant') {
     const c = thread.character;
     const yours = c === null ? '' : [specName(c.spec) || className(c.class), c.level ?? ''].join(' ').trim();

@@ -5,12 +5,15 @@
 // its region and ruleset, where it has those fields -- through lib/character-search.ts. The
 // "/" key belongs to the header (it is on every page): it focuses the home page's box where
 // there is one, and otherwise opens the header's own.
-import { characterSearchHref, DEFAULT_REGION, DEFAULT_RULESET, pickLookupMatch } from './character-search';
+import {
+  characterSearchHref,
+  DEFAULT_REGION,
+  DEFAULT_RULESET,
+  LOOKUP_NAME_PARAM,
+  pickLookupMatch,
+} from './character-search';
 import { characterHref, isRegion, isRuleset, splitUnitName } from './characters';
 import { wireTypeahead } from './character-typeahead-dom';
-
-/** The query parameter a "Look up another character" link fills the home box with. */
-export const LOOKUP_NAME_PARAM = 'character';
 
 /** Everything a lookup form does: the submit, and the suggestion list under its name box. */
 export function wireLookupForm(form: HTMLFormElement): void {

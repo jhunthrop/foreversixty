@@ -25,7 +25,9 @@ const TAB_LABELS: Readonly<Record<BellTab, string>> = {
 
 /** All, Raids, Gear, Logs, and Officer for an officer, each with its unread count. */
 export function bellTabs(unread: UnreadSummary, officer: boolean): readonly BellTabView[] {
-  const groups: readonly CountedGroup[] = officer ? ['raids', 'gear', 'logs', 'officer'] : ['raids', 'gear', 'logs'];
+  const groups: readonly CountedGroup[] = officer
+    ? ['raids', 'gear', 'logs', 'officer']
+    : ['raids', 'gear', 'logs'];
   return [
     { id: 'all', label: TAB_LABELS.all, count: unread.notifications },
     ...groups.map((id) => ({ id, label: TAB_LABELS[id], count: unread.by_group[id] })),
@@ -114,4 +116,13 @@ export function rowTime(at: string, now: Date): string {
 /** The newest row's id: what reading the list marks read through. */
 export function newestId(rows: readonly ActivityRow[]): number | null {
   return rows.reduce<number | null>((top, row) => (top === null || row.id > top ? row.id : top), null);
+}
+
+const APPLIED = ' applied';
+
+/** An applicant row's name, drawn in class colour ahead of the rest of its title; null for any
+ *  other row. */
+export function titleName(row: ActivityRow): { name: string; rest: string } | null {
+  if (row.kind !== 'guild.applicant' || row.crest === undefined || !row.title.endsWith(APPLIED)) return null;
+  return { name: row.title.slice(0, -APPLIED.length), rest: APPLIED };
 }

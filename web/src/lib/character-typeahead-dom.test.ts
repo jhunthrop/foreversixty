@@ -4,7 +4,20 @@
 // debounce, the abort of a superseded request, the rows, the keys and the quiet failure.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CharacterSearch, CharacterSuggestion } from './character-search-api';
-import { DEBOUNCE_MS, wireTypeahead } from './character-typeahead-dom';
+import { DEBOUNCE_MS, guildDetail, wireTypeahead } from './character-typeahead-dom';
+import type { GuildSearchHit } from './topbar/api-types';
+
+const EMBERS: GuildSearchHit = {
+  name: 'Embers of Azeroth',
+  region: 'us',
+  ruleset: 'normal',
+  path: '/guild/us/normal/embers-of-azeroth',
+  crest_url: null,
+  faction: 'horde',
+  members: 41,
+  support_level: 2,
+};
+const noGuilds = async (): Promise<GuildSearchHit[]> => [];
 
 const BOLT: CharacterSuggestion = {
   key: 'us/normal/bolt',
@@ -34,9 +47,9 @@ const BO: CharacterSuggestion = {
   spec: null,
 };
 
-function mount(withFilters = false): { form: HTMLFormElement; input: HTMLInputElement } {
+function mount(withFilters = false, grouped = false): { form: HTMLFormElement; input: HTMLInputElement } {
   document.body.innerHTML = `
-    <form>
+    <form${grouped ? ' data-typeahead-guilds="1"' : ''}>
       <div data-typeahead>
         <input id="q" name="name" type="search" role="combobox" aria-autocomplete="list"
           aria-expanded="false" aria-controls="q-listbox" />
@@ -76,10 +89,10 @@ async function settle(): Promise<void> {
 
 let navigate: ReturnType<typeof vi.fn<(href: string) => void>>;
 
-function wire(search: CharacterSearch, withFilters = false) {
-  const parts = mount(withFilters);
+function wire(search: CharacterSearch, withFilters = false, searchGuilds = noGuilds, grouped = false) {
+  const parts = mount(withFilters, grouped);
   navigate = vi.fn<(href: string) => void>();
-  wireTypeahead(parts.form, { search, navigate });
+  wireTypeahead(parts.form, { search, searchGuilds, navigate });
   parts.input.focus();
   return parts;
 }
@@ -324,9 +337,47 @@ describe('wiring', () => {
   it('wires a form only once', async () => {
     const search = answering([BOLT]);
     const { form, input } = wire(search);
-    wireTypeahead(form, { search, navigate });
+    wireTypeahead(form, { search, searchGuilds: noGuilds, navigate });
     type(input, 'bo');
     await settle();
     expect(search).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the top bar: characters and guilds', () => {
+  it('draws the Characters group, the Guilds group and the all-results foot', async () => {
+    const guilds = vi.fn(async () => [EMBERS]);
+    const { input } = wire(answering([BOLT]), false, guilds, true);
+    type(input, 'emb');
+    await settle();
+    expect(guilds).toHaveBeenCalledTimes(1);
+    const labels = Array.from(document.querySelectorAll('.typeahead-label')).map((el) => el.textContent);
+    expect(labels).toEqual(['Characters', 'Guilds']);
+    const hrefs = options().map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/character/us/normal/bolt', EMBERS.path, '/characters?character=emb']);
+  });
+
+  it('keeps the characters when the guild read fails', async () => {
+    const guilds = vi.fn(async () => {
+      throw new Error('down');
+    });
+    const { input } = wire(answering([BOLT]), false, guilds, true);
+    type(input, 'bol');
+    await settle();
+    expect(options()).toHaveLength(2);
+    expect(document.querySelectorAll('.typeahead-label')).toHaveLength(1);
+  });
+
+  it('never asks for guilds on a box without the guild group', async () => {
+    const guilds = vi.fn(async () => [EMBERS]);
+    const { input } = wire(answering([BOLT]), false, guilds, false);
+    type(input, 'bol');
+    await settle();
+    expect(guilds).not.toHaveBeenCalled();
+  });
+
+  it('describes a guild by faction, realm and size', () => {
+    expect(guildDetail(EMBERS)).toBe('Horde · US Normal · 41 members');
+    expect(guildDetail({ ...EMBERS, faction: null, members: 1 })).toBe('US Normal · 1 member');
   });
 });

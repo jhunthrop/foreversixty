@@ -10,6 +10,11 @@ import classes from '../data/classes.json';
 import { paintCrest } from './class-crest';
 import { homeCharacterSearchCopy as copy } from './home-landing-copy';
 import { classColor } from './ui/primitives';
+import type { GuildSearchHit } from './topbar/api-types';
+import { guildMarkSrc } from './guild/mark';
+import { supportBadgeSrc } from './support';
+import { topbarCopy } from './topbar/copy';
+import { LOOKUP_NAME_PARAM } from './character-search';
 
 /** The pause after the last keystroke before the endpoint is asked. */
 export const DEBOUNCE_MS = 150;
@@ -18,8 +23,15 @@ export const MIN_QUERY_LENGTH = 2;
 /** Rows asked for, and the most the list shows. */
 export const SUGGESTION_LIMIT = 8;
 
+/** Rows per group in the top bar's two-group list (spec 2026-12-07-top-bar.md 4.2). */
+export const GROUP_LIMIT = 5;
+
+export type GuildSearch = (text: string, signal: AbortSignal) => Promise<GuildSearchHit[]>;
+
 export interface TypeaheadDeps {
   search: CharacterSearch;
+  /** The top bar's Guilds group (a form marked `data-typeahead-guilds`). */
+  searchGuilds: GuildSearch;
   /** Opens a row's page from the keyboard (a click is the link itself). */
   navigate: (href: string) => void;
 }
@@ -27,6 +39,7 @@ export interface TypeaheadDeps {
 const defaultDeps: TypeaheadDeps = {
   // Imported on the first query, so the read code and its transport stay off every page load.
   search: async (text, options) => (await import('./character-search-api')).searchCharacters(text, options),
+  searchGuilds: async (text, signal) => (await import('./topbar/api')).searchGuildHits(text, signal),
   navigate: (href) => window.location.assign(href),
 };
 
@@ -93,6 +106,105 @@ function renderRow(row: CharacterSuggestion, id: string): HTMLLIElement {
   return item;
 }
 
+const FACTION_WORDS: Readonly<Record<string, string>> = { alliance: 'Alliance', horde: 'Horde' };
+/** The guild row's mark and badge sizes. */
+const GUILD_MARK_PX = 32;
+const GUILD_BADGE_PX = 24;
+
+/** "Horde · US Normal · 41 members", with whatever of it is known. */
+export function guildDetail(hit: GuildSearchHit): string {
+  return [
+    hit.faction === null ? '' : FACTION_WORDS[hit.faction],
+    hit.region === '' ? '' : `${hit.region.toUpperCase()} ${rulesetLabel(hit.ruleset)}`,
+    hit.members === null ? '' : `${hit.members} member${hit.members === 1 ? '' : 's'}`,
+  ]
+    .filter((part) => part !== '')
+    .join(' · ');
+}
+
+function renderGuild(hit: GuildSearchHit, id: string): HTMLLIElement {
+  const item = element('li', 'typeahead-item');
+  item.setAttribute('role', 'presentation');
+  const link = element('a', 'typeahead-row typeahead-guild ui-overlay-row');
+  link.id = id;
+  link.href = hit.path;
+  link.tabIndex = -1;
+  link.setAttribute('role', 'option');
+  link.setAttribute('aria-selected', 'false');
+  const src = guildMarkSrc(hit);
+  const mark = element(
+    src === null ? 'span' : 'img',
+    src === null ? 'crest crest-none typeahead-crest' : 'crest typeahead-crest',
+  );
+  if (mark instanceof HTMLImageElement && src !== null) {
+    mark.src = src;
+    mark.alt = '';
+    mark.width = GUILD_MARK_PX;
+    mark.height = GUILD_MARK_PX;
+  }
+  if (hit.faction !== null) mark.style.setProperty('--c', `var(--color-${hit.faction})`);
+  const text = element('span', 'typeahead-text');
+  text.append(element('span', 'typeahead-gname', hit.name));
+  text.append(element('span', 'typeahead-meta', guildDetail(hit)));
+  link.append(mark, text);
+  const badge = supportBadgeSrc(hit.support_level, GUILD_BADGE_PX);
+  if (badge !== null) {
+    const img = element('img', 'typeahead-badge');
+    img.src = badge;
+    img.alt = `Level ${hit.support_level}`;
+    img.width = GUILD_BADGE_PX;
+    img.height = GUILD_BADGE_PX;
+    link.append(img);
+  }
+  item.append(link);
+  return item;
+}
+
+function renderLabel(text: string): HTMLLIElement {
+  const item = element('li', 'typeahead-label', text);
+  item.setAttribute('role', 'presentation');
+  return item;
+}
+
+/** The two-group list's foot: the full lookup for the typed name. */
+function renderAll(typed: string, id: string): HTMLLIElement {
+  const item = element('li', 'typeahead-item');
+  item.setAttribute('role', 'presentation');
+  const link = element('a', 'typeahead-row typeahead-all ui-overlay-row', topbarCopy.allResults(typed));
+  link.id = id;
+  link.href = `/characters?${new URLSearchParams({ [LOOKUP_NAME_PARAM]: typed }).toString()}`;
+  link.tabIndex = -1;
+  link.setAttribute('role', 'option');
+  link.setAttribute('aria-selected', 'false');
+  item.append(link);
+  return item;
+}
+
+/** The top bar's list: Characters, then Guilds (an empty group is absent), then the foot. */
+export function groupedItems(
+  listId: string,
+  typed: string,
+  characters: readonly CharacterSuggestion[],
+  guilds: readonly GuildSearchHit[],
+): HTMLLIElement[] {
+  let at = 0;
+  const next = (): string => `${listId}-option-${at++}`;
+  const items: HTMLLIElement[] = [];
+  const shownCharacters = characters.slice(0, GROUP_LIMIT);
+  const shownGuilds = guilds.slice(0, GROUP_LIMIT);
+  if (shownCharacters.length > 0) {
+    items.push(renderLabel(topbarCopy.charactersGroup));
+    for (const row of shownCharacters) items.push(renderRow(row, next()));
+  }
+  if (shownGuilds.length > 0) {
+    items.push(renderLabel(topbarCopy.guildsGroup));
+    for (const hit of shownGuilds) items.push(renderGuild(hit, next()));
+  }
+  if (items.length === 0) items.push(renderEmpty(typed));
+  items.push(renderAll(typed, next()));
+  return items;
+}
+
 function renderEmpty(typed: string): HTMLLIElement {
   const item = element('li', 'typeahead-empty', copy.typeaheadEmpty(typed));
   item.setAttribute('role', 'option');
@@ -106,8 +218,8 @@ export function wireTypeahead(form: HTMLFormElement, deps: TypeaheadDeps = defau
   const list = form.querySelector<HTMLUListElement>('[data-typeahead] [role="listbox"]');
   if (input === null || list === null || form.dataset.typeaheadWired === '1') return;
   form.dataset.typeaheadWired = '1';
-  list.setAttribute('aria-label', copy.typeaheadLabel);
-
+  const grouped = form.dataset.typeaheadGuilds === '1';
+  list.setAttribute('aria-label', grouped ? topbarCopy.searchLabel : copy.typeaheadLabel);
   let rows: CharacterSuggestion[] = [];
   let highlighted = -1;
   let pause: ReturnType<typeof setTimeout> | undefined;
@@ -142,8 +254,17 @@ export function wireTypeahead(form: HTMLFormElement, deps: TypeaheadDeps = defau
     setOpen(false);
   };
 
-  const show = (typed: string, found: CharacterSuggestion[]): void => {
+  const show = (
+    typed: string,
+    found: CharacterSuggestion[],
+    guilds: readonly GuildSearchHit[] = [],
+  ): void => {
     rows = found.slice(0, SUGGESTION_LIMIT);
+    if (grouped) {
+      list.replaceChildren(...groupedItems(list.id, typed, found, guilds));
+      setOpen(true);
+      return;
+    }
     list.replaceChildren(
       ...(rows.length === 0
         ? [renderEmpty(typed)]
@@ -156,12 +277,13 @@ export function wireTypeahead(form: HTMLFormElement, deps: TypeaheadDeps = defau
     const controller = new AbortController();
     inFlight = controller;
     try {
-      const found = await deps.search(typed, {
-        limit: SUGGESTION_LIMIT,
-        signal: controller.signal,
-      });
+      const [found, guilds] = await Promise.all([
+        deps.search(typed, { limit: SUGGESTION_LIMIT, signal: controller.signal }),
+        // A failed guild read leaves the Guilds group out, never the characters.
+        grouped ? deps.searchGuilds(typed, controller.signal).catch(() => []) : Promise.resolve([]),
+      ]);
       // A late answer never reopens a list the player has already left.
-      if (!controller.signal.aborted && document.activeElement === input) show(typed, found);
+      if (!controller.signal.aborted && document.activeElement === input) show(typed, found, guilds);
     } catch {
       if (!controller.signal.aborted) clear();
     }

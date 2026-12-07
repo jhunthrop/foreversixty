@@ -146,7 +146,7 @@ export function fixtureActivityRows(now: Date): ActivityRow[] {
       kind: 'sim.finished',
       group: 'logs',
       title: 'Sim finished',
-      body: 'Survival Hunter at 60 · 292 DPS',
+      body: 'Survival Hunter at 60',
       figure: 292,
       link: '',
       web_link: '/sim',
@@ -175,7 +175,14 @@ export function fixtureThreads(now: Date): InboxThread[] {
       id: 31,
       kind: 'application',
       viewer_side: 'officer',
-      character: { name: 'Merrowyn', class: 'druid', spec: 'restoration', level: 60, group: 'healer', item_level: 63 },
+      character: {
+        name: 'Merrowyn',
+        class: 'druid',
+        spec: 'restoration',
+        level: 60,
+        group: 'healer',
+        item_level: 63,
+      },
       guild: guildLine,
       status: 'pending',
       last_message: {
@@ -191,7 +198,14 @@ export function fixtureThreads(now: Date): InboxThread[] {
       id: 28,
       kind: 'application',
       viewer_side: 'officer',
-      character: { name: 'Kettleblack', class: 'rogue', spec: 'combat', level: 60, group: 'melee', item_level: 61 },
+      character: {
+        name: 'Kettleblack',
+        class: 'rogue',
+        spec: 'combat',
+        level: 60,
+        group: 'melee',
+        item_level: 61,
+      },
       guild: guildLine,
       status: 'accepted',
       last_message: { text: 'Thanks, see you Sunday.', author_side: 'applicant', at: iso(now, -30 * HOUR) },
@@ -203,10 +217,21 @@ export function fixtureThreads(now: Date): InboxThread[] {
       id: 25,
       kind: 'application',
       viewer_side: 'officer',
-      character: { name: 'Tamsin', class: 'mage', spec: 'frost', level: 58, group: 'ranged', item_level: null },
+      character: {
+        name: 'Tamsin',
+        class: 'mage',
+        spec: 'frost',
+        level: 58,
+        group: 'ranged',
+        item_level: null,
+      },
       guild: guildLine,
       status: 'declined',
-      last_message: { text: 'Come back at 60 with Onyxia attuned.', author_side: 'officer', at: iso(now, -72 * HOUR) },
+      last_message: {
+        text: 'Come back at 60 with Onyxia attuned.',
+        author_side: 'officer',
+        at: iso(now, -72 * HOUR),
+      },
       at: iso(now, -72 * HOUR),
       unread: 0,
       web_link: `${TOPBAR_GUILD.path}/applications?app=25`,
@@ -233,7 +258,13 @@ export function fixtureSupport(mine: boolean): SupportView {
       { character: 'Ashvale', class: 'warlock', boosts: 1, level: 2 },
     ],
     mine: mine
-      ? { character: 'Frickin Laserbeams', boosts: 1, status: 'active', renews_at: null, cancel_at_period_end: false }
+      ? {
+          character: 'Frickin Laserbeams',
+          boosts: 1,
+          status: 'active',
+          renews_at: null,
+          cancel_at_period_end: false,
+        }
       : null,
     price_cents: 350,
     currency: 'usd',
@@ -278,6 +309,22 @@ export const FIXTURE_GUILD_HITS: readonly GuildSearchHit[] = [
 ];
 
 export const FIXTURE_CHARACTER_HITS = [
-  { key: 'us/normal/emberly', region: 'us', ruleset: 'normal', name: 'Emberly', class: 'mage', level: 60, spec: null },
-  { key: 'us/normal/embertide', region: 'us', ruleset: 'normal', name: 'Embertide', class: 'shaman', level: 58, spec: null },
+  {
+    key: 'us/normal/emberly',
+    region: 'us',
+    ruleset: 'normal',
+    name: 'Emberly',
+    class: 'mage',
+    level: 60,
+    spec: null,
+  },
+  {
+    key: 'us/normal/embertide',
+    region: 'us',
+    ruleset: 'normal',
+    name: 'Embertide',
+    class: 'shaman',
+    level: 58,
+    spec: null,
+  },
 ] as const;
