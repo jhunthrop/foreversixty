@@ -1,7 +1,7 @@
 // api/internal/guilds/raids_events_schedule.go
 //
 // The time-based raid events, run by the raid-posts job every ten minutes: raid.posted as a
-// raid enters the posting horizon, raid.short 24 hours out, raid.signup_nudge at each player's
+// raid enters the posting horizon, raid.short and raid.not_ready 24 hours out, raid.signup_nudge at each player's
 // raid-day reminder (raids_nudge.go), and raid.starting at the reminder lead. Each fires while its due time is inside the catch-up
 // window, so a missed run is made up; the events' dedupe keys hold each to once per event,
 // raid and player.
@@ -29,7 +29,7 @@ const (
 )
 
 // EventScheduleRun counts the events one run published.
-type EventScheduleRun struct{ Nudged, Short, Starting, Pending int }
+type EventScheduleRun struct{ Nudged, Short, NotReady, Starting, Pending int }
 
 // scheduledRaid is what the run reads to decide which events are due.
 type scheduledRaid struct {
@@ -47,7 +47,7 @@ func dueWithin(at, now time.Time) bool {
 func dueKinds(r scheduledRaid, now time.Time) []events.Kind {
 	var out []events.Kind
 	if r.Status == RaidPlanned && dueWithin(r.StartsAt.Add(-reminderLead), now) {
-		out = append(out, events.RaidShort)
+		out = append(out, events.RaidShort, events.RaidNotReady)
 	}
 	if r.StartsAt.After(now) && dueWithin(r.StartsAt.Add(-startingLead), now) {
 		out = append(out, events.RaidStarting)
@@ -165,6 +165,8 @@ func (s *Service) publishDue(ctx context.Context, raidID int64, kinds []events.K
 				out = append(out, raidShortEvent(facts.GuildID, p, p.StartsAt.Sub(now), s.shortUnanswered(ctx, facts.GuildID, raidID),
 					s.canPing(ctx, raidID, now)))
 			}
+		case events.RaidNotReady:
+			out = append(out, s.notReadyEvents(ctx, facts.GuildID, p)...)
 		case events.RaidStarting:
 			out = append(out, s.startingEvents(ctx, facts.GuildID, p, p.StartsAt.Sub(now))...)
 		}
@@ -186,6 +188,8 @@ func (r EventScheduleRun) add(kinds []events.Kind, ok bool) EventScheduleRun {
 			r.Nudged++
 		case events.RaidShort:
 			r.Short++
+		case events.RaidNotReady:
+			r.NotReady++
 		case events.RaidStarting:
 			r.Starting++
 		}

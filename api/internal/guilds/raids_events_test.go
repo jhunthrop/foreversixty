@@ -313,7 +313,7 @@ func TestDueKinds(t *testing.T) {
 		// raid.posted goes out on save, never from the schedule.
 		{at(7*24*time.Hour, RaidPlanned), nil},
 		{at(30*24*time.Hour, RaidPlanned), nil},
-		{at(24*time.Hour, RaidPlanned), []events.Kind{events.RaidShort}},
+		{at(24*time.Hour, RaidPlanned), []events.Kind{events.RaidShort, events.RaidNotReady}},
 		{at(24*time.Hour, RaidLocked), nil},
 		{at(30*time.Minute, RaidLocked), []events.Kind{events.RaidStarting}},
 		{at(60*time.Minute, RaidPlanned), []events.Kind{events.RaidStarting}},
