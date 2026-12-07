@@ -12,11 +12,12 @@ import type {
   ApplicationDecision,
   OfficerApplication,
   OfficerApplications,
+  RecruitCard,
   RecruitPatch,
-  RecruitWanted,
   RecruitWantedInput,
 } from './recruit-api';
 import { CLASS_SLUGS } from '../ui/primitives';
+import type { LootRule, PlayStyle, RecruitSlot } from './directory';
 
 const SEP = ' · ';
 
@@ -109,19 +110,44 @@ export interface CardDraft {
   nights: string;
   wanted: RecruitWantedInput[];
   roleId: string;
+  /** '' for none chosen. */
+  playStyle: PlayStyle | '';
+  loot: LootRule | '';
+  language: string;
+  /** The raid days (0 = Sunday) and the one start and end time they share, in the raid zone. */
+  raidDays: number[];
+  start: string;
+  end: string;
 }
 
+/** The raid hours a new schedule starts from. */
+export const DEFAULT_RAID_HOURS = { start: '20:00', end: '23:00' } as const;
+
 export function draftOf(
-  card: { open: boolean; pitch: string; raid_nights: { text: string | null }; wanted: RecruitWanted[] },
+  card: Pick<RecruitCard, 'open' | 'pitch' | 'wanted' | 'play_style' | 'loot' | 'language' | 'schedule'> & {
+    raid_nights: { text: string | null };
+  },
   roleId: string | null,
 ): CardDraft {
+  const schedule = card.schedule ?? [];
   return {
     open: card.open,
     pitch: card.pitch,
     nights: card.raid_nights.text ?? '',
     wanted: card.wanted.map((line) => ({ class: line.class, spec: line.spec, note: line.note })),
     roleId: roleId ?? '',
+    playStyle: card.play_style ?? '',
+    loot: card.loot ?? '',
+    language: card.language ?? 'en',
+    raidDays: [...new Set(schedule.map((slot) => slot.day))].sort((a, b) => a - b),
+    start: schedule[0]?.start ?? DEFAULT_RAID_HOURS.start,
+    end: schedule[0]?.end ?? DEFAULT_RAID_HOURS.end,
   };
+}
+
+/** The weekly schedule the draft's day chips and hours make. */
+export function scheduleOf(draft: Pick<CardDraft, 'raidDays' | 'start' | 'end'>): RecruitSlot[] {
+  return draft.raidDays.map((day) => ({ day, start: draft.start, end: draft.end }));
 }
 
 const ROLE_ID = /^[0-9]{17,20}$/;
@@ -140,6 +166,10 @@ export function patchOf(draft: CardDraft): RecruitPatch {
     raid_nights: draft.nights.trim(),
     wanted: draft.wanted.map((line) => ({ class: line.class, spec: line.spec, note: line.note.trim() })),
     discord_role_id: draft.roleId.trim(),
+    play_style: draft.playStyle,
+    loot: draft.loot,
+    language: draft.language,
+    schedule: scheduleOf(draft),
   };
 }
 

@@ -12,6 +12,7 @@ import { specClassName } from './spec-name';
 import type { Fact } from '../ui/facts';
 import type { GuildApplication, RecruitCard, RecruitOfficer, RecruitWanted } from './recruit-api';
 import { clock, weekdayDayMonth } from '../dates';
+import { languageName, lootLabel, playStyleLabel } from './directory';
 
 const SEP = ' · ';
 
@@ -34,6 +35,7 @@ export function recruitFacts(card: RecruitCard, viewerTz: string, locale: string
       value: guild.faction === 'alliance' ? 'Alliance' : 'Horde',
     });
   facts.push({ id: 'members', label: copy.card.membersLabel, value: String(card.members) });
+  facts.push(...detailFacts(card));
   facts.push({ id: 'raids', label: copy.card.raids, value: card.raid_nights.text ?? copy.card.noNights });
   const upcoming = upcomingNights(card, viewerTz, locale);
   if (upcoming.length > 0)
@@ -41,6 +43,18 @@ export function recruitFacts(card: RecruitCard, viewerTz: string, locale: string
   const progress = progressLine(card);
   if (progress !== '') facts.push({ id: 'progress', label: copy.card.progress, value: progress });
   return facts;
+}
+
+/** The structured details the officers set: play style, loot, and a language other than English. */
+function detailFacts(card: RecruitCard): Fact[] {
+  const out: Fact[] = [];
+  const style = playStyleLabel(card.play_style ?? null);
+  if (style !== null) out.push({ id: 'play-style', label: copy.card.playStyle, value: style });
+  const loot = lootLabel(card.loot ?? null);
+  if (loot !== null) out.push({ id: 'loot', label: copy.card.loot, value: loot });
+  if (card.language !== undefined && card.language !== 'en')
+    out.push({ id: 'language', label: copy.card.language, value: languageName(card.language) });
+  return out;
 }
 
 /** One Looking for row: the spec (or the class, any spec) in its class colour, and the officers' note. */
