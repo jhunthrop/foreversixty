@@ -10,7 +10,7 @@ import NavGuild from './NavGuild.svelte';
 import NavGuildPages from './NavGuildPages.svelte';
 
 const GUILD = '/guild/us/normal/censored';
-const MEMBER: NavGuildView = { name: 'Censored', href: GUILD, crestUrl: null, officer: false };
+const MEMBER: NavGuildView = { id: 7, name: 'Censored', href: GUILD, crestUrl: null, officer: false };
 const OFFICER: NavGuildView = { ...MEMBER, officer: true };
 
 function pages(view: NavGuildView, pathname = '/', hash = ''): Document {
@@ -58,8 +58,25 @@ describe('NavGuild', () => {
   it('shows a member six pages without Settings, the guild door first', () => {
     const doc = pages(MEMBER);
     expect(doc.querySelector('[data-testid="nav-guild-door"]')?.getAttribute('href')).toBe(GUILD);
-    expect(labels(doc)).toEqual(['Overview', 'Raid nights', 'Roster', 'Applications', 'Loot council', 'Readiness']);
+    expect(labels(doc)).toEqual([
+      'Overview',
+      'Raid nights',
+      'Roster',
+      'Applications',
+      'Loot council',
+      'Readiness',
+    ]);
     expect(doc.querySelector('[data-guild-page="raids"]')?.getAttribute('href')).toBe(`${GUILD}#raids`);
+  });
+
+  it('adds Support before Settings only where the deployment offers support', () => {
+    const { body } = render(NavGuildPages, {
+      props: { view: OFFICER, pathname: '/', hash: '', supportOn: true },
+    });
+    const doc = new JSDOM(body).window.document;
+    expect(labels(doc).slice(-2)).toEqual(['Support', 'Settings']);
+    expect(doc.querySelector('[data-guild-page="support"]')?.getAttribute('href')).toBe(`${GUILD}#support`);
+    expect(labels(pages(OFFICER))).not.toContain('Support');
   });
 
   it('shows an officer Settings', () => {

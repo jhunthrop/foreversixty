@@ -18,6 +18,8 @@
   import { CONFIRM_BLOCK } from '../../lib/guild/billing-styles';
   import GuildCrestSettings from './GuildCrestSettings.svelte';
   import GuildSettings from '../GuildSettings.svelte';
+  import GuildSupporterRole from '../support/GuildSupporterRole.svelte';
+  import GuildHeaderSettings from './GuildHeaderSettings.svelte';
 
   let {
     path,
@@ -66,6 +68,18 @@
 
 <section class="flex flex-col" data-testid="guild-settings-tab">
   <GuildSettings embedded {path} crest={role === 'officer' ? crestRow : undefined} />
+
+  {#if role === 'officer'}
+    <div class="flex flex-col gap-(--section-gap) px-(--page-inset) pt-(--section-gap)">
+      <GuildHeaderSettings
+        guildId={home.guild.id}
+        guild={home.guild}
+        frozen={home.claim.frozen}
+        {onCrestChanged}
+      />
+      <GuildSupporterRole guildId={home.guild.id} frozen={home.claim.frozen} />
+    </div>
+  {/if}
 
   {#if canContestHere}
     <div

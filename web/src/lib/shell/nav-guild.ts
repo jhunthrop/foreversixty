@@ -13,6 +13,8 @@ import { GUILD_PAGES, guildPageHref, type GuildPage } from '../nav';
 const OFFICER_CAPABILITY = 'settings';
 
 export interface NavGuildView {
+  /** The guild's id, for its support read; null when `/v1/me` names none. */
+  readonly id: number | null;
   readonly name: string;
   /** The guild page's own path, `/guild/us/normal/censored`. */
   readonly href: string;
@@ -32,6 +34,7 @@ export function navGuildOf(me: Me | null | undefined, pointer: CurrentCharacter 
   const id = selectedCharacter(pointer, me)?.guild?.id;
   const entry = (me.guilds ?? []).find((g) => g.id === id);
   return {
+    id: id ?? null,
     name: guild.name,
     href: guild.href,
     crestUrl: entry?.crest_url ?? null,
@@ -39,9 +42,12 @@ export function navGuildOf(me: Me | null | undefined, pointer: CurrentCharacter 
   };
 }
 
-/** The guild's sub-pages the viewer may open, in GUILD_PAGES order. */
-export function navGuildRows(view: NavGuildView): readonly NavGuildRow[] {
-  return GUILD_PAGES.filter((page) => page.officer !== true || view.officer).map((page) => ({
+/** The guild's sub-pages the viewer may open, in GUILD_PAGES order; Support only where the
+ *  deployment offers support (`support`). */
+export function navGuildRows(view: NavGuildView, support = false): readonly NavGuildRow[] {
+  return GUILD_PAGES.filter(
+    (page) => (page.officer !== true || view.officer) && (page.id !== 'support' || support),
+  ).map((page) => ({
     page,
     href: guildPageHref(view.href, page, view.officer),
   }));

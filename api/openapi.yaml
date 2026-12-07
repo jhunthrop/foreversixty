@@ -2276,6 +2276,9 @@ components:
             name: { type: string }
             faction: { type: [string, "null"] }
             crest_url: { type: [string, "null"], format: uri }
+            support_level: { type: integer, minimum: 0, maximum: 3, description: "The guild's effective support level." }
+            header_url: { type: [string, "null"], description: "The guild's header image, null below support level 1." }
+            tag: { type: [string, "null"], description: "The guild's 2 to 5 character tag, null below support level 1." }
         viewer:
           type: object
           title: GuildHomeViewer
@@ -5778,6 +5781,9 @@ components:
             faction: { type: [string, "null"], enum: [alliance, horde, null] }
             crest_url: { type: [string, "null"] }
             path: { type: string, description: "The guild page's site path." }
+            support_level: { type: integer, minimum: 0, maximum: 3, description: "The guild's effective support level." }
+            header_url: { type: [string, "null"], description: "The guild's header image, null below support level 1." }
+            tag: { type: [string, "null"], description: "The guild's 2 to 5 character tag, null below support level 1." }
         members: { type: integer }
         open: { type: boolean, description: "Whether applications are open." }
         pitch: { type: string, maxLength: 500 }
@@ -11371,6 +11377,51 @@ paths:
         '410':
           description: Expired or used
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/header:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    put:
+      summary: Upload the guild's header image
+      operationId: putGuildHeader
+      description: >-
+        Session, verified officer or leader. Multipart field "image" (PNG, JPEG or WebP, 2 MB,
+        at least 800 x 200), cropped to 4:1 and stored as a 1600 x 400 WebP. Shown from support
+        level 1 (guild page, recruiting card, Discord raid posts).
+      responses:
+        '200': { description: "header_url" }
+        '400': { description: Not a usable image, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '403': { description: Not an officer, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+    delete:
+      summary: Remove the guild's header image
+      operationId: deleteGuildHeader
+      responses:
+        '204': { description: Removed }
+        '403': { description: Not an officer, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/guilds/{id}/header.webp:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: The guild's header image (public, immutable)
+      operationId: getGuildHeaderImage
+      responses:
+        '200': { description: The WebP }
+        '404': { description: No header, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+  /v1/guilds/{id}/tag:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    put:
+      summary: Set the guild's tag
+      operationId: putGuildTag
+      description: Session, verified officer or leader. 2 to 5 letters or digits; an empty tag clears it. Shown from support level 1.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [tag], additionalProperties: false, properties: { tag: { type: string } } }
+      responses:
+        '200': { description: "tag" }
+        '403': { description: Not an officer, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '422': { description: Not 2 to 5 letters or digits, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/guilds/{id}/support:
     parameters:
       - { name: id, in: path, required: true, schema: { type: integer } }

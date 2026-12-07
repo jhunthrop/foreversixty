@@ -179,7 +179,7 @@ describe('RaidBandLine controls', () => {
     expect(text(body, 'guild-raid-line-locked')).toBe(raidCopy.raidStates.locked);
     expect(body).toMatch(/role="radiogroup"[^>]*aria-describedby="guild-raid-line-locked-7"/);
     expect(body).toMatch(/id="guild-raid-line-locked-7"/);
-    expect([...body.matchAll(DISABLED_BUTTON)]).toHaveLength(4);
+    expect([...body.matchAll(DISABLED_BUTTON)]).toHaveLength(5);
   });
 
   it('keeps the segments live on a planned raid', () => {

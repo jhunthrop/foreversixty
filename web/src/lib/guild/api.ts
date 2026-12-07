@@ -62,6 +62,11 @@ export interface GuildSummary {
    *  through `guild/mark.ts`'s `guildMarkSrc`, never compared directly, so every caller
    *  falls back to the faction logo the same way. */
   crest_url?: string | null;
+  /** The guild's effective support level, 0 to 3; absent from an API that predates support. */
+  support_level?: number;
+  /** The guild's header image and tag, level I perks: null below level 1 (api header.go). */
+  header_url?: string | null;
+  tag?: string | null;
 }
 
 export type ClaimState = 'unclaimed' | 'pending' | 'claimed' | 'contested';
@@ -884,7 +889,8 @@ export interface GuildRaidsPage {
 // spec assumes"): the key names are the API's own.
 
 export type GuildRaidStatus = 'planned' | 'locked' | 'done' | 'cancelled';
-export type GuildSignupState = 'in' | 'late' | 'bench' | 'out';
+/** A sign-up's answer: Going, Late, Bench, Maybe, Can't. Maybe counts toward no confirmed total. */
+export type GuildSignupState = 'in' | 'late' | 'bench' | 'maybe' | 'out';
 export type GuildRaidRole = 'tank' | 'healer' | 'dps';
 /** The roster group a sign-up fights in (the API's `raidspec.Group`, the Discord post's groups). */
 export type GuildRaidGroup = 'tank' | 'healer' | 'melee' | 'ranged';
@@ -893,6 +899,8 @@ export interface GuildRaidCounts {
   in: number;
   late: number;
   bench: number;
+  /** Maybe answers, outside every confirmed total (absent from an API that predates them). */
+  maybe?: number;
   out: number;
   tanks: number;
   healers: number;

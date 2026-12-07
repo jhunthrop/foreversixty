@@ -68,6 +68,7 @@ describe('side nav model', () => {
       'Loot council',
       'Readiness',
       'Analytics',
+      'Support',
       'Settings',
     ]);
     expect(GUILD_PAGES.filter((p) => p.officer).map((p) => p.id)).toEqual(['analytics', 'settings']);

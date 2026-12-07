@@ -158,6 +158,7 @@
       {:else if state.kind === 'application'}
         <MyApplication
           application={state.application}
+          guildId={card.guild.id}
           guildName={card.guild.name}
           {viewerTimezone}
           busy={p.busy}

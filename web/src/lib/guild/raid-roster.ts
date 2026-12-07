@@ -60,6 +60,7 @@ export interface RosterGroups {
   in: RosterRow[];
   late: RosterRow[];
   bench: RosterRow[];
+  maybe: RosterRow[];
   out: RosterRow[];
   notSigned: RosterRow[];
 }
@@ -111,6 +112,7 @@ export function rosterGroups(raid: GuildRaidView): RosterGroups {
     in: signedIn,
     late: inState(signed, 'late'),
     bench: inState(signed, 'bench'),
+    maybe: inState(signed, 'maybe'),
     out: inState(signed, 'out'),
     notSigned,
   };

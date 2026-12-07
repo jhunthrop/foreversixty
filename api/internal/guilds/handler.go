@@ -142,6 +142,10 @@ func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	// No RequireSession wrap: a guild's crest is a public mark, served wherever the
 	// faction logo it falls back to would be, to a signed-out browser included.
 	mux.HandleFunc("GET /v1/guilds/{id}/crest.webp", s.getCrest)
+	mux.HandleFunc("PUT /v1/guilds/{id}/header", auth.RequireSession(s.putHeader))
+	mux.HandleFunc("DELETE /v1/guilds/{id}/header", auth.RequireSession(s.deleteHeader))
+	mux.HandleFunc("GET /v1/guilds/{id}/header.webp", s.getHeader)
+	mux.HandleFunc("PUT /v1/guilds/{id}/tag", auth.RequireSession(s.putTag))
 	mux.HandleFunc("GET /v1/guilds/{id}/home", auth.RequireSession(s.home))
 	// Raids is reachable signed-out (design spec §4.0: public reports only) - no
 	// RequireSession wrap; the handler reads whatever actor the auth middleware already

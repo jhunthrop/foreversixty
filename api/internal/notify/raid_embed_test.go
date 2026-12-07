@@ -96,3 +96,17 @@ func TestRaidPostedEdges(t *testing.T) {
 		t.Fatalf("title %d runes", len(got))
 	}
 }
+
+func TestRaidPostCarriesTheHeaderImageOnlyWhenGiven(t *testing.T) {
+	in := onyxiaThursday()
+	if e := RaidPostedEmbed(in, fixedFinish); e.Image != "" {
+		t.Fatalf("unsupported guild's post carries image %q", e.Image)
+	}
+	in.HeaderURL = "https://api.forever.test/v1/guilds/7/header.webp?v=abc"
+	if e := RaidPostedEmbed(in, fixedFinish); e.Image != in.HeaderURL {
+		t.Fatalf("supported guild's post image = %q, want %q", e.Image, in.HeaderURL)
+	}
+	if !strings.Contains(wireOf(t, RaidPostedEmbed(in, fixedFinish)), `"image":{"url":"`+in.HeaderURL+`"}`) {
+		t.Fatal("the wire embed has no image")
+	}
+}

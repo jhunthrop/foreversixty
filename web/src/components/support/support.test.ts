@@ -1,0 +1,152 @@
+// web/src/components/support/support.test.ts
+// The support surfaces rendered with svelte/server: the badge, the nav card, the Support tab's
+// levels and supporters, the buy block for a member, a supporter and a visitor, and the header's
+// "Supported by" line.
+import { JSDOM } from 'jsdom';
+import { render } from 'svelte/server';
+import { describe, expect, it } from 'vitest';
+import type { SupportView } from '../../lib/support-api';
+import GuildSupport from './GuildSupport.svelte';
+import SupportBadge from './SupportBadge.svelte';
+import SupportControls from './SupportControls.svelte';
+import SupportedBy from './SupportedBy.svelte';
+import SupportProgress from './SupportProgress.svelte';
+
+const SUPPORTERS = [
+  { character: 'Uzi', class: 'warrior', boosts: 3 },
+  { character: 'Frickin', class: 'hunter', boosts: 1 },
+  { character: 'Roy', class: 'hunter', boosts: 1 },
+  { character: 'Solenne', class: 'priest', boosts: 1 },
+];
+
+function view(over: Partial<SupportView> = {}): SupportView {
+  return {
+    level: 2,
+    boosts: 6,
+    override: null,
+    supporter_role_id: null,
+    next: { level: 3, boosts_needed: 4 },
+    supporters: SUPPORTERS,
+    mine: null,
+    price_cents: 350,
+    currency: 'usd',
+    max_boosts: 10,
+    levels: [
+      { level: 1, boosts: 3 },
+      { level: 2, boosts: 5 },
+      { level: 3, boosts: 10 },
+    ],
+    perks: {},
+    ...over,
+  };
+}
+
+const doc = (body: string): Document => new JSDOM(body).window.document;
+const byTestid = (d: Document, id: string): Element | null => d.querySelector(`[data-testid="${id}"]`);
+
+describe('SupportBadge', () => {
+  it('draws the level badge and nothing at level 0', () => {
+    const d = doc(render(SupportBadge, { props: { level: 2, size: 56 } }).body);
+    expect(d.querySelector('img')?.getAttribute('src')).toBe('/art/boost/boost-2-128.webp');
+    expect(d.querySelector('img')?.getAttribute('alt')).toBe('Level II');
+    expect(render(SupportBadge, { props: { level: 0 } }).body).not.toContain('<img');
+  });
+});
+
+describe('SupportProgress', () => {
+  it("links to the guild's Support tab with its line", () => {
+    const d = doc(
+      render(SupportProgress, {
+        props: { name: 'Censored', href: '/guild/us/normal/censored', view: view() },
+      }).body,
+    );
+    expect(byTestid(d, 'nav-support')?.getAttribute('href')).toBe('/guild/us/normal/censored#support');
+    expect(byTestid(d, 'nav-support-line')?.textContent?.trim()).toBe(
+      '4 supporters · 6 boosts · 4 more for level III',
+    );
+  });
+});
+
+describe('GuildSupport', () => {
+  it('shows the boosts to level III, the supporters and each level state', () => {
+    const d = doc(
+      render(GuildSupport, {
+        props: { guildId: 7, guildName: 'Censored', view: view(), characters: [], onView: () => {} },
+      }).body,
+    );
+    expect(byTestid(d, 'support-boosts-line')?.textContent).toContain('4 more for level III');
+    expect(d.querySelectorAll('[data-testid="support-supporters"] li')).toHaveLength(4);
+    expect(byTestid(d, 'support-level-2')?.textContent).toContain('Unlocked');
+    expect(byTestid(d, 'support-level-3')?.textContent).toContain('4 to go');
+  });
+});
+
+describe('SupportControls', () => {
+  const base = { guildId: 7, guildName: 'Censored', onView: () => {} };
+
+  it('offers a member Boost with 1 to 10 boosts, 1 by default, and a character pick', () => {
+    const d = doc(
+      render(SupportControls, {
+        props: {
+          ...base,
+          view: view(),
+          characters: [
+            { key: 'us/normal/frickin', name: 'Frickin' },
+            { key: 'us/normal/alt', name: 'Alt' },
+          ],
+        },
+      }).body,
+    );
+    expect(byTestid(d, 'support-boost')?.textContent?.trim()).toBe('Boost Censored');
+    const boosts = d.querySelector(
+      '[data-testid="support-boosts"] select, select[data-testid="support-boosts"]',
+    );
+    const options = [...(boosts?.querySelectorAll('option') ?? [])].map((o) => o.getAttribute('value'));
+    expect(options).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+    expect(byTestid(d, 'support-total')?.textContent).toContain('$3.50 a month');
+    expect(d.body.innerHTML).toContain('support-character');
+  });
+
+  it('shows a supporter their boosts with change and stop', () => {
+    const mine = {
+      character: 'Frickin',
+      boosts: 2,
+      status: 'active',
+      renews_at: '2027-01-06T00:00:00Z',
+      cancel_at_period_end: false,
+    };
+    const d = doc(render(SupportControls, { props: { ...base, view: view({ mine }), characters: [] } }).body);
+    expect(byTestid(d, 'support-mine')?.textContent).toContain('2 boosts');
+    expect(byTestid(d, 'support-mine')?.textContent).toContain('Renews 6 Jan');
+    expect(byTestid(d, 'support-change')).not.toBeNull();
+    expect(byTestid(d, 'support-cancel')).not.toBeNull();
+    expect(byTestid(d, 'support-boost')).toBeNull();
+  });
+
+  it('tells a visitor only members can boost', () => {
+    const d = doc(render(SupportControls, { props: { ...base, view: view(), characters: [] } }).body);
+    expect(byTestid(d, 'support-members-only')).not.toBeNull();
+    expect(byTestid(d, 'support-boost')).toBeNull();
+  });
+});
+
+describe('SupportedBy', () => {
+  it('lists four names then "and 2 more" for six supporters', () => {
+    const six = [
+      ...SUPPORTERS,
+      { character: 'Ana', class: 'mage', boosts: 1 },
+      { character: 'Bo', class: 'rogue', boosts: 1 },
+    ];
+    const text = doc(render(SupportedBy, { props: { supporters: six } }).body)
+      .body.textContent?.replace(/\s+/g, ' ')
+      .trim();
+    expect(text).toBe('Supported by Uzi, Frickin, Roy, Solenne and 2 more');
+  });
+
+  it('joins the last of a few with "and"', () => {
+    const text = doc(render(SupportedBy, { props: { supporters: SUPPORTERS.slice(0, 2) } }).body)
+      .body.textContent?.replace(/\s+/g, ' ')
+      .trim();
+    expect(text).toBe('Supported by Uzi and Frickin');
+  });
+});

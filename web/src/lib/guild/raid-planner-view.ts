@@ -72,11 +72,12 @@ export interface PlannerGroup {
   empty?: string;
 }
 
-const STATE_ORDER: readonly GuildSignupState[] = ['in', 'late', 'bench', 'out'];
+const STATE_ORDER: readonly GuildSignupState[] = ['in', 'late', 'bench', 'maybe', 'out'];
 const STATE_LABELS: Readonly<Record<GuildSignupState, string>> = {
   in: raidCopy.segments.in,
   late: raidCopy.subheads.late,
   bench: raidCopy.subheads.bench,
+  maybe: raidCopy.subheads.maybe,
   out: raidCopy.subheads.out,
 };
 const GROUP_LABELS: Readonly<Record<GuildRaidGroup, string>> = {
@@ -92,7 +93,7 @@ function stateRank(state: GuildSignupState | null): number {
 
 function signedRows(raid: GuildRaidView): RosterRow[] {
   const groups = rosterGroups(raid);
-  return [...groups.in, ...groups.late, ...groups.bench, ...groups.out];
+  return [...groups.in, ...groups.late, ...groups.bench, ...groups.maybe, ...groups.out];
 }
 
 function byStatus(raid: GuildRaidView): PlannerGroup[] {
@@ -112,7 +113,7 @@ function byRole(raid: GuildRaidView): PlannerGroup[] {
     rows: groups.groups[group],
     empty: raidCopy.emptyGroup[group],
   }));
-  const rest = (['late', 'bench', 'out'] as const)
+  const rest = (['late', 'bench', 'maybe', 'out'] as const)
     .map((state) => ({ id: state, label: STATE_LABELS[state], rows: groups[state] }))
     .filter((group) => group.rows.length > 0);
   return [...roles, ...rest];
@@ -156,6 +157,7 @@ const STATE_TONE: Readonly<Record<GuildSignupState, StateTone>> = {
   in: 'success',
   late: 'warn',
   bench: 'muted',
+  maybe: 'muted',
   out: 'danger',
 };
 

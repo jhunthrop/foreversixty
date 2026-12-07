@@ -126,9 +126,12 @@ type RaidPosted struct {
 	Timezone string
 	// RaidURL is the raid page; CrestURL the guild's crest_url (a thumbnail only when absolute).
 	RaidURL, CrestURL string
-	Counts            RaidCounts
-	Size              int
-	SizeKnown         bool
+	// HeaderURL is a supported guild's header image (level I and up), the embed's large image
+	// when absolute; empty for any other guild.
+	HeaderURL string
+	Counts    RaidCounts
+	Size      int
+	SizeKnown bool
 	// Roster is every sign-up as the post lists it (spec 2026-10-28 §P.9).
 	Roster []RosterLine
 	// NoRoles is a guild event (events spec §3.5): no role groups and no specs, one list of
@@ -296,6 +299,9 @@ func raidBaseEmbed(in RaidPosted, prefix string, now time.Time) Embed {
 	e := guildBaseEmbed(in.GuildName, title, link, now)
 	if isAbsolute(in.CrestURL) {
 		e.Thumbnail = in.CrestURL
+	}
+	if isAbsolute(in.HeaderURL) {
+		e.Image = in.HeaderURL
 	}
 	return e
 }
