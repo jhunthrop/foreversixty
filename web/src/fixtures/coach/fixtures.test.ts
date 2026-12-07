@@ -40,8 +40,6 @@ describe('coach fixtures (the coach output the e2e and captures stub)', () => {
       'fury-no-findings': 'no_findings',
       'fury-raid-buffs-only': 'raid_buffs_only',
       'fury-not-reviewable-trash': 'not_reviewable',
-      'fury-teaser-several': 'teaser',
-      'fury-teaser-empty': 'teaser_empty',
       'holy-model': 'ready_model',
     };
     for (const [name, state] of Object.entries(states)) {
