@@ -64,7 +64,8 @@ export const NAV_FOOTER: readonly NavDoor[] = [
 ];
 
 /** The viewer's guild's sub-pages under its name in the nav. Support joins in plan 3. */
-export type GuildPageId = 'overview' | 'raids' | 'roster' | 'applications' | 'loot' | 'readiness' | 'settings';
+export type GuildPageId =
+  'overview' | 'raids' | 'roster' | 'applications' | 'loot' | 'readiness' | 'analytics' | 'settings';
 
 export interface GuildPage {
   readonly id: GuildPageId;
@@ -81,6 +82,7 @@ export const GUILD_PAGES: readonly GuildPage[] = [
   { id: 'applications', label: 'Applications', icon: 'paste-export' },
   { id: 'loot', label: 'Loot council', icon: 'bis' },
   { id: 'readiness', label: 'Readiness', icon: 'target' },
+  { id: 'analytics', label: 'Analytics', icon: 'rankings', officer: true },
   { id: 'settings', label: 'Settings', icon: 'manage', officer: true },
 ];
 

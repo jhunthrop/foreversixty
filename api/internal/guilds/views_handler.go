@@ -37,12 +37,13 @@ type viewBody struct {
 	Character string `json:"character"`
 }
 
-// mountViewRoutes registers the beacon.
+// mountViewRoutes registers the beacon and the officers' analytics.
 func mountViewRoutes(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	limit := httpx.RateLimitPer(viewsPerMinute, time.Minute, trustedProxyHops)
 	mux.Handle("POST /v1/guilds/{id}/views", limit(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.recordView(w, r, trustedProxyHops)
 	})))
+	mux.HandleFunc("GET /v1/guilds/{id}/analytics", auth.RequireSession(s.analytics))
 }
 
 func (s *Service) recordView(w http.ResponseWriter, r *http.Request, trustedProxyHops int) {

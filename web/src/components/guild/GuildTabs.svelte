@@ -5,7 +5,7 @@
   import { tabIdOfHash } from '../../lib/guild/raids-hash';
 
   export type GuildTabId =
-    'overview' | 'roster' | 'raids' | 'progression' | 'readiness' | 'loot' | 'settings';
+    'overview' | 'roster' | 'raids' | 'progression' | 'readiness' | 'loot' | 'analytics' | 'settings';
 
   export const GUILD_TABS: { id: GuildTabId; label: string }[] = [
     { id: 'overview', label: 'Overview' },
@@ -14,6 +14,7 @@
     { id: 'progression', label: 'Progression' },
     { id: 'readiness', label: 'Readiness' },
     { id: 'loot', label: 'Loot' },
+    { id: 'analytics', label: 'Analytics' },
     { id: 'settings', label: 'Settings' },
   ];
 
@@ -26,7 +27,7 @@
     'readiness',
     'loot',
   ];
-  const OFFICER_TABS: readonly GuildTabId[] = [...MEMBER_TABS, 'settings'];
+  const OFFICER_TABS: readonly GuildTabId[] = [...MEMBER_TABS, 'analytics', 'settings'];
 
   /** Spec §4.0's visibility matrix, stated once: which tab ids a role may ever reach,
    *  including by a stale/bookmarked hash (never a 403 page, never a tab rendered with its

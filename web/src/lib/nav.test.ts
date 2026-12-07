@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  GUILD_PAGES,
-  NAV_FOOTER,
-  NAV_SECTIONS,
-  SETUP_NAV_ITEM,
-  guildPageHref,
-  isCurrent,
-} from './nav';
+import { GUILD_PAGES, NAV_FOOTER, NAV_SECTIONS, SETUP_NAV_ITEM, guildPageHref, isCurrent } from './nav';
 import { UI_ICONS } from './ui/ui-icons';
 
 const pairs = (doors: readonly { label: string; href: string }[]) => doors.map((d) => [d.label, d.href]);
@@ -63,7 +56,7 @@ describe('side nav model', () => {
     expect(isCurrent(home, '/bis')).toBe(false);
   });
 
-  it("lists the guild's pages, Settings for officers only", () => {
+  it("lists the guild's pages, Analytics and Settings for officers only", () => {
     expect(GUILD_PAGES.map((p) => p.label)).toEqual([
       'Overview',
       'Raid nights',
@@ -71,9 +64,10 @@ describe('side nav model', () => {
       'Applications',
       'Loot council',
       'Readiness',
+      'Analytics',
       'Settings',
     ]);
-    expect(GUILD_PAGES.filter((p) => p.officer).map((p) => p.id)).toEqual(['settings']);
+    expect(GUILD_PAGES.filter((p) => p.officer).map((p) => p.id)).toEqual(['analytics', 'settings']);
   });
 
   it('links a guild page as a hash tab, Applications as its sub-route', () => {

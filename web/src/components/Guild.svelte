@@ -115,6 +115,7 @@
   const readinessLazy = createLazyComponent(() => import('./guild/GuildReadiness.svelte'));
   const lootLazy = createLazyComponent(() => import('./guild/GuildLoot.svelte'));
   const settingsLazy = createLazyComponent(() => import('./guild/GuildSettingsTab.svelte'));
+  const analyticsLazy = createLazyComponent(() => import('./guild/GuildAnalyticsTab.svelte'));
   /** The raid line in the band (raids spec 3.4): its own chunk, started the moment the viewer's
    *  membership is known, so it lands alongside /home and keeps the entry chunk under budget. */
   const bandLineLazy = createLazyComponent(() => import('./guild/RaidBandLine.svelte'));
@@ -613,6 +614,7 @@
     else if (activeTab === 'readiness') readinessLazy.load();
     else if (activeTab === 'loot') lootLazy.load();
     else if (activeTab === 'settings') settingsLazy.load();
+    else if (activeTab === 'analytics') analyticsLazy.load();
   });
 
   // ---------------------------------------------------------------------------------------
@@ -1095,6 +1097,13 @@
       {:else}
         <Skeleton lines={6} minHeight="min-h-[360px]" testid="guild-loot-skeleton" />
         {@render lazyFallback(lootLazy)}
+      {/if}
+    {:else if activeTab === 'analytics' && officerView && guildId !== null}
+      {#if analyticsLazy.current}
+        <analyticsLazy.current {guildId} {guildPath} />
+      {:else}
+        <Skeleton lines={6} minHeight="min-h-[360px]" testid="guild-analytics-skeleton" />
+        {@render lazyFallback(analyticsLazy)}
       {/if}
     {:else if activeTab === 'settings' && officerView && home !== null}
       {#if settingsLazy.current}
