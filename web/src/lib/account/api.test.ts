@@ -1,13 +1,11 @@
 // @vitest-environment jsdom
 // web/src/lib/account/api.test.ts
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mockEntitlements, premiumEntitlements } from '../../test-support/billing-fixtures';
 import { invalidate, subscribe } from '../data/query';
 import {
   reportNightAt,
   ACCOUNT_FAILED,
   AccountError,
-  type BillingView,
   battlenetStartUrl,
   companionsOf,
   connectDeviceApprove,
@@ -15,7 +13,6 @@ import {
   connectDeviceLookup,
   csrfToken,
   deleteAccount,
-  effectiveServerSims,
   fetchMe,
   fetchMeOnce,
   forgetSession,
@@ -204,7 +201,7 @@ describe('the account API', () => {
 
   it('a sign-out the server refuses keeps the session: the cached /v1/me is never dropped', async () => {
     const apiBase = `${API}/signout-refused`;
-    const me = { user: { id: 1 }, characters: [], guilds: [], entitlements: mockEntitlements() };
+    const me = { user: { id: 1 }, characters: [], guilds: [] };
     vi.stubGlobal(
       'fetch',
       vi.fn<GlobalFetch>().mockResolvedValueOnce(envelope(me)).mockResolvedValueOnce(envelope(null, 500)),
@@ -222,23 +219,12 @@ describe('the account API', () => {
   it.each([
     ['setAnonymize', (base: string) => setAnonymize(true, base)],
     ['setMainCharacter', (base: string) => setMainCharacter('us/hardcore/elyra', base)],
-  ])('%s caches the PATCH answer with its price facts normalized', async (name, patch) => {
+  ])('%s caches the PATCH answer with its guild entries normalized', async (name, patch) => {
     const apiBase = `${API}/patch-normalize-${name}`;
     const me = {
       user: { id: 1, battletag: null, email: null, role: 'user', anonymize: false },
       characters: [],
-      guilds: [],
-      entitlements: mockEntitlements({
-        billing: {
-          plan: 'premium',
-          status: 'active',
-          current_period_end: null,
-          cancel_at_period_end: false,
-          founder: false,
-          interval: '',
-          amount_cents: '',
-        } as unknown as BillingView,
-      }),
+      guilds: [{ id: 2, name: 'OLYMPUS XXVII', rank: 'member', verified: false, claim: { state: 'bogus' } }],
     };
     vi.stubGlobal(
       'fetch',
@@ -246,7 +232,7 @@ describe('the account API', () => {
     );
     await patch(apiBase);
     const cached = await fetchMeOnce(apiBase);
-    expect(cached?.entitlements?.billing).toMatchObject({ interval: null, amount_cents: null });
+    expect(cached?.guilds[0]).toMatchObject({ claim: null, slug: '', faction: null });
   });
 
   it('turns a network failure into an AccountError with a message a page can print', async () => {
@@ -373,7 +359,6 @@ describe('fetchMeOnce', () => {
     vi.stubGlobal('fetch', fetchSpy);
     const [a, b] = await Promise.all([fetchMeOnce(API), fetchMeOnce(API)]);
     expect(a).toMatchObject(ME);
-    expect(a?.guilds[0]?.subscribe).toBeNull();
     expect(b).toMatchObject(ME);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
@@ -385,57 +370,6 @@ describe('fetchMeOnce', () => {
     forgetSession();
     await fetchMeOnce(API);
     expect(fetchSpy).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe('log_coach on a parsed /v1/me', () => {
-  it.each([
-    ['Premium', premiumEntitlements(), true],
-    ['free', mockEntitlements(), false],
-  ])('a %s account reads log_coach %s', async (_name, entitlements, want) => {
-    const me = { ...ME, entitlements };
-    vi.stubGlobal(
-      'fetch',
-      vi.fn<GlobalFetch>(async () => envelope(me)),
-    );
-    const parsed = await fetchMe(`${API}/log-coach-${want}`);
-    expect(parsed?.entitlements?.log_coach).toBe(want);
-  });
-});
-
-describe('effectiveServerSims', () => {
-  it('is false for a signed-out visitor', () => {
-    expect(effectiveServerSims(null)).toBe(false);
-  });
-
-  it('prefers entitlements.server_sims when present', () => {
-    const me = {
-      user: { id: 1, battletag: 'A', email: null, role: 'user', anonymize: false, premium: false },
-      characters: [],
-      guilds: [],
-      entitlements: {
-        server_sims: true,
-        retention: false,
-        multi_compare: false,
-        history: false,
-        notifications: false,
-        officer_views: false,
-        roster_check: false,
-        log_coach: false,
-        supporter_mark: false,
-        billing: null,
-      },
-    } as unknown as Parameters<typeof effectiveServerSims>[0];
-    expect(effectiveServerSims(me)).toBe(true);
-  });
-
-  it('falls back to user.premium when entitlements is absent (pre-API-lane fixtures)', () => {
-    const me = {
-      user: { id: 1, battletag: 'A', email: null, role: 'user', anonymize: false, premium: true },
-      characters: [],
-      guilds: [],
-    } as unknown as Parameters<typeof effectiveServerSims>[0];
-    expect(effectiveServerSims(me)).toBe(true);
   });
 });
 
@@ -589,7 +523,7 @@ describe('deleteAccount', () => {
   it('sends DELETE /v1/me with what was typed and the CSRF header, then forgets the session', async () => {
     const apiBase = `${API}/delete-ok`;
     document.cookie = 'fs_csrf=tok; path=/';
-    const me = { user: { id: 1 }, characters: [], guilds: [], entitlements: mockEntitlements() };
+    const me = { user: { id: 1 }, characters: [], guilds: [] };
     const upstream = vi
       .fn<GlobalFetch>()
       .mockResolvedValueOnce(envelope(me))
@@ -620,10 +554,9 @@ describe('deleteAccount', () => {
       'You hold the claim on Olympus XXVII, so deleting your account would cancel its Guild plan.',
     ],
     [400, 'confirm_mismatch', 'Type your BattleTag or delete to confirm.'],
-    [503, 'billing_unavailable', 'Could not cancel your subscription just now, so nothing was deleted.'],
   ])('a %i %s throws the API message and keeps the session', async (status, code, message) => {
     const apiBase = `${API}/delete-${code}`;
-    const me = { user: { id: 1 }, characters: [], guilds: [], entitlements: mockEntitlements() };
+    const me = { user: { id: 1 }, characters: [], guilds: [] };
     vi.stubGlobal(
       'fetch',
       vi

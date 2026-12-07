@@ -4,27 +4,20 @@
 // function is the one place a browser request to our API is built, and a second copy here
 // would be a second place for the CSRF header to go wrong.
 //
-// Two rules the contract sets and this file enforces:
-//   * a saved result carries its whole request, character included: it is plain JSON and a
-//     few hundred bytes, and a saved sim that could not say what it simmed would be useless;
-//   * POST /v1/sims/run answers 402 when the account is not premium. The envelope's error
-//     has no machine-readable code in the phase-3 TypeScript mirror, so premium is keyed off
-//     the status, and the copy is ours rather than the API's. Whether to offer the control at
-//     all is decided from `user.premium` on GET /v1/me, not from a failed call.
+// A saved result carries its whole request, character included: it is plain JSON and a few
+// hundred bytes, and a saved sim that could not say what it simmed would be useless. The web
+// never starts a sim on the server: it runs every sim in the browser and only lists the
+// server runs the addon or the apps started.
 import { AccountError, invalidateMe, requestEnvelope } from '../account/api';
 import type { CharacterPath } from '../characters';
 import { invalidate, query } from '../data/query';
 import { API_BASE_URL } from '../planner/config';
 import type { BuildRecord } from '../planner/types';
-import type { BulkServerProgress } from './bulk-types';
 import { bulkCopy, simCopy } from './copy';
-import { serverRunsCopy } from './server-runs-copy';
 import { landingCopy } from './landing-copy';
 import type { KindFilter } from './history';
 import type { PhaseRow } from './phase';
-import type { SimInput, SimListPage, SimProgress, SimRequest, SimResult, SpecFidelity } from './types';
-
-export const PREMIUM_REQUIRED_STATUS = 402;
+import type { SimInput, SimListPage, SimResult, SpecFidelity } from './types';
 
 export class SimApiError extends Error {
   constructor(
@@ -45,7 +38,6 @@ export class SimApiError extends Error {
  */
 function asSimError(error: unknown, fallback: string, notFoundMessage?: string): SimApiError {
   const status = error instanceof AccountError ? error.status : 0;
-  if (status === PREMIUM_REQUIRED_STATUS) return new SimApiError(simCopy.premiumRequired, status);
   if (status === 404) return new SimApiError(notFoundMessage ?? simCopy.notFound, status);
   return new SimApiError(fallback, status);
 }
@@ -176,18 +168,6 @@ export function listMySims(
   );
 }
 
-/** The premium lane. Throws SimApiError with status 402 when the account is not premium. */
-export async function dispatchServerSim(
-  request: SimRequest,
-  apiBase: string = API_BASE_URL,
-): Promise<string> {
-  const data = await call<{ sim_id: string }>('/v1/sims/run', apiBase, simCopy.saveFailed, {
-    method: 'POST',
-    body: request,
-  });
-  return data.sim_id;
-}
-
 /**
  * Marks a finished server run seen (204, no body) and drops the cached /v1/me so the band's
  * "done while away" line re-reads. `call` is not used: it treats an empty body as a failure.
@@ -202,40 +182,6 @@ export async function markSimSeen(simId: string, apiBase: string = API_BASE_URL)
     throw asSimError(error, simCopy.saveFailed);
   }
   invalidateMe(apiBase);
-}
-
-/** Starts a failed server run again by id; answers the new run's id. */
-export async function rerunSim(simId: string, apiBase: string = API_BASE_URL): Promise<string> {
-  const data = await call<{ sim_id: string }>(
-    `/v1/sims/${simId}/rerun`,
-    apiBase,
-    serverRunsCopy.runAgainFailed,
-    { method: 'POST' },
-  );
-  return data.sim_id;
-}
-
-// Not cached: a poll's whole point is a fresh answer every call (see the plan's Task 8 ruling).
-export function fetchSimProgress(simId: string, apiBase: string = API_BASE_URL): Promise<SimProgress> {
-  return call<SimProgress>(`/v1/sims/${simId}/progress`, apiBase, simCopy.loadFailed, {
-    credentials: 'omit',
-  });
-}
-
-/**
- * The same route `fetchSimProgress` reads, typed for a bulk job's three extra columns. The
- * premium bulk dispatch itself is `dispatchServerSim` unchanged: a `BulkRequest` is a
- * `SimRequest`, the API derives the kind from the body, and a second POST helper would be a
- * second place for the CSRF header to go wrong.
- */
-// Not cached: a poll's whole point is a fresh answer every call (see the plan's Task 8 ruling).
-export function fetchBulkProgress(
-  simId: string,
-  apiBase: string = API_BASE_URL,
-): Promise<BulkServerProgress> {
-  return call<BulkServerProgress>(`/v1/sims/${simId}/progress`, apiBase, simCopy.loadFailed, {
-    credentials: 'omit',
-  });
 }
 
 export async function fetchSpecs(apiBase: string = API_BASE_URL): Promise<SpecFidelity[]> {

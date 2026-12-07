@@ -60,7 +60,7 @@ export async function fetchFightCoach(
   return normalizeFightCoach(await get(path, apiBase));
 }
 
-/** The account's last raid line and, for Premium, the newest stored reviews. */
+/** The account's last raid line and the newest stored reviews. */
 export async function fetchCoachRecent(apiBase: string = API_BASE_URL): Promise<CoachRecent> {
   return normalizeRecent(await get('/v1/me/coach/recent', apiBase));
 }

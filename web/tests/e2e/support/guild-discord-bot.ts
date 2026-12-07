@@ -15,7 +15,7 @@ import {
   type GuildDiscordStub,
   type GuildDiscordStubOptions,
 } from './guild-discord';
-import { SETTINGS_GUILD } from '../../../src/test-support/billing-fixtures';
+import { SETTINGS_GUILD } from '../../../src/test-support/guild-settings-fixtures';
 
 export { E2E_API_BASE, NOT_CONNECTED, SETTINGS_GUILD_PATH, guildChannel };
 

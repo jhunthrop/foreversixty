@@ -1,8 +1,8 @@
 // web/src/lib/guild/discord-bot-api.ts
 // The guild bot's routes (discord bot spec §9): the install navigation, the channel list, the
 // channel save, the test post and the remove. Same transport and error class as api.ts, so a
-// refusal is a `GuildApiError` carrying the API's status and `code` (`channel_unusable`,
-// `guild_plan_required`). Each write drops the guild's cached reads, as discord-api.ts does.
+// refusal is a `GuildApiError` carrying the API's status and `code` (`channel_unusable`).
+// Each write drops the guild's cached reads, as discord-api.ts does.
 import { API_BASE_URL } from '../planner/config';
 import {
   call,

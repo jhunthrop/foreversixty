@@ -5,8 +5,8 @@
      (public sees public reports only, per the existing report-visibility rule server
      side) -- this component renders whatever `rows` it is given.
      Raids spec 3.1: above the nights, verified members and officers get `Planned`; officers get
-     `Plan an event` (disabled with the gate sentence in officer-read-only; the cap line at 12 raids
-     limits raids only, so the button stays live) and the form in place under the header row. One minute tick feeds every row's countdown. -->
+     `Plan an event` (the cap line at 12 raids limits raids only, so the button stays live) and the
+     form in place under the header row. One minute tick feeds every row's countdown. -->
 <script lang="ts">
   import EmptyState from '../ui/EmptyState.svelte';
   import { minuteClock } from '../../lib/ui/minute-clock.svelte';
@@ -38,9 +38,7 @@
   import { createRaid, type RaidInput } from '../../lib/guild/raids-api';
   import { planRaid } from '../../lib/guild/raids-tab-controller';
   import { button } from '../../lib/ui/button';
-  import type { GateFacts } from '../../lib/guild/plan-gate';
   import { viewerZone } from '../../lib/dates';
-  import GuildPlanGate from './GuildPlanGate.svelte';
   import GuildPlannedRaids from './GuildPlannedRaids.svelte';
   import RaidForm from './RaidForm.svelte';
 
@@ -55,12 +53,9 @@
     /** The guild channel's state from the raids page; falls back to a planned raid's. */
     discord?: GuildRaidDiscord | null;
     officer?: boolean;
-    officerTools?: boolean;
     /** A verified member of this guild. */
     memberView?: boolean;
     settingsHref?: string;
-    /** The gate sentence's facts (spec 2026-11-05 §3.2). */
-    gateFacts: GateFacts;
     /** The guild page's own path; each planned row links under it. */
     guildPath?: string;
     /** Pins the clock (tests); otherwise the tab ticks once a minute. */
@@ -68,8 +63,6 @@
     viewerTimezone?: string;
     /** Re-reads the raids page after a raid is planned. */
     onPlanned?: () => Promise<void>;
-    /** A create was refused with `guild_plan_required`: the tab turns officer-read-only. */
-    onPlanRefused?: () => void;
     /** The tab opens with the plan form up: the Before raids open card's Plan an event. */
     openForm?: boolean;
   }
@@ -83,30 +76,21 @@
     guildTimezone = null,
     discord = null,
     officer = false,
-    officerTools = true,
     memberView = false,
     settingsHref = '',
-    gateFacts,
     guildPath = '',
     now,
     viewerTimezone = viewerZone(),
     onPlanned = () => Promise.resolve(),
-    onPlanRefused = () => {},
     openForm = false,
   }: Props = $props();
 
-  const GATE_ID = 'officer-tools-gate-raids';
   const CAP_ID = 'guild-raids-cap';
 
   const showPlanned = $derived(planned !== undefined && (memberView || officer));
-  const readOnly = $derived(officer && !officerTools);
-  /** A gated officer with nothing planned gets no Planned panel: its empty line invites a plan the
-   *  disabled button above cannot make (raids spec 3.1, guild round 3). Rows still planned (a lapsed
-   *  plan) keep the panel, so their sign-ups stay reachable. */
-  const showPlannedPanel = $derived(showPlanned && !(readOnly && (planned?.length ?? 0) === 0));
   const plannedCount = $derived(openRaidCount(planned ?? []));
   const atCap = $derived(plannedCount >= RAID_CAP);
-  const planDescribedBy = $derived(readOnly ? GATE_ID : atCap ? CAP_ID : undefined);
+  const planDescribedBy = $derived(atCap ? CAP_ID : undefined);
 
   const rowClock = minuteClock(
     () => now,
@@ -128,7 +112,7 @@
 
   async function submitPlan(payload: RaidInput): Promise<RaidSubmitResult> {
     if (guildId === null) return { ok: false, code: 'no_guild', message: raidCopy.form.errors.failed };
-    const result = await planRaid(guildId, payload, { create: createRaid, reload: onPlanned, onPlanRefused });
+    const result = await planRaid(guildId, payload, { create: createRaid, reload: onPlanned });
     if (result.ok) await closeForm();
     return result;
   }
@@ -217,8 +201,7 @@
           <button
             type="button"
             bind:this={planButton}
-            class={button(readOnly ? 'secondary' : 'primary', 'sm')}
-            disabled={readOnly}
+            class={button('primary', 'sm')}
             aria-describedby={planDescribedBy}
             onclick={() => (formOpen = true)}
             data-testid="guild-raids-plan">{raidCopy.planButton}</button
@@ -226,9 +209,7 @@
         {/if}
       {/snippet}
       <div class="flex flex-col gap-4">
-        {#if officer && readOnly}
-          <GuildPlanGate tab="raids" facts={gateFacts} />
-        {:else if officer && atCap}
+        {#if officer && atCap}
           <p id={CAP_ID} class="text-muted text-[13px]" data-testid="guild-raids-cap">{raidCopy.cap}</p>
         {/if}
         {#if formOpen && officer && planned !== undefined}
@@ -245,7 +226,7 @@
             onCancel={() => void closeForm()}
           />
         {/if}
-        {#if showPlannedPanel && planned !== undefined}
+        {#if showPlanned && planned !== undefined}
           <GuildPlannedRaids {planned} {officer} {guildPath} now={rowClock.now} {viewerTimezone} />
         {/if}
       </div>

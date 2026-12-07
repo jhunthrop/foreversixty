@@ -29,16 +29,13 @@ export function writeFailedLine(thrown: unknown, failed: string): string {
   return isRateLimited(thrown) ? raidCopy.rateLimited : failed;
 }
 
-/** A refused create or edit as the form's line: a 422 field under its field, the cap, the plan
- *  gate and the rate limit under the actions, anything else as the generic failure. */
+/** A refused create or edit as the form's line: a 422 field under its field, the cap and the rate
+ *  limit under the actions, anything else as the generic failure. */
 export function submitRefusal(thrown: unknown): RaidSubmitResult {
   const failed = { ok: false as const, code: 'failed', message: raidCopy.form.errors.failed };
   if (!(thrown instanceof GuildApiError)) return failed;
   if (isRateLimited(thrown)) return { ok: false, code: 'rate_limited', message: raidCopy.rateLimited };
   if (thrown.code === 'raid_cap') return { ok: false, code: thrown.code, message: raidCopy.form.errors.cap };
-  if (thrown.code === 'guild_plan_required') {
-    return { ok: false, code: thrown.code, message: raidCopy.races.officerToolsEnded };
-  }
   const field = Object.keys(thrown.fields ?? {})
     .map(serverFieldFor)
     .find((mapped) => mapped !== null);
@@ -56,8 +53,6 @@ export interface PlanRaidDeps {
   create: (guildId: number, body: RaidInput) => Promise<unknown>;
   /** Re-reads the raids page after a create (the write already dropped the cache). */
   reload: () => Promise<void>;
-  /** The guild's officer tools ended after the page loaded. */
-  onPlanRefused: () => void;
 }
 
 export async function planRaid(
@@ -68,9 +63,7 @@ export async function planRaid(
   try {
     await deps.create(guildId, payload);
   } catch (thrown) {
-    const refusal = submitRefusal(thrown);
-    if (!refusal.ok && refusal.code === 'guild_plan_required') deps.onPlanRefused();
-    return refusal;
+    return submitRefusal(thrown);
   }
   await deps.reload().catch(() => undefined);
   return { ok: true };

@@ -3,12 +3,14 @@
      surface (set inline so no inherited colour can brighten it). Public surfaces show this or
      nothing; it is never drawn on a crest and never links anywhere. -->
 <script lang="ts">
-  import { premiumBlockCopy } from '../lib/billing/copy';
+  import { sharedPremiumSupporterChip } from '../lib/copy/shared/premium.generated';
+
+  const SUPPORTER_TOOLTIP = 'Supports Forever Sixty';
 </script>
 
 <span
   class="text-label text-gold rounded-field shrink-0 border px-2 py-0.5 font-bold"
   style:border-color="var(--color-line)"
-  title={premiumBlockCopy.supporterTooltip}
-  data-testid="supporter-chip">{premiumBlockCopy.supporterChip}</span
+  title={SUPPORTER_TOOLTIP}
+  data-testid="supporter-chip">{sharedPremiumSupporterChip}</span
 >

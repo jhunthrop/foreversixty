@@ -8,7 +8,6 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { test, type Locator, type Page } from '@playwright/test';
 import type { GuildChannelPermission } from '../../../src/lib/guild/api';
-import { mockEntitlements } from '../../../src/test-support/billing-fixtures';
 import { addSessionHint, createHold, seedWarm } from '../../e2e/support/account-reserve';
 import { envelope as plainEnvelope } from '../../e2e/support/discord-notifications';
 import { GUILD_URL, NOW, stubGuildRaids } from '../../e2e/support/guild-raids';
@@ -198,7 +197,6 @@ function meBody(state: LinkState): unknown {
     user: { id: 7, battletag: 'Fixture#1234', email: null, role: 'user', anonymize: false },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ notifications: true }),
     discord_link_available: true,
     discord_link: state.linked === true ? { display_name: DISPLAY_NAME } : null,
     discord_link_suggested: state.linked === true ? null : (state.suggested ?? null),

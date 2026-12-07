@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { accountPlanCopy } from '../billing/account-plan-copy';
 import { selectorCopy } from './copy';
 
 describe('selector account copy', () => {
@@ -9,12 +8,8 @@ describe('selector account copy', () => {
       bnet: 'Signed in with Battle.net',
       email: 'Signed in with an email link',
     });
-    expect(account.premiumTag).toBe('Premium');
     expect(account.profile).toBe('Character page');
     expect(account.account).toBe('Account');
-    expect(account.plan).toBe('Plan');
-    expect(account.planSubFree).toBe('Free');
-    expect(account.founderTag).toBe(accountPlanCopy.founder.pill);
     expect(account.signOut).toBe('Sign out');
     expect(account.signingOut).toBe('Signing out…');
     expect(account.signOutFailed).toBe('Could not sign out. Try again.');

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { mockEntitlements } from '../../test-support/billing-fixtures';
 import { discordBlock } from '../../test-support/notifications-api';
 import type { DiscordNotifications, Me } from './api';
 import {
@@ -12,115 +11,35 @@ import {
   sourceOf,
   failureWarning,
   looksLikeWebhookURL,
-  premiumRowLinked,
-  premiumRowValue,
-  premiumRowVisible,
   stateTagFor,
   webhookInputError,
 } from './notifications';
 
-function me(entitled: boolean, discord?: DiscordNotifications | null): Me {
+function me(discord?: DiscordNotifications | null): Me {
   return {
     user: { id: 1, battletag: null, email: null, role: 'user', anonymize: false },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ notifications: entitled }),
     ...(discord === undefined ? {} : { notifications: { discord } }),
   };
 }
 
 describe('blockState', () => {
-  it('is free when not entitled and nothing is saved', () => {
-    expect(blockState(me(false, null)).state).toBe('free');
-  });
-
   it('is off when /v1/me has no notifications key: the deployment has the feature off', () => {
-    expect(blockState(me(false)).state).toBe('off');
-    expect(blockState(me(true)).state).toBe('off');
+    expect(blockState(me()).state).toBe('off');
   });
 
-  it('is empty for a payer whose /v1/me carries the key with no webhook', () => {
-    expect(blockState(me(true, null)).state).toBe('empty');
+  it('is empty when /v1/me carries the key with no webhook, for every account', () => {
+    expect(blockState(me(null)).state).toBe('empty');
   });
 
   it('is saved for a working webhook and carries it', () => {
     const discord = discordBlock();
-    expect(blockState(me(true, discord))).toEqual({ state: 'saved', discord });
+    expect(blockState(me(discord))).toEqual({ state: 'saved', discord });
   });
 
-  it('is disabled for any non-null reason while entitled', () => {
-    expect(blockState(me(true, discordBlock({ disabled_reason: 'failed five times' }))).state).toBe(
-      'disabled',
-    );
-  });
-
-  it('is lapsed when a webhook is kept without the entitlement, whatever the reason', () => {
-    expect(blockState(me(false, discordBlock())).state).toBe('lapsed');
-    expect(blockState(me(false, discordBlock({ disabled_reason: 'failed five times' }))).state).toBe(
-      'lapsed',
-    );
-    expect(blockState(me(false, discordBlock({ disabled_reason: 'plan lapsed' }))).state).toBe('lapsed');
-  });
-
-  it('is free when an older /v1/me carries no entitlements at all', () => {
-    const bare: Me = { ...me(true, null), entitlements: undefined };
-    expect(blockState(bare).state).toBe('free');
-  });
-});
-
-describe('premiumRowValue', () => {
-  const both = { sim_finished: true, upload_parsed: true, upload_private: false };
-  const none = { sim_finished: false, upload_parsed: false, upload_private: false };
-  it.each([
-    ['free', me(false, null), 'Premium\u00A0only'],
-    ['payer, nothing saved', me(true, null), 'Off\u00A0·\u00A0set\u00A0up'],
-    ['two events', me(true, discordBlock({ events: both })), 'On\u00A0·\u00A02\u00A0events'],
-    [
-      'one event',
-      me(true, discordBlock({ events: { ...none, upload_parsed: true } })),
-      'On\u00A0·\u00A01\u00A0event',
-    ],
-    ['no event', me(true, discordBlock({ events: none })), 'Off\u00A0· no events chosen'],
-    [
-      'switched off',
-      me(true, discordBlock({ disabled_reason: 'failed five times', failures: 5 })),
-      'Off\u00A0· needs attention',
-    ],
-    ['lapsed', me(false, discordBlock()), 'Paused\u00A0· plan lapsed'],
-    ['feature off, entitled', me(true), 'Premium\u00A0only'],
-    ['feature off, lapsed', me(false), 'Premium\u00A0only'],
-  ])('reads %s', (_name, account, expected) => {
-    expect(premiumRowValue(account)).toBe(expected);
-  });
-
-  it('counts sim_finished plus upload_parsed only: upload_private is not an event', () => {
-    const allThree = { ...both, upload_private: true };
-    expect(premiumRowValue(me(true, discordBlock({ events: allThree })))).toBe(
-      'On\u00A0·\u00A02\u00A0events',
-    );
-    expect(premiumRowValue(me(true, discordBlock({ events: { ...none, upload_private: true } })))).toBe(
-      'Off\u00A0· no events chosen',
-    );
-  });
-
-  it('shows no row when the deployment has notifications off, and a row in every other state', () => {
-    expect(premiumRowVisible(me(true))).toBe(false);
-    expect(premiumRowVisible(me(false))).toBe(false);
-    expect(premiumRowVisible(me(false, null))).toBe(true);
-    expect(premiumRowVisible(me(true, null))).toBe(true);
-    expect(premiumRowVisible(me(true, discordBlock()))).toBe(true);
-    expect(premiumRowVisible(me(false, discordBlock()))).toBe(true);
-  });
-
-  it('links in every state but free', () => {
-    expect(premiumRowLinked(me(false, null))).toBe(false);
-    expect(premiumRowLinked(me(true, null))).toBe(true);
-    expect(premiumRowLinked(me(false, discordBlock()))).toBe(true);
-  });
-
-  it('does not link when the deployment has notifications off, whatever the entitlement', () => {
-    expect(premiumRowLinked(me(true))).toBe(false);
-    expect(premiumRowLinked(me(false))).toBe(false);
+  it('is disabled for a switched-off webhook', () => {
+    expect(blockState(me(discordBlock({ disabled_reason: 'failed five times' }))).state).toBe('disabled');
   });
 });
 
@@ -210,13 +129,13 @@ describe('webhookInputError', () => {
 describe('connectAvailable', () => {
   it('reads the flag; a missing key or no notifications reads false', () => {
     const withFlag = (connect: boolean | undefined): Me => ({
-      ...me(true, null),
+      ...me(null),
       notifications: { ...(connect === undefined ? {} : { connect }), discord: null },
     });
     expect(connectAvailable(withFlag(true))).toBe(true);
     expect(connectAvailable(withFlag(false))).toBe(false);
     expect(connectAvailable(withFlag(undefined))).toBe(false);
-    expect(connectAvailable(me(true))).toBe(false);
+    expect(connectAvailable(me())).toBe(false);
   });
 });
 
@@ -274,40 +193,33 @@ describe('connectUrl', () => {
 describe('stateTagFor', () => {
   const NBSP = '\u00A0';
 
-  it('is none when nothing is saved, free or empty', () => {
-    expect(stateTagFor(me(false, null))).toBeNull();
-    expect(stateTagFor(me(true, null))).toBeNull();
-    expect(stateTagFor(me(true))).toBeNull();
+  it('is none when nothing is saved', () => {
+    expect(stateTagFor(me(null))).toBeNull();
+    expect(stateTagFor(me(null))).toBeNull();
+    expect(stateTagFor(me())).toBeNull();
   });
 
-  it('reads like the Plan card row: on with its event count is a success tag with a dot', () => {
-    expect(stateTagFor(me(true, discordBlock()))).toEqual({
-      text: premiumRowValue(me(true, discordBlock())),
+  it('on with its event count is a success tag with a dot', () => {
+    expect(stateTagFor(me(discordBlock()))).toEqual({
+      text: `On${NBSP}·${NBSP}2${NBSP}events`,
       tone: 'success',
       dot: true,
     });
-    expect(premiumRowValue(me(true, discordBlock()))).toBe(`On${NBSP}·${NBSP}2${NBSP}events`);
   });
 
   it('saved with no event chosen is a quiet muted tag', () => {
     const none = discordBlock({
       events: { sim_finished: false, upload_parsed: false, upload_private: false },
     });
-    expect(stateTagFor(me(true, none))).toMatchObject({ tone: 'muted', dot: false });
+    expect(stateTagFor(me(none))).toMatchObject({ tone: 'muted', dot: false });
   });
 
   it('switched off is a danger tag in the needs-attention words', () => {
     const off = discordBlock({ disabled_reason: 'failed five times' });
-    expect(stateTagFor(me(true, off))).toEqual({
-      text: premiumRowValue(me(true, off)),
+    expect(stateTagFor(me(off))).toEqual({
+      text: `Off${NBSP}· needs attention`,
       tone: 'danger',
       dot: false,
     });
-    expect(premiumRowValue(me(true, off))).toContain('needs attention');
-  });
-
-  it('lapsed is a muted tag in the paused words', () => {
-    expect(stateTagFor(me(false, discordBlock()))).toMatchObject({ tone: 'muted', dot: false });
-    expect(premiumRowValue(me(false, discordBlock()))).toContain('Paused');
   });
 });

@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Me } from '../account/api';
-import { mockEntitlements } from '../../test-support/billing-fixtures';
 import { markSimSeenOnOpen } from './mark-seen-on-open';
 
 function me(server: boolean, unseen: string[] = ['sim-1']): Me {
@@ -8,7 +7,6 @@ function me(server: boolean, unseen: string[] = ['sim-1']): Me {
     user: { id: 7 },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ server_sims: server }),
     finished_sims: unseen.map((sim_id) => ({
       sim_id,
       spec: 'mage-frost',

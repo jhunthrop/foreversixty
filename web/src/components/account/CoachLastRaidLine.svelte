@@ -1,5 +1,5 @@
 <!-- web/src/components/account/CoachLastRaidLine.svelte -->
-<!-- The account's "last raid" coach line (experience spec 2026-10-28-log-coach section 3.3; premium
+<!-- The account's "last raid" coach line (experience spec 2026-10-28-log-coach section 3.3; account
      spec 2026-11-08 section 7.2): the Characters Plate's foot row, under the character rows. It
      loads GET /v1/me/coach/recent on its own, so a cold cache never slows the page, and draws only
      when there is a last raid: while loading, on a failed read and with no raid it draws nothing
@@ -19,12 +19,9 @@
   import type { CoachRecent } from '../../lib/coach/types';
 
   let {
-    premium,
     fetchRecent = () => fetchCoachRecent(),
     refreshDelayMs = 5000,
   }: {
-    /** `me.entitlements.log_coach`. */
-    premium: boolean;
     fetchRecent?: () => Promise<CoachRecent>;
     refreshDelayMs?: number;
   } = $props();
@@ -42,13 +39,8 @@
     muted: 'text-muted',
   };
 
-  // Getters, not captured values: `premium` follows /v1/me (stale-while-revalidate, so it can
-  // flip after first paint), and the copy below is re-derived from the raw answer when it does.
   const loader = createLastRaidLoader({
     fetchRecent: () => fetchRecent(),
-    get premium() {
-      return premium;
-    },
     get refreshDelayMs() {
       return refreshDelayMs;
     },
@@ -62,7 +54,7 @@
 
   // Only a raid draws a line (spec 2026-11-08 G5): loading, a failed read and no raid draw nothing.
   const view = $derived(
-    state.kind === 'ready' && state.recent.last_raid !== null ? lastRaidLine(state.recent, premium) : null,
+    state.kind === 'ready' && state.recent.last_raid !== null ? lastRaidLine(state.recent) : null,
   );
 </script>
 

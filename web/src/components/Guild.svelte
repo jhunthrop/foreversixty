@@ -44,7 +44,6 @@
     type GuildViewerRole,
   } from '../lib/guild/api';
   import { guildHomeCopy } from '../lib/guild/copy';
-  import { officerToolsOn, raidGuildToolsOn } from '../lib/guild/officer-tools';
   import { plannedReserveRows, rememberPlannedRows } from '../lib/guild/planned-reserve';
   import { browserStorage } from '../lib/guild/reserve-keys';
   import {
@@ -60,7 +59,6 @@
   import { publicTierCounts, showBandCounts, showsWeekOne } from '../lib/guild/overview-view';
   import { rosterGateState } from '../lib/guild/roster-gate';
   import { claimRowKind } from '../lib/guild/claim-row';
-  import { gateFactsFrom } from '../lib/guild/plan-gate';
   import { afterApprove, afterRemove, afterRemoveMember } from '../lib/guild/roster-model';
   import { levelingLine, needsLine, standingSentence } from '../lib/guild/standing';
   import { RAID_LEVEL } from '../lib/guild/readiness-view';
@@ -188,7 +186,7 @@
   let showContestConfirm = $state(false);
 
   let myGuildMembership = $state<
-    | (Pick<MeGuild, 'claim' | 'covered' | 'subscribe'> & { rank: string; verified: boolean; can: string[] })
+    | (Pick<MeGuild, 'claim'> & { rank: string; verified: boolean; can: string[] })
     | null
   >(null);
   let myCharacterKeys = $state<Set<string>>(new Set());
@@ -231,8 +229,6 @@
         verified: membership.verified,
         can: membership.can ?? [],
         claim: membership.claim,
-        covered: membership.covered,
-        subscribe: membership.subscribe,
       };
       const show = (page: GuildHome): void => {
         if (resolved !== requested) return;
@@ -294,16 +290,6 @@
    *  nothing else, so an officer who is not the guild master is never offered a guild master's
    *  controls by inference from her rank. */
   const can = $derived(myGuildMembership?.can ?? []);
-  /** Officer tools gate §3.1/§4: true until the API says the guild's officer tools are off, or
-   *  refuses an Award/Undo with `guild_plan_required` (the grant ended after the page loaded).
-   *  `?? true` is deliberate: the server's 403 is the real gate. */
-  let officerToolsEnded = $state(false);
-  /** `raid_guild_required` on an Award/Undo: the guild is Guild tier, so Loot and Readiness gate to Raid guild. */
-  let raidGuildEnded = $state(false);
-  const officerTools = $derived(officerToolsOn(role, home?.viewer?.officer_tools, officerToolsEnded));
-  const raidGuildTools = $derived(
-    raidGuildToolsOn(role, home?.viewer?.raid_guild_tools ?? true, raidGuildEnded),
-  );
   const officerView = $derived(role === 'officer' || role === 'moderator');
   /** The plan sentence's link (gate spec §3.2): the guild's settings tab. */
   const settingsHref = $derived(
@@ -312,20 +298,6 @@
       : '',
   );
   const guildId = $derived(home?.guild.id ?? data?.guild.id ?? null);
-  /** The gate sentence's facts (gating spec §3.2), from `/home` and `/v1/me`: no request of its own. */
-  const gateFacts = $derived(
-    gateFactsFrom({
-      claim: home?.claim ?? null,
-      membership: myGuildMembership,
-      officerTools,
-      raidGuildTools,
-      settingsHref,
-      claimHref:
-        resolved !== null && home !== null
-          ? guildClaimHref(resolved.region, resolved.ruleset, home.guild.name)
-          : '',
-    }),
-  );
   /** Guild crest round (docs/contracts/2026-10-05-guild-crest-api.md): `home.guild` (the
    *  member-gated fetch) wins once it resolves -- it is the one place a just-saved/removed
    *  crest shows up without a reload (`onCrestChanged` below re-fetches `home`, nothing
@@ -773,7 +745,6 @@
         guildId={home.guild.id}
         nextRaid={home.next_raid ?? null}
         officer={officerView}
-        {gateFacts}
         {guildPath}
         currentKey={myCharacterKey}
         ownCharacters={home.roster.filter((r) => myCharacterKeys.has(r.character_key))}
@@ -790,7 +761,7 @@
         class="text-gold text-[13px] font-bold"
         data-testid="guild-raid-line-link">{home.next_raid.zone_name} →</a
       >
-    {:else if bandLineLazy.error !== '' && officerView && officerTools}
+    {:else if bandLineLazy.error !== '' && officerView}
       <a href="#raids" class="text-[13px] font-bold" data-testid="guild-raid-line-plan"
         >{raidCopy.bandNone.planLink}</a
       >
@@ -1061,10 +1032,8 @@
           officer={role === 'officer'}
           memberView={myGuildMembership?.verified === true}
           {settingsHref}
-          {gateFacts}
           {guildPath}
           onPlanned={() => (guildId === null ? Promise.resolve() : loadRaids(guildId))}
-          onPlanRefused={() => (officerToolsEnded = true)}
           openForm={openPlanForm}
         />
       {/if}
@@ -1104,10 +1073,7 @@
           guildTimezone={readinessView.guildTimezone}
           median={readiness?.all.median_item_level ?? null}
           officer={officerView}
-          {officerTools}
-          {raidGuildTools}
           {myCharacterKey}
-          {gateFacts}
         />
       {/if}
     {:else if activeTab === 'loot' && guildId !== null}
@@ -1115,16 +1081,9 @@
         <lootLazy.current
           {guildId}
           officer={officerView}
-          {officerTools}
-          {raidGuildTools}
           ownKeys={[...myCharacterKeys]}
           roster={home?.roster ?? []}
-          {gateFacts}
           timeZone={home?.next_raid?.guild_timezone ?? undefined}
-          onRefused={(gate) => {
-            if (gate === 'raid-guild') raidGuildEnded = true;
-            else officerToolsEnded = true;
-          }}
         />
       {:else}
         <Skeleton lines={6} minHeight="min-h-[360px]" testid="guild-loot-skeleton" />

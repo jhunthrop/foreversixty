@@ -1,6 +1,6 @@
 // web/src/lib/account/notifications-copy.ts
 // Every string of experience spec 2026-10-25-discord-notifications section 6.1 for the account
-// page's Discord block and the Premium row. Functions take the data and return the string; the
+// page's Discord block and its state line. Functions take the data and return the string; the
 // channel id, counts and Discord's error text come from /v1/me, never from prose.
 import { uiCopy, withRetry } from '../ui/copy';
 
@@ -44,14 +44,10 @@ function shortenName(name: string): string {
     .trimEnd()}${ELLIPSIS}`;
 }
 
-export const premiumRowCopy = {
-  /** Not entitled: the row is muted text, not a link. */
-  // Controller's 2026-10-27 persona round (player 13): plain words, not a feature matrix.
-  off: `Premium${NBSP}only`,
+export const discordStateCopy = {
   offSetUp: `Off${NBSP}·${NBSP}set${NBSP}up`,
   offNoEvents: `Off${NBSP}· no events chosen`,
   offNeedsAttention: `Off${NBSP}· needs attention`,
-  paused: `Paused${NBSP}· plan lapsed`,
   on: (events: number): string => `On${NBSP}·${NBSP}${events}${NBSP}${events === 1 ? 'event' : 'events'}`,
 } as const;
 
@@ -107,7 +103,6 @@ export const notificationsCopy = {
   openInDiscord: 'Open in Discord',
   /** A connected or unnamed webhook: no channel id is shown (player ruling, polish task 4). */
   destinationChannel: 'Posts to a channel in your Discord server',
-  seePlans: 'See plans',
 
   savedFirst: 'Saved. Send a test message to see it in your channel.',
   savedEvents: 'Saved.',
@@ -121,7 +116,6 @@ export const notificationsCopy = {
   saveFailed: withRetry('Could not save that.'),
   emptyField: 'Paste a Discord webhook URL.',
   invalidUrl: 'That is not a Discord webhook URL. It starts with https://discord.com/api/webhooks/.',
-  notEntitled: 'Discord messages are part of Premium.',
 
   /** Line one with a name: the lead, then the name in the typographic quotes the spec sets around it. */
   destinationNamed: (name: string): { lead: string; name: string } => ({
@@ -154,8 +148,4 @@ export const notificationsCopy = {
   lastError: (error: string): string => `Last error from Discord: ${withFullStop(shortenDiscordText(error))}`,
   switchedOffFix: 'Fixed it in Discord? Test and switch on. If the webhook is gone, make a new one.',
 
-  lapsedTitle: 'Posts are paused because your plan ended.',
-  lapsedBody: 'We kept your webhook. Posts start again when you are back on Premium.',
-
-  freeSentence: 'Discord messages tell you when a server sim or a log you uploaded is done.',
 } as const;

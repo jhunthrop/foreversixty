@@ -16,7 +16,7 @@ useControllerClock();
 const KEY = 'us-pvp-grimtotem';
 const officerHome = (): Promise<GuildHome> =>
   Promise.resolve({
-    viewer: { role: 'officer', character_key: null, verified: true, officer_tools: true },
+    viewer: { role: 'officer', character_key: null, verified: true },
   } as unknown as GuildHome);
 const OFFICER = {
   loadMe: (): Promise<Me> => Promise.resolve(me({ rank: 'officer' })),
@@ -73,20 +73,6 @@ describe('the attendance fix', () => {
     stop();
   });
 
-  it('ends the officer tools on guild_plan_required', async () => {
-    const refusal = new GuildApiError('plan', 403, 'guild_plan_required');
-    const { c, stop } = await started(
-      deps({
-        ...OFFICER,
-        fetchRaid: () => Promise.resolve(night()),
-        putOverride: () => Promise.reject(refusal),
-      }),
-    );
-    await c.night.fix(KEY, 'excused');
-    expect(c.night.fixLines[KEY]).toBe(attendanceCopy.errors.officerToolsEnded);
-    expect(c.officerTools).toBe(false);
-    stop();
-  });
 });
 
 describe('Post to Discord', () => {

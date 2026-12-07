@@ -19,8 +19,6 @@
     build,
     shipsIcon,
     timeZone,
-    canAct,
-    describedBy,
     busy,
     confirmingKey,
     notice,
@@ -37,8 +35,6 @@
     build: string;
     shipsIcon: boolean;
     timeZone?: string;
-    canAct: boolean;
-    describedBy?: string;
     busy: boolean;
     confirmingKey: string | null;
     /** A refused or failed write, said once under the head. */
@@ -78,7 +74,7 @@
         {shipsIcon}
         {timeZone}
         {onUndo}
-        undoDisabled={!canAct || busy}
+        undoDisabled={busy}
       />
     {/if}
     {#each drop.candidates as candidate (candidate.character_key)}
@@ -87,8 +83,6 @@
         {itemName}
         gear={drop.kind === 'gear'}
         closed={drop.closed}
-        {canAct}
-        {describedBy}
         confirming={confirmingKey === candidate.character_key}
         {busy}
         onVote={(vote) => onVote(candidate.character_key, vote)}

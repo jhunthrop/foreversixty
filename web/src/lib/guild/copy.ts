@@ -2,7 +2,6 @@
 // Every visible string the guild home, claim, settings, join and account-consent views
 // use, in the site's own honest-copy voice: no exclamation marks, never a nag inside a
 // tool. Wording quoted directly from the spec is marked as such below.
-import { GUILD_TRIAL_DAYS } from '../billing/plans';
 import { counted } from '../plural';
 import { uiCopy, withRetry } from '../ui/copy';
 import { possessive } from '../possessive';
@@ -160,9 +159,6 @@ export const guildClaimCopy = {
   confirming: 'Confirming…',
   releaseButton: 'Release claim',
   notEligible: 'Only an officer or the guild master of this guild can claim it.',
-  // A claim link made for a plan (spec 2026-10-27 section 9.3): what the link is for, then the order.
-  planLine: (guildName: string, planName: string, price: string): string =>
-    `This link is for subscribing ${guildName} to the ${planName} plan (${price}). Claim the guild first, then subscribe.`,
   // A plain member, the common visitor here: what is true, then what to do with the link below.
   memberHandoff: (guildName: string): string =>
     `You are a member of ${guildName}, so only its guild master can claim it. Send them this page's link.`,
@@ -192,7 +188,6 @@ export const guildSettingsCopy = {
   forbidden: 'You need to be a verified officer of this guild to see its settings.',
   heading: 'Guild settings',
   // Spec 2026-10-27 section 9.3, under the read-only billing sentence.
-  sendThemThisLink: 'Send them this link.',
   defaultVisibility: 'Default report visibility',
   officerThreshold: 'Officer rank threshold',
   membersHeading: 'Members and access',
@@ -267,8 +262,6 @@ export const guildJoinCopy = {
   joining: 'Joining…',
   joined: 'You joined the guild.',
   // Spec 2026-10-27 section 9.3, invite joined: the guild's plan, from `/v1/me` `covered`.
-  onPlan: (guildName: string, tier: string): string => `${guildName} is on the ${tier} plan.`,
-  noPlanYet: (guildName: string): string => `${guildName} is on the free plan.`,
   signInButton: 'Sign in with Battle.net to join',
   signInLine: 'Sign in to join this guild.',
   notNow: 'Not now',
@@ -417,30 +410,5 @@ export const guildRosterModelCopy = {
   cancel: 'Cancel',
 } as const;
 
-/** The officer-tools gate (design/specs/2026-10-25-officer-tools-gate.md section 7): the sentence
- *  and its link are separate so the link can be an anchor; together they read
- *  "Award and Nudge are part of the guild plan. Subscribe your guild." */
-export const guildGateCopy = {
-  // Spec 2026-11-05 §3.2, part 1 by feature; part 2 by viewer (lib/guild/plan-gate.ts).
-  lead: {
-    raids: 'Comp targets, pings, assignments and log matching are part of the Guild and Raid guild plans.',
-    loot: 'Awarding loot is part of Raid guild.',
-    readiness: 'Nudge is part of Raid guild.',
-  },
-  startTrial: `Start the ${GUILD_TRIAL_DAYS}-day trial`,
-  subscribe: 'Subscribe your guild',
-  moveToRaidGuild: 'Move to Raid guild',
-  /** A plan Forever Sixty granted (guild round 3): no Move control exists, so the gate asks us. */
-  grantedMove: {
-    text: 'Your plan was granted by Forever Sixty. Ask us on Discord to move it to Raid guild.',
-    link: 'Ask us on Discord',
-  },
-  ask: 'Ask ',
-  askTail: ' to turn it on.',
-  askMaster: 'Ask your guild master to turn it on.',
-  claimFirst: 'Claim the guild first',
-  masterClaimsFirst: 'Your guild master claims the guild first.',
-  awardRefused: "Not awarded. This guild's officer tools have ended.",
-  undoRefused: "Not undone. This guild's officer tools have ended.",
-  readOnly: 'Read-only',
-} as const;
+/** The header label a member sees on an officer board they can read but not act on. */
+export const guildReadOnlyLabel = 'Read-only';

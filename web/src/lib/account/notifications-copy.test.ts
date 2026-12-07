@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   DISCORD_TEXT_LIMIT,
+  discordStateCopy,
   notificationsCopy,
-  premiumRowCopy,
   shortenDiscordText,
 } from './notifications-copy';
 
@@ -86,14 +86,9 @@ const SPEC_STRINGS: ReadonlyArray<readonly [string, string, string]> = [
   ['saveFailed', notificationsCopy.saveFailed, spec('Save failed')],
   ['emptyField', notificationsCopy.emptyField, spec('Empty field')],
   ['invalidUrl', notificationsCopy.invalidUrl, spec('Invalid URL')],
-  ['notEntitled', notificationsCopy.notEntitled, spec('Not entitled on save')],
-  ['seePlans', notificationsCopy.seePlans, spec('Not entitled on save', 1)],
   ['switchedOff', notificationsCopy.switchedOff, spec('Switched off')],
   ['lastError', notificationsCopy.lastError(ERROR_TEXT), spec('Switched off', 1, { last_error: ERROR_TEXT })],
   ['testAndSwitchOn', notificationsCopy.testAndSwitchOn, spec('Switched off', 4)],
-  ['lapsedTitle', notificationsCopy.lapsedTitle, spec('Lapsed')],
-  ['lapsedBody', notificationsCopy.lapsedBody, spec('Lapsed', 1)],
-  ['freeSentence', notificationsCopy.freeSentence, spec('Free')],
 ];
 
 describe('notificationsCopy', () => {
@@ -149,10 +144,10 @@ describe('notificationsCopy', () => {
   });
 });
 
-describe('premiumRowCopy', () => {
+describe('discordStateCopy', () => {
   it('counts events', () => {
-    expect(premiumRowCopy.on(2)).toBe('On\u00A0·\u00A02\u00A0events');
-    expect(premiumRowCopy.on(1)).toBe('On\u00A0·\u00A01\u00A0event');
+    expect(discordStateCopy.on(2)).toBe('On\u00A0·\u00A02\u00A0events');
+    expect(discordStateCopy.on(1)).toBe('On\u00A0·\u00A01\u00A0event');
   });
 });
 
@@ -196,18 +191,19 @@ describe('notificationsCopy against the spec text, read from the spec', () => {
     expect(notificationsCopy.testAndSwitchOn).toBe(test);
   });
 
-  it('has the Premium row values with non-breaking spaces', () => {
-    const values = specCell('Premium row values').slice(0, 7).map(withNonBreakingSpaces);
-    expect(values).toEqual([
-      premiumRowCopy.off,
-      premiumRowCopy.offSetUp,
-      premiumRowCopy.on(2),
-      premiumRowCopy.on(1),
-      premiumRowCopy.offNoEvents,
-      premiumRowCopy.offNeedsAttention,
-      premiumRowCopy.paused,
-    ]);
-    for (const value of values) expect(value).toContain(NBSP);
+  it('has the state values with non-breaking spaces', () => {
+    const values = [
+      discordStateCopy.offSetUp,
+      discordStateCopy.on(2),
+      discordStateCopy.on(1),
+      discordStateCopy.offNoEvents,
+      discordStateCopy.offNeedsAttention,
+    ];
+    const spec = specCell('Premium row values').map(withNonBreakingSpaces);
+    for (const value of values) {
+      expect(spec).toContain(value);
+      expect(value).toContain(NBSP);
+    }
   });
 
   it('shows at most 40 characters of the webhook name', () => {

@@ -269,10 +269,7 @@ export class AttendanceStub {
   home() {
     const viewer = this.raids.viewer;
     const name = this.raids.verifiedMember ? (viewer === 'officer' ? 'Kraggor' : 'Zulmara') : null;
-    const home = buildMockHome(name, GUILD.faction, null, true, {
-      officerTools: this.raids.officerTools,
-      nextRaid: this.raids.nextRaid(),
-    });
+    const home = buildMockHome(name, GUILD.faction, null, true, { nextRaid: this.raids.nextRaid() });
     if (this.attendanceSource !== 'raids') {
       return this.attendanceSource === undefined ? home : { ...home, attendance_source: 'reports' as const };
     }

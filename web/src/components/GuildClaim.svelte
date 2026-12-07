@@ -24,17 +24,8 @@
     type GuildSettingsData,
   } from '../lib/guild/api';
   import { claimView } from '../lib/guild/claim-view';
-  import {
-    claimLinkFor,
-    claimPlanLine,
-    parseClaimPlan,
-    setupHrefFor,
-    subscribeLabel,
-    type ClaimPlan,
-  } from '../lib/guild/claim-plan';
-  import { founderOpen } from '../lib/billing/plans';
+  import { claimLinkFor, setupHrefFor } from '../lib/guild/claim-handoff';
   import ClaimMemberHandoff from './claim/ClaimMemberHandoff.svelte';
-  import ClaimPlanLine from './claim/ClaimPlanLine.svelte';
   import ClaimNextSteps from './claim/ClaimNextSteps.svelte';
   import { findMyGuild } from '../lib/guild/my-guild';
   import { guildClaimCopy, guildHomeCopy } from '../lib/guild/copy';
@@ -63,8 +54,7 @@
   let showContestConfirm = $state(false);
   let showClaimConfirm = $state(false);
   let showReleaseConfirm = $state(false);
-  /** The plan this claim link was made for, and the page's own path and query (read on load, client side). */
-  let claimPlan = $state<ClaimPlan | null>(null);
+  /** The page's own path and query (read on load, client side). */
   let claimPath = $state('');
   let claimOrigin = $state('');
 
@@ -83,7 +73,6 @@
   async function load(): Promise<void> {
     status = 'loading';
     error = '';
-    claimPlan = parseClaimPlan(window.location.search);
     claimPath = `${window.location.pathname}${window.location.search}`;
     claimOrigin = window.location.origin;
     try {
@@ -170,16 +159,6 @@
       me = await fetchMeFresh();
     });
 
-  /** The `ready` button's label once the viewer holds the claim of a guild the link named a plan for. */
-  const subscribe = $derived.by(() => {
-    const subscribeFacts = membership?.subscribe;
-    if (claimPlan === null || guildId === null || subscribeFacts?.step !== 'ready') return null;
-    return {
-      id: guildId,
-      label: subscribeLabel(claimPlan, subscribeFacts.trial_used, founderOpen(new Date())),
-    };
-  });
-
   const onRelease = (): void =>
     void run(async () => {
       if (guildId === null) return;
@@ -243,9 +222,6 @@
     <Page layout="split" panels {header} {rail} testid="guild-claim-page">
       <Section title={guildClaimCopy.stateHeading} panel testid="guild-claim-state-card">
         <div class="flex flex-col items-start gap-4">
-          {#if claimPlan !== null && !holdsClaim}
-            <ClaimPlanLine line={claimPlanLine(guildName, claimPlan, founderOpen(new Date()))} />
-          {/if}
           {#snippet contestOffer()}
             {#if membership !== null && claimState === 'claimed'}
               {#if !showContestConfirm}
@@ -409,8 +385,7 @@
             {:else if !eligible}
               <ClaimMemberHandoff
                 {guildName}
-                url={claimLinkFor(path, claimPlan, claimOrigin)}
-                tier={claimPlan?.plan}
+                url={claimLinkFor(path, claimOrigin)}
               />
             {/if}
             {@render contestOffer()}
@@ -422,8 +397,6 @@
           <ClaimNextSteps
             {guildId}
             {guildName}
-            {subscribe}
-            {claimPlan}
             {guildBase}
             setupHref={guildSetupHref(path.region, path.ruleset, guildName || path.slug)}
           />

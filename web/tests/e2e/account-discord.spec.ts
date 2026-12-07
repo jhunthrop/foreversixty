@@ -12,7 +12,6 @@ import { expect, test } from './support/test';
 import {
   DISCORD_NAME_LIMIT,
   notificationsCopy as copy,
-  premiumRowCopy,
 } from '../../src/lib/account/notifications-copy';
 import { RECENT, routeRecent } from './support/coach-stubs';
 import { gotoHydrated } from './support/hydrated';
@@ -60,7 +59,6 @@ async function openAccount(
 const panel = (page: Page) => page.getByTestId('account-discord');
 const status = (page: Page) => page.getByTestId('discord-status');
 const input = (page: Page) => page.locator('#discord-webhook');
-const premiumRow = (page: Page) => page.getByTestId('account-premium-notifications');
 
 /** Every localStorage and sessionStorage key and value, as one string. */
 async function browserStorage(page: Page): Promise<string> {
@@ -121,7 +119,6 @@ test.describe('paste form', () => {
     expect(html).not.toContain(WEBHOOK_ID);
     expect(html).not.toContain('discord.com/api/webhooks');
     expect(await browserStorage(page)).not.toMatch(new RegExp(`${WEBHOOK_TOKEN}|${WEBHOOK_ID}`));
-    await expect(premiumRow(page)).toContainText('On · 2 events');
   });
 
   test('the form shows the three numbered steps above the field', async ({ page }) => {
@@ -134,17 +131,6 @@ test.describe('paste form', () => {
     expect(lastStepTop).toBeLessThan(fieldTop);
   });
 
-  test('a refusal for want of Premium shows the sentence and a plans link', async ({ page }) => {
-    await openAccount(page, { initial: null }, { putFailure: { status: 402, message: 'premium_required' } });
-    await pasteAndSave(page, VALID_URL);
-    const error = page.getByTestId('discord-webhook-error');
-    await expect(error).toContainText(copy.notEntitled);
-    await expect(error.getByRole('link', { name: copy.seePlans })).toHaveAttribute(
-      'href',
-      '/premium#notifications',
-    );
-    await expect(input(page)).toBeFocused();
-  });
 });
 
 test.describe('saved webhook', () => {
@@ -194,7 +180,6 @@ test.describe('saved webhook', () => {
       { events: { sim_finished: true, upload_parsed: false, upload_private: false } },
     ]);
     expect(JSON.stringify(seen.puts)).not.toContain('webhook_url');
-    await expect(premiumRow(page)).toContainText('On · 1 event');
     await expect(status(page)).toHaveCount(0, { timeout: SAVED_CLEAR_TIMEOUT_MS });
   });
 
@@ -295,11 +280,10 @@ test.describe('saved webhook', () => {
     expect(seen.deletes).toBe(1);
     await expect(input(page)).toBeFocused();
     await expect(panel(page)).toContainText(copy.removed);
-    await expect(premiumRow(page)).toContainText(premiumRowCopy.offSetUp);
   });
 });
 
-test.describe('switched off, lapsed, free', () => {
+test.describe('switched off', () => {
   test('five failures: the notice, the last error and one button that switches it back on', async ({
     page,
   }) => {
@@ -310,13 +294,10 @@ test.describe('switched off, lapsed, free', () => {
     await expect(notice).toContainText(copy.switchedOffFix);
     await expect(page.getByTestId('discord-replace')).toContainText(copy.replace);
     await expect(page.getByRole('button', { name: copy.testAndSwitchOn })).toBeVisible();
-    await expect(premiumRow(page)).toContainText(premiumRowCopy.offNeedsAttention);
-    await expect(premiumRow(page)).not.toContainText('failed five times');
     await page.getByRole('button', { name: copy.testAndSwitchOn }).click();
     await expect(status(page)).toContainText(copy.testSentSwitchedOn);
     await expect(page.getByTestId('discord-notice')).toHaveCount(0);
     expect(seen.tests).toBe(1);
-    await expect(premiumRow(page)).toContainText('On · 2 events');
   });
 
   test('five failures: Use a different webhook leaves while the remove question is open', async ({
@@ -330,62 +311,15 @@ test.describe('switched off, lapsed, free', () => {
     await page.getByTestId('discord-remove-cancel').click();
     await expect(page.getByTestId('discord-replace')).toBeVisible();
   });
-
-  test('lapsed: the why, read-only boxes, Remove and nothing that posts', async ({ page }) => {
-    await openAccount(page, { initial: SAVED, entitled: false });
-    const notice = page.getByTestId('discord-notice');
-    await expect(notice).toContainText(copy.lapsedTitle);
-    await expect(notice).toContainText(copy.lapsedBody);
-    await expect(page.getByTestId('discord-event-sim')).toBeDisabled();
-    await expect(page.getByTestId('discord-event-upload')).toBeDisabled();
-    await expect(page.getByTestId('discord-event-private')).toBeDisabled();
-    await expect(page.getByTestId('discord-remove')).toBeVisible();
-    await expect(page.getByTestId('discord-test')).toHaveCount(0);
-    await expect(page.getByTestId('discord-replace')).toHaveCount(0);
-    await expect(premiumRow(page)).toContainText('Paused · plan lapsed');
-  });
-
-  test('lapsed, then removed: focus lands on the plans link of the free sentence', async ({ page }) => {
-    await openAccount(page, { initial: SAVED, entitled: false });
-    await page.getByTestId('discord-remove').click();
-    await page.getByTestId('discord-remove-confirm').click();
-    await expect(page.getByTestId('discord-free-link')).toBeFocused();
-  });
-
-  test('a free member gets one sentence and a plans link, not the panel', async ({ page }) => {
-    await openAccount(page, { initial: null, entitled: false });
-    const free = page.getByTestId('discord-free');
-    await expect(free).toContainText(copy.freeSentence);
-    await expect(free.getByRole('link', { name: copy.seePlans })).toHaveAttribute(
-      'href',
-      '/premium#notifications',
-    );
-    await expect(page.getByTestId('discord-state-tag')).toHaveCount(0);
-    await expect(page.getByTestId('account-discord').locator('form')).toHaveCount(0);
-    await expect(premiumRow(page).getByText(premiumRowCopy.off, { exact: true })).toBeVisible();
-    await expect(page.getByTestId('account-premium-notifications-link')).toHaveCount(0);
-  });
 });
 
 test.describe('deployment with notifications off', () => {
   test('a payer sees no block and no Discord row', async ({ page }) => {
     await openAccount(page, { initial: null, featureOff: true });
     await expect(page.getByTestId('account')).toBeVisible();
-    await expect(premiumRow(page)).toHaveCount(0);
     await expect(page.getByTestId('account-premium-notifications-link')).toHaveCount(0);
     await expect(page.locator('#discord')).toHaveCount(0);
     await expect(panel(page)).toHaveCount(0);
-    await expect(page.getByTestId('discord-free')).toHaveCount(0);
-  });
-});
-
-test.describe('Premium row', () => {
-  test('reads On · 2 events and links to the block for a saved webhook', async ({ page }) => {
-    await openAccount(page, { initial: SAVED });
-    await expect(premiumRow(page)).toContainText('Discord notifications');
-    const link = page.getByTestId('account-premium-notifications-link');
-    await expect(link).toContainText('On · 2 events');
-    await expect(link).toHaveAttribute('href', '#discord');
   });
 });
 

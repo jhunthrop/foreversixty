@@ -31,15 +31,13 @@ const FIVE_FAILURES = discordBlock({
   failures: 5,
 });
 
-/** The seven `data-discord` states, each with the member that produces it. */
+/** The five `data-discord` states, each with the member that produces it. */
 const STATES: ReadonlyArray<{ state: HintState; stages: Omit<DiscordMeStages, 'hold'> }> = [
   { state: 'none', stages: { initial: null, featureOff: true } },
-  { state: 'free', stages: { initial: null, entitled: false } },
   { state: 'connect', stages: { initial: null, connect: true } },
   { state: 'form', stages: { initial: null } },
   { state: 'saved', stages: { initial: discordBlock() } },
   { state: 'off', stages: { initial: FIVE_FAILURES } },
-  { state: 'lapsed', stages: { initial: discordBlock(), entitled: false } },
 ];
 
 function describeMeasure(measure: LoadingMeasure): string {

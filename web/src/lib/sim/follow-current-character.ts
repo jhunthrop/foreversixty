@@ -27,15 +27,14 @@ const BUSY_PHASES: ReadonlySet<string> = new Set(['loading-engine', 'counting', 
 /** What a store reports for `simHoldsWork`; both the simulator's and the bulk tools' stores fit. */
 export interface SimWorkState {
   phase: string;
-  serverRunning: boolean;
 }
 
 /**
  * Whether the page holds work a session-default heal must not replace: a run (or its engine
- * load) in progress, a server run, or a `?code=` build on screen.
+ * load) in progress, or a `?code=` build on screen.
  */
 export function simHoldsWork(state: SimWorkState, bootstrapCode: string): boolean {
-  return BUSY_PHASES.has(state.phase) || state.serverRunning || bootstrapCode !== '';
+  return BUSY_PHASES.has(state.phase) || bootstrapCode !== '';
 }
 
 /**

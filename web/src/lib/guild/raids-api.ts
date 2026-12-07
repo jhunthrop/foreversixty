@@ -1,8 +1,8 @@
 // web/src/lib/guild/raids-api.ts
 // The planned-raid calls (design/specs/2026-10-26-guild-raids.md section 9): one raid read and the
 // officer and member writes. Same transport, cache and error class as api.ts, so a failure is a
-// `GuildApiError` carrying the API's `code` (`raid_locked`, `raid_cancelled`, `guild_plan_required`,
-// `raid_cap`, `forbidden`) and every write drops the guild's cached reads through `invalidateGuild`.
+// `GuildApiError` carrying the API's `code` (`raid_locked`, `raid_cancelled`, `raid_cap`,
+// `forbidden`) and every write drops the guild's cached reads through `invalidateGuild`.
 import { invalidate, query } from '../data/query';
 import { API_BASE_URL } from '../planner/config';
 import {

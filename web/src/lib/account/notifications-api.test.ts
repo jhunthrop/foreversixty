@@ -53,11 +53,7 @@ describe('saveDiscordWebhook', () => {
     });
   });
 
-  it('types 402 as not-entitled and 500 as failed', async () => {
-    stub.failWith('put', 402, 'premium');
-    await expect(saveDiscordWebhook({ events: EVENTS }, BASE)).rejects.toMatchObject({
-      kind: 'not-entitled',
-    });
+  it('types 500 as failed', async () => {
     stub.failWith('put', 500, 'boom');
     await expect(saveDiscordWebhook({ events: EVENTS }, BASE)).rejects.toMatchObject({ kind: 'failed' });
   });

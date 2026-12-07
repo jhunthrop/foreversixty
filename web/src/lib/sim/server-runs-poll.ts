@@ -9,14 +9,9 @@ import type { SimListRow } from './types';
 
 /** How often the list re-reads while a run is queued or running and the tab is visible. */
 export const POLL_INTERVAL_MS = 10_000;
-/** After this page starts a server run, how long before the list first looks for the new row. */
-export const RUN_START_REFRESH_MS = 2_000;
 /** When a run was last started or seen in flight (epoch ms); the band's reserve hint. */
 export const LIVE_STORAGE_KEY = 'fs.serverRuns.live';
 export const LIVE_TTL_MS = 2 * 60 * 60 * 1000;
-
-/** What the `Run again` button on a failed row is showing. */
-export type RerunStatus = 'idle' | 'pending' | 'started' | 'failed' | 'lapsed';
 
 export function isInFlight(row: SimListRow): boolean {
   return row.state === 'queued' || row.state === 'running';

@@ -52,7 +52,6 @@
     onApprove,
     onPlan,
     bandSignsUp = false,
-    planGated = false,
     fixedNow,
   }: {
     status: 'loading' | 'error' | 'ready';
@@ -70,8 +69,6 @@
     onPlan: () => void;
     /** The guild band shows the sign-up segments for `nextRaid`: the raider's step is a quiet line. */
     bandSignsUp?: boolean;
-    /** The guild's plan gates planning: the officer's empty-calendar sentence names the plan. */
-    planGated?: boolean;
     fixedNow?: Date;
   } = $props();
 
@@ -90,7 +87,6 @@
       now: clock.now,
       locale,
       bandSignsUp,
-      planGated,
     }),
   );
 </script>

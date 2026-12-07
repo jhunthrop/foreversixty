@@ -3,11 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeEngine } from '../../fixtures/sim/engine-fake';
 import {
   FIXTURE_BUILD_ID,
-  NEW_SIM_ID,
   createSimApi,
   envelope,
-  failure,
-  fixtureResult,
 } from '../../test-support/sim-api';
 import { simCopy } from './copy';
 import { withPreset, withTargets, type BuffPresetId } from './settings';
@@ -267,7 +264,6 @@ describe('createSimStore', () => {
       return createSimStore({
         treeVersion: '1.15.9.69722',
         apiBase: 'https://api.test',
-        serverPollMs: 1,
         pool: createPool({
           hardwareConcurrency: 1,
           spawn: () => {
@@ -294,7 +290,7 @@ describe('createSimStore', () => {
       return (JSON.parse(json) as SimRequest).preset;
     }
 
-    it('a bare pick runs bare in the browser, the drawer and on the server', async () => {
+    it('a bare pick runs bare in the browser and the drawer', async () => {
       const sent: string[] = [];
       const sim = recordingStore(sent);
       await sim.loadAddon(FURY);
@@ -303,22 +299,11 @@ describe('createSimStore', () => {
       await sim.run();
       expect(sent.map(presetOf)).toContain('bare');
 
-      let serverBody: unknown = null;
-      api.route({
-        method: 'POST',
-        pattern: /\/v1\/sims\/run$/,
-        respond: async (_match, request) => {
-          serverBody = await request.json();
-          return failure('premium required', 402);
-        },
-      });
-      await sim.runOnServer();
-      expect((serverBody as SimRequest | null)?.preset).toBe('bare');
     });
 
     // Round 10 (owner ruling 6): "Apply to the page" rebuilt the lists as Custom and dropped
     // the request's preset, so a Bare request applied and run again ranked spells as Raid.
-    it('Apply to the page keeps the request preset, in the browser, the drawer and on the server', async () => {
+    it('Apply to the page keeps the request preset, in the browser and the drawer', async () => {
       const sent: string[] = [];
       const sim = recordingStore(sent);
       await sim.loadAddon(FURY);
@@ -331,17 +316,6 @@ describe('createSimStore', () => {
       await sim.run();
       expect(sent.map(presetOf).at(-1)).toBe('bare');
 
-      let serverBody: unknown = null;
-      api.route({
-        method: 'POST',
-        pattern: /\/v1\/sims\/run$/,
-        respond: async (_match, body) => {
-          serverBody = await body.json();
-          return failure('premium required', 402);
-        },
-      });
-      await sim.runOnServer();
-      expect((serverBody as SimRequest | null)?.preset).toBe('bare');
 
       await sim.applyRequest({ ...request, preset: 'raid' });
       expect(sim.buildRequest()?.preset).toBe('raid');
@@ -384,171 +358,6 @@ describe('createSimStore', () => {
     });
   });
 
-  describe('runOnServer', () => {
-    function serverStore(pollMs = 1) {
-      return createSimStore({
-        treeVersion: '1.15.9.69722',
-        apiBase: 'https://api.test',
-        pool: createPool({ hardwareConcurrency: 2, spawn: () => fakeWorker() }),
-        serverPollMs: pollMs,
-      });
-    }
-
-    it('dispatches, polls, and adopts the finished server result', async () => {
-      // The built-in progress route always answers 'running'; this test's own route (read
-      // first -- api.route() prepends) carries the run to 'done' on the first poll.
-      api.route({
-        method: 'GET',
-        pattern: /\/v1\/sims\/([a-z2-7]{12})\/progress$/,
-        respond: () =>
-          envelope({
-            state: 'done',
-            iterations_done: fixtureResult.iterations_run,
-            dps: fixtureResult.dps.mean,
-          }),
-      });
-      api.route({
-        method: 'GET',
-        pattern: /\/v1\/sims\/([a-z2-7]{12})$/,
-        respond: () => envelope(fixtureResult),
-      });
-
-      const sim = serverStore();
-      await sim.loadAddon(FURY);
-      await sim.runOnServer();
-
-      expect(sim.phase).toBe('done');
-      expect(sim.message).toBeNull();
-      expect(sim.result?.sim_id).toBe(fixtureResult.sim_id);
-      expect(sim.iterationsDone).toBe(fixtureResult.iterations_run);
-      expect(sim.estimate.mean).toBe(fixtureResult.dps.mean);
-    });
-
-    it('shows the premium copy on a 402 and leaves the browser result untouched', async () => {
-      api.setPremium(false);
-      const sim = serverStore();
-      await sim.loadAddon(FURY);
-      await sim.run();
-      const browserResult = sim.result;
-
-      await sim.runOnServer();
-
-      expect(sim.message).toBe(simCopy.premiumRequired);
-      expect(sim.result).toBe(browserResult);
-      expect(sim.phase).toBe('done');
-    });
-
-    it('refuses to dispatch with no character rather than building an empty request', async () => {
-      const sim = serverStore();
-      await sim.runOnServer();
-      expect(sim.message).toBe(simCopy.noCharacter);
-    });
-
-    it('a second call while one is in flight does not dispatch twice (reentrancy guard)', async () => {
-      let dispatches = 0;
-      api.route({
-        method: 'POST',
-        pattern: /\/v1\/sims\/run$/,
-        respond: () => {
-          dispatches += 1;
-          return envelope({ sim_id: NEW_SIM_ID }, 202);
-        },
-      });
-      api.route({
-        method: 'GET',
-        pattern: /\/v1\/sims\/([a-z2-7]{12})\/progress$/,
-        respond: () =>
-          envelope({
-            state: 'done',
-            iterations_done: fixtureResult.iterations_run,
-            dps: fixtureResult.dps.mean,
-          }),
-      });
-      api.route({
-        method: 'GET',
-        pattern: /\/v1\/sims\/([a-z2-7]{12})$/,
-        respond: () => envelope(fixtureResult),
-      });
-
-      const sim = serverStore();
-      await sim.loadAddon(FURY);
-
-      // Neither call is awaited before the second fires: runOnServer() sets its own
-      // reentrancy flag synchronously, before its first await, so the second call sees it
-      // already set and returns without ever building a request.
-      const first = sim.runOnServer();
-      const second = sim.runOnServer();
-      await Promise.all([first, second]);
-
-      expect(dispatches).toBe(1);
-      expect(sim.phase).toBe('done');
-    });
-
-    it('dispose() stops an in-flight poll and writes no more state', async () => {
-      let progressCalls = 0;
-      api.route({
-        method: 'GET',
-        pattern: /\/v1\/sims\/([a-z2-7]{12})\/progress$/,
-        respond: () => {
-          progressCalls += 1;
-          // Always 'running': without the dispose() guard this loop would poll forever.
-          return envelope({ state: 'running', iterations_done: progressCalls * 100, dps: 1600 });
-        },
-      });
-
-      const sim = serverStore(5);
-      await sim.loadAddon(FURY);
-      const run = sim.runOnServer();
-
-      // Let the dispatch resolve and at least one real poll tick land.
-      await new Promise((resolve) => setTimeout(resolve, 50));
-      const callsAtDispose = progressCalls;
-      const iterationsAtDispose = sim.iterationsDone;
-      expect(callsAtDispose).toBeGreaterThan(0);
-
-      sim.dispose();
-      await run;
-      // A further window for a poll that ignored dispose() to prove it didn't.
-      await new Promise((resolve) => setTimeout(resolve, 60));
-
-      expect(progressCalls).toBe(callsAtDispose);
-      expect(sim.iterationsDone).toBe(iterationsAtDispose);
-      expect(sim.phase).not.toBe('done');
-      expect(sim.serverRunning).toBe(false);
-    });
-
-    it('a new adopt() mid-poll also stops it, rather than letting a stale poll overwrite the new character', async () => {
-      let progressCalls = 0;
-      api.route({
-        method: 'GET',
-        pattern: /\/v1\/sims\/([a-z2-7]{12})\/progress$/,
-        respond: () => {
-          progressCalls += 1;
-          return envelope({ state: 'running', iterations_done: progressCalls * 100, dps: 1600 });
-        },
-      });
-
-      const sim = serverStore(5);
-      await sim.loadAddon(FURY);
-      const run = sim.runOnServer();
-
-      await new Promise((resolve) => setTimeout(resolve, 50));
-      expect(progressCalls).toBeGreaterThan(0);
-
-      await sim.loadBuild(FIXTURE_BUILD_ID);
-      const callsAfterAdopt = progressCalls;
-      await run;
-      await new Promise((resolve) => setTimeout(resolve, 60));
-
-      expect(progressCalls).toBe(callsAfterAdopt);
-      expect(sim.serverRunning).toBe(false);
-      expect(sim.character?.source.kind).toBe('build');
-    });
-  });
-
-  // --- The URL's own bootstrap: Planner.svelte's "Sim this build" link (unsaved build,
-  // `?code=`) and its saved-build twin (`?source=build&ref=`). Both adopt on init, before
-  // the component gets a chance to call a loader itself.
   describe('the URL bootstrap', () => {
     it('adopts an unsaved build from its own FS1 code as a manual source', async () => {
       const sim = createSimStore({
@@ -714,14 +523,6 @@ describe('createSimStore', () => {
   });
 
   describe('precision', () => {
-    it('reports the browser lane by default and after run(), which is always the browser lane', async () => {
-      const sim = store();
-      expect(sim.lane).toBe('browser');
-      await sim.loadAddon(FURY);
-      await sim.run();
-      expect(sim.lane).toBe('browser');
-    });
-
     it('opens on normal and carries the chosen precision into the request', async () => {
       const sim = store();
       await sim.loadAddon(FURY);

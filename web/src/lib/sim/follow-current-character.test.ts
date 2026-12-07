@@ -122,13 +122,12 @@ describe('followCurrentCharacter', () => {
 });
 
 describe('simHoldsWork', () => {
-  const idle = { phase: 'idle', serverRunning: false };
+  const idle = { phase: 'idle' };
 
-  it('holds while a run or its engine load is under way, or a server run is', () => {
+  it('holds while a run or its engine load is under way', () => {
     expect(simHoldsWork({ ...idle, phase: 'loading-engine' }, '')).toBe(true);
     expect(simHoldsWork({ ...idle, phase: 'running' }, '')).toBe(true);
     expect(simHoldsWork({ ...idle, phase: 'counting' }, '')).toBe(true);
-    expect(simHoldsWork({ ...idle, serverRunning: true }, '')).toBe(true);
   });
 
   it('holds a ?code= build, and lets an idle or finished page move', () => {

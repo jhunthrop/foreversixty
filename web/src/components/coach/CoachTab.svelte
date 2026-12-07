@@ -111,7 +111,7 @@
       : `/login?next=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`,
   );
   const historyHref = $derived(
-    viewer.premium && pick.ownKey !== null ? `/character/${pick.ownKey}#coach` : null,
+    pick.ownKey !== null ? `/character/${pick.ownKey}#coach` : null,
   );
 </script>
 

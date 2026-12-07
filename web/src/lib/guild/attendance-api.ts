@@ -2,7 +2,7 @@
 // The attendance calls (design/specs/2026-10-27-guild-attendance.md section 9): the match picker's
 // read and the officer writes. Same transport and error class as raids-api.ts, so a failure is a
 // `GuildApiError` carrying the API's `code` (`report_matched`, `conflict`, `invalid`,
-// `already_posted`, `post_failed`, `guild_plan_required`, `forbidden`). Every write answering a
+// `already_posted`, `post_failed`, `forbidden`). Every write answering a
 // raid view drops the guild's cached reads through `invalidateGuild`; the post does too, since the
 // raid view carries `report.posted_at`.
 import { API_BASE_URL } from '../planner/config';

@@ -5,12 +5,9 @@ import {
   sharedAccountDeleteButton,
   sharedAccountDeleteConfirmLabel,
   sharedAccountDeleteConfirmWord,
-  sharedAccountDeleteDeletedDiscord,
   sharedAccountDeleteDeletedGuild,
   sharedAccountDeleteDeletedIdentity,
   sharedAccountDeleteDeletedPrivate,
-  sharedAccountDeleteDeletedRefundPolicy,
-  sharedAccountDeleteDeletedSubscription,
   sharedAccountDeleteDeletedTitle,
   sharedAccountDeleteDone,
   sharedAccountDeleteIntro,
@@ -75,14 +72,11 @@ export const accountPageCopy = {
     title: sharedAccountDeleteQuestion,
     intro: sharedAccountDeleteIntro,
     deletedLabel: sharedAccountDeleteDeletedTitle,
-    /** Each line, and the words in it that link (the refund policy). */
+    /** Each line, and the words in it that link, if any. The Discord line is the web's own until
+     *  the shared copy drops the role it used to name. */
     deleted: [
-      {
-        text: sharedAccountDeleteDeletedSubscription,
-        link: { label: sharedAccountDeleteDeletedRefundPolicy, href: '/refunds' },
-      },
       { text: sharedAccountDeleteDeletedIdentity },
-      { text: sharedAccountDeleteDeletedDiscord },
+      { text: 'Your Discord link, notification settings and watch list.' },
       { text: sharedAccountDeleteDeletedPrivate },
       { text: sharedAccountDeleteDeletedGuild },
     ],

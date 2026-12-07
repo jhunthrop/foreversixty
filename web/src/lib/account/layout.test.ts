@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { mockEntitlements } from '../../test-support/billing-fixtures';
 import { discordBlock } from '../../test-support/notifications-api';
 import type { DiscordNotifications, Me } from './api';
 import {
@@ -19,42 +18,31 @@ import { blockState, type DiscordBlockKey } from './notifications';
 
 afterEach(() => localStorage.clear());
 
-function me(entitled: boolean, discord?: DiscordNotifications | null): Me {
+function me(discord?: DiscordNotifications | null): Me {
   return {
     user: { id: 1, battletag: null, email: null, role: 'user', anonymize: false },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ notifications: entitled }),
     ...(discord === undefined ? {} : { notifications: { discord } }),
   };
 }
 
 function meConnect(connect: boolean, discord: DiscordNotifications | null): Me {
-  return { ...me(true, discord), notifications: { connect, discord } };
+  return { ...me(discord), notifications: { connect, discord } };
 }
 
 const failed = discordBlock({ disabled_reason: 'failed five times', failures: 5 });
-const planLapsed = discordBlock({ disabled_reason: 'plan lapsed' });
-const noEntitlements: Me = { ...me(true, null), entitlements: undefined };
 
 describe('discordHintState (spec 4.1 precedence)', () => {
   it.each<[string, Me | null, HintState]>([
     ['no cached /v1/me', null, 'none'],
-    ['no notifications key, entitled', me(true), 'none'],
-    ['no notifications key, free', me(false), 'none'],
-    ['lapsed: saved, not entitled', me(false, discordBlock()), 'lapsed'],
-    ['lapsed wins over a failed-five-times reason', me(false, failed), 'lapsed'],
-    ['lapsed wins over a plan-lapsed reason', me(false, planLapsed), 'lapsed'],
-    ['off: entitled, failed five times', me(true, failed), 'off'],
-    ['off: entitled, any other reason', me(true, planLapsed), 'off'],
-    ['saved', me(true, discordBlock()), 'saved'],
-    ['form: entitled, nothing saved', me(true, null), 'form'],
-    ['free: not entitled, nothing saved', me(false, null), 'free'],
-    ['connect: entitled, nothing saved, connect on', meConnect(true, null), 'connect'],
+    ['no notifications key', me(), 'none'],
+    ['off: failed five times', me(failed), 'off'],
+    ['saved', me(discordBlock()), 'saved'],
+    ['form: nothing saved', me(null), 'form'],
+    ['connect: nothing saved, connect on', meConnect(true, null), 'connect'],
     ['connect false reads form', meConnect(false, null), 'form'],
     ['connect on does not change saved', meConnect(true, discordBlock()), 'saved'],
-    ['connect on does not change free', { ...meConnect(true, null), entitlements: undefined }, 'free'],
-    ['free: no entitlements at all', noEntitlements, 'free'],
   ])('%s -> %s', (_name, account, expected) => {
     expect(discordHintState(account)).toBe(expected);
   });
@@ -62,23 +50,11 @@ describe('discordHintState (spec 4.1 precedence)', () => {
   it('agrees with blockState on every fixture the block is tested with', () => {
     const toHint: Record<DiscordBlockKey, HintState> = {
       off: 'none',
-      free: 'free',
       empty: 'form',
       saved: 'saved',
       disabled: 'off',
-      lapsed: 'lapsed',
     };
-    const fixtures = [
-      me(false),
-      me(true),
-      me(false, null),
-      me(true, null),
-      me(true, discordBlock()),
-      me(true, failed),
-      me(false, discordBlock()),
-      me(false, failed),
-      noEntitlements,
-    ];
+    const fixtures = [me(), me(null), me(discordBlock()), me(failed)];
     for (const account of fixtures) {
       expect(discordHintState(account)).toBe(toHint[blockState(account).state]);
     }
@@ -88,14 +64,12 @@ describe('discordHintState (spec 4.1 precedence)', () => {
     expect(Object.keys(DISCORD_FLOORS).sort()).toEqual([
       'connect',
       'form',
-      'free',
-      'lapsed',
       'none',
       'off',
       'saved',
     ]);
     expect(DISCORD_FLOORS.none).toEqual({ lg: 0, stack: 0 });
-    for (const state of ['free', 'connect', 'form', 'saved', 'off', 'lapsed'] as const) {
+    for (const state of ['connect', 'form', 'saved', 'off'] as const) {
       expect(DISCORD_FLOORS[state].lg).toBeGreaterThan(0);
       expect(DISCORD_FLOORS[state].stack).toBeGreaterThan(0);
     }

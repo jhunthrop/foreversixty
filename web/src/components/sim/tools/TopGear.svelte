@@ -22,8 +22,7 @@
   import TalentCandidates from './TalentCandidates.svelte';
 
   // `me` is part of the pinned prop shape ToolsView.svelte passes to every tool view, but
-  // the slot grid itself has no use for it -- Task 15's BulkRunBar is where a signed-out
-  // premium prompt would read it. Destructuring only `store` keeps the type annotation
+  // the slot grid itself has no use for it. Destructuring only `store` keeps the type annotation
   // (and therefore the contract) intact without an unused local.
   let { store, lead }: { store: BulkStore; me: Me | null; lead?: Snippet } = $props();
 

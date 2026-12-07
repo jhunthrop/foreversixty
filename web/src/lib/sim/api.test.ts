@@ -12,19 +12,15 @@ import {
   failure,
   fixtureResult,
 } from '../../test-support/sim-api';
+import * as simApi from './api';
 import {
-  PREMIUM_REQUIRED_STATUS,
   SimApiError,
-  dispatchServerSim,
-  fetchBulkProgress,
   fetchMyBuilds,
   fetchSim,
   fetchSimInput,
-  fetchSimProgress,
   fetchSpecs,
   listMySims,
   markSimSeen,
-  rerunSim,
   saveSim,
 } from './api';
 import { simCopy } from './copy';
@@ -135,18 +131,26 @@ describe('fetchMyBuilds', () => {
   });
 });
 
-describe('dispatchServerSim', () => {
-  it('returns the id the premium lane will write to', async () => {
-    const id = await dispatchServerSim(fixtureResult.request, TEST_API);
-    expect(id).toMatch(/^[a-z2-7]{12}$/);
+describe('the web never starts a server sim', () => {
+  // Plan 1 (2026-12-06): web sims run in the browser only. Runs started from the addon or the
+  // apps are listed, never started, rerun or bulk-queued from here.
+  it('exports no call that dispatches, reruns or polls a server run', () => {
+    for (const name of ['dispatchServerSim', 'rerunSim', 'fetchSimProgress', 'fetchBulkProgress']) {
+      expect(simApi).not.toHaveProperty(name);
+    }
   });
 
-  it('turns a 402 into the premium message, not a generic failure', async () => {
-    api.setPremium(false);
-    const error = await dispatchServerSim(fixtureResult.request, TEST_API).catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(SimApiError);
-    expect((error as SimApiError).status).toBe(PREMIUM_REQUIRED_STATUS);
-    expect((error as SimApiError).message).toBe(simCopy.premiumRequired);
+  it('no web source posts to /v1/sims/run or /v1/sims/{id}/rerun', () => {
+    const sources = import.meta.glob(['/src/**/*.{ts,svelte,astro}', '!/src/**/*.test.ts'], {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }) as Record<string, string>;
+    expect(Object.keys(sources).length).toBeGreaterThan(100);
+    const offenders = Object.entries(sources)
+      .filter(([, text]) => /\/v1\/sims\/run\b|\/v1\/sims\/[^'"`\s]*\/rerun/.test(text))
+      .map(([file]) => file);
+    expect(offenders).toEqual([]);
   });
 });
 
@@ -185,44 +189,6 @@ describe('markSimSeen', () => {
     await expect(markSimSeen(FIXTURE_SIM_ID, TEST_API)).rejects.toBeInstanceOf(SimApiError);
     expect(invalidateMe).not.toHaveBeenCalled();
     invalidateMe.mockRestore();
-  });
-});
-
-describe('rerunSim', () => {
-  it('posts to the rerun route and returns the new id', async () => {
-    const id = await rerunSim(FIXTURE_SIM_ID, TEST_API);
-    expect(api.lastUrl()).toBe(`${TEST_API}/v1/sims/${FIXTURE_SIM_ID}/rerun`);
-    expect(id).toMatch(/^[a-z2-7]{12}$/);
-  });
-
-  it('turns a 402 into the premium message', async () => {
-    api.route({ method: 'POST', pattern: /\/rerun$/, respond: () => failure('premium required', 402) });
-    const error = await rerunSim(FIXTURE_SIM_ID, TEST_API).catch((e: unknown) => e);
-    expect((error as SimApiError).status).toBe(PREMIUM_REQUIRED_STATUS);
-    expect((error as SimApiError).message).toBe(simCopy.premiumRequired);
-  });
-});
-
-describe('fetchSimProgress', () => {
-  it('reads the running job’s state', async () => {
-    const progress = await fetchSimProgress(FIXTURE_SIM_ID, TEST_API);
-    expect(progress.state).toBe('running');
-    expect(progress.iterations_done).toBe(4200);
-  });
-});
-
-describe('fetchBulkProgress', () => {
-  it('reads the same route, typed for the bulk stage columns', async () => {
-    api.route({
-      method: 'GET',
-      pattern: /\/v1\/sims\/([a-z2-7]{12})\/progress$/,
-      respond: () =>
-        envelope({ state: 'running', iterations_done: 1800, stage: 2, combos_done: 4, combos_total: 9 }),
-    });
-    const progress = await fetchBulkProgress(FIXTURE_SIM_ID, TEST_API);
-    expect(progress.stage).toBe(2);
-    expect(progress.combos_done).toBe(4);
-    expect(progress.combos_total).toBe(9);
   });
 });
 
@@ -296,10 +262,13 @@ describe('caching through query.ts', () => {
 });
 
 describe('engine version', () => {
-  it('is what a dispatched request carries', async () => {
-    await dispatchServerSim({ ...fixtureResult.request, engine_version: ENGINE_VERSION }, TEST_API);
-    const sent = api.lastBody() as { engine_version: string };
-    expect(sent.engine_version).toBe(ENGINE_VERSION);
+  it('is what a saved request carries', async () => {
+    await saveSim(
+      { ...fixtureResult, sim_id: undefined, request: { ...fixtureResult.request, engine_version: ENGINE_VERSION } },
+      TEST_API,
+    );
+    const sent = api.lastBody() as { request: { engine_version: string } };
+    expect(sent.request.engine_version).toBe(ENGINE_VERSION);
   });
 });
 

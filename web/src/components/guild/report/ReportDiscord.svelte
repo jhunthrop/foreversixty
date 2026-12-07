@@ -25,7 +25,6 @@
     night,
     connected,
     settingsHref,
-    officerTools,
     posting,
     postLine,
     viewerTimezone,
@@ -40,8 +39,6 @@
     /** The guild has a raid channel the bot can post to. */
     connected: boolean;
     settingsHref: string;
-    /** False in officer-read-only: Post is disabled (the page shows the gate sentence). */
-    officerTools: boolean;
     posting: boolean;
     postLine: string | null;
     viewerTimezone: string;
@@ -70,7 +67,7 @@
       <Button
         tone={posted === null ? 'primary' : 'secondary'}
         size="sm"
-        disabled={!officerTools || posting}
+        disabled={posting}
         onclick={() => onPost(posted !== null)}
         testid="raid-report-post"
         >{posting

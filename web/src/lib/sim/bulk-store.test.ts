@@ -6,14 +6,11 @@ import { createFakeEngine } from '../../fixtures/sim/engine-fake';
 import { createFakeWorker } from '../../test-support/fake-worker';
 import {
   createSimApi,
-  envelope,
   FIXTURE_DATA_BUILD,
-  fixtureResult,
   NEW_SIM_ID,
   TEST_API,
 } from '../../test-support/sim-api';
 import { createBulkStore, MODE_OF_TOOL, TOOLS } from './bulk-store.svelte';
-import { SERVER_CAP } from './bulk-types';
 import { validateBulk } from './candidates';
 import { bulkCopy, simCopy, weightsUnsupportedSpec } from './copy';
 import { specLabel } from './spec-label';
@@ -26,7 +23,6 @@ const api = createSimApi();
 interface StoreOverrides {
   hardwareConcurrency?: number;
   failWith?: string;
-  serverPollLimit?: number;
   /** Injected whole, bypassing `createFakeEngine`: a pool built to fail in a specific way. */
   pool?: SimPool;
 }
@@ -38,8 +34,6 @@ function store(tool: (typeof TOOLS)[number] = 'gear', overrides: StoreOverrides 
     treeVersion: FIXTURE_DATA_BUILD,
     apiBase: TEST_API,
     hardwareConcurrency: overrides.hardwareConcurrency ?? 8,
-    serverPollMs: 1,
-    serverPollLimit: overrides.serverPollLimit,
     pool: overrides.pool ?? createPool({ hardwareConcurrency: 4, spawn: () => createFakeWorker(engine) }),
     now: () => new Date('2026-12-10T00:00:00Z'),
   });
@@ -162,30 +156,6 @@ describe('the live combination count', () => {
     s.dispose();
   });
 
-  it(
-    'derives the server cap notice directly from the count, not only through a browser cap refusal',
-    // The fake's simCount expands all 5,002 combinations to count them (its agreement
-    // invariant with simPlan); that takes about 3 s on a laptop and past 5 s on CI.
-    { timeout: 30_000 },
-    async () => {
-      const s = store();
-      await s.loadAddon(FURY);
-      s.addSearchItem(16963);
-      // A cap generous enough that the browser lane never refuses, so the success branch of
-      // recount() is the one that must derive serverCapNotice (fix round 1, Minor). Ticking
-      // 2,501 distinct consumable "lists" pushes the count past 5,000 without needing more
-      // items than the fixture has: one slot's product before consumables is 2 (keep,
-      // substitute); crossed by 2,501 lists is 5,002.
-      s.setCap(10_000);
-      for (let i = 0; i < 2501; i += 1) s.toggleConsumable(`fake_consumable_${i}`);
-      await s.recount();
-      expect(s.combinations).toBe(5002);
-      expect(s.capNotice).toBeNull();
-      expect(s.serverCapNotice).toEqual({ cap: SERVER_CAP, combinations: 5002 });
-      s.dispose();
-    },
-  );
-
   it('validates before counting: a malformed request shows its own errors, not a stale count (engine-lane rule 2)', async () => {
     const s = store();
     await s.loadAddon(FURY);
@@ -197,7 +167,6 @@ describe('the live combination count', () => {
     await s.recount();
     expect(s.combinations).toBeNull();
     expect(s.capNotice).toBeNull();
-    expect(s.serverCapNotice).toBeNull();
     expect(s.message).toBe(bulkCopy.requestInvalid);
     expect(s.detail).toContain('targets must be between 1 and 10');
     s.dispose();
@@ -257,7 +226,6 @@ describe('the live combination count', () => {
     await s.recount();
     expect(s.combinations).toBeNull();
     expect(s.capNotice).toBeNull();
-    expect(s.serverCapNotice).toBeNull();
     expect(s.message).toBe(bulkCopy.countFailed);
     expect(s.detail).toBe('bulk: the build has no such item: 16963');
     // The bug this pins: `phase` used to reach 'idle' correctly (the `finally` block
@@ -492,7 +460,7 @@ describe('running', () => {
   });
 
   // Fix round 1: `isDpsSpec` was gated inside `buildRequest`, the ticked-candidates path
-  // `run()`/`runOnServer()` use -- but `runRequest` (design 8's Advanced-drawer escape
+  // `run()` uses -- but `runRequest` (design 8's Advanced-drawer escape
   // hatch) calls `runBulkAndSettle` directly, bypassing `buildRequest` entirely, the same
   // way it already bypasses `validateBulk` above. A resto druid string on `/sim/weights`,
   // Advanced open, Run pressed with nothing edited: `previewRequest` had already built a
@@ -540,19 +508,6 @@ describe('stopping', () => {
     s.dispose();
   });
 
-  it('also unwinds an in-flight premium poll -- one Stop button covers both lanes (fix round 1, Important 1)', async () => {
-    const s = store();
-    await s.loadAddon(FURY);
-    s.addSearchItem(16963);
-    const running = s.runOnServer();
-    expect(s.serverRunning).toBe(true);
-    s.stop();
-    // Flips immediately, before the in-flight poll has had a chance to notice on its own.
-    expect(s.serverRunning).toBe(false);
-    await running;
-    expect(s.serverRunning).toBe(false);
-    s.dispose();
-  });
 });
 
 describe('the droptimizer’s sources', () => {
@@ -686,94 +641,6 @@ describe('the request’s iteration count', () => {
     s.setPrecision('high');
     await s.run();
     expect((s.result as BulkResult).request.iterations).toBe(10_000);
-    s.dispose();
-  });
-});
-
-describe('the server lane’s own cap', () => {
-  it('will not offer a premium run past 5,000 combinations (contract 10.1 A2)', async () => {
-    const s = store();
-    await s.loadAddon(FURY);
-    s.setPremium(true);
-    s.addSearchItem(16963);
-    s.addSearchItem(16966);
-    await s.recount();
-    expect(s.serverCapNotice).toBeNull();
-    // A count the browser cap would refuse but the server cap allows still offers premium.
-    s.setCap(1);
-    await s.recount();
-    expect(s.capNotice).not.toBeNull();
-    expect(s.serverCapNotice).toBeNull();
-    s.dispose();
-  });
-});
-
-describe('the premium lane', () => {
-  it('dispatches the envelope, polls progress and adopts the finished server result', async () => {
-    const s = store();
-    await s.loadAddon(FURY);
-    s.addSearchItem(16963);
-    let polls = 0;
-    api.route({
-      method: 'GET',
-      pattern: /\/v1\/sims\/simnew234567\/progress$/,
-      respond: () => {
-        polls += 1;
-        return envelope(
-          polls < 2
-            ? { state: 'running', iterations_done: 100, stage: 1, combos_done: 0, combos_total: 1 }
-            : { state: 'done', iterations_done: 3000 },
-        );
-      },
-    });
-    api.route({
-      method: 'GET',
-      pattern: /\/v1\/sims\/simnew234567$/,
-      respond: () => envelope(fixtureResult),
-    });
-    await s.runOnServer();
-    expect(s.serverRunning).toBe(false);
-    expect(s.phase).toBe('done');
-    expect(s.result).not.toBeNull();
-    s.dispose();
-  });
-
-  it('surfaces a dispatch failure as a message, not a hang', async () => {
-    const s = store();
-    await s.loadAddon(FURY);
-    s.addSearchItem(16963);
-    api.setPremium(false); // the built-in POST /v1/sims/run route answers 402 when not premium
-    await s.runOnServer();
-    expect(s.serverRunning).toBe(false);
-    expect(s.message).toBe(simCopy.premiumRequired);
-    s.dispose();
-  });
-
-  it('lands on error when the server job itself reports one', async () => {
-    const s = store();
-    await s.loadAddon(FURY);
-    s.addSearchItem(16963);
-    api.route({
-      method: 'GET',
-      pattern: /\/v1\/sims\/simnew234567\/progress$/,
-      respond: () => envelope({ state: 'error', iterations_done: 0 }),
-    });
-    await s.runOnServer();
-    expect(s.serverRunning).toBe(false);
-    expect(s.phase).toBe('error');
-    expect(s.message).toBe(bulkCopy.bulkFailed);
-    s.dispose();
-  });
-
-  it('gives up after its poll ceiling rather than looping forever (fix round 1, Important 1)', async () => {
-    const s = store('gear', { serverPollLimit: 3 });
-    await s.loadAddon(FURY);
-    s.addSearchItem(16963);
-    // The default progress route always answers 'running' -- never done, never error.
-    await s.runOnServer();
-    expect(s.serverRunning).toBe(false);
-    expect(s.phase).toBe('error');
-    expect(s.message).toBe(bulkCopy.bulkFailed);
     s.dispose();
   });
 });

@@ -12,12 +12,10 @@ import ClaimNextSteps from './ClaimNextSteps.svelte';
 import { setupFixture } from '../../test-support/guild-setup-fixture';
 import SetupBackToClaim from './SetupBackToClaim.svelte';
 
-const PLAN = { plan: 'guild' as const, interval: 'yearly' as const };
 const SETUP = setupFixture();
 const BASE = {
   guildId: 7,
   guildName: 'Olympus XXVII',
-  claimPlan: PLAN,
   guildBase: '/guild/us/pvp/olympus-xxvii',
   setupHref: '/guild/us/pvp/olympus-xxvii/setup',
   initial: SETUP,
@@ -30,10 +28,10 @@ function testIds(body: string): string[] {
 const primaries = (html: string): number => html.split(BUTTON_PRIMARY).length - 1;
 
 describe('Set up the guild', () => {
-  it('lists the eight steps with their states and leads with Start setup', () => {
-    const { body } = render(ClaimNextSteps, { props: { ...BASE, claimPlan: null, subscribe: null } });
+  it('lists the seven steps with their states and leads with Start setup', () => {
+    const { body } = render(ClaimNextSteps, { props: BASE });
     expect(body).toContain('Set up Olympus XXVII');
-    expect(body.match(/<li /g)?.length).toBe(8);
+    expect(body.match(/<li /g)?.length).toBe(7);
     expect(body).toContain('aria-label="Step 5: Done"');
     expect(body).toContain('aria-label="Step 1: Next"');
     expect(testIds(body)).toEqual(['guild-claim-next-setup', 'guild-claim-next-roster']);
@@ -41,18 +39,6 @@ describe('Set up the guild', () => {
     expect(body).toContain(`href="${BASE.setupHref}"`);
   });
 
-  it('keeps the subscribe button as the one fill on a claim made for a plan', () => {
-    const { body } = render(ClaimNextSteps, {
-      props: { ...BASE, subscribe: { id: 7, label: 'Start the 7-day trial' } },
-    });
-    expect(testIds(body)).toEqual([
-      'guild-claim-next-subscribe',
-      'guild-claim-next-setup',
-      'guild-claim-next-roster',
-    ]);
-    expect(primaries(body)).toBe(1);
-    expect(body.indexOf(BUTTON_PRIMARY)).toBeLessThan(body.indexOf('guild-claim-next-setup'));
-  });
 });
 
 describe('sign-in', () => {

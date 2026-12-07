@@ -19,7 +19,7 @@ function setup(
     raid: () => raid,
     write: (run) => run(2),
     applyRaid: (next) => (raid = next),
-    refusalLine: (_thrown, _ended, failed) => failed,
+    failedLine: (_thrown, failed) => failed,
   };
   const actions = new PlannerActions(
     host,

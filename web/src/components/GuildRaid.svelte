@@ -8,8 +8,7 @@
   import { minuteClock } from '../lib/ui/minute-clock.svelte';
 
   import { untrack } from 'svelte';
-  import { guildClaimHref, guildHref, guildSettingsHref } from '../lib/characters';
-  import { gateFactsFrom } from '../lib/guild/plan-gate';
+  import { guildHref, guildSettingsHref } from '../lib/characters';
   import { guildClaimCopy } from '../lib/guild/copy';
   import { browserStorage } from '../lib/guild/reserve-keys';
   import { eyebrowOf, kindOf, raidCopy } from '../lib/guild/raid-copy';
@@ -37,8 +36,6 @@
   import SignInPrompt from './SignInPrompt.svelte';
   import LoadError from './ui/LoadError.svelte';
   import Skeleton from './ui/Skeleton.svelte';
-
-  const GATE_ID = 'officer-tools-gate-raids';
 
   let {
     path,
@@ -72,17 +69,6 @@
    *  back link and tabs already point at the guild page. */
   const guildPath = $derived(guildHref(path.guild.region, path.guild.ruleset, guildName || path.guild.slug));
   const settingsHref = $derived(guildSettingsHref(path.guild.region, path.guild.ruleset, guildName));
-  /** Raids are a feature of both plans: the plan flags do not change the gate's link. */
-  const gateFacts = $derived(
-    gateFactsFrom({
-      claim: c.claim,
-      membership: c.membership,
-      officerTools: false,
-      raidGuildTools: false,
-      settingsHref,
-      claimHref: guildClaimHref(path.guild.region, path.guild.ruleset, guildName),
-    }),
-  );
   const officer = $derived(c.role === 'officer');
   const reserveRows = stripReserveRows(browserStorage());
   /** The raid was last drawn `done` (its Your night rows, else null): the loading page holds the
@@ -207,8 +193,6 @@
     {guildName}
     {guildPath}
     {settingsHref}
-    {gateFacts}
-    gateId={GATE_ID}
     onStatus={runStatus}
     onCloseEdit={closeEdit}
   />
@@ -223,7 +207,5 @@
     {guildName}
     {guildPath}
     {settingsHref}
-    {gateFacts}
-    gateId={GATE_ID}
   />
 {/if}

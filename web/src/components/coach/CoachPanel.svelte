@@ -56,7 +56,7 @@
     firstFight: number;
     /** The Section's meta after the name: spec, boss, result. */
     cardLine?: string;
-    /** The character page's coach list, for Premium viewers of their own review. */
+    /** The character page's coach list, for owners of their own review. */
     historyHref?: string | null;
     refetching?: boolean;
     /** `/login?next=` this exact url, so sign-in returns to the panel. */

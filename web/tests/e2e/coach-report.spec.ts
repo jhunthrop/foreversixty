@@ -76,15 +76,6 @@ test.describe('free owner', () => {
     await routeCoach(page, STATES['teaser-several']);
   });
 
-  test('the row line reads the free teaser and links to /premium', async ({ page }) => {
-    await page.goto(ROWS_URL);
-    await expect(page.getByTestId('coach-row-open')).toHaveText(
-      fill(coachCopy.rowFree, { n: SEVERAL, title: FIX_FIRST_TITLE }).replace(` · ${coachCopy.upgrade}`, ''),
-    );
-    await expect(page.getByTestId('coach-row-premium')).toHaveAttribute('href', '/premium#coach');
-    await expect(page.getByTestId('coach-row-premium')).toHaveText(coachCopy.upgrade);
-  });
-
   test('opening the panel shows the teaser only', async ({ page }) => {
     await page.goto(ROWS_URL);
     await page.getByTestId('coach-row-open').click();
@@ -96,7 +87,7 @@ test.describe('free owner', () => {
       fill(coachCopy.teaserFirst, { title: FIX_FIRST_TITLE }),
     );
     await expect(page.getByTestId('coach-title')).toHaveText(fill(coachCopy.titleModel, { Spec: 'Fury' }));
-    await expect(page.getByTestId('coach-upgrade')).toHaveAttribute('href', '/premium#coach');
+    
     await expect(page.getByTestId('coach-review-body')).toHaveCount(0);
   });
 });
@@ -110,7 +101,7 @@ test.describe('Premium owner', () => {
     const seen = await routeCoach(page, STATES['ready-model']);
     await page.goto(ROWS_URL);
     const line = page.getByTestId('coach-row-line');
-    await expect(line).toContainText(leadOf(coachCopy.rowPremium));
+    await expect(line).toContainText(leadOf(coachCopy.rowFixFirst));
     await expect(line).toContainText(FIX_FIRST_TITLE);
     expect(seen.panels).toHaveLength(0);
     await line.click();

@@ -26,7 +26,6 @@ export const FOOTER_LINKS: readonly FooterLink[] = [
   { label: 'Get set up', href: '/setup' },
   { label: 'Addon', href: '/setup#addon' },
   { label: 'Discord', href: communityLinks.discordInvite },
-  { label: 'Premium', href: '/premium' },
   { label: 'Creators', href: '/creators' },
   { label: 'Report a bug', href: communityLinks.discordInvite },
   { label: 'Privacy', href: '/privacy' },
@@ -68,13 +67,11 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: 'Find a guild', href: '/guild' },
       { label: 'Claim your guild', href: '/guild#claim' },
-      { label: 'Guild plans', href: '/premium#guild-leaders' },
     ],
   },
   {
     heading: 'About',
     links: [
-      { label: 'Premium', href: '/premium' },
       { label: 'About', href: '/about' },
       { label: 'Creators', href: '/creators' },
       { label: 'Changelog', href: '/changelog' },

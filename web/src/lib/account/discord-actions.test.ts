@@ -74,7 +74,6 @@ describe('saveWebhook', () => {
   it.each([
     [422, 'invalid', 'field', notificationsCopy.invalidUrl],
     [502, 'discord', 'field', notificationsCopy.invalidUrl],
-    [402, 'plans', 'plans', notificationsCopy.notEntitled],
     [500, 'failed', 'status', notificationsCopy.saveFailed],
   ])('maps a %i to the %s wording', async (status, _name, target, message) => {
     api.failWith('put', status, `raw ${URL_OK}`);

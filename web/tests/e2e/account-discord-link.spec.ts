@@ -9,7 +9,6 @@ import { createRequire } from 'node:module';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { discordLinkCopy as copy } from '../../src/lib/account/discord-link-copy';
-import { mockEntitlements } from '../../src/test-support/billing-fixtures';
 import { E2E_API_BASE, envelope } from './support/discord-notifications';
 import { addSessionHint, createHold, measureHeldLoad, seedWarm, type Hold } from './support/account-reserve';
 import { gotoHydrated } from './support/hydrated';
@@ -45,7 +44,6 @@ function meBody(state: LinkState, seen: Seen): unknown {
     user: { id: 7, battletag: 'Fixture#1234', email: null, role: 'user', anonymize: false },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ notifications: true }),
     ...(state.available === false
       ? {}
       : {

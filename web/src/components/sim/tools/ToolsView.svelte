@@ -10,7 +10,7 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
   import activeBuild from '../../../data/active-build.json';
-  import { battlenetStartUrl, effectiveServerSims, fetchMe, type Me } from '../../../lib/account/api';
+  import { battlenetStartUrl, fetchMe, type Me } from '../../../lib/account/api';
   import { followCurrentCharacter, simHoldsWork } from '../../../lib/sim/follow-current-character';
   import { readCurrent } from '../../../lib/current-character';
   import { createLazyComponent, type LazyLoadState } from '../../../lib/report/lazy-component.svelte';
@@ -171,7 +171,6 @@
     void fetchMe()
       .then((result) => {
         me = result;
-        store.setPremium(effectiveServerSims(result));
       })
       .catch(() => {});
     void store.loadSpecs();

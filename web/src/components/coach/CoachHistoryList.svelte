@@ -2,8 +2,8 @@
 <!-- The character page's coach history (experience spec 3.5, 4.3 and 10.3): the Coach tab's
      History link lands here (`#coach`), inside the page's `Coach history` Disclosure. Rows,
      newest first (the pull's facts muted under its title, Wipe and Log only as Tags), each a link to
-     that pull's Coach tab; twenty, then a ghost `Show older` that reads the next page. Mounted only for the owner on
-     Premium (Character.svelte); absent while the first page is read and with no history. -->
+     that pull's Coach tab; twenty, then a ghost `Show older` that reads the next page. Mounted only for the owner
+     (Character.svelte); absent while the first page is read and with no history. -->
 <script lang="ts">
   import { untrack } from 'svelte';
   import { fetchCoachHistory } from '../../lib/coach/api';

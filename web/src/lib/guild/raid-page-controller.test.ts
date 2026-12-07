@@ -52,7 +52,6 @@ describe('access (R1)', () => {
       deps({ loadMe: () => Promise.resolve(me({ rank: 'leader' })), loadHome: () => new Promise(() => {}) }),
     );
     expect(c.role).toBe('officer');
-    expect(c.officerTools).toBe(true);
     stop();
   });
 

@@ -23,7 +23,6 @@ import {
   buildMockReadiness,
   buildMockRaids,
 } from '../../src/fixtures/guild/mock-guild';
-import { guildBillingRead } from '../../src/test-support/billing-fixtures';
 import { stubLootCouncil } from './support/officer-tools';
 import { openRosterAccounts } from './support/guild-roster-accounts';
 
@@ -835,12 +834,6 @@ test.describe('settings: billing and release belong to the guild master', () => 
             },
           ],
         }),
-      ),
-    );
-    // GET /v1/guilds/{id}/billing (launch pricing spec 3.2): the guild master pays, an officer reads.
-    await page.route('**/v1/guilds/501/billing', (route) =>
-      route.fulfill(
-        envelope(guildBillingRead({ can: rank === 'leader' ? ['billing', 'seats', 'transfer'] : [] })),
       ),
     );
     await page.route('**/v1/guilds/501/settings', (route) =>

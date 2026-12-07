@@ -15,12 +15,11 @@ const DISCORD_PATH = '/v1/notifications/discord';
 const TEST_PATH = `${DISCORD_PATH}/test`;
 
 const STATUS_INVALID = [400, 422];
-const STATUS_NOT_ENTITLED = 402;
 const STATUS_RATE_LIMITED = 429;
 const STATUS_DISCORD_REFUSED = 502;
 
 /** What went wrong, in the terms the block draws: it picks its own words per kind. */
-export type NotificationsErrorKind = 'invalid' | 'not-entitled' | 'rate-limited' | 'discord' | 'failed';
+export type NotificationsErrorKind = 'invalid' | 'rate-limited' | 'discord' | 'failed';
 
 export class NotificationsApiError extends Error {
   constructor(
@@ -42,7 +41,6 @@ export interface SaveDiscordRequest {
 
 function kindOf(status: number): NotificationsErrorKind {
   if (STATUS_INVALID.includes(status)) return 'invalid';
-  if (status === STATUS_NOT_ENTITLED) return 'not-entitled';
   if (status === STATUS_RATE_LIMITED) return 'rate-limited';
   if (status === STATUS_DISCORD_REFUSED) return 'discord';
   return 'failed';
@@ -87,7 +85,7 @@ export async function deleteDiscordWebhook(apiBase: string = API_BASE_URL): Prom
 
 /**
  * Writes `discord` into the cached `/v1/me` as a new object (the given `me` is untouched), so
- * the account page, the Premium row and the block re-render in place with no loading state.
+ * the account page and the block re-render in place with no loading state.
  */
 export function patchMeDiscord(
   me: Me,

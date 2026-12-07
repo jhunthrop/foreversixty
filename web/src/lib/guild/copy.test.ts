@@ -4,7 +4,13 @@
 import { describe, expect, it } from 'vitest';
 import { specString } from '../../test-support/spec-table';
 import { settingsWords } from './settings-view';
-import { guildClaimCopy, guildConsentCopy, guildGateCopy, guildJoinCopy, guildSettingsCopy } from './copy';
+import {
+  guildClaimCopy,
+  guildConsentCopy,
+  guildJoinCopy,
+  guildReadOnlyLabel,
+  guildSettingsCopy,
+} from './copy';
 
 describe('guildClaimCopy', () => {
   it('says what claiming gets an officer of an unclaimed guild', () => {
@@ -106,32 +112,13 @@ describe('the Leave confirm for an officer and the hand-over line', () => {
   });
 });
 
-describe('guildGateCopy', () => {
+describe('the officer-tools spec words still in use', () => {
   const GATE_SPEC = new URL('../../../../design/specs/2026-10-25-officer-tools-gate.md', import.meta.url);
   const spec = (label: string, index = 0): string =>
     specString(GATE_SPEC, '## 7. Copy, verbatim', label, index);
 
-  it('reads both parts of the gate sentence from the gating spec', () => {
-    const gating = new URL(
-      '../../../../design/specs/2026-11-05-guild-gating-and-invites.md',
-      import.meta.url,
-    );
-    const part = (label: string, index: number): string =>
-      specString(gating, '## 5. Copy, verbatim', label, index);
-    expect(guildGateCopy.lead.raids).toBe(part('Gate part 1', 0));
-    expect(guildGateCopy.lead.loot).toBe(part('Gate part 1', 1));
-    expect(guildGateCopy.lead.readiness).toBe(part('Gate part 1', 2));
-    expect(guildGateCopy.startTrial).toBe(part('Gate part 2', 0));
-    expect(guildGateCopy.subscribe).toBe(part('Gate part 2', 1));
-    expect(guildGateCopy.moveToRaidGuild).toBe(part('Gate part 2', 2));
-    expect(guildGateCopy.claimFirst).toBe(part('Gate part 2', 4));
-    expect(guildGateCopy.masterClaimsFirst).toBe(part('Gate part 2', 5));
-  });
-
-  it('reads the refusals and the label from the spec', () => {
-    expect(guildGateCopy.awardRefused).toBe(spec('403 on Award'));
-    expect(guildGateCopy.undoRefused).toBe(spec('403 on Undo'));
-    expect(guildGateCopy.readOnly).toBe(spec('Header label (reused)'));
+  it('keeps the Read-only label from the spec', () => {
+    expect(guildReadOnlyLabel).toBe(spec('Header label (reused)'));
   });
 
   it('reads the account guild row link text from the spec', () => {

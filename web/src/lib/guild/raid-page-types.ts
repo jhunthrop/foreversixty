@@ -111,8 +111,6 @@ export interface RaidPageSeed {
   load: RaidLoad;
   raid: GuildRaidView | null;
   role: RaidPageRole;
-  officerToolsField: boolean | undefined;
-  officerToolsEnded: boolean;
   currentKey: string | null;
   pollPaused: boolean;
   line: OfficerLine | null;

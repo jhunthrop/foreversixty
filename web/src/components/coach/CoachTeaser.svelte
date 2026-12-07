@@ -1,9 +1,8 @@
 <!-- web/src/components/coach/CoachTeaser.svelte -->
-<!-- The free viewer's panel body (spec 4.2): the count in gold, the first title with its spell
-     icon, and one outlined gold button to /premium. Zero findings says so and offers nothing. -->
+<!-- A teaser answer's panel body (spec 4.2): the count in gold and the first title with its spell
+     icon. Zero findings says so. -->
 <script lang="ts">
   import { coachCopy, fill } from '../../lib/coach/copy';
-  import { PREMIUM_LINKS } from '../../lib/billing/premium-links';
   import type { CoachNames } from '../../lib/coach/names';
   import type { CoachTeaser } from '../../lib/coach/types';
   import SpellIcon from '../ui/SpellIcon.svelte';
@@ -36,10 +35,5 @@
         </p>
       </div>
     {/if}
-    <a
-      href={PREMIUM_LINKS.coach}
-      class="rounded-field border-gold text-gold hover:border-gold-hover hover:text-gold-hover focus-visible:outline-gold hover:bg-gold/8 active:bg-gold/14 mt-5 inline-flex h-11 items-center border px-4 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2"
-      data-testid="coach-upgrade">{coachCopy.upgrade}</a
-    >
   {/if}
 </div>

@@ -100,9 +100,7 @@ describe('constants, verbatim from spec 6.1', () => {
 
   it('errors', () => {
     const e = c.errors;
-    expect([e.buttons, e.rows, e.post, e.reportLoad, e.officerToolsEnded, e.copyFailed]).toEqual(
-      cell('Errors'),
-    );
+    expect(cell('Errors')).toEqual(expect.arrayContaining([e.buttons, e.rows, e.post, e.reportLoad, e.copyFailed]));
   });
 
   it('attendance groups, roster and readiness', () => {

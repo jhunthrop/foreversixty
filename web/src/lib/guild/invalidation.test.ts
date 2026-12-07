@@ -5,7 +5,7 @@
 // revalidate on every mount, and Settings asks again when the window regains focus.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchMeFresh, meKey, type Me } from '../account/api';
-import { normalizeMeBilling } from '../billing/normalize';
+import { normalizeMe } from '../account/me-normalize';
 import {
   forgetPrivate,
   invalidate,
@@ -210,7 +210,7 @@ describe('guild reads revalidate on every read', () => {
     );
     const onFresh = vi.fn();
     expect(await fetchMeFresh(onFresh, API)).toEqual(before);
-    await vi.waitFor(() => expect(onFresh).toHaveBeenCalledWith(normalizeMeBilling(after as unknown as Me)));
+    await vi.waitFor(() => expect(onFresh).toHaveBeenCalledWith(normalizeMe(after as unknown as Me)));
   });
 });
 

@@ -11,7 +11,6 @@ const KEYS: readonly SetupStepKey[] = [
   'invite_link',
   'addon_sync',
   'report_visibility',
-  'linked_role',
 ];
 
 export function setupFixture(
@@ -30,7 +29,6 @@ export function setupFixture(
     done,
     total: KEYS.length,
     finished,
-    plan: 'none',
     ranks: {
       officer_max_rank_index: 1,
       officers: 3,
@@ -56,7 +54,6 @@ export function setupFixture(
     invite: { made: true, joined: 14 },
     sync: { synced: 9, accounts: 24, window_days: 14, missing: ['Ashvane', 'Brightwell', 'Corvane'] },
     visibility: 'public',
-    readiness: null,
     ...extra,
   };
 }

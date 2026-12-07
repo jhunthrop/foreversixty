@@ -1,8 +1,10 @@
 // web/src/lib/coach/viewer.ts
 // Who is looking at the report, as far as the coach cares: whether they are signed in, whether
-// they hold `log_coach` (Premium) or officer views, and which logged unit is one of their own
+// they hold officer views, and which logged unit is one of their own
 // characters. Pure over the `/v1/me` answer, so the row strip, the tab gate and the Coach tab
 // agree (Ruling 6: the row line fetches only for the viewer's own rows).
+import type { Me } from '../account/me-types';
+import { isOfficerRank } from '../guild/roster-model';
 import { rulesetFromRealm, splitUnitName } from '../characters';
 
 /** The log's realm segment ends in the ruleset word: `ClassicBetaPvP`, `ClassicBetaPvE2`. */
@@ -17,7 +19,6 @@ function segmentRuleset(segment: string): string {
   const hit = SEGMENT_RULESETS.find(([pattern]) => pattern.test(segment));
   return hit?.[1] ?? rulesetFromRealm(segment);
 }
-import type { Me } from '../account/me-types';
 
 export interface OwnedCharacter {
   key: string;
@@ -26,7 +27,6 @@ export interface OwnedCharacter {
 
 export interface CoachViewer {
   signedIn: boolean;
-  premium: boolean;
   officer: boolean;
   /** The viewer's characters by lower-cased display name; two realms can share a name. */
   ownedKeys: ReadonlyMap<string, readonly OwnedCharacter[]>;
@@ -34,7 +34,6 @@ export interface CoachViewer {
 
 export const SIGNED_OUT_VIEWER: CoachViewer = {
   signedIn: false,
-  premium: false,
   officer: false,
   ownedKeys: new Map(),
 };
@@ -54,8 +53,7 @@ export function viewerFromMe(me: Me | null): CoachViewer {
   if (me === null) return SIGNED_OUT_VIEWER;
   return {
     signedIn: true,
-    premium: me.entitlements?.log_coach === true,
-    officer: me.entitlements?.officer_views === true,
+    officer: me.guilds.some((guild) => guild.verified && isOfficerRank(guild.rank ?? '')),
     ownedKeys: groupByName(me.characters),
   };
 }

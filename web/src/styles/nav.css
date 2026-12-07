@@ -28,7 +28,7 @@
      over the band and filling the one page frame (Base.astro wraps it in .page-column, the frame
      the page body and the footer use, so its ends are the page's content edges on every page),
      64 px, the nav-bar colour, one faint light edge, the panel radius. Left: our seal and name; then the doors in Archivo; right:
-     search, the one-line account control and Premium as their teal Subscribe. */
+     search and the one-line account control. */
   .site-header {
     position: relative;
     z-index: 40;
@@ -314,7 +314,7 @@
       width: 34px;
       height: 34px;
     }
-    /* Seven doors, the account and Premium need the room: the seal alone leads the bar here
+    /* Seven doors and the account need the room: the seal alone leads the bar here
        (the name returns in the phone bar and from 1280). */
     .site-wordmark-type {
       display: none;
@@ -525,49 +525,7 @@
     }
   }
 
-  /* ------------------------------------------------------------ premium */
-  /* Premium is Blizzard's teal Subscribe, exactly (owner 2026-11-08: "just copy the subscribe
-     button"): flat teal-edge, 47 px tall in the 64 px bar, 8 px in from the bar's right, the
-     control radius, a white semibold label. It sits last in the bar, after the account. One block
-     after the bar's own rules so it wins over the shared .site-door rules; planner-island.css
-     carries it to the API's /b/{id} page. */
-  .site-doors > .site-door-premium {
-    order: 4;
-  }
-  .site-door-premium {
-    display: inline-flex;
-    align-self: center;
-    margin-inline: 0;
-    align-items: center;
-    height: 47px;
-    padding: 0 22px;
-    border-radius: var(--radius-field);
-    background: var(--color-teal-edge);
-    color: var(--color-strong);
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .site-door-premium:hover,
-  .site-door-premium:active,
-  .site-door-premium[aria-current='page'] {
-    color: var(--color-strong);
-    filter: brightness(1.08);
-  }
-  .site-door-premium:focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 2px;
-  }
-  @media (max-width: 1279px) {
-    .site-door-premium {
-      padding: 0 16px;
-      font-size: 15px;
-    }
-  }
-  /* Section 5: below 1024 the same element shares the Menu's last row with Get set up: Get set
-     up at the left as it was, the tag right-aligned, one 52 px row, no chevron. The groups keep
-     their full-width rows; a Premium account's row is Get set up alone, as before. */
+  /* Below 1024 the Menu lists the groups one full-width row each, Get set up last. */
   @media (max-width: 1023px) {
     .site-doors {
       display: flex;
@@ -578,21 +536,6 @@
     .site-doors > .site-group {
       flex: 0 0 100%;
     }
-    .site-door-premium {
-      display: flex;
-      flex: 1 1 100%;
-      justify-content: center;
-      height: 52px;
-      margin-top: 12px;
-    }
-  }
-  /* Section 4: hidden before paint from the stored hint (Header.astro's inline script, on the
-     site and on /b/{id}); held (box kept) after /v1/me. */
-  html[data-premium-nav='hide'] .site-door-premium {
-    display: none;
-  }
-  html[data-premium-nav='hold'] .site-door-premium {
-    visibility: hidden;
   }
 
   /* ------------------------------------------------------- character selector */
@@ -1348,7 +1291,7 @@
     font-weight: 600;
     color: var(--color-strong);
   }
-  /* The plan's facts at the row's end: "Premium · $50/yr" over its renewal date. */
+  /* The row's facts at its end, muted and right-aligned. */
   .csel-arow-facts {
     display: flex;
     flex-direction: column;
@@ -1594,7 +1537,7 @@
     }
     /* Never an ellipsis: on a bar too short for a very long name (24 letters at 1024 to 1439),
        the account side gives way first and the name breaks between its words onto a second
-       line inside the 44 px control, so Premium stays on the bar. */
+       line inside the 44 px control. */
     .site-right {
       flex-shrink: 1;
       min-width: 0;
@@ -1635,7 +1578,7 @@
     }
   }
   /* On the 1280 to 1759 bar the doors sit 16 px apart instead of 20: an 18-letter name with its
-     level ("Frickin Laserbeams 60") then holds one line beside Premium. */
+     level ("Frickin Laserbeams 60") then holds one line. */
   @media (min-width: 1280px) and (max-width: 1759px) {
     .site-header {
       gap: 16px;

@@ -212,31 +212,23 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
       } catch {
         /* storage unavailable: the selector never claims a restore */
       }
-      // data-server-sims when the cached /v1/me says the account has server sims (the
-      // entitlement, else the legacy premium flag, as account/api.ts's effectiveServerSims reads
-      // them): the header hides its Premium door for it.
       try {
         const el = document.currentScript;
         const root = document.documentElement;
         const cached = localStorage.getItem(el.dataset.meStorageKey);
         const me = cached ? JSON.parse(cached).data : null;
-        const payer =
-          me &&
-          (me.entitlements ? me.entitlements.server_sims === true : !!me.user && me.user.premium === true);
-        if (root.dataset.session === '1' && payer) root.dataset.serverSims = '1';
         // The band's "server sim finished" line (spec 3.7): reserve its row when the snapshot
         // holds an unseen finished run, or a run was started or seen in flight in the last 2 h.
         const finished = me && me.finished_sims && me.finished_sims.length > 0;
         const liveSince = Number(localStorage.getItem(el.dataset.serverRunsLiveKey));
         const sinceLive = Date.now() - liveSince;
         const live = liveSince > 0 && sinceLive >= 0 && sinceLive < Number(el.dataset.serverRunsLiveTtl);
-        if (root.dataset.session === '1' && payer && (finished || live)) root.dataset.finished = '1';
+        if (root.dataset.session === '1' && (finished || live)) root.dataset.finished = '1';
       } catch {
         /* storage unavailable or malformed: no hints */
       }
       // The owner's History section on a character page (spec 2026-10-24-character-history
-      // 3.11): data-history when the cached /v1/me says the plan has it and lists this page's
-      // character (the hint alone cannot know ownership), and the last rendered height as
+      // 3.11): data-history when the cached /v1/me lists this page's character (the hint alone cannot know ownership), and the last rendered height as
       // --history-reserve. Anyone else reserves nothing.
       try {
         const el = document.currentScript;
@@ -254,7 +246,7 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
           me.characters.some(function (c) {
             return String(c.key).toLowerCase() === pageKey;
           });
-        if (root.dataset.session === '1' && owns && me.entitlements && me.entitlements.history === true) {
+        if (root.dataset.session === '1' && owns) {
           root.dataset.history = '1';
           const historyReserve = Math.round(Number(localStorage.getItem(el.dataset.historyReserveKey)));
           if (historyReserve > 0 && historyReserve <= Number(el.dataset.historyMaxReserve))
@@ -280,12 +272,9 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
           function hintOf(me) {
             if (me === null || me.notifications === undefined) return 'none';
             const discord = me.notifications.discord;
-            const entitled = me.entitlements && me.entitlements.notifications === true;
             if (discord === null || discord === undefined) {
-              if (!entitled) return 'free';
               return me.notifications.connect === true ? 'connect' : 'form';
             }
-            if (!entitled) return 'lapsed';
             return discord.disabled_reason === null ? 'saved' : 'off';
           }
           // discord-hint:end

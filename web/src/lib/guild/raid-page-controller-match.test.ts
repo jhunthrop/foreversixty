@@ -15,7 +15,7 @@ useControllerClock();
 const officerMe = (): Promise<Me> => Promise.resolve(me({ rank: 'officer' }));
 const officerHome = (): Promise<GuildHome> =>
   Promise.resolve({
-    viewer: { role: 'officer', character_key: null, verified: true, officer_tools: true },
+    viewer: { role: 'officer', character_key: null, verified: true },
   } as unknown as GuildHome);
 const OFFICER = { loadMe: officerMe, loadHome: officerHome };
 
@@ -49,7 +49,6 @@ describe('Match this log', () => {
       message: attendanceCopy.picker.matchedElsewhere,
     });
     expect(c.raid?.status).toBe('planned');
-    expect(c.officerTools).toBe(true);
     stop();
   });
 
@@ -65,18 +64,6 @@ describe('Match this log', () => {
     stop();
   });
 
-  it('ends the officer tools on guild_plan_required, with the spec sentence', async () => {
-    const refusal = new GuildApiError('plan', 403, 'guild_plan_required');
-    const { c, stop } = await started(deps({ ...OFFICER, putMatch: () => Promise.reject(refusal) }));
-    const outcome = await c.matchLog('x');
-    expect(outcome).toEqual({
-      ok: false,
-      code: 'guild_plan_required',
-      message: attendanceCopy.errors.officerToolsEnded,
-    });
-    expect(c.officerTools).toBe(false);
-    stop();
-  });
 });
 
 describe('Not this log', () => {
@@ -110,20 +97,6 @@ describe('Not this log', () => {
     stop();
   });
 
-  it('ends the officer tools on guild_plan_required', async () => {
-    const refusal = new GuildApiError('plan', 403, 'guild_plan_required');
-    const { c, stop } = await started(
-      deps({
-        ...OFFICER,
-        fetchRaid: () => Promise.resolve(doneRaid()),
-        deleteMatch: () => Promise.reject(refusal),
-      }),
-    );
-    const outcome = await c.clearMatch();
-    expect(outcome.ok === false && outcome.message).toBe(attendanceCopy.errors.officerToolsEnded);
-    expect(c.officerTools).toBe(false);
-    stop();
-  });
 });
 
 describe('the live region', () => {

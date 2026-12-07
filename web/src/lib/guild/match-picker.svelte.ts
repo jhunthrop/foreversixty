@@ -9,8 +9,6 @@ import { segmentKeyAction, type SegmentKeyAction } from '../ui/segmented';
 
 /** The API's refusal when another raid already holds the log. */
 export const REPORT_MATCHED = 'report_matched';
-/** The API's refusal once the guild's officer tools have ended (officer-tools gate spec 4). */
-export const PLAN_REQUIRED = 'guild_plan_required';
 
 /** The answer of an officer write on the match: done, or refused with the line to show. */
 export type MatchOutcome = { ok: true } | { ok: false; code: string; message: string };

@@ -1,16 +1,18 @@
 // web/src/lib/site/pricing-redirect.test.ts
-// /pricing is an edge 301 to /premium: the static build has no page for it, so the rule in
-// public/_redirects is the only thing that answers the old URL.
+// /pricing, /premium and /checkout are edge 301s to /guild: the static build has no page for
+// them, so the rules in public/_redirects are the only thing that answers the old URLs.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { bandHash, bandSlug } from '../bis/band-path';
 
 describe('public/_redirects', () => {
-  it('sends /pricing to /premium with a 301', () => {
+  it('sends the old plan pages to /guild with a 301', () => {
     const rules = readFileSync(new URL('../../../public/_redirects', import.meta.url), 'utf8')
       .split('\n')
       .map((line) => line.trim().split(/\s+/));
-    expect(rules).toContainEqual(['/pricing', '/premium', '301']);
+    for (const from of ['/pricing', '/premium', '/premium/*', '/checkout', '/checkout/*']) {
+      expect(rules).toContainEqual([from, '/guild', '301']);
+    }
   });
 
   it('sends each folded BiS band to the spec page with its band hash, with a 301', () => {

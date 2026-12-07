@@ -4,7 +4,7 @@
 // layout, so these tables are the single source for the floors that global.css's
 // "account loading reserve" block repeats as CSS (layout-reserve.test.ts asserts the two agree).
 // The page on panels (redesign 2026-11-09, directions mock b4-account) keeps the mechanism: `left`
-// is the main column (Characters, Guild, Devices, Discord) and `rail` the rail (You, Plan, Delete
+// is the main column (Characters, Guild, Devices, Discord) and `rail` the rail (You, Delete
 // account); a stored height is what reserves them, and the floors below are the shipped page's,
 // met only on a first visit. `npm run lhci`'s own account.html run cannot confirm any of it: its
 // sandbox has no CORS allowance for localhost to call the real API, so it always lands on the
@@ -32,7 +32,7 @@ export interface BucketPx {
 }
 
 /** What `data-discord` on `<html>` says the Discord block will be. */
-export type HintState = 'none' | 'free' | 'connect' | 'form' | 'saved' | 'off' | 'lapsed';
+export type HintState = 'none' | 'connect' | 'form' | 'saved' | 'off';
 
 /** The main column's panels with nothing extra in them: an empty Characters panel and Devices with no device. */
 export const LEFT_FLOORS: Readonly<Record<'characters' | 'devices', BucketPx>> = {
@@ -40,28 +40,25 @@ export const LEFT_FLOORS: Readonly<Record<'characters' | 'devices', BucketPx>> =
   devices: { lg: 145, stack: 215 },
 };
 
-/** The rail's panels: You (no Discord rows: they are the Discord panel's), the free Plan, Delete account. */
-export const RAIL_FLOORS: Readonly<Record<'you' | 'plan' | 'delete', BucketPx>> = {
+/** The rail's panels: You (no Discord rows: they are the Discord panel's) and Delete account. */
+export const RAIL_FLOORS: Readonly<Record<'you' | 'delete', BucketPx>> = {
   you: { lg: 350, stack: 350 },
-  plan: { lg: 295, stack: 340 },
   delete: { lg: 180, stack: 160 },
 };
 
 /** The Discord panel's notifications block by the state `/v1/me` puts it in; `none` draws no panel. */
 export const DISCORD_FLOORS: Readonly<Record<HintState, BucketPx>> = {
   none: { lg: 0, stack: 0 },
-  free: { lg: 140, stack: 155 },
   connect: { lg: 295, stack: 355 },
   form: { lg: 535, stack: 660 },
   saved: { lg: 345, stack: 440 },
   off: { lg: 420, stack: 535 },
-  lapsed: { lg: 385, stack: 410 },
 };
 
 /** What `data-discord-link` on `<html>` says the Discord panel's link rows will be. */
 export type LinkHintState = 'none' | 'unlinked' | 'suggested' | 'linked';
 
-/** The link row and the Premium role row under it (both show whenever the link row does), by the link row's state. */
+/** The Discord link row, by its state. The floors still hold the old role row's height until they are re-measured. */
 export const ACCOUNT_DISCORD_LINK_RESERVE: Readonly<Record<LinkHintState, BucketPx>> = {
   none: { lg: 0, stack: 0 },
   unlinked: { lg: 120, stack: 200 },
@@ -146,12 +143,9 @@ export function clearAccountReserve(): void {
 export function discordHintState(me: Me | null): HintState {
   if (me === null || me.notifications === undefined) return 'none';
   const discord = me.notifications.discord;
-  const entitled = me.entitlements && me.entitlements.notifications === true;
   if (discord === null || discord === undefined) {
-    if (!entitled) return 'free';
     return me.notifications.connect === true ? 'connect' : 'form';
   }
-  if (!entitled) return 'lapsed';
   return discord.disabled_reason === null ? 'saved' : 'off';
 }
 
@@ -172,9 +166,9 @@ export function leftFloor(state: HintState, bucket: ReserveBucket): number {
   return panels + (discord > 0 ? SECTION_GAP_PX + discord : 0);
 }
 
-/** The rail's floor with nothing stored: its three panels and the two gaps. */
+/** The rail's floor with nothing stored: its two panels and the gap between them. */
 export function railFloor(bucket: ReserveBucket): number {
-  return RAIL_FLOORS.you[bucket] + RAIL_FLOORS.plan[bucket] + RAIL_FLOORS.delete[bucket] + 2 * SECTION_GAP_PX;
+  return RAIL_FLOORS.you[bucket] + RAIL_FLOORS.delete[bucket] + SECTION_GAP_PX;
 }
 
 /** The reserved split's height under the head when nothing is stored (the taller column; stacked below 1024). */

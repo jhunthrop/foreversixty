@@ -159,45 +159,16 @@ test('a payer sees every row state with the spec words', async ({ page }) => {
   await expect(failed.locator('a')).toHaveCount(0);
 });
 
-test('Run again posts the rerun and the button reads Started', async ({ page }) => {
+test('a failed run says why and offers no Run again: the web never starts a server run', async ({ page }) => {
   await stubSignedIn(page, true);
   const stub = await stubServerRuns(page, [FAILED]);
   await page.goto('/sim');
 
-  const button = page.getByTestId('server-run-again-failed-run');
-  await button.click();
-  await expect(button).toHaveText(serverRunsCopy.runAgainDone);
-  await expect(button).toBeDisabled();
-  expect(stub.rerunRequests).toHaveLength(1);
-  expect(stub.rerunRequests[0]).toContain('/v1/sims/failed-run/rerun');
-});
-
-test('a lapsed plan answers Run again with the Premium line and See plans', async ({ page }) => {
-  await stubSignedIn(page, true);
-  await stubServerRuns(page, [FAILED], 402);
-  await page.goto('/sim');
-
-  await page.getByTestId('server-run-again-failed-run').click();
-  const row = page.getByTestId('server-run-failed-run');
-  await expect(row).toContainText(serverRunsCopy.planLapsed);
-  await expect(row.getByRole('link', { name: serverRunsCopy.seePlans })).toHaveAttribute(
-    'href',
-    '/premium#server-sims',
-  );
-  await expect(page.getByTestId('server-run-again-failed-run')).toBeEnabled();
-});
-
-// The list is rows of the rail's Your sims (spec 2026-11-06-sim): it reserves no box any more.
-test('another Run again failure shows the failure line on its row', async ({ page }) => {
-  await stubSignedIn(page, true);
-  await stubServerRuns(page, [FAILED], 500);
-  await page.goto('/sim');
   await expect(page.getByTestId('server-run-failed-run')).toBeVisible();
-
-  await page.getByTestId('server-run-again-failed-run').click();
-  await expect(page.getByTestId('server-run-failed-run')).toContainText(serverRunsCopy.runAgainFailed);
-  await expect(page.getByTestId('server-run-again-failed-run')).toBeEnabled();
+  await expect(page.getByTestId('server-run-again-failed-run')).toHaveCount(0);
+  expect(stub.rerunRequests).toHaveLength(0);
 });
+
 
 for (const route of ['/sim/simfixtureab', '/sim/specs']) {
   test(`a payer on ${route} never reads the server list`, async ({ page }) => {

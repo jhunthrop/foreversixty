@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   BROWSER_CAP,
   LOW_CORE_CAP,
-  SERVER_CAP,
   STAGES_BY_PRECISION,
   browserCap,
   finalIterations,
@@ -111,10 +110,9 @@ describe('BULK_PRECISIONS and finalIterations', () => {
   });
 });
 
-describe('the lane caps', () => {
-  it('are 400 in the browser and 5,000 on the server (contract 10.1 A2)', () => {
+describe('the browser cap', () => {
+  it('is 400 in the browser (contract 10.1 A2)', () => {
     expect(BROWSER_CAP).toBe(400);
-    expect(SERVER_CAP).toBe(5000);
   });
 });
 

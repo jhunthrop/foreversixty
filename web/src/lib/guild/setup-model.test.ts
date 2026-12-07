@@ -7,9 +7,7 @@ import {
   inviteLine,
   nextStep,
   officerRank,
-  planLines,
   rankLine,
-  planName,
   recruitingLine,
   recruitingParts,
   scheduleLine,
@@ -44,7 +42,7 @@ describe('marks and progress', () => {
   });
 
   it('says how many are done in the answer slot', () => {
-    expect(doneFigure(setupFixture())).toEqual({ value: '1', unit: 'of 8 done' });
+    expect(doneFigure(setupFixture())).toEqual({ value: '1', unit: 'of 7 done' });
   });
 });
 
@@ -86,14 +84,14 @@ describe('facts lines', () => {
     ]);
   });
 
-  it('words the schedule, with comp targets marked as the Guild plan', () => {
+  it('words the schedule, with comp targets always done (no plan to mark)', () => {
     expect(scheduleLine(setup.schedule, () => '')).toBe('America/Chicago · nothing planned');
     const next = { id: 1, title: "Onyxia's Lair", starts_at: '2026-12-09T02:00:00Z', posted_at: null };
     expect(scheduleLine({ timezone: null, planned: 3, next }, () => 'Tue 8 Dec, 8:00 pm')).toBe(
       "No time zone · next: Onyxia's Lair Tue 8 Dec, 8:00 pm · 3 planned",
     );
     const comp = scheduleParts(setup).find((p) => p.key === 'comp');
-    expect(comp).toEqual({ key: 'comp', label: 'Comp targets', done: false, plan: 'Guild' });
+    expect(comp).toEqual({ key: 'comp', label: 'Comp targets', done: true });
   });
 
   it('words the invite, sync and visibility steps', () => {
@@ -114,14 +112,8 @@ describe('facts lines', () => {
   });
 });
 
-describe('the plan rail', () => {
-  it('names the plan and lists what is free and what each plan adds', () => {
-    expect(planName('none')).toBe('Free');
-    expect(planName('raid_guild')).toBe('Raid guild');
-    const lines = planLines();
-    expect(lines.map((l) => l.label)).toEqual(['Free', 'Guild', 'Raid guild']);
-    expect(lines[0]?.text).toContain('the Discord bot');
-    expect(lines[2]?.text).toContain('readiness board');
+describe('the rank line', () => {
+  it('names the rank, the count and the members', () => {
     expect(rankLine({ rank_index: 1, members: 2, names: ['Kraggor', 'Mirelle'] })).toBe(
       'Rank 1 · 2: Kraggor, Mirelle',
     );

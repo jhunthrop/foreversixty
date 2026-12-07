@@ -16,7 +16,6 @@ import { rulesetLabel } from '../characters';
 import { isTie } from '../bis/doll-view';
 import type { PaperdollSlot } from '../gear/paperdoll';
 import { homeHrefs } from '../home/home-view';
-import { PREMIUM_LINKS } from '../billing/premium-links';
 import { parseText, percentileToken } from '../report/format';
 import { executionLabel } from '../sim/execution';
 import { signedFigure } from '../ui/primitives';
@@ -61,13 +60,10 @@ export const characterPageCopy = {
   /** A build seen row's sub: the spec and the date it was first seen ("Holy · 3 Nov"). */
   buildSub: (spec: string, date: string): string => (spec === '' ? date : `${spec} · ${date}`),
   history: 'History',
-  /** The Premium entries under the best fights (gold link rows that open in place). */
+  /** The owner's entries under the best fights (gold link rows that open in place). */
   coach: 'Coach',
   /** The History disclosure's meta: the fights behind its charts. */
   fightCount: (count: number): string => `${count} ${count === 1 ? 'fight' : 'fights'}`,
-  historyLockTitle: 'Score over time and parse per boss',
-  historyLockSub: 'Premium keeps every rated fight.',
-  seePlans: 'See plans',
   /** The paperdoll's title bar meta: "Level 60". */
   levelMeta: (level: number): string => `Level ${level}`,
   failed: 'We could not load this character.',
@@ -88,7 +84,6 @@ export const characterHrefs = {
   logs: '/logs',
   login: '/login',
   setup: '/setup',
-  plans: PREMIUM_LINKS.history,
   lookup: (name: string): string => `/characters?q=${encodeURIComponent(name)}#lookup`,
   character: (region: string, ruleset: string, name: string): string =>
     `/character/${region}/${ruleset}/${encodeURIComponent(name.toLowerCase().replace(/\s+/g, '-'))}`,

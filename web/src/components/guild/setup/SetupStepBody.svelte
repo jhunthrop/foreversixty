@@ -279,14 +279,5 @@
         >
       </div>
     {/if}
-  {:else if step.key === 'linked_role'}
-    <p class="text-muted text-[13px]">{setupCopy.linkedRole.line}</p>
-    {#if todo}
-      <div class="pt-1">
-        <Button size="sm" {tone} disabled={busy} onclick={onConfirm} testid="setup-linked-role-done"
-          >{setupCopy.linkedRole.done}</Button
-        >
-      </div>
-    {/if}
   {/if}
 </div>

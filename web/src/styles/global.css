@@ -454,9 +454,6 @@ html:not([data-session='1']) .session-reserve [data-testid$='-skeleton'] {
 .account-left-skeleton {
   --account-left-floor: 507px;
 }
-html[data-discord='free'] .account-left-skeleton {
-  --account-left-floor: 684px;
-}
 html[data-discord='connect'] .account-left-skeleton {
   --account-left-floor: 884px;
 }
@@ -469,9 +466,6 @@ html[data-discord='saved'] .account-left-skeleton {
 html[data-discord='off'] .account-left-skeleton {
   --account-left-floor: 1064px;
 }
-html[data-discord='lapsed'] .account-left-skeleton {
-  --account-left-floor: 939px;
-}
 html[data-discord-link='unlinked'] {
   --account-link-floor: 200px;
 }
@@ -482,14 +476,11 @@ html[data-discord-link='linked'] {
   --account-link-floor: 180px;
 }
 .account-rail-skeleton {
-  --account-rail-floor: 894px;
+  --account-rail-floor: 532px;
 }
 @media (min-width: 1024px) {
   .account-left-skeleton {
     --account-left-floor: 392px;
-  }
-  html[data-discord='free'] .account-left-skeleton {
-    --account-left-floor: 554px;
   }
   html[data-discord='connect'] .account-left-skeleton {
     --account-left-floor: 709px;
@@ -503,9 +494,6 @@ html[data-discord-link='linked'] {
   html[data-discord='off'] .account-left-skeleton {
     --account-left-floor: 834px;
   }
-  html[data-discord='lapsed'] .account-left-skeleton {
-    --account-left-floor: 799px;
-  }
   html[data-discord-link='unlinked'] {
     --account-link-floor: 120px;
   }
@@ -516,7 +504,7 @@ html[data-discord-link='linked'] {
     --account-link-floor: 110px;
   }
   .account-rail-skeleton {
-    --account-rail-floor: 869px;
+    --account-rail-floor: 552px;
   }
 }
 /* account loading reserve:end */

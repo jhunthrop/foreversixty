@@ -14,12 +14,10 @@ function input(over: Partial<AnswerInput>): AnswerInput {
     estimate: EMPTY,
     iterationsDone: 0,
     iterationsTotal: 0,
-    serverRunning: false,
     result: null,
     message: null,
     detail: '',
     stopped: null,
-    lastLane: 'browser',
     ...over,
   };
 }
@@ -85,15 +83,5 @@ describe('simAnswer', () => {
       tone: 'wipe',
     });
     expect(a.fix).toMatch(/^Paste a fresh addon export/);
-  });
-
-  it('server lane: starting, running, failed', () => {
-    expect(simAnswer(input({ serverRunning: true, iterationsTotal: 10000 })).state).toBe('server-queued');
-    expect(
-      simAnswer(input({ serverRunning: true, iterationsDone: 4000, iterationsTotal: 10000 })).caption?.rest,
-    ).toBe('Running · 4,000 of 10,000 runs');
-    expect(simAnswer(input({ phase: 'error', message: 'x', lastLane: 'server' })).label).toBe(
-      'On our servers · failed',
-    );
   });
 });

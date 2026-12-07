@@ -2,7 +2,6 @@
 // the signed-in best-in-slot index (design/specs/2026-11-07-bis-landing.md), with /v1/me stubbed.
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { mockEntitlements } from '../../src/test-support/billing-fixtures';
 import { readLayoutShift, trackLayoutShift } from './support/cls';
 import { ownerMeAnswer } from './support/character-fixture';
 
@@ -30,7 +29,6 @@ async function stubMe(page: Page, finished: unknown[], server = true): Promise<s
         ...me,
         data: {
           ...data,
-          entitlements: mockEntitlements({ server_sims: server }),
           finished_sims: finished,
         },
       }),

@@ -22,10 +22,7 @@
   import Crest from '../ui/Crest.svelte';
   import Row from '../ui/Row.svelte';
   import { isRaceLine, pressSignup } from '../../lib/guild/signup-save';
-  import { guildGateCopy } from '../../lib/guild/copy';
-  import { gateAction, type GateFacts } from '../../lib/guild/plan-gate';
   import { viewerLocale, viewerZone } from '../../lib/dates';
-  import GateActionInline from './GateActionInline.svelte';
   import SignupSegments from './SignupSegments.svelte';
 
   /** One of the account's characters on the roster; the row layout reads its class, spec and level. */
@@ -41,8 +38,6 @@
     guildId,
     nextRaid,
     officer,
-    officerTools = true,
-    gateFacts = null,
     guildPath,
     currentKey,
     ownCharacters,
@@ -57,11 +52,6 @@
     guildId: number;
     nextRaid: NextRaidView | null;
     officer: boolean;
-    /** False when the guild's plan gates officer tools: the none-planned line drops its link. */
-    officerTools?: boolean;
-    /** The gate sentence's facts: a gated none-planned line carries the same plan link the Raids
-     *  tab does (guild round 3). Null draws part 1 alone. */
-    gateFacts?: GateFacts | null;
     guildPath: string;
     /** The header character, when it is in this guild; no segments without one. */
     currentKey: string | null;
@@ -214,14 +204,7 @@
 {#if nextRaid === null}
   <p class="text-[14px]" data-testid="guild-raid-line-none">
     {officer ? raidCopy.bandNone.officer : raidCopy.bandNone.member}
-    {#if officer && !officerTools}
-      <!-- The gate sentence, part 2 included: the guild master meets the trial link here too. -->
-      <span data-testid="guild-raid-line-gate"
-        >{guildGateCopy.lead.raids}{#if gateFacts !== null}{WORD_SPACE}<GateActionInline
-            action={gateAction('raids', gateFacts)}
-          />{/if}</span
-      >
-    {:else if officer}
+    {#if officer}
       <a href="#raids" class="text-[13px] font-bold" data-testid="guild-raid-line-plan"
         >{raidCopy.bandNone.planLink}</a
       >

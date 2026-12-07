@@ -3,7 +3,7 @@
 // R1): who may see the raid, its load, the 10 s poll while visible and open, the optimistic sign-up,
 // the race codes, the officer actions and the plan gate (officer-tools gate spec 4). Every network
 // call and clock comes in through `RaidPageDeps`, so the tests drive it with fakes and fake timers.
-import type { Me, MeGuild } from '../account/api';
+import type { Me } from '../account/api';
 import { characterSlug } from '../characters';
 import {
   GuildApiError,
@@ -19,7 +19,7 @@ import { guildMarkSrc } from './mark';
 import { NightActions, type NightActionHost } from './night-actions.svelte';
 import { PlannerActions } from './planner-actions.svelte';
 import { AssignmentActions } from './assignment-actions.svelte';
-import { PLAN_REQUIRED, REPORT_MATCHED, type MatchOutcome } from './match-picker.svelte';
+import { REPORT_MATCHED, type MatchOutcome } from './match-picker.svelte';
 import { kindOf, raidCopy } from './raid-copy';
 import type { RaidSubmitResult } from './raid-form';
 import type {
@@ -62,11 +62,6 @@ export class RaidPageController {
   load = $state<RaidLoad>('loading');
   raid = $state<GuildRaidView | null>(null);
   role = $state<RaidPageRole>('member');
-  officerToolsField = $state<boolean | undefined>(undefined);
-  /** The claim and the viewer's /v1/me entry: the gate sentence's facts (spec 2026-11-05 §3.2). */
-  claim = $state<GuildHome['claim'] | null>(null);
-  membership = $state<MeGuild | null>(null);
-  officerToolsEnded = $state(false);
   currentKey = $state<string | null>(null);
   pollPaused = $state(false);
   /** The officer row's action in flight. */
@@ -106,17 +101,12 @@ export class RaidPageController {
       raid: () => this.raid,
       write: (run) => this.write(run),
       applyRaid: (raid) => this.applyRaid(raid),
-      refusalLine: (thrown, ended, failed) => this.refusalLine(thrown, ended, failed),
+      failedLine: (thrown, failed) => writeFailedLine(thrown, failed),
     };
     this.night = new NightActions(host, deps, route);
     this.planner = new PlannerActions(host, deps, route);
     this.assignments = new AssignmentActions(host, deps, route);
     Object.assign(this, seed);
-  }
-
-  /** Officer-read-only once the API says so or refused a write with the plan code. */
-  get officerTools(): boolean {
-    return this.role !== 'officer' || ((this.officerToolsField ?? true) && !this.officerToolsEnded);
   }
 
   /** Loads the page and starts the poll; answers the stop. */
@@ -180,7 +170,6 @@ export class RaidPageController {
     const membership = me?.guilds.find(
       (g) => g.region === region && g.ruleset === ruleset && characterSlug(g.name) === slug,
     );
-    this.membership = membership ?? null;
     if (me === null) this.access = 'signed-out';
     else if (membership === undefined) this.access = 'not-member';
     else if (!membership.verified) this.access = 'unverified';
@@ -192,8 +181,6 @@ export class RaidPageController {
 
   private applyHome(home: GuildHome): void {
     this.role = homeRole(home.viewer?.role, this.role);
-    this.officerToolsField = home.viewer?.officer_tools;
-    this.claim = home.claim;
     this.currentKey = home.viewer?.character_key ?? null;
   }
 
@@ -251,18 +238,6 @@ export class RaidPageController {
     }
   }
 
-  /** The line for a refused officer write: the plan sentence when the tools ended, the wait line
-   *  on a 429, else `failed`. */
-  private refusalLine(thrown: unknown, ended: string, failed: string): string {
-    return this.planRefused(thrown) ? ended : writeFailedLine(thrown, failed);
-  }
-
-  private planRefused(thrown: unknown): boolean {
-    if (codeOf(thrown) !== PLAN_REQUIRED) return false;
-    this.officerToolsEnded = true;
-    return true;
-  }
-
   /** The strip's handler: the answer is applied before the row hears `ok`. */
   signup: SignupHandler = async (key, state, role, note, spec) => {
     try {
@@ -287,7 +262,6 @@ export class RaidPageController {
     if (status !== undefined && this.raid !== null) this.raid = { ...this.raid, status };
     // The cancelled strip drops its rows, so the race line moves up to the page (spec 4 "Races").
     if (status === 'cancelled') this.raceLine = raidCopy.races.cancelled;
-    this.planRefused(thrown);
     return { ok: false, code, message: raidCopy.stripStatus.failed };
   }
 
@@ -306,9 +280,7 @@ export class RaidPageController {
       this.applyRaid(result.raid);
       return true;
     } catch (thrown) {
-      const message = this.refusalLine(thrown, raidCopy.races.officerToolsEnded, raidCopy.officerRow.failed);
-      const ended = codeOf(thrown) === PLAN_REQUIRED;
-      this.line = { control: ended ? `roster:${row.character_key}` : 'roster', message };
+      this.line = { control: 'roster', message: writeFailedLine(thrown, raidCopy.officerRow.failed) };
       return false;
     } finally {
       this.rosterBusy = null;
@@ -326,7 +298,7 @@ export class RaidPageController {
     } catch (thrown) {
       this.line = {
         control: action,
-        message: this.refusalLine(thrown, raidCopy.races.officerToolsEnded, raidCopy.officerRow.failed),
+        message: writeFailedLine(thrown, raidCopy.officerRow.failed),
       };
       if (codeOf(thrown) === 'conflict') this.refreshAfterConflict();
       return false;
@@ -362,11 +334,7 @@ export class RaidPageController {
       return { ok: true };
     } catch (thrown) {
       const code = codeOf(thrown);
-      const message = this.refusalLine(
-        thrown,
-        attendanceCopy.errors.officerToolsEnded,
-        attendanceCopy.errors.buttons,
-      );
+      const message = writeFailedLine(thrown, attendanceCopy.errors.buttons);
       return { ok: false, code, message };
     }
   }
@@ -424,8 +392,7 @@ export class RaidPageController {
       this.editing = false;
       return { ok: true };
     } catch (thrown) {
-      this.planRefused(thrown);
-      return submitRefusal(thrown);
+        return submitRefusal(thrown);
     }
   };
 }

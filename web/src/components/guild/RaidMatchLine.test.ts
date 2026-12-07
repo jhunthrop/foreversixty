@@ -1,7 +1,7 @@
 // web/src/components/guild/RaidMatchLine.test.ts
 // The match line rendered with svelte/server (attendance spec 3.1): the two lines, the night link,
 // guild time after the upload time when the offsets differ, `matched by an officer`, `Not this log`
-// for officers only (disabled read-only, with the gate sentence's id), and the open confirm.
+// for officers only (live, with no plan gate), and the open confirm.
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { attendanceCopy } from '../../lib/guild/attendance-copy';
@@ -14,7 +14,6 @@ const GUILD_PATH = '/guild/us/pvp/olympus-xxvii';
 
 interface Options {
   officer?: boolean;
-  readOnly?: boolean;
   confirming?: boolean;
   viewer?: string;
   how?: 'auto' | 'hand';
@@ -22,7 +21,6 @@ interface Options {
 
 function html({
   officer = false,
-  readOnly = false,
   confirming = false,
   viewer = CHICAGO,
   how = 'auto',
@@ -35,8 +33,6 @@ function html({
       guildTimezone: CHICAGO,
       locale: 'en-US',
       officer,
-      readOnly,
-      gateId: 'gate',
       onClear: () => Promise.resolve({ ok: true as const }),
       confirming,
     },
@@ -75,13 +71,6 @@ describe('RaidMatchLine', () => {
     const officer = html({ officer: true });
     expect(text(officer)).toContain(attendanceCopy.match.notThisLog);
     expect(/<button[^>]*data-testid="raid-not-this-log"/.exec(officer)?.[0]).not.toMatch(DISABLED);
-  });
-
-  it('disables it for an officer-read-only guild, described by the gate sentence', () => {
-    const body = html({ officer: true, readOnly: true });
-    const tag = /<button[^>]*data-testid="raid-not-this-log"/.exec(body)?.[0];
-    expect(tag).toMatch(DISABLED);
-    expect(tag).toContain('aria-describedby="gate"');
   });
 
   it('swaps Not this log for the confirm when it is open', () => {

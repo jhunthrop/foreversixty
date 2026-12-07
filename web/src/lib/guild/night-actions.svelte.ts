@@ -5,7 +5,7 @@
 // Discord summary (`Post to Discord`, then `Post again`; 409 `already_posted` re-reads the raid so
 // the posted line shows; 502 `post_failed` leaves the button live). Both run through the
 // controller's officer-action pattern: `host.write` (the writeSeq guard that drops a spanning
-// poll) and `host.refusalLine` (the plan flip).
+// poll) and `host.failedLine` (the wait line on a 429).
 import { GuildApiError, type AttendanceOverrideStatus, type GuildRaidView } from './api';
 import { attendanceCopy } from './attendance-copy';
 import { withPosted } from './night-patch';
@@ -18,12 +18,12 @@ type NightDeps = Pick<RaidPageDeps, 'putOverride' | 'deleteOverride' | 'postRepo
 /** An officer's choice for one row: a status over the log, or `null` for back to the log. */
 export type AttendanceFix = AttendanceOverrideStatus | null;
 
-/** What the controller lends: its raid, its guarded write, its raid setter and the plan flip. */
+/** What the controller lends: its raid, its guarded write, its raid setter and the refusal line. */
 export interface NightActionHost {
   raid(): GuildRaidView | null;
   write<T>(run: (guildId: number) => Promise<T>): Promise<T>;
   applyRaid(raid: GuildRaidView): void;
-  refusalLine(thrown: unknown, ended: string, failed: string): string;
+  failedLine(thrown: unknown, failed: string): string;
 }
 
 export class NightActions {
@@ -71,7 +71,7 @@ export class NightActions {
     } catch (thrown) {
       this.setLine(
         characterKey,
-        this.host.refusalLine(thrown, attendanceCopy.errors.officerToolsEnded, attendanceCopy.errors.rows),
+        this.host.failedLine(thrown, attendanceCopy.errors.rows),
       );
       return false;
     } finally {
@@ -107,10 +107,6 @@ export class NightActions {
         // The re-read failed too: fall through to the retry line.
       }
     }
-    this.postLine = this.host.refusalLine(
-      thrown,
-      attendanceCopy.errors.officerToolsEnded,
-      attendanceCopy.errors.post,
-    );
+    this.postLine = this.host.failedLine(thrown, attendanceCopy.errors.post);
   }
 }

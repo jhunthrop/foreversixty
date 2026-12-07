@@ -15,14 +15,13 @@ describe('viewerFromMe', () => {
   it('null is the signed-out viewer', () => {
     expect(viewerFromMe(null)).toBe(SIGNED_OUT_VIEWER);
   });
-  it('reads Premium and officer from entitlements', () => {
-    const viewer = viewerFromMe(
-      me({ entitlements: { log_coach: true, officer_views: true } as Me['entitlements'] }),
-    );
-    expect(viewer).toMatchObject({ signedIn: true, premium: true, officer: true });
+  it('reads officer from a verified officer rank in a guild, with no plan', () => {
+    const viewer = viewerFromMe(me({ guilds: [{ id: 2, name: 'OLYMPUS XXVII', rank: 'officer', verified: true }] as Me['guilds'] }));
+    expect(viewer).toMatchObject({ signedIn: true, officer: true });
+    expect(viewer).not.toHaveProperty('premium');
   });
-  it('a missing entitlements block is free and not an officer', () => {
-    expect(viewerFromMe(me())).toMatchObject({ signedIn: true, premium: false, officer: false });
+  it('a member with no officer rank is not an officer', () => {
+    expect(viewerFromMe(me())).toMatchObject({ signedIn: true, officer: false });
   });
 });
 
@@ -61,7 +60,7 @@ describe('coachTabListed', () => {
     expect(coachTabListed(viewerFromMe(me()), [{ name: 'Simfury' }])).toBe(false);
   });
   it('lists for an officer', () => {
-    const officer = viewerFromMe(me({ entitlements: { officer_views: true } as Me['entitlements'] }));
+    const officer = viewerFromMe(me({ guilds: [{ id: 2, name: 'OLYMPUS XXVII', rank: 'officer', verified: true }] as Me['guilds'] }));
     expect(coachTabListed(officer, [{ name: 'Simfury' }])).toBe(true);
   });
   it('hides from the signed-out', () => {

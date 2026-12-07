@@ -120,7 +120,7 @@ test.describe('officer pick marks', () => {
       await stubGuildRaids(page, { viewer: 'officer', officerTools: true });
       const picked: Record<string, string> = { ...PICKS, Thornhide: 'emberlynn' };
       await page.route(`**/v1/guilds/${GUILD_ID}/home`, (route) => {
-        const home = buildMockHome(VIEWER_OFFICER, undefined, null, true, { officerTools: true });
+        const home = buildMockHome(VIEWER_OFFICER, undefined, null, true);
         const roster = home.roster.map((r) =>
           picked[r.name] ? { ...r, discord_picked_by: picked[r.name] } : r,
         );

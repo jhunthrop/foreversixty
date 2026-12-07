@@ -3,7 +3,6 @@ import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import classes from '../data/classes.json';
 import communityLinks from '../data/links.json';
-import { PREMIUM_NAV_ITEM } from '../lib/nav';
 import Header from './Header.astro';
 
 async function renderDoc(path: string): Promise<Document> {
@@ -16,44 +15,7 @@ async function renderHeader(path: string): Promise<string> {
 }
 
 describe('Header', () => {
-  it('ends the doors with Premium after Guild: their teal Subscribe, a plain link with no panel', async () => {
-    const doc = await renderDoc('/');
-    const nav = doc.getElementById('primary-nav')!;
-    const last = nav.lastElementChild!;
-    expect(last.previousElementSibling?.getAttribute('data-group')).toBe('guild');
-    expect(doc.querySelector('[data-door="setup"]')).toBeNull();
-    expect(last.getAttribute('data-door')).toBe('premium');
-    expect(last.getAttribute('href')).toBe(PREMIUM_NAV_ITEM.href);
-    expect(last.hasAttribute('aria-haspopup')).toBe(false);
-    expect(last.hasAttribute('aria-current')).toBe(false);
-    expect(last.classList.contains('site-door-premium')).toBe(true);
-    expect(last.textContent?.trim()).toBe(PREMIUM_NAV_ITEM.label);
-    expect([...last.querySelectorAll('svg, i')].map((el) => el.getAttribute('data-icon'))).toEqual([
-      'premium',
-    ]);
-    expect(PREMIUM_NAV_ITEM).toEqual({ label: 'Premium', href: '/premium', icon: 'premium' });
-  });
-
-  it('carries the pre-paint hint script inside the header, before the doors (so /b/{id} has it)', async () => {
-    const doc = await renderDoc('/');
-    const header = doc.querySelector('[data-site-header]')!;
-    const script = [...header.querySelectorAll('script:not([src])')].find((s) =>
-      s.textContent?.includes('fs.premiumSource'),
-    );
-    expect(script).toBeDefined();
-    expect(script?.textContent).toContain('premiumNav');
-    const nav = doc.getElementById('primary-nav')!;
-    expect(script!.compareDocumentPosition(nav) & 4).toBe(4);
-  });
-
-  it('marks the Premium tag current on /premium and its checkout', async () => {
-    for (const path of ['/premium', '/premium/checkout']) {
-      const doc = await renderDoc(path);
-      expect(doc.querySelector('[data-door="premium"]')?.getAttribute('aria-current')).toBe('page');
-    }
-  });
-
-  it("renders the mock's doors in order, a panel only where a door has sub-pages, then Premium", async () => {
+  it("renders the mock's doors in order, a panel only where a door has sub-pages, Guild last", async () => {
     const doc = await renderDoc('/');
     const doors = [...doc.querySelectorAll('a.site-door')];
     expect(doors.map((door) => [door.textContent?.trim(), door.getAttribute('href')])).toEqual([
@@ -64,9 +26,8 @@ describe('Header', () => {
       ['Planner', '/planner'],
       ['Logs', '/logs'],
       ['Guild', '/guild'],
-      ['Premium', '/premium'],
     ]);
-    for (const door of doors.slice(0, -1)) {
+    for (const door of doors) {
       const key = door.getAttribute('data-door');
       if (door.classList.contains('site-door-plain')) {
         expect(door.hasAttribute('aria-haspopup'), `${key}`).toBe(false);
@@ -164,12 +125,12 @@ describe('Header', () => {
     expect(doc.querySelectorAll('#site-menu .site-menu-list a[href^="/guides/"]').length).toBe(9);
   });
 
-  it('renders no Reference disclosure, and Premium only as the one button', async () => {
+  it('renders no Reference disclosure and no Premium door', async () => {
     const html = await renderHeader('/');
     const doc = await renderDoc('/');
     expect(html).not.toContain('<details');
-    expect(doc.querySelectorAll('a[href^="/premium"]')).toHaveLength(1);
-    expect(doc.querySelector('a[href="/premium"].site-door-premium')).not.toBeNull();
+    expect(doc.querySelectorAll('a[href^="/premium"]')).toHaveLength(0);
+    expect(doc.querySelector('[data-door="premium"]')).toBeNull();
     expect(html).not.toContain('>Classes<');
     expect(html).not.toContain('>The addon<');
   });

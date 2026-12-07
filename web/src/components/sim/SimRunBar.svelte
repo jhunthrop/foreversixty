@@ -158,14 +158,13 @@
     'try-again': copy.bar.tryAgain,
     stop: copy.bar.stop,
     'loading-engine': copy.bar.loadingEngine,
-    server: copy.bar.runningOnServers,
     disabled: copy.bar.runSim,
   };
   const primaryTone = $derived(
-    primary === 'stop' || primary === 'loading-engine' || primary === 'server' ? 'secondary' : 'primary',
+    primary === 'stop' || primary === 'loading-engine' ? 'secondary' : 'primary',
   );
   const primaryDisabled = $derived(
-    primary === 'loading-engine' || primary === 'server' || primary === 'disabled',
+    primary === 'loading-engine' || primary === 'disabled',
   );
 </script>
 

@@ -21,8 +21,6 @@
     short,
     ready,
     officer,
-    readOnly = false,
-    describedBy,
     nudgeLabel = () => NUDGE,
     median = null,
     fireKeys = null,
@@ -32,10 +30,6 @@
     short: readonly { row: GuildReadinessRow; shortfalls: string[] }[];
     ready: readonly GuildReadinessRow[];
     officer: boolean;
-    /** Officer tools off: Nudge shows, disabled. */
-    readOnly?: boolean;
-    /** The plan sentence's id that describes a disabled Nudge. */
-    describedBy?: string;
     /** The Nudge button's words for a row: Nudge, then Copied or Copy failed (lib/ui/copy-state). */
     nudgeLabel?: (characterKey: string) => string;
     median?: number | null;
@@ -139,8 +133,6 @@
       {#snippet nudge()}<button
           type="button"
           class="nudge"
-          disabled={readOnly}
-          aria-describedby={describedBy}
           onclick={() => onNudge(row)}
           data-testid={`guild-readiness-nudge-${row.character_key}`}
           ><span aria-live="polite">{nudgeLabel(row.character_key)}</span><span class="sr-only">

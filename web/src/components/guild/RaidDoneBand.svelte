@@ -7,8 +7,7 @@
   import type { GuildRaidView } from '../../lib/guild/api';
   import { attendanceCopy, cameRatio, endedHint, nightFacts } from '../../lib/guild/attendance-copy';
   import { PHONE_HIT_AREA } from '../../lib/guild/field-styles';
-  import { focusOnMount } from '../../lib/guild/focus-now';
-  import { MatchPicker, PLAN_REQUIRED, type MatchOutcome } from '../../lib/guild/match-picker.svelte';
+  import { MatchPicker, type MatchOutcome } from '../../lib/guild/match-picker.svelte';
   import { raidEndsAt } from '../../lib/guild/planned-row';
   import { RAID_BUTTON } from '../../lib/guild/raid-buttons';
   import { SEP, kindOf } from '../../lib/guild/raid-copy';
@@ -31,8 +30,6 @@
     locale,
     officer,
     nightLine = true,
-    readOnly,
-    gateId,
     loadCandidates,
     onMatch,
     onClear,
@@ -47,8 +44,6 @@
     officer: boolean;
     /** The came line; the report page draws the night in its own head and rail instead. */
     nightLine?: boolean;
-    readOnly: boolean;
-    gateId: string;
     loadCandidates: () => Promise<MatchCandidates>;
     onMatch: (reportId: string) => Promise<MatchOutcome>;
     onClear: () => Promise<MatchOutcome>;
@@ -64,20 +59,17 @@
   /** Bar fill: those who came of those who signed In or Late; no bar before anyone signed. */
   const fill = $derived(night === null || night.signed === 0 ? null : (night.came / night.signed) * 100);
   const picking = $derived(picker !== null);
-  /** `Not saved. This guild's officer tools have ended.`, where the picker was. */
-  let refusal = $state<string | null>(null);
   let pickerHost = $state<HTMLElement | undefined>();
 
-  // The picker is for officers with tools and a raid still without a log: it closes when either
-  // stops being true (the plan ended, or the poll matched the log from elsewhere). A poll match
-  // under the officer's focus hands it to the match line's link, never to the page body.
+  // The picker is for a raid still without a log: it closes when the poll matched the log from
+  // elsewhere. A poll match under the officer's focus hands it to the match line's link, never to
+  // the page body.
   $effect(() => {
     if (picker === null) return;
-    const matchedElsewhere = raid.match !== null;
-    if (!readOnly && !matchedElsewhere) return;
+    if (raid.match === null) return;
     const hadFocus = pickerHost?.contains(document.activeElement) ?? false;
     picker = null;
-    if (matchedElsewhere && hadFocus) void focusAfterTick(OPEN_NIGHT_ID);
+    if (hadFocus) void focusAfterTick(OPEN_NIGHT_ID);
   });
 
   async function focusAfterTick(id: string): Promise<void> {
@@ -86,17 +78,9 @@
   }
 
   function openPicker(): void {
-    refusal = null;
-    const next = new MatchPicker({ load: loadCandidates, match });
+    const next = new MatchPicker({ load: loadCandidates, match: onMatch });
     picker = next;
     void next.start();
-  }
-
-  /** A plan refusal closes the picker; the gate sentence is the officer row's, the line is ours. */
-  async function match(reportId: string): Promise<MatchOutcome> {
-    const outcome = await onMatch(reportId);
-    if (!outcome.ok && outcome.code === PLAN_REQUIRED) refusal = outcome.message;
-    return outcome;
   }
 
   async function closePicker(): Promise<void> {
@@ -143,8 +127,6 @@
     {guildTimezone}
     {locale}
     {officer}
-    {readOnly}
-    {gateId}
     onClear={cleared}
   />
 {:else if showEnded}
@@ -162,24 +144,11 @@
         type="button"
         id={MATCH_A_LOG_ID}
         class="{RAID_BUTTON} w-full justify-center md:w-auto"
-        disabled={readOnly}
-        aria-describedby={readOnly ? gateId : undefined}
         onclick={openPicker}
         data-testid="raid-match-open">{attendanceCopy.ended.matchALog}</button
       >
     {/if}
   </div>
-  {#if refusal !== null}
-    <p
-      class="text-wipe text-[13px]"
-      role="alert"
-      tabindex="-1"
-      use:focusOnMount
-      data-testid="raid-match-refused"
-    >
-      {refusal}
-    </p>
-  {/if}
 {/if}
 
 {#if officer && picker !== null}

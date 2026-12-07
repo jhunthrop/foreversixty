@@ -16,13 +16,11 @@
 
   let {
     raid,
-    officerTools,
     closed = false,
     busyKey = null,
     onSetState,
   }: {
     raid: GuildRaidView;
-    officerTools: boolean;
     closed?: boolean;
     busyKey?: string | null;
     onSetState: (row: RosterRow, state: GuildSignupState) => Promise<boolean>;
@@ -49,7 +47,7 @@
             {#snippet trail()}
               <Button
                 size="sm"
-                disabled={!officerTools || closed || busyKey === row.character_key}
+                disabled={closed || busyKey === row.character_key}
                 onclick={() => void onSetState(row, 'in')}
                 testid={`raid-swap-in-${row.character_key}`}>Swap in</Button
               >

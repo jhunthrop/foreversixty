@@ -30,12 +30,9 @@ describe('submitRefusal', () => {
     });
   });
 
-  it('says the cap, the plan gate and the generic failure under the actions', () => {
+  it('says the cap and the generic failure under the actions', () => {
     expect(submitRefusal(new GuildApiError('x', 422, 'raid_cap'))).toMatchObject({
       message: raidCopy.form.errors.cap,
-    });
-    expect(submitRefusal(new GuildApiError('x', 403, 'guild_plan_required'))).toMatchObject({
-      message: raidCopy.races.officerToolsEnded,
     });
     expect(submitRefusal(new GuildApiError('x', 422, 'invalid', { notes: 'too long' }))).toMatchObject({
       message: raidCopy.form.errors.failed,
@@ -68,7 +65,7 @@ describe('a 429 says to wait, not that it did not save', () => {
 
   it('planRaid hands the 429 line back to the form', async () => {
     const create = () => Promise.reject(limited);
-    const result = await planRaid(2, PAYLOAD, { create, reload: vi.fn(), onPlanRefused: vi.fn() });
+    const result = await planRaid(2, PAYLOAD, { create, reload: vi.fn() });
     expect(result).toMatchObject({ ok: false, message: raidCopy.rateLimited });
   });
 });
@@ -77,19 +74,9 @@ describe('planRaid', () => {
   it('creates, then reloads the raids page', async () => {
     const create = vi.fn(() => Promise.resolve([]));
     const reload = vi.fn(() => Promise.resolve());
-    const result = await planRaid(2, PAYLOAD, { create, reload, onPlanRefused: vi.fn() });
+    const result = await planRaid(2, PAYLOAD, { create, reload });
     expect(result).toEqual({ ok: true });
     expect(create).toHaveBeenCalledWith(2, PAYLOAD);
     expect(reload).toHaveBeenCalledOnce();
-  });
-
-  it('turns the tab read-only on guild_plan_required and does not reload', async () => {
-    const onPlanRefused = vi.fn();
-    const reload = vi.fn(() => Promise.resolve());
-    const create = () => Promise.reject(new GuildApiError('x', 403, 'guild_plan_required'));
-    const result = await planRaid(2, PAYLOAD, { create, reload, onPlanRefused });
-    expect(result.ok).toBe(false);
-    expect(onPlanRefused).toHaveBeenCalledOnce();
-    expect(reload).not.toHaveBeenCalled();
   });
 });

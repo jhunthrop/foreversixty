@@ -1,7 +1,7 @@
 // web/src/lib/guild/discord-api.ts
 // The guild channel's three routes (raids spec §3.8; api task 10): the connect navigation, the
 // test post and the remove. Same transport and error class as api.ts, so a refusal is a
-// `GuildApiError` carrying the API's status and `code` (`guild_plan_required`, `claim_contested`).
+// `GuildApiError` carrying the API's status and `code` (`claim_contested`).
 // Its own module so the settings page's entry chunk does not carry it: only the lazily loaded
 // Discord section calls these.
 import { API_BASE_URL } from '../planner/config';

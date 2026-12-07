@@ -10,12 +10,7 @@ describe('serverRunsCopy', () => {
     expect(serverRunsCopy.queued).toBe('Starting');
     expect(serverRunsCopy.running).toBe('Running');
     expect(serverRunsCopy.unreadSr).toBe('Not opened yet');
-    expect(serverRunsCopy.runAgain).toBe('Run again');
-    expect(serverRunsCopy.runAgainPending).toBe('Starting…');
-    expect(serverRunsCopy.runAgainDone).toBe('Started');
-    expect(serverRunsCopy.runAgainFailed).toBe('Could not start it again. Try again.');
-    expect(serverRunsCopy.planLapsed).toBe('Server sims are part of Premium.');
-    expect(serverRunsCopy.seePlans).toBe('See plans');
+    expect(serverRunsCopy).not.toHaveProperty('runAgain');
     expect(serverRunsCopy.bandOpen).toBe('Open result →');
     expect(serverRunsCopy.bandOpenPhone).toBe('→');
     expect(serverRunsCopy.dismissFailed).toBe('Could not dismiss that. Try again.');

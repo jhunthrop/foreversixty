@@ -1,8 +1,8 @@
 <!-- web/src/components/account/AccountPage.svelte -->
-<!-- /account (premium spec 2026-11-08 sections 7, 7A) as one island over one `/v1/me` read: the head
+<!-- /account (account spec 2026-11-08 sections 7, 7A) as one island over one `/v1/me` read: the head
      (the title alone, directions mock b4-account), then a split page of panels. Main: the framed
      Characters panel, the Guilds, Devices and Discord; rail: You (BattleTag, sign-in, Sign out, the
-     pseudonym), the Plan, Delete account. Signed out it is a form page with the Battle.net button; a failed
+     pseudonym), Delete account. Signed out it is a form page with the Battle.net button; a failed
      read is the Characters panel with Try again; while it loads, the
      ready page's shape (AccountLoading). The page owns the account and every call; the sections
      draw it and report what the viewer chose. -->
@@ -36,11 +36,7 @@
     scheduleAccountReserveWrites,
   } from '../../lib/account/layout';
   import { mainCharacter, pointerForCharacter } from '../../lib/account/main-character';
-  import { premiumRowLinked, premiumRowValue, premiumRowVisible } from '../../lib/account/notifications';
-  import { accountPlanLine, onPremium } from '../../lib/account/plan-line';
   import { compareSnapshot, takeSnapshot, type RefreshResult } from '../../lib/account/refresh-snapshot';
-  import { openPortal } from '../../lib/billing/api';
-  import type { MeSeatOffer } from '../../lib/billing/contract';
   import { accountNameOf } from '../../lib/character-selector/rows';
   import {
     CURRENT_CHARACTER_CHANGED,
@@ -51,7 +47,6 @@
   } from '../../lib/current-character';
   import { createQueryState } from '../../lib/data/query.svelte';
   import { hasSessionHint } from '../../lib/page-load';
-  import { viewerZone } from '../../lib/dates';
   import { leaveGuild, updateConsent, type GuildConsent } from '../../lib/guild/api';
   import { API_BASE_URL } from '../../lib/planner/config';
   import { createPairingPoll, type PairingPoll } from '../../lib/reports/pairing-poll';
@@ -66,8 +61,6 @@
   import AccountGuildBlock from './AccountGuildBlock.svelte';
   import AccountLoading from './AccountLoading.svelte';
   import AccountOut from './AccountOut.svelte';
-  import AccountPremiumBlock from './AccountPremiumBlock.svelte';
-  import AccountSeatOffer from './AccountSeatOffer.svelte';
   import AccountYou from './AccountYou.svelte';
   import CharacterList from './CharacterList.svelte';
 
@@ -89,11 +82,10 @@
   let now = $state(new Date());
 
   /** Which section an action failed in, and why. */
-  type Area = 'plan' | 'devices' | 'you' | 'guild' | 'head';
+  type Area = 'devices' | 'you' | 'guild' | 'head';
   let failure = $state<{ area: Area; message: string } | null>(null);
   const errorIn = (area: Area): string => (failure?.area === area ? failure.message : '');
   let busy = $state(false);
-  let billingBusy = $state(false);
 
   // ---------------------------------------------------------------- devices
   let devicesStatus = $state<'idle' | 'loading' | 'ready' | 'failed'>('idle');
@@ -295,18 +287,6 @@
     else deleteRefusal = outcome.message;
   }
 
-  async function onManageBilling(): Promise<void> {
-    billingBusy = true;
-    failure = null;
-    try {
-      const result = await openPortal(undefined);
-      window.location.assign(result.portal_url);
-    } catch {
-      failure = { area: 'plan', message: ACCOUNT_FAILED };
-      billingBusy = false;
-    }
-  }
-
   const onAnonymize = (wanted: boolean): void =>
     void run('you', async () => {
       await setAnonymize(wanted);
@@ -367,18 +347,6 @@
     });
   };
 
-  // ---------------------------------------------------------------- the plan
-  // The offer just answered stays on screen as its status line after /v1/me stops sending it.
-  let answeredOffer = $state<MeSeatOffer | null>(null);
-  const onOfferAnswered = (): void => {
-    answeredOffer = me?.seat_offer ?? answeredOffer;
-    session.refresh();
-  };
-  const shownOffer = $derived(answeredOffer ?? me?.seat_offer ?? null);
-  const planLine = $derived(me === null ? undefined : accountPlanLine(me, now, viewerZone()));
-  const pastDue = $derived(
-    me?.entitlements?.billing?.status === 'past_due' && planLine?.billingButton === 'manage',
-  );
 </script>
 
 <div class="flex flex-col" data-testid="account">
@@ -415,7 +383,6 @@
         {mainKey}
         {currentKey}
         onSetMain={setMain}
-        logCoach={me.entitlements?.log_coach === true}
         {viaBattlenet}
         {refreshResult}
         {now}
@@ -452,7 +419,7 @@
         {onPair}
         {onRevoke}
       />
-      <AccountDiscord me={me!} {now} />
+      <AccountDiscord me={me!} />
 
       {#snippet rail()}
         <AccountYou
@@ -465,27 +432,6 @@
           {onAnonymize}
           {onSignOut}
         />
-        <AccountPremiumBlock
-          plan={planLine}
-          {pastDue}
-          busy={billingBusy}
-          error={errorIn('plan')}
-          onBilling={() => void onManageBilling()}
-          seePlans={!onPremium(me, now)}
-          entitlements={me.entitlements}
-          characters={me.characters}
-          mainKey={me.main_character_key}
-          serverRunsThisMonth={me.server_sims?.runs_this_month}
-          notifications={premiumRowVisible(me)
-            ? { value: premiumRowValue(me), linked: premiumRowLinked(me) }
-            : null}
-        >
-          {#snippet offer()}
-            {#if shownOffer !== null}
-              <AccountSeatOffer offer={shownOffer} zone={viewerZone()} onAnswered={onOfferAnswered} />
-            {/if}
-          {/snippet}
-        </AccountPremiumBlock>
         <AccountDelete
           battletag={me!.user.battletag}
           open={deleteOpen}

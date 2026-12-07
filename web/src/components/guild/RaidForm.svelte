@@ -119,7 +119,6 @@
   let errors = $state<RaidFormErrors>({});
   let busy = $state(false);
   /** The API said the guild's officer tools ended: the form stays to show why, but cannot resend. */
-  let planEnded = $state(false);
 
   const id = (field: string): string => `raid-form-${mode}-${field}`;
   const errorId = (field: RaidFormField | 'form'): string => `${id(field)}-error`;
@@ -157,7 +156,7 @@
     values = { ...values, [key]: value };
     const cleared =
       key === 'zone' || key === 'title' || key === 'date' || key === 'time' ? { [key]: undefined } : {};
-    errors = { ...errors, ...cleared, form: planEnded ? errors.form : undefined };
+    errors = { ...errors, ...cleared, form: undefined };
   }
 
   function chooseWhat(value: string): void {
@@ -176,7 +175,7 @@
 
   async function submit(event: SubmitEvent): Promise<void> {
     event.preventDefault();
-    if (busy || planEnded) return;
+    if (busy) return;
     const found = validateRaidForm(values, {
       now: clock(),
       plannedCount,
@@ -192,10 +191,7 @@
     busy = true;
     try {
       const result = await onSubmit(raidPayload(values, mode, discordPart === 'box'));
-      if (!result.ok) {
-        errors = { [result.field ?? 'form']: result.message };
-        planEnded = result.code === 'guild_plan_required';
-      }
+      if (!result.ok) errors = { [result.field ?? 'form']: result.message };
     } catch {
       errors = { form: raidCopy.form.errors.failed };
     } finally {
@@ -413,7 +409,7 @@
       <button
         type="submit"
         class={button('primary', 'md')}
-        disabled={busy || planEnded}
+        disabled={busy}
         aria-describedby={errors.form !== undefined ? errorId('form') : undefined}
         data-testid="raid-form-submit">{submitLabel}</button
       >

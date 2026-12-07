@@ -80,9 +80,6 @@ export const simPageCopy = {
     specSupportHref: '/sim/specs',
     loadingEngine: 'Loading the engine…',
     loadingEngineCaption: 'The engine is about 4 MB. It loads once and is cached after that.',
-    onServers: 'On our servers',
-    starting: 'Starting',
-    serverRunning: (done: string, total: string): string => `Running · ${done} of ${total} runs`,
     runningBrowser: 'Running in your browser',
     runningCaption: (band: string, done: string, total: string): string =>
       `± ${band} DPS · ${done} of ${total} runs`,
@@ -92,10 +89,6 @@ export const simPageCopy = {
     stoppedFigure: (estimate: string): string => `about ${estimate}`,
     stoppedCaption: (done: string, estimate: string, band: string): string =>
       `Stopped at ${done} runs: about ${estimate} ± ${band}. A stopped run is not saved.`,
-    serverFailed: 'On our servers · failed',
-    serverFailedReason: 'Our server could not finish this run.',
-    serverFailedFix:
-      'Press Run again. If it fails twice, run it in your browser: choose a precision under High.',
     browserFailed: 'In your browser · failed',
     browserRefused: (reason: string): string => `The engine could not run this character: ${reason}.`,
     browserRefusedFix: 'Paste a fresh addon export, or swap that item in Top gear, then press Run again.',
@@ -128,8 +121,6 @@ export const simPageCopy = {
     tryAgain: uiCopy.retry,
     stop: 'Stop',
     loadingEngine: 'Loading engine…',
-    runningOnServers: 'Running on our servers…',
-    runOnServers: 'Run on our servers',
     busyTitle: 'Stop the run to change it',
   },
   more: {
@@ -148,8 +139,6 @@ export const simPageCopy = {
     requestLine: 'The whole request this run sends, as JSON.',
     showIt: 'Show it ›',
     hideIt: 'Hide it',
-    notify: 'Tell me when a server run finishes',
-    serverLine: (ceiling: string): string => `This request on our servers, up to ${ceiling} runs.`,
     backToPreset: 'Back to the preset',
     done: 'Done',
   },

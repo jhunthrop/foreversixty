@@ -1,7 +1,7 @@
 // web/tests/e2e/support/guild-discord.ts
 // Stubs for the guild settings' Discord section (design/specs/2026-10-26-guild-raids.md §3.8),
 // shared by tests/e2e/guild-settings-discord.spec.ts and the guild-raids acceptance captures. The
-// guild is the settings-billing specs' The Last Watch (id 501): its public page, `/v1/me`, the
+// guild is the settings specs' The Last Watch (id 501): its public page, `/v1/me`, the
 // settings read (whose `discord` key the stub holds and changes), `/home` for the officer-tools
 // flag the standalone settings route reads, and the test and remove routes, which it records.
 import type { Page, Route } from '@playwright/test';
@@ -10,11 +10,8 @@ import {
   CLAIM_HOLDER_CAN,
   SETTINGS_GUILD,
   SETTINGS_GUILD_PATH,
-  guildBilling,
-  guildBillingRead,
-  meWithGuildPlan,
-  planView,
-} from '../../../src/test-support/billing-fixtures';
+  meAsGuildOfficer,
+} from '../../../src/test-support/guild-settings-fixtures';
 import { CHANNEL_ID, E2E_API_BASE, GUILD_ID as DISCORD_SERVER_ID } from './discord-notifications';
 
 export { CHANNEL_ID, DISCORD_SERVER_ID, E2E_API_BASE, SETTINGS_GUILD_PATH };
@@ -144,15 +141,10 @@ export async function stubGuildDiscord(
     route.fulfill(envelope({ guild: SETTINGS_GUILD, progression: [], roster_best: [], reports: [] })),
   );
   await page.route('**/v1/me', (route) =>
-    route.fulfill(envelope(meWithGuildPlan(guildBilling(), CLAIM_HOLDER_CAN).data)),
+    route.fulfill(envelope(meAsGuildOfficer(CLAIM_HOLDER_CAN).data)),
   );
   await page.route(`**/v1/guilds/${id}/home`, (route) =>
     route.fulfill(envelope({ viewer: { officer_tools: options.officerTools ?? true } })),
-  );
-  // The Billing section above Discord reads its own route; answered here (the paid plan `/v1/me`
-  // carries) so its height settles on the stub, never on an unrouted request's timing.
-  await page.route(`**/v1/guilds/${id}/billing`, (route) =>
-    route.fulfill(envelope(guildBillingRead({ billing: planView() }))),
   );
   await page.route(`**/v1/guilds/${id}/settings`, (route) => {
     seen.settingsReads += 1;

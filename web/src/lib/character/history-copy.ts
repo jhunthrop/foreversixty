@@ -78,8 +78,4 @@ export const historyCopy = {
   scoreOnePoint: (date: string): string => `First score recorded ${date}. A line needs a second point.`,
   parseOneKill: 'One kill so far. A line needs two.',
   parseNoKills: 'No kills on record yet. Parse charts start with your first kill.',
-
-  /** One sentence under the score card; `freeOwnerLink` is its closing link to /premium. */
-  freeOwnerSentence: 'History charts draw your score and parses over time.',
-  freeOwnerLink: 'See plans',
 } as const;

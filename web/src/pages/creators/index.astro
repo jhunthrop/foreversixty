@@ -18,9 +18,7 @@ import Prose from '../../components/ui/Prose.svelte';
 import ReadingPanel from '../../components/ui/ReadingPanel.svelte';
 import ReadingSection from '../../components/ui/ReadingSection.svelte';
 import Toc from '../../components/ui/Toc.svelte';
-import { founderOpen } from '../../lib/billing/plans';
 import { CREATORS_APPLY_PATH, programCopy as copy } from '../../lib/creators/copy';
-import { earningsRows } from '../../lib/creators/model';
 import { REGION } from '../../lib/ui/regions';
 
 const escape = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -28,7 +26,6 @@ const paragraphs = (lines: readonly string[]): string => lines.map((l) => `<p>${
 const tocItems = copy.sections.map((s) => ({ title: s.title, id: s.id }));
 const laneOf = (id: string) => copy.lanes.find((lane) => lane.section === id);
 // Prices at build time: founder prices while the window is open (the nightly build moves them on).
-const examples = earningsRows(founderOpen(new Date()));
 ---
 
 <Base title={copy.pageTitle} description={copy.pageDescription} path="/creators">
@@ -60,7 +57,7 @@ const examples = earningsRows(founderOpen(new Date()));
         <div class="creators-lead" data-region={REGION.intro}>
           <Prose html={paragraphs([copy.lead])} />
         </div>
-        {copy.sections.map((section, index) => {
+        {copy.sections.map((section) => {
           const lane = laneOf(section.id);
           // A slot passed conditionally still opens the lane column, so a section with no figures
           // renders without the slot at all.
@@ -74,11 +71,6 @@ const examples = earningsRows(founderOpen(new Date()));
                 <LaneBlock label={lane.label}>
                   <Facts items={lane.figures} testid={`creators-figures-${section.id}`} />
                 </LaneBlock>
-                {index === 0 && (
-                  <LaneBlock label={copy.examplesLabel} meta={copy.examplesNote}>
-                    <Facts items={examples} testid="creators-examples" />
-                  </LaneBlock>
-                )}
               </div>
               <Prose html={paragraphs(section.paragraphs)} />
             </ReadingSection>

@@ -44,9 +44,6 @@ describe('humaniseServerFailure', () => {
   });
 
   it('leaves a SimApiError with any other message exactly as it arrived', () => {
-    expect(humaniseServerFailure(new SimApiError(simCopy.premiumRequired, 402), simCopy.failed)).toBe(
-      simCopy.premiumRequired,
-    );
     expect(humaniseServerFailure(new SimApiError(simCopy.notFound, 404), simCopy.failed)).toBe(
       simCopy.notFound,
     );

@@ -12,11 +12,9 @@ export type SetupStepKey =
   | 'raid_schedule'
   | 'invite_link'
   | 'addon_sync'
-  | 'report_visibility'
-  | 'linked_role';
+  | 'report_visibility';
 
 export type SetupState = 'done' | 'skipped' | 'todo';
-export type SetupPlan = 'none' | 'guild' | 'raid_guild';
 
 export interface SetupStep {
   key: SetupStepKey;
@@ -39,7 +37,6 @@ export interface GuildSetup {
   done: number;
   total: number;
   finished: boolean;
-  plan: SetupPlan;
   ranks: { officer_max_rank_index: number; officers: number; ranks: SetupRankLine[] };
   discord: {
     bot_available: boolean;
@@ -60,8 +57,6 @@ export interface GuildSetup {
   invite: { made: boolean; joined: number };
   sync: { synced: number; accounts: number; window_days: number; missing: string[] };
   visibility: string;
-  /** The Raid guild readiness board's counts for the next raid; null with Raid guild or no raid. */
-  readiness: { raid_title: string; signed: number; failing: number; names: string[] } | null;
 }
 
 function setupPath(guildId: number): string {

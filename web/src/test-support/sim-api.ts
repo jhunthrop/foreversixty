@@ -92,8 +92,6 @@ export interface SimApiStub {
   install(): void;
   /** Removes it and clears every recording. Call from `afterEach`. */
   reset(): void;
-  /** Flips the premium flag POST /v1/sims/run checks. Reset by `reset()`. */
-  setPremium(value: boolean): void;
   /** Adds a route ahead of the built-in ones, for a test that needs a different answer. */
   route(route: StubRoute): void;
   lastUrl(): string;
@@ -117,7 +115,6 @@ export function failure(message: string, status: number): Response {
 }
 
 export function createSimApi(): SimApiStub {
-  let premium = true;
   let lastUrl = '';
   let lastBody: unknown = null;
   let lastHeaders: Headers | null = null;
@@ -131,29 +128,14 @@ export function createSimApi(): SimApiStub {
     },
     {
       method: 'POST',
-      pattern: /\/v1\/sims\/run$/,
-      respond: () => (premium ? envelope({ sim_id: NEW_SIM_ID }, 202) : failure('premium required', 402)),
-    },
-    {
-      method: 'POST',
       pattern: /\/v1\/sims\/([a-z2-7]{12})\/seen$/,
       respond: () => new Response(null, { status: 204 }),
     },
-    {
-      method: 'POST',
-      pattern: /\/v1\/sims\/([a-z2-7]{12})\/rerun$/,
-      respond: () => envelope({ sim_id: NEW_SIM_ID }, 202),
-    },
-    // The payer's server-run list: empty unless a test adds its own route ahead of this one.
+    // The server-run list (runs started from the addon or the apps): empty unless a test adds its own route ahead of this one.
     {
       method: 'GET',
       pattern: /\/v1\/sims\?(.*&)?lane=server(&|$)/,
       respond: () => envelope({ rows: [], total: 0, page: 1, per_page: 100 }),
-    },
-    {
-      method: 'GET',
-      pattern: /\/v1\/sims\/([a-z2-7]{12})\/progress$/,
-      respond: () => envelope({ state: 'running', iterations_done: 4200, dps: 1559.7 }),
     },
     {
       method: 'GET',
@@ -352,15 +334,11 @@ export function createSimApi(): SimApiStub {
     },
     reset() {
       vi.unstubAllGlobals();
-      premium = true;
       lastUrl = '';
       lastBody = null;
       lastHeaders = null;
       extra = [];
       document.cookie = 'fs_csrf=; Max-Age=0; path=/';
-    },
-    setPremium(value) {
-      premium = value;
     },
     route(route) {
       extra = [route, ...extra];

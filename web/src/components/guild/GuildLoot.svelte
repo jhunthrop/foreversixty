@@ -5,12 +5,10 @@
      opens any drop of the loot table. Rail, officers: the picked drop's candidates with gain, what
      it replaces, BiS for them, attendance, loot this tier, MS/OS, Votes and Award; members: their
      own MS / OS / None per character that can use it (never anyone's votes). Then the night's
-     decision record, with Export history for officers. Votes and Award take the Raid guild plan:
-     without it the shipped gate sentence leads and the controls stay on screen, disabled. -->
+     decision record, with Export history for officers. -->
 <script lang="ts">
   import activeBuild from '../../data/active-build.json';
   import { fetchItemTooltipModel } from '../../lib/items/lookup';
-  import type { GateFacts } from '../../lib/guild/plan-gate';
   import { LootCouncilState, type LootCouncilDeps } from '../../lib/guild/loot-council-state.svelte';
   import {
     NO_DROPS_MEMBER,
@@ -33,7 +31,6 @@
   import Page from '../ui/Page.svelte';
   import Section from '../ui/Section.svelte';
   import Skeleton from '../ui/Skeleton.svelte';
-  import GuildPlanGate from './GuildPlanGate.svelte';
   import DecisionRecord from './loot/DecisionRecord.svelte';
   import LootCandidates from './loot/LootCandidates.svelte';
   import LootDrops from './loot/LootDrops.svelte';
@@ -45,27 +42,17 @@
   let {
     guildId,
     officer,
-    officerTools,
-    raidGuildTools,
     ownKeys = [],
-    gateFacts,
     timeZone,
-    onRefused,
     deps,
     roster = [],
   }: {
     guildId: number;
     officer: boolean;
-    /** False when the guild's officer tools are off (gate spec §3.1). */
-    officerTools: boolean;
-    /** False for an officer of a Guild-tier guild: Loot is part of Raid guild. */
-    raidGuildTools: boolean;
     /** The viewer's own characters: a member flags only these. */
     ownKeys?: readonly string[];
-    gateFacts: GateFacts;
     /** The guild's raid zone, for the decision record's day. */
     timeZone?: string;
-    onRefused: (gate: 'plan' | 'raid-guild') => void;
     /** Tests and captures inject the API. */
     deps?: LootCouncilDeps;
     /** The guild's roster (the home's), for the officers' fairness table. */
@@ -75,11 +62,10 @@
   const build = activeBuild.build;
   /** Up to this many nights read as a Segmented; more take the dropdown. */
   const SEGMENTED_NIGHTS = 3;
-  const GATE_ID = 'officer-tools-gate-loot';
 
   // The tab mounts once per guild and role; the controller keeps its own state from there.
   // svelte-ignore state_referenced_locally
-  const council = new LootCouncilState({ guildId, officer, onRefused: (gate) => onRefused(gate), deps });
+  const council = new LootCouncilState({ guildId, officer, deps });
   $effect(() => {
     void council.load();
   });
@@ -94,7 +80,6 @@
       .catch(() => (grid = null));
   });
 
-  const canAct = $derived(officerTools && raidGuildTools);
   const night = $derived(council.night);
   const rows = $derived(night === null ? [] : dropRows(night, council.table));
   const picks = $derived(night === null ? [] : openable(night, council.table, officer ? null : ownKeys));
@@ -140,7 +125,6 @@
 </script>
 
 <div data-testid="guild-loot-tab">
-  {#if officer && !canAct}<GuildPlanGate tab="loot" facts={gateFacts} />{/if}
   {#if council.status === 'loading'}
     <Skeleton lines={6} minHeight="min-h-[360px]" testid="guild-loot-skeleton" />
   {:else if council.status === 'failed' || night === null}
@@ -190,8 +174,6 @@
               {build}
               shipsIcon={council.selected.kind === 'gear'}
               {timeZone}
-              {canAct}
-              describedBy={canAct ? undefined : GATE_ID}
               busy={council.busy}
               confirmingKey={council.confirmingKey}
               notice={council.notice}

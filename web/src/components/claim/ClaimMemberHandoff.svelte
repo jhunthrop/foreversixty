@@ -1,13 +1,12 @@
 <!-- web/src/components/claim/ClaimMemberHandoff.svelte -->
 <!-- Spec 2026-10-27 §6.2: a member cannot claim, so the page hands them the link to send the
-     guild master: the sentence and a copy field holding this page's URL with its plan. -->
+     guild master: the sentence and a copy field holding this page's URL. -->
 <script lang="ts">
-  import { checkoutGuildCopy } from '../../lib/billing/checkout-guild-copy';
-  import type { GuildTier } from '../../lib/billing/contract';
+  import { claimHandoffCopy } from '../../lib/guild/claim-handoff';
   import { guildClaimCopy } from '../../lib/guild/copy';
   import CopyLinkField from '../ui/CopyLinkField.svelte';
 
-  let { guildName, url, tier = undefined }: { guildName: string; url: string; tier?: GuildTier } = $props();
+  let { guildName, url }: { guildName: string; url: string } = $props();
 </script>
 
 <div class="flex flex-col gap-3" data-testid="guild-claim-not-eligible">
@@ -16,9 +15,8 @@
   <div class="max-w-[640px]">
     <CopyLinkField
       {url}
-      label={checkoutGuildCopy.copyField.labelGuildMaster(guildName)}
-      shareTitle={checkoutGuildCopy.share.title(guildName)}
-      shareText={tier === undefined ? undefined : checkoutGuildCopy.share.claimText(guildName, tier)}
+      label={claimHandoffCopy.labelGuildMaster(guildName)}
+      shareTitle={claimHandoffCopy.shareTitle(guildName)}
       testid="guild-claim-handoff"
       labelVisible={false}
       phoneFullWidth

@@ -32,7 +32,6 @@
   import { bisHref, specClassLabel } from '../lib/character-profile';
   import { characterKey, nameFromSlug, parseCharacterPath, type CharacterPath } from '../lib/characters';
   import { onCurrentCharacterChange, onCurrentCharacterSwitch, readCurrent } from '../lib/current-character';
-  import { viewerFromMe } from '../lib/coach/viewer';
   import { simViewedCharacterHref } from '../lib/handoff-links';
   import { button as buttonClass } from '../lib/ui/button';
   import { bandPricer, UNPRICED } from '../lib/gear/gain-pricer';
@@ -103,14 +102,12 @@
       });
   });
 
-  /** The viewer's own record of this character, their plan, and whether /v1/me has answered. */
+  /** The viewer's own record of this character, and whether /v1/me has answered. */
   let own = $state<MeCharacter | null>(null);
   let owned = $state(false);
   let signedIn = $state(false);
   /** The viewer's /v1/me, for the owner's standing line (its guild links). */
   let meRead = $state<Me | null>(null);
-  let historyEntitled = $state(false);
-  let coachEntitled = $state(false);
 
   function isActive(requested: CharacterPath): boolean {
     const current = readCurrent();
@@ -136,8 +133,6 @@
     const requested = resolved;
     own = null;
     owned = false;
-    historyEntitled = false;
-    coachEntitled = false;
     if (requested === null) return;
     owned = isActive(requested);
     void fetchMeOnce()
@@ -146,8 +141,6 @@
         signedIn = me !== null && me !== undefined;
         meRead = me ?? null;
         own = ownCharacter(me?.characters, requested);
-        historyEntitled = me?.entitlements?.history === true;
-        coachEntitled = viewerFromMe(me).premium;
         owned = isActive(requested) || own !== null;
       })
       .catch(() => {
@@ -473,8 +466,6 @@
           {#if own !== null && scored}
             <CharacterOwnerSections
               path={resolved}
-              history={historyEntitled}
-              coach={coachEntitled}
               fights={data.history.length}
               inPanel
             />
@@ -486,8 +477,6 @@
       <Ordered order={5} span
         ><CharacterOwnerSections
           path={resolved}
-          history={historyEntitled}
-          coach={coachEntitled}
           fights={data.history.length}
         /></Ordered
       >
