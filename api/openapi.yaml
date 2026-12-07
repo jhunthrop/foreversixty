@@ -5770,6 +5770,7 @@ components:
               spec: { type: [string, "null"], description: "The spec word of the kill that names them (\"Holy\")." }
               rank: { type: string, enum: [leader, officer] }
         updated_at: { type: [string, "null"], format: date-time }
+        reply_hours: { type: [integer, "null"], minimum: 1, description: "Median hours from application to the first officer message or decision over the last 90 days; null with fewer than 3 answered." }
     GuildRecruitSettings:
       type: object
       description: An officer's view of the card, with the Discord role the bot grants an accepted applicant.
@@ -5931,6 +5932,7 @@ components:
               schedule: { type: string }
               needs: { type: string, enum: [damage, healer, tank] }
               crest_url: { type: [string, "null"] }
+              reply_hours: { type: [integer, "null"], minimum: 1, description: "Median hours from application to the first officer message or decision over the last 90 days; null with fewer than 3 answered." }
     CharacterRating:
       type: object
       description: GET /v1/characters/{region}/{ruleset}/{name}/rating (Go rating.characterRatingDTO).

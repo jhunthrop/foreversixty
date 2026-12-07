@@ -41,6 +41,8 @@ type RecruitingGuild struct {
 	Schedule string  `json:"schedule"`
 	Needs    string  `json:"needs"`
 	CrestURL *string `json:"crest_url"`
+	// ReplyHours is the guild's usual reply time (reply_speed.go), null without enough answers.
+	ReplyHours *int `json:"reply_hours"`
 }
 
 // RecruitingQuery is a validated request.
@@ -106,7 +108,25 @@ func (s *Store) Recruiting(ctx context.Context, q RecruitingQuery) ([]Recruiting
 			break
 		}
 	}
-	return out, nil
+	return s.withReplyHours(ctx, out)
+}
+
+// withReplyHours fills each row's reply speed.
+func (s *Store) withReplyHours(ctx context.Context, rows []RecruitingGuild) ([]RecruitingGuild, error) {
+	ids := make([]int64, len(rows))
+	for i, r := range rows {
+		ids[i] = r.GuildID
+	}
+	hours, err := s.ReplyHours(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	for i := range rows {
+		if h, ok := hours[rows[i].GuildID]; ok {
+			rows[i].ReplyHours = &h
+		}
+	}
+	return rows, nil
 }
 
 // wantsSpec reports whether a wanted list takes sp: empty, its class with no spec, or sp itself.

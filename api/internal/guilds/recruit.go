@@ -94,6 +94,9 @@ type RecruitCard struct {
 	Wanted     []WantedEntry    `json:"wanted"`
 	Officers   []RecruitOfficer `json:"officers"`
 	UpdatedAt  *time.Time       `json:"updated_at"`
+	// ReplyHours is how fast the guild usually answers an application (reply_speed.go), null
+	// with fewer than three answered in 90 days.
+	ReplyHours *int `json:"reply_hours"`
 }
 
 // recruitFields is the guild's officer-edited recruiting columns.
@@ -170,6 +173,9 @@ func (s *Store) RecruitCard(ctx context.Context, guildID int64) (RecruitCard, er
 	}
 	card.Progress = prog.Tier
 	if card.Officers, err = s.publicOfficers(ctx, guildID); err != nil {
+		return RecruitCard{}, err
+	}
+	if card.ReplyHours, err = s.replyHoursOf(ctx, guildID); err != nil {
 		return RecruitCard{}, err
 	}
 	return card, nil
