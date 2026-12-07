@@ -36,6 +36,10 @@ type OfficerApplication struct {
 	DMOutcome   *string `json:"dm_outcome"`
 	// Sheet is what the officer reads before Accept (applicant_sheet.go).
 	Sheet *ApplicantSheet `json:"sheet"`
+	// MessageCount is the thread's messages; LastMessageFrom the newest one's author role
+	// (applicant or officer), null with none, so the list shows "Applicant replied".
+	MessageCount    int     `json:"message_count"`
+	LastMessageFrom *string `json:"last_message_from"`
 }
 
 // officerVoters is how many verified officer and guild master accounts guildID has.
@@ -109,9 +113,14 @@ func (s *Store) officerViews(ctx context.Context, guildID, viewerID int64, apps 
 	if err != nil {
 		return nil, err
 	}
+	threads, err := s.threadSummaries(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
 	out := make([]OfficerApplication, 0, len(apps))
 	for _, a := range apps {
-		view := OfficerApplication{Application: a, Votes: votes[a.ID], RoleOutcome: a.roleOutcome, DMOutcome: a.dmOutcome}
+		view := OfficerApplication{Application: a, Votes: votes[a.ID], RoleOutcome: a.roleOutcome, DMOutcome: a.dmOutcome,
+			MessageCount: threads[a.ID].count, LastMessageFrom: threads[a.ID].lastFrom}
 		sheet, err := s.applicantSheet(ctx, guildID, a, zone)
 		if err != nil {
 			return nil, err

@@ -12,7 +12,13 @@
   import { fetchGuildRaid } from '../../../lib/guild/raids-api';
   import { fetchLootNights } from '../../../lib/guild/loot-council-api';
   import { parseLabel, parseText, percentileToken } from '../../../lib/report/format';
-  import { guildPerNight, myNight, streak, type MyNight } from '../../../lib/guild/dense/member-week';
+  import {
+    guildPerNight,
+    myNight,
+    specRankLine,
+    streak,
+    type MyNight,
+  } from '../../../lib/guild/dense/member-week';
   import { weekdayDayMonth } from '../../../lib/dates';
   import { grouped } from '../../../lib/format/number';
   import { clockDuration } from '../../../lib/format/duration';
@@ -78,7 +84,7 @@
     );
     if (peers.length < 2) return null;
     const place = 1 + peers.filter((r) => (r.item_level ?? 0) > (myRow.item_level ?? 0)).length;
-    return `${place} of ${peers.length} ${myRow.spec_name ?? myRow.spec ?? ''}s`.trim();
+    return specRankLine(place, peers.length, myRow.spec_name ?? myRow.spec ?? '', myRow.class);
   });
   const nights = $derived(views.map((v) => myNight(v, keys)).filter((n): n is MyNight => n !== null));
   const last = $derived(nights[0] ?? null);

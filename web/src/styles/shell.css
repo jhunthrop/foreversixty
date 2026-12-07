@@ -199,9 +199,19 @@
     border-left: 1px solid rgb(255 255 255 / 0.14);
   }
   .subs .door {
-    height: 36px;
+    height: 32px;
     font: 600 14.5px var(--font-body);
     color: rgb(255 255 255 / 0.86);
+  }
+  /* A short window (a 1440 x 900 laptop) tightens the doors so the guild's Support and its card sit
+     near the fold; the nav still scrolls for the rest. */
+  @media (min-width: 1280px) and (max-height: 960px) {
+    .door {
+      height: 36px;
+    }
+    .subs .door {
+      height: 30px;
+    }
   }
   .door .crest {
     width: 22px;

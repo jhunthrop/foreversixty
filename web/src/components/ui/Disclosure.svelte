@@ -16,6 +16,7 @@
     testid,
     summaryTestid,
     link = false,
+    trail,
     children,
   }: {
     summary: string;
@@ -29,6 +30,8 @@
     summaryTestid?: string;
     /** The summary as a gold link row with `›` (an entry that opens its section in place), no caret. */
     link?: boolean;
+    /** Marks after the summary's words (a state tag: "Applicant replied"). */
+    trail?: Snippet;
     children: Snippet;
   } = $props();
 </script>
@@ -41,7 +44,7 @@
     {summary}{#if meta}<span class="text-small text-muted ml-1 font-normal">{meta}</span>{/if}{#if link}<span
         class="text-gold"
         aria-hidden="true">›</span
-      >{/if}
+      >{/if}{#if trail}{@render trail()}{/if}
   </summary>
   {#if open || eager}<div class="pt-1 pb-2">{@render children()}</div>{/if}
 </details>

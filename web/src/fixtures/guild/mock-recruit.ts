@@ -122,7 +122,23 @@ export function buildMockOfficerApplications(): OfficerApplications {
   };
   return {
     rows: [
-      officerRow(first, { yes: 2, no: 0, voters: 3, mine: 'yes' }),
+      officerRow(
+        first,
+        { yes: 2, no: 0, voters: 3, mine: 'yes' },
+        {
+          message_count: 3,
+          last_message_from: 'applicant',
+          sheet: {
+            score: 74,
+            sim: { value: 612.4, unit: 'hps' },
+            attunement: { zone_name: 'Molten Core', state: 'ok', item: null },
+            enchants: { slots: 4, enchanted: 3, missing: ['feet'] },
+            bis_gap: { pieces: 5, list: 'Holy Paladin, 60 raid' },
+            history: [],
+            exported_at: '2026-12-01T19:00:00Z',
+          },
+        },
+      ),
       officerRow(second, { yes: 1, no: 1, voters: 3, mine: null }),
       officerRow(
         decided,

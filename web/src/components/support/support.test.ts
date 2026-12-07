@@ -13,10 +13,10 @@ import SupportedBy from './SupportedBy.svelte';
 import SupportProgress from './SupportProgress.svelte';
 
 const SUPPORTERS = [
-  { character: 'Uzi', class: 'warrior', boosts: 3 },
-  { character: 'Frickin', class: 'hunter', boosts: 1 },
-  { character: 'Roy', class: 'hunter', boosts: 1 },
-  { character: 'Solenne', class: 'priest', boosts: 1 },
+  { character: 'Uzi', class: 'warrior', boosts: 3, level: 2 },
+  { character: 'Frickin', class: 'hunter', boosts: 1, level: 3 },
+  { character: 'Roy', class: 'hunter', boosts: 1, level: 2 },
+  { character: 'Solenne', class: 'priest', boosts: 1, level: 2 },
 ];
 
 function view(over: Partial<SupportView> = {}): SupportView {
@@ -79,6 +79,44 @@ describe('GuildSupport', () => {
     expect(byTestid(d, 'support-level-2')?.textContent).toContain('Unlocked');
     expect(byTestid(d, 'support-level-3')?.textContent).toContain('4 to go');
   });
+
+  it("draws each supporter's own badge at 24 px and no boost counts for others", () => {
+    const d = doc(
+      render(GuildSupport, {
+        props: { guildId: 7, guildName: 'Censored', view: view(), characters: [], onView: () => {} },
+      }).body,
+    );
+    const badges = [...d.querySelectorAll('[data-testid="support-supporters"] img')];
+    expect(badges.map((b) => b.getAttribute('alt'))).toEqual([
+      'Level II',
+      'Level III',
+      'Level II',
+      'Level II',
+    ]);
+    expect(badges[0]?.getAttribute('width')).toBe('24');
+    expect(byTestid(d, 'support-supporters')?.textContent).not.toContain('boost');
+    expect(d.querySelectorAll('[data-testid="support-perks-all"] img')).toHaveLength(0);
+  });
+
+  it("puts the viewer's own row first, tagged You, with their boosts", () => {
+    const mine = {
+      character: 'Roy',
+      boosts: 1,
+      status: 'active',
+      renews_at: null,
+      cancel_at_period_end: false,
+    };
+    const d = doc(
+      render(GuildSupport, {
+        props: { guildId: 7, guildName: 'Censored', view: view({ mine }), characters: [], onView: () => {} },
+      }).body,
+    );
+    const first = d.querySelector('[data-testid="support-supporters"] li');
+    expect(first?.getAttribute('data-testid')).toBe('support-supporter-you');
+    expect(first?.textContent).toContain('Roy');
+    expect(first?.textContent).toContain('You');
+    expect(first?.textContent).toContain('1 boost');
+  });
 });
 
 describe('SupportControls', () => {
@@ -103,7 +141,7 @@ describe('SupportControls', () => {
     );
     const options = [...(boosts?.querySelectorAll('option') ?? [])].map((o) => o.getAttribute('value'));
     expect(options).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
-    expect(byTestid(d, 'support-total')?.textContent).toContain('$3.50 a month');
+    expect(byTestid(d, 'support-total')).toBeNull();
     expect(d.body.innerHTML).toContain('support-character');
   });
 
@@ -134,8 +172,8 @@ describe('SupportedBy', () => {
   it('lists four names then "and 2 more" for six supporters', () => {
     const six = [
       ...SUPPORTERS,
-      { character: 'Ana', class: 'mage', boosts: 1 },
-      { character: 'Bo', class: 'rogue', boosts: 1 },
+      { character: 'Ana', class: 'mage', boosts: 1, level: 2 },
+      { character: 'Bo', class: 'rogue', boosts: 1, level: 2 },
     ];
     const text = doc(render(SupportedBy, { props: { supporters: six } }).body)
       .body.textContent?.replace(/\s+/g, ' ')

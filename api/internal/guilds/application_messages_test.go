@@ -84,6 +84,15 @@ func TestApplicationThreadIsTheApplicantsAndTheOfficers(t *testing.T) {
 		!thread.Messages[0].Own || thread.Messages[1].Own || thread.Messages[1].AuthorRole != AuthorOfficer {
 		t.Fatalf("thread %+v", thread)
 	}
+
+	h.data(h.do(http.MethodPost, th.messagesPath, `{"body":"Thu works for me."}`), &m)
+	h.as(th.officer)
+	var page struct{ Rows []OfficerApplication }
+	h.data(h.do(http.MethodGet, fmt.Sprintf("/v1/guilds/%d/applications", th.gid), ""), &page)
+	if len(page.Rows) != 1 || page.Rows[0].MessageCount != 3 || page.Rows[0].LastMessageFrom == nil ||
+		*page.Rows[0].LastMessageFrom != AuthorApplicant {
+		t.Fatalf("officer list thread summary %+v", page.Rows)
+	}
 }
 
 func TestApplicationThreadRefusals(t *testing.T) {

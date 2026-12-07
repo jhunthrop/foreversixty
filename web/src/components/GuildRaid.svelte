@@ -133,7 +133,12 @@
         </div>
       {/snippet}
       {#snippet tabs()}
-        <GuildTabs active="raids" role={officer ? 'officer' : 'member'} hrefBase={guildPath} />
+        <GuildTabs
+          active="raids"
+          role={officer ? 'officer' : 'member'}
+          hrefBase={guildPath}
+          guildId={c.guild?.id ?? null}
+        />
       {/snippet}
     </PageHeader>
     {#if !doneReserve}

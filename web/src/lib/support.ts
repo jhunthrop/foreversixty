@@ -48,7 +48,7 @@ export function levelNumeral(level: number): string {
 const BADGE_ASSET_PX = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256] as const;
 
 /** The sizes the badge is drawn at. */
-export type SupportBadgeSize = 20 | 28 | 56 | 72 | 128;
+export type SupportBadgeSize = 20 | 24 | 28 | 56 | 72 | 128;
 
 /** The badge file for `level` drawn at `size` px: the smallest asset at least twice the size (sharp
  *  on a 2x screen); null at level 0, where no badge shows. */
@@ -114,6 +114,18 @@ export function supportedBy<T>(
 /** The boosts picker's choices, 1 to the most one supporter gives. */
 export function boostChoices(): number[] {
   return Array.from({ length: SUPPORT.maxBoosts }, (_, i) => i + 1);
+}
+
+/** A supporter row with whether it is the viewer's own. */
+export type SupporterRow<T> = T & { you: boolean };
+
+/** The supporters with the viewer's own row (`mine`, matched by character) first. */
+export function supportersForViewer<T extends { character: string }>(
+  supporters: readonly T[],
+  mine: { character: string } | null,
+): SupporterRow<T>[] {
+  const rows = supporters.map((s) => ({ ...s, you: mine !== null && s.character === mine.character }));
+  return [...rows.filter((r) => r.you), ...rows.filter((r) => !r.you)];
 }
 
 /** "$7 a month" for 2 boosts. */

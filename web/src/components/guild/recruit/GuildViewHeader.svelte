@@ -14,6 +14,9 @@
   import GuildTabs, { type GuildTabId } from '../GuildTabs.svelte';
   import TabStrip from '../../ui/TabStrip.svelte';
   import PageHeader from '../../ui/PageHeader.svelte';
+  import SupportedBy from '../../support/SupportedBy.svelte';
+  import GuildTitleMarks from '../GuildTitleMarks.svelte';
+  import { watchGuildSupport, type SupportView } from '../../../lib/support-api';
 
   let {
     guild,
@@ -50,7 +53,21 @@
   } = $props();
 
   const tone = $derived<TitleTone>(titleTone ?? 'strong');
+
+  /** The guild's support, so this head carries the same badge, "Supported by" line and Support tab
+   *  as the guild page's own head; null where support is off. */
+  let support = $state<SupportView | null>(null);
+  $effect(() =>
+    watchGuildSupport(guild.id, (view) => {
+      support = view;
+    }),
+  );
+  /** The guild's own name as the title: the head is the guild's, so it wears the guild's marks. */
+  const guildTitle = $derived(title === undefined);
 </script>
+
+{#snippet marks()}{#if support !== null}<GuildTitleMarks level={support.level} />{/if}{/snippet}
+{#snippet notice()}<SupportedBy supporters={support?.supporters ?? []} />{/snippet}
 
 {#snippet crest()}{#if lead}{@render lead()}{:else}<FactionCrest
       faction={guild.faction}
@@ -58,7 +75,7 @@
     />{/if}{/snippet}
 {#snippet meta()}<FactLine facts={facts.map((text) => ({ text }))} />{/snippet}
 {#snippet tabs()}
-  <GuildTabs active={activeTab} role={tabRole ?? 'member'} hrefBase={guildPath} />
+  <GuildTabs active={activeTab} role={tabRole ?? 'member'} hrefBase={guildPath} support={support !== null} />
   {#if views !== undefined}
     <TabStrip
       tabs={[
@@ -76,6 +93,10 @@
   title={title ?? guild.name}
   {tone}
   {crest}
+  titleMark={guildTitle && support !== null && support.level > 0 ? marks : undefined}
+  notice={guildTitle && support !== null && support.level > 0 && support.supporters.length > 0
+    ? notice
+    : undefined}
   meta={metaContent ?? (facts.length > 0 ? meta : undefined)}
   {answer}
   tabs={tabRole === undefined ? undefined : tabs}

@@ -647,7 +647,7 @@ public struct Attendance: Codable, Sendable, Equatable {
     }
 }
 
-/// The caller's personal plan (Go auth.BillingView). The apps never show a purchase flow.
+/// The caller's personal plan (Go auth.BillingView). Never sent since 2026-12.
 public struct Billing: Codable, Sendable, Equatable {
     public let plan: String
     public let source: String
@@ -2342,18 +2342,29 @@ public struct DiscordOutcome: Codable, Sendable, Equatable {
     }
 }
 
-/// Every Premium feature pre-resolved for the caller (Go auth.EntitlementsView). A feature is available exactly when its flag is true.
+/// The feature flags app builds before the free release read (Go auth.EntitlementsView). Always true since 2026-12. Kept for app builds before the free release.
 public struct Entitlements: Codable, Sendable, Equatable {
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let serverSims: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let retention: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let multiCompare: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let history: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let notifications: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let officerViews: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let rosterCheck: Bool
+    /// Always true since 2026-12. Kept for app builds before the free release.
     public let logCoach: Bool
+    /// Always false until support levels ship.
     public let supporterMark: Bool
+    /// Always false since 2026-12.
     public let personalPortal: Bool
+    /// Never sent since 2026-12.
     public let billing: Billing?
 
     public init(
@@ -3458,6 +3469,12 @@ public struct GuildHomeGuild: Codable, Sendable, Equatable {
     public let name: String
     public let faction: String?
     public let crestUrl: String?
+    /// The guild's effective support level.
+    public let supportLevel: Int?
+    /// The guild's header image, null below support level 1.
+    public let headerUrl: String?
+    /// The guild's 2 to 5 character tag, null below support level 1.
+    public let tag: String?
 
     public init(
         id: Int64,
@@ -3465,7 +3482,10 @@ public struct GuildHomeGuild: Codable, Sendable, Equatable {
         ruleset: String,
         name: String,
         faction: String? = nil,
-        crestUrl: String? = nil
+        crestUrl: String? = nil,
+        supportLevel: Int? = nil,
+        headerUrl: String? = nil,
+        tag: String? = nil
     ) {
         self.id = id
         self.region = region
@@ -3473,6 +3493,9 @@ public struct GuildHomeGuild: Codable, Sendable, Equatable {
         self.name = name
         self.faction = faction
         self.crestUrl = crestUrl
+        self.supportLevel = supportLevel
+        self.headerUrl = headerUrl
+        self.tag = tag
     }
 }
 
@@ -3489,7 +3512,9 @@ public struct GuildHomeVerify: Codable, Sendable, Equatable {
 public struct GuildHomeViewer: Codable, Sendable, Equatable {
     public let role: String
     public let verified: Bool
+    /// True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release.
     public let officerTools: Bool
+    /// True exactly for a verified officer or leader since 2026-12. Kept for app builds before the free release.
     public let raidGuildTools: Bool
     public let verify: GuildHomeVerify
     public let characterKey: String?
@@ -3640,6 +3665,10 @@ public struct GuildOfficerApplication: Codable, Sendable, Equatable {
     public let roleOutcome: String?
     public let dmOutcome: String?
     public let sheet: ApplicantSheet?
+    /// The messages in the application's thread
+    public let messageCount: Int?
+    /// The newest message's author role, applicant or officer; null with no messages
+    public let lastMessageFrom: String?
 
     public init(
         id: Int64,
@@ -3655,7 +3684,9 @@ public struct GuildOfficerApplication: Codable, Sendable, Equatable {
         decidedBy: GuildCharacterRef? = nil,
         roleOutcome: String? = nil,
         dmOutcome: String? = nil,
-        sheet: ApplicantSheet? = nil
+        sheet: ApplicantSheet? = nil,
+        messageCount: Int? = nil,
+        lastMessageFrom: String? = nil
     ) {
         self.id = id
         self.guildId = guildId
@@ -3671,6 +3702,8 @@ public struct GuildOfficerApplication: Codable, Sendable, Equatable {
         self.roleOutcome = roleOutcome
         self.dmOutcome = dmOutcome
         self.sheet = sheet
+        self.messageCount = messageCount
+        self.lastMessageFrom = lastMessageFrom
     }
 }
 

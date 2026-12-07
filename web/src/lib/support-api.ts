@@ -10,6 +10,8 @@ export interface Supporter {
   character: string;
   class: string;
   boosts: number;
+  /** The highest level of any guild the character supports: their badge. */
+  level: number;
 }
 
 export interface SupportMine {
@@ -65,6 +67,25 @@ export function fetchGuildSupport(
   });
   cache.set(key, { at: Date.now(), view });
   return view;
+}
+
+/** Reads the guild's support into `onView` (null where support is off, while it loads or when the read
+ *  fails: support is an extra on every guild surface, so a failed read hides it, never breaks the
+ *  page). Answers the cleanup that drops a late answer; an `$effect` returns it. */
+export function watchGuildSupport(
+  guildId: number | null | undefined,
+  onView: (view: SupportView | null) => void,
+): () => void {
+  if (guildId === null || guildId === undefined) return () => undefined;
+  let live = true;
+  fetchGuildSupport(guildId)
+    .then((view) => {
+      if (live) onView(view);
+    })
+    .catch(() => undefined);
+  return () => {
+    live = false;
+  };
 }
 
 function remember(guildId: number, view: SupportView, apiBase: string): SupportView {

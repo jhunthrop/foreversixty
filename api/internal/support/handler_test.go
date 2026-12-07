@@ -150,7 +150,7 @@ func TestViewIsPublicAndListsSupporters(t *testing.T) {
 	}
 	v := body.Data
 	if v.Level != 2 || v.Boosts != 6 || v.Next == nil || v.Next.Level != 3 || v.Next.BoostsNeeded != 4 || v.Mine != nil ||
-		len(v.Supporters) != 1 || v.Supporters[0].Boosts != 6 || v.PriceCents != 350 || len(v.Perks["all"]) == 0 {
+		len(v.Supporters) != 1 || v.Supporters[0].Boosts != 6 || v.Supporters[0].Level != 2 || v.PriceCents != 350 || len(v.Perks["all"]) == 0 {
 		t.Fatalf("view = %+v", v)
 	}
 	if h.call("GET", "/v1/guilds/999999/support", 0, nil).Code != http.StatusNotFound {

@@ -134,6 +134,7 @@ describe('row words', () => {
 
   it('counts In, Late and Bench', () => {
     expect(stateCountsLine(plannedRaid().counts)).toBe('21 In · 2 Late · 1 Bench');
+    expect(stateCountsLine({ ...plannedRaid().counts, maybe: 4 })).toBe('21 In · 2 Late · 1 Bench · 4 Maybe');
   });
 });
 

@@ -1497,7 +1497,11 @@ components:
           type: array
           items:
             type: object
-            properties: { character: { type: string }, class: { type: string }, boosts: { type: integer } }
+            properties:
+              character: { type: string }
+              class: { type: string }
+              boosts: { type: integer }
+              level: { type: integer, description: The highest level of any guild the character supports (their badge) }
         mine:
           type: object
           nullable: true
@@ -5981,6 +5985,10 @@ components:
         role_outcome: { type: [string, "null"] }
         dm_outcome: { type: [string, "null"] }
         sheet: { $ref: '#/components/schemas/ApplicantSheet' }
+        message_count: { type: integer, description: The messages in the application's thread }
+        last_message_from:
+          type: [string, "null"]
+          description: The newest message's author role, applicant or officer; null with no messages
     RecruitingDirectory:
       type: object
       description: GET /v1/guilds/recruiting in directory mode.

@@ -178,7 +178,9 @@
     >
       Boost {guildName}
     </Button>
-    <p class="text-muted text-[13px]" data-testid="support-total">{monthlyLine(Number(boosts))} in total</p>
+    {#if Number(boosts) > 1}
+      <p class="text-muted text-[13px]" data-testid="support-total">{monthlyLine(Number(boosts))} in total</p>
+    {/if}
   {:else}
     <p class="text-muted text-[14px]" data-testid="support-members-only">
       Only members of {guildName} can boost it.

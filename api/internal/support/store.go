@@ -251,16 +251,20 @@ func (s *Store) Guild(ctx context.Context, guildID int64) (GuildFacts, bool, err
 	return g, true, nil
 }
 
-// Supporter is one counted supporter as the guild page lists them.
+// Supporter is one counted supporter as the guild page lists them. Level is the highest level of
+// any guild the character supports, the badge beside their name.
 type Supporter struct {
 	Character string `json:"character"`
 	Class     string `json:"class"`
 	Boosts    int    `json:"boosts"`
+	Level     int    `json:"level"`
 }
 
 // Supporters lists the guild's counted supporters, most boosts first, then longest standing.
 func (s *Store) Supporters(ctx context.Context, guildID int64) ([]Supporter, error) {
-	rows, err := s.Pool.Query(ctx, `select coalesce(c.name, ''), coalesce(c.class, ''), gs.boosts
+	rows, err := s.Pool.Query(ctx, `select coalesce(c.name, ''), coalesce(c.class, ''), gs.boosts,
+		coalesce((select max(g.support_level) from guild_supports o join guilds g on g.id = o.guild_id
+			where o.character_key = gs.character_key and o.status in `+countedSQL+`), 0)
 		from guild_supports gs left join characters c on c.key = gs.character_key
 		where gs.guild_id = $1 and gs.status in `+countedSQL+`
 		order by gs.boosts desc, gs.created_at`, guildID)
@@ -271,11 +275,11 @@ func (s *Store) Supporters(ctx context.Context, guildID int64) ([]Supporter, err
 	out := []Supporter{}
 	for rows.Next() {
 		var sp Supporter
-		var boosts int16
-		if err := rows.Scan(&sp.Character, &sp.Class, &boosts); err != nil {
+		var boosts, level int16
+		if err := rows.Scan(&sp.Character, &sp.Class, &boosts, &level); err != nil {
 			return nil, fmt.Errorf("support: supporters %d: %w", guildID, err)
 		}
-		sp.Boosts = int(boosts)
+		sp.Boosts, sp.Level = int(boosts), int(level)
 		out = append(out, sp)
 	}
 	return out, rows.Err()

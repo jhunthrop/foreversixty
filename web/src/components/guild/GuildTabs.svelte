@@ -3,6 +3,7 @@
      URL (#roster, #raids, ...), never a separate route. Drawn by the shared TabStrip. -->
 <script lang="ts" module>
   import { tabIdOfHash } from '../../lib/guild/raids-hash';
+  import { GUILD_SECTION_LABELS } from '../../lib/nav';
 
   export type GuildTabId =
     | 'overview'
@@ -15,17 +16,23 @@
     | 'support'
     | 'settings';
 
-  export const GUILD_TABS: { id: GuildTabId; label: string }[] = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'roster', label: 'Roster' },
-    { id: 'raids', label: 'Raids' },
-    { id: 'progression', label: 'Progression' },
-    { id: 'readiness', label: 'Readiness' },
-    { id: 'loot', label: 'Loot' },
-    { id: 'analytics', label: 'Analytics' },
-    { id: 'support', label: 'Support' },
-    { id: 'settings', label: 'Settings' },
+  const TAB_ORDER: readonly GuildTabId[] = [
+    'overview',
+    'roster',
+    'raids',
+    'progression',
+    'readiness',
+    'loot',
+    'analytics',
+    'support',
+    'settings',
   ];
+
+  /** The tabs in order, each named as the side nav names the same page (lib/nav.ts). */
+  export const GUILD_TABS: { id: GuildTabId; label: string }[] = TAB_ORDER.map((id) => ({
+    id,
+    label: GUILD_SECTION_LABELS[id],
+  }));
 
   const PUBLIC_TABS: readonly GuildTabId[] = ['overview', 'raids', 'progression'];
   const MEMBER_TABS: readonly GuildTabId[] = [
@@ -76,6 +83,7 @@
 
 <script lang="ts">
   import TabStrip from '../ui/TabStrip.svelte';
+  import { watchGuildSupport } from '../../lib/support-api';
   import type { TabItem } from '../../lib/ui/tabs';
 
   let {
@@ -83,19 +91,32 @@
     role,
     onSelect,
     hrefBase,
-    support = false,
+    support,
+    guildId,
   }: {
     active: GuildTabId;
     role: 'public' | 'member' | 'officer' | 'moderator';
-    /** The deployment offers guild support: the Support tab shows. */
+    /** The deployment offers guild support: the Support tab shows. Absent, a page under the guild
+     *  (a raid, Applications) passes `guildId` and the strip reads the guild's support itself. */
     support?: boolean;
+    guildId?: number | null;
     onSelect?: (tab: GuildTabId) => void;
     /** Off the guild page (a raid page): each tab is a plain link to the guild page's hash. */
     hrefBase?: string;
   } = $props();
 
+  let supportRead = $state(false);
+  $effect(() =>
+    support === undefined
+      ? watchGuildSupport(guildId, (view) => {
+          supportRead = view !== null;
+        })
+      : undefined,
+  );
+  const supportOn = $derived(support ?? supportRead);
+
   const tabs = $derived<TabItem[]>(
-    GUILD_TABS.filter((tab) => tabsForRole(role, support).includes(tab.id)).map((tab) => ({
+    GUILD_TABS.filter((tab) => tabsForRole(role, supportOn).includes(tab.id)).map((tab) => ({
       id: tab.id,
       label: tab.label,
       href: `${hrefBase ?? ''}#${tab.id}`,

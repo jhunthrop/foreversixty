@@ -156,7 +156,13 @@ describe('the applications page', () => {
   it('lists the open applicants with votes, Accept and Decline, and the record', async () => {
     const out = await applications(me('officer'));
     expect(out).toContain('data-testid="guild-application-41"');
-    expect(out).toContain('Holy Paladin · Item level 63 · Top HPS 465');
+    expect(out).toContain('Holy Paladin · Item level 63 · Best kill 91 · 465 HPS');
+    expect(out).toContain('href="/reports/abc?fight=3"');
+    expect(out).toContain(
+      'Forever Score 74 · Sim 612 HPS · Attuned to Molten Core · Enchants 3 of 4, none on Feet · 5 pieces short of Holy Paladin, 60 raid',
+    );
+    expect(out).toContain('Messages (3)');
+    expect(out).toContain('Applicant replied');
     expect(out).toContain('2 yes');
     expect(out).toContain('of 3 officers');
     expect(out).toContain('data-testid="guild-application-accept"');

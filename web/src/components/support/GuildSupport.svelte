@@ -7,10 +7,20 @@
 <script lang="ts">
   import { classColorVar } from '../../lib/report/format';
   import { counted } from '../../lib/plural';
-  import { nextLevelLine, progressPercent, SUPPORT, TOP_LEVEL_BOOSTS, levelNumeral } from '../../lib/support';
+  import {
+    nextLevelLine,
+    progressPercent,
+    SUPPORT,
+    supportersForViewer,
+    TOP_LEVEL_BOOSTS,
+    levelNumeral,
+  } from '../../lib/support';
+  import { UI_ICONS } from '../../lib/ui/ui-icons';
+  import Icon from '../ui/Icon.svelte';
   import type { SupportView } from '../../lib/support-api';
   import Plate from '../ui/Plate.svelte';
   import Section from '../ui/Section.svelte';
+  import Tag from '../ui/Tag.svelte';
   import SupportBadge from './SupportBadge.svelte';
   import SupportControls, { type SupportCharacter } from './SupportControls.svelte';
   import SupportLevels from './SupportLevels.svelte';
@@ -33,6 +43,7 @@
   } = $props();
 
   const next = $derived(nextLevelLine(view.boosts));
+  const supporters = $derived(supportersForViewer(view.supporters, view.mine));
   const tickLeft = (boosts: number): string => `${(boosts / TOP_LEVEL_BOOSTS) * 100}%`;
 </script>
 
@@ -52,58 +63,77 @@
       </Plate>
     </Section>
     <Section title="Yours from your first boost" boxed>
-      <ul class="m-0 flex list-none flex-col gap-2 p-0 py-2 text-[14px]" data-testid="support-perks-all">
-        {#each SUPPORT.perks.all ?? [] as perk (perk)}
-          <li class="flex items-center gap-2"><SupportBadge level={1} size={20} />{perk}</li>
-        {/each}
-      </ul>
-    </Section>
-  </div>
-
-  <Section title="Supporters" meta={counted(view.supporters.length, 'member')}>
-    <Plate>
-      <div class="px-[18px] pt-[18px] pb-3">
-        <div data-testid="support-boosts-line">
-          <b class="text-strong text-[34px] leading-none font-bold">{view.boosts}</b>
-          <span class="text-muted"
-            >{view.boosts === 1 ? 'boost' : 'boosts'}{next === '' ? '' : ` · ${next}`}</span
-          >
-        </div>
-        <div class="bg-line-soft relative mt-[14px] mb-[6px] h-2 rounded-[4px]" aria-hidden="true">
-          <i
-            class="bg-accent absolute inset-y-0 left-0 rounded-[4px]"
-            style:width={`${progressPercent(view.boosts)}%`}
-          ></i>
-          {#each SUPPORT.levels as t (t.level)}
-            <u
-              class="bg-line absolute -top-[3px] h-[14px] w-[2px]"
-              style:left={`calc(${tickLeft(t.boosts)} - 2px)`}
-            ></u>
-          {/each}
-        </div>
-        <div class="text-muted flex justify-between text-[12px]">
-          <span>0</span>
-          {#each SUPPORT.levels as t (t.level)}<span>{levelNumeral(t.level)} · {t.boosts}</span>{/each}
-        </div>
-      </div>
-      {#if view.supporters.length > 0}
-        <ul class="m-0 list-none px-[18px] py-0" data-testid="support-supporters">
-          {#each view.supporters as s (s.character)}
-            <li class="border-line-soft flex min-h-[46px] items-center gap-[10px] border-t font-bold">
-              <span style:color={classColorVar(s.class)}>{s.character}</span>
-              <SupportBadge level={1} size={20} />
-              <span class="text-muted ml-auto text-[13px] font-normal">{counted(s.boosts, 'boost')}</span>
+      <div class="flex items-start gap-3 py-2">
+        <SupportBadge level={1} size={28} />
+        <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[14px]" data-testid="support-perks-all">
+          {#each SUPPORT.perks.all ?? [] as perk (perk)}
+            <li class="flex items-start gap-[9px]">
+              <span class="text-gain mt-[3px]"><Icon icon={UI_ICONS.check} size={16} /></span>{perk}
             </li>
           {/each}
         </ul>
-      {:else}
-        <p class="text-muted border-line-soft border-t px-[18px] py-3 text-[14px]" data-testid="support-none">
-          No one supports {guildName} yet.
-        </p>
-      {/if}
-      <div class="border-line-soft border-t p-[18px]">
-        <SupportControls {guildId} {guildName} {view} {characters} {onView} />
       </div>
-    </Plate>
-  </Section>
+    </Section>
+  </div>
+
+  <div class="max-[1279px]:order-first">
+    <Section title="Supporters" meta={counted(view.supporters.length, 'member')}>
+      <Plate>
+        <div class="px-[18px] pt-[18px] pb-3">
+          <div data-testid="support-boosts-line">
+            <b class="text-strong text-[34px] leading-none font-bold">{view.boosts}</b>
+            <span class="text-muted"
+              >{view.boosts === 1 ? 'boost' : 'boosts'}{next === '' ? '' : ` · ${next}`}</span
+            >
+          </div>
+          <div class="bg-line-soft relative mt-[14px] mb-[6px] h-2 rounded-[4px]" aria-hidden="true">
+            <i
+              class="bg-accent absolute inset-y-0 left-0 rounded-[4px]"
+              style:width={`${progressPercent(view.boosts)}%`}
+            ></i>
+            {#each SUPPORT.levels as t (t.level)}
+              <u
+                class="bg-line absolute -top-[3px] h-[14px] w-[2px]"
+                style:left={`calc(${tickLeft(t.boosts)} - 2px)`}
+              ></u>
+            {/each}
+          </div>
+          <div class="text-muted flex justify-between text-[12px]">
+            <span>0</span>
+            {#each SUPPORT.levels as t (t.level)}<span>{levelNumeral(t.level)} · {t.boosts}</span>{/each}
+          </div>
+        </div>
+        {#if view.supporters.length > 0}
+          <ul class="m-0 list-none px-[18px] py-0" data-testid="support-supporters">
+            {#each supporters as s (s.character)}
+              <li
+                class={[
+                  'border-line-soft flex min-h-[46px] items-center gap-[10px] border-t font-bold',
+                  s.you && 'bg-selected shadow-selected-bar -mx-[18px] px-[18px]',
+                ]}
+                data-testid={s.you ? 'support-supporter-you' : undefined}
+              >
+                <span style:color={classColorVar(s.class)}>{s.character}</span>
+                <SupportBadge level={s.level} size={24} />
+                {#if s.you}
+                  <Tag tone="yours">You</Tag>
+                  <span class="text-muted ml-auto text-[13px] font-normal">{counted(s.boosts, 'boost')}</span>
+                {/if}
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <p
+            class="text-muted border-line-soft border-t px-[18px] py-3 text-[14px]"
+            data-testid="support-none"
+          >
+            No one supports {guildName} yet.
+          </p>
+        {/if}
+        <div class="border-line-soft border-t p-[18px]">
+          <SupportControls {guildId} {guildName} {view} {characters} {onView} />
+        </div>
+      </Plate>
+    </Section>
+  </div>
 </div>

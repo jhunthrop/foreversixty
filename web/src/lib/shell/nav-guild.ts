@@ -7,6 +7,7 @@ import type { Me } from '../account/api';
 import type { CurrentCharacter } from '../current-character';
 import { currentGuildOf } from '../character-selector/session-guild';
 import { selectedCharacter } from '../account/hero-character';
+import { tabIdOfHash } from '../guild/raids-hash';
 import { GUILD_PAGES, guildPageHref, type GuildPage } from '../nav';
 
 /** The capability (`MeGuild.can`) that makes the viewer an officer of the guild. */
@@ -43,20 +44,31 @@ export function navGuildOf(me: Me | null | undefined, pointer: CurrentCharacter 
 }
 
 /** The guild's sub-pages the viewer may open, in GUILD_PAGES order; Support only where the
- *  deployment offers support (`support`). */
+ *  deployment offers support (`support`). Overview is the guild's own door, so it has no row. */
 export function navGuildRows(view: NavGuildView, support = false): readonly NavGuildRow[] {
   return GUILD_PAGES.filter(
-    (page) => (page.officer !== true || view.officer) && (page.id !== 'support' || support),
+    (page) =>
+      page.id !== 'overview' && (page.officer !== true || view.officer) && (page.id !== 'support' || support),
   ).map((page) => ({
     page,
     href: guildPageHref(view.href, page, view.officer),
   }));
 }
 
-/** True for the row the address names: its path, and its hash where it is a tab. */
+const bare = (pathname: string): string => pathname.replace(/\/+$/, '');
+
+/** True for the row the address names: its path, and its tab where it is one (`#support?thanks=1`
+ *  names Support). A raid's own page (`/raids/7`) marks Raids. */
 export function isGuildRowCurrent(row: NavGuildRow, pathname: string, hash: string): boolean {
   const [rowPath, rowHash = ''] = row.href.split('#');
-  if (pathname.replace(/\/+$/, '') !== rowPath) return false;
-  if (rowHash !== '') return hash === `#${rowHash}`;
-  return hash === '' || hash === '#' || hash === `#${row.page.id}`;
+  const path = bare(pathname);
+  if (row.page.id === 'raids' && path.startsWith(`${rowPath}/raids/`)) return true;
+  if (path !== rowPath) return false;
+  return rowHash === '' || tabIdOfHash(hash) === rowHash;
+}
+
+/** True on the guild's Overview: its own path with no tab named (or `#overview`). */
+export function isGuildDoorCurrent(view: NavGuildView, pathname: string, hash: string): boolean {
+  const tab = tabIdOfHash(hash);
+  return bare(pathname) === view.href && (tab === '' || tab === 'overview');
 }

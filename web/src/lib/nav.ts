@@ -9,6 +9,9 @@ import type { UiIconName } from './ui/ui-icons';
 export interface NavItem {
   readonly label: string;
   readonly href: string;
+  /** Current on its own path alone, never a sub-path (`/guild` is the directory; `/guild/us/...`
+   *  is a guild's own page). */
+  readonly exact?: true;
 }
 
 /** A door in the side nav: its label leads with the owner's custom icon (lib/ui/ui-icons.ts). */
@@ -25,7 +28,8 @@ export interface NavSection {
   readonly doors: readonly NavDoor[];
 }
 
-const door = (label: string, href: string, icon: UiIconName): NavDoor => ({ label, href, icon });
+const door = (label: string, href: string, icon: UiIconName, exact?: true): NavDoor =>
+  exact === undefined ? { label, href, icon } : { label, href, icon, exact };
 
 export const NAV_SECTIONS: readonly NavSection[] = [
   {
@@ -52,7 +56,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     id: 'guilds',
     label: 'Guilds',
     doors: [
-      door('Recruiting guilds', '/guild', 'guild'),
+      door('Recruiting guilds', '/guild', 'guild', true),
       door('Looking for guild', '/looking-for-guild', 'search'),
     ],
   },
@@ -66,18 +70,36 @@ export const NAV_FOOTER: readonly NavDoor[] = [
   door('Account', '/account', 'account'),
 ];
 
-/** The viewer's guild's sub-pages under its name in the nav. Support shows only where the
- *  deployment offers it (NavGuild reads the guild's support first). */
-export type GuildPageId =
+/** The guild's sections: the nav's guild pages and the guild page's tabs (GuildTabs.svelte). */
+export type GuildSectionId =
   | 'overview'
   | 'raids'
   | 'roster'
+  | 'progression'
   | 'applications'
   | 'loot'
   | 'readiness'
   | 'analytics'
   | 'support'
   | 'settings';
+
+/** One name per guild section, the same in the nav and on the tab strip. */
+export const GUILD_SECTION_LABELS: Readonly<Record<GuildSectionId, string>> = {
+  overview: 'Overview',
+  raids: 'Raids',
+  roster: 'Roster',
+  progression: 'Progression',
+  applications: 'Applications',
+  loot: 'Loot',
+  readiness: 'Readiness',
+  analytics: 'Analytics',
+  support: 'Support',
+  settings: 'Settings',
+};
+
+/** The viewer's guild's sub-pages under its name in the nav. Support shows only where the
+ *  deployment offers it (NavGuild reads the guild's support first). */
+export type GuildPageId = Exclude<GuildSectionId, 'progression'>;
 
 export interface GuildPage {
   readonly id: GuildPageId;
@@ -87,16 +109,22 @@ export interface GuildPage {
   readonly officer?: true;
 }
 
+const page = (id: GuildPageId, icon: UiIconName, officer?: true): GuildPage =>
+  officer === undefined
+    ? { id, label: GUILD_SECTION_LABELS[id], icon }
+    : { id, label: GUILD_SECTION_LABELS[id], icon, officer };
+
+/** Overview is the guild's own door in the nav (its name), so NavGuild draws no row for it. */
 export const GUILD_PAGES: readonly GuildPage[] = [
-  { id: 'overview', label: 'Overview', icon: 'guild' },
-  { id: 'raids', label: 'Raid nights', icon: 'planner' },
-  { id: 'roster', label: 'Roster', icon: 'character' },
-  { id: 'applications', label: 'Applications', icon: 'paste-export' },
-  { id: 'loot', label: 'Loot council', icon: 'bis' },
-  { id: 'readiness', label: 'Readiness', icon: 'target' },
-  { id: 'analytics', label: 'Analytics', icon: 'rankings', officer: true },
-  { id: 'support', label: 'Support', icon: 'premium' },
-  { id: 'settings', label: 'Settings', icon: 'manage', officer: true },
+  page('overview', 'guild'),
+  page('raids', 'planner'),
+  page('roster', 'character'),
+  page('applications', 'paste-export'),
+  page('loot', 'bis'),
+  page('readiness', 'target'),
+  page('analytics', 'rankings', true),
+  page('support', 'premium'),
+  page('settings', 'manage', true),
 ];
 
 /**
@@ -113,9 +141,11 @@ export function guildPageHref(guildPath: string, page: GuildPage, officer: boole
 /**
  * True for the item's own page and any sub-path of it (`/guides/mage/fire` marks Guides), so a
  * tool's own sub-pages still mark its door. Never a different page that merely shares a prefix
- * (`/planner` does not match `/plannerx`); Home is current on `/` alone.
+ * (`/planner` does not match `/plannerx`); Home and an `exact` door are current on their own path
+ * alone (the query, the hash and a trailing slash ignored).
  */
 export function isCurrent(item: NavItem, path: string): boolean {
-  if (item.href === '/') return path === '/';
-  return path === item.href || path.startsWith(`${item.href}/`);
+  const bare = path.split(/[?#]/)[0].replace(/(.)\/+$/, '$1');
+  if (item.href === '/' || item.exact === true) return bare === item.href;
+  return bare === item.href || bare.startsWith(`${item.href}/`);
 }

@@ -13,7 +13,7 @@ import {
   type GuildRosterRow,
 } from './api';
 import type { AwardRecord } from './loot-council-api';
-import type { GuildRaidGroup } from './api';
+import type { GuildKeyItem, GuildRaidGroup } from './api';
 import type { LootRule, PlayStyle, RecruitSlot } from './directory';
 
 export type ApplicationStatus = 'pending' | 'accepted' | 'declined' | 'withdrawn';
@@ -151,12 +151,29 @@ export interface GuildCharacterRef {
   character_key: string;
 }
 
+/** What an officer reads before Accept (api/internal/guilds/applicant_sheet.go); each part null
+ *  when its source has nothing. */
+export interface ApplicantSheet {
+  score: number | null;
+  sim: { value: number; unit: 'dps' | 'hps' | 'tps' } | null;
+  attunement: { zone_name: string; state: 'ok' | 'miss' | 'unknown'; item: GuildKeyItem | null } | null;
+  enchants: { slots: number; enchanted: number; missing: string[] } | null;
+  bis_gap: { pieces: number; list: string } | null;
+  history: { guild_name: string; raids: number; last_raid_at: string }[];
+  exported_at: string | null;
+}
+
 export interface OfficerApplication extends GuildApplication {
   votes: ApplicationVotes;
   decided_by: GuildCharacterRef | null;
   /** What the bot did on the decision: `granted`, `sent`, or a DiscordOutcome reason; null before one. */
   role_outcome: string | null;
   dm_outcome: string | null;
+  /** Optional so an older body still reads. */
+  sheet?: ApplicantSheet | null;
+  /** The thread's messages, and who wrote the newest (null with none). */
+  message_count?: number;
+  last_message_from?: 'applicant' | 'officer' | null;
 }
 
 export interface OfficerApplications {
