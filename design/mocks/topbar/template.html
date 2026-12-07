@@ -20,27 +20,30 @@
   --line:#3d342d;--line-soft:#2c241f;--text:#e3dfd9;--strong:#fff;--muted:#8b8784;--muted-ground:#e2dcd3;
   --gold:#ffec71;--gold-hover:#f7b90a;--ground:#67563a;--band:#054562;--nav-bar:#0b2f3b;
   --cream:#f3eee2;--teal:#0f6064;--teal-edge:#408076;--accent:#0093b2;--blue:#114f72;--blue-edge:#1d6a96;
-  --panel-edge:rgba(130,112,91,.55);--frame-line:rgba(243,238,226,.42);--gain:#32ae88;--warn:#d66e28;
+  --panel-edge:rgba(130,112,91,.55);--frame-line:rgba(243,238,226,.42);--gain:#32ae88;--warn:#d66e28;--epic:#b866f5;
   --veil-band:rgba(5,58,84,.38);--shadow-overlay:0 12px 32px rgba(0,0,0,.6);
   --nav-ink-muted:rgba(255,255,255,.72);--nav-ink-quiet:rgba(255,255,255,.6);--nav-rule:rgba(255,255,255,.08);
   --body:'Open Sans',Arial,sans-serif;--title:'Marcellus',Georgia,serif;--navf:'Archivo',Arial,sans-serif;--mono:'JetBrains Mono',Menlo,monospace;
   --r-plate:10px;--r-field:6px;--r-icon:3px;
   --sel-bar:inset 3px 0 0 #0093b2;--sel-under:inset 0 -3px 0 #0093b2;
-  --nav-w:248px;--top-h:56px;--gutter:48px;--page-max:1344px;
+  --nav-w:248px;--top-h:56px;--gutter:48px;--page-max:1344px;--door-h:42px;--sub-h:32px;
 }
 @media (min-width:1760px){:root{--gutter:64px;--page-max:clamp(1600px,100vw - 160px,1792px)}}
+/* shell.css's short-window rule: doors 36, sub-pages 30 */
+@media (min-width:1280px) and (max-height:960px){:root{--door-h:36px;--sub-h:30px}}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--ground) url('../../../../web/public/art/ground.webp') 0 0/1600px repeat;color:var(--text);font:15px/22px var(--body)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+:focus-visible,.kf{outline:2px solid var(--gold)!important;outline-offset:2px}
 .ic{width:20px;height:20px;flex:none;fill:currentColor}
 .ic.ln{fill:none}
 .num{font-variant-numeric:tabular-nums}
 .crest{border-radius:999px;object-fit:cover;background:var(--raised);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent);flex:none}
 .fac{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
 .lvl{display:inline-block;width:24px;height:24px;vertical-align:-6px;margin-left:6px}
+.ring0{display:inline-block;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--nav-ink-quiet);flex:none}
 .surface{border:1px solid #000;border-radius:var(--r-plate);background:var(--raised);box-shadow:0 0 0 1px var(--panel-edge);color:var(--text);position:relative}
 .framed::after{content:"";position:absolute;inset:6px;border:1px solid var(--frame-line);border-radius:calc(var(--r-plate) - 4px);pointer-events:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--r-field);font:600 15px var(--body);color:#fff;white-space:nowrap}
@@ -49,8 +52,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .btn.sm{height:32px;padding:0 12px;font-size:14px}
 .btn.pressed{box-shadow:inset 0 0 0 1px #fff}
 .ghost{color:var(--gold);font-weight:600}
-.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid}
-.tag.gold{color:var(--gold);border-color:rgba(255,236,113,.4)}
+/* the count pill: 18 px, the nav's own Applications pill */
+.pill{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font:700 11.5px/18px var(--body);text-align:center;font-variant-numeric:tabular-nums}
 
 /* ---------- shell ---------- */
 .app{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);min-height:100vh}
@@ -74,24 +77,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .side .find{margin:6px 12px 4px}
 .find .ic{width:17px;height:17px}
 .find kbd{margin-left:auto;font:500 11px/16px var(--mono);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:0 5px}
+.find .typed{color:#fff}
+.find .caret{display:inline-block;width:1px;height:17px;background:#fff;margin-left:-8px}
 .grp{padding:12px 10px 2px}
 .grp-h{margin:0;padding:0 10px 6px;font:600 12px/16px var(--body);color:var(--nav-ink-quiet)}
-.door{position:relative;display:flex;align-items:center;gap:11px;height:42px;padding:0 10px;border-radius:var(--r-field);font:600 16px var(--navf);color:#fff}
+.door{position:relative;display:flex;align-items:center;gap:11px;height:var(--door-h);padding:0 10px;border-radius:var(--r-field);font:600 16px var(--navf);color:#fff}
 .door .ic{width:22px;height:22px;opacity:.95}
 .door:hover{background:rgba(255,255,255,.07)}
 .door.on{background:var(--selected);box-shadow:var(--sel-bar)}
 .door .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .door .lvl{width:20px;height:20px;margin-left:0;vertical-align:0}
-.door .ct{margin-left:auto;font:700 11.5px/18px var(--body);min-width:18px;height:18px;border-radius:9px;padding:0 5px;text-align:center;background:var(--warn);color:#fff}
+.door .pill{margin-left:auto}
 .subs{margin:2px 0 4px 21px;padding-left:12px;border-left:1px solid rgba(255,255,255,.14)}
-.subs .door{height:32px;font:600 14.5px var(--body);color:rgba(255,255,255,.86)}
+.subs .door{height:var(--sub-h);font:600 14.5px var(--body);color:rgba(255,255,255,.86)}
 .subs .door .ic{width:18px;height:18px}
-.nav-support{display:flex;flex-direction:column;margin:8px 12px 4px;padding:12px;border-radius:var(--r-field);background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(64,128,118,.55)}
+.nav-support{display:flex;flex-direction:column;margin:6px 2px 6px;padding:10px 12px;border-radius:var(--r-field);background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(64,128,118,.55)}
 .nav-support .nm{display:flex;align-items:center;gap:8px;font:700 14px var(--body)}
 .nav-support .nm .lvl{width:20px;height:20px;margin:0}
 .meter{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--accent)}
-.nav-support .meter{margin:9px 0 6px}
+.nav-support .meter{margin:8px 0 6px}
 .nav-support .ln{font-size:12.5px;color:var(--nav-ink-muted)}
 .foot{margin-top:auto;padding:12px 10px 14px;border-top:1px solid var(--nav-rule)}
 
@@ -106,16 +111,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tb .ic{width:21px;height:21px}
 .tb:hover,.tb.open{background:rgba(255,255,255,.07);color:#fff}
 .tb.open{box-shadow:var(--sel-under)}
-.bdg{position:absolute;top:3px;left:21px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font:700 11px/18px var(--body);text-align:center;box-shadow:0 0 0 2px var(--nav-bar)}
-.bst{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px 0 8px;margin-right:4px;border-radius:var(--r-field);background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(64,128,118,.55)}
-.bst:hover,.bst.open{background:rgba(0,0,0,.35)}
+.tb .pill{position:absolute;top:2px;left:20px;box-shadow:0 0 0 2px var(--nav-bar)}
+.tip{position:absolute;z-index:80;padding:6px 10px;border-radius:4px;background:#000;color:#fff;font:600 13px/18px var(--body);white-space:nowrap;box-shadow:0 0 0 1px var(--panel-edge)}
+/* next raid */
+.nr{display:flex;align-items:center;gap:10px;height:44px;padding:0 10px 0 6px;border-radius:var(--r-field);margin-right:6px}
+.nr:hover{background:rgba(255,255,255,.07)}
+.nr img{width:30px;height:30px;border-radius:var(--r-icon);border:1px solid #6a5a48}
+.nr .a{font:600 14px/18px var(--body);white-space:nowrap}
+.nr .b{font-size:12.5px/16px;font-size:12.5px;line-height:16px;color:var(--nav-ink-muted);white-space:nowrap}
+.nr .in{color:var(--gain);font-weight:700}
+.nr .su{color:var(--gold);font-weight:700}
+/* the Boost control */
+.bst{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 8px;margin-right:4px;border-radius:var(--r-field);background:var(--blue);box-shadow:inset 0 0 0 1px var(--blue-edge)}
+.bst:hover,.bst.open{filter:brightness(1.15)}
 .bst .lvl{width:26px;height:26px;margin:0}
-.bst .ic{width:22px;height:22px;color:var(--nav-ink-muted)}
-.bst .st{display:flex;flex-direction:column;gap:5px;min-width:0}
-.bst .nm{font:600 13.5px/15px var(--body);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bst .meter{height:4px;width:100%;min-width:72px}
+.bst .st{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bst .w{font:600 14px/16px var(--body);white-space:nowrap}
+.bst .meter{height:4px;width:64px;background:rgba(0,0,0,.35)}
+.bst.collapsed{padding:0 7px;background:none;box-shadow:none}
 .vr{width:1px;height:28px;background:rgba(255,255,255,.14);margin:0 8px}
-.who{display:flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 6px;border-radius:var(--r-field)}
+.who{display:flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 6px;margin-right:-8px;border-radius:var(--r-field)}
 .who:hover,.who.open{background:rgba(255,255,255,.07)}
 .who .wt{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .who .nm{font:600 15px/19px var(--body);white-space:nowrap}
@@ -123,7 +138,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .who .chev .ic{width:16px;height:16px;color:var(--nav-ink-muted)}
 .who .acc{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:rgba(0,0,0,.3);color:var(--nav-ink-muted)}
 .who .acc .ic{width:18px;height:18px}
-.menu-btn,.phone-only{display:none}
+.menu-btn,.phone-only,.pbrand{display:none}
 
 /* ---------- panels ---------- */
 .pop{position:absolute;z-index:60;width:400px;background:var(--raised);border:1px solid #000;border-radius:var(--r-plate);box-shadow:0 0 0 1px var(--panel-edge),var(--shadow-overlay);color:var(--text)}
@@ -131,32 +146,51 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .pop-h h2{margin:0;font:400 20px/24px var(--title);color:var(--cream);letter-spacing:-.015em}
 .pop-h .sp{flex:1}
 .pop-h a{font-size:14px}
-.segs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line-soft)}
-.segs b{height:36px;display:flex;align-items:center;gap:6px;padding:0 8px;font:600 14px var(--body);color:var(--muted)}
+.segs{display:flex;align-items:center;gap:2px;padding:0 10px;border-bottom:1px solid var(--line-soft)}
+.segs b{height:36px;display:flex;align-items:center;gap:6px;padding:0 8px;font:600 14px var(--body);color:var(--muted);white-space:nowrap}
 .segs b.on{color:#fff;box-shadow:var(--sel-under)}
-.segs b .n{font-size:12px;color:var(--warn)}
+.segs b .n{font-size:12.5px;color:var(--muted);font-weight:600}
+.segs b.on .n{color:#fff}
+.segs .sp{flex:1}
+.segs a{font-size:14px;padding-right:6px}
 .rows{max-height:520px;overflow:auto}
-.nrow{position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:start;padding:12px 16px;border-top:1px solid var(--line-soft)}
-.nrow:first-child{border-top:0}
+.lbl{padding:10px 16px 4px;font:600 12px/16px var(--body);color:var(--muted)}
+.nrow{position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:start;padding:11px 16px;border-top:1px solid var(--line-soft)}
+.nrow.first,.lbl+.nrow{border-top:0}
 .nrow:hover{background:var(--hover)}
-.nrow.unread{background:rgba(0,147,178,.07)}
 .nrow.unread::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
 .nrow .zi{width:36px;height:36px;border-radius:var(--r-icon);border:1px solid #6a5a48}
-.nrow .tt{font-weight:600;color:#fff;line-height:20px}
-.nrow:not(.unread) .tt{color:var(--text);font-weight:600}
-.nrow .bd{font-size:13.5px;line-height:19px;color:var(--muted);margin-top:1px}
+.nrow .zi.epic{border-color:#a335ee}
+.nrow .tt{font-weight:600;color:var(--text);line-height:20px}
+.nrow.unread .tt{color:#fff;font-weight:700}
+.nrow .bd{display:block;font-size:13.5px;line-height:19px;color:var(--muted);margin-top:1px}
+.nrow .bd b{color:var(--text);font-weight:600}
+.nrow .more{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
 .nrow .fig{font-weight:700;color:var(--gain)}
+.nrow .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .nrow .when{font-size:12.5px;color:var(--muted);white-space:nowrap;line-height:20px}
-.nrow .dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:6px 0 0 auto}
-.nrow .who-l{font-size:12.5px;line-height:17px;color:var(--muted)}
-.nrow .bd.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrow .st{font-size:12.5px;line-height:16px;color:var(--muted)}
+.nrow .st.ok{color:var(--gain)}
+.nrow .who-l{display:block;font-size:12.5px;line-height:17px;color:var(--muted)}
+.nrow .one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrow .in{color:var(--gain);font-weight:700}
+.nrow.next{background:rgba(0,0,0,.18)}
 .pop-f{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line-soft);font-size:14px}
-.empty{padding:28px 24px 30px;text-align:center}
-.empty .ic{width:28px;height:28px;color:var(--muted)}
-.empty b{display:block;color:#fff;margin:8px 0 4px}
-.empty p{margin:0;font-size:14px;color:var(--muted)}
+.empty1{padding:14px 16px 16px;font-size:14px;color:var(--muted)}
+.skel{display:grid;grid-template-columns:36px 1fr 56px;gap:12px;padding:12px 16px;border-top:1px solid var(--line-soft)}
+.skel i{display:block;background:var(--hover);border-radius:3px}
+.err{padding:14px 16px 16px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text)}
+/* search typeahead */
+.ta{width:440px}
+.ta .lbl{padding-top:12px}
+.trow{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:48px}
+.trow.hl{background:var(--selected);box-shadow:var(--sel-bar)}
+.trow .n{font-weight:700}
+.trow .gn{font:400 16px/20px var(--title);color:var(--cream)}
+.trow .d{display:block;font-size:12.5px;line-height:17px;color:var(--muted)}
+.trow .lvl{margin-left:auto;width:24px;height:24px}
 /* boost popover */
-.pop.boost{width:340px}
+.pop.boost{width:360px}
 .bh{display:flex;gap:12px;align-items:center;padding:16px 16px 8px}
 .bh img{width:48px;height:48px}
 .bh .t{font:400 20px/24px var(--title);color:var(--cream)}
@@ -167,11 +201,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 16px}
 .bline{padding:12px 16px 0;font-size:14px}
 .bline b{color:#fff}
+.perks{margin:6px 16px 0;padding:0;list-style:none;font-size:13.5px;line-height:19px;color:var(--text)}
+.perks li{display:flex;gap:8px;padding:2px 0}
+.perks li::before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--accent)}
 .byou{display:flex;align-items:center;gap:8px;margin:14px 16px 0;padding:10px 12px;border-radius:var(--r-field);background:var(--bg);border:1px solid var(--line-soft);font-size:14px}
 .byou img{width:20px;height:20px}
 .byou a{margin-left:auto}
-.bbuy{padding:14px 16px 0;display:flex;flex-direction:column;gap:8px}
-.bbuy small{font-size:13px;color:var(--muted);line-height:18px}
+.bbuy{display:flex;align-items:center;gap:12px;padding:14px 16px 0}
+.bbuy span{font-size:13.5px;color:var(--muted)}
 
 /* ---------- page ---------- */
 .band{position:relative;background:var(--band) url('../../../../web/public/art/band-2400.webp') center 30%/cover;border-bottom:1px solid #000}
@@ -184,7 +221,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .band .tabs .tin{display:flex;gap:4px;max-width:var(--page-max);margin:0 auto;padding:0 calc(var(--gutter) - 12px);overflow:hidden}
 .band .tabs a{height:46px;display:flex;align-items:center;padding:0 12px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap}
 .band .tabs a.on{color:#fff;box-shadow:var(--sel-under)}
-.band .tabs a .ct{margin-left:6px;background:var(--warn);color:#fff;border-radius:9px;font-size:11.5px;padding:0 6px;line-height:18px}
+.band .tabs a .pill{margin-left:6px}
+/* the tab strip's shared edge cue (lib/ui/tabs.ts fadeEnd): 40 px to the ground, with the chevron */
+.band .tabs .fade{display:none;position:absolute;inset:0 0 0 auto;width:40px;align-items:center;justify-content:flex-end;padding-right:8px;font-size:18px;color:#fff;background:linear-gradient(to left,#0a3f58 40%,transparent)}
 .answer{text-align:right}
 .answer b{font:700 34px/1 var(--body);color:#fff}
 .answer span{display:block;font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
@@ -197,9 +236,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .cols{display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start}
 .plaque{padding:24px 26px;background:linear-gradient(90deg,rgba(23,14,9,.96) 35%,rgba(23,14,9,.55)),url('../../../../web/public/art/cave-1600.webp') center/cover;margin-bottom:28px;display:grid;grid-template-columns:1fr auto;gap:20px}
 .plaque h2{font:400 28px/32px var(--title);color:var(--cream);margin:0}
-.big{display:flex;gap:26px;margin-top:14px}
-.big div b{display:block;font:700 44px/1 var(--body);color:#fff}
-.big div span{font-size:13px;color:var(--muted)}
 .raids{display:flex;flex-direction:column;gap:12px;justify-content:center}
 .raids div{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff}
 .raids img{width:44px;height:44px;border-radius:var(--r-icon);border:1px solid #6a5a48}
@@ -214,12 +250,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .upsrc{font-size:13px;color:var(--muted);line-height:18px}
 .gain{margin-left:auto;font-weight:700;color:var(--gain);white-space:nowrap}
 .gain span{color:var(--muted);font-weight:400;font-size:12px}
-.roles{display:flex;gap:22px;margin-top:14px}
-.roles div b{display:block;font:700 28px/1 var(--body);color:#fff}
-.roles div span{font-size:13px;color:var(--muted)}
 
 /* the states sheet */
-.states{padding:24px;display:flex;flex-direction:column;gap:18px;background:var(--bg);min-height:100vh}
+.states{padding:24px;display:flex;flex-direction:column;gap:16px;background:var(--bg);min-height:100vh}
 .states h3{margin:0 0 6px;font:600 13px var(--body);color:var(--muted-ground)}
 .states .top{position:static;border:1px solid #000}
 .cap{font-size:12.5px;color:var(--muted);margin-top:6px}
@@ -227,18 +260,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* ---------- the rail, 1024 to 1279 ---------- */
 @media (max-width:1279px){
   :root{--nav-w:72px}
-  .brand-name,.acct>div,.acct .chev,.side .find span,.side .find kbd,.grp-h,.door .t,.door .ct,.door .lvl,.subs,.nav-support{display:none}
+  .brand-name,.acct>div,.acct .chev,.side .find span,.side .find kbd,.grp-h,.door .t,.door .pill,.door .lvl,.subs,.nav-support{display:none}
   .brand{justify-content:center;padding:0}
   .acct{justify-content:center;background:none;padding:8px 0}
   .side .find{justify-content:center;padding:0}
   .door{justify-content:center;padding:0}
   .top .find{width:280px}
-  .who .sub,.bst .nm{display:none}
-  .bst{padding:0 8px}
-  .bst .meter{min-width:0;width:26px;position:absolute;bottom:6px;left:8px}
-  .bst{position:relative}
+  .who .sub,.bst .meter{display:none}
   .cols{grid-template-columns:1fr}
 }
+/* the next raid sits in the bar from 1440; under it, it is the bell's first row */
+@media (max-width:1439px){.nr{display:none}}
 /* ---------- phone, under 1024 ---------- */
 @media (max-width:1023px){
   :root{--gutter:16px;--nav-w:0px}
@@ -246,31 +278,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   .side{position:fixed;inset:0 auto 0 0;z-index:70;width:min(320px,88%);height:100dvh;transform:translateX(-100%);visibility:hidden;box-shadow:var(--shadow-overlay)}
   .drawer .side{transform:none;visibility:visible}
   .drawer .scrim{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.65)}
-  /* the drawer is the full nav: labels back */
-  .side .brand-name,.side .grp-h,.side .door .t,.side .door .ct,.side .door .lvl,.side .subs,.side .nav-support{display:revert}
-  .side .door{justify-content:flex-start;padding:0 10px}
+  .side .brand-name,.side .grp-h,.side .door .t,.side .door .pill,.side .door .lvl,.side .subs,.side .nav-support{display:revert}
+  .side .door{justify-content:flex-start;padding:0 10px;height:44px}
+  .side .subs .door{height:44px}
   .side .brand{justify-content:flex-start;padding:0 18px}
   .side .door .t{display:block}
+  .side .door .pill{display:inline-block}
+  .side .nav-support{display:flex;margin:6px 10px 8px 33px}
   .side-close{display:grid;place-items:center;width:44px;height:44px;margin-right:10px;border-radius:var(--r-field);color:#fff}
-  .door{height:44px}.subs .door{height:44px}
   .top-in{gap:2px;padding:0 8px 0 6px}
-  .top .find,.bst,.vr,.who .wt,.who .chev,.inbox-btn{display:none}
+  .top .find,.bst,.vr,.who .wt,.who .chev,.env-btn{display:none}
   .menu-btn,.phone-only{display:grid}
-  .tb{width:44px;height:44px}
-  .bdg{left:24px;top:5px}
   .pbrand{display:flex;align-items:center;gap:9px;margin-left:2px;min-width:0}
+  .tb{width:44px;height:44px}
+  .tb .pill{left:23px;top:4px}
   .pbrand img{width:32px;height:32px}
   .pbrand span{font:400 20px var(--title);color:var(--cream);white-space:nowrap}
-  .who{padding:0 6px}
+  .who{padding:0 6px;margin-right:0}
   .cols,.plaque{grid-template-columns:1fr}
   .band .in{flex-wrap:wrap;padding:18px var(--gutter) 16px}
+  .band .tabs .fade{display:flex}
   .answer{text-align:left}
-  .big div b{font-size:34px}
-  .pop{left:0!important;right:0;top:var(--top-h)!important;width:auto;border-radius:0;position:fixed;bottom:0;display:flex;flex-direction:column}
+  .pop{left:0!important;right:0;top:var(--top-h)!important;width:auto!important;border-radius:0;position:fixed;bottom:0;display:flex;flex-direction:column}
   .pop .rows{max-height:none;flex:1}
   .phonebar{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;background:var(--nav-bar);border-bottom:1px solid #000}
+  .sheet-search{position:fixed;left:0;right:0;top:var(--top-h);bottom:0;z-index:60;background:var(--raised);display:flex;flex-direction:column}
+  .sheet-search .find{display:flex;margin:12px 12px 4px;height:44px;width:auto}
 }
-@media (min-width:1024px){.pbrand,.phonebar{display:none}}
+@media (min-width:1024px){.phonebar{display:none}}
 .phonebar span{font:400 20px var(--title);color:var(--cream)}
 .phonebar .sp{flex:1}
 @media (max-width:380px){.pbrand span{display:none}}
@@ -279,212 +314,256 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <body>
 <div class="app" id="app"></div>
 <script>
+/* Query reference: shell=current|hybrid, page=guild|home,
+   who=officer|member|nosup|lvl0|guildless|nochar|out, open=bell|envelope|boost|drawer|sheet|msgsheet|search|searchsheet,
+   unread=<n>, msgs=<n>, state=empty|loading|error, focus=1, collapsed=1, tip=boost, states=1. */
 const ICON=/*{{ICONS}}*/;
 const I=n=>{if(!ICON[n])throw new Error('icon '+n);return ICON[n]};
 const PUB='../../../../web/public/', BOOST='../../../assets/brand/boost/', ZI='https://foreversixty.gg/data/1.60.1.71037/icons/';
 const CLS={warrior:'#c69b6d',paladin:'#f48cba',hunter:'#aad372',rogue:'#fff468',priest:'#ffffff',shaman:'#3f8fe0',mage:'#3fc7eb',warlock:'#8788ee',druid:'#ff7c0a'};
+const R=['','I','II','III'];
 const crest=(c,s)=>`<img class="crest" style="--c:${CLS[c]};width:${s}px;height:${s}px" src="${PUB}icons/hd/crests/${c}.webp" alt="">`;
-const badge=(n,px=96,cls='lvl')=>n?`<img class="${cls}" src="${BOOST}boost-${n}-${px}.webp" alt="Level ${['','I','II','III'][n]}">`:'';
+const facCrest=(f,s)=>`<img class="crest" style="--c:#3d342d;width:${s}px;height:${s}px" src="${PUB}icons/hd/faction/${f}-logo-512.webp" alt="">`;
+const badge=(n,px=96,cls='lvl')=>n?`<img class="${cls}" src="${BOOST}boost-${n}-${px}.webp" alt="Level ${R[n]}">`:'';
 const Q=new URLSearchParams(location.search);
-const shell=Q.get('shell')||'hybrid', pageId=Q.get('page')||'guild', whoId=Q.get('who')||'officer', open=Q.get('open')||'';
+const shell=Q.get('shell')||'hybrid', pageId=Q.get('page')||'guild', whoId=Q.get('who')||'officer', open=Q.get('open')||'', state=Q.get('state')||'';
 const unread=Q.has('unread')?+Q.get('unread'):3, msgs=Q.has('msgs')?+Q.get('msgs'):1;
 const count=n=>n>99?'99+':String(n);
+const pill=n=>n?`<span class="pill">${count(n)}</span>`:'';
 
-/* The people: one character, Frickin Laserbeams, as the left-nav mock draws him; his guild Censored at level II
-   (6 boosts, 4 supporters) as the guild support mock and the directory card draw it. */
-const CENSORED={name:'Censored',level:2,boosts:6,next:{level:3,need:4},supporters:[['Uzi Uzi','warrior'],['Frickin Laserbeams','hunter'],['Roy Mcavoy','hunter'],['Solenne','priest']],mine:1,faction:'alliance'};
-const WAKE={name:'The Gilded Wake',level:1,boosts:3,next:{level:2,need:2},supporters:[],supCount:3,mine:0,faction:'alliance'};
-const MUDFIN={name:'Mudfin Irregulars',level:0,boosts:0,next:{level:1,need:3},supporters:[],supCount:0,mine:0,faction:'alliance'};
-const ME={name:'Frickin Laserbeams',cls:'hunter',spec:'Survival',level:56};
+/* The mock's moment: Thu 10 Dec, a little after 6 pm on the viewer's clock (US locale, so lib/dates.ts clock()
+   writes "8 pm"). First raids opened Wed 9 Dec; Censored killed Onyxia that night and raids Hyjal Summit (20) tonight. */
+const SUPPORTERS=[['Uzi Uzi','warrior'],['Frickin Laserbeams','hunter'],['Roy Mcavoy','hunter'],['Solenne','priest']];
+const CENSORED={name:'Censored',level:2,boosts:6,supporters:SUPPORTERS,faction:'alliance'};
+const MUDFIN={name:'Mudfin Irregulars',level:0,boosts:0,supporters:[],faction:'alliance'};
+const HUNTER={name:'Frickin Laserbeams',cls:'hunter',sub:'Survival · 60',line:'Level 60 Night Elf Survival Hunter',dps:'292',dpsLine:'DPS at 60, Beast Mastery'};
+const ROGUE={name:'Kettleblack',cls:'rogue',sub:'Rogue · 60',line:'Level 60 Human Combat Rogue',dps:'318',dpsLine:'DPS at 60, Combat'};
 const WHO={
-  officer:{signed:true,char:ME,guild:CENSORED,officer:true},
-  member:{signed:true,char:ME,guild:CENSORED,officer:false},
-  nosup:{signed:true,char:ME,guild:WAKE,officer:false},
-  lvl0:{signed:true,char:ME,guild:MUDFIN,officer:false},
-  guildless:{signed:true,char:ME,guild:null,officer:false},
-  nochar:{signed:true,char:null,guild:null,officer:false},
-  out:{signed:false,char:null,guild:null,officer:false},
+  officer:{signed:true,char:HUNTER,guild:CENSORED,officer:true,mine:1,raid:'in'},
+  member:{signed:true,char:HUNTER,guild:CENSORED,officer:false,mine:1,raid:'in'},
+  nosup:{signed:true,char:ROGUE,guild:CENSORED,officer:false,mine:0,raid:'none'},
+  lvl0:{signed:true,char:HUNTER,guild:MUDFIN,officer:false,mine:0,raid:null},
+  guildless:{signed:true,char:HUNTER,guild:null,officer:false,mine:0,raid:null},
+  nochar:{signed:true,char:null,guild:null,officer:false,mine:0,raid:null},
+  out:{signed:false,char:null,guild:null,officer:false,mine:0,raid:null},
 };
 const who=WHO[whoId];
+const next={1:3,2:5,3:10};
+const levelInfo=g=>{const nl=g.level+1; return nl>3?null:{level:nl,need:next[nl]-g.boosts};};
+/* data/support.json perks, the next level's, names only */
+const PERKS={1:['Bronze badge','Logo on the recruiting card','Header image on the recruiting card and the guild page','A higher place in recruiting search'],
+  3:['Crowned badge and a recruiting card with gold corners','The Featured row at the top of Recruiting guilds','Recruitment Radar at 10 a day','Match emails to players looking for a guild like yours']};
 
+const HYJAL=ZI+'spell_nature_timestop.webp', ONY=ZI+'inv_misc_head_dragon_black.webp';
 const TOOLS=[['Home','home'],['Best in slot','bis'],['Guides','guides'],['Tier list','tier-list'],['Sim','sim'],['Planner','planner']];
 const LOGS=[['Upload a log','upload'],['Your reports','logs'],['Rankings','rankings']];
 const GUILD_PAGES=[['Raids','planner'],['Roster','character'],['Applications','paste-export',3],['Loot','bis'],['Readiness','target'],['Analytics','rankings',0,true],['Support','premium'],['Settings','manage',0,true]];
-const door=(t,ic,on,ct)=>`<a class="door${on?' on':''}" href="#"${on?' aria-current="page"':''}>${I(ic)}<span class="t">${t}</span>${ct?`<span class="ct">${ct}</span>`:''}</a>`;
+const door=(t,ic,on,ct)=>`<a class="door${on?' on':''}" href="#"${on?' aria-current="page"':''}>${I(ic)}<span class="t">${t}</span>${pill(ct)}</a>`;
+const phone=()=>innerWidth<1024;
 
+function supportCard(g){
+  const li=levelInfo(g);
+  return `<a class="nav-support" href="#"><span class="nm">${g.level?badge(g.level,48):'<span class="ring0"></span>'}${g.level?'Level '+R[g.level]:'Boost'}</span>${g.level?`<span class="meter"><i style="width:${g.boosts*10}%"></i></span>`:''}<span class="ln">${g.boosts} boosts${li?` · ${li.need} more for level ${R[li.level]}`:''}</span></a>`;
+}
 function guildGroup(withCard){
   const g=who.guild; if(!g) return '';
   const onGuild=pageId==='guild';
   const subs=onGuild?`<div class="subs">${GUILD_PAGES.filter(p=>!p[3]||who.officer).map(([t,ic,ct])=>door(t,ic,false,who.officer?ct:0)).join('')}</div>`:'';
   const head=`<a class="door${onGuild?' on':''}" href="#">${I('guild')}<span class="t">${g.name}</span>${badge(g.level,48)}</a>`;
-  const meter=Math.round(100*g.boosts/10);
-  const card=withCard?`<a class="nav-support" href="#"><span class="nm">${g.name}${badge(g.level,48)}</span><span class="meter"><i style="width:${meter}%"></i></span><span class="ln">${(g.supporters.length||g.supCount)} supporters · ${g.boosts} boosts · ${g.next.need} more for level ${['','I','II','III'][g.next.level]}</span></a>`:'';
-  return head+subs+card;
+  if(shell==='current') return head+subs+(withCard?`<a class="nav-support" href="#" style="margin:8px 12px 4px"><span class="nm">${g.name}${badge(g.level,48)}</span><span class="meter"><i style="width:${g.boosts*10}%"></i></span><span class="ln">4 supporters · ${g.boosts} boosts · 4 more for level III</span></a>`:'');
+  /* phone drawer: the support card sits right under the guild's door, before its pages */
+  return head+(withCard?supportCard(g):'')+subs;
 }
-
 function sideNav(){
   const cur=shell==='current';
-  const acct=cur?(who.char?`<a class="acct" href="#">${crest(who.char.cls,36)}<div><div class="nm" style="color:${CLS[who.char.cls]}">${who.char.name}</div><div class="sub">${who.char.spec} · ${who.char.level}</div></div><span class="chev">${I('chevron-down')}</span></a>`
+  const c=who.char;
+  const acct=cur?(c?`<a class="acct" href="#">${crest(c.cls,36)}<div><div class="nm" style="color:${CLS[c.cls]}">${c.name}</div><div class="sub">${c.sub}</div></div><span class="chev">${I('chevron-down')}</span></a>`
     :`<a class="acct" href="#">${I('account')}<div><div class="nm">Sign in</div><div class="sub">to see your characters</div></div><span class="chev">${I('chevron-down')}</span></a>`):'';
   const find=cur?`<div class="find">${I('search')}<span>Search</span><kbd>/</kbd></div>`:'';
   const foot=cur?`<div class="foot">${door('Get set up','setup')}${door('Account','account')}</div>`:'';
-  return `<aside class="side" aria-label="Site">
+  return `<aside class="side" id="site-nav" aria-label="Site">
     <div class="side-top"><a class="brand" href="#"><img src="${PUB}art/seal-88.webp" alt=""><span class="brand-name">Forever Sixty</span></a><button class="side-close" aria-label="Close the menu">${I('close')}</button></div>
     ${acct}${find}
     <nav aria-label="Primary">
       <div class="grp">${TOOLS.map(([t,ic])=>door(t,ic,pageId==='home'&&t==='Home')).join('')}</div>
       <div class="grp"><h2 class="grp-h">Logs</h2>${LOGS.map(([t,ic])=>door(t,ic)).join('')}</div>
-      <div class="grp"><h2 class="grp-h">Guilds</h2>${door('Recruiting guilds','guild')}${door('Looking for guild','search')}${guildGroup(cur||innerWidth<1024)}</div>
+      <div class="grp"><h2 class="grp-h">Guilds</h2>${door('Recruiting guilds','guild')}${door('Looking for guild','search')}${guildGroup(cur||phone())}</div>
     </nav>${foot}</aside>`;
 }
 
 /* ---------- the top bar ---------- */
-function boostControl(g){
-  if(!g) return '';
-  const pct=Math.round(100*g.boosts/10);
-  const mark=g.level?badge(g.level,64):I('premium');
-  const label=`${g.name}, level ${['none','I','II','III'][g.level]}, ${g.boosts} of 10 boosts`;
-  return `<button class="bst${open==='boost'?' open':''}" id="bst" aria-haspopup="dialog" aria-expanded="${open==='boost'}" aria-label="${label}">${mark}<span class="st"><span class="nm">${g.name}</span><span class="meter"><i style="width:${pct}%"></i></span></span></button>`;
+function nextRaid(w){
+  if(!w.raid) return '';
+  const st=w.raid==='in'?`<span class="in">You're In</span>`:`<span class="su">Sign up</span>`;
+  return `<a class="nr" href="#" aria-label="Next raid: Hyjal Summit, today 8 pm. ${w.raid==='in'?"You're In":'Not signed up'}"><img src="${HYJAL}" alt=""><span><span class="a" style="display:block">Hyjal Summit</span><span class="b">today 8 pm · ${st}</span></span></a>`;
+}
+function boostControl(w){
+  const g=w.guild; if(!g) return '';
+  const collapsed=Q.get('collapsed')&&w===who;
+  const mark=g.level?badge(g.level,64):'<span class="ring0"></span>';
+  const word=w.mine?`Level ${R[g.level]}`:'Boost';
+  const label=`${g.name}, level ${g.level?R[g.level]:'none'}, ${g.boosts} of 10 boosts. ${w.mine?'You support it.':'Boost'}`;
+  const meter=w.mine&&g.level?`<span class="meter"><i style="width:${g.boosts*10}%"></i></span>`:'';
+  if(collapsed) return `<button class="bst collapsed" id="bst" aria-label="${label}">${mark}</button>`;
+  return `<button class="bst${open==='boost'?' open':''}" id="bst" aria-haspopup="dialog" aria-expanded="${open==='boost'}" aria-label="${label}">${mark}<span class="st"><span class="w">${word}</span>${meter}</span></button>`;
 }
 function iconButton(id,ic,n,label,cls=''){
-  const aria=n?`${label}, ${n} unread`:label;
-  return `<button class="tb ${cls}${open===id||(open==='sheet'&&id==='bell')?' open':''}" id="${id}" aria-haspopup="dialog" aria-expanded="${open===id}" aria-label="${aria}">${I(ic)}${n?`<span class="bdg num">${count(n)}</span>`:''}</button>`;
+  const isOpen=open===id||(open==='sheet'&&id==='bell')||(open==='msgsheet'&&id==='bell');
+  return `<button class="tb ${cls}${isOpen?' open':''}${Q.get('focus')&&id==='bell'&&!open?' kf':''}" id="${id}" aria-haspopup="dialog" aria-expanded="${isOpen}" aria-label="${n?`${label}, ${n} unread`:label}">${I(ic)}${pill(n)}</button>`;
 }
-function whoControl(){
-  if(!who.signed) return `<a class="btn secondary sm" href="#" style="margin-left:6px">${I('account')}Sign in</a>`;
-  if(!who.char) return `<button class="who${open==='account'?' open':''}" aria-label="Your account. No characters yet."><span class="acc">${I('account')}</span><span class="wt"><span class="nm">Your account</span><span class="sub">No characters yet</span></span><span class="chev">${I('chevron-down')}</span></button>`;
-  const c=who.char;
-  return `<button class="who${open==='account'?' open':''}" aria-label="${c.name}, ${c.spec} ${c.cls}, level ${c.level}. Your characters and account">${crest(c.cls,32)}<span class="wt"><span class="nm" style="color:${CLS[c.cls]}">${c.name}</span><span class="sub">${c.spec} · ${c.level}</span></span><span class="chev">${I('chevron-down')}</span></button>`;
+function whoControl(w){
+  if(!w.signed) return `<a class="btn secondary sm" href="#" style="margin-left:6px">${I('character')}Sign in</a>`;
+  if(!w.char) return `<button class="who" aria-label="Your account. No characters yet."><span class="acc">${I('character')}</span><span class="wt"><span class="nm">Your account</span><span class="sub">No characters yet</span></span><span class="chev">${I('chevron-down')}</span></button>`;
+  const c=w.char;
+  return `<button class="who" aria-label="${c.name}, ${c.sub}. Your characters and account">${crest(c.cls,32)}<span class="wt"><span class="nm" style="color:${CLS[c.cls]}">${c.name}</span><span class="sub">${c.sub}</span></span><span class="chev">${I('chevron-down')}</span></button>`;
 }
-function topBar(){
-  const w=who;
-
+function topBar(w,u,m){
   const signed=w.signed;
-  const bell=signed?iconButton('bell','bell',unread,'Notifications'):'';
-  const showInbox=signed&&(w.officer||w.char);
-  const inbox=showInbox?iconButton('inbox','inbox',msgs,'Messages','inbox-btn'):'';
-  const html=`<header class="top" role="banner"><div class="top-in">
+  const showEnv=signed&&(w.officer||w.char);
+  const placeholder=open==='search'?`<span class="typed">Ember</span><span class="caret"></span>`:'<span>Search characters and guilds</span>';
+  return `<header class="top" role="banner"><div class="top-in">
     <button class="tb menu-btn" aria-label="Open the menu" aria-expanded="${open==='drawer'}" aria-controls="site-nav">${I('menu')}</button>
     <a class="pbrand" href="#"><img src="${PUB}art/seal-88.webp" alt=""><span>Forever Sixty</span></a>
-    <form class="find" role="search">${I('search')}<span>Search</span><kbd>/</kbd></form>
+    <form class="find${open==='search'?' kf':''}" id="find" role="search">${I('search')}${placeholder}${open==='search'?'':'<kbd>/</kbd>'}</form>
     <span class="sp"></span>
-    <button class="tb phone-only" aria-label="Search">${I('search')}</button>
-    ${boostControl(w.guild)}${inbox}${bell}${signed?'<span class="vr"></span>':''}${whoControl()}
+    <button class="tb phone-only${open==='searchsheet'?' open':''}" aria-label="Search">${I('search')}</button>
+    ${nextRaid(w)}${boostControl(w)}${showEnv?iconButton('envelope','envelope',m,'Messages','env-btn'):''}
+    ${signed?iconButton('bell','bell',phone()?u+(showEnv?m:0):u,'Notifications'):''}${signed?'<span class="vr"></span>':''}${whoControl(w)}
   </div></header>`;
-  return html;
 }
 
-/* ---------- panels: rows are the API's own words (api/internal/guilds, notify, events) ---------- */
-const ONY=ZI+'inv_misc_head_dragon_black.webp';
-const BELL_ROWS=[
-  {u:1,off:1,img:crest('priest',36),t:'New applicant: Solenne, Holy Priest 60',b:'Applied to Censored.',w:'12 min ago'},
-  {u:1,img:`<img class="zi" src="${ZI}inv_misc_pocketwatch_01.webp" alt="">`,t:"Frickin Laserbeams's Beast Mastery Hunter sim finished",b:'<span class="fig">292 DPS</span>',w:'26 min ago'},
-  {u:1,off:1,img:`<img class="zi" src="${ONY}" alt="">`,t:"Onyxia's Lair",b:'Uzi Uzi changed to Out, 3 hours before the start.',w:'40 min ago'},
-  {u:0,img:`<img class="zi" src="${ONY}" alt="">`,t:"Onyxia's Lair",b:'The roster is set. You are In.',w:'1 h ago'},
-  {u:0,img:`<img class="zi" src="${ONY}" alt="">`,t:"Onyxia's Lair",b:'31 of 40 signed. Mon 7 Dec, 8 pm CST.',w:'3 h ago'},
-];
-const INBOX_ROWS=[
-  {u:1,c:'priest',n:'Solenne',d:'Holy Priest 60 · applied to Censored',m:'I can raid Wed and Sun, Thursdays from 9.',w:'8 min ago'},
-  {u:0,c:'druid',n:'Merrowyn',d:'Restoration Druid 58 · applied to Censored',m:'You: Can you send a log from your last Barrow Deeps?',w:'2 h ago'},
-  {u:0,c:'rogue',n:'Kettleblack',d:'Rogue 60 · applied to Censored',m:'Thanks, see you Wednesday.',w:'Yesterday'},
-];
+/* ---------- the panels: rows in the API's words, with the copy changes the spec flags ---------- */
+function nextRow(){
+  if(!who.raid) return '';
+  const st=who.raid==='in'?`<span class="in">You're In</span>`:`<span style="color:var(--gold);font-weight:700">Not signed up</span>`;
+  return `<div class="lbl">Next raid</div><a class="nrow next" href="#"><img class="zi" src="${HYJAL}" alt=""><span><span class="tt">Hyjal Summit, today 8 pm</span><span class="bd">${st} · 17 of 20 signed</span></span><span class="r"><span class="when">in 2 h</span></span></a>`;
+}
+function bellRows(){
+  const off=who.officer;
+  const rows=[];
+  if(off) rows.push({u:1,img:`<img class="zi" src="${HYJAL}" alt="">`,t:'Hyjal Summit: 2 healers short',
+    b:`Healer 3 of 5. 17 of 20 signed, 2 hours out.<span class="bd"><b style="color:${CLS.warrior}">Uzi Uzi</b> changed to Can't come (was I'm in), 3 hours before the start.</span><span class="more">and 1 earlier update</span>`,w:'5 min ago'});
+  else rows.push({u:1,img:`<img class="zi" src="${HYJAL}" alt="">`,t:'Hyjal Summit: the roster is set',b:'You are In.',w:'1 h ago'});
+  if(off) rows.push({u:1,img:crest('priest',36),t:`<span style="color:${CLS.priest}">Solenne</span> applied`,b:'Holy Priest 60 · Healer · 63 item level',w:'12 min ago'});
+  rows.push({u:1,img:`<img class="zi epic" src="${ZI}inv_helmet_05.webp" alt="">`,t:'Loot awarded',b:`<b style="color:var(--epic)">Dragonstalker's Helm</b> to you, Onyxia's Lair`,w:'yesterday'});
+  rows.push({u:0,img:`<img class="zi" src="${ZI}inv_misc_pocketwatch_01.webp" alt="">`,t:"Frickin Laserbeams' sim finished",b:'Beast Mastery Hunter at 60 · <span class="fig">292 DPS</span>',w:'2 h ago'});
+  return rows;
+}
+const rowHtml=(r,i)=>`<a class="nrow${r.u&&unread?' unread':''}${i===0?' first':''}${Q.get('focus')&&i===0?' kf':''}" href="#" role="listitem">${r.img}<span><span class="tt">${r.t}</span><span class="bd">${r.b}</span></span><span class="r"><span class="when">${r.w}</span></span></a>`;
+function bellBody(){
+  if(state==='loading') return `<div class="rows">${[0,1,2].map(()=>`<div class="skel"><i style="height:36px"></i><span><i style="height:12px;width:70%;margin:4px 0 8px"></i><i style="height:10px;width:90%"></i></span><i style="height:10px;margin-top:5px"></i></div>`).join('')}</div>`;
+  if(state==='error') return `<div class="err">Notifications did not load.<a class="btn secondary sm" href="#">Try again</a></div>`;
+  if(state==='empty') return `${nextRow()}<div class="empty1">Nothing new</div>`;
+  const rows=bellRows();
+  const more=unread>99?`<div class="pop-f" style="justify-content:center"><a class="ghost" href="#">Show older</a></div>`:'';
+  return `<div class="rows" role="list">${nextRow()}${who.raid?'<div class="lbl">Notifications</div>':''}${rows.map(rowHtml).join('')}</div>${more}`;
+}
+function bellTabs(){
+  const n=unread>99?unread:unread;
+  const tabs=[['All',n],['Raids',0],['Gear',unread?1:0],['Logs',0]].concat(who.officer?[['Officer',unread?2:0]]:[]);
+  return tabs.map(([t,c],i)=>`<b class="${i?'':'on'}" role="tab">${t}${c?` <span class="n">${count(c)}</span>`:''}</b>`).join('');
+}
 function bellPanel(){
-  const rows=BELL_ROWS.filter(r=>!r.off||who.officer);
-  const segs=['All','Raids','Gear','Logs'].concat(who.officer?['Officer']:[]);
-  const body=unread===0&&Q.get('empty')?`<div class="empty">${I('bell')}<b>Nothing yet</b><p>Raid posts, sign-up changes, finished sims and your logs land here.</p></div>`
-    :`<div class="rows" role="list">${rows.map(r=>`<a class="nrow${r.u&&unread?' unread':''}" href="#" role="listitem">${r.img}<span><span class="tt">${r.t}</span><span class="bd" style="display:block">${r.b}</span></span><span><span class="when">${r.w}</span>${r.u&&unread?'<span class="dot" aria-label="Unread"></span>':''}</span></a>`).join('')}</div>`;
-  return `<div class="pop" id="pop" role="dialog" aria-label="Notifications"><div class="pop-h"><h2>Notifications</h2><span class="sp"></span><a class="ghost" href="#">Mark all read</a></div>
-    <div class="segs" role="tablist">${segs.map((s,i)=>`<b class="${i?'':'on'}" role="tab">${s}</b>`).join('')}</div>${body}
-    <div class="pop-f"><a class="ghost" href="#">Notification settings</a><span style="color:var(--muted);font-size:13px">Kept 90 days</span></div></div>`;
+  const mark=unread&&state!=='empty'?'<a class="ghost" href="#">Mark all read</a>':'';
+  return `<div class="pop" id="pop" role="dialog" aria-label="Notifications"><div class="pop-h"><h2>Notifications</h2><span class="sp"></span>${mark}</div>
+    <div class="segs" role="tablist">${bellTabs()}</div>${bellBody()}
+    <div class="pop-f"><a class="ghost" href="#">Notification settings</a></div></div>`;
+}
+const THREADS=[
+  {u:1,c:'priest',n:'Solenne',d:'Holy Priest 60 · Healer · 63 item level',m:'I can raid Wed and Sun, Thursdays from 9.',w:'8 min ago',s:'Pending'},
+  {u:0,c:'druid',n:'Merrowyn',d:'Restoration Druid 58 · Healer',m:'You: Can you send a log from your last Barrow Deeps?',w:'2 h ago',s:'Pending'},
+  {u:0,c:'rogue',n:'Kettleblack',d:'Rogue 60 · Melee',m:'Thanks, see you Sunday.',w:'yesterday',s:'Accepted',ok:1},
+];
+function inboxBody(){
+  if(state==='empty'||msgs===0&&!who.officer) return `<div class="empty1">No messages</div>`;
+  return `<div class="rows" role="list">${THREADS.map((r,i)=>`<a class="nrow${r.u?' unread':''}${i?'':' first'}" href="#" role="listitem">${crest(r.c,36)}<span style="min-width:0"><span class="tt" style="color:${CLS[r.c]}">${r.n}</span><span class="who-l">${r.d}</span><span class="bd one">${r.m}</span></span><span class="r"><span class="when">${r.w}</span>${pill(r.u)}<span class="st${r.ok?' ok':''}">${r.s}</span></span></a>`).join('')}</div>`;
 }
 function inboxPanel(){
-  const body=msgs===0&&Q.get('empty')?`<div class="empty">${I('inbox')}<b>No messages</b><p>Replies on applications and invites to apply show up here.</p></div>`
-    :`<div class="rows" role="list">${INBOX_ROWS.map(r=>`<a class="nrow${r.u?' unread':''}" href="#" role="listitem">${crest(r.c,36)}<span style="min-width:0"><span class="tt" style="color:${CLS[r.c]}">${r.n}</span><span class="who-l" style="display:block">${r.d}</span><span class="bd one">${r.m}</span></span><span><span class="when">${r.w}</span>${r.u?'<span class="dot" aria-label="Unread"></span>':''}</span></a>`).join('')}</div>`;
-  return `<div class="pop" id="pop" role="dialog" aria-label="Messages"><div class="pop-h"><h2>Messages</h2></div>${body}
-    <div class="pop-f"><a class="ghost" href="#">All applications ›</a></div></div>`;
+  const foot=who.officer?`<div class="pop-f"><a class="ghost" href="#">All applications ›</a></div>`:'';
+  return `<div class="pop" id="pop" role="dialog" aria-label="Messages"><div class="pop-h"><h2>Messages</h2></div>${inboxBody()}${foot}</div>`;
 }
-function phoneSheet(){
-  const b=bellPanel().replace('<div class="segs"','<div class="segs" style="display:none"');
-  return b.replace('<div class="pop-h"><h2>Notifications</h2>',`<div class="segs" role="tablist" style="padding-top:6px"><b class="on" role="tab">Notifications <span class="n">${unread}</span></b><b role="tab">Messages <span class="n">${msgs}</span></b></div><div class="pop-h" style="padding-top:10px"><h2 style="font-size:17px">Notifications</h2>`);
+function phoneSheet(tab){
+  const n=unread, m=msgs;
+  const tabs=`<div class="segs" role="tablist" style="padding-top:4px"><b class="${tab==='n'?'on':''}" role="tab">Notifications <span class="n">${n}</span></b><b class="${tab==='m'?'on':''}" role="tab">Messages <span class="n">${m}</span></b><span class="sp"></span>${tab==='n'&&n?'<a class="ghost" href="#">Mark all read</a>':''}</div>`;
+  const body=tab==='n'?`<div class="segs" role="tablist" style="border-bottom:1px solid var(--line-soft)">${bellTabs()}</div>${bellBody()}<div class="pop-f"><a class="ghost" href="#">Notification settings</a></div>`
+    :`${inboxBody()}${who.officer?`<div class="pop-f"><a class="ghost" href="#">All applications ›</a></div>`:''}`;
+  return `<div class="pop" id="pop" role="dialog" aria-label="Notifications and messages">${tabs}${body}</div>`;
 }
 function boostPanel(){
-  const g=who.guild; const R=['','I','II','III'];
+  const g=who.guild;
+  const li=levelInfo(g);
   const names=g.supporters.map(([n,c])=>`<b style="color:${CLS[c]}">${n}</b>`);
-  const sup=names.length?`Supported by ${names.slice(0,-1).join(', ')} and ${names.at(-1)}`:`Supported by ${g.supCount} members`;
-  const you=g.mine?`<div class="byou"><img src="${BOOST}boost-1-32.webp" alt="">You give <b style="color:#fff">${g.mine}</b> boost<a class="ghost" href="#">Change</a></div>`
-    :`<div class="bbuy"><a class="btn primary" href="#">Boost ${g.name}</a><small>$3.50 a month per boost. Everything on the site stays free.</small></div>`;
+  const sup=names.length?`<div class="bline" style="color:var(--muted-ground)">Supported by ${names.length>1?names.slice(0,-1).join(', ')+' and '+names.at(-1):names[0]}</div>`:'';
+  const perks=li&&PERKS[li.level]?`<ul class="perks">${PERKS[li.level].map(p=>`<li>${p}</li>`).join('')}</ul>`:'';
+  const you=who.mine?`<div class="byou"><img src="${BOOST}boost-1-32.webp" alt="">You give <b style="color:#fff">${who.mine}</b> boost<a class="ghost" href="#">Change</a></div>`
+    :`<div class="bbuy"><a class="btn secondary" href="#">Boost ${g.name}</a><span>$3.50 a month</span></div>`;
   return `<div class="pop boost" id="pop" role="dialog" aria-label="${g.name} support">
-    <div class="bh">${badge(g.level,96,'')||`<span style="width:48px;height:48px;display:grid;place-items:center;color:var(--muted)">${I('premium')}</span>`}<div><div class="t">${g.name}</div><div class="s">${g.level?'Level '+R[g.level]+' · ':''}${g.boosts} boosts</div></div></div>
+    <div class="bh">${g.level?badge(g.level,96,''):'<span class="ring0" style="width:48px;height:48px"></span>'}<div><div class="t">${g.name}</div><div class="s">${g.level?'Level '+R[g.level]+' · ':''}${g.boosts} boosts</div></div></div>
     <div class="track"><i style="width:${g.boosts*10}%"></i><u style="left:30%"></u><u style="left:50%"></u><u style="left:calc(100% - 2px)"></u></div>
     <div class="tl"><span>0</span><span>I · 3</span><span>II · 5</span><span>III · 10</span></div>
-    <div class="bline"><b>${g.next.need} more</b> for level ${R[g.next.level]}</div>
-    <div class="bline" style="color:var(--muted-ground)">${sup}</div>${you}
-    <div class="pop-f" style="margin-top:14px"><a class="ghost" href="#">Levels and perks ›</a></div></div>`;
+    ${li?`<div class="bline"><b>${li.need} more</b> for level ${R[li.level]}:</div>${perks}`:''}
+    ${sup}${you}
+    <div class="pop-f" style="margin-top:14px"><a class="ghost" href="#">Levels and perks ›</a><a href="#" style="color:var(--muted);font-size:13.5px">Hide from the bar</a></div></div>`;
+}
+function searchPanel(){
+  const chars=[['mage','Embervale','Frost Mage 60 · US Normal'],['warlock','Emberlynn','Warlock 52 · US PvP']];
+  const guilds=[['alliance','Ember Covenant','Alliance · US Normal · 84 members',3],['horde','Embers of Durotar','Horde · US Normal',0]];
+  return `<div class="pop ta" id="pop" role="listbox" aria-label="Characters and guilds">
+    <div class="lbl">Characters</div>${chars.map(([c,n,d],i)=>`<a class="trow${i?'':' hl'}" href="#" role="option">${crest(c,32)}<span><span class="n" style="color:${CLS[c]}">${n}</span><span class="d">${d}</span></span></a>`).join('')}
+    <div class="lbl" style="border-top:1px solid var(--line-soft)">Guilds</div>${guilds.map(([f,n,d,l])=>`<a class="trow" href="#" role="option">${facCrest(f,32)}<span><span class="gn">${n}</span><span class="d">${d}</span></span>${badge(l,48)}</a>`).join('')}
+    <div class="pop-f"><span style="color:var(--muted);font-size:13px">Enter looks up characters named Ember</span></div></div>`;
 }
 
 /* ---------- pages ---------- */
+function plaque(){
+  const inP=who.raid==='in';
+  return `<div class="surface framed plaque"><div><h2>Hyjal Summit</h2><div>Today 8 pm · 17 of 20 signed up</div>
+    <div class="rsvp"><a class="btn secondary sm${inP?' pressed':''}" href="#">I'm in</a><a class="btn secondary sm" href="#">Late</a><a class="btn secondary sm" href="#">Bench</a><a class="btn secondary sm" href="#">Maybe</a><a class="btn secondary sm" href="#">Can't come</a></div></div>
+    <div class="raids"><div><img src="${HYJAL}" alt="">in 2 h</div></div></div>`;
+}
 function homePage(){
-  return `<div class="band" style="background-image:url('${PUB}art/hero-2400.webp')"><div class="in">${crest('hunter',56)}
-    <div><h1 style="color:#aad372">Frickin Laserbeams</h1><div class="meta">Level 56 Night Elf Survival Hunter · &lt;Censored&gt;${badge(2)} · Item level 52</div></div><span class="sp"></span>
-    <div class="answer"><b>292</b><span>DPS at 60, Beast Mastery</span></div></div></div>
-  <div class="page">
-    <div class="surface framed plaque"><div><h2>First raids open</h2><div>Wednesday 9 December</div>
-      <div class="big"><div><b class="num">1</b><span>day</span></div><div><b class="num">23</b><span>hours</span></div><div><b class="num">33</b><span>min</span></div></div>
-      <div class="rsvp"><a class="btn secondary sm pressed" href="#">I'm in</a><a class="btn secondary sm" href="#">Late</a><a class="btn secondary sm" href="#">Bench</a><a class="btn secondary sm" href="#">Maybe</a><a class="btn secondary sm" href="#">Can't come</a></div></div>
-      <div class="raids"><div><img src="${ZI}spell_shadow_raisedead.webp" alt="">Barrow Deeps</div><div><img src="${ZI}spell_nature_timestop.webp" alt="">Hyjal Summit</div><div><img src="${ONY}" alt="">Onyxia's Lair</div></div></div>
+  const c=who.char||HUNTER;
+  return `<div class="band" style="background-image:url('${PUB}art/hero-2400.webp')"><div class="in">${crest(c.cls,56)}
+    <div><h1 style="color:${CLS[c.cls]}">${c.name}</h1><div class="meta">${c.line}${who.guild?` · &lt;${who.guild.name}&gt;${badge(who.guild.level)}`:''}</div></div><span class="sp"></span>
+    <div class="answer"><b>${c.dps}</b><span>${c.dpsLine}</span></div></div></div>
+  <div class="page">${who.guild?plaque():''}
     <div class="cols"><div>
-      <div class="sec"><div class="sec-h"><h2>Your guild</h2><span class="sp"></span><a href="#">Censored ›</a></div><div class="surface">
-        <div class="row">${I('paste-export')}<span><b>3 new applications</b> · 2 healers, 1 rogue</span><a class="when ghost" href="#">Review ›</a></div>
-        <div class="row">${I('planner')}<span><b>Onyxia's Lair</b> tonight 20:00 · 31 of 40 signed up</span><span class="when">in 2 h</span></div></div></div>
+      ${who.guild?`<div class="sec"><div class="sec-h"><h2>Your guild</h2><span class="sp"></span><a href="#">${who.guild.name} ›</a></div><div class="surface">
+        <div class="row">${I('planner')}<span><b>Hyjal Summit</b> today 8 pm · 17 of 20 signed up</span><span class="when">in 2 h</span></div>
+        ${c===HUNTER?`<div class="row">${I('bis')}<span><b style="color:var(--epic)">Dragonstalker's Helm</b> to you, Onyxia's Lair</span><span class="when">yesterday</span></div>`:`<div class="row">${I('bis')}<span><b style="color:#aad372">Roy Mcavoy</b> got <b style="color:var(--epic)">Dragonstalker's Helm</b>, Onyxia's Lair</span><span class="when">yesterday</span></div>`}</div></div>`:''}
       <div class="sec"><div class="sec-h"><h2>Latest on Forever</h2></div><div class="surface">
-        <div class="row">${crest('hunter',36)}<span><b style="color:#aad372">Frickin Laserbeams</b> simmed <b>292 DPS</b> (Beast Mastery Hunter, 60)</span><span class="when">26 min ago</span></div>
-        <div class="row">${crest('warrior',36)}<span><b style="color:#c69b6d">Uzi Uzi</b> simmed <b>337 DPS</b> (Fury Warrior, 60)</span><span class="when">26 min ago</span></div>
-        <div class="row">${crest('hunter',36)}<span><b>Best in slot refreshed</b> for Survival Hunter</span><span class="when">18 d ago</span></div></div></div></div>
+        <div class="row">${crest('hunter',36)}<span><b style="color:#aad372">Frickin Laserbeams</b> simmed <b>292 DPS</b> (Beast Mastery Hunter, 60)</span><span class="when">2 h ago</span></div>
+        <div class="row">${crest('warrior',36)}<span><b style="color:#c69b6d">Uzi Uzi</b> simmed <b>337 DPS</b> (Fury Warrior, 60)</span><span class="when">3 h ago</span></div></div></div></div>
       <div class="sec"><div class="sec-h"><h2>Your upgrades</h2><span class="sp"></span><a href="#">Best in slot ›</a></div><div class="surface framed">
-        <div class="row"><img class="it" style="--q:#0070dd" src="${ZI}inv_helmet_08.webp" alt=""><div><div class="upname" style="color:#3d94f0">Helm of Fire</div><div class="upsrc">Head · Leatherworking</div></div><span class="gain">+1.6 <span>DPS</span></span></div>
-        <div class="row"><img class="it" style="--q:#0070dd" src="${ZI}inv_jewelry_ring_03.webp" alt=""><div><div class="upname" style="color:#3d94f0">Blackstone Ring</div><div class="upsrc">Finger · Maraudon</div></div><span class="gain">+1.5 <span>DPS</span></span></div>
-        <div class="row"><img class="it" style="--q:#a335ee" src="${ZI}inv_chest_cloth_04.webp" alt=""><div><div class="upname" style="color:#b866f5">Icemail Jerkin</div><div class="upsrc">Chest · World drop</div></div><span class="gain">+5.1 <span>DPS</span></span></div></div></div>
+        <div class="row"><img class="it" style="--q:#0070dd" src="${ZI}inv_jewelry_ring_03.webp" alt=""><div><div class="upname" style="color:#3d94f0">Blackstone Ring</div><div class="upsrc">Finger · Maraudon</div></div><span class="gain">+1.5 <span>DPS</span></span></div></div></div>
     </div></div>`;
 }
 function guildPage(){
-  const tabs=['Overview','Raids','Roster','Applications','Loot','Readiness','Analytics','Support','Settings'];
-  const apps=[['priest','Solenne','Holy Priest 60','12 min ago'],['druid','Merrowyn','Restoration Druid 58','2 h ago'],['rogue','Kettleblack','Rogue 60','Yesterday']];
-  return `<div class="band"><div class="in"><img class="crest" style="--c:#e0b25a;width:64px;height:64px" src="${PUB}icons/hd/faction/alliance-logo-512.webp" alt="">
-    <div><h1>Censored${badge(2)}</h1><div class="meta"><img class="fac" src="${PUB}icons/hd/faction/alliance-logo-64.webp" alt="">Alliance · US Normal · 52 members · Wed, Thu, Sun at 20:00 your time</div>
+  const tabs=['Overview','Raids','Roster','Applications','Loot','Readiness','Analytics','Support','Settings'].filter(t=>who.officer||!['Analytics','Settings'].includes(t));
+  const apps=[['priest','Solenne','Holy Priest 60 · Healer · 63 item level','12 min ago'],['druid','Merrowyn','Restoration Druid 58 · Healer','2 h ago']];
+  return `<div class="band"><div class="in">${facCrest('alliance',64)}
+    <div><h1>Censored${badge(2)}</h1><div class="meta"><img class="fac" src="${PUB}icons/hd/faction/alliance-logo-64.webp" alt="">Alliance · US Normal · 52 members · Wed, Thu, Sun at 8 pm your time</div>
     <div class="meta" style="color:#f2cf75">Supported by <b style="color:#c69b6d">Uzi Uzi</b>, <b style="color:#aad372">Frickin Laserbeams</b>, <b style="color:#aad372">Roy Mcavoy</b> and Solenne</div></div></div>
-    <nav class="tabs"><div class="tin">${tabs.map((t,i)=>`<a href="#" class="${i?'':'on'}">${t}${t==='Applications'?'<span class="ct">3</span>':''}</a>`).join('')}</div></nav></div>
-  <div class="page"><div class="cols"><div>
-    <div class="surface framed plaque"><div><h2>Onyxia's Lair</h2><div>Tonight 20:00 · 31 of 40 signed up</div>
-      <div class="rsvp"><a class="btn secondary sm pressed" href="#">I'm in</a><a class="btn secondary sm" href="#">Late</a><a class="btn secondary sm" href="#">Bench</a><a class="btn secondary sm" href="#">Maybe</a><a class="btn secondary sm" href="#">Can't come</a></div></div>
-      <div class="raids"><div><img src="${ONY}" alt="">in 2 h</div></div></div>
-    <div class="sec"><div class="sec-h"><h2>Applications</h2><span class="sp"></span><a href="#">All applications ›</a></div><div class="surface">
-      ${apps.map(([c,n,d,w])=>`<div class="row">${crest(c,36)}<span><b style="color:${CLS[c]}">${n}</b> · ${d}</span><span class="when">${w}</span><a class="btn secondary sm" href="#">Review</a></div>`).join('')}</div></div></div>
+    <nav class="tabs"><div class="tin">${tabs.map((t,i)=>`<a href="#" class="${i?'':'on'}">${t}${t==='Applications'&&who.officer?'<span class="pill">3</span>':''}</a>`).join('')}</div><span class="fade" aria-hidden="true">›</span></nav></div>
+  <div class="page"><div class="cols"><div>${plaque()}
+    ${who.officer?`<div class="sec"><div class="sec-h"><h2>Applications</h2><span class="sp"></span><a href="#">All applications ›</a></div><div class="surface">
+      ${apps.map(([c,n,d,w])=>`<div class="row">${crest(c,36)}<span><b style="color:${CLS[c]}">${n}</b> · ${d}</span><span class="when">${w}</span><a class="btn secondary sm" href="#">Review</a></div>`).join('')}</div></div>`:''}</div>
     <div class="sec"><div class="sec-h"><h2>Supporters</h2><span class="sp"></span><a href="#">Support ›</a></div><div class="surface">
-      ${CENSORED.supporters.map(([n,c])=>`<div class="row">${crest(c,30)}<b style="color:${CLS[c]}">${n}</b></div>`).join('')}</div></div>
+      ${SUPPORTERS.map(([n,c])=>`<div class="row">${crest(c,30)}<b style="color:${CLS[c]}">${n}</b></div>`).join('')}</div></div>
   </div></div>`;
 }
 
-/* ---------- the states sheet: one top bar per state ---------- */
+/* ---------- the states sheet: one top bar per viewer state ---------- */
 function statesSheet(){
-  const S=[['Signed out','out',0,0,'Search and Sign in only. No bell, no inbox, no Boost.'],
-    ['Signed in, no character yet','nochar',0,0,'The bell (account events) and the account control; no inbox, no Boost.'],
-    ['A character with no guild','guildless',1,0,'Bell and inbox (invites to apply, own applications); no Boost.'],
-    ['Member of a level 0 guild','lvl0',0,0,'Boost shows the support glyph and an empty meter.'],
-    ['Member, not supporting, level I','nosup',2,0,''],
-    ['Officer, supporting, level II: 3 unread, 1 message','officer',3,1,''],
-    ['Many unread','officer',120,14,'Over 99 reads 99+.']];
-  return `<div class="states">${S.map(([h,id,u,m,cap])=>{return `<div><h3>${h}</h3>${topBarFor(WHO[id],u,m)}${cap?`<div class="cap">${cap}</div>`:''}</div>`}).join('')}</div>`;
-}
-function topBarFor(w,u,m){
-  const g=w.guild, signed=w.signed;
-  const ib=(id,ic,n,l,c='')=>`<button class="tb ${c}" aria-label="${n?l+', '+n+' unread':l}">${I(ic)}${n?`<span class="bdg num">${count(n)}</span>`:''}</button>`;
-
-  const c=w.char;
-  const acct=!signed?`<a class="btn secondary sm" href="#" style="margin-left:6px">${I('account')}Sign in</a>`
-    :!c?`<button class="who"><span class="acc">${I('account')}</span><span class="wt"><span class="nm">Your account</span><span class="sub">No characters yet</span></span><span class="chev">${I('chevron-down')}</span></button>`
-    :`<button class="who">${crest(c.cls,32)}<span class="wt"><span class="nm" style="color:${CLS[c.cls]}">${c.name}</span><span class="sub">${c.spec} · ${c.level}</span></span><span class="chev">${I('chevron-down')}</span></button>`;
-  return `<header class="top"><div class="top-in"><form class="find">${I('search')}<span>Search</span><kbd>/</kbd></form><span class="sp"></span>
-    ${boostControl(g)}${signed&&c?ib('inbox','inbox',m,'Messages'):''}${signed?ib('bell','bell',u,'Notifications'):''}${signed?'<span class="vr"></span>':''}${acct}</div></header>`;
+  const S=[['Signed out','out',0,0,'Search and Sign in only.'],
+    ['Signed in, no character yet','nochar',0,0,'The bell and the account; no Messages, no Boost, no next raid.'],
+    ['A character with no guild','guildless',1,0,'Bell and Messages (invites to apply, your own applications); no Boost.'],
+    ['Member of a level 0 guild','lvl0',0,0,'An empty ring and the word Boost; no meter.'],
+    ['Member, not supporting, not signed up yet','nosup',2,0,'The Boost control says Boost; the next raid says Sign up.'],
+    ['Officer, supporting, signed In: 3 unread, 1 message','officer',3,1,'Supporting: the control shows the level and the meter.'],
+    ['Many unread','officer',120,14,'Over 99 reads 99+.'],
+    ['Member who hid the Boost control','member',0,0,'Collapsed to the badge alone (Hide from the bar).']];
+  return `<div class="states">${S.map(([h,id,u,m,cap])=>`<div><h3>${h}</h3>${id==='member'&&h.startsWith('Member who')?topBar({...WHO[id]},u,m).replace(/<button class="bst[^"]*"[\s\S]*?<\/button>/,`<button class="bst collapsed">${badge(2,64)}</button>`):topBar(WHO[id],u,m)}${cap?`<div class="cap">${cap}</div>`:''}</div>`).join('')}</div>`;
 }
 
 /* ---------- render ---------- */
@@ -495,15 +574,30 @@ else{
   if(open==='drawer') document.body.classList.add('drawer');
   const content=pageId==='home'?homePage():guildPage();
   const phonebar=`<div class="phonebar"><img src="${PUB}art/seal-88.webp" alt="" width="34" height="34"><span>Forever Sixty</span><b class="sp"></b>${who.char?crest(who.char.cls,32):''}<button class="btn secondary sm">${I('menu')}Menu</button></div>`;
-  app.innerHTML=sideNav()+`<div class="main">${shell==='hybrid'?topBar():phonebar}${content}</div><div class="scrim"></div>`;
-  const panel={bell:bellPanel,inbox:inboxPanel,boost:boostPanel,sheet:phoneSheet}[open];
+  app.innerHTML=sideNav()+`<div class="main">${shell==='hybrid'?topBar(who,unread,msgs):phonebar}${content}</div><div class="scrim"></div>`;
+  if(open==='drawer'&&Q.get('scroll')) document.querySelector('.side').scrollTop=+Q.get('scroll');
+  if(open==='searchsheet'){
+    document.body.insertAdjacentHTML('beforeend',`<div class="sheet-search"><form class="find kf">${I('search')}<span class="typed">Ember</span><span class="caret"></span></form>${searchPanel().replace('class="pop ta"','class="ta" style="width:auto"')}</div>`);
+  }
+  const panel={bell:bellPanel,envelope:inboxPanel,boost:boostPanel,sheet:()=>phoneSheet('n'),msgsheet:()=>phoneSheet('m'),search:searchPanel}[open];
+  const bar=document.querySelector('.top');
   if(panel){
     document.body.insertAdjacentHTML('beforeend',panel());
-    const anchor=document.getElementById(open==='sheet'?'bell':open==='boost'?'bst':open);
+    const anchor=document.getElementById({sheet:'bell',msgsheet:'bell',boost:'bst',search:'find'}[open]||open);
     const pop=document.getElementById('pop');
     const r=anchor.getBoundingClientRect();
-    pop.style.top=(r.bottom+8)+'px';
-    pop.style.left=Math.max(8,Math.min(r.right-pop.offsetWidth+ (open==='boost'?pop.offsetWidth-r.width:0), innerWidth-pop.offsetWidth-8))+'px';
+    pop.style.top=(bar.getBoundingClientRect().bottom+8)+'px';
+    const leftAligned=open==='boost'||open==='search';
+    const left=leftAligned?r.left:r.right-pop.offsetWidth;
+    pop.style.left=Math.max(8,Math.min(left,innerWidth-pop.offsetWidth-8))+'px';
+  }
+  if(Q.get('tip')==='boost'){
+    const r=document.getElementById('bst').getBoundingClientRect();
+    document.body.insertAdjacentHTML('beforeend',`<div class="tip" style="top:${r.bottom+8}px;left:${r.left-40}px">Censored, level II, 6 of 10 boosts</div>`);
+  }
+  if(Q.get('tip')==='envelope'){
+    const r=document.getElementById('envelope').getBoundingClientRect();
+    document.body.insertAdjacentHTML('beforeend',`<div class="tip" style="top:${r.bottom+8}px;left:${r.left-90}px">Messages (applications and invites)</div>`);
   }
 }
 </script>

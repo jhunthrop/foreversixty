@@ -3,9 +3,9 @@
 
 Extends the left-nav mock (design/mocks/leftnav): the same round-5 tokens, painted seal, art, crests,
 boost badges and the owner's icon set (design/assets/icons/ui), inlined so they paint in currentColor.
-The bell and the inbox are not in the owner's set yet: icons/ holds line stand-ins in the set's line
-style until the owner's glyphs land. One page draws every state from its query string
-(?shell=current|hybrid&page=guild|home&who=officer|member|out|nochar|guildless&open=bell|inbox|boost|drawer|sheet|account);
+The bell and the envelope are not in the owner's set yet: icons/ holds solid versions drawn for this
+mock in the nav's filled style until the owner's glyphs land. One page draws every state from its query string
+(see the query reference at the top of template.html's script);
 design/mocks/topbar/shoot.mjs screenshots them. Run: python3 design/mocks/topbar/build.py
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ LOCAL_ICONS = HERE / "icons"
 FILLED = ("home", "bis", "guides", "tier-list", "sim", "planner", "upload", "logs", "rankings", "guild", "search",
           "character", "paste-export", "premium", "manage", "setup", "account", "sign-out")
 LINE = ("chevron-down", "chevron-right", "close", "menu", "target", "check")
-STAND_INS = ("bell", "inbox")
+STAND_INS = ("bell", "envelope")
 
 
 def _parts(svg: str) -> tuple[str, str]:
@@ -32,9 +32,9 @@ def _parts(svg: str) -> tuple[str, str]:
     return view_box, inner
 
 
-def filled(name: str) -> str:
-    """One of the owner's filled glyphs, painted in currentColor."""
-    view_box, inner = _parts((UI_ICONS / f"{name}.svg").read_text())
+def filled(name: str, path: Path | None = None) -> str:
+    """A filled glyph (the owner's, or a stand-in from icons/), painted in currentColor."""
+    view_box, inner = _parts((path or UI_ICONS / f"{name}.svg").read_text())
     return f'<svg class="ic" viewBox="{view_box}" aria-hidden="true">{inner}</svg>'
 
 
@@ -48,7 +48,7 @@ def line(path: Path) -> str:
 def icons() -> dict[str, str]:
     table = {name: filled(name) for name in FILLED}
     table |= {name: line(UI_ICONS / "line" / f"{name}.svg") for name in LINE}
-    table |= {name: line(LOCAL_ICONS / f"{name}.svg") for name in STAND_INS}
+    table |= {name: filled(name, LOCAL_ICONS / f"{name}.svg") for name in STAND_INS}
     return table
 
 
