@@ -26,6 +26,36 @@ const DiscordApplicationDeclined = "Declined {Name}."
 // DiscordApplicationClosed is discord.application.closed: This application was already decided or withdrawn.
 const DiscordApplicationClosed = "This application was already decided or withdrawn."
 
+// DiscordApplicationReply is discord.application.reply: Reply
+const DiscordApplicationReply = "Reply"
+
+// DiscordApplicationReplyTitle is discord.application.replyTitle: Reply to the applicant
+const DiscordApplicationReplyTitle = "Reply to the applicant"
+
+// DiscordApplicationReplyLabel is discord.application.replyLabel: Message
+const DiscordApplicationReplyLabel = "Message"
+
+// DiscordApplicationReplySent is discord.application.replySent: Sent. The applicant sees it on Forever Sixty and in this thread.
+const DiscordApplicationReplySent = "Sent. The applicant sees it on Forever Sixty and in this thread."
+
+// DiscordApplicationReplyUnlinked is discord.application.replyUnlinked: Link your Discord account to reply to applications.
+const DiscordApplicationReplyUnlinked = "Link your Discord account to reply to applications."
+
+// DiscordApplicationReplyOfficersOnly is discord.application.replyOfficersOnly: Only officers reply to applications.
+const DiscordApplicationReplyOfficersOnly = "Only officers reply to applications."
+
+// DiscordApplicationThreadClosed is discord.application.threadClosed: This conversation is closed.
+const DiscordApplicationThreadClosed = "This conversation is closed."
+
+// DiscordApplicationThreadName is discord.application.threadName: Application: {Name}
+const DiscordApplicationThreadName = "Application: {Name}"
+
+// DiscordApplicationThreadOfficer is discord.application.threadOfficer: {Name}, officer
+const DiscordApplicationThreadOfficer = "{Name}, officer"
+
+// DiscordApplicationThreadApplicant is discord.application.threadApplicant: {Name}, applicant
+const DiscordApplicationThreadApplicant = "{Name}, applicant"
+
 // DiscordCmdReportGuildFooter is discord.cmdReport.guildFooter: {Guild} · Forever Sixty
 const DiscordCmdReportGuildFooter = "{Guild} · Forever Sixty"
 

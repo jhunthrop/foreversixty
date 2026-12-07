@@ -11,14 +11,17 @@ const modalInputID = "name"
 
 // Component type and style of the modal's text input.
 const (
-	kindTextInput  = 4
-	styleTextShort = 1
+	kindTextInput      = 4
+	styleTextShort     = 1
+	styleTextParagraph = 2
 )
 
 // Modal is a one-input dialog. Opening it does no I/O, so it always answers inside the window.
 type Modal struct {
 	CustomID, Title, InputLabel, Placeholder string
 	MinLength, MaxLength                     int
+	// Paragraph makes the input a multi-line box.
+	Paragraph bool
 }
 
 type textInputJSON struct {
@@ -37,8 +40,12 @@ func (m Modal) MarshalJSON() ([]byte, error) {
 	if m.CustomID == "" {
 		return nil, fmt.Errorf("discordbot: modal %q needs a custom_id", m.Title)
 	}
+	style := styleTextShort
+	if m.Paragraph {
+		style = styleTextParagraph
+	}
 	input := textInputJSON{
-		Type: kindTextInput, CustomID: modalInputID, Style: styleTextShort, Label: m.InputLabel,
+		Type: kindTextInput, CustomID: modalInputID, Style: style, Label: m.InputLabel,
 		Placeholder: m.Placeholder, MinLength: m.MinLength, MaxLength: m.MaxLength, Required: true,
 	}
 	row := struct {
@@ -66,6 +73,16 @@ const maxModalValue = 100
 // maxModalValue runes; empty when absent or malformed. It reads the action-row layout only,
 // not the newer Label-wrapped (type 18) one.
 func (i Interaction) ModalValue(inputID string) string {
+	return boundedValue(i.modalRaw(inputID), maxModalValue)
+}
+
+// ModalText is ModalValue for a long input: trimmed and cut to limit runes.
+func (i Interaction) ModalText(inputID string, limit int) string {
+	return boundedValue(i.modalRaw(inputID), limit)
+}
+
+// modalRaw is the input's value as typed; empty when absent or malformed.
+func (i Interaction) modalRaw(inputID string) string {
 	var d struct {
 		Components []wireModalRow `json:"components"`
 	}
@@ -73,7 +90,7 @@ func (i Interaction) ModalValue(inputID string) string {
 	for _, row := range d.Components {
 		for _, c := range row.Components {
 			if c.CustomID == inputID {
-				return boundedValue(c.Value)
+				return c.Value
 			}
 		}
 	}
@@ -107,6 +124,9 @@ const askPart = "ask"
 // opensModal reports a press that only opens a modal: it reads nothing, so it skips the
 // server lookup and gets the whole answer window.
 func opensModal(in Interaction) bool {
+	if opensApplicationModal(in) {
+		return true
+	}
 	if in.Type != typeComponent {
 		return false
 	}
@@ -156,10 +176,10 @@ func withLead(embeds json.RawMessage, lead string) json.RawMessage {
 	return out
 }
 
-func boundedValue(raw string) string {
+func boundedValue(raw string, limit int) string {
 	runes := []rune(strings.TrimSpace(raw))
-	if len(runes) > maxModalValue {
-		runes = runes[:maxModalValue]
+	if len(runes) > limit {
+		runes = runes[:limit]
 	}
 	return string(runes)
 }

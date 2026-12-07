@@ -116,8 +116,13 @@ func (s *Service) PostApplication(ctx context.Context, guildID int64, post guild
 	}
 	msg := Message{Embeds: []notify.Embed{applicationEmbed(post)},
 		Components: []ActionRow{applicationButtons(post.ID, post.ReviewURL, s.characterURL(post.CharacterKey))}}
-	if _, err := s.d.REST.CreateMessage(ctx, *in.RecruitChannelID, msg); err != nil {
+	messageID, err := s.d.REST.CreateMessage(ctx, *in.RecruitChannelID, msg)
+	if err != nil {
 		return refusedOr(err)
+	}
+	if err := s.d.Store.SetApplicationPost(ctx, post.ID, *in.RecruitChannelID, messageID); err != nil {
+		// The post landed; its thread starts only once this is recorded.
+		s.log.Error("discordbot", "op", "application_post_ref", "guild_id", guildID, "err", err)
 	}
 	return guilds.OutcomeSent, nil
 }
