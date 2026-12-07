@@ -118,7 +118,7 @@ write `web/tests/e2e/fixtures/guild-parity/dense-*.json`; `support/guild-parity/
 
 ## The admin links state and the billing references
 
-`web/tests/e2e/parity-admin.spec.ts`: `admin-links` (the owner, Thandrel from `fixtures/home/me-60.json` with role admin, and the three links `admin-links.spec.ts` serves) at 1440 against `web-admin-links.html`. Test-time render: `node design/mocks/billing_facts.mjs <out>/billing-facts.json`, then `ws_billing.py` with `FS_BILLING_FACTS` and `FS_MOCK_OUT` (the facts bundle `admin-copy.ts` and `funnel.ts`, the guild billing and seats copy and the notifications copy). The same generator draws one reference that is not a page state: `web-account-discord-paste.html` (the account's Discord paste form). The guild settings Billing tab is drawn and gated by the guild settings mock. The premium spec also checks `checkout-owned` (the seat account on `/premium/checkout`, its "You already have Premium" Plate).
+`web/tests/e2e/parity-admin.spec.ts`: `admin-links` (the owner, Thandrel from `fixtures/home/me-60.json` with role admin, and the three links `admin-links.spec.ts` serves) at 1440 against `web-admin-links.html`. Test-time render: `node design/mocks/billing_facts.mjs <out>/billing-facts.json`, then `ws_billing.py` with `FS_BILLING_FACTS` and `FS_MOCK_OUT` (the facts bundle `admin-copy.ts` and `funnel.ts`, the guild billing and seats copy and the notifications copy). The same generator draws one reference that is not a page state: `web-account-discord-paste.html` (the account's Discord paste form). The guild settings Billing tab is drawn and gated by the guild settings mock.
 
 ## The site chrome
 

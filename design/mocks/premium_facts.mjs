@@ -1,15 +1,12 @@
-// The copy and the page models the premium, account and checkout mocks render (design/specs/2026-11-08-premium-account.md):
+// The copy and the page models the account mocks render (ws_premium.py, design/specs/2026-11-08-premium-account.md):
 //   node design/mocks/premium_facts.mjs [out.json]  ->  design/mocks/data/premium-facts.json (or out.json)
-// Bundles the TypeScript modules themselves with esbuild (web/node_modules), never retyped:
-//  - /premium: lib/billing/plans-page-copy.ts, plans.ts, plan-costs.ts, components/premium/model.ts (priceCell, buttonLabel,
-//    costLine, trialParts, featureLines, checkoutHref), lib/billing/copy.ts, premium-source-copy.ts, premium-links.ts, and the
-//    sample coach review (coach-sample.ts over src/data/premium-coach-sample.json; spell icons from the build's spellicons.json);
-//  - /premium/checkout: lib/billing/copy.ts checkoutCopy, checkout-guild-copy.ts, premium-owned.ts premiumOwnedView;
-//  - /account: lib/account/account-page-copy.ts, character-list-copy.ts, devices-copy.ts, signin-copy.ts, discord-link-copy.ts,
-//    discord-role-copy.ts, notifications-copy.ts, delete-confirm.ts (the delete dialog's confirm word), lib/guild/copy.ts guildConsentCopy, lib/billing/account-plan-copy.ts; the models
-//    accountPlanLine and guildRowPlanLine (plan-line.ts), guildPlanTag / notVerifiedMark / guildRowNextStep (guild-row-line.ts),
-//    characterDescriptor, mainCharacter, deviceStatusLine, premiumRowValue / premiumRowLinked /
-//    blockState (notifications.ts), offerStatusLine; the planner's shared-link copy for /b/:id.
+// Bundles the TypeScript modules themselves with esbuild (web/node_modules), never retyped: lib/account/account-page-copy.ts,
+// character-list-copy.ts, devices-copy.ts, signin-copy.ts, discord-link-copy.ts, discord-role-copy.ts, notifications-copy.ts,
+// delete-confirm.ts (the delete dialog's confirm word), lib/guild/copy.ts guildConsentCopy, the billing copy the account's
+// plan panel reads (lib/billing/copy.ts, premium-source-copy.ts, checkout-guild-copy.ts, account-plan-copy.ts); the models
+// accountPlanLine and guildRowPlanLine (plan-line.ts), guildPlanTag / notVerifiedMark / guildRowNextStep (guild-row-line.ts),
+// characterDescriptor, mainCharacter, deviceStatusLine, premiumRowValue / premiumRowLinked / blockState (notifications.ts),
+// premiumOwnedView, offerStatusLine.
 // Every state's account is a fixture (web/tests/e2e/fixtures/home/me-34.json Felsnap, me-60.json Thandrel, me-new.json) with
 // the billing, seat, guild and Discord fields of that state set here: DERIVED, marked per state below. The clock is pinned to
 // 2026-11-08T10:00Z and the zone to UTC, so every date and "ago" is reproducible.
@@ -21,33 +18,24 @@ import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const WEB = new URL("../../web/", import.meta.url).pathname;
-const REPO = new URL("../../", import.meta.url).pathname;
 const require = createRequire(join(WEB, "package.json"));
 const esbuild = require("esbuild");
 const OUT = process.argv[2] ? pathToFileURL(process.argv[2]) : new URL("./data/premium-facts.json", import.meta.url);
 const src = (p) => JSON.stringify(WEB + p);
-const { build } = require(join(WEB, "src/data/active-build.json"));
-const spellIcons = JSON.stringify(`${REPO}data/builds/${build}/spellicons.json`);
 
 const entry = `
-import { plansPageCopy } from ${src("src/lib/billing/plans-page-copy.ts")};
-import { PLANS, PLAN_ORDER, INTERVALS, FOUNDER_LAST_DAY, formatPrice } from ${src("src/lib/billing/plans.ts")};
-import { priceFor } from ${src("src/lib/billing/plan-costs.ts")};
-import { priceCell, buttonLabel, costLine, trialParts, featureLines, isFirstOfAnchor, checkoutHref } from ${src("src/components/premium/model.ts")};
 import { checkoutCopy, billingBlockCopy, premiumBlockCopy } from ${src("src/lib/billing/copy.ts")};
 import { premiumSourceCopy } from ${src("src/lib/billing/premium-source-copy.ts")};
-import { PREMIUM_LINKS } from ${src("src/lib/billing/premium-links.ts")};
 import { checkoutGuildCopy } from ${src("src/lib/billing/checkout-guild-copy.ts")};
 import { premiumOwnedView } from ${src("src/lib/billing/premium-owned.ts")};
 import { accountPlanCopy } from ${src("src/lib/billing/account-plan-copy.ts")};
-import { loadCoachSampleAnswer, coachSampleView } from ${src("src/lib/billing/coach-sample.ts")};
 import { accountPageCopy } from ${src("src/lib/account/account-page-copy.ts")};
 import { characterListCopy } from ${src("src/lib/account/character-list-copy.ts")};
 import { devicesCopy, pairingEntryLabel } from ${src("src/lib/account/devices-copy.ts")};
 import { accountSignInCopy } from ${src("src/lib/account/signin-copy.ts")};
 import { discordLinkCopy } from ${src("src/lib/account/discord-link-copy.ts")};
 import { discordRoleCopy } from ${src("src/lib/account/discord-role-copy.ts")};
-import { notificationsCopy, premiumRowCopy } from ${src("src/lib/account/notifications-copy.ts")};
+import { notificationsCopy } from ${src("src/lib/account/notifications-copy.ts")};
 import { guildConsentCopy } from ${src("src/lib/guild/copy.ts")};
 import { accountPlanLine, guildRowPlanLine, premiumSource } from ${src("src/lib/account/plan-line.ts")};
 import { guildPlanTag, notVerifiedMark, guildRowNextStep } from ${src("src/lib/account/guild-row-line.ts")};
@@ -58,13 +46,8 @@ import { premiumRowValue, premiumRowLinked, premiumRowVisible, blockState } from
 import { offerStatusLine } from ${src("src/lib/account/seat-offer-flow.ts")};
 import { ACCOUNT_FAILED } from ${src("src/lib/account/api.ts")};
 import { confirmWordFor } from ${src("src/lib/account/delete-confirm.ts")};
-import { pairingCopy } from ${src("src/lib/reports/copy.ts")};
 import { myReportsCopy } from ${src("src/lib/reports/my-reports-copy.ts")};
 import { settingsWords } from ${src("src/lib/guild/settings-view.ts")};
-import { plannerCopy, bandCompareCopy } from ${src("src/lib/planner/copy.ts")};
-import { utcDayMonthYear } from ${src("src/lib/dates.ts")};
-import { READ_ONLY_REASON } from ${src("src/lib/planner/store.svelte.ts")};
-import icons from ${spellIcons};
 import me34 from ${src("tests/e2e/fixtures/home/me-34.json")};
 import me60 from ${src("tests/e2e/fixtures/home/me-60.json")};
 import meNew from ${src("tests/e2e/fixtures/home/me-new.json")};
@@ -74,18 +57,6 @@ const NOW = new Date('2026-11-08T10:00:00Z');
 const Z = 'UTC';
 const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'function' ? '[fn]' : v)));
 const days = (n) => new Date(NOW.getTime() + n * 86400e3).toISOString();
-
-// ---------------------------------------------------------------- /premium: every priced cell, from the card's own model
-const priced = {};
-for (const plan of PLAN_ORDER) for (const interval of INTERVALS) for (const founder of [true, false]) {
-  priced[plan + ':' + interval + ':' + (founder ? 'founder' : 'list')] = {
-    cell: priceCell(plan, interval, founder), button: buttonLabel(plan, interval, founder), cost: costLine(plan, interval, founder),
-    href: checkoutHref(plan, interval), price: formatPrice(priceFor(plan, interval, founder), interval),
-  };
-}
-const premiumLines = featureLines(plansPageCopy.premium.features).map((l, i, all) => ({ ...l, first: isFirstOfAnchor(all, i) }));
-const iconOf = (spellId) => (spellId === null ? null : icons[String(spellId)] ?? null);
-const coach = coachSampleView(loadCoachSampleAnswer(), iconOf);
 
 // ---------------------------------------------------------------- the accounts, one per state (DERIVED from the fixtures)
 const FREE_ENT = { personal_portal: false, server_sims: false, retention: false, multi_compare: false, history: false, notifications: false,
@@ -178,36 +149,15 @@ const devices = Object.fromEntries(Object.entries(DEVICES).map(([k, list]) => [k
   entry: pairingEntryLabel(list.length, accountPageCopy.pairADevice), revoke: list.map((d) => devicesCopy.revokeQuestion(d.name)) }]));
 
 export default {
-  now: NOW.toISOString(), build: ${JSON.stringify(build)},
-  plans: strip(plansPageCopy), plan_table: PLANS, plan_order: PLAN_ORDER, founder_last_day: FOUNDER_LAST_DAY,
-  priced, premium_lines: premiumLines, trial: trialParts(), coach,
-  checkout: strip(checkoutCopy), billing_block: strip(billingBlockCopy), premium_block: strip(premiumBlockCopy), source: strip(premiumSourceCopy), links: PREMIUM_LINKS,
-  guild_checkout: strip(checkoutGuildCopy),
-  guild_checkout_fns: {
-    holdsClaim: checkoutGuildCopy.ready.holdsClaim(olympus.name),
-    startTrial: checkoutGuildCopy.ready.startTrial(formatPrice(priceFor('guild', 'yearly', true), 'yearly')),
-    verified: checkoutGuildCopy.facts.verified(18), noPlan: checkoutGuildCopy.facts.noPlan, onRoster: checkoutGuildCopy.facts.onRoster(31),
-    askLeader: checkoutGuildCopy.askLeader('Pinefeather Lodge'), verified4: checkoutGuildCopy.facts.verified(4), onRoster4: checkoutGuildCopy.facts.onRoster(9),
-    footPremium: checkoutGuildCopy.foot.premium(formatPrice(priceFor('premium', 'yearly', true), 'yearly')),
-    chosen: checkoutCopy.chosenPlan('guild', 'yearly', true),
-  },
-  account_plan: strip(accountPlanCopy),
-  seat_ended_line: accounts.ended.plan.ended,
+  now: NOW.toISOString(),
+  checkout: strip(checkoutCopy), billing_block: strip(billingBlockCopy), premium_block: strip(premiumBlockCopy), source: strip(premiumSourceCopy),
+  guild_checkout: strip(checkoutGuildCopy), account_plan: strip(accountPlanCopy),
   account: strip(accountPageCopy), characters_copy: strip(characterListCopy), devices_copy: strip(devicesCopy), signin: accountSignInCopy,
-  discord_link: strip(discordLinkCopy), discord_role: discordRoleCopy, notifications: strip(notificationsCopy), premium_row: strip(premiumRowCopy),
-  consent: strip(guildConsentCopy), account_failed: ACCOUNT_FAILED, pairing: strip(pairingCopy), my_reports: myReportsCopy,
+  discord_link: strip(discordLinkCopy), discord_role: discordRoleCopy, notifications: strip(notificationsCopy),
+  consent: strip(guildConsentCopy), account_failed: ACCOUNT_FAILED, my_reports: myReportsCopy, guild_settings: settingsWords.guildSettingsLink,
   accounts, devices,
   // The /v1/me and /v1/devices bodies themselves, so a parity spec serves the build exactly what the mocks drew.
   raw_accounts: ACCOUNTS, raw_devices: DEVICES,
-  // Ruling K1: a guild checkout in its trial saved a card and charges at the trial's end (7 days from now).
-  checkout_trial_saved: checkoutCopy.trialSaved(utcDayMonthYear(days(7))),
-  // Ruling K2: the renewal line above the next steps, on the paid Premium account's own renewal date.
-  checkout_plan_on: checkoutCopy.planOn(PLANS.premium.name),
-  checkout_renewal: checkoutCopy.renewalLine(formatPrice(priceFor('premium', 'yearly', true), 'yearly'), accounts.premium.plan.head.when.date),
-  checkout_signed_in: checkoutCopy.signedInAs(me60.user.battletag),
-  guild_on_line: checkoutGuildCopy.onPlan.youPay(olympus.name, 'guild'), guild_settings: settingsWords.guildSettingsLink,
-  shared: { note: plannerCopy.sharedLinkNote, fork: plannerCopy.fork, readOnly: READ_ONLY_REASON, shareTitle: plannerCopy.shareTitle, meta: plannerCopy.sharedMeta,
-    views: { 41: plannerCopy.sharedViews(41), 7: plannerCopy.sharedViews(7), 12: plannerCopy.sharedViews(12) }, guideBuild: bandCompareCopy.sharedHeading },
 };`;
 const generatedFallback = {
   name: "generated-fallback",
