@@ -59,13 +59,22 @@ describe('side nav model', () => {
     expect(isCurrent(home, '/bis')).toBe(false);
   });
 
+  it("marks Recruiting guilds on the directory alone, never on a guild's own page", () => {
+    const recruiting = NAV_SECTIONS[2].doors[0];
+    expect(isCurrent(recruiting, '/guild')).toBe(true);
+    expect(isCurrent(recruiting, '/guild/')).toBe(true);
+    expect(isCurrent(recruiting, '/guild?role=healer')).toBe(true);
+    expect(isCurrent(recruiting, '/guild/us/pvp/olympus-xxvii')).toBe(false);
+    expect(isCurrent(recruiting, '/guild/us/pvp/olympus-xxvii/raids/7')).toBe(false);
+  });
+
   it("lists the guild's pages, Analytics and Settings for officers only", () => {
     expect(GUILD_PAGES.map((p) => p.label)).toEqual([
       'Overview',
-      'Raid nights',
+      'Raids',
       'Roster',
       'Applications',
-      'Loot council',
+      'Loot',
       'Readiness',
       'Analytics',
       'Support',

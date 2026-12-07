@@ -24,22 +24,27 @@ const FEATURED_ART = ['/art/cave-1600.webp', '/art/hero-1200.webp', '/art/band-1
 // ---- support ------------------------------------------------------------------------------
 
 const SUPPORTERS: SupportView['supporters'] = [
-  { character: 'Kraggor', class: 'warrior', boosts: 2 },
-  { character: 'Lightbrand', class: 'priest', boosts: 1 },
-  { character: 'Earthhoof', class: 'druid', boosts: 1 },
-  { character: 'Hexbramble', class: 'warlock', boosts: 1 },
-  { character: 'Windtalon', class: 'hunter', boosts: 1 },
+  { character: 'Kraggor', class: 'warrior', boosts: 2, level: 2 },
+  { character: 'Lightbrand', class: 'priest', boosts: 1, level: 3 },
+  { character: 'Earthhoof', class: 'druid', boosts: 1, level: 2 },
+  { character: 'Hexbramble', class: 'warlock', boosts: 1, level: 2 },
+  { character: 'Windtalon', class: 'hunter', boosts: 1, level: 2 },
 ];
 
-/** Level II: five supporters, six boosts, four short of level III. */
+/** Level II: five supporters, six boosts, four short of level III. With the viewer's own support
+ *  (`mine`) their row joins the list and their boosts the total, as the API counts them. */
 export function supportView(mine: SupportView['mine'] = null): SupportView {
+  const boosts = 6 + (mine?.boosts ?? 0);
   return {
     level: 2,
-    boosts: 6,
+    boosts,
     override: null,
     supporter_role_id: null,
-    next: { level: 3, boosts_needed: 4 },
-    supporters: SUPPORTERS,
+    next: { level: 3, boosts_needed: 10 - boosts },
+    supporters:
+      mine === null
+        ? SUPPORTERS
+        : [...SUPPORTERS, { character: mine.character, class: 'hunter', boosts: mine.boosts, level: 2 }],
     mine,
     price_cents: PRICE_CENTS,
     currency: 'usd',

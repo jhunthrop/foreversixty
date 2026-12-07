@@ -1,6 +1,8 @@
 <!-- web/src/components/guild/SignupRow.svelte -->
 <!-- Phone (< 768): who at the left of line 1 with the 176 px spec picker at its right, the
-     segments on line 2, the note on line 3, then the status line: at most 180 px (spec-ask e2e). -->
+     segments on line 2, the note on line 3, then the status line: at most 180 px (spec-ask e2e).
+     From 768 a raid row is two lines inside its panel at any width: who and the segments, then the
+     spec picker under who and the note under the segments. -->
 <!-- One character's row of the sign-up strip (raids spec 3.3, raid comp spec 3.2): who (crest, name,
      `Holy Paladin`), the segments, one spec picker whose (spec, role) pair sets the role, and the
      note, then a reserved 20 px status line. Picking on a signed-up row saves at once; on an
@@ -264,7 +266,7 @@
   <li bind:this={rowEl} class="{ROW_ITEM} pt-1.5 md:pt-3" aria-busy={busy} data-testid={`signup-row-${key}`}>
     <div
       class="grid grid-cols-[minmax(0,1fr)_176px] items-center gap-x-2 gap-y-1 md:min-h-[68px] md:gap-4 {asksSpec
-        ? 'md:grid-cols-[minmax(180px,1fr)_auto_220px]'
+        ? 'md:grid-cols-[minmax(0,1fr)_auto] md:gap-y-2'
         : 'md:grid-cols-[minmax(180px,1fr)_auto_minmax(200px,1.4fr)]'}"
       data-testid={`signup-grid-${key}`}
     >
@@ -299,7 +301,9 @@
         />
       </div>
       {#if asksSpec}
-        <div class="col-start-2 row-start-1 flex w-[176px] min-w-0 md:col-start-3 md:w-auto">
+        <div
+          class="col-start-2 row-start-1 flex w-[176px] min-w-0 md:col-start-1 md:row-start-2 md:w-auto md:max-w-[260px]"
+        >
           <Select
             id={specId}
             class="w-full"
@@ -319,7 +323,7 @@
       {/if}
       <div
         class="relative col-span-2 row-start-3 {asksSpec
-          ? 'md:col-span-3 md:col-start-1 md:row-start-2'
+          ? 'md:col-span-1 md:col-start-2 md:row-start-2'
           : 'md:col-span-1 md:col-start-3 md:row-start-1'}"
       >
         <input

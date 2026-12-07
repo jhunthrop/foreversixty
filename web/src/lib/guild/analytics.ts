@@ -100,6 +100,16 @@ export function dayBars(days: readonly AnalyticsDay[]): DayBar[] {
   }));
 }
 
+/** The chart's two series as the legend and the bar's tooltip name them. */
+export const SERIES = { page: 'Page views', card: 'Card shown in Recruiting guilds' } as const;
+
+/** A bar's tooltip: "Sat 7 Nov · 12 page views · card shown 31 times". */
+export function dayBarLine(bar: DayBar): string {
+  const views = `${grouped(bar.page)} page ${bar.page === 1 ? 'view' : 'views'}`;
+  const shown = `card shown ${grouped(bar.card)} ${bar.card === 1 ? 'time' : 'times'}`;
+  return `${bar.label} · ${views} · ${shown}`;
+}
+
 /** "312 page views against a median of 140 for 18 recruiting guilds on US Normal". */
 export function compareLine(c: AnalyticsCompare): string {
   const where = `${c.region.toUpperCase()} ${rulesetLabel(c.ruleset)}`;

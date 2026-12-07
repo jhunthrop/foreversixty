@@ -69,8 +69,11 @@
     tabElement(id)?.focus();
   }
 
+  // Reruns when the tabs change too: a tab list that grows after the role resolves (a guild's
+  // officer tabs) moves the current tab, which must come back into view.
   $effect(() => {
     const current = active;
+    void tabs.length;
     if (strip === undefined) return;
     const tab = tabElement(current);
     if (tab !== null) scrollTabIntoView(strip, tab);

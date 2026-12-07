@@ -223,3 +223,33 @@ func (s *Store) SetApplicationMessageDiscordID(ctx context.Context, messageID in
 	}
 	return nil
 }
+
+// threadSummary is one application's thread as the officer list counts it.
+type threadSummary struct {
+	count    int
+	lastFrom *string
+}
+
+// threadSummaries is each application's message count and its newest message's author role; an
+// application without messages is absent (the zero summary).
+func (s *Store) threadSummaries(ctx context.Context, ids []int64) (map[int64]threadSummary, error) {
+	out := make(map[int64]threadSummary, len(ids))
+	rows, err := s.Pool.Query(ctx, `
+		select application_id, count(*), (array_agg(author_role order by created_at desc, id desc))[1]
+		from guild_application_messages where application_id = any($1) group by application_id`, ids)
+	if err != nil {
+		return nil, fmt.Errorf("guilds: application thread counts: %w", err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var sum threadSummary
+		var last string
+		if err := rows.Scan(&id, &sum.count, &last); err != nil {
+			return nil, fmt.Errorf("guilds: application thread counts: %w", err)
+		}
+		sum.lastFrom = &last
+		out[id] = sum
+	}
+	return out, rows.Err()
+}

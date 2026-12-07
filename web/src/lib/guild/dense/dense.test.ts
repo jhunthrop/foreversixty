@@ -6,6 +6,7 @@ import type { LootNights } from '../loot-council-api';
 import type { GuildRecentAttendance } from '../overview-api';
 import { fairnessRows, guildItemsPerNight } from './fairness';
 import { filterBoard, median, rosterBoard, seenText, sortBoard } from './roster-board';
+import { specRankLine } from './member-week';
 import {
   compGaps,
   needsAWord,
@@ -413,5 +414,12 @@ describe('ratingMovers and needsAWord', () => {
   it('lists the slipping, never for a bench', () => {
     expect(slipping(grid).map((r) => [r.name, r.present, r.nights])).toEqual([['Bo', 2, 5]]);
     expect(slipping(null)).toEqual([]);
+  });
+});
+
+describe('specRankLine', () => {
+  it('names the spec with its class, plural, in the guild', () => {
+    expect(specRankLine(2, 3, 'Marksmanship', 'hunter')).toBe('#2 of 3 Marksmanship Hunters in the guild');
+    expect(specRankLine(1, 4, 'BeastMastery', 'hunter')).toBe('#1 of 4 Beast Mastery Hunters in the guild');
   });
 });

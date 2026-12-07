@@ -7,6 +7,7 @@ import {
   classRows,
   compareLine,
   compareRatio,
+  dayBarLine,
   dayBars,
   lockedLine,
   type GuildAnalytics as Analytics,
@@ -54,6 +55,10 @@ describe('GuildAnalytics', () => {
     expect(words).toContain('39 page views against a median of 20 for 12 recruiting guilds on US Normal.');
     expect(words).toContain('Priest');
     expect(words).not.toContain('—');
+    expect(words).not.toContain('impression');
+    expect(words).toContain('Times your card was shown');
+    expect(words).toContain('Page views Card shown in Recruiting guilds');
+    expect(markup.match(/tabindex="0"/g)).toHaveLength(1);
   });
 
   it('names the level that opens it below level II and links the Support tab', () => {
@@ -89,5 +94,12 @@ describe('analytics words', () => {
 
   it('reads level II in the locked line', () => {
     expect(lockedLine(2)).toBe('Analytics open at Level II: who looked at your guild and how you compare.');
+  });
+});
+
+describe('dayBarLine', () => {
+  it('reads one day for the tooltip', () => {
+    const [bar] = dayBars([{ day: '2026-11-07', page_views: 12, card_views: 1 }]);
+    expect(dayBarLine(bar)).toBe('Sat 7 Nov · 12 page views · card shown 1 time');
   });
 });

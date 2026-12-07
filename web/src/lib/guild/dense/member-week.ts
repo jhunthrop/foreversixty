@@ -5,6 +5,7 @@
 // raid reads (a member's report carries only their own parses) and the home's roster.
 import type { GuildRaidView, GuildRosterRow } from '../api';
 import type { ProfileNight } from '../recruit-api';
+import { specClassName } from '../spec-name';
 
 /** Nights present in a row, counting back from the newest. */
 export function streak(nights: readonly ProfileNight[]): number {
@@ -60,4 +61,15 @@ export function myNight(view: GuildRaidView, keys: ReadonlySet<string>): MyNight
 export function guildPerNight(roster: readonly GuildRosterRow[], items: number): number {
   const nights = roster.reduce((sum, r) => sum + ((r.attendance_30 ?? r.attendance)?.present ?? 0), 0);
   return nights > 0 ? items / nights : 0;
+}
+
+/** The viewer's place by item level among the guild's raiders of their spec: "#2 of 3 Marksmanship
+ *  Hunters in the guild". */
+export function specRankLine(
+  place: number,
+  peers: number,
+  spec: string,
+  className: string | undefined,
+): string {
+  return `#${place} of ${peers} ${specClassName(spec, className)}s in the guild`;
 }

@@ -1402,6 +1402,10 @@ data class GuildOfficerApplication(
     @SerialName("role_outcome") val roleOutcome: String? = null,
     @SerialName("dm_outcome") val dmOutcome: String? = null,
     @SerialName("sheet") val sheet: ApplicantSheet? = null,
+    /** The messages in the application's thread */
+    @SerialName("message_count") val messageCount: Int? = null,
+    /** The newest message's author role, applicant or officer; null with no messages */
+    @SerialName("last_message_from") val lastMessageFrom: String? = null,
 )
 
 /** Every pending application, oldest first, then the latest 20 decided ones, newest first. */

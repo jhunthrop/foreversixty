@@ -178,9 +178,16 @@ export function plannerStatusTag(status: RaidChipStatus): { text: string; tone: 
   return STATUS_TAGS[status];
 }
 
-/** The Section's meta and the header's counts: `19 In · 2 Late · 2 Bench`. */
+/** The Section's meta and the header's counts: `19 In · 2 Late · 2 Bench`, then `· 4 Maybe` when any
+ *  answered Maybe (Maybe counts toward no confirmed total, so it follows the confirmed states). */
 export function stateCountsLine(counts: GuildRaidView['counts']): string {
-  return [`${counts.in} In`, `${counts.late} Late`, `${counts.bench} Bench`].join(SEP);
+  const maybe = counts.maybe ?? 0;
+  return [
+    `${counts.in} In`,
+    `${counts.late} Late`,
+    `${counts.bench} Bench`,
+    ...(maybe > 0 ? [`${maybe} Maybe`] : []),
+  ].join(SEP);
 }
 
 /** The officers' Bench and swaps: the benched sign-ups in the roster's order. */

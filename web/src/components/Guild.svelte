@@ -99,9 +99,9 @@
   import { findMyGuild } from '../lib/guild/my-guild';
   import { sendGuildView } from '../lib/guild/view-beacon';
   import { GUILD_LOADING } from '../lib/guild/layout';
-  import { fetchGuildSupport, type SupportView } from '../lib/support-api';
+  import { watchGuildSupport, type SupportView } from '../lib/support-api';
   import { button } from '../lib/ui/button';
-  import SupportBadge from './support/SupportBadge.svelte';
+  import GuildTitleMarks from './guild/GuildTitleMarks.svelte';
   import SupportedBy from './support/SupportedBy.svelte';
 
   // Spec §8: "never all seven tabs' data fetched on first paint" extends to their own JS --
@@ -315,20 +315,11 @@
   /** The guild's support (GET /v1/guilds/{id}/support); null while it loads and where the
    *  deployment offers no support (404), which hides the tab, the badge and the Boost button. */
   let support = $state<SupportView | null>(null);
-  $effect(() => {
-    const id = guildId;
-    if (id === null) return;
-    let live = true;
-    fetchGuildSupport(id)
-      .then((view) => {
-        if (live) support = view;
-      })
-      // Support is an extra on this page: a failed read leaves it hidden, never the page broken.
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  });
+  $effect(() =>
+    watchGuildSupport(guildId, (view) => {
+      support = view;
+    }),
+  );
   const supportOn = $derived(support !== null);
   /** The viewer's own characters on the roster: who may boost the guild. */
   const supportCharacters = $derived(
@@ -425,13 +416,13 @@
    *  empty block never pushes the tab's content down (the Overview carries the raid and the needs). */
   const roleLineShown = $derived(
     home !== null &&
-      ((activeTab !== 'overview' &&
+      ((standingTab &&
         myLevelingLine === null &&
         home.standing != null &&
         standingSentence(home.standing) !== '') ||
         myLevelingLine !== null ||
         (activeTab === 'roster' && showsBandLine(myGuildMembership?.verified === true, role)) ||
-        (activeTab !== 'overview' && role === 'member' && needs !== null) ||
+        (standingTab && role === 'member' && needs !== null) ||
         (myGuildMembership !== null && !myGuildMembership.verified) ||
         home.claim.frozen),
   );
@@ -602,6 +593,16 @@
    *  home loads), and `selectTab`/the hashchange listener below both write directly to
    *  it, which locally overrides the derived value until `role` changes again. */
   let activeTab = $derived<GuildTabId>(currentHashTab());
+
+  /** The standing and needs lines belong to the raid week: never on the Overview (it carries them),
+   *  nor on Support, Analytics or Settings (one job per page). */
+  const standingTab = $derived(
+    !(['overview', 'support', 'analytics', 'settings'] as GuildTabId[]).includes(activeTab),
+  );
+  /** The header's ask to boost: a member who can boost and does not yet, off the Support tab. */
+  const boostOffered = $derived(
+    support !== null && support.mine === null && supportCharacters.length > 0 && activeTab !== 'support',
+  );
 
   $effect(() => {
     if (typeof window === 'undefined') return;
@@ -866,11 +867,7 @@
       >
         <PageHeader title={data.guild.name} tone="strong" testid="guild-page-header">
           {#snippet titleMark()}
-            {#if support !== null}<SupportBadge
-                level={support.level}
-                size={28}
-                testid="guild-support-badge"
-              />{/if}
+            {#if support !== null}<GuildTitleMarks level={support.level} tag={home?.guild.tag ?? null} />{/if}
           {/snippet}
           {#snippet crest()}
             <FactionCrest {faction} src={guildMark} testid="guild-faction-crest" />
@@ -886,12 +883,18 @@
             {#if support !== null && support.level > 0 && support.supporters.length > 0}
               <SupportedBy supporters={support.supporters} />
             {/if}
+            {#if boostOffered}
+              <!-- The phone's ask: a quiet link under the line, never a button above the raid. -->
+              <a href="#support" class="text-gold block min-[1024px]:hidden" data-testid="guild-support-link"
+                >Support this guild</a
+              >
+            {/if}
           {/snippet}
           {#snippet actions()}
-            {#if support !== null && support.mine === null && supportCharacters.length > 0 && activeTab !== 'support'}
+            {#if boostOffered}
               <button
                 type="button"
-                class={button('primary')}
+                class="{button('secondary', 'sm')} max-[1023.98px]:hidden"
                 onclick={() => selectTab('support')}
                 data-testid="guild-boost-button">Boost {data?.guild.name}</button
               >
@@ -930,7 +933,7 @@
                entirely (fix round 1, item 2) -- it now lives in the Settings tab, under
                the claim block, and never reaches the claimant's own account. -->
         {#if homeStatus === 'ready' && home !== null && roleLineShown}
-          <div class="flex flex-col gap-2" data-testid="guild-role-line">
+          <div class="mb-[calc(var(--section-gap)-0.5rem)] flex flex-col gap-2" data-testid="guild-role-line">
             <!-- Spec §4.A.1: the standing line's four branches (ranked / alone-in-spec /
                    unverified / signed-out) never branch on officer vs member -- every
                    verified viewer sees it, officer included; only the member-only "before
@@ -938,7 +941,7 @@
                    separate from the claim/settings row below it (unchanged v1 mechanism),
                    rather than the two fighting over the same slot. -->
             <div class="flex flex-col gap-1" data-testid="guild-overview-standing">
-              {#if activeTab !== 'overview' && myLevelingLine === null && home.standing !== null && home.standing !== undefined}
+              {#if standingTab && myLevelingLine === null && home.standing !== null && home.standing !== undefined}
                 {@const sentence = standingSentence(home.standing)}
                 <!-- No line when the spec has no peer to rank against: the old "the only ... Hunter"
                        gloss read as a second spec beside the header chip's. -->
@@ -964,7 +967,7 @@
                 <p class="text-text text-[14px]" data-testid="guild-standing-leveling">
                   {myLevelingLine}
                 </p>
-              {:else if activeTab !== 'overview' && role === 'member' && needs !== null}
+              {:else if standingTab && role === 'member' && needs !== null}
                 <!-- Week-one spec 3.2: the viewer's own line. The fails read --text (a to-do list, not a
                        failure); every check passing reads green; a leveling character is never green. -->
                 <p

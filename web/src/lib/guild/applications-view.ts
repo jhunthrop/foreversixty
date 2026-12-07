@@ -5,9 +5,11 @@
 import { MAX_LEVEL } from '../guides/guide-character';
 import { classDisplayName } from '../sim/spec-label';
 import { SPECS } from '../sim/specs';
-import { outputFigure, topOutputLabel } from './output-figure';
+import { outputFigure, outputUnit } from './output-figure';
+import { parseText } from '../report/format';
 import { applicationsCopy as copy } from './recruit-copy';
 import type {
+  ApplicantBestParse,
   ApplicantCharacter,
   ApplicationDecision,
   OfficerApplication,
@@ -21,14 +23,21 @@ import type { LootRule, PlayStyle, RecruitSlot } from './directory';
 
 const SEP = ' · ';
 
-/** "Top HPS 465", the roster's own words for the figure; "91st percentile" when the log ranks it. */
+/** "465 HPS": the kill's figure with its unit. */
+export function killFigure(parse: Pick<ApplicantBestParse, 'metric' | 'value'>): string {
+  return `${outputFigure(parse.value)} ${outputUnit(parse.metric)}`;
+}
+
+/** "Best kill 91 · 465 HPS", the percentile first when the log ranks it; "" with no kill. The same
+ *  words at every width: the desktop column draws the percentile in its parse colour. */
 export function bestParseLine(character: ApplicantCharacter): string {
   const parse = character.best_parse;
   if (parse === null) return '';
-  return `${topOutputLabel(parse.metric)} ${outputFigure(parse.value)}`;
+  const percentile = parse.percentile === null ? '' : `${parseText(parse.percentile)}${SEP}`;
+  return `Best kill ${percentile}${killFigure(parse)}`;
 }
 
-/** "Holy Paladin · Item level 63 · Top HPS 465": every figure with its unit named; the level only
+/** "Holy Paladin · Item level 63 · Best kill 91 · 465 HPS": every figure with its unit named; the level only
  *  under the cap ("Level 58"), where it is news. */
 export function applicantFacts(character: ApplicantCharacter): string {
   const who = character.spec_name ?? (character.class === null ? '' : classDisplayName(character.class));

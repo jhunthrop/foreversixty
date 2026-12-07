@@ -3655,6 +3655,10 @@ public struct GuildOfficerApplication: Codable, Sendable, Equatable {
     public let roleOutcome: String?
     public let dmOutcome: String?
     public let sheet: ApplicantSheet?
+    /// The messages in the application's thread
+    public let messageCount: Int?
+    /// The newest message's author role, applicant or officer; null with no messages
+    public let lastMessageFrom: String?
 
     public init(
         id: Int64,
@@ -3670,7 +3674,9 @@ public struct GuildOfficerApplication: Codable, Sendable, Equatable {
         decidedBy: GuildCharacterRef? = nil,
         roleOutcome: String? = nil,
         dmOutcome: String? = nil,
-        sheet: ApplicantSheet? = nil
+        sheet: ApplicantSheet? = nil,
+        messageCount: Int? = nil,
+        lastMessageFrom: String? = nil
     ) {
         self.id = id
         self.guildId = guildId
@@ -3686,6 +3692,8 @@ public struct GuildOfficerApplication: Codable, Sendable, Equatable {
         self.roleOutcome = roleOutcome
         self.dmOutcome = dmOutcome
         self.sheet = sheet
+        self.messageCount = messageCount
+        self.lastMessageFrom = lastMessageFrom
     }
 }
 

@@ -31,7 +31,6 @@
   import DecisionRow from './DecisionRow.svelte';
   import GuildViewHeader from './GuildViewHeader.svelte';
   import RecruitEdit from './RecruitEdit.svelte';
-  import ApplicationThread from '../applications/ApplicationThread.svelte';
 
   let { path, page: given }: { path: CharacterPath; page?: ApplicationsPage } = $props();
 
@@ -68,11 +67,6 @@
     });
   });
   const shortRows = $derived((gaps ?? []).filter((row) => row.gap > 0));
-  /** The applications whose message thread is open (read on open, never for every row at once). */
-  let openThreads = $state<readonly number[]>([]);
-  function toggleThread(id: number): void {
-    openThreads = openThreads.includes(id) ? openThreads.filter((open) => open !== id) : [...openThreads, id];
-  }
   const applying = (group: string): number =>
     (split?.pending ?? []).filter((app) => app.character.group === group).length;
 </script>
@@ -180,30 +174,12 @@
                 {gaps}
                 {median}
                 {application}
+                guildId={context.guild.id}
                 busy={p.busyId === application.id}
                 error={p.rowError?.id === application.id ? p.rowError.text : ''}
                 onVote={(vote) => void p.vote(application.id, vote)}
                 onDecide={(decision) => void p.decide(application.id, decision)}
               />
-              <div class="pb-2 pl-10">
-                <button
-                  type="button"
-                  class="text-muted hover:text-text text-[13px] underline-offset-2 hover:underline"
-                  aria-expanded={openThreads.includes(application.id)}
-                  onclick={() => toggleThread(application.id)}
-                  data-testid={`guild-application-thread-toggle-${application.id}`}
-                  >{openThreads.includes(application.id) ? 'Hide messages' : 'Messages'}</button
-                >
-                {#if openThreads.includes(application.id)}
-                  <div class="pt-2">
-                    <ApplicationThread
-                      guildId={context.guild.id}
-                      applicationId={application.id}
-                      testid={`guild-application-thread-${application.id}`}
-                    />
-                  </div>
-                {/if}
-              </div>
             {/each}
           </div>
         {/if}

@@ -55,17 +55,10 @@ describe('NavGuild', () => {
     expect(navGuildOf(null, null)).toBeNull();
   });
 
-  it('shows a member six pages without Settings, the guild door first', () => {
+  it('shows a member five pages without Settings, the guild door (Overview) first', () => {
     const doc = pages(MEMBER);
     expect(doc.querySelector('[data-testid="nav-guild-door"]')?.getAttribute('href')).toBe(GUILD);
-    expect(labels(doc)).toEqual([
-      'Overview',
-      'Raid nights',
-      'Roster',
-      'Applications',
-      'Loot council',
-      'Readiness',
-    ]);
+    expect(labels(doc)).toEqual(['Raids', 'Roster', 'Applications', 'Loot', 'Readiness']);
     expect(doc.querySelector('[data-guild-page="raids"]')?.getAttribute('href')).toBe(`${GUILD}#raids`);
   });
 
@@ -83,12 +76,24 @@ describe('NavGuild', () => {
     expect(labels(pages(OFFICER)).at(-1)).toBe('Settings');
   });
 
-  it('marks the row the current hash names', () => {
-    const doc = pages(MEMBER, GUILD, '#loot');
-    const current = [...doc.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent?.trim());
-    expect(current).toEqual(['Loot council']);
-    const overview = pages(MEMBER, GUILD, '');
-    expect(overview.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Overview');
+  const current = (doc: Document) =>
+    [...doc.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent?.trim());
+
+  it('marks the row the current hash names, and only that one', () => {
+    expect(current(pages(MEMBER, GUILD, '#loot'))).toEqual(['Loot']);
+    expect(current(pages(MEMBER, GUILD, ''))).toEqual(['Censored']);
+  });
+
+  it("marks Raids on a raid's own page and Support on a return from Checkout", () => {
+    expect(current(pages(MEMBER, `${GUILD}/raids/7`, ''))).toEqual(['Raids']);
+    const { body } = render(NavGuildPages, {
+      props: { view: MEMBER, pathname: GUILD, hash: '#support?thanks=1', supportOn: true },
+    });
+    expect(current(new JSDOM(body).window.document)).toEqual(['Support']);
+  });
+
+  it('marks Applications on its own route', () => {
+    expect(current(pages(OFFICER, `${GUILD}/applications`, ''))).toEqual(['Applications']);
   });
 
   it("reads the current character's guild, its crest and the officer capability", () => {

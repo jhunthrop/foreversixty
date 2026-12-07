@@ -56,7 +56,7 @@ Every gate found in the inventory goes:
 - `/premium` 301s to the guild support explainer.
 
 ### Left-nav shell
-As mocked: brand seal and Marcellus wordmark; character selector; search; doors Home, Best in slot, Guides, Tier list, Sim, Planner; a Logs group (Upload a log, Your reports, Rankings); a Guilds group (Recruiting guilds, Looking for guild, then the viewer's own guild with Raid nights, Roster, Applications, Loot council, Guild logs, Support); a supporter progress card for the viewer's guild; footer Get set up and Account. Icon-only rail from 1024 to 1279 px; phone top bar under 1024 px. Doors come from `web/src/lib/nav.ts`, one definition.
+As mocked: brand seal and Marcellus wordmark; character selector; search; doors Home, Best in slot, Guides, Tier list, Sim, Planner; a Logs group (Upload a log, Your reports, Rankings); a Guilds group (Recruiting guilds, Looking for guild, then the viewer's own guild, its name opening Overview, with Raids, Roster, Applications, Loot, Readiness, Support, and Analytics and Settings for officers; one name per page, the same as the guild page's tabs; Guild logs joins once the guild has a logs page); a supporter progress card for the viewer's guild; footer Get set up and Account. Icon-only rail from 1024 to 1279 px; phone top bar under 1024 px. Doors come from `web/src/lib/nav.ts`, one definition.
 
 ### Support levels and perks
 Every supporter, from the first boost:
@@ -77,7 +77,7 @@ Level III (10 boosts): crowned badge (`boost-3`) and lead card (`.ui-lead` with 
 - Applications gain a message thread between applicant and officers, mirrored to the recruiting Discord channel.
 - Live now: designed below, but deferred (owner 2026-12-06: leave it as mocked for now). Plan 5 ships Looking for guild without the strip or live markers.
 - Reply speed: median time from application to decision over 90 days, shown on the card.
-- Sign-ups gain Maybe: Going, Late, Bench, Maybe, Can't, on web, bot and addon.
+- Sign-ups gain Maybe: In, Late, Bench, Maybe, Out, on web, bot and addon (the shipped In and Out words stay). Maybe counts toward no confirmed total; the raid header lists it after Bench.
 
 ### Twitch and YouTube live status
 

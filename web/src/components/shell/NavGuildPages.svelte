@@ -6,7 +6,12 @@
   import type { Snippet } from 'svelte';
   import Icon from '../ui/Icon.svelte';
   import { UI_ICONS } from '../../lib/ui/ui-icons';
-  import { isGuildRowCurrent, navGuildRows, type NavGuildView } from '../../lib/shell/nav-guild';
+  import {
+    isGuildDoorCurrent,
+    isGuildRowCurrent,
+    navGuildRows,
+    type NavGuildView,
+  } from '../../lib/shell/nav-guild';
 
   let {
     view,
@@ -27,7 +32,12 @@
 </script>
 
 <div class="nav-guild" data-testid="nav-guild">
-  <a href={view.href} class="door" data-testid="nav-guild-door">
+  <a
+    href={view.href}
+    class="door"
+    aria-current={isGuildDoorCurrent(view, pathname, hash) ? 'page' : undefined}
+    data-testid="nav-guild-door"
+  >
     {#if view.crestUrl !== null}
       <img class="crest" src={view.crestUrl} width="22" height="22" alt="" />
     {:else}
