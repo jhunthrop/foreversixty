@@ -4,7 +4,7 @@
 // character. The character reaches /sim the way a cold visitor's does: the landing rail's link to
 // the published Fury set, the mock's spec at 60 with every slot filled. The session is
 // stubbed (one character, three saved sims, as the mock); the live result is that character's
-// server run, answered with the fixture itself (it ran on our servers, as the mock's label says).
+// run in this browser (the fixture build's engine).
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, type Page } from '@playwright/test';
@@ -32,7 +32,6 @@ const DERIVED_DIR = path.join(WEB_ROOT, 'test-results', 'sim-parity-data', BUILD
 
 /** The saved run the mocks draw, prerendered under FOREVER_DATA=fixture. */
 export const SAVED_SIM_PATH = '/sim/simfullfixt1';
-const SERVER_RUN_ID = 'parityrun001';
 /** The mocks' signed-in character (design/mocks/ws_sim.py `YOU`). */
 const MOCK_CHARACTER = 'Thandrel';
 
@@ -59,8 +58,8 @@ const HISTORY = [
   finished_at: row.created_at,
 }));
 
-/** A signed-in session (premium with `serverSims`, so the More settings sheet offers a server run). */
-export async function stubSession(page: Page, serverSims: boolean): Promise<void> {
+/** A signed-in session with the mock's saved sims. */
+export async function stubSession(page: Page): Promise<void> {
   const port = process.env.E2E_PORT ?? '4321';
   await page.context().addCookies([{ name: 'fs_csrf', value: 'token', url: `http://localhost:${port}` }]);
   await page.route('**/v1/me', (route) =>
@@ -72,11 +71,9 @@ export async function stubSession(page: Page, serverSims: boolean): Promise<void
           email: null,
           role: 'user',
           anonymize: false,
-          premium: serverSims,
         },
         characters: [],
         guilds: [],
-        entitlements: { server_sims: serverSims },
       }),
     ),
   );
@@ -92,23 +89,14 @@ export async function stubSession(page: Page, serverSims: boolean): Promise<void
  */
 /**
  * Waits until the first page has stored its /v1/me answer, so the character's page (the second
- * load) always reads it before paint: Base.astro's head script then sets data-server-sims for a
- * payer and the header hides its Premium door from that hint (data-premium-nav="hide"), as a
- * returning reader sees it. Without the wait the second load raced the store, and the chrome
- * capture flipped between "hide" and the after-paint "hold".
+ * load) always reads it before paint, as a returning reader sees it. Without the wait the second
+ * load raced the store, and the chrome capture flipped between the two paints.
  */
 async function settleCachedMe(page: Page): Promise<void> {
   await page.waitForFunction(() => {
     const key = document.querySelector<HTMLElement>('[data-me-storage-key]')?.dataset.meStorageKey;
     return key !== undefined && localStorage.getItem(key) !== null;
   });
-}
-
-export function readFixtureResult(): string {
-  return readFileSync(
-    path.join(import.meta.dirname, '..', '..', '..', 'src', 'fixtures', 'sim', 'result-full.json'),
-    'utf8',
-  );
 }
 
 async function openFuryWarrior(page: Page): Promise<void> {
@@ -130,21 +118,6 @@ async function openFuryWarrior(page: Page): Promise<void> {
   await expect(page.getByTestId('sim-run-button')).toBeEnabled({ timeout: 15_000 });
   // The Gear section's worn doll (SimGearSection on the shared frame; the list form under 423 px).
   await expect(page.getByTestId('sim-gear-doll')).toBeVisible();
-}
-
-/** The fixture's server run (src/fixtures/sim/result-full.json), or `result` in its place. */
-export async function stubServerRun(page: Page, result = readFixtureResult()): Promise<void> {
-  await page.route('**/v1/sims/run', (route) => route.fulfill(envelope({ sim_id: SERVER_RUN_ID })));
-  await page.route(`**/v1/sims/${SERVER_RUN_ID}/progress`, (route) =>
-    route.fulfill(envelope({ state: 'done', iterations_done: 10_000 })),
-  );
-  await page.route(`**/v1/sims/${SERVER_RUN_ID}`, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: `{"ok":true,"data":${result},"error":null,"request_id":"req-parity"}`,
-    }),
-  );
 }
 
 /** Every lazy section of a report drawn: scroll it all into view, then back to the top. */
@@ -197,8 +170,7 @@ export async function openSimState(page: Page, state: SimParityState): Promise<v
     await drawWholeReport(page);
     return;
   }
-  await stubSession(page, state === 'result');
-  if (state === 'result') await stubServerRun(page);
+  await stubSession(page);
   await openFuryWarrior(page);
   await expect(page.getByTestId('sim-history')).toBeVisible();
   if (state === 'result') {
@@ -206,10 +178,9 @@ export async function openSimState(page: Page, state: SimParityState): Promise<v
     // phone the run line folds behind "Change": open it first (a no-op at 1440).
     await openRunLine(page);
     await page.getByTestId('control-precision').selectOption('high', { force: true });
-    // A change folds the phone run line again: reopen it for More settings.
+    // A change folds the phone run line again: reopen it for Run.
     await openRunLine(page);
-    await page.getByTestId('sim-settings-more').click();
-    await page.getByTestId('sim-server-run').click();
+    await page.getByTestId('sim-run-button').click();
     await expect(page.getByTestId('sim-answer')).toHaveAttribute('data-state', 'result', { timeout: 15_000 });
     // A phone run left the run line open; a player reads the result under its one line.
     await closeRunLine(page);

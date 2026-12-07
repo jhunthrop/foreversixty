@@ -24,11 +24,10 @@ async function load(page: Page, route: string): Promise<void> {
   await page.getByTestId('sim-addon-input').fill(FURY);
   await page.getByTestId('sim-addon-load').click();
   await expect(page.getByTestId('sim-character')).toBeVisible();
-  // The header's character selector starts as a server-rendered link and swaps in its button
-  // once the island hydrates. Waiting for that swap here, rather than racing it, is what makes
-  // the hit-target check below deterministic: the link and the button are different elements,
-  // so which one the query meets would otherwise depend on timing.
-  await expect(page.getByTestId('character-selector')).toBeVisible();
+  // The nav's character selector starts as a server-rendered link and swaps in its button once
+  // the island hydrates (below 1024 inside the closed Menu sheet). Waiting for that swap here,
+  // rather than racing it, keeps the hit-target check below deterministic.
+  await expect(page.getByTestId('character-selector')).toBeAttached();
 }
 
 const ROUTES = ['/sim/gear', '/sim/talents', '/sim/drops', '/sim/weights'] as const;

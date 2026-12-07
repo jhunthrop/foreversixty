@@ -17,17 +17,6 @@ const envelope = (data: unknown) => ({
   body: JSON.stringify({ data, error: null }),
 });
 
-const ENTITLEMENTS = {
-  server_sims: true,
-  retention: false,
-  multi_compare: false,
-  history: false,
-  notifications: false,
-  officer_views: false,
-  roster_check: false,
-  supporter_mark: false,
-};
-
 const base = { engine_version: 'e', title: '', kind: 'run', lane: 'server', spec: 'mage-frost' };
 
 const RUNNING_WITH_ESTIMATE = {
@@ -82,22 +71,13 @@ interface Stub {
   rerunRequests: string[];
 }
 
-async function stubSignedIn(page: Page, server: boolean): Promise<void> {
+async function stubSignedIn(page: Page): Promise<void> {
   await page
     .context()
     .addCookies([
       { name: 'fs_csrf', value: 'token', url: `http://localhost:${process.env.E2E_PORT ?? '4321'}` },
     ]);
-  await page.route('**/v1/me', (route) =>
-    route.fulfill(
-      envelope({
-        user: { premium: server },
-        characters: [],
-        guilds: [],
-        entitlements: { ...ENTITLEMENTS, server_sims: server },
-      }),
-    ),
-  );
+  await page.route('**/v1/me', (route) => route.fulfill(envelope({ user: {}, characters: [], guilds: [] })));
 }
 
 async function stubServerRuns(page: Page, rows: unknown[], rerunStatus = 202): Promise<Stub> {
@@ -122,8 +102,8 @@ async function stubServerRuns(page: Page, rows: unknown[], rerunStatus = 202): P
   return stub;
 }
 
-test('a payer sees every row state with the spec words', async ({ page }) => {
-  await stubSignedIn(page, true);
+test('a member sees every row state with the spec words', async ({ page }) => {
+  await stubSignedIn(page);
   await stubServerRuns(page, [RUNNING_WITH_ESTIMATE, RUNNING_NO_ESTIMATE, DONE_UNSEEN, DONE_SEEN, FAILED]);
   await page.goto('/sim');
 
@@ -160,7 +140,7 @@ test('a payer sees every row state with the spec words', async ({ page }) => {
 });
 
 test('a failed run says why and offers no Run again: the web never starts a server run', async ({ page }) => {
-  await stubSignedIn(page, true);
+  await stubSignedIn(page);
   const stub = await stubServerRuns(page, [FAILED]);
   await page.goto('/sim');
 
@@ -170,8 +150,8 @@ test('a failed run says why and offers no Run again: the web never starts a serv
 });
 
 for (const route of ['/sim/simfixtureab', '/sim/specs']) {
-  test(`a payer on ${route} never reads the server list`, async ({ page }) => {
-    await stubSignedIn(page, true);
+  test(`a member on ${route} never reads the server list`, async ({ page }) => {
+    await stubSignedIn(page);
     const laneRequests: string[] = [];
     await stubServerRuns(page, [DONE_UNSEEN]);
     page.on('request', (request) => {
@@ -184,18 +164,8 @@ for (const route of ['/sim/simfixtureab', '/sim/specs']) {
   });
 }
 
-test('a free member sees no list, no heading and no empty state', async ({ page }) => {
-  await stubSignedIn(page, false);
-  await stubServerRuns(page, [DONE_UNSEEN]);
-  await page.goto('/sim');
-
-  await expect(page.getByTestId('sim-view')).toBeVisible();
-  await expect(page.locator('[data-testid^="server-run-"]')).toHaveCount(0);
-  await expect(page.getByText(serverRunsCopy.heading)).toHaveCount(0);
-});
-
-test('a payer with no runs and no saved sims sees Your sims\u2019 one empty line', async ({ page }) => {
-  await stubSignedIn(page, true);
+test('a member with no runs and no saved sims sees Your sims\u2019 one empty line', async ({ page }) => {
+  await stubSignedIn(page);
   await stubServerRuns(page, []);
   await page.goto('/sim');
 
@@ -204,7 +174,7 @@ test('a payer with no runs and no saved sims sees Your sims\u2019 one empty line
 });
 
 test('a run that finishes under a visible tab is marked seen at once', async ({ page }) => {
-  await stubSignedIn(page, true);
+  await stubSignedIn(page);
   const stub = await stubServerRuns(page, [RUNNING_WITH_ESTIMATE]);
   const seenCalls: string[] = [];
   await page.route('**/v1/sims/*/seen', (route) => {
@@ -228,9 +198,9 @@ for (const viewport of [
   { width: 390, height: 844 },
   { width: 1440, height: 900 },
 ]) {
-  test(`the hinted payer's list loads without layout shift at ${viewport.width}px`, async ({ page }) => {
+  test(`the hinted member's list loads without layout shift at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await stubSignedIn(page, true);
+    await stubSignedIn(page);
     await stubServerRuns(page, [RUNNING_WITH_ESTIMATE, DONE_UNSEEN, FAILED]);
     // The first visit stores the /v1/me snapshot and the list's height; the second is the hinted one.
     await page.goto('/sim');

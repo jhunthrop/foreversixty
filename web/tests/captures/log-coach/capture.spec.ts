@@ -60,28 +60,25 @@ const rowMock = (width: number): string => (width <= 390 ? 'log-coach-row-phone.
 
 // ---- A1-A3: the row strip -----------------------------------------------------------------------
 
-atWidths('A1 row strip, Premium owner', WIDTHS, async (page, width) => {
-  await signInAs(page, 'premium');
+atWidths('A1 row strip, owner', WIDTHS, async (page, width) => {
+  await signInAs(page, 'owner');
   await routeCoach(page, STATES['ready-model']);
   await openAt(page, ROWS_URL, width);
   await atRest(page);
-  await shoot(page, 'a1-row', 'premium', width, rowMock(width));
+  await shoot(page, 'a1-row', 'owner', width, rowMock(width));
 });
 
-const STRIP_STATES: [string, CoachStub, 'premium' | 'free'][] = [
-  ['free', STATES['teaser-several'], 'free'],
-  ['free-one', STATES['teaser-one'], 'free'],
-  ['free-no-first', STATES['teaser-no-first'], 'free'],
-  ['premium-no-first', STATES['raid-buffs-only'], 'premium'],
-  ['clean', STATES['no-findings'], 'premium'],
-  ['preparing', STATES.preparing, 'premium'],
-  ['error', STATES.error, 'premium'],
+const STRIP_STATES: [string, CoachStub][] = [
+  ['no-first', STATES['raid-buffs-only']],
+  ['clean', STATES['no-findings']],
+  ['preparing', STATES.preparing],
+  ['error', STATES.error],
 ];
 
 atWidths('A2 row strip states', PHONE_AND_DESKTOP, async (page, width) => {
-  for (const [name, stub, viewer] of STRIP_STATES) {
+  for (const [name, stub] of STRIP_STATES) {
     const fresh = await page.context().newPage();
-    await signInAs(fresh, viewer);
+    await signInAs(fresh, 'owner');
     await routeCoach(fresh, stub);
     await openAt(fresh, ROWS_URL, width);
     await atRest(fresh);
@@ -99,7 +96,7 @@ atWidths('A2 row strip states', PHONE_AND_DESKTOP, async (page, width) => {
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await signInAs(held, 'premium');
+  await signInAs(held, 'owner');
   await routeCoach(held, { ...STATES['ready-model'], gate });
   await openAt(held, ROWS_URL, width);
   await shoot(held, 'a2-strip', 'loading', width);
@@ -108,7 +105,7 @@ atWidths('A2 row strip states', PHONE_AND_DESKTOP, async (page, width) => {
 });
 
 atWidths('A2 row strip hover and focus-visible', [1440], async (page, width) => {
-  await signInAs(page, 'premium');
+  await signInAs(page, 'owner');
   await routeCoach(page, STATES['ready-model']);
   await openAt(page, ROWS_URL, width);
   const strip = page.getByTestId('coach-row-line');
@@ -141,7 +138,7 @@ atWidths('A3 officer on a member row, a stranger, signed out', PHONE_AND_DESKTOP
 // ---- A4-A6: the Coach tab -----------------------------------------------------------------------
 
 atWidths('A4 Coach tab, model review', WIDTHS, async (page, width) => {
-  await signInAs(page, 'premium');
+  await signInAs(page, 'owner');
   await routeCoach(page, STATES['ready-model']);
   await openAt(page, PANEL_URL(), width);
   await atRest(page);
@@ -158,7 +155,7 @@ async function yOf(page: Page, testId: string): Promise<number> {
 
 atWidths('A5 Coach tab, writing then swapped', [390, 1440], async (page, width) => {
   let ready = false;
-  await signInAs(page, 'premium');
+  await signInAs(page, 'owner');
   await routeCoach(
     page,
     writingThenModel(() => ready),
@@ -194,9 +191,6 @@ const PANEL_STATES: StateId[] = [
   'not-reviewable',
   'not-reviewable-short',
   'not-reviewable-spec',
-  'teaser-several',
-  'teaser-one',
-  'teaser-empty',
   'officer',
   'starter',
   'healer',
@@ -208,8 +202,7 @@ const PANEL_STATES: StateId[] = [
 atWidths('A6 Coach tab states', PHONE_AND_DESKTOP, async (page, width) => {
   for (const state of PANEL_STATES) {
     const fresh = await page.context().newPage();
-    const free = state.startsWith('teaser');
-    await signInAs(fresh, free ? 'free' : 'premium', state === 'healer' ? ['sunwick'] : ['baelgrim']);
+    await signInAs(fresh, 'owner', state === 'healer' ? ['sunwick'] : ['baelgrim']);
     await routeCoach(fresh, STATES[state]);
     await openAt(fresh, PANEL_URL(state === 'healer' ? GUID.sunwick : undefined), width);
     await atRest(fresh);
@@ -227,7 +220,7 @@ atWidths('A6 Coach tab states', PHONE_AND_DESKTOP, async (page, width) => {
   await openAt(signedOut, PANEL_URL(), width);
   await shoot(signedOut, 'a6-state', 'signed-out', width);
   const night = await page.context().newPage();
-  await signInAs(night, 'premium');
+  await signInAs(night, 'owner');
   await openAt(night, PANEL_URL().replace('fight=3', 'fight=0'), width);
   await shoot(night, 'a6-state', 'whole-night', width);
   const held = await page.context().newPage();
@@ -235,7 +228,7 @@ atWidths('A6 Coach tab states', PHONE_AND_DESKTOP, async (page, width) => {
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await signInAs(held, 'premium');
+  await signInAs(held, 'owner');
   await routeCoach(held, { ...STATES['ready-model'], gate });
   await openAt(held, PANEL_URL(), width);
   await shoot(held, 'a6-state', 'loading', width);
@@ -249,9 +242,9 @@ const ACCOUNT_STATES = Object.keys(RECENT) as AccountLineId[];
 atWidths('A8 account line, every state', PHONE_AND_DESKTOP, async (page, width) => {
   for (const id of ACCOUNT_STATES) {
     const fresh = await page.context().newPage();
-    await signInAs(fresh, RECENT[id].viewer);
+    await signInAs(fresh, 'owner');
     await routeAccountDevices(fresh);
-    await routeRecent(fresh, RECENT[id].recent);
+    await routeRecent(fresh, RECENT[id]);
     await openAt(fresh, '/account', width);
     await atRest(fresh);
     await shoot(
@@ -270,9 +263,9 @@ atWidths('A8 account line, loading', PHONE_AND_DESKTOP, async (page, width) => {
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await signInAs(page, 'premium');
+  await signInAs(page, 'owner');
   await routeAccountDevices(page);
-  await routeRecent(page, RECENT.premium.recent, gate);
+  await routeRecent(page, RECENT.several, gate);
   await openAt(page, '/account', width);
   await shoot(page, 'a8-account', 'loading', width);
   release();
@@ -282,7 +275,7 @@ atWidths('A8 account line, loading', PHONE_AND_DESKTOP, async (page, width) => {
 
 const HISTORY_WIDTHS = [390, 1440, 2000] as const;
 
-/** The Premium owner of the fixture character, with the history route answering `history`. */
+/** The owner of the fixture character, with the history route answering `history`. */
 async function openHistory(page: Page, history: HistoryStub, width: number): Promise<void> {
   await plantSessionHint(page);
   const me = ownerMeAnswer();
@@ -349,20 +342,13 @@ atWidths('privacy page, Log coach section', PHONE_AND_DESKTOP, async (page, widt
 // ---- 360 wide: the strip, the account line and the phone fold (spec 1 and 9) ---------------------
 
 atWidths('360: the strip, the account line, and the tab right after it opens', [360], async (page, width) => {
-  await signInAs(page, 'premium');
+  await signInAs(page, 'owner');
   await routeCoach(page, STATES['ready-model']);
   await routeAccountDevices(page);
-  await routeRecent(page, RECENT.premium.recent);
+  await routeRecent(page, RECENT.several);
   await openAt(page, ROWS_URL, width);
   await atRest(page);
-  await shoot(page, 'a1-row', 'premium', width);
-  const account = await page.context().newPage();
-  await signInAs(account, 'free');
-  await routeAccountDevices(account);
-  await routeRecent(account, RECENT.free.recent);
-  await openAt(account, '/account', width);
-  await shoot(account, 'a8-account', 'free', width);
-  await account.close();
+  await shoot(page, 'a1-row', 'owner', width);
   await page.setViewportSize({ width, height: 640 });
   await page.getByTestId('coach-row-line').click();
   await page.getByTestId('coach-fix-first').waitFor();
@@ -374,7 +360,7 @@ atWidths('360: the strip, the account line, and the tab right after it opens', [
 // ---- A3: the More menu, by viewer ----------------------------------------------------------------
 
 atWidths('A3 More menu open: owner, stranger, signed out', [1440], async (page, width) => {
-  for (const kind of ['premium', 'stranger', 'signedOut'] as const) {
+  for (const kind of ['owner', 'stranger', 'signedOut'] as const) {
     const fresh = await page.context().newPage();
     await signInAs(fresh, kind);
     await routeCoach(fresh, STATES['ready-model']);
@@ -398,21 +384,21 @@ atWidths('A7 layout-shift log for the strip, the panel and the swap', [1280], as
     log[name] = { shifts, sum: sumShifts(shifts) };
     await fresh.close();
   };
-  await record('A1 strip (Damage Done, Premium owner)', async (p) => {
-    await signInAs(p, 'premium');
+  await record('A1 strip (Damage Done, owner)', async (p) => {
+    await signInAs(p, 'owner');
     await routeCoach(p, STATES['ready-model']);
     await openAt(p, ROWS_URL, width);
     await p.getByTestId('coach-row-line').waitFor();
   });
   await record('A4 panel (model review)', async (p) => {
-    await signInAs(p, 'premium');
+    await signInAs(p, 'owner');
     await routeCoach(p, STATES['ready-model']);
     await openAt(p, PANEL_URL(), width);
     await p.getByTestId('coach-fix-first').waitFor();
   });
   await record('A5 writing then swapped', async (p) => {
     let ready = false;
-    await signInAs(p, 'premium');
+    await signInAs(p, 'owner');
     await routeCoach(
       p,
       writingThenModel(() => ready),
@@ -422,10 +408,10 @@ atWidths('A7 layout-shift log for the strip, the panel and the swap', [1280], as
     ready = true;
     await p.getByTestId('coach-title').filter({ hasText: 'coach' }).waitFor({ timeout: POLL_WAIT_MS });
   });
-  await record('A8 account line (Premium)', async (p) => {
-    await signInAs(p, 'premium');
+  await record('A8 account line', async (p) => {
+    await signInAs(p, 'owner');
     await routeAccountDevices(p);
-    await routeRecent(p, RECENT.premium.recent);
+    await routeRecent(p, RECENT.several);
     await openAt(p, '/account', width);
     await p.getByTestId('coach-last-raid').and(p.locator('[data-state="ready"]')).waitFor();
   });
@@ -439,23 +425,16 @@ atWidths('A7 layout-shift log for the strip, the panel and the swap', [1280], as
 // ---- A9: keyboard run ---------------------------------------------------------------------------
 
 atWidths('A9 keyboard: row to strip to panel heading, focus rings', [1440], async (page, width) => {
-  await signInAs(page, 'free');
-  await routeCoach(page, STATES['teaser-several']);
-  await openAt(page, ROWS_URL, width);
-  await page.getByTestId('coach-row-open').focus();
-  await shoot(page, 'a9-keyboard', 'strip-focus', width);
-  await page.keyboard.press('Tab');
-  await shoot(page, 'a9-keyboard', 'premium-link-focus', width);
-  const premium = await page.context().newPage();
-  await signInAs(premium, 'premium');
-  await routeCoach(premium, STATES['ready-model']);
-  await openAt(premium, ROWS_URL, width);
-  await premium.getByTestId('coach-row-line').focus();
-  await premium.keyboard.press('Enter');
-  await settle(premium);
-  await shoot(premium, 'a9-keyboard', 'heading-focus', width);
-  await premium.getByTestId('coach-chips').first().locator('a').first().focus();
-  await shoot(premium, 'a9-keyboard', 'chip-focus', width);
+  const owner = await page.context().newPage();
+  await signInAs(owner, 'owner');
+  await routeCoach(owner, STATES['ready-model']);
+  await openAt(owner, ROWS_URL, width);
+  await owner.getByTestId('coach-row-line').focus();
+  await owner.keyboard.press('Enter');
+  await settle(owner);
+  await shoot(owner, 'a9-keyboard', 'heading-focus', width);
+  await owner.getByTestId('coach-chips').first().locator('a').first().focus();
+  await shoot(owner, 'a9-keyboard', 'chip-focus', width);
 });
 
 // ---- A11: Discord, rendered from the real handlers' payloads ------------------------------------

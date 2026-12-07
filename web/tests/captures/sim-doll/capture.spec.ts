@@ -5,14 +5,12 @@
 // the character lane's own captures). Not a test of behaviour. Built with
 // FOREVER_DATA=real so the sim doll carries a full set; run from web/ against a served copy of dist
 // (see the config). CAPTURE_ONLY=sim-gear (comma list) narrows the shots. sim-gear is a browser run
-// (this box's wasm carries no stats sheet); sim-result is the parity fixture's server run answering
-// for the same set, with one.
+// (this box's wasm carries no stats sheet). The sim-result shot (a server run) went with the web's
+// server runs (2026-12-06: sims run in the browser).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { openRunLine } from '../../e2e/support/sim-page';
-import { readFixtureResult, stubServerRun, stubSession } from '../../e2e/support/sim-parity';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(HERE, '../../../../design/reviews/2026-11-11-sim-doll/after');
@@ -100,29 +98,6 @@ async function openSimLanding(page: Page): Promise<void> {
   ).toBeVisible();
 }
 
-/** The same character after a server run: the parity fixture's result (its stats sheet and measured
- *  misses) answering for this set, so every state wears the one set. */
-async function openSimResult(page: Page): Promise<void> {
-  const result = JSON.parse(readFixtureResult()) as {
-    request: { character: { name: string; gear: unknown[] } };
-  };
-  result.request.character.name = 'Thandrel';
-  result.request.character.gear = SET.map(([slot, item_id, enchant]) => ({
-    slot,
-    item_id,
-    ...(enchant ? { enchant } : {}),
-  }));
-  await stubSession(page, true);
-  await stubServerRun(page, JSON.stringify(result));
-  await openSimLanding(page);
-  await openRunLine(page);
-  await page.getByTestId('sim-settings-more').click();
-  await page.getByTestId('sim-server-run').click();
-  await expect(page.getByTestId('sim-answer')).toHaveAttribute('data-state', 'result', { timeout: 30_000 });
-  await page.getByTestId('sim-section-gear').scrollIntoViewIfNeeded();
-  await expect(page.getByTestId('sim-final-stats')).toBeVisible({ timeout: 30_000 });
-}
-
 async function openBis(page: Page): Promise<void> {
   await page.goto('/bis/warrior/fury/60');
   await expect(page.getByTestId('paperdoll-frame-slot-head')).toBeVisible({ timeout: 30_000 });
@@ -131,7 +106,6 @@ async function openBis(page: Page): Promise<void> {
 const SHOTS = [
   { id: 'sim-gear', open: openSimGear, testid: 'sim-gear-card', widths: WIDTHS },
   { id: 'sim-landing', open: openSimLanding, testid: 'sim-gear-card', widths: WIDTHS },
-  { id: 'sim-result', open: openSimResult, testid: 'sim-gear-card', widths: WIDTHS },
   { id: 'bis-doll', open: openBis, testid: 'bis-page', widths: DESKTOP },
 ] as const;
 

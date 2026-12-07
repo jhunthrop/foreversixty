@@ -191,9 +191,22 @@ const OWN = {
   sunwick: { key: KEY.sunwick, region: 'us', ruleset: 'hardcore', name: 'Sunwick', class: 'Priest' },
 };
 
+/** The officer's verified officer rank in a guild: what makes a viewer an officer to the coach
+ *  (lib/coach/viewer.ts), with no character of their own in the log. */
+const OFFICER_GUILD: Me['guilds'][number] = {
+  id: 1,
+  region: 'us',
+  ruleset: 'hardcore',
+  name: 'OLYMPUS XXVII',
+  rank: 'officer',
+  verified: true,
+  verified_count: 12,
+};
+
 function meFor(kind: Exclude<ViewerKind, 'signedOut'>, owned: readonly (keyof typeof OWN)[]): Me {
   const characters = kind === 'officer' || kind === 'stranger' ? [] : owned.map((own) => OWN[own]);
-  return { ...meAddonFixture, characters: characters as unknown as Me['characters'] };
+  const guilds = kind === 'officer' ? [OFFICER_GUILD] : meAddonFixture.guilds;
+  return { ...meAddonFixture, characters: characters as unknown as Me['characters'], guilds };
 }
 
 /** Signs the visitor in as `kind` (the cookie hint plus `/v1/me`) and serves the Onyxia pull. */

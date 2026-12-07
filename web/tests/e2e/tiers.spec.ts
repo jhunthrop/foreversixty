@@ -14,6 +14,7 @@ import {
   type TierRole,
 } from './support/tier-list';
 import { bisBand } from './support/bis-file';
+import { openPhoneNav } from './support/shell';
 
 /** The catalogue's full spec name (web/src/data/specs.json), which every tier row links by. */
 const SPEC_NAMES = new Map(
@@ -456,13 +457,12 @@ test('keyboard: arrows choose the faction and the role, and a row link shows a f
 
 test('Tier list is a door of its own and current, not Logs', async ({ page }) => {
   await page.goto('/tiers');
+  await openPhoneNav(page);
   const nav = page.getByTestId('primary-nav');
-  const tiers = nav.locator('a.site-door[data-door="tier-list"]');
+  const tiers = nav.getByRole('link', { name: 'Tier list', exact: true });
   await expect(tiers).toHaveAttribute('aria-current', 'page');
   await expect(tiers).toHaveAttribute('href', '/tiers');
-  await expect(nav.locator('a.site-door[data-door="logs"]')).not.toHaveAttribute('aria-current', 'page');
-  const logs = await page.locator('#site-panel-logs a.site-panel-row').allTextContents();
-  expect(logs.some((row) => row.trim().toLowerCase().startsWith('tier list'))).toBe(false);
+  await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1);
 });
 
 test('the BiS index links to the tier list', async ({ page }) => {

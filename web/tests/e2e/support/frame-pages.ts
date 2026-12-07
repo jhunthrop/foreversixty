@@ -26,6 +26,7 @@ import { openSimState, openToolState } from './sim-parity';
 import { openTiersState } from './tiers-parity';
 import { PANEL_URL, STATES, routeCoach, signInAs } from './coach-stubs';
 import { gotoHydrated } from './hydrated';
+import { SHELL_PAGE_ID } from '../../../src/lib/shell/config';
 
 export interface FramePage {
   /** A short name: the capture's file name and the test's title. */
@@ -125,16 +126,17 @@ export interface Edges {
   right: number;
 }
 
-/** The frame as the page draws it: the header bar's edges and the content box of every visible
- *  `.page-column` (the page head band, the page body and the footer each open one). */
+/** The frame as the page draws it: the page column's edges beside the side nav (SHELL_PAGE_ID)
+ *  and the content box of every visible `.page-column` (the page head band, the page body and the
+ *  footer each open one). */
 export interface FrameMeasure {
-  header: Edges;
+  page: Edges;
   columns: readonly (Edges & { where: string })[];
 }
 
 export async function measureFrame(page: Page): Promise<FrameMeasure> {
-  return page.evaluate(() => {
-    const bar = document.querySelector('.site-header')!.getBoundingClientRect();
+  return page.evaluate((pageId) => {
+    const shell = document.getElementById(pageId)!.getBoundingClientRect();
     const columns = Array.from(document.querySelectorAll<HTMLElement>('.page-column'))
       .filter((el) => el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility !== 'hidden')
       .map((el) => {
@@ -151,6 +153,6 @@ export async function measureFrame(page: Page): Promise<FrameMeasure> {
           right: Math.round(box.right - parseFloat(style.paddingRight)),
         };
       });
-    return { header: { left: Math.round(bar.left), right: Math.round(bar.right) }, columns };
-  });
+    return { page: { left: Math.round(shell.left), right: Math.round(shell.right) }, columns };
+  }, SHELL_PAGE_ID);
 }
