@@ -5,7 +5,15 @@
   import { tabIdOfHash } from '../../lib/guild/raids-hash';
 
   export type GuildTabId =
-    'overview' | 'roster' | 'raids' | 'progression' | 'readiness' | 'loot' | 'analytics' | 'support' | 'settings';
+    | 'overview'
+    | 'roster'
+    | 'raids'
+    | 'progression'
+    | 'readiness'
+    | 'loot'
+    | 'analytics'
+    | 'support'
+    | 'settings';
 
   export const GUILD_TABS: { id: GuildTabId; label: string }[] = [
     { id: 'overview', label: 'Overview' },

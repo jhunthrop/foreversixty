@@ -69,7 +69,15 @@ export const NAV_FOOTER: readonly NavDoor[] = [
 /** The viewer's guild's sub-pages under its name in the nav. Support shows only where the
  *  deployment offers it (NavGuild reads the guild's support first). */
 export type GuildPageId =
-  'overview' | 'raids' | 'roster' | 'applications' | 'loot' | 'readiness' | 'analytics' | 'support' | 'settings';
+  | 'overview'
+  | 'raids'
+  | 'roster'
+  | 'applications'
+  | 'loot'
+  | 'readiness'
+  | 'analytics'
+  | 'support'
+  | 'settings';
 
 export interface GuildPage {
   readonly id: GuildPageId;

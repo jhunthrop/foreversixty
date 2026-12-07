@@ -10,7 +10,8 @@ export const NAV_WIRED_ATTRIBUTE = 'data-header-wired';
 export function wireNav(): void {
   const nav = document.querySelector<HTMLElement>('[data-site-nav]');
   if (nav === null) return;
-  for (const form of nav.querySelectorAll<HTMLFormElement>('form[data-character-search]')) wireLookupForm(form);
+  for (const form of nav.querySelectorAll<HTMLFormElement>('form[data-character-search]'))
+    wireLookupForm(form);
   const input = nav.querySelector<HTMLInputElement>('form[data-character-search] input[name="name"]');
   // "/" outside a text field focuses the home page's own box where there is one, else the
   // nav's (opening the phone sheet first below 1024).

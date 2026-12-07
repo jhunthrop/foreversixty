@@ -9,7 +9,10 @@ async function renderDoc(path: string): Promise<Document> {
   const container = await AstroContainer.create();
   const html = await container.renderToString(SideNav, {
     props: { path },
-    slots: { session: '<div data-testid="slot-session"></div>', guild: '<div data-testid="slot-guild"></div>' },
+    slots: {
+      session: '<div data-testid="slot-session"></div>',
+      guild: '<div data-testid="slot-guild"></div>',
+    },
   });
   return new JSDOM(html).window.document;
 }
@@ -30,7 +33,10 @@ describe('SideNav', () => {
     const groups = [...doc.querySelectorAll('#primary-nav .grp')];
     expect(groups.map((g) => g.getAttribute('data-section'))).toEqual(NAV_SECTIONS.map((s) => s.id));
     expect(groups.map((g) => text(g.querySelector('.grp-h')))).toEqual([undefined, 'Logs', 'Guilds']);
-    const doors = [...doc.querySelectorAll('#primary-nav a.door')].map((a) => [text(a), a.getAttribute('href')]);
+    const doors = [...doc.querySelectorAll('#primary-nav a.door')].map((a) => [
+      text(a),
+      a.getAttribute('href'),
+    ]);
     expect(doors).toEqual(NAV_SECTIONS.flatMap((s) => s.doors.map((d) => [d.label, d.href])));
   });
 
