@@ -26,10 +26,11 @@ const (
 	recruitDefaultLanguage = "en"
 )
 
-// RecruitPlayStyles and RecruitLootRules are the values the 0112 checks allow.
+// RecruitPlayStyles and RecruitLootRules are the values the 0114 and 0118 checks allow. GDKP is
+// not offered: Blizzard bans GDKP runs in Classic, and the directory never advertises one.
 var (
 	RecruitPlayStyles = []string{"casual", "semi_hardcore", "hardcore"}
-	RecruitLootRules  = []string{"loot_council", "dkp", "epgp", "soft_reserve", "gdkp", "master_loot"}
+	RecruitLootRules  = []string{"loot_council", "dkp", "epgp", "soft_reserve", "master_loot"}
 )
 
 var languageCode = regexp.MustCompile(`^[a-z]{2}$`)

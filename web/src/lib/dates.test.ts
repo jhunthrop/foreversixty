@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
+  wallClock,
+  wallClockRange,
   compactAgo,
   dateOnlyWord,
   dayWord,
@@ -240,5 +242,23 @@ describe('compactAgo', () => {
   it('reads a timestamp ahead of the clock as just now, and an invalid one as nothing', () => {
     expect(compactAgo(new Date(now.getTime() + 60_000), now)).toBe('just now');
     expect(compactAgo(new Date('nope'), now)).toBe('');
+  });
+});
+
+describe('wallClock', () => {
+  it('writes a schedule hour in the viewer hour cycle', () => {
+    expect(wallClock('19:30', 'en-US')).toBe('7:30 pm');
+    expect(wallClock('20:00', 'en-US')).toBe('8 pm');
+    expect(wallClock('00:00', 'en-US')).toBe('12 am');
+    expect(wallClock('19:30', 'en-GB')).toBe('19:30');
+    expect(wallClock('7pm', 'en-US')).toBe('');
+  });
+
+  it('names the shared half of a span once', () => {
+    expect(wallClockRange('19:30', '23:00', 'en-US')).toBe('7:30 to 11 pm');
+    expect(wallClockRange('11:00', '14:00', 'en-US')).toBe('11 am to 2 pm');
+    expect(wallClockRange('22:00', '01:00', 'en-US')).toBe('10 pm to 1 am');
+    expect(wallClockRange('19:30', '23:00', 'en-GB')).toBe('19:30 to 23:00');
+    expect(wallClockRange('19:30', '', 'en-US')).toBe('');
   });
 });

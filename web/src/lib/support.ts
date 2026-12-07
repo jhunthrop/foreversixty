@@ -76,9 +76,12 @@ export function formatPrice(cents: number): string {
   return Number.isInteger(dollars) ? `$${dollars}` : `$${dollars.toFixed(2)}`;
 }
 
-/** A level's line: "3 boosts · $10.50 a month in total". */
-export function levelPriceLine(threshold: SupportThreshold): string {
-  return `${counted(threshold.boosts, 'boost')} · ${formatPrice(threshold.boosts * SUPPORT.priceCents)} a month in total`;
+/** A level's price as two lines that never break mid phrase: "3 boosts" over "$10.50 a month". */
+export function levelPriceLines(threshold: SupportThreshold): readonly [string, string] {
+  return [
+    counted(threshold.boosts, 'boost'),
+    `${formatPrice(threshold.boosts * SUPPORT.priceCents)} a month`,
+  ];
 }
 
 /** "4 more for level III", or "" at the top level. */

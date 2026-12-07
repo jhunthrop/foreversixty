@@ -1,13 +1,13 @@
 <!-- web/src/components/support/SupportLevels.svelte -->
 <!-- The Support tab's "Guild levels" panel (mock design/mocks/leftnav, `.levels`): one column a level,
-     its painted badge, its boosts and monthly total, Unlocked or how many boosts to go, and its perks
-     from data/support.json. The guild's current level wears the selected tint; perks not yet reached
-     read muted. Each level keeps everything before it. Utilities only: the tab is a lazy chunk. -->
+     its painted badge, its boosts over its monthly total (two lines, never broken mid phrase),
+     Unlocked or how many boosts to go, and its perks from data/support.json as plain lines. The tag
+     carries the state, so no perk wears a check mark (persona gate 2026-12-06): perks not yet
+     reached read muted. The guild's current level wears the selected tint. Each level keeps
+     everything before it. Utilities only: the tab is a lazy chunk. -->
 <script lang="ts">
-  import Icon from '../ui/Icon.svelte';
   import Tag from '../ui/Tag.svelte';
-  import { UI_ICONS } from '../../lib/ui/ui-icons';
-  import { levelNumeral, levelPriceLine, SUPPORT } from '../../lib/support';
+  import { levelNumeral, levelPriceLines, SUPPORT } from '../../lib/support';
   import SupportBadge from './SupportBadge.svelte';
 
   let {
@@ -25,6 +25,7 @@
 <div class="grid grid-cols-1 min-[1100px]:grid-cols-3" data-testid="support-levels">
   {#each SUPPORT.levels as threshold (threshold.level)}
     {@const unlocked = !showState || level >= threshold.level}
+    {@const [boostsLine, priceLine] = levelPriceLines(threshold)}
     <div
       class={[
         'border-line-soft flex flex-col gap-3 border-b p-5 last:border-b-0',
@@ -39,7 +40,10 @@
           <h3 class="text-strong m-0 text-[16px] leading-5 font-bold">
             Level {levelNumeral(threshold.level)}
           </h3>
-          <div class="text-muted text-[13px]">{levelPriceLine(threshold)}</div>
+          <div class="text-muted flex flex-col text-[13px] leading-[18px]" data-testid="support-level-price">
+            <span class="whitespace-nowrap">{boostsLine}</span>
+            <span class="whitespace-nowrap">{priceLine}</span>
+          </div>
           {#if showState}
             {#if unlocked}<Tag tone="success">Unlocked</Tag>{:else}<Tag tone="gold"
                 >{threshold.boosts - boosts} to go</Tag
@@ -47,13 +51,14 @@
           {/if}
         </div>
       </div>
-      <ul class="m-0 flex list-none flex-col gap-[9px] p-0 text-[14px]">
+      <ul
+        class={[
+          'm-0 flex list-none flex-col gap-[9px] p-0 text-[14px] leading-5',
+          unlocked ? 'text-text' : 'text-muted',
+        ]}
+      >
         {#each SUPPORT.perks[String(threshold.level)] ?? [] as perk (perk)}
-          <li class="flex items-start gap-[9px]" class:text-muted={!unlocked}>
-            <span class={unlocked ? 'text-gain mt-[3px]' : 'mt-[3px] opacity-40'}
-              ><Icon icon={UI_ICONS.check} size={16} /></span
-            >{perk}
-          </li>
+          <li>{perk}</li>
         {/each}
       </ul>
     </div>

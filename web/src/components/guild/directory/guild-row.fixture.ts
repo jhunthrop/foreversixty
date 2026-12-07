@@ -24,6 +24,9 @@ export function guildRow(over: Partial<DirectoryGuild> = {}): DirectoryGuild {
     path: '/guild/us/normal/ember-covenant',
     header_url: null,
     updated_at: null,
+    reply_hours: null,
+    bosses_down: 0,
+    bosses_total: 10,
     ...over,
   };
 }

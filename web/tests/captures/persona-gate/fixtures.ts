@@ -149,6 +149,9 @@ function row(seed: RowSeed): DirectoryGuild {
     members: 40,
     header_url: null,
     updated_at: '2026-12-05T18:00:00Z',
+    reply_hours: 40,
+    bosses_down: 0,
+    bosses_total: 10,
     ...seed,
   };
 }
@@ -265,12 +268,13 @@ const REST: DirectoryGuild[] = [
 ];
 
 export function directory(): Directory {
-  return { guilds: [...LEVEL_III, ...REST], featured: LEVEL_III, total: LEVEL_III.length + REST.length, page: 1 };
+  // The API leaves the Featured guilds out of the ranked list; the total counts each guild once.
+  return { guilds: REST, featured: LEVEL_III, total: LEVEL_III.length + REST.length, page: 1 };
 }
 
-/** The home page's Featured places: level II and III guilds. */
+/** The home page's Featured guilds: three, one row from 1024 px. */
 export function featuredGuilds(): DirectoryGuild[] {
-  return [...LEVEL_III, ...REST.slice(0, 1)];
+  return LEVEL_III;
 }
 
 // ---- looking for guild --------------------------------------------------------------------

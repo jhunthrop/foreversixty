@@ -55,21 +55,28 @@ func TestDirectoryRanksByLevelThenMatchThenRecency(t *testing.T) {
 	openGuild(t, h, "Misses Friday", 2, `[]`, `[{"day":2,"start":"01:00","end":"03:00"}]`, 1)
 
 	d := directoryOf(t, h, "days=5&after=19:00&tz=America/Chicago&page=1")
-	want := []string{"Level Three", "Level One", "Plain Old Fits", "Plain New"}
-	if got := names(d.Guilds); len(got) != len(want) || got[0] != want[0] || got[1] != want[1] || got[2] != want[2] || got[3] != want[3] {
+	// Level Three is Featured, so the ranked list leaves it out; the total counts it once.
+	want := []string{"Level One", "Plain Old Fits", "Plain New"}
+	if got := names(d.Guilds); len(got) != len(want) || got[0] != want[0] || got[1] != want[1] || got[2] != want[2] {
 		t.Fatalf("order = %v, want %v", got, want)
+	}
+	if got := names(d.Featured); len(got) != 1 || got[0] != "Level Three" {
+		t.Fatalf("featured = %v", got)
 	}
 	if d.Total != 4 || d.Page != 1 {
 		t.Fatalf("total %d page %d", d.Total, d.Page)
 	}
-	top := d.Guilds[0]
+	top := d.Featured[0]
 	if len(top.ScheduleLocal) != 1 || top.ScheduleLocal[0] != (RecruitSlot{Day: 5, Start: "19:30", End: "22:00"}) || !top.Matched {
 		t.Fatalf("local schedule = %+v", top)
 	}
-	if d.Guilds[3].Matched {
+	if top.BossesTotal != len(lootBosses) || top.BossesDown != 0 {
+		t.Fatalf("progress = %d/%d", top.BossesDown, top.BossesTotal)
+	}
+	if d.Guilds[2].Matched {
 		t.Fatal("a guild with no schedule reads as matched")
 	}
-	if paged := directoryOf(t, h, "page=2&limit=3"); len(paged.Guilds) != 2 || paged.Total != 5 {
+	if paged := directoryOf(t, h, "page=2&limit=3"); len(paged.Guilds) != 1 || paged.Total != 5 {
 		t.Fatalf("page 2 = %v of %d", names(paged.Guilds), paged.Total)
 	}
 }
@@ -110,6 +117,17 @@ func TestDirectoryFeatured(t *testing.T) {
 	}
 	if len(d.Featured) != 3 {
 		t.Fatalf("featured = %v", names(d.Featured))
+	}
+	// No guild shows twice: the ranked list is the matches the row did not take.
+	if len(d.Guilds) != 2 || d.Total != 5 {
+		t.Fatalf("ranked = %v of %d", names(d.Guilds), d.Total)
+	}
+	for _, g := range d.Guilds {
+		for _, f := range d.Featured {
+			if g.GuildID == f.GuildID {
+				t.Fatalf("%s is both Featured and ranked", g.Name)
+			}
+		}
 	}
 	for _, f := range d.Featured {
 		if f.Level != 3 || f.Name == "Three Misses" {

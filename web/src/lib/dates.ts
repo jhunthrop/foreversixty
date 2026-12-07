@@ -374,15 +374,44 @@ export interface ClockOptions {
 export function clock(d: Date, zone: string = viewerZone(), options: ClockOptions = {}): string {
   if (Number.isNaN(d.getTime())) return '';
   const { hour, minute } = zoned(d, zone);
-  const mm = String(minute).padStart(2, '0');
   // Every zone's offset is whole minutes, so the second is the instant's own.
   const ss = options.seconds === true ? `:${String(d.getUTCSeconds()).padStart(2, '0')}` : '';
-  if (!usesTwelveHourClock(options.locale ?? viewerLocale())) {
-    return `${String(hour).padStart(2, '0')}:${mm}${ss}`;
-  }
+  return hourMinute(hour, minute, ss, options.locale ?? viewerLocale());
+}
+
+/** An hour and minute in the locale's hour cycle (`clock`'s one rule). */
+function hourMinute(hour: number, minute: number, ss: string, locale: string): string {
+  const mm = String(minute).padStart(2, '0');
+  if (!usesTwelveHourClock(locale)) return `${String(hour).padStart(2, '0')}:${mm}${ss}`;
   const twelve = hour % 12 === 0 ? 12 : hour % 12;
   const minutes = ss !== '' || minute !== 0 ? `:${mm}${ss}` : '';
   return `${twelve}${minutes} ${hour < 12 ? 'am' : 'pm'}`;
+}
+
+/**
+ * A wall-clock "HH:MM" (a recruiting schedule's or a listing's hours, already in the viewer's zone)
+ * in the viewer's hour cycle, as `clock` writes an instant: `7:30 pm` or `19:30`. Anything that is
+ * not "HH:MM" renders as nothing.
+ */
+export function wallClock(hhmm: string, locale: string = viewerLocale()): string {
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(hhmm);
+  if (match === null) return '';
+  return hourMinute(Number(match[1]), Number(match[2]), '', locale);
+}
+
+/**
+ * A wall-clock span in the viewer's hour cycle, the shared half named once where both fall on the
+ * same side of noon: `7:30 to 11 pm`, `11 am to 2 pm`, `19:30 to 23:00`. Nothing when either end
+ * cannot be read.
+ */
+export function wallClockRange(start: string, end: string, locale: string = viewerLocale()): string {
+  const from = wallClock(start, locale);
+  const to = wallClock(end, locale);
+  if (from === '' || to === '') return '';
+  const half = / (am|pm)$/;
+  const fromHalf = half.exec(from)?.[1];
+  const sameHalf = fromHalf !== undefined && fromHalf === half.exec(to)?.[1];
+  return `${sameHalf ? from.replace(half, '') : from} to ${to}`;
 }
 
 /** "9 Dec" on the zone's calendar. An unreadable date renders as nothing. */

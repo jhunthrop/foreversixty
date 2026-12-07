@@ -39,7 +39,7 @@ describe('PlayerCard', () => {
     expect(body).toContain('/character/us/normal/solenne');
     expect(body).toContain('Solenne');
     expect(body).toContain('Holy Priest · Level 60 · Healer');
-    expect(body).toContain('Can raid Wed and Thu at 20:00 your time');
+    expect(body).toMatch(/Can raid Wed and Thu, (8 to 11 pm|20:00 to 23:00) your time/);
     expect(body).toContain('Raided Onyxia every week on my last server.');
     expect(body).toContain('Semi-hardcore');
     expect(body).toContain('Active today');

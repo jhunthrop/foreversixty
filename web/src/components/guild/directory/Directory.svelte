@@ -1,15 +1,23 @@
 <!-- web/src/components/guild/directory/Directory.svelte -->
-<!-- Recruiting guilds (plan 2026-12-06-recruiting-guilds, task 3; design/mocks/leftnav): the
-     filters in a left column from 1280 px and stacked above the results under it, the count, the
-     Featured row, the cards ranked by support level, then fit, then recency, and paging at the
-     bottom. The filters live in the page URL, so a filtered list is a link; the viewer's zone rides
+<!-- Recruiting guilds (plan 2026-12-06-recruiting-guilds, task 3; persona gate 2026-12-06): the
+     answer first. The count, then the Featured row as its own row of up to 3 (it scrolls sideways
+     where 3 do not fit, never 2 + 1), then the ranked cards with the filters at the top of a 340 px
+     rail from 1024 px and the page's own side panels (`aside`) under them. Below 1024 the filters
+     sit behind one "Filters · n" button that opens the shared Sheet, and the side panels follow the
+     results. The Featured guilds are not repeated in the ranked list (the API leaves them out), so
+     the count matches the cards. The filters live in the page URL, so a filtered list is a link;
+     with none in the URL the list opens on the current character's class. The viewer's zone rides
      every read. Filters that match nothing say so and offer to clear them. -->
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, type Snippet } from 'svelte';
   import {
     DIRECTORY_PAGE,
     EMPTY_FILTERS,
+    countWords,
+    defaultFilters,
+    directoryPages,
     fetchDirectory,
+    filterCount,
     filtersFromSearch,
     filtersToSearch,
     hasFilters,
@@ -21,6 +29,7 @@
   import EmptyState from '../../ui/EmptyState.svelte';
   import LoadError from '../../ui/LoadError.svelte';
   import Plate from '../../ui/Plate.svelte';
+  import Sheet from '../../ui/Sheet.svelte';
   import Skeleton from '../../ui/Skeleton.svelte';
   import DirectoryFiltersPanel from './DirectoryFilters.svelte';
   import FeaturedRow from './FeaturedRow.svelte';
@@ -29,19 +38,29 @@
   let {
     load = fetchDirectory,
     tz = viewerZone(),
+    currentClass = () => null,
+    aside,
   }: {
     /** The read; a test hands one in. */
     load?: (filters: DirectoryFilters, tz: string) => Promise<Directory>;
     tz?: string;
+    /** The current character's class slug, the default class filter; null with no character. */
+    currentClass?: () => string | null;
+    /** The page's side panels: under the filters in the rail, after the results on a phone. */
+    aside?: Snippet;
   } = $props();
 
   let filters = $state<DirectoryFilters>({ ...EMPTY_FILTERS, days: [] });
   let result = $state<Directory | null>(null);
   let status = $state<'loading' | 'ready' | 'failed'>('loading');
+  let sheetOpen = $state(false);
   let ticket = 0;
 
   const fits = $derived(filters.days.length > 0);
-  const pages = $derived(result === null ? 1 : Math.max(1, Math.ceil(result.total / DIRECTORY_PAGE)));
+  const filtered = $derived(hasFilters(filters));
+  const setCount = $derived(filterCount(filters));
+  const pages = $derived(result === null ? 1 : directoryPages(result, DIRECTORY_PAGE));
+  const featured = $derived(result !== null && filters.page === 1 ? result.featured : []);
 
   async function read(): Promise<void> {
     const mine = ++ticket;
@@ -63,93 +82,129 @@
     void read();
   }
 
+  function clearAll(): void {
+    apply({ ...EMPTY_FILTERS, days: [] });
+  }
+
   onMount(() => {
-    filters = filtersFromSearch(window.location.search);
+    filters = defaultFilters(filtersFromSearch(window.location.search), currentClass());
     void read();
   });
 </script>
 
-<section class="directory" aria-label="Recruiting guilds" data-testid="guild-directory">
-  <Plate flush={false} label="Filters" testid="directory-filters-panel">
-    <DirectoryFiltersPanel {filters} onChange={apply} />
-  </Plate>
-  <div class="flex min-w-0 flex-col gap-4">
+{#snippet panel(idPrefix: string)}
+  <DirectoryFiltersPanel {filters} onChange={apply} {idPrefix} />
+{/snippet}
+
+<section class="flex flex-col gap-4" aria-label="Recruiting guilds" data-testid="guild-directory">
+  <div class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex flex-wrap items-baseline gap-2.5" role="status">
       {#if result !== null}
         <span class="font-title text-cream text-[22px] leading-7" data-testid="directory-count"
           >{result.total}</span
         >
-        <span class="text-muted text-[15px]"
-          >{result.total === 1 ? 'guild recruiting' : 'guilds recruiting'}{fits ? ' on your nights' : ''},
-          best fit first</span
+        <span class="text-muted text-[15px]" data-testid="directory-count-words"
+          >{countWords(result.total, filtered)}</span
         >
       {/if}
     </div>
-    {#if status === 'failed'}
-      <LoadError
-        message="Could not load the recruiting guilds."
-        onRetry={() => void read()}
-        testid="directory-error"
-      />
-    {:else if status === 'loading' && result === null}
-      <Skeleton lines={6} rowHeight="h-24" label="Loading recruiting guilds" testid="directory-skeleton" />
-    {:else if result !== null && result.guilds.length === 0}
-      <EmptyState
-        message={hasFilters(filters)
-          ? 'No recruiting guild fits these filters.'
-          : 'No guild is recruiting yet.'}
-        fill={hasFilters(filters) ? 'Fewer days or any class usually finds some.' : undefined}
-        testid="directory-empty"
+    <span class="lg:hidden">
+      <Button tone="secondary" size="sm" onclick={() => (sheetOpen = true)} testid="directory-filters-open"
+        >{setCount > 0 ? `Filters · ${setCount}` : 'Filters'}</Button
       >
-        {#if hasFilters(filters)}
-          <Button
-            tone="secondary"
-            onclick={() => apply({ ...EMPTY_FILTERS, days: [] })}
-            testid="directory-empty-clear">Clear filters</Button
-          >
-        {/if}
-      </EmptyState>
-    {:else if result !== null}
-      {#if filters.page === 1}<FeaturedRow guilds={result.featured} {fits} />{/if}
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(310px,1fr))] gap-4" data-testid="directory-results">
-        {#each result.guilds as guild (guild.guild_id)}
-          <GuildCard {guild} fits={fits && guild.schedule_matched} />
-        {/each}
-      </div>
-      {#if pages > 1}
-        <nav class="flex items-center justify-center gap-3" aria-label="Pages" data-testid="directory-paging">
-          <Button
-            tone="secondary"
-            size="sm"
-            disabled={filters.page <= 1}
-            onclick={() => apply({ ...filters, page: filters.page - 1 })}>Previous</Button
-          >
-          <span class="text-muted text-[14px] tabular-nums">Page {filters.page} of {pages}</span>
-          <Button
-            tone="secondary"
-            size="sm"
-            disabled={filters.page >= pages}
-            onclick={() => apply({ ...filters, page: filters.page + 1 })}>Next</Button
-          >
-        </nav>
-      {/if}
-    {/if}
+    </span>
   </div>
+  {#if status !== 'failed'}<FeaturedRow guilds={featured} {fits} />{/if}
+  <div class="directory-body">
+    <div class="flex min-w-0 flex-col gap-4">
+      {#if status === 'failed'}
+        <LoadError
+          message="Could not load the recruiting guilds."
+          onRetry={() => void read()}
+          testid="directory-error"
+        />
+      {:else if status === 'loading' && result === null}
+        <Skeleton lines={6} rowHeight="h-24" label="Loading recruiting guilds" testid="directory-skeleton" />
+      {:else if result !== null && result.guilds.length === 0 && featured.length === 0}
+        <EmptyState
+          message={filtered ? 'No recruiting guild fits these filters.' : 'No guild is recruiting yet.'}
+          fill={filtered ? 'Fewer days or any class usually finds some.' : undefined}
+          testid="directory-empty"
+        >
+          {#if filtered}
+            <Button tone="secondary" onclick={clearAll} testid="directory-empty-clear">Clear filters</Button>
+          {/if}
+        </EmptyState>
+      {:else if result !== null}
+        {#if result.guilds.length > 0}
+          <div
+            class="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4"
+            data-testid="directory-results"
+          >
+            {#each result.guilds as guild (guild.guild_id)}
+              <GuildCard {guild} fits={fits && guild.schedule_matched} />
+            {/each}
+          </div>
+        {/if}
+        {#if pages > 1}
+          <nav
+            class="flex items-center justify-center gap-3"
+            aria-label="Pages"
+            data-testid="directory-paging"
+          >
+            <Button
+              tone="secondary"
+              size="sm"
+              disabled={filters.page <= 1}
+              onclick={() => apply({ ...filters, page: filters.page - 1 })}>Previous</Button
+            >
+            <span class="text-muted text-[14px] tabular-nums">Page {filters.page} of {pages}</span>
+            <Button
+              tone="secondary"
+              size="sm"
+              disabled={filters.page >= pages}
+              onclick={() => apply({ ...filters, page: filters.page + 1 })}>Next</Button
+            >
+          </nav>
+        {/if}
+      {/if}
+    </div>
+    <div class="flex min-w-0 flex-col gap-[22px]">
+      <div class="max-lg:hidden">
+        <Plate flush={false} label="Filters" testid="directory-filters-panel">
+          {@render panel('directory')}
+        </Plate>
+      </div>
+      {#if aside}{@render aside()}{/if}
+    </div>
+  </div>
+  <Sheet
+    open={sheetOpen}
+    title="Filters"
+    onclose={() => (sheetOpen = false)}
+    testid="directory-filters-sheet"
+  >
+    {@render panel('directory-sheet')}
+    {#snippet foot()}
+      <Button tone="primary" onclick={() => (sheetOpen = false)} testid="directory-filters-done"
+        >{result === null
+          ? 'Show guilds'
+          : `Show ${result.total} ${result.total === 1 ? 'guild' : 'guilds'}`}</Button
+      >
+    {/snippet}
+  </Sheet>
 </section>
 
 <style>
-  .directory {
+  .directory-body {
     display: grid;
-    gap: 26px;
+    gap: 22px;
     align-items: start;
   }
-  @media (width >= 1280px) {
-    .directory {
-      grid-template-columns: 260px minmax(0, 1fr);
-    }
-    .directory > :global(:first-child) {
-      position: sticky;
-      top: 16px;
+  @media (width >= 1024px) {
+    .directory-body {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      column-gap: 28px;
     }
   }
 </style>

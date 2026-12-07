@@ -33,9 +33,49 @@ describe('GuildCard', () => {
 
   it('reads its facts in game words with no gold name', () => {
     const body = card(3);
-    expect(body).toContain('84 members · Semi-hardcore');
+    expect(body).toMatch(
+      /84 members<\/span>\s*(<!--[^>]*-->)?<span class="inline-block whitespace-nowrap">· Semi-hardcore</,
+    );
     expect(body).toContain('Loot council');
-    expect(body).toContain('Wed at 20:00 your time');
+    expect(body).toMatch(/Wed, (8 to 11 pm|20:00 to 23:00) your time/);
     expect(body).not.toMatch(/text-gold[^"]*">Ember/);
+  });
+
+  it('names the wanted spec with its note on hover, and no class count', () => {
+    const guild = guildRow({
+      wanted: [
+        { class: 'priest', spec: 'priest-holy', spec_name: 'Holy Priest', note: 'Two for the 40-man' },
+      ],
+    });
+    const body = render(GuildCard, { props: { guild } }).body;
+    expect(body).toContain('Holy Priest');
+    expect(body).toContain('title="Two for the 40-man"');
+    expect(body).not.toMatch(/Wants \d/);
+  });
+
+  it('shows the pitch, the reply speed, the progress and the header from level I', () => {
+    const guild = guildRow({
+      level: 1,
+      pitch: 'Fixed three-night week.',
+      reply_hours: 30,
+      bosses_down: 3,
+      header_url: 'https://api.test/header.webp',
+    });
+    const body = render(GuildCard, { props: { guild } }).body;
+    expect(body).toContain('Fixed three-night week.');
+    expect(body).toContain('Usually replies within 30 hours');
+    expect(body).toContain('3/10 bosses down');
+    expect(body).toContain('guild-card-header');
+    expect(render(GuildCard, { props: { guild: { ...guild, level: 0 }, level: 0 } }).body).not.toContain(
+      'guild-card-header',
+    );
+  });
+
+  it('tags a Featured card in its header and lets a long name wrap', () => {
+    const guild = guildRow({ level: 3, name: 'Stoneward Collective of the Long Name' });
+    const body = render(GuildCard, { props: { guild, featured: true } }).body;
+    expect(body).toContain('guild-card-featured');
+    expect(body).toContain('>Featured<');
+    expect(body).not.toMatch(/truncate[^"]*">Stoneward/);
   });
 });

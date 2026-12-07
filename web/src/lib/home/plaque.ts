@@ -8,6 +8,7 @@ import { roleForSpec, rolesForClass } from '../guild/raid-roles';
 import { clock, longDay, viewerLocale } from '../dates';
 import { clockParts } from '../ui/countdown';
 import { withRetry } from '../ui/copy';
+import { noun } from '../plural';
 
 /** One big figure on the plaque: `32` over `days`. */
 export interface PlaqueFigure {
@@ -22,7 +23,13 @@ export const plaqueCopy = {
   firstRaids: 'First raids open',
   raidsOpen: 'Raids open now',
   signUpFailed: withRetry('Could not save your sign-up.'),
-  roles: { tanks: 'tanks', healers: 'healers', melee: 'melee', ranged: 'ranged' },
+  /** Each role's one and many (melee and ranged do not change). */
+  roles: {
+    tanks: ['tank', 'tanks'],
+    healers: ['healer', 'healers'],
+    melee: ['melee', 'melee'],
+    ranged: ['ranged', 'ranged'],
+  },
 } as const;
 
 /** The one countdown (lib/ui/countdown.ts) as the plaque's big figures: `32` over `days`; empty
@@ -42,16 +49,13 @@ export function signupFigures(counts: NextRaidView['counts']): PlaqueFigure[] {
 /** The role line: tanks, healers, melee and ranged (In only). An API before melee and ranged
  *  sends DPS alone, which the line then leaves out rather than guess the split. */
 export function roleCounts(counts: NextRaidView['counts']): { n: number; word: string }[] {
-  const rows = [
-    { n: counts.tanks, word: plaqueCopy.roles.tanks },
-    { n: counts.healers, word: plaqueCopy.roles.healers },
-  ];
+  const row = (n: number, [one, many]: readonly [string, string]): { n: number; word: string } => ({
+    n,
+    word: noun(n, one, many),
+  });
+  const rows = [row(counts.tanks, plaqueCopy.roles.tanks), row(counts.healers, plaqueCopy.roles.healers)];
   if (counts.melee === undefined || counts.ranged === undefined) return rows;
-  return [
-    ...rows,
-    { n: counts.melee, word: plaqueCopy.roles.melee },
-    { n: counts.ranged, word: plaqueCopy.roles.ranged },
-  ];
+  return [...rows, row(counts.melee, plaqueCopy.roles.melee), row(counts.ranged, plaqueCopy.roles.ranged)];
 }
 
 /** The role a plaque sign-up carries: the one already saved, else the spec's, else the class's

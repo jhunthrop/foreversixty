@@ -1,16 +1,24 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   EMPTY_FILTERS,
+  LOOT_RULES,
   badgeLevel,
   cardFrame,
+  countWords,
+  defaultFilters,
+  directoryPages,
   directoryQuery,
   fetchDirectory,
   filtersFromSearch,
+  filterCount,
   filtersToSearch,
   hasFilters,
   languageName,
+  playStyleLabel,
+  progressLine,
   scheduleLine,
   supportedBy,
+  wantedChips,
   type DirectoryFilters,
 } from './directory';
 
@@ -80,17 +88,75 @@ describe('card words', () => {
   it('says who supports it and when it raids', () => {
     expect(supportedBy(6)).toBe('Supported by 6 members');
     expect(supportedBy(1)).toBe('Supported by 1 member');
-    expect(
-      scheduleLine([
-        { day: 0, start: '20:00', end: '23:00' },
-        { day: 3, start: '20:00', end: '23:00' },
-        { day: 4, start: '20:00', end: '23:00' },
-      ]),
-    ).toBe('Wed, Thu and Sun at 20:00 your time');
+    const week = [
+      { day: 0, start: '20:00', end: '23:00' },
+      { day: 3, start: '20:00', end: '23:00' },
+      { day: 4, start: '20:00', end: '23:00' },
+    ];
+    expect(scheduleLine(week, 'en-US')).toBe('Wed, Thu and Sun, 8 to 11 pm your time');
+    expect(scheduleLine(week, 'en-GB')).toBe('Wed, Thu and Sun, 20:00 to 23:00 your time');
     expect(scheduleLine([])).toBe('');
+  });
+
+  it('gives each night its own hours when they differ', () => {
+    expect(
+      scheduleLine(
+        [
+          { day: 0, start: '19:00', end: '22:00' },
+          { day: 2, start: '19:30', end: '23:00' },
+        ],
+        'en-US',
+      ),
+    ).toBe('Tue 7:30 to 11 pm, Sun 7 to 10 pm your time');
+  });
+
+  it('names the spec a guild wants, the class when any spec will do', () => {
+    const chips = wantedChips([
+      { class: 'priest', spec: 'priest-holy', spec_name: 'Holy Priest', note: 'Two for the 40-man' },
+      { class: 'mage', spec: null, spec_name: null, note: '' },
+    ]);
+    expect(chips.map((c) => c.label)).toEqual(['Holy Priest', 'Mage']);
+    expect(chips[0].note).toBe('Two for the 40-man');
+  });
+
+  it('shows progress after the first kill only', () => {
+    expect(progressLine(3, 10)).toBe('3/10 bosses down');
+    expect(progressLine(0, 10)).toBe('');
+  });
+
+  it('never names a play style after the Hardcore ruleset, and offers no GDKP', () => {
+    expect(playStyleLabel('hardcore')).toBe('Progression raiding');
+    expect(LOOT_RULES.map((r) => r.value)).not.toContain('gdkp');
   });
 
   it('names a language in its own words', () => {
     expect(languageName('de')).toBe('Deutsch');
+  });
+});
+
+describe('the count and the pages', () => {
+  it('says what the count is of', () => {
+    expect(countWords(8, false)).toBe('guilds recruiting, best fit first');
+    expect(countWords(4, true)).toBe('guilds fit your filters, best fit first');
+    expect(countWords(1, true)).toBe('guild fits your filters, best fit first');
+  });
+
+  it('pages the ranked guilds only, the Featured row outside them', () => {
+    const featured = [1, 2, 3].map(() => ({}) as never);
+    expect(directoryPages({ total: 27, featured }, 24)).toBe(1);
+    expect(directoryPages({ total: 28, featured }, 24)).toBe(2);
+    expect(directoryPages({ total: 0, featured: [] }, 24)).toBe(1);
+  });
+
+  it('counts the set filters, the days as one', () => {
+    expect(filterCount(EMPTY_FILTERS)).toBe(0);
+    expect(filterCount({ ...EMPTY_FILTERS, role: 'healer', days: [2, 4], playStyle: 'casual' })).toBe(3);
+  });
+
+  it("opens on the current character's class unless the URL says otherwise", () => {
+    expect(defaultFilters(EMPTY_FILTERS, 'paladin').class).toBe('paladin');
+    expect(defaultFilters(EMPTY_FILTERS, null)).toEqual(EMPTY_FILTERS);
+    const linked = { ...EMPTY_FILTERS, days: [2] };
+    expect(defaultFilters(linked, 'paladin')).toEqual(linked);
   });
 });

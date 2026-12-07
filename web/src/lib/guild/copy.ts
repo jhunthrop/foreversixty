@@ -340,7 +340,7 @@ export const guildLandingCopy = {
   eyebrow: 'Guild',
   heading: 'Recruiting guilds',
   /** The meta line under the heading. */
-  meta: 'Guilds that need your class on nights you can raid. Supported guilds rank higher among the ones that fit.',
+  meta: 'Guilds that need your class on nights you can raid.',
   lookupHeading: 'Open a guild',
   mineHeading: 'Your guilds',
   /** A Your guilds row's line: where the guild lives and, when the API counts it, its roster. */
