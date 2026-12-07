@@ -2,7 +2,7 @@
 // The loot council tab's state (web layout spec 2026-11-05 §7.2): the nights and the loot table,
 // the chosen night and drop, the drop's candidates (officers) or the viewer's own MS/OS flags
 // (members), and the writes (vote, award, undo, flag). The API is injected, so the flow is tested
-// without a page. A plan refusal flips the page's gate through `onRefused` and says so once.
+// without a page.
 import {
   GuildApiError,
   fetchGuildLoot,
@@ -27,7 +27,6 @@ import {
   type Vote,
 } from './loot-council-api';
 import { defaultNight, tableDrop, type DropRow } from './loot-council-view';
-import { refusalGate } from './officer-tools';
 import { withRetry } from '../ui/copy';
 
 export interface LootCouncilDeps {
@@ -57,19 +56,15 @@ export const LOOT_COUNCIL_API: LootCouncilDeps = {
 
 export const WRITE_COPY = {
   vote: {
-    ended: "Vote not recorded. This guild's officer tools have ended.",
     failed: withRetry('That vote did not go through.'),
   },
   award: {
-    ended: "Not awarded. This guild's officer tools have ended.",
     failed: withRetry('That award did not go through.'),
   },
   undo: {
-    ended: "Not undone. This guild's officer tools have ended.",
     failed: withRetry('That did not go through.'),
   },
   flag: {
-    ended: "Not saved. This guild's officer tools have ended.",
     failed: withRetry('That did not save.'),
   },
   closed: 'That drop was just awarded.',
@@ -81,8 +76,6 @@ type Status = 'loading' | 'ready' | 'failed';
 export interface LootCouncilOptions {
   guildId: number;
   officer: boolean;
-  /** A plan refusal: the page flips Loot to its gate. */
-  onRefused: (gate: 'plan' | 'raid-guild') => void;
   deps?: LootCouncilDeps;
 }
 
@@ -284,9 +277,6 @@ export class LootCouncilState {
   private refusal(kind: WriteKind, thrown: unknown): string {
     if (!(thrown instanceof GuildApiError)) return WRITE_COPY[kind].failed;
     if (thrown.code === 'voting_closed') return WRITE_COPY.closed;
-    const gate = refusalGate(thrown.code);
-    if (gate === null) return thrown.message || WRITE_COPY[kind].failed;
-    this.opts.onRefused(gate);
-    return WRITE_COPY[kind].ended;
+    return thrown.message || WRITE_COPY[kind].failed;
   }
 }

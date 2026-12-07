@@ -1,10 +1,9 @@
 <!-- web/src/components/account/discord/DiscordSummary.svelte -->
 <!-- What a saved webhook says about itself: where it posts (never an id; `Open in Discord ›` beside
-     it), the 1 to 4 failure warning, and the switched-off or lapsed notice. The name is Discord's own text: the copy
+     it), the 1 to 4 failure warning, and the switched-off notice. The name is Discord's own text: the copy
      module cuts it at 40 characters and it is rendered as escaped text only. -->
 <script lang="ts">
   import type { DiscordNotifications } from '../../../lib/account/api';
-  import { PREMIUM_LINKS } from '../../../lib/billing/premium-links';
   import {
     failureWarning,
     openInDiscordUrl,
@@ -53,9 +52,5 @@
     detail={discord.last_error === null ? null : notificationsCopy.lastError(discord.last_error)}
   >
     <p class="text-muted text-[13px]">{notificationsCopy.switchedOffFix}</p>
-  </DiscordNotice>
-{:else if state === 'lapsed'}
-  <DiscordNotice tone="gold" title={notificationsCopy.lapsedTitle} detail={notificationsCopy.lapsedBody}>
-    <a class="{LINK} text-[15px]" href={PREMIUM_LINKS.notifications}>{notificationsCopy.seePlans} ›</a>
   </DiscordNotice>
 {/if}

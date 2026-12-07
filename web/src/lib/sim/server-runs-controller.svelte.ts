@@ -8,7 +8,6 @@ import { API_BASE_URL } from '../planner/config';
 import { listMySims, markSimSeen } from './api';
 import {
   POLL_INTERVAL_MS,
-  RUN_START_REFRESH_MS,
   hasInFlight,
   markLive,
   newlyFinished,
@@ -99,15 +98,6 @@ export function createServerRunsController() {
       };
     },
     reload: load,
-    /** This page started a server run: remember it and look for its row shortly. */
-    runStarted(): void {
-      markLive();
-      schedule(RUN_START_REFRESH_MS);
-    },
-    /** The run this page started has ended: its row is final now. */
-    runEnded(): void {
-      void load();
-    },
   };
 }
 

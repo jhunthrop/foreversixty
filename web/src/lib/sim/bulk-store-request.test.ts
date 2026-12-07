@@ -142,25 +142,16 @@ describe('buildRequest: precision drives the weights iteration count (sub-item 1
   });
 });
 
-describe('buildRequest: the browser lane is guarded, the server lane is not (Task 8, sub-item 2)', () => {
-  const withLane = () =>
-    deps({
-      getPrecision: () => 'fast',
-      getTalentFile: () => warriorTalents,
-      getSettings: () => defaultSettings('warrior-fury'),
-    });
-
-  it('sends the guarded count when called with no lane at all (run()’s own call), the same as an explicit browser lane', () => {
-    const implicit = buildRequest(withLane()) as { request: WeightsRequest };
-    const explicit = buildRequest(withLane(), 'browser') as { request: WeightsRequest };
-    expect(implicit.request.iterations).toBe(WEIGHTS_BROWSER_DEFAULT_ITERATIONS);
-    expect(explicit.request.iterations).toBe(WEIGHTS_BROWSER_DEFAULT_ITERATIONS);
-  });
-
-  it('sends the full, unguarded PRECISION_ITERATIONS count on the server lane (runOnServer()’s own call)', () => {
-    const server = buildRequest(withLane(), 'server') as { request: WeightsRequest };
-    expect(server.request.iterations).toBe(PRECISION_ITERATIONS.fast);
-    expect(server.request.iterations).toBeGreaterThan(WEIGHTS_BROWSER_DEFAULT_ITERATIONS);
+describe('buildRequest: every request is the guarded browser one', () => {
+  it('sends the guarded browser count, the web never builds a server request', () => {
+    const built = buildRequest(
+      deps({
+        getPrecision: () => 'fast',
+        getTalentFile: () => warriorTalents,
+        getSettings: () => defaultSettings('warrior-fury'),
+      }),
+    ) as { request: WeightsRequest };
+    expect(built.request.iterations).toBe(WEIGHTS_BROWSER_DEFAULT_ITERATIONS);
   });
 });
 
@@ -178,13 +169,9 @@ describe('buildRequest: the preset the engine ranks spells under', () => {
       }),
     });
 
-  it('sends bare for a Bare pick and raid for Raid-buffed, on both lanes', () => {
-    for (const lane of ['browser', 'server'] as const) {
-      expect((buildRequest(live('bare'), lane) as { request: WeightsRequest }).request.preset).toBe('bare');
-      expect((buildRequest(live('raid-buffed'), lane) as { request: WeightsRequest }).request.preset).toBe(
-        'raid',
-      );
-    }
+  it('sends bare for a Bare pick and raid for Raid-buffed', () => {
+    expect((buildRequest(live('bare')) as { request: WeightsRequest }).request.preset).toBe('bare');
+    expect((buildRequest(live('raid-buffed')) as { request: WeightsRequest }).request.preset).toBe('raid');
   });
 
   it('sends none for a hand-built Custom list, and an applied request keeps its own', () => {

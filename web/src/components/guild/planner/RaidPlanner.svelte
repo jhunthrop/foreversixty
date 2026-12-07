@@ -19,7 +19,6 @@
   import { plannerFacts, type PlannerReads } from '../../../lib/guild/planner-facts';
   import { fetchMyChecklist, fetchRecentAttendance } from '../../../lib/guild/overview-api';
   import { ATTENDANCE_NIGHTS } from './planner-columns';
-  import type { GateFacts } from '../../../lib/guild/plan-gate';
   import { focusOnMount } from '../../../lib/guild/focus-now';
   import {
     eyebrowOf,
@@ -77,8 +76,6 @@
     guildName,
     guildPath,
     settingsHref,
-    gateFacts,
-    gateId,
     onStatus,
     onCloseEdit,
   }: {
@@ -91,8 +88,6 @@
     guildName: string;
     guildPath: string;
     settingsHref: string;
-    gateFacts: GateFacts;
-    gateId: string;
     onStatus: (action: RaidStatusAction, post?: boolean) => Promise<boolean>;
     onCloseEdit: () => void;
   } = $props();
@@ -115,8 +110,8 @@
   );
   let editingComp = $state(false);
 
-  /** The guild's roster (the /home read the page already made, from cache) and, for officers with
-   *  the Raid guild tools, this raid's readiness rows: each sign-up's figures. */
+  /** The guild's roster (the /home read the page already made, from cache) and, for officers, this
+   *  raid's readiness rows: each sign-up's figures. */
   let roster = $state<readonly GuildRosterRow[]>([]);
   let reads = $state<PlannerReads>({ readiness: null, attendance: null, checklist: null });
   $effect(() => {
@@ -136,11 +131,9 @@
       }
       const [attendance, readiness] = await Promise.all([
         fetchRecentAttendance(guildId, ATTENDANCE_NIGHTS, true).catch(() => null),
-        home.viewer?.raid_guild_tools === true
-          ? fetchGuildReadiness(guildId, raidId)
-              .then((page) => page.rows)
-              .catch(() => null)
-          : Promise.resolve(null),
+        fetchGuildReadiness(guildId, raidId)
+          .then((page) => page.rows)
+          .catch(() => null),
       ]);
       reads = { ...reads, attendance, readiness };
     });
@@ -156,9 +149,6 @@
   }
 
   const nextPingClock = (at: Date): string => clock(at, viewerTimezone, { locale });
-  /** Owner ruling 2026-11-09: the raid calendar and the sign-ups are free for any claimed guild's
-   *  officers (they feed the free Discord bot); the plan gates only the raid tools below them. */
-  const CALENDAR_FREE = true;
   const postedWhen = (at: Date): string =>
     `${weekdayDayMonth(at, viewerTimezone)}, ${clock(at, viewerTimezone, { locale })}`;
 </script>
@@ -191,11 +181,8 @@
         <RaidOfficerRow
           {raid}
           ended={flags.ended}
-          readOnly={!CALENDAR_FREE}
           busy={c.busy}
           line={c.line}
-          {gateId}
-          {gateFacts}
           {guildTimezone}
           onEdit={() => c.openEdit()}
           {onStatus}
@@ -270,8 +257,6 @@
         {guildTimezone}
         {locale}
         {officer}
-        readOnly={!c.officerTools}
-        {gateId}
         loadCandidates={c.loadCandidates}
         onMatch={c.matchLog}
         onClear={c.clearMatch}
@@ -294,8 +279,6 @@
         {raid}
         {grouping}
         {officer}
-        officerTools={CALENDAR_FREE}
-        {gateId}
         closed={flags.cancelled}
         busyKey={c.rosterBusy}
         line={c.line}
@@ -307,7 +290,6 @@
       <RaidDiscordPost
         {raid}
         when={postedWhen}
-        officerTools={c.officerTools}
         posting={c.planner.posting}
         answer={c.planner.postAnswer}
         onPost={() => void c.planner.postNow()}
@@ -318,7 +300,6 @@
         {raid}
         {now}
         clock={nextPingClock}
-        officerTools={c.officerTools}
         closed={flags.cancelled || flags.ended}
         busyKey={c.rosterBusy}
         pinging={c.planner.pinging}
@@ -336,7 +317,6 @@
             {#if officer && editingComp}
               <CompTargetForm
                 {target}
-                disabled={!c.officerTools}
                 busy={c.planner.compBusy}
                 fields={c.planner.compFields}
                 line={c.planner.compLine}
@@ -348,7 +328,7 @@
             {:else if officer}
               <Button
                 size="sm"
-                disabled={!c.officerTools || flags.cancelled}
+                disabled={flags.cancelled}
                 onclick={() => (editingComp = true)}
                 testid="raid-comp-edit">Change the target</Button
               >
@@ -359,7 +339,6 @@
       {#if officer && roles}
         <PlannerBench
           {raid}
-          officerTools={CALENDAR_FREE}
           closed={flags.cancelled}
           busyKey={c.rosterBusy}
           onSetState={(row, state) => c.setRosterState(row, state)}
@@ -369,7 +348,6 @@
         <PlannerAssignments
           {raid}
           {officer}
-          officerTools={c.officerTools}
           closed={flags.cancelled || flags.ended}
           actions={c.assignments}
         />

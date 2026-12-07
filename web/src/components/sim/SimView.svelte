@@ -12,7 +12,7 @@
   import { onMount, tick, untrack, type Component, type ComponentProps } from 'svelte';
   import type SpecGrid from './SpecGrid.svelte';
   import activeBuild from '../../data/active-build.json';
-  import { battlenetStartUrl, effectiveServerSims, fetchMeOnce, type Me } from '../../lib/account/api';
+  import { battlenetStartUrl, fetchMeOnce, type Me } from '../../lib/account/api';
   import { heroCharacter } from '../../lib/account/hero-character';
   import { mainCharacter } from '../../lib/account/main-character';
   import { sessionHinted } from '../../lib/data/query';
@@ -39,7 +39,6 @@
   import { slotsFromWorn } from '../../lib/gear/paperdoll-slots';
   import { landingCopy } from '../../lib/sim/landing-copy';
   import { createServerRunsController } from '../../lib/sim/server-runs-controller.svelte';
-  import { browserNotifier, enableNotifications, notifyFinished } from '../../lib/sim/notify';
   import { askToFocusRun, takeFocusRun } from '../../lib/sim/focus-run';
   import { simPageCopy as pageCopy } from '../../lib/sim/page-copy';
   import { createSavedSimState } from '../../lib/sim/saved-sim-state.svelte';
@@ -249,45 +248,21 @@
     }
   }
 
-  // A payer's server runs (spec 2026-10-24 §3), folded into the rail's Your sims.
+  // Server runs the addon or the apps started (spec 2026-10-24 §3), folded into the rail's Your
+  // sims. The web lists them; it never starts one.
   const serverRuns = createServerRunsController();
-  const hasServerSims = $derived(effectiveServerSims(me));
-  const showsServerRuns = $derived(hasServerSims && !hasSavedSimId && bootstrap.view !== 'specs');
+  const showsServerRuns = $derived(signedIn && !hasSavedSimId && bootstrap.view !== 'specs');
   $effect(() => {
     if (!showsServerRuns) return;
     return serverRuns.start();
   });
-  let wasServerRunning = false;
-  $effect(() => {
-    const running = store.serverRunning;
-    if (running && !wasServerRunning) serverRuns.runStarted();
-    if (!running && wasServerRunning) serverRuns.runEnded();
-    wasServerRunning = running;
-  });
 
-  // The finish notification (design 5.4): asked for only from More settings, server runs only.
-  const notifier = untrack(() => browserNotifier());
-  let notifyWanted = $state(false);
-  let notifiedFor = $state('');
-  async function toggleNotify(wanted: boolean): Promise<void> {
-    notifyWanted = wanted && (await enableNotifications(notifier));
-  }
-  $effect(() => {
-    const finished = store.result;
-    if (finished === null || finished.lane !== 'server') return;
-    const key = `${finished.duration_ms}-${finished.iterations_run}`;
-    if (key === notifiedFor) return;
-    notifiedFor = key;
-    notifyFinished(notifier, notifyWanted, store.reportTitle, simCopy.notifyBody(grouped(finished.dps.mean)));
-  });
-
-  // The session decides the server lane and the history read; guarded against re-running for
-  // the same `me` object (the 2026-09-23 account-page loop).
+  // The session decides the history read; guarded against re-running for the same `me` object
+  // (the 2026-09-23 account-page loop).
   let lastMe: Me | null = null;
   $effect(() => {
     if (me === lastMe) return;
     lastMe = me;
-    store.setPremium(effectiveServerSims(me));
     if (me !== null) void loadHistory();
   });
 
@@ -438,7 +413,6 @@
 
   // The run's own page state: the lane the last run went to (a failure's label), the partial
   // number kept when the player pressed Stop (§5.1), the More settings sheet.
-  let lastLane = $state<'browser' | 'server'>('browser');
   let stopped = $state<StoppedSnapshot | null>(null);
   let moreOpen = $state(false);
   $effect(() => {
@@ -458,20 +432,14 @@
 
   function runBrowser(): void {
     stopped = null;
-    lastLane = 'browser';
     void store.run();
-  }
-  function runServer(): void {
-    stopped = null;
-    lastLane = 'server';
-    void store.runOnServer();
   }
   function stop(): void {
     stopped = { estimate: store.estimate, done: store.iterationsDone, total: store.iterationsTotal };
     store.stop();
   }
 
-  const busy = $derived(store.phase === 'running' || store.phase === 'loading-engine' || store.serverRunning);
+  const busy = $derived(store.phase === 'running' || store.phase === 'loading-engine');
   const simulated = $derived(store.character !== null && isSimulatedSpec(store.character.spec));
   const answerModel = $derived(
     simAnswer({
@@ -481,12 +449,10 @@
       estimate: store.estimate,
       iterationsDone: store.iterationsDone,
       iterationsTotal: store.iterationsTotal,
-      serverRunning: store.serverRunning,
       result: store.result,
       message: store.message === simCopy.stopped ? null : store.message,
       detail: store.detail,
       stopped: store.message === simCopy.stopped ? stopped : null,
-      lastLane,
     }),
   );
 
@@ -516,17 +482,16 @@
   });
 </script>
 
-<!-- The rail's tail: Your sims, a payer's server runs among them (spec 2026-11-06-sim). -->
+<!-- The rail's tail: Your sims, the addon's and the apps' server runs among them (spec 2026-11-06-sim). -->
 {#snippet yourSims()}
   {#if signedIn && yourSimsLazy.current}<yourSimsLazy.current
       rows={historyRows}
       error={historyError}
       onretry={() => void loadHistory()}
-      serverRows={hasServerSims ? serverRuns.rows : null}
-      serverFailed={hasServerSims && serverRuns.failed}
+      serverRows={serverRuns.rows}
+      serverFailed={serverRuns.failed}
       now={new Date(serverRuns.nowMs)}
       onserverretry={() => void serverRuns.reload()}
-      onstarted={() => serverRuns.runStarted()}
       pageSpec={store.character?.spec ?? ''}
     />{/if}
 {/snippet}
@@ -687,23 +652,13 @@
         names={store.buffNames}
         {request}
         disabled={busy}
-        notifier={notifier !== null && store.premium}
-        premium={store.premium}
-        {signedIn}
-        onserver={() => {
-          moreOpen = false;
-          runServer();
-        }}
-        {notifyWanted}
         onclose={() => (moreOpen = false)}
         onchange={(next) => store.setSettings(next)}
-        onnotify={(wanted) => void toggleNotify(wanted)}
         onvalidate={(json) => store.validateRequest(json)}
         onapply={(next) => void store.applyRequest(next)}
         onrun={(next) => {
           moreOpen = false;
           stopped = null;
-          lastLane = 'browser';
           void store.runRequest(next);
         }}
         onshare={(next) => shareUrlFor(next)}

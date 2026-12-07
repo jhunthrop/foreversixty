@@ -107,7 +107,6 @@ export function createSelectorState(): SelectorState {
       ? accountPanelOf(
           session.data,
           model.current?.kind === 'account' ? (model.current.character ?? null) : null,
-          nowMs,
         )
       : null,
   );

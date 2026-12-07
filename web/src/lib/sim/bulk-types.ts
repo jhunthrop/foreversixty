@@ -20,7 +20,6 @@ import type {
   BulkSpec,
   Combo,
   Estimate,
-  SimProgress,
   SimRequest,
   SimResult,
   Stage,
@@ -75,7 +74,7 @@ export const STAGES_BY_PRECISION: Record<Precision, number> = { fast: 3, normal:
 
 /**
  * `BulkSpec.precision` is a bare `string` on the wire, so anything that reads one back --
- * a request hand-edited in the drawer, a stored request replayed by the premium lane --
+ * a request hand-edited in the drawer --
  * must narrow it rather than cast it (final whole-branch review, Minor 8). The caller
  * decides the fallback; this only answers whether the value is one of the three.
  */
@@ -97,12 +96,6 @@ export function finalIterations(precision: Precision): number {
 
 /** `precision.ts`'s `CAPS.browser` -- 400 -- under this module's own name. */
 export const BROWSER_CAP = CAPS.browser;
-/**
- * `precision.ts`'s `CAPS.server` -- 5,000, not contract 1.3's 20,000: contract 10.1 A2
- * lowered it because a 20,000-combination fast run cannot finish inside the job's 15-minute
- * timeout.
- */
-export const SERVER_CAP = CAPS.server;
 /** Design 2.3: "a phone gets half the cap by hardwareConcurrency". */
 export const LOW_CORE_CAP = BROWSER_CAP / 2;
 export const LOW_CORE_THRESHOLD = 4;
@@ -110,8 +103,7 @@ export const LOW_CORE_THRESHOLD = 4;
 /**
  * The cap this device gets. An absent or nonsensical `hardwareConcurrency` takes the low
  * cap rather than the high one: a browser that will not say how many cores it has is far
- * more often a phone with few than a workstation with many, and the run button always says
- * what premium would allow anyway.
+ * more often a phone with few than a workstation with many.
  */
 export function browserCap(hardwareConcurrency: number | undefined): number {
   if (typeof hardwareConcurrency !== 'number' || !Number.isFinite(hardwareConcurrency)) {
@@ -196,17 +188,3 @@ export function isCapExceeded(value: unknown): value is CapExceeded {
     typeof record.combinations === 'number'
   );
 }
-
-// --- new: GET /v1/sims/<id>/progress for a bulk job (contract 2, "Progress (+)") ---
-
-/**
- * `fetchBulkProgress`'s answer. `SimProgress` (`./types`) already carries `stage`,
- * `combos_done` and `combos_total` as optional fields -- Task 1 added them there directly
- * (commit 9d96cac), which is contract A11's "additive progress widening" already done at
- * the source. A plain alias, not a redeclared `extends` block: repeating those three fields
- * on a second interface would be the same optional shape typed twice for no reason, and
- * this lane's own DRY rule is "no code duplication... single source of truth". The alias
- * still gives this lane the contract's own name to import from `./bulk-types`, its one
- * import site, without a second place those three fields could drift out of sync.
- */
-export type BulkServerProgress = SimProgress;

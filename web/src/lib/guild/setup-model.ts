@@ -3,8 +3,7 @@
 // each step's mark, its facts line, its parts, and the texts an officer pastes. Pure, so every
 // state is pinned without a page.
 import type { StepsMark } from '../../components/ui/StepMark.svelte';
-import { GUILD_TIER_MEMBER_LIMIT, PLANS } from '../billing/plans';
-import type { GuildSetup, SetupPlan, SetupState, SetupStep, SetupStepKey } from './setup-api';
+import type { GuildSetup, SetupState, SetupStep, SetupStepKey } from './setup-api';
 import { setupCopy } from './setup-copy';
 import { visibilityWord } from './settings-view';
 
@@ -13,11 +12,7 @@ export const CONFIRMABLE: ReadonlySet<SetupStepKey> = new Set([
   'officer_ranks',
   'invite_link',
   'report_visibility',
-  'linked_role',
 ]);
-
-/** The optional step: its title carries the word. */
-export const OPTIONAL: ReadonlySet<SetupStepKey> = new Set(['linked_role']);
 
 /** The first step still to do: the page's one primary action sits on it. */
 export function nextStep(steps: readonly SetupStep[]): SetupStepKey | null {
@@ -41,8 +36,6 @@ export interface SetupPart {
   key: string;
   label: string;
   done: boolean;
-  /** The plan the part needs, when it is not free. */
-  plan?: string;
 }
 
 export function recruitingParts(setup: Pick<GuildSetup, 'recruiting' | 'discord'>): SetupPart[] {
@@ -57,14 +50,12 @@ export function recruitingParts(setup: Pick<GuildSetup, 'recruiting' | 'discord'
   ];
 }
 
-export function scheduleParts(setup: Pick<GuildSetup, 'schedule' | 'plan'>): SetupPart[] {
+export function scheduleParts(setup: Pick<GuildSetup, 'schedule'>): SetupPart[] {
   const p = setupCopy.schedule.parts;
   return [
     { key: 'timezone', label: p.timezone, done: setup.schedule.timezone !== null },
     { key: 'raid', label: p.raid, done: setup.schedule.planned > 0 },
-    setup.plan === 'none'
-      ? { key: 'comp', label: p.comp, done: false, plan: setupCopy.schedule.guildPlan }
-      : { key: 'comp', label: p.comp, done: true },
+    { key: 'comp', label: p.comp, done: true },
   ];
 }
 
@@ -124,20 +115,6 @@ export function officerRank(rankIndex: number, maxRank: number): boolean {
   return rankIndex <= maxRank;
 }
 
-/** The plan rail's current line. */
-export function planName(plan: SetupPlan): string {
-  if (plan === 'raid_guild') return setupCopy.plan.raidGuild;
-  return plan === 'guild' ? setupCopy.plan.guild : setupCopy.plan.none;
-}
-
-/** The plan rail's three lines, the seats and the member cap from plans.ts. */
-export function planLines(): { label: string; text: string }[] {
-  return setupCopy.plan.lines(
-    { guild: PLANS.guild.seats, raidGuild: PLANS.raid_guild.seats },
-    GUILD_TIER_MEMBER_LIMIT,
-  );
-}
-
 /** A rank line with the first names on it: `Rank 1 · 2: Kraggor, Mirelle`. */
 export function rankLine(line: { rank_index: number; members: number; names: readonly string[] }): string {
   const head = setupCopy.ranks.line(line.rank_index, line.members);
@@ -155,14 +132,6 @@ export function namesWithMore(names: readonly string[], more: number): string {
 export function unsyncedLine(s: GuildSetup['sync']): string {
   if (s.missing.length === 0) return '';
   return setupCopy.sync.missing(namesWithMore(s.missing, s.accounts - s.synced - s.missing.length));
-}
-
-/** The plan rail's readiness preview: the count, then the first raiders it would flag. */
-export function readinessLine(r: NonNullable<GuildSetup['readiness']>): string {
-  const head = setupCopy.plan.readiness(r.raid_title, r.failing, r.signed);
-  return r.names.length === 0
-    ? `${head}.`
-    : `${head}: ${namesWithMore(r.names, r.failing - r.names.length)}.`;
 }
 
 /** A channel whose name reads as the recruiting channel, for the picker's first choice. */

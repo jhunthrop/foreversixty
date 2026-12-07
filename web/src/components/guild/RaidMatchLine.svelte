@@ -23,8 +23,6 @@
     guildTimezone,
     locale,
     officer,
-    readOnly,
-    gateId,
     onClear,
     confirming = $bindable(false),
   }: {
@@ -36,10 +34,6 @@
     guildTimezone: string;
     locale: string;
     officer: boolean;
-    /** Officer-read-only: `Not this log` stays but is disabled (gate spec 3.2). */
-    readOnly: boolean;
-    /** The gate sentence's id, read while disabled. */
-    gateId: string;
     /** Clears the match; the page answers instead of throwing. */
     onClear: () => Promise<MatchOutcome>;
     /** The clear confirm is open; a test seeds it. */
@@ -86,8 +80,7 @@
         type="button"
         class="{RAID_TEXT_BUTTON} md:min-h-0"
         bind:this={notThisLog}
-        disabled={readOnly || clearing}
-        aria-describedby={readOnly ? gateId : undefined}
+        disabled={clearing}
         onclick={() => (confirming = true)}
         data-testid="raid-not-this-log">{clearing ? copy.clearing : copy.notThisLog}</button
       >

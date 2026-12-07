@@ -21,8 +21,6 @@
     itemName,
     gear,
     closed,
-    canAct,
-    describedBy,
     confirming,
     busy,
     onVote,
@@ -35,9 +33,6 @@
     gear: boolean;
     /** The drop is awarded on the night: no votes, no Award. */
     closed: boolean;
-    /** False while the plan gate holds the officer's tools: the controls show, disabled. */
-    canAct: boolean;
-    describedBy?: string;
     /** This candidate's Award confirm is open. */
     confirming: boolean;
     busy: boolean;
@@ -73,8 +68,7 @@
       mine={candidate.votes.mine}
       subject={candidate.name}
       onVote={closed ? undefined : onVote}
-      disabled={!canAct || busy}
-      {describedBy}
+      disabled={busy}
       testid="guild-loot-votes"
     />
     {#if !closed && !confirming}
@@ -88,7 +82,7 @@
           ><Button
             size="sm"
             tone={candidate.votes.yes >= majority ? 'primary' : 'ghost'}
-            disabled={!canAct || busy}
+            disabled={busy}
             onclick={onAsk}
             testid="guild-loot-award">Award</Button
           ></span

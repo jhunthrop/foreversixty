@@ -33,8 +33,6 @@ export const STATIC_OG_PAGES: Readonly<Record<string, OgContent>> = {
   'sim/specs': { title: 'Spec support', kicker: SIM_KICKER },
   rankings: { title: 'Rankings', kicker: SITE_KICKER },
   ratings: { title: scoreCopy.explainerPageTitle, kicker: SITE_KICKER },
-  premium: { title: 'Premium', kicker: SITE_KICKER },
-  'premium/checkout': { title: 'Premium', kicker: SITE_KICKER },
   guild: { title: 'Guild tools', kicker: 'Sign-ups · attendance · Discord' },
   logs: { title: 'Logs and coaching', kicker: SITE_KICKER },
   'reports/sample': { title: 'Sample report', kicker: 'Logs and coaching' },

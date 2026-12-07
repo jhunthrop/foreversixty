@@ -29,13 +29,6 @@ export const serverRunsCopy = {
   finishedLine: (age: string): string => `Finished ${age}`,
   endedLine: (age: string): string => `Ended ${age}`,
 
-  runAgain: 'Run again',
-  runAgainPending: 'Starting…',
-  runAgainDone: 'Started',
-  runAgainFailed: withRetry('Could not start it again.'),
-  planLapsed: 'Server sims are part of Premium.',
-  seePlans: 'See plans',
-
   /** The sentence in two parts, so the band can set the DPS figure apart in mono. */
   bandLineParts: (specLabel: string, dps: number): { prefix: string; figure: string } => ({
     prefix: `Your ${specLabel} sim finished: `,

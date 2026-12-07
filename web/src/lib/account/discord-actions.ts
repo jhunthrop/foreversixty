@@ -23,7 +23,7 @@ export const NEW_WEBHOOK_EVENTS: DiscordEvents = {
 };
 
 /** `field` is the reserved line under the input, `plans` adds the See plans link, `status` the status line. */
-export type FailureTarget = 'field' | 'plans' | 'status';
+export type FailureTarget = 'field' | 'status';
 
 /**
  * A success with `stays` is a prompt to act somewhere else (check the channel): the status line
@@ -63,8 +63,6 @@ function saveFailure(error: unknown): ActionResult {
     case 'invalid':
     case 'discord':
       return failed('field', notificationsCopy.invalidUrl);
-    case 'not-entitled':
-      return failed('plans', notificationsCopy.notEntitled);
     default:
       return failed('status', notificationsCopy.saveFailed);
   }
@@ -77,8 +75,6 @@ function testFailure(error: unknown): ActionResult {
       return failed('status', notificationsCopy.testFailed(message));
     case 'rate-limited':
       return failed('status', notificationsCopy.testRateLimited);
-    case 'not-entitled':
-      return failed('plans', notificationsCopy.notEntitled);
     default:
       return failed('status', notificationsCopy.testOurError);
   }

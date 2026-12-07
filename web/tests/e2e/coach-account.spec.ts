@@ -35,9 +35,9 @@ async function openAccount(page: Page, id: AccountLineId): Promise<void> {
 
 /** The sentence the line should read, from the same module the page uses. */
 function expectedSentence(id: AccountLineId): string {
-  const { viewer, recent } = RECENT[id];
+  const { recent } = RECENT[id];
   if (typeof recent === 'number') return coachCopy.lastRaidError;
-  const view = lastRaidLine(normalizeRecent(recent), viewer === 'premium', ZONE);
+  const view = lastRaidLine(normalizeRecent(recent), ZONE);
   return view.segments.map((segment) => segment.text).join(SEPARATOR);
 }
 

@@ -3,7 +3,6 @@
 // page sent, so a spec can assert that the typed URL travelled once and never came back.
 import type { Page, Route } from '@playwright/test';
 import type { DiscordNotifications } from '../../../src/lib/account/api';
-import { mockEntitlements } from '../../../src/test-support/billing-fixtures';
 import { DEAD_API_BASE } from '../../hermetic';
 
 /** The channel the saved webhook posts to; deliberately not the webhook id a pasted URL carries. */
@@ -144,7 +143,6 @@ export async function signInMember(page: Page, stages: DiscordMeStages, seen: Di
         user: { id: 7, battletag: 'Fixture#1234', email: null, role: 'user', anonymize: false },
         characters: [],
         guilds: [],
-        entitlements: mockEntitlements({ notifications: stages.entitled ?? true }),
         ...(stages.featureOff === true
           ? {}
           : notificationsKey(currentBlock(stages, seen), stages.connect ?? false)),

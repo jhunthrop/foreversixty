@@ -25,10 +25,10 @@ function deps(overrides: Partial<LootCouncilDeps> = {}): LootCouncilDeps {
   };
 }
 
-async function loaded(officer: boolean, api = deps(), onRefused = vi.fn()) {
-  const state = new LootCouncilState({ guildId: 7, officer, onRefused, deps: api });
+async function loaded(officer: boolean, api = deps()) {
+  const state = new LootCouncilState({ guildId: 7, officer, deps: api });
   await state.load();
-  return { state, api, onRefused };
+  return { state, api };
 }
 
 const firstRow = (state: LootCouncilState) => dropRows(state.night!, state.table)[0];
@@ -102,15 +102,6 @@ describe('LootCouncilState', () => {
     await vi.waitFor(() => expect(state.drop?.award).not.toBeNull());
     await state.undo();
     expect(api.undo).toHaveBeenCalledWith(7, state.night!.drops[2].award?.award_id ?? 1);
-  });
-
-  it('flips the gate once and says so on a plan refusal', async () => {
-    const refused = vi.fn(async () => Promise.reject(new GuildApiError('No', 403, 'raid_guild_required')));
-    const { state, onRefused } = await loaded(true, deps({ vote: refused }));
-    state.select(firstRow(state));
-    await state.vote('k', 'no');
-    expect(onRefused).toHaveBeenCalledWith('raid-guild');
-    expect(state.notice).toBe(WRITE_COPY.vote.ended);
   });
 
   it('reads a closed drop again when the vote came too late', async () => {

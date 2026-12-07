@@ -12,9 +12,6 @@ describe('historyCopy (spec section 6, verbatim)', () => {
     expect(historyCopy.empty).toBe('No history yet. Each rated fight you upload adds a point.');
     expect(historyCopy.parseOneKill).toBe('One kill so far. A line needs two.');
     expect(historyCopy.parseNoKills).toBe('No kills on record yet. Parse charts start with your first kill.');
-    expect(`${historyCopy.freeOwnerSentence} ${historyCopy.freeOwnerLink}.`).toBe(
-      'History charts draw your score and parses over time. See plans.',
-    );
     expect(historyCopy.showFewer).toBe('Show fewer');
     expect(historyCopy.scorePlotLabel).toBe('Score chart. Use the arrow keys to move between points.');
     expect(historyCopy.scoreListLabel).toBe('Fights behind the score');

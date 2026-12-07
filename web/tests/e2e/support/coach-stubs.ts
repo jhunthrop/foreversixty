@@ -15,7 +15,6 @@ import { fileURLToPath } from 'node:url';
 import type { Page, Route } from '@playwright/test';
 import { meAddonFixture } from '../../../src/fixtures/me-addon';
 import type { Me } from '../../../src/lib/account/me-types';
-import { premiumEntitlements } from '../../../src/test-support/billing-fixtures';
 import type {
   CoachFull,
   CoachHistoryPage,
@@ -200,11 +199,7 @@ const OWN = {
 
 function meFor(kind: Exclude<ViewerKind, 'signedOut'>, owned: readonly (keyof typeof OWN)[]): Me {
   const characters = kind === 'officer' || kind === 'stranger' ? [] : owned.map((own) => OWN[own]);
-  const entitlements = {
-    ...premiumEntitlements({ officer_views: kind === 'officer' }),
-    ...(kind === 'free' || kind === 'stranger' ? { log_coach: false } : {}),
-  };
-  return { ...meAddonFixture, characters: characters as unknown as Me['characters'], entitlements };
+  return { ...meAddonFixture, characters: characters as unknown as Me['characters'] };
 }
 
 /** Signs the visitor in as `kind` (the cookie hint plus `/v1/me`) and serves the Onyxia pull. */

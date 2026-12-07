@@ -37,9 +37,9 @@
   ];
   const TONES: readonly ButtonTone[] = ['primary', 'secondary', 'ghost', 'danger'];
   const TONE_WORDS: Readonly<Record<ButtonTone, string>> = {
-    primary: 'Subscribe',
-    secondary: 'Manage billing',
-    ghost: 'See plans',
+    primary: 'Run sim',
+    secondary: 'Open guild',
+    ghost: 'See all',
     danger: 'Remove channel',
   };
   const RING = 'outline-2 outline-offset-2 outline-gold';
@@ -157,7 +157,7 @@
       <div class="flex flex-col gap-2">
         {@render label('muted, loading, empty, error, disabled')}
         <div class="{PLATE_SURFACE} overflow-hidden">
-          <SettingsRow label="Quiet value" glyph={ICON_SETUP} value="Premium only" muted />
+          <SettingsRow label="Quiet value" glyph={ICON_SETUP} value="Officers only" muted />
           <SettingsRow label="Loading value" glyph={ICON_SIM} loading />
           <SettingsRow label="Empty value" glyph={ICON_RANKINGS} empty />
           <SettingsRow label="Error value" glyph={ICON_LOGS} error="Could not load" />

@@ -1,13 +1,12 @@
 <!-- web/src/components/sim/tools/BulkRunBar.svelte -->
 <!-- The run line every tool page shares (mock design/mocks/ws_simtools.py): the quick sim's own
      ControlBar (SimRunBar: fight, length, targets, buffs, precision, More settings and the one
-     primary; a payer's "Run on our servers" is in More settings, as on /sim), with the tool's precision choices and words, then the standing lines under it: the
-     combination count, what the precision costs, the cap and anything that blocks a run. The cap
-     notice never trims the list: it says what would exceed the cap and by how much, and offers the
-     lane that would allow it. More settings is the quick sim's sheet (target, execute, buffs, the
+     primary), with the tool's precision choices and words, then the standing lines under it: the
+     combination count, what the precision costs, the cap and anything that blocks a run. Every run
+     is a browser run. The cap notice never trims the list: it says what would exceed the cap and
+     by how much. More settings is the quick sim's sheet (target, execute, buffs, the
      raw request). -->
 <script lang="ts">
-  import { PREMIUM_LINKS } from '../../../lib/billing/premium-links';
   import type { BulkStore } from '../../../lib/sim/bulk-store.svelte';
   import { BULK_PRECISIONS, LOW_CORE_CAP, type Precision } from '../../../lib/sim/bulk-types';
   import { bulkCopy, simCopy } from '../../../lib/sim/copy';
@@ -15,7 +14,6 @@
   import { isSimulatedSpec, specDisplayName } from '../../../lib/sim/spec-label';
   import type { PrimaryAction } from '../../../lib/sim/answer';
   import type { PrecisionId } from '../../../lib/sim/precision';
-  import { LINK } from '../../../lib/ui/primitives';
   import MoreSettingsSheet from '../MoreSettingsSheet.svelte';
   import SimRunBar from '../SimRunBar.svelte';
 
@@ -34,7 +32,7 @@
    * a weights run is one flat iteration count with no stage ladder to describe.
    */
   const combinationTool = $derived(store.tool !== 'weights');
-  const running = $derived(store.phase === 'running' || store.serverRunning);
+  const running = $derived(store.phase === 'running');
   /**
    * Task 3 (healer review BLOCKER, `/sim/weights` "fails silently" for 64s; MAJOR on the
    * other three tools, a raw Go error after "setting up a run"): every tool page mounts
@@ -143,16 +141,6 @@
   {#if store.capNotice !== null}
     <p class={BLOCK} role="alert" data-testid="sim-cap-notice">
       {bulkCopy.capNotice(store.capNotice.cap, store.capNotice.combinations)}
-      {#if store.serverCapNotice === null}
-        <span class="text-muted"
-          >{bulkCopy.capPremiumNote}
-          <a href={PREMIUM_LINKS.serverSims} class={LINK}>{bulkCopy.seePlans}</a></span
-        >
-      {:else}
-        <span class="text-muted"
-          >{bulkCopy.serverCapNotice(store.serverCapNotice.cap, store.serverCapNotice.combinations)}</span
-        >
-      {/if}
     </p>
   {/if}
   {#if store.progressLine !== ''}
@@ -176,12 +164,7 @@
     classSlug={store.character.class_slug}
     names={store.simBuffs}
     request={store.requestPreview}
-    disabled={running || store.serverCapNotice !== null}
-    premium={store.premium}
-    onserver={() => {
-      moreOpen = false;
-      void store.runOnServer();
-    }}
+    disabled={running}
     onclose={() => (moreOpen = false)}
     onchange={(next) => store.setSettings(next)}
     onvalidate={(json) => store.validateRequest(json)}

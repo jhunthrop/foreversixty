@@ -16,16 +16,15 @@ import { loadPresetSets } from './preset-sets';
 import { loadItemsWithCurrentFallback, loadReference, loadTalents, playableRaces } from '../planner/load';
 import type { Item, RaceRow, TalentFile } from '../planner/types';
 import { indexTalents } from '../planner/rules';
-import { dispatchServerSim, fetchSim, fetchSimProgress, saveSim } from './api';
+import { saveSim } from './api';
 import { needsRace, toCharacterSpec, type SimCharacter } from './character';
 import { loadActionNames, type ActionNames } from './action-names';
 import { EMPTY_BUFF_NAMES, loadBuffNames, type BuffNames } from './buff-names';
 import { simCopy } from './copy';
 import { EMPTY_ESTIMATE } from './estimate';
-import { precisionPlan, relativeError, type Lane, type PrecisionId } from './precision';
+import { precisionPlan, relativeError, type PrecisionId } from './precision';
 import type { RequestValidation } from './engine';
-import { humaniseServerFailure } from './engine-error';
-import { buildSimRequest, type RunHandle, type RunInput } from './run';
+import type { RunHandle, RunInput } from './run';
 import {
   defaultSettings,
   encounterFor,
@@ -46,21 +45,10 @@ import {
 } from './sources';
 import { createRequestMethods, runAndSettle, type StoreRequestDeps } from './store-request';
 import { parseCharacterPath, type CharacterPath } from '../characters';
-import type { Estimate, SimProgress, SimRequest, SimResult, SourceKind } from './types';
+import type { Estimate, SimRequest, SimResult, SourceKind } from './types';
 import { createPool, type SimPool } from './worker';
 
 export type SimPhase = 'idle' | 'loading-character' | 'loading-engine' | 'running' | 'done' | 'error';
-
-/**
- * The server lane's poll interval (`runOnServer` below). `SimStoreInit.serverPollMs` is
- * the seam a test overrides instead of mocking timers -- the same reason `run.ts` takes a
- * `now` function rather than calling `Date.now()` itself.
- */
-const DEFAULT_SERVER_POLL_MS = 2000;
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 // A plain Map, not a SvelteMap: `items` below is replaced wholesale when the class changes
 // and only ever read by key, so per-key tracking would be machinery for mutations that
@@ -129,8 +117,6 @@ export interface SimStoreInit {
    * the settings and the precision as well as the character.
    */
   request?: SimRequest;
-  /** Overrides `runOnServer`'s poll interval. Tests pass a short one; production takes the default. */
-  serverPollMs?: number;
   /** The page was opened to view a character (`keep=1`): no load on it moves the reader's
    *  header character. */
   keep?: boolean;
@@ -157,9 +143,6 @@ export function createSimStore(init: SimStoreInit) {
   // The engine's own message for the last failure. sim/request names the buff or
   // consumable id it refused, and that text is shown verbatim rather than paraphrased.
   let detail = $state('');
-  // Read from `user.premium` on GET /v1/me by SimView; false until it says otherwise, so a
-  // signed-out or non-premium visitor never sees a control they cannot use.
-  let premium = $state(false);
   /**
    * The build's race list, for the strip's one-time picker. A logged fight records no race
    * (Task 7), so a character loaded from one arrives with `race_slug === PENDING_RACE` and
@@ -172,7 +155,7 @@ export function createSimStore(init: SimStoreInit) {
    * The adopt in flight, if any. `character` is set before the talent file and the item
    * table have arrived, so the strip renders at once -- and a Run pressed in that window
    * used to be refused with the generic failure because `talents` was still null. run()
-   * and runOnServer() wait on this instead.
+   * waits on this instead.
    */
   let adopting: Promise<void> = Promise.resolve();
   let adoptPending = false;
@@ -197,18 +180,6 @@ export function createSimStore(init: SimStoreInit) {
   // and writes nothing more (store-request.ts runAndSettle), so its result can never show
   // under the character that replaced it.
   let browserRunGeneration = 0;
-
-  // True for the duration of a runOnServer() call, set synchronously before its first
-  // `await` -- both the reentrancy guard (a second call while one is in flight is a no-op)
-  // and what RunControl disables the primary button on, the server lane's own equivalent
-  // of run()'s `phase = 'loading-engine'` guard.
-  let serverRunning = $state(false);
-  // Bumped by dispose() and by adopt() (a new character invalidates whatever server-lane
-  // poll was still running for the old one). runOnServer() captures its own generation and
-  // checks it against this after every `await`; once they disagree it returns without
-  // touching any more state, which is what keeps a disposed store's poll loop from writing
-  // to fields nothing renders any more.
-  let serverRunGeneration = 0;
 
   function poolOnce(): SimPool {
     pool ??= createPool({});
@@ -256,10 +227,6 @@ export function createSimStore(init: SimStoreInit) {
   }
 
   async function adoptInner(load: Promise<SourceResult>): Promise<void> {
-    // A new character invalidates any server-lane poll still in flight for the old one --
-    // see runOnServer()'s own generation check.
-    serverRunGeneration += 1;
-    serverRunning = false;
     phase = 'loading-character';
     message = null;
     const outcome = await load;
@@ -494,15 +461,6 @@ export function createSimStore(init: SimStoreInit) {
     get relativeError() {
       return relative;
     },
-    /**
-     * Which lane the figure on screen ran on: `run()` is always `'browser'`,
-     * `runOnServer()` is always `'server'` -- there is no third. Reflects whichever ran
-     * most recently rather than a player-facing choice; `run()` and `runOnServer()` are
-     * two separate buttons, not one control with a lane setting.
-     */
-    get lane(): Lane {
-      return serverRunning ? 'server' : 'browser';
-    },
     get estimate() {
       return estimate;
     },
@@ -534,14 +492,6 @@ export function createSimStore(init: SimStoreInit) {
     get itemsStatus() {
       return itemsStatus;
     },
-    get premium() {
-      return premium;
-    },
-    /** True for the duration of a `runOnServer()` call. RunControl disables the primary
-     *  button and the server-lane button on it, the same way it does for `loadingEngine`. */
-    get serverRunning() {
-      return serverRunning;
-    },
     /** The build's races, for the strip's picker. Empty until a character has loaded. */
     get races() {
       return races;
@@ -551,9 +501,6 @@ export function createSimStore(init: SimStoreInit) {
       return character !== null && needsRace(character);
     },
 
-    setPremium(value: boolean): void {
-      premium = value;
-    },
     /**
      * The player answering the strip's race question. It is a whole-character replacement
      * rather than a mutation, the way every other state change in this file is, and it
@@ -660,135 +607,6 @@ export function createSimStore(init: SimStoreInit) {
       await runAndSettle(requestDeps, poolOnce(), input);
     },
 
-    /**
-     * Runs the same request on the server lane, then polls it to a finish.
-     *
-     * `buildSimRequest` is the one place a `SimRequest` is assembled (`run()` above uses
-     * it too), so the browser and server lanes can never disagree about what they simmed.
-     * A 402 comes back from `dispatchServerSim` as a `SimApiError` already carrying
-     * `simCopy.premiumRequired` (api.ts's `asSimError`); it is shown as `message` and
-     * nothing else here has been touched yet, so the browser lane's own estimate and
-     * result stay on screen exactly as they were -- there is nothing to roll back.
-     *
-     * Once dispatched, `fetchSimProgress` is polled every `serverPollMs` (2s in
-     * production), updating `estimate.mean` and `iterationsDone` the way the browser
-     * pool's own progress callback does, so RunControl renders both lanes identically.
-     * `fetchSim` then fetches the finished result -- progress alone carries no summary.
-     *
-     * Two guards against the same class of bug -- state written by a run nothing wants any
-     * more:
-     *   - `serverRunning` is set synchronously, before the first `await`, so a fast double
-     *     click cannot dispatch (and pay for) the same premium run twice.
-     *   - `generation` is this call's own snapshot of `serverRunGeneration`. `dispose()`
-     *     and a new `adopt()` both bump the counter, and every state write below is guarded
-     *     by `stillCurrent()`: a poll that outlives the component or the character it ran
-     *     for stops touching `phase`/`estimate`/`result` on its next check, rather than
-     *     looping forever against a store nothing renders any more.
-     */
-    async runOnServer(): Promise<void> {
-      if (serverRunning) return;
-      if (character === null) {
-        message = simCopy.noCharacter;
-        return;
-      }
-      if (adoptPending) await adopting;
-      const index = talents === null ? null : indexTalents(talents);
-      if (index === null) {
-        message = simCopy.failed;
-        return;
-      }
-
-      serverRunning = true;
-      const generation = ++serverRunGeneration;
-      const stillCurrent = (): boolean => generation === serverRunGeneration;
-
-      try {
-        message = null;
-        detail = '';
-
-        const plan = precisionPlan(precisionId, 'server');
-        const request = buildSimRequest({
-          spec: character.spec,
-          source: character.source,
-          character: toCharacterSpec(
-            character,
-            index,
-            settings.buffs,
-            settings.consumables,
-            settings.cooldowns,
-          ),
-          encounter: encounterFor(settings.encounter, character.level),
-          iterations: plan.iterations,
-          targetError: plan.targetError,
-          preset: requestPresetFor(settings),
-        });
-
-        let simId: string;
-        try {
-          simId = await dispatchServerSim(request, init.apiBase);
-        } catch (error) {
-          if (stillCurrent()) message = humaniseServerFailure(error, simCopy.failed);
-          return;
-        }
-        if (!stillCurrent()) return;
-
-        iterationsTotal = plan.iterations;
-        iterationsDone = 0;
-        relative = 0;
-
-        const pollMs = init.serverPollMs ?? DEFAULT_SERVER_POLL_MS;
-        for (;;) {
-          await delay(pollMs);
-          if (!stillCurrent()) return;
-
-          let progress: SimProgress;
-          try {
-            progress = await fetchSimProgress(simId, init.apiBase);
-          } catch (error) {
-            if (stillCurrent()) {
-              message = humaniseServerFailure(error, simCopy.failed);
-              phase = result !== null ? 'done' : 'error';
-            }
-            return;
-          }
-          if (!stillCurrent()) return;
-
-          iterationsDone = progress.iterations_done;
-          if (progress.dps !== undefined) estimate = { ...estimate, mean: progress.dps };
-
-          if (progress.state === 'error') {
-            message = simCopy.failed;
-            phase = result !== null ? 'done' : 'error';
-            return;
-          }
-          if (progress.state === 'done') {
-            try {
-              const finished = await fetchSim(simId, init.apiBase);
-              if (stillCurrent()) {
-                result = finished;
-                estimate = finished.dps;
-                iterationsDone = finished.iterations_run;
-                iterationsTotal = finished.request.iterations;
-                relative = relativeError(finished.dps);
-                phase = 'done';
-              }
-            } catch (error) {
-              if (stillCurrent()) {
-                message = humaniseServerFailure(error, simCopy.failed);
-                phase = result !== null ? 'done' : 'error';
-              }
-            }
-            return;
-          }
-        }
-      } finally {
-        // Only clears the flag this call itself set: dispose()/adopt() already cleared it
-        // (and moved the generation past this call's own) when they are the reason this is
-        // running, and a newer runOnServer() call may have set it again by now.
-        if (stillCurrent()) serverRunning = false;
-      }
-    },
-
     /** The request the page would send right now, or null with no character or talents. */
     buildRequest(): SimRequest | null {
       return requestMethods.buildRequest();
@@ -832,8 +650,6 @@ export function createSimStore(init: SimStoreInit) {
 
     dispose(): void {
       handle?.cancel();
-      serverRunGeneration += 1;
-      serverRunning = false;
       pool?.terminate();
       pool = null;
     },

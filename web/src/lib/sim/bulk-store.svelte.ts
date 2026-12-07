@@ -24,7 +24,6 @@ import {
   type TalentLoadout,
   type WeightsRequest,
 } from './bulk-types';
-import { MAX_SERVER_POLLS, runServerJob } from './bulk-server-run';
 import {
   applyRequestFields,
   buildRequest,
@@ -93,7 +92,6 @@ export const MODE_OF_TOOL: Record<Exclude<SimTool, 'weights'>, BulkMode> = {
 
 export type BulkPhase = 'idle' | 'loading-character' | 'counting' | 'running' | 'done' | 'error';
 
-const DEFAULT_SERVER_POLL_MS = 2000;
 const COUNT_DEBOUNCE_MS = 250;
 
 /**
@@ -124,9 +122,6 @@ export interface BulkStoreInit {
   pool?: SimPool;
   /** Injected by tests; production reads `navigator.hardwareConcurrency`. */
   hardwareConcurrency?: number;
-  serverPollMs?: number;
-  /** Injected by tests; production uses `MAX_SERVER_POLLS`. */
-  serverPollLimit?: number;
   /** Injected by tests, so the phase gate is not a clock-dependent assertion. */
   now?: () => Date;
   /** The page was opened to view a character (`keep=1`): no load on it moves the reader's
@@ -148,7 +143,6 @@ export function createBulkStore(init: BulkStoreInit) {
   let settings = $state<SimSettings>(defaultSettings());
   let message = $state<string | null>(null);
   let detail = $state('');
-  let premium = $state(false);
 
   let items = $state<Map<number, Item>>(toItemMap([]));
   let sets = $state<ItemSet[]>([]);
@@ -181,9 +175,6 @@ export function createBulkStore(init: BulkStoreInit) {
   let consumableIds = $state<string[]>([]);
   let combinations = $state<number | null>(null);
   let capNotice = $state<{ cap: number; combinations: number } | null>(null);
-  // Set when the count is past the premium lane's own cap too, so the page does not offer
-  // a server run the API would refuse at submit (contract 10.1 A2, 5,000).
-  let serverCapNotice = $state<{ cap: number; combinations: number } | null>(null);
   let progress = $state<BulkProgress | null>(null);
   let result = $state<SimResult | null>(null);
 
@@ -192,7 +183,7 @@ export function createBulkStore(init: BulkStoreInit) {
   // hold at once.
   let pickedBosses = $state<string[]>([]);
   /**
-   * `pickedBosses` frozen at the last `run()`/`runOnServer()`/`runRequest()` -- Droptimizer.
+   * `pickedBosses` frozen at the last `run()`/`runRequest()` -- Droptimizer.
    * svelte's `pickedWithNothingTried` argument, deliberately not the live `pickedBosses`:
    * a source ticked AFTER a run must not read as "untried" for a result it was never part
    * of (final whole-branch review, Important 3's deferred minor).
@@ -207,8 +198,6 @@ export function createBulkStore(init: BulkStoreInit) {
   let pool: SimPool | null = init.pool ?? null;
   let handle: BulkRunHandle | null = null;
   let stopRequested = false;
-  let serverRunning = $state(false);
-  let serverGeneration = 0;
   let countTimer: ReturnType<typeof setTimeout> | null = null;
 
   function poolOnce(): SimPool {
@@ -218,8 +207,6 @@ export function createBulkStore(init: BulkStoreInit) {
 
   /** Every source funnels through here, so the "a bad paste keeps the page" rule is once. */
   async function adopt(load: Promise<SourceResult>): Promise<void> {
-    serverGeneration += 1;
-    serverRunning = false;
     phase = 'loading-character';
     message = null;
     const outcome = await load;
@@ -241,7 +228,6 @@ export function createBulkStore(init: BulkStoreInit) {
     result = null;
     progress = null;
     capNotice = null;
-    serverCapNotice = null;
     combinations = null;
     submittedDropPicks = [];
     await loadDataFor(outcome.character);
@@ -385,7 +371,6 @@ export function createBulkStore(init: BulkStoreInit) {
     setHandle: (value) => (handle = value),
     setCapNotice: (value) => (capNotice = value),
     setCombinations: (value) => (combinations = value),
-    bumpServerGeneration: () => (serverGeneration += 1),
   };
 
   /**
@@ -402,7 +387,6 @@ export function createBulkStore(init: BulkStoreInit) {
     setDetail: (value) => (detail = value),
     setCombinations: (value) => (combinations = value),
     setCapNotice: (value) => (capNotice = value),
-    setServerCapNotice: (value) => (serverCapNotice = value),
   };
 
   /** The live combination count. Thin wiring only -- see `bulk-store-request.ts`'s own
@@ -486,10 +470,6 @@ export function createBulkStore(init: BulkStoreInit) {
     get capNotice() {
       return capNotice;
     },
-    /** Non-null only when even the premium lane's 5,000 would be exceeded. */
-    get serverCapNotice() {
-      return serverCapNotice;
-    },
     get consumableIds() {
       return consumableIds;
     },
@@ -522,12 +502,6 @@ export function createBulkStore(init: BulkStoreInit) {
     },
     get detail() {
       return detail;
-    },
-    get premium() {
-      return premium;
-    },
-    get serverRunning() {
-      return serverRunning;
     },
     get showUpcoming() {
       return showUpcoming;
@@ -598,9 +572,6 @@ export function createBulkStore(init: BulkStoreInit) {
       return validateRequestJson(requestDeps, json);
     },
 
-    setPremium(value: boolean): void {
-      premium = value;
-    },
     setMessage(text: string | null): void {
       message = text;
     },
@@ -734,9 +705,6 @@ export function createBulkStore(init: BulkStoreInit) {
     },
 
     async run(): Promise<void> {
-      // A premium poll owns `result`/`phase` while it runs; refuse rather than race it,
-      // the same guard `runOnServer()` puts on itself (fix round 1, Minor).
-      if (serverRunning) return;
       // Unenforced invariant (fix round 3): `runBulk` never calls `pool.validate` itself.
       // `buildRequest` only runs `validateBulk`'s rules, not `encounter` bounds like
       // `targets` (1-10) -- those stay in range only because `SettingsBar`'s `withTargets`
@@ -766,7 +734,6 @@ export function createBulkStore(init: BulkStoreInit) {
      * the one function both paths now call, so a third path cannot reopen this gap again.
      */
     async runRequest(request: unknown): Promise<void> {
-      if (serverRunning) return;
       const parsed = request as Partial<BulkRequest & WeightsRequest>;
       if (parsed.bulk === undefined && parsed.weights === undefined) return;
       if (parsed.weights !== undefined && parsed.spec !== undefined) {
@@ -785,68 +752,13 @@ export function createBulkStore(init: BulkStoreInit) {
     stop(): void {
       stopRequested = true;
       handle?.cancel();
-      // One Stop button covers both lanes (fix round 1, Important 1): bumping the
-      // generation unwinds the premium poll on its next `await`, and `serverRunning` flips
-      // now rather than waiting for that poll to notice.
-      serverGeneration += 1;
-      serverRunning = false;
-    },
-
-    /**
-     * The same envelope, on the premium lane. The dispatch-and-poll mechanics live in
-     * `bulk-server-run.ts` (fix round 1's split, for the 800-line cap); this is only the
-     * wiring from that module's updates onto this store's own `$state`.
-     */
-    async runOnServer(): Promise<void> {
-      if (serverRunning) return;
-      // Task 8, sub-item 2: the server lane keeps its own (unguarded) default -- only a
-      // weights request reads `lane` at all, and only to pick its iteration base.
-      const outcome = buildRequest(requestDeps, 'server');
-      if ('error' in outcome) {
-        message = outcome.error;
-        return;
-      }
-      submittedDropPicks = pickedBosses;
-      const request = outcome.request;
-      serverRunning = true;
-      const generation = ++serverGeneration;
-      const current = (): boolean => generation === serverGeneration;
-      message = null;
-      detail = '';
-      try {
-        await runServerJob(
-          request,
-          {
-            apiBase: init.apiBase,
-            pollMs: init.serverPollMs ?? DEFAULT_SERVER_POLL_MS,
-            pollLimit: init.serverPollLimit ?? MAX_SERVER_POLLS,
-            isCurrent: current,
-            hasPriorResult: () => result !== null,
-          },
-          (update) => {
-            if (update.kind === 'progress') progress = update.progress;
-            else if (update.kind === 'message') message = update.message;
-            else if (update.kind === 'failed') {
-              message = update.message;
-              phase = update.phase;
-            } else {
-              result = update.result;
-              progress = null;
-              phase = 'done';
-            }
-          },
-        );
-      } finally {
-        if (current()) serverRunning = false;
-      }
     },
 
     /**
      * Saves a finished browser-lane result via `POST /v1/sims` (contract 10.6: that route
      * "remains the browser-result save" for every kind) -- mirrors `store.svelte.ts`'s own
      * `save()`: same signature, null on failure without touching `message` (a save failure
-     * is the save form's own concern). No `result.lane` check: a server-lane result already
-     * has its own `sim_id`, so wiring this to only a browser-lane result is Task 16's job.
+     * is the save form's own concern).
      */
     async save(title?: string): Promise<string | null> {
       if (result === null) return null;
@@ -860,8 +772,6 @@ export function createBulkStore(init: BulkStoreInit) {
     dispose(): void {
       handle?.cancel();
       if (countTimer !== null) clearTimeout(countTimer);
-      serverGeneration += 1;
-      serverRunning = false;
       pool?.terminate();
       pool = null;
     },

@@ -1,24 +1,11 @@
 // web/src/lib/creators/model.ts
 // The creator pages' types (the API's shapes, api/openapi.yaml) and the little arithmetic they
-// show: what one player is worth to a creator in a first year (the public page's worked examples,
-// from PROGRAM_TERMS and the plan table), money and counts through the shared formatters, a month's
-// label, the Stripe status Tag, and which action a statement offers. Every rule that decides money
+// show: money and counts through the shared formatters, a month's label, the Stripe status Tag, and which action a statement offers. Every rule that decides money
 // lives in the API (api/internal/creators); this module only formats what the API answered.
 import type { TagTone } from '../../components/ui/Tag.svelte';
-import {
-  CENTS_PER_DOLLAR,
-  FOUNDER_LAST_DAY,
-  PLANS,
-  entryPrice,
-  formatPrice,
-  formatUsd,
-  type Interval,
-  type PlanKey,
-} from '../billing/plans';
 import { DAY_MS, MONTHS, utcDayMonth, utcDayMonthYear } from '../dates';
 import { EMPTY_FIGURE, grouped, usdCents } from '../format/number';
 import {
-  PROGRAM_TERMS,
   adminCreatorsCopy,
   applyCopy,
   creatorStatsCopy,
@@ -28,48 +15,7 @@ import {
   type Platform,
 } from './copy';
 
-const MONTHS_PER_YEAR = 12;
-const PERCENT = 100;
-
-/** The plans a worked example shows: a player's Premium both ways, and a guild's officer on each guild plan. */
-export const EXAMPLE_PLANS: readonly { plan: PlanKey; interval: Interval }[] = [
-  { plan: 'premium', interval: 'yearly' },
-  { plan: 'premium', interval: 'monthly' },
-  { plan: 'guild', interval: 'yearly' },
-  { plan: 'raid_guild', interval: 'yearly' },
-];
-
-/** Dollars a creator earns in a player's first year on `plan`, paid per `interval`. */
-export function firstYearEarnings(plan: PlanKey, interval: Interval, founder: boolean): number {
-  const price = entryPrice(PLANS[plan], interval, founder);
-  const paymentsInShare =
-    interval === 'monthly' ? PROGRAM_TERMS.shareMonths : PROGRAM_TERMS.shareMonths / MONTHS_PER_YEAR;
-  return PROGRAM_TERMS.bountyUsd + (price * paymentsInShare * PROGRAM_TERMS.sharePercent) / PERCENT;
-}
-
-export interface EarningsRow {
-  readonly id: string;
-  /** `Premium, $40 a year`. */
-  readonly label: string;
-  /** `$22`. */
-  readonly value: string;
-  /** While founder prices last, the same player at list price: `$27 at list price after 6 Jan 2027`. */
-  readonly sub?: string;
-}
-
-/** The worked examples at today's prices (founder prices while the window is open). */
-export function earningsRows(founder: boolean): readonly EarningsRow[] {
-  return EXAMPLE_PLANS.map(({ plan, interval }) => ({
-    id: `${plan}-${interval}`,
-    label: `${PLANS[plan].name}, ${formatPrice(entryPrice(PLANS[plan], interval, founder), interval)}`,
-    value: formatUsd(firstYearEarnings(plan, interval, founder)),
-    ...(founder
-      ? {
-          sub: `${formatUsd(firstYearEarnings(plan, interval, false))} at list price after ${FOUNDER_LAST_DAY}`,
-        }
-      : {}),
-  }));
-}
+const CENTS_PER_DOLLAR = 100;
 
 export type StripeStatus = keyof typeof stripeStatusCopy;
 
@@ -181,7 +127,8 @@ export function money(cents: number): string {
 
 /** A cap as the owner types it: whole dollars (`$500`), cents only when it has them. */
 export function capDollars(cents: number): string {
-  return formatUsd(cents / CENTS_PER_DOLLAR);
+  const dollars = cents / CENTS_PER_DOLLAR;
+  return cents % CENTS_PER_DOLLAR === 0 ? `$${dollars}` : `$${dollars.toFixed(2)}`;
 }
 
 export function count(value: number): string {

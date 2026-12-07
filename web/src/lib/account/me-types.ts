@@ -1,22 +1,26 @@
 // The wire shapes of `GET /v1/me`: pure types, kept out of api.ts so the request code there
 // stays under the file cap. api.ts re-exports every name, so importers are unchanged.
-import type {
-  BillingFacts,
-  GuildClaimView,
-  GuildCoveredView,
-  GuildSubscribeView,
-  GuildTier,
-  GuildVerifyView,
-  MeEndedSeat,
-  MeSeat,
-  MeSeatOffer,
-} from '../billing/contract';
+
+/** A guild's claim state in `/v1/me` (api guilds ClaimState*). */
+export const CLAIM_STATES = ['unclaimed', 'pending', 'claimed', 'contested'] as const;
+export type ClaimState = (typeof CLAIM_STATES)[number];
+
+export interface GuildClaimView {
+  state: ClaimState;
+  yours: boolean;
+  pending_yours: boolean;
+  /** Sent only to a verified officer. */
+  holder_name: string | null;
+}
+
+export interface GuildVerifyView {
+  has_approver: boolean;
+}
 
 /**
- * The standing fields `GET /v1/me` adds to each guild entry (spec
- * design/specs/2026-10-27-subscribe-and-join.md section 8). Every one is optional: an older
- * API sends none, and `normalizeMeGuild` turns that into "unknown" (`subscribe: null`), which
- * the web draws as an identity-only card.
+ * The standing fields `GET /v1/me` adds to each guild entry. Every one is optional: an older
+ * API sends none, and `normalizeMeGuild` (me-normalize.ts) turns that into "unknown" (null),
+ * which the web draws as an identity-only card.
  */
 export interface MeGuildStanding {
   /** The guild page's slug; absent on an older API, so the hand-off link is hidden then. */
@@ -28,8 +32,6 @@ export interface MeGuildStanding {
   roster_count?: number | null;
   claim?: GuildClaimView | null;
   verify?: GuildVerifyView | null;
-  covered?: GuildCoveredView | null;
-  subscribe?: GuildSubscribeView | null;
 }
 
 export const GUILD_FACTIONS = ['alliance', 'horde'] as const;
@@ -141,61 +143,12 @@ export interface MeGuild extends MeGuildStanding {
   verified: boolean;
   verified_count: number;
   /**
-   * Non-null only for a verified officer/leader of a guild with an active guild-plan
-   * entitlement (spec 1.4) -- billing detail, gated tighter than membership alone. Optional
-   * because the live API does not send it yet (the API lane has not landed); every reader
-   * treats a missing key the same as null.
-   */
-  plan?: GuildBillingView | null;
-  /**
    * What the account may do in this guild (`approve`, `remove`, `settings`, `award`,
-   * `billing`, `release`), from the API's one rule (api `guilds.Capabilities`). The page draws
+   * `release`), from the API's one rule (api `guilds.Capabilities`). The page draws
    * a control exactly when its word is here, never from the rank. Optional so a response from
    * before it reads as an empty list.
    */
   can?: string[];
-}
-
-/** Spec 1.4: every Can() feature pre-resolved for the caller, plus their own billing state. */
-export interface EntitlementsView {
-  /** Absent until the API sends it. */
-  personal_portal?: boolean;
-  server_sims: boolean;
-  retention: boolean;
-  multi_compare: boolean;
-  history: boolean;
-  notifications: boolean;
-  officer_views: boolean;
-  roster_check: boolean;
-  log_coach: boolean;
-  supporter_mark: boolean;
-  billing: BillingView | null;
-}
-
-export interface BillingView extends BillingFacts {
-  /** Absent until the API sends it; a live Stripe row with none reads as stripe. */
-  source?: 'stripe' | 'grant';
-  plan: string;
-  status: string;
-  current_period_end: string | null;
-  cancel_at_period_end: boolean;
-  /** The free trial's end (its first charge) while the plan trials; absent from older APIs. */
-  trial_end?: string | null;
-}
-
-export interface GuildBillingView {
-  tier: GuildTier;
-  you_hold_seat: boolean;
-  /** `officer_tools` is a scoped grant for Award, Undo and Nudge only; `plan` is the guild plan. */
-  scope: 'plan' | 'officer_tools';
-  status: string;
-  current_period_end: string | null;
-  cancel_at_period_end: boolean;
-  /** Empty for a plan granted through the CLI, never through Stripe -- there is no billing
-   *  contact to name (api/internal/auth/handler.go's attachGuildPlans). A reader must not
-   *  show "Billed by" with nothing after it. */
-  billed_by: string;
-  you_are_billing_contact: boolean;
 }
 
 /** A server run that finished while the member was away, from GET /v1/me. */
@@ -214,18 +167,9 @@ export interface Me {
     email: string | null;
     role: string;
     anonymize: boolean;
-    /**
-     * The premium flag, set by hand until payments exist. Optional and kept only for
-     * backward compatibility with e2e fixtures written before the entitlements API landed
-     * (web lane ruling A, docs/superpowers/plans/2026-09-21-pay-web.md) -- new code reads
-     * `entitlements.server_sims` via `effectiveServerSims`, never this field directly.
-     */
-    premium?: boolean;
   };
   characters: MeCharacter[];
   guilds: MeGuild[];
-  /** Optional: absent until the API lane ships spec 1.4's block. See effectiveServerSims. */
-  entitlements?: EntitlementsView;
   /** RFC3339; spec 2026-09-22 §6, omitted when this account has never imported from
    *  Battle.net. */
   bnet_imported_at?: string;
@@ -244,9 +188,6 @@ export interface Me {
   creator_requests?: number;
   /** Unseen finished server runs, newest first, at most 3. Absent on an older API. */
   finished_sims?: FinishedSim[];
-  seat?: MeSeat | null;
-  seat_offer?: MeSeatOffer | null;
-  ended_seat?: MeEndedSeat | null;
   /** Absent on an older API. */
   server_sims?: { runs_this_month: number };
   /** Keyed by channel; `discord` is null when nothing is saved. Absent on an older API. */
@@ -260,9 +201,9 @@ export interface Me {
 }
 
 /** Why posts stopped while a webhook is kept (spec 2026-10-25-discord-notifications §10). */
-export type DiscordDisabledReason = 'failed five times' | 'plan lapsed';
+export type DiscordDisabledReason = 'failed five times';
 
-/** The three event flags a member can choose; the first two are what the Premium row counts. */
+/** The three event flags a member can choose; the first two are what the state line counts. */
 export interface DiscordEvents {
   sim_finished: boolean;
   upload_parsed: boolean;

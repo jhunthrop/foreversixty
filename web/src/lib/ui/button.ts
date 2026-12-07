@@ -5,7 +5,7 @@
 // label in sentence case. A caller composes `${BUTTON_PRIMARY} ${BUTTON_MD}`, or takes
 // `button('primary', 'md')`. Disabled reads at 45 % with a not-allowed cursor, except a busy button,
 // which keeps its look (aria-busy="true"; the caller swaps the glyph for ui/Spinner and the label for
-// the busy word). Premium in the nav is its own recipe (nav.css: their Subscribe, exactly).
+// the busy word).
 
 const BASE =
   'rounded-field inline-flex items-center justify-center gap-2 border px-5 button-label whitespace-nowrap ' +
@@ -39,20 +39,13 @@ export const BUTTON_DANGER =
   `${BASE} text-wipe border-wipe/40 bg-transparent ` +
   '[@media(hover:hover)_and_(pointer:fine)]:hover:border-wipe active:translate-y-px';
 
-/** Blizzard Forever's teal Subscribe, exactly (owner 2026-11-08): flat teal-edge, no separate edge,
- *  the control radius, a white semibold label. The nav's Premium door (nav.css) and the Premium plan's
- *  buy button on /premium; nowhere else. */
-export const BUTTON_SUBSCRIBE =
-  `${BASE} border-teal-edge text-strong bg-teal-edge ` +
-  '[@media(hover:hover)_and_(pointer:fine)]:hover:brightness-[1.08] active:translate-y-px active:brightness-[.92]';
-
 /** 44 px everywhere. */
 export const BUTTON_MD = 'h-11';
 
 /** 36 px from 1024 with a fine pointer; 44 px below, where the hit target has to clear the minimum. */
 export const BUTTON_SM = 'h-11 lg:[@media(pointer:fine)]:h-9';
 
-export type ButtonTone = 'primary' | 'secondary' | 'ghost' | 'danger' | 'subscribe';
+export type ButtonTone = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'md' | 'sm';
 
 const TONES: Readonly<Record<ButtonTone, string>> = {
@@ -60,7 +53,6 @@ const TONES: Readonly<Record<ButtonTone, string>> = {
   secondary: BUTTON_SECONDARY,
   ghost: BUTTON_GHOST,
   danger: BUTTON_DANGER,
-  subscribe: BUTTON_SUBSCRIBE,
 };
 
 const SIZES: Readonly<Record<ButtonSize, string>> = { md: BUTTON_MD, sm: BUTTON_SM };

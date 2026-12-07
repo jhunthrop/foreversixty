@@ -488,12 +488,10 @@ for (const [name, block] of [
 // (the cached /v1/me and the stored heights) at both widths, and cold (nothing stored) once per width.
 const RESERVE_STATES: { state: HintState; stages: Omit<DiscordMeStages, 'hold'> }[] = [
   { state: 'none', stages: { initial: null, featureOff: true } },
-  { state: 'free', stages: { initial: null, entitled: false } },
   { state: 'connect', stages: { initial: null, connect: true } },
   { state: 'form', stages: { initial: null } },
   { state: 'saved', stages: { initial: SAVED } },
   { state: 'off', stages: { initial: FIVE_FAILURES } },
-  { state: 'lapsed', stages: { initial: SAVED, entitled: false } },
 ];
 
 async function captureLoadingReserve(

@@ -1,5 +1,5 @@
 <!-- web/src/components/account/discord/DiscordSaved.svelte -->
-<!-- A saved webhook's block (saved, switched off, lapsed; premium spec 2026-11-08 section 7.6): where
+<!-- A saved webhook's block (saved, switched off; premium spec 2026-11-08 section 7.6): where
      it posts, the warning or notice, the event switches, Send test message and Remove, and the way to
      a different channel, in the spec's per-state order (3.2): switched off puts the events last and
      the replace link right under the notice. The replace link hides while the remove question is
@@ -29,7 +29,7 @@
     onReplace,
     onStuck,
   }: {
-    state: Exclude<DiscordBlockKey, 'off' | 'free' | 'empty'>;
+    state: Exclude<DiscordBlockKey, 'off' | 'empty'>;
     discord: DiscordNotifications;
     confirming: boolean;
     busy: 'save' | 'events' | 'test' | 'remove' | null;
@@ -51,9 +51,9 @@
   <DiscordEventRows
     events={discord.events}
     disabled={busy !== null}
-    inactive={state === 'lapsed' || state === 'disabled'}
+    inactive={state === 'disabled'}
     busy={busy === 'events'}
-    showNote={state !== 'lapsed'}
+    showNote
     onToggle={onToggleEvents}
   />
 {/snippet}

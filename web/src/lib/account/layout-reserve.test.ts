@@ -6,7 +6,6 @@
 // never change what it does.
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { mockEntitlements } from '../../test-support/billing-fixtures';
 import { discordBlock } from '../../test-support/notifications-api';
 import { minifyCode } from '../../../scripts/inline-code.mjs';
 import type { Me } from './api';
@@ -37,7 +36,7 @@ const css = read('../../styles/global.css');
 const base = read('../../layouts/Base.astro');
 
 const BUCKETS: readonly ReserveBucket[] = ['lg', 'stack'];
-const DISCORD_STATES: readonly HintState[] = ['free', 'connect', 'form', 'saved', 'off', 'lapsed'];
+const DISCORD_STATES: readonly HintState[] = ['connect', 'form', 'saved', 'off'];
 
 /** The CSS block's source split into its stack rules and its `@media (min-width: 1024px)` rules. */
 function cssByBucket(): Record<ReserveBucket, string> {
@@ -108,8 +107,8 @@ describe('the floors', () => {
     );
   });
 
-  it('sum the rail as You, Plan and Delete account, 22 px apart', () => {
-    expect(railFloor('lg')).toBe(RAIL_FLOORS.you.lg + RAIL_FLOORS.plan.lg + RAIL_FLOORS.delete.lg + 44);
+  it('sum the rail as You and Delete account, 22 px apart', () => {
+    expect(railFloor('lg')).toBe(RAIL_FLOORS.you.lg + RAIL_FLOORS.delete.lg + 22);
   });
 
   it('take the taller column at lg and stack the two below it', () => {
@@ -133,36 +132,30 @@ describe.each(SCRIPT_FORMS)('Base.astro hint script %s', (_form, ship) => {
     return new Function(`${source}; return hintOf;`)() as (account: Me | null) => HintState;
   })();
 
-  const account = (entitled: boolean, discord?: ReturnType<typeof discordBlock> | null): Me => ({
+  const account = (discord?: ReturnType<typeof discordBlock> | null): Me => ({
     user: { id: 1, battletag: null, email: null, role: 'user', anonymize: false },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ notifications: entitled }),
     ...(discord === undefined ? {} : { notifications: { discord } }),
   });
   const connectAccount = (connect: boolean): Me => ({
-    ...account(true, null),
+    ...account(null),
     notifications: { connect, discord: null },
   });
   const failed = discordBlock({ disabled_reason: 'failed five times', failures: 5 });
 
   it.each<[string, Me | null]>([
     ['no cache', null],
-    ['entitled, no key', account(true)],
-    ['free, no key', account(false)],
-    ['lapsed', account(false, discordBlock())],
-    ['lapsed beats off', account(false, failed)],
-    ['off', account(true, failed)],
-    ['saved', account(true, discordBlock())],
-    ['form', account(true, null)],
+    ['no key', account()],
+    ['off', account(failed)],
+    ['saved', account(discordBlock())],
+    ['form', account(null)],
     ['connect', connectAccount(true)],
     ['connect false', connectAccount(false)],
     [
       'connect on, saved',
-      { ...account(true, discordBlock()), notifications: { connect: true, discord: discordBlock() } },
+      { ...account(discordBlock()), notifications: { connect: true, discord: discordBlock() } },
     ],
-    ['free', account(false, null)],
-    ['no entitlements', { ...account(true, null), entitlements: undefined }],
   ])('returns discordHintState for %s', (_name, fixture) => {
     // The cache holds JSON, so the script sees the fixture after a round trip.
     const cached = fixture === null ? null : (JSON.parse(JSON.stringify(fixture)) as Me);
@@ -178,7 +171,7 @@ describe.each(SCRIPT_FORMS)('Base.astro hint script %s', (_form, ship) => {
         account: Me | null,
       ) => LinkHintState;
     })();
-    const base2 = account(true, null);
+    const base2 = account(null);
     it.each<[string, Me | null]>([
       ['no cache', null],
       ['older API', base2],
@@ -232,7 +225,7 @@ describe.each(SCRIPT_FORMS)('Base.astro hint script %s', (_form, ship) => {
     }
 
     const seed = (): void => {
-      localStorage.setItem(ME_KEY, JSON.stringify({ data: account(true, discordBlock()) }));
+      localStorage.setItem(ME_KEY, JSON.stringify({ data: account(discordBlock()) }));
       localStorage.setItem(
         ACCOUNT_RESERVE_KEY,
         JSON.stringify({ v: 1, lg: { left: 812.4, rail: 1010 }, stack: { left: 640, rail: 4001 } }),

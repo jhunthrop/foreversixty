@@ -6,7 +6,6 @@
      never put in an attribute other than the input's own value. -->
 <script lang="ts">
   import type { DiscordEvents } from '../../../lib/account/api';
-  import { PREMIUM_LINKS } from '../../../lib/billing/premium-links';
   import { notificationsCopy } from '../../../lib/account/notifications-copy';
   import { button } from '../../../lib/ui/button';
   import { FIELD_CONTROL, FIELD_FOCUS, FIELD_HEIGHT, FIELD_LABEL, fieldEdge } from '../../../lib/ui/field';
@@ -20,7 +19,6 @@
     webhook = $bindable(),
     events = $bindable(),
     error = null,
-    offerPlans = false,
     saving = false,
     replacing = false,
     secondary = false,
@@ -31,7 +29,6 @@
     webhook: string;
     events: DiscordEvents;
     error?: string | null;
-    offerPlans?: boolean;
     saving?: boolean;
     replacing?: boolean;
     /** Another block holds the page's one fill (a seat offer, launch pricing spec 5): Save is secondary. */
@@ -82,9 +79,6 @@
       >
         {#if error !== null}
           <span role="alert">{error}</span>
-          {#if offerPlans}<a class="text-gold underline" href={PREMIUM_LINKS.notifications}
-              >{notificationsCopy.seePlans}</a
-            >{/if}
         {/if}
       </div>
       <p id="discord-webhook-help" class="text-muted text-[13px]">{notificationsCopy.trustHelper}</p>

@@ -4,8 +4,7 @@
      (officers) Nudge, which copies a message to paste to them: there is no network path from the
      site to the addon. A raid that asks for fire resistance lists each signed tank's on its own
      panel. Then who is ready, by name in class colour, and who is still leveling. The next-raid
-     toggle cuts the board to the raid's In and Late sign-ups. Officer tools gate §3: with the tools
-     off the plan sentence sits under the heading and every Nudge stays on screen, disabled. -->
+     toggle cuts the board to the raid's In and Late sign-ups. -->
 <script lang="ts">
   import CharacterName from '../ui/CharacterName.svelte';
   import type { GuildRaidSignup, GuildReadinessRow } from '../../lib/guild/api';
@@ -18,8 +17,7 @@
   import EmptyState from '../ui/EmptyState.svelte';
   import Page from '../ui/Page.svelte';
   import Section from '../ui/Section.svelte';
-  import { guildGateCopy } from '../../lib/guild/copy';
-  import type { GateFacts } from '../../lib/guild/plan-gate';
+  import { guildReadOnlyLabel } from '../../lib/guild/copy';
   import {
     READINESS_EMPTY,
     NEXT_RAID_ONLY,
@@ -29,16 +27,12 @@
     readinessLists,
   } from '../../lib/guild/readiness-view';
   import { viewerZone, weekdayDayMonth } from '../../lib/dates';
-  import GuildPlanGate from './GuildPlanGate.svelte';
   import ReadinessBoard from './dense/ReadinessBoard.svelte';
 
   let {
     rows,
     officer,
-    officerTools,
-    raidGuildTools,
     myCharacterKey,
-    gateFacts,
     guildId = null,
     raid = null,
     nextRaidOnly = false,
@@ -50,13 +44,7 @@
   }: {
     rows: GuildReadinessRow[];
     officer: boolean;
-    /** False when the guild's officer tools are off (gate spec §3.1, officer-read-only). */
-    officerTools: boolean;
-    /** False for an officer of a Guild-tier guild (pricing spec §3.2.8). */
-    raidGuildTools: boolean;
     myCharacterKey: string | null;
-    /** The gate sentence's facts (spec 2026-11-05 §3.2). */
-    gateFacts: GateFacts;
     /** The guild, for the raid's sign-ups (who tanks) when the raid asks for fire resistance. */
     guildId?: number | null;
     /** The next planned or locked raid's filtered board header; null shows no toggle. */
@@ -85,10 +73,6 @@
           myCharacterKey,
         ).map((row) => lists.short.find((entry) => entry.row === row)!),
   );
-
-  const officerReadOnly = $derived(officer && !(officerTools && raidGuildTools));
-  /** Native disabled plus the sentence as description (§3.4); undefined leaves no attribute. */
-  const gateDescribedBy = $derived(officerReadOnly ? 'officer-tools-gate-readiness' : undefined);
 
   /** The raid's signed tanks (In or Late), read only when the raid asks for fire resistance. */
   let tanks = $state<GuildRaidSignup[] | null>(null);
@@ -120,7 +104,7 @@
       title={`${lists.ready.length} of ${lists.ready.length + short.length} ready${filtered ? ` for ${raidDay}` : ''}`}
       panel
       flush
-      meta={officer ? undefined : guildGateCopy.readOnly}
+      meta={officer ? undefined : guildReadOnlyLabel}
       metaTestid="guild-readiness-read-only"
       testid="guild-readiness-short"
     >
@@ -134,7 +118,6 @@
           />
         {/if}
       {/snippet}
-      {#if officerReadOnly}<GuildPlanGate tab="readiness" facts={gateFacts} />{/if}
       {#if filtered && rows.length === 0}
         <EmptyState message={attendanceCopy.readiness.nobodySigned} testid="guild-readiness-nobody" />
       {:else if rows.length === 0}
@@ -148,8 +131,6 @@
           {short}
           ready={lists.ready}
           {officer}
-          readOnly={officerReadOnly}
-          describedBy={gateDescribedBy}
           nudgeLabel={(key) => nudge.label('Nudge', key)}
           {median}
           fireKeys={tanks === null ? null : new Set(tanks.map((t) => t.character_key))}

@@ -10,7 +10,6 @@ import { expect, test } from './support/test';
 import { coachCopy } from '../../src/lib/coach/copy';
 import { historyRow } from '../../src/lib/coach/history-list';
 import { normalizeHistory } from '../../src/lib/coach/normalize';
-import { mockEntitlements } from '../../src/test-support/billing-fixtures';
 import {
   CHARACTER,
   CHARACTER_PATH,
@@ -41,7 +40,6 @@ async function serveOwner(page: Page, premium: boolean, history: HistoryStub, ha
   const me = ownerMeAnswer();
   const data = {
     ...(me.data as Record<string, unknown>),
-    entitlements: mockEntitlements({ log_coach: premium }),
   };
   await page.route('**/v1/me', (route) => route.fulfill(envelope(data)));
   await page.route(CHARACTER_URL, (route) => route.fulfill(envelope({ ...CHARACTER.data, ...OWNER_SCORE })));

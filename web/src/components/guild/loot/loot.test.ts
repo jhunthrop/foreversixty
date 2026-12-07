@@ -33,7 +33,6 @@ const candidateProps = {
   itemName: open.name,
   gear: true,
   closed: false,
-  canAct: true,
   confirming: false,
   busy: false,
   onVote: noop,
@@ -49,7 +48,6 @@ const railProps = {
   build: BUILD,
   shipsIcon: true,
   timeZone: 'UTC',
-  canAct: true,
   busy: false,
   confirmingKey: null,
   notice: '',
@@ -121,16 +119,6 @@ describe('LootCandidate', () => {
     expect(body).not.toContain('aria-label="Vote yes');
     expect(body).not.toContain('guild-loot-award"');
     expect(body).toContain('of 4 officers');
-  });
-
-  it('disables the controls under the plan gate', () => {
-    const body = html(LootCandidate, {
-      ...candidateProps,
-      canAct: false,
-      describedBy: 'officer-tools-gate-loot',
-    });
-    expect(body).toContain('aria-describedby="officer-tools-gate-loot"');
-    expect(body).toMatch(/<button[^>]*disabled[^>]*data-testid="guild-loot-award"/);
   });
 
   it('opens the confirm in place of Award', () => {

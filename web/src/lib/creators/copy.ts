@@ -13,7 +13,7 @@ export const PROGRAM_TERMS = {
   bountyUsd: 2,
   /** Days after signing up a player has to come back on a later day. */
   returnDays: 14,
-  /** Percent of a player's Premium (after Stripe's fees and refunds) the creator earns. */
+  /** Percent of a player's support payments (after Stripe's fees and refunds) the creator earns. */
   sharePercent: 50,
   /** Months the share runs from the player's first payment. */
   shareMonths: 12,
@@ -56,7 +56,7 @@ const usd = (n: number): string => `$${n}`;
 /** The public /creators page. Plain words: what a creator gets and what they owe us. */
 export const programCopy = {
   pageTitle: 'Creators',
-  pageDescription: `The Forever Sixty creator program: ${usd(T.bountyUsd)} for each player who comes back, half of their Premium for a year, paid monthly through Stripe.`,
+  pageDescription: `The Forever Sixty creator program: ${usd(T.bountyUsd)} for each player who comes back, half of their support payments for a year, paid monthly through Stripe.`,
   lead: 'If you stream or make videos about World of Warcraft: Forever, you can earn from the players you send us.',
   apply: 'Apply',
   contentsLabel: 'On this page',
@@ -64,18 +64,15 @@ export const programCopy = {
   answer: {
     value: usd(T.bountyUsd),
     unit: 'a returning player',
-    line: `then ${T.sharePercent}% of their Premium for ${T.shareMonths} months`,
+    line: `then ${T.sharePercent}% of their support for ${T.shareMonths} months`,
   },
-  /** The worked examples in the first section's lane (lib/creators/model.ts). */
-  examplesLabel: 'One player, first year',
-  examplesNote: 'Before Stripe’s fees; you are paid on what is left after them.',
   lanes: [
     {
       section: 'what-you-get',
       label: 'The terms',
       figures: [
         { id: 'bounty', label: 'Each returning player', value: usd(T.bountyUsd) },
-        { id: 'share', label: 'Their Premium', value: `${T.sharePercent}% for ${T.shareMonths} months` },
+        { id: 'share', label: 'Their support', value: `${T.sharePercent}% for ${T.shareMonths} months` },
       ],
     },
     {
@@ -104,16 +101,15 @@ export const programCopy = {
       title: 'What you get',
       paragraphs: [
         `${usd(T.bountyUsd)} for each player you send who comes back. A player comes back when they sign in with Battle.net, import at least one Forever character, and sign in again on a later day within ${T.returnDays} days of signing up.`,
-        `Half of the Premium they pay, after Stripe’s fees and any refunds, for ${T.shareMonths} months from their first payment. Guild plans count when the officer who pays came through you.`,
+        `Half of what they pay to support their guild, after Stripe’s fees and any refunds, for ${T.shareMonths} months from their first payment.`,
         `Both add up: ${usd(T.bountyUsd)} once when a player comes back, then half of each of their payments for a year.`,
-        'You also get Premium on your own account and the Raid guild plan for your guild while you are in the program.',
       ],
     },
     {
       id: 'how-players-count',
       title: 'How players count',
       paragraphs: [
-        `You get a link of your own and a code. Viewers enter your code at checkout and get a free month of Premium, or a free month for their guild; a card is still needed. A player is yours if their first visit came through your link within ${T.attributionDays} days before they signed up, or if they use your code.`,
+        `You get a link of your own and a code. A player is yours if their first visit came through your link within ${T.attributionDays} days before they signed up, or if they use your code.`,
         'Each account counts once, for one creator: a player who came through your link and later types another creator’s code stays yours. Accounts made before you joined, and your own account, never count.',
       ],
     },
@@ -123,7 +119,7 @@ export const programCopy = {
       paragraphs: [
         `Each month closes on the 1st. We approve it by the 7th, and the moment we do Stripe moves it to a payout account you set up with them. We never see your bank details. A month under ${usd(T.minimumPayoutUsd)} carries over to the next one. Each creator has a monthly cap, ${usd(T.monthlyCapUsd)} unless we agree another; anything over the cap is not carried over.`,
         `A player counts as coming back up to ${T.returnDays} days after signing up, so the latest weeks fill in late. We never tell you who they are.`,
-        'Stripe asks for your tax details when you set up payouts. If you leave the program, your free Premium ends, and the months you already earned are still paid.',
+        'Stripe asks for your tax details when you set up payouts. If you leave the program, the months you already earned are still paid.',
       ],
     },
     {
@@ -163,7 +159,7 @@ export const adminCreatorsCopy = {
     clicks: 'Clicks',
     signUps: 'Signed up',
     returning: 'Returning',
-    revenue: 'Premium net',
+    revenue: 'Support net',
     owed: 'Owed so far',
   },
   /** Under Owed so far: the open month it covers and the cap. */
@@ -181,7 +177,7 @@ export const adminCreatorsCopy = {
     slug: { label: 'Link', hint: 'Becomes foreversixty.gg/go/your-slug.', placeholder: 'e.g. grimbrew' },
     code: {
       label: 'Creator code',
-      hint: 'Capitals and digits, 4 to 20. It gets viewers a free month of Premium, or a free month for their guild.',
+      hint: 'Capitals and digits, 4 to 20.',
       placeholder: 'e.g. GRIMBREW',
     },
     startsOn: {

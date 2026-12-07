@@ -1,8 +1,7 @@
 <!-- web/src/components/guild/RaidOfficerRow.svelte -->
 <!-- The raid page's officer row (raids spec 3.2 line 6, 4 "Officer buttons", "Cancel confirm",
      "Copy the sign-up list"): Edit, Lock or Unlock, Copy the sign-up list and Cancel raid, all
-     outline buttons. Officer-read-only keeps every button but Copy disabled, with the gate sentence
-     under the row. Cancel raid swaps the row for RaidCancelConfirm; Keep it returns focus here.
+     outline buttons. Cancel raid swaps the row for RaidCancelConfirm; Keep it returns focus here.
      An ended raid with no log keeps Edit alone (attendance spec 3.1): fixing the time helps the
      match; the band's `Match a log` is the other control. A done raid draws no officer row. -->
 <script lang="ts">
@@ -15,18 +14,13 @@
   import type { OfficerLine } from '../../lib/guild/raid-page-types';
   import { RAID_BUTTON as BUTTON, RAID_GHOST_BUTTON } from '../../lib/guild/raid-buttons';
   import type { RaidStatusAction } from '../../lib/guild/raids-api';
-  import type { GateFacts } from '../../lib/guild/plan-gate';
   import { CopyState } from '../../lib/ui/copy-state.svelte';
-  import GuildPlanGate from './GuildPlanGate.svelte';
   import RaidCancelConfirm from './RaidCancelConfirm.svelte';
 
   let {
     raid,
-    readOnly,
     busy = null,
     line = null,
-    gateId,
-    gateFacts,
     guildTimezone,
     onEdit,
     onStatus,
@@ -34,13 +28,8 @@
     writeClipboard = undefined,
   }: {
     raid: GuildRaidView;
-    /** Officer-read-only (gate spec 3.2). */
-    readOnly: boolean;
     busy?: RaidStatusAction | null;
     line?: OfficerLine | null;
-    gateId: string;
-    /** The gate sentence's facts (spec 2026-11-05 §3.2). */
-    gateFacts: GateFacts;
     /** The copied list reads in guild time. */
     guildTimezone: string;
     onEdit: () => void;
@@ -66,8 +55,7 @@
     if (lockAction === 'unlock') return raidCopy.officerRow.unlock;
     return busy === 'lock' ? raidCopy.officerRow.locking : raidCopy.officerRow.lock;
   });
-  const writesDisabled = $derived(readOnly || closed || busy !== null);
-  const describedBy = $derived(readOnly ? gateId : undefined);
+  const writesDisabled = $derived(closed || busy !== null);
   const statusLine = $derived(
     line !== null && (line.control === 'lock' || line.control === 'unlock' || line.control === 'cancel')
       ? line
@@ -115,7 +103,6 @@
         id="raid-officer-edit"
         class={BUTTON}
         disabled={writesDisabled}
-        aria-describedby={describedBy}
         onclick={onEdit}
         data-testid="raid-officer-edit">{raidCopy.officerRow.edit}</button
       >
@@ -124,7 +111,6 @@
           type="button"
           class={BUTTON}
           disabled={writesDisabled}
-          aria-describedby={describedBy}
           onclick={() => void onStatus(lockAction)}
           data-testid="raid-officer-lock">{lockLabel}</button
         >
@@ -136,15 +122,11 @@
           class={RAID_GHOST_BUTTON}
           bind:this={cancelButton}
           disabled={writesDisabled}
-          aria-describedby={describedBy}
           onclick={openConfirm}
           data-testid="raid-officer-cancel">{cancelActionOf(kindOf(raid))}</button
         >
       {/if}
     </div>
-  {/if}
-  {#if readOnly}
-    <div class="md:text-right"><GuildPlanGate tab="raids" facts={gateFacts} /></div>
   {/if}
   {#if statusLine !== null}
     {#key statusLine}

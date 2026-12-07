@@ -21,8 +21,6 @@
     raid,
     grouping,
     officer,
-    officerTools,
-    gateId,
     closed = false,
     busyKey = null,
     line = null,
@@ -34,8 +32,6 @@
     raid: GuildRaidView;
     grouping: PlannerGrouping;
     officer: boolean;
-    officerTools: boolean;
-    gateId: string;
     /** A cancelled raid takes no sign-up changes: the controls stay, disabled. */
     closed?: boolean;
     busyKey?: string | null;
@@ -91,8 +87,7 @@
                   {row}
                   {roles}
                   {officer}
-                  disabled={!officerTools || closed}
-                  describedBy={officerTools ? undefined : gateId}
+                  disabled={closed}
                   busy={busyKey === row.character_key}
                   refusal={line?.control === `roster:${row.character_key}` ? line.message : null}
                   facts={facts?.get(row.character_key) ?? null}

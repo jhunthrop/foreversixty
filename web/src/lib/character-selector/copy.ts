@@ -1,8 +1,6 @@
 // web/src/lib/character-selector/copy.ts
 // Every visible and spoken string of the nav character selector, verbatim from section 6 of
 // design/specs/2026-10-09-nav-character-selector.md. One module so a wording change is one edit.
-import { accountPlanCopy } from '../billing/account-plan-copy';
-import { PREMIUM_LINKS } from '../billing/premium-links';
 import { ctaCopy } from '../addon/cta-copy';
 import { sharedSelectorRefreshing } from '../copy/shared/selector.generated';
 import { uiCopy, withRetry } from '../ui/copy';
@@ -72,26 +70,12 @@ export const selectorCopy = {
   /** The account control's panel rows (spec 2026-10-28-polish section 1.6). */
   account: {
     signedInWith: { bnet: 'Signed in with Battle.net', email: 'Signed in with an email link' },
-    premiumTag: 'Premium',
     profile: 'Character page',
     account: 'Account',
     accountHref: '/account',
     /** The account menu's Get set up row, signed in or out (round 5: it left the bar's doors). */
     setUp: 'Get set up',
     setUpHref: '/setup',
-    plan: 'Plan',
-    planSubFree: 'Free',
-    /** The plan row's two lines for an account's own plan: `Premium · $50/yr` over `Renews 26 Oct 2027`. */
-    planOwn: (price: string): string => `Premium · ${price}`,
-    perYear: '/yr',
-    perMonth: '/mo',
-    renews: 'Renews',
-    ends: 'Ends',
-    planHref: '/account#plan',
-    freePlanHref: PREMIUM_LINKS.card,
-    /** The free Plan row's one action, gold before its chevron (spec 2026-10-29-premium-entry 6). */
-    seePlans: 'See plans',
-    founderTag: accountPlanCopy.founder.pill,
     signOut: 'Sign out',
     signingOut: 'Signing out…',
     signOutFailed: withRetry('Could not sign out.'),

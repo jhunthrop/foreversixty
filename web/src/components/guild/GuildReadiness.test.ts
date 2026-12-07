@@ -1,30 +1,16 @@
 // web/src/components/guild/GuildReadiness.test.ts
-// The Readiness tab rendered with svelte/server: officer-read-only (officer tools off) shows the
-// plan sentence once and keeps every Nudge on screen but disabled; a member sees the Read-only
-// label instead.
-import { gateFactsFixture } from '../../test-support/gate-facts';
+// The Readiness tab rendered with svelte/server: an officer of a guild with no plan gets live
+// Nudges and no plan sentence (every tool is free, 2026-12-06); a member sees the Read-only label.
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { buildMockReadiness } from '../../fixtures/guild/mock-guild';
 import type { GuildReadinessRow } from '../../lib/guild/api';
-import { guildGateCopy } from '../../lib/guild/copy';
+import { guildReadOnlyLabel } from '../../lib/guild/copy';
 import GuildReadiness from './GuildReadiness.svelte';
 
-const SETTINGS_HREF = '/guild/us/hardcore/the-last-watch/settings';
-
-function html(officer: boolean, officerTools: boolean, raidGuildTools = true): string {
+function html(officer: boolean): string {
   return render(GuildReadiness, {
-    props: {
-      rows: buildMockReadiness().rows,
-      officer,
-      officerTools,
-      raidGuildTools,
-      myCharacterKey: null,
-      gateFacts: gateFactsFixture({
-        guildTier: officerTools && !raidGuildTools,
-        settingsHref: SETTINGS_HREF,
-      }),
-    },
+    props: { rows: buildMockReadiness().rows, officer, myCharacterKey: null },
   }).body;
 }
 
@@ -44,77 +30,26 @@ function nudges(markup: string): string[] {
 }
 
 describe('GuildReadiness', () => {
-  it('says the plan sentence once, under the h2 and above the rows, in officer-read-only', () => {
-    const markup = html(true, false);
-    expect(markup.split('data-testid="guild-readiness-plan-gate"').length - 1).toBe(1);
-    expect(markup).toContain('id="officer-tools-gate-readiness"');
-    const gateAt = markup.indexOf('data-testid="guild-readiness-plan-gate"');
-    expect(gateAt).toBeGreaterThan(markup.indexOf('<h2'));
-    expect(gateAt).toBeLessThan(markup.indexOf('data-testid="guild-readiness-board"'));
-    const gate = markup.slice(gateAt, markup.indexOf('</p>', gateAt));
-    expect(text(gate)).toContain(`${guildGateCopy.lead.readiness} ${guildGateCopy.startTrial}`);
-    expect(gate).toContain(`href="${SETTINGS_HREF}?plan=raid_guild#billing"`);
-  });
-
-  it('leaves a moderator as before: no sentence, Nudge enabled', () => {
-    const markup = html(true, true);
+  it('gives an officer of a guild with no plan live Nudges and no plan sentence', () => {
+    const markup = html(true);
     expect(markup).not.toContain('guild-readiness-plan-gate');
-    expect(text(markup)).not.toContain(guildGateCopy.readOnly);
-    const nudges = [...markup.matchAll(/<button[^>]*>/g)]
-      .map((m) => m[0])
-      .filter((tag) => tag.includes('nudge'));
-    expect(nudges.length).toBeGreaterThan(0);
-    for (const tag of nudges) expect(tag).not.toMatch(/ disabled(=| |>)/);
-  });
-
-  it('shows the Read-only label beside the h2 for members only, as Loot does', () => {
-    expect(text(html(false, false))).toMatch(new RegExp(`ready ${guildGateCopy.readOnly}`));
-    expect(text(html(true, false))).not.toContain(guildGateCopy.readOnly);
-    expect(text(html(true, true))).not.toContain(guildGateCopy.readOnly);
-  });
-
-  it('disables every Nudge, described by the sentence, with no footnote', () => {
-    const markup = html(true, false);
+    expect(markup).not.toContain('officer-tools-gate');
+    expect(text(markup)).not.toContain(guildReadOnlyLabel);
     const tags = nudges(markup);
     expect(tags.length).toBeGreaterThan(0);
     for (const tag of tags) {
-      expect(tag).toMatch(/\sdisabled(=""|\s|>)/);
-      expect(tag).toContain('aria-describedby="officer-tools-gate-readiness"');
-    }
-    expect(text(markup)).not.toContain('Nudge copies a message you can paste to them.');
-  });
-
-  it('keeps live Nudge with no sentence while officer tools are on', () => {
-    const markup = html(true, true);
-    expect(markup).not.toContain('guild-readiness-plan-gate');
-    for (const tag of nudges(markup)) {
       expect(tag).not.toMatch(/\sdisabled(=""|\s|>)/);
       expect(tag).not.toContain('aria-describedby');
     }
   });
 
-  it('says the Raid guild sentence, linking to #billing, on a Guild-tier guild', () => {
-    const markup = html(true, true, false);
-    const gateAt = markup.indexOf('data-testid="guild-readiness-plan-gate"');
-    expect(gateAt).toBeGreaterThan(-1);
-    const gate = markup.slice(gateAt, markup.indexOf('</p>', gateAt));
-    expect(text(gate)).toContain(`${guildGateCopy.lead.readiness} ${guildGateCopy.moveToRaidGuild}`);
-    expect(gate).toContain(`href="${SETTINGS_HREF}?upgrade=1#billing"`);
-    for (const tag of nudges(markup)) expect(tag).toMatch(/\sdisabled(=""|\s|>)/);
+  it('shows the Read-only label beside the h2 for members only, as Loot does', () => {
+    expect(text(html(false))).toMatch(new RegExp(`ready ${guildReadOnlyLabel}`));
+    expect(text(html(true))).not.toContain(guildReadOnlyLabel);
   });
 
-  it('offers no Move to a guild with no plan at all', () => {
-    const markup = text(html(true, false, false));
-    expect(markup).toContain(guildGateCopy.startTrial);
-    expect(markup).not.toContain(guildGateCopy.moveToRaidGuild);
-  });
-
-  it('shows a member nothing of the Raid guild gate', () => {
-    expect(html(false, true, false)).not.toContain('guild-readiness-plan-gate');
-  });
-
-  it('leaves a member exactly as before: no sentence, no Nudge', () => {
-    const markup = html(false, false);
+  it('gives a member no sentence and no Nudge', () => {
+    const markup = html(false);
     expect(markup).not.toContain('guild-readiness-plan-gate');
     expect(nudges(markup)).toHaveLength(0);
   });
@@ -138,10 +73,7 @@ describe('GuildReadiness next-raid filter', () => {
       props: {
         rows: shown,
         officer: true,
-        officerTools: true,
-        raidGuildTools: true,
         myCharacterKey: null,
-        gateFacts: gateFactsFixture({ settingsHref: SETTINGS_HREF }),
         raid,
         nextRaidOnly,
         guildTimezone: 'UTC',
@@ -170,7 +102,7 @@ describe('GuildReadiness next-raid filter', () => {
   });
 
   it('shows no toggle without a raid', () => {
-    expect(html(true, true)).not.toContain('guild-readiness-next-raid');
+    expect(html(true)).not.toContain('guild-readiness-next-raid');
   });
 });
 
@@ -192,10 +124,7 @@ describe('GuildReadiness by exception', () => {
       props: {
         rows: shown,
         officer: true,
-        officerTools: true,
-        raidGuildTools: true,
         myCharacterKey: null,
-        gateFacts: gateFactsFixture({ settingsHref: SETTINGS_HREF }),
         raid: raidAsks
           ? {
               id: 7,

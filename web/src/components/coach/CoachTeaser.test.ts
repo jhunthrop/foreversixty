@@ -7,13 +7,13 @@ import CoachTeaser from './CoachTeaser.svelte';
 const names = { ...EMPTY_NAMES, iconUrl: () => '/data/b/icons/bt.webp' };
 
 describe('CoachTeaser', () => {
-  it('count, first title with its icon, and an upgrade link', () => {
+  it('count, first title with its icon, and no upgrade link', () => {
     const { body } = render(CoachTeaser, { props: { answer: coachTeaser(), names } });
     expect(body).toContain('3 things to fix');
     expect(body).toContain('Bloodthirst: 9 casts lost');
     expect(body).not.toContain('First:');
     expect(body).toContain('/data/b/icons/bt.webp');
-    expect(body).toContain('href="/premium#coach"');
+    expect(body).not.toContain('/premium');
   });
   it('one finding is singular', () => {
     const { body } = render(CoachTeaser, { props: { answer: coachTeaser({ finding_count: 1 }), names } });

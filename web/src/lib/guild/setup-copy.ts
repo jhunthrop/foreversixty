@@ -21,9 +21,7 @@ export const setupCopy = {
     invite_link: 'Guild invite link',
     addon_sync: 'Addon and companion',
     report_visibility: 'Report visibility',
-    linked_role: 'Discord linked role',
   } satisfies Record<SetupStepKey, string>,
-  optional: 'Optional',
   states: { done: 'Done', todo: 'To do', skipped: 'Skipped' },
   skip: 'Skip',
   undo: 'Undo',
@@ -77,7 +75,6 @@ export const setupCopy = {
     next: (title: string, when: string): string => `next: ${title} ${when}`,
     planned: (n: number): string => `${n} planned`,
     parts: { timezone: 'Time zone', raid: 'First raid', comp: 'Comp targets' },
-    guildPlan: 'Guild',
     plan: 'Plan a raid',
   },
   invite: {
@@ -102,36 +99,6 @@ export const setupCopy = {
     line: (word: string): string => `Raid reports: ${word.toLowerCase()}`,
     keep: (word: string): string => `Keep ${word}`,
     label: 'Report visibility',
-  },
-  linkedRole: {
-    line: 'A role for members with Forever Sixty Premium: Server Settings, Roles, the role, Links, add Forever Sixty Premium.',
-    done: 'Done',
-  },
-  plan: {
-    heading: 'Plan',
-    none: 'Free',
-    guild: 'Guild',
-    raidGuild: 'Raid guild',
-    lines: (
-      seats: { guild: number; raidGuild: number },
-      members: number,
-    ): { label: string; text: string }[] => [
-      {
-        label: 'Free',
-        text: 'the Discord bot, raid posts and sign-ups, the raid calendar, the recruiting channel, member commands',
-      },
-      {
-        label: 'Guild',
-        text: `comp targets, Discord pings, boss assignments, log matching and the raid-night report; ${seats.guild} Premium seat; up to ${members} members`,
-      },
-      {
-        label: 'Raid guild',
-        text: `loot council and the readiness board; ${seats.raidGuild} Premium seats; any size`,
-      },
-    ],
-    compare: 'Compare plans',
-    readiness: (raid: string, failing: number, signed: number): string =>
-      `For ${raid}, the readiness board would flag ${failing} of ${signed} signed raiders`,
   },
   settingsRow: {
     label: 'Setup',

@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import { serverRunsCopy } from '../../lib/sim/server-runs-copy';
-import type { RerunStatus } from '../../lib/sim/server-runs-poll';
 import type { SimListRow } from '../../lib/sim/types';
 import ServerRunRow from './ServerRunRow.svelte';
 
@@ -30,8 +29,8 @@ function text(html: string): string {
     .trim();
 }
 
-function renderRow(r: SimListRow, rerun: RerunStatus = 'idle'): string {
-  return render(ServerRunRow, { props: { row: r, now: NOW, rerun, onrerun: () => {} } }).body;
+function renderRow(r: SimListRow): string {
+  return render(ServerRunRow, { props: { row: r, now: NOW } }).body;
 }
 
 describe('ServerRunRow states', () => {
@@ -87,7 +86,7 @@ describe('ServerRunRow states', () => {
     expect(text(body)).toContain('1,204 DPS');
   });
 
-  it('error: the reason in plain words, Ended, a Run again button and no link', () => {
+  it('error: the reason in plain words, Ended, no Run again and no link', () => {
     const body = renderRow(
       row({
         state: 'error',
@@ -97,7 +96,8 @@ describe('ServerRunRow states', () => {
     );
     expect(text(body)).toContain('Failed: stopped before completion');
     expect(text(body)).toContain('Ended 2 hours ago');
-    expect(text(body)).toContain('Run again');
+    expect(text(body)).not.toContain('Run again');
+    expect(body).not.toContain('<button');
     expect(body).not.toContain('href="/sim/');
   });
 
@@ -124,37 +124,6 @@ describe('ServerRunRow states', () => {
       const body = text(renderRow(row({ state, estimate_seconds: 180 })));
       expect(body).not.toMatch(/cancel|position|queue|%/i);
     }
-  });
-});
-
-describe('Run again', () => {
-  const failed = row({ state: 'error', finished_at: '2026-10-24T10:00:00Z' });
-
-  it('pending: Starting…, disabled', () => {
-    const body = renderRow(failed, 'pending');
-    expect(text(body)).toContain('Starting…');
-    expect(body).toMatch(/<button[^>]*\sdisabled(=""|[\s>])/);
-  });
-
-  it('started: Started, disabled', () => {
-    const body = renderRow(failed, 'started');
-    expect(text(body)).toContain('Started');
-    expect(body).toMatch(/<button[^>]*\sdisabled(=""|[\s>])/);
-  });
-
-  it('failed: the could-not-start line, the button back at rest', () => {
-    const body = renderRow(failed, 'failed');
-    expect(text(body)).toContain(serverRunsCopy.runAgainFailed);
-    expect(body).not.toMatch(/<button[^>]*\sdisabled(=""|[\s>])/);
-    expect(body).not.toContain('/premium');
-  });
-
-  it('lapsed (402): the Premium line and See plans to /premium', () => {
-    const body = renderRow(failed, 'lapsed');
-    expect(text(body)).toContain(serverRunsCopy.planLapsed);
-    expect(body).toContain('href="/premium#server-sims"');
-    expect(text(body)).toContain(serverRunsCopy.seePlans);
-    expect(text(body)).not.toContain(serverRunsCopy.runAgainFailed);
   });
 });
 

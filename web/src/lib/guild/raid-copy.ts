@@ -114,7 +114,6 @@ export const raidCopy = {
   races: {
     locked: 'This raid was locked while you were signing up.',
     cancelled: 'This raid was cancelled while you were signing up.',
-    officerToolsEnded: "Not saved. This guild's officer tools have ended.",
   },
   poll: 'Live updates paused. Reload to see the latest.',
   /** Any officer write the API refused with 429: the wait, not "did not save". */

@@ -1,12 +1,10 @@
 // web/src/lib/creators/model.test.ts
 import { describe, expect, it } from 'vitest';
-import { PLANS } from '../billing/plans';
 import creators from '../../../tests/e2e/fixtures/creators/creators.json';
 import me from '../../../tests/e2e/fixtures/creators/me.json';
 import page from '../../../tests/e2e/fixtures/creators/statements.json';
 import requests from '../../../tests/e2e/fixtures/creators/requests.json';
 import {
-  PROGRAM_TERMS,
   adminCreatorsCopy,
   applyCopy,
   creatorStatsCopy,
@@ -22,8 +20,6 @@ import {
   approvedByDay,
   closedMonthLine,
   dayLabel,
-  earningsRows,
-  firstYearEarnings,
   lineText,
   money,
   monthLabel,
@@ -98,35 +94,6 @@ describe('the figures say what they cover', () => {
     expect(mine.returning).toBe(list[0].figures.returning);
     expect(mine.weeks.reduce((n, w) => n + w.signed_up, 0)).toBe(mine.players);
     expect(mine.weeks.reduce((n, w) => n + (w.returning ?? 0), 0)).toBe(mine.returning);
-  });
-});
-
-describe('a player in a creator first year', () => {
-  it('is the bounty plus half of a yearly payment', () => {
-    expect(firstYearEarnings('premium', 'yearly', true)).toBe(
-      PROGRAM_TERMS.bountyUsd + PLANS.premium.founderYearly / 2,
-    );
-  });
-
-  it('is the bounty plus half of twelve monthly payments', () => {
-    expect(firstYearEarnings('premium', 'monthly', false)).toBe(
-      PROGRAM_TERMS.bountyUsd + (PLANS.premium.monthly * 12) / 2,
-    );
-  });
-
-  it('labels each row with its plan and price and gives the dollars', () => {
-    const rows = earningsRows(true);
-    expect(rows.map((r) => r.label)).toEqual([
-      `Premium, $${PLANS.premium.founderYearly} a year`,
-      `Premium, $${PLANS.premium.founderMonthly} a month`,
-      `Guild, $${PLANS.guild.founderYearly} a year`,
-      `Raid guild, $${PLANS.raid_guild.founderYearly} a year`,
-    ]);
-    expect(rows[0]?.sub).toBe(
-      `$${PROGRAM_TERMS.bountyUsd + PLANS.premium.yearly / 2} at list price after 6 Jan 2027`,
-    );
-    expect(earningsRows(false)[0]?.sub).toBeUndefined();
-    expect(rows[0]?.value).toBe(`$${PROGRAM_TERMS.bountyUsd + PLANS.premium.founderYearly / 2}`);
   });
 });
 
@@ -246,12 +213,12 @@ describe('the words', () => {
     expect(all).not.toMatch(/![^=]/);
   });
 
-  it('states the returning-player rule and the free month plainly on the public page', () => {
+  it('states the returning-player rule plainly on the public page', () => {
     const text = programCopy.sections.flatMap((s) => s.paragraphs).join(' ');
     expect(text).toContain('$2 for each player you send who comes back');
     expect(text).toContain('within 14 days of signing up');
     expect(text).toContain('for 12 months from their first payment');
-    expect(text).toContain('a free month of Premium, or a free month for their guild');
+    expect(text).not.toMatch(/free month|Premium/);
     expect(text).toContain('The FTC and Twitch both require it');
   });
 

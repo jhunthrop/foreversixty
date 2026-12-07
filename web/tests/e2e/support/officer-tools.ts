@@ -4,7 +4,7 @@
 // tests/captures/officer-tools-gate/. The guild control centre is the seeded mock guild
 // (src/fixtures/guild/mock-guild.ts); `officerTools` stubs `home.viewer.officer_tools`.
 import { createRequire } from 'node:module';
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import {
   GUILD,
   GUILD_ID,
@@ -22,28 +22,18 @@ import {
   buildMockCouncilDrop,
   buildMockLootNights,
 } from '../../../src/fixtures/guild/mock-loot-council';
-import type { GuildBillingView } from '../../../src/lib/account/api';
-import {
-  CLAIM_HOLDER_CAN,
-  guildBilling,
-  mockEntitlements,
-  scopedGrant,
-} from '../../../src/test-support/billing-fixtures';
 
 export const GUILD_SLUG = 'olympus-xxvii';
 export const GUILD_URL = `/guild/${GUILD.region}/${GUILD.ruleset}/${GUILD_SLUG}`;
 export const GUILD_SETTINGS_PATH = `${GUILD_URL}/settings`;
 
-export const REFUSAL_MESSAGE = 'Award and Undo are part of the guild plan.';
-export const REFUSAL_CODE = 'guild_plan_required';
-
 export type Viewer = 'officer' | 'member';
 
 export interface GuildCentreStub {
   viewer: Viewer;
-  /** `home.viewer.officer_tools`; left out, the field is absent. */
+  /** Ignored since every tool went free (2026-12-06); the specs passing it are reconciled later. */
   officerTools?: boolean;
-  /** `home.viewer.raid_guild_tools`; defaults to true, false is a Guild-tier guild. */
+  /** Ignored since every tool went free (2026-12-06). */
   raidGuildTools?: boolean;
   /** This officer's account holds the claim (`home.claim.yours`). */
   claimHolder?: boolean;
@@ -97,10 +87,7 @@ function guildCentreMe(viewer: Viewer) {
 /** Routes the public page, /v1/me, the home and the four depth endpoints of the mock guild. */
 export async function stubGuildCentre(page: Page, stub: GuildCentreStub): Promise<void> {
   const name = viewerName(stub.viewer);
-  const mock = buildMockHome(name, GUILD.faction, null, true, {
-    officerTools: stub.officerTools,
-    raidGuildTools: stub.raidGuildTools,
-  });
+  const mock = buildMockHome(name, GUILD.faction, null, true);
   const home = { ...mock, claim: { ...mock.claim, yours: stub.claimHolder === true } };
   const loot = stub.emptyLoot === true ? { ...buildMockLoot(), items: [] } : buildMockLoot();
   await page.route(`**/v1/guilds/${GUILD.region}/${GUILD.ruleset}/${GUILD_SLUG}`, (route) =>
@@ -146,99 +133,6 @@ export async function stubLootCouncil(page: Page, viewer: Viewer, empty = false)
   });
 }
 
-/** Answers every Award and Undo with the 403 `guild_plan_required`; returns the requests seen.
- *  Registered after stubGuildCentre, so it wins over the `loot*` route for these URLs. */
-export async function refuseAwards(page: Page): Promise<string[]> {
-  const seen: string[] = [];
-  await page.route(`**/v1/guilds/${GUILD_ID}/loot/awards**`, (route) => {
-    seen.push(route.request().method());
-    return route.fulfill(refusal(REFUSAL_CODE, REFUSAL_MESSAGE, 403));
-  });
-  return seen;
-}
-
-/** The current night's first open drop and its first candidate. */
-export function unawardedItem(): { itemId: number; characterKey: string } {
-  const drop = buildMockLootNights().nights[0].drops.find((d) => d.state === 'open');
-  if (drop === undefined) throw new Error('the mock nights lost their open drops');
-  return {
-    itemId: drop.item_id,
-    characterKey: buildMockCouncilDrop(drop.item_id).candidates[0].character_key,
-  };
-}
-
-/** The current night's awarded drop (its rail carries the one Undo). */
-export function awardedItemId(): number {
-  const drop = buildMockLootNights().nights[0].drops.find((d) => d.state === 'awarded');
-  if (drop === undefined) throw new Error('the mock nights lost their awarded drop');
-  return drop.item_id;
-}
-
-/** Opens a drop of the current night in the council's rail. */
-export async function pickDrop(page: Page, itemId: number): Promise<void> {
-  await page.getByTestId(`guild-loot-drop-${itemId}`).click();
-  await expect(page.getByTestId('guild-loot-candidates-skeleton')).toHaveCount(0);
-  await expect(page.locator('[data-testid^="guild-loot-candidate-"]').first()).toBeVisible();
-}
-
-export const awardButtons = (page: Page): Locator => page.locator('button[data-testid="guild-loot-award"]');
-export const undoButtons = (page: Page): Locator => page.locator('button[data-testid="guild-loot-undo"]');
-export const nudgeButtons = (page: Page): Locator =>
-  page.locator('button[data-testid^="guild-readiness-nudge-"]');
-
-/** Two guilds on the account page: Olympus XXVII on the scoped grant, The Last Watch on the paid plan. */
-/** The account page's third guild: no plan, so its row carries no plan line. */
-const NO_PLAN_GUILD_ID = 502;
-
-/** `/v1/me` with three guild rows: a scoped grant, a paid plan, and a guild with no plan. */
-export function accountMeWithGuildRows() {
-  const row = (
-    id: number,
-    region: string,
-    ruleset: string,
-    name: string,
-    plan: GuildBillingView | null,
-  ): Record<string, unknown> => ({
-    id,
-    region,
-    ruleset,
-    name,
-    rank: 'officer',
-    consent: 'gear',
-    verified: true,
-    can: CLAIM_HOLDER_CAN,
-    plan,
-  });
-  return {
-    ok: true,
-    data: {
-      user: { id: 7, battletag: 'Fixture#1234', email: null, role: 'user', anonymize: false },
-      characters: [],
-      guilds: [
-        row(GUILD_ID, GUILD.region, GUILD.ruleset, GUILD.name, scopedGrant()),
-        row(
-          501,
-          'us',
-          'hardcore',
-          'The Last Watch',
-          guildBilling({ current_period_end: '2026-12-31T00:00:00Z' }),
-        ),
-        row(NO_PLAN_GUILD_ID, 'us', 'hardcore', 'Ashen Vigil', null),
-      ],
-      entitlements: mockEntitlements(),
-      notifications: { discord: null },
-    },
-    error: null,
-    request_id: 'r',
-  };
-}
-
-/** Routes /v1/me with the three guild rows and the device list the account page reads. */
-export async function stubAccountGuildRows(page: Page): Promise<void> {
-  await page.route('**/v1/me', (route) => route.fulfill(envelope(accountMeWithGuildRows().data)));
-  await page.route('**/v1/devices', (route) => route.fulfill(envelope([])));
-}
-
 const AXE_SOURCE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
 interface AxeResults {
@@ -266,4 +160,28 @@ export async function expectNoAxeViolations(page: Page, selector: string): Promi
     return axe.run(context);
   }, selector);
   expect(results.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) }))).toEqual([]);
+}
+
+/** The current night's first open drop and its first candidate. */
+export function unawardedItem(): { itemId: number; characterKey: string } {
+  const drop = buildMockLootNights().nights[0].drops.find((d) => d.state === 'open');
+  if (drop === undefined) throw new Error('the mock nights lost their open drops');
+  return {
+    itemId: drop.item_id,
+    characterKey: buildMockCouncilDrop(drop.item_id).candidates[0].character_key,
+  };
+}
+
+/** The current night's awarded drop (its rail carries the one Undo). */
+export function awardedItemId(): number {
+  const drop = buildMockLootNights().nights[0].drops.find((d) => d.state === 'awarded');
+  if (drop === undefined) throw new Error('the mock nights lost their awarded drop');
+  return drop.item_id;
+}
+
+/** Opens a drop of the current night in the council's rail. */
+export async function pickDrop(page: Page, itemId: number): Promise<void> {
+  await page.getByTestId(`guild-loot-drop-${itemId}`).click();
+  await expect(page.getByTestId('guild-loot-candidates-skeleton')).toHaveCount(0);
+  await expect(page.locator('[data-testid^="guild-loot-candidate-"]').first()).toBeVisible();
 }

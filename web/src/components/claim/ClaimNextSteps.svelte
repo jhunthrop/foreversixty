@@ -1,11 +1,9 @@
 <!-- web/src/components/claim/ClaimNextSteps.svelte -->
 <!-- What the claim page shows once the viewer holds the claim (guild onboarding spec 2026-11-09
      §3.2): "Set up <Guild>", the checklist's steps in two columns with their live states, and
-     Start setup, the page's one fill, to the setup page. A claim link made for a plan keeps its
-     subscribe button as the fill, Start setup beside it; Approve your members stays a link. The steps read
+     Start setup, the page's one fill, to the setup page; Approve your members stays a link. The steps read
      GET …/setup; until they answer the list holds its height with the step names alone. -->
 <script lang="ts">
-  import type { ClaimPlan } from '../../lib/guild/claim-plan';
   import { guildClaimCopy } from '../../lib/guild/copy';
   import { fetchGuildSetup, type GuildSetup, type SetupStepKey } from '../../lib/guild/setup-api';
   import { setupCopy } from '../../lib/guild/setup-copy';
@@ -14,24 +12,18 @@
   import Button from '../ui/Button.svelte';
   import Section from '../ui/Section.svelte';
   import StepMark from '../ui/StepMark.svelte';
-  import ClaimSubscribeButton from './ClaimSubscribeButton.svelte';
 
   const STEP_KEYS = Object.keys(setupCopy.titles) as SetupStepKey[];
 
   let {
     guildId,
     guildName,
-    subscribe,
-    claimPlan,
     guildBase,
     setupHref,
     initial = null,
   }: {
     guildId: number;
     guildName: string;
-    /** Set when the guild is ready to subscribe: the id to check out and the button's label. */
-    subscribe: { id: number; label: string } | null;
-    claimPlan: ClaimPlan | null;
     guildBase: string;
     setupHref: string;
     /** A checklist already read (tests and the server render); the island reads its own. */
@@ -47,8 +39,6 @@
       .catch(() => (setup = null));
   });
 
-  /** A claim link made for a plan keeps its subscribe button as the page's one fill. */
-  const subscribing = $derived(claimPlan !== null && subscribe !== null);
   const next = $derived(setup === null ? null : nextStep(setup.steps));
   const rows = $derived(
     STEP_KEYS.map((key, i) => {
@@ -75,10 +65,7 @@
     {/each}
   </ol>
   <div class="flex flex-col gap-3 pt-4 md:flex-row md:flex-wrap [&>*]:max-md:w-full">
-    {#if claimPlan !== null && subscribe !== null}
-      <ClaimSubscribeButton guildId={subscribe.id} {claimPlan} label={subscribe.label} />
-    {/if}
-    <Button tone={subscribing ? 'secondary' : 'primary'} href={setupHref} testid="guild-claim-next-setup"
+    <Button tone="primary" href={setupHref} testid="guild-claim-next-setup"
       >{setupCopy.claim.start}</Button
     >
     <Button tone="ghost" href={`${guildBase}#roster`} testid="guild-claim-next-roster"

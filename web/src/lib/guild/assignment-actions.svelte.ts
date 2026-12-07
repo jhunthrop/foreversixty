@@ -7,7 +7,6 @@ import { GuildApiError } from './api';
 import type { AssignmentSlot } from './assignments-api';
 import { assignmentsCopy, withAdded, withRemoved } from './assignments-view';
 import type { NightActionHost } from './night-actions.svelte';
-import { raidCopy } from './raid-copy';
 import type { RaidPageDeps, RaidRoute } from './raid-page-types';
 
 type AssignmentDeps = Pick<RaidPageDeps, 'putAssignment' | 'deleteAssignment' | 'postAssignments'>;
@@ -75,7 +74,7 @@ export class AssignmentActions {
         slot,
         message:
           field ??
-          this.host.refusalLine(thrown, raidCopy.races.officerToolsEnded, assignmentsCopy.saveFailed),
+          this.host.failedLine(thrown, assignmentsCopy.saveFailed),
       };
       return false;
     } finally {
@@ -98,7 +97,7 @@ export class AssignmentActions {
       this.postAnswer =
         thrown instanceof GuildApiError && SAID_BY_API.has(thrown.code)
           ? thrown.message
-          : this.host.refusalLine(thrown, raidCopy.races.officerToolsEnded, assignmentsCopy.postFailed);
+          : this.host.failedLine(thrown, assignmentsCopy.postFailed);
       return false;
     } finally {
       this.posting = false;

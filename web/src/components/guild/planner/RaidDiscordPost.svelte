@@ -12,7 +12,6 @@
   let {
     raid,
     when,
-    officerTools,
     posting = false,
     answer = null,
     onPost,
@@ -20,7 +19,6 @@
     raid: GuildRaidView;
     /** A stamp in words (`Mon 9 Nov, 10:10 pm`). */
     when: (at: Date) => string;
-    officerTools: boolean;
     posting?: boolean;
     answer?: string | null;
     onPost: () => void;
@@ -36,7 +34,7 @@
 
 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]" data-testid="raid-discord-post">
   <span class="text-muted" data-testid="raid-discord-post-state">{state}</span>
-  <Button size="sm" disabled={!officerTools || posting} onclick={onPost} testid="raid-discord-post-button"
+  <Button size="sm" disabled={posting} onclick={onPost} testid="raid-discord-post-button"
     >{postedAt === null ? raidPostCopy.postNow : raidPostCopy.repost}</Button
   >
   {#if answer !== null}

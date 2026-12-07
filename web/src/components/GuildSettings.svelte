@@ -30,11 +30,10 @@
   import { createLazyComponent } from '../lib/report/lazy-component.svelte';
   import { fetchGuild } from '../lib/rankings/api';
   import type { Snippet } from 'svelte';
-  import GuildBillingSection from './guild/GuildBillingSection.svelte';
   import GuildClaimedBy from './guild/GuildClaimedBy.svelte';
   import GuildInviteLink from './guild/GuildInviteLink.svelte';
   import GuildRaiderRanks from './guild/GuildRaiderRanks.svelte';
-  import GuildRecords from './guild/billing/GuildRecords.svelte';
+  import GuildRecords from './guild/GuildRecords.svelte';
   import GuildStatus from './GuildStatus.svelte';
   import Page from './ui/Page.svelte';
   import PageHeader from './ui/PageHeader.svelte';
@@ -102,17 +101,16 @@
       return;
     }
     // Best-effort: a failed /v1/me here should not take down a settings page that already
-    // loaded successfully -- the billing section just falls back to "not subscribed" until
-    // a retry (page reload) succeeds, same as any other read this page treats as secondary.
+    // loaded successfully; Release claim stays hidden until a retry succeeds.
     try {
-      const me = await fetchMeFresh(applyBilling);
-      applyBilling(me);
+      const me = await fetchMeFresh(applyMe);
+      applyMe(me);
     } catch {
       mayRelease = false;
     }
   }
 
-  function applyBilling(me: Me | null): void {
+  function applyMe(me: Me | null): void {
     const entry = me?.guilds.find((g) => g.id === guildId);
     mayRelease = entry === undefined ? false : can(entry.can, 'release');
   }
@@ -121,13 +119,13 @@
     void load();
   });
 
-  // A CLI grant or a Stripe webhook cannot notify the browser, so Settings (and the billing
-  // block on it) asks again when the player comes back to the window.
+  // Another officer's change cannot notify the browser, so Settings asks again when the player
+  // comes back to the window.
   $effect(() => {
     return onWindowFocus(() => {
       if (guildId === null || status !== 'ready') return;
       refetchGuildSettings(guildId, (fresh) => (settings = fresh));
-      refetchMe(applyBilling);
+      refetchMe(applyMe);
     });
   });
 
@@ -363,9 +361,6 @@
       </div>
     {/if}
     <Page layout="split" panels testid="guild-settings-page">
-      {#if guildId !== null}
-        <GuildBillingSection {guildId} {path} {guildName} />
-      {/if}
       {#if settings.discord !== undefined && guildId !== null}
         {#if discordLazy.current}
           <discordLazy.current

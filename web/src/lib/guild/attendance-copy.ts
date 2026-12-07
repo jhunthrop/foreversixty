@@ -131,7 +131,6 @@ export const attendanceCopy = {
     rows: withRetry('That did not save.'),
     post: withRetry('Could not post.'),
     reportLoad: 'This report did not load.',
-    officerToolsEnded: "Not saved. This guild's officer tools have ended.",
     copyFailed: 'Could not copy. Select the report and copy it.',
   },
   liveRegion: "The raid's log was matched.",

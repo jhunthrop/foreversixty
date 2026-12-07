@@ -7,7 +7,7 @@ import { GuildApiError, type GuildRaidView } from './api';
 import type { NightActionHost } from './night-actions.svelte';
 import type { GuildCompRole } from './overview-api';
 import { pingLine } from './overview-role-view';
-import { raidCopy, raidPostCopy } from './raid-copy';
+import { raidPostCopy } from './raid-copy';
 import type { RaidPageDeps, RaidRoute } from './raid-page-types';
 import { withRetry } from '../ui/copy';
 
@@ -65,7 +65,7 @@ export class PlannerActions {
       return true;
     } catch (thrown) {
       if (thrown instanceof GuildApiError && thrown.fields !== null) this.compFields = thrown.fields;
-      else this.compLine = this.host.refusalLine(thrown, raidCopy.races.officerToolsEnded, COMP_FAILED);
+      else this.compLine = this.host.failedLine(thrown, COMP_FAILED);
       return false;
     } finally {
       this.compBusy = null;
@@ -85,7 +85,7 @@ export class PlannerActions {
       this.postAnswer =
         thrown instanceof GuildApiError && thrown.code === 'no_channel'
           ? raidPostCopy.noChannel
-          : this.host.refusalLine(thrown, raidCopy.races.officerToolsEnded, raidPostCopy.failed);
+          : this.host.failedLine(thrown, raidPostCopy.failed);
       return false;
     } finally {
       this.posting = false;
@@ -107,7 +107,7 @@ export class PlannerActions {
         });
       return true;
     } catch (thrown) {
-      this.pingAnswer = this.host.refusalLine(thrown, raidCopy.races.officerToolsEnded, PING_FAILED);
+      this.pingAnswer = this.host.failedLine(thrown, PING_FAILED);
       return false;
     } finally {
       this.pinging = false;

@@ -1,9 +1,8 @@
 // web/src/components/guild/RaidOfficerRow.test.ts
 // The raid page's officer row rendered with svelte/server (raids spec 3.2 line 6, 4): the four
-// outline buttons, Unlock on a locked raid, Locking… while in flight, the read-only set (Copy stays
-// live, the gate sentence under the row) and the failure line. The confirm's focus and Escape are
+// outline buttons, Unlock on a locked raid, Locking… while in flight, no plan gate (every tool is
+// free) and the failure line. The confirm's focus and Escape are
 // in the raid e2e; its markup is covered by GuildRaid's wiring.
-import { gateFactsFixture } from '../../test-support/gate-facts';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import type { GuildRaidView } from '../../lib/guild/api';
@@ -14,24 +13,19 @@ import { CHICAGO, plannedRaid, text } from '../../test-support/raid-fixtures';
 import RaidOfficerRow from './RaidOfficerRow.svelte';
 
 const DISABLED = / disabled(=| |>)/;
-const GATE = 'officer-tools-gate-raids';
 
 interface RowProps {
   raid?: GuildRaidView;
-  readOnly?: boolean;
   busy?: RaidStatusAction | null;
   line?: OfficerLine | null;
 }
 
-function html({ raid = plannedRaid(), readOnly = false, busy = null, line = null }: RowProps = {}): string {
+function html({ raid = plannedRaid(), busy = null, line = null }: RowProps = {}): string {
   return render(RaidOfficerRow, {
     props: {
       raid,
-      readOnly,
       busy,
       line,
-      gateId: GATE,
-      gateFacts: gateFactsFixture(),
       guildTimezone: CHICAGO,
       onEdit: () => {},
       onStatus: () => Promise.resolve(true),
@@ -62,18 +56,13 @@ describe('RaidOfficerRow', () => {
     expect(button(html({ busy: 'lock' }), 'raid-officer-lock')).toContain(raidCopy.officerRow.locking);
   });
 
-  it('keeps Copy live in read-only, the rest disabled under the gate sentence', () => {
-    const body = html({ readOnly: true });
-    for (const id of ['raid-officer-edit', 'raid-officer-lock', 'raid-officer-cancel']) {
-      expect(button(body, id)).toMatch(DISABLED);
-      expect(button(body, id)).toContain(`aria-describedby="${GATE}"`);
+  it('gives an officer of a guild with no plan every button live and no gate sentence', () => {
+    const body = html();
+    for (const id of ['raid-officer-edit', 'raid-officer-lock', 'raid-officer-copy', 'raid-officer-cancel']) {
+      expect(button(body, id)).not.toMatch(DISABLED);
+      expect(button(body, id)).not.toContain('aria-describedby');
     }
-    expect(button(body, 'raid-officer-copy')).not.toMatch(DISABLED);
-    expect(body).toContain(`id="${GATE}"`);
-    expect(text(body)).toContain(
-      'Comp targets, pings, assignments and log matching are part of the Guild and Raid guild plans.',
-    );
-    expect(text(body)).toContain('Start the 7-day trial');
+    expect(text(body)).not.toMatch(/Guild and Raid guild plans|trial/);
   });
 
   it('takes no edit, lock or cancel on a cancelled raid', () => {

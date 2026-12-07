@@ -1,13 +1,11 @@
 // web/src/components/guild/GuildRaids.test.ts
 // The Raids tab rendered with svelte/server (raids spec 3.1, 4, R1): Plan an event for officers
-// only, the read-only gate and the cap line, Planned with its first four rows and Show all, the
+// only (no plan gate: every tool is free), the cap line, Planned with its first four rows and Show all, the
 // empty lines, Raid nights under it, and nothing planned for a visitor.
-import { gateFactsFixture } from '../../test-support/gate-facts';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import type { GuildRaidRow, GuildRaidView } from '../../lib/guild/api';
 import { attendanceCopy } from '../../lib/guild/attendance-copy';
-import { guildGateCopy } from '../../lib/guild/copy';
 import { raidCopy } from '../../lib/guild/raid-copy';
 import { NEW_YORK, NOW, plannedRaid, text } from '../../test-support/raid-fixtures';
 import GuildRaids from './GuildRaids.svelte';
@@ -20,11 +18,10 @@ const SETTINGS_HREF = '/guild/us/pvp/olympus-xxvii/settings';
 interface TabProps {
   planned?: GuildRaidView[];
   officer?: boolean;
-  officerTools?: boolean;
   memberView?: boolean;
 }
 
-function html({ planned, officer = false, officerTools = true, memberView = true }: TabProps = {}): string {
+function html({ planned, officer = false, memberView = true }: TabProps = {}): string {
   return render(GuildRaids, {
     props: {
       rows: [],
@@ -32,10 +29,8 @@ function html({ planned, officer = false, officerTools = true, memberView = true
       zones: [],
       guildTimezone: 'America/Chicago',
       officer,
-      officerTools,
       memberView,
       settingsHref: SETTINGS_HREF,
-      gateFacts: gateFactsFixture({ settingsHref: SETTINGS_HREF }),
       guildPath: '/guild/us/pvp/olympus-xxvii',
       now: NOW,
       viewerTimezone: NEW_YORK,
@@ -90,20 +85,6 @@ describe('GuildRaids planned section', () => {
     expect(text(html({ planned: [], officer: true }))).toContain(raidCopy.emptyPlanned.officer);
   });
 
-  it('draws no Planned rows for a gated officer with nothing planned: the head, the gate, then Raid nights', () => {
-    const markup = html({ planned: [], officer: true, officerTools: false });
-    expect(markup).not.toContain('data-testid="guild-planned-rows"');
-    expect(text(markup)).not.toContain(raidCopy.emptyPlanned.officer);
-    const gate = markup.indexOf('guild-raids-plan-gate');
-    expect(gate).toBeGreaterThan(markup.indexOf('guild-raids-plan"'));
-    expect(markup.indexOf('guild-raid-nights')).toBeGreaterThan(gate);
-  });
-
-  it('keeps the Planned rows of a gated officer whose plan lapsed with raids still planned', () => {
-    const markup = html({ planned: weeks(1), officer: true, officerTools: false });
-    expect(markup).toContain('data-testid="guild-planned-rows"');
-  });
-
   it('puts Raid nights under Planned', () => {
     const markup = html({ planned: weeks(1) });
     expect(markup.indexOf('guild-raid-nights')).toBeGreaterThan(markup.indexOf('guild-planned'));
@@ -115,18 +96,12 @@ describe('GuildRaids planned section', () => {
     expect(planButton(markup)).toBe('');
   });
 
-  it('keeps Plan an event disabled under the gate sentence in officer-read-only', () => {
-    const markup = html({ planned: weeks(1), officer: true, officerTools: false });
-    const button = planButton(markup);
-    expect(button).toMatch(DISABLED);
-    expect(button).toContain('aria-describedby="officer-tools-gate-raids"');
-    expect(markup).toContain('id="officer-tools-gate-raids"');
-    const gate = markup.slice(
-      markup.indexOf('guild-raids-plan-gate'),
-      markup.indexOf('</p>', markup.indexOf('guild-raids-plan-gate')),
-    );
-    expect(text(gate)).toContain(`${guildGateCopy.lead.raids} ${guildGateCopy.startTrial}`);
-    expect(gate).toContain(`href="${SETTINGS_HREF}#billing"`);
+  it('gives an officer of a guild with no plan a live Plan an event and no gate', () => {
+    const markup = html({ planned: [], officer: true });
+    expect(planButton(markup)).not.toMatch(DISABLED);
+    expect(markup).not.toContain('guild-raids-plan-gate');
+    expect(markup).not.toContain('officer-tools-gate');
+    expect(text(markup)).toContain(raidCopy.emptyPlanned.officer);
   });
 
   it('keeps Plan an event live with the cap line at 12 raids: the cap holds raids only', () => {
@@ -169,7 +144,6 @@ describe('GuildRaids raid nights linked to raids', () => {
         guildPath: '/guild/us/pvp/olympus-xxvii',
         now: NOW,
         viewerTimezone: NEW_YORK,
-        gateFacts: gateFactsFixture(),
       },
     }).body;
   }

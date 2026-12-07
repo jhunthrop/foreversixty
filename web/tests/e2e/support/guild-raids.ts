@@ -668,10 +668,7 @@ export function raidsMe(viewer: RaidViewer) {
 
 function homeFor(stub: RaidStub) {
   const name = stub.verifiedMember ? OWN_NAMES[stub.viewer][0] : null;
-  return buildMockHome(name, GUILD.faction, null, true, {
-    officerTools: stub.officerTools,
-    nextRaid: stub.nextRaid(),
-  });
+  return buildMockHome(name, GUILD.faction, null, true, { nextRaid: stub.nextRaid() });
 }
 
 const RAIDS_PATH = new RegExp(`/v1/guilds/${GUILD_ID}/raids(?:/(\\d+)(?:/(.+))?)?(?:\\?.*)?$`);

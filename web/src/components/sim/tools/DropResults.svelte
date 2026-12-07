@@ -105,7 +105,7 @@
    * upgrade" or count toward a boss's "Best here" line. (Fix round 1, Finding 1: this used
    * to read `>= 0` to work around the checked-in fake engine tying every combination with
    * the equipped baseline exactly -- a real production-semantics change to dodge a test
-   * fixture's determinism, and the wrong fix. The e2e spec now stubs a premium server-run
+   * fixture's determinism, and the wrong fix. The e2e spec now stubs a server-run
    * result with genuine positive deltas instead, so this predicate can stay what the design
    * says.)
    */

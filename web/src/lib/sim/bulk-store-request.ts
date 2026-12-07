@@ -26,7 +26,6 @@ import {
 } from './bulk-run';
 import type { BulkPhase, SimTool } from './bulk-store.svelte';
 import {
-  SERVER_CAP,
   finalIterations,
   isBulkPrecision,
   type BulkMode,
@@ -41,7 +40,6 @@ import { codeForCharacterSpec, toCharacterSpec, type SimCharacter } from './char
 import { bulkCopy, simCopy, weightsUnsupportedSpec } from './copy';
 import type { RequestValidation } from './engine';
 import { humaniseEngineError } from './engine-error';
-import type { Lane } from './precision';
 import { specLabel } from './spec-label';
 import { encounterFor, requestPresetFor, type SimSettings } from './settings';
 import type { CharacterSpec, SimResult, SpecFidelity } from './types';
@@ -157,7 +155,6 @@ export interface RecountDeps extends BulkRequestDeps {
   setDetail(value: string): void;
   setCombinations(value: number | null): void;
   setCapNotice(value: { cap: number; combinations: number } | null): void;
-  setServerCapNotice(value: { cap: number; combinations: number } | null): void;
 }
 
 /**
@@ -179,10 +176,6 @@ export async function recount(deps: RecountDeps): Promise<void> {
   if (bulk === null || validateBulk(bulk) !== null) {
     deps.setCombinations(null);
     deps.setCapNotice(null);
-    // The invalid-spec exit used to leave a stale server-cap notice on screen after the
-    // player unticked everything past 5,000 (fix round 1, Important 3) -- every exit now
-    // clears all three of the same fields.
-    deps.setServerCapNotice(null);
     return;
   }
   const base = envelope(deps, finalIterations(deps.getPrecision()));
@@ -193,19 +186,10 @@ export async function recount(deps: RecountDeps): Promise<void> {
     const combinations = await countCombinations(deps.poolOnce(), request);
     deps.setCombinations(combinations);
     deps.setCapNotice(null);
-    // Derived directly from the count on the success path too, not only through a
-    // `BulkCapError` (fix round 1, Minor): `setCap()` is public, so a browser cap raised
-    // past 5,000 must not let a 6,000-combination count succeed without this notice.
-    deps.setServerCapNotice(combinations > SERVER_CAP ? { cap: SERVER_CAP, combinations } : null);
   } catch (error) {
     if (error instanceof BulkCapError) {
       deps.setCombinations(error.combinations);
       deps.setCapNotice({ cap: error.cap, combinations: error.combinations });
-      // Past the premium lane's own 5,000 too (contract 10.1 A2), so the page does not
-      // offer a server run the API would refuse at submit with `cap_exceeded`.
-      deps.setServerCapNotice(
-        error.combinations > SERVER_CAP ? { cap: SERVER_CAP, combinations: error.combinations } : null,
-      );
     } else if (error instanceof BulkValidationError) {
       // Engine-lane rule 2: `countCombinations` now validates before it counts, so a
       // malformed request lands here instead of a meaningless cap or count answer. Unlike
@@ -215,7 +199,6 @@ export async function recount(deps: RecountDeps): Promise<void> {
       // it unset (as the generic branch does) would make `detail` invisible.
       deps.setCombinations(null);
       deps.setCapNotice(null);
-      deps.setServerCapNotice(null);
       deps.setMessage(error.message);
       deps.setDetail(humaniseEngineError(error.detail));
     } else {
@@ -228,7 +211,6 @@ export async function recount(deps: RecountDeps): Promise<void> {
       // used to read "Counting combinations…" forever with no explanation on screen.
       deps.setCombinations(null);
       deps.setCapNotice(null);
-      deps.setServerCapNotice(null);
       deps.setMessage(bulkCopy.countFailed);
       deps.setDetail(humaniseEngineError(error instanceof Error ? error.message : ''));
     }
@@ -242,7 +224,7 @@ export type RequestOutcome = { request: BulkRequest | WeightsRequest } | { error
 /**
  * The weights honest-refusal gate (sub-item 5, D45/healer-sim BLOCKER 2), factored out so
  * it has exactly one copy for the page's two run paths: `buildRequest` below (the ticked-
- * candidates path `run()`/`runOnServer()` use) and `bulk-store.svelte.ts`'s `runRequest`
+ * candidates path `run()` uses) and `bulk-store.svelte.ts`'s `runRequest`
  * (design 8's Advanced-drawer escape hatch, which bypasses `buildRequest` entirely by
  * design -- `bulk-store.test.ts`'s own "runRequest bypasses validateBulk" documents that).
  * Fix round 1 found the drawer path ungated: `previewRequest` still built a full, valid-
@@ -259,15 +241,9 @@ export function weightsSpecRefusal(spec: string): string | null {
 /**
  * `store.svelte.ts`'s own `buildRequest`, for a bulk or weights request. Refuses with a
  * reason rather than throwing: `run()` shows the reason as `message`, never a stack trace.
- *
- * `lane` (Task 8, sub-item 2) defaults to `'browser'`, the lane every caller but
- * `runOnServer()` means: `run()` (the free, default button), the drawer's own preview and
- * `runRequest`. `runOnServer()` passes `'server'` explicitly. Only a weights request reads
- * it -- `weightsIterationsFor` (weights.ts) is where the browser lane's guarded default
- * actually lives; a bulk request's own `finalIterations` is unaffected, unguarded before
- * this task and staying that way.
+ * Always the browser lane: the web never runs a sim on the server.
  */
-export function buildRequest(deps: BulkRequestDeps, lane: Lane = 'browser'): RequestOutcome {
+export function buildRequest(deps: BulkRequestDeps): RequestOutcome {
   const character = deps.getCharacter();
   if (character === null) return { error: bulkCopy.needCharacter };
   if (deps.tool === 'weights') {
@@ -288,8 +264,8 @@ export function buildRequest(deps: BulkRequestDeps, lane: Lane = 'browser'): Req
     // Task 8, sub-item 2: for a weights request specifically, that count is now
     // `weightsIterationsFor`'s, not `PRECISION_ITERATIONS` directly -- the browser lane's
     // own `fast` is guarded to a real engine cost measured under a minute even at the full
-    // stat vocabulary (weights.ts's own doc comment); the server lane is untouched.
-    const base = envelope(deps, weightsIterationsFor(deps.getPrecision(), lane));
+    // stat vocabulary (weights.ts's own doc comment).
+    const base = envelope(deps, weightsIterationsFor(deps.getPrecision(), 'browser'));
     if (base === null) return { error: simCopy.failed };
     // The store's own `referenceStat`, not a second read of `stats[0]`: the page renders
     // "Reference: …" from the former, and two derivations of the one value is how the line
@@ -392,7 +368,6 @@ export interface BulkRunDeps {
   setHandle(value: BulkRunHandle | null): void;
   setCapNotice(value: { cap: number; combinations: number } | null): void;
   setCombinations(value: number | null): void;
-  bumpServerGeneration(): void;
 }
 
 /**
@@ -405,7 +380,6 @@ export async function runBulkAndSettle(
   deps: BulkRunDeps,
   request: BulkRequest | WeightsRequest,
 ): Promise<void> {
-  deps.bumpServerGeneration();
   deps.setMessage(null);
   deps.setDetail('');
   deps.setStopRequested(false);

@@ -33,6 +33,6 @@ export const DISABLED_LOOK = 'cursor-not-allowed opacity-50';
 export const PHONE_HIT_AREA =
   "relative after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] md:after:hidden";
 
-/** An inline link inside a line of prose (the GuildPlanGate recipe): the phone hit area; the focus
+/** An inline link inside a line of prose: the phone hit area; the focus
  *  ring stays on the text. */
 export const INLINE_LINK = `text-gold hover:text-gold-hover active:text-gold-hover focus-visible:outline-gold whitespace-nowrap underline focus-visible:outline-2 focus-visible:outline-offset-2 ${PHONE_HIT_AREA}`;

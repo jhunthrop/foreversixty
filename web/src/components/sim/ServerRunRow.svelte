@@ -2,33 +2,26 @@
 <!-- One server run in the rail's Your sims (spec 2026-11-06-sim; experience spec 2026-10-24 3.6):
      an open ui/Row like every saved sim beside it, marked "On our servers" in its sub line with its
      age ("Finished 1 day ago"). A finished run is a link to its result and shows its headline; a
-     run in flight says Starting or Running with its estimate; a failed run says why and offers
-     Run again. An unopened result carries the gold dot. -->
+     run in flight says Starting or Running with its estimate; a failed run says why. The web never
+     starts a server run again: the addon and the apps own that. An unopened result carries the gold dot. -->
 <script lang="ts">
-  import { PREMIUM_LINKS } from '../../lib/billing/premium-links';
   import { simCopy } from '../../lib/sim/copy';
   import { headlineOf, kindOf } from '../../lib/sim/history';
   import { ageWords, elapsedSeconds, rowState } from '../../lib/sim/server-runs';
   import { serverRunsCopy } from '../../lib/sim/server-runs-copy';
-  import type { RerunStatus } from '../../lib/sim/server-runs-poll';
   import { specLabel } from '../../lib/sim/spec-label';
   import { runDay } from '../../lib/sim/head-meta';
   import type { SimListRow } from '../../lib/sim/types';
-  import Button from '../ui/Button.svelte';
   import Row from '../ui/Row.svelte';
   import { formatSyncStamp } from '../../lib/dates';
 
   let {
     row,
     now,
-    rerun,
-    onrerun,
     pageSpec = '',
   }: {
     row: SimListRow;
     now: Date;
-    rerun: RerunStatus;
-    onrerun: (simId: string) => void;
     /** The spec the page is about: an untitled run of it is named by its day, not the spec again. */
     pageSpec?: string;
   } = $props();
@@ -67,14 +60,6 @@
   const mutedSuffix = $derived(
     state === 'queued' ? '' : serverRunsCopy.runningLine(row.estimate_seconds, elapsedSeconds(row, now)),
   );
-  const rerunLabel = $derived(
-    rerun === 'pending'
-      ? serverRunsCopy.runAgainPending
-      : rerun === 'started'
-        ? serverRunsCopy.runAgainDone
-        : serverRunsCopy.runAgain,
-  );
-  const rerunLocked = $derived(rerun === 'pending' || rerun === 'started');
 </script>
 
 {#snippet title()}
@@ -104,24 +89,9 @@
     {/if}
     <time datetime={stampSource} title={stampTitle}>{ageLine}</time>
   {/if}
-  {#if rerun === 'failed'}
-    <span class="text-wipe block" role="alert">{serverRunsCopy.runAgainFailed}</span>
-  {:else if rerun === 'lapsed'}
-    <span class="text-wipe block" role="alert"
-      >{serverRunsCopy.planLapsed}
-      <a class="text-text underline" href={PREMIUM_LINKS.serverSims}>{serverRunsCopy.seePlans}</a></span
-    >
-  {/if}
 {/snippet}
 {#snippet trail()}
-  {#if state === 'error'}
-    <Button
-      size="sm"
-      disabled={rerunLocked}
-      onclick={() => onrerun(row.sim_id)}
-      testid={`server-run-again-${row.sim_id}`}>{rerunLabel}</Button
-    >
-  {:else if isDone}
+  {#if isDone}
     <span class="text-strong text-[16px] leading-5 font-bold tabular-nums">{headlineOf(row)}</span>
   {/if}
 {/snippet}

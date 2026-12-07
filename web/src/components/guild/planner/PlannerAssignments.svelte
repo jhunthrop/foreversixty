@@ -27,13 +27,11 @@
   let {
     raid,
     officer,
-    officerTools,
     closed = false,
     actions,
   }: {
     raid: GuildRaidView;
     officer: boolean;
-    officerTools: boolean;
     /** Cancelled or ended: the picks read, nothing writes. */
     closed?: boolean;
     actions: AssignmentActions;
@@ -42,7 +40,7 @@
   const encounters = $derived(encountersOf(raid.assignments));
   const missing = $derived(notInClientOf(raid.assignments));
   const candidates = $derived(raid.assignments?.candidates ?? []);
-  const editable = $derived(officer && officerTools && !closed);
+  const editable = $derived(officer && !closed);
 
   let editing = $state<string | null>(null);
   let copyState = $state<CopyFeedbackState>('idle');

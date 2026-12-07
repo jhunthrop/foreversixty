@@ -11,13 +11,9 @@ import { uiCopy } from '../ui/copy';
 export const COACH_SEPARATOR = ' · ';
 
 export const coachCopy = {
-  rowPremium: 'Fix first · {title}',
-  rowFree: '{n} things to fix · {title} first · Read the full review with Premium',
-  rowFreeOne: '1 thing to fix · {title} first · Read the full review with Premium',
-  rowFreeNoFirst: '{n} things to fix · Read the full review with Premium',
-  rowFreeNoFirstOne: '1 thing to fix · Read the full review with Premium',
-  rowPremiumNoFirst: "{n} things to fix · Open your coach's review",
-  rowPremiumNoFirstOne: "1 thing to fix · Open your coach's review",
+  rowFixFirst: 'Fix first · {title}',
+  rowNoFirst: "{n} things to fix · Open your coach's review",
+  rowNoFirstOne: "1 thing to fix · Open your coach's review",
   rowClean: 'Nothing to fix on this pull that the log can show.',
   rowOfficer: 'Coach review',
   rowPreparing: 'Top {Spec} logs for this boss are still loading.',
@@ -68,7 +64,6 @@ export const coachCopy = {
   teaserCount: '{n} things to fix',
   teaserCountOne: '1 thing to fix',
   teaserFirst: '{title}',
-  upgrade: 'Read the full review with Premium',
   anchorCast: '{Spell} · Casts',
   anchorBuffs: '{Spell} · Buffs',
   anchorDebuffs: '{Spell} · Debuffs',
@@ -77,17 +72,10 @@ export const coachCopy = {
   anchorTime: 'Timelines · {t}',
   anchorResource: 'Resources · {t}',
   anchorDeath: 'Death · {t}',
-  lastRaidPremium: 'Last raid · {zone}, {date} · Fix first: {stem}, on {n} of {m} bosses · Open review',
-  lastRaidPremiumOne: 'Last raid · {zone}, {date} · Fix first: {stem} · Open review',
-  lastRaidPremiumAll: 'Last raid · {zone}, {date} · Fix first: {stem}, on all {m} bosses · Open review',
-  lastRaidFree:
-    'Last raid · {zone}, {date} · {count} things to fix · First: {stem} · Read the full review with Premium',
-  lastRaidFreeOne:
-    'Last raid · {zone}, {date} · 1 thing to fix · First: {stem} · Read the full review with Premium',
-  lastRaidFreeNoFirst:
-    'Last raid · {zone}, {date} · {count} things to fix · Read the full review with Premium',
+  lastRaidFixFirst: 'Last raid · {zone}, {date} · Fix first: {stem}, on {n} of {m} bosses · Open review',
+  lastRaidFixFirstOne: 'Last raid · {zone}, {date} · Fix first: {stem} · Open review',
+  lastRaidFixFirstAll: 'Last raid · {zone}, {date} · Fix first: {stem}, on all {m} bosses · Open review',
   lastRaidClean: 'Last raid · {zone}, {date} · Nothing to fix that the log can show · Open review',
-  lastRaidCleanFree: 'Last raid · {zone}, {date} · Nothing to fix that the log can show',
   lastRaidPending: 'Last raid · {zone}, {date} · Reading your pulls…',
   lastRaidNone: 'Last raid · no log in the last 14 days',
   lastRaidError: "Your last raid isn't available right now.",

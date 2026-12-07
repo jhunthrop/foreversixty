@@ -6,9 +6,8 @@
 // that fixture path exactly rather than an arbitrary placeholder.
 import type { Page } from '@playwright/test';
 import { expect, test, apiUnreachable, GUILD_OVERVIEW_READS } from './support/test';
-import { PLANS } from '../../src/lib/billing/plans';
 import { guildJoinCopy } from '../../src/lib/guild/copy';
-import { buildMe, coveredView, stepGuild } from '../../src/test-support/subscribe-fixtures';
+import { buildMe, stepGuild } from '../../src/test-support/me-fixtures';
 import { expectNoAxeViolations } from './support/officer-tools';
 import { expectTapHeight, routeMeCell } from './support/subscribe-stubs';
 
@@ -88,32 +87,12 @@ test('a signed-in visitor sees the guild that invited them, joins, and is sent t
   await expect(page).toHaveURL(/\/guild\/us\/hardcore\/the-last-watch$/);
 });
 
-// The joined state (subscribe-and-join spec §6.3): focus on the sentence, the guild's plan line
-// from a fresh /v1/me, then `Open the guild`; the join button is gone. The plan line is for
-// officers and the guild master only (lib/guild/join-plan.ts): a member has nothing to do about it.
-const JOINED_PLANS = [
-  {
-    name: 'a guild on a plan as an officer',
-    rank: 'officer',
-    covered: coveredView({ tier: 'guild' }),
-    line: guildJoinCopy.onPlan('The Last Watch', PLANS.guild.name),
-  },
-  {
-    name: 'a guild with no plan as an officer',
-    rank: 'officer',
-    covered: null,
-    line: guildJoinCopy.noPlanYet('The Last Watch'),
-  },
-  {
-    name: 'a guild on a plan as a member',
-    rank: 'member',
-    covered: coveredView({ tier: 'guild' }),
-    line: null,
-  },
-] as const;
+// The joined state (subscribe-and-join spec §6.3): focus on the sentence, then `Open the guild`;
+// the join button is gone.
+const JOINED_RANKS = ['officer', 'member'] as const;
 
-for (const { name, rank, covered, line } of JOINED_PLANS) {
-  test(`joining ${name}: the joined sentence is focused, the plan line ${line === null ? 'stays empty' : 'reads'}, no join button`, async ({
+for (const rank of JOINED_RANKS) {
+  test(`joining as ${rank === 'officer' ? 'an officer' : 'a member'}: the joined sentence is focused, no join button`, async ({
     page,
   }) => {
     let joined = false;
@@ -129,7 +108,6 @@ for (const { name, rank, covered, line } of JOINED_PLANS) {
                 slug: 'the-last-watch',
                 rank,
                 verified: true,
-                covered,
               }),
             ],
           })
@@ -149,8 +127,6 @@ for (const { name, rank, covered, line } of JOINED_PLANS) {
     await page.getByTestId('guild-join-button').click();
     await expect(page.getByTestId('guild-join-joined')).toHaveText(guildJoinCopy.joined);
     await expect(page.getByTestId('guild-join-joined')).toBeFocused();
-    if (line === null) await expect(page.getByTestId('guild-join-plan')).toHaveText('');
-    else await expect(page.getByTestId('guild-join-plan')).toHaveText(line);
     await expect(page.getByTestId('guild-join-button')).toHaveCount(0);
     const open = page.getByTestId('guild-join-open');
     await expect(open).toHaveText(guildJoinCopy.openGuild);

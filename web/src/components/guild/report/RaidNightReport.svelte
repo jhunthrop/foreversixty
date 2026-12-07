@@ -14,7 +14,6 @@
   import type { GuildRaidView } from '../../../lib/guild/api';
   import { attendanceCopy } from '../../../lib/guild/attendance-copy';
   import { discordReportText } from '../../../lib/guild/night';
-  import type { GateFacts } from '../../../lib/guild/plan-gate';
   import { eyebrowOf, kindOf, raidCopy, SEP, zoneLineOf } from '../../../lib/guild/raid-copy';
   import { raidWhen, type RaidPageFlags } from '../../../lib/guild/raid-page';
   import type { RaidPageController } from '../../../lib/guild/raid-page-controller.svelte';
@@ -27,7 +26,6 @@
   import PageHeader from '../../ui/PageHeader.svelte';
   import Section from '../../ui/Section.svelte';
   import Tag from '../../ui/Tag.svelte';
-  import GuildPlanGate from '../GuildPlanGate.svelte';
   import GuildTabs from '../GuildTabs.svelte';
   import RaidDoneBand from '../RaidDoneBand.svelte';
   import ReportAttendance from './ReportAttendance.svelte';
@@ -49,8 +47,6 @@
     guildName,
     guildPath,
     settingsHref,
-    gateFacts,
-    gateId,
   }: {
     c: RaidPageController;
     raid: GuildRaidView;
@@ -61,8 +57,6 @@
     guildName: string;
     guildPath: string;
     settingsHref: string;
-    gateFacts: GateFacts;
-    gateId: string;
   } = $props();
 
   const OPEN_NIGHT_ID = 'raid-open-night';
@@ -147,8 +141,6 @@
     {locale}
     {officer}
     nightLine={false}
-    readOnly={!c.officerTools}
-    {gateId}
     loadCandidates={c.loadCandidates}
     onMatch={c.matchLog}
     onClear={c.clearMatch}
@@ -163,9 +155,6 @@
   </p>
   <Page layout="split" panels {header} testid="raid-page">
     {#if report === null || night === null}{@render matchLine()}{/if}
-    {#if officer && !c.officerTools}
-      <GuildPlanGate tab="raids" facts={gateFacts} id={gateId} testid="guild-raids-plan-gate-report" />
-    {/if}
     {#if c.pollPaused}<p class="text-muted text-[13px]" data-testid="raid-poll-paused">
         {raidCopy.poll}
       </p>{/if}
@@ -188,8 +177,6 @@
           {night}
           rows={raid.attendance ?? []}
           {officer}
-          readOnly={!c.officerTools}
-          {gateId}
           fixing={c.night.fixing}
           lines={c.night.fixLines}
           onFix={(key, fix) => void c.night.fix(key, fix)}
@@ -202,7 +189,6 @@
             {night}
             connected={raid.discord.connected}
             {settingsHref}
-            officerTools={c.officerTools}
             posting={c.night.posting}
             postLine={c.night.postLine}
             {viewerTimezone}

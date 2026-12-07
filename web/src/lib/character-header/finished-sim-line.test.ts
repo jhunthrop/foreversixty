@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { FinishedSim, Me } from '../account/api';
-import { mockEntitlements } from '../../test-support/billing-fixtures';
 import { finishedRunsFor, markAllSeen } from './finished-sim-line';
 
 const RUN: FinishedSim = {
@@ -16,13 +15,12 @@ function meWith(server: boolean, finished: FinishedSim[] | undefined): Me {
     user: { id: 7 },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ server_sims: server }),
     finished_sims: finished,
   } as unknown as Me;
 }
 
 describe('finishedRunsFor', () => {
-  it('names the runs for a member with server sims', () => {
+  it('names the finished runs, for every signed-in member', () => {
     expect(finishedRunsFor(meWith(true, [RUN, { ...RUN, sim_id: 'sim-2' }]))?.map((r) => r.sim_id)).toEqual([
       'sim-1',
       'sim-2',
@@ -30,7 +28,6 @@ describe('finishedRunsFor', () => {
   });
 
   it.each([
-    ['no server sims', meWith(false, [RUN])],
     ['an empty list', meWith(true, [])],
     ['an older API with no list', meWith(true, undefined)],
     ['no answer yet', null],

@@ -25,7 +25,6 @@ describe('Tag', () => {
     ['muted', 'text-muted'],
     ['danger', 'text-wipe'],
     ['warn', 'text-warn'],
-    ['premium', 'bg-teal-edge'],
   ])('%s tone uses %s', (tone, ink) => {
     const body = tag({ tone });
     expect(body).toContain(ink);

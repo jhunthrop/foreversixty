@@ -25,7 +25,7 @@
     type SetupStepKey,
   } from '../../../lib/guild/setup-api';
   import { setupCopy } from '../../../lib/guild/setup-copy';
-  import { CONFIRMABLE, OPTIONAL, doneFigure, nextStep, stepMark } from '../../../lib/guild/setup-model';
+  import { CONFIRMABLE, doneFigure, nextStep, stepMark } from '../../../lib/guild/setup-model';
   import { fetchGuild } from '../../../lib/rankings/api';
   import { clock, viewerLocale, viewerZone, weekdayDayMonth } from '../../../lib/dates';
   import GuildStatus from '../../GuildStatus.svelte';
@@ -34,7 +34,6 @@
   import PageHeader from '../../ui/PageHeader.svelte';
   import Section from '../../ui/Section.svelte';
   import Steps from '../../ui/Steps.svelte';
-  import SetupPlanRail from './SetupPlanRail.svelte';
   import SetupStepBody from './SetupStepBody.svelte';
 
   let { path }: { path: CharacterPath } = $props();
@@ -120,8 +119,9 @@
       if (guildId !== null) setup = await clearSetupStep(guildId, key);
     });
 
+  // A step this page has no words for (one an older API still sends) is left out.
   const items = $derived(
-    (setup?.steps ?? []).map((s, i) => ({
+    (setup?.steps ?? []).filter((s) => Object.hasOwn(setupCopy.titles, s.key)).map((s, i) => ({
       key: s.key,
       n: i + 1,
       mark: stepMark(s.state, s.key === next),
@@ -164,14 +164,12 @@
     {@const current = setup}
     {@const currentSettings = settings}
     {@const id = guildId}
-    <Page layout="split" panels stickyRail testid="guild-setup-page">
+    <Page panels testid="guild-setup-page">
       <Section title={setupCopy.heading} panel testid="guild-setup-steps">
         <Steps {items} inlineTrail testid="setup-step">
           {#snippet sub(item)}
             {@const step = stepOf(item.key)}
             {#if step !== undefined}
-              {#if OPTIONAL.has(step.key)}<span class="text-muted text-[13px]">{setupCopy.optional}</span
-                >{/if}
               <SetupStepBody
                 {step}
                 setup={current}
@@ -217,9 +215,6 @@
           {/snippet}
         </Steps>
       </Section>
-      {#snippet rail()}
-        <SetupPlanRail plan={current.plan} readiness={current.readiness} />
-      {/snippet}
     </Page>
     <div class="min-h-[21px] px-(--page-inset) pt-3">
       {#if error !== ''}<p class="text-[14px]" role="alert" data-testid="guild-setup-error">{error}</p>{/if}

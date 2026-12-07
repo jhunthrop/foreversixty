@@ -1,7 +1,6 @@
 // web/src/lib/guild/raid-page-controller-officer.test.ts
 // The raid page controller's officer actions (raids spec 4 "Officer buttons", "Officer state select",
-// officer-tools gate spec 4): lock, cancel with the Discord choice, the plan refusal under the
-// control used, a conflict re-read, the roster select and the edit form.
+// lock, cancel with the Discord choice, a conflict re-read, the roster select and the edit form.
 import { describe, expect, it, vi } from 'vitest';
 import type { Me } from '../account/api';
 import { ZONES, deps, me, started, useControllerClock } from '../../test-support/raid-controller-fakes';
@@ -15,7 +14,7 @@ describe('officer actions', () => {
   const officerMe = (): Promise<Me> => Promise.resolve(me({ rank: 'officer' }));
   const officerHome = (): Promise<GuildHome> =>
     Promise.resolve({
-      viewer: { role: 'officer', character_key: null, verified: true, officer_tools: true },
+      viewer: { role: 'officer', character_key: null, verified: true },
     } as unknown as GuildHome);
 
   it('applies the lock answer', async () => {
@@ -32,17 +31,6 @@ describe('officer actions', () => {
     const { c, stop } = await started(deps({ loadMe: officerMe, loadHome: officerHome, setStatus }));
     await c.runStatus('cancel', true);
     expect(setStatus).toHaveBeenCalledWith(2, '7', 'cancel', { post_to_discord: true });
-    stop();
-  });
-
-  it('ends the officer tools on guild_plan_required, with the line under the control used', async () => {
-    const refusal = new GuildApiError('plan', 403, 'guild_plan_required');
-    const { c, stop } = await started(
-      deps({ loadMe: officerMe, loadHome: officerHome, setStatus: () => Promise.reject(refusal) }),
-    );
-    await expect(c.runStatus('lock')).resolves.toBe(false);
-    expect(c.officerTools).toBe(false);
-    expect(c.line).toEqual({ control: 'lock', message: raidCopy.races.officerToolsEnded });
     stop();
   });
 
@@ -69,7 +57,6 @@ describe('officer actions', () => {
     >[0];
     await c.setRosterState(row, 'bench');
     expect(c.line).toEqual({ control: 'roster', message: raidCopy.rateLimited });
-    expect(c.officerTools).toBe(true);
     stop();
   });
 
@@ -136,17 +123,6 @@ describe('officer actions', () => {
     await expect(failing.c.setRosterState(row, 'in')).resolves.toBe(false);
     expect(failing.c.line).toEqual({ control: 'roster', message: raidCopy.officerRow.failed });
     failing.stop();
-    const plan = new GuildApiError('plan', 403, 'guild_plan_required');
-    const gated = await started(
-      deps({ loadMe: officerMe, loadHome: officerHome, saveSignup: () => Promise.reject(plan) }),
-    );
-    await gated.c.setRosterState(row, 'in');
-    expect(gated.c.line).toEqual({
-      control: 'roster:us/pvp/mira',
-      message: raidCopy.races.officerToolsEnded,
-    });
-    expect(gated.c.officerTools).toBe(false);
-    gated.stop();
   });
 
   it('saves an edit and maps a refusal onto the form', async () => {
@@ -170,15 +146,5 @@ describe('officer actions', () => {
     expect(c.raid?.title).toBe('Ony farm');
     expect(c.editing).toBe(false);
     stop();
-    const plan = new GuildApiError('plan', 403, 'guild_plan_required');
-    const gated = await started(
-      deps({ loadMe: officerMe, loadHome: officerHome, updateRaid: () => Promise.reject(plan) }),
-    );
-    await expect(gated.c.saveEdit(payload)).resolves.toMatchObject({
-      ok: false,
-      code: 'guild_plan_required',
-    });
-    expect(gated.c.officerTools).toBe(false);
-    gated.stop();
   });
 });

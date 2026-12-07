@@ -19,13 +19,12 @@ const LONG_AFTER = new Date('2026-12-11T12:00:00Z');
 interface Options {
   now?: Date;
   officer?: boolean;
-  readOnly?: boolean;
   picker?: MatchPicker | null;
 }
 
 function html(
   raid: GuildRaidView,
-  { now = JUST_ENDED, officer = false, readOnly = false, picker = null }: Options = {},
+  { now = JUST_ENDED, officer = false, picker = null }: Options = {},
 ): string {
   return render(RaidDoneBand, {
     props: {
@@ -36,8 +35,6 @@ function html(
       guildTimezone: CHICAGO,
       locale: 'en-US',
       officer,
-      readOnly,
-      gateId: 'gate',
       loadCandidates: () => new Promise<MatchCandidates>(() => {}),
       onMatch: () => Promise.resolve({ ok: true as const }),
       onClear: () => Promise.resolve({ ok: true as const }),
@@ -106,15 +103,11 @@ describe('the match and ended lines', () => {
     expect(html(plannedRaid({ status: 'cancelled' }))).not.toContain('raid-ended-line');
   });
 
-  it('gives officers Match a log, disabled read-only with the gate id', () => {
+  it('gives officers of a guild with no plan a live Match a log', () => {
     const on = html(plannedRaid(), { officer: true });
     expect(text(on)).toContain(attendanceCopy.ended.matchALog);
     expect(/<button[^>]*data-testid="raid-match-open"/.exec(on)?.[0]).not.toMatch(DISABLED);
-    const off = /<button[^>]*data-testid="raid-match-open"/.exec(
-      html(plannedRaid(), { officer: true, readOnly: true }),
-    )?.[0];
-    expect(off).toMatch(DISABLED);
-    expect(off).toContain('aria-describedby="gate"');
+    expect(on).not.toContain('aria-describedby="gate"');
   });
 
   it('opens the picker in place under the row for an officer, and never for a member', () => {

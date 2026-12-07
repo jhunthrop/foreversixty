@@ -97,23 +97,12 @@ export const weightsUnsupportedSpec = (specName: string): string =>
   `The engine doesn't simulate ${specName}; stat weights need a DPS spec.`;
 // --- Lane W1 (persona round 1: results, labels, weights) ---
 
-/** Shared across `simCopy.seePlans` and `bulkCopy.seePlans`: both sit next to a premium
- *  note and link to the same `/premium` page, so the label is one string, not two. */
-const seePlansLabel = 'See plans';
-/** The payer's button label; the free account's quiet link names the same feature. */
-const runOnServersLabel = 'Run on our servers';
-
 export const simCopy = {
   ...plannerSimCopy,
   /** Network and API failures. */
   saveFailed: 'The sim could not be saved; try again.',
   loadFailed: 'That sim did not load.',
   notFound: 'No sim with that id.',
-  premiumRequired: 'Running on our servers is a premium feature. The browser lane is free and unlimited.',
-  seePlans: seePlansLabel,
-  /** A free account's server-run entry (spec 2026-10-29-premium-entry section 7): a muted text
-   *  link to the server-sims lines on /premium, quieter than the Run sim button. */
-  runOnServersFree: `${runOnServersLabel} · Premium plan`,
   specsFailed: 'Spec support could not be read.',
   characterFailed: 'That character could not be read.',
 
@@ -262,7 +251,6 @@ export const simCopy = {
   engineLoading: 'The engine is about 4 MB. It loads once and is cached after that.',
   iterations: 'iterations',
   progressLabel: 'Iterations complete',
-  runOnServers: runOnServersLabel,
   staleEngine: 'This result came from an older engine. Run it again for the current numbers.',
   /** The DPS figure's own unit label, beside the number. */
   dps: 'DPS',
@@ -391,8 +379,6 @@ export const simCopy = {
   // --- Design 5.4: report options. The title names the report before it is saved and is
   // what the save form, the finish notification and the new-tab link all carry. ---
   reportTitleLabel: 'Name this report',
-  notifyLabel: 'Tell me when a server run finishes',
-  notifyBody: (dps: string): string => `${dps} DPS. Your sim has finished.`,
   openInNewTab: 'Open in a new tab',
 
   // --- Task 17: saved sims (/sim/<id>) and the history list. ---
@@ -793,8 +779,6 @@ export const simCopy = {
       : `Off: ${styleLabel} has no execute phase, so this run has none.`,
   precisionHelp:
     'How many iterations this run computes before stopping. More iterations narrow the confidence band beside the DPS figure. "Until ±0.5%" keeps running until the error is that tight or the lane’s own iteration ceiling, whichever comes first.',
-  notifyHelp:
-    'Asks the browser for permission to show a notification when a run started on our servers finishes, so you do not have to keep this tab in front to see it.',
   // --- end Lane W2 ---
 } as const;
 
@@ -954,12 +938,7 @@ export const bulkCopy = {
     `stage ${stage} of ${stages} · ${grouped(done)} of ${grouped(total)} combinations`,
   partial: 'Stopped. These are the combinations that finished.',
   capNotice: (cap: number, combinations: number): string =>
-    `${grouped(combinations)} combinations is past this browser’s limit of ${grouped(cap)}. Untick ${grouped(combinations - cap)} of them, or run it on our servers.`,
-  capPremium: 'Run on our servers',
-  capPremiumNote: 'Premium lifts the limit to 5,000 combinations and any precision.',
-  seePlans: seePlansLabel,
-  serverCapNotice: (cap: number, combinations: number): string =>
-    `${grouped(combinations)} combinations is past our servers’ limit of ${grouped(cap)} too. Untick ${grouped(combinations - cap)} of them.`,
+    `${grouped(combinations)} combinations is past this browser’s limit of ${grouped(cap)}. Untick ${grouped(combinations - cap)} of them.`,
   lowCoreNote: (cap: number): string =>
     `This device reports four cores or fewer, so the limit here is ${grouped(cap)} combinations.`,
 

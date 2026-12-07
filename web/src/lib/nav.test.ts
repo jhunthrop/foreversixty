@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import communityLinks from '../data/links.json';
 import {
+  GUILDLESS_SWAPS,
   GUILD_GROUP_INDEX,
   NAV_GROUPS,
   SETUP_NAV_ITEM,
@@ -24,6 +25,16 @@ describe('nav groups', () => {
       ['Guild', '/guild'],
     ]);
     expect(NAV_GROUPS[GUILD_GROUP_INDEX]).toBe(guild);
+  });
+
+  it('has no door, row, foot or guildless swap that starts with /premium (every tool is free)', () => {
+    const hrefs = [
+      SETUP_NAV_ITEM.href,
+      ...NAV_GROUPS.flatMap((group) => [group.href, ...group.rows.map((row) => row.href)]),
+      ...NAV_GROUPS.map((group) => group.foot?.href ?? ''),
+      ...Object.values(GUILDLESS_SWAPS).map((item) => item.href),
+    ];
+    expect(hrefs.filter((href) => href.startsWith('/premium'))).toEqual([]);
   });
 
   it('gives a panel only to the doors with sub-pages', () => {

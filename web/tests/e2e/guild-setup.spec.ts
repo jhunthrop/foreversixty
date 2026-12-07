@@ -6,8 +6,7 @@
 import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test, GUILD_OVERVIEW_READS } from './support/test';
 import type { GuildSetup, SetupState, SetupStepKey } from '../../src/lib/guild/setup-api';
-import { setupCopy } from '../../src/lib/guild/setup-copy';
-import { SETTINGS_GUILD } from '../../src/test-support/billing-fixtures';
+import { SETTINGS_GUILD } from '../../src/test-support/guild-settings-fixtures';
 import { setupFixture } from '../../src/test-support/guild-setup-fixture';
 import {
   E2E_API_BASE,
@@ -87,12 +86,10 @@ const MIXED: Partial<Record<SetupStepKey, SetupState>> = {
   addon_sync: 'done',
   report_visibility: 'done',
   raid_schedule: 'done',
-  linked_role: 'skipped',
 };
 
 function mixedSetup(): GuildSetup {
   return setupFixture(MIXED, {
-    plan: 'guild',
     ranks: { ...setupFixture().ranks, officer_max_rank_index: 2, officers: 8 },
     discord: {
       bot_available: true,
@@ -123,12 +120,6 @@ function mixedSetup(): GuildSetup {
         posted_at: '2026-11-09T21:00:00Z',
       },
     },
-    readiness: {
-      raid_title: "Onyxia's Lair",
-      signed: 18,
-      failing: 7,
-      names: ['Kraggor', 'Mirelle', 'Sunderfel', 'Brightwell', 'Corvane'],
-    },
   });
 }
 
@@ -146,8 +137,6 @@ test.describe('the checklist', () => {
       'href',
       `${E2E_API_BASE}/v1/guilds/${SETTINGS_GUILD.id}/discord/bot/install?return=setup`,
     );
-    await expect(page.getByTestId('setup-plan')).toContainText(setupCopy.plan.compare);
-    await expect(page.getByTestId('setup-plan').getByRole('button')).toHaveCount(0);
     await expectNoAxeViolations(page, '[data-testid="guild-setup"]');
     await capture(page, `setup-todo-${test.info().project.name}`);
   });
@@ -155,13 +144,13 @@ test.describe('the checklist', () => {
   test('Skip marks a step, Undo takes it back', async ({ page }) => {
     const seen = await stubSetup(page, setupFixture());
     await gotoHydrated(page, SETUP_PATH, 'guild-setup-steps');
-    await page.getByTestId('setup-step-linked_role-skip').click();
-    await expect(page.getByTestId('setup-step-linked_role-state')).toHaveText('Skipped');
-    await page.getByTestId('setup-step-linked_role-undo').click();
-    await expect(page.getByTestId('setup-step-linked_role-state')).toHaveCount(0);
+    await page.getByTestId('setup-step-addon_sync-skip').click();
+    await expect(page.getByTestId('setup-step-addon_sync-state')).toHaveText('Skipped');
+    await page.getByTestId('setup-step-addon_sync-undo').click();
+    await expect(page.getByTestId('setup-step-addon_sync-state')).toHaveCount(0);
     expect(seen.marks.map((m) => [m.method, m.step])).toEqual([
-      ['PUT', 'linked_role'],
-      ['DELETE', 'linked_role'],
+      ['PUT', 'addon_sync'],
+      ['DELETE', 'addon_sync'],
     ]);
   });
 
@@ -183,17 +172,15 @@ test.describe('the checklist', () => {
     await gotoHydrated(page, SETUP_PATH, 'guild-setup-steps');
     await expect(page.getByTestId('setup-done-figure')).toContainText('6');
     await expect(page.getByTestId('setup-schedule-posted')).toContainText('Posted to #raid-signups');
-    await expect(page.getByTestId('setup-plan-readiness')).toContainText('7 of 18');
     await expect(page.getByTestId('setup-discord-bot-body')).toContainText(
       'Posts in #raid-signups on The Last Watch · 19 of 31 members linked Discord',
     );
     await expect(page.getByTestId('setup-ranks-input')).toHaveCount(0);
-    await expect(page.getByTestId('setup-step-linked_role-state')).toHaveText('Skipped');
     await expectNoAxeViolations(page, '[data-testid="guild-setup"]');
     await capture(page, `setup-mixed-${test.info().project.name}`);
   });
 
-  test('every step done: the figure says 8 and the rail names the plan', async ({ page }) => {
+  test('every step done: the figure says 8', async ({ page }) => {
     const all = Object.fromEntries(setupFixture().steps.map((s) => [s.key, 'done'])) as Record<
       SetupStepKey,
       'done'
@@ -210,13 +197,11 @@ test.describe('the checklist', () => {
       steps: allDone.steps,
       done: 8,
       finished: true,
-      plan: 'raid_guild',
       discord: { ...mixedSetup().discord, recruit_channel_name: 'recruitment' },
       schedule: { timezone: 'America/Chicago', planned: 3, next },
     });
     await gotoHydrated(page, SETUP_PATH, 'guild-setup-steps');
     await expect(page.getByTestId('setup-done-figure')).toContainText('8');
-    await expect(page.getByTestId('setup-plan')).toContainText('Raid guild');
     await page.getByTestId('setup-schedule-post').click();
     await expect.poll(() => posts).toBe(1);
     await capture(page, `setup-done-${test.info().project.name}`);

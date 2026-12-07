@@ -3,7 +3,6 @@
 // module's sentence split into styled segments plus the one link it carries. Pure, so the
 // component and its tests agree. The line is never hidden: no raid in 14 days is the muted
 // `lastRaidNone` line (controller ruling), not `null`.
-import { PREMIUM_LINKS } from '../billing/premium-links';
 import { COACH_SEPARATOR, coachCopy, fill } from './copy';
 import type { CoachRecent, LastRaid } from './types';
 import { viewerZone, weekdayDayMonth } from '../dates';
@@ -32,7 +31,6 @@ export const LAST_RAID_LABEL = coachCopy.lastRaidNone.split(SEGMENT_SEPARATOR)[0
 export const LAST_RAID_RETRY_CLASS =
   '-my-3 inline-flex min-h-11 items-center px-1 text-gold underline hover:text-gold-hover focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-60';
 
-export const PREMIUM_HREF = PREMIUM_LINKS.coach;
 /** `ddd d MMM` in the viewer's zone (the browser's own unless `timeZone` is given). */
 export function formatRaidDate(iso: string, timeZone: string = viewerZone(), now: Date = new Date()): string {
   return weekdayDayMonth(new Date(iso), timeZone, now);
@@ -48,21 +46,15 @@ function toSegments(sentence: string, linked: boolean): LastRaidSegment[] {
   });
 }
 
-function premiumTemplate(raid: LastRaid): string {
+function lineTemplate(raid: LastRaid): string {
   const first = raid.first;
   if (raid.finding_count === 0 || first === null) return coachCopy.lastRaidClean;
-  if (first.of === 1) return coachCopy.lastRaidPremiumOne;
-  return first.on === first.of ? coachCopy.lastRaidPremiumAll : coachCopy.lastRaidPremium;
+  if (first.of === 1) return coachCopy.lastRaidFixFirstOne;
+  return first.on === first.of ? coachCopy.lastRaidFixFirstAll : coachCopy.lastRaidFixFirst;
 }
 
-function freeTemplate(raid: LastRaid): string {
-  if (raid.finding_count === 0) return coachCopy.lastRaidCleanFree;
-  if (raid.first === null) return coachCopy.lastRaidFreeNoFirst;
-  return raid.finding_count === 1 ? coachCopy.lastRaidFreeOne : coachCopy.lastRaidFree;
-}
-
-/** The line for a settled `/v1/me/coach/recent` answer; `premium` is `me.entitlements.log_coach`. */
-export function lastRaidLine(recent: CoachRecent, premium: boolean, timeZone?: string): LastRaidView {
+/** The line for a settled `/v1/me/coach/recent` answer. */
+export function lastRaidLine(recent: CoachRecent, timeZone?: string): LastRaidView {
   const raid = recent.last_raid;
   if (raid === null)
     return { segments: [{ role: 'muted', text: coachCopy.lastRaidNone }], href: null, stem: null };
@@ -77,16 +69,9 @@ export function lastRaidLine(recent: CoachRecent, premium: boolean, timeZone?: s
   if (recent.pending && raid.first === null) {
     return { segments: toSegments(fill(coachCopy.lastRaidPending, fields), false), href: null, stem: null };
   }
-  const template = premium ? premiumTemplate(raid) : freeTemplate(raid);
-  const href = linkTarget(raid, premium, template);
+  const template = lineTemplate(raid);
   const stem = template.includes('{stem}') ? fields.stem : null;
-  return { segments: toSegments(fill(template, fields), href !== null), href, stem };
-}
-
-/** Premium always opens the review; free sends everything but the clean night to the upgrade page. */
-function linkTarget(raid: LastRaid, premium: boolean, template: string): string | null {
-  if (premium) return raid.url;
-  return template === coachCopy.lastRaidCleanFree ? null : PREMIUM_HREF;
+  return { segments: toSegments(fill(template, fields), true), href: raid.url, stem };
 }
 
 export type LastRaidState =
@@ -98,14 +83,13 @@ export type LastRaidState =
 /** Fetches the recent answer and settles it into a state; a failed call is `error`, never a throw. */
 export async function settleLastRaid(
   fetchRecent: () => Promise<CoachRecent>,
-  premium: boolean,
   timeZone?: string,
 ): Promise<LastRaidState> {
   try {
     const recent = await fetchRecent();
     return {
       kind: 'ready',
-      view: lastRaidLine(recent, premium, timeZone),
+      view: lastRaidLine(recent, timeZone),
       recent,
       pending: recent.pending && recent.last_raid !== null,
     };
@@ -116,8 +100,6 @@ export async function settleLastRaid(
 
 export interface LastRaidLoaderOptions {
   fetchRecent: () => Promise<CoachRecent>;
-  /** Read at each settle, so a caller may pass a getter that follows live state. */
-  premium: boolean;
   /** One refresh this long after a first answer that is still pending. */
   refreshDelayMs: number;
   onState: (state: LastRaidState) => void;
@@ -134,7 +116,7 @@ export interface LastRaidLoader {
 }
 
 // The last ready answer on this page. The account page re-creates the line whenever /v1/me
-// refreshes (a Discord save, a plan change), and a remount must not flash the skeleton over a
+// refreshes (a Discord save), and a remount must not flash the skeleton over a
 // line the player has already read: it starts from this answer and refreshes it silently.
 let lastReady: Extract<LastRaidState, { kind: 'ready' }> | null = null;
 
@@ -162,14 +144,14 @@ export function createLastRaidLoader(options: LastRaidLoaderOptions): LastRaidLo
   };
 
   const refresh = async (): Promise<void> => {
-    const next = await settleLastRaid(fetchRecent, options.premium);
+    const next = await settleLastRaid(fetchRecent);
     // A failed refresh keeps the line already on screen.
     if (!stopped && next.kind === 'ready') onState(next);
   };
 
   const load = async (before: LastRaidState, armRefresh: boolean): Promise<void> => {
     onState(before);
-    const settled = await settleLastRaid(fetchRecent, options.premium);
+    const settled = await settleLastRaid(fetchRecent);
     if (stopped) return;
     onState(settled);
     if (armRefresh && settled.kind === 'ready' && settled.pending) {

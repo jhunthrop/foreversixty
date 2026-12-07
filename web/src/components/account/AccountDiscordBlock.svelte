@@ -22,7 +22,6 @@
   import { notificationsCopy } from '../../lib/account/notifications-copy';
   import Tag from '../ui/Tag.svelte';
   import DiscordConnect from './discord/DiscordConnect.svelte';
-  import DiscordFree from './discord/DiscordFree.svelte';
   import DiscordPasteForm from './discord/DiscordPasteForm.svelte';
   import DiscordSaved from './discord/DiscordSaved.svelte';
   import DiscordStatusLine from './discord/DiscordStatusLine.svelte';
@@ -36,7 +35,6 @@
   const CONNECT = '[data-testid="discord-connect"]';
   const TEST_BUTTON = '[data-testid="discord-test"]';
   const REMOVE_CANCEL = '[data-testid="discord-remove-cancel"]';
-  const FREE_LINK = '[data-testid="discord-free-link"]';
 
   type Busy = 'save' | 'events' | 'test' | 'remove' | null;
 
@@ -64,7 +62,7 @@
 
   const stateTag = $derived(stateTagFor(me));
   const connectOn = $derived(connectAvailable(me));
-  const showForm = $derived(block.state === 'empty' || (replacing && block.state !== 'lapsed'));
+  const showForm = $derived(block.state === 'empty' || replacing);
   const showConnect = $derived(showForm && connectOn && !pasteView);
 
   $effect(() => () => clearTimeout(statusTimer));
@@ -151,7 +149,7 @@
   }
 
   async function remove(): Promise<void> {
-    const afterRemove = block.state === 'lapsed' ? FREE_LINK : connectOn ? CONNECT : INPUT; // the patched `me` flips the state
+    const afterRemove = connectOn ? CONNECT : INPUT; // the patched `me` flips the state
     const result = await run('remove', () => removeWebhook(me));
     show(result);
     if (!result.ok) return;
@@ -215,9 +213,7 @@
           >{stateTag.text}</Tag
         >{/if}
     </span>
-    {#if block.state === 'free'}
-      <DiscordFree />
-    {:else if showConnect}
+    {#if showConnect}
       <DiscordConnect
         {status}
         {replacing}
@@ -232,7 +228,6 @@
         bind:webhook
         bind:events={formEvents}
         error={fieldFailure?.message ?? null}
-        offerPlans={fieldFailure?.target === 'plans'}
         saving={busy === 'save'}
         {replacing}
         secondary={quiet}

@@ -28,8 +28,6 @@
     night,
     rows,
     officer,
-    readOnly,
-    gateId,
     fixing = {},
     lines = {},
     onFix,
@@ -39,9 +37,6 @@
     night: RaidNight;
     rows: readonly RaidAttendanceRow[];
     officer: boolean;
-    /** Officer-read-only: the selects stay, disabled, and name the gate sentence. */
-    readOnly: boolean;
-    gateId: string;
     /** The fix each row is saving. */
     fixing?: Readonly<Record<string, AttendanceFix>>;
     /** A refused fix's line, by character. */
@@ -103,8 +98,7 @@
                 <button
                   type="button"
                   class="{LINK} relative min-h-11 text-[13px] md:min-h-0"
-                  disabled={readOnly || saving}
-                  aria-describedby={readOnly ? gateId : undefined}
+                  disabled={saving}
                   onclick={() => onFix(key, null)}
                   data-testid="raid-attendance-back">{copy.attendance.backToLog}</button
                 >
@@ -125,9 +119,7 @@
                 placeholder={copy.attendance.fixPlaceholder}
                 value={shown}
                 {options}
-                disabled={readOnly}
                 busy={saving}
-                describedBy={readOnly ? gateId : undefined}
                 testid={`raid-attendance-fix-${key}`}
                 onchange={(event) => {
                   const value = (event.currentTarget as HTMLSelectElement).value;

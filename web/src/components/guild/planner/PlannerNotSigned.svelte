@@ -17,7 +17,6 @@
     raid,
     now,
     clock,
-    officerTools,
     closed = false,
     busyKey = null,
     pinging = false,
@@ -32,7 +31,6 @@
     now: Date;
     /** The next-ping time in words (`2:10 am`). */
     clock: (at: Date) => string;
-    officerTools: boolean;
     closed?: boolean;
     busyKey?: string | null;
     pinging?: boolean;
@@ -52,7 +50,7 @@
     {#snippet head()}
       <Button
         size="sm"
-        disabled={!officerTools || closed || blocked !== null || pinging}
+        disabled={closed || blocked !== null || pinging}
         onclick={onPing}
         testid="raid-ping-discord">Ping on Discord</Button
       >

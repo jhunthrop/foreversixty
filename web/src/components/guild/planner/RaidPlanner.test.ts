@@ -163,13 +163,13 @@ describe('the body', () => {
     expect(body).not.toContain('data-testid="raid-roster-state"');
   });
 
-  it('disables the officer control of a cancelled raid; with no plan it stays live (free calendar)', () => {
+  it('disables the officer control of a cancelled raid; an officer with no plan keeps it live', () => {
     const cancelled = officer({ raid: full({ status: 'cancelled' }) });
     expect(cancelled).toMatch(/class="opacity-60" data-testid="raid-roster"/);
     expect(
       /<button[^>]*data-testid="raid-roster-state-us\/pvp\/frostquill-in"[^>]*>/.exec(cancelled)?.[0],
     ).toMatch(/ disabled/);
-    const noPlan = officer({ officerToolsField: false });
+    const noPlan = officer();
     expect(
       /<button[^>]*data-testid="raid-roster-state-us\/pvp\/frostquill-in"[^>]*>/.exec(noPlan)?.[0],
     ).not.toMatch(/ disabled/);

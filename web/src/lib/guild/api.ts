@@ -30,7 +30,7 @@ export class GuildApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
-    /** The API's own `error.code` ("guild_plan_required"); empty when the envelope carried none. */
+    /** The API's own `error.code` ("claim_contested"); empty when the envelope carried none. */
     readonly code: string = '',
     /** A 422's per-field lines, keyed by the API's field names. */
     readonly fields: Readonly<Record<string, string>> | null = null,
@@ -105,14 +105,6 @@ export interface GuildViewerView {
   role: GuildViewerRole;
   character_key: string | null;
   verified: boolean;
-  /**
-   * Present on every home response: true only for a verified officer or leader whose guild has the
-   * officer tools (a plan or a scoped grant), false otherwise. The page treats a missing field
-   * (an older API) as true: the server's 403 is the real gate.
-   */
-  officer_tools?: boolean;
-  /** True only for a verified officer or leader of a Raid guild: the loot council and readiness board. */
-  raid_guild_tools: boolean;
   /**
    * True when the guild has a verified officer or leader who can approve members. Absent on an
    * older API: unknown, read as "an approver exists" (today's note).

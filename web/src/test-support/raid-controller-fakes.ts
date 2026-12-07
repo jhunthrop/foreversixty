@@ -65,7 +65,7 @@ export function deps(extra: Partial<RaidPageDeps> = {}): RaidPageDeps {
     loadMe: () => Promise.resolve(me({})),
     loadHome: () =>
       Promise.resolve({
-        viewer: { role: 'member', character_key: 'us-pvp-kraggor', verified: true, officer_tools: true },
+        viewer: { role: 'member', character_key: 'us-pvp-kraggor', verified: true },
       } as unknown as GuildHome),
     fetchRaid: () => Promise.resolve(plannedRaid()),
     refetchRaid: () => Promise.resolve(plannedRaid()),

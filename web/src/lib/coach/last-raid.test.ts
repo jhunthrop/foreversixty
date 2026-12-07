@@ -28,54 +28,36 @@ const recent = (over: Partial<LastRaid> | null, pending = false): CoachRecent =>
   pending,
   reviews: [],
 });
-const line = (r: CoachRecent, premium: boolean) => lastRaidLine(r, premium, 'UTC');
-const text = (r: CoachRecent, premium: boolean): string =>
-  line(r, premium)
+const line = (r: CoachRecent) => lastRaidLine(r, 'UTC');
+const text = (r: CoachRecent): string =>
+  line(r)
     .segments.map((s) => s.text)
     .join(' · ');
 
 describe('lastRaidLine', () => {
-  it('Premium with a fix on some bosses', () => {
-    expect(text(recent({}), true)).toBe(
+  it('a fix on some bosses', () => {
+    expect(text(recent({}))).toBe(
       'Last raid · Molten Core, Fri 23 Oct · Fix first: Bloodthirst casts lost, on 5 of 8 bosses · Open review',
     );
-    expect(line(recent({}), true).href).toBe(RAID.url);
+    expect(line(recent({})).href).toBe(RAID.url);
   });
 
-  it('Premium one boss and all bosses', () => {
-    expect(text(recent({ first: { stem: 'X', on: 1, of: 1 } }), true)).toBe(
+  it('one boss and all bosses', () => {
+    expect(text(recent({ first: { stem: 'X', on: 1, of: 1 } }))).toBe(
       'Last raid · Molten Core, Fri 23 Oct · Fix first: X · Open review',
     );
-    expect(text(recent({ first: { stem: 'X', on: 8, of: 8 } }), true)).toContain('X, on all 8 bosses');
-  });
-
-  it('free reads count, first and the upgrade link', () => {
-    expect(text(recent({}), false)).toBe(
-      'Last raid · Molten Core, Fri 23 Oct · 11 things to fix · First: Bloodthirst casts lost · Read the full review with Premium',
-    );
-    expect(line(recent({}), false).href).toBe('/premium#coach');
-  });
-
-  it('free with one finding, and with no first', () => {
-    expect(text(recent({ finding_count: 1 }), false)).toContain('1 thing to fix');
-    expect(text(recent({ first: null }), false)).toBe(
-      'Last raid · Molten Core, Fri 23 Oct · 11 things to fix · Read the full review with Premium',
-    );
+    expect(text(recent({ first: { stem: 'X', on: 8, of: 8 } }))).toContain('X, on all 8 bosses');
   });
 
   it('clean nights', () => {
     const clean = recent({ finding_count: 0, first: null });
-    expect(text(clean, true)).toBe(
+    expect(text(clean)).toBe(
       'Last raid · Molten Core, Fri 23 Oct · Nothing to fix that the log can show · Open review',
     );
-    expect(text(clean, false)).toBe(
-      'Last raid · Molten Core, Fri 23 Oct · Nothing to fix that the log can show',
-    );
-    expect(line(clean, false).href).toBeNull();
   });
 
   it('pending shows the line without a first and no link', () => {
-    const pending = line(recent({ first: null }, true), true);
+    const pending = line(recent({ first: null }, true));
     expect(pending.segments.map((s) => s.text).join(' · ')).toBe(
       'Last raid · Molten Core, Fri 23 Oct · Reading your pulls…',
     );
@@ -83,29 +65,29 @@ describe('lastRaidLine', () => {
   });
 
   it('is shown, muted, with no raid in 14 days', () => {
-    const none = line(recent(null), true);
+    const none = line(recent(null));
     expect(none.segments).toEqual([{ role: 'muted', text: 'Last raid · no log in the last 14 days' }]);
     expect(none.href).toBeNull();
   });
 
   it('marks the lead, the place and the link', () => {
-    expect(line(recent({}), true).segments.map((s) => s.role)).toEqual(['lead', 'place', 'plain', 'link']);
+    expect(line(recent({})).segments.map((s) => s.role)).toEqual(['lead', 'place', 'plain', 'link']);
   });
 });
 
 describe('settleLastRaid', () => {
   it('settles a good answer, carrying pending', async () => {
-    const state = await settleLastRaid(async () => recent({ first: null }, true), true, 'UTC');
+    const state = await settleLastRaid(async () => recent({ first: null }, true), 'UTC');
     expect(state.kind === 'ready' && state.pending).toBe(true);
   });
 
   it('settles a failure as error', async () => {
-    const state = await settleLastRaid(() => Promise.reject(new Error('down')), true);
+    const state = await settleLastRaid(() => Promise.reject(new Error('down')));
     expect(state).toEqual({ kind: 'error' });
   });
 
   it('is not pending when there is no raid', async () => {
-    const state = await settleLastRaid(async () => recent(null, true), true);
+    const state = await settleLastRaid(async () => recent(null, true));
     expect(state.kind === 'ready' && state.pending).toBe(false);
   });
 });
@@ -119,18 +101,19 @@ describe('formatRaidDate', () => {
 
 describe('lastRaidLine details', () => {
   it('exposes the stem so the view can clamp it, and names the line', () => {
-    expect(line(recent({}), true).stem).toBe('Bloodthirst casts lost');
-    expect(line(recent({ finding_count: 0, first: null }), true).stem).toBeNull();
+    expect(line(recent({})).stem).toBe('Bloodthirst casts lost');
+    expect(line(recent({ finding_count: 0, first: null })).stem).toBeNull();
     expect(LAST_RAID_LABEL).toBe('Last raid');
   });
 
-  it('keys the free link on the entitlement, not the sentence', () => {
-    expect(line(recent({}), false).segments.at(-1)?.role).toBe('link');
-    expect(line(recent({ finding_count: 0, first: null }), false).segments.at(-1)?.role).not.toBe('link');
+  it('ends on the review link whenever there is a raid, and not without one', () => {
+    expect(line(recent({})).segments.at(-1)?.role).toBe('link');
+    expect(line(recent({ finding_count: 0, first: null })).segments.at(-1)?.role).toBe('link');
+    expect(line(recent(null)).segments.at(-1)?.role).not.toBe('link');
   });
 
   it('shows a pending line with a first as the review line', () => {
-    expect(text(recent({}, true), true)).toContain('Fix first:');
+    expect(text(recent({}, true))).toContain('Fix first:');
   });
 });
 
@@ -146,7 +129,6 @@ describe('createLastRaidLoader', () => {
     });
     const loader = createLastRaidLoader({
       fetchRecent,
-      premium: true,
       refreshDelayMs: 5000,
       onState: (state) => states.push(state),
       schedule: (run, ms) => {
@@ -241,42 +223,5 @@ describe('the Try again control', () => {
     const classes = LAST_RAID_RETRY_CLASS.split(' ');
     expect(classes).toContain('min-h-11');
     expect(classes).toContain('-my-3');
-  });
-});
-
-describe('a viewer that flips from free to Premium', () => {
-  const build = (read: () => boolean, states: LastRaidState[]) =>
-    createLastRaidLoader({
-      fetchRecent: async () => recent({}),
-      get premium() {
-        return read();
-      },
-      refreshDelayMs: 5000,
-      onState: (state) => states.push(state),
-    });
-  const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
-
-  it('re-derives the copy from the kept answer: the upsell becomes the review link', async () => {
-    let premium = false;
-    const states: LastRaidState[] = [];
-    build(() => premium, states).start();
-    await settle();
-    const settled = states.at(-1);
-    if (settled?.kind !== 'ready') throw new Error('expected a ready state');
-    expect(lastRaidLine(settled.recent, premium, 'UTC').href).toBe('/premium#coach');
-    premium = true;
-    const flipped = lastRaidLine(settled.recent, premium, 'UTC');
-    expect(flipped.href).toBe(RAID.url);
-    expect(flipped.segments.map((s) => s.text).join(' · ')).toContain('Fix first: Bloodthirst casts lost');
-  });
-  it('the loader reads premium at settle time, not at construction', async () => {
-    let premium = false;
-    const states: LastRaidState[] = [];
-    const loader = build(() => premium, states);
-    premium = true;
-    loader.start();
-    await settle();
-    const settled = states.at(-1);
-    expect(settled?.kind === 'ready' && settled.view.href).toBe(RAID.url);
   });
 });

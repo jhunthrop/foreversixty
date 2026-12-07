@@ -1,20 +1,16 @@
 // web/src/lib/account/notifications.ts
 // The Discord block's pure state derivation (experience spec 2026-10-25-discord-notifications
-// sections 3 and 4.1): which of five states `/v1/me` puts the block in, what the Premium row
-// reads, and the inline shape check for a pasted URL. The web never decides the entitlement;
-// it reads `entitlements.notifications`.
+// sections 3 and 4.1): which of four states `/v1/me` puts the block in, what its state line
+// reads, and the inline shape check for a pasted URL.
 import type { DiscordNotifications, DiscordSource, Me } from './api';
 import { API_BASE_URL } from '../planner/config';
-import { discordHintState } from './layout';
-import { notificationsCopy, premiumRowCopy } from './notifications-copy';
+import { discordStateCopy, notificationsCopy } from './notifications-copy';
 
 export type DiscordBlockState =
   | { state: 'off' }
-  | { state: 'free' }
   | { state: 'empty' }
   | { state: 'saved'; discord: DiscordNotifications }
-  | { state: 'disabled'; discord: DiscordNotifications }
-  | { state: 'lapsed'; discord: DiscordNotifications };
+  | { state: 'disabled'; discord: DiscordNotifications };
 
 export type DiscordBlockKey = DiscordBlockState['state'];
 
@@ -27,56 +23,33 @@ const FAILURES_BEFORE_SWITCH_OFF = 5;
 
 /**
  * Which state the block shows, in the spec's precedence: `off` (no `notifications` key: the
- * deployment has the feature off) wins over all, then lapsed.
+ * deployment has the feature off) wins over all.
  */
 export function blockState(me: Me): DiscordBlockState {
   if (me.notifications === undefined) return { state: 'off' };
   const discord = me.notifications.discord;
-  const entitled = me.entitlements?.notifications === true;
-  if (discord !== null) {
-    if (!entitled) return { state: 'lapsed', discord };
-    return discord.disabled_reason === null ? { state: 'saved', discord } : { state: 'disabled', discord };
-  }
-  return { state: entitled ? 'empty' : 'free' };
+  if (discord === null) return { state: 'empty' };
+  return discord.disabled_reason === null ? { state: 'saved', discord } : { state: 'disabled', discord };
 }
 
-/** The Premium event count is the two post events; `upload_private` only widens one of them. */
+/** The event count is the two post events; `upload_private` only widens one of them. */
 function enabledEvents(discord: DiscordNotifications): number {
   return Number(discord.events.sim_finished) + Number(discord.events.upload_parsed);
 }
 
-/** The row exists unless the deployment has notifications off (no `notifications` key, spec 3.7). */
-export function premiumRowVisible(me: Me): boolean {
-  return discordHintState(me) !== 'none';
-}
-
-/**
- * The Premium row's value: one of the seven spec wordings, non-breaking spaces included. Callers
- * check `premiumRowVisible` first: the `none` case has no row, so this value is never shown.
- */
-export function premiumRowValue(me: Me): string {
-  const block = blockState(me);
+/** The block's state line: one of the spec wordings, non-breaking spaces included. */
+function discordStateLine(block: DiscordBlockState): string {
   switch (block.state) {
     case 'off':
-    case 'free':
-      return premiumRowCopy.off;
     case 'empty':
-      return premiumRowCopy.offSetUp;
-    case 'lapsed':
-      return premiumRowCopy.paused;
+      return discordStateCopy.offSetUp;
     case 'disabled':
-      return premiumRowCopy.offNeedsAttention;
+      return discordStateCopy.offNeedsAttention;
     case 'saved': {
       const events = enabledEvents(block.discord);
-      return events === 0 ? premiumRowCopy.offNoEvents : premiumRowCopy.on(events);
+      return events === 0 ? discordStateCopy.offNoEvents : discordStateCopy.on(events);
     }
   }
-}
-
-/** The row links to #discord in every state but `free` and `off`, where it is muted text. */
-export function premiumRowLinked(me: Me): boolean {
-  const { state } = blockState(me);
-  return state !== 'free' && state !== 'off';
 }
 
 /**
@@ -180,16 +153,14 @@ export interface StateTag {
 }
 
 /**
- * The card head's state tag (polish spec 4.3): the Plan card's Discord row words, so the two read
- * alike (player ruling): `On · 2 events`, `Off · needs attention`, `Paused · plan lapsed`. None
+ * The card head's state tag (polish spec 4.3): `On · 2 events`, `Off · needs attention`. None
  * when nothing is saved.
  */
 export function stateTagFor(me: Me): StateTag | null {
   const block = blockState(me);
-  if (block.state === 'disabled') return { text: premiumRowValue(me), tone: 'danger', dot: false };
-  if (block.state === 'lapsed') return { text: premiumRowValue(me), tone: 'muted', dot: false };
+  if (block.state === 'disabled') return { text: discordStateLine(block), tone: 'danger', dot: false };
   if (block.state !== 'saved') return null;
   return enabledEvents(block.discord) > 0
-    ? { text: premiumRowValue(me), tone: 'success', dot: true }
-    : { text: premiumRowValue(me), tone: 'muted', dot: false };
+    ? { text: discordStateLine(block), tone: 'success', dot: true }
+    : { text: discordStateLine(block), tone: 'muted', dot: false };
 }

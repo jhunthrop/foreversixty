@@ -6,7 +6,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { characterHistoryFixture } from '../../src/fixtures/character-history';
-import { mockEntitlements } from '../../src/test-support/billing-fixtures';
 import {
   CHARACTER,
   CHARACTER_PATH,
@@ -48,8 +47,8 @@ async function stubCharacter(page: Page, found = true): Promise<void> {
   if (!found) await routeCharacterSearch(page);
 }
 
-/** Signs the viewer in as the character's owner, with or without the history entitlement. */
-async function stubOwner(page: Page, history: boolean): Promise<void> {
+/** Signs the viewer in as the character's owner. */
+async function stubOwner(page: Page): Promise<void> {
   await page
     .context()
     .addCookies([
@@ -60,10 +59,7 @@ async function stubOwner(page: Page, history: boolean): Promise<void> {
     route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({
-        ...me,
-        data: { ...(me.data as Record<string, unknown>), entitlements: mockEntitlements({ history }) },
-      }),
+      body: JSON.stringify(me),
     }),
   );
 }
@@ -79,7 +75,7 @@ function watchHistoryRequests(page: Page): string[] {
 
 async function openPremiumOwner(page: Page, history = characterHistoryFixture()): Promise<void> {
   await page.setViewportSize(DESKTOP);
-  await stubOwner(page, true);
+  await stubOwner(page);
   await stubCharacter(page);
   await routeCharacterHistory(page, history);
   await page.goto(CHARACTER_PATH);
@@ -122,7 +118,7 @@ test('the premium owner sees both charts, the score readout and the parse boss p
 test('the premium owner’s History is closed, and nothing is read until it opens', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   const requests = watchHistoryRequests(page);
-  await stubOwner(page, true);
+  await stubOwner(page);
   await stubCharacter(page);
   await routeCharacterHistory(page);
   await page.goto(CHARACTER_PATH);
@@ -242,25 +238,6 @@ test('Show all expands the list in place, Show fewer collapses it, and a private
   expect(notes).toContain('Guild');
 });
 
-test('the free owner gets one row to the plans, and the history is never requested', async ({ page }) => {
-  await page.setViewportSize(DESKTOP);
-  const requests = watchHistoryRequests(page);
-  await stubOwner(page, false);
-  await stubCharacter(page);
-  await routeCharacterHistory(page);
-  await page.goto(CHARACTER_PATH);
-
-  await expect(page.getByTestId('character-score')).toBeVisible();
-  const row = page.getByTestId('history-free-sentence');
-  await expect(row).toContainText('Score over time and parse per boss');
-  await expect(row).toContainText('Premium keeps every rated fight.');
-  await expect(page.getByTestId('history-see-plans')).toHaveText('See plans ›');
-  await expect(page.getByTestId('history-see-plans')).toHaveAttribute('href', '/premium#history');
-  await expect(page.getByTestId('character-history-toggle')).toHaveCount(0);
-  await page.waitForTimeout(500);
-  expect(requests).toEqual([]);
-});
-
 test('a visitor gets the score alone: no section, no sentence, no history request', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   const requests = watchHistoryRequests(page);
@@ -292,7 +269,7 @@ test('an anonymised character is the 404 page with no history anywhere', async (
 test('an anonymised character is the 404 page for its entitled owner too', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   const requests = watchHistoryRequests(page);
-  await stubOwner(page, true);
+  await stubOwner(page);
   await stubCharacter(page, false);
   await routeCharacterHistory(page);
   await page.goto(CHARACTER_PATH);
@@ -307,7 +284,7 @@ test('an anonymised character is the 404 page for its entitled owner too', async
 
 test('with #history, the Disclosure opens by itself and lands on the charts', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 600 });
-  await stubOwner(page, true);
+  await stubOwner(page);
   await stubCharacter(page);
   await routeCharacterHistory(page);
   await page.goto(`${CHARACTER_PATH}#history`);
@@ -319,7 +296,7 @@ test('with #history, the Disclosure opens by itself and lands on the charts', as
 
 test('a failed read shows the error with Try again, which reads again', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
-  await stubOwner(page, true);
+  await stubOwner(page);
   await stubCharacter(page);
   let calls = 0;
   await page.route(HISTORY_URL, (route) => {

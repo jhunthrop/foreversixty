@@ -7,16 +7,12 @@
 import { API_BASE_URL } from '../planner/config';
 import { forgetPrivate, invalidate, query, refetch, setQueryData } from '../data/query';
 import { forgetGuildReserves } from '../guild/reserve-keys';
-import { normalizeMeBilling } from '../billing/normalize';
 export type {
-  BillingView,
   DiscordDisabledReason,
   DiscordEvents,
   DiscordNotifications,
   DiscordSource,
-  EntitlementsView,
   FinishedSim,
-  GuildBillingView,
   Me,
   MeCharacter,
   MeCharacterGuild,
@@ -24,8 +20,7 @@ export type {
 } from './me-types';
 import { clearPointerOnSignOut } from './session-pointer';
 import type { Me, MeCharacter } from './me-types';
-import { premiumSource } from './plan-line';
-import { clearMeGuildCount, clearPremiumHint, rememberMeHints, writePremiumHint } from './premium-hint';
+import { normalizeMe } from './me-normalize';
 import { REALM_ANSWER_PATH } from './unknown-realm';
 
 export const SIGN_IN_REQUIRED = 'Sign in to continue';
@@ -43,18 +38,6 @@ export class AccountError extends Error {
     super(message);
     this.name = 'AccountError';
   }
-}
-
-/**
- * Whether server-side sims should be offered, reading the new entitlements shape when the
- * API sends it and falling back to the legacy `user.premium` boolean otherwise -- one place
- * for the fallback (web lane ruling A) so SimView.svelte, ToolsView.svelte and RunControl.svelte
- * never each re-derive it differently.
- */
-export function effectiveServerSims(me: Me | null): boolean {
-  if (me === null) return false;
-  if (me.entitlements !== undefined) return me.entitlements.server_sims === true;
-  return me.user.premium === true;
 }
 
 /** A desktop companion paired through /setup, or a native app signed in with Battle.net. */
@@ -259,15 +242,9 @@ async function call<T>(
 /** Null means "not signed in", which is a state the header renders, not a failure. */
 export async function fetchMe(apiBase: string = API_BASE_URL): Promise<Me | null> {
   try {
-    const me = normalizeMeBilling(await call<Me>('/v1/me', apiBase));
-    if (me === null) clearPremiumHint();
-    else writePremiumHint(premiumSource(me, new Date()));
-    return rememberMeHints(me);
+    return normalizeMe(await call<Me>('/v1/me', apiBase));
   } catch (error) {
-    if (error instanceof AccountError && (error.status === 401 || error.status === 403)) {
-      clearPremiumHint();
-      return null;
-    }
+    if (error instanceof AccountError && (error.status === 401 || error.status === 403)) return null;
     throw error;
   }
 }
@@ -462,14 +439,12 @@ export async function revokeDevice(id: string, apiBase: string = API_BASE_URL): 
 }
 
 /** Everything the browser kept for a signed-in visitor: cached answers, ETags, reserves, the
- *  character pointer and the session hints. */
+ *  character pointer. */
 export function forgetSignedInState(): void {
   forgetRemembered();
   forgetPrivate();
   forgetGuildReserves();
   clearPointerOnSignOut();
-  clearPremiumHint();
-  clearMeGuildCount();
 }
 
 /** Ends the session, then forgets what the browser kept for it. A refused DELETE leaves the
@@ -489,7 +464,7 @@ export interface AccountDeletion {
  * typed: the BattleTag or "delete". On 200 the server has deleted the account and cleared the
  * session cookies, so everything the browser kept for it is forgotten here, as sign out does. A
  * refusal throws an AccountError carrying the API's own message and code (confirm_mismatch,
- * guild_obligation, staff_account, billing_unavailable; 401 when the session is already gone),
+ * guild_obligation, staff_account; 401 when the session is already gone),
  * and nothing is forgotten.
  */
 export async function deleteAccount(
@@ -503,7 +478,7 @@ export async function deleteAccount(
 
 /** PATCH /v1/me; the answer is the new `/v1/me`, normalized and cached. */
 async function patchMe(body: Record<string, unknown>, apiBase: string): Promise<void> {
-  const me = normalizeMeBilling(await call<Me>('/v1/me', apiBase, { method: 'PATCH', body }));
+  const me = normalizeMe(await call<Me>('/v1/me', apiBase, { method: 'PATCH', body }));
   if (me !== null) setQueryData(meKey(apiBase), me);
 }
 

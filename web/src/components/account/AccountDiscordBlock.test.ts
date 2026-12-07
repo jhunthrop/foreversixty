@@ -7,7 +7,6 @@ import { describe, expect, it } from 'vitest';
 import type { Me } from '../../lib/account/api';
 import { removeQuestionFor } from '../../lib/account/notifications';
 import { notificationsCopy } from '../../lib/account/notifications-copy';
-import { mockEntitlements } from '../../test-support/billing-fixtures';
 import { GUILD_ID, discordBlock } from '../../test-support/notifications-api';
 import AccountDiscord from './AccountDiscord.svelte';
 import AccountDiscordBlock from './AccountDiscordBlock.svelte';
@@ -22,7 +21,6 @@ function meWith(entitled: boolean, discord: Me['notifications']): Me {
     user: { id: 1, battletag: null, email: null, role: 'member', anonymize: false },
     characters: [],
     guilds: [],
-    entitlements: mockEntitlements({ notifications: entitled }),
     notifications: discord,
   };
 }
@@ -59,15 +57,6 @@ const isOn = (body: string, testid: string): boolean => tagOf(body, testid).incl
 const isDisabled = (body: string, testid: string): boolean => tagOf(body, testid).includes('disabled=""');
 
 describe('AccountDiscordBlock', () => {
-  it('free: the card head, the sentence and See plans as an action link, no tag, no form', () => {
-    const body = html(meWith(false, { discord: null }));
-    expect(body).toContain('data-testid="discord-free"');
-    expect(text(body)).toContain(notificationsCopy.freeSentence);
-    expect(body).toContain('href="/premium#notifications"');
-    expect(body).toContain('account-discord"');
-    expect(body).not.toContain('discord-state-tag');
-    expect(body).not.toContain('<form');
-  });
 
   it.each([true, false])('off (no notifications key, entitled %s): renders nothing at all', (entitled) => {
     const { notifications: _omitted, ...bare } = meWith(entitled, { discord: null });
@@ -241,21 +230,6 @@ describe('AccountDiscordBlock', () => {
     expect(text(body)).toContain(notificationsCopy.switchedOffFix);
   });
 
-  it('lapsed: gold notice, disabled switches, Remove only', () => {
-    const body = html(meWith(false, { discord: discordBlock() }));
-    expect(body).toContain('border-gold');
-    expect(text(body)).toContain(notificationsCopy.lapsedTitle);
-    expect(text(body)).toContain(notificationsCopy.lapsedBody);
-    expect(body).toContain('href="/premium#notifications"');
-    for (const id of ['discord-event-sim', 'discord-event-upload', 'discord-event-private'])
-      expect(isDisabled(body, id)).toBe(true);
-    expect(tagOf(body, 'discord-state-tag')).toContain('data-tone="muted"');
-    expect(text(body)).not.toContain(notificationsCopy.eventsNote);
-    expect(body).toContain('discord-remove');
-    expect(body).not.toContain('discord-test"');
-    expect(body).not.toContain('discord-replace');
-  });
-
   it('never renders a webhook id or token, nor puts a url in a title or aria-label', () => {
     for (const me of [meWith(true, { discord: discordBlock() }), meWith(true, { discord: null })]) {
       const body = html(me);
@@ -326,9 +300,6 @@ describe('connect state', () => {
     expect(body).not.toMatch(/blurple|5865f2|<img/i);
   });
 
-  it('is never shown to a free member', () => {
-    expect(html(meWith(false, connectOn(null)))).not.toContain('discord-connect"');
-  });
 });
 
 describe('connect state, status line', () => {

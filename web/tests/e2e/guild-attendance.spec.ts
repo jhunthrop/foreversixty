@@ -156,18 +156,6 @@ test.describe('the match picker (§3.2)', () => {
     await expect(page.getByTestId('raid-match-submit')).toBeDisabled();
   });
 
-  test('403 guild_plan_required closes the picker and says the tools ended', async ({ page }) => {
-    const stub = await openRaid(page, { viewer: 'officer', officerTools: true });
-    await openPicker(page);
-    stub.refuseNext = { match: { code: 'guild_plan_required', status: 403 } };
-    await page.getByTestId('raid-match-submit').click();
-    await expect(page.getByTestId('raid-match-picker')).toHaveCount(0);
-    const refused = page.getByTestId('raid-match-refused');
-    await expect(refused).toHaveText(attendanceCopy.errors.officerToolsEnded);
-    await expect(refused).toBeFocused();
-    await expect(page.getByTestId('raid-match-open')).toBeDisabled();
-  });
-
   test('a poll that brings a match closes the picker and hands focus to Open the night', async ({ page }) => {
     const stub = await openRaid(page, { viewer: 'officer' });
     await openPicker(page);

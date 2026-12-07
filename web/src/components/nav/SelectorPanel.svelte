@@ -15,7 +15,6 @@
   import type { AccountPanel } from '../../lib/character-selector/account-panel';
   import { button } from '../../lib/ui/button';
   import { FIELD_CONTROL, FIELD_FOCUS, fieldEdge } from '../../lib/ui/field';
-  import Tag from '../ui/Tag.svelte';
   import Icon from '../ui/Icon.svelte';
   import {
     ICON_ACCOUNT,
@@ -25,7 +24,6 @@
     ICON_DOWNLOAD,
     ICON_MANAGE,
     ICON_PASTE_EXPORT,
-    ICON_PREMIUM,
     ICON_RANKINGS,
     ICON_SEND,
     ICON_SETUP,
@@ -48,7 +46,6 @@
     addon: ICON_DOWNLOAD,
     profile: ICON_CHARACTER,
     account: ICON_MANAGE,
-    plan: ICON_PREMIUM,
     setUp: ICON_SETUP,
     creator: ICON_RANKINGS,
     requests: ICON_SEND,
@@ -195,12 +192,8 @@
   <Icon {icon} size={TILE_ICON_PX} />
 {/snippet}
 
-{#snippet chevron(gold = false)}
-  <Icon
-    icon={ICON_CHEVRON_RIGHT}
-    size={16}
-    class={['csel-arow-chev', gold && 'is-gold'].filter(Boolean).join(' ')}
-  />
+{#snippet chevron()}
+  <Icon icon={ICON_CHEVRON_RIGHT} size={16} class="csel-arow-chev" />
 {/snippet}
 
 {#snippet signInButtons()}
@@ -238,24 +231,6 @@
         <span class="csel-arow-title">{words.account}</span>
       </span>
       {@render chevron()}
-    </a>
-    <a class="csel-arow" href={panel.plan.href} data-testid="selector-row-plan">
-      <span class="csel-tile">{@render glyph(TILE_ICONS.plan)}</span>
-      <span class="csel-arow-text">
-        <span class="csel-arow-line">
-          <span class="csel-arow-title">{words.plan}</span>
-          {#if panel.plan.founder}<Tag tone="gold">{words.founderTag}</Tag>{/if}
-        </span>
-      </span>
-      <span class="csel-arow-facts">
-        <span>{panel.plan.sub}</span>
-        {#if panel.plan.sub2 !== null}<span>{panel.plan.sub2}</span>{/if}
-      </span>
-      {#if panel.plan.seePlans}
-        <!-- Text inside the one link, not a second control: the name reads Plan, Free, See plans. -->
-        <span class="csel-see-plans" data-testid="selector-plan-see-plans">{words.seePlans}</span>
-      {/if}
-      {@render chevron(panel.plan.seePlans)}
     </a>
     {#each panel.creator as row (row.href)}
       <!-- The creator program's rows: the creator's own stats, and the owner's waiting requests. -->
@@ -324,9 +299,6 @@
         <span class="csel-acct-name" data-testid="selector-account-name">{account.head.name}</span>
         <span class="csel-acct-via">{selectorCopy.account.signedInWith[account.head.via]}</span>
       </span>
-      {#if account.head.premium}
-        <Tag tone="premium" testid="selector-premium-tag">{selectorCopy.account.premiumTag}</Tag>
-      {/if}
     </div>
   {/if}
   <div class="csel-head ui-overlay-rule-b" class:is-signout={signedOutEmpty}>
@@ -489,19 +461,4 @@
 </div>
 
 <style>
-  /* The free Plan row's one action (spec 2026-10-29-premium-entry section 6): the only gold
-     below the character list, turning to the hover gold with the row. */
-  .csel-see-plans {
-    flex-shrink: 0;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-gold);
-  }
-  .csel-arow-chev.is-gold {
-    color: var(--color-gold);
-  }
-  :global(.csel-arow:hover) > .csel-see-plans,
-  :global(.csel-arow:hover) > .csel-arow-chev.is-gold {
-    color: var(--color-gold-hover);
-  }
 </style>

@@ -1,14 +1,10 @@
 // web/tests/e2e/guild-claim.spec.ts
 import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test, GUILD_OVERVIEW_READS } from './support/test';
-import { priceFor } from '../../src/lib/billing/plan-costs';
-import { checkoutGuildCopy } from '../../src/lib/billing/checkout-guild-copy';
-import { PLANS, formatPrice, founderOpen } from '../../src/lib/billing/plans';
 import { guildClaimCopy } from '../../src/lib/guild/copy';
 import { SETUP_NAV_ITEM } from '../../src/lib/nav';
-import { uiCopy } from '../../src/lib/ui/copy';
 import type { Me } from '../../src/lib/account/me-types';
-import { buildMe, stepGuild, subscribeView } from '../../src/test-support/subscribe-fixtures';
+import { buildMe, stepGuild } from '../../src/test-support/me-fixtures';
 import { setupFixture } from '../../src/test-support/guild-setup-fixture';
 import { gotoHydrated } from './support/hydrated';
 import { expectNoAxeViolations } from './support/officer-tools';
@@ -255,11 +251,6 @@ const unclaimedSettings = {
   claim: { state: 'unclaimed', frozen: false },
   invite: { rotated_at: null, url: null, made_by: null },
 };
-const heldSettings = {
-  ...unclaimedSettings,
-  claimed_by: { name: 'Thornhide', class: 'druid', character_key: 'us/hardcore/thornhide' },
-  claim: { state: 'claimed', since: '2026-10-20T00:00:00Z', frozen: false, yours: true },
-};
 const FORBIDDEN = {
   status: 403,
   contentType: 'application/json',
@@ -269,123 +260,6 @@ const FORBIDDEN = {
 async function stubGuildPage(page: Page): Promise<void> {
   await page.route('**/v1/guilds/us/hardcore/the-last-watch', (route) => route.fulfill(envelope(GUILD_PAGE)));
 }
-
-const planPriceText = (): string =>
-  formatPrice(priceFor('guild', 'yearly', founderOpen(new Date())), 'yearly');
-
-test('signed out, the sign-in keeps next on the claim page and its plan', async ({ page }) => {
-  await stubGuildPage(page);
-  await routeMeCell(page, () => null);
-  await page.route('**/v1/guilds/501/settings', (route) => route.fulfill(FORBIDDEN));
-  await openClaim(page, `${CLAIM_PATH}${PLAN_QUERY}`);
-  const signIn = page
-    .getByTestId('guild-claim-signin')
-    .getByRole('link', { name: 'Sign in with Battle.net' });
-  await expect(signIn).toHaveAttribute(
-    'href',
-    new RegExp(`next=${encodeURIComponent(`${CLAIM_PATH}${PLAN_QUERY}`)}$`),
-  );
-  await expect(page.getByTestId('guild-claim-plan-line')).toHaveText(
-    guildClaimCopy.planLine(LAST_WATCH.name, PLANS.guild.name, planPriceText()),
-  );
-});
-
-test('after a claim made for a plan, subscribe leads Next as the one gold fill', async ({ page }) => {
-  let claimed = false;
-  await stubGuildPage(page);
-  await routeMeCell(page, () =>
-    claimed
-      ? lastWatchMe({
-          rank: 'leader',
-          verified: true,
-          verified_count: 12,
-          claim: { state: 'claimed', yours: true, pending_yours: false, holder_name: 'Obnoxious Yell' },
-          subscribe: subscribeView('ready', { trial_used: false }),
-        })
-      : lastWatchMe({ step: 'claim', rank: 'leader' }),
-  );
-  await page.route('**/v1/guilds/501/settings', (route) =>
-    route.fulfill(envelope(claimed ? heldSettings : unclaimedSettings)),
-  );
-  await page.route('**/v1/guilds/501/setup', (route) => route.fulfill(envelope(setupFixture())));
-  await page.route('**/v1/guilds/501/claim', (route) => {
-    claimed = true;
-    return route.fulfill(envelope({ status: 'confirmed' }));
-  });
-  await openClaim(page, `${CLAIM_PATH}${PLAN_QUERY}`);
-  await expect(page.getByTestId('guild-claim-plan-line')).toHaveText(
-    guildClaimCopy.planLine(LAST_WATCH.name, PLANS.guild.name, planPriceText()),
-  );
-  await page.getByTestId('guild-claim-button').click();
-  await page.getByTestId('guild-claim-confirm-claim').click();
-
-  const next = page.getByTestId('guild-claim-next');
-  await expect(next).toBeVisible();
-  const order = await next
-    .locator('[data-testid^="guild-claim-next-"]')
-    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-testid')));
-  // The plan's subscribe leads, then Start setup and the roster.
-  expect(order).toEqual(['guild-claim-next-subscribe', 'guild-claim-next-setup', 'guild-claim-next-roster']);
-  // The viewer now holds the claim: "Claim the guild first" is no longer theirs to read (row 16).
-  await expect(page.getByTestId('guild-claim-plan-line')).toHaveCount(0);
-  await expect(page.getByTestId('guild-claim-next-subscribe')).toContainText(
-    checkoutGuildCopy.ready.startTrial('').split(' · ')[0],
-  );
-  await expect(page.getByTestId('guild-claim-next-roster')).toHaveText(guildClaimCopy.nextRoster);
-
-  // One fill: the subscribe button is the primary teal, every other step a secondary.
-  const ghosts = ['setup', 'roster'];
-  await page.mouse.move(0, 0);
-  await expect(page.getByTestId('guild-claim-next-subscribe')).toHaveClass(/\bbg-teal\b/);
-  for (const ghost of ghosts) {
-    await expect(page.getByTestId(`guild-claim-next-${ghost}`)).not.toHaveClass(/\bbg-teal\b/);
-  }
-  for (const control of ['subscribe', ...ghosts]) {
-    await expectTapHeight(page.getByTestId(`guild-claim-next-${control}`));
-  }
-  await expectNoAxeViolations(page, '[data-testid="guild-claim"]');
-
-  const posted: unknown[] = [];
-  await page.route('**/v1/billing/checkout', (route) => {
-    posted.push(route.request().postDataJSON());
-    return route.fulfill(envelope({ checkout_url: 'https://checkout.stripe.com/x' }));
-  });
-  await page.route('https://checkout.stripe.com/**', (route) => route.fulfill({ status: 200, body: 'ok' }));
-  await page.getByTestId('guild-claim-next-subscribe').click();
-  await page.waitForURL('https://checkout.stripe.com/**');
-  expect(posted).toEqual([{ plan: 'guild', interval: 'yearly', guild_id: LAST_WATCH.id }]);
-});
-
-test('a member sees the plan line and a copy field holding the claim link with the same plan', async ({
-  page,
-}) => {
-  await stubGuildPage(page);
-  await routeMeCell(page, () => lastWatchMe({ rank: 'member' }));
-  await page.route('**/v1/guilds/501/settings', (route) => route.fulfill(FORBIDDEN));
-  await page.route('**/v1/guilds/501/home', (route) =>
-    route.fulfill(
-      envelope({
-        guild: LAST_WATCH,
-        claim: { state: 'unclaimed', frozen: false },
-        reports: [],
-        roster: [],
-      }),
-    ),
-  );
-  await openClaim(page, `${CLAIM_PATH}${PLAN_QUERY}`);
-  await expect(page.getByTestId('guild-claim-plan-line')).toBeVisible();
-  await expect(page.getByTestId('guild-claim-not-eligible')).toContainText(
-    guildClaimCopy.memberHandoff(LAST_WATCH.name),
-  );
-  const origin = new URL(page.url()).origin;
-  await expect(page.getByTestId('guild-claim-handoff-url')).toHaveValue(
-    `${origin}${CLAIM_PATH}?plan=guild&interval=yearly`,
-  );
-  await expect(page.getByTestId('guild-claim-handoff-copy')).toHaveText(uiCopy.copyLink);
-  await expectTapHeight(page.getByTestId('guild-claim-handoff-copy'));
-  await expect(page.getByTestId('guild-claim-button')).toHaveCount(0);
-  await expectNoAxeViolations(page, '[data-testid="guild-claim"]');
-});
 
 test('a stranger is offered Get set up, which carries this claim page as next', async ({ page }) => {
   await stubGuildPage(page);

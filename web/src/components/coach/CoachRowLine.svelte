@@ -1,8 +1,8 @@
 <!-- web/src/components/coach/CoachRowLine.svelte -->
 <!-- The coach line under a report row (spec 3.2): mounted by ActorRow as a sibling after the row
      button. It fetches only for the viewer's own characters on a reviewable pull, in the
-     read-only `line=1` form that never queues a generation (Ruling 6), and shows the Premium or
-     the free line. For an officer on another player's opened row it offers the on-demand
+     read-only `line=1` form that never queues a generation (Ruling 6), and shows the owner's
+     line. For an officer on another player's opened row it offers the on-demand
      `Coach review` button, which opens the Coach tab; nothing is fetched until the panel opens. -->
 <script lang="ts">
   import activeBuild from '../../data/active-build.json';
@@ -89,7 +89,6 @@
     {href}
     {iconUrl}
     {label}
-    reserve={viewerState.viewer.premium ? 'premium' : 'free'}
     onOpen={(event) => followReportLink(event, href)}
     onRetry={() => (attempt += 1)}
   />

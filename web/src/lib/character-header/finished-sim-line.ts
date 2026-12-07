@@ -7,12 +7,11 @@ import type { FinishedSim, Me } from '../account/api';
 export const DISMISS_FAILURE_MS = 4_000;
 
 /**
- * The unseen finished runs the line names, newest first; null when the line is absent: no
- * server-sim entitlement, no `finished_sims` (an older API sends none) or an empty list.
+ * The unseen finished runs the line names, newest first; null when the line is absent: signed
+ * out, no `finished_sims` (an older API sends none) or an empty list.
  */
 export function finishedRunsFor(me: Me | null): readonly [FinishedSim, ...FinishedSim[]] | null {
-  if (me?.entitlements?.server_sims !== true) return null;
-  const [newest, ...older] = me.finished_sims ?? [];
+  const [newest, ...older] = me?.finished_sims ?? [];
   return newest === undefined ? null : [newest, ...older];
 }
 

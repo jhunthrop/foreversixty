@@ -20,7 +20,6 @@ import {
 } from '../../e2e/support/character-fixture';
 import { envelope } from '../../e2e/support/guild-billing';
 import { plantSessionHint } from '../../e2e/support/subscribe-stubs';
-import { mockEntitlements } from '../../../src/test-support/billing-fixtures';
 import {
   GUID,
   HISTORY_PAGES,
@@ -289,7 +288,6 @@ async function openHistory(page: Page, history: HistoryStub, width: number): Pro
   const me = ownerMeAnswer();
   const data = {
     ...(me.data as Record<string, unknown>),
-    entitlements: mockEntitlements({ log_coach: true }),
   };
   await page.route('**/v1/me', (route) => route.fulfill(envelope(data)));
   await stubCharacter(page);

@@ -37,7 +37,6 @@
     mainKey = undefined,
     currentKey = undefined,
     onSetMain = undefined,
-    logCoach = false,
     viaBattlenet = true,
     refreshResult = null,
     now = undefined,
@@ -50,8 +49,6 @@
     currentKey?: string;
     /** Records the main; the caller updates `mainKey`. A rejection prints the failure line. */
     onSetMain?: (key: string) => Promise<void>;
-    /** `me.entitlements.log_coach`: the Premium or the free form of the last-raid line. */
-    logCoach?: boolean;
     /** Signed in with Battle.net: an empty list means Battle.net has no Forever character yet. */
     viaBattlenet?: boolean;
     /** What the last Battle.net refresh did, on the return to `?refreshed=1`; null otherwise. */
@@ -251,7 +248,7 @@
             />
           </div>
         {/if}
-        <CoachLastRaidLine premium={logCoach} />
+        <CoachLastRaidLine />
       {/if}
     </div>
   </div>

@@ -1,28 +1,23 @@
 <!-- web/src/components/character/CharacterOwnerSections.svelte -->
 <!-- The owner's extras below the fights (character spec 2026-11-06 C8), one History panel since the
      h-audit review (2026-11-09: two panels each holding one closed line read thin): the score and
-     parse charts collapsed with the fight count beside them, their chunk read only when opened (a
-     free owner gets one line to the plans instead), then the coach's reviews, collapsed, Premium only. -->
+     parse charts collapsed with the fight count beside them, their chunk read only when opened, then
+     the coach's reviews, collapsed. -->
 <script lang="ts">
   import type { Component } from 'svelte';
   import type { CharacterPath } from '../../lib/characters';
-  import { characterHrefs, characterPageCopy as copy } from '../../lib/character/page-view';
+  import { characterPageCopy as copy } from '../../lib/character/page-view';
   import { createLazyComponent } from '../../lib/report/lazy-component.svelte';
-  import { LINK, RULE_TOP } from '../../lib/ui/primitives';
+  import { RULE_TOP } from '../../lib/ui/primitives';
   import Disclosure from '../ui/Disclosure.svelte';
-  import Row from '../ui/Row.svelte';
   import Section from '../ui/Section.svelte';
 
   let {
     path,
-    history,
-    coach,
     fights,
     inPanel = false,
   }: {
     path: CharacterPath;
-    history: boolean;
-    coach: boolean;
     fights: number;
     /** Drawn inside the Best per encounter panel, under its fights, instead of a History panel of its own. */
     inPanel?: boolean;
@@ -45,8 +40,8 @@
   $effect(() => {
     const openFromHash = (): void => {
       const hash = window.location.hash.slice(1);
-      if (hash === HISTORY_ANCHOR && history) historyOpen = true;
-      if (hash === COACH_ANCHOR && coach) coachOpen = true;
+      if (hash === HISTORY_ANCHOR) historyOpen = true;
+      if (hash === COACH_ANCHOR) coachOpen = true;
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
@@ -61,32 +56,20 @@
 </script>
 
 {#snippet body()}
-  {#if history}
-    <Disclosure
-      summary={copy.history}
-      meta={copy.fightCount(fights)}
-      link
-      bind:open={historyOpen}
-      testid="character-history-toggle"
-    >
-      {#if charts.current}<charts.current {path} />{/if}
+  <Disclosure
+    summary={copy.history}
+    meta={copy.fightCount(fights)}
+    link
+    bind:open={historyOpen}
+    testid="character-history-toggle"
+  >
+    {#if charts.current}<charts.current {path} />{/if}
+  </Disclosure>
+  <div data-testid="character-coach-section">
+    <Disclosure summary={copy.coach} link bind:open={coachOpen} testid="character-coach-toggle">
+      {#if reviews.current}<reviews.current {path} />{/if}
     </Disclosure>
-  {:else}
-    <Row title={copy.historyLockTitle} sub={copy.historyLockSub} open testid="history-free-sentence">
-      {#snippet trail()}<a
-          class="{LINK} text-[14px]"
-          href={characterHrefs.plans}
-          data-testid="history-see-plans">{copy.seePlans} ›</a
-        >{/snippet}
-    </Row>
-  {/if}
-  {#if coach}
-    <div data-testid="character-coach-section">
-      <Disclosure summary={copy.coach} link bind:open={coachOpen} testid="character-coach-toggle">
-        {#if reviews.current}<reviews.current {path} />{/if}
-      </Disclosure>
-    </div>
-  {/if}
+  </div>
 {/snippet}
 
 <!-- In the fights panel (`inPanel`, h-audit 2026-11-09): under the best fights, no plate of its own; with no
