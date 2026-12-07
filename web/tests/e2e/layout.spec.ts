@@ -1,5 +1,6 @@
 import { expect, test } from './support/test';
 import { signedOut } from './support/selector';
+import { offCentre, openPhoneNav, pageColumn } from './support/shell';
 
 // design/DESIGN-SYSTEM.md: "Second screen first ... 44px minimum hit targets",
 // "Page gutter 48px desktop, 18px phone". 360x800 is the narrowest phone we design for.
@@ -38,17 +39,22 @@ test('a content page carries the same character selector as every other page', a
   await signedOut(page);
   await page.goto('/guides');
   await expect(page.locator('astro-island[component-url*="CharacterSelector"]')).toHaveCount(1);
-  await page.getByRole('banner').getByRole('button', { name: 'Sign in or choose a character' }).click();
+  await openPhoneNav(page);
+  await page
+    .locator('[data-site-nav]')
+    .getByRole('button', { name: 'Sign in or choose a character' })
+    .click();
   await expect(page.getByTestId('selector-sign-in-bnet')).toHaveAttribute('href', /battlenet/);
 });
 
 // Owner rule (wide-screen): one centred site column for the whole site. Base.astro wraps every
-// page in `.page-column`, so at ~2000px every page's first content sits in the same centred
-// column with equal left and right margins. The BiS page was the one page that ran edge to edge.
+// page in `.page-column` inside the page column beside the side nav (plan 2026-12-06-left-nav-
+// shell.md), so at ~2000px every page's first content sits centred in it with equal margins.
 test.describe('one centred column at 2000px', () => {
   const VIEWPORT_WIDTH = 2000;
   const EQUAL_MARGIN_TOLERANCE_PX = 2;
-  const MIN_SIDE_MARGIN_PX = 100;
+  /** The wide page gutter (tokens.css --page-gutter from 1760). */
+  const MIN_SIDE_MARGIN_PX = 64;
   const PAGES = [
     { path: '/bis/hunter/marksmanship', content: '[data-testid="bis-itinerary"]' },
     { path: '/bis', content: 'main' },
@@ -69,9 +75,8 @@ test.describe('one centred column at 2000px', () => {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(path);
       const box = (await page.getByTestId('tier-body').boundingBox())!;
-      const right = width - (box.x + box.width);
-      expect(Math.abs(box.x - right)).toBeLessThanOrEqual(EQUAL_MARGIN_TOLERANCE_PX);
-      expect(box.x).toBeGreaterThan(MIN_SIDE_MARGIN_PX);
+      expect(await offCentre(page, box)).toBeLessThanOrEqual(EQUAL_MARGIN_TOLERANCE_PX);
+      expect(box.x - (await pageColumn(page)).x).toBeGreaterThan(MIN_SIDE_MARGIN_PX);
     });
   }
 
@@ -80,20 +85,18 @@ test.describe('one centred column at 2000px', () => {
       await page.goto(path);
       const box = await page.locator(content).first().boundingBox();
       expect(box).not.toBeNull();
-      const left = box!.x;
-      const right = VIEWPORT_WIDTH - (box!.x + box!.width);
-      expect(Math.abs(left - right)).toBeLessThanOrEqual(EQUAL_MARGIN_TOLERANCE_PX);
-      expect(left).toBeGreaterThan(MIN_SIDE_MARGIN_PX);
+      expect(await offCentre(page, box!)).toBeLessThanOrEqual(EQUAL_MARGIN_TOLERANCE_PX);
+      expect(box!.x - (await pageColumn(page)).x).toBeGreaterThanOrEqual(MIN_SIDE_MARGIN_PX);
     });
   }
 
-  test('the BiS control bar is full-bleed while its content stays in the column', async ({ page }) => {
+  test('the BiS control bar spans the page column while its content stays centred', async ({ page }) => {
     await page.goto('/bis/hunter/marksmanship');
     const band = await page.getByTestId('bis-controls').boundingBox();
-    expect(band!.x).toBeLessThanOrEqual(1);
-    expect(band!.width).toBeGreaterThanOrEqual(VIEWPORT_WIDTH - 1);
+    const column = await pageColumn(page);
+    expect(Math.abs(band!.x - column.x)).toBeLessThanOrEqual(1);
+    expect(band!.width).toBeGreaterThanOrEqual(column.width - 1);
     const inner = await page.getByTestId('bis-controls').locator('.page-column').first().boundingBox();
-    const innerRight = VIEWPORT_WIDTH - (inner!.x + inner!.width);
-    expect(Math.abs(inner!.x - innerRight)).toBeLessThanOrEqual(EQUAL_MARGIN_TOLERANCE_PX);
+    expect(await offCentre(page, inner!)).toBeLessThanOrEqual(EQUAL_MARGIN_TOLERANCE_PX);
   });
 });

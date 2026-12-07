@@ -1,12 +1,11 @@
 // web/tests/e2e/nav-selector.spec.ts
-// The site navigation bar and its character selector (design/specs/2026-10-09-nav-character-
-// selector.md, doors as amended by 2026-10-15-grouped-header.md): the four doors in order, the selector's closed states and widths, the list
-// (order, stale, failed, filter), choosing a character, the paste flow, the signed-out and
-// expired states, the keyboard path, and the phone Menu and sheet.
+// The character selector (design/specs/2026-10-09-nav-character-selector.md) in the side nav
+// (plan 2026-12-06-left-nav-shell.md): the full name in the nav, the list (order, stale, failed,
+// filter), choosing a character, the paste flow, the signed-out and expired states and the
+// keyboard path. The nav itself, the rail and the phone sheet are nav.spec.ts.
 import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test } from './support/test';
 import { ACTIVE_BUILD } from './support/active-build';
-import { headerWired } from './support/header';
 import {
   OBNOXIOUS,
   armoryPointer,
@@ -21,10 +20,6 @@ import { ctaCopy } from '../../src/lib/addon/cta-copy';
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/characters/*/*/*', '**/v1/rankings/encounters*'));
 
-/** The doors with sub-pages: headed sections in the phone Menu. */
-const GROUPS = ['Guides', 'Logs', 'Guild'];
-/** The bar's doors, the mock's flat set (round 5), then Premium. */
-const DOORS = ['Best in slot', 'Guides', 'Tier list', 'Sim', 'Planner', 'Logs', 'Guild', 'Premium'];
 const FURY = `FS1:${ACTIVE_BUILD}:warrior:orc:0/5530515/0:head=12640,main_hand=11726`;
 
 const FROSTBYTE: FixtureCharacter = {
@@ -80,144 +75,29 @@ async function ready(page: Page): Promise<void> {
   await expect(selector(page)).toBeVisible();
 }
 
-async function barBox(page: Page) {
-  return page.getByRole('banner').boundingBox();
-}
-
 async function noSideScroll(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 }
 
-test.describe('the doors', () => {
-  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
-  test.use({ viewport: { width: 1440, height: 900 } });
-
-  test("are the mock's doors in order, and Best in slot is a door of its own", async ({ page }) => {
-    await signedOut(page);
-    await page.goto('/');
-    await headerWired(page);
-    await expect(page.getByTestId('primary-nav').locator('a.site-door')).toHaveText(DOORS);
-    await expect(page.getByRole('banner')).not.toContainText('Leveling BiS');
-    await page.getByTestId('primary-nav').getByRole('link', { name: 'Best in slot', exact: true }).click();
-    await expect(page).toHaveURL(/\/bis$/);
-    await expect(page.getByRole('heading', { name: 'Best in slot', level: 1 })).toBeVisible();
-  });
-
-  test('the bar has no Discord link; the Guild panel carries the one community row', async ({ page }) => {
-    await signedOut(page);
-    await page.goto('/');
-    await headerWired(page);
-    await expect(page.getByTestId('discord-link')).toHaveCount(0);
-    await expect(page.getByRole('banner').locator('.site-right a')).toHaveCount(0);
-    await page.getByTestId('primary-nav').getByRole('link', { name: 'Guild', exact: true }).hover();
-    const row = page.getByTestId('site-panel-row-forever-sixty-discord');
-    await expect(row).toBeVisible();
-    await expect(row).toContainText('Find a guild, ask about the site, report a bug.');
-    await expect(row).toHaveAttribute('href', /discord\.gg\//);
-  });
-});
-
-test.describe('the bar at every width', () => {
+test.describe('in the side nav', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
-  const widths = [
-    { width: 2000, height: 64 },
-    { width: 1440, height: 64 },
-    { width: 1439, height: 64 },
-    { width: 1280, height: 64 },
-    { width: 1279, height: 64 },
-    { width: 1024, height: 64 },
-    { width: 1023, height: 56 },
-    { width: 768, height: 56 },
-  ];
-  for (const { width, height } of widths) {
-    test(`${width}px: one row ${height}px tall, no sideways scroll, the full name unclipped`, async ({
-      page,
-    }) => {
-      await signInWith(page, [OBNOXIOUS]);
-      await storePointer(page, armoryPointer(OBNOXIOUS));
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto('/guides');
-      await ready(page);
-      expect((await barBox(page))!.height).toBeGreaterThanOrEqual(height);
-      expect((await barBox(page))!.height).toBeLessThanOrEqual(height + 1);
-      expect(await noSideScroll(page)).toBe(true);
-      const name = width >= 1024 ? page.getByTestId('selector-name') : page.locator('.csel-name-bar');
-      await expect(name).toHaveText('Obnoxious Yell');
-      const clipped = await name.evaluate((el) => el.scrollWidth > el.clientWidth);
-      expect(clipped).toBe(false);
-      if (width >= 1024) {
-        const doors = await page
-          .getByTestId('primary-nav')
-          .locator('a.site-door')
-          .evaluateAll((links) =>
-            // One row: every shown door (the Premium tag too, 40 px against the doors' 44) shares
-            // a vertical centre.
-            links
-              .map((link) => link.getBoundingClientRect())
-              .filter((box) => box.height > 0)
-              .map((box) => Math.round(box.top + box.height / 2)),
-          );
-        expect(new Set(doors).size).toBe(1);
-      }
-    });
-  }
-
-  test('1280 and up show spec, class and level; 1024 to 1279 show spec and level', async ({ page }) => {
-    await signInWith(page, [OBNOXIOUS]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/guides');
-    await expect(page.getByTestId('selector-sub')).toHaveText('Warrior · 60');
-    await page.setViewportSize({ width: 1279, height: 900 });
-    await expect(page.locator('.csel-sub-short')).toHaveText('Fury · 60');
-    await expect(page.getByTestId('selector-sub')).toBeHidden();
-  });
-
-  test('the floating bar spans the wide frame content edges at 2000, Premium closing it', async ({
-    page,
-  }) => {
-    await signInWith(page, [OBNOXIOUS]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.setViewportSize({ width: 2000, height: 900 });
-    // The bar sits in the one page frame (.page-column, tokens.css --page-max), as every page does.
-    await page.goto('/bis');
-    await ready(page);
-    const mark = (await page.getByRole('banner').getByRole('link', { name: 'Forever Sixty' }).boundingBox())!;
-    const bar = (await barBox(page))!;
-    const premium = (await page.getByTestId('nav-premium').boundingBox())!;
-    // At 2000 the wide frame is clamp(1600, 100vw - 160, 1792) = 1792 px, so it starts at 104,
-    // and the wide gutter is 64 px: the content edges are 168 and 2000 - 168 = 1832. Round 5's
-    // bar floats on those edges; the seal opens it and Premium (8 px in) closes it.
-    expect(Math.abs(bar.x - 168)).toBeLessThanOrEqual(1);
-    expect(Math.abs(bar.x + bar.width - 1832)).toBeLessThanOrEqual(1);
-    expect(Math.abs(mark.x - 168)).toBeLessThanOrEqual(1);
-    expect(Math.abs(premium.x + premium.width - 1824)).toBeLessThanOrEqual(1);
-  });
-
-  // The full name at every width (owner 2026-10-10): never an ellipsis. A name and surname that
-  // will not fit on the bar breaks between its words inside the control; Premium stays on it.
-  for (const name of ['Frickin Laserbeams', 'Bartholomew Stormwhisper', 'Bartholomewtheunbearable']) {
-    for (const width of [1024, 1440, 2000]) {
-      test(`"${name}" shows whole at ${width}px, the bar one row and Premium on it`, async ({ page }) => {
-        const long: FixtureCharacter = { ...OBNOXIOUS, name };
-        await signInWith(page, [long]);
-        await storePointer(page, armoryPointer(long));
+  // The full name at every width the name shows (owner 2026-10-10): never an ellipsis. A name and
+  // surname too long for the 248 px nav breaks between its words inside the control.
+  for (const name of ['Obnoxious Yell', 'Bartholomew Stormwhisper', 'Bartholomewtheunbearable']) {
+    for (const width of [1280, 1440, 2000]) {
+      test(`"${name}" shows whole at ${width}px with no sideways scroll`, async ({ page }) => {
+        const character: FixtureCharacter = { ...OBNOXIOUS, name };
+        await signInWith(page, [character]);
+        await storePointer(page, armoryPointer(character));
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/guides');
         await ready(page);
-        expect((await barBox(page))!.height).toBeLessThanOrEqual(82);
-        await expect(selector(page)).toHaveAttribute('title', long.name);
+        await expect(selector(page)).toHaveAttribute('title', name);
         const nameBox = page.getByTestId('selector-name');
         await expect(nameBox).toHaveText(name);
-        const clipped = await nameBox.evaluate((el) => el.scrollWidth > el.clientWidth);
-        expect(clipped).toBe(false);
-        const premium = await page.getByTestId('nav-premium').boundingBox();
-        expect((premium?.x ?? 0) + (premium?.width ?? 0)).toBeLessThanOrEqual(width);
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        );
-        expect(overflow).toBeLessThanOrEqual(0);
+        expect(await nameBox.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(false);
+        expect(await noSideScroll(page)).toBe(true);
       });
     }
   }
@@ -227,7 +107,7 @@ test.describe('the list', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('opens under the selector with the current character first, then last chosen, then newest sync', async ({
+  test('opens beside the nav with the current character first, then last chosen, then newest sync', async ({
     page,
   }) => {
     await signInWith(page, [TREEWALKER, OAKHEART, SHADOWMEND, FROSTBYTE, OBNOXIOUS]);
@@ -249,9 +129,9 @@ test.describe('the list', () => {
     await expect(panel(page).getByText('Your characters')).toBeVisible();
     await expect(panel(page).getByTestId('selector-manage')).toHaveAttribute('href', '/account#characters');
     const box = (await panel(page).boundingBox())!;
-    const trigger = (await selector(page).boundingBox())!;
+    const nav = (await page.locator('[data-site-nav]').boundingBox())!;
     expect(box.width).toBe(380);
-    expect(Math.round(box.x + box.width)).toBe(Math.round(trigger.x + trigger.width));
+    expect(Math.round(box.x)).toBe(Math.round(nav.x + nav.width + 8));
   });
 
   test('marks a stale character, a failed one with Retry, and Retry only when the API reports an error', async ({
@@ -483,7 +363,7 @@ test.describe('choosing a character', () => {
     expect(await pageWasNotReloaded(page)).toBe(true);
   });
 
-  test('the Guild menu follows the chosen character’s guild, and Forget falls back to the first', async ({
+  test('the side nav’s guild card follows the chosen character’s guild, and Forget falls back to the first', async ({
     page,
   }) => {
     const olympus = { id: 1, region: 'us', ruleset: 'normal', name: 'OLYMPUS XXVII', verified: true };
@@ -507,25 +387,21 @@ test.describe('choosing a character', () => {
     await storePointer(page, armoryPointer(inOlympus));
     await page.goto('/rankings');
     await ready(page);
-    const guildName = page.locator('[data-guild-name]').first();
-    const roster = page.getByTestId('site-panel-row-roster');
-    await expect(guildName).toHaveText('OLYMPUS XXVII');
+    const guildName = page.getByTestId('nav-guild-door');
+    const roster = page.getByTestId('nav-guild').locator('[data-guild-page="roster"]');
+    await expect(guildName).toContainText('OLYMPUS XXVII');
     await expect(roster).toHaveAttribute('href', '/guild/us/normal/olympus-xxvii#roster');
 
     await choose(page, bow);
-    await expect(guildName).toHaveText('Employed Millennials');
+    await expect(guildName).toContainText('Employed Millennials');
     await expect(roster).toHaveAttribute('href', '/guild/us/normal/employed-millennials#roster');
-    await expect(page.getByTestId('site-panel-foot-guild')).toHaveAttribute(
-      'href',
-      '/guild/us/normal/employed-millennials/settings',
-    );
 
     // Forgetting the pointer settles back on the first guild.
     await page.evaluate(() => {
       window.localStorage.removeItem('fs.currentCharacter');
       window.dispatchEvent(new Event('fs:current-character'));
     });
-    await expect(guildName).toHaveText('OLYMPUS XXVII');
+    await expect(guildName).toContainText('OLYMPUS XXVII');
     await expect(roster).toHaveAttribute('href', '/guild/us/normal/olympus-xxvii#roster');
   });
 
@@ -708,9 +584,7 @@ test.describe('before the island hydrates', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('the crest, the name and the spec line are painted from the pointer with the bar at full height', async ({
-    page,
-  }) => {
+  test('the crest, the name and the spec line are painted from the pointer', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
     await page.route('**/_astro/**/*.js', (route) => route.abort());
@@ -721,121 +595,8 @@ test.describe('before the island hydrates', () => {
     await expect(link.locator('.csel-pre-char .csel-name')).toHaveText('Obnoxious Yell');
     await expect(link.locator('.csel-pre-char .csel-sub')).toHaveText('Warrior');
     await expect(link.locator('.csel-pre-crest')).toHaveCSS('background-image', /crests\/warrior\.webp/);
-    expect((await barBox(page))!.height).toBeGreaterThanOrEqual(64);
-    expect((await link.boundingBox())!.width).toBe(220);
-  });
-});
-
-test.describe('the phone bar', () => {
-  test.skip(() => test.info().project.name !== 'mobile', 'phone layout only');
-
-  test('is one 56px bar with a 44px crest and a 44px Menu button, no sideways scroll', async ({ page }) => {
-    await signInWith(page, [OBNOXIOUS]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
-    await ready(page);
-    expect((await barBox(page))!.height).toBeLessThanOrEqual(57);
-    const crest = (await selector(page).boundingBox())!;
-    const menu = (await page.getByTestId('menu-button').boundingBox())!;
-    expect(crest.width).toBeGreaterThanOrEqual(44);
-    expect(crest.height).toBeGreaterThanOrEqual(44);
-    expect(menu.width).toBe(44);
-    expect(menu.height).toBe(44);
-    expect(crest.x + crest.width).toBeLessThanOrEqual(menu.x);
-    expect(await noSideScroll(page)).toBe(true);
-    await expect(page.getByTestId('selector-name')).toBeHidden();
-  });
-
-  test('the Menu leads with the full name, then the four groups, with no Discord row', async ({ page }) => {
-    await signInWith(page, [OBNOXIOUS]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
-    await ready(page);
-    await page.getByTestId('menu-button').click();
-    const row = page.getByTestId('menu-character');
-    await expect(row).toContainText('Obnoxious Yell');
-    await expect(row).toContainText('Fury Warrior · 60');
-    await expect(page.locator('#site-menu h2.site-menu-heading')).toHaveText(GROUPS);
-    await expect(page.locator('#site-menu .site-menu-discord')).toHaveCount(0);
-    const rowBox = (await row.boundingBox())!;
-    const navBox = (await page.getByTestId('primary-nav').boundingBox())!;
-    expect(rowBox.y + rowBox.height).toBeLessThanOrEqual(navBox.y);
-    expect(rowBox.height).toBeGreaterThanOrEqual(56);
-    expect(await noSideScroll(page)).toBe(true);
-  });
-
-  test('the sheet opens from the crest and from the Menu row, holds every row and closes four ways', async ({
-    page,
-  }) => {
-    await signInWith(page, [OBNOXIOUS, FROSTBYTE, SHADOWMEND, OAKHEART, TREEWALKER]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
-    await ready(page);
-    await selector(page).click();
-    await expect(panel(page)).toHaveAttribute('aria-modal', 'true');
-    await expect(panel(page).locator('.csel-row')).toHaveCount(5);
-    const sheet = (await panel(page).boundingBox())!;
-    const viewport = page.viewportSize()!;
-    expect(Math.round(sheet.y + sheet.height)).toBe(viewport.height);
-    expect(sheet.width).toBe(viewport.width);
-    for (const target of [
-      panel(page).getByRole('button', { name: 'Close' }),
-      panel(page).getByTestId('selector-paste'),
-      panel(page).locator('.csel-row-main').first(),
-    ]) {
-      const box = (await target.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(44);
-    }
-    await panel(page).getByRole('button', { name: 'Close' }).click();
-    await expect(panel(page)).toBeHidden();
-
-    await selector(page).click();
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toBeHidden();
-
-    await selector(page).click();
-    await page.mouse.click(200, 60);
-    await expect(panel(page)).toBeHidden();
-
-    await page.getByTestId('menu-button').click();
-    await page.getByTestId('menu-character').click();
-    await expect(panel(page)).toBeVisible();
-    await expect(page.getByTestId('primary-nav')).toBeHidden();
-    await panel(page)
-      .getByTestId(`selector-row-${keyOf(FROSTBYTE)}`)
-      .getByRole('button')
-      .first()
-      .click();
-    await expect(panel(page)).toBeHidden();
-    await expect(page.getByTestId('selector-live')).toHaveText('Now using Frostbyte.');
-  });
-
-  test('signed out, the Menu leads with Sign in and the sheet says Sign in to Forever Sixty', async ({
-    page,
-  }) => {
-    await signedOut(page);
-    await page.goto('/guides');
-    await ready(page);
-    await page.getByTestId('menu-button').click();
-    await expect(page.getByTestId('menu-character')).toContainText('Sign in');
-    await expect(page.getByTestId('menu-character')).toContainText('or paste an export');
-    await page.getByTestId('menu-character').click();
-    await expect(panel(page).getByText('Sign in to Forever Sixty')).toBeVisible();
-    await expect(panel(page).getByTestId('selector-sign-in')).toBeVisible();
-  });
-});
-
-test.describe('the tablet bar', () => {
-  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
-  test.use({ viewport: { width: 768, height: 900 } });
-
-  test('shows the full name beside the crest and keeps the doors in the Menu', async ({ page }) => {
-    await signInWith(page, [OBNOXIOUS]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
-    await ready(page);
-    await expect(page.locator('.csel-name-bar')).toBeVisible();
-    await expect(page.getByTestId('menu-button')).toBeVisible();
-    await expect(page.getByTestId('primary-nav')).toBeHidden();
+    const pre = (await link.boundingBox())!;
+    const nav = (await page.locator('[data-site-nav]').boundingBox())!;
+    expect(pre.x + pre.width).toBeLessThanOrEqual(nav.x + nav.width);
   });
 });

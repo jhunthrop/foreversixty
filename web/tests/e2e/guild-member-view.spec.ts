@@ -1,6 +1,6 @@
 // web/tests/e2e/guild-member-view.spec.ts
-// A guild member's way into their guild: the header's Roster and Guild settings doors lead
-// to it (and to Find a guild / Claim your guild when the session has none), the guild page
+// A guild member's way into their guild: the side nav's guild card leads to it (and Recruiting
+// guilds stands alone when the session has none), the guild page
 // shows the roster to a verified member and one honest sentence to everyone else, and the
 // band names who holds the claim to a member, and offers the claim only to an officer rank.
 import type { Page } from '@playwright/test';
@@ -15,6 +15,7 @@ import {
 import { guildHomeCopy } from '../../src/lib/guild/copy';
 import { expectNoAxeViolations } from './support/officer-tools';
 import { openRosterAccounts } from './support/guild-roster-accounts';
+import { openPhoneNav } from './support/shell';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
@@ -55,7 +56,7 @@ function meFor(viewer: Exclude<Viewer, 'visitor'>) {
             rank: viewer === 'officer' ? 'leader' : 'member',
             consent: 'gear',
             verified: viewer !== 'unverified',
-            can: viewer === 'officer' ? ['approve', 'remove', 'settings', 'award', 'billing', 'release'] : [],
+            can: viewer === 'officer' ? ['approve', 'remove', 'settings', 'award', 'release'] : [],
           },
         ];
   return {
@@ -67,7 +68,7 @@ function meFor(viewer: Exclude<Viewer, 'visitor'>) {
         ruleset: 'pvp',
         name,
         class: 'warrior',
-        // The header's Guild menu follows the current character's own guild line.
+        // The side nav's guild card follows the current character's own guild line.
         ...(viewer === 'stranger'
           ? {}
           : { guild: { id: GUILD_ID, name: 'Olympus XXVII', verified: viewer !== 'unverified' } }),
@@ -102,33 +103,45 @@ async function stub(page: Page, viewer: Viewer): Promise<void> {
   await page.route('**/v1/rankings/guilds*', (route) => route.fulfill(envelope({ rows: [] })));
 }
 
-const rosterDoor = (page: Page) => page.getByTestId('site-panel-row-roster');
-const settingsDoor = (page: Page) => page.getByTestId('site-panel-foot-guild');
+const guildCard = (page: Page) => page.getByTestId('nav-guild');
+const recruitingDoor = (page: Page) =>
+  page.getByTestId('primary-nav').getByRole('link', { name: 'Recruiting guilds', exact: true });
 
-test.describe('the header doors', () => {
-  test('lead a member to their guild, even before an officer verifies them', async ({ page }) => {
+test.describe('the side nav', () => {
+  test('leads a member to their guild, even before an officer verifies them', async ({ page }) => {
     await stub(page, 'unverified');
     await page.goto('/');
-    await expect(rosterDoor(page)).toHaveAttribute('href', `${GUILD_PATH}#roster`);
-    await expect(settingsDoor(page)).toHaveAttribute('href', `${GUILD_PATH}/settings`);
-    await expect(rosterDoor(page)).toContainText('Roster');
-    await expect(settingsDoor(page)).toHaveText('Guild settings');
+    await expect(guildCard(page).getByTestId('nav-guild-door')).toHaveAttribute('href', GUILD_PATH);
+    await expect(guildCard(page).locator('[data-guild-page="roster"]')).toHaveAttribute(
+      'href',
+      `${GUILD_PATH}#roster`,
+    );
+    await expect(guildCard(page).locator('[data-guild-page="settings"]')).toHaveCount(0);
   });
 
-  test('offer Find a guild and Claim your guild when signed out', async ({ page }) => {
+  test('gives an officer the guild settings', async ({ page }) => {
+    await stub(page, 'officer');
+    await page.goto('/');
+    await expect(guildCard(page).locator('[data-guild-page="settings"]')).toHaveAttribute(
+      'href',
+      `${GUILD_PATH}#settings`,
+    );
+  });
+
+  test('offers Recruiting guilds and no guild card when signed out', async ({ page }) => {
     await stub(page, 'visitor');
     await page.goto('/');
-    await expect(rosterDoor(page)).toHaveAttribute('href', '/guild');
-    await expect(rosterDoor(page)).toContainText('Find a guild');
-    await expect(settingsDoor(page)).toHaveAttribute('href', '/guild#claim');
-    await expect(settingsDoor(page)).toHaveText('Claim your guild');
+    await openPhoneNav(page);
+    await expect(recruitingDoor(page)).toHaveAttribute('href', '/guild');
+    await expect(guildCard(page)).toHaveCount(0);
   });
 
-  test('offer the same to a signed-in account with no guild', async ({ page }) => {
+  test('offers the same to a signed-in account with no guild', async ({ page }) => {
     await stub(page, 'stranger');
     await page.goto('/');
-    await expect(rosterDoor(page)).toContainText('Find a guild');
-    await expect(settingsDoor(page)).toHaveText('Claim your guild');
+    await openPhoneNav(page);
+    await expect(recruitingDoor(page)).toHaveAttribute('href', '/guild');
+    await expect(guildCard(page)).toHaveCount(0);
   });
 
   test('Claim your guild lands on the landing page claim sentence', async ({ page }) => {

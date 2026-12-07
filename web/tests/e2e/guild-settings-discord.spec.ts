@@ -49,7 +49,9 @@ async function open(page: Page, options: GuildDiscordStubOptions, url = SETTINGS
 }
 
 test.describe('not connected', () => {
-  test('the connect link is the guild route on the API origin, same tab, under Billing', async ({ page }) => {
+  test('the connect link is the guild route on the API origin, same tab, above visibility', async ({
+    page,
+  }) => {
     await open(page, { discord: NOT_CONNECTED });
     const connect = section(page).getByTestId('discord-connect');
     await expect(connect).toHaveText(copy.connect);
@@ -57,14 +59,13 @@ test.describe('not connected', () => {
     expect(await connect.getAttribute('target')).toBeNull();
     await expect(section(page)).toContainText(guildDiscordCopy.explanation);
     const order = await page.evaluate(() =>
-      ['guild-settings-billing', 'guild-settings-discord', 'guild-visibility-select'].map((id) => {
+      ['guild-settings-discord', 'guild-visibility-select'].map((id) => {
         const node = document.querySelector(`[data-testid="${id}"]`);
         return node === null ? -1 : [...document.querySelectorAll('*')].indexOf(node);
       }),
     );
     expect(order[0]).toBeGreaterThan(-1);
     expect(order[0]).toBeLessThan(order[1]);
-    expect(order[1]).toBeLessThan(order[2]);
   });
 
   test('a member gets no discord key and no section', async ({ page }) => {

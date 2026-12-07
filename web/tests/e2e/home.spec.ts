@@ -86,6 +86,7 @@ test('signed in at 60 in a guild: the raid plaque, the feed, the sims ladder and
     'In',
     'Late',
     'Bench',
+    'Maybe',
     'Out',
   ]);
   await expect(page.getByTestId('home-raid-prep').getByRole('listitem')).toHaveCount(2);

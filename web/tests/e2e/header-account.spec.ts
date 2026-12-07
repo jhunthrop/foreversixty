@@ -109,13 +109,16 @@ test.describe('the account panel, signed in', () => {
     expect(await control(page).boundingBox()).toEqual(controlBefore);
   });
 
-  test('the panel hangs from the control, never past the 1344 column at 2000', async ({ page }) => {
+  test('the panel opens beside the side nav, 8 px past its edge, and stays in the viewport', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 2000, height: 900 });
     await signedInPage(page);
     await control(page).click();
     const box = (await panel(page).boundingBox())!;
-    const bar = (await control(page).boundingBox())!;
-    expect(Math.abs(box.x + box.width - (bar.x + bar.width))).toBeLessThanOrEqual(1);
+    const side = (await nav(page).boundingBox())!;
+    expect(Math.abs(box.x - (side.x + side.width + 8))).toBeLessThanOrEqual(1);
+    expect(box.y + box.height).toBeLessThanOrEqual(900);
     expect(box.width).toBe(380);
   });
 
@@ -284,14 +287,13 @@ test.describe('the account sheet on a phone', () => {
     await expect(signOut).toBeInViewport({ ratio: 1 });
   });
 
-  test('signed out, the bar button is the gold person glyph named Sign in, and the sheet leads with the buttons', async ({
+  test('signed out, the nav control is named Sign in, and the sheet leads with the buttons', async ({
     page,
   }) => {
     await signedOut(page);
     await page.goto('/guides');
     await openPhoneNav(page);
     await expect(control(page)).toHaveAttribute('aria-label', /Sign in/);
-    await expect(control(page).locator('.csel-text')).toBeHidden();
     await control(page).click();
     await expect(panel(page).getByTestId('selector-sign-in-bnet')).toBeVisible();
   });

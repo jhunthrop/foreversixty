@@ -1,9 +1,12 @@
-// W.12 ruling 9: the planner and tier-list headers start on the body's left edge (48 px from 768 px,
-// 18 px on a phone), not at the viewport's. A scoped `padding` that named the phone inset alone had
+// W.12 ruling 9: the planner and tier-list headers start on the body's left edge (48 px into the
+// page column beside the side nav from 768 px, 18 px on a phone), not at the viewport's. A scoped `padding` that named the phone inset alone had
 // zeroed the site column's gutter under both headers.
 import { expect, test } from './support/test';
+import { pageColumn } from './support/shell';
 
 const WIDTHS = [1280, 1024, 768] as const;
+/** The page gutter inside the page column from 768 (design/DESIGN-SYSTEM.md). */
+const GUTTER = 48;
 
 async function left(locator: ReturnType<import('@playwright/test').Page['locator']>): Promise<number> {
   const box = await locator.first().boundingBox();
@@ -25,7 +28,7 @@ test.describe('headers align with the body', () => {
       await expect(crest).toBeVisible();
       await expect(page.getByTestId('planner-trees')).toBeVisible();
       const body = await left(page.getByTestId('planner-trees'));
-      expect(body).toBe(48);
+      expect(body).toBe(Math.round((await pageColumn(page)).x) + GUTTER);
       expect(await left(crest)).toBe(body);
     });
 
@@ -33,7 +36,7 @@ test.describe('headers align with the body', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/tiers');
       const body = await left(page.locator('[data-testid="tier-faction-panel-alliance"]'));
-      expect(body).toBe(48);
+      expect(body).toBe(Math.round((await pageColumn(page)).x) + GUTTER);
       expect(await left(page.getByTestId('tier-page').locator('h1'))).toBe(body);
       expect(await left(page.getByTestId('tier-page').getByTestId('tier-plate'))).toBe(body);
     });

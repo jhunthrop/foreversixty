@@ -212,7 +212,7 @@ test('settings heads the page with the setup row until every step is settled', a
   await stubSetup(page, setupFixture());
   await gotoHydrated(page, SETTINGS_PATH, 'guild-settings');
   const row = page.getByTestId('guild-settings-setup-row');
-  await expect(row).toContainText('Setup · 1 of 8 done');
+  await expect(row).toContainText('Setup · 1 of 7 done');
   await expect(row.getByRole('link')).toHaveAttribute('href', SETUP_PATH);
   await capture(page, `settings-row-${test.info().project.name}`);
 });
