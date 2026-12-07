@@ -1,6 +1,6 @@
 // web/tests/e2e/selector-restored.spec.ts
 // 2026-10-31: the "Jump to" spine bar is gone from every page, and its two survivors live in the
-// header selector's panel: "Restored your last character" and Forget, shown only while the
+// side nav selector's panel: "Restored your last character" and Forget, shown only while the
 // current character came back from an earlier visit (lib/character-selector/restored.ts).
 import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test } from './support/test';
@@ -14,6 +14,7 @@ import {
   storePointer,
   type FixtureCharacter,
 } from './support/selector';
+import { openPhoneNav } from './support/shell';
 
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/characters/*/*/*', '**/v1/rankings/encounters*'));
@@ -41,6 +42,7 @@ const panel = (page: Page) => page.getByTestId('selector-panel');
 const restoredLine = (page: Page) => panel(page).getByTestId('selector-restored');
 
 async function openSelector(page: Page): Promise<void> {
+  await openPhoneNav(page);
   await expect(selector(page)).toBeVisible();
   await selector(page).click();
   await expect(panel(page)).toBeVisible();
@@ -56,6 +58,7 @@ test.describe('the retired Jump to bar', () => {
       await signInWith(page, [MAIN, ALT]);
       await storePointer(page, armoryPointer(ALT));
       await page.goto(path);
+      await openPhoneNav(page);
       await expect(selector(page)).toBeVisible();
       await expect(page.getByTestId('current-character-bar')).toHaveCount(0);
       await expect(page.getByText('Jump to', { exact: true })).toHaveCount(0);
@@ -93,6 +96,7 @@ test.describe('the selector’s restored line and Forget', () => {
     await storePointer(page, armoryPointer(ALT), { earlierVisit: true });
     await page.goto('/sim/gear');
     await expect(page.getByTestId('selector-name')).toHaveText(ALT.name);
+    await openPhoneNav(page);
     await selector(page).focus();
     await page.keyboard.press('ArrowDown');
     await expect(panel(page)).toBeVisible();
@@ -178,6 +182,7 @@ test.describe('the selector’s restored line and Forget', () => {
     const tab = await context.newPage();
     await tab.goto('/rankings');
     await expect(tab.getByTestId('selector-name')).toHaveText(STALE_ALT.name);
+    await openPhoneNav(tab);
     await tab.getByTestId('character-selector').click();
     await expect(tab.getByTestId('selector-panel').getByTestId('selector-list')).toBeVisible();
     await expect(tab.getByTestId('selector-restored')).toHaveCount(0);
