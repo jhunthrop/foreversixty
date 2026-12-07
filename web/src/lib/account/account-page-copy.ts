@@ -39,7 +39,6 @@ export const accountPageCopy = {
   devicesLabel: 'Devices',
   youLabel: 'You',
   guildLabel: 'Guild',
-  planLabel: 'Plan',
   noDevices:
     'No devices yet. The companion signs in with Battle.net from its Device page; a pairing code is only for the fallback.',
   /** A player with no companion yet: the next step is the download, and the code is the fallback (W.9). */

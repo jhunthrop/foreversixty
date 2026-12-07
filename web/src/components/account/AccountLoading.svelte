@@ -20,7 +20,7 @@
   import CharacterListIntro from './CharacterListIntro.svelte';
 
   const LEFT_AFTER = [accountPageCopy.devicesLabel, notificationsCopy.label];
-  const RAIL = [accountPageCopy.youLabel, accountPageCopy.planLabel, accountPageCopy.deleteSection.title];
+  const RAIL = [accountPageCopy.youLabel, accountPageCopy.deleteSection.title];
 </script>
 
 <div class="account-when-out"><AccountOut /></div>
