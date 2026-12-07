@@ -111,4 +111,12 @@ func TestAnalyticsRouteIsForOfficers(t *testing.T) {
 	if out.Locked || len(out.Days) != analyticsDays {
 		t.Fatalf("officer got %+v", out)
 	}
+	// The web gives site moderators the officer view, so they read what officers read.
+	moderator := seedUser(t, h.pool, "moderator@example.com")
+	h.actor = auth.Actor{UserID: moderator, Role: "moderator", Method: "session"}
+	var seen Analytics
+	h.data(h.do(http.MethodGet, fmt.Sprintf("/v1/guilds/%d/analytics", gid), ""), &seen)
+	if seen.Locked || len(seen.Days) != analyticsDays {
+		t.Fatalf("moderator got %+v", seen)
+	}
 }

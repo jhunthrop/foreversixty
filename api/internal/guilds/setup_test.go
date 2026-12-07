@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 )
 
@@ -71,6 +72,14 @@ func TestSetupStartsAtToDoAndIsOfficerOnly(t *testing.T) {
 	w.as(w.member)
 	if res := w.h.do(http.MethodGet, w.path("/setup"), ""); res.StatusCode != http.StatusForbidden {
 		t.Fatalf("member = %d", res.StatusCode)
+	}
+	// A site moderator outside the guild reads the officer views but writes nothing.
+	w.h.actor = auth.Actor{UserID: seedUser(t, w.h.pool, "mod@example.com"), Role: "moderator", Method: "session"}
+	if res := w.h.do(http.MethodGet, w.path("/setup"), ""); res.StatusCode != http.StatusOK {
+		t.Fatalf("moderator read = %d", res.StatusCode)
+	}
+	if got := w.h.status(http.MethodPatch, w.path("/recruit"), `{"open":true}`); got != http.StatusForbidden {
+		t.Fatalf("moderator write = %d", got)
 	}
 }
 

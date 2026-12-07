@@ -47,12 +47,16 @@ func writeGuildNotFound(w http.ResponseWriter, r *http.Request) {
 }
 
 // officerGuild answers the guild id for a verified officer or guild master, writing the 404 or
-// 403 itself otherwise.
+// 403 itself otherwise. A site moderator passes on a read too: the web gives moderators the
+// officer view of every guild, so the officer tabs must load for them; writes stay officers'.
 func (s *Service) officerGuild(w http.ResponseWriter, r *http.Request, op, failMessage string) (int64, bool) {
 	guildID, ok := guildIDFrom(r)
 	if !ok {
 		writeGuildNotFound(w, r)
 		return 0, false
+	}
+	if r.Method == http.MethodGet && auth.ActorFrom(r.Context()).IsModerator() {
+		return guildID, true
 	}
 	allowed, err := s.verifiedOfficerOrLeader(r, guildID)
 	if err != nil {
