@@ -3,10 +3,10 @@ title: Balance Druid in Forever
 classSlug: druid
 spec: balance
 role: dps
-build: 'FS1:1.60.1.71037:druid:night-elf:5232220115101151/0/555301:'
+build: 'FS1:1.60.1.71309:druid:night-elf:5532220115101301/0/555301:'
 buildWhy: 'Heart of the Wild and Reflection keep your mana up for questing'
-raidBuild: 'FS1:1.60.1.71037:druid:night-elf:5232220115501351/0/505003:'
-raidBuildWhy: 'Trades Heart of the Wild and Reflection for the Starfire loop'
+raidBuild: 'FS1:1.60.1.71309:druid:night-elf:5532220115001351/0/525003:'
+raidBuildWhy: 'Trades Reflection and most of Heart of the Wild for Dreamstate'
 recommendedRaces: [night-elf, tauren]
 statPriority:
   [
@@ -22,7 +22,7 @@ statPriority:
     Spell penetration,
   ]
 description: 'Moonkin in Forever: the build, Eclipse with Wrath into Starfire, Moonfire and Insect Swarm upkeep, Innervate and mana.'
-updated: 2026-11-04
+updated: 2026-12-07
 confidence: inferred
 sources:
   - label: 'Blizzard, Forever class deep dives: Hunter and Druid'
@@ -64,17 +64,23 @@ sources:
 
 ## Talents and builds
 
-The leveling build takes Heart of the Wild and Reflection, because mana is what runs out while questing, plus all five points of Naturalist (2% damage a point) and Nature's Grace once you reach it. The raid build moves Heart of the Wild and Reflection into Improved Starfire, Eclipse and Subtlety: the full Starfire loop. At full ranks, Improved Starfire makes Starfire a 3 second cast, and each Wrath banks two Eclipse charges (up to four), each taking another half second off one Starfire. Nature's Grace makes every non-periodic crit speed up your casting and your global cooldown for 3 seconds.
+Both builds take the same Balance core: Starlight Wrath, Moon and Stars, Vengeance, the full Eclipse and five points of Genesis. The leveling build adds Heart of the Wild and Reflection, because mana is what runs out while questing, plus all five points of Naturalist (2% damage a point). The raid build moves Reflection and three points of Heart of the Wild into Dreamstate and Subtlety: you Innervate a healer and get the whole Innervate yourself too, so one cooldown refills two mana bars.
+
+Starlight Wrath makes Starfire a 3 second cast before Eclipse touches it. Each Wrath then banks two Eclipse charges (up to four), each taking another half second off one Starfire, and Eclipse also gives Wrath +20% crit chance, so the Wrath you weave in procs Nature's Grace often. Nature's Grace makes every non-periodic crit speed up your casting and your global cooldown for 3 seconds.
 
 - **Vengeance** (5 points): the crit damage bonus of your Arcane and Nature spells is doubled.
-- **Moonfury** (5 points)
-- **Improved Wrath** (5 points): Wrath at 1.5 seconds and half the mana. It is what makes the Eclipse Wrath cheap enough to cast every loop.
-- **Improved Moonfire**, **Nature's Splendor** and **Insect Swarm**: a Moonfire worth its global, longer DoTs, and the second DoT.
+- **Starlight Wrath** (5 points): Wrath and Starfire both half a second faster, and Wrath at half the mana. It is what makes the Eclipse Wrath cheap enough to cast every loop.
+- **Moon and Stars** (2 points): a Moonfire worth its global, and a Starfire that never loses cast time when you take damage.
+- **Eclipse** (3 points): the Starfire loop, plus +20% crit chance on Wrath.
+- **Genesis** (5 points), **Nature's Splendor** and **Insect Swarm**: harder and longer DoTs, and the second DoT.
 - **Nature's Reach** (2 points): 4% hit and longer range. Hit is the stat a fresh 60 Moonkin is shortest on.
 - **Moonglow** (3 points)
-- **Moonkin Form** (1 point)
+- **Dreamstate** (5 points, raid): Innervate on anyone else gives you the full effect as well.
+- **Moonkin Form** (1 point): 10% more Arcane and Nature damage on top of the crit aura. You live in it.
 
-From Restoration, Nature's Focus saves your Starfire from pushback 70% of the time when you take damage, which matters on a boss that hits the raid, and Subtlety cuts the threat of your Nature and Arcane spells, which keeps your crit streaks off the tank's threat.
+The leveling build spends its spare point in Improved Starfire: a Starfire that stuns a mob now and then is worth more on the way up than anything else left. In a raid that point goes elsewhere, since a stun on a boss is wasted.
+
+From Restoration, Nature's Focus saves your Wrath from pushback 70% of the time when you take damage (Moon and Stars already covers Starfire), which matters on a boss that hits the raid, and Subtlety cuts the threat of your Nature and Arcane spells, which keeps your crit streaks off the tank's threat. The raid build keeps two points of Heart of the Wild for a little more Intellect.
 
 ## Rotation and priority
 
@@ -82,7 +88,7 @@ From Restoration, Nature's Focus saves your Starfire from pushback 70% of the ti
 
 **Clearcasting.** Wrath never uses up a Clearcasting proc in Forever, so it always lands on a Starfire or a DoT.
 
-**Mana.** Moonglow makes every damage spell 25% cheaper, Clearcasting procs twice as often in Moonkin Form, and Judgement of Wisdom carries the rest. Innervate goes on you when you will otherwise run dry before the boss dies. On a fight you can finish without it, give it to a healer with high Spirit: theirs regenerates more under it than yours.
+**Mana.** Moonglow makes every damage spell 25% cheaper, Clearcasting procs twice as often in Moonkin Form, and Judgement of Wisdom carries the rest. Put Innervate on a healer who needs it; Dreamstate gives you the full effect as well. Use it on cooldown once either of you is low, so it is back again before the boss dies. With no healer to give it to, or while leveling without Dreamstate, Innervate yourself.
 
 **Faerie Fire.** In Moonkin Form it costs a global and a little mana, so put yours up only when no feral druid has it on the boss.
 
@@ -126,7 +132,7 @@ Until Starfire at 20 the fight is simple: from 4, Moonfire the mob, then Wrath u
 - **18:** rank 2 of both. A Skyborne druid takes Wrath rank 3 a level early, with Moonfire back on rank 1.
 - **19:** Wrath rank 3, with Moonfire still on rank 2.
 
-Improved Wrath takes your points from 10 to 14: Wrath 0.5 sec faster for half the mana. Genesis at 15 and 16 adds 4% to Moonfire's ticks and Rejuvenation, and Moonglow from 17 to 19 makes damage spells 25% cheaper.
+Starlight Wrath takes your points from 10 to 14: Wrath 0.5 sec faster for half the mana, and Starfire just as much faster once you train it at 20. Genesis at 15 and 16 adds 4% to Moonfire's ticks and Rejuvenation, and Moonglow from 17 to 19 makes damage spells 25% cheaper.
 
 At 10, Heeding the Call from your trainer in Darnassus or Thunder Bluff (The Great Ursera Spirit on Zephras Isle for Skyborne) teaches Bear Form for the pulls that go wrong.
 
@@ -136,9 +142,9 @@ Druids cannot use wands, so swap the starter weapon for the first quest staff wi
 
 Balance levels fine with Wrath and Moonfire, and Moonkin Form at 40 makes it smooth. Feral is faster: Cat Form kills without drinking, and Bear Form survives the bad pulls. As Balance, Moonfire every pull and Wrath until the mob dies; until 35, Starfire is for the opener on a mob that is not yet on you.
 
-Eclipse is yours at 35, but until Moonkin Form and Innervate at 40 your mana keeps you on Wrath most of the time, so the loop starts to pay at 40. The single Eclipse point you level with takes only 0.17 seconds off a Starfire per charge, too little to pay for the Wrath on its own; the loop still wins because the Wrath is cheap and leaves more mana for Starfires.
+Eclipse starts at 35 and fills out before Moonkin Form, so your Wraths crit more and every one speeds up the next two Starfires. Until Moonkin Form and Innervate at 40 your mana keeps you on Wrath most of the time, so the loop starts to pay at 40.
 
-After Moonkin Form, Heart of the Wild takes 42 to 46 and Naturalist 47 to 51, 10% more damage from every spell, then Reflection at 52 to 54; Nature's Focus only saves casts from pushback, so it waits for 55.
+After Moonkin Form and the last point of Genesis, Heart of the Wild takes 42 to 46 and Naturalist 47 to 51, 10% more damage from every spell, then Reflection at 52 to 54; Nature's Focus only saves casts from pushback, so it waits for 55.
 
 Mana runs out before mobs do in your 20s and 30s, so the newest rank is not always the best:
 
