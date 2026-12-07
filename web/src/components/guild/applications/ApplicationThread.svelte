@@ -18,6 +18,7 @@
   } from '../../../lib/guild/recruit-api';
   import Button from '../../ui/Button.svelte';
   import Field from '../../ui/Field.svelte';
+  import Ruled from '../../ui/Ruled.svelte';
 
   let {
     guildId,
@@ -100,10 +101,10 @@
           : 'No messages yet. Officers can reply here.'}
       </p>
     {:else}
-      <ol class="m-0 flex list-none flex-col gap-2 p-0" data-testid={`${testid}-messages`}>
+      <Ruled testid={`${testid}-messages`}>
         {#each thread.messages as m (m.id)}
-          <li
-            class={['rounded-field border-line-soft border px-3 py-2', m.own && 'bg-selected']}
+          <div
+            class={['px-1 py-2', m.own && 'border-l-gold border-l-2 pl-3']}
             data-testid={`${testid}-message`}
           >
             <div class="text-muted flex flex-wrap gap-x-2 text-[12px]">
@@ -112,9 +113,9 @@
               >
             </div>
             <p class="m-0 text-[14px] [overflow-wrap:anywhere] whitespace-pre-line">{m.body}</p>
-          </li>
+          </div>
         {/each}
-      </ol>
+      </Ruled>
     {/if}
     {#if thread.closed}
       <p class="text-muted text-[13px]" data-testid={`${testid}-closed`}>This thread is closed.</p>

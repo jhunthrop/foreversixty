@@ -9,7 +9,9 @@
   import { counted } from '../../lib/plural';
   import { nextLevelLine, progressPercent, SUPPORT, TOP_LEVEL_BOOSTS, levelNumeral } from '../../lib/support';
   import type { SupportView } from '../../lib/support-api';
+  import EmptyState from '../ui/EmptyState.svelte';
   import Plate from '../ui/Plate.svelte';
+  import Ruled from '../ui/Ruled.svelte';
   import Section from '../ui/Section.svelte';
   import SupportBadge from './SupportBadge.svelte';
   import SupportControls, { type SupportCharacter } from './SupportControls.svelte';
@@ -86,24 +88,24 @@
           {#each SUPPORT.levels as t (t.level)}<span>{levelNumeral(t.level)} · {t.boosts}</span>{/each}
         </div>
       </div>
-      {#if view.supporters.length > 0}
-        <ul class="m-0 list-none px-[18px] py-0" data-testid="support-supporters">
-          {#each view.supporters as s (s.character)}
-            <li class="border-line-soft flex min-h-[46px] items-center gap-[10px] border-t font-bold">
-              <span style:color={classColorVar(s.class)}>{s.character}</span>
-              <SupportBadge level={1} size={20} />
-              <span class="text-muted ml-auto text-[13px] font-normal">{counted(s.boosts, 'boost')}</span>
-            </li>
-          {/each}
-        </ul>
-      {:else}
-        <p class="text-muted border-line-soft border-t px-[18px] py-3 text-[14px]" data-testid="support-none">
-          No one supports {guildName} yet.
-        </p>
-      {/if}
-      <div class="border-line-soft border-t p-[18px]">
-        <SupportControls {guildId} {guildName} {view} {characters} {onView} />
-      </div>
+      <Ruled testid="support-supporters-block">
+        {#if view.supporters.length > 0}
+          <div class="px-[18px]" data-testid="support-supporters">
+            {#each view.supporters as s (s.character)}
+              <div class="flex min-h-[46px] items-center gap-[10px] font-bold">
+                <span style:color={classColorVar(s.class)}>{s.character}</span>
+                <SupportBadge level={1} size={20} />
+                <span class="text-muted ml-auto text-[13px] font-normal">{counted(s.boosts, 'boost')}</span>
+              </div>
+            {/each}
+          </div>
+        {:else}
+          <EmptyState inset testid="support-none" message="No one supports {guildName} yet." />
+        {/if}
+        <div class="p-[18px]">
+          <SupportControls {guildId} {guildName} {view} {characters} {onView} />
+        </div>
+      </Ruled>
     </Plate>
   </Section>
 </div>

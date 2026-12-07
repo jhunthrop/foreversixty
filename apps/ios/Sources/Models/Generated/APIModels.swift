@@ -3469,6 +3469,12 @@ public struct GuildHomeGuild: Codable, Sendable, Equatable {
     public let name: String
     public let faction: String?
     public let crestUrl: String?
+    /// The guild's effective support level.
+    public let supportLevel: Int?
+    /// The guild's header image, null below support level 1.
+    public let headerUrl: String?
+    /// The guild's 2 to 5 character tag, null below support level 1.
+    public let tag: String?
 
     public init(
         id: Int64,
@@ -3476,7 +3482,10 @@ public struct GuildHomeGuild: Codable, Sendable, Equatable {
         ruleset: String,
         name: String,
         faction: String? = nil,
-        crestUrl: String? = nil
+        crestUrl: String? = nil,
+        supportLevel: Int? = nil,
+        headerUrl: String? = nil,
+        tag: String? = nil
     ) {
         self.id = id
         self.region = region
@@ -3484,6 +3493,9 @@ public struct GuildHomeGuild: Codable, Sendable, Equatable {
         self.name = name
         self.faction = faction
         self.crestUrl = crestUrl
+        self.supportLevel = supportLevel
+        self.headerUrl = headerUrl
+        self.tag = tag
     }
 }
 

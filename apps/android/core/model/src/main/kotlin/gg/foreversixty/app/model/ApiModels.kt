@@ -1323,6 +1323,12 @@ data class GuildHomeGuild(
     @SerialName("name") val name: String,
     @SerialName("faction") val faction: String? = null,
     @SerialName("crest_url") val crestUrl: String? = null,
+    /** The guild's effective support level. */
+    @SerialName("support_level") val supportLevel: Int? = null,
+    /** The guild's header image, null below support level 1. */
+    @SerialName("header_url") val headerUrl: String? = null,
+    /** The guild's 2 to 5 character tag, null below support level 1. */
+    @SerialName("tag") val tag: String? = null,
 )
 
 @Serializable

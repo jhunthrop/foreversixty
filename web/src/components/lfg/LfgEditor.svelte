@@ -6,7 +6,7 @@
      email on the account, and the switch says so when there is none. -->
 <script lang="ts">
   import type { MeCharacter } from '../../lib/account/me-types';
-  import { viewerZone } from '../../lib/dates';
+  import { viewerZone, zonedDayMonth } from '../../lib/dates';
   import { GuildApiError } from '../../lib/guild/api';
   import {
     HALF_HOURS,
@@ -77,11 +77,7 @@
   const chips = $derived(
     WEEK.map((day) => ({ id: String(day), label: dayShort(day), on: draft.days.includes(day) })),
   );
-  const until = $derived(
-    listing === null
-      ? null
-      : new Date(listing.expires_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
-  );
+  const until = $derived(listing === null ? null : zonedDayMonth(listing.expires_at));
 
   function pick(next: string): void {
     key = next;

@@ -1,5 +1,5 @@
 // web/src/lib/site/pricing-redirect.test.ts
-// /pricing, /premium and /checkout are edge 301s to /guild: the static build has no page for
+// /pricing is an edge 301 to /guild; /premium and /checkout go to /support: the static build has no page for
 // them, so the rules in public/_redirects are the only thing that answers the old URLs.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -10,8 +10,11 @@ describe('public/_redirects', () => {
     const rules = readFileSync(new URL('../../../public/_redirects', import.meta.url), 'utf8')
       .split('\n')
       .map((line) => line.trim().split(/\s+/));
-    for (const from of ['/pricing', '/premium', '/premium/*', '/checkout', '/checkout/*']) {
+    for (const from of ['/pricing']) {
       expect(rules).toContainEqual([from, '/guild', '301']);
+    }
+    for (const from of ['/premium', '/premium/*', '/checkout', '/checkout/*']) {
+      expect(rules).toContainEqual([from, '/support', '301']);
     }
   });
 

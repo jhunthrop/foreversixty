@@ -10,6 +10,7 @@
   import Crest from '../../ui/Crest.svelte';
   import Button from '../../ui/Button.svelte';
   import Row from '../../ui/Row.svelte';
+  import Ruled from '../../ui/Ruled.svelte';
   import Section from '../../ui/Section.svelte';
   import Tag from '../../ui/Tag.svelte';
   import ApplicationThread from '../applications/ApplicationThread.svelte';
@@ -62,7 +63,9 @@
     {/snippet}
   </Row>
   {#if error !== ''}<p class="text-wipe text-[13px]" role="alert">{error}</p>{/if}
-  <div class="border-line-soft mt-3 border-t pt-3">
-    <ApplicationThread {guildId} applicationId={application.id} testid="guild-recruit-thread" />
-  </div>
+  <Ruled>
+    <div class="mt-3 pt-3">
+      <ApplicationThread {guildId} applicationId={application.id} testid="guild-recruit-thread" />
+    </div>
+  </Ruled>
 </Section>
