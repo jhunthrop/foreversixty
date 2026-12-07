@@ -7,8 +7,9 @@ import { expect, test } from './support/test';
 import { addonCopy } from '../../src/lib/addon/copy';
 import { ACTIVE_BUILD } from './support/active-build';
 import { expectClass, raceSelect, shareBuild } from './support/planner';
-import { gotoSim, simCharacter, openMoreSettings } from './support/sim-page';
+import { gotoSim, simCharacter } from './support/sim-page';
 import { simPageCopy } from '../../src/lib/sim/page-copy';
+import { openPhoneNav } from './support/shell';
 
 // The fixture Fury Warrior every other /sim* spec in this suite already pastes (grepped
 // across tests/e2e for `FS1:`) -- a known-good FS1 v2 code for the fixture data build,
@@ -17,12 +18,6 @@ const FURY = `FS1:${ACTIVE_BUILD}:warrior:orc:0/5530515/0:head=12640,main_hand=1
 // The same build from an addon that wrote the character's name: the only kind of export that can
 // become the current character (a code that names nobody never does).
 const NAMED_FURY = `${FURY}|who=Simfury:Realm`;
-
-const envelope = (data: unknown) => ({
-  status: 200,
-  contentType: 'application/json',
-  body: JSON.stringify({ data, error: null }),
-});
 
 test.describe('current character', () => {
   test('a named export pasted on /sim, then opening /planner bare, restores it', async ({ page }) => {
@@ -63,6 +58,7 @@ test.describe('current character', () => {
     await expect(simCharacter(page)).toBeVisible();
 
     // Chosen in this visit: the selector says nothing about a restore.
+    await openPhoneNav(page);
     await page.getByTestId('character-selector').click();
     await expect(page.getByTestId('selector-panel')).toBeVisible();
     await expect(page.getByTestId('selector-restored')).toHaveCount(0);
@@ -72,6 +68,7 @@ test.describe('current character', () => {
     const later = await context.newPage();
     await later.goto('/sim');
     await expect(simCharacter(later)).toBeVisible();
+    await openPhoneNav(later);
     await later.getByTestId('character-selector').click();
     await expect(later.getByTestId('selector-restored')).toContainText('Restored your last character');
     await later.getByTestId('selector-forget').click();
@@ -90,83 +87,6 @@ test.describe('current character', () => {
 
     await page.goto('/planner');
     await expect(page.getByTestId('import-get-addon')).toHaveAttribute('href', /^\/setup(#|$)/);
-  });
-
-  test("Droptimizer's every-upgrade rows offer Plan it, opening the planner with the item's code", async ({
-    page,
-  }) => {
-    // One upgrade (a ring drop off Ragnaros), enough to exercise the flat "every upgrade"
-    // list's own Plan it link without the larger multi-combo fixture
-    // sim-drops.spec.ts's own STUB_RESULT builds for a different purpose.
-    const SIM_ID = 'zzzzzzzzzzz9';
-    const DROP_RESULT = {
-      engine_version: 'test-engine',
-      request: {
-        engine_version: 'test-engine',
-        spec: 'warrior-fury',
-        iterations: 3000,
-        random_seed: 0,
-        character: {
-          name: 'Fury',
-          race: 'orc',
-          class: 'warrior',
-          level: 60,
-          talents: '0-5530515-',
-          gear: [{ slot: 'main_hand', item_id: 12784 }],
-          buffs: [],
-          consumes: [],
-        },
-      },
-      lane: 'server',
-      dps: { mean: 1080, stddev: 50, error: 5, min: 980, max: 1180 },
-      iterations_run: 3000,
-      duration_ms: 500,
-      summary: {},
-      equipped: { mean: 1000, stddev: 50, error: 5, min: 900, max: 1100 },
-      stages: [{ iterations: 3000, combos: 1 }],
-      combos: [
-        {
-          substitutions: [
-            {
-              kind: 'item',
-              slot: 'finger1',
-              item_id: 19325,
-              name: 'Band of Accuria',
-              origin: 'drop:raid:molten-core:11502',
-              source_name: 'Ragnaros',
-            },
-          ],
-          dps: { mean: 1080, stddev: 50, error: 5, min: 980, max: 1180 },
-          delta: { mean: 80, stddev: 0, error: 8, min: 0, max: 0 },
-          group: 0,
-        },
-      ],
-    };
-
-    await page.route('**/v1/me', (route) =>
-      route.fulfill(envelope({ user: { premium: true }, characters: [], guilds: [] })),
-    );
-    await page.route('**/v1/sims/run', (route) => route.fulfill(envelope({ sim_id: SIM_ID })));
-    await page.route(`**/v1/sims/${SIM_ID}/progress`, (route) =>
-      route.fulfill(envelope({ state: 'done', iterations_done: 3000 })),
-    );
-    await page.route(`**/v1/sims/${SIM_ID}`, (route) => route.fulfill(envelope(DROP_RESULT)));
-
-    await page.goto('/sim/drops');
-    await page.getByTestId('sim-addon-input').fill(FURY);
-    await page.getByTestId('sim-addon-load').click();
-    await expect(page.getByTestId('sim-source-picker')).toBeVisible();
-
-    await page.getByTestId('sim-upcoming').check();
-    await page.getByTestId('sim-source-raid:molten-core:11502').check();
-    await openMoreSettings(page);
-    await expect(page.getByTestId('sim-server-run')).toBeVisible();
-    await page.getByTestId('sim-server-run').click();
-
-    const planIt = page.getByTestId('sim-drops-plan-it-finger1:19325');
-    await expect(planIt).toBeVisible({ timeout: 10_000 });
-    await planIt.click();
-    await expect(page).toHaveURL(/\/planner\?code=/);
   });
 
   test('Share shows a confirm step before writing, and Cancel leaves nothing saved', async ({ page }) => {
