@@ -217,6 +217,7 @@ function row(seed: RowSeed): DirectoryGuild {
     header_url: null,
     updated_at: '2026-12-21T18:00:00Z',
     reply_hours: 40,
+    bosses_raid: "Onyxia's Lair",
     bosses_down: 0,
     bosses_total: TIER_BOSSES,
     ...seed,

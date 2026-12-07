@@ -163,7 +163,7 @@
           >
             <div class="flex flex-col items-start gap-3">
               <p class="text-text text-[14px] leading-[22px]" data-testid="guild-landing-claim-line">
-                {held === null ? copy.officerLine : copy.holdsClaim(held.name)}
+                {held === null ? copy.officerLine(signedIn === true) : copy.holdsClaim(held.name)}
               </p>
               {#if signedIn === false}
                 <Button href={battlenetStartUrl(next)} testid="guild-landing-sign-in">{copy.signIn}</Button>

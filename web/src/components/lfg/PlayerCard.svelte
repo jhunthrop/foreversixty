@@ -1,13 +1,15 @@
 <!-- web/src/components/lfg/PlayerCard.svelte -->
 <!-- One player looking for a guild (design/mocks/leftnav, Looking for guild, without the live
      marker): the class crest, the name in class colour linking to the character page, spec,
-     class and level; faction, realm type and play style; the week they can raid beside its hours
+     class, level (below max only), role and item level on one line, so every card places them the
+     same way; faction, realm type and play style; the week they can raid beside its hours
      in the viewer's clock; their note; their best boss kill (percentile, boss, figure, linked to
      the fight) and when they last updated. An officer of a recruiting guild gets "Invite to
      apply" (the guild picked when they run several) only from guilds of the character's region,
      ruleset and faction; no one else sees it. -->
 <script lang="ts">
   import { rulesetLabel } from '../../lib/characters';
+  import { MAX_LEVEL } from '../../lib/guides/guide-character';
   import { languageName, playStyleLabel } from '../../lib/guild/directory';
   import { GuildApiError } from '../../lib/guild/api';
   import {
@@ -50,8 +52,9 @@
   const who = $derived(
     [
       `${specName === null ? '' : `${specName} `}${classDisplayName(c.class)}`,
-      c.level === null ? null : `Level ${c.level}`,
+      c.level === null || c.level >= MAX_LEVEL ? null : `Level ${c.level}`,
       ROLE_LABELS[player.role],
+      c.item_level === null ? null : `Item level ${c.item_level}`,
     ]
       .filter((p): p is string => p !== null)
       .join(' · '),
@@ -62,7 +65,6 @@
       `${c.region.toUpperCase()} ${rulesetLabel(c.ruleset)}`,
       playStyleLabel(player.play_style),
       languageName(player.language),
-      c.item_level === null ? null : `Item level ${c.item_level}`,
     ].filter((f): f is string => f !== null),
   );
   const days = $derived(player.availability_local.map((s) => s.day));
@@ -160,10 +162,13 @@
             href={parse.href}
             data-testid="player-card-parse"
           >
+            <!-- Every kill leads with its parse slot, a dash without one, so the rows line up. -->
             {#if rank !== null}
               <b style:color={rank.color} aria-label={rank.label}>{rank.text}</b>
-              <span aria-hidden="true">·</span>
+            {:else}
+              <b aria-label="No parse">–</b>
             {/if}
+            <span aria-hidden="true">·</span>
             <span class="text-text truncate">{parse.encounter}</span>
             <span aria-hidden="true">·</span>
             <span class="shrink-0 tabular-nums">{parse.figure}</span>

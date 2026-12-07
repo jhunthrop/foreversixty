@@ -4,6 +4,7 @@
 // open what they count. Pure, so every rule is pinned without a page.
 import { nightDate, nightDateOnly } from '../dates';
 import { counted } from '../plural';
+import { progressLine } from './progress-line';
 import type { GuildViewerRole } from './api';
 import type { Fact } from './fact-line';
 
@@ -32,21 +33,38 @@ export function progressionNightDay(date: string, now: Date = new Date()): strin
   return date.length > 10 ? nightDate(new Date(date), now) : nightDateOnly(date, now);
 }
 
-/** The named encounters the guild has killed, in the progression read's order: the names every
- *  "down this tier" line lists, so an encounter only pulled is never named as down. */
-export function downEncounterNames(encounters: readonly { name: string; kills: number }[]): string[] {
-  return encounters.filter((encounter) => encounter.kills > 0).map((encounter) => encounter.name);
+/** A guild's standing in one raid: the raid, how many of its named bosses are down, of how many. */
+export interface RaidProgress {
+  raid: string;
+  down: number;
+  total: number;
 }
 
-/** "1 of 1 named bosses down: Onyxia." / "No boss down this tier yet." */
-export function bossesDownLine(names: readonly string[], named: number): string {
-  if (names.length === 0) return 'No boss down this tier yet.';
-  return `${names.length} of ${named} named bosses down: ${names.join(', ')}.`;
+/** The raid the guild has the most kills in, from the progression read's encounters (the first
+ *  raid on a tie, or before any kill): the same pick the directory card's line makes, so an
+ *  encounter only pulled is never counted as down. Null with no named encounter. */
+export function raidProgress(encounters: readonly { zone: string; kills: number }[]): RaidProgress | null {
+  const raids = new Map<string, RaidProgress>();
+  for (const encounter of encounters) {
+    const at = raids.get(encounter.zone) ?? { raid: encounter.zone, down: 0, total: 0 };
+    raids.set(encounter.zone, {
+      ...at,
+      down: at.down + (encounter.kills > 0 ? 1 : 0),
+      total: at.total + 1,
+    });
+  }
+  return [...raids.values()].reduce<RaidProgress | null>(
+    (best, raid) => (best === null || raid.down > best.down ? raid : best),
+    null,
+  );
 }
 
-/** The same line before the progression read names the bosses: the home's own count. */
-export function bossesDownCountLine(down: number, named: number): string {
-  return down === 0 ? 'No boss down this tier yet.' : `${down} of ${named} named bosses down.`;
+const NONE_DOWN = 'No boss down this tier yet';
+
+/** "Onyxia's Lair 1/1", as the directory cards and Top guilds say it; "No boss down this tier
+ *  yet" before the first kill. */
+export function raidProgressLine(progress: RaidProgress): string {
+  return progressLine(progress.raid, progress.down, progress.total) || NONE_DOWN;
 }
 
 export interface TierCounts {
@@ -62,16 +80,17 @@ export function publicTierCounts(rows: readonly { kills: number; pull_count: num
   };
 }
 
-/** The Last raid line from the best source the page has: the progression read names the bosses,
- *  then the home's tier count, then the public read's counts. With none, or no pull logged, it says
- *  nothing rather than "No boss down" beside a guild that has kills. */
+/** The Last raid progress line from the best source the page has: the progression read names the
+ *  raid, then the home's tier count, then the public read's counts. With none, or no pull logged, it
+ *  says nothing rather than "No boss down" beside a guild that has kills. */
 export function lastRaidProgressLine(
-  progression: { named: number; names: readonly string[] } | null,
+  progression: RaidProgress | null,
   tier: { down: number; named_encounters: number } | undefined,
   counts: TierCounts,
 ): string {
-  if (progression !== null) return bossesDownLine(progression.names, progression.named);
-  if (tier !== undefined) return bossesDownCountLine(tier.down, tier.named_encounters);
+  if (progression !== null) return raidProgressLine(progression);
+  if (tier !== undefined)
+    return raidProgressLine({ raid: '', down: tier.down, total: tier.named_encounters });
   return counts.pulls > 0 ? bandCountsLine(counts.killed, counts.pulls) : '';
 }
 

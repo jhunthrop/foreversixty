@@ -3,9 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   NO_PUBLIC_LOGS,
   bandCountsLine,
-  downEncounterNames,
-  bossesDownCountLine,
-  bossesDownLine,
+  raidProgress,
+  raidProgressLine,
   lastRaidProgressLine,
   progressionNightDay,
   publicTierCounts,
@@ -47,11 +46,23 @@ describe('the raid-night days', () => {
 });
 
 describe('the cards', () => {
-  it('names the bosses down against the named count, never every encounter', () => {
-    expect(bossesDownLine(['Onyxia'], 1)).toBe('1 of 1 named bosses down: Onyxia.');
-    expect(bossesDownLine([], 1)).toBe('No boss down this tier yet.');
-    expect(bossesDownCountLine(0, 1)).toBe('No boss down this tier yet.');
-    expect(bossesDownCountLine(1, 1)).toBe('1 of 1 named bosses down.');
+  it('names the raid with the most kills, as the directory cards do', () => {
+    expect(raidProgressLine({ raid: "Onyxia's Lair", down: 1, total: 1 })).toBe("Onyxia's Lair 1/1");
+    expect(raidProgressLine({ raid: "Onyxia's Lair", down: 0, total: 1 })).toBe('No boss down this tier yet');
+    expect(
+      raidProgress([
+        { zone: "Onyxia's Lair", kills: 1 },
+        { zone: 'Barrow Deeps', kills: 2 },
+        { zone: 'Barrow Deeps', kills: 1 },
+        { zone: 'Barrow Deeps', kills: 0 },
+      ]),
+    ).toEqual({ raid: 'Barrow Deeps', down: 2, total: 3 });
+    expect(raidProgress([{ zone: "Onyxia's Lair", kills: 0 }])).toEqual({
+      raid: "Onyxia's Lair",
+      down: 0,
+      total: 1,
+    });
+    expect(raidProgress([])).toBeNull();
   });
 
   it('sums the public read into the tier counts', () => {
@@ -66,10 +77,15 @@ describe('the cards', () => {
   it('reads the Last raid line from the best source and never claims nothing is down without one', () => {
     const counts = { killed: 1, pulls: 45 };
     expect(
-      lastRaidProgressLine({ named: 1, names: ['Onyxia'] }, { down: 0, named_encounters: 1 }, counts),
-    ).toBe('1 of 1 named bosses down: Onyxia.');
-    expect(lastRaidProgressLine(null, { down: 1, named_encounters: 2 }, counts)).toBe(
-      '1 of 2 named bosses down.',
+      lastRaidProgressLine(
+        { raid: "Onyxia's Lair", down: 1, total: 1 },
+        { down: 0, named_encounters: 1 },
+        counts,
+      ),
+    ).toBe("Onyxia's Lair 1/1");
+    expect(lastRaidProgressLine(null, { down: 1, named_encounters: 2 }, counts)).toBe('1/2 bosses down');
+    expect(lastRaidProgressLine(null, { down: 0, named_encounters: 2 }, counts)).toBe(
+      'No boss down this tier yet',
     );
     expect(lastRaidProgressLine(null, undefined, counts)).toBe('1 boss down · 45 pulls');
     expect(lastRaidProgressLine(null, undefined, { killed: 0, pulls: 0 })).toBe('');
@@ -80,14 +96,6 @@ describe('the cards', () => {
     expect(showsWeekOne('officer', undefined)).toBe(true);
     expect(showsWeekOne('member', { pulls_total: 3 })).toBe(false);
     expect(showsWeekOne('public', { pulls_total: 0 })).toBe(false);
-  });
-
-  it('names only the encounters killed: one pulled and never downed reads as none down', () => {
-    expect(downEncounterNames([{ name: 'Onyxia', kills: 0 }])).toEqual([]);
-    expect(bossesDownLine(downEncounterNames([{ name: 'Onyxia', kills: 0 }]), 1)).toBe(
-      'No boss down this tier yet.',
-    );
-    expect(downEncounterNames([{ name: 'Onyxia', kills: 2 }])).toEqual(['Onyxia']);
   });
 
   it('counts raiders with the plural helper and leaves zero clauses out', () => {

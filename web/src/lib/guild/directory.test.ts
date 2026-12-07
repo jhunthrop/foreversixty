@@ -15,12 +15,12 @@ import {
   hasFilters,
   languageName,
   playStyleLabel,
-  progressLine,
   scheduleLine,
   supportedBy,
   wantedChips,
   type DirectoryFilters,
 } from './directory';
+import { progressLine } from './progress-line';
 
 const SOME: DirectoryFilters = {
   ...EMPTY_FILTERS,
@@ -120,8 +120,9 @@ describe('card words', () => {
   });
 
   it('shows progress after the first kill only', () => {
-    expect(progressLine(3, 10)).toBe('3/10 bosses down');
-    expect(progressLine(0, 10)).toBe('');
+    expect(progressLine("Onyxia's Lair", 1, 1)).toBe("Onyxia's Lair 1/1");
+    expect(progressLine('', 3, 10)).toBe('3/10 bosses down');
+    expect(progressLine("Onyxia's Lair", 0, 1)).toBe('');
   });
 
   it('never names a play style after the Hardcore ruleset, and offers no GDKP', () => {

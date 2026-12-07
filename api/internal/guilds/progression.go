@@ -196,15 +196,29 @@ func (s *Store) tierDown(ctx context.Context, guildID int64, counted string) (in
 	return down[guildID], nil
 }
 
-// tiersDown is tierDown for many guilds in one read (the recruiting directory's cards); a guild
-// with no kill is absent from the map.
+// tiersDown is tierDown for many guilds in one read; a guild with no kill is absent from the map.
 func (s *Store) tiersDown(ctx context.Context, guildIDs []int64, counted string) (map[int64]int, error) {
-	out := map[int64]int{}
+	killed, err := s.tiersKilled(ctx, guildIDs, counted)
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[int64]int, len(killed))
+	for id, encounters := range killed {
+		out[id] = len(encounters)
+	}
+	return out, nil
+}
+
+// tiersKilled is each guild's killed table encounters in the reports counted selects (the
+// recruiting directory's cards name the raid from them, ProgressIn); a guild with no kill is
+// absent from the map.
+func (s *Store) tiersKilled(ctx context.Context, guildIDs []int64, counted string) (map[int64][]int64, error) {
+	out := map[int64][]int64{}
 	if len(guildIDs) == 0 {
 		return out, nil
 	}
 	rows, err := s.Pool.Query(ctx, `
-		select r.guild_id, count(distinct f.encounter_id) from fights f join reports r on r.id = f.report_id
+		select r.guild_id, array_agg(distinct f.encounter_id) from fights f join reports r on r.id = f.report_id
 		where r.guild_id = any($1) and f.kill and f.encounter_id = any($2) and `+counted+`
 		group by r.guild_id`, guildIDs, allLoot.encounters)
 	if err != nil {
@@ -213,11 +227,11 @@ func (s *Store) tiersDown(ctx context.Context, guildIDs []int64, counted string)
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
-		var down int
-		if err := rows.Scan(&id, &down); err != nil {
+		var encounters []int64
+		if err := rows.Scan(&id, &encounters); err != nil {
 			return nil, fmt.Errorf("guilds: tier down: %w", err)
 		}
-		out[id] = down
+		out[id] = encounters
 	}
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("guilds: tier down: %w", err)

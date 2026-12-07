@@ -70,8 +70,8 @@ func TestDirectoryRanksByLevelThenMatchThenRecency(t *testing.T) {
 	if len(top.ScheduleLocal) != 1 || top.ScheduleLocal[0] != (RecruitSlot{Day: 5, Start: "19:30", End: "22:00"}) || !top.Matched {
 		t.Fatalf("local schedule = %+v", top)
 	}
-	if top.BossesTotal != len(lootBosses) || top.BossesDown != 0 {
-		t.Fatalf("progress = %d/%d", top.BossesDown, top.BossesTotal)
+	if want := ProgressIn(nil); top.BossesRaid != want.Raid || top.BossesTotal != want.Total || top.BossesDown != 0 {
+		t.Fatalf("progress = %s %d/%d", top.BossesRaid, top.BossesDown, top.BossesTotal)
 	}
 	if d.Guilds[2].Matched {
 		t.Fatal("a guild with no schedule reads as matched")

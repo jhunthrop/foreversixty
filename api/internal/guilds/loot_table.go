@@ -21,10 +21,6 @@ type lootBoss struct {
 // lootBosses is every table boss, raid by raid in the table's order.
 var lootBosses = buildLootBosses(firstTierRaids)
 
-// FirstTierBossCount is how many bosses the first tier holds: the "of N"
-// in every progress line.
-func FirstTierBossCount() int { return len(lootBosses) }
-
 // lootTable is every drop of every table boss, in the table's order.
 var lootTable = flattenLoot(lootBosses)
 

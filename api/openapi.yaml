@@ -6070,9 +6070,9 @@ components:
         A directory row: the legacy RecruitingGuild fields with their meaning (faction "" when
         unknown, needs "" with no spec or role asked), then the card. schedule_local is the
         weekly schedule in the viewer's tz. header_url is set from level I only. reply_hours is the
-        median reply time over 90 days (null under three answers); bosses_down of bosses_total is
-        the tier's progress from public reports, as the link preview counts it.
-      required: [guild_id, name, faction, schedule, needs, crest_url, reply_hours, region, ruleset, level, supporters, play_style, loot, language, schedule_local, schedule_matched, pitch, wanted, members, path, header_url, updated_at, bosses_down, bosses_total]
+        median reply time over 90 days (null under three answers); bosses_raid, bosses_down and bosses_total are
+        the progress in the first-tier raid the guild has the most kills in, from public reports.
+      required: [guild_id, name, faction, schedule, needs, crest_url, reply_hours, region, ruleset, level, supporters, play_style, loot, language, schedule_local, schedule_matched, pitch, wanted, members, path, header_url, updated_at, bosses_raid, bosses_down, bosses_total]
       properties:
         guild_id: { type: integer, format: int64 }
         name: { type: string }
@@ -6096,6 +6096,7 @@ components:
         header_url: { type: [string, "null"] }
         updated_at: { type: [string, "null"], format: date-time }
         reply_hours: { type: [integer, "null"] }
+        bosses_raid: { type: string }
         bosses_down: { type: integer, minimum: 0 }
         bosses_total: { type: integer, minimum: 0 }
     RecruitingGuilds:

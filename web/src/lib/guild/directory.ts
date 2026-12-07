@@ -119,7 +119,8 @@ export interface DirectoryGuild {
   updated_at: string | null;
   /** The usual reply time in hours (lib/guild/reply-speed.ts); null under three answers. */
   reply_hours: number | null;
-  /** The tier's progress from public reports, as the link preview counts it. */
+  /** The progress in the first-tier raid the guild has the most kills in, from public reports. */
+  bosses_raid: string;
   bosses_down: number;
   bosses_total: number;
 }
@@ -314,11 +315,6 @@ export function wantedChips(wanted: readonly RecruitWanted[]): WantedChip[] {
     label: w.spec_name ?? classDisplayName(w.class),
     note: w.note,
   }));
-}
-
-/** "3/10 bosses down"; "" before the first kill or without a tier. */
-export function progressLine(down: number, total: number): string {
-  return down > 0 && total > 0 ? `${down}/${total} bosses down` : '';
 }
 
 /** The words after the count: "guilds recruiting, best fit first", or with any filter set

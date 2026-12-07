@@ -141,7 +141,7 @@ function enchantsRow(item: ChecklistItem): ChecklistRow {
       key: item.key,
       tone: 'ok',
       title: 'Enchants',
-      sub: 'Every slot that takes one is enchanted.',
+      sub: '',
       fix: null,
     };
   const missing = item.missing_slots ?? [];

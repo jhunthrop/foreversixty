@@ -10,6 +10,8 @@ import { possessive } from '../possessive';
 export const guildLastRaidCopy = {
   title: 'Last raid',
   empty: 'No raid logged yet.',
+  /** The label before the guild's progress line under the night. */
+  progress: 'Progress',
   /** The one action that fills it: the companion uploads the night's log. */
   emptyAction: { label: 'Get the companion', href: '/setup' },
 } as const;
@@ -355,7 +357,10 @@ export const guildLandingCopy = {
   topHeading: 'Top guilds',
   /** The rail's officer section (web layout spec 2026-11-05 §6.1): its heading and its one line. */
   runHeading: 'Run a guild?',
-  officerLine: 'Sign in and import your character, then open the guild page and choose Claim this guild.',
+  officerLine: (signedIn: boolean): string =>
+    signedIn
+      ? "Open your guild's page and choose Claim this guild."
+      : 'Sign in and import your character, then open the guild page and choose Claim this guild.',
   /** In the officer section's place for a player who already holds a claim (guild loop round 3). */
   heldHeading: 'Your claim',
   holdsClaim: (guildName: string): string => `You hold ${possessive(guildName)} claim.`,

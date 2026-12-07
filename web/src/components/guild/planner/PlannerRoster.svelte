@@ -15,7 +15,7 @@
   import type { PlannerFacts } from '../../../lib/guild/planner-facts';
   import PlannerRow from './PlannerRow.svelte';
   import AttendanceStrip from '../dense/AttendanceStrip.svelte';
-  import { PLANNER_FACT_COLUMNS, PLANNER_FACT_HEADS } from './planner-columns';
+  import { plannerFactColumns, plannerFactHeads } from './planner-columns';
 
   let {
     raid,
@@ -54,6 +54,8 @@
   }
   /** The last-nights strip has data for someone; without it its column head stays blank. */
   const nightsKnown = $derived(facts !== null && [...facts.values()].some((f) => f.cells !== null));
+  /** Some row has a readiness read; without one the Ready column is left out. */
+  const readyKnown = $derived(facts !== null && [...facts.values()].some((f) => f.short !== null));
 </script>
 
 <div class={closed ? 'opacity-60' : undefined} data-testid="raid-roster">
@@ -64,8 +66,12 @@
       {#if facts !== null}
         <div class="hidden items-center justify-between gap-4 pt-1 lg:flex">
           {#if nightsKnown}<AttendanceStrip legend />{:else}<span></span>{/if}
-          <span class="{PLANNER_FACT_COLUMNS} text-label text-muted grid font-bold" aria-hidden="true">
-            {#each PLANNER_FACT_HEADS as head, i (head)}<span>{i === 0 && !nightsKnown ? '' : head}</span
+          <span
+            class="{plannerFactColumns(readyKnown)} text-label text-muted grid font-bold"
+            aria-hidden="true"
+          >
+            {#each plannerFactHeads(readyKnown) as head, i (head)}<span
+                >{i === 0 && !nightsKnown ? '' : head}</span
               >{/each}
           </span>
         </div>
@@ -91,6 +97,7 @@
                   busy={busyKey === row.character_key}
                   refusal={line?.control === `roster:${row.character_key}` ? line.message : null}
                   facts={facts?.get(row.character_key) ?? null}
+                  {readyKnown}
                   stateNamed={group.id === row.state}
                   onSetState={setState}
                 />

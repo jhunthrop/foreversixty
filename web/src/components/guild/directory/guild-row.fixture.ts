@@ -25,6 +25,7 @@ export function guildRow(over: Partial<DirectoryGuild> = {}): DirectoryGuild {
     header_url: null,
     updated_at: null,
     reply_hours: null,
+    bosses_raid: "Onyxia's Lair",
     bosses_down: 0,
     bosses_total: 10,
     ...over,
