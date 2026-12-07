@@ -2,10 +2,10 @@
   "notes": "Per-spec leveling reservations (sim-accuracy round 10). Below 60 a band's talent build is the guide's level-60 build cut down by the top-row-down walk (sim/leveling LadderTalentString). A spec listed here takes these ranks of its own tree first, in order, each once the build can legally hold it and never past the guide's own rank for that talent, then walks as before; so the ladder only ever adds points and its level-60 build is the guide's. A row is adopted only where the band builds it makes beat the plain walk's beyond error at seeds 1 and 50001 (10,000 iterations, the band's own heal profile, both factions), keep every talent the engine models only by a probe as zero, drop nothing the rotation casts and lose at no band. The evidence is in design/reviews/2026-11-03-sim-audit-round10/healprofile.md and design/reviews/2026-11-03-sim-audit-round11/healprofile.md. sim/leveling embeds a copy (make ladder-first-sync); TestEmbeddedLadderFirstMatchesCurated holds it to this file. An order-only row (owner, 2026-11-04) moves no published band: where the bands tie, real leveling play decides the order, and its reason says why in one line.",
   "specs": {
     "druid-balance": {
-      "reason": "After Moonkin Form, Heart of the Wild 42 to 46, Naturalist (2% damage a point) 47 to 51 and Reflection 52 to 54 before Nature's Focus, which only saves casts from pushback on a target that never hits you; Subtlety (threat) last. Gains at every level 42 to 58 (sim-accuracy round 29, walks-dps lane; bare band gear, 10,000 iterations, seeds 1 and 50001, design/reviews/2026-11-07-sim-audit-round29/walksdps.md).",
+      "reason": "After Moonkin Form and the last point of Genesis, Heart of the Wild 42 to 46, Naturalist (2% damage a point) 47 to 51 and Reflection 52 to 54 before Nature's Focus, which only saves casts from pushback on a target that never hits you; Subtlety (threat) last. Gains at every level 42 to 58 (sim-accuracy round 29, walks-dps lane; bare band gear, 10,000 iterations, seeds 1 and 50001, design/reviews/2026-11-07-sim-audit-round29/walksdps.md). Client 1.60.1.71309 removed Moonfury: Eclipse fills and Genesis takes its fourth point before Moonkin Form at 40, its fifth at 41.",
       "first": [
         {
-          "talent": "Improved Wrath",
+          "talent": "Starlight Wrath",
           "rank": 5
         },
         {
@@ -17,7 +17,7 @@
           "rank": 3
         },
         {
-          "talent": "Improved Moonfire",
+          "talent": "Moon and Stars",
           "rank": 2
         },
         {
@@ -50,10 +50,10 @@
         },
         {
           "talent": "Eclipse",
-          "rank": 1
+          "rank": 3
         },
         {
-          "talent": "Moonfury",
+          "talent": "Genesis",
           "rank": 4
         },
         {
@@ -61,7 +61,7 @@
           "rank": 1
         },
         {
-          "talent": "Moonfury",
+          "talent": "Genesis",
           "rank": 5
         },
         {
