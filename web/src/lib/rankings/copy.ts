@@ -40,8 +40,9 @@ export const homeTopGuildsCopy = {
   bosses: (count: number): string => `${count} ${count === 1 ? 'boss' : 'bosses'}`,
   /** The guild landing's figure: "1 boss down". */
   bossesDown: (count: number): string => `${count} ${count === 1 ? 'boss' : 'bosses'} down`,
-  /** The guild landing's row line after where the guild lives: its newest kill. */
-  lastKill: (day: string): string => `last kill ${day}`,
+  /** The guild landing's row line after where the guild lives: its first kill, the date the
+   *  progress board breaks ties on (rankings/guilds.go, min(fought_at)). */
+  firstKill: (day: string): string => `first kill ${day}`,
 } as const;
 
 /** Spec 2026-09-25 §6: every ranking board's own empty state, character or guild: what is

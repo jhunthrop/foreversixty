@@ -64,7 +64,7 @@
   <div role="group" aria-label={label} data-testid="home-top-guilds">
     {#each rows as row (`${row.rank}-${row.guild.region}-${row.guild.ruleset}-${row.guild.name}`)}
       {@const where = `${row.guild.region.toUpperCase()} ${rulesetLabel(row.guild.ruleset)}`}
-      {@const killed = homeTopGuildsCopy.lastKill(weekdayDayMonth(new Date(row.fought_at), viewerTimezone))}
+      {@const killed = homeTopGuildsCopy.firstKill(weekdayDayMonth(new Date(row.fought_at), viewerTimezone))}
       <Row
         title={row.guild.name}
         rank={String(row.rank)}
