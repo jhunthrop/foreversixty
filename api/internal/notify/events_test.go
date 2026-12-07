@@ -118,7 +118,8 @@ func TestDiscordSinkIgnoresOtherKindsAndOtherAccounts(t *testing.T) {
 
 func TestSimAndUploadEventsReadPlainly(t *testing.T) {
 	sim := SimFinishedEvent("https://foreversixty.gg", sampleSim(4))
-	if sim.Title != "Kraggor's Fury Warrior sim finished" || sim.Body != "1,235 DPS · BiS check" || sim.Link != "https://foreversixty.gg/sim/sim-1" {
+	// The title names the character alone; the spec leads the body (top bar spec, section 9 item 7).
+	if sim.Title != "Kraggor's sim finished" || sim.Body != "Fury Warrior · 1,235 DPS · BiS check" || sim.Link != "https://foreversixty.gg/sim/sim-1" {
 		t.Fatalf("sim %+v", sim)
 	}
 	if sim.DedupeKey != "sim.finished:sim-1" || sim.Audience.UserIDs[0] != 4 {
@@ -135,15 +136,27 @@ func TestSimAndUploadEventsReadPlainly(t *testing.T) {
 		t.Fatalf("zone twice: %q", e.Body)
 	}
 	named := SimFinished{UserID: 1, SimID: "s", Character: `**Bold**`, Spec: "nope"}
-	if e := SimFinishedEvent("", named); e.Title != "Your sim finished" {
+	if e := SimFinishedEvent("", named); e.Title != "**Bold**'s sim finished" || e.Body != "0 DPS" {
 		t.Fatalf("unknown spec %+v", e)
 	}
-	if sim.Figure == nil || *sim.Figure != sampleSim(4).DPS || sim.ActivityBody == nil || *sim.ActivityBody != "" {
+	laser := sampleSim(4)
+	laser.Character = "Frickin Laserbeams"
+	if e := SimFinishedEvent("", laser); e.Title != "Frickin Laserbeams' sim finished" {
+		t.Fatalf("possessive %q", e.Title)
+	}
+	unnamed := sampleSim(4)
+	unnamed.Character = ""
+	if e := SimFinishedEvent("", unnamed); e.Title != "Your sim finished" || !strings.HasPrefix(e.Body, "Fury Warrior · ") {
+		t.Fatalf("unnamed %+v", e)
+	}
+	// The Activity row draws the DPS itself: its body is the spec alone.
+	if sim.Figure == nil || *sim.Figure != sampleSim(4).DPS || sim.ActivityBody == nil || *sim.ActivityBody != "Fury Warrior" {
 		t.Fatalf("sim figure %v, activity body %v", sim.Figure, sim.ActivityBody)
 	}
 	headlined := sampleSim(4)
 	headlined.Headline = "Gear is your biggest gain"
-	if e := SimFinishedEvent("", headlined); e.Body != "Gear is your biggest gain" || *e.ActivityBody != "Gear is your biggest gain" {
+	if e := SimFinishedEvent("", headlined); e.Body != "Fury Warrior · Gear is your biggest gain" ||
+		*e.ActivityBody != "Fury Warrior · Gear is your biggest gain" {
 		t.Fatalf("headlined %+v", e)
 	}
 	if e := SimFinishedEvent("", named); e.Figure != nil {

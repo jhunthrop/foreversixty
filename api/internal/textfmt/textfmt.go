@@ -179,3 +179,15 @@ func RaidClock(t time.Time, loc *time.Location) string {
 func RaidWhen(t time.Time, loc *time.Location) string {
 	return RaidDay(t, loc) + ", " + RaidClock(t, loc)
 }
+
+// Possessive is name owning something, the house rule: a name ending in s takes an apostrophe
+// alone ("Frickin Laserbeams'"), any other name 's ("Gorvash's"). Empty stays empty.
+func Possessive(name string) string {
+	switch {
+	case name == "":
+		return ""
+	case strings.HasSuffix(name, "s") || strings.HasSuffix(name, "S"):
+		return name + "'"
+	}
+	return name + "'s"
+}

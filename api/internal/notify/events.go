@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strings"
 
 	"github.com/jhunthrop/foreversixty/api/internal/copygen"
@@ -77,40 +78,56 @@ func (p *EventProducer) UploadParsed(ctx context.Context, e UploadParsed) {
 
 // pushPairBody joins two parts of a push body: a log's zone and its fights line, a run's DPS
 // and its name.
-const pushPairBody = "%s · %s"
+const pushPairBody = "%s" + pushPairSeparator + "%s"
 
-// SimFinishedEvent is the run as an event: plain text for push, the fact for Discord. Push and
-// the webhook embed word the run with the same keys (embedCopy).
+// simOwnerTitle is sim.finished's title for a named run: the character's possessive ("Frickin
+// Laserbeams' sim finished"); the spec leads the body (top bar spec, section 9 item 7).
+const simOwnerTitle = "%s sim finished"
+
+// SimFinishedEvent is the run as an event: plain text for push, the fact for Discord. The title
+// names the character (else addresses the member); the body leads with the spec, then the DPS
+// and the run's name, or its headline. The Activity row draws the DPS itself (Figure), so its
+// body keeps the spec and the headline.
 func SimFinishedEvent(publicBaseURL string, e SimFinished) events.Event {
 	title := embedCopy.SimTitleNoSpec
+	if name := collapse(e.Character); name != "" {
+		title = fmt.Sprintf(simOwnerTitle, textfmt.Possessive(name))
+	}
+	var lead []string
 	if spec, ok := specs.ByKey[e.Spec]; ok {
-		label := spec.FullName
-		title = copygen.Fill(embedCopy.SimTitle, "{spec}", label)
-		if name := collapse(e.Character); name != "" {
-			title = copygen.Fill(embedCopy.SimTitleNamed, "{name}", name, "{spec}", label)
-		}
+		lead = append(lead, spec.FullName)
 	}
-	body := copygen.Fill(embedCopy.SimResultDPS, "{dps}", textfmt.Grouped(e.DPS))
+	result := []string{copygen.Fill(embedCopy.SimResultDPS, "{dps}", textfmt.Grouped(e.DPS))}
 	if run := collapse(e.Title); run != "" {
-		body = fmt.Sprintf(pushPairBody, body, run)
+		result = append(result, run)
 	}
-	if headline := collapse(e.Headline); headline != "" {
-		body = headline
+	headline := collapse(e.Headline)
+	if headline != "" {
+		result = []string{headline}
 	}
 	out := events.Event{
 		Kind: events.SimFinished, Audience: events.Users(e.UserID), DedupeKey: "sim.finished:" + e.SimID,
-		Title: title, Body: body, Link: absoluteURL(publicBaseURL, simPathPrefix+e.SimID), Icon: events.IconSim,
-		Data: map[string]string{"sim_id": e.SimID}, Source: e,
+		Title: title, Body: joinPair(append(slices.Clone(lead), result...)), Link: absoluteURL(publicBaseURL, simPathPrefix+e.SimID),
+		Icon: events.IconSim, Data: map[string]string{"sim_id": e.SimID}, Source: e,
 	}
 	if e.DPS > 0 {
 		dps := e.DPS
 		out.Figure = &dps
-		// The Activity row draws the DPS itself: it keeps the headline alone.
-		headline := collapse(e.Headline)
-		out.ActivityBody = &headline
+		activity := lead
+		if headline != "" {
+			activity = append(slices.Clone(lead), headline)
+		}
+		body := joinPair(activity)
+		out.ActivityBody = &body
 	}
 	return out
 }
+
+// joinPair joins a push body's parts with the pair separator (pushPairBody's).
+func joinPair(parts []string) string { return strings.Join(parts, pushPairSeparator) }
+
+// pushPairSeparator is pushPairBody's separator.
+const pushPairSeparator = " · "
 
 // UploadParsedEvent is the parsed upload as an event to its owner.
 func UploadParsedEvent(publicBaseURL string, e UploadParsed) events.Event {
