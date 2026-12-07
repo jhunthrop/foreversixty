@@ -51,7 +51,10 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   {
     id: 'guilds',
     label: 'Guilds',
-    doors: [door('Recruiting guilds', '/guild', 'guild')],
+    doors: [
+      door('Recruiting guilds', '/guild', 'guild'),
+      door('Looking for guild', '/looking-for-guild', 'search'),
+    ],
   },
 ];
 
@@ -64,7 +67,8 @@ export const NAV_FOOTER: readonly NavDoor[] = [
 ];
 
 /** The viewer's guild's sub-pages under its name in the nav. Support joins in plan 3. */
-export type GuildPageId = 'overview' | 'raids' | 'roster' | 'applications' | 'loot' | 'readiness' | 'settings';
+export type GuildPageId =
+  'overview' | 'raids' | 'roster' | 'applications' | 'loot' | 'readiness' | 'settings';
 
 export interface GuildPage {
   readonly id: GuildPageId;

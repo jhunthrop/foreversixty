@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  GUILD_PAGES,
-  NAV_FOOTER,
-  NAV_SECTIONS,
-  SETUP_NAV_ITEM,
-  guildPageHref,
-  isCurrent,
-} from './nav';
+import { GUILD_PAGES, NAV_FOOTER, NAV_SECTIONS, SETUP_NAV_ITEM, guildPageHref, isCurrent } from './nav';
 import { UI_ICONS } from './ui/ui-icons';
 
 const pairs = (doors: readonly { label: string; href: string }[]) => doors.map((d) => [d.label, d.href]);
@@ -32,7 +25,10 @@ describe('side nav model', () => {
       ['Your reports', '/reports'],
       ['Rankings', '/rankings'],
     ]);
-    expect(pairs(guilds.doors)).toEqual([['Recruiting guilds', '/guild']]);
+    expect(pairs(guilds.doors)).toEqual([
+      ['Recruiting guilds', '/guild'],
+      ['Looking for guild', '/looking-for-guild'],
+    ]);
     expect(pairs(NAV_FOOTER)).toEqual([
       ['Get set up', '/setup'],
       ['Account', '/account'],

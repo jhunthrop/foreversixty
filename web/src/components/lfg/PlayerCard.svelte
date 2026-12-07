@@ -1,0 +1,136 @@
+<!-- web/src/components/lfg/PlayerCard.svelte -->
+<!-- One player looking for a guild (design/mocks/leftnav, Looking for guild, without the live
+     marker): the class crest, the name in class colour linking to the character page, spec,
+     class and level; faction, realm type and play style; the week they can raid in the viewer's
+     clock beside a Looking tag; their note; when they last updated. An officer of a recruiting
+     guild gets "Invite to apply" (the guild picked when they run several); no one else sees it. -->
+<script lang="ts">
+  import { rulesetLabel } from '../../lib/characters';
+  import { languageName, playStyleLabel, scheduleLine } from '../../lib/guild/directory';
+  import { GuildApiError } from '../../lib/guild/api';
+  import { ROLE_LABELS, activeLine, inviteRefusal, type InviteGuild, type LfgPlayer } from '../../lib/lfg';
+  import { SPEC_BY_KEY } from '../../lib/sim/specs';
+  import { classDisplayName } from '../../lib/sim/spec-label';
+  import { PLATE_SURFACE, classColor } from '../../lib/ui/primitives';
+  import Button from '../ui/Button.svelte';
+  import Crest from '../ui/Crest.svelte';
+  import Divided from '../ui/Divided.svelte';
+  import Select from '../ui/Select.svelte';
+  import Tag from '../ui/Tag.svelte';
+  import WeekStrip from '../ui/WeekStrip.svelte';
+
+  let {
+    player,
+    inviteFrom = [],
+    onInvite,
+    now = new Date(),
+  }: {
+    player: LfgPlayer;
+    /** The viewer's recruiting guilds as an officer; the invite shows only with one. */
+    inviteFrom?: InviteGuild[];
+    onInvite?: (guildId: number, characterKey: string) => Promise<unknown>;
+    now?: Date;
+  } = $props();
+
+  const c = $derived(player.character);
+  const specName = $derived(c.spec === null ? null : (SPEC_BY_KEY[c.spec]?.name ?? null));
+  const who = $derived(
+    [
+      `${specName === null ? '' : `${specName} `}${classDisplayName(c.class)}`,
+      c.level === null ? null : `Level ${c.level}`,
+      ROLE_LABELS[player.role],
+    ]
+      .filter((p): p is string => p !== null)
+      .join(' · '),
+  );
+  const facts = $derived(
+    [
+      c.faction === 'alliance' ? 'Alliance' : c.faction === 'horde' ? 'Horde' : null,
+      `${c.region.toUpperCase()} ${rulesetLabel(c.ruleset)}`,
+      playStyleLabel(player.play_style),
+      languageName(player.language),
+      c.item_level === null ? null : `Item level ${c.item_level}`,
+    ].filter((f): f is string => f !== null),
+  );
+  const when = $derived(scheduleLine(player.availability_local));
+  const days = $derived(player.availability_local.map((s) => s.day));
+
+  let guildId = $state('');
+  let status = $state<'idle' | 'sending' | 'sent'>('idle');
+  let line = $state<string | null>(null);
+  const picked = $derived(guildId === '' ? (inviteFrom[0]?.guild_id ?? 0) : Number(guildId));
+
+  async function invite(): Promise<void> {
+    if (onInvite === undefined || picked === 0) return;
+    status = 'sending';
+    line = null;
+    try {
+      await onInvite(picked, c.key);
+      status = 'sent';
+      line = 'Invite sent. They hear about it in the app and on Discord.';
+    } catch (error) {
+      status = 'idle';
+      line = inviteRefusal(error instanceof GuildApiError ? error.code : '');
+    }
+  }
+</script>
+
+<article class="{PLATE_SURFACE} flex flex-col" data-testid="player-card">
+  <div class="flex items-center gap-3 px-4 pt-4 pb-2">
+    <Crest cls={c.class} size={48} />
+    <div class="min-w-0">
+      <a
+        class="font-title block truncate text-[18px] leading-[22px] hover:underline"
+        style={`color: ${classColor(c.class)}`}
+        href={c.path}
+        data-testid="player-card-name">{c.name}</a
+      >
+      <div class="text-muted mt-0.5 text-[13px] leading-[18px]">{who}</div>
+    </div>
+  </div>
+  <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 px-4 text-[13.5px]">
+    {#each facts as fact (fact)}<span>{fact}</span>{/each}
+  </div>
+  <div class="flex items-end justify-between gap-2.5 px-4 py-3">
+    <WeekStrip {days} label={when === '' ? 'No raid days set' : `Can raid ${when}`} />
+    <Tag tone="success">Looking</Tag>
+  </div>
+  {#if when !== ''}
+    <div class="text-text px-4 pb-2 text-[13px]" data-testid="player-card-when">Can raid {when}</div>
+  {/if}
+  {#if player.note !== ''}
+    <p class="text-text px-4 pb-3 text-[13.5px] leading-[20px] break-words" data-testid="player-card-note">
+      {player.note}
+    </p>
+  {/if}
+  {#if inviteFrom.length > 0}
+    <div class="flex flex-wrap items-center gap-2.5 px-4 pb-3" data-testid="player-card-invite">
+      {#if inviteFrom.length > 1}
+        <Select
+          id={`invite-guild-${c.key}`}
+          size="compact"
+          label="Invite to"
+          options={inviteFrom.map((g) => ({ value: String(g.guild_id), label: g.name }))}
+          bind:value={guildId}
+        />
+      {/if}
+      <Button
+        tone="primary"
+        size="sm"
+        disabled={status === 'sent'}
+        busy={status === 'sending'}
+        onclick={() => void invite()}
+        testid="player-card-invite-button">{status === 'sent' ? 'Invited' : 'Invite to apply'}</Button
+      >
+      {#if line !== null}<span class="text-muted text-[13px]" role="status">{line}</span>{/if}
+    </div>
+  {/if}
+  <div class="text-muted mt-auto px-4 pb-2.5 text-[13px]">
+    <Divided gap={0}>
+      <div class="flex justify-between gap-2.5">
+        <span>{c.region.toUpperCase()} {rulesetLabel(c.ruleset)}</span>
+        <span>{activeLine(player.updated_at, now)}</span>
+      </div>
+    </Divided>
+  </div>
+</article>
