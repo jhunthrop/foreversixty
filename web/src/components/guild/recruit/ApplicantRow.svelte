@@ -57,10 +57,7 @@
   let threadOpen = $state(false);
 </script>
 
-<div
-  class="border-line-soft border-b last:border-b-0 [&>.ui-row]:border-b-0"
-  data-testid={`guild-application-block-${application.id}`}
->
+<div class="last:border-b-0 [&>.ui-row]:border-b-0" data-testid={`guild-application-block-${application.id}`}>
   <Row
     title={character.name}
     titleTone={classTone(character.class ?? '')}

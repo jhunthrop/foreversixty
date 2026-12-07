@@ -25,6 +25,7 @@
   import LoadError from '../../ui/LoadError.svelte';
   import Notice from '../../ui/Notice.svelte';
   import Page from '../../ui/Page.svelte';
+  import Ruled from '../../ui/Ruled.svelte';
   import Section from '../../ui/Section.svelte';
   import Skeleton from '../../ui/Skeleton.svelte';
   import ApplicantRow from './ApplicantRow.svelte';
@@ -169,18 +170,20 @@
               </span>
               <span class={APPLICANT_ACTIONS}></span>
             </div>
-            {#each split.pending as application (application.id)}
-              <ApplicantRow
-                {gaps}
-                {median}
-                {application}
-                guildId={context.guild.id}
-                busy={p.busyId === application.id}
-                error={p.rowError?.id === application.id ? p.rowError.text : ''}
-                onVote={(vote) => void p.vote(application.id, vote)}
-                onDecide={(decision) => void p.decide(application.id, decision)}
-              />
-            {/each}
+            <Ruled edge="bottom">
+              {#each split.pending as application (application.id)}
+                <ApplicantRow
+                  {gaps}
+                  {median}
+                  {application}
+                  guildId={context.guild.id}
+                  busy={p.busyId === application.id}
+                  error={p.rowError?.id === application.id ? p.rowError.text : ''}
+                  onVote={(vote) => void p.vote(application.id, vote)}
+                  onDecide={(decision) => void p.decide(application.id, decision)}
+                />
+              {/each}
+            </Ruled>
           </div>
         {/if}
       </Section>

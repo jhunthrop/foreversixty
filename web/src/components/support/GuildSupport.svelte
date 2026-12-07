@@ -110,10 +110,7 @@
             <ul class="m-0 list-none px-[18px] py-0" data-testid="support-supporters">
               {#each supporters as s (s.character)}
                 <li
-                  class={[
-                    'flex min-h-[46px] items-center gap-[10px] font-bold',
-                    s.you && 'bg-selected shadow-selected-bar -mx-[18px] px-[18px]',
-                  ]}
+                  class="flex min-h-[46px] items-center gap-[10px] font-bold"
                   data-testid={s.you ? 'support-supporter-you' : undefined}
                 >
                   <span style:color={classColorVar(s.class)}>{s.character}</span>

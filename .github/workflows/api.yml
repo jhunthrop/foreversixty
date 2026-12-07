@@ -264,6 +264,11 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOYER_SA }}
       - uses: google-github-actions/setup-gcloud@v2
+      - name: Free runner disk for the build context
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker system prune -af >/dev/null
+          df -h / | tail -1
       - run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
       - uses: docker/setup-buildx-action@v3
         # Read once, here, from the same two files the engine stage
