@@ -8508,6 +8508,20 @@ paths:
         '422':
           description: "invalid, with the parameter"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/lfg/unsubscribe:
+    get:
+      operationId: unsubscribeMatchEmails
+      summary: The match emails' one-click unsubscribe (no sign-in)
+      description: >-
+        Clears email_matches on every listing of the token's player, then 303 to
+        /looking-for-guild?emails=off on the site. A token that is not one the server issued is
+        400 bad_token.
+      x-authenticated: false
+      parameters:
+        - { name: token, in: query, required: true, schema: { type: string } }
+      responses:
+        '303': { description: "Unsubscribed; to the site" }
+        '400': { description: "bad_token", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/me/lfg:
     get:
       operationId: myLookingForGuild

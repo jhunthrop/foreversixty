@@ -13,10 +13,12 @@ import (
 )
 
 // lfgJobs are Looking for guild's Cloud Run job commands, rows of extraJobs.
-var lfgJobs = []jobCommand{{lfg.RadarJobCommand, runRecruitRadar}}
+var lfgJobs = []jobCommand{{lfg.RadarJobCommand, runRecruitRadar}, {lfg.MatchMailJobCommand, runMatchMail}}
 
 // wireLfg mounts Looking for guild: the directory, the listing editor and the officers' invites,
-// told to players through the events router when there is one.
+// told to players through the events router when there is one, and the match emails' unsubscribe.
 func wireLfg(cfg config.Config, pool *pgxpool.Pool, publisher events.Publisher, deps *server.Deps, log *slog.Logger) {
-	deps.Lfg = &lfg.Service{Store: &lfg.Store{Pool: pool}, Events: publisher, PublicBaseURL: cfg.PublicBaseURL, Log: log}
+	store := &lfg.Store{Pool: pool}
+	deps.Lfg = &lfg.Service{Store: store, Events: publisher, PublicBaseURL: cfg.PublicBaseURL, Log: log}
+	deps.LfgMail = &lfg.MatchMail{Store: store, PublicBaseURL: cfg.PublicBaseURL, APIBaseURL: cfg.APIBaseURL, Log: log}
 }
