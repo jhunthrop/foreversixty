@@ -9,7 +9,7 @@ describe('slot reserves', () => {
     expect(SLOT_RESERVE.drill).toBe('min-h-[144px] md:min-h-[72px]');
     expect(SLOT_RESERVE.thenWhy).toBe('min-h-[120px] md:min-h-[72px]');
     expect(SLOT_RESERVE.well).toBe('min-h-[96px] md:min-h-[48px]');
-    expect(SLOT_RESERVE.chips).toBe('min-h-[94px] md:min-h-[36px]');
+    expect(SLOT_RESERVE.chips).toBe('min-h-[94px] md:min-h-[72px]');
     expect(SLOT_RESERVE.links).toBe('min-h-[80px] md:min-h-[40px]');
   });
   it('reserves only while held', () => {

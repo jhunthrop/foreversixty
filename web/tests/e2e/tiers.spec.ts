@@ -188,7 +188,7 @@ test("tank bars are the least damage taken over the row's own, from zero", async
   expect(await width(last)).toBeCloseTo((100 * least) / expected[last]!.band.metrics!.dtps, 0);
 });
 
-test('tank figures are whole numbers and every column head is one short line beside the rail', async ({
+test('tank figures are whole numbers and every column head is one short line at every desktop width', async ({
   page,
 }) => {
   await page.goto('/tiers/tank');

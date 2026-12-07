@@ -53,9 +53,11 @@
     /** `split` only: below 1024, where main and rail stack, the rail comes first (the tier list's
      *  spec panel above the list on a phone). */
     railFirst?: boolean;
-    /** `split` only: the width main and rail sit side by side from; 1280 for a page whose main
-     *  column needs the room below it (the tier list), stacked and full width under it. */
-    splitFrom?: 1024 | 1280;
+    /** `split` only: the width main and rail sit side by side from; 1280 or 1760 for a page whose
+     *  main column needs the room below it, stacked and full width under it (the tier list's
+     *  three-figure tank row needs about 780 px, more than main holds beside the side nav and the
+     *  rail below 1760). */
+    splitFrom?: 1024 | 1280 | 1760;
     /** `reading` only, a document (the changelog, the content pages): the width the contents rail
      *  shows from (1760, 1024), or 0 for never, with the document's section gap above it. The
      *  guides leave it out (the rail from 1760 under their plate). */
@@ -136,6 +138,14 @@
       grid-template-columns: minmax(0, 1fr);
     }
     .ui-page[data-split-from='1280'] > .ui-page-rail[data-first='true'] {
+      order: -1;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1759px) {
+    .ui-page[data-layout='split'][data-split-from='1760'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ui-page[data-split-from='1760'] > .ui-page-rail[data-first='true'] {
       order: -1;
     }
   }

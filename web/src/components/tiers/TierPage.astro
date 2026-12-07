@@ -4,7 +4,8 @@
 // 2026-10-09-tier-list.md's). /tiers, /tiers/tank and /tiers/healer render this with a different
 // role. The title band (title, the fight's facts, the role and faction tabs), then a split page:
 // per faction the one Plate holding a compact RankList (S to D on the damage list), and the spec
-// panel in the rail (first on a phone). Both factions are in the HTML and an inline pre-paint
+// panel in the rail from 1760, stacked above the list below it (the tank row needs the column's
+// full width beside the side nav). Both factions are in the HTML and an inline pre-paint
 // script picks the one the URL (or the current character) asks for, so there is no island above
 // the fold; the only client work after paint is the faction choice and the spec panel.
 import Base from '../../layouts/Base.astro';
@@ -119,7 +120,7 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
     if (faction === 'horde') document.documentElement.setAttribute(attribute, 'horde');
   </script>
   <main id="main" tabindex="-1" class="tier-page" data-testid="tier-page" data-role={role}>
-    <Page layout="split" railFirst splitFrom={1280} testid="tier-body">
+    <Page layout="split" railFirst splitFrom={1760} testid="tier-body">
       <PageHeader
         slot="header"
         title={tiersCopy.title}
