@@ -230,7 +230,7 @@
     }
     .ui-page-rail[data-sticky='true'] {
       position: sticky;
-      top: calc(var(--bar-h) + 20px);
+      top: calc(var(--top-h, 0px) + var(--bar-h) + 20px);
     }
     .ui-page[data-layout='overview'] > .ui-page-main > :global([data-span='8']) {
       grid-column: span 8;
@@ -259,7 +259,7 @@
     .ui-page[data-toc-from='1024'] > .ui-page-toc {
       display: block;
       position: sticky;
-      top: 24px;
+      top: calc(var(--top-h, 0px) + 24px);
     }
   }
   @media (min-width: 1760px) {
@@ -278,7 +278,7 @@
     .ui-page-toc {
       display: block;
       position: sticky;
-      top: calc(var(--bar-h) + 20px);
+      top: calc(var(--top-h, 0px) + var(--bar-h) + 20px);
     }
   }
 </style>

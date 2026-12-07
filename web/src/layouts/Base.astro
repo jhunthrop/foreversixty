@@ -27,7 +27,7 @@ import { MOBILE_UA } from '../lib/setup/visitor-platform';
 import type { BandArt } from '../lib/ui/primitives';
 import '../styles/global.css';
 import SideNav from '../components/shell/SideNav.astro';
-import PhoneBar from '../components/shell/PhoneBar.astro';
+import TopBar from '../components/shell/TopBar.astro';
 import NavGuild from '../components/shell/NavGuild.svelte';
 import Footer from '../components/Footer.astro';
 import CharacterSelector from '../components/nav/CharacterSelector.svelte';
@@ -314,21 +314,23 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
     >
       Skip to content
     </a>
-    {/* The left-nav shell (plan 2026-12-06-left-nav-shell.md, styles/shell.css): the side nav and
-        the page column. The band starts at the top of the page column (ui/PageHeader continues
-        it), the page body sits in the one page frame (.page-column) and the footer ends the
-        column. Below 1024 the phone bar leads the column and its Menu opens the nav as a sheet. */}
+    {/* The shell (plan 2026-12-06-left-nav-shell.md, top bar spec 2026-12-07-top-bar.md,
+        styles/shell.css): the side nav ("where") and the page column, which the top bar ("what
+        needs me") leads, sticky. The band follows it (ui/PageHeader continues it), the page body
+        sits in the one page frame (.page-column) and the footer ends the column. Below 1024 the
+        top bar is the phone bar and its Menu opens the side nav as a drawer. */}
     <div class="app">
       <SideNav path={path}>
-        {/* Every page carries the same character selector (owner 2026-10-04: "it should always
-            be on and always be the same"). The island hydrates after load
-            (src/directives/idle-after-load.ts); until then it is a link the scripts below have
-            already filled from the stored pointer. */}
-        <CharacterSelector client:idle-after-load slot="session" />
         <NavGuild client:idle-after-load slot="guild" />
       </SideNav>
       <div class="shell-page" id={SHELL_PAGE_ID}>
-        <PhoneBar />
+        <TopBar>
+          {/* Every page carries the same character selector (owner 2026-10-04: "it should always
+              be on and always be the same"). The island hydrates after load
+              (src/directives/idle-after-load.ts); until then it is a link the scripts below have
+              already filled from the stored pointer. */}
+          <CharacterSelector client:idle-after-load slot="account" />
+        </TopBar>
         <div class="site-top ui-band" data-art={art}></div>
         {/* A fixed breath above the footer (owner 2026-11-09), whatever the page's last block is. */}
         {/* The API's /b/{id} page wears this shell around its own content: chrome_test.go

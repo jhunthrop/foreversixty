@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GUILD_PAGES, NAV_FOOTER, NAV_SECTIONS, SETUP_NAV_ITEM, guildPageHref, isCurrent } from './nav';
+import { GUILD_PAGES, NAV_SECTIONS, guildPageHref, isCurrent } from './nav';
 import { UI_ICONS } from './ui/ui-icons';
 
 const pairs = (doors: readonly { label: string; href: string }[]) => doors.map((d) => [d.label, d.href]);
@@ -29,24 +29,18 @@ describe('side nav model', () => {
       ['Recruiting guilds', '/guild'],
       ['Looking for guild', '/looking-for-guild'],
     ]);
-    expect(pairs(NAV_FOOTER)).toEqual([
-      ['Get set up', '/setup'],
-      ['Account', '/account'],
-    ]);
-    expect(NAV_FOOTER[0].href).toBe(SETUP_NAV_ITEM.href);
   });
 
   it('gives every door and guild page an icon from the owner set', () => {
     const icons = [
       ...NAV_SECTIONS.flatMap((s) => s.doors.map((d) => d.icon)),
-      ...NAV_FOOTER.map((d) => d.icon),
       ...GUILD_PAGES.map((p) => p.icon),
     ];
     for (const icon of icons) expect(UI_ICONS[icon], icon).toBeDefined();
   });
 
   it('has no door that starts with /premium (every tool is free)', () => {
-    const hrefs = [...NAV_SECTIONS.flatMap((s) => s.doors), ...NAV_FOOTER].map((d) => d.href);
+    const hrefs = NAV_SECTIONS.flatMap((s) => s.doors).map((d) => d.href);
     expect(hrefs.filter((href) => href.startsWith('/premium'))).toEqual([]);
   });
 

@@ -156,7 +156,7 @@
     }
     .ui-rd:global([data-lane-sticky]) > .ui-rd-lane {
       position: sticky;
-      top: calc(var(--bar-h) + 12px);
+      top: calc(var(--top-h, 0px) + var(--bar-h) + 12px);
     }
     .ui-rd[data-solo] {
       grid-template-columns: var(--measure-reading);

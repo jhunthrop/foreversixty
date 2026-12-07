@@ -204,6 +204,14 @@ const PAGE_ISLAND_BUDGETS = [
   // by popover.ts's own watcher to save 1 KB). 10.5 KB holds it with the fixture/CI gap.
   // Closure 17,276 -> 17,800, batch L (2026-11-11): the shared Crest, CharacterName and crest.css (lane D) and the shared states, copy and retry (lane E) ride in every island's startup closure; measured on the box's fixture and real-data builds of the merged tree, which read the same, with the usual ~2% slack. listbox read 17,460.
   { component: 'listbox', limitBytes: 10.5 * 1024, closureLimitBytes: 17800 },
+  // The top bar's utilities (spec 2026-12-07-top-bar.md): the next raid, Boost, Messages and the
+  // bell with their counts, on every page signed in, hydrated after load. Measured 4,293 gzipped
+  // (closure 60,702, most of it the Svelte runtime and the me query every shell island shares) on
+  // the fixture build of 2026-12-07; budgets are that plus 10 %.
+  { component: 'TopBarTools', limitBytes: 4864, closureLimitBytes: 66800 },
+  // Its panels (the bell, Messages, Boost, the phone sheet and the shared BarPopover), one chunk
+  // imported on the first press, never on first paint. Measured 7,952 gzipped (closure 74,624).
+  { component: 'Panels', limitBytes: 8960, closureLimitBytes: 82100 },
 ];
 
 const webRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

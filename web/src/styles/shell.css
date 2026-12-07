@@ -1,14 +1,17 @@
 /* web/src/styles/shell.css
-   The left-nav app shell (plan 2026-12-06-left-nav-shell.md), built from the mock
-   design/mocks/leftnav/template.html: Base.astro's two-column grid (.app), the side nav
-   (components/shell/SideNav.astro), the 72 px icon rail from 1024 to 1279 and, below 1024, the
-   56 px phone bar whose Menu opens the same nav as a sheet (components/shell/NavSheet.svelte).
+   The app shell (plan 2026-12-06-left-nav-shell.md, top bar spec 2026-12-07-top-bar.md), built
+   from the mocks design/mocks/leftnav and design/mocks/topbar: Base.astro's two-column grid (.app),
+   the side nav (components/shell/SideNav.astro) and the sticky top bar at the head of the page
+   column (components/shell/TopBar.astro, TopBarTools.svelte). The bar's panels are
+   components/ui/bar-popover.css.
 
    Breakpoints, widest first:
-     1280+      the side nav, 248 px: the brand, the account control, search, the doors with labels
-     1024-1279  the rail, 72 px: icons only, each label a tooltip on hover and focus; the guild's
-                sub-pages fold into its door
-     0-1023     no column: the phone bar, and the nav as a sheet from the left */
+     1440+      the bar carries the next raid
+     1280+      the side nav, 248 px: the brand, the doors with labels
+     1024-1279  the rail, 72 px: icons only, each label a tooltip; the bar's Search 280 px, the
+                Boost meter and the account's second line hidden
+     0-1023     no column: the bar is the phone bar (Menu, the seal, Search, the bell, the crest)
+                and the nav is a drawer from the left */
 
 @layer components {
   :root {
@@ -18,6 +21,8 @@
     --nav-ink-muted: rgb(255 255 255 / 0.72);
     --nav-ink-quiet: rgb(255 255 255 / 0.6);
     --nav-rule: rgb(255 255 255 / 0.08);
+    /* The top bar's height; the side nav's brand row matches it, so the rule runs unbroken. */
+    --top-h: 56px;
   }
 
   .app {
@@ -60,9 +65,9 @@
   .side-top {
     display: flex;
     align-items: center;
-    height: 72px;
+    height: var(--top-h);
     flex-shrink: 0;
-    border-bottom: 1px solid var(--nav-rule);
+    border-bottom: 1px solid black;
   }
   .brand {
     display: flex;
@@ -75,11 +80,11 @@
     text-decoration: none;
   }
   .brand img {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
   .brand-name {
-    font: 400 23px/1 var(--font-title);
+    font: 400 22px/1 var(--font-title);
     letter-spacing: -0.015em;
     color: var(--color-cream);
     white-space: nowrap;
@@ -88,10 +93,14 @@
     display: none;
   }
 
-  /* The character lookup: the mock's quiet "Search /" field. */
+  /* The lookup: the mock's quiet "Search /" field, the bar's left edge on the content's. */
   .find {
     position: relative;
-    margin: 6px 12px 4px;
+    flex: 0 0 auto;
+    width: 360px;
+  }
+  .find-close {
+    display: none;
   }
   .find input {
     width: 100%;
@@ -141,9 +150,26 @@
     display: none;
   }
   .find-status {
-    margin: 4px 2px 0;
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 0;
+    padding: 6px 10px;
+    border-radius: var(--radius-tooltip);
+    background: var(--color-bg);
     font-size: 13px;
     color: var(--color-strong);
+    white-space: nowrap;
+  }
+  /* The typeahead hangs 8 px under the bar (the field sits 8 px above its bottom edge). */
+  .top .typeahead {
+    top: calc(100% + 16px);
+    right: auto;
+    width: 440px;
+  }
+  @media (min-width: 1760px) {
+    .find {
+      width: 440px;
+    }
   }
 
   /* The doors. */
@@ -219,12 +245,13 @@
     width: 22px;
     height: 22px;
   }
-  /* The guild's support card under its pages (SupportProgress.svelte). */
+  /* The guild's support card under its door (SupportProgress.svelte): the phone drawer only; from
+     1024 the bar's Boost control stands in for it. */
   .nav-support {
-    display: flex;
+    display: none;
     flex-direction: column;
-    margin: 8px 2px 4px;
-    padding: 12px;
+    margin: 6px 2px 6px;
+    padding: 10px 12px;
     border-radius: var(--radius-field);
     background: rgb(0 0 0 / 0.25);
     box-shadow: inset 0 0 0 1px rgb(64 128 118 / 0.55);
@@ -267,15 +294,225 @@
     font: 400 12.5px var(--font-body);
     color: rgb(255 255 255 / 0.72);
   }
-  .foot {
-    margin-top: auto;
-    padding: 12px 10px 14px;
-    border-top: 1px solid var(--nav-rule);
+  /* ------------------------------------------------------------------ top bar */
+  /* Anchored scrolls land under the bar, whatever the target's own margin. */
+  html {
+    scroll-padding-top: var(--top-h);
   }
-
-  /* ------------------------------------------------------------------ phone bar */
-  .phonebar {
+  /* Over the pages' sticky control bars (30), whose own sticky top is the bar's height; under the
+     side nav (40). Its popovers and the typeahead are inside it, so they ride over the page too. */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    height: var(--top-h);
+    flex: none;
+    background: var(--color-nav-bar);
+    border-bottom: 1px solid black;
+    color: var(--color-strong);
+  }
+  .top-in {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+  .top-sp {
+    flex: 1;
+  }
+  .top-phone {
     display: none;
+  }
+  .top-brand {
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 6px;
+    min-width: 0;
+    color: var(--color-strong);
+    text-decoration: none;
+  }
+  .top-brand span {
+    font: 400 20px var(--font-title);
+    color: var(--color-cream);
+    white-space: nowrap;
+  }
+  @media (max-width: 379px) {
+    .top-brand span {
+      display: none;
+    }
+  }
+  .top-vr {
+    flex: none;
+    width: 1px;
+    height: 28px;
+    margin: 0 8px;
+    background: rgb(255 255 255 / 0.14);
+  }
+  /* Every bar control: hover, pressed, open and the gold focus ring (spec 6). */
+  .tb-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-field);
+    background: none;
+    color: var(--nav-ink-muted);
+  }
+  .tb-btn:hover,
+  .tb-btn[aria-expanded='true'],
+  .tb-raid:hover {
+    background: rgb(255 255 255 / 0.07);
+    color: var(--color-strong);
+  }
+  .tb-btn:active {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .tb-btn[aria-expanded='true'] {
+    box-shadow: var(--shadow-selected-underline);
+  }
+  .tb-btn:focus-visible,
+  .tb-raid:focus-visible,
+  .tb-boost:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  .tb-slot {
+    position: relative;
+    display: flex;
+    flex: none;
+  }
+  .tb-pill {
+    position: absolute;
+    top: 2px;
+    left: 20px;
+    box-shadow: 0 0 0 2px var(--color-nav-bar);
+  }
+  .tb-reserve {
+    width: 40px;
+    height: 40px;
+    visibility: hidden;
+  }
+  html:not([data-session]) .tb-reserve {
+    display: none;
+  }
+  /* Each control's own tooltip, under it, on hover and keyboard focus while its panel is shut. */
+  .tb-tip {
+    position: absolute;
+    z-index: 70;
+    top: calc(100% + 8px);
+    right: 0;
+    display: none;
+    padding: 6px 9px;
+    font: 600 13px/18px var(--font-body);
+    color: var(--color-strong);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .tb-slot:has(.tb-boost) .tb-tip {
+    right: auto;
+    left: 0;
+  }
+  :is(.tb-btn, .tb-boost)[aria-expanded='false']:is(:hover, :focus-visible) + .tb-tip {
+    display: block;
+  }
+  /* The next raid, from 1440 (spec 4.6). */
+  .tb-raid {
+    display: none;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    margin-right: 6px;
+    padding: 0 10px 0 6px;
+    border-radius: var(--radius-field);
+    color: var(--color-strong);
+    text-decoration: none;
+  }
+  @media (min-width: 1440px) {
+    .tb-raid {
+      display: flex;
+    }
+  }
+  .tb-raid-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .tb-raid-zone {
+    font: 600 14px/18px var(--font-body);
+    white-space: nowrap;
+  }
+  .tb-raid-when {
+    font-size: 12.5px;
+    line-height: 16px;
+    color: var(--nav-ink-muted);
+    white-space: nowrap;
+  }
+  .tb-raid-when .bar-pop-state:not([data-tone]),
+  .tb-raid-when .bar-pop-state[data-tone='plain'] {
+    color: var(--color-strong);
+  }
+  /* The Boost control (spec 4.3): the site's secondary blue. */
+  .tb-boost {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    margin-right: 4px;
+    padding: 0 12px 0 8px;
+    border: 0;
+    border-radius: var(--radius-field);
+    background: var(--color-blue);
+    box-shadow: inset 0 0 0 1px var(--color-blue-edge);
+    color: var(--color-strong);
+    font: inherit;
+  }
+  .tb-boost:hover,
+  .tb-boost[aria-expanded='true'] {
+    filter: brightness(1.15);
+  }
+  .tb-boost-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .tb-boost-word {
+    font: 600 14px/16px var(--font-body);
+    white-space: nowrap;
+  }
+  .tb-boost-meter {
+    display: block;
+    width: 64px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(0 0 0 / 0.35);
+  }
+  .tb-boost-meter i {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+  }
+  .tb-boost.is-folded {
+    padding: 0 7px;
+    background: none;
+    box-shadow: none;
+  }
+  .tb-boost.is-folded .tb-boost-stack {
+    display: none;
+  }
+  @media (pointer: coarse) {
+    .tb-boost {
+      height: 44px;
+    }
   }
 
   /* ------------------------------------------------------------------ the rail */
@@ -290,13 +527,10 @@
     .brand-name,
     .grp-h,
     .door-count,
-    .subs,
-    .nav-support,
-    .find kbd {
+    .subs {
       display: none;
     }
-    .grp,
-    .foot {
+    .grp {
       padding-inline: 8px;
     }
     .door {
@@ -325,40 +559,15 @@
     .door:focus-visible .door-label {
       display: block;
     }
-    /* The lookup folds to its magnifier; focused, it opens over the page at the nav's width. */
+    /* The bar keeps Search at 280 px, Boost's word without its meter (spec 8.1). */
     .find {
-      margin-inline: 12px;
-    }
-    .find input {
-      padding: 0;
-      color: transparent;
-    }
-    .find input::placeholder {
-      color: transparent;
-    }
-    .find-box {
-      left: 50%;
-      transform: translateX(-50%);
-    }
-    .find:focus-within {
       width: 280px;
-      z-index: 70;
     }
-    .find:focus-within input {
-      padding: 0 12px 0 37px;
-      background: var(--color-bg);
-      box-shadow: 0 0 0 1px var(--color-panel-edge);
-      color: var(--color-strong);
+    .top .typeahead {
+      width: 400px;
     }
-    .find:focus-within input::placeholder {
-      color: var(--color-muted);
-    }
-    .find:focus-within .find-box {
-      left: 11px;
-      transform: none;
-    }
-    .side {
-      overflow: visible;
+    .tb-boost-meter {
+      display: none;
     }
   }
 
@@ -375,42 +584,70 @@
     .shell-page {
       min-height: 100vh;
     }
-    .phonebar {
+    /* The top bar is the phone bar: Menu, the seal and the name, Search, the bell, the crest. */
+    .top-in {
+      gap: 2px;
+      padding: 0 8px 0 6px;
+    }
+    .top-phone {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      height: 56px;
-      padding: 0 16px;
-      background: var(--color-nav-bar);
-      border-bottom: 1px solid black;
     }
-    .phonebar-brand {
-      display: flex;
-      flex: 1;
-      /* The whole bar's height: the home link is a 56 px target, not the seal's 34. */
-      align-self: stretch;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      color: var(--color-strong);
-      text-decoration: none;
-    }
-    .phonebar-brand span {
-      font: 400 20px var(--font-title);
-      color: var(--color-cream);
-      white-space: nowrap;
-    }
-    /* Over crest.css's own display: the crest shows only with a stored character. */
-    .phonebar .phonebar-crest {
+    .find,
+    .top-vr,
+    .tb-raid,
+    .tb-slot:has(.tb-boost),
+    .tb-messages,
+    .tb-tip {
       display: none;
-      width: 32px;
-      height: 32px;
-      --c: var(--pointer-color);
-      background-image: var(--pointer-crest, none);
-      background-size: cover;
     }
-    html[data-pointer-class] .phonebar .phonebar-crest {
-      display: inline-block;
+    /* The search sheet: the lookup full width from the bar's bottom to the screen's (spec 8.2). */
+    html[data-search-open] .top .find {
+      position: fixed;
+      inset: var(--top-h) 0 0 0;
+      z-index: 50;
+      display: block;
+      width: auto;
+      padding: 12px;
+      background: var(--color-bg);
+    }
+    html[data-search-open] .find input {
+      padding-right: 52px;
+    }
+    html[data-search-open] .find-box {
+      top: 12px;
+      bottom: auto;
+      left: 23px;
+      height: 44px;
+    }
+    html[data-search-open] .find kbd {
+      display: none;
+    }
+    html[data-search-open] .find-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      color: var(--color-strong);
+    }
+    html[data-search-open] .top .typeahead {
+      position: static;
+      width: auto;
+      margin-top: 12px;
+    }
+    html[data-search-open] .find-status {
+      position: static;
+      margin-top: 8px;
+    }
+    html[data-search-open] body {
+      overflow: hidden;
+    }
+    .nav-support {
+      display: flex;
     }
     /* The sheet: the same nav, fixed at the left over a scrim. */
     .side {
@@ -468,11 +705,15 @@
     .find input {
       height: 44px;
     }
+    .tb-btn {
+      width: 44px;
+      height: 44px;
+    }
   }
 
   @media print {
     .side,
-    .phonebar {
+    .top {
       display: none;
     }
     .app {

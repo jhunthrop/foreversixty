@@ -9,10 +9,7 @@ async function renderDoc(path: string): Promise<Document> {
   const container = await AstroContainer.create();
   const html = await container.renderToString(SideNav, {
     props: { path },
-    slots: {
-      session: '<div data-testid="slot-session"></div>',
-      guild: '<div data-testid="slot-guild"></div>',
-    },
+    slots: { guild: '<div data-testid="slot-guild"></div>' },
   });
   return new JSDOM(html).window.document;
 }
@@ -46,25 +43,15 @@ describe('SideNav', () => {
     expect(current).toEqual(['Guides']);
   });
 
-  it('holds the lookup, posting to the character search route', async () => {
+  it('leaves the lookup, the account control and the footer to the top bar (spec 2026-12-07 2)', async () => {
     const doc = await renderDoc('/');
-    const form = doc.querySelector('form[data-character-search]');
-    expect(form?.getAttribute('action')).toBe('/characters');
-    expect(form?.querySelector('input[name="name"]')).not.toBeNull();
+    expect(doc.querySelector('form[data-character-search]')).toBeNull();
+    expect(doc.querySelector('.foot')).toBeNull();
+    expect([...doc.querySelectorAll('a.door')].map((a) => a.getAttribute('href'))).not.toContain('/account');
   });
 
-  it('places the session slot above the doors and the guild slot in the Guilds section', async () => {
+  it('places the guild slot in the Guilds section', async () => {
     const doc = await renderDoc('/');
-    expect(doc.querySelector('[data-testid="slot-session"] ~ form')).not.toBeNull();
     expect(doc.querySelector('[data-section="guilds"] [data-testid="slot-guild"]')).not.toBeNull();
-  });
-
-  it('ends with Get set up and Account', async () => {
-    const doc = await renderDoc('/');
-    const foot = [...doc.querySelectorAll('.foot a.door')].map((a) => [text(a), a.getAttribute('href')]);
-    expect(foot).toEqual([
-      ['Get set up', '/setup'],
-      ['Account', '/account'],
-    ]);
   });
 });

@@ -9,5 +9,5 @@ export const SHELL_PAGE_ID = 'site-page';
 export const NAV_OPEN_ATTRIBUTE = 'data-nav-open';
 /** The phone bar shows under this width; from it the nav is the side column or the rail. */
 export const PHONE_QUERY = '(max-width: 1023px)';
-/** Dispatched on `window` to open the phone sheet (the "/" key below 1024). */
-export const OPEN_NAV_EVENT = 'fs:open-nav';
+/** Set on <html> while the phone's search sheet is open under the top bar (styles/shell.css). */
+export const SEARCH_OPEN_ATTRIBUTE = 'data-search-open';

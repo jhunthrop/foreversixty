@@ -216,7 +216,7 @@
   }
   .ui-cbar--sticky {
     position: sticky;
-    top: 0;
+    top: var(--top-h, 0px);
   }
   /* The phone inset only: from 768 .page-column's own gutter puts the bar on the content edge. */
   @media (max-width: 767px) {

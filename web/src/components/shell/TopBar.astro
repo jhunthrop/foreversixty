@@ -1,0 +1,123 @@
+---
+// web/src/components/shell/TopBar.astro
+// The top bar (spec 2026-12-07-top-bar.md, mock design/mocks/topbar): "what needs me right now".
+// 56 px, sticky, on the nav colour, its row in the page frame. Left to right: Search (characters
+// and guilds, the "/" key), the utilities island (next raid, Boost, Messages, Notifications:
+// TopBarTools.svelte), a divider and the account control (slot `account`: the CharacterSelector).
+// Below 1024 it is the phone bar: Menu (NavSheet), the seal and the name as one home link, a
+// Search button that opens the lookup as a sheet, the bell, and the crest alone. Section links
+// never appear here. The lookup's wiring and the search sheet run after first paint
+// (lib/shell/nav-wiring.ts). Styles in styles/shell.css.
+import activeBuild from '../../data/active-build.json';
+import { homeCharacterSearchCopy as lookupCopy } from '../../lib/home-landing-copy';
+import { SITE_NAME } from '../../lib/seo';
+import { topbarCopy as copy } from '../../lib/topbar/copy';
+import { REGION } from '../../lib/ui/regions';
+import { SEAL } from '../../lib/ui/seal';
+import { ICON_CLOSE, ICON_SEARCH } from '../../lib/ui/ui-icons';
+import Icon from '../ui/Icon.astro';
+import NavSheet from './NavSheet.svelte';
+import TopBarTools from './TopBarTools.svelte';
+
+const SEARCH_ID = 'site-search';
+---
+
+<header
+  class="top"
+  role="banner"
+  data-top-bar
+  data-site-header
+  data-region={REGION.siteHeader}
+  data-testid="top-bar"
+>
+  <div class="top-in">
+    <span class="top-phone top-menu">
+      <NavSheet client:load />
+    </span>
+    <a href="/" class="top-phone top-brand" data-testid="top-brand">
+      <img src={SEAL.painted88} width="32" height="32" alt="" loading="eager" decoding="async" />
+      <span>{SITE_NAME}</span>
+    </a>
+    <form
+      id={`${SEARCH_ID}-form`}
+      class="find"
+      role="search"
+      action="/characters"
+      method="get"
+      data-character-search
+      data-typeahead-guilds="1"
+      data-status-id={`${SEARCH_ID}-status`}
+      data-empty={lookupCopy.empty}
+      data-invalid={lookupCopy.invalid}
+      novalidate
+    >
+      <label class="find-box" for={`${SEARCH_ID}-name`}>
+        <Icon icon={ICON_SEARCH} size={17} />
+        <span class="sr-only">{copy.searchLabel}</span>
+      </label>
+      <input
+        id={`${SEARCH_ID}-name`}
+        name="name"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder={copy.searchPlaceholder}
+        aria-keyshortcuts="/"
+        aria-describedby={`${SEARCH_ID}-status`}
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls={`${SEARCH_ID}-listbox`}
+        data-testid="site-search-input"
+      />
+      <kbd aria-hidden="true">{lookupCopy.slashKey}</kbd>
+      <button type="button" class="find-close" aria-label={copy.searchClose} data-search-close>
+        <Icon icon={ICON_CLOSE} size={20} />
+      </button>
+      <div class="typeahead" data-typeahead>
+        <ul
+          id={`${SEARCH_ID}-listbox`}
+          class="typeahead-list ui-overlay"
+          data-kind="menu"
+          role="listbox"
+          hidden
+        />
+      </div>
+      <p id={`${SEARCH_ID}-status`} class="find-status" role="status"></p>
+    </form>
+    <span class="top-sp"></span>
+    <button
+      type="button"
+      class="tb-btn top-phone top-search"
+      aria-label={copy.searchOpen}
+      aria-controls={`${SEARCH_ID}-form`}
+      aria-expanded="false"
+      data-search-open
+      data-testid="top-search-button"
+    >
+      <Icon icon={ICON_SEARCH} size={21} />
+    </button>
+    <TopBarTools client:idle-after-load build={activeBuild.build} />
+    <span class="top-vr" aria-hidden="true"></span>
+    <slot name="account" />
+  </div>
+  <script>
+    import { afterPaint } from '../../lib/after-paint';
+    import { holdSubmitUntilWired } from '../../lib/held-submit';
+
+    // The lookup's wiring, the phone search sheet and the "/" key run after first paint (W.16: the
+    // module chain cost LCP on every page); a lookup submitted before then is held and replayed.
+    const releases = [
+      ...document.querySelectorAll<HTMLFormElement>('[data-top-bar] form[data-character-search]'),
+    ].map((form) => holdSubmitUntilWired(form));
+    afterPaint(() => {
+      void import('../../lib/shell/nav-wiring').then((m) => {
+        m.wireNav();
+        for (const release of releases) release();
+      });
+      // Every page's after-paint work that is not the bar's: the tracked links' arrival and the
+      // cookieless visit beacon (lib/golinks/later.ts).
+      void import('../../lib/golinks/later').then((m) => m.runLater());
+    });
+  </script>
+</header>

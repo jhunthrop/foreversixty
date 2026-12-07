@@ -70,7 +70,7 @@
 </script>
 
 {#snippet supportCard(nav: NavGuildView)}
-  {#if supportView !== null}<SupportProgress name={nav.name} href={nav.href} view={supportView} />{/if}
+  {#if supportView !== null}<SupportProgress href={nav.href} view={supportView} />{/if}
 {/snippet}
 
 {#if view !== null}

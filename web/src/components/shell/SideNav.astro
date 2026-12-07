@@ -1,18 +1,16 @@
 ---
 // web/src/components/shell/SideNav.astro
-// The side nav (plan 2026-12-06-left-nav-shell.md, mock design/mocks/leftnav/template.html):
-// the painted seal and the name, the account control (slot `session`: the CharacterSelector), the
-// character lookup, the doors of lib/nav.ts in their sections, the viewer's guild under the
-// Guilds doors (slot `guild`: NavGuild) and the footer's doors. 248 px from 1280, the 72 px
-// icon rail from 1024 to 1279, and below 1024 the same element is the phone menu's sheet
-// (NavSheet.svelte opens it). Styles in styles/shell.css. The doors are plain links; the only
-// script is the after-paint loader at the end (lib/shell/nav-wiring.ts).
-import { NAV_FOOTER, NAV_SECTIONS, isCurrent, type NavDoor } from '../../lib/nav';
-import { homeCharacterSearchCopy as copy } from '../../lib/home-landing-copy';
+// The side nav (plan 2026-12-06-left-nav-shell.md, top bar spec 2026-12-07-top-bar.md section 3):
+// "where do I go". The painted seal and the name in a 56 px row level with the top bar, the doors
+// of lib/nav.ts in their sections and the viewer's guild under the Guilds doors (slot `guild`:
+// NavGuild). The account control, the lookup and the old footer's doors live in the top bar and
+// its account panel now. 248 px from 1280, the 72 px icon rail from 1024 to 1279, and below 1024
+// the same element is the phone menu's drawer (NavSheet.svelte opens it). Styles in
+// styles/shell.css. The doors are plain links: no script.
+import { NAV_SECTIONS, isCurrent, type NavDoor } from '../../lib/nav';
 import { SEAL } from '../../lib/ui/seal';
 import { SITE_NAME } from '../../lib/seo';
-import { REGION } from '../../lib/ui/regions';
-import { ICON_CLOSE, ICON_SEARCH, UI_ICONS } from '../../lib/ui/ui-icons';
+import { ICON_CLOSE, UI_ICONS } from '../../lib/ui/ui-icons';
 import { SHELL_NAV_ID } from '../../lib/shell/config';
 import Icon from '../ui/Icon.astro';
 
@@ -23,70 +21,19 @@ interface Props {
 
 const { path = '' } = Astro.props;
 const DOOR_ICON_PX = 22;
-const SEARCH_ID = 'site-search';
 const currentOf = (door: NavDoor): 'page' | undefined => (isCurrent(door, path) ? 'page' : undefined);
 ---
 
-<aside
-  id={SHELL_NAV_ID}
-  class="side"
-  aria-label="Site"
-  data-site-header
-  data-site-nav
-  data-region={REGION.siteHeader}
->
+<aside id={SHELL_NAV_ID} class="side" aria-label="Site" data-site-nav>
   <div class="side-top">
     <a href="/" class="brand" data-testid="nav-brand">
-      <img src={SEAL.painted88} width="40" height="40" alt="" loading="eager" decoding="async" />
+      <img src={SEAL.painted88} width="36" height="36" alt="" loading="eager" decoding="async" />
       <span class="brand-name">{SITE_NAME}</span>
     </a>
     <button type="button" class="side-close" aria-label="Close the menu" data-nav-close>
       <Icon icon={ICON_CLOSE} size={20} />
     </button>
   </div>
-  <slot name="session" />
-  <form
-    class="find"
-    role="search"
-    action="/characters"
-    method="get"
-    data-character-search
-    data-status-id={`${SEARCH_ID}-status`}
-    data-empty={copy.empty}
-    data-invalid={copy.invalid}
-    novalidate
-  >
-    <label class="find-box" for={`${SEARCH_ID}-name`}>
-      <Icon icon={ICON_SEARCH} size={17} />
-      <span class="sr-only">{copy.nameLabel}</span>
-    </label>
-    <input
-      id={`${SEARCH_ID}-name`}
-      name="name"
-      type="search"
-      autocomplete="off"
-      spellcheck="false"
-      placeholder="Search"
-      aria-keyshortcuts="/"
-      aria-describedby={`${SEARCH_ID}-status`}
-      role="combobox"
-      aria-autocomplete="list"
-      aria-expanded="false"
-      aria-controls={`${SEARCH_ID}-listbox`}
-      data-testid="site-search-input"
-    />
-    <kbd aria-hidden="true">{copy.slashKey}</kbd>
-    <div class="typeahead" data-typeahead>
-      <ul
-        id={`${SEARCH_ID}-listbox`}
-        class="typeahead-list ui-overlay"
-        data-kind="menu"
-        role="listbox"
-        hidden
-      />
-    </div>
-    <p id={`${SEARCH_ID}-status`} class="find-status" role="status"></p>
-  </form>
   <nav id="primary-nav" aria-label="Primary" data-testid="primary-nav">
     {NAV_SECTIONS.map((section) => (
       <div class="grp" data-section={section.id}>
@@ -101,31 +48,4 @@ const currentOf = (door: NavDoor): 'page' | undefined => (isCurrent(door, path) 
       </div>
     ))}
   </nav>
-  <div class="foot">
-    {NAV_FOOTER.map((door) => (
-      <a href={door.href} class="door" aria-current={currentOf(door)}>
-        <Icon icon={UI_ICONS[door.icon]} size={DOOR_ICON_PX} />
-        <span class="door-label">{door.label}</span>
-      </a>
-    ))}
-  </div>
-  <script>
-    import { afterPaint } from '../../lib/after-paint';
-    import { holdSubmitUntilWired } from '../../lib/held-submit';
-
-    // The lookup's wiring and the "/" key run after first paint (W.16: the module chain cost
-    // LCP on every page); a lookup submitted before then is held and replayed.
-    const releases = [
-      ...document.querySelectorAll<HTMLFormElement>('[data-site-nav] form[data-character-search]'),
-    ].map((form) => holdSubmitUntilWired(form));
-    afterPaint(() => {
-      void import('../../lib/shell/nav-wiring').then((m) => {
-        m.wireNav();
-        for (const release of releases) release();
-      });
-      // Every page's after-paint work that is not the nav's: the tracked links' arrival and the
-      // cookieless visit beacon (lib/golinks/later.ts).
-      void import('../../lib/golinks/later').then((m) => m.runLater());
-    });
-  </script>
 </aside>

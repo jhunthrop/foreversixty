@@ -1,11 +1,11 @@
 /* web/src/styles/nav.css
-   The character selector (design/specs/2026-10-09-nav-character-selector.md) as the side nav's
-   account control (plan 2026-12-06-left-nav-shell.md, mock design/mocks/leftnav: the `.acct`
-   block), and its popover and sheet. The shell itself (the side nav, the rail and the phone bar)
-   is styles/shell.css. Plain CSS imported by global.css, so planner-island.css carries it too.
+   The character selector (design/specs/2026-10-09-nav-character-selector.md) as the top bar's
+   account control (spec 2026-12-07-top-bar.md 4.7), and its popover and sheet. The shell itself
+   (the side nav, the rail and the top bar) is styles/shell.css. Plain CSS imported by global.css,
+   so planner-island.css carries it too.
 
    Breakpoints: from 1280 the full control (crest, name, line two, chevron); 1024 to 1279 the
-   rail's crest alone; below 1024 the full control again inside the phone menu sheet. */
+   crest and the name; below 1024 the crest alone, its panel a bottom sheet. */
 
 @layer components {
   /* ------------------------------------------------------- character selector */
@@ -180,18 +180,47 @@
     color: var(--color-strong);
   }
 
-  /* The rail (1024 to 1279): the crest alone, centred; the name is the button's title. */
+  /* In the top bar (spec 2026-12-07-top-bar.md 4.7): the crest 32, the name and line two, the
+     chevron, on the bar's own ground. 1024 to 1279 drops line two; below 1024 the crest alone in a
+     44 px button (spec 8.2). */
+  .top .csel {
+    flex: none;
+    margin: 0 -8px 0 0;
+  }
+  .top .csel-btn {
+    min-height: 44px;
+    padding: 4px 8px;
+    background: none;
+  }
+  .top .csel-btn:hover,
+  .top .csel-btn[aria-expanded='true'] {
+    background: rgb(255 255 255 / 0.07);
+  }
+  .top .csel-crestbox,
+  .top .csel-crest {
+    width: 32px;
+    height: 32px;
+  }
+  .top .csel-text {
+    max-width: 200px;
+  }
   @media (min-width: 1024px) and (max-width: 1279px) {
-    .csel {
-      margin-inline: 0;
+    .top .csel-sub,
+    .top .csel-sub-short {
+      display: none;
     }
-    .csel-btn {
+  }
+  @media (max-width: 1023px) {
+    .top .csel {
+      margin: 0;
+    }
+    .top .csel-btn {
       justify-content: center;
-      padding: 8px 0;
-      background: none;
+      width: 44px;
+      padding: 0;
     }
-    .csel-text,
-    .csel-chev {
+    .top .csel-text,
+    .top .csel-chev {
       display: none;
     }
   }
@@ -734,14 +763,12 @@
     }
   }
 
-  /* From 1024 the popover opens beside the nav: the nav scrolls, so a panel inside it would clip. */
+  /* From 1024 the popover drops from the top bar's account control, its right edge on the bar's. */
   @media (min-width: 1024px) {
-    .csel-panel {
-      position: fixed;
-      top: 12px;
-      right: auto;
-      left: calc(var(--nav-w) + 8px);
-      max-height: calc(100vh - 24px);
+    .top .csel-panel {
+      top: calc(100% + 14px);
+      right: 0;
+      max-height: calc(100vh - var(--top-h) - 24px);
     }
   }
 }

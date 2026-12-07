@@ -3,7 +3,8 @@
      renders on the server and in tests: the crest and name as a door to the guild page, then its
      sub-pages on the indented hairline (only on the guild's own pages, so on every other page the
      nav stays short enough for Support and Account at a laptop height), the one the address names
-     current, then `support`. -->
+     current. `support` (the phone drawer's support card, top bar spec 8.2) sits directly under the
+     guild's door, so it is the first thing under the guild and never below the fold. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import Icon from '../ui/Icon.svelte';
@@ -48,6 +49,7 @@
     {/if}
     <span class="door-label">{view.name}</span>
   </a>
+  {#if support}{@render support(view)}{/if}
   {#if rows.length > 0}
     <div class="subs" data-testid="nav-guild-subs">
       {#each rows as row (row.page.id)}
@@ -63,5 +65,4 @@
       {/each}
     </div>
   {/if}
-  {#if support}{@render support(view)}{/if}
 </div>

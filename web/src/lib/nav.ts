@@ -1,6 +1,6 @@
 // The one source of the side nav (plan 2026-12-06-left-nav-shell.md, mock
-// design/mocks/leftnav/template.html): its sections of doors in the mock's order, the footer's
-// doors, the viewer's guild sub-pages and "is this page current". components/shell/SideNav.astro
+// design/mocks/leftnav/template.html): its sections of doors in the mock's order, the viewer's
+// guild sub-pages and "is this page current". components/shell/SideNav.astro
 // renders from this and NavGuild.svelte from GUILD_PAGES; nav.test.ts asserts against it
 // directly, so a reordering shows up as a data-level test failure rather than a markup diff.
 
@@ -62,13 +62,8 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   },
 ];
 
-/** Get set up: the nav footer's door, the footer's link and the guild claim flow's link. */
+/** Get set up: the guild claim flow's link (the account panel carries its own row). */
 export const SETUP_NAV_ITEM: NavItem = { label: 'Get set up', href: '/setup' };
-
-export const NAV_FOOTER: readonly NavDoor[] = [
-  { ...SETUP_NAV_ITEM, icon: 'setup' },
-  door('Account', '/account', 'account'),
-];
 
 /** The guild's sections: the nav's guild pages and the guild page's tabs (GuildTabs.svelte). */
 export type GuildSectionId =
