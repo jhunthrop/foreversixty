@@ -1,0 +1,1675 @@
+{
+  "from": "1.60.1.71037",
+  "to": "1.60.1.71309",
+  "entities": {
+    "zones": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "dungeons": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "items": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "id": 11603,
+          "before": {
+            "id": 11603,
+            "name": "Vilerend Slicer",
+            "quality": 3,
+            "item_level": 51,
+            "required_level": 46,
+            "class_id": 2,
+            "subclass_id": 13,
+            "inventory_type": 21,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": "wowhead",
+            "stats_source": "wowhead",
+            "client_unconfirmed": false,
+            "superseded_by": null
+          },
+          "after": {
+            "id": 11603,
+            "name": "Vilerend Slicer",
+            "quality": 3,
+            "item_level": 51,
+            "required_level": 46,
+            "class_id": 2,
+            "subclass_id": 13,
+            "inventory_type": 21,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": null,
+            "stats_source": null,
+            "client_unconfirmed": false,
+            "superseded_by": null
+          },
+          "fields": [
+            "required_level_source",
+            "stats_source"
+          ]
+        },
+        {
+          "id": 23199,
+          "before": {
+            "id": 23199,
+            "name": "Totem of the Storm",
+            "quality": 3,
+            "item_level": 65,
+            "required_level": 60,
+            "class_id": 4,
+            "subclass_id": 9,
+            "inventory_type": 28,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": null,
+            "stats_source": null,
+            "client_unconfirmed": false,
+            "superseded_by": 272432
+          },
+          "after": {
+            "id": 23199,
+            "name": "Totem of the Storm",
+            "quality": 3,
+            "item_level": 65,
+            "required_level": 60,
+            "class_id": 4,
+            "subclass_id": 9,
+            "inventory_type": 28,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": null,
+            "stats_source": null,
+            "client_unconfirmed": false,
+            "superseded_by": null
+          },
+          "fields": [
+            "superseded_by"
+          ]
+        },
+        {
+          "id": 219343,
+          "before": {
+            "id": 219343,
+            "name": "Filcher's Cowl",
+            "quality": 3,
+            "item_level": 50,
+            "required_level": 50,
+            "class_id": 4,
+            "subclass_id": 1,
+            "inventory_type": 16,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": null,
+            "stats_source": null,
+            "client_unconfirmed": false,
+            "superseded_by": null
+          },
+          "after": {
+            "id": 219343,
+            "name": "Filcher's Cowl",
+            "quality": 3,
+            "item_level": 50,
+            "required_level": 0,
+            "class_id": 4,
+            "subclass_id": 1,
+            "inventory_type": 16,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": null,
+            "stats_source": null,
+            "client_unconfirmed": false,
+            "superseded_by": null
+          },
+          "fields": [
+            "required_level"
+          ]
+        },
+        {
+          "id": 272432,
+          "before": {
+            "id": 272432,
+            "name": "Totem of the Storm",
+            "quality": 3,
+            "item_level": 65,
+            "required_level": 60,
+            "class_id": 4,
+            "subclass_id": 9,
+            "inventory_type": 28,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": null,
+            "stats_source": null,
+            "client_unconfirmed": false,
+            "superseded_by": null
+          },
+          "after": {
+            "id": 272432,
+            "name": "Totem of the Maelstrom",
+            "quality": 3,
+            "item_level": 65,
+            "required_level": 60,
+            "class_id": 4,
+            "subclass_id": 9,
+            "inventory_type": 28,
+            "suffixes": [],
+            "faction_restriction": "",
+            "required_level_source": null,
+            "stats_source": null,
+            "client_unconfirmed": false,
+            "superseded_by": null
+          },
+          "fields": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "spells": {
+      "added": [
+        {
+          "id": 1331365,
+          "name": "(Temp) Killin' time"
+        },
+        {
+          "id": 1333971,
+          "name": "Alliance Alterac Valley"
+        },
+        {
+          "id": 1333976,
+          "name": "Horde Alterac Valley"
+        },
+        {
+          "id": 1334174,
+          "name": "Might of the Alliance"
+        },
+        {
+          "id": 1334175,
+          "name": "Might of the Horde"
+        },
+        {
+          "id": 1334176,
+          "name": "Remove Stack"
+        },
+        {
+          "id": 1334177,
+          "name": "Remove Stack"
+        },
+        {
+          "id": 1334284,
+          "name": "Cleave"
+        },
+        {
+          "id": 1334285,
+          "name": "Whirlwind"
+        },
+        {
+          "id": 1334295,
+          "name": "Enrage"
+        },
+        {
+          "id": 1334297,
+          "name": "Avatar"
+        },
+        {
+          "id": 1334458,
+          "name": "Alliance Alterac Valley"
+        },
+        {
+          "id": 1334459,
+          "name": "Horde Alterac Valley"
+        },
+        {
+          "id": 1334648,
+          "name": "Smash"
+        },
+        {
+          "id": 1334649,
+          "name": "Knock Away"
+        },
+        {
+          "id": 1334651,
+          "name": "Frost Breath"
+        },
+        {
+          "id": 1334652,
+          "name": "Prayer of Healing"
+        },
+        {
+          "id": 1334653,
+          "name": "Send Event"
+        },
+        {
+          "id": 1334663,
+          "name": "(DNT) Watchers Reputation + 250"
+        },
+        {
+          "id": 1334681,
+          "name": "Fixate"
+        },
+        {
+          "id": 1334683,
+          "name": "Frost Aura"
+        },
+        {
+          "id": 1334687,
+          "name": "Coiled Gallows"
+        },
+        {
+          "id": 1334689,
+          "name": "Rend Flesh"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": 16814,
+          "before": {
+            "id": 16814,
+            "name": "Improved Wrath"
+          },
+          "after": {
+            "id": 16814,
+            "name": "Starlight Wrath"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 16821,
+          "before": {
+            "id": 16821,
+            "name": "Improved Moonfire"
+          },
+          "after": {
+            "id": 16821,
+            "name": "Moon and Stars"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301005,
+          "before": {
+            "id": 1301005,
+            "name": "1.60.0 - Item - Tier 1 - Druid - Guardian 3P Bonus - Rebirth"
+          },
+          "after": {
+            "id": 1301005,
+            "name": "1.60.0 - Item - Tier 1 - Druid - Guardian 3P Bonus - Challenging Roar"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301006,
+          "before": {
+            "id": 1301006,
+            "name": "1.60.0 - Item - Tier 1 - Druid - Restoration 3P Bonus - Barkskin"
+          },
+          "after": {
+            "id": 1301006,
+            "name": "1.60.0 - Item - Tier 1 - Druid - Restoration 3P Bonus - Rebirth"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301012,
+          "before": {
+            "id": 1301012,
+            "name": "1.60.0 - Item - Tier 1 - Hunter 3P Bonus - Frost and Freezing Trap"
+          },
+          "after": {
+            "id": 1301012,
+            "name": "1.60.0 - Item - Tier 1 - Hunter 3P Bonus - Traps"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301071,
+          "before": {
+            "id": 1301071,
+            "name": "1.60.0 - Item - Tier 1 - Warrior - Protection 3P Bonus - Intervene"
+          },
+          "after": {
+            "id": 1301071,
+            "name": "1.60.0 - Item - Tier 1 - Warrior - Protection 3P Bonus - Challenging Shout"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301249,
+          "before": {
+            "id": 1301249,
+            "name": "1.60.0 - Item - Tier 1 - Druid - Guardian 5P Bonus - Berserk"
+          },
+          "after": {
+            "id": 1301249,
+            "name": "1.60.0 - Item - Tier 1 - Druid - Guardian 5P Bonus - Barkskin"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301488,
+          "before": {
+            "id": 1301488,
+            "name": "1.60.0 - Item - Tier 1 - Mage 5P Bonus - Frostfire Bolt"
+          },
+          "after": {
+            "id": 1301488,
+            "name": "1.60.0 - Item - Tier 1 - Mage 5P Bonus - Arcane Power, Combustion, Fingers of Frost"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301711,
+          "before": {
+            "id": 1301711,
+            "name": "1.60.0 - Item - Tier 1 - Shaman - Elemental 5P Bonus - Lava Burst"
+          },
+          "after": {
+            "id": 1301711,
+            "name": "1.60.0 - Item - Tier 1 - Shaman - Elemental 5P Bonus - Lightning Mastery"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301721,
+          "before": {
+            "id": 1301721,
+            "name": "1.60.0 - Item - Tier 1 - Warrior - Arms/Fury 5P Bonus - Recklessness"
+          },
+          "after": {
+            "id": 1301721,
+            "name": "1.60.0 - Item - Tier 1 - Warrior - Arms/Fury 5P Bonus - Bloodrage"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1301722,
+          "before": {
+            "id": 1301722,
+            "name": "1.60.0 - Item - Tier 1 - Warrior - Protection 5P Bonus - Shield Wall"
+          },
+          "after": {
+            "id": 1301722,
+            "name": "1.60.0 - Item - Tier 1 - Warrior - Protection 5P Bonus - Last Stand"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1308764,
+          "before": {
+            "id": 1308764,
+            "name": "Might of Bedrock"
+          },
+          "after": {
+            "id": 1308764,
+            "name": "Pauldrons of Shattered Summits"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1309241,
+          "before": {
+            "id": 1309241,
+            "name": "Legwraps of Suspended Time"
+          },
+          "after": {
+            "id": 1309241,
+            "name": "Legwraps of Gathering Flame"
+          },
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": 1309243,
+          "before": {
+            "id": 1309243,
+            "name": "Legwraps of Suspended Time"
+          },
+          "after": {
+            "id": 1309243,
+            "name": "Legwraps of Gathering Flame"
+          },
+          "fields": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "classes": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "races": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "talents": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "id": 104933,
+          "before": {
+            "id": 104933,
+            "tab_id": 283,
+            "tab_name": "Balance",
+            "class_id": 11,
+            "tier": 3,
+            "column": 2,
+            "spell_ids": [
+              16850,
+              16850,
+              16850,
+              16850,
+              16850
+            ],
+            "prereq_talent_id": null
+          },
+          "after": {
+            "id": 104933,
+            "tab_id": 283,
+            "tab_name": "Balance",
+            "class_id": 11,
+            "tier": 3,
+            "column": 2,
+            "spell_ids": [
+              16850,
+              16850
+            ],
+            "prereq_talent_id": null
+          },
+          "fields": [
+            "spell_ids"
+          ]
+        },
+        {
+          "id": 104936,
+          "before": {
+            "id": 104936,
+            "tab_id": 283,
+            "tab_name": "Balance",
+            "class_id": 11,
+            "tier": 5,
+            "column": 1,
+            "spell_ids": [
+              16896,
+              16896,
+              16896,
+              16896,
+              16896
+            ],
+            "prereq_talent_id": null
+          },
+          "after": {
+            "id": 104936,
+            "tab_id": 283,
+            "tab_name": "Balance",
+            "class_id": 11,
+            "tier": 5,
+            "column": 1,
+            "spell_ids": [
+              408258,
+              408258,
+              408258,
+              408258,
+              408258
+            ],
+            "prereq_talent_id": null
+          },
+          "fields": [
+            "spell_ids"
+          ]
+        }
+      ]
+    },
+    "sets": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "id": 2098,
+          "before": {
+            "id": 2098,
+            "name": "Manaflare Regalia",
+            "item_ids": [
+              273904,
+              273905,
+              273906,
+              273907,
+              280450,
+              280451,
+              280452,
+              280453,
+              280454,
+              280455
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Improves your chance to hit by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Counterspell by 5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases damage done by your spells and effects by up to 21 when fighting Elementals."
+              },
+              {
+                "pieces": 5,
+                "description": "Your Frostfire Bolt spell has a 10% increased chance to trigger Missile Barrage, gains 10% increased critical strike chance while your Combustion spell is active, and has a 10% increased chance to trigger Fingers of Frost."
+              }
+            ]
+          },
+          "after": {
+            "id": 2098,
+            "name": "Manaflare Regalia",
+            "item_ids": [
+              273904,
+              273905,
+              273906,
+              273907,
+              280450,
+              280451,
+              280452,
+              280453,
+              280454,
+              280455
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Improves your chance to hit by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Counterspell by 5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases damage done by your spells and effects by up to 21 when fighting Elementals."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown on Arcane Power by 60 sec, causes Combustion to last until you have dealt 4 critical strikes, and increases your chance to trigger Fingers of Frost by 5%."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2099,
+          "before": {
+            "id": 2099,
+            "name": "Grimstitch Armor",
+            "item_ids": [
+              273928,
+              273929,
+              273930,
+              273931,
+              280872,
+              280875,
+              280876,
+              280877,
+              280878,
+              280879
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Improves your chance to hit by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Kidney Shot ability by 3 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "+36 Attack Power against Humanoids."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cost of your Eviscerate and Death Mark abilities by 5 Energy."
+              }
+            ]
+          },
+          "after": {
+            "id": 2099,
+            "name": "Grimstitch Armor",
+            "item_ids": [
+              273928,
+              273929,
+              273930,
+              273931,
+              280872,
+              280875,
+              280876,
+              280877,
+              280878,
+              280879
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Improves your chance to hit by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Kidney Shot ability by 3 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases Attack Power against Humanoids by 36."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cost of your Eviscerate and Death Mark abilities by 5 Energy."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2101,
+          "before": {
+            "id": 2101,
+            "name": "Wildstalker Armor",
+            "item_ids": [
+              273900,
+              273901,
+              273902,
+              273903,
+              280893,
+              280894,
+              280895,
+              280896,
+              280897,
+              280898
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Frost Trap and Freezing Trap abilities by 3 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "+36 Attack Power against Beasts."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Aimed Shot and Multi-Shot abilities by 1 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2101,
+            "name": "Wildstalker Armor",
+            "item_ids": [
+              273900,
+              273901,
+              273902,
+              273903,
+              280893,
+              280894,
+              280895,
+              280896,
+              280897,
+              280898
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Trap abilities by 3 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases Attack Power against Beasts by 36."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Aimed Shot and Multi-Shot abilities by 1 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2102,
+          "before": {
+            "id": 2102,
+            "name": "Battlegear of Glory",
+            "item_ids": [
+              273944,
+              273945,
+              273946,
+              273947,
+              280899,
+              280900,
+              280901,
+              280902,
+              280903,
+              280904
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Intimidating Shout ability by 30 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "+36 Attack Power against Humanoids."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Recklessness ability by 30 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2102,
+            "name": "Battlegear of Glory",
+            "item_ids": [
+              273944,
+              273945,
+              273946,
+              273947,
+              280899,
+              280900,
+              280901,
+              280902,
+              280903,
+              280904
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Intimidating Shout ability by 30 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases Attack Power against Humanoids by 36."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Bloodrage ability by 30 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2103,
+          "before": {
+            "id": 2103,
+            "name": "Battleplate of Glory",
+            "item_ids": [
+              273948,
+              273949,
+              273950,
+              273951,
+              280905,
+              280906,
+              280907,
+              280908,
+              280909,
+              280910
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increased Defense +7"
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Intervene ability by 10 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Reduces the chance for your melee attacks to be Dodged or Parried by 1.2%."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Shield Wall ability by 30 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2103,
+            "name": "Battleplate of Glory",
+            "item_ids": [
+              273948,
+              273949,
+              273950,
+              273951,
+              280905,
+              280906,
+              280907,
+              280908,
+              280909,
+              280910
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases Defense by 7."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Challenging Shout ability by 300 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Reduces the chance for your melee attacks to be Dodged or Parried by 1.2%."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Last Stand ability by 60 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2104,
+          "before": {
+            "id": 2104,
+            "name": "Vestments of Conviction",
+            "item_ids": [
+              273924,
+              273925,
+              273926,
+              273927,
+              280912,
+              280913,
+              280914,
+              280915,
+              280917,
+              280918
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increased Spirit +10"
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Fear Ward spell by 60 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Penance and Prayer of Mending spells by 1 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2104,
+            "name": "Vestments of Conviction",
+            "item_ids": [
+              273924,
+              273925,
+              273926,
+              273927,
+              280912,
+              280913,
+              280914,
+              280915,
+              280917,
+              280918
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases Spirit by 10."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Fear Ward spell by 60 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Penance and Prayer of Mending spells by 1 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2106,
+          "before": {
+            "id": 2106,
+            "name": "Justice Battlegear",
+            "item_ids": [
+              273908,
+              273909,
+              273910,
+              273911,
+              280925,
+              280926,
+              280927,
+              280928,
+              280929,
+              280930
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Hammer of Justice spell by 5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "+36 Attack Power against Undead."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Judgement spell by 0.5 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2106,
+            "name": "Justice Battlegear",
+            "item_ids": [
+              273908,
+              273909,
+              273910,
+              273911,
+              280925,
+              280926,
+              280927,
+              280928,
+              280929,
+              280930
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Hammer of Justice spell by 5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases Attack Power against Undead by 36."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Judgement spell by 0.5 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2107,
+          "before": {
+            "id": 2107,
+            "name": "Justice Armor",
+            "item_ids": [
+              273912,
+              273913,
+              273914,
+              273915,
+              280931,
+              280932,
+              280933,
+              280934,
+              280935,
+              280936
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increased Spirit +10"
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Blessing of Protection spell by 30 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Holy Shock spell by 1 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2107,
+            "name": "Justice Armor",
+            "item_ids": [
+              273912,
+              273913,
+              273914,
+              273915,
+              280931,
+              280932,
+              280933,
+              280934,
+              280935,
+              280936
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases Spirit by 10."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Blessing of Protection spell by 30 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Holy Shock spell by 1 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2108,
+          "before": {
+            "id": 2108,
+            "name": "Justice Battleplate",
+            "item_ids": [
+              273916,
+              273917,
+              273918,
+              273919,
+              280937,
+              280938,
+              280939,
+              280940,
+              280941,
+              280942
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increased Defense +7"
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cast time on your Turn Undead spell by 1.5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Reduces the chance for your melee attacks to be Dodged or Parried by 1.2%."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the duration of Forbearance any time you gain it by 10 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2108,
+            "name": "Justice Battleplate",
+            "item_ids": [
+              273916,
+              273917,
+              273918,
+              273919,
+              280937,
+              280938,
+              280939,
+              280940,
+              280941,
+              280942
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases Defense by 7."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cast time on your Turn Undead spell by 1.5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Reduces the chance for your melee attacks to be Dodged or Parried by 1.2%."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the duration of Forbearance any time you gain it by 10 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2109,
+          "before": {
+            "id": 2109,
+            "name": "The Spiritcaller",
+            "item_ids": [
+              273936,
+              273937,
+              273938,
+              273939,
+              280944,
+              280945,
+              280947,
+              280949,
+              280950,
+              280951
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increased Spirit +10"
+              },
+              {
+                "pieces": 3,
+                "description": "Increases the radius of effect of your beneficial Fire and Water totems by 10 yds."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Riptide spell by 1 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2109,
+            "name": "The Spiritcaller",
+            "item_ids": [
+              273936,
+              273937,
+              273938,
+              273939,
+              280944,
+              280945,
+              280947,
+              280949,
+              280950,
+              280951
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases Spirit by 10."
+              },
+              {
+                "pieces": 3,
+                "description": "Increases the radius of effect of your beneficial Fire and Water totems by 10 yds."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Riptide spell by 1 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2110,
+          "before": {
+            "id": 2110,
+            "name": "The Spiritcaller's Rage",
+            "item_ids": [
+              273932,
+              273933,
+              273934,
+              273935,
+              280952,
+              280953,
+              280954,
+              280955,
+              280956,
+              280957
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Increases the radius of effect of your beneficial Air and Earth totems by 10 yds."
+              },
+              {
+                "pieces": 4,
+                "description": "+36 Attack Power against Elementals."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Stormstrike ability by 0.5 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2110,
+            "name": "The Spiritcaller's Rage",
+            "item_ids": [
+              273932,
+              273933,
+              273934,
+              273935,
+              280952,
+              280953,
+              280954,
+              280955,
+              280956,
+              280957
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Increases the radius of effect of your beneficial Air and Earth totems by 10 yds."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases Attack Power against Elementals by 36."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Stormstrike ability by 0.5 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2111,
+          "before": {
+            "id": 2111,
+            "name": "The Spiritcaller's Storm",
+            "item_ids": [
+              276538,
+              276539,
+              276540,
+              276541,
+              280958,
+              280959,
+              280960,
+              280961,
+              280962,
+              280963
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Improves your chance to hit by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Earthbind Totem spell by 2 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases damage done by your spells and effects by up to 21 when fighting Elementals."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Lava Burst spell by 1 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2111,
+            "name": "The Spiritcaller's Storm",
+            "item_ids": [
+              276538,
+              276539,
+              276540,
+              276541,
+              280958,
+              280959,
+              280960,
+              280961,
+              280962,
+              280963
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Improves your chance to hit by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Earthbind Totem spell by 2 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases damage done by your spells and effects by up to 21 when fighting Elementals."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Lightning Mastery spell by 30 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2112,
+          "before": {
+            "id": 2112,
+            "name": "Grovekeeper Raiment",
+            "item_ids": [
+              273892,
+              273893,
+              273894,
+              273895,
+              280965,
+              280967,
+              280971,
+              280974,
+              280976,
+              280977
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increased Spirit +10"
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown of your Barkskin spell by 10 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Swiftmend spell by 3 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2112,
+            "name": "Grovekeeper Raiment",
+            "item_ids": [
+              273892,
+              273893,
+              273894,
+              273895,
+              280965,
+              280967,
+              280971,
+              280974,
+              280976,
+              280977
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases Spirit by 10."
+              },
+              {
+                "pieces": 3,
+                "description": "Increases the range of your Rebirth spell by 15 yards and reduces its Mana cost by 50%."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Swiftmend spell by 3 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2113,
+          "before": {
+            "id": 2113,
+            "name": "Grovekeeper Rage",
+            "item_ids": [
+              273896,
+              273897,
+              273898,
+              273899,
+              280986,
+              280987,
+              280988,
+              280989,
+              280990,
+              280991
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increased Defense +7"
+              },
+              {
+                "pieces": 3,
+                "description": "Your Rebirth spell is now castable in Bear Form and Dire Bear Form and its cast time is reduced by 2 sec while you are in Bear Form or Dire Bear Form."
+              },
+              {
+                "pieces": 4,
+                "description": "Reduces the chance for your melee attacks to be Dodged or Parried by 1.2%."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Berserk ability by 15 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2113,
+            "name": "Grovekeeper Rage",
+            "item_ids": [
+              273896,
+              273897,
+              273898,
+              273899,
+              280986,
+              280987,
+              280988,
+              280989,
+              280990,
+              280991
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases Defense by 7."
+              },
+              {
+                "pieces": 3,
+                "description": "Reduces the cooldown on your Challenging Roar ability by 300 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Reduces the chance for your melee attacks to be Dodged or Parried by 1.2%."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Barkskin ability by 20 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
+        {
+          "id": 2115,
+          "before": {
+            "id": 2115,
+            "name": "Grovekeeper Ferocity",
+            "item_ids": [
+              273888,
+              273889,
+              273890,
+              273891,
+              280992,
+              280993,
+              280994,
+              280995,
+              280996,
+              280997
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Your Hibernate spell is now castable in Cat Form and its cast time is reduced by 1.5 sec while you are in Cat Form, but Hibernate gains a cooldown of 15 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "+36 Attack Power against Demons."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Shifting Power ability by 1 sec."
+              }
+            ]
+          },
+          "after": {
+            "id": 2115,
+            "name": "Grovekeeper Ferocity",
+            "item_ids": [
+              273888,
+              273889,
+              273890,
+              273891,
+              280992,
+              280993,
+              280994,
+              280995,
+              280996,
+              280997
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "Increases your attack speed and casting speed by 1%."
+              },
+              {
+                "pieces": 3,
+                "description": "Your Hibernate spell is now castable in Cat Form and its cast time is reduced by 1.5 sec while you are in Cat Form, but Hibernate gains a cooldown of 15 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Increases Attack Power against Demons by 36."
+              },
+              {
+                "pieces": 5,
+                "description": "Reduces the cooldown of your Shifting Power ability by 1 sec."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        }
+      ]
+    }
+  }
+}
