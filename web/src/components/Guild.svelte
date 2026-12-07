@@ -98,6 +98,10 @@
   import Skeleton from './ui/Skeleton.svelte';
   import { findMyGuild } from '../lib/guild/my-guild';
   import { GUILD_LOADING } from '../lib/guild/layout';
+  import { fetchGuildSupport, type SupportView } from '../lib/support-api';
+  import { button } from '../lib/ui/button';
+  import SupportBadge from './support/SupportBadge.svelte';
+  import SupportedBy from './support/SupportedBy.svelte';
 
   // Spec §8: "never all seven tabs' data fetched on first paint" extends to their own JS --
   // Overview (and the tab strip itself) load eagerly with GuildShell's own entry chunk;
@@ -114,6 +118,7 @@
   const readinessLazy = createLazyComponent(() => import('./guild/GuildReadiness.svelte'));
   const lootLazy = createLazyComponent(() => import('./guild/GuildLoot.svelte'));
   const settingsLazy = createLazyComponent(() => import('./guild/GuildSettingsTab.svelte'));
+  const supportLazy = createLazyComponent(() => import('./support/GuildSupport.svelte'));
   /** The raid line in the band (raids spec 3.4): its own chunk, started the moment the viewer's
    *  membership is known, so it lands alongside /home and keeps the entry chunk under budget. */
   const bandLineLazy = createLazyComponent(() => import('./guild/RaidBandLine.svelte'));
@@ -297,6 +302,32 @@
       : '',
   );
   const guildId = $derived(home?.guild.id ?? data?.guild.id ?? null);
+
+  /** The guild's support (GET /v1/guilds/{id}/support); null while it loads and where the
+   *  deployment offers no support (404), which hides the tab, the badge and the Boost button. */
+  let support = $state<SupportView | null>(null);
+  $effect(() => {
+    const id = guildId;
+    if (id === null) return;
+    let live = true;
+    fetchGuildSupport(id)
+      .then((view) => {
+        if (live) support = view;
+      })
+      // Support is an extra on this page: a failed read leaves it hidden, never the page broken.
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  });
+  const supportOn = $derived(support !== null);
+  /** The viewer's own characters on the roster: who may boost the guild. */
+  const supportCharacters = $derived(
+    (home?.roster ?? [])
+      .filter((r) => myCharacterKeys.has(r.character_key) && r.verified)
+      .map((r) => ({ key: r.character_key, name: r.name })),
+  );
+  const supportThanks = $derived(typeof window !== 'undefined' && window.location.hash.includes('thanks=1'));
   /** Guild crest round (docs/contracts/2026-10-05-guild-crest-api.md): `home.guild` (the
    *  member-gated fetch) wins once it resolves -- it is the one place a just-saved/removed
    *  crest shows up without a reload (`onCrestChanged` below re-fetches `home`, nothing
@@ -554,7 +585,7 @@
   // ---------------------------------------------------------------------------------------
   function currentHashTab(): GuildTabId {
     const hash = typeof window === 'undefined' ? '' : window.location.hash;
-    return tabFromHash(hash, tabsForRole(role));
+    return tabFromHash(hash, tabsForRole(role, supportOn));
   }
 
   /** A writable `$derived`: recomputes from `role` whenever the viewer's role resolves
@@ -566,7 +597,7 @@
   $effect(() => {
     if (typeof window === 'undefined') return;
     const onHashChange = (): void => {
-      activeTab = tabAfterHashChange(window.location.hash, tabsForRole(role), activeTab);
+      activeTab = tabAfterHashChange(window.location.hash, tabsForRole(role, supportOn), activeTab);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -605,6 +636,7 @@
     else if (activeTab === 'readiness') readinessLazy.load();
     else if (activeTab === 'loot') lootLazy.load();
     else if (activeTab === 'settings') settingsLazy.load();
+    else if (activeTab === 'support') supportLazy.load();
   });
 
   // ---------------------------------------------------------------------------------------
@@ -823,6 +855,13 @@
         data-testid="guild-band-header"
       >
         <PageHeader title={data.guild.name} tone="strong" testid="guild-page-header">
+          {#snippet titleMark()}
+            {#if support !== null}<SupportBadge
+                level={support.level}
+                size={28}
+                testid="guild-support-badge"
+              />{/if}
+          {/snippet}
           {#snippet crest()}
             <FactionCrest {faction} src={guildMark} testid="guild-faction-crest" />
           {/snippet}
@@ -833,8 +872,23 @@
               />
             </span>
           {/snippet}
+          {#snippet notice()}
+            {#if support !== null && support.level > 0 && support.supporters.length > 0}
+              <SupportedBy supporters={support.supporters} />
+            {/if}
+          {/snippet}
+          {#snippet actions()}
+            {#if support !== null && support.mine === null && supportCharacters.length > 0 && activeTab !== 'support'}
+              <button
+                type="button"
+                class={button('primary')}
+                onclick={() => selectTab('support')}
+                data-testid="guild-boost-button">Boost {data?.guild.name}</button
+              >
+            {/if}
+          {/snippet}
           {#snippet tabs()}
-            <GuildTabs active={activeTab} {role} onSelect={selectTab} />
+            <GuildTabs active={activeTab} {role} onSelect={selectTab} support={supportOn} />
             {#if activeTab === 'roster' && officerView && guildPath !== ''}
               <!-- The Roster's sub-views (batch 3): its members here, the applications on their own page. -->
               <TabStrip
@@ -939,6 +993,16 @@
       </header>
     </div>
 
+    {#if activeTab === 'overview' && home?.guild.header_url}
+      <!-- A supported guild's header image (level I perk; the API sends none below it). -->
+      <img
+        src={home.guild.header_url}
+        alt=""
+        class="rounded-plate aspect-[4/1] max-h-[240px] w-full object-cover"
+        data-testid="guild-header-image"
+      />
+    {/if}
+
     {#if activeTab === 'overview'}
       {#if overviewLazy.current}
         <overviewLazy.current
@@ -975,6 +1039,7 @@
           onDecline={(row) => void onRemove(row)}
           onApproveAll={() => void onApproveAll()}
           profileHref={(row) => rosterProfileHref(row, { officer: officerView, myCharacterKey, guildPath })}
+          tag={home.guild.tag ?? null}
           table={{
             roster: home.roster,
             pending: home.pending ?? [],
@@ -1087,6 +1152,20 @@
       {:else}
         <Skeleton lines={6} minHeight="min-h-[360px]" testid="guild-loot-skeleton" />
         {@render lazyFallback(lootLazy)}
+      {/if}
+    {:else if activeTab === 'support' && support !== null && guildId !== null}
+      {#if supportLazy.current}
+        <supportLazy.current
+          {guildId}
+          guildName={data.guild.name}
+          view={support}
+          characters={supportCharacters}
+          thanks={supportThanks}
+          onView={(next) => (support = next)}
+        />
+      {:else}
+        <Skeleton lines={6} minHeight="min-h-[480px]" testid="guild-support-skeleton" />
+        {@render lazyFallback(supportLazy)}
       {/if}
     {:else if activeTab === 'settings' && officerView && home !== null}
       {#if settingsLazy.current}

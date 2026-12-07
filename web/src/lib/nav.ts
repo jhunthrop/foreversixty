@@ -63,8 +63,10 @@ export const NAV_FOOTER: readonly NavDoor[] = [
   door('Account', '/account', 'account'),
 ];
 
-/** The viewer's guild's sub-pages under its name in the nav. Support joins in plan 3. */
-export type GuildPageId = 'overview' | 'raids' | 'roster' | 'applications' | 'loot' | 'readiness' | 'settings';
+/** The viewer's guild's sub-pages under its name in the nav. Support shows only where the
+ *  deployment offers it (NavGuild reads the guild's support first). */
+export type GuildPageId =
+  'overview' | 'raids' | 'roster' | 'applications' | 'loot' | 'readiness' | 'support' | 'settings';
 
 export interface GuildPage {
   readonly id: GuildPageId;
@@ -81,6 +83,7 @@ export const GUILD_PAGES: readonly GuildPage[] = [
   { id: 'applications', label: 'Applications', icon: 'paste-export' },
   { id: 'loot', label: 'Loot council', icon: 'bis' },
   { id: 'readiness', label: 'Readiness', icon: 'target' },
+  { id: 'support', label: 'Support', icon: 'premium' },
   { id: 'settings', label: 'Settings', icon: 'manage', officer: true },
 ];
 

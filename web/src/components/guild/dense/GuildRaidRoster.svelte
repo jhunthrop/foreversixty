@@ -6,6 +6,7 @@
      on every figure, filters by group and name. Waiting approvals sit above it on one line. Reads the
      home it is given plus the attendance grid (officers), the loot history and the readiness board. -->
 <script lang="ts">
+  import { tagLabel } from '../../../lib/guild/header-api';
   import { raidCopy } from '../../../lib/guild/raid-copy';
   import CharacterName from '../../ui/CharacterName.svelte';
   import { onMount, type ComponentProps } from 'svelte';
@@ -63,6 +64,7 @@
     onApproveAll,
     table,
     now,
+    tag = null,
   }: {
     guildId: number;
     roster: readonly GuildRosterRow[];
@@ -78,6 +80,8 @@
     /** The account view (ranks, Remove, members with no account, mains and alts), under the board. */
     table?: ComponentProps<typeof GuildRosterTable>;
     now?: Date;
+    /** The guild's tag beside each name (a level I support perk; null below it). */
+    tag?: string | null;
   } = $props();
 
   /** Which press the page-wide `busy` belongs to, so only that button shows its busy word. */
@@ -334,7 +338,14 @@
           >
             {#snippet icon()}<Crest cls={row.cls} size={28} />{/snippet}
             {#snippet name()}
-              <CharacterName name={row.name} cls={row.cls} href={href ?? undefined} weight="inherit" />
+              <CharacterName
+                name={row.name}
+                cls={row.cls}
+                href={href ?? undefined}
+                weight="inherit"
+              />{#if tag}<span class="text-muted ml-1.5 font-normal" data-testid="guild-roster-tag"
+                  >{tagLabel(tag)}</span
+                >{/if}
             {/snippet}
             {#snippet sub()}{row.spec}{rankWord(row.rank)}{#if row.cells.length > 0}<span class="ui-st-phone"
                   ><span class="block pt-0.5"

@@ -23,6 +23,7 @@ export function nightFromHash(hash: string): string | null {
 
 /** The tab id a hash names: a night's hash belongs to the Raids tab. Lower-cased otherwise. */
 export function tabIdOfHash(hash: string): string {
-  const fragment = hash.replace(/^#/, '');
+  // A return from Checkout lands on `#support?thanks=1`: the tab is the part before the `?`.
+  const fragment = hash.replace(/^#/, '').split('?')[0] ?? '';
   return nightFromHash(hash) === null ? fragment.toLowerCase() : 'raids';
 }

@@ -13,9 +13,17 @@
     pathname,
     hash,
     support,
-  }: { view: NavGuildView; pathname: string; hash: string; support?: Snippet<[NavGuildView]> } = $props();
+    supportOn = false,
+  }: {
+    view: NavGuildView;
+    pathname: string;
+    hash: string;
+    support?: Snippet<[NavGuildView]>;
+    /** The deployment offers guild support: the Support page shows. */
+    supportOn?: boolean;
+  } = $props();
 
-  const rows = $derived(navGuildRows(view));
+  const rows = $derived(navGuildRows(view, supportOn));
 </script>
 
 <div class="nav-guild" data-testid="nav-guild">
