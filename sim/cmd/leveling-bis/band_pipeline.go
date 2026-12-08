@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/sim/api"
+	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
 
 // factionRace is one faction a band is ranked for, and the guide's race for it.
@@ -157,6 +158,12 @@ func (r bandRanker) finish(fw *factionWork) (*factionRun, error) {
 	}
 	effectSeconds := time.Since(effectStart).Seconds()
 	picks = fillEmptyOffHand(r.spec.Spec, fw.pickBySlot, enforceTwoHandOffHandInvariant(picks))
+	// Two-hander against dual wield, by sim (weapon_hands.go).
+	var handNotes []string
+	picks, handNotes = rankWeaponHands(r.runner, r.spec, leveling.DualWieldSpecs[r.spec.Spec], fw.race, r.band, r.talents, picks, fw.pickBySlot)
+	for _, n := range handNotes {
+		r.logf("%s %s: %s", fw.faction, r.pass, n)
+	}
 
 	verifyStart := time.Now()
 	verified, err := verifyAndSwap(r.runner, r.spec, fw.race, r.spec.ClassSlug, r.band, r.talents, picks, fw.pickBySlot)
