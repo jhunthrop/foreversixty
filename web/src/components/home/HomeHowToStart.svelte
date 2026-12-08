@@ -14,7 +14,7 @@
   const hrefs = $derived([signInHref, homeHrefs.addon]);
 </script>
 
-<Frame plain region={sectionRegion(homeCopy.howToStart)} testid="home-how-to-start">
+<Frame frame="plain" region={sectionRegion(homeCopy.howToStart)} testid="home-how-to-start">
   <SectionTitle class="pb-[6px]" title={homeCopy.howToStart} />
   {#each homeCopy.steps as step, index (step.title)}
     <Row

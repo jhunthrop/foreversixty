@@ -8,14 +8,14 @@ function card(level: number): string {
 }
 
 describe('GuildCard', () => {
-  it('is plain at levels 0 and 1, framed at II and the lead with corners at III', () => {
+  it('is plain at levels 0 and 1, framed at II and the gilt lead at III', () => {
     expect(card(0)).not.toContain('ui-framed');
     expect(card(1)).not.toContain('ui-framed');
     expect(card(2)).toContain('ui-framed');
     expect(card(2)).not.toContain('ui-lead');
     const lead = card(3);
     expect(lead).toContain('ui-lead');
-    expect(lead.match(/ui-frame-corner/g)).toHaveLength(4);
+    expect(lead).not.toContain('ui-frame-corner');
   });
 
   it('wears its level badge from I to III, none at 0', () => {

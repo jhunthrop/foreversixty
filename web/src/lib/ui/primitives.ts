@@ -50,9 +50,6 @@ export function classTone(classSlug: string): TitleTone {
   return isClassSlug(slug) ? { classSlug: slug } : 'strong';
 }
 
-/** The art behind a title band (ui/PageHeader, Base.astro): the painted blue band, or home's hero. */
-export type BandArt = 'band' | 'hero';
-
 /** The CSS colour a title tone paints with, always a token: a heading's cream when it has no
  *  class or faction (round 5). */
 export function titleColor(tone: TitleTone): string {
@@ -207,14 +204,21 @@ export function basisText(basis: GainBasis): string {
  *  its island mounts. The only place outside the component that may name it. */
 /** Round 5's panel: the card brown-black, a black hairline inside a warm outer ring, the 10 px
  *  radius (ui/panel.css draws the ring and the framed and lead variants). */
-export const PLATE_SURFACE = 'ui-plate ui-surface min-w-0';
+/** A plate's box without its surface: Plate and the cards add `frameClass` for the pad. */
+export const PLATE_BASE = 'ui-plate min-w-0';
+export const PLATE_SURFACE = `${PLATE_BASE} ui-surface`;
 
-/** A panel's emphasis (round 5: two or three featured panels a page, flourishes on the lead only):
- *  `plain` the rounded panel, `framed` the cream inset line, `lead` the line and corner flourishes. */
+/** A panel's level (book spec 3.3, each a superset of the last): `plain` the leather pad, `framed`
+ *  the pad and the bookplate rule, `lead` the pad and the gilt bookplate rule. */
 export type PanelFrame = 'plain' | 'framed' | 'lead';
 
-/** The class a frame adds to a surface. */
-export function frameClass(frame: PanelFrame): string {
-  if (frame === 'lead') return 'ui-framed ui-lead';
-  return frame === 'framed' ? 'ui-framed' : '';
+const FRAME_CLASS: Record<PanelFrame, string> = {
+  plain: 'ui-surface',
+  framed: 'ui-surface ui-framed',
+  lead: 'ui-surface ui-lead',
+};
+
+/** The classes that draw a panel: its pad and frame, flat (no tile, no lit top) when asked. */
+export function frameClass(frame: PanelFrame, opts: { flat?: boolean } = {}): string {
+  return opts.flat === true ? `${FRAME_CLASS[frame]} ui-surface-flat` : FRAME_CLASS[frame];
 }

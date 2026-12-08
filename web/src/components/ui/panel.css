@@ -1,77 +1,59 @@
 /* web/src/components/ui/panel.css
-   Round 5's surfaces (design/specs/2026-11-09-directions.md, Corners and The frame): one panel,
-   drawn here once and worn by Plate, Section's boxed form, Frame, the overlays and any surface
-   that names `.ui-surface`. Imported by global.css, so the static pages and the API's island
-   pages carry it.
+   The leather pads (book spec 2026-12-08 3.3): one panel, drawn here once and worn by Plate,
+   Section's boxed form, Frame, the overlays and any surface that names `.ui-surface`. Imported by
+   global.css, so the static pages and the API's island pages carry it. Three levels, one language,
+   each a superset of the last (lib/ui/primitives.ts frameClass):
 
-     .ui-surface   the card brown-black, a black hairline inside a warm outer ring, the 10 px
-                   radius. Its muted ink is the card's (global.css).
-     .ui-framed    a 1 px cream line at 42 %, inset 6 px, following the radius: their bordered
-                   square elements, rounded. Two or three featured panels a page, never more.
-     .ui-lead      the page's one lead panel: the framed line plus the corner flourishes
-                   (ui/FrameCorners.svelte draws them; they sit in the 4 px inset). */
+     .ui-surface       the pad: panel-ink border, 9 px radius, the lit top over the leather tile.
+     .ui-framed        plus the bookplate rule, a nine-slice inset 6 px with scooped corners.
+     .ui-lead          plus the gilt bookplate rule (guild boost level III).
+     .ui-surface-flat  the pad without the tile and the lit top (prose, charts, class-coloured heads).
+     .ui-fleuron       the page's one ornament, centred on the hero card's top rule. */
 
 @layer components {
   .ui-surface {
     position: relative;
-    border: 1px solid black;
+    border: 1px solid var(--color-panel-ink);
     border-radius: var(--radius-plate);
-    background: var(--color-raised);
-    box-shadow: 0 0 0 1px var(--color-panel-edge);
+    background:
+      var(--panel-lit),
+      var(--panel-tile) 0 0 / var(--panel-tile-size) var(--panel-tile-size),
+      var(--color-raised);
+    box-shadow: var(--shadow-panel);
   }
-  .ui-framed::before {
+  .ui-surface-flat {
+    background: var(--color-raised);
+  }
+  :is(.ui-framed, .ui-lead)::before {
     content: '';
     position: absolute;
     inset: 6px;
     z-index: 1;
-    border: 1px solid var(--color-frame-line);
-    border-radius: calc(var(--radius-plate) - 4px);
+    border: 20px solid transparent;
+    border-image: var(--bookplate) 20 / 20px stretch;
     pointer-events: none;
   }
-  .ui-frame-corner {
+  .ui-lead::before {
+    border-image-source: var(--bookplate-gilt);
+  }
+  .ui-fleuron {
     position: absolute;
-    z-index: 1;
-    width: 64px;
-    height: 64px;
-    color: var(--color-cream);
-    opacity: 0.8;
-    pointer-events: none;
-  }
-  @media (width < 640px) {
-    .ui-frame-corner {
-      width: 44px;
-      height: 44px;
+    z-index: 3;
+    top: 1px;
+    left: 50%;
+    width: 46px;
+    height: 14px;
+    padding: 0 6px;
+    translate: -50% 0;
+    background: var(--color-fleuron-ground);
+
+    &::before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--color-fleuron);
+      mask: var(--fleuron) center / contain no-repeat;
     }
   }
-  .ui-frame-corner[data-corner='tl'] {
-    top: 4px;
-    left: 4px;
-  }
-  .ui-frame-corner[data-corner='tr'] {
-    top: 4px;
-    right: 4px;
-    transform: scaleX(-1);
-  }
-  .ui-frame-corner[data-corner='br'] {
-    right: 4px;
-    bottom: 4px;
-    transform: scale(-1, -1);
-  }
-  .ui-frame-corner[data-corner='bl'] {
-    bottom: 4px;
-    left: 4px;
-    transform: scaleY(-1);
-  }
-}
-
-/* Every surface drawn on the earth ground restores the card's muted ink (global.css's body sets
-   the ground's, white at .5 being 3.2:1 on the earth). Outside the layers, so it holds whatever
-   utilities the surface also carries. */
-.ui-surface,
-.ui-overlay,
-.ui-countdown,
-.bg-raised,
-.bg-bg,
-.bg-foot {
-  --color-muted: var(--color-muted-card);
 }

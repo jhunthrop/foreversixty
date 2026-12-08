@@ -23,13 +23,12 @@
   import { progressLine } from '../../../lib/guild/progress-line';
   import { replySpeedLine } from '../../../lib/guild/reply-speed';
   import { levelNumeral, supportBadgeSrc } from '../../../lib/support';
-  import { PLATE_SURFACE, classColor, frameClass } from '../../../lib/ui/primitives';
+  import { PLATE_BASE, classColor, frameClass } from '../../../lib/ui/primitives';
   import Crest from '../../ui/Crest.svelte';
   import FactionCrest from '../../character/FactionCrest.svelte';
   import { guildMarkSrc } from '../../../lib/guild/mark';
   import Divided from '../../ui/Divided.svelte';
   import WeekStrip from '../../ui/WeekStrip.svelte';
-  import FrameCorners from '../../ui/FrameCorners.svelte';
   import Tag from '../../ui/Tag.svelte';
   import { cardViewBeacon } from '../../../lib/guild/view-beacon';
 
@@ -74,14 +73,13 @@
 </script>
 
 <a
-  class="{PLATE_SURFACE} {frameClass(frame)} guild-card flex flex-col"
+  class="{PLATE_BASE} {frameClass(frame)} guild-card flex flex-col"
   class:pb-2={frame === 'lead'}
   href={guild.path}
   data-testid="guild-card"
   data-level={level}
   use:cardViewBeacon={guild.guild_id}
 >
-  {#if frame === 'lead'}<FrameCorners />{/if}
   {#if header !== null}
     <img
       class="guild-card-header h-[72px] w-full object-cover"

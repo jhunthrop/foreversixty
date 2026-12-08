@@ -2,10 +2,12 @@
 import { createRawSnippet, type Component } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
+import { frameClass } from '../../lib/ui/primitives';
 import Button from './Button.svelte';
 import ControlBar from './ControlBar.svelte';
 import Field from './Field.svelte';
 import Figure from './Figure.svelte';
+import Frame from './Frame.svelte';
 import FormRow from './FormRow.svelte';
 import Inspector from './Inspector.svelte';
 import ItemIcon from './ItemIcon.svelte';
@@ -112,13 +114,35 @@ describe('Plate', () => {
     expect(body).not.toContain('card-surface');
   });
 
-  it('frames a featured panel, with corner flourishes only on the lead', () => {
+  it('frames a featured panel with the bookplate, the lead with the gilt one; no corner flourishes', () => {
     const framed = html(Plate, { frame: 'framed', children: text('<p>x</p>') });
     const lead = html(Plate, { frame: 'lead', children: text('<p>x</p>') });
-    expect(framed).toContain('ui-framed');
-    expect(framed).not.toContain('ui-frame-corner');
-    expect(lead).toContain('ui-framed ui-lead');
-    expect(lead.match(/ui-frame-corner/g)).toHaveLength(4);
+    expect(framed).toContain('ui-surface ui-framed');
+    expect(lead).toContain('ui-lead');
+    expect(framed + lead).not.toContain('ui-frame-corner');
+  });
+
+  it('draws the flat variant and the one fleuron', () => {
+    expect(html(Plate, { flat: true, children: text('<p>x</p>') })).toContain('ui-surface-flat');
+    expect(html(Plate, { ornate: true, children: text('<p>x</p>') }).match(/ui-fleuron/g)).toHaveLength(1);
+  });
+});
+
+describe('frameClass (book spec 3.3)', () => {
+  it('names the pad, the bookplate, the gilt bookplate and the flat pad', () => {
+    expect(frameClass('plain')).toBe('ui-surface');
+    expect(frameClass('framed')).toContain('ui-surface ui-framed');
+    expect(frameClass('lead')).toContain('ui-lead');
+    expect(frameClass('plain', { flat: true })).toContain('ui-surface-flat');
+  });
+
+  it('Frame with ornate renders exactly one fleuron', () => {
+    const body = html(Frame, { ornate: true, children: text('<p>x</p>') });
+    expect(body.match(/class="ui-fleuron"/g)).toHaveLength(1);
+  });
+
+  it('FrameCorners is gone', () => {
+    expect(Object.keys(import.meta.glob('./FrameCorners.svelte'))).toEqual([]);
   });
 });
 
@@ -157,9 +181,9 @@ describe('Section', () => {
       children: text('<table></table>'),
     });
     expect(body).toContain('data-region="section-players"');
-    expect(body).toContain('ui-framed ui-lead');
+    expect(body).toContain('ui-surface ui-lead');
     expect(body.indexOf('ui-surface')).toBeGreaterThan(body.indexOf('section-players'));
-    expect(body.match(/ui-frame-corner/g)).toHaveLength(4);
+    expect(body).not.toContain('ui-frame-corner');
     expect(body.indexOf('ui-section-title')).toBeGreaterThan(body.indexOf('ui-surface'));
     expect(body).toContain('ui-section-panel-flush');
     expect(body).not.toContain('ui-section-rule');

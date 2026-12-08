@@ -29,7 +29,7 @@ describe('Crest', () => {
 
   it('draws the LX seal in a muted ring for no class, never a person glyph or a broken request', () => {
     const body = svelte({ cls: '', size: 36, testid: 't' });
-    expect(body).toMatch(/src="\/art\/seal-[^"]+"/);
+    expect(body).toMatch(/src="\/art\/book\/seal[^"]*"/);
     expect(body).toContain('crest-none');
     expect(body).toContain('--c: var(--color-muted)');
     expect(body).toContain('data-testid="t-fallback"');
