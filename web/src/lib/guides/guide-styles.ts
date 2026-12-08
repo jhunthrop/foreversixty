@@ -6,7 +6,6 @@
 import type { GuideStyle } from '../../content.config';
 import type { SpecStyle } from '../sim/specs';
 import { selectableStyle } from '../styles/playstyle';
-import { playstyleCopy } from '../styles/copy';
 import type { DecodedTreeView } from './build-tree';
 import type { RotationItem, SpellLookup } from './rotation-lists';
 
@@ -20,9 +19,11 @@ export interface GuideStyleView {
   trees: DecodedTreeView[];
   /** The stats in the guide's order, weighed by the style's own band (stat-lane.ts). */
   statPriority: string[];
-  /** The one line under the style's numbers while it is not yet checked against logs. */
-  marker?: string;
 }
+
+/** A style's At a glance shows its whole loop: no Rotation section of its own lists the rest
+ *  until its APL publishes (survival playstyles build review r2, 2026-12-07). */
+export const STYLE_GLANCE_ROTATION_ROWS = 6;
 
 export function guideStyleViews(
   styles: readonly SpecStyle[],
@@ -41,7 +42,6 @@ export function guideStyleViews(
       code: entry.build,
       trees,
       statPriority: [...entry.statPriority],
-      ...(style.logChecked ? {} : { marker: playstyleCopy.marker(style.label) }),
     });
   }
   return views;
@@ -61,18 +61,19 @@ export function styleBuildBlock(view: GuideStyleView): {
 /** A style's frontmatter priority as rotation rows, named and iconed from the build's spell
  *  data; a spell the build does not know is left out rather than shown unnamed. */
 export function stylePriorityRows(
-  priority: readonly { spell: number; clause: string }[],
+  priority: readonly { spell: number; clause: string; icon?: string }[],
   facts: SpellLookup,
 ): RotationItem[] {
-  return priority.flatMap(({ spell, clause }) => {
+  return priority.flatMap(({ spell, clause, icon: fallbackIcon }) => {
     const known = facts(spell);
     if (known === undefined) return [];
+    const icon = known.icon ?? fallbackIcon;
     return [
       {
         spellId: spell,
         name: known.name,
         ...(known.rank ? { rank: known.rank } : {}),
-        ...(known.icon === undefined ? {} : { icon: known.icon }),
+        ...(icon === undefined ? {} : { icon }),
         clause,
       },
     ];

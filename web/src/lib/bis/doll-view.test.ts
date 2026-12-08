@@ -112,13 +112,26 @@ describe('dollCellFor, signed out', () => {
     expect(dollCellFor({ ...ROW, enchant: 'Agility' }, OUT).enchant).toBeUndefined();
   });
 
-  it('names the runner-up with no figure on an unpriced row (a style with no band numbers)', () => {
+  it('says nothing where the figure would be on an unpriced row (a style with no band numbers)', () => {
     const unpriced = dollCellFor({ ...ROW, alts: [{ id: 2, delta: 0 }], unpriced: true }, OUT);
-    expect(unpriced.gain?.value).toBe('\u2014');
-    expect(unpriced.gain?.unit).toBeUndefined();
-    expect(unpriced.gain?.basis?.prefix).toBe('Runner-up');
-    expect(unpriced.gain?.basis?.item?.name).toBe("Trapper's Leather Hood");
-    expect(dollCellFor({ ...SHOULDER, unpriced: true }, OUT).gain?.basis?.prefix).toBe('Only option');
+    expect(unpriced.gain).toBeUndefined();
+    expect(unpriced.runnerUp).toBeUndefined();
+    expect(dollCellFor({ ...SHOULDER, unpriced: true }, OUT).gain).toBeUndefined();
+  });
+
+  it('names an unpriced weapon row by its real runner-up, never a bare word', () => {
+    const weapon = {
+      ...ROW,
+      slot: 'main_hand',
+      label: 'Main Hand',
+      alts: [{ id: 2, delta: 0 }],
+      unpriced: true as const,
+    };
+    const cell = dollCellFor(weapon, OUT);
+    expect(cell.gain).toBeUndefined();
+    expect(cell.runnerUp?.name).toBe("Trapper's Leather Hood");
+    expect(dollCellFor({ ...weapon, alts: [] }, OUT).runnerUp).toBeUndefined();
+    expect(dollCellFor({ ...weapon, unpriced: undefined }, OUT).runnerUp).toBeUndefined();
   });
 
   it('names the nearest alternative that does not tie when the runner-up ties', () => {

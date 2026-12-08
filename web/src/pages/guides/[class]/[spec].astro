@@ -53,7 +53,12 @@ import {
   SPEC_SECTIONS,
   type SpecSection,
 } from '../../../lib/guides/sections';
-import { guideStyleViews, styleBuildBlock, stylePriorityRows } from '../../../lib/guides/guide-styles';
+import {
+  guideStyleViews,
+  STYLE_GLANCE_ROTATION_ROWS,
+  styleBuildBlock,
+  stylePriorityRows,
+} from '../../../lib/guides/guide-styles';
 import { defaultStyle, playstyleGroup, specStyles } from '../../../lib/styles/playstyle';
 import { STYLE_REGION_ATTR, styleHeadScript, styleRegionCss } from '../../../lib/styles/page-style';
 import { playstyleCopy } from '../../../lib/styles/copy';
@@ -190,8 +195,9 @@ const styleGlances = styleViews.map((view) => {
   return {
     view,
     trees: guideTalentTrees(build, classSlug, view.trees),
-    rotation: glanceRotation(priority, raceNames),
-    // The style band's own weights, or no column until it publishes them (no bare names).
+    // A style's plate shows its loop whole (it has no Rotation section of its own yet).
+    rotation: glanceRotation(priority, raceNames, STYLE_GLANCE_ROTATION_ROWS),
+    // The style band's own weights; until it publishes them, the guide's stat order with no figure.
     stats: guideStatLane(build, classSlug, fullSpecId, recommendedRaces, view.statPriority, view.id),
   };
 });
@@ -361,7 +367,7 @@ const jsonLd = [
               rotation={styleRotation}
               rotationTitle={guidesCopy.rotationRailTitle}
               stats={styleStats}
-              note={view.marker}
+              statNames={view.statPriority}
               testid={`guide-glance-${view.id}`}
             />
           </div>

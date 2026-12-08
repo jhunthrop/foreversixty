@@ -20,6 +20,7 @@
     notes,
     weightsHref,
     whereAction,
+    statOrder = [],
   }: {
     model: BisBandModel;
     stack: StackView;
@@ -29,6 +30,9 @@
     weightsHref?: string;
     /** Where to go's one link (the pre-raid list). */
     whereAction?: { label: string; href: string; onclick?: (event: MouseEvent) => void };
+    /** A playstyle's stat order from its guide, shown ranked with no figure while its band has
+     *  no weights of its own (style-model.ts: it never borrows the default's). */
+    statOrder?: readonly string[];
   } = $props();
 
   const setFacts = $derived.by((): Fact[] => {
@@ -76,7 +80,14 @@
   {/if}
   <Section title={bisCopy.stackTitle} boxed testid="bis-weights">
     <div class="bis-side-body">
-      {#if stackFacts.length > 0}<Facts items={stackFacts} />{/if}
+      {#if stackFacts.length > 0}<Facts items={stackFacts} />{:else if statOrder.length > 0}<ol
+          class="bis-stat-order"
+          data-testid="bis-stat-order"
+        >
+          {#each statOrder as name, index (name)}<li>
+              <span class="bis-stat-rank">{index + 1}</span><span>{name}</span>
+            </li>{/each}
+        </ol>{/if}
       {#if stack.unitLine}<p class="bis-side-line" data-testid="bis-weights-unit">{stack.unitLine}</p>{/if}
       {#each notes as note (note.testid)}
         <p class="bis-side-line" title={note.title} data-testid={note.testid}>{note.text}</p>
@@ -125,6 +136,22 @@
     display: flex;
     flex-direction: column;
     padding-bottom: 8px;
+  }
+  /* The guide's stat order, ranked like its Stat priority, until the band has weights. */
+  .bis-stat-order {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .bis-stat-order li {
+    display: flex;
+    gap: 10px;
+  }
+  .bis-stat-rank {
+    min-width: 1ch;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
   }
   .bis-side-line {
     margin-top: 10px;

@@ -44,6 +44,9 @@ export interface DollCell {
   /** Detail only: line 2 of the cell is the source alone (owner decision, option C). */
   note?: DollNote;
   gain?: GainFigure;
+  /** A weapon's next best where the band has no figure to price it (a style the ranker has not
+   *  simmed): named, with its icon, in place of the gain. */
+  runnerUp?: ItemRef;
   /** The worn item's small icon beside the gain (compare mode). */
   worn?: ItemRef;
   /** An empty slot's line 1: "Nothing better yet" (a pick), "Empty" (worn). */

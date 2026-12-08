@@ -96,6 +96,7 @@
     styles = [],
     raceOptions,
     dataHref,
+    styleStatOrder = {},
   }: {
     spec: string;
     classSlug: string;
@@ -117,6 +118,8 @@
     raceOptions: Readonly<Record<Faction, readonly { value: string; label: string }[]>>;
     /** The page's full data (every band); the HTML carries only the default state's slice. */
     dataHref: string;
+    /** Each playstyle's stat order from its guide, by style id (What to stack before weights). */
+    styleStatOrder?: Readonly<Record<string, readonly string[]>>;
   } = $props();
 
   const inline = readBisPageData(spec);
@@ -202,6 +205,8 @@
   const cells = $derived(styleModel ? twoHandedSockets(listCells) : listCells);
   const stops = $derived(itinerary(model, cells));
   const stack = $derived(stackView(model));
+  /** A style with no weights of its own: its guide's stat order fills What to stack. */
+  const statOrder = $derived(shownStyle === fallbackStyle ? [] : (styleStatOrder[shownStyle ?? ''] ?? []));
   const figure = $derived(setFigureFor(model, state.sources, changed));
   /** A figure of a style not yet checked against logs says "simmed" in its unit line. */
   const figureUnit = $derived(marked ? `${model.unit}, ${playstyleCopy.simmed}` : model.unit);
@@ -522,6 +527,7 @@
           {notes}
           weightsHref={simWeightsHref(model.answer.simHref)}
           whereAction={preRaidAction}
+          {statOrder}
         />
       </div>
       <div class="bis-route">

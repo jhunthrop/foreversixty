@@ -357,8 +357,11 @@ describe('/guides/mage/frost (the class-guide blocks)', () => {
     expect(ranked).toEqual(numberedRows);
     // A row a player cannot gear for is in neither.
     expect(glance).not.toContain('Not on any item');
-    // The plate keeps the hit cap under its ranks.
-    expect(blockOf(main, 'guide-glance-hit-cap', 400)).toContain(`>${line!.cap}</b>`);
+    // The plate keeps the hit cap under its ranks, one line: the breakdown is its title and the
+    // Stat priority section's (survival playstyles build review r2, 2026-12-07).
+    const capBlock = blockOf(main, 'guide-glance-hit-cap', 400).split('</p>')[0]!;
+    expect(capBlock).toContain(`>${line!.cap}</b>`);
+    if (line!.detail !== undefined) expect(capBlock).not.toContain(`· ${line!.detail}`);
   });
 
   it('gives the plate a Rotation column: the first four priority lines and a Full priority link', () => {

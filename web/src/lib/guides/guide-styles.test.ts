@@ -43,7 +43,7 @@ describe('guideStyleViews (the guide gate)', () => {
     );
   });
 
-  it('builds the view of an enabled style with a decoding build, marker on until logs check it', () => {
+  it('builds the view of an enabled style with a decoding build; the log marker stays on BiS only', () => {
     expect(guideStyleViews([MELEE, WEAVE], { weave: weaveEntry }, decode)).toEqual([
       {
         id: 'weave',
@@ -51,11 +51,8 @@ describe('guideStyleViews (the guide gate)', () => {
         code: 'FS1:ok',
         trees: TREES,
         statPriority: ['Hit', 'Agility'],
-        marker: 'Weave is simmed, not yet checked against logs.',
       },
     ]);
-    const checked = guideStyleViews([MELEE, { ...WEAVE, logChecked: true }], { weave: weaveEntry }, decode);
-    expect(checked[0]?.marker).toBeUndefined();
   });
 });
 
@@ -94,5 +91,17 @@ describe('stylePriorityRows', () => {
       { spellId: 75, name: 'Auto Shot', clause: 'Every shot' },
       { spellId: 20904, name: 'Aimed Shot', rank: 6, icon: 'inv_spear_07', clause: 'On the shared cooldown' },
     ]);
+  });
+
+  it("takes the guide's icon for a spell the data ships none for (Auto Shot), never over the data's", () => {
+    expect(
+      stylePriorityRows(
+        [
+          { spell: 75, clause: 'Every shot', icon: 'ability_whirlwind' },
+          { spell: 20904, clause: 'On the shared cooldown', icon: 'ability_whirlwind' },
+        ],
+        facts,
+      ).map((row) => row.icon),
+    ).toEqual(['ability_whirlwind', 'inv_spear_07']);
   });
 });

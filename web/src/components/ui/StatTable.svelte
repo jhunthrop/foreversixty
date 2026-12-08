@@ -64,7 +64,7 @@
   data-action={action ? 'true' : undefined}
   data-bar={bar ? 'true' : 'false'}
   data-icons={icons ? undefined : 'false'}
-  style:--st-n={columns.length}
+  style:--st-n={Math.max(columns.length, 1)}
   data-wrap-list={wrap ? '' : undefined}
   data-testid={testid}
 >

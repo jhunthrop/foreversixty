@@ -151,17 +151,12 @@ function levelFlag(required: number | undefined, character: DollCharacter | unde
  * Signed out: the pick's lead over its best runner-up, with the runner-up named under it (§5.10
  * items 1 and 5, option C). A tied runner-up names the nearest alternative that does not tie.
  */
-function leadGain(row: BisRowModel, deps: DollViewDeps): GainFigure {
+function leadGain(row: BisRowModel, deps: DollViewDeps): GainFigure | undefined {
+  // No figure, no word in its place: an unpriced row says nothing there (build review r2).
+  if (row.unpriced) return undefined;
   const unit = unitWord(deps.unit);
   const next = row.alts[0];
   if (next === undefined) return { value: '\u2014', basis: { prefix: bisCopy.onlyOption }, tone: 'muted' };
-  if (row.unpriced) {
-    return {
-      value: '\u2014',
-      basis: { prefix: bisCopy.runnerUp, item: itemRef(next.id, deps) },
-      tone: 'muted',
-    };
-  }
   if (!isTie(next.delta)) {
     return {
       value: signedFigure(-next.delta),
@@ -266,6 +261,13 @@ export function kindWord(kind: string | undefined): string {
  *  the detail. */
 const WEAPON_SLOTS: ReadonlySet<string> = new Set(['main_hand', 'off_hand', 'ranged']);
 
+/** An unpriced weapon row's next best, by name: the one runner-up worth naming with no figure. */
+function unpricedRunnerUp(row: BisRowModel, deps: DollViewDeps): Pick<DollCell, 'runnerUp'> {
+  const next = row.alts[0];
+  if (!row.unpriced || next === undefined || !WEAPON_SLOTS.has(row.slot)) return {};
+  return { runnerUp: itemRef(next.id, deps) };
+}
+
 /** The row's own cell, as the unfiltered pick. */
 function pickCell(row: BisRowModel, pickId: number, deps: DollViewDeps): DollCell {
   const item = itemOf(pickId, deps);
@@ -282,6 +284,7 @@ function pickCell(row: BisRowModel, pickId: number, deps: DollViewDeps): DollCel
     ...(row.enchant !== undefined && WEAPON_SLOTS.has(row.slot) ? { enchant: row.enchant } : {}),
     note: compare?.note,
     gain: compare?.gain ?? leadGain(row, deps),
+    ...unpricedRunnerUp(row, deps),
     worn: compare?.worn,
   };
 }

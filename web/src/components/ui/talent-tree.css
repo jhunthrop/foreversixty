@@ -85,8 +85,20 @@
      into the gap, and the trees still fit the box. */
   --tree-w: calc(4 * var(--cell) + 3 * var(--cgap) + 2 * var(--grid-pad));
   display: grid;
-  gap: var(--tree-gap);
+  column-gap: var(--tree-gap);
+  row-gap: var(--head-gap);
   grid-template-columns: repeat(var(--n), var(--tree-w));
+  grid-template-rows: auto auto;
+}
+/* Every tree's head and grid sit in two shared rows, so a head that wraps to more lines
+   ("Beast Mastery 5") lowers no grid: the grids start level and the heads sit on one foot. */
+.tt-trees[data-size='sm'] .tt-col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.tt-trees[data-size='sm'] .tt {
+  display: contents;
 }
 .tt-trees[data-size='sm'] .tt {
   --tree-align: flex-start;
@@ -102,8 +114,11 @@
 .tt-trees[data-size='sm'] .tt-h {
   flex-wrap: wrap;
   align-content: flex-end;
+  align-self: end;
   row-gap: 0;
-  min-height: 40px;
+}
+.tt-trees[data-size='sm'] .tt-g {
+  justify-self: start;
 }
 .tt-trees[data-size='sm'] .tt-h h3 {
   white-space: normal;

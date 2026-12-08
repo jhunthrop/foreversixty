@@ -33,4 +33,12 @@ describe('compact tree heads', () => {
       /\.tt-trees\[data-size='sm'\] \.tt-h h3 \{ white-space: normal; min-width: auto; \}/,
     );
   });
+
+  it('start the three grids level: the heads share one subgrid row, aligned to its foot', () => {
+    expect(rules).toContain(
+      ".tt-trees[data-size='sm'] .tt-col { display: grid; grid-row: span 2; grid-template-rows: subgrid; }",
+    );
+    expect(rules).toContain(".tt-trees[data-size='sm'] .tt { display: contents; }");
+    expect(rules).toMatch(/\.tt-trees\[data-size='sm'\] \.tt-h \{[^}]*align-self: end;/);
+  });
 });

@@ -35,6 +35,11 @@
           quality={gain.basis.item.quality}
         />{/if}{/if}
   </p>
+{:else if cell?.item && cell.runnerUp}
+  <p data-testid="bis-slot-runner-up" class="bis-lines-basis">
+    {bisCopy.runnerUpLabel}
+    <ItemName name={cell.runnerUp.name} quality={cell.runnerUp.quality} />
+  </p>
 {:else if cell?.coveredBy}
   <p data-testid="bis-slot-gain">{bisCopy.offHandCovered(cell.coveredBy.name)}</p>
 {/if}

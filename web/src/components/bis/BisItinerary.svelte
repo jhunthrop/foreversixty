@@ -7,9 +7,12 @@
 <script lang="ts">
   import Plate from '../ui/Plate.svelte';
   import ItemRow from '../ui/ItemRow.svelte';
+  import ItemIcon from '../ui/ItemIcon.svelte';
+  import ItemName from '../ui/ItemName.svelte';
   import SectionTitle from '../ui/SectionTitle.svelte';
   import { rowFigure, type ItineraryStop } from '../../lib/bis/frame-view';
   import { factSegments } from '../../lib/ui/primitives';
+  import { bisCopy } from '../../lib/bis/copy';
 
   let {
     stops,
@@ -37,6 +40,21 @@
             badge={row.cell.badge}
             testid={`bis-row-${row.cell.slot}`}
           >
+            {#snippet detail()}{#if row.cell.runnerUp}<span
+                  class="bis-runner-up"
+                  data-testid={`bis-row-runner-up-${row.cell.slot}`}
+                  ><span class="bis-runner-up-label">{bisCopy.runnerUpLabel}</span><ItemIcon
+                    icon={row.cell.runnerUp.icon}
+                    quality={row.cell.runnerUp.quality}
+                    {build}
+                    size={20}
+                  /><ItemName
+                    id={row.cell.runnerUp.id}
+                    name={row.cell.runnerUp.name}
+                    quality={row.cell.runnerUp.quality}
+                    class="text-small"
+                  /></span
+                >{/if}{/snippet}
             {#snippet sourceContent()}{#each factSegments(row.line) as fact, index (index)}{index > 0
                   ? ' '
                   : ''}<span class="bis-fact">{fact}</span>{/each}{/snippet}
@@ -48,6 +66,18 @@
 </Plate>
 
 <style>
+  /* An unpriced weapon's next best under its source line (no figure to sit at the right): the
+     label muted, the item named with its icon. */
+  .bis-runner-up {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .bis-runner-up-label {
+    color: var(--color-muted);
+    font-size: 12px;
+  }
   /* One fact of the line, kept whole: it wraps between facts (lib/ui/primitives factSegments). */
   .bis-fact {
     display: inline-block;

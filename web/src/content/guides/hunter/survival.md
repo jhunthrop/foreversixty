@@ -12,13 +12,15 @@ styles:
     buildWhy: 'Weave: 0/20/31, no Strider Kick'
     statPriority: [Hit, Critical strike, Attack speed, Agility, Strength, Attack power, Intellect]
     priority:
-      - { spell: 14266, clause: 'After each Auto Shot: step in, one swing, step out' }
+      - { spell: 75, clause: 'Every shot, then step in', icon: ability_whirlwind }
+      - { spell: 14266, clause: 'After each Auto Shot: step in, Raptor Strike, step out' }
       - { spell: 20904, clause: 'On the shared cooldown' }
       - { spell: 2643, clause: '2 or more targets' }
       - { spell: 13555, clause: 'When not on the target' }
-      - { spell: 14271, clause: 'When lit' }
-      - { spell: 14305, clause: 'In melee' }
       - { spell: 14287, clause: 'On cooldown' }
+      - { spell: 14271, clause: 'After a dodge' }
+      - { spell: 1299332, clause: 'When not ticking on the target' }
+      - { spell: 14268, clause: 'With Windfury Totem up' }
 alsoRecommendedRaces: [troll]
 statPriority: [Hit, Critical strike, Agility, Intellect, Strength, Attack power, Attack speed]
 description: 'How to play a melee Survival Hunter in Forever: talents, the Raptor Strike and Mongoose Bite priority, Lone Wolf, stats, consumables and race picks.'
