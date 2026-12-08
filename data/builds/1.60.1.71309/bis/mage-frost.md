@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (gnome, 000000000000000000-00000000000000000-053200010000000000)
 
-Set DPS (verified): 51.2. Weights run: 1.8s. Verify run: 1.6s. 198 eligible items had no known source.
+Set DPS (verified): 51.2. Weights run: 2.3s. Verify run: 2.0s. 198 eligible items had no known source.
 
 Race sweep: gnome 51.2 ± 0.1, high-order-skyborne 49.8 ± 0.1, human 49.4 ± 0.1 (dps); the guide race gnome is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 198, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (gnome, 000000000000000000-00000000000000000-053510030100200100)
 
-Set DPS (verified): 88.9. Weights run: 1.8s. Verify run: 2.0s. 326 eligible items had no known source.
+Set DPS (verified): 88.9. Weights run: 2.2s. Verify run: 2.5s. 326 eligible items had no known source.
 
 Race sweep: gnome 88.9 ± 0.1, high-order-skyborne 88.0 ± 0.1, human 87.3 ± 0.1 (dps); the guide race gnome is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 326, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (gnome, 000000000000000000-00000000000000000-253510130101301221)
 
-Set DPS (verified): 175.5. Weights run: 1.9s. Verify run: 2.6s. 457 eligible items had no known source.
+Set DPS (verified): 175.5. Weights run: 2.4s. Verify run: 3.3s. 457 eligible items had no known source.
 
 Race sweep: gnome 175.5 ± 0.2, human 173.5 ± 0.2, high-order-skyborne 172.8 ± 0.3 (dps); the guide race gnome is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 457, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (gnome, 230005000000000000-00000000000000000-253510130101301221)
 
-Set DPS (verified): 267.6. Weights run: 2.0s. Verify run: 5.1s. 601 eligible items had no known source.
+Set DPS (verified): 267.6. Weights run: 2.4s. Verify run: 6.4s. 601 eligible items had no known source.
 
 Race sweep: human 267.8 ± 0.4, gnome 267.6 ± 0.4, high-order-skyborne 265.3 ± 0.4 (dps); human beats the guide race gnome by 0.2 (0.07%) ± 0.5, inside error.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 601, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (gnome, 250005203000300000-00000000000000000-253510130101301221)
 
-Set DPS (verified): 427.4. Weights run: 2.2s. Verify run: 19.3s. 1445 eligible items had no known source.
+Set DPS (verified): 427.4. Weights run: 2.8s. Verify run: 22.7s. 1445 eligible items had no known source.
 
 Race sweep: gnome 427.4 ± 0.5, human 426.1 ± 0.5, high-order-skyborne 425.3 ± 0.5 (dps); the guide race gnome is best.
 
@@ -168,7 +168,7 @@ No-known-source sample (15 of 1445, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (gnome, 230005203000000000-50000000000000000-253510130101301221)
 
-Set DPS (verified): 699.4. Weights run: 2.3s. Verify run: 20.3s. 1445 eligible items had no known source.
+Set DPS (verified): 699.4. Weights run: 3.0s. Verify run: 23.6s. 1445 eligible items had no known source.
 
 Race sweep: high-order-skyborne 704.6 ± 0.7, gnome 699.4 ± 0.6, human 698.3 ± 0.6 (dps); high-order-skyborne beats the guide race gnome by 5.2 (0.74%) ± 0.9, beyond error.
 
@@ -202,7 +202,7 @@ No-known-source sample (15 of 1445, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 20 (undead, 000000000000000000-00000000000000000-053200010000000000)
 
-Set DPS (verified): 50.0. Weights run: 1.8s. Verify run: 2.4s. 192 eligible items had no known source.
+Set DPS (verified): 50.0. Weights run: 2.3s. Verify run: 3.0s. 192 eligible items had no known source.
 
 Race sweep: undead 50.0 ± 0.1, orc 48.7 ± 0.1, troll 48.2 ± 0.1 (dps); the guide race undead is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 192, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (undead, 000000000000000000-00000000000000000-053510030100200100)
 
-Set DPS (verified): 88.0. Weights run: 1.8s. Verify run: 2.4s. 318 eligible items had no known source.
+Set DPS (verified): 88.0. Weights run: 2.2s. Verify run: 2.6s. 318 eligible items had no known source.
 
 Race sweep: undead 88.0 ± 0.1, troll 86.6 ± 0.1, orc 86.5 ± 0.1 (dps); the guide race undead is best.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 318, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (undead, 000000000000000000-00000000000000000-253510130101301221)
 
-Set DPS (verified): 173.7. Weights run: 1.9s. Verify run: 2.7s. 449 eligible items had no known source.
+Set DPS (verified): 173.7. Weights run: 2.4s. Verify run: 3.4s. 449 eligible items had no known source.
 
 Race sweep: undead 173.7 ± 0.2, orc 172.7 ± 0.2, troll 171.8 ± 0.2 (dps); the guide race undead is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 449, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (undead, 230005000000000000-00000000000000000-253510130101301221)
 
-Set DPS (verified): 264.4. Weights run: 2.0s. Verify run: 5.2s. 593 eligible items had no known source.
+Set DPS (verified): 264.4. Weights run: 2.4s. Verify run: 6.5s. 593 eligible items had no known source.
 
 Race sweep: undead 264.4 ± 0.4, orc 262.0 ± 0.4, troll 261.8 ± 0.4 (dps); the guide race undead is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 593, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (undead, 250005203000300000-00000000000000000-253510130101301221)
 
-Set DPS (verified): 422.4. Weights run: 2.2s. Verify run: 19.8s. 1439 eligible items had no known source.
+Set DPS (verified): 422.4. Weights run: 2.8s. Verify run: 23.4s. 1439 eligible items had no known source.
 
 Race sweep: undead 422.4 ± 0.5, orc 418.0 ± 0.5, troll 417.9 ± 0.5 (dps); the guide race undead is best.
 
@@ -362,7 +362,7 @@ No-known-source sample (15 of 1439, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (undead, 230005203000000000-50000000000000000-253510130101301221)
 
-Set DPS (verified): 690.6. Weights run: 2.3s. Verify run: 19.6s. 1439 eligible items had no known source.
+Set DPS (verified): 690.6. Weights run: 3.0s. Verify run: 23.4s. 1439 eligible items had no known source.
 
 Race sweep: undead 690.6 ± 0.7, troll 687.7 ± 0.6, orc 687.6 ± 0.6 (dps); the guide race undead is best.
 
