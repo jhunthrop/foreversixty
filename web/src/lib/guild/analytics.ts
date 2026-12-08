@@ -101,7 +101,7 @@ export function dayBars(days: readonly AnalyticsDay[]): DayBar[] {
 }
 
 /** The chart's two series as the legend and the bar's tooltip name them. */
-export const SERIES = { page: 'Page views', card: 'Card shown in Recruiting guilds' } as const;
+export const SERIES = { page: 'Page views', card: 'Card shown in Find a guild' } as const;
 
 /** A bar's tooltip: "Sat 7 Nov · 12 page views · card shown 31 times". */
 export function dayBarLine(bar: DayBar): string {

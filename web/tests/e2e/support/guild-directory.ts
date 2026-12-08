@@ -1,5 +1,5 @@
 // web/tests/e2e/support/guild-directory.ts
-// The Recruiting guilds directory's reads (plan 2026-12-06-recruiting-guilds.md): /guild and the
+// The Find a guild directory's reads (plan 2026-12-06-recruiting-guilds.md): /guild and the
 // home page ask GET /v1/guilds/recruiting and GET /v1/guilds/featured. A spec about the page
 // around them answers them here; the rows come from the component tests' own fixture.
 import type { Page } from '@playwright/test';

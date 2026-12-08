@@ -1,9 +1,9 @@
 <!-- web/src/components/lfg/LfgFilters.svelte -->
 <!-- The Looking for guild filters (design/mocks/leftnav, Looking for guild): realm, faction, role,
      class, the days the viewer's guild raids (day chips, the viewer's own clock), play style and
-     language. The same URL shape and option tables as the Recruiting guilds filters; the parent
+     language. The same URL shape and option tables as the Find a guild filters; the parent
      owns the state and every change answers new filters back at page 1. "Clear filters" is the
-     Recruiting guilds reset: a text link at the right of the first label row. -->
+     Find a guild reset: a text link at the right of the first label row. -->
 <script lang="ts">
   import { REGIONS, RULESETS } from '../../lib/characters';
   import {

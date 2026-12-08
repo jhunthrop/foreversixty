@@ -112,10 +112,10 @@ test.describe('guild and character pages follow the header selector', () => {
 
     await expect(page).toHaveURL(/\/guild$/);
     await expect(page.getByTestId('guild-landing')).toBeVisible();
-    // The side nav drops the guild block: a guildless character has Recruiting guilds alone.
+    // The side nav drops the guild block: a guildless character has Find a guild alone.
     await expect(page.getByTestId('nav-guild')).toHaveCount(0);
     await expect(
-      page.getByTestId('primary-nav').getByRole('link', { name: 'Recruiting guilds', exact: true }),
+      page.getByTestId('primary-nav').getByRole('link', { name: 'Find a guild', exact: true }),
     ).toHaveAttribute('href', '/guild');
     // The landing does not send a guildless character back to the account's guild.
     await expect(page.locator('[data-site-header][data-session-guild="null"]')).toHaveCount(1);

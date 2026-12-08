@@ -1,5 +1,5 @@
 <!-- web/src/components/guild/directory/GuildCard.svelte -->
-<!-- One recruiting guild (design/mocks/leftnav, Recruiting guilds; persona gate 2026-12-06): the
+<!-- One recruiting guild (design/mocks/leftnav, Find a guild; persona gate 2026-12-06): the
      header image from level I, crest, name (it wraps, never truncates), size and play style, the
      painted support badge from level I; on the Featured row a "Featured" tag beside the raid week;
      where it plays, its language, loot and tier progress; the guild's own pitch in two lines; the

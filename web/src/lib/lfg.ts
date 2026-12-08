@@ -1,7 +1,7 @@
 // web/src/lib/lfg.ts
 // Looking for guild (plan 2026-12-06-looking-for-guild, task 2): the players' directory over
 // GET /v1/lfg, the owner's listing editor over /v1/characters/{key}/lfg and GET /v1/me/lfg, and
-// an officer's invite to apply. The directory's filters are the Recruiting guilds filters (one
+// an officer's invite to apply. The directory's filters are the Find a guild filters (one
 // URL shape, lib/guild/directory.ts) without loot rules; the viewer's zone rides every read, so
 // availability comes back in the viewer's own clock. Values mirror api/internal/lfg.
 import { rulesetLabel } from './characters';

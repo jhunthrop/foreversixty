@@ -1,5 +1,5 @@
 // web/tests/e2e/guild-directory.spec.ts
-// Recruiting guilds on /guild (plan 2026-12-06-recruiting-guilds.md, task 3): the count and the
+// Find a guild on /guild (plan 2026-12-06-recruiting-guilds.md, task 3): the count and the
 // ranked cards from GET /v1/guilds/recruiting with the viewer's zone on every read, the Featured
 // row on its own, filters that live in the page URL, and filters that match nothing saying so
 // and offering to clear them. The API is stubbed (support/guild-directory.ts).

@@ -332,7 +332,7 @@ export const guildRosterAddonCopy = {
   separator: '·',
 } as const;
 
-/** The bare `/guild` landing, Recruiting guilds: the lookup, the directory, the top guilds and the
+/** The bare `/guild` landing, Find a guild: the lookup, the directory, the top guilds and the
  *  officer line. */
 export const guildLandingCopy = {
   /** The bare /guild page's <title> and meta description, written for search. */
@@ -340,7 +340,7 @@ export const guildLandingCopy = {
   docDescription:
     'World of Warcraft: Forever guilds recruiting now, by class, role, raid days in your time zone, play style, loot rules and language. Or look up any guild by name.',
   eyebrow: 'Guild',
-  heading: 'Recruiting guilds',
+  heading: 'Find a guild',
   /** The meta line under the heading. */
   meta: 'Guilds that need your class on nights you can raid.',
   lookupHeading: 'Open a guild',

@@ -1,5 +1,5 @@
 <!-- web/src/components/guild/directory/Directory.svelte -->
-<!-- Recruiting guilds (plan 2026-12-06-recruiting-guilds, task 3; persona gate 2026-12-06): the
+<!-- Find a guild (plan 2026-12-06-recruiting-guilds, task 3; persona gate 2026-12-06): the
      answer first. The count, then the Featured row as its own row of up to 3 (it scrolls sideways
      where 3 do not fit, never 2 + 1), then the ranked cards with the filters alone in a sticky 340 px
      rail from 1024 px. The page's own panels (`aside`) follow the list as one full-width row: three
@@ -96,7 +96,7 @@
   <DirectoryFiltersPanel {filters} onChange={apply} {idPrefix} />
 {/snippet}
 
-<section class="flex flex-col gap-4" aria-label="Recruiting guilds" data-testid="guild-directory">
+<section class="flex flex-col gap-4" aria-label="Find a guild" data-testid="guild-directory">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex flex-wrap items-baseline gap-2.5" role="status">
       {#if result !== null}

@@ -442,7 +442,7 @@ export function fixtureSupport(mine: boolean): SupportView {
     perks: {
       '3': [
         'Crowned badge and a recruiting card with gold corners',
-        'The Featured row at the top of Recruiting guilds',
+        'The Featured row at the top of Find a guild',
         'Recruitment Radar at 10 a day',
         'Match emails to guildless players',
       ],

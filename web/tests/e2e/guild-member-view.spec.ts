@@ -105,7 +105,7 @@ async function stub(page: Page, viewer: Viewer): Promise<void> {
 
 const guildCard = (page: Page) => page.getByTestId('nav-guild');
 const recruitingDoor = (page: Page) =>
-  page.getByTestId('primary-nav').getByRole('link', { name: 'Recruiting guilds', exact: true });
+  page.getByTestId('primary-nav').getByRole('link', { name: 'Find a guild', exact: true });
 
 test.describe('the side nav', () => {
   test('leads a member to their guild, even before an officer verifies them', async ({ page }) => {
@@ -131,7 +131,7 @@ test.describe('the side nav', () => {
     );
   });
 
-  test('offers Recruiting guilds and no guild card when signed out', async ({ page }) => {
+  test('offers Find a guild and no guild card when signed out', async ({ page }) => {
     await stub(page, 'visitor');
     await page.goto('/');
     await openPhoneNav(page);

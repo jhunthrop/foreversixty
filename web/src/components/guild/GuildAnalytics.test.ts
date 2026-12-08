@@ -58,7 +58,7 @@ describe('GuildAnalytics', () => {
     expect(words).not.toContain('—');
     expect(words).not.toContain('impression');
     expect(words).toContain('Times your card was shown');
-    expect(words).toContain('Page views Card shown in Recruiting guilds');
+    expect(words).toContain('Page views Card shown in Find a guild');
     expect(markup.match(/tabindex="0"/g)).toHaveLength(1);
   });
 

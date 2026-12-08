@@ -112,7 +112,7 @@ test.describe("the viewer's guild", () => {
   test('signed out there is no guild block', async ({ page }) => {
     await signedOut(page);
     await page.goto('/guides');
-    await expect(door(page, 'Recruiting guilds')).toBeVisible();
+    await expect(door(page, 'Find a guild')).toBeVisible();
     await expect(page.getByTestId('nav-guild')).toHaveCount(0);
   });
 });

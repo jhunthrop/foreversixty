@@ -1,5 +1,5 @@
 <!-- web/src/components/guild/directory/DirectoryFilters.svelte -->
-<!-- The Recruiting guilds filters (design/mocks/leftnav, Recruiting guilds): realm, faction, the
+<!-- The Find a guild filters (design/mocks/leftnav, Find a guild): realm, faction, the
      days the viewer can raid (day chips, their own clock), the role and class the guild must
      want, play style, loot rules and language. The parent owns the state; every change answers a
      new DirectoryFilters back at page 1. The seven days sit in one row at every width; "Clear

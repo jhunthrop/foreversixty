@@ -3,7 +3,7 @@
 // BiS page is a server-rendered URL with its own title, canonical and h1, its list in the HTML
 // before any script (the spec page opens at 60 with every leveling band folded below it, owner
 // ruling 2026-11-17; level 60 its own page too); the band controls are real links; the bare /guild
-// page is the Recruiting guilds directory, not a loading shell; personal pages carry noindex.
+// page is the Find a guild directory, not a loading shell; personal pages carry noindex.
 import { test, expect } from './support/test';
 import { chooseControl, openBis } from './support/bis-page';
 
@@ -52,9 +52,9 @@ test.describe('without JavaScript, as a crawler fetches', () => {
     }
   });
 
-  test('/guild is the Recruiting guilds directory, not a loading shell', async ({ page }) => {
+  test('/guild is the Find a guild directory, not a loading shell', async ({ page }) => {
     await page.goto('/guild');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Recruiting guilds');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Find a guild');
     await expect(page.getByRole('textbox', { name: 'Guild name' })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });

@@ -1,5 +1,5 @@
 // web/src/lib/guild/directory.ts
-// Recruiting guilds (plan 2026-12-06-recruiting-guilds, task 3): the directory's filter state in
+// Find a guild (plan 2026-12-06-recruiting-guilds, task 3): the directory's filter state in
 // the URL, its reads of GET /v1/guilds/recruiting (directory mode) and GET /v1/guilds/featured,
 // and the one table of recruiting labels the directory and the officers' editor share. The
 // values mirror the API's (api/internal/guilds/recruit_details.go). The viewer's time zone rides

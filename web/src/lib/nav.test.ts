@@ -26,7 +26,7 @@ describe('side nav model', () => {
       ['Rankings', '/rankings'],
     ]);
     expect(pairs(guilds.doors)).toEqual([
-      ['Recruiting guilds', '/guild'],
+      ['Find a guild', '/guild'],
       ['Looking for guild', '/looking-for-guild'],
     ]);
   });
@@ -53,7 +53,7 @@ describe('side nav model', () => {
     expect(isCurrent(home, '/bis')).toBe(false);
   });
 
-  it("marks Recruiting guilds on the directory alone, never on a guild's own page", () => {
+  it("marks Find a guild on the directory alone, never on a guild's own page", () => {
     const recruiting = NAV_SECTIONS[2].doors[0];
     expect(isCurrent(recruiting, '/guild')).toBe(true);
     expect(isCurrent(recruiting, '/guild/')).toBe(true);

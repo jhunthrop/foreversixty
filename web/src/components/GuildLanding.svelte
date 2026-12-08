@@ -1,5 +1,5 @@
 <!-- web/src/components/GuildLanding.svelte -->
-<!-- The bare `/guild` page, Recruiting guilds (plan 2026-12-06-recruiting-guilds; persona gate
+<!-- The bare `/guild` page, Find a guild (plan 2026-12-06-recruiting-guilds; persona gate
      2026-12-06; web layout spec 2026-11-05 §6.1, §7.1): where the header's Guild door lands a
      visitor with no guild of their own. The PageHeader, then the answer: the directory's count,
      Featured row and ranked cards, with its filters alone in the rail. The row of panels after

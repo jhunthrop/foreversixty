@@ -1,5 +1,5 @@
 // web/tests/e2e/guild-landing.spec.ts
-// The bare /guild landing, Recruiting guilds in the side nav: a lookup by name above the
+// The bare /guild landing, Find a guild in the side nav: a lookup by name above the
 // directory (stubbed empty here; the directory's own behaviours are in guild-directory.spec.ts),
 // the top guilds, and a redirect to the member's own guild when the session has a verified one.
 import type { Page } from '@playwright/test';
