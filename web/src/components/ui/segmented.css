@@ -3,8 +3,12 @@
    choice and an in-row choice (sign-up In / Late / Bench) are drawn by one set of rules. Round 5
    (design/specs/2026-11-09-directions.md): their nav tabs, a group of labels with the current one
    white over a 3 px cyan underline, the rest white at .72; no box. `.ui-seg--sm` is the in-row
-   size from 768; phones keep 44 px. */
+   size from 768; phones keep 44 px. The selected and unselected looks are variables, so a page
+   that marks its choice before its island runs (lib/bis/page-pending.ts) draws the same ones. */
 .ui-seg {
+  --seg-off: rgb(255 255 255 / 0.72);
+  --seg-on: var(--color-strong);
+  --seg-on-mark: var(--shadow-selected-underline);
   display: flex;
   gap: 0 4px;
 }
@@ -19,7 +23,7 @@
   font-size: 15px;
   line-height: 16px;
   font-weight: 600;
-  color: rgb(255 255 255 / 0.72);
+  color: var(--seg-off);
   white-space: nowrap;
   border-radius: var(--radius-field) var(--radius-field) 0 0;
 }
@@ -31,8 +35,8 @@
   outline-offset: -2px;
 }
 .ui-seg-item[aria-checked='true'] {
-  color: var(--color-strong);
-  box-shadow: var(--shadow-selected-underline);
+  color: var(--seg-on);
+  box-shadow: var(--seg-on-mark);
 }
 .ui-seg-item[aria-disabled='true'] {
   opacity: 0.5;

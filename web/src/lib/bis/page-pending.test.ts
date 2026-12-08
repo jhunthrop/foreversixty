@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FOLLOW_ATTRIBUTE, PENDING_FOLLOW } from './follow-hold';
-import { BIS_PENDING_SCRIPT, PENDING_ATTRIBUTE, bisFollowAttributes } from './page-pending';
+import {
+  BIS_CONTROLS_TESTID,
+  BIS_PENDING_SCRIPT,
+  PENDING_ATTRIBUTE,
+  bisFollowAttributes,
+} from './page-pending';
 
 function run(url: string): boolean {
   window.history.replaceState(null, '', url);
@@ -35,7 +40,17 @@ describe('the BiS head script: the selected character band', () => {
     classSlug: 'paladin',
     band: 60,
     faction: 'alliance',
-    bands: [20, 30, 40, 50, 60],
+    states: Object.fromEntries(
+      ['alliance', 'horde'].flatMap((faction) =>
+        [20, 30, 40, 50, 60].map((band) => [
+          `${faction}-${band}`,
+          {
+            summary: `${band === 60 ? '60' : `${band}-${band + 9}`} · ${faction === 'horde' ? 'Horde' : 'Alliance'}`,
+            profile: band === 60,
+          },
+        ]),
+      ),
+    ),
     dataHref: '/bis/paladin/holy.json',
   };
   const pointer = {
@@ -78,7 +93,57 @@ describe('the BiS head script: the selected character band', () => {
     localStorage.clear();
     document.documentElement.removeAttribute(PENDING_ATTRIBUTE);
     document.documentElement.removeAttribute(FOLLOW_ATTRIBUTE);
-    document.head.querySelectorAll('link[rel="preload"]').forEach((link) => link.remove());
+    document.head.querySelectorAll('link[rel="preload"], style').forEach((node) => node.remove());
+    document.body.innerHTML = '';
+  });
+
+  /** The server-rendered bar at the default (60, Alliance): the Level, Faction and Profile groups. */
+  function renderDefaultBar(): void {
+    const items = (param: string, values: readonly string[], on: string): string =>
+      `<div class="ui-cbar-group"><div class="ui-seg" data-param="${param}">${values
+        .map(
+          (value) =>
+            `<a class="ui-seg-item" data-value="${value}" aria-checked="${value === on}">${value}</a>`,
+        )
+        .join('')}</div></div>`;
+    document.body.innerHTML = `<div data-testid="${BIS_CONTROLS_TESTID}"><button class="ui-cbar-toggle"><span>60 · Alliance · Raid ready</span></button>${items(
+      'band',
+      ['20', '30', '40', '50', '60'],
+      '60',
+    )}${items('faction', ['alliance', 'horde'], 'alliance')}${items('preset', ['raid', 'bare'], 'raid')}</div>`;
+  }
+
+  function item(param: string, value: string): CSSStyleDeclaration {
+    return getComputedStyle(document.querySelector(`[data-param="${param}"] [data-value="${value}"]`)!);
+  }
+
+  it("paints the bar at the character's band and faction from the first frame, before the island", () => {
+    store({ characters: [character] });
+    renderDefaultBar();
+    runOnSpecPage();
+    expect(item('band', '30').boxShadow).toBe('var(--seg-on-mark)');
+    expect(item('band', '30').color).toBe('var(--seg-on)');
+    expect(item('band', '60').boxShadow).toBe('none');
+    expect(item('faction', 'horde').boxShadow).toBe('var(--seg-on-mark)');
+    expect(item('faction', 'alliance').boxShadow).toBe('none');
+    // The phone line (jsdom computes no pseudo-element, so the rule itself).
+    expect(document.head.querySelector('style')?.textContent).toContain(
+      '::before{font-size:var(--cbar-toggle-size);content:"30-39 · Horde"}',
+    );
+    // 30 publishes one preset: no Profile group, so the race beside it never moves.
+    expect(getComputedStyle(document.querySelector('[data-param="preset"]')!.parentElement!).display).toBe(
+      'none',
+    );
+    // The style lives while the page is pending; once the island draws, its own marks are the truth.
+    document.documentElement.removeAttribute(PENDING_ATTRIBUTE);
+    expect(item('band', '60').boxShadow).not.toBe('none');
+  });
+
+  it('adds no bar style when the page paints its own default', () => {
+    store({ characters: [{ ...character, level: 60, faction: 'alliance' }] });
+    renderDefaultBar();
+    runOnSpecPage();
+    expect(document.head.querySelector('style')).toBeNull();
   });
 
   it('holds the page and preloads its full data when the cached account puts the character at another band', () => {

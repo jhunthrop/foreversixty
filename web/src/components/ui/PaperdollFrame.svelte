@@ -26,7 +26,10 @@
        row the cell's line 2 after the slot and its enchant in the client's green ("Head · Item
        level 61 · Crusader") and its gain at the right. With no `centre`, or `listCentre={false}`
        (the centre in the frame only), the page's own tooltip host opens each listed item by the
-       row it was tapped on. -->
+       row it was tapped on.
+     A page that holds its content while its state settles sets `--pdf-content: hidden` on an
+     ancestor: the frame and its slot words stay, and the items, the meta, the figure and the centre
+     wait hidden in place (the BiS page's pending hold). -->
 <script lang="ts">
   import { COSMETIC_SLOTS, FRAME_SLOTS } from '../../lib/gear/slots';
   import { iconUrl } from '../../lib/ui/assets';
@@ -331,6 +334,17 @@
   .pdf {
     container-type: inline-size;
     width: 100%;
+  }
+  .pdf-slot,
+  .pdf-meta,
+  .pdf-figure,
+  .pdf-centre,
+  .pdf-icon,
+  .pdf-name,
+  .pdf-enchant,
+  .pdf-gain,
+  .pdf-list-centre {
+    visibility: var(--pdf-content, visible);
   }
   .pdf-frame,
   .pdf-list {

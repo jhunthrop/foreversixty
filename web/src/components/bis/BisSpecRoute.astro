@@ -42,6 +42,8 @@ import {
   registerBisTooltips,
 } from '../../lib/bis/page-registry';
 import { BIS_PENDING_SCRIPT, bisFollowAttributes } from '../../lib/bis/page-pending';
+import { bisBarStates } from '../../lib/bis/bar-groups';
+import { bisContext } from '../../lib/bis/page-context';
 import { meKey } from '../../lib/account/api';
 import { storageKey } from '../../lib/data/query';
 import { API_BASE_URL } from '../../lib/planner/config';
@@ -155,20 +157,6 @@ const inlineTooltips =
 registerBisTooltips(specEntry.spec, inlineTooltips);
 const tooltipModelsJson = JSON.stringify(inlineTooltips).replace(/</g, '\\u003c');
 
-// The spec page opens on the selected character's band: the head script reads the cached account
-// before first paint (lib/bis/page-pending.ts). A band page names its own band, so it hands none.
-const followAttributes =
-  server === undefined || band === undefined || pathBand !== undefined
-    ? {}
-    : bisFollowAttributes({
-        meStorageKey: storageKey(meKey(API_BASE_URL)),
-        classSlug,
-        band,
-        faction: 'alliance',
-        bands: server.data.bands,
-        dataHref: `${specPath}.json`,
-      });
-
 const specOptions: ControlOption[] = readSpecCatalog()
   .filter((s) => s.class_slug === classSlug)
   .sort((a, b) => a.tree_index - b.tree_index)
@@ -190,6 +178,33 @@ const raceOptions: Record<Faction, { value: string; label: string }[]> = {
   alliance: raceOptionsFor('alliance'),
   horde: raceOptionsFor('horde'),
 };
+
+// The spec page opens on the selected character's band: the head script reads the cached account
+// before first paint (lib/bis/page-pending.ts) and shows that band's bar (lib/bis/bar-groups.ts)
+// in it. A band page names its own band, so it hands none.
+const followAttributes =
+  server === undefined || band === undefined || pathBand !== undefined
+    ? {}
+    : bisFollowAttributes({
+        meStorageKey: storageKey(meKey(API_BASE_URL)),
+        classSlug,
+        band,
+        faction: 'alliance',
+        states: bisBarStates(
+          {
+            spec: specEntry.spec,
+            classSlug,
+            specSlug: specEntry.spec_slug,
+            bands: server.data.bands,
+            firstBand: firstBand ?? band,
+            specOptions,
+            raceOptions,
+          },
+          server.data,
+          bisContext(server.data, raceOptions, band),
+        ),
+        dataHref: `${specPath}.json`,
+      });
 ---
 
 <Base title={title} description={description} path={path} {canonicalPath} jsonLd={jsonLd}>

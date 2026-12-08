@@ -50,16 +50,10 @@
   import type { CompareSession } from '../../lib/bis/compare-session';
   import { readStoredSources, storeSources } from '../../lib/bis/source-store';
   import type { BisPresetId, Faction, SourceFilterKind } from '../../lib/bis/types';
-  import { controlSummary, type ControlGroup, type ControlOption } from '../../lib/ui/primitives';
-  import { bisContext, presetLabel } from '../../lib/bis/page-context';
-  import {
-    bandHash,
-    bandSlug,
-    bisBandHref,
-    bisBandPath,
-    bisSpecPath,
-    isFoldedBand,
-  } from '../../lib/bis/band-path';
+  import type { ControlOption } from '../../lib/ui/primitives';
+  import { bisContext } from '../../lib/bis/page-context';
+  import { bisBarGroups, bisBarSummary } from '../../lib/bis/bar-groups';
+  import { bandHash, bisBandPath, bisSpecPath, isFoldedBand } from '../../lib/bis/band-path';
   import { bisSeoCopy } from '../../lib/bis/seo-copy';
   import {
     PRE_RAID_KINDS,
@@ -257,65 +251,25 @@
     };
   });
 
-  /** Fits "Night Elf"; the rare long race name ("High Order Skyborne") truncates in the field only. */
-  const RACE_FIELD_PX = 112;
-
-  const groupsBar = $derived.by((): ControlGroup[] => {
-    const presets = context.presetsFor(state.faction, state.band);
-    const list: ControlGroup[] = [
-      { label: 'Spec', param: 'spec', kind: 'segmented', options: specOptions, value: spec },
-      {
-        label: 'Level',
-        param: 'band',
-        kind: 'segmented',
-        options: data.bands.map((band) => ({
-          value: String(band),
-          label: bandSlug(band),
-          href: bisBandHref(classSlug, specSlug, band, firstBand()),
-          inPlace: true,
-        })),
-        value: String(state.band),
-      },
-      {
-        label: 'Faction',
-        param: 'faction',
-        kind: 'segmented',
-        options: [
-          { value: 'alliance', label: 'Alliance' },
-          { value: 'horde', label: 'Horde' },
-        ],
-        value: state.faction,
-      },
-    ];
-    const playstyle = playstyleGroup(styles, shownStyle ?? '', {
+  const barPage = $derived({
+    spec,
+    classSlug,
+    specSlug,
+    bands: data.bands,
+    firstBand: firstBand(),
+    specOptions,
+    raceOptions,
+  });
+  const playstyleBar = $derived(
+    playstyleGroup(styles, shownStyle ?? '', {
       level: state.band,
       hasData: (id) => styleHasData(id, state.band),
-    });
-    if (playstyle !== undefined) list.push(playstyle);
-    if (presets.length > 1) {
-      list.push({
-        label: 'Profile',
-        param: 'preset',
-        kind: 'segmented',
-        options: presets.map((preset) => ({ value: preset, label: presetLabel(preset) })),
-        value: state.preset,
-      });
-    }
-    list.push({
-      label: 'Race',
-      param: 'race',
-      kind: 'select',
-      options: raceOptions[state.faction],
-      value: state.race,
-      fieldWidth: RACE_FIELD_PX,
-    });
-    return list;
-  });
-  /** The phone line: range, faction and profile. The spec is the doll's title and the race sits in
-   *  the open stack, so the line fits 390 without cutting a word. */
-  const barSummary = $derived(
-    controlSummary(groupsBar.filter((group) => group.param !== 'spec' && group.param !== 'race')),
+    }),
   );
+  const groupsBar = $derived(
+    bisBarGroups(barPage, state, context.presetsFor(state.faction, state.band), playstyleBar),
+  );
+  const barSummary = $derived(bisBarSummary(groupsBar));
 
   function apply(next: BisPageState, push = true): void {
     if (data.models[bandModelKey(next.faction, next.band, next.preset)] === undefined) return;
@@ -627,7 +581,21 @@
   .bis-route {
     margin-top: var(--section-gap);
   }
+  /* Pending (lib/bis/page-pending.ts): the page keeps its frame and the side's panels, their
+     titles the same at every band, and hides what the band changes until the island draws it; the
+     doll waits with empty sockets (ui/PaperdollFrame's --pdf-content). */
   :global(html[data-bis-pending]) .bis-pending-hide {
+    --pdf-content: hidden;
+  }
+  :global(html[data-bis-pending]) .bis-pending-hide :global(.bis-side-body),
+  :global(html[data-bis-pending]) .bis-pending-hide :global(.bis-side-after),
+  :global(html[data-bis-pending]) .bis-route {
+    visibility: hidden;
+  }
+  /* Following the character, the bar already shows its band and faction (the head script's
+     style); its race and the Sources count keep their room until the island fills them. */
+  :global(html[data-bis-pending][data-bis-follow]) .bis-root :global([data-param='race']),
+  :global(html[data-bis-pending][data-bis-follow]) .bis-root :global([data-testid='bis-sources']) {
     visibility: hidden;
   }
 </style>

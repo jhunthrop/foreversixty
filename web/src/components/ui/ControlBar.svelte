@@ -234,7 +234,8 @@
     gap: 10px;
     width: 100%;
     min-height: var(--bar-h-phone);
-    font-size: 14px;
+    --cbar-toggle-size: 14px;
+    font-size: var(--cbar-toggle-size);
     line-height: 20px;
     font-weight: 600;
     color: var(--color-strong);
