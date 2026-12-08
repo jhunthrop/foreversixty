@@ -1,8 +1,8 @@
 {
   "spec": "hunter-beast-mastery",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:16:27Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:03:43Z",
   "bands": [
     {
       "spec": "hunter-beast-mastery",
@@ -1143,8 +1143,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 6.124920252,
-      "verify_run_seconds": 9.141565952,
+      "weights_run_seconds": 6.447057003,
+      "verify_run_seconds": 9.372095139,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2391,8 +2391,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 6.124920252,
-      "verify_run_seconds": 9.187698947,
+      "weights_run_seconds": 6.447057003,
+      "verify_run_seconds": 9.191051338000001,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -2576,15 +2576,15 @@
           "source": "World drop",
           "source_kind": "world_drop",
           "verified": true,
-          "swap_note": "beat the scored pick Brawler's Leather Helm (id 252512) in the sim: +0.2 DPS over it",
-          "dps_delta": 0.23176192400427453,
+          "swap_note": "beat the scored pick Brawler's Leather Helm (id 252512) in the sim: +0.3 DPS over it",
+          "dps_delta": 0.2852745749774783,
           "alternatives": [
             {
               "item_id": 252512,
               "item_name": "Brawler's Leather Helm",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -0.231761924,
+              "dps_delta": -0.285274575,
               "verified": true
             },
             {
@@ -2619,7 +2619,7 @@
               "item_id": 252512,
               "rank": 1,
               "source": "Leatherworking",
-              "dps_delta": -0.23
+              "dps_delta": -0.29
             }
           }
         },
@@ -2844,7 +2844,7 @@
               "item_name": "Dusky Leather Armor",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -1.085237965,
+              "dps_delta": -0.988923357,
               "verified": true
             },
             {
@@ -2879,7 +2879,7 @@
               "item_id": 7374,
               "rank": 2,
               "source": "Leatherworking",
-              "dps_delta": -1.09
+              "dps_delta": -0.99
             },
             "quest": {
               "item_id": 2041,
@@ -3056,7 +3056,7 @@
               "item_name": "Green Leather Belt",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -1.04614286,
+              "dps_delta": -0.981146436,
               "verified": true
             },
             {
@@ -3133,19 +3133,18 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 9509,
+              "item_name": "Petrolspill Leggings",
+              "source_kind": "dungeon",
+              "source": "Gnomeregan",
+              "dps_delta": -0.456288668
+            },
+            {
               "item_id": 13114,
               "item_name": "Troll's Bane Leggings",
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -0.456288668
-            },
-            {
-              "item_id": 9509,
-              "item_name": "Petrolspill Leggings",
-              "source_kind": "dungeon",
-              "source": "Gnomeregan",
-              "dps_delta": -0.462902934,
-              "verified": true
             },
             {
               "item_id": 252517,
@@ -3157,14 +3156,14 @@
           ],
           "runners_up": [
             {
-              "item_id": 13114,
-              "source_kind": "world_drop",
-              "source": "World drop"
-            },
-            {
               "item_id": 9509,
               "source_kind": "dungeon",
               "source": "Gnomeregan"
+            },
+            {
+              "item_id": 13114,
+              "source_kind": "world_drop",
+              "source": "World drop"
             }
           ],
           "by_kind": {
@@ -3280,7 +3279,7 @@
           "score": 18.465628439,
           "verified": true,
           "swap_note": "confirmed by the sim against Protector's Band (id 19517): kept the pick, +1.8 DPS over it",
-          "dps_delta": 1.8056095035690873,
+          "dps_delta": 1.8447416013149507,
           "ties": [
             {
               "item_id": 19517,
@@ -3492,40 +3491,40 @@
         },
         {
           "slot": "main_hand",
-          "item_id": 273037,
-          "item_name": "Felbough Arm",
-          "source": "Fel Ancient",
-          "source_kind": "world",
+          "item_id": 776,
+          "item_name": "Vendetta",
+          "source": "Razorfen Kraul",
+          "source_kind": "dungeon",
           "verified": true,
           "alternatives": [
             {
-              "item_id": 6681,
-              "item_name": "Thornspike",
+              "item_id": 2280,
+              "item_name": "Kam's Walking Stick",
               "source_kind": "dungeon",
-              "source": "Razorfen Kraul: Aggem Thorncurse",
-              "dps_delta": -0.838569654,
-              "verified": true
+              "source": "The Stockade: Kam Deepfury",
+              "dps_delta": 0
             },
             {
               "item_id": 5200,
               "item_name": "Impaling Harpoon",
               "source_kind": "dungeon",
               "source": "The Deadmines: Captain Greenskin",
-              "dps_delta": -0.949605854
+              "dps_delta": 0
             },
             {
-              "item_id": 2280,
-              "item_name": "Kam's Walking Stick",
-              "source_kind": "dungeon",
-              "source": "The Stockade: Kam Deepfury",
-              "dps_delta": -1.002667584
+              "item_id": 273037,
+              "item_name": "Felbough Arm",
+              "source_kind": "world",
+              "source": "Fel Ancient",
+              "dps_delta": -1.01839153,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 6681,
+              "item_id": 2280,
               "source_kind": "dungeon",
-              "source": "Razorfen Kraul: Aggem Thorncurse"
+              "source": "The Stockade: Kam Deepfury"
             },
             {
               "item_id": 5200,
@@ -3533,77 +3532,105 @@
               "source": "The Deadmines: Captain Greenskin"
             }
           ],
-          "two_hand": true,
           "by_kind": {
             "crafted": {
               "item_id": 250603,
               "rank": 5,
               "source": "Blacksmithing",
-              "dps_delta": -1.56,
-              "two_hand": true
-            },
-            "dungeon": {
-              "item_id": 5200,
-              "rank": 2,
-              "source": "The Deadmines: Captain Greenskin",
-              "dps_delta": -0.95,
+              "dps_delta": 0,
               "two_hand": true
             },
             "quest": {
               "item_id": 281296,
               "rank": 8,
               "source": "A Friend of the Family",
-              "dps_delta": -2.47,
+              "dps_delta": 0,
               "two_hand": true
             },
             "vendor": {
               "item_id": 212583,
               "rank": 12,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -2.77
+              "dps_delta": -0.31
+            },
+            "world": {
+              "item_id": 273037,
+              "rank": 1,
+              "source": "Fel Ancient",
+              "dps_delta": -1.02,
+              "two_hand": true
             }
           }
         },
         {
           "slot": "off_hand",
-          "verified": false,
+          "item_id": 212583,
+          "item_name": "Sentinel's Blade",
+          "source": "Illiyana Moonblaze",
+          "source_kind": "vendor",
+          "score": 18.465628439,
+          "verified": true,
+          "alternatives": [
+            {
+              "item_id": 3850,
+              "item_name": "Jade Serpentblade",
+              "source_kind": "crafted",
+              "source": "Blacksmithing",
+              "dps_delta": 0
+            }
+          ],
+          "runners_up": [
+            {
+              "item_id": 3850,
+              "source_kind": "crafted",
+              "source": "Blacksmithing"
+            }
+          ],
+          "not_with": [
+            212583
+          ],
           "by_kind": {
             "crafted": {
               "item_id": 3850,
               "rank": 3,
-              "source": "Blacksmithing"
+              "source": "Blacksmithing",
+              "dps_delta": 0
             },
             "dungeon": {
               "item_id": 776,
               "rank": 1,
-              "source": "Razorfen Kraul"
+              "source": "Razorfen Kraul",
+              "dps_delta": 0,
+              "not_with": [
+                776
+              ],
+              "next": {
+                "item_id": 1935,
+                "rank": 6,
+                "source": "Shadowfang Keep",
+                "dps_delta": -0.62
+              }
             },
             "quest": {
               "item_id": 2908,
               "rank": 15,
-              "source": "A Dark Threat Looms"
+              "source": "A Dark Threat Looms",
+              "dps_delta": -0.92
             },
             "vendor": {
-              "item_id": 212583,
-              "rank": 2,
-              "source": "Illiyana Moonblaze",
-              "not_with": [
-                212583
-              ],
-              "next": {
-                "item_id": 12248,
-                "rank": 4,
-                "source": "Vharr"
-              }
+              "item_id": 12248,
+              "rank": 4,
+              "source": "Vharr",
+              "dps_delta": -0.31
             },
             "world": {
               "item_id": 13033,
               "rank": 17,
               "source_kind": "world_drop",
-              "source": "World drop"
+              "source": "World drop",
+              "dps_delta": -0.94
             }
-          },
-          "empty_reason": "two_hand_equipped"
+          }
         },
         {
           "slot": "ranged",
@@ -3626,7 +3653,7 @@
               "item_name": "Ironweaver",
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -1.174392223,
+              "dps_delta": -1.465387541,
               "verified": true
             },
             {
@@ -3673,13 +3700,13 @@
               "rank": 2,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -1.17
+              "dps_delta": -1.47
             }
           }
         }
       ],
-      "set_dps": 134.85819080973397,
-      "set_dps_error": 0.0836755043923037,
+      "set_dps": 135.73447183063126,
+      "set_dps_error": 0.08438152420229088,
       "race_sweep": {
         "guide_race": "night-elf",
         "best_race": "night-elf",
@@ -3693,40 +3720,40 @@
         "races": [
           {
             "race": "human",
-            "score": 133.69955135786395,
-            "error": 0.08460650730397172
+            "score": 134.5747875192072,
+            "error": 0.08431415701595613
           },
           {
             "race": "dwarf",
-            "score": 131.6789097374974,
-            "error": 0.07945113390666864
+            "score": 131.17960054162492,
+            "error": 0.08157871478934367
           },
           {
             "race": "night-elf",
-            "score": 134.85819080973397,
-            "error": 0.0836755043923037
+            "score": 135.73447183063126,
+            "error": 0.08438152420229088
           },
           {
             "race": "high-order-skyborne",
-            "score": 133.34418980094614,
-            "error": 0.08402596774408991
+            "score": 134.27000525774517,
+            "error": 0.08154413572549364
           }
         ]
       },
       "target_level": 33,
       "filtered_set_dps": {
         "all": {
-          "dps": 134.9,
+          "dps": 135.7,
           "error": 0.1,
           "changed_slots": 0
         },
         "dungeon": {
-          "dps": 125.3,
+          "dps": 125,
           "error": 0.1,
           "changed_slots": 10
         },
         "leveling_default": {
-          "dps": 134.5,
+          "dps": 135.3,
           "error": 0.1,
           "changed_slots": 2
         }
@@ -3762,11 +3789,12 @@
         "feet: Insignia Boots",
         "finger1: Ring of Precision",
         "finger2: Protector's Band",
-        "main_hand: Felbough Arm",
+        "main_hand: Vendetta",
+        "off_hand: Sentinel's Blade",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 6.022044573,
-      "verify_run_seconds": 11.578310647,
+      "weights_run_seconds": 6.37589916,
+      "verify_run_seconds": 14.845632949999999,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -3857,8 +3885,8 @@
       "scale_reference_stat": "agility",
       "haste_scale_factor": 1.79794568598229,
       "hit_to_cap": {
-        "baseline": 1,
-        "specials": 8
+        "baseline": 0,
+        "specials": 9
       },
       "haste_on_items": false
     },
@@ -3954,13 +3982,16 @@
           "source": "World drop",
           "source_kind": "world_drop",
           "verified": true,
+          "swap_note": "beat the scored pick Brawler's Leather Helm (id 252512) in the sim: +0.2 DPS over it",
+          "dps_delta": 0.21626981554575764,
           "alternatives": [
             {
               "item_id": 252512,
               "item_name": "Brawler's Leather Helm",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": 0
+              "dps_delta": -0.216269816,
+              "verified": true
             },
             {
               "item_id": 14401,
@@ -3994,7 +4025,7 @@
               "item_id": 252512,
               "rank": 1,
               "source": "Leatherworking",
-              "dps_delta": 0
+              "dps_delta": -0.22
             }
           }
         },
@@ -4213,7 +4244,8 @@
               "item_name": "Dusky Leather Armor",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -1.167375776
+              "dps_delta": -0.654196243,
+              "verified": true
             },
             {
               "item_id": 4255,
@@ -4247,7 +4279,7 @@
               "item_id": 7374,
               "rank": 2,
               "source": "Leatherworking",
-              "dps_delta": -1.17
+              "dps_delta": -0.65
             },
             "quest": {
               "item_id": 6670,
@@ -4424,7 +4456,8 @@
               "item_name": "Green Leather Belt",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -0.923295364
+              "dps_delta": -0.973495848,
+              "verified": true
             },
             {
               "item_id": 252520,
@@ -4504,7 +4537,8 @@
               "item_name": "Petrolspill Leggings",
               "source_kind": "dungeon",
               "source": "Gnomeregan",
-              "dps_delta": -0.456288668
+              "dps_delta": -0.454536307,
+              "verified": true
             },
             {
               "item_id": 13114,
@@ -4557,7 +4591,7 @@
               "rank": 2,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -0.46
+              "dps_delta": -0.45
             }
           }
         },
@@ -4643,32 +4677,41 @@
         },
         {
           "slot": "finger1",
-          "item_id": 6748,
-          "item_name": "Monkey Ring",
-          "source": "Willix the Importer",
-          "source_kind": "quest",
+          "item_id": 1491,
+          "item_name": "Ring of Precision",
+          "source": "Blackfathom Deeps",
+          "source_kind": "dungeon",
+          "score": 18.465628439,
           "verified": true,
+          "swap_note": "confirmed by the sim against Legionnaire's Band (id 19513): kept the pick, +1.7 DPS over it",
+          "dps_delta": 1.6532741581514188,
+          "ties": [
+            {
+              "item_id": 19513,
+              "item_name": "Legionnaire's Band"
+            }
+          ],
           "alternatives": [
             {
               "item_id": 1156,
               "item_name": "Lavishly Jeweled Ring",
               "source_kind": "dungeon",
               "source": "The Deadmines: Gilnid",
-              "dps_delta": 0
+              "dps_delta": -0.148579933
             },
             {
-              "item_id": 19513,
-              "item_name": "Legionnaire's Band",
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
-              "dps_delta": 0
+              "item_id": 6748,
+              "item_name": "Monkey Ring",
+              "source_kind": "quest",
+              "source": "Willix the Importer",
+              "dps_delta": -0.307765122
             },
             {
               "item_id": 17694,
               "item_name": "Band of the Fist",
               "source_kind": "quest",
               "source": "Allegiance to the Old Gods",
-              "dps_delta": -0.307765122
+              "dps_delta": -0.615530243
             }
           ],
           "runners_up": [
@@ -4678,17 +4721,21 @@
               "source": "The Deadmines: Gilnid"
             },
             {
-              "item_id": 19513,
-              "source_kind": "rep",
-              "source": "Warsong Outriders"
+              "item_id": 6748,
+              "source_kind": "quest",
+              "source": "Willix the Importer"
             }
           ],
+          "kinds": [
+            "dungeon",
+            "world"
+          ],
           "by_kind": {
-            "dungeon": {
-              "item_id": 1491,
-              "rank": 1,
-              "source": "Blackfathom Deeps",
-              "dps_delta": 0
+            "quest": {
+              "item_id": 6748,
+              "rank": 4,
+              "source": "Willix the Importer",
+              "dps_delta": -0.31
             },
             "rep": {
               "item_id": 19513,
@@ -4703,37 +4750,31 @@
               "source": "Kelm Hargunth",
               "dps_delta": 0,
               "standing": "honored"
-            },
-            "world": {
-              "item_id": 1491,
-              "rank": 1,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "dps_delta": 0
             }
           }
         },
         {
           "slot": "finger2",
-          "item_id": 1491,
-          "item_name": "Ring of Precision",
-          "source": "Blackfathom Deeps",
-          "source_kind": "dungeon",
+          "item_id": 19513,
+          "item_name": "Legionnaire's Band",
+          "source": "Warsong Outriders",
+          "source_kind": "rep",
+          "score": 18.465628439,
           "verified": true,
           "alternatives": [
-            {
-              "item_id": 19513,
-              "item_name": "Legionnaire's Band",
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
-              "dps_delta": 0
-            },
             {
               "item_id": 1156,
               "item_name": "Lavishly Jeweled Ring",
               "source_kind": "dungeon",
               "source": "The Deadmines: Gilnid",
               "dps_delta": -0.148579933
+            },
+            {
+              "item_id": 6748,
+              "item_name": "Monkey Ring",
+              "source_kind": "quest",
+              "source": "Willix the Importer",
+              "dps_delta": -0.307765122
             },
             {
               "item_id": 17694,
@@ -4745,29 +4786,43 @@
           ],
           "runners_up": [
             {
-              "item_id": 19513,
-              "source_kind": "rep",
-              "source": "Warsong Outriders"
-            },
-            {
               "item_id": 1156,
               "source_kind": "dungeon",
               "source": "The Deadmines: Gilnid"
+            },
+            {
+              "item_id": 6748,
+              "source_kind": "quest",
+              "source": "Willix the Importer"
             }
           ],
           "kinds": [
-            "dungeon",
-            "world"
+            "rep",
+            "vendor"
           ],
+          "standing": "honored",
+          "kind_standings": {
+            "rep": "honored",
+            "vendor": "honored"
+          },
           "not_with": [
-            1491
+            19513
           ],
           "by_kind": {
             "dungeon": {
-              "item_id": 1156,
-              "rank": 3,
-              "source": "The Deadmines: Gilnid",
-              "dps_delta": -0.15
+              "item_id": 1491,
+              "rank": 1,
+              "source": "Blackfathom Deeps",
+              "dps_delta": 0,
+              "not_with": [
+                1491
+              ],
+              "next": {
+                "item_id": 1156,
+                "rank": 3,
+                "source": "The Deadmines: Gilnid",
+                "dps_delta": -0.15
+              }
             },
             "quest": {
               "item_id": 6748,
@@ -4785,20 +4840,20 @@
               }
             },
             "rep": {
-              "item_id": 19513,
-              "rank": 2,
+              "item_id": 20429,
+              "rank": 7,
               "source": "Warsong Outriders",
-              "dps_delta": 0,
+              "dps_delta": -0.62,
               "standing": "honored",
               "not_with": [
                 19513
               ]
             },
             "vendor": {
-              "item_id": 19513,
-              "rank": 2,
+              "item_id": 20429,
+              "rank": 7,
               "source": "Kelm Hargunth",
-              "dps_delta": 0,
+              "dps_delta": -0.62,
               "standing": "honored",
               "not_with": [
                 19513
@@ -4812,10 +4867,20 @@
               }
             },
             "world": {
-              "item_id": 273031,
-              "rank": 8,
-              "source": "Arcane Anomaly",
-              "dps_delta": -0.76
+              "item_id": 1491,
+              "rank": 1,
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "dps_delta": 0,
+              "not_with": [
+                1491
+              ],
+              "next": {
+                "item_id": 273031,
+                "rank": 8,
+                "source": "Arcane Anomaly",
+                "dps_delta": -0.76
+              }
             }
           }
         },
@@ -4831,117 +4896,152 @@
         },
         {
           "slot": "main_hand",
-          "item_id": 273037,
-          "item_name": "Felbough Arm",
-          "source": "Fel Ancient",
-          "source_kind": "world",
+          "item_id": 776,
+          "item_name": "Vendetta",
+          "source": "Razorfen Kraul",
+          "source_kind": "dungeon",
           "verified": true,
           "alternatives": [
-            {
-              "item_id": 5200,
-              "item_name": "Impaling Harpoon",
-              "source_kind": "dungeon",
-              "source": "The Deadmines: Captain Greenskin",
-              "dps_delta": -0.949605854
-            },
             {
               "item_id": 2280,
               "item_name": "Kam's Walking Stick",
               "source_kind": "dungeon",
               "source": "The Stockade: Kam Deepfury",
-              "dps_delta": -1.002667584
+              "dps_delta": 0
             },
             {
-              "item_id": 6505,
-              "item_name": "Crescent Staff",
-              "source_kind": "quest",
-              "source": "Leaders of the Fang",
-              "dps_delta": -1.204309246
+              "item_id": 5200,
+              "item_name": "Impaling Harpoon",
+              "source_kind": "dungeon",
+              "source": "The Deadmines: Captain Greenskin",
+              "dps_delta": 0
+            },
+            {
+              "item_id": 273037,
+              "item_name": "Felbough Arm",
+              "source_kind": "world",
+              "source": "Fel Ancient",
+              "dps_delta": -0.765528558,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 5200,
-              "source_kind": "dungeon",
-              "source": "The Deadmines: Captain Greenskin"
-            },
-            {
               "item_id": 2280,
               "source_kind": "dungeon",
               "source": "The Stockade: Kam Deepfury"
+            },
+            {
+              "item_id": 5200,
+              "source_kind": "dungeon",
+              "source": "The Deadmines: Captain Greenskin"
             }
           ],
-          "two_hand": true,
           "by_kind": {
             "crafted": {
               "item_id": 250603,
               "rank": 6,
               "source": "Blacksmithing",
-              "dps_delta": -1.56,
-              "two_hand": true
-            },
-            "dungeon": {
-              "item_id": 5200,
-              "rank": 2,
-              "source": "The Deadmines: Captain Greenskin",
-              "dps_delta": -0.95,
+              "dps_delta": 0,
               "two_hand": true
             },
             "quest": {
               "item_id": 6505,
               "rank": 4,
               "source": "Leaders of the Fang",
-              "dps_delta": -1.2,
+              "dps_delta": 0,
               "two_hand": true
             },
             "vendor": {
               "item_id": 12248,
               "rank": 17,
               "source": "Vharr",
-              "dps_delta": -3.08
+              "dps_delta": -0.62
+            },
+            "world": {
+              "item_id": 273037,
+              "rank": 1,
+              "source": "Fel Ancient",
+              "dps_delta": -0.77,
+              "two_hand": true
             }
           }
         },
         {
           "slot": "off_hand",
-          "verified": false,
+          "item_id": 3850,
+          "item_name": "Jade Serpentblade",
+          "source": "Blacksmithing",
+          "source_kind": "crafted",
+          "score": 16.310418959,
+          "verified": true,
+          "alternatives": [
+            {
+              "item_id": 16886,
+              "item_name": "Outlaw Sabre",
+              "source_kind": "quest",
+              "source": "Baron Aquanis",
+              "dps_delta": 0
+            }
+          ],
+          "runners_up": [
+            {
+              "item_id": 16886,
+              "source_kind": "quest",
+              "source": "Baron Aquanis"
+            }
+          ],
           "by_kind": {
             "crafted": {
-              "item_id": 3850,
-              "rank": 2,
-              "source": "Blacksmithing"
+              "item_id": 250604,
+              "rank": 5,
+              "source": "Blacksmithing",
+              "dps_delta": -0.09
             },
             "dungeon": {
               "item_id": 776,
               "rank": 1,
-              "source": "Razorfen Kraul"
+              "source": "Razorfen Kraul",
+              "dps_delta": 0,
+              "not_with": [
+                776
+              ],
+              "next": {
+                "item_id": 1935,
+                "rank": 7,
+                "source": "Shadowfang Keep",
+                "dps_delta": -0.4
+              }
             },
             "quest": {
               "item_id": 16886,
               "rank": 3,
-              "source": "Baron Aquanis"
+              "source": "Baron Aquanis",
+              "dps_delta": 0
             },
             "vendor": {
               "item_id": 12248,
               "rank": 4,
               "source": "Vharr",
+              "dps_delta": -0.09,
               "not_with": [
                 12248
               ],
               "next": {
                 "item_id": 4825,
                 "rank": 19,
-                "source": "Charys Yserian"
+                "source": "Charys Yserian",
+                "dps_delta": -0.83
               }
             },
             "world": {
               "item_id": 13033,
               "rank": 18,
               "source_kind": "world_drop",
-              "source": "World drop"
+              "source": "World drop",
+              "dps_delta": -0.73
             }
-          },
-          "empty_reason": "two_hand_equipped"
+          }
         },
         {
           "slot": "ranged",
@@ -4953,18 +5053,19 @@
           "verified": true,
           "alternatives": [
             {
-              "item_id": 13137,
-              "item_name": "Ironweaver",
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "dps_delta": -0.855806537
-            },
-            {
               "item_id": 13037,
               "item_name": "Crystalpine Stinger",
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -0.883891491
+            },
+            {
+              "item_id": 13137,
+              "item_name": "Ironweaver",
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "dps_delta": -1.341125555,
+              "verified": true
             },
             {
               "item_id": 13019,
@@ -4976,12 +5077,12 @@
           ],
           "runners_up": [
             {
-              "item_id": 13137,
+              "item_id": 13037,
               "source_kind": "world_drop",
               "source": "World drop"
             },
             {
-              "item_id": 13037,
+              "item_id": 13137,
               "source_kind": "world_drop",
               "source": "World drop"
             }
@@ -5010,75 +5111,63 @@
               "rank": 2,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -0.86
+              "dps_delta": -1.34
             }
           }
         }
       ],
-      "set_dps": 133.27457505868756,
-      "set_dps_error": 0.0823059662453061,
+      "set_dps": 133.7934400504191,
+      "set_dps_error": 0.08208658088466697,
       "race_sweep": {
         "guide_race": "orc",
         "best_race": "windshaper-skyborne",
-        "margin": 0.06744643947180862,
-        "margin_pct": 0.05060713151184952,
-        "error": 0.1166958588602654,
-        "beyond_error": false,
+        "margin": 0.2526648051535858,
+        "margin_pct": 0.18884693080495643,
+        "error": 0.11552992602699111,
+        "beyond_error": true,
         "score_unit": "dps",
         "iterations": 3000,
         "seed": 7,
         "races": [
           {
             "race": "orc",
-            "score": 133.27457505868756,
-            "error": 0.0823059662453061
+            "score": 133.7934400504191,
+            "error": 0.08208658088466697
           },
           {
             "race": "tauren",
-            "score": 129.63829210624178,
-            "error": 0.0808536542899541
+            "score": 130.1470196838465,
+            "error": 0.0805696312336863
           },
           {
             "race": "troll",
-            "score": 132.64021481990505,
-            "error": 0.08159827351408284
+            "score": 133.19148481669188,
+            "error": 0.08186266134628872
           },
           {
             "race": "windshaper-skyborne",
-            "score": 133.34202149815937,
-            "error": 0.08272636457358389
+            "score": 134.04610485557268,
+            "error": 0.08129549216572259
           }
         ]
       },
       "target_level": 33,
       "filtered_set_dps": {
         "all": {
-          "dps": 133.3,
+          "dps": 133.8,
           "error": 0.1,
           "changed_slots": 0
         },
         "dungeon": {
-          "dps": 123.6,
+          "dps": 123.3,
           "error": 0.1,
-          "changed_slots": 11
+          "changed_slots": 10
         },
         "leveling_default": {
-          "dps": 133.1,
+          "dps": 133.4,
           "error": 0.1,
-          "changed_slots": 1
+          "changed_slots": 2
         }
-      },
-      "kept_alternative": {
-        "kept": "the previous published set",
-        "kept_score": 133.2984300104209,
-        "kept_error": 0.09915141963120251,
-        "new_score": 133.0103898225281,
-        "new_error": 0.099203331946106,
-        "differing_slots": [
-          "finger1",
-          "finger2",
-          "head"
-        ]
       },
       "no_source_count": 492,
       "no_source_sample": [
@@ -5109,13 +5198,14 @@
         "waist: Stalker's Leather Belt",
         "legs: Ferine Leggings",
         "feet: Insignia Boots",
-        "finger1: Monkey Ring",
-        "finger2: Ring of Precision",
-        "main_hand: Felbough Arm",
+        "finger1: Ring of Precision",
+        "finger2: Legionnaire's Band",
+        "main_hand: Vendetta",
+        "off_hand: Jade Serpentblade",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 6.022044573,
-      "verify_run_seconds": 12.418081242000001,
+      "weights_run_seconds": 6.37589916,
+      "verify_run_seconds": 15.245390617999998,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5206,8 +5296,8 @@
       "scale_reference_stat": "agility",
       "haste_scale_factor": 1.79794568598229,
       "hit_to_cap": {
-        "baseline": 1,
-        "specials": 8
+        "baseline": 0,
+        "specials": 9
       },
       "haste_on_items": false
     },
@@ -6489,8 +6579,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 6.296224711,
-      "verify_run_seconds": 19.517198393,
+      "weights_run_seconds": 6.76117111,
+      "verify_run_seconds": 19.364621468,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7867,8 +7957,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 6.296224711,
-      "verify_run_seconds": 19.412219573,
+      "weights_run_seconds": 6.76117111,
+      "verify_run_seconds": 19.339933971,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9426,8 +9516,8 @@
         "main_hand: Eyegouger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.258489061,
-      "verify_run_seconds": 27.105965023,
+      "weights_run_seconds": 6.620500693,
+      "verify_run_seconds": 26.687035824,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11001,8 +11091,8 @@
         "main_hand: Eyegouger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.258489061,
-      "verify_run_seconds": 27.721020995,
+      "weights_run_seconds": 6.620500693,
+      "verify_run_seconds": 27.505688424000002,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12699,8 +12789,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 6.209511352,
-      "verify_run_seconds": 75.764680176,
+      "weights_run_seconds": 6.658144732,
+      "verify_run_seconds": 75.072007409,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14401,8 +14491,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 6.209511352,
-      "verify_run_seconds": 75.424246536,
+      "weights_run_seconds": 6.658144732,
+      "verify_run_seconds": 73.57067724299999,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16103,8 +16193,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 6.532960171,
-      "verify_run_seconds": 74.349803713,
+      "weights_run_seconds": 6.88905508,
+      "verify_run_seconds": 73.344335452,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17784,8 +17874,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 6.532960171,
-      "verify_run_seconds": 74.467130228,
+      "weights_run_seconds": 6.88905508,
+      "verify_run_seconds": 73.241588103,
       "coverage": {
         "back": {
           "eligible": 473,

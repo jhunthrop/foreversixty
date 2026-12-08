@@ -1,8 +1,8 @@
 {
   "spec": "hunter-marksmanship",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:21:54Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:09:34Z",
   "bands": [
     {
       "spec": "hunter-marksmanship",
@@ -1141,8 +1141,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 5.973844751,
-      "verify_run_seconds": 13.150275118,
+      "weights_run_seconds": 6.146962,
+      "verify_run_seconds": 13.27359194,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2393,8 +2393,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 5.973844751,
-      "verify_run_seconds": 10.266156024,
+      "weights_run_seconds": 6.146962,
+      "verify_run_seconds": 10.273198424,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -2585,7 +2585,8 @@
               "item_name": "Resilient Cap",
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -0.804516113
+              "dps_delta": -0.510464215,
+              "verified": true
             },
             {
               "item_id": 4039,
@@ -2690,14 +2691,9 @@
           "source": "World drop",
           "source_kind": "world_drop",
           "verified": true,
+          "swap_note": "beat the scored pick Death Speaker Mantle (id 6685) in the sim: +1.2 DPS over it",
+          "dps_delta": 1.208920028622316,
           "alternatives": [
-            {
-              "item_id": 6685,
-              "item_name": "Death Speaker Mantle",
-              "source_kind": "dungeon",
-              "source": "Razorfen Kraul: Death Speaker Jargba",
-              "dps_delta": 0
-            },
             {
               "item_id": 3748,
               "item_name": "Feline Mantle",
@@ -2711,18 +2707,26 @@
               "source_kind": "dungeon",
               "source": "Razorfen Kraul",
               "dps_delta": -0.267012365
+            },
+            {
+              "item_id": 6685,
+              "item_name": "Death Speaker Mantle",
+              "source_kind": "dungeon",
+              "source": "Razorfen Kraul: Death Speaker Jargba",
+              "dps_delta": -1.208920029,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 6685,
-              "source_kind": "dungeon",
-              "source": "Razorfen Kraul: Death Speaker Jargba"
-            },
-            {
               "item_id": 3748,
               "source_kind": "dungeon",
               "source": "Shadowfang Keep: Wolf Master Nandos"
+            },
+            {
+              "item_id": 2264,
+              "source_kind": "dungeon",
+              "source": "Razorfen Kraul"
             }
           ],
           "by_kind": {
@@ -2736,7 +2740,7 @@
               "item_id": 6685,
               "rank": 1,
               "source": "Razorfen Kraul: Death Speaker Jargba",
-              "dps_delta": 0
+              "dps_delta": -1.21
             },
             "quest": {
               "item_id": 3560,
@@ -2753,14 +2757,9 @@
           "source": "PvP rank 5 · Sergeant Major · Alliance",
           "source_kind": "pvp",
           "verified": true,
+          "swap_note": "beat the scored pick Expeditionary's Cape (id 271923) in the sim: +0.5 DPS over it",
+          "dps_delta": 0.5110437327873285,
           "alternatives": [
-            {
-              "item_id": 271923,
-              "item_name": "Expeditionary's Cape",
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force",
-              "dps_delta": 0
-            },
             {
               "item_id": 13108,
               "item_name": "Tigerstrike Mantle",
@@ -2774,16 +2773,24 @@
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -0.269795579
+            },
+            {
+              "item_id": 271923,
+              "item_name": "Expeditionary's Cape",
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
+              "dps_delta": -0.511043733,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 271923,
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force"
+              "item_id": 13108,
+              "source_kind": "world_drop",
+              "source": "World drop"
             },
             {
-              "item_id": 13108,
+              "item_id": 14593,
               "source_kind": "world_drop",
               "source": "World drop"
             }
@@ -2811,7 +2818,7 @@
               "item_id": 271923,
               "rank": 1,
               "source": "Theramore Expeditionary Force",
-              "dps_delta": 0,
+              "dps_delta": -0.51,
               "standing": "honored"
             },
             "world": {
@@ -2837,7 +2844,8 @@
               "item_name": "Green Leather Armor",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -2.140969547
+              "dps_delta": -1.888919228,
+              "verified": true
             },
             {
               "item_id": 14398,
@@ -2871,7 +2879,7 @@
               "item_id": 4255,
               "rank": 2,
               "source": "Leatherworking",
-              "dps_delta": -2.14
+              "dps_delta": -1.89
             },
             "quest": {
               "item_id": 2041,
@@ -2908,7 +2916,8 @@
               "item_name": "Nightsky Wristbands",
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -0.535416338
+              "dps_delta": -0.395942741,
+              "verified": true
             },
             {
               "item_id": 6410,
@@ -2974,18 +2983,19 @@
           "verified": true,
           "alternatives": [
             {
-              "item_id": 14403,
-              "item_name": "Resilient Handgrips",
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "dps_delta": -0.802428703
-            },
-            {
               "item_id": 273054,
               "item_name": "Cartilage Shapers",
               "source_kind": "world",
               "source": "Lyn the Ignored",
               "dps_delta": -0.806603523
+            },
+            {
+              "item_id": 14403,
+              "item_name": "Resilient Handgrips",
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "dps_delta": -0.945695386,
+              "verified": true
             },
             {
               "item_id": 7358,
@@ -2997,14 +3007,14 @@
           ],
           "runners_up": [
             {
-              "item_id": 14403,
-              "source_kind": "world_drop",
-              "source": "World drop"
-            },
-            {
               "item_id": 273054,
               "source_kind": "world",
               "source": "Lyn the Ignored"
+            },
+            {
+              "item_id": 14403,
+              "source_kind": "world_drop",
+              "source": "World drop"
             }
           ],
           "kinds": [
@@ -3036,13 +3046,6 @@
           "verified": true,
           "alternatives": [
             {
-              "item_id": 20105,
-              "item_name": "Highlander's Lizardhide Girdle",
-              "source_kind": "rep",
-              "source": "The League of Arathor",
-              "dps_delta": -0.796862277
-            },
-            {
               "item_id": 20120,
               "item_name": "Highlander's Mail Girdle",
               "source_kind": "vendor",
@@ -3055,18 +3058,26 @@
               "source_kind": "crafted",
               "source": "Leatherworking",
               "dps_delta": -0.801037097
+            },
+            {
+              "item_id": 20105,
+              "item_name": "Highlander's Lizardhide Girdle",
+              "source_kind": "rep",
+              "source": "The League of Arathor",
+              "dps_delta": -1.864619078,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 20105,
-              "source_kind": "rep",
-              "source": "The League of Arathor"
-            },
-            {
               "item_id": 20120,
               "source_kind": "vendor",
               "source": "Samuel Hawke"
+            },
+            {
+              "item_id": 4257,
+              "source_kind": "crafted",
+              "source": "Leatherworking"
             }
           ],
           "by_kind": {
@@ -3086,14 +3097,14 @@
               "item_id": 20105,
               "rank": 2,
               "source": "The League of Arathor",
-              "dps_delta": -0.8,
+              "dps_delta": -1.86,
               "standing": "honored"
             },
             "vendor": {
               "item_id": 20105,
               "rank": 2,
               "source": "Samuel Hawke",
-              "dps_delta": -0.8,
+              "dps_delta": -1.86,
               "standing": "honored"
             },
             "world": {
@@ -3120,7 +3131,8 @@
               "item_name": "Trapper's Leather Legguards",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -1.15433746
+              "dps_delta": -0.670208959,
+              "verified": true
             },
             {
               "item_id": 9509,
@@ -3154,7 +3166,7 @@
               "item_id": 252517,
               "rank": 2,
               "source": "Leatherworking",
-              "dps_delta": -1.15
+              "dps_delta": -0.67
             },
             "quest": {
               "item_id": 279868,
@@ -3187,13 +3199,6 @@
           "verified": true,
           "alternatives": [
             {
-              "item_id": 9454,
-              "item_name": "Acidic Walkers",
-              "source_kind": "dungeon",
-              "source": "Gnomeregan: Viscous Fallout",
-              "dps_delta": -0.264229152
-            },
-            {
               "item_id": 1121,
               "item_name": "Feet of the Lynx",
               "source_kind": "world_drop",
@@ -3206,16 +3211,24 @@
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -0.269795579
+            },
+            {
+              "item_id": 9454,
+              "item_name": "Acidic Walkers",
+              "source_kind": "dungeon",
+              "source": "Gnomeregan: Viscous Fallout",
+              "dps_delta": -0.802828035,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 9454,
-              "source_kind": "dungeon",
-              "source": "Gnomeregan: Viscous Fallout"
+              "item_id": 1121,
+              "source_kind": "world_drop",
+              "source": "World drop"
             },
             {
-              "item_id": 1121,
+              "item_id": 4055,
               "source_kind": "world_drop",
               "source": "World drop"
             }
@@ -3225,7 +3238,7 @@
               "item_id": 9454,
               "rank": 2,
               "source": "Gnomeregan: Viscous Fallout",
-              "dps_delta": -0.26
+              "dps_delta": -0.8
             },
             "quest": {
               "item_id": 277218,
@@ -3257,6 +3270,8 @@
           "chance": 0.45,
           "score": 25.078606098,
           "verified": true,
+          "swap_note": "confirmed by the sim against Seal of Wrynn (id 2933): kept the pick, +2.0 DPS over it",
+          "dps_delta": 1.9572406984667339,
           "alternatives": [
             {
               "item_id": 273031,
@@ -3331,13 +3346,6 @@
           "verified": true,
           "alternatives": [
             {
-              "item_id": 273031,
-              "item_name": "Runemender's Seal",
-              "source_kind": "world",
-              "source": "Arcane Anomaly",
-              "dps_delta": -0.265620759
-            },
-            {
               "item_id": 1491,
               "item_name": "Ring of Precision",
               "source_kind": "dungeon",
@@ -3350,18 +3358,26 @@
               "source_kind": "rep",
               "source": "Silverwing Sentinels",
               "dps_delta": -0.269795579
+            },
+            {
+              "item_id": 273031,
+              "item_name": "Runemender's Seal",
+              "source_kind": "world",
+              "source": "Arcane Anomaly",
+              "dps_delta": -0.53344809,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 273031,
-              "source_kind": "world",
-              "source": "Arcane Anomaly"
-            },
-            {
               "item_id": 1491,
               "source_kind": "dungeon",
               "source": "Blackfathom Deeps"
+            },
+            {
+              "item_id": 19517,
+              "source_kind": "rep",
+              "source": "Silverwing Sentinels"
             }
           ],
           "not_with": [
@@ -3420,7 +3436,7 @@
               "item_id": 273031,
               "rank": 3,
               "source": "Arcane Anomaly",
-              "dps_delta": -0.27,
+              "dps_delta": -0.53,
               "not_with": [
                 273031
               ],
@@ -3446,111 +3462,144 @@
         },
         {
           "slot": "main_hand",
-          "item_id": 5200,
-          "item_name": "Impaling Harpoon",
-          "source": "The Deadmines: Captain Greenskin",
+          "item_id": 776,
+          "item_name": "Vendetta",
+          "source": "Razorfen Kraul",
           "source_kind": "dungeon",
-          "chance": 0.3,
           "verified": true,
           "alternatives": [
-            {
-              "item_id": 273037,
-              "item_name": "Felbough Arm",
-              "source_kind": "world",
-              "source": "Fel Ancient",
-              "dps_delta": 0
-            },
             {
               "item_id": 2280,
               "item_name": "Kam's Walking Stick",
               "source_kind": "dungeon",
               "source": "The Stockade: Kam Deepfury",
-              "dps_delta": -0.268403972
+              "dps_delta": 0
             },
             {
-              "item_id": 249392,
-              "item_name": "Glimmering Staff",
-              "source_kind": "crafted",
-              "source": "Enchanting",
-              "dps_delta": -0.796862277
+              "item_id": 5200,
+              "item_name": "Impaling Harpoon",
+              "source_kind": "dungeon",
+              "source": "The Deadmines: Captain Greenskin",
+              "dps_delta": 0
+            },
+            {
+              "item_id": 273037,
+              "item_name": "Felbough Arm",
+              "source_kind": "world",
+              "source": "Fel Ancient",
+              "dps_delta": -1.020918125,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 273037,
-              "source_kind": "world",
-              "source": "Fel Ancient"
-            },
-            {
               "item_id": 2280,
               "source_kind": "dungeon",
               "source": "The Stockade: Kam Deepfury"
+            },
+            {
+              "item_id": 5200,
+              "source_kind": "dungeon",
+              "source": "The Deadmines: Captain Greenskin"
             }
           ],
-          "two_hand": true,
           "by_kind": {
             "crafted": {
               "item_id": 249392,
               "rank": 4,
               "source": "Enchanting",
-              "dps_delta": -0.8,
+              "dps_delta": 0,
               "two_hand": true
             },
             "quest": {
               "item_id": 281296,
               "rank": 11,
               "source": "A Friend of the Family",
-              "dps_delta": -1.87,
+              "dps_delta": 0,
               "two_hand": true
             },
             "vendor": {
               "item_id": 212580,
               "rank": 13,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -2.14,
+              "dps_delta": -0.26,
               "two_hand": true
             },
             "world": {
               "item_id": 273037,
               "rank": 1,
               "source": "Fel Ancient",
-              "dps_delta": 0,
+              "dps_delta": -1.02,
               "two_hand": true
             }
           }
         },
         {
           "slot": "off_hand",
-          "verified": false,
+          "item_id": 212583,
+          "item_name": "Sentinel's Blade",
+          "source": "Illiyana Moonblaze",
+          "source_kind": "vendor",
+          "score": 18.772265811,
+          "verified": true,
+          "alternatives": [
+            {
+              "item_id": 3850,
+              "item_name": "Jade Serpentblade",
+              "source_kind": "crafted",
+              "source": "Blacksmithing",
+              "dps_delta": 0
+            }
+          ],
+          "runners_up": [
+            {
+              "item_id": 3850,
+              "source_kind": "crafted",
+              "source": "Blacksmithing"
+            }
+          ],
           "by_kind": {
             "crafted": {
               "item_id": 3850,
               "rank": 3,
-              "source": "Blacksmithing"
+              "source": "Blacksmithing",
+              "dps_delta": 0
             },
             "dungeon": {
               "item_id": 776,
               "rank": 1,
-              "source": "Razorfen Kraul"
+              "source": "Razorfen Kraul",
+              "dps_delta": 0,
+              "not_with": [
+                776
+              ],
+              "next": {
+                "item_id": 1935,
+                "rank": 7,
+                "source": "Shadowfang Keep",
+                "dps_delta": -0.53
+              }
             },
             "quest": {
               "item_id": 2908,
               "rank": 16,
-              "source": "A Dark Threat Looms"
+              "source": "A Dark Threat Looms",
+              "dps_delta": -0.8
             },
             "vendor": {
-              "item_id": 212583,
-              "rank": 2,
-              "source": "Illiyana Moonblaze"
+              "item_id": 12248,
+              "rank": 5,
+              "source": "Vharr",
+              "dps_delta": -0.27
             },
             "world": {
               "item_id": 13033,
               "rank": 4,
               "source_kind": "world_drop",
-              "source": "World drop"
+              "source": "World drop",
+              "dps_delta": -0.26
             }
-          },
-          "empty_reason": "two_hand_equipped"
+          }
         },
         {
           "slot": "ranged",
@@ -3559,20 +3608,23 @@
           "source": "World drop",
           "source_kind": "world_drop",
           "verified": true,
+          "swap_note": "beat the scored pick Golemsight Long Gun (id 273029) in the sim: +0.8 DPS over it",
+          "dps_delta": 0.7904620031548859,
           "alternatives": [
-            {
-              "item_id": 273029,
-              "item_name": "Golemsight Long Gun",
-              "source_kind": "dungeon",
-              "source": "Excavation Site: Wetlands: Relic Guardian",
-              "dps_delta": 0
-            },
             {
               "item_id": 13137,
               "item_name": "Ironweaver",
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -0.448441943
+            },
+            {
+              "item_id": 273029,
+              "item_name": "Golemsight Long Gun",
+              "source_kind": "dungeon",
+              "source": "Excavation Site: Wetlands: Relic Guardian",
+              "dps_delta": -0.790462003,
+              "verified": true
             },
             {
               "item_id": 13019,
@@ -3584,14 +3636,14 @@
           ],
           "runners_up": [
             {
-              "item_id": 273029,
-              "source_kind": "dungeon",
-              "source": "Excavation Site: Wetlands: Relic Guardian"
-            },
-            {
               "item_id": 13137,
               "source_kind": "world_drop",
               "source": "World drop"
+            },
+            {
+              "item_id": 273029,
+              "source_kind": "dungeon",
+              "source": "Excavation Site: Wetlands: Relic Guardian"
             }
           ],
           "by_kind": {
@@ -3605,7 +3657,7 @@
               "item_id": 273029,
               "rank": 1,
               "source": "Excavation Site: Wetlands: Relic Guardian",
-              "dps_delta": 0
+              "dps_delta": -0.79
             },
             "quest": {
               "item_id": 5817,
@@ -3622,8 +3674,8 @@
           }
         }
       ],
-      "set_dps": 142.47512428977075,
-      "set_dps_error": 0.085823562172004,
+      "set_dps": 142.5873545787358,
+      "set_dps_error": 0.09014076758411345,
       "race_sweep": {
         "guide_race": "night-elf",
         "best_race": "night-elf",
@@ -3637,53 +3689,43 @@
         "races": [
           {
             "race": "human",
-            "score": 140.83364769262045,
-            "error": 0.08675027340046484
+            "score": 140.95136955615118,
+            "error": 0.09029532756262995
           },
           {
             "race": "dwarf",
-            "score": 137.59342615288915,
-            "error": 0.08397440694378375
+            "score": 137.61530164077584,
+            "error": 0.08850321739786815
           },
           {
             "race": "night-elf",
-            "score": 142.47512428977075,
-            "error": 0.085823562172004
+            "score": 142.5873545787358,
+            "error": 0.09014076758411345
           },
           {
             "race": "high-order-skyborne",
-            "score": 140.9261174831127,
-            "error": 0.08342370936126271
+            "score": 141.0297681792737,
+            "error": 0.08928323242779504
           }
         ]
       },
       "target_level": 33,
       "filtered_set_dps": {
         "all": {
-          "dps": 142.5,
+          "dps": 142.6,
           "error": 0.1,
           "changed_slots": 0
         },
         "dungeon": {
-          "dps": 129.7,
+          "dps": 128.9,
           "error": 0.1,
-          "changed_slots": 9
+          "changed_slots": 10
         },
         "leveling_default": {
-          "dps": 142.5,
+          "dps": 142.6,
           "error": 0.1,
           "changed_slots": 0
         }
-      },
-      "kept_alternative": {
-        "kept": "the previous published set",
-        "kept_score": 142.5598767919668,
-        "kept_error": 0.10312104783336289,
-        "new_score": 141.71597044278687,
-        "new_error": 0.10676306242901527,
-        "differing_slots": [
-          "main_hand"
-        ]
       },
       "no_source_count": 493,
       "no_source_sample": [
@@ -3715,10 +3757,12 @@
         "legs: Ferine Leggings",
         "feet: Trapper's Leather Boots",
         "finger2: Seal of Wrynn",
+        "main_hand: Vendetta",
+        "off_hand: Sentinel's Blade",
         "ranged: Crystalpine Stinger"
       ],
-      "weights_run_seconds": 5.633119214,
-      "verify_run_seconds": 19.70997332,
+      "weights_run_seconds": 5.831181924,
+      "verify_run_seconds": 20.309491881,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5008,10 +5052,11 @@
         "kept": "the previous published set",
         "kept_score": 139.3727953386642,
         "kept_error": 0.11056754794812482,
-        "new_score": 138.41098278839314,
-        "new_error": 0.1154129437293503,
+        "new_score": 139.19504317812977,
+        "new_error": 0.11602705656654899,
         "differing_slots": [
-          "main_hand"
+          "main_hand",
+          "off_hand"
         ]
       },
       "no_source_count": 492,
@@ -5047,8 +5092,8 @@
         "main_hand: Crescent Staff",
         "ranged: Crystalpine Stinger"
       ],
-      "weights_run_seconds": 5.633119214,
-      "verify_run_seconds": 20.762851073,
+      "weights_run_seconds": 5.831181924,
+      "verify_run_seconds": 20.834862981,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6418,8 +6463,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 5.863183255,
-      "verify_run_seconds": 20.609777175,
+      "weights_run_seconds": 5.97202293,
+      "verify_run_seconds": 20.575425147999997,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7795,8 +7840,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 5.863183255,
-      "verify_run_seconds": 20.408297034999997,
+      "weights_run_seconds": 5.97202293,
+      "verify_run_seconds": 20.721960173000003,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9265,8 +9310,8 @@
         "main_hand: Warmonger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.987034526,
-      "verify_run_seconds": 29.50621997,
+      "weights_run_seconds": 6.030259411,
+      "verify_run_seconds": 28.920368104,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10790,8 +10835,8 @@
         "main_hand: Warmonger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.987034526,
-      "verify_run_seconds": 28.934544976999998,
+      "weights_run_seconds": 6.030259411,
+      "verify_run_seconds": 28.91233236,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12403,8 +12448,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.862268689,
-      "verify_run_seconds": 68.681904558,
+      "weights_run_seconds": 6.021713359,
+      "verify_run_seconds": 66.881934147,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14097,8 +14142,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.862268689,
-      "verify_run_seconds": 68.191531134,
+      "weights_run_seconds": 6.021713359,
+      "verify_run_seconds": 65.179828245,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -15785,8 +15830,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 4.026172832,
-      "verify_run_seconds": 58.319738733,
+      "weights_run_seconds": 4.181237034,
+      "verify_run_seconds": 55.796549944000006,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17470,8 +17515,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 4.026172832,
-      "verify_run_seconds": 58.852469369999994,
+      "weights_run_seconds": 4.181237034,
+      "verify_run_seconds": 56.574470448,
       "coverage": {
         "back": {
           "eligible": 473,

@@ -64802,14 +64802,14 @@
               "chance": 0.6,
               "alternatives": [
                 {
-                  "item_id": 13114,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 9509,
                   "source_kind": "dungeon",
                   "source": "Gnomeregan"
+                },
+                {
+                  "item_id": 13114,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -64868,20 +64868,33 @@
               ]
             },
             "main_hand": {
-              "item_id": 273037,
-              "source_kind": "world",
-              "source": "Fel Ancient",
+              "item_id": 776,
+              "source_kind": "dungeon",
+              "source": "Razorfen Kraul",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 6681,
+                  "item_id": 2280,
                   "source_kind": "dungeon",
-                  "source": "Razorfen Kraul: Aggem Thorncurse"
+                  "source": "The Stockade: Kam Deepfury"
                 },
                 {
                   "item_id": 5200,
                   "source_kind": "dungeon",
                   "source": "The Deadmines: Captain Greenskin"
+                }
+              ]
+            },
+            "off_hand": {
+              "item_id": 212583,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 3850,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -65086,56 +65099,69 @@
               ]
             },
             "finger1": {
-              "item_id": 6748,
-              "source_kind": "quest",
-              "source": "Willix the Importer",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 1156,
-                  "source_kind": "dungeon",
-                  "source": "The Deadmines: Gilnid"
-                },
-                {
-                  "item_id": 19513,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
-                }
-              ]
-            },
-            "finger2": {
               "item_id": 1491,
               "source_kind": "dungeon",
               "source": "Blackfathom Deeps",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19513,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 1156,
+                  "source_kind": "dungeon",
+                  "source": "The Deadmines: Gilnid"
                 },
+                {
+                  "item_id": 6748,
+                  "source_kind": "quest",
+                  "source": "Willix the Importer"
+                }
+              ]
+            },
+            "finger2": {
+              "item_id": 19513,
+              "source_kind": "rep",
+              "source": "Warsong Outriders",
+              "chance": null,
+              "alternatives": [
                 {
                   "item_id": 1156,
                   "source_kind": "dungeon",
                   "source": "The Deadmines: Gilnid"
+                },
+                {
+                  "item_id": 6748,
+                  "source_kind": "quest",
+                  "source": "Willix the Importer"
                 }
               ]
             },
             "main_hand": {
-              "item_id": 273037,
-              "source_kind": "world",
-              "source": "Fel Ancient",
+              "item_id": 776,
+              "source_kind": "dungeon",
+              "source": "Razorfen Kraul",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 5200,
-                  "source_kind": "dungeon",
-                  "source": "The Deadmines: Captain Greenskin"
-                },
                 {
                   "item_id": 2280,
                   "source_kind": "dungeon",
                   "source": "The Stockade: Kam Deepfury"
+                },
+                {
+                  "item_id": 5200,
+                  "source_kind": "dungeon",
+                  "source": "The Deadmines: Captain Greenskin"
+                }
+              ]
+            },
+            "off_hand": {
+              "item_id": 3850,
+              "source_kind": "crafted",
+              "source": "Blacksmithing",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 16886,
+                  "source_kind": "quest",
+                  "source": "Baron Aquanis"
                 }
               ]
             },
@@ -65146,12 +65172,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13137,
+                  "item_id": 13037,
                   "source_kind": "world_drop",
                   "source": "World drop"
                 },
                 {
-                  "item_id": 13037,
+                  "item_id": 13137,
                   "source_kind": "world_drop",
                   "source": "World drop"
                 }
@@ -65173,7 +65199,8 @@
             4055,
             1491,
             19517,
-            273037,
+            776,
+            212583,
             273029
           ],
           "horde": [
@@ -65187,9 +65214,10 @@
             252521,
             6690,
             4055,
-            6748,
             1491,
-            273037,
+            19513,
+            776,
+            3850,
             273029
           ]
         },
@@ -65204,7 +65232,7 @@
         "hit_to_cap": {
           "alliance": {
             "hit": [
-              8.0,
+              9.0,
               9.0
             ],
             "white": null,
@@ -65213,7 +65241,7 @@
           },
           "horde": {
             "hit": [
-              8.0,
+              9.0,
               9.0
             ],
             "white": null,
@@ -67720,14 +67748,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 6685,
-                  "source_kind": "dungeon",
-                  "source": "Razorfen Kraul: Death Speaker Jargba"
-                },
-                {
                   "item_id": 3748,
                   "source_kind": "dungeon",
                   "source": "Shadowfang Keep: Wolf Master Nandos"
+                },
+                {
+                  "item_id": 2264,
+                  "source_kind": "dungeon",
+                  "source": "Razorfen Kraul"
                 }
               ]
             },
@@ -67738,12 +67766,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 271923,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
+                  "item_id": 13108,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
-                  "item_id": 13108,
+                  "item_id": 14593,
                   "source_kind": "world_drop",
                   "source": "World drop"
                 }
@@ -67792,14 +67820,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 14403,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 273054,
                   "source_kind": "world",
                   "source": "Lyn the Ignored"
+                },
+                {
+                  "item_id": 14403,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -67810,14 +67838,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20105,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
-                },
-                {
                   "item_id": 20120,
                   "source_kind": "vendor",
                   "source": "Samuel Hawke"
+                },
+                {
+                  "item_id": 4257,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
@@ -67846,12 +67874,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 9454,
-                  "source_kind": "dungeon",
-                  "source": "Gnomeregan: Viscous Fallout"
+                  "item_id": 1121,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
-                  "item_id": 1121,
+                  "item_id": 4055,
                   "source_kind": "world_drop",
                   "source": "World drop"
                 }
@@ -67882,32 +67910,45 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 273031,
-                  "source_kind": "world",
-                  "source": "Arcane Anomaly"
-                },
-                {
                   "item_id": 1491,
                   "source_kind": "dungeon",
                   "source": "Blackfathom Deeps"
+                },
+                {
+                  "item_id": 19517,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
                 }
               ]
             },
             "main_hand": {
-              "item_id": 5200,
+              "item_id": 776,
               "source_kind": "dungeon",
-              "source": "The Deadmines: Captain Greenskin",
-              "chance": 0.3,
+              "source": "Razorfen Kraul",
+              "chance": null,
               "alternatives": [
-                {
-                  "item_id": 273037,
-                  "source_kind": "world",
-                  "source": "Fel Ancient"
-                },
                 {
                   "item_id": 2280,
                   "source_kind": "dungeon",
                   "source": "The Stockade: Kam Deepfury"
+                },
+                {
+                  "item_id": 5200,
+                  "source_kind": "dungeon",
+                  "source": "The Deadmines: Captain Greenskin"
+                }
+              ]
+            },
+            "off_hand": {
+              "item_id": 212583,
+              "source_kind": "vendor",
+              "source": "Illiyana Moonblaze",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 3850,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -67918,14 +67959,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 273029,
-                  "source_kind": "dungeon",
-                  "source": "Excavation Site: Wetlands: Relic Guardian"
-                },
-                {
                   "item_id": 13137,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 273029,
+                  "source_kind": "dungeon",
+                  "source": "Excavation Site: Wetlands: Relic Guardian"
                 }
               ]
             }
@@ -68198,6 +68239,8 @@
             6690,
             252440,
             2933,
+            776,
+            212583,
             13037
           ],
           "horde": [
@@ -173868,6 +173911,7 @@
     "4820": "Guardian Buckler",
     "4821": "Bear Buckler",
     "4822": "Owl's Disk",
+    "4825": "Callous Axe",
     "4826": "Marauder Axe",
     "4830": "Saber Leggings",
     "4831": "Stalking Pants",
@@ -176586,6 +176630,7 @@
     "4777": 11.8,
     "4778": 12.5,
     "4818": 15.9,
+    "4825": 15.0,
     "4826": 13.2,
     "4983": 31.2,
     "5071": 10.4,

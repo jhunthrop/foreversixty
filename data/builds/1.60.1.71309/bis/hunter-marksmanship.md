@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (night-elf, 0000000000000000-0050150000000000-000000000000000000)
 
-Set DPS (verified): 93.9. Weights run: 6.0s. Verify run: 13.2s. 298 eligible items had no known source.
+Set DPS (verified): 93.9. Weights run: 6.1s. Verify run: 13.3s. 298 eligible items had no known source.
 
 Race sweep: night-elf 93.9 ± 0.1, human 92.5 ± 0.1, high-order-skyborne 92.3 ± 0.1, dwarf 89.9 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -40,39 +40,39 @@ No-known-source sample (15 of 298, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (night-elf, 0000000000000000-0050552001300000-000000000000000000)
 
-Set DPS (verified): 142.5. Weights run: 5.6s. Verify run: 19.7s. 493 eligible items had no known source.
+Set DPS (verified): 142.6. Weights run: 5.8s. Verify run: 20.3s. 493 eligible items had no known source.
 
-Race sweep: night-elf 142.5 ± 0.1, high-order-skyborne 140.9 ± 0.1, human 140.8 ± 0.1, dwarf 137.6 ± 0.1 (dps); the guide race night-elf is best.
+Race sweep: night-elf 142.6 ± 0.1, high-order-skyborne 141.0 ± 0.1, human 141.0 ± 0.1, dwarf 137.6 ± 0.1 (dps); the guide race night-elf is best.
 
 Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.001, agility=3.129 ± 0.012, crit=1.001 ± 0.016 per rating point (14 rating = 1%, 14.017 per %), hit=1.317 ± 0.036 per rating point (10 rating = 1%, 13.170 per %), melee_haste=6.853 ± 0.628, intellect=3.137 ± 0.028, spell_power=not significant (0.000 ± 0.000)
 
 | Slot | Item | Source | Score (ranged_attack_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Enduring Cap (3020) | World drop [world_drop] | 50.2 ranged_attack_power points (4.28 DPS) | yes | Resilient Cap (14401, -0.80 DPS) [world_drop]; Nightsky Cowl (4039, -1.07 DPS) [world_drop]; Insignia Cap (4052, -1.34 DPS) [world_drop] |
+| head | Enduring Cap (3020) | World drop [world_drop] | 50.2 ranged_attack_power points (4.28 DPS) | yes | Resilient Cap (14401, -0.51 DPS, sim-verified) [world_drop]; Nightsky Cowl (4039, -1.07 DPS) [world_drop]; Insignia Cap (4052, -1.34 DPS) [world_drop] |
 | neck | Archmagister's Faceted Pendant (273049) | Shade of the Archmage [world] | 30.8 ranged_attack_power points (2.63 DPS) | yes | Kaleidoscope Chain (13084, -0.49 DPS) [world_drop]; Sentinel's Medallion (19541, -0.49 DPS) [rep] |
-| shoulder | Forest Tracker Epaulets (2278) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Death Speaker Mantle (6685, +0.00 DPS) [dungeon]; Feline Mantle (3748, -0.26 DPS) [dungeon]; Mantle of Thieves (2264, -0.27 DPS) [dungeon] |
-| back | Sergeant Major's Cape (16315) | PvP rank 5 · Sergeant Major · Alliance [pvp] | sim-decided (no score - a real sim tournament chose this pick) | yes | Expeditionary's Cape (271923, +0.00 DPS) [rep]; Tigerstrike Mantle (13108, -0.00 DPS) [world_drop]; Hawkeye's Cloak (14593, -0.27 DPS) [world_drop] |
-| chest | Garb of Florid Feathers (273026) | Excavation Site: Wetlands: Shadetooth [dungeon] | 75.2 ranged_attack_power points (6.42 DPS) | yes | Green Leather Armor (4255, -2.14 DPS) [crafted]; Resilient Tunic (14398, -2.41 DPS) [world_drop]; Resilient Robe (14405, -2.41 DPS) [world_drop] |
-| wrist | Glowing Magical Bracelets (13106) | World drop [world_drop] | 25.1 ranged_attack_power points (2.14 DPS) | yes | Nightsky Wristbands (6407, -0.54 DPS) [world_drop]; Insignia Bracers (6410, -0.54 DPS) [world_drop]; Hawkeye's Bracers (14590, -0.54 DPS) [world_drop] |
-| hands | Hotshot Pilot's Gloves (9491) | Gnomeregan [dungeon] | 37.6 ranged_attack_power points (3.21 DPS) | yes | Resilient Handgrips (14403, -0.80 DPS) [world_drop]; Cartilage Shapers (273054, -0.81 DPS) [world]; Pilferer's Gloves (7358, -1.07 DPS) [crafted] |
-| waist | Stalker's Leather Belt (252521) | Leatherworking [crafted] | 47.0 ranged_attack_power points (4.01 DPS) | yes | Highlander's Lizardhide Girdle (20105, -0.80 DPS) [rep]; Highlander's Mail Girdle (20120, -0.80 DPS) [vendor]; Green Leather Belt (4257, -0.80 DPS) [crafted] |
-| legs | Ferine Leggings (6690) | Razorfen Kraul: Agathelos the Raging [dungeon] | 63.6 ranged_attack_power points (5.43 DPS) | yes | Trapper's Leather Legguards (252517, -1.15 DPS) [crafted]; Petrolspill Leggings (9509, -1.69 DPS) [dungeon]; Troll's Bane Leggings (13114, -1.69 DPS) [world_drop] |
-| feet | Trapper's Leather Boots (252440) | Leatherworking [crafted] | 28.2 ranged_attack_power points (2.41 DPS) | yes | Acidic Walkers (9454, -0.26 DPS) [dungeon]; Feet of the Lynx (1121, -0.27 DPS) [world_drop]; Insignia Boots (4055, -0.27 DPS) [world_drop] |
+| shoulder | Forest Tracker Epaulets (2278) | World drop [world_drop] | sim-verified (+1.2 DPS vs the runner-up, not corroborated against the finished set) | yes | Feline Mantle (3748, -0.26 DPS) [dungeon]; Mantle of Thieves (2264, -0.27 DPS) [dungeon]; Death Speaker Mantle (6685, -1.21 DPS, sim-verified) [dungeon] |
+| back | Sergeant Major's Cape (16315) | PvP rank 5 · Sergeant Major · Alliance [pvp] | sim-verified (+0.5 DPS vs the runner-up, not corroborated against the finished set) | yes | Tigerstrike Mantle (13108, -0.00 DPS) [world_drop]; Hawkeye's Cloak (14593, -0.27 DPS) [world_drop]; Expeditionary's Cape (271923, -0.51 DPS, sim-verified) [rep] |
+| chest | Garb of Florid Feathers (273026) | Excavation Site: Wetlands: Shadetooth [dungeon] | 75.2 ranged_attack_power points (6.42 DPS) | yes | Green Leather Armor (4255, -1.89 DPS, sim-verified) [crafted]; Resilient Tunic (14398, -2.41 DPS) [world_drop]; Resilient Robe (14405, -2.41 DPS) [world_drop] |
+| wrist | Glowing Magical Bracelets (13106) | World drop [world_drop] | 25.1 ranged_attack_power points (2.14 DPS) | yes | Nightsky Wristbands (6407, -0.40 DPS, sim-verified) [world_drop]; Insignia Bracers (6410, -0.54 DPS) [world_drop]; Hawkeye's Bracers (14590, -0.54 DPS) [world_drop] |
+| hands | Hotshot Pilot's Gloves (9491) | Gnomeregan [dungeon] | 37.6 ranged_attack_power points (3.21 DPS) | yes | Cartilage Shapers (273054, -0.81 DPS) [world]; Resilient Handgrips (14403, -0.95 DPS, sim-verified) [world_drop]; Pilferer's Gloves (7358, -1.07 DPS) [crafted] |
+| waist | Stalker's Leather Belt (252521) | Leatherworking [crafted] | 47.0 ranged_attack_power points (4.01 DPS) | yes | Highlander's Mail Girdle (20120, -0.80 DPS) [vendor]; Green Leather Belt (4257, -0.80 DPS) [crafted]; Highlander's Lizardhide Girdle (20105, -1.86 DPS, sim-verified) [rep] |
+| legs | Ferine Leggings (6690) | Razorfen Kraul: Agathelos the Raging [dungeon] | 63.6 ranged_attack_power points (5.43 DPS) | yes | Trapper's Leather Legguards (252517, -0.67 DPS, sim-verified) [crafted]; Petrolspill Leggings (9509, -1.69 DPS) [dungeon]; Troll's Bane Leggings (13114, -1.69 DPS) [world_drop] |
+| feet | Trapper's Leather Boots (252440) | Leatherworking [crafted] | 28.2 ranged_attack_power points (2.41 DPS) | yes | Feet of the Lynx (1121, -0.27 DPS) [world_drop]; Insignia Boots (4055, -0.27 DPS) [world_drop]; Acidic Walkers (9454, -0.80 DPS, sim-verified) [dungeon] |
 | finger1 | Lavishly Jeweled Ring (1156) | The Deadmines: Gilnid [dungeon] | 25.1 ranged_attack_power points (2.14 DPS) | yes | Runemender's Seal (273031, -0.53 DPS) [world]; Ring of Precision (1491, -0.54 DPS) [dungeon]; Protector's Band (19517, -0.54 DPS) [rep] |
-| finger2 | Seal of Wrynn (2933) | An Audience with the King [quest] | 21.9 ranged_attack_power points (1.87 DPS) | yes | Runemender's Seal (273031, -0.27 DPS) [world]; Ring of Precision (1491, -0.27 DPS) [dungeon]; Protector's Band (19517, -0.27 DPS) [rep] |
+| finger2 | Seal of Wrynn (2933) | An Audience with the King [quest] | 21.9 ranged_attack_power points (1.87 DPS) | yes | Ring of Precision (1491, -0.27 DPS) [dungeon]; Protector's Band (19517, -0.27 DPS) [rep]; Runemender's Seal (273031, -0.53 DPS, sim-verified) [world] |
 | trinket1 | - | - |  |  |  |
 | trinket2 | - | - |  |  |  |
-| main_hand | Impaling Harpoon (5200) | The Deadmines: Captain Greenskin [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Felbough Arm (273037, +0.00 DPS) [world]; Kam's Walking Stick (2280, -0.27 DPS) [dungeon]; Glimmering Staff (249392, -0.80 DPS) [crafted] |
-| off_hand | - | - |  |  |  |
-| ranged | Crystalpine Stinger (13037) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Golemsight Long Gun (273029, +0.00 DPS) [dungeon]; Ironweaver (13137, -0.45 DPS) [world_drop]; Harpyclaw Short Bow (13019, -0.81 DPS) [world_drop] |
+| main_hand | Vendetta (776) | Razorfen Kraul [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Kam's Walking Stick (2280, +0.00 DPS) [dungeon]; Impaling Harpoon (5200, +0.00 DPS) [dungeon]; Felbough Arm (273037, -1.02 DPS, sim-verified) [world] |
+| off_hand | Sentinel's Blade (212583) | Illiyana Moonblaze [vendor] | 18.8 ranged_attack_power points (1.60 DPS) | yes | Jade Serpentblade (3850, +0.00 DPS) [crafted] |
+| ranged | Crystalpine Stinger (13037) | World drop [world_drop] | sim-verified (+0.8 DPS vs the runner-up, not corroborated against the finished set) | yes | Ironweaver (13137, -0.45 DPS) [world_drop]; Golemsight Long Gun (273029, -0.79 DPS, sim-verified) [dungeon]; Harpyclaw Short Bow (13019, -0.81 DPS) [world_drop] |
 
-**New at 30:** head: Enduring Cap; neck: Archmagister's Faceted Pendant; shoulder: Forest Tracker Epaulets; back: Sergeant Major's Cape; chest: Garb of Florid Feathers; wrist: Glowing Magical Bracelets; hands: Hotshot Pilot's Gloves; waist: Stalker's Leather Belt; legs: Ferine Leggings; feet: Trapper's Leather Boots; finger2: Seal of Wrynn; ranged: Crystalpine Stinger
+**New at 30:** head: Enduring Cap; neck: Archmagister's Faceted Pendant; shoulder: Forest Tracker Epaulets; back: Sergeant Major's Cape; chest: Garb of Florid Feathers; wrist: Glowing Magical Bracelets; hands: Hotshot Pilot's Gloves; waist: Stalker's Leather Belt; legs: Ferine Leggings; feet: Trapper's Leather Boots; finger2: Seal of Wrynn; main_hand: Vendetta; off_hand: Sentinel's Blade; ranged: Crystalpine Stinger
 
 No-known-source sample (15 of 493, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
 
 ### Band 40 (night-elf, 0000000000000000-0050552001521050-000000000000000000)
 
-Set DPS (verified): 224.8. Weights run: 5.9s. Verify run: 20.6s. 828 eligible items had no known source.
+Set DPS (verified): 224.8. Weights run: 6.0s. Verify run: 20.6s. 828 eligible items had no known source.
 
 Race sweep: night-elf 224.8 ± 0.1, human 223.8 ± 0.1, high-order-skyborne 223.7 ± 0.1, dwarf 220.8 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 828, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (night-elf, 5320000000000000-0050552001521050-000000000000000000)
 
-Set DPS (verified): 308.5. Weights run: 6.0s. Verify run: 29.5s. 1068 eligible items had no known source.
+Set DPS (verified): 308.5. Weights run: 6.0s. Verify run: 28.9s. 1068 eligible items had no known source.
 
 Race sweep: night-elf 308.5 ± 0.2, human 307.6 ± 0.2, high-order-skyborne 307.3 ± 0.2, dwarf 303.9 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1068, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (night-elf, 5320000500000000-0050552001521050-500000000000000000)
 
-Set DPS (verified): 456.6. Weights run: 5.9s. Verify run: 68.7s. 2303 eligible items had no known source.
+Set DPS (verified): 456.6. Weights run: 6.0s. Verify run: 66.9s. 2303 eligible items had no known source.
 
 Race sweep: night-elf 456.6 ± 0.3, high-order-skyborne 456.1 ± 0.3, human 454.8 ± 0.3, dwarf 446.8 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -168,7 +168,7 @@ No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (night-elf, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 1015.6. Weights run: 4.0s. Verify run: 58.3s. 2303 eligible items had no known source.
+Set DPS (verified): 1015.6. Weights run: 4.2s. Verify run: 55.8s. 2303 eligible items had no known source.
 
 Race sweep: high-order-skyborne 1018.5 ± 0.7, night-elf 1015.6 ± 0.7, human 1010.4 ± 0.7, dwarf 1006.8 ± 0.7 (dps); high-order-skyborne beats the guide race night-elf by 2.9 (0.29%) ± 1.1, beyond error.
 
@@ -202,7 +202,7 @@ No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 20 (troll, 0000000000000000-0050150000000000-000000000000000000)
 
-Set DPS (verified): 91.0. Weights run: 6.0s. Verify run: 10.3s. 294 eligible items had no known source.
+Set DPS (verified): 91.0. Weights run: 6.1s. Verify run: 10.3s. 294 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 92.5 ± 0.1, orc 91.6 ± 0.1, troll 91.0 ± 0.1, tauren 88.7 ± 0.1 (dps); windshaper-skyborne beats the guide race troll by 1.5 (1.61%) ± 0.1, beyond error.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 294, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (troll, 0000000000000000-0050552001300000-000000000000000000)
 
-Set DPS (verified): 139.5. Weights run: 5.6s. Verify run: 20.8s. 492 eligible items had no known source.
+Set DPS (verified): 139.5. Weights run: 5.8s. Verify run: 20.8s. 492 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 141.0 ± 0.1, orc 140.3 ± 0.1, troll 139.5 ± 0.1, tauren 136.3 ± 0.1 (dps); windshaper-skyborne beats the guide race troll by 1.5 (1.08%) ± 0.1, beyond error.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 492, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (troll, 0000000000000000-0050552001521050-000000000000000000)
 
-Set DPS (verified): 220.0. Weights run: 5.9s. Verify run: 20.4s. 818 eligible items had no known source.
+Set DPS (verified): 220.0. Weights run: 6.0s. Verify run: 20.7s. 818 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 222.2 ± 0.1, orc 221.0 ± 0.1, troll 220.0 ± 0.1, tauren 215.5 ± 0.1 (dps); windshaper-skyborne beats the guide race troll by 2.3 (1.03%) ± 0.2, beyond error.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 1059, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (troll, 5320000500000000-0050552001521050-500000000000000000)
 
-Set DPS (verified): 445.3. Weights run: 5.9s. Verify run: 68.2s. 2302 eligible items had no known source.
+Set DPS (verified): 445.3. Weights run: 6.0s. Verify run: 65.2s. 2302 eligible items had no known source.
 
 Race sweep: orc 447.5 ± 0.3, windshaper-skyborne 447.4 ± 0.3, troll 445.3 ± 0.3, tauren 438.2 ± 0.3 (dps); orc beats the guide race troll by 2.2 (0.50%) ± 0.4, beyond error.
 
@@ -362,7 +362,7 @@ No-known-source sample (15 of 2302, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (troll, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 997.5. Weights run: 4.0s. Verify run: 58.9s. 2302 eligible items had no known source.
+Set DPS (verified): 997.5. Weights run: 4.2s. Verify run: 56.6s. 2302 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1009.3 ± 0.7, orc 997.8 ± 0.7, troll 997.5 ± 0.7, tauren 985.0 ± 0.7 (dps); windshaper-skyborne beats the guide race troll by 11.9 (1.19%) ± 1.0, beyond error.
 
