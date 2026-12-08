@@ -1271,7 +1271,10 @@ type bandReport struct {
 	// Preset is the sim context the entry was measured under: "bare"
 	// (the character and its class kit only) or "raid" (the curated Phase
 	// 1 raid preset on top, level 60 only).
-	Preset       string      `json:"preset"`
+	Preset string `json:"preset"`
+	// Style is the playstyle the band was ranked in (-style, style.go);
+	// empty, and left out, for the spec's default style.
+	Style        string      `json:"style,omitempty"`
 	Faction      string      `json:"faction"`
 	Race         string      `json:"race"`
 	Talents      string      `json:"talents"`

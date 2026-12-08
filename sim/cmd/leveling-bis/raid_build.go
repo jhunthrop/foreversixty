@@ -31,7 +31,19 @@ type guideBuildReader func(repoRoot, class, specSlug string) (string, [3]string,
 // build's trees. Each build's stamp must name the active build (the
 // positional digit read is only right for the tree shape it was authored
 // against; leveling.RequireGuideBuildMatchesActive's own doc).
+//
+// A playstyle (spec.Playstyle) ranks on its own guide build,
+// `styles.<style>.build`, in every pass.
 func loadPassTargets(repoRoot, activeBuild string, spec specInfo) (passTargets, error) {
+	if spec.Playstyle != "" {
+		styleTargets, err := guideTargets(repoRoot, activeBuild, spec, func(repoRoot, class, specSlug string) (string, [3]string, error) {
+			return leveling.GuideStyleBuildTalents(repoRoot, class, specSlug, spec.Playstyle)
+		})
+		if err != nil {
+			return passTargets{}, err
+		}
+		return passTargets{leveling: styleTargets, raid: styleTargets}, nil
+	}
 	levelingTargets, err := guideTargets(repoRoot, activeBuild, spec, leveling.GuideBuildTalents)
 	if err != nil {
 		return passTargets{}, err

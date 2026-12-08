@@ -127,6 +127,22 @@ func GuideRaidBuildTalents(repoRoot, class, specSlug string) (build string, tree
 	return build, trees, err
 }
 
+// GuideStyleBuildTalents is GuideBuildTalents for one of the guide's
+// playstyles: the `build:` line directly under `styles:` -> `<style>:` in the
+// front matter, e.g.
+//
+//	styles:
+//	  weave:
+//	    build: 'FS1:...'
+//
+// A guide with no build for the style is an error: a style ranks only on
+// the build its guide names.
+func GuideStyleBuildTalents(repoRoot, class, specSlug, style string) (build string, trees [3]string, err error) {
+	re := regexp.MustCompile(`(?m)^styles:\s*\n(?:[ \t]+.*\n)*?[ \t]+` + regexp.QuoteMeta(style) +
+		`:[ \t]*\n[ \t]+build:\s*'FS1:([^:]+):([^:]+):([^:]+):([^/]*)/([^/]*)/([^:]*):'`)
+	return readGuideBuild(repoRoot, class, specSlug, re)
+}
+
 // errNoBuildLine marks a guide that exists but has no matching build line.
 var errNoBuildLine = errors.New("no matching build line")
 

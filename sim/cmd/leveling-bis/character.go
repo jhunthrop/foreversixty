@@ -236,6 +236,8 @@ func withKit(spec specInfo, ch api.CharacterSpec) api.CharacterSpec {
 	if ch.Buffs == nil {
 		ch.Buffs = kitBuffs
 	}
+	// A style ranking (style.go) runs the style's rotation in every request.
+	ch.Playstyle = spec.Playstyle
 	return withRaidEnchants(spec, ch)
 }
 

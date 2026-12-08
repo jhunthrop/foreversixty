@@ -50,6 +50,12 @@ func loadGuideExpectation(repoRoot, buildDir, activeBuild, spec string) (guideEx
 	if err != nil {
 		return guideExpectation{}, err
 	}
+	return guideExpectationFor(repoRoot, buildDir, activeBuild, info)
+}
+
+// guideExpectationFor is loadGuideExpectation for a spec already loaded,
+// which carries the playstyle a style ranking checks against.
+func guideExpectationFor(repoRoot, buildDir, activeBuild string, info specInfo) (guideExpectation, error) {
 	races, err := loadGuideRaces(repoRoot, buildDir, info.ClassSlug, info.SpecSlug)
 	if err != nil {
 		return guideExpectation{}, err
@@ -88,13 +94,16 @@ func guideDivergences(g guideExpectation, bands []publishedBand) []string {
 			out = append(out, fmt.Sprintf("%s: race %q, the guide's recommendedRaces say %q", where, b.Race, want))
 		}
 		if want := g.talentsFor(b.Band, b.Preset); b.Talents != want {
-			out = append(out, fmt.Sprintf("%s: talents %s, the guide's %s spends %s", where, b.Talents, guideBuildKey(b.Preset), want))
+			out = append(out, fmt.Sprintf("%s: talents %s, the guide's %s spends %s", where, b.Talents, g.buildKey(b.Preset), want))
 		}
 	}
 	return out
 }
 
-func guideBuildKey(preset string) string {
+func (g guideExpectation) buildKey(preset string) string {
+	if g.spec.Playstyle != "" {
+		return "styles." + g.spec.Playstyle + ".build"
+	}
 	if preset == presetRaid {
 		return "raidBuild"
 	}
@@ -103,8 +112,9 @@ func guideBuildKey(preset string) string {
 
 // requireBandsMatchGuide is the ranker's own last check before it writes
 // a spec's file: the reports must wear the guide's races and builds.
-func requireBandsMatchGuide(repoRoot, buildDir, activeBuild, spec string, reports []bandReport) error {
-	g, err := loadGuideExpectation(repoRoot, buildDir, activeBuild, spec)
+func requireBandsMatchGuide(repoRoot, buildDir, activeBuild string, info specInfo, reports []bandReport) error {
+	spec := info.reportName()
+	g, err := guideExpectationFor(repoRoot, buildDir, activeBuild, info)
 	if err != nil {
 		return err
 	}

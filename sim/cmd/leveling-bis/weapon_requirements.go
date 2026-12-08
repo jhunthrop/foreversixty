@@ -63,8 +63,9 @@ var daggerRequiredSpellIDs = map[int]bool{
 // gates on writtenSpecs), so a spec with no rotation yet must not fail
 // to rank at all over a requirement that simply does not apply to it
 // yet.
+// spec is a rotation name: a style ranks "<spec>.<style>" (curatedRotationPath).
 func aplRotationRequiresDagger(repoRoot, spec string) (bool, error) {
-	path := filepath.Join(repoRoot, "data", "curated", "apl", spec+".json")
+	path := curatedRotationPath(repoRoot, spec)
 	b, err := os.ReadFile(path)
 	if err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
@@ -130,8 +131,9 @@ const shootSpellID = 5019
 // way. A spec with no apl file at all reports false, nil, matching
 // aplRotationRequiresDagger's own doc for exactly the same reason: a
 // spec with no rotation yet must still rank, just without this credit.
+// spec is a rotation name: a style ranks "<spec>.<style>" (curatedRotationPath).
 func aplRotationCastsShoot(repoRoot, spec string) (bool, error) {
-	path := filepath.Join(repoRoot, "data", "curated", "apl", spec+".json")
+	path := curatedRotationPath(repoRoot, spec)
 	b, err := os.ReadFile(path)
 	if err != nil {
 		if errors.Is(err, fs.ErrNotExist) {

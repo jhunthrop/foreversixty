@@ -1341,6 +1341,10 @@ type specInfo struct {
 	TreeIndex     int      `json:"tree_index"`
 	ReferenceStat string   `json:"reference_stat"`
 	WeightStats   []string `json:"weight_stats"`
+	// Styles are the spec's playstyles; Playstyle is the one this run ranks
+	// (-style, style.go), empty for the spec's default rotation.
+	Styles    []specStyle `json:"styles"`
+	Playstyle string      `json:"-"`
 
 	// Applied is the resolved sim preset a rank pass's requests carry on
 	// top of the class kit - nil for the bare pass. It is not part of

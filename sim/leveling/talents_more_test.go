@@ -225,6 +225,28 @@ func TestGuideRaidBuildTalentsFallsBackToLevelingBuild(t *testing.T) {
 	}
 }
 
+const styleGuideFrontmatter = "---\nbuild: 'FS1:testbuild:hunter:night-elf:5/0050/500230:'\nstyles:\n  ranged:\n    buildWhy: 'Ranged first'\n  weave:\n    build: 'FS1:testbuild:hunter:night-elf:0/00530/500221:'\n    buildWhy: 'Weave'\n---\n"
+
+func TestGuideStyleBuildTalentsReadsTheStylesBuild(t *testing.T) {
+	dir := t.TempDir()
+	if err := writeFile(t, dir+"/web/src/content/guides/hunter/survival.md", styleGuideFrontmatter); err != nil {
+		t.Fatal(err)
+	}
+	build, trees, err := GuideStyleBuildTalents(dir, "hunter", "survival", "weave")
+	if err != nil {
+		t.Fatalf("GuideStyleBuildTalents: %v", err)
+	}
+	if want := [3]string{"0", "00530", "500221"}; build != "testbuild" || trees != want {
+		t.Errorf("weave build = %q %v, want testbuild %v", build, trees, want)
+	}
+	// A style with no build of its own, and one the guide does not name, are refused.
+	for _, style := range []string{"ranged", "melee"} {
+		if _, _, err := GuideStyleBuildTalents(dir, "hunter", "survival", style); err == nil {
+			t.Errorf("style %q: want an error, got nil", style)
+		}
+	}
+}
+
 func TestGuideRaidBuildTalentsMissingGuide(t *testing.T) {
 	if _, _, err := GuideRaidBuildTalents(t.TempDir(), "hunter", "marksmanship"); err == nil {
 		t.Fatal("missing guide: want an error, got nil")

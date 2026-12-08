@@ -69,6 +69,7 @@ func run(execPath string, args []string) error {
 	fs := flag.NewFlagSet("leveling-bis", flag.ContinueOnError)
 	repoRoot := fs.String("repo-root", ".", "the site repository root (data/curated/specs.json must be under it)")
 	spec := fs.String("spec", "hunter-marksmanship", "the spec to rank (data/curated/specs.json's spec slug); ignored when -all is set")
+	style := fs.String("style", "", "with -spec: rank one of the spec's non-default playstyles (specs.json styles, e.g. weave) on its guide build and variant rotation, raid pass only, into <spec>.<style>.json (style.go)")
 	all := fs.Bool("all", false, "rank every spec in data/curated/specs.json with a written rotation (data/curated/apl/<spec>.json state == \"written\"), one output file per spec - what make bis and the nightly workflow run")
 	specsFlag := fs.String("specs", "", "under -all: rank only these written specs (comma-separated slugs, one of bis.yml's matrix legs); every name must have a written rotation")
 	bandsFlag := fs.String("bands", defaultBandsFlag, "comma-separated level bands")
@@ -145,9 +146,12 @@ func run(execPath string, args []string) error {
 		}, resolveTalentLayout)
 	}
 	if *all {
+		if *style != "" {
+			return fmt.Errorf("-style ranks one spec's playstyle; use -spec, not -all")
+		}
 		return runAllSpecsIsolated(execPath, specTimeout, *repoRoot, activeBuild, outDir, only, *bandsFlag, *weightsIterations, *memProfile)
 	}
-	return runSpec(realEngine{}, *repoRoot, buildDir, activeBuild, outDir, *spec, bands, *weightsIterations, resolveTalentLayout)
+	return runSpecInStyle(realEngine{}, *repoRoot, buildDir, activeBuild, outDir, *spec, *style, bands, *weightsIterations, resolveTalentLayout)
 }
 
 // specTimeout bounds one spec's subprocess: it catches a hang rather
@@ -306,10 +310,21 @@ func resolveTalentLayout(repoRoot, class string) (talentLayout, error) {
 // runSpec ranks one spec across every band and both factions and writes
 // its two output files (json, md) under outDir.
 func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec string, bands []int, weightsIterations int, resolveLayout talentLayoutResolver) error {
+	return runSpecInStyle(runner, repoRoot, buildDir, activeBuild, outDir, spec, "", bands, weightsIterations, resolveLayout)
+}
+
+// runSpecInStyle is runSpec for one of the spec's playstyles (style.go); an
+// empty style is runSpec itself.
+func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec, style string, bands []int, weightsIterations int, resolveLayout talentLayoutResolver) error {
 	specInfo, err := loadSpec(repoRoot, spec)
 	if err != nil {
 		return err
 	}
+	if specInfo, err = withPlaystyle(specInfo, style, bands); err != nil {
+		return err
+	}
+	// The file stem and the rotation the ranking reads: the spec, or <spec>.<style>.
+	reportName, rotationName := specInfo.reportName(), specInfo.rotationName()
 	runner, healProfile, err := withHealerEngine(runner, repoRoot, specInfo)
 	if err != nil {
 		return err
@@ -432,7 +447,7 @@ func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec 
 	// APL casts Backstab or Ambush anywhere - weapon_requirements.go's
 	// own doc for why that, not a hand-maintained spec list, is what
 	// decides whether main_hand/off_hand get restricted to daggers below.
-	requiresDagger, err := aplRotationRequiresDagger(repoRoot, spec)
+	requiresDagger, err := aplRotationRequiresDagger(repoRoot, rotationName)
 	if err != nil {
 		return fmt.Errorf("checking %s's rotation for a dagger requirement: %w", spec, err)
 	}
@@ -443,7 +458,7 @@ func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec 
 	// wand's flat DPS may only ever count for a spec whose rotation
 	// actually fires it (mage/priest-shadow/warlock do; shaman-
 	// elemental and druid-balance do not).
-	castsShoot, err := aplRotationCastsShoot(repoRoot, spec)
+	castsShoot, err := aplRotationCastsShoot(repoRoot, rotationName)
 	if err != nil {
 		return fmt.Errorf("checking %s's rotation for a Shoot cast: %w", spec, err)
 	}
@@ -469,7 +484,7 @@ func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec 
 
 	// The previous published report is read before this run can overwrite it:
 	// a band keeps its published set when the new one does not beat it.
-	incumbents, err := loadIncumbentSets(filepath.Join(buildDir, "bis", spec+".json"))
+	incumbents, err := loadIncumbentSets(filepath.Join(buildDir, "bis", reportName+".json"))
 	if err != nil {
 		return err
 	}
@@ -530,7 +545,7 @@ func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec 
 		// advances it, so the raid pass at level 60 reads the same
 		// previous band the bare one does.
 		priorPicks := maps.Clone(previous)
-		for _, pass := range passesFor(specInfo, band, raidPreset) {
+		for _, pass := range stylePasses(specInfo, passesFor(specInfo, band, raidPreset)) {
 			specInfo := pass.spec
 			lg := lastGood[pass.name]
 			// talents is the published band string, kept in the site's own
@@ -708,6 +723,7 @@ func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec 
 				// report the same way every other band-level field here is.
 				report.WeightsLowConfidence = weightsLowConfidence
 				report.Preset = pass.name
+				report.Style = specInfo.Playstyle
 				report.UnconfirmedWithinErrorHeld = heldUnconfirmed
 				report.KeptAlternative = kept
 				report.SetDPSError = setDPSError
@@ -811,15 +827,15 @@ func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec 
 		}
 	}
 
-	if err := requireBandsMatchGuide(repoRoot, buildDir, activeBuild, spec, reports); err != nil {
+	if err := requireBandsMatchGuide(repoRoot, buildDir, activeBuild, specInfo, reports); err != nil {
 		return err
 	}
-	jsonPath := filepath.Join(outDir, spec+".json")
+	jsonPath := filepath.Join(outDir, reportName+".json")
 	presets := map[string]request.ResolvedPreset{presetRaid: raidPreset}
 	if err := writeSpecReport(jsonPath, spec, activeBuild, reports, presets, withHealProfile(healProfile), withRunConditions(rankerRunConditions(specInfo, weightsIterations))); err != nil {
 		return fmt.Errorf("writing %s: %w", jsonPath, err)
 	}
-	mdPath := filepath.Join(outDir, spec+".md")
+	mdPath := filepath.Join(outDir, reportName+".md")
 	if err := writeMarkdown(mdPath, specInfo, reports); err != nil {
 		return fmt.Errorf("writing %s: %w", mdPath, err)
 	}
