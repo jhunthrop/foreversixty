@@ -1,8 +1,8 @@
 {
   "spec": "warrior-protection",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:28:18Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:12:45Z",
   "bands": [
     {
       "spec": "warrior-protection",
@@ -1417,8 +1417,8 @@
         "off_hand: Redbeard Crest",
         "ranged: Calibrated Blunderbuss"
       ],
-      "weights_run_seconds": 4.315490392,
-      "verify_run_seconds": 8.611329252,
+      "weights_run_seconds": 4.427608875,
+      "verify_run_seconds": 8.627034352,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2918,8 +2918,8 @@
         "off_hand: Redbeard Crest",
         "ranged: Satchel of Copper Bombs"
       ],
-      "weights_run_seconds": 4.315490392,
-      "verify_run_seconds": 8.753405184,
+      "weights_run_seconds": 4.427608875,
+      "verify_run_seconds": 8.826424463,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -4545,8 +4545,8 @@
         "off_hand: Bonepile Gaze",
         "ranged: Chesterfall Musket"
       ],
-      "weights_run_seconds": 4.011092403,
-      "verify_run_seconds": 5.040366625,
+      "weights_run_seconds": 4.149888866,
+      "verify_run_seconds": 5.073349808,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6146,8 +6146,8 @@
         "off_hand: Bonepile Gaze",
         "ranged: Chesterfall Musket"
       ],
-      "weights_run_seconds": 4.011092403,
-      "verify_run_seconds": 4.937992229,
+      "weights_run_seconds": 4.149888866,
+      "verify_run_seconds": 4.872849696,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -7881,8 +7881,8 @@
         "main_hand: Sword of Serenity",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 4.025599885,
-      "verify_run_seconds": 9.934108062,
+      "weights_run_seconds": 4.138529909,
+      "verify_run_seconds": 9.900124689999998,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -9616,8 +9616,8 @@
         "main_hand: Nordic Longshank",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 4.025599885,
-      "verify_run_seconds": 9.957468284,
+      "weights_run_seconds": 4.138529909,
+      "verify_run_seconds": 10.011041973000001,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -11450,8 +11450,8 @@
         "off_hand: Wall of the Dead",
         "ranged: Gryphonwing Long Bow"
       ],
-      "weights_run_seconds": 4.04794866,
-      "verify_run_seconds": 11.631511038,
+      "weights_run_seconds": 4.099157978,
+      "verify_run_seconds": 11.592957984,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -13281,8 +13281,8 @@
         "off_hand: Wall of the Dead",
         "ranged: Massive Longbow"
       ],
-      "weights_run_seconds": 4.04794866,
-      "verify_run_seconds": 12.964670554000001,
+      "weights_run_seconds": 4.099157978,
+      "verify_run_seconds": 12.987732911,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -15168,8 +15168,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrunner's Bow"
       ],
-      "weights_run_seconds": 8.543324767,
-      "verify_run_seconds": 72.276718766,
+      "weights_run_seconds": 8.598360196,
+      "verify_run_seconds": 73.393129388,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17082,8 +17082,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrider's Bow"
       ],
-      "weights_run_seconds": 8.543324767,
-      "verify_run_seconds": 71.96156567199999,
+      "weights_run_seconds": 8.598360196,
+      "verify_run_seconds": 73.21443930299999,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -18988,8 +18988,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrunner's Bow"
       ],
-      "weights_run_seconds": 9.189849909,
-      "verify_run_seconds": 77.769075022,
+      "weights_run_seconds": 9.26138035,
+      "verify_run_seconds": 78.306198108,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -20798,8 +20798,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrider's Bow"
       ],
-      "weights_run_seconds": 9.189849909,
-      "verify_run_seconds": 78.643419867,
+      "weights_run_seconds": 9.26138035,
+      "verify_run_seconds": 79.177845398,
       "coverage": {
         "back": {
           "eligible": 473,
