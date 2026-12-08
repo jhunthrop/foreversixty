@@ -8,17 +8,20 @@ One entry over real_art.py's writers, so the mock and the site share every textu
   seal-flat.svg                       the flat seal traced in its three inks (24 px and below, favicon)
   slot-glyphs/<slot>.svg              one currentColor glyph per paperdoll slot
   ../paperdoll-frame@{1,2}x.webp      the warm interim frame with glyphs, replaced in place once
+  ../../favicon.svg, favicon.ico, apple-touch-icon.png   the web's own icons from the same seals
 
 Run: python3 design/mocks/web/torn-nav/export_book.py web/public/art/book
 """
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import sys
 import tempfile
 from pathlib import Path
 
+import cairosvg
 import cv2
 import numpy as np
 from PIL import Image
@@ -39,6 +42,8 @@ FLAT_INKS = {
 }
 DOLL_FRAMES = ("paperdoll-frame@1x.webp", "paperdoll-frame@2x.webp")
 COLD_LEFT = 0.01  # a frame whose mean cold weight is under this is already warm
+FAVICON_ICO_PX = (16, 32, 48)
+APPLE_TOUCH_PX = 180
 
 
 def _contour_path(mask: np.ndarray, scale: float) -> str:
@@ -122,6 +127,22 @@ def warm_doll(art_dir: Path, work: Path) -> list[Path]:
     return out
 
 
+def write_favicons(public: Path, flat_svg: Path) -> list[Path]:
+    """The web's own icons: favicon.svg (the flat seal, byte for byte), favicon.ico (the flat seal rendered at
+    each size, never a downscale) and apple-touch-icon.png (the painted seal at 180 px)."""
+    shutil.copyfile(flat_svg, public / "favicon.svg")
+    sized = [
+        Image.open(io.BytesIO(cairosvg.svg2png(url=str(flat_svg), output_width=px, output_height=px))).convert("RGBA")
+        for px in FAVICON_ICO_PX
+    ]
+    sized[-1].save(public / "favicon.ico", format="ICO", sizes=[im.size for im in sized], append_images=sized[:-1])
+    with tempfile.TemporaryDirectory() as tmp:
+        painted = Path(tmp) / "touch.webp"
+        real_art.cut_seal("lx-seal-v5-source.jpeg", painted, APPLE_TOUCH_PX)
+        Image.open(painted).save(public / "apple-touch-icon.png", optimize=True)
+    return [public / "favicon.svg", public / "favicon.ico", public / "apple-touch-icon.png"]
+
+
 def export(out_dir: Path) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -138,6 +159,7 @@ def export(out_dir: Path) -> list[Path]:
         written += [out_dir / "seal.webp", out_dir / "seal-256.webp", out_dir / "seal-flat.svg"]
         written += write_slot_glyphs(out_dir / "slot-glyphs")
         written += warm_doll(out_dir.parent, work / "doll")
+        written += write_favicons(out_dir.parent.parent, out_dir / "seal-flat.svg")
     return written
 
 

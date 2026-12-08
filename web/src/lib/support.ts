@@ -44,18 +44,26 @@ export function levelNumeral(level: number): string {
   return NUMERALS[level] ?? '';
 }
 
-/** The painted badge sizes on disk (web/public/art/boost/boost-{level}-{px}.webp). */
-const BADGE_ASSET_PX = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256] as const;
+/** The gilded oxblood boost seals (design/assets/brand/boost-v2, book spec 3.6), copied to
+ *  web/public/art/boost: each set's largest CSS size, its file infix and its files on disk in px. */
+const SEAL_SETS = [
+  { maxSize: 24, infix: 'tiny-', files: [32, 40, 48] },
+  { maxSize: 47, infix: 'small-', files: [32, 40, 48, 64, 80] },
+  { maxSize: Number.POSITIVE_INFINITY, infix: '', files: [96, 128, 256] },
+] as const;
 
-/** The sizes the badge is drawn at. */
-export type SupportBadgeSize = 20 | 24 | 26 | 28 | 48 | 56 | 72 | 128;
+/** The sizes a boost seal is drawn at. None is ever below 24 CSS px; a smaller spot uses "II". */
+export type SupportBadgeSize = 24 | 32 | 40 | 48 | 56 | 72 | 128;
 
-/** The badge file for `level` drawn at `size` px: the smallest asset at least twice the size (sharp
- *  on a 2x screen); null at level 0, where no badge shows. */
+/** The seal file for `level` drawn at `size` CSS px: the tiny (rimmed) set at 24, the equal-body
+ *  small set from 25 to 47, the growing set from 48; within a set the smallest file at least twice
+ *  the size. Null at level 0, where no seal shows. */
 export function supportBadgeSrc(level: number, size: SupportBadgeSize): string | null {
   if (levelNumeral(level) === '') return null;
-  const px = BADGE_ASSET_PX.find((asset) => asset >= size * 2) ?? BADGE_ASSET_PX[BADGE_ASSET_PX.length - 1];
-  return `/art/boost/boost-${level}-${px}.webp`;
+  const set = SEAL_SETS.find((s) => size <= s.maxSize) ?? SEAL_SETS[SEAL_SETS.length - 1];
+  const files: readonly number[] = set.files;
+  const px = files.find((file) => file >= size * 2) ?? files[files.length - 1];
+  return `/art/boost/boost-${level}-${set.infix}${px}.webp`;
 }
 
 /** A supported guild's card: framed at level II, the lead panel at III, plain below. */

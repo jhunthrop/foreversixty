@@ -30,7 +30,7 @@ COMPANION_ART = ('ground.webp', 'band-1200.webp')
 sys.path.insert(0, str(DIRECTIONS))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from art import ground_tile  # noqa: E402  (the mock pipeline's tile: one source for mocks, web and apps)
-from flat_seal import SMALL_SVG, TINY_SVG, flat_seal  # noqa: E402  (the flat seal at 44 px and below)
+from flat_seal import SMALL_SVG, TINY_SVG  # noqa: E402  (the flat seal the addon and companion still read)
 
 WEBP_QUALITY = 80
 # Each art file at the widths the site asks for (lib/ui/assets.ts: the phone width, then the desktop width).
@@ -39,20 +39,14 @@ ART = {
     'hero': ('art/hero-road-camp-wide.jpeg', (1200, 2400)),
     'cave': ('art/raid-panel-cave.jpeg', (800, 1600)),
 }
-# The painted seal v4 (tools/art/cut_seal.py cuts it out with real transparency) at 64 px and up: the footer, the
-# medallion and the link preview (which reads the apple-touch icon). At 44 px and below (the nav, the favicons) the
-# flat seal (owner 2026-11-10, tools/art/flat_seal.py), served as its SVG so it is crisp at every density.
+# The web's seal, favicon.svg, favicon.ico and apple-touch-icon.png are the book's oxblood seal (book spec 0),
+# written by design/mocks/web/torn-nav/export_book.py. Here only what other surfaces still read until their Batch C
+# lanes: seal-400.png is the Discord webhook avatar and footer icon (api/internal/notify), the Go cards' seal (make
+# sheet-assets copies it into api/internal/brand/art) and the apps' bundled seal; the flat seal's SVGs under art/
+# are read by the addon icons (web/scripts/gen-addon-icons.mjs) and the companion.
 SEAL_VERSION = 'v4'
-SEAL_SOURCE = f'logo/lx-seal-{SEAL_VERSION}.png'
-SEALS = {'seal-88': (SEAL_SOURCE, 176), 'seal-128': (f'logo/lx-seal-{SEAL_VERSION}-256.png', 256)}
-# seal-400.png is the Discord webhook avatar and footer icon (api/internal/notify), the Go cards' seal
-# (make sheet-assets copies it into api/internal/brand/art) and the apps' bundled seal.
-FAVICONS = {'apple-touch-icon.png': (SEAL_SOURCE, 180), 'seal-400.png': (f'logo/lx-seal-{SEAL_VERSION}-512.png', 400)}
-# The flat seal's SVGs, byte for byte: the nav's (art/) and the tab's (favicon.svg, the tiny bold seal at 16 px).
-FLAT_SVGS = {'art/seal-flat-small.svg': SMALL_SVG, 'art/seal-flat-tiny-bold.svg': TINY_SVG, 'favicon.svg': TINY_SVG}
-# favicon.ico, for browsers without SVG favicons: a render at each size (the tiny bold seal at 16, the small at 32
-# and 48), never a downscale of one size.
-FAVICON_ICO_PX = (16, 32, 48)
+FAVICONS = {'seal-400.png': (f'logo/lx-seal-{SEAL_VERSION}-512.png', 400)}
+FLAT_SVGS = {'art/seal-flat-small.svg': SMALL_SVG, 'art/seal-flat-tiny-bold.svg': TINY_SVG}
 OG_SIZE, OG_BOX = (1200, 630), (1180, 480, 2600, 1225)  # art_crops.py: the glow over the pass, the road's head
 # The apps' art (lane M0): the screen ground, the band behind the bars, Home's hero and the raid card's cave, each at
 # 1200 px, a 393 pt phone at 3x (the cave runs at 160% of a card about 360 pt wide, so 1200 holds 2x).
@@ -95,23 +89,16 @@ def compress_png(path: Path) -> None:
 
 
 def build_seals() -> None:
-    for name, (rel, px) in SEALS.items():
-        Image.open(source(rel)).convert('RGBA').resize((px, px), Image.LANCZOS).save(OUT / f'{name}.webp', 'WEBP', quality=88, method=6)
     for name, (rel, px) in FAVICONS.items():
         path = REPO / 'web/public' / name
         Image.open(source(rel)).convert('RGBA').resize((px, px), Image.LANCZOS).save(path)
         compress_png(path)
     for name, svg in FLAT_SVGS.items():
         shutil.copyfile(svg, REPO / 'web/public' / name)
-    sized = [flat_seal(px) for px in FAVICON_ICO_PX]
-    largest = sized[-1]
-    largest.save(REPO / 'web/public/favicon.ico', format='ICO', sizes=[im.size for im in sized],
-                 append_images=sized[:-1])
 
 
 def build_paperdoll() -> None:
-    for scale in ('1x', '2x'):
-        shutil.copyfile(DIRECTIONS / f'paperdoll/frame@{scale}.webp', OUT / f'paperdoll-frame@{scale}.webp')
+    """The slot boxes. The frame itself is the book's warm interim (export_book.py), never the cold original."""
     slots = json.loads((DIRECTIONS / 'paperdoll/slots.json').read_text())
     SLOTS_OUT.write_text(json.dumps(slots, indent=1) + '\n')
 

@@ -4,7 +4,7 @@
 <script lang="ts">
   import { levelNumeral, supportBadgeSrc, type SupportBadgeSize } from '../../lib/support';
 
-  let { level, size = 28, testid }: { level: number; size?: SupportBadgeSize; testid?: string } = $props();
+  let { level, size = 32, testid }: { level: number; size?: SupportBadgeSize; testid?: string } = $props();
 
   const src = $derived(supportBadgeSrc(level, size));
 </script>

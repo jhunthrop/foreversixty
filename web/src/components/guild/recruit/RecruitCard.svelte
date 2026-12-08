@@ -22,7 +22,7 @@
 </script>
 
 <Section title={card.guild.name} panel frame={supportFrame(level)} testid="guild-recruit-card">
-  {#snippet head()}<SupportBadge {level} size={28} testid="guild-recruit-badge" />{/snippet}
+  {#snippet head()}<SupportBadge {level} size={32} testid="guild-recruit-badge" />{/snippet}
   <div class="flex flex-col gap-3">
     {#if card.guild.header_url}
       <img

@@ -177,7 +177,7 @@
         bind:this={boostButton}
         onclick={() => void open('boost', boostButton)}
       >
-        {#if support.level > 0}<SupportBadge level={support.level} size={26} />{:else}<span
+        {#if support.level > 0}<SupportBadge level={support.level} size={40} />{:else}<span
             class="boost-ring"
             aria-hidden="true"
           ></span>{/if}

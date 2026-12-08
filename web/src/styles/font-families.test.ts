@@ -93,7 +93,7 @@ describe('the site type rule', () => {
     // The side nav and the top bar's phone form draw the painted seal, as the mock does.
     for (const lockup of ['components/shell/SideNav.astro', 'components/shell/TopBar.astro']) {
       const source = readFileSync(path.join(SRC, lockup), 'utf8');
-      expect(source, lockup).toContain('SEAL.painted88');
+      expect(source, lockup).toContain('SEAL.painted');
       expect(source, lockup).toContain('{SITE_NAME}');
     }
   });

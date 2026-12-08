@@ -64,7 +64,7 @@
 {/if}
 {#if isSupporting(view) && view.mine !== null}
   <div class="boost-mine" data-testid="boost-mine">
-    <SupportBadge level={view.level > 0 ? view.level : 1} size={20} />
+    <SupportBadge level={view.level > 0 ? view.level : 1} size={24} />
     <span>You give <b>{view.mine.boosts}</b> boost{view.mine.boosts === 1 ? '' : 's'}</span>
     <a class="bar-pop-link ml-auto" href={supportHref}>{copy.change}</a>
   </div>

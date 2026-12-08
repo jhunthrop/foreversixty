@@ -110,9 +110,3 @@ export function artStyle(art: BandArt, ownPhone: string): string {
 
 /** The guild support levels a painted badge exists for (design/assets/brand/boost). */
 export type BoostLevel = 1 | 2 | 3;
-
-/** A support level's painted badge at the widths copied to web/public/art/boost: 64 for a 1x
- *  slot up to 64 px, 128 for 2x. No glow of its own; the paint carries the level. */
-export function boostBadgeUrl(level: BoostLevel, width: 64 | 128): string {
-  return `${DIR}/boost/boost-${level}-${width}.webp`;
-}

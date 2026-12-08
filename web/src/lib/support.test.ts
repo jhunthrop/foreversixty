@@ -1,6 +1,7 @@
 // web/src/lib/support.test.ts
 // Guild support's pure rules: the level a count of boosts earns, the next level, the badge file,
 // the card's frame, the price lines and the "Supported by" names, all from data/support.json.
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import config from '../../../data/support.json';
 import {
@@ -12,6 +13,7 @@ import {
   nextLevelLine,
   progressPercent,
   supportBadgeSrc,
+  type SupportBadgeSize,
   supportFrame,
   supportCardLine,
   supportedBy,
@@ -42,10 +44,26 @@ describe('support levels', () => {
     expect(progressPercent(25)).toBe(100);
   });
 
-  it('picks a sharp badge file and none at level 0', () => {
-    expect(supportBadgeSrc(2, 56)).toBe('/art/boost/boost-2-128.webp');
-    expect(supportBadgeSrc(1, 20)).toBe('/art/boost/boost-1-40.webp');
-    expect(supportBadgeSrc(0, 56)).toBeNull();
+  it('picks the tiny, small or growing seal at twice its size, and none at level 0', () => {
+    expect(supportBadgeSrc(0, 40)).toBeNull();
+    expect(supportBadgeSrc(2, 24)).toMatch(/\/boost-2-tiny-48\.webp$/);
+    expect(supportBadgeSrc(1, 32)).toMatch(/\/boost-1-small-64\.webp$/);
+    expect(supportBadgeSrc(3, 40)).toMatch(/\/boost-3-small-80\.webp$/);
+    expect(supportBadgeSrc(3, 48)).toMatch(/\/boost-3-96\.webp$/);
+    expect(supportBadgeSrc(2, 56)).toMatch(/\/boost-2-128\.webp$/);
+    expect(supportBadgeSrc(2, 72)).toMatch(/\/boost-2-256\.webp$/);
+    expect(supportBadgeSrc(3, 128)).toMatch(/\/boost-3-256\.webp$/);
+  });
+
+  it('only ever names a seal file that ships', () => {
+    const sizes: SupportBadgeSize[] = [24, 32, 40, 48, 56, 72, 128];
+    for (const level of [1, 2, 3]) {
+      for (const size of sizes) {
+        const src = supportBadgeSrc(level, size);
+        expect(src).not.toBeNull();
+        expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src ?? '').toBe(true);
+      }
+    }
   });
 
   it('frames a card at II and leads at III', () => {

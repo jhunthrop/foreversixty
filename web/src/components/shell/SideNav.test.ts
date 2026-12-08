@@ -21,7 +21,7 @@ describe('SideNav', () => {
     const doc = await renderDoc('/');
     const brand = doc.querySelector('[data-testid="nav-brand"]');
     expect(brand?.getAttribute('href')).toBe('/');
-    expect(brand?.querySelector('img')?.getAttribute('src')).toBe('/art/seal-88.webp');
+    expect(brand?.querySelector('img')?.getAttribute('src')).toBe('/art/book/seal.webp');
     expect(text(brand)).toBe('Forever Sixty');
   });
 

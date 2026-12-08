@@ -22,7 +22,7 @@
   } from '../../../lib/guild/directory';
   import { progressLine } from '../../../lib/guild/progress-line';
   import { replySpeedLine } from '../../../lib/guild/reply-speed';
-  import { boostBadgeUrl } from '../../../lib/ui/assets';
+  import { levelNumeral, supportBadgeSrc } from '../../../lib/support';
   import { PLATE_SURFACE, classColor, frameClass } from '../../../lib/ui/primitives';
   import Crest from '../../ui/Crest.svelte';
   import FactionCrest from '../../character/FactionCrest.svelte';
@@ -113,9 +113,8 @@
     {#if badge !== null}
       <img
         class="size-14 flex-none self-start"
-        src={boostBadgeUrl(badge, 64)}
-        srcset={`${boostBadgeUrl(badge, 64)} 1x, ${boostBadgeUrl(badge, 128)} 2x`}
-        alt={`Level ${badge} guild`}
+        src={supportBadgeSrc(badge, 56)}
+        alt={`Level ${levelNumeral(badge)}`}
         width="56"
         height="56"
         loading="lazy"

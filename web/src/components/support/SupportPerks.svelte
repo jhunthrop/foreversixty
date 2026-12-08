@@ -9,7 +9,7 @@
 
 <div class="flex items-start gap-4 py-2">
   <span class="shrink-0">
-    <SupportBadge level={1} size={28} />
+    <SupportBadge level={1} size={32} />
   </span>
   <ul class="m-0 flex list-none flex-col gap-2 p-0 text-[14px] leading-5" data-testid="support-perks-all">
     {#each SUPPORT.perks.all ?? [] as perk (perk)}

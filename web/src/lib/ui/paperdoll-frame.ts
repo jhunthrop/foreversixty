@@ -60,5 +60,5 @@ export function frameFits(widthPx: number): boolean {
  *  one, else the LX seal's disc (the frame paints the ring), signed out included; never the class crest. A render that failed
  *  to load (`failed`, e.g. a 403) falls back to the seal in the same box. */
 export function medallionSrc(avatar: string | null | undefined, failed = false): string {
-  return avatar && !failed ? avatar : SEAL.disc128;
+  return avatar && !failed ? avatar : SEAL.painted256;
 }
