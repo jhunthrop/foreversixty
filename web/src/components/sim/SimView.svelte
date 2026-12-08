@@ -12,7 +12,14 @@
   import { onMount, tick, untrack, type Component, type ComponentProps } from 'svelte';
   import type SpecGrid from './SpecGrid.svelte';
   import activeBuild from '../../data/active-build.json';
-  import { battlenetStartUrl, fetchMeOnce, type Me } from '../../lib/account/api';
+  import {
+    battlenetStartUrl,
+    fetchMeOnce,
+    meKey,
+    ME_QUERY_VERSION,
+    ME_TTL_MS,
+    type Me,
+  } from '../../lib/account/api';
   import { heroCharacter } from '../../lib/account/hero-character';
   import { mainCharacter } from '../../lib/account/main-character';
   import { sessionHinted } from '../../lib/data/query';
@@ -32,6 +39,7 @@
   import { codeForCharacterSpec } from '../../lib/sim/character';
   import { followCurrentCharacter, simHoldsWork } from '../../lib/sim/follow-current-character';
   import { decideBootstrap, RESTORE_BUSY_KEY, runBootstrapRestore } from '../../lib/sim/character-bootstrap';
+  import { holdName, holdsForPointer } from '../../lib/sim/hold';
   import { compareSummaries } from '../../lib/sim/compare';
   import { simCopy } from '../../lib/sim/copy';
   import { characterMeta, characterTitle } from '../../lib/sim/head-meta';
@@ -69,6 +77,7 @@
   import SimAnswer from './SimAnswer.svelte';
   import SimCharacterHead from './SimCharacterHead.svelte';
   import SimFidelityCaption from './SimFidelityCaption.svelte';
+  import SimHolding from './SimHolding.svelte';
   import SimLandingPage from './SimLandingPage.svelte';
   import SimRacePick from './SimRacePick.svelte';
   import SimRunBar from './SimRunBar.svelte';
@@ -106,6 +115,15 @@
     const view: 'sim' | 'specs' = mount?.dataset.simView === 'specs' ? 'specs' : 'sim';
     return { treeVersion, source, ref, code, request: decodeRequestParam(req), mode, view, run, keep };
   });
+
+  // A stored character's visit opens on its holding state, never the landing (lib/sim/hold.ts):
+  // the page shell drew the same one before this mounted. Released once the restore settles.
+  const holdPointer = untrack(() => {
+    if (hasSavedSimId || bootstrap.view !== 'sim') return null;
+    const pointer = readCurrent();
+    return holdsForPointer(window.location.search, pointer) ? pointer : null;
+  });
+  let holding = $state(holdPointer !== null);
 
   // Compare mode loads its character through `enterCompare`, never through the store's own URL
   // bootstrap: a second bootstrap racing it could land after `store.run()` and null the result.
@@ -210,9 +228,10 @@
   });
 
   // One `/v1/me` read, shared with every other island through the client cache.
-  const session = createQueryState<Me | null>(`${API_BASE_URL}/v1/me`, () => fetchMeOnce(), {
+  const session = createQueryState<Me | null>(meKey(API_BASE_URL), () => fetchMeOnce(), {
     scope: 'private',
-    ttlMs: 10 * 60 * 1000,
+    ttlMs: ME_TTL_MS,
+    version: ME_QUERY_VERSION,
   });
   const me = $derived(session.data);
   const sessionPending = $derived(session.status === 'loading' && session.data === null && sessionHinted());
@@ -368,12 +387,16 @@
       hasRequest: bootstrap.request !== null,
     };
     const stored = readCurrent();
-    if (!decideBootstrap(url, stored).restored) return;
+    if (!decideBootstrap(url, stored).restored) {
+      holding = false;
+      return;
+    }
     landingBusyKey = RESTORE_BUSY_KEY;
     try {
       await runBootstrapRestore(store, url, stored, () => store.character !== null);
     } finally {
       landingBusyKey = null;
+      holding = false;
     }
   }
 
@@ -547,7 +570,9 @@
       <div class="sim-pad"><Skeleton lines={6} testid="sim-lazy-skeleton" /></div>
     {/if}
   {:else if store.character === null}
-    {#if sessionPending || (landingBusyKey !== null && signedIn)}
+    {#if holding && holdPointer !== null}
+      <SimHolding name={holdName(holdPointer)} />
+    {:else if sessionPending || (landingBusyKey !== null && signedIn)}
       <div class="sim-pad">
         <Skeleton lines={4} minHeight="280px" testid="sim-landing-skeleton" />
       </div>
@@ -713,7 +738,9 @@
         <preRunLazy.current {request} running={busy} railTail={yourSims} />
       {:else}
         <!-- The doll's Plate at its ready height (17 rows of 58 over two columns, the heads). -->
-        <div class="sim-pad pt-7"><Skeleton lines={9} minHeight="560px" testid="sim-lazy-skeleton" /></div>
+        <div class="sim-pad pt-7">
+          <Skeleton lines={9} minHeight="min-h-[560px]" testid="sim-lazy-skeleton" />
+        </div>
       {/if}
     {/if}
   {/if}

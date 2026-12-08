@@ -7,7 +7,7 @@
 // and the values reach fetch() paths.
 import type { SimRequest, SourceKind } from './types';
 
-const SOURCES: readonly SourceKind[] = ['armory', 'addon', 'build', 'fight', 'manual'];
+export const SOURCES: readonly SourceKind[] = ['armory', 'addon', 'build', 'fight', 'manual'];
 const MODES = ['sim', 'compare'] as const;
 export type SimMode = (typeof MODES)[number];
 

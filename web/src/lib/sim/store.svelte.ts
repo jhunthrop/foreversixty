@@ -60,6 +60,16 @@ function toItemMap(items: readonly Item[]): Map<number, Item> {
   return new Map(items.map((item) => [item.id, item]));
 }
 
+type Settled<T> = { ok: true; value: T } | { ok: false };
+
+/** A load started early and read later: its failure is an answer, never an unhandled rejection. */
+function settle<T>(load: Promise<T>): Promise<Settled<T>> {
+  return load.then(
+    (value) => ({ ok: true as const, value }),
+    () => ({ ok: false as const }),
+  );
+}
+
 /** The `source`/`ref` half of the URL bootstrap: the four sources a plain string ref
  *  identifies. `'armory'`'s ref is a character key (`<region>/<ruleset>/<slug>`, the same
  *  key `current-character-bridge.ts` stamps for a stored, non-addon character and
@@ -241,16 +251,42 @@ export function createSimStore(init: SimStoreInit) {
     browserRunGeneration += 1;
     handle?.cancel();
     handle = null;
-    try {
-      // The Raid-buffed preset's consumables load on demand (preset-sets.ts).
-      await loadPresetSets();
-    } catch {
+    const loaded = outcome.character;
+    // Every file the page needs for this character starts now, side by side: the head swaps in as
+    // soon as the presets are in, and the gear, talents and names fill it as they land, rather
+    // than each waiting on the one before it.
+    const presets = settle(loadPresetSets());
+    // The character's own build names its items; an item added since (an old export wearing it)
+    // takes the current build's name and icon.
+    const itemFile = settle(
+      loadItemsWithCurrentFallback(loaded.tree_version, init.treeVersion, loaded.class_slug),
+    );
+    // The talent file the character's point order was built against. `run()` needs a TalentIndex
+    // to turn `point_order` into the engine's talents string, and this is the one place that
+    // index is built, from the same file every source already validated the order with -- a run
+    // can never disagree with the strip about what the tree says.
+    const talentFile = settle(loadTalents(loaded.tree_version, loaded.class_slug));
+    // Only for the strip's race picker, and only when the character needs one -- which is the
+    // logged-fight source alone. Every other source already knows the race. Only the races the
+    // client lets this class be (combos.json, from CharBaseInfo): a Skyborne Mage is High Order
+    // only, and no list offers a Tauren Mage.
+    const raceList =
+      needsRace(loaded) && races.length === 0
+        ? settle(
+            loadReference(loaded.tree_version).then((reference) =>
+              playableRaces(reference, loaded.class_slug),
+            ),
+          )
+        : null;
+    const names = Promise.all([ensureActionNames(loaded.class_slug), ensureBuffNames(loaded.tree_version)]);
+    // The Raid-buffed preset's consumables load on demand (preset-sets.ts).
+    if (!(await presets).ok) {
       message = simCopy.failed;
       phase = 'idle';
       return;
     }
-    character = outcome.character;
-    settings = withSpecForPreset(settings, outcome.character.spec, outcome.character.level);
+    character = loaded;
+    settings = withSpecForPreset(settings, loaded.spec, loaded.level);
     result = null;
     estimate = EMPTY_ESTIMATE;
     iterationsDone = 0;
@@ -258,48 +294,21 @@ export function createSimStore(init: SimStoreInit) {
     relative = 0;
     phase = 'idle';
     itemsStatus = 'loading';
-    try {
-      // The character's own build names its items; an item added since (an old export
-      // wearing it) takes the current build's name and icon.
-      const file = await loadItemsWithCurrentFallback(
-        outcome.character.tree_version,
-        init.treeVersion,
-        outcome.character.class_slug,
-      );
-      items = toItemMap(file.items);
-      itemsStatus = 'ready';
-    } catch {
-      itemsStatus = 'failed';
-      // The strip renders slot names and "Empty" without the item file; it is a nicety, and
-      // a failed fetch here must not stop a player from running a sim.
-      items = toItemMap([]);
-    }
-    try {
-      // The talent file the character's point order was built against. `run()` needs a
-      // TalentIndex to turn `point_order` into the engine's talents string, and this is the
-      // one place that index is built, from the same file every source already validated
-      // the order with -- a run can never disagree with the strip about what the tree says.
-      talents = await loadTalents(outcome.character.tree_version, outcome.character.class_slug);
-    } catch {
-      // No file means no index means run() refuses with simCopy.failed rather than send the
-      // engine a guess. The strip and the gear grid still render.
-      talents = null;
-    }
-    try {
-      // Only for the strip's race picker, and only when the character needs one -- which is
-      // the logged-fight source alone. Every other source already knows the race.
-      if (needsRace(outcome.character) && races.length === 0) {
-        // Only the races the client lets this class be (combos.json, from CharBaseInfo): a
-        // Skyborne Mage is High Order only, and no list offers a Tauren Mage.
-        const reference = await loadReference(outcome.character.tree_version);
-        races = playableRaces(reference, outcome.character.class_slug);
-      }
-    } catch {
+    const itemAnswer = await itemFile;
+    // The strip renders slot names and "Empty" without the item file; it is a nicety, and a
+    // failed fetch here must not stop a player from running a sim.
+    items = toItemMap(itemAnswer.ok ? itemAnswer.value.items : []);
+    itemsStatus = itemAnswer.ok ? 'ready' : 'failed';
+    const talentAnswer = await talentFile;
+    // No file means no index means run() refuses with simCopy.failed rather than send the engine
+    // a guess. The strip and the gear grid still render.
+    talents = talentAnswer.ok ? talentAnswer.value : null;
+    if (raceList !== null) {
+      const raceAnswer = await raceList;
       // No list means no picker; the strip says so rather than rendering an empty select.
-      races = [];
+      races = raceAnswer.ok ? raceAnswer.value : [];
     }
-    await ensureActionNames(outcome.character.class_slug);
-    await ensureBuffNames(outcome.character.tree_version);
+    await names;
   }
 
   /**

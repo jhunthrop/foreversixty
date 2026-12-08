@@ -181,16 +181,17 @@ export async function fromStoredCharacter(
   ctx: LoadContext,
   storage?: Storage,
 ): Promise<SourceResult> {
+  const characterKey = `${path.region}/${path.ruleset}/${path.slug}`;
+  // The display name ("Bow Jackzon"), never the key's slug segment: it becomes the pointer's
+  // label, which the header selector shows. Asked beside the sim-input, not after it.
+  const accountNameLoad = accountNameOf(characterKey);
   let input;
   try {
     input = await fetchSimInput(path, ctx.apiBase ?? API_BASE_URL);
   } catch (error) {
     return { ok: false, message: error instanceof Error ? error.message : simCopy.characterFailed };
   }
-  const characterKey = `${path.region}/${path.ruleset}/${path.slug}`;
-  // The display name ("Bow Jackzon"), never the key's slug segment: it becomes the pointer's
-  // label, which the header selector shows.
-  const accountName = await accountNameOf(characterKey);
+  const accountName = await accountNameLoad;
 
   // An addon-sourced read carries the addon's own export string as `gear` (input.go:
   // "the source's own shape"), and that string carries everything the paste path decodes

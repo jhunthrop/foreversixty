@@ -13,7 +13,7 @@ import { defaultSimState, withSimState } from './sim/url';
 /** The five kinds a pointer can come from. Defined once so `isCurrentCharacter` can check
  *  membership against the same list the exported union is derived from, rather than the
  *  two drifting apart. */
-const CURRENT_CHARACTER_SOURCES = ['addon', 'build', 'fight', 'armory', 'code'] as const;
+export const CURRENT_CHARACTER_SOURCES = ['addon', 'build', 'fight', 'armory', 'code'] as const;
 
 export type CurrentCharacterSource = (typeof CURRENT_CHARACTER_SOURCES)[number];
 

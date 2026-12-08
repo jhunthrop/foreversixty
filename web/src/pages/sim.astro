@@ -10,6 +10,9 @@ import activeBuild from '../data/active-build.json';
 import Base from '../layouts/Base.astro';
 import IslandScript from '../components/IslandScript.astro';
 import SimLandingPage from '../components/sim/SimLandingPage.svelte';
+import SimHolding from '../components/sim/SimHolding.svelte';
+import { SIM_HOLD_SCRIPT, holdScriptAttributes } from '../lib/sim/hold';
+import { API_BASE_URL } from '../lib/planner/config';
 import { loadBisSetRail } from '../lib/sim/bis-set-rail';
 import { loadBisBenchmarks } from '../lib/sim/bis-benchmark-load';
 import { searchCopy } from '../lib/search-copy';
@@ -38,7 +41,19 @@ const jsonLd = [
       data-bis-sets={JSON.stringify(bisSets)}
       data-bis-benchmarks={JSON.stringify(bisBenchmarks)}
     >
-      <SimLandingPage bisSets={bisSets} />
+      {/* A stored character's visit draws its holding state instead (lib/sim/hold.ts): the head
+          script below picks one before first paint, and the island mounts the same one. */}
+      <div class="sim-shell-landing">
+        <SimLandingPage bisSets={bisSets} />
+      </div>
+      <div class="sim-shell-hold">
+        <SimHolding name="" />
+      </div>
+      <script
+        is:inline
+        {...holdScriptAttributes(API_BASE_URL, activeBuild.build)}
+        set:html={SIM_HOLD_SCRIPT}
+      ></script>
       <noscript>
         <p class="text-muted px-(--page-inset) text-[14px]">
           The simulator runs in your browser and needs JavaScript. The <a href="/planner">build planner</a>{' '}
@@ -53,5 +68,12 @@ const jsonLd = [
 <style>
   .sim-page {
     padding-bottom: 40px;
+  }
+  .sim-shell-hold,
+  :global(html[data-sim-hold]) .sim-shell-landing {
+    display: none;
+  }
+  :global(html[data-sim-hold]) .sim-shell-hold {
+    display: block;
   }
 </style>
