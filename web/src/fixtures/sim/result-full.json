@@ -1,7 +1,7 @@
 {
-  "engine_version": "aa5032ea9",
+  "engine_version": "b23e27456",
   "request": {
-    "engine_version": "aa5032ea9",
+    "engine_version": "b23e27456",
     "spec": "warrior-fury",
     "source": {
       "kind": "build",
@@ -142,7 +142,7 @@
   "iterations_run": 10000,
   "duration_ms": 2636,
   "summary": {
-    "engine_version": "sim:aa5032ea9",
+    "engine_version": "sim:b23e27456",
     "fight_index": 1,
     "duration_ms": 179920,
     "damage_done": [
