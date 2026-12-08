@@ -1,8 +1,8 @@
 {
   "spec": "shaman-elemental",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:14:43Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:00:59Z",
   "bands": [
     {
       "spec": "shaman-elemental",
@@ -1149,8 +1149,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Seedcloud Buckler"
       ],
-      "weights_run_seconds": 4.8281037829999995,
-      "verify_run_seconds": 7.676012832,
+      "weights_run_seconds": 6.9106699240000005,
+      "verify_run_seconds": 10.344165487,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2395,8 +2395,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Seedcloud Buckler"
       ],
-      "weights_run_seconds": 4.8281037829999995,
-      "verify_run_seconds": 8.971079689,
+      "weights_run_seconds": 6.9106699240000005,
+      "verify_run_seconds": 12.050216576,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3711,8 +3711,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.1837885,
-      "verify_run_seconds": 7.97959718,
+      "weights_run_seconds": 5.742842311,
+      "verify_run_seconds": 10.694292191999999,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5070,8 +5070,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.1837885,
-      "verify_run_seconds": 9.453908888,
+      "weights_run_seconds": 5.742842311,
+      "verify_run_seconds": 12.484469411,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6482,8 +6482,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Staff of Jordan"
       ],
-      "weights_run_seconds": 5.314290631,
-      "verify_run_seconds": 13.017907963,
+      "weights_run_seconds": 7.268581793,
+      "verify_run_seconds": 17.574532384,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7890,8 +7890,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Staff of Jordan"
       ],
-      "weights_run_seconds": 5.314290631,
-      "verify_run_seconds": 13.992821932,
+      "weights_run_seconds": 7.268581793,
+      "verify_run_seconds": 19.133914742,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9590,8 +9590,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 4.955111291,
-      "verify_run_seconds": 14.923180584999999,
+      "weights_run_seconds": 6.788487941,
+      "verify_run_seconds": 19.823775123,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11244,8 +11244,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 4.955111291,
-      "verify_run_seconds": 15.734405583,
+      "weights_run_seconds": 6.788487941,
+      "verify_run_seconds": 20.960789241,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13030,8 +13030,8 @@
         "off_hand: Rhombeard Protector",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 5.159970023,
-      "verify_run_seconds": 47.499398684999996,
+      "weights_run_seconds": 6.96618108,
+      "verify_run_seconds": 61.626087816,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14819,8 +14819,8 @@
         "off_hand: Rhombeard Protector",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 5.159970023,
-      "verify_run_seconds": 51.14981977,
+      "weights_run_seconds": 6.96618108,
+      "verify_run_seconds": 66.659273759,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -16512,8 +16512,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 3.833771591,
-      "verify_run_seconds": 43.173056161999995,
+      "weights_run_seconds": 5.172413152,
+      "verify_run_seconds": 55.795044501,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18208,8 +18208,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 3.833771591,
-      "verify_run_seconds": 46.392816155,
+      "weights_run_seconds": 5.172413152,
+      "verify_run_seconds": 60.118862679,
       "coverage": {
         "back": {
           "eligible": 474,

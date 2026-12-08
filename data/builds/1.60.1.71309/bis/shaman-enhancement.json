@@ -1,8 +1,8 @@
 {
   "spec": "shaman-enhancement",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:19:41Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:07:38Z",
   "bands": [
     {
       "spec": "shaman-enhancement",
@@ -1160,8 +1160,8 @@
         "finger2: Protector's Band",
         "main_hand: Twisted Chanter's Staff"
       ],
-      "weights_run_seconds": 4.885922979,
-      "verify_run_seconds": 10.707026169999999,
+      "weights_run_seconds": 6.458938368,
+      "verify_run_seconds": 14.176537604,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2421,8 +2421,8 @@
         "finger2: Lavishly Jeweled Ring",
         "main_hand: Twisted Chanter's Staff"
       ],
-      "weights_run_seconds": 4.885922979,
-      "verify_run_seconds": 11.097029419999998,
+      "weights_run_seconds": 6.458938368,
+      "verify_run_seconds": 14.834099834,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3719,8 +3719,8 @@
         "finger2: Seal of Wrynn",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 4.904054298,
-      "verify_run_seconds": 14.054088868,
+      "weights_run_seconds": 6.620042071,
+      "verify_run_seconds": 18.839790797,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5053,8 +5053,8 @@
         "finger2: Legionnaire's Band",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 4.904054298,
-      "verify_run_seconds": 15.795071925,
+      "weights_run_seconds": 6.620042071,
+      "verify_run_seconds": 21.07456077,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6371,8 +6371,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Fiery War Axe"
       ],
-      "weights_run_seconds": 5.078127773,
-      "verify_run_seconds": 15.31724831,
+      "weights_run_seconds": 6.872308483,
+      "verify_run_seconds": 21.205435873000003,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7708,8 +7708,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Fiery War Axe"
       ],
-      "weights_run_seconds": 5.078127773,
-      "verify_run_seconds": 16.927265527,
+      "weights_run_seconds": 6.872308483,
+      "verify_run_seconds": 23.097520912,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9155,8 +9155,8 @@
         "trinket2: Thunderbrew's Boot Flask",
         "main_hand: Soulkeeper"
       ],
-      "weights_run_seconds": 5.228274744,
-      "verify_run_seconds": 12.942099942999999,
+      "weights_run_seconds": 7.074939168,
+      "verify_run_seconds": 17.779831768,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10641,8 +10641,8 @@
         "trinket2: Rune of the Guard Captain",
         "main_hand: Soulkeeper"
       ],
-      "weights_run_seconds": 5.228274744,
-      "verify_run_seconds": 16.707317638,
+      "weights_run_seconds": 7.074939168,
+      "verify_run_seconds": 22.826991879999998,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12309,8 +12309,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 4.921670104,
-      "verify_run_seconds": 55.485097845,
+      "weights_run_seconds": 6.629169921,
+      "verify_run_seconds": 73.486645708,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -13992,8 +13992,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 4.921670104,
-      "verify_run_seconds": 57.319526671,
+      "weights_run_seconds": 6.629169921,
+      "verify_run_seconds": 75.55747942,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -15604,8 +15604,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 4.990337716,
-      "verify_run_seconds": 52.292569986,
+      "weights_run_seconds": 6.626633576,
+      "verify_run_seconds": 68.540890854,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17266,8 +17266,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 4.990337716,
-      "verify_run_seconds": 56.972225998999996,
+      "weights_run_seconds": 6.626633576,
+      "verify_run_seconds": 74.047148206,
       "coverage": {
         "back": {
           "eligible": 474,
