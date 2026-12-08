@@ -1,8 +1,8 @@
 {
   "spec": "druid-feral",
   "build": "1.60.1.71309",
-  "engine_version": "a28617d1f",
-  "generated_at": "2026-12-07T23:44:33Z",
+  "engine_version": "aa5032ea9",
+  "generated_at": "2026-12-08T02:22:43Z",
   "bands": [
     {
       "spec": "druid-feral",
@@ -1041,8 +1041,8 @@
         "finger2: Demon Band",
         "main_hand: Smite's Mighty Hammer"
       ],
-      "weights_run_seconds": 6.4583920599999995,
-      "verify_run_seconds": 10.343601092,
+      "weights_run_seconds": 8.365220580999999,
+      "verify_run_seconds": 13.40341634,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2196,8 +2196,8 @@
         "finger2: Demon Band",
         "main_hand: Smite's Mighty Hammer"
       ],
-      "weights_run_seconds": 6.4583920599999995,
-      "verify_run_seconds": 10.298118786,
+      "weights_run_seconds": 8.365220580999999,
+      "verify_run_seconds": 13.304870658,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3458,8 +3458,8 @@
         "finger2: Thunderbrow Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 6.987929231,
-      "verify_run_seconds": 8.403858301,
+      "weights_run_seconds": 9.431472451,
+      "verify_run_seconds": 10.636120198,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -4723,8 +4723,8 @@
         "finger2: Thunderbrow Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 6.987929231,
-      "verify_run_seconds": 8.301051638,
+      "weights_run_seconds": 9.431472451,
+      "verify_run_seconds": 10.60658363,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6020,8 +6020,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Thornstone Sledgehammer"
       ],
-      "weights_run_seconds": 8.937804685,
-      "verify_run_seconds": 19.234474089000003,
+      "weights_run_seconds": 11.549157294,
+      "verify_run_seconds": 24.614470123,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7310,8 +7310,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Thornstone Sledgehammer"
       ],
-      "weights_run_seconds": 8.937804685,
-      "verify_run_seconds": 22.157544126999998,
+      "weights_run_seconds": 11.549157294,
+      "verify_run_seconds": 28.896965598,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -8727,8 +8727,8 @@
         "trinket2: Thunderbrew's Boot Flask",
         "main_hand: Thorium Greatmace"
       ],
-      "weights_run_seconds": 8.829072614,
-      "verify_run_seconds": 21.776194889,
+      "weights_run_seconds": 11.713284761,
+      "verify_run_seconds": 27.771251104,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10214,8 +10214,8 @@
         "trinket2: Molten Heart of the Mountain",
         "main_hand: Thorium Greatmace"
       ],
-      "weights_run_seconds": 8.829072614,
-      "verify_run_seconds": 20.191040499,
+      "weights_run_seconds": 11.713284761,
+      "verify_run_seconds": 26.034956514999998,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -11902,8 +11902,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 8.877610475000001,
-      "verify_run_seconds": 37.217239340999996,
+      "weights_run_seconds": 11.672514877,
+      "verify_run_seconds": 47.673509089,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -13602,8 +13602,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 8.877610475000001,
-      "verify_run_seconds": 36.287243888999996,
+      "weights_run_seconds": 11.672514877,
+      "verify_run_seconds": 46.617868954,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -15294,8 +15294,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 8.825791295,
-      "verify_run_seconds": 67.90508045099999,
+      "weights_run_seconds": 11.535983375,
+      "verify_run_seconds": 87.046860721,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -16989,8 +16989,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 8.825791295,
-      "verify_run_seconds": 65.477142797,
+      "weights_run_seconds": 11.535983375,
+      "verify_run_seconds": 84.18272523799999,
       "coverage": {
         "back": {
           "eligible": 474,

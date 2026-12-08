@@ -1,8 +1,8 @@
 {
   "spec": "druid-restoration",
   "build": "1.60.1.71309",
-  "engine_version": "a28617d1f",
-  "generated_at": "2026-12-08T00:14:20Z",
+  "engine_version": "aa5032ea9",
+  "generated_at": "2026-12-08T03:01:04Z",
   "bands": [
     {
       "spec": "druid-restoration",
@@ -1094,8 +1094,8 @@
         "finger2: Band of Purification",
         "main_hand: Staff of Westfall"
       ],
-      "weights_run_seconds": 7.7824146370000005,
-      "verify_run_seconds": 61.416596089,
+      "weights_run_seconds": 10.182501252,
+      "verify_run_seconds": 80.280587867,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2302,8 +2302,8 @@
         "finger2: Band of Purification",
         "main_hand: Living Root"
       ],
-      "weights_run_seconds": 7.7824146370000005,
-      "verify_run_seconds": 62.648288749,
+      "weights_run_seconds": 10.182501252,
+      "verify_run_seconds": 82.975242732,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3609,8 +3609,8 @@
         "finger2: Electrocutioner Lagnut",
         "main_hand: Staff of the Friar"
       ],
-      "weights_run_seconds": 11.241168091,
-      "verify_run_seconds": 112.147624123,
+      "weights_run_seconds": 14.737558801,
+      "verify_run_seconds": 145.584618508,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -4905,8 +4905,8 @@
         "finger2: Electrocutioner Lagnut",
         "main_hand: Staff of the Friar"
       ],
-      "weights_run_seconds": 11.241168091,
-      "verify_run_seconds": 112.842029691,
+      "weights_run_seconds": 14.737558801,
+      "verify_run_seconds": 144.817779944,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6323,8 +6323,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Beacon of Hope"
       ],
-      "weights_run_seconds": 11.06796306,
-      "verify_run_seconds": 97.194094707,
+      "weights_run_seconds": 14.13784854,
+      "verify_run_seconds": 125.078064718,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7726,8 +7726,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Beacon of Hope"
       ],
-      "weights_run_seconds": 11.06796306,
-      "verify_run_seconds": 102.039797439,
+      "weights_run_seconds": 14.13784854,
+      "verify_run_seconds": 131.620792735,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9298,8 +9298,8 @@
         "trinket2: Evonice's Landin' Pilla",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 9.231264498,
-      "verify_run_seconds": 88.64391492600001,
+      "weights_run_seconds": 12.112006288,
+      "verify_run_seconds": 114.445446419,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10844,8 +10844,8 @@
         "trinket2: Evonice's Landin' Pilla",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 9.231264498,
-      "verify_run_seconds": 86.554282536,
+      "weights_run_seconds": 12.112006288,
+      "verify_run_seconds": 113.701899509,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12574,8 +12574,8 @@
         "main_hand: Staff of Metanoia",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 9.89430421,
-      "verify_run_seconds": 341.427870419,
+      "weights_run_seconds": 12.673711722,
+      "verify_run_seconds": 438.62217656400003,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -14307,8 +14307,8 @@
         "main_hand: Staff of Metanoia",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 9.89430421,
-      "verify_run_seconds": 336.539358016,
+      "weights_run_seconds": 12.673711722,
+      "verify_run_seconds": 433.067756678,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -16059,8 +16059,8 @@
         "trinket2: Burst of Knowledge",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 9.26559958,
-      "verify_run_seconds": 328.41557378199997,
+      "weights_run_seconds": 11.895431136,
+      "verify_run_seconds": 417.428326116,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -17808,8 +17808,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 9.26559958,
-      "verify_run_seconds": 327.956542704,
+      "weights_run_seconds": 11.895431136,
+      "verify_run_seconds": 416.623759963,
       "coverage": {
         "back": {
           "eligible": 474,

@@ -1,8 +1,8 @@
 {
   "spec": "druid-feral-bear",
   "build": "1.60.1.71309",
-  "engine_version": "a28617d1f",
-  "generated_at": "2026-12-07T23:48:38Z",
+  "engine_version": "aa5032ea9",
+  "generated_at": "2026-12-08T02:28:00Z",
   "bands": [
     {
       "spec": "druid-feral-bear",
@@ -1288,8 +1288,8 @@
         "trinket1: Rune of Duty",
         "main_hand: Rakzur Club"
       ],
-      "weights_run_seconds": 4.456660205,
-      "verify_run_seconds": 5.23146525,
+      "weights_run_seconds": 5.795932913,
+      "verify_run_seconds": 6.896710177,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2659,8 +2659,8 @@
         "trinket1: Rune of Duty",
         "main_hand: Rakzur Club"
       ],
-      "weights_run_seconds": 4.456660205,
-      "verify_run_seconds": 5.211536226,
+      "weights_run_seconds": 5.795932913,
+      "verify_run_seconds": 6.8373268089999995,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -4150,8 +4150,8 @@
         "trinket2: Rune of Duty",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 3.912672389,
-      "verify_run_seconds": 7.674439328,
+      "weights_run_seconds": 5.004770443,
+      "verify_run_seconds": 9.466527232,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5601,8 +5601,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 3.912672389,
-      "verify_run_seconds": 7.171962681,
+      "weights_run_seconds": 5.004770443,
+      "verify_run_seconds": 8.853875363,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -7206,8 +7206,8 @@
         "trinket2: Talisman of Arathor",
         "main_hand: Ironshod Bludgeon"
       ],
-      "weights_run_seconds": 4.177400625,
-      "verify_run_seconds": 5.391639717,
+      "weights_run_seconds": 5.324034834,
+      "verify_run_seconds": 6.85921788,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8808,8 +8808,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: Cragwood Maul"
       ],
-      "weights_run_seconds": 4.177400625,
-      "verify_run_seconds": 5.034440972,
+      "weights_run_seconds": 5.324034834,
+      "verify_run_seconds": 6.406266297,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -10431,8 +10431,8 @@
         "trinket2: Talisman of Arathor",
         "main_hand: Warden Staff"
       ],
-      "weights_run_seconds": 4.119906627,
-      "verify_run_seconds": 7.933865566,
+      "weights_run_seconds": 5.311292861,
+      "verify_run_seconds": 10.201327286,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -12142,8 +12142,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: Warden Staff"
       ],
-      "weights_run_seconds": 4.119906627,
-      "verify_run_seconds": 11.200278292,
+      "weights_run_seconds": 5.311292861,
+      "verify_run_seconds": 13.819572932,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13917,8 +13917,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of Brutality"
       ],
-      "weights_run_seconds": 8.014403458,
-      "verify_run_seconds": 48.637524848,
+      "weights_run_seconds": 10.587885129,
+      "verify_run_seconds": 62.51765264,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -15607,8 +15607,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: The Unstoppable Force"
       ],
-      "weights_run_seconds": 8.014403458,
-      "verify_run_seconds": 48.001201248,
+      "weights_run_seconds": 10.587885129,
+      "verify_run_seconds": 59.8514767,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -17369,8 +17369,8 @@
         "main_hand: Headmaster's Charge",
         "ranged: Idol of Brutality"
       ],
-      "weights_run_seconds": 8.58015292,
-      "verify_run_seconds": 48.09858152,
+      "weights_run_seconds": 11.323754517,
+      "verify_run_seconds": 61.903188665,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -19068,8 +19068,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of Brutality"
       ],
-      "weights_run_seconds": 8.58015292,
-      "verify_run_seconds": 49.241221515,
+      "weights_run_seconds": 11.323754517,
+      "verify_run_seconds": 64.111320978,
       "coverage": {
         "back": {
           "eligible": 474,
