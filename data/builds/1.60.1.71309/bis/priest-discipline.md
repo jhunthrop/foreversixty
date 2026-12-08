@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (human, 005005000010000000-00000000000000000-00000000000000000)
 
-Set DPS (verified): 46.4. Weights run: 14.7s. Verify run: 63.5s. 203 eligible items had no known source.
+Set DPS (verified): 46.4. Weights run: 17.5s. Verify run: 76.7s. 203 eligible items had no known source.
 
 Race sweep: human 46.4 ± 0.0, gnome 45.9 ± 0.0, night-elf 44.8 ± 0.0, dwarf 44.5 ± 0.0 (heal_score); the guide race human is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 203, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (human, 005005031330001000-00000000000000000-00000000000000000)
 
-Set DPS (verified): 93.7. Weights run: 15.1s. Verify run: 81.6s. 325 eligible items had no known source.
+Set DPS (verified): 93.7. Weights run: 18.1s. Verify run: 97.7s. 326 eligible items had no known source.
 
 Race sweep: human 93.7 ± 0.0, gnome 90.2 ± 0.0, night-elf 88.2 ± 0.0, dwarf 87.7 ± 0.0 (heal_score); the guide race human is best.
 
@@ -68,11 +68,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 30:** head: Holy Shroud; neck: Kaleidoscope Chain; shoulder: Bloodmage Mantle; back: Caretaker's Cape; chest: Pristine Gown; wrist: Spidertank Oilrag; hands: Gloves of Old; waist: Belt of Arugal; legs: Pristine Leggings; feet: Gilded Slippers; finger1: Runemender's Seal; finger2: Electrocutioner Lagnut; main_hand: Death Speaker Scepter; off_hand: Orb of Souls; ranged: Wand of Mana Concentration
 
-No-known-source sample (15 of 325, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5971 Feathered Cape; 6360 Steelscale Crushfish
+No-known-source sample (15 of 326, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5971 Feathered Cape; 6360 Steelscale Crushfish
 
 ### Band 40 (human, 005005031330011000-33300000000000000-00000000000000000)
 
-Set DPS (verified): 143.2. Weights run: 24.0s. Verify run: 152.7s. 461 eligible items had no known source.
+Set DPS (verified): 143.2. Weights run: 28.6s. Verify run: 174.7s. 462 eligible items had no known source.
 
 Race sweep: human 143.2 ± 0.1, gnome 136.6 ± 0.1, dwarf 134.8 ± 0.1, night-elf 132.4 ± 0.1 (heal_score); the guide race human is best.
 
@@ -100,11 +100,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 40:** head: Papal Fez; neck: Glowing Eye of Mordresh; shoulder: Inquisitor's Shawl; back: Caretaker's Cape; chest: Stormcloth Vest; hands: Dreamweave Gloves; waist: Gilded Cord; legs: Stoneweaver Leggings; finger2: Snake Hoop; trinket1: Ankh of Life; trinket2: Enriched Seal; main_hand: Hand of Righteousness; off_hand: Orb of Lorica; ranged: Jaina's Firestarter
 
-No-known-source sample (15 of 461, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring; 5010 Inscribed Gold Ring
+No-known-source sample (15 of 462, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring; 5010 Inscribed Gold Ring
 
 ### Band 50 (human, 005005031330011430-33501000000000000-00000000000000000)
 
-Set DPS (verified): 209.3. Weights run: 25.4s. Verify run: 218.7s. 607 eligible items had no known source.
+Set DPS (verified): 209.3. Weights run: 29.7s. Verify run: 256.2s. 609 eligible items had no known source.
 
 Race sweep: human 209.3 ± 0.1, gnome 201.5 ± 0.1, night-elf 197.4 ± 0.1, dwarf 195.9 ± 0.1 (heal_score); the guide race human is best.
 
@@ -132,43 +132,43 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 50:** head: Gemburst Circlet; shoulder: Mantle of Lost Hope; back: Spritecaster Cape; chest: Embrace of the Wind Serpent; wrist: Nethergeld Cuffs; hands: Gilded Gloves; waist: Earthenweave Cord; legs: Senior Designer's Pantaloons; feet: Vinerot Sandals; finger1: Eye of Adaegus; finger2: Brainlash; trinket2: Uther's Strength; main_hand: Glowing Brightwood Staff; ranged: Cairnstone Sliver
 
-No-known-source sample (15 of 607, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
+No-known-source sample (15 of 609, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
 
 ### Band 60 (human, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 299.3. Weights run: 25.3s. Verify run: 652.5s. 1503 eligible items had no known source.
+Set DPS (verified): 301.0. Weights run: 30.6s. Verify run: 783.6s. 1511 eligible items had no known source.
 
-Race sweep: human 299.3 ± 0.2, gnome 295.5 ± 0.2, night-elf 284.1 ± 0.2, dwarf 281.4 ± 0.2 (heal_score); the guide race human is best.
+Race sweep: human 301.1 ± 0.2, gnome 297.1 ± 0.2, night-elf 285.6 ± 0.2, dwarf 283.2 ± 0.2 (heal_score); the guide race human is best.
 
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.111, intellect=2.138 ± 0.069, spirit=2.706 ± 0.050, mp5=5.192 ± 0.079, crit=0.506 ± 0.025 per rating point (14 rating = 1%, 7.090 per %), spell_haste=not significant (-2.397 ± 1.017)
+Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.102, intellect=1.406 ± 0.050, spirit=1.849 ± 0.046, mp5=3.663 ± 0.051, crit=0.653 ± 0.030 per rating point (14 rating = 1%, 9.136 per %), spell_haste=4.220 ± 1.019
 
 | Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Virtuous Crown (226947) | Saving the Best for Last [quest] | 119.7 healing_power points (11.66 DPS) | yes | Field Marshal's Satin Hood (231622, +0.00 DPS) [vendor]; Lieutenant Commander's Satin Hood (227121, -0.33 DPS) [pvp]; Devout Crown (16693, -5.34 DPS, sim-verified) [dungeon] |
-| neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | 83.5 healing_power points (8.14 DPS) | yes | Amulet of the Redeemed (22327, -2.76 DPS, sim-verified) [dungeon]; Tooth of Gnarr (13141, -2.87 DPS) [dungeon]; Dragon's Eye (10829, -2.92 DPS) [dungeon] |
-| shoulder | Mantle of the Scarlet Crusade (22405) | Stratholme: Cannon Master Willey [dungeon] | sim-verified (+0.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Lieutenant Commander's Satin Mantle (227119, +0.00 DPS) [pvp]; Field Marshal's Satin Mantle (231628, +0.00 DPS) [pvp]; Devout Mantle (16695, -0.36 DPS, sim-verified) [dungeon] |
-| back | Gracious Cape (18743) | Stratholme: Ghostly Citizen [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Drape of Recovery (272413, -0.13 DPS) [vendor]; Expeditionary's Cape (271907, -0.26 DPS) [rep]; Shroud of the Exile (15421, -0.60 DPS, sim-verified) [quest] |
-| chest | Embrace of the Wind Serpent (12462) | Avatar of Hakkar [world] | 135.5 healing_power points (13.21 DPS) | yes | Field Marshal's Satin Tunic (231624, +0.00 DPS) [vendor]; Robes of the Exalted (13346, -1.14 DPS, sim-verified) [dungeon]; Mooncloth Vest (14138, -1.50 DPS) [crafted] |
-| wrist | Virtuous Bracers (226949) | An Earnest Proposition [quest] | 67.0 healing_power points (6.53 DPS) | yes | Marshal's Satin Bracers (17606, +0.00 DPS) [pvp]; Dryad's Wrist Bindings (19595, -0.87 DPS) [rep]; Wyrmthalak's Shackles (13958, -6.40 DPS, sim-verified) [quest] |
-| hands | Virtuous Mitts (226950) | Just Compensation [quest] | 96.2 healing_power points (9.37 DPS) | yes | Devout Gloves (16692, -1.35 DPS) [dungeon]; Theramore Handwraps (271945, -1.41 DPS) [rep]; Hands of the Exalted Herald (12554, -7.27 DPS, sim-verified) [dungeon] |
-| waist | Virtuous Belt (226948) | Just Compensation [quest] | 90.6 healing_power points (8.83 DPS) | yes | Marshal's Satin Sash (17609, -0.09 DPS) [pvp]; Wisdom of the Timbermaw (19047, -0.52 DPS) [crafted]; Penitent's Cinch (272394, -7.64 DPS, sim-verified) [vendor] |
-| legs | Devout Skirt (16694) | Stratholme: Baron Rivendare [dungeon] | 118.3 healing_power points (11.53 DPS) | yes | Marshal's Satin Legguards (231626, +0.00 DPS) [vendor]; Knight-Captain's Satin Legguards (227125, -0.81 DPS) [pvp]; Senior Designer's Pantaloons (11841, -1.29 DPS, sim-verified) [dungeon] |
-| feet | Mooncloth Boots (15802) | Tailoring [crafted] | 89.1 healing_power points (8.68 DPS) | yes | Marshal's Satin Walkers (231627, -0.65 DPS) [vendor]; Faith Healer's Boots (22247, -0.68 DPS) [dungeon]; Devout Sandals (16691, -1.05 DPS) [dungeon] |
-| finger1 | Band of Mending (22334) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rosewine Circle (13178, -0.69 DPS) [dungeon]; Blessed Band of Light (272407, -0.93 DPS) [vendor]; Naglering (11669, -8.70 DPS, sim-verified) [dungeon] |
-| finger2 | Channeler's Ring (272406) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rosewine Circle (13178, -0.53 DPS) [dungeon]; Blessed Band of Light (272407, -0.77 DPS) [vendor]; The Postmaster's Seal (13392, -0.85 DPS) [dungeon] |
-| trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-verified (+7.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Shard of the Splithooves (10659, -1.01 DPS) [quest]; Evonice's Landin' Pilla (18951, -1.41 DPS) [quest]; Enriched Seal (271903, -1.52 DPS) [rep] |
-| trinket2 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Evonice's Landin' Pilla (18951, -0.53 DPS) [quest]; Enriched Seal (271903, -0.63 DPS) [rep]; Shard of the Splithooves (10659, -1.88 DPS, sim-verified) [quest] |
-| main_hand | Glowing Brightwood Staff (812) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Warhammer (23454, +0.00 DPS) [vendor]; Argent Crusader (13249, -0.99 DPS) [quest]; Staff of Metanoia (22394, -2.94 DPS, sim-verified) [dungeon] |
+| head | Virtuous Crown (226947) | Saving the Best for Last [quest] | 95.6 healing_power points (16.48 DPS) | yes | Field Marshal's Satin Hood (231622, +0.00 DPS) [vendor]; Lieutenant Commander's Satin Hood (227121, -0.76 DPS) [pvp]; Devout Crown (16693, -10.39 DPS, sim-verified) [dungeon] |
+| neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | 61.8 healing_power points (10.65 DPS) | yes | Amulet of the Redeemed (22327, -3.09 DPS) [dungeon]; Animated Chain Necklace (18723, -3.36 DPS, sim-verified) [dungeon]; Tooth of Gnarr (13141, -3.51 DPS) [dungeon] |
+| shoulder | Mantle of the Scarlet Crusade (22405) | Stratholme: Cannon Master Willey [dungeon] | 59.1 healing_power points (10.18 DPS) | yes | Lieutenant Commander's Satin Mantle (227119, +0.00 DPS) [pvp]; Field Marshal's Satin Mantle (231628, +0.00 DPS) [pvp]; Mooncloth Shoulders (14139, -0.40 DPS, sim-verified) [crafted] |
+| back | Drape of Recovery (272413) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Caretaker's Cape (19530, -1.09 DPS, sim-verified) [rep]; Shroud of the Exile (15421, -1.15 DPS) [quest]; Gracious Cape (18743, -1.18 DPS) [dungeon] |
+| chest | Embrace of the Wind Serpent (12462) | Avatar of Hakkar [world] | sim-verified (+2.2 DPS vs the runner-up, not corroborated against the finished set) | yes | Field Marshal's Satin Tunic (231624, +0.00 DPS) [vendor]; Robes of the Exalted (13346, -0.87 DPS) [dungeon]; Truefaith Vestments (14154, -2.19 DPS, sim-verified) [crafted] |
+| wrist | Virtuous Bracers (226949) | An Earnest Proposition [quest] | 51.0 healing_power points (8.79 DPS) | yes | Dryad's Wrist Bindings (19595, -0.83 DPS) [rep]; Marshal's Satin Bracers (17606, -1.00 DPS) [pvp]; Wyrmthalak's Shackles (13958, -5.61 DPS, sim-verified) [quest] |
+| hands | Virtuous Mitts (226950) | Just Compensation [quest] | 72.8 healing_power points (12.54 DPS) | yes | Marshal's Satin Handwraps (231623, -1.81 DPS) [vendor]; Theramore Handwraps (271945, -1.86 DPS) [rep]; Hands of the Exalted Herald (12554, -8.28 DPS, sim-verified) [dungeon] |
+| waist | Virtuous Belt (226948) | Just Compensation [quest] | 67.8 healing_power points (11.69 DPS) | yes | Wisdom of the Timbermaw (19047, -0.08 DPS) [crafted]; Marshal's Satin Sash (17609, -1.33 DPS) [pvp]; Penitent's Cinch (272394, -4.51 DPS, sim-verified) [vendor] |
+| legs | Devout Skirt (16694) | Stratholme: Baron Rivendare [dungeon] | 87.6 healing_power points (15.10 DPS) | yes | Marshal's Satin Legguards (231626, +0.00 DPS) [vendor]; Knight-Captain's Satin Legguards (227125, -0.11 DPS) [pvp]; Senior Designer's Pantaloons (11841, -2.35 DPS, sim-verified) [dungeon] |
+| feet | Mooncloth Boots (15802) | Tailoring [crafted] | 67.7 healing_power points (11.67 DPS) | yes | Marshal's Satin Walkers (231627, +0.00 DPS) [vendor]; Faith Healer's Boots (22247, -1.18 DPS, sim-verified) [dungeon]; Devout Sandals (16691, -1.94 DPS) [dungeon] |
+| finger1 | Band of Mending (22334) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blessed Band of Light (272407, -1.06 DPS) [vendor]; Fordring's Seal (16058, -1.12 DPS) [quest]; Naglering (11669, -9.43 DPS, sim-verified) [dungeon] |
+| finger2 | Rosewine Circle (13178) | Blackrock Spire: Urok Doomhowl [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Fordring's Seal (16058, -0.09 DPS) [quest]; The Postmaster's Seal (13392, -1.13 DPS) [dungeon]; Blessed Band of Light (272407, -1.41 DPS, sim-verified) [vendor] |
+| trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shard of the Splithooves (10659, -0.04 DPS) [quest]; Evonice's Landin' Pilla (18951, -0.64 DPS) [quest]; Serenity Field (272439, -2.71 DPS, sim-verified) [vendor] |
+| trinket2 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shard of the Splithooves (10659, -1.26 DPS) [quest]; Serenity Field (272439, -1.64 DPS, sim-verified) [vendor]; Evonice's Landin' Pilla (18951, -1.86 DPS) [quest] |
+| main_hand | Glowing Brightwood Staff (812) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Warhammer (23454, +0.00 DPS) [vendor]; Redemption (22406, -0.59 DPS, sim-verified) [dungeon]; Staff of Metanoia (22394, -1.84 DPS) [dungeon] |
 | off_hand | - | - |  |  |  |
-| ranged | Wand of Eternal Light (22254) | Blackrock Depths: Watchman Doomgrip [dungeon] | 32.2 healing_power points (3.14 DPS) | yes | Oblivion's Touch (18761, -0.80 DPS) [dungeon]; Brilliant Wand (249385, -0.80 DPS) [crafted]; Cairnstone Sliver (9654, -1.33 DPS, sim-verified) [quest] |
+| ranged | Wand of Eternal Light (22254) | Blackrock Depths: Watchman Doomgrip [dungeon] | 24.8 healing_power points (4.27 DPS) | yes | Brilliant Wand (249385, -1.02 DPS) [crafted]; Bonecreeper Stylus (13938, -1.16 DPS) [dungeon]; Oblivion's Touch (18761, -1.72 DPS, sim-verified) [dungeon] |
 
-**New at 60:** head: Virtuous Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Mantle of the Scarlet Crusade; back: Gracious Cape; wrist: Virtuous Bracers; hands: Virtuous Mitts; waist: Virtuous Belt; legs: Devout Skirt; feet: Mooncloth Boots; finger1: Band of Mending; finger2: Channeler's Ring; trinket1: Burst of Knowledge; trinket2: Ankh of Life; ranged: Wand of Eternal Light
+**New at 60:** head: Virtuous Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Mantle of the Scarlet Crusade; back: Drape of Recovery; wrist: Virtuous Bracers; hands: Virtuous Mitts; waist: Virtuous Belt; legs: Devout Skirt; feet: Mooncloth Boots; finger1: Band of Mending; finger2: Rosewine Circle; trinket2: Burst of Knowledge; ranged: Wand of Eternal Light
 
-No-known-source sample (15 of 1503, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
+No-known-source sample (15 of 1511, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
 
 ### Band 60, raid preset (human, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 633.8. Weights run: 17.4s. Verify run: 313.0s. 1503 eligible items had no known source.
+Set DPS (verified): 633.8. Weights run: 20.7s. Verify run: 369.4s. 1511 eligible items had no known source.
 
 Race sweep: gnome 633.4 ± 0.4, human 633.4 ± 0.4, night-elf 618.8 ± 0.4, dwarf 616.2 ± 0.4 (heal_score); gnome beats the guide race human by 0.0 (0.00%) ± 0.5, inside error.
 
@@ -183,7 +183,7 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | chest | Virtuous Robe (226945) | Saving the Best for Last [quest] | sim-verified (+5.6 DPS vs the runner-up, not corroborated against the finished set) | yes | Field Marshal's Satin Tunic (231624, +0.00 DPS) [vendor]; Field Marshal's Satin Vestments (17605, -1.34 DPS) [vendor]; Truefaith Vestments (14154, -5.61 DPS, sim-verified) [crafted] |
 | wrist | Virtuous Bracers (226949) | An Earnest Proposition [quest] | 36.3 healing_power points (12.28 DPS) | yes | Dryad's Wrist Bindings (19595, -1.19 DPS, sim-verified) [rep]; Wyrmthalak's Shackles (13958, -1.28 DPS) [quest]; Funeral Cuffs (12626, -1.39 DPS) [dungeon] |
 | hands | Hands of the Exalted Herald (12554) | Blackrock Depths: Princess Moira Bronzebeard  [dungeon] | 54.2 healing_power points (18.33 DPS) | yes | Marshal's Satin Handwraps (231623, +0.00 DPS) [vendor]; Virtuous Mitts (226950, -1.36 DPS) [quest]; Theramore Handwraps (271945, -2.03 DPS, sim-verified) [rep] |
-| waist | Virtuous Belt (226948) | Just Compensation [quest] | sim-verified (+2.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Penitent's Cinch (272394, -1.65 DPS) [vendor]; Wisdom of the Timbermaw (19047, -2.41 DPS, sim-verified) [crafted]; Devout Belt (16696, -3.07 DPS) [dungeon] |
+| waist | Virtuous Belt (226948) | Just Compensation [quest] | sim-verified (+2.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Magician's Cord (272393, -1.53 DPS) [vendor]; Penitent's Cinch (272394, -1.65 DPS) [vendor]; Wisdom of the Timbermaw (19047, -2.41 DPS, sim-verified) [crafted] |
 | legs | Sentinel's Silk Leggings (237815) | Illiyana Moonblaze [vendor] | 60.2 healing_power points (20.35 DPS) | yes | Knight-Captain's Satin Legguards (227125, +0.00 DPS) [pvp]; Marshal's Satin Legguards (231626, +0.00 DPS) [vendor]; Senior Designer's Pantaloons (11841, -2.12 DPS, sim-verified) [dungeon] |
 | feet | Mooncloth Boots (15802) | Tailoring [crafted] | 49.0 healing_power points (16.59 DPS) | yes | Marshal's Satin Walkers (231627, +0.00 DPS) [vendor]; Faith Healer's Boots (22247, -1.05 DPS, sim-verified) [dungeon]; Swarmtender's Footpads (275609, -2.04 DPS) [crafted] |
 | finger1 | Band of Mending (22334) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rosewine Circle (13178, -1.70 DPS) [dungeon]; Blessed Band of Light (272407, -1.84 DPS) [vendor]; Naglering (11669, -13.33 DPS, sim-verified) [dungeon] |
@@ -196,13 +196,13 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 60:** head: Virtuous Crown; neck: Jeweled Amulet of Cainwyn; back: Drape of Recovery; chest: Virtuous Robe; wrist: Virtuous Bracers; hands: Hands of the Exalted Herald; waist: Virtuous Belt; legs: Sentinel's Silk Leggings; feet: Mooncloth Boots; finger1: Band of Mending; finger2: Fordring's Seal; trinket1: Burst of Knowledge; trinket2: Dormant Heart of the Mountain; ranged: Wand of Eternal Light
 
-No-known-source sample (15 of 1503, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
+No-known-source sample (15 of 1511, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
 
 ## Horde
 
 ### Band 20 (undead, 005005000010000000-00000000000000000-00000000000000000)
 
-Set DPS (verified): 45.6. Weights run: 14.7s. Verify run: 58.0s. 196 eligible items had no known source.
+Set DPS (verified): 45.6. Weights run: 17.5s. Verify run: 70.8s. 196 eligible items had no known source.
 
 Race sweep: undead 45.6 ± 0.0, troll 43.4 ± 0.0 (heal_score); the guide race undead is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 196, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (undead, 005005031330001000-00000000000000000-00000000000000000)
 
-Set DPS (verified): 95.0. Weights run: 15.1s. Verify run: 78.3s. 318 eligible items had no known source.
+Set DPS (verified): 95.0. Weights run: 18.1s. Verify run: 93.4s. 319 eligible items had no known source.
 
 Race sweep: undead 95.0 ± 0.0, troll 87.5 ± 0.0 (heal_score); the guide race undead is best.
 
@@ -262,11 +262,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 30:** head: Holy Shroud; neck: Kaleidoscope Chain; shoulder: Bloodmage Mantle; back: Battle Healer's Cloak; chest: Pristine Gown; wrist: Spidertank Oilrag; hands: Gloves of Old; waist: Belt of Arugal; legs: Pristine Leggings; feet: Gilded Slippers; finger1: Runemender's Seal; finger2: Electrocutioner Lagnut; main_hand: Death Speaker Scepter; off_hand: Orb of Souls; ranged: Wand of Mana Concentration
 
-No-known-source sample (15 of 318, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5971 Feathered Cape; 6360 Steelscale Crushfish; 6478 Rat Stompers; 8350 The 1 Ring
+No-known-source sample (15 of 319, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5971 Feathered Cape; 6360 Steelscale Crushfish; 6478 Rat Stompers; 8350 The 1 Ring
 
 ### Band 40 (undead, 005005031330011000-33300000000000000-00000000000000000)
 
-Set DPS (verified): 147.1. Weights run: 24.0s. Verify run: 148.9s. 454 eligible items had no known source.
+Set DPS (verified): 147.1. Weights run: 28.6s. Verify run: 172.4s. 455 eligible items had no known source.
 
 Race sweep: undead 147.2 ± 0.1, troll 135.4 ± 0.0 (heal_score); the guide race undead is best.
 
@@ -294,11 +294,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 40:** head: Papal Fez; neck: Glowing Eye of Mordresh; shoulder: Inquisitor's Shawl; back: Battle Healer's Cloak; chest: Stormcloth Vest; hands: Dreamweave Gloves; waist: Gilded Cord; legs: Stoneweaver Leggings; feet: Thoughtcast Boots; finger2: Solid Gold Band; trinket1: Ankh of Life; trinket2: Darkspear Voodoo Seal; main_hand: Hand of Righteousness; off_hand: Prophetic Cane; ranged: Jaina's Firestarter
 
-No-known-source sample (15 of 454, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring; 5010 Inscribed Gold Ring; 5742 Gemstone Dagger; 5743 Prismstone Ring
+No-known-source sample (15 of 455, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring; 5010 Inscribed Gold Ring; 5742 Gemstone Dagger; 5743 Prismstone Ring
 
 ### Band 50 (undead, 005005031330011430-33501000000000000-00000000000000000)
 
-Set DPS (verified): 212.0. Weights run: 25.4s. Verify run: 212.8s. 600 eligible items had no known source.
+Set DPS (verified): 212.0. Weights run: 29.7s. Verify run: 249.4s. 602 eligible items had no known source.
 
 Race sweep: undead 212.0 ± 0.1, troll 196.7 ± 0.1 (heal_score); the guide race undead is best.
 
@@ -326,43 +326,43 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 50:** head: Gemburst Circlet; shoulder: Mantle of Lost Hope; back: Featherskin Cape; chest: Embrace of the Wind Serpent; wrist: Nethergeld Cuffs; hands: Gilded Gloves; waist: Earthenweave Cord; legs: Senior Designer's Pantaloons; feet: Vinerot Sandals; finger1: Eye of Adaegus; finger2: Brainlash; trinket2: Uther's Strength; main_hand: Glowing Brightwood Staff; ranged: Wand of Mana Concentration
 
-No-known-source sample (15 of 600, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
+No-known-source sample (15 of 602, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
 
 ### Band 60 (undead, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 299.6. Weights run: 25.3s. Verify run: 671.0s. 1498 eligible items had no known source.
+Set DPS (verified): 302.8. Weights run: 30.6s. Verify run: 777.9s. 1506 eligible items had no known source.
 
-Race sweep: undead 299.5 ± 0.2, troll 281.0 ± 0.2 (heal_score); the guide race undead is best.
+Race sweep: undead 302.8 ± 0.2, troll 284.7 ± 0.2 (heal_score); the guide race undead is best.
 
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.106, intellect=1.274 ± 0.047, spirit=1.854 ± 0.043, mp5=3.407 ± 0.048, crit=0.643 ± 0.032 per rating point (14 rating = 1%, 9.003 per %), spell_haste=not significant (2.762 ± 1.006)
+Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.102, intellect=1.406 ± 0.050, spirit=1.849 ± 0.046, mp5=3.663 ± 0.051, crit=0.653 ± 0.030 per rating point (14 rating = 1%, 9.136 per %), spell_haste=4.220 ± 1.019
 
 | Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Virtuous Crown (226947) | Saving the Best for Last [quest] | 93.3 healing_power points (17.42 DPS) | yes | Warlord's Satin Hood (231635, +0.00 DPS) [vendor]; Champion's Satin Hood (227118, -0.83 DPS) [pvp]; Mooncloth Circlet (14140, -9.36 DPS, sim-verified) [crafted] |
-| neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | 59.5 healing_power points (11.10 DPS) | yes | Animated Chain Necklace (18723, -2.06 DPS, sim-verified) [dungeon]; Amulet of the Redeemed (22327, -3.15 DPS) [dungeon]; Dragon's Eye (10829, -3.48 DPS) [dungeon] |
-| shoulder | Mooncloth Shoulders (14139) | Tailoring [crafted] | sim-verified (+0.5 DPS vs the runner-up, not corroborated against the finished set) | yes | Champion's Satin Mantle (227120, +0.00 DPS) [pvp]; Warlord's Satin Mantle (231631, +0.00 DPS) [pvp]; Mantle of the Scarlet Crusade (22405, -0.51 DPS, sim-verified) [dungeon] |
-| back | Drape of Recovery (272413) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Battle Healer's Cloak (19526, -0.71 DPS) [rep]; Shroud of the Exile (15421, -1.29 DPS) [quest]; Featherskin Cape (10843, -1.46 DPS) [world] |
-| chest | Truefaith Vestments (14154) | Tailoring [crafted] | 102.7 healing_power points (19.16 DPS) | yes | Warlord's Satin Tunic (231632, +0.00 DPS) [vendor]; Robes of the Exalted (13346, -1.14 DPS) [dungeon]; Embrace of the Wind Serpent (12462, -2.23 DPS, sim-verified) [world] |
-| wrist | Virtuous Bracers (226949) | An Earnest Proposition [quest] | 49.9 healing_power points (9.31 DPS) | yes | Dryad's Wrist Bindings (19595, -0.88 DPS) [rep]; General's Satin Bracers (17619, -1.33 DPS) [pvp]; Wyrmthalak's Shackles (13958, -7.56 DPS, sim-verified) [quest] |
-| hands | Virtuous Mitts (226950) | Just Compensation [quest] | 71.4 healing_power points (13.32 DPS) | yes | General's Satin Handwraps (231633, -2.02 DPS) [vendor]; Devout Gloves (16692, -2.26 DPS) [dungeon]; Hands of the Exalted Herald (12554, -7.75 DPS, sim-verified) [dungeon] |
-| waist | Virtuous Belt (226948) | Just Compensation [quest] | sim-verified (+7.6 DPS vs the runner-up, not corroborated against the finished set) | yes | Wisdom of the Timbermaw (19047, -0.02 DPS) [crafted]; General's Satin Cinch (17621, -1.59 DPS) [pvp]; Penitent's Cinch (272394, -7.55 DPS, sim-verified) [vendor] |
-| legs | Devout Skirt (16694) | Stratholme: Baron Rivendare [dungeon] | 85.7 healing_power points (16.00 DPS) | yes | General's Satin Legguards (231634, +0.00 DPS) [vendor]; Legionnaire's Satin Legguards (227123, -0.13 DPS) [pvp]; Senior Designer's Pantaloons (11841, -1.21 DPS) [dungeon] |
-| feet | Mooncloth Boots (15802) | Tailoring [crafted] | 65.9 healing_power points (12.31 DPS) | yes | General's Satin Walkers (231630, +0.00 DPS) [vendor]; Faith Healer's Boots (22247, -0.82 DPS) [dungeon]; Devout Sandals (16691, -1.99 DPS) [dungeon] |
-| finger1 | Band of Mending (22334) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blessed Band of Light (272407, -0.97 DPS) [vendor]; Rosewine Circle (13178, -1.23 DPS) [dungeon]; Naglering (11669, -7.01 DPS, sim-verified) [dungeon] |
-| finger2 | Fordring's Seal (16058) | In Dreams [quest] | sim-verified (+1.8 DPS vs the runner-up, not corroborated against the finished set) | yes | Rosewine Circle (13178, -0.04 DPS) [dungeon]; Channeler's Ring (272406, -0.56 DPS) [vendor]; Blessed Band of Light (272407, -1.78 DPS, sim-verified) [vendor] |
-| trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-verified (+6.5 DPS vs the runner-up, not corroborated against the finished set) | yes | Serenity Field (272439, -0.23 DPS) [vendor]; Shard of the Splithooves (10659, -0.34 DPS) [quest]; Evonice's Landin' Pilla (18951, -0.69 DPS) [quest] |
-| trinket2 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shard of the Splithooves (10659, -0.42 DPS, sim-verified) [quest]; Serenity Field (272439, -1.17 DPS) [vendor]; Evonice's Landin' Pilla (18951, -1.63 DPS) [quest] |
-| main_hand | Glowing Brightwood Staff (812) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Battle Mace (23464, +0.00 DPS) [vendor]; Redemption (22406, -1.77 DPS) [dungeon]; Staff of Metanoia (22394, -4.08 DPS, sim-verified) [dungeon] |
+| head | Virtuous Crown (226947) | Saving the Best for Last [quest] | 95.6 healing_power points (16.48 DPS) | yes | Warlord's Satin Hood (231635, +0.00 DPS) [vendor]; Champion's Satin Hood (227118, -0.76 DPS) [pvp]; Devout Crown (16693, -8.04 DPS, sim-verified) [dungeon] |
+| neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | 61.8 healing_power points (10.65 DPS) | yes | Animated Chain Necklace (18723, -2.07 DPS, sim-verified) [dungeon]; Amulet of the Redeemed (22327, -3.09 DPS) [dungeon]; Tooth of Gnarr (13141, -3.51 DPS) [dungeon] |
+| shoulder | Mantle of the Scarlet Crusade (22405) | Stratholme: Cannon Master Willey [dungeon] | 59.1 healing_power points (10.18 DPS) | yes | Champion's Satin Mantle (227120, +0.00 DPS) [pvp]; Warlord's Satin Mantle (231631, +0.00 DPS) [pvp]; Mooncloth Shoulders (14139, -0.30 DPS) [crafted] |
+| back | Drape of Recovery (272413) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Battle Healer's Cloak (19526, -0.77 DPS, sim-verified) [rep]; Shroud of the Exile (15421, -1.15 DPS) [quest]; Gracious Cape (18743, -1.18 DPS) [dungeon] |
+| chest | Truefaith Vestments (14154) | Tailoring [crafted] | 102.6 healing_power points (17.68 DPS) | yes | Warlord's Satin Tunic (231632, +0.00 DPS) [vendor]; Robes of the Exalted (13346, -0.88 DPS) [dungeon]; Embrace of the Wind Serpent (12462, -3.22 DPS, sim-verified) [world] |
+| wrist | Virtuous Bracers (226949) | An Earnest Proposition [quest] | 51.0 healing_power points (8.79 DPS) | yes | Dryad's Wrist Bindings (19595, -0.83 DPS) [rep]; General's Satin Bracers (17619, -1.00 DPS) [pvp]; Wyrmthalak's Shackles (13958, -6.55 DPS, sim-verified) [quest] |
+| hands | Virtuous Mitts (226950) | Just Compensation [quest] | 72.8 healing_power points (12.54 DPS) | yes | General's Satin Handwraps (231633, -1.81 DPS) [vendor]; Raider Handwraps (272097, -1.86 DPS) [vendor]; Hands of the Exalted Herald (12554, -5.49 DPS, sim-verified) [dungeon] |
+| waist | Virtuous Belt (226948) | Just Compensation [quest] | 67.8 healing_power points (11.69 DPS) | yes | Wisdom of the Timbermaw (19047, -0.08 DPS) [crafted]; General's Satin Cinch (17621, -1.33 DPS) [pvp]; Penitent's Cinch (272394, -7.69 DPS, sim-verified) [vendor] |
+| legs | Devout Skirt (16694) | Stratholme: Baron Rivendare [dungeon] | 87.6 healing_power points (15.10 DPS) | yes | General's Satin Legguards (231634, +0.00 DPS) [vendor]; Legionnaire's Satin Legguards (227123, -0.11 DPS) [pvp]; Senior Designer's Pantaloons (11841, -1.39 DPS, sim-verified) [dungeon] |
+| feet | Mooncloth Boots (15802) | Tailoring [crafted] | 67.7 healing_power points (11.67 DPS) | yes | General's Satin Walkers (231630, +0.00 DPS) [vendor]; Faith Healer's Boots (22247, -0.45 DPS, sim-verified) [dungeon]; Devout Sandals (16691, -1.94 DPS) [dungeon] |
+| finger1 | Band of Mending (22334) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blessed Band of Light (272407, -1.06 DPS) [vendor]; Fordring's Seal (16058, -1.12 DPS) [quest]; Naglering (11669, -8.55 DPS, sim-verified) [dungeon] |
+| finger2 | Rosewine Circle (13178) | Blackrock Spire: Urok Doomhowl [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blessed Band of Light (272407, -0.03 DPS) [vendor]; Fordring's Seal (16058, -0.09 DPS) [quest]; The Postmaster's Seal (13392, -1.13 DPS) [dungeon] |
+| trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-verified (+8.8 DPS vs the runner-up, not corroborated against the finished set) | yes | Shard of the Splithooves (10659, -0.04 DPS) [quest]; Serenity Field (272439, -0.21 DPS) [vendor]; Evonice's Landin' Pilla (18951, -0.64 DPS) [quest] |
+| trinket2 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shard of the Splithooves (10659, -1.03 DPS, sim-verified) [quest]; Serenity Field (272439, -1.43 DPS) [vendor]; Evonice's Landin' Pilla (18951, -1.86 DPS) [quest] |
+| main_hand | Glowing Brightwood Staff (812) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Battle Mace (23464, +0.00 DPS) [vendor]; Staff of Metanoia (22394, -1.84 DPS) [dungeon]; Redemption (22406, -2.30 DPS, sim-verified) [dungeon] |
 | off_hand | - | - |  |  |  |
-| ranged | Wand of Eternal Light (22254) | Blackrock Depths: Watchman Doomgrip [dungeon] | 23.5 healing_power points (4.38 DPS) | yes | Oblivion's Touch (18761, -1.03 DPS) [dungeon]; Brilliant Wand (249385, -1.03 DPS) [crafted]; Bonecreeper Stylus (13938, -1.14 DPS) [dungeon] |
+| ranged | Wand of Eternal Light (22254) | Blackrock Depths: Watchman Doomgrip [dungeon] | 24.8 healing_power points (4.27 DPS) | yes | Oblivion's Touch (18761, -0.78 DPS, sim-verified) [dungeon]; Brilliant Wand (249385, -1.02 DPS) [crafted]; Bonecreeper Stylus (13938, -1.16 DPS) [dungeon] |
 
-**New at 60:** head: Virtuous Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Mooncloth Shoulders; back: Drape of Recovery; chest: Truefaith Vestments; wrist: Virtuous Bracers; hands: Virtuous Mitts; waist: Virtuous Belt; legs: Devout Skirt; feet: Mooncloth Boots; finger1: Band of Mending; finger2: Fordring's Seal; trinket2: Burst of Knowledge; ranged: Wand of Eternal Light
+**New at 60:** head: Virtuous Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Mantle of the Scarlet Crusade; back: Drape of Recovery; chest: Truefaith Vestments; wrist: Virtuous Bracers; hands: Virtuous Mitts; waist: Virtuous Belt; legs: Devout Skirt; feet: Mooncloth Boots; finger1: Band of Mending; finger2: Rosewine Circle; trinket2: Burst of Knowledge; ranged: Wand of Eternal Light
 
-No-known-source sample (15 of 1498, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
+No-known-source sample (15 of 1506, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
 
 ### Band 60, raid preset (undead, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 631.3. Weights run: 17.4s. Verify run: 302.1s. 1498 eligible items had no known source.
+Set DPS (verified): 631.3. Weights run: 20.7s. Verify run: 355.2s. 1506 eligible items had no known source.
 
 Race sweep: undead 631.0 ± 0.4, troll 613.9 ± 0.3 (heal_score); the guide race undead is best.
 
@@ -377,7 +377,7 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | chest | Virtuous Robe (226945) | Saving the Best for Last [quest] | sim-verified (+3.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Warlord's Satin Tunic (231632, +0.00 DPS) [vendor]; Warlord's Satin Robes (231612, -1.34 DPS) [pvp]; Truefaith Vestments (14154, -3.42 DPS, sim-verified) [crafted] |
 | wrist | Virtuous Bracers (226949) | An Earnest Proposition [quest] | 36.3 healing_power points (12.28 DPS) | yes | Wyrmthalak's Shackles (13958, -1.28 DPS) [quest]; Funeral Cuffs (12626, -1.39 DPS) [dungeon]; Dryad's Wrist Bindings (19595, -2.54 DPS, sim-verified) [rep] |
 | hands | Hands of the Exalted Herald (12554) | Blackrock Depths: Princess Moira Bronzebeard  [dungeon] | 54.2 healing_power points (18.33 DPS) | yes | General's Satin Handwraps (231633, +0.00 DPS) [vendor]; Virtuous Mitts (226950, -1.36 DPS) [quest]; Raider Handwraps (272097, -4.07 DPS, sim-verified) [vendor] |
-| waist | Virtuous Belt (226948) | Just Compensation [quest] | sim-verified (+3.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Penitent's Cinch (272394, -1.65 DPS) [vendor]; Devout Belt (16696, -3.07 DPS) [dungeon]; Wisdom of the Timbermaw (19047, -3.71 DPS, sim-verified) [crafted] |
+| waist | Virtuous Belt (226948) | Just Compensation [quest] | sim-verified (+3.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Magician's Cord (272393, -1.53 DPS) [vendor]; Penitent's Cinch (272394, -1.65 DPS) [vendor]; Wisdom of the Timbermaw (19047, -3.71 DPS, sim-verified) [crafted] |
 | legs | Devout Skirt (16694) | Stratholme: Baron Rivendare [dungeon] | sim-verified (+1.1 DPS vs the runner-up, not corroborated against the finished set) | yes | Legionnaire's Satin Legguards (227123, +0.00 DPS) [pvp]; General's Satin Legguards (231634, +0.00 DPS) [vendor]; Senior Designer's Pantaloons (11841, -1.11 DPS, sim-verified) [dungeon] |
 | feet | Mooncloth Boots (15802) | Tailoring [crafted] | 49.0 healing_power points (16.59 DPS) | yes | General's Satin Walkers (231630, +0.00 DPS) [vendor]; Faith Healer's Boots (22247, -1.16 DPS, sim-verified) [dungeon]; Swarmtender's Footpads (275609, -2.04 DPS) [crafted] |
 | finger1 | Band of Mending (22334) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rosewine Circle (13178, -1.70 DPS) [dungeon]; Blessed Band of Light (272407, -1.84 DPS) [vendor]; Naglering (11669, -15.86 DPS, sim-verified) [dungeon] |
@@ -390,5 +390,5 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 
 **New at 60:** head: Virtuous Crown; neck: Jeweled Amulet of Cainwyn; back: Drape of Recovery; chest: Virtuous Robe; wrist: Virtuous Bracers; hands: Hands of the Exalted Herald; waist: Virtuous Belt; legs: Devout Skirt; feet: Mooncloth Boots; finger1: Band of Mending; finger2: Fordring's Seal; trinket1: Dormant Heart of the Mountain; trinket2: Serenity Field; ranged: Wand of Eternal Light
 
-No-known-source sample (15 of 1498, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
+No-known-source sample (15 of 1506, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
 
