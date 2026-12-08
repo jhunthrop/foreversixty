@@ -691,18 +691,19 @@ describe('changedSinceBand', () => {
 describe('bisFileForStyle (survival playstyles spec 9.3)', () => {
   const file = JSON.parse(readFileSync(FIXTURE, 'utf8')) as BisFile;
   const melee = file.bands[0]!;
-  const weave = { ...melee, style: 'weave' };
+  const weave = { ...melee, style: 'weave', set_dps: 1 };
   const mixed: BisFile = { ...file, bands: [melee, weave] };
 
   it('keeps a band with no style, or the default style, in the default list', () => {
     expect(bisFileForStyle(mixed, undefined, 'melee').bands).toEqual([melee]);
     expect(
       bisFileForStyle({ ...file, bands: [{ ...melee, style: 'melee' }] }, 'melee', 'melee').bands,
-    ).toHaveLength(1);
+    ).toEqual([melee]);
   });
 
   it('gives a style its own bands only, so a weave band never leaks into melee', () => {
-    expect(bisFileForStyle(mixed, 'weave', 'melee').bands).toEqual([weave]);
+    // The slice reads as a plain file: its bands drop the tag, so selectBand reads them.
+    expect(bisFileForStyle(mixed, 'weave', 'melee').bands).toEqual([{ ...melee, set_dps: 1 }]);
     expect(bisFileForStyle(mixed, 'melee', 'melee').bands).toEqual([melee]);
   });
 

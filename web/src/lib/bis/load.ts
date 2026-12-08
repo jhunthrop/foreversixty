@@ -103,9 +103,9 @@ function loadAnyStyle(spec: string, build: string): BisFile | null {
   return null;
 }
 
-/** A file's bands for one playstyle (survival playstyles spec 9.3): `style` undefined or the
- *  default style keeps the bands with no `style` key or the default's; any other style keeps its
- *  own bands only. Every reader that does not ask for a style gets the default list, so a weave
+/** A file's bands for one playstyle (survival playstyles spec 9.3), untagged: `style` undefined
+ *  or the default style keeps the bands with no `style` key or the default's; any other style
+ *  keeps its own bands only. Every reader that does not ask for a style gets the default list, so a weave
  *  band never reaches a melee page, the tier list or the home panels. */
 export function bisFileForStyle(
   file: BisFile,
@@ -114,12 +114,13 @@ export function bisFileForStyle(
 ): BisFile {
   const wanted = style ?? defaultStyle;
   const isDefault = wanted === undefined || wanted === defaultStyle;
-  const bands = file.bands.filter((band) =>
-    band.style === undefined
-      ? isDefault
-      : band.style === wanted || (isDefault && band.style === defaultStyle),
-  );
-  return bands.length === file.bands.length ? file : { ...file, bands };
+  if (!file.bands.some((band) => band.style !== undefined)) return isDefault ? file : { ...file, bands: [] };
+  // The slice reads as a plain file: its bands drop the tag, so selectBand (which keeps a
+  // tagged band out of an untagged read) takes them.
+  const bands = file.bands
+    .filter((band) => (band.style === undefined ? isDefault : band.style === wanted))
+    .map(({ style: _style, ...band }) => band);
+  return { ...file, bands };
 }
 
 /** `role` defaults to `'dps'` and `metrics` to `null` for a file published before roles. A
