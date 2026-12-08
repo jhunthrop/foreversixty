@@ -694,6 +694,7 @@ jobs:
           git config user.name "forever-bis-bot"
           git config user.email "bot@foreversixty.gg"
           # The branch's picks, with this run's over them: bis-land re-copies the same picks.
+          mkdir -p "$RUNNER_TEMP/picks"
           cp "data/builds/$BUILD/bis"/*.json "data/builds/$BUILD/bis"/*.md "$RUNNER_TEMP/picks/"
           if compgen -G "$RUNNER_TEMP/runpicks/*" >/dev/null; then cp "$RUNNER_TEMP"/runpicks/* "$RUNNER_TEMP/picks/"; fi
           PUBLISH="$LAND_PUSH" FIGURES="$RUNNER_TEMP/dps-per-point.json" \
