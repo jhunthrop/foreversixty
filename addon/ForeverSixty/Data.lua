@@ -14309,6 +14309,12 @@ ns.Data = {
 		["warrior-fury"] = "ability_warrior_innerrage",
 		["warrior-protection"] = "inv_shield_06",
 	},
+	specStyles = {
+		["hunter-survival"] = {
+			{ id = "melee", label = "Melee", default = true, fromLevel = 1, logChecked = true, enabled = true },
+			{ id = "weave", label = "Weave", default = false, fromLevel = 60, logChecked = false, enabled = false, detect = { tab = 2, ownTab = 3, minPoints = 15 } },
+		},
+	},
 	dpsPerPoint = {
 		["druid-balance"] = { reference = "spell_power", dps = 0.6583, healing = false, weaponDps = 0,
 			[20] = { reference = "spell_power", dps = 0.3212, weaponDps = 0 },

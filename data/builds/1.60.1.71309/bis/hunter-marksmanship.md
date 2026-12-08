@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (night-elf, 0000000000000000-0050150000000000-000000000000000000)
 
-Set DPS (verified): 93.9. Weights run: 6.1s. Verify run: 14.1s. 298 eligible items had no known source.
+Set DPS (verified): 93.9. Weights run: 6.0s. Verify run: 13.2s. 298 eligible items had no known source.
 
 Race sweep: night-elf 93.9 ± 0.1, human 92.5 ± 0.1, high-order-skyborne 92.3 ± 0.1, dwarf 89.9 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 298, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (night-elf, 0000000000000000-0050552001300000-000000000000000000)
 
-Set DPS (verified): 142.5. Weights run: 5.9s. Verify run: 20.3s. 493 eligible items had no known source.
+Set DPS (verified): 142.5. Weights run: 5.6s. Verify run: 19.7s. 493 eligible items had no known source.
 
 Race sweep: night-elf 142.5 ± 0.1, high-order-skyborne 140.9 ± 0.1, human 140.8 ± 0.1, dwarf 137.6 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 493, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (night-elf, 0000000000000000-0050552001521050-000000000000000000)
 
-Set DPS (verified): 224.8. Weights run: 5.9s. Verify run: 21.7s. 828 eligible items had no known source.
+Set DPS (verified): 224.8. Weights run: 5.9s. Verify run: 20.6s. 828 eligible items had no known source.
 
 Race sweep: night-elf 224.8 ± 0.1, human 223.8 ± 0.1, high-order-skyborne 223.7 ± 0.1, dwarf 220.8 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 828, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (night-elf, 5320000000000000-0050552001521050-000000000000000000)
 
-Set DPS (verified): 308.5. Weights run: 6.2s. Verify run: 29.6s. 1068 eligible items had no known source.
+Set DPS (verified): 308.5. Weights run: 6.0s. Verify run: 29.5s. 1068 eligible items had no known source.
 
 Race sweep: night-elf 308.5 ± 0.2, human 307.6 ± 0.2, high-order-skyborne 307.3 ± 0.2, dwarf 303.9 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1068, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (night-elf, 5320000500000000-0050552001521050-500000000000000000)
 
-Set DPS (verified): 456.6. Weights run: 6.0s. Verify run: 69.3s. 2303 eligible items had no known source.
+Set DPS (verified): 456.6. Weights run: 5.9s. Verify run: 68.7s. 2303 eligible items had no known source.
 
 Race sweep: night-elf 456.6 ± 0.3, high-order-skyborne 456.1 ± 0.3, human 454.8 ± 0.3, dwarf 446.8 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -168,7 +168,7 @@ No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (night-elf, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 1015.6. Weights run: 4.2s. Verify run: 58.2s. 2303 eligible items had no known source.
+Set DPS (verified): 1015.6. Weights run: 4.0s. Verify run: 58.3s. 2303 eligible items had no known source.
 
 Race sweep: high-order-skyborne 1018.5 ± 0.7, night-elf 1015.6 ± 0.7, human 1010.4 ± 0.7, dwarf 1006.8 ± 0.7 (dps); high-order-skyborne beats the guide race night-elf by 2.9 (0.29%) ± 1.1, beyond error.
 
@@ -202,7 +202,7 @@ No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 20 (troll, 0000000000000000-0050150000000000-000000000000000000)
 
-Set DPS (verified): 91.0. Weights run: 6.1s. Verify run: 10.5s. 294 eligible items had no known source.
+Set DPS (verified): 91.0. Weights run: 6.0s. Verify run: 10.3s. 294 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 92.5 ± 0.1, orc 91.6 ± 0.1, troll 91.0 ± 0.1, tauren 88.7 ± 0.1 (dps); windshaper-skyborne beats the guide race troll by 1.5 (1.61%) ± 0.1, beyond error.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 294, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (troll, 0000000000000000-0050552001300000-000000000000000000)
 
-Set DPS (verified): 139.5. Weights run: 5.9s. Verify run: 21.2s. 492 eligible items had no known source.
+Set DPS (verified): 139.5. Weights run: 5.6s. Verify run: 20.8s. 492 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 141.0 ± 0.1, orc 140.3 ± 0.1, troll 139.5 ± 0.1, tauren 136.3 ± 0.1 (dps); windshaper-skyborne beats the guide race troll by 1.5 (1.08%) ± 0.1, beyond error.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 492, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (troll, 0000000000000000-0050552001521050-000000000000000000)
 
-Set DPS (verified): 220.0. Weights run: 5.9s. Verify run: 22.1s. 818 eligible items had no known source.
+Set DPS (verified): 220.0. Weights run: 5.9s. Verify run: 20.4s. 818 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 222.2 ± 0.1, orc 221.0 ± 0.1, troll 220.0 ± 0.1, tauren 215.5 ± 0.1 (dps); windshaper-skyborne beats the guide race troll by 2.3 (1.03%) ± 0.2, beyond error.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 818, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (troll, 5320000000000000-0050552001521050-000000000000000000)
 
-Set DPS (verified): 306.0. Weights run: 6.2s. Verify run: 29.8s. 1059 eligible items had no known source.
+Set DPS (verified): 306.0. Weights run: 6.0s. Verify run: 28.9s. 1059 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 309.2 ± 0.2, orc 308.3 ± 0.2, troll 306.0 ± 0.2, tauren 301.2 ± 0.2 (dps); windshaper-skyborne beats the guide race troll by 3.2 (1.05%) ± 0.3, beyond error.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 1059, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (troll, 5320000500000000-0050552001521050-500000000000000000)
 
-Set DPS (verified): 445.3. Weights run: 6.0s. Verify run: 68.9s. 2302 eligible items had no known source.
+Set DPS (verified): 445.3. Weights run: 5.9s. Verify run: 68.2s. 2302 eligible items had no known source.
 
 Race sweep: orc 447.5 ± 0.3, windshaper-skyborne 447.4 ± 0.3, troll 445.3 ± 0.3, tauren 438.2 ± 0.3 (dps); orc beats the guide race troll by 2.2 (0.50%) ± 0.4, beyond error.
 
@@ -362,7 +362,7 @@ No-known-source sample (15 of 2302, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (troll, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 997.5. Weights run: 4.2s. Verify run: 59.1s. 2302 eligible items had no known source.
+Set DPS (verified): 997.5. Weights run: 4.0s. Verify run: 58.9s. 2302 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1009.3 ± 0.7, orc 997.8 ± 0.7, troll 997.5 ± 0.7, tauren 985.0 ± 0.7 (dps); windshaper-skyborne beats the guide race troll by 11.9 (1.19%) ± 1.0, beyond error.
 
