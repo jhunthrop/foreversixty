@@ -25,7 +25,7 @@ Sources of truth, in order of authority:
 - **Top bar.** The owner's traced bell and envelope (`design/assets/icons/ui/bell.svg`, `envelope.svg`). Small corner badges with a paper ring. **Boost button B**: a dark leather ribbon with a gilt border and gilt "Boost", the wax seal pressed over its left end.
 - **Phone.** The menu's guild card carries a 40 px "Boost <guild>" secondary button. The hero collapses to one line: rank, DPS, gap.
 - **Boost badges** are gilded oxblood wax seals I, II and III (`design/assets/brand/boost-v2`). The tiny set (rimmed) is used at 24 px and below. The equal-body small set is used from 25 px to 47 px. The growing set is used at 48 px and up.
-- **Home, signed in:** opens on the player's spec card with the painted plate (`hero-plate-source.jpeg`) as the card's background art. Under it: the BiS gap, then "This week", then a tier-list excerpt (top 5 plus the player's row). No slogan. **Signed out:** a compact plate band, a class and spec picker, then the tier excerpt.
+- **Home, signed in:** opens on the player's spec card with the existing dusk road camp painting (`web/public/art/hero-1200.webp`, `hero-2400.webp`) as the card's background art (owner 2026-12-08: the existing hero art stays; the generated plates are dropped). Under it: the BiS gap, then "This week", then a tier-list excerpt (top 5 plus the player's row). No slogan. **Signed out:** a compact band over the same hero art, a class and spec picker, then the tier excerpt.
 - **BiS:** the warm paperdoll; "What to stack" with share bars and plus-or-minus error from the data; real hit-to-cap figures; "Where to go" as a table (source, BiS item count, item icons).
 - **Colours.** Class colours stay the site's existing values (shaman `#3f8fe0`). Panels bend to hold 4.5:1 for every class colour. Item-quality colours stay on dark ground. The game tooltip stays dark.
 - **Rejected, not to be used:** parchment strips inside the content (F-paper); the inverted leather-nav and parchment-content book; photographic full-strength textures.
@@ -156,9 +156,9 @@ The hover therefore reads mainly through the 3 px left edge in the row's class c
 
 Retire, and fail the lane's guard test if any file under `web/src`, `apps`, `addon` or `companion/ui` still reads one:
 
-`--color-band`, `--color-nav-bar`, `--color-navy`, `--color-night`, `--color-veil-band`, `--color-veil-night`, `--color-veil-cave`, `--color-teal`, `--color-teal-edge`, `--color-blue`, `--color-blue-edge`, `--color-rule`, `--color-rule-warm`, `--color-frame-line`, `--color-ground` (renamed `--color-desk`), `--art-ground`, `--art-band`, `--art-band-phone`, `--art-hero`, `--art-cave`, `--band-*` in `band.css`.
+`--color-band`, `--color-nav-bar`, `--color-navy`, `--color-night`, `--color-veil-band`, `--color-veil-night`, `--color-veil-cave`, `--color-teal`, `--color-teal-edge`, `--color-blue`, `--color-blue-edge`, `--color-rule`, `--color-rule-warm`, `--color-frame-line`, `--color-ground` (renamed `--color-desk`), `--art-ground`, `--art-band`, `--art-band-phone`, `--art-hero`, `--art-cave`, `--band-*` in `band.css`. (The hero and cave images themselves stay; only these property names retire. The hero card and raid panels name their art through the new `--hero-art` and `--raid-art`, 3.5 and 3.14.)
 
-Delete from `web/public/art/`: `ground.webp`, `band-1200.webp`, `band-2400.webp`, `hero-1200.webp`, `hero-2400.webp`, `cave-800.webp`, `cave-1600.webp`, the old teal `boost/` set, `seal-88.webp`, `seal-128.webp`, `seal-disc-128.webp`, `paperdoll-frame@1x.webp`, `paperdoll-frame@2x.webp` (replaced below), and remove `art-inline.ts`'s inlined phone band and the `art` prop plumbing in `Base.astro` (`artStyle(art, inlineArt(...))`). `Band.svelte`, `PageHeader`'s `art`, `ControlBar`'s band and `band.css` become the leather header (3.3).
+Delete from `web/public/art/`: `ground.webp`, `band-1200.webp`, `band-2400.webp`, the old teal `boost/` set, `seal-88.webp`, `seal-128.webp`, `seal-disc-128.webp`, `paperdoll-frame@1x.webp`, `paperdoll-frame@2x.webp` (replaced below), and remove `art-inline.ts`'s inlined phone band and the `art` prop plumbing in `Base.astro` (`artStyle(art, inlineArt(...))`). `Band.svelte`, `PageHeader`'s `art`, `ControlBar`'s band and `band.css` become the leather header (3.3).
 
 ### 2.6 Texture assets and how they are served
 
@@ -172,8 +172,8 @@ All textures are 2x tiles shown at half size, already made seamless with folds b
 | `panel.webp` | 768 x 768 | 384 | WebP | 29,334 | `.ui-surface` |
 | `seal.webp` | 176 x 176 | 88 | WebP | 14,660 | logo in nav and bar, 25 to 88 px |
 | `seal-flat.svg` | vector | any | SVG | trace of `lx-seal-flat-v5-source.jpeg` | 24 px and below, favicon |
-| `hero-plate-800.webp`, `hero-plate-1600.webp` | 800 x 267, 1600 x 533 | card width | WebP | the mock's 660,520 B `hero.webp` is too heavy; budget below | hero card, signed-out band |
-| `raid-plate-800.webp`, `raid-plate-1600.webp` | 16:9 | plaque width | WebP | from `raid-plate-source.jpeg` | guild raid plaque, home raid block |
+| `../hero-1200.webp`, `../hero-2400.webp` (existing, kept) | as shipped | card width | WebP | existing files; optional warm grade below | hero card, signed-out band |
+| `../cave-800.webp`, `../cave-1600.webp` (existing, kept) | as shipped | plaque width | WebP | existing files; optional warm grade below | guild raid plaque, home raid block |
 | `slot-glyphs/*.svg` | vector | 35% parchment in empty slots | SVG | traced from `slot-glyphs-source.jpeg` with `design/assets/icons/ui/trace.py` | paperdoll |
 | `paperdoll-frame@1x.webp`, `@2x.webp` | 887 x 1111, 1774 x 2222 | | WebP | 135,128 and 362,886 (warm remap, interim) | paperdoll |
 
@@ -182,7 +182,8 @@ Textures total about 150 KB on the first view (paper, fibre, desk, panel, seal).
 - **Preload only `paper.webp`.** It is 5 KB and paints the first thing a visitor sees (the nav and bar). Do not preload any other texture. `<link rel="preload" as="image" href="/art/book/paper.webp">` in `Base.astro` beside the font preloads.
 - **Colour first, tile second.** Every textured surface paints its flat token colour first (`#1a120c` desk, `#ebe1cb` paper, `#2b1d13` panel). The tiles were made with the same mean as those colours, so when a tile arrives the change is grain only. No tile may ever be the only thing painting a surface, so a failed or slow request shows the flat colour and nothing else.
 - **No flash.** `Base.astro` sets `data-tex="pending"` on `<html>`; an inline script `decode()`s `desk.webp` and `panel.webp` and sets `data-tex="ready"`. The tile layers sit at opacity 0 while pending and 1 when ready, with a 200 ms opacity transition. Under `prefers-reduced-motion: reduce` the transition is 0 ms. If the script never runs, CSS `@media (scripting: none)` shows the layers at opacity 1.
-- **Hero and raid plates** are decorative background art, never the LCP element. They load with `loading="lazy"` through `<img>`/`image-set` after first paint, ship at 800 px on viewports under 640 px and 1600 px above, budget 60 KB (800) and 150 KB (1600), and are decoded before they fade in. The card's own text is the LCP.
+- **Hero and raid art** are the existing paintings (`hero-1200/2400.webp`, `cave-800/1600.webp`; owner 2026-12-08: the generated plates could not match the Classic look and are dropped). They are decorative background art, never the LCP element. They load with `loading="lazy"` through `<img>`/`image-set` after first paint, the smaller file on viewports under 640 px and the larger above, budget 60 KB (small) and 150 KB (large), and are decoded before they fade in. The card's own text is the LCP.
+- **Warm grade (optional).** The existing art is cool dusk blue. At export it may get a gentle warm colour grade so it sits on the leather: the shadows lifted toward umber, the highlights left alone, no repaint and no change to the drawing. The lane decides by putting the graded and the ungraded image side by side in the Home card (and one raid panel) at 1440 and 390 and taking the persona gate on both; the graded files, if chosen, replace the originals under the same names.
 - The asset budget in `web/scripts/asset-budget.mjs` (20 MB total, 25 MB Cloudflare per file) is not at risk; the deleted files in 2.5 offset the additions.
 
 ### 2.7 The desk and lamp: a fixed layer, never `background-attachment: fixed`
@@ -322,7 +323,7 @@ Files: `ui/TabStrip.svelte`/`.astro`, `lib/ui/tabs.ts`, `ui/Segmented.svelte`/`s
 | Actions | "Best in slot" (primary button) and "Guide" (secondary button) | 3.7 |
 | Boundary | under the stats: "{n} DPS to {tier letter}" when the next tier exists (data: tier thresholds), and the #1 spec's ringed crest 20 px beside its name | info-density SHOULD 2 |
 
-Frame: `ornate` (fleuron) with the bookplate rule. Background on Home: `linear-gradient(90deg, rgb(18 12 8 / .94) 0, rgb(18 12 8 / .86) 52%, rgb(18 12 8 / .62) 100%), var(--hero-plate) center 40% / cover no-repeat, #2b1d13`. On the tier list and BiS: the plain lit pad, no plate. No top-lit gradient under the plate (the veil replaces it). Class-coloured text stays in the left 52%, where the veil is at least .86; measure the rendered contrast of every text run against the composited plate, 4.5:1 minimum.
+Frame: `ornate` (fleuron) with the bookplate rule. Background on Home: `linear-gradient(90deg, rgb(18 12 8 / .94) 0, rgb(18 12 8 / .86) 52%, rgb(18 12 8 / .62) 100%), var(--hero-art) center 40% / cover no-repeat, #2b1d13` (`--hero-art` is the existing `hero-1200`/`hero-2400` painting, 2.6). On the tier list and BiS: the plain lit pad, no art. No top-lit gradient under the art (the veil replaces it). Class-coloured text stays in the left 52%, where the veil is at least .86; measure the rendered contrast of every text run against the composited art, 4.5:1 minimum.
 
 Phone (below 640): the hero is one line, 40 px high, nothing else: tier plate 22 px, spec name 700 14/20 in the class colour, then "#2 · 1,053.1 DPS · −4.3%" tabular figures, ellipsis only on the figures' trailing text. No fleuron, no buttons, no crest. The line is a link to the spec's BiS. On Home (phone) the card keeps its crest, name, gap and the two buttons stacked (the card is the page's answer there, `home-in-390.png`).
 
@@ -445,7 +446,7 @@ A flat panel: no tile, no top-lit gradient (`ui-surface-flat`), fill `#2b1d13`. 
 
 Files: `components/guild/*`, `GuildShell.svelte`, `GuildLanding*.svelte`, `guild/directory/*`, `guild/recruit/RecruitCard.svelte`, `support/*`.
 
-- **Boost frame mapping** (decided here): level 0 and I are plain; **II is framed** (bookplate rule, seal 32 small set in the card's top left); **III is lead** (gilt bookplate rule, seal 48 growing set, no fleuron in a list). A card is one panel; its frame never doubles. On the guild's own page the header is the hero card (3.5): crest, name, level seal 48 and up, raid plate art behind it under the same veil as Home, with the fleuron.
+- **Boost frame mapping** (decided here): level 0 and I are plain; **II is framed** (bookplate rule, seal 32 small set in the card's top left); **III is lead** (gilt bookplate rule, seal 48 growing set, no fleuron in a list). A card is one panel; its frame never doubles. On the guild's own page the header is the hero card (3.5): crest, name, level seal 48 and up, the existing cave painting (`--raid-art`, `cave-800/1600.webp`) behind it under the same veil as Home, with the fleuron.
 - Rosters, readiness boards, signups and raid rows use the rank row (3.5) and wide table (3.9) rules. Signup states (Yes, Bench, Maybe, Late, No) keep their existing four-sign-up-choice pattern and colours; each state also has a text label (never colour alone).
 - Officer-only controls are secondary buttons; the destructive one asks through `ConfirmDialog`.
 - Gate: `guild-officer` persona on every guild screen.
@@ -469,7 +470,7 @@ Every page keeps one job (the one-job-per-page rule) and the question it answers
 | Page | The question | Visible without scrolling | What changes | Verdict items it carries |
 |---|---|---|---|---|
 | Home, signed in | "What do I do next for my character?" | spec card with the gap to #1, its two buttons, and the BiS gap row with the top 3 upgrades | 4.1 | ux MUST 4, wow MUST 1, ai-slop MUST 1 and 2, density SHOULD 5 |
-| Home, signed out | "Which spec is mine?" | the plate band with Sign in, and the class picker's first row | 4.1 | wow MUST 1, ai-slop MUST 1 and 2 |
+| Home, signed out | "Which spec is mine?" | the hero-art band with Sign in, and the class picker's first row | 4.1 | wow MUST 1, ai-slop MUST 1 and 2 |
 | Tier list | "Where does my spec rank?" | hero (or one line on phone), then the table with the player's row | 4.2 | wow MUST 2 and 3, ux MUST 3, 5, density MUST 4 and 5 |
 | BiS (spec page, landing) | "What do I wear and where do I get it?" | the paperdoll and the readout in its well | 4.3 | density MUST 1 to 3, wow MUST 4 and 5, wow SHOULD 7 |
 | Guides | "How do I play it?" | the answer block, then the lanes | 4.4 | ux risk "long-form" |
@@ -489,14 +490,14 @@ Tenet 14 applies: the page leads with the player's character and the next step, 
 
 **Signed in** (`components/home/HomeSignedIn.svelte`, `HomeCharacter.svelte`, `HomeUpgrades.svelte`, `HomeSpecWeek.svelte`, `HomeFeed.svelte`; the page is `pages/index.astro`). Order, top to bottom, inside the standard page column (gutter 48, `--page-max`):
 
-1. **Spec card** (3.5, `ornate`, plate background). Behind the text the plate (`hero-plate`), darkened left to right; the plate is a background, not a hero. It is the same component as the tier list's hero.
+1. **Spec card** (3.5, `ornate`, art background). Behind the text the existing hero painting (`--hero-art`), darkened left to right; the art is a background, not a hero. It is the same component as the tier list's hero.
 2. **BiS gap**, the card's own bottom row (a rule `--color-groove` with `--color-groove-hi` above it, 14 px padding): the count "11" in Marcellus 400 32/32 `--color-figure` with "slots not yet best in slot" (13/20 `--color-label`); "974.8 → 1,053.1 DPS" (current versus full BiS, 600 15/22, the full figure `--color-figure`); the top three upgrades as item rows (`ItemIcon` 40 px with quality border, item name in quality colour text variant, "Head · +22.4 DPS" 13/20 muted); the "Your BiS list" secondary button at the right (below the upgrades on phone). Each upgrade is a link with the item tooltip (tenet 2).
 3. **Two equal columns** from 1024 (gap `--gap` 24), stacked below. Left, **This week** (plain panel): title "This week" Marcellus 22/28, then "Since build {build} went live, {date}" 13/20 muted. "Tier moves": five rows, each the spec's crest 28, name in class colour, "▲ #4 → #2" (green `--color-kill` up, `--color-wipe` down; arrow plus numbers, never colour alone) and the DPS figure. "New best in slot": five rows, each item icon, item name (quality text colour), "{spec} · {slot}", and the source at the right, `text-overflow: ellipsis` only on the source. Right, **Tier list excerpt** (plain panel): "Tier list" with `FactionLabel` and "damage, level 60", "All 20 specs ›" in gold, the top 5 rows in the rank-row spec (49 px, bar, DPS, gap), and the player's row appended with the own-row marker when it is outside the top 5 (a 1 px groove with a centred "…" in muted separates it from the top 5).
 4. Nothing else. A page must not end with more than 120 px of empty desk above the footer at any width (verdict ai-slop MUST 2, wow MUST 1, density SHOULD 5). If the data is thin (no log yet) the "This week" block still renders its tier moves and new BiS items, which come from the nightly build and always exist.
 
 The BiS gap is computed from the character's imported gear. When the character's gear is not imported, the gap row shows "{Name}'s gear isn't imported." with the secondary button "Open in the sim" (copy from the shipped addon-fallback; no invented example). The mock's example gear is for review only; the shipped page never shows assumed gear.
 
-**Signed out.** (a) A compact plate band, as tall as the mock's (170 px at 1440, 160 px at 390): the plate behind a veil, "Pick your spec" in Marcellus 28/32 cream, "Build {build} · sims updated {date}" 13/20 muted, and the primary button "Sign in with Battle.net". The band is a plain panel with the plate, not full bleed. (b) "Best in slot by class": the class and spec picker (`ui/ClassPicker.svelte`): nine class cards in a grid, 4 columns at 1024 and up, 2 at 640 to 1023, 1 at below 640. Each card is a flat panel (3.3, the class name sits in the head), the ringed class crest 56 px, the class name Marcellus 400 20/24 in its class colour, and the specs as links in 13/20 gold underlined (each links to that spec's BiS). Cards are links with the 3.3 states. (c) The tier excerpt, `FactionLabel` defaulting to Alliance. The picker's first row is visible at 1280 x 720 and the Sign in button at 360 x 640.
+**Signed out.** (a) A compact band, as tall as the mock's (170 px at 1440, 160 px at 390): the existing hero painting behind a veil, "Pick your spec" in Marcellus 28/32 cream, "Build {build} · sims updated {date}" 13/20 muted, and the primary button "Sign in with Battle.net". The band is a plain panel with the art, not full bleed. No slogan or tagline sits in it. (b) "Best in slot by class": the class and spec picker (`ui/ClassPicker.svelte`): nine class cards in a grid, 4 columns at 1024 and up, 2 at 640 to 1023, 1 at below 640. Each card is a flat panel (3.3, the class name sits in the head), the ringed class crest 56 px, the class name Marcellus 400 20/24 in its class colour, and the specs as links in 13/20 gold underlined (each links to that spec's BiS). Cards are links with the 3.3 states. (c) The tier excerpt, `FactionLabel` defaulting to Alliance. The picker's first row is visible at 1280 x 720 and the Sign in button at 360 x 640.
 
 States: signed-in skeleton (the existing `HomePlaqueSkeleton`) renders the card and the gap row at their final heights (no shift when `/v1/me` resolves; the signed-out page is replaced, not shifted, per the existing `data-session-hide`). Error: "Your character did not load." with "Try again", and the signed-out picker still shows beneath it.
 
@@ -543,7 +544,7 @@ Files: `Rankings.svelte`, `rankings/*`, `MyReports.svelte`, `RecentReports.svelt
 
 ### 4.8 Guild pages and directory
 
-Boosted cards per 3.14. Directory (`guild/directory/*`, "Find a guild", "Looking for guild"): rows are rank rows; each card shows its crest, name, level seal (small set at 32 for II, growing at 48 for III), `FactionLabel`, and the Boost action (secondary). Recruiting cards use `RecruitCard.svelte` with `supportFrame`. The guild header is the hero card with the raid plate. Gate: guild-officer.
+Boosted cards per 3.14. Directory (`guild/directory/*`, "Find a guild", "Looking for guild"): rows are rank rows; each card shows its crest, name, level seal (small set at 32 for II, growing at 48 for III), `FactionLabel`, and the Boost action (secondary). Recruiting cards use `RecruitCard.svelte` with `supportFrame`. The guild header is the hero card with the existing cave art (`--raid-art`). Gate: guild-officer.
 
 ### 4.9 Settings, account, setup, connect, support
 
@@ -586,7 +587,7 @@ Text pages use the flat reading panel (3.13) at 70ch on the desk with the leathe
 | Popover states | `Nothing new`, `No messages`, `Notifications did not load.`, `Messages did not load.`, `Boosts did not load.` |
 | 404 | `That page is not in the book.`, `Try the search, or go back to your character.`, `Go home` |
 
-Numbers in the table are examples of the data-bound format; they render from data at build time and are never typed into prose. The home slogan is not used anywhere (owner decision). Tenet 14's text still says the line above the front door is "Play your class better."; that sentence now conflicts with the decision and needs an edit (section 13).
+Numbers in the table are examples of the data-bound format; they render from data at build time and are never typed into prose. No slogan or tagline appears on any surface (owner 2026-12-08; tenet 14 now says the front door is "your character" signed in and "pick your class" signed out, with no slogan).
 
 ---
 
@@ -628,18 +629,18 @@ One product: the same paper, leather, oxblood, gilt and Marcellus. Each surface 
 | **iOS and Android apps** (`apps/ios`, `apps/android`, `apps/shared`) | Native, not web views. Ground `#1a120c`; cards `#2b1d13` with the gilt hairline and 9 px radius, no tile (a flat surface is fine natively; a 40% grain tile is optional and last); navigation chrome in paper `#ebe1cb` with ink `#24180e`, with a straight (not torn) lower edge and the ribbon as the active tab mark; primary button oxblood, secondary gilt; class colours, quality colours, crests and game icons unchanged; the Boost seals from the v2 set; tier letters metal; the own-row marker per 3.5; text 15/20 minimum (12 for labels). `apps/shared/brand` regenerates from tokens.json. | App icon from `app-icon-v5-source.jpeg` at store sizes (iOS 1024, Android adaptive foreground and a flat dark leather background); the flat seal traced to vector |
 | **Companion** (`companion/ui`, Windows and Mac) | Window ground `#1a120c`, a paper title bar with the seal, panels as 3.3 (CSS in `companion/ui`, the same tokens via the shared build), buttons 3.7, status lines with text not colour alone. | App icon v5 in the platform sizes, tray icon from the flat seal (16, 24 px) |
 | **Addon** (`addon/ForeverSixty`, Theme.lua; spec `design/specs/2026-11-14-addon-brand.md` is superseded by this skin) | The hub window ground `#1a120c`; the header strip is paper (`#ebe1cb` texture file at 1x) with ink title text and the oxblood seal; section plates `#2b1d13` with a 1 px `#050302` border and gilt hairline (`rgb(216 178 90 / .42)`); tabs underline `#e0533c`; primary oxblood, secondary gilt; own row 3 px `#9e2a1e` edge and `rgb(216 140 90 / .035)` tint; item and spell icons and tooltips stay native. Theme.lua reads the new tokens from the generated Lua table. | Paper and panel tiles as 256 px TGA or BLP for the addon, the seal as a TGA, the crests as today |
-| **Discord bot embeds** (`api/internal/discordbot/components_v2.go`, `notify/discord.go`) | The container accent colour (`accent_color`) is oxblood `#9e2a1e` (decimal 10365470) for general posts; success and failure keep their own accents; the server banner is the leather and parchment banner; the bot's avatar is the oxblood seal (`discord-icon-seal-v4-512.png` is replaced by a v5 export). Text stays terse game words, no em dashes. | Discord banner 1920 x 480 (drawn, from the owner), bot avatar 512 x 512 (seal v5) |
-| **Store listings** (`design/listing`: CurseForge, Wago, App Store, Play Store) | Listing icon is the oxblood seal or the app icon; gallery captures are rebuilt from the new site (BiS, tier list, home, the addon window, the app) via `gen_gallery.mjs`; description copy is unchanged except any "teal" or "blue" wording; feature graphics use the leather-and-parchment plate. | Gallery captures after the web ships; a 1024 x 500 feature graphic from the social plate; the listing logo |
+| **Discord bot embeds** (`api/internal/discordbot/components_v2.go`, `notify/discord.go`) | The container accent colour (`accent_color`) is oxblood `#9e2a1e` (decimal 10365470) for general posts; success and failure keep their own accents; the server banner is the existing Discord banner (`design/assets/art/discord-banner-*`, optionally with the warm grade of 2.6); the bot's avatar is the oxblood seal (`discord-icon-seal-v4-512.png` is replaced by a v5 export). Text stays terse game words, no em dashes. | The existing banner, bot avatar 512 x 512 (seal v5) |
+| **Store listings** (`design/listing`: CurseForge, Wago, App Store, Play Store) | Listing icon is the oxblood seal or the app icon; gallery captures are rebuilt from the new site (BiS, tier list, home, the addon window, the app) via `gen_gallery.mjs`; description copy is unchanged except any "teal" or "blue" wording; feature graphics use the existing `og-art.jpg` painting on leather. | Gallery captures after the web ships; a 1024 x 500 feature graphic from `og-art.jpg`; the listing logo |
 | **Favicon** | `favicon.svg` and `favicon.ico` from the flat oxblood seal (24 px and below), `apple-touch-icon.png` (180 px) from the app icon v5; `web/public/seal-400.png` regenerated from the painted seal. The `<link rel="icon">` set in `Base.astro` is unchanged in shape. | Flat seal traced to vector; app icon exports |
-| **Social and OG images** (`web/src/pages/og/[...path].png.ts`) | A 1200 x 630 card: the social plate (torn parchment on leather) as the base, the title in Marcellus ink on the parchment area, the spec crest and a data figure (rank, DPS) on tier and BiS cards, the seal in a corner. A new `ogVersion` per data build stays. | The drawn social card (still to come from the owner); until then compose text over `social-plate-source.jpeg` |
+| **Social and OG images** (`web/src/pages/og/[...path].png.ts`) | A 1200 x 630 card: the existing `web/public/art/og-art.jpg` as the base (optionally with the warm grade of 2.6) under a parchment title area, the title in Marcellus ink on the parchment area, the spec crest and a data figure (rank, DPS) on tier and BiS cards, the seal in a corner. A new `ogVersion` per data build stays. | The existing `og-art.jpg`; nothing to wait for |
 
 **Art still outstanding from the owner** (everything else in `design/assets/art/source/` is delivered):
 
 1. Paperdoll frame v2 (prompt 8, `paperdoll-frame-v2-source.jpeg`); until it arrives the interim is the warm remap (`doll_warm.py`, `paperdoll-frame@{1x,2x}-glyphs.webp`).
-2. The drawn social card, 1200 x 630 (prompt 12).
-3. The drawn Discord banner, 1920 x 480 (prompt 12, second size).
 
-Tracing work the build owns (not the owner): the flat seal to SVG, the slot glyph sheet to per-slot SVGs, the app icon exports, the hero and raid plate crops and resizes, the five texture exports.
+The hero, raid, social and Discord art are not outstanding: the existing images are used (owner 2026-12-08), and the painted set of prompt 14 and the generated plates (`hero-plate-source.jpeg`, `raid-plate-source.jpeg`, `social-plate-source.jpeg`, `discord-banner-v5-source.jpeg`) are not used.
+
+Tracing work the build owns (not the owner): the flat seal to SVG, the slot glyph sheet to per-slot SVGs, the app icon exports, the optional warm grade of the existing hero, cave, OG and Discord art, the five texture exports.
 
 ---
 
@@ -669,7 +670,7 @@ Capture set for every step unless a row says otherwise: widths **360, 390, 1024,
 | 1 | Design system | The shell (3.1), desk and paper layers and tear (2.7, 2.8), leather header (3.2), panels and frames (3.3), tabs, toggle, selects (3.4), `FactionLabel`, buttons (3.7), forms (3.8), rows and tables (3.9), tooltips, popovers, modals (3.10), tags and seals (3.6), forced-colors, contrast and motion fallbacks (3.15). Proved on `web/src/pages/design-sheet.astro` (extend it into the acceptance sheet: every component in every state) and on the tier list. | The design sheet at all six widths; phone drawer open and closed; every nav state; Boost button B at level 0, I, II and III; bell badges at 0, 1, 99, 100; forced-colors and prefers-contrast captures; the scrolled bar at 1440 and 390 | ux-designer, wow-player, ai-slop, info-density |
 | 2 | Tier list | 4.2, `SpecHero`, per-spec icons (blocker until they exist), faction default | Damage, Tanks, Healers at 360 and 1440; Alliance and Horde; the player's row on phone | ux-designer, wow-player, ai-slop, info-density |
 | 3 | BiS | 4.3, the well, the paperdoll, What to stack, Where to go, accuracy checks of every tooltip line and every source | BiS at 390 and 1440 with Fury, a caster and a healer; hover and keyboard on slots; the item readout in all slot kinds | ux-designer, wow-player, ai-slop, info-density |
-| 4 | Home | 4.1, the plate, the gap, This week, the excerpt, signed out band and picker | signed in, signed out, signed in with no imported gear, the skeleton, at all six widths | ux-designer, wow-player, ai-slop, info-density |
+| 4 | Home | 4.1, the hero art (graded and ungraded side by side, 2.6), the gap, This week, the excerpt, signed out band and picker | signed in, signed out, signed in with no imported gear, the skeleton, at all six widths | ux-designer, wow-player, ai-slop, info-density |
 | 5 | Guides | 4.4, the flat prose panel at 70ch | one long guide at 360 and 1440; the lanes | ux-designer, wow-player, ai-slop |
 | 6 | Sim and sim tools | 4.5, charts per 3.12 | a finished sim, a running sim, an error; every chart series at 4.5:1 | ux-designer, wow-player, info-density |
 | 7 | Planner | 4.6, trees per 3.11 | a full tree, hover tooltips, an import error | ux-designer, wow-player, ai-slop |
@@ -704,7 +705,7 @@ Every MUST is resolved here or assigned to a named page step.
 | wow 3 | Default faction ignores the character | 0, 3.4, 4.2, 4.3; steps 2 and 3 |
 | wow 4 | Lionheart Helm tooltip data and "rating" wording | 4.3 "Item text", accuracy check per tenet 8; step 3 |
 | wow 5 | Non-Classic reputation in Where to go | 4.3 Where to go, verification before ship; step 3 |
-| ai-slop 1 | Hero slogan and generated watercolour | 4.1 (no slogan; the plate is a background behind a veil, decided); step 4 |
+| ai-slop 1 | Hero slogan and generated watercolour | 4.1 (no slogan; the generated art is dropped and the existing painting is a background behind a veil, decided); step 4 |
 | ai-slop 2 | 300 px of empty desk under the hero | 4.1 point 4 (no more than 120 px empty above the footer); step 4 |
 | density 1 | BiS frame centre empty | 4.3 the well is the slot readout; step 3 |
 | density 2 | What to stack is thin and the hit line is wrong | 4.3 What to stack; step 3 |
@@ -758,7 +759,7 @@ Every class colour is verified in every place it appears as text: row, hero left
 ## 13. Could not settle (needs the owner or data)
 
 1. **Per-spec icons.** The tier list and picker need each spec's own talent-tree icon (verdict wow MUST 2). The asset set in the repo does not have them per spec. Data or art lane must supply `spec -> icon file` before step 2 can ship the icon column.
-2. **Tenet 14 wording.** `docs/tenets.md` still says the line above the front door is "Play your class better." The owner's decision is no slogan. The owner edits the tenet.
+2. **Tenet 14 wording.** Settled: `docs/tenets.md` now says the front door is "your character" signed in and "pick your class" signed out, with no slogan (owner 2026-12-08).
 3. **Gilt level-III rule and the second own-row line.** The gilt bookplate (`--bookplate-gilt`, stroke `rgb(216 178 90 / .6)`) and the 1 px `rgb(224 83 60 / .7)` line beside the oxblood own-row edge are this spec's derivations, made to give level III a distinct frame without a second fleuron and to lift the own-row edge from 2.18:1 to a visible 3:1. The owner may veto either.
 4. **Data not yet exported:** item level per slot (BiS readout), a per-build tier history for the "since last build" column, drop chance per source beyond loot.json coverage.
-5. **Art outstanding:** the paperdoll frame v2 (prompt 8), the drawn social card, the drawn Discord banner.
+5. **Art outstanding:** the paperdoll frame v2 (prompt 8) only.
