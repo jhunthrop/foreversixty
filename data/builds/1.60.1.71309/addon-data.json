@@ -84897,9 +84897,9 @@
                   "source": "In the Name of the Light"
                 },
                 {
-                  "item_id": 9393,
-                  "source_kind": "dungeon",
-                  "source": "Uldaman"
+                  "item_id": 249456,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             }
@@ -85187,9 +85187,9 @@
                   "source": "Into The Scarlet Monastery"
                 },
                 {
-                  "item_id": 9393,
-                  "source_kind": "dungeon",
-                  "source": "Uldaman"
+                  "item_id": 249456,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             }
@@ -85228,10 +85228,10 @@
         },
         "weights": {
           "healing_power": 1.0,
-          "intellect": 1.253,
+          "intellect": 1.254,
           "spirit": 0.75,
-          "mp5": 4.522,
-          "crit": 0.551
+          "mp5": 4.525,
+          "crit": 0.552
         },
         "hit_to_cap": {}
       },
@@ -85269,9 +85269,9 @@
                   "source": "Blackrock Spire: General Drakkisath"
                 },
                 {
-                  "item_id": 18723,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Ramstein the Gorger"
+                  "item_id": 14558,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -85305,9 +85305,9 @@
                   "source": "Stratholme: Ghostly Citizen"
                 },
                 {
-                  "item_id": 19530,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
+                  "item_id": 15421,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
                 }
               ]
             },
@@ -85336,14 +85336,14 @@
               "chance": 0.0371,
               "alternatives": [
                 {
-                  "item_id": 13179,
+                  "item_id": 13208,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: War Master Voone"
+                  "source": "Blackrock Spire: Gizrul the Slavener"
                 },
                 {
-                  "item_id": 18741,
+                  "item_id": 13969,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Thuzadin Necromancer"
+                  "source": "Scholomance: Kirtonos the Herald"
                 }
               ]
             },
@@ -85395,9 +85395,9 @@
                   "source": "PvP rank 8 · Knight-Captain · Alliance"
                 },
                 {
-                  "item_id": 14545,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Jandice Barov"
+                  "item_id": 12945,
+                  "source_kind": "quest",
+                  "source": "Legplates of the Chromatic Defier"
                 }
               ]
             },
@@ -85408,14 +85408,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 15802,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                },
+                {
                   "item_id": 16472,
                   "source_kind": "vendor",
                   "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 227153,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 7 · Knight-Lieutenant · Alliance"
                 }
               ]
             },
@@ -85431,9 +85431,9 @@
                   "source": "In Dreams"
                 },
                 {
-                  "item_id": 18103,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                  "item_id": 272407,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -85449,9 +85449,9 @@
                   "source": "In Dreams"
                 },
                 {
-                  "item_id": 18103,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                  "item_id": 272407,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -85498,14 +85498,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 23454,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 14 · Grand Marshal · Alliance"
-                },
-                {
                   "item_id": 18717,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Balnazzar"
+                },
+                {
+                  "item_id": 22333,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Kormok"
                 }
               ]
             },
@@ -85788,14 +85788,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 2243,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 23464,
                   "source_kind": "vendor",
                   "source": "PvP rank 14 · High Warlord · Horde"
-                },
-                {
-                  "item_id": 11923,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Chest of The Seven"
                 }
               ]
             }
@@ -85840,10 +85840,10 @@
         },
         "weights": {
           "healing_power": 1.0,
-          "intellect": 1.376,
-          "spirit": 0.925,
-          "mp5": 5.577,
-          "crit": 0.846
+          "intellect": 1.981,
+          "spirit": 1.421,
+          "mp5": 5.093,
+          "crit": 0.58
         },
         "hit_to_cap": {}
       }
@@ -85926,13 +85926,13 @@
               ]
             },
             "chest": {
-              "item_id": 250490,
+              "item_id": 250489,
               "source_kind": "crafted",
               "source": "Blacksmithing",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250489,
+                  "item_id": 250490,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
                 },
@@ -86022,14 +86022,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 6459,
-                  "source_kind": "dungeon",
-                  "source": "Wailing Caverns: Lord Serpentis"
-                },
-                {
                   "item_id": 12982,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 6459,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Lord Serpentis"
                 }
               ]
             },
@@ -86193,13 +86193,13 @@
               ]
             },
             "chest": {
-              "item_id": 250490,
+              "item_id": 250489,
               "source_kind": "crafted",
               "source": "Blacksmithing",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250489,
+                  "item_id": 250490,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
                 },
@@ -86289,14 +86289,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 6459,
-                  "source_kind": "dungeon",
-                  "source": "Wailing Caverns: Lord Serpentis"
-                },
-                {
                   "item_id": 12982,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 6459,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Lord Serpentis"
                 }
               ]
             },
@@ -86393,7 +86393,7 @@
             279870,
             6189,
             6629,
-            250490,
+            250489,
             5943,
             250510,
             6468,
@@ -86410,7 +86410,7 @@
             277204,
             3480,
             6629,
-            250490,
+            250489,
             5943,
             250510,
             6468,
@@ -86425,18 +86425,17 @@
         },
         "weights": {
           "stamina": 1.0,
-          "armor": 0.035,
-          "defense": 0.399,
-          "dodge": 0.195,
-          "parry": 0.158,
-          "block": 0.365,
-          "block_value": 0.413,
-          "strength": 0.056,
-          "agility": 0.257,
-          "attack_power": 0.018,
-          "hit": 0.054,
-          "crit": 0.042,
-          "expertise": 1.78
+          "armor": 0.034,
+          "defense": 0.394,
+          "dodge": 0.194,
+          "parry": 0.157,
+          "block": 0.359,
+          "block_value": 0.407,
+          "strength": 0.058,
+          "agility": 0.251,
+          "attack_power": 0.019,
+          "crit": 0.04,
+          "expertise": 1.711
         },
         "hit_to_cap": {
           "alliance": {
@@ -86530,14 +86529,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 6751,
-                  "source_kind": "quest",
-                  "source": "Mortality Wanes"
-                },
-                {
                   "item_id": 13108,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 6751,
+                  "source_kind": "quest",
+                  "source": "Mortality Wanes"
                 }
               ]
             },
@@ -86786,12 +86785,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 277041,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 7727,
+                  "source_kind": "dungeon",
+                  "source": "Scarlet Monastery"
                 },
                 {
-                  "item_id": 277049,
+                  "item_id": 277041,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
                 }
@@ -86822,14 +86821,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 4071,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 250519,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
+                },
+                {
+                  "item_id": 4071,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -86863,7 +86862,7 @@
                   "source": "Blacksmithing"
                 },
                 {
-                  "item_id": 720,
+                  "item_id": 14764,
                   "source_kind": "world_drop",
                   "source": "World drop"
                 }
@@ -86912,9 +86911,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 9450,
-                  "source_kind": "dungeon",
-                  "source": "Gnomeregan: Crowd Pummeler 9-60"
+                  "item_id": 13124,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
                   "item_id": 9510,
@@ -86986,14 +86985,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 8226,
+                  "item_id": 7786,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery"
                 },
                 {
-                  "item_id": 3849,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 8226,
+                  "source_kind": "dungeon",
+                  "source": "Scarlet Monastery"
                 }
               ]
             },
@@ -87004,14 +87003,14 @@
               "chance": 0.4,
               "alternatives": [
                 {
-                  "item_id": 7787,
-                  "source_kind": "dungeon",
-                  "source": "Scarlet Monastery"
-                },
-                {
                   "item_id": 273055,
                   "source_kind": "world",
                   "source": "Lyn the Ignored"
+                },
+                {
+                  "item_id": 7787,
+                  "source_kind": "dungeon",
+                  "source": "Scarlet Monastery"
                 }
               ]
             }
@@ -87056,16 +87055,16 @@
         },
         "weights": {
           "stamina": 1.0,
-          "armor": 0.04,
-          "dodge": 0.197,
-          "parry": 0.162,
-          "block": 0.29,
-          "block_value": 0.955,
-          "strength": 0.062,
+          "armor": 0.039,
+          "dodge": 0.198,
+          "parry": 0.163,
+          "block": 0.284,
+          "block_value": 0.953,
+          "strength": 0.064,
           "agility": 0.232,
-          "attack_power": 0.012,
-          "crit": 0.036,
-          "expertise": 1.592
+          "attack_power": 0.014,
+          "crit": 0.035,
+          "expertise": 1.577
         },
         "hit_to_cap": {
           "alliance": {
@@ -87159,14 +87158,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10776,
-                  "source_kind": "dungeon",
-                  "source": "Razorfen Downs: Tuten'kash"
-                },
-                {
                   "item_id": 8120,
                   "source_kind": "dungeon",
                   "source": "Uldaman: Ancient Treasure"
+                },
+                {
+                  "item_id": 10776,
+                  "source_kind": "dungeon",
+                  "source": "Razorfen Downs: Tuten'kash"
                 }
               ]
             },
@@ -87243,9 +87242,9 @@
               ]
             },
             "legs": {
-              "item_id": 7921,
-              "source_kind": "crafted",
-              "source": "Blacksmithing",
+              "item_id": 9396,
+              "source_kind": "dungeon",
+              "source": "Uldaman",
               "chance": null,
               "alternatives": [
                 {
@@ -87261,15 +87260,15 @@
               ]
             },
             "feet": {
-              "item_id": 14549,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 250547,
+              "source_kind": "crafted",
+              "source": "Blacksmithing",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250547,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 14549,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
                   "item_id": 250548,
@@ -87449,14 +87448,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10776,
-                  "source_kind": "dungeon",
-                  "source": "Razorfen Downs: Tuten'kash"
-                },
-                {
                   "item_id": 8120,
                   "source_kind": "dungeon",
                   "source": "Uldaman: Ancient Treasure"
+                },
+                {
+                  "item_id": 10776,
+                  "source_kind": "dungeon",
+                  "source": "Razorfen Downs: Tuten'kash"
                 }
               ]
             },
@@ -87539,12 +87538,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250524,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 9396,
+                  "source_kind": "dungeon",
+                  "source": "Uldaman"
                 },
                 {
-                  "item_id": 250525,
+                  "item_id": 250524,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
                 }
@@ -87616,7 +87615,7 @@
                   "source": "Arena Treasure Chest"
                 },
                 {
-                  "item_id": 272062,
+                  "item_id": 272059,
                   "source_kind": "vendor",
                   "source": "Creeg Bothunk"
                 }
@@ -87688,8 +87687,8 @@
             13199,
             13071,
             250557,
-            7921,
-            14549,
+            9396,
+            250547,
             1980,
             271910,
             21567,
@@ -87718,15 +87717,15 @@
         },
         "weights": {
           "stamina": 1.0,
-          "armor": 0.035,
-          "dodge": 0.25,
-          "parry": 0.207,
-          "block_value": 0.586,
-          "strength": 0.077,
-          "agility": 0.246,
-          "attack_power": 0.027,
-          "crit": 0.039,
-          "expertise": 2.553
+          "armor": 0.033,
+          "dodge": 0.279,
+          "parry": 0.229,
+          "block_value": 0.573,
+          "strength": 0.086,
+          "agility": 0.261,
+          "attack_power": 0.033,
+          "crit": 0.043,
+          "expertise": 2.772
         },
         "hit_to_cap": {
           "alliance": {
@@ -87838,14 +87837,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 11678,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Anub'shiah"
+                },
+                {
                   "item_id": 13067,
                   "source_kind": "world_drop",
                   "source": "World drop"
-                },
-                {
-                  "item_id": 15064,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
                 }
               ]
             },
@@ -87879,9 +87878,9 @@
                   "source": "Blacksmithing"
                 },
                 {
-                  "item_id": 250551,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 220806,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 5 · Sergeant Major · Alliance"
                 }
               ]
             },
@@ -87910,9 +87909,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 220816,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 6 · Knight · Alliance"
+                  "item_id": 17711,
+                  "source_kind": "dungeon",
+                  "source": "Maraudon: Princess Theradras"
                 },
                 {
                   "item_id": 10633,
@@ -87964,25 +87963,25 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 271914,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
-                },
-                {
                   "item_id": 1980,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 9538,
+                  "source_kind": "quest",
+                  "source": "Gnome Improvement"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 271903,
+              "item_id": 271906,
               "source_kind": "rep",
               "source": "Theramore Expeditionary Force",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 271906,
+                  "item_id": 271903,
                   "source_kind": "rep",
                   "source": "Theramore Expeditionary Force"
                 },
@@ -88041,9 +88040,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 2040,
+                  "item_id": 11631,
                   "source_kind": "dungeon",
-                  "source": "Zul'Farrak"
+                  "source": "Blackrock Depths: Lord Roccor"
                 }
               ]
             }
@@ -88061,9 +88060,9 @@
                   "source": "PvP rank 7 · Blood Guard · Horde"
                 },
                 {
-                  "item_id": 13073,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 22223,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Fineous Darkvire"
                 }
               ]
             },
@@ -88128,14 +88127,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11678,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Anub'shiah"
-                },
-                {
                   "item_id": 13067,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 11678,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Anub'shiah"
                 }
               ]
             },
@@ -88218,12 +88217,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250563,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 14549,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
-                  "item_id": 250547,
+                  "item_id": 250563,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
                 }
@@ -88241,9 +88240,9 @@
                   "source": "Creeg Bothunk"
                 },
                 {
-                  "item_id": 9588,
-                  "source_kind": "quest",
-                  "source": "Nogg's Ring Redo"
+                  "item_id": 1980,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -88259,20 +88258,20 @@
                   "source": "Creeg Bothunk"
                 },
                 {
-                  "item_id": 9588,
-                  "source_kind": "quest",
-                  "source": "Nogg's Ring Redo"
+                  "item_id": 1980,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 272060,
+              "item_id": 272061,
               "source_kind": "vendor",
               "source": "Creeg Bothunk",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272061,
+                  "item_id": 272060,
                   "source_kind": "vendor",
                   "source": "Creeg Bothunk"
                 },
@@ -88353,7 +88352,7 @@
             220799,
             1447,
             271909,
-            271903,
+            271906,
             21117,
             13014,
             1979
@@ -88370,7 +88369,7 @@
             220800,
             1447,
             272065,
-            272060,
+            272061,
             21115,
             13014,
             1979
@@ -88378,15 +88377,15 @@
         },
         "weights": {
           "stamina": 1.0,
-          "armor": 0.032,
-          "dodge": 0.405,
-          "parry": 0.322,
-          "block_value": 0.466,
-          "strength": 0.076,
-          "agility": 0.342,
-          "attack_power": 0.025,
-          "crit": 0.055,
-          "expertise": 3.372
+          "armor": 0.033,
+          "dodge": 0.382,
+          "parry": 0.307,
+          "block_value": 0.453,
+          "strength": 0.081,
+          "agility": 0.329,
+          "attack_power": 0.028,
+          "crit": 0.05,
+          "expertise": 3.367
         },
         "hit_to_cap": {
           "alliance": {
@@ -88449,9 +88448,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 19097,
-                  "source_kind": "rep",
-                  "source": "Stormpike Guard"
+                  "item_id": 11755,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Verek"
                 }
               ]
             },
@@ -88665,9 +88664,9 @@
                   "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 17904,
-                  "source_kind": "quest",
-                  "source": "The Eye of Command"
+                  "item_id": 14557,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -88721,9 +88720,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 16731,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Darkmaster Gandling"
+                  "item_id": 250597,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -88739,9 +88738,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 19095,
-                  "source_kind": "rep",
-                  "source": "Frostwolf Clan"
+                  "item_id": 11755,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Verek"
                 }
               ]
             },
@@ -88842,14 +88841,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272405,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
                   "item_id": 250572,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
+                },
+                {
+                  "item_id": 272405,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -88878,9 +88877,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13259,
+                  "item_id": 16734,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
+                  "source": "Scholomance: Kirtonos the Herald"
                 },
                 {
                   "item_id": 13381,
@@ -89013,6 +89012,7 @@
             14621,
             2246,
             13373,
+            271903,
             20071,
             22383,
             19321
@@ -89038,13 +89038,13 @@
         },
         "weights": {
           "stamina": 1.0,
-          "dodge": 0.379,
-          "parry": 0.291,
-          "strength": 0.059,
-          "agility": 0.301,
-          "attack_power": 0.02,
-          "crit": 0.043,
-          "expertise": 3.467
+          "dodge": 0.399,
+          "parry": 0.317,
+          "strength": 0.063,
+          "agility": 0.335,
+          "attack_power": 0.024,
+          "crit": 0.051,
+          "expertise": 3.581
         },
         "hit_to_cap": {
           "alliance": {
@@ -91363,18 +91363,18 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 226976,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 252605,
+              "source_kind": "crafted",
+              "source": "Leatherworking",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12640,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 16474,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 16474,
+                  "item_id": 231648,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
@@ -91399,15 +91399,15 @@
               ]
             },
             "shoulder": {
-              "item_id": 19050,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 272957,
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272957,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
+                  "item_id": 19050,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 },
                 {
                   "item_id": 271955,
@@ -91453,20 +91453,20 @@
               ]
             },
             "wrist": {
-              "item_id": 19595,
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
+              "item_id": 226970,
+              "source_kind": "quest",
+              "source": "An Earnest Proposition",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 12936,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                },
                 {
                   "item_id": 20481,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
-                },
-                {
-                  "item_id": 11962,
-                  "source_kind": "quest",
-                  "source": "The Love Potion"
                 }
               ]
             },
@@ -91590,9 +91590,9 @@
                   "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             },
@@ -91603,14 +91603,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                },
+                {
                   "item_id": 13213,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
-                  "item_id": 249469,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
                 }
               ]
             },
@@ -91720,7 +91720,7 @@
               ]
             },
             "chest": {
-              "item_id": 16666,
+              "item_id": 16688,
               "source_kind": "dungeon",
               "source": "Blackrock Spire: General Drakkisath",
               "chance": null,
@@ -91731,7 +91731,7 @@
                   "source": "Scholomance: Ras Frostwhisper"
                 },
                 {
-                  "item_id": 16688,
+                  "item_id": 16666,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: General Drakkisath"
                 }
@@ -91744,14 +91744,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 11962,
+                  "source_kind": "quest",
+                  "source": "The Love Potion"
+                },
+                {
                   "item_id": 12626,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
-                },
-                {
-                  "item_id": 12546,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths"
                 }
               ]
             },
@@ -91762,7 +91762,7 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272097,
+                  "item_id": 272098,
                   "source_kind": "vendor",
                   "source": "Creeg Bothunk"
                 },
@@ -91821,9 +91821,9 @@
                   "source": "Blackrock Depths: Golem Lord Argelmach"
                 },
                 {
-                  "item_id": 22275,
+                  "item_id": 18692,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Guzzler"
+                  "source": "Scholomance: Marduk Blackpool"
                 }
               ]
             },
@@ -91888,12 +91888,12 @@
               "chance": 0.17,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 11819,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Golem Lord Argelmach"
                 },
                 {
-                  "item_id": 272439,
+                  "item_id": 272438,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
                 }
@@ -91934,12 +91934,12 @@
         },
         "new_at_band": {
           "alliance": [
-            226976,
+            252605,
             14558,
-            19050,
+            272957,
             272411,
             226973,
-            19595,
+            226970,
             226975,
             226971,
             237814,
@@ -91956,7 +91956,7 @@
             14558,
             272958,
             272411,
-            16666,
+            16688,
             19595,
             12632,
             12606,
@@ -145242,9 +145242,9 @@
                   "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 13968,
-                  "source_kind": "quest",
-                  "source": "General Drakkisath's Demise"
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -145273,14 +145273,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 22333,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Kormok"
+                },
+                {
                   "item_id": 23454,
                   "source_kind": "vendor",
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
-                },
-                {
-                  "item_id": 2243,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             }
@@ -145370,7 +145370,7 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 14138,
+                  "item_id": 10020,
                   "source_kind": "crafted",
                   "source": "Tailoring"
                 }
@@ -145545,13 +145545,13 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 23464,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 14 · High Warlord · Horde"
+                  "item_id": 22333,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Kormok"
                 },
                 {
-                  "item_id": 234546,
-                  "source_kind": "pvp",
+                  "item_id": 23464,
+                  "source_kind": "vendor",
                   "source": "PvP rank 14 · High Warlord · Horde"
                 }
               ]
@@ -145596,10 +145596,10 @@
         },
         "weights": {
           "healing_power": 1.0,
-          "intellect": 1.38,
-          "spirit": 0.42,
-          "mp5": 2.695,
-          "crit": 1.276
+          "intellect": 1.347,
+          "spirit": 0.409,
+          "mp5": 2.624,
+          "crit": 1.246
         },
         "hit_to_cap": {}
       }
@@ -145634,14 +145634,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13091,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 11755,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Verek"
-                },
-                {
-                  "item_id": 19538,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
                 }
               ]
             },
@@ -145742,14 +145742,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272405,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
                   "item_id": 250572,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
+                },
+                {
+                  "item_id": 272405,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -145801,9 +145801,9 @@
                   "source": "Scholomance: Kormok"
                 },
                 {
-                  "item_id": 11669,
+                  "item_id": 13373,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Golem Lord Argelmach"
+                  "source": "Stratholme: Ramstein the Gorger"
                 }
               ]
             },
@@ -145911,9 +145911,9 @@
                   "source": "Scholomance: Darkmaster Gandling"
                 },
                 {
-                  "item_id": 250597,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 2245,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -145924,14 +145924,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13091,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 11755,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Verek"
-                },
-                {
-                  "item_id": 19534,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
                 }
               ]
             },
@@ -145947,9 +145947,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 20184,
-                  "source_kind": "rep",
-                  "source": "The Defilers"
+                  "item_id": 272108,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -145978,14 +145978,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 12618,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
+                },
+                {
                   "item_id": 14624,
                   "source_kind": "dungeon",
                   "source": "Scholomance"
-                },
-                {
-                  "item_id": 250595,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -145996,12 +145996,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19578,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 250582,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 },
                 {
-                  "item_id": 250582,
+                  "item_id": 250583,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
                 }
@@ -146014,14 +146014,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250553,
+                  "item_id": 250552,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
                 },
                 {
-                  "item_id": 13072,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 250553,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -146032,14 +146032,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272405,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
                   "item_id": 250572,
                   "source_kind": "crafted",
                   "source": "Blacksmithing"
+                },
+                {
+                  "item_id": 272405,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -146055,9 +146055,9 @@
                   "source": "Blacksmithing"
                 },
                 {
-                  "item_id": 14554,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 14623,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance"
                 }
               ]
             },
@@ -146229,16 +146229,16 @@
         },
         "weights": {
           "stamina": 1.0,
-          "armor": 0.052,
-          "defense": 1.324,
-          "dodge": 0.673,
-          "parry": 0.541,
-          "block_value": 0.511,
-          "strength": 0.076,
-          "agility": 0.601,
-          "attack_power": 0.022,
-          "crit": 0.08,
-          "expertise": 7.082
+          "armor": 0.05,
+          "defense": 1.37,
+          "dodge": 0.666,
+          "parry": 0.538,
+          "block_value": 0.489,
+          "strength": 0.079,
+          "agility": 0.598,
+          "attack_power": 0.023,
+          "crit": 0.078,
+          "expertise": 7.053
         },
         "hit_to_cap": {
           "alliance": {
@@ -146280,14 +146280,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 12640,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
+                },
+                {
                   "item_id": 16474,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
-                },
-                {
-                  "item_id": 250599,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -146298,14 +146298,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22340,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
-                },
-                {
                   "item_id": 12103,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Balnazzar"
+                },
+                {
+                  "item_id": 22150,
+                  "source_kind": "quest",
+                  "source": "Falrin's Vendetta"
                 }
               ]
             },
@@ -146316,14 +146316,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 12927,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Pyroguard Emberseer"
+                },
+                {
                   "item_id": 271956,
                   "source_kind": "rep",
                   "source": "Theramore Expeditionary Force"
-                },
-                {
-                  "item_id": 16729,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: The Beast"
                 }
               ]
             },
@@ -146352,14 +146352,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 252483,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
+                },
+                {
                   "item_id": 231649,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
-                },
-                {
-                  "item_id": 226973,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
                 }
               ]
             },
@@ -146370,14 +146370,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 12936,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                },
+                {
                   "item_id": 12966,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: The Beast"
-                },
-                {
-                  "item_id": 13211,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Halycon"
                 }
               ]
             },
@@ -146406,14 +146406,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 22232,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Urok Doomhowl"
+                },
+                {
                   "item_id": 22207,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Emperor Dagran Thaurissan"
-                },
-                {
-                  "item_id": 11662,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Ok'thor the Breaker"
                 }
               ]
             },
@@ -146532,9 +146532,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12592,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "item_id": 234565,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 14 · Grand Marshal · Alliance"
                 },
                 {
                   "item_id": 234568,
@@ -146548,13 +146548,7 @@
               "source_kind": "vendor",
               "source": "Pix Xizzix",
               "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 249442,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
-                }
-              ]
+              "alternatives": []
             }
           },
           "horde": {
@@ -173687,7 +173681,6 @@
     "2017": "Glowing Leather Bracers",
     "2034": "Scholarly Robes",
     "2039": "Plains Ring",
-    "2040": "Troll Protector",
     "2041": "Tunic of Westfall",
     "2042": "Staff of Westfall",
     "2043": "Ring of Forlorn Spirits",
@@ -173868,6 +173861,7 @@
     "4430": "Ethereal Talisman",
     "4438": "Pugilist Bracers",
     "4455": "Raptor Hide Harness",
+    "4505": "Swampland Trousers",
     "4508": "Blood-tinged Armor",
     "4535": "Ironforge Memorial Ring",
     "4543": "White Drakeskin Cap",
@@ -174524,6 +174518,7 @@
     "11916": "Shizzle's Muzzle",
     "11917": "Shizzle's Nozzle Wiper",
     "11918": "Grotslab Gloves",
+    "11921": "Impervious Giant",
     "11923": "The Hammer of Grace",
     "11929": "Haunting Specter Leggings",
     "11930": "The Emperor's New Cape",
@@ -174945,7 +174940,6 @@
     "15585": "Pardoc Grips",
     "15697": "Kodo Rustler Boots",
     "15698": "Wrangling Spaulders",
-    "15703": "Chemist's Smock",
     "15704": "Hunter's Insignia Medal",
     "15707": "Brantwood Sash",
     "15784": "Crystal Breeze Mantle",
@@ -175062,7 +175056,6 @@
     "16723": "Lightforge Belt",
     "16725": "Lightforge Boots",
     "16728": "Lightforge Legplates",
-    "16729": "Lightforge Spaulders",
     "16731": "Helm of Valor",
     "16732": "Legplates of Valor",
     "16733": "Spaulders of Valor",
@@ -175563,7 +175556,6 @@
     "220813": "Knight's Imbued Armor",
     "220814": "Sergeant Major's Lamellar Boots",
     "220815": "Knight's Lamellar Chestplate",
-    "220816": "Knight's Lamellar Legplates",
     "220817": "Sergeant Major's Lamellar Gauntlets",
     "220819": "Knight-Lieutenant's Lamellar Helm",
     "220821": "Blood Guard's Chain Helmet",
@@ -176062,7 +176054,6 @@
     "250582": "Sentinel's Wristguards",
     "250583": "Warder's Wristguards",
     "250584": "Prefect's Wristguards",
-    "250595": "Enriched Thorium Breastplate",
     "250596": "Enriched Thorium Leggings",
     "250597": "Enriched Thorium Helm",
     "250598": "Champion's Legplates",
@@ -176380,7 +176371,6 @@
     "272059": "Darkspear Voodoo Seal",
     "272060": "Relentless Raider's Seal",
     "272061": "Darkspear Voodoo Seal",
-    "272062": "Relentless Raider's Seal",
     "272063": "Darkspear Raider's Cloak",
     "272064": "Insurgent's Band",
     "272065": "Insurgent's Band",
@@ -176399,6 +176389,7 @@
     "272091": "Darkspear Skirmisher's Bludgeon",
     "272095": "Raider Gauntlets",
     "272097": "Raider Handwraps",
+    "272098": "Raider Handwraps",
     "272099": "Raider Gloves",
     "272100": "Raider Gloves",
     "272101": "Raider Handguards",
@@ -176763,6 +176754,7 @@
     "11784": 23.3,
     "11860": 37.3,
     "11863": 31.1,
+    "11921": 48.9,
     "11923": 25.0,
     "12247": 16.8,
     "12248": 17.5,
