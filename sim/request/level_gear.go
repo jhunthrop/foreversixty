@@ -325,14 +325,15 @@ const weaponWand = 19
 var launcherSubclasses = []int{weaponBow, weaponGun, weaponCrossbow}
 
 // weaponFamily is the fallback type list for a refill: every launcher for a
-// launcher, the thrown type for a thrown weapon, else nil (any type the
-// handedness allows).
+// launcher; for a thrown weapon, thrown first, then every launcher (a
+// warrior or rogue below 14 can earn no thrown weapon but can carry the bow
+// or gun its class table holds); else nil (any type the handedness allows).
 func weaponFamily(subclass int) []int {
 	if containsInt(launcherSubclasses, subclass) {
 		return launcherSubclasses
 	}
 	if subclass == weaponThrown {
-		return []int{weaponThrown}
+		return append([]int{weaponThrown}, launcherSubclasses...)
 	}
 	return nil
 }
