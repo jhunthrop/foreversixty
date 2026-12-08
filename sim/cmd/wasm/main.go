@@ -174,7 +174,7 @@ func simRun(_ js.Value, args []js.Value) any {
 		Sample:        adapter.Sample(engineRes),
 		Healing:       healing,
 		Tank:          tank,
-		RotationSHA:   request.RotationSHA(req.Spec),
+		RotationSHA:   request.RotationSHA(req.Spec, req.Character.Playstyle),
 	}, engineRes)
 	if err != nil {
 		return failJSON(req, err.Error())

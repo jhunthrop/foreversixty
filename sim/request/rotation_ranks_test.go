@@ -121,7 +121,7 @@ func TestRotationAtMaxLevelParsesTheEmbedDirectly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	got, err := rotation(hunterSpecForRankTests, "hunter", RaidPreset, "orc", api.MaxLevel)
+	got, err := rotation(hunterSpecForRankTests, hunterSpecForRankTests, "hunter", RaidPreset, "orc", api.MaxLevel)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -214,6 +214,12 @@ type CharacterSpec struct {
 	// without also picking up a melee weapon's own auto-swing DPS the
 	// real character could never use. A non-zero value is sent as is.
 	DistanceFromTarget float64 `json:"distance_from_target,omitempty"`
+	// Playstyle is one of the spec's playstyles (data/curated/specs.json
+	// "styles", e.g. hunter-survival's "melee" or "weave"). It picks the
+	// rotation: the style's variant (data/curated/apl/variants/<spec>.<style>.json)
+	// when it has one, else the spec's default. Empty is the default style;
+	// a style the spec does not list is refused (sim/request).
+	Playstyle string `json:"playstyle,omitempty"`
 }
 
 // CooldownSpec pins one cooldown's timings.

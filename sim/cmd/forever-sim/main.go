@@ -352,7 +352,7 @@ func Execute(req api.SimRequest, progress io.Writer) (api.SimResult, error) {
 	base.DurationMS = time.Since(start).Milliseconds()
 	base.Summary = sum
 	base.Sample = adapter.Sample(engineRes)
-	base.RotationSHA = request.RotationSHA(req.Spec)
+	base.RotationSHA = request.RotationSHA(req.Spec, req.Character.Playstyle)
 	return adapter.WithDetail(base, engineRes)
 }
 

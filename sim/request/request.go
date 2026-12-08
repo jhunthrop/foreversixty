@@ -225,7 +225,7 @@ func BuildWith(req api.SimRequest, opt Options) (*proto.RaidSimRequest, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := applySpec(player, req.Spec, ch.Class, preset, ch.Race, ch.Level); err != nil {
+	if err := applySpec(player, req.Spec, ch.Playstyle, ch.Class, preset, ch.Race, ch.Level); err != nil {
 		return nil, err
 	}
 
@@ -891,16 +891,20 @@ func tankWarriorOptions(p *proto.Player) {
 	}}
 }
 
-// applySpec attaches the spec's options and its default rotation,
-// rewritten to the character's own rank of every ranked spell it
-// casts. The engine cannot build an agent for a player carrying
-// neither.
-func applySpec(player *proto.Player, slug, class, preset, race string, level int) error {
+// applySpec attaches the spec's options and the playstyle's rotation (the
+// default one for an empty or default style, see rotationName), rewritten
+// to the character's own rank of every ranked spell it casts. The engine
+// cannot build an agent for a player carrying neither.
+func applySpec(player *proto.Player, slug, playstyle, class, preset, race string, level int) error {
 	apply, ok := specOptions[slug]
 	if !ok {
 		return fmt.Errorf("%w: %q; the specs this build carries are %v", ErrUnsupportedSpec, slug, supportedSpecs())
 	}
-	rot, err := rotation(slug, class, preset, race, level)
+	name, err := rotationName(slug, playstyle)
+	if err != nil {
+		return err
+	}
+	rot, err := rotation(name, slug, class, preset, race, level)
 	if err != nil {
 		return err
 	}
@@ -931,13 +935,18 @@ func assumeRaidBleed(player *proto.Player, preset string) {
 // rotations apart, short enough to print.
 const rotationSHALength = 12
 
-// RotationSHA names the rotation a run of spec uses: the first 12 hex of the
-// sha256 over its embedded APL, which is the rotation block of
-// data/curated/apl/<spec>.json as `make apl-sync` wrote it. Rank rewrites for a
-// level below the cap are left out, because the rotation a player reads is the
-// authored one. Empty for a spec with no embedded rotation.
-func RotationSHA(spec string) string {
-	b, err := aplFS.ReadFile("apl/" + spec + ".apl.json")
+// RotationSHA names the rotation a run of spec in playstyle uses (rotationName):
+// the first 12 hex of the sha256 over its embedded APL, which is the rotation
+// block of data/curated/apl/<spec>.json (or the style's variant) as `make
+// apl-sync` wrote it. Rank rewrites for a level below the cap are left out,
+// because the rotation a player reads is the authored one. Empty for a spec
+// with no embedded rotation or a playstyle the spec does not list.
+func RotationSHA(spec, playstyle string) string {
+	name, err := rotationName(spec, playstyle)
+	if err != nil {
+		return ""
+	}
+	b, err := aplFS.ReadFile(aplPath(name))
 	if err != nil {
 		return ""
 	}
@@ -945,12 +954,12 @@ func RotationSHA(spec string) string {
 	return hex.EncodeToString(sum[:])[:rotationSHALength]
 }
 
-// rotation parses one embedded APL, rewritten to level's ranks under
-// preset's rank choices for race (see rewriteRotationRanks). It is parsed
-// per build rather than cached, so no two requests ever share a mutable
-// rotation.
-func rotation(name, class, preset, race string, level int) (*proto.APLRotation, error) {
-	b, err := aplFS.ReadFile("apl/" + name + ".apl.json")
+// rotation parses the embedded APL name (spec's default or one of its
+// playstyle variants), rewritten to level's ranks under spec's rank choices
+// for preset and race (see rewriteRotationRanks). It is parsed per build
+// rather than cached, so no two requests ever share a mutable rotation.
+func rotation(name, spec, class, preset, race string, level int) (*proto.APLRotation, error) {
+	b, err := aplFS.ReadFile(aplPath(name))
 	if err != nil {
 		return nil, fmt.Errorf("request: no embedded APL for %q: %w", name, err)
 	}
@@ -958,7 +967,7 @@ func rotation(name, class, preset, race string, level int) (*proto.APLRotation, 
 	// already carries: with no rank choice for the preset there, skipping
 	// the rewrite is both an optimization and the guarantee that a
 	// level-MaxLevel rotation is byte-for-byte what it always was.
-	choices := specRankChoices(name, preset, race)
+	choices := specRankChoices(spec, preset, race)
 	if level < api.MaxLevel || len(choices) > 0 {
 		b, err = rewriteRotationRanks(b, class, level, choices)
 		if err != nil {

@@ -22,7 +22,7 @@ func TestTheRaidFightAssumesAnotherPlayersBleed(t *testing.T) {
 		{"druid-feral-bear", BarePreset, false},
 	} {
 		player := &proto.Player{Class: proto.Class_ClassDruid, Race: proto.Race_RaceTauren, Level: 60}
-		if err := applySpec(player, tc.spec, "druid", tc.preset, "tauren", 60); err != nil {
+		if err := applySpec(player, tc.spec, "", "druid", tc.preset, "tauren", 60); err != nil {
 			t.Fatal(err)
 		}
 		var got bool
