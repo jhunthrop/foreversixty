@@ -1,8 +1,8 @@
 {
   "spec": "rogue-combat",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:25:59Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:05:19Z",
   "bands": [
     {
       "spec": "rogue-combat",
@@ -1174,8 +1174,8 @@
         "off_hand: Assassin's Blade",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 6.194513351,
-      "verify_run_seconds": 16.765147593000002,
+      "weights_run_seconds": 4.220061029,
+      "verify_run_seconds": 11.320155257,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2433,8 +2433,8 @@
         "off_hand: Assassin's Blade",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 6.194513351,
-      "verify_run_seconds": 15.760421372,
+      "weights_run_seconds": 4.220061029,
+      "verify_run_seconds": 10.581374117,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3806,8 +3806,8 @@
         "off_hand: Claw of the Shadowmancer",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 6.591483642,
-      "verify_run_seconds": 12.218576976,
+      "weights_run_seconds": 4.503361704,
+      "verify_run_seconds": 8.342323102,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5179,8 +5179,8 @@
         "off_hand: Claw of the Shadowmancer",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 6.591483642,
-      "verify_run_seconds": 13.328114036,
+      "weights_run_seconds": 4.503361704,
+      "verify_run_seconds": 9.215059829000001,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6579,8 +6579,8 @@
         "off_hand: Black Menace",
         "ranged: The Silencer"
       ],
-      "weights_run_seconds": 7.12176324,
-      "verify_run_seconds": 27.628609311,
+      "weights_run_seconds": 4.848128216,
+      "verify_run_seconds": 18.392678157,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7972,8 +7972,8 @@
         "off_hand: Coldrage Dagger",
         "ranged: The Silencer"
       ],
-      "weights_run_seconds": 7.12176324,
-      "verify_run_seconds": 27.929109886,
+      "weights_run_seconds": 4.848128216,
+      "verify_run_seconds": 19.120062265999998,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9499,8 +9499,8 @@
         "off_hand: Julie's Dagger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.842980133,
-      "verify_run_seconds": 22.059725744,
+      "weights_run_seconds": 4.707667624,
+      "verify_run_seconds": 15.957252108999999,
       "coverage": {
         "back": {
           "eligible": 332,
@@ -11085,8 +11085,8 @@
         "off_hand: Julie's Dagger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.842980133,
-      "verify_run_seconds": 22.467918124,
+      "weights_run_seconds": 4.707667624,
+      "verify_run_seconds": 15.788023266,
       "coverage": {
         "back": {
           "eligible": 337,
@@ -12835,8 +12835,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Riphook"
       ],
-      "weights_run_seconds": 7.988681516,
-      "verify_run_seconds": 78.205384356,
+      "weights_run_seconds": 5.614823107,
+      "verify_run_seconds": 57.167241888999996,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -14604,8 +14604,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Riphook"
       ],
-      "weights_run_seconds": 7.988681516,
-      "verify_run_seconds": 77.648900583,
+      "weights_run_seconds": 5.614823107,
+      "verify_run_seconds": 57.014283962,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -16344,8 +16344,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Riphook"
       ],
-      "weights_run_seconds": 8.546358681,
-      "verify_run_seconds": 95.250585145,
+      "weights_run_seconds": 5.647818717,
+      "verify_run_seconds": 69.035485991,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -18127,8 +18127,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Riphook"
       ],
-      "weights_run_seconds": 8.546358681,
-      "verify_run_seconds": 94.244999529,
+      "weights_run_seconds": 5.647818717,
+      "verify_run_seconds": 68.490440653,
       "coverage": {
         "back": {
           "eligible": 474,

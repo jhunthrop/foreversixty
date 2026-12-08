@@ -1,8 +1,8 @@
 {
   "spec": "rogue-assassination",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:18:41Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:00:12Z",
   "bands": [
     {
       "spec": "rogue-assassination",
@@ -1174,8 +1174,8 @@
         "off_hand: Blackfang",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 7.721159902,
-      "verify_run_seconds": 29.95776455,
+      "weights_run_seconds": 5.129663637,
+      "verify_run_seconds": 21.111426699,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2433,8 +2433,8 @@
         "off_hand: Blackfang",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 7.721159902,
-      "verify_run_seconds": 28.331649986000002,
+      "weights_run_seconds": 5.129663637,
+      "verify_run_seconds": 19.804143947,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3832,8 +3832,8 @@
         "off_hand: Claw of the Shadowmancer",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 7.598186379,
-      "verify_run_seconds": 17.70310355,
+      "weights_run_seconds": 5.182225776,
+      "verify_run_seconds": 12.136537381,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5206,8 +5206,8 @@
         "off_hand: Claw of the Shadowmancer",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 7.598186379,
-      "verify_run_seconds": 17.808265995,
+      "weights_run_seconds": 5.182225776,
+      "verify_run_seconds": 12.33372669,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6607,8 +6607,8 @@
         "off_hand: Black Menace",
         "ranged: The Silencer"
       ],
-      "weights_run_seconds": 7.7784296600000005,
-      "verify_run_seconds": 15.517448281,
+      "weights_run_seconds": 5.260395731,
+      "verify_run_seconds": 10.29368546,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8001,8 +8001,8 @@
         "off_hand: Coldrage Dagger",
         "ranged: The Silencer"
       ],
-      "weights_run_seconds": 7.7784296600000005,
-      "verify_run_seconds": 15.997948806,
+      "weights_run_seconds": 5.260395731,
+      "verify_run_seconds": 10.575160834,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9541,8 +9541,8 @@
         "off_hand: Julie's Dagger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 7.828403756,
-      "verify_run_seconds": 34.676350725,
+      "weights_run_seconds": 5.277949848,
+      "verify_run_seconds": 23.52626578,
       "coverage": {
         "back": {
           "eligible": 332,
@@ -11128,8 +11128,8 @@
         "off_hand: Julie's Dagger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 7.828403756,
-      "verify_run_seconds": 30.504265327,
+      "weights_run_seconds": 5.277949848,
+      "verify_run_seconds": 20.547378882,
       "coverage": {
         "back": {
           "eligible": 337,
@@ -12873,8 +12873,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Riphook"
       ],
-      "weights_run_seconds": 8.071782444,
-      "verify_run_seconds": 78.038376628,
+      "weights_run_seconds": 5.356982394,
+      "verify_run_seconds": 53.92426473,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -14564,8 +14564,8 @@
         "off_hand: Heartseeker",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 8.071782444,
-      "verify_run_seconds": 89.30393064600001,
+      "weights_run_seconds": 5.356982394,
+      "verify_run_seconds": 61.868271937,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -16339,8 +16339,8 @@
         "main_hand: Felstriker",
         "off_hand: Heartseeker"
       ],
-      "weights_run_seconds": 8.727024314,
-      "verify_run_seconds": 88.210042923,
+      "weights_run_seconds": 5.730819316,
+      "verify_run_seconds": 62.475451309,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -18119,8 +18119,8 @@
         "off_hand: Heartseeker",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 8.727024314,
-      "verify_run_seconds": 89.53740982,
+      "weights_run_seconds": 5.730819316,
+      "verify_run_seconds": 61.878655773,
       "coverage": {
         "back": {
           "eligible": 474,
