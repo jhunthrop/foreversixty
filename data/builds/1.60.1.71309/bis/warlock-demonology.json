@@ -1,8 +1,8 @@
 {
   "spec": "warlock-demonology",
   "build": "1.60.1.71309",
-  "engine_version": "a28617d1f",
-  "generated_at": "2026-12-07T23:41:45Z",
+  "engine_version": "aa5032ea9",
+  "generated_at": "2026-12-08T02:18:15Z",
   "bands": [
     {
       "spec": "warlock-demonology",
@@ -1183,8 +1183,8 @@
         "off_hand: Dwarven Tome",
         "ranged: Sizzle Stick"
       ],
-      "weights_run_seconds": 4.060695096,
-      "verify_run_seconds": 3.482453469,
+      "weights_run_seconds": 5.178235656,
+      "verify_run_seconds": 4.543353907,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2472,8 +2472,8 @@
         "off_hand: Antipodean Rod",
         "ranged: Sizzle Stick"
       ],
-      "weights_run_seconds": 4.060695096,
-      "verify_run_seconds": 3.688143264,
+      "weights_run_seconds": 5.178235656,
+      "verify_run_seconds": 4.895563953,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3870,8 +3870,8 @@
         "off_hand: Orb of Soran'ruk",
         "ranged: Thunderwood"
       ],
-      "weights_run_seconds": 4.044710786,
-      "verify_run_seconds": 3.788817511,
+      "weights_run_seconds": 5.191218988,
+      "verify_run_seconds": 5.2302428679999995,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5260,8 +5260,8 @@
         "off_hand: Orb of Soran'ruk",
         "ranged: Thunderwood"
       ],
-      "weights_run_seconds": 4.044710786,
-      "verify_run_seconds": 4.059751521,
+      "weights_run_seconds": 5.191218988,
+      "verify_run_seconds": 5.390126635,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6652,8 +6652,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Twisted Nether Wand"
       ],
-      "weights_run_seconds": 4.294143612,
-      "verify_run_seconds": 8.358955169,
+      "weights_run_seconds": 5.278220957,
+      "verify_run_seconds": 10.877533468,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8013,8 +8013,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Twisted Nether Wand"
       ],
-      "weights_run_seconds": 4.294143612,
-      "verify_run_seconds": 6.768117918,
+      "weights_run_seconds": 5.278220957,
+      "verify_run_seconds": 9.330996377,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9698,8 +9698,8 @@
         "off_hand: Orb of the Forgotten Seer",
         "ranged: Lesser Eternal Wand"
       ],
-      "weights_run_seconds": 4.251746718,
-      "verify_run_seconds": 7.0233928510000005,
+      "weights_run_seconds": 5.36084735,
+      "verify_run_seconds": 8.928747479,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11394,8 +11394,8 @@
         "off_hand: Orb of the Forgotten Seer",
         "ranged: Lesser Eternal Wand"
       ],
-      "weights_run_seconds": 4.251746718,
-      "verify_run_seconds": 6.203939083000001,
+      "weights_run_seconds": 5.36084735,
+      "verify_run_seconds": 8.478925128,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13148,8 +13148,8 @@
         "off_hand: Therazane's Touch",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 4.201972068,
-      "verify_run_seconds": 25.254502206,
+      "weights_run_seconds": 5.534442717,
+      "verify_run_seconds": 31.404642433,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14858,8 +14858,8 @@
         "off_hand: Therazane's Touch",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 4.201972068,
-      "verify_run_seconds": 26.533903888,
+      "weights_run_seconds": 5.534442717,
+      "verify_run_seconds": 32.478261769999996,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16517,8 +16517,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 4.649040944,
-      "verify_run_seconds": 32.233816446,
+      "weights_run_seconds": 6.058593117,
+      "verify_run_seconds": 40.33028902,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18214,8 +18214,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 4.649040944,
-      "verify_run_seconds": 32.138347747,
+      "weights_run_seconds": 6.058593117,
+      "verify_run_seconds": 41.120490117,
       "coverage": {
         "back": {
           "eligible": 473,
