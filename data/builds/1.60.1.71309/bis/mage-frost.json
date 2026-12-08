@@ -1,8 +1,8 @@
 {
   "spec": "mage-frost",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T02:18:48Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:02:50Z",
   "bands": [
     {
       "spec": "mage-frost",
@@ -1206,8 +1206,8 @@
         "off_hand: Antipodean Rod",
         "ranged: Cookie's Stirring Rod"
       ],
-      "weights_run_seconds": 2.26941413,
-      "verify_run_seconds": 1.959894215,
+      "weights_run_seconds": 2.335512299,
+      "verify_run_seconds": 2.168101891,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2514,8 +2514,8 @@
         "off_hand: Antipodean Rod",
         "ranged: Cookie's Stirring Rod"
       ],
-      "weights_run_seconds": 2.26941413,
-      "verify_run_seconds": 2.981494374,
+      "weights_run_seconds": 2.335512299,
+      "verify_run_seconds": 2.902750384,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3892,8 +3892,8 @@
         "off_hand: Orb of Mystic Insight",
         "ranged: Thunderwood"
       ],
-      "weights_run_seconds": 2.192943682,
-      "verify_run_seconds": 2.457867004,
+      "weights_run_seconds": 2.2929372,
+      "verify_run_seconds": 2.348777641,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5267,8 +5267,8 @@
         "off_hand: Orb of Mystic Insight",
         "ranged: Greater Mystic Wand"
       ],
-      "weights_run_seconds": 2.192943682,
-      "verify_run_seconds": 2.559964376,
+      "weights_run_seconds": 2.2929372,
+      "verify_run_seconds": 2.7940133879999998,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6711,8 +6711,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Icefury Wand"
       ],
-      "weights_run_seconds": 2.395647237,
-      "verify_run_seconds": 3.2542400110000003,
+      "weights_run_seconds": 2.514922462,
+      "verify_run_seconds": 3.258693851,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8133,8 +8133,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Icefury Wand"
       ],
-      "weights_run_seconds": 2.395647237,
-      "verify_run_seconds": 3.35407316,
+      "weights_run_seconds": 2.514922462,
+      "verify_run_seconds": 3.298128317,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9772,8 +9772,8 @@
         "off_hand: Celestial Orb",
         "ranged: Freezing Shard"
       ],
-      "weights_run_seconds": 2.43925093,
-      "verify_run_seconds": 6.371177588,
+      "weights_run_seconds": 2.526860883,
+      "verify_run_seconds": 6.424439872,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11486,8 +11486,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Celestial Orb"
       ],
-      "weights_run_seconds": 2.43925093,
-      "verify_run_seconds": 6.4999891949999995,
+      "weights_run_seconds": 2.526860883,
+      "verify_run_seconds": 6.80937905,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13262,8 +13262,8 @@
         "off_hand: Therazane's Touch",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 2.787098631,
-      "verify_run_seconds": 22.747407418,
+      "weights_run_seconds": 2.770200612,
+      "verify_run_seconds": 23.34118544,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -15019,8 +15019,8 @@
         "off_hand: Therazane's Touch",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 2.787098631,
-      "verify_run_seconds": 23.425009953,
+      "weights_run_seconds": 2.770200612,
+      "verify_run_seconds": 23.960506113,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16692,8 +16692,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Wand of Biting Cold"
       ],
-      "weights_run_seconds": 2.96378859,
-      "verify_run_seconds": 23.576915462,
+      "weights_run_seconds": 3.040142125,
+      "verify_run_seconds": 24.699603263,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18365,8 +18365,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Wand of Biting Cold"
       ],
-      "weights_run_seconds": 2.96378859,
-      "verify_run_seconds": 23.35869557,
+      "weights_run_seconds": 3.040142125,
+      "verify_run_seconds": 24.494417971,
       "coverage": {
         "back": {
           "eligible": 473,
