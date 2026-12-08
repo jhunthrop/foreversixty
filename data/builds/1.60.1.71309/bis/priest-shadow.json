@@ -1,8 +1,8 @@
 {
   "spec": "priest-shadow",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T04:08:19Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T20:38:29Z",
   "bands": [
     {
       "spec": "priest-shadow",
@@ -1163,8 +1163,8 @@
         "main_hand: Staff of the Blessed Seer",
         "ranged: Skycaller"
       ],
-      "weights_run_seconds": 3.2611964860000002,
-      "verify_run_seconds": 3.169671207,
+      "weights_run_seconds": 2.427970593,
+      "verify_run_seconds": 2.441682671,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2414,8 +2414,8 @@
         "main_hand: Staff of the Blessed Seer",
         "ranged: Skycaller"
       ],
-      "weights_run_seconds": 3.2611964860000002,
-      "verify_run_seconds": 2.871273263,
+      "weights_run_seconds": 2.427970593,
+      "verify_run_seconds": 2.226236959,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3808,8 +3808,8 @@
         "off_hand: Orb of Mystic Insight",
         "ranged: Starfaller"
       ],
-      "weights_run_seconds": 3.182596513,
-      "verify_run_seconds": 5.332732683000001,
+      "weights_run_seconds": 2.476861587,
+      "verify_run_seconds": 3.925518303,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5234,8 +5234,8 @@
         "off_hand: Orb of Mystic Insight",
         "ranged: Starfaller"
       ],
-      "weights_run_seconds": 3.182596513,
-      "verify_run_seconds": 4.981175584000001,
+      "weights_run_seconds": 2.476861587,
+      "verify_run_seconds": 3.703494123,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6661,8 +6661,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Jaina's Firestarter"
       ],
-      "weights_run_seconds": 3.285567447,
-      "verify_run_seconds": 3.497271682,
+      "weights_run_seconds": 2.629463751,
+      "verify_run_seconds": 2.872968033,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8059,8 +8059,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Jaina's Firestarter"
       ],
-      "weights_run_seconds": 3.285567447,
-      "verify_run_seconds": 4.213165793,
+      "weights_run_seconds": 2.629463751,
+      "verify_run_seconds": 3.472907759,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9748,8 +9748,8 @@
         "trinket2: Enriched Seal",
         "ranged: Woestave"
       ],
-      "weights_run_seconds": 3.157014251,
-      "verify_run_seconds": 6.508717837,
+      "weights_run_seconds": 2.39397025,
+      "verify_run_seconds": 4.944304547,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11472,8 +11472,8 @@
         "off_hand: Truesilver Conduit",
         "ranged: Woestave"
       ],
-      "weights_run_seconds": 3.157014251,
-      "verify_run_seconds": 6.690124946999999,
+      "weights_run_seconds": 2.39397025,
+      "verify_run_seconds": 5.087497324,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13278,8 +13278,8 @@
         "off_hand: Book of the Dead",
         "ranged: Oblivion's Touch"
       ],
-      "weights_run_seconds": 3.36410406,
-      "verify_run_seconds": 32.694550844,
+      "weights_run_seconds": 2.488947824,
+      "verify_run_seconds": 25.913965267,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -15062,8 +15062,8 @@
         "off_hand: Book of the Dead",
         "ranged: Oblivion's Touch"
       ],
-      "weights_run_seconds": 3.36410406,
-      "verify_run_seconds": 29.715898523,
+      "weights_run_seconds": 2.488947824,
+      "verify_run_seconds": 23.519303523,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16756,8 +16756,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 3.630246015,
-      "verify_run_seconds": 30.600318091,
+      "weights_run_seconds": 2.709271811,
+      "verify_run_seconds": 24.646109701,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18420,8 +18420,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 3.630246015,
-      "verify_run_seconds": 30.03204458,
+      "weights_run_seconds": 2.709271811,
+      "verify_run_seconds": 24.375692966000003,
       "coverage": {
         "back": {
           "eligible": 473,

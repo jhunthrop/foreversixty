@@ -1,8 +1,8 @@
 {
   "spec": "priest-holy",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T04:05:42Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T20:36:26Z",
   "bands": [
     {
       "spec": "priest-holy",
@@ -1139,8 +1139,8 @@
         "main_hand: Staff of Westfall",
         "ranged: Sable Wand"
       ],
-      "weights_run_seconds": 26.312333339,
-      "verify_run_seconds": 150.752280494,
+      "weights_run_seconds": 22.244939687,
+      "verify_run_seconds": 132.48409484,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2385,8 +2385,8 @@
         "main_hand: Living Root",
         "ranged: Sizzle Stick"
       ],
-      "weights_run_seconds": 26.312333339,
-      "verify_run_seconds": 139.45710902599998,
+      "weights_run_seconds": 22.244939687,
+      "verify_run_seconds": 121.450711182,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3795,8 +3795,8 @@
         "off_hand: Orb of Mystic Insight",
         "ranged: Thunderwood"
       ],
-      "weights_run_seconds": 25.812008518,
-      "verify_run_seconds": 167.131856776,
+      "weights_run_seconds": 22.494483827,
+      "verify_run_seconds": 149.288067671,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5179,8 +5179,8 @@
         "off_hand: Orb of Mystic Insight",
         "ranged: Wand of Mana Concentration"
       ],
-      "weights_run_seconds": 25.812008518,
-      "verify_run_seconds": 161.076171671,
+      "weights_run_seconds": 22.494483827,
+      "verify_run_seconds": 144.13933081200003,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6648,8 +6648,8 @@
         "off_hand: Orb of Lorica",
         "ranged: Captain Rackmore's Tiller"
       ],
-      "weights_run_seconds": 114.793627325,
-      "verify_run_seconds": 262.656500028,
+      "weights_run_seconds": 98.399848707,
+      "verify_run_seconds": 229.08463615199997,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8095,8 +8095,8 @@
         "off_hand: Beacon of Hope",
         "ranged: Captain Rackmore's Tiller"
       ],
-      "weights_run_seconds": 114.793627325,
-      "verify_run_seconds": 254.23466862599997,
+      "weights_run_seconds": 98.399848707,
+      "verify_run_seconds": 222.37995259800002,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9720,8 +9720,8 @@
         "main_hand: Glowing Brightwood Staff",
         "ranged: Cairnstone Sliver"
       ],
-      "weights_run_seconds": 43.345097046,
-      "verify_run_seconds": 384.398312572,
+      "weights_run_seconds": 36.142910557,
+      "verify_run_seconds": 339.451643875,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11361,8 +11361,8 @@
         "main_hand: Glowing Brightwood Staff",
         "ranged: Charged Lightning Rod"
       ],
-      "weights_run_seconds": 43.345097046,
-      "verify_run_seconds": 349.61581265499996,
+      "weights_run_seconds": 36.142910557,
+      "verify_run_seconds": 310.293582081,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13111,8 +13111,8 @@
         "main_hand: Redemption",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 40.532381514,
-      "verify_run_seconds": 992.539674698,
+      "weights_run_seconds": 35.001769853,
+      "verify_run_seconds": 869.974726869,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14840,8 +14840,8 @@
         "main_hand: Redemption",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 40.532381514,
-      "verify_run_seconds": 981.591011751,
+      "weights_run_seconds": 35.001769853,
+      "verify_run_seconds": 858.967991525,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16604,8 +16604,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 25.230653166,
-      "verify_run_seconds": 500.055961291,
+      "weights_run_seconds": 21.36832155,
+      "verify_run_seconds": 430.406463093,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18337,8 +18337,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 25.230653166,
-      "verify_run_seconds": 502.44312354000004,
+      "weights_run_seconds": 21.36832155,
+      "verify_run_seconds": 431.211819574,
       "coverage": {
         "back": {
           "eligible": 473,
