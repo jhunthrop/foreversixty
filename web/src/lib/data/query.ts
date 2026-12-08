@@ -67,8 +67,26 @@ const STORAGE_PREFIX = 'fs.q.';
 const MAX_PERSISTED_ENTRIES = 64;
 const MAX_PERSISTED_BYTES = 256 * 1024;
 
-const store = new Map<string, Entry<unknown>>();
-const subscribers = new Map<string, Set<(state: QueryState<unknown>) => void>>();
+interface SharedCache {
+  store: Map<string, Entry<unknown>>;
+  subscribers: Map<string, Set<(state: QueryState<unknown>) => void>>;
+}
+
+/**
+ * The page's one cache, on `globalThis` rather than in this module: the standalone island
+ * bundles (sim-island.js, report-island.js, built by their own Vite configs) each carry their own
+ * copy of this module beside the Astro islands' copy, and with a module-level Map each copy asked
+ * the network for the same key (/sim read `/v1/me` twice, once per bundle). Every copy now
+ * dedupes, caches and notifies through the same two maps.
+ */
+export const QUERY_CACHE_GLOBAL = '__fsQueryCache';
+function sharedCache(): SharedCache {
+  const holder = globalThis as typeof globalThis & { [QUERY_CACHE_GLOBAL]?: SharedCache };
+  holder[QUERY_CACHE_GLOBAL] ??= { store: new Map(), subscribers: new Map() };
+  return holder[QUERY_CACHE_GLOBAL];
+}
+
+const { store, subscribers } = sharedCache();
 
 function hashKey(key: string): string {
   let h = 0x811c9dc5;

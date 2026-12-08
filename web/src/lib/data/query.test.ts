@@ -1,7 +1,21 @@
 // web/src/lib/data/query.test.ts
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetPrivate, invalidate, query, sessionHinted, setQueryData, subscribe } from './query';
+import {
+  QUERY_CACHE_GLOBAL,
+  forgetPrivate,
+  invalidate,
+  query,
+  sessionHinted,
+  setQueryData,
+  subscribe,
+} from './query';
+
+/** The next page load: the modules evaluate again and the page's in-memory cache is gone. */
+function newPage(): void {
+  vi.resetModules();
+  delete (globalThis as Record<string, unknown>)[QUERY_CACHE_GLOBAL];
+}
 
 function memoryStorage(): Storage {
   const map = new Map<string, string>();
@@ -49,7 +63,7 @@ describe('query()', () => {
 
   it('serves a stored answer instantly and revalidates it once in the background', async () => {
     await query('k2', () => Promise.resolve({ n: 1 }), { scope: 'public', ttlMs: 60_000 });
-    vi.resetModules();
+    newPage();
     const fresh = await import('./query'); // a new page: the entry comes from storage
     let call = 1;
     const load = vi.fn().mockImplementation(() => Promise.resolve({ n: ++call }));
@@ -74,7 +88,7 @@ describe('query()', () => {
 
   it('a revalidation answering the same data keeps the same reference and tells nobody', async () => {
     await query('k2c', () => Promise.resolve({ n: 1, list: [1, 2] }), { scope: 'public', ttlMs: 60_000 });
-    vi.resetModules();
+    newPage();
     const fresh = await import('./query');
     const before = await fresh.query('k2c', () => Promise.resolve({ n: 1, list: [1, 2] }), {
       scope: 'public',
@@ -91,7 +105,7 @@ describe('query()', () => {
 
   it('a revalidation answering different data notifies with the new value', async () => {
     await query('k2d', () => Promise.resolve({ n: 1 }), { scope: 'public', ttlMs: 60_000 });
-    vi.resetModules();
+    newPage();
     const fresh = await import('./query');
     await fresh.query('k2d', () => Promise.resolve({ n: 2 }), { scope: 'public', ttlMs: 60_000 });
     const seen: unknown[] = [];
@@ -133,7 +147,7 @@ describe('query()', () => {
   it('persists a public entry and hydrates a fresh module instance from it', async () => {
     const load = vi.fn().mockResolvedValue({ n: 7 });
     await query('k6', load, { scope: 'public', ttlMs: 60_000 });
-    vi.resetModules();
+    newPage();
     const fresh = await import('./query');
     const load2 = vi.fn().mockResolvedValue({ n: 999 });
     const result = await fresh.query('k6', load2, { scope: 'public', ttlMs: 60_000 });
@@ -146,7 +160,7 @@ describe('query()', () => {
     const load = vi.fn().mockResolvedValue({ n: 3 });
     await query('k7', load, { scope: 'private', ttlMs: 60_000 });
     document.cookie = 'fs_csrf=; Max-Age=0; path=/';
-    vi.resetModules();
+    newPage();
     const fresh = await import('./query');
     const load2 = vi.fn().mockResolvedValue({ n: 4 });
     const result = await fresh.query('k7', load2, { scope: 'private', ttlMs: 60_000 });
@@ -157,7 +171,7 @@ describe('query()', () => {
   it('drops a persisted entry on a version mismatch', async () => {
     const load = vi.fn().mockResolvedValue({ n: 1 });
     await query('k8', load, { scope: 'public', ttlMs: 60_000, version: 1 });
-    vi.resetModules();
+    newPage();
     const fresh = await import('./query');
     const load2 = vi.fn().mockResolvedValue({ n: 2 });
     const result = await fresh.query('k8', load2, { scope: 'public', ttlMs: 60_000, version: 2 });

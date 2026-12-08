@@ -663,6 +663,68 @@ async function pruneUnpublished({ webRoot, published }) {
   return removed;
 }
 
+/** src/data/generated/item-supersets.json, read by lib/planner/item-supersets.ts. */
+export const ITEM_SUPERSETS_FILE = 'item-supersets.json';
+
+/**
+ * The item ids of every class file a published build ships (public/data/<build>/items/*.json),
+ * by class slug. A build with no items directory reads as none.
+ * @param {string} buildDir public/data/<build>
+ * @returns {Promise<Map<string, Set<number>>>}
+ */
+async function itemIdsByClass(buildDir) {
+  const ids = new Map();
+  for (const file of await listJson(path.join(buildDir, 'items'))) {
+    const parsed = await readJson(file);
+    ids.set(path.basename(file, '.json'), new Set((parsed.items ?? []).map((item) => item.id)));
+  }
+  return ids;
+}
+
+/**
+ * For each other build, the classes whose items file the active build's covers id for id: a
+ * character stamped with that build reads the active build's file alone (one fetch, never two),
+ * and an item its old export wears is still named. A class the active build lacks, or whose file
+ * is missing any id of the old one, is left out, so its page keeps reading both files.
+ * @param {Map<string, Set<number>>} active the active build's item ids by class
+ * @param {Map<string, Map<string, Set<number>>>} others each other build's item ids by class
+ * @returns {Record<string, string[]>} build -> class slugs, sorted; builds with none left out
+ */
+export function itemSupersets(active, others) {
+  const builds = {};
+  for (const [build, byClass] of [...others].sort(([a], [b]) => a.localeCompare(b))) {
+    const covered = [...byClass]
+      .filter(([slug, ids]) => {
+        const current = active.get(slug);
+        return current !== undefined && [...ids].every((id) => current.has(id));
+      })
+      .map(([slug]) => slug)
+      .sort();
+    if (covered.length > 0) builds[build] = covered;
+  }
+  return builds;
+}
+
+/**
+ * Writes ITEM_SUPERSETS_FILE from the published item files: `{ active, builds }`.
+ * @param {{ webRoot: string, build: string, published: string[] }} options
+ */
+async function writeItemSupersets({ webRoot, build, published }) {
+  const publicData = path.join(webRoot, 'public/data');
+  const others = new Map();
+  for (const other of published.filter((name) => name !== build)) {
+    others.set(other, await itemIdsByClass(path.join(publicData, other)));
+  }
+  const builds = itemSupersets(await itemIdsByClass(path.join(publicData, build)), others);
+  const generatedDir = path.join(webRoot, 'src/data/generated');
+  await mkdir(generatedDir, { recursive: true });
+  await writeFile(
+    path.join(generatedDir, ITEM_SUPERSETS_FILE),
+    `${JSON.stringify({ active: build, builds })}\n`,
+    'utf8',
+  );
+}
+
 /**
  * @param {{
  *   repoRoot: string,
@@ -726,6 +788,7 @@ export async function syncData({
     );
   }
   const pruned = await pruneUnpublished({ webRoot, published });
+  await writeItemSupersets({ webRoot, build, published });
   if (pruned.length > 0) log.log(`sync-data: removed stale public/data/${pruned.join(', ')}`);
   const rootFiles = await publishRootFiles(webRoot);
   log.log(`sync-data: published ${rootFiles.map((name) => `/data/${name}`).join(', ')}`);

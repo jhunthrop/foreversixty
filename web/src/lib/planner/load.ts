@@ -3,6 +3,7 @@
 // per build id and a data swap never serves stale trees.
 import type { WeightsFile } from '../addon/score';
 import { query } from '../data/query';
+import { ITEM_SUPERSETS, currentItemsCover, type ItemSupersets } from './item-supersets';
 import type { ReferenceData } from './store.svelte';
 import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, TalentFile } from './types';
 
@@ -62,15 +63,18 @@ export async function loadItems(build: string, classSlug: string): Promise<ItemF
  * A character's items read against its own build, with the current build's rows for every id
  * that build lacks: an old export wearing an item added since (Quick Strike Ring 288927) is
  * named and iconed rather than shown as "Item 288927". The own build's row wins where both
- * have one. A build that ships no items file (404) reads the current build alone; any other
- * failure of either fetch rejects.
+ * have one. When the current build's file covers every id of the old one (`supersets`, the
+ * sync's table) the current file alone is read: nothing the export wears goes unnamed, and the
+ * page fetches one file instead of two. A build that ships no items file (404) reads the
+ * current build alone; any other failure of either fetch rejects.
  */
 export async function loadItemsWithCurrentFallback(
   build: string,
   currentBuild: string,
   classSlug: string,
+  supersets: ItemSupersets = ITEM_SUPERSETS,
 ): Promise<ItemFile> {
-  if (build === currentBuild) return loadItems(build, classSlug);
+  if (currentItemsCover(supersets, build, currentBuild, classSlug)) return loadItems(currentBuild, classSlug);
   const [own, current] = await Promise.all([
     loadOptional<ItemFile | null>(dataUrl(build, `items/${classSlug}.json`), null),
     loadItems(currentBuild, classSlug),

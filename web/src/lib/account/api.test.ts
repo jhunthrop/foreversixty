@@ -335,6 +335,18 @@ describe('listMyReports', () => {
 });
 
 describe('fetchMeOnce', () => {
+  it('asks the API once when two separately built bundles want the session (/sim and the header)', async () => {
+    const fetchMock = vi.fn<GlobalFetch>(async () => envelope(null, 401));
+    vi.stubGlobal('fetch', fetchMock);
+    // The sim island is its own Vite build with its own copy of these modules: a fresh module
+    // graph stands in for it. Signed out, nothing is persisted, so only the shared cache dedupes.
+    expect(await fetchMeOnce(API)).toBeNull();
+    vi.resetModules();
+    const otherBundle = await import('./api');
+    expect(await otherBundle.fetchMeOnce(API)).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('asks the API once however many islands want the session', async () => {
     const fetchMock = vi.fn<GlobalFetch>(async () => envelope(ME));
     vi.stubGlobal('fetch', fetchMock);

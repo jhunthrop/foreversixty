@@ -120,6 +120,47 @@ describe('loadItemsWithCurrentFallback', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  it('reads one file, the current one, when it covers every item the old build had', async () => {
+    stubFetch({
+      [`/data/${CURRENT}/items/hunter.json`]: {
+        build: CURRENT,
+        class_slug: 'hunter',
+        items: [row(1, 'Bow', 'b'), row(288927, 'Quick Strike Ring', 'r')],
+      },
+    });
+    const covered = { active: CURRENT, builds: { [OLD]: ['hunter'] } };
+    const file = await loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', covered);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(fetch).mock.calls[0]?.[0]).toBe(`/data/${CURRENT}/items/hunter.json`);
+    // Nothing the old export wears goes unnamed: the current file holds its ids.
+    expect(file.items.map((item) => item.id)).toEqual([1, 288927]);
+  });
+
+  it('still reads both files for a class the table does not cover, or a table for another build', async () => {
+    const files = {
+      [`/data/${OLD}/items/hunter.json`]: { build: OLD, class_slug: 'hunter', items: [row(7, 'Gone', 'g')] },
+      [`/data/${CURRENT}/items/hunter.json`]: {
+        build: CURRENT,
+        class_slug: 'hunter',
+        items: [row(1, 'Bow', 'b')],
+      },
+    };
+    stubFetch(files);
+    const file = await loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', {
+      active: CURRENT,
+      builds: { [OLD]: ['mage'] },
+    });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(file.items.map((item) => item.id)).toEqual([7, 1]);
+    invalidate('');
+    stubFetch(files);
+    await loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', {
+      active: 'older',
+      builds: { [OLD]: ['hunter'] },
+    });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
   it('rejects when the export build is broken rather than absent', async () => {
     stubFetch({ [`/data/${OLD}/items/hunter.json`]: {} }, 500);
     await expect(loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter')).rejects.toThrow(DATA_LOAD_FAILED);

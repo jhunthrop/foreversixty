@@ -3,7 +3,13 @@ import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { resolveDataSource, SYNC_ENTRIES, syncData, writeSimNames } from '../../../scripts/sync-data.mjs';
+import {
+  itemSupersets,
+  resolveDataSource,
+  SYNC_ENTRIES,
+  syncData,
+  writeSimNames,
+} from '../../../scripts/sync-data.mjs';
 
 const BUILD = '1.15.9.69722';
 const OTHER_BUILD = '1.16.0.70000';
@@ -511,5 +517,36 @@ describe('writeSimNames', () => {
     expect(table.item['14554']).toBe('Cloudkeeper Legplates');
     expect(table.spell['14554']).toBeUndefined();
     rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+describe('itemSupersets', () => {
+  const ids = (...values: number[]) => new Set(values);
+
+  it('lists, per older build, the classes whose ids the active build covers', () => {
+    const active = new Map([
+      ['hunter', ids(1, 2, 3)],
+      ['mage', ids(10)],
+    ]);
+    const others = new Map([
+      [
+        'b2',
+        new Map([
+          ['hunter', ids(1, 2)],
+          ['mage', ids(10, 11)],
+        ]),
+      ],
+      [
+        'b1',
+        new Map([
+          ['hunter', ids(3)],
+          ['rogue', ids(4)],
+        ]),
+      ],
+      ['b0', new Map([['mage', ids(12)]])],
+    ]);
+    // A class missing an id (mage on b2), or absent from the active build (rogue), is left out;
+    // a build with no covered class is left out whole.
+    expect(itemSupersets(active, others)).toEqual({ b1: ['hunter'], b2: ['hunter'] });
   });
 });
