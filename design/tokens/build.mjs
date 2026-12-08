@@ -275,11 +275,20 @@ export function webValue(t) {
   return { value: { ...t.value, ...rest }, phone: phone ?? t.ext.phone ?? {} };
 }
 
+/** The value the stylesheets (the web's and the companion's tokens.css) take: `platformValue.css`
+ *  where the book redesign (design/specs/2026-12-08-book-redesign.md) leads every other output,
+ *  else webValue(). The Go brand package and the addon keep webValue() until their lane moves the
+ *  value to `web`. */
+function styleValue(t) {
+  const css = t.ext.platformValue?.css;
+  return css === undefined ? webValue(t) : { value: css, phone: t.ext.phone ?? {} };
+}
+
 /** The custom properties a token defines: [name, value] pairs, aliases after. */
 function cssDeclarations(t, resolve) {
   const css = t.ext.css;
   if (!css) return [];
-  const { value, phone } = webValue(t);
+  const { value, phone } = styleValue(t);
   if (t.type === 'typography') {
     return [
       [css.fontSize, value.fontSize],
@@ -295,6 +304,9 @@ function cssDeclarations(t, resolve) {
 
 /** A token only the companion window reads (native: 'companion'): in its tokens.css, never the web's. */
 const isCompanionOnly = (t) => t.native === 'companion';
+/** A token the web has retired (retiredWeb: true, book spec 2.5) while another surface still reads
+ *  it: left out of the web's tokens.css only, until that surface's lane re-points it. */
+const isRetiredOnWeb = (t) => t.ext.retiredWeb === true;
 
 /** The declarations of every token the output carries (`keep` picks them), with their group and
  *  token comments. */
@@ -325,7 +337,7 @@ export function renderCss(model) {
       '',
     ),
     '@theme static {',
-    ...cssBody(model, (t) => !isCompanionOnly(t)),
+    ...cssBody(model, (t) => !isCompanionOnly(t) && !isRetiredOnWeb(t)),
   ];
   out.push('}', '');
   const wide = tokens.filter((t) => t.ext.wide && t.ext.css);

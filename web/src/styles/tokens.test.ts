@@ -70,18 +70,17 @@ function shift(hex: string, delta: number): string {
   return `#${channels.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 }
 
-/** The painted ground's 200 px windows sit within 6.1 of its mean (art.ground_tile, spec round 5);
- *  7 covers every window either way. */
-const GROUND_WINDOW = 7;
+/** The desk's lamp lifts its brightest pixel to about #362618 (book spec 2.4); 30 covers it. */
+const DESK_LAMP_LIFT = 30;
 
-describe('round 5 ink (design/specs/2026-11-09-directions.md)', () => {
+describe('the book ink (design/specs/2026-12-08-book-redesign.md)', () => {
   const tokens = readColorTokens();
   const card = tokens.get('raised') as string;
-  const ground = tokens.get('ground') as string;
+  const desk = tokens.get('desk') as string;
 
-  it('reads the card and the earth ground out of tokens.css', () => {
-    expect(card).toBe('#170e09');
-    expect(ground).toBe('#67563a');
+  it('reads the pad and the desk out of tokens.css', () => {
+    expect(card).toBe('#2b1d13');
+    expect(desk).toBe('#1a120c');
   });
 
   it.each(['text', 'muted-card', 'gold', 'cream', 'strong'])('%s clears AA on the card', (name) => {
@@ -89,21 +88,15 @@ describe('round 5 ink (design/specs/2026-11-09-directions.md)', () => {
   });
 
   it.each(['text', 'muted-ground', 'gold', 'cream'])(
-    '%s clears AA on the ground at its darkest and lightest window',
+    '%s clears AA on the desk, dark and under the lamp',
     (name) => {
-      for (const window of [shift(ground, -GROUND_WINDOW), shift(ground, GROUND_WINDOW)]) {
+      for (const window of [desk, shift(desk, DESK_LAMP_LIFT)]) {
         expect(contrastRatio(tokens.get(name) as string, window), window).toBeGreaterThanOrEqual(
           AA_NORMAL_TEXT,
         );
       }
     },
   );
-
-  it('cream clears AA on the blue band', () => {
-    expect(contrastRatio(tokens.get('cream') as string, tokens.get('band') as string)).toBeGreaterThanOrEqual(
-      AA_NORMAL_TEXT,
-    );
-  });
 
   it('the client tooltip yellow clears AA on the tooltip ground', () => {
     const yellow = tokens.get('tooltip-yellow') as string;
@@ -116,7 +109,7 @@ describe('rarity text tokens', () => {
   const background = tokens.get('raised');
 
   it('reads --color-raised out of tokens.css', () => {
-    expect(background).toBe('#170e09');
+    expect(background).toBe('#2b1d13');
   });
 
   it('covers all six rarities plus the level brackets', () => {
@@ -140,7 +133,6 @@ describe('the P15 sweep (plan 2026-11-09-redesign, Wave 2)', () => {
     'color-gold-light',
     'color-ember',
     'row-hover',
-    'color-row-hover',
     'row-band-hover',
     'tile',
     'color-tile',

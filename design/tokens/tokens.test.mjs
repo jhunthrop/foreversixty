@@ -55,6 +55,13 @@ describe('design tokens', () => {
     }
   });
 
+  it('leaves retiredWeb tokens out of the web output only', () => {
+    assert.ok(!generated.css.includes('--color-teal:'), 'web tokens.css still defines --color-teal');
+    assert.ok(generated.companion.includes('--color-teal:'), 'companion/ui/tokens.css lost --color-teal');
+    assert.match(generated.swift, /\bteal\b/);
+    assert.match(generated.lua, /\bteal\b/);
+  });
+
   it('names every group the spec lists', () => {
     const doc = JSON.parse(readFileSync(new URL('./tokens.json', import.meta.url), 'utf8'));
     const { tokens } = flatten(doc);

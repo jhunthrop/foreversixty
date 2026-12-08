@@ -8,10 +8,10 @@
      white lifts on it; text and muted are the card's (muted on the earth ground is
      --color-muted-ground, set by global.css). The apps keep the flat system's values until the
      mobile lane adopts the palette. */
-  --color-bg: #100a06;
-  --color-raised: #170e09;
-  --color-hover: #241b15;
-  --color-pressed: #2e241d;
+  --color-bg: #110a05;
+  --color-raised: #2b1d13;
+  --color-hover: #38291d;
+  --color-pressed: #1f150e;
   /* The one selected state's ground (owner 2026-11-09, design/reviews/2026-11-09-selected): on the
      web the accent tint under a selected row, cell or tab and the viewer's own row, with the accent
      bar or underline (elevation.selectedBar, selectedUnderline). Keyboard focus stays the gold
@@ -19,10 +19,10 @@
      palette. */
   --color-selected: rgba(0, 147, 178, 0.16);
   --color-line: #3d342d;
-  --color-line-soft: #2c241f;
-  --color-text: #e3dfd9;
+  --color-line-soft: rgba(0, 0, 0, 0.32);
+  --color-text: #efe9e0;
   --color-strong: #ffffff;
-  --color-muted: #8b8784;
+  --color-muted: #cfc5b6;
   --color-nav: #ffffff;
   --color-gold: #ffec71;
   --color-gold-hover: #f7b90a;
@@ -89,16 +89,23 @@
   --color-rarity-rare-text: #3d94f0;
   --color-rarity-epic-text: #b866f5;
 
+  /* Tier list grades, the quality ladder: S legendary, A epic, B rare, C uncommon, D poor
+     (text-safe variants). */
+  --color-tier-s: #d8b25a;
+  --color-tier-a: #c4c8cc;
+  --color-tier-b: #c38b55;
+  --color-tier-c: #9a948c;
+
   /* Round 5's Forever palette, web only for now (design/specs/2026-11-09-directions.md section 2: c
      computed from their page, s sampled). The mobile lane makes these native when the apps adopt
      the look. */
   /* s: the earth ground under the painted tile (lib/ui/assets.ts). */
   --color-ground: #67563a;
   /* Muted ink on the earth ground, AA on its lightest 200 px window (white at .5 there is 3.2:1). */
-  --color-muted-ground: #e2dcd3;
+  --color-muted-ground: #cfc5b6;
   /* Muted ink on a surface (white at .5 over the card, 5.3:1); global.css restores it on every
      surface over the ground. */
-  --color-muted-card: #8b8784;
+  --color-muted-card: #cfc5b6;
   /* s: the section band under the painted band. */
   --color-band: #054562;
   /* c: the floating nav bar. */
@@ -124,7 +131,7 @@
   /* c */
   --color-rule-warm: #82705b;
   /* The warm outer ring every panel wears. */
-  --color-panel-edge: rgba(130, 112, 91, 0.55);
+  --color-panel-edge: rgba(216, 178, 90, 0.42);
   /* The framed panel's cream inset line. */
   --color-frame-line: rgba(243, 238, 226, 0.42);
   /* c: a DPS gain. */
@@ -148,7 +155,7 @@
      overlay.css). Companion only until the web reads it. */
   --color-edge: #000000;
   /* c: their footer brown-black. */
-  --color-foot: #170e09;
+  --color-foot: #1a120c;
   /* The client tooltip ground (round 4: the client exactly). */
   --color-tooltip: #060914;
   /* The client tooltip edge. */
@@ -241,7 +248,7 @@
   --toc-w: 200px;
   /* Reading and form measures inside the column (.measure-* in global.css), content width. */
   --measure-form: 480px;
-  --measure-reading: 720px;
+  --measure-reading: 70ch;
   --measure-wide: 900px;
 
   /* The paperdoll cell and rank row. */
@@ -249,8 +256,8 @@
   --bar-h: 56px;
 
   /* The flat system's radii (spec P1, 3.4): the one Plate and overlays; segments, selects, fields. */
-  --radius-plate: 10px;
-  --radius-field: 6px;
+  --radius-plate: 9px;
+  --radius-field: 3px;
   --radius-icon: 3px;
   /* Fully round: a status dot, a spinner, a switch and its thumb. Companion only until the web
      reads it. */
@@ -264,9 +271,86 @@
      only until the web reads it. */
   --shadow-heading: 0 1px 2px rgba(0, 0, 0, 0.45);
   --row-band-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  /* The selected mark on a row, cell or list item: a 3 px accent bar on its left edge, over the
-     selected ground. */
-  --shadow-selected-bar: inset 3px 0 0 #0093b2;
-  /* The selected mark on a tab or segment: a 3 px accent rule along its bottom edge. */
-  --shadow-selected-underline: inset 0 -3px 0 #0093b2;
+
+  /* The desk, the dark view (spec 2.1). --desk-paint (web/src/styles/book.css) stacks lamp,
+     falloff, wash, tile and base. */
+  /* The desk base, painted first; replaces --color-ground. */
+  --color-desk: #1a120c;
+  --desk-wash: rgb(10 6 4 / .8);
+  --desk-tile-size: 384px;
+  /* The warm lamp from the top-left, no hotspot. */
+  --desk-lamp: radial-gradient(ellipse 70% 80% at 24% 0%, rgb(255 186 118 / .15), rgb(255 170 100 / .06) 45%, transparent 80%);
+  --desk-falloff: radial-gradient(ellipse 130% 120% at 35% 20%, transparent 50%, rgb(0 0 0 / .55) 100%);
+  /* The sheet's shadow on the desk. */
+  --paper-shade: drop-shadow(2px 3px 11px rgb(8 4 2 / .6));
+  /* Warm light past the shade; static, never animated. */
+  --paper-glow: drop-shadow(0 0 44px rgb(230 192 138 / .14));
+  /* The leather gutter under the tear. */
+  --tear-gutter: 16px;
+
+  /* Paper: the nav, the top bar and the phone menu (spec 2.2). */
+  --color-paper: #ebe1cb;
+  --color-paper-fringe: #f7f1e3;
+  /* Ink on paper (13.34:1); replaces --color-nav. */
+  --color-ink: #24180e;
+  /* 6.44:1 on paper. */
+  --color-ink-muted: #5e4a36;
+  --color-ink-rule: rgb(70 48 26 / .24);
+  --color-ink-hover: rgb(90 60 25 / .08);
+  /* The search fill. */
+  --color-ink-field: rgb(90 60 25 / .07);
+  --color-ink-field-edge: rgb(70 48 26 / .38);
+  --shadow-ink-field: inset 0 1px 2px rgb(60 40 20 / .28);
+  /* Oxblood text on paper (7.75:1). */
+  --color-on-paper-oxblood: #7b2219;
+
+  /* The leather pads (spec 2.3). */
+  --panel-tile-size: 384px;
+  /* The top light; no class-coloured text within 32 px of it. */
+  --panel-lit: linear-gradient(rgb(255 226 184 / .1), transparent 44px);
+  /* The pad's 1 px border. */
+  --color-panel-ink: #050302;
+  /* Hairline, top highlight, rolled bottom, cast shadow. */
+  --shadow-panel: inset 0 0 0 1px rgb(216 178 90 / .42), inset 0 2px 0 rgb(255 230 190 / .1), inset 0 -2px 3px rgb(0 0 0 / .4), 0 1px 1px rgb(0 0 0 / .85), 0 4px 7px rgb(0 0 0 / .6), 0 12px 22px rgb(0 0 0 / .5);
+  --color-groove: rgb(0 0 0 / .55);
+  --color-groove-hi: rgb(255 226 180 / .16);
+  --color-row-rule-hi: rgb(255 226 180 / .045);
+  --color-row-even: rgb(255 226 180 / .022);
+  /* Changed from the sheet's .06 so shaman holds 4.5:1 (spec 2.4). */
+  --color-row-hover: rgb(255 226 180 / .025);
+
+  /* Text, controls and marks on leather (spec 2.4). */
+  --color-label: #d0c5b4;
+  --color-gap: #d8cebf;
+  --color-figure: #fffaf0;
+  --color-gilt: #d8b25a;
+  /* The oxblood primary; replaces --color-teal. */
+  --color-primary: #9e2a1e;
+  --color-primary-edge: #5e1710;
+  --color-primary-text: #f7eedb;
+  --color-primary-hover: #b0321f;
+  --color-primary-pressed: #7c2017;
+  /* The gilt secondary; replaces --color-blue. */
+  --color-secondary: rgb(0 0 0 / .18);
+  --color-secondary-edge: rgb(216 178 90 / .55);
+  --color-secondary-hover: rgb(255 226 180 / .06);
+  /* The desk's "you are here": tab and faction underline, a marked row; replaces --color-accent. */
+  --color-here: #e0533c;
+  --color-you-edge: #9e2a1e;
+  /* Changed from the sheet's .08 (spec 2.4); replaces --color-selected. */
+  --color-you-tint: rgb(216 140 90 / .035);
+  /* The own row: the oxblood edge plus the 1 px here line beside it (3:1 as a state cue). */
+  --shadow-selected-bar: inset 3px 0 0 #9e2a1e, inset 4px 0 0 rgb(224 83 60 / .7);
+  --shadow-selected-underline: inset 0 -3px 0 #e0533c;
+  --color-trough: #110a05;
+  --shadow-trough: inset 0 1px 2px rgb(0 0 0 / .85), 0 1px 0 rgb(255 226 180 / .16);
+  --color-focus: #ffec71;
+  --color-focus-ink: #24180e;
+  --color-ribbon: #9e2a1e;
+  --color-ribbon-text: #fbf3e2;
+  /* 4.5:1 on the pad (derived). */
+  --color-disabled-text: #8f8577;
+  --color-scrim: rgb(10 6 4 / .72);
+  --color-scrim-drawer: rgb(10 6 4 / .5);
+  --shadow-sticky-col: 6px 0 8px -4px rgb(0 0 0 / .55);
 }
