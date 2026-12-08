@@ -1,8 +1,8 @@
 {
   "spec": "warrior-fury",
   "build": "1.60.1.71309",
-  "engine_version": "a28617d1f",
-  "generated_at": "2026-12-07T23:51:41Z",
+  "engine_version": "aa5032ea9",
+  "generated_at": "2026-12-08T02:23:25Z",
   "bands": [
     {
       "spec": "warrior-fury",
@@ -1198,8 +1198,8 @@
         "off_hand: Diamond Hammer",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 5.941568334,
-      "verify_run_seconds": 23.093150002999998,
+      "weights_run_seconds": 4.775522481,
+      "verify_run_seconds": 19.416084564,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2512,8 +2512,8 @@
         "off_hand: Diamond Hammer",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 5.941568334,
-      "verify_run_seconds": 23.530081539,
+      "weights_run_seconds": 4.775522481,
+      "verify_run_seconds": 19.566364095,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3930,8 +3930,8 @@
         "off_hand: Bloody Brass Knuckles",
         "ranged: Double-barreled Shotgun"
       ],
-      "weights_run_seconds": 6.655906707,
-      "verify_run_seconds": 13.773369758000001,
+      "weights_run_seconds": 5.609565269,
+      "verify_run_seconds": 11.023532505,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5339,8 +5339,8 @@
         "off_hand: Bloody Brass Knuckles",
         "ranged: Double-barreled Shotgun"
       ],
-      "weights_run_seconds": 6.655906707,
-      "verify_run_seconds": 12.314189068,
+      "weights_run_seconds": 5.609565269,
+      "verify_run_seconds": 9.816428126,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6780,8 +6780,8 @@
         "off_hand: Vanquisher's Sword",
         "ranged: Monolithic Bow"
       ],
-      "weights_run_seconds": 6.611154837,
-      "verify_run_seconds": 23.788078264,
+      "weights_run_seconds": 5.5964438659999995,
+      "verify_run_seconds": 19.169736833,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8195,8 +8195,8 @@
         "off_hand: Vanquisher's Sword",
         "ranged: Monolithic Bow"
       ],
-      "weights_run_seconds": 6.611154837,
-      "verify_run_seconds": 22.704739409,
+      "weights_run_seconds": 5.5964438659999995,
+      "verify_run_seconds": 18.591465917,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9787,8 +9787,8 @@
         "off_hand: Doomforged Straightedge",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 7.006296235,
-      "verify_run_seconds": 21.219072336000004,
+      "weights_run_seconds": 5.812127632,
+      "verify_run_seconds": 17.040095928,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11411,8 +11411,8 @@
         "off_hand: Doomforged Straightedge",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 7.006296235,
-      "verify_run_seconds": 21.129315157,
+      "weights_run_seconds": 5.812127632,
+      "verify_run_seconds": 16.94880161,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13128,8 +13128,8 @@
         "off_hand: Felstriker",
         "ranged: Bloodseeker"
       ],
-      "weights_run_seconds": 7.330413619,
-      "verify_run_seconds": 121.887719495,
+      "weights_run_seconds": 6.108052842,
+      "verify_run_seconds": 100.51297690300001,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14867,8 +14867,8 @@
         "main_hand: Persuader",
         "off_hand: Felstriker"
       ],
-      "weights_run_seconds": 7.330413619,
-      "verify_run_seconds": 132.15376672899998,
+      "weights_run_seconds": 6.108052842,
+      "verify_run_seconds": 108.327506512,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16551,8 +16551,8 @@
         "off_hand: Felstriker",
         "ranged: Bloodseeker"
       ],
-      "weights_run_seconds": 6.546483265,
-      "verify_run_seconds": 118.609008595,
+      "weights_run_seconds": 5.397627731,
+      "verify_run_seconds": 94.238045249,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18279,8 +18279,8 @@
         "off_hand: Felstriker",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 6.546483265,
-      "verify_run_seconds": 117.02998820699999,
+      "weights_run_seconds": 5.397627731,
+      "verify_run_seconds": 93.510868147,
       "coverage": {
         "back": {
           "eligible": 473,
