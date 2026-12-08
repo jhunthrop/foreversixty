@@ -102,6 +102,8 @@ export interface BisRowModel {
   setBonus?: string;
   /** Runners-up, best first, DPS against the pick (negative is worse). */
   alts: BisCandidate[];
+  /** The runners-up carry no figure: a style band the ranker has not simmed (`style-model.ts`). */
+  unpriced?: true;
   /** Trinkets: the tournament that decided the pick (`BisSlot.ranking`). */
   ranking?: BisCandidate[];
   /** Every candidate this row can show, by id: the pick, the runners-up, the per-kind options. */

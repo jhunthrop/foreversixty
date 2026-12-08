@@ -95,21 +95,24 @@
   --points-left: 0;
   gap: 6px;
 }
+/* A compact tree is four cells wide at every width, narrower than "Beast Mastery 5" or
+   "Marksmanship 20": the name wraps at its words and never shrinks under its longest one, the
+   points follow it or drop under it, and the heads share one height so the grids start level.
+   (A nowrap name shrunk to the column ran under the points, guide At a glance at 1280.) */
+.tt-trees[data-size='sm'] .tt-h {
+  flex-wrap: wrap;
+  align-content: flex-end;
+  row-gap: 0;
+  min-height: 40px;
+}
+.tt-trees[data-size='sm'] .tt-h h3 {
+  white-space: normal;
+  min-width: auto;
+}
 @media (max-width: 767px) {
   .tt-trees[data-size='sm'] {
     --cgap: 3px;
     --tree-gap: 10px;
-  }
-  /* A tree's name may take two lines in a narrow column ("Marksmanship 11"): the heads share one
-     height so the grids start level. */
-  .tt-trees[data-size='sm'] .tt-h {
-    flex-wrap: wrap;
-    align-content: flex-end;
-    row-gap: 0;
-    min-height: 40px;
-  }
-  .tt-trees[data-size='sm'] .tt-h h3 {
-    white-space: normal;
   }
   /* Three trees in a phone's width: the name and the points carry the head. */
   .tt-trees[data-size='sm'] .tt-h img {

@@ -9,6 +9,7 @@ import type { GainFigure, ItemRef } from '../ui/primitives';
 import { signedFigure } from '../ui/primitives';
 import { gearCopy } from '../gear/copy';
 import type { BisBandModel, BisCandidate, BisItem, BisRowModel, GainUnit } from './page-model';
+import { bisCopy } from './copy';
 import { filterKindOfSource, filteredBand, pickKinds, type FilteredPick } from './source-filter';
 import type { BisByKindEntry, SourceFilterKind } from './types';
 
@@ -153,7 +154,14 @@ function levelFlag(required: number | undefined, character: DollCharacter | unde
 function leadGain(row: BisRowModel, deps: DollViewDeps): GainFigure {
   const unit = unitWord(deps.unit);
   const next = row.alts[0];
-  if (next === undefined) return { value: '\u2014', basis: { prefix: 'Only option' }, tone: 'muted' };
+  if (next === undefined) return { value: '\u2014', basis: { prefix: bisCopy.onlyOption }, tone: 'muted' };
+  if (row.unpriced) {
+    return {
+      value: '\u2014',
+      basis: { prefix: bisCopy.runnerUp, item: itemRef(next.id, deps) },
+      tone: 'muted',
+    };
+  }
   if (!isTie(next.delta)) {
     return {
       value: signedFigure(-next.delta),
@@ -254,6 +262,10 @@ export function kindWord(kind: string | undefined): string {
   return (kind && KIND_WORD[kind]) ?? 'other';
 }
 
+/** The weapon cells carry their enchant as a line (build review 2026-12-07); armour leaves it to
+ *  the detail. */
+const WEAPON_SLOTS: ReadonlySet<string> = new Set(['main_hand', 'off_hand', 'ranged']);
+
 /** The row's own cell, as the unfiltered pick. */
 function pickCell(row: BisRowModel, pickId: number, deps: DollViewDeps): DollCell {
   const item = itemOf(pickId, deps);
@@ -267,6 +279,7 @@ function pickCell(row: BisRowModel, pickId: number, deps: DollViewDeps): DollCel
     stats: shortStats(item?.stats, ROW_STATS),
     source: row.sources[pickId]?.line,
     sourceKind: row.sources[pickId]?.kind,
+    ...(row.enchant !== undefined && WEAPON_SLOTS.has(row.slot) ? { enchant: row.enchant } : {}),
     note: compare?.note,
     gain: compare?.gain ?? leadGain(row, deps),
     worn: compare?.worn,

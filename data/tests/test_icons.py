@@ -579,3 +579,29 @@ def test_name_numeric_icons_looks_a_file_id_up_and_drops_one_the_client_lacks():
         1: "inv_sword_04",
         2: "inv_sword_draenei_03",
     }
+
+
+def _talent_icons(node: object) -> set[str]:
+    if isinstance(node, dict):
+        found = {node["icon"]} if isinstance(node.get("icon"), str) and node["icon"] else set()
+        return found.union(*(_talent_icons(value) for value in node.values()))
+    if isinstance(node, list):
+        return set().union(*(_talent_icons(value) for value in node))
+    return set()
+
+
+def test_every_talent_icon_on_the_active_build_has_its_webp():
+    """A talent tree's cells read builds/<build>/icons/<icon>.webp: a missing one is a broken
+    image in the guide's At a glance (survival playstyles build review, 2026-12-07)."""
+    from pipeline.specs import active_build_dir
+
+    build = Path(__file__).resolve().parents[1] / active_build_dir(Path("builds"))
+    talents = build / "talents"
+    missing = sorted(
+        f"{path.stem}: {icon}"
+        for path in talents.glob("*.json")
+        for icon in _talent_icons(json.loads(path.read_text(encoding="utf-8")))
+        if not (build / "icons" / f"{icon}.webp").exists()
+    )
+    assert talents.exists()
+    assert missing == []

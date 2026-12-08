@@ -105,6 +105,22 @@ describe('dollCellFor, signed out', () => {
     expect(JSON.stringify(tie)).not.toMatch(/\bTie\b/);
   });
 
+  it('carries a weapon pick enchant as its doll cell enchant line (armour leaves it to the detail)', () => {
+    const weapon = { ...ROW, slot: 'main_hand', label: 'Main Hand', enchant: 'Agility' };
+    expect(dollCellFor(weapon, OUT).enchant).toBe('Agility');
+    expect(dollCellFor({ ...weapon, slot: 'ranged' }, OUT).enchant).toBe('Agility');
+    expect(dollCellFor({ ...ROW, enchant: 'Agility' }, OUT).enchant).toBeUndefined();
+  });
+
+  it('names the runner-up with no figure on an unpriced row (a style with no band numbers)', () => {
+    const unpriced = dollCellFor({ ...ROW, alts: [{ id: 2, delta: 0 }], unpriced: true }, OUT);
+    expect(unpriced.gain?.value).toBe('\u2014');
+    expect(unpriced.gain?.unit).toBeUndefined();
+    expect(unpriced.gain?.basis?.prefix).toBe('Runner-up');
+    expect(unpriced.gain?.basis?.item?.name).toBe("Trapper's Leather Hood");
+    expect(dollCellFor({ ...SHOULDER, unpriced: true }, OUT).gain?.basis?.prefix).toBe('Only option');
+  });
+
   it('names the nearest alternative that does not tie when the runner-up ties', () => {
     const tie = dollCellFor(
       {

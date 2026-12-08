@@ -122,7 +122,11 @@
       title={busy ? busyTitle : undefined}
     >
       {#each groups as group (group.param)}
-        <div class="ui-cbar-group" data-kind={group.kind}>
+        <div
+          class="ui-cbar-group"
+          data-kind={group.kind}
+          data-label-1280={group.labelFrom1280 ? '' : undefined}
+        >
           <span class="ui-cbar-label text-label text-muted font-semibold" id={`${id}-${group.param}-label`}
             >{group.label}</span
           >
@@ -359,7 +363,8 @@
     }
   }
   @media (min-width: 1280px) {
-    .ui-cbar[data-labels-from='1280'] .ui-cbar-label {
+    .ui-cbar[data-labels-from='1280'] .ui-cbar-label,
+    .ui-cbar-group[data-label-1280] .ui-cbar-label {
       display: block;
     }
   }

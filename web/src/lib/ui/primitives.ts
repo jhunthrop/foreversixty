@@ -116,6 +116,9 @@ export interface ControlGroup {
   /** A segmented group of icons (the class picker, ruling P10): the labels show from 1280 and in
    *  the open phone stack, else each radio keeps its label as its accessible name. */
   compact?: boolean;
+  /** The label shows from 1280 on a bar whose labels wait for 1920: a choice its options do not
+   *  name by themselves ("Playstyle" over Melee and Weave, where a spec tab names its spec). */
+  labelFrom1280?: boolean;
 }
 
 /** The phone bar's one line: each group's chosen label, joined with a middle dot. */

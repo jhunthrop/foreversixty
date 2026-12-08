@@ -4,6 +4,7 @@
 // own first `recommendedRaces` entry decides which faction's band data to read. Never a
 // literal DPS number or a hardcoded race/faction table in this module (round-1 mock review
 // finding 1's own defect, closed by reading real reference data instead).
+import { bandHasNumbers } from '../bis/style-model';
 import { existsSync } from 'node:fs';
 import { bandEntry, loadBisFile, realBisPath } from '../bis/load';
 import { weightsForGainedStats } from '../bis/expertise-cap';
@@ -34,9 +35,9 @@ export function hasRealBisFile(build: string, spec: string): boolean {
  * the Leveling band strip (§4.C.3/§4.D) share this same "real data only" rule, so no
  * numeric surface ever reads a committed test fixture as if it were a shipped ranking.
  */
-export function rankedBisFile(build: string, spec: string): BisFile | undefined {
+export function rankedBisFile(build: string, spec: string, style?: string): BisFile | undefined {
   if (!hasRealBisFile(build, spec)) return undefined;
-  return loadBisFile(spec, build) ?? undefined;
+  return loadBisFile(spec, build, style) ?? undefined;
 }
 
 /**
@@ -86,13 +87,15 @@ export function band60Weights(
   spec: string,
   classSlug: string,
   recommendedRaces: readonly string[],
+  /** A non-default playstyle reads its own band (survival playstyles 4.1); none until it publishes. */
+  style?: string,
 ): Band60Weights | undefined {
-  const file = rankedBisFile(build, spec);
+  const file = rankedBisFile(build, spec, style);
   if (file === undefined) return undefined;
   const faction = factionForFirstRace(classSlug, recommendedRaces);
   if (faction === undefined) return undefined;
   const band = bandEntry(file, 60, faction);
-  if (band === undefined) return undefined;
+  if (band === undefined || (style !== undefined && !bandHasNumbers(band))) return undefined;
   return {
     // No Expertise weight for a character that gains none: the pills, the table and the cap
     // line read the same band, so all three leave it out together.

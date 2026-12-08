@@ -15,6 +15,10 @@ import { presetsOffered } from './page-context';
 import { MAX_BAND } from './band-levels';
 import { listIsPreRaid } from './pre-raid';
 import { SPEC_BY_KEY, type SpecStyle } from '../sim/specs';
+import type { Faction } from '../faction-mark';
+import { presetOf } from './presets';
+import { bandHasNumbers, numberlessModel } from './style-model';
+import type { BisFile } from './types';
 
 const memo = new Map<string, BisServerPage | null>();
 
@@ -77,7 +81,26 @@ function buildFor(spec: string, classSlug: string, style?: string): BisServerPag
       `data/builds/${build}/talents/${classSlug}.json is missing; the sim link needs the trees`,
     );
   }
-  return buildBisPageData({ spec, classSlug, build, file, talentIndex: indexTalents(talentFile) });
+  const served = buildBisPageData({ spec, classSlug, build, file, talentIndex: indexTalents(talentFile) });
+  return style === undefined ? served : withOwnNumbersOnly(served, file);
+}
+
+/** A style band the ranker has not simmed carries no figure, weights or deltas of its own: its
+ *  model shows none rather than whatever the band was seeded with (style-model.ts). */
+export function withOwnNumbersOnly(served: BisServerPage, file: BisFile): BisServerPage {
+  const unsimmed = new Set(
+    file.bands
+      .filter((band) => !bandHasNumbers(band))
+      .map((band) => bandModelKey(band.faction as Faction, band.band, presetOf(band))),
+  );
+  if (unsimmed.size === 0) return served;
+  const models = Object.fromEntries(
+    Object.entries(served.data.models).map(([key, model]) => [
+      key,
+      unsimmed.has(key) ? numberlessModel(model) : model,
+    ]),
+  );
+  return { ...served, data: { ...served.data, models } };
 }
 
 const preRaidMemo = new Map<string, boolean>();

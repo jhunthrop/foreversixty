@@ -100,8 +100,8 @@ export function resolveStyle(input: StyleInputs): ResolvedStyle {
   return { style: fallback.id, source: 'default' };
 }
 
-/** The Playstyle ControlBar group (section 4.1): one segment per style, the default leaves the
- *  URL, a style that is off or has no data is a disabled segment titled "No weave list yet.".
+/** The Playstyle ControlBar group (section 4.1): one segment per switched-on style, the default
+ *  leaves the URL, a style with no data here is a disabled segment titled "No weave list yet.".
  *  Absent for a spec with one style and below the level where a second style exists. */
 export function playstyleGroup(
   styles: readonly SpecStyle[],
@@ -109,7 +109,9 @@ export function playstyleGroup(
   context: { level: number; hasData?: HasStyleData },
 ): ControlGroup | undefined {
   const fallback = defaultStyle(styles);
-  const shown = styles.filter((style) => context.level >= style.fromLevel);
+  // A switched-off style shows nothing (ux ruling 2026-12-07): a dimmed Weave on a melee page
+  // advertises a list that does not exist. Dimmed means on, but no data at this band.
+  const shown = styles.filter((style) => style.enabled && context.level >= style.fromLevel);
   if (fallback === undefined || shown.length < 2) return undefined;
   const options: ControlOption[] = shown.map((style) =>
     selectableStyle(style, context.level, context.hasData)
@@ -128,6 +130,7 @@ export function playstyleGroup(
     value,
     defaultValue: fallback.id,
     options,
+    labelFrom1280: true,
   };
 }
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { SpecStyle } from '../sim/specs';
 import { SPEC_BY_KEY } from '../sim/specs';
 import type { DecodedTreeView } from './build-tree';
-import { guideStyleViews, styleBuildBlock } from './guide-styles';
+import { guideStyleViews, styleBuildBlock, stylePriorityRows } from './guide-styles';
 
 const MELEE: SpecStyle = {
   id: 'melee',
@@ -50,7 +50,7 @@ describe('guideStyleViews (the guide gate)', () => {
         label: 'Weave',
         code: 'FS1:ok',
         trees: TREES,
-        statNames: ['Hit', 'Agility'],
+        statPriority: ['Hit', 'Agility'],
         marker: 'Weave is simmed, not yet checked against logs.',
       },
     ]);
@@ -69,5 +69,30 @@ describe('styleBuildBlock', () => {
       code: 'FS1:ok',
       trees: TREES,
     });
+  });
+});
+
+describe('stylePriorityRows', () => {
+  const facts = (id: number) =>
+    id === 20904
+      ? { name: 'Aimed Shot', rank: 6, icon: 'inv_spear_07', cooldownMs: 6000 }
+      : id === 75
+        ? { name: 'Auto Shot', rank: 0, cooldownMs: 0 }
+        : undefined;
+
+  it('names and icons each step from the spell data, the clause from the guide', () => {
+    expect(
+      stylePriorityRows(
+        [
+          { spell: 75, clause: 'Every shot' },
+          { spell: 20904, clause: 'On the shared cooldown' },
+          { spell: 1, clause: 'Unknown' },
+        ],
+        facts,
+      ),
+    ).toEqual([
+      { spellId: 75, name: 'Auto Shot', clause: 'Every shot' },
+      { spellId: 20904, name: 'Aimed Shot', rank: 6, icon: 'inv_spear_07', clause: 'On the shared cooldown' },
+    ]);
   });
 });

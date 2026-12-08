@@ -43,6 +43,7 @@
     type DollCharacter,
   } from '../../lib/bis/doll-view';
   import { itinerary, simWeightsHref, stackView } from '../../lib/bis/frame-view';
+  import { numberlessModel } from '../../lib/bis/style-model';
   import { bisCopy } from '../../lib/bis/copy';
   import { defaultSelection, type DollCell } from '../../lib/ui/paperdoll';
   import { BIS_SHOW_EVENT, takePendingShow, type BisShowDetail } from '../../lib/bis/show-event';
@@ -185,7 +186,11 @@
   });
   const styleData = $derived(shownStyle === fallbackStyle ? undefined : data.styles?.[shownStyle ?? '']);
   const styleModel = $derived(styleData?.models[bandModelKey(state.faction, state.band, state.preset)]);
-  const model = $derived(styleModel ?? data.models[bandModelKey(state.faction, state.band, state.preset)]!);
+  const baseModel = $derived(data.models[bandModelKey(state.faction, state.band, state.preset)]!);
+  /** A style shown with no band for this faction and preset: the default's list, none of its
+   *  numbers (style-model.ts), and the empty note says so. */
+  const styleMissing = $derived(styleData !== undefined && styleModel === undefined);
+  const model = $derived(styleModel ?? (styleMissing ? numberlessModel(baseModel) : baseModel));
   const items = $derived(styleModel && styleData ? { ...data.items, ...styleData.items } : data.items);
   const marked = $derived(styleModel !== undefined && showsMarker(styles, shownStyle));
   const choice = $derived(sourceChoiceFor(state.sources, state.band));
@@ -485,11 +490,16 @@
             label={`${fullName} best in slot, ${model.label}`}
             testid="bis-doll"
           />
-          {#if marked && shownStyle !== undefined}
+          {#if (marked || styleMissing) && shownStyle !== undefined}
             <div class="bis-after">
               <Plate flush={false}>
                 <p class="bis-style-marker" data-testid="bis-style-marker">
-                  {playstyleCopy.marker(styleOf(styles, shownStyle)?.label ?? shownStyle)}
+                  {styleMissing
+                    ? playstyleCopy.emptyNote(
+                        styleOf(styles, shownStyle)?.label ?? shownStyle,
+                        styleOf(styles, fallbackStyle)?.label ?? '',
+                      )
+                    : playstyleCopy.marker(styleOf(styles, shownStyle)?.label ?? shownStyle)}
                 </p>
               </Plate>
             </div>

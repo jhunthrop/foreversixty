@@ -8,6 +8,7 @@ import type { SpecStyle } from '../sim/specs';
 import { selectableStyle } from '../styles/playstyle';
 import { playstyleCopy } from '../styles/copy';
 import type { DecodedTreeView } from './build-tree';
+import type { RotationItem, SpellLookup } from './rotation-lists';
 
 /** The level a guide's builds describe. */
 const GUIDE_LEVEL = 60;
@@ -17,8 +18,8 @@ export interface GuideStyleView {
   label: string;
   code: string;
   trees: DecodedTreeView[];
-  /** The stats in the guide's order; no number until the style's band publishes weights. */
-  statNames: string[];
+  /** The stats in the guide's order, weighed by the style's own band (stat-lane.ts). */
+  statPriority: string[];
   /** The one line under the style's numbers while it is not yet checked against logs. */
   marker?: string;
 }
@@ -39,7 +40,7 @@ export function guideStyleViews(
       label: style.label,
       code: entry.build,
       trees,
-      statNames: [...entry.statPriority],
+      statPriority: [...entry.statPriority],
       ...(style.logChecked ? {} : { marker: playstyleCopy.marker(style.label) }),
     });
   }
@@ -55,4 +56,25 @@ export function styleBuildBlock(view: GuideStyleView): {
   trees: DecodedTreeView[];
 } {
   return { kind: view.id, id: `${view.id}-build`, label: view.label, code: view.code, trees: view.trees };
+}
+
+/** A style's frontmatter priority as rotation rows, named and iconed from the build's spell
+ *  data; a spell the build does not know is left out rather than shown unnamed. */
+export function stylePriorityRows(
+  priority: readonly { spell: number; clause: string }[],
+  facts: SpellLookup,
+): RotationItem[] {
+  return priority.flatMap(({ spell, clause }) => {
+    const known = facts(spell);
+    if (known === undefined) return [];
+    return [
+      {
+        spellId: spell,
+        name: known.name,
+        ...(known.rank ? { rank: known.rank } : {}),
+        ...(known.icon === undefined ? {} : { icon: known.icon }),
+        clause,
+      },
+    ];
+  });
 }

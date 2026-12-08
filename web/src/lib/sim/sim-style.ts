@@ -22,7 +22,7 @@ export interface SimStyleView {
   label: string;
 }
 
-/** Points per tree of an engine talents string ("0-00530501114-500230230050220151"). */
+/** Points per tree of an engine talents string ("0-00530501114-500230230050221051"). */
 export function treeSplit(talents: string): number[] {
   if (talents === '') return [];
   return bandTreeRanksFrom(talents).map((tree) => tree.reduce((sum, rank) => sum + rank, 0));

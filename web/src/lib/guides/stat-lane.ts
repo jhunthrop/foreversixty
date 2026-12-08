@@ -49,8 +49,10 @@ export function guideStatLane(
   spec: string,
   recommendedRaces: readonly string[],
   statPriority: readonly string[],
+  /** A non-default playstyle: its own band's weights, or no lane until that band publishes them. */
+  style?: string,
 ): StatLane | undefined {
-  const band60 = band60Weights(build, spec, classSlug, [...recommendedRaces]);
+  const band60 = band60Weights(build, spec, classSlug, [...recommendedRaces], style);
   if (band60 === undefined) return undefined;
   const raw = railStatRows([...statPriority], band60.weights, spec, band60.haste);
   if (raw.length === 0) return undefined;

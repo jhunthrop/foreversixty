@@ -54,6 +54,9 @@ export const guideStyleSchema = z.object({
   build: z.string(),
   buildWhy: z.string().max(64).optional(),
   statPriority: z.array(z.string()).default([]),
+  /** The style's priority by spell id, the plate's middle column until the style's own APL
+   *  publishes a rotation (survival playstyles 4.1). One short clause each, sentence case. */
+  priority: z.array(z.object({ spell: z.number().int().positive(), clause: z.string().max(60) })).default([]),
 });
 
 export type GuideStyle = z.infer<typeof guideStyleSchema>;

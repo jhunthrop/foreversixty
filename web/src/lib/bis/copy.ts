@@ -296,6 +296,9 @@ export const bisCopy = {
    *  both fire on the same row (that row's own proc/use effect being unmodelled is the
    *  narrower, more specific fact). Same quiet `.flag-tag` family: no gold, no red. */
   notSimCheckedTag: 'not sim-checked',
+  /** Before the next best on an unpriced doll cell (a style with no band numbers yet). */
+  runnerUp: 'Runner-up',
+  onlyOption: 'Only option',
   notSimCheckedTitle:
     "This build's sim database doesn't carry this item; the pick is ranked by stat weights only, with no full sim run behind it",
   effectUnmodelledTag: 'effect not simulated',

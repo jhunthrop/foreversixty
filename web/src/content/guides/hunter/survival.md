@@ -8,9 +8,17 @@ buildWhy: "Melee hunter: Lone Wolf, Predator's Edge and Lightning Reflexes"
 recommendedRaces: [night-elf, orc]
 styles:
   weave:
-    build: 'FS1:1.60.1.71309:hunter:night-elf:0/00530501114/500230230050220151:'
-    buildWhy: 'Weave: 0/20/31 with Strider Kick'
+    build: 'FS1:1.60.1.71309:hunter:night-elf:0/00530501114/500230230050221051:'
+    buildWhy: 'Weave: 0/20/31, no Strider Kick'
     statPriority: [Hit, Critical strike, Attack speed, Agility, Strength, Attack power, Intellect]
+    priority:
+      - { spell: 14266, clause: 'After each Auto Shot: step in, one swing, step out' }
+      - { spell: 20904, clause: 'On the shared cooldown' }
+      - { spell: 2643, clause: '2 or more targets' }
+      - { spell: 13555, clause: 'When not on the target' }
+      - { spell: 14271, clause: 'When lit' }
+      - { spell: 14305, clause: 'In melee' }
+      - { spell: 14287, clause: 'On cooldown' }
 alsoRecommendedRaces: [troll]
 statPriority: [Hit, Critical strike, Agility, Intellect, Strength, Attack power, Attack speed]
 description: 'How to play a melee Survival Hunter in Forever: talents, the Raptor Strike and Mongoose Bite priority, Lone Wolf, stats, consumables and race picks.'
@@ -102,11 +110,11 @@ The build skips the Marksmanship shot talents: Mortal Shots is ranged only, Hawk
 
 ## Weaving
 
-Step in right after an Auto Shot, take a swing or two, then back out. Each swing restarts the shot timer, so a visit costs you about one Auto Shot.
+Melee is the default. Weaving is a small gain at best, and only if you step in after every Auto Shot, take your swing and step back out, every time, and skip Strider Kick.
 
-Weave light: a melee visit every two or three Auto Shots, not every one. Moving interrupts Auto Shot, so take your steps between shots.
+Each swing restarts the shot timer, so every visit costs you an Auto Shot, and the swings have to make that up. Weave on only some shots, or keep Strider Kick, and you do less than a melee hunter, so stay in melee. Moving interrupts Auto Shot, so take your steps right after the shot lands.
 
-Aspect of the Falcon, Hunter's Mark up for Expose Prey, Rapid Fire on cooldown. Enchant the two-hander with Agility and the ranged weapon with Sniper Scope.
+Aspect of the Falcon, Hunter's Mark up for Expose Prey, Rapid Fire on cooldown, Aimed Shot on the shared cooldown. Enchant the two-hander with Agility and the ranged weapon with Sniper Scope.
 
 ## Stat priority
 

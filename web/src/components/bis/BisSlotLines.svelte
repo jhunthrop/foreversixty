@@ -23,6 +23,9 @@
   }
 </script>
 
+{#if cell?.item && cell.enchant}
+  <p class="bis-lines-enchant" data-testid="bis-slot-enchant">{cell.enchant}</p>
+{/if}
 {#if cell?.item && gain}
   <p data-testid="bis-slot-gain" class:bis-lines-basis={!measured}>
     {#if measured}<b class="bis-lines-fig">{gain.value}{gain.unit ? ` ${gain.unit}` : ''}</b>{/if}
@@ -48,6 +51,10 @@
      ...") is a reference, not a gain, so it reads muted (the item name keeps its quality). */
   .bis-lines-basis {
     color: var(--color-muted);
+  }
+  /* The pick's enchant in the client's green, as the game's tooltip prints it. */
+  .bis-lines-enchant {
+    color: var(--color-rarity-uncommon);
   }
   .bis-lines-fig {
     font-weight: 600;

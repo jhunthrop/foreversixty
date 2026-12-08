@@ -17,15 +17,15 @@ const survival = { spec: 'hunter-survival', tree_index: 2, styles: [melee, weave
 
 describe('treeSplit', () => {
   it('sums each tree of a talents string', () => {
-    expect(treeSplit('0-00530501114-500230230050220151')).toEqual([0, 20, 31]);
+    expect(treeSplit('0-00530501114-500230230050221051')).toEqual([0, 20, 31]);
     expect(treeSplit('')).toEqual([]);
   });
 });
 
 describe('simStyleView (survival playstyles spec 4.3)', () => {
   it('reads the style the talents name, and a press over them', () => {
-    expect(simStyleView(survival, 60, '0-00530501114-500230230050220151', null)?.value).toBe('weave');
-    expect(simStyleView(survival, 60, '0-00530501114-500230230050220151', 'melee')?.value).toBe('melee');
+    expect(simStyleView(survival, 60, '0-00530501114-500230230050221051', null)?.value).toBe('weave');
+    expect(simStyleView(survival, 60, '0-00530501114-500230230050221051', 'melee')?.value).toBe('melee');
     expect(simStyleView(survival, 60, '0-005-5002302300502201510500', null)?.value).toBe('melee');
   });
 

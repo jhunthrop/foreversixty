@@ -167,24 +167,21 @@ describe('playstyleGroup', () => {
         { value: 'melee', label: 'Melee' },
         { value: 'weave', label: 'Weave' },
       ],
+      labelFrom1280: true,
     });
   });
 
-  it('shows Weave disabled with its reason while the flag is off', () => {
-    const group = playstyleGroup(OFF, 'melee', { level: 60 });
-    expect(group?.value).toBe('melee');
-    expect(group?.options[1]).toEqual({
+  it('is absent while the flag is off: no dimmed Weave on a melee page (ux ruling 2026-12-07)', () => {
+    expect(playstyleGroup(OFF, 'melee', { level: 60 })).toBeUndefined();
+  });
+
+  it('dims Weave with its reason only when the flag is on and its data is missing', () => {
+    expect(playstyleGroup(ON, 'melee', { level: 60, hasData: (id) => id === 'melee' })?.options[1]).toEqual({
       value: 'weave',
       label: 'Weave',
       disabled: true,
       disabledReason: 'No weave list yet.',
     });
-  });
-
-  it('shows Weave disabled when its data is missing', () => {
-    expect(
-      playstyleGroup(ON, 'melee', { level: 60, hasData: (id) => id === 'melee' })?.options[1]?.disabled,
-    ).toBe(true);
   });
 
   it('is absent below the level where a second style exists, and for a spec with one style', () => {

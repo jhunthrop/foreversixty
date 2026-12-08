@@ -53,7 +53,7 @@ import {
   SPEC_SECTIONS,
   type SpecSection,
 } from '../../../lib/guides/sections';
-import { guideStyleViews, styleBuildBlock } from '../../../lib/guides/guide-styles';
+import { guideStyleViews, styleBuildBlock, stylePriorityRows } from '../../../lib/guides/guide-styles';
 import { defaultStyle, playstyleGroup, specStyles } from '../../../lib/styles/playstyle';
 import { STYLE_REGION_ATTR, styleHeadScript, styleRegionCss } from '../../../lib/styles/page-style';
 import { playstyleCopy } from '../../../lib/styles/copy';
@@ -80,6 +80,7 @@ import {
   litTalentsOf,
   markRaidBuildRows,
   raidBuildOnlyTalents,
+  spellLookupFor,
   talentNamesOf,
 } from '../../../lib/guides/rotation-lists';
 
@@ -178,18 +179,20 @@ const pageStyles =
 const styleLabels = Object.fromEntries(styles.map((style) => [style.id, style.label]));
 const weavingHtml =
   styleViews.length === 0 ? '' : await prose(styleSection(entry.body ?? '', playstyleCopy.weavingTitle));
+const raceNames = buildRaces(build).map((race) => race.name);
 const styleGlances = styleViews.map((view) => {
   const styleRotation = guideRotation(build, classSlug, fullSpecId, role, view.trees, view.id);
+  // The style's own APL when it publishes, else the guide's frontmatter priority for it.
+  const priority =
+    styleRotation === undefined
+      ? stylePriorityRows(entry.data.styles?.[view.id]?.priority ?? [], spellLookupFor(build, classSlug))
+      : atLevel60(withTipKeys(styleRotation, tipBundle)).priority;
   return {
     view,
     trees: guideTalentTrees(build, classSlug, view.trees),
-    rotation:
-      styleRotation === undefined
-        ? { rows: [] }
-        : glanceRotation(
-            atLevel60(withTipKeys(styleRotation, tipBundle)).priority,
-            buildRaces(build).map((race) => race.name),
-          ),
+    rotation: glanceRotation(priority, raceNames),
+    // The style band's own weights, or no column until it publishes them (no bare names).
+    stats: guideStatLane(build, classSlug, fullSpecId, recommendedRaces, view.statPriority, view.id),
   };
 });
 
@@ -346,7 +349,7 @@ const jsonLd = [
             stats={statLane}
           />
         </div>
-        {styleGlances.map(({ view, trees, rotation: styleRotation }) => (
+        {styleGlances.map(({ view, trees, rotation: styleRotation, stats: styleStats }) => (
           <div {...{ [STYLE_REGION_ATTR]: view.id }}>
             <GuideGlance
               spec={fullSpecId}
@@ -357,7 +360,7 @@ const jsonLd = [
               buildLabel={guidesCopy.styleBuildLabel(view.label)}
               rotation={styleRotation}
               rotationTitle={guidesCopy.rotationRailTitle}
-              statNames={view.statNames}
+              stats={styleStats}
               note={view.marker}
               testid={`guide-glance-${view.id}`}
             />
