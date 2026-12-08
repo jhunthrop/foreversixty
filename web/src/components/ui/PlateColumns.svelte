@@ -42,9 +42,10 @@
 </Plate>
 
 <style>
+  /* Inset like a PlateColumn's own content (16px 20px 20px), so it sits inside the frame. */
   .ui-pcols-note {
-    margin: 0;
-    padding-top: 12px;
+    margin: 0 20px;
+    padding: 12px 0 16px;
     border-top: 1px solid var(--color-line-soft);
     color: var(--color-muted-card);
     font-size: 12px;
