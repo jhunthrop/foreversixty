@@ -137,7 +137,10 @@ NOTES = (
     "10,000 iterations, design/reviews/2026-12-07-hunter-weave-sim): stepping in after every Auto Shot beats the logged "
     "light cadence (in only when Raptor Strike is ready and 8 s after the last swing) beyond error on both 0/20/31 builds, "
     "and Immolation Trap in melee costs the global before the walk out, so it is dropped and Lacerate added. "
-    "Simmed with Arcanite Reaper, standing at 11.67 yd (Forever's ranged minimum in the sim's distance)."
+    "Simmed with Arcanite Reaper, standing at 11.67 yd (Forever's ranged minimum in the sim's distance), "
+    "with the logged human delay after each swing (engine WeaveReaction Logged, the 625 logged gaps). "
+    "With that delay only the build without Strider Kick, Aimed Shot on the shared cooldown, edges pure melee, by less than 1%; "
+    "the Strider Kick build falls behind melee, so melee stays the default and this is the build to weave with."
 )
 
 if __name__ == "__main__":
