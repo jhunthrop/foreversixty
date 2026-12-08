@@ -54,6 +54,8 @@ File `paperdoll-frame-v2-source.jpeg`
 File `slot-glyphs-source.jpeg` (traced into SVG with the UI icon pipeline, like the bell and envelope)
 > One sheet, 4 columns by 5 rows, each cell a single flat cream #ebe1cb silhouette glyph on a solid near-black ground, in a clean hand-inked woodcut style with even line weight: head (helm), neck (amulet), shoulders (pauldron), back (cloak), chest (breastplate), shirt, tabard, wrists (bracer), hands (gauntlet), waist (belt), legs (leggings), feet (boots), finger (ring), trinket, main hand (sword), off hand (shield), ranged (bow), relic (totem), ammo (arrows). The 20th cell is empty. No text, no labels, generous spacing between glyphs.
 
+> **Owner 2026-12-08:** the existing hero, raid (cave), OG and Discord art stays; prompts 10, 11, 12 and 14 are dropped (Nano Banana could not match the Classic look).
+
 ## 10. Home hero: an illustrated plate
 File `hero-plate-source.jpeg`
 > Wide 3:1 painted book illustration, 4096x1365, in the style of a hand-tinted ink and watercolour plate from an old adventurer's journal. A lone campfire beside a winding mountain road at dusk, pine forest, a distant fortress silhouette on a ridge, warm amber firelight, umber and sepia shadows, sky in faded ochre and rose, nothing blue or teal. Fine ink linework, visible paper texture. The left third stays calm and dark enough for overlaid text. No people, no text, no border.
