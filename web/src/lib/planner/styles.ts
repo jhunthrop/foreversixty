@@ -41,7 +41,7 @@ export const SECONDARY_BUTTON_FIXED = `rounded-field inline-flex h-11 items-cent
  * Callers add their own horizontal padding.
  */
 export const PRIMARY_BUTTON =
-  'rounded-field border-teal-edge bg-teal text-strong hover:bg-teal-edge inline-flex h-11 items-center border button-label md:h-9';
+  'rounded-field border-primary-edge bg-primary text-strong hover:bg-primary-hover inline-flex h-11 items-center border button-label md:h-9';
 
 /** PRIMARY_BUTTON at 44px on every breakpoint, as SECONDARY_BUTTON_FIXED is to SECONDARY_BUTTON. */
-export const PRIMARY_BUTTON_FIXED = `rounded-field border-teal-edge bg-teal text-strong hover:bg-teal-edge inline-flex h-11 items-center border button-label ${FIXED_BUTTON_DISABLED}`;
+export const PRIMARY_BUTTON_FIXED = `rounded-field border-primary-edge bg-primary text-strong hover:bg-primary-hover inline-flex h-11 items-center border button-label ${FIXED_BUTTON_DISABLED}`;

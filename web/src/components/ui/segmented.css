@@ -6,8 +6,8 @@
    size from 768; phones keep 44 px. The selected and unselected looks are variables, so a page
    that marks its choice before its island runs (lib/bis/page-pending.ts) draws the same ones. */
 .ui-seg {
-  --seg-off: rgb(255 255 255 / 0.72);
-  --seg-on: var(--color-strong);
+  --seg-off: var(--color-muted);
+  --seg-on: var(--color-text);
   --seg-on-mark: var(--shadow-selected-underline);
   display: flex;
   gap: 0 4px;
@@ -28,11 +28,15 @@
   border-radius: var(--radius-field) var(--radius-field) 0 0;
 }
 .ui-seg-item:active {
-  background: rgb(255 255 255 / 0.06);
+  background: var(--color-pressed);
 }
 .ui-seg-item:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: -2px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+/* A faction option's label inherits the option's ink (checked text, unchecked muted). */
+.ui-seg-item .ui-faction-label {
+  color: inherit;
 }
 .ui-seg-item[aria-checked='true'] {
   color: var(--seg-on);
@@ -52,7 +56,8 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .ui-seg-item:not([aria-checked='true']):not([aria-disabled='true']):hover {
-    color: var(--color-gold);
+    color: var(--color-text);
+    background: var(--color-secondary-hover);
   }
 }
 /* From 768 an item is as wide as its label (one tab rhythm with ui/TabStrip: 12 px each side,

@@ -58,7 +58,7 @@ const groups: ControlGroup[] = [
     kind: 'segmented',
     value: DEFAULT_FACTION,
     defaultValue: DEFAULT_FACTION,
-    options: TIER_FACTION_ORDER.map((faction) => ({ value: faction, label: FACTION_LABELS[faction] })),
+    options: TIER_FACTION_ORDER.map((faction) => ({ value: faction, label: FACTION_LABELS[faction], faction })),
   },
 ];
 const clientConfig = {

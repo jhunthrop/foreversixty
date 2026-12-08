@@ -124,8 +124,8 @@ test('an unclaimed guild asks an officer first, then says "You hold" and where t
     expect(box?.height).toBe(44);
   }
   await page.mouse.move(0, 0);
-  await expect(page.getByTestId('guild-claim-next-setup')).toHaveClass(/\bbg-teal\b/);
-  await expect(page.getByTestId('guild-claim-next-roster')).not.toHaveClass(/\bbg-teal\b/);
+  await expect(page.getByTestId('guild-claim-next-setup')).toHaveClass(/\bbg-primary\b/);
+  await expect(page.getByTestId('guild-claim-next-roster')).not.toHaveClass(/\bbg-primary\b/);
   if (process.env.FS_CAPTURE !== undefined)
     await page.screenshot({
       path: `${process.env.FS_CAPTURE}/claim-done-${test.info().project.name}.png`,

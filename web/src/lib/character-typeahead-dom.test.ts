@@ -207,7 +207,7 @@ describe('the rows', () => {
     const [row] = options();
     const crest = row.querySelector('img');
     expect(crest?.classList.contains('crest-none')).toBe(true);
-    expect(crest?.getAttribute('src')).toContain('seal-flat');
+    expect(crest?.getAttribute('src')).toContain('/art/book/seal');
     expect(row.classList.contains('typeahead-row-plain')).toBe(true);
     expect(row.querySelector('.typeahead-detail')).toBeNull();
     expect(row.querySelector('.typeahead-realm')?.textContent).toBe('US PvP');

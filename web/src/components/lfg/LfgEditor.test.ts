@@ -65,7 +65,7 @@ describe('LfgEditor', () => {
     expect(body).toContain('Listed until 4 Jan');
     expect(body).toContain('Keep listed 30 more days');
     expect(body).not.toContain('>Refresh<');
-    expect(body.match(/bg-teal /g)?.length).toBe(1);
+    expect(body.match(/bg-primary /g)?.length).toBe(1);
     expect(body).toMatch(/text-gold[^"]*"[^>]*data-testid="lfg-edit-remove"/);
   });
 });

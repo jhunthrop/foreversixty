@@ -110,7 +110,7 @@ async function goldSteps(page: Page): Promise<string[]> {
     const action = plate.getByTestId(`setup-steps-step-${n}`).locator('a, button');
     if ((await action.count()) === 0) continue;
     // The primary Button is the teal fill (lib/ui/button.ts); a secondary is the blue.
-    const primary = await action.first().evaluate((el) => el.classList.contains('bg-teal'));
+    const primary = await action.first().evaluate((el) => el.classList.contains('bg-primary'));
     if (primary) found.push(n);
   }
   return found;

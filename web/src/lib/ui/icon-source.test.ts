@@ -20,7 +20,7 @@ const ALLOWED: Readonly<Record<string, string>> = {
   'components/ui/Icon.svelte': 'the icon component',
   'components/ui/Icon.astro': "the icon component's server twin",
   'components/DiscordMark.astro': 'brand mark: the Discord logo',
-  'components/ui/FrameCorners.svelte': 'art: the frame filigree',
+  'styles/book.css': 'art: the bookplate rule and the fleuron (book spec 3.3)',
   'components/ui/Spark.svelte': 'chart: the sparkline',
   'components/character/ChartPlot.svelte': 'chart: the history plot',
   'components/chart/OverviewBrush.svelte': 'chart: the overview brush',

@@ -13,30 +13,32 @@ const ALL = [BUTTON_PRIMARY, BUTTON_SECONDARY, BUTTON_GHOST, BUTTON_DANGER];
 
 describe('button recipes', () => {
   it.each(ALL)(
-    'every tone shares the label (15 px 600, sentence case), the control radius, the ring and the 45 % disabled look',
+    'every tone shares the label (15 px 600, sentence case), the 3 px radius, the ring and the disabled ink',
     (recipe) => {
       expect(recipe).toContain('button-label');
-      expect(recipe).toContain('focus-visible:outline-gold');
-      expect(recipe).toContain('disabled:not-aria-busy:opacity-45');
+      expect(recipe).toContain('focus-visible:outline-focus');
+      expect(recipe).toContain('focus-visible:outline-offset-2');
+      expect(recipe).toMatch(/disabled:not-aria-busy:(text|bg)-/);
+      expect(recipe).not.toContain('opacity-45');
       expect(recipe).toContain('disabled:cursor-not-allowed');
       expect(recipe).toContain('gap-2');
-      expect(recipe).toContain('rounded-field');
+      expect(recipe).toContain('rounded-[3px]');
     },
   );
 
-  it('primary is their flat teal with the teal edge and white ink (round 5, Buy Now)', () => {
-    expect(BUTTON_PRIMARY).toContain('bg-teal ');
-    expect(BUTTON_PRIMARY).toContain('border-teal-edge');
-    expect(BUTTON_PRIMARY).toContain('text-strong');
-    expect(BUTTON_PRIMARY).toContain('hover:bg-teal-edge');
-    expect(BUTTON_PRIMARY).toContain('active:translate-y-px');
+  it('primary is the oxblood fill with its dark edge and cream ink (book spec 3.7)', () => {
+    expect(BUTTON_PRIMARY).toContain('bg-primary ');
+    expect(BUTTON_PRIMARY).toContain('border-primary-edge');
+    expect(BUTTON_PRIMARY).toContain('text-primary-text');
+    expect(BUTTON_PRIMARY).toContain('hover:bg-primary-hover');
+    expect(BUTTON_PRIMARY).toContain('active:bg-primary-pressed');
   });
 
-  it('secondary is their blue with its edge (Upgrade Now) and presses down darker', () => {
-    expect(BUTTON_SECONDARY).toContain('bg-blue ');
-    expect(BUTTON_SECONDARY).toContain('border-blue-edge');
-    expect(BUTTON_SECONDARY).toContain('text-strong');
-    expect(BUTTON_SECONDARY).toContain('active:brightness-[.92]');
+  it('secondary is the gilt edge on a dark wash with gold ink, pressing to the pressed fill', () => {
+    expect(BUTTON_SECONDARY).toContain('bg-secondary ');
+    expect(BUTTON_SECONDARY).toContain('border-secondary-edge');
+    expect(BUTTON_SECONDARY).toContain('text-gold');
+    expect(BUTTON_SECONDARY).toContain('active:bg-pressed');
   });
 
   it('ghost is gold ink on no ground with 10 px padding', () => {
@@ -54,8 +56,8 @@ describe('button recipes', () => {
     expect(BUTTON_DANGER).not.toMatch(/bg-wipe/);
   });
 
-  it('no tone keeps the retired gold gradient or glow', () => {
-    for (const recipe of ALL) expect(recipe).not.toMatch(/linear-gradient|glow|shadow-\[/);
+  it('no tone keeps the retired gold gradient or a glow', () => {
+    for (const recipe of ALL) expect(recipe).not.toMatch(/linear-gradient|glow|shadow-\[0_0_/);
   });
 
   it('a pressed toggle takes the selected accent edge, on every tone', () => {
@@ -74,9 +76,9 @@ describe('button recipes', () => {
     for (const recipe of ALL) expect(recipe).not.toContain('hover:hover:');
   });
 
-  it('md is 44 px; sm is 44 px until a fine pointer at 1024 and up, then 36 px', () => {
-    expect(BUTTON_MD).toBe('h-11');
-    expect(BUTTON_SM).toContain('h-11');
+  it('md is 40 px; sm is 40 px until a fine pointer at 1024 and up, then 36 px', () => {
+    expect(BUTTON_MD).toBe('h-10');
+    expect(BUTTON_SM).toContain('h-10');
     expect(BUTTON_SM).toContain('lg:[@media(pointer:fine)]:h-9');
   });
 

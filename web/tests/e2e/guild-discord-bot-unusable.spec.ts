@@ -68,7 +68,7 @@ test.describe('11 · deleted', () => {
     );
     await expect(id(page, 'bot-choose-channel')).toHaveText(guildBotCopy.channelUnusable.choose);
     await expect(id(page, 'bot-open')).toHaveCount(0);
-    await expect(section(page).locator('button.bg-teal, a.bg-teal')).toHaveCount(1);
+    await expect(section(page).locator('button.bg-primary, a.bg-primary')).toHaveCount(1);
     await expectNoDestination(page);
   });
 

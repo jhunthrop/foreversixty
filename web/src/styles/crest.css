@@ -78,4 +78,17 @@
     background-image: var(--pointer-crest, none);
     background-size: cover;
   }
+  /* The faction label (ui/FactionLabel, book spec 3.5): the faction logo inside its ringed disc,
+     2 px in from the ring, then the name. */
+  .ui-faction-label {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+  .ui-faction-crest {
+    box-sizing: border-box;
+    padding: 2px;
+    object-fit: contain;
+  }
 }

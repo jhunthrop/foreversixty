@@ -26,7 +26,7 @@
     "web/public/art/band-2400.webp": "6477dcaa662e4b376a500a118b96900f17920bc5287a8128a484598b8307ae23",
     "web/public/art/cave-1600.webp": "dba7087ad06808f460a5bed34d46f4a640f2cc40f3f79a103370b9a16b6eed5a",
     "web/public/art/ground.webp": "862bd8f441e173f18efa40db03754c4dac7b7323e431b9a73b85f97401e439c1",
-    "web/public/art/paperdoll-frame@2x.webp": "1291c8cdbd721abb349f3eb4c1b10e85654969fae03c6ad8a143ffb40668953b",
+    "web/public/art/paperdoll-frame@2x.webp": "4dd852a2afda28fee8c2022821918addc8e3ccc30e81e174b1e27acb6a350b14",
     "web/public/art/seal-flat-small.svg": "e5cf57a78984ff570a63c443e14209fc110225beccf6e7688b4d0c5440ee84ab",
     "web/public/icons/hd/crests/druid.webp": "50b8dbe7db440487850cb167a477baef4eb8ba8faabca487593e8ccb492957b4",
     "web/public/icons/hd/crests/hunter.webp": "ed29400e69245ebeeaf9a969da1b652fa5ea2756c8eaadf051f8eaf1978cdc54",
@@ -55,7 +55,7 @@
       "width": 512,
       "height": 64,
       "bytes": 131090,
-      "sha256": "c271596c9c4b0ad19a6cd60d1ba041ca5741be6340b6f0a4607684a5310764b5"
+      "sha256": "97d9a68755b934ea9a819f7f63fc9ab90d54bb9023dd8467f2aa648091346c96"
     },
     "band-me.tga": {
       "width": 512,

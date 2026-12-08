@@ -31,20 +31,21 @@ describe('Switch', () => {
     expect(tag({ checked: true })).toContain('aria-checked="true"');
   });
 
-  it('draws the on track in the primary teal with its edge, the off track dark (round 5)', () => {
+  it('draws the on track oxblood with the gilt knob, the off track a trough (book spec 3.8)', () => {
     const on = render(Switch, { props: { checked: true, onchange: () => {}, label: 'x' } }).body;
     const off = render(Switch, { props: { checked: false, onchange: () => {}, label: 'x' } }).body;
-    expect(on).toContain('bg-teal');
-    expect(on).toContain('border-teal-edge');
-    expect(off).toContain('bg-pressed');
-    expect(off).toContain('border-line');
+    expect(on).toContain('bg-primary');
+    expect(on).toContain('border-primary-edge');
+    expect(on).toContain('bg-gilt');
+    expect(off).toContain('bg-trough');
+    expect(off).toContain('border-panel-ink');
     expect(`${on}${off}`).not.toMatch(/glow|linear-gradient/);
   });
 
-  it('has a 44 x 44 hit area around the 44 x 24 track', () => {
+  it('has a 44 x 44 hit area around the 40 x 22 track', () => {
     const body = render(Switch, { props: { checked: false, onchange: () => {}, label: 'x' } }).body;
     expect(body).toMatch(/<button[^>]*class="[^"]*\bh-11 w-11\b/);
-    expect(body).toContain('h-6 w-11');
+    expect(body).toContain('h-[22px] w-10');
   });
 
   it('disabled is a real disabled button at 45 %, so it leaves the tab order', () => {

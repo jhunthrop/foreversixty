@@ -52,8 +52,8 @@ export function bisBarGroups(
       param: 'faction',
       kind: 'segmented',
       options: [
-        { value: 'alliance', label: 'Alliance' },
-        { value: 'horde', label: 'Horde' },
+        { value: 'alliance', label: 'Alliance', faction: 'alliance' },
+        { value: 'horde', label: 'Horde', faction: 'horde' },
       ],
       value: state.faction,
     },

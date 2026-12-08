@@ -159,4 +159,9 @@ describe('TabStrip (link tabs)', () => {
     expect(doc.querySelector('[data-testid=sim-tabs-fade-end]')).not.toBeNull();
     expect(doc.querySelector('[data-sim-tab=quick]')?.getAttribute('href')).toBe('/sim');
   });
+
+  it('marks the current tab with the 3 px here underline (book spec 3.4)', () => {
+    expect(tabClass(true, false)).toContain('shadow-[var(--shadow-selected-underline)]');
+    expect(tabClass(false, false)).not.toContain('selected-underline');
+  });
 });

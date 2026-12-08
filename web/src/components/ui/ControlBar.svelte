@@ -16,6 +16,7 @@
   import { REGION } from '../../lib/ui/regions';
   import { checkRadio, stickyTop } from '../../lib/ui/control-bar';
   import { controlSummary, type ControlGroup, type ControlOption } from '../../lib/ui/primitives';
+  import FactionLabel from './FactionLabel.svelte';
   import Icon from './Icon.svelte';
   import { ICON_CHEVRON_DOWN } from '../../lib/ui/ui-icons';
   import './segmented.css';
@@ -160,6 +161,7 @@
                   data-testid={`control-${group.param}-${option.value}`}
                   onclick={(event) => choose(event, option)}
                 >
+                  {#if option.faction !== undefined}<FactionLabel faction={option.faction} size={18} gap={5} />{:else}
                   {#if option.crest !== undefined}<Crest
                       cls={option.crest}
                       size={22}
@@ -168,7 +170,7 @@
                       >{option.label}</span
                     >{/if}
                   {#if option.count !== undefined}<span class="ui-seg-count tabular-nums">{option.count}</span
-                    >{/if}
+                    >{/if}{/if}
                 </a>
               {/each}
             </div>

@@ -3,6 +3,7 @@
 // props the ui/ primitives take and the colour rules they apply, so a page passes a class, a
 // faction or an item quality and never a colour (3A.2 "applied by the primitive from a prop").
 // Item quality colours stay in lib/planner/items.ts (rarityClassFor, rarityBorderColorFor).
+import type { Faction } from '../faction-mark';
 
 /** A playable class's slug, as the --color-class-* tokens name it. */
 export type ClassSlug =
@@ -95,6 +96,8 @@ export interface ControlOption {
   inPlace?: boolean;
   /** A class name or slug: the option leads with the ringed class crest (ruling P10), not `icon`. */
   crest?: string;
+  /** A faction option: drawn as the one FactionLabel, crest and name (book spec 3.4). */
+  faction?: Faction;
 }
 
 export interface ControlGroup {
