@@ -1,0 +1,181 @@
+/* web/src/styles/book.css
+   The torn-page book's web-only composition (spec design/specs/2026-12-08-book-redesign.md 2.1
+   to 2.3, 2.6 to 2.8). tokens.css carries the values; this file stacks them into the paints and
+   draws the fixed frame Base.astro renders:
+
+     .desk         z -2, fixed to the viewport (never background-attachment: fixed, which iOS
+                   ignores and Android janks on): the flat desk colour, then the lamp, falloff,
+                   wash and tile on its ::before.
+     .paper        z 38, fixed: the leather gutter under the tear, then the L-shaped sheet (the
+                   nav's paper, the bar's paper and the static tear strips) under one shade and
+                   glow. Over the page, under .side (40); the bar's own content sits over it.
+
+   Colour first, tile second: every textured surface paints its flat token first, and the desk's
+   tile layers stay at opacity 0 while <html data-tex="pending">, until Base.astro's inline
+   script has decoded desk.webp and panel.webp (or given up on them). Without scripts the tiles
+   show at once. The paper tile (5 KB) is preloaded and always on.
+
+   The tear is three static SVGs written once by design/mocks/web/torn-nav/emit_tear.py (seed
+   1108): tear-v and tear-h start at the same corner origin, 10 px inside the nav and 12 px
+   above the bar's foot, so their first 24 px are the corner's two bands and the profile runs on
+   unbroken; tear-c is their union laid over the meeting. Every strip is sized from CSS
+   variables only, so nothing is measured or redrawn when the page hydrates or scrolls. */
+
+@layer base {
+  :root {
+    --desk-tile: url(/art/book/desk.webp);
+    --paper-tile: url(/art/book/paper.webp);
+    --paper-fibre: url(/art/book/fibre.webp);
+    --panel-tile: url(/art/book/panel.webp);
+    --paper-tile-size: 512px;
+    /* The one desk stack (spec 2.1): lamp, falloff, wash, tile, base, top to bottom. */
+    --desk-paint:
+      var(--desk-lamp), var(--desk-falloff), linear-gradient(var(--desk-wash), var(--desk-wash)),
+      var(--desk-tile) 0 0 / var(--desk-tile-size) var(--desk-tile-size), var(--color-desk);
+    /* The paper (spec 2.2), the same phase everywhere: every sheet starts at the viewport origin. */
+    --paper-paint: var(--paper-tile) 0 0 / var(--paper-tile-size) var(--paper-tile-size), var(--color-paper);
+    /* The tear strips: 24 px across, the centre line at 12, the corner origin 10 px inside the nav
+       (the centre line runs 2 px past it) and 12 px above the bar's foot. */
+    --tear-w: 24px;
+    --tear: calc(var(--nav-w) + 2px);
+    --tear-x: calc(var(--tear) - var(--tear-w) / 2);
+    --tear-y: calc(var(--top-h) - var(--tear-w) / 2);
+    --texture-fade: 200ms;
+    /* The bookplate rule (f_content.BOOKPLATE_SVG with BOOKPLATE_PATH): a 64 px nine-slice with
+       scooped quarter-circle corners, radius 14, inset 6 px with 20 px slices. */
+    --bookplate: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'><path d='M14 .5H50A14 14 0 0 0 63.5 14V50A14 14 0 0 0 50 63.5H14A14 14 0 0 0 .5 50V14A14 14 0 0 0 14 .5Z' stroke='rgb(255,226,180)' stroke-opacity='.12' transform='translate(0 1)'/><path d='M14 .5H50A14 14 0 0 0 63.5 14V50A14 14 0 0 0 50 63.5H14A14 14 0 0 0 .5 50V14A14 14 0 0 0 14 .5Z' stroke='black' stroke-opacity='.6'/></svg>");
+    /* The gilt rule (boost level III): the same plate with a third, gilt stroke. */
+    --bookplate-gilt: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none'><path d='M14 .5H50A14 14 0 0 0 63.5 14V50A14 14 0 0 0 50 63.5H14A14 14 0 0 0 .5 50V14A14 14 0 0 0 14 .5Z' stroke='rgb(255,226,180)' stroke-opacity='.12' transform='translate(0 1)'/><path d='M14 .5H50A14 14 0 0 0 63.5 14V50A14 14 0 0 0 50 63.5H14A14 14 0 0 0 .5 50V14A14 14 0 0 0 14 .5Z' stroke='black' stroke-opacity='.6'/><path d='M14 .5H50A14 14 0 0 0 63.5 14V50A14 14 0 0 0 50 63.5H14A14 14 0 0 0 .5 50V14A14 14 0 0 0 14 .5Z' stroke='rgb(216,178,90)' stroke-opacity='.6'/></svg>");
+    /* The hero's fleuron (f_content.FLEURON), 46 x 14, drawn as a mask in its colour. */
+    --fleuron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 14' width='46' height='14' fill='black'><path d='M23 2.2 27.6 7 23 11.8 18.4 7Z'/><path d='M17.2 7C14.6 3.4 9.6 3 6.6 6.2c2.4-1.2 5.8-1.2 8.6.8-2.8 2-6.2 2-8.6.8C9.6 11 14.6 10.6 17.2 7Z'/><path d='M28.8 7c2.6-3.6 7.6-4 10.6-.8-2.4-1.2-5.8-1.2-8.6.8 2.8 2 6.2 2 8.6.8-3 3.2-8 2.8-10.6-.8Z'/><circle cx='3.6' cy='7' r='1.5'/><circle cx='42.4' cy='7' r='1.5'/></svg>");
+  }
+
+  /* ---------------------------------------------------------------- the desk */
+  .desk {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 100lvh;
+    z-index: -2;
+    pointer-events: none;
+    background-color: var(--color-desk);
+    transform: translateZ(0);
+  }
+  /* The desk's tile layers, the desk itself and the gutter's slice of it (same pixels, no seam). */
+  .desk::before,
+  .tear-gutter::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--desk-paint);
+    background-size:
+      100vw 100lvh,
+      100vw 100lvh,
+      100vw 100lvh,
+      var(--desk-tile-size) var(--desk-tile-size),
+      auto;
+  }
+  .tear-gutter::before {
+    background-position: calc(-1 * var(--nav-w)) calc(-1 * var(--top-h));
+  }
+  html[data-tex='pending'] :is(.desk, .tear-gutter)::before {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.desk, .tear-gutter)::before {
+      transition: opacity var(--texture-fade) ease-out;
+    }
+  }
+  @media (scripting: none) {
+    html[data-tex] :is(.desk, .tear-gutter)::before {
+      opacity: 1;
+    }
+  }
+
+  /* ---------------------------------------------------------------- the paper and the tear */
+  .paper {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 100lvh;
+    z-index: 38;
+    pointer-events: none;
+  }
+  /* The 16 px leather gutter under the tear: content scrolls away behind it, never into a gap. */
+  .tear-gutter {
+    position: absolute;
+    top: var(--top-h);
+    left: var(--nav-w);
+    right: 0;
+    height: var(--tear-gutter);
+    overflow: hidden;
+    background-color: var(--color-desk);
+  }
+  /* The sheet: one static, composited layer carrying the shade and the glow. */
+  .paper-sheet {
+    position: absolute;
+    inset: 0;
+    filter: var(--paper-shade) var(--paper-glow);
+    transform: translateZ(0);
+  }
+  .paper-v,
+  .paper-h,
+  .tear-v,
+  .tear-h,
+  .tear-c {
+    position: absolute;
+  }
+  /* Both sheets start at the viewport origin, so the tile's phase runs on across the corner; each
+     reaches 1 px under its tear strip. */
+  .paper-v {
+    top: 0;
+    left: 0;
+    width: calc(var(--tear-x) + 1px);
+    height: 100%;
+    background: var(--paper-paint);
+  }
+  .paper-h {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--tear-y) + 1px);
+    background: var(--paper-paint);
+  }
+  .tear-v {
+    top: var(--tear-y);
+    left: var(--tear-x);
+    width: var(--tear-w);
+    height: calc(100% - var(--tear-y));
+    background: url(/art/book/tear-v.svg) 0 0 / var(--tear-w) 2048px repeat-y;
+  }
+  .tear-h {
+    top: var(--tear-y);
+    left: var(--tear-x);
+    right: 0;
+    height: var(--tear-w);
+    background: url(/art/book/tear-h.svg) 0 0 / 2048px var(--tear-w) repeat-x;
+  }
+  .tear-c {
+    top: var(--tear-y);
+    left: var(--tear-x);
+    width: var(--tear-w);
+    height: var(--tear-w);
+    background: url(/art/book/tear-c.svg) 0 0 / var(--tear-w) var(--tear-w) no-repeat;
+  }
+  /* Below 1024 the bar is the only sheet: no nav column, the bar's tear runs edge to edge. */
+  @media (max-width: 1023px) {
+    .paper-v,
+    .tear-v,
+    .tear-c {
+      display: none;
+    }
+    .tear-h {
+      left: 0;
+    }
+  }
+
+  @media print {
+    .desk,
+    .paper {
+      display: none;
+    }
+  }
+}

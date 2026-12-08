@@ -21,10 +21,8 @@ import openSans400Url from '../assets/fonts/open-sans-400-subset.woff2?url';
 import openSans600Url from '../assets/fonts/open-sans-600-subset.woff2?url';
 import archivo600Url from '../assets/fonts/archivo-600-subset.woff2?url';
 import marcellus400Url from '../assets/fonts/marcellus-400-subset.woff2?url';
-import { artStyle, BAND_ARTS, FAVICON } from '../lib/ui/assets';
-import { inlineArt } from '../lib/ui/art-inline';
+import { BOOK_ART, FAVICON } from '../lib/ui/assets';
 import { MOBILE_UA } from '../lib/setup/visitor-platform';
-import type { BandArt } from '../lib/ui/primitives';
 import '../styles/global.css';
 import SideNav from '../components/shell/SideNav.astro';
 import TopBar from '../components/shell/TopBar.astro';
@@ -73,13 +71,11 @@ interface Props {
   canonicalPath?: string;
   /** Extra JSON-LD nodes for this page; the homepage always carries the WebSite node. */
   jsonLd?: object[];
-  /** The art behind the bar: the painted band, or home's hero (with PageHeader's `art="hero"`). */
-  art?: BandArt;
   /** The share card's version, for a card drawn from data (the tier lists): a new version is a
    *  new og:image URL, so Reddit and Discord fetch the new card instead of their cached one. */
   ogVersion?: string;
 }
-const { title, description, path, canonicalPath = path, jsonLd = [], art = 'band', ogVersion } = Astro.props;
+const { title, description, path, canonicalPath = path, jsonLd = [], ogVersion } = Astro.props;
 const ogImage = `${SITE_URL}/og${path === '/' ? '/index' : path}.png${ogVersion === undefined ? '' : `?v=${ogVersion}`}`;
 const site = SITE_URL;
 const fullTitle = pageTitle(path, title);
@@ -91,7 +87,7 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
 ---
 
 <!doctype html>
-<html lang="en" style={artStyle(art, inlineArt(BAND_ARTS[art].phone))}>
+<html lang="en" data-tex="pending">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -107,6 +103,34 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
     <link rel="preload" href={openSans600Url} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={archivo600Url} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={marcellus400Url} as="font" type="font/woff2" crossorigin />
+    {/* The paper is the first thing a visitor sees (the nav and the bar) and only 5 KB: the one
+        texture preloaded (spec 2026-12-08-book-redesign.md 2.6). */}
+    <link rel="preload" href={BOOK_ART.paper} as="image" type="image/webp" />
+    {/* Colour first, tile second: the desk's and the panels' tiles fade in once both files have
+        decoded (styles/book.css), or at once if either fails, so a slow texture never shifts or
+        flashes anything. */}
+    <script is:inline data-tex-files={`${BOOK_ART.desk} ${BOOK_ART.panel}`}>
+      (function () {
+        const root = document.documentElement;
+        const ready = function () {
+          root.dataset.tex = 'ready';
+        };
+        try {
+          const files = document.currentScript.dataset.texFiles.split(' ');
+          Promise.all(
+            files.map(function (file) {
+              const image = new Image();
+              image.src = file;
+              return image.decode().catch(function () {
+                /* a failed texture leaves its flat colour */
+              });
+            }),
+          ).then(ready, ready);
+        } catch {
+          ready();
+        }
+      })();
+    </script>
     {/* The ico names a size so Chrome does not prefer it over the SVG (sizes="any" would). */}
     <link rel="icon" href={FAVICON.ico} sizes="32x32" />
     <link rel="icon" href={FAVICON.svg} type="image/svg+xml" />
@@ -308,6 +332,19 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
     </script>
   </head>
   <body class="min-h-screen">
+    {/* The book (styles/book.css): the desk under everything, then the paper and its static tear
+        over the page, both fixed, drawn by CSS alone so nothing hydrates or measures them. */}
+    <div class="desk" aria-hidden="true"></div>
+    <div class="paper" aria-hidden="true">
+      <div class="tear-gutter"></div>
+      <div class="paper-sheet">
+        <div class="paper-v"></div>
+        <div class="paper-h"></div>
+        <div class="tear-v"></div>
+        <div class="tear-h"></div>
+        <div class="tear-c"></div>
+      </div>
+    </div>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-[18px] focus:top-[18px] focus:z-50 focus:inline-flex focus:items-center focus:h-11 focus:px-4 focus:rounded-field focus:bg-bg focus:text-gold focus:font-semibold focus:outline-2 focus:outline-gold"
@@ -331,7 +368,6 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
               already filled from the stored pointer. */}
           <CharacterSelector client:idle-after-load slot="account" />
         </TopBar>
-        <div class="site-top ui-band" data-art={art}></div>
         {/* A fixed breath above the footer (owner 2026-11-09), whatever the page's last block is. */}
         {/* The API's /b/{id} page wears this shell around its own content: chrome_test.go
             (api/internal/site) cuts a built page at the two inert comments around the slot;

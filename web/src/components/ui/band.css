@@ -17,10 +17,6 @@
     /* The fade's reach under a control bar: its row and its 1 px light rule. */
     --band-bar-reach: calc(var(--bar-h) + 1px);
   }
-  /* The fade lies under the content: the ground, then the fade, then everything in flow. */
-  body {
-    isolation: isolate;
-  }
   /* The desktop file lies over the phone file, which is inlined in the page (lib/ui/art-inline.ts):
      the band paints with the first frame and sharpens when the wide copy lands, instead of waiting
      on a request found only after this stylesheet (the band LCP, 2026-11-13). */

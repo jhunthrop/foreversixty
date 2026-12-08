@@ -51,15 +51,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    background:
-      linear-gradient(
-        color-mix(in srgb, var(--color-nav-bar) 94%, transparent),
-        color-mix(in srgb, var(--color-nav-bar) 97%, transparent)
-      ),
-      var(--art-band, none) center top / cover,
-      var(--art-band-phone, none) center top / cover,
-      var(--color-nav-bar);
-    border-right: 1px solid color-mix(in srgb, var(--color-teal-edge) 45%, transparent);
+    /* No ground of its own: the nav is written on the book's fixed paper (styles/book.css). */
     color: var(--color-strong);
   }
   .side-top {
@@ -67,7 +59,6 @@
     align-items: center;
     height: var(--top-h);
     flex-shrink: 0;
-    border-bottom: 1px solid black;
   }
   .brand {
     display: flex;
@@ -303,16 +294,15 @@
   html {
     scroll-padding-top: var(--top-h);
   }
-  /* Over the pages' sticky control bars (30), whose own sticky top is the bar's height; under the
-     side nav (40). Its popovers and the typeahead are inside it, so they ride over the page too. */
+  /* Over the pages' sticky control bars (30) and the book's paper (38, styles/book.css), whose
+     sheet is the bar's ground; under the side nav (40). Its popovers and the typeahead are inside
+     it, so they ride over the page too. */
   .top {
     position: sticky;
     top: 0;
-    z-index: 35;
+    z-index: 39;
     height: var(--top-h);
     flex: none;
-    background: var(--color-nav-bar);
-    border-bottom: 1px solid black;
     color: var(--color-strong);
   }
   /* Its row is the page frame: TopBar.astro gives it .page-column (global.css), the one column. */
@@ -655,13 +645,15 @@
     .nav-support {
       display: flex;
     }
-    /* The sheet: the same nav, fixed at the left over a scrim. */
+    /* The sheet: the same nav, fixed at the left over a scrim, on its own paper (the book's
+       fixed sheet has no nav column below 1024). */
     .side {
       position: fixed;
       inset: 0 auto 0 0;
       z-index: 50;
       width: min(320px, 88%);
       height: 100dvh;
+      background: var(--paper-paint);
       visibility: hidden;
       transform: translateX(-100%);
       box-shadow: var(--shadow-overlay);

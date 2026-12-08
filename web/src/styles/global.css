@@ -1,6 +1,7 @@
 /* web/src/styles/global.css */
 @import 'tailwindcss';
 @import './tokens.css';
+@import './book.css';
 @import '../components/ui/panel.css';
 @import '../components/ui/band.css';
 @import '../components/ui/overlay.css';
@@ -37,13 +38,12 @@
        synthetic bold. */
     font-synthesis-weight: none;
   }
-  /* The page ground (round 5): the owner's painted earth, periodic and tiled at 1:1, over the
-     earth colour. Text set straight on it takes the ground's muted ink (white at .5 there is
-     3.2:1); every surface (.ui-surface: plates, panels, overlays, the footer) restores the card's. */
+  /* The desk's flat colour (spec 2.7): the first frame and any overscroll bounce. The textured desk
+     is styles/book.css's fixed .desk, which isolation keeps under the content and over this. */
   body {
-    --color-muted: var(--color-muted-ground);
+    isolation: isolate;
     margin: 0;
-    background: var(--color-ground) var(--art-ground, none) 0 0 / var(--art-ground-size, auto) repeat;
+    background: var(--color-desk);
     -webkit-font-smoothing: antialiased;
   }
   a {

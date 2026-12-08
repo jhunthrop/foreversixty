@@ -8,7 +8,6 @@
 
 import { isRealIcon } from '../icons/placeholder';
 import { dataUrl } from '../planner/load';
-import type { BandArt } from './primitives';
 
 const DIR = '/art';
 
@@ -45,16 +44,17 @@ const art = (name: string, phone: number, desktop: number): ResponsiveArt => ({
   breakpoint: 768,
 });
 
-/** The painted earth ground, periodic at GROUND_TILE_PX (art.ground_tile): tiled at 1:1. */
-export const GROUND_TILE = `${DIR}/ground.webp`;
-export const GROUND_TILE_PX = 1600;
+/** The book's textures (spec 2026-12-08-book-redesign.md 2.6), written by
+ *  design/mocks/web/torn-nav/export_book.py; styles/book.css paints them. Only the paper is
+ *  preloaded; Base.astro decodes the desk and the panel before their tiles fade in. */
+export const BOOK_ART = {
+  paper: `${DIR}/book/paper.webp`,
+  desk: `${DIR}/book/desk.webp`,
+  panel: `${DIR}/book/panel.webp`,
+} as const;
 
-/** The painted section band, navy into teal cloud: stretched with cover, never tiled. */
-export const BAND_ART = art('band', 1200, 2400);
 /** The home hero, the camp road at dusk. */
 export const HERO_ART = art('hero', 1200, 2400);
-/** Each band art by its key (a page's `art`, ui/band.css's data-art). */
-export const BAND_ARTS: Readonly<Record<BandArt, ResponsiveArt>> = { band: BAND_ART, hero: HERO_ART };
 /** Behind the raid plaque: the cave mouth and its lava glow. */
 export const CAVE_ART = art('cave', 800, 1600);
 /** The link preview's background, 1200 x 630 (lib/og.ts). */
@@ -77,36 +77,6 @@ export const FAVICON = {
   ico: '/favicon.ico',
   appleTouch: '/apple-touch-icon.png',
 } as const;
-
-const url = (file: string): string => `url('${file}')`;
-
-/**
- * The art as CSS custom properties, set once on <html> by Base.astro, so the stylesheets
- * (global.css, nav.css, the primitives) read the manifest instead of naming files. The page's
- * own band art (`art`) draws its phone file from `ownPhone`: Base.astro passes the file inlined
- * as a data URL (lib/ui/art-inline.ts), so the band paints with the first frame. A page without
- * Base.astro (the API's /b/{id}) carries the same properties in its copied chrome.
- */
-export function artCssVars(art: BandArt, ownPhone: string): Readonly<Record<string, string>> {
-  const phone = (key: BandArt): string => url(key === art ? ownPhone : BAND_ARTS[key].phone);
-  return {
-    '--art-ground': url(GROUND_TILE),
-    '--art-ground-size': `${GROUND_TILE_PX}px`,
-    '--art-band': url(BAND_ART.desktop),
-    '--art-band-phone': phone('band'),
-    '--art-hero': url(HERO_ART.desktop),
-    '--art-hero-phone': phone('hero'),
-    '--art-cave': url(CAVE_ART.desktop),
-    '--art-cave-phone': url(CAVE_ART.phone),
-  };
-}
-
-/** artCssVars as an inline style attribute value. */
-export function artStyle(art: BandArt, ownPhone: string): string {
-  return Object.entries(artCssVars(art, ownPhone))
-    .map(([name, value]) => `${name}:${value}`)
-    .join(';');
-}
 
 /** The guild support levels a painted badge exists for (design/assets/brand/boost). */
 export type BoostLevel = 1 | 2 | 3;

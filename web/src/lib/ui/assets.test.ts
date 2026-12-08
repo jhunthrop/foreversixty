@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BAND_ART, FAVICON, HERO_ART, artCssVars, catalogueIconUrl, iconUrl } from './assets';
+import { BOOK_ART, FAVICON, catalogueIconUrl, iconUrl } from './assets';
 import { SEAL } from './seal';
 import { PLACEHOLDER_ICON } from '../icons/placeholder';
 
@@ -38,11 +38,8 @@ describe('FAVICON', () => {
   });
 });
 
-describe('artCssVars', () => {
-  it("draws the page's own band art from the given source, and the other art from its file", () => {
-    expect(artCssVars('band', 'data:x')['--art-band-phone']).toBe("url('data:x')");
-    expect(artCssVars('band', 'data:x')['--art-hero-phone']).toBe(`url('${HERO_ART.phone}')`);
-    expect(artCssVars('hero', 'data:y')['--art-hero-phone']).toBe("url('data:y')");
-    expect(artCssVars('hero', 'data:y')['--art-band-phone']).toBe(`url('${BAND_ART.phone}')`);
+describe('BOOK_ART', () => {
+  it('names texture files that ship', () => {
+    for (const file of Object.values(BOOK_ART)) expect(publicFile(file).length).toBeGreaterThan(0);
   });
 });

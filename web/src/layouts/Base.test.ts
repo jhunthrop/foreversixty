@@ -75,4 +75,27 @@ describe('Base layout', () => {
     expect(skip?.getAttribute('href')).toBe('#main');
     expect(doc.querySelector('#primary-nav [aria-current="page"]')?.textContent?.trim()).toBe('Sim');
   });
+  it('lays the book under the page: the desk first, the paper and its static tear, paper preloaded', async () => {
+    const container = await createPageContainer();
+    const html = await container.renderToString(Base, {
+      props: { title: 'Tier list', description: 'x', path: '/tiers' },
+      slots: { default: '<main id="main">body</main>' },
+    });
+    const doc = new JSDOM(html).window.document;
+    const preloads = doc.querySelectorAll('link[rel="preload"][as="image"]');
+    expect(preloads).toHaveLength(1);
+    expect(preloads[0]?.getAttribute('href')).toBe('/art/book/paper.webp');
+    const first = doc.body.firstElementChild;
+    expect(first?.tagName).toBe('DIV');
+    expect(first?.classList.contains('desk')).toBe(true);
+    expect(first?.getAttribute('aria-hidden')).toBe('true');
+    expect(doc.documentElement.getAttribute('data-tex')).toBe('pending');
+    expect(doc.querySelector('[style*="--art-"]')).toBeNull();
+    const paper = doc.querySelector('.paper');
+    expect(paper?.getAttribute('aria-hidden')).toBe('true');
+    for (const part of ['paper-v', 'paper-h', 'tear-v', 'tear-h', 'tear-c', 'tear-gutter']) {
+      expect(paper?.querySelector(`.${part}`), part).not.toBeNull();
+    }
+    expect(doc.querySelector('.site-top')).toBeNull();
+  });
 });
