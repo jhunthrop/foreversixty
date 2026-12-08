@@ -51,7 +51,7 @@ def main() -> int:
     specs_json = pathlib.Path(os.environ["CURATED_SPECS_JSON"])
     repo_root = pathlib.Path.cwd()
 
-    written = list(apl_paths.written_specs(curated_dir, specs_json))
+    written = list(apl_paths.written_rotations(curated_dir, specs_json))
     if not written:
         print(f"apl-check: no curated rotation in {curated_dir} is marked written", file=sys.stderr)
         return 1
@@ -59,16 +59,17 @@ def main() -> int:
     failures = []
     checked_fork = set()
     fork_specs = apl_paths.fork_spec_keys(engine_dir, specs_json)
-    for spec, spec_slug, curated_path in written:
+    for rotation in written:
+        curated_path = rotation.curated_path
         curated = json.loads(curated_path.read_text())["rotation"]
-        fork = apl_paths.fork_path(engine_dir, spec, spec_slug)
+        fork = rotation.fork_path(engine_dir)
         checked_fork.add(fork)
-        for label, path in (("fork", fork), ("site", apl_paths.site_path(repo_root, spec))):
+        for label, path in (("fork", fork), ("site", rotation.site_path(repo_root))):
             failure = compare(label, path, curated_path, curated)
             if failure:
                 failures.append(failure)
             else:
-                print(f"apl-check: {spec} {label} copy matches {curated_path}")
+                print(f"apl-check: {rotation.key} {label} copy matches {curated_path}")
 
     # A fork copy with no written curated source is the other direction of
     # the same drift: the rotation the fork runs is one nobody maintains.

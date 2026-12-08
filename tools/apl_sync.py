@@ -54,17 +54,14 @@ def main() -> int:
     specs_json = pathlib.Path(os.environ["CURATED_SPECS_JSON"])
     repo_root = pathlib.Path.cwd()
 
-    written = list(apl_paths.written_specs(curated_dir, specs_json))
+    written = list(apl_paths.written_rotations(curated_dir, specs_json))
     if not written:
         print(f"apl-sync: no curated rotation in {curated_dir} is marked written", file=sys.stderr)
         return 1
 
-    for spec, spec_slug, curated_path in written:
-        text = apl_paths.extract_rotation(curated_path)
-        for path in (
-            apl_paths.fork_path(engine_dir, spec, spec_slug),
-            apl_paths.site_path(repo_root, spec),
-        ):
+    for rotation in written:
+        text = apl_paths.extract_rotation(rotation.curated_path)
+        for path in (rotation.fork_path(engine_dir), rotation.site_path(repo_root)):
             # The fork's ui/<class> tree has to exist already: creating
             # one would mean inventing a class directory in a repository
             # this target is otherwise only allowed to copy into.

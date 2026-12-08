@@ -119,6 +119,36 @@ class AplCheckTest(unittest.TestCase):
         self.assertEqual(json.loads(self.fork_copy.read_text()), changed)
         self.assertEqual(self.run_tool("apl_check.py").returncode, 0)
 
+    def write_variant(self, name, rotation):
+        variants = self.curated_dir / "variants"
+        variants.mkdir(exist_ok=True)
+        doc = {"spec": "warrior-arms", "state": "written", "rotation": rotation}
+        (variants / name).write_text(json.dumps(doc, indent=1) + "\n")
+
+    def test_a_variant_gets_its_own_copies_beside_the_default(self):
+        variant = copy.deepcopy(ROTATION)
+        variant["priorityList"].reverse()
+        self.write_variant("warrior-arms.slam.json", variant)
+        self.assertEqual(self.run_tool("apl_sync.py").returncode, 0)
+
+        fork_variant = self.engine / "ui/warrior/apls/forever_arms_slam.apl.json"
+        site_variant = self.root / "sim/request/apl/warrior-arms.slam.apl.json"
+        self.assertEqual(json.loads(fork_variant.read_text()), variant)
+        self.assertEqual(json.loads(site_variant.read_text()), variant)
+        self.assertEqual(json.loads(self.site_copy.read_text()), ROTATION)
+        self.assertEqual(self.run_tool("apl_check.py").returncode, 0)
+
+        site_variant.write_text(json.dumps(ROTATION))
+        result = self.run_tool("apl_check.py")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("warrior-arms.slam.apl.json runs a different rotation", result.stderr)
+
+    def test_a_variant_of_an_unknown_spec_fails(self):
+        self.write_variant("warrior-unknown.slam.json", ROTATION)
+        result = self.run_tool("apl_check.py")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("not <spec>.<variant>.json", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

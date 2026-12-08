@@ -36,7 +36,7 @@ func prepare(o options) (inputs, error) {
 	if spec.Role != dpsRole {
 		return inputs{}, fmt.Errorf("%w: %s is a %s spec; DPS is not its objective", errSkipped, o.spec, spec.Role)
 	}
-	curated, err := loadCuratedAPL(o.repoRoot, o.spec)
+	curated, err := loadCuratedAPL(o.repoRoot, o.spec, o.variant)
 	if err != nil {
 		return inputs{}, err
 	}
@@ -62,6 +62,7 @@ func prepare(o options) (inputs, error) {
 	if err != nil {
 		return inputs{}, err
 	}
+	band = band.withGear(o.gear)
 
 	authored := authoredCastIDs(base)
 	candidates, err := learnedCandidates(o.repoRoot, clientBuild, spec.ClassSlug, o.level, authored)

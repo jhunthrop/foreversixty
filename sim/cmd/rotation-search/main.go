@@ -97,8 +97,12 @@ func run(args []string) error {
 // reportName is the report file for one search: the bare search keeps its
 // historical <spec>.md, any other preset gets its own file beside it.
 func reportName(o options) string {
-	if o.preset == request.BarePreset {
-		return o.spec + ".md"
+	name := o.spec
+	if o.variant != "" {
+		name += "." + o.variant
 	}
-	return o.spec + "-" + o.preset + ".md"
+	if o.preset == request.BarePreset {
+		return name + ".md"
+	}
+	return name + "-" + o.preset + ".md"
 }

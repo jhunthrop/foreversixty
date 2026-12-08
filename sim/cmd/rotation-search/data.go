@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/jhunthrop/foreversixty/sim/api"
 	"github.com/jhunthrop/foreversixty/sim/leveling"
@@ -57,8 +58,13 @@ type curatedAPL struct {
 	Rotation json.RawMessage `json:"rotation"`
 }
 
-func loadCuratedAPL(repoRoot, spec string) (curatedAPL, error) {
+// loadCuratedAPL reads spec's default rotation, or with variant its second
+// one, data/curated/apl/variants/<spec>.<variant>.json (tools/apl_paths.py).
+func loadCuratedAPL(repoRoot, spec, variant string) (curatedAPL, error) {
 	path := filepath.Join(repoRoot, "data", "curated", "apl", spec+".json")
+	if variant != "" {
+		path = filepath.Join(repoRoot, "data", "curated", "apl", "variants", spec+"."+variant+".json")
+	}
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return curatedAPL{}, fmt.Errorf("reading %s: %w", path, err)
@@ -84,13 +90,15 @@ type bisBand struct {
 	Faction string `json:"faction"`
 	Race    string `json:"race"`
 	Talents string `json:"talents"`
-	Slots   []struct {
-		Slot   string `json:"slot"`
-		ItemID int    `json:"item_id"`
-		// EnchantID is the permanent enchant the ranker measured the set
-		// wearing (leveling-bis enchants.go; 0 on a bare band).
-		EnchantID int `json:"enchant_id"`
-	} `json:"slots"`
+	Slots   []bisSlot `json:"slots"`
+}
+
+type bisSlot struct {
+	Slot   string `json:"slot"`
+	ItemID int    `json:"item_id"`
+	// EnchantID is the permanent enchant the ranker measured the set
+	// wearing (leveling-bis enchants.go; 0 on a bare band).
+	EnchantID int `json:"enchant_id"`
 }
 
 func loadBISBand(buildDir, spec string, level int, faction, preset string) (bisBand, error) {
@@ -111,6 +119,24 @@ func loadBISBand(buildDir, spec string, level int, faction, preset string) (bisB
 		}
 	}
 	return bisBand{}, fmt.Errorf("%s has no level-%d %s %s band", path, level, faction, preset)
+}
+
+// withGear is a copy of the band with each override's slot replaced (an
+// item id of 0 empties it): a variant played with other weapons, such as
+// the Survival weave's two-hander, wears them over the published band.
+func (b bisBand) withGear(overrides []gearOverride) bisBand {
+	out := b
+	out.Slots = slices.Clone(b.Slots)
+	for _, o := range overrides {
+		i := slices.IndexFunc(out.Slots, func(s bisSlot) bool { return s.Slot == o.slot })
+		row := bisSlot{Slot: o.slot, ItemID: o.itemID, EnchantID: o.enchantID}
+		if i < 0 {
+			out.Slots = append(out.Slots, row)
+		} else {
+			out.Slots[i] = row
+		}
+	}
+	return out
 }
 
 // gear is the band's items with their published enchants: a search wears

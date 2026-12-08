@@ -14,6 +14,7 @@ have a rotation at all, so the answers live here once.
 
 import json
 import pathlib
+from typing import NamedTuple
 
 # Curated specs whose `rotation` block is a real rotation. Anything else
 # is a placeholder the data lane has not written yet, and copying it
@@ -58,6 +59,58 @@ def written_specs(curated_dir: pathlib.Path, specs_json: pathlib.Path):
         if json.loads(path.read_text()).get("state") != WRITTEN:
             continue
         yield row["spec"], row["spec_slug"], path
+
+
+#: Where a spec's second rotation lives: a playstyle the guide carries
+#: beside the default (hunter-survival's weave beside its melee). A file
+#: data/curated/apl/variants/<spec>.<variant>.json is one, keyed
+#: "<spec>.<variant>". Its copies are sim/request/apl/<spec>.<variant>.apl.json
+#: and the fork's forever_<spec slug>_<variant>.apl.json. The directory keeps
+#: variants out of the per-spec readers (the web's rotation cards read
+#: data/curated/apl/*.json) until a page offers the choice.
+VARIANT_DIR = "variants"
+
+
+class Rotation(NamedTuple):
+    """One written rotation: a spec's default (variant None) or a variant."""
+
+    spec: str
+    spec_slug: str
+    variant: str | None
+    curated_path: pathlib.Path
+
+    @property
+    def key(self) -> str:
+        """The name the site embeds it under: the spec, or <spec>.<variant>."""
+        return self.spec if self.variant is None else f"{self.spec}.{self.variant}"
+
+    def fork_path(self, engine_dir: pathlib.Path) -> pathlib.Path:
+        return fork_path(engine_dir, self.spec, self.spec_slug, self.variant)
+
+    def site_path(self, repo_root: pathlib.Path) -> pathlib.Path:
+        return site_path(repo_root, self.key)
+
+
+def written_rotations(curated_dir: pathlib.Path, specs_json: pathlib.Path):
+    """Yield every written Rotation: each spec's default, then its variants.
+
+    A variant file whose spec is not on data/curated/specs.json is an
+    error rather than a skip: it would never be synced or checked.
+    """
+    specs = {row["spec"]: row["spec_slug"] for row in json.loads(specs_json.read_text())}
+    variants = {}
+    for path in sorted((curated_dir / VARIANT_DIR).glob("*.json")):
+        spec, _, variant = path.stem.rpartition(".")
+        if spec not in specs or not variant:
+            raise ValueError(f"{path}: not <spec>.<variant>.json for a spec on {specs_json}")
+        variants.setdefault(spec, []).append((variant, path))
+
+    for spec, spec_slug, path in written_specs(curated_dir, specs_json):
+        yield Rotation(spec, spec_slug, None, path)
+    for spec, rows in variants.items():
+        for variant, path in rows:
+            if json.loads(path.read_text()).get("state") == WRITTEN:
+                yield Rotation(spec, specs[spec], variant, path)
 
 
 #: The fork's UI package each spec's rotation belongs to.
@@ -107,7 +160,7 @@ FORK_UI_DIRS = {
 }
 
 
-def fork_path(engine_dir: pathlib.Path, spec: str, spec_slug: str) -> pathlib.Path:
+def fork_path(engine_dir: pathlib.Path, spec: str, spec_slug: str, variant: str | None = None) -> pathlib.Path:
     """The fork's copy. Its file names use underscores, the site's hyphens."""
     try:
         ui_dir = FORK_UI_DIRS[spec]
@@ -116,7 +169,8 @@ def fork_path(engine_dir: pathlib.Path, spec: str, spec_slug: str) -> pathlib.Pa
             f"{spec} has no fork UI directory in apl_paths.FORK_UI_DIRS; "
             f"add the one the fork actually carries rather than guessing one"
         ) from None
-    return engine_dir / "ui" / ui_dir / "apls" / f"forever_{spec_slug.replace('-', '_')}.apl.json"
+    name = spec_slug if variant is None else f"{spec_slug}_{variant}"
+    return engine_dir / "ui" / ui_dir / "apls" / f"forever_{name.replace('-', '_')}.apl.json"
 
 
 def fork_spec_keys(engine_dir: pathlib.Path, specs_json: pathlib.Path) -> dict[pathlib.Path, str]:
@@ -131,9 +185,9 @@ def fork_spec_keys(engine_dir: pathlib.Path, specs_json: pathlib.Path) -> dict[p
     return {fork_path(engine_dir, row["spec"], row["spec_slug"]): row["spec"] for row in rows}
 
 
-def site_path(repo_root: pathlib.Path, spec: str) -> pathlib.Path:
-    """The copy sim/request embeds, named by the spec key it is served for."""
-    return repo_root / SITE_APL_DIR / f"{spec}.apl.json"
+def site_path(repo_root: pathlib.Path, key: str) -> pathlib.Path:
+    """The copy sim/request embeds, named by the rotation key it is served for."""
+    return repo_root / SITE_APL_DIR / f"{key}.apl.json"
 
 
 def extract_rotation(curated_path: pathlib.Path) -> str:

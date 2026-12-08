@@ -5,6 +5,8 @@ import (
 	"flag"
 	"fmt"
 	"path/filepath"
+	"strconv"
+	"strings"
 
 	"github.com/jhunthrop/foreversixty/sim/request"
 )
@@ -13,7 +15,8 @@ import (
 // sim/cmd/talent-search's own flag set wherever the two commands share
 // a concern.
 type options struct {
-	repoRoot, spec, faction, preset, build, buildCode, out, engineSrc string
+	repoRoot, spec, variant, faction, preset, build, buildCode, out, engineSrc string
+	gear                                                                       []gearOverride
 	level                                                             int
 	iterations                                                        int // screening and probe iterations
 	confirmIterations                                                 int
@@ -30,6 +33,12 @@ func parseOptions(args []string) (options, error) {
 	fs.IntVar(&o.level, "level", 60, "level band; this command only supports 60 today")
 	fs.StringVar(&o.faction, "faction", "alliance", "faction whose BiS band (gear and race) to wear")
 	fs.StringVar(&o.preset, "preset", request.BarePreset, "sim preset: bare (gear and class kit) or raid (the Phase 1 raid buffs and consumables on the raid band's gear)")
+	fs.StringVar(&o.variant, "variant", "", "search the spec's second rotation, data/curated/apl/variants/<spec>.<variant>.json, instead of its default")
+	fs.Func("gear", "slot=item[:enchant] worn over the BiS band, repeatable; item 0 empties the slot (main_hand=12784 off_hand=0)", func(v string) error {
+		g, err := parseGearOverride(v)
+		o.gear = append(o.gear, g)
+		return err
+	})
 	fs.StringVar(&o.buildCode, "build-code", "", "FS1 build code to wear instead of the guide's (FS1:<build>:<class>:<race>:<t1>/<t2>/<t3>:)")
 	fs.StringVar(&o.build, "build", "", "client build; defaults to web/src/data/active-build.json's")
 	fs.IntVar(&o.iterations, "iterations", 300, "iterations for screening every mutation and every probe")
@@ -52,4 +61,30 @@ func parseOptions(args []string) (options, error) {
 		o.out = filepath.Join(o.repoRoot, "design", "reviews", "rotation-search")
 	}
 	return o, nil
+}
+
+// gearOverride is one -gear flag: a slot of the BiS band replaced.
+type gearOverride struct {
+	slot              string
+	itemID, enchantID int
+}
+
+// parseGearOverride reads "slot=item" or "slot=item:enchant".
+func parseGearOverride(v string) (gearOverride, error) {
+	slot, rest, ok := strings.Cut(v, "=")
+	if !ok || slot == "" {
+		return gearOverride{}, fmt.Errorf("-gear %q: want slot=item[:enchant]", v)
+	}
+	item, enchant, hasEnchant := strings.Cut(rest, ":")
+	g := gearOverride{slot: slot}
+	var err error
+	if g.itemID, err = strconv.Atoi(item); err != nil || g.itemID < 0 {
+		return gearOverride{}, fmt.Errorf("-gear %q: item %q is not an item id", v, item)
+	}
+	if hasEnchant {
+		if g.enchantID, err = strconv.Atoi(enchant); err != nil || g.enchantID < 0 {
+			return gearOverride{}, fmt.Errorf("-gear %q: enchant %q is not an enchant id", v, enchant)
+		}
+	}
+	return g, nil
 }

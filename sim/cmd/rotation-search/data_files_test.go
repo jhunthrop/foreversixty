@@ -43,21 +43,21 @@ func TestLoadSpecFindsBySlugAndReportsFailures(t *testing.T) {
 
 func TestLoadCuratedAPLChecksTheFilesOwnSpec(t *testing.T) {
 	root := t.TempDir()
-	if _, err := loadCuratedAPL(root, "a"); err == nil {
+	if _, err := loadCuratedAPL(root, "a", ""); err == nil {
 		t.Fatal("missing file accepted")
 	}
 	path := filepath.Join(root, "data", "curated", "apl", "a.json")
 	writeFile(t, path, `{"spec":"a","state":"written","rotation":{"type":"TypeAPL"}}`)
-	got, err := loadCuratedAPL(root, "a")
+	got, err := loadCuratedAPL(root, "a", "")
 	if err != nil || got.State != writtenAPL || !strings.Contains(string(got.Rotation), "TypeAPL") {
 		t.Fatalf("got %+v %v", got, err)
 	}
 	writeFile(t, path, `{"spec":"other","state":"written"}`)
-	if _, err := loadCuratedAPL(root, "a"); err == nil || !strings.Contains(err.Error(), `declares spec "other"`) {
+	if _, err := loadCuratedAPL(root, "a", ""); err == nil || !strings.Contains(err.Error(), `declares spec "other"`) {
 		t.Fatalf("mislabelled file: %v", err)
 	}
 	writeFile(t, path, `[`)
-	if _, err := loadCuratedAPL(root, "a"); err == nil {
+	if _, err := loadCuratedAPL(root, "a", ""); err == nil {
 		t.Fatal("bad json accepted")
 	}
 }
