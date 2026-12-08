@@ -62,7 +62,7 @@
     preRaidCopy,
     preRaidOffered,
   } from '../../lib/bis/pre-raid';
-  import { specLabel } from '../../lib/sim/spec-label';
+  import { specLabel } from '../../lib/sim/spec-row';
   import { SPEC_BY_KEY, type SpecStyle } from '../../lib/sim/specs';
   import { withParam } from '../../lib/ui/control-bar';
   import {

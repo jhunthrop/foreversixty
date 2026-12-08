@@ -9,7 +9,7 @@
 // not bundle every spec's BiS JSON at all), so this file re-derives the handful of pure
 // lookups load.ts also has (band levels, a band's entry) against the same BisFile shape
 // (./types) rather than pulling node:fs into the island.
-import { specRow } from '../sim/spec-label';
+import { specRow } from '../sim/spec-row';
 import { selectBand } from './presets';
 import type { BisBand, BisFile, BisSlot, Faction } from './types';
 

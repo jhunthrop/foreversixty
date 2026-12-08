@@ -17,7 +17,7 @@ import type { TalentIndex } from '../planner/rules';
 import { talentsString } from '../sim/character';
 import { SLOTS, type Gear, type Slot } from '../planner/types';
 import { MAX_LEVEL } from '../sim/character';
-import { isSimulatedSpec } from '../sim/spec-label';
+import { isSimulatedSpec } from '../sim/spec-row';
 import { presetOf, RAID_PRESET } from './presets';
 import { bandTopLevel } from './rotation-view';
 import type { BisBand } from './types';
