@@ -85,11 +85,11 @@ func loadCuratedAPL(repoRoot, spec, variant string) (curatedAPL, error) {
 // talents (there, gear is held fixed; here, gear AND talents are held
 // fixed).
 type bisBand struct {
-	Band    int    `json:"band"`
-	Preset  string `json:"preset"`
-	Faction string `json:"faction"`
-	Race    string `json:"race"`
-	Talents string `json:"talents"`
+	Band    int       `json:"band"`
+	Preset  string    `json:"preset"`
+	Faction string    `json:"faction"`
+	Race    string    `json:"race"`
+	Talents string    `json:"talents"`
 	Slots   []bisSlot `json:"slots"`
 }
 
