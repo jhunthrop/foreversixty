@@ -52,6 +52,9 @@ export interface DollCell {
   empty?: string;
   /** A two-hander covers this off hand: the socket shows it greyed. */
   coveredBy?: ItemRef;
+  /** An empty slot drawn as the client's dark socket, with this as its line 2 ("Two-handed"):
+   *  the off hand under a two-hander on a playstyle's list (survival playstyles spec 4.2). */
+  socket?: string;
 }
 
 /** The order a doll opens in: head to ranged down the character panel's left, then hands to the

@@ -11,6 +11,7 @@
   import type { LiveGate } from '../../lib/planner/live-gate';
   import { classOption } from '../../lib/ui/select-options';
   import Select from '../ui/Select.svelte';
+  import { buildStyle, specStyleLine } from '../../lib/styles/spec-line';
 
   let {
     store,
@@ -44,6 +45,10 @@
   const statusLine = $derived(store.refusal ?? (live.state === 'error' ? live.message : null) ?? '');
 
   const scoreUnit = $derived(scoreUnitForBuild(store.classSlug, store.split));
+
+  // Survival playstyles spec 4.5: the loaded code names its style, so the bar says so in words
+  // after the spec ("Survival Hunter · Weave"); a build no style's detect rule matches adds nothing.
+  const named = $derived(buildStyle(store.classSlug, store.split, store.level));
 </script>
 
 <div
@@ -78,6 +83,15 @@
       {store.level}
     </span>
   </div>
+
+  {#if named}
+    <div class="flex flex-col gap-1">
+      <span class="quiet-label">Build</span>
+      <span class="text-strong text-[15px] leading-11" data-testid="planner-style">
+        {specStyleLine(named.spec.full_name, named.style.label)}
+      </span>
+    </div>
+  {/if}
 
   <div class="flex flex-col gap-1">
     <span class="quiet-label">Points left</span>

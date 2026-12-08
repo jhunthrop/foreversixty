@@ -17,6 +17,7 @@
     tabs,
     answer,
     actions,
+    style,
   }: {
     name: string;
     classSlug: string;
@@ -27,6 +28,8 @@
     answer: Snippet;
     /** The answer's actions (save, open, the next tool), beside it on the head's row. */
     actions?: Snippet;
+    /** The playstyle fact and its Segmented (survival playstyles spec 4.3), after the lines. */
+    style?: Snippet;
   } = $props();
 </script>
 
@@ -36,5 +39,6 @@
     {#each lines as line, index (index)}<span data-testid={index === 0 ? 'sim-head-meta' : 'sim-head-source'}
         >{line}</span
       >{/each}
+    {#if style}{@render style()}{/if}
   {/snippet}
 </PageHeader>

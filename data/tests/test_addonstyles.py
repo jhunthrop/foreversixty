@@ -65,14 +65,20 @@ def test_an_enabled_style_with_no_band_gets_no_key():
     assert list(split) == [SURVIVAL]
 
 
-def test_a_style_apl_is_not_a_spec_of_its_own(tmp_path: Path):
-    for name in ("hunter-survival.json", "hunter-survival.weave.json", "mage-frost.json"):
+def test_a_style_apl_lives_under_variants_and_is_not_a_spec_of_its_own(tmp_path: Path):
+    (tmp_path / "variants").mkdir()
+    for name in ("hunter-survival.json", "variants/hunter-survival.weave.json", "mage-frost.json"):
         (tmp_path / name).write_text("{}")
     assert apl_specs(tmp_path) == ["hunter-survival", "mage-frost"]
     assert style_apl_stems(tmp_path, WEAVE_OFF) == {}
     assert style_apl_stems(tmp_path, WEAVE_ON) == {
-        "hunter-survival:weave": ("hunter-survival", "hunter-survival.weave")
+        "hunter-survival:weave": ("hunter-survival", "variants/hunter-survival.weave")
     }
+
+
+def test_a_style_apl_beside_the_spec_apl_is_not_read(tmp_path: Path):
+    (tmp_path / "hunter-survival.weave.json").write_text("{}")
+    assert style_apl_stems(tmp_path, WEAVE_ON) == {}
 
 
 def test_an_enabled_style_with_no_apl_gets_no_rotation(tmp_path: Path):

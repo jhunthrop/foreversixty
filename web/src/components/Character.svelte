@@ -12,7 +12,10 @@
   import { bandForLevel } from '../lib/bis/hover';
   import { scoreUnitWord, slotScoreUnitFor } from '../lib/bis/tank-view';
   import { pickCells, wornCells } from '../lib/character/doll';
-  import { loadGearContext, type GearContext } from '../lib/character/gear-context';
+  import { gearForBand, loadGearContext, type GearContext } from '../lib/character/gear-context';
+  import { rememberStyle } from '../lib/styles/character-style';
+  import { playstyleCopy } from '../lib/styles/copy';
+  import { characterGearStyle, headStyleLabel } from '../lib/styles/gear-style';
   import {
     bestRows,
     buildRows,
@@ -65,6 +68,7 @@
   import Ordered from './ui/Ordered.svelte';
   import Row from './ui/Row.svelte';
   import Section from './ui/Section.svelte';
+  import Segmented from './ui/Segmented.svelte';
   import Spark from './ui/Spark.svelte';
 
   let { path = null }: { path?: CharacterPath | null } = $props();
@@ -163,24 +167,47 @@
   const faction = $derived(data === null ? null : factionOfRace(data.character.race));
   const forever = $derived(foreverOf(data));
   const scored = $derived(hasScore(forever));
-  const gear = $derived(data?.gear ?? []);
+  const apiGear = $derived(data?.gear ?? []);
   const specBis = $derived(
     data === null
       ? null
       : bisHref(data.character.class, pageSpec(data, own), data.character.level, data.character.race),
   );
 
+  /** Survival playstyles spec 4.6: the style the gear is measured against; a press this visit
+   *  wins. Absent unless the spec has a second style switched on at this level. */
+  let chosenStyle = $state<string | null>(null);
+  const gearStyleView = $derived(
+    characterGearStyle(
+      data?.gear_spec ?? null,
+      level,
+      own,
+      chosenStyle,
+      typeof window === 'undefined' ? '' : window.location.search,
+    ),
+  );
+  /** A non-default style's id: its band replaces the default's. */
+  const bandStyle = $derived(gearStyleView?.isDefault === false ? gearStyleView.resolved.style : undefined);
+
+  function chooseStyle(style: string): void {
+    const spec = data?.gear_spec;
+    if (spec === null || spec === undefined) return;
+    chosenStyle = style;
+    rememberStyle(spec, style, own ?? undefined);
+  }
+
   /** The items file and the band (C2, C4); undefined while they load. */
   let context = $state<GearContext | undefined>(undefined);
   $effect(() => {
     const page = data;
+    const style = bandStyle;
     context = undefined;
     if (page === null) return;
     if ((page.gear ?? []).length === 0) {
       context = { table: null, band: null };
       return;
     }
-    const input = { build, classSlug, gearSpec: page.gear_spec ?? null, level, faction };
+    const input = { build, classSlug, gearSpec: page.gear_spec ?? null, level, faction, style };
     void loadGearContext(input).then((loaded) => {
       if (data === page) context = loaded;
     });
@@ -189,6 +216,12 @@
   const band = $derived(context?.band ?? null);
   const pricer = $derived(
     table !== null && band !== null ? bandPricer(band, (id) => table.get(id)?.item) : UNPRICED,
+  );
+  /** The API measures against the default style's band; a style's own band is read here. */
+  const gear = $derived(
+    band !== null && bandStyle !== undefined && context?.styleMissing !== true
+      ? gearForBand(apiGear, band, pricer)
+      : apiGear,
   );
   const slots = $derived(slotsFromCharacterGear(gear, table, pricer));
   const unit = $derived(band === null ? 'DPS' : scoreUnitWord(slotScoreUnitFor(band)));
@@ -203,7 +236,11 @@
     unread ? pickCells(gear, table, classSlug ?? '') : wornCells(slots, classSlug ?? '', owned),
   );
   const note = $derived(
-    context === undefined || unread ? null : paperdollNote(unknownCount(slots), table === null),
+    context?.styleMissing === true && gearStyleView !== undefined
+      ? playstyleCopy.emptyNote(gearStyleView.label, gearStyleView.options[0]?.label ?? '')
+      : context === undefined || unread
+        ? null
+        : paperdollNote(unknownCount(slots), table === null),
   );
   /** The owner's waiting facts; an export that carried nothing reads one neutral line instead. */
   const waiting = $derived.by(() => {
@@ -232,6 +269,17 @@
   );
   const unloggedName = $derived(resolved === null ? '' : nameFromSlug(decodeURIComponent(resolved.slug)));
 </script>
+
+{#snippet styleSegment()}
+  {#if gearStyleView !== undefined}<Segmented
+      options={gearStyleView.options}
+      value={gearStyleView.resolved.style ?? null}
+      label={playstyleCopy.groupLabel}
+      size="sm"
+      onChange={chooseStyle}
+      testid="character-gear-style"
+    />{/if}
+{/snippet}
 
 <!-- The upgrade's "Upgrade:" lead drops on a phone, so the item and its source fit one line. -->
 {#snippet waitingText(fact: WaitingFact)}<span class="text-gold block truncate font-semibold"
@@ -299,7 +347,7 @@
             class={CREST_CLASS}
           />{/snippet}
         {#snippet meta()}
-          {#each headFacts(data, resolved, own) as fact (fact.key)}
+          {#each headFacts(data, resolved, own, headStyleLabel(gearStyleView)) as fact (fact.key)}
             {#if fact.href}<a class={LINK} href={fact.href} data-testid={`character-fact-${fact.key}`}
                 >{fact.text}</a
               >{:else}<span data-testid={`character-fact-${fact.key}`}>{fact.text}</span>{/if}
@@ -428,6 +476,7 @@
           bisHref={specBis}
           loading={context === undefined}
           {note}
+          head={gearStyleView === undefined ? undefined : styleSegment}
         /></Ordered
       >
     {/if}

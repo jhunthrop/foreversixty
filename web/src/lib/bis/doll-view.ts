@@ -550,3 +550,13 @@ export function whereGroups(model: BisBandModel, cells: readonly DollCell[]): Wh
       slots: group.slots,
     }));
 }
+
+/** A two-hander's off hand as the client draws it (survival playstyles spec 4.2): the empty dark
+ *  socket labelled "Two-handed" in place of the greyed weapon. Other cells are returned as they are. */
+export function twoHandedSockets(cells: readonly DollCell[]): DollCell[] {
+  return cells.map((cell) =>
+    cell.coveredBy === undefined || cell.item !== null
+      ? cell
+      : { slot: cell.slot, label: cell.label, item: null, socket: gearCopy.paperdoll.twoHanded },
+  );
+}

@@ -39,7 +39,7 @@ export function guideRotation(
   role: GuideRole,
   describedTrees: readonly DecodedTreeView[],
   /** A non-default playstyle: its own rotation (`hunter-survival:weave`) and APL
-   *  (`hunter-survival.weave.json`). Empty-safe: no file yet reads as no list. */
+   *  (`variants/hunter-survival.weave.json`). Empty-safe: no file yet reads as no list. */
   style?: string,
 ): RotationLists | undefined {
   const top = bandTopLevel(GUIDE_ROTATION_LEVEL);

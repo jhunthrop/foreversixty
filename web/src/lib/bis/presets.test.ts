@@ -93,6 +93,31 @@ describe('selectBand on a file with raid entries', () => {
   });
 });
 
+describe('selectBand and playstyle bands (survival playstyles spec 9.3)', () => {
+  const weave = (setDps: number, preset?: 'bare' | 'raid'): BisBand => ({
+    ...band(60, 'alliance', setDps, preset),
+    style: 'weave',
+  });
+  // A styled band ahead of the default's, so only the filter keeps it out.
+  const styled = fileOf([
+    weave(900, 'raid'),
+    band(60, 'alliance', 300, 'raid'),
+    weave(800, 'bare'),
+    band(60, 'alliance', 200, 'bare'),
+  ]);
+
+  it("reads the default style's band unless a style is asked for", () => {
+    expect(selectBand(styled, 60, 'alliance')?.set_dps).toBe(300);
+    expect(selectBand(styled, 60, 'alliance', 'bare')?.set_dps).toBe(200);
+  });
+
+  it("reads a style's own band, preset rules unchanged", () => {
+    expect(selectBand(styled, 60, 'alliance', undefined, 'weave')?.set_dps).toBe(900);
+    expect(selectBand(styled, 60, 'alliance', 'bare', 'weave')?.set_dps).toBe(800);
+    expect(selectBand(styled, 60, 'alliance', undefined, 'other')).toBeUndefined();
+  });
+});
+
 describe('preset listings', () => {
   it('lists the presets a band offers, headline first', () => {
     expect(bandPresets(WITH_RAID, 60, 'alliance')).toEqual(['raid', 'bare']);

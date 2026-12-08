@@ -31,8 +31,12 @@ export function selectBand(
   band: number,
   faction: Faction,
   preset?: BisPresetId,
+  style?: string,
 ): BisBand | undefined {
-  const candidates = file.bands.filter((entry) => entry.band === band && entry.faction === faction);
+  // A playstyle's bands carry `style`; the default style's carry none (survival playstyles 9.3).
+  const candidates = file.bands.filter(
+    (entry) => entry.band === band && entry.faction === faction && entry.style === style,
+  );
   const wanted = preset ?? RAID_PRESET;
   return (
     candidates.find((entry) => presetOf(entry) === wanted) ??

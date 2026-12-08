@@ -659,7 +659,7 @@ def build_rotation(
     `rank_levels` the level the spec's published build takes each rank of each talent's
     spell (`load_spec_rank_levels`): a talent's row starts at its first point, and a row whose
     condition needs a rank known at that rank (`_talents_allow`). `apl_stem` reads a
-    playstyle's own APL (`hunter-survival.weave`) under the spec's rank tables."""
+    playstyle's own APL (`variants/hunter-survival.weave`) under the spec's rank tables."""
     apl_path = curated_dir / "apl" / f"{apl_stem or spec}.json"
     if not apl_path.exists():
         raise AddonRotationError(f"missing {apl_path}")

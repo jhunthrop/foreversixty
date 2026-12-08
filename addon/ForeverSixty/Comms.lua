@@ -606,7 +606,9 @@ function Comms.ownPlan(data, spec, equipped, level, faction)
 	-- as Chip.scoredUpgrades does); the gap is in Comms.ownSpec's, the build's own, the spec the
 	-- guild row shows and the hello names. The two agree whenever the talents lead in the build's tree.
 	local tooltip = ns.ItemTooltip
-	local plan = Progress.gearPlan(data, spec, level, faction or Compat.playerFaction(),
+	-- The BiS is the shown style's own bands where it has them (Follow.bisSpec); the weights stay the spec's.
+	local bisSpec = Follow.bisSpec(data, spec, { level = level })
+	local plan = Progress.gearPlan(data, bisSpec, level, faction or Compat.playerFaction(),
 		equipped or Gear.readEquipped(), current, tooltip ~= nil and tooltip.isMissing or nil, Sources.ALL)
 	if plan ~= nil then
 		plan.current = current

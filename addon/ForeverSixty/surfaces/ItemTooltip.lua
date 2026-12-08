@@ -612,6 +612,12 @@ local function chooseSlot(slots, equipped, weights, weapon)
 end
 
 --- The spec's own tree name ("Arms" for "warrior-arms"), Talents.tabName's.
+--- The key the context's BiS is read at: its `bisSpec` (the shown style's own bands, Follow.bisSpec),
+--- else its spec. Every pick and band the tooltip names reads it; the spec's name and weights do not.
+local function bisOf(ctx)
+	return ctx.bisSpec or ctx.spec
+end
+
 local function specName(data, spec)
 	if spec == nil then
 		return nil
@@ -1257,13 +1263,13 @@ function ItemTooltip.section(ctx)
 		end
 	end
 
-	local specBis = ctx.spec ~= nil and type(data.bis) == "table" and data.bis[ctx.spec] or nil
+	local specBis = ctx.spec ~= nil and type(data.bis) == "table" and data.bis[bisOf(ctx)] or nil
 	local currentBand = ctx.faction and Gear.bandFor(specBis, ctx.level) or nil
 	local nextBand = ItemTooltip.nextBand(specBis, currentBand)
 	-- Below the spec's first band, that band's picks are upcoming.
 	local firstBand = ctx.faction and currentBand == nil and Gear.firstBand(specBis, ctx.level) or nil
 	if firstBand ~= nil and wornSlot == nil
-		and ItemTooltip.plannedBand(data, ctx.spec, ctx.faction, slots, item.itemId, ctx.level) == firstBand then
+		and ItemTooltip.plannedBand(data, bisOf(ctx), ctx.faction, slots, item.itemId, ctx.level) == firstBand then
 		-- Case 11: a bag item the first band names is planned, never scored against a band the
 		-- character is not in.
 		verdict = { kind = "planned", band = firstBand, color = "clientGold",
@@ -1284,13 +1290,13 @@ function ItemTooltip.section(ctx)
 	end
 	-- The slot's one target (Progress.targetFor): the band's pick; `unshowable` when the data
 	-- names one the client can show none of. The gear gap measures the same target.
-	local aimed = Progress.targetFor(data, ctx.spec, currentBand, ctx.faction, slots, slot,
+	local aimed = Progress.targetFor(data, bisOf(ctx), currentBand, ctx.faction, slots, slot,
 		item.itemId, equipped, isMissing)
 	local pick, isPick, pickWorn, unshowable = aimed.pick, aimed.isPick, aimed.worn, aimed.unshowable
 	--- The slot of the item's own whose band pick is `itemId` (a ring's second finger), else `slot`.
 	local function pickSlotOf(itemId)
 		for _, candidate in ipairs(slots) do
-			local found = Gear.pick(ctx.spec, currentBand, ctx.faction, candidate, data)
+			local found = Gear.pick(bisOf(ctx), currentBand, ctx.faction, candidate, data)
 			if found ~= nil and found.item_id == itemId then
 				return candidate
 			end
@@ -1387,12 +1393,12 @@ function ItemTooltip.section(ctx)
 	local function atLineFor(band, first)
 		local upcoming
 		if first then
-			upcoming = Gear.pick(ctx.spec, band, ctx.faction, slot, data)
+			upcoming = Gear.pick(bisOf(ctx), band, ctx.faction, slot, data)
 			if upcoming ~= nil and upcoming.item_id == item.itemId then
 				upcoming = nil
 			end
 		else
-			upcoming = Gear.pick(ctx.spec, band, ctx.faction, slot, data)
+			upcoming = Gear.pick(bisOf(ctx), band, ctx.faction, slot, data)
 		end
 		if upcoming == nil or isMissing(upcoming.item_id) then
 			return nil
@@ -1456,7 +1462,7 @@ function ItemTooltip.section(ctx)
 			-- whose pick changes (owner, 2026-11-13: always the next band's pick with its level), the
 			-- upgrade's source under Shift; with no later band, its source under it.
 			verdict = nextLine
-			local after = ItemTooltip.bandAfter(data, ctx.spec, ctx.faction, pickSlotOf(pick.item_id), currentBand,
+			local after = ItemTooltip.bandAfter(data, bisOf(ctx), ctx.faction, pickSlotOf(pick.item_id), currentBand,
 				pick.item_id)
 			local at = after ~= nil and atLineFor(after, false) or nil
 			support = at or sourceLine
@@ -1482,7 +1488,7 @@ function ItemTooltip.section(ctx)
 			-- Case 18: worn and the pick; case 19: the pick gains under the floor. Both name the band
 			-- the pick holds for, then the band whose pick changes (owner, 2026-11-13).
 			local pickId = pick.item_id
-			local after = ItemTooltip.bandAfter(data, ctx.spec, ctx.faction, pickSlotOf(pickId), currentBand, pickId)
+			local after = ItemTooltip.bandAfter(data, bisOf(ctx), ctx.faction, pickSlotOf(pickId), currentBand, pickId)
 			local name = (not isPick and not pickWorn) and pickName(pickId) or nil
 			if isPick then
 				verdict = { kind = "bis", text = ItemTooltip.bestText(currentBand, after), color = "clientGold" }
@@ -1522,7 +1528,7 @@ function ItemTooltip.section(ctx)
 		if isPick then
 			-- Case 8: the band's pick, gold ("Best for 40 to 49"); an upgrade keeps its figure and says
 			-- so under it.
-			local after = ItemTooltip.bandAfter(data, ctx.spec, ctx.faction, pickSlotOf(pick.item_id), currentBand,
+			local after = ItemTooltip.bandAfter(data, bisOf(ctx), ctx.faction, pickSlotOf(pick.item_id), currentBand,
 				pick.item_id)
 			local best = { kind = "bis", text = ItemTooltip.bestText(currentBand, after), color = "clientGold" }
 			if verdict.upgrade then
@@ -1635,7 +1641,7 @@ function ItemTooltip.emptySlotSection(ctx, slot)
 		return lines, nil, pending, head
 	end
 	local noPick = { kind = "noPick", text = L.tooltipNoPick, color = "muted", role = "verdict" }
-	local specBis = type(data.bis) == "table" and data.bis[ctx.spec] or nil
+	local specBis = type(data.bis) == "table" and data.bis[bisOf(ctx)] or nil
 	local band = ctx.faction and Gear.bandFor(specBis, ctx.level) or nil
 	local first = ctx.faction and band == nil and Gear.firstBand(specBis, ctx.level) or nil
 	if band == nil and first == nil then
@@ -1647,7 +1653,7 @@ function ItemTooltip.emptySlotSection(ctx, slot)
 	if first ~= nil then
 		lines[1] = { kind = "firstBand", color = "muted", role = "verdict",
 			text = string.format(L.tooltipUntilFirstBand, first) }
-		local upcoming = reachablePick(Progress.slotPicks(data, ctx.spec, first, ctx.faction, equipped)[slot],
+		local upcoming = reachablePick(Progress.slotPicks(data, bisOf(ctx), first, ctx.faction, equipped)[slot],
 			isMissing)
 		if upcoming ~= nil then
 			local name = pickNameOf(data, nameOf, pending, upcoming.item_id)
@@ -1665,10 +1671,10 @@ function ItemTooltip.emptySlotSection(ctx, slot)
 		end
 		return lines, nil, pending, head
 	end
-	local picks = Progress.slotPicks(data, ctx.spec, band, ctx.faction, equipped)
+	local picks = Progress.slotPicks(data, bisOf(ctx), band, ctx.faction, equipped)
 	local pick = reachablePick(picks[slot], isMissing)
 	if pick == nil then
-		local _, filteredOut = Gear.pick(ctx.spec, band, ctx.faction, slot, data)
+		local _, filteredOut = Gear.pick(bisOf(ctx), band, ctx.faction, slot, data)
 		lines[1] = filteredOut and { kind = "noPick", text = ItemTooltip.noSlotFromSourcesText(slot), color = "muted",
 			role = "verdict" } or noPick
 		return lines, nil, pending, head
@@ -1743,6 +1749,7 @@ function ItemTooltip.baseContext(data)
 	end
 	return {
 		data = data, spec = spec, current = current,
+		bisSpec = Follow.bisSpec(data, spec),
 		classToken = classSlug ~= nil and classSlug:upper() or nil,
 		level = Compat.playerLevel(), faction = Compat.playerFaction(),
 		equipped = Gear.readEquipped(), build = Follow.build,
@@ -1810,7 +1817,7 @@ end
 --- spec (one per paper-doll slot, 17 at most) it does not hold yet, so the
 --- next upgrade's name and compare tooltip are there on the first hover.
 function ItemTooltip.warmPicks(data)
-	local spec = currentSpec(data)
+	local spec = Follow.bisSpec(data, (currentSpec(data)))
 	local faction = Compat.playerFaction()
 	local specBis = spec ~= nil and type(data.bis) == "table" and data.bis[spec] or nil
 	local band = faction ~= nil and Gear.bandFor(specBis, Compat.playerLevel()) or nil

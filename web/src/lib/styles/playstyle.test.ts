@@ -215,7 +215,7 @@ describe('the style data slots', () => {
   it('keys a style beside its spec and leaves the default on the spec key', () => {
     expect(styleDataKey('hunter-survival')).toBe('hunter-survival');
     expect(styleDataKey('hunter-survival', 'weave')).toBe('hunter-survival:weave');
-    expect(styleAplName('hunter-survival', 'weave')).toBe('hunter-survival.weave');
+    expect(styleAplName('hunter-survival', 'weave')).toBe('variants/hunter-survival.weave');
     expect(styleAplName('hunter-survival')).toBe('hunter-survival');
   });
 });

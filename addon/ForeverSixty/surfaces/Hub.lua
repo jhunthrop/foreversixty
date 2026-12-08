@@ -44,6 +44,8 @@ local Widgets = ns.Widgets or require("Widgets")
 local Prefs = ns.Prefs or require("Prefs")
 local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
+local Style = ns.Style or require("Style")
+local Follow = ns.Follow or require("Follow")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local HubPlates = ns.HubPlates or require("HubPlates")
 
@@ -632,12 +634,37 @@ function Hub.refresh()
 	return drawHeader(Hub.headerFor(Hub.tab(Hub.active)))
 end
 
+--- The footer's playstyle line (spec 2026-12-07-survival-playstyles 4.7): "Weave is simmed, not yet
+--- checked against logs." while `style` is a switched-on style of `spec` not yet checked against logs;
+--- nil for the default, a checked style, a switched-off one or a spec without styles. Pure.
+function Hub.styleMarker(data, spec, style)
+	local unchecked = spec ~= nil and style ~= nil and Style.unchecked(data, spec, style) or nil
+	return unchecked ~= nil and string.format(L.styleMarker, unchecked.label) or nil
+end
+
+--- Draws the marker for the style the addon shows for the character's spec (Follow.currentStyle), or
+--- hides it. The text drawn, or nil.
+function Hub.drawMarker()
+	local footer = Hub.footer
+	if footer == nil or footer.marker == nil then
+		return nil
+	end
+	local data = Hub.data or ns.Data
+	local spec = type(data) == "table" and Follow.currentSpec(data) or nil
+	local text = Hub.styleMarker(data, spec, Follow.currentStyle(data, spec))
+	footer.marker:SetText(text or "")
+	Theme.setShown({ footer.marker }, text ~= nil)
+	return text
+end
+
 --- The footer's two hints: what Escape does (Escape closes, by default) and what Enter does (none: hidden).
+--- The playstyle marker is drawn again with them (Hub.drawMarker), every tab setting its hints on show.
 function Hub.setHints(escape, enter)
 	local footer = Hub.footer
 	if footer == nil then
 		return nil
 	end
+	Hub.drawMarker()
 	footer.escape:SetText(escape or L.windowEscClose)
 	if enter ~= nil and enter ~= "" then
 		footer.enter:SetText(enter)

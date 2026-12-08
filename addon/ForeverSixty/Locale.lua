@@ -732,6 +732,12 @@ L.dialogEnterPreview = "Enter to preview"
 L.dialogKindLeveling = "Level 60 build"
 L.dialogKindRaid = "Raid build"
 L.dialogKindBoth = "Level 60 and raid build"
+-- Playstyles (design/specs/2026-12-07-survival-playstyles.md 4.7): a style's builds as their own block
+-- ("Survival, weave"), a followed style's build name ("Survival (weave) raid build") and the hub
+-- footer's one line while the style is not yet checked against logs.
+L.styleBlock = "%s, %s"
+L.styleStem = "%s (%s)"
+L.styleMarker = "%s is simmed, not yet checked against logs."
 L.dialogFollow = "Follow"
 L.dialogClickFollow = "Click to follow"
 L.dialogFollowingMark = "Following"

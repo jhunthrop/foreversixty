@@ -6,6 +6,11 @@ role: dps
 build: 'FS1:1.60.1.71309:hunter:night-elf:5/005005201/500230230050222151:'
 buildWhy: "Melee hunter: Lone Wolf, Predator's Edge and Lightning Reflexes"
 recommendedRaces: [night-elf, orc]
+styles:
+  weave:
+    build: 'FS1:1.60.1.71309:hunter:night-elf:0/00530501114/500230230050220151:'
+    buildWhy: 'Weave: 0/20/31 with Strider Kick'
+    statPriority: [Hit, Critical strike, Attack speed, Agility, Strength, Attack power, Intellect]
 alsoRecommendedRaces: [troll]
 statPriority: [Hit, Critical strike, Agility, Intellect, Strength, Attack power, Attack speed]
 description: 'How to play a melee Survival Hunter in Forever: talents, the Raptor Strike and Mongoose Bite priority, Lone Wolf, stats, consumables and race picks.'

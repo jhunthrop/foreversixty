@@ -230,6 +230,16 @@
             onfocus={() => choose(slot)}
             onclick={() => choose(slot)}>{@render icon(face)}</button
           >
+        {:else if cell?.socket}
+          <!-- An empty socket the client draws dark (a two-hander's off hand on a playstyle list). -->
+          <span
+            class="pdf-slot pdf-hollow"
+            style={boxStyle(slotBox(slot))}
+            role="img"
+            aria-label="{cell.label}: {cell.socket}"
+            data-testid="paperdoll-frame-socket-{slot}"
+            ><span class="pdf-icon pdf-socket pdf-dark" data-icon-socket></span></span
+          >
         {/if}
       {/each}
       <span class="pdf-medal" style={boxStyle(MEDALLION_BOX)} data-region={REGION.paperdollMedallion}
@@ -300,7 +310,12 @@
           {:else}
             <span class="pdf-item pdf-empty">
               <span class="pdf-cell"></span>
-              <span class="pdf-sub">{cell?.label ?? SLOT_DISPLAY_LABELS[slot as Slot]}</span>
+              <span class="min-w-0">
+                <span class="pdf-sub">{cell?.label ?? SLOT_DISPLAY_LABELS[slot as Slot]}</span>
+                {#if cell?.socket}<span class="pdf-sub" data-testid="paperdoll-list-socket-{slot}"
+                    >{cell.socket}</span
+                  >{/if}
+              </span>
             </span>
           {/if}
         </li>
@@ -356,6 +371,14 @@
     border-radius: var(--radius-icon);
     box-shadow: 0 0 0 1px black;
     background: var(--color-bg);
+  }
+  /* An empty socket: the client's dark slot, no quality border, nothing to choose. */
+  .pdf-hollow {
+    cursor: default;
+  }
+  .pdf-dark {
+    border-color: var(--color-line);
+    background: black;
   }
   .pdf-covered {
     filter: grayscale(1) brightness(0.55);

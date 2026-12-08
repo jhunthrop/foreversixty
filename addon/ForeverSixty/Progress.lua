@@ -15,6 +15,7 @@ local Export = ns.Export or require("Export")
 local Compat = ns.Compat or require("Compat")
 local Gear = ns.Gear or require("Gear")
 local Follow = ns.Follow or require("Follow")
+local Style = ns.Style or require("Style")
 local Rules = ns.Rules or require("Rules")
 
 local Progress = {}
@@ -444,7 +445,8 @@ local WEAPON_SLOTS = { main_hand = true, off_hand = true, ranged = true }
 
 --- Whether a spec fights in melee (Rules.hitType), so its weapons lead the slot list.
 local function isMelee(spec)
-	return Rules.hitType(spec) == "melee"
+	-- A style's BiS key ("hunter-survival:weave") orders slots as its spec does.
+	return Rules.hitType((Style.split(spec))) == "melee"
 end
 
 --- The paper doll's slot order (Export.INVENTORY_SLOTS), with main hand,

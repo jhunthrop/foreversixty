@@ -3,6 +3,7 @@
 // plain functions over the GET /v1/characters/... answer, so the page island only lays them out:
 // the head's fact line, the upgrade total in the band's unit, the owner's one Next line, the five
 // best fights, the three builds seen and the not-found copy.
+import { specStyleLine } from '../styles/spec-line';
 import type { MeCharacter } from '../account/api';
 import {
   characterHeaderCopy,
@@ -114,13 +115,22 @@ export interface HeadFact {
 
 /** C3: level and race, spec and class, the talent split (to the planner), the guild, the realm,
  *  the ruleset and region; the owner's sync line is added by the caller. Unknown pieces are left out. */
-export function headFacts(page: CharacterPage, path: CharacterPath, own: MeCharacter | null): HeadFact[] {
+export function headFacts(
+  page: CharacterPage,
+  path: CharacterPath,
+  own: MeCharacter | null,
+  /** A stored or inferred playstyle ("Weave", survival playstyles spec 4.6), as plain words. */
+  styleLabel?: string,
+): HeadFact[] {
   const header = profileHeader(page, path, own ?? undefined);
   const facts: HeadFact[] = [];
   if (header.levelRace !== null) facts.push({ key: 'level', text: header.levelRace });
   for (const piece of header.pieces) {
     if (piece.key === 'spec') {
-      facts.push({ key: 'spec', text: specClassLabel(page.character.class, pageSpec(page, own)) });
+      facts.push({
+        key: 'spec',
+        text: specStyleLine(specClassLabel(page.character.class, pageSpec(page, own)), styleLabel),
+      });
       if (piece.split !== undefined) facts.push({ key: 'split', text: piece.split, href: plannerHref(own) });
     } else facts.push({ key: piece.key, text: piece.text, href: piece.href });
   }

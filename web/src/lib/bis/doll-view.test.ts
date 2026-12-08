@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  twoHandedSockets,
   changedCount,
   dollCellFor,
   dollSummary,
@@ -341,5 +342,24 @@ describe('whereGroups', () => {
         slots: ['head', 'shoulder'],
       },
     ]);
+  });
+});
+
+describe('twoHandedSockets (survival playstyles spec 4.2)', () => {
+  const trident = { id: 279910, name: "Beastslayer's Trident", quality: 4 } as never;
+  const cells = [
+    { slot: 'main_hand', label: 'Main hand', item: trident },
+    { slot: 'off_hand', label: 'Off hand', item: null, coveredBy: trident },
+  ];
+
+  it('draws a covered off hand as the empty dark socket, "Two-handed", never the greyed weapon', () => {
+    const [main, off] = twoHandedSockets(cells);
+    expect(main).toBe(cells[0]);
+    expect(off).toEqual({ slot: 'off_hand', label: 'Off hand', item: null, socket: 'Two-handed' });
+  });
+
+  it('leaves an off hand with its own item alone', () => {
+    const dual = [{ slot: 'off_hand', label: 'Off hand', item: trident }];
+    expect(twoHandedSockets(dual)[0]).toBe(dual[0]);
   });
 });

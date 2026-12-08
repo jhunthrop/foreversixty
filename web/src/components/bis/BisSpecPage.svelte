@@ -39,6 +39,7 @@
     dollSummary,
     filteredPicks,
     sourceCounts,
+    twoHandedSockets,
     type DollCharacter,
   } from '../../lib/bis/doll-view';
   import { itinerary, simWeightsHref, stackView } from '../../lib/bis/frame-view';
@@ -191,7 +192,9 @@
   const picks = $derived(filteredPicks(model, choice));
   const changed = $derived(changedCount(model, picks));
   const deps = $derived({ items, unit: model.unit, character });
-  const cells = $derived(dollCellsFor(model, deps, picks, choiceWords(state.sources, state.band)));
+  const listCells = $derived(dollCellsFor(model, deps, picks, choiceWords(state.sources, state.band)));
+  /** A playstyle's list draws a two-hander's off hand as the dark "Two-handed" socket (spec 4.2). */
+  const cells = $derived(styleModel ? twoHandedSockets(listCells) : listCells);
   const stops = $derived(itinerary(model, cells));
   const stack = $derived(stackView(model));
   const figure = $derived(setFigureFor(model, state.sources, changed));

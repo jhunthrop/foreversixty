@@ -48,6 +48,9 @@
   import { isSimulatedSpec, specLabel } from '../../lib/sim/spec-label';
   import { mergeSpecRows } from '../../lib/sim/spec-state';
   import { createSimStore } from '../../lib/sim/store.svelte';
+  import { createSimStyle } from '../../lib/sim/sim-style.svelte';
+  import { playstyleCopy } from '../../lib/styles/copy';
+  import Segmented from '../ui/Segmented.svelte';
   import { SIM_TABS, tabHref, tabStateFor } from '../../lib/sim/tabs';
   import {
     decodeRequestParam,
@@ -462,6 +465,8 @@
   }
 
   const request = $derived(store.character === null ? null : store.buildRequest());
+  /** Survival playstyles spec 4.3: the strip's style and its swap. */
+  const simStyle = createSimStyle(store, bootstrap.treeVersion, () => request);
   const headLines = $derived.by(() => {
     const character = store.character;
     if (character === null || request === null) return [];
@@ -592,6 +597,21 @@
       classSlug={character.class_slug}
       lines={headLines}
     >
+      {#snippet style()}
+        {#if simStyle.view !== undefined}<span
+            class="inline-flex items-center gap-2"
+            data-testid="sim-head-style"
+            ><span data-testid="sim-head-style-fact">{simStyle.fact}</span><Segmented
+              options={simStyle.view.options}
+              value={simStyle.view.value}
+              label={playstyleCopy.groupLabel}
+              size="sm"
+              disabled={simStyle.busy || busy}
+              onChange={(value) => void simStyle.choose(value)}
+              testid="sim-style"
+            /></span
+          >{/if}
+      {/snippet}
       {#snippet tabs()}<SimToolTabs source={tabSource} {fallbackCode} keep={bootstrap.keep} />{/snippet}
       {#snippet answer()}
         <SimAnswer model={answerModel}>

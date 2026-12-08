@@ -12,6 +12,7 @@ ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Codec = ns.Codec or require("Codec")
 local Talents = ns.Talents or require("Talents")
+local Style = ns.Style or require("Style")
 local Export = ns.Export or require("Export")
 local Compat = ns.Compat or require("Compat")
 local Theme = ns.Theme or require("Theme")
@@ -422,7 +423,9 @@ function Follow.ensureDefault(data, character)
 			character.ranks or Talents.readRanks(data)) or "")
 		return nil
 	end
-	local builds = data.defaultBuilds[spec] or nil
+	local key, style
+	key, spec, style = Follow.styledKey(data, spec)
+	local builds = data.defaultBuilds[key] or nil
 	local kind = Follow.defaultKind(level, character.kind)
 	local default = type(builds) == "table" and builds[kind] or nil
 	if type(default) ~= "table" then
@@ -430,7 +433,8 @@ function Follow.ensureDefault(data, character)
 		return nil
 	end
 	local current = Follow.build
-	if current ~= nil and current.default and current.spec == spec and current.kind == kind then
+	if current ~= nil and current.default and current.spec == spec and current.style == style
+		and current.kind == kind then
 		return current
 	end
 	local code = defaultCode(data, classSlug, default.order)
@@ -441,10 +445,84 @@ function Follow.ensureDefault(data, character)
 	end
 	build.default = true
 	build.name = default.name
-	build.spec, build.kind = spec, kind
+	build.spec, build.style, build.kind = spec, style, kind
 	Follow.build = build
 	Follow.noBuildReason = nil
 	return build
+end
+
+--- The defaults' key a spec or style key reads (Style.dataKey over defaultBuilds), and the spec and
+--- style it stands for: "hunter-survival:weave" -> the same key, "hunter-survival", "weave" while the
+--- weave is switched on and its builds are published; else the bare spec and no style (the default's
+--- builds, as before playstyles). Pure.
+function Follow.styledKey(data, key)
+	local spec, style = Style.split(key)
+	local found = Style.dataKey(data, spec, style, "defaultBuilds")
+	if found == spec then
+		return spec, spec, nil
+	end
+	return found, spec, style
+end
+
+--- A default build's name without its kind ("Survival raid" -> "Survival"), the style named after
+--- it in brackets for a non-default style ("Survival (weave)", spec 4.7): nil for any other build.
+function Follow.defaultStem(data, build)
+	local stem = build.default and type(build.kind) == "string" and type(build.name) == "string"
+		and build.name:match("^(.-) " .. build.kind .. "$") or nil
+	if stem == nil or stem == "" or build.style == nil then
+		return stem
+	end
+	local label = Style.label(data, build.spec, build.style)
+	if label == nil or stem:lower():find(build.style, 1, true) then
+		return stem
+	end
+	return string.format(L.styleStem, stem, label:lower())
+end
+
+--- ForeverSixtyDB, where the style choice is saved (Style.saved, Style.save), made on first use.
+function Follow.styleDb()
+	ForeverSixtyDB = ForeverSixtyDB or {}
+	return ForeverSixtyDB
+end
+
+--- Following a spec's default (a build that carries its spec) saves its style while the spec shows
+--- another style's builds (Style.shown): the default's too, so going back to melee sticks (spec 4.7).
+--- Nothing is saved while every other style is switched off. True when saved.
+function Follow.rememberStyle(data, build)
+	if type(build) ~= "table" or type(build.spec) ~= "string"
+		or #Style.shown(data, build.spec, nil, "defaultBuilds") == 0 then
+		return false
+	end
+	return Style.save(Follow.styleDb(), data, build.spec, build.style or Style.default(data, build.spec))
+end
+
+--- The style the addon shows for `spec` (Style.resolve): the followed default's own, else the saved
+--- choice, else the detect rule over the ranks, else the default. nil for a spec without styles.
+--- `opts` { ranks, level, db } defaults to the client's and ForeverSixtyDB.
+function Follow.currentStyle(data, spec, opts)
+	if spec == nil or Style.list(data, spec) == nil then
+		return nil
+	end
+	opts = opts or {}
+	local build, followed = Follow.build, nil
+	if type(build) == "table" and build.spec == spec then
+		followed = build.style or Style.default(data, spec)
+	end
+	local db = opts.db
+	if db == nil then
+		db = ForeverSixtyDB
+	end
+	return Style.resolve(data, spec, { followed = followed, saved = Style.saved(db, spec),
+		ranks = opts.ranks or Talents.readRanks(data), level = opts.level or Compat.playerLevel() }).style
+end
+
+--- The key the player's BiS is read at for `spec`: the shown style's own bands when it has them
+--- (Style.dataKey over data.bis), else the spec. The BiS gap and the tooltips' picks read it.
+function Follow.bisSpec(data, spec, opts)
+	if spec == nil then
+		return nil
+	end
+	return Style.dataKey(data, spec, Follow.currentStyle(data, spec, opts), "bis")
 end
 
 --- The player's answer to the spec question (the tour's tiles, the panel's Pick, the chip's
@@ -458,7 +536,9 @@ function Follow.chooseDefault(data, spec, level, kind)
 	if not hasSavedBuild() then
 		return Follow.ensureDefault(data, { spec = spec, level = level, classSlug = classSlug, kind = kind })
 	end
-	local builds = type(data) == "table" and type(data.defaultBuilds) == "table" and data.defaultBuilds[spec] or nil
+	local key, style
+	key, spec, style = Follow.styledKey(data, spec)
+	local builds = type(data) == "table" and type(data.defaultBuilds) == "table" and data.defaultBuilds[key] or nil
 	level = level or Compat.playerLevel()
 	kind = Follow.defaultKind(level, kind)
 	local default = type(builds) == "table" and builds[kind] or nil
@@ -467,13 +547,13 @@ function Follow.chooseDefault(data, spec, level, kind)
 		return nil
 	end
 	local code = defaultCode(data, classSlug, default.order)
-	local name = Follow.buildName(data, { name = default.name, default = true, kind = kind })
+	local name = Follow.buildName(data, { name = default.name, default = true, kind = kind, spec = spec, style = style })
 	local build = code ~= nil and Follow.load(code, data, name) or nil
 	if build == nil then
 		Follow.noBuildReason = string.format(L.diagBuildRefused, Follow.specName(spec))
 		return nil
 	end
-	build.spec, build.kind = spec, kind
+	build.spec, build.style, build.kind = spec, style, kind
 	Follow.noBuildReason = nil
 	return build
 end
@@ -483,8 +563,7 @@ end
 --- the other kind still says so ("Beast Mastery raid build" at 42). Every other build, and every
 --- other surface, reads Follow.buildName.
 function Follow.panelBuildName(data, build, level)
-	local stem = build.default and type(build.kind) == "string" and type(build.name) == "string"
-		and build.name:match("^(.-) " .. build.kind .. "$") or nil
+	local stem = Follow.defaultStem(data, build)
 	if stem ~= nil and stem ~= "" and build.kind == Follow.defaultKind(level) then
 		return string.format(L.followBuildName, stem)
 	end
@@ -728,8 +807,7 @@ function Follow.buildName(data, build)
 		-- The data's own default is "Beast Mastery leveling" / "Arms raid": the player reads "Beast
 		-- Mastery level 60 build" (the site planner's word, L.followKindWord), the noun every other
 		-- build carries, with its kind.
-		local stem = build.default and type(build.kind) == "string"
-			and build.name:match("^(.-) " .. build.kind .. "$") or nil
+		local stem = Follow.defaultStem(data, build)
 		if stem ~= nil and stem ~= "" then
 			-- A default names its kind, so the player always reads which one is followed (2026-11-13).
 			return string.format(L.followKindBuildName, stem, L.followKindWord[build.kind] or build.kind)

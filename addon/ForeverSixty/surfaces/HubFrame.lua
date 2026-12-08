@@ -168,8 +168,8 @@ function HubFrame.paintBand(header, band)
 	return band
 end
 
---- The footer plate (spec 2.5): the plates' warm line over it, Escape's hint at the left and what a
---- click or Enter does now at the right.
+--- The footer plate (spec 2.5): the plates' warm line over it, Escape's hint at the left, what a
+--- click or Enter does now at the right, and the playstyle marker between them.
 function HubFrame.footer(frame, Hub)
 	local S, G = Theme.SIZES, Hub.LAYOUT
 	local footer = {}
@@ -190,6 +190,12 @@ function HubFrame.footer(frame, Hub)
 	footer.enter:SetJustifyH("RIGHT")
 	footer.enter:SetPoint("RIGHT", frame, "BOTTOMRIGHT", -S.hubSide, G.footer / 2)
 	footer.enter:Hide()
+	-- The playstyle marker (2026-12-07 survival playstyles 4.7): one line in the muted ink, centred
+	-- between the two hints, shown only while the style the addon shows is not yet checked against logs.
+	footer.marker = HubFrame.line(frame, "muted")
+	footer.marker:SetJustifyH("CENTER")
+	footer.marker:SetPoint("CENTER", frame, "BOTTOM", 0, G.footer / 2)
+	footer.marker:Hide()
 	return footer
 end
 

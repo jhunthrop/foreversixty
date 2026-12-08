@@ -49,6 +49,35 @@ function Style.default(data, spec)
 	return nil
 end
 
+--- A data key split back into its spec and style: "hunter-survival:weave" -> "hunter-survival",
+--- "weave"; a bare spec key -> the spec, nil.
+function Style.split(key)
+	if type(key) ~= "string" then
+		return key, nil
+	end
+	local spec, style = key:match("^(.-)" .. Style.SEPARATOR .. "(.+)$")
+	if spec == nil then
+		return key, nil
+	end
+	return spec, style
+end
+
+--- The style's label as the data names it ("Weave"), or nil.
+function Style.label(data, spec, id)
+	local style = find(data, spec, id)
+	return style ~= nil and style.label or nil
+end
+
+--- The style when it is enabled, not the default and not yet checked against logs (the marker's
+--- condition, section 4.7), else nil.
+function Style.unchecked(data, spec, id)
+	local style = find(data, spec, id)
+	if style == nil or style.default or style.enabled ~= true or style.logChecked ~= false then
+		return nil
+	end
+	return style
+end
+
 --- Whether `id` is one of the spec's styles and switched on.
 function Style.enabled(data, spec, id)
 	local style = find(data, spec, id)
@@ -70,6 +99,19 @@ function Style.dataKey(data, spec, style, tableName)
 	local key = Style.key(spec, style)
 	local tableData = type(data) == "table" and data[tableName] or nil
 	return type(tableData) == "table" and tableData[key] ~= nil and key or spec
+end
+
+--- The enabled, non-default styles shown at `level` (nil: any) whose `tableName` data exists
+--- under their own key: the styles a surface lists beside the default. Data order.
+function Style.shown(data, spec, level, tableName)
+	local shown = {}
+	for _, style in ipairs(Style.list(data, spec) or {}) do
+		if not style.default and available(style, level)
+			and Style.dataKey(data, spec, style.id, tableName) ~= spec then
+			shown[#shown + 1] = style
+		end
+	end
+	return shown
 end
 
 --- Whether the ranks meet a detect rule: `minPoints` or more in `tab`, with `ownTab` leading.

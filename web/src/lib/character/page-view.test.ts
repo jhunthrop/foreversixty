@@ -56,6 +56,13 @@ describe('headFacts', () => {
     expect(facts.find((fact) => fact.key === 'split')?.href).toBe('/planner');
   });
 
+  it('puts a stored or inferred playstyle after the spec as plain words (playstyles 4.6)', () => {
+    const spec = (label?: string) =>
+      headFacts(page, path, null, label).find((fact) => fact.key === 'spec')?.text;
+    expect(spec('Weave')).toBe('Holy Priest · Weave');
+    expect(spec()).toBe('Holy Priest');
+  });
+
   it('names the spec from the gear when nothing else does', () => {
     const bare = { ...page, builds_seen: [], gear_spec: 'hunter-beast-mastery' } as CharacterPage;
     expect(pageSpec(bare, null)).toBe('Beast Mastery');

@@ -22,6 +22,7 @@ local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Style = ns.Style or require("Style")
 local Gear = ns.Gear or require("Gear")
 local Progress = ns.Progress or require("Progress")
 local TalentClick = ns.TalentClick or require("TalentClick")
@@ -201,7 +202,8 @@ function Chip.pathSpecs(data, classSlug, ranks, level)
 	local class = type(data.classes) == "table" and data.classes[classSlug] or nil
 	local prefix = classSlug .. "-"
 	for slug in pairs(builds) do
-		if type(slug) == "string" and slug:sub(1, #prefix) == prefix then
+		-- A style's own builds ("hunter-survival:weave") are its spec's, never a spec to pick.
+		if type(slug) == "string" and slug:sub(1, #prefix) == prefix and Style.split(slug) == slug then
 			local part = slug:sub(#prefix + 1)
 			list[#list + 1] = {
 				slug = slug,
@@ -264,9 +266,13 @@ function Chip.chosenPath()
 end
 
 --- The player's answer to the spec question: follow the default build for `slug` (Follow.chooseDefault,
---- over a saved build too) and remember the choice for this character. The build followed.
+--- over a saved build too) and remember the choice for this character, and its playstyle while the
+--- spec shows more than one (Follow.rememberStyle). `slug` may be a style's key ("hunter-survival:weave",
+--- the Builds window's style rows). The build followed.
 function Chip.choosePath(slug, kind)
-	local build = Follow.chooseDefault(Chip.data or ns.Data, slug, nil, kind)
+	local data = Chip.data or ns.Data
+	local build = Follow.chooseDefault(data, slug, nil, kind)
+	Follow.rememberStyle(data, build)
 	local mine = characterPrefs(true)
 	if mine ~= nil then
 		-- The kind only when the player picked one (the Builds tab's rows); else the level decides.

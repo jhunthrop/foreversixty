@@ -7,6 +7,7 @@
      runners-up. A phone draws the frame's list form, the Upgrades under it. `cells` decides the
      words (lib/character/doll.ts); this lays them out. -->
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { isTie } from '../../lib/bis/doll-view';
   import type { BisBand } from '../../lib/bis/types';
   import { bandSlotFor, runnersUp } from '../../lib/character/gear-context';
@@ -37,6 +38,7 @@
     bisHref,
     loading = false,
     note = null,
+    head,
   }: {
     /** The panel's heading: "Gear", or the unread state's "Best in slot for level 30 to 39". */
     sectionTitle?: string;
@@ -61,6 +63,9 @@
     loading?: boolean;
     /** One muted line under the doll (items not in our data, a failed items file). */
     note?: string | null;
+    /** The section head's own control (the playstyle segment, survival playstyles spec 4.6):
+     *  it changes what this panel compares against, so it sits in this panel's head. */
+    head?: Snippet;
   } = $props();
 
   let selected = $state<string | null>(null);
@@ -188,6 +193,7 @@
   panel
   frame="framed"
   action={bisHref === null ? undefined : { label: characterPageCopy.gearAction, href: bisHref }}
+  {head}
   testid="character-gear-section"
 >
   <!-- The frame keeps to 640 px, centred. The Upgrades sit in its centre; where it gives way to its

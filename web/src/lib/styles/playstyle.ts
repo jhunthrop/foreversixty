@@ -148,8 +148,11 @@ export function styleDataKey(spec: string, style?: string): string {
   return style === undefined ? spec : `${spec}:${style}`;
 }
 
-/** A style's APL file base name under data/curated/apl: `hunter-survival.weave` beside
+/** The folder under data/curated/apl that holds a style's own APL (the engine lane's layout). */
+export const STYLE_APL_DIR = 'variants';
+
+/** A style's APL path stem under data/curated/apl: `variants/hunter-survival.weave` beside
  *  `hunter-survival` (spec 9.3). The engine lane writes the file; a missing one reads as no list. */
 export function styleAplName(spec: string, style?: string): string {
-  return style === undefined ? spec : `${spec}.${style}`;
+  return style === undefined ? spec : `${STYLE_APL_DIR}/${spec}.${style}`;
 }

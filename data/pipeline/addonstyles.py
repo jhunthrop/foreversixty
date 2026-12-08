@@ -21,6 +21,9 @@ from pipeline.specs import load_specs, resolve_styles, styles_json
 STYLE_SEPARATOR = ":"
 #: Separates the spec from the style in an APL file stem (`hunter-survival.weave.json`).
 APL_STYLE_SEPARATOR = "."
+#: A style's APL sits in this folder under data/curated/apl (the engine lane's layout:
+#: apl_sync copies `variants/hunter-survival.weave.json` to sim/request/apl).
+APL_VARIANTS_DIR = "variants"
 
 
 def style_key(spec: str, style: str) -> str:
@@ -110,11 +113,12 @@ def apl_specs(apl_dir: Path) -> list[str]:
 
 
 def style_apl_stems(apl_dir: Path, gate: StyleGate) -> dict[str, tuple[str, str]]:
-    """`<spec>:<style>` -> (spec, APL file stem) for each enabled style whose APL exists."""
+    """`<spec>:<style>` -> (spec, APL path stem under `apl_dir`) for each enabled style whose
+    APL exists in the variants folder."""
     stems: dict[str, tuple[str, str]] = {}
     for spec in sorted(gate.extras):
         for style in gate.extras[spec]:
-            stem = f"{spec}{APL_STYLE_SEPARATOR}{style}"
+            stem = f"{APL_VARIANTS_DIR}/{spec}{APL_STYLE_SEPARATOR}{style}"
             if (apl_dir / f"{stem}.json").exists():
                 stems[style_key(spec, style)] = (spec, stem)
     return stems

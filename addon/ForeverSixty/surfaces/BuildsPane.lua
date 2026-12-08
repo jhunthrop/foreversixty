@@ -14,6 +14,7 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Widgets = ns.Widgets or require("Widgets")
 local Talents = ns.Talents or require("Talents")
+local Style = ns.Style or require("Style")
 local Follow = ns.Follow or require("Follow")
 local Progress = ns.Progress or require("Progress")
 local Chip = ns.Chip or require("Chip")
@@ -144,24 +145,48 @@ function BuildsPane.specIcon(data, spec)
 	return type(name) == "string" and name ~= "" and BuildsPane.ICON_ROOT .. name or nil
 end
 
+--- One block's rows for the defaults' `key` (a spec, or a style's "<spec>:<style>"), the followed row
+--- carrying `next` and `nextIcon`: { spec = key, rows }, or nil without a build. Pure.
+local function specBlock(data, classSlug, key, level, followed, ranks)
+	local rows = specRows(data, classSlug, key, level, followed)
+	for _, row in ipairs(rows) do
+		if row.following then
+			local kind = row.kind == "both" and nil or row.kind
+			row.next, row.nextIcon = BuildsPane.nextLine(data, key, kind, ranks, level)
+		end
+	end
+	return #rows > 0 and { spec = key, rows = rows } or nil
+end
+
 --- The whole model: one block per spec with a build, in tree order (Chip.pathSpecs), each
---- { spec, name, playstyle, icon, rows }; the followed row carries `next` and `nextIcon`. Pure.
+--- { spec, name, playstyle, icon, rows }; the followed row carries `next` and `nextIcon`. A spec whose
+--- other styles are switched on and published shows one block per style, its default first, each
+--- named "<spec>, <style>" and keyed by the style's data key (Style.shown). Pure.
 function BuildsPane.blocks(data, classSlug, level, followed, ranks)
 	local blocks = {}
 	if type(data) ~= "table" or type(data.defaultBuilds) ~= "table" then
 		return blocks
 	end
 	for _, spec in ipairs(Chip.pathSpecs(data, classSlug, nil, level)) do
-		local rows = specRows(data, classSlug, spec.slug, level, followed)
-		for _, row in ipairs(rows) do
-			if row.following then
-				local kind = row.kind == "both" and nil or row.kind
-				row.next, row.nextIcon = BuildsPane.nextLine(data, spec.slug, kind, ranks, level)
-			end
+		local styles = Style.shown(data, spec.slug, level, "defaultBuilds")
+		local own = { key = spec.slug, name = spec.name, playstyle = spec.playstyle }
+		if #styles > 0 then
+			-- The spec's builds by style (spec 4.7): "Survival, melee" then "Survival, weave".
+			own.name = string.format(L.styleBlock, spec.name, Style.label(data, spec.slug,
+				Style.default(data, spec.slug)):lower())
 		end
-		if #rows > 0 then
-			blocks[#blocks + 1] = { spec = spec.slug, name = spec.name, playstyle = spec.playstyle,
-				icon = BuildsPane.specIcon(data, spec.slug), rows = rows }
+		local parts = { own }
+		for _, style in ipairs(styles) do
+			parts[#parts + 1] = { key = Style.key(spec.slug, style.id),
+				name = string.format(L.styleBlock, spec.name, style.label:lower()) }
+		end
+		for _, part in ipairs(parts) do
+			local block = specBlock(data, classSlug, part.key, level, followed, ranks)
+			if block ~= nil then
+				block.name, block.playstyle = part.name, part.playstyle
+				block.icon = BuildsPane.specIcon(data, spec.slug)
+				blocks[#blocks + 1] = block
+			end
 		end
 	end
 	return blocks
