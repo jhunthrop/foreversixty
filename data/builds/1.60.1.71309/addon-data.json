@@ -71593,7 +71593,7 @@
               "alternatives": []
             },
             "main_hand": {
-              "item_id": 2164,
+              "item_id": 870,
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
@@ -71607,24 +71607,6 @@
                   "item_id": 276203,
                   "source_kind": "vendor",
                   "source": "Friz Frazzlespark"
-                }
-              ]
-            },
-            "off_hand": {
-              "item_id": 10823,
-              "source_kind": "quest",
-              "source": "Bring the Light",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 9465,
-                  "source_kind": "dungeon",
-                  "source": "Uldaman"
-                },
-                {
-                  "item_id": 9608,
-                  "source_kind": "quest",
-                  "source": "Gyrodrillmatic Excavationators"
                 }
               ]
             },
@@ -71649,15 +71631,15 @@
           },
           "horde": {
             "head": {
-              "item_id": 7719,
-              "source_kind": "dungeon",
-              "source": "Scarlet Monastery: Herod",
+              "item_id": 10008,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10008,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 7719,
+                  "source_kind": "dungeon",
+                  "source": "Scarlet Monastery: Herod"
                 },
                 {
                   "item_id": 14604,
@@ -71872,7 +71854,7 @@
               "alternatives": []
             },
             "main_hand": {
-              "item_id": 2164,
+              "item_id": 870,
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
@@ -71886,19 +71868,6 @@
                   "item_id": 276203,
                   "source_kind": "vendor",
                   "source": "Friz Frazzlespark"
-                }
-              ]
-            },
-            "off_hand": {
-              "item_id": 10823,
-              "source_kind": "quest",
-              "source": "Bring the End",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 6802,
-                  "source_kind": "quest",
-                  "source": "Into The Scarlet Monastery"
                 }
               ]
             },
@@ -71936,12 +71905,11 @@
             19515,
             2951,
             1713,
-            2164,
-            10823,
+            870,
             13038
           ],
           "horde": [
-            7719,
+            10008,
             19536,
             1981,
             7378,
@@ -71952,8 +71920,7 @@
             19512,
             2951,
             1713,
-            2164,
-            10823,
+            870,
             13038
           ]
         },
@@ -71972,10 +71939,7 @@
               5.0,
               9.0
             ],
-            "white": [
-              24.0,
-              28.0
-            ],
+            "white": null,
             "spell": [
               12.0,
               16.0
@@ -71987,10 +71951,7 @@
               5.0,
               9.0
             ],
-            "white": [
-              24.0,
-              28.0
-            ],
+            "white": null,
             "spell": [
               12.0,
               16.0

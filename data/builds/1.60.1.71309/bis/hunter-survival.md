@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (night-elf, 0000000000000000-0000000000000000-500230100000000000)
 
-Set DPS (verified): 55.1. Weights run: 6.5s. Verify run: 10.7s. 298 eligible items had no known source.
+Set DPS (verified): 55.1. Weights run: 9.2s. Verify run: 14.7s. 298 eligible items had no known source.
 
 Race sweep: night-elf 55.1 ± 0.0, human 54.5 ± 0.0, high-order-skyborne 54.3 ± 0.0, dwarf 53.4 ± 0.0 (dps); the guide race night-elf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 298, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (night-elf, 0000000000000000-0000000000000000-500230230050000100)
 
-Set DPS (verified): 104.2. Weights run: 6.7s. Verify run: 22.9s. 493 eligible items had no known source.
+Set DPS (verified): 104.2. Weights run: 9.4s. Verify run: 31.1s. 493 eligible items had no known source.
 
 Race sweep: night-elf 104.2 ± 0.1, human 103.2 ± 0.1, dwarf 102.9 ± 0.1, high-order-skyborne 102.6 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -72,9 +72,9 @@ No-known-source sample (15 of 493, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (night-elf, 0000000000000000-0000000000000000-500230230050222131)
 
-Set DPS (verified): 176.2. Weights run: 6.7s. Verify run: 23.3s. 828 eligible items had no known source.
+Set DPS (verified): 182.4. Weights run: 9.2s. Verify run: 26.6s. 828 eligible items had no known source.
 
-Race sweep: night-elf 176.2 ± 0.1, human 174.9 ± 0.1, high-order-skyborne 173.8 ± 0.1, dwarf 173.3 ± 0.1 (dps); the guide race night-elf is best.
+Race sweep: night-elf 182.4 ± 0.2, human 181.4 ± 0.2, high-order-skyborne 180.1 ± 0.2, dwarf 180.0 ± 0.2 (dps); the guide race night-elf is best.
 
 Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): attack_power=1.000 ± 0.001, agility=2.768 ± 0.016, strength=1.210 ± 0.002, crit=2.002 ± 0.025 per rating point (14 rating = 1%, 28.023 per %), hit=2.414 ± 0.098 per rating point (10 rating = 1%, 24.137 per %), melee_haste=9.480 ± 1.286, intellect=0.044 ± 0.002
 
@@ -83,10 +83,10 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | head | White Bandit Mask (10008) | Tailoring [crafted] | 43.8 attack_power points (3.15 DPS) | yes | Raging Berserker's Helm (7719, -0.00 DPS) [dungeon]; Warden's Wizard Hat (14604, -0.55 DPS) [world_drop]; Barbaric Iron Helm (7915, -0.57 DPS) [crafted] |
 | neck | Sentinel's Medallion (19540) | Silverwing Sentinels [rep] | 30.5 attack_power points (2.19 DPS) | yes | Kaleidoscope Chain (13084, -1.03 DPS) [world_drop]; Zealous Shadowshard Pendant (17772, -1.19 DPS) [quest]; Archmagister's Faceted Pendant (273049, -1.31 DPS) [world] |
 | shoulder | Forest Tracker Epaulets (2278) | World drop [world_drop] | 36.5 attack_power points (2.63 DPS) | yes | Flintrock Shoulders (7755, -0.20 DPS) [dungeon]; Nightscape Shoulders (8192, -0.44 DPS) [crafted]; Mantle of Thieves (2264, -0.64 DPS) [dungeon] |
-| back | Sergeant Major's Cape (16336) | PvP rank 5 · Sergeant Major · Alliance [pvp] | sim-decided (no score - a real sim tournament chose this pick) | yes | Imperial Cloak (6432, -0.14 DPS) [dungeon]; Parachute Cloak (10518, -0.14 DPS) [crafted]; Hawkeye's Cloak (14593, -1.24 DPS, sim-verified) [world_drop] |
-| chest | Icemail Jerkin (1981) | World drop [world_drop] | 90.6 attack_power points (6.53 DPS) | yes | Quillward Harness (10583, -2.47 DPS, sim-verified) [dungeon]; Wolffear Harness (13110, -3.14 DPS) [world_drop]; Tough Scorpid Breastplate (8203, -3.51 DPS) [crafted] |
+| back | Sergeant Major's Cape (16336) | PvP rank 5 · Sergeant Major · Alliance [pvp] | sim-decided (no score - a real sim tournament chose this pick) | yes | Imperial Cloak (6432, -0.14 DPS) [dungeon]; Parachute Cloak (10518, -0.14 DPS) [crafted]; Hawkeye's Cloak (14593, -1.59 DPS, sim-verified) [world_drop] |
+| chest | Icemail Jerkin (1981) | World drop [world_drop] | 90.6 attack_power points (6.53 DPS) | yes | Quillward Harness (10583, -2.25 DPS, sim-verified) [dungeon]; Wolffear Harness (13110, -3.14 DPS) [world_drop]; Tough Scorpid Breastplate (8203, -3.51 DPS) [crafted] |
 | wrist | Dusky Bracers (7378) (or Imperial Leather Bracers (4061)) | Leatherworking [crafted] | 22.1 attack_power points (1.60 DPS) | yes | Imperial Leather Bracers (4061, +0.00 DPS) [dungeon]; Hawkeye's Bracers (14590, -0.05 DPS) [world_drop]; Branded Leather Bracers (19508, -0.15 DPS) [dungeon] |
-| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Scarlet Gauntlets (10331, +0.00 DPS) [dungeon]; Skulker's Leather Gloves (252525, +0.00 DPS) [crafted]; Dragonscale Gauntlets (8347, -4.72 DPS, sim-verified) [crafted] |
+| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Scarlet Gauntlets (10331, +0.00 DPS) [dungeon]; Skulker's Leather Gloves (252525, +0.00 DPS) [crafted]; Dragonscale Gauntlets (8347, -3.15 DPS, sim-verified) [crafted] |
 | waist | Highlander's Chain Girdle (20089) | The League of Arathor [rep] | 36.0 attack_power points (2.60 DPS) | yes | Ogron's Sash (13117, -0.02 DPS) [world_drop]; Scorpashi Sash (14652, -0.25 DPS) [world_drop]; Skulker's Leather Belt (252520, -0.28 DPS) [crafted] |
 | legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 58.1 attack_power points (4.19 DPS) | yes | Triprunner Dungarees (9624, -0.34 DPS) [quest]; Petrolspill Leggings (9509, -1.40 DPS) [dungeon]; Hawkeye's Breeches (14595, -1.40 DPS) [world_drop] |
 | feet | Skulker's Leather Shoes (252531) | Leatherworking [crafted] | 38.9 attack_power points (2.80 DPS) | yes | Blackforge Greaves (6423, -0.03 DPS) [dungeon]; Imperial Leather Boots (6431, -0.17 DPS) [dungeon]; Worn Running Boots (9398, -0.21 DPS) [dungeon] |
@@ -94,17 +94,17 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | finger2 | Ring of the Underwood (2951) | World drop [world_drop] | 30.1 attack_power points (2.17 DPS) | yes | Falcon's Hook (7552, -0.11 DPS) [dungeon]; Disengagement Ring (276202, -0.57 DPS) [vendor]; Mark of Kern (2262, -0.73 DPS) [dungeon] |
 | trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
 | trinket2 | - | - |  |  |  |
-| main_hand | Gut Ripper (2164) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Nightblade (1982, +0.00 DPS) [world_drop]; Primitive Fishing Pole (276203, +0.00 DPS) [vendor]; Black Menace (6831, -6.49 DPS, sim-verified) [quest] |
-| off_hand | Vanquisher's Sword (10823) | Bring the Light [quest] | 442.0 attack_power points (31.85 DPS) | yes | Digmaster 5000 (9465, -0.76 DPS, sim-verified) [dungeon]; Shoni's Disarming Tool (9608, -15.12 DPS) [quest] |
+| main_hand | Fiery War Axe (870) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Nightblade (1982, +0.00 DPS) [world_drop]; Primitive Fishing Pole (276203, +0.00 DPS) [vendor]; Gut Ripper (2164, -5.90 DPS, sim-verified) [world_drop] |
+| off_hand | - | - |  |  |  |
 | ranged | Swiftwind (13038) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Master Hunter's Bow (17686, -0.20 DPS) [quest]; Golemsight Long Gun (273029, -0.20 DPS) [dungeon]; Master Hunter's Rifle (17687, -0.25 DPS) [quest] |
 
-**New at 40:** head: White Bandit Mask; neck: Sentinel's Medallion; back: Sergeant Major's Cape; chest: Icemail Jerkin; wrist: Dusky Bracers; hands: Gloves of Holy Might; waist: Highlander's Chain Girdle; legs: Basilisk Hide Pants; feet: Skulker's Leather Shoes; finger1: Protector's Band; finger2: Ring of the Underwood; trinket1: Ankh of Life; main_hand: Gut Ripper; off_hand: Vanquisher's Sword; ranged: Swiftwind
+**New at 40:** head: White Bandit Mask; neck: Sentinel's Medallion; back: Sergeant Major's Cape; chest: Icemail Jerkin; wrist: Dusky Bracers; hands: Gloves of Holy Might; waist: Highlander's Chain Girdle; legs: Basilisk Hide Pants; feet: Skulker's Leather Shoes; finger1: Protector's Band; finger2: Ring of the Underwood; trinket1: Ankh of Life; main_hand: Fiery War Axe; ranged: Swiftwind
 
 No-known-source sample (15 of 828, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 50 (night-elf, 5000000000000000-0030000000000000-500230230050222151)
 
-Set DPS (verified): 275.1. Weights run: 6.9s. Verify run: 32.2s. 1068 eligible items had no known source.
+Set DPS (verified): 275.1. Weights run: 9.6s. Verify run: 43.7s. 1068 eligible items had no known source.
 
 Race sweep: night-elf 275.1 ± 0.2, human 273.7 ± 0.2, high-order-skyborne 272.2 ± 0.2, dwarf 271.8 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1068, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (night-elf, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 393.1. Weights run: 5.1s. Verify run: 62.2s. 2303 eligible items had no known source.
+Set DPS (verified): 393.1. Weights run: 7.3s. Verify run: 80.9s. 2303 eligible items had no known source.
 
 Race sweep: night-elf 393.1 ± 0.4, high-order-skyborne 392.4 ± 0.4, human 390.9 ± 0.4, dwarf 389.5 ± 0.4 (dps); the guide race night-elf is best.
 
@@ -168,7 +168,7 @@ No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (night-elf, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 1013.9. Weights run: 4.4s. Verify run: 60.4s. 2303 eligible items had no known source.
+Set DPS (verified): 1013.9. Weights run: 6.3s. Verify run: 76.6s. 2303 eligible items had no known source.
 
 Race sweep: night-elf 1013.9 ± 1.0, high-order-skyborne 1013.7 ± 1.0, human 1010.4 ± 1.0, dwarf 1004.2 ± 1.0 (dps); the guide race night-elf is best.
 
@@ -202,7 +202,7 @@ No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 20 (orc, 0000000000000000-0000000000000000-500230100000000000)
 
-Set DPS (verified): 56.1. Weights run: 6.5s. Verify run: 12.8s. 294 eligible items had no known source.
+Set DPS (verified): 56.1. Weights run: 9.2s. Verify run: 17.4s. 294 eligible items had no known source.
 
 Race sweep: orc 56.1 ± 0.0, windshaper-skyborne 55.4 ± 0.0, troll 55.3 ± 0.0, tauren 54.4 ± 0.0 (dps); the guide race orc is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 294, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (orc, 0000000000000000-0000000000000000-500230230050000100)
 
-Set DPS (verified): 103.6. Weights run: 6.7s. Verify run: 20.8s. 492 eligible items had no known source.
+Set DPS (verified): 103.6. Weights run: 9.4s. Verify run: 27.8s. 492 eligible items had no known source.
 
 Race sweep: orc 103.6 ± 0.1, windshaper-skyborne 102.6 ± 0.1, troll 102.2 ± 0.1, tauren 100.7 ± 0.1 (dps); the guide race orc is best.
 
@@ -266,21 +266,21 @@ No-known-source sample (15 of 492, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (orc, 0000000000000000-0000000000000000-500230230050222131)
 
-Set DPS (verified): 173.8. Weights run: 6.7s. Verify run: 23.4s. 818 eligible items had no known source.
+Set DPS (verified): 180.1. Weights run: 9.2s. Verify run: 26.3s. 818 eligible items had no known source.
 
-Race sweep: orc 173.8 ± 0.1, windshaper-skyborne 173.1 ± 0.1, troll 172.1 ± 0.2, tauren 170.0 ± 0.2 (dps); the guide race orc is best.
+Race sweep: orc 180.1 ± 0.2, windshaper-skyborne 179.2 ± 0.2, troll 178.6 ± 0.2, tauren 176.3 ± 0.2 (dps); the guide race orc is best.
 
 Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): attack_power=1.000 ± 0.001, agility=2.768 ± 0.016, strength=1.210 ± 0.002, crit=2.002 ± 0.025 per rating point (14 rating = 1%, 28.023 per %), hit=2.414 ± 0.098 per rating point (10 rating = 1%, 24.137 per %), melee_haste=9.480 ± 1.286, intellect=0.044 ± 0.002
 
 | Slot | Item | Source | Score (attack_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Raging Berserker's Helm (7719) | Scarlet Monastery: Herod [dungeon] | sim-verified (+0.3 DPS vs the runner-up, not corroborated against the finished set) | yes | White Bandit Mask (10008, -0.31 DPS, sim-verified) [crafted]; Warden's Wizard Hat (14604, -0.55 DPS) [world_drop]; Barbaric Iron Helm (7915, -0.57 DPS) [crafted] |
+| head | White Bandit Mask (10008) | Tailoring [crafted] | 43.8 attack_power points (3.15 DPS) | yes | Raging Berserker's Helm (7719, -0.00 DPS) [dungeon]; Warden's Wizard Hat (14604, -0.55 DPS) [world_drop]; Barbaric Iron Helm (7915, -0.57 DPS) [crafted] |
 | neck | Scout's Medallion (19536) | Warsong Outriders [rep] | 30.5 attack_power points (2.19 DPS) | yes | Ethereal Talisman (4430, -0.96 DPS) [quest]; Kaleidoscope Chain (13084, -1.03 DPS) [world_drop]; Zealous Shadowshard Pendant (17772, -1.19 DPS) [quest] |
 | shoulder | Forest Tracker Epaulets (2278) | World drop [world_drop] | 36.5 attack_power points (2.63 DPS) | yes | Flintrock Shoulders (7755, -0.20 DPS) [dungeon]; Nightscape Shoulders (8192, -0.44 DPS) [crafted]; Mantle of Thieves (2264, -0.64 DPS) [dungeon] |
 | back | Hawkeye's Cloak (14593) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Imperial Cloak (6432, -0.06 DPS) [dungeon]; Parachute Cloak (10518, -0.06 DPS) [crafted]; Tigerstrike Mantle (13108, -0.06 DPS) [world_drop] |
-| chest | Icemail Jerkin (1981) | World drop [world_drop] | 90.6 attack_power points (6.53 DPS) | yes | Quillward Harness (10583, -2.22 DPS, sim-verified) [dungeon]; Wolffear Harness (13110, -3.14 DPS) [world_drop]; Tough Scorpid Breastplate (8203, -3.51 DPS) [crafted] |
+| chest | Icemail Jerkin (1981) | World drop [world_drop] | 90.6 attack_power points (6.53 DPS) | yes | Quillward Harness (10583, -2.39 DPS, sim-verified) [dungeon]; Wolffear Harness (13110, -3.14 DPS) [world_drop]; Tough Scorpid Breastplate (8203, -3.51 DPS) [crafted] |
 | wrist | Dusky Bracers (7378) (or Imperial Leather Bracers (4061)) | Leatherworking [crafted] | 22.1 attack_power points (1.60 DPS) | yes | Imperial Leather Bracers (4061, +0.00 DPS) [dungeon]; Hawkeye's Bracers (14590, -0.05 DPS) [world_drop]; Branded Leather Bracers (19508, -0.15 DPS) [dungeon] |
-| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Scarlet Gauntlets (10331, +0.00 DPS) [dungeon]; Skulker's Leather Gloves (252525, +0.00 DPS) [crafted]; Dragonscale Gauntlets (8347, -4.22 DPS, sim-verified) [crafted] |
+| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Scarlet Gauntlets (10331, +0.00 DPS) [dungeon]; Skulker's Leather Gloves (252525, +0.00 DPS) [crafted]; Dragonscale Gauntlets (8347, -2.99 DPS, sim-verified) [crafted] |
 | waist | Defiler's Chain Girdle (20153) | The Defilers [rep] | 36.0 attack_power points (2.60 DPS) | yes | Ogron's Sash (13117, -0.02 DPS) [world_drop]; Scorpashi Sash (14652, -0.25 DPS) [world_drop]; Skulker's Leather Belt (252520, -0.28 DPS) [crafted] |
 | legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 58.1 attack_power points (4.19 DPS) | yes | Triprunner Dungarees (9624, -0.34 DPS) [quest]; Petrolspill Leggings (9509, -1.40 DPS) [dungeon]; Hawkeye's Breeches (14595, -1.40 DPS) [world_drop] |
 | feet | Skulker's Leather Shoes (252531) | Leatherworking [crafted] | 38.9 attack_power points (2.80 DPS) | yes | Blackforge Greaves (6423, -0.03 DPS) [dungeon]; Imperial Leather Boots (6431, -0.17 DPS) [dungeon]; Worn Running Boots (9398, -0.21 DPS) [dungeon] |
@@ -288,17 +288,17 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | finger2 | Ring of the Underwood (2951) | World drop [world_drop] | 30.1 attack_power points (2.17 DPS) | yes | Falcon's Hook (7552, -0.11 DPS) [dungeon]; Disengagement Ring (276202, -0.57 DPS) [vendor]; Mark of Kern (2262, -0.73 DPS) [dungeon] |
 | trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
 | trinket2 | - | - |  |  |  |
-| main_hand | Gut Ripper (2164) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Nightblade (1982, +0.00 DPS) [world_drop]; Primitive Fishing Pole (276203, +0.00 DPS) [vendor]; Coldrage Dagger (10761, -7.02 DPS, sim-verified) [dungeon] |
-| off_hand | Vanquisher's Sword (10823) | Bring the End [quest] | 442.0 attack_power points (31.85 DPS) | yes | Sword of Omen (6802, +0.00 DPS) [quest] |
+| main_hand | Fiery War Axe (870) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Nightblade (1982, +0.00 DPS) [world_drop]; Primitive Fishing Pole (276203, +0.00 DPS) [vendor]; Gut Ripper (2164, -6.44 DPS, sim-verified) [world_drop] |
+| off_hand | - | - |  |  |  |
 | ranged | Swiftwind (13038) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Master Hunter's Bow (17686, -0.20 DPS) [quest]; Golemsight Long Gun (273029, -0.20 DPS) [dungeon]; Master Hunter's Rifle (17687, -0.25 DPS) [quest] |
 
-**New at 40:** head: Raging Berserker's Helm; neck: Scout's Medallion; chest: Icemail Jerkin; wrist: Dusky Bracers; hands: Gloves of Holy Might; waist: Defiler's Chain Girdle; legs: Basilisk Hide Pants; feet: Skulker's Leather Shoes; finger1: Legionnaire's Band; finger2: Ring of the Underwood; trinket1: Ankh of Life; main_hand: Gut Ripper; off_hand: Vanquisher's Sword; ranged: Swiftwind
+**New at 40:** head: White Bandit Mask; neck: Scout's Medallion; chest: Icemail Jerkin; wrist: Dusky Bracers; hands: Gloves of Holy Might; waist: Defiler's Chain Girdle; legs: Basilisk Hide Pants; feet: Skulker's Leather Shoes; finger1: Legionnaire's Band; finger2: Ring of the Underwood; trinket1: Ankh of Life; main_hand: Fiery War Axe; ranged: Swiftwind
 
 No-known-source sample (15 of 818, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
 ### Band 50 (orc, 5000000000000000-0030000000000000-500230230050222151)
 
-Set DPS (verified): 272.3. Weights run: 6.9s. Verify run: 31.6s. 1059 eligible items had no known source.
+Set DPS (verified): 272.3. Weights run: 9.6s. Verify run: 42.8s. 1059 eligible items had no known source.
 
 Race sweep: orc 272.3 ± 0.2, windshaper-skyborne 270.6 ± 0.2, troll 270.1 ± 0.2, tauren 267.1 ± 0.2 (dps); the guide race orc is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 1059, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (orc, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 386.2. Weights run: 5.1s. Verify run: 62.9s. 2302 eligible items had no known source.
+Set DPS (verified): 386.2. Weights run: 7.3s. Verify run: 81.1s. 2302 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 388.6 ± 0.4, troll 387.7 ± 0.4, orc 386.2 ± 0.4, tauren 381.8 ± 0.4 (dps); windshaper-skyborne beats the guide race orc by 2.4 (0.63%) ± 0.6, beyond error.
 
@@ -362,7 +362,7 @@ No-known-source sample (15 of 2302, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (orc, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 1003.1. Weights run: 4.4s. Verify run: 60.0s. 2302 eligible items had no known source.
+Set DPS (verified): 1003.1. Weights run: 6.3s. Verify run: 76.8s. 2302 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1005.0 ± 1.0, orc 1003.1 ± 1.0, troll 1000.6 ± 1.0, tauren 989.9 ± 1.0 (dps); windshaper-skyborne beats the guide race orc by 1.9 (0.19%) ± 1.4, beyond error.
 
