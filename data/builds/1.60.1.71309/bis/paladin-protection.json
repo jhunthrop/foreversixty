@@ -1,8 +1,8 @@
 {
   "spec": "paladin-protection",
   "build": "1.60.1.71309",
-  "engine_version": "aa5032ea9",
-  "generated_at": "2026-12-08T03:00:27Z",
+  "engine_version": "7a9be1db7",
+  "generated_at": "2026-12-08T19:26:56Z",
   "bands": [
     {
       "spec": "paladin-protection",
@@ -1355,8 +1355,8 @@
         "main_hand: Diamond Hammer",
         "off_hand: Redbeard Crest"
       ],
-      "weights_run_seconds": 7.093660625,
-      "verify_run_seconds": 11.831432314999999,
+      "weights_run_seconds": 4.929523959,
+      "verify_run_seconds": 9.344167787,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2789,8 +2789,8 @@
         "main_hand: Diamond Hammer",
         "off_hand: Redbeard Crest"
       ],
-      "weights_run_seconds": 7.093660625,
-      "verify_run_seconds": 11.731774174,
+      "weights_run_seconds": 4.929523959,
+      "verify_run_seconds": 9.327841611,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -4336,8 +4336,8 @@
         "main_hand: Looming Gavel",
         "off_hand: Heart of Agamaggan"
       ],
-      "weights_run_seconds": 7.304627177,
-      "verify_run_seconds": 14.866353575,
+      "weights_run_seconds": 4.951874035,
+      "verify_run_seconds": 11.331835573,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5865,8 +5865,8 @@
         "main_hand: Looming Gavel",
         "off_hand: Heart of Agamaggan"
       ],
-      "weights_run_seconds": 7.304627177,
-      "verify_run_seconds": 14.770384047,
+      "weights_run_seconds": 4.951874035,
+      "verify_run_seconds": 11.236438775,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -7533,8 +7533,8 @@
         "main_hand: Sword of Serenity",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 6.56153744,
-      "verify_run_seconds": 15.337184081,
+      "weights_run_seconds": 4.557984952,
+      "verify_run_seconds": 12.933222813,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -9160,8 +9160,8 @@
         "main_hand: Steelclaw Reaver",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 6.56153744,
-      "verify_run_seconds": 16.072053734,
+      "weights_run_seconds": 4.557984952,
+      "verify_run_seconds": 13.353072945,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -10931,8 +10931,8 @@
         "main_hand: Axe of Rin'ji",
         "off_hand: Wall of the Dead"
       ],
-      "weights_run_seconds": 6.677818683,
-      "verify_run_seconds": 20.250118247,
+      "weights_run_seconds": 4.718556529,
+      "verify_run_seconds": 16.803346259,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -12689,8 +12689,8 @@
         "main_hand: Axe of Rin'ji",
         "off_hand: Wall of the Dead"
       ],
-      "weights_run_seconds": 6.677818683,
-      "verify_run_seconds": 21.944306465999997,
+      "weights_run_seconds": 4.718556529,
+      "verify_run_seconds": 18.371503128,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -14531,8 +14531,8 @@
         "main_hand: Sageblade",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 20.172118349,
-      "verify_run_seconds": 140.718897654,
+      "weights_run_seconds": 12.950285554,
+      "verify_run_seconds": 105.09925849999999,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -16334,8 +16334,8 @@
         "main_hand: Sageblade",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 20.172118349,
-      "verify_run_seconds": 149.31990606300002,
+      "weights_run_seconds": 12.950285554,
+      "verify_run_seconds": 110.539071776,
       "coverage": {
         "back": {
           "eligible": 472,
@@ -18127,8 +18127,8 @@
         "main_hand: Hurley's Tankard",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 18.430524524,
-      "verify_run_seconds": 121.548693671,
+      "weights_run_seconds": 11.547432381,
+      "verify_run_seconds": 93.335336235,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -19894,8 +19894,8 @@
         "main_hand: Hurley's Tankard",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 18.430524524,
-      "verify_run_seconds": 118.414223349,
+      "weights_run_seconds": 11.547432381,
+      "verify_run_seconds": 90.328374555,
       "coverage": {
         "back": {
           "eligible": 472,

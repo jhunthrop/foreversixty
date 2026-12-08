@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (dwarf, 00000000000000000-15301100000000000-00000000000000000)
 
-Set DPS (verified): 24.4. Weights run: 7.1s. Verify run: 11.8s. 310 eligible items had no known source.
+Set DPS (verified): 24.4. Weights run: 4.9s. Verify run: 9.3s. 310 eligible items had no known source.
 
 Race sweep: human 47.8 ± 0.1, dwarf 47.5 ± 0.1 (threat_per_second); human beats the guide race dwarf by 0.4 (0.79%) ± 0.1, beyond error.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 310, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (dwarf, 00000000000000000-15302102510001000-00000000000000000)
 
-Set DPS (verified): 48.4. Weights run: 7.3s. Verify run: 14.9s. 536 eligible items had no known source.
+Set DPS (verified): 48.4. Weights run: 5.0s. Verify run: 11.3s. 536 eligible items had no known source.
 
 Race sweep: human 111.5 ± 0.2, dwarf 111.1 ± 0.2 (threat_per_second); human beats the guide race dwarf by 0.4 (0.34%) ± 0.3, beyond error.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 536, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (dwarf, 00000000000000000-15302102513501011-00000000000000000)
 
-Set DPS (verified): 104.3. Weights run: 6.6s. Verify run: 15.3s. 808 eligible items had no known source.
+Set DPS (verified): 104.3. Weights run: 4.6s. Verify run: 12.9s. 808 eligible items had no known source.
 
 Race sweep: human 253.2 ± 0.5, dwarf 252.4 ± 0.5 (threat_per_second); human beats the guide race dwarf by 0.8 (0.34%) ± 0.7, beyond error.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 808, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (dwarf, 05003000000000000-15302102513501031-00000000000000000)
 
-Set DPS (verified): 141.1. Weights run: 6.7s. Verify run: 20.3s. 1054 eligible items had no known source.
+Set DPS (verified): 141.1. Weights run: 4.7s. Verify run: 16.8s. 1054 eligible items had no known source.
 
 Race sweep: human 358.0 ± 0.7, dwarf 355.1 ± 0.7 (threat_per_second); human beats the guide race dwarf by 3.0 (0.83%) ± 1.0, beyond error.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1054, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 182.8. Weights run: 20.2s. Verify run: 140.7s. 2425 eligible items had no known source.
+Set DPS (verified): 182.8. Weights run: 13.0s. Verify run: 105.1s. 2425 eligible items had no known source.
 
 Race sweep: dwarf 473.3 ± 0.7, human 472.9 ± 0.7 (threat_per_second); the guide race dwarf is best.
 
@@ -168,7 +168,7 @@ No-known-source sample (15 of 2425, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 469.8. Weights run: 18.4s. Verify run: 121.5s. 2425 eligible items had no known source.
+Set DPS (verified): 469.8. Weights run: 11.5s. Verify run: 93.3s. 2425 eligible items had no known source.
 
 Race sweep: dwarf 1088.5 ± 1.0, human 1086.4 ± 1.0 (threat_per_second); the guide race dwarf is best.
 
@@ -202,7 +202,7 @@ No-known-source sample (15 of 2425, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 20 (undead, 00000000000000000-15301100000000000-00000000000000000)
 
-Set DPS (verified): 27.3. Weights run: 7.1s. Verify run: 11.7s. 297 eligible items had no known source.
+Set DPS (verified): 27.3. Weights run: 4.9s. Verify run: 9.3s. 297 eligible items had no known source.
 
 Race sweep: undead 51.0 ± 0.1 (threat_per_second); the guide race undead is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 297, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (undead, 00000000000000000-15302102510001000-00000000000000000)
 
-Set DPS (verified): 52.5. Weights run: 7.3s. Verify run: 14.8s. 523 eligible items had no known source.
+Set DPS (verified): 52.5. Weights run: 5.0s. Verify run: 11.2s. 523 eligible items had no known source.
 
 Race sweep: undead 115.7 ± 0.2 (threat_per_second); the guide race undead is best.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 523, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (undead, 00000000000000000-15302102513501011-00000000000000000)
 
-Set DPS (verified): 106.7. Weights run: 6.6s. Verify run: 16.1s. 792 eligible items had no known source.
+Set DPS (verified): 106.7. Weights run: 4.6s. Verify run: 13.4s. 792 eligible items had no known source.
 
 Race sweep: undead 252.1 ± 0.5 (threat_per_second); the guide race undead is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 792, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (undead, 05003000000000000-15302102513501031-00000000000000000)
 
-Set DPS (verified): 151.9. Weights run: 6.7s. Verify run: 21.9s. 1054 eligible items had no known source.
+Set DPS (verified): 151.9. Weights run: 4.7s. Verify run: 18.4s. 1054 eligible items had no known source.
 
 Race sweep: undead 369.0 ± 0.7 (threat_per_second); the guide race undead is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 1054, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 195.0. Weights run: 20.2s. Verify run: 149.3s. 2458 eligible items had no known source.
+Set DPS (verified): 195.0. Weights run: 13.0s. Verify run: 110.5s. 2458 eligible items had no known source.
 
 Race sweep: undead 493.4 ± 0.7 (threat_per_second); the guide race undead is best.
 
@@ -362,7 +362,7 @@ No-known-source sample (15 of 2458, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 465.6. Weights run: 18.4s. Verify run: 118.4s. 2458 eligible items had no known source.
+Set DPS (verified): 465.6. Weights run: 11.5s. Verify run: 90.3s. 2458 eligible items had no known source.
 
 Race sweep: undead 1067.9 ± 1.0 (threat_per_second); the guide race undead is best.
 
