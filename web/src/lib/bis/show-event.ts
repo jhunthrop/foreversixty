@@ -19,11 +19,16 @@ export function sendBisShow(root: HTMLElement, detail: BisShowDetail): void {
   root.dispatchEvent(new CustomEvent<BisShowDetail>(BIS_SHOW_EVENT, { detail }));
 }
 
-/** The show request sent before the island mounted (cleared once read), or undefined. */
-export function takePendingShow(root: HTMLElement): BisShowDetail | undefined {
-  const raw = root.dataset[PENDING_KEY];
-  delete root.dataset[PENDING_KEY];
-  const match = /^(alliance|horde):(\d+)$/.exec(raw ?? '');
+/** The show request sent before the island mounted, left in place, or undefined. */
+export function peekPendingShow(root: HTMLElement): BisShowDetail | undefined {
+  const match = /^(alliance|horde):(\d+)$/.exec(root.dataset[PENDING_KEY] ?? '');
   if (match === null) return undefined;
   return { faction: match[1] as Faction, band: Number(match[2]) };
+}
+
+/** The show request sent before the island mounted (cleared once read), or undefined. */
+export function takePendingShow(root: HTMLElement): BisShowDetail | undefined {
+  const pending = peekPendingShow(root);
+  delete root.dataset[PENDING_KEY];
+  return pending;
 }

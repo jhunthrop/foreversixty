@@ -269,13 +269,18 @@ export function meKey(apiBase: string): string {
  * the shared client cache (web/src/lib/data/query.ts): a stale answer renders instantly and
  * revalidates in the background; a signed-out answer (`null`) is cached exactly like a
  * signed-in one, since `query.ts` tracks "has an answer" via its own `status`, not `data
- * !== null`.
+ * !== null`. `onFresh` gets the background revalidation's answer when it differs from the
+ * cached one the promise already gave.
  */
-export function fetchMeOnce(apiBase: string = API_BASE_URL): Promise<Me | null> {
+export function fetchMeOnce(
+  apiBase: string = API_BASE_URL,
+  onFresh?: (me: Me | null) => void,
+): Promise<Me | null> {
   return query<Me | null>(meKey(apiBase), () => fetchMe(apiBase), {
     scope: 'private',
     ttlMs: ME_TTL_MS,
     version: ME_QUERY_VERSION,
+    onRevalidated: onFresh,
   });
 }
 

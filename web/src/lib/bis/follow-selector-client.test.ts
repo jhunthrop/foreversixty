@@ -6,15 +6,20 @@ import {
   announcePageLoadedCharacter,
   announceSessionHeal,
 } from '../current-character-events';
+import { FOLLOW_ATTRIBUTE } from './follow-hold';
 import { applyBisDefaultBand, mountBisFollow } from './follow-selector-client';
 
 const follow = vi.fn<(root: HTMLElement) => Promise<void>>(() => Promise.resolve());
+const followDefault = vi.fn<(root: HTMLElement) => Promise<void>>(() => Promise.resolve());
 // The run module is the heavy half; a mock factory is only evaluated when something imports it,
 // so `loaded` records whether the page's own listener pulled it in.
 let loaded = false;
 vi.mock('./follow-selector-run', () => {
   loaded = true;
-  return { follow: (root: HTMLElement) => follow(root) };
+  return {
+    follow: (root: HTMLElement) => follow(root),
+    followDefault: (root: HTMLElement) => followDefault(root),
+  };
 });
 
 describe('mountBisFollow', () => {
@@ -78,5 +83,20 @@ describe('applyBisDefaultBand', () => {
     applyBisDefaultBand(document.createElement('div'));
     expect(getItem).not.toHaveBeenCalled();
     getItem.mockRestore();
+  });
+
+  it("reads the character at once, before the load event, when the head script's hint fired", async () => {
+    window.history.replaceState(null, '', '/bis/paladin/holy');
+    localStorage.setItem('fs.currentCharacter', '{}');
+    document.documentElement.setAttribute(FOLLOW_ATTRIBUTE, '');
+    const root = document.createElement('div');
+    const idle = vi.fn();
+    vi.stubGlobal('requestIdleCallback', idle);
+    applyBisDefaultBand(root);
+    await vi.waitFor(() => expect(followDefault).toHaveBeenCalledWith(root));
+    expect(idle).not.toHaveBeenCalled();
+    document.documentElement.removeAttribute(FOLLOW_ATTRIBUTE);
+    localStorage.clear();
+    vi.unstubAllGlobals();
   });
 });

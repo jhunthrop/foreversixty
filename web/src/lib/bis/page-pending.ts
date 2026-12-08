@@ -4,14 +4,59 @@
 // html[data-bis-pending], which hides the regions that change (geometry kept) until the island
 // applies the state on mount, so the default render never visibly swaps. A failed hydration
 // must never leave the page blank, so the mark clears itself after PENDING_TIMEOUT_MS.
+//
+// The spec page (/bis/<class>/<spec>, no band in its URL) also opens on the selected character's
+// band and faction (follow-selector-client.ts). When the cached `/v1/me` (lib/data/query.ts's
+// persisted entry, trusted only beside the session cookie) says the pointer's character is this
+// class at another band or faction, the script marks the page pending with PENDING_FOLLOW, so the
+// default band is never painted and then swapped, and preloads the page's full data, which the
+// island fetches on mount to draw that band. The exact decision (the spec rule, the band) stays
+// with follow-selector-run.ts, which releases a PENDING_FOLLOW hold at once when it keeps the
+// default. No network is asked before first paint for anyone without a stored character.
+import { CURRENT_CHARACTER_STORAGE_KEY } from '../current-character-events';
+import { BAND_STEP, MAX_BAND, MIN_BAND } from './band-levels';
 import { STATE_PARAMS } from './page-state';
 import { SOURCES_STORAGE_KEYS } from './source-store';
+import { FOLLOW_ATTRIBUTE, PENDING_ATTRIBUTE, PENDING_FOLLOW } from './follow-hold';
 
-export const PENDING_ATTRIBUTE = 'data-bis-pending';
+export { PENDING_ATTRIBUTE };
 const PENDING_TIMEOUT_MS = 4000;
 
-export const BIS_PENDING_SCRIPT = `(function(){try{var d=document.documentElement,s=new URLSearchParams(location.search),p=${JSON.stringify(
+/** What the spec page hands the head script (`data-*` on its tag); a band page hands none. */
+export interface BisFollowHint {
+  /** lib/data/query.ts storageKey of the `/v1/me` query. */
+  meStorageKey: string;
+  classSlug: string;
+  /** The band and faction the server rendered. */
+  band: number;
+  faction: string;
+  /** The bands the page carries. */
+  bands: readonly number[];
+  /** The page's full data (every band), which the island fetches on mount. */
+  dataHref: string;
+}
+
+/** The head script tag's attributes for a spec page's follow hint. */
+export function bisFollowAttributes(hint: BisFollowHint): Record<string, string> {
+  return {
+    'data-me-key': hint.meStorageKey,
+    'data-class': hint.classSlug,
+    'data-band': String(hint.band),
+    'data-faction': hint.faction,
+    'data-bands': hint.bands.join(' '),
+    'data-href': hint.dataHref,
+  };
+}
+
+// The follow hint, run only when the URL names no state. Mirrors heroCharacter (an armory
+// pointer by key, an addon or code pointer by the name its label carries and its class) and
+// bandForLevel (hover.ts); follow-selector-run.ts makes the real decision after it.
+const FOLLOW = `var t=document.currentScript.dataset;if(t.class&&/(?:^|;\\s*)fs_csrf=[^;]+/.test(document.cookie)){var c=JSON.parse(localStorage.getItem(${JSON.stringify(
+  CURRENT_CHARACTER_STORAGE_KEY,
+)})),e=JSON.parse(localStorage.getItem(t.meKey)),m=e&&e.data&&e.data.characters;if(c&&m){var n=c.label.split(' · ')[0].trim().toLowerCase(),slug=function(s){return String(s).trim().toLowerCase().replace(/\\s+/g,'-')},h=m.filter(function(x){return c.source==='armory'?x.key===c.ref:(c.source==='addon'||c.source==='code')&&slug(x.name)===slug(n)&&String(x.class).toLowerCase()===c.classSlug})[0];if(h&&String(h.class).toLowerCase()===t.class){var b=typeof h.level==='number'?Math.floor(Math.min(${MAX_BAND},Math.max(${MIN_BAND},h.level))/${BAND_STEP})*${BAND_STEP}:Number(t.band),f=h.faction||t.faction;if(t.bands.split(' ').indexOf(String(b))!==-1&&(b!==Number(t.band)||f!==t.faction)){q='${PENDING_FOLLOW}';document.documentElement.setAttribute('${FOLLOW_ATTRIBUTE}','');var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=t.href;document.head.appendChild(l)}}}}`;
+
+export const BIS_PENDING_SCRIPT = `(function(){try{var d=document.documentElement,s=new URLSearchParams(location.search),q=null,p=${JSON.stringify(
   STATE_PARAMS,
-)}.some(function(k){return s.has(k)})||/^#(band|levels)-/.test(location.hash);if(!p){var k=${JSON.stringify(
+)}.some(function(k){return s.has(k)})||/^#(band|levels)-/.test(location.hash);if(p)q='';else{try{${FOLLOW}}catch(e){}var k=${JSON.stringify(
   SOURCES_STORAGE_KEYS,
-)};for(var i=0;i<k.length;i++)if(localStorage.getItem(k[i])!==null)p=true}if(p){d.setAttribute('${PENDING_ATTRIBUTE}','');setTimeout(function(){d.removeAttribute('${PENDING_ATTRIBUTE}')},${PENDING_TIMEOUT_MS})}}catch(e){}})();`;
+)};for(var i=0;i<k.length;i++)if(localStorage.getItem(k[i])!==null)q=''}if(q!==null){d.setAttribute('${PENDING_ATTRIBUTE}',q);setTimeout(function(){d.removeAttribute('${PENDING_ATTRIBUTE}')},${PENDING_TIMEOUT_MS})}}catch(e){}})();`;
