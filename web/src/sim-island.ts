@@ -12,6 +12,7 @@ import SimView from './components/sim/SimView.svelte';
 import { scheduleBoot } from './lib/islands/boot';
 import { shellReservations } from './lib/islands/reservations';
 import { simIdFrom } from './lib/sim/url';
+import { readShellHold } from './lib/sim/hold';
 import type { SimResult } from './lib/sim/types';
 import type { BisSetClass } from './lib/sim/bis-set-rail';
 import type { BisBenchmarks } from './lib/sim/bis-benchmark';
@@ -109,6 +110,7 @@ function mountSim(target: HTMLElement, specGrid: SpecGridComponent | null): void
     bisSets: readBisSets(target),
     bisBenchmarks: readBisBenchmarks(target),
     initialNotes: readInitialNotes(target),
+    holdHtml: readShellHold(target),
   };
   // The shell's no-JS paragraph lives inside the mount element; Svelte 5 appends rather
   // than replaces, so it has to go before the mount or it stays under the island.

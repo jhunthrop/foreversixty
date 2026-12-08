@@ -25,6 +25,8 @@ export interface LazyLoadState {
 export interface LazyComponent<Props extends Record<string, unknown>> extends LazyLoadState {
   /** The resolved component, or null before `load()` has settled. */
   readonly current: Component<Props> | null;
+  /** Starts the import if needed; settles once it has (loaded or failed), never rejects. */
+  whenSettled: () => Promise<void>;
 }
 
 export function createLazyComponent<Props extends Record<string, unknown>>(
@@ -36,6 +38,7 @@ export function createLazyComponent<Props extends Record<string, unknown>>(
   let current = $state<Component<Props> | null>(preloaded);
   let loading = $state(false);
   let error = $state('');
+  let inFlight: Promise<void> = Promise.resolve();
   return {
     get current() {
       return current;
@@ -46,24 +49,30 @@ export function createLazyComponent<Props extends Record<string, unknown>>(
     get loading() {
       return loading;
     },
-    load(): void {
-      if (current !== null || loading) return;
-      loading = true;
-      error = '';
-      void loader()
-        .then((module) => {
-          current = module.default;
-        })
-        .catch((thrown: unknown) => {
-          // Offline after the entry loaded, or a chunk evicted from the browser's cache: the
-          // mode or view must not stay a permanent blank panel. The caller renders `error`
-          // with a retry that calls `load()` again -- `loading` is reset below regardless of
-          // outcome, so that retry is a normal, un-short-circuited attempt.
-          error = `This view did not load${thrown instanceof Error ? ` (${thrown.message})` : ''}.`;
-        })
-        .finally(() => {
-          loading = false;
-        });
+    load,
+    whenSettled(): Promise<void> {
+      load();
+      return inFlight;
     },
   };
+
+  function load(): void {
+    if (current !== null || loading) return;
+    loading = true;
+    error = '';
+    inFlight = loader()
+      .then((module) => {
+        current = module.default;
+      })
+      .catch((thrown: unknown) => {
+        // Offline after the entry loaded, or a chunk evicted from the browser's cache: the
+        // mode or view must not stay a permanent blank panel. The caller renders `error`
+        // with a retry that calls `load()` again -- `loading` is reset below regardless of
+        // outcome, so that retry is a normal, un-short-circuited attempt.
+        error = `This view did not load${thrown instanceof Error ? ` (${thrown.message})` : ''}.`;
+      })
+      .finally(() => {
+        loading = false;
+      });
+  }
 }

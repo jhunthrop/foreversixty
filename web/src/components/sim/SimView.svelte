@@ -39,7 +39,7 @@
   import { codeForCharacterSpec } from '../../lib/sim/character';
   import { followCurrentCharacter, simHoldsWork } from '../../lib/sim/follow-current-character';
   import { decideBootstrap, RESTORE_BUSY_KEY, runBootstrapRestore } from '../../lib/sim/character-bootstrap';
-  import { holdName, holdsForPointer } from '../../lib/sim/hold';
+  import { holdsForPointer } from '../../lib/sim/hold';
   import { compareSummaries } from '../../lib/sim/compare';
   import { simCopy } from '../../lib/sim/copy';
   import { characterMeta, characterTitle } from '../../lib/sim/head-meta';
@@ -77,7 +77,6 @@
   import SimAnswer from './SimAnswer.svelte';
   import SimCharacterHead from './SimCharacterHead.svelte';
   import SimFidelityCaption from './SimFidelityCaption.svelte';
-  import SimHolding from './SimHolding.svelte';
   import SimLandingPage from './SimLandingPage.svelte';
   import SimRacePick from './SimRacePick.svelte';
   import SimRunBar from './SimRunBar.svelte';
@@ -91,9 +90,12 @@
     bisBenchmarks = {},
     initialNotes,
     specGrid = null,
+    holdHtml = '',
   }: {
     simId?: string;
     inlineResult?: SimResult | null;
+    /** The shell's holding state, taken before the mount (lib/sim/hold.ts readShellHold). */
+    holdHtml?: string;
     bisSets?: readonly BisSetClass[];
     /** The published sets a run is read against (lib/sim/bis-benchmark.ts). */
     bisBenchmarks?: BisBenchmarks;
@@ -117,7 +119,8 @@
   });
 
   // A stored character's visit opens on its holding state, never the landing (lib/sim/hold.ts):
-  // the page shell drew the same one before this mounted. Released once the restore settles.
+  // the page shell drew the same one before this mounted. Released once the restore settles and,
+  // with a character, once the before-a-run chunk is in, so the page draws in one step.
   const holdPointer = untrack(() => {
     if (hasSavedSimId || bootstrap.view !== 'sim') return null;
     const pointer = readCurrent();
@@ -214,6 +217,8 @@
   // open, the before-a-run body once a character is loaded, the spec grid on /sim/specs.
   const moreSheetLazy = createLazyComponent(() => import('./MoreSettingsSheet.svelte'));
   const preRunLazy = createLazyComponent(() => import('./SimPreRun.svelte'));
+  // The stored character's page draws on it: fetched beside the restore, not after it.
+  if (holdPointer !== null) preRunLazy.load();
   const specGridLazy = createLazyComponent(
     () => import('./SpecGrid.svelte'),
     untrack(() => specGrid),
@@ -396,6 +401,7 @@
       await runBootstrapRestore(store, url, stored, () => store.character !== null);
     } finally {
       landingBusyKey = null;
+      if (store.character !== null && store.result === null) await preRunLazy.whenSettled();
       holding = false;
     }
   }
@@ -569,10 +575,12 @@
     {:else}
       <div class="sim-pad"><Skeleton lines={6} testid="sim-lazy-skeleton" /></div>
     {/if}
+  {:else if holding && holdPointer !== null && holdHtml !== ''}
+    <!-- The shell's own holding state (SimHolding.svelte, filled by its head script), unchanged. -->
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+    {@html holdHtml}
   {:else if store.character === null}
-    {#if holding && holdPointer !== null}
-      <SimHolding name={holdName(holdPointer)} />
-    {:else if sessionPending || (landingBusyKey !== null && signedIn)}
+    {#if sessionPending || (landingBusyKey !== null && signedIn)}
       <div class="sim-pad">
         <Skeleton lines={4} minHeight="280px" testid="sim-landing-skeleton" />
       </div>

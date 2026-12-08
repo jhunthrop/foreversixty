@@ -20,6 +20,7 @@
   import { loadEnchants } from '../../lib/sim/enchants';
   import { classSpecPath, enchantNames, gearSlots, setLines, statsBlock } from '../../lib/sim/gear-card';
   import { gearCardCopy as copy } from '../../lib/sim/input-cards-copy';
+  import { GEAR_DOLL_WIDTH, GEAR_PAIR_GRID } from '../../lib/sim/gear-layout';
   import { specLabel } from '../../lib/sim/spec-label';
   import type { SimRequest, SimResult } from '../../lib/sim/types';
   import GearDoll from '../character/GearDoll.svelte';
@@ -41,12 +42,6 @@
 
   const build = activeBuild.build;
   const character = $derived(request.character);
-  /** The frame's width cap, the character page's (CharacterGear), centred in its grid cell under
-   *  760 px (the site-column rule keeps auto margins to .page-column and the .measure-* classes). */
-  const DOLL_WIDTH = 'justify-self-center w-full max-w-[640px]';
-  /** The frame beside its column once both fit (the report's Gear at the pull). */
-  const PAIR_GRID =
-    'grid gap-5 @min-[760px]:grid-cols-[minmax(0,640px)_minmax(240px,1fr)] @min-[760px]:items-start';
   /** The worn list hides under the frame's minimum, where the frame's own list form carries its lines. */
   const WORN_LIST = '@max-[423px]:hidden';
   /** The figures: two columns beside the frame, three where the aside is wide; under the frame, by its width. */
@@ -129,8 +124,8 @@
     <EmptyState message={copy.noGear} testid="sim-gear-empty" />
   {:else}
     <div class="@container">
-      <div class={PAIR_GRID}>
-        <div class={DOLL_WIDTH} data-testid="sim-gear-paperdoll">{@render doll()}</div>
+      <div class={GEAR_PAIR_GRID}>
+        <div class={GEAR_DOLL_WIDTH} data-testid="sim-gear-paperdoll">{@render doll()}</div>
         <div class="flex min-w-0 flex-col gap-4" data-testid="sim-gear-aside">
           {#if !plated && stats !== null}
             <div class="flex flex-col gap-2" data-testid="sim-final-stats">

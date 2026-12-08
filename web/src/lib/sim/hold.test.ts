@@ -1,7 +1,16 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import type { CurrentCharacter } from '../current-character';
-import { HOLD_ATTRIBUTE, SIM_HOLD_SCRIPT, holdName, holdScriptAttributes, holdsForPointer } from './hold';
+import {
+  HOLD_ATTRIBUTE,
+  HOLD_DOLL_TESTID,
+  HOLD_SPEC_TOKEN,
+  SHELL_HOLD_CLASS,
+  SIM_HOLD_SCRIPT,
+  holdScriptAttributes,
+  holdsForPointer,
+  readShellHold,
+} from './hold';
 
 const ARMORY: CurrentCharacter = {
   source: 'armory',
@@ -22,7 +31,7 @@ const PASTED: CurrentCharacter = {
 function runShell(search: string, pointer: CurrentCharacter | null): boolean {
   window.history.replaceState(null, '', `/sim${search}`);
   document.documentElement.removeAttribute(HOLD_ATTRIBUTE);
-  document.body.innerHTML = '<div data-testid="sim-hold"><h1></h1></div>';
+  document.body.innerHTML = `<div id="sim"><div class="${SHELL_HOLD_CLASS}"><div data-testid="sim-hold"><h1></h1><div data-testid="${HOLD_DOLL_TESTID}"><h2></h2><div role="heading"></div></div><span data-testid="sim-error">${HOLD_SPEC_TOKEN} is not simulated yet.</span></div></div></div>`;
   if (pointer === null) localStorage.removeItem('fs.currentCharacter');
   else localStorage.setItem('fs.currentCharacter', JSON.stringify(pointer));
   const tag = document.createElement('script');
@@ -55,13 +64,32 @@ describe('the /sim hold', () => {
     expect(runShell(search, pointer)).toBe(holds);
   });
 
-  it("titles the hold with the pointer's name, or its class for an export that names nobody", () => {
+  it("titles the hold with the pointer's name and its gear frame with the spec, else the class", () => {
+    const titles = (): (string | null | undefined)[] =>
+      ['h1', 'h2', '[role="heading"]'].map((selector) => document.querySelector(selector)?.textContent);
     runShell('', ARMORY);
-    expect(document.querySelector('h1')?.textContent).toBe(holdName(ARMORY));
-    expect(holdName(ARMORY)).toBe('Marceline Lightgrave');
+    expect(titles()).toEqual(['Marceline Lightgrave', 'Holy Paladin', 'Holy Paladin']);
     runShell('', PASTED);
-    expect(document.querySelector('h1')?.textContent).toBe(holdName(PASTED));
-    expect(holdName(PASTED)).toBe('Paladin');
+    expect(titles()).toEqual(['Paladin', 'Paladin', 'Paladin']);
+  });
+
+  it("holds the answer the pointer's spec gets before a run", () => {
+    runShell('', ARMORY);
+    expect(document.documentElement.getAttribute(HOLD_ATTRIBUTE)).toBe('unsimulated');
+    expect(document.querySelector('[data-testid="sim-error"]')?.textContent).toBe(
+      'Holy Paladin is not simulated yet.',
+    );
+    runShell('', { ...ARMORY, label: 'Marceline Lightgrave · Retribution Paladin' });
+    expect(document.documentElement.getAttribute(HOLD_ATTRIBUTE)).toBe('');
+  });
+
+  it('hands the island the shell hold as filled, so it draws the same markup once', () => {
+    runShell('', ARMORY);
+    const html = readShellHold(document.getElementById('sim')!);
+    expect(html).toContain('Marceline Lightgrave');
+    expect(html).toContain('data-testid="sim-hold"');
+    runShell('', null);
+    expect(readShellHold(document.getElementById('sim')!)).toBe('');
   });
 
   it("starts an armory character's sim-input and item file before the island loads", () => {

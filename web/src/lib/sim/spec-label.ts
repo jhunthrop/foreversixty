@@ -94,6 +94,11 @@ export function isSimulatedSpec(spec: string): boolean {
   return specRow(spec)?.role === 'dps';
 }
 
+/** The specs the simulator does not run, as specLabel names them ("Holy Paladin"). */
+export function unsimulatedSpecLabels(): string[] {
+  return SPECS.filter((entry) => !isSimulatedSpec(entry.spec)).map((entry) => specLabel(entry.spec));
+}
+
 /**
  * Task 4 (dps-minmaxer BLOCKER): the stat that splits the Raid-buffed preset's consumable
  * half in two, physical from caster (settings.ts's `presetConsumables`). Ruling 2 keys the
