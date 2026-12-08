@@ -171683,42 +171683,42 @@
   "dps_per_point": {
     "druid-balance": {
       "reference": "spell_power",
-      "dps": 0.6583,
+      "dps": 0.7049,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
         "20": {
           "reference": "spell_power",
-          "dps": 0.3212,
+          "dps": 0.3231,
           "weapon_dps": 0.0
         },
         "30": {
           "reference": "spell_power",
-          "dps": 0.3948,
+          "dps": 0.4152,
           "weapon_dps": 0.0
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.4401,
+          "dps": 0.5237,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.4772,
+          "dps": 0.5793,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.5027,
+          "dps": 0.6098,
           "weapon_dps": 0.0
         }
       }
     },
     "druid-feral": {
       "reference": "attack_power",
-      "dps": 0.3002,
+      "dps": 0.3073,
       "healing": false,
-      "weapon_dps": 2.5234,
+      "weapon_dps": 2.6214,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -171782,9 +171782,9 @@
     },
     "hunter-beast-mastery": {
       "reference": "ranged_attack_power",
-      "dps": 0.2255,
+      "dps": 0.2278,
       "healing": false,
-      "weapon_dps": 2.0182,
+      "weapon_dps": 2.0452,
       "bands": {
         "20": {
           "reference": "ranged_attack_power",
@@ -171793,46 +171793,46 @@
         },
         "30": {
           "reference": "ranged_attack_power",
-          "dps": 0.1071,
-          "weapon_dps": 0.9735
+          "dps": 0.1064,
+          "weapon_dps": 0.9716
         },
         "40": {
           "reference": "ranged_attack_power",
-          "dps": 0.1166,
+          "dps": 0.1163,
           "weapon_dps": 1.0627
         },
         "50": {
           "reference": "ranged_attack_power",
-          "dps": 0.1259,
-          "weapon_dps": 1.1341
+          "dps": 0.124,
+          "weapon_dps": 1.1134
         },
         "60": {
           "reference": "ranged_attack_power",
-          "dps": 0.1416,
-          "weapon_dps": 1.1898
+          "dps": 0.1426,
+          "weapon_dps": 1.1961
         }
       }
     },
     "hunter-marksmanship": {
       "reference": "ranged_attack_power",
-      "dps": 0.2878,
+      "dps": 0.2758,
       "healing": false,
-      "weapon_dps": 2.8658,
+      "weapon_dps": 2.7464,
       "bands": {
         "20": {
           "reference": "ranged_attack_power",
-          "dps": 0.0945,
-          "weapon_dps": 0.8529
+          "dps": 0.0932,
+          "weapon_dps": 0.8382
         },
         "30": {
           "reference": "ranged_attack_power",
-          "dps": 0.105,
-          "weapon_dps": 0.9575
+          "dps": 0.1049,
+          "weapon_dps": 0.9557
         },
         "40": {
           "reference": "ranged_attack_power",
-          "dps": 0.1218,
-          "weapon_dps": 1.1282
+          "dps": 0.1222,
+          "weapon_dps": 1.132
         },
         "50": {
           "reference": "ranged_attack_power",
@@ -171848,9 +171848,9 @@
     },
     "hunter-survival": {
       "reference": "attack_power",
-      "dps": 0.2915,
+      "dps": 0.3026,
       "healing": false,
-      "weapon_dps": 3.2222,
+      "weapon_dps": 3.4253,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -171874,14 +171874,14 @@
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1453,
-          "weapon_dps": 1.5628
+          "dps": 0.1393,
+          "weapon_dps": 1.4976
         }
       }
     },
     "mage-arcane": {
       "reference": "spell_power",
-      "dps": 0.5545,
+      "dps": 0.5567,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -171892,7 +171892,7 @@
         },
         "30": {
           "reference": "spell_power",
-          "dps": 0.2828,
+          "dps": 0.2853,
           "weapon_dps": 0.0
         },
         "40": {
@@ -171902,19 +171902,19 @@
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.3626,
+          "dps": 0.3633,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.3779,
+          "dps": 0.3917,
           "weapon_dps": 0.0
         }
       }
     },
     "mage-fire": {
       "reference": "spell_power",
-      "dps": 0.614,
+      "dps": 0.6093,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -171930,24 +171930,24 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.398,
+          "dps": 0.3981,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.3286,
+          "dps": 0.3316,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.4195,
+          "dps": 0.4067,
           "weapon_dps": 0.0
         }
       }
     },
     "mage-frost": {
       "reference": "spell_power",
-      "dps": 0.5437,
+      "dps": 0.5413,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -171963,24 +171963,24 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.3367,
+          "dps": 0.3487,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.4039,
+          "dps": 0.4043,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.4338,
+          "dps": 0.439,
           "weapon_dps": 0.0
         }
       }
     },
     "paladin-holy": {
       "reference": "healing_power",
-      "dps": 0.3887,
+      "dps": 0.3894,
       "healing": true,
       "weapon_dps": 0.0,
       "bands": {
@@ -171996,7 +171996,7 @@
         },
         "40": {
           "reference": "healing_power",
-          "dps": 0.1597,
+          "dps": 0.1596,
           "weapon_dps": 0.0
         },
         "50": {
@@ -172006,16 +172006,16 @@
         },
         "60": {
           "reference": "healing_power",
-          "dps": 0.2184,
+          "dps": 0.2185,
           "weapon_dps": 0.0
         }
       }
     },
     "paladin-retribution": {
       "reference": "attack_power",
-      "dps": 0.2004,
+      "dps": 0.1968,
       "healing": false,
-      "weapon_dps": 2.8326,
+      "weapon_dps": 2.7827,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -172029,8 +172029,8 @@
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.0533,
-          "weapon_dps": 0.7259
+          "dps": 0.053,
+          "weapon_dps": 0.7575
         },
         "50": {
           "reference": "attack_power",
@@ -172039,14 +172039,14 @@
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.059,
-          "weapon_dps": 0.7411
+          "dps": 0.0636,
+          "weapon_dps": 0.8001
         }
       }
     },
     "priest-discipline": {
       "reference": "healing_power",
-      "dps": 0.2688,
+      "dps": 0.2793,
       "healing": true,
       "weapon_dps": 0.0,
       "bands": {
@@ -172057,7 +172057,7 @@
         },
         "30": {
           "reference": "healing_power",
-          "dps": 0.157,
+          "dps": 0.162,
           "weapon_dps": 0.0
         },
         "40": {
@@ -172072,14 +172072,14 @@
         },
         "60": {
           "reference": "healing_power",
-          "dps": 0.1661,
+          "dps": 0.1665,
           "weapon_dps": 0.0
         }
       }
     },
     "priest-holy": {
       "reference": "healing_power",
-      "dps": 0.4493,
+      "dps": 0.4917,
       "healing": true,
       "weapon_dps": 0.0,
       "bands": {
@@ -172105,14 +172105,14 @@
         },
         "60": {
           "reference": "healing_power",
-          "dps": 0.25,
+          "dps": 0.284,
           "weapon_dps": 0.0
         }
       }
     },
     "priest-shadow": {
       "reference": "spell_power",
-      "dps": 0.4952,
+      "dps": 0.4913,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -172128,26 +172128,26 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.2325,
+          "dps": 0.2355,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.2587,
+          "dps": 0.2602,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.3485,
+          "dps": 0.3769,
           "weapon_dps": 0.0
         }
       }
     },
     "rogue-assassination": {
       "reference": "attack_power",
-      "dps": 0.2774,
+      "dps": 0.2792,
       "healing": false,
-      "weapon_dps": 2.0565,
+      "weapon_dps": 2.1557,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -172171,16 +172171,16 @@
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1436,
-          "weapon_dps": 0.9565
+          "dps": 0.1374,
+          "weapon_dps": 0.924
         }
       }
     },
     "rogue-combat": {
       "reference": "attack_power",
-      "dps": 0.3034,
+      "dps": 0.3052,
       "healing": false,
-      "weapon_dps": 2.743,
+      "weapon_dps": 2.7918,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -172204,8 +172204,8 @@
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1511,
-          "weapon_dps": 1.2194
+          "dps": 0.1475,
+          "weapon_dps": 1.1776
         }
       }
     },
@@ -172213,7 +172213,7 @@
       "reference": "attack_power",
       "dps": 0.3019,
       "healing": false,
-      "weapon_dps": 2.4387,
+      "weapon_dps": 2.4675,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -172227,24 +172227,24 @@
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.1356,
-          "weapon_dps": 0.9487
+          "dps": 0.1343,
+          "weapon_dps": 0.9367
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1615,
-          "weapon_dps": 1.0897
+          "dps": 0.1587,
+          "weapon_dps": 1.0623
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.2101,
-          "weapon_dps": 1.4745
+          "dps": 0.1986,
+          "weapon_dps": 1.3516
         }
       }
     },
     "shaman-elemental": {
       "reference": "spell_power",
-      "dps": 0.6006,
+      "dps": 0.6067,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -172260,57 +172260,57 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.2335,
+          "dps": 0.2322,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.3048,
+          "dps": 0.3035,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.3747,
+          "dps": 0.384,
           "weapon_dps": 0.0
         }
       }
     },
     "shaman-enhancement": {
       "reference": "attack_power",
-      "dps": 0.2266,
+      "dps": 0.237,
       "healing": false,
-      "weapon_dps": 3.2176,
+      "weapon_dps": 3.3633,
       "bands": {
         "20": {
           "reference": "attack_power",
-          "dps": 0.0516,
-          "weapon_dps": 0.7289
+          "dps": 0.0515,
+          "weapon_dps": 0.7277
         },
         "30": {
           "reference": "attack_power",
-          "dps": 0.0718,
-          "weapon_dps": 0.9772
+          "dps": 0.0714,
+          "weapon_dps": 0.9716
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.0812,
-          "weapon_dps": 1.1071
+          "dps": 0.0844,
+          "weapon_dps": 1.2033
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.0855,
-          "weapon_dps": 1.1822
+          "dps": 0.0866,
+          "weapon_dps": 1.2515
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.0986,
-          "weapon_dps": 1.405
+          "dps": 0.0985,
+          "weapon_dps": 1.4043
         }
       }
     },
     "shaman-restoration": {
       "reference": "healing_power",
-      "dps": 0.6617,
+      "dps": 0.5603,
       "healing": true,
       "weapon_dps": 0.0,
       "bands": {
@@ -172343,7 +172343,7 @@
     },
     "warlock-affliction": {
       "reference": "spell_power",
-      "dps": 0.6921,
+      "dps": 0.6961,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -172369,14 +172369,14 @@
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.4924,
+          "dps": 0.4921,
           "weapon_dps": 0.0
         }
       }
     },
     "warlock-demonology": {
       "reference": "spell_power",
-      "dps": 0.6491,
+      "dps": 0.6441,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -172387,7 +172387,7 @@
         },
         "30": {
           "reference": "spell_power",
-          "dps": 0.2938,
+          "dps": 0.2936,
           "weapon_dps": 0.0
         },
         "40": {
@@ -172402,14 +172402,14 @@
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.4471,
+          "dps": 0.4398,
           "weapon_dps": 0.0
         }
       }
     },
     "warlock-destruction": {
       "reference": "spell_power",
-      "dps": 0.7282,
+      "dps": 0.7257,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -172420,7 +172420,7 @@
         },
         "30": {
           "reference": "spell_power",
-          "dps": 0.3181,
+          "dps": 0.3148,
           "weapon_dps": 0.0
         },
         "40": {
@@ -172435,49 +172435,49 @@
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.5515,
+          "dps": 0.5543,
           "weapon_dps": 0.0
         }
       }
     },
     "warrior-arms": {
       "reference": "attack_power",
-      "dps": 0.253,
+      "dps": 0.2736,
       "healing": false,
-      "weapon_dps": 4.629,
+      "weapon_dps": 4.8359,
       "bands": {
         "20": {
           "reference": "attack_power",
-          "dps": 0.0419,
-          "weapon_dps": 0.6303
+          "dps": 0.047,
+          "weapon_dps": 0.6169
         },
         "30": {
           "reference": "attack_power",
-          "dps": 0.0779,
+          "dps": 0.0844,
           "weapon_dps": 1.0504
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.0941,
-          "weapon_dps": 1.6141
+          "dps": 0.1017,
+          "weapon_dps": 1.7016
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1055,
-          "weapon_dps": 1.9261
+          "dps": 0.1122,
+          "weapon_dps": 1.9414
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1224,
+          "dps": 0.1291,
           "weapon_dps": 2.3425
         }
       }
     },
     "warrior-fury": {
       "reference": "attack_power",
-      "dps": 0.2993,
+      "dps": 0.3054,
       "healing": false,
-      "weapon_dps": 2.8311,
+      "weapon_dps": 3.1808,
       "bands": {
         "20": {
           "reference": "attack_power",
