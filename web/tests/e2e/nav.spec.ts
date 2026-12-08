@@ -16,6 +16,8 @@ const RAIL_PX = 72;
 const PHONE_BAR_MAX_PX = 60;
 
 const sideNav = (page: Page) => page.locator('[data-site-nav]');
+/** The nav's column: the side nav's box also holds the current door's ribbon tail past the tear. */
+const navColumn = (page: Page) => page.getByTestId('primary-nav');
 const topBar = (page: Page) => page.getByTestId('top-bar');
 const primaryNav = (page: Page) => page.getByTestId('primary-nav');
 const door = (page: Page, label: string) =>
@@ -56,7 +58,7 @@ test.describe('the side nav', () => {
 
   test('is 248 px wide, pinned left, with the page beside it', async ({ page }) => {
     await page.goto('/guides');
-    const nav = (await sideNav(page).boundingBox())!;
+    const nav = (await navColumn(page).boundingBox())!;
     expect(nav.x).toBe(0);
     expect(Math.round(nav.width)).toBe(SIDE_NAV_PX);
     const main = (await page.locator('main').first().boundingBox())!;
@@ -123,7 +125,7 @@ test.describe('the rail', () => {
 
   test('from 1024 to 1279 the nav is the 72 px icon rail and the labels are hidden', async ({ page }) => {
     await page.goto('/guides');
-    expect(Math.round((await sideNav(page).boundingBox())!.width)).toBe(RAIL_PX);
+    expect(Math.round((await navColumn(page).boundingBox())!.width)).toBe(RAIL_PX);
     await expect(door(page, 'Guides').locator('svg')).toBeVisible();
     await expect(page.getByTestId('menu-button')).toBeHidden();
   });
@@ -210,5 +212,77 @@ test.describe('sign in on every page', () => {
     await expect(page.locator('astro-island[component-url*="CharacterSelector"]')).toHaveCount(1);
     await topBar(page).getByRole('button', { name: 'Sign in or choose a character' }).click();
     await expect(page.getByTestId('selector-sign-in-bnet')).toHaveAttribute('href', /battlenet/);
+  });
+});
+
+// The paper nav (book spec 2026-12-08 3.1 Nav and its state table).
+const TEAR_PAST_NAV_PX = 2;
+const RIBBON_TAIL_PX = 16;
+const INK_HOVER = 'rgba(90, 60, 25, 0.08)';
+const INK_RING = 'rgb(36, 24, 14)';
+
+const ribbonRight = (page: Page, label: string): Promise<number> =>
+  door(page, label).evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const before = getComputedStyle(el, '::before');
+    return box.left + Number.parseFloat(before.left) + Number.parseFloat(before.width);
+  });
+
+test.describe('the paper nav', () => {
+  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
+
+  test('door states', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/guides');
+    const guides = door(page, 'Guides');
+    await expect(guides).toHaveAttribute('aria-current', 'page');
+    expect(await ribbonRight(page, 'Guides')).toBeCloseTo(SIDE_NAV_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
+    const sim = door(page, 'Sim');
+    await sim.hover();
+    await expect.poll(() => sim.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(INK_HOVER);
+    await page.mouse.move(800, 600);
+    await sim.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const ring = await sim.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.outlineOffset];
+    });
+    expect(ring).toEqual(['solid', '2px', INK_RING, '2px']);
+  });
+
+  test('rail at 1100', async ({ page }) => {
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await page.goto('/guides');
+    const sim = door(page, 'Sim');
+    await expect(sim.locator('.door-label')).toBeHidden();
+    await sim.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const tip = sim.locator('.door-label');
+    await expect(tip).toBeVisible();
+    expect(await tip.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(INK_RING);
+    expect(await ribbonRight(page, 'Guides')).toBeCloseTo(RAIL_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
+  });
+
+  test('short window: doors scroll, paper stays', async ({ page }) => {
+    // Signed out the doors fit 600 px; 480 gives a nav taller than its window.
+    await page.setViewportSize({ width: 1280, height: 480 });
+    await page.goto('/guides');
+    const side = sideNav(page);
+    expect(await side.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+    const tear = page.locator('.tear-v');
+    const before = await tear.boundingBox();
+    await side.evaluate((el) => el.scrollBy(0, 200));
+    await expect.poll(() => side.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    expect(await tear.boundingBox()).toEqual(before);
+  });
+
+  test('signed out has no guild doors', async ({ page }) => {
+    await signedOut(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/guides');
+    await expect(page.getByTestId('nav-guild')).toHaveCount(0);
+    await expect(page.getByTestId('nav-support')).toHaveCount(0);
   });
 });

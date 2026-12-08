@@ -52,17 +52,23 @@
   const guildId = $derived(view?.id ?? null);
 
   let supportView = $state<SupportView | null>(null);
+  let supportStatus = $state<'loading' | 'ready' | 'error'>('loading');
   $effect(() => {
     const id = guildId;
     supportView = null;
+    supportStatus = 'loading';
     if (id === null) return;
     let live = true;
     fetchGuildSupport(id)
       .then((next) => {
-        if (live) supportView = next;
+        if (!live) return;
+        supportView = next;
+        supportStatus = 'ready';
       })
       // A failed read shows no card; the nav itself never fails for it.
-      .catch(() => undefined);
+      .catch(() => {
+        if (live) supportStatus = 'error';
+      });
     return () => {
       live = false;
     };
@@ -70,7 +76,7 @@
 </script>
 
 {#snippet supportCard(nav: NavGuildView)}
-  {#if supportView !== null}<SupportProgress href={nav.href} view={supportView} />{/if}
+  <SupportProgress href={nav.href} guildName={nav.name} status={supportStatus} view={supportView} />
 {/snippet}
 
 {#if view !== null}

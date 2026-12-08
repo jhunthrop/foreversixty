@@ -8,7 +8,7 @@
 // the same element is the phone menu's drawer (NavSheet.svelte opens it). Styles in
 // styles/shell.css. The doors are plain links: no script.
 import { NAV_SECTIONS, isCurrent, type NavDoor } from '../../lib/nav';
-import { SEAL } from '../../lib/ui/seal';
+import { sealFor } from '../../lib/ui/seal';
 import { SITE_NAME } from '../../lib/seo';
 import { ICON_CLOSE, UI_ICONS } from '../../lib/ui/ui-icons';
 import { SHELL_NAV_ID } from '../../lib/shell/config';
@@ -21,13 +21,14 @@ interface Props {
 
 const { path = '' } = Astro.props;
 const DOOR_ICON_PX = 22;
+const BRAND_SEAL_PX = 36;
 const currentOf = (door: NavDoor): 'page' | undefined => (isCurrent(door, path) ? 'page' : undefined);
 ---
 
 <aside id={SHELL_NAV_ID} class="side" aria-label="Site" data-site-nav>
   <div class="side-top">
     <a href="/" class="brand" data-testid="nav-brand">
-      <img src={SEAL.painted} width="36" height="36" alt="" loading="eager" decoding="async" />
+      <img src={sealFor(BRAND_SEAL_PX)} width={BRAND_SEAL_PX} height={BRAND_SEAL_PX} alt="" loading="eager" decoding="async" />
       <span class="brand-name">{SITE_NAME}</span>
     </a>
     <button type="button" class="side-close" aria-label="Close the menu" data-nav-close>

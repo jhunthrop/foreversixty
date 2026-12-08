@@ -1,5 +1,6 @@
 /* web/src/styles/nav.css
-   The character selector (design/specs/2026-10-09-nav-character-selector.md) as the top bar's
+   The current door's silk ribbon (book spec 2.9, copied from the mock's lit_content.py SILK and
+   FOLD), then the character selector (design/specs/2026-10-09-nav-character-selector.md) as the top bar's
    account control (spec 2026-12-07-top-bar.md 4.7), and its popover and sheet. The shell itself
    (the side nav, the rail and the top bar) is styles/shell.css. Plain CSS imported by global.css,
    so planner-island.css carries it too.
@@ -776,5 +777,72 @@
 @media (prefers-reduced-motion: no-preference) {
   .csel-chev {
     transition: transform 120ms ease-out;
+  }
+}
+
+/* ------------------------------------------------------------- the silk ribbon */
+/* The current door lies on an oxblood silk bookmark: a lengthwise sheen, a fine weave, stitched hems
+   and a 10 px V tail. In the nav it runs from 10 px left of the door to 16 px past the tear
+   (--tear, styles/book.css), with a lit crown on the paper's edge, a crease, and the tail lying lower
+   on the desk in the page's shadow. In the phone drawer it stays on the page. */
+@layer components {
+  .side .door[aria-current],
+  .side .door[aria-current]:hover {
+    background: none;
+    color: var(--color-ribbon-text);
+    text-shadow: 0 1px 1px rgb(40 8 4 / 0.6);
+    filter: drop-shadow(0 1.5px 1px rgb(30 10 4 / 0.45)) drop-shadow(0 3px 4px rgb(30 10 4 / 0.25));
+  }
+  .side .door[aria-current]::before {
+    --silk:
+      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 3px / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 calc(100% - 4px) / 100% 1px
+        no-repeat,
+      linear-gradient(
+        transparent 5px,
+        rgb(255 216 200 / 0.14) 5px 6px,
+        transparent 6px calc(100% - 6px),
+        rgb(255 216 200 / 0.14) calc(100% - 6px) calc(100% - 5px),
+        transparent 0
+      ),
+      linear-gradient(rgb(0 0 0 / 0.2) 0 5px, transparent 5px calc(100% - 5px), rgb(0 0 0 / 0.2) 0),
+      repeating-linear-gradient(rgb(255 240 230 / 0.035) 0 1px, transparent 1px 2px, rgb(0 0 0 / 0.035) 2px 3px),
+      linear-gradient(
+        rgb(0 0 0 / 0.12),
+        rgb(255 214 196 / 0) 20%,
+        rgb(255 214 196 / 0.15) 42%,
+        rgb(255 214 196 / 0.04) 60%,
+        rgb(0 0 0 / 0.14)
+      ),
+      var(--color-ribbon);
+    /* The tear measured from the door's own left edge (the mock's --tear). */
+    --fold-at: calc(var(--tear) - var(--door-x));
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    bottom: 4px;
+    left: -10px;
+    width: calc(var(--fold-at) + 26px);
+    background:
+      linear-gradient(
+        90deg,
+        transparent calc(var(--fold-at) + 4px),
+        rgb(255 226 206 / 0.22) calc(var(--fold-at) + 8px),
+        rgb(24 6 2 / 0.6) calc(var(--fold-at) + 11px),
+        rgb(24 6 2 / 0.3) calc(var(--fold-at) + 15px),
+        rgb(24 6 2 / 0.24) 100%
+      ),
+      var(--silk);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+    pointer-events: none;
+  }
+  /* The drawer has no tear in its column: the ribbon ends 10 px inside the door. */
+  @media (max-width: 1023px) {
+    .side .door[aria-current]::before {
+      right: 10px;
+      width: auto;
+      background: var(--silk);
+    }
   }
 }

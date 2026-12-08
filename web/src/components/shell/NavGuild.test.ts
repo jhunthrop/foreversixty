@@ -5,9 +5,11 @@ import { JSDOM } from 'jsdom';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import type { Me } from '../../lib/account/api';
+import type { SupportView } from '../../lib/support-api';
 import { navGuildOf, type NavGuildView } from '../../lib/shell/nav-guild';
 import NavGuild from './NavGuild.svelte';
 import NavGuildPages from './NavGuildPages.svelte';
+import SupportProgress from '../support/SupportProgress.svelte';
 
 const GUILD = '/guild/us/normal/censored';
 const MEMBER: NavGuildView = { id: 7, name: 'Censored', href: GUILD, crestUrl: null, officer: false };
@@ -106,5 +108,62 @@ describe('NavGuild', () => {
   it("reads the current character's guild, its crest and the officer capability", () => {
     expect(navGuildOf(me([]), null)).toEqual({ ...MEMBER, crestUrl: '/crest.webp' });
     expect(navGuildOf(me(['settings']), null)?.officer).toBe(true);
+  });
+});
+
+const LEVEL_TWO: SupportView = {
+  level: 2,
+  boosts: 6,
+  override: null,
+  supporter_role_id: null,
+  next: { level: 3, boosts_needed: 4 },
+  supporters: [],
+  mine: null,
+  price_cents: 350,
+  currency: 'usd',
+  max_boosts: 10,
+  levels: [
+    { level: 1, boosts: 3 },
+    { level: 2, boosts: 5 },
+    { level: 3, boosts: 10 },
+  ],
+  perks: {},
+};
+
+function card(props: Record<string, unknown>): Document {
+  const base = { href: GUILD, guildName: 'Culture' };
+  return new JSDOM(render(SupportProgress, { props: { ...base, ...props } as never }).body).window.document;
+}
+
+describe('the nav guild card (book spec 3.1 Nav)', () => {
+  it('shows the level, the meter line, the 24 px seal and the Boost button', () => {
+    const doc = card({ status: 'ready', view: LEVEL_TWO });
+    const box = doc.querySelector('[data-testid="nav-support"]');
+    expect(box?.textContent).toContain('Level II');
+    expect(doc.querySelector('[data-testid="nav-support-line"]')?.textContent?.trim()).toBe(
+      '6 boosts · 4 more for level III',
+    );
+    const seal = box?.querySelector('img');
+    expect(seal?.getAttribute('src')).toBe('/art/boost/boost-2-tiny-48.webp');
+    expect(seal?.getAttribute('width')).toBe('24');
+    const button = box?.querySelector('a.btn-paper');
+    expect(button?.textContent?.trim()).toBe('Boost Culture');
+    expect(button?.getAttribute('href')).toBe(`${GUILD}#support`);
+  });
+
+  it('reserves its final 120 px with a skeleton while the support loads', () => {
+    const doc = card({ status: 'loading' });
+    const skeleton = doc.querySelector('[data-testid="nav-support-loading"]');
+    expect(skeleton).not.toBeNull();
+    expect(skeleton?.getAttribute('style')).toContain('height: 120px');
+  });
+
+  it('renders nothing on an error or where support is off', () => {
+    expect(card({ status: 'error' }).body.innerHTML.trim()).toBe('');
+    expect(card({ status: 'ready', view: null }).body.innerHTML.trim()).toBe('');
+  });
+
+  it('renders nothing without a guild', () => {
+    expect(render(NavGuild, { props: {} }).body).not.toContain('nav-support');
   });
 });

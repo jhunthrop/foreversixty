@@ -21,7 +21,10 @@ describe('SideNav', () => {
     const doc = await renderDoc('/');
     const brand = doc.querySelector('[data-testid="nav-brand"]');
     expect(brand?.getAttribute('href')).toBe('/');
-    expect(brand?.querySelector('img')?.getAttribute('src')).toBe('/art/book/seal.webp');
+    const seal = brand?.querySelector('img');
+    expect(seal?.getAttribute('src')).toBe('/art/book/seal.webp');
+    expect(seal?.getAttribute('width')).toBe('36');
+    expect(seal?.getAttribute('height')).toBe('36');
     expect(text(brand)).toBe('Forever Sixty');
   });
 
@@ -48,6 +51,15 @@ describe('SideNav', () => {
     expect(doc.querySelector('form[data-character-search]')).toBeNull();
     expect(doc.querySelector('.foot')).toBeNull();
     expect([...doc.querySelectorAll('a.door')].map((a) => a.getAttribute('href'))).not.toContain('/account');
+  });
+
+  it('writes on the book\'s paper: group heads are .grp-h, nothing paints an inline ground', async () => {
+    const doc = await renderDoc('/guides');
+    expect([...doc.querySelectorAll('h2')].every((h) => h.classList.contains('grp-h'))).toBe(true);
+    const inline = [...doc.querySelectorAll('[style]')].filter((el) =>
+      /background/i.test(el.getAttribute('style') ?? ''),
+    );
+    expect(inline).toEqual([]);
   });
 
   it('places the guild slot in the Guilds section', async () => {

@@ -241,6 +241,8 @@
   --color-ink-muted: #5e4a36;
   --color-ink-rule: rgb(70 48 26 / .24);
   --color-ink-hover: rgb(90 60 25 / .08);
+  /* A pressed control on paper (spec 3.0, derived). */
+  --color-ink-pressed: rgb(90 60 25 / .14);
   /* The search fill. */
   --color-ink-field: rgb(90 60 25 / .07);
   --color-ink-field-edge: rgb(70 48 26 / .38);

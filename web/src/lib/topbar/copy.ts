@@ -40,6 +40,8 @@ export const topbarCopy = {
   you: 'You: ',
   andEarlier: (n: number): string => `and ${n} earlier update${n === 1 ? '' : 's'}`,
   boost: 'Boost',
+  /** The nav and drawer card's button: "Boost Culture" (book spec 5). */
+  boostGuild: (guild: string): string => `Boost ${guild}`,
   hideFromBar: 'Hide from the bar',
   showInBar: 'Show in the bar',
   levelsAndPerks: 'Levels and perks',

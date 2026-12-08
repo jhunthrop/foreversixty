@@ -54,20 +54,28 @@ describe('SupportBadge', () => {
 });
 
 describe('SupportProgress', () => {
-  it("links to the guild's Support tab with its level and line", () => {
+  it("boosts through the guild's Support tab, with its level and line", () => {
     const d = doc(
       render(SupportProgress, {
-        props: { href: '/guild/us/normal/censored', view: view() },
+        props: { href: '/guild/us/normal/censored', guildName: 'Censored', status: 'ready', view: view() },
       }).body,
     );
-    expect(byTestid(d, 'nav-support')?.getAttribute('href')).toBe('/guild/us/normal/censored#support');
+    expect(byTestid(d, 'nav-support')?.querySelector('a')?.getAttribute('href')).toBe(
+      '/guild/us/normal/censored#support',
+    );
     expect(byTestid(d, 'nav-support')?.textContent).toContain('Level II');
     expect(byTestid(d, 'nav-support-line')?.textContent?.trim()).toBe('6 boosts · 4 more for level III');
   });
   it('reads Boost with the empty ring at level 0', () => {
     const d = doc(
-      render(SupportProgress, { props: { href: '/guild/us/normal/censored', view: { ...view(), level: 0 } } })
-        .body,
+      render(SupportProgress, {
+        props: {
+          href: '/guild/us/normal/censored',
+          guildName: 'Censored',
+          status: 'ready',
+          view: { ...view(), level: 0 },
+        },
+      }).body,
     );
     expect(byTestid(d, 'nav-support')?.textContent).toContain('Boost');
     expect(d.querySelector('.boost-ring')).not.toBeNull();

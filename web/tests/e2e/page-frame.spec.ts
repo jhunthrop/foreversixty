@@ -52,7 +52,7 @@ test.describe('one page frame', () => {
     test(`${id} carries the full side nav and the character's name`, async ({ page }) => {
       await open(page);
       await expect(page.getByTestId('selector-name')).toBeVisible();
-      expect((await page.locator('[data-site-nav]').boundingBox())?.width).toBe(NAV_WIDTH);
+      expect((await page.getByTestId('primary-nav').boundingBox())?.width).toBe(NAV_WIDTH);
     });
   }
 });
