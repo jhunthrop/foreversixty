@@ -95,6 +95,14 @@ The build skips the Marksmanship shot talents: Mortal Shots is ranged only, Hawk
 
 **Trash.** Survival has little cleave of its own. Explosive Trap under the pack is your AoE, and Engineering's explosives are the rest. Lay Freezing Trap before the pull.
 
+## Weaving
+
+Step in right after an Auto Shot, take a swing or two, then back out. Each swing restarts the shot timer, so a visit costs you about one Auto Shot.
+
+Weave light: a melee visit every two or three Auto Shots, not every one. Moving interrupts Auto Shot, so take your steps between shots.
+
+Aspect of the Falcon, Hunter's Mark up for Expose Prey, Rapid Fire on cooldown. Enchant the two-hander with Agility and the ranged weapon with Sniper Scope.
+
 ## Stat priority
 
 Hit matters up to 9%, the cap for your special attacks against a raid boss; Surefooted gives you 3% of it, so you need 6% from gear, or 5% as a Dwarf. Your white swings have a much higher cap that you will not reach, and hit past the special cap still raises white damage. Crit pays off on your melee specials: Predator's Edge makes their crits hit for 230% of a normal hit instead of double, and every special crit keeps half your mana regeneration running through Resourcefulness. Savage Strikes adds 4% crit chance to those specials on top of what your gear gives. Lightning Reflexes raises Agility by 15%, and Intellect is attack power through Careful Aim.

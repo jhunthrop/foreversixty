@@ -284,6 +284,13 @@ public extension Endpoint where Response == CharacterProfile {
     }
 }
 
+public extension Endpoint where Response == AccountCharacter {
+    /// PATCH /v1/characters/{region}/{ruleset}/{name}: Store or clear one of your characters' playstyle
+    static func updateCharacterPlaystyle(region: String, ruleset: String, name: String, _ body: CharacterPlaystylePatch) throws(APIError) -> Endpoint {
+        try .json(.patch, "/v1/characters/\(region)/\(ruleset)/\(name)", body: body)
+    }
+}
+
 public extension Endpoint where Response == GuildHome {
     /// GET /v1/guilds/{id}/home: A guild's control centre home (session)
     static func getGuildHome(id: Int64, cursor: String? = nil) -> Endpoint {

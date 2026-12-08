@@ -13,6 +13,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/synclog"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
+	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
 // ErrNotFound is returned when a row that must exist does not: an unknown
@@ -156,6 +157,17 @@ type Character struct {
 	// two or more trees, or when no points are spent at all — "not known yet" to the
 	// web, same as an absent Build.
 	Spec string `json:"spec,omitempty"`
+	// Playstyle and PlaystyleSource are the character's resolved playstyle (design/specs/
+	// 2026-12-07-survival-playstyles.md section 9.4): the stored choice when its style is
+	// available, else the style a Detect rule infers from the talents, else the spec's
+	// default; source is "saved", "inferred" or "default". Omitted for a spec without styles
+	// and whenever Spec is unknown.
+	Playstyle       *string `json:"playstyle,omitempty"`
+	PlaystyleSource string  `json:"playstyle_source,omitempty"`
+	// storedPlaystyle is the characters.playstyle column (migration 0121), null when the
+	// player has not chosen; styledSpec is the catalogue row Playstyle was resolved against.
+	storedPlaystyle *string
+	styledSpec      string
 }
 
 // CharacterBuild is a character's addon_exports row, as GET /v1/me exposes it.
@@ -254,6 +266,17 @@ type Store struct {
 	// app_auth_store.go. Companion tokens never lapse.
 	AppTokenIdle   time.Duration
 	AppTokenMaxAge time.Duration
+	// Specs is the spec catalogue playstyles resolve against; nil is the generated one
+	// (sim/specs.ByKey). A test swaps in a catalogue with a style switched on.
+	Specs map[string]specs.Spec
+}
+
+// catalogue is Specs, else the generated spec catalogue.
+func (s *Store) catalogue() map[string]specs.Spec {
+	if s.Specs != nil {
+		return s.Specs
+	}
+	return specs.ByKey
 }
 
 func (s *Store) logger() *slog.Logger {
@@ -538,7 +561,7 @@ const characterColumns = `c.key, c.region, c.ruleset, c.name, coalesce(c.class, 
 	        coalesce(c.race, ''), coalesce(c.gender, ''), c.equipped_item_level,
 	        c.avatar_url, c.render_url,
 	        ae.source, ae.captured_at, coalesce(ae.export, ''),
-	        g.id, g.name, gc.rank, gc.rank_index, gc.verified_at is not null`
+	        g.id, g.name, gc.rank, gc.rank_index, gc.verified_at is not null, c.playstyle`
 
 // characterFrom is the join every character read shares: a character with its addon_exports
 // build (spec docs/superpowers/specs/2026-09-22-battlenet-first-design.md §2.5) and its
@@ -604,7 +627,7 @@ func (s *Store) scanCharacters(rows pgx.Rows) ([]Character, error) {
 			&c.Race, &c.Gender, &c.ItemLevel,
 			&c.AvatarURL, &c.RenderURL,
 			&buildSource, &buildCapturedAt, &export,
-			&guildID, &guildName, &rank, &rankIndex, &verified); err != nil {
+			&guildID, &guildName, &rank, &rankIndex, &verified, &c.storedPlaystyle); err != nil {
 			return nil, fmt.Errorf("auth: scan characters: %w", err)
 		}
 		if buildSource != nil && buildCapturedAt != nil {

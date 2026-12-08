@@ -18,6 +18,8 @@ import classes from '../data/generated/classes.json';
 import races from '../data/generated/races.json';
 import combos from '../data/generated/combos.json';
 import { webApplicationLd } from '../lib/seo';
+import { SPEC_BY_KEY } from '../lib/sim/specs';
+import { selectableStyle, specStyles } from '../lib/styles/playstyle';
 
 // The opening class's trees, left to right: their art painted by the loading Plate (the page's
 // largest paint) and their names as its heads, so the first paint names the trees it draws.
@@ -41,6 +43,15 @@ const guideBuilds: GuideBuild[] = (await getCollection('guides')).flatMap((guide
     ...(guide.data.raidBuild === undefined
       ? []
       : [{ ...base, kind: 'raid' as const, code: guide.data.raidBuild }]),
+    // A playstyle's build, while its flag is on (survival playstyles spec 4.5).
+    ...specStyles(SPEC_BY_KEY[`${base.classSlug}-${specSlug}`] ?? {})
+      .filter((style) => !style.default && selectableStyle(style, 60))
+      .flatMap((style) => {
+        const code = guide.data.styles?.[style.id]?.build;
+        return code === undefined
+          ? []
+          : [{ ...base, kind: 'style' as const, style: { id: style.id, label: style.label }, code }];
+      }),
   ];
 });
 // The opening class's legal races: the Race select's options in the server render.

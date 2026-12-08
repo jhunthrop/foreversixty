@@ -67,6 +67,19 @@
     preRaidOffered,
   } from '../../lib/bis/pre-raid';
   import { specLabel } from '../../lib/sim/spec-label';
+  import { SPEC_BY_KEY, type SpecStyle } from '../../lib/sim/specs';
+  import { withParam } from '../../lib/ui/control-bar';
+  import {
+    STYLE_PARAM,
+    defaultStyle,
+    playstyleGroup,
+    selectableStyle,
+    showsMarker,
+    styleOf,
+  } from '../../lib/styles/playstyle';
+  import { urlStyle } from '../../lib/styles/choice';
+  import type { MeCharacter } from '../../lib/account/me-types';
+  import { playstyleCopy } from '../../lib/styles/copy';
 
   let {
     spec,
@@ -78,6 +91,7 @@
     preRaid,
     crestColor,
     specOptions,
+    styles = [],
     raceOptions,
     dataHref,
   }: {
@@ -96,6 +110,8 @@
     /** The class colour, for the signed-in character's name in the centre. */
     crestColor: string;
     specOptions: readonly ControlOption[];
+    /** The spec's playstyles (lib/styles/playstyle.ts); empty for a spec with one. */
+    styles?: readonly SpecStyle[];
     raceOptions: Readonly<Record<Faction, readonly { value: string; label: string }[]>>;
     /** The page's full data (every band); the HTML carries only the default state's slice. */
     dataHref: string;
@@ -154,15 +170,33 @@
     compare?.show(shown);
   });
 
-  const model = $derived(data.models[bandModelKey(state.faction, state.band, state.preset)]!);
+  const fallbackStyle = defaultStyle(styles)?.id;
+  /** The playstyle shown (survival playstyles spec 4.2); the server renders the default. */
+  let styleId = $state<string | undefined>(fallbackStyle);
+  /** A style's data is published for a band: the default always, another when the page carries it. */
+  const styleHasData = (id: string, band: number): boolean =>
+    id === fallbackStyle || (data.styles?.[id]?.bands.includes(band) ?? false);
+  const shownStyle = $derived.by(() => {
+    const style = styleOf(styles, styleId);
+    return style !== undefined && selectableStyle(style, state.band, (id) => styleHasData(id, state.band))
+      ? style.id
+      : fallbackStyle;
+  });
+  const styleData = $derived(shownStyle === fallbackStyle ? undefined : data.styles?.[shownStyle ?? '']);
+  const styleModel = $derived(styleData?.models[bandModelKey(state.faction, state.band, state.preset)]);
+  const model = $derived(styleModel ?? data.models[bandModelKey(state.faction, state.band, state.preset)]!);
+  const items = $derived(styleModel && styleData ? { ...data.items, ...styleData.items } : data.items);
+  const marked = $derived(styleModel !== undefined && showsMarker(styles, shownStyle));
   const choice = $derived(sourceChoiceFor(state.sources, state.band));
   const picks = $derived(filteredPicks(model, choice));
   const changed = $derived(changedCount(model, picks));
-  const deps = $derived({ items: data.items, unit: model.unit, character });
+  const deps = $derived({ items, unit: model.unit, character });
   const cells = $derived(dollCellsFor(model, deps, picks, choiceWords(state.sources, state.band)));
   const stops = $derived(itinerary(model, cells));
   const stack = $derived(stackView(model));
   const figure = $derived(setFigureFor(model, state.sources, changed));
+  /** A figure of a style not yet checked against logs says "simmed" in its unit line. */
+  const figureUnit = $derived(marked ? `${model.unit}, ${playstyleCopy.simmed}` : model.unit);
   const counts = $derived(sourceCounts(model));
   const preRaidView = $derived(isPreRaidView(state.band, state.sources));
   /** The Pre-raid toggle shows by itself once a level 60 band holds raid or PvP gear. */
@@ -240,6 +274,11 @@
         value: state.faction,
       },
     ];
+    const playstyle = playstyleGroup(styles, shownStyle ?? '', {
+      level: state.band,
+      hasData: (id) => styleHasData(id, state.band),
+    });
+    if (playstyle !== undefined) list.push(playstyle);
     if (presets.length > 1) {
       list.push({
         label: 'Profile',
@@ -272,8 +311,41 @@
       character = undefined;
     state = next;
     if (!push) return;
-    const url = `${stateHref(next)}${stateSearch(next, context)}${stateHash(next.band)}`;
-    window.history.replaceState(null, '', url);
+    writeUrl();
+  }
+
+  /** The address for the shown state and style: the style leaves the URL at its default. */
+  function writeUrl(): void {
+    const search = withParam(stateSearch(state, context), STYLE_PARAM, shownStyle ?? '', fallbackStyle);
+    window.history.replaceState(null, '', `${stateHref(state)}${search}${stateHash(state.band)}`);
+  }
+
+  /** The Playstyle press: shown at once, the URL and the guest choice written (spec 3.2). */
+  /** The signed-in character the choice is stored on, once known. */
+  let styleCharacter: MeCharacter | undefined;
+
+  function chooseStyle(id: string): void {
+    if (styleOf(styles, id) === undefined) return;
+    styleId = id;
+    void import('../../lib/styles/character-style').then((m) => m.rememberStyle(spec, id, styleCharacter));
+    writeUrl();
+  }
+
+  /** On load: the URL, the character's saved choice, the guest's, the talents, the default
+   *  (section 3.2). A spec with one style loads nothing. */
+  async function applyStoredStyle(): Promise<void> {
+    if (styles.length === 0) return;
+    const { resolvePageStyle } = await import('../../lib/styles/character-style');
+    const { resolved, character } = await resolvePageStyle(spec, {
+      styles,
+      level: state.band,
+      ownTree: SPEC_BY_KEY[spec]?.tree_index ?? 0,
+      hasData: (id) => styleHasData(id, state.band),
+    });
+    styleCharacter = character;
+    styleId = resolved.style;
+    // A ?style= the page cannot show (below its level, no list yet) is dropped from the address.
+    if (urlStyle(window.location.search) !== null && resolved.source !== 'url') writeUrl();
   }
 
   function onControl(param: string, value: string): void {
@@ -285,6 +357,7 @@
     else if (param === 'faction') apply(withChange(state, { faction: value as Faction }, context));
     else if (param === 'preset') apply(withChange(state, { preset: value as BisPresetId }, context));
     else if (param === 'race') apply(withChange(state, { race: value }, context));
+    else if (param === STYLE_PARAM) chooseStyle(value);
   }
 
   function onSources(next: SourceFilterKind[]): void {
@@ -306,7 +379,13 @@
   onMount(() => {
     ready = loadFull();
     void ready
-      .then(applyUrlState, (error: unknown) => console.error('BiS page data failed to load', error))
+      .then(
+        () => {
+          applyUrlState();
+          void applyStoredStyle().catch(() => {}); // the default style stands
+        },
+        (error: unknown) => console.error('BiS page data failed to load', error),
+      )
       .finally(() => document.documentElement.removeAttribute('data-bis-pending'));
     const show = (detail: BisShowDetail) => {
       if (root !== undefined) delete root.dataset.bisShow;
@@ -393,7 +472,7 @@
             title={bisSeoCopy.heading(seoSubject)}
             shortTitle={fullName}
             meta={bisCopy.frameMeta(model.label, state.band >= 60 && seoSubject.preRaid)}
-            figure={figure ? { value: figure.value, unit: model.unit } : undefined}
+            figure={figure ? { value: figure.value, unit: figureUnit } : undefined}
             avatar={character?.avatar ?? null}
             render={character?.render ?? null}
             heading="h1"
@@ -403,6 +482,15 @@
             label={`${fullName} best in slot, ${model.label}`}
             testid="bis-doll"
           />
+          {#if marked && shownStyle !== undefined}
+            <div class="bis-after">
+              <Plate flush={false}>
+                <p class="bis-style-marker" data-testid="bis-style-marker">
+                  {playstyleCopy.marker(styleOf(styles, shownStyle)?.label ?? shownStyle)}
+                </p>
+              </Plate>
+            </div>
+          {/if}
           {#if character !== undefined}
             <div class="bis-after" data-testid="bis-after">
               <Plate flush={false}>
@@ -493,6 +581,13 @@
   }
   .bis-after {
     margin-top: 12px;
+  }
+  /* The one quiet line for a style not yet checked against logs (spec section 8): 12/16, muted
+     ink on the card ground (a Plate), never on the page ground. */
+  .bis-style-marker {
+    color: var(--color-muted-card);
+    font-size: 12px;
+    line-height: 16px;
   }
   .bis-after-row {
     display: flex;

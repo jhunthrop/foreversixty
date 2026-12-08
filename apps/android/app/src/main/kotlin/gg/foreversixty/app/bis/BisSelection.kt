@@ -28,6 +28,36 @@ data class SpecInfo(
     @SerialName("role") val role: String,
     /** The icon stem on the CDN (`/data/<build>/icons/<icon>.webp`). */
     @SerialName("icon") val icon: String,
+    /** The spec's playstyles (spec 2026-12-07-survival-playstyles 9.1); empty: one style, no control. */
+    @SerialName("styles") val styles: List<SpecStyle> = emptyList(),
+) {
+    /** The style every screen falls back to; null for a spec without styles. */
+    val defaultStyle: SpecStyle? get() = styles.firstOrNull { it.default }
+
+    /** The styles a screen may offer at `level`: enabled, from their level up. */
+    fun stylesAt(level: Int): List<SpecStyle> = styles.filter { it.enabled && level >= it.fromLevel }
+}
+
+/** One playstyle of a spec (`melee`, `weave`), as specs.json writes it. */
+@Serializable
+data class SpecStyle(
+    @SerialName("id") val id: String,
+    @SerialName("label") val label: String,
+    @SerialName("default") val default: Boolean = false,
+    @SerialName("fromLevel") val fromLevel: Int = 1,
+    /** False while the style is simmed but not yet checked against logs: show the marker line. */
+    @SerialName("logChecked") val logChecked: Boolean = true,
+    /** The ship gate: a disabled style is never offered, stored or shown. */
+    @SerialName("enabled") val enabled: Boolean = true,
+    @SerialName("detect") val detect: StyleDetect? = null,
+)
+
+/** A style's talent rule: minPoints or more in tree treeIndex, the spec's own tree leading. */
+@Serializable
+data class StyleDetect(
+    @SerialName("tree") val tree: String,
+    @SerialName("treeIndex") val treeIndex: Int,
+    @SerialName("minPoints") val minPoints: Int,
 )
 
 /** The specs of every class, in the catalogue's order. */

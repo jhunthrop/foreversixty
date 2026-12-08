@@ -12,7 +12,10 @@ export interface GuideBuild {
   classSlug: string;
   /** The guide's spec slug (`survival`). */
   specSlug: string;
-  kind: 'leveling' | 'raid';
+  /** `style`: a playstyle's build (survival playstyles spec 4.5), named by the style. */
+  kind: 'leveling' | 'raid' | 'style';
+  /** The playstyle a `style` build is for ("Weave"). */
+  style?: { id: string; label: string };
   /** The FS1 code (`FS1:<build>:<class>:<race>:<trees>:<gear>`). */
   code: string;
 }
@@ -23,7 +26,7 @@ export interface GuideBuildRow {
   name: string;
   /** The spec's icon file name (no extension), when the catalogue has one. */
   icon?: string;
-  /** `Level 60 build` or `Raid build`. */
+  /** `Level 60 build`, `Raid build`, or the playstyle's name (`Weave`). */
   label: string;
   /** Points per tree, in tree order. */
   split: number[];
@@ -98,6 +101,14 @@ export function treesSplit(trees: string): number[] {
   return trees.split('/').map((tree) => [...tree].reduce((sum, digit) => sum + Number(digit), 0));
 }
 
+/** A spec's builds in the rail: levelling, raid, then its playstyles. */
+const KIND_ORDER: Readonly<Record<GuideBuild['kind'], number>> = { leveling: 0, raid: 1, style: 2 };
+
+function rowLabel(build: GuideBuild): string {
+  if (build.kind === 'style') return build.style?.label ?? plannerCopy.guideRaidBuild;
+  return build.kind === 'leveling' ? plannerCopy.guideLevelingBuild : plannerCopy.guideRaidBuild;
+}
+
 /** The class's guide builds as rail rows: by spec in tree order, the levelling build first. */
 export function guideBuildRows(builds: readonly GuideBuild[], classSlug: string): GuideBuildRow[] {
   const specs = SPECS.filter((spec) => spec.class_slug === classSlug);
@@ -107,15 +118,15 @@ export function guideBuildRows(builds: readonly GuideBuild[], classSlug: string)
   };
   return builds
     .filter((build) => build.classSlug === classSlug && codeTrees(build.code) !== null)
-    .sort((a, b) => rank(a.specSlug) - rank(b.specSlug) || (a.kind === 'leveling' ? -1 : 1))
+    .sort((a, b) => rank(a.specSlug) - rank(b.specSlug) || KIND_ORDER[a.kind] - KIND_ORDER[b.kind])
     .map((build) => {
       const spec = specs.find((row) => row.spec_slug === build.specSlug);
       const trees = codeTrees(build.code) ?? '';
       const fullSpec = `${build.classSlug}-${build.specSlug}`;
       const row: GuideBuildRow = {
-        key: `${fullSpec}-${build.kind}`,
+        key: `${fullSpec}-${build.style?.id ?? build.kind}`,
         name: spec?.name ?? build.specSlug,
-        label: build.kind === 'leveling' ? plannerCopy.guideLevelingBuild : plannerCopy.guideRaidBuild,
+        label: rowLabel(build),
         split: treesSplit(trees),
         href: loadBuildHref(build.code, fullSpec),
         trees,

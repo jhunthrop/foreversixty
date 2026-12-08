@@ -14,6 +14,7 @@
     label,
     frame = 'plain',
     firstWide = false,
+    note,
     testid,
     children,
   }: {
@@ -25,6 +26,9 @@
     frame?: PanelFrame;
     /** From 1024 to 1279, a three-column plate's first column takes the first row. */
     firstWide?: boolean;
+    /** One quiet line across the plate's foot, under a hairline (the playstyle marker, spec
+     *  2026-12-07 section 8): 12/16 muted ink on the plate's ground. */
+    note?: string;
     testid?: string;
     children: Snippet;
   } = $props();
@@ -34,9 +38,18 @@
   <div class="ui-pcols" style:--pcols={count} data-first-wide={firstWide && count === 3 ? '' : undefined}>
     {@render children()}
   </div>
+  {#if note}<p class="ui-pcols-note" data-testid={testid ? `${testid}-note` : undefined}>{note}</p>{/if}
 </Plate>
 
 <style>
+  .ui-pcols-note {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line-soft);
+    color: var(--color-muted-card);
+    font-size: 12px;
+    line-height: 16px;
+  }
   .ui-pcols {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

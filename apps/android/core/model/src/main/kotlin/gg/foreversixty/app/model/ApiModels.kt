@@ -29,6 +29,10 @@ data class AccountCharacter(
     @SerialName("render_url") val renderUrl: String? = null,
     /** The primary talent tree's name. */
     @SerialName("spec") val spec: String? = null,
+    /** The character's playstyle, a variant of its spec (data/curated/specs.json styles[].id, for example melee or weave): the stored choice when that style is available, else the style its talents infer, else the spec's default. Omitted for a spec without styles and when spec is unknown. */
+    @SerialName("playstyle") val playstyle: String? = null,
+    /** Where playstyle came from; omitted with it. */
+    @SerialName("playstyle_source") val playstyleSource: String? = null,
     @SerialName("build") val build: CharacterBuild? = null,
     @SerialName("guild") val guild: CharacterGuild? = null,
 )
@@ -625,6 +629,12 @@ data class CharacterHome(
     @SerialName("upgrades") val upgrades: List<HomeUpgrade> = emptyList(),
     @SerialName("already_best") val alreadyBest: List<HomeAlreadyBest> = emptyList(),
     @SerialName("talents") val talents: HomeTalents,
+)
+
+@Serializable
+data class CharacterPlaystylePatch(
+    /** A style id of the character's spec; null clears the stored choice so it is inferred again. */
+    @SerialName("playstyle") val playstyle: String? = null,
 )
 
 /** GET /v1/characters/{region}/{ruleset}/{name}: the public character card. Every score field is null for a character with no rated fight: render "no logs yet", never 0. When score_hidden is true the owner hid the Forever Score from everyone else: every score field is null, score_history is [], and the page shows no score block at all (no "no logs yet", no label, no blank row). The owner's own view carries the score as usual, and a hidden character's page is never shared-cached. */

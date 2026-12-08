@@ -22,6 +22,25 @@ export interface Spec {
   /** The spec as a player names it in full: 'Fury Warrior', 'Feral Druid (Bear)'. Read it;
    *  never compose name and the class. */
   full_name: string;
+  /** The spec's playstyles (design/specs/2026-12-07-survival-playstyles.md section 9.1),
+   *  variants of this one spec key. Absent: one style, no playstyle control. */
+  styles?: readonly SpecStyle[];
+}
+
+/** One playstyle of a spec ('melee', 'weave'). Exactly one is the default. */
+export interface SpecStyle {
+  id: string;
+  label: string;
+  /** The style every surface falls back to; always enabled from level 1. */
+  default: boolean;
+  /** The style is hidden below this level band. */
+  fromLevel: number;
+  /** False while the style is simmed but not yet checked against logs (the marker line). */
+  logChecked: boolean;
+  /** The ship gate: a disabled style is a disabled segment, never stored, inferred or shown. */
+  enabled: boolean;
+  /** Infers the style: minPoints or more in tree treeIndex, with the spec's own tree leading. */
+  detect?: { tree: string; treeIndex: number; minPoints: number };
 }
 
 /** The build whose client data the icons were read from. */
@@ -153,6 +172,25 @@ export const SPECS: readonly Spec[] = [
     weight_stats: ['attack_power', 'agility', 'strength', 'crit', 'hit', 'melee_haste', 'intellect'],
     icon: 'ability_hunter_swiftstrike',
     full_name: 'Survival Hunter',
+    styles: [
+      {
+        id: 'melee',
+        label: 'Melee',
+        default: true,
+        fromLevel: 1,
+        logChecked: true,
+        enabled: true,
+      },
+      {
+        id: 'weave',
+        label: 'Weave',
+        default: false,
+        fromLevel: 60,
+        logChecked: false,
+        enabled: false,
+        detect: { tree: 'marksmanship', treeIndex: 1, minPoints: 15 },
+      },
+    ],
   },
   {
     spec: 'mage-arcane',

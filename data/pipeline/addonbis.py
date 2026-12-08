@@ -57,6 +57,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from pipeline.addonstyles import StyleGate, split_styled_bands
 from pipeline.models import (
     AddonBisAlternative,
     AddonBisBand,
@@ -748,29 +749,33 @@ class BisTables:
     skips: list[int] = field(default_factory=list)
 
 
-def _spec_bis(path: Path, facts: _ItemFacts, tables: BisTables) -> None:
+def _spec_bis(path: Path, facts: _ItemFacts, tables: BisTables, gate: StyleGate) -> None:
     """One spec's bis/<spec>.json, parsed once, into `tables`: its bare bands, its raid
-    bands and conditions where the file has a raid preset."""
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    tables.bare[path.stem] = _preset_bands(path, payload, BARE_PRESET, facts, tables.skips)
-    raid = _preset_bands(path, payload, RAID_PRESET, facts, tables.skips)
-    if raid:
-        tables.raid[path.stem] = raid
-    conditions = _conditions(path, payload)
-    if conditions is not None:
-        tables.conditions[path.stem] = conditions
+    bands and conditions where the file has a raid preset. A band with a non-default `style`
+    goes under `<spec>:<style>` while that style is enabled, and nowhere otherwise
+    (pipeline.addonstyles)."""
+    whole = json.loads(path.read_text(encoding="utf-8"))
+    for key, payload in split_styled_bands(path.stem, whole, gate).items():
+        tables.bare[key] = _preset_bands(path, payload, BARE_PRESET, facts, tables.skips)
+        raid = _preset_bands(path, payload, RAID_PRESET, facts, tables.skips)
+        if raid:
+            tables.raid[key] = raid
+        conditions = _conditions(path, payload)
+        if conditions is not None:
+            tables.conditions[key] = conditions
 
 
-def build_bis_tables(root: Path, build: str) -> BisTables:
+def build_bis_tables(root: Path, build: str, gate: StyleGate | None = None) -> BisTables:
     """Every spec's bare and raid bands and raid conditions, each bis/<spec>.json read
-    once. Empty when data/builds/<build>/bis does not exist at all."""
+    once. Empty when data/builds/<build>/bis does not exist at all. With no `gate`, no
+    styled band is published anywhere."""
     bis_dir = root / build / "bis"
     tables = BisTables()
     if not bis_dir.exists():
         return tables
     facts = _item_facts(root, build)
     for path in sorted(bis_dir.glob("*.json")):
-        _spec_bis(path, facts, tables)
+        _spec_bis(path, facts, tables, gate or StyleGate())
     return tables
 
 

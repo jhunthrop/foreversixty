@@ -25,6 +25,10 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
     public let renderUrl: String?
     /// The primary talent tree's name.
     public let spec: String?
+    /// The character's playstyle, a variant of its spec (data/curated/specs.json styles[].id, for example melee or weave): the stored choice when that style is available, else the style its talents infer, else the spec's default. Omitted for a spec without styles and when spec is unknown.
+    public let playstyle: String?
+    /// Where playstyle came from; omitted with it.
+    public let playstyleSource: String?
     public let build: CharacterBuild?
     public let guild: CharacterGuild?
 
@@ -44,6 +48,8 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
         avatarUrl: String? = nil,
         renderUrl: String? = nil,
         spec: String? = nil,
+        playstyle: String? = nil,
+        playstyleSource: String? = nil,
         build: CharacterBuild? = nil,
         guild: CharacterGuild? = nil
     ) {
@@ -62,6 +68,8 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
         self.avatarUrl = avatarUrl
         self.renderUrl = renderUrl
         self.spec = spec
+        self.playstyle = playstyle
+        self.playstyleSource = playstyleSource
         self.build = build
         self.guild = guild
     }
@@ -82,6 +90,8 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
         case avatarUrl
         case renderUrl
         case spec
+        case playstyle
+        case playstyleSource
         case build
         case guild
     }
@@ -1595,6 +1605,17 @@ public struct CharacterHome: Codable, Sendable, Equatable {
         upgrades = try c.decodeIfPresent([HomeUpgrade].self, forKey: .upgrades) ?? []
         alreadyBest = try c.decodeIfPresent([HomeAlreadyBest].self, forKey: .alreadyBest) ?? []
         talents = try c.decode(HomeTalents.self, forKey: .talents)
+    }
+}
+
+public struct CharacterPlaystylePatch: Codable, Sendable, Equatable {
+    /// A style id of the character's spec; null clears the stored choice so it is inferred again.
+    public let playstyle: String?
+
+    public init(
+        playstyle: String? = nil
+    ) {
+        self.playstyle = playstyle
     }
 }
 

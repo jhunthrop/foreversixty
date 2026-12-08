@@ -3,7 +3,7 @@
 // this after mount.
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { readSpecCatalog } from '../../../lib/bis/load';
-import { bisServerPage } from '../../../lib/bis/page-server';
+import { bisServerPage, bisStylePages } from '../../../lib/bis/page-server';
 import type { BisFullData } from '../../../lib/bis/page-model';
 
 export const getStaticPaths: GetStaticPaths = () =>
@@ -16,6 +16,13 @@ export const GET: APIRoute = ({ props }) => {
   const { spec } = props as { spec: ReturnType<typeof readSpecCatalog>[number] };
   const page = bisServerPage(spec.spec, spec.class_slug);
   if (page === null) return new Response('null', { headers: { 'Content-Type': 'application/json' } });
-  const full: BisFullData = { ...page.data, tooltips: page.tooltips };
+  const styles = bisStylePages(spec.spec, spec.class_slug);
+  const full: BisFullData = {
+    ...page.data,
+    tooltips: Object.assign({}, page.tooltips, ...Object.values(styles).map((style) => style.tooltips)),
+    ...(Object.keys(styles).length === 0
+      ? {}
+      : { styles: Object.fromEntries(Object.entries(styles).map(([id, style]) => [id, style.data])) }),
+  };
   return new Response(JSON.stringify(full), { headers: { 'Content-Type': 'application/json' } });
 };

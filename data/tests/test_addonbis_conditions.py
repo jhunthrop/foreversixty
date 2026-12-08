@@ -277,3 +277,30 @@ def test_every_real_raid_pick_has_a_name():
             for faction, slots in band.factions.items():
                 for slot, pick in slots.items():
                     assert pick.item_id in data.bis_names, (spec, faction, slot)
+
+
+def _survival_with_a_weave_band(tmp_path: Path) -> None:
+    weave = {**_band(60, "alliance", "bare", 333, None), "style": "weave"}
+    _write(tmp_path, "hunter-survival", [_band(60, "alliance", "bare", 111, None), weave])
+
+
+def test_a_weave_band_never_reaches_the_default_survival_list(tmp_path):
+    from pipeline.addonstyles import load_style_gate
+
+    _survival_with_a_weave_band(tmp_path)
+    tables = build_bis_tables(tmp_path, BUILD, load_style_gate(Path("curated")))
+    assert list(tables.bare) == ["hunter-survival"]
+    assert tables.bare["hunter-survival"][0].factions["alliance"]["head"].item_id == 111
+    # With no gate at all a styled band is still never the default list's.
+    bare = build_bis(tmp_path, BUILD)["hunter-survival"]
+    assert bare[0].factions["alliance"]["head"].item_id == 111
+
+
+def test_an_enabled_weave_band_is_keyed_by_its_style(tmp_path):
+    from pipeline.addonstyles import StyleGate
+
+    _survival_with_a_weave_band(tmp_path)
+    gate = StyleGate(defaults={"hunter-survival": "melee"}, extras={"hunter-survival": ("weave",)})
+    tables = build_bis_tables(tmp_path, BUILD, gate)
+    assert tables.bare["hunter-survival:weave"][0].factions["alliance"]["head"].item_id == 333
+    assert tables.bare["hunter-survival"][0].factions["alliance"]["head"].item_id == 111

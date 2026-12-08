@@ -24,6 +24,8 @@ export const guidesCopy = {
   /** The class landing's spec plate's accessible name. */
   classLandingSpecsHeading: 'Specs',
   buildRailLabel: 'Build',
+  /** A playstyle's build column in At a glance ("Weave build"). */
+  styleBuildLabel: (style: string): string => `${style} build`,
   /** The rail's Rotation card title; its band label is the head's meta (site alignment §5.4). */
   rotationRailTitle: 'Rotation',
   fullPriorityLink: 'Full priority ↓',

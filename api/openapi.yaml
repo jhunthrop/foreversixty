@@ -1850,8 +1850,23 @@ components:
         avatar_url: { type: string, format: uri }
         render_url: { type: string, format: uri, description: Blizzard's render CDN. }
         spec: { type: string, description: The primary talent tree's name. }
+        playstyle:
+          type: string
+          description: >-
+            The character's playstyle, a variant of its spec (data/curated/specs.json styles[].id,
+            for example melee or weave): the stored choice when that style is available, else the
+            style its talents infer, else the spec's default. Omitted for a spec without styles and
+            when spec is unknown.
+        playstyle_source: { type: string, enum: [saved, inferred, default], description: Where playstyle came from; omitted with it. }
         build: { $ref: '#/components/schemas/CharacterBuild' }
         guild: { $ref: '#/components/schemas/CharacterGuild' }
+    CharacterPlaystylePatch:
+      type: object
+      required: [playstyle]
+      properties:
+        playstyle:
+          type: [string, "null"]
+          description: A style id of the character's spec; null clears the stored choice so it is inferred again.
     CharacterBuild:
       type: object
       description: The character's latest simmable build and its sync facts (Go auth.CharacterBuild).
@@ -8482,6 +8497,49 @@ paths:
         '404':
           description: "Unknown region, ruleset or character, or an anonymous account"
           x-fixtures: [character.card.error-not-found]
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+    patch:
+      operationId: updateCharacterPlaystyle
+      tags: [app]
+      summary: Store or clear one of your characters' playstyle
+      description: >-
+        The owner only. The style must be one of the character's spec's styles, switched on, and
+        at or below the character's level (data/curated/specs.json styles: enabled, fromLevel).
+        Choosing the default stores it too; null clears the choice. Answers the character as
+        GET /v1/me carries it, with playstyle and playstyle_source resolved.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CharacterPlaystylePatch' } } }
+      parameters:
+        - { name: region, in: path, required: true, schema: { type: string } }
+        - { name: ruleset, in: path, required: true, schema: { type: string } }
+        - { name: name, in: path, required: true, schema: { type: string } }
+        - $ref: '#/components/parameters/XApp'
+        - $ref: '#/components/parameters/XAppInstall'
+      responses:
+        '426': { $ref: '#/components/responses/UpdateRequired' }
+        '200':
+          description: "The character as it now stands"
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - { type: object, properties: { data: { $ref: '#/components/schemas/AccountCharacter' } } }
+        '400':
+          description: "A broken body, or no playstyle field"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '401':
+          description: "No session or device token, or a dead one"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '403':
+          description: "Not one of your characters"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '404':
+          description: "Unknown region, ruleset or name"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+        '422':
+          description: "Not one of the spec's styles, not switched on yet, above the character's level, or a spec without styles"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
   /v1/guilds/{id}/reports:
     get:

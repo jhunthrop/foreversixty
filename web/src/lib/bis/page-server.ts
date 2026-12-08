@@ -14,6 +14,7 @@ import { modelItemIds, type BisPageData } from './page-model';
 import { presetsOffered } from './page-context';
 import { MAX_BAND } from './band-levels';
 import { listIsPreRaid } from './pre-raid';
+import { SPEC_BY_KEY, type SpecStyle } from '../sim/specs';
 
 const memo = new Map<string, BisServerPage | null>();
 
@@ -24,9 +25,51 @@ export function bisServerPage(spec: string, classSlug: string): BisServerPage | 
   return memo.get(key)!;
 }
 
-function buildFor(spec: string, classSlug: string): BisServerPage | null {
+const styleMemo = new Map<string, Record<string, BisServerPage>>();
+
+/** The spec's published playstyles' page data by style id (survival playstyles spec 9.3). */
+export function bisStylePages(spec: string, classSlug: string): Record<string, BisServerPage> {
+  const key = `${activeBuild.build}:${spec}`;
+  if (!styleMemo.has(key)) {
+    styleMemo.set(
+      key,
+      publishedStyles(SPEC_BY_KEY[spec]?.styles, (style) => buildFor(spec, classSlug, style)),
+    );
+  }
+  return styleMemo.get(key)!;
+}
+
+/** The gate: a non-default style gets a page only while its flag is on (`enabled` in specs.json)
+ *  and its ranked bands exist. Off, the page carries melee alone and the segment is disabled. */
+export function publishedStyles(
+  styles: readonly SpecStyle[] | undefined,
+  build: (style: string) => BisServerPage | null,
+): Record<string, BisServerPage> {
+  const pages: Record<string, BisServerPage> = {};
+  for (const style of styles ?? []) {
+    if (style.default || !style.enabled) continue;
+    const served = build(style.id);
+    if (served !== null && served.data.bands.length > 0) pages[style.id] = served;
+  }
+  return pages;
+}
+
+/** The page's slice with each style's own slice for the same band (`slice` cuts one). */
+export function withStyleSlices(
+  base: BisPageData,
+  styles: Readonly<Record<string, BisPageData>>,
+  band: number | undefined,
+  slice: (data: BisPageData, band: number) => BisPageData,
+): BisPageData {
+  if (band === undefined) return base;
+  const entries = Object.entries(styles).filter(([, data]) => data.bands.includes(band));
+  if (entries.length === 0) return base;
+  return { ...base, styles: Object.fromEntries(entries.map(([id, data]) => [id, slice(data, band)])) };
+}
+
+function buildFor(spec: string, classSlug: string, style?: string): BisServerPage | null {
   const build = activeBuild.build;
-  const file = loadBisFile(spec, build);
+  const file = loadBisFile(spec, build, style);
   if (file === null) return null;
   const talentFile = loadTalentFile(build, classSlug);
   if (talentFile === undefined) {

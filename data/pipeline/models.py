@@ -807,6 +807,39 @@ class SpecRecord(BaseModel):
     #: generated catalogue carries the resolved name for every spec, so no reader
     #: composes one of its own.
     full_name: str | None = None
+    #: The spec's playstyles (design/specs/2026-12-07-survival-playstyles.md section 9.1):
+    #: variants of the one spec key, never a spec of their own. None means one style and no
+    #: playstyle control anywhere. `pipeline.specs.load_specs` enforces the contract.
+    styles: list["SpecStyle"] | None = None
+
+
+class StyleDetect(BaseModel):
+    """The talent rule that infers a style when the player has not chosen one: at least
+    `minPoints` in the class tree `tree` (its name in lower kebab case), with the spec's own
+    tree leading. The addon, the API, the web and the apps all read this one rule."""
+
+    tree: str
+    minPoints: int
+
+
+class SpecStyle(BaseModel):
+    """One playstyle of a spec. Keys are camelCase, as the spec's data contract writes them."""
+
+    id: str
+    label: str
+    default: bool = False
+    #: The style exists from this level band up (weave needs 51 points: 60).
+    fromLevel: int = 1
+    #: False while the style is simmed but not yet checked against logs: every surface that
+    #: shows its numbers carries the one-line marker (spec section 8).
+    logChecked: bool = True
+    #: The ship gate: a style switched off shows a disabled segment and renders no number.
+    #: Turning a style on is flipping this, once its band, APL and guide build are published.
+    enabled: bool = True
+    detect: StyleDetect | None = None
+
+
+SpecRecord.model_rebuild()
 
 
 class StatWeights(BaseModel):
@@ -1168,6 +1201,10 @@ class AddonData(BaseModel):
     #: to addon-data.json or Data.lua: it feeds the addon-data command's
     #: audit line, so one run parses the bis files once.
     bis_unconfirmed_skips: list[int] = Field(default_factory=list, exclude=True)
+    #: Keyed by spec: its playstyles as pipeline.specs.styles_json writes them (Data.lua's
+    #: `specStyles`, spec 2026-12-07-survival-playstyles 4.7). Read from curated/specs.json at
+    #: generation, so addon-data.json does not carry it.
+    spec_styles: dict[str, list[dict[str, Any]]] = Field(default_factory=dict, exclude=True)
 
 
 class PhaseBoundary(BaseModel):

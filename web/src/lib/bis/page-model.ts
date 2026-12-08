@@ -162,6 +162,10 @@ export interface BisPageData {
   items: Record<number, BisItem>;
   /** The inlined default slice: the full set is the page's JSON endpoint. */
   partial?: boolean;
+  /** The spec's other playstyles' data by style id (survival playstyles spec 4.2): the page inlines
+   *  each one's slice for the page band, so the Playstyle press swaps in place. Absent while no
+   *  style is published (its flag off, or no band yet). */
+  styles?: Record<string, BisPageData>;
 }
 
 /** The page's JSON endpoint: every model and item, and every item's tooltip (the page inlines only

@@ -37,6 +37,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from pipeline.addonstyles import StyleGate, apl_specs, style_apl_stems
 from pipeline.csvio import read_csv
 from pipeline.icons import PLACEHOLDER_ICON, icon_names, resolve_icon
 from pipeline.models import AddonRotationBand, AddonRotationLine, PanelWhen, check_panel_when
@@ -649,6 +650,7 @@ def build_rotation(
     trainable_ids: frozenset[int] = frozenset(),
     talent_spells: Mapping[str, list[tuple[int, int]]] = MappingProxyType({}),
     rank_levels: Mapping[tuple[int, int], int] = MappingProxyType({}),
+    apl_stem: str | None = None,
 ) -> list[AddonRotationBand]:
     """One spec's rotation table: a band at every LEVEL_BANDS rung and at
     every level between where a line changes (`_band_levels`).
@@ -656,8 +658,9 @@ def build_rotation(
     `talent_spells` its talents' own spells (`load_talent_spells`), and
     `rank_levels` the level the spec's published build takes each rank of each talent's
     spell (`load_spec_rank_levels`): a talent's row starts at its first point, and a row whose
-    condition needs a rank known at that rank (`_talents_allow`)."""
-    apl_path = curated_dir / "apl" / f"{spec}.json"
+    condition needs a rank known at that rank (`_talents_allow`). `apl_stem` reads a
+    playstyle's own APL (`hunter-survival.weave`) under the spec's rank tables."""
+    apl_path = curated_dir / "apl" / f"{apl_stem or spec}.json"
     if not apl_path.exists():
         raise AddonRotationError(f"missing {apl_path}")
     curated = json.loads(apl_path.read_text(encoding="utf-8"))
@@ -1000,9 +1003,11 @@ def _load_spell_icons(build_dir: Path) -> dict[int, str] | None:
 
 
 def build_rotations(
-    root: Path, build: str, curated_dir: Path = Path("curated")
+    root: Path, build: str, curated_dir: Path = Path("curated"), gate: StyleGate | None = None
 ) -> dict[str, list[AddonRotationBand]]:
-    """Every curated spec's rotation table, keyed by spec slug."""
+    """Every curated spec's rotation table, keyed by spec slug; with a `gate`, also each
+    enabled playstyle's own APL (`apl/<spec>.<style>.json`), keyed `<spec>:<style>`. A style
+    APL is never read as a spec of its own (pipeline.addonstyles.apl_specs)."""
     spellranks_path = root / build / "spellranks.json"
     if not spellranks_path.exists():
         raise AddonRotationError(f"missing {spellranks_path}")
@@ -1014,9 +1019,10 @@ def build_rotations(
         else None
     )
     apl_dir = curated_dir / "apl"
-    specs = sorted(path.stem for path in apl_dir.glob("*.json")) if apl_dir.exists() else []
+    stems = {spec: (spec, spec) for spec in apl_specs(apl_dir)}
+    stems.update(style_apl_stems(apl_dir, gate or StyleGate()))
     return {
-        spec: build_rotation(
+        key: build_rotation(
             spec,
             curated_dir,
             spellranks,
@@ -1029,8 +1035,9 @@ def build_rotations(
                 _class_slug(spec),
                 load_talent_owned_auras(curated_dir, _class_slug(spec)),
             ),
+            apl_stem=stem,
         )
-        for spec in specs
+        for key, (spec, stem) in sorted(stems.items())
     }
 
 

@@ -3,8 +3,10 @@ package auth
 
 import (
 	"github.com/jhunthrop/foreversixty/api/internal/fs1"
+	"github.com/jhunthrop/foreversixty/api/internal/playstyle"
 	"github.com/jhunthrop/foreversixty/api/internal/spec"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
+	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
 // buildFieldsFromExport decodes c.Build's stored export string (fs1.Decode) and fills in
@@ -60,6 +62,40 @@ func (s *Store) buildFieldsFromExport(c *Character, export string) {
 		}
 	}
 	c.Spec = primarySpec(build, decoded.ClassSlug, decoded.Talents.Points)
+	s.resolvePlaystyle(c, decoded.ClassSlug, decoded.Talents.Points)
+}
+
+// resolvePlaystyle fills Playstyle for a character whose primary tree is a spec with
+// playstyles (playstyle.Resolve); every other character keeps both fields empty.
+func (s *Store) resolvePlaystyle(c *Character, classSlug string, points []int) {
+	spec, ok := styledSpec(s.catalogue(), classSlug, c.Spec)
+	if !ok {
+		return
+	}
+	level := 0
+	if c.Level != nil {
+		level = *c.Level
+	}
+	resolved, ok := playstyle.Resolve(spec, c.storedPlaystyle, level, points)
+	if !ok {
+		return
+	}
+	style := resolved.Style
+	c.Playstyle, c.PlaystyleSource, c.styledSpec = &style, string(resolved.Source), spec.Spec
+}
+
+// styledSpec is the catalogue spec of classSlug named treeName that has playstyles. A tree
+// two specs share (Feral) has none, so the name settles it.
+func styledSpec(catalogue map[string]specs.Spec, classSlug, treeName string) (specs.Spec, bool) {
+	if treeName == "" {
+		return specs.Spec{}, false
+	}
+	for _, spec := range catalogue {
+		if spec.ClassSlug == classSlug && spec.Name == treeName && len(spec.Styles) > 0 {
+			return spec, true
+		}
+	}
+	return specs.Spec{}, false
 }
 
 // treesBuildFor is the client build decoded.DataBuild names, or the active build

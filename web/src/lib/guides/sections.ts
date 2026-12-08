@@ -47,3 +47,16 @@ export function splitSpecSections(body: string): Map<SpecSection, string> {
   }
   return sections;
 }
+
+/** A playstyle's own `## ` section (survival playstyles spec 4.1, the Weaving section): its prose
+ *  without the heading, '' when the guide has none. It is not one of SPEC_SECTIONS, so every
+ *  reader of the nine leaves it out; the guide page renders it only while the style shows. */
+export function styleSection(body: string, heading: string): string {
+  const headings = [...body.matchAll(/^##[ \t]+.+$/gm)];
+  const index = headings.findIndex((match) => match[0].replace(/^##[ \t]+/, '').trim() === heading);
+  if (index === -1) return '';
+  const match = headings[index]!;
+  const start = (match.index ?? 0) + match[0].length;
+  const end = headings[index + 1]?.index ?? body.length;
+  return body.slice(start, end).trim();
+}

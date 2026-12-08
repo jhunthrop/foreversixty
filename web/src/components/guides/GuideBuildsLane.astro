@@ -21,8 +21,10 @@ interface Props {
   blocks: readonly { kind: string; label: string; code: string; trees: readonly DecodedTreeView[] }[];
   raidDiffLine?: string;
   keyTalents: readonly KeyTalentEntry[];
+  /** Lists a lone build as a row too (the Weaving section's one style row). */
+  showSingle?: boolean;
 }
-const { spec, build, blocks, raidDiffLine, keyTalents } = Astro.props;
+const { spec, build, blocks, raidDiffLine, keyTalents, showSingle = false } = Astro.props;
 const pointsLine = (trees: readonly DecodedTreeView[]): string =>
   trees.map((tree) => `${tree.name} ${tree.points}`).join(' · ');
 const rankText = (talent: KeyTalentRef): string =>
@@ -36,7 +38,7 @@ const rankText = (talent: KeyTalentRef): string =>
       : `${talent.rank}/${talent.maxRank}`;
 ---
 
-{blocks.length > 1 && (
+{(blocks.length > 1 || (showSingle && blocks.length === 1)) && (
   <LaneBlock label={guidesCopy.builds} testid="guide-builds">
     <div class="guide-lane-rows">
       {blocks.map((block) => (

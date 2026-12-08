@@ -22,6 +22,7 @@ import {
   readSpecCatalog,
   sourceBadgeLabel,
   normaliseBisFile,
+  bisFileForStyle,
 } from './load';
 import type { BisBand, BisFile, BisSlot, SpecCatalogEntry } from './types';
 
@@ -684,5 +685,28 @@ describe('changedSinceBand', () => {
     if (trinket1Before?.item_id === trinket1After?.item_id) {
       expect(changed.some((entry) => entry.slot === 'trinket1')).toBe(false);
     }
+  });
+});
+
+describe('bisFileForStyle (survival playstyles spec 9.3)', () => {
+  const file = JSON.parse(readFileSync(FIXTURE, 'utf8')) as BisFile;
+  const melee = file.bands[0]!;
+  const weave = { ...melee, style: 'weave' };
+  const mixed: BisFile = { ...file, bands: [melee, weave] };
+
+  it('keeps a band with no style, or the default style, in the default list', () => {
+    expect(bisFileForStyle(mixed, undefined, 'melee').bands).toEqual([melee]);
+    expect(
+      bisFileForStyle({ ...file, bands: [{ ...melee, style: 'melee' }] }, 'melee', 'melee').bands,
+    ).toHaveLength(1);
+  });
+
+  it('gives a style its own bands only, so a weave band never leaks into melee', () => {
+    expect(bisFileForStyle(mixed, 'weave', 'melee').bands).toEqual([weave]);
+    expect(bisFileForStyle(mixed, 'melee', 'melee').bands).toEqual([melee]);
+  });
+
+  it('a spec without styles keeps every band', () => {
+    expect(bisFileForStyle(file, undefined, undefined).bands).toEqual(file.bands);
   });
 });

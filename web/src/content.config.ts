@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { COMING_UP_IDS } from './lib/changelog/coming-up';
+import { SPEC_BY_KEY } from './lib/sim/specs';
 
 export const sourceKinds = ['blizzard', 'datamined', 'community', 'site'] as const;
 export const confidences = ['confirmed', 'single-source', 'inferred'] as const;
@@ -46,7 +47,18 @@ const changelog = defineCollection({
 /** A search result shows about this many characters of a meta description, then cuts it off. */
 export const META_DESCRIPTION_MAX = 160;
 
-export const guideSchema = factSchema.extend({
+/** One non-default playstyle's guide data (survival playstyles spec 9.2): the default style keeps
+ *  `build`, `raidBuild`, `buildWhy` and `statPriority`; a style is level 60 by definition, so it
+ *  has one build and no raid build. `builds.test.ts` decodes each code like `build`. */
+export const guideStyleSchema = z.object({
+  build: z.string(),
+  buildWhy: z.string().max(64).optional(),
+  statPriority: z.array(z.string()).default([]),
+});
+
+export type GuideStyle = z.infer<typeof guideStyleSchema>;
+
+const guideFields = factSchema.extend({
   /** The guide's meta description, so it must fit a search snippet whole. */
   description: z.string().min(1).max(META_DESCRIPTION_MAX).optional(),
   classSlug: z.string(),
@@ -82,6 +94,24 @@ export const guideSchema = factSchema.extend({
    *  and does disagree with this array -- the sim re-ranks nightly, this array does not. Only
    *  the SET of stats named here still matters; do not read this array's order as a ranking. */
   statPriority: z.array(z.string()).default([]),
+  /** The spec's other playstyles, keyed by style id from data/curated/specs.json. */
+  styles: z.record(z.string(), guideStyleSchema).optional(),
+});
+
+/** Refuses a `styles` key the spec does not name as a non-default style. */
+export const guideSchema = guideFields.superRefine((guide, ctx) => {
+  if (guide.styles === undefined) return;
+  const spec = guide.spec === undefined ? undefined : SPEC_BY_KEY[`${guide.classSlug}-${guide.spec}`];
+  const known = new Set((spec?.styles ?? []).filter((style) => !style.default).map((style) => style.id));
+  for (const id of Object.keys(guide.styles)) {
+    if (!known.has(id)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['styles', id],
+        message: `style ${id} is not a non-default style of ${guide.classSlug}-${guide.spec ?? '?'}`,
+      });
+    }
+  }
 });
 
 const guides = defineCollection({

@@ -474,6 +474,9 @@ export interface BisBand {
   /** Absent on a file published before presets: such an entry is bare. */
   preset?: BisPresetId;
   spec: string;
+  /** The playstyle the band was simmed for (survival playstyles spec 9.3), on its own build, APL
+   *  and gear universe. Absent means the spec's default style, so every older file stays valid. */
+  style?: string;
   band: number;
   faction: Faction;
   race: string;
@@ -590,6 +593,8 @@ export interface BisFile {
 
 /** data/curated/specs.json's own shape -- the master list of written specs, one row per
  *  spec regardless of whether its BiS file exists yet. */
+import type { SpecStyle } from '../sim/specs';
+
 export interface SpecCatalogEntry {
   spec: string;
   class_slug: string;
@@ -603,6 +608,8 @@ export interface SpecCatalogEntry {
   icon: string;
   /** The spec as a player names it in full ("Fury Warrior", "Feral Druid (Bear)"). */
   full_name: string;
+  /** The spec's playstyles (lib/styles/playstyle.ts); absent for a spec with one style. */
+  styles?: readonly SpecStyle[];
 }
 
 /** `data/builds/<build>/items/<class>.json`'s own per-item shape, the fields this lane's

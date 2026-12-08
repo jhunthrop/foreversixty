@@ -46,7 +46,17 @@ import { guidesCopy } from '../../../lib/guides/copy';
 import { atLevel60, glanceRotation, markCheapRanks, topRankAt60 } from '../../../lib/guides/glance';
 import { buildRaces } from '../../../lib/guides/build-races';
 import { renderGuideMarkdown } from '../../../lib/guides/markdown';
-import { splitSpecSections, slugify, SPEC_SECTIONS, type SpecSection } from '../../../lib/guides/sections';
+import {
+  splitSpecSections,
+  slugify,
+  styleSection,
+  SPEC_SECTIONS,
+  type SpecSection,
+} from '../../../lib/guides/sections';
+import { guideStyleViews, styleBuildBlock } from '../../../lib/guides/guide-styles';
+import { defaultStyle, playstyleGroup, specStyles } from '../../../lib/styles/playstyle';
+import { STYLE_REGION_ATTR, styleHeadScript, styleRegionCss } from '../../../lib/styles/page-style';
+import { playstyleCopy } from '../../../lib/styles/copy';
 import { diffBuilds, buildDiffLine } from '../../../lib/guides/build-diff';
 import { guideBuildBlocks } from '../../../lib/guides/guide-builds';
 import { guideDollTooltips, guideDollViews } from '../../../lib/guides/guide-bis-doll';
@@ -145,13 +155,53 @@ const specEntry = catalogEntries.find((s) => s.spec_slug === specSlug);
 const specName = specEntry?.name ?? specSlug;
 const title = specEntry?.full_name ?? `${specName} ${className}`;
 
-const buildBlocks =
-  buildCode === undefined
+// Playstyles (survival playstyles spec 4.1): each published non-default style's plate, builds row
+// and the Weaving section. None while a style's flag is off: the page is then its default style.
+const styles = specEntry === undefined ? [] : specStyles(specEntry);
+const fallbackStyle = defaultStyle(styles);
+const styleViews = guideStyleViews(styles, entry.data.styles, (code) => decodeBuildTrees(build, code));
+const styleGroup =
+  fallbackStyle === undefined
+    ? undefined
+    : playstyleGroup(styles, fallbackStyle.id, {
+        level: 60,
+        hasData: (id) => id === fallbackStyle.id || styleViews.some((view) => view.id === id),
+      });
+const pageStyles =
+  fallbackStyle === undefined || styleViews.length === 0
+    ? undefined
+    : {
+        spec: fullSpecId,
+        fallback: fallbackStyle.id,
+        ids: [fallbackStyle.id, ...styleViews.map((view) => view.id)],
+      };
+const styleLabels = Object.fromEntries(styles.map((style) => [style.id, style.label]));
+const weavingHtml =
+  styleViews.length === 0 ? '' : await prose(styleSection(entry.body ?? '', playstyleCopy.weavingTitle));
+const styleGlances = styleViews.map((view) => {
+  const styleRotation = guideRotation(build, classSlug, fullSpecId, role, view.trees, view.id);
+  return {
+    view,
+    trees: guideTalentTrees(build, classSlug, view.trees),
+    rotation:
+      styleRotation === undefined
+        ? { rows: [] }
+        : glanceRotation(
+            atLevel60(withTipKeys(styleRotation, tipBundle)).priority,
+            buildRaces(build).map((race) => race.name),
+          ),
+  };
+});
+
+const buildBlocks = [
+  ...(buildCode === undefined
     ? []
     : guideBuildBlocks(buildCode, raidCode).map((block) => ({
         ...block,
         trees: decodeBuildTrees(build, block.code) ?? [],
-      }));
+      }))),
+  ...styleViews.map(styleBuildBlock),
+];
 const raidDiffLine =
   raidTrees === undefined || buildTrees.length === 0
     ? undefined
@@ -231,7 +281,13 @@ const extrasHtml = await prose(proseOnly('Enchants and consumables'));
 
 const ranked = rankedBisFile(build, fullSpecId);
 const updated = pageUpdatedAt(entry.data.updated, ranked?.generated_at);
-const tocItems = SPEC_SECTIONS.map((section) => ({ title: section, id: slugify(section) }));
+const tocItems = SPEC_SECTIONS.flatMap((section) => [
+  { title: section, id: slugify(section) },
+  // The Weaving section sits between Rotation and the gear sections while a style shows.
+  ...(section === 'Rotation and priority' && weavingHtml !== ''
+    ? [{ title: playstyleCopy.weavingTitle, id: slugify(playstyleCopy.weavingTitle) }]
+    : []),
+]);
 const path = `/guides/${entry.id}`;
 const description = entry.data.description ?? '';
 const jsonLd = [
@@ -246,6 +302,8 @@ const jsonLd = [
 
 <Base title={searchCopy.specGuideTitle(title)} {description} {path} {jsonLd}>
   <meta slot="head" property="article:modified_time" content={entry.data.updated.toISOString()} />
+  {pageStyles !== undefined && <script slot="head" is:inline set:html={styleHeadScript(pageStyles)}></script>}
+  {pageStyles !== undefined && <style slot="head" is:inline set:html={styleRegionCss(pageStyles)}></style>}
   <main id="main" tabindex="-1" class="guide-page" data-testid="guide-page">
     <Page layout="reading" tocFrom={1024} testid="guide-body">
       <PageHeader slot="header" title={title} tone={{ classSlug: classSlug as ClassSlug }}>
@@ -271,20 +329,40 @@ const jsonLd = [
         summary={title}
         specs={catalogEntries}
         sections={tocItems}
+        extraGroups={styleGroup === undefined ? [] : [styleGroup]}
       />
       <div slot="top" class="guide-top">
-        <GuideGlance
-          spec={fullSpecId}
-          build={build}
-          code={describedCode}
-          trees={guideTalentTrees(build, classSlug, describedTrees)}
-          isRaidBuild={raidTrees !== undefined}
-          rotation={glance}
-          rotationTitle={
-            role === 'healer' ? guidesCopy.healingPriorityRailTitle : guidesCopy.rotationRailTitle
-          }
-          stats={statLane}
-        />
+        <div {...(pageStyles === undefined ? {} : { [STYLE_REGION_ATTR]: pageStyles.fallback })}>
+          <GuideGlance
+            spec={fullSpecId}
+            build={build}
+            code={describedCode}
+            trees={guideTalentTrees(build, classSlug, describedTrees)}
+            isRaidBuild={raidTrees !== undefined}
+            rotation={glance}
+            rotationTitle={
+              role === 'healer' ? guidesCopy.healingPriorityRailTitle : guidesCopy.rotationRailTitle
+            }
+            stats={statLane}
+          />
+        </div>
+        {styleGlances.map(({ view, trees, rotation: styleRotation }) => (
+          <div {...{ [STYLE_REGION_ATTR]: view.id }}>
+            <GuideGlance
+              spec={fullSpecId}
+              build={build}
+              code={view.code}
+              trees={trees}
+              isRaidBuild={false}
+              buildLabel={guidesCopy.styleBuildLabel(view.label)}
+              rotation={styleRotation}
+              rotationTitle={guidesCopy.rotationRailTitle}
+              statNames={view.statNames}
+              note={view.marker}
+              testid={`guide-glance-${view.id}`}
+            />
+          </div>
+        ))}
       </div>
       <Toc
         slot="toc"
@@ -338,6 +416,28 @@ const jsonLd = [
         ) : (
           <ReadingSection title="Rotation and priority" anchor="rotation-and-priority">
             <Prose html={rotationHtml} />
+          </ReadingSection>
+        )}
+
+        {weavingHtml !== '' && (
+          <ReadingSection title={playstyleCopy.weavingTitle} anchor="weaving">
+            <Fragment slot="lane">
+              <GuideBuildsLane
+                spec={fullSpecId}
+                build={build}
+                blocks={styleViews.map(styleBuildBlock)}
+                keyTalents={[]}
+                showSingle
+              />
+              <a
+                class={LINK}
+                href={`/sim?spec=${fullSpecId}&compare=style`}
+                data-testid="guide-weaving-compare"
+              >
+                {playstyleCopy.compareInSim} ›
+              </a>
+            </Fragment>
+            <Prose html={weavingHtml} />
           </ReadingSection>
         )}
 
@@ -431,6 +531,25 @@ const jsonLd = [
     </Page>
   </main>
   <script is:inline set:html={pageScript}></script>
+  {pageStyles !== undefined && (
+    <script
+      is:inline
+      type="application/json"
+      id="guide-styles"
+      set:html={JSON.stringify({
+        ...pageStyles,
+        summary: title,
+        labels: styleLabels,
+        styles: styles.filter((style) => pageStyles.ids.includes(style.id)),
+        ownTree: specEntry?.tree_index ?? 0,
+      })}
+    ></script>
+  )}
+  <script>
+    import { mountGuideStyle } from '../../../lib/styles/guide-style-client';
+
+    mountGuideStyle(document.getElementById('guide-styles')?.textContent);
+  </script>
   <script>
     import { mountReadingWrap } from '../../../lib/ui/reading-wrap';
 

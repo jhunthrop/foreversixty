@@ -56,6 +56,14 @@ interface LoadedGuide {
 /** Appended to a guide's id for the entry that checks its `raidBuild:` (carried as `build:`). */
 const RAID_SUFFIX = ' (raid build)';
 
+/** A guide's `styles:` builds as [style id, code] pairs; none when it carries no styles. */
+function styleBuilds(styles: unknown): [string, string][] {
+  if (typeof styles !== 'object' || styles === null) return [];
+  return Object.entries(styles as Record<string, { build?: unknown }>)
+    .filter(([, entry]) => typeof entry?.build === 'string')
+    .map(([style, entry]) => [style, entry.build as string]);
+}
+
 function loadSpecGuides(): LoadedGuide[] {
   const guides: LoadedGuide[] = [];
   for (const classDir of readdirSync(guidesRoot, { withFileTypes: true })) {
@@ -75,6 +83,10 @@ function loadSpecGuides(): LoadedGuide[] {
           id: `${id}${RAID_SUFFIX}`,
           frontmatter: { ...frontmatter, build: frontmatter.raidBuild },
         });
+      }
+      // Each playstyle's build (survival playstyles spec 9.2) runs the same checks.
+      for (const [style, entry] of styleBuilds(frontmatter.styles)) {
+        guides.push({ id: `${id} (${style} build)`, frontmatter: { ...frontmatter, build: entry } });
       }
     }
   }
@@ -410,5 +422,12 @@ describe('Fire levels into the Fireball build', () => {
     expect(rankOf.get('Burning Soul')).toBe(2);
     expect(rankOf.get('Wand Specialization')).toBe(2);
     expect(rankOf.get('Flame Throwing') ?? 0).toBe(0);
+  });
+});
+
+describe('styleBuilds', () => {
+  it('reads each playstyle build and skips what is not one', () => {
+    expect(styleBuilds({ weave: { build: 'FS1:x' }, odd: {} })).toEqual([['weave', 'FS1:x']]);
+    expect(styleBuilds(undefined)).toEqual([]);
   });
 });

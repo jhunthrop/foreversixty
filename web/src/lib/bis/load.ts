@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SLOTS, type Slot } from '../planner/types';
 import { LOOT_KINDS, SOURCE_KIND_LABELS, type LootFile, type LootKind } from '../sim/loot';
-import { SPECS } from '../sim/specs';
+import { SPECS, SPEC_BY_KEY } from '../sim/specs';
 import { bisSourceBuild } from '../../../scripts/bis-source-build.mjs';
 import { bisCopy } from './copy';
 import { selectBand } from './presets';
@@ -88,12 +88,38 @@ function fixtureBisPath(spec: string): string {
  * json exists, else this lane's committed fixture, else null (no list published for this
  * spec yet -- the page's own empty state, not an error).
  */
-export function loadBisFile(spec: string, build: string): BisFile | null {
+export function loadBisFile(spec: string, build: string, style?: string): BisFile | null {
+  const file = loadAnyStyle(spec, build);
+  if (file === null) return null;
+  const fallback = SPEC_BY_KEY[spec]?.styles?.find((entry) => entry.default)?.id;
+  return bisFileForStyle(file, style, fallback);
+}
+
+function loadAnyStyle(spec: string, build: string): BisFile | null {
   const real = realBisPath(build, spec);
   if (existsSync(real)) return normaliseBisFile(readJson<BisFile>(real));
   const fixture = fixtureBisPath(spec);
   if (existsSync(fixture)) return normaliseBisFile(readJson<BisFile>(fixture));
   return null;
+}
+
+/** A file's bands for one playstyle (survival playstyles spec 9.3): `style` undefined or the
+ *  default style keeps the bands with no `style` key or the default's; any other style keeps its
+ *  own bands only. Every reader that does not ask for a style gets the default list, so a weave
+ *  band never reaches a melee page, the tier list or the home panels. */
+export function bisFileForStyle(
+  file: BisFile,
+  style: string | undefined,
+  defaultStyle: string | undefined,
+): BisFile {
+  const wanted = style ?? defaultStyle;
+  const isDefault = wanted === undefined || wanted === defaultStyle;
+  const bands = file.bands.filter((band) =>
+    band.style === undefined
+      ? isDefault
+      : band.style === wanted || (isDefault && band.style === defaultStyle),
+  );
+  return bands.length === file.bands.length ? file : { ...file, bands };
 }
 
 /** `role` defaults to `'dps'` and `metrics` to `null` for a file published before roles. A

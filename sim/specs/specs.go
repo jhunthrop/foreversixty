@@ -26,6 +26,33 @@ type Spec struct {
 	// FullName is the spec as a player names it in full: "Fury Warrior",
 	// "Feral Druid (Bear)". Read it; never compose Name and the class.
 	FullName string `json:"full_name"`
+	// Styles are the spec's playstyles (design/specs/2026-12-07-survival-playstyles.md
+	// section 9.1), variants of this one spec key. Nil means one style, no control.
+	Styles []Style `json:"styles,omitempty"`
+}
+
+// Style is one playstyle of a spec ("melee", "weave"). Exactly one is Default.
+type Style struct {
+	ID    string `json:"id"`
+	Label string `json:"label"`
+	// Default is the style every surface falls back to; always enabled from level 1.
+	Default bool `json:"default"`
+	// FromLevel hides the style below this level band.
+	FromLevel int `json:"fromLevel"`
+	// LogChecked is false while the style is simmed but not yet checked against logs.
+	LogChecked bool `json:"logChecked"`
+	// Enabled is the ship gate: a disabled style is never stored, inferred or shown.
+	Enabled bool `json:"enabled"`
+	// Detect infers the style from talents when the player has not chosen one.
+	Detect *StyleDetect `json:"detect,omitempty"`
+}
+
+// StyleDetect is a style's talent rule: at least MinPoints in the class tree
+// TreeIndex, with the spec's own tree leading.
+type StyleDetect struct {
+	Tree      string `json:"tree"`
+	TreeIndex int    `json:"treeIndex"`
+	MinPoints int    `json:"minPoints"`
 }
 
 // All is every spec, ordered by class slug then talent tree position.
@@ -36,7 +63,7 @@ var All = []Spec{
 	{Spec: "druid-restoration", ClassSlug: "druid", SpecSlug: "restoration", Name: "Restoration", Role: "healer", TreeIndex: 2, ReferenceStat: "healing_power", WeightStats: []string{"healing_power", "intellect", "spirit", "mp5", "crit", "spell_haste"}, Icon: "spell_nature_healingtouch", FullName: "Restoration Druid"},
 	{Spec: "hunter-beast-mastery", ClassSlug: "hunter", SpecSlug: "beast-mastery", Name: "Beast Mastery", Role: "dps", TreeIndex: 0, ReferenceStat: "ranged_attack_power", WeightStats: []string{"ranged_attack_power", "agility", "crit", "hit", "melee_haste", "intellect", "spell_power"}, Icon: "ability_hunter_beasttaming", FullName: "Beast Mastery Hunter"},
 	{Spec: "hunter-marksmanship", ClassSlug: "hunter", SpecSlug: "marksmanship", Name: "Marksmanship", Role: "dps", TreeIndex: 1, ReferenceStat: "ranged_attack_power", WeightStats: []string{"ranged_attack_power", "agility", "crit", "hit", "melee_haste", "intellect", "spell_power"}, Icon: "ability_marksmanship", FullName: "Marksmanship Hunter"},
-	{Spec: "hunter-survival", ClassSlug: "hunter", SpecSlug: "survival", Name: "Survival", Role: "dps", TreeIndex: 2, ReferenceStat: "attack_power", WeightStats: []string{"attack_power", "agility", "strength", "crit", "hit", "melee_haste", "intellect"}, Icon: "ability_hunter_swiftstrike", FullName: "Survival Hunter"},
+	{Spec: "hunter-survival", ClassSlug: "hunter", SpecSlug: "survival", Name: "Survival", Role: "dps", TreeIndex: 2, ReferenceStat: "attack_power", WeightStats: []string{"attack_power", "agility", "strength", "crit", "hit", "melee_haste", "intellect"}, Icon: "ability_hunter_swiftstrike", FullName: "Survival Hunter", Styles: []Style{{ID: "melee", Label: "Melee", Default: true, FromLevel: 1, LogChecked: true, Enabled: true}, {ID: "weave", Label: "Weave", Default: false, FromLevel: 60, LogChecked: false, Enabled: false, Detect: &StyleDetect{Tree: "marksmanship", TreeIndex: 1, MinPoints: 15}}}},
 	{Spec: "mage-arcane", ClassSlug: "mage", SpecSlug: "arcane", Name: "Arcane", Role: "dps", TreeIndex: 0, ReferenceStat: "spell_power", WeightStats: []string{"spell_power", "intellect", "crit", "hit", "spell_haste", "spell_penetration", "arcane_power", "spirit", "mp5"}, Icon: "spell_holy_magicalsentry", FullName: "Arcane Mage"},
 	{Spec: "mage-fire", ClassSlug: "mage", SpecSlug: "fire", Name: "Fire", Role: "dps", TreeIndex: 1, ReferenceStat: "spell_power", WeightStats: []string{"spell_power", "intellect", "crit", "hit", "spell_haste", "spell_penetration", "fire_power", "spirit", "mp5"}, Icon: "spell_fire_firebolt02", FullName: "Fire Mage"},
 	{Spec: "mage-frost", ClassSlug: "mage", SpecSlug: "frost", Name: "Frost", Role: "dps", TreeIndex: 2, ReferenceStat: "spell_power", WeightStats: []string{"spell_power", "intellect", "crit", "hit", "spell_haste", "spell_penetration", "frost_power", "spirit", "mp5"}, Icon: "spell_frost_frostbolt02", FullName: "Frost Mage"},

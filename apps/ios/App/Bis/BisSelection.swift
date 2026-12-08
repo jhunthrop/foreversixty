@@ -14,8 +14,66 @@ struct SpecInfo: Decodable, Equatable, Sendable, Identifiable {
     let role: String
     /// The icon stem on the CDN (`/data/<build>/icons/<icon>.webp`).
     let icon: String
+    /// The spec's playstyles (spec 2026-12-07-survival-playstyles 9.1); empty: one style, no control.
+    let styles: [SpecStyle]
 
     var id: String { spec }
+
+    /// The style every screen falls back to; nil for a spec without styles.
+    var defaultStyle: SpecStyle? { styles.first { $0.isDefault } }
+
+    /// The styles a screen may offer at `level`: enabled, from their level up.
+    func styles(at level: Int) -> [SpecStyle] {
+        styles.filter { $0.enabled && level >= $0.fromLevel }
+    }
+
+    init(spec: String, classSlug: String, name: String, role: String, icon: String, styles: [SpecStyle] = []) {
+        self.spec = spec
+        self.classSlug = classSlug
+        self.name = name
+        self.role = role
+        self.icon = icon
+        self.styles = styles
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case spec, classSlug, name, role, icon, styles
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        spec = try container.decode(String.self, forKey: .spec)
+        classSlug = try container.decode(String.self, forKey: .classSlug)
+        name = try container.decode(String.self, forKey: .name)
+        role = try container.decode(String.self, forKey: .role)
+        icon = try container.decode(String.self, forKey: .icon)
+        styles = try container.decodeIfPresent([SpecStyle].self, forKey: .styles) ?? []
+    }
+}
+
+/// One playstyle of a spec (`melee`, `weave`), as specs.json writes it.
+struct SpecStyle: Decodable, Equatable, Sendable {
+    let id: String
+    let label: String
+    /// The style every screen falls back to (`default` in the file).
+    let isDefault: Bool
+    let fromLevel: Int
+    /// False while the style is simmed but not yet checked against logs: show the marker line.
+    let logChecked: Bool
+    /// The ship gate: a disabled style is never offered, stored or shown.
+    let enabled: Bool
+    let detect: StyleDetect?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, label, isDefault = "default", fromLevel, logChecked, enabled, detect
+    }
+}
+
+/// A style's talent rule: minPoints or more in tree treeIndex, the spec's own tree leading.
+struct StyleDetect: Decodable, Equatable, Sendable {
+    let tree: String
+    let treeIndex: Int
+    let minPoints: Int
 }
 
 /// The specs of every class, in the catalog's order.

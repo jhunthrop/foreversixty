@@ -1,6 +1,6 @@
 // web/src/lib/guides/sections.test.ts
 import { describe, expect, it } from 'vitest';
-import { splitSpecSections } from './sections';
+import { splitSpecSections, styleSection } from './sections';
 
 const BODY = `## Overview
 
@@ -36,5 +36,19 @@ describe('splitSpecSections', () => {
   it('never returns a key outside SPEC_SECTIONS', () => {
     const sections = splitSpecSections('## Not a real section\n\nx\n\n## Overview\n\ny');
     expect([...sections.keys()]).toEqual(['Overview']);
+  });
+});
+
+describe('styleSection', () => {
+  const body =
+    '## Rotation and priority\n\nShoot.\n\n## Weaving\n\nStep in.\n\nStep out.\n\n## Stat priority\n\nHit.';
+
+  it('reads a playstyle section by its heading, without the heading', () => {
+    expect(styleSection(body, 'Weaving')).toBe('Step in.\n\nStep out.');
+  });
+
+  it('is empty when the guide has no such section, and stays out of the nine', () => {
+    expect(styleSection(body, 'Kiting')).toBe('');
+    expect([...splitSpecSections(body).keys()]).toEqual(['Rotation and priority', 'Stat priority']);
   });
 });

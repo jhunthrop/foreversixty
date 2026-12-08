@@ -30,6 +30,7 @@ from pathlib import Path
 from pipeline.addonbis import build_bis_items, build_bis_sources, build_bis_tables
 from pipeline.addonenchants import build_enchant_plans
 from pipeline.addonrotation import build_ability_levels, build_rotations
+from pipeline.addonstyles import addon_spec_styles, gate_keys, load_style_gate
 from pipeline.encounters import load_encounter_needs
 from pipeline.models import (
     AddonClass,
@@ -153,9 +154,12 @@ def build_addon_data(
     classes = {
         slug: AddonClass(tabs=_tabs(root, build, slug)) for slug in _class_slugs(root, build)
     }
-    weights = {key: entry.weights for key, entry in load_weights(curated_dir).items()}
-    rotations = build_rotations(root, build, curated_dir=curated_dir)
-    bis = build_bis_tables(root, build)
+    gate = load_style_gate(curated_dir)
+    weights = gate_keys(
+        {key: entry.weights for key, entry in load_weights(curated_dir).items()}, gate
+    )
+    rotations = build_rotations(root, build, curated_dir=curated_dir, gate=gate)
+    bis = build_bis_tables(root, build, gate)
     bis_names, bis_dps = build_bis_items(root, build, bis.bare, bis.raid)
     enchant_plans, enchant_records = build_enchant_plans(root, build, curated_dir, list(bis.bare))
     return AddonData(
@@ -166,7 +170,7 @@ def build_addon_data(
         bis=bis.bare,
         bis_raid=bis.raid,
         bis_conditions=bis.conditions,
-        default_builds=_default_builds(root, build),
+        default_builds=gate_keys(_default_builds(root, build), gate),
         spec_icons=_spec_icons(root, build, curated_dir),
         dps_per_point=_dps_per_point(root, build),
         encounter_needs=load_encounter_needs(root, build, curated_dir),
@@ -178,6 +182,7 @@ def build_addon_data(
         enchant_plans=enchant_plans,
         enchant_records=enchant_records,
         bis_unconfirmed_skips=bis.skips,
+        spec_styles=addon_spec_styles(curated_dir, root / build),
     )
 
 

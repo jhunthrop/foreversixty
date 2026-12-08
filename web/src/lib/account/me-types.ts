@@ -57,6 +57,11 @@ export interface MeCharacter {
   region: string;
   ruleset: string;
   name: string;
+  /** The character's playstyle (survival playstyles spec 9.4), resolved: the saved choice, else
+   *  inferred from its talents, else the spec's default. Omitted for a spec with one style. */
+  playstyle?: string;
+  /** Where `playstyle` came from; only `saved` is the player's own choice. */
+  playstyle_source?: 'saved' | 'inferred' | 'default';
   class?: string;
   /** Spec 2026-09-22 §6: omitted when the Battle.net import/refresh has not learned it yet. */
   realm?: string;

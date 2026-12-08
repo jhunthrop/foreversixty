@@ -25,7 +25,14 @@ import { bisBandPath, bisSpecPath, specPageBand } from '../../lib/bis/band-path'
 import { PRE_RAID_SLUG } from '../../lib/bis/pre-raid';
 import { readSpecCatalog } from '../../lib/bis/load';
 import { loadFoldedPanels } from '../../lib/bis/leveling-fold';
-import { bisPreRaid, bisServerPage, defaultSlice, sliceTooltips } from '../../lib/bis/page-server';
+import {
+  bisPreRaid,
+  bisServerPage,
+  bisStylePages,
+  defaultSlice,
+  sliceTooltips,
+  withStyleSlices,
+} from '../../lib/bis/page-server';
 import {
   BIS_PAGE_DATA_ID,
   BIS_TOOLTIP_MODELS_ID,
@@ -110,11 +117,29 @@ const jsonLd =
 
 // Only the page band's state ships in the HTML (and the server renders from the same slice, so
 // hydration matches it); the island fetches the rest from the JSON endpoint after mount.
-const inlineData = server === undefined ? undefined : defaultSlice(server.data, band);
+// Each published playstyle's slice for the same band rides along (survival playstyles spec 4.2),
+// so the Playstyle press swaps in place; none while a style's flag is off.
+const stylePages = server === undefined ? {} : bisStylePages(specEntry.spec, classSlug);
+const inlineData =
+  server === undefined
+    ? undefined
+    : withStyleSlices(
+        defaultSlice(server.data, band),
+        Object.fromEntries(Object.entries(stylePages).map(([id, page]) => [id, page.data])),
+        band,
+        defaultSlice,
+      );
 if (inlineData !== undefined) registerBisPageData(inlineData);
 // The slice's tooltips alone, the same way; the rest come with the full data.
 const inlineTooltips =
-  server === undefined || inlineData === undefined ? {} : sliceTooltips(server.tooltips, inlineData);
+  server === undefined || inlineData === undefined
+    ? {}
+    : Object.assign(
+        sliceTooltips(server.tooltips, inlineData),
+        ...Object.entries(inlineData.styles ?? {}).map(([id, slice]) =>
+          sliceTooltips(stylePages[id]!.tooltips, slice),
+        ),
+      );
 registerBisTooltips(specEntry.spec, inlineTooltips);
 const tooltipModelsJson = JSON.stringify(inlineTooltips).replace(/</g, '\\u003c');
 
@@ -170,6 +195,7 @@ const raceOptions: Record<Faction, { value: string; label: string }[]> = {
           preRaid={subject.preRaid}
           crestColor={classColorVar(className)}
           specOptions={specOptions}
+          styles={specEntry.styles ?? []}
           raceOptions={raceOptions}
           dataHref={`${specPath}.json`}
         />

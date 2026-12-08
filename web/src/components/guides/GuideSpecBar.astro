@@ -19,8 +19,10 @@ interface Props {
   summary: string;
   specs: readonly { spec_slug: string; name: string; icon: string }[];
   sections: readonly { title: string; id: string }[];
+  /** Groups after the spec group: the Playstyle group on a spec with styles (spec 2026-12-07). */
+  extraGroups?: readonly ControlGroup[];
 }
-const { build, classSlug, specSlug, summary, specs, sections } = Astro.props;
+const { build, classSlug, specSlug, summary, specs, sections, extraGroups = [] } = Astro.props;
 const groups: ControlGroup[] = [
   {
     label: guidesCopy.specGroupLabel,
@@ -34,6 +36,7 @@ const groups: ControlGroup[] = [
       href: `/guides/${classSlug}/${spec.spec_slug}`,
     })),
   },
+  ...extraGroups,
 ];
 ---
 

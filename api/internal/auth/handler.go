@@ -165,6 +165,8 @@ func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	// account behind it; the email and guild list stay with the browser.
 	mux.HandleFunc("GET /v1/me", RequireSession(s.me))
 	mux.HandleFunc("PATCH /v1/me", RequireSession(s.patchMe))
+	// The owner stores a character's playstyle (playstyle_handler.go).
+	mux.HandleFunc("PATCH /v1/characters/{region}/{ruleset}/{name}", RequireSession(s.patchCharacter))
 	mux.HandleFunc("POST /v1/devices/pair", RequireSession(s.pair))
 	claimLimit := httpx.RateLimitPer(claimsPerHour, time.Hour, trustedProxyHops)
 	mux.Handle("POST /v1/devices/claim", claimLimit(http.HandlerFunc(s.claim)))

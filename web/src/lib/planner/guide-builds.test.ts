@@ -73,6 +73,28 @@ describe('guide builds', () => {
   });
 });
 
+describe('guideBuildRows, a playstyle build (survival playstyles spec 4.5)', () => {
+  const WEAVE = 'FS1:1.60.1.70790:hunter:night-elf:/00530501114/500230230050221051:';
+  const rows = guideBuildRows(
+    [
+      {
+        classSlug: 'hunter',
+        specSlug: 'survival',
+        kind: 'style',
+        style: { id: 'weave', label: 'Weave' },
+        code: WEAVE,
+      },
+      { classSlug: 'hunter', specSlug: 'survival', kind: 'leveling', code: SURVIVAL },
+    ],
+    'hunter',
+  );
+
+  it('lists the style after the spec’s own builds, named by the style', () => {
+    expect(rows.map((row) => row.key)).toEqual(['hunter-survival-leveling', 'hunter-survival-weave']);
+    expect(rows[1]).toMatchObject({ name: 'Survival', label: 'Weave', split: [0, 20, 31] });
+  });
+});
+
 describe('treesOff', () => {
   it('counts the points the guide spends where the build on screen does not', () => {
     expect(treesOff('5/32/', '5/32/')).toBe(0);

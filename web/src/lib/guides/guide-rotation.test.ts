@@ -207,3 +207,17 @@ describe('talentCastTimeCuts', () => {
     expect(cuts.has('Pyroblast')).toBe(false);
   });
 });
+
+describe('guideRotation, a playstyle slot', () => {
+  it('reads no list for a style whose rotation and APL are not published yet', () => {
+    const trees =
+      decodeBuildTrees(
+        activeBuild.build,
+        'FS1:1.60.1.71309:hunter:night-elf:5/005005201/500230230050222151:',
+      ) ?? [];
+    expect(
+      guideRotation(activeBuild.build, 'hunter', 'hunter-survival', 'dps', trees, 'weave'),
+    ).toBeUndefined();
+    expect(guideRotation(activeBuild.build, 'hunter', 'hunter-survival', 'dps', trees)).toBeDefined();
+  });
+});

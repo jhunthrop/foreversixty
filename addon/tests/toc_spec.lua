@@ -6,7 +6,9 @@
 -- every spec reaches its module through require, not through the TOC.
 describe("the TOC", function()
 	local EXPECTED = {
-		"Tokens.lua", "Locale.lua", "Data.lua", "Compat.lua", "Rules.lua", "Codec.lua", "Talents.lua", "Prefs.lua",
+		"Tokens.lua", "Locale.lua", "Data.lua", "Compat.lua", "Rules.lua", "Codec.lua", "Talents.lua",
+		-- Playstyles (spec 2026-12-07): reads Talents for the detect rule.
+		"Style.lua", "Prefs.lua",
 		"Theme.lua", "Widgets.lua",
 		-- The secure talent click (TalentClick): the chip and the panel cover their buttons with it.
 		"TalentClick.lua", "Cards.lua",

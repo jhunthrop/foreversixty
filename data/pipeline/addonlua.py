@@ -25,7 +25,7 @@ from pipeline.addonbis import (
     STANDINGS,
     AddonBisError,
 )
-from pipeline.addondata import build_addon_data
+from pipeline.addondata import TAB_BASE, build_addon_data
 from pipeline.models import AddonBisConditions, AddonData, AddonHitToCap
 
 LUA_PATH = Path("../addon/ForeverSixty/Data.lua")
@@ -528,6 +528,46 @@ def _spec_icons_lua(spec_icons: dict[str, str]) -> list[str]:
     return lines
 
 
+def _lua_bool(value: bool) -> str:
+    return "true" if value else "false"
+
+
+def _style_lua(style: dict) -> str:
+    """One style row; `detect.tab` (the tree that needs minPoints) and `detect.ownTab` (the
+    spec's tree, which must lead) are 1-based talent tabs (TAB_BASE), as the addon counts."""
+    fields = [
+        f"id = {_quote(style['id'])}",
+        f"label = {_quote(style['label'])}",
+        f"default = {_lua_bool(style['default'])}",
+        f"fromLevel = {style['fromLevel']}",
+        f"logChecked = {_lua_bool(style['logChecked'])}",
+        f"enabled = {_lua_bool(style['enabled'])}",
+    ]
+    detect = style.get("detect")
+    if detect is not None:
+        fields.append(
+            f"detect = {{ tab = {detect['treeIndex'] + TAB_BASE}, "
+            f"ownTab = {detect['ownTreeIndex'] + TAB_BASE}, "
+            f"minPoints = {detect['minPoints']} }}"
+        )
+    return "{ " + ", ".join(fields) + " }"
+
+
+def _spec_styles_lua(spec_styles: dict[str, list[dict]]) -> list[str]:
+    """`specStyles[spec] = { { id, label, default, fromLevel, logChecked, enabled, detect }, ... }`
+    (spec 2026-12-07-survival-playstyles 4.7): FS.Style reads every rule from here. Absent when
+    no spec has styles, so a build without them renders as before."""
+    if not spec_styles:
+        return []
+    lines = ["\tspecStyles = {"]
+    for spec in sorted(spec_styles):
+        lines.append(f"\t\t[{_quote(spec)}] = {{")
+        lines.extend(f"\t\t\t{_style_lua(style)}," for style in spec_styles[spec])
+        lines.append("\t\t},")
+    lines.append("\t},")
+    return lines
+
+
 def _dps_per_point_lua(dps_per_point: dict) -> list[str]:
     """`dpsPerPoint[spec] = { reference, dps, healing, weaponDps, [band] = {
     reference, dps, weaponDps } }` (contract 1; bands from task L1.5). A
@@ -641,6 +681,7 @@ def render_lua(data: AddonData) -> str:
     lines.extend(_enchants_lua(data.enchant_plans, data.enchant_records))
     lines.extend(default_builds)
     lines.extend(_spec_icons_lua(data.spec_icons))
+    lines.extend(_spec_styles_lua(data.spec_styles))
     lines.extend(_dps_per_point_lua(data.dps_per_point))
     lines.extend(_encounter_needs_lua(data.encounter_needs))
     lines.extend(_consumables_lua(data.consumables))

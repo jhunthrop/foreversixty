@@ -31,22 +31,43 @@ interface Props {
   rotation: GlanceRotation;
   rotationTitle: string;
   stats?: StatLane;
+  /** A playstyle's plate (spec 2026-12-07 4.1): its build column's label ("Weave build"). */
+  buildLabel?: string;
+  /** A playstyle's stats before its band publishes weights: the names in order, no number. */
+  statNames?: readonly string[];
+  /** The playstyle's "simmed, not yet checked against logs" line at the plate's foot. */
+  note?: string;
+  testid?: string;
 }
-const { spec, build, code, trees, isRaidBuild, rotation, rotationTitle, stats } = Astro.props;
+const {
+  spec,
+  build,
+  code,
+  trees,
+  isRaidBuild,
+  rotation,
+  rotationTitle,
+  stats,
+  buildLabel,
+  statNames = [],
+  note,
+  testid = 'guide-glance',
+} = Astro.props;
 const hasBuild = code !== undefined && trees.length > 0;
 const hasRotation = rotation.rows.length > 0;
 const hasStats = stats !== undefined && stats.glanceRows.length > 0;
-const count = [hasBuild, hasRotation, hasStats].filter(Boolean).length;
+const hasStatNames = !hasStats && statNames.length > 0;
+const count = [hasBuild, hasRotation, hasStats || hasStatNames].filter(Boolean).length;
 let rank = 0;
 const statRank = (reading: string): string => (reading === 'value' ? String(++rank) : '');
 ---
 
 {count > 0 && (
   <div class="guide-glance">
-    <PlateColumns count={count} label={guidesCopy.glance} frame="framed" firstWide testid="guide-glance">
+    <PlateColumns count={count} label={guidesCopy.glance} frame="framed" firstWide {note} {testid}>
       {hasBuild && (
         <PlateColumn
-          label={isRaidBuild ? guidesCopy.raidBuild : guidesCopy.buildRailLabel}
+          label={buildLabel ?? (isRaidBuild ? guidesCopy.raidBuild : guidesCopy.buildRailLabel)}
           testid="guide-glance-build"
         >
           <TalentTrees mode="compact" trees={trees} build={build} testid="guide-glance-trees" />
@@ -113,6 +134,17 @@ const statRank = (reading: string): string => (reading === 'value' ? String(++ra
             </p>
           )}
           {stats!.unitLine !== undefined && <p class="text-small text-muted">{stats!.unitLine}</p>}
+        </PlateColumn>
+      )}
+      {hasStatNames && (
+        <PlateColumn label={guidesCopy.statPriorityRailLabel} testid="guide-glance-stat-names">
+          <StatTable columns={[]} open bar={false} icons={false} label={guidesCopy.statPriorityRailLabel}>
+            {statNames.map((name) => (
+              <StatRow figures={[]}>
+                <span slot="name">{name}</span>
+              </StatRow>
+            ))}
+          </StatTable>
         </PlateColumn>
       )}
     </PlateColumns>

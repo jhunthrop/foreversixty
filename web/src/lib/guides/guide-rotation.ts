@@ -7,6 +7,7 @@
 // cast whose talent gate rules that build out is not on its cards (round 18: Arcane's raid
 // card listed the level 60 build's Frostbolt, cast only without Heating Up). The web page and
 // the app's guide file both build it here.
+import { styleAplName, styleDataKey } from '../styles/playstyle';
 import { bandTopLevel, loadRotations, rotationEntryFor, rotationLinesFor } from '../bis/rotation-view';
 import type { AplGate } from '../bis/apl-gates';
 import type { DecodedTreeView } from './build-tree';
@@ -37,9 +38,12 @@ export function guideRotation(
   spec: string,
   role: GuideRole,
   describedTrees: readonly DecodedTreeView[],
+  /** A non-default playstyle: its own rotation (`hunter-survival:weave`) and APL
+   *  (`hunter-survival.weave.json`). Empty-safe: no file yet reads as no list. */
+  style?: string,
 ): RotationLists | undefined {
   const top = bandTopLevel(GUIDE_ROTATION_LEVEL);
-  const entry = rotationEntryFor(loadRotations(build, spec) ?? [], top);
+  const entry = rotationEntryFor(loadRotations(build, styleDataKey(spec, style)) ?? [], top);
   if (entry === undefined) return undefined;
   const lit = litTalentsOf(describedTrees);
   const facts = spellLookupFor(build, classSlug);
@@ -48,7 +52,7 @@ export function guideRotation(
   const lines = rotationLinesFor(entry, build, classSlug, spec, top, runs);
   return rotationListsFrom(
     lines,
-    loadApl(spec),
+    loadApl(styleAplName(spec, style)),
     facts,
     specCooldowns(build, classSlug, spec, lit, facts),
     talentCooldownCuts(build, classSlug, lit),

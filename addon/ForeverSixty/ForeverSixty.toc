@@ -18,6 +18,7 @@ Compat.lua
 Rules.lua
 Codec.lua
 Talents.lua
+Style.lua
 Prefs.lua
 Theme.lua
 Widgets.lua
