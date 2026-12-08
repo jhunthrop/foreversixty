@@ -284,9 +284,9 @@ object FsSize {
     val rowSlim = 44.dp
     val barH = 56.dp
     val barPhone = 48.dp
-    // How far a page's last band piece runs its art on past its foot, fading into the ground (web
-    // ui/band.css --band-fade: 120 on the site, 64 on a phone, the apps' value). The apps' tab
-    // roots draw it under the bars (iOS BandPage, Android FlowBandPage).
+    // How far a page's last band piece runs its art on past its foot, fading into the ground (64 on
+    // a phone; the web's book redesign 2026-12-08 dropped the band). The apps' tab roots draw it
+    // under the bars (iOS BandPage, Android FlowBandPage).
     val bandFade = 64.dp
     val segment = 44.dp
     // A spell icon beside a name in a line of text (the Covered line).
@@ -353,7 +353,7 @@ object FsElevation {
 // (0) to the foot (1).
 object FsGradient {
     // The band's fade into the ground over size.bandFade: an eased ramp, since a straight one shows
-    // its start as a line (web ui/band.css mask-image, which tokens.test.mjs holds to these stops).
+    // its start as a line (the apps' band pages).
     val bandFade: List<Pair<Float, Color>> = listOf(
         0f to Color(0xFF000000),
         0.25f to Color(0xD1000000),

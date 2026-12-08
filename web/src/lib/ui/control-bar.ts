@@ -9,6 +9,13 @@
 /** The event a static page listens for: which parameter changed and its new value. */
 export const CONTROL_BAR_EVENT = 'controlbar:change';
 
+/** Where a stuck bar stops: under the top bar and the tear's leather gutter (book spec 3.2). */
+const STICKY_TOP = 'calc(var(--top-h) + var(--tear-gutter))';
+
+export function stickyTop(): string {
+  return STICKY_TOP;
+}
+
 export interface ControlBarChange {
   param: string;
   value: string;

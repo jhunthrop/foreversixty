@@ -299,6 +299,13 @@
   --color-ink-hover: rgb(90 60 25 / .08);
   /* A pressed control on paper (spec 3.0, derived). */
   --color-ink-pressed: rgb(90 60 25 / .14);
+  /* The hero card's fleuron on its top rule (spec 3.3). */
+  --color-fleuron: rgb(232 205 150 / .78);
+  /* The patch of lit leather the fleuron sits on, breaking the bookplate rule under it (spec 3.3). */
+  --color-fleuron-ground: #423124;
+  /* The ornamental rule's diamond under the tabs and toggle: the fleuron's colour at lower alpha
+     (derived, spec 3.2). */
+  --color-ornament: rgb(232 205 150 / .55);
   /* A lifted leather face: Boost B's ribbon on hover, the checked faction (spec 3.1, 3.4). */
   --color-raised-lift: #3a2819;
   /* The search fill. */

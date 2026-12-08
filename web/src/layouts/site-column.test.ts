@@ -49,6 +49,9 @@ const ALLOWED: Readonly<Record<string, readonly RegExp[]>> = {
   'components/ItemTooltip.svelte': [/calc\(100vw_-_32px\)/],
   // The frame's own width and gutter (web layout spec 2026-11-05 §3.2): the tokens, not a container.
   'styles/tokens.css': [/clamp\(1600px, 100vw - 160px, 1792px\)/, /--page-(?:max|gutter):/],
+  // The desk's lamp layers are sized to the viewport so the gutter strip paints the desk's own
+  // pixels (book spec 2.7): a background size, not a container.
+  'styles/book.css': [/^\s*100vw 100lvh,$/],
   // The frame itself, the breakout, and the clip that keeps it from adding a scrollbar.
   'styles/global.css': [
     /100vw/,

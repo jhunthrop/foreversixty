@@ -112,7 +112,7 @@
 </script>
 
 <div data-testid="home-signed-in">
-  <PageHeader title={character.name} tone={{ classSlug }} art="hero" testid="home-head">
+  <PageHeader title={character.name} tone={{ classSlug }} testid="home-head">
     {#snippet crest()}<Crest cls={character.class ?? ''} size={CREST_PX} />{/snippet}
     {#snippet meta()}
       <span

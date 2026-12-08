@@ -1,11 +1,9 @@
 <!-- web/src/components/ui/PageHeader.svelte -->
-<!-- The compact title band, once per page (round 5, design/specs/2026-11-09-directions.md: "no big
-     headers"): the painted blue band at the top of the page column (Base.astro's .site-top starts it),
-     and in it a crest, the Title in Marcellus 26/30 (21/25 below 768) in cream or the class, spec or
+<!-- The compact page head, once per page (book spec 2026-12-08 3.2): drawn on the desk, no
+     background, one gutter under the bar's tear. A crest, the Title in Marcellus 26/30 (21/25 below 768) in cream or the class, spec or
      faction colour, an optional Lead sentence directly under the title, then one meta line of facts and Tags, and at the right the
      page's answer, its actions, or both. A notice line and a TabStrip may sit under it on the band.
-     `art="hero"` (home only) puts the owner's camp-road art behind it under the night veil instead;
-     Base.astro's `art="hero"` starts the same art under the bar. No eyebrow, no job paragraph.
+     No eyebrow, no job paragraph.
 
      The one head contract (design/reviews/2026-11-09-sim-head), every page alike:
      - the same top padding and title row; the crest, title and meta are top-aligned with the answer;
@@ -19,7 +17,6 @@
   import type { Snippet } from 'svelte';
   import { REGION } from '../../lib/ui/regions';
   import { titleColor, type TitleTone } from '../../lib/ui/primitives';
-  import type { BandArt } from '../../lib/ui/primitives';
 
   let {
     title,
@@ -37,7 +34,6 @@
     pending = false,
     secondHead = false,
     testid,
-    art = 'band',
   }: {
     title: string;
     tone?: TitleTone;
@@ -67,14 +63,12 @@
      *  second h1. */
     secondHead?: boolean;
     testid?: string;
-    /** The band's art: the painted blue band (every page), or home's camp-road hero. */
-    art?: BandArt;
     /** Never rendered: an Astro caller's whitespace between named slots arrives as children. */
     children?: Snippet;
   } = $props();
 </script>
 
-<div class="ui-band ui-band-end full-bleed" data-art={art} style:--band-y="var(--site-top-h, 80px)">
+<div class="ui-band full-bleed">
   <div class="page-column">
     <header
       class="ui-page-header"
@@ -102,7 +96,7 @@
             {#if lead}<p class="ui-page-header-lead">{lead}</p>{/if}
             {#if meta}<div
                 data-region={REGION.headMeta}
-                class="text-small text-muted mt-[6px] flex flex-wrap items-center gap-x-4 gap-y-[6px]"
+                class="ui-page-header-meta text-small text-muted mt-[6px] flex flex-wrap items-center gap-x-4 gap-y-[6px]"
               >
                 {@render meta()}
               </div>{/if}
@@ -120,25 +114,19 @@
       {#if notice}<div class="ui-page-header-notice text-small text-muted">
           {@render notice()}
         </div>{/if}
-      {#if tabs}<div class="ui-page-header-tabs">{@render tabs()}</div>{/if}
+      {#if tabs}<div class="ui-page-header-tabs">{@render tabs()}</div>
+        <div class="ui-rule-ornament" aria-hidden="true" data-testid="rule-ornament"></div>{/if}
     </header>
   </div>
 </div>
 
 <style>
+  /* The page starts one gutter under the tear (Base.astro's main already clears the bar). */
   .ui-page-header {
-    padding: 16px var(--page-inset) 14px;
-  }
-  /* From 1024 the band starts at the top of the page column beside the side nav, with no bar
-     above it: the mock's 26 px over the title (design/mocks/leftnav). */
-  @media (min-width: 1024px) {
-    .ui-page-header {
-      padding-top: 26px;
-    }
+    padding: var(--tear-gutter) var(--page-inset) 14px;
   }
   .ui-page-header-tabs {
     margin-top: 12px;
-    border-top: 1px solid rgb(255 255 255 / 0.14);
   }
   .ui-page-header-row {
     display: grid;

@@ -56,3 +56,47 @@ test.describe('one page frame', () => {
     });
   }
 });
+
+// The desk head (book spec 3.2): the page starts one gutter under the tear, a stuck control bar
+// stops under the gutter on the desk, and the ornamental rule keeps to the content column.
+const DESK = 'rgb(26, 18, 12)';
+const TOP_H = 56;
+
+test.describe('the desk head', () => {
+  for (const { width, gutter } of [
+    { width: 1440, gutter: 16 },
+    { width: 390, gutter: 12 },
+  ]) {
+    test(`gutter at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openTiersState(page, 'dps');
+      const top = await page
+        .locator('header.ui-page-header')
+        .first()
+        .evaluate((el) => el.getBoundingClientRect().top + parseFloat(getComputedStyle(el).paddingTop));
+      expect(top).toBe(TOP_H + gutter);
+    });
+  }
+
+  test('stuck control bar stops under the gutter', async ({ page }) => {
+    test.skip(test.info().project.name !== 'desktop', 'desktop layout only');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openFramePage(page, FRAME_PAGES.find((framePage) => framePage.id === 'bis')!);
+    await page.mouse.wheel(0, 600);
+    const bar = page.locator('[data-control-bar]').first();
+    await expect.poll(async () => (await bar.boundingBox())?.y).toBe(TOP_H + 16);
+    expect(await bar.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(DESK);
+  });
+
+  for (const width of [1440, 1920, 2000]) {
+    test(`ornament aligns to the column at ${width}`, async ({ page }) => {
+      test.skip(test.info().project.name !== 'desktop', 'desktop layout only');
+      await page.setViewportSize({ width, height: 900 });
+      await openTiersState(page, 'dps');
+      const rule = (await page.getByTestId('rule-ornament').first().boundingBox())!;
+      const panel = (await page.locator('main .ui-surface').first().boundingBox())!;
+      expect(Math.abs(rule.x - panel.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(rule.x + rule.width - (panel.x + panel.width))).toBeLessThanOrEqual(1);
+    });
+  }
+});

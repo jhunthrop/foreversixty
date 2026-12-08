@@ -357,9 +357,9 @@ local Tokens = {
 		rowSlim = 44,
 		barH = 56,
 		barPhone = 48,
-		--- How far a page's last band piece runs its art on past its foot, fading into the ground (web
-		--- ui/band.css --band-fade: 120 on the site, 64 on a phone, the apps' value). The apps' tab roots
-		--- draw it under the bars (iOS BandPage, Android FlowBandPage).
+		--- How far a page's last band piece runs its art on past its foot, fading into the ground (64 on
+		--- a phone; the web's book redesign 2026-12-08 dropped the band). The apps' tab roots draw it
+		--- under the bars (iOS BandPage, Android FlowBandPage).
 		bandFade = 120,
 		segment = 40,
 		icon = {

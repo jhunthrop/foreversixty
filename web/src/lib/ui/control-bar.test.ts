@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CONTROL_BAR_EVENT, bootControlBar, paramValue, radioKeyTarget, withParam } from './control-bar';
+import { CONTROL_BAR_EVENT, bootControlBar, paramValue, radioKeyTarget, stickyTop, withParam } from './control-bar';
 
 describe('withParam', () => {
   it('sets, replaces and drops a parameter, keeping the others', () => {
@@ -98,5 +98,11 @@ describe('bootControlBar', () => {
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
     link.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
+  });
+});
+
+describe('stickyTop', () => {
+  it('stops a stuck bar under the bar and the gutter', () => {
+    expect(stickyTop()).toBe('calc(var(--top-h) + var(--tear-gutter))');
   });
 });

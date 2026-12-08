@@ -53,7 +53,7 @@ const about = aboutView(loadAboutFacts(raidsOpen));
 <Base title={SITE_NAME} description={HOME_DESCRIPTION} path="/">
   <main id="main" tabindex="-1" data-testid="home">
     <div class="home-out" data-testid="home-signed-out">
-      <PageHeader title={homeCopy.pickClass} art="hero" />
+      <PageHeader title={homeCopy.pickClass} />
       <HomeDeletedNotice client:idle-after-load />
       <HomeGrid>
         <Plate slot="lead" flush={false} label={homeCopy.pickClass} testid="home-class-picker">
@@ -76,35 +76,3 @@ const about = aboutView(loadAboutFacts(raidsOpen));
     <HomeSignedIn client:idle-after-load {floor} {raidsOpen} {raids} />
   </main>
 </Base>
-
-<style is:global>
-  /* Home's title band (directions mock g-home): a band of its own height on the camp-road art, the
-     title at its foot and 24 px under the bar at least, so the art reads above it. Home is the only
-     `art="hero"` band; the selector outranks PageHeader's scoped padding. */
-  .ui-band[data-art='hero'] header.ui-page-header {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: var(--home-band-h);
-    padding-top: 24px;
-  }
-  :root {
-    --home-band-h: 120px;
-  }
-  @media (min-width: 900px) {
-    :root {
-      --home-band-h: 160px;
-    }
-  }
-  /* Signed out the title band is the compact one every page opens with: "Pick your class" is the
-     page's answer, not a hero over the art. */
-  .home-out .ui-band[data-art='hero'] header.ui-page-header {
-    min-height: 0;
-    padding-top: 16px;
-  }
-  @media (min-width: 1024px) {
-    .home-out .ui-band[data-art='hero'] header.ui-page-header {
-      padding-top: 26px;
-    }
-  }
-</style>

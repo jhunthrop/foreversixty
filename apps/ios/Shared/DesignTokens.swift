@@ -309,9 +309,9 @@ public enum FSSize {
     public static let rowSlim: CGFloat = 44
     public static let barH: CGFloat = 56
     public static let barPhone: CGFloat = 48
-    /// How far a page's last band piece runs its art on past its foot, fading into the ground (web
-    /// ui/band.css --band-fade: 120 on the site, 64 on a phone, the apps' value). The apps' tab
-    /// roots draw it under the bars (iOS BandPage, Android FlowBandPage).
+    /// How far a page's last band piece runs its art on past its foot, fading into the ground (64
+    /// on a phone; the web's book redesign 2026-12-08 dropped the band). The apps' tab roots draw
+    /// it under the bars (iOS BandPage, Android FlowBandPage).
     public static let bandFade: CGFloat = 64
     public static let segment: CGFloat = 44
     /// A spell icon beside a name in a line of text (the Covered line).
@@ -364,8 +364,7 @@ public enum FSElevation {
 /// (0) to the foot (1).
 public enum FSGradient {
     /// The band's fade into the ground over size.bandFade: an eased ramp, since a straight one
-    /// shows its start as a line (web ui/band.css mask-image, which tokens.test.mjs holds to these
-    /// stops).
+    /// shows its start as a line (the apps' band pages).
     public static let bandFade: [Gradient.Stop] = [
         Gradient.Stop(color: Color(tokenHex: 0x000000, opacity: 1), location: 0),
         Gradient.Stop(color: Color(tokenHex: 0x000000, opacity: 0.82), location: 0.25),

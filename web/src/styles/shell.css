@@ -16,8 +16,6 @@
 @layer components {
   :root {
     --nav-w: 248px;
-    /* No floating bar above the band any more: the bands start at the top of the page column. */
-    --site-top-h: 0px;
     /* The nav and the bar are written on paper (book spec 2.2). */
     --nav-ink-muted: var(--color-ink-muted);
     --nav-ink-quiet: var(--color-ink-muted);
@@ -26,6 +24,12 @@
     --door-x: 10px;
     /* The top bar's height; the side nav's brand row matches it, so the rule runs unbroken. */
     --top-h: 56px;
+  }
+  /* On a phone the page starts 12 px under the bar, where the tear's lower half ends (spec 4). */
+  @media (max-width: 767px) {
+    :root {
+      --tear-gutter: 12px;
+    }
   }
 
   .app {
@@ -516,6 +520,8 @@
      gilt with a 9 px V at its right end, 6 px inside the button box from 20 px in; the guild's 40 px
      level seal overhangs its left end onto the paper; "Boost" in gilt. */
   .tb-boost {
+    /* The ribbon's leather face: a ribbon on the bar, not a panel (spec 3.1 Boost B). */
+    --ribbon-face: var(--color-raised);
     position: relative;
     isolation: isolate;
     display: flex;
@@ -547,7 +553,7 @@
   }
   .tb-boost::after {
     inset: 7px 1.5px 7px 21px;
-    background: linear-gradient(rgb(255 228 186 / 0.08), transparent), var(--color-raised);
+    background: linear-gradient(rgb(255 228 186 / 0.08), transparent), var(--ribbon-face);
   }
   .tb-boost:hover,
   .tb-boost[aria-expanded='true'] {

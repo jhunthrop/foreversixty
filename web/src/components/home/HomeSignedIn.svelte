@@ -38,7 +38,7 @@
 <div class="home-in" data-testid="home-signed-in-root">
   {#if !settled}
     <div data-testid="home-loading" role="status">
-      <PageHeader title={homeCopy.loadingTitle} art="hero" pending secondHead testid="home-head-loading">
+      <PageHeader title={homeCopy.loadingTitle} pending secondHead testid="home-head-loading">
         {#snippet crest()}<span class="skeleton-block block size-12 rounded-full" aria-hidden="true"
           ></span>{/snippet}
       </PageHeader>
@@ -55,7 +55,7 @@
     {/key}
   {:else if me !== null}
     <Page layout="ledger" testid="home-no-character">
-      {#snippet header()}<PageHeader title={homeCopy.getIn} art="hero" />{/snippet}
+      {#snippet header()}<PageHeader title={homeCopy.getIn} />{/snippet}
       <Plate flush={false} label={homeCopy.getIn} testid="home-get-in">
         <Row title={homeCopy.noCharacterYet} sub={homeCopy.checkAgainSub} open>
           {#snippet trail()}

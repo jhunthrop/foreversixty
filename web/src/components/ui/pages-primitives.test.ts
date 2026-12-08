@@ -9,6 +9,8 @@ import Dated from './Dated.svelte';
 import DatedGroup from './DatedGroup.svelte';
 import Disclosure from './Disclosure.svelte';
 import Page from './Page.svelte';
+import PageHeader from './PageHeader.svelte';
+import Band from './Band.svelte';
 import Prose from './Prose.svelte';
 
 const text = (html: string) => createRawSnippet(() => ({ render: () => html }));
@@ -163,5 +165,25 @@ describe('Prose table and code, Disclosure eager', () => {
     expect(eager).toContain('ROWS');
     expect(eager).not.toMatch(/<details[^>]* open/);
     expect(eager).toContain('8 sections');
+  });
+});
+
+describe('PageHeader on the desk (book spec 3.2)', () => {
+  it('draws no band: no art, no background, the title in the title face and one muted meta line', () => {
+    const body = html(PageHeader, { title: 'Tier list', meta: text('<span>Level 60</span>') });
+    expect(body).not.toMatch(/data-art|--band-y|style="background/);
+    expect(body).toMatch(/<h1 class="ui-title[^"]*"/);
+    expect(body).toMatch(/class="ui-page-header-meta[^"]*text-muted/);
+  });
+
+  it('takes no art prop', () => {
+    // @ts-expect-error the painted band is gone: PageHeader has no `art`
+    const body = html(PageHeader, { title: 'Home', art: 'hero' });
+    expect(body).not.toContain('data-art');
+  });
+
+  it('Band is a full-bleed wrapper with no art', () => {
+    const body = html(Band, { children: text('<p>x</p>') });
+    expect(body).toMatch(/^<div class="ui-band full-bleed"><div class="page-column"><p>x<\/p><\/div><\/div>$/);
   });
 });

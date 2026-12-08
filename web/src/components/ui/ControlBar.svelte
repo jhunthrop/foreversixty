@@ -14,7 +14,7 @@
   import SpellIcon from './SpellIcon.svelte';
   import type { Snippet } from 'svelte';
   import { REGION } from '../../lib/ui/regions';
-  import { checkRadio } from '../../lib/ui/control-bar';
+  import { checkRadio, stickyTop } from '../../lib/ui/control-bar';
   import { controlSummary, type ControlGroup, type ControlOption } from '../../lib/ui/primitives';
   import Icon from './Icon.svelte';
   import { ICON_CHEVRON_DOWN } from '../../lib/ui/ui-icons';
@@ -90,7 +90,7 @@
 </script>
 
 <div
-  class={['ui-cbar ui-band ui-band-end full-bleed', sticky && 'ui-cbar--sticky']}
+  class={['ui-cbar full-bleed', sticky && 'ui-cbar--sticky']}
   data-control-bar
   data-open={open ? '' : undefined}
   data-inline={inline ? '' : undefined}
@@ -99,6 +99,7 @@
   aria-label={label}
   data-testid={testid}
   data-region={REGION.controls}
+  style:top={sticky ? stickyTop() : undefined}
 >
   <div class="page-column ui-cbar-inner" data-has-action={action ? '' : undefined}>
     <button
@@ -208,19 +209,22 @@
     </div>
     {#if action}<div class="ui-cbar-action">{@render action()}</div>{/if}
   </div>
+  <div class="page-column" aria-hidden="true">
+    <div class="ui-rule-ornament" data-testid="rule-ornament"></div>
+  </div>
 </div>
 
 <style>
-  /* The controls sit on the band (round 5: their tab groups on the section band), continuing the
-     title band's image from about where it ends, under a faint light rule. */
+  /* The controls sit on the desk (book spec 3.2): the desk paint, so a stuck bar reads as the desk
+     it covers, and the ornamental rule at its foot in the content column. A stuck bar stops under
+     the bar and the tear's gutter (lib/ui/control-bar.ts stickyTop). */
   .ui-cbar {
-    --band-y: calc(var(--site-top-h, 80px) + 110px);
-    border-top: 1px solid rgb(255 255 255 / 0.14);
+    position: relative;
     z-index: 30;
+    background: var(--desk-paint);
   }
   .ui-cbar--sticky {
     position: sticky;
-    top: var(--top-h, 0px);
   }
   /* The phone inset only: from 768 .page-column's own gutter puts the bar on the content edge. */
   @media (max-width: 767px) {
