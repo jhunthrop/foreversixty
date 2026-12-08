@@ -306,4 +306,32 @@ for (const budget of PAGE_ISLAND_BUDGETS) {
   if (!(await checkClosure(`dist/_astro/${matches[0]}`, chunkPath, budget.closureLimitBytes))) failed = true;
 }
 
+// No browser script may carry a Node-only module (2026-12-08: lib/bis/rotation-view.ts reached the
+// sim island through sim-link and its load-time fileURLToPath call killed /sim for every visitor).
+// Bundled for the browser, `node:url` and friends become empty stubs, so their names in a client
+// chunk mean a module that only works at build time was imported by an island.
+const NODE_ONLY_MARKERS = ['fileURLToPath', 'readFileSync', 'existsSync'];
+
+/** Every .js file under dist/ that the browser loads: the islands at the root and dist/_astro. */
+async function clientScripts() {
+  const roots = [path.join(webRoot, 'dist'), astroChunksDir];
+  const lists = await Promise.all(
+    roots.map(async (dir) =>
+      (await readdir(dir)).filter((name) => name.endsWith('.js')).map((name) => path.join(dir, name)),
+    ),
+  );
+  return lists.flat();
+}
+
+for (const file of await clientScripts()) {
+  const text = await readFile(file, 'utf8');
+  const found = NODE_ONLY_MARKERS.filter((marker) => text.includes(marker));
+  if (found.length === 0) continue;
+  console.error(
+    `${path.relative(webRoot, file)} carries Node-only code (${found.join(', ')}): an island imports a ` +
+      'module that reads files at build time. Move what the browser needs into a module with no node: imports.',
+  );
+  failed = true;
+}
+
 if (failed) process.exit(1);

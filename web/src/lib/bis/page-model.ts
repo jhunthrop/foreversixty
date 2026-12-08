@@ -16,7 +16,7 @@ import type { BandInfo, RowView } from './panel-view';
 import { raidCaptionFor, effectLineFor } from './preset-caption';
 import { presetOf } from './presets';
 import { bandModelKey } from './model-key';
-import { bandTopLevel } from './rotation-view';
+import { bandTopLevel } from './band-top';
 import type { ScaleRow } from './scale-view';
 import { filterKindOfSource, pickKinds } from './source-filter';
 import { resolveSourceCell, type SourceCell } from './source-cell';

@@ -102,11 +102,7 @@ export function rotationIconFor(
   return candidates.find((stem): stem is string => isRealIcon(stem) && buildIconExists(build, stem));
 }
 
-/** The band's own top level (spec §4.C.3): `band + 9` for every band but the last, which is
- *  already the top of the leveling range. */
-export function bandTopLevel(band: number): number {
-  return band === 60 ? 60 : band + 9;
-}
+export { bandTopLevel } from './band-top';
 
 /** The rotation entry that applies through `bandTop` -- the addon's own entry whose `level`
  *  is the highest value `<= bandTop` (spec §4.C.3's worked example: band 20's top is 29, so
