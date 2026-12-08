@@ -1,7 +1,7 @@
 ---
 // web/src/components/shell/TopBar.astro
 // The top bar (spec 2026-12-07-top-bar.md, mock design/mocks/topbar): "what needs me right now".
-// 56 px, sticky, on the nav colour, its row in the page frame. Left to right: Search (characters
+// 56 px, sticky, written on the book's paper (styles/book.css), its row in the page frame. Left to right: Search (characters
 // and guilds, the "/" key), the utilities island (next raid, Boost, Messages, Notifications:
 // TopBarTools.svelte), a divider and the account control (slot `account`: the CharacterSelector).
 // Below 1024 it is the phone bar: Menu (NavSheet), the seal and the name as one home link, a
@@ -13,13 +13,14 @@ import { homeCharacterSearchCopy as lookupCopy } from '../../lib/home-landing-co
 import { SITE_NAME } from '../../lib/seo';
 import { topbarCopy as copy } from '../../lib/topbar/copy';
 import { REGION } from '../../lib/ui/regions';
-import { SEAL } from '../../lib/ui/seal';
+import { sealFor } from '../../lib/ui/seal';
 import { ICON_CLOSE, ICON_SEARCH } from '../../lib/ui/ui-icons';
 import Icon from '../ui/Icon.astro';
 import NavSheet from './NavSheet.svelte';
 import TopBarTools from './TopBarTools.svelte';
 
 const SEARCH_ID = 'site-search';
+const PHONE_SEAL_PX = 32;
 ---
 
 <header
@@ -35,7 +36,7 @@ const SEARCH_ID = 'site-search';
       <NavSheet client:load />
     </span>
     <a href="/" class="top-phone top-brand" data-testid="top-brand">
-      <img src={SEAL.painted} width="32" height="32" alt="" loading="eager" decoding="async" />
+      <img src={sealFor(PHONE_SEAL_PX)} width={PHONE_SEAL_PX} height={PHONE_SEAL_PX} alt="" loading="eager" decoding="async" />
       <span>{SITE_NAME}</span>
     </a>
     <form

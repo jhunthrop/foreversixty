@@ -181,9 +181,10 @@
     color: var(--color-strong);
   }
 
-  /* In the top bar (spec 2026-12-07-top-bar.md 4.7): the crest 32, the name and line two, the
-     chevron, on the bar's own ground. 1024 to 1279 drops line two; below 1024 the crest alone in a
-     44 px button (spec 8.2). */
+  /* In the top bar (spec 2026-12-07-top-bar.md 4.7, book spec 3.1): the ringed crest 36, the name
+     in ink 600 15/18 and "Fury · 60" in muted ink, the chevron, on the paper. 1024 to 1279 drops
+     line two; below 1024 the crest alone in a 44 px button (spec 8.2). The class colour stays in the
+     crest's ring: class-coloured text never sits on the paper. */
   .top .csel {
     flex: none;
     margin: 0 -8px 0 0;
@@ -192,15 +193,39 @@
     min-height: 44px;
     padding: 4px 8px;
     background: none;
+    color: var(--color-ink);
   }
   .top .csel-btn:hover,
   .top .csel-btn[aria-expanded='true'] {
-    background: rgb(255 255 255 / 0.07);
+    background: var(--color-ink-hover);
+    color: var(--color-ink);
+  }
+  .top .csel-btn:active {
+    background: var(--color-ink-pressed);
+  }
+  .top .csel-btn:focus-visible {
+    outline-color: var(--color-focus-ink);
+  }
+  .top .csel-name,
+  .top .csel-pre .csel-name,
+  .top .csel-btn.is-signed-out .csel-name {
+    font-size: 15px;
+    line-height: 18px;
+    color: var(--color-ink);
+  }
+  .top :is(.csel-sub, .csel-sub-short, .csel-chev) {
+    color: var(--color-ink-muted);
+  }
+  .top :is(.csel-ghost, .csel-skeleton) {
+    background: var(--color-ink-hover);
+  }
+  .top .csel-ghost {
+    color: var(--color-on-paper-oxblood);
   }
   .top .csel-crestbox,
   .top .csel-crest {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
   }
   .top .csel-text {
     max-width: 200px;

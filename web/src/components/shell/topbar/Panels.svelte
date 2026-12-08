@@ -9,6 +9,7 @@
   import BellList from './BellList.svelte';
   import BoostPanel from './BoostPanel.svelte';
   import InboxList from './InboxList.svelte';
+  import LoadError from '../../ui/LoadError.svelte';
   import { fetchActivity, fetchInbox, markActivityRead, markThreadRead } from '../../../lib/topbar/api';
   import type { UnreadSummary } from '../../../lib/topbar/api-types';
   import { bellTabs, type BellItem } from '../../../lib/topbar/bell';
@@ -34,6 +35,7 @@
     guildCount,
     applicationsHref,
     boost,
+    boostFailed = null,
     onNotifications,
     onMessages,
   }: {
@@ -48,6 +50,8 @@
     guildCount: number;
     applicationsHref: string | null;
     boost: BoostContext | null;
+    /** The support read failed: the Boost panel says so and offers this retry. */
+    boostFailed?: (() => void) | null;
     onNotifications: (left: number) => void;
     onMessages: (left: number) => void;
   } = $props();
@@ -129,6 +133,13 @@
 {#if which === 'boost' && boost !== null}
   <BarPopover {anchor} align="start" width={360} headingId={HEADING} {onclose} testid="boost-panel">
     <BoostPanel {...boost} headingId={HEADING} />
+  </BarPopover>
+{:else if which === 'boost' && boostFailed !== null}
+  <BarPopover {anchor} align="start" width={360} headingId={HEADING} {onclose} testid="boost-panel">
+    <div class="bar-pop-head">
+      <h2 id={HEADING} class="bar-pop-title" tabindex="-1">{copy.boost}</h2>
+    </div>
+    <LoadError message={copy.boostFailed} onRetry={boostFailed} testid="boost-error" />
   </BarPopover>
 {:else if which === 'bell'}
   <BarPopover {anchor} headingId={HEADING} {onclose} testid="bell-panel">

@@ -21,7 +21,6 @@ import {
   boostHeadLine,
   boostName,
   boostTip,
-  boostWord,
   nextPerks,
   readHidden,
   trackTicks,
@@ -301,11 +300,6 @@ describe('messages', () => {
 });
 
 describe('boost', () => {
-  it('says Boost when not supporting and the level when supporting', () => {
-    expect(boostWord(fixtureSupport(false))).toBe('Boost');
-    expect(boostWord(fixtureSupport(true))).toBe('Level II');
-    expect(boostWord({ ...fixtureSupport(true), level: 0 })).toBe('Boost');
-  });
   it('names the guild, level and boosts in the tip and the accessible name', () => {
     expect(boostTip('Censored', fixtureSupport(true))).toBe('Censored, level II, 6 of 10 boosts');
     expect(boostName('Censored', fixtureSupport(true))).toBe(

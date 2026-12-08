@@ -1,6 +1,5 @@
 // web/src/lib/topbar/boost.ts
-// The Boost control and its popover (spec 2026-12-07-top-bar.md 4.3 and 5.3), pure: the bar's word
-// ("Boost" for a viewer not supporting, "Level II" for one who is), the tooltip that is also the
+// The Boost control and its popover (spec 2026-12-07-top-bar.md 4.3 and 5.3), pure: the tooltip that is also the
 // accessible name, the track's ticks and the "Hide from the bar" choice, kept per account in local
 // storage.
 import { SUPPORT, TOP_LEVEL_BOOSTS, levelNumeral, nextLevel } from '../support';
@@ -10,11 +9,6 @@ import { topbarCopy } from './copy';
 /** True when the viewer gives the guild at least one boost. */
 export function isSupporting(view: SupportView): boolean {
   return view.mine !== null && view.mine.boosts > 0;
-}
-
-/** The bar's word. */
-export function boostWord(view: SupportView): string {
-  return isSupporting(view) && view.level > 0 ? `Level ${levelNumeral(view.level)}` : topbarCopy.boost;
 }
 
 /** "Censored, level II, 6 of 10 boosts". */

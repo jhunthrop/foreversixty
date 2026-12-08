@@ -42,6 +42,7 @@ export const topbarCopy = {
   boost: 'Boost',
   /** The nav and drawer card's button: "Boost Culture" (book spec 5). */
   boostGuild: (guild: string): string => `Boost ${guild}`,
+  boostFailed: 'Boosts did not load.',
   hideFromBar: 'Hide from the bar',
   showInBar: 'Show in the bar',
   levelsAndPerks: 'Levels and perks',

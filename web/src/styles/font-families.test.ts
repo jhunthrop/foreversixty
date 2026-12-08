@@ -90,10 +90,10 @@ describe('the site type rule', () => {
     const footer = readFileSync(path.join(SRC, 'components/Footer.astro'), 'utf8');
     expect(footer).toContain('<Seal ');
     expect(footer).toContain('{SITE_NAME}');
-    // The side nav and the top bar's phone form draw the painted seal, as the mock does.
+    // The side nav and the top bar's phone form draw the painted seal at their size (lib/ui/seal.ts).
     for (const lockup of ['components/shell/SideNav.astro', 'components/shell/TopBar.astro']) {
       const source = readFileSync(path.join(SRC, lockup), 'utf8');
-      expect(source, lockup).toContain('SEAL.painted');
+      expect(source, lockup).toContain('sealFor(');
       expect(source, lockup).toContain('{SITE_NAME}');
     }
   });

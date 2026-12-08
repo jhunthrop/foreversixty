@@ -88,6 +88,32 @@ export function watchGuildSupport(
   };
 }
 
+/** A support read as a surface draws it (book spec 3.0): in flight, answered (null where support is
+ *  off), or failed. */
+export type SupportRead =
+  | { status: 'loading' }
+  | { status: 'ready'; view: SupportView | null }
+  | { status: 'error' };
+
+/** Reads the guild's support into `onRead`, starting with `loading`, so the nav card and the bar's
+ *  Boost can hold their final size and show a failure (the bar's panel owns its "did not load").
+ *  Answers the cleanup that drops a late answer; an `$effect` returns it. */
+export function watchGuildSupportRead(guildId: number, onRead: (read: SupportRead) => void): () => void {
+  let live = true;
+  onRead({ status: 'loading' });
+  fetchGuildSupport(guildId).then(
+    (view) => {
+      if (live) onRead({ status: 'ready', view });
+    },
+    () => {
+      if (live) onRead({ status: 'error' });
+    },
+  );
+  return () => {
+    live = false;
+  };
+}
+
 function remember(guildId: number, view: SupportView, apiBase: string): SupportView {
   cache.set(`${apiBase}|${guildId}`, { at: Date.now(), view: Promise.resolve(view) });
   return view;

@@ -233,15 +233,9 @@
           <Icon icon={ICON_CHEVRON_DOWN} size={8} />
         </span>
       </span>
-      <CharacterName name={current.name} cls={current.classSlug} weight="inherit" class="csel-name-bar" />
+      <span class="csel-name-bar">{current.name}</span>
       <span class="csel-text">
-        <CharacterName
-          name={current.name}
-          cls={current.classSlug}
-          weight="inherit"
-          class="csel-name"
-          testid="selector-name"
-        />
+        <span class="csel-name" data-testid="selector-name">{current.name}</span>
         <span class="csel-sub" data-testid="selector-sub">{closedFaceLine(current)}</span>
         <span class="csel-sub-short">{closedSecondLine(current, false)}</span>
         {#if current.level !== undefined || current.levelSlot === true}<span

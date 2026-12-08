@@ -4,10 +4,10 @@
 // sheet. Every read is answered from src/fixtures/topbar.ts (support/topbar.ts).
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { signedOut } from './support/selector';
-import { TOPBAR_GUILD, fixtureUnread } from '../../src/fixtures/topbar';
+import { armoryPointer, signInWith, signedOut, storePointer } from './support/selector';
+import { TOPBAR_GUILD, fixtureSupport, fixtureUnread } from '../../src/fixtures/topbar';
 import { TOPBAR_REQUEST_TIMEOUT_MS } from '../../src/lib/topbar/limits';
-import { signInAsOfficer, stubTopBar } from './support/topbar';
+import { TOPBAR_VIEWER, signInAsOfficer, stubTopBar } from './support/topbar';
 
 const bar = (page: Page) => page.getByTestId('top-bar');
 const bell = (page: Page) => page.getByTestId('topbar-bell');
@@ -140,7 +140,7 @@ test.describe('the bar on a desktop', () => {
 
   test("a supporter's popover shows their own boost", async ({ page }) => {
     await officerPage(page, '/guides', true);
-    await expect(page.getByTestId('topbar-boost')).toContainText('Level II');
+    await expect(page.getByTestId('topbar-boost').locator('img')).toHaveAttribute('alt', 'Level II');
     await page.getByTestId('topbar-boost').click();
     await expect(page.getByTestId('boost-panel').getByTestId('boost-mine')).toContainText('You give');
   });
@@ -258,5 +258,207 @@ test.describe('the phone bar', () => {
     await page.keyboard.press('Escape');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(input).toBeHidden();
+  });
+});
+
+// The book's bar (spec 2026-12-08-book-redesign.md 3.1 Top bar, Phone).
+const OXBLOOD = 'rgb(158, 42, 30)';
+const GILT = 'rgb(216, 178, 90)';
+const SUPPORT_ROUTE = `**/v1/guilds/${TOPBAR_GUILD.id}/support`;
+const answer = (data: unknown) => ({
+  status: 200,
+  contentType: 'application/json',
+  body: JSON.stringify({ ok: true, data, error: null, request_id: 'r' }),
+});
+
+async function withSupportLevel(page: Page, level: number): Promise<void> {
+  await page.route(SUPPORT_ROUTE, (route) => route.fulfill(answer({ ...fixtureSupport(false), level })));
+}
+
+test.describe('the book bar on a desktop', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
+
+  for (const unread of [0, 1, 99, 100]) {
+    test(`badges at ${unread} unread`, async ({ page }) => {
+      await signInAsOfficer(page);
+      await stubTopBar(page, { unread: { notifications: unread } });
+      await page.goto('/guides');
+      await expect(bell(page)).toBeVisible();
+      const pill = page.getByTestId('topbar-bell-count');
+      if (unread === 0) {
+        await expect(pill).toHaveCount(0);
+        return;
+      }
+      await expect(pill).toHaveText(unread > 99 ? '99+' : String(unread));
+      const box = (await pill.boundingBox())!;
+      expect(box.height).toBe(16);
+      expect(box.width).toBeGreaterThanOrEqual(16);
+      expect(await pill.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(OXBLOOD);
+      const icon = (await bell(page).locator('svg').boundingBox())!;
+      expect(Math.abs(box.x + box.width / 2 - (icon.x + icon.width))).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.y + box.height / 2 - icon.y)).toBeLessThanOrEqual(1);
+    });
+  }
+
+  test('the selector names the character in ink; the class colour stays on the crest', async ({ page }) => {
+    await signInAsOfficer(page);
+    await stubTopBar(page);
+    await page.goto('/guides');
+    const name = page.getByTestId('selector-name');
+    await expect(name).toBeVisible();
+    const [nameColour, ink] = await name.evaluate((el) => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--color-ink)';
+      document.body.append(probe);
+      const inkColour = getComputedStyle(probe).color;
+      probe.remove();
+      return [getComputedStyle(el).color, inkColour];
+    });
+    expect(nameColour).toBe(ink);
+  });
+
+  test('boost B level 0 and no guild', async ({ page }) => {
+    await signInAsOfficer(page);
+    await stubTopBar(page);
+    await withSupportLevel(page, 0);
+    await page.goto('/guides');
+    const boost = page.getByTestId('topbar-boost');
+    await expect(boost.locator('.boost-ring')).toBeVisible();
+    await expect(boost.locator('img[src*="/art/boost/"]')).toHaveCount(0);
+
+    const guildless = await page.context().newPage();
+    await signInWith(guildless, [TOPBAR_VIEWER], []);
+    await storePointer(guildless, armoryPointer(TOPBAR_VIEWER));
+    await stubTopBar(guildless);
+    await guildless.goto('/guides');
+    const empty = guildless.getByTestId('topbar-boost');
+    await expect(empty.locator('.boost-ring')).toBeVisible();
+    await expect(empty.locator('img[src*="/art/boost/"]')).toHaveCount(0);
+    await guildless.close();
+  });
+
+  for (const level of [1, 2, 3]) {
+    test(`boost B level ${level}`, async ({ page }) => {
+      await signInAsOfficer(page);
+      await stubTopBar(page);
+      await withSupportLevel(page, level);
+      await page.goto('/guides');
+      const boost = page.getByTestId('topbar-boost');
+      const seal = boost.locator('img');
+      await expect(seal).toHaveAttribute('src', `/art/boost/boost-${level}-small-80.webp`);
+      const box = (await seal.boundingBox())!;
+      expect([box.width, box.height]).toEqual([40, 40]);
+      const word = boost.locator('.tb-boost-word');
+      await expect(word).toHaveText('Boost');
+      expect(await word.evaluate((el) => getComputedStyle(el).color)).toBe(GILT);
+      const clip = await boost.evaluate((el) => getComputedStyle(el, '::after').clipPath);
+      expect(clip).toContain('calc(100% - 9px) 50%');
+    });
+  }
+
+  test('boost B loading and error', async ({ page }) => {
+    await signInAsOfficer(page);
+    await stubTopBar(page);
+    let fail = false;
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(SUPPORT_ROUTE, async (route) => {
+      await held;
+      if (fail) await route.fulfill({ status: 500, body: '{}' });
+      else await route.fulfill(answer(fixtureSupport(false)));
+    });
+    await page.goto('/guides');
+    const boost = page.getByTestId('topbar-boost');
+    await expect(boost).toHaveAttribute('aria-busy', 'true');
+    await expect(boost.locator('img')).toHaveCount(0);
+    await expect(boost.locator('.tb-boost-word')).toHaveText('Boost');
+    fail = true;
+    release();
+    await expect(boost).not.toHaveAttribute('aria-busy', 'true');
+    await boost.click();
+    const panel = page.getByTestId('boost-panel');
+    await expect(panel).toContainText('Boosts did not load.');
+    await expect(panel.getByRole('button', { name: 'Try again' })).toBeVisible();
+  });
+});
+
+test.describe('the book bar on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test.skip(() => test.info().project.name !== 'mobile', 'phone layout only');
+
+  test('phone bar', async ({ page }) => {
+    await signInAsOfficer(page);
+    await stubTopBar(page, { unread: { messages: 1, notifications: 3 } });
+    await page.goto('/guides');
+    await expect(page.getByTestId('topbar-boost')).toBeHidden();
+    await expect(page.getByTestId('topbar-bell')).toHaveCount(1);
+    await expect(page.getByTestId('topbar-bell-count')).toHaveText('4');
+    await expect(bell(page)).toHaveAttribute('aria-label', 'Notifications and messages, 4 unread');
+    await bell(page).click();
+    const tabs = page.getByTestId('sheet-tabs').getByRole('tab');
+    await expect(tabs).toHaveCount(2);
+    await expect(tabs.nth(0)).toContainText('Notifications');
+    await expect(tabs.nth(1)).toContainText('Messages');
+  });
+
+  test('drawer', async ({ page }) => {
+    await signInAsOfficer(page);
+    await stubTopBar(page);
+    await page.goto('/guides');
+    const menu = page.getByTestId('menu-button');
+    await menu.click();
+    const side = page.locator('[data-site-nav]');
+    await expect(side).toBeVisible();
+    const box = (await side.boundingBox())!;
+    const tearHalf = 12;
+    expect(Math.round(box.width - tearHalf)).toBe(Math.round(Math.min(390 * 0.86, 360)));
+    const scrim = await page.evaluate(
+      () => getComputedStyle(document.querySelector('.shell-page')!, '::after').backgroundColor,
+    );
+    expect(scrim).toBe('rgba(10, 6, 4, 0.5)');
+    expect(await bar(page).evaluate((el) => el.closest('[inert]') !== null)).toBe(true);
+    const boostButton = side.getByRole('link', { name: `Boost ${TOPBAR_GUILD.name}` });
+    await expect(boostButton).toBeVisible();
+    expect(Math.round((await boostButton.boundingBox())!.height)).toBeGreaterThanOrEqual(40);
+    await page.keyboard.press('Escape');
+    await expect(side).toBeHidden();
+    await expect(menu).toBeFocused();
+  });
+
+  test('drawer without motion has no slide', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await signedOut(page);
+    await page.goto('/guides');
+    const duration = await page
+      .locator('[data-site-nav]')
+      .evaluate((el) => getComputedStyle(el).transitionDuration);
+    expect(duration.split(',').every((d) => Number.parseFloat(d) === 0)).toBe(true);
+  });
+
+  test('drawer card long guild name wraps', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const long = 'Knights of the Silver Hand';
+    const line = { guild: { id: TOPBAR_GUILD.id, name: long, verified: true } };
+    await signInWith(
+      page,
+      [{ ...TOPBAR_VIEWER, ...line }],
+      [{ ...TOPBAR_GUILD, name: long, verified: true, rank: 'Member', can: [] }],
+    );
+    await storePointer(page, armoryPointer(TOPBAR_VIEWER));
+    await stubTopBar(page);
+    await page.goto('/guides');
+    await page.getByTestId('menu-button').click();
+    const card = page.getByTestId('nav-support');
+    const button = card.getByRole('link', { name: `Boost ${long}` });
+    await expect(button).toBeVisible();
+    const inside = await card.evaluate((el) => {
+      const link = el.querySelector('a.btn-paper')!.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      return el.scrollWidth <= el.clientWidth && link.right <= box.right && link.height >= 40;
+    });
+    expect(inside).toBe(true);
   });
 });

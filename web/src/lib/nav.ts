@@ -31,6 +31,9 @@ export interface NavSection {
 const door = (label: string, href: string, icon: UiIconName, exact?: true): NavDoor =>
   exact === undefined ? { label, href, icon } : { label, href, icon, exact };
 
+/** The guild directory: the nav's door, and the bar's Boost for a player with no guild. */
+export const FIND_A_GUILD_HREF = '/guild';
+
 export const NAV_SECTIONS: readonly NavSection[] = [
   {
     id: 'tools',
@@ -56,7 +59,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     id: 'guilds',
     label: 'Guilds',
     doors: [
-      door('Find a guild', '/guild', 'guild', true),
+      door('Find a guild', FIND_A_GUILD_HREF, 'guild', true),
       door('Looking for guild', '/looking-for-guild', 'search'),
     ],
   },

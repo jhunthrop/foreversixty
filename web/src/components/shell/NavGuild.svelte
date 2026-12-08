@@ -16,7 +16,7 @@
   import { navGuildOf, type NavGuildView } from '../../lib/shell/nav-guild';
   import NavGuildPages from './NavGuildPages.svelte';
   import SupportProgress from '../support/SupportProgress.svelte';
-  import { fetchGuildSupport, type SupportView } from '../../lib/support-api';
+  import { watchGuildSupportRead, type SupportRead } from '../../lib/support-api';
 
   let { support }: { support?: Snippet<[NavGuildView]> } = $props();
 
@@ -51,32 +51,18 @@
   const view = $derived(session.status === 'ready' ? navGuildOf(session.data, pointer) : null);
   const guildId = $derived(view?.id ?? null);
 
-  let supportView = $state<SupportView | null>(null);
-  let supportStatus = $state<'loading' | 'ready' | 'error'>('loading');
+  // A failed read shows no card; the nav itself never fails for it.
+  let supportRead = $state<SupportRead>({ status: 'loading' });
   $effect(() => {
     const id = guildId;
-    supportView = null;
-    supportStatus = 'loading';
     if (id === null) return;
-    let live = true;
-    fetchGuildSupport(id)
-      .then((next) => {
-        if (!live) return;
-        supportView = next;
-        supportStatus = 'ready';
-      })
-      // A failed read shows no card; the nav itself never fails for it.
-      .catch(() => {
-        if (live) supportStatus = 'error';
-      });
-    return () => {
-      live = false;
-    };
+    return watchGuildSupportRead(id, (read) => (supportRead = read));
   });
+  const supportView = $derived(supportRead.status === 'ready' ? supportRead.view : null);
 </script>
 
 {#snippet supportCard(nav: NavGuildView)}
-  <SupportProgress href={nav.href} guildName={nav.name} status={supportStatus} view={supportView} />
+  <SupportProgress href={nav.href} guildName={nav.name} status={supportRead.status} view={supportView} />
 {/snippet}
 
 {#if view !== null}

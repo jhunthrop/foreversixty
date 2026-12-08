@@ -3,7 +3,10 @@
      1440), the Boost control, Messages and Notifications, in that order, ahead of the account
      control. One island, hydrated after load: it reads the cached `/v1/me` (the query NavGuild and
      the selector share), the bar's unread counts and next raid (GET /v1/me/unread, polled), and the
-     current guild's support. The panels are their own chunk, imported on the first press. Below
+     current guild's support. The panels are their own chunk, imported on the first press. Boost is
+     the book's ribbon B (book spec 2026-12-08 3.1): the guild's level seal pressed over a leather
+     ribbon, the empty ring at level 0 or with no guild, never an unearned seal; while support loads
+     it holds its size with no seal, and a failed read keeps the button, its panel saying so. Below
      1024 only the bell shows; its pill counts notifications plus messages and it opens the one
      sheet. Signed out it draws nothing. -->
 <script lang="ts">
@@ -18,19 +21,12 @@
   import { API_BASE_URL } from '../../lib/planner/config';
   import { PHONE_QUERY } from '../../lib/shell/config';
   import { navGuildOf } from '../../lib/shell/nav-guild';
-  import { progressPercent } from '../../lib/support';
-  import { watchGuildSupport, type SupportView } from '../../lib/support-api';
+  import { watchGuildSupportRead, type SupportRead } from '../../lib/support-api';
+  import { FIND_A_GUILD_HREF } from '../../lib/nav';
   import { selectedCharacter } from '../../lib/account/hero-character';
   import { fetchUnread, normaliseUnread } from '../../lib/topbar/api';
   import type { UnreadQuery } from '../../lib/topbar/api-types';
-  import {
-    boostName,
-    boostTip,
-    boostWord,
-    isSupporting,
-    readHidden,
-    writeHidden,
-  } from '../../lib/topbar/boost';
+  import { boostName, boostTip, readHidden, writeHidden } from '../../lib/topbar/boost';
   import { countedName, pillText, topbarCopy as copy } from '../../lib/topbar/copy';
   import { nextRaidView } from '../../lib/topbar/next-raid';
   import type { PanelId } from '../../lib/topbar/panels.svelte';
@@ -61,7 +57,7 @@
 
   let pointer = $state<CurrentCharacter | null>(null);
   let phone = $state(false);
-  let support = $state<SupportView | null>(null);
+  let supportRead = $state<SupportRead>({ status: 'loading' });
   let hidden = $state(false);
   let openId = $state<PanelId | null>(null);
   let anchor = $state<HTMLElement | null>(null);
@@ -71,6 +67,9 @@
   let boostButton: HTMLButtonElement | undefined = $state();
 
   const me = $derived(session.status === 'ready' ? session.data : null);
+  const support = $derived(supportRead.status === 'ready' ? supportRead.view : null);
+  /** Support is off on this deployment: no Boost anywhere. */
+  const supportOff = $derived(supportRead.status === 'ready' && supportRead.view === null);
   const guild = $derived(me === null ? null : navGuildOf(me, pointer));
   const approving = $derived((me?.guilds ?? []).filter((g) => g.can?.includes(APPROVE) === true));
   const officer = $derived(approving.length > 0);
@@ -80,6 +79,7 @@
   const notifications = $derived(summary?.notifications ?? 0);
   const messages = $derived(messagesOn ? (summary?.messages ?? 0) : 0);
   const bellCount = $derived(phone ? notifications + messages : notifications);
+  const bellLabel = $derived(phone ? copy.panelTabs : copy.notifications);
   const applicationsHref = $derived.by(() => {
     if (guild?.officer === true) return `${guild.href}/applications`;
     const first = approving[0];
@@ -113,9 +113,16 @@
   });
 
   $effect(() => {
-    support = null;
-    return watchGuildSupport(guild?.id, (view) => (support = view));
+    const id = guild?.id ?? null;
+    if (id === null) return;
+    return watchGuildSupportRead(id, (read) => (supportRead = read));
   });
+
+  function retrySupport(): void {
+    const id = guild?.id ?? null;
+    if (id === null) return;
+    watchGuildSupportRead(id, (read) => (supportRead = read));
+  }
 
   $effect(() => {
     if (me !== null) hidden = readHidden(window.localStorage, me.user.id);
@@ -162,35 +169,39 @@
       </span>
     </a>
   {/if}
-  {#if guild !== null && support !== null}
+  {#if guild === null}
+    <span class="tb-slot">
+      <a class="tb-boost" data-boost="b" href={FIND_A_GUILD_HREF} data-testid="topbar-boost">
+        <span class="boost-ring" aria-hidden="true"></span>
+        <span class="tb-boost-word">{copy.boost}</span>
+      </a>
+    </span>
+  {:else if !supportOff}
     {@const name = guild.name}
     <span class="tb-slot">
       <button
         type="button"
         class="tb-boost"
-        class:is-folded={hidden}
+        class:is-folded={hidden && support !== null}
+        data-boost="b"
         aria-haspopup="dialog"
         aria-expanded={openId === 'boost'}
-        aria-label={boostName(name, support)}
-        aria-describedby="tb-boost-tip"
+        aria-busy={supportRead.status === 'loading' ? 'true' : undefined}
+        aria-label={support === null ? copy.boost : boostName(name, support)}
+        aria-describedby={support === null ? undefined : 'tb-boost-tip'}
         data-testid="topbar-boost"
         bind:this={boostButton}
         onclick={() => void open('boost', boostButton)}
       >
-        {#if support.level > 0}<SupportBadge level={support.level} size={40} />{:else}<span
-            class="boost-ring"
-            aria-hidden="true"
-          ></span>{/if}
-        <span class="tb-boost-stack">
-          <span class="tb-boost-word">{boostWord(support)}</span>
-          {#if isSupporting(support)}<span class="tb-boost-meter" aria-hidden="true"
-              ><i style:width={`${progressPercent(support.boosts)}%`}></i></span
-            >{/if}
-        </span>
+        {#if support !== null && support.level > 0}<SupportBadge
+            level={support.level}
+            size={40}
+          />{:else}<span class="boost-ring" aria-hidden="true"></span>{/if}
+        <span class="tb-boost-word">{copy.boost}</span>
       </button>
-      <span class="tb-tip ui-overlay" data-kind="tooltip" role="tooltip" id="tb-boost-tip"
-        >{boostTip(name, support)}</span
-      >
+      {#if support !== null}<span class="tb-tip ui-overlay" data-kind="tooltip" role="tooltip" id="tb-boost-tip"
+          >{boostTip(name, support)}</span
+        >{/if}
     </span>
   {/if}
   {#if messagesOn}
@@ -222,7 +233,7 @@
       class="tb-btn"
       aria-haspopup="dialog"
       aria-expanded={openId === 'bell' || openId === 'sheet'}
-      aria-label={countedName(copy.notifications, bellCount)}
+      aria-label={countedName(bellLabel, bellCount)}
       aria-describedby="tb-bell-tip"
       data-testid="topbar-bell"
       bind:this={bellButton}
@@ -257,6 +268,7 @@
     boost={guild !== null && support !== null
       ? { guild: guild.name, guildHref: guild.href, view: support, hidden, ontoggle: toggleHidden }
       : null}
+    boostFailed={supportRead.status === 'error' ? retrySupport : null}
     onNotifications={(left: number) => unread.setNotifications(left)}
     onMessages={(left: number) => unread.setMessages(left)}
   />

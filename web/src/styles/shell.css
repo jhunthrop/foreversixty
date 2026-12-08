@@ -114,17 +114,19 @@
     width: 100%;
     height: 40px;
     padding: 0 34px 0 37px;
-    border: 0;
+    border: 1px solid var(--color-ink-field-edge);
     border-radius: var(--radius-field);
-    background: rgb(0 0 0 / 0.25);
-    color: var(--color-strong);
+    background: var(--color-ink-field);
+    box-shadow: var(--shadow-ink-field);
+    color: var(--color-ink);
     font: 14px var(--font-body);
   }
   .find input::placeholder {
-    color: var(--nav-ink-muted);
+    color: var(--color-ink-muted);
+    opacity: 1;
   }
   .find input:focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-focus-ink);
     outline-offset: 2px;
   }
   /* The icon and the "/" hint centre on the field, whatever its height (44 px on a finger). */
@@ -144,9 +146,9 @@
     translate: 0 -50%;
     right: 10px;
     padding: 0 5px;
-    border: 1px solid rgb(255 255 255 / 0.25);
-    border-radius: 4px;
-    color: var(--nav-ink-muted);
+    border: 1px solid var(--color-ink-field-edge);
+    border-radius: var(--radius-field);
+    color: var(--color-ink-muted);
     font: 500 11px/16px var(--font-mono);
     pointer-events: none;
   }
@@ -353,7 +355,7 @@
     z-index: 39;
     height: var(--top-h);
     flex: none;
-    color: var(--color-strong);
+    color: var(--color-ink);
   }
   /* Its row is the page frame: TopBar.astro gives it .page-column (global.css), the one column. */
   .top-in {
@@ -376,12 +378,12 @@
     height: 44px;
     padding: 0 6px;
     min-width: 0;
-    color: var(--color-strong);
+    color: var(--color-ink);
     text-decoration: none;
   }
   .top-brand span {
     font: 400 20px var(--font-title);
-    color: var(--color-cream);
+    color: var(--color-ink);
     white-space: nowrap;
   }
   @media (max-width: 379px) {
@@ -394,9 +396,10 @@
     width: 1px;
     height: 28px;
     margin: 0 8px;
-    background: rgb(255 255 255 / 0.14);
+    background: var(--color-ink-rule);
   }
-  /* Every bar control: hover, pressed, open and the gold focus ring (spec 6). */
+  /* Every bar control on the paper (book spec 3.0, 3.1): ink icons, the ink hover kept while its
+     panel is open, the pressed fill and the ink focus ring. */
   .tb-btn {
     position: relative;
     display: grid;
@@ -408,24 +411,21 @@
     border: 0;
     border-radius: var(--radius-field);
     background: none;
-    color: var(--nav-ink-muted);
+    color: var(--color-ink);
   }
   .tb-btn:hover,
   .tb-btn[aria-expanded='true'],
   .tb-raid:hover {
-    background: rgb(255 255 255 / 0.07);
-    color: var(--color-strong);
+    background: var(--color-ink-hover);
+    color: var(--color-ink);
   }
   .tb-btn:active {
-    background: rgb(255 255 255 / 0.12);
-  }
-  .tb-btn[aria-expanded='true'] {
-    box-shadow: var(--shadow-selected-underline);
+    background: var(--color-ink-pressed);
   }
   .tb-btn:focus-visible,
   .tb-raid:focus-visible,
   .tb-boost:focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-focus-ink);
     outline-offset: 2px;
   }
   .tb-slot {
@@ -433,11 +433,21 @@
     display: flex;
     flex: none;
   }
+  /* The count pill (spec 3.1, 2.4): 16 px, oxblood, a 2 px paper ring, centred on the 21 px icon's
+     top-right corner. */
   .tb-pill {
     position: absolute;
-    top: 2px;
-    left: 20px;
-    box-shadow: 0 0 0 2px var(--color-nav-bar);
+    top: calc(50% - 10.5px);
+    left: calc(50% + 10.5px);
+    translate: -50% -50%;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-paper);
+    color: var(--color-strong);
+    font: 700 12px/16px var(--font-body);
   }
   .tb-reserve {
     width: 40px;
@@ -477,7 +487,7 @@
     margin-right: 6px;
     padding: 0 10px 0 6px;
     border-radius: var(--radius-field);
-    color: var(--color-strong);
+    color: var(--color-ink);
     text-decoration: none;
   }
   @media (min-width: 1440px) {
@@ -496,61 +506,80 @@
   .tb-raid-when {
     font-size: 12.5px;
     line-height: 16px;
-    color: var(--nav-ink-muted);
+    color: var(--color-ink-muted);
     white-space: nowrap;
   }
-  .tb-raid-when .bar-pop-state:not([data-tone]),
-  .tb-raid-when .bar-pop-state[data-tone='plain'] {
-    color: var(--color-strong);
+  .tb-raid-when .bar-pop-state {
+    color: var(--color-ink);
   }
-  /* The Boost control (spec 4.3): the site's secondary blue. */
+  /* Boost B (book spec 3.1, the mock's f_content.py data-boost=b): a dark leather ribbon edged in
+     gilt with a 9 px V at its right end, 6 px inside the button box from 20 px in; the guild's 40 px
+     level seal overhangs its left end onto the paper; "Boost" in gilt. */
   .tb-boost {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     height: 40px;
     margin-right: 4px;
-    padding: 0 12px 0 8px;
+    padding: 0 24px 0 0;
     border: 0;
     border-radius: var(--radius-field);
-    background: var(--color-blue);
-    box-shadow: inset 0 0 0 1px var(--color-blue-edge);
-    color: var(--color-strong);
+    background: none;
+    color: var(--color-gilt);
     font: inherit;
+    text-decoration: none;
+  }
+  .tb-boost::before,
+  .tb-boost::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 6px;
+    bottom: 6px;
+    left: 20px;
+    right: 0;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+  }
+  .tb-boost::before {
+    background: rgb(216 178 90 / 0.85);
+  }
+  .tb-boost::after {
+    inset: 7px 1.5px 7px 21px;
+    background: linear-gradient(rgb(255 228 186 / 0.08), transparent), var(--color-raised);
   }
   .tb-boost:hover,
   .tb-boost[aria-expanded='true'] {
-    filter: brightness(1.15);
+    color: var(--color-gilt);
   }
-  .tb-boost-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
+  .tb-boost:is(:hover, [aria-expanded='true'])::after {
+    background: var(--color-raised-lift);
+  }
+  .tb-boost:active::after {
+    background: var(--color-pressed);
+  }
+  .tb-boost img,
+  .tb-boost .boost-ring {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+  .tb-boost .boost-ring {
+    box-shadow: inset 0 0 0 1px var(--color-gilt);
   }
   .tb-boost-word {
-    font: 600 14px/16px var(--font-body);
+    font: 600 15px/18px var(--font-body);
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
     white-space: nowrap;
   }
-  .tb-boost-meter {
-    display: block;
-    width: 64px;
-    height: 4px;
-    overflow: hidden;
-    border-radius: 2px;
-    background: rgb(0 0 0 / 0.35);
-  }
-  .tb-boost-meter i {
-    display: block;
-    height: 100%;
-    background: var(--color-accent);
-  }
+  /* Hidden from the bar: the seal alone. */
   .tb-boost.is-folded {
-    padding: 0 7px;
-    background: none;
-    box-shadow: none;
+    padding: 0;
   }
-  .tb-boost.is-folded .tb-boost-stack {
+  .tb-boost.is-folded::before,
+  .tb-boost.is-folded::after,
+  .tb-boost.is-folded .tb-boost-word {
     display: none;
   }
   @media (pointer: coarse) {
@@ -703,18 +732,26 @@
     html[data-search-open] body {
       overflow: hidden;
     }
-    /* The sheet: the same nav, fixed at the left over a scrim, on its own paper (the book's
-       fixed sheet has no nav column below 1024). */
+    /* The drawer (book spec 3.1 Phone): the same nav as the torn page from the left, full height,
+       min(86vw, 360px) of paper whose right edge is the static tear. The box runs half a tear
+       past the page so the strip's desk side lies over the scrim; the paper stops in the content
+       box, the tear sits on the box's right edge. */
     .side {
+      --drawer-w: min(86vw, 360px);
       position: fixed;
       inset: 0 auto 0 0;
       z-index: 50;
-      width: min(320px, 88%);
+      width: calc(var(--drawer-w) + var(--tear-w) / 2);
       height: 100dvh;
-      background: var(--paper-paint);
+      margin-right: 0;
+      padding-right: var(--tear-w);
+      background:
+        url(/art/book/tear-v.svg) right 0 top 0 / var(--tear-w) 2048px repeat-y border-box border-box,
+        var(--paper-tile) 0 0 / var(--paper-tile-size) var(--paper-tile-size) content-box content-box,
+        linear-gradient(var(--color-paper), var(--color-paper)) content-box content-box;
+      filter: var(--paper-shade);
       visibility: hidden;
       transform: translateX(-100%);
-      box-shadow: var(--shadow-overlay);
     }
     html[data-nav-open] .side {
       visibility: visible;
@@ -728,7 +765,7 @@
       position: fixed;
       inset: 0;
       z-index: 45;
-      background: rgb(0 0 0 / 0.65);
+      background: var(--color-scrim-drawer);
     }
     .side-close {
       display: grid;
