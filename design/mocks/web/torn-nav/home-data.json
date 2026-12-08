@@ -1,0 +1,512 @@
+{
+ "build": "1.60.1.71309",
+ "spec": "warrior-fury",
+ "faction": "alliance",
+ "gap": {
+  "count": 11,
+  "route_dps": 974.8,
+  "set_dps": 1053.1,
+  "upgrades": [
+   {
+    "id": 12640,
+    "name": "Lionheart Helm",
+    "icon": "inv_helmet_36",
+    "quality": 4,
+    "slot": "head",
+    "gain": 22.4
+   },
+   {
+    "id": 237825,
+    "name": "Sentinel's Plate Legguards",
+    "icon": "inv_pants_plate_20",
+    "quality": 4,
+    "slot": "legs",
+    "gain": 18.2
+   },
+   {
+    "id": 19325,
+    "name": "Don Julio's Band",
+    "icon": "inv_jewelry_ring_35",
+    "quality": 4,
+    "slot": "finger1",
+    "gain": 12.5
+   }
+  ]
+ },
+ "where": [
+  {
+   "source": "Blackrock Spire",
+   "kind": "Dungeon",
+   "items": [
+    {
+     "id": 13255,
+     "name": "Trueaim Gauntlets",
+     "icon": "inv_gauntlets_30",
+     "quality": 3
+    },
+    {
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "icon": "inv_misc_gem_pearl_01",
+     "quality": 3
+    },
+    {
+     "id": 12590,
+     "name": "Felstriker",
+     "icon": "inv_weapon_shortblade_25",
+     "quality": 4
+    }
+   ]
+  },
+  {
+   "source": "Blackrock Depths",
+   "kind": "Dungeon",
+   "items": [
+    {
+     "id": 11815,
+     "name": "Hand of Justice",
+     "icon": "inv_jewelry_talisman_01",
+     "quality": 3
+    },
+    {
+     "id": 11684,
+     "name": "Ironfoe",
+     "icon": "spell_frost_frostbrand",
+     "quality": 4
+    }
+   ]
+  },
+  {
+   "source": "Leatherworking",
+   "kind": "Crafted",
+   "items": [
+    {
+     "id": 252484,
+     "name": "Timbermaw Tunic",
+     "icon": "inv_chest_fur",
+     "quality": 4
+    },
+    {
+     "id": 19044,
+     "name": "Might of the Timbermaw",
+     "icon": "inv_belt_09",
+     "quality": 3
+    }
+   ]
+  },
+  {
+   "source": "Pix Xizzix",
+   "kind": "Vendor",
+   "items": [
+    {
+     "id": 272414,
+     "name": "Howler's Furs",
+     "icon": "inv_misc_cape_10",
+     "quality": 3
+    },
+    {
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "icon": "inv_jewelry_ring_01",
+     "quality": 3
+    }
+   ]
+  },
+  {
+   "source": "Blacksmithing",
+   "kind": "Crafted",
+   "items": [
+    {
+     "id": 12640,
+     "name": "Lionheart Helm",
+     "icon": "inv_helmet_36",
+     "quality": 4
+    }
+   ]
+  },
+  {
+   "source": "Illiyana Moonblaze",
+   "kind": "Vendor",
+   "items": [
+    {
+     "id": 237825,
+     "name": "Sentinel's Plate Legguards",
+     "icon": "inv_pants_plate_20",
+     "quality": 4
+    }
+   ]
+  },
+  {
+   "source": "In Dreams",
+   "kind": "Quest",
+   "items": [
+    {
+     "id": 15411,
+     "name": "Mark of Fordring",
+     "icon": "inv_jewelry_talisman_07",
+     "quality": 3
+    }
+   ]
+  },
+  {
+   "source": "Korrak the Bloodrager",
+   "kind": "Quest",
+   "items": [
+    {
+     "id": 19107,
+     "name": "Bloodseeker",
+     "icon": "inv_weapon_crossbow_07",
+     "quality": 3
+    }
+   ]
+  },
+  {
+   "source": "Scholomance",
+   "kind": "Dungeon",
+   "items": [
+    {
+     "id": 14616,
+     "name": "Bloodmail Boots",
+     "icon": "inv_boots_01",
+     "quality": 3
+    }
+   ]
+  },
+  {
+   "source": "Silverwing Sentinels",
+   "kind": "Reputation",
+   "items": [
+    {
+     "id": 19578,
+     "name": "Berserker Bracers",
+     "icon": "inv_bracer_06",
+     "quality": 4
+    }
+   ]
+  },
+  {
+   "source": "Stormpike Guard",
+   "kind": "Reputation",
+   "items": [
+    {
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "icon": "inv_jewelry_ring_35",
+     "quality": 4
+    }
+   ]
+  },
+  {
+   "source": "Theramore Expeditionary Force",
+   "kind": "Reputation",
+   "items": [
+    {
+     "id": 271955,
+     "name": "Theramore Pauldrons",
+     "icon": "inv_shoulder_06",
+     "quality": 4
+    }
+   ]
+  }
+ ],
+ "weights": {
+  "rows": [
+   {
+    "stat": "hit",
+    "label": "Hit rating",
+    "value": 1.0,
+    "error": 0.08
+   },
+   {
+    "stat": "crit",
+    "label": "Crit rating",
+    "value": 0.67,
+    "error": 0.05
+   },
+   {
+    "stat": "agility",
+    "label": "Agility",
+    "value": 0.5,
+    "error": 0.03
+   },
+   {
+    "stat": "strength",
+    "label": "Strength",
+    "value": 0.32,
+    "error": 0.0
+   }
+  ],
+  "unit_dps": 1.479,
+  "hit_to_cap": {
+   "baseline": 11,
+   "specials": 0,
+   "white": 17
+  }
+ },
+ "week": {
+  "since": "7 Dec",
+  "moves": [
+   {
+    "spec": "Fury Warrior",
+    "cls": "warrior",
+    "from": 4,
+    "to": 2,
+    "dps": 1053.1,
+    "was": 1053.1
+   },
+   {
+    "spec": "Arms Warrior",
+    "cls": "warrior",
+    "from": 7,
+    "to": 5,
+    "dps": 954.7,
+    "was": 954.7
+   },
+   {
+    "spec": "Affliction Warlock",
+    "cls": "warlock",
+    "from": 17,
+    "to": 19,
+    "dps": 774.0,
+    "was": 775.0
+   },
+   {
+    "spec": "Marksmanship Hunter",
+    "cls": "hunter",
+    "from": 2,
+    "to": 3,
+    "dps": 1015.6,
+    "was": 1093.0
+   },
+   {
+    "spec": "Survival Hunter",
+    "cls": "hunter",
+    "from": 3,
+    "to": 4,
+    "dps": 1013.9,
+    "was": 1058.0
+   }
+  ],
+  "new_bis": [
+   {
+    "id": 13213,
+    "name": "Smolderweb's Eye",
+    "icon": "inv_misc_gem_pearl_01",
+    "quality": 3,
+    "spec": "Feral Druid",
+    "cls": "druid",
+    "slot": "trinket2",
+    "source": "Blackrock Spire: Mother Smolderweb"
+   },
+   {
+    "id": 22340,
+    "name": "Pendant of Celerity",
+    "icon": "inv_jewelry_necklace_04",
+    "quality": 3,
+    "spec": "Beast Mastery Hunter",
+    "cls": "hunter",
+    "slot": "neck",
+    "source": "Blackrock Spire: Lord Valthalak"
+   },
+   {
+    "id": 13211,
+    "name": "Slashclaw Bracers",
+    "icon": "inv_bracer_07",
+    "quality": 3,
+    "spec": "Beast Mastery Hunter",
+    "cls": "hunter",
+    "slot": "wrist",
+    "source": "Blackrock Spire: Halycon"
+   },
+   {
+    "id": 22321,
+    "name": "Heart of Wyrmthalak",
+    "icon": "inv_misc_gem_bloodstone_01",
+    "quality": 3,
+    "spec": "Beast Mastery Hunter",
+    "cls": "hunter",
+    "slot": "trinket2",
+    "source": "Blackrock Spire: Overlord Wyrmthalak"
+   },
+   {
+    "id": 18701,
+    "name": "Innervating Band",
+    "icon": "inv_jewelry_ring_24",
+    "quality": 3,
+    "spec": "Marksmanship Hunter",
+    "cls": "hunter",
+    "slot": "finger2",
+    "source": "Scholomance: Scholomance Handler"
+   }
+  ],
+  "new_bis_total": 62
+ },
+ "picker": [
+  {
+   "cls": "druid",
+   "name": "Druid",
+   "specs": [
+    {
+     "slug": "druid-balance",
+     "name": "Balance"
+    },
+    {
+     "slug": "druid-feral-bear",
+     "name": "Feral (bear)"
+    },
+    {
+     "slug": "druid-feral",
+     "name": "Feral"
+    },
+    {
+     "slug": "druid-restoration",
+     "name": "Restoration"
+    }
+   ]
+  },
+  {
+   "cls": "hunter",
+   "name": "Hunter",
+   "specs": [
+    {
+     "slug": "hunter-beast-mastery",
+     "name": "Beast Mastery"
+    },
+    {
+     "slug": "hunter-marksmanship",
+     "name": "Marksmanship"
+    },
+    {
+     "slug": "hunter-survival",
+     "name": "Survival"
+    }
+   ]
+  },
+  {
+   "cls": "mage",
+   "name": "Mage",
+   "specs": [
+    {
+     "slug": "mage-arcane",
+     "name": "Arcane"
+    },
+    {
+     "slug": "mage-fire",
+     "name": "Fire"
+    },
+    {
+     "slug": "mage-frost",
+     "name": "Frost"
+    }
+   ]
+  },
+  {
+   "cls": "paladin",
+   "name": "Paladin",
+   "specs": [
+    {
+     "slug": "paladin-holy",
+     "name": "Holy"
+    },
+    {
+     "slug": "paladin-protection",
+     "name": "Protection"
+    },
+    {
+     "slug": "paladin-retribution",
+     "name": "Retribution"
+    }
+   ]
+  },
+  {
+   "cls": "priest",
+   "name": "Priest",
+   "specs": [
+    {
+     "slug": "priest-discipline",
+     "name": "Discipline"
+    },
+    {
+     "slug": "priest-holy",
+     "name": "Holy"
+    },
+    {
+     "slug": "priest-shadow",
+     "name": "Shadow"
+    }
+   ]
+  },
+  {
+   "cls": "rogue",
+   "name": "Rogue",
+   "specs": [
+    {
+     "slug": "rogue-assassination",
+     "name": "Assassination"
+    },
+    {
+     "slug": "rogue-combat",
+     "name": "Combat"
+    },
+    {
+     "slug": "rogue-subtlety",
+     "name": "Subtlety"
+    }
+   ]
+  },
+  {
+   "cls": "shaman",
+   "name": "Shaman",
+   "specs": [
+    {
+     "slug": "shaman-elemental",
+     "name": "Elemental"
+    },
+    {
+     "slug": "shaman-enhancement",
+     "name": "Enhancement"
+    },
+    {
+     "slug": "shaman-restoration",
+     "name": "Restoration"
+    }
+   ]
+  },
+  {
+   "cls": "warlock",
+   "name": "Warlock",
+   "specs": [
+    {
+     "slug": "warlock-affliction",
+     "name": "Affliction"
+    },
+    {
+     "slug": "warlock-demonology",
+     "name": "Demonology"
+    },
+    {
+     "slug": "warlock-destruction",
+     "name": "Destruction"
+    }
+   ]
+  },
+  {
+   "cls": "warrior",
+   "name": "Warrior",
+   "specs": [
+    {
+     "slug": "warrior-arms",
+     "name": "Arms"
+    },
+    {
+     "slug": "warrior-fury",
+     "name": "Fury"
+    },
+    {
+     "slug": "warrior-protection",
+     "name": "Protection"
+    }
+   ]
+  }
+ ]
+}

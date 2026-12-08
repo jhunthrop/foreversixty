@@ -35,6 +35,8 @@ SINGLES = {
     "guild": "guild.jpeg",
     "rankings": "rankings.jpeg",
     "planner": "planner.jpeg",
+    "bell": "bell.jpeg",
+    "envelope": "envelope.jpeg",
 }
 
 
