@@ -53,6 +53,12 @@ export const BOOK_ART = {
   panel: `${DIR}/book/panel.webp`,
 } as const;
 
+/** A paperdoll slot's traced glyph (book spec 4.3, `art/book/slot-glyphs/<slot>.svg`): an empty
+ *  slot shows it at 35% parchment. One file per slot of lib/ui/paperdoll-slots.json. */
+export function slotGlyphUrl(slot: string): string {
+  return `${DIR}/book/slot-glyphs/${slot}.svg`;
+}
+
 /** The home hero, the camp road at dusk. */
 export const HERO_ART = art('hero', 1200, 2400);
 /** Behind the raid plaque: the cave mouth and its lava glow. */

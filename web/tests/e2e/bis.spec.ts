@@ -10,6 +10,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './support/test';
 import { unrankedBisRoute } from './support/bis-file';
 import { openBis, waitForBis, chooseControl } from './support/bis-page';
+import { signInWith } from './support/selector';
 
 /** Set once per page load; a full navigation wipes it, so reading it back proves "no reload". */
 async function markNoReload(page: Page): Promise<void> {
@@ -120,8 +121,10 @@ test('BiS: What to stack lists the top weights, what 1.00 is worth, and sends th
   await openBis(page, '/bis/hunter/marksmanship?band=60');
   const weights = page.getByTestId('bis-weights');
   await expect(weights).toBeVisible();
-  await expect(weights.locator('dt')).toHaveCount(4);
-  await expect(weights.locator('dd').first()).toHaveText('1.00');
+  const rows = weights.locator('[data-testid^="bis-weight-row-"]');
+  await expect(rows).toHaveCount(4);
+  await expect(rows.first().locator('.bis-stack-value')).toHaveText('1.00');
+  await expect(rows.first().locator('.bis-stack-error')).toHaveText(/^±(\d\.\d\d|<0\.01)$/);
   await expect(weights.getByTestId('bis-weights-unit')).toHaveText(/^1\.00 = \d\.\d\d\d DPS$/);
   await expect(weights.getByTestId('bis-weights-sim-link')).toHaveAttribute('href', /^\/sim\/weights\?code=/);
   // No other addon is ever named (owner rule, 2026-09-30).
@@ -130,10 +133,11 @@ test('BiS: What to stack lists the top weights, what 1.00 is worth, and sends th
 
 test('BiS: Where to go links each stop of the itinerary', async ({ page }) => {
   await openBis(page, '/bis/hunter/beast-mastery');
-  const links = page.getByTestId('bis-where').locator('a[href^="#stop-"]');
-  const count = await links.count();
-  expect(count).toBeGreaterThan(1);
-  await expect(page.getByTestId('bis-itinerary').locator('h2')).toHaveCount(count);
+  const links = page.getByTestId('bis-where-table').locator('a[href^="#stop-"]');
+  expect(await links.count()).toBeGreaterThan(1);
+  // A table row per source; sources in one place share its stop (quests in one zone, say).
+  const stops = new Set(await links.evaluateAll((all) => all.map((link) => link.getAttribute('href'))));
+  await expect(page.getByTestId('bis-itinerary').locator('h2')).toHaveCount(stops.size);
   const target = (await links.first().getAttribute('href'))!.slice(1);
   await expect(page.locator(`#${target}`)).toHaveCount(1);
 });
@@ -174,4 +178,113 @@ test('BiS: an item icon that fails to load draws the dark socket, never a broken
   const doll = page.getByTestId('bis-doll');
   await expect(doll.locator('[data-icon-socket]:visible').first()).toBeVisible();
   await expect(doll.locator('img[data-icon]:visible')).toHaveCount(0);
+});
+
+// The book's BiS page (design/specs/2026-12-08-book-redesign.md 4.3): the well, the slots, the bar.
+const FURY = '/bis/warrior/fury?band=60';
+const centre = (page: Page) => page.locator('[data-region="paperdoll-centre"]');
+
+test.describe('the well and the frame at 1440', () => {
+  test.skip(({ isMobile }) => isMobile, 'the frame shows from 423 px; a phone has the list form');
+  test.use({ viewport: { width: 1440, height: 1000 } });
+
+  test('the well is never empty', async ({ page }) => {
+    await openBis(page, FURY);
+    await expect(centre(page).getByTestId('item-tooltip')).toBeVisible();
+    const alternatives = centre(page).getByTestId('bis-alternatives');
+    await expect(alternatives.getByRole('heading', { name: 'Alternatives' })).toBeVisible();
+    const rows = alternatives.locator('li');
+    expect(await rows.count()).toBeGreaterThan(0);
+    expect(await rows.count()).toBeLessThanOrEqual(3);
+    await expect(rows.first()).toContainText(/(−\d+\.\d|0\.0) DPS$/);
+  });
+
+  test('hover and keyboard swap the readout', async ({ page }) => {
+    await openBis(page, FURY);
+    const itemOf = async (slot: string) =>
+      (await page.getByTestId(`paperdoll-frame-slot-${slot}`).getAttribute('aria-label'))!.split(': ')[1]!;
+    await page.getByTestId('paperdoll-frame-slot-hands').hover();
+    await expect(centre(page).getByTestId('item-tooltip')).toContainText(await itemOf('hands'));
+    const feet = page.getByTestId('paperdoll-frame-slot-feet');
+    await feet.focus();
+    await expect(feet).toHaveAttribute('aria-pressed', 'true');
+    await expect(centre(page).getByTestId('item-tooltip')).toContainText(await itemOf('feet'));
+  });
+
+  test('empty slots show the glyph at 35%', async ({ page }) => {
+    await openBis(page, FURY);
+    // A list names no shirt or tabard; the client draws those slots' glyphs, and so does the frame.
+    for (const slot of ['shirt', 'tabard']) {
+      const empty = page.getByTestId(`paperdoll-frame-empty-${slot}`);
+      await expect(empty).toBeVisible();
+      const glyph = await empty.evaluate((el) => {
+        const after = getComputedStyle(el, '::after');
+        return {
+          opacity: after.opacity,
+          mask: after.maskImage || after.getPropertyValue('-webkit-mask-image'),
+        };
+      });
+      expect(glyph.opacity).toBe('0.35');
+      expect(glyph.mask).toContain(`slot-glyphs/${slot}.svg`);
+    }
+  });
+
+  // The approved mock (f-lit-bis-1440) sets the choices on one row and the race and All sources
+  // on the next; at 1440 the spec tabs, bands, faction and gear fill the first row on their own.
+  test('control bar sets the choices on one row at 1440', async ({ page }) => {
+    await openBis(page, FURY);
+    const bar = page.getByTestId('bis-controls');
+    const topOf = (selector: string) =>
+      bar
+        .locator(selector)
+        .evaluateAll((all) =>
+          all
+            .filter((el) => (el as HTMLElement).offsetParent !== null)
+            .map((el) => Math.round(el.getBoundingClientRect().top)),
+        );
+    const choices = await topOf('.ui-cbar-group > [role="radiogroup"]');
+    expect(choices.length).toBe(4);
+    expect(Math.max(...choices) - Math.min(...choices)).toBeLessThanOrEqual(2);
+    const race = (await page.getByTestId('control-caption-race').boundingBox())!;
+    const sources = (await page.getByTestId('bis-sources-button').boundingBox())!;
+    expect(Math.abs(race.y + race.height / 2 - (sources.y + sources.height / 2))).toBeLessThanOrEqual(2);
+    await expect(page.getByTestId('control-caption-band')).toHaveText('Level');
+    await expect(page.getByTestId('control-caption-preset')).toHaveText('Gear');
+    await expect(page.getByTestId('control-caption-race')).toHaveText(/ · (best, [\d.]+%|[\d.]+% under .+)$/);
+  });
+});
+
+test.describe('the list form at 390', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('tap selects on phone', async ({ page }) => {
+    await openBis(page, `${FURY}&view=slot`);
+    const rows = page.locator('[data-testid^="paperdoll-list-slot-"]');
+    const boxes = await rows.evaluateAll((all) =>
+      all.map((el) => el.getBoundingClientRect().toJSON() as DOMRect),
+    );
+    expect(new Set(boxes.map((box) => Math.round(box.left))).size).toBe(2);
+    for (const box of boxes) expect(box.height).toBeGreaterThanOrEqual(44);
+    const hands = page.getByTestId('paperdoll-list-slot-hands');
+    await hands.tap();
+    await expect(hands).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+test('faction follows the character', async ({ page }) => {
+  await signInWith(page, [
+    {
+      name: 'Grumbles',
+      class: 'Warrior',
+      spec: 'Fury',
+      race: 'Orc',
+      faction: 'horde',
+      level: 60,
+      buildDaysAgo: 0.01,
+      gear: {},
+    },
+  ]);
+  await openBis(page, '/bis/warrior/fury');
+  await expect(page.locator('[data-bis-faction]')).toHaveAttribute('data-bis-faction', 'horde');
+  await expect(page.getByTestId('control-faction-horde')).toHaveAttribute('aria-checked', 'true');
 });

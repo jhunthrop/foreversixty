@@ -32,7 +32,7 @@
      wait hidden in place (the BiS page's pending hold). -->
 <script lang="ts">
   import { COSMETIC_SLOTS, FRAME_SLOTS } from '../../lib/gear/slots';
-  import { iconUrl } from '../../lib/ui/assets';
+  import { iconUrl, slotGlyphUrl } from '../../lib/ui/assets';
   import type { Snippet } from 'svelte';
   import { PAPERDOLL_FRAME } from '../../lib/ui/assets';
   import {
@@ -243,6 +243,14 @@
             data-testid="paperdoll-frame-socket-{slot}"
             ><span class="pdf-icon pdf-socket pdf-dark" data-icon-socket></span></span
           >
+        {:else}
+          <!-- An empty slot: the traced slot glyph at 35% parchment (book spec 4.3). -->
+          <span
+            class="pdf-slot pdf-hollow pdf-glyph"
+            style="{boxStyle(slotBox(slot))};--glyph:url('{slotGlyphUrl(slot)}')"
+            aria-hidden="true"
+            data-testid="paperdoll-frame-empty-{slot}"
+          ></span>
         {/if}
       {/each}
       <span class="pdf-medal" style={boxStyle(MEDALLION_BOX)} data-region={REGION.paperdollMedallion}
@@ -312,7 +320,11 @@
             </button>
           {:else}
             <span class="pdf-item pdf-empty">
-              <span class="pdf-cell"></span>
+              <span
+                class="pdf-cell"
+                class:pdf-glyph={!cell?.socket}
+                style:--glyph={cell?.socket ? undefined : `url('${slotGlyphUrl(slot)}')`}
+              ></span>
               <span class="min-w-0">
                 <span class="pdf-sub">{cell?.label ?? SLOT_DISPLAY_LABELS[slot as Slot]}</span>
                 {#if cell?.socket}<span class="pdf-sub" data-testid="paperdoll-list-socket-{slot}"
@@ -394,6 +406,27 @@
     border-color: var(--color-line);
     background: black;
   }
+  /* The empty slot covers the frame's own painted socket with the dark socket and draws the slot's
+     glyph in parchment at 35%, as the client's empty slot reads (book spec 4.3). */
+  .pdf-glyph {
+    visibility: visible;
+  }
+  .pdf-glyph::before {
+    content: '';
+    position: absolute;
+    inset: 6%;
+    border-radius: var(--radius-icon);
+    background: var(--color-trough);
+    box-shadow: var(--shadow-trough);
+  }
+  .pdf-glyph::after {
+    content: '';
+    position: absolute;
+    inset: 22%;
+    background: var(--color-paper);
+    opacity: 0.35;
+    mask: var(--glyph) center / contain no-repeat;
+  }
   .pdf-covered {
     filter: grayscale(1) brightness(0.55);
     border-color: var(--color-muted-card);
@@ -411,8 +444,7 @@
     border-radius: var(--radius-field);
     box-shadow:
       inset 0 0 0 2px black,
-      0 0 0 1px var(--color-strong),
-      0 0 12px 2px color-mix(in srgb, var(--color-here) 60%, transparent);
+      0 0 0 1px var(--color-strong);
   }
   .pdf-slot:focus-visible::after {
     border-color: var(--color-cream);

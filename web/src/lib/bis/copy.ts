@@ -37,12 +37,15 @@ export const bisCopy = {
   setTitle: 'This set',
   openInSim: 'Open in the sim',
   allWeightsLink: 'All stat weights in the sim',
+  /** What to stack's empty state (book spec 5). */
+  noWeightsYet: 'No weights for this spec yet.',
   asLastLoggedOut: 'As last logged out',
   whoLine: (level: number, raceClass: string | undefined): string =>
     `Level ${level}${raceClass ? ` ${raceClass}` : ''}`,
   offHandCovered: (twoHander: string): string => `${twoHander} is a two-hander: the off hand stays empty.`,
   /** The title bar's meta: "20 to 29", "Pre-raid 60". The faction is the control band's. */
-  frameMeta: (bandLabel: string, preRaid = false): string => `${preRaid ? 'Pre-raid ' : ''}${bandLabel}`,
+  /** The well's runners-up under the slot's tooltip (book spec 4.3). */
+  alternativesTitle: 'Alternatives',
   noDataYet: 'No leveling BiS list yet for this spec.',
   noDataYetBody:
     'The simulator has not ranked this spec’s gear across the level ranges yet. Check back once the nightly ranking run covers it.',
