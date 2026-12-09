@@ -32,6 +32,24 @@ func fit(t *testing.T, kind string, sl Slot) cellText {
 	return ct
 }
 
+func TestEmptySlotNamesALongPick(t *testing.T) {
+	trinket := fit(t, KindChar, fixtureSlot(t, "sheet-char", "trinket2"))
+	if trinket.gold != "Molten Heart of the Mountain" {
+		t.Fatalf("empty trinket gold line = %q, want the pick's bare name", trinket.gold)
+	}
+	// The lead-in moves to the label, so the gold name never reads as the worn item.
+	if got, _ := labelText(trinket); got != "Trinket 2 · Empty · BiS:" {
+		t.Fatalf("empty trinket label = %q", got)
+	}
+	short := Slot{Slot: "trinket2", Empty: true, Gain: "Upgrade available", Pick: "Hand of Justice"}
+	if got := fit(t, KindChar, short).gold; got != CopyBisPick+"Hand of Justice" {
+		t.Fatalf("short pick gold line = %q", got)
+	}
+	if got := fit(t, KindChar, Slot{Slot: "trinket2", Empty: true, Gain: "Upgrade available"}).gold; got != "Upgrade available" {
+		t.Fatalf("no pick gold line = %q", got)
+	}
+}
+
 func TestFitRuleNames(t *testing.T) {
 	gloves := fit(t, KindBis, fixtureSlot(t, "sheet-bis", "hands"))
 	if len(gloves.name) != 1 || gloves.nameStyle.size != nameMaxPx || gloves.name[0] != "Raider Gloves" {

@@ -90,9 +90,10 @@ func orLabel(slot string, candidates ...string) []string {
 }
 
 // fitEmpty is an empty socket's words, muted: "{Slot} · Empty" (/char), "{Slot} · No pick"
-// (/bis) and "Off hand · Two-hand in main hand". A /char slot with an upgrade waiting adds the
-// pick in gold under it ("BiS: Royal Seal of Eldre'Thalas"), or the panel's status when the pick
-// has no name.
+// (/bis) and "Off hand · Two-handed". A /char slot with an upgrade waiting adds the pick in gold
+// under it ("BiS: Royal Seal of Eldre'Thalas"); a pick too long for that moves the lead-in onto
+// the muted label ("Trinket 2 · Empty · BiS:") so the gold name never reads as the worn item; a
+// pick with no name shows the panel's status.
 func (r *renderer) fitEmpty(kind string, sl Slot, w float64) (cellText, error) {
 	status := CopyNone
 	if sl.TwoHandOff {
@@ -100,28 +101,43 @@ func (r *renderer) fitEmpty(kind string, sl Slot, w float64) (cellText, error) {
 	} else if kind == KindChar {
 		status = CopyEmpty
 	}
+	ct := cellText{w: w}
+	label := SlotLabel(sl.Slot) + metaJoin + status
+	if kind == KindChar && sl.Gain != "" && !sl.TwoHandOff {
+		gold, style, leadIn, err := r.emptyPick(sl, w)
+		if err != nil {
+			return cellText{}, err
+		}
+		ct.gold, ct.goldInk, ct.goldStyle = gold, colorGold, style
+		label += leadIn
+	}
 	lead, err := r.faces.text(styleMeta)
 	if err != nil {
 		return cellText{}, err
 	}
-	words := spanWords(lead, colorMuted, SlotLabel(sl.Slot)+metaJoin+status)
+	words := spanWords(lead, colorMuted, label)
 	if sl.TwoHandOff {
 		words = keepLastTogether(words)
 	}
-	ct := cellText{label: wrapWords(words, d(w+fitSlack)), w: w}
-	if kind == KindChar && sl.Gain != "" && !sl.TwoHandOff {
-		ct.gold, ct.goldInk, ct.goldStyle = sl.Gain, colorGold, styleGold
-		if pick := named(CopyBisPick, sl.Pick); pick != "" {
-			fitted, ok, err := r.shrinkToFit(styleGold, pick, w)
-			if err != nil {
-				return cellText{}, err
-			}
-			if ok {
-				ct.gold, ct.goldStyle = pick, fitted
+	ct.label = wrapWords(words, d(w+fitSlack))
+	return ct, nil
+}
+
+// emptyPick is an empty /char slot's gold line and its style, with the lead-in the label takes
+// when the pick only fits bare: "BiS: {pick}", else "{pick}" (lead-in " · BiS:"), else the gain.
+func (r *renderer) emptyPick(sl Slot, w float64) (string, style, string, error) {
+	if sl.Pick != "" {
+		for _, try := range []struct{ line, leadIn string }{
+			{CopyBisPick + sl.Pick, ""},
+			{sl.Pick, metaJoin + strings.TrimSpace(CopyBisPick)},
+		} {
+			fitted, ok, err := r.shrinkToFit(styleGold, try.line, w)
+			if err != nil || ok {
+				return try.line, fitted, try.leadIn, err
 			}
 		}
 	}
-	return ct, nil
+	return sl.Gain, styleGold, "", nil
 }
 
 // named is prefix+name, or "" without a name.
