@@ -40,14 +40,14 @@ import gg.foreversixty.app.designsystem.parityItem
  */
 @Composable
 fun CharacterPortrait(avatarUrl: String?, faction: String?, size: Dp, modifier: Modifier = Modifier, className: String? = null) {
-    val ring = faction?.let(::ringOf) ?: FsColor.muted
+    val ring = faction?.let(::ringOf) ?: FsColor.ledgerInk2
     Box(modifier.size(size)) {
         Box(
             Modifier
                 .fillMaxSize()
                 .border(RING, ring, CircleShape)
                 .clip(CircleShape)
-                .background(FsColor.raised),
+                .background(FsColor.ledgerSurfacePanel),
             contentAlignment = Alignment.Center,
         ) {
             val crest = crestOf(className)
@@ -72,7 +72,7 @@ fun CharacterPortrait(avatarUrl: String?, faction: String?, size: Dp, modifier: 
                 Modifier
                     .align(Alignment.TopEnd)
                     .offset(x = BADGE_OUT_X, y = -BADGE_OUT_Y)
-                    .shadow(1.dp, CircleShape, ambientColor = FsColor.bg, spotColor = FsColor.bg)
+                    .shadow(1.dp, CircleShape, ambientColor = FsColor.ledgerSurfaceCanvas, spotColor = FsColor.ledgerSurfaceCanvas)
                     .parityItem(ParityItemKind.Image),
             ) {
                 FactionMark(faction, badge)
@@ -88,7 +88,7 @@ private fun Stand(crest: Int?, size: Dp) {
         Image(painterResource(crest), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().parityItem(ParityItemKind.Image))
     } else {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.Person, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(size * GLYPH_RATIO))
+            Icon(Icons.Outlined.Person, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(size * GLYPH_RATIO))
         }
     }
 }

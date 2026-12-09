@@ -38,8 +38,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.designsystem.BrandButtonKind
 import gg.foreversixty.app.designsystem.FsColor
-import gg.foreversixty.app.designsystem.borderColor
-import gg.foreversixty.app.designsystem.containerColor
+import gg.foreversixty.app.designsystem.FsFont
+import gg.foreversixty.app.designsystem.labelStyle
+import gg.foreversixty.app.designsystem.ledgerButton
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import gg.foreversixty.app.designsystem.contentColor
 import gg.foreversixty.app.designsystem.FsRadius
 import gg.foreversixty.app.designsystem.FsSize
@@ -83,7 +88,7 @@ fun FlowRow(
     title: String,
     sub: String? = null,
     lead: FlowLead? = null,
-    titleColor: Color = FsColor.strong,
+    titleColor: Color = FsColor.ledgerInk1,
     slim: Boolean = false,
     unread: Boolean = false,
     last: Boolean = false,
@@ -113,7 +118,7 @@ fun FlowRow(
                         Modifier
                             .offset(x = -DOT_INSET, y = -DOT_RISE)
                             .requiredSize(DOT)
-                            .background(FsColor.gold, CircleShape)
+                            .background(FsColor.ledgerMetalGilt, CircleShape)
                             .semantics { contentDescription = unreadLabel },
                     )
                 }
@@ -136,7 +141,7 @@ fun FlowRow(
             }
             if (value != null) {
                 Spacer(Modifier.width(FsSpace.space3))
-                Text(value, style = VALUE, color = FsColor.strong, maxLines = 1)
+                Text(value, style = VALUE, color = FsColor.ledgerInk1, maxLines = 1)
             }
             if (chevron) {
                 Spacer(Modifier.width(FsSpace.space1))
@@ -168,7 +173,7 @@ fun FlowLinkLine(sub: String?, link: FlowSubLink, style: TextStyle, color: Color
 
 private fun subWithLink(sub: String?, label: String) = buildAnnotatedString {
     if (!sub.isNullOrBlank()) append("$sub · ")
-    withStyle(SpanStyle(color = FsColor.gold, fontWeight = FontWeight.SemiBold)) { append(label) }
+    withStyle(SpanStyle(color = FsColor.ledgerMetalGilt, fontWeight = FontWeight.SemiBold)) { append(label) }
 }
 
 @Composable
@@ -179,7 +184,7 @@ private fun LeadImage(lead: FlowLead) {
                 .size(LEAD)
                 .parityItem(ParityItemKind.Image)
                 .clip(RoundedCornerShape(FsRadius.control))
-                .background(FsColor.raised)
+                .background(FsColor.ledgerSurfacePanel)
                 .border(1.dp, FsColor.line, RoundedCornerShape(FsRadius.control)),
         ) { GameIconImage(lead.icon, lead.build, LEAD) }
         is FlowLead.Item -> ItemIcon(lead.look.icon, lead.look.quality, lead.build, LEAD, Modifier.parityItem(ParityItemKind.Image))
@@ -188,12 +193,12 @@ private fun LeadImage(lead: FlowLead) {
             val (mark, color) = when {
                 lead.ok -> CHECK_OK to FsColor.kill
                 lead.miss -> CHECK_MISS to FsColor.wipe
-                else -> CHECK_WARN to FsColor.gold
+                else -> CHECK_WARN to FsColor.ledgerMetalGilt
             }
             // The mark on its filled disc (round 5, mock m-android-raid): green, red or amber, the glyph dark.
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
                 Box(Modifier.size(CHECK).background(color, CircleShape), contentAlignment = Alignment.Center) {
-                    Text(mark, style = CHECK_TEXT, color = FsColor.bg)
+                    Text(mark, style = CHECK_TEXT, color = FsColor.ledgerSurfaceCanvas)
                 }
                 if (lead.icon != null && lead.build != null) {
                     ItemIcon(lead.icon, null, lead.build, FsSize.icon28, Modifier.parityItem(ParityItemKind.Image))
@@ -233,8 +238,8 @@ fun FlowItemRow(
         // From 1.5x a Row's trail moves under its body (spec 3.2), so the name keeps the row's width.
         val gainUnder = LocalDensity.current.fontScale >= LARGE_TEXT_SCALE
         Column(Modifier.weight(1f)) {
-            Text(look.name.orEmpty(), style = FsType.item, color = ItemQuality(look.quality).text)
-            Text(source, style = SUB, color = FsColor.muted)
+            Text(look.name.orEmpty(), style = ITEM_NAME, color = ItemQuality(look.quality).text)
+            Text(source, style = SUB, color = FsColor.ledgerInk2)
             if (gain != null && gainUnder) ItemGain(gain, unit, gainNote, Alignment.Start)
         }
         if (gain != null && !gainUnder) {
@@ -244,26 +249,29 @@ fun FlowItemRow(
     }
 }
 
+/** An item's name on the ledger: the title face at the item size, in its quality colour (board android-1). */
+private val ITEM_NAME = FsType.item.copy(fontFamily = FsFont.title, fontWeight = FontWeight.Normal)
+
 /** The gain and its basis under it (the item sheet's `over your worn`). */
 @Composable
 private fun ItemGain(gain: String, unit: String?, note: String?, align: Alignment.Horizontal) {
     Column(horizontalAlignment = align) {
-        Text(gainText(gain, unit), style = FsType.figureSm, color = FsColor.strong)
-        if (note != null) Text(note, style = SUB, color = FsColor.muted)
+        Text(gainText(gain, unit), style = FsType.figureSm, color = if (gain.startsWith('+')) FsColor.ledgerUp else FsColor.ledgerInk1)
+        if (note != null) Text(note, style = SUB, color = FsColor.ledgerInk2)
     }
 }
 
 private fun gainText(gain: String, unit: String?) = buildAnnotatedString {
     append(gain)
     if (!unit.isNullOrEmpty()) {
-        withStyle(FsType.figureUnit.toSpanStyle().copy(fontWeight = FontWeight.SemiBold, color = FsColor.muted)) { append(" $unit") }
+        withStyle(FsType.figureUnit.toSpanStyle().copy(fontWeight = FontWeight.SemiBold, color = FsColor.ledgerInk2)) { append(" $unit") }
     }
 }
 
 /**
- * The flows' button (`.btn`): 36 tall small, 44 otherwise, in the site's and iOS's colours (round 5
- * row 5): [primary] the flat teal with the teal edge (the selected answer among the raid's four,
- * Accept), else the secondary blue with the blue edge (Preview mention, Decline), white labels.
+ * The flows' button (ledger.css `.btn`, 34 tall small, 42 otherwise): [primary] the oxblood enamel
+ * (Accept), else the gilt bronze (Preview mention, Decline); [selectedState] marks a pressed toggle
+ * for TalkBack. The metal is the design system's [ledgerButton].
  */
 @Composable
 fun FlowButton(
@@ -274,28 +282,27 @@ fun FlowButton(
     small: Boolean = true,
     selectedState: Boolean? = null,
 ) {
-    val shape = RoundedCornerShape(FsRadius.control)
     val kind = if (primary) BrandButtonKind.Primary else BrandButtonKind.Secondary
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
     Box(
         modifier
             .heightIn(min = if (small) SMALL_BUTTON else BUTTON)
             .parityItem(ParityItemKind.Button)
-            .clip(shape)
-            .background(containerColor(kind) ?: Color.Transparent, shape)
-            .border(1.dp, borderColor(kind), shape)
-            .clickable(role = Role.Button, onClick = onClick)
+            .ledgerButton(kind, pressed)
+            .clickable(interaction, indication = null, role = Role.Button, onClick = onClick)
             .then(selectedState?.let { on -> Modifier.semantics { selected = on } } ?: Modifier)
             .padding(horizontal = BUTTON_PAD),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = BUTTON_TEXT, color = contentColor(kind), maxLines = 1)
+        Text(label, style = labelStyle(kind).merge(BUTTON_TEXT), color = contentColor(kind), maxLines = 1)
     }
 }
 
 /**
- * A choice chip (round 5, spec Mobile): the rule's outline, the selected one filled in the teal edge as a
- * selected segment is. Late's minutes (48 tall) and Activity's filters ([minHeight] 36, 48 to the touch).
- * Not [enabled] it takes [FlowSegmented]'s quiet colours.
+ * A choice chip (the mocks' `.chip-f`): the inset tray at rest, the raised leather face when [on],
+ * as the segmented control's selected segment. Late's minutes (48 tall) and Activity's filters
+ * ([minHeight] 36, 48 to the touch). Not [enabled] it takes [FlowSegmented]'s quiet colours.
  */
 @Composable
 fun FlowChip(
@@ -307,21 +314,21 @@ fun FlowChip(
     role: Role = Role.Button,
     enabled: Boolean = true,
 ) {
-    val shape = RoundedCornerShape(CHIP_RADIUS)
+    val shape = RoundedCornerShape(percent = 50)
     val colors = ChoiceColors.of(enabled)
     Box(
         modifier
             .heightIn(min = minHeight)
             .parityItem(ParityItemKind.Button)
             .clip(shape)
-            .background(if (on) colors.selected else Color.Transparent, shape)
+            .background(if (on) colors.selectedBrush else colors.trayBrush, shape)
             .border(1.dp, if (on) colors.selectedEdge else colors.edge, shape)
             .clickable(enabled = enabled, role = role, onClick = onClick)
             .semantics { selected = on }
             .padding(horizontal = FsSpace.space4),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = ScaledType.segment, color = colors.text, maxLines = 1)
+        Text(label, style = ScaledType.segment, color = if (on) colors.selectedText else colors.text, maxLines = 1)
     }
 }
 
@@ -344,7 +351,7 @@ fun FlowWideButton(label: String, primary: Boolean, onClick: () -> Unit) {
 /** An inline link (`.link`, 15/24 semibold gold): `Open raid night ›`, `Where to get it`. */
 @Composable
 fun FlowLink(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Text(text, style = FsType.bodyStrong, color = FsColor.gold, modifier = modifier.clickable(role = Role.Button, onClick = onClick))
+    Text(text, style = FsType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = modifier.clickable(role = Role.Button, onClick = onClick))
 }
 
 /** The small chip's height (Activity's filters, Home's Late minutes); Compose takes the tap 48 tall. */
@@ -357,7 +364,6 @@ private val VALUE = FsType.bodyStrong.copy(fontFeatureSettings = "tnum")
 val SUB = FsType.rowSub
 
 private val LEAD = 40.dp
-private val CHIP_RADIUS = 8.dp
 private val CHECK = 22.dp
 private const val CHECK_OK = "\u2713"
 private const val CHECK_MISS = "\u00d7"

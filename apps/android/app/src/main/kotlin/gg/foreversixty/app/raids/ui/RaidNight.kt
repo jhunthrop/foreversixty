@@ -90,7 +90,7 @@ private fun NightContent(night: RaidNightSummary, clock: RaidClock, openReport: 
     Text(
         stringResource(R.string.night_meta, night.zoneName, clock.weekday(startsAt), clock.dayMonth(startsAt), night.guildName),
         style = ScaledType.meta,
-        color = FsColor.mutedGround,
+        color = FsColor.ledgerInk2,
     )
     val figures = @Composable {
         // Before the log (phase before or live) the figures are null and stay off the card.
@@ -104,7 +104,7 @@ private fun NightContent(night: RaidNightSummary, clock: RaidClock, openReport: 
             Text(
                 stringResource(R.string.raids_who, night.character.specName, stringResource(roleLabel(night.character.role))),
                 style = ScaledType.meta,
-                color = FsColor.muted,
+                color = FsColor.ledgerInk2,
             )
         }
     }
@@ -127,8 +127,8 @@ private fun NightContent(night: RaidNightSummary, clock: RaidClock, openReport: 
             notes.forEachIndexed { index, note ->
                 if (index > 0) Divider()
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(14.dp)) {
-                    Text("${index + 1}", style = ScaledType.tabular, color = FsColor.gold)
-                    Text(note, style = ScaledType.body, color = FsColor.text)
+                    Text("${index + 1}", style = ScaledType.tabular, color = FsColor.ledgerMetalGilt)
+                    Text(note, style = ScaledType.body, color = FsColor.ledgerInk1)
                 }
             }
         }
@@ -150,8 +150,8 @@ private fun Divider() = HorizontalDivider(color = FsColor.lineSoft)
 @Composable
 private fun Figure(value: Int, words: String) {
     Column(Modifier.clearAndSetSemantics { contentDescription = words }) {
-        Text("$value", style = ScaledType.stat, color = FsColor.strong)
-        Text(words.removePrefix("$value ").trim(), style = ScaledType.meta, color = FsColor.muted)
+        Text("$value", style = ScaledType.stat, color = FsColor.ledgerInk1)
+        Text(words.removePrefix("$value ").trim(), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -175,9 +175,9 @@ private fun LootRow(loot: RaidNightLoot) {
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(loot.name, style = ScaledType.bodyStrong, color = ItemQuality(loot.quality).text)
-            Text(stringResource(R.string.night_lootLine, loot.slot, loot.boss, loot.awardedBy), style = ScaledType.meta, color = FsColor.muted)
+            Text(stringResource(R.string.night_lootLine, loot.slot, loot.boss, loot.awardedBy), style = ScaledType.meta, color = FsColor.ledgerInk2)
             loot.replaces?.let {
-                Text(stringResource(R.string.home_upgrades_replaces, it.name, it.itemLevel), style = ScaledType.meta, color = FsColor.muted)
+                Text(stringResource(R.string.home_upgrades_replaces, it.name, it.itemLevel), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
         }
     }
@@ -187,11 +187,11 @@ private fun LootRow(loot: RaidNightLoot) {
 private fun BestRow(best: RaidNightBest) {
     Row(Modifier.fillMaxWidth().padding(14.dp).semantics(mergeDescendants = true) {}) {
         Column(Modifier.weight(1f)) {
-            Text(best.boss, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(stringResource(R.string.night_bestLine, killTime(best.killMs)), style = ScaledType.meta, color = FsColor.muted)
+            Text(best.boss, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(stringResource(R.string.night_bestLine, killTime(best.killMs)), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
         Column(horizontalAlignment = Alignment.End) {
-            Text(stringResource(R.string.raids_night_dps, String.format(Locale.US, "%.1f", best.dps)), style = ScaledType.tabular, color = FsColor.strong)
+            Text(stringResource(R.string.raids_night_dps, String.format(Locale.US, "%.1f", best.dps)), style = ScaledType.tabular, color = FsColor.ledgerInk1)
             best.percentile?.let { Text(stringResource(R.string.night_percentile, ordinal(it)), style = ScaledType.meta, color = GameColors.parse(it)) }
         }
     }

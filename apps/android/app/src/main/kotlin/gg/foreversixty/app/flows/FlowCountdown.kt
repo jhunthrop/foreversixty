@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.designsystem.FsColor
+import gg.foreversixty.app.designsystem.Meter
 import gg.foreversixty.app.designsystem.FsSpace
 import gg.foreversixty.app.designsystem.FsType
 
@@ -48,9 +49,9 @@ fun FlowCountdown(eyebrow: String, clock: List<ClockPart>, clockLabel: String, l
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(FsColor.raised)
+            .background(FsColor.ledgerSurfacePanel)
             .drawBehind {
-                drawRect(Brush.radialGradient(listOf(FsColor.gold.copy(alpha = GLOW), Color.Transparent), center = Offset(size.width, 0f), radius = GLOW_RADIUS.toPx()))
+                drawRect(Brush.radialGradient(listOf(FsColor.ledgerMetalGilt.copy(alpha = GLOW), Color.Transparent), center = Offset(size.width, 0f), radius = GLOW_RADIUS.toPx()))
             }
             .border(1.dp, FsColor.line, shape)
             .padding(horizontal = FsSpace.space6, vertical = FsSpace.space5),
@@ -60,15 +61,15 @@ fun FlowCountdown(eyebrow: String, clock: List<ClockPart>, clockLabel: String, l
                 Box(Modifier.size(LIVE_DOT).background(FsColor.kill, CircleShape))
                 Spacer(Modifier.width(FsSpace.space2))
             }
-            Text(eyebrow, style = EYEBROW, color = FsColor.muted)
+            Text(eyebrow, style = EYEBROW, color = FsColor.ledgerInk2)
         }
         Column(Modifier.padding(top = EYEBROW_GAP)) {
             if (clock.isNotEmpty()) {
                 Row(Modifier.semantics(mergeDescendants = true) {}.clearAndSetSemantics { contentDescription = clockLabel }, horizontalArrangement = Arrangement.spacedBy(CLOCK_GAP)) {
                     clock.forEach { part ->
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(part.value, style = CLOCK, color = FsColor.strong, modifier = Modifier.lineBox(CLOCK.lineHeight))
-                            Text(part.unit, style = UNIT, color = FsColor.muted)
+                            Text(part.value, style = CLOCK, color = FsColor.ledgerInk1, modifier = Modifier.lineBox(CLOCK.lineHeight))
+                            Text(part.unit, style = UNIT, color = FsColor.ledgerInk2)
                         }
                     }
                 }
@@ -112,13 +113,12 @@ private fun TallyRole(item: TallyItem, modifier: Modifier) {
     val want = item.want ?: item.have
     Column(modifier.semantics(mergeDescendants = true) {}) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(item.label, style = FsType.item, color = FsColor.strong, modifier = Modifier.weight(1f), maxLines = 1)
+            Text(item.label, style = FsType.item, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f), maxLines = 1)
             Text("${item.have}/$want", style = FsType.item, color = tone)
         }
         val share = if (want > 0) (item.have.toFloat() / want).coerceIn(0f, 1f) else 1f
-        Box(Modifier.padding(top = METER_GAP).fillMaxWidth().height(METER).clip(RoundedCornerShape(METER_RADIUS)).background(FsColor.lineSoft)) {
-            Box(Modifier.fillMaxWidth(share).height(METER).clip(RoundedCornerShape(METER_RADIUS)).background(if (item.tone == TallyTone.Met) FsColor.kill else FsColor.gold))
-        }
+        // Board android-2: every role's meter is gilt in its sunk well; the count carries the tone.
+        Meter(share, Modifier.padding(top = METER_GAP).fillMaxWidth())
     }
 }
 
@@ -126,9 +126,7 @@ private val PANEL_RADIUS = 8.dp
 private val LIVE_DOT = 8.dp
 private val EYEBROW_GAP = 10.dp
 private val CLOCK_GAP = 14.dp
-private val METER = 8.dp
 private val METER_GAP = 6.dp
-private val METER_RADIUS = 3.dp
 private const val GLOW = 0.1f
 private val GLOW_RADIUS = 300.dp
 private const val STACK_SCALE = 1.3f

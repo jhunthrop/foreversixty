@@ -147,7 +147,7 @@ private fun Loaded(board: Board, filters: RankingsFilters, state: RankingsScreen
     FilterLine(filters, state, copy, actions)
     if (board.rows.isEmpty()) {
         Text(
-            stringResource(R.string.rank_empty), style = ScaledType.body, color = FsColor.text,
+            stringResource(R.string.rank_empty), style = ScaledType.body, color = FsColor.ledgerInk1,
             modifier = Modifier.fillMaxWidth().quietCard().padding(16.dp),
         )
         return
@@ -155,7 +155,7 @@ private fun Loaded(board: Board, filters: RankingsFilters, state: RankingsScreen
     val own = Rankings.placement(board.rows, board.characterRank)
     if (own is OwnRow.InPlace) {
         Text(
-            copy.jump(own.rank), style = ScaledType.bodyStrong, color = FsColor.gold,
+            copy.jump(own.rank), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt,
             modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = actions.jump).padding(vertical = 12.dp),
         )
     }
@@ -187,8 +187,8 @@ private fun AnswerCard(board: Board, filters: RankingsFilters, state: RankingsSc
         Label12(stringResource(R.string.rank_label))
         val placed = board.characterRank
         if (placed == null) {
-            Text(copy.unranked(filters, state.encounterNames), style = ScaledType.lead, color = FsColor.strong)
-            Text(stringResource(R.string.rank_noneMeta), style = ScaledType.meta, color = FsColor.muted)
+            Text(copy.unranked(filters, state.encounterNames), style = ScaledType.lead, color = FsColor.ledgerInk1)
+            Text(stringResource(R.string.rank_noneMeta), style = ScaledType.meta, color = FsColor.ledgerInk2)
             return@Column
         }
         val unit = copy.answerUnit(board.total, filters.cohort, board.deduped)
@@ -196,20 +196,20 @@ private fun AnswerCard(board: Board, filters: RankingsFilters, state: RankingsSc
         val tier = parseColor(Rankings.rankTier(placed.rank, board.total))
         if (isLargeText()) {
             Text(ordinal, style = ScaledType.stat, color = tier)
-            Text(unit, style = ScaledType.body, color = FsColor.text)
+            Text(unit, style = ScaledType.body, color = FsColor.ledgerInk1)
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(ordinal, style = ScaledType.stat, color = tier, modifier = Modifier.alignByBaseline())
-                Text(unit, style = ScaledType.body, color = FsColor.text, modifier = Modifier.alignByBaseline())
+                Text(unit, style = ScaledType.body, color = FsColor.ledgerInk1, modifier = Modifier.alignByBaseline())
             }
         }
         val meta = copy.answerMeta(placed.row, filters, state.encounterNames)
         Text(
             buildAnnotatedString {
-                withStyle(SpanStyle(color = FsColor.gold, fontWeight = FontWeight.SemiBold)) { append(meta.name) }
+                withStyle(SpanStyle(color = FsColor.ledgerMetalGilt, fontWeight = FontWeight.SemiBold)) { append(meta.name) }
                 append(meta.text.removePrefix(meta.name))
             },
-            style = ScaledType.meta, color = FsColor.muted,
+            style = ScaledType.meta, color = FsColor.ledgerInk2,
         )
     }
 }
@@ -223,11 +223,11 @@ private fun FilterLine(filters: RankingsFilters, state: RankingsScreenState, cop
             if (!state.viewer.signedIn) {
                 val pick = filters.cohort?.let(copy::cohortName)?.ifEmpty { null } ?: stringResource(R.string.rank_chooseSpec)
                 Text(
-                    pick, style = ScaledType.bodyStrong, color = FsColor.gold,
+                    pick, style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt,
                     modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = actions.chooseSpec).padding(vertical = 12.dp),
                 )
             }
-            Text(line, style = ScaledType.body, color = FsColor.text)
+            Text(line, style = ScaledType.body, color = FsColor.ledgerInk1)
         }
     }
     val button = @Composable {
@@ -271,8 +271,8 @@ private fun RankRow(
     val label = copy.rowLabel(row, total, filters.measure, yours)
     val menuActions = rowActions(row, state, actions)
     val ground = if (own) {
-        Modifier.background(FsColor.cardTop).drawBehind {
-            drawLine(FsColor.gold, Offset(0f, 0f), Offset(0f, size.height), (RankingsLayout.goldEdge * 2).toPx())
+        Modifier.background(FsColor.ledgerSurfacePanel).drawBehind {
+            drawLine(FsColor.ledgerMetalGilt, Offset(0f, 0f), Offset(0f, size.height), (RankingsLayout.goldEdge * 2).toPx())
         }
     } else {
         Modifier
@@ -298,13 +298,13 @@ private fun RankRow(
             if (isLargeText()) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Name(row, yours)
-                    Text(copy.rowMeta(row, now), style = ScaledType.meta, color = FsColor.muted)
+                    Text(copy.rowMeta(row, now), style = ScaledType.meta, color = FsColor.ledgerInk2)
                     Value(row, filters, copy, Alignment.Start)
                 }
             } else {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Name(row, yours)
-                    Text(copy.rowMeta(row, now), style = ScaledType.meta, color = FsColor.muted)
+                    Text(copy.rowMeta(row, now), style = ScaledType.meta, color = FsColor.ledgerInk2)
                 }
                 Value(row, filters, copy, Alignment.End)
             }
@@ -318,15 +318,15 @@ private fun RankRow(
 private fun Name(row: RankingRow, yours: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(row.player.name, style = ScaledType.bodyStrong, color = classColor(row.player.className))
-        if (yours) Tag(stringResource(R.string.rank_you), FsColor.gold)
+        if (yours) Tag(stringResource(R.string.rank_you), FsColor.ledgerMetalGilt)
     }
 }
 
 @Composable
 private fun Value(row: RankingRow, filters: RankingsFilters, copy: RankingsCopy, align: Alignment.Horizontal) {
     Column(horizontalAlignment = align) {
-        Text(Rankings.valueText(row, filters.measure), style = ScaledType.tabular.copy(fontSize = 17.sp), color = FsColor.strong)
-        Text(copy.unit(filters.measure), style = FsType.label, color = FsColor.muted)
+        Text(Rankings.valueText(row, filters.measure), style = ScaledType.tabular.copy(fontSize = 17.sp), color = FsColor.ledgerInk1)
+        Text(copy.unit(filters.measure), style = FsType.label, color = FsColor.ledgerInk2)
     }
 }
 
@@ -354,12 +354,12 @@ private class RowAction(val name: String, val icon: Painter, val run: () -> Unit
 private fun RowMenu(expanded: Boolean, items: List<RowAction>, close: () -> Unit) {
     DropdownMenu(
         expanded = expanded, onDismissRequest = close, offset = MENU_OFFSET,
-        containerColor = FsColor.cardTop, border = BorderStroke(1.dp, FsColor.line),
+        containerColor = FsColor.ledgerSurfacePanel, border = BorderStroke(1.dp, FsColor.line),
     ) {
         items.forEach { item ->
             DropdownMenuItem(
-                text = { Text(item.name, style = ScaledType.body, color = FsColor.strong) },
-                leadingIcon = { Icon(item.icon, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(20.dp)) },
+                text = { Text(item.name, style = ScaledType.body, color = FsColor.ledgerInk1) },
+                leadingIcon = { Icon(item.icon, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(20.dp)) },
                 onClick = { close(); item.run() },
             )
         }
@@ -378,7 +378,7 @@ private fun Footer(board: Board, pageFailed: Boolean, actions: RankingsActions) 
             LaunchedEffect(board.page) { actions.loadMore() }
             val loading = stringResource(R.string.rank_loadingMore)
             Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).clearAndSetSemantics { contentDescription = loading }, contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = FsColor.gold, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                CircularProgressIndicator(color = FsColor.ledgerMetalGilt, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
             }
         }
     }

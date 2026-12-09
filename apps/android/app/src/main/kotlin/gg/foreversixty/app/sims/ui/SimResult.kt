@@ -93,10 +93,10 @@ private fun Loaded(model: SimResultModel, looks: Map<Int, SimGearLook>, build: S
                     withStyle(SpanStyle(color = classColor(model.classSlug))) { append(model.className) }
                     model.level?.let { append(" · " + res.getString(R.string.sims_level, it)) }
                 },
-                style = ScaledType.meta, color = FsColor.text, modifier = Modifier.padding(top = 4.dp),
+                style = ScaledType.meta, color = FsColor.ledgerInk1, modifier = Modifier.padding(top = 4.dp),
             )
             Answer(model.answer)
-            Text(model.errorLine, style = ScaledType.tabularMeta, color = FsColor.muted, modifier = Modifier.padding(top = 4.dp))
+            Text(model.errorLine, style = ScaledType.tabularMeta, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = 4.dp))
         }
         if (model.gear.isNotEmpty()) Gear(model, looks, build, openItem)
         Row(
@@ -104,8 +104,8 @@ private fun Loaded(model: SimResultModel, looks: Map<Int, SimGearLook>, build: S
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(stringResource(R.string.sims_breakdown), style = ScaledType.bodyStrong, color = FsColor.gold, modifier = Modifier.weight(1f, fill = false))
-            Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(16.dp))
+            Text(stringResource(R.string.sims_breakdown), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f, fill = false))
+            Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -121,10 +121,10 @@ private fun Answer(answer: SimResultModel.Answer) {
                 itemVerticalAlignment = Alignment.Bottom,
             ) {
                 // A Figure: tabular Open Sans with its unit (spec 3.4), never the display face.
-                Text(answer.value, style = FsType.figureXl, color = FsColor.strong)
-                Text(stringResource(R.string.bis_unit_dps), style = ScaledType.bodyStrong, color = FsColor.muted, modifier = Modifier.padding(bottom = 6.dp))
+                Text(answer.value, style = FsType.figureXl, color = FsColor.ledgerInk1)
+                Text(stringResource(R.string.bis_unit_dps), style = ScaledType.bodyStrong, color = FsColor.ledgerInk2, modifier = Modifier.padding(bottom = 6.dp))
             }
-            is SimResultModel.Answer.Sentence -> Text(answer.text, style = FsType.itemLg, color = FsColor.strong)
+            is SimResultModel.Answer.Sentence -> Text(answer.text, style = FsType.itemLg, color = FsColor.ledgerInk1)
         }
     }
 }
@@ -165,7 +165,7 @@ private val CornerShape = GenericShape { size, _ ->
 /** The 12 dp gold corner on a slot the result changes. */
 @Composable
 private fun ChangedCorner(modifier: Modifier) {
-    Box(modifier.size(12.dp).background(FsColor.gold, CornerShape))
+    Box(modifier.size(12.dp).background(FsColor.ledgerMetalGilt, CornerShape))
 }
 
 @Composable

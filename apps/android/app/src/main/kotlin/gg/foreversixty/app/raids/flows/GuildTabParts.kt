@@ -1,5 +1,7 @@
 package gg.foreversixty.app.raids.flows
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import gg.foreversixty.app.raids.ui.LocalRaidIconBuild
 import gg.foreversixty.app.items.ItemQuality
 import gg.foreversixty.app.designsystem.GameColors
@@ -62,18 +64,15 @@ data class GuildTabActions(
 /** The guild head: the crest (the faction mark, a guild with none), the name and its line; below 60 the level spread. */
 @Composable
 fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?) {
+    // Board android-2: the guild's name as the page title on the canvas, its crest and line under it.
     FlowBlock(ParityRegion.section(stringResource(R.string.tab_guild)), top = 0.dp) {
-        FlowPanel {
-            Row(Modifier.padding(vertical = FsSpace.space2), verticalAlignment = Alignment.Top) {
-                GuildCrestMark(head.faction)
-                Spacer(Modifier.width(FsSpace.space3))
-                Column {
-                    Text(head.name, style = ScaledType.sectionTitle, color = FsColor.cream)
-                    Text(head.line, style = FsType.small, color = FsColor.muted)
-                }
-            }
-            if (spread != null) SpreadFigures(spread)
+        Text(head.name.uppercase(), style = ScaledType.title, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+        Row(Modifier.padding(top = FsSpace.space1), verticalAlignment = Alignment.CenterVertically) {
+            GuildCrestMark(head.faction)
+            Spacer(Modifier.width(FsSpace.space2))
+            Text(head.line, style = FsType.small, color = FsColor.ledgerInk2)
         }
+        if (spread != null) FlowPanel(Modifier.padding(top = FsSpace.space3)) { SpreadFigures(spread) }
     }
 }
 
@@ -81,14 +80,14 @@ fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?) {
 private fun SpreadFigures(spread: GuildSpread) {
     HorizontalDivider(color = FsColor.line)
     Row(Modifier.fillMaxWidth().padding(vertical = FsSpace.space2)) {
-        Figure(spread.atCap.toString(), stringResource(R.string.guild_tab_atCap, GuildTabPresenter.MAX_LEVEL), FsColor.strong, Modifier.weight(1f))
+        Figure(spread.atCap.toString(), stringResource(R.string.guild_tab_atCap, GuildTabPresenter.MAX_LEVEL), FsColor.ledgerInk1, Modifier.weight(1f))
         Figure(
             spread.close.toString(),
             stringResource(R.string.guild_tab_closeRange, GuildTabPresenter.CLOSE_FROM, GuildTabPresenter.MAX_LEVEL - 1),
-            FsColor.strong,
+            FsColor.ledgerInk1,
             Modifier.weight(1f),
         )
-        Figure(spread.third.toString(), spread.thirdLabel, if (spread.own) FsColor.gold else FsColor.strong, Modifier.weight(1f))
+        Figure(spread.third.toString(), spread.thirdLabel, if (spread.own) FsColor.ledgerMetalGilt else FsColor.ledgerInk1, Modifier.weight(1f))
     }
 }
 
@@ -96,7 +95,7 @@ private fun SpreadFigures(spread: GuildSpread) {
 private fun Figure(value: String, label: String, color: Color, modifier: Modifier) {
     Column(modifier) {
         Text(value, style = FsType.itemLg.copy(fontFeatureSettings = "tnum"), color = color)
-        Text(label, style = FsType.small, color = FsColor.muted)
+        Text(label, style = FsType.small, color = FsColor.ledgerInk2)
     }
 }
 
@@ -108,7 +107,7 @@ private fun GuildCrestMark(faction: String?) {
             .size(CREST)
             .parityItem(ParityItemKind.Image)
             .clip(CircleShape)
-            .background(FsColor.raised)
+            .background(FsColor.ledgerSurfacePanel)
             .border(CREST_RING, GameColors.faction(faction.orEmpty()).copy(alpha = RING_ALPHA), CircleShape),
         contentAlignment = Alignment.Center,
     ) { FactionMark(faction.orEmpty(), CREST * MARK_SHARE) }
@@ -151,7 +150,7 @@ fun GuildRosterSection(sections: GuildTabSections, onRoster: () -> Unit) {
 
 @Composable
 private fun GroupLabel(text: String) {
-    Text(text, style = FsType.small.copy(fontWeight = FontWeight.SemiBold), color = FsColor.muted, modifier = Modifier.padding(top = FsSpace.space2))
+    Text(text, style = FsType.small.copy(fontWeight = FontWeight.SemiBold), color = FsColor.ledgerInk2, modifier = Modifier.padding(top = FsSpace.space2))
 }
 
 @Composable
@@ -211,7 +210,7 @@ fun GuildLootSection(night: GuildLootNight?, loot: String?, onLoot: () -> Unit) 
                             append(notAwarded)
                         } else {
                             // Yours in gold (the web's Tag tone), anyone else's in class colour.
-                            withStyle(SpanStyle(color = if (drop.yours) FsColor.gold else classColor(drop.winnerClass))) { append(winner) }
+                            withStyle(SpanStyle(color = if (drop.yours) FsColor.ledgerMetalGilt else classColor(drop.winnerClass))) { append(winner) }
                         }
                     },
                     last = index == night.drops.lastIndex,
@@ -254,13 +253,13 @@ fun AssignmentsSection(encounters: List<AssignmentEncounterLine>, onPlanner: () 
         top = 0.dp, panel = PanelFrame.None,
     ) {
         Column(Modifier.testTag("guild-assignments")) {
-            if (encounters.isEmpty()) FlowNote(stringResource(R.string.shared_assign_nothingYet), Modifier.padding(vertical = FsSpace.space2), FsColor.text)
+            if (encounters.isEmpty()) FlowNote(stringResource(R.string.shared_assign_nothingYet), Modifier.padding(vertical = FsSpace.space2), FsColor.ledgerInk1)
             encounters.forEach { encounter ->
                 GroupLabel(encounter.title)
                 encounter.slots.forEach { slot ->
                     FlowRow(
                         title = slot.label,
-                        titleColor = if (slot.names.isEmpty()) FsColor.muted else FsColor.strong,
+                        titleColor = if (slot.names.isEmpty()) FsColor.ledgerInk2 else FsColor.ledgerInk1,
                         styledSub = if (slot.names.isEmpty()) null else names(slot.names),
                         value = slot.filled,
                     )
@@ -273,8 +272,8 @@ fun AssignmentsSection(encounters: List<AssignmentEncounterLine>, onPlanner: () 
 /** A slot's names: the viewer's own in gold, the rest muted (the web planner's Tag tones). */
 private fun names(names: List<RaidAssignedName>) = buildAnnotatedString {
     names.forEachIndexed { index, name ->
-        if (index > 0) withStyle(SpanStyle(color = FsColor.muted)) { append(", ") }
-        withStyle(SpanStyle(color = if (name.own) FsColor.gold else FsColor.muted)) { append(name.name) }
+        if (index > 0) withStyle(SpanStyle(color = FsColor.ledgerInk2)) { append(", ") }
+        withStyle(SpanStyle(color = if (name.own) FsColor.ledgerMetalGilt else FsColor.ledgerInk2)) { append(name.name) }
     }
 }
 

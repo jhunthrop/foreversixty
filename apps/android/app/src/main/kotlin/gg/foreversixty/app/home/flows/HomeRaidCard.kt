@@ -47,10 +47,10 @@ import gg.foreversixty.app.flows.lineBox
 @Composable
 fun HomeRaidCard(raid: RaidCardModel, actions: HomeActions) {
     LeadPanel {
-        Text(raid.zone, style = HOME_CARD_TITLE, color = FsColor.cream, modifier = Modifier.semantics { heading() })
-        Text(raid.place, style = FsType.small, color = FsColor.text)
+        Text(raid.zone, style = HOME_CARD_TITLE, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+        Text(raid.place, style = FsType.small, color = FsColor.ledgerInk1)
         Clock(raid.clock, raid.clockLabel, Modifier.padding(top = FsSpace.space2))
-        raid.me?.let { Text(it, style = FsType.small, color = FsColor.text, modifier = Modifier.padding(top = FsSpace.space3)) }
+        raid.me?.let { Text(it, style = FsType.small, color = FsColor.ledgerInk1, modifier = Modifier.padding(top = FsSpace.space3)) }
         RaidAnswers(raid, actions, Modifier.padding(top = FsSpace.space2), LateChipsStyle.Asked)
         // Row 2: the meters against a target, else the plain counts (`Healers 6`), never nothing.
         val tallyTop = Modifier.padding(top = TALLY_TOP)
@@ -70,13 +70,13 @@ fun HomeRaidLive(live: RaidLiveModel, actions: HomeActions) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(LIVE_DOT).background(FsColor.kill, CircleShape))
             Spacer(Modifier.width(FsSpace.space2))
-            Text(live.eyebrow, style = FsType.bodyStrong, color = FsColor.strong)
+            Text(live.eyebrow, style = FsType.bodyStrong, color = FsColor.ledgerInk1)
         }
-        FlowNote(live.line, Modifier.padding(top = FsSpace.space2), color = FsColor.text)
+        FlowNote(live.line, Modifier.padding(top = FsSpace.space2), color = FsColor.ledgerInk1)
         Text(
             stringResource(R.string.home_live_open),
             style = FsType.bodyStrong,
-            color = FsColor.gold,
+            color = FsColor.ledgerMetalGilt,
             modifier = Modifier.padding(top = FsSpace.space2).clickable(role = Role.Button) { actions.onRaidNight(live.raidId) },
         )
     }
@@ -101,14 +101,14 @@ private fun Clock(parts: List<ClockPart>, label: String, modifier: Modifier) {
     ) {
         parts.forEach { part ->
             Column {
-                Text(part.value, style = CLOCK, color = FsColor.strong, modifier = Modifier.lineBox(CLOCK.lineHeight))
-                Text(part.unit, style = UNIT, color = FsColor.muted)
+                Text(part.value, style = CLOCK, color = FsColor.ledgerInk1, modifier = Modifier.lineBox(CLOCK.lineHeight))
+                Text(part.unit, style = UNIT, color = FsColor.ledgerInk2)
             }
         }
     }
 }
 
-private val CARD_PAD = 18.dp
+private val CARD_PAD = 24.dp
 private val TALLY_TOP = 14.dp
 private val CLOCK_GAP = 18.dp
 private val LIVE_DOT = 8.dp

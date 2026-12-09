@@ -44,7 +44,7 @@ fun RootSearchBar(onSearch: (() -> Unit)?, selector: @Composable () -> Unit) {
 @Composable
 fun SearchButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) {
-        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search_button), tint = FsColor.text)
+        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search_button), tint = FsColor.ledgerMetalGilt)
     }
 }
 
@@ -55,7 +55,7 @@ fun TalentSearchSheet(model: TalentSheetModel, build: String, onPlanner: () -> U
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = FsColor.raised,
+        containerColor = FsColor.ledgerSurfacePanel,
     ) {
         TalentSearchContent(model, build, onPlanner)
     }

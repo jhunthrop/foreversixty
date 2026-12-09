@@ -130,7 +130,7 @@ fun BisContent(
                         }
                     }
                 }
-                is BisPhase.NoList -> item { StateNotice(stringResource(R.string.home_answer_noList), FsColor.mutedGround, onTryAgain = null) }
+                is BisPhase.NoList -> item { StateNotice(stringResource(R.string.home_answer_noList), FsColor.ledgerInk2, onTryAgain = null) }
                 BisPhase.NotCached -> item { LoadError(stringResource(R.string.bis_notCached), stringResource(R.string.common_tryAgain), onTryAgain, Modifier.padding(top = 10.dp)) }
                 BisPhase.Failed -> item { LoadError(stringResource(R.string.bis_failed), stringResource(R.string.common_tryAgain), onTryAgain, Modifier.padding(top = 10.dp)) }
             }
@@ -161,7 +161,7 @@ private fun BandHead(context: BisContext, catalog: SpecCatalog, build: String, o
             spec?.let { SpecIcon(it.icon, build, 44.dp) }
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {
                 Text(specLabel, style = ScaledType.barTitle, color = classColor(selection.classSlug))
-                Text(stringResource(R.string.bis_title), style = ScaledType.meta, color = FsColor.mutedGround)
+                Text(stringResource(R.string.bis_title), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
         }
         val description = stringResource(R.string.bis_a11y_picker, specLabel, range, faction)
@@ -180,9 +180,9 @@ private fun BandHead(context: BisContext, catalog: SpecCatalog, build: String, o
             verticalAlignment = Alignment.CenterVertically,
         ) {
             FactionMark(selection.faction, size = 20.dp)
-            Text(listOf(range, faction).joinToString(SUMMARY_SEPARATOR), style = ScaledType.bodyStrong, color = FsColor.strong, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.gear_change), style = ScaledType.bodyStrong, color = FsColor.gold)
-            Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(18.dp))
+            Text(listOf(range, faction).joinToString(SUMMARY_SEPARATOR), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.gear_change), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt)
+            Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -202,8 +202,8 @@ fun Chip(label: String, onClick: () -> Unit, leading: @Composable () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         leading()
-        Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = FsColor.strong)
-        Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(18.dp))
+        Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = FsColor.ledgerInk1)
+        Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -212,12 +212,12 @@ fun Chip(label: String, onClick: () -> Unit, leading: @Composable () -> Unit) {
 private fun SetDpsLine(line: String) {
     val figureEnd = line.indexOf(' ').coerceAtLeast(0)
     val text = buildAnnotatedString {
-        withStyle(ScaledType.tabular.toSpanStyle().copy(color = FsColor.strong)) {
+        withStyle(ScaledType.tabular.toSpanStyle().copy(color = FsColor.ledgerInk1)) {
             append(line.substring(0, figureEnd))
         }
         append(line.substring(figureEnd))
     }
-    Text(text, style = ScaledType.meta, color = FsColor.mutedGround, modifier = Modifier.padding(bottom = 14.dp))
+    Text(text, style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.padding(bottom = 14.dp))
 }
 
 /** One cell of the quiet card: the card's ground, rounded at its ends, divided between rows. */
@@ -230,7 +230,7 @@ private fun RowCell(index: Int, count: Int, content: @Composable () -> Unit) {
         bottomStart = if (index == count - 1) radius else 0.dp,
         bottomEnd = if (index == count - 1) radius else 0.dp,
     )
-    Column(Modifier.fillMaxWidth().background(FsColor.raised, shape)) {
+    Column(Modifier.fillMaxWidth().background(FsColor.ledgerSurfacePanel, shape)) {
         if (index > 0) HorizontalDivider(color = FsColor.lineSoft, thickness = 1.dp)
         content()
     }
@@ -281,7 +281,7 @@ private fun WornTag() = Tag(stringResource(R.string.bis_youWear), FsColor.kill, 
 
 @Composable
 private fun Meta(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal), color = FsColor.muted)
+    Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal), color = FsColor.ledgerInk2)
 }
 
 /** `Head. Blue Dragonscale Helm, Epic, item level 61. Crafted: Leatherworking. Next: …` */
@@ -308,7 +308,7 @@ private fun EmptyRow(reason: String) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DashedBox(ICON)
-        Text(reason, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal), color = FsColor.muted, modifier = Modifier.weight(1f))
+        Text(reason, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal), color = FsColor.ledgerInk2, modifier = Modifier.weight(1f))
     }
 }
 
@@ -333,7 +333,7 @@ private fun Skeleton() {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(FsColor.raised, RoundedCornerShape(FsRadius.legacyPanel))
+            .background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyPanel))
             .semantics(mergeDescendants = true) {
                 contentDescription = loading
                 liveRegion = LiveRegionMode.Polite
@@ -345,7 +345,7 @@ private fun Skeleton() {
                 Modifier.fillMaxWidth().heightIn(min = ROW_MIN).padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Box(Modifier.size(ICON).background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyPill)))
+                Box(Modifier.size(ICON).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyPill)))
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Bar(170.dp, 12.dp)
                     Bar(220.dp, 10.dp)
@@ -358,11 +358,11 @@ private fun Skeleton() {
 
 @Composable
 private fun Bar(width: Dp, height: Dp) =
-    Box(Modifier.width(width).height(height).background(FsColor.cardTop, RoundedCornerShape(percent = 50)))
+    Box(Modifier.width(width).height(height).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(percent = 50)))
 
 @Composable
 private fun Notice(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyLarge, color = FsColor.text, modifier = Modifier.padding(top = 8.dp))
+    Text(text, style = MaterialTheme.typography.bodyLarge, color = FsColor.ledgerInk1, modifier = Modifier.padding(top = 8.dp))
 }
 
 /**

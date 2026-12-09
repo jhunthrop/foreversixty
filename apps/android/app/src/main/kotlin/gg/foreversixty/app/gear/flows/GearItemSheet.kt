@@ -188,7 +188,7 @@ fun GearItemSheet(content: GearSheetContent, onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false),
-        containerColor = FsColor.raised,
+        containerColor = FsColor.ledgerSurfacePanel,
     ) {
         Column(Modifier.verticalScroll(rememberScrollState())) { GearSheetBody(content) }
     }
@@ -197,9 +197,9 @@ fun GearItemSheet(content: GearSheetContent, onDismiss: () -> Unit) {
 /** The sheet's body, pure so the parity test draws it under its grab bar. */
 @Composable
 fun GearSheetBody(content: GearSheetContent) {
-    Column(Modifier.fillMaxWidth().background(FsColor.raised).padding(start = FsSpace.space4, end = FsSpace.space4, bottom = FsSpace.space6)) {
+    Column(Modifier.fillMaxWidth().background(FsColor.ledgerSurfacePanel).padding(start = FsSpace.space4, end = FsSpace.space4, bottom = FsSpace.space6)) {
         ItemTooltipPanel(content.tooltip, Modifier.parityRegion(ParityRegion.INSPECTOR)) {
-            content.gain?.let { Text(it, style = ScaledType.tooltip.copy(fontWeight = FontWeight.SemiBold), color = FsColor.gold) }
+            content.gain?.let { Text(it, style = ScaledType.tooltip.copy(fontWeight = FontWeight.SemiBold), color = FsColor.ledgerMetalGilt) }
         }
         val lines = content.lines
         if (lines.isNotEmpty() || content.guildNote != null) {
@@ -207,7 +207,7 @@ fun GearSheetBody(content: GearSheetContent) {
                 lines.forEachIndexed { i, line ->
                     FlowRow(
                         line.title, line.line, line.lead,
-                        titleColor = line.titleColor ?: FsColor.strong,
+                        titleColor = line.titleColor ?: FsColor.ledgerInk1,
                         last = i == lines.lastIndex && content.guildNote == null,
                     )
                 }

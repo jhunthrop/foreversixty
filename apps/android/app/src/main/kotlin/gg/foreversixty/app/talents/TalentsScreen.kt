@@ -238,7 +238,7 @@ private fun TalentsContent(
                         )
                     }
                     item {
-                        Text(presenter.legend(shown, res), style = ScaledType.meta, color = FsColor.mutedGround, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
+                        Text(presenter.legend(shown, res), style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
                     }
                 }
             }
@@ -258,11 +258,11 @@ fun TalentStatusBlock(status: TalentStatusLine, notes: List<String>, retry: () -
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         val tagColor = when (status.tagKind) {
             TalentTagKind.Matches -> FsColor.kill
-            TalentTagKind.Differs -> FsColor.gold
-            TalentTagKind.Muted -> FsColor.muted
+            TalentTagKind.Differs -> FsColor.ledgerMetalGilt
+            TalentTagKind.Muted -> FsColor.ledgerInk2
         }
         val sentence = @Composable { modifier: Modifier ->
-            Text(status.sentence, style = ScaledType.body, color = if (status.isError) FsColor.wipe else FsColor.strong, modifier = modifier)
+            Text(status.sentence, style = ScaledType.body, color = if (status.isError) FsColor.wipe else FsColor.ledgerInk1, modifier = modifier)
         }
         val described = Modifier.heightIn(min = 28.dp).semantics(mergeDescendants = true) {
             contentDescription = status.accessibilityLabel
@@ -282,7 +282,7 @@ fun TalentStatusBlock(status: TalentStatusLine, notes: List<String>, retry: () -
         if (status.isError) {
             BrandButton(stringResource(R.string.common_tryAgain), BrandButtonKind.Secondary, retry, height = 48.dp, fill = false, leadingIcon = Icons.Filled.Refresh)
         }
-        notes.forEach { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+        notes.forEach { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
     }
 }
 
@@ -300,7 +300,7 @@ fun TalentCompareBar(
     val haptics = rememberHaptics()
     val against = tabs.firstOrNull()?.against ?: CompareAgainst.Guide
     Column(
-        Modifier.fillMaxWidth().background(FsColor.bg).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
+        Modifier.fillMaxWidth().background(FsColor.ledgerSurfaceCanvas).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (showsSegments) {
@@ -326,16 +326,16 @@ private fun Segments(shown: TalentBuildKind, large: Boolean, against: CompareAga
         Row(
             modifier
                 .heightIn(min = 48.dp)
-                .background(if (checked) FsColor.gold.copy(alpha = TILE_ALPHA) else FsColor.raised)
+                .background(if (checked) FsColor.ledgerMetalGilt.copy(alpha = TILE_ALPHA) else FsColor.ledgerSurfacePanel)
                 .selectable(checked, role = Role.RadioButton) { onShow(kind) },
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (checked) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.strong, modifier = Modifier.size(16.dp))
+                Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.ledgerInk1, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
             }
-            Text(stringResource(label), style = ScaledType.segment, color = if (checked) FsColor.strong else FsColor.muted)
+            Text(stringResource(label), style = ScaledType.segment, color = if (checked) FsColor.ledgerInk1 else FsColor.ledgerInk2)
         }
     }
     val frame = Modifier.fillMaxWidth().border(1.dp, FsColor.line, shape).clip(shape).selectableGroup()
@@ -384,7 +384,7 @@ private fun RowTabs(tabs: List<TalentTabModel>, widths: List<Int>, tree: Int, on
                 contentAlignment = Alignment.Center,
             ) {
                 TabLabel(tab, selected)
-                if (selected) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp).background(FsColor.gold))
+                if (selected) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp).background(FsColor.ledgerMetalGilt))
             }
         }
     }
@@ -397,7 +397,7 @@ private fun Modifier.drawLine(): Modifier = drawBehind {
 
 @Composable
 private fun TabLabel(tab: TalentTabModel, selected: Boolean) {
-    val color = if (selected) FsColor.strong else FsColor.nav
+    val color = if (selected) FsColor.ledgerInk1 else FsColor.ledgerInk1
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(tab.name, style = if (selected) ScaledType.bodyStrong else ScaledType.body, color = color, softWrap = false)
         Text(tab.points.toString(), style = ScaledType.tabular, color = color, softWrap = false)
@@ -409,14 +409,14 @@ private fun TabLabel(tab: TalentTabModel, selected: Boolean) {
 private fun StackedTabs(tabs: List<TalentTabModel>, tree: Int, onTree: (Int) -> Unit, rowHeight: Dp) {
     val res = LocalResources.current
     val shape = RoundedCornerShape(FsRadius.legacyControl)
-    Column(Modifier.fillMaxWidth().border(1.dp, FsColor.line, shape).background(FsColor.raised, shape).selectableGroup()) {
+    Column(Modifier.fillMaxWidth().border(1.dp, FsColor.line, shape).background(FsColor.ledgerSurfacePanel, shape).selectableGroup()) {
         tabs.forEach { tab ->
             val selected = tab.index == tree
             Row(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = rowHeight)
-                    .background(if (selected) FsColor.gold.copy(alpha = TILE_ALPHA) else FsColor.raised)
+                    .background(if (selected) FsColor.ledgerMetalGilt.copy(alpha = TILE_ALPHA) else FsColor.ledgerSurfacePanel)
                     .selectable(selected, role = Role.Tab) { onTree(tab.index) }
                     .clearAndSetSemantics {
                         contentDescription = tab.name
@@ -424,14 +424,14 @@ private fun StackedTabs(tabs: List<TalentTabModel>, tree: Int, onTree: (Int) -> 
                     },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.width(3.dp).height(rowHeight).background(if (selected) FsColor.gold else FsColor.raised))
+                Box(Modifier.width(3.dp).height(rowHeight).background(if (selected) FsColor.ledgerMetalGilt else FsColor.ledgerSurfacePanel))
                 Text(
                     tab.name,
                     style = ScaledType.bodyStrong,
-                    color = if (selected) FsColor.strong else FsColor.nav,
+                    color = if (selected) FsColor.ledgerInk1 else FsColor.ledgerInk1,
                     modifier = Modifier.weight(1f).padding(start = 11.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
                 )
-                Text(tab.points.toString(), style = ScaledType.tabular, color = if (selected) FsColor.strong else FsColor.nav)
+                Text(tab.points.toString(), style = ScaledType.tabular, color = if (selected) FsColor.ledgerInk1 else FsColor.ledgerInk1)
                 if (tab.differing > 0) {
                     Spacer(Modifier.width(6.dp))
                     DiffDot()
@@ -461,8 +461,8 @@ private fun TalentsFooter(openPlanner: () -> Unit, planner: TalentsPlannerLinks?
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(stringResource(R.string.talents_planLink), style = ScaledType.bodyStrong, color = FsColor.gold, modifier = Modifier.weight(1f, fill = false))
-            Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(16.dp))
+            Text(stringResource(R.string.talents_planLink), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f, fill = false))
+            Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -471,7 +471,7 @@ private fun TalentsFooter(openPlanner: () -> Unit, planner: TalentsPlannerLinks?
 @Composable
 private fun SharedFooter(against: CompareAgainst.Shared) {
     Text(
-        stringResource(R.string.plan_cmp_on, against.yourName), style = ScaledType.meta, color = FsColor.muted,
+        stringResource(R.string.plan_cmp_on, against.yourName), style = ScaledType.meta, color = FsColor.ledgerInk2,
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
     )
 }
@@ -484,8 +484,8 @@ private fun PlannerLinkRow(label: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(label, style = ScaledType.bodyStrong, color = FsColor.gold, modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(20.dp))
+        Text(label, style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -502,23 +502,23 @@ fun TalentsSkeleton() {
     ) {
         Bar(72, 22)
         Bar(220, 14)
-        Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(48.dp).background(FsColor.cardTop, RoundedCornerShape(SEGMENT_PILL)))
+        Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(48.dp).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(SEGMENT_PILL)))
         Row(Modifier.fillMaxWidth().height(48.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             repeat(3) { Bar(100, 14) }
         }
         BoxWithConstraints(Modifier.padding(top = 16.dp).fillMaxWidth().height(TalentGeometry.height)) {
             SKELETON_CELLS.forEach { cell ->
                 val (x, y) = TalentGeometry.origin(cell, maxWidth + 32.dp)
-                Box(Modifier.offset(x - 16.dp, y).size(TalentGeometry.CELL).background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyControl)))
+                Box(Modifier.offset(x - 16.dp, y).size(TalentGeometry.CELL).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyControl)))
             }
         }
-        Text(loading, style = ScaledType.meta, color = FsColor.muted, modifier = Modifier.clearAndSetSemantics {})
+        Text(loading, style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.clearAndSetSemantics {})
     }
 }
 
 @Composable
 private fun Bar(width: Int, height: Int) {
-    Box(Modifier.width(width.dp).height(height.dp).background(FsColor.cardTop, RoundedCornerShape(4.dp)))
+    Box(Modifier.width(width.dp).height(height.dp).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(4.dp)))
 }
 
 private val SKELETON_CELLS = listOf(

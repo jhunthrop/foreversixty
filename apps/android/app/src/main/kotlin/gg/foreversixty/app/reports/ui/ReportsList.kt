@@ -91,7 +91,7 @@ fun ReportsList(
             ReportsPhase.Loading -> Skeleton()
             ReportsPhase.Failed -> ErrorRegion(stringResource(R.string.reports_failed), actions.refresh)
             ReportsPhase.SignedOut -> Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(stringResource(R.string.reports_signedOut), style = ScaledType.lead, color = FsColor.strong)
+                Text(stringResource(R.string.reports_signedOut), style = ScaledType.lead, color = FsColor.ledgerInk1)
                 BrandButton(stringResource(R.string.signin_button), BrandButtonKind.Primary, actions.signIn)
             }
             is ReportsPhase.Loaded -> {
@@ -106,7 +106,7 @@ fun ReportsList(
 private fun Loaded(content: ReportsContent, pageFailed: Boolean, viewer: ReportsViewer, now: Instant, copy: ReportsCopy, actions: ReportsListActions) {
     if (content.rows.isEmpty()) {
         Column(Modifier.padding(16.dp).fillMaxWidth().quietCard().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(stringResource(R.string.reports_empty), style = ScaledType.body, color = FsColor.text)
+            Text(stringResource(R.string.reports_empty), style = ScaledType.body, color = FsColor.ledgerInk1)
             BrandButton(stringResource(R.string.reports_getCompanion), BrandButtonKind.Secondary, actions.getCompanion, height = 48.dp, fill = false)
         }
         return
@@ -116,7 +116,7 @@ private fun Loaded(content: ReportsContent, pageFailed: Boolean, viewer: Reports
         Section(stringResource(R.string.reports_thisWeek), sections.thisWeek, viewer, now, copy, actions)
         Section(stringResource(R.string.reports_earlier), sections.earlier, viewer, now, copy, actions)
         Footer(content, pageFailed, actions)
-        Text(stringResource(R.string.reports_footer), style = ScaledType.meta, color = FsColor.mutedGround)
+        Text(stringResource(R.string.reports_footer), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -145,7 +145,7 @@ private fun Footer(content: ReportsContent, pageFailed: Boolean, actions: Report
             // The 56 dp spinner row loads the next page as it scrolls into view.
             LaunchedEffect(content.page) { actions.loadMore() }
             Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = FsColor.gold, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                CircularProgressIndicator(color = FsColor.ledgerMetalGilt, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
             }
         }
     }
@@ -201,21 +201,21 @@ private fun LargeReportRow(row: ReportRow, viewer: ReportsViewer, now: Instant, 
 @Composable
 private fun Words(row: ReportRow, now: Instant, copy: ReportsCopy, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(Reports.name(row), style = ScaledType.bodyStrong, color = FsColor.strong)
-        Text(copy.rowMeta(row, now), style = ScaledType.meta, color = FsColor.muted)
+        Text(Reports.name(row), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+        Text(copy.rowMeta(row, now), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
 @Composable
 fun Chevron(size: Dp) {
-    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(size))
+    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(size))
 }
 
 @Composable
 private fun StateTag(state: ReportState, text: String) {
     when (state) {
         ReportState.Live -> LiveTag(text)
-        ReportState.Processing -> Tag(text, FsColor.gold)
+        ReportState.Processing -> Tag(text, FsColor.ledgerMetalGilt)
         ReportState.Failed -> Tag(text, FsColor.wipe)
         ReportState.Done -> Unit
     }

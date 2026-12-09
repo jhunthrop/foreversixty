@@ -93,7 +93,7 @@ private fun Block(block: HomeBlock, build: String?, actions: HomeActions) {
         is HomeBlock.Activity -> NewForYou(block, build, actions)
         is HomeBlock.FindGuild -> FlowBlock(ParityRegion.section("Raid with a guild"), top = 0.dp) {
             FlowPanel {
-                FlowNote(block.line, Modifier.padding(top = FsSpace.space2), color = FsColor.text)
+                FlowNote(block.line, Modifier.padding(top = FsSpace.space2), color = FsColor.ledgerInk1)
                 FlowButton(stringResource(R.string.home_findGuild), actions.onFindGuild, Modifier.padding(vertical = FsSpace.space3).fillMaxWidth(), small = false)
             }
         }

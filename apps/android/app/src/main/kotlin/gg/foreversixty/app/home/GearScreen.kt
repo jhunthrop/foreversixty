@@ -32,13 +32,13 @@ fun GearList(rows: List<GearRow>, intro: String, build: String, open: (ItemLook,
         Text(
             stringResource(R.string.gear_title),
             style = ScaledType.title,
-            color = FsColor.strong,
+            color = FsColor.ledgerInk1,
             modifier = Modifier.semantics { heading() },
         )
-        Text(intro, style = ScaledType.body, color = FsColor.muted)
+        Text(intro, style = ScaledType.body, color = FsColor.ledgerInk2)
         Column(Modifier.fillMaxWidth().quietCard().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             PaperdollFrame(slots, build, open = { slot -> slot.item?.let { open(it, it.id) } })
-            if (slots.any { it.better }) Text(stringResource(R.string.char_goldDot), style = ScaledType.meta, color = FsColor.muted)
+            if (slots.any { it.better }) Text(stringResource(R.string.char_goldDot), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
 }

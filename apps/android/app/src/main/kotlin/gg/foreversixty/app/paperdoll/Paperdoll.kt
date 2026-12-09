@@ -110,13 +110,13 @@ private fun Cell(slot: PaperdollSlot, build: String?, socket: Dp, mirrored: Bool
 
 @Composable
 private fun Words(slot: PaperdollSlot, horizontal: Alignment.Horizontal, align: TextAlign, modifier: Modifier) {
-    val nameColor = if (slot.isEmpty) FsColor.muted else ItemQuality(slot.item?.quality).text
+    val nameColor = if (slot.isEmpty) FsColor.ledgerInk2 else ItemQuality(slot.item?.quality).text
     Column(modifier, horizontalAlignment = horizontal) {
         Text(
             slot.name, style = PaperdollLayout.name, color = nameColor, textAlign = align,
             maxLines = PaperdollLayout.NAME_LINES, overflow = TextOverflow.Ellipsis,
         )
-        slot.detail?.let { Text(it, style = PaperdollLayout.detail, color = FsColor.muted, textAlign = align) }
+        slot.detail?.let { Text(it, style = PaperdollLayout.detail, color = FsColor.ledgerInk2, textAlign = align) }
     }
 }
 
@@ -146,7 +146,7 @@ private fun Socket(slot: PaperdollSlot, build: String?, size: Dp) {
         if (slot.better) {
             Box(
                 Modifier.align(Alignment.TopEnd).offset(x = DOT_OFFSET, y = -DOT_OFFSET).size(PaperdollLayout.dot)
-                    .background(FsColor.gold, CircleShape).border(1.5.dp, FsColor.raised, CircleShape),
+                    .background(FsColor.ledgerMetalGilt, CircleShape).border(1.5.dp, FsColor.ledgerSurfacePanel, CircleShape),
             )
         }
     }

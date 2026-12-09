@@ -116,7 +116,7 @@ fun GearNoticeScreen(notice: GearNotice, actions: GearActions, topBar: @Composab
 @Composable
 private fun Lead(facts: String, header: GearHeader?, onChange: () -> Unit) {
     Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.CONTROLS)) {
-        FlowLinkLine(facts, FlowSubLink(stringResource(R.string.gear_change), onChange), LEAD, FsColor.text, Modifier.fillMaxWidth())
+        FlowLinkLine(facts, FlowSubLink(stringResource(R.string.gear_change), onChange), LEAD, FsColor.ledgerInk1, Modifier.fillMaxWidth())
         header?.let { HeaderLine(it) }
     }
 }
@@ -125,9 +125,9 @@ private fun Lead(facts: String, header: GearHeader?, onChange: () -> Unit) {
 @Composable
 private fun HeaderLine(header: GearHeader) {
     val line = buildAnnotatedString {
-        header.parts().forEach { (text, stale) -> if (stale) withStyle(SpanStyle(color = FsColor.warn)) { append(text) } else append(text) }
+        header.parts().forEach { (text, stale) -> if (stale) withStyle(SpanStyle(color = FsColor.ledgerWarn)) { append(text) } else append(text) }
     }
-    Text(line, style = FsType.small, color = FsColor.muted, modifier = Modifier.padding(top = FsSpace.space1))
+    Text(line, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = FsSpace.space1))
 }
 
 /** The words a slot's second line can take: Equipped, Not modelled, and the gain's unit. */

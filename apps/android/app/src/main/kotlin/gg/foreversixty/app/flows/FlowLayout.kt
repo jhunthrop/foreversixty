@@ -34,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
@@ -59,7 +60,9 @@ import gg.foreversixty.app.designsystem.parityItem
 import gg.foreversixty.app.designsystem.parityRegion
 import gg.foreversixty.app.designsystem.panel
 import gg.foreversixty.app.designsystem.screenGround
-import gg.foreversixty.app.designsystem.surfaceBand
+import gg.foreversixty.app.designsystem.TornEdge
+import gg.foreversixty.app.designsystem.TornEdgeDepth
+import gg.foreversixty.app.designsystem.tornLeather
 import gg.foreversixty.app.home.LARGE_TEXT_SCALE
 import gg.foreversixty.app.items.GameIconImage
 
@@ -67,7 +70,7 @@ import gg.foreversixty.app.items.GameIconImage
  * The secondary ink of the surface a flow row sits on: the panel's `muted` by default; a section
  * without a panel (rows on the painted ground) provides `mutedGround`, AA there.
  */
-val LocalSubInk = compositionLocalOf { FsColor.muted }
+val LocalSubInk = compositionLocalOf { FsColor.ledgerInk2 }
 
 /**
  * The flows screens' layout (design/mocks/ws_app_flows.py `.ap`, spec 2026-11-08): one scrolling column
@@ -86,12 +89,12 @@ fun FlowPage(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
 }
 
 /**
- * A tab root in the round-5 look (spec Mobile): the painted [band] behind the status bar, [topBar]
- * (and [head] on Home's hero), fading into the ground below its foot as the site's head does
- * (`fadingBand`), then [notice] and the blocks over the fade, 16 under the band, 14 at the sides and
- * 20 apart. Once the page scrolls, a strip of the band holds the status bar so the clock never sits
- * on the content. Parity regions are measured from the bottom of [topBar], as the mocks' are from
- * the nav bar. [page] carries the scroll a route keeps across a push and its pull to refresh (R12).
+ * A tab root on the ledger (boards android-1..5): the leather bar with its torn foot holds the
+ * status bar and [topBar] and stays put; below it the page scrolls on the canvas: [head] (Home's
+ * name, a guild's title) under the lamp light of [band], then [notice] and the blocks, 16 under
+ * the head, 14 at the sides and 20 apart. Parity regions are measured from the bottom of
+ * [topBar], as the mocks' are from the app bar. [page] carries the scroll a route keeps across a
+ * push and its pull to refresh (R12).
  */
 @Composable
 fun FlowBandPage(
@@ -102,31 +105,28 @@ fun FlowBandPage(
     page: FlowPageState = FlowPageState(rememberScrollState()),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val scroll = page.scroll
-    val scrolled by remember(scroll) { derivedStateOf { scroll.value > 0 } }
     val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    Box(Modifier.reachUp(statusBar).fillMaxSize()) {
-        FlowRefreshBox(page.refresh, Modifier.fillMaxSize().screenGround()) {
-            BandPageColumn(scroll, statusBar, band, topBar, head, notice, content)
+    Column(Modifier.reachUp(statusBar).fillMaxSize().screenGround()) {
+        Column(Modifier.fillMaxWidth().zIndex(1f).tornLeather(TornEdge.Bottom).padding(bottom = TornEdgeDepth)) {
+            Spacer(Modifier.height(statusBar))
+            topBar()
         }
-        if (scrolled) Box(Modifier.fillMaxWidth().height(statusBar).surfaceBand(bottomLine = false, kind = band))
+        FlowRefreshBox(page.refresh, Modifier.fillMaxWidth().weight(1f)) {
+            BandPageColumn(page.scroll, band, head, notice, content)
+        }
     }
 }
 
 @Composable
 private fun BandPageColumn(
     scroll: ScrollState,
-    statusBar: Dp,
     band: BandKind,
-    topBar: @Composable () -> Unit,
     head: @Composable () -> Unit,
     notice: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
         Column(Modifier.fillMaxWidth().fadingBand(band)) {
-            Spacer(Modifier.height(statusBar))
-            topBar()
             Spacer(Modifier.fillMaxWidth().height(0.dp).parityContent())
             head()
         }
@@ -162,7 +162,7 @@ private fun Modifier.reachUp(reach: Dp): Modifier = layout { measurable, constra
 fun FlowHead(
     title: String,
     facts: List<String>,
-    titleColor: Color = FsColor.strong,
+    titleColor: Color = FsColor.ledgerInk1,
     crest: String? = null,
     lead: (@Composable () -> Unit)? = null,
 ) {
@@ -184,7 +184,7 @@ fun FlowHead(
                         horizontalArrangement = Arrangement.spacedBy(FsSpace.space4),
                         verticalArrangement = Arrangement.spacedBy(META_GAP),
                     ) {
-                        facts.forEach { Text(it, style = FsType.small, color = FsColor.mutedGround) }
+                        facts.forEach { Text(it, style = FsType.small, color = FsColor.ledgerInk2) }
                     }
                 }
             }
@@ -200,7 +200,7 @@ fun FlowHeadIcon(icon: String?, build: String?) {
             .size(CREST)
             .parityItem(ParityItemKind.Image)
             .clip(RoundedCornerShape(FsRadius.control))
-            .background(FsColor.raised)
+            .background(FsColor.ledgerSurfacePanel)
             .border(1.dp, FsColor.line, RoundedCornerShape(FsRadius.control)),
     ) { GameIconImage(icon, build, CREST) }
 }
@@ -235,11 +235,11 @@ fun FlowSection(
             } else {
                 InlineSectionHead(title, meta, style, actionText)
             }
-            stamp?.let { Text(it, style = FsType.small, color = if (stampWarn) FsColor.warn else FsColor.mutedGround) }
+            stamp?.let { Text(it, style = FsType.small, color = if (stampWarn) FsColor.ledgerWarn else FsColor.ledgerInk2) }
         }
         if (panel == null) {
             HorizontalDivider(color = FsColor.line)
-            CompositionLocalProvider(LocalSubInk provides FsColor.mutedGround) { content() }
+            CompositionLocalProvider(LocalSubInk provides FsColor.ledgerInk2) { content() }
         } else {
             FlowPanel(frame = panel) {
                 // Under a stamp the panel's first row sits 8 lower (the mock's `.stmp + *`).
@@ -253,8 +253,8 @@ fun FlowSection(
 /** A section head's look: the round-5 cream display title with a gold action, or the plain one. */
 private class SectionHeadStyle(val round5: Boolean) {
     val title get() = if (round5) PANEL_TITLE else FsType.section
-    val titleColor get() = if (round5) FsColor.cream else FsColor.strong
-    val actionColor get() = if (round5) FsColor.gold else FsColor.strong
+    val titleColor get() = if (round5) FsColor.ledgerInk1 else FsColor.ledgerInk1
+    val actionColor get() = if (round5) FsColor.ledgerMetalGilt else FsColor.ledgerInk1
     val actionDrop get() = if (round5) 0.dp else ACTION_DROP
     val bottom get() = if (round5) FsSpace.space2 else SECTION_TITLE_GAP
 }
@@ -282,7 +282,7 @@ private fun InlineSectionHead(title: String, meta: String?, style: SectionHeadSt
         verticalAlignment = if (style.round5) Alignment.CenterVertically else Alignment.Top,
     ) {
         SectionTitle(title, style)
-        if (meta != null) Text(meta, style = FsType.small, color = FsColor.mutedGround, modifier = Modifier.padding(start = FsSpace.space3, top = ACTION_DROP))
+        if (meta != null) Text(meta, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(start = FsSpace.space3, top = ACTION_DROP))
         Spacer(Modifier.weight(1f))
         action?.invoke()
     }
@@ -297,7 +297,7 @@ private fun StackedSectionHead(title: String, meta: String, style: SectionHeadSt
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f)) {
             SectionTitle(title, style)
-            Text(meta, style = FsType.small, color = FsColor.mutedGround, modifier = Modifier.padding(top = ACTION_DROP))
+            Text(meta, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = ACTION_DROP))
         }
         if (action != null) {
             Spacer(Modifier.width(FsSpace.space3))
@@ -325,14 +325,14 @@ fun FlowBlock(region: String, top: Dp = FsSpace.space6, content: @Composable Col
 
 /** A small line of text on the ground (`.t-small`, 13/20, mutedGround: AA on the painted art). */
 @Composable
-fun FlowNote(text: String, modifier: Modifier = Modifier, color: Color = FsColor.mutedGround) {
+fun FlowNote(text: String, modifier: Modifier = Modifier, color: Color = FsColor.ledgerInk2) {
     Text(text, style = FsType.small, color = color, modifier = modifier)
 }
 
 /** A loading placeholder (`.skel`). */
 @Composable
 fun FlowSkeleton(width: Dp, height: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.width(width).height(height).background(FsColor.raised, RoundedCornerShape(SKELETON_RADIUS)))
+    Box(modifier.width(width).height(height).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(SKELETON_RADIUS)))
 }
 
 /** A thin rule between rows. */

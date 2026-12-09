@@ -103,7 +103,7 @@ fun OfficerRow(controller: SignupController, clock: RaidClock) {
             ended -> R.string.officer_gate
             locked -> R.string.officer_lockedNote
             else -> null
-        }?.let { note -> Text(stringResource(note), style = ScaledType.meta, color = FsColor.mutedGround) }
+        }?.let { note -> Text(stringResource(note), style = ScaledType.meta, color = FsColor.ledgerInk2) }
         controller.officerError?.let { Text(it, style = ScaledType.meta, color = FsColor.wipe) }
     }
 }
@@ -121,8 +121,8 @@ fun Roster(controller: SignupController, facts: RaidFacts, toCover: Boolean = fa
     val move: (RosterRow, SignupState) -> Unit = { row, state -> scope.launch { controller.move(row, state) } }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
-            Text(stringResource(R.string.raid_signups), style = ScaledType.h2, color = FsColor.strong, modifier = Modifier.semantics { heading() })
-            Text(facts.ratio, style = ScaledType.tabular, color = FsColor.muted, modifier = Modifier.padding(bottom = 4.dp))
+            Text(stringResource(R.string.raid_signups), style = ScaledType.h2, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+            Text(facts.ratio, style = ScaledType.tabular, color = FsColor.ledgerInk2, modifier = Modifier.padding(bottom = 4.dp))
         }
         val res = androidx.compose.ui.platform.LocalResources.current
         gg.foreversixty.app.raids.logic.CompositionRead.of(controller.raid.composition, res)?.let { CompositionBlock(it, Modifier.coverFocus(toCover)) }
@@ -131,7 +131,7 @@ fun Roster(controller: SignupController, facts: RaidFacts, toCover: Boolean = fa
                 SectionLabel(stringResource(group.kind.label), trailing = "${group.rows.size}")
                 val empty = group.kind.emptyLine
                 if (group.rows.isEmpty() && empty != null) {
-                    Text(stringResource(empty), style = ScaledType.meta, color = FsColor.muted, modifier = Modifier.raidQuietCard().padding(14.dp))
+                    Text(stringResource(empty), style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.raidQuietCard().padding(14.dp))
                 } else {
                     Rows(group.rows, officer, controller, move)
                 }
@@ -190,7 +190,7 @@ fun RosterRowView(row: RosterRow, officer: Boolean, error: String?, move: (Signu
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (row.own) GameColors.rowWash else FsColor.raised.copy(alpha = 0f))
+            .background(if (row.own) GameColors.rowWash else FsColor.ledgerSurfacePanel.copy(alpha = 0f))
             .heightIn(min = 48.dp)
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
@@ -198,8 +198,8 @@ fun RosterRowView(row: RosterRow, officer: Boolean, error: String?, move: (Signu
             GameIcon(row.specIcon, 28.dp)
             Column(Modifier.weight(1f).clearAndSetSemantics { contentDescription = label }) {
                 NameText(row.name, ScaledType.bodyStrong, classColor(row.className))
-                if (row.specName.isNotEmpty()) Text(row.specName, style = ScaledType.meta, color = FsColor.muted)
-                if (row.note.isNotEmpty()) Text(row.note, style = ScaledType.meta, color = FsColor.text)
+                if (row.specName.isNotEmpty()) Text(row.specName, style = ScaledType.meta, color = FsColor.ledgerInk2)
+                if (row.note.isNotEmpty()) Text(row.note, style = ScaledType.meta, color = FsColor.ledgerInk1)
             }
             if (officer) PlaceMenu(row, move)
         }
@@ -228,14 +228,14 @@ fun PlaceMenu(row: RosterRow, move: (SignupState) -> Unit, initiallyOpen: Boolea
             modifier = Modifier
                 .widthIn(min = 56.dp)
                 .heightIn(min = 48.dp)
-                .background(FsColor.bg.copy(alpha = 0.4f), RoundedCornerShape(FsRadius.legacyControl))
-                .border(1.dp, if (open) FsColor.gold else FsColor.line, RoundedCornerShape(FsRadius.legacyControl))
+                .background(FsColor.ledgerSurfaceCanvas.copy(alpha = 0.4f), RoundedCornerShape(FsRadius.legacyControl))
+                .border(1.dp, if (open) FsColor.ledgerMetalGilt else FsColor.line, RoundedCornerShape(FsRadius.legacyControl))
                 .clickable { open = true }
                 .padding(horizontal = 12.dp)
                 .clearAndSetSemantics { contentDescription = a11y },
         ) {
-            Text(place, style = ScaledType.segment, color = FsColor.strong)
-            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.strong, modifier = Modifier.size(16.dp))
+            Text(place, style = ScaledType.segment, color = FsColor.ledgerInk1)
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.ledgerInk1, modifier = Modifier.size(16.dp))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = GameColors.sheet) {
             Text(
@@ -246,12 +246,12 @@ fun PlaceMenu(row: RosterRow, move: (SignupState) -> Unit, initiallyOpen: Boolea
                     stringResource(roleLabel(row.role)),
                 ),
                 style = ScaledType.meta,
-                color = FsColor.muted,
+                color = FsColor.ledgerInk2,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
             placeMenuItems(row.state).forEach { (label, state, destructive) ->
                 DropdownMenuItem(
-                    text = { Text(stringResource(label), style = ScaledType.body, color = if (destructive) FsColor.wipe else FsColor.strong) },
+                    text = { Text(stringResource(label), style = ScaledType.body, color = if (destructive) FsColor.wipe else FsColor.ledgerInk1) },
                     onClick = {
                         open = false
                         move(state)

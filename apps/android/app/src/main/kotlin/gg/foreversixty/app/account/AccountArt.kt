@@ -30,7 +30,7 @@ fun NoticeToast(text: String, modifier: Modifier = Modifier, isFailure: Boolean 
     Row(
         modifier
             .fillMaxWidth()
-            .background(FsColor.raised, RoundedCornerShape(FsRadius.legacyPanel))
+            .background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyPanel))
             .border(1.dp, border, RoundedCornerShape(FsRadius.legacyPanel))
             .padding(FsSpace.space4)
             .semantics { liveRegion = LiveRegionMode.Assertive },
@@ -39,8 +39,8 @@ fun NoticeToast(text: String, modifier: Modifier = Modifier, isFailure: Boolean 
         Icon(
             if (isFailure) Icons.Outlined.Info else Icons.Outlined.CheckCircle,
             contentDescription = null,
-            tint = if (isFailure) FsColor.wipe else FsColor.gold,
+            tint = if (isFailure) FsColor.wipe else FsColor.ledgerMetalGilt,
         )
-        Text(text, style = ScaledType.body, color = FsColor.strong)
+        Text(text, style = ScaledType.body, color = FsColor.ledgerInk1)
     }
 }

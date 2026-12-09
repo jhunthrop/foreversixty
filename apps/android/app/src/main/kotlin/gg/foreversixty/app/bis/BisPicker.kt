@@ -56,7 +56,7 @@ fun BisPickerContent(context: BisContext, catalog: SpecCatalog, build: String, o
         Modifier.background(GameColors.sheet).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
-        SectionTitle(stringResource(R.string.bis_picker_title), color = FsColor.strong)
+        SectionTitle(stringResource(R.string.bis_picker_title), color = FsColor.ledgerInk1)
         ClassSpecSections(context, catalog, build, onSelect)
         PickerSection(stringResource(R.string.bis_picker_range)) {
             ChoicePills(BisRange.all, { context.rangeLabel(res, it) }, selection.range, mark = null) { onSelect(selection.copy(range = it)) }
@@ -95,8 +95,8 @@ fun ClassSpecSections(context: BisContext, catalog: SpecCatalog, build: String, 
                 ) {
                     SpecIcon(spec.icon, build, 32.dp)
                     Column {
-                        Text(spec.name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = FsColor.strong)
-                        Text(BisLabels.role(res, spec.role), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal), color = FsColor.muted)
+                        Text(spec.name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = FsColor.ledgerInk1)
+                        Text(BisLabels.role(res, spec.role), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal), color = FsColor.ledgerInk2)
                     }
                 }
             }
@@ -119,7 +119,7 @@ private fun ClassGrid(context: BisContext, catalog: SpecCatalog, onSelect: (BisS
                             .weight(1f)
                             .heightIn(min = 88.dp)
                             .background(if (current) GameColors.pressedWash else Color.Transparent, shape)
-                            .border(1.dp, if (current) FsColor.gold else Color.Transparent, shape)
+                            .border(1.dp, if (current) FsColor.ledgerMetalGilt else Color.Transparent, shape)
                             .selectable(selected = current, role = Role.RadioButton) { onSelect(selection.withClass(slug, catalog)) }
                             .padding(8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -158,7 +158,7 @@ fun <T> ChoicePills(options: List<T>, label: (T) -> String, current: T, mark: ((
                 Text(
                     label(option),
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Normal),
-                    color = if (isCurrent) FsColor.goldHover else FsColor.text,
+                    color = if (isCurrent) FsColor.ledgerMetalGiltHi else FsColor.ledgerInk1,
                 )
             }
         }
@@ -167,7 +167,7 @@ fun <T> ChoicePills(options: List<T>, label: (T) -> String, current: T, mark: ((
 
 private fun fill(current: Boolean) = if (current) GameColors.pressedWash else GameColors.controlFill
 
-private fun line(current: Boolean) = if (current) FsColor.gold else FsColor.lineCard
+private fun line(current: Boolean) = if (current) FsColor.ledgerMetalGilt else FsColor.lineCard
 
 /** A picker section: its micro label over its choices. */
 @Composable

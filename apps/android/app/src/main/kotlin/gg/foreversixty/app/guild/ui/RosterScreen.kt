@@ -114,7 +114,7 @@ fun RosterContent(
     Column(Modifier.fillMaxSize().screenGround()) {
         GuildTopBar(stringResource(R.string.roster_title), back) {
             IconButton(onClick = { controls.searching = !controls.searching }) {
-                Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.roster_search), tint = FsColor.strong)
+                Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.roster_search), tint = FsColor.ledgerInk1)
             }
         }
         if (controls.searching) SearchField(controls)
@@ -134,15 +134,15 @@ private fun SearchField(controls: RosterControls) {
         value = controls.query.search,
         onValueChange = { controls.query = controls.query.copy(search = it) },
         singleLine = true,
-        placeholder = { Text(stringResource(R.string.roster_search), style = ScaledType.body, color = FsColor.muted) },
-        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = FsColor.muted) },
-        textStyle = ScaledType.body.copy(color = FsColor.strong),
+        placeholder = { Text(stringResource(R.string.roster_search), style = ScaledType.body, color = FsColor.ledgerInk2) },
+        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = FsColor.ledgerInk2) },
+        textStyle = ScaledType.body.copy(color = FsColor.ledgerInk1),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = FsColor.gold,
+            focusedBorderColor = FsColor.ledgerMetalGilt,
             unfocusedBorderColor = FsColor.line,
-            cursorColor = FsColor.gold,
-            focusedContainerColor = FsColor.raised,
-            unfocusedContainerColor = FsColor.raised,
+            cursorColor = FsColor.ledgerMetalGilt,
+            focusedContainerColor = FsColor.ledgerSurfacePanel,
+            unfocusedContainerColor = FsColor.ledgerSurfacePanel,
         ),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
     )
@@ -175,7 +175,7 @@ private fun LazyListScope.loaded(
             Text(
                 stringResource(R.string.roster_footer),
                 style = ScaledType.meta,
-                color = FsColor.muted,
+                color = FsColor.ledgerInk2,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 24.dp),
             )
         }
@@ -191,8 +191,8 @@ private fun CountsCard(counts: GuildMemberCounts, shown: Int?) {
     }
     val figure = @Composable { value: String, caption: String, modifier: Modifier ->
         Column(modifier.semantics(mergeDescendants = true) {}) {
-            Text(value, style = ScaledType.stat, color = FsColor.strong)
-            Text(caption, style = ScaledType.meta, color = FsColor.muted)
+            Text(value, style = ScaledType.stat, color = FsColor.ledgerInk1)
+            Text(caption, style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
     val card = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp).raidQuietCard().padding(horizontal = 16.dp, vertical = 14.dp)
@@ -251,9 +251,9 @@ private fun SortMenu(controls: RosterControls) {
         RosterSort.entries.forEach { sort ->
             val current = controls.query.sort == sort
             DropdownMenuItem(
-                text = { Text(stringResource(sort.label), style = ScaledType.body, color = FsColor.strong) },
+                text = { Text(stringResource(sort.label), style = ScaledType.body, color = FsColor.ledgerInk1) },
                 trailingIcon = if (current) {
-                    { Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.gold) }
+                    { Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.ledgerMetalGilt) }
                 } else {
                     null
                 },
@@ -278,8 +278,8 @@ private fun Chip(text: String, selected: Boolean, trailing: Boolean = false, onC
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .heightIn(min = 40.dp)
-            .background(if (selected) FsColor.gold.copy(alpha = 0.10f) else FsColor.strong.copy(alpha = 0.04f), shape)
-            .border(1.dp, if (selected) FsColor.gold else FsColor.line, shape)
+            .background(if (selected) FsColor.ledgerMetalGilt.copy(alpha = 0.10f) else FsColor.ledgerInk1.copy(alpha = 0.04f), shape)
+            .border(1.dp, if (selected) FsColor.ledgerMetalGilt else FsColor.line, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp)
             .semantics {
@@ -287,8 +287,8 @@ private fun Chip(text: String, selected: Boolean, trailing: Boolean = false, onC
                 this.selected = selected
             },
     ) {
-        Text(text, style = ScaledType.meta, color = if (selected) FsColor.strong else FsColor.text, maxLines = 1)
-        if (trailing) Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(16.dp))
+        Text(text, style = ScaledType.meta, color = if (selected) FsColor.ledgerInk1 else FsColor.ledgerInk1, maxLines = 1)
+        if (trailing) Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -304,14 +304,14 @@ private fun FilterChip(text: String, clear: () -> Unit) {
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .heightIn(min = 40.dp)
-            .background(FsColor.gold.copy(alpha = 0.10f), shape)
-            .border(1.dp, FsColor.gold, shape)
+            .background(FsColor.ledgerMetalGilt.copy(alpha = 0.10f), shape)
+            .border(1.dp, FsColor.ledgerMetalGilt, shape)
             .padding(start = 14.dp)
             .semantics { selected = true },
     ) {
-        Text(text, style = ScaledType.meta, color = FsColor.strong, maxLines = 1)
+        Text(text, style = ScaledType.meta, color = FsColor.ledgerInk1, maxLines = 1)
         IconButton(onClick = clear, modifier = Modifier.size(FsTarget.min)) {
-            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.roster_chip_clear), tint = FsColor.gold, modifier = Modifier.size(16.dp))
+            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.roster_chip_clear), tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -339,10 +339,10 @@ fun RosterRowView(entry: RosterEntry, copy: RosterCopy, open: (RosterEntry) -> U
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 NameText(entry.name, ScaledType.bodyStrong, classColor(entry.className), Modifier.weight(1f, fill = false))
                 if (entry.supporter) {
-                    Icon(painterResource(R.drawable.ic_supporter), contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(13.dp))
+                    Icon(painterResource(R.drawable.ic_supporter), contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(13.dp))
                 }
             }
-            Text(copy.meta(entry), style = ScaledType.meta, color = FsColor.muted)
+            Text(copy.meta(entry), style = ScaledType.meta, color = FsColor.ledgerInk2)
             // Largest text: the number only, under the name (spec 9).
             if (large) Standing(entry.standing, copy, showsBar = false, alignment = Alignment.Start)
         }
@@ -350,7 +350,7 @@ fun RosterRowView(entry: RosterEntry, copy: RosterCopy, open: (RosterEntry) -> U
             Box(Modifier.clearAndSetSemantics {}) { Standing(entry.standing, copy, showsBar = !narrow, alignment = Alignment.End) }
         }
         if (entry.opensPage) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted, modifier = Modifier.clearAndSetSemantics {})
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.clearAndSetSemantics {})
         }
     }
 }
@@ -360,17 +360,17 @@ private fun Standing(standing: RosterStanding, copy: RosterCopy, showsBar: Boole
     when (standing) {
         is RosterStanding.Attended -> Column(horizontalAlignment = alignment, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (showsBar) AttendanceBar(standing)
-            Text(copy.attendance(standing), style = ScaledType.meta.copy(fontFeatureSettings = TABULAR), color = FsColor.strong)
+            Text(copy.attendance(standing), style = ScaledType.meta.copy(fontFeatureSettings = TABULAR), color = FsColor.ledgerInk1)
         }
         RosterStanding.NoNights -> Text(
             stringResource(R.string.roster_noNights),
             style = ScaledType.meta,
-            color = FsColor.muted,
+            color = FsColor.ledgerInk2,
             textAlign = if (alignment == Alignment.End) TextAlign.End else TextAlign.Start,
             modifier = Modifier.widthIn(max = 120.dp),
         )
-        RosterStanding.Waiting -> Tag(stringResource(R.string.roster_waitingTag), FsColor.gold)
-        RosterStanding.NoAccount -> Tag(stringResource(R.string.roster_noAccountTag), FsColor.muted)
+        RosterStanding.Waiting -> Tag(stringResource(R.string.roster_waitingTag), FsColor.ledgerMetalGilt)
+        RosterStanding.NoAccount -> Tag(stringResource(R.string.roster_noAccountTag), FsColor.ledgerInk2)
     }
 }
 
@@ -394,8 +394,8 @@ private fun NoMatch() {
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).raidQuietCard().padding(16.dp),
     ) {
-        Text(stringResource(R.string.roster_empty_title), style = ScaledType.lead, color = FsColor.strong)
-        Text(stringResource(R.string.roster_empty_body), style = ScaledType.meta, color = FsColor.muted)
+        Text(stringResource(R.string.roster_empty_title), style = ScaledType.lead, color = FsColor.ledgerInk1)
+        Text(stringResource(R.string.roster_empty_body), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 

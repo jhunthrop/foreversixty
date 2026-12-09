@@ -173,7 +173,7 @@ data class ItemQuality(val value: Int?) {
         get() = when (value) {
             3 -> FsColor.rarityRareText
             4 -> FsColor.rarityEpicText
-            null -> FsColor.muted
+            null -> FsColor.ledgerInk2
             else -> border
         }
 }

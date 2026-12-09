@@ -117,18 +117,23 @@ class RaidActionReceiver : BroadcastReceiver() {
 
 /** The buttons of a raid notification, in the order the spec draws them. */
 object RaidNotificationActions {
+    /** The answers a raid push carries, in the order it draws them (board android-7). */
+    val PUSH_ANSWERS: List<SignupState> = listOf(SignupState.In, SignupState.Late, SignupState.Out)
+
+    private fun actionOf(state: SignupState): String = when (state) {
+        SignupState.In -> RaidPushCategory.ACTION_IN
+        SignupState.Late -> RaidPushCategory.ACTION_LATE
+        SignupState.Out -> RaidPushCategory.ACTION_OUT
+        else -> error("A raid push carries no $state action")
+    }
+
     /** The Raids channel, created with the other groups ([PushGroup.createChannels]). */
     val CHANNEL_RAIDS: String get() = PushGroup.Raids.channelId
 
     fun actions(context: Context, category: String, data: Map<String, String>, tag: String?, id: Int): List<NotificationCompat.Action> {
         val ids = when (category) {
-            // Raid night's countdown carries the same four answers (spec F2, mock m-android-lock).
-            RaidPushCategory.SIGNUP, RaidPushCategory.LIVE -> listOf(
-                RaidPushCategory.ACTION_IN to context.getString(R.string.shared_raid_answer_going),
-                RaidPushCategory.ACTION_LATE to context.getString(R.string.shared_raid_answer_late),
-                RaidPushCategory.ACTION_BENCH to context.getString(R.string.shared_raid_answer_bench),
-                RaidPushCategory.ACTION_OUT to context.getString(R.string.shared_raid_answer_cant),
-            )
+            // Board android-7: Going, Late and Can't on the push; Bench and Maybe stay on the raid page.
+            RaidPushCategory.SIGNUP, RaidPushCategory.LIVE -> PUSH_ANSWERS.map { state -> actionOf(state) to context.getString(state.label) }
             RaidPushCategory.ASK_SPEC -> listOf(
                 RaidPushCategory.ACTION_ASK_SPEC to context.getString(R.string.push_action_askSpec),
                 RaidPushCategory.ACTION_OUT to context.getString(R.string.shared_raid_answer_cant),

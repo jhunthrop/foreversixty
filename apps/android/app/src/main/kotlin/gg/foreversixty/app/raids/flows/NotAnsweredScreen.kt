@@ -113,7 +113,7 @@ private fun Mention(mention: MentionContent, actions: NotAnsweredActions) {
     Text(
         mention.preview,
         style = PREVIEW,
-        color = FsColor.text,
+        color = FsColor.ledgerInk1,
         modifier = Modifier
             .padding(top = FsSpace.space3)
             .fillMaxWidth()
@@ -147,7 +147,7 @@ private fun Raider(row: NotAnsweredRow, rowActions: RowActions, last: Boolean, a
 private fun Marked(state: SignupState, undo: () -> Unit) {
     Row {
         FlowNote(stringResource(R.string.raid_na_marked, stringResource(state.label)) + SEPARATOR)
-        Text(stringResource(R.string.raid_na_undo), style = LINK, color = FsColor.gold, modifier = Modifier.clickable(role = Role.Button, onClick = undo))
+        Text(stringResource(R.string.raid_na_undo), style = LINK, color = FsColor.ledgerMetalGilt, modifier = Modifier.clickable(role = Role.Button, onClick = undo))
     }
 }
 
@@ -160,10 +160,10 @@ private fun SiteLine(open: () -> Unit) {
         buildAnnotatedString {
             append(site)
             append(" ")
-            withStyle(SpanStyle(color = FsColor.gold, fontWeight = FontWeight.SemiBold)) { append(link) }
+            withStyle(SpanStyle(color = FsColor.ledgerMetalGilt, fontWeight = FontWeight.SemiBold)) { append(link) }
         },
         style = FsType.small,
-        color = FsColor.muted,
+        color = FsColor.ledgerInk2,
         modifier = Modifier.padding(top = FsSpace.space4).clickable(role = Role.Button, onClick = open),
     )
 }

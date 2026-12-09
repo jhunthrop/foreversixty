@@ -163,7 +163,7 @@ private fun SearchBar(
             }
         }
         IconButton(onClick = onToggle) {
-            Icon(if (open) Icons.Filled.Close else Icons.Filled.Search, contentDescription = label, tint = FsColor.text)
+            Icon(if (open) Icons.Filled.Close else Icons.Filled.Search, contentDescription = label, tint = FsColor.ledgerInk1)
         }
     }
 }

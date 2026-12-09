@@ -53,7 +53,7 @@ fun LiveSurfacesCard(settings: LiveSurfaceSettings) {
 fun LiveSurfacesSection(raidOn: Boolean, simOn: Boolean, onRaid: (Boolean) -> Unit, onSim: (Boolean) -> Unit) {
     Column {
         Text(
-            stringResource(R.string.live_settings), style = FsType.label, color = FsColor.muted,
+            stringResource(R.string.live_settings), style = FsType.label, color = FsColor.ledgerInk2,
             modifier = Modifier.padding(start = FsSpace.space4, bottom = FsSpace.space2),
         )
         AccountCard {
@@ -72,10 +72,10 @@ private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Un
             .padding(horizontal = FsSpace.space4, vertical = FsSpace.space2),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = ScaledType.bodyStrong, color = FsColor.strong, modifier = Modifier.weight(1f))
+        Text(title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
         Switch(
             checked = checked, onCheckedChange = null,
-            colors = SwitchDefaults.colors(checkedTrackColor = FsColor.gold, checkedThumbColor = FsColor.bg),
+            colors = SwitchDefaults.colors(checkedTrackColor = FsColor.ledgerMetalGilt, checkedThumbColor = FsColor.ledgerSurfaceCanvas),
         )
     }
 }

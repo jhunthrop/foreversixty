@@ -132,7 +132,7 @@ fun FiltersSheetContent(state: FiltersSheetState, actions: FiltersActions, scrol
 
 @Composable
 private fun Title(text: String) {
-    Text(text, style = ScaledType.sec, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+    Text(text, style = ScaledType.sec, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
 }
 
 /** The Encounter row: the current encounter and a chevron, opening the list. */
@@ -145,8 +145,8 @@ private fun EncounterField(filters: RankingsFilters, encounters: List<RankedEnco
             .clickable(role = Role.Button) { actions.chooseEncounter(true) }.padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(name, style = ScaledType.bodyStrong, color = FsColor.strong, modifier = Modifier.weight(1f))
-        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.muted)
+        Text(name, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.ledgerInk2)
     }
 }
 
@@ -156,10 +156,10 @@ private fun TodayOnly(on: Boolean, set: (Boolean) -> Unit) {
         Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = on, role = Role.Switch, onValueChange = set),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.rank_filter_today), style = ScaledType.body, color = FsColor.text, modifier = Modifier.weight(1f))
+        Text(stringResource(R.string.rank_filter_today), style = ScaledType.body, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
         Switch(
             checked = on, onCheckedChange = null,
-            colors = SwitchDefaults.colors(checkedTrackColor = FsColor.gold, checkedThumbColor = FsColor.bg, uncheckedTrackColor = FsColor.raised, uncheckedBorderColor = FsColor.line),
+            colors = SwitchDefaults.colors(checkedTrackColor = FsColor.ledgerMetalGilt, checkedThumbColor = FsColor.ledgerSurfaceCanvas, uncheckedTrackColor = FsColor.ledgerSurfacePanel, uncheckedBorderColor = FsColor.line),
         )
     }
 }
@@ -171,7 +171,7 @@ private fun EncounterList(state: FiltersSheetState, actions: FiltersActions) {
     Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
         Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { actions.chooseEncounter(false) }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.rank_filters), tint = FsColor.strong)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.rank_filters), tint = FsColor.ledgerInk1)
             }
             Title(stringResource(R.string.rank_filter_encounter))
         }
@@ -190,10 +190,10 @@ private fun EncounterList(state: FiltersSheetState, actions: FiltersActions) {
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(encounter.name, style = ScaledType.bodyStrong, color = if (current) FsColor.goldHover else FsColor.strong)
-                        Text(copy.encounterMeta(encounter), style = ScaledType.meta, color = FsColor.muted)
+                        Text(encounter.name, style = ScaledType.bodyStrong, color = if (current) FsColor.ledgerMetalGiltHi else FsColor.ledgerInk1)
+                        Text(copy.encounterMeta(encounter), style = ScaledType.meta, color = FsColor.ledgerInk2)
                     }
-                    if (current) Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(20.dp))
+                    if (current) Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(20.dp))
                 }
             }
         }

@@ -50,7 +50,7 @@ fun UpgradeWidgetContent(figures: UpgradeFigures, medium: Boolean, icons: Map<In
                 if (sentence != null || gain == null) {
                     Text(sentence.orEmpty(), style = if (figures.opensApp) styles.link else styles.body, maxLines = 4)
                 } else {
-                    Text(gain, style = styles.cardBig(FsColor.gold), maxLines = 1)
+                    Text(gain, style = styles.cardBig(FsColor.ledgerMetalGilt), maxLines = 1)
                     Spacer(GlanceModifier.height(WidgetDesign.cardGap))
                     Text(context.getString(R.string.widget_card_nextUpgrade), style = styles.cardLine, maxLines = 1)
                     figures.item?.takeIf { medium }?.let {

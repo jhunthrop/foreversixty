@@ -74,13 +74,13 @@ fun ProfileMenuDrawer(
     ModalNavigationDrawer(
         drawerState = drawer,
         gesturesEnabled = gesturesEnabled || drawer.isOpen,
-        scrimColor = FsColor.bg.copy(alpha = SCRIM_ALPHA),
+        scrimColor = FsColor.ledgerSurfaceCanvas.copy(alpha = SCRIM_ALPHA),
         drawerContent = {
             ModalDrawerSheet(
                 drawerState = drawer,
-                drawerContainerColor = FsColor.raised,
-                // Material 3's drawer: rounded at its open edge (round 5, mock m-android-menu).
-                drawerShape = androidx.compose.material3.DrawerDefaults.shape,
+                // The leather and its torn edge are the menu's own (ProfileMenu); the sheet only holds it.
+                drawerContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                drawerShape = androidx.compose.ui.graphics.RectangleShape,
                 modifier = Modifier.fillMaxWidth(WIDTH).fillMaxHeight(),
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0.dp),
             ) {
@@ -217,7 +217,7 @@ fun MenuScreen(features: ShellFeatures, destination: MenuDestination, onPickClas
 @Composable
 private fun BackButton(onBack: () -> Unit) {
     IconButton(onClick = onBack) {
-        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = FsColor.strong)
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = FsColor.ledgerInk1)
     }
 }
 

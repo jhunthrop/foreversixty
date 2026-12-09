@@ -49,7 +49,7 @@ fun NotAnsweredRoute(
         }
         when (val phase = model.phase) {
             NotAnsweredModel.Phase.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = FsColor.gold)
+                CircularProgressIndicator(color = FsColor.ledgerMetalGilt)
             }
             NotAnsweredModel.Phase.Failed -> FlowPage { FlowNote(stringResource(R.string.raid_failed)) }
             is NotAnsweredModel.Phase.Loaded -> {

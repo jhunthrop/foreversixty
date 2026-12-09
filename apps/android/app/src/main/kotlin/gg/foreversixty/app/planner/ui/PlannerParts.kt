@@ -92,14 +92,14 @@ fun PlannerChip(label: String, description: String, onClick: () -> Unit) {
         Row(
             Modifier
                 .heightIn(min = 36.dp)
-                .background(FsColor.raised, shape)
+                .background(FsColor.ledgerSurfacePanel, shape)
                 .border(1.dp, FsColor.line, shape)
                 .padding(start = 14.dp, end = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(label, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(18.dp))
+            Text(label, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -119,7 +119,7 @@ fun StepButton(icon: Painter, description: String, enabled: Boolean, onClick: ()
             .alpha(if (dimmed) DISABLED_ALPHA else 1f),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = FsColor.strong, modifier = Modifier.size(22.dp))
+        Icon(icon, contentDescription = null, tint = FsColor.ledgerInk1, modifier = Modifier.size(22.dp))
     }
 }
 

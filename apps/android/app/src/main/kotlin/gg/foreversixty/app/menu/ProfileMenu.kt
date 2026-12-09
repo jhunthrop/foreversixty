@@ -53,7 +53,20 @@ import gg.foreversixty.app.designsystem.classColor
 import gg.foreversixty.app.designsystem.parityContent
 import gg.foreversixty.app.designsystem.parityItem
 import gg.foreversixty.app.designsystem.parityRegion
-import gg.foreversixty.app.designsystem.surfaceBand
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import gg.foreversixty.app.designsystem.FsFont
+import gg.foreversixty.app.designsystem.TornEdgeDepth
+import gg.foreversixty.app.designsystem.tornSideLeather
+import gg.foreversixty.app.designsystem.R as DsR
 import gg.foreversixty.app.flows.FlowRule
 import gg.foreversixty.app.flows.SUB
 import gg.foreversixty.app.model.AccountCharacter
@@ -98,7 +111,11 @@ fun ProfileMenu(
     refresh: MenuRefresh = MenuRefresh.Idle,
 ) {
     // The status bar's inset sits outside the scroll, so nothing scrolls under the clock.
-    Column(modifier.windowInsetsPadding(WindowInsets.statusBars).verticalScroll(rememberScrollState()).parityContent()) {
+    // Board android-6: the whole sheet is leather with its torn right edge, the tear kept clear.
+    Column(
+        modifier.tornSideLeather().padding(end = TornEdgeDepth).windowInsetsPadding(WindowInsets.statusBars)
+            .verticalScroll(rememberScrollState()).parityContent(),
+    ) {
         val you = model?.you
         if (model == null || you == null) {
             Band { SignedOutHead(actions.onSignIn) }
@@ -109,8 +126,8 @@ fun ProfileMenu(
                 if (model.switchTo.isNotEmpty() || model.lowLevel.isNotEmpty()) SwitchSection(model, lowLevelOpen, actions.onSwitch)
                 MenuSection(R.string.menu_tools) { ToolRows(MenuDestination.tools, actions.onOpen) }
                 MenuSection(R.string.menu_account) {
-                    MenuDestination.account.forEachIndexed { index, destination ->
-                        MenuRow(labelOf(destination), accountLine(destination, lines), last = index == MenuDestination.account.lastIndex) {
+                    MenuDestination.account.forEach { destination ->
+                        MenuRow(labelOf(destination), accountLine(destination, lines), iconOf(destination)) {
                             actions.onOpen(destination)
                         }
                     }
@@ -121,13 +138,12 @@ fun ProfileMenu(
     }
 }
 
-/** The painted band at the drawer's top (the mock's `.you`), under the status bar. */
+/** The drawer's head (board android-6 `.you`): on the sheet's leather, under the status bar. */
 @Composable
 private fun Band(content: @Composable () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .surfaceBand()
             .padding(start = SIDE, end = SIDE, top = BAND_TOP, bottom = FsSpace.space3),
     ) { content() }
 }
@@ -150,7 +166,7 @@ private fun YouHead(you: AccountCharacter, model: MenuModel, refresh: MenuRefres
             Column(Modifier.weight(1f)) {
                 Text(you.name, style = NAME, color = classColor(you.className), modifier = Modifier.semantics { heading() })
                 Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD_META)) {
-                    Text(headLine(you), style = FsType.small, color = FsColor.text)
+                    Text(headLine(you), style = FsType.small, color = FsColor.ledgerInk1)
                     if (model.isMain) MainTag()
                 }
             }
@@ -174,8 +190,8 @@ private fun BattleNetStamp(updated: String, stale: Boolean, syncFailed: Boolean,
     val stamp = if (syncFailed) stringResource(R.string.menu_syncError) else updated
     val stampColor = when {
         syncFailed -> FsColor.wipe
-        stale -> FsColor.warn
-        else -> FsColor.text
+        stale -> FsColor.ledgerWarn
+        else -> FsColor.ledgerInk1
     }
     val action = stringResource(
         when {
@@ -184,7 +200,7 @@ private fun BattleNetStamp(updated: String, stale: Boolean, syncFailed: Boolean,
             else -> R.string.menu_refresh
         },
     )
-    val actionColor = if (refreshing) FsColor.muted else FsColor.gold
+    val actionColor = if (refreshing) FsColor.ledgerInk2 else FsColor.ledgerMetalGilt
     // Round 4 row 10: only the action takes the press, inside its own 48 dp target; the stamp is text.
     // Round 5 a2: while refreshing the press is gone with its ripple (no patch behind `Refreshing…`).
     val press = if (refreshing) Modifier.semantics { disabled() } else Modifier.clickable(role = Role.Button, onClick = onRefresh)
@@ -207,7 +223,7 @@ private fun BattleNetStamp(updated: String, stale: Boolean, syncFailed: Boolean,
                     append(STAMP_DOT)
                 },
                 style = STAMP,
-                color = FsColor.text,
+                color = FsColor.ledgerInk1,
                 modifier = Modifier.weight(1f, fill = false),
             )
             actionText(Modifier)
@@ -221,10 +237,10 @@ private fun MainTag() {
     Text(
         stringResource(R.string.menu_main),
         style = TAG,
-        color = FsColor.gold,
+        color = FsColor.ledgerMetalGilt,
         modifier = Modifier
             .padding(top = FsSpace.space1)
-            .border(1.dp, FsColor.gold, RoundedCornerShape(FsRadius.control))
+            .border(1.dp, FsColor.ledgerMetalGilt, RoundedCornerShape(FsRadius.control))
             .padding(horizontal = FsSpace.space2, vertical = 1.dp),
     )
 }
@@ -233,11 +249,11 @@ private fun MainTag() {
 private fun SignedOutHead(onSignIn: () -> Unit) {
     Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD)) {
         Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD_TITLE)) {
-            Text(stringResource(R.string.menu_out_title), style = NAME, color = FsColor.cream, modifier = Modifier.semantics { heading() })
+            Text(stringResource(R.string.menu_out_title), style = NAME, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
             Text(
                 stringResource(R.string.signin_body),
                 style = FsType.small,
-                color = FsColor.text,
+                color = FsColor.ledgerInk1,
                 modifier = Modifier.padding(top = FsSpace.space1).fillMaxWidth().parityRegion(ParityRegion.HEAD_META),
             )
         }
@@ -261,7 +277,7 @@ private fun SwitchSection(model: MenuModel, lowLevelOpen: Boolean, onSwitch: (Ac
             Text(
                 if (showLow) stringResource(R.string.menu_hideLow) else stringResource(R.string.menu_showLow, model.lowLevel.size),
                 style = FsType.bodyStrong,
-                color = FsColor.gold,
+                color = FsColor.ledgerMetalGilt,
                 modifier = Modifier
                     .heightIn(min = FsTarget.min)
                     .wrapContentHeight(Alignment.CenterVertically)
@@ -285,23 +301,21 @@ private fun CharacterRow(character: AccountCharacter, last: Boolean, onSwitch: (
         CharacterPortrait(character.avatarUrl, character.faction, PORTRAIT, className = character.className)
         Column {
             Text(character.name, style = FsType.item, color = classColor(character.className))
-            Text(switchLine(character), style = SUB, color = FsColor.muted)
+            Text(switchLine(character), style = SUB, color = FsColor.ledgerInk2)
         }
     }
     if (!last) FlowRule()
 }
 
-/** A section of the drawer: the cream display title (16, the mock's `.drawer h3`), then its rows. */
+/** A section of the drawer (board android-6 `.drawer h3`): the spaced capital label and its gilt rule, then its rows. */
 @Composable
 private fun MenuSection(@StringRes title: Int, rows: @Composable () -> Unit) {
     val text = stringResource(title)
     Column(Modifier.parityRegion(ParityRegion.section(text))) {
-        Text(
-            text,
-            style = SECTION,
-            color = FsColor.cream,
-            modifier = Modifier.semantics { heading() }.padding(top = SECTION_TOP, bottom = SECTION_BOTTOM),
-        )
+        Row(Modifier.padding(top = SECTION_TOP, bottom = SECTION_BOTTOM), verticalAlignment = Alignment.CenterVertically) {
+            Text(text.uppercase(), style = SECTION, color = FsColor.ledgerInk3, modifier = Modifier.semantics { heading() })
+            Box(Modifier.padding(start = FsSpace.space3).weight(1f).height(1.dp).background(FsColor.ledgerRuleGiltSoft))
+        }
         rows()
     }
 }
@@ -309,36 +323,54 @@ private fun MenuSection(@StringRes title: Int, rows: @Composable () -> Unit) {
 /** The tools as labels alone (owner ruling 2026-11-09): the ported site tools are secondary entry points. */
 @Composable
 private fun ToolRows(tools: List<MenuDestination>, onOpen: (MenuDestination) -> Unit) {
-    tools.forEachIndexed { index, tool -> MenuRow(labelOf(tool), null, last = index == tools.lastIndex) { onOpen(tool) } }
+    tools.forEach { tool -> MenuRow(labelOf(tool), null, iconOf(tool)) { onOpen(tool) } }
 }
 
+/** A drawer row (board android-6): the kit's glyph in the icon ink, the title in the display face, its line at the end. */
 @Composable
-private fun MenuRow(@StringRes title: Int, line: String?, last: Boolean, onClick: () -> Unit) {
-    Column(
+private fun MenuRow(@StringRes title: Int, line: String?, @DrawableRes icon: Int, onClick: () -> Unit) {
+    Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = FsTarget.min)
             .parityItem(ParityItemKind.Row)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = ROW_PAD),
-        verticalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(FsSpace.space4),
     ) {
-        Text(stringResource(title), style = FsType.item, color = FsColor.strong)
-        line?.let { Text(it, style = SUB, color = FsColor.muted) }
+        Icon(painterResource(icon), contentDescription = null, tint = FsColor.ledgerInkIcon, modifier = Modifier.size(ROW_ICON))
+        Text(stringResource(title), style = ROW_TITLE, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+        line?.let { Text(it, style = SUB, color = FsColor.ledgerInk2, textAlign = TextAlign.End, modifier = Modifier.weight(1f, fill = false)) }
     }
-    if (!last) FlowRule()
+}
+
+/** Each destination's glyph from the ledger kit (design/mocks/_ledger/img/ui, tools/gen_ui_icons.py). */
+@DrawableRes
+private fun iconOf(destination: MenuDestination): Int = when (destination) {
+    MenuDestination.Guides -> DsR.drawable.ic_ledger_guides
+    MenuDestination.Tiers -> DsR.drawable.ic_ledger_tier_list
+    MenuDestination.PatchNotes -> DsR.drawable.ic_ledger_setup
+    MenuDestination.Sims -> DsR.drawable.ic_ledger_sim
+    MenuDestination.Logs -> DsR.drawable.ic_ledger_logs
+    MenuDestination.Planner -> DsR.drawable.ic_ledger_planner
+    MenuDestination.Rankings -> DsR.drawable.ic_ledger_rankings
+    MenuDestination.Notifications -> DsR.drawable.ic_ledger_bell
+    MenuDestination.Devices -> DsR.drawable.ic_ledger_account
+    MenuDestination.OfflineData -> DsR.drawable.ic_ledger_download
+    MenuDestination.Settings -> DsR.drawable.ic_ledger_manage
 }
 
 @Composable
 private fun Footer(lines: MenuLines, actions: MenuActions) {
     Column(Modifier.padding(top = FsSpace.space6, bottom = FsSpace.space4)) {
         // The site footer's fan line and operator line (web/src/lib/footer-copy.ts), word for word.
-        Text(stringResource(R.string.menu_legal_fan), style = FsType.small, color = FsColor.muted)
-        Text(stringResource(R.string.menu_legal_operator, lines.year.toString()), style = FsType.small, color = FsColor.muted)
-        Text(lines.version, style = FsType.small, color = FsColor.muted, modifier = Modifier.padding(top = FsSpace.space3))
+        Text(stringResource(R.string.menu_legal_fan), style = FsType.small, color = FsColor.ledgerInk2)
+        Text(stringResource(R.string.menu_legal_operator, lines.year.toString()), style = FsType.small, color = FsColor.ledgerInk2)
+        Text(lines.version, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = FsSpace.space3))
         Row(verticalAlignment = Alignment.CenterVertically) {
             FooterLink(R.string.menu_help, actions.onHelp)
-            Text(" · ", style = FsType.small, color = FsColor.muted)
+            Text(" · ", style = FsType.small, color = FsColor.ledgerInk2)
             FooterLink(R.string.menu_privacy, actions.onPrivacy)
         }
     }
@@ -349,7 +381,7 @@ private fun FooterLink(@StringRes text: Int, onClick: () -> Unit) {
     Text(
         stringResource(text),
         style = FsType.small.copy(fontWeight = FsType.bodyStrong.fontWeight),
-        color = FsColor.gold,
+        color = FsColor.ledgerMetalGilt,
         modifier = Modifier
             .heightIn(min = FsTarget.min)
             .wrapContentHeight(Alignment.CenterVertically)
@@ -419,6 +451,8 @@ private const val LINE_DOT = " · "
 private val CREST = 56.dp
 private val PORTRAIT = 40.dp
 private val SIDE = 18.dp
+private val ROW_ICON = 22.dp
+private val ROW_TITLE = FsType.item.copy(fontFamily = FsFont.title, fontWeight = FontWeight.Normal, fontSize = 19.sp)
 private val BAND_TOP = 18.dp
 private val ROW_PAD = 7.dp
 private val SECTION_TOP = 14.dp

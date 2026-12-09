@@ -19,7 +19,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -32,26 +35,25 @@ import gg.foreversixty.app.designsystem.ScaledType
 import gg.foreversixty.app.designsystem.parityItem
 
 /**
- * Material 3's segmented buttons in the round-5 look (spec Mobile, Android): one 48 dp pill with a
- * rule between the segments, the selected one filled teal inside the teal edge, as iOS and the web
- * primary (a1). The raid's four answers. Each segment is a button in the parity inventory, as the
- * mock's answers are. From font scale 1.5 the four stack two by two, as iOS does at accessibility
- * sizes (a2). Not [enabled] (offline, locked) the pill dims to the quiet tokens, keeps the answer
- * marked and reads as disabled to TalkBack (R16).
+ * The answer control (the mocks' `.seg.full.answer`, ledger.css `.seg`): one dark tray, a gilt
+ * hairline between the segments, nothing filled before an answer; the chosen segment rises as a
+ * leather face inside a gilt edge (selection is gold, never oxblood). The raid's five answers. Each
+ * segment is a button in the parity inventory. From font scale 1.5 the answers stack two to a row
+ * (a2). Not [enabled] (offline, locked) the tray dims, keeps the answer marked and reads as
+ * disabled to TalkBack (R16).
  */
 @Composable
 fun FlowSegmented(labels: List<String>, selected: String?, modifier: Modifier = Modifier, enabled: Boolean = true, onPress: (Int) -> Unit) {
     val colors = ChoiceColors.of(enabled)
     val stacked = LocalDensity.current.fontScale >= LARGE_TEXT_SCALE && labels.size > STACK_COLUMNS
-    // Round 4 row 4: the 2 x 2 stack at radius 4, as the web draws a grid; the one row stays the pill.
-    val shape = if (stacked) RoundedCornerShape(FsRadius.control) else RoundedCornerShape(percent = 50)
+    val shape = RoundedCornerShape(TRAY_RADIUS)
     val rows = if (stacked) labels.withIndex().chunked(STACK_COLUMNS) else listOf(labels.withIndex().toList())
-    Column(modifier.fillMaxWidth().clip(shape).border(1.dp, colors.edge, shape)) {
+    Column(modifier.fillMaxWidth().clip(shape).background(colors.trayBrush).border(1.dp, colors.edge, shape)) {
         rows.forEachIndexed { rowIndex, row ->
-            if (rowIndex > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(colors.edge))
+            if (rowIndex > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(colors.divider))
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                 row.forEachIndexed { at, (index, label) ->
-                    if (at > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(colors.edge))
+                    if (at > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(colors.divider))
                     Segment(label, label == selected, enabled, colors, Modifier.weight(1f)) { onPress(index) }
                 }
             }
@@ -61,31 +63,47 @@ fun FlowSegmented(labels: List<String>, selected: String?, modifier: Modifier = 
 
 @Composable
 private fun Segment(label: String, on: Boolean, enabled: Boolean, colors: ChoiceColors, modifier: Modifier, onPress: () -> Unit) {
+    val face = RoundedCornerShape(FACE_RADIUS)
     Box(
         modifier
             .height(FsTarget.min)
             .parityItem(ParityItemKind.Button)
-            .background(if (on) colors.selected else Color.Transparent)
-            .then(if (on) Modifier.border(1.dp, colors.selectedEdge) else Modifier)
+            .then(if (on) Modifier.padding(2.dp).clip(face).background(colors.selectedBrush).border(1.dp, colors.selectedEdge, face) else Modifier)
             .clickable(enabled = enabled, role = Role.Button, onClick = onPress)
             .semantics { this.selected = on },
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = ScaledType.segment, color = colors.text, maxLines = 1)
+        Text(label, style = ScaledType.segment, color = if (on) colors.selectedText else colors.text, maxLines = 1)
     }
 }
 
-/** Two answers to a row when the four stack. */
+/** Two answers to a row when they stack. */
 private const val STACK_COLUMNS = 2
+private val TRAY_RADIUS = 8.dp
+private val FACE_RADIUS = 6.dp
 
 /**
- * A choice's outline, selected fill, the selected one's edge and label, from the tokens (a1: the
- * fill is teal inside the teal edge); the disabled set is the quiet one.
+ * A choice's tray, its edge and dividers, the chosen face, its gilt edge and the inks, from the
+ * ledger tokens; the disabled set is the dulled one.
  */
-internal data class ChoiceColors(val edge: Color, val selected: Color, val selectedEdge: Color, val text: Color) {
+internal data class ChoiceColors(
+    val trayBrush: Brush,
+    val edge: Color,
+    val divider: Color,
+    val selectedBrush: Brush,
+    val selectedEdge: Color,
+    val text: Color,
+    val selectedText: Color,
+) {
     companion object {
-        private val ENABLED = ChoiceColors(FsColor.rule, FsColor.teal, FsColor.tealEdge, FsColor.strong)
-        private val DISABLED = ChoiceColors(FsColor.line, FsColor.teal, FsColor.line, FsColor.muted)
+        private val TRAY = Brush.verticalGradient(listOf(Color(0xFF2A1F17), Color(0xFF1D150F)))
+        private val FACE = Brush.verticalGradient(listOf(Color(0xFF4A3521), Color(0xFF3A2A1F)))
+        private val ENABLED = ChoiceColors(
+            TRAY, FsColor.ledgerLineInset, Color(0x38D8B25A), FACE, FsColor.ledgerMetalGilt, FsColor.ledgerInk1, FsColor.ledgerMetalGiltHi,
+        )
+        private val DISABLED = ChoiceColors(
+            SolidColor(Color(0xFF1D150F)), Color(0xFF3A2F26), Color(0x1FD8B25A), FACE, FsColor.ledgerLineInset, FsColor.ledgerInk3, FsColor.ledgerInk2,
+        )
 
         fun of(enabled: Boolean): ChoiceColors = if (enabled) ENABLED else DISABLED
     }

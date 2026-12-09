@@ -15,9 +15,9 @@ import gg.foreversixty.app.designsystem.FsColor
 
 /** How a role stands against the raid's target: met, close, short; [None] without a target. */
 enum class TallyTone(val color: Color) {
-    None(FsColor.strong),
+    None(FsColor.ledgerInk1),
     Met(FsColor.kill),
-    Close(FsColor.gold),
+    Close(FsColor.ledgerMetalGilt),
     Short(FsColor.wipe),
 }
 
@@ -71,7 +71,7 @@ fun FlowTallyLine(items: List<TallyItem>, modifier: Modifier = Modifier) {
             withStyle(SpanStyle(color = item.tone.color)) { append(item.compact(res)) }
         }
     }
-    Text(text, style = SUB, color = FsColor.muted, modifier = modifier)
+    Text(text, style = SUB, color = FsColor.ledgerInk2, modifier = modifier)
 }
 
 /** `Healers` then the count in its tone: a Who is coming row's title. */

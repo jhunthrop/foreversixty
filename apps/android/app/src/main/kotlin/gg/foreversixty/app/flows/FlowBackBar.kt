@@ -18,7 +18,7 @@ import gg.foreversixty.app.designsystem.FsTopBar
 fun FlowBackBar(backTo: String, back: () -> Unit, share: (() -> Unit)? = null) {
     FsTopBar(null, stringResource(R.string.flows_backTo, backTo), back) {
         if (share != null) {
-            IconButton(onClick = share) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_action), tint = FsColor.strong) }
+            IconButton(onClick = share) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_action), tint = FsColor.ledgerInk1) }
         }
     }
 }

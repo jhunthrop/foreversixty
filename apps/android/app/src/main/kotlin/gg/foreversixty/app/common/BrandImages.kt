@@ -54,7 +54,7 @@ fun ClassCrest(className: String?, size: Dp, modifier: Modifier = Modifier) {
         modifier
             .size(size)
             .clip(CircleShape)
-            .background(FsColor.raised)
+            .background(FsColor.ledgerSurfacePanel)
             .border(2.dp, color.copy(alpha = RING_ALPHA), CircleShape),
     ) {
         crestOf(className)?.let {

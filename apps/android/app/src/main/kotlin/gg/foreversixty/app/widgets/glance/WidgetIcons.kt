@@ -38,7 +38,7 @@ internal object WidgetIcons {
         val radius = SIZE_PX * RADIUS_FRACTION
         val border = SIZE_PX * BORDER_FRACTION
         val bounds = RectF(0f, 0f, SIZE_PX.toFloat(), SIZE_PX.toFloat())
-        canvas.drawRoundRect(bounds, radius, radius, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = FsColor.cardTop.toArgb() })
+        canvas.drawRoundRect(bounds, radius, radius, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = FsColor.ledgerSurfacePanel.toArgb() })
         art?.let { canvas.drawBitmap(it, null, RectF(border, border, SIZE_PX - border, SIZE_PX - border), Paint(Paint.FILTER_BITMAP_FLAG)) }
         val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE

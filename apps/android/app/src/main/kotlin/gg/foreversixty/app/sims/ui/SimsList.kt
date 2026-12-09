@@ -108,7 +108,7 @@ private fun ServerSection(content: SimsContent, state: SimsListState, specs: Spe
                         )
                     }
                     if (hasMore) {
-                        Text(stringResource(R.string.sims_overflow), style = ScaledType.meta, color = FsColor.muted, modifier = Modifier.padding(16.dp))
+                        Text(stringResource(R.string.sims_overflow), style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.padding(16.dp))
                     }
                 }
             }
@@ -145,7 +145,7 @@ private fun MineFooter(content: SimsContent, state: SimsListState, actions: Sims
             // The spinner row loads the next page as it scrolls into view.
             LaunchedEffect(content.page) { actions.loadMore() }
             Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = FsColor.gold, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                CircularProgressIndicator(color = FsColor.ledgerMetalGilt, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
             }
         }
     }
@@ -153,7 +153,7 @@ private fun MineFooter(content: SimsContent, state: SimsListState, actions: Sims
 
 @Composable
 private fun EmptyCard(text: String) {
-    Text(text, style = ScaledType.meta, color = FsColor.muted, modifier = Modifier.fillMaxWidth().quietCard().padding(16.dp))
+    Text(text, style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.fillMaxWidth().quietCard().padding(16.dp))
 }
 
 @Composable
@@ -185,5 +185,5 @@ private fun SkeletonSection(height: Dp, icon: Dp) {
 
 @Composable
 fun Bar(width: Dp, height: Dp) {
-    Box(Modifier.width(width).height(height).background(FsColor.cardTop, RoundedCornerShape(4.dp)))
+    Box(Modifier.width(width).height(height).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(4.dp)))
 }

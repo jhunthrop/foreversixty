@@ -57,13 +57,13 @@ fun HomeHeroHead(title: String, facts: List<String>, className: String?) {
                 Spacer(Modifier.width(FsSpace.space3))
             }
             Column(Modifier.weight(1f)) {
-                val color = if (className != null) classColor(className) else FsColor.cream
+                val color = if (className != null) classColor(className) else FsColor.ledgerInk1
                 // Marcellus at 30 is taller than its 34 line; the box keeps the role's line (heroName 30/34).
                 Text(title, style = NAME, color = color, modifier = Modifier.lineBox(NAME.lineHeight).semantics { heading() })
                 if (facts.isNotEmpty()) {
                     val lines = heroFactLines(facts, stacked = LocalDensity.current.fontScale >= LARGE_TEXT_SCALE)
                     Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD_META)) {
-                        lines.forEach { Text(it, style = FACTS, color = FsColor.text) }
+                        lines.forEach { Text(it, style = FACTS, color = FsColor.ledgerInk1) }
                     }
                 }
             }

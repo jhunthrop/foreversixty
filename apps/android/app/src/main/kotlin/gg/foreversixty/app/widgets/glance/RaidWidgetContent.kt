@@ -82,7 +82,7 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
     Column(GlanceModifier.fillMaxSize().semantics { contentDescription = figures.description }) {
         Text(card.key, style = styles.cardKey, maxLines = 1)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
-        Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.strong), maxLines = 1)
+        Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.ledgerInk1), maxLines = 1)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
         Text(card.name, style = styles.cardName, maxLines = if (medium) 1 else 2)
         card.line?.let {

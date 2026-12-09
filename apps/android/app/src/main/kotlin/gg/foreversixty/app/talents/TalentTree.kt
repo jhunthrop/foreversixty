@@ -165,9 +165,9 @@ private fun TalentLines(connectors: List<TalentConnector>, width: Dp) {
                 }
             }
             val arrow = arrowhead(tip, direction, head)
-            val color = if (line.met) FsColor.gold else FsColor.line
-            drawPath(path, FsColor.bg, style = Stroke(TalentGeometry.HALO.toPx(), cap = StrokeCap.Round))
-            drawPath(arrow, FsColor.bg, style = Stroke(with(density) { 3.dp.toPx() }))
+            val color = if (line.met) FsColor.ledgerMetalGilt else FsColor.line
+            drawPath(path, FsColor.ledgerSurfaceCanvas, style = Stroke(TalentGeometry.HALO.toPx(), cap = StrokeCap.Round))
+            drawPath(arrow, FsColor.ledgerSurfaceCanvas, style = Stroke(with(density) { 3.dp.toPx() }))
             drawPath(path, color, style = Stroke(TalentGeometry.LINE.toPx(), cap = StrokeCap.Round))
             drawPath(arrow, color)
         }
@@ -198,7 +198,7 @@ fun TalentCellView(cell: TalentCellModel, build: String, isSelected: Boolean, ed
     val res = LocalResources.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val deltaColor = if ((cell.delta ?: 0) > 0) FsColor.wipe else FsColor.gold
+    val deltaColor = if ((cell.delta ?: 0) > 0) FsColor.wipe else FsColor.ledgerMetalGilt
     val label = cell.accessibilityLabel(res)
     val hint = stringResource(R.string.talents_a11yHint)
     val id = cell.talent.id
@@ -237,7 +237,7 @@ fun TalentCellView(cell: TalentCellModel, build: String, isSelected: Boolean, ed
             .scale(if (pressed) PRESSED_SCALE else 1f),
     ) {
         if (isSelected) {
-            Box(Modifier.requiredSize(TalentGeometry.CELL + 18.dp).align(Alignment.Center).border(2.dp, FsColor.gold, RoundedCornerShape(FsRadius.legacyControl + 9.dp)))
+            Box(Modifier.requiredSize(TalentGeometry.CELL + 18.dp).align(Alignment.Center).border(2.dp, FsColor.ledgerMetalGilt, RoundedCornerShape(FsRadius.legacyControl + 9.dp)))
         }
         if (cell.delta != null) {
             Box(Modifier.requiredSize(TalentGeometry.CELL + 6.dp).align(Alignment.Center).dashedBorder(deltaColor, 12.dp))
@@ -278,7 +278,7 @@ fun TalentBadge(text: String, border: Color, textColor: Color, modifier: Modifie
             color = textColor,
             softWrap = false,
             modifier = modifier
-                .background(FsColor.bg, RoundedCornerShape(6.dp))
+                .background(FsColor.ledgerSurfaceCanvas, RoundedCornerShape(6.dp))
                 .border(1.dp, border, RoundedCornerShape(6.dp))
                 .padding(horizontal = 5.dp, vertical = 1.dp)
                 .clearAndSetSemantics {},
@@ -296,7 +296,7 @@ fun TalentIconTile(talent: Talent, state: TalentCellState, build: String, size: 
     Box(
         Modifier
             .size(size)
-            .background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyControl))
+            .background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyControl))
             .border(TalentGeometry.BORDER, TalentColors.border(state), RoundedCornerShape(FsRadius.legacyControl))
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
@@ -311,15 +311,15 @@ fun TalentIconTile(talent: Talent, state: TalentCellState, build: String, size: 
 object TalentColors {
     fun border(state: TalentCellState): Color = when (state) {
         TalentCellState.Maxed, TalentCellState.Filled -> FsColor.kill
-        TalentCellState.Available -> FsColor.gold
+        TalentCellState.Available -> FsColor.ledgerMetalGilt
         TalentCellState.Open, TalentCellState.Locked -> FsColor.line
     }
 
     fun badgeText(state: TalentCellState): Color = when (state) {
         TalentCellState.Maxed -> FsColor.kill
-        TalentCellState.Filled -> FsColor.text
-        TalentCellState.Available -> FsColor.gold
-        TalentCellState.Open, TalentCellState.Locked -> FsColor.muted
+        TalentCellState.Filled -> FsColor.ledgerInk1
+        TalentCellState.Available -> FsColor.ledgerMetalGilt
+        TalentCellState.Open, TalentCellState.Locked -> FsColor.ledgerInk2
     }
 }
 

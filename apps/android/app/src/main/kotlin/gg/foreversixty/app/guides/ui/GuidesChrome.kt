@@ -93,10 +93,10 @@ internal fun EqualSegments(labels: List<String>, selected: Int, onSelect: (Int) 
                 icon = {},
                 colors = SegmentedButtonDefaults.colors(
                     activeContainerColor = GameColors.pressedWash,
-                    activeContentColor = FsColor.strong,
+                    activeContentColor = FsColor.ledgerInk1,
                     activeBorderColor = FsColor.line,
-                    inactiveContainerColor = FsColor.raised,
-                    inactiveContentColor = FsColor.text,
+                    inactiveContainerColor = FsColor.ledgerSurfacePanel,
+                    inactiveContentColor = FsColor.ledgerInk1,
                     inactiveBorderColor = FsColor.line,
                 ),
             ) {
@@ -109,7 +109,7 @@ internal fun EqualSegments(labels: List<String>, selected: Int, onSelect: (Int) 
 /** A 36 dp pill in a 48 dp target: a guide section chip or a tier role chip; [selected] is gold. */
 @Composable
 internal fun PillChip(label: String, selected: Boolean, description: String = label, onClick: () -> Unit, leading: @Composable () -> Unit = {}, trailing: @Composable () -> Unit = {}) {
-    val line = if (selected) FsColor.gold else FsColor.line
+    val line = if (selected) FsColor.ledgerMetalGilt else FsColor.line
     val fill = if (selected) GameColors.pressedWash else GameColors.controlFill
     Box(
         Modifier
@@ -127,7 +127,7 @@ internal fun PillChip(label: String, selected: Boolean, description: String = la
             verticalAlignment = Alignment.CenterVertically,
         ) {
             leading()
-            Text(label, style = ScaledType.bodyStrong, color = if (selected) FsColor.gold else FsColor.text)
+            Text(label, style = ScaledType.bodyStrong, color = if (selected) FsColor.ledgerMetalGilt else FsColor.ledgerInk1)
             trailing()
         }
     }
@@ -149,10 +149,10 @@ internal fun NumberedChips(items: List<String>, label: (Int, String) -> String) 
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(scaledSize(DISC, DISC_CAP)).background(FsColor.cardTop, CircleShape), contentAlignment = Alignment.Center) {
-                    Text((index + 1).toString(), style = ScaledType.tabular.copy(fontSize = DISC_TEXT), color = FsColor.gold)
+                Box(Modifier.size(scaledSize(DISC, DISC_CAP)).background(FsColor.ledgerSurfacePanel, CircleShape), contentAlignment = Alignment.Center) {
+                    Text((index + 1).toString(), style = ScaledType.tabular.copy(fontSize = DISC_TEXT), color = FsColor.ledgerMetalGilt)
                 }
-                Text(item, style = ScaledType.body, color = FsColor.text)
+                Text(item, style = ScaledType.body, color = FsColor.ledgerInk1)
             }
         }
     }
@@ -169,8 +169,8 @@ internal fun SavedMark(saved: Boolean, long: Boolean = false) {
         Tag(stringResource(if (long) R.string.guides_saved else R.string.guides_savedShort), FsColor.kill, checked = true)
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_cloud_download), contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(18.dp))
-            Text(stringResource(R.string.guides_notSaved), style = ScaledType.meta, color = FsColor.mutedGround)
+            Icon(painterResource(R.drawable.ic_cloud_download), contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(18.dp))
+            Text(stringResource(R.string.guides_notSaved), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
 }
@@ -208,14 +208,14 @@ internal fun SourcesDisclosure(sources: List<GuideSourceLink>) {
                 .padding(horizontal = GuideSpace.margin),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.guides_sources), style = ScaledType.bodyStrong, color = FsColor.text, modifier = Modifier.weight(1f))
-            Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.muted)
+            Text(stringResource(R.string.guides_sources), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+            Icon(if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.ledgerInk2)
         }
         if (open) {
             sources.forEach { source ->
                 HorizontalDivider(color = FsColor.lineSoft)
                 Text(
-                    source.label, style = ScaledType.body, color = FsColor.gold,
+                    source.label, style = ScaledType.body, color = FsColor.ledgerMetalGilt,
                     modifier = Modifier.fillMaxWidth().heightIn(min = TARGET).clickable(role = Role.Button) { AccountLinks.open(context, source.url) }
                         .padding(horizontal = GuideSpace.margin, vertical = GuideSpace.rowGap),
                 )
@@ -231,11 +231,11 @@ internal fun Lines(lines: List<String>, bulleted: Boolean = false) {
         lines.forEach { line ->
             if (bulleted) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(BULLET, style = ScaledType.body, color = FsColor.muted)
-                    Text(line, style = ScaledType.body, color = FsColor.text)
+                    Text(BULLET, style = ScaledType.body, color = FsColor.ledgerInk2)
+                    Text(line, style = ScaledType.body, color = FsColor.ledgerInk1)
                 }
             } else {
-                Text(line, style = ScaledType.body, color = FsColor.text)
+                Text(line, style = ScaledType.body, color = FsColor.ledgerInk1)
             }
         }
     }

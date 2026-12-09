@@ -72,8 +72,8 @@ internal fun FlowRefreshBox(refresh: FlowRefresh?, modifier: Modifier = Modifier
                 state = state,
                 isRefreshing = refresh.refreshing,
                 modifier = Modifier.align(Alignment.TopCenter),
-                containerColor = FsColor.raised,
-                color = FsColor.gold,
+                containerColor = FsColor.ledgerSurfacePanel,
+                color = FsColor.ledgerMetalGilt,
             )
         },
     ) { content() }

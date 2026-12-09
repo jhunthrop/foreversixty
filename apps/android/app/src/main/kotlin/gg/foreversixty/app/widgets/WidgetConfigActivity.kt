@@ -83,12 +83,12 @@ class WidgetConfigActivity : ComponentActivity() {
 
 @Composable
 fun CharacterPicker(choices: List<CharacterChoice>, onPick: (CharacterChoice) -> Unit) {
-    Column(Modifier.fillMaxSize().background(FsColor.bg).statusBarsPadding().verticalScroll(rememberScrollState()).padding(FsSpace.space4)) {
-        Text(stringResource(R.string.widget_characterSetting), style = ScaledType.title, color = FsColor.strong)
+    Column(Modifier.fillMaxSize().background(FsColor.ledgerSurfaceCanvas).statusBarsPadding().verticalScroll(rememberScrollState()).padding(FsSpace.space4)) {
+        Text(stringResource(R.string.widget_characterSetting), style = ScaledType.title, color = FsColor.ledgerInk1)
         choices.forEachIndexed { index, choice ->
             if (index > 0) HorizontalDivider(color = FsColor.lineSoft)
             Text(
-                choice.name, style = ScaledType.bodyStrong, color = FsColor.strong,
+                choice.name, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable { onPick(choice) }.padding(vertical = 16.dp),
             )
         }

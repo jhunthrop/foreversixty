@@ -51,23 +51,23 @@ internal class WidgetStyles(private val fit: Float, private val unscaled: Float)
         TextStyle(color = WidgetDesign.color(color), fontSize = (size * fit).sp, fontWeight = weight, fontFamily = family)
 
     /** `Next raid`: the 12 label, gold, sentence case (ruling N1). */
-    val micro = style(12f, FsColor.gold, FontWeight.Bold)
+    val micro = style(12f, FsColor.ledgerMetalGilt, FontWeight.Bold)
 
-    val title = style(16f, FsColor.strong, FontWeight.Medium)
-    val body = style(13f, FsColor.text)
-    val muted = style(12f, FsColor.muted)
-    val link = style(14f, FsColor.gold, FontWeight.Medium)
+    val title = style(16f, FsColor.ledgerInk1, FontWeight.Medium)
+    val body = style(13f, FsColor.ledgerInk1)
+    val muted = style(12f, FsColor.ledgerInk2)
+    val link = style(14f, FsColor.ledgerMetalGilt, FontWeight.Medium)
 
     /** The card's four lines (mocks `widgets-guild`, `-noguild`, `-open`): label 12, big 30, name 15, line 13. */
-    val cardKey = style(12f, FsColor.muted, FontWeight.Bold)
-    val cardName = style(15f, FsColor.strong, FontWeight.Bold)
-    val cardLine = style(13f, FsColor.muted)
+    val cardKey = style(12f, FsColor.ledgerInk2, FontWeight.Bold)
+    val cardName = style(15f, FsColor.ledgerInk1, FontWeight.Bold)
+    val cardLine = style(13f, FsColor.ledgerInk2)
 
-    fun cardBig(color: Color = FsColor.strong): TextStyle =
+    fun cardBig(color: Color = FsColor.ledgerInk1): TextStyle =
         TextStyle(color = WidgetDesign.color(color), fontSize = (BIG * unscaled).sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
 
     fun button(checked: Boolean, failed: Boolean): TextStyle =
-        style(14f, if (failed) FsColor.wipe else if (checked) FsColor.strong else FsColor.nav, FontWeight.Medium)
+        style(14f, if (failed) FsColor.wipe else if (checked) FsColor.ledgerInk1 else FsColor.ledgerInk1, FontWeight.Medium)
 
     private companion object {
         const val BIG = 30f
