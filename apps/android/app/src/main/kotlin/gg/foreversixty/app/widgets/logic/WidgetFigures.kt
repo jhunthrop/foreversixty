@@ -61,7 +61,7 @@ data class RaidFigures(
     val liveCancelled: Boolean = false,
     /** The ongoing notification's line: `Starts 8:00 pm CST · 18 in, 3 late · 2 tanks, 5 heals`. */
     val liveLine: String? = null,
-    /** The ongoing notification's answer: `Olympus XXVII · You are In`. */
+    /** The ongoing notification's answer: `Olympus XXVII · Going`. */
     val liveAnswer: String? = null,
     /** The zone's icon (`inv_misc_head_dragon_black`), the notification's large icon. */
     val zoneIcon: String? = null,

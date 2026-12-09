@@ -30,7 +30,7 @@ class LiveRaidPushTest {
     @Test fun aStartMessageDrawsTheCountdown() {
         val content = figures.pushedLive(start)
         assertEquals("Onyxia's Lair", content?.title)
-        assertEquals("OLYMPUS XXVII · You are Going", content?.text)
+        assertEquals("OLYMPUS XXVII · Going", content?.text)
         assertEquals(Instant.ofEpochSecond(1796954400L), content?.countdownTo)
         assertEquals("Starts 8:00 pm CST · 36 Going, 2 Late · 2 tanks, 5 heals", content?.line)
         assertEquals("inv_misc_head_dragon_black", content?.zoneIcon)

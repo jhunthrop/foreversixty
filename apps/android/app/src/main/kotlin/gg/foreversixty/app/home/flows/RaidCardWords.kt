@@ -214,17 +214,17 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
     private fun counts(raid: RaidView) = res.getString(R.string.home_raid_counts, raid.counts.signedIn, raid.counts.late)
 
     /**
-     * Tanks, healers, melee and ranged, In plus Late, against the comp target (none without one): the
-     * one tally model (S6), the four meters iOS and the boards draw.
+     * Tanks, healers, melee and ranged, Going only, against the comp target (none without one), each with
+     * its `1 late`: the one tally model (S6), the four meters iOS, the web comp grid and the boards draw.
      */
     fun roleTally(raid: RaidView): List<TallyItem> {
         val target = raid.compTarget
         val c = ComingCounts.of(raid)
         return listOf(
-            TallyItem(res.getString(R.string.raid_group_tanks), c.tanks, target?.tanks),
-            TallyItem(res.getString(R.string.raid_group_healers), c.healers, target?.healers),
-            TallyItem(res.getString(R.string.raid_group_melee), c.melee, target?.melee),
-            TallyItem(res.getString(R.string.raid_group_ranged), c.ranged, target?.ranged),
+            TallyItem(res.getString(R.string.raid_group_tanks), c.tanks, target?.tanks, c.late.tanks),
+            TallyItem(res.getString(R.string.raid_group_healers), c.healers, target?.healers, c.late.healers),
+            TallyItem(res.getString(R.string.raid_group_melee), c.melee, target?.melee, c.late.melee),
+            TallyItem(res.getString(R.string.raid_group_ranged), c.ranged, target?.ranged, c.late.ranged),
         )
     }
 

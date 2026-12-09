@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalResources
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.Meter
 import gg.foreversixty.app.designsystem.FsSpace
@@ -126,6 +127,10 @@ private fun TallyRole(item: TallyItem, modifier: Modifier) {
         val share = if (want > 0) (item.have.toFloat() / want).coerceIn(0f, 1f) else 1f
         // Board android-2: every role's meter is gilt in its sunk well; the count carries the tone.
         Meter(share, Modifier.padding(top = METER_GAP).fillMaxWidth())
+        // The role's Late answers under its meter (web comp grid `1 late`): the meter counts Going only.
+        item.lateWords(LocalResources.current)?.let {
+            Text(it, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = METER_GAP), maxLines = 1)
+        }
     }
 }
 

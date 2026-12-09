@@ -15,9 +15,11 @@ class RaidRoleLinesTest {
     private val lines = RaidRoleLines(resources())
     private val raid = RaidFixture.raid()
 
-    @Test fun `each role counts those In or Late, never Bench or Out`() {
+    @Test fun `each role counts Going only, its Late answers beside it, never Bench or Out`() {
         val roles = lines.of(raid)
-        assertEquals(listOf("Tanks" to 3, "Healers" to 6, "Damage" to 15), roles.map { it.role to it.have })
+        assertEquals(listOf("Tanks" to 3, "Healers" to 6, "Damage" to 14), roles.map { it.role to it.have })
+        assertEquals(listOf(0, 0, 1), roles.map { it.tally.late })
+        assertEquals("14 of 28 · 14 short · 1 late", roles[2].tally.count(resources()))
     }
 
     @Test fun `five names show in full, more read three and the rest`() {
@@ -56,7 +58,7 @@ class RaidRoleLinesTest {
     @Test fun `names carry their class for the colour, and Damage its melee and ranged split`() {
         val roles = lines.of(raid)
         assertEquals(raid.signups.first { it.name == "Kraggor" }.className, roles[0].names.first().className)
-        assertEquals("7 melee, 8 ranged", roles[2].split)
+        assertEquals("6 melee, 8 ranged", roles[2].split)
         assertEquals(null, roles[0].split)
     }
 }

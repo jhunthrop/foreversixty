@@ -99,11 +99,11 @@ class RaidLogicTest {
     // Raid facts
 
     @Test
-    fun `the count is In plus Late, with the bar only when the size is known`() {
+    fun `the count is In plus Late, the roles Going only, with the bar only when the size is known`() {
         val facts = RaidFacts(RaidFixture.raid(), RaidTime.now)
         assertEquals("24 of 40 signed up", facts.countLine(resources()))
         assertEquals("24/40", facts.ratio)
-        assertEquals("3 tanks · 6 healers · 15 DPS · 1 late", facts.breakdown(resources()))
+        assertEquals("3 tanks · 6 healers · 14 DPS · 1 late", facts.breakdown(resources()))
         val barrow = RaidFixture.load(GuildRaids.serializer(), "guild.raids").planned.orEmpty()[1]
         assertEquals("11 signed up", RaidFacts(barrow, RaidTime.now).countLine(resources()))
         assertNull(RaidFacts(barrow, RaidTime.now).fill)
@@ -205,7 +205,7 @@ class RaidLogicTest {
     fun `Copy the list - header, count, then each group's names`() {
         val lines = RosterCopy.text(RaidFixture.raid(), clock(), resources(), RaidTime.now).lines()
         assertTrue(lines[0], lines[0].startsWith("Onyxia's Lair · Sat 19 Dec, 7:00 pm CST · <t:"))
-        assertEquals("24 of 40: 3 tanks, 6 healers, 15 DPS, 1 late", lines[1])
+        assertEquals("24 of 40: 3 tanks, 6 healers, 14 DPS, 1 late", lines[1])
         assertEquals("Tanks: Ironhide, Kraggor, Bramblehoof", lines[2])
         assertEquals("${resources().getString(R.string.shared_raid_answer_cant)}: Wyrmtalon, Snaggle, Felgrin", lines.last())
     }

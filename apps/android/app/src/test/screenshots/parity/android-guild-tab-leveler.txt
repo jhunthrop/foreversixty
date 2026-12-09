@@ -20,7 +20,7 @@ Tanks
 Healers
 6/8
 Melee
-7/12
+6/12
 Ranged
 8/16
 Bring fire resistance gear and flasks. Whelps go to the left wall, the tanks call the deep breath in voice; consumables check at 7:50 pm.
@@ -30,7 +30,7 @@ Tanks 3
 Grunvald, Brakka, Kraggor
 Healers 6
 Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)
-Damage 15 · 7 melee, 8 ranged
+Damage 14 · 6 melee, 8 ranged
 Gorvash, Kaelra, Thalrin and 12 more
 Roster
 31 of 38 at 60

@@ -81,7 +81,7 @@ class LiveNotifier(private val context: Context) {
 
         /**
          * Raid night (spec F2, mock m-android-lock), one body (layout notification_raid_live): the zone with
-         * its icon, `Olympus XXVII · You are In` and the countdown big beside them, red inside 10 minutes;
+         * its icon, `Olympus XXVII · Going` and the countdown big beside them, red inside 10 minutes;
          * expanded, the time and who is coming and In, Late, Bench and Out answering in place through the
          * raids lane's receiver. Cancelled: the zone and `Cancelled`, gone after 5 minutes.
          */

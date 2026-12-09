@@ -24,7 +24,7 @@ Tanks
 Healers
 6/8
 Melee
-7/12
+6/12
 Ranged
 8/16
 2 things before you pull

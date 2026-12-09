@@ -12,7 +12,7 @@ Tanks
 Healers
 6/8
 Melee
-7/12
+6/12
 Ranged
 8/16
 Bring fire resistance gear and flasks. Whelps go to the left wall, the tanks call the deep breath in voice; consumables check at 7:50 pm.
@@ -22,7 +22,7 @@ Tanks 3 of 4 · 1 short
 Grunvald, Brakka, Kraggor
 Healers 6 of 8 · 2 short
 Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)
-Damage 15 of 28 · 13 short · 7 melee, 8 ranged
+Damage 14 of 28 · 14 short · 6 melee, 8 ranged
 Gorvash, Kaelra, Thalrin and 12 more
 Bench 1 · Can't 3 · 5 not answered
 Missing Fort · WF 1 of 2

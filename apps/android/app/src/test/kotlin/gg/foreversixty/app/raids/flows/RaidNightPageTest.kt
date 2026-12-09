@@ -28,7 +28,7 @@ class RaidNightPageTest {
         assertEquals(SignupState.Late, c.selected)
         assertEquals("You are Late", c.tag)
         assertEquals("Tanks 1 of 2" to "Grunvald · 1 short", c.roles[0])
-        assertEquals("Healers 1 of 8" to "Brightwen · 7 short", c.roles[1])
+        assertEquals("Healers 0 of 8" to "Brightwen · 8 short · 1 late", c.roles[1])
         assertEquals("Damage 1 of 30", c.roles[2].first)
         assertTrue(c.aside.endsWith("36 Going, 2 Late"))
     }
