@@ -81,6 +81,8 @@ function blockOf(html: string, testid: string, length = 40_000): string {
 }
 
 const ANCHORS = SPEC_SECTIONS.map(slugify);
+/** The shared PaperdollFrame's regions, in document order (dark ledger home-bis, mock 06). */
+const FRAME_REGIONS = ['plate', 'slots', 'paperdoll-centre', 'paperdoll-medallion', 'plate'];
 
 describe('/guides/warrior/fury (the page structure)', () => {
   it('runs the nine sections of SPEC_SECTIONS as ReadingSections, in order, each with its anchor and region', async () => {
@@ -112,10 +114,11 @@ describe('/guides/warrior/fury (the page structure)', () => {
       'head-answer',
       'controls',
       'plate',
-      // The Best in slot section's doll (the shared PaperdollFrame) carries its own three regions.
+      // The Best in slot section's doll (the shared PaperdollFrame) carries its own regions: the
+      // ornate frame's Plate around the slots, the centre and its medallion, then the phone list's Plate.
       ...ANCHORS.flatMap((anchor) =>
         anchor === 'best-in-slot'
-          ? [`section-${anchor}`, 'slots', 'paperdoll-medallion', 'paperdoll-centre']
+          ? [`section-${anchor}`, ...FRAME_REGIONS]
           : [`section-${anchor}`],
       ),
       'section-sources',
@@ -126,7 +129,9 @@ describe('/guides/warrior/fury (the page structure)', () => {
     const entry = loadGuideEntry('warrior/fury');
     const html = await pageHtml('warrior/fury');
     const main = mainOf(html);
-    expect(main.match(/data-region="plate"/g)).toHaveLength(1);
+    // The doll's own two Plates (the frame and the phone list) belong to the shared PaperdollFrame.
+    const framePlates = FRAME_REGIONS.filter((region) => region === 'plate').length;
+    expect(main.match(/data-region="plate"/g)).toHaveLength(1 + framePlates);
     expect(main).toMatch(/role="region" aria-label="Summary" data-testid="guide-glance"/);
     const glance = blockOf(main, 'guide-glance-build', 200_000).split(
       'data-testid="guide-glance-rotation"',

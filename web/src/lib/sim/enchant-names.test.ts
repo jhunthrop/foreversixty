@@ -16,10 +16,10 @@ describe('statFirstToNumberFirst', () => {
 describe('enchantNames', () => {
   it('maps each displayed enchant in the number-first form and skips a row with no display', () => {
     const names = enchantNames([
-      { id: 1, name: 'Lesser Arcanum of Voracity', display: 'Strength +8' },
-      { id: 2, name: 'Enchant Cloak - Lesser Agility', display: '+3 Agility' },
-      { id: 3, name: 'Enchant Boots - Minor Speed', display: '' },
-    ] as Parameters<typeof enchantNames>[0]);
+      { id: 1, display: 'Strength +8' },
+      { id: 2, display: '+3 Agility' },
+      { id: 3, display: '' },
+    ]);
     expect([...names]).toEqual([
       [1, '+8 Strength'],
       [2, '+3 Agility'],

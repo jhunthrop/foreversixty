@@ -17,7 +17,9 @@ export function statFirstToNumberFirst(display: string): string {
 
 /** The client's name for each enchant id. A row with no `display` draws no line: the recipe name
  *  (`name`, "Enchant Gloves - Greater Strength") is never shown. */
-export function enchantNames(rows: readonly EnchantRow[]): ReadonlyMap<number, string> {
+export function enchantNames(
+  rows: readonly Pick<EnchantRow, 'id' | 'display'>[],
+): ReadonlyMap<number, string> {
   return new Map(
     rows.flatMap((row): [number, string][] =>
       row.display === undefined || row.display === '' ? [] : [[row.id, statFirstToNumberFirst(row.display)]],

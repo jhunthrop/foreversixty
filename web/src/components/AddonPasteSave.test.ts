@@ -34,9 +34,10 @@ describe('AddonPasteSave', () => {
     expect(body).toMatch(/<option value=""[^>]*selected[^>]*>Region</);
   });
 
-  it('draws the fields as fields: the name a bordered input, region and ruleset the shared Select', () => {
+  it('draws the fields as fields: the name the inset field well, region and ruleset the shared Select', () => {
     const { body } = render(AddonPasteSave, { props: { signedIn: true, code: CODE } });
-    expect(body).toMatch(/<input[^>]*class="[^"]*\bborder\b[^"]*"[^>]*data-testid="addon-paste-name"/);
+    // ui/field.css .ui-input: the dark well with its rim (dark ledger account-rest).
+    expect(body).toMatch(/<input[^>]*class="[^"]*\bui-input\b[^"]*"[^>]*data-testid="addon-paste-name"/);
     for (const testid of ['addon-paste-region', 'addon-paste-ruleset']) {
       expect(body).toMatch(new RegExp(`<select class="sel-native"[^>]*data-testid="${testid}"`));
     }
