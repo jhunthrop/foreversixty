@@ -39,8 +39,8 @@ type Embed struct {
 	AuthorIcon string
 	// Thumbnail is an absolute image URL; empty omits it.
 	Thumbnail string
-	// Image is the embed's large image, an absolute URL (a supported guild's header on its raid
-	// posts); empty omits it.
+	// Image is the embed's large image, an absolute URL (the raid header on a raid post); empty
+	// omits it.
 	Image string
 	// Timestamp is the moment the event finished; the zero time omits it.
 	Timestamp time.Time

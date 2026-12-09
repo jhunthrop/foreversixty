@@ -100,16 +100,24 @@ func TestRaidPostedEdges(t *testing.T) {
 	}
 }
 
-func TestRaidPostCarriesTheHeaderImageOnlyWhenGiven(t *testing.T) {
+func TestRaidPostCarriesTheHeaderImageWhileTheRaidIsAhead(t *testing.T) {
 	in := onyxiaThursday()
 	if e := RaidPostedEmbed(in, fixedFinish); e.Image != "" {
-		t.Fatalf("unsupported guild's post carries image %q", e.Image)
+		t.Fatalf("a post without a header URL carries image %q", e.Image)
 	}
-	in.HeaderURL = "https://api.forever.test/v1/guilds/7/header.webp?v=abc"
+	in.HeaderURL = "https://api.forever.test/v1/guilds/7/raids/9/header.png?v=abc"
 	if e := RaidPostedEmbed(in, fixedFinish); e.Image != in.HeaderURL {
-		t.Fatalf("supported guild's post image = %q, want %q", e.Image, in.HeaderURL)
+		t.Fatalf("post image = %q, want %q", e.Image, in.HeaderURL)
 	}
 	if !strings.Contains(wireOf(t, RaidPostedEmbed(in, fixedFinish)), `"image":{"url":"`+in.HeaderURL+`"}`) {
 		t.Fatal("the wire embed has no image")
+	}
+	for _, state := range []RaidPostState{PostCancelled, PostDone} {
+		if e := RaidPostEmbed(RaidPost{RaidPosted: in, State: state}, fixedFinish); e.Image != "" {
+			t.Fatalf("state %v carries the header %q", state, e.Image)
+		}
+	}
+	if e := ReportReadyEmbed(ReportReady{RaidPosted: in}, fixedFinish); e.Image != "" {
+		t.Fatalf("the report carries the header %q", e.Image)
 	}
 }

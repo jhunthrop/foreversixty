@@ -4,7 +4,7 @@ import "testing"
 
 func raidHeaderSample(faction string) RaidHeaderInput {
 	return RaidHeaderInput{Kicker: "OLYMPUS XXVII · US PvP", Title: "Onyxia's Lair",
-		When: "40-man · Sat 19 Dec, 7 pm CST", Faction: faction}
+		When: "40-man · Thu 10 Dec, 8 pm CST", Faction: faction} // the review boards' raid
 }
 
 func TestRenderRaidHeaderIs1200x300(t *testing.T) {

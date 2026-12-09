@@ -124,10 +124,11 @@ type RaidPosted struct {
 	StartsAt         time.Time
 	// Timezone is the guild's IANA zone; empty reads as UTC and shows no Guild time.
 	Timezone string
-	// RaidURL is the raid page; CrestURL the guild's crest_url (a thumbnail only when absolute).
+	// RaidURL is the raid page; CrestURL the guild's crest_url (the author line's icon only when
+	// absolute).
 	RaidURL, CrestURL string
-	// HeaderURL is a supported guild's header image (level I and up), the embed's large image
-	// when absolute; empty for any other guild.
+	// HeaderURL is the raid's generated header image (GET .../raids/{raid}/header.png), the
+	// embed's large image while the raid is ahead, when absolute; empty leaves it out.
 	HeaderURL string
 	Counts    RaidCounts
 	Size      int
@@ -208,6 +209,11 @@ func RaidPostEmbed(p RaidPost, now time.Time) Embed {
 	e.Fields = postFields(p)
 	if hasRoster(p.State) {
 		e.Fields = append(e.Fields, rosterFields(p.Roster, p.Marks, p.Target, embedChars(e), p.NoRoles)...)
+		// The header names the raid ahead (dark ledger d1); a cancelled or done raid and the
+		// report do without it.
+		if isAbsolute(p.HeaderURL) {
+			e.Image = p.HeaderURL
+		}
 	}
 	return e
 }
@@ -302,9 +308,6 @@ func raidBaseEmbed(in RaidPosted, prefix string, now time.Time) Embed {
 	e.Author = truncateRunes(collapse(in.GuildName), maxGuildNameRunes)
 	if isAbsolute(in.CrestURL) {
 		e.AuthorIcon = in.CrestURL
-	}
-	if isAbsolute(in.HeaderURL) {
-		e.Image = in.HeaderURL
 	}
 	return e
 }
