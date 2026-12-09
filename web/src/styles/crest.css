@@ -1,8 +1,9 @@
 /* web/src/styles/crest.css
    The one class crest look (component audit 2026-11-10 cluster 2; brand audit 2026-11-10 crest
-   spec): the circular ringed HD crest over a disc of the page ground tinted by its class, a 2 px
-   ring at 55 % that brightens to the full class colour on the hover, focus or selection of the row
-   or control that holds it, and no glow. `.crest-none` is the LX seal in a muted ring for a
+   spec; dark ledger spec 18): the circular ringed HD crest over a disc of the page ground tinted by
+   its class, a 2 px ring at 55 % inside a dark bronze rim (the ring weight), the ring brightening
+   to the full class colour on the hover, focus or selection of the row or control that holds it,
+   and no glow. `.crest-none` is the LX seal in a muted ring for a
    character with no known class. ui/Crest, ui/Crest.astro and the DOM-built rows
    (lib/class-crest.ts paintCrest) all draw `.crest`; the size is the caller's. No other file
    rounds a crest (crest-guard.test.ts).
@@ -11,13 +12,19 @@
    for the critical path (Lighthouse LCP budget, web/lighthouserc.json); eager ones stay at auto,
    never high, which pulled LCP from about 1.1 s to 6.9 s on the throttled profile. */
 @layer components {
+  /* The dark ledger's ring weight (spec 18): the class ring, then a dark bronze rim outside it. */
+  :root {
+    --crest-rim: 0 0 0 3.5px rgb(22 13 7 / 0.9), 0 0 0 4.5px rgb(150 108 58 / 0.45);
+  }
   .crest {
     display: inline-block;
     flex-shrink: 0;
     border-radius: 999px;
     object-fit: cover;
     background: color-mix(in srgb, var(--c, var(--color-muted)) 12%, var(--color-bg));
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--color-muted)) 55%, transparent);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--c, var(--color-muted)) 55%, transparent),
+      var(--crest-rim);
     transition: box-shadow 120ms ease-out;
   }
   /* The LX seal fills its own disc; the muted ring stays at rest on every state. */
@@ -29,7 +36,9 @@
   }
   :is(a, button, summary, label, [role='option']):is(:hover, :focus-visible, [aria-selected='true']) .crest,
   :is(input:checked + *, [aria-checked='true']) .crest {
-    box-shadow: 0 0 0 2px var(--c, var(--color-muted));
+    box-shadow:
+      0 0 0 2px var(--c, var(--color-muted)),
+      var(--crest-rim);
   }
   :is(a, button, summary):focus-visible > .crest {
     outline: 2px solid var(--c, var(--color-gold));

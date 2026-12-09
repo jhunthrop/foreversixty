@@ -15,15 +15,27 @@
 
 @layer components {
   :root {
-    --nav-w: 248px;
-    /* The nav and the bar are written on paper (book spec 2.2). */
-    --nav-ink-muted: var(--color-ink-muted);
-    --nav-ink-quiet: var(--color-ink-muted);
-    --nav-rule: var(--color-ink-rule);
+    /* The nav and the bar are one chrome leather surface (dark ledger spec, Chrome): about 295 px
+       of nav and a 68 px bar at the reference's 2576, the nav a step narrower below 1760. */
+    --nav-w: 272px;
+    --nav-ink-muted: var(--color-chrome-muted);
     /* A door's left edge in the nav, which the ribbon starts 10 px left of (spec 2.9). */
     --door-x: 10px;
-    /* The top bar's height; the side nav's brand row matches it, so the rule runs unbroken. */
-    --top-h: 56px;
+    /* The top bar's height; the side nav's brand row matches it, so the torn edge runs unbroken. */
+    --top-h: 68px;
+    /* A door's row: the reference's 50 px pitch. */
+    --door-h: 48px;
+  }
+  @media (min-width: 1760px) {
+    :root {
+      --nav-w: 296px;
+      --door-h: 50px;
+    }
+  }
+  @media (max-width: 1023px) {
+    :root {
+      --top-h: 56px;
+    }
   }
   /* On a phone the page starts 12 px under the bar, where the tear's lower half ends (spec 4). */
   @media (max-width: 767px) {
@@ -66,7 +78,11 @@
     padding-right: var(--ribbon-reach);
     scrollbar-width: none;
     pointer-events: none;
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
+  }
+  .side .ui-icon,
+  .side .door > svg {
+    color: var(--color-chrome-icon);
   }
   .side > * {
     pointer-events: auto;
@@ -84,7 +100,7 @@
     gap: 10px;
     height: 100%;
     padding: 0 18px;
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
     text-decoration: none;
   }
   .brand img {
@@ -94,7 +110,7 @@
   .brand-name {
     font: 400 22px/1 var(--font-title);
     letter-spacing: -0.015em;
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
     white-space: nowrap;
   }
   .side-close {
@@ -102,10 +118,11 @@
   }
 
   /* The lookup: the mock's quiet "Search /" field, the bar's left edge on the content's. */
+  /* SearchField (dark ledger spec 5): the inset dark field with a bronze rim. */
   .find {
     position: relative;
     flex: 0 0 auto;
-    width: 360px;
+    width: 400px;
   }
   .find-close {
     display: none;
@@ -118,19 +135,19 @@
     width: 100%;
     height: 40px;
     padding: 0 34px 0 37px;
-    border: 1px solid var(--color-ink-field-edge);
+    border: 1px solid var(--color-chrome-field-edge);
     border-radius: var(--radius-field);
-    background: var(--color-ink-field);
-    box-shadow: var(--shadow-ink-field);
-    color: var(--color-ink);
-    font: 14px var(--font-body);
+    background: var(--color-chrome-field);
+    box-shadow: var(--shadow-chrome-field);
+    color: var(--color-chrome-ink);
+    font: 15px var(--font-body);
   }
   .find input::placeholder {
-    color: var(--color-ink-muted);
+    color: var(--color-chrome-muted);
     opacity: 1;
   }
   .find input:focus-visible {
-    outline: 2px solid var(--color-focus-ink);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   /* The icon and the "/" hint centre on the field, whatever its height (44 px on a finger). */
@@ -150,9 +167,9 @@
     translate: 0 -50%;
     right: 10px;
     padding: 0 5px;
-    border: 1px solid var(--color-ink-field-edge);
+    border: 1px solid var(--color-chrome-field-edge);
     border-radius: var(--radius-field);
-    color: var(--color-ink-muted);
+    color: var(--color-chrome-muted);
     font: 500 11px/16px var(--font-mono);
     pointer-events: none;
   }
@@ -182,7 +199,7 @@
   }
   @media (min-width: 1760px) {
     .find {
-      width: 440px;
+      width: 524px;
     }
   }
 
@@ -198,37 +215,38 @@
     padding: 0 10px 6px;
     font: 600 14px/16px var(--font-body);
     font-variant-caps: small-caps;
-    letter-spacing: 0.07em;
-    color: var(--color-ink-muted);
+    letter-spacing: 0.1em;
+    color: var(--color-chrome-faint);
   }
+  /* NavSection (dark ledger spec 3): the tracked small-caps head and its hairline rule. */
   .grp-h::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--color-ink-rule);
+    background: var(--color-chrome-rule);
   }
   .door {
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: center;
-    gap: 11px;
-    height: 42px;
+    gap: 14px;
+    height: var(--door-h);
     padding: 0 10px;
     border-radius: var(--radius-field);
-    font: 600 16px var(--font-nav);
-    color: var(--color-ink);
+    font: 500 17px var(--font-body);
+    color: var(--color-chrome-ink);
     text-decoration: none;
   }
   .door:hover {
-    background: var(--color-ink-hover);
-    color: var(--color-ink);
+    background: var(--color-chrome-hover);
+    color: var(--color-chrome-ink);
   }
   .door:active {
-    background: var(--color-ink-pressed);
+    background: var(--color-chrome-pressed);
   }
   .door:focus-visible {
-    outline: 2px solid var(--color-focus-ink);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .door-label {
@@ -240,13 +258,13 @@
   .door-count {
     margin-left: auto;
     font: 600 12px var(--font-body);
-    color: var(--color-ink-muted);
+    color: var(--color-chrome-muted);
   }
   /* The viewer's guild's sub-pages, indented under its door on a hairline. */
   .subs {
     margin: 2px 0 4px 21px;
     padding-left: 12px;
-    border-left: 1px solid var(--color-ink-rule);
+    border-left: 1px solid var(--color-chrome-rule);
   }
   .subs .door {
     height: 32px;
@@ -256,7 +274,7 @@
      near the fold; the nav still scrolls for the rest. */
   @media (min-width: 1280px) and (max-height: 960px) {
     .door {
-      height: 36px;
+      height: 40px;
     }
     .subs .door {
       height: 30px;
@@ -266,17 +284,37 @@
     width: 22px;
     height: 22px;
   }
-  /* The guild's card under its door (SupportProgress.svelte, spec 3.1 Nav): a ribbon-weight row on
-     the paper, no shadow of its own. */
+  /* NavBoostCard (dark ledger spec 4, SupportProgress.svelte): the one parchment left in the
+     chrome, a note pinned to the leather: a double ruled border with corner ticks, the badge and
+     "Boost", a recessed track with a gilt fill, the line and the enamel button. */
   .nav-support {
+    position: relative;
     display: flex;
     flex-direction: column;
-    margin: 6px 0;
-    padding: 10px 12px 12px;
-    border-radius: 6px;
-    background: var(--color-ink-hover);
-    box-shadow: inset 0 0 0 1px var(--color-ink-rule);
-    color: var(--color-ink);
+    margin: 10px 0 6px;
+    padding: 12px 14px 14px;
+    border-radius: 3px;
+    background: var(--paper-paint);
+    box-shadow:
+      inset 0 0 0 1px var(--color-paper-rule),
+      0 2px 3px rgb(0 0 0 / 0.55),
+      0 6px 12px rgb(0 0 0 / 0.35);
+    color: var(--color-paper-ink);
+  }
+  .nav-support::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--color-paper-rule);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .nav-support.skeleton-block {
+    background: var(--color-chrome-hover);
+    box-shadow: none;
+  }
+  .nav-support.skeleton-block::before {
+    content: none;
   }
   .nav-support-loading {
     padding: 0;
@@ -296,53 +334,47 @@
   .nav-support-meter {
     display: block;
     height: 6px;
-    margin: 9px 0 6px;
+    margin: 10px 0 7px;
     overflow: hidden;
     border-radius: 3px;
-    background: var(--color-ink-rule);
+    background: var(--color-paper-rule);
+    box-shadow: inset 0 1px 2px rgb(40 24 10 / 0.5);
   }
   .nav-support-meter i {
     display: block;
     height: 100%;
-    background: var(--color-primary);
+    background: linear-gradient(var(--metal-gold-hi), var(--metal-gold));
   }
   .nav-support-line {
     font: 400 13px/18px var(--font-body);
-    color: var(--color-ink-muted);
+    color: var(--color-paper-muted);
   }
   .nav-support-boost {
     margin-top: 10px;
   }
-  /* The paper's secondary button (spec 3.1 Nav): the nav card's and the drawer's Boost. */
+  /* The Boost card's button: the primary enamel (ui/button.css .ui-enamel), on the parchment. */
   .btn-paper {
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 40px;
     padding: 4px 12px;
-    border: 1px solid rgb(123 34 25 / 0.55);
     border-radius: var(--radius-field);
-    background: rgb(255 250 240 / 0.35);
-    font: 600 15px/18px var(--font-body);
-    color: var(--color-on-paper-oxblood);
+    font: 600 16px/18px var(--font-body);
+    color: var(--color-primary-text);
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
   }
   .btn-paper:hover {
-    background: rgb(123 34 25 / 0.08);
-    color: var(--color-on-paper-oxblood);
-  }
-  .btn-paper:active {
-    background: var(--color-ink-pressed);
+    color: var(--color-strong);
   }
   .btn-paper:focus-visible {
-    outline: 2px solid var(--color-focus-ink);
+    outline: 2px solid var(--color-paper-ink);
     outline-offset: 2px;
   }
   .btn-paper[aria-disabled='true'] {
-    color: rgb(94 74 54 / 0.6);
-    background: none;
+    opacity: 0.55;
     cursor: not-allowed;
   }
   /* ------------------------------------------------------------------ top bar */
@@ -359,7 +391,7 @@
     z-index: 39;
     height: var(--top-h);
     flex: none;
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
   }
   /* Its row is the page frame: TopBar.astro gives it .page-column (global.css), the one column. */
   .top-in {
@@ -382,12 +414,12 @@
     height: 44px;
     padding: 0 6px;
     min-width: 0;
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
     text-decoration: none;
   }
   .top-brand span {
     font: 400 20px var(--font-title);
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
     white-space: nowrap;
   }
   @media (max-width: 379px) {
@@ -400,7 +432,7 @@
     width: 1px;
     height: 28px;
     margin: 0 8px;
-    background: var(--color-ink-rule);
+    background: var(--color-chrome-rule);
   }
   /* Every bar control on the paper (book spec 3.0, 3.1): ink icons, the ink hover kept while its
      panel is open, the pressed fill and the ink focus ring. */
@@ -415,21 +447,21 @@
     border: 0;
     border-radius: var(--radius-field);
     background: none;
-    color: var(--color-ink);
+    color: var(--color-chrome-icon);
   }
   .tb-btn:hover,
   .tb-btn[aria-expanded='true'],
   .tb-raid:hover {
-    background: var(--color-ink-hover);
-    color: var(--color-ink);
+    background: var(--color-chrome-hover);
+    color: var(--color-chrome-ink);
   }
   .tb-btn:active {
-    background: var(--color-ink-pressed);
+    background: var(--color-chrome-pressed);
   }
   .tb-btn:focus-visible,
   .tb-raid:focus-visible,
   .tb-boost:focus-visible {
-    outline: 2px solid var(--color-focus-ink);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .tb-slot {
@@ -449,7 +481,7 @@
     padding: 0 4px;
     border-radius: 8px;
     background: var(--color-primary);
-    box-shadow: 0 0 0 2px var(--color-paper);
+    box-shadow: 0 0 0 2px var(--color-chrome);
     color: var(--color-strong);
     font: 700 12px/16px var(--font-body);
   }
@@ -491,7 +523,7 @@
     margin-right: 6px;
     padding: 0 10px 0 6px;
     border-radius: var(--radius-field);
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
     text-decoration: none;
   }
   @media (min-width: 1440px) {
@@ -510,73 +542,101 @@
   .tb-raid-when {
     font-size: 12.5px;
     line-height: 16px;
-    color: var(--color-ink-muted);
+    color: var(--color-chrome-muted);
     white-space: nowrap;
   }
   .tb-raid-when .bar-pop-state {
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
   }
-  /* Boost B (book spec 3.1, the mock's f_content.py data-boost=b): a dark leather ribbon edged in
-     gilt with a 9 px V at its right end, 6 px inside the button box from 20 px in; the guild's 40 px
-     level seal overhangs its left end onto the paper; "Boost" in gilt. */
+  /* BoostPill (dark ledger spec 6): a brass rim with pointed end caps around a rounded oxblood
+     enamel pill, the guild's level seal (or the round red seal at level 0) inside its left end,
+     "Boost" in cream. Drawn in CSS: the rim is the button's clipped ::before (a bevelled brass
+     gradient), the enamel its ::after (rounded, with a lit top and a dark foot). Hover brightens
+     the rim; pressed inverts the enamel's bevel. */
   .tb-boost {
-    /* The ribbon's leather face: a ribbon on the bar, not a panel (spec 3.1 Boost B). */
-    --ribbon-face: var(--color-raised);
+    --boost-cap: 11px;
+    --boost-rim-hi: #e8d3a0;
+    --boost-rim: #b08f55;
+    --boost-rim-lo: #6e5330;
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     height: 40px;
-    margin-right: 4px;
-    padding: 0 24px 0 0;
+    margin-right: 10px;
+    padding: 0 22px 0 16px;
     border: 0;
     border-radius: var(--radius-field);
     background: none;
-    color: var(--color-gilt);
+    color: var(--color-primary-text);
     font: inherit;
     text-decoration: none;
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6));
   }
   .tb-boost::before,
   .tb-boost::after {
     content: '';
     position: absolute;
     z-index: -1;
-    top: 6px;
-    bottom: 6px;
-    left: 20px;
-    right: 0;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
   }
   .tb-boost::before {
-    background: rgb(216 178 90 / 0.85);
+    inset: 0;
+    clip-path: polygon(
+      0 50%,
+      var(--boost-cap) 0,
+      calc(100% - var(--boost-cap)) 0,
+      100% 50%,
+      calc(100% - var(--boost-cap)) 100%,
+      var(--boost-cap) 100%
+    );
+    background:
+      radial-gradient(circle at var(--boost-cap) 50%, rgb(255 240 200 / 0.55) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at calc(100% - var(--boost-cap)) 50%, rgb(255 240 200 / 0.55) 0 1.5px, transparent 2.5px),
+      linear-gradient(var(--boost-rim-hi), var(--boost-rim) 45%, var(--boost-rim-lo));
   }
   .tb-boost::after {
-    inset: 7px 1.5px 7px 21px;
-    background: linear-gradient(rgb(255 228 186 / 0.08), transparent), var(--ribbon-face);
+    inset: 4px calc(var(--boost-cap) - 1px);
+    border-radius: 7px;
+    background: linear-gradient(var(--btn-red-top), var(--btn-red-bottom));
+    box-shadow:
+      inset 0 0 0 1px rgb(30 6 0 / 0.85),
+      inset 0 4px 2px -2px var(--btn-red-hi),
+      inset 0 -3px 2px -1px rgb(30 4 0 / 0.55);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tb-boost:hover {
+      --boost-rim-hi: #fbe8b8;
+      --boost-rim: #cfac6c;
+    }
   }
   .tb-boost:hover,
   .tb-boost[aria-expanded='true'] {
-    color: var(--color-gilt);
-  }
-  .tb-boost:is(:hover, [aria-expanded='true'])::after {
-    background: var(--color-raised-lift);
+    color: var(--color-strong);
   }
   .tb-boost:active::after {
-    background: var(--color-pressed);
+    background: linear-gradient(var(--btn-red-bottom), var(--btn-red-top));
+    box-shadow:
+      inset 0 0 0 1px rgb(30 6 0 / 0.85),
+      inset 0 4px 3px -1px rgb(20 2 0 / 0.6),
+      inset 0 -3px 2px -2px var(--btn-red-hi);
   }
   .tb-boost img,
   .tb-boost .boost-ring {
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 22px;
+    height: 22px;
   }
   .tb-boost .boost-ring {
-    box-shadow: inset 0 0 0 1px var(--color-gilt);
+    border: 0;
+    background: radial-gradient(circle at 40% 35%, var(--enamel-top), var(--enamel-edge) 75%);
+    box-shadow:
+      inset 0 0 0 1.5px var(--metal-gold-hi),
+      0 1px 1px rgb(0 0 0 / 0.5);
   }
   .tb-boost-word {
-    font: 600 15px/18px var(--font-body);
-    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
+    font: 600 16px/18px var(--font-body);
+    text-shadow: 0 1px 1px rgb(40 8 4 / 0.6);
     white-space: nowrap;
   }
   /* Hidden from the bar: the seal alone. */
@@ -587,6 +647,10 @@
   .tb-boost.is-folded::after,
   .tb-boost.is-folded .tb-boost-word {
     display: none;
+  }
+  .tb-boost.is-folded img {
+    width: 40px;
+    height: 40px;
   }
   @media (pointer: coarse) {
     .tb-boost {
@@ -639,7 +703,7 @@
       margin-top: -2px;
       padding: 6px 9px;
       border-radius: var(--radius-field);
-      background: var(--color-ink);
+      background: var(--color-bg);
       box-shadow: var(--shadow-overlay);
       font: 600 13px/20px var(--font-body);
       color: var(--color-primary-text);
@@ -739,7 +803,7 @@
       overflow: hidden;
     }
     /* The drawer (book spec 3.1 Phone): the same nav as the torn page from the left, full height,
-       min(86vw, 360px) of paper whose right edge is the static tear, its centre line at
+       min(86vw, 360px) of chrome leather whose right edge is the static tear, its centre line at
        --drawer-w. The box runs --ribbon-reach past that line, over the scrim, so the current
        door's ribbon tail crosses the tear onto the desk as in the nav (spec 2.8, 2.9; a scroll box
        clips both axes); the paper stops in the content box, at the tear's left edge. */
@@ -756,9 +820,9 @@
       background:
         url(/art/book/tear-v.svg) right calc(var(--ribbon-reach) - var(--tear-w) / 2) top 0 / var(--tear-w)
           2048px repeat-y border-box border-box,
-        var(--paper-tile) 0 0 / var(--paper-tile-size) var(--paper-tile-size) content-box content-box,
-        linear-gradient(var(--color-paper), var(--color-paper)) content-box content-box;
-      filter: var(--paper-shade);
+        var(--leather-tile) 0 0 / var(--leather-tile-size) var(--leather-tile-size) content-box content-box,
+        linear-gradient(var(--color-chrome), var(--color-chrome)) content-box content-box;
+      filter: var(--chrome-shade);
       visibility: hidden;
       transform: translateX(-100%);
     }

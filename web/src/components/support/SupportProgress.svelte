@@ -1,7 +1,7 @@
 <!-- web/src/components/support/SupportProgress.svelte -->
-<!-- The guild's card in the nav (NavGuild's `support` slot, book spec 2026-12-08 3.1 Nav), directly
-     under the guild's door: the level seal (24 px, tiny set) and "Level II" (at level 0 the empty
-     ring and "Boost"), the meter toward level III, "6 boosts · 4 more for level III", and the paper
+<!-- NavBoostCard (dark ledger spec 4; NavGuild's `support` slot): the parchment card under the
+     guild's door: the level seal (24 px, tiny set) and "Level II" (at level 0 the empty
+     ring and "Boost"), the meter toward level III, "6 boosts · 4 more for level III", and the enamel
      button "Boost Culture" to the guild's Support tab. While the support loads it holds its final
      120 px with a skeleton; a failed read, or a deployment without support, draws nothing (the
      bar's Boost panel owns the error). On the 72 px rail only the seal shows (styles/shell.css). -->
@@ -50,6 +50,6 @@
       <i style:width={`${progressPercent(view.boosts)}%`}></i>
     </span>
     <span class="nav-support-line" data-testid="nav-support-line">{supportCardLine(view.boosts)}</span>
-    <a class="btn-paper nav-support-boost" href={`${href}#support`}>{topbarCopy.boostGuild(guildName)}</a>
+    <a class="btn-paper ui-enamel nav-support-boost" href={`${href}#support`}>{topbarCopy.boostGuild(guildName)}</a>
   </div>
 {/if}

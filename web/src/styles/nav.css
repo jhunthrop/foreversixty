@@ -181,10 +181,9 @@
     color: var(--color-strong);
   }
 
-  /* In the top bar (spec 2026-12-07-top-bar.md 4.7, book spec 3.1): the ringed crest 36, the name
-     in ink 600 15/18 and "Fury · 60" in muted ink, the chevron, on the paper. 1024 to 1279 drops
-     line two; below 1024 the crest alone in a 44 px button (spec 8.2). The class colour stays in the
-     crest's ring: class-coloured text never sits on the paper. */
+  /* CharacterChip (dark ledger spec 7): the ringed crest 40, the name in cream 600 16/20 and
+     "Fury · 60" in muted ink, the gilt chevron, on the chrome. 1024 to 1279 drops line two; below
+     1024 the crest alone in a 44 px button (spec 8.2). The class colour stays in the crest's ring. */
   .top .csel {
     flex: none;
     margin: 0 -8px 0 0;
@@ -193,39 +192,42 @@
     min-height: 44px;
     padding: 4px 8px;
     background: none;
-    color: var(--color-ink);
+    color: var(--color-chrome-ink);
   }
   .top .csel-btn:hover,
   .top .csel-btn[aria-expanded='true'] {
-    background: var(--color-ink-hover);
-    color: var(--color-ink);
+    background: var(--color-chrome-hover);
+    color: var(--color-chrome-ink);
   }
   .top .csel-btn:active {
-    background: var(--color-ink-pressed);
+    background: var(--color-chrome-pressed);
   }
   .top .csel-btn:focus-visible {
-    outline-color: var(--color-focus-ink);
+    outline-color: var(--color-focus);
   }
   .top .csel-name,
   .top .csel-pre .csel-name,
   .top .csel-btn.is-signed-out .csel-name {
-    font-size: 15px;
-    line-height: 18px;
-    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--color-chrome-ink);
   }
-  .top :is(.csel-sub, .csel-sub-short, .csel-chev) {
-    color: var(--color-ink-muted);
+  .top :is(.csel-sub, .csel-sub-short) {
+    color: var(--color-chrome-muted);
+  }
+  .top .csel-chev {
+    color: var(--color-gilt);
   }
   .top :is(.csel-ghost, .csel-skeleton) {
-    background: var(--color-ink-hover);
+    background: var(--color-chrome-hover);
   }
   .top .csel-ghost {
-    color: var(--color-on-paper-oxblood);
+    color: var(--color-gilt);
   }
   .top .csel-crestbox,
   .top .csel-crest {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
   .top .csel-text {
     max-width: 200px;
@@ -349,7 +351,7 @@
   }
   /* The current character: the one selected state (the accent tint, rail and check). */
   .csel-row.is-current {
-    background: var(--color-you-tint);
+    background: var(--color-selected-tint);
   }
   .csel-row.is-current::before {
     content: '';
@@ -359,7 +361,7 @@
     left: 0;
     width: 3px;
     border-radius: 2px;
-    background: var(--color-here);
+    background: var(--color-gilt);
   }
   .csel-row-main {
     display: grid;
@@ -420,7 +422,7 @@
     object-fit: contain;
   }
   .csel-check {
-    color: var(--color-here);
+    color: var(--color-gilt);
   }
   .csel-r2 {
     line-height: 1.45;
@@ -471,7 +473,7 @@
     background: var(--color-pressed);
   }
   .csel-action:focus-visible {
-    outline: 2px solid var(--color-here);
+    outline: 2px solid var(--color-focus);
     outline-offset: -2px;
   }
   .csel-action-title {
@@ -627,7 +629,7 @@
     background: var(--color-pressed);
   }
   .csel-arow:focus-visible {
-    outline: 2px solid var(--color-here);
+    outline: 2px solid var(--color-focus);
     outline-offset: -2px;
   }
   .csel-arow:disabled {
@@ -806,10 +808,11 @@
 }
 
 /* ------------------------------------------------------------- the silk ribbon */
-/* The current door lies on an oxblood silk bookmark: a lengthwise sheen, a fine weave, stitched hems
-   and a 10 px V tail. In the nav it runs from 10 px left of the door to 16 px past the tear
-   (--tear, styles/book.css), with a lit crown on the paper's edge, a crease, and the tail lying lower
-   on the desk in the page's shadow. The phone drawer's tear is its own (--tear on the drawer,
+/* NavRibbon (dark ledger spec 2): the current door lies on an oxblood satin ribbon: a lengthwise
+   red-orange sheen, a fine weave, gilt edge lines along its top and bottom and a 10 px swallowtail.
+   In the nav it runs from 10 px left of the door to 16 px past the tear (--tear, styles/book.css),
+   with a lit crown on the leather's torn edge, a crease, and the tail lying lower on the canvas in
+   the chrome's shadow. The phone drawer's tear is its own (--tear on the drawer,
    styles/shell.css), so the same ribbon crosses it. */
 @layer components {
   .side .door[aria-current],
@@ -821,31 +824,22 @@
   }
   .side .door[aria-current]::before {
     --silk:
-      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 3px / 100% 1px
-        no-repeat,
-      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 calc(100% - 4px) /
-        100% 1px no-repeat,
-      linear-gradient(
-        transparent 5px,
-        rgb(255 216 200 / 0.14) 5px 6px,
-        transparent 6px calc(100% - 6px),
-        rgb(255 216 200 / 0.14) calc(100% - 6px) calc(100% - 5px),
-        transparent 0
-      ),
-      linear-gradient(rgb(0 0 0 / 0.2) 0 5px, transparent 5px calc(100% - 5px), rgb(0 0 0 / 0.2) 0),
+      linear-gradient(var(--metal-gold-hi), var(--metal-gold-hi)) 0 2px / 100% 1px no-repeat,
+      linear-gradient(var(--metal-gold-hi), var(--metal-gold-hi)) 0 calc(100% - 2px) / 100% 1px no-repeat,
+      linear-gradient(rgb(0 0 0 / 0.35) 0 1px, transparent 1px calc(100% - 1px), rgb(0 0 0 / 0.35) 0),
       repeating-linear-gradient(
         rgb(255 240 230 / 0.035) 0 1px,
         transparent 1px 2px,
         rgb(0 0 0 / 0.035) 2px 3px
       ),
       linear-gradient(
-        rgb(0 0 0 / 0.12),
-        rgb(255 214 196 / 0) 20%,
-        rgb(255 214 196 / 0.15) 42%,
-        rgb(255 214 196 / 0.04) 60%,
-        rgb(0 0 0 / 0.14)
+        rgb(0 0 0 / 0.1),
+        rgb(255 150 100 / 0) 18%,
+        rgb(255 150 100 / 0.26) 40%,
+        rgb(255 190 150 / 0.08) 62%,
+        rgb(0 0 0 / 0.18)
       ),
-      var(--color-ribbon);
+      linear-gradient(var(--enamel-top), var(--enamel-bottom));
     /* The tear measured from the door's own left edge (the mock's --tear). */
     --fold-at: calc(var(--tear) - var(--door-x));
     content: '';

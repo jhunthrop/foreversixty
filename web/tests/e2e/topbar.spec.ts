@@ -301,7 +301,7 @@ test.describe('the book bar on a desktop', () => {
     });
   }
 
-  test('the selector names the character in ink; the class colour stays on the crest', async ({ page }) => {
+  test('the selector names the character in chrome ink; the class colour stays on the crest', async ({ page }) => {
     await signInAsOfficer(page);
     await stubTopBar(page);
     await page.goto('/guides');
@@ -309,7 +309,7 @@ test.describe('the book bar on a desktop', () => {
     await expect(name).toBeVisible();
     const [nameColour, ink] = await name.evaluate((el) => {
       const probe = document.createElement('span');
-      probe.style.color = 'var(--color-ink)';
+      probe.style.color = 'var(--color-chrome-ink)';
       document.body.append(probe);
       const inkColour = getComputedStyle(probe).color;
       probe.remove();
