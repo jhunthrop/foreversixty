@@ -12,6 +12,7 @@ import type { HealerBasis, TierRow } from './tier-list';
 import { grouped, oneDecimal } from '../format/number';
 import { classDisplayName } from '../sim/spec-label';
 import { isClassSlug } from '../ui/primitives';
+import { uiCopy } from '../ui/copy';
 /** One piece of a note: plain text or a link. */
 export interface NoteSegment {
   text: string;
@@ -412,7 +413,7 @@ export const tiersCopy = {
   /** Book spec 3.5 and 5: the list's empty and error states. */
   empty: 'Nothing to rank for this faction yet.',
   loadError: 'The tier list did not load.',
-  retry: 'Try again',
+  retry: uiCopy.retry,
   /** The table's head band (book spec 4.2): how many specs it shows, and Copy CSV. */
   specCount: (role: BisRole, shown: number, of: number): string => {
     const noun = `${ROLE_NOUNS[role]} spec${of === 1 ? '' : 's'}`;
