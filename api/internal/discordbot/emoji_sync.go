@@ -6,25 +6,22 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
-	"image"
 	"image/png"
 	"io"
 	"os"
 	"path/filepath"
 	"time"
 
-	xdraw "golang.org/x/image/draw"
 	"golang.org/x/image/webp"
 
 	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
+	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 )
 
-// The spec emoji images (spec 2026-10-28 §P.9.1): 128 px PNGs, Discord's emoji size, scaled from
-// the game's 64 px talent-tab icons; each stays far under Discord's 256 KiB.
-const (
-	emojiSide     = 128
-	emojiMaxBytes = 256 << 10
-)
+// The spec emoji images (spec 2026-10-28 §P.9.1, dark ledger d1): 128 px PNGs, Discord's emoji
+// size, the game's 64 px talent-tab icon in a ring of its class colour (sheet.EmojiRing), the
+// site's one crest language; each stays far under Discord's 256 KiB.
+const emojiMaxBytes = 256 << 10
 
 // EmojiImage is one spec's emoji, ready to upload.
 type EmojiImage struct {
@@ -42,7 +39,7 @@ func EmojiImages(iconsDir string) ([]EmojiImage, error) {
 		if err != nil {
 			return nil, fmt.Errorf("discordbot: emoji %s: %w", sp.Emoji(), err)
 		}
-		img, err := emojiPNG(raw)
+		img, err := emojiPNG(raw, sp.Class)
 		if err != nil {
 			return nil, fmt.Errorf("discordbot: emoji %s: %w", sp.Emoji(), err)
 		}
@@ -51,14 +48,13 @@ func EmojiImages(iconsDir string) ([]EmojiImage, error) {
 	return out, nil
 }
 
-// emojiPNG decodes a webp icon and encodes it as a 128 px PNG with its alpha kept.
-func emojiPNG(webpBytes []byte) ([]byte, error) {
+// emojiPNG decodes a webp icon and encodes it ringed in classSlug's colour as a 128 px PNG.
+func emojiPNG(webpBytes []byte, classSlug string) ([]byte, error) {
 	src, err := webp.Decode(bytes.NewReader(webpBytes))
 	if err != nil {
 		return nil, fmt.Errorf("decode icon: %w", err)
 	}
-	dst := image.NewNRGBA(image.Rect(0, 0, emojiSide, emojiSide))
-	xdraw.CatmullRom.Scale(dst, dst.Bounds(), src, src.Bounds(), xdraw.Src, nil)
+	dst := sheet.Ringed(src, classSlug, sheet.EmojiRing)
 	var buf bytes.Buffer
 	if err := png.Encode(&buf, dst); err != nil {
 		return nil, fmt.Errorf("encode png: %w", err)

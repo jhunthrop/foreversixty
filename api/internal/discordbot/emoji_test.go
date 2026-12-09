@@ -150,9 +150,22 @@ func TestEmojiImagesAre128PixelPNGs(t *testing.T) {
 	}
 	for _, img := range images {
 		cfg, err := png.DecodeConfig(bytes.NewReader(img.PNG))
-		if err != nil || cfg.Width != emojiSide || cfg.Height != emojiSide || len(img.PNG) > emojiMaxBytes {
+		if err != nil || cfg.Width != sheet.EmojiRing.Side || cfg.Height != sheet.EmojiRing.Side || len(img.PNG) > emojiMaxBytes {
 			t.Fatalf("%s: %+v %d bytes err %v", img.Name, cfg, len(img.PNG), err)
 		}
+	}
+	// Ringed in the class colour, transparent outside the ring (dark ledger d1).
+	warrior, err := png.Decode(bytes.NewReader(images[0].PNG))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, _ := sheet.ClassColor(raidspec.All()[0].Class)
+	side := sheet.EmojiRing.Side
+	if r, g, b, _ := warrior.At(side/2, sheet.EmojiRing.Width/2).RGBA(); uint8(r>>8) != want.R || uint8(g>>8) != want.G || uint8(b>>8) != want.B {
+		t.Fatalf("ring = %d,%d,%d, want %+v", r>>8, g>>8, b>>8, want)
+	}
+	if _, _, _, a := warrior.At(0, 0).RGBA(); a != 0 {
+		t.Fatalf("corner alpha %d, want transparent", a)
 	}
 	if _, err := EmojiImages(t.TempDir()); err == nil {
 		t.Fatal("an empty folder built images")
