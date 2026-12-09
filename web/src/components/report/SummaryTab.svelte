@@ -243,4 +243,21 @@
       min-width: 0;
     }
   }
+  /* Beside the rail, eight figures leave the name too little room: the player's name is the row,
+     so the damage bar gives way to it, and the figures take only their own width, until the column
+     is wide again. */
+  @media (min-width: 1024px) and (max-width: 1759px) {
+    .summary-roster :global(.ui-st) {
+      --st-bar: 0px;
+      --st-fig: max-content;
+    }
+    .summary-roster :global(.ui-st-c) {
+      column-gap: 10px;
+    }
+    .summary-roster :global(.ui-st-bar) {
+      visibility: hidden;
+      overflow: hidden;
+      min-width: 0;
+    }
+  }
 </style>

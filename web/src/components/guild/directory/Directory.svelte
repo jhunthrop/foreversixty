@@ -1,9 +1,9 @@
 <!-- web/src/components/guild/directory/Directory.svelte -->
 <!-- Find a guild (plan 2026-12-06-recruiting-guilds, task 3; persona gate 2026-12-06): the
-     answer first. The count, then the Featured row as its own row of up to 3 (it scrolls sideways
-     where 3 do not fit, never 2 + 1), then the ranked cards with the filters alone in a sticky 340 px
-     rail from 1024 px. The page's own panels (`aside`) follow the list as one full-width row: three
-     across from 1280 px, two (then one) below, so no rail column runs empty beside the list. Below
+     answer first. The count, then the results grid (up to 3 Featured guilds first in their framed
+     cards, then the ranked cards, every card one width) with the filters alone in a sticky 340 px
+     rail beside it from 1024 px. The page's own panels (`aside`) follow the list as one
+     full-width row at one height: three across from 1280 px, two (then one) below, so no rail column runs empty beside the list. Below
      1024 the filters sit behind one "Filters · n" button that opens the shared Sheet. The Featured guilds are not repeated in the ranked list (the API leaves them out), so
      the count matches the cards. The filters live in the page URL, so a filtered list is a link;
      with none in the URL the list opens on the current character's class. The viewer's zone rides
@@ -32,7 +32,6 @@
   import Sheet from '../../ui/Sheet.svelte';
   import Skeleton from '../../ui/Skeleton.svelte';
   import DirectoryFiltersPanel from './DirectoryFilters.svelte';
-  import FeaturedRow from './FeaturedRow.svelte';
   import GuildCard from './GuildCard.svelte';
 
   let {
@@ -114,7 +113,6 @@
       >
     </span>
   </div>
-  {#if status !== 'failed'}<FeaturedRow guilds={featured} {fits} />{/if}
   <div class="directory-body">
     <div class="flex min-w-0 flex-col gap-4">
       {#if status === 'failed'}
@@ -136,11 +134,20 @@
           {/if}
         </EmptyState>
       {:else if result !== null}
-        {#if result.guilds.length > 0}
+        {#if result.guilds.length > 0 || featured.length > 0}
           <div
-            class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4"
+            class="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4"
             data-testid="directory-results"
           >
+            <!-- The Featured guilds (level III, up to 3, rotated daily by the API and left out of
+                 the ranked list) lead the grid in their framed cards, at the cards' own width. -->
+            {#if featured.length > 0}
+              <div class="contents" role="group" aria-label="Featured guilds" data-testid="directory-featured">
+                {#each featured as guild (guild.guild_id)}
+                  <GuildCard {guild} featured fits={fits && guild.schedule_matched} />
+                {/each}
+              </div>
+            {/if}
             {#each result.guilds as guild (guild.guild_id)}
               <GuildCard {guild} fits={fits && guild.schedule_matched} />
             {/each}
@@ -201,10 +208,18 @@
     gap: 22px;
     align-items: start;
   }
+  /* The panels under the results stand at one height, side by side. */
   .directory-below {
     display: grid;
     gap: 22px;
-    align-items: start;
+    align-items: stretch;
+  }
+  .directory-below > :global(.ui-section-panel) {
+    display: flex;
+    flex-direction: column;
+  }
+  .directory-below > :global(.ui-section-panel) > :global([data-region='plate']) {
+    flex: 1;
   }
   @media (width >= 768px) {
     .directory-below {

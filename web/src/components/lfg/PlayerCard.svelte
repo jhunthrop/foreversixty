@@ -2,7 +2,7 @@
 <!-- One player looking for a guild (design/mocks/leftnav, Looking for guild, without the live
      marker): the class crest, the name in class colour linking to the character page, spec,
      class, level (below max only), role and item level on one line, so every card places them the
-     same way; faction, realm type and play style; the week they can raid beside its hours
+     same way; the faction with its crest, realm type and play style; the week they can raid beside its hours
      in the viewer's clock; their note; their best boss kill (percentile, boss, figure, linked to
      the fight) and when they last updated. An officer of a recruiting guild gets "Invite to
      apply" (the guild picked when they run several) only from guilds of the character's region,
@@ -31,6 +31,7 @@
   import Button from '../ui/Button.svelte';
   import Crest from '../ui/Crest.svelte';
   import Divided from '../ui/Divided.svelte';
+  import FactionLabel from '../ui/FactionLabel.svelte';
   import Select from '../ui/Select.svelte';
   import WeekStrip from '../ui/WeekStrip.svelte';
 
@@ -61,7 +62,6 @@
   );
   const facts = $derived(
     [
-      c.faction === 'alliance' ? 'Alliance' : c.faction === 'horde' ? 'Horde' : null,
       `${c.region.toUpperCase()} ${rulesetLabel(c.ruleset)}`,
       playStyleLabel(player.play_style),
       languageName(player.language),
@@ -116,6 +116,7 @@
     </div>
   </div>
   <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 px-4 text-[13.5px]">
+    {#if c.faction !== null}<FactionLabel faction={c.faction} size={16} gap={6} testid="player-card-faction" />{/if}
     {#each facts as fact (fact)}<span>{fact}</span>{/each}
   </div>
   <div class="flex flex-wrap items-end gap-x-3 gap-y-1 px-4 py-3" data-testid="player-card-when">

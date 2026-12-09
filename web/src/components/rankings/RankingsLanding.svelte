@@ -162,7 +162,7 @@
   <p class="text-small text-muted px-5 pb-3 max-md:px-[14px]" data-testid={testid}>{text}</p>
 {/snippet}
 
-<Section title={encounterPickerCopy.heading} panel frame="lead" flush testid="encounter-picker">
+<Section title={encounterPickerCopy.heading} panel flush testid="encounter-picker">
   <Ruled testid="rankings-encounters">
     {#each shown as encounter, index (encounter.id)}
       {@const board = boards[encounter.slug]}

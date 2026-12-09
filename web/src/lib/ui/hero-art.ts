@@ -33,6 +33,15 @@ export const LANDSCAPE_ART = {
   property: '--bleed-src',
 } as const satisfies ArtSet;
 
+/** The guild pages' head band (ui/ArtBleed.astro in components/guild/GuildRoute.astro): the cave
+ *  mouth at dusk, its glow at the right where the band is opaque. AI-generated (Nano Banana). */
+export const CAVE_ART = {
+  small: '/art/cave-800.webp',
+  large: '/art/cave-1600.webp',
+  largeFrom: 640,
+  property: '--bleed-src',
+} as const satisfies ArtSet;
+
 export function artSrc(art: ArtSet, viewportWidth: number): string {
   return viewportWidth >= art.largeFrom ? art.large : art.small;
 }

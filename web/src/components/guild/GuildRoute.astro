@@ -8,6 +8,8 @@ import Base from '../../layouts/Base.astro';
 import GuildShell from '../GuildShell.svelte';
 import GuildLandingShell from '../GuildLandingShell.svelte';
 import { guildLandingCopy } from '../../lib/guild/copy';
+import ArtBleed from '../ui/ArtBleed.astro';
+import { CAVE_ART } from '../../lib/ui/hero-art';
 
 interface Props {
   /** The bare /guild page: the landing, rendered as such on the server. */
@@ -23,16 +25,21 @@ const description = landing
 ---
 
 <Base title={title} description={description} path={LANDING_PATH}>
-  <main
-    id="main"
-    tabindex="-1"
-    class="guild-main flex flex-col gap-[22px] px-(--page-inset) pt-4 pb-10 md:gap-8 md:pt-0"
-  >
-    {landing ? <GuildLandingShell client:after-paint /> : <GuildShell client:after-paint />}
+  <main id="main" tabindex="-1" class="guild-page">
+    <ArtBleed art={CAVE_ART} />
+    <div class="guild-main flex flex-col gap-[22px] px-(--page-inset) pt-4 pb-10 md:gap-8 md:pt-0">
+      {landing ? <GuildLandingShell client:after-paint /> : <GuildShell client:after-paint />}
+    </div>
   </main>
 </Base>
 
 <style>
+  /* The head's cave art bleeds in behind the page (ui/ArtBleed.astro), so the page is its own
+     stacking context, as the tier list's. */
+  .guild-page {
+    position: relative;
+    isolation: isolate;
+  }
   /* The guild views not yet on the primitives keep main's own 18 px phone gutter; the primitive
      Page would add its phone inset on top of it (36 px). The full-bleed PageHeader band and
      ControlBar escape main's padding, so they keep their own inset and line up at 18 px, and a

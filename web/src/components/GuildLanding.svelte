@@ -2,7 +2,7 @@
 <!-- The bare `/guild` page, Find a guild (plan 2026-12-06-recruiting-guilds; persona gate
      2026-12-06; web layout spec 2026-11-05 §6.1, §7.1): where the header's Guild door lands a
      visitor with no guild of their own. The PageHeader, then the answer: the directory's count,
-     Featured row and ranked cards, with its filters alone in the rail. The row of panels after
+     Featured and ranked cards in one grid, with its filters alone in the rail. The row of panels after
      the results holds Open a guild (the name lookup), Your guilds when the account has
      any, the claim the account holds or, with no guild, Run a guild? (with the sign-in button
      signed out), and Top guilds. The directory opens on the current character's class. A signed-in

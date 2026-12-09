@@ -2543,8 +2543,17 @@
   /* Side by side under 1760 the halves are narrow: the share figure stays, the share bar goes,
      so the ability's name keeps its room. */
   @media (min-width: 1440px) and (max-width: 1759px) {
+    /* The name's floor is its longest word (an ability never breaks inside a word) and the tracks
+       sit closer, so Share, Per sec and Amount keep the plate's right padding. */
     .report-abilities :global(.ui-st) {
+      --st-name: minmax(min-content, 2fr);
       --st-bar: 0px;
+    }
+    .report-abilities :global(.ui-st-c) {
+      column-gap: 8px;
+    }
+    .report-abilities :global(.ui-st-name) {
+      overflow-wrap: normal;
     }
     .report-abilities :global(.ui-st-bar) {
       visibility: hidden;
