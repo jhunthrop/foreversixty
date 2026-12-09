@@ -297,3 +297,31 @@ public struct GroupRule: View {
         }
     }
 }
+
+/// A drawer section's heading (the ledger's `.sect`, ios-6): tracked gilt capitals, then a gilt rule
+/// fading out. The capitals are the design system's (CaseGuardTests); VoiceOver reads the title as written.
+public struct SectionRule: View {
+    private let title: String
+
+    public init(_ title: String) {
+        self.title = title
+    }
+
+    public var body: some View {
+        HStack(spacing: Self.gap) {
+            Text(title.uppercased())
+                .font(.custom(FSFont.bodySemibold, size: Self.size, relativeTo: .caption))
+                .tracking(Self.tracking)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
+                .accessibilityLabel(title)
+                .accessibilityAddTraits(.isHeader)
+            LinearGradient(colors: [FSColor.ledgerRuleGilt, FSColor.ledgerRuleGilt.opacity(0)], startPoint: .leading, endPoint: .trailing)
+                .frame(height: FSStroke.hairline)
+                .accessibilityHidden(true)
+        }
+    }
+
+    static let size: CGFloat = 12
+    static let tracking: CGFloat = 1.6
+    static let gap: CGFloat = 12
+}

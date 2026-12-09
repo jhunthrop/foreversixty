@@ -12,14 +12,14 @@ struct IntentAnswersTests {
     func signedUp() throws {
         let raid = try SystemStory.raid()
         #expect(answers.signedUp(state: "in", raid: raid, characterName: "Lightningbolltz", role: "dps")
-            == "You are In for Onyxia's Lair, Thursday at 8 pm, as DPS on Lightningbolltz. 25 of 40 signed up.")
+            == "You are Going for Onyxia's Lair, Thursday at 8 pm, as DPS on Lightningbolltz. 25 of 40 signed up.")
     }
 
     @Test("the voice confirmation")
     func confirm() {
         let start = RaidTime.date(SystemStory.thursday)
         #expect(answers.confirm(name: "Lightningbolltz", state: "in", zone: "Onyxia's Lair", startsAt: start)
-            == "Sign Lightningbolltz up as In for Onyxia's Lair, Thursday 8 pm?")
+            == "Sign Lightningbolltz up as Going for Onyxia's Lair, Thursday 8 pm?")
         #expect(answers.confirm(name: "Lightningbolltz", state: "late", zone: "Onyxia's Lair", startsAt: start)
             == "Sign Lightningbolltz up as Late for Onyxia's Lair, Thursday 8 pm?")
     }
@@ -27,7 +27,7 @@ struct IntentAnswersTests {
     @Test("next raid, answered and unanswered")
     func nextRaid() throws {
         let raid = try #require(SystemStory.widget().nextRaid)
-        #expect(answers.nextRaid(raid) == "Onyxia's Lair, Thursday at 8 pm. You are In. 25 of 40 signed up.")
+        #expect(answers.nextRaid(raid) == "Onyxia's Lair, Thursday at 8 pm. You are Going. 25 of 40 signed up.")
         let open = try #require(WidgetFixtures.widget("widget.get", patch: [
             "my": .object(["state": .null, "spec": .string("Elemental"), "role": .string("dps")]), "signed_up": .number(24),
         ]).nextRaid)

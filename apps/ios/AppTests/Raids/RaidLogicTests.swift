@@ -106,9 +106,9 @@ struct RaidFactsTests {
     @Test("a planned row's chip: Cancelled, Locked, Ended, else the viewer's answer, else Not signed up")
     func rowChip() throws {
         let planned = try #require(RaidFixture.load(GuildRaids.self, "guild.raids").planned)
-        #expect(RaidFacts(raid: planned[0], now: RaidTime.now).rowChip(currentKey: nil) == .signed("In · DPS"))
+        #expect(RaidFacts(raid: planned[0], now: RaidTime.now).rowChip(currentKey: nil) == .signed("\(Copy.sharedRaidAnswerGoing) · DPS"))
         #expect(RaidFacts(raid: planned[1], now: RaidTime.now).rowChip(currentKey: nil) == .notSigned)
-        #expect(RaidFacts(raid: planned[2], now: RaidTime.now).rowChip(currentKey: nil) == .signed("In · DPS"))
+        #expect(RaidFacts(raid: planned[2], now: RaidTime.now).rowChip(currentKey: nil) == .signed("\(Copy.sharedRaidAnswerGoing) · DPS"))
         #expect(RaidFacts(raid: try RaidFixture.raid("guild.raid.locked"), now: RaidTime.now).rowChip(currentKey: nil) == .status(.locked))
         #expect(RaidFacts(raid: try RaidFixture.raid("guild.raid.cancelled"), now: RaidTime.now).rowChip(currentKey: nil) == .status(.cancelled))
     }
@@ -194,7 +194,7 @@ struct RosterTests {
         #expect(lines[0].hasPrefix("Onyxia's Lair · Sat 19 Dec, 7:00 pm CST · <t:"))
         #expect(lines[1] == "24 of 40: 3 tanks, 6 healers, 15 DPS, 1 late")
         #expect(lines[2] == "Tanks: Ironhide, Kraggor, Bramblehoof")
-        #expect(lines.last == "Out: Wyrmtalon, Snaggle, Felgrin")
+        #expect(lines.last == "\(Copy.sharedRaidAnswerCant): Wyrmtalon, Snaggle, Felgrin")
     }
 }
 
@@ -386,7 +386,7 @@ struct SignupControllerTests {
         let controller = try makeController(try RaidFixture.raid("guild.raid.officer"), service: service)
         await controller.toggleLock()
         #expect(service.locks == ["lock"])
-        #expect(controller.toast == "Sign-ups locked. 23 In and 1 on the Bench were told.")
+        #expect(controller.toast == "Sign-ups locked. 23 Going and 1 on the Bench were told.")
     }
 }
 

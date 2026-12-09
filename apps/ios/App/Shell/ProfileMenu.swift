@@ -447,18 +447,7 @@ private struct MenuSection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: FSSpace.space3) {
-                Text(title.uppercased())
-                    .font(.custom(FSFont.bodySemibold, size: 12, relativeTo: .caption))
-                    .tracking(1.6)
-                    .foregroundStyle(FSColor.ledgerMetalGilt)
-                    .accessibilityLabel(title)
-                    .accessibilityAddTraits(.isHeader)
-                LinearGradient(
-                    colors: [FSColor.ledgerRuleGilt, FSColor.ledgerRuleGilt.opacity(0)], startPoint: .leading, endPoint: .trailing
-                )
-                .frame(height: FSStroke.hairline)
-            }
+            SectionRule(title)
             .padding(.top, 18)
             .padding(.bottom, 6)
             content

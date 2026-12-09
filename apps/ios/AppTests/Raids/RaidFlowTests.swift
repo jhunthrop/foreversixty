@@ -182,7 +182,7 @@ struct RaidFlowLogicTests {
         #expect(content.listMeta == "3 of \(raid.signups.count + raid.notSigned.count), healers first")
         #expect(content.bench.map(\.name) == ["Varkas"])
         #expect(content.benchTitle == "Healers on the bench")
-        #expect(content.benchNote == "If Mira and Varkas are In, healers are full.")
+        #expect(content.benchNote == "If Mira and Varkas are \(Copy.sharedRaidAnswerGoing), healers are full.")
     }
 
     @Test("a mark stays on its row with Undo and moves the counts; the mention then names everyone left")
@@ -192,7 +192,7 @@ struct RaidFlowLogicTests {
         let content = presenter.content(filter: .notAnswered)
         #expect(content.rows.first?.marked == .signedIn)
         #expect(content.chips.first?.title == "Not answered 2")
-        #expect(content.chips[1].title == "In \(raid.signups.filter { $0.state == "in" }.count + 1)")
+        #expect(content.chips[1].title == "\(Copy.sharedRaidAnswerGoing) \(raid.signups.filter { $0.state == "in" }.count + 1)")
         #expect(presenter.shortRole?.missing == 1)
         #expect(content.mention?.role == nil)
         #expect(content.mention?.preview.hasPrefix("@Zulmara @Brokk: ") == true)
@@ -210,7 +210,7 @@ struct RaidFlowLogicTests {
 
     @Test("last week's answer in words")
     func lastWeek() {
-        #expect(NotAnsweredPresenter.lastWeek("in") == "was In last week")
+        #expect(NotAnsweredPresenter.lastWeek("in") == "was \(Copy.sharedRaidAnswerGoing) last week")
         #expect(NotAnsweredPresenter.lastWeek("missed") == "missed last week")
         #expect(NotAnsweredPresenter.lastWeek(nil) == "new this week")
     }

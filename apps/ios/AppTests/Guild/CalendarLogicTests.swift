@@ -21,9 +21,9 @@ struct CalendarPlanTests {
         try #require(try plan(settings: settings).upserts.first { $0.draft.raidID == id }).draft
     }
 
-    @Test("the title is the zone and your best answer, In over Late over Bench over Out")
+    @Test("the title is the zone and your best answer, Going over Late over Bench over Can't")
     func title() throws {
-        #expect(try draft(31).title == "Onyxia's Lair · In")
+        #expect(try draft(31).title == "Onyxia's Lair · Going")
         #expect(try draft(32).title == "Barrow Deeps · Not signed up")
         #expect(CalendarPlan.state(of: ["out", "bench"]) == Copy.sharedRaidAnswerBench)
         #expect(CalendarPlan.state(of: ["late", "in"]) == Copy.sharedRaidAnswerGoing)
