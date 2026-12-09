@@ -34,7 +34,7 @@ struct ActivityScreen: View {
                     }
                 } else {
                     ActivityView(
-                        phase: model.phase, sections: ActivitySections(model.rows, filter: model.filter, now: Date()),
+                        phase: model.phase, sections: ActivitySections(model.rows, filter: model.filter, now: AppClock.now()),
                         filter: model.filter, build: build, older: model.hasOlder ? (model.loadingMore ? .loading : .ready) : nil,
                         actions: ActivityActions(
                             select: { model.filter = $0 },

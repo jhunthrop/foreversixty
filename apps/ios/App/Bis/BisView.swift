@@ -11,7 +11,7 @@ struct BisView: View {
     var onTryAgain: () -> Void = {}
     var onOpenItem: (ItemTooltipRequest) -> Void = { _ in }
     var build: String?
-    var now: Date = .now
+    var now: Date = AppClock.now()
     /// Lane F15: the new-data strip and its Update.
     var newData: NewDataState = .none
     var onUpdate: () -> Void = {}

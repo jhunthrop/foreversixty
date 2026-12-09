@@ -240,6 +240,9 @@ targets:
       - path: Widgets/Shared/Intents/IntentCalls.swift
       - path: Widgets/Shared/Push/RaidPushAnswer.swift
       - path: Widgets/Shared/Views/RaidPushPlateView.swift
+      - path: Widgets/Shared/RaidRoleCounts.swift
+      - path: Widgets/Shared/AppClock.swift
+      - path: Widgets/Shared/RaidSpan.swift
       - path: App/Generated/Copy.swift
       - path: App/Localizable.xcstrings
       - path: ../../docs/contracts/fixtures/app

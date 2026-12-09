@@ -46,7 +46,7 @@ final class NotificationViewController: UIViewController, @MainActor UNNotificat
 
     /// The raid's plate over the answers, sized to what it draws.
     private func showPlate(_ raid: RaidView) {
-        let host = UIHostingController(rootView: RaidPushPlateView(raid: raid))
+        let host = UIHostingController(rootView: RaidPushPlateView(raid: raid, now: AppClock.now()))
         host.view.backgroundColor = .clear
         host.view.translatesAutoresizingMaskIntoConstraints = false
         addChild(host)

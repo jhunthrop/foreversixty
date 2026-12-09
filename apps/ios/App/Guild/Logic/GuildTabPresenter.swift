@@ -70,13 +70,20 @@ struct GuildSpread: Equatable {
     let thirdLabel: String
     /// The third figure is the viewer's own level, in gold.
     let own: Bool
+    /// The rest of the roster, below the close band (or with no level): the three buckets sum to the members.
+    var below = 0
 
-    /// One muted line under the guild's head (dark ledger ios-2): `30 at 60 · 5 at 55 to 59`. The viewer's
-    /// own level is the plate's raids-open line, so it is not repeated here.
+    /// One muted line under the guild's head (dark ledger ios-2): `30 at 60 · 5 at 55 to 59 · 3 below 55`.
+    /// The viewer's own level is the plate's raids-open line, so it is not repeated here.
     var line: String {
         let max = GuildTabPresenter.maxLevel
-        let atRange = Copy.guildTabAtRange(n: close, from: GuildTabPresenter.closeFrom, to: max - 1)
-        return ["\(atCap) \(Copy.guildTabAtCap(level: max))", atRange].joined(separator: FactionFactsLine.separator)
+        let from = GuildTabPresenter.closeFrom
+        let parts = [
+            "\(atCap) \(Copy.guildTabAtCap(level: max))",
+            Copy.guildTabAtRange(n: close, from: from, to: max - 1),
+            below > 0 ? Copy.guildTabBelow(n: below, level: from) : nil,
+        ]
+        return parts.compactMap(\.self).joined(separator: FactionFactsLine.separator)
     }
 }
 
@@ -166,9 +173,10 @@ struct GuildTabPresenter {
         content.leveler = leveler
         content.rosterMeta = Copy.guildTabRosterMeta(n: atCap, total: home.members.count, level: Self.maxLevel)
         let close = levels.filter { (Self.closeFrom..<Self.maxLevel).contains($0) }.count
+        let below = home.members.count - atCap - close
         content.spread = leveler
-            ? GuildSpread(atCap: atCap, close: close, third: inputs.level ?? 0, thirdLabel: Copy.guildTabYou, own: true)
-            : GuildSpread(atCap: atCap, close: close, third: home.summary.raiders, thirdLabel: Copy.guildTabRaiders, own: false)
+            ? GuildSpread(atCap: atCap, close: close, third: inputs.level ?? 0, thirdLabel: Copy.guildTabYou, own: true, below: below)
+            : GuildSpread(atCap: atCap, close: close, third: home.summary.raiders, thirdLabel: Copy.guildTabRaiders, own: false, below: below)
         content.recent = recent(home, excluding: inputs.characterKey)
         if leveler {
             let shown = Set(content.recent.map(\.name))

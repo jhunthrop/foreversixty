@@ -21,7 +21,7 @@ enum SignupState: String, CaseIterable, Sendable, Identifiable {
     var carriesSpec: Bool { self != .out }
 
     /// In and Late draw kill green when checked; Bench and Out draw warm.
-    var isComing: Bool { self == .signedIn || self == .late }
+    var isComing: Bool { RaidRoleCounts.comingStates.contains(rawValue) }
 }
 
 /// The raid's chip (spec F4.2): its status, or the derived Ended once the end has passed.

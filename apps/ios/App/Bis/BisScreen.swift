@@ -153,7 +153,7 @@ struct BisScreen: View {
 
     private func strips(_ offlineSince: Date?) -> some View {
         VStack(spacing: 0) {
-            if let offlineSince { OfflineStrip(text: Copy.offlineStrip(time: OfflineStamp.format(offlineSince, now: .now))) }
+            if let offlineSince { OfflineStrip(text: Copy.offlineStrip(time: OfflineStamp.format(offlineSince, now: AppClock.now()))) }
             NewDataStrip(model.newData) { Task { await model.applyNewData() } }
         }
     }

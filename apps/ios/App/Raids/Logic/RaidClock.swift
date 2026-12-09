@@ -88,12 +88,7 @@ struct RaidClock: Sendable {
     }
 
     /// `2 days 2 h`, `5 h 20 min`, `12 min`.
-    static func span(_ seconds: TimeInterval) -> String {
-        let (days, hours, minutes) = parts(seconds)
-        if days > 0 { return [Copy.raidsSpanDays(n: days), hours > 0 ? Copy.raidsSpanHours(n: hours) : nil].compactMap(\.self).joined(separator: " ") }
-        if hours > 0 { return [Copy.raidsSpanHours(n: hours), minutes > 0 ? Copy.raidsSpanMinutes(n: minutes) : nil].compactMap(\.self).joined(separator: " ") }
-        return Copy.raidsSpanMinutes(n: minutes)
-    }
+    static func span(_ seconds: TimeInterval) -> String { RaidSpan.short(seconds) }
 
     /// The same span in whole words, for VoiceOver (7.1: `2 days 3 hours`, never `h`).
     static func spanWords(_ seconds: TimeInterval) -> String {
@@ -104,8 +99,8 @@ struct RaidClock: Sendable {
     }
 
     private static func parts(_ seconds: TimeInterval) -> (Int, Int, Int) {
-        let total = max(0, seconds)
-        return (Int(total / day), Int(total.truncatingRemainder(dividingBy: day) / hour), Int(total.truncatingRemainder(dividingBy: hour) / minute))
+        let span = RaidSpan.parts(seconds)
+        return (span.days, span.hours, span.minutes)
     }
 
     /// The offline strip's `{time}`: `9:41 pm` today, `Thu 9:41 pm` this week, else `10 Dec, 9:41 pm`.

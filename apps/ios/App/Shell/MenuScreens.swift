@@ -10,7 +10,7 @@ extension RootView {
         let me = signInAvailable ? session.phase.me : nil
         let summary = ProfileMenuSummary(
             me: me, current: me == nil ? nil : session.currentCharacter, facts: .init(),
-            version: AccountCopy.version(environment.identity, data: environment.appConfig.current?.activeBuild), now: Date()
+            version: AccountCopy.version(environment.identity, data: environment.appConfig.current?.activeBuild), now: AppClock.now()
         )
         return ProfileMenuView(
             summary: summary, signingIn: session.phase == .signingIn,

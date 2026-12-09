@@ -22,7 +22,11 @@ struct GuildTabPresenterTests {
     @Test("below 60: the level spread and Close to 60")
     func leveler() throws {
         let content = try #require(presenter.content(try inputs(level: 36), guildName: "OLYMPUS XXVII"))
-        #expect(content.spread == GuildSpread(atCap: 30, close: 5, third: 36, thirdLabel: "your level", own: true))
+        #expect(content.spread == GuildSpread(atCap: 30, close: 5, third: 36, thirdLabel: "your level", own: true, below: 3))
+        // The three buckets cover the whole roster (round 3 gate: 30 + 5 + 3 = 38 members).
+        let spread = try #require(content.spread)
+        #expect(spread.atCap + spread.close + spread.below == 38)
+        #expect(spread.line == "30 at 60 · 5 at 55 to 59 · 3 below 55")
         #expect(content.leveler)
         #expect(content.close.allSatisfy { Int($0.trail).map { (55..<60).contains($0) } ?? false })
         // Close to 60 never repeats a name Recently on shows.

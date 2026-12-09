@@ -17,9 +17,13 @@ struct RaidRoleCounts: Equatable, Sendable {
     /// The signup's `group` for a raider who fights in melee.
     static let meleeGroup = "melee"
 
+    /// The answers that count as coming: Going (`in`) and Late. The app's SignupState reads the same set,
+    /// and the widget and notification extensions count with it.
+    static let comingStates: Set<String> = ["in", "late"]
+
     /// The signups In or Late, counted by role; a damage raider not in melee counts as ranged.
     static func of(_ raid: RaidView) -> RaidRoleCounts {
-        let coming = raid.signups.filter { SignupState(rawValue: $0.state)?.isComing == true }
+        let coming = raid.signups.filter { comingStates.contains($0.state) }
         let damage = coming.filter { group($0.role) == dps }
         let melee = damage.filter { $0.group == meleeGroup }.count
         return RaidRoleCounts(

@@ -44,7 +44,8 @@ struct IntentAnswersTests {
     func whoIsComing() throws {
         #expect(answers.whoIsComing(try SystemStory.raid()) == "25 of 40 signed up: 3 tanks, 6 healers, 15 DPS, 1 late.")
         let onTime = try SystemStory.raid(counts: ["in": 20, "late": 0, "tanks": 1, "healers": 5, "dps": 14])
-        #expect(answers.whoIsComing(onTime) == "20 of 40 signed up: 1 tank, 5 healers, 14 DPS.")
+        // The roles come from the sign-ups (Going plus Late), the late part from the counts.
+        #expect(answers.whoIsComing(onTime) == "20 of 40 signed up: 3 tanks, 6 healers, 15 DPS.")
     }
 
     @Test("the Spotlight raid title")

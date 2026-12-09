@@ -11,15 +11,21 @@ import UIKit
 @MainActor
 @Suite("Raid push plate")
 struct RaidPushPlateTests {
+    /// The app story's clock (`-FSNow` in the captures): 4 h 12 min before the Onyxia pull.
+    static let storyNow = Date(timeIntervalSince1970: 1_797_713_280)
+
     @Test("signed against the size, the meters against the guild's target")
     func lines() throws {
         let raid = try RaidFixture.raid()
         let signed = raid.counts.signedIn + raid.counts.late
         #expect(RaidPushPlateView.signedLine(raid) == raid.size.map { Copy.raidCount(n: signed, size: $0) } ?? Copy.raidCountNoSize(n: signed))
         let meters = RaidPushPlateView.meters(raid)
+        // Going plus Late by role, as Home's plate: Tanks, Healers, Melee, Ranged.
+        let counts = RaidRoleCounts.of(raid)
         if let target = raid.compTarget {
-            #expect(meters.map(\.want) == [target.tanks, target.healers, target.melee + target.ranged])
-            #expect(meters.map(\.have) == [raid.counts.tanks, raid.counts.healers, raid.counts.dps])
+            #expect(meters.map(\.label) == [Copy.raidGroupTanks, Copy.raidGroupHealers, Copy.raidGroupMelee, Copy.raidGroupRanged])
+            #expect(meters.map(\.want) == [target.tanks, target.healers, target.melee, target.ranged])
+            #expect(meters.map(\.have) == [counts.tanks, counts.healers, counts.melee, counts.ranged])
         } else {
             #expect(meters.isEmpty)
         }
@@ -29,7 +35,7 @@ struct RaidPushPlateTests {
     func plate() throws {
         let raid = try RaidFixture.raid()
         let width: CGFloat = 370
-        let view = RaidPushPlateView(raid: raid)
+        let view = RaidPushPlateView(raid: raid, now: Self.storyNow)
             .frame(width: width)
             .padding(16)
             .background(FSColor.ledgerSurfaceCanvas)
@@ -39,7 +45,7 @@ struct RaidPushPlateTests {
             of: view,
             as: .image(
                 precision: SnapshotTolerance.precision, perceptualPrecision: SnapshotTolerance.perceptualPrecision,
-                layout: .fixed(width: width + 32, height: 220), traits: traits
+                layout: .fixed(width: width + 32, height: 300), traits: traits
             ),
             testName: "ios-push-plate"
         )

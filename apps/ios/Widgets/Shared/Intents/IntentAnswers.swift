@@ -46,14 +46,15 @@ struct IntentAnswers: Sendable {
         )
     }
 
-    /// `24 of 40 signed up: 3 tanks, 6 healers, 14 DPS, 1 late.` The roles count In; Late is its
-    /// own part and is left out when nobody is late.
+    /// `24 of 40 signed up: 3 tanks, 6 healers, 15 DPS, 1 late.` The roles count Going plus Late, as
+    /// every plate does; Late is also its own part and is left out when nobody is late.
     func whoIsComing(_ raid: RaidView) -> String {
         let counts = raid.counts
+        let byRole = RaidRoleCounts.of(raid)
         var roles = [
-            Copy.intentRolesTanks(n: counts.tanks),
-            Copy.intentRolesHealers(n: counts.healers),
-            Copy.intentRolesDps(n: counts.dps),
+            Copy.intentRolesTanks(n: byRole.tanks),
+            Copy.intentRolesHealers(n: byRole.healers),
+            Copy.intentRolesDps(n: byRole.damage),
         ]
         if counts.late > 0 { roles.append(Copy.intentRolesLate(n: counts.late)) }
         let signedUp = Self.signedUpCount(counts)
