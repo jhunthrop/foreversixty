@@ -187,6 +187,42 @@ public enum FSColor {
     public static let tabOff = Color(tokenHex: 0xFFFFFF, opacity: 0.82)
     /// The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
     public static let paperdollGround = Color(tokenHex: 0x14171F)
+    /// The canvas behind everything (book.desk.base).
+    public static let ledgerSurfaceCanvas = Color(tokenHex: 0x16110D)
+    /// Chrome leather: the bars and the image bands.
+    public static let ledgerSurfaceChrome = Color(tokenHex: 0x2A1E15)
+    /// A plate's ground.
+    public static let ledgerSurfacePanel = Color(tokenHex: 0x241A12)
+    /// A hero plate's lit top.
+    public static let ledgerSurfaceHero = Color(tokenHex: 0x3A2817)
+    /// A well cut into a plate: an empty day, an empty socket.
+    public static let ledgerSurfaceInset = Color(tokenHex: 0x150E09)
+    /// The torn edge's fibrous rim (book.chrome.rim).
+    public static let ledgerChromeRim = Color(tokenHex: 0x6B5643)
+    /// Ink on every ledger surface.
+    public static let ledgerInk1 = Color(tokenHex: 0xF2E6CF)
+    /// Muted ink (7.8:1 on the chrome).
+    public static let ledgerInk2 = Color(tokenHex: 0xBDAE96)
+    /// Faint ink: footers and stamps.
+    public static let ledgerInk3 = Color(tokenHex: 0xA8957A)
+    /// Bronze icons.
+    public static let ledgerInkIcon = Color(tokenHex: 0xB8945C)
+    /// The gilt of corners, rims and rules; the Discord embed bar of every brand post.
+    public static let ledgerMetalGilt = Color(tokenHex: 0xD8B25A)
+    /// The gilt's highlight.
+    public static let ledgerMetalGiltHi = Color(tokenHex: 0xF3D993)
+    /// A gilt rule.
+    public static let ledgerRuleGilt = Color(tokenHex: 0xD8B25A, opacity: 0.32)
+    /// A soft gilt rule between rows.
+    public static let ledgerRuleGiltSoft = Color(tokenHex: 0xD8B25A, opacity: 0.16)
+    /// The neutral frame of a boss or zone icon (quality rings are for items only).
+    public static let ledgerLineInset = Color(tokenHex: 0x4A3D34)
+    /// Oxblood enamel.
+    public static let ledgerOxblood = Color(tokenHex: 0x6C1F12)
+    /// Oxblood's highlight.
+    public static let ledgerOxbloodHi = Color(tokenHex: 0x8A2418)
+    /// The Discord embed bar of a locked or ended raid.
+    public static let ledgerEmbedMuted = Color(tokenHex: 0x8C7961)
 }
 
 public enum FSFont {

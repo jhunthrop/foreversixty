@@ -168,6 +168,44 @@ local Tokens = {
 			--- The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
 			paperdollGround = "14171f",
 		},
+		ledger = {
+			--- The canvas behind everything (book.desk.base).
+			surfaceCanvas = "16110d",
+			--- Chrome leather: the bars and the image bands.
+			surfaceChrome = "2a1e15",
+			--- A plate's ground.
+			surfacePanel = "241a12",
+			--- A hero plate's lit top.
+			surfaceHero = "3a2817",
+			--- A well cut into a plate: an empty day, an empty socket.
+			surfaceInset = "150e09",
+			--- The torn edge's fibrous rim (book.chrome.rim).
+			chromeRim = "6b5643",
+			--- Ink on every ledger surface.
+			ink1 = "f2e6cf",
+			--- Muted ink (7.8:1 on the chrome).
+			ink2 = "bdae96",
+			--- Faint ink: footers and stamps.
+			ink3 = "a8957a",
+			--- Bronze icons.
+			inkIcon = "b8945c",
+			--- The gilt of corners, rims and rules; the Discord embed bar of every brand post.
+			metalGilt = "d8b25a",
+			--- The gilt's highlight.
+			metalGiltHi = "f3d993",
+			--- A gilt rule.
+			ruleGilt = "d8b25a",
+			--- A soft gilt rule between rows.
+			ruleGiltSoft = "d8b25a",
+			--- The neutral frame of a boss or zone icon (quality rings are for items only).
+			lineInset = "4a3d34",
+			--- Oxblood enamel.
+			oxblood = "6c1f12",
+			--- Oxblood's highlight.
+			oxbloodHi = "8a2418",
+			--- The Discord embed bar of a locked or ended raid.
+			embedMuted = "8c7961",
+		},
 		addon = {
 			--- A field the player reads or types in, and a pressed control: one step darker than bg, so it
 			--- reads as set into the frame.
@@ -416,6 +454,10 @@ local Tokens = {
 			veilBand = 0.38,
 			veilCave = 0.36,
 			tabOff = 0.82,
+		},
+		ledger = {
+			ruleGilt = 0.32,
+			ruleGiltSoft = 0.16,
 		},
 		addon = {
 			plate = 0.84,

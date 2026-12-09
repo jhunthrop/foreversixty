@@ -164,6 +164,42 @@ object FsColor {
     val tabOff = Color(0xD1FFFFFF)
     // The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
     val paperdollGround = Color(0xFF14171F)
+    // The canvas behind everything (book.desk.base).
+    val ledgerSurfaceCanvas = Color(0xFF16110D)
+    // Chrome leather: the bars and the image bands.
+    val ledgerSurfaceChrome = Color(0xFF2A1E15)
+    // A plate's ground.
+    val ledgerSurfacePanel = Color(0xFF241A12)
+    // A hero plate's lit top.
+    val ledgerSurfaceHero = Color(0xFF3A2817)
+    // A well cut into a plate: an empty day, an empty socket.
+    val ledgerSurfaceInset = Color(0xFF150E09)
+    // The torn edge's fibrous rim (book.chrome.rim).
+    val ledgerChromeRim = Color(0xFF6B5643)
+    // Ink on every ledger surface.
+    val ledgerInk1 = Color(0xFFF2E6CF)
+    // Muted ink (7.8:1 on the chrome).
+    val ledgerInk2 = Color(0xFFBDAE96)
+    // Faint ink: footers and stamps.
+    val ledgerInk3 = Color(0xFFA8957A)
+    // Bronze icons.
+    val ledgerInkIcon = Color(0xFFB8945C)
+    // The gilt of corners, rims and rules; the Discord embed bar of every brand post.
+    val ledgerMetalGilt = Color(0xFFD8B25A)
+    // The gilt's highlight.
+    val ledgerMetalGiltHi = Color(0xFFF3D993)
+    // A gilt rule.
+    val ledgerRuleGilt = Color(0x52D8B25A)
+    // A soft gilt rule between rows.
+    val ledgerRuleGiltSoft = Color(0x29D8B25A)
+    // The neutral frame of a boss or zone icon (quality rings are for items only).
+    val ledgerLineInset = Color(0xFF4A3D34)
+    // Oxblood enamel.
+    val ledgerOxblood = Color(0xFF6C1F12)
+    // Oxblood's highlight.
+    val ledgerOxbloodHi = Color(0xFF8A2418)
+    // The Discord embed bar of a locked or ended raid.
+    val ledgerEmbedMuted = Color(0xFF8C7961)
 }
 
 object FsFont {

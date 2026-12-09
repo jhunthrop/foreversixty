@@ -255,6 +255,60 @@ var ColorForeverTabOff = color.NRGBA{R: 0xFF, G: 0xFF, B: 0xFF, A: 0xD1}
 // The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
 var ColorForeverPaperdollGround = color.NRGBA{R: 0x14, G: 0x17, B: 0x1F, A: 0xFF}
 
+// The canvas behind everything (book.desk.base).
+var ColorLedgerSurfaceCanvas = color.NRGBA{R: 0x16, G: 0x11, B: 0x0D, A: 0xFF}
+
+// Chrome leather: the bars and the image bands.
+var ColorLedgerSurfaceChrome = color.NRGBA{R: 0x2A, G: 0x1E, B: 0x15, A: 0xFF}
+
+// A plate's ground.
+var ColorLedgerSurfacePanel = color.NRGBA{R: 0x24, G: 0x1A, B: 0x12, A: 0xFF}
+
+// A hero plate's lit top.
+var ColorLedgerSurfaceHero = color.NRGBA{R: 0x3A, G: 0x28, B: 0x17, A: 0xFF}
+
+// A well cut into a plate: an empty day, an empty socket.
+var ColorLedgerSurfaceInset = color.NRGBA{R: 0x15, G: 0x0E, B: 0x09, A: 0xFF}
+
+// The torn edge's fibrous rim (book.chrome.rim).
+var ColorLedgerChromeRim = color.NRGBA{R: 0x6B, G: 0x56, B: 0x43, A: 0xFF}
+
+// Ink on every ledger surface.
+var ColorLedgerInk1 = color.NRGBA{R: 0xF2, G: 0xE6, B: 0xCF, A: 0xFF}
+
+// Muted ink (7.8:1 on the chrome).
+var ColorLedgerInk2 = color.NRGBA{R: 0xBD, G: 0xAE, B: 0x96, A: 0xFF}
+
+// Faint ink: footers and stamps.
+var ColorLedgerInk3 = color.NRGBA{R: 0xA8, G: 0x95, B: 0x7A, A: 0xFF}
+
+// Bronze icons.
+var ColorLedgerInkIcon = color.NRGBA{R: 0xB8, G: 0x94, B: 0x5C, A: 0xFF}
+
+// The gilt of corners, rims and rules; the Discord embed bar of every brand post.
+var ColorLedgerMetalGilt = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0xFF}
+
+// The gilt's highlight.
+var ColorLedgerMetalGiltHi = color.NRGBA{R: 0xF3, G: 0xD9, B: 0x93, A: 0xFF}
+
+// A gilt rule.
+var ColorLedgerRuleGilt = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x52}
+
+// A soft gilt rule between rows.
+var ColorLedgerRuleGiltSoft = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x29}
+
+// The neutral frame of a boss or zone icon (quality rings are for items only).
+var ColorLedgerLineInset = color.NRGBA{R: 0x4A, G: 0x3D, B: 0x34, A: 0xFF}
+
+// Oxblood enamel.
+var ColorLedgerOxblood = color.NRGBA{R: 0x6C, G: 0x1F, B: 0x12, A: 0xFF}
+
+// Oxblood's highlight.
+var ColorLedgerOxbloodHi = color.NRGBA{R: 0x8A, G: 0x24, B: 0x18, A: 0xFF}
+
+// The Discord embed bar of a locked or ended raid.
+var ColorLedgerEmbedMuted = color.NRGBA{R: 0x8C, G: 0x79, B: 0x61, A: 0xFF}
+
 // Web: Open Sans 400, 600 and 700 (theirs exactly), body, labels and figures; 'Open Sans Fallback'
 // (fonts.css) is a size-adjusted Arial. The apps keep Barlow until the mobile lane bundles Open
 // Sans.
