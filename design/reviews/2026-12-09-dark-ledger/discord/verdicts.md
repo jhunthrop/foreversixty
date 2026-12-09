@@ -65,16 +65,16 @@ Pushed back, accepted: the band footer, "DPS · 6 slots" and "Epic" carry data (
 two upgrade-line patterns (figure with pick, or "Upgrade:" pick with no figure) are kept, the
 pick dropped only where the line overflows (wow-player).
 
-Owner decision, not changed here: ai-slop holds a MUST on the webhook report's coach sentence
-("Coach reviews of tonight's pulls are in the report and /report."), specced copy from the
-log-coach spec §8.3; cut it, or make it a count once the post carries one.
+4. ai-slop: the webhook report's coach sentence ("Coach reviews of tonight's pulls are in the
+   report and /report.") only described the feature. Cut on the coordinator's call: the copy
+   key, the post's CoachReady and the coach-holder lookup behind it, with both log-coach specs.
 
 | Reviewer | Sheet | Report + thumbnail | Role icon |
 |---|---|---|---|
 | brand-consistency-reviewer | CONSISTENT | CONSISTENT | CONSISTENT |
 | ux-designer | SHIP | SHIP | SHIP |
 | wow-player | SHIP | SHIP | SHIP |
-| ai-slop-reviewer | PASS | coach sentence (owner) | PASS |
+| ai-slop-reviewer | PASS | PASS (sentence cut) | PASS |
 | info-density-reviewer | DENSE WITH ADDITIONS | DENSE WITH ADDITIONS | n/a |
 | guild-officer-reviewer | n/a | CLOSE, no MUST | CLOSE |
 
