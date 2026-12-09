@@ -5443,6 +5443,18 @@
         }
       }
     },
+    "home.raid.plateTitle": {
+      "comment": "Arguments: 1 raid (string)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ tonight"
+          }
+        }
+      }
+    },
     "home.raid.pulled": {
       "comment": "Arguments: 1 span (string), 2 counts (string), 3 state (string), 4 who (string)",
       "extractionState": "manual",

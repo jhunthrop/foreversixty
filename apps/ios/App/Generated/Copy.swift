@@ -5453,6 +5453,11 @@ enum Copy {
         format("home.raid.tonight", guild, raid)
     }
 
+    /// {raid} tonight
+    static func homeRaidPlateTitle(raid: String) -> String {
+        format("home.raid.plateTitle", raid)
+    }
+
     /// {guild} · {raid} in progress
     static func homeRaidLive(guild: String, raid: String) -> String {
         format("home.raid.live", guild, raid)

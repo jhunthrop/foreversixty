@@ -4436,6 +4436,9 @@ const HomeAnswerSynced = "Synced {age}"
 // HomeRaidTonight is home.raid.tonight: {guild} · {raid} tonight
 const HomeRaidTonight = "{guild} · {raid} tonight"
 
+// HomeRaidPlateTitle is home.raid.plateTitle: {raid} tonight
+const HomeRaidPlateTitle = "{raid} tonight"
+
 // HomeRaidLive is home.raid.live: {guild} · {raid} in progress
 const HomeRaidLive = "{guild} · {raid} in progress"
 
