@@ -59,14 +59,15 @@ type Slot struct {
 //     name ("Beast Mastery"). Faction is "alliance" or "horde".
 //   - Kicker and Title are drawn as given: /bis "Best in slot" and "{Spec} {Class}"; /char
 //     "Level {n} {Spec} {Class} · {Guild}" and the character's name.
-//   - The centre column: /bis draws "Level {Level}" over Subtitle (the range, "Phase 1 raid");
-//     /char draws "ITEM LEVEL" over Subtitle (the average, "63.5").
+//   - The figures under the left column: /bis draws "Level" over {Level} and names Subtitle
+//     (the range, "Phase 1 raid") in the band's second line; /char draws "Item level" over
+//     Subtitle (the average, "63.5").
 //   - Footer is the bottom line: /bis "Updated {d Mon yyyy}", /char the gold legend. The shared
 //     /char sheet carries no sync date.
 //   - Band is the band label ("level 60 Phase 1 raid"), for the /bis alt text; Name is the
 //     character (the /char title) and Guild its guild, for the /char alt text.
-//   - TwoHand draws the off-hand cell as an empty socket reading "Off hand · Two-hand in main
-//     hand", muted, whatever the model holds for it: the client leaves the slot empty.
+//   - TwoHand draws the off-hand cell covered, as the site's paperdoll does: the two-hander's
+//     icon greyed and "Off hand · Two-handed", muted, whatever the model holds for it.
 type Sheet struct {
 	Kind                 string
 	Class, Spec, Faction string
@@ -78,7 +79,7 @@ type Sheet struct {
 	Guild                string
 	Slots                []Slot
 	TwoHand              bool
-	// UpgradeTotal and UpgradeSlots are the /char summary in the centre column: the modelled
+	// UpgradeTotal and UpgradeSlots are the /char summary beside the item level: the modelled
 	// gains summed in their unit ("+73.4 DPS") over how many slots; "" draws none.
 	UpgradeTotal string
 	UpgradeSlots int
@@ -132,11 +133,12 @@ func (s Sheet) slot(key string) Slot {
 	return Slot{Slot: key, Empty: true}
 }
 
-// cellFor is the cell drawn for key: the off hand under a two-hander is the empty two-hand
-// cell, every other slot is the model's.
+// cellFor is the cell drawn for key: the off hand under a two-hander is the covered cell, the
+// two-hander's icon greyed with "Off hand · Two-handed"; every other slot is the model's.
 func (s Sheet) cellFor(key string) Slot {
 	if s.TwoHand && key == SlotOff {
-		return Slot{Slot: SlotOff, Empty: true, TwoHandOff: true}
+		main := s.slot("main_hand")
+		return Slot{Slot: SlotOff, Empty: true, TwoHandOff: true, Icon: main.Icon}
 	}
 	return s.slot(key)
 }

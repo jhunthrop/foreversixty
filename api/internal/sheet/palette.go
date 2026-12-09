@@ -21,6 +21,8 @@ var (
 	colorEmptyFill = opaque(brand.ColorLedgerSurfaceInset) // the empty socket's well
 	colorEmptyRing = opaque(brand.ColorLedgerLineInset)    // the empty and unknown ring
 	colorBlack     = color.RGBA{A: 0xff}
+	// colorRule is the plate's gilt hairline (the mock's rules between the gear and the figures).
+	colorRule = brand.WithAlpha(brand.ColorLedgerMetalGilt, 0.35)
 )
 
 // qualityRing is the game's quality colours (color.rarity.*), by quality number 0 to 5.

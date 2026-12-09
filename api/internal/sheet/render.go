@@ -11,10 +11,10 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/brand"
 )
 
-// The geometry in logical px (round 5, design/specs/2026-11-09-directions.md); the PNG is drawn
-// at scale 2. The sheet is the site's character page in small, in the dark ledger: the leather
-// title band with its torn foot across the top, then the canvas with the gear on one ornate plate
-// (the pewter rim, gilt rules and gilt corners), and the footer line on the canvas under it.
+// The geometry in logical px (dark ledger, design/mocks/discord/dark-ledger sheet.png); the PNG
+// is drawn at scale 2. The leather title band with its torn foot across the top, then the canvas
+// with the gear on one ornate plate: the two columns of the character frame, the figures under
+// the left column, a gilt rule, and the three weapons in a row; the footer line under the plate.
 const (
 	scale = 2
 
@@ -22,11 +22,11 @@ const (
 	Width  = sheetW * scale
 	Height = sheetH * scale
 
-	sheetW = edge*2 + inset*2 + cellW*2 + centre // 660
+	sheetW = edge*2 + inset*2 + cellW*2 + midGap // 660
 	sheetH = footerY + footerLH + edge
 
 	// Discord shows the sheet about 550 px wide on desktop and 350 px on a phone, so the type
-	// is set large against the canvas: a 18 px meta line is about 15 px on desktop.
+	// is set large against the canvas: a 16 px meta line is about 13 px on desktop.
 	bandH   = 80 // the title band
 	edge    = 10 // the canvas around the plate
 	tearGap = 6  // the tear's ragged foot reaches about 6 px under the band
@@ -36,31 +36,37 @@ const (
 
 	pad    = edge + inset // the slots' left edge
 	row0   = cardTop + inset
-	pitch  = 80
-	cellW  = 256
-	cellH  = 72
+	pitch  = 72
+	cellW  = 284
+	midGap = 20
 	sockW  = 36
 	sockR  = 4
 	ringW  = 2
-	iconW  = 32
+	iconW  = 32 // the icons' native 64 px at scale 2: never upscaled
 	gap    = 10
-	textW  = cellW - sockW - gap - 4 // 206: 4 px clear of the centre column
-	centre = 76
+	textW  = cellW - sockW - gap - 4 // 234
 
 	nameTopNudge = -3 // the name's line box sits 3 px above the cell
-	nameMaxPx    = 23
+	nameMaxPx    = 21
 	nameMinPx    = 16
-	nameLH       = 27
+	nameLH       = 25
 	nameTwoLH    = 19
-	metaLH       = 23
+	metaLH       = 20
 
-	weaponsRow = row0 + pitch*8
-	rangedRow  = row0 + pitch*9
-	cardBottom = rangedRow + cellH + inset
-	rightX     = sheetW - pad - cellW
-	rangedX    = (sheetW - cellW) / 2
-	centreX    = (sheetW - centre) / 2
-	centreH    = pitch*7 + cellH
+	rightX = sheetW - pad - cellW
+
+	// The figures sit under the left column's six slots, beside Trinket 1 and 2.
+	figuresY = row0 + pitch*6 + 8
+	figureW  = 150
+
+	// The weapons: a gilt rule under the columns, then Main hand, Off hand and Ranged in three
+	// centred columns, the socket over the words.
+	ruleY      = row0 + pitch*8 + 2
+	weaponsRow = ruleY + 18
+	weaponColW = (sheetW - 2*pad) / 3
+	weaponTxtW = weaponColW - 8
+	weaponH    = sockW + 6 + nameLH + 2*metaLH
+	cardBottom = weaponsRow + weaponH + inset - 6
 	footerY    = cardBottom + 10
 	footerLH   = 22
 
@@ -84,15 +90,13 @@ var (
 	styleBrand   = style{face: brand.Marcellus400, size: 19, lineHeight: 22}
 	styleMark    = style{face: brand.OpenSans400, size: 14, lineHeight: 18}
 	styleFooter  = style{face: brand.OpenSans400, size: 16, lineHeight: footerLH}
-	styleMeta    = style{face: brand.OpenSans400, size: 18, lineHeight: metaLH}
-	styleGold    = style{face: brand.OpenSans600, size: 18, lineHeight: metaLH}
+	styleMeta    = style{face: brand.OpenSans400, size: 16, lineHeight: metaLH}
+	styleGold    = style{face: brand.OpenSans600, size: 16, lineHeight: metaLH}
 	styleNameTwo = style{face: brand.OpenSans600, size: nameMinPx, lineHeight: nameTwoLH}
-	styleLevel   = style{face: brand.Marcellus400, size: 30, lineHeight: 34}
 	styleRange   = style{face: brand.OpenSans400, size: 14, lineHeight: 18}
 	styleILvlLab = style{face: brand.OpenSans600, size: 14, lineHeight: 18}
 	styleILvl    = style{face: brand.Marcellus400, size: 34, lineHeight: 38}
-	styleGainSum = style{face: brand.Marcellus400, size: 22, lineHeight: 26}
-	styleFaction = style{face: brand.OpenSans600, size: 14, lineHeight: 18}
+	styleFaction = style{face: brand.OpenSans400, size: 18, lineHeight: 22}
 )
 
 func nameStyle(px int) style {
@@ -118,7 +122,7 @@ func newRenderer(icons IconSource) *renderer {
 
 func (r *renderer) draw(s Sheet) (*image.RGBA, error) {
 	r.img = image.NewRGBA(image.Rect(0, 0, Width, Height))
-	steps := []func(Sheet) error{r.surface, r.header, r.cells, r.centreColumn, r.footer}
+	steps := []func(Sheet) error{r.surface, r.header, r.cells, r.figures, r.footer}
 	for _, step := range steps {
 		if err := step(s); err != nil {
 			return nil, err
@@ -148,6 +152,9 @@ var surfaceImage = sync.OnceValues(func() (*image.RGBA, error) {
 	if err := brand.Plate(img, card, scale, cornerW); err != nil {
 		return nil, err
 	}
+	// The gilt rules: over the figures under the left column, and across over the weapons.
+	brand.FillRect(img, image.Rect(int(d(pad)), int(d(figuresY-8)), int(d(pad+cellW)), int(d(figuresY-8))+1), colorRule)
+	brand.FillRect(img, image.Rect(int(d(pad)), int(d(ruleY)), int(d(sheetW-pad)), int(d(ruleY))+1), colorRule)
 	return img, nil
 })
 
@@ -179,7 +186,7 @@ func (r *renderer) header(s Sheet) error {
 	tx, ty := at(textX, y)
 	title.draw(r.img, titleColor, tx, ty, fitWidth(title, s.Title, maxW))
 	tx, ty = at(textX, y+styleTitle.lineHeight)
-	kicker.draw(r.img, colorText, tx, ty, fitWidth(kicker, s.Kicker, maxW))
+	kicker.draw(r.img, colorText, tx, ty, fitWidth(kicker, kickerLine(s), maxW))
 	return r.mark()
 }
 
@@ -234,129 +241,151 @@ func fitWidth(t text, s string, maxW float64) string {
 	return ""
 }
 
-// placement is where a slot's cell sits, in logical px, and whether it is right-styled.
+// kickerLine is the band's second line: /bis names its range there ("Best in slot · Phase 1
+// raid"), as the mock's "Best in slot at 60 · dungeons, crafts and reputation".
+func kickerLine(s Sheet) string {
+	if s.Kind == KindBis && s.Subtitle != "" {
+		return s.Kicker + metaJoin + s.Subtitle
+	}
+	return s.Kicker
+}
+
+// placement is where a slot's cell sits, in logical px: a column cell (right-styled in the
+// right column) or a weapon, centred in its column of the weapons row.
 type placement struct {
-	key   string
-	x, y  int
-	right bool
+	key    string
+	x, y   int
+	right  bool
+	weapon bool
 }
 
 // placements are the frame's cells (spec §B.3): the left and right columns, then the weapons
-// rows. The off hand is always placed: under a two-handed main hand it is drawn empty with the
-// words "Two-hand in main hand", as the client leaves that slot empty (paperdoll spec §2).
+// row. The off hand is always placed: under a two-handed main hand it shows the two-hander
+// greyed and "Two-handed", as the site's paperdoll does.
 func placements() []placement {
 	out := make([]placement, 0, len(slotLabels))
 	for i, k := range leftColumn {
-		out = append(out, placement{k, pad, row0 + pitch*i, false})
+		out = append(out, placement{key: k, x: pad, y: row0 + pitch*i})
 	}
 	for i, k := range rightColumn {
-		out = append(out, placement{k, rightX, row0 + pitch*i, true})
+		out = append(out, placement{key: k, x: rightX, y: row0 + pitch*i, right: true})
 	}
-	out = append(out, placement{"main_hand", pad, weaponsRow, false})
-	out = append(out, placement{SlotOff, rightX, weaponsRow, true})
-	return append(out, placement{"ranged", rangedX, rangedRow, false})
+	for i, k := range []string{"main_hand", SlotOff, "ranged"} {
+		out = append(out, placement{key: k, x: pad + weaponColW*i, y: weaponsRow, weapon: true})
+	}
+	return out
 }
 
 // cells draws every placed slot.
 func (r *renderer) cells(s Sheet) error {
 	for _, p := range placements() {
-		c, err := r.layoutCell(s.Kind, s.cellFor(p.key))
+		w := float64(textW)
+		if p.weapon {
+			w = weaponTxtW
+		}
+		c, err := r.layoutCell(s.Kind, s.cellFor(p.key), w)
 		if err != nil {
 			return err
 		}
-		if err := r.drawCell(c, p.x, p.y, p.right); err != nil {
+		if p.weapon {
+			err = r.drawWeapon(c, p.x, p.y)
+		} else {
+			err = r.drawCell(c, p.x, p.y, p.right)
+		}
+		if err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-// centreLine is one text line of the centre column, above the faction.
-type centreLine struct {
-	st    style
-	col   color.RGBA
-	text  string
-	above float64 // margin-top, logical
+// figure is one of the figures under the left column: a label over a large figure, with an
+// optional line under it.
+type figure struct {
+	label, value string
+	col          color.RGBA
+	sub          string
 }
 
-// centreLines are the centre column's text lines: /bis the level and the range; /char the item
-// level, drawn only when every worn item is known (paperdoll spec §3.5) -- the caller leaves
-// Subtitle empty otherwise, and the faction centres without it.
-func centreLines(s Sheet) []centreLine {
-	var lines []centreLine
+// figureList is the sheet's figures: /bis the band's level; /char the item level, drawn only
+// when every worn item is known (paperdoll spec §3.5; the caller leaves Subtitle empty
+// otherwise), and the modelled upgrades summed ("+54.2" over "DPS · 6 slots").
+func figureList(s Sheet) []figure {
+	var out []figure
 	if s.Kind == KindBis {
 		if s.Level > 0 {
-			lines = append(lines, centreLine{styleILvlLab, colorMuted, CopyLevel, 0},
-				centreLine{styleLevel, colorGold, strconv.Itoa(s.Level), 0})
+			out = append(out, figure{label: CopyLevel, value: strconv.Itoa(s.Level), col: colorCream})
 		}
-		if s.Subtitle != "" {
-			lines = append(lines, centreLine{styleRange, colorText, s.Subtitle, 4})
-		}
-	} else {
-		if s.Subtitle != "" {
-			lines = append(lines, centreLine{styleILvlLab, colorMuted, CopyItemLevel, 0}, centreLine{styleILvl, colorGold, s.Subtitle, 0})
-		}
-		lines = append(lines, upgradeLines(s)...)
+		return out
 	}
-	return lines
+	if s.Subtitle != "" {
+		out = append(out, figure{label: CopyItemLevel, value: s.Subtitle, col: colorCream})
+	}
+	if up, ok := upgradeFigure(s); ok {
+		out = append(out, up)
+	}
+	return out
 }
 
-// upgradeLines are the /char summary under the item level: "Upgrades", the summed gain's
-// figure in the gain green, then its unit and the slots it spans ("DPS · 6 slots").
-func upgradeLines(s Sheet) []centreLine {
-	figure, unit, ok := strings.Cut(s.UpgradeTotal, " ")
+// upgradeFigure is the /char upgrades summary: the summed gain in the gain green, its unit and
+// the slots it spans under it.
+func upgradeFigure(s Sheet) (figure, bool) {
+	value, unit, ok := strings.Cut(s.UpgradeTotal, " ")
 	if !ok || s.UpgradeSlots <= 0 {
-		return nil
+		return figure{}, false
 	}
 	slots := CopySlotsOne
 	if s.UpgradeSlots > 1 {
 		slots = fmt.Sprintf(CopySlotsMany, s.UpgradeSlots)
 	}
-	return []centreLine{
-		{styleILvlLab, colorMuted, CopyUpgrades, 22},
-		{styleGainSum, colorGain, figure, 0},
-		{styleRange, colorText, unit, 0},
-		{styleRange, colorMuted, slots, 0},
-	}
+	return figure{label: CopyUpgrades, value: value, col: colorGain, sub: unit + metaJoin + slots}, true
 }
 
-// centreColumn is the level or the item level over the faction, centred in the column between
-// the slots.
-func (r *renderer) centreColumn(s Sheet) error {
-	lines := centreLines(s)
-	const factionW, factionAbove, wordAbove = 44, 22, 4
-	total := float64(factionW + wordAbove + styleFaction.lineHeight)
-	if len(lines) > 0 {
-		total += factionAbove
-	}
-	for _, l := range lines {
-		total += l.above + l.st.lineHeight
-	}
-	y := row0 + (centreH-total)/2
-	cx := float64(centreX)
-	for _, l := range lines {
-		t, err := r.faces.text(l.st)
-		if err != nil {
-			return err
-		}
-		y += l.above
-		x, top := at(cx-2, y)
-		t.drawAligned(r.img, l.col, x, d(centre+4), top, alignCentre, l.text)
-		y += l.st.lineHeight
-	}
-	if len(lines) > 0 {
-		y += factionAbove
-	}
-	return r.faction(s.Faction, cx, y)
-}
-
-func (r *renderer) faction(faction string, cx, y float64) error {
-	const markW, wordAbove = 44, 4
-	mark, err := factionMark(faction)
+// figures draws the figures side by side under the left column, the faction crest and word
+// under them.
+func (r *renderer) figures(s Sheet) error {
+	label, err := r.faces.text(styleILvlLab)
 	if err != nil {
 		return err
 	}
-	brand.PlaceImage(r.img, image.Pt(int(d(cx+(centre-markW)/2)), int(d(y))), int(d(markW)), int(d(markW)), mark, nil)
+	big, err := r.faces.text(styleILvl)
+	if err != nil {
+		return err
+	}
+	small, err := r.faces.text(styleRange)
+	if err != nil {
+		return err
+	}
+	list := figureList(s)
+	bottom := float64(figuresY)
+	for i, f := range list {
+		x := float64(pad + figureW*i)
+		y := float64(figuresY)
+		label.draw(r.img, colorMuted, d(x), d(y), f.label)
+		y += styleILvlLab.lineHeight
+		big.draw(r.img, f.col, d(x), d(y), f.value)
+		y += styleILvl.lineHeight
+		if f.sub != "" {
+			small.draw(r.img, colorText, d(x), d(y), f.sub)
+			y += styleRange.lineHeight
+		}
+		bottom = max(bottom, y)
+	}
+	if len(list) > 0 {
+		bottom += 8
+	}
+	return r.faction(s.Faction, pad, bottom)
+}
+
+// faction is the faction crest and its word on one line, as every Alliance or Horde label on
+// the site shows it.
+func (r *renderer) faction(faction string, x, y float64) error {
+	const markW = 30
+	mark, err := FactionCrest(faction)
+	if err != nil {
+		return err
+	}
+	brand.PlaceImage(r.img, image.Pt(int(d(x)), int(d(y))), int(d(markW)), int(d(markW)), mark, nil)
 	word, col := "Alliance", colorAlliance
 	if faction == "horde" {
 		word, col = "Horde", colorHorde
@@ -365,7 +394,6 @@ func (r *renderer) faction(faction string, cx, y float64) error {
 	if err != nil {
 		return err
 	}
-	x, top := at(cx, y+markW+wordAbove)
-	t.drawAligned(r.img, col, x, d(centre), top, alignCentre, word)
+	t.draw(r.img, col, d(x+markW+8), d(y+(markW-styleFaction.lineHeight)/2), word)
 	return nil
 }
