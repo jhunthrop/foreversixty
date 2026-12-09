@@ -1707,7 +1707,7 @@
     "raid.night.short": { "text": "{names} · {n} short", "args": { "n": "int" }, "notPlural": true },
     "raid.night.more": { "text": "{names} and {n} more", "args": { "n": "int" }, "notPlural": true },
     "raid.night.aside": "{when} · {counts}",
-    "raid.night.youAre": "You are {state}",
+    "raid.night.youAre": "Your answer: {state}",
     "raid.night.beforePull": "Before you pull",
     "raid.night.roster": "Roster ›",
     "raid.applicant.score": "Forever Score",

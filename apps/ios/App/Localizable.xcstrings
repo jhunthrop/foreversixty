@@ -12865,7 +12865,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are %1$@"
+            "value": "Your answer: %1$@"
           }
         }
       }

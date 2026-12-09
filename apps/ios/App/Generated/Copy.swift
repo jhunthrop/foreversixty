@@ -6146,7 +6146,7 @@ enum Copy {
         format("raid.night.aside", when, counts)
     }
 
-    /// You are {state}
+    /// Your answer: {state}
     static func raidNightYouAre(state: String) -> String {
         format("raid.night.youAre", state)
     }

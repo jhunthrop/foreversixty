@@ -4949,8 +4949,8 @@ const RaidNightMore = "{names} and {n} more"
 // RaidNightAside is raid.night.aside: {when} · {counts}
 const RaidNightAside = "{when} · {counts}"
 
-// RaidNightYouAre is raid.night.youAre: You are {state}
-const RaidNightYouAre = "You are {state}"
+// RaidNightYouAre is raid.night.youAre: Your answer: {state}
+const RaidNightYouAre = "Your answer: {state}"
 
 // RaidNightBeforePull is raid.night.beforePull: Before you pull
 const RaidNightBeforePull = "Before you pull"

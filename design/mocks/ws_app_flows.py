@@ -25,7 +25,7 @@ AS_ME_CAP = 'As Thandrel, Damage'
 COUNTS = '23 in, 1 late'
 # The dark-ledger plate's four role meters (approved boards 2026-12-09, design/mocks/apps/dark-ledger): damage splits into
 # melee and ranged, each against the guild's comp target.
-ROLES = [('', 'Tanks', 3, 4), ('', 'Healers', 6, 8), ('', 'Melee', 7, 12), ('', 'Ranged', 8, 16)]
+ROLES = [('', 'Tanks', 3, 4), ('', 'Healers', 6, 8), ('', 'Melee', 6, 12), ('', 'Ranged', 8, 16)]
 # The five answers the apps send (shared copy shared.raid.answer.*): (state, label).
 ANSWERS = [('In', 'Going'), ('Late', 'Late'), ('Bench', 'Bench'), ('Maybe', 'Maybe'), ('Out', 'Can&rsquo;t')]
 DEATHBRINGER = ('Deathbringer', 'inv_axe_09')
