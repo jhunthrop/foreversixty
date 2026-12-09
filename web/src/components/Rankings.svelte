@@ -457,7 +457,7 @@
 <div data-testid="rankings" id="rankings" class="flex flex-col">
   <Page panels testid="rankings-page">
     {#snippet header()}
-      <PageHeader title={rankingsCopy.h1} lead={rankingsCopy.lead}>
+      <PageHeader title={rankingsCopy.h1}>
         {#snippet meta()}
           <!-- Specs, not characters: the tier list, a link in the band (never a card stranded in the rail).
                It leads the line, so the stamp arriving after it moves nothing; no date is printed
@@ -739,7 +739,7 @@
 {/snippet}
 
 {#snippet pickerSkeleton(testid: string)}
-  <Section title={encounterPickerCopy.heading} panel frame="lead" flush {testid}>
+  <Section title={encounterPickerCopy.heading} panel flush {testid}>
     <div class="px-5 pb-4"><Skeleton lines={3} rowHeight="h-11" testid="rankings-skeleton" /></div>
   </Section>
 {/snippet}

@@ -1,7 +1,7 @@
 <!-- web/src/components/guild/directory/FeaturedRow.svelte -->
 <!-- The Featured row above the results (spec 2026-12-06, level III): up to 3 level III guilds that
      fit the viewer's filters, rotated daily by the API and left out of the ranked list below. Its
-     own row at the page's full width: 3 across where they fit (each at least 300 px), else one row
+     own row at the head of the results column, beside the filters: 3 across where they fit (each at least 300 px), else one row
      that scrolls sideways with snap points, so it is never 2 + 1 and never an empty slot. Nothing at
      all when none qualifies. -->
 <script lang="ts">

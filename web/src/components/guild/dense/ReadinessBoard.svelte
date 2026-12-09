@@ -175,6 +175,21 @@
   .matrix :global(.ui-st) {
     --st-fig: 92px;
   }
+  /* A raider's name never breaks inside itself: it ends in an ellipsis, and from 1280 the column
+     keeps a floor that holds a twelve-letter name beside eight figure tracks. */
+  .matrix :global(.ui-st-name > :first-child) {
+    display: block;
+    overflow: hidden;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  @media (min-width: 1280px) {
+    .matrix :global(.ui-st) {
+      --st-name: minmax(128px, 2fr);
+      --st-fig: 84px;
+    }
+  }
   .fold {
     font: inherit;
     color: var(--color-gold);

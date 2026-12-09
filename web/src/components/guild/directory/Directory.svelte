@@ -1,9 +1,9 @@
 <!-- web/src/components/guild/directory/Directory.svelte -->
 <!-- Find a guild (plan 2026-12-06-recruiting-guilds, task 3; persona gate 2026-12-06): the
-     answer first. The count, then the Featured row as its own row of up to 3 (it scrolls sideways
-     where 3 do not fit, never 2 + 1), then the ranked cards with the filters alone in a sticky 340 px
-     rail from 1024 px. The page's own panels (`aside`) follow the list as one full-width row: three
-     across from 1280 px, two (then one) below, so no rail column runs empty beside the list. Below
+     answer first. The count, then the results column (the Featured row of up to 3 at its head, which
+     scrolls sideways where 3 do not fit, never 2 + 1, then the ranked cards) with the filters alone in
+     a sticky 340 px rail beside it from 1024 px. The page's own panels (`aside`) follow the list as one
+     full-width row at one height: three across from 1280 px, two (then one) below, so no rail column runs empty beside the list. Below
      1024 the filters sit behind one "Filters · n" button that opens the shared Sheet. The Featured guilds are not repeated in the ranked list (the API leaves them out), so
      the count matches the cards. The filters live in the page URL, so a filtered list is a link;
      with none in the URL the list opens on the current character's class. The viewer's zone rides
@@ -114,9 +114,11 @@
       >
     </span>
   </div>
-  {#if status !== 'failed'}<FeaturedRow guilds={featured} {fits} />{/if}
   <div class="directory-body">
     <div class="flex min-w-0 flex-col gap-4">
+      <!-- Featured heads the results column, so the filters stand beside it and a featured card is
+           as wide as the cards under it. -->
+      {#if status !== 'failed'}<FeaturedRow guilds={featured} {fits} />{/if}
       {#if status === 'failed'}
         <LoadError
           message="Could not load the recruiting guilds."
@@ -201,10 +203,18 @@
     gap: 22px;
     align-items: start;
   }
+  /* The panels under the results stand at one height, side by side. */
   .directory-below {
     display: grid;
     gap: 22px;
-    align-items: start;
+    align-items: stretch;
+  }
+  .directory-below > :global(.ui-section-panel) {
+    display: flex;
+    flex-direction: column;
+  }
+  .directory-below > :global(.ui-section-panel) > :global([data-region='plate']) {
+    flex: 1;
   }
   @media (width >= 768px) {
     .directory-below {

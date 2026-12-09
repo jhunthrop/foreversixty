@@ -57,14 +57,33 @@ async function routeGuildExtras(page: Page): Promise<void> {
 /** Find a guild with a featured level III guild and four recruiting guilds of both factions. */
 async function openDirectory(page: Page): Promise<void> {
   await signedOut(page);
+  const mc = { bosses_raid: 'Molten Core', bosses_total: 10 };
   const rows = [
-    guildRow({ guild_id: 11, name: 'Ember Covenant', level: 3, bosses_down: 6 }),
-    guildRow({ guild_id: 12, name: 'Iron Vanguard', faction: 'horde', level: 2, bosses_down: 3, play_style: 'hardcore' }),
-    guildRow({ guild_id: 13, name: 'Ashen Covenant', faction: 'horde', level: 1, supporters: 3, members: 41 }),
-    guildRow({ guild_id: 14, name: 'Pinewood Wardens', level: 0, supporters: 0, members: 27, play_style: 'casual' }),
-    guildRow({ guild_id: 15, name: 'The Last Watch', faction: 'horde', level: 0, supporters: 1, members: 63 }),
+    guildRow({ guild_id: 11, name: 'Ember Covenant', level: 3, bosses_down: 6, ...mc }),
+    guildRow({ guild_id: 12, name: 'Iron Vanguard', faction: 'horde', level: 2, bosses_down: 3, play_style: 'hardcore', ...mc }),
+    guildRow({ guild_id: 13, name: 'Ashen Covenant', faction: 'horde', level: 1, supporters: 3, members: 41, ...mc }),
+    guildRow({ guild_id: 14, name: 'Pinewood Wardens', level: 0, supporters: 0, members: 27, play_style: 'casual', ...mc }),
+    guildRow({ guild_id: 15, name: 'The Last Watch', faction: 'horde', level: 0, supporters: 1, members: 63, ...mc }),
   ];
   await stubDirectory(page, rows.slice(1), rows.slice(0, 1));
+  const top = [
+    ['Iron Vanguard', 'pvp', 9],
+    ['Ember Covenant', 'normal', 8],
+    ['The Last Watch', 'hardcore', 6],
+  ] as const;
+  await page.route('**/v1/rankings/guilds*', (route) =>
+    route.fulfill(
+      envelope({
+        rows: top.map(([name, ruleset, value], i) => ({
+          rank: i + 1,
+          guild: { name, ruleset, region: 'us' },
+          value,
+          fought_at: `2026-12-0${7 + i}T22:10:00Z`,
+          report_id: 'fixture2abcd',
+        })),
+      }),
+    ),
+  );
   await page.goto('/guild');
   await expect(page.getByTestId('guild-card').first()).toBeVisible();
 }
