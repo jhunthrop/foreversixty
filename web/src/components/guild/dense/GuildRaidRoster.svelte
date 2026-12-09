@@ -283,7 +283,7 @@
 
   <Section title="Roster" {meta} panel flush testid="guild-raid-roster">
     {#snippet head()}
-      <CopyButton tone="ghost" text={csv} label="Copy CSV" testid="guild-roster-copy-csv" />
+      <CopyButton size="sm" text={csv} label="Copy CSV" testid="guild-roster-copy-csv" />
     {/snippet}
     <div class="flex flex-wrap items-center gap-3 px-5 pb-3">
       <div class="filter-scroll max-w-full min-w-0 overflow-x-auto">
@@ -301,6 +301,7 @@
           type="search"
           label="Find a raider"
           labelHidden
+          placeholder="Find a raider"
           bind:value={find}
           testid="guild-roster-find"
         />

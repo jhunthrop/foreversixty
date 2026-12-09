@@ -1,12 +1,11 @@
 <!-- web/src/components/Rankings.svelte -->
 <!-- The Rankings page (design/specs/2026-11-07-logs-reports.md section 7; the rules are
      2026-10-11-rankings.md's; the look is the directions mock b1-rankings*): "Where does my
-     character stand on this boss?" A split Page of panels: the compact title band (Rankings and
+     character stand on this boss?" One column of panels, as the tier list: the compact title band (Rankings and
      the Updated stamp), the ControlBar (Board, then Encounter, Class, Spec, Ruleset, Metric, and
-     Region, Phase, Faction and Today only behind Filters, K2), then the board's lead panel: the
+     Region, Phase, Faction and Today only behind Filters, K2), then Your rank (signed in), then the board's plain plate: the
      cohort's heading, the percentile legend and a RankList of each character's best kill, your row
-     in place or pinned on top (K5), and the pager. The rail holds Your rank (signed in) and the
-     tier list pointer; on a phone it comes first. With no encounter named and none to aim at, the
+     in place or pinned on top (K5), and the pager; the companion under it when nothing is ranked. With no encounter named and none to aim at, the
      page is the list of ranked encounters (K4). Every filter is in the URL (lib/rankings/url.ts).
 
      Who is looking sets where the board starts (lib/rankings/defaults.ts): the viewer's own
@@ -456,7 +455,7 @@
 </script>
 
 <div data-testid="rankings" id="rankings" class="flex flex-col">
-  <Page layout="split" splitFrom={1280} panels railFirst testid="rankings-page">
+  <Page panels testid="rankings-page">
     {#snippet header()}
       <PageHeader title={rankingsCopy.h1} lead={rankingsCopy.lead}>
         {#snippet meta()}
@@ -493,30 +492,25 @@
             />{/if}{/snippet}
       </ControlBar>
     {/snippet}
-    {#snippet rail()}
-      {#if showYourRank && viewer !== null}
-        <!-- A hairline panel, the board the one framed panel; the answer and its next step only: the
-             best kill's figures are the marked row's (h-audit round 8). -->
-        <Section title={rankingsCopy.answerLabel} panel testid="rankings-your-rank">
-          <RankingsAnswer spec={answer} character={viewer} />
-          {#if !ownBoard}
-            <div class="mt-3">
-              <Divided>
-                <p class="text-small text-muted" data-testid="rankings-showing-note">
-                  {rankingsCopy.showingNote(cohort.toLowerCase(), ownCohort)}
-                  <button type="button" class={LINK} data-testid="rankings-back" onclick={backToOwnBoard}
-                    >{rankingsCopy.backTo(`${ownCohort}s`)}</button
-                  >
-                </p>
-              </Divided>
-            </div>
-          {/if}
-        </Section>
-      {/if}
-      <!-- From 1280, beside the board. Below it the rail stacks first, and this arriving after the
-           board answered pushed the board down (CLS 0.09 at 360): there it follows the board. -->
-      {#if nothingRanked}<div class="max-xl:hidden">{@render companion('rankings-companion')}</div>{/if}
-    {/snippet}
+    <!-- One column, as the tier list (dark ledger): the answer above the board it answers from,
+         the board the full column wide. -->
+    {#if showYourRank && viewer !== null}
+      <Section title={rankingsCopy.answerLabel} panel testid="rankings-your-rank">
+        <RankingsAnswer spec={answer} character={viewer} />
+        {#if !ownBoard}
+          <div class="mt-3">
+            <Divided>
+              <p class="text-small text-muted" data-testid="rankings-showing-note">
+                {rankingsCopy.showingNote(cohort.toLowerCase(), ownCohort)}
+                <button type="button" class={LINK} data-testid="rankings-back" onclick={backToOwnBoard}
+                  >{rankingsCopy.backTo(`${ownCohort}s`)}</button
+                >
+              </p>
+            </Divided>
+          </div>
+        {/if}
+      </Section>
+    {/if}
 
     {#if isIndex && (aimed || seed !== null) && encounters.length > 0}
       <!-- Before the board knows who is looking, the snapshot's landing is for a signed-out visitor
@@ -538,7 +532,7 @@
         </div>{/if}
     {:else if isIndex}
       {#if !aimed}{@render pickerSkeleton('encounter-picker')}{:else}
-        <Section title={encounterPickerCopy.heading} panel frame="lead" flush testid="encounter-picker">
+        <Section title={encounterPickerCopy.heading} panel flush testid="encounter-picker">
           <RankingsEmpty
             line={encounterPickerCopy.noneYet}
             fill={encounterPickerCopy.fill}
@@ -552,7 +546,6 @@
         meta={boardMeta}
         action={widen !== undefined && page !== null && page.rows.length > 0 ? widen : undefined}
         panel
-        frame="lead"
         flush
         testid="rankings-heading"
       >
@@ -681,7 +674,7 @@
         {/if}
       </Section>
     {/if}
-    {#if nothingRanked}<div class="xl:hidden">{@render companion('rankings-companion-below')}</div>{/if}
+    {#if nothingRanked}{@render companion('rankings-companion')}{/if}
   </Page>
 </div>
 

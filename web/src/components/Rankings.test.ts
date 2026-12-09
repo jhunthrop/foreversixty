@@ -29,10 +29,11 @@ describe('Rankings', () => {
     expect(index).not.toContain('data-testid="control-encounter"');
   });
 
-  it('sets the board in the page lead panel and the rail beside it, the rail first on a phone', () => {
+  it('sets the board in one column of panels, as the tier list, with no rail beside it', () => {
     const { body } = render(Rankings, { props: { slug: 'ragnaros' } });
     expect(body).toContain('data-panels="true"');
-    expect(body).toMatch(/class="ui-page-rail[^"]*"[^>]*data-first="true"/);
+    expect(body).toContain('data-layout="ledger"');
+    expect(body).not.toContain('ui-page-rail');
   });
 
   it('prints one Updated stamp at most, and names no sign-in control of its own', () => {

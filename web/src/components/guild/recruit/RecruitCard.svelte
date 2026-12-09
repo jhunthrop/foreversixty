@@ -11,6 +11,7 @@
   import { replySpeedLine } from '../../../lib/guild/reply-speed';
   import { supportFrame } from '../../../lib/support';
   import SupportSeal from '../../support/SupportSeal.svelte';
+  import FactionLabel from '../../ui/FactionLabel.svelte';
   import Facts from '../../ui/Facts.svelte';
   import Section from '../../ui/Section.svelte';
 
@@ -19,7 +20,17 @@
 
   const level = $derived(card.guild.support_level ?? 0);
   const reply = $derived(replySpeedLine(card.reply_hours));
+  // The faction fact is the shared faction label: its crest beside its name (owner rule).
+  const facts = $derived(
+    recruitFacts(card, viewerTimezone, locale).map((fact) =>
+      fact.id === 'faction' ? { ...fact, content: factionValue } : fact,
+    ),
+  );
 </script>
+
+{#snippet factionValue()}
+  {#if card.guild.faction !== null}<FactionLabel faction={card.guild.faction} size={16} gap={6} />{/if}
+{/snippet}
 
 <Section title={card.guild.name} panel frame={supportFrame(level)} testid="guild-recruit-card">
   {#snippet head()}<SupportSeal {level} size={32} testid="guild-recruit-badge" />{/snippet}
@@ -32,7 +43,7 @@
         data-testid="guild-recruit-header"
       />
     {/if}
-    <Facts items={recruitFacts(card, viewerTimezone, locale)} testid="guild-recruit-facts" />
+    <Facts items={facts} testid="guild-recruit-facts" />
     {#if reply !== ''}<p class="text-muted text-[13px]" data-testid="guild-recruit-reply">{reply}</p>{/if}
   </div>
 </Section>
