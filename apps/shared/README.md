@@ -93,3 +93,17 @@ opacity at rest, full opacity when focused or pressed, over a `FSColor.raised` (
 backing so a loading image never flashes transparent. This is exactly `ClassCrest.astro`
 (`web/src/components/ClassCrest.astro`); the sizes the site uses are 36, 44, 56, 64 and 84.
 Cache images by URL; the crest files change only on a deploy.
+
+## Dark ledger (`brand/ledger/`)
+
+The dark ledger's native materials (design/mocks/apps/dark-ledger/native-assets.md), one source for
+both apps:
+
+- `ledger-corner.svg`: the gilt filigree corner of an ornate plate, one corner drawn top left; the
+  apps mirror it for the other three (iOS: the SVG in Brand.xcassets with its vector kept; Android:
+  `ic_gilt_corner.xml`, the same paths as a VectorDrawable).
+- `leather-tile.png`: the leather grain tile, 768 px, drawn at 384 pt/dp (a 2x tile), the web's
+  `web/public/art/book/leather.webp` decoded once (`dwebp`). The bars, the tab bar and the drawer
+  tile it.
+- The wax seals come from `design/assets/brand/boost-v2` (48, 64, 96 and their 2x/3x sizes): level
+  0 or no guild shows the level I seal.
