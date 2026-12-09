@@ -7,6 +7,8 @@
      .ui-enamel       primary: oxblood enamel.
      .ui-gilt-bronze  secondary: warm gilt bronze.
      .ui-iron         danger: blackened iron with an ember label, never the enamel (mock 04a).
+                      Its colours come from the tokens (color.ledger iron*, dangerInk), so the
+                      companion's danger button is the same iron.
 
    Both share one build, outside in: a drop shadow; a 2 px pewter rim, lit on top and dark at the
    foot, with bevelled (chamfered) corners where the browser draws corner-shape and a 4 px radius
@@ -33,18 +35,18 @@
   --btn-bronze-bottom: #613a18;
   --btn-bronze-hi: rgb(242 196 128 / 0.75);
   --btn-bronze-gap: rgb(52 30 8 / 0.9);
-  --btn-iron-top: #3a3330;
-  --btn-iron-bottom: #1e1a18;
-  --btn-iron-hi: rgb(190 180 170 / 0.3);
-  --btn-iron-gap: rgb(11 9 8 / 0.95);
-  --btn-iron-rim-hi: #a49b93;
-  --btn-iron-rim: #6c645e;
-  --btn-iron-rim-lo: #2a2421;
-  --btn-iron-rim-hover-hi: #e0b4a2;
-  --btn-iron-rim-hover: #a06e5e;
-  --btn-iron-rim-hover-lo: #523128;
-  --btn-ember: #f08a74;
-  --btn-ember-hover: #ffa48c;
+  --btn-iron-top: var(--iron-top);
+  --btn-iron-bottom: var(--iron-bottom);
+  --btn-iron-hi: var(--iron-hi);
+  --btn-iron-gap: var(--iron-gap);
+  --btn-iron-rim-hi: var(--iron-rim-hi);
+  --btn-iron-rim: var(--iron-rim);
+  --btn-iron-rim-lo: var(--iron-rim-lo);
+  --btn-iron-rim-hover-hi: var(--iron-rim-hover-hi);
+  --btn-iron-rim-hover: var(--iron-rim-hover);
+  --btn-iron-rim-hover-lo: var(--iron-rim-hover-lo);
+  --btn-ember: var(--danger-ink);
+  --btn-ember-hover: var(--danger-ink-hover);
   --btn-foot: rgb(24 4 0 / 0.55);
   --btn-drop: 0 2px 3px rgb(0 0 0 / 0.6);
 }

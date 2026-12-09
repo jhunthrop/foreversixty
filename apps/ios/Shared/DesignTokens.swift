@@ -245,6 +245,28 @@ public enum FSColor {
     public static let ledgerWarn = Color(tokenHex: 0xE0A54A)
     /// Ink on a danger control and an error line.
     public static let ledgerDangerInk = Color(tokenHex: 0xF08A74)
+    /// A danger control's ink under the pointer.
+    public static let ledgerDangerInkHover = Color(tokenHex: 0xFFA48C)
+    /// The danger button's blackened iron face at its top (web ui/button.css .ui-iron).
+    public static let ledgerIronTop = Color(tokenHex: 0x3A3330)
+    /// The iron face at its foot.
+    public static let ledgerIronBottom = Color(tokenHex: 0x1E1A18)
+    /// The iron face's lit top bevel.
+    public static let ledgerIronHi = Color(tokenHex: 0xBEB4AA, opacity: 0.3)
+    /// The 1 px dark gap inside the iron button's rim.
+    public static let ledgerIronGap = Color(tokenHex: 0x0B0908, opacity: 0.95)
+    /// The iron button's rim, lit at the top.
+    public static let ledgerIronRimHi = Color(tokenHex: 0xA49B93)
+    /// The iron rim at its middle.
+    public static let ledgerIronRim = Color(tokenHex: 0x6C645E)
+    /// The iron rim at its foot.
+    public static let ledgerIronRimLo = Color(tokenHex: 0x2A2421)
+    /// The iron rim under the pointer, lit at the top: it warms toward the ember.
+    public static let ledgerIronRimHoverHi = Color(tokenHex: 0xE0B4A2)
+    /// The warmed iron rim at its middle.
+    public static let ledgerIronRimHover = Color(tokenHex: 0xA06E5E)
+    /// The warmed iron rim at its foot.
+    public static let ledgerIronRimHoverLo = Color(tokenHex: 0x523128)
     /// The keyboard focus ring.
     public static let ledgerFocus = Color(tokenHex: 0xF0CF73)
     /// The own row: the viewer's line, as on the web tier list.

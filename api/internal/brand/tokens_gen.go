@@ -342,6 +342,39 @@ var ColorLedgerWarn = color.NRGBA{R: 0xE0, G: 0xA5, B: 0x4A, A: 0xFF}
 // Ink on a danger control and an error line.
 var ColorLedgerDangerInk = color.NRGBA{R: 0xF0, G: 0x8A, B: 0x74, A: 0xFF}
 
+// A danger control's ink under the pointer.
+var ColorLedgerDangerInkHover = color.NRGBA{R: 0xFF, G: 0xA4, B: 0x8C, A: 0xFF}
+
+// The danger button's blackened iron face at its top (web ui/button.css .ui-iron).
+var ColorLedgerIronTop = color.NRGBA{R: 0x3A, G: 0x33, B: 0x30, A: 0xFF}
+
+// The iron face at its foot.
+var ColorLedgerIronBottom = color.NRGBA{R: 0x1E, G: 0x1A, B: 0x18, A: 0xFF}
+
+// The iron face's lit top bevel.
+var ColorLedgerIronHi = color.NRGBA{R: 0xBE, G: 0xB4, B: 0xAA, A: 0x4D}
+
+// The 1 px dark gap inside the iron button's rim.
+var ColorLedgerIronGap = color.NRGBA{R: 0x0B, G: 0x09, B: 0x08, A: 0xF2}
+
+// The iron button's rim, lit at the top.
+var ColorLedgerIronRimHi = color.NRGBA{R: 0xA4, G: 0x9B, B: 0x93, A: 0xFF}
+
+// The iron rim at its middle.
+var ColorLedgerIronRim = color.NRGBA{R: 0x6C, G: 0x64, B: 0x5E, A: 0xFF}
+
+// The iron rim at its foot.
+var ColorLedgerIronRimLo = color.NRGBA{R: 0x2A, G: 0x24, B: 0x21, A: 0xFF}
+
+// The iron rim under the pointer, lit at the top: it warms toward the ember.
+var ColorLedgerIronRimHoverHi = color.NRGBA{R: 0xE0, G: 0xB4, B: 0xA2, A: 0xFF}
+
+// The warmed iron rim at its middle.
+var ColorLedgerIronRimHover = color.NRGBA{R: 0xA0, G: 0x6E, B: 0x5E, A: 0xFF}
+
+// The warmed iron rim at its foot.
+var ColorLedgerIronRimHoverLo = color.NRGBA{R: 0x52, G: 0x31, B: 0x28, A: 0xFF}
+
 // The keyboard focus ring.
 var ColorLedgerFocus = color.NRGBA{R: 0xF0, G: 0xCF, B: 0x73, A: 0xFF}
 

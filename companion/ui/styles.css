@@ -233,7 +233,7 @@ section.enter { animation: page-in var(--dur-med) var(--ease); }
 .band b { font: 600 var(--text-item)/1.3 var(--font-body); color: var(--ink-1); }
 
 /* ---- Buttons: the site's enamel (primary) and gilt bronze (secondary) over a pewter rim, the
-   wipe outline (danger) and the gilt text link (quiet). ----------------------------------------- */
+   blackened iron (danger) and the gilt text link (quiet). ----------------------------------------- */
 
 .btn {
   --btn-rim-hi: var(--metal-silver-hi);
@@ -285,14 +285,25 @@ section.enter { animation: page-in var(--dur-med) var(--ease); }
   box-shadow: none; text-shadow: none;
   color: var(--color-disabled-text);
 }
-/* Danger: the wipe hairline, never filled (the site's BUTTON_DANGER). */
+/* Danger: the site's blackened iron with an ember label (web ui/button.css .ui-iron), never the
+   enamel and never an outline. */
 .btn.danger {
-  border: 1px solid color-mix(in srgb, var(--color-wipe) 40%, transparent);
-  background: transparent; box-shadow: none; text-shadow: none;
-  color: var(--color-wipe);
+  --btn-top: var(--iron-top);
+  --btn-bottom: var(--iron-bottom);
+  --btn-hi: var(--iron-hi);
+  --btn-gap: var(--iron-gap);
+  --btn-rim-hi: var(--iron-rim-hi);
+  --btn-rim: var(--iron-rim);
+  --btn-rim-lo: var(--iron-rim-lo);
+  color: var(--danger-ink);
+  text-shadow: 0 1px 1px var(--shade-2);
 }
-.btn.danger:not(:disabled):hover { border-color: var(--color-wipe); color: var(--color-wipe); }
-.btn.danger:not(:disabled):active { background: var(--color-pressed); box-shadow: none; }
+.btn.danger:not(:disabled):hover {
+  --btn-rim-hi: var(--iron-rim-hover-hi);
+  --btn-rim: var(--iron-rim-hover);
+  --btn-rim-lo: var(--iron-rim-hover-lo);
+  color: var(--danger-ink-hover);
+}
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* Quiet: a text link in gilt, as a link or a button. */

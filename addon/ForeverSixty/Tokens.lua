@@ -227,6 +227,28 @@ local Tokens = {
 			warn = "e0a54a",
 			--- Ink on a danger control and an error line.
 			dangerInk = "f08a74",
+			--- A danger control's ink under the pointer.
+			dangerInkHover = "ffa48c",
+			--- The danger button's blackened iron face at its top (web ui/button.css .ui-iron).
+			ironTop = "3a3330",
+			--- The iron face at its foot.
+			ironBottom = "1e1a18",
+			--- The iron face's lit top bevel.
+			ironHi = "beb4aa",
+			--- The 1 px dark gap inside the iron button's rim.
+			ironGap = "0b0908",
+			--- The iron button's rim, lit at the top.
+			ironRimHi = "a49b93",
+			--- The iron rim at its middle.
+			ironRim = "6c645e",
+			--- The iron rim at its foot.
+			ironRimLo = "2a2421",
+			--- The iron rim under the pointer, lit at the top: it warms toward the ember.
+			ironRimHoverHi = "e0b4a2",
+			--- The warmed iron rim at its middle.
+			ironRimHover = "a06e5e",
+			--- The warmed iron rim at its foot.
+			ironRimHoverLo = "523128",
 			--- The keyboard focus ring.
 			focus = "f0cf73",
 			--- The own row: the viewer's line, as on the web tier list.
@@ -494,6 +516,8 @@ local Tokens = {
 		ledger = {
 			ruleGilt = 0.32,
 			ruleGiltSoft = 0.16,
+			ironHi = 0.3,
+			ironGap = 0.95,
 		},
 		addon = {
 			zebra = 0.03,

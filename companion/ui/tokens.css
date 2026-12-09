@@ -178,6 +178,30 @@
   --surface-chrome: #2a1e15;
   /* Body ink on leather. */
   --ink-1: #f2e6cf;
+  /* Ink on a danger control and an error line. */
+  --danger-ink: #f08a74;
+  /* A danger control's ink under the pointer. */
+  --danger-ink-hover: #ffa48c;
+  /* The danger button's blackened iron face at its top (web ui/button.css .ui-iron). */
+  --iron-top: #3a3330;
+  /* The iron face at its foot. */
+  --iron-bottom: #1e1a18;
+  /* The iron face's lit top bevel. */
+  --iron-hi: rgba(190, 180, 170, 0.3);
+  /* The 1 px dark gap inside the iron button's rim. */
+  --iron-gap: rgba(11, 9, 8, 0.95);
+  /* The iron button's rim, lit at the top. */
+  --iron-rim-hi: #a49b93;
+  /* The iron rim at its middle. */
+  --iron-rim: #6c645e;
+  /* The iron rim at its foot. */
+  --iron-rim-lo: #2a2421;
+  /* The iron rim under the pointer, lit at the top: it warms toward the ember. */
+  --iron-rim-hover-hi: #e0b4a2;
+  /* The warmed iron rim at its middle. */
+  --iron-rim-hover: #a06e5e;
+  /* The warmed iron rim at its foot. */
+  --iron-rim-hover-lo: #523128;
 
   /* Web: Open Sans 400, 600 and 700 (theirs exactly), body, labels and figures; 'Open Sans
      Fallback' (fonts.css) is a size-adjusted Arial. The apps keep Barlow until the mobile lane

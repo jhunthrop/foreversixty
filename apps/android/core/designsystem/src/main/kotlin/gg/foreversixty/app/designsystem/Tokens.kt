@@ -222,6 +222,28 @@ object FsColor {
     val ledgerWarn = Color(0xFFE0A54A)
     // Ink on a danger control and an error line.
     val ledgerDangerInk = Color(0xFFF08A74)
+    // A danger control's ink under the pointer.
+    val ledgerDangerInkHover = Color(0xFFFFA48C)
+    // The danger button's blackened iron face at its top (web ui/button.css .ui-iron).
+    val ledgerIronTop = Color(0xFF3A3330)
+    // The iron face at its foot.
+    val ledgerIronBottom = Color(0xFF1E1A18)
+    // The iron face's lit top bevel.
+    val ledgerIronHi = Color(0x4DBEB4AA)
+    // The 1 px dark gap inside the iron button's rim.
+    val ledgerIronGap = Color(0xF20B0908)
+    // The iron button's rim, lit at the top.
+    val ledgerIronRimHi = Color(0xFFA49B93)
+    // The iron rim at its middle.
+    val ledgerIronRim = Color(0xFF6C645E)
+    // The iron rim at its foot.
+    val ledgerIronRimLo = Color(0xFF2A2421)
+    // The iron rim under the pointer, lit at the top: it warms toward the ember.
+    val ledgerIronRimHoverHi = Color(0xFFE0B4A2)
+    // The warmed iron rim at its middle.
+    val ledgerIronRimHover = Color(0xFFA06E5E)
+    // The warmed iron rim at its foot.
+    val ledgerIronRimHoverLo = Color(0xFF523128)
     // The keyboard focus ring.
     val ledgerFocus = Color(0xFFF0CF73)
     // The own row: the viewer's line, as on the web tier list.
