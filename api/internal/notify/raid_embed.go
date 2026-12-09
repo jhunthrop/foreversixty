@@ -285,7 +285,7 @@ func buffsValue(in RaidPosted) string {
 
 // raidBaseEmbed is the guild embed every raid post shares: prefix, the escaped title and
 // the guild's date as the site's raid row writes it ("Wed 13 Jan", the year only in another
-// year), linking to the raid page, with the crest when absolute.
+// year), linking to the raid page, under the guild and its crest (when absolute).
 func raidBaseEmbed(in RaidPosted, prefix string, now time.Time) Embed {
 	date := textfmt.WeekdayDayMonth(in.StartsAt, textfmt.Location(in.Timezone), now)
 	room := maxTitleRunes - len([]rune(prefix)) - len([]rune(fmt.Sprintf(raidCopy.TitleFormat, "", date)))
@@ -297,8 +297,11 @@ func raidBaseEmbed(in RaidPosted, prefix string, now time.Time) Embed {
 		link = in.RaidURL
 	}
 	e := guildBaseEmbed(in.GuildName, title, link, now)
+	// The guild once, in the author line with its crest (dark ledger d1): the header image
+	// carries the crest large, so there is no thumbnail.
+	e.Author = truncateRunes(collapse(in.GuildName), maxGuildNameRunes)
 	if isAbsolute(in.CrestURL) {
-		e.Thumbnail = in.CrestURL
+		e.AuthorIcon = in.CrestURL
 	}
 	if isAbsolute(in.HeaderURL) {
 		e.Image = in.HeaderURL
