@@ -2039,7 +2039,7 @@ enum Copy {
     /// Review
     static var pushActionReview: String { text("push.action.review") }
 
-    /// Mention in Discord
+    /// Ping on Discord
     static var pushActionMention: String { text("push.action.mention") }
 
     /// Decline

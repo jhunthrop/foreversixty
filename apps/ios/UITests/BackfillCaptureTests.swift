@@ -258,7 +258,7 @@ final class BackfillCaptureTests: XCTestCase {
         let officer = Self.officer + ["-FSPostPush"]
         // Round 5, row 3: each result replaces the push and shows as its banner.
         pushAction(
-            officer + ["push.raid-short"], title: "Onyxia's Lair", action: "Mention in Discord", name: "r4-push-short",
+            officer + ["push.raid-short"], title: "Onyxia's Lair", action: "Ping on Discord", name: "r4-push-short",
             result: "Mentioned 3 healers in Discord."
         )
         pushAction(
@@ -340,7 +340,7 @@ final class BackfillCaptureTests: XCTestCase {
     func testRound8PushFailures() {
         let failing = Self.officer + ["-FSFailOfficerPush", "-FSPostPush"]
         pushAction(
-            failing + ["push.raid-short"], title: "Onyxia's Lair", action: "Mention in Discord", name: "r8-push-short-fail",
+            failing + ["push.raid-short"], title: "Onyxia's Lair", action: "Ping on Discord", name: "r8-push-short-fail",
             result: "Could not mention"
         )
         pushAction(

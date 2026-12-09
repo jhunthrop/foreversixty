@@ -1685,8 +1685,8 @@ const PushActionOpenLoot = "Open"
 // PushActionReview is push.action.review: Review
 const PushActionReview = "Review"
 
-// PushActionMention is push.action.mention: Mention in Discord
-const PushActionMention = "Mention in Discord"
+// PushActionMention is push.action.mention: Ping on Discord
+const PushActionMention = "Ping on Discord"
 
 // PushActionDecline is push.action.decline: Decline
 const PushActionDecline = "Decline"

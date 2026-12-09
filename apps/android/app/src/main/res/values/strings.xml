@@ -624,7 +624,7 @@
     <string name="push_action_openList">Open the list</string>
     <string name="push_action_openLoot">Open</string>
     <string name="push_action_review">Review</string>
-    <string name="push_action_mention">Mention in Discord</string>
+    <string name="push_action_mention">Ping on Discord</string>
     <string name="push_action_decline">Decline</string>
     <string name="push_action_accept">Accept</string>
     <string name="push_late_question">How late?</string>

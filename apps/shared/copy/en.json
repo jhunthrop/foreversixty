@@ -592,7 +592,7 @@
     "push.action.openList": "Open the list",
     "push.action.openLoot": "Open",
     "push.action.review": "Review",
-    "push.action.mention": "Mention in Discord",
+    "push.action.mention": "Ping on Discord",
     "push.action.decline": "Decline",
     "push.action.accept": "Accept",
     "push.late.question": "How late?",
