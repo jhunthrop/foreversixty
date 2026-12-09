@@ -76,7 +76,7 @@ describe('SupportProgress', () => {
     expect(byTestid(d, 'nav-support')?.textContent).toContain('Level II');
     expect(byTestid(d, 'nav-support-line')?.textContent?.trim()).toBe('6 boosts · 4 more for level III');
   });
-  it('reads Boost with the empty ring at level 0', () => {
+  it('reads Boost with the level I seal at level 0', () => {
     const d = doc(
       render(SupportProgress, {
         props: {
@@ -88,7 +88,9 @@ describe('SupportProgress', () => {
       }).body,
     );
     expect(byTestid(d, 'nav-support')?.textContent).toContain('Boost');
-    expect(d.querySelector('.boost-ring')).not.toBeNull();
+    expect(d.querySelector('img')?.getAttribute('src')).toBe('/art/boost/boost-1-tiny-48.webp');
+    expect(d.querySelector('img')?.getAttribute('alt')).toBe('');
+    expect(d.querySelector('.boost-ring')).toBeNull();
   });
 });
 

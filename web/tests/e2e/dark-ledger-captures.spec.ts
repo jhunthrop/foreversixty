@@ -4,11 +4,13 @@
 // (design/mocks/web/dark-ledger/reference-tiers-2576.png) and at 1440, 1024 and 360; then the
 // same-scale side-by-side with the reference; and the legibility sweep at 1440 (Home, BiS, a guide,
 // a guild page and the account page), since the shell and the primitives change every page at once.
+// The boost seals (owner 2026-12-09) at 2x: the top bar pill and the nav card at levels 0 and II, and
+// the directory's guild cards at levels I to III.
 // Files in design/reviews/2026-12-09-dark-ledger/. Run on demand: DARK_LEDGER_CAPTURE=1.
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Page } from '@playwright/test';
+import type { Browser, Page } from '@playwright/test';
 import sharp from 'sharp';
 import { expect, test } from './support/test';
 import { sideBySide } from './support/book-capture';
@@ -16,6 +18,7 @@ import { FRAME_PAGES, openFramePage } from './support/frame-pages';
 import { fixtureSupport } from '../../src/fixtures/topbar';
 import { routeRealIcons } from './support/real-icons';
 import { armoryPointer, signInWith, storePointer, type FixtureCharacter } from './support/selector';
+import { guildRow, stubDirectory } from './support/guild-directory';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const OUT = path.join(ROOT, 'design/reviews/2026-12-09-dark-ledger');
@@ -42,13 +45,28 @@ async function settle(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
 }
 
-async function openTiers(page: Page, width: number): Promise<void> {
+/** The seal captures' device scale. */
+const SEAL_SCALE = 2;
+
+async function signInWithSupport(page: Page, level = 2): Promise<void> {
   await signInWith(page, [HORDE_FURY]);
   await storePointer(page, armoryPointer(HORDE_FURY));
   // The nav's Boost card reads the guild's support; the reference shows it.
+  const data = { ...fixtureSupport(false), level };
   await page.route(`**/v1/guilds/${HORDE_FURY.guild?.id}/support`, (route) =>
-    route.fulfill({ json: { ok: true, data: fixtureSupport(false), error: null, request_id: 'r' } }),
+    route.fulfill({ json: { ok: true, data, error: null, request_id: 'r' } }),
   );
+}
+
+async function sealPage(browser: Browser): Promise<Page> {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: SEAL_SCALE });
+  const page = await context.newPage();
+  await routeRealIcons(page);
+  return page;
+}
+
+async function openTiers(page: Page, width: number): Promise<void> {
+  await signInWithSupport(page);
   await page.goto('/tiers?faction=horde');
   await expect(page.getByTestId('tier-faction-panel-horde').getByTestId('tier-list')).toBeVisible();
   if (width >= 640) {
@@ -105,6 +123,38 @@ test.describe('dark ledger captures', () => {
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
     await shot('focus');
+  });
+
+  for (const level of [0, 2]) {
+    test(`boost seal in the bar and the nav card at level ${level}, 2x`, async ({ browser }) => {
+      const page = await sealPage(browser);
+      await signInWithSupport(page, level);
+      await page.goto('/tiers?faction=horde');
+      await expect(page.getByTestId('nav-support')).toBeVisible();
+      await settle(page);
+      const pill = await page.getByTestId('topbar-boost').boundingBox();
+      if (pill === null) throw new Error('no Boost pill');
+      await page.screenshot({
+        path: path.join(OUT, `boost-bar-l${level}@2x.png`),
+        clip: { x: pill.x - 24, y: 0, width: pill.width + 48, height: 68 },
+      });
+      await page.getByTestId('nav-support').screenshot({ path: path.join(OUT, `boost-nav-l${level}@2x.png`) });
+      await page.context().close();
+    });
+  }
+
+  test('boost seals on the guild cards, 2x', async ({ browser }) => {
+    const page = await sealPage(browser);
+    const rows = [1, 2, 3].map((level) =>
+      guildRow({ guild_id: 10 + level, name: `Level ${level} Guild`, level, path: `/guild/us/normal/l${level}` }),
+    );
+    await stubDirectory(page, rows.slice(0, 2), rows.slice(2));
+    await page.goto('/guild');
+    await expect(page.getByTestId('guild-card-badge')).toHaveCount(3);
+    await settle(page);
+    await page.getByTestId('guild-card').first().screenshot({ path: path.join(OUT, 'boost-guild-card-l3@2x.png') });
+    await page.getByTestId('directory-results').screenshot({ path: path.join(OUT, 'boost-guild-cards@2x.png') });
+    await page.context().close();
   });
 
   // Composes the 2576 capture above: run it after them (-g "side by side").

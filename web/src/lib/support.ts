@@ -67,6 +67,12 @@ export function supportBadgeSrc(level: number, size: SupportBadgeSize): string |
   return `/art/boost/boost-${level}-${set.infix}${px}.webp`;
 }
 
+/** The seal a Boost mark shows (top bar pill, nav card, Boost panel): the guild's level, or
+ *  the level I seal at level 0 or with no guild (owner 2026-12-09: never an empty ring). */
+export function boostMarkLevel(level: number | null): number {
+  return level !== null && level >= 1 ? level : 1;
+}
+
 /** A supported guild's card: framed at level II, the lead panel at III, plain below. */
 export function supportFrame(level: number): PanelFrame {
   if (level >= 3) return 'lead';

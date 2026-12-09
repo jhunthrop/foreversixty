@@ -325,9 +325,10 @@ test.describe('the book bar on a desktop', () => {
     await stubTopBar(page);
     await withSupportLevel(page, 0);
     await page.goto('/guides');
+    // Owner 2026-12-09: the level I seal is the Boost mark at level 0 and with no guild.
     const boost = page.getByTestId('topbar-boost');
-    await expect(boost.locator('.boost-ring')).toBeVisible();
-    await expect(boost.locator('img[src*="/art/boost/"]')).toHaveCount(0);
+    await expect(boost.locator('img[src*="/art/boost/boost-1-"]')).toBeVisible();
+    await expect(boost.locator('.boost-ring')).toHaveCount(0);
 
     const guildless = await page.context().newPage();
     await signInWith(guildless, [TOPBAR_VIEWER], []);
@@ -335,8 +336,8 @@ test.describe('the book bar on a desktop', () => {
     await stubTopBar(guildless);
     await guildless.goto('/guides');
     const empty = guildless.getByTestId('topbar-boost');
-    await expect(empty.locator('.boost-ring')).toBeVisible();
-    await expect(empty.locator('img[src*="/art/boost/"]')).toHaveCount(0);
+    await expect(empty.locator('img[src*="/art/boost/boost-1-"]')).toBeVisible();
+    await expect(empty.locator('.boost-ring')).toHaveCount(0);
     await guildless.close();
   });
 
@@ -348,9 +349,10 @@ test.describe('the book bar on a desktop', () => {
       await page.goto('/guides');
       const boost = page.getByTestId('topbar-boost');
       const seal = boost.locator('img');
-      await expect(seal).toHaveAttribute('src', `/art/boost/boost-${level}-small-80.webp`);
+      // The tiny, gilt-rimmed set at 24 px in the pill (owner 2026-12-09).
+      await expect(seal).toHaveAttribute('src', `/art/boost/boost-${level}-tiny-48.webp`);
       const box = (await seal.boundingBox())!;
-      expect([box.width, box.height]).toEqual([40, 40]);
+      expect([box.width, box.height]).toEqual([24, 24]);
       const word = boost.locator('.tb-boost-word');
       await expect(word).toHaveText('Boost');
       expect(await word.evaluate((el) => getComputedStyle(el).color)).toBe(PILL_INK);

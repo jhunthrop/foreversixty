@@ -5,8 +5,9 @@
      the selector share), the bar's unread counts and next raid (GET /v1/me/unread, polled), and the
      current guild's support. The panels are their own chunk, imported on the first press. Boost is
      the book's ribbon B (book spec 2026-12-08 3.1): the guild's level seal pressed over a leather
-     ribbon, the empty ring at level 0 or with no guild, never an unearned seal; while support loads
-     it holds its size with no seal, and a failed read keeps the button, its panel saying so. Below
+     ribbon, the level I seal as the Boost mark at level 0 or with no guild (owner 2026-12-09); while
+     support loads it holds the seal's place empty (no flash from I to the real level), and a failed
+     read keeps the button with the level I seal, its panel saying so. Below
      1024 only the bell shows; its pill counts notifications plus messages and it opens the one
      sheet. Signed out it draws nothing. -->
 <script lang="ts">
@@ -23,6 +24,7 @@
   import { navGuildOf } from '../../lib/shell/nav-guild';
   import { watchGuildSupportRead, type SupportRead } from '../../lib/support-api';
   import { FIND_A_GUILD_HREF } from '../../lib/nav';
+  import { boostMarkLevel } from '../../lib/support';
   import { selectedCharacter } from '../../lib/account/hero-character';
   import { fetchUnread, normaliseUnread } from '../../lib/topbar/api';
   import type { UnreadQuery } from '../../lib/topbar/api-types';
@@ -35,6 +37,10 @@
   import { ICON_BELL, ICON_ENVELOPE } from '../../lib/ui/ui-icons';
 
   let { build }: { build: string } = $props();
+
+  /** The seal in the Boost pill (the tiny, gilt-rimmed set) and alone when the pill is folded. */
+  const PILL_SEAL_PX = 24;
+  const FOLDED_SEAL_PX = 40;
 
   /** The capability that makes the viewer an officer for Messages and the Officer tab. */
   const APPROVE = 'approve';
@@ -172,7 +178,7 @@
   {#if guild === null}
     <span class="tb-slot">
       <a class="tb-boost" data-boost="b" href={FIND_A_GUILD_HREF} data-testid="topbar-boost">
-        <span class="boost-ring" aria-hidden="true"></span>
+        <SupportSeal level={boostMarkLevel(null)} size={PILL_SEAL_PX} label="" />
         <span class="tb-boost-word">{copy.boost}</span>
       </a>
     </span>
@@ -193,10 +199,11 @@
         bind:this={boostButton}
         onclick={() => void open('boost', boostButton)}
       >
-        {#if support !== null && support.level > 0}<SupportSeal level={support.level} size={40} />{:else}<span
-            class="boost-ring"
-            aria-hidden="true"
-          ></span>{/if}
+        {#if supportRead.status === 'loading'}<span class="tb-boost-hold" aria-hidden="true"></span>{:else}<SupportSeal
+            level={boostMarkLevel(support?.level ?? null)}
+            size={hidden && support !== null ? FOLDED_SEAL_PX : PILL_SEAL_PX}
+            label={support !== null && support.level > 0 ? undefined : ''}
+          />{/if}
         <span class="tb-boost-word">{copy.boost}</span>
       </button>
       {#if support !== null}<span

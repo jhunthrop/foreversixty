@@ -2,7 +2,8 @@
 <!-- The one boost seal renderer (book spec 3.6): a guild's support level as its gilded oxblood seal
      (design/assets/brand/boost-v2, copied to web/public/art/boost), the file picked from the size by
      lib/support.ts supportBadgeSrc. Never below 24 CSS px; named "Level II" unless the caller gives
-     its own `label`. No glow of its own; nothing at level 0. -->
+     its own `label`; an empty `label` makes it decorative (the caller names the control). No glow
+     of its own; nothing at level 0 (a Boost mark asks lib/support.ts boostMarkLevel for level I). -->
 <script lang="ts">
   import { levelNumeral, supportBadgeSrc, type SupportBadgeSize } from '../../lib/support';
 
@@ -14,7 +15,7 @@
   }: {
     level: number;
     size?: SupportBadgeSize;
-    /** The accessible name; "Level II" by default. */
+    /** The accessible name; "Level II" by default, "" for a decorative seal. */
     label?: string;
     testid?: string;
   } = $props();
@@ -29,7 +30,8 @@
     width={size}
     height={size}
     alt={name}
-    title={`Supported guild, level ${levelNumeral(level)}`}
+    title={name === '' ? undefined : `Supported guild, level ${levelNumeral(level)}`}
+    aria-hidden={name === '' ? 'true' : undefined}
     class="inline-block shrink-0 align-middle"
     style:width={`${size}px`}
     style:height={`${size}px`}

@@ -8,7 +8,7 @@
   import SupportedBy from '../../support/SupportedBy.svelte';
   import { boostHeadLine, isSupporting, nextPerks, trackTicks } from '../../../lib/topbar/boost';
   import { topbarCopy as copy } from '../../../lib/topbar/copy';
-  import { formatPrice, progressPercent } from '../../../lib/support';
+  import { boostMarkLevel, formatPrice, progressPercent } from '../../../lib/support';
   import type { SupportView } from '../../../lib/support-api';
   import { button } from '../../../lib/ui/button';
 
@@ -35,10 +35,7 @@
 </script>
 
 <div class="boost-head">
-  {#if view.level > 0}<SupportSeal level={view.level} size={48} />{:else}<span
-      class="boost-ring boost-ring-lg"
-      aria-hidden="true"
-    ></span>{/if}
+  <SupportSeal level={boostMarkLevel(view.level)} size={48} label={view.level > 0 ? undefined : ''} />
   <div class="min-w-0">
     <h2 id={headingId} class="bar-pop-title" tabindex="-1">{guild}</h2>
     <p class="boost-line">{boostHeadLine(view)}</p>
@@ -64,7 +61,7 @@
 {/if}
 {#if isSupporting(view) && view.mine !== null}
   <div class="boost-mine" data-testid="boost-mine">
-    <SupportSeal level={view.level > 0 ? view.level : 1} size={24} />
+    <SupportSeal level={boostMarkLevel(view.level)} size={24} />
     <span>You give <b>{view.mine.boosts}</b> boost{view.mine.boosts === 1 ? '' : 's'}</span>
     <a class="bar-pop-link ml-auto" href={supportHref}>{copy.change}</a>
   </div>

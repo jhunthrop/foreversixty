@@ -1,12 +1,12 @@
 <!-- web/src/components/support/SupportProgress.svelte -->
 <!-- NavBoostCard (dark ledger spec 4; NavGuild's `support` slot): the parchment card under the
-     guild's door: the level seal (24 px, tiny set) and "Level II" (at level 0 the empty
-     ring and "Boost"), the meter toward level III, "6 boosts · 4 more for level III", and the enamel
+     guild's door: the level seal (24 px, tiny set) and "Level II" (at level 0 the level I
+     seal and "Boost"), the meter toward level III, "6 boosts · 4 more for level III", and the enamel
      button "Boost Culture" to the guild's Support tab. While the support loads it holds its final
      120 px with a skeleton; a failed read, or a deployment without support, draws nothing (the
      bar's Boost panel owns the error). On the 72 px rail only the seal shows (styles/shell.css). -->
 <script lang="ts">
-  import { levelNumeral, progressPercent, supportCardLine } from '../../lib/support';
+  import { boostMarkLevel, levelNumeral, progressPercent, supportCardLine } from '../../lib/support';
   import type { SupportView } from '../../lib/support-api';
   import { topbarCopy } from '../../lib/topbar/copy';
   import { button } from '../../lib/ui/button';
@@ -39,10 +39,7 @@
 {:else if status === 'ready' && view !== null}
   <div class="nav-support" data-testid="nav-support">
     <span class="nav-support-name">
-      {#if view.level > 0}<SupportSeal level={view.level} size={SEAL_PX} />{:else}<span
-          class="boost-ring"
-          aria-hidden="true"
-        ></span>{/if}
+      <SupportSeal level={boostMarkLevel(view.level)} size={SEAL_PX} label="" />
       <span class="nav-support-title"
         >{view.level > 0 ? `Level ${levelNumeral(view.level)}` : topbarCopy.boost}</span
       >
