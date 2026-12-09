@@ -3441,6 +3441,18 @@
         }
       }
     },
+    "guild.tab.atRange": {
+      "comment": "Arguments: 1 n (int), 2 from (int), 3 to (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld at %2$lld to %3$lld"
+          }
+        }
+      }
+    },
     "guild.tab.closeRange": {
       "comment": "Arguments: 1 from (int), 2 to (int)",
       "extractionState": "manual",
@@ -12228,6 +12240,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ guild time"
+          }
+        }
+      }
+    },
+    "raid.head.pull": {
+      "comment": "Arguments: 1 clock (string)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pull %1$@"
+          }
+        }
+      }
+    },
+    "raid.head.size": {
+      "comment": "Arguments: 1 n (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld-man"
           }
         }
       }

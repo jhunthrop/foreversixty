@@ -4385,6 +4385,15 @@ const RaidPingCount = "Ping {n}"
 // RaidRoleShortBy is raid.role.shortBy: {n} short
 const RaidRoleShortBy = "{n} short"
 
+// RaidHeadSize is raid.head.size: {n}-man
+const RaidHeadSize = "{n}-man"
+
+// RaidHeadPull is raid.head.pull: pull {clock}
+const RaidHeadPull = "pull {clock}"
+
+// GuildTabAtRange is guild.tab.atRange: {n} at {from} to {to}
+const GuildTabAtRange = "{n} at {from} to {to}"
+
 // HomeHeadLevel is home.head.level: Level {n} {who}
 const HomeHeadLevel = "Level {n} {who}"
 

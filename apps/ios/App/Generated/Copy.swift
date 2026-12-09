@@ -5372,6 +5372,21 @@ enum Copy {
         format("raid.role.shortBy", n)
     }
 
+    /// {n}-man
+    static func raidHeadSize(n: Int) -> String {
+        format("raid.head.size", n)
+    }
+
+    /// pull {clock}
+    static func raidHeadPull(clock: String) -> String {
+        format("raid.head.pull", clock)
+    }
+
+    /// {n} at {from} to {to}
+    static func guildTabAtRange(n: Int, from: Int, to: Int) -> String {
+        format("guild.tab.atRange", n, from, to)
+    }
+
     /// Level {n} {who}
     static func homeHeadLevel(n: Int, who: String) -> String {
         format("home.head.level", n, who)
