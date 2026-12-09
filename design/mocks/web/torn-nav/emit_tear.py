@@ -7,7 +7,10 @@ then closes each strip so it tiles:
 
   tear-v.svg  24 x 2048, the nav's right edge (paper on the left), repeats down
   tear-h.svg  2048 x 24, the bar's lower edge (paper on top), repeats across
-  tear-c.svg  24 x 24, the inner corner where the two meet
+
+The dark ledger (design/specs/2026-12-08-dark-ledger-components.md) draws the bar's edge across the
+whole width, lapping over the nav's, so the old inner-corner piece (tear-c.svg) is gone; the
+colours are the chrome leather and its fibrous rim.
 
 Run: python3 design/mocks/web/torn-nav/emit_tear.py web/public/art/book
 """
@@ -22,8 +25,8 @@ import build
 STRIP = 24  # px across a strip; the tear's centre line runs down its middle
 LENGTH = 2048  # px along a strip before it repeats
 SEAM = 48  # px over which a strip's end is eased onto its start so the repeat has no step
-SHEET = "#ebe1cb"
-FRINGE = "#f7f1e3"
+SHEET = "#241a12"  # the chrome leather (dark ledger)
+FRINGE = "#6b5643"  # the fibrous lighter rim
 POINT = re.compile(r"(-?[\d.]+)px (-?[\d.]+)px")
 
 
@@ -79,17 +82,6 @@ def _horizontal_path(offsets: list[float]) -> str:
     return f"M0 0L{'L'.join(pts)}L{LENGTH} 0Z"
 
 
-def _corner_path(across: list[float], down: list[float]) -> str:
-    """The paper's inner corner: the bar's edge along the top, the nav's edge down the left."""
-    c = STRIP / 2
-    step = build.EDGE_STEP
-    span = range(STRIP // step + 1)
-    top = [f"{_fmt(i * step)} {_fmt(c + across[i])}" for i in reversed(span)]
-    left = [f"{_fmt(c + down[i])} {_fmt(i * step)}" for i in span]
-    # Paper is the union of the band above the bar's edge and the band left of the nav's edge.
-    return f"M0 0L{STRIP} 0L{'L'.join(top)}ZM0 0L{'L'.join(left)}L0 {STRIP}Z"
-
-
 def _svg(width: int, height: int, fringe: str, sheet: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
@@ -110,8 +102,6 @@ def emit(out_dir: Path, seed: int = build.SEED) -> list[Path]:
     files = {
         "tear-v.svg": _svg(STRIP, LENGTH, _vertical_path(v_fringe), _vertical_path(v_sheet)),
         "tear-h.svg": _svg(LENGTH, STRIP, _horizontal_path(h_fringe), _horizontal_path(h_sheet)),
-        "tear-c.svg": _svg(STRIP, STRIP, _corner_path(fringe_across, fringe_down),
-                           _corner_path(sheet_across, sheet_down)),
     }
     written = []
     for name, text in files.items():

@@ -79,8 +79,8 @@ describe('the book ink (design/specs/2026-12-08-book-redesign.md)', () => {
   const desk = tokens.get('desk') as string;
 
   it('reads the pad and the desk out of tokens.css', () => {
-    expect(card).toBe('#2b1d13');
-    expect(desk).toBe('#1a120c');
+    expect(card).toBe('#241a12');
+    expect(desk).toBe('#16110d');
   });
 
   it.each(['text', 'muted-card', 'gold', 'cream', 'strong'])('%s clears AA on the card', (name) => {
@@ -109,7 +109,7 @@ describe('rarity text tokens', () => {
   const background = tokens.get('raised');
 
   it('reads --color-raised out of tokens.css', () => {
-    expect(background).toBe('#2b1d13');
+    expect(background).toBe('#241a12');
   });
 
   it('covers all six rarities plus the level brackets', () => {

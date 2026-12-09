@@ -45,12 +45,14 @@ const art = (name: string, phone: number, desktop: number): ResponsiveArt => ({
 });
 
 /** The book's textures (spec 2026-12-08-book-redesign.md 2.6), written by
- *  design/mocks/web/torn-nav/export_book.py; styles/book.css paints them. Only the paper is
- *  preloaded; Base.astro decodes the desk and the panel before their tiles fade in. */
+ *  design/mocks/web/torn-nav/export_book.py, and the chrome leather by
+ *  design/mocks/web/dark-ledger/make_leather.mjs (from panel.webp, its source); styles/book.css paints
+ *  them. The leather is the chrome's and every panel's; it is preloaded, and Base.astro decodes the
+ *  desk and the leather before the desk's tiles fade in. The paper is the nav's Boost card's alone. */
 export const BOOK_ART = {
+  leather: `${DIR}/book/leather.webp`,
   paper: `${DIR}/book/paper.webp`,
   desk: `${DIR}/book/desk.webp`,
-  panel: `${DIR}/book/panel.webp`,
 } as const;
 
 /** A paperdoll slot's traced glyph (book spec 4.3, `art/book/slot-glyphs/<slot>.svg`): an empty

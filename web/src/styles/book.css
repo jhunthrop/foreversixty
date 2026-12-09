@@ -6,36 +6,43 @@
      .desk         z -2, fixed to the viewport (never background-attachment: fixed, which iOS
                    ignores and Android janks on): the flat desk colour, then the lamp, falloff,
                    wash and tile on its ::before.
-     .paper        z 38, fixed: the leather gutter under the tear, then the L-shaped sheet (the
-                   nav's paper, the bar's paper and the static tear strips) under one shade and
-                   glow. Over the page, under .side (40); the bar's own content sits over it.
+     .paper        z 38, fixed: the gutter under the tear, then the chrome leather (dark ledger,
+                   design/specs/2026-12-08-dark-ledger-components.md): the nav's sheet and its
+                   torn right edge, then the bar's sheet with its torn foot drawn across the whole
+                   width, lapping over the nav's, each under its own tight contact shadow. Over the
+                   page, under .side (40); the bar's own content sits over it.
 
    Colour first, tile second: every textured surface paints its flat token first, and the desk's
    tile layers stay at opacity 0 while <html data-tex="pending">, until Base.astro's inline
-   script has decoded desk.webp and panel.webp (or given up on them). Without scripts the tiles
-   show at once. The paper tile (5 KB) is preloaded and always on.
+   script has decoded desk.webp and leather.webp (or given up on them). Without scripts the tiles
+   show at once. The leather tile is preloaded and always on.
 
-   The tear is three static SVGs written once by design/mocks/web/torn-nav/emit_tear.py (seed
-   1108): tear-v and tear-h start at the same corner origin, 10 px inside the nav and 12 px
-   above the bar's foot, so their first 24 px are the corner's two bands and the profile runs on
-   unbroken; tear-c is their union laid over the meeting. Every strip is sized from CSS
-   variables only, so nothing is measured or redrawn when the page hydrates or scrolls. */
+   The tear is two static SVGs written once by design/mocks/web/torn-nav/emit_tear.py (seed
+   1108), the chrome with its fibrous lighter rim: tear-v runs down the nav's right edge from the
+   bar's foot, tear-h along the bar's foot from the viewport's left edge, over the nav's. Every
+   strip is sized from CSS variables only, so nothing is measured or redrawn when the page
+   hydrates or scrolls. */
 
 @layer base {
   :root {
     --desk-tile: url(/art/book/desk.webp);
     --paper-tile: url(/art/book/paper.webp);
     --paper-fibre: url(/art/book/fibre.webp);
-    --panel-tile: url(/art/book/panel.webp);
+    --panel-tile: url(/art/book/leather.webp);
+    --leather-tile: url(/art/book/leather.webp);
     --paper-tile-size: 512px;
+    --leather-tile-size: 384px;
     /* The one desk stack (spec 2.1): lamp, falloff, wash, tile, base, top to bottom. */
     --desk-paint:
       var(--desk-lamp), var(--desk-falloff), linear-gradient(var(--desk-wash), var(--desk-wash)),
       var(--desk-tile) 0 0 / var(--desk-tile-size) var(--desk-tile-size), var(--color-desk);
-    /* The paper (spec 2.2), the same phase everywhere: every sheet starts at the viewport origin. */
+    /* The chrome leather, the same phase everywhere: every sheet starts at the viewport origin. */
+    --chrome-paint:
+      var(--leather-tile) 0 0 / var(--leather-tile-size) var(--leather-tile-size), var(--color-chrome);
+    /* Parchment: the nav's Boost card only. */
     --paper-paint: var(--paper-tile) 0 0 / var(--paper-tile-size) var(--paper-tile-size), var(--color-paper);
-    /* The tear strips: 24 px across, the centre line at 12, the corner origin 10 px inside the nav
-       (the centre line runs 2 px past it) and 12 px above the bar's foot. */
+    /* The tear strips: 24 px across, the centre line at 12, the nav's 10 px inside the nav (the
+       centre line runs 2 px past it), the bar's 12 px above its foot. */
     --tear-w: 24px;
     --tear: calc(var(--nav-w) + 2px);
     --tear-x: calc(var(--tear) - var(--tear-w) / 2);
@@ -109,18 +116,18 @@
     overflow: hidden;
     background-color: var(--color-desk);
   }
-  /* The sheet: one static, composited layer carrying the shade and the glow. */
+  /* Each sheet: one static, composited layer carrying its contact shadow. The bar's comes second,
+     so its torn foot and shadow lap over the nav's sheet. */
   .paper-sheet {
     position: absolute;
     inset: 0;
-    filter: var(--paper-shade) var(--paper-glow);
+    filter: var(--chrome-shade);
     transform: translateZ(0);
   }
   .paper-v,
   .paper-h,
   .tear-v,
-  .tear-h,
-  .tear-c {
+  .tear-h {
     position: absolute;
   }
   /* Both sheets start at the viewport origin, so the tile's phase runs on across the corner; each
@@ -130,14 +137,14 @@
     left: 0;
     width: calc(var(--tear-x) + 1px);
     height: 100%;
-    background: var(--paper-paint);
+    background: var(--chrome-paint);
   }
   .paper-h {
     top: 0;
     left: 0;
     right: 0;
     height: calc(var(--tear-y) + 1px);
-    background: var(--paper-paint);
+    background: var(--chrome-lit), var(--chrome-paint);
   }
   .tear-v {
     top: var(--tear-y);
@@ -148,27 +155,16 @@
   }
   .tear-h {
     top: var(--tear-y);
-    left: var(--tear-x);
+    left: 0;
     right: 0;
     height: var(--tear-w);
     background: url(/art/book/tear-h.svg) 0 0 / 2048px var(--tear-w) repeat-x;
   }
-  .tear-c {
-    top: var(--tear-y);
-    left: var(--tear-x);
-    width: var(--tear-w);
-    height: var(--tear-w);
-    background: url(/art/book/tear-c.svg) 0 0 / var(--tear-w) var(--tear-w) no-repeat;
-  }
-  /* Below 1024 the bar is the only sheet: no nav column, the bar's tear runs edge to edge. */
+  /* Below 1024 the bar is the only sheet: no nav column. */
   @media (max-width: 1023px) {
     .paper-v,
-    .tear-v,
-    .tear-c {
+    .tear-v {
       display: none;
-    }
-    .tear-h {
-      left: 0;
     }
   }
 

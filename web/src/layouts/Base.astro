@@ -103,13 +103,13 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
     <link rel="preload" href={openSans600Url} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={archivo600Url} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={marcellus400Url} as="font" type="font/woff2" crossorigin />
-    {/* The paper is the first thing a visitor sees (the nav and the bar) and only 5 KB: the one
-        texture preloaded (spec 2026-12-08-book-redesign.md 2.6). */}
-    <link rel="preload" href={BOOK_ART.paper} as="image" type="image/webp" />
+    {/* The chrome leather is the first thing a visitor sees (the nav and the bar): the one texture
+        preloaded (dark ledger spec, layer 0). */}
+    <link rel="preload" href={BOOK_ART.leather} as="image" type="image/webp" />
     {/* Colour first, tile second: the desk's and the panels' tiles fade in once both files have
         decoded (styles/book.css), or at once if either fails, so a slow texture never shifts or
         flashes anything. */}
-    <script is:inline data-tex-files={`${BOOK_ART.desk} ${BOOK_ART.panel}`}>
+    <script is:inline data-tex-files={`${BOOK_ART.desk} ${BOOK_ART.leather}`}>
       (function () {
         const root = document.documentElement;
         const ready = function () {
@@ -332,17 +332,19 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
     </script>
   </head>
   <body class="min-h-screen">
-    {/* The book (styles/book.css): the desk under everything, then the paper and its static tear
-        over the page, both fixed, drawn by CSS alone so nothing hydrates or measures them. */}
+    {/* The book (styles/book.css): the canvas under everything, then the chrome leather and its one
+        static torn edge over the page (the nav's sheet, then the bar's lapping over it), both fixed,
+        drawn by CSS alone so nothing hydrates or measures them. */}
     <div class="desk" aria-hidden="true"></div>
     <div class="paper" aria-hidden="true">
       <div class="tear-gutter"></div>
       <div class="paper-sheet">
         <div class="paper-v"></div>
-        <div class="paper-h"></div>
         <div class="tear-v"></div>
+      </div>
+      <div class="paper-sheet paper-bar">
+        <div class="paper-h"></div>
         <div class="tear-h"></div>
-        <div class="tear-c"></div>
       </div>
     </div>
     <a

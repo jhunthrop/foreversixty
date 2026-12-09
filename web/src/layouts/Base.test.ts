@@ -84,7 +84,7 @@ describe('Base layout', () => {
     const doc = new JSDOM(html).window.document;
     const preloads = doc.querySelectorAll('link[rel="preload"][as="image"]');
     expect(preloads).toHaveLength(1);
-    expect(preloads[0]?.getAttribute('href')).toBe('/art/book/paper.webp');
+    expect(preloads[0]?.getAttribute('href')).toBe('/art/book/leather.webp');
     const first = doc.body.firstElementChild;
     expect(first?.tagName).toBe('DIV');
     expect(first?.classList.contains('desk')).toBe(true);
@@ -93,7 +93,7 @@ describe('Base layout', () => {
     expect(doc.querySelector('[style*="--art-"]')).toBeNull();
     const paper = doc.querySelector('.paper');
     expect(paper?.getAttribute('aria-hidden')).toBe('true');
-    for (const part of ['paper-v', 'paper-h', 'tear-v', 'tear-h', 'tear-c', 'tear-gutter']) {
+    for (const part of ['paper-v', 'paper-h', 'tear-v', 'tear-h', 'tear-gutter']) {
       expect(paper?.querySelector(`.${part}`), part).not.toBeNull();
     }
     expect(doc.querySelector('.site-top')).toBeNull();

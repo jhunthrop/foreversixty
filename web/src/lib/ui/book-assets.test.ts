@@ -32,6 +32,7 @@ describe('book textures', () => {
     ['paper.webp', 1024, 1024],
     ['desk.webp', 768, 768],
     ['panel.webp', 768, 768],
+    ['leather.webp', 768, 768],
     ['fibre.webp', 512, 64],
     ['seal.webp', 176, 176],
     ['seal-256.webp', 256, 256],
@@ -43,13 +44,14 @@ describe('book textures', () => {
     ['paper.webp', '#ebe1cb'],
     ['desk.webp', '#342517'],
     ['panel.webp', '#2b1d13'],
+    ['leather.webp', '#241a12'],
   ])('%s averages %s within 3 per channel', async (name, hex) => {
     const got = await mean(path.join(BOOK, name));
     rgb(hex).forEach((want, i) => expect(Math.abs(got[i] - want)).toBeLessThanOrEqual(3));
   });
 
   it('keeps the five first-view textures under 160,000 bytes', () => {
-    const total = ['paper', 'fibre', 'desk', 'panel', 'seal']
+    const total = ['leather', 'paper', 'fibre', 'desk', 'seal']
       .map((n) => statSync(path.join(BOOK, `${n}.webp`)).size)
       .reduce((a, b) => a + b, 0);
     expect(total).toBeLessThan(160_000);
@@ -79,8 +81,8 @@ describe('book vectors', () => {
     expect(svg).not.toMatch(/<image/);
   });
 
-  it('ships the three static tears', () => {
-    for (const name of ['tear-v.svg', 'tear-h.svg', 'tear-c.svg'])
+  it('ships the two static tears', () => {
+    for (const name of ['tear-v.svg', 'tear-h.svg'])
       expect(existsSync(path.join(BOOK, name))).toBe(true);
   });
 });
