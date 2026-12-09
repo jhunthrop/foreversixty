@@ -115,7 +115,7 @@ public struct PaperdollHeader<Icon: View, Lead: View>: View {
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
             if let figure {
-                Text("\(Text(figure).foregroundStyle(FSColor.strong)) \(Text(unit).font(.custom(FSFont.bodySemibold, size: Self.figureSize * 0.66, relativeTo: .caption)).foregroundStyle(FSColor.text))")
+                Text("\(Text(figure).foregroundStyle(FSColor.ledgerInk1)) \(Text(unit).font(.custom(FSFont.bodySemibold, size: Self.figureSize * 0.66, relativeTo: .caption)).foregroundStyle(FSColor.ledgerInk1))")
                     .font(.custom(FSFont.bodySemibold, size: Self.figureSize, relativeTo: .headline))
                     .monospacedDigit()
                     .lineLimit(1)
@@ -126,7 +126,7 @@ public struct PaperdollHeader<Icon: View, Lead: View>: View {
         .padding(.horizontal, FSSpace.space3)
         .padding(.vertical, FSSpace.space2)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.Palette.bar)
+        .background(Theme.Palette.chrome)
         .overlay(alignment: .bottom) { Color.black.frame(height: FSStroke.hairline) }
         .accessibilityElement(children: .combine)
     }
@@ -178,10 +178,10 @@ public struct PaperdollHeader<Icon: View, Lead: View>: View {
     }
 
     private func sub(_ label: String, detail: String?, gain: Bool) -> some View {
-        var line = Text(label).foregroundStyle(FSColor.muted)
+        var line = Text(label).foregroundStyle(FSColor.ledgerInk2)
         if let detail {
-            line = line + Text("\u{00A0}· ").foregroundStyle(FSColor.muted)
-                + Text(detail).foregroundStyle(gain ? FSColor.gain : FSColor.muted).fontWeight(gain ? .bold : .regular)
+            line = line + Text("\u{00A0}· ").foregroundStyle(FSColor.ledgerInk2)
+                + Text(detail).foregroundStyle(gain ? FSColor.gain : FSColor.ledgerInk2).fontWeight(gain ? .bold : .regular)
         }
         return line
             .font(.custom(FSFont.body, size: 12, relativeTo: .caption))
@@ -191,7 +191,7 @@ public struct PaperdollHeader<Icon: View, Lead: View>: View {
     private func socket(_ item: PaperdollListSlot.Item?, covered: Bool, selected: Bool) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: Theme.Radius.icon).fill(Theme.Palette.well)
-            RoundedRectangle(cornerRadius: Theme.Radius.icon).strokeBorder(FSColor.line, lineWidth: FSStroke.hairline)
+            RoundedRectangle(cornerRadius: Theme.Radius.icon).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline)
             if let item {
                 icon(item)
                     .padding(Self.iconInset)
@@ -203,7 +203,7 @@ public struct PaperdollHeader<Icon: View, Lead: View>: View {
         .overlay {
             if selected {
                 RoundedRectangle(cornerRadius: Theme.Radius.icon + 3)
-                    .strokeBorder(FSColor.cream, lineWidth: FSStroke.focus)
+                    .strokeBorder(FSColor.ledgerInk1, lineWidth: FSStroke.focus)
                     .padding(-3)
             }
         }

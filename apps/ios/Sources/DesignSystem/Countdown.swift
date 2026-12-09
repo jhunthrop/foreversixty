@@ -46,7 +46,7 @@ public struct FSCountdown<Aside: View>: View {
                 }
                 Text(eyebrow)
                     .type(TypeRole(face: FSFont.bodyBold, size: 12, lineHeight: 16, scalesWith: .caption))
-                    .foregroundStyle(FSColor.muted)
+                    .foregroundStyle(FSColor.ledgerInk2)
             }
             if !clock.isEmpty {
                 HStack(alignment: .top, spacing: Self.partGap) {
@@ -54,12 +54,12 @@ public struct FSCountdown<Aside: View>: View {
                         VStack(spacing: 0) {
                             Text(part.value)
                                 .type(TypeRole(face: FSFont.bodyBold, size: 40, lineHeight: 42, scalesWith: .largeTitle, tabular: true))
-                                .foregroundStyle(FSColor.strong)
+                                .foregroundStyle(FSColor.ledgerInk1)
                                 // The face's natural line at 40 is taller than the 42 pt line box.
                                 .frame(height: clockLine)
                             Text(part.unit)
                                 .type(TypeRole(face: FSFont.body, size: 12, lineHeight: 16, scalesWith: .caption))
-                                .foregroundStyle(FSColor.muted)
+                                .foregroundStyle(FSColor.ledgerInk2)
                         }
                     }
                 }
@@ -77,15 +77,15 @@ public struct FSCountdown<Aside: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             RoundedRectangle(cornerRadius: Self.radius)
-                .fill(FSColor.raised)
+                .fill(FSColor.ledgerSurfacePanel)
                 .overlay(
                     RadialGradient(
-                        colors: [FSColor.gold.opacity(0.1), .clear], center: .topTrailing, startRadius: 0, endRadius: 280
+                        colors: [FSColor.ledgerMetalGilt.opacity(0.1), .clear], center: .topTrailing, startRadius: 0, endRadius: 280
                     )
                     .clipShape(RoundedRectangle(cornerRadius: Self.radius))
                 )
         }
-        .overlay(RoundedRectangle(cornerRadius: Self.radius).strokeBorder(FSColor.line, lineWidth: FSStroke.hairline))
+        .overlay(RoundedRectangle(cornerRadius: Self.radius).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline))
     }
 }
 
@@ -135,7 +135,7 @@ public struct FSTally: View {
                     // The role and its count share the line; a tight column shrinks both a little
                     // rather than clip a role's name (`Damage 11/30` at 393 pt).
                     HStack(spacing: FSSpace.space1) {
-                        Text(item.label).type(Self.role).foregroundStyle(FSColor.strong)
+                        Text(item.label).type(Self.role).foregroundStyle(FSColor.ledgerInk1)
                         Spacer(minLength: 0)
                         count(item)
                     }
@@ -156,7 +156,7 @@ extension FSTally {
     fileprivate func count(_ item: Item) -> some View {
         Text("\(item.have)/\(item.want)")
             .type(Self.role)
-            .foregroundStyle(item.met ? FSColor.kill : (item.near ? FSColor.gold : FSColor.wipe))
+            .foregroundStyle(item.met ? FSColor.kill : (item.near ? FSColor.ledgerMetalGilt : FSColor.wipe))
     }
 }
 
@@ -185,9 +185,9 @@ public struct FSMeter: View {
 
     private var color: Color {
         switch tone {
-        case .gold: FSColor.gold
+        case .gold: FSColor.ledgerMetalGilt
         case .kill: FSColor.kill
-        case .muted: FSColor.muted
+        case .muted: FSColor.ledgerInk2
         }
     }
 }

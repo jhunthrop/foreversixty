@@ -1,31 +1,26 @@
 import SwiftUI
 import UIKit
 
-// The round-5 page and its panels (spec 2026-11-09-directions.md Mobile; design/mocks/ws_app_flows.py
-// HOME_R5_CSS, RAID_R5_CSS, GEAR_R5_CSS, ACTIVITY_R5_CSS): the tab roots Home, Raid, Gear and Activity
-// are built from these, as Android's FlowBandPage, FlowSection(panel =) and FlowRow.
+// The ledger page and its plates (design/mocks/apps/dark-ledger, ios-1..5): the tab roots Home,
+// Guild, Gear and Activity are built from these, as Android's FlowBandPage, FlowSection(panel =)
+// and FlowRow.
 
-/// A tab root's page in the round-5 look: the band art (Home's hero) running up under the bars, an
-/// optional head on it (Home's crest and name, Activity's chips), then on the painted ground the blocks
-/// 16 under it, 14 at the sides and 20 apart. Parity regions are measured from the top of the head, as
-/// the mocks' are from the navigation bar. With `bandBar()` on the screen the bars stay clear over the
-/// art until the page scrolls.
+/// A tab root's page on the ledger canvas: an optional head (the character's name, a guild's, a
+/// screen title with its chips), then the blocks 16 under it, 12 at the sides and 20 apart, as the
+/// mock's `.scroll`. Parity regions are measured from the top of the head.
 public struct BandPage<Head: View, Notice: View, Content: View>: View {
-    static var side: CGFloat { 14 }
+    static var side: CGFloat { 12 }
     static var bottom: CGFloat { 22 }
 
-    private let art: BandArt.Art
     private let head: Head
     private let notice: Notice
     private let content: Content
 
     public init(
-        art: BandArt.Art = .band,
         @ViewBuilder head: () -> Head,
         @ViewBuilder notice: () -> Notice = { EmptyView() },
         @ViewBuilder content: () -> Content
     ) {
-        self.art = art
         self.head = head()
         self.notice = notice()
         self.content = content()
@@ -33,16 +28,7 @@ public struct BandPage<Head: View, Notice: View, Content: View>: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            // A zero-height line keeps the band drawn when there is no head (Raid, Gear): the art runs
-            // up under the navigation bar and the status bar, the head's own height below them.
-            VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: 0)
-                head
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            // The band fades into the ground below its foot, as the site's last band piece does; the
-            // notice and the blocks draw over the fade.
-            .background { FadingBand(art: art, reachUp: BandReach.underBars) }
+            head.frame(maxWidth: .infinity, alignment: .leading)
             notice
             VStack(alignment: .leading, spacing: FSSpace.space5) { content }
                 .padding(.horizontal, Self.side)
@@ -53,40 +39,15 @@ public struct BandPage<Head: View, Notice: View, Content: View>: View {
     }
 }
 
-/// The head fade (web ui/band.css, the page's last band piece): the band art runs `reachUp` above its
-/// host, under the status bar and the bars, and `FSSize.bandFade` past its foot, where it fades into
-/// the screen ground on the token ramp (`FSGradient.bandFade`). No rule at the foot. Decorative only.
-struct FadingBand: View {
-    let art: BandArt.Art
-    let reachUp: CGFloat
-
-    var body: some View {
-        BandArt(art)
-            .mask {
-                VStack(spacing: 0) {
-                    Color.black
-                    LinearGradient(stops: FSGradient.bandFade, startPoint: .top, endPoint: .bottom)
-                        .frame(height: FSSize.bandFade)
-                }
-            }
-            .padding(.top, -reachUp)
-            .padding(.bottom, -FSSize.bandFade)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-    }
-}
-
 public extension BandPage where Notice == EmptyView {
-    init(art: BandArt.Art = .band, @ViewBuilder head: () -> Head, @ViewBuilder content: () -> Content) {
-        self.init(art: art, head: head, notice: { EmptyView() }, content: content)
+    init(@ViewBuilder head: () -> Head, @ViewBuilder content: () -> Content) {
+        self.init(head: head, notice: { EmptyView() }, content: content)
     }
 }
 
-/// A screen's bars over the band (round 5): at rest the navigation bar is clear, so the page's band art
-/// shows behind the back or profile button; once the page scrolls under it the bar takes the band's own
-/// ground (the app's standard appearance). Set on the screen's navigation item, so the title faces of
-/// `BarAppearance` stay. `hidesTitleAtRest`: a pushed screen's head names it, so the bar's title shows
-/// only once the head has scrolled under (N3).
+/// A screen's navigation bar on the leather: the item takes `BarAppearance.navigationBar` at the
+/// scroll edge too, so the bar keeps its leather and tear at rest. `hidesTitleAtRest`: a pushed
+/// screen's head names it, so the bar's title shows only once the head has scrolled under (N3).
 public struct BandBar: UIViewControllerRepresentable {
     private let hidesTitleAtRest: Bool
 
@@ -124,7 +85,7 @@ public struct BandBar: UIViewControllerRepresentable {
             var current: UIViewController? = self
             while let controller = current {
                 if let navigation = controller.navigationController, navigation.viewControllers.contains(controller) {
-                    let edge = BarAppearance.clearEdge(hidesTitle: hidesTitleAtRest)
+                    let edge = BarAppearance.navigationBar(hidesTitle: hidesTitleAtRest)
                     controller.navigationItem.scrollEdgeAppearance = edge
                     controller.navigationItem.compactScrollEdgeAppearance = edge
                     return
@@ -136,18 +97,17 @@ public struct BandBar: UIViewControllerRepresentable {
 }
 
 public extension View {
-    /// A round-5 tab root's clear bar over its band (`BandBar`).
+    /// A tab root's leather bar (`BandBar`).
     func bandBar() -> some View { background { BandBar().frame(width: 0, height: 0).accessibilityHidden(true) } }
 
-    /// A tab root's scroll over the floating tab bar (round 3, i3): the hard bottom edge keeps text
-    /// under the bar readable, and the end of the page clears it by one step of space.
+    /// A tab root's scroll over the ledger tab bar: the end of the page clears it by one step of space.
     func tabRootScroll() -> some View {
         scrollEdgeEffectStyle(.hard, for: .bottom)
             .contentMargins(.bottom, FSSpace.space6, for: .scrollContent)
     }
 }
 
-/// A round-5 section over the ground: the cream display title at 21/26 with its gold action (or a muted
+/// A ledger section on the canvas: the cream display title at 21/26 with its gilt action (or a muted
 /// meta beside it), a stamp under that line when given, 8 under it, then the content in a panel of
 /// that frame. Reports `section-<slug>`.
 public struct PanelSection<Content: View>: View {
@@ -192,7 +152,7 @@ public struct PanelSection<Content: View>: View {
             head {
                 PanelTitle(title)
                 if let meta {
-                    Text(meta).type(FSType.small).foregroundStyle(FSColor.muted)
+                    Text(meta).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
                         .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : Self.metaScale)
                 }
@@ -200,7 +160,7 @@ public struct PanelSection<Content: View>: View {
                 if let action { PanelAction(action.title, action: action.run) }
             }
             if let stamp {
-                Text(stamp).type(FSType.small).foregroundStyle(stampStale ? FSColor.warn : FSColor.muted)
+                Text(stamp).type(FSType.small).foregroundStyle(stampStale ? FSColor.ledgerWarn : FSColor.ledgerInk2)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, -FSSpace.space1)
             }
@@ -221,7 +181,7 @@ public struct PanelTitle: View {
     public var body: some View {
         Text(text)
             .type(TypeRole(face: FSFont.title, size: 21, lineHeight: 26, scalesWith: .title3))
-            .foregroundStyle(FSColor.cream)
+            .foregroundStyle(FSColor.ledgerInk1)
             .shadow(color: .black.opacity(PanelShadow.opacity), radius: PanelShadow.radius, y: PanelShadow.drop)
             .accessibilityAddTraits(.isHeader)
     }
@@ -247,7 +207,7 @@ public struct PanelAction: View {
     public var body: some View {
         Button(title, action: action)
             .font(.custom(FSFont.bodySemibold, size: 14, relativeTo: .subheadline))
-            .foregroundStyle(FSColor.gold)
+            .foregroundStyle(FSColor.ledgerMetalGilt)
             .frame(minHeight: FSTarget.min)
             .contentShape(.rect)
             // The mock's line is 24; the target grows past it without moving the title.
@@ -310,7 +270,7 @@ public struct PanelRow<Lead: View, Trail: View>: View {
 
     public init(
         _ title: String,
-        titleColor: Color = FSColor.strong,
+        titleColor: Color = FSColor.ledgerInk1,
         sub: Text? = nil,
         meta: String? = nil,
         slim: Bool = false,
@@ -336,7 +296,7 @@ public struct PanelRow<Lead: View, Trail: View>: View {
 
     private func valueText(_ value: String) -> some View {
         Text(value).type(TypeRole(face: FSFont.bodySemibold, size: 15, lineHeight: 20, scalesWith: .subheadline, tabular: true))
-            .foregroundStyle(FSColor.strong)
+            .foregroundStyle(FSColor.ledgerInk1)
     }
 
     public var body: some View {
@@ -345,8 +305,8 @@ public struct PanelRow<Lead: View, Trail: View>: View {
                 lead
                 VStack(alignment: .leading, spacing: 0) {
                     Text(title).type(FSType.item).foregroundStyle(titleColor)
-                    if let sub { sub.type(RowType.sub).foregroundStyle(FSColor.muted) }
-                    if let meta { Text(meta).type(RowType.sub).foregroundStyle(FSColor.muted) }
+                    if let sub { sub.type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
+                    if let meta { Text(meta).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
                     // At the accessibility sizes the figure goes under the text, so the title keeps
                     // its words whole (round 5: `203.6 DPS` broke `Brakka` at ax5).
                     if typeSize.isAccessibilitySize, let value { valueText(value) }
@@ -357,13 +317,13 @@ public struct PanelRow<Lead: View, Trail: View>: View {
                 if chevron {
                     Image(systemName: "chevron.right")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(FSColor.muted)
+                        .foregroundStyle(FSColor.ledgerInk2)
                         .accessibilityHidden(true)
                 }
             }
             .overlay(alignment: .leading) {
                 if unread != nil {
-                    Circle().fill(FSColor.gold).frame(width: Self.dot, height: Self.dot)
+                    UnreadSeal()
                         .offset(x: -(Self.dotInset + Self.dot / 2))
                         .accessibilityHidden(true)
                 }
@@ -373,7 +333,7 @@ public struct PanelRow<Lead: View, Trail: View>: View {
         .padding(.vertical, slim ? 6 : FSSpace.rowPadY)
         .frame(minHeight: slim ? FSSize.rowSlim : nil)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.line) } }
+        .overlay(alignment: .bottom) { if !last { Hairline(Color.black.opacity(0.55)) } }
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityValue(unread ?? "")
@@ -383,7 +343,7 @@ public struct PanelRow<Lead: View, Trail: View>: View {
 
 public extension PanelRow where Trail == EmptyView {
     init(
-        _ title: String, titleColor: Color = FSColor.strong, sub: Text? = nil, meta: String? = nil, slim: Bool = false,
+        _ title: String, titleColor: Color = FSColor.ledgerInk1, sub: Text? = nil, meta: String? = nil, slim: Bool = false,
         unread: String? = nil, last: Bool = false, value: String? = nil, @ViewBuilder lead: () -> Lead
     ) {
         self.init(
@@ -395,7 +355,7 @@ public extension PanelRow where Trail == EmptyView {
 
 public extension PanelRow where Lead == EmptyView, Trail == EmptyView {
     init(
-        _ title: String, titleColor: Color = FSColor.strong, sub: Text? = nil, meta: String? = nil, slim: Bool = false, last: Bool = false,
+        _ title: String, titleColor: Color = FSColor.ledgerInk1, sub: Text? = nil, meta: String? = nil, slim: Bool = false, last: Bool = false,
         chevron: Bool = false
     ) {
         self.init(
@@ -408,7 +368,7 @@ public extension PanelRow where Lead == EmptyView, Trail == EmptyView {
 public extension Text {
     /// A row's line ending in its gold link (`None in your bags · Auction house`).
     static func line(_ sub: String?, link: String, size: CGFloat = 13) -> Text {
-        let tail = Text(link).font(.custom(FSFont.bodySemibold, size: size, relativeTo: .footnote)).foregroundColor(FSColor.gold)
+        let tail = Text(link).font(.custom(FSFont.bodySemibold, size: size, relativeTo: .footnote)).foregroundColor(FSColor.ledgerMetalGilt)
         guard let sub, !sub.isEmpty else { return tail }
         return Text("\(sub) · \(tail)")
     }

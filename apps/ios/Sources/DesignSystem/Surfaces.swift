@@ -7,7 +7,7 @@ public struct Label12: View {
     private let text: String
     private let color: Color
 
-    public init(_ text: String, color: Color = FSColor.muted) {
+    public init(_ text: String, color: Color = FSColor.ledgerInk2) {
         self.text = text
         self.color = color
     }
@@ -23,7 +23,7 @@ public struct SectionTitle: View {
     private let text: String
     private let color: Color
 
-    public init(_ text: String, color: Color = FSColor.cream) {
+    public init(_ text: String, color: Color = FSColor.ledgerInk1) {
         self.text = text
         self.color = color
     }
@@ -77,23 +77,20 @@ public struct OfflineStrip: View {
             Text(text).font(ScaledType.meta)
             Spacer(minLength: 0)
         }
-        .foregroundStyle(FSColor.nav)
+        .foregroundStyle(FSColor.ledgerInk1)
         .padding(.horizontal, FSSpace.space4)
         .frame(minHeight: 36)
         .background(GameColors.offlineGround)
-        .overlay(alignment: .bottom) { FSColor.line.frame(height: 1) }
+        .overlay(alignment: .bottom) { FSColor.ledgerLineInset.frame(height: 1) }
         .accessibilityElement(children: .combine)
         .onAppear { AccessibilityNotification.Announcement(text).post() }
     }
 }
 
-/// The round-5 art (apps/shared/brand/art, tools/art/build_art.py), bundled as `art/`: the ground
-/// tile, the band behind the bars, Home's hero and the raid card's cave. Background only, never
-/// captioned (owner, 2026-11-09). Loaded once; a missing file draws the flat token colour instead.
+/// The painted art the ledger keeps (apps/shared/brand/art, bundled as `art/`): the raid plaque's
+/// cave, as the web's ui/Frame art="cave". Background only, never captioned (owner, 2026-11-09).
+/// Loaded once; a missing file draws the plate's flat face instead.
 public enum BrandArt {
-    public static let ground = load("ground")
-    public static let band = load("band")
-    public static let hero = load("hero")
     public static let cave = load("cave")
     /// The LX seal v4 (web/public/seal-400.png, bundled at the root): the medallion without a portrait.
     public static let seal = load("seal-400", type: "png", folder: nil)
@@ -104,162 +101,46 @@ public enum BrandArt {
     }
 }
 
-/// The screen ground (spec Mobile, round 5): the painted brown tile at 1:1 (1600 pt, the web's
-/// `GROUND_TILE_PX`) over the earth colour, edge to edge under the bars.
+/// The screen ground: the ledger canvas (`LedgerCanvas`), edge to edge under the bars.
 public struct ScreenGround: View {
     public init() {}
 
-    public var body: some View {
-        ZStack {
-            Theme.Palette.ground
-            if let tile = BrandArt.ground {
-                Image(uiImage: tile).resizable(resizingMode: .tile)
-            }
-        }
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
-    }
+    public var body: some View { LedgerCanvas() }
 }
 
-/// The painted art behind the bars, under its veil: the blue band (navy into teal cloud) on every
-/// tab but Home, the camp-road hero on Home. Stretched to cover, never tiled (spec round 5).
-public struct BandArt: View {
-    public enum Art: Sendable { case band, hero }
-
-    private let art: Art
-
-    public init(_ art: Art = .band) {
-        self.art = art
-    }
-
-    public var body: some View {
-        ZStack {
-            art == .band ? Theme.Palette.band : FSColor.night
-            if let image = art == .band ? BrandArt.band : BrandArt.hero {
-                Image(uiImage: image).resizable().scaledToFill()
-            }
-            art == .band ? FSColor.veilBand : FSColor.veilNight
-        }
-        .clipped()
-        .accessibilityHidden(true)
-    }
-}
-
-/// A panel's frame (spec round 5, "The frame"): none, the plain 1 pt cream line inset 6 pt, or the
-/// lead panel's ornate frame (the line plus the owner's corner filigree). Two or three framed
-/// panels a screen, one of them ornate.
+/// A panel's frame: the plain plate, the framed plate (the inner gilt rule) or the lead plate's
+/// ornate frame (pewter rim, rule and the four gilt corners). Two or three framed plates a screen,
+/// one of them ornate.
 public enum PanelFrame: Sendable { case none, plain, ornate }
 
-/// The art a lead panel may sit on: the cave behind the raid card, under its veil.
+/// The art a lead panel may sit on: the cave behind the raid card, under the hero veil.
 public enum PanelArt: Sendable { case cave }
 
-/// The round-5 panel (`.ui-surface`): their card brown-black, a black hairline inside the warm
-/// outer ring, the 10 pt radius; optionally framed, optionally on the cave art.
-struct Panel: ViewModifier {
-    static let frameInset: CGFloat = 6
-    static let cornerInset: CGFloat = 4
-    static let cornerSize: CGFloat = 44
-    static let cornerOpacity = 0.8
-
-    let frame: PanelFrame
-    let art: PanelArt?
-
-    func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: Theme.Radius.panel)
-        content
-            .environment(\.subInk, FSColor.muted)
-            .background { ground.clipShape(shape) }
-            .overlay { shape.strokeBorder(Color.black, lineWidth: FSStroke.hairline) }
-            .overlay {
-                // The warm ring outside the black hairline (`box-shadow: 0 0 0 1px`).
-                RoundedRectangle(cornerRadius: Theme.Radius.panel + FSStroke.hairline)
-                    .strokeBorder(FSColor.panelEdge, lineWidth: FSStroke.hairline)
-                    .padding(-FSStroke.hairline)
-            }
-            .overlay {
-                if frame != .none {
-                    RoundedRectangle(cornerRadius: Theme.Radius.panel - Self.cornerInset)
-                        .strokeBorder(FSColor.frameLine, lineWidth: FSStroke.hairline)
-                        .padding(Self.frameInset)
-                }
-            }
-            .overlay {
-                if frame == .ornate { FrameCorners() }
-            }
-    }
-
-    private var ground: some View {
-        ZStack {
-            FSColor.raised
-            if art == .cave, let cave = BrandArt.cave {
-                Image(uiImage: cave).resizable().scaledToFill()
-                FSColor.veilCave
-            }
-        }
-    }
-}
-
-/// The lead panel's four corner ornaments: the owner's filigree (design/assets/ornaments, the
-/// `frame-corner` vector in Brand.xcassets), cream at 80%, mirrored per corner. Decorative only.
-public struct FrameCorners: View {
-    public init() {}
-
-    public var body: some View {
-        ZStack {
-            corner(.topLeading, x: 1, y: 1)
-            corner(.topTrailing, x: -1, y: 1)
-            corner(.bottomTrailing, x: -1, y: -1)
-            corner(.bottomLeading, x: 1, y: -1)
-        }
-        .padding(Panel.cornerInset)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-
-    private func corner(_ alignment: Alignment, x: CGFloat, y: CGFloat) -> some View {
-        Image("frame-corner", bundle: .main)
-            .renderingMode(.template)
-            .resizable()
-            .frame(width: Panel.cornerSize, height: Panel.cornerSize)
-            .scaleEffect(x: x, y: y)
-            .foregroundStyle(FSColor.cream.opacity(Panel.cornerOpacity))
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
-    }
-}
-
-/// The band ground (`.surfaceBand`): the painted band under its veil, with the black bottom edge
-/// when `bottomLine` (the mock's `.band`). Home's hero bands (with the line) and the signed-out
-/// screens' full-bleed ground (without). `underTopEdge`: the art runs on under the status bar, for a
-/// head at the top of a screen with no navigation bar (signed out).
-struct SurfaceBand: ViewModifier {
-    let bottomLine: Bool
-    let underTopEdge: Bool
-
-    func body(content: Content) -> some View {
-        content
-            .background {
-                if underTopEdge { BandArt().ignoresSafeArea(edges: .top) } else { BandArt() }
-            }
-            .overlay(alignment: .bottom) {
-                if bottomLine { Color.black.frame(height: FSStroke.hairline) }
-            }
-    }
-}
-
 public extension View {
-    /// A round-5 panel, optionally framed and on the cave art.
-    func panel(frame: PanelFrame = .none, art: PanelArt? = nil) -> some View { modifier(Panel(frame: frame, art: art)) }
-    /// A featured card: the plain-framed panel.
-    func primaryCard() -> some View { panel(frame: .plain) }
-    /// A list card: the plain panel.
-    func quietCard() -> some View { panel() }
-    func surfaceBand(bottomLine: Bool = true, underTopEdge: Bool = false) -> some View {
-        modifier(SurfaceBand(bottomLine: bottomLine, underTopEdge: underTopEdge))
+    /// A ledger plate (`plate(_:art:)`): `.none` the plain tray, `.plain` framed, `.ornate` the lead plate.
+    func panel(frame: PanelFrame = .none, art: PanelArt? = nil) -> some View {
+        let level: PlateLevel = switch frame {
+        case .none: .plain
+        case .plain: .framed
+        case .ornate: .ornate
+        }
+        return plate(level, art: art == .cave ? .cave : nil)
     }
-    /// The screen's painted ground behind the content; lines on it take `mutedGround` (a panel restores `muted`).
-    func screenGround() -> some View { background { ScreenGround() }.environment(\.subInk, FSColor.mutedGround) }
-}
 
+    /// A featured card: the framed plate.
+    func primaryCard() -> some View { panel(frame: .plain) }
+    /// A list card: the plain plate.
+    func quietCard() -> some View { panel() }
+    /// A full-bleed head ground (signed out, the skeleton, the planner editor): the canvas.
+    func surfaceBand(bottomLine: Bool = false, underTopEdge: Bool = false) -> some View {
+        background {
+            if underTopEdge { LedgerCanvas().ignoresSafeArea(edges: .top) } else { LedgerCanvas() }
+        }
+    }
+
+    /// The screen's canvas behind the content; lines on it take `ink2`.
+    func screenGround() -> some View { background { ScreenGround() }.environment(\.subInk, FSColor.ledgerInk2) }
+}
 /// A list row's press: the 10% gold wash while held (spec §8).
 public struct RowPressStyle: ButtonStyle {
     public init() {}

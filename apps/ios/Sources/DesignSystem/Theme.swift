@@ -3,37 +3,28 @@ import SwiftUI
 import UIKit
 
 /// The app's semantic roles over the generated tokens (`FSColor`, `FSFont`, `FSType`, `FSSpace`,
-/// `FSRadius`; Shared/DesignTokens.swift, from design/tokens/tokens.json), in round 5's look
-/// (design/specs/2026-11-09-directions.md, Mobile): the painted brown ground under every screen,
-/// the painted blue band behind the bars, brown-black panels with the warm ring, the teal primary
-/// button. Views use `Theme`, never raw hex or sizes, so a token regeneration reaches every screen
-/// through this file.
+/// `FSRadius`; Shared/DesignTokens.swift, from design/tokens/tokens.json), in the dark ledger
+/// (design/mocks/apps/dark-ledger, native-assets.md): the canvas under every screen, the chrome
+/// leather of the bars, the plates, cream ink and gilt. Views use `Theme`, never raw hex or sizes, so
+/// a token regeneration reaches every screen through this file.
 public enum Theme {
     public enum Palette {
-        /// The deepest brown-black well: a screen that paints nothing of its own. The painted
-        /// ground is `ScreenGround` (`.screenGround()`), taken screen by screen as each tab lane
-        /// restyles it.
-        public static let background = FSColor.bg
-        public static let well = FSColor.bg
-        /// The earth under the ground tile.
-        public static let ground = FSColor.ground
-        /// A panel's brown-black (their card and footer).
-        public static let raised = FSColor.raised
-        public static let line = FSColor.line
-        public static let text = FSColor.text
-        public static let strong = FSColor.strong
-        public static let muted = FSColor.muted
-        /// Muted ink straight on the ground: white at .5 fails there (tokens `mutedGround`).
-        public static let mutedOnGround = FSColor.mutedGround
+        /// The canvas: a screen that paints nothing of its own (`LedgerCanvas` adds the top light).
+        public static let background = FSColor.ledgerSurfaceCanvas
+        /// The inset well: fields, meter tracks, icon backings.
+        public static let well = FSColor.ledgerSurfaceInset
+        /// A plate's face.
+        public static let raised = FSColor.ledgerSurfacePanel
+        public static let line = FSColor.ledgerLineInset
+        public static let text = FSColor.ledgerInk1
+        public static let strong = FSColor.ledgerInk1
+        public static let muted = FSColor.ledgerInk2
         /// Titles: the cream display ink.
-        public static let title = FSColor.cream
-        /// Links and the accent: their gold.
-        public static let accent = FSColor.gold
-        /// The bars: the band under the navigation bar, the tab bar's ground.
-        public static let band = FSColor.band
-        public static let bar = FSColor.navBar
-        public static let tabSelected = FSColor.tabOn
-        public static let tabUnselected = FSColor.tabOff
+        public static let title = FSColor.ledgerInk1
+        /// Links, bar tools and the selected state: gilt.
+        public static let accent = FSColor.ledgerMetalGilt
+        /// The chrome leather's flat colour, under the tile.
+        public static let chrome = FSColor.ledgerSurfaceChrome
     }
 
     /// Open Sans for body, labels and figures; Marcellus for titles (apps/shared/fonts, UIAppFonts).
