@@ -7,6 +7,7 @@
   import type { GuildRaidCoverRow } from '../../../lib/guild/api';
   import { coverIconUrl, coverThinnestFirst } from '../../../lib/guild/cover-view';
   import { coverGridRows } from '../../../lib/guild/overview-role-view';
+  import { raidCopy } from '../../../lib/guild/raid-copy';
   import SpellIcon from '../../ui/SpellIcon.svelte';
   import Button from '../../ui/Button.svelte';
   import Grid from '../../ui/Grid.svelte';
@@ -32,7 +33,7 @@
   {/snippet}
   <Grid
     caption="Buff and debuff cover against signed-up raiders"
-    columns={['Need', 'In']}
+    columns={['Need', raidCopy.segments.in]}
     {rows}
     edge
     testid="guild-cover"

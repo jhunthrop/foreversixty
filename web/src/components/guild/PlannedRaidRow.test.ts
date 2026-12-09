@@ -42,14 +42,14 @@ describe('PlannedRaidRow', () => {
   it('draws the desktop cells in order, the guild clock first and the viewer’s own under it', () => {
     const cells = desktop(html());
     expect(cells).toBe(
-      "Thu 10 Dec Onyxia's Lair Thursday 10 December, 8 pm CST 9 pm EST your time in 2 days, 8 hours 23/40 3 tanks · 7 healers · 7 melee · 6 ranged · 2 late In · DPS ›",
+      "Thu 10 Dec Onyxia's Lair Thursday 10 December, 8 pm CST 9 pm EST your time in 2 days, 8 hours 23/40 3 tanks · 7 healers · 7 melee · 6 ranged · 2 late Going · DPS ›",
     );
   });
 
   it('runs the phone stack as four lines beside the date block, the breakdown on its own', () => {
     const markup = html();
     expect(phone(markup)).toBe(
-      "Thu 10 Dec Onyxia's Lair In · DPS Thursday 10 December, 8 pm CST · 9 pm EST your time · in 2 days, 8 hours 23/40 3 tanks · 7 healers · 7 melee · 6 ranged · 2 late",
+      "Thu 10 Dec Onyxia's Lair Going · DPS Thursday 10 December, 8 pm CST · 9 pm EST your time · in 2 days, 8 hours 23/40 3 tanks · 7 healers · 7 melee · 6 ranged · 2 late",
     );
     const breakdown = between(markup, 'planned-raid-7-phone-breakdown', '__end__');
     expect(markup).toMatch(
@@ -101,8 +101,8 @@ describe('PlannedRaidRow', () => {
 
   it('shows a cancelled row with Cancelled alone, its countdown and bar muted', () => {
     const cancelled = html(plannedRaid({ status: 'cancelled' }));
-    expect(desktop(cancelled)).not.toContain('In · DPS');
-    expect(phone(cancelled)).not.toContain('In · DPS');
+    expect(desktop(cancelled)).not.toContain('Going · DPS');
+    expect(phone(cancelled)).not.toContain('Going · DPS');
     expect(phone(cancelled)).toContain('Cancelled');
     expect(cancelled).not.toMatch(/text-gold">/);
     expect(cancelled).toMatch(/text-muted">in 2 days/);
@@ -112,10 +112,10 @@ describe('PlannedRaidRow', () => {
 
   it('puts the status chip before the viewer chip on desktop, and one chip on phone', () => {
     const locked = html(plannedRaid({ status: 'locked' }));
-    expect(desktop(locked).indexOf('Locked')).toBeLessThan(desktop(locked).indexOf('In · DPS'));
+    expect(desktop(locked).indexOf('Locked')).toBeLessThan(desktop(locked).indexOf('Going · DPS'));
     expect(phone(locked)).toContain('Locked');
-    expect(phone(locked)).not.toContain('In · DPS');
-    expect(phone(html())).toContain('In · DPS');
+    expect(phone(locked)).not.toContain('Going · DPS');
+    expect(phone(html())).toContain('Going · DPS');
   });
 
   it('mutes the countdown once the raid has started or ended', () => {

@@ -400,7 +400,7 @@ test.describe('a member (R-A1, R-A3)', () => {
   test('sees Your night and none of the officer rows but their own', async ({ page }) => {
     await openRaid(page, { viewer: 'member', nights: DONE });
     await expect(page.getByTestId('raid-your-night-sentence')).toHaveText(
-      'Signed In as DPS. Present from the first pull, 4 of 4 pulls.',
+      'Answered Going as DPS. Present from the first pull, 4 of 4 pulls.',
     );
     await expect(page.getByTestId('raid-your-night-facts')).toContainText('0 deaths');
     await expect(page.getByTestId('raid-your-night-facts')).toContainText('up 16');
@@ -420,7 +420,7 @@ test.describe('a member (R-A1, R-A3)', () => {
   test('the no-show sentence renders and no text node says no-show', async ({ page }) => {
     await openRaid(page, { viewer: 'member', nights: memberNoShow() });
     await expect(page.getByTestId('raid-your-night-sentence')).toHaveText(
-      'Signed In as DPS. You are not in this log. If you were there under another name, tell an officer.',
+      'Answered Going as DPS. You are not in this log. If you were there under another name, tell an officer.',
     );
     expect(await noShowTexts(page)).toEqual([]);
     // Not in the log: no deaths and no DPS fact (UX 5, WP 2).

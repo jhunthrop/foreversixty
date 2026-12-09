@@ -129,7 +129,7 @@ test.describe('a member signs up (§9, R3)', () => {
     const segments = page.getByTestId('guild-raid-line-segments');
     // The alt is In, so the sentence names it and the segments show and act on it (spec 3.4).
     await expect(sentence).toHaveText(
-      `Thursday 8 pm CST, you are In on ${MEMBER_ALT} as DPS, 14 of 40 signed up.`,
+      `Thursday 8 pm CST, you are Going on ${MEMBER_ALT} as DPS, 14 of 40 signed up.`,
     );
     await expect(segments).toHaveAttribute('aria-label', `${MEMBER_ALT}'s sign-up`);
     await expect(page.getByTestId('guild-raid-line-segments-in')).toHaveAttribute('aria-checked', 'true');
@@ -477,7 +477,7 @@ test('a cancelled raid keeps its row on the Raids tab with the Cancelled chip', 
   ).toHaveCount(0);
   await expect(
     page.locator(`[data-testid^="planned-raid-${ONYXIA_ID}-"][data-testid$="-viewer-chip"]:visible`),
-  ).toHaveText('In · DPS');
+  ).toHaveText('Going · DPS');
 });
 
 const BOT_CHANNEL = { discordConnected: true, postDefault: true, channelName: 'raid-signups' } as const;

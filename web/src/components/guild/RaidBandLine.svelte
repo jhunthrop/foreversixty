@@ -130,7 +130,7 @@
     return bandLineParts({
       when,
       state: shown?.state ?? null,
-      // A guild event counts no roles: `you are In`, never `In as DPS` (guild round 3).
+      // A guild event counts no roles: `you are Going`, never `Going as DPS` (guild round 3).
       role: kindCountsRoles(kindOf(nextRaid)) ? shown?.role : undefined,
       characterName: named ? ownCharacters.find((c) => c.character_key === shown.key)?.name : undefined,
       n: nextRaid.counts.in + nextRaid.counts.late,

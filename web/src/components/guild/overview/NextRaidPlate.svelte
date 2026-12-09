@@ -7,6 +7,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { GuildRaidView, NextRaidView } from '../../../lib/guild/api';
+  import { raidCopy } from '../../../lib/guild/raid-copy';
   import Figure from '../../ui/Figure.svelte';
   import Section from '../../ui/Section.svelte';
   import NextRaidRow from './NextRaidRow.svelte';
@@ -41,11 +42,11 @@
   {#if you}<div data-testid="guild-next-raid-you">{@render you()}</div>{/if}
   {#if officer && raid !== null}
     <div class="flex flex-wrap gap-x-8 gap-y-3 pt-3" data-testid="guild-next-raid-figures">
-      <Figure value={String(raid.counts.in)} label="In" tone="kill" />
-      <Figure value={String(raid.counts.late)} label="Late" tone="gold" />
-      <Figure value={String(raid.counts.bench)} label="Bench" />
+      <Figure value={String(raid.counts.in)} label={raidCopy.segments.in} tone="kill" />
+      <Figure value={String(raid.counts.late)} label={raidCopy.segments.late} tone="gold" />
+      <Figure value={String(raid.counts.bench)} label={raidCopy.segments.bench} />
       {#if (raid.counts.maybe ?? 0) > 0}
-        <Figure value={String(raid.counts.maybe)} label="Maybe" />
+        <Figure value={String(raid.counts.maybe)} label={raidCopy.segments.maybe} />
       {/if}
       <Figure
         value={String(raid.not_signed_raiders?.length ?? raid.not_signed.length)}

@@ -11,21 +11,21 @@ const asRole = (role: string | null): string => (role === null ? '' : ` as ${rol
 
 export const yourNightText = {
   present: (state: string, role: string | null, n: number, total: number): string =>
-    `Signed ${state}${asRole(role)}. Present from the first pull, ${pulls(n, total)}.`,
+    `Answered ${state}${asRole(role)}. Present from the first pull, ${pulls(n, total)}.`,
   late: (state: string, role: string | null, minutes: number, n: number, total: number): string =>
-    `Signed ${state}${asRole(role)}. First seen ${minutes} min after the first pull, ${pulls(n, total)}.`,
+    `Answered ${state}${asRole(role)}. First seen ${minutes} min after the first pull, ${pulls(n, total)}.`,
   /** A late row whose first-seen offset is unknown: the late sentence without the minutes. */
   lateUnknown: (state: string, role: string | null, n: number, total: number): string =>
-    `Signed ${state}${asRole(role)}, ${pulls(n, total)}.`,
+    `Answered ${state}${asRole(role)}, ${pulls(n, total)}.`,
   cameAs: (state: string, name: string, alt: string, n: number, total: number): string =>
-    `Signed ${state} on ${name}; came as ${alt}, ${pulls(n, total)}.`,
+    `Answered ${state} on ${name}; came as ${alt}, ${pulls(n, total)}.`,
   notInLog: (state: string, role: string | null): string =>
-    `Signed ${state}${asRole(role)}. You are not in this log. If you were there under another name, tell an officer.`,
+    `Answered ${state}${asRole(role)}. You are not in this log. If you were there under another name, tell an officer.`,
   unsigned: (n: number, total: number): string => `Not signed up. In the log for ${pulls(n, total)}.`,
   joined: (state: string, n: number, total: number): string =>
-    `Signed ${state}. Joined for ${pulls(n, total)}.`,
+    `Answered ${state}. Joined for ${pulls(n, total)}.`,
   /** A bench or out character who did not come: the spec writes no sentence for it. */
-  stayedOut: (state: string): string => `Signed ${state}.`,
+  stayedOut: (state: string): string => `Answered ${state}.`,
 } as const;
 
 export const discordText = {

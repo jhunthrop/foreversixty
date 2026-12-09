@@ -3,7 +3,13 @@
 // (2026-11-05-guild-raid-comp.md 7), in one module: constants where the words are fixed, functions
 // where the data fills them. No number is typed into prose; raid-copy.test.ts reads the spec tables
 // themselves, so a drift in either file fails.
-import { sharedRaidAnswerMaybe } from '../copy/shared/raid.generated';
+import {
+  sharedRaidAnswerBench,
+  sharedRaidAnswerCant,
+  sharedRaidAnswerGoing,
+  sharedRaidAnswerLate,
+  sharedRaidAnswerMaybe,
+} from '../copy/shared/raid.generated';
 import type {
   GuildRaidGroup,
   GuildRaidRole,
@@ -58,19 +64,19 @@ export const raidCopy = {
     healers: 'Healers',
     melee: 'Melee',
     ranged: 'Ranged',
-    late: 'Late',
-    bench: 'Bench',
+    late: sharedRaidAnswerLate,
+    bench: sharedRaidAnswerBench,
     maybe: sharedRaidAnswerMaybe,
-    out: 'Out',
+    out: sharedRaidAnswerCant,
     notSigned: 'Not signed up',
   },
-  /** The five answers; Maybe in the shared copy's words (apps/shared/copy). */
+  /** The five answers, in the shared copy's words every surface shows (apps/shared/copy). */
   segments: {
-    in: 'In',
-    late: 'Late',
-    bench: 'Bench',
+    in: sharedRaidAnswerGoing,
+    late: sharedRaidAnswerLate,
+    bench: sharedRaidAnswerBench,
     maybe: sharedRaidAnswerMaybe,
-    out: 'Out',
+    out: sharedRaidAnswerCant,
   } satisfies Record<GuildSignupState, string>,
   roleLabels: { tank: 'Tank', healer: 'Healer', dps: 'DPS' } satisfies Record<GuildRaidRole, string>,
   /** Beside a sign-up control: the role the answer carries ("as DPS"). */
@@ -462,13 +468,13 @@ export interface BandLineArgs {
   size: number | null;
 }
 
-/** The clause around its state word: `you are ` / `In` / ` as DPS`; no word while unsigned. The
+/** The clause around its state word: `you are ` / `Going` / ` as DPS`; no word while unsigned. The
  *  Overview's own row reads it alone, after the character's spec and level. */
 export function bandClause({ state, role, characterName }: BandLineArgs): BandLineParts {
   if (state === null) return { head: 'you have not signed up yet', word: '', tail: '' };
   const word = SIGNED_UP_STATE_WORDS[state];
   if (state === 'bench') return { head: 'you are on the ', word, tail: '' };
-  if (state === 'out') return { head: 'you are ', word, tail: '' };
+  if (state === 'out') return { head: 'you answered ', word, tail: '' };
   const on = characterName === undefined ? '' : ` on ${characterName}`;
   const as = role === undefined ? '' : ` as ${raidCopy.roleLabels[role]}`;
   return { head: 'you are ', word, tail: `${on}${as}` };
@@ -490,7 +496,7 @@ export function bandLineParts(args: BandLineArgs): BandLineParts {
   return { head: `${args.when}, ${clause.head}`, word: clause.word, tail: `${clause.tail}${count}` };
 }
 
-/** The guild band's raid sentence: `Tonight 8 pm, you are In as DPS, 23 of 40 signed up.` */
+/** The guild band's raid sentence: `Tonight 8 pm, you are Going as DPS, 23 of 40 signed up.` */
 export function bandLine(args: BandLineArgs): string {
   const { head, word, tail } = bandLineParts(args);
   return `${head}${word}${tail}`;

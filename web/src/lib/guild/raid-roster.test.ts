@@ -110,7 +110,7 @@ describe('one row per account (raids spec 3.7)', () => {
         ROOTBOUND,
         { ...ROOTBOUND, name: 'Brew', class: 'mage', spec_key: 'mage-fire', state: 'out' },
       ]),
-    ).toBe('Also: Rootbound (Restoration Druid, Bench); Brew (Fire Mage, Out)');
+    ).toBe("Also: Rootbound (Restoration Druid, Bench); Brew (Fire Mage, Can't)");
     expect(alsoLine([])).toBeNull();
     const groups = rosterGroups(plannedRaid({ signups: [QUILL, signup('Bolt')], not_signed: [] }));
     expect(groups.late.map((row) => [row.name, row.also])).toEqual([

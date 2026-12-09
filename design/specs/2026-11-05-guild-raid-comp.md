@@ -173,7 +173,7 @@ Touch and keyboard: the spec select is a native select (phone picker, arrow keys
 | Spec select face below 768 | `{Spec}` (`Restoration`, `Beast Mastery`); the list keeps `{Spec} · {Role}` |
 | Strip, not the roster row | `Officers see {Name} ({State}).` (`Officers see Quillfeather (Late).`), muted, in the row's status line when the character answered but is not its account's roster row (raids spec §3.7) |
 | Roster Also line | `Also: {Name} ({Spec} {Class}, {State})`, several joined by `; ` (`Also: Rootbound (Restoration Druid, Bench)`) (amended 2026-11-05, guild round 3) |
-| Roster heads | `Tanks`, `Healers`, `Melee`, `Ranged`, `Late`, `Bench`, `Out`, `Not signed up` |
+| Roster heads | `Tanks`, `Healers`, `Melee`, `Ranged`, `Late`, `Bench`, `Can't`, `Not signed up` |
 | Empty groups | `No tanks yet.`, `No healers yet.`, `No melee yet.`, `No ranged yet.` |
 | Late row sub-line | `{Spec} {Class} · {Role}` |
 | Count clauses | `{n} tank`/`tanks`, `{n} healer`/`healers`, `{n} melee`, `{n} ranged`, `{n} late`; with tank or healer late players `{n} late ({t} tank, {h} healer)`, a single part alone without its number when it is all of them (`1 late (healer)`). On the page each clause is glued with no-break spaces, so the line wraps only between clauses (amended 2026-11-05, guild round 2 fix); the copied list keeps plain spaces |

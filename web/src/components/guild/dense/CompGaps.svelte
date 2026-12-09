@@ -5,6 +5,7 @@
   import type { GuildRaidView } from '../../../lib/guild/api';
   import { compGaps, type CompGapRow } from '../../../lib/guild/dense/week-board';
   import { GROUP_WORD } from '../../../lib/guild/dense/roster-board';
+  import { raidCopy } from '../../../lib/guild/raid-copy';
   import Section from '../../ui/Section.svelte';
   import StatRow from '../../ui/StatRow.svelte';
   import StatTable from '../../ui/StatTable.svelte';
@@ -14,8 +15,8 @@
   const columns = [
     { id: 'gap', label: 'Gap' },
     { id: 'need', label: 'Need' },
-    { id: 'in', label: 'In' },
-    { id: 'late', label: 'Late' },
+    { id: 'in', label: raidCopy.segments.in },
+    { id: 'late', label: raidCopy.segments.late },
   ];
   const rows = $derived(compGaps(raid));
 

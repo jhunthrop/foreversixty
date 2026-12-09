@@ -8,28 +8,30 @@ const sentence = (index: number, fill: Record<string, string>): string =>
 
 describe('yourNightText, verbatim from spec 6.1', () => {
   it('writes every sentence of the spec row', () => {
-    expect(yourNightText.present('In', 'DPS', 11, 11)).toBe(
-      sentence(0, { State: 'In', Role: 'DPS', n: '11', t: '11' }),
+    expect(yourNightText.present('Going', 'DPS', 11, 11)).toBe(
+      sentence(0, { State: 'Going', Role: 'DPS', n: '11', t: '11' }),
     );
     expect(yourNightText.late('Late', 'Healer', 22, 9, 11)).toBe(
       sentence(1, { State: 'Late', Role: 'Healer', m: '22', n: '9', t: '11' }),
     );
-    expect(yourNightText.cameAs('In', 'Pyrewisp', 'Grimtotem', 8, 11)).toBe(
+    expect(yourNightText.cameAs('Going', 'Pyrewisp', 'Grimtotem', 8, 11)).toBe(
       sentence(2, { Name: 'Pyrewisp', Alt: 'Grimtotem', n: '8', t: '11' }),
     );
-    expect(yourNightText.notInLog('In', 'DPS')).toBe(sentence(3, { Role: 'DPS' }));
+    expect(yourNightText.notInLog('Going', 'DPS')).toBe(sentence(3, { Role: 'DPS' }));
     expect(yourNightText.unsigned(4, 11)).toBe(sentence(4, { n: '4', t: '11' }));
     expect(yourNightText.joined('Bench', 6, 11)).toBe(sentence(5, { n: '6', t: '11' }));
   });
 
   it('drops the role clause when there is no role', () => {
-    expect(yourNightText.present('In', null, 1, 2)).toBe(
-      'Signed In. Present from the first pull, 1 of 2 pulls.',
+    expect(yourNightText.present('Going', null, 1, 2)).toBe(
+      'Answered Going. Present from the first pull, 1 of 2 pulls.',
     );
   });
 
   it('degrades the late sentence when the first-seen minutes are unknown', () => {
-    expect(yourNightText.lateUnknown('Late', 'Healer', 9, 11)).toBe('Signed Late as Healer, 9 of 11 pulls.');
+    expect(yourNightText.lateUnknown('Late', 'Healer', 9, 11)).toBe(
+      'Answered Late as Healer, 9 of 11 pulls.',
+    );
   });
 
   it('labels the overflow line', () => {

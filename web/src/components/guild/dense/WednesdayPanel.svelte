@@ -18,6 +18,7 @@
   import { GROUP_WORD } from '../../../lib/guild/dense/roster-board';
   import { clock, viewerLocale } from '../../../lib/dates';
   import { withRetry } from '../../../lib/ui/copy';
+  import { raidCopy } from '../../../lib/guild/raid-copy';
   import Button from '../../ui/Button.svelte';
   import CharacterName from '../../ui/CharacterName.svelte';
   import Figure from '../../ui/Figure.svelte';
@@ -51,8 +52,8 @@
   const columns = [
     { id: 'gap', label: 'Gap' },
     { id: 'need', label: 'Need' },
-    { id: 'in', label: 'In' },
-    { id: 'late', label: 'Late' },
+    { id: 'in', label: raidCopy.segments.in },
+    { id: 'late', label: raidCopy.segments.late },
   ] as const;
 
   let pingedAt = $state<Date | null>(null);
@@ -125,10 +126,10 @@
 >
   <div class="px-5"><NextRaidRow {next} durationMinutes={raid.duration_minutes} {viewerTz} {now} /></div>
   <div class="flex flex-wrap gap-x-8 gap-y-3 px-5 pt-3 pb-2" data-testid="guild-week-figures">
-    <Figure value={String(raid.counts.in)} label="In" tone="kill" />
-    <Figure value={String(raid.counts.late)} label="Late" tone="gold" />
-    <Figure value={String(raid.counts.bench)} label="Bench" />
-    <Figure value={String(raid.counts.out)} label="Out" />
+    <Figure value={String(raid.counts.in)} label={raidCopy.segments.in} tone="kill" />
+    <Figure value={String(raid.counts.late)} label={raidCopy.segments.late} tone="gold" />
+    <Figure value={String(raid.counts.bench)} label={raidCopy.segments.bench} />
+    <Figure value={String(raid.counts.out)} label={raidCopy.segments.out} />
     <Figure value={String(notAnswered)} label="Not answered" tone="wipe" />
     {#if ready !== null}<Figure value={`${ready.ready}/${ready.coming}`} label="Ready" />{/if}
   </div>

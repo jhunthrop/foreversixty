@@ -95,7 +95,7 @@ describe('yourNightSentence', () => {
     specString(SPEC, HEADING, 'Your night sentences', index, fill);
 
   it('reads each case of spec 6.1, through the spec table', () => {
-    expect(yourNightSentence(row())).toBe(sentence(0, { State: 'In', Role: 'DPS', n: '11', t: '11' }));
+    expect(yourNightSentence(row())).toBe(sentence(0, { State: 'Going', Role: 'DPS', n: '11', t: '11' }));
     expect(
       yourNightSentence(
         row({ outcome: 'late', signed: 'late', role: 'healer', first_seen_offset_s: 1320, pulls_present: 9 }),
@@ -117,13 +117,13 @@ describe('yourNightSentence', () => {
 
   it('falls back to the spec role, and drops the role clause when none is known', () => {
     expect(yourNightSentence(row({ role: null, spec: 'Fury' }))).toContain(' as DPS.');
-    expect(yourNightSentence(row({ role: null, spec: 'Unknown' }))).toMatch(/^Signed In\. Present/);
+    expect(yourNightSentence(row({ role: null, spec: 'Unknown' }))).toMatch(/^Answered Going\. Present/);
   });
 
   it('says when a raider signed Late came, though they count as present', () => {
     const came = row({ signed: 'late', outcome: 'present', first_seen_offset_s: 540, pulls_present: 11 });
     expect(yourNightSentence(came)).toBe(
-      'Signed Late as DPS. First seen 9 min after the first pull, 11 of 11 pulls.',
+      'Answered Late as DPS. First seen 9 min after the first pull, 11 of 11 pulls.',
     );
     const onTime = row({ signed: 'late', outcome: 'present', first_seen_offset_s: 0 });
     expect(yourNightSentence(onTime)).toContain('Present from the first pull');
@@ -131,7 +131,7 @@ describe('yourNightSentence', () => {
 
   it('reads a late row with no offset without the minutes', () => {
     const late = row({ outcome: 'late', signed: 'late', first_seen_offset_s: null, pulls_present: 3 });
-    expect(yourNightSentence(late)).toBe('Signed Late as DPS, 3 of 11 pulls.');
+    expect(yourNightSentence(late)).toBe('Answered Late as DPS, 3 of 11 pulls.');
   });
 
   it('never prints the word no-show', () => {

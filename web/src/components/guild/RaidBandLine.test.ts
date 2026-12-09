@@ -80,10 +80,10 @@ function text(markup: string, testid: string): string {
 
 describe('RaidBandLine sentence', () => {
   it.each([
-    ['in', 'tank', 'Thursday 8 pm CST, you are In as Tank, 23 of 40 signed up.', 'In'],
+    ['in', 'tank', 'Thursday 8 pm CST, you are Going as Tank, 23 of 40 signed up.', 'Going'],
     ['late', 'healer', 'Thursday 8 pm CST, you are Late as Healer, 23 of 40 signed up.', 'Late'],
     ['bench', 'dps', 'Thursday 8 pm CST, you are on the Bench, 23 of 40 signed up.', 'Bench'],
-    ['out', 'dps', 'Thursday 8 pm CST, you are Out, 23 of 40 signed up.', 'Out'],
+    ['out', 'dps', "Thursday 8 pm CST, you answered Can't, 23 of 40 signed up.", "Can't"],
   ] as const)('%s reads the spec sentence with the state word strong', (state, role, sentence, word) => {
     const body = html({ nextRaid: raid({ own: { character_key: KEY, state, role } }) });
     expect(text(body, 'guild-raid-line-sentence')).toBe(sentence);
@@ -111,7 +111,7 @@ describe('RaidBandLine sentence', () => {
       ],
     });
     expect(text(body, 'guild-raid-line-sentence')).toBe(
-      'Thursday 8 pm CST, you are In on Sunderfel as Healer, 23 of 40 signed up.',
+      'Thursday 8 pm CST, you are Going on Sunderfel as Healer, 23 of 40 signed up.',
     );
   });
 
@@ -310,10 +310,12 @@ describe('nextRaidAfterRefusal', () => {
     expect(nextRaidAfterRefusal(raid(), new Error('down'))).toBeUndefined();
   });
 
-  it('says no role on a guild event: `you are In`, never `In as Tank` (guild round 3)', () => {
+  it('says no role on a guild event: `you are Going`, never `Going as Tank` (guild round 3)', () => {
     const body = html({
       nextRaid: raid({ zone_kind: 'event', own: { character_key: KEY, state: 'in', role: 'tank' } }),
     });
-    expect(text(body, 'guild-raid-line-sentence')).toBe('Thursday 8 pm CST, you are In, 23 of 40 signed up.');
+    expect(text(body, 'guild-raid-line-sentence')).toBe(
+      'Thursday 8 pm CST, you are Going, 23 of 40 signed up.',
+    );
   });
 });

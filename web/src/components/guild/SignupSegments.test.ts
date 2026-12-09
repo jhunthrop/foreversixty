@@ -35,7 +35,7 @@ describe('SignupSegments', () => {
     expect(markup).toContain('role="radiogroup"');
     expect(markup).toContain('aria-label="Kraggor\'s sign-up"');
     const labels = [...markup.matchAll(/<button[^>]*>\s*([^<]+?)\s*<\/button>/g)].map((m) => m[1]);
-    expect(labels).toEqual(['In', 'Late', 'Bench', 'Maybe', 'Out']);
+    expect(labels).toEqual(['Going', 'Late', 'Bench', 'Maybe', "Can't"]);
     for (const state of STATES) expect(segment(markup, state)).toContain('role="radio"');
   });
 

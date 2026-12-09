@@ -100,7 +100,7 @@ describe('plannerGroups', () => {
 
   it('Status: In, Late, Bench, Out, empty ones left out, role then class then name', () => {
     const groups = plannerGroups(RAID, 'status');
-    expect(groups.map((g) => g.label)).toEqual(['In', 'Late', 'Bench', 'Out']);
+    expect(groups.map((g) => g.label)).toEqual(['Going', 'Late', 'Bench', "Can't"]);
     expect(names(groups[0].rows)).toEqual(['Thornwicke', 'Ironbrand', 'Frostquill']);
     expect(plannerGroups(plannedRaid({ signups: [SIGNUPS[0]] }), 'status').map((g) => g.id)).toEqual(['in']);
   });
@@ -125,7 +125,7 @@ describe('row words', () => {
   });
 
   it('tags each state in its tone, and the raid status', () => {
-    expect(stateTag('in')).toEqual({ text: 'In', tone: 'success' });
+    expect(stateTag('in')).toEqual({ text: 'Going', tone: 'success' });
     expect(stateTag('late').tone).toBe('warn');
     expect(stateTag('bench').tone).toBe('muted');
     expect(plannerStatusTag('cancelled')).toEqual({ text: 'Cancelled', tone: 'danger' });

@@ -7,6 +7,7 @@
   import type { GuildRaidView } from '../../../lib/guild/api';
   import type { GuildCompTarget } from '../../../lib/guild/overview-api';
   import { compGridRows } from '../../../lib/guild/overview-role-view';
+  import { raidCopy } from '../../../lib/guild/raid-copy';
   import Grid from '../../ui/Grid.svelte';
   import Section from '../../ui/Section.svelte';
 
@@ -35,7 +36,7 @@
 >
   <Grid
     caption="Comp against the target"
-    columns={['Need', 'In', 'Short']}
+    columns={['Need', raidCopy.segments.in, 'Short']}
     rows={compGridRows(raid.counts, target)}
     edge
     testid="guild-comp-grid"

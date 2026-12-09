@@ -40,7 +40,7 @@ describe('RaidChip status', () => {
 
 describe('RaidChip viewer', () => {
   it('reads In and Late with the role, on the kill recipe', () => {
-    expect(chip({ kind: 'viewer', state: 'in', role: 'dps' })).toMatchObject({ text: 'In · DPS' });
+    expect(chip({ kind: 'viewer', state: 'in', role: 'dps' })).toMatchObject({ text: 'Going · DPS' });
     expect(chip({ kind: 'viewer', state: 'late', role: 'healer' }).text).toBe('Late · Healer');
     expect(chip({ kind: 'viewer', state: 'in', role: 'tank' }).tag).toContain(KILL);
   });
@@ -49,7 +49,7 @@ describe('RaidChip viewer', () => {
     const bench = chip({ kind: 'viewer', state: 'bench', role: 'dps' });
     expect(bench.text).toBe('Bench');
     expect(bench.tag).toContain('data-tone="muted"');
-    expect(chip({ kind: 'viewer', state: 'out', role: 'dps' }).text).toBe('Out');
+    expect(chip({ kind: 'viewer', state: 'out', role: 'dps' }).text).toBe("Can't");
   });
 
   it('reads Not signed up in gold while unsigned', () => {
@@ -59,7 +59,7 @@ describe('RaidChip viewer', () => {
   });
 
   it('reads In alone on a guild event, which counts no roles (guild round 3)', () => {
-    expect(chip({ kind: 'viewer', state: 'in', role: null }).text).toBe('In');
+    expect(chip({ kind: 'viewer', state: 'in', role: null }).text).toBe('Going');
     expect(chip({ kind: 'viewer', state: 'late', role: null }).text).toBe('Late');
   });
 });

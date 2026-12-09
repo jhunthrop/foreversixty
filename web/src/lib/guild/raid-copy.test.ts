@@ -386,7 +386,7 @@ describe('bandLine', () => {
       'Tonight 8 pm, you are on the Bench, 23 of 40 signed up.',
     );
     expect(bandLine({ ...base, state: 'out', role: 'tank' })).toBe(
-      'Tonight 8 pm, you are Out, 23 of 40 signed up.',
+      "Tonight 8 pm, you answered Can't, 23 of 40 signed up.",
     );
   });
 
@@ -408,15 +408,15 @@ describe('bandLine', () => {
 
   it('drops the size when unknown', () => {
     expect(bandLine({ ...base, size: null, state: 'in', role: 'healer' })).toBe(
-      'Tonight 8 pm, you are In as Healer, 23 signed up.',
+      'Tonight 8 pm, you are Going as Healer, 23 signed up.',
     );
   });
 
   it('names the character when the account has more than one', () => {
     expect(bandLine({ ...base, state: 'in', role: 'dps', characterName: 'Lightbrand' })).toBe(
-      'Tonight 8 pm, you are In on Lightbrand as DPS, 23 of 40 signed up.',
+      'Tonight 8 pm, you are Going on Lightbrand as DPS, 23 of 40 signed up.',
     );
-    expect(specCell(SPEC, HEADING, 'Band line')[7]).toBe('you are In on {Name} as {Role}');
+    expect(specCell(SPEC, HEADING, 'Band line')[7]).toBe('you are Going on {Name} as {Role}');
   });
 });
 
@@ -426,7 +426,7 @@ describe('bandLineParts', () => {
   it('splits the sentence around its state word', () => {
     expect(bandLineParts({ ...base, state: 'in', role: 'dps' })).toEqual({
       head: 'Tonight 8 pm, you are ',
-      word: 'In',
+      word: 'Going',
       tail: ' as DPS, 23 of 40 signed up.',
     });
     expect(bandLineParts({ ...base, state: 'bench', role: 'dps' })).toEqual({

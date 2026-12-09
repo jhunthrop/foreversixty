@@ -279,7 +279,7 @@ describe('signupListText (spec 4.2)', () => {
       'Ranged: Zulmara (Marksmanship Hunter)',
       'Late: Ysolde (Holy Priest)',
       'Bench: Pyrewisp (Frost Mage)',
-      'Out: Corvane (Rogue)',
+      "Can't: Corvane (Rogue)",
     ]);
   });
 
@@ -311,7 +311,7 @@ describe('signupListText (spec 4.2)', () => {
       const list = signupListText(EVENT, 'America/Chicago', 'en-US');
       expect(list).not.toContain('Classes:');
       expect(list).not.toMatch(/^(Tanks|Healers|Melee|Ranged):/m);
-      expect(list).toMatch(/^In: /m);
+      expect(list).toMatch(/^Going: /m);
     });
   });
 });
