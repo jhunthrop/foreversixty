@@ -1,0 +1,2534 @@
+{
+ "404": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "home": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "bis-landing": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "bis": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guides": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guides-class": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guides-spec": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "tiers": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "sim": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "sim-result": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "sim-gear": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "planner": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "rankings": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "logs": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "reports": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "report": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "character": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guild": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guild-roster": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guild-loot": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "account": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "setup": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "connect": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "login": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "support": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "characters": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "ratings": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "creators": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "app": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "changelog": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "legal": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "about": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "b": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "b-unavailable": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "report-damage-done": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "report-deaths": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "coach": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guild-raids": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guild-report": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ }
+}

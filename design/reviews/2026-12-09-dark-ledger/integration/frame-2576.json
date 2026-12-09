@@ -1,0 +1,107 @@
+{
+ "home": {
+  "2576": {
+   "page": {
+    "left": 296,
+    "right": 2576
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "body",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "footer",
+     "left": 440,
+     "right": 2432
+    }
+   ]
+  }
+ },
+ "bis": {
+  "2576": {
+   "page": {
+    "left": 296,
+    "right": 2576
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "body",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "ui-band",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "ui-cbar",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "ui-cbar",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "footer",
+     "left": 440,
+     "right": 2432
+    }
+   ]
+  }
+ },
+ "tiers": {
+  "2576": {
+   "page": {
+    "left": 296,
+    "right": 2576
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "body",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "ui-band",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "ui-cbar",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "ui-cbar",
+     "left": 440,
+     "right": 2432
+    },
+    {
+     "where": "footer",
+     "left": 440,
+     "right": 2432
+    }
+   ]
+  }
+ }
+}
