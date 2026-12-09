@@ -7,8 +7,8 @@ export const SITE_ALTERNATE_NAME = 'foreversixty.gg';
 export const GAME_NAME = 'World of Warcraft: Forever';
 /** The short game name every inner page title carries, so a search for the game finds us. */
 export const TITLE_GAME_TAG = 'WoW Forever';
-export const HOME_TITLE = `${SITE_NAME} · Play your class better in ${GAME_NAME}`;
-export const HOME_DESCRIPTION = `Best in slot gear, talent builds, a simulator, rankings and logs for ${GAME_NAME}. Play your class better.`;
+export const HOME_TITLE = `${SITE_NAME} · Best in slot, talents, sims and logs for ${GAME_NAME}`;
+export const HOME_DESCRIPTION = `Best in slot gear, talent builds, a simulator, rankings and logs for ${GAME_NAME}.`;
 
 /** Past this many characters a search result cuts the title off, so a long one sheds the brand. */
 export const TITLE_MAX_LENGTH = 60;

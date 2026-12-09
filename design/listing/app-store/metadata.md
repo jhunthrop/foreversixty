@@ -11,7 +11,7 @@ Forever Sixty
 
 ## Subtitle
 
-Play your class better
+BiS, talents, sims and raids
 
 ## Promotional text
 

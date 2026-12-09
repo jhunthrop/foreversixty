@@ -65,8 +65,8 @@ const CommonAgeHours = "{n} h ago"
 // CommonAgeDays is common.age.days: {n} d ago
 const CommonAgeDays = "{n} d ago"
 
-// SigninLine is signin.line: Play your class better.
-const SigninLine = "Play your class better."
+// SigninLine is signin.line: Pick your spec
+const SigninLine = "Pick your spec"
 
 // SigninBody is signin.body: Sign in and your characters arrive with their gear, talents and guild.
 const SigninBody = "Sign in and your characters arrive with their gear, talents and guild."

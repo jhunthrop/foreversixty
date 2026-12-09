@@ -80,7 +80,7 @@ enum Copy {
         format("common.age.days", n)
     }
 
-    /// Play your class better.
+    /// Pick your spec
     static var signinLine: String { text("signin.line") }
 
     /// Sign in and your characters arrive with their gear, talents and guild.
@@ -6469,7 +6469,7 @@ enum Copy {
     /// Refreshing from Battle.net
     static var sharedSelectorRefreshing: String { text("shared.selector.refreshing") }
 
-    /// Play your class better.
+    /// Pick your spec
     static var sharedHomeSignedOutTitle: String { text("shared.home.signedOutTitle") }
 
     /// Pick your class.

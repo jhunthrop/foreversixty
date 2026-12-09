@@ -63,3 +63,9 @@ describe('pageTitle', () => {
     expect(pageTitle('/about', 'About Forever Sixty')).toBe('About Forever Sixty · WoW Forever');
   });
 });
+
+describe('the home title (no slogan, tenet 14)', () => {
+  it('names what the site holds', () => {
+    expect(HOME_TITLE).toBe('Forever Sixty · Best in slot, talents, sims and logs for World of Warcraft: Forever');
+  });
+});

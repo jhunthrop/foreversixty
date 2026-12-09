@@ -11,7 +11,7 @@ struct ParityHelpersTests {
 
     private var screen: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Play your class better.")
+            Text("Pick your spec")
                 .frame(width: 361, height: 40, alignment: .leading)
                 .parityRegion(.headTitle)
             VStack(spacing: 0) {
@@ -59,6 +59,6 @@ struct ParityHelpersTests {
     }
 
     @Test func textReadsInOrder() {
-        #expect(ParityText.lines(of: screen, size: Self.size) == ["Play your class better.", "Warrior", "Hunter"])
+        #expect(ParityText.lines(of: screen, size: Self.size) == ["Pick your spec", "Warrior", "Hunter"])
     }
 }

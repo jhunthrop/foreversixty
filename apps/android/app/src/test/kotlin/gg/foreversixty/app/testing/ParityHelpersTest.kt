@@ -40,7 +40,7 @@ class ParityHelpersTest {
             density = LocalDensity.current.density
             CompositionLocalProvider(LocalParityRecorder provides recorder) {
                 Column(Modifier.parityContent().padding(start = 16.dp)) {
-                    Text("Play your class better.", Modifier.width(361.dp).height(40.dp).parityRegion(ParityRegion.HEAD_TITLE))
+                    Text("Pick your spec", Modifier.width(361.dp).height(40.dp).parityRegion(ParityRegion.HEAD_TITLE))
                     Column(Modifier.parityRegion(ParityRegion.section("Pick your class"))) {
                         listOf("Warrior", "Hunter").forEach { name ->
                             Row(Modifier.width(380.dp).height(56.dp).parityItem(ParityItemKind.Row)) { Text(name) }
@@ -87,7 +87,7 @@ class ParityHelpersTest {
 
     @Test fun textReadsInOrder() {
         render()
-        assertEquals(listOf("Play your class better.", "Warrior", "Hunter"), ParityText.lines(compose))
+        assertEquals(listOf("Pick your spec", "Warrior", "Hunter"), ParityText.lines(compose))
     }
 
     @Test fun regionFilesParse() {

@@ -38,8 +38,8 @@ const SharedCharactersUpdatedFrom = "Updated {ago} from Battle.net"
 // SharedSelectorRefreshing is shared.selector.refreshing: Refreshing from Battle.net
 const SharedSelectorRefreshing = "Refreshing from Battle.net"
 
-// SharedHomeSignedOutTitle is shared.home.signedOutTitle: Play your class better.
-const SharedHomeSignedOutTitle = "Play your class better."
+// SharedHomeSignedOutTitle is shared.home.signedOutTitle: Pick your spec
+const SharedHomeSignedOutTitle = "Pick your spec"
 
 // SharedHomeSignedOutMeta is shared.home.signedOutMeta: Pick your class.
 const SharedHomeSignedOutMeta = "Pick your class."

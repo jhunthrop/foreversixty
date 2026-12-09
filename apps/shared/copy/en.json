@@ -25,7 +25,7 @@
     "common.age.hours": {"text": "{n} h ago", "notPlural": true, "args": {"n": "int"}},
     "common.age.days": {"text": "{n} d ago", "notPlural": true, "args": {"n": "int"}},
 
-    "signin.line": "Play your class better.",
+    "signin.line": "Pick your spec",
     "signin.body": "Sign in and your characters arrive with their gear, talents and guild.",
     "signin.button": "Sign in with Battle.net",
     "signin.pickClass": "Pick your class",

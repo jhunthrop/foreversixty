@@ -53,7 +53,7 @@ describe('Base layout', () => {
       props: { title: 'Forever Sixty', description: 'x', path: '/' },
     });
     expect(html).toContain(
-      '<title data-og="title">Forever Sixty · Play your class better in World of Warcraft: Forever</title>',
+      '<title data-og="title">Forever Sixty · Best in slot, talents, sims and logs for World of Warcraft: Forever</title>',
     );
     expect(html).toContain('"alternateName":"foreversixty.gg"');
   });

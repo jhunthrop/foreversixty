@@ -23,7 +23,7 @@
     <string name="common_age_minutes" tools:ignore="PluralsCandidate">%1$d min ago</string>
     <string name="common_age_hours" tools:ignore="PluralsCandidate">%1$d h ago</string>
     <string name="common_age_days" tools:ignore="PluralsCandidate">%1$d d ago</string>
-    <string name="signin_line">Play your class better.</string>
+    <string name="signin_line">Pick your spec</string>
     <string name="signin_body">Sign in and your characters arrive with their gear, talents and guild.</string>
     <string name="signin_button">Sign in with Battle.net</string>
     <string name="signin_pickClass">Pick your class</string>
@@ -1919,7 +1919,7 @@
     <string name="shared_lowLevel_hide">Hide low-level characters</string>
     <string name="shared_characters_updatedFrom">Updated %1$s from Battle.net</string>
     <string name="shared_selector_refreshing">Refreshing from Battle.net</string>
-    <string name="shared_home_signedOutTitle">Play your class better.</string>
+    <string name="shared_home_signedOutTitle">Pick your spec</string>
     <string name="shared_home_signedOutMeta">Pick your class.</string>
     <string name="shared_home_signIn">Sign in with Battle.net</string>
     <string name="shared_home_pickClass">Pick your class</string>

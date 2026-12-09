@@ -1,7 +1,7 @@
 {
   "$comment": "Server layout for the Forever Sixty community Discord. apply.mjs reads this file; classes and specs come from web/src/data/classes.json and specs.json. {{channel:key}} and {{role:key}} resolve to mentions at apply time.",
   "server": {
-    "description": "Play your class better in World of Warcraft: Forever.",
+    "description": "Best in slot, talents, sims, logs and raids for World of Warcraft: Forever.",
     "verificationLevel": 2,
     "explicitContentFilter": 2,
     "defaultMessageNotifications": 1,
