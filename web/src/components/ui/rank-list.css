@@ -546,6 +546,10 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
+    /* The 44 px target as padding the negative margin takes back, so a two-line name keeps both
+       lines' room and never runs over its tie note (a min-height would hold it at one line's). */
+    min-height: 0;
+    padding-block: 12px;
   }
   /* The row stays two lines: no bar, gap or link strip (the figure itself opens the report). */
   .ui-rank-list[data-compact='true'] .ui-rr-bar,

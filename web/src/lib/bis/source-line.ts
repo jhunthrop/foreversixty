@@ -19,9 +19,14 @@ export interface SourceLineContext {
   bonding?: string;
 }
 
-/** A drop chance as the row prints it: a whole percent from 1, one decimal below. The row's
- *  own words are kept short so a source fits the paperdoll's second line (owner option C). */
+/** The smallest chance a row prints as a figure; anything rarer reads "<0.1%", never "0%". */
+const RAREST_SHOWN = 0.1;
+
+/** A drop chance as the row prints it: a whole percent from 1, one decimal below, "<0.1%" under
+ *  that. The row's own words are kept short so a source fits the paperdoll's second line (owner
+ *  option C). */
 export function dropChanceText(percent: number): string {
+  if (percent < RAREST_SHOWN - 0.05) return `<${RAREST_SHOWN}%`;
   return `${percent >= 1 ? Math.round(percent) : Number(percent.toFixed(1))}%`;
 }
 

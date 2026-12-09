@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { instanceLevels } from './load';
-import { fullSourceLine, levelsSuffix } from './source-line';
+import { dropChanceText, fullSourceLine, levelsSuffix } from './source-line';
 
 const NO_LEVELS = new Map<string, { min: number; max: number }>();
 
@@ -99,5 +99,11 @@ describe('levelsSuffix', () => {
     expect(levelsSuffix({ min: 15, max: 24 })).toBe(' (15-24)');
     expect(levelsSuffix({ min: 60, max: 60 })).toBe(' (60)');
     expect(levelsSuffix(undefined)).toBe('');
+  });
+});
+
+describe('dropChanceText', () => {
+  it('never prints a dropping item at 0%', () => {
+    expect([40.2, 0.5, 0.1, 0.04].map(dropChanceText)).toEqual(['40%', '0.5%', '0.1%', '<0.1%']);
   });
 });
