@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Discord bot, dark ledger</title>
+<link rel="stylesheet" href="../../_ledger/fonts.css">
+<link rel="stylesheet" href="../../_ledger/ledger.css">
+<link rel="stylesheet" href="../../_ledger/mock.css">
+<style>
+/* Discord's own client, drawn in its colours and system type: we only own the embed colour bar, the
+   thumbnail, the image, the footer icon and the words. The generated images are ours end to end. */
+.dc{width:680px;background:#313338;color:#dbdee1;font:15px/1.375 "Helvetica Neue",Arial,sans-serif;padding:16px 16px 18px;border-radius:8px}
+.msg{display:grid;grid-template-columns:40px 1fr;gap:0 16px}
+.msg .av{width:40px;height:40px;border-radius:50%}
+.msg .who{display:flex;align-items:center;gap:6px;color:#f2f3f5;font-weight:600}
+.msg .app{font-size:10px;font-weight:700;background:#5865f2;color:#fff;border-radius:3px;padding:0 4px;line-height:15px}
+.msg .ts{font-size:12px;color:#949ba4;font-weight:400}
+.reply{grid-column:2;font-size:13.5px;color:#b5bac1;margin-bottom:2px}
+.emb{position:relative;margin-top:6px;max-width:520px;background:#2b2d31;border-radius:4px;border-left:4px solid var(--bar);padding:10px 16px 14px 12px;
+  display:grid;grid-template-columns:1fr auto;gap:0 16px}
+.emb>*:not(.thumb){grid-column:1}
+.emb.wide>*{grid-column:1/-1}
+.emb .au{font-size:13px;font-weight:600;color:#f2f3f5;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.emb .t{font-weight:600;color:#f2f3f5;font-size:16px}
+.emb .t a{color:#00a8fc}
+.emb .d{margin-top:6px;font-size:14px}
+.emb .thumb{grid-row:1/4;grid-column:2;width:80px;height:80px;border-radius:4px;object-fit:contain;margin-top:6px}
+.emb .flds{grid-column:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:8px;font-size:14px}
+.emb .flds .w{grid-column:1/-1}
+.emb .flds b{display:block;color:#f2f3f5;font-size:14px}
+.emb .img{grid-column:1/-1;margin-top:14px;border-radius:4px;overflow:hidden;max-width:488px}
+.emb .ft{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#b5bac1}
+.emb .ft img{width:20px;height:20px;border-radius:50%}
+.em{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:4px;box-shadow:0 0 0 1.5px var(--c)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btns span{height:32px;padding:0 16px;border-radius:4px;background:#4e5058;color:#fff;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.btns span.on{background:#248046}
+.mention{background:rgba(88,101,242,.3);color:#c9cdfb;border-radius:3px;padding:0 2px}
+/* Generated images. */
+.gen{position:relative;overflow:hidden;background:radial-gradient(120% 60% at 60% 0%,rgba(60,40,22,.28),transparent 60%),var(--surface-canvas);color:var(--ink-1)}
+.sheet-img{width:660px}
+.sheet-img .bar-wrap{height:86px}
+.sheet-img .bar-in{height:76px;padding:0 18px;gap:14px}
+.sheet-img .ttl{font-family:var(--font-display);font-size:28px;line-height:1.05}
+.sheet-img .kick{font-size:15px;color:var(--ink-2)}
+.mark{margin-left:auto;display:flex;align-items:center;gap:9px;text-align:right}
+.mark img{width:40px;height:40px;border-radius:50%}
+.mark b{font-family:var(--font-display);font-weight:400;font-size:18px;display:block;line-height:1.1}
+.mark small{font-size:12.5px;color:var(--ink-2)}
+.doll{margin:92px 10px 0;padding:26px 28px 18px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.doll .gc{width:44px;height:44px}
+.slot{display:flex;align-items:center;gap:10px;height:60px}
+.slot.r{flex-direction:row-reverse;text-align:right}
+.slot .sock{--s:50px}
+.slot .nm{font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:226px}
+.slot .src{font-size:15px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:226px}
+.mid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:14px;padding:14px 4px 0;border-top:1px solid var(--rule-gilt-soft)}
+.mid .v{font-family:var(--font-display);font-size:30px;color:var(--ink-1);line-height:1}
+.weap{grid-column:1/-1;display:flex;justify-content:center;gap:18px;margin-top:10px;padding-top:12px;border-top:1px solid var(--rule-gilt-soft)}
+.weap .slot{flex-direction:column;height:auto;gap:5px;text-align:center;flex:1;min-width:0}
+.foot{padding:10px 20px 14px;font-size:12.5px;color:var(--ink-3);display:flex}
+.foot span:last-child{margin-left:auto}
+.card{width:1200px;height:630px}
+.card .plate{position:absolute;inset:30px;padding:48px 60px 56px;display:flex;flex-direction:column}
+.card .rows3{margin-top:auto}
+.card .gc{width:72px;height:72px}
+.card h2{font-family:var(--font-display);font-weight:400;font-size:76px;line-height:1}
+.card .meta{display:flex;gap:22px;align-items:center;font-size:26px;color:var(--ink-2);margin-top:12px}
+.card .fac{--fs:34px;color:var(--ink-1)}
+.days{display:flex;gap:12px;margin-top:36px}
+.days div{width:54px;text-align:center;font-size:20px;color:var(--ink-3);font-weight:600}
+.days i{display:block;height:14px;border-radius:3px;margin-top:6px;background:#140d09;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.days .on{color:var(--ink-1)} .days .on i{background:linear-gradient(180deg,#f0c76a,#b98a35)}
+.rows3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;padding-top:26px;border-top:1px solid var(--rule-gilt)}
+.rows3 .k{font-size:22px;color:var(--ink-2)}
+.rows3 .v{font-size:36px;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:10px}
+.seal-big{position:absolute;right:56px;top:40px;text-align:center}
+.seal-big img{width:150px;height:150px;filter:drop-shadow(0 0 .8px rgba(232,196,110,.95)) drop-shadow(0 3px 4px rgba(0,0,0,.8))}
+.seal-big div{font-size:19px;color:var(--ink-2);margin-top:2px}
+.hdr{width:1200px;height:300px}
+.hdr .art{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(90deg,rgba(18,12,8,.94) 0,rgba(18,12,8,.86) 52%,rgba(18,12,8,.62) 100%),url(../../_ledger/img/cave-1600.webp) center 40%/cover no-repeat}
+.hdr .bar-wrap{position:absolute;left:0;right:0;top:auto;bottom:0;height:22px;transform:scaleY(-1);z-index:1}
+.hdr .gcrest{position:absolute;right:70px;top:56px;z-index:2}
+.hdr .tx{position:absolute;left:60px;top:62px;z-index:2}
+.hdr .tx .k{font-size:26px;color:var(--ink-2);display:flex;gap:14px;align-items:center}
+.hdr .tx h2{font-family:var(--font-display);font-weight:400;font-size:84px;line-height:1.05;margin-top:6px}
+.pal{width:1040px;padding:28px 32px;background:#0d0906}
+.pal h3{font-family:var(--font-display);font-weight:400;font-size:22px;margin-bottom:12px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.sw>div{background:#2b2d31;border-radius:4px;border-left:4px solid var(--bar);padding:10px 12px;font:13px/1.4 "Helvetica Neue",Arial,sans-serif;color:#dbdee1}
+.sw b{display:block;color:#f2f3f5;font-size:14px}
+.sw s{color:#949ba4}
+.seals{display:flex;gap:34px;align-items:flex-end;margin-top:26px}
+.seals figure{text-align:center;font-size:13px;color:var(--ink-2)}
+.seals img{display:block;margin:0 auto 6px;filter:drop-shadow(0 0 .6px rgba(232,196,110,.95)) drop-shadow(0 1px 1.5px rgba(0,0,0,.8))}
+.role{display:inline-flex;align-items:center;gap:6px;font:600 14px "Helvetica Neue",Arial,sans-serif;color:#e0533c}
+.role img{width:20px;height:20px}
+</style></head>
+<body><div class="sheet">
+<h1>Discord bot in the dark ledger</h1>
+<p class="lead">What the bot owns inside Discord: the embed colour bar, thumbnails, generated images and the footer seal. Discord's own client and buttons stay Discord's. Copy from apps/shared/copy/server.json; data from the app fixtures.</p>
+<div class="row-of" id="frames"></div>
+</div>
+<script>
+const L = '../../_ledger/';
+const GILT = '#d8b25a', KILL = '#7fd48a', WIPE = '#f0736b', MUTED = '#8c7961';
+const corners = (px) => '<i class="gc tl"></i><i class="gc tr"></i><i class="gc bl"></i><i class="gc br"></i>';
+const crest = (cls, spec, px) => `<span class="crest c-${cls}" style="width:${px}px;height:${px}px"><img src="${L}img/specs/${cls}-${spec}.webp" alt=""></span>`;
+const em = (cls, spec) => `<img class="em c-${cls}" src="${L}img/specs/${cls}-${spec}.webp" alt="">`;
+const seal = `${L}img/brand-seal.webp`;
+const hordeCrest = `${L}img/faction/horde-logo-64.webp`;
+const bot = (body, reply = '', ts = 'Today at 2:48 PM') => `<div class="dc"><div class="msg">${reply ? `<span></span><div class="reply">${reply}</div>` : ''}
+  <img class="av" src="${seal}" alt=""><div><div class="who">Forever Sixty <span class="app">APP</span> <span class="ts">${ts}</span></div>${body}</div></div></div>`;
+const shot = (name, cap, html, w) => `<div><div class="cap" style="--capw:${w}px">${cap}</div><div class="shot" data-shot="${name}">${html}</div></div>`;
+
+const raidPost = bot(`
+  <div class="emb wide" style="--bar:${GILT}">
+    <div class="au"><img src="${hordeCrest}" style="width:20px;height:20px" alt="">OLYMPUS XXVII</div>
+    <div class="t">Tomorrow: Onyxia's Lair · Sat 19 Dec, 7:00 pm CST</div>
+    <div class="d">Bring <b>fire resistance</b> gear and flasks.</div>
+    <div class="flds"><div><b>Signed up</b>24 of 40</div><div><b>Not answered</b>5</div>
+      <div><b>Tanks · 3 of 4</b>${em('warrior','protection')}Kraggor<br>${em('warrior','protection')}Ironhide<br>${em('druid','feral-bear')}Bramblehoof</div>
+      <div><b>Healers · 6 of 8</b>${em('priest','holy')}Mendara<br>${em('shaman','restoration')}Rainspeaker<br>${em('shaman','restoration')}Tidecaller<br>and 3 more</div>
+      <div><b>Melee · 6 of 12</b>${em('warrior','fury')}Draknar<br>${em('rogue','combat')}Skarn<br>${em('warrior','fury')}Gorehowl<br>and 3 more</div>
+      <div><b>Ranged · 8 of 16</b>${em('mage','fire')}Zekra<br>${em('warlock','destruction')}Varkas<br>${em('hunter','marksmanship')}Zulmara<br>and 5 more</div>
+      <div style="grid-column:2/-1"><b>Buffs missing</b>Kings, Might, Wisdom (no paladins)</div></div>
+    <div class="img"><img src="png/raid-header.png" style="width:100%;display:block" alt=""></div>
+    <div class="ft"><img src="${seal}" alt="">OLYMPUS XXVII · Forever Sixty</div></div>
+  <div class="btns"><span>Going</span><span>Late</span><span>Bench</span><span>Maybe</span><span>Can't</span><span>Raid page ↗</span></div>`, '', 'Yesterday at 7:00 PM');
+
+const report = bot(`
+  <div class="emb" style="--bar:${KILL}">
+    <div class="t">Report: Onyxia's Lair · Mon 14 Dec</div>
+    <img class="thumb" src="${L}img/items/inv_misc_head_dragon_01.webp" alt="" style="border-radius:6px;box-shadow:0 0 0 2px var(--line-inset)">
+    <div class="flds"><div><b>Kills</b>1 of 1</div><div><b>Wipes</b>2</div><div><b>Time</b>38 min</div>
+      <div class="w"><b>Most deaths</b>Brokk 3 · Zekra 2 · Felgrin 2</div>
+      <div class="w"><b>No flask</b>Brokk · Zekra · Varkas · Gorehowl</div>
+      <div class="w"><b>Loot</b><span style="color:#b866f5">Deathbringer</span> to Gorvash · <span style="color:#b866f5">Ring of Binding</span> to Kraggor</div></div>
+    <div class="ft"><img src="${seal}" alt="">OLYMPUS XXVII · Forever Sixty</div></div>
+  <div class="btns"><span>Open the night ↗</span></div>`, '<span class="mention">@Officer</span> used /report', 'Mon at 10:41 PM');
+
+const application = bot(`
+  <div class="emb" style="--bar:${GILT}">
+    <div class="t">Application · Mirelle</div>
+    <span class="thumb crest c-priest" style="width:72px;height:72px;margin:8px 4px 0;border-radius:50%"><img src="${L}img/specs/priest-holy.webp" alt=""></span>
+    <div class="d">Holy Priest 60 · ${'<img src="'+hordeCrest+'" style="width:16px;vertical-align:-3px"> Horde'}</div>
+    <div class="d" style="font-style:italic">“Two tiers of heals in a guild that broke up.”</div>
+    <div class="flds"><div><b>Item level</b>63</div><div><b>Best parse</b>512.7 HPS on Onyxia</div><div><b>Available</b>Tue and Thu</div>
+      <div><b>Officer votes</b>2 yes, 0 no of 3</div></div>
+    <div class="ft"><img src="${seal}" alt="">OLYMPUS XXVII · Forever Sixty</div></div>
+  <div class="btns"><span class="on">Accept</span><span>Review application</span><span>Gear and logs</span><span>Reply</span></div>`, '', 'Today at 1:15 PM');
+
+// The Horde band 60 raid-preset picks and sources from data/builds/1.60.1.71309/bis/warrior-fury.md; chances from loot.json.
+const SLOTS_L = [['inv_helmet_36','epic','Lionheart Helm','Blacksmithing'],['inv_jewelry_talisman_07','rare','Mark of Fordring','In Dreams · quest'],
+  ['inv_shoulder_10','rare','Truestrike Shoulders','Emberseer · UBRS'],['inv_misc_cape_10','rare',"Howler's Furs",'Pix Xizzix · vendor'],
+  ['inv_chest_fur','epic','Timbermaw Tunic','Leatherworking'],['inv_bracer_17','rare','Battleborn Armbraces','Rend Blackhand · UBRS']];
+const SLOTS_R = [['inv_gauntlets_30','rare','Trueaim Gauntlets',"Vosh'gajin · LBRS"],['inv_belt_09','rare','Might of the Timbermaw','Leatherworking'],
+  ['inv_pants_plate_20','epic',"Outrider's Plate Legguards",'Warsong Outriders · rep'],['inv_boots_01','rare','Bloodmail Boots','Scholomance'],
+  ['inv_jewelry_ring_35','epic',"Don Julio's Band",'Frostwolf Clan · rep'],['inv_jewelry_ring_17','rare','Blackstone Ring','Theradras · Maraudon · 25%'],
+  ['inv_jewelry_talisman_01','rare','Hand of Justice','Thaurissan · BRD'],['inv_misc_armorkit_09','rare',"Blackhand's Breadth",'For The Horde! · quest']];
+const WEAP = [['spell_frost_frostbrand','epic','Ironfoe','Thaurissan · BRD · 1%'],['inv_weapon_shortblade_25','epic','Felstriker','Rend Blackhand · UBRS · 1%'],['inv_weapon_crossbow_04','rare','Blackcrow',"Vosh'gajin · LBRS · 8%"]];
+const sock = (ic, q) => `<span class="sock q-${q}" style="--s:50px"><span class="well"><img class="it" src="${L}img/items/${ic}.webp" alt=""></span></span>`;
+const slot = (r) => ([ic, q, n, s]) => `<div class="slot${r ? ' r' : ''}">${sock(ic, q)}<div><div class="nm q-${q}">${n}</div><div class="src">${s}</div></div></div>`;
+const sheetImg = `<div class="gen sheet-img">
+  <div class="bar-wrap chrome"><div class="bar-rim"></div><div class="bar"></div><div class="bar-in">${crest('warrior','fury',48)}
+    <div><div class="ttl">Fury Warrior</div><div class="kick">Best in slot at 60 · dungeons, crafts and reputation</div></div>
+    <div class="mark"><div><b>Forever Sixty</b><small>foreversixty.gg</small></div><img src="${seal}" alt=""></div></div></div>
+  <div class="plate ornate doll">${corners()}
+    <div>${SLOTS_L.map(slot(false)).join('')}
+      <div class="mid"><div><div class="label-sm">Set DPS</div><div class="v">1,041.9</div></div><div><div class="label-sm">Item level</div><div class="v">60.8</div></div>
+        <div class="fac" style="--fs:22px;font-size:16px;grid-column:1/-1"><img src="${hordeCrest}" alt="">Horde</div></div></div>
+    <div>${SLOTS_R.map(slot(true)).join('')}</div>
+    <div class="weap">${WEAP.map(([ic,q,n,s]) => `<div class="slot">${sock(ic,q)}<div class="nm q-${q}">${n}</div><div class="src">${s}</div></div>`).join('')}</div></div>
+  <div class="foot"><span>Build 1.60.1.71309 · vs a level 63 boss · raid buffs</span><span>Updated 8 Dec</span></div></div>`;
+
+const sheetInChannel = bot(`<img src="png/sheet.png" style="width:550px;display:block;margin-top:4px;border-radius:6px" alt="">
+  <div class="btns"><span>Change picks</span><span>Choose a range</span></div>`, '<span class="mention">@Draknar</span> used /bis');
+
+const guildCard = `<div class="gen card"><div class="plate ornate">${corners()}
+  <div style="display:flex;gap:30px;align-items:center">
+    <div><h2>OLYMPUS XXVII</h2><div class="meta"><span class="fac"><img src="${hordeCrest}" alt="">Horde</span><span>US PvP</span><span>38 members</span><span>Loot council</span></div></div></div>
+  <div class="days">${['M','T','W','T','F','S','S'].map((d,i) => `<div class="${i===0||i===3||i===5?'on':''}">${d}<i></i></div>`).join('')}
+    <div style="width:auto;text-align:left;color:var(--ink-1);font-weight:400;padding-left:14px;align-self:center">Mon, Thu, Sat · 7 to 10 pm CST</div></div>
+  <div style="margin-top:auto;font-size:26px;color:var(--ink-2)">Last raid <b style="color:var(--ink-1);font-weight:600">Onyxia's Lair, Mon 14 Dec</b> · <span class="kill">1 kill</span> · 2 wipes · 38 raiders</div>
+  <div class="rows3"><div><div class="k">Progression</div><div class="v">Onyxia <span class="kill">1/1</span></div></div>
+    <div><div class="k">Recruiting</div><div class="v">${crest('priest','holy',48)}${crest('hunter','marksmanship',48)}${crest('mage','fire',48)}</div></div>
+    <div><div class="k">Next raid</div><div class="v">Sat 19 Dec, 7 pm</div></div></div>
+  <div class="seal-big"><img src="${L}img/seal/boost-3-256.webp" alt=""><div>Supported by 12 members</div></div></div></div>`;
+
+const header = `<div class="gen hdr"><div class="art"></div><div class="bar-wrap chrome"><div class="bar-rim"></div><div class="bar"></div></div>
+  <span class="crest gcrest" style="--c:#c0392b;width:150px;height:150px;background:#120b06;display:grid;place-items:center"><img src="${hordeCrest}" style="width:108px;height:108px" alt=""></span>
+  <div class="tx"><div class="k"><img src="${hordeCrest}" style="width:32px" alt="">OLYMPUS XXVII · US PvP</div><h2>Onyxia's Lair</h2><div class="k" style="margin-top:8px">40&#8209;man · Sat 19 Dec, 7:00 pm CST</div></div></div>`;
+
+const palette = `<div class="pal"><h3>Embed colour bar, by message</h3><div class="sw">
+  <div style="--bar:${GILT}"><b>Brand gilt ${GILT}</b>Raid posts, applications, help, BiS with no class, radar, webhook events <s>was #0093B2</s></div>
+  <div style="--bar:${KILL}"><b>Kill ${KILL}</b>Done raid, /report, report ready. Unchanged.</div>
+  <div style="--bar:${WIPE}"><b>Wipe ${WIPE}</b>Cancelled raid. Unchanged.</div>
+  <div style="--bar:${MUTED}"><b>Muted ${MUTED}</b>Locked or ended raid <s>was #8B8784</s></div>
+  <div style="--bar:#c69b6d"><b>Class or quality</b>Spec, BiS with a class, attendance, items. Unchanged.</div></div>
+  <h3 style="margin-top:28px">Wax seals: the guild card badge, and the Supporter role icon</h3>
+  <div class="seals">
+    <figure><img src="${L}img/seal/boost-1-128.webp" width="112" alt="">Level I · card 112</figure>
+    <figure><img src="${L}img/seal/boost-2-128.webp" width="112" alt="">Level II · card 112</figure>
+    <figure><img src="${L}img/seal/boost-3-128.webp" width="112" alt="">Level III · card 112</figure>
+    <figure style="margin-left:30px"><img src="${L}img/seal/boost-2-64.webp" width="64" alt="">Role icon 64</figure>
+    <figure><div class="dc" style="width:auto;padding:12px 16px"><span class="role"><img src="${L}img/seal/boost-2-32.webp" alt="">Supporter</span> <span style="color:#dbdee1">Draknar</span></div>Role icon at 20 in the member list</figure>
+    <figure><img src="${seal}" width="40" style="border-radius:50%" alt="">Footer seal, unchanged</figure></div></div>`;
+
+document.getElementById('frames').innerHTML = [
+  shot('raid-header', '<b>Generated: raid post header, 1200 × 300.</b> The web\'s raid plaque: the cave painting under the hero veil, the guild crest in its ring, the torn leather edge at the foot.', header, 600),
+  shot('sheet', '<b>Generated: share sheet, 660 wide at 2x.</b> The web\'s paperdoll frame in small: leather band with the tear, ornate plate, pewter sockets with quality rims.', sheetImg, 660),
+  shot('guild-card', '<b>Generated: guild link card, 1200 × 630,</b> drawn for level II and III guilds, with the red wax seal.', guildCard, 1200),
+  shot('d1-raid-post', '<b>Raid post, the Tomorrow state.</b> Gilt bar, the raid header image, seal footer, the guild crest once in the author line; the sign-up answers as the bot sends them today.', raidPost, 680),
+  shot('d2-report', '<b>/report.</b> Kill green stays for a done night.', report, 680),
+  shot('d3-application', '<b>Application post.</b> Gilt bar; the applicant\'s spec in its class ring.', application, 680),
+  shot('d4-sheet-in-channel', '<b>Share in channel</b> from /bis: the sheet image as Discord shows it.', sheetInChannel, 680),
+  shot('d5-palette', '<b>Embed colours and seals.</b>', palette, 1040),
+].join('');
+</script></body></html>
