@@ -67,26 +67,6 @@ struct RaidPageScreen: View {
     }
 }
 
-/// An officer's `14 have not answered` with `Ping on Discord ›` in the link gold, to Not answered.
-struct UnansweredLine: View {
-    let count: Int
-    let open: () -> Void
-
-    var body: some View {
-        Button(action: open) {
-            HStack(alignment: .firstTextBaseline, spacing: FSSpace.space2) {
-                Text(Copy.homeOfficerUnanswered(n: count)).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
-                Spacer(minLength: FSSpace.space2)
-                Text("\(Copy.homeOfficerPreviewMention) ›").font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
-            }
-            .frame(minHeight: FSTarget.min)
-            .contentShape(.rect)
-        }
-        .buttonStyle(RowPressStyle())
-        .accessibilityIdentifier("raid-unanswered")
-    }
-}
-
 /// The raid page's spacing.
 enum RaidPageLayout {
     static let gutter: CGFloat = 16
@@ -130,27 +110,25 @@ struct RaidPageContent: View {
                     if let staleSince {
                         StaleStrip(time: clock.stripTime(staleSince, now: now()), retry: retry)
                     }
+                    // Dark ledger ios-3: the five answers with the unanswered and the note on one plate,
+                    // your job, then the roster above the fold; the officer's tools and your note after it.
                     VStack(alignment: .leading, spacing: 22) {
-                        CountBlock(facts: facts, muted: facts.chip == .cancelled)
+                        RaidSummaryPlate(raid: raid, notes: notesText, unanswered: summaryUnanswered(facts))
+                        YourJobSection(jobs: RaidAssignmentWords.jobs(raid))
+                        if raid.viewer.raidNight == true { nightRow }
+                        if let report = raid.match?.reportId, facts.chip == .done { reportRow(report) }
+                        RosterView(controller: controller, facts: facts).id("roster")
                         if facts.showsOfficerTools, facts.isSignable {
                             OfficerRow(controller: controller, clock: clock)
-                            if let openUnanswered, raid.notAnsweredCount > 0 {
-                                UnansweredLine(count: raid.notAnsweredCount, open: openUnanswered)
-                            }
                         }
-                        SignupCard(controller: controller, facts: facts, clock: clock, currentKey: currentKey)
-                        // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): your job, and for an
-                        // officer the whole list, read only, with the site's planner one tap away.
-                        YourJobSection(jobs: RaidAssignmentWords.jobs(raid))
+                        // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): for an officer the whole
+                        // list, read only, with the site's planner one tap away.
                         if facts.showsOfficerTools, raid.assignments != nil {
                             AssignmentsSection(encounters: RaidAssignmentWords.encounters(raid)) {
                                 if let guildURL { openURL(GuildWeb.raid(guildURL, raid: raid.id)) }
                             }
                         }
-                        if raid.viewer.raidNight == true { nightRow }
-                        if let report = raid.match?.reportId, facts.chip == .done { reportRow(report) }
-                        notes
-                        RosterView(controller: controller, facts: facts).id("roster")
+                        SignupCard(controller: controller, facts: facts, clock: clock, currentKey: currentKey)
                     }
                     .padding(RaidPageLayout.gutter)
                 }
@@ -216,20 +194,16 @@ struct RaidPageContent: View {
         Button(Copy.raidReport) { openURL(RaidLinks.report(report)) }.buttonStyle(GoldLinkStyle())
     }
 
-    @ViewBuilder
-    private var notes: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(Copy.raidNotes).font(ScaledType.h2).foregroundStyle(FSColor.ledgerInk1)
-                .accessibilityAddTraits(.isHeader)
-            if raid.notesHtml.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Text(Copy.raidNotesEmpty).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2)
-            } else {
-                Text(NotesText.attributed(raid.notesHtml, base: ScaledType.body, bold: ScaledType.bodyStrong, link: FSColor.ledgerMetalGilt))
-                    .foregroundStyle(FSColor.ledgerInk1)
-                    .lineSpacing(7)
-                    .tint(FSColor.ledgerMetalGilt)
-            }
-        }
+    /// The officers' note for the summary plate; nil when the raid has none.
+    private var notesText: AttributedString? {
+        guard !raid.notesHtml.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return NotesText.attributed(raid.notesHtml, base: ScaledType.body, bold: ScaledType.bodyStrong, link: FSColor.ledgerMetalGilt)
+    }
+
+    /// An officer's `5 have not answered · Ping on Discord ›` while the raid takes answers.
+    private func summaryUnanswered(_ facts: RaidFacts) -> RaidSummaryPlate.Unanswered? {
+        guard facts.showsOfficerTools, facts.isSignable, let openUnanswered, raid.notAnsweredCount > 0 else { return nil }
+        return RaidSummaryPlate.Unanswered(count: raid.notAnsweredCount, open: openUnanswered)
     }
 
     @ViewBuilder

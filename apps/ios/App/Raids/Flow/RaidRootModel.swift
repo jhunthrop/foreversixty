@@ -114,7 +114,9 @@ struct RaidRootComposer {
         let officer = extras.badge?.officer == true || home?.viewer.officerTools == true
         // The plate carries the sign-up state whole: under 60 the raids-open line, an officer's unanswered and Ping.
         guild.next?.raidsOpen = guild.raidsOpen
-        guild.next?.unanswered = officer ? raid?.notAnsweredCount ?? 0 : 0
+        // The badge's count when it is this raid's (the server's officer count, as Home and the raid page read it).
+        let badgeCount = extras.badge.flatMap { $0.raidId == raid?.id ? $0.unanswered : nil }
+        guild.next?.unanswered = officer ? badgeCount ?? raid?.notAnsweredCount ?? 0 : 0
         guild.assignments = officer && raid?.assignments != nil ? RaidAssignmentWords.encounters(raid) : nil
         var inputs = GuildTabInputs(home: home, setup: extras.setup, applicants: extras.applicants, badge: extras.badge)
         inputs.level = level

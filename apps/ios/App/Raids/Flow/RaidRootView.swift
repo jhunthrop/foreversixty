@@ -337,7 +337,7 @@ struct RaidHeadView: View {
         LeadPanel {
             VStack(alignment: .leading, spacing: 0) {
                 Button(action: actions.openRaid) { head }.buttonStyle(RowPressStyle())
-                pull.padding(.top, FSSpace.space3)
+                RaidPullLine(content: content).padding(.top, FSSpace.space3)
                 roles.padding(.top, FSSpace.space3)
                 facts
                 GiltRule().padding(.top, FSSpace.space3)
@@ -367,17 +367,6 @@ struct RaidHeadView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .contentShape(.rect)
-    }
-
-    /// The countdown, and beside it who has signed against the size.
-    private var pull: some View {
-        HStack(alignment: .lastTextBaseline, spacing: FSSpace.space4) {
-            CardClock(parts: content.clock, label: content.clockLabel)
-            if let signed = content.signed {
-                Text(signed).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
     }
 
     /// Against a target the gilt meters; without one the counts.
@@ -411,17 +400,10 @@ struct RaidHeadView: View {
         }
     }
 
-    /// An officer's `14 not answered` with the one primary, Ping on Discord, and what the ping did.
+    /// An officer's `5 have not answered · Ping on Discord ›` (the ping goes at once), and what it did.
     private var ping: some View {
         VStack(alignment: .leading, spacing: FSSpace.space2) {
-            HStack(spacing: FSSpace.space3) {
-                Text(Copy.raidTabCountNotAnswered(n: content.unanswered)).type(FSType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Button(Copy.homeOfficerPreview, action: actions.ping)
-                    .buttonStyle(LedgerButtonStyle(.primary, height: FSTarget.min, fullWidth: false, padX: 14))
-                    .disabled(content.pinging)
-                    .accessibilityIdentifier("guild-ping")
-            }
+            UnansweredLine(title: Copy.homeOfficerUnanswered(n: content.unanswered), action: actions.ping, busy: content.pinging)
             if let status = content.pingStatus {
                 Text(status).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
             }

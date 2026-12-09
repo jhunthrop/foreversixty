@@ -27,8 +27,8 @@ final class LedgerCaptureTests: XCTestCase {
     }
 
     /// One fixture set for every capture: the officer's raid and badge (same guild, faction and raid on
-    /// Home, Guild, the raid page and the push) at one clock, the evening before the raid week's pull.
-    private static let fixtures = ["-FSRaidFixture", "officer", "-FSNow", "2026-12-17T22:30:00Z"]
+    /// Home, Guild, the raid page and the push) at one clock, raid day at 2:48 pm CST with the pull at 7:00.
+    private static let fixtures = ["-FSRaidFixture", "officer", "-FSNow", "2026-12-19T20:48:00Z"]
 
     private func capture(tab: String, as name: String, extra: [String] = []) throws {
         _ = CaptureLaunch.signedIn(tab: tab, extra: Self.fixtures + extra)
@@ -58,7 +58,7 @@ final class LedgerCaptureTests: XCTestCase {
     /// five answers as actions.
     func testLockScreenNotification() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-FSPostRaidPush"]
+        app.launchArguments = ["-FSPostRaidPush"] + Self.fixtures
         app.launch()
         let alert = springboard.alerts.firstMatch
         if alert.waitForExistence(timeout: 4), alert.buttons["Allow"].exists { alert.buttons["Allow"].tap() }

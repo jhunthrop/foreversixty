@@ -1,4 +1,5 @@
 import DesignSystem
+import Models
 import SwiftUI
 
 /// The site, for the raid screens' web links.
@@ -125,30 +126,64 @@ struct NameText: View {
     }
 }
 
-/// The count block (spec F4.1): the bar, `24 of 40 signed up`, and the role breakdown.
-struct CountBlock: View {
-    let facts: RaidFacts
-    var muted = false
-    @Environment(\.dynamicTypeSize) private var typeSize
-    /// The breakdown takes the surface's secondary ink: mutedGround on the raid page's ground.
-    @Environment(\.subInk) private var subInk
+/// The raid page's summary (dark ledger ios-3): the five answers as figures in the answers' order,
+/// an officer's unanswered with Ping on Discord, then the officers' note.
+struct RaidSummaryPlate: View {
+    struct Unanswered {
+        let count: Int
+        let open: () -> Void
+    }
+
+    let raid: RaidView
+    let notes: AttributedString?
+    let unanswered: Unanswered?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if typeSize.isAccessibilitySize {
-                // Large text: the count above a full-width bar (spec 10).
-                Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
-                if let fill = facts.fill { FillBar(fill: fill, width: nil, muted: muted) }
-            } else {
-                HStack(spacing: 12) {
-                    if let fill = facts.fill { FillBar(fill: fill, width: 120, muted: muted) }
-                    Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+        PanelBlock {
+            VStack(alignment: .leading, spacing: FSSpace.space3) {
+                RaidAnswerStrip(counts: raid.counts)
+                if let unanswered {
+                    UnansweredLine(title: Copy.homeOfficerUnanswered(n: unanswered.count), action: unanswered.open)
+                }
+                if let notes {
+                    Text(notes).foregroundStyle(FSColor.ledgerInk1).tint(FSColor.ledgerMetalGilt)
                 }
             }
-            Text(facts.breakdown).font(ScaledType.meta).foregroundStyle(subInk)
+            .padding(.vertical, FSSpace.space1)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Copy.raidsA11yCount(count: facts.countLine, breakdown: facts.breakdown.replacingOccurrences(of: " · ", with: ", ")))
+    }
+}
+
+/// `Going 23 · Late 1 · Bench 1 · Maybe 0 · Can't 3` as five figures under their words, Late's in gold.
+struct RaidAnswerStrip: View {
+    let counts: RaidCounts
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: FSSpace.space2))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
+        layout {
+            ForEach(SignupState.allCases) { state in
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(state.label).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).lineLimit(1)
+                    Text(String(Self.count(state, counts))).type(FSType.figureSm).monospacedDigit()
+                        .foregroundStyle(state == .late ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    static func count(_ state: SignupState, _ counts: RaidCounts) -> Int {
+        switch state {
+        case .signedIn: counts.signedIn
+        case .late: counts.late
+        case .bench: counts.bench ?? 0
+        case .maybe: counts.maybe ?? 0
+        case .out: counts.signedOut ?? 0
+        }
     }
 }
 

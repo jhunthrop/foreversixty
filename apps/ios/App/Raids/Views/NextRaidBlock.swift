@@ -33,13 +33,13 @@ struct NextRaidCardView: View {
                 .shadow(color: .black.opacity(PanelShadow.opacity), radius: PanelShadow.radius, y: PanelShadow.drop)
                 .accessibilityAddTraits(.isHeader)
             Text(content.place).type(FSType.small).foregroundStyle(FSColor.ledgerInk1)
-            CardClock(parts: content.clock, label: content.clockLabel).padding(.top, FSSpace.space2)
-            // AS5: once answered the Segmented is the answer; the line names only the character (E7), if any.
-            if !content.answer.isEmpty {
-                Text(content.answer).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.top, FSSpace.space3)
+            RaidPullLine(content: content).padding(.top, FSSpace.space2)
+            // Who the answer is for, always named on the plate (`As Gorvash, Fury`), then the answers.
+            if let you = content.you ?? (content.answer.isEmpty ? nil : content.answer) {
+                Text(you).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.top, FSSpace.space3)
             }
             RaidAnswerControl(content: content, actions: actions, question: true)
-                .padding(.top, content.answer.isEmpty ? FSSpace.space3 : FSSpace.space2)
+                .padding(.top, FSSpace.space2)
             // Against a target the meters; without one the counts (`Tanks 3 · Healers 6 · Damage 15`).
             let meters = content.tally.compactMap(\.meter)
             if !meters.isEmpty, meters.count == content.tally.count {
@@ -129,6 +129,41 @@ struct RaidTallyLine: View {
     }
 }
 
+/// An officer's `5 have not answered · Ping on Discord ›`: the count, then the ping in the link gold
+/// (dark ledger ios-1, -2, -3). The whole line is the control.
+struct UnansweredLine: View {
+    let title: String
+    let action: () -> Void
+    var busy = false
+
+    var body: some View {
+        Button(action: action) {
+            Text("\(Text(title).foregroundColor(FSColor.ledgerInk1))\(Text(RaidFlowPresenter.separator).foregroundColor(FSColor.ledgerInk2))\(Text("\(Copy.homeOfficerPreviewMention) ›").foregroundColor(FSColor.ledgerMetalGilt).font(ScaledType.bodyStrong))")
+                .font(ScaledType.body)
+                .frame(maxWidth: .infinity, minHeight: FSTarget.min, alignment: .leading)
+                .contentShape(.rect)
+        }
+        .buttonStyle(RowPressStyle())
+        .disabled(busy)
+        .accessibilityIdentifier("raid-unanswered")
+    }
+}
+
+/// The countdown to the pull and, beside it, who has signed against the size: both plates' clock line.
+struct RaidPullLine: View {
+    let content: NextRaidContent
+
+    var body: some View {
+        HStack(alignment: .lastTextBaseline, spacing: FSSpace.space4) {
+            CardClock(parts: content.clock, label: content.clockLabel)
+            if let signed = content.signed {
+                Text(signed).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
 /// An officer's open items (F3): who has not answered with Preview mention, the applicants. On
 /// Home's raid-day card and under the Raid tab's Needs you.
 struct OfficerItemsView: View {
@@ -138,14 +173,7 @@ struct OfficerItemsView: View {
     var body: some View {
         VStack(spacing: 0) {
             if let unanswered = items.unanswered {
-                PanelRow(
-                    unanswered.title, sub: unanswered.sub.isEmpty ? nil : Text(unanswered.sub), last: items.applicants == nil
-                ) {
-                    EmptyView()
-                } trail: {
-                    Button(Copy.homeOfficerPreviewMention, action: actions.previewMention)
-                        .buttonStyle(FSButtonStyle(fullWidth: false))
-                }
+                UnansweredLine(title: unanswered.title, action: actions.previewMention)
             }
             if let applicants = items.applicants {
                 Button(action: actions.openApplicants) {
@@ -178,7 +206,9 @@ struct NextRaidLineView: View {
                             .foregroundStyle(FSColor.ledgerInk1)
                             .shadow(color: .black.opacity(PanelShadow.opacity), radius: PanelShadow.radius, y: PanelShadow.drop)
                             .accessibilityAddTraits(.isHeader)
-                        Text(content.line.sub).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
+                        if !Self.pullSoon(content) {
+                            Text(content.line.sub).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     ItemIconView(icon: content.icon, quality: nil, build: build, size: FSSize.icon40).parityItem(.image)
@@ -186,16 +216,30 @@ struct NextRaidLineView: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            // Within the day the countdown and who has signed (`04 hours 12 min · 24 of 40 signed`).
+            if Self.pullSoon(content) { RaidPullLine(content: content).padding(.top, FSSpace.space2) }
             // The role tally on one line (`Healers 5/8 · 3 short`, a short role in wipe red; `Healers 6` without a target).
             if !content.tally.isEmpty { RaidTallyLine(roles: content.tally).padding(.top, FSSpace.space2) }
             GiltRule().padding(.vertical, Self.ruleGap)
-            if let who = content.who ?? (content.answer.isEmpty ? nil : content.answer) {
-                Text(who).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).padding(.bottom, FSSpace.space2)
+            // Who the answer is for (`Your answer, as Gorvash · Fury`), the answers, then an officer's unanswered.
+            if let you = content.you ?? content.who ?? (content.answer.isEmpty ? nil : content.answer) {
+                Text(you).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.bottom, FSSpace.space2)
             }
             RaidAnswerControl(content: content, actions: actions, question: true)
+            if let unanswered = content.officer?.unanswered {
+                UnansweredLine(title: unanswered.title, action: actions.previewMention).padding(.top, FSSpace.space2)
+            }
         }
         .parityRegion(.countdowns)
     }
+
+    /// The pull is under a day away, so the plate counts down to it (the card's clock has hours only).
+    static func pullSoon(_ content: NextRaidContent) -> Bool {
+        guard let hours = content.clock.first.flatMap({ Int($0.value) }) else { return false }
+        return hours < hoursPerDay
+    }
+
+    private static let hoursPerDay = 24
 }
 
 /// The answer as Home's card and the Raid tab's head draw it (F1, brand B1): In, Late, Bench, Out as

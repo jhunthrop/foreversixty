@@ -130,6 +130,8 @@ struct SignupBlockView: View {
                         ? AnyView(SpecChangeLink(controller: controller, key: key))
                         : nil
                 )
+            } else {
+                answered(block)
             }
             if character.verified {
                 if showsAnswer {
@@ -145,6 +147,15 @@ struct SignupBlockView: View {
                 Text(Copy.raidWaitingCharacter).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
+    }
+
+    /// `Going · As Gorvash, Fury`: the answer in gilt, then who it is for; before an answer, the not-answered line.
+    private func answered(_ block: SignupBlock) -> some View {
+        let you = HomeFlowPresenter.you(character, answered: block.shown != nil)
+        let answer = block.shown.map { Text($0.label).foregroundColor(FSColor.ledgerMetalGilt).font(ScaledType.bodyStrong) }
+        let line = answer.map { Text("\($0)\(Text(RaidFlowPresenter.separator + you).foregroundColor(FSColor.ledgerInk1))") }
+            ?? Text(you).foregroundColor(FSColor.ledgerInk1)
+        return line.font(ScaledType.body).frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func noteField(_ key: String, block: SignupBlock) -> some View {

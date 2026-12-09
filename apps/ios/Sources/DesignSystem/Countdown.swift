@@ -96,11 +96,14 @@ public struct FSTally: View {
         public let label: String
         public let have: Int
         public let want: Int
+        /// The shortfall in words (`3 short`), drawn under the role in wipe red; nil when met.
+        public let short: String?
 
-        public init(label: String, have: Int, want: Int) {
+        public init(label: String, have: Int, want: Int, short: String? = nil) {
             self.label = label
             self.have = have
             self.want = want
+            self.short = short
         }
 
         public var id: String { label }
@@ -142,6 +145,9 @@ public struct FSTally: View {
                     .lineLimit(1)
                     .minimumScaleFactor(Self.fit)
                     FSMeter(fraction: item.fraction, tone: item.met ? .kill : .gold)
+                    if let short = item.short, !item.met {
+                        Text(short).type(FSType.small).foregroundStyle(FSColor.wipe).lineLimit(1).minimumScaleFactor(Self.fit)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .ignore)

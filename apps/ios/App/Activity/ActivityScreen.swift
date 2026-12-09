@@ -52,6 +52,7 @@ struct ActivityScreen: View {
             }
             // Dark ledger ios-5: the short bar, the title and Mark all read on the canvas, the chips under it.
             .tabRootBar(AppTab.activity.title)
+            .searchButton()
             .tabRootChrome()
         }
         .task {

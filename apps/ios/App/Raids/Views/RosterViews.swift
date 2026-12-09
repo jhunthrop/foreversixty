@@ -73,7 +73,6 @@ struct RosterView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(facts.ratio).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk2)
             }
-            if let read = CompositionRead(controller.raid.composition) { CompositionView(read: read) }
             ForEach(roster.groups) { group in
                 VStack(alignment: .leading, spacing: 8) {
                     SectionLabel(text: group.kind.label, trailing: "\(group.rows.count)")
@@ -85,6 +84,8 @@ struct RosterView: View {
                     }
                 }
             }
+            // The rows first (dark ledger ios-3), the class make-up under them.
+            if let read = CompositionRead(controller.raid.composition) { CompositionView(read: read) }
             if !roster.notSigned.isEmpty {
                 if officer {
                     VStack(alignment: .leading, spacing: 8) {

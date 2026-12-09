@@ -48,18 +48,26 @@ struct OfficerButtons: View {
     let rows: [OfficerShortcut]
     let open: (OfficerShortcut.Kind) -> Void
 
+    /// How far a label may shrink to keep the three on one row.
+    static let fit: CGFloat = 0.7
+    static let padX: CGFloat = 8
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: FSSpace.space2) { buttons }
-            VStack(alignment: .leading, spacing: FSSpace.space2) { buttons }
+        // One row (dark ledger ios-2); at the accessibility sizes they stack, so no label shrinks past reading.
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: FSSpace.space2) { buttons(fill: false) }
+        } else {
+            HStack(spacing: FSSpace.space2) { buttons(fill: true) }
         }
     }
 
-    private var buttons: some View {
+    private func buttons(fill: Bool) -> some View {
         ForEach(rows) { row in
             Button(row.label) { open(row.kind) }
-                .buttonStyle(LedgerButtonStyle(.secondary, height: FSTarget.min, padX: 14))
+                .buttonStyle(LedgerButtonStyle(.secondary, height: FSTarget.min, fullWidth: fill, padX: Self.padX))
                 .lineLimit(1)
+                .minimumScaleFactor(Self.fit)
                 .accessibilityIdentifier("guild-officer-\(row.kind.rawValue)")
         }
     }

@@ -9,8 +9,13 @@ extension HomeFlowDependencies {
     @MainActor
     static func live(_ environment: AppEnvironment) -> HomeFlowDependencies {
         let store = environment.staticData
+        // The officer's badge comes from the same raid fixture as the Raid tab in the review captures.
+        var badgeClient = environment.client
+        #if DEBUG
+            if let fixture = RaidDebugLaunch.client(baseURL: environment.configuration.baseURL) { badgeClient = fixture }
+        #endif
         return HomeFlowDependencies(
-            service: LiveHomeFlowService(client: environment.client),
+            service: LiveHomeFlowService(client: badgeClient),
             raids: RaidsDependencies.live(environment).service,
             ready: LiveReadySource(client: environment.client),
             applicants: LiveApplicantsSource(client: environment.client),
