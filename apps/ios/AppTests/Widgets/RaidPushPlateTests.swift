@@ -35,7 +35,7 @@ struct RaidPushPlateTests {
     func plate() throws {
         let raid = try RaidFixture.raid()
         let width: CGFloat = 370
-        let view = RaidPushPlateView(raid: raid, now: Self.storyNow)
+        let view = RaidPushPlateView(raid: raid, now: Self.storyNow, clock: RaidTime.clock)
             .frame(width: width)
             .padding(16)
             .background(FSColor.ledgerSurfaceCanvas)

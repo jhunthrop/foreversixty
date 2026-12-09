@@ -214,6 +214,9 @@ struct HomeFlowPresenter {
         content.headLine = headLine(to: raid.startsAt, zone: zone, when: time)
         content.who = named.map { Copy.raidTabAs(name: $0.name, role: role) }
         content.signed = RaidPushPlateView.signedLine(raid)
+        content.placeGuild = guild.isEmpty ? nil : guild
+        content.placeWhen = time
+        content.faction = inputs.character.faction
         content.pullTime = clock.clock(raid.startsAt)
         content.you = viewer.map { Self.you($0, answered: selected != nil) }
         content.answerTally = Self.answerTally(raid.counts)

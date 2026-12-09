@@ -37,14 +37,14 @@ extension EnvironmentValues {
 
 /// A character on the profile button and in the menu (flows spec 3, the owner's exception to the
 /// one crest language): the Battle.net portrait in a 2 pt ring of the faction colour, the faction
-/// emblem as a badge on its top right (40% of the diameter). Without a portrait the person glyph
-/// fills the ring; in the drawer's Switch character rows (`crestClass`, round 5) the class crest does,
-/// so a row tells its characters apart.
+/// emblem as a badge on its top right (40% of the diameter). Without a portrait the ringed class crest
+/// fills the ring everywhere (the profile button, the drawer's head and its Switch character rows);
+/// the person glyph is left only for a character with no class.
 struct CharacterPortrait: View {
     let avatarURL: URL?
     let faction: String?
     let size: CGFloat
-    /// The class whose crest stands in for a missing portrait; nil keeps the person glyph.
+    /// The class whose crest stands in for a missing portrait; nil (no class) keeps the person glyph.
     var crestClass: String?
 
     @Environment(\.portraitSource) private var source
@@ -102,10 +102,10 @@ struct CharacterPortrait: View {
 }
 
 extension CharacterPortrait {
-    init(_ character: AccountCharacter, size: CGFloat, crestFallback: Bool = false) {
+    init(_ character: AccountCharacter, size: CGFloat) {
         self.init(
             avatarURL: character.avatarUrl.flatMap(URL.init(string:)), faction: character.faction, size: size,
-            crestClass: crestFallback ? character.className : nil
+            crestClass: character.className
         )
     }
 }

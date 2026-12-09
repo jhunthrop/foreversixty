@@ -95,6 +95,10 @@ struct NextRaidContent: Equatable {
     let officer: OfficerContent?
     /// `24 of 40 signed up` beside the countdown.
     var signed: String?
+    /// The place line's parts around the faction's crest label (`OLYMPUS XXVII · [crest] Horde · Sat 19 Dec, 7:00 pm CST`).
+    var placeGuild: String?
+    var placeWhen: String?
+    var faction: String?
     /// The pull in the viewer's clock (`7:00 pm`), under the countdown.
     var pullTime: String?
     /// The viewer's character and answer state, always named on the Guild tab's plate:

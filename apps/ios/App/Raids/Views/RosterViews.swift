@@ -8,12 +8,14 @@ struct OfficerRow: View {
     let controller: SignupController
     let clock: RaidClock
 
+    /// Compact beside the summary (round 4 gate), still the 44 pt touch floor.
+    static let buttonHeight: CGFloat = 44
+
     var body: some View {
         let facts = controller.facts
         let locked = facts.chip == .locked
         let ended = controller.raid.viewer.toolsEnded == true
         VStack(alignment: .leading, spacing: 10) {
-            SectionLabel(text: Copy.officerLabel)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) { lockButton(locked: locked, ended: ended); copyButton(ended: ended) }
                 VStack(alignment: .leading, spacing: 10) { lockButton(locked: locked, ended: ended); copyButton(ended: ended) }
@@ -40,7 +42,7 @@ struct OfficerRow: View {
                 Text(locked ? Copy.officerUnlock : Copy.officerLock)
             }
         }
-        .buttonStyle(BrandButtonStyle(.primary, height: 48, fullWidth: false))
+        .buttonStyle(BrandButtonStyle(.primary, height: Self.buttonHeight, fullWidth: false))
         .disabled(ended || !controller.facts.canLock || controller.offline)
     }
 
@@ -53,7 +55,7 @@ struct OfficerRow: View {
                 Text(controller.copied ? Copy.officerCopied : Copy.officerCopy)
             }
         }
-        .buttonStyle(BrandButtonStyle(.quiet, height: 48, fullWidth: false))
+        .buttonStyle(BrandButtonStyle(.quiet, height: Self.buttonHeight, fullWidth: false))
         .disabled(ended)
     }
 }

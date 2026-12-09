@@ -243,6 +243,7 @@ targets:
       - path: Widgets/Shared/RaidRoleCounts.swift
       - path: Widgets/Shared/AppClock.swift
       - path: Widgets/Shared/RaidSpan.swift
+      - path: Widgets/Shared/RaidClock.swift
       - path: App/Generated/Copy.swift
       - path: App/Localizable.xcstrings
       - path: ../../docs/contracts/fixtures/app

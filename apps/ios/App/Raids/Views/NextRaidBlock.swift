@@ -123,6 +123,29 @@ struct RaidTallyLine: View {
     }
 }
 
+/// The plate's place line: the guild, its faction as the shared crest label, then when
+/// (`OLYMPUS XXVII · [crest] Horde · Sat 19 Dec, 7:00 pm CST`, the date dropped once the countdown
+/// shows); the plain line without a faction.
+struct RaidPlaceLine: View {
+    let content: NextRaidContent
+
+    var body: some View {
+        Group {
+            if let faction = content.faction, let when = content.placeWhen {
+                // Within the day the countdown names the pull, so the line keeps the guild and its faction (ios-1).
+                FactionFactsLine(
+                    before: content.placeGuild.map { [$0] } ?? [], faction: faction,
+                    after: NextRaidLineView.pullSoon(content) ? [] : [when]
+                )
+            } else {
+                Text(content.place)
+            }
+        }
+        .type(FSType.small)
+        .foregroundStyle(FSColor.ledgerInk2)
+    }
+}
+
 /// Who is coming by role on every plate: against a target the meters with each role's shortfall
 /// (dark ledger ios-2), without one the counts (`Tanks 3 · Healers 6 · Damage 15`).
 struct RaidRoleTally: View {
@@ -216,7 +239,7 @@ struct NextRaidLineView: View {
             Button(action: actions.openRaid) {
                 HStack(alignment: .center, spacing: FSSpace.space3) {
                     VStack(alignment: .leading, spacing: FSSpace.space1) {
-                        Text(content.place).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
+                        RaidPlaceLine(content: content)
                         Text(content.zone)
                             .type(FSType.cardTitle)
                             .foregroundStyle(FSColor.ledgerInk1)

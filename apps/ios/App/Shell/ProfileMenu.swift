@@ -251,6 +251,8 @@ struct ProfileMenuView: View {
             }
             .parityContent()
         }
+        // The last rows clear the home indicator rather than sit under it.
+        .contentMargins(.bottom, FSSpace.space6, for: .scrollContent)
         .ignoresSafeArea(edges: .top)
         .task { devices = await actions.loadDevices() }
         .task { notifications = await actions.loadNotifications() }
@@ -311,7 +313,7 @@ struct ProfileMenuView: View {
                         MenuRow(
                             title: character.name, titleColor: ClassColor.of(character.className), sub: ProfileMenuSummary.switchLine(character),
                             last: index == shown.count - 1 && summary.lowLevel.isEmpty
-                        ) { CharacterPortrait(character, size: Self.rowPortrait, crestFallback: true) }
+                        ) { CharacterPortrait(character, size: Self.rowPortrait) }
                     }
                     .buttonStyle(RowPressStyle())
                 }

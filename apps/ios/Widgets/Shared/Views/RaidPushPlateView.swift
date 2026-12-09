@@ -10,6 +10,7 @@ import SwiftUI
 struct RaidPushPlateView: View {
     let raid: RaidView
     var now: Date = .now
+    var clock = RaidClock()
 
     static let pad: CGFloat = 16
     static let gap: CGFloat = 6
@@ -22,7 +23,7 @@ struct RaidPushPlateView: View {
                 .font(.custom(FSFont.title, size: Self.zoneSize, relativeTo: .title3))
                 .foregroundStyle(FSColor.ledgerInk1)
                 .accessibilityAddTraits(.isHeader)
-            Text(Self.pullLine(raid, now: now))
+            Text(Self.pullLine(raid, now: now, clock: clock))
                 .font(.custom(FSFont.body, size: Self.lineSize, relativeTo: .subheadline))
                 .foregroundStyle(FSColor.ledgerInk2)
             let meters = Self.meters(raid)
@@ -45,12 +46,12 @@ struct RaidPushPlateView: View {
         return raid.size.map { Copy.raidCount(n: signed, size: $0) } ?? Copy.raidCountNoSize(n: signed)
     }
 
-    /// `Starts in 4 h 12 min · 24 of 40 signed up`; the signed count alone once the pull has passed.
-    static func pullLine(_ raid: RaidView, now: Date) -> String {
+    /// `Starts in 4 h 12 min · 7:00 pm · 24 of 40 signed up`; the signed count alone once the pull has passed.
+    static func pullLine(_ raid: RaidView, now: Date, clock: RaidClock) -> String {
         let seconds = raid.startsAt.timeIntervalSince(now)
         guard seconds >= RaidSpan.minute else { return signedLine(raid) }
         let starts = Copy.raidCountdownStarts(countdown: Copy.raidCountdownIn(span: RaidSpan.short(seconds)))
-        return [starts, signedLine(raid)].joined(separator: separator)
+        return [starts, clock.clock(raid.startsAt), signedLine(raid)].joined(separator: separator)
     }
 
     /// The four roles counted Going plus Late (`Tanks`, `Healers`, `Melee`, `Ranged`), as Home's plate.

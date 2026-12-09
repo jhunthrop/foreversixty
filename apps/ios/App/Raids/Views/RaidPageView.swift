@@ -114,13 +114,14 @@ struct RaidPageContent: View {
                     // your job, then the roster above the fold; the officer's tools and your note after it.
                     VStack(alignment: .leading, spacing: 22) {
                         RaidSummaryPlate(raid: raid, notes: notesText, unanswered: summaryUnanswered(facts))
+                        // An officer's Lock sign-ups and Copy the list, one compact row above the roster.
+                        if facts.showsOfficerTools, facts.isSignable {
+                            OfficerRow(controller: controller, clock: clock)
+                        }
                         YourJobSection(jobs: RaidAssignmentWords.jobs(raid))
                         if raid.viewer.raidNight == true { nightRow }
                         if let report = raid.match?.reportId, facts.chip == .done { reportRow(report) }
                         RosterView(controller: controller, facts: facts).id("roster")
-                        if facts.showsOfficerTools, facts.isSignable {
-                            OfficerRow(controller: controller, clock: clock)
-                        }
                         // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): for an officer the whole
                         // list, read only, with the site's planner one tap away.
                         if facts.showsOfficerTools, raid.assignments != nil {
