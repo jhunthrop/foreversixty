@@ -22,8 +22,12 @@ RAID = 'Onyxia&rsquo;s Lair'
 WHEN = 'Wed 6 Jan, 8:00 pm CST'
 AS_ME = 'as Thandrel, Damage'
 AS_ME_CAP = 'As Thandrel, Damage'
-COUNTS = '18 in, 3 late'
-ROLES = [('', 'Tanks', 2, 2), ('', 'Healers', 5, 8), ('', 'Damage', 11, 30)]
+COUNTS = '23 in, 1 late'
+# The dark-ledger plate's four role meters (approved boards 2026-12-09, design/mocks/apps/dark-ledger): damage splits into
+# melee and ranged, each against the guild's comp target.
+ROLES = [('', 'Tanks', 3, 4), ('', 'Healers', 6, 8), ('', 'Melee', 7, 12), ('', 'Ranged', 8, 16)]
+# The five answers the apps send (shared copy shared.raid.answer.*): (state, label).
+ANSWERS = [('In', 'Going'), ('Late', 'Late'), ('Bench', 'Bench'), ('Maybe', 'Maybe'), ('Out', 'Can&rsquo;t')]
 DEATHBRINGER = ('Deathbringer', 'inv_axe_09')
 # The tab badges (section 3): the member's unanswered raid, the officer's open items, the unread activity.
 MEMBER, OFFICER, ANSWERED = {'guild': 1, 'activity': 3}, {'guild': 6, 'activity': 3}, {'activity': 3}
@@ -38,7 +42,7 @@ FLOWS_CSS = '''
 .center .eyebrow{margin:0 auto -12px}.center .t-title{text-wrap:balance}
 .seal{display:block;width:84px;height:84px;margin:40px auto 8px}
 .lbl{margin:24px 0 8px;font:700 12px/16px var(--font-body);color:var(--muted)}
-.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.btns .btn{justify-content:center}
+.btns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.btns .btn{justify-content:center}
 .chips{display:flex;gap:8px}.chips .btn{flex:1;justify-content:center}
 .vstack{display:flex;flex-direction:column;gap:12px;margin-top:20px}.vstack .btn{justify-content:center}
 .sticky{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 4px;background:var(--bg);border-top:1px solid var(--line-soft);margin-top:24px}
@@ -121,9 +125,29 @@ HOME_R5_CSS = '''
 .ap.home .cdn .clk>span>span{font-size:12px;line-height:16px}
 .ap.home .blk .me{margin-top:12px;line-height:20px}
 .ap.home .blk .btns{margin-top:8px;gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.ap.home .blk .btns .btn{height:48px;min-height:48px;border:0;border-radius:0}
+.ap.home .blk .btns .btn{height:48px;min-height:48px;border:0;border-radius:0;padding:0 2px;min-width:0}
+.ap.home .blk .btns .btn+.btn{border-left:1px solid var(--line)}
 .ap.home .blk .me+.chips{margin-top:0}
 .ap.home .blk .tally{margin-top:14px}
+/* the ledger plate (2026-12-09): the four role meters two by two, the bar under its label and count */
+.ap.home .blk.ledger{padding:36px 24px 30px;border:2px solid #8a7550;box-shadow:inset 0 0 0 6px #170e09,inset 0 0 0 7px #5c4a2e}
+.ap.home .blk.ledger .tally{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.ap.home .blk.ledger .tally .meter{height:10px}
+/* iOS's plate on another day (NextRaidLineView): the guild and the date, the zone, who is coming, the zone's icon at the right,
+   then the meters, who the answer is for and the five answers */
+.ap.home .pl-top{display:flex;align-items:flex-start;gap:12px}.ap.home .pl-top>div{flex:1}
+.ap.home .pl-top .r5p{display:block;color:var(--text)}.ap.home .pl-top .r5z{display:block;margin:2px 0}
+[data-platform=ios] .ap.home .blk.ledger{padding:18px 20px 14px}
+[data-platform=ios] .ap.home .blk.ledger:has(.pl-top){padding-top:26px}
+[data-platform=ios] .ap.home .blk.ledger .btns .btn{height:44px;min-height:44px}
+[data-platform=ios] .ap.home .blk.ledger .tally{margin-top:12px;row-gap:8px}
+[data-platform=ios] .ap.home .blk.ledger .tally .t{gap:4px}[data-platform=ios] .ap.home .blk.ledger .tally .meter{height:8px}
+[data-platform=ios] .ap.home .blk.ledger .tally+.rows{margin-top:6px}
+[data-platform=ios] .ap.home .blk.ledger:has(.pl-top) .tally{margin:38px 0 30px}
+/* iOS's feed rows on Home sit 6 pt taller: three lines on the 18 pt sub line plus the row's own padding */
+[data-platform=ios] .ap.home section .act-row{padding-block:13px}
+.ap.home .unl{display:flex;align-items:center;flex-wrap:wrap;min-height:44px;margin:0;font:400 15px/20px var(--font-body);color:#fff}
+.ap.home .unl .sep{color:var(--muted)}.ap.home .unl .lk{font-weight:700;color:#d8b76a}
 .ap.home .blk:has(.cdn) .tally+.rows{margin-top:14px;border-top:1px solid var(--line)}
 .ap.home .blk:has(.cdn) .rows+.rows{margin-top:4px}
 .ap.home .blk:not(:has(.cdn)) .rows{margin-top:0}
@@ -175,7 +199,7 @@ def _page(body: str, title: str, home: bool = False) -> str:
 
 def _signup_buttons(selected: str = '') -> str:
     return '<div class="btns" role="group" aria-label="Your answer">' + ''.join(
-        Button(x, primary=(x == selected), small=True) for x in ('In', 'Late', 'Bench', 'Out')) + '</div>'
+        Button(label, primary=(state == selected), small=True) for state, label in ANSWERS) + '</div>'
 
 
 def _late_chips(chosen: str = '') -> str:
@@ -184,7 +208,7 @@ def _late_chips(chosen: str = '') -> str:
         Button(x, primary=(x == chosen), small=True) for x in ('15 min', '30 min', '60 min')) + '</div>'
 
 
-def _raid_card(officer: bool = False, answered: str = '', late: bool = False) -> str:
+def _raid_card(platform: str, officer: bool = False, answered: str = '', late: bool = False) -> str:
     """The next raid (F1): the countdown, who you answer as, the four answers (the current one selected, so a change is one
     tap), who is coming, what is not ready; an officer's open items with their one action. late: Late's minutes are open."""
     cd = Countdown(f'Olympus XXVII &middot; {RAID} tonight', [('02', 'hours'), ('48', 'min')],
@@ -197,17 +221,22 @@ def _raid_card(officer: bool = False, answered: str = '', late: bool = False) ->
     ready = Rows([Row('2 things before you pull', 'No flask in your bags; boots not enchanted &middot; from your last log-out, 9 h ago', slim=True)], open_=True)
     # round 5 (HOME_R5_CSS): the card titles the zone and puts the guild before the time
     r5 = f'<h2 class="r5 r5z">{RAID}</h2><p class="r5 r5p">Olympus XXVII &middot; {WHEN}</p>'
-    return r5 + cd + me + _signup_buttons(answered) + how_late + Tally(ROLES) + ready + (_needs_you() if officer else '')
+    return r5 + cd + me + _signup_buttons(answered) + how_late + Tally(ROLES) + ready + (_needs_you(platform) if officer else '')
 
 
-def _needs_you() -> str:
-    """The officer's open items (F3): the unanswered with the short role named, the applicant; the badge's number."""
+def _needs_you(platform: str) -> str:
+    """The officer's open items (F3): the unanswered with the short role named, the applicant; the badge's number. iOS on the
+    dark ledger: the unanswered as one line with its gilt Ping on Discord link, then the applicant's row."""
+    if platform == 'ios':
+        return ('<p class="unl">5 have not answered<span class="sep"> &middot; </span><a class="lk" href="#">Ping on Discord &rsaquo;</a></p>'
+                + Rows([Row('1 applicant', 'Mirelle, Holy Priest 60, 2 min ago')], open_=True))
     return Rows([Row('5 have not answered, 2 of them healers', 'Healers short by 3', trail=Button('Ping on Discord', small=True), link=False),
                  Row('1 applicant', 'Mirelle, Holy Priest 60, 2 min ago')], open_=True)
 
 
-def _blk(inner: str, region: str = 'countdowns') -> str:
-    return f'<div class="blk" data-region="{region}">{inner}</div>'
+def _blk(inner: str, region: str = 'countdowns', ledger: bool = False) -> str:
+    """ledger: the raid's ornate plate on the dark ledger (2026-12-09)."""
+    return f'<div class="blk{" ledger" if ledger else ""}" data-region="{region}">{inner}</div>'
 
 
 # ------------------------------------------------------------------------------------------------ the profile menu
@@ -225,11 +254,12 @@ YOU_LINE = 'Fury Warrior &middot; 60 &middot; Raider'
 ITEM_LEVEL = {'Lightvow': 61, 'Kaelor': 44, 'Felsnap': 31, 'Brewmist': 19, 'Ashmantle': 15, 'Pockets': 5}
 NEWEST_DEVICE = {'ios': 'iPhone 17', 'android': 'Pixel 9'}
 # The tools, in the order the owner ruled (2026-11-08); the ones a signed-out visitor can use carry True.
-TOOLS = [('Guides', 'Your spec&rsquo;s guide, then every class', True), ('Tiers', 'Every spec, this week', True),
-         ('Patch notes', 'The game and the site', True), ('Sims', 'Your server runs and saved sims', False),
-         ('Logs and reports', 'Your reports and the coach', False), ('Planner', 'Your builds and the guide builds', True),
+TOOLS = [('Guides', 'Your spec&rsquo;s guide, then every class', True), ('Tier list', 'Every spec, this week', True),
+         ('Patch notes', 'The game and the site', True), ('Sim', 'Your server runs and saved sims', False),
+         ('Your reports', 'Your reports and the coach', False), ('Planner', 'Your builds and the guide builds', True),
          ('Rankings', 'Your spec and your guild', True)]
-ACCOUNT = [('Notifications', 'Gear and sims, guild ladder, tiers off'), ('Plan', 'Premium &middot; Founder price'), ('Devices', '3 signed in'),
+# No Plan row: every feature is free since 2026-12-06 (guild boosts), and the ledger drawer has none.
+ACCOUNT = [('Notifications', 'Gear and sims, guild ladder, tiers off'), ('Devices', '3 signed in'),
            ('Offline data', '26.6 MB on this phone'), ('Settings', 'Sign out, delete account')]
 
 
@@ -260,7 +290,15 @@ MENU_R5_CSS = """
 .r5menu .foot{margin:24px 0;display:flex;flex-direction:column;gap:4px}
 /* iOS (lane M5i, m-ios-menu): the band runs under the status bar, You 18 under it; a label row is 44 */
 [data-platform=ios] .r5menu .you{padding-top:calc(var(--status) + 18px)}
-[data-platform=ios] .r5menu .row:not(:has(.s)){min-height:44px}
+[data-platform=ios] .r5menu .row:not(:has(.s)){min-height:44px}[data-platform=ios] .r5menu .row.ch{padding:6px 0}
+/* Android on the dark ledger (2026-12-09, board android-6-drawer): You on an oxblood card with its left rule, the section
+   titles as spaced caps over a hairline */
+[data-platform=android] .r5menu .you{background:none;border-bottom:0}
+[data-platform=android] .r5menu .yt:not([style]){padding:7px 8px 7px 8px;background:#4a1a14;border-left:4px solid #b0392c}
+[data-platform=android] .r5menu h3{display:flex;align-items:center;gap:12px;padding:12px 0 6px;font:600 12px/16px var(--font-body);
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+[data-platform=android] .r5menu .row{align-items:flex-start;text-align:left}[data-platform=android] .r5menu .row.ch{padding:6px 0;align-items:center}
+[data-platform=android] .r5menu h3::after{content:"";flex:1;border-top:1px solid #5c4a2e}
 """
 
 
@@ -338,16 +376,23 @@ def _head(leveler: bool = False) -> str:
 # drop's icon (iOS titles the place, Android the item). The rows are the gear the Gear tab can reach (Greenhammer waits for
 # the first raids), as the Android parity fixture has them.
 UPGRADES = {
-    'raid': ('12 upgrades &middot; +47.5 DPS', 4, [
-        ('Lionheart Helm', 'inv_helmet_36', 'Head &middot; Blacksmithing &middot; replaces Helm of Valor', '+14.5'),
-        ('Don Julio&rsquo;s Band', 'inv_jewelry_ring_35', 'Finger &middot; Stormpike Guard, needs revered', '+6.8'),
-        ('Timbermaw Tunic', 'inv_chest_fur', 'Chest &middot; Leatherworking', '+5.3')],
+    # the ledger rows (2026-12-09): the slot and the source, one line, as the app story's character.home.gorvash answer has them
+    'raid': ('11 upgrades &middot; +44.3 DPS', 4, [
+        ('Lionheart Helm', 'inv_helmet_36', 'Head &middot; Blacksmithing', '+14.5'),
+        ('Don Julio&rsquo;s Band', 'inv_jewelry_ring_35', 'Finger &middot; Frostwolf Clan', '+6.8'),
+        ('Ironwood Blade', 'inv_sword_07', 'Main hand &middot; Blacksmithing', '+5.9')],
         ('Blackrock Spire', 'Blackcrow', 3, 'inv_weapon_crossbow_02', '8%', '+1.9')),
     'leveler': ('6 upgrades &middot; +3.1 DPS', 3, [
         ('Felbough Arm', 'inv_spear_08', 'Main hand &middot; Fel Ancient, Ashenvale', '+1.3'),
         ('Cartilage Shapers', 'inv_gauntlets_18', 'Hands &middot; quest, Lyn the Ignored', '+0.8'),
         ('Ring of Precision', 'inv_jewelry_ring_14', 'Finger &middot; Blackfathom Deeps', '+0.6')],
         ('Blackfathom Deeps', 'Ring of Precision', 3, 'inv_jewelry_ring_14', '', '+0.6')),
+    # iOS's Home fixture (AppTests/Home/HomeFlowTestData.swift) still names the worn item a row replaces and the reputation it needs
+    'raid-ios': ('12 upgrades &middot; +47.5 DPS', 4, [
+        ('Lionheart Helm', 'inv_helmet_36', 'Head &middot; Blacksmithing &middot; replaces Helm of Valor', '+14.5'),
+        ('Don Julio&rsquo;s Band', 'inv_jewelry_ring_35', 'Finger &middot; Stormpike Guard, needs revered', '+6.8'),
+        ('Timbermaw Tunic', 'inv_chest_fur', 'Chest &middot; Leatherworking', '+5.3')],
+        ('Blackrock Spire', 'Blackcrow', 3, 'inv_weapon_crossbow_02', '8%', '+1.9')),
 }
 SYNCED = 'Synced 2 h ago from the addon'
 
@@ -363,7 +408,7 @@ def _best_run(platform: str, place: str, item: str, q: int, ic: str, chance: str
 def _upgrades(platform: str, leveler: bool = False, tonight: bool = True) -> str:
     """Next upgrades (F5): three, each with its gain and where it comes from; Best run as a row (left out on a raid day: the
     raid is tonight)."""
-    meta, quality, picks, run = UPGRADES['leveler' if leveler else 'raid']
+    meta, quality, picks, run = UPGRADES['leveler' if leveler else ('raid-ios' if platform == 'ios' else 'raid')]
     rows = ''.join(ItemRow(n, quality, icon(i, 40, f'q{quality}'), src, gain=(g, 'DPS', '')) for n, i, src, g in picks)
     if tonight:
         rows += _best_run(platform, *run)
@@ -427,13 +472,31 @@ def _raid_line(platform: str, answered: str = '') -> str:
     counts and who it is for (round 3, AS5)."""
     sub = f'{COUNTS} &middot; {AS_ME_CAP}' if answered else f'{COUNTS} &middot; you have not answered, {AS_ME}'
     row = Rows([Row(f'{RAID} &middot; {WHEN}', sub, icon(ONY, 40))], open_=True)
+    if platform == 'ios':
+        return _blk(_raid_plate_ios(answered), ledger=True)
     return _blk(row + _tally_line(platform) + _signup_buttons(answered))
 
 
-def _raid_live() -> str:
+def _raid_plate_ios(answered: str = '') -> str:
+    """iOS's raid on another day (dark ledger ios-1, NextRaidLineView): the plate with the date in place of the clock."""
+    me = f'<p class="t-small me">{AS_ME_CAP if answered else "You have not answered, " + AS_ME}</p>'
+    top = (f'<div class="pl-top"><div><span class="r5p">Olympus XXVII &middot; {WHEN}</span><span class="r5z">{RAID}</span>'
+           f'<span class="r5p">{COUNTS}</span></div>{icon(ONY, 40)}</div>')
+    return top + Tally(ROLES) + me + _signup_buttons(answered)
+
+
+def _normal_day(platform: str, answered: str = '') -> str:
+    """Any other day: Android leads with the upgrades and the raid line under them; iOS leads with the raid's plate (ios-1)."""
+    if platform == 'ios':
+        return _raid_line(platform, answered) + _upgrades(platform)
+    return _upgrades(platform) + _raid_line(platform, answered)
+
+
+def _raid_live(platform: str) -> str:
     return _blk(Countdown(f'Olympus XXVII &middot; {RAID} in progress', None,
                           f'<p class="t-small">Pulled 1 h 12 min ago &middot; {COUNTS} &middot; you are In {AS_ME}</p>'
-                          '<p style="margin-top:8px"><a class="link" href="#">Open raid night &rsaquo;</a></p>', 'guild', live=True))
+                          '<p style="margin-top:8px"><a class="link" href="#">Open raid night &rsaquo;</a></p>', 'guild', live=True),
+                ledger=platform == 'android')
 
 
 def _last_night() -> str:
@@ -450,15 +513,17 @@ def _find_guild() -> str:
 
 
 HOME = {
-    'home-raid-day': lambda: _home(lambda p: _head() + _blk(_raid_card()) + _upgrades(p, tonight=False) + _changed('day'), 'Home', MEMBER),
-    'home-raid-day-late': lambda: _home(lambda p: _head() + _blk(_raid_card(late=True)) + _upgrades(p, tonight=False) + _changed('day'), 'Home', ANSWERED),
-    'home-raid-day-officer': lambda: _home(lambda p: _head() + _blk(_raid_card(officer=True)) + _upgrades(p, tonight=False) + _changed('day'), 'Home', OFFICER),
-    'home-raid-live': lambda: _home(_head() + _raid_live() + _changed('live'), 'Home', ANSWERED),
+    'home-raid-day': lambda: _home(lambda p: _head() + _blk(_raid_card(p), ledger=True) + _upgrades(p, tonight=False) + _changed('day'), 'Home', MEMBER),
+    'home-raid-day-late': lambda: _home(lambda p: _head() + _blk(_raid_card(p, late=True), ledger=True) + _upgrades(p, tonight=False) + _changed('day'),
+                                        'Home', ANSWERED),
+    'home-raid-day-officer': lambda: _home(lambda p: _head() + _blk(_raid_card(p, officer=True), ledger=True) + _upgrades(p, tonight=False)
+                                           + _changed('day'), 'Home', OFFICER),
+    'home-raid-live': lambda: _home(lambda p: _head() + _raid_live(p) + _changed('live'), 'Home', ANSWERED),
     'home-after-raid': lambda: _home(lambda p: _head() + _last_night() + _upgrades(p) + _changed('after'), 'Home', ANSWERED),
-    'home-60': lambda: _home(lambda p: _head() + _upgrades(p) + _raid_line(p) + _changed('day'), 'Home', MEMBER),
+    'home-60': lambda: _home(lambda p: _head() + _normal_day(p) + _changed('day'), 'Home', MEMBER),
     # no avatar_url yet (a new character, a failed media fetch): the crest stands in on the profile button
-    'home-60-noavatar': lambda: _home(lambda p: _head() + _upgrades(p) + _raid_line(p) + _changed('day'), 'Home', MEMBER, avatar=None),
-    'home-60-answered': lambda: _home(lambda p: _head() + _upgrades(p) + _raid_line(p, 'In') + _changed('day'), 'Home', ANSWERED),
+    'home-60-noavatar': lambda: _home(lambda p: _head() + _normal_day(p) + _changed('day'), 'Home', MEMBER, avatar=None),
+    'home-60-answered': lambda: _home(lambda p: _head() + _normal_day(p, 'In') + _changed('day'), 'Home', ANSWERED),
     'home-noguild': lambda: _home(lambda p: _head() + _upgrades(p) + _changed('day', 2) + _find_guild(), 'Home', {'activity': 2}),
     'home-34': lambda: _home(lambda p: _head(leveler=True) + _upgrades(p, leveler=True) + _changed('leveler', 1), 'Home', {'activity': 1}, who='hunter'),
     # loading: the head and the blocks at their final size, no shift when they fill
@@ -495,8 +560,8 @@ RAID_R5_CSS = """
 .r5raid .chip{flex:none;padding:3px 10px;border-radius:4px;background:#0f6064;border:1px solid #408076;color:#fff;font:700 13px/18.29px var(--font-body)}
 .r5raid .btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:48px;min-height:48px;margin:0;padding:0 16px;
   border:1px solid var(--line);border-radius:4px;background:none;color:#fff;font:600 14px/20px var(--font-body)}
-.r5raid .seg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border:1px solid #5a5d70;border-radius:24px;overflow:hidden}
-.r5raid .seg .btn{height:48px;min-height:48px;border:0;border-radius:0}.r5raid .seg .btn+.btn{border-left:1px solid #5a5d70}
+.r5raid .seg{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;border:1px solid #5a5d70;border-radius:24px;overflow:hidden}
+.r5raid .seg .btn{height:48px;min-height:48px;border:0;border-radius:0;padding:0 2px;min-width:0}.r5raid .seg .btn+.btn{border-left:1px solid #5a5d70}
 .r5raid .seg .btn.on,.r5raid .lm .btn.on{background:#408076}
 .r5raid .lm{display:flex;gap:8px;margin-top:8px}.r5raid .lm .btn{border-color:#5a5d70;border-radius:8px}
 .r5raid .row{display:block;min-height:0;padding:10px 0;border-bottom:1px solid var(--line)}.r5raid .row:last-child{border-bottom:0}
@@ -549,6 +614,16 @@ RAID_R5_CSS = """
 [data-platform=ios] .r5raid .rfoot{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:8px}
 [data-platform=ios] .r5raid .rfoot p{padding:0;line-height:18px}
 [data-platform=ios] .r5raid .rfoot p.warn{color:var(--muted)}
+/* the dark ledger (2026-12-09): the next raid on the ornate plate, the zone in the display face, the four role meters two by two */
+.r5raid .blk-r5[data-region=section-next-raid]>.pn:has(.seg){padding:16px 24px 13px;border:2px solid #8a7550;border-radius:8px;
+  box-shadow:inset 0 0 0 6px #170e09,inset 0 0 0 7px #5c4a2e}
+.r5raid [data-region=section-next-raid] .rl b{font:400 24px/30px var(--font-title);color:#f3eee2}
+.r5raid [data-region=section-next-raid] .tally{margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.r5raid [data-region=section-next-raid] .tally .meter{height:10px}
+.r5raid .unl{display:flex;align-items:center;flex-wrap:wrap;min-height:44px;margin:0;font:400 15px/20px var(--font-body);color:#fff;border-bottom:1px solid var(--line)}
+.r5raid .unl .sep{color:var(--muted)}.r5raid .unl .lk{font-weight:700;color:#d8b76a}
+.r5raid [data-region=section-next-raid] .notes{-webkit-line-clamp:3;font-size:14px;line-height:20px;margin-top:12px}
+[data-platform=ios] .r5raid .blk-r5[data-region=section-next-raid]>.pn:has(.seg){padding:43px 24px 40px}
 """
 
 # Who is coming (S6, one tally model on both apps): `Healers 5 of 8 · 3 short` in tone, the names in class colour, a Late
@@ -643,8 +718,9 @@ def _r5_coming(platform: str, officer: bool = False, foot: bool = True, targets:
 def _r5_head(platform: str, answer: str, late_min: int | None = None, status: str = '') -> str:
     """The raid head: the zone, the time and the pull, the invite time and size, who the answer is for (round 3: no answer
     chip, the answers are the state); the four answers (Android's 48 dp pill, iOS's Segmented), Late's minutes (Android asks
-    How late? over them), the status line; the officers' notes, two lines, close the card on both."""
-    seg = ''.join(f'<a class="btn{" on" if x == answer else ""}" href="#">{x}</a>' for x in ('In', 'Late', 'Bench', 'Out'))
+    How late? over them), the status line; the officers' notes, two lines, close the card on both. The dark ledger
+    (2026-12-09): five answers, the plate's ornate frame, the zone in the display face and the four role meters over the notes."""
+    seg = ''.join(f'<a class="btn{" on" if state == answer else ""}" href="#">{label}</a>' for state, label in ANSWERS)
     ask = '<p class="hl">How late?</p>' if platform == 'android' else ''
     late = (ask + '<div class="lm">' + ''.join(f'<a class="btn{" on" if m == late_min else ""}" href="#">{m} min</a>' for m in (15, 30, 60)) + '</div>'
             if answer == 'Late' else '')
@@ -653,7 +729,7 @@ def _r5_head(platform: str, answer: str, late_min: int | None = None, status: st
     return (f'<div class="blk-r5" data-region="section-next-raid"><div class="pn"><div class="hd"><div class="rl">{icon(ONY, 40)}'
             f'<div class="tx"><b>{RAID}</b><span class="s">8:00 pm CST &middot; pull in 2 h 48 min</span><span class="s">{RAID_INVITES}</span>'
             f'<span class="s">{AS_ME_CAP}</span></div>'
-            f'</div><div class="seg">{seg}</div>{late}{stl}{notes}</div></div></div>')
+            f'</div><div class="seg">{seg}</div>{late}{stl}{Tally(ROLES)}{notes}</div></div></div>')
 
 
 def _r5_ready(items: list, title: str = 'Before you pull') -> str:
@@ -668,6 +744,14 @@ def _r5_lone(title: str, lines: list[str], button: str, primary: bool = False) -
     return _r5_section(title, notes + f'<a class="btn wide{" primary" if primary else ""}" href="#">{button}</a>')
 
 
+def _unanswered_item(platform: str) -> str:
+    """The officer's unanswered item: Android's row with its Ping button; iOS's one gilt-linked line on the ledger (ios-3)."""
+    if platform == 'ios':
+        return ('<p class="unl">5 have not answered, 2 of them healers<span class="sep"> &middot; </span>'
+                '<a class="lk" href="#">Ping on Discord &rsaquo;</a></p>')
+    return _r5_row('5 have not answered, 2 of them healers', 'Healers short by 3', trail='<a class="btn" href="#">Ping on Discord</a>')
+
+
 def _raid_r5(state: str, platform: str) -> str:
     """The Raid tab's body in round 5 (RAID_R5_CSS); the states and words are raid()'s. Round 2 (review backfill): an
     officer's Needs you sits directly under the head (G3)."""
@@ -675,8 +759,8 @@ def _raid_r5(state: str, platform: str) -> str:
     if state in ('member', 'officer', 'signup'):
         # signup: Late with 30 minutes just sent, so the status line says Saved.
         head = _r5_head(platform, 'Late', 30, 'Saved.') if state == 'signup' else _r5_head(platform, 'In')
-        needs = (_r5_section('Needs you', _r5_row('5 have not answered, 2 of them healers', 'Healers short by 3', trail='<a class="btn" href="#">Ping on Discord</a>')
-                             + _r5_row('1 applicant', 'Mirelle, Holy Priest 60, 2 min ago'), meta='6 open') if state == 'officer' else '')
+        needs = (_r5_section('Needs you', _unanswered_item(platform) + _r5_row('1 applicant', 'Mirelle, Holy Priest 60, 2 min ago'), meta='6 open')
+                 if state == 'officer' else '')
         return head + needs + _r5_coming(platform, officer=state == 'officer') + _r5_ready(R5_READY) + pages
     if state == 'noraid':
         return ('<div class="blk-r5" data-region="section-next-raid"><div class="pn"><p class="note" style="margin:0;padding:8px 0;font-size:14px;line-height:20px">'
@@ -788,8 +872,39 @@ R5_WHERE = [('Blackrock Spire', 'Blackcrow &middot; Shadow Hunter Vosh&rsquo;gaj
             ('Stormpike Guard', 'Don Julio&rsquo;s Band, needs revered', 'inv_jewelry_ring_35', 4, '1 upgrade &middot; +6.8 DPS')]
 # The header line (round 2): the measured total, the gains not modelled, when the gear synced; the apps order it apart.
 # The header line (round 3): what the apps compute from the fixture (12 upgrades, their gains together, the synced age).
-GEAR_SUMMARY = '+47.5 DPS from 12 upgrades &middot; synced 2 h ago'
-GEAR_FACTS = '60 raid &middot; Alliance &middot; 5 of 17 slots match the list &middot; <a href="#">Change</a>'
+GEAR_SUMMARY = '+44.3 DPS from 11 upgrades &middot; synced 2 h ago &middot; 1 gain not modelled yet'
+GEAR_FACTS = '60 raid &middot; Horde &middot; 5 of 17 slots match the list'
+# The dark ledger (2026-12-09, boards android-4-gear and ios-4-gear): Change is a bronze button of its own, not a link.
+GEAR_LEDGER_CSS = """
+.r5gear .chg{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;margin-top:12px;border-radius:6px;
+  background:linear-gradient(#7a4f24,#5a3716);border:2px solid #3b240e;box-shadow:inset 0 0 0 1px #b07a3c;color:#f3e2c0;font:700 15px/20px var(--font-body)}
+[data-platform=android] .r5gear .pd{border:2px solid #8a7550;box-shadow:inset 0 0 0 6px #170e09,inset 0 0 0 7px #5c4a2e}
+[data-platform=android] .r5gear .strip{padding:10px 16px;background:none;border-bottom:1px solid #5c4a2e}
+[data-platform=android] .r5gear .lead{padding:12px 16px 0}
+[data-platform=android] .r5gear .lead [data-region=controls]>span{display:block}
+[data-platform=android] .r5gear .ls{padding:12px 16px 20px}[data-platform=android] .r5gear .ls>div{row-gap:8px}
+/* iOS: the title on the band (Gear, the spec in gilt, the band and faction), the ornate summary plate, Where to go, then Every
+   slot: the paperdoll's head over the two-column list */
+.r5gear .gt h1{margin:0;font:400 34px/32px var(--font-title);color:#f3eee2}
+.r5gear .gt .gilt{display:block;font:400 15px/20px var(--font-body);color:#d8b76a}
+.r5gear .gt .ln{display:block;font:400 13px/20px var(--font-body);color:var(--muted)}
+.r5gear .gt{padding:0 4px}
+.r5gear .plate{display:block;padding:12px 18px 10px;border:2px solid #8a7550;border-radius:8px;background:#2a1d12;
+  box-shadow:inset 0 0 0 5px #2a1d12,inset 0 0 0 6px #5c4a2e}
+.r5gear .plate .fx{display:flex;gap:16px;align-items:flex-start}.r5gear .plate .fx img{width:48px;height:48px;border-radius:50%;flex:none}
+.r5gear .plate .fg{flex:1}.r5gear .plate .fg b{display:block;font:400 30px/34px var(--font-title);color:#f3eee2}
+.r5gear .plate .fg b.up{color:#32ae88}.r5gear .plate .fg span{display:block;font:400 13px/18px var(--font-body);color:var(--text)}
+.r5gear .plate .sy{margin:10px 0 0;font:400 13px/18px var(--font-body);color:var(--muted)}
+[data-platform=ios] .ap.r5gear{padding:0 12px 22px}
+[data-platform=ios] .ap.r5gear>section{margin-top:20px}
+[data-platform=ios] .r5gear .pn .row{padding:7px 0}[data-platform=ios] .r5gear .plate .chg{margin-top:8px}[data-platform=ios] .r5gear .plate .sy{margin-top:6px}[data-platform=ios] .r5gear .plate .fg b{line-height:30px}
+[data-platform=ios] .r5gear .es{margin-top:20px}
+[data-platform=ios] .r5gear .es>h2{margin:0 0 8px;font:400 21px/26px var(--font-title);color:#f3eee2}
+[data-platform=ios] .r5gear .es .ph{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid #000}
+[data-platform=ios] .r5gear .es .ph b{flex:1;font:400 19px/23px var(--font-title);color:#f3eee2}
+[data-platform=ios] .r5gear .es .ph svg{width:40px;height:40px;flex:none}
+[data-platform=ios] .r5gear .es .ls{padding:10px 12px 12px}
+"""
 
 
 def _r5_gear_row(title: str, sub: str, lead: str, color: str = '#fff') -> str:
@@ -797,28 +912,46 @@ def _r5_gear_row(title: str, sub: str, lead: str, color: str = '#fff') -> str:
     return f'<div class="row">{lead}<div><b class="t" style="color:{color}">{title}</b>{s}</div></div>'
 
 
-def _gear_page_r5(platform: str) -> str:
-    """The Gear tab's body in round 5 (GEAR_R5_CSS)."""
-    cells = ''.join(f'<div class="cell"><span class="sk">{icon(ic, 38, f"q{q}")}</span><div><span class="n" style="color:{QCOL[q]}">{name}</span>'
-                    f'<span class="s">{slot} &middot; ' + ('Equipped' if g is None else f'<span class="g">{g} DPS</span>') + '</span></div></div>'
-                    for slot, name, ic, q, _, g in R5_DOLL)
-    doll = (f'<div class="pd"><div class="strip"><span class="med"><img src="{AVATAR.format(name="thandrel")}" alt=""></span>'
-            f'<h1>Fury Warrior</h1><b>1,004 <small>DPS</small></b></div>'
-            + _gear_lead(platform)
-            + f'<div class="ls"><div data-region="slots">{cells}</div></div></div>')
+def _gear_cells() -> str:
+    return ''.join(f'<div class="cell"><span class="sk">{icon(ic, 38, f"q{q}")}</span><div><span class="n" style="color:{QCOL[q]}">{name}</span>'
+                   f'<span class="s">{slot} &middot; ' + ('Equipped' if g is None else f'<span class="g">{g} DPS</span>') + '</span></div></div>'
+                   for slot, name, ic, q, _, g in R5_DOLL)
+
+
+def _gear_where() -> str:
     where = ''.join(_r5_gear_row(t, f'{s}<br>{fig}', icon(ic, 40, f'q{q}')) for t, s, ic, q, fig in R5_WHERE)
-    body = doll + (f'<section data-region="{region_slug("Where to go")}"><div class="sh"><h2>Where to go</h2></div>'
-                   f'<div class="pn">{where}</div></section>')
-    return build_page('Gear', f'<div class="ap r5gear">{body}</div><style>{FLOWS_CSS}{GEAR_R5_CSS}</style>',
-                      note='Native app mock (design/specs/2026-11-08-app-flows.md), round 5.')
+    return (f'<section data-region="{region_slug("Where to go")}"><div class="sh"><h2>Where to go</h2></div>'
+            f'<div class="pn">{where}</div></section>')
 
 
-def _gear_lead(platform: str) -> str:
-    """The line naming the list with Change, then the measured header (iOS holds the controls region to the line alone)."""
-    summary = f'<span class="sum">{GEAR_SUMMARY}</span>'
+def _crest_mark(cls: str, px: int) -> str:
+    """The class crest drawn as an SVG image: the paperdoll head's crest, which the apps do not count as an item."""
+    src = crest_img(cls, px).split('src="', 1)[1].split('"', 1)[0]
+    return f'<svg width="{px}" height="{px}" viewBox="0 0 {px} {px}" aria-hidden="true"><image href="{src}" width="{px}" height="{px}"/></svg>'
+
+
+def _gear_page_r5(platform: str) -> str:
+    """The Gear tab's body on the dark ledger (GEAR_R5_CSS, GEAR_LEDGER_CSS). Android: the paperdoll plate (the strip, the list
+    named with Change, the two-column slots), then Where to go. iOS: the title on the band, the summary plate with Change,
+    Where to go, then Every slot."""
     if platform == 'ios':
-        return f'<p class="lead"><span data-region="controls">{GEAR_FACTS}</span>{summary}</p>'
-    return f'<p class="lead"><span data-region="controls"><span>{GEAR_FACTS}</span>{summary}</span></p>'
+        body = ('<div class="gt"><h1>Gear</h1><span class="gilt">Fury Warrior</span><span class="ln">60 raid &middot; Horde</span></div>'
+                f'<div class="plate" data-region="controls"><div class="fx">{crest_img("warrior", 48)}'
+                '<div class="fg"><b>5 of 17</b><span>slots match the list</span></div>'
+                '<div class="fg"><b class="up">+44.3</b><span>DPS from 11 upgrades</span></div></div>'
+                '<p class="sy">synced 2 h ago</p><a class="chg" href="#">Change</a></div>'
+                + _gear_where()
+                + f'<div class="es"><h2>Every slot</h2><div class="pd"><div class="ph">{_crest_mark("warrior", 40)}'
+                '<b>Fury Warrior</b><span>1,004 DPS</span></div>'
+                f'<div class="ls"><div data-region="slots">{_gear_cells()}</div></div></div></div>')
+    else:
+        body = (f'<div class="pd"><div class="strip"><span class="med"><img src="{AVATAR.format(name="thandrel")}" alt=""></span>'
+                f'<h1>Fury Warrior</h1><b>1,004 <small>DPS</small></b></div>'
+                f'<div class="lead"><div data-region="controls"><span>{GEAR_FACTS}</span><span class="sum">{GEAR_SUMMARY}</span>'
+                '<a class="chg" href="#">Change</a></div></div>'
+                f'<div class="ls"><div data-region="slots">{_gear_cells()}</div></div></div>' + _gear_where())
+    return build_page('Gear', f'<div class="ap r5gear">{body}</div><style>{FLOWS_CSS}{GEAR_R5_CSS}{GEAR_LEDGER_CSS}</style>',
+                      note='Native app mock (design/specs/2026-11-08-app-flows.md), the dark ledger.')
 
 
 def _item_sheet_r5(platform: str) -> str:
@@ -864,6 +997,18 @@ ACTIVITY = [
     ('This week', [('inv_misc_book_09', 'Fury Warrior moved to S', 'Raid tiers, 60', 'Tiers', 'Tue', False),
                    ('inv_misc_book_09', 'Fury Warrior BiS changed', f'A new pick for Hands: <span style="color:{QCOL[4]}">Theramore Gauntlets</span>', 'Gear and sims', 'Tue', False)]),
 ]
+# Android's feed on the board day (Sat 19 Dec 2026, 2:48 pm CST; the Android parity fixture ActivityFixtures): the raid is
+# tonight, the BiS change and the tier move were yesterday, the raid post and last week's loot and report this week.
+ACTIVITY_BOARD_DAY = [
+    ('Today', [('ability_warrior_innerrage', 'Kaelra passed you in the guild sims', 'You are #7 of 14', 'Guild ladder', '1 h ago', True),
+               (ONY, 'Healers short for Onyxia tonight', '2 of 8 missing', 'Raids', '2 h ago', True),
+               ('inv_misc_pocketwatch_01', 'Sim done: 894 DPS &plusmn;6', '+21 vs your last', 'Gear and sims', '3 h ago', True)]),
+    ('Yesterday', [('inv_misc_book_09', 'Fury Warrior BiS changed', f'A new pick for Hands: <span style="color:{QCOL[4]}">Theramore Gauntlets</span>', 'Gear and sims', '6:02 pm', False),
+                   ('inv_misc_book_09', 'Fury Warrior moved to S', 'Raid tiers, 60', 'Tiers', '10:00 am', False)]),
+    ('This week', [(ONY, 'Onyxia&rsquo;s Lair', 'Sat 19 Dec, 7:00 pm CST &middot; 40-man', 'Raids', 'Posted Thu', False),
+                   ('inv_axe_09', 'Loot awarded', f'<span style="color:{QCOL[4]}">Deathbringer</span> to you, Onyxia&rsquo;s Lair', 'Gear and sims', 'Wed', False),
+                   (ONY, 'Onyxia&rsquo;s Lair report ready', '87th percentile, your best on Onyxia so far &middot; the coach has 2 notes', 'Logs', 'Wed', False)]),
+]
 # The row's figure (round 3, row 11): once, at its end, formatted like the rest.
 ACTIVITY_FIGURES = {'Kaelra passed you in the guild sims': '1,196 DPS'}
 GROUPS = ['All', 'Raids', 'Gear and sims', 'Logs', 'Guild ladder', 'Tiers']
@@ -898,6 +1043,18 @@ ACTIVITY_R5_CSS = """
 .r5act .note{margin:0;padding:8px 0;font:400 13px/20.57px var(--font-body);color:var(--text)}
 .r5act .wide{display:flex;align-items:center;justify-content:center;height:48px;margin:12px 0;border-radius:4px;background:#0f6064;border:1px solid #408076;
   color:#fff;font:700 15px/20px var(--font-body)}
+/* iOS on the dark ledger: the large title and Mark all read in the content, the chips inset under it, the days as spaced labels */
+[data-platform=ios] .r5act .th{display:flex;align-items:baseline;height:51px;padding:0 2px}
+[data-platform=ios] .r5act .th h1{margin:0;font:400 34px/41px var(--font-title);color:#f3eee2}
+[data-platform=ios] .r5act .th .act{margin-left:auto;font:600 15px/20px var(--font-body);color:var(--gold)}
+[data-platform=ios] .r5act .bandc{padding-left:32px;background:none;border-bottom:0}
+[data-platform=ios] .ap.r5act>.th+*{margin-top:16px}
+[data-platform=ios] .ap.r5act>section{margin-top:20px}[data-platform=ios] .r5act .row{padding:12px 0}
+.ap.r5act:has(>.blk-r5:first-child){display:flow-root}[data-platform=ios] .ap.r5act>.bandc+section{margin-top:14px}
+[data-platform=ios] .r5act .sh{gap:12px}
+[data-platform=ios] .r5act .sh h2{font:600 15px/20px var(--font-body);color:var(--muted)}
+[data-platform=ios] .r5act .sh h2::after{content:none}
+[data-platform=ios] .r5act .sh::after{content:"";flex:1;border-top:1px solid #5c4a2e}
 """
 
 
@@ -906,27 +1063,32 @@ def _act_lead(ic: str, title: str) -> str:
     return crest_img(crest, 40) if crest else icon(ic, 40)
 
 
-def _activity_r5(state: str) -> str:
-    """The Activity tab's body in round 5 (ACTIVITY_R5_CSS); the rows and words are activity()'s."""
+def _activity_r5(state: str, platform: str) -> str:
+    """The Activity tab's body in round 5 (ACTIVITY_R5_CSS); the rows and words are activity()'s. iOS on the dark ledger
+    (2026-12-09, board ios-5-activity): the large title with Mark all read in the content, the chips under it, each day a
+    spaced label over its panel."""
+    ios = platform == 'ios'
+    head = '<div class="th"><h1>Activity</h1><span class="act">Mark all read</span></div>' if ios else ''
     if state == 'out':
         return ('<div class="blk-r5" data-region="section-activity"><div class="pn"><p class="note">What changed for your characters: loot, sims, '
                 'reports, raids.</p><a class="btn wide" href="#">Sign in with Battle.net</a></div></div>')
     if state == 'empty':  # nothing to filter: no chips under the bar
-        return '<div class="blk-r5" data-region="section-empty"><div class="pn"><p class="note">Nothing yet. Loot, sims, reports and raids land here.</p></div></div>'
+        return head.replace('<span class="act">Mark all read</span>', '') + (
+            '<div class="blk-r5" data-region="section-empty"><div class="pn"><p class="note">Nothing yet. Loot, sims, reports and raids land here.</p></div></div>')
     chips = ''.join(f'<a class="btn{" on" if g == "All" else ""}" href="#">{g}</a>' for g in GROUPS)
     band = f'<div class="bandc"><div class="chips" data-region="controls">{chips}</div></div>'
     days = ''
-    for when, rows in ACTIVITY:
-        act = '<span class="act">Mark all read</span>' if when == 'Today' else ''
+    for when, rows in (ACTIVITY if ios else ACTIVITY_BOARD_DAY):
+        act = '<span class="act">Mark all read</span>' if when == 'Today' and not ios else ''
         lines = ''.join(f'<div class="row{" dot" if u else ""}">{_act_lead(i, t)}<div><b class="t">{t}</b><span class="s">{s}</span>'
                         f'<span class="s">{at}</span></div>' + (f'<span class="fig">{ACTIVITY_FIGURES[t]}</span>' if t in ACTIVITY_FIGURES else '')
                         + '</div>' for i, t, s, _, at, u in rows)
         days += f'<section data-region="{region_slug(when)}"><div class="sh"><h2>{when}</h2>{act}</div><div class="pn">{lines}</div></section>'
-    return band + days + '<a class="more" href="#">Show older</a>'
+    return head + band + days + '<a class="more" href="#">Show older</a>'
 
 
-def _activity_page_r5(state: str) -> str:
-    return build_page('Activity', f'<div class="ap r5act">{_activity_r5(state)}</div><style>{FLOWS_CSS}{ACTIVITY_R5_CSS}</style>',
+def _activity_page_r5(state: str, platform: str) -> str:
+    return build_page('Activity', f'<div class="ap r5act">{_activity_r5(state, platform)}</div><style>{FLOWS_CSS}{ACTIVITY_R5_CSS}</style>',
                       note='Native app mock (design/specs/2026-11-08-app-flows.md), round 5.')
 
 
@@ -935,7 +1097,7 @@ def activity(state: str):
     preselected); every row opens its answer. The push inbox: a player with pushes off sees the same list."""
     def b(platform: str) -> str:
         badges = {'in': {'guild': 0, 'activity': 3}}.get(state, {})
-        return app_page(platform, _activity_page_r5(state), 'activity', title='Activity', badges=badges, who=None if state == 'out' else 'warrior')
+        return app_page(platform, _activity_page_r5(state, platform), 'activity', title='Activity', badges=badges, who=None if state == 'out' else 'warrior')
     return b
 
 
@@ -985,9 +1147,13 @@ def raid_unanswered(platform: str) -> str:
                       trail=Button('Mark In', small=True))], open_=True)
     preview = (f'<p class="preview">@Mirethil @Selka: {RAID} is {WHEN} and we need healers. '
                'Answer In, Late, Bench or Out in the app or on the raid page.</p>')
+    # the filters by answer: Android adds Maybe, the fifth answer, with its own count (the dark ledger, 2026-12-09)
+    filters = ['Not answered 4', 'Going 19', 'Late 3', 'Bench 2'] + (['Maybe 1'] if platform == 'android' else []) + ['Can&rsquo;t 3', 'All 31']
     chips = '<div class="chiprow" data-region="controls">' + ''.join(
-        Button(x, primary=(x.startswith('Not answered')), small=True) for x in ('Not answered 4', 'In 19', 'Late 3', 'Bench 2', 'Out 3', 'All 31')) + '</div>'
-    body = (PageHeader(RAID, 'var(--strong)', icon(ONY, 56), ['Olympus XXVII', WHEN, 'healers short by 3'])
+        Button(x, primary=(x.startswith('Not answered')), small=True) for x in filters) + '</div>'
+    # iOS sets each row's actions and the bench's Mark In at the 44 pt target
+    ios = '<style>[data-platform=ios] .ap .row .foot .btn,[data-platform=ios] .ap .row .trail .btn{min-height:44px;height:44px}</style>'
+    body = (ios + PageHeader(RAID, 'var(--strong)', icon(ONY, 56), ['Olympus XXVII', WHEN, 'healers short by 3'])
             + chips
             + '<div class="vstack">' + Button('Mention the 2 healers in Discord', primary=True) + Button('Mention all 4') + '</div>' + preview
             + Section('Not answered', Rows(rows, open_=True), meta='4 of 31, healers first')

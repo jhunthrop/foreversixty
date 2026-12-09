@@ -20,7 +20,7 @@
     14,
     75,
     384,
-    322
+    304
    ],
    "inventory": {
     "row": 3,
@@ -30,25 +30,25 @@
   "section-yesterday": {
    "box": [
     14,
-    417,
-    384,
-    283
-   ],
-   "inventory": {
-    "row": 3,
-    "image": 3
-   }
-  },
-  "section-this-week": {
-   "box": [
-    14,
-    721,
+    399,
     384,
     205
    ],
    "inventory": {
     "row": 2,
     "image": 2
+   }
+  },
+  "section-this-week": {
+   "box": [
+    14,
+    624,
+    384,
+    302
+   ],
+   "inventory": {
+    "row": 3,
+    "image": 3
    }
   }
  }

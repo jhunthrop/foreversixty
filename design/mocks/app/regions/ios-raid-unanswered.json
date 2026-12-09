@@ -51,7 +51,7 @@
     16,
     416,
     361,
-    543
+    575
    ],
    "inventory": {
     "row": 5,
@@ -62,9 +62,9 @@
   "section-healers-on-the-bench": {
    "box": [
     16,
-    987,
+    1019,
     361,
-    167
+    175
    ],
    "inventory": {
     "row": 1,

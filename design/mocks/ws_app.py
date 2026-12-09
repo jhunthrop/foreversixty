@@ -217,7 +217,7 @@ def raid_night(state: str):
         clock = [('00', 'hours'), ('42', 'min')]
         you = Tag('You are In', 'kill') if state == 'live' else Tag('Not signed up', 'muted')
         cd = Countdown("Olympus XXVII &middot; Onyxia's Lair tonight", clock, f'<p class="t-small">Wed 6 Jan, 8:00 pm CST &middot; 18 in, 3 late</p>{you}', 'guild', live=True)
-        buttons = ''.join(Button(x, primary=(x == 'In' and state == 'live'), small=True) for x in ('In', 'Late', 'Bench', 'Out'))
+        buttons = ''.join(Button(label, primary=(s == 'In' and state == 'live'), small=True) for s, label in flows.ANSWERS)
         counts = Rows([Row('Tanks 2 of 2', 'Grunvald, Brakka', link=False, slim=True),
                        Row('Healers 5 of 8', 'Mirethil, Selka, Hollowmend, Aenwyn, Brightwen &middot; 3 short', link=False, slim=True),
                        Row('Damage 11 of 30', 'Thandrel, Kaelra, Thalrin and 8 more', link=False, slim=True)], open_=True)
@@ -226,7 +226,7 @@ def raid_night(state: str):
                            ('miss', 'Flask of the Titans', 'None in your bags', 'Auction house'),
                            ('warn', 'Boots not enchanted', '', None)])
         body = (title("Onyxia's Lair", 'var(--strong)', icon('inv_misc_head_dragon_black', 56), ['Olympus XXVII', 'Wed 6 Jan, 8:00 pm CST']) + cd
-                + Section('Your sign-up', f'<div class="la bare"><div class="btns">{buttons}</div></div>')
+                + Section('Your sign-up', f'<div class="la bare"><div class="btns" style="grid-template-columns:repeat(5,1fr)">{buttons}</div></div>')
                 + Section('Who is coming', counts, 'Roster &rsaquo;')
                 + Section('Before you pull', ready + '<p class="t-small" style="margin-top:8px">From your last log-out, 9 h ago</p>'))
         return app_page(platform, page(body, "Onyxia's Lair"), 'guild', back='Guild', title="Onyxia's Lair", share=True)

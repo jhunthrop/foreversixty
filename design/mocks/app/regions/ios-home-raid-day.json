@@ -40,17 +40,17 @@
     14,
     96,
     365,
-    355
+    393
    ],
    "inventory": {
     "row": 1,
-    "button": 4
+    "button": 5
    }
   },
   "section-next-upgrades": {
    "box": [
     14,
-    471,
+    509,
     365,
     282
    ],
@@ -62,9 +62,9 @@
   "section-new-for-you": {
    "box": [
     14,
-    773,
+    811,
     365,
-    283
+    301
    ],
    "inventory": {
     "row": 3,

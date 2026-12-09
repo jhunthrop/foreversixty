@@ -137,7 +137,7 @@ main{min-height:calc(var(--dev-h) - var(--top) - var(--bottom));flex:1 0 auto}
 [data-platform=android] .app-home{width:108px;height:4px;opacity:.7}
 /* pull to refresh affordance, drawn only on the states that show it */
 .app-ptr{display:flex;justify-content:center;padding:10px 0 0}.app-ptr span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold)}
-</style></head><body data-platform="android" style="--dev-w:412px;--dev-h:915px;--status:32px;--nav:64px;--home:16px;--top:32px;--bottom:16px"><div class="app-status" aria-hidden="true"><span>9:41</span><span class="sys"><i></i><i></i><i class="b"></i></span></div><!--fs-chrome:{"who": null, "state": "", "nav": ""}--><div class="fs-chrome"><div data-fs-body%BODY_ATTRS%>%HEADER%<main><div class="drawer-wrap"><div class="drawer r5menu" role="dialog" aria-label="Menu"><div class="you"><div data-region="head"><div data-region="head-title"><div class="yt" style="display:block"><h2 style="color:#f3eee2">Forever Sixty</h2><span class="sub" data-region="head-meta">Sign in and your characters arrive with their gear, talents and guild.</span></div></div><a class="btn wide" href="#">Sign in with Battle.net</a></div></div><div class="bd"><section data-region="section-tools"><h3>Tools</h3><div class="row"><b class="t">Guides</b></div><div class="row"><b class="t">Tiers</b></div><div class="row"><b class="t">Patch notes</b></div><div class="row"><b class="t">Planner</b></div><div class="row"><b class="t">Rankings</b></div></section><div class="foot"><span class="t-small">A fan-made player tool. Not affiliated with Blizzard.</span><span class="t-small">&copy; 2026 Commish LLC d/b/a Forever Sixty</span><span class="t-small">Version 0.1.0 (7) &middot; data 1.60.1.70790</span><span class="t-small"><a class="link" href="#">Help</a> &middot; <a class="link" href="#">Privacy</a></span></div></div></div><div class="dim" aria-hidden="true"></div></div><style>
+</style></head><body data-platform="android" style="--dev-w:412px;--dev-h:915px;--status:32px;--nav:64px;--home:16px;--top:32px;--bottom:16px"><div class="app-status" aria-hidden="true"><span>9:41</span><span class="sys"><i></i><i></i><i class="b"></i></span></div><!--fs-chrome:{"who": null, "state": "", "nav": ""}--><div class="fs-chrome"><div data-fs-body%BODY_ATTRS%>%HEADER%<main><div class="drawer-wrap"><div class="drawer r5menu" role="dialog" aria-label="Menu"><div class="you"><div data-region="head"><div data-region="head-title"><div class="yt" style="display:block"><h2 style="color:#f3eee2">Forever Sixty</h2><span class="sub" data-region="head-meta">Sign in and your characters arrive with their gear, talents and guild.</span></div></div><a class="btn wide" href="#">Sign in with Battle.net</a></div></div><div class="bd"><section data-region="section-tools"><h3>Tools</h3><div class="row"><b class="t">Guides</b></div><div class="row"><b class="t">Tier list</b></div><div class="row"><b class="t">Patch notes</b></div><div class="row"><b class="t">Planner</b></div><div class="row"><b class="t">Rankings</b></div></section><div class="foot"><span class="t-small">A fan-made player tool. Not affiliated with Blizzard.</span><span class="t-small">&copy; 2026 Commish LLC d/b/a Forever Sixty</span><span class="t-small">Version 0.1.0 (7) &middot; data 1.60.1.70790</span><span class="t-small"><a class="link" href="#">Help</a> &middot; <a class="link" href="#">Privacy</a></span></div></div></div><div class="dim" aria-hidden="true"></div></div><style>
 .ap{padding:8px 16px 24px}
 .r5{display:none}
 .ap .pc{padding-inline:0!important}
@@ -147,7 +147,7 @@ main{min-height:calc(var(--dev-h) - var(--top) - var(--bottom));flex:1 0 auto}
 .center .eyebrow{margin:0 auto -12px}.center .t-title{text-wrap:balance}
 .seal{display:block;width:84px;height:84px;margin:40px auto 8px}
 .lbl{margin:24px 0 8px;font:700 12px/16px var(--font-body);color:var(--muted)}
-.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.btns .btn{justify-content:center}
+.btns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.btns .btn{justify-content:center}
 .chips{display:flex;gap:8px}.chips .btn{flex:1;justify-content:center}
 .vstack{display:flex;flex-direction:column;gap:12px;margin-top:20px}.vstack .btn{justify-content:center}
 .sticky{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 4px;background:var(--bg);border-top:1px solid var(--line-soft);margin-top:24px}
@@ -214,7 +214,15 @@ main{min-height:calc(var(--dev-h) - var(--top) - var(--bottom));flex:1 0 auto}
 .r5menu .foot{margin:24px 0;display:flex;flex-direction:column;gap:4px}
 /* iOS (lane M5i, m-ios-menu): the band runs under the status bar, You 18 under it; a label row is 44 */
 [data-platform=ios] .r5menu .you{padding-top:calc(var(--status) + 18px)}
-[data-platform=ios] .r5menu .row:not(:has(.s)){min-height:44px}
+[data-platform=ios] .r5menu .row:not(:has(.s)){min-height:44px}[data-platform=ios] .r5menu .row.ch{padding:6px 0}
+/* Android on the dark ledger (2026-12-09, board android-6-drawer): You on an oxblood card with its left rule, the section
+   titles as spaced caps over a hairline */
+[data-platform=android] .r5menu .you{background:none;border-bottom:0}
+[data-platform=android] .r5menu .yt:not([style]){padding:7px 8px 7px 8px;background:#4a1a14;border-left:4px solid #b0392c}
+[data-platform=android] .r5menu h3{display:flex;align-items:center;gap:12px;padding:12px 0 6px;font:600 12px/16px var(--font-body);
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+[data-platform=android] .r5menu .row{align-items:flex-start;text-align:left}[data-platform=android] .r5menu .row.ch{padding:6px 0;align-items:center}
+[data-platform=android] .r5menu h3::after{content:"";flex:1;border-top:1px solid #5c4a2e}
 </style><style>
 /* ---- Page: one column, four layouts ---- */
 .layout-split{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);align-items:start}
@@ -251,6 +259,9 @@ main{min-height:calc(var(--dev-h) - var(--top) - var(--bottom));flex:1 0 auto}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 16px;min-height:56px;border-bottom:1px solid var(--line-soft);position:relative}
 .row:last-child{border-bottom:0}
 .row.nolead{grid-template-columns:minmax(0,1fr) auto}
+.row.fit{container-type:inline-size;grid-template-columns:auto minmax(10rem,1fr) auto}.row.fit.nolead{grid-template-columns:minmax(10rem,1fr) auto}
+.row.fit .trail{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+@container (max-width:40rem){.row.fit .trail{grid-column:1/-1;justify-self:stretch;margin-top:8px}}
 .row .b{min-width:0}.row .ttl{font:700 15px/20px var(--font-body);color:var(--strong)}
 .row .sub{font-size:13px;line-height:18px;color:var(--muted)}
 .row .trail{display:flex;gap:12px;align-items:center;justify-self:end}
@@ -924,8 +935,19 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   
   --tree-w: calc(4 * var(--cell) + 3 * var(--cgap) + 2 * var(--grid-pad));
   display: grid;
-  gap: var(--tree-gap);
+  column-gap: var(--tree-gap);
+  row-gap: var(--head-gap);
   grid-template-columns: repeat(var(--n), var(--tree-w));
+  grid-template-rows: auto auto;
+}
+
+.tt-trees[data-size='sm'] .tt-col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.tt-trees[data-size='sm'] .tt {
+  display: contents;
 }
 .tt-trees[data-size='sm'] .tt {
   --tree-align: flex-start;
@@ -934,20 +956,24 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   --points-left: 0;
   gap: 6px;
 }
+
+.tt-trees[data-size='sm'] .tt-h {
+  flex-wrap: wrap;
+  align-content: flex-end;
+  align-self: end;
+  row-gap: 0;
+}
+.tt-trees[data-size='sm'] .tt-g {
+  justify-self: start;
+}
+.tt-trees[data-size='sm'] .tt-h h3 {
+  white-space: normal;
+  min-width: auto;
+}
 @media (max-width: 767px) {
   .tt-trees[data-size='sm'] {
     --cgap: 3px;
     --tree-gap: 10px;
-  }
-  
-  .tt-trees[data-size='sm'] .tt-h {
-    flex-wrap: wrap;
-    align-content: flex-end;
-    row-gap: 0;
-    min-height: 40px;
-  }
-  .tt-trees[data-size='sm'] .tt-h h3 {
-    white-space: normal;
   }
   
   .tt-trees[data-size='sm'] .tt-h img {
@@ -980,7 +1006,7 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   padding: 8px 4px;
   border-left: 1px solid var(--line-soft);
   cursor: pointer;
-  color: var(--nav);
+  color: var(--strong);
   font: 600 12px/16px var(--font-body);
   text-align: center;
 }
@@ -1002,7 +1028,7 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   color: var(--strong);
 }
 .tt-tabs button[aria-selected='true'] {
-  background: var(--selected);
+  background: var(--selected-tint);
   color: var(--strong);
   box-shadow: var(--shadow-selected-underline);
 }

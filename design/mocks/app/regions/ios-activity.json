@@ -6,9 +6,9 @@
  "regions": {
   "controls": {
    "box": [
-    16,
-    0,
-    377,
+    32,
+    67,
+    361,
     58
    ],
    "inventory": {
@@ -18,9 +18,9 @@
   "section-today": {
    "box": [
     14,
-    75,
+    139,
     365,
-    322
+    334
    ],
    "inventory": {
     "row": 3,
@@ -30,9 +30,9 @@
   "section-yesterday": {
    "box": [
     14,
-    417,
+    493,
     365,
-    283
+    295
    ],
    "inventory": {
     "row": 3,
@@ -42,9 +42,9 @@
   "section-this-week": {
    "box": [
     14,
-    721,
+    809,
     365,
-    205
+    213
    ],
    "inventory": {
     "row": 2,

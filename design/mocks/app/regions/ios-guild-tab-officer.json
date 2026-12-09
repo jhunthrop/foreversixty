@@ -4,45 +4,44 @@
   "height": 852
  },
  "regions": {
-  "section-next-raid": {
+  "section-guild": {
    "box": [
     14,
     16,
     365,
-    220
+    148
    ],
    "inventory": {
-    "button": 4,
+    "image": 1
+   }
+  },
+  "section-next-raid": {
+   "box": [
+    14,
+    184,
+    365,
+    435
+   ],
+   "inventory": {
+    "button": 5,
     "image": 1
    }
   },
   "section-needs-you": {
    "box": [
     14,
-    256,
+    639,
     365,
-    221
+    153
    ],
    "inventory": {
-    "row": 2,
-    "button": 1
-   }
-  },
-  "section-officer": {
-   "box": [
-    14,
-    497,
-    365,
-    247
-   ],
-   "inventory": {
-    "row": 3
+    "row": 1
    }
   },
   "section-assignments": {
    "box": [
     14,
-    764,
+    812,
     365,
     457
    ],
@@ -53,7 +52,7 @@
   "section-your-job": {
    "box": [
     14,
-    1241,
+    1289,
     365,
     127
    ],
@@ -64,7 +63,7 @@
   "section-who-is-coming": {
    "box": [
     14,
-    1388,
+    1437,
     365,
     367
    ],
@@ -76,7 +75,7 @@
   "section-before-you-pull": {
    "box": [
     14,
-    1775,
+    1824,
     365,
     309
    ],
@@ -84,21 +83,10 @@
     "row": 4
    }
   },
-  "section-guild": {
-   "box": [
-    14,
-    2105,
-    365,
-    141
-   ],
-   "inventory": {
-    "image": 1
-   }
-  },
   "section-roster": {
    "box": [
     14,
-    2266,
+    2153,
     365,
     823
    ],
@@ -110,7 +98,7 @@
   "section-loot": {
    "box": [
     14,
-    3109,
+    2996,
     365,
     232
    ],
@@ -122,7 +110,7 @@
   "section-recent-logs": {
    "box": [
     14,
-    3361,
+    3248,
     365,
     229
    ],
@@ -133,7 +121,7 @@
   "section-progression": {
    "box": [
     14,
-    3610,
+    3497,
     365,
     109
    ],
@@ -144,7 +132,7 @@
   "section-pages": {
    "box": [
     14,
-    3738,
+    3626,
     365,
     169
    ],

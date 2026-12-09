@@ -9,7 +9,7 @@
     18,
     18,
     313,
-    129
+    143
    ],
    "inventory": {
     "image": 2
@@ -20,7 +20,7 @@
     18,
     18,
     313,
-    77
+    91
    ],
    "inventory": {
     "image": 2
@@ -28,9 +28,9 @@
   },
   "head-meta": {
    "box": [
-    90,
-    50,
-    241,
+    102,
+    57,
+    221,
     45
    ],
    "inventory": {}
@@ -38,9 +38,9 @@
   "section-switch-character": {
    "box": [
     18,
-    160,
+    173,
     313,
-    382
+    364
    ],
    "inventory": {
     "row": 5,
@@ -50,9 +50,9 @@
   "section-tools": {
    "box": [
     18,
-    542,
+    537,
     313,
-    378
+    370
    ],
    "inventory": {
     "row": 7
@@ -61,12 +61,12 @@
   "section-account": {
    "box": [
     18,
-    920,
+    907,
     313,
-    310
+    248
    ],
    "inventory": {
-    "row": 5
+    "row": 4
    }
   }
  }
