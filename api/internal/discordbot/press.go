@@ -48,11 +48,11 @@ func memberText(raw string) string {
 	return notify.EscapeWithin(notify.Collapse(raw), memberTextMax, memberTextOut)
 }
 
-// stateWord is the sign-up state as a sentence says it ("is In").
+// stateWord is the sign-up state as a sentence says it: the shared answer ("Going").
 func stateWord(state string) string {
 	for _, s := range signUpStates {
 		if s.State == state {
-			return s.Word
+			return s.Label
 		}
 	}
 	return state

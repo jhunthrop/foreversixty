@@ -41,11 +41,11 @@ func TestRaidPostEmbedStates(t *testing.T) {
 		desc   string
 		fields []string
 	}{
-		{PostOpen, onyxiaThursday(), 37810, "", "", plain},
-		{PostLocked, onyxiaThursday(), 9144196, "", "Sign-ups are locked. An officer can still change yours.", plain},
-		{PostMoved, moved, 37810, "Moved: ", "Sign-ups carry over. Check you can still make it.", []string{"When", "Was", "Signed up"}},
+		{PostOpen, onyxiaThursday(), 14201434, "", "", plain},
+		{PostLocked, onyxiaThursday(), 9206113, "", "Sign-ups are locked. An officer can still change yours.", plain},
+		{PostMoved, moved, 14201434, "Moved: ", "Sign-ups carry over. Check you can still make it.", []string{"When", "Was", "Signed up"}},
 		{PostCancelled, onyxiaThursday(), 15758187, "Cancelled: ", "This raid was cancelled.", []string{"When", "Signed up"}},
-		{PostEnded, onyxiaThursday(), 9144196, "", "This raid has ended.", plain},
+		{PostEnded, onyxiaThursday(), 9206113, "", "This raid has ended.", plain},
 		{PostDone, onyxiaThursday(), 8377482, "Done: ", "Logged as a raid night.", []string{"When", "Came", "Kills"}},
 	}
 	for _, c := range cases {
@@ -96,7 +96,7 @@ func TestWebhookPostListsTheRosterAsText(t *testing.T) {
 	}
 	if e.Description != "Sign up on Forever Sixty." || byName["Signed up"] != "**2 of 40**" ||
 		byName["Healers · 1"] != "Aurelith · Holy Paladin" || byName["Late · 1"] != "Hollowmere · Rogue" ||
-		byName["Out · 1"] != "Ysolde" || byName["Tanks · 0"] != "None yet" {
+		byName["Can't · 1"] != "Ysolde" || byName["Tanks · 0"] != "None yet" {
 		t.Fatalf("webhook post = %+v", e.Fields)
 	}
 }

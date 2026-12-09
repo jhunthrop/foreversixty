@@ -16,10 +16,10 @@ func TestAGuildEventNamesNoRole(t *testing.T) {
 		t.Errorf("raid option = %q", got)
 	}
 	own := &guilds.NextRaidOwn{CharacterKey: c.CharacterKey, State: guilds.SignupIn, Role: "healer"}
-	if got := ownStateSentence(own, []guilds.SignupCandidate{c}, true); got != "Ashenveil is In." {
+	if got := ownStateSentence(own, []guilds.SignupCandidate{c}, true); got != "Ashenveil is going." {
 		t.Errorf("event own state = %q", got)
 	}
-	if got := ownStateSentence(own, []guilds.SignupCandidate{c}, false); got != "Ashenveil is In as Healer." {
+	if got := ownStateSentence(own, []guilds.SignupCandidate{c}, false); got != "Ashenveil is going as Healer." {
 		t.Errorf("raid own state = %q", got)
 	}
 }

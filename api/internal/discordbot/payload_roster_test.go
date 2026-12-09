@@ -128,7 +128,7 @@ func setRoster(w *postWorld, roster []notify.RosterLine) {
 	})
 }
 
-// boardMissing is the raid buffs no class signed In or Late brings, from the cover catalogue's
+// boardMissing is the raid buffs no class going or late brings, from the cover catalogue's
 // class providers (guilds/raids_cover_catalogue.go), in its order.
 func boardMissing(roster []notify.RosterLine) []string {
 	present := map[string]bool{}

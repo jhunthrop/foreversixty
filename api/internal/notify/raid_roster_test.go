@@ -102,7 +102,7 @@ func TestRosterFieldsFollowTheLayout(t *testing.T) {
 		line("Garrowe", "warrior", "Arms", "dps", "out"),
 	}
 	e := rosterPost(roster, allMarks())
-	want := "When,Signed up,Tanks · 1,Healers · 0,Melee · 2,Ranged · 2,Late · 1,Bench · 1,Out · 2"
+	want := "When,Signed up,Tanks · 1,Healers · 0,Melee · 2,Ranged · 2,Late · 1,Bench · 1,Can't · 2"
 	if got := strings.Join(fieldNames(e), ","); got != want {
 		t.Fatalf("fields %s", got)
 	}
@@ -120,7 +120,7 @@ func TestRosterFieldsFollowTheLayout(t *testing.T) {
 	if v := fieldValue(t, e, "Ranged · 2").Value; v != "<:fs_hunter_beast_mastery:1301000000000000005> Zulmara\nPyrewisp · Mage" {
 		t.Fatalf("ranged %q", v)
 	}
-	out := fieldValue(t, e, "Out · 2")
+	out := fieldValue(t, e, "Can't · 2")
 	if out.Value != "Garrowe, ysolde" || out.Inline {
 		t.Fatalf("out %+v", out)
 	}
@@ -128,7 +128,7 @@ func TestRosterFieldsFollowTheLayout(t *testing.T) {
 
 func TestNobodyInOrLateDrawsNoGroups(t *testing.T) {
 	e := rosterPost([]RosterLine{line("Garrowe", "warrior", "Arms", "dps", "out"), line("Selwyn", "mage", "Frost", "dps", "bench")}, allMarks())
-	if got := strings.Join(fieldNames(e), ","); got != "When,Signed up,Out · 1" || e.Fields[1].Value != "None yet" {
+	if got := strings.Join(fieldNames(e), ","); got != "When,Signed up,Can't · 1" || e.Fields[1].Value != "None yet" {
 		t.Fatalf("fields %s", got)
 	}
 	if got := strings.Join(fieldNames(rosterPost(nil, allMarks())), ","); got != "When,Signed up" {
@@ -217,7 +217,7 @@ func TestRosterGuardHoldsDiscordsLimits(t *testing.T) {
 func TestOutListCutsAt1024(t *testing.T) {
 	roster := repeated(150, "mage", "Frost", "dps", "out")
 	e := rosterPost(roster, nil)
-	out := fieldValue(t, e, "Out · 150").Value
+	out := fieldValue(t, e, "Can't · 150").Value
 	if utf8.RuneCountInString(out) > 1024 || !strings.HasSuffix(out, " more") || !strings.Contains(out, ", and ") {
 		t.Fatalf("out %d %q", utf8.RuneCountInString(out), out[len(out)-30:])
 	}
@@ -265,7 +265,7 @@ func TestEventPostIsOnePlainList(t *testing.T) {
 	for _, f := range e.Fields {
 		got[f.Name] = f.Value
 	}
-	want := map[string]string{"In · 2": "Garrowe · Warrior\nSelwyn · Mage", "Late · 1": "Pip · Priest", "Bench · 1": "Bo · Rogue", "Out · 1": "Ash"}
+	want := map[string]string{"Going · 2": "Garrowe · Warrior\nSelwyn · Mage", "Late · 1": "Pip · Priest", "Bench · 1": "Bo · Rogue", "Can't · 1": "Ash"}
 	for name, value := range want {
 		if got[name] != value {
 			t.Errorf("%s = %q, want %q (fields %v)", name, got[name], value, fieldNames(e))

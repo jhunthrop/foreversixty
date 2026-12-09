@@ -86,8 +86,8 @@ const DiscordCommandRaidUnlinked = "Link your Discord account to see your guild'
 // DiscordCommandRaidFallback is discord.command.raidFallback: No raid planned yet. Your guild's next {kind}:
 const DiscordCommandRaidFallback = "No raid planned yet. Your guild's next {kind}:"
 
-// DiscordCommandRaidIn is discord.command.raidIn: {Name} is In as {Role}.
-const DiscordCommandRaidIn = "{Name} is In as {Role}."
+// DiscordCommandRaidIn is discord.command.raidIn: {Name} is going as {Role}.
+const DiscordCommandRaidIn = "{Name} is going as {Role}."
 
 // DiscordCommandRaidLate is discord.command.raidLate: {Name} is Late as {Role}.
 const DiscordCommandRaidLate = "{Name} is Late as {Role}."
@@ -98,14 +98,14 @@ const DiscordCommandRaidBench = "{Name} is on the Bench."
 // DiscordCommandRaidMaybe is discord.command.raidMaybe: {Name} is a Maybe.
 const DiscordCommandRaidMaybe = "{Name} is a Maybe."
 
-// DiscordCommandRaidOut is discord.command.raidOut: {Name} is Out.
-const DiscordCommandRaidOut = "{Name} is Out."
+// DiscordCommandRaidOut is discord.command.raidOut: {Name} can't make it.
+const DiscordCommandRaidOut = "{Name} can't make it."
 
 // DiscordCommandRaidUnsigned is discord.command.raidUnsigned: You have not signed up yet.
 const DiscordCommandRaidUnsigned = "You have not signed up yet."
 
-// DiscordCommandRaidInNameless is discord.command.raidInNameless: You are In as {Role}.
-const DiscordCommandRaidInNameless = "You are In as {Role}."
+// DiscordCommandRaidInNameless is discord.command.raidInNameless: You are going as {Role}.
+const DiscordCommandRaidInNameless = "You are going as {Role}."
 
 // DiscordCommandRaidLateNameless is discord.command.raidLateNameless: You are Late as {Role}.
 const DiscordCommandRaidLateNameless = "You are Late as {Role}."
@@ -116,8 +116,8 @@ const DiscordCommandRaidBenchNameless = "You are on the Bench."
 // DiscordCommandRaidMaybeNameless is discord.command.raidMaybeNameless: You are a Maybe.
 const DiscordCommandRaidMaybeNameless = "You are a Maybe."
 
-// DiscordCommandRaidOutNameless is discord.command.raidOutNameless: You are Out.
-const DiscordCommandRaidOutNameless = "You are Out."
+// DiscordCommandRaidOutNameless is discord.command.raidOutNameless: You can't make it.
+const DiscordCommandRaidOutNameless = "You can't make it."
 
 // DiscordCommandHelpTitle is discord.command.helpTitle: Commands
 const DiscordCommandHelpTitle = "Commands"
@@ -140,8 +140,8 @@ const DiscordCommandsDescRaidOption = "Which raid. The next one if left out."
 // DiscordCommandsDescReportRaidOption is discord.commands.descReportRaidOption: Which raid. The last one if left out.
 const DiscordCommandsDescReportRaidOption = "Which raid. The last one if left out."
 
-// DiscordCommandsDescSignupStatus is discord.commands.descSignupStatus: In, Late, Bench or Out. Leave out to pick on a card.
-const DiscordCommandsDescSignupStatus = "In, Late, Bench or Out. Leave out to pick on a card."
+// DiscordCommandsDescSignupStatus is discord.commands.descSignupStatus: Going, Late, Bench, Maybe or Can't. Leave out to pick on a card.
+const DiscordCommandsDescSignupStatus = "Going, Late, Bench, Maybe or Can't. Leave out to pick on a card."
 
 // DiscordCommandsDescName is discord.commands.descName: A character name. Yours if left out.
 const DiscordCommandsDescName = "A character name. Yours if left out."
@@ -527,17 +527,17 @@ const DiscordOfficerAttendanceMembers = "Attendance is for members of {Guild}."
 // DiscordOfficerReadinessTitle is discord.officer.readinessTitle: Readiness ·
 const DiscordOfficerReadinessTitle = "Readiness · "
 
-// DiscordOfficerReadinessLead is discord.officer.readinessLead: {n} signed In or Late. {k} have something to fix.
-const DiscordOfficerReadinessLead = "{n} signed In or Late. {k} have something to fix."
+// DiscordOfficerReadinessLead is discord.officer.readinessLead: {n} going or late. {k} have something to fix.
+const DiscordOfficerReadinessLead = "{n} going or late. {k} have something to fix."
 
-// DiscordOfficerReadinessLeadOne is discord.officer.readinessLeadOne: {n} signed In or Late. 1 has something to fix.
-const DiscordOfficerReadinessLeadOne = "{n} signed In or Late. 1 has something to fix."
+// DiscordOfficerReadinessLeadOne is discord.officer.readinessLeadOne: {n} going or late. 1 has something to fix.
+const DiscordOfficerReadinessLeadOne = "{n} going or late. 1 has something to fix."
 
-// DiscordOfficerReadinessAllReady is discord.officer.readinessAllReady: Everyone signed In or Late is ready.
-const DiscordOfficerReadinessAllReady = "Everyone signed In or Late is ready."
+// DiscordOfficerReadinessAllReady is discord.officer.readinessAllReady: Everyone going or late is ready.
+const DiscordOfficerReadinessAllReady = "Everyone going or late is ready."
 
-// DiscordOfficerReadinessNobodySigned is discord.officer.readinessNobodySigned: No one has signed In or Late yet.
-const DiscordOfficerReadinessNobodySigned = "No one has signed In or Late yet."
+// DiscordOfficerReadinessNobodySigned is discord.officer.readinessNobodySigned: No one is going or late yet.
+const DiscordOfficerReadinessNobodySigned = "No one is going or late yet."
 
 // DiscordOfficerToFix is discord.officer.toFix: To fix, worst first
 const DiscordOfficerToFix = "To fix, worst first"
@@ -638,8 +638,8 @@ const DiscordPressWaitingOne = "{Name} is waiting for approval. You can sign it 
 // DiscordPressWaitingMany is discord.press.waitingMany: Your characters are waiting for approval. You can sign them up once an officer approves them.
 const DiscordPressWaitingMany = "Your characters are waiting for approval. You can sign them up once an officer approves them."
 
-// DiscordPressSelectPrompt is discord.press.selectPrompt: Sign up as {State} for {Title}, <t:{unix}:f>, with which character?
-const DiscordPressSelectPrompt = "Sign up as {State} for {Title}, <t:{unix}:f>, with which character?"
+// DiscordPressSelectPrompt is discord.press.selectPrompt: {State} for {Title}, <t:{unix}:f>. Which character?
+const DiscordPressSelectPrompt = "{State} for {Title}, <t:{unix}:f>. Which character?"
 
 // DiscordPressOptionDescription is discord.press.optionDescription: {Spec} {Class} · {Role}
 const DiscordPressOptionDescription = "{Spec} {Class} · {Role}"
@@ -650,8 +650,8 @@ const DiscordPressOptionMain = " · your main"
 // DiscordPressShowing is discord.press.showing: Showing 25 of {n}. Sign up the others on the raid page.
 const DiscordPressShowing = "Showing 25 of {n}. Sign up the others on the raid page."
 
-// DiscordPressInSaved is discord.press.inSaved: {Name} is In as {Role} for {Title}, {Date}.
-const DiscordPressInSaved = "{Name} is In as {Role} for {Title}, {Date}."
+// DiscordPressInSaved is discord.press.inSaved: {Name} is going as {Role} for {Title}, {Date}.
+const DiscordPressInSaved = "{Name} is going as {Role} for {Title}, {Date}."
 
 // DiscordPressCount is discord.press.count: {signed} of {size} signed up.
 const DiscordPressCount = " {signed} of {size} signed up."
@@ -671,8 +671,8 @@ const DiscordPressBenchSaved = "{Name} is on the Bench for {Title}, {Date}."
 // DiscordPressMaybeSaved is discord.press.maybeSaved: {Name} is a Maybe for {Title}, {Date}.
 const DiscordPressMaybeSaved = "{Name} is a Maybe for {Title}, {Date}."
 
-// DiscordPressOutSaved is discord.press.outSaved: {Name} is Out for {Title}, {Date}.
-const DiscordPressOutSaved = "{Name} is Out for {Title}, {Date}."
+// DiscordPressOutSaved is discord.press.outSaved: {Name} can't make {Title}, {Date}.
+const DiscordPressOutSaved = "{Name} can't make {Title}, {Date}."
 
 // DiscordPressMoved is discord.press.moved: Your other character {Other} moved to Bench.
 const DiscordPressMoved = " Your other character {Other} moved to Bench."
@@ -686,8 +686,8 @@ const DiscordPressAlreadyBench = "{Name} is already on the Bench for {Title}, {D
 // DiscordPressAlreadyMaybe is discord.press.alreadyMaybe: {Name} is already a Maybe for {Title}, {Date}.
 const DiscordPressAlreadyMaybe = "{Name} is already a Maybe for {Title}, {Date}."
 
-// DiscordPressAlreadyOut is discord.press.alreadyOut: {Name} is already Out for {Title}, {Date}.
-const DiscordPressAlreadyOut = "{Name} is already Out for {Title}, {Date}."
+// DiscordPressAlreadyOut is discord.press.alreadyOut: {Name} is already down as Can't for {Title}, {Date}.
+const DiscordPressAlreadyOut = "{Name} is already down as Can't for {Title}, {Date}."
 
 // DiscordSourceQuestLevel is discord.source.questLevel: requires level {min_level}
 const DiscordSourceQuestLevel = "requires level {min_level}"
@@ -1013,8 +1013,8 @@ const DiscordRosterOfTarget = "{heading} of {want}"
 // DiscordRosterOverTarget is discord.roster.overTarget: {heading} of {want}, {over} over
 const DiscordRosterOverTarget = "{heading} of {want}, {over} over"
 
-// DiscordRosterIn is discord.roster.in: In · {n}
-const DiscordRosterIn = "In · {n}"
+// DiscordRosterIn is discord.roster.in: Going · {n}
+const DiscordRosterIn = "Going · {n}"
 
 // DiscordRosterLate is discord.roster.late: Late · {n}
 const DiscordRosterLate = "Late · {n}"
@@ -1025,8 +1025,8 @@ const DiscordRosterBench = "Bench · {n}"
 // DiscordRosterMaybe is discord.roster.maybe: Maybe · {n}
 const DiscordRosterMaybe = "Maybe · {n}"
 
-// DiscordRosterOut is discord.roster.out: Out · {n}
-const DiscordRosterOut = "Out · {n}"
+// DiscordRosterOut is discord.roster.out: Can't · {n}
+const DiscordRosterOut = "Can't · {n}"
 
 // DiscordRosterMore is discord.roster.more: and {n} more
 const DiscordRosterMore = "and {n} more"
