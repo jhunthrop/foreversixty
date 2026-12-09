@@ -54,6 +54,9 @@ async function settle(page: Page): Promise<void> {
 }
 
 async function scrollBy(page: Page, px: number): Promise<void> {
+  // Wheel over the page's centre: at the corner the pointer sits on the nav, which scrolls itself.
+  const viewport = page.viewportSize();
+  if (viewport !== null) await page.mouse.move(viewport.width / 2, viewport.height / 2);
   await page.mouse.wheel(0, px);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(px - 1);
 }

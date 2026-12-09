@@ -359,9 +359,9 @@
     font-size: 12px;
     line-height: 16px;
   }
+  /* The pieces stay on one line; the source's name and chip wrap instead. */
   .bis-where-items {
     display: flex;
-    flex-wrap: wrap;
     gap: 4px;
   }
   .bis-where-item {
