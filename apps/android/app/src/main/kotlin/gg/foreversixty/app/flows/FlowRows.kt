@@ -2,6 +2,7 @@ package gg.foreversixty.app.flows
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import gg.foreversixty.app.common.FactionText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -135,7 +136,7 @@ fun FlowRow(
                 } else if (styledSub != null) {
                     Text(styledSub, style = SUB, color = LocalSubInk.current)
                 } else if (!sub.isNullOrBlank()) {
-                    Text(sub, style = SUB, color = LocalSubInk.current)
+                    FactionText(sub, style = SUB, color = LocalSubInk.current)
                 }
                 // A third line in the same face (Activity's time: `8 h ago`, `6:02 pm`, `Tue`).
                 if (meta != null) Text(meta, style = SUB, color = LocalSubInk.current)
@@ -164,7 +165,7 @@ data class FlowSubLink(val label: String, val onClick: () -> Unit)
  */
 @Composable
 fun FlowLinkLine(sub: String?, link: FlowSubLink, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
-    Text(
+    FactionText(
         subWithLink(sub, link.label),
         style = style,
         color = color,

@@ -327,6 +327,7 @@
     <string name="raids_a11y_place">%1$s, %2$s. Change the place</string>
     <string name="raids_a11y_roster">%1$s, %2$s %3$s</string>
     <string name="raids_note_saving">Saving…</string>
+    <string name="raids_note_more">More</string>
     <string name="raids_copy_size" tools:ignore="PluralsCandidate">%1$d of %2$d</string>
     <string name="raids_copy_group">%1$s: %2$s</string>
     <string name="raids_copy_count">%1$s: %2$s</string>

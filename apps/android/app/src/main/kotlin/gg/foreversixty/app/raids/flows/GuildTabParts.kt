@@ -34,6 +34,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.R
 import gg.foreversixty.app.common.FactionMark
+import gg.foreversixty.app.common.FactionText
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.FsSpace
 import gg.foreversixty.app.designsystem.FsType
@@ -72,7 +73,7 @@ fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?, officer: List<Offic
         Row(Modifier.padding(top = FsSpace.space1), verticalAlignment = Alignment.CenterVertically) {
             GuildCrestMark(head.faction)
             Spacer(Modifier.width(FsSpace.space2))
-            Text(head.line, style = FsType.small, color = FsColor.ledgerInk2)
+            FactionText(head.line, style = FsType.small, color = FsColor.ledgerInk2)
         }
         if (officer.isNotEmpty()) OfficerButtons(officer, onOfficer)
         if (spread != null) FlowPanel(Modifier.padding(top = FsSpace.space3)) { SpreadFigures(spread) }

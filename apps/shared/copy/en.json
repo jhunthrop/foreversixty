@@ -307,6 +307,7 @@
     "raids.a11y.place": "{name}, {state}. Change the place",
     "raids.a11y.roster": "{name}, {spec} {class}",
     "raids.note.saving": "Saving…",
+    "raids.note.more": "More",
     "raids.copy.size": { "text": "{n} of {size}", "notPlural": true, "args": { "n": "int", "size": "int" } },
     "raids.copy.group": "{label}: {names}",
     "raids.copy.count": "{size}: {breakdown}",

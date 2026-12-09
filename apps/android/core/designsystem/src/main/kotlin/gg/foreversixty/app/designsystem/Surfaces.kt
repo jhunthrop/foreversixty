@@ -4,6 +4,10 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -232,10 +236,17 @@ fun Modifier.primaryCard(): Modifier = panel(PanelFrame.Plain)
 /** A list card: the plain plate. */
 fun Modifier.quietCard(): Modifier = panel()
 
-/** The ornate plate's gilt corners ([GiltCorners]); last in the plate's Box with `Modifier.matchParentSize()`. iOS: `FrameCorners`. */
+/**
+ * The ornate plate (board `.plate.is-ornate`): the framed face over the cave, the gilt corners last.
+ * The content keeps [ORNATE_SIDE] at the sides and a corner's height at the top and foot, so no
+ * line ever sits under a corner. iOS: `OrnatePlate`.
+ */
 @Composable
-fun FrameCorners(modifier: Modifier = Modifier) {
-    GiltCorners(modifier)
+fun OrnatePlate(modifier: Modifier = Modifier, cave: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+    Box(modifier.fillMaxWidth().panel(PanelFrame.Ornate, cave)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = ORNATE_SIDE, vertical = ORNATE_END), content = content)
+        GiltCorners(Modifier.matchParentSize())
+    }
 }
 
 /** A tag's words: the label role at 600 (spec 3.4, Tag). */
@@ -244,6 +255,9 @@ private val TAG_RADIUS = 11.dp
 private const val TAG_EDGE_ALPHA = 0.45f
 
 private val FRAME_INSET = 6.dp
+private val ORNATE_SIDE = 24.dp
+/** A gilt corner reaches this far in; the content starts below it and ends above it. */
+private val ORNATE_END = FsSize.giltCorner - 4.dp
 private val ORNATE_RIM = 3.dp
 private val ORNATE_RULE_INSET = 7.dp
 private val RULE_GAP = 4.dp

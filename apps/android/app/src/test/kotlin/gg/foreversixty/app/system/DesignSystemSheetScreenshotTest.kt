@@ -36,7 +36,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import gg.foreversixty.app.designsystem.BrandButton
 import gg.foreversixty.app.designsystem.BrandButtonKind
 import gg.foreversixty.app.designsystem.ForeverTheme
-import gg.foreversixty.app.designsystem.FrameCorners
+import gg.foreversixty.app.designsystem.OrnatePlate
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.FsSpace
 import gg.foreversixty.app.designsystem.FsType
@@ -159,17 +159,14 @@ private fun Buttons() {
 @Composable
 private fun Panels() {
     Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space4)) {
-        Box(Modifier.fillMaxWidth().panel(PanelFrame.Ornate, cave = true)) {
-            Column(Modifier.padding(18.dp)) {
-                Text("Onyxia's Lair", style = FsType.sectionReading, color = FsColor.ledgerInk1)
-                Text("Wed 6 Jan · 7:30 pm", style = ScaledType.meta, color = FsColor.ledgerInk1)
-                Row(Modifier.padding(top = FsSpace.space2), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                    Figure("2", "days")
-                    Figure("4", "hours")
-                    Figure("12", "min")
-                }
+        OrnatePlate {
+            Text("Onyxia's Lair", style = FsType.sectionReading, color = FsColor.ledgerInk1)
+            Text("Sat 19 Dec · 7:00 pm", style = ScaledType.meta, color = FsColor.ledgerInk1)
+            Row(Modifier.padding(top = FsSpace.space2), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                Figure("2", "days")
+                Figure("4", "hours")
+                Figure("12", "min")
             }
-            FrameCorners(Modifier.matchParentSize())
         }
         Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
             Text(

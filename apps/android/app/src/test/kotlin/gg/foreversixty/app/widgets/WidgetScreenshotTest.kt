@@ -141,13 +141,15 @@ class WidgetScreenshotTest {
 
     @Test
     fun nextRaidMedium() {
-        raid("and-raid4x2-in", WidgetTestData.snapshot(), medium = true)
-        raid("and-raid4x2-late", WidgetTestData.snapshot(patch = answered("late")), medium = true)
-        raid("and-raid4x2-out", WidgetTestData.snapshot(patch = answered("out")), medium = true)
-        raid("and-raid4x2-not-signed-up", WidgetTestData.snapshot(patch = unsigned), medium = true)
-        raid("and-raid4x2-choose-spec", WidgetTestData.snapshot(patch = noSpec), medium = true)
-        raid("and-raid4x2-locked", WidgetTestData.snapshot(patch = locked), medium = true)
-        raid("and-raid4x2-cancelled", WidgetTestData.snapshot(patch = cancelled), medium = true)
+        // The 4 x 2 shows the board raid the Home, Guild and raid captures share.
+        val at = WidgetTestData.boardRaidNow
+        raid("and-raid4x2-in", WidgetTestData.boardSnapshot(), medium = true, at = at)
+        raid("and-raid4x2-late", WidgetTestData.boardSnapshot(answered("late")), medium = true, at = at)
+        raid("and-raid4x2-out", WidgetTestData.boardSnapshot(answered("out")), medium = true, at = at)
+        raid("and-raid4x2-not-signed-up", WidgetTestData.boardSnapshot(unsigned), medium = true, at = at)
+        raid("and-raid4x2-choose-spec", WidgetTestData.boardSnapshot(noSpec), medium = true, at = at)
+        raid("and-raid4x2-locked", WidgetTestData.boardSnapshot(locked), medium = true, at = at)
+        raid("and-raid4x2-cancelled", WidgetTestData.boardSnapshot(cancelled), medium = true, at = at)
         raid("and-raid4x2-stale", WidgetTestData.snapshot(fetchedAt = "2026-12-08T09:20:00Z"), medium = true)
         raid(
             "and-raid4x2-not-saved", WidgetTestData.snapshot(), medium = true,

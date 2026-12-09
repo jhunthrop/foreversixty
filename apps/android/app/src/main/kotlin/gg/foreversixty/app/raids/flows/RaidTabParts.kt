@@ -1,6 +1,6 @@
 package gg.foreversixty.app.raids.flows
 
-import gg.foreversixty.app.designsystem.FrameCorners
+import gg.foreversixty.app.designsystem.OrnatePlate
 import gg.foreversixty.app.designsystem.panel
 import androidx.compose.foundation.background
 import gg.foreversixty.app.designsystem.FsSize
@@ -80,34 +80,28 @@ import gg.foreversixty.app.reports.ui.Chevron
  */
 @Composable
 internal fun RaidHead(raid: RaidCardModel, actions: HomeActions, notes: String? = null) {
-    Box(Modifier.fillMaxWidth().panel(PanelFrame.Ornate, cave = true)) {
-        Column(Modifier.padding(horizontal = LEAD_PAD, vertical = LEAD_PAD)) {
-            Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { actions.onRaid(raid.raidId) }, verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .size(HEAD_ICON)
-                        .parityItem(ParityItemKind.Image)
-                        .clip(RoundedCornerShape(FsRadius.control))
-                        .border(1.dp, FsColor.line, RoundedCornerShape(FsRadius.control)),
-                ) { GameIconImage(raid.icon, LocalRaidIconBuild.current, HEAD_ICON) }
-                Spacer(Modifier.width(FsSpace.space3))
-                Column(Modifier.weight(1f)) {
-                    Text(raid.zone, style = ScaledType.cardHead, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
-                    Text(raid.headLine, style = SUB, color = FsColor.ledgerInk2)
-                    raid.facts?.let { Text(it, style = SUB, color = FsColor.ledgerInk2) }
-                    raid.who?.let { Text(it, style = SUB, color = FsColor.ledgerInk2) }
-                }
+    OrnatePlate {
+        Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { actions.onRaid(raid.raidId) }, verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .size(HEAD_ICON)
+                    .parityItem(ParityItemKind.Image)
+                    .clip(RoundedCornerShape(FsRadius.control))
+                    .border(1.dp, FsColor.line, RoundedCornerShape(FsRadius.control)),
+            ) { GameIconImage(raid.icon, LocalRaidIconBuild.current, HEAD_ICON) }
+            Spacer(Modifier.width(FsSpace.space3))
+            Column(Modifier.weight(1f)) {
+                Text(raid.zone, style = ScaledType.cardHead, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+                Text(raid.headLine, style = SUB, color = FsColor.ledgerInk2)
+                raid.facts?.let { Text(it, style = SUB, color = FsColor.ledgerInk2) }
+                raid.who?.let { Text(it, style = SUB, color = FsColor.ledgerInk2) }
             }
-            RaidAnswers(raid, actions, Modifier.padding(top = FsSpace.space3))
-            // Row 9: the officer notes (`Bring flasks`) close the card, on both apps.
-            notes?.let { RaidNotes(it) }
         }
-        FrameCorners(Modifier.matchParentSize())
+        RaidAnswers(raid, actions, Modifier.padding(top = FsSpace.space3))
+        // Row 9: the officer notes (`Bring flasks`) close the card, on both apps.
+        notes?.let { RaidNotes(it) { actions.onRaid(raid.raidId) } }
     }
 }
-
-/** Inside the ornate plate: clear of the gilt corners. */
-private val LEAD_PAD = 24.dp
 
 /**
  * Who is coming's rows: the role's tally (S6, its count in its tone), Damage's melee and ranged split,

@@ -184,7 +184,7 @@ fun FlowHead(
                         horizontalArrangement = Arrangement.spacedBy(FsSpace.space4),
                         verticalArrangement = Arrangement.spacedBy(META_GAP),
                     ) {
-                        facts.forEach { Text(it, style = FsType.small, color = FsColor.ledgerInk2) }
+                        facts.forEach { gg.foreversixty.app.common.FactionText(it, style = FsType.small, color = FsColor.ledgerInk2) }
                     }
                 }
             }

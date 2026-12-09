@@ -14355,6 +14355,17 @@
         }
       }
     },
+    "raids.note.more": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
     "raids.note.saving": {
       "extractionState": "manual",
       "localizations": {

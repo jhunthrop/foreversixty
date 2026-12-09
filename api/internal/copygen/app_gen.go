@@ -887,6 +887,9 @@ const RaidsA11yRoster = "{name}, {spec} {class}"
 // RaidsNoteSaving is raids.note.saving: Saving…
 const RaidsNoteSaving = "Saving…"
 
+// RaidsNoteMore is raids.note.more: More
+const RaidsNoteMore = "More"
+
 // RaidsCopySize is raids.copy.size: {n} of {size}
 const RaidsCopySize = "{n} of {size}"
 

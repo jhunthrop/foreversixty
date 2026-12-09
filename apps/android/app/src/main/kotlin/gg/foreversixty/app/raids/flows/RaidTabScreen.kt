@@ -3,6 +3,10 @@ package gg.foreversixty.app.raids.flows
 import gg.foreversixty.app.raids.logic.AssignmentEncounterLine
 import gg.foreversixty.app.raids.logic.RaidJobLine
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -277,17 +281,24 @@ private fun NeedsSection(view: RaidTabView.Guild, actions: RaidTabActions) {
     }
 }
 
-/** The raid's notes under the head, two lines; the raid page has the rest. */
+/**
+ * The raid's notes under the head, at most three lines; a longer note ends in a quiet `More` that
+ * opens the raid page, where the whole note reads.
+ */
 @Composable
-internal fun RaidNotes(html: String) {
-    Text(
-        NotesText.annotated(html, FsColor.ledgerMetalGilt),
-        style = SUB,
-        color = FsColor.ledgerInk1,
-        maxLines = NOTES_LINES,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(top = FsSpace.space2),
-    )
+internal fun RaidNotes(html: String, onMore: () -> Unit) {
+    var cut by remember(html) { mutableStateOf(false) }
+    Column(Modifier.padding(top = FsSpace.space2)) {
+        Text(
+            NotesText.annotated(html, FsColor.ledgerMetalGilt),
+            style = SUB,
+            color = FsColor.ledgerInk1,
+            maxLines = NOTES_LINES,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { cut = it.hasVisualOverflow },
+        )
+        if (cut) FlowLink(stringResource(R.string.raids_note_more), Modifier.padding(top = FsSpace.space1), onMore)
+    }
 }
 
 @Composable
@@ -324,4 +335,4 @@ fun ReadyList(items: List<ReadyItem>, stamp: String?, onWhere: (ReadyItem) -> Un
 private const val NEXT_RAID_REGION = "Next raid"
 
 /** The notes' lines on the tab (round 2); the raid page shows them whole. */
-private const val NOTES_LINES = 2
+private const val NOTES_LINES = 3

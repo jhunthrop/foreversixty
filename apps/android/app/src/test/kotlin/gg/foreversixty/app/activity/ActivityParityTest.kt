@@ -11,6 +11,7 @@ import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.home.HomeFixtures
 import gg.foreversixty.app.items.LocalItemIconPainter
 import gg.foreversixty.app.model.ActivityRow
+import gg.foreversixty.app.model.FeedSegment
 import gg.foreversixty.app.navigation.ForeverTab
 import gg.foreversixty.app.navigation.ForeverTabScaffold
 import gg.foreversixty.app.navigation.TabBadges
@@ -112,7 +113,9 @@ object ActivityFixtures {
 
     val rows = listOf(
         row(8, "guildsim.passed", "ladder", "Kaelra passed you in the guild sims", "You are #7 of 14", "2026-11-06T10:00:00Z", false, "ability_warrior_innerrage", 1196.2),
-        row(7, "loot.awarded", "gear", "You got Deathbringer", "Onyxia · main hand, +12.6 DPS", "2026-11-06T09:00:00Z", false, "inv_axe_09"),
+        // The loot row as the contract sends it (activity.list.json): the item in its epic segment.
+        row(7, "loot.awarded", "gear", "Loot awarded", "Deathbringer to you, Onyxia's Lair", "2026-11-06T09:00:00Z", false, "inv_axe_09")
+            .copy(segments = listOf(FeedSegment("Deathbringer", "item", quality = 4, itemId = 17068), FeedSegment(" to you, Onyxia's Lair"))),
         row(6, "report.ready", "logs", "Onyxia's Lair report ready", "87th percentile, your best on Onyxia so far · the coach has 2 notes", "2026-11-06T09:00:00Z", false, "inv_misc_head_dragon_black"),
         row(5, "raid.signup_nudge", "raids", "You're In for Onyxia", "As Thandrel, Damage · 8:00 pm CST", "2026-11-06T00:02:00Z", true, "inv_misc_head_dragon_black"),
         row(4, "sim.finished", "gear", "Sim done: 949 DPS ±6", "+21 vs your last", "2026-11-05T20:40:00Z", true, "inv_misc_pocketwatch_01"),

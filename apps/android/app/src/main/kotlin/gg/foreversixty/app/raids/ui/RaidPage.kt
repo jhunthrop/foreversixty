@@ -1,8 +1,9 @@
 package gg.foreversixty.app.raids.ui
 
-import gg.foreversixty.app.designsystem.tornLeather
-import gg.foreversixty.app.designsystem.TornEdgeDepth
-import gg.foreversixty.app.designsystem.TornEdge
+import gg.foreversixty.app.designsystem.leather
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.zIndex
 import gg.foreversixty.app.raids.flows.AssignmentsSection
 import gg.foreversixty.app.raids.flows.YourJobSection
@@ -311,12 +312,15 @@ fun CountdownLine(facts: RaidFacts, clock: RaidClock, now: () -> Instant) {
 /** The sticky answer bar (board android-3, phone.css `.answerbar`): leather with its torn head over the page's foot. */
 @Composable
 private fun AnswerBar(content: @Composable () -> Unit) {
+    // Full-opacity leather with a 1 dp gilt rule on top and a drop shadow over the scrolling page.
     Box(
         Modifier
             .fillMaxWidth()
             .zIndex(1f)
-            .tornLeather(TornEdge.Top)
-            .padding(top = TornEdgeDepth + 4.dp, start = 16.dp, end = 16.dp, bottom = 12.dp),
+            .shadow(ANSWER_BAR_SHADOW)
+            .leather()
+            .drawBehind { drawRect(FsColor.ledgerRuleGilt, size = Size(size.width, 1.dp.toPx())) }
+            .padding(top = 12.dp, start = 16.dp, end = 16.dp, bottom = 12.dp),
     ) { content() }
 }
 
@@ -388,4 +392,5 @@ private fun Toast(text: String, modifier: Modifier) {
 }
 
 private const val MARK = "\u0000"
+private val ANSWER_BAR_SHADOW = 8.dp
 private const val MINUTE_MILLIS = 60_000L

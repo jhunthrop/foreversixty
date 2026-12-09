@@ -26,7 +26,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.R
-import gg.foreversixty.app.designsystem.FrameCorners
+import gg.foreversixty.app.designsystem.OrnatePlate
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.FsSpace
 import gg.foreversixty.app.designsystem.FsType
@@ -82,13 +82,10 @@ fun HomeRaidLive(live: RaidLiveModel, actions: HomeActions) {
     }
 }
 
-/** The lead panel: the ornate frame over the cave, 18 inside (16 at the foot), the corners last. */
+/** The lead panel: the ornate plate over the cave. */
 @Composable
 private fun LeadPanel(content: @Composable ColumnScope.() -> Unit) {
-    Box(Modifier.fillMaxWidth().panel(PanelFrame.Ornate, cave = true)) {
-        Column(Modifier.fillMaxWidth().padding(start = CARD_PAD, end = CARD_PAD, top = CARD_PAD, bottom = FsSpace.space4), content = content)
-        FrameCorners(Modifier.matchParentSize())
-    }
+    OrnatePlate(content = content)
 }
 
 /** `02 hours  48 min`, read aloud as one timer. */
@@ -108,7 +105,6 @@ private fun Clock(parts: List<ClockPart>, label: String, modifier: Modifier) {
     }
 }
 
-private val CARD_PAD = 24.dp
 private val TALLY_TOP = 14.dp
 private val CLOCK_GAP = 18.dp
 private val LIVE_DOT = 8.dp

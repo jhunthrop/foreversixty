@@ -110,7 +110,7 @@ object GuildTabFixtures {
     )
 
     private val lootNight = GuildLootNight(
-        "Onyxia's Lair", "Wed 30 Dec",
+        "Onyxia's Lair", "Wed 16 Dec",
         listOf(
             GuildLootNight.Drop(18205, "Eskhandar's Collar", "inv_jewelry_necklace_07", 4, "Kraggor", "warrior"),
             GuildLootNight.Drop(17067, "Ancient Cornerstone Grimoire", "inv_misc_book_07", 4, "Thandrel", "warrior", yours = true),
@@ -133,9 +133,9 @@ object GuildTabFixtures {
     private val yourAttendance = GuildMemberLine("Thandrel", "warrior", null, "Fury Warrior", "7 of 8 nights")
 
     private val logs = listOf(
-        GuildLogLine("r3", "UBRS, Sunday", "Blackrock Spire · 7/8 kills · 1 h 32 min", "Sun 3 Jan", clean = false),
-        GuildLogLine("r2", "Scholomance, Saturday", "Scholomance · 10/10 kills · 1 h 08 min", "Sat 2 Jan", clean = true),
-        GuildLogLine("r1", "Onyxia, Wednesday", "Onyxia's Lair · 1/1 kills · 41 min", "Wed 30 Dec", clean = true),
+        GuildLogLine("r3", "UBRS, Sunday", "Blackrock Spire · 7/8 kills · 1 h 32 min", "Sun 13 Dec", clean = false),
+        GuildLogLine("r2", "Scholomance, Saturday", "Scholomance · 10/10 kills · 1 h 08 min", "Sat 12 Dec", clean = true),
+        GuildLogLine("r1", "Onyxia, Wednesday", "Onyxia's Lair · 1/1 kills · 41 min", "Wed 16 Dec", clean = true),
     )
 
     private val officerRows = listOf(
@@ -215,7 +215,7 @@ object GuildTabFixtures {
     fun noGuild(leveler: Boolean) = RaidTabView.NoGuild(
         if (leveler) "Beast Mastery Hunter" else "Fury Warrior",
         listOf(
-            RecruitingGuild(2, "Olympus XXVII", "Alliance · Wed and Sat, 8:00 pm CST · needs damage", applied = "Applied Mon"),
+            RecruitingGuild(2, "Olympus XXVII", "Alliance · Wed and Sat, 7:00 pm CST · needs damage", applied = "Applied Mon"),
             RecruitingGuild(3, "Dawnbreak", "Alliance · Tue and Thu, 9:00 pm EST · needs damage"),
         ),
         raidsOpen = if (leveler) "Raids open at 60 · you're 36" else null,

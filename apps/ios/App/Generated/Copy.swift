@@ -1074,6 +1074,9 @@ enum Copy {
     /// Saving…
     static var raidsNoteSaving: String { text("raids.note.saving") }
 
+    /// More
+    static var raidsNoteMore: String { text("raids.note.more") }
+
     /// {n} of {size}
     static func raidsCopySize(n: Int, size: Int) -> String {
         format("raids.copy.size", n, size)

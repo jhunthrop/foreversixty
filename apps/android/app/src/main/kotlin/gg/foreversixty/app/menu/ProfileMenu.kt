@@ -51,6 +51,7 @@ import gg.foreversixty.app.designsystem.ParityItemKind
 import gg.foreversixty.app.designsystem.ParityRegion
 import gg.foreversixty.app.designsystem.classColor
 import gg.foreversixty.app.designsystem.ownRow
+import gg.foreversixty.app.designsystem.NavSectionHead
 import gg.foreversixty.app.designsystem.parityContent
 import gg.foreversixty.app.designsystem.parityItem
 import gg.foreversixty.app.designsystem.parityRegion
@@ -318,10 +319,7 @@ private fun CharacterRow(character: AccountCharacter, last: Boolean, onSwitch: (
 private fun MenuSection(@StringRes title: Int, rows: @Composable () -> Unit) {
     val text = stringResource(title)
     Column(Modifier.parityRegion(ParityRegion.section(text))) {
-        Row(Modifier.padding(top = SECTION_TOP, bottom = SECTION_BOTTOM), verticalAlignment = Alignment.CenterVertically) {
-            Text(text, style = SECTION, color = FsColor.ledgerInk3, modifier = Modifier.semantics { heading() })
-            Box(Modifier.padding(start = FsSpace.space3).weight(1f).height(1.dp).background(FsColor.ledgerRuleGiltSoft))
-        }
+        NavSectionHead(text, Modifier.padding(top = SECTION_TOP, bottom = SECTION_BOTTOM))
         rows()
     }
 }
@@ -468,7 +466,6 @@ private val SECTION_BOTTOM = 6.dp
 private val NAME = FsType.drawerName
 
 /** A section's title: the display face at 16 (`.drawer h3`). */
-private val SECTION = FsType.drawerSection
 
 /** The stamp under You (12, `Updated 2 h ago from Battle.net · Refresh`). */
 private val STAMP = FsType.figureUnit

@@ -93,16 +93,16 @@ class LiveScreenshotTest {
     }
 
     @Test
-    fun raidCountdown() = raid("and-live-raid", Instant.parse("2026-12-11T01:21:48Z"))
+    fun raidCountdown() = raid("and-live-raid", Instant.parse("2026-12-20T00:21:48Z"))
 
     @Test
-    fun raidCountdownCollapsed() = raid("and-live-raid-collapsed", Instant.parse("2026-12-11T01:21:48Z"), collapsed = true)
+    fun raidCountdownCollapsed() = raid("and-live-raid-collapsed", Instant.parse("2026-12-20T00:21:48Z"), collapsed = true)
 
     @Test
-    fun raidCountdownFiveMinutes() = raid("and-live-raid-5-min", Instant.parse("2026-12-11T01:55:00Z"))
+    fun raidCountdownFiveMinutes() = raid("and-live-raid-5-min", Instant.parse("2026-12-20T00:55:00Z"))
 
     @Test
-    fun raidCancelled() = raid("and-live-raid-cancelled", Instant.parse("2026-12-11T01:21:48Z"), WidgetTestData.cancelled)
+    fun raidCancelled() = raid("and-live-raid-cancelled", Instant.parse("2026-12-20T00:21:48Z"), kotlinx.serialization.json.JsonObject(MOCK_RAID + WidgetTestData.cancelled))
 
     @Test
     fun simFailed() {
@@ -185,13 +185,10 @@ private fun Modifier.tileGround(active: Boolean) =
 private const val TAG = "live"
 
 /** The mock's raid night (m-android-lock): Olympus XXVII, 18 in, 3 late, 2 tanks and 5 healers. */
-private val MOCK_RAID = kotlinx.serialization.json.buildJsonObject {
-    put("guild_name", kotlinx.serialization.json.JsonPrimitive("Olympus XXVII"))
-    put("in", kotlinx.serialization.json.JsonPrimitive(18))
-    put("late", kotlinx.serialization.json.JsonPrimitive(3))
-    put("tanks", kotlinx.serialization.json.JsonPrimitive(2))
-    put("healers", kotlinx.serialization.json.JsonPrimitive(5))
-}
+/** The board raid the other captures share, its guild in the notification's title case. */
+private val MOCK_RAID = kotlinx.serialization.json.JsonObject(
+    WidgetTestData.boardRaid + ("guild_name" to kotlinx.serialization.json.JsonPrimitive("Olympus XXVII")),
+)
 private val SHADE = Color(0xFFDADDE3)
 /** The system template draws dark text: a light shade, as on a light-theme phone. */
 private val CARD = Color(0xFFF3F4F7)

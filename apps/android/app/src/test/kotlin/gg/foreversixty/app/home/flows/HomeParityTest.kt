@@ -94,7 +94,7 @@ class HomeParityTest {
     }
 }
 
-/** The mock's scenario: Thandrel, Fury Warrior 60 of Olympus XXVII; Onyxia's Lair, Wed 6 Jan, 8:00 pm CST. */
+/** The mock's scenario: Thandrel, Fury Warrior 60 of Olympus XXVII; Onyxia's Lair, Sat 19 Dec, 7:00 pm CST. */
 object HomeFixtures {
     private const val BUILD = ActivityFixtures.BUILD
     private const val ONY = "inv_misc_head_dragon_black"
@@ -136,7 +136,7 @@ object HomeFixtures {
 
     private fun newForYou(rows: List<HomeActivityRow> = dayRows, unread: Int = 3) = HomeBlock.Activity(rows, unread)
 
-    private val tally = listOf(TallyItem("Tanks", 2, 2), TallyItem("Healers", 5, 8), TallyItem("Damage", 11, 30))
+    private val tally = listOf(TallyItem("Tanks", 3, 4), TallyItem("Healers", 6, 8), TallyItem("Damage", 14, 28))
 
     fun raid(answer: SignupState? = null, lateOpen: Boolean = false, officer: Boolean = false) = RaidCardModel(
         raidId = 41,
@@ -144,19 +144,19 @@ object HomeFixtures {
         eyebrow = "Olympus XXVII · Onyxia's Lair tonight",
         clock = listOf(ClockPart("02", "hours"), ClockPart("48", "min")),
         clockLabel = "2 hours 48 minutes",
-        aside = "Wed 6 Jan, 8:00 pm CST",
-        title = "Onyxia's Lair · Wed 6 Jan, 8:00 pm CST",
+        aside = "Sat 19 Dec, 7:00 pm CST",
+        title = "Onyxia's Lair · Sat 19 Dec, 7:00 pm CST",
         // AS5: once answered the segmented control is the answer; the line only names the character.
-        sub = if (answer == null) "18 in, 3 late · you have not answered, as Thandrel, Damage" else "18 in, 3 late · As Thandrel, Damage",
+        sub = if (answer == null) "22 in, 1 late · you have not answered, as Thandrel, Damage" else "22 in, 1 late · As Thandrel, Damage",
         me = if (answer == null) "You have not answered, as Thandrel, Damage" else "As Thandrel, Damage",
         answer = answer,
         lateOpen = lateOpen,
         lateMinutes = 30.takeIf { answer == SignupState.Late },
         tally = tally,
         ready = ReadyLine("2 things before you pull", "No flask in your bags; boots not enchanted · from your last log-out, 9\u00a0h ago"),
-        officer = if (officer) OfficerItems("5 have not answered, 2 of them healers", "Healers short by 3", "1 applicant", "Mirelle, Holy Priest 60, 2 min ago") else null,
+        officer = if (officer) OfficerItems("3 have not answered, 1 of them a healer", "Healers short by 2", "1 applicant", "Mirelle, Holy Priest 60, 2 min ago") else null,
         zone = "Onyxia's Lair",
-        place = "Olympus XXVII · Wed 6 Jan, 8:00 pm CST",
+        place = "Olympus XXVII · Sat 19 Dec, 7:00 pm CST",
         // A Late just answered shows its save under the answers (mock m-android-home-late).
         control = if (answer == SignupState.Late && lateOpen) AnswerControl(status = StatusLine.Saved("Saved.")) else AnswerControl(),
     )
@@ -167,7 +167,7 @@ object HomeFixtures {
     fun raidLive() = HomeView.Blocks(
         head,
         listOf(
-            HomeBlock.RaidLive(RaidLiveModel(41, "Olympus XXVII · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · 18 in, 3 late · you are In as Thandrel, Damage")),
+            HomeBlock.RaidLive(RaidLiveModel(41, "Olympus XXVII · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · 22 in, 1 late · you are In as Thandrel, Damage")),
             newForYou(
                 listOf(
                     act(9, ONY, "Brightwen is Late, 15 min", "Onyxia's Lair", true, "4 min ago"),

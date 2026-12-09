@@ -94,9 +94,9 @@ object RaidTabFixtures {
         RoleLine(TallyItem(label, have, want), names.split(", ").map { RoleName(it, CLASS) }, more, split)
 
     private val coming = listOf(
-        role("Tanks", 2, 2, "Grunvald, Brakka"),
-        role("Healers", 5, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Brightwen (Late · 15 min)"),
-        role("Damage", 11, 30, "Thandrel, Kaelra, Thalrin", " and 8 more", "5 melee, 6 ranged"),
+        role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
+        role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)"),
+        role("Damage", 14, 28, "Thandrel, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
     )
 
     /** The lines under Who is coming: the other answers and what the comp misses; officers also see readiness. */
@@ -129,8 +129,8 @@ object RaidTabFixtures {
 
     fun head(answer: SignupState, lateMinutes: Int? = null, control: AnswerControl = AnswerControl()) =
         HomeFixtures.raid(answer, lateOpen = answer == SignupState.Late).copy(
-            headLine = "8:00 pm CST · pull in 2 h 48 min",
-            facts = "Invites 7:45 pm · 40-man",
+            headLine = "Sat 19 Dec, 7:00 pm CST · pull in 2 h 48 min",
+            facts = "Invites 6:45 pm · 40-man",
             who = "As Thandrel, Damage",
             lateMinutes = lateMinutes,
             control = control,
@@ -139,7 +139,7 @@ object RaidTabFixtures {
     fun guild(officer: Boolean = false) = RaidTabView.Guild(
         guild = "Olympus XXVII",
         next = head(SignupState.In),
-        needs = if (officer) OfficerItems("5 have not answered, 2 of them healers", "Healers short by 3", "1 applicant", "Mirelle, Holy Priest 60, 2 min ago") else null,
+        needs = if (officer) OfficerItems("3 have not answered, 1 of them a healer", "Healers short by 2", "1 applicant", "Mirelle, Holy Priest 60, 2 min ago") else null,
         needsCount = 6,
         live = null,
         roles = coming,
@@ -158,11 +158,11 @@ object RaidTabFixtures {
         foot = emptyList(),
         notes = null,
         next = null,
-        live = RaidLiveModel(41, "Olympus XXVII · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · 18 in, 3 late · you are In as Thandrel, Damage"),
+        live = RaidLiveModel(41, "Olympus XXVII · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · 22 in, 1 late · you are In as Thandrel, Damage"),
         roles = listOf(
-            role("Tanks", 2, 2, "Grunvald, Brakka"),
-            role("Healers", 5, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Brightwen (Late\u00a0·\u00a015\u00a0min)"),
-            role("Damage", 11, 30, "Thandrel, Kaelra, Thalrin", " and 8 more", "5 melee, 6 ranged"),
+            role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
+            role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late\u00a0·\u00a015\u00a0min)"),
+            role("Damage", 14, 28, "Thandrel, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
         ),
     )
 }

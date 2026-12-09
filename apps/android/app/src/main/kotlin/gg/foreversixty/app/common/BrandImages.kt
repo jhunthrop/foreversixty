@@ -40,7 +40,7 @@ internal fun crestOf(className: String?): Int? = when (className?.lowercase()) {
 }
 
 @DrawableRes
-private fun factionOf(slug: String): Int? = when (slug) {
+internal fun factionOf(slug: String): Int? = when (slug) {
     "horde" -> R.drawable.faction_horde
     "alliance" -> R.drawable.faction_alliance
     else -> null
