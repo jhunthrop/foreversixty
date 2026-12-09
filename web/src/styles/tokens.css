@@ -118,6 +118,18 @@
      (Direction B's ember, kept by the P15 sweep). */
   --color-warn: #d66e28;
 
+  /* Dark ledger surfaces for the natives that cannot read the web's CSS
+     (design/mocks/apps/dark-ledger/native-assets.md): the companion's Windows title bar and the
+     ground behind its webview. Web and Go only until the apps' lanes take the rest of the set. */
+  /* The canvas behind everything (book.desk.base): the companion's window ground, so nothing
+     flashes before the page paints. */
+  --surface-canvas: #16110d;
+  /* Chrome leather as one flat colour: the companion's native title bar, read as one band with the
+     page's top bar. */
+  --surface-chrome: #2a1e15;
+  /* The cream ink on the leather: the title bar's text. */
+  --ink-1: #f2e6cf;
+
   /* Web: Open Sans 400, 600 and 700 (theirs exactly), body, labels and figures; 'Open Sans
      Fallback' (fonts.css) is a size-adjusted Arial. The apps keep Barlow until the mobile lane
      bundles Open Sans. */
