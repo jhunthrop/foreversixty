@@ -3,7 +3,8 @@
 // pages, at a larger 1100 x 800 and at the smallest the window goes, 560 x 480. The page is served from companion/ui exactly as the binary
 // embeds it; api/status answers with a snapshot from companion/ui/testdata (the same snapshots the Go tests pin),
 // adjusted per state where the fixtures have none. The clock is frozen 4 minutes after the fixtures' report start.
-//   [SHOOT_LOCALE=en-US] node design/mocks/companion/shoot_ui.cjs <node_modules with playwright> <out dir> [state-name-filter]
+//   [SHOOT_LOCALE=en-US] [SHOOT_EVERY_SIZE=1] node design/mocks/companion/shoot_ui.cjs <node_modules with playwright> <out dir> [state-name-filter]
+// SHOOT_EVERY_SIZE=1 takes every state at the minimum 560 x 480 as well (the dark ledger review).
 // The window reads in en-GB unless SHOOT_LOCALE names another locale (the clock follows it).
 const path = require('node:path');
 const fs = require('node:fs');
@@ -129,7 +130,8 @@ async function shoot(browser, state, size, suffix) {
   await page.evaluate(() => document.fonts.ready);
   await page.clock.runFor(300);
   if (state.page) {
-    await page.click(`nav button[data-page="${state.page}"]`);
+    await page.click(`.door[data-page="${state.page}"]`);
+    await page.mouse.move(size.width - 4, size.height - 4); // no hover left on the door
     await page.clock.runFor(300);
   }
   if (state.act) {
@@ -158,7 +160,7 @@ async function shoot(browser, state, size, suffix) {
   for (const state of STATES) {
     if (FILTER && !FILTER.test(state.name)) continue;
     if (state.only !== 'small') console.log(path.relative(REPO, await shoot(browser, state, { width: 800, height: 620 }, '')));
-    if (state.small || state.only === 'small') console.log(path.relative(REPO, await shoot(browser, state, { width: 560, height: 480 }, state.only ? '' : '-560')));
+    if (state.small || state.only === 'small' || (process.env.SHOOT_EVERY_SIZE && state.only !== 'small')) console.log(path.relative(REPO, await shoot(browser, state, { width: 560, height: 480 }, state.only ? '' : '-560')));
     if (state.big) console.log(path.relative(REPO, await shoot(browser, state, { width: 1100, height: 800 }, '-1100')));
   }
   await browser.close();
