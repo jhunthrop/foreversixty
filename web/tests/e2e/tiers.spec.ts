@@ -487,7 +487,8 @@ test('Tier list is a door of its own and current, not Logs', async ({ page }) =>
 // Phase 0 gate (book spec 3.2, 3.4, 3.9, 4.2): one column with the spec card above the list at
 // every width, one bar with no captions, the faction trough at its right, and a head that sticks.
 const TROUGH = 'rgb(17, 10, 5)';
-const HERE_UNDERLINE = 'rgb(224, 83, 60) 0px -3px 0px 0px inset';
+/** The pressed faction segment: raised leather with a lit top edge (dark ledger Segmented). */
+const RAISED_TOP = /^rgba\(255, 226, 180, 0\.22\) 0px 1px 0px 0px inset/;
 
 for (const width of [1024, 1440, 1920, 2000]) {
   test(`at ${width} the spec card sits above the list in one centred column, no rail`, async ({ page }) => {
@@ -519,16 +520,17 @@ for (const width of [1024, 1440, 1920, 2000]) {
     for (const label of await bar.locator('.ui-cbar-label').all()) await expect(label).toBeHidden();
     const trough = bar.getByTestId('control-faction');
     await expect(trough).toHaveCSS('background-color', TROUGH);
-    await expect(trough).toHaveCSS('border-top-left-radius', '3px');
-    expect((await trough.boundingBox())!.height).toBeCloseTo(40, 0);
+    await expect(trough).toHaveCSS('border-top-left-radius', '4px');
+    // The tray is 40 px, 44 px from 1760 (the reference's at 2576).
+    expect((await trough.boundingBox())!.height).toBeCloseTo(width >= 1760 ? 44 : 40, 0);
     const rule = (await bar.getByTestId('rule-ornament').boundingBox())!;
     const box = (await trough.boundingBox())!;
     expect(Math.abs(box.x + box.width - (rule.x + rule.width))).toBeLessThanOrEqual(1);
     const roles = (await bar.getByTestId('control-role').boundingBox())!;
     expect(box.x).toBeGreaterThan(roles.x + roles.width + 40);
-    await expect(bar.getByTestId('control-faction-alliance')).toHaveCSS('box-shadow', HERE_UNDERLINE);
+    await expect(bar.getByTestId('control-faction-alliance')).toHaveCSS('box-shadow', RAISED_TOP);
     await expect(bar.getByTestId('control-faction-horde')).toHaveCSS('box-shadow', 'none');
-    await expect(bar.getByTestId('control-faction-horde')).toHaveCSS('color', 'rgb(207, 197, 182)');
+    await expect(bar.getByTestId('control-faction-horde')).toHaveCSS('color', 'rgb(189, 174, 150)');
   });
 }
 

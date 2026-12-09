@@ -80,10 +80,17 @@
     var(--shadow-trough),
     0 0 0 1px var(--color-chrome-field-edge);
 }
+/* The tray is 40 px (34 px segments), 44 px from 1760 as the reference's at 2576; a phone's
+   segments keep a 40 px target. */
 .ui-seg--trough .ui-seg-item {
-  height: 38px;
+  height: 34px;
   padding: 0 14px;
   border-radius: 3px;
+}
+@media (min-width: 1760px) {
+  .ui-seg--trough .ui-seg-item {
+    height: 38px;
+  }
 }
 .ui-seg--trough .ui-seg-item[aria-checked='true'] {
   background:
@@ -97,6 +104,7 @@
 @media (max-width: 767px) {
   .ui-seg--trough .ui-seg-item {
     flex: 1 1 0;
+    height: 40px;
   }
 }
 
@@ -136,6 +144,13 @@
 @media (min-width: 1760px) {
   .ui-seg--compact .ui-seg-item {
     padding: 0 12px;
+  }
+  /* The reference's tab and toggle labels at 2576, about 1.2x. */
+  .ui-seg-item {
+    height: 48px;
+    padding: 0 16px;
+    font-size: 18px;
+    line-height: 22px;
   }
 }
 

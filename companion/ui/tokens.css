@@ -315,12 +315,15 @@
   --color-raised-lift: #3a2819;
 
   /* Parchment: the nav's Boost card only (dark ledger layer 0), a note pinned to the leather. */
-  --color-paper: #dfd0b2;
+  --color-paper: #dcc9a6;
   /* Ink on parchment (13.4:1). */
   --color-paper-ink: #1f140a;
   /* Muted ink on parchment (6.4:1). */
   --color-paper-muted: #5a4630;
-  --color-paper-rule: rgb(70 48 26 / .38);
+  /* The Boost card's inner 2 px rule and its meter track (reference #8f7c5c). */
+  --color-paper-rule: rgb(110 88 56 / .62);
+  /* The Boost card's outer rule, 5 px in from its worn edge (reference #9a7f57). */
+  --color-paper-edge: #9a7f57;
   /* Oxblood text on parchment (6.9:1). */
   --color-on-paper-oxblood: #7b2219;
 
@@ -342,8 +345,11 @@
   --color-row-lift: rgb(255 226 180 / .035);
   /* Raised leather: the hero fill and the plate band (shaman 4.6:1). */
   --color-row-raised: #2f2117;
-  /* The hero card's candle glow, kept off the class-coloured name at its left. */
-  --hero-glow: radial-gradient(ellipse 40% 140% at 50% 0, rgb(255 180 110 / .07), transparent 70%);
+  /* The hero card's warmth (dark ledger reference #704a28 at its top edge), kept outside its text:
+     a warm band along the top edge, ending above the name, a glow behind the crest that ends before
+     the name, and a faint band along the foot. The text rows stay on the leather, so every class
+     colour holds 4.5:1. */
+  --hero-glow: radial-gradient(ellipse 62% 34px at 50% 0, rgb(255 168 90 / .3), transparent), radial-gradient(circle 64px at 90px 50%, rgb(255 140 60 / .18), transparent), radial-gradient(ellipse 62% 22px at 50% 100%, rgb(255 160 90 / .12), transparent);
   /* The hairline gilt rule between rows. */
   --color-row-rule: rgb(216 178 90 / .14);
 

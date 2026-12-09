@@ -9,6 +9,7 @@
   import { levelNumeral, progressPercent, supportCardLine } from '../../lib/support';
   import type { SupportView } from '../../lib/support-api';
   import { topbarCopy } from '../../lib/topbar/copy';
+  import { button } from '../../lib/ui/button';
   import SupportSeal from './SupportSeal.svelte';
 
   type Status = 'loading' | 'ready' | 'error';
@@ -50,6 +51,6 @@
       <i style:width={`${progressPercent(view.boosts)}%`}></i>
     </span>
     <span class="nav-support-line" data-testid="nav-support-line">{supportCardLine(view.boosts)}</span>
-    <a class="btn-paper ui-enamel nav-support-boost" href={`${href}#support`}>{topbarCopy.boostGuild(guildName)}</a>
+    <a class={`${button('primary')} nav-support-boost w-full text-center !whitespace-normal`} href={`${href}#support`}>{topbarCopy.boostGuild(guildName)}</a>
   </div>
 {/if}

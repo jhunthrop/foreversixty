@@ -427,8 +427,34 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
     }
   }
 
-  /* The wide card (1920 and 2000): the rows either side fill the middle, between groove rules. */
+  /* The wide card (1920 and 2000): the rows either side fill the middle, between groove rules,
+     and the type steps up to the reference's at 2576 (about 1.2x). */
   @container (min-width: 1240px) {
+    .spec-hero-name {
+      font-size: 29px;
+      line-height: 34px;
+    }
+    .spec-hero-standing {
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .spec-hero-nb {
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .spec-hero-stats dt {
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .spec-hero-stats dd {
+      font-size: 17.5px;
+    }
+    .spec-hero-stats .spec-hero-big {
+      font-size: 28px;
+    }
+    .spec-hero-gap-dps {
+      font-size: 15px;
+    }
     .spec-hero {
       grid-template-columns: auto auto minmax(0, 1fr) auto auto;
     }

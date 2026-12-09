@@ -445,15 +445,28 @@
     --rl-group-w: 68px;
   }
 }
-/* The wide frame: the reference's 76 px letter column and 196 px bar. */
+/* The wide frame, measured from the reference at 2576: the 76 px letter column, the 196 px bar,
+   the figures a step left of the change column, and the row type about 1.2x the 1440 size. */
 @media (min-width: 1760px) {
   .ui-rank-list[data-compact='true'] {
     --rl-name: minmax(170px, 1fr);
     --rl-bar: minmax(48px, 196px);
-    --rl-gap: 96px;
+    --rl-gap: 115px;
   }
   .ui-rank-list[data-compact='true'][data-grouped='true'] {
     --rl-group-w: 76px;
+  }
+  .ui-rank-list[data-compact='true'] .ui-rr-link {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .ui-rank-list[data-compact='true'] :is(.ui-rr-rank, .ui-rr-fig, .ui-rr-gap) {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .ui-rank-list[data-compact='true'] .ui-rank-heads > span {
+    font-size: 14px;
+    line-height: 18px;
   }
 }
 .ui-rank-list[data-compact='true'] .ui-rank-group {

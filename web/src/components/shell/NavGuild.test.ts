@@ -146,7 +146,7 @@ describe('the nav guild card (book spec 3.1 Nav)', () => {
     const seal = box?.querySelector('img');
     expect(seal?.getAttribute('src')).toBe('/art/boost/boost-2-tiny-48.webp');
     expect(seal?.getAttribute('width')).toBe('24');
-    const button = box?.querySelector('a.btn-paper');
+    const button = box?.querySelector('a.nav-support-boost');
     expect(button?.textContent?.trim()).toBe('Boost Culture');
     expect(button?.getAttribute('href')).toBe(`${GUILD}#support`);
   });

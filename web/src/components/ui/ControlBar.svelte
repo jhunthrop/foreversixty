@@ -190,8 +190,9 @@
                 >
                   {#if option.faction !== undefined}<FactionLabel
                       faction={option.faction}
-                      size={18}
-                      gap={5}
+                      size={22}
+                      gap={8}
+                      ring={false}
                     />{:else}
                     {#if option.crest !== undefined}<Crest
                         cls={option.crest}
@@ -418,6 +419,10 @@
     }
     .ui-seg-item {
       flex: none;
+    }
+    /* The tabs stand 40 px (48 from 1760, as the reference's at 2576); the faction tray keeps its
+       own segment height (ui/segmented.css .ui-seg--trough). */
+    .ui-seg:not(.ui-seg--trough) .ui-seg-item {
       height: 40px;
     }
     /* With its labels hidden, a bar's groups sit closer: the gap was there to part a label from
@@ -493,6 +498,11 @@
     }
     .ui-cbar[data-labels-from='1920'] .ui-cbar-groups {
       column-gap: 20px;
+    }
+  }
+  @media (min-width: 1760px) {
+    .ui-seg:not(.ui-seg--trough) .ui-seg-item {
+      height: 48px;
     }
   }
 </style>

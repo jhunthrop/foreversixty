@@ -1,15 +1,17 @@
 /* web/src/components/ui/tier-plate.css
-   TierPlate (dark ledger spec 15): the tier letter on filled metal. S antique gold, A pewter, B dark
-   bronze, C and below umber (tokens --metal-*), each a face and a highlight. Two forms:
+   TierPlate (dark ledger spec 15, matched to the reference at 3x): the tier letter on a framed,
+   raised emblem of filled metal. S antique gold, A pewter, B dark bronze, C and below umber
+   (tokens --metal-*), each a face and a highlight. Two forms:
 
      the column plate   a ranked list's letter column (ui/RankGroup in a compact list): the whole
-                        cell spanning the group's rows is the brushed metal, bevelled, with the
-                        letter on a raised chamfered emblem at its top.
+                        cell spanning the group's rows is the brushed metal with a lit rim, the
+                        emblem raised at its top; S's emblem carries four star points.
      the inline badge   .ui-tier-plate alone (the hero's "S" beside "#2 of 20", the hero line's):
-                        a small chamfered plate of the same metal with its bevel.
+                        the same emblem, small.
 
-   The letter is Marcellus, embossed (a light edge above, a dark one below). The plate's sizes: the
-   list's 46 px emblem (36 on a phone), the hero's 28 px and the hero line's 22 px. */
+   The emblem, all CSS: a bevelled metal frame (corner-shape bevel where the browser draws it, a
+   small radius elsewhere) around a recessed dark square, the letter in Marcellus in the metal's
+   light, embossed. Sizes: the list's 54 px (38 on a phone), the hero's 30 px, the line's 22 px. */
 
 :is(.ui-tier-plate, .ui-rank-group) {
   --metal: var(--metal-umber);
@@ -29,36 +31,31 @@
 }
 
 .ui-tier-plate {
-  --chamfer: 6px;
+  --frame: 4px;
+  --recess: color-mix(in srgb, var(--metal) 45%, black);
+  position: relative;
   display: inline-grid;
   flex: none;
   place-items: center;
   box-sizing: border-box;
   width: 46px;
   height: 46px;
-  padding-top: 2px;
-  font: 400 32px/1 var(--font-title);
-  color: var(--metal-emblem-ink);
+  padding: var(--frame);
+  border-radius: 7px;
+  corner-shape: bevel;
+  font: 400 30px/1 var(--font-title);
+  color: color-mix(in srgb, var(--metal-hi) 82%, white);
   text-shadow:
-    0 -1px 0 rgb(0 0 0 / 0.55),
-    0 1px 0 color-mix(in srgb, var(--metal-hi) 70%, transparent);
-  clip-path: polygon(
-    var(--chamfer) 0,
-    calc(100% - var(--chamfer)) 0,
-    100% var(--chamfer),
-    100% calc(100% - var(--chamfer)),
-    calc(100% - var(--chamfer)) 100%,
-    var(--chamfer) 100%,
-    0 calc(100% - var(--chamfer)),
-    0 var(--chamfer)
-  );
+    0 -1px 0 rgb(0 0 0 / 0.7),
+    0 1px 0 color-mix(in srgb, var(--metal-hi) 45%, transparent);
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--metal-hi) 70%, transparent), transparent 45%),
-    linear-gradient(var(--metal-hi), var(--metal) 55%, color-mix(in srgb, var(--metal) 70%, black));
+    linear-gradient(rgb(0 0 0 / 0.5), transparent 6px) content-box,
+    linear-gradient(var(--recess), color-mix(in srgb, var(--recess) 80%, var(--metal))) content-box,
+    linear-gradient(135deg, var(--metal-hi), var(--metal) 45%, color-mix(in srgb, var(--metal) 60%, black));
   box-shadow:
-    inset 0 0 0 1px rgb(0 0 0 / 0.45),
-    inset 0 0 0 2px color-mix(in srgb, var(--metal-hi) 60%, transparent),
-    inset 0 -3px 4px rgb(0 0 0 / 0.35);
+    inset 0 0 0 1px rgb(0 0 0 / 0.55),
+    inset 1px 1px 0 2px color-mix(in srgb, var(--metal-hi) 55%, transparent),
+    0 2px 3px rgb(0 0 0 / 0.5);
 }
 .ui-tier-plate[hidden] {
   display: none;
@@ -67,53 +64,74 @@
   color: inherit;
 }
 .ui-tier-plate[data-size='hero'] {
-  --chamfer: 4px;
-  width: 28px;
-  height: 28px;
-  padding-top: 1px;
+  --frame: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
   font-size: 20px;
 }
 .ui-tier-plate[data-size='line'] {
-  --chamfer: 3px;
+  --frame: 2px;
   width: 22px;
   height: 22px;
-  padding-top: 1px;
+  border-radius: 3px;
   font-size: 15px;
 }
 @media (max-width: 767px) {
   .ui-tier-plate:not([data-size]) {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     font-size: 22px;
   }
 }
 
 /* The column plate: the letter cell of a compact ranked list is the metal itself, brushed, with a
-   bevel (light at its top and left, dark at its foot and right), the emblem raised on it. */
+   lit rim (light at its top and left, dark at its foot and right), the emblem raised on it. The
+   cell isolates, so the S emblem's star points (a turned square under the emblem) sit on the metal
+   and under the emblem's face. */
 .ui-rank-list[data-compact='true'] .ui-rank-group-head {
   position: relative;
+  isolation: isolate;
   border-left: 0;
   background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 120% 60% at 50% 0, color-mix(in srgb, var(--metal-hi) 30%, transparent), transparent),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.02) 0 1px, transparent 1px 4px),
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--metal) 80%, black),
-      var(--metal) 22%,
-      color-mix(in srgb, var(--metal) 88%, var(--metal-hi)) 55%,
-      color-mix(in srgb, var(--metal) 75%, black)
+      color-mix(in srgb, var(--metal) 85%, black),
+      var(--metal) 25%,
+      color-mix(in srgb, var(--metal) 85%, var(--metal-hi)) 55%,
+      color-mix(in srgb, var(--metal) 80%, black)
     );
   box-shadow:
-    inset 1px 1px 0 color-mix(in srgb, var(--metal-hi) 55%, transparent),
-    inset -1px -1px 0 rgb(0 0 0 / 0.55),
-    inset 0 0 0 3px rgb(0 0 0 / 0.12);
+    inset 0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 2px 2px 0 1px color-mix(in srgb, var(--metal-hi) 50%, transparent),
+    inset -2px -2px 0 1px rgb(0 0 0 / 0.35);
 }
 .ui-rank-list[data-compact='true'] .ui-rank-group-head .ui-tier-plate {
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--metal-hi) 80%, transparent), transparent 50%),
-    linear-gradient(var(--metal-hi), var(--metal) 60%, color-mix(in srgb, var(--metal) 65%, black));
+  --frame: 6px;
+  width: 54px;
+  height: 54px;
+  border-radius: 9px;
+  font-size: 32px;
+}
+.ui-rank-list[data-compact='true'] .ui-rank-group-head .ui-tier-plate[data-tier='S']::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  rotate: 45deg;
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--metal-hi), var(--metal) 50%, color-mix(in srgb, var(--metal) 60%, black));
   box-shadow:
-    inset 0 0 0 1px rgb(0 0 0 / 0.5),
-    inset 0 0 0 2px color-mix(in srgb, var(--metal-hi) 70%, transparent),
-    inset 0 -4px 5px rgb(0 0 0 / 0.35),
-    inset 0 3px 3px rgb(255 255 255 / 0.12);
+    inset 0 0 0 1px rgb(0 0 0 / 0.45),
+    0 1px 2px rgb(0 0 0 / 0.5);
+}
+@media (max-width: 767px) {
+  .ui-rank-list[data-compact='true'] .ui-rank-group-head .ui-tier-plate {
+    --frame: 4px;
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+  }
 }

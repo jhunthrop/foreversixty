@@ -39,7 +39,8 @@ test.describe('the bar on a desktop', () => {
     const unread = fixtureUnread(new Date());
     await expect(page.getByTestId('topbar-messages-count')).toHaveText(String(unread.messages));
     await expect(page.getByTestId('topbar-bell-count')).toHaveText(String(unread.notifications));
-    expect(Math.round((await bar(page).boundingBox())!.height)).toBe(56);
+    // The dark ledger's 68 px bar (design/specs/2026-12-08-dark-ledger-components.md).
+    expect(Math.round((await bar(page).boundingBox())!.height)).toBe(68);
   });
 
   test('the bell opens its panel at the heading; the readiness alert shows under Raids and Officer', async ({
@@ -263,7 +264,8 @@ test.describe('the phone bar', () => {
 
 // The book's bar (spec 2026-12-08-book-redesign.md 3.1 Top bar, Phone).
 const OXBLOOD = 'rgb(158, 42, 30)';
-const GILT = 'rgb(216, 178, 90)';
+/** The Boost pill's label: cream on the oxblood enamel (dark ledger BoostPill). */
+const PILL_INK = 'rgb(247, 238, 219)';
 const SUPPORT_ROUTE = `**/v1/guilds/${TOPBAR_GUILD.id}/support`;
 const answer = (data: unknown) => ({
   status: 200,
@@ -351,9 +353,10 @@ test.describe('the book bar on a desktop', () => {
       expect([box.width, box.height]).toEqual([40, 40]);
       const word = boost.locator('.tb-boost-word');
       await expect(word).toHaveText('Boost');
-      expect(await word.evaluate((el) => getComputedStyle(el).color)).toBe(GILT);
-      const clip = await boost.evaluate((el) => getComputedStyle(el, '::after').clipPath);
-      expect(clip).toContain('calc(100% - 9px) 50%');
+      expect(await word.evaluate((el) => getComputedStyle(el).color)).toBe(PILL_INK);
+      // The brass rim's pointed end caps.
+      const clip = await boost.evaluate((el) => getComputedStyle(el, '::before').clipPath);
+      expect(clip).toContain('100% 50%');
     });
   }
 
@@ -455,7 +458,7 @@ test.describe('the book bar on a phone', () => {
     const button = card.getByRole('link', { name: `Boost ${long}` });
     await expect(button).toBeVisible();
     const inside = await card.evaluate((el) => {
-      const link = el.querySelector('a.btn-paper')!.getBoundingClientRect();
+      const link = el.querySelector('a.nav-support-boost')!.getBoundingClientRect();
       const box = el.getBoundingClientRect();
       return el.scrollWidth <= el.clientWidth && link.right <= box.right && link.height >= 40;
     });

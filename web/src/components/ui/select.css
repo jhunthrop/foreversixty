@@ -44,6 +44,18 @@
       --sel-h: 40px;
     }
   }
+  /* The wide bar (dark ledger reference at 2576): the select's label at the tabs' 18 px. */
+  @media (min-width: 1760px) and (pointer: fine) and (hover: hover) {
+    .ui-cbar .sel[data-size='dense'] {
+      --sel-h: 44px;
+      --sel-text: 18px;
+      --sel-pad: 14px;
+      --sel-chev-right: 12px;
+    }
+    .ui-cbar .sel[data-size='dense'] .sel-face {
+      font-weight: 500;
+    }
+  }
 
   /* The native control (a select, or the multi-select's sheet button) covers the face,
      transparent: on a coarse pointer it is what a tap opens. 16 px keeps iOS from zooming. */

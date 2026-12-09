@@ -221,6 +221,21 @@
       line-height: var(--text-title--line-height);
     }
   }
+  /* The wide head (dark ledger reference at 2576): the title and its meta about 1.2x, the title a
+     step lower under the torn bar. */
+  @media (min-width: 1760px) {
+    .ui-page-header {
+      padding-top: 10px;
+    }
+    .ui-title {
+      font-size: 31px;
+      line-height: 36px;
+    }
+    .ui-page-header-meta {
+      font-size: 16.5px;
+      line-height: 24px;
+    }
+  }
   @media (min-width: 900px) {
     .ui-page-header-row {
       grid-template-columns: minmax(0, 1fr) auto;

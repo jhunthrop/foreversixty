@@ -40,7 +40,8 @@
       var(--color-row-raised);
   }
   /* PlateBand (dark ledger spec 9): the strip at the top of a plate, a step of raised leather over
-     a hairline gilt rule: the count and since-line at the left, the action at the right. */
+     a hairline gilt rule: the count and since-line at the left, the action at the right. From 1760
+     its line takes the reference's 15.5 px. */
   .ui-plate-band {
     display: flex;
     align-items: center;
@@ -53,6 +54,12 @@
     background: linear-gradient(var(--color-row-lift), var(--color-row-lift));
     font: 600 14px/20px var(--font-body);
     color: var(--color-muted);
+  }
+  @media (min-width: 1760px) {
+    .ui-plate-band {
+      min-height: 58px;
+      font-size: 15.5px;
+    }
   }
   @media (max-width: 639px) {
     .ui-plate-band {

@@ -50,13 +50,18 @@
   --btn-gap: var(--btn-bronze-gap);
   text-shadow: 0 1px 1px rgb(30 14 4 / 0.65);
 }
+/* The rim is the border-box layer of the background under a transparent border: Chrome draws a
+   bevelled corner with a different colour per side as a notch in the middle of the top edge, and
+   a gradient layer has none. */
 .ui-enamel,
 .ui-gilt-bronze {
-  border: 2px solid;
-  border-color: var(--btn-rim-hi) var(--btn-rim) var(--btn-rim-lo);
+  --btn-rim-paint: linear-gradient(var(--btn-rim-hi), var(--btn-rim) 50%, var(--btn-rim-lo));
+  border: 2px solid transparent;
   border-radius: 4px;
   corner-shape: bevel;
-  background: linear-gradient(var(--btn-top), var(--btn-bottom));
+  background:
+    linear-gradient(var(--btn-top), var(--btn-bottom)) padding-box,
+    var(--btn-rim-paint) border-box;
   box-shadow:
     inset 0 0 0 1px var(--btn-gap),
     inset 0 5px 2px -2px var(--btn-hi),
@@ -65,14 +70,17 @@
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.ui-enamel, .ui-gilt-bronze):not(:disabled, [aria-disabled='true']):hover {
-    border-color: var(--btn-rim-hover-hi) var(--btn-rim-hover) var(--btn-rim-hover-lo);
+    --btn-rim-paint: linear-gradient(var(--btn-rim-hover-hi), var(--btn-rim-hover) 50%, var(--btn-rim-hover-lo));
     background:
-      linear-gradient(rgb(255 232 200 / 0.07), rgb(255 232 200 / 0.07)),
-      linear-gradient(var(--btn-top), var(--btn-bottom));
+      linear-gradient(rgb(255 232 200 / 0.07), rgb(255 232 200 / 0.07)) padding-box,
+      linear-gradient(var(--btn-top), var(--btn-bottom)) padding-box,
+      var(--btn-rim-paint) border-box;
   }
 }
 :is(.ui-enamel, .ui-gilt-bronze):not(:disabled, [aria-disabled='true']):active {
-  background: linear-gradient(var(--btn-bottom), var(--btn-top));
+  background:
+    linear-gradient(var(--btn-bottom), var(--btn-top)) padding-box,
+    var(--btn-rim-paint) border-box;
   box-shadow:
     inset 0 0 0 1px var(--btn-gap),
     inset 0 4px 3px -1px var(--btn-foot),
@@ -80,8 +88,9 @@
     0 1px 1px rgb(0 0 0 / 0.5);
 }
 :is(.ui-enamel, .ui-gilt-bronze):is(:disabled, [aria-disabled='true']):not([aria-busy='true']) {
-  border-color: var(--btn-rim-lo);
-  background: var(--color-pressed);
+  background:
+    linear-gradient(var(--color-pressed), var(--color-pressed)) padding-box,
+    linear-gradient(var(--btn-rim-lo), var(--btn-rim-lo)) border-box;
   box-shadow: none;
   text-shadow: none;
 }

@@ -238,6 +238,16 @@
     color: var(--color-chrome-ink);
     text-decoration: none;
   }
+  /* The reference's nav labels and group heads at 2576. */
+  @media (min-width: 1760px) {
+    .door {
+      font-size: 18.5px;
+    }
+    .grp-h {
+      font-size: 15px;
+      color: var(--color-chrome-muted);
+    }
+  }
   .door:hover {
     background: var(--color-chrome-hover);
     color: var(--color-chrome-ink);
@@ -285,18 +295,23 @@
     height: 22px;
   }
   /* NavBoostCard (dark ledger spec 4, SupportProgress.svelte): the one parchment left in the
-     chrome, a note pinned to the leather: a double ruled border with corner ticks, the badge and
-     "Boost", a recessed track with a gilt fill, the line and the enamel button. */
+     chrome, a note pinned to the leather, matched to the reference: a warm tan sheet lit in its
+     middle and browned toward a worn edge, a brown rule 5 px in and a second 2 px rule inside it,
+     the badge and "Boost", a recessed track with a gilt fill, the line and the primary button. */
   .nav-support {
     position: relative;
     display: flex;
     flex-direction: column;
     margin: 10px 0 6px;
-    padding: 12px 14px 14px;
+    padding: 16px 18px 18px;
     border-radius: 3px;
-    background: var(--paper-paint);
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 55%, rgb(255 244 220 / 0.32), transparent 75%),
+      linear-gradient(90deg, rgb(120 84 40 / 0.22), transparent 7%, transparent 93%, rgb(120 84 40 / 0.22)),
+      linear-gradient(rgb(120 84 40 / 0.2), transparent 8%, transparent 92%, rgb(120 84 40 / 0.24)),
+      var(--paper-paint);
     box-shadow:
-      inset 0 0 0 1px var(--color-paper-rule),
+      inset 0 0 0 1px rgb(90 64 34 / 0.55),
       0 2px 3px rgb(0 0 0 / 0.55),
       0 6px 12px rgb(0 0 0 / 0.35);
     color: var(--color-paper-ink);
@@ -304,8 +319,10 @@
   .nav-support::before {
     content: '';
     position: absolute;
-    inset: 4px;
-    border: 1px solid var(--color-paper-rule);
+    inset: 5px;
+    border: 1px solid var(--color-paper-edge);
+    outline: 2px solid var(--color-paper-rule);
+    outline-offset: -11px;
     border-radius: 2px;
     pointer-events: none;
   }
@@ -349,33 +366,12 @@
     font: 400 13px/18px var(--font-body);
     color: var(--color-paper-muted);
   }
+  /* The primary button (lib/ui/button.ts); a long guild name wraps inside it. */
   .nav-support-boost {
-    margin-top: 10px;
-  }
-  /* The Boost card's button: the primary enamel (ui/button.css .ui-enamel), on the parchment. */
-  .btn-paper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 4px 12px;
-    border-radius: var(--radius-field);
-    font: 600 16px/18px var(--font-body);
-    color: var(--color-primary-text);
-    text-align: center;
-    text-decoration: none;
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
     overflow-wrap: anywhere;
-  }
-  .btn-paper:hover {
-    color: var(--color-strong);
-  }
-  .btn-paper:focus-visible {
-    outline: 2px solid var(--color-paper-ink);
-    outline-offset: 2px;
-  }
-  .btn-paper[aria-disabled='true'] {
-    opacity: 0.55;
-    cursor: not-allowed;
   }
   /* ------------------------------------------------------------------ top bar */
   /* Anchored scrolls land under the bar, whatever the target's own margin. */

@@ -34,7 +34,7 @@ const EXPECTED: Record<string, string> = {
   '--desk-lamp': 'radial-gradient(ellipse 70% 60% at 50% 0%, rgb(255 186 118 / .05), transparent 75%)',
   '--desk-falloff': 'radial-gradient(ellipse 130% 120% at 50% 20%, transparent 55%, rgb(0 0 0 / .45) 100%)',
   '--tear-gutter': '16px',
-  '--color-paper': '#dfd0b2',
+  '--color-paper': '#dcc9a6',
   '--color-on-paper-oxblood': '#7b2219',
   '--color-raised': '#241a12',
   '--panel-tile-size': '384px',

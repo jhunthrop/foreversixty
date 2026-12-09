@@ -85,7 +85,7 @@ test.describe('book rows', () => {
       .getByTestId('tier-spec-link')
       .evaluate((link) => getComputedStyle(link).color);
     await row.hover({ position: { x: 300, y: 10 } });
-    await expect(row).toHaveCSS('background-color', /^rgba\(255, 226, 180, 0\.02[45]\)$/);
+    await expect(row).toHaveCSS('background-color', 'rgba(255, 226, 180, 0.035)');
     await expect(row).toHaveCSS('box-shadow', `${classColour} 3px 0px 0px 0px inset`);
   });
 

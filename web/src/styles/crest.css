@@ -100,4 +100,9 @@
     padding: 2px;
     object-fit: contain;
   }
+  /* The bare emblem (the faction toggle): no ring, a little lift off the tray. */
+  .ui-faction-emblem {
+    padding: 0;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6));
+  }
 }
