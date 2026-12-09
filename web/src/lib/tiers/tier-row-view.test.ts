@@ -68,7 +68,7 @@ describe('tierCsvRow', () => {
     expect(rankRowProps(dps[1]!, dps).figures.some((f) => f.testid === 'tier-move')).toBe(false);
   });
 
-  it('notes a DPS spec level with another to the tenth', () => {
+  it('ties DPS specs level to the tenth like healers: a shared rank, one wording, no places moved', () => {
     const level = rankRole(
       [
         dpsInput('rogue', 'assassination', 'Assassination', 936.1),
@@ -76,8 +76,23 @@ describe('tierCsvRow', () => {
       ],
       'dps',
     );
-    expect(rankRowProps(level[0]!, level).tie?.text).toBe('= level with Subtlety Rogue');
-    expect(rankRowProps(dps[0]!, dps).tie).toBeUndefined();
+    const swapped = { move: { key: 'rogue/subtlety', rankChange: 1, metricChange: 10.1 }, since: 'Since' };
+    const second = rankRowProps(level[1]!, level, swapped);
+    expect(rankRowProps(level[0]!, level).note?.text).toBe('≈ tie with Subtlety Rogue');
+    expect([rankRowProps(level[0]!, level).rank, second.rank]).toEqual(['=1', '=1']);
+    expect(second.figures.find((f) => f.testid === 'tier-move')?.value).toBe('+10.1');
+    expect(rankRowProps(dps[0]!, dps).note).toBeUndefined();
+  });
+
+  it('colours a held tank taking more damage as worse news, the same figure on every width', () => {
+    const move = { move: { key: 'k', rankChange: 0, metricChange: 6 }, since: 'Since' };
+    const figures = rankRowProps(tanks[0]!, tanks, move).figures;
+    for (const testid of ['tier-move', 'tier-move-phone']) {
+      expect(figures.find((f) => f.testid === testid)).toMatchObject({
+        value: '+6',
+        color: 'var(--color-wipe)',
+      });
+    }
   });
 
   it('carries the spec crest slug on the row props', () => {

@@ -8,7 +8,8 @@ import {
   moveCell,
   moveDelta,
   movesKey,
-  moveDirection,
+  moveCompact,
+  moveTone,
   moveLabel,
   moveText,
   movesSince,
@@ -79,7 +80,15 @@ describe('the move in text', () => {
   });
 
   it('names the direction and says it in words', () => {
-    expect([fury, mm, feral, combat].map(moveDirection)).toEqual(['up', 'down', 'held', 'new']);
+    expect([fury, mm, feral, combat].map((m) => moveTone(m, oneDecimal))).toEqual([
+      'better',
+      'worse',
+      'better',
+      'new',
+    ]);
+    // Damage taken: a held tank taking more is worse news, though the figure went up.
+    expect(moveTone(feral, oneDecimal, true)).toBe('worse');
+    expect(moveTone({ key: 'x', rankChange: 0, metricChange: 0.01 }, oneDecimal)).toBe('held');
     expect(moveLabel(fury, 'DPS', oneDecimal)).toBe('Up 1 place, +13.1 DPS');
     expect(moveLabel(mm, 'DPS', oneDecimal)).toBe('Down 1 place, −4.4 DPS');
     expect(moveLabel(combat, 'DPS', oneDecimal)).toBe('New on this list');
@@ -91,6 +100,13 @@ describe('the move in text', () => {
     expect(moveCell(feral, oneDecimal)).toBe('+10.7');
     expect(moveCell({ key: 'x', rankChange: 0, metricChange: 0.01 }, oneDecimal)).toBe('–');
     expect(moveCell(combat, oneDecimal)).toBe('New');
+  });
+
+  it('gives a narrow row the places, or the same held figure as the wide cell', () => {
+    expect(moveCompact(fury, oneDecimal)).toBe('▲1');
+    expect(moveCompact(feral, oneDecimal)).toBe('+10.7');
+    expect(moveCompact({ key: 'x', rankChange: 0, metricChange: 0 }, oneDecimal)).toBe('–');
+    expect(moveCompact(combat, oneDecimal)).toBe('New');
   });
 
   it('says whether anything on the list moved', () => {

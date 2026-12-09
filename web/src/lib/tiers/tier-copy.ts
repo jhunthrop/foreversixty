@@ -353,6 +353,15 @@ const SHARED_RANK_REASON: Record<Exclude<BisRole, 'dps'>, (joined: string, basis
     `This tank and ${joined} take damage within 1% of each other: too close for the sim to order`,
 };
 
+function joinNames(names: readonly string[]): string {
+  return names.length === 1 ? names[0]! : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
+/** The one tie wording, healer, tank or DPS: "≈ tie with Subtlety Rogue". */
+function tieWith(names: readonly string[]): string {
+  return `≈ tie with ${joinNames(names)}`;
+}
+
 /** A shared rank's partners in full ("≈ tie with Restoration Shaman"), so the rank reads as the
  *  sim's answer and not a slip; `null` on a DPS row or an untied one. */
 function rowTie(
@@ -360,10 +369,9 @@ function rowTie(
 ): { text: string; title: string } | null {
   if (row.role === 'dps' || row.tiedWith.length === 0) return null;
   const names = row.tiedWith.map(specFullName);
-  const joined =
-    names.length === 1 ? names[0]! : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  const joined = joinNames(names);
   return {
-    text: `≈ tie with ${joined}`,
+    text: tieWith(names),
     title: SHARED_RANK_REASON[row.role](joined, row.healerBasis ?? 'gear'),
   };
 }
@@ -414,7 +422,7 @@ export const tiersCopy = {
   /** The column of each spec's move since the previous build (owner 2026-12-08). */
   changeHead: 'Change',
   /** A DPS row whose figure equals another's to the tenth. */
-  levelWith: '= level with',
+  tieWith,
   levelWithTitle: 'The same DPS to the tenth: the order between them is not a real gap',
   copyCsvLabel: (role: BisRole, faction: Faction): string =>
     `Copy the ${ROLE_LABELS[role]} tier list, ${FACTION_LABELS[faction]}, as CSV`,

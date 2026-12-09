@@ -297,25 +297,30 @@ for (const role of ['tank', 'healer'] as const) {
   });
 }
 
-test('a shared healer rank names the healer it ties with; no other row carries a tie', async ({ page }) => {
-  await page.goto('/tiers/healer');
-  const rows = activePanel(page).locator('[data-testid^="tier-row-"]');
-  const count = await rows.count();
-  for (let index = 0; index < count; index += 1) {
-    const rank = (await rows.nth(index).getByTestId('rank-rank').textContent()) ?? '';
-    const note = rows.nth(index).getByTestId('rank-note');
-    if (rank.startsWith('=')) await expect(note).toHaveText(/^≈ tie with /);
-    else await expect(note.filter({ hasText: '≈ tie' })).toHaveCount(0);
-  }
-  await page.goto('/tiers');
-  await expect(activePanel(page).getByTestId('rank-note').filter({ hasText: '≈ tie' })).toHaveCount(0);
-});
+for (const path of ['/tiers/healer', '/tiers'] as const) {
+  test(`${path}: a shared rank names the spec it ties with; no other row carries a tie`, async ({ page }) => {
+    await page.goto(path);
+    const rows = activePanel(page).locator('[data-testid^="tier-row-"]');
+    const count = await rows.count();
+    for (let index = 0; index < count; index += 1) {
+      const rank = (await rows.nth(index).getByTestId('rank-rank').textContent()) ?? '';
+      const note = rows.nth(index).getByTestId('rank-note');
+      if (rank.startsWith('=')) {
+        await expect(note).toContainText(/^≈ tie with /);
+        // A tied pair claims no order between them: no places moved, only the figure.
+        await expect(rows.nth(index).getByTestId('tier-move').filter({ hasText: /[▲▼]/ })).toHaveCount(0);
+      } else await expect(note.filter({ hasText: '≈ tie' })).toHaveCount(0);
+    }
+  });
+}
 
 test('the DPS list keeps the less-certain note', async ({ page }) => {
   await page.goto('/tiers');
   const expected = expectedRows('dps', 'alliance');
   const uncertain = expected.filter((row) => row.band.weights_low_confidence === true).length;
-  await expect(activePanel(page).getByTestId('rank-note')).toHaveCount(uncertain);
+  await expect(
+    activePanel(page).getByTestId('rank-note').filter({ hasText: 'Stat weights less certain' }),
+  ).toHaveCount(uncertain);
 });
 
 test('the faction tab shows the Horde numbers, and the roles keep the faction', async ({ page }) => {

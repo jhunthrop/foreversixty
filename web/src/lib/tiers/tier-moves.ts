@@ -91,10 +91,22 @@ export function moveDelta(move: TierMove, format: (value: number) => string): st
 }
 
 /** The direction for colour and for a test: up, down, held or new. */
-export function moveDirection(move: TierMove): 'up' | 'down' | 'held' | 'new' {
+export type MoveTone = 'better' | 'worse' | 'held' | 'new';
+
+/** Whether the move is good news: the places when it moved, else the shown change of the figure,
+ *  read the right way round (`lowerIsBetter` for damage taken, where +6 is worse). */
+export function moveTone(move: TierMove, format: (value: number) => string, lowerIsBetter = false): MoveTone {
   if (move.rankChange === null) return 'new';
-  if (move.rankChange === 0) return 'held';
-  return move.rankChange > 0 ? 'up' : 'down';
+  if (move.rankChange !== 0) return move.rankChange > 0 ? 'better' : 'worse';
+  const delta = moveDelta(move, format);
+  if (/^0(?:\.0)?$/.test(delta)) return 'held';
+  return delta.startsWith('+') !== lowerIsBetter ? 'better' : 'worse';
+}
+
+/** The cell a narrow row has room for: the places when it moved, else the same as the wide cell
+ *  (a held spec's change, "–", "New"), so both widths read one value for a held row. */
+export function moveCompact(move: TierMove, format: (value: number) => string): string {
+  return move.rankChange !== null && move.rankChange !== 0 ? moveText(move) : moveCell(move, format);
 }
 
 function places(n: number): string {

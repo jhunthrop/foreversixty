@@ -9,7 +9,7 @@ import { specViewKey } from './tier-callout';
 import { formatMetric, gapText, specFullName, tiersCopy } from './tier-copy';
 import { hrefsFor, type TierRow } from './tier-list';
 import type { TierCsvRow } from './tier-controls';
-import { moveCell, moveDirection, moveLabel, moveText, type TierMove } from './tier-moves';
+import { moveCell, moveCompact, moveLabel, moveTone, type MoveTone, type TierMove } from './tier-moves';
 
 export interface TierRankRowProps {
   rank: string;
@@ -25,8 +25,6 @@ export interface TierRankRowProps {
   nameTestid: string;
   testid: string;
   note?: RankNote;
-  /** Under the bar: a DPS spec level with another to the tenth. */
-  tie?: RankNote;
 }
 
 /** The bar starts at 90% of the lowest spec, so the field's spread shows (directions spec, Tier list). */
@@ -131,9 +129,9 @@ export interface RowMove {
   since: string;
 }
 
-const MOVE_COLOURS: Readonly<Record<ReturnType<typeof moveDirection>, string | undefined>> = {
-  up: 'var(--color-kill)',
-  down: 'var(--color-wipe)',
+const MOVE_COLOURS: Readonly<Record<MoveTone, string>> = {
+  better: 'var(--color-kill)',
+  worse: 'var(--color-wipe)',
   held: 'var(--color-muted)',
   new: 'var(--color-muted)',
 };
@@ -147,10 +145,10 @@ export function moveFigures(row: TierRow, { move, since }: RowMove): { phone: Ra
     label: since,
     title: moveLabel(move, tiersCopy.units[row.role], format),
     bare: true,
-    color: MOVE_COLOURS[moveDirection(move)],
+    color: MOVE_COLOURS[moveTone(move, format, row.role === 'tank')],
   };
   return {
-    phone: { ...shared, value: moveText(move), phoneOnly: true, testid: 'tier-move-phone' },
+    phone: { ...shared, value: moveCompact(move, format), phoneOnly: true, testid: 'tier-move-phone' },
     wide: { ...shared, value: moveCell(move, format), wideOnly: true, testid: 'tier-move' },
   };
 }
@@ -167,34 +165,44 @@ function withMove(row: TierRow, figures: RankFigure[], move: RowMove | undefined
     : [sorted!, phone, ...gap, ...extras, wide];
 }
 
-/** A DPS spec whose figure reads the same as another's to the tenth: the ranks are kept (tier
- *  rules), the note says the two are level so opposite arrows never read as a real gap. */
-function levelWith(row: TierRow, rows: readonly TierRow[]): RankNote | undefined {
-  if (row.role !== 'dps') return undefined;
+/** The DPS specs whose figure reads the same as this one's to the tenth: a level pair shares the
+ *  better rank ("=7") and reads like a healer tie, so no order is claimed between them. */
+function levelRows(row: TierRow, rows: readonly TierRow[]): TierRow[] {
+  if (row.role !== 'dps') return [];
   const shown = formatMetric(row.role, row.metric);
-  const level = rows.filter((other) => other !== row && formatMetric(other.role, other.metric) === shown);
-  if (level.length === 0) return undefined;
-  const names = level.map(specFullName).join(' and ');
-  return { text: `${tiersCopy.levelWith} ${names}`, title: tiersCopy.levelWithTitle };
+  return rows.filter((other) => other !== row && formatMetric(other.role, other.metric) === shown);
 }
 
-function levelOf(row: TierRow, rows: readonly TierRow[]): Pick<TierRankRowProps, 'tie'> {
-  const tie = levelWith(row, rows);
-  return tie === undefined ? {} : { tie };
+function levelNote(level: readonly TierRow[]): { text: string; title: string } | null {
+  if (level.length === 0) return null;
+  return { text: tiersCopy.tieWith(level.map(specFullName)), title: tiersCopy.levelWithTitle };
+}
+
+function rankOf(row: TierRow, level: readonly TierRow[]): string {
+  if (level.length === 0) return tiersCopy.rankLabel(row);
+  return `=${Math.min(row.rank, ...level.map((other) => other.rank))}`;
+}
+
+/** A tied spec (a shared rank, or a DPS pair level to the tenth) has no order against its
+ *  partner, so no places moved between them: the figure's change alone. */
+function tiedMove(row: TierRow, move: RowMove | undefined, level: readonly TierRow[]): RowMove | undefined {
+  const tied = level.length > 0 || tiersCopy.sharesRank(row);
+  if (move === undefined || !tied || move.move.rankChange === null) return move;
+  return { ...move, move: { ...move.move, rankChange: 0 } };
 }
 
 export function rankRowProps(row: TierRow, rows: readonly TierRow[], move?: RowMove): TierRankRowProps {
-  const count = rows.length;
-  const figures = tierFigures(row, count);
+  const level = levelRows(row, rows);
+  const figures = tierFigures(row, rows.length);
   return {
-    rank: tiersCopy.rankLabel(row),
+    rank: rankOf(row, level),
     name: specFullName(row),
     href: hrefsFor(row).bis,
     classSlug: row.classSlug,
     specSlug: row.specSlug,
     fraction: barFraction(row, rows),
     // Before the phone-only vs #1, so a phone keeps the gap under the figure at the right.
-    figures: withMove(row, figures, move),
+    figures: withMove(row, figures, tiedMove(row, move, level)),
     // The leader's gap reads "best": the column reads against it (the mock's "vs #1").
     gap: {
       text: gapOf(row),
@@ -205,8 +213,7 @@ export function rankRowProps(row: TierRow, rows: readonly TierRow[], move?: RowM
     key: specViewKey(row.classSlug, row.specSlug),
     nameTestid: 'tier-spec-link',
     testid: `tier-row-${row.classSlug}-${row.specSlug}`,
-    ...levelOf(row, rows),
-    ...noteOf(row),
+    ...noteOf(row, levelNote(level)),
   };
 }
 
@@ -231,10 +238,10 @@ function gapTitleOf(row: TierRow, rows: readonly TierRow[]): Pick<RankGap, 'titl
   return { title: tiersCopy.tankGapTitle(row.gapPercent, specFullName(leader)) };
 }
 
-/** The line under the name: a tied healer's partner (so a shared rank explains itself), and the
+/** The line under the name: a tied spec's partner (so a shared rank explains itself), and the
  *  less-certain stat weights, joined when a row has both. */
-function noteOf(row: TierRow): Pick<TierRankRowProps, 'note'> {
-  const tie = tiersCopy.rowTie(row);
+function noteOf(row: TierRow, level: { text: string; title: string } | null): Pick<TierRankRowProps, 'note'> {
+  const tie = tiersCopy.rowTie(row) ?? level;
   const notes: { text: string; title: string }[] = [
     ...(tie === null ? [] : [tie]),
     ...(row.lowConfidence ? [{ text: tiersCopy.lowConfidence, title: tiersCopy.lowConfidenceTitle }] : []),
