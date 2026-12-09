@@ -8,7 +8,7 @@ const FACTS: AboutFacts = {
   bisRankedAt: '2026-11-10T06:00:00Z',
   bisSpecs: new Set(SPECS.map((spec) => spec.spec)),
   bands: { first: 20, last: 60 },
-  raidsOpen: '2026-12-09T00:00:00.000Z',
+  raids: { day: '2026-12-09T00:00:00.000Z', open: false },
   ranked: [
     { name: 'Saltspine', slug: 'saltspine', size: 5 },
     { name: 'Relic Guardian', slug: 'relic-guardian', size: 5 },
@@ -45,8 +45,12 @@ describe('aboutView', () => {
     );
   });
 
-  it('says the tier is open once its day has passed', () => {
-    expect(prose(aboutView({ ...FACTS, raidsOpen: null }).paragraphs[2] ?? [])).toMatch(
+  it('says the tier opened on its day once that day has passed', () => {
+    const open = { ...FACTS, raids: { day: '2026-12-09T00:00:00.000Z', open: true } };
+    expect(prose(aboutView(open).paragraphs[2] ?? [])).toMatch(
+      /^The first raid tier opened on 9 Dec: Barrow Deeps, Hyjal Summit and Onyxia's Lair\./,
+    );
+    expect(prose(aboutView({ ...FACTS, raids: null }).paragraphs[2] ?? [])).toMatch(
       /^The first raid tier is open: Barrow Deeps/,
     );
   });

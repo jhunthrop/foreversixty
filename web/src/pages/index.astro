@@ -47,7 +47,7 @@ const changelog = (await getCollection('changelog')).map((e) => ({
 const floor = buildFloor(floorInputs(guides, changelog, now));
 const signInHref = battlenetStartUrl('/account?signed_in=1');
 const raids = loadRaidFacts();
-const about = aboutView(loadAboutFacts(raidsOpen));
+const about = aboutView(loadAboutFacts(now));
 ---
 
 <Base title={SITE_NAME} description={HOME_DESCRIPTION} path="/">

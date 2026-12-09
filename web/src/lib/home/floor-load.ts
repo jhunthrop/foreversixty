@@ -20,12 +20,16 @@ export interface ChangelogEntry {
   date: Date;
 }
 
+/** The first tier's opening (dates.json role `raids`, midnight UTC), ahead or past; null without one. */
+export function raidsDayIso(): string | null {
+  const raids = dates.find((entry) => 'role' in entry && entry.role === 'raids');
+  return raids === undefined ? null : new Date(`${raids.iso}T00:00:00Z`).toISOString();
+}
+
 /** The raid opening while it is still ahead of `now`. */
 export function raidsOpenIso(now: Date): string | null {
-  const raids = dates.find((entry) => 'role' in entry && entry.role === 'raids');
-  if (raids === undefined) return null;
-  const at = new Date(`${raids.iso}T00:00:00Z`);
-  return at.getTime() > now.getTime() ? at.toISOString() : null;
+  const day = raidsDayIso();
+  return day !== null && new Date(day).getTime() > now.getTime() ? day : null;
 }
 
 export function floorInputs(

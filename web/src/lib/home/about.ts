@@ -27,8 +27,8 @@ export interface AboutFacts {
   /** The specs with a BiS file, and the bands every file covers. */
   bisSpecs: ReadonlySet<string>;
   bands: { first: number; last: number } | null;
-  /** The first tier's opening day (ISO date) while it is ahead; null once it is open. */
-  raidsOpen: string | null;
+  /** The first tier's opening (ISO) and whether it has passed; null when no date is set. */
+  raids: { day: string; open: boolean } | null;
   /** The most-logged ranked encounters, most kills first. */
   /** With its raid size (null when no log says): bosses under raid size are dungeon bosses. */
   ranked: readonly { name: string; slug: string; size: number | null }[];
@@ -102,14 +102,13 @@ function simParagraph(): Part[] {
 
 function raidParagraph(facts: AboutFacts): Part[] {
   const raids = listParts(FIRST_RAIDS.map((raid) => text(raid.name)));
+  const day = facts.raids === null ? '' : utcDayMonth(facts.raids.day.slice(0, 10));
   const opening =
-    facts.raidsOpen === null
+    facts.raids === null
       ? [text('The first raid tier is open: '), ...raids, text('.')]
-      : [
-          text(`The first raid tier opens on ${utcDayMonth(facts.raidsOpen.slice(0, 10))} with `),
-          ...raids,
-          text('.'),
-        ];
+      : facts.raids.open
+        ? [text(`The first raid tier opened on ${day}: `), ...raids, text('.')]
+        : [text(`The first raid tier opens on ${day} with `), ...raids, text('.')];
   if (facts.ranked.length === 0) return opening;
   const named = facts.ranked.slice(0, RANKED_NAMED);
   // Named by what they are: beside the raid sentence a raider reads plain "bosses" as raid bosses.

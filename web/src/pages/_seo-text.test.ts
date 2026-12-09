@@ -14,10 +14,12 @@ import Rankings from './rankings.astro';
 import RankingsEncounter from './rankings/[slug].astro';
 import Sim from './sim.astro';
 
-/** The floors, a little under what each page draws today: home 290 (the brief asked for about 300;
- *  the shared class picker names one spec per talent tree since lane D, so home draws about 296), the
- *  rankings landing and an encounter's page 150 (the fixture snapshot's rows). */
-export const TEXT_FLOORS = { home: 290, rankings: 150, encounter: 150, sim: 300 } as const;
+/** The floors, a little under what each page draws today: home 285 (the brief asked for about 300;
+ *  the shared class picker names one spec per talent tree since lane D, so home drew about 296 while
+ *  the first raids were ahead, and about 289 since they opened on 9 Dec: the plaque's countdown gave
+ *  way to "Raids open now", HomeFirstRaids' open state), the rankings landing and an encounter's page
+ *  150 (the fixture snapshot's rows). */
+export const TEXT_FLOORS = { home: 285, rankings: 150, encounter: 150, sim: 300 } as const;
 
 let container: AstroContainer;
 

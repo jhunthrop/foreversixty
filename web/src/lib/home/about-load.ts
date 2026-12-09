@@ -12,6 +12,7 @@ import { SPECS } from '../sim/specs';
 import { loadRankingsSnapshot } from '../rankings/snapshot-load';
 import type { RankingsSnapshot } from '../rankings/snapshot';
 import type { AboutFacts } from './about';
+import { raidsDayIso } from './floor-load';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 
@@ -23,8 +24,14 @@ function readAt(build: string): string | null {
   return typeof manifest.fetched_at === 'string' ? manifest.fetched_at : null;
 }
 
+/** The first tier's opening day and whether `now` is past it. */
+function raidsFacts(now: Date): AboutFacts['raids'] {
+  const day = raidsDayIso();
+  return day === null ? null : { day, open: new Date(day).getTime() <= now.getTime() };
+}
+
 export function loadAboutFacts(
-  raidsOpen: string | null,
+  now: Date,
   build: string = activeBuild.build,
   snapshot: RankingsSnapshot = loadRankingsSnapshot(),
 ): AboutFacts {
@@ -41,7 +48,7 @@ export function loadAboutFacts(
     bisSpecs: new Set(files.map(({ spec }) => spec)),
     bands:
       bandNumbers.length === 0 ? null : { first: Math.min(...bandNumbers), last: Math.max(...bandNumbers) },
-    raidsOpen,
+    raids: raidsFacts(now),
     ranked: snapshot.encounters.map(({ name, slug, size }) => ({ name, slug, size })),
   };
 }

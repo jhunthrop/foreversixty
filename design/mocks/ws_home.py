@@ -386,7 +386,12 @@ def about_foot() -> str:
           f'{and_list([a("Top Gear"), a("stat weights"), a("Talent compare"), a("the Droptimizer")])}. The same engine orders every '
           f'spec on the {a("tier list")} at 60, for damage, healing and tanking. The {a("addon and the companion")} bring your character '
           f'over with its gear and talents, and upload your combat logs as you play, so your boss kills reach the {a("rankings")} on their own.')
-    p3 = (f'The first raid tier opens on {day_month(opens)} with {raids}.' if future else f'The first raid tier is open: {raids}.')
+    if opens is None:
+        p3 = f'The first raid tier is open: {raids}.'
+    elif future:
+        p3 = f'The first raid tier opens on {day_month(opens)} with {raids}.'
+    else:
+        p3 = f'The first raid tier opened on {day_month(opens)}: {raids}.'
     if bosses:
         p3 += f' The most logged {kind} on the rankings: {and_list([a(b["name"]) for b in bosses])}.'
     build = f'Client build {BUILD}, read {day_month(read)}. BiS ranked {day_month(ranked)}.'
