@@ -5856,7 +5856,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, %2$@ at %3$@. You are %4$@. %5$lld of %6$lld signed up."
+            "value": "%1$@, %2$@ at %3$@. Your answer: %4$@. %5$lld of %6$lld signed up."
           }
         }
       }
@@ -6069,13 +6069,13 @@
       }
     },
     "intent.signedUp": {
-      "comment": "Arguments: 1 state (string), 2 zone (string), 3 weekday (string), 4 time (string), 5 role (string), 6 name (string), 7 n (int), 8 size (int)",
+      "comment": "Arguments: 1 zone (string), 2 weekday (string), 3 time (string), 4 state (string), 5 role (string), 6 name (string), 7 n (int), 8 size (int)",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are %1$@ for %2$@, %3$@ at %4$@, as %5$@ on %6$@. %7$lld of %8$lld signed up."
+            "value": "%1$@, %2$@ at %3$@: %4$@, as %5$@ on %6$@. %7$lld of %8$lld signed up."
           }
         }
       }
@@ -7882,7 +7882,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invites for %1$@ in %2$@. You are %3$@."
+            "value": "Invites for %1$@ in %2$@. Your answer: %3$@."
           }
         }
       }
@@ -7894,7 +7894,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ starts in %2$@. You are %3$@."
+            "value": "%1$@ starts in %2$@. Your answer: %3$@."
           }
         }
       }
@@ -7906,7 +7906,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · You are %2$@"
+            "value": "%1$@ · %2$@"
           }
         }
       }
@@ -8209,7 +8209,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are %1$@ · %2$@ · %3$@"
+            "value": "%1$@ · %2$@ · %3$@"
           }
         }
       }
@@ -21279,7 +21279,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are %1$@ as %2$@."
+            "value": "Your answer: %1$@, as %2$@."
           }
         }
       }

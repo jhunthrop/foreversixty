@@ -1183,7 +1183,7 @@
     <string name="widget_gallery_raid">Your guild\'s next raid and your answer. Answer Going, Late, Bench, Maybe or Can\'t from here.</string>
     <string name="widget_gallery_upgrade">Your next upgrades and what each one gains.</string>
     <string name="widget_a11y_raid">Next raid, %1$s, %2$s, %3$s.</string>
-    <string name="widget_a11y_you">You are %1$s as %2$s.</string>
+    <string name="widget_a11y_you">Your answer: %1$s, as %2$s.</string>
     <string name="widget_a11y_signedUp" tools:ignore="PluralsCandidate">%1$d of %2$d signed up.</string>
     <plurals name="widget_a11y_days">
         <item quantity="one">1 day</item>
@@ -1201,7 +1201,7 @@
     <string name="widget_a11y_upgrade">Next upgrade, %1$s, %2$s, %3$s.</string>
     <string name="live_invites">until invites at %1$s</string>
     <string name="live_starts">until the pull at %1$s</string>
-    <string name="live_you">You are %1$s · %2$s · %3$s</string>
+    <string name="live_you">%1$s · %2$s · %3$s</string>
     <string name="live_notifTitleOne">Invites for %1$s in 1 minute</string>
     <string name="live_notifTitle" tools:ignore="PluralsCandidate">Invites for %1$s in %2$d minutes</string>
     <string name="live_notifTitleNow">Invites for %1$s now</string>
@@ -1211,7 +1211,7 @@
     <string name="live_counts" tools:ignore="PluralsCandidate">%1$d Going, %2$d Late · %3$d tanks, %4$d heals</string>
     <string name="live_startsAt">Starts %1$s</string>
     <string name="live_invitesAt">Invites %1$s</string>
-    <string name="live_answer">%1$s · You are %2$s</string>
+    <string name="live_answer">%1$s · %2$s</string>
     <string name="live_sim" tools:ignore="PluralsCandidate">%1$d of %2$d combinations</string>
     <plurals name="live_simLeft">
         <item quantity="one">about 1 min left</item>
@@ -1226,8 +1226,8 @@
     <string name="live_simSetting">Server sim progress</string>
     <string name="live_channel_raid">Raid starting</string>
     <string name="live_channel_sims">Server sims</string>
-    <string name="live_a11y_raid">Invites for %1$s in %2$s. You are %3$s.</string>
-    <string name="live_a11y_raidPull">%1$s starts in %2$s. You are %3$s.</string>
+    <string name="live_a11y_raid">Invites for %1$s in %2$s. Your answer: %3$s.</string>
+    <string name="live_a11y_raidPull">%1$s starts in %2$s. Your answer: %3$s.</string>
     <string name="live_tile_title">Next raid</string>
     <string name="live_tile_sub">%1$s · %2$s</string>
     <string name="widget_card_firstRaids">First raids</string>
@@ -1562,8 +1562,8 @@
     <string name="intent_confirmAction">Sign up</string>
     <string name="intent_which">Which raid?</string>
     <string name="intent_spec">Which spec is %1$s on %2$s?</string>
-    <string name="intent_signedUp" tools:ignore="PluralsCandidate">You are %1$s for %2$s, %3$s at %4$s, as %5$s on %6$s. %7$d of %8$d signed up.</string>
-    <string name="intent_nextRaid" tools:ignore="PluralsCandidate">%1$s, %2$s at %3$s. You are %4$s. %5$d of %6$d signed up.</string>
+    <string name="intent_signedUp" tools:ignore="PluralsCandidate">%1$s, %2$s at %3$s: %4$s, as %5$s on %6$s. %7$d of %8$d signed up.</string>
+    <string name="intent_nextRaid" tools:ignore="PluralsCandidate">%1$s, %2$s at %3$s. Your answer: %4$s. %5$d of %6$d signed up.</string>
     <string name="intent_nextRaidUnanswered" tools:ignore="PluralsCandidate">%1$s, %2$s at %3$s. You have not signed up. %4$d of %5$d signed up.</string>
     <string name="intent_whoIsComing" tools:ignore="PluralsCandidate">%1$d of %2$d signed up: %3$s.</string>
     <plurals name="intent_roles_tanks">

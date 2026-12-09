@@ -3245,8 +3245,8 @@ const WidgetGalleryUpgrade = "Your next upgrades and what each one gains."
 // WidgetA11yRaid is widget.a11y.raid: Next raid, {zone}, {when}, {countdown}.
 const WidgetA11yRaid = "Next raid, {zone}, {when}, {countdown}."
 
-// WidgetA11yYou is widget.a11y.you: You are {state} as {role}.
-const WidgetA11yYou = "You are {state} as {role}."
+// WidgetA11yYou is widget.a11y.you: Your answer: {state}, as {role}.
+const WidgetA11yYou = "Your answer: {state}, as {role}."
 
 // WidgetA11ySignedUp is widget.a11y.signedUp: {n} of {size} signed up.
 const WidgetA11ySignedUp = "{n} of {size} signed up."
@@ -3272,8 +3272,8 @@ const LiveInvites = "until invites at {time}"
 // LiveStarts is live.starts: until the pull at {time}
 const LiveStarts = "until the pull at {time}"
 
-// LiveYou is live.you: You are {state} · {role} · {name}
-const LiveYou = "You are {state} · {role} · {name}"
+// LiveYou is live.you: {state} · {role} · {name}
+const LiveYou = "{state} · {role} · {name}"
 
 // LiveNotifTitleOne is live.notifTitleOne: Invites for {zone} in 1 minute
 const LiveNotifTitleOne = "Invites for {zone} in 1 minute"
@@ -3302,8 +3302,8 @@ const LiveStartsAt = "Starts {time}"
 // LiveInvitesAt is live.invitesAt: Invites {time}
 const LiveInvitesAt = "Invites {time}"
 
-// LiveAnswer is live.answer: {guild} · You are {state}
-const LiveAnswer = "{guild} · You are {state}"
+// LiveAnswer is live.answer: {guild} · {state}
+const LiveAnswer = "{guild} · {state}"
 
 // LiveSim is live.sim: {n} of {m} combinations
 const LiveSim = "{n} of {m} combinations"
@@ -3338,11 +3338,11 @@ const LiveChannelRaid = "Raid starting"
 // LiveChannelSims is live.channel.sims: Server sims
 const LiveChannelSims = "Server sims"
 
-// LiveA11yRaid is live.a11y.raid: Invites for {zone} in {span}. You are {state}.
-const LiveA11yRaid = "Invites for {zone} in {span}. You are {state}."
+// LiveA11yRaid is live.a11y.raid: Invites for {zone} in {span}. Your answer: {state}.
+const LiveA11yRaid = "Invites for {zone} in {span}. Your answer: {state}."
 
-// LiveA11yRaidPull is live.a11y.raidPull: {zone} starts in {span}. You are {state}.
-const LiveA11yRaidPull = "{zone} starts in {span}. You are {state}."
+// LiveA11yRaidPull is live.a11y.raidPull: {zone} starts in {span}. Your answer: {state}.
+const LiveA11yRaidPull = "{zone} starts in {span}. Your answer: {state}."
 
 // LiveTileTitle is live.tile.title: Next raid
 const LiveTileTitle = "Next raid"
@@ -4247,11 +4247,11 @@ const IntentWhich = "Which raid?"
 // IntentSpec is intent.spec: Which spec is {name} on {guild}?
 const IntentSpec = "Which spec is {name} on {guild}?"
 
-// IntentSignedUp is intent.signedUp: You are {state} for {zone}, {weekday} at {time}, as {role} on {name}. {n} of {size} signed up.
-const IntentSignedUp = "You are {state} for {zone}, {weekday} at {time}, as {role} on {name}. {n} of {size} signed up."
+// IntentSignedUp is intent.signedUp: {zone}, {weekday} at {time}: {state}, as {role} on {name}. {n} of {size} signed up.
+const IntentSignedUp = "{zone}, {weekday} at {time}: {state}, as {role} on {name}. {n} of {size} signed up."
 
-// IntentNextRaid is intent.nextRaid: {zone}, {weekday} at {time}. You are {state}. {n} of {size} signed up.
-const IntentNextRaid = "{zone}, {weekday} at {time}. You are {state}. {n} of {size} signed up."
+// IntentNextRaid is intent.nextRaid: {zone}, {weekday} at {time}. Your answer: {state}. {n} of {size} signed up.
+const IntentNextRaid = "{zone}, {weekday} at {time}. Your answer: {state}. {n} of {size} signed up."
 
 // IntentNextRaidUnanswered is intent.nextRaidUnanswered: {zone}, {weekday} at {time}. You have not signed up. {n} of {size} signed up.
 const IntentNextRaidUnanswered = "{zone}, {weekday} at {time}. You have not signed up. {n} of {size} signed up."

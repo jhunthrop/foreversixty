@@ -3952,7 +3952,7 @@ enum Copy {
         format("widget.a11y.raid", zone, when, countdown)
     }
 
-    /// You are {state} as {role}.
+    /// Your answer: {state}, as {role}.
     static func widgetA11yYou(state: String, role: String) -> String {
         format("widget.a11y.you", state, role)
     }
@@ -3997,7 +3997,7 @@ enum Copy {
         format("live.starts", time)
     }
 
-    /// You are {state} · {role} · {name}
+    /// {state} · {role} · {name}
     static func liveYou(state: String, role: String, name: String) -> String {
         format("live.you", state, role, name)
     }
@@ -4047,7 +4047,7 @@ enum Copy {
         format("live.invitesAt", time)
     }
 
-    /// {guild} · You are {state}
+    /// {guild} · {state}
     static func liveAnswer(guild: String, state: String) -> String {
         format("live.answer", guild, state)
     }
@@ -4091,12 +4091,12 @@ enum Copy {
     /// Server sims
     static var liveChannelSims: String { text("live.channel.sims") }
 
-    /// Invites for {zone} in {span}. You are {state}.
+    /// Invites for {zone} in {span}. Your answer: {state}.
     static func liveA11yRaid(zone: String, span: String, state: String) -> String {
         format("live.a11y.raid", zone, span, state)
     }
 
-    /// {zone} starts in {span}. You are {state}.
+    /// {zone} starts in {span}. Your answer: {state}.
     static func liveA11yRaidPull(zone: String, span: String, state: String) -> String {
         format("live.a11y.raidPull", zone, span, state)
     }
@@ -5176,12 +5176,12 @@ enum Copy {
         format("intent.spec", name, guild)
     }
 
-    /// You are {state} for {zone}, {weekday} at {time}, as {role} on {name}. {n} of {size} signed up.
-    static func intentSignedUp(state: String, zone: String, weekday: String, time: String, role: String, name: String, n: Int, size: Int) -> String {
-        format("intent.signedUp", state, zone, weekday, time, role, name, n, size)
+    /// {zone}, {weekday} at {time}: {state}, as {role} on {name}. {n} of {size} signed up.
+    static func intentSignedUp(zone: String, weekday: String, time: String, state: String, role: String, name: String, n: Int, size: Int) -> String {
+        format("intent.signedUp", zone, weekday, time, state, role, name, n, size)
     }
 
-    /// {zone}, {weekday} at {time}. You are {state}. {n} of {size} signed up.
+    /// {zone}, {weekday} at {time}. Your answer: {state}. {n} of {size} signed up.
     static func intentNextRaid(zone: String, weekday: String, time: String, state: String, n: Int, size: Int) -> String {
         format("intent.nextRaid", zone, weekday, time, state, n, size)
     }
