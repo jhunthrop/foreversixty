@@ -1256,6 +1256,78 @@ const MailTrialReceiptReasonGuild = "the free {plan} trial for {guild} became a 
 // ConfirmAppTitle is confirm.app.title: Sign in to the Forever Sixty app
 const ConfirmAppTitle = "Sign in to the Forever Sixty app"
 
+// DiscordGuildCardMembers is discord.guildCard.members: {n} members
+var DiscordGuildCardMembers = Plural{Count: "n", One: "1 member", Other: "{n} members"}
+
+// DiscordGuildCardSupportedBy is discord.guildCard.supportedBy: Supported by {n} members
+var DiscordGuildCardSupportedBy = Plural{Count: "n", One: "Supported by 1 member", Other: "Supported by {n} members"}
+
+// DiscordGuildCardDayLetters is discord.guildCard.dayLetters: M T W T F S S
+const DiscordGuildCardDayLetters = "M T W T F S S"
+
+// DiscordGuildCardDayNames is discord.guildCard.dayNames: Mon Tue Wed Thu Fri Sat Sun
+const DiscordGuildCardDayNames = "Mon Tue Wed Thu Fri Sat Sun"
+
+// DiscordGuildCardHours is discord.guildCard.hours: {days} · {start} to {end} {zone}
+const DiscordGuildCardHours = "{days} · {start} to {end} {zone}"
+
+// DiscordGuildCardProgression is discord.guildCard.progression: Progression
+const DiscordGuildCardProgression = "Progression"
+
+// DiscordGuildCardRecruiting is discord.guildCard.recruiting: Recruiting
+const DiscordGuildCardRecruiting = "Recruiting"
+
+// DiscordGuildCardRecruitingOpen is discord.guildCard.recruitingOpen: Open
+const DiscordGuildCardRecruitingOpen = "Open"
+
+// DiscordGuildCardRecruitingClosed is discord.guildCard.recruitingClosed: Closed
+const DiscordGuildCardRecruitingClosed = "Closed"
+
+// DiscordGuildCardNextRaid is discord.guildCard.nextRaid: Next raid
+const DiscordGuildCardNextRaid = "Next raid"
+
+// DiscordGuildCardNoRaid is discord.guildCard.noRaid: None planned
+const DiscordGuildCardNoRaid = "None planned"
+
+// DiscordGuildCardNoKill is discord.guildCard.noKill: No kills yet
+const DiscordGuildCardNoKill = "No kills yet"
+
+// DiscordGuildCardLastRaid is discord.guildCard.lastRaid: Last raid
+const DiscordGuildCardLastRaid = "Last raid"
+
+// DiscordGuildCardLastWhere is discord.guildCard.lastWhere: {zone}, {date}
+const DiscordGuildCardLastWhere = "{zone}, {date}"
+
+// DiscordGuildCardKills is discord.guildCard.kills: {n} kills
+var DiscordGuildCardKills = Plural{Count: "n", One: "1 kill", Other: "{n} kills"}
+
+// DiscordGuildCardWipes is discord.guildCard.wipes: {n} wipes
+var DiscordGuildCardWipes = Plural{Count: "n", One: "1 wipe", Other: "{n} wipes"}
+
+// DiscordGuildCardRaiders is discord.guildCard.raiders: {n} raiders
+var DiscordGuildCardRaiders = Plural{Count: "n", One: "1 raider", Other: "{n} raiders"}
+
+// DiscordGuildCardLootCouncil is discord.guildCard.lootCouncil: Loot council
+const DiscordGuildCardLootCouncil = "Loot council"
+
+// DiscordGuildCardLootDkp is discord.guildCard.lootDkp: DKP
+const DiscordGuildCardLootDkp = "DKP"
+
+// DiscordGuildCardLootEpgp is discord.guildCard.lootEpgp: EPGP
+const DiscordGuildCardLootEpgp = "EPGP"
+
+// DiscordGuildCardLootSoftReserve is discord.guildCard.lootSoftReserve: Soft reserve
+const DiscordGuildCardLootSoftReserve = "Soft reserve"
+
+// DiscordGuildCardLootGdkp is discord.guildCard.lootGdkp: GDKP
+const DiscordGuildCardLootGdkp = "GDKP"
+
+// DiscordGuildCardLootMasterLoot is discord.guildCard.lootMasterLoot: Master loot
+const DiscordGuildCardLootMasterLoot = "Master loot"
+
+// DiscordRaidHeaderSize is discord.raidHeader.size: {n}-man
+const DiscordRaidHeaderSize = "{n}-man"
+
 // ConfirmAppHeading is confirm.app.heading: Sign in to the app
 const ConfirmAppHeading = "Sign in to the app"
 

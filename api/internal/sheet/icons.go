@@ -86,6 +86,16 @@ func factionMark(faction string) (image.Image, error) {
 	return embeddedImage("assets/faction/" + faction + ".webp")
 }
 
+// FactionCrest is the faction's crest as every Alliance or Horde label on the site shows it
+// (web/public/icons/hd/faction/{faction}-logo-512.webp), for a card or header that names the
+// faction.
+func FactionCrest(faction string) (image.Image, error) {
+	if faction != "alliance" && faction != "horde" {
+		return nil, fmt.Errorf("sheet: no crest for faction %q", faction)
+	}
+	return embeddedImage("assets/faction/" + faction + "-logo-512.webp")
+}
+
 func seal() (image.Image, error) { return brand.Seal() }
 
 // embedded decodes each embedded image once; decoded images are only ever read.

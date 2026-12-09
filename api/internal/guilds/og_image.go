@@ -1,35 +1,30 @@
 // api/internal/guilds/og_image.go
 //
-// A supported guild's own link preview (plan 2026-12-06-guild-analytics-and-previews, task 3):
-// GET /v1/guilds/{id}/og.png?v= draws card.RenderGuild for a level II or III guild and the site's
-// brand card for any other, cached at the edge for a day. The guild page's og:image carries v,
-// PreviewFacts.Version, a hash of everything the image shows, so a rename, a level change, a new
-// header or crest, progression or recruiting needs all reach a fresh URL.
+// A supported guild's own card (plan 2026-12-06-guild-analytics-and-previews, task 3, drawn in the
+// dark ledger, design/mocks/discord/dark-ledger guild-card): GET /v1/guilds/{id}/og.png?v= draws
+// card.RenderGuild for a level II or III guild and the site's brand card for any other, cached at
+// the edge for a day. The guild page's og:image carries v, PreviewFacts.Version, a hash of
+// everything the image shows, so a rename, a level change, a new supporter, schedule, kill,
+// recruiting need or next raid all reach a fresh URL.
 package guilds
 
 import (
-	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"image"
-	"io"
 	"net/http"
-	"strconv"
 	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"golang.org/x/image/webp"
 
 	"github.com/jhunthrop/foreversixty/api/internal/card"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
-	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 )
 
 const (
@@ -37,24 +32,38 @@ const (
 	ogCacheSeconds = 24 * 60 * 60
 	// ogVersionChars is how much of the facts' hash the URL's v carries.
 	ogVersionChars = 12
-	// ogNeedsMost is the most wanted lines the preview names before "and N more".
-	ogNeedsMost = 3
 )
 
-// PreviewFacts is everything a guild's link preview draws.
+// PreviewFacts is everything a guild's card draws.
 type PreviewFacts struct {
 	ID              int64
 	Name            string
 	Region, Ruleset string
 	Faction         *string
 	Level           int
-	CrestKey        *string
-	// HeaderKey is the guild's header image (guilds.header_key, migration 0117); nil draws the
-	// cave art.
-	HeaderKey   *string
-	Progression string
-	// Recruiting is the needs line, "" when the guild is not recruiting.
-	Recruiting string
+	// Members are the verified members; Supporters the members whose boost counts.
+	Members, Supporters int
+	Loot                *string
+	// Schedule is the recruiting card's raid slots in Timezone (the guild's raid zone).
+	Schedule []RecruitSlot
+	Timezone *string
+	// Progress is the first-tier raid the guild is furthest in (public reports only).
+	Progress RaidProgress
+	// Open is whether the guild recruits; Wanted what it asks for.
+	Open   bool
+	Wanted []WantedEntry
+	// NextRaid is the next planned raid, run or event; nil with none.
+	NextRaid *time.Time
+	// LastRaid is the guild's newest public night; nil with none.
+	LastRaid *LastNight
+}
+
+// LastNight is a guild's newest public log: where, when, its boss kills and wipes and how many
+// raiders it saw.
+type LastNight struct {
+	Zone                  string
+	At                    time.Time
+	Kills, Wipes, Raiders int
 }
 
 // Custom reports whether the guild's level earns its own preview.
@@ -62,8 +71,7 @@ func (p PreviewFacts) Custom() bool { return p.Level >= AnalyticsLevel }
 
 // Version is the hash of everything the image shows, for the image URL's v.
 func (p PreviewFacts) Version() string {
-	raw, _ := json.Marshal([]any{p.Name, p.Region, p.Ruleset, p.Faction, p.Level, p.CrestKey,
-		p.HeaderKey, p.Progression, p.Recruiting})
+	raw, _ := json.Marshal(p)
 	sum := sha256.Sum256(raw)
 	return hex.EncodeToString(sum[:])[:ogVersionChars]
 }
@@ -85,62 +93,70 @@ var rulesetLabels = map[string]string{
 	character.RulesetHardcore: copygen.AccountRulesetHardcore,
 }
 
-// PreviewFacts reads guildID's preview facts (public progression only, as a stranger sees it).
-func (s *Store) PreviewFacts(ctx context.Context, guildID int64) (PreviewFacts, error) {
+const previewFactsSQL = `
+select name, region, ruleset, faction, support_level, recruit_open, recruit_wanted, recruit_loot,
+       recruit_schedule, nullif(raid_timezone, ''),
+       (select count(*) from guild_members m where m.guild_id = g.id and m.verified_at is not null),
+       (select count(*) from guild_supports gs where gs.guild_id = g.id and gs.status in ` + SupportCountedSQL + `)
+from guilds g where id = $1`
+
+// PreviewFacts reads guildID's card facts at now (public progression only, as a stranger sees it).
+func (s *Store) PreviewFacts(ctx context.Context, guildID int64, now time.Time) (PreviewFacts, error) {
 	p := PreviewFacts{ID: guildID}
-	var open bool
-	var wanted []byte
-	err := s.Pool.QueryRow(ctx, `
-		select name, region, ruleset, faction, support_level, crest_key, header_key, recruit_open,
-		       recruit_wanted
-		from guilds where id = $1`, guildID).
-		Scan(&p.Name, &p.Region, &p.Ruleset, &p.Faction, &p.Level, &p.CrestKey, &p.HeaderKey, &open, &wanted)
+	var wanted, slots []byte
+	err := s.Pool.QueryRow(ctx, previewFactsSQL, guildID).Scan(&p.Name, &p.Region, &p.Ruleset, &p.Faction,
+		&p.Level, &p.Open, &wanted, &p.Loot, &slots, &p.Timezone, &p.Members, &p.Supporters)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return p, ErrNotFound
 	}
 	if err != nil {
 		return p, fmt.Errorf("guilds: preview facts: %w", err)
 	}
-	down, err := s.tierDown(ctx, guildID, countedReports(false))
-	if err != nil {
-		return p, err
+	if err := json.Unmarshal(slots, &p.Schedule); err != nil {
+		return p, fmt.Errorf("guilds: preview schedule: %w", err)
 	}
-	p.Progression = progressionLine(down)
-	if open {
+	if p.Open {
 		var list []WantedEntry
 		if err := json.Unmarshal(wanted, &list); err != nil {
 			return p, fmt.Errorf("guilds: preview wanted: %w", err)
 		}
-		p.Recruiting = recruitingLine(describeWanted(list))
+		p.Wanted = describeWanted(list)
 	}
-	return p, nil
+	killed, err := s.tiersKilled(ctx, []int64{guildID}, countedReports(false))
+	if err != nil {
+		return p, err
+	}
+	p.Progress = ProgressIn(killed[guildID])
+	next, ok, err := s.NextPlanned(ctx, guildID, now)
+	if err != nil {
+		return p, err
+	}
+	if ok {
+		p.NextRaid = &next.StartsAt
+	}
+	p.LastRaid, err = s.lastNight(ctx, guildID)
+	return p, err
 }
 
-// progressionLine is "4/10 bosses down, First tier"; "" before the first kill.
-func progressionLine(down int) string {
-	if down == 0 {
-		return ""
+// lastNight is the guild's newest complete public log with a boss pull, nil with none.
+func (s *Store) lastNight(ctx context.Context, guildID int64) (*LastNight, error) {
+	var n LastNight
+	err := s.Pool.QueryRow(ctx, `
+		select coalesce(nullif(r.zone, ''), nullif(r.log_zone, ''), r.title), r.created_at,
+		       count(*) filter (where f.kill), count(*) filter (where not f.kill),
+		       (select count(distinct p) from fights f2, unnest(f2.players) p
+		        where f2.report_id = r.id and f2.encounter_id > 0)
+		from reports r join fights f on f.report_id = r.id and f.encounter_id > 0
+		where r.guild_id = $1 and r.status = 'complete' and `+countedReports(false)+`
+		group by r.id order by r.created_at desc limit 1`, guildID).
+		Scan(&n.Zone, &n.At, &n.Kills, &n.Wipes, &n.Raiders)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, nil
 	}
-	return fmt.Sprintf("%d/%d bosses down, %s", down, len(lootBosses), tierName)
-}
-
-// recruitingLine is "Recruiting Holy Priest, Fury Warrior and 2 more", or "Recruiting" alone.
-func recruitingLine(wanted []WantedEntry) string {
-	if len(wanted) == 0 {
-		return "Recruiting"
+	if err != nil {
+		return nil, fmt.Errorf("guilds: preview last night: %w", err)
 	}
-	names := make([]string, 0, ogNeedsMost)
-	for i, w := range wanted {
-		if i == ogNeedsMost {
-			break
-		}
-		names = append(names, wantedName(w))
-	}
-	line := "Recruiting " + strings.Join(names, ", ")
-	if more := len(wanted) - len(names); more > 0 {
-		line += " and " + strconv.Itoa(more) + " more"
-	}
-	return line
+	return &n, nil
 }
 
 // ogImage is GET /v1/guilds/{id}/og.png: public, like the guild page it previews.
@@ -150,7 +166,8 @@ func (s *Service) ogImage(w http.ResponseWriter, r *http.Request) {
 		writeGuildNotFound(w, r)
 		return
 	}
-	facts, err := s.Store.PreviewFacts(r.Context(), guildID)
+	now := time.Now()
+	facts, err := s.Store.PreviewFacts(r.Context(), guildID, now)
 	if errors.Is(err, ErrNotFound) {
 		writeGuildNotFound(w, r)
 		return
@@ -161,7 +178,7 @@ func (s *Service) ogImage(w http.ResponseWriter, r *http.Request) {
 	}
 	body := card.Fallback()
 	if facts.Custom() {
-		if drawn, err := card.RenderGuild(s.previewInput(r.Context(), facts)); err == nil {
+		if drawn, err := card.RenderGuild(GuildCardInput(facts, now)); err == nil {
 			body = drawn
 		} else {
 			s.logger().Warn("guilds", "op", "og_image", "guild", guildID, "err", err)
@@ -170,42 +187,4 @@ func (s *Service) ogImage(w http.ResponseWriter, r *http.Request) {
 	httpx.CachePublic(w, ogCacheSeconds*time.Second, 0)
 	w.Header().Set("Content-Type", "image/png")
 	_, _ = w.Write(body)
-}
-
-// previewInput is the card's input: the crest and header from the object store when there is
-// one, else the faction mark and the cave art.
-func (s *Service) previewInput(ctx context.Context, p PreviewFacts) card.GuildInput {
-	in := card.GuildInput{Name: p.Name, Where: p.Where(), Progression: p.Progression,
-		Recruiting: p.Recruiting, Level: p.Level}
-	in.Mark = s.objectImage(ctx, p.CrestKey)
-	if in.Mark == nil && p.Faction != nil {
-		in.Mark, _ = sheet.FactionMark(*p.Faction)
-	}
-	in.Header = s.objectImage(ctx, p.HeaderKey)
-	return in
-}
-
-// objectImage decodes the WebP at key, nil when there is none or it cannot be read (the card
-// then draws its own fallback, and the miss is logged).
-func (s *Service) objectImage(ctx context.Context, key *string) image.Image {
-	if key == nil || s.R2 == nil {
-		return nil
-	}
-	rc, err := s.R2.Get(ctx, *key)
-	if err != nil {
-		s.logger().Warn("guilds", "op", "og_image_object", "key", *key, "err", err)
-		return nil
-	}
-	defer rc.Close()
-	raw, err := io.ReadAll(rc)
-	if err != nil {
-		s.logger().Warn("guilds", "op", "og_image_object", "key", *key, "err", err)
-		return nil
-	}
-	img, err := webp.Decode(bytes.NewReader(raw))
-	if err != nil {
-		s.logger().Warn("guilds", "op", "og_image_object", "key", *key, "err", err)
-		return nil
-	}
-	return img
 }
