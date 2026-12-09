@@ -2,8 +2,8 @@
 //   node design/mocks/bis_facts.mjs <base URL> [out file]
 // The base URL is required: the build to read, e.g. http://localhost:4500 for `npm run preview -- --port 4500` in web/.
 // Writes the facts to [out file], by default design/mocks/data/bis-facts.json, which ws_bis.py renders the mocks from
-// (FS_BIS_FACTS points ws_bis.py at another file). The parity spec runs this against its own preview at test time
-// (web/tests/e2e/support/parity-mocks.ts, design/parity.md).
+// (FS_BIS_FACTS points ws_bis.py at another file). The parity specs ran this against their own preview at test time
+// until the region gate was retired on 2026-12-09 (design/parity.md).
 //
 // Facts only: names, numbers, sources, labels, which slot sits in which group. The mock owns which blocks a
 // region holds and where they sit (ws_bis.py); nothing structural is read here, so a block the build grows

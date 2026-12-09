@@ -2,8 +2,8 @@
 //   node design/mocks/sim_facts.mjs <base URL> [out file]
 // The base URL is required: the build to read, e.g. http://localhost:4500 for `npm run preview -- --port 4500` in web/.
 // Writes the facts to [out file], by default design/mocks/data/sim-facts.json, which ws_sim.py draws the landing from
-// (FS_SIM_FACTS points ws_sim.py at another file). The parity spec runs this against its own preview at test time
-// (web/tests/e2e/support/parity-mocks.ts renderSimMocks, design/parity.md).
+// (FS_SIM_FACTS points ws_sim.py at another file). The parity specs ran this against their own preview at test time
+// until the region gate was retired on 2026-12-09 (design/parity.md).
 //
 // Facts only, as bis_facts.mjs: the panel's meta and action label, each class's name and each spec's line (name, the
 // set's DPS, its strongest stats, the Guide and BiS labels). The figures are the server render's (lib/sim/bis-set-rail.ts
