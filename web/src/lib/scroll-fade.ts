@@ -53,11 +53,20 @@ export function scrollFade(scroller: HTMLElement): { destroy: () => void } {
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
   observer?.observe(scroller);
   for (const child of scroller.children) observer?.observe(child);
+  // A tab added after mount (the guild's Support or Settings once its role loads) neither resizes
+  // the scroller nor scrolls it: watch the list itself, and observe each newcomer too.
+  const children = new MutationObserver((records) => {
+    for (const record of records)
+      for (const node of record.addedNodes) if (node instanceof Element) observer?.observe(node);
+    update();
+  });
+  children.observe(scroller, { childList: true });
   update();
   return {
     destroy: () => {
       scroller.removeEventListener('scroll', update);
       observer?.disconnect();
+      children.disconnect();
     },
   };
 }

@@ -124,9 +124,6 @@ export interface ControlGroup {
   trough?: boolean;
   /** The group sits at the bar's right end from 768 (the faction toggle, book spec 4.2). */
   end?: boolean;
-  /** The group shows from 768 only: a refinement (the tier list's class filter) that would make an
-   *  `inline` phone bar a third sticky row over a list short enough to scan. */
-  fromTablet?: boolean;
   /** A 12/16 muted caption over the group from 768 (book spec 3.2: "Level" over the band strip,
    *  "Gear" over the preset; the BiS race margin over the race select). It takes no room in the
    *  row, so the controls keep one line; on a phone it shows under the label when it says more. */

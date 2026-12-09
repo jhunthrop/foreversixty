@@ -140,3 +140,22 @@ test.describe('the report "At pull" at 1280', () => {
     await expect(centre).toContainText('Arcanite Reaper');
   });
 });
+
+test.describe('the BiS title plate at 1440', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
+
+  test('the whole title and the figure with its unit sit inside the plate', async ({ page }) => {
+    await page.goto('/bis/hunter/marksmanship/60');
+    const plate = page.locator('.pdf-title').first();
+    await expect(plate.locator('.pdf-figure')).toBeVisible();
+    const edges = await plate.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const figure = el.querySelector('.pdf-figure')!.getBoundingClientRect();
+      const title = el.querySelector('.pdf-title-text')!;
+      return { right: box.right, figureRight: figure.right, titleClipped: title.scrollWidth > title.clientWidth };
+    });
+    expect(edges.figureRight).toBeLessThanOrEqual(edges.right);
+    expect(edges.titleClipped).toBe(false);
+  });
+});

@@ -39,6 +39,13 @@ describe('GuildCard', () => {
     expect(body).not.toMatch(/text-gold[^"]*">Ember/);
   });
 
+  it('names its faction with the crest, through the shared faction label', () => {
+    const body = card(1);
+    expect(body).toContain('class="ui-faction-label"');
+    expect(body).toContain('data-faction="alliance"');
+    expect(body).toMatch(/ui-faction-crest[\s\S]*Alliance/);
+  });
+
   it('names the wanted spec with its note on hover, and no class count', () => {
     const guild = guildRow({
       wanted: [

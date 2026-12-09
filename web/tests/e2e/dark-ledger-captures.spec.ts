@@ -19,6 +19,7 @@ import { fixtureSupport } from '../../src/fixtures/topbar';
 import { routeRealIcons } from './support/real-icons';
 import { armoryPointer, signInWith, storePointer, type FixtureCharacter } from './support/selector';
 import { guildRow, stubDirectory } from './support/guild-directory';
+import { openAccountState, renderAccountMocks } from './support/account-page';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const OUT = path.join(ROOT, 'design/reviews/2026-12-09-dark-ledger');
@@ -48,11 +49,30 @@ async function settle(page: Page): Promise<void> {
 /** The seal captures' device scale. */
 const SEAL_SCALE = 2;
 
+/** A guild's support at `boosts`, every derived field (level, next, supporters) consistent with it. */
+function supportAt(boosts: number) {
+  // The stub's own thresholds (Node cannot import lib/support.ts's JSON source here).
+  const base = fixtureSupport(false);
+  const level = base.levels.reduce((at, t) => (boosts >= t.boosts ? t.level : at), 0);
+  const next = base.levels.find((t) => boosts < t.boosts);
+  return {
+    ...base,
+    boosts,
+    level,
+    next: next === undefined ? null : { level: next.level, boosts_needed: next.boosts - boosts },
+    supporters: base.supporters.slice(0, Math.min(boosts, base.supporters.length)),
+  };
+}
+
+/** The boosts the seal captures show: level 0 (one boost, short of level I) and level II. */
+const BOOSTS_AT_LEVEL: Readonly<Record<number, number>> = { 0: 1, 2: 6 };
+
 async function signInWithSupport(page: Page, level = 2): Promise<void> {
   await signInWith(page, [HORDE_FURY]);
   await storePointer(page, armoryPointer(HORDE_FURY));
   // The nav's Boost card reads the guild's support; the reference shows it.
-  const data = { ...fixtureSupport(false), level };
+  const data = supportAt(BOOSTS_AT_LEVEL[level] ?? 6);
+  expect(data.level).toBe(level);
   await page.route(`**/v1/guilds/${HORDE_FURY.guild?.id}/support`, (route) =>
     route.fulfill({ json: { ok: true, data, error: null, request_id: 'r' } }),
   );
@@ -95,11 +115,30 @@ test.describe('dark ledger captures', () => {
       const framePage = FRAME_PAGES.find((p) => p.id === id);
       if (framePage === undefined) throw new Error(`no frame page ${id}`);
       await page.setViewportSize({ width: 1440, height: 900 });
-      await openFramePage(page, framePage);
+      // The account page in its loaded state (the frame page's opener leaves its reads unstubbed).
+      if (id === 'account') {
+        // The account facts the stub serves come from the account mocks' generator.
+        renderAccountMocks(['web-account']);
+        await openAccountState(page, 'account-linked');
+      } else await openFramePage(page, framePage);
       await settle(page);
       await page.screenshot({ path: path.join(OUT, `${id}-1440.png`) });
     });
   }
+
+  // The guild page's tab strip on a phone: it scrolls, its clipped edge fades with a chevron.
+  test('guild tabs at 360', async ({ page }) => {
+    const framePage = FRAME_PAGES.find((p) => p.id === 'guild');
+    if (framePage === undefined) throw new Error('no frame page guild');
+    await page.setViewportSize({ width: 360, height: 800 });
+    await openFramePage(page, framePage);
+    await settle(page);
+    const strip = page.getByTestId('guild-tabs');
+    await strip.scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('guild-tabs-fade-end')).toHaveCSS('opacity', '1');
+    const box = (await strip.boundingBox())!;
+    await page.screenshot({ path: path.join(OUT, 'guild-tabs-360.png'), clip: { x: 0, y: box.y - 8, width: 360, height: box.height + 16 } });
+  });
 
   // The buttons' real states, drawn by the browser: rest, hover, pressed and keyboard focus.
   test('button states at 2576', async ({ page }) => {

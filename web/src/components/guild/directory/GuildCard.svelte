@@ -26,6 +26,7 @@
   import { PLATE_BASE, classColor, frameClass } from '../../../lib/ui/primitives';
   import Crest from '../../ui/Crest.svelte';
   import FactionCrest from '../../character/FactionCrest.svelte';
+  import FactionLabel from '../../ui/FactionLabel.svelte';
   import { guildMarkSrc } from '../../../lib/guild/mark';
   import Divided from '../../ui/Divided.svelte';
   import WeekStrip from '../../ui/WeekStrip.svelte';
@@ -58,7 +59,6 @@
   const mark = $derived(guildMarkSrc({ crest_url: guild.crest_url, faction }));
   const facts = $derived(
     [
-      faction === null ? null : faction === 'alliance' ? 'Alliance' : 'Horde',
       `${guild.region.toUpperCase()} ${rulesetLabel(guild.ruleset)}`,
       languageName(guild.language),
       lootLabel(guild.loot),
@@ -114,7 +114,8 @@
       >
     {/if}
   </div>
-  <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 {inset} text-[13.5px]">
+  <div class="text-text flex flex-wrap items-center gap-x-3.5 gap-y-1 {inset} text-[13.5px]">
+    {#if faction !== null}<FactionLabel {faction} />{/if}
     {#each facts as fact (fact)}<span>{fact}</span>{/each}
   </div>
   {#if guild.pitch.trim() !== ''}

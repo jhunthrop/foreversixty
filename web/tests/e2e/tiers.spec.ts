@@ -725,8 +725,11 @@ test.describe('phone', () => {
       await expect(
         bar.getByTestId('control-faction-alliance').locator('.ui-faction-label img'),
       ).toBeVisible();
-      // The class filter waits for 768: the stuck bar stays two rows on a phone.
-      await expect(bar.locator('select')).toBeHidden();
+      // The class filter is on the phone too (persona gate 2026-12-09), a row under the faction.
+      const classes = bar.locator('.ui-cbar-group[data-kind="select"]');
+      await expect(classes).toBeVisible();
+      await expect(classes).toContainText('All classes');
+      expect((await classes.boundingBox())!.y).toBeGreaterThanOrEqual(roles.y + roles.height);
       await bar.getByTestId('control-faction-horde').click();
       await expect(bar.getByTestId('control-faction-horde')).toHaveAttribute('aria-checked', 'true');
       await expect(activePanel(page, 'horde').getByTestId('tier-list')).toBeVisible();

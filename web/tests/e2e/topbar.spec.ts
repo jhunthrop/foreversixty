@@ -8,6 +8,7 @@ import { armoryPointer, signInWith, signedOut, storePointer } from './support/se
 import { TOPBAR_GUILD, fixtureSupport, fixtureUnread } from '../../src/fixtures/topbar';
 import { TOPBAR_REQUEST_TIMEOUT_MS } from '../../src/lib/topbar/limits';
 import { TOPBAR_VIEWER, signInAsOfficer, stubTopBar } from './support/topbar';
+import { openPhoneNav } from './support/shell';
 
 const bar = (page: Page) => page.getByTestId('top-bar');
 const bell = (page: Page) => page.getByTestId('topbar-bell');
@@ -388,6 +389,19 @@ test.describe('the book bar on a desktop', () => {
     await expect(panel).toContainText('Boosts did not load.');
     await expect(panel.getByRole('button', { name: 'Try again' })).toBeVisible();
   });
+
+  test('the 72 px rail drops the nav Boost card, nothing of it spilling', async ({ page }) => {
+    await signInAsOfficer(page);
+    await stubTopBar(page);
+    await withSupportLevel(page, 2);
+    await page.goto('/guides');
+    const card = page.getByTestId('nav-support');
+    await expect(card).toBeVisible();
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await expect(card).toBeHidden();
+    await expect(page.locator('[data-site-nav] a.nav-support-boost')).toBeHidden();
+    await expect(page.getByTestId('topbar-boost')).toBeVisible();
+  });
 });
 
 test.describe('the book bar on a phone', () => {
@@ -414,12 +428,15 @@ test.describe('the book bar on a phone', () => {
     await stubTopBar(page);
     await page.goto('/guides');
     const menu = page.getByTestId('menu-button');
-    await menu.click();
+    // Waits for the menu's island: a click before hydration opened nothing.
+    await openPhoneNav(page);
     const side = page.locator('[data-site-nav]');
     await expect(side).toBeVisible();
     const box = (await side.boundingBox())!;
-    const tearHalf = 12;
-    expect(Math.round(box.width - tearHalf)).toBe(Math.round(Math.min(390 * 0.86, 360)));
+    // The box is the 86vw drawer plus the ribbon's reach past the tear (shell.css .side, since
+    // 71ad7a387), so the current door's ribbon tail crosses onto the desk.
+    const ribbonReach = 24;
+    expect(Math.round(box.width - ribbonReach)).toBe(Math.round(Math.min(390 * 0.86, 360)));
     const scrim = await page.evaluate(
       () => getComputedStyle(document.querySelector('.shell-page')!, '::after').backgroundColor,
     );
@@ -455,7 +472,7 @@ test.describe('the book bar on a phone', () => {
     await storePointer(page, armoryPointer(TOPBAR_VIEWER));
     await stubTopBar(page);
     await page.goto('/guides');
-    await page.getByTestId('menu-button').click();
+    await openPhoneNav(page);
     const card = page.getByTestId('nav-support');
     const button = card.getByRole('link', { name: `Boost ${long}` });
     await expect(button).toBeVisible();

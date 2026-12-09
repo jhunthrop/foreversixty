@@ -100,7 +100,6 @@ const groups: ControlGroup[] = [
     kind: 'select',
     value: ALL_CLASSES,
     defaultValue: ALL_CLASSES,
-    fromTablet: true,
     options: [
       { value: ALL_CLASSES, label: tiersCopy.allClasses },
       ...classOptions.map((slug) => ({ value: slug, label: classNameOf(slug) })),

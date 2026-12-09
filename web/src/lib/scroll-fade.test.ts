@@ -1,7 +1,7 @@
 // web/src/lib/scroll-fade.test.ts
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { revealInStrip, scrolledEdge, updateScrollFade } from './scroll-fade';
+import { revealInStrip, scrollFade, scrolledEdge, updateScrollFade } from './scroll-fade';
 
 function rect(left: number, right: number): DOMRect {
   return {
@@ -73,6 +73,21 @@ describe('revealInStrip', () => {
 
   it('leaves a tab that is already in the strip where it is', () => {
     expect(tabAt([0, 100], [10, 60], 5)).toBe(5);
+  });
+});
+
+describe('scrollFade', () => {
+  it('turns the end fade on when a tab arrives after mount (the guild tabs gain Support late)', async () => {
+    const scroller = strip([0, 360], [0, 100], [100, 200]);
+    const action = scrollFade(scroller);
+    const wrapper = scroller.parentElement!;
+    expect(wrapper.hasAttribute('data-fade-end')).toBe(false);
+    const late = document.createElement('button');
+    late.getBoundingClientRect = () => rect(300, 420);
+    scroller.append(late);
+    await Promise.resolve();
+    expect(wrapper.hasAttribute('data-fade-end')).toBe(true);
+    action.destroy();
   });
 });
 

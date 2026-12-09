@@ -4,7 +4,7 @@
      seal and "Boost"), the meter toward level III, "6 boosts · 4 more for level III", and the enamel
      button "Boost Culture" to the guild's Support tab. While the support loads it holds its final
      120 px with a skeleton; a failed read, or a deployment without support, draws nothing (the
-     bar's Boost panel owns the error). On the 72 px rail only the seal shows (styles/shell.css). -->
+     bar's Boost panel owns the error). The 72 px rail drops the card (styles/shell.css). -->
 <script lang="ts">
   import { boostMarkLevel, levelNumeral, progressPercent, supportCardLine } from '../../lib/support';
   import type { SupportView } from '../../lib/support-api';

@@ -673,14 +673,8 @@
       justify-content: center;
       padding: 0;
     }
+    /* The parchment card has no 72 px form: the rail drops it (the bar's Boost pill stays). */
     .nav-support {
-      align-items: center;
-      padding: 8px 0;
-    }
-    .nav-support-title,
-    .nav-support-meter,
-    .nav-support-line,
-    .nav-support-boost {
       display: none;
     }
     /* The label is the door's tooltip: fixed, so the nav's scroll box never clips it, at the

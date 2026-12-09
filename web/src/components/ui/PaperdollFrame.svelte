@@ -479,15 +479,22 @@
     text-shadow: 0 1px 2px black;
     white-space: nowrap;
   }
+  /* The figure never leaves the plate: the meta gives way, with an ellipsis; the title (the
+     page's heading) and the figure with its unit keep their width. */
   .pdf-title-text {
+    flex: none;
     margin: 0;
     font: inherit;
   }
   .pdf-meta {
+    min-width: 0;
+    overflow: hidden;
     font: 600 2.3cqw var(--font-body);
     color: var(--color-text);
+    text-overflow: ellipsis;
   }
   .pdf-figure {
+    flex: none;
     margin-left: auto;
     font: 600 3.2cqw var(--font-body);
     color: var(--color-strong);

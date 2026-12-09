@@ -148,7 +148,6 @@
           data-kind={group.kind}
           data-label-1280={group.labelFrom1280 ? '' : undefined}
           data-end={group.end ? '' : undefined}
-          data-from-tablet={group.fromTablet ? '' : undefined}
           data-caption={group.caption ? '' : undefined}
         >
           <span class="ui-cbar-label text-label text-muted font-semibold" id={`${id}-${group.param}-label`}
@@ -312,7 +311,8 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: var(--bar-h-phone);
+    /* The phone's 48 px tap row (the retired --bar-h-phone). */
+    min-height: 48px;
     --cbar-toggle-size: 14px;
     font-size: var(--cbar-toggle-size);
     line-height: 20px;
@@ -347,11 +347,6 @@
     flex-direction: column;
     gap: 4px;
     min-width: 0;
-  }
-  @media (max-width: 767px) {
-    .ui-cbar-group[data-from-tablet] {
-      display: none;
-    }
   }
   .ui-cbar-groups[data-busy] {
     opacity: 0.5;
