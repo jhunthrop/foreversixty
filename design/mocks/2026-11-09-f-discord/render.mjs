@@ -42,6 +42,8 @@ function localFile(raw) {
   const p = decodeURIComponent(url.pathname);
   const tile = /^\/v1\/discord\/tiles\/[^/]+\/(\d+)\.png$/.exec(p);
   if (tile) return path.join(PAYLOADS, "tiles", `${tile[1]}.png`);
+  // The raid header (card.RenderRaidHeader), rendered beside the review by the card dump.
+  if (/^\/v1\/guilds\/\d+\/raids\/\d+\/header\.png$/.test(p)) return path.join(REVIEW, "raid-header-horde.png");
   if (/^\/v1\/guilds\/\d+\/crest/.test(p)) return path.join(ROOT, "web/public/icons/hd/crests/warrior.webp");
   const icon = /^\/data\/([^/]+)\/icons\/(.+)$/.exec(p);
   if (icon) {
@@ -210,7 +212,9 @@ function embedHtml(e, f) {
 function messageHtml(m, f, { webhook = false } = {}) {
   const v2 = ((m.flags ?? 0) & 32768) !== 0;
   const ephemeral = ((m.flags ?? 0) & 64) !== 0;
-  const seal = dataUri(path.join(ROOT, "web/public/seal-400.png"));
+  // A webhook posts as the avatar its payload names; the bot is the application's avatar, the
+  // book seal (BOT_AVATAR overrides, for a board of the portal's current one).
+  const seal = m.avatar_url ? image(m.avatar_url, f.id) : dataUri(path.join(ROOT, process.env.BOT_AVATAR ?? "web/public/art/book/seal-400.png"));
   const name = m.username ?? "Forever Sixty";
   const badge = webhook || m.username ? "" : '<span class="app">APP</span>';
   const time = footerTime(f.clock.toISOString(), f.clock);
@@ -276,7 +280,8 @@ function frameHtml(f) {
 mkdirSync(OUT, { recursive: true });
 const only = process.argv.slice(3);
 const files = readdirSync(PAYLOADS).filter((n) => n.endsWith(".json") && n !== "emoji.json");
-const browser = await chromium.launch();
+// CHROME_PATH runs an installed browser when the playwright build has none of its own.
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 try {
   for (const client of CLIENTS) {
     const page = await browser.newPage({ viewport: { width: client.width, height: 800 }, deviceScaleFactor: 2 });

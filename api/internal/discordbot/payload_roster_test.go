@@ -125,6 +125,9 @@ func setRoster(w *postWorld, roster []notify.RosterLine) {
 		// Onyxia's default comp target and the cover the roster brings, as the guilds read fills them.
 		f.Post.Target = &notify.RoleTarget{Tanks: 2, Healers: 8, Melee: 10, Ranged: 20}
 		f.Post.Missing = boardMissing(roster)
+		// Every raid post carries the generated header; the guild's crest heads the author line.
+		f.Post.HeaderURL = reviewRaid().HeaderURL
+		f.Post.CrestURL = reviewRaid().CrestURL
 	})
 }
 
