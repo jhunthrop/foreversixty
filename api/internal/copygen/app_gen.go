@@ -4391,6 +4391,9 @@ const RaidHeadSize = "{n}-man"
 // RaidHeadPull is raid.head.pull: pull {clock}
 const RaidHeadPull = "pull {clock}"
 
+// GuildTabBelow is guild.tab.below: {n} below {level}
+const GuildTabBelow = "{n} below {level}"
+
 // GuildTabAtRange is guild.tab.atRange: {n} at {from} to {to}
 const GuildTabAtRange = "{n} at {from} to {to}"
 

@@ -3453,6 +3453,18 @@
         }
       }
     },
+    "guild.tab.below": {
+      "comment": "Arguments: 1 n (int), 2 level (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld below %2$lld"
+          }
+        }
+      }
+    },
     "guild.tab.closeRange": {
       "comment": "Arguments: 1 from (int), 2 to (int)",
       "extractionState": "manual",

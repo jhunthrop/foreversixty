@@ -5382,6 +5382,11 @@ enum Copy {
         format("raid.head.pull", clock)
     }
 
+    /// {n} below {level}
+    static func guildTabBelow(n: Int, level: Int) -> String {
+        format("guild.tab.below", n, level)
+    }
+
     /// {n} at {from} to {to}
     static func guildTabAtRange(n: Int, from: Int, to: Int) -> String {
         format("guild.tab.atRange", n, from, to)
