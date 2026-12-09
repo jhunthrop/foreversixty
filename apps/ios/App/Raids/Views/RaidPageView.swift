@@ -15,12 +15,14 @@ struct RaidPageScreen: View {
     let openNight: (Int64) -> Void
     let back: () -> Void
     let scrollToRoster: Bool
+    /// An officer's Not answered screen, where Ping on Discord mentions them; nil hides the line.
+    let openUnanswered: (() -> Void)?
 
     /// The model is made once per pushed page; a redraw of the stack keeps it.
     init(
         model: @autoclosure () -> RaidPageModel, clock: RaidClock, now: @escaping () -> Date, currentKey: String?,
         guildName: String, guildURL: URL?, openNight: @escaping (Int64) -> Void, back: @escaping () -> Void,
-        scrollToRoster: Bool
+        scrollToRoster: Bool, openUnanswered: (() -> Void)? = nil
     ) {
         _model = State(wrappedValue: model())
         self.clock = clock
@@ -31,6 +33,7 @@ struct RaidPageScreen: View {
         self.openNight = openNight
         self.back = back
         self.scrollToRoster = scrollToRoster
+        self.openUnanswered = openUnanswered
     }
 
     var body: some View {
@@ -42,7 +45,7 @@ struct RaidPageScreen: View {
                 RaidPageContent(
                     controller: controller, clock: clock, now: now, currentKey: currentKey,
                     offlineSince: model.offlineSince, guildName: guildName, guildURL: guildURL, openNight: openNight, scrollToRoster: scrollToRoster,
-                    staleSince: model.staleSince, retry: { Task { await model.load() } }
+                    staleSince: model.staleSince, retry: { Task { await model.load() } }, openUnanswered: openUnanswered
                 )
                 .refreshable { await model.load() }
             case .failed:
@@ -61,6 +64,26 @@ struct RaidPageScreen: View {
         .screenGround()
         .task { await model.load() }
         .task { await model.stayLive() }
+    }
+}
+
+/// An officer's `14 have not answered` with `Ping on Discord ›` in the link gold, to Not answered.
+struct UnansweredLine: View {
+    let count: Int
+    let open: () -> Void
+
+    var body: some View {
+        Button(action: open) {
+            HStack(alignment: .firstTextBaseline, spacing: FSSpace.space2) {
+                Text(Copy.homeOfficerUnanswered(n: count)).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
+                Spacer(minLength: FSSpace.space2)
+                Text("\(Copy.homeOfficerPreviewMention) ›").font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
+            }
+            .frame(minHeight: FSTarget.min)
+            .contentShape(.rect)
+        }
+        .buttonStyle(RowPressStyle())
+        .accessibilityIdentifier("raid-unanswered")
     }
 }
 
@@ -83,6 +106,7 @@ struct RaidPageContent: View {
     /// Lane F15: the stale strip's time and its Retry.
     var staleSince: Date?
     var retry: () -> Void = {}
+    var openUnanswered: (() -> Void)?
     @State private var showsCalendar = false
     @Environment(\.openURL) private var openURL
 
@@ -110,6 +134,9 @@ struct RaidPageContent: View {
                         CountBlock(facts: facts, muted: facts.chip == .cancelled)
                         if facts.showsOfficerTools, facts.isSignable {
                             OfficerRow(controller: controller, clock: clock)
+                            if let openUnanswered, raid.notAnsweredCount > 0 {
+                                UnansweredLine(count: raid.notAnsweredCount, open: openUnanswered)
+                            }
                         }
                         SignupCard(controller: controller, facts: facts, clock: clock, currentKey: currentKey)
                         // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): your job, and for an
@@ -128,6 +155,8 @@ struct RaidPageContent: View {
                     .padding(RaidPageLayout.gutter)
                 }
             }
+            // The last roster row scrolls clear of the sticky bar's torn edge.
+            .contentMargins(.bottom, FSSpace.space6, for: .scrollContent)
             .onAppear { if scrollToRoster { proxy.scrollTo("roster", anchor: .top) } }
         }
         .screenGround()

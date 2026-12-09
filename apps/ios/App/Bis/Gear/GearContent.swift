@@ -18,6 +18,27 @@ struct GearContent: Equatable {
     /// The best place of each kind; empty when the gains or the loot file are unknown.
     let tonight: [GearPlaceRow]
     let slots: [GearSlotRow]
+    /// The subtitle's parts under the title: the band (`50 to 59`) and the faction's slug, drawn with its crest.
+    var band = ""
+    var faction = ""
+    /// The list's class, for the plate's ringed crest.
+    var classSlug: String?
+    /// The plate's figures (ios-4): `3 of 17` over `slots match the list`, `+18.0` over `DPS from 13 upgrades`.
+    var matched: GearFigure?
+    var gain: GearFigure?
+}
+
+/// A figure on Gear's plate: the big value over the words that finish its sentence.
+struct GearFigure: Equatable {
+    let value: String
+    let label: String
+
+    /// Splits a sentence that starts with its figure (`3 of 17 slots match the list`) into the figure
+    /// and the rest; a sentence that does not start with it stays whole under the figure.
+    static func split(_ sentence: String, lead: String) -> GearFigure {
+        guard sentence.hasPrefix(lead) else { return GearFigure(value: lead, label: sentence) }
+        return GearFigure(value: lead, label: String(sentence.dropFirst(lead.count)).trimmingCharacters(in: .whitespaces))
+    }
 }
 
 /// Gear's line under the list: what the answer adds up to, then how old the gear it read is, the age

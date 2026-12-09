@@ -57,9 +57,12 @@ struct GuildTabHead: Equatable {
     let crestURL: URL?
     /// `38 members · Alliance`.
     let line: String
+    /// The line's parts around the faction, which draws with its crest: `38 members`, `US PvP`.
+    var members = ""
+    var realm: String?
 }
 
-/// `31 at 60 · 4 at 55 to 59 · 36 your level` (under 60) or `24 raiders` (at 60), as three figures.
+/// `31 at 60 · 4 at 55 to 59 · 36 your level` (under 60) or `24 raiders` (at 60).
 struct GuildSpread: Equatable {
     let atCap: Int
     let close: Int
@@ -67,6 +70,17 @@ struct GuildSpread: Equatable {
     let thirdLabel: String
     /// The third figure is the viewer's own level, in gold.
     let own: Bool
+
+    /// One muted line under the guild's head (dark ledger ios-2): `30 at 60 · 5 at 55 to 59`. The viewer's
+    /// own level is the plate's raids-open line, so it is not repeated here.
+    var line: String {
+        let max = GuildTabPresenter.maxLevel
+        let from = GuildTabPresenter.closeFrom
+        let range = Copy.guildTabCloseRange(from: from, to: max - 1)
+        // `at 55 to 59`: the at-cap words with the range in the level's place.
+        let atRange = Copy.guildTabAtCap(level: from).replacingOccurrences(of: String(from), with: range)
+        return ["\(atCap) \(Copy.guildTabAtCap(level: max))", "\(close) \(atRange)"].joined(separator: FactionFactsLine.separator)
+    }
 }
 
 struct GuildMemberLine: Equatable, Identifiable {
@@ -102,6 +116,10 @@ struct OfficerShortcut: Equatable, Identifiable {
     let title: String
     let line: String?
     let count: String?
+    /// The bronze button's words from the catalog (`Applications · 2`, `Setup 3 of 5`); nil keeps the title.
+    var button: String?
+
+    var label: String { button ?? title }
 }
 
 /// What the Guild tab reads for its own sections: the guild home, and for an officer the setup
@@ -184,7 +202,9 @@ struct GuildTabPresenter {
             name: home.guild.name.isEmpty ? name : home.guild.name,
             faction: home.guild.faction,
             crestURL: home.guild.crestUrl.flatMap(URL.init(string:)),
-            line: faction.map { Copy.guildTabHeadLine(members: members, faction: $0, realm: realm) } ?? members
+            line: faction.map { Copy.guildTabHeadLine(members: members, faction: $0, realm: realm) } ?? members,
+            members: members,
+            realm: faction == nil ? nil : realm
         )
     }
 
@@ -333,14 +353,16 @@ struct GuildTabPresenter {
         let line = newest.map { waiting > 1 ? Copy.guildTabApplicantMore(first: $0, n: waiting - 1) : $0 }
         rows.append(OfficerShortcut(
             kind: .applications, title: Copy.guildTabApplications, line: line ?? Copy.guildTabNoApplications,
-            count: waiting > 0 ? Copy.guildTabWaiting(n: waiting) : nil
+            count: waiting > 0 ? Copy.guildTabWaiting(n: waiting) : nil,
+            button: waiting > 0 ? Copy.guildTabApplicationsButton(n: waiting) : nil
         ))
         if let setup = inputs.setup, !setup.finished {
             let todo = setup.steps.filter { $0.state == GuildTabPresenter.setupTodo }.map { Self.stepWord($0.key) }.compactMap(\.self)
             rows.append(OfficerShortcut(
                 kind: .setup, title: Copy.guildTabSetup,
                 line: todo.isEmpty ? nil : Self.sentence(Copy.guildTabSetupToGo(steps: RaidFlowPresenter.list(todo))),
-                count: Copy.guildTabSetupDone(done: setup.done, total: setup.total)
+                count: Copy.guildTabSetupDone(done: setup.done, total: setup.total),
+                button: Copy.guildTabSetupButton(n: setup.done, of: setup.total)
             ))
         }
         return rows

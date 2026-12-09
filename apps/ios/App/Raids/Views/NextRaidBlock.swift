@@ -11,6 +11,8 @@ struct NextRaidActions {
     var openReady: () -> Void = {}
     var previewMention: () -> Void = {}
     var openApplicants: () -> Void = {}
+    /// An officer's Discord mention of everyone unanswered, from the Guild tab's plate.
+    var ping: () -> Void = {}
 }
 
 /// The next raid on raid day (flows spec F1, round 5; mocks ios-home-raid-day, -late, -officer and

@@ -92,6 +92,20 @@ struct WhoLine: View {
     }
 }
 
+/// Change spec in the link gold, for a character whose raid spec can still change.
+struct SpecChangeLink: View {
+    let controller: SignupController
+    let key: String
+
+    static func shows(_ character: RaidViewerCharacter, controller: SignupController) -> Bool {
+        character.raidSpec != nil && controller.segmentsEnabled(character.characterKey)
+    }
+
+    var body: some View {
+        Button(Copy.specChange) { controller.changeSpec(key) }.buttonStyle(GoldLinkStyle()).font(ScaledType.meta)
+    }
+}
+
 /// One character's block on the sign-up card (spec F4.2 item 5).
 struct SignupBlockView: View {
     let controller: SignupController
@@ -99,7 +113,8 @@ struct SignupBlockView: View {
     var showsNote = true
     /// The raid page reserves the status line; the next raid card draws it only with text.
     var reservesStatus = true
-    /// False for the character the raid page's sticky bar answers for: the answer shows once.
+    /// False for the character the raid page's sticky bar answers for: the bar names them, holds
+    /// Change spec and the answer, so each shows once; the card keeps their note.
     var showsAnswer = true
     @FocusState private var noteFocused: Bool
 
@@ -107,13 +122,15 @@ struct SignupBlockView: View {
         let key = character.characterKey
         let block = controller.block(key)
         VStack(alignment: .leading, spacing: 8) {
-            WhoLine(
-                name: character.name, className: character.className,
-                specName: character.specName, specIcon: character.specIcon, role: character.role,
-                trailing: character.raidSpec != nil && controller.segmentsEnabled(key)
-                    ? AnyView(Button(Copy.specChange) { controller.changeSpec(key) }.buttonStyle(GoldLinkStyle()).font(ScaledType.meta))
-                    : nil
-            )
+            if showsAnswer {
+                WhoLine(
+                    name: character.name, className: character.className,
+                    specName: character.specName, specIcon: character.specIcon, role: character.role,
+                    trailing: SpecChangeLink.shows(character, controller: controller)
+                        ? AnyView(SpecChangeLink(controller: controller, key: key))
+                        : nil
+                )
+            }
             if character.verified {
                 if showsAnswer {
                     SegmentsView(characterName: character.name, block: block, enabled: controller.segmentsEnabled(key)) { state in

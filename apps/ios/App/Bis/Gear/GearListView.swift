@@ -25,7 +25,12 @@ struct GearListView: View {
         ScrollView {
             BandPage {
                 PageTitle(AppTab.gear.title) {
-                    Text(content.title).type(FSType.factLine).foregroundStyle(FSColor.ledgerMetalGilt)
+                    // The spec in gilt, then the band and the faction with its crest.
+                    VStack(alignment: .leading, spacing: FSSpace.space1) {
+                        Text(content.title).type(FSType.factLine).foregroundStyle(FSColor.ledgerMetalGilt)
+                        FactionFactsLine(before: [content.band].filter { !$0.isEmpty }, faction: content.faction.isEmpty ? nil : content.faction)
+                            .type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    }
                 }
                 .padding(.horizontal, FSSpace.space4)
                 .padding(.top, FSSpace.space2)
@@ -35,7 +40,9 @@ struct GearListView: View {
                 VStack(alignment: .leading, spacing: FSSpace.space2) {
                     Text(Copy.gearEverySlot).font(ScaledType.sectionTitle).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
                     PaperdollHeader(
-                        title: content.title, figure: content.figure, unit: content.unit, portrait: portrait,
+                        // The character's portrait, else the class's crest (never the seal on a character's gear).
+                        title: content.title, figure: content.figure, unit: content.unit,
+                        portrait: portrait ?? BrandImages.crest(content.classSlug),
                         slots: content.slots.map(paperdollSlot),
                         onSelect: { id in content.slots.first { $0.slot == id }?.pick.map { actions.openItem($0.item) } }
                     ) {
@@ -95,27 +102,26 @@ struct GearListView: View {
     }
 }
 
-/// The line that names the list, `60 raid · Alliance · 4 of 17 slots on the list · Change` (14/20).
-/// Gear's summary (ios-4): the ornate plate with the list's line and what the answer adds up to,
-/// the set's figure on the right, Change on the bronze button.
+/// Gear's summary (ios-4): the ornate plate with the class's ringed crest, how many slots match the
+/// list and what the upgrades add up to as two figures, the sync's age, Change on the bronze button.
 struct GearSummaryPlate: View {
     let content: GearContent
     let change: () -> Void
 
+    static let crest: CGFloat = 48
+    static let figureSize: CGFloat = 30
+
     var body: some View {
         PanelBlock(frame: .ornate, padding: EdgeInsets(top: 18, leading: 18, bottom: 16, trailing: 18)) {
-            HStack(alignment: .firstTextBaseline, spacing: FSSpace.space3) {
-                Text(content.facts).type(FSType.factLine).foregroundStyle(FSColor.ledgerInk1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if let figure = content.figure {
-                    Text("\(Text(figure).font(.custom(FSFont.title, size: 30, relativeTo: .title))) \(Text(content.unit).foregroundColor(FSColor.ledgerInk2))")
-                        .type(FSType.factLine).foregroundStyle(FSColor.ledgerInk1)
-                        .fixedSize()
-                }
+            HStack(alignment: .top, spacing: FSSpace.space4) {
+                ClassCrest(className: content.classSlug, size: Self.crest, flat: true)
+                if let matched = content.matched { figure(matched, tone: FSColor.ledgerInk1) }
+                if let gain = content.gain { figure(gain, tone: FSColor.kill) }
             }
-            if let summary = content.summary, !summary.line.isEmpty {
-                Text(summary.line).type(RowType.sub).foregroundStyle(summary.stale ? FSColor.ledgerWarn : FSColor.ledgerInk2)
-                    .padding(.top, FSSpace.space1)
+            if let synced = content.summary?.synced {
+                Text(synced).type(RowType.sub)
+                    .foregroundStyle(content.summary?.stale == true ? FSColor.ledgerWarn : FSColor.ledgerInk2)
+                    .padding(.top, FSSpace.space2)
             }
             Button(Copy.gearChange, action: change)
                 .buttonStyle(LedgerButtonStyle(.secondary, fullWidth: false))
@@ -123,6 +129,17 @@ struct GearSummaryPlate: View {
                 .padding(.top, FSSpace.space3)
         }
         .parityRegion(.controls)
+    }
+
+    private func figure(_ figure: GearFigure, tone: Color) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(figure.value).font(.custom(FSFont.title, size: Self.figureSize, relativeTo: .title)).foregroundStyle(tone)
+                .lineLimit(1).minimumScaleFactor(0.7)
+            Text(figure.label).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 

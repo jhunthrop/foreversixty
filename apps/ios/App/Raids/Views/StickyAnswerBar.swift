@@ -23,9 +23,14 @@ struct StickyAnswerBar: View {
         if let character = Self.character(facts: facts, currentKey: currentKey) {
             let key = character.characterKey
             VStack(alignment: .leading, spacing: FSSpace.space2) {
-                Text(Copy.raidTabAs(name: character.name, role: RaidRole.label(character.role)))
-                    .font(ScaledType.meta)
-                    .foregroundStyle(FSColor.ledgerInk2)
+                // Who the answer is for, by the spec they raid as, with Change spec: said once on the page.
+                HStack(alignment: .firstTextBaseline) {
+                    Text(HomeFlowPresenter.you(character, answered: true))
+                        .font(ScaledType.meta)
+                        .foregroundStyle(FSColor.ledgerInk2)
+                    Spacer(minLength: FSSpace.space2)
+                    if SpecChangeLink.shows(character, controller: controller) { SpecChangeLink(controller: controller, key: key) }
+                }
                 SegmentsView(characterName: character.name, block: controller.block(key), enabled: controller.segmentsEnabled(key)) { state in
                     Task { await controller.press(key, state) }
                 }

@@ -148,7 +148,6 @@ struct RaidGuildView: View {
                     .environment(\.answersOffline, content.offlineStamp != nil)
             }
             .parityRegion(RaidRootView.nextRaidRegion)
-            raidsOpen
             // G3: an officer's open items sit directly under the head, the officer's rows with them; then your job.
             needsYou
             officer
@@ -322,9 +321,10 @@ private struct CoverIcon: View {
     private var stem: String? { icon.flatMap { $0.isEmpty ? nil : $0 } }
 }
 
-/// The Raid tab's head (spec 4.2, owner 2026-11-09): one compact line, the zone's icon, the raid, its
-/// time and the pull, who the answer is for (E7); the four answers under it are the answer (AS5: no
-/// chip repeats it), with Late the minutes inline, the chosen one selected (F1).
+/// The Guild tab's next-raid plate (dark ledger ios-2), ornate on the cave: the zone in the display
+/// face, its date, invites and size; the countdown with who has signed; the role meters against the
+/// comp; the five answers' counts and the buffs; then the viewer's sign-up (who, the answers, under
+/// 60 when raids open) and for an officer the unanswered with Ping.
 struct RaidHeadView: View {
     let content: NextRaidContent
     /// The officers' notes, two lines under the head.
@@ -332,22 +332,17 @@ struct RaidHeadView: View {
     let actions: NextRaidActions
 
     static let notesLines = 2
-    /// How far the head's line may shrink to stay on one line.
-    static let lineScale: CGFloat = 0.8
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         LeadPanel {
             VStack(alignment: .leading, spacing: 0) {
-                Button(action: actions.openRaid) { line }.buttonStyle(RowPressStyle())
-                let meters = content.tally.compactMap(\.meter)
-                if !meters.isEmpty, meters.count == content.tally.count {
-                    FSTally(meters).padding(.top, FSSpace.space3)
-                } else if !content.tally.isEmpty {
-                    RaidTallyLine(roles: content.tally).padding(.top, FSSpace.space3)
-                }
+                Button(action: actions.openRaid) { head }.buttonStyle(RowPressStyle())
+                pull.padding(.top, FSSpace.space3)
+                roles.padding(.top, FSSpace.space3)
+                facts
                 GiltRule().padding(.top, FSSpace.space3)
-                RaidAnswerControl(content: content, actions: actions).padding(.top, FSSpace.space3)
+                signup.padding(.top, FSSpace.space3)
+                if content.unanswered > 0 { ping.padding(.top, FSSpace.space3) }
                 if let notes {
                     Text((try? AttributedString(markdown: notes)) ?? AttributedString(notes))
                         .type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
@@ -359,28 +354,78 @@ struct RaidHeadView: View {
         }
     }
 
-    private var headLineText: some View {
-        Text(content.headLine).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
-    }
-
-    private var line: some View {
-        HStack(spacing: FSSpace.space3) {
+    /// `Onyxia's Lair` over `Sat 19 Dec, 7:00 pm CST · Invites 6:45 pm · 40`.
+    private var head: some View {
+        HStack(alignment: .top, spacing: FSSpace.space3) {
             ZoneIcon(icon: content.icon)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(content.zone).type(FSType.item).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
-                // One line, as the mock holds it (shrinking a little); at the accessibility sizes it wraps,
-                // since the time carries meaning and never truncates (spec 3.2).
-                if typeSize.isAccessibilitySize {
-                    headLineText.fixedSize(horizontal: false, vertical: true)
-                } else {
-                    headLineText.lineLimit(1).minimumScaleFactor(Self.lineScale)
-                }
-                if let invites = content.invites { Text(invites).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
-                if let who = content.who { Text(who).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
+            VStack(alignment: .leading, spacing: FSSpace.space1) {
+                Text(content.zone).type(FSType.cardTitle).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
+                Text([content.headLine, content.invites].compactMap(\.self).joined(separator: RaidFlowPresenter.separator))
+                    .type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .contentShape(.rect)
+    }
+
+    /// The countdown, and beside it who has signed against the size.
+    private var pull: some View {
+        HStack(alignment: .lastTextBaseline, spacing: FSSpace.space4) {
+            CardClock(parts: content.clock, label: content.clockLabel)
+            if let signed = content.signed {
+                Text(signed).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    /// Against a target the gilt meters; without one the counts.
+    @ViewBuilder
+    private var roles: some View {
+        let meters = content.tally.compactMap(\.meter)
+        if !meters.isEmpty, meters.count == content.tally.count {
+            FSTally(meters)
+        } else if !content.tally.isEmpty {
+            RaidTallyLine(roles: content.tally)
+        }
+    }
+
+    private var facts: some View {
+        ForEach([content.answerTally, content.buffs].compactMap(\.self), id: \.self) { line in
+            Text(line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, FSSpace.space2)
+        }
+    }
+
+    /// The viewer's sign-up: who it is for, the answers, and under 60 when raids open.
+    private var signup: some View {
+        VStack(alignment: .leading, spacing: FSSpace.space2) {
+            if let you = content.you { Text(you).type(FSType.small).foregroundStyle(FSColor.ledgerInk1) }
+            RaidAnswerControl(content: content, actions: actions)
+            if let raidsOpen = content.raidsOpen {
+                Text(raidsOpen).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    .accessibilityIdentifier("guild-raids-open")
+            }
+        }
+    }
+
+    /// An officer's `14 not answered` with the one primary, Ping on Discord, and what the ping did.
+    private var ping: some View {
+        VStack(alignment: .leading, spacing: FSSpace.space2) {
+            HStack(spacing: FSSpace.space3) {
+                Text(Copy.raidTabCountNotAnswered(n: content.unanswered)).type(FSType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Button(Copy.homeOfficerPreview, action: actions.ping)
+                    .buttonStyle(LedgerButtonStyle(.primary, height: FSTarget.min, fullWidth: false, padX: 14))
+                    .disabled(content.pinging)
+                    .accessibilityIdentifier("guild-ping")
+            }
+            if let status = content.pingStatus {
+                Text(status).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
+            }
+        }
     }
 }
 

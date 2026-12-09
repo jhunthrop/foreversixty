@@ -93,6 +93,22 @@ struct NextRaidContent: Equatable {
     let tally: [RoleLineContent]
     let ready: HomeLine?
     let officer: OfficerContent?
+    /// `24 of 40 signed up` beside the countdown.
+    var signed: String?
+    /// The viewer's character and answer state, always named on the Guild tab's plate:
+    /// `As Gorvash, Fury` once answered, `You have not answered, as Gorvash, Fury` before.
+    var you: String?
+    /// The five answers' counts in the answers' order: `Going 23 · Late 1 · Bench 1 · Maybe 2 · Can't 4`.
+    var answerTally: String?
+    /// `Buffs and utility 7 of 9`, from the raid's composition.
+    var buffs: String?
+    /// An officer's unanswered count, for the plate's Ping; 0 for everyone else.
+    var unanswered = 0
+    /// What the plate's last Ping did, or why it did not.
+    var pingStatus: String?
+    var pinging = false
+    /// Under 60: `Raids open at 60 · you're 58`, folded into the sign-up state.
+    var raidsOpen: String?
 }
 
 /// The officer's open items (F3): the unanswered with the short role named, the applicants.

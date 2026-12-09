@@ -47,23 +47,25 @@ final class NotAnsweredModel {
     func mention(role: String?) async -> Bool {
         mentioning = true
         defer { mentioning = false }
+        let outcome = await Self.mention(ping, guild: guild, raid: raidID, role: role)
+        mentionStatus = outcome.status
+        return outcome.noBot
+    }
+
+    /// One mention and what it did, for this screen and the Guild tab's plate: the sentence to show,
+    /// and whether the guild has no Discord bot (the screen then opens the raid's page to connect it).
+    static func mention(_ ping: any RaidPingService, guild: Int64, raid: Int64, role: String?) async -> (status: String, noBot: Bool) {
         do {
-            mentionStatus = Self.status(try await ping.ping(guild: guild, raid: raidID, role: role), role: role)
-            return false
+            return (status(try await ping.ping(guild: guild, raid: raid, role: role), role: role), false)
         } catch {
             if case let .server(_, body, _) = error {
                 switch body.code {
-                case Self.noBot:
-                    mentionStatus = Copy.raidNaNoBot
-                    return true
-                case Self.throttled:
-                    mentionStatus = Copy.raidNaThrottled
-                    return false
+                case noBot: return (Copy.raidNaNoBot, true)
+                case throttled: return (Copy.raidNaThrottled, false)
                 default: break
                 }
             }
-            mentionStatus = SignupRefusal.sentence(for: error)
-            return false
+            return (SignupRefusal.sentence(for: error), false)
         }
     }
 

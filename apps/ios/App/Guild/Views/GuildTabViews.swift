@@ -28,11 +28,15 @@ struct GuildHeadBlock: View {
             HStack(alignment: .center, spacing: FSSpace.space3) {
                 GuildCrestMark(url: head.crestURL, faction: head.faction, size: Self.crest)
                 PageTitle(head.name) {
-                    Text(head.line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    FactionFactsLine(before: [head.members], faction: head.faction, after: head.realm.map { [$0] } ?? [])
+                        .type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
+            if let spread {
+                Text(spread.line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    .accessibilityIdentifier("guild-spread")
+            }
             if !officer.isEmpty { OfficerButtons(rows: officer, open: open) }
-            if let spread { PanelBlock { SpreadFigures(spread: spread) } }
         }
         .parityRegion(.section(Copy.tabGuild))
     }
@@ -53,43 +57,11 @@ struct OfficerButtons: View {
 
     private var buttons: some View {
         ForEach(rows) { row in
-            Button(row.count.map { "\(row.title) · \($0)" } ?? row.title) { open(row.kind) }
+            Button(row.label) { open(row.kind) }
                 .buttonStyle(LedgerButtonStyle(.secondary, height: FSTarget.min, padX: 14))
                 .lineLimit(1)
                 .accessibilityIdentifier("guild-officer-\(row.kind.rawValue)")
         }
-    }
-}
-
-/// `31 at 60 · 4 55 to 59 · 36 you`: the guild's level spread, your own level in gold.
-private struct SpreadFigures: View {
-    let spread: GuildSpread
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        // At the accessibility sizes the three figures stack, so no label wraps.
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: FSSpace.space2))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
-        layout {
-            figure(String(spread.atCap), Copy.guildTabAtCap(level: GuildTabPresenter.maxLevel), FSColor.ledgerInk1)
-            figure(
-                String(spread.close),
-                Copy.guildTabCloseRange(from: GuildTabPresenter.closeFrom, to: GuildTabPresenter.maxLevel - 1),
-                FSColor.ledgerInk1
-            )
-            figure(String(spread.third), spread.thirdLabel, spread.own ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
-        }
-        .padding(.vertical, FSSpace.space2)
-        .accessibilityElement(children: .combine)
-    }
-
-    private func figure(_ value: String, _ label: String, _ color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(value).type(FSType.itemLg).monospacedDigit().foregroundStyle(color)
-            Text(label).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

@@ -56,7 +56,7 @@ enum GearTestData {
         summary: GearSummary(figures: "+47.5 DPS from 12 upgrades", synced: "synced 2 h ago"),
         tonight: [
             place("Blackrock Spire", "Blackcrow · Shadow Hunter Vosh’gajin, 8%", "inv_weapon_crossbow_04", 3, "1 upgrade · +1.9 DPS"),
-            place("Blacksmithing", "Lionheart Helm, Ironwood Blade · ask a blacksmith", "inv_helmet_36", 4, "2 upgrades · +20.4 DPS"),
+            place("Blacksmithing", "Lionheart Helm, Ironwood Blade", "inv_helmet_36", 4, "2 upgrades · +20.4 DPS"),
             place("Stormpike Guard", "Don Julio’s Band, needs revered", "inv_jewelry_ring_35", 4, "1 upgrade · +6.8 DPS"),
         ],
         slots: slots
@@ -274,7 +274,7 @@ struct GearLogicTests {
         let words = places.tonight.map { GearPresenter.placeSub($0, names: $0.entries.map(\.name).joined(separator: ", ")) }
         #expect(words == [
             "Blackcrow · Shadow Hunter Vosh'gajin, 8%",
-            "Lionheart Helm, Ironwood Blade · ask a blacksmith",
+            "Lionheart Helm, Ironwood Blade",
             "Don Julio's Band, needs exalted",
         ])
     }

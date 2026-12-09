@@ -103,7 +103,7 @@ public extension View {
     /// A tab root's scroll over the ledger tab bar: the end of the page clears it by one step of space.
     func tabRootScroll() -> some View {
         scrollEdgeEffectStyle(.hard, for: .bottom)
-            .contentMargins(.bottom, FSSpace.space6, for: .scrollContent)
+            .contentMargins(.bottom, FSSpace.space6 + LedgerTabBarMetrics.clearance, for: .scrollContent)
     }
 }
 
@@ -306,7 +306,10 @@ public struct PanelRow<Lead: View, Trail: View>: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(title).type(FSType.item).foregroundStyle(titleColor)
                     if let sub { sub.type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
-                    if let meta { Text(meta).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
+                    // The row's time, smaller and dimmer than the body, so it never reads as the body's last word.
+                    if let meta {
+                        Text(meta).type(FSType.small).foregroundStyle(FSColor.ledgerInk3).padding(.top, FSSpace.space1)
+                    }
                     // At the accessibility sizes the figure goes under the text, so the title keeps
                     // its words whole (round 5: `203.6 DPS` broke `Brakka` at ax5).
                     if typeSize.isAccessibilitySize, let value { valueText(value) }

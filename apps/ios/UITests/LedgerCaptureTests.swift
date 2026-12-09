@@ -26,8 +26,12 @@ final class LedgerCaptureTests: XCTestCase {
         try XCUIScreen.main.screenshot().pngRepresentation.write(to: Self.out.appending(path: "\(name).png"))
     }
 
+    /// One fixture set for every capture: the officer's raid and badge (same guild, faction and raid on
+    /// Home, Guild, the raid page and the push) at one clock, the evening before the raid week's pull.
+    private static let fixtures = ["-FSRaidFixture", "officer", "-FSNow", "2026-12-17T22:30:00Z"]
+
     private func capture(tab: String, as name: String, extra: [String] = []) throws {
-        _ = CaptureLaunch.signedIn(tab: tab, extra: extra)
+        _ = CaptureLaunch.signedIn(tab: tab, extra: Self.fixtures + extra)
         sleep(Self.settles)
         try save(name)
     }
@@ -43,7 +47,7 @@ final class LedgerCaptureTests: XCTestCase {
     func testActivity() throws { try capture(tab: "activity", as: "ios-5-activity") }
 
     func testDrawer() throws {
-        let app = CaptureLaunch.signedIn(tab: "home")
+        let app = CaptureLaunch.signedIn(tab: "home", extra: Self.fixtures)
         sleep(Self.settles)
         CaptureLaunch.openMenu(app)
         sleep(1)

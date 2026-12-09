@@ -35,6 +35,11 @@ enum ActivityBody {
         }
     }
 
+    /// The quality of the item the row names (its first item segment); nil for a row about no item.
+    static func itemQuality(_ row: ActivityRow) -> Int? {
+        row.segments?.first { $0.style == itemStyle }?.quality
+    }
+
     /// The row's figure (sim DPS, the guild ladder's), shown once and worded as the other figures
     /// (row 11), in the house format (apps/shared/formats.json: grouped and whole from 100): `204 DPS`.
     static func figure(_ row: ActivityRow) -> String? {

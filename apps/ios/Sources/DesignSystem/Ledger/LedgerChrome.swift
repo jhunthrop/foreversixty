@@ -23,6 +23,16 @@ public struct LedgerTab<Value: Hashable>: Identifiable {
     }
 }
 
+/// The tab bar's measures the screens above it read.
+public enum LedgerTabBarMetrics {
+    /// The torn top edge's room over the bar.
+    public static let tearAllowance: CGFloat = 12
+    /// How far the selected tab's ribbon stands above the tear.
+    public static let ribbonRise: CGFloat = 2
+    /// What a tab root's scroll keeps clear at its foot, so the tear and the ribbon never sit on a heading.
+    public static var clearance: CGFloat { tearAllowance + ribbonRise }
+}
+
 /// The tab bar (ios-1..5): leather with the torn top edge; glyphs in `inkIcon` at rest, labels in
 /// `ink2`; the selected tab on the oxblood bookmark ribbon with `ribbonInk`; counts on oxblood.
 public struct LedgerTabBar<Value: Hashable>: View {
@@ -30,7 +40,7 @@ public struct LedgerTabBar<Value: Hashable>: View {
     @Binding private var selection: Value
 
     static var height: CGFloat { 62 }
-    static var tearAllowance: CGFloat { 12 }
+    static var tearAllowance: CGFloat { LedgerTabBarMetrics.tearAllowance }
 
     public init(tabs: [LedgerTab<Value>], selection: Binding<Value>) {
         self.tabs = tabs
@@ -74,7 +84,7 @@ public struct LedgerTabBar<Value: Hashable>: View {
             .padding(.top, 6)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(alignment: .top) {
-                if on { TabRibbon().frame(width: 56, height: 58).offset(y: -Self.tearAllowance - 2) }
+                if on { TabRibbon().frame(width: 56, height: 58).offset(y: -Self.tearAllowance - LedgerTabBarMetrics.ribbonRise) }
             }
             .contentShape(.rect)
         }

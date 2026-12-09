@@ -143,6 +143,9 @@ struct RaidsTab: View {
     @State private var answers: RaidAnswerModel
     @State private var rosterStore: RosterStore?
     @State private var iconBuild: String?
+    /// What the plate's last Ping did, and a ping in flight.
+    @State private var pingStatus: String?
+    @State private var pinging = false
     @Environment(\.openURL) private var openURL
 
     init(
@@ -200,7 +203,21 @@ struct RaidsTab: View {
 
     private var rootContent: RaidRootContent {
         if session?.phase.isSignedIn == false { return .signedOut }
-        return composer.content(model.state, extras: loader.extras)
+        let content = composer.content(model.state, extras: loader.extras)
+        guard case var .guild(guild) = content else { return content }
+        guild.next?.pingStatus = pingStatus
+        guild.next?.pinging = pinging
+        return .guild(guild)
+    }
+
+    /// The plate's Ping: everyone unanswered, through the officer's Discord mention.
+    private func ping() {
+        guard let guild = content?.head.id, let raid = currentRaid, !pinging else { return }
+        pinging = true
+        Task {
+            pingStatus = await NotAnsweredModel.mention(dependencies.ping, guild: guild, raid: raid.id, role: nil).status
+            pinging = false
+        }
     }
 
     private func reload() async {
@@ -244,7 +261,8 @@ struct RaidsTab: View {
                 openApplicants: {
                     guard let guild = content?.head.id, let first = loader.extras.applicants.first else { return }
                     router.path.append(.applicant(guild: guild, application: first.id))
-                }
+                },
+                ping: ping
             ),
             openPage: openPage,
             openRoster: { keys in
@@ -336,7 +354,8 @@ struct RaidsTab: View {
                 guildName: content?.head.name ?? "", guildURL: content?.head.webURL,
                 openNight: { router.path.append(.night(raid: $0)) },
                 back: { router.path.removeAll() },
-                scrollToRoster: roster
+                scrollToRoster: roster,
+                openUnanswered: { router.path.append(.notAnswered(guild: guild, raid: raid)) }
             )
         case let .night(raid):
             RaidNightPageScreen(

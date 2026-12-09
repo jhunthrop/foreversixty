@@ -213,11 +213,44 @@ struct HomeFlowPresenter {
         )
         content.headLine = headLine(to: raid.startsAt, zone: zone, when: time)
         content.who = named.map { Copy.raidTabAs(name: $0.name, role: role) }
+        content.signed = RaidPushPlateView.signedLine(raid)
+        content.you = viewer.map { Self.you($0, answered: selected != nil) }
+        content.answerTally = Self.answerTally(raid.counts)
+        content.buffs = Self.buffs(raid.composition?.buffs ?? [])
         content.lateMinutes = minutes
         content.status = inputs.answering.line
         content.busy = inputs.answering.busy
         content.answersEnabled = !inputs.answering.offline
         return content
+    }
+
+    /// The viewer named with the spec they raid as: `As Gorvash, Fury`, or before an answer
+    /// `You have not answered, as Gorvash, Fury`.
+    static func you(_ viewer: RaidViewerCharacter, answered: Bool) -> String {
+        let spec = viewer.specName ?? RaidRole.label(viewer.role)
+        return answered ? Copy.raidTabAs(name: viewer.name, role: spec) : Copy.homeRaidNotAnswered(name: viewer.name, role: spec)
+    }
+
+    /// The five answers with their counts, a count the raid leaves out left out.
+    static func answerTally(_ counts: RaidCounts) -> String? {
+        let parts = SignupState.allCases.compactMap { state -> String? in
+            let n: Int? = switch state {
+            case .signedIn: counts.signedIn
+            case .late: counts.late
+            case .bench: counts.bench
+            case .maybe: counts.maybe
+            case .out: counts.signedOut
+            }
+            return n.map { "\(state.label) \($0)" }
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: partSeparator)
+    }
+
+    /// `Buffs and utility 7 of 9`: the buffs someone signed brings, of those the raid tracks.
+    static func buffs(_ buffs: [RaidBuff]) -> String? {
+        guard !buffs.isEmpty else { return nil }
+        let present = buffs.filter(\.present).count
+        return "\(Copy.raidsCompBuffs) \(Copy.raidTabOfWant(have: present, want: buffs.count))"
     }
 
     /// `In`, or `Late · 30 min` when a Late answer said how late (F1).
