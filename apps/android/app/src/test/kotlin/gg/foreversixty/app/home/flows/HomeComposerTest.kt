@@ -89,6 +89,13 @@ class HomeComposerTest {
         assertEquals("Head · Onyxia's Lair · 4%", one.rows.single().source)
     }
 
+    @Test fun `the next raid leads under the head, the other blocks keep the sections' order (board android-1, iOS raidFirst)`() {
+        val card = HomeFixtures.raid()
+        val sections = listOf(HomeSection("upgrades", limit = 3), HomeSection("next_raid"), HomeSection("guild_cta"))
+        val blocks = composer.blocks(inputs(sections, card))
+        assertEquals(listOf(HomeBlock.NextRaidLine::class, HomeBlock.Upgrades::class, HomeBlock.FindGuild::class), blocks.map { it::class })
+    }
+
     @Test fun `the raid day card leaves the Best run line out`() {
         val card = HomeFixtures.raid()
         val blocks = composer.blocks(inputs(listOf(HomeSection("next_raid", style = "card"), HomeSection("upgrades", limit = 3)), card))

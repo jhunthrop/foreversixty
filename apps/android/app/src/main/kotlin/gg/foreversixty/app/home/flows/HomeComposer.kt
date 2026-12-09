@@ -57,7 +57,7 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
     fun blocks(inputs: HomeInputs): List<HomeBlock> {
         val sections = inputs.sections.ifEmpty { DEFAULT }
         val hasCard = sections.any { it.type == NEXT_RAID && it.style == CARD } && inputs.raidCard != null
-        return sections.mapNotNull { section ->
+        return raidFirst(sections.mapNotNull { section ->
             when (section.type) {
                 UPGRADES -> upgrades(inputs, section.limit ?: LIMIT, bestRun = !hasCard)
                 NEXT_RAID -> inputs.raidCard?.let { if (section.style == CARD) HomeBlock.NextRaidCard(it) else HomeBlock.NextRaidLine(it) }
@@ -70,7 +70,13 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
                 NOTICE -> section.text?.let { HomeBlock.Notice(it, section.href) }
                 else -> null
             }
-        }
+        })
+    }
+
+    /** The board's order (dark ledger android-1, iOS `raidFirst`): the next raid leads, the rest keep the sections' order. */
+    private fun raidFirst(blocks: List<HomeBlock>): List<HomeBlock> {
+        val (raid, rest) = blocks.partition { it is HomeBlock.NextRaidCard || it is HomeBlock.NextRaidLine || it is HomeBlock.RaidLive }
+        return raid + rest
     }
 
     private fun upgrades(inputs: HomeInputs, limit: Int, bestRun: Boolean): HomeBlock? {
