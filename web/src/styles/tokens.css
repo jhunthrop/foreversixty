@@ -298,6 +298,9 @@
   --shadow-selected-bar: inset 3px 0 0 #9e2a1e, inset 4px 0 0 rgb(224 83 60 / .7);
   --shadow-selected-underline: inset 0 -3px 0 #e0533c;
   --color-trough: #110a05;
+  /* The BiS What to stack share bar's fill (book spec 4.3). */
+  --color-share: #b8924a;
+  --shadow-share: inset 0 1px 0 rgb(255 255 255 / .22);
   --shadow-trough: inset 0 1px 2px rgb(0 0 0 / .85), 0 1px 0 rgb(255 226 180 / .16);
   --color-focus: #ffec71;
   --color-focus-ink: #24180e;

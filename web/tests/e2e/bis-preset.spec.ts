@@ -4,7 +4,7 @@
 // the file rather than pinned.
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/test';
-import { hitCapText, readBisFile, tankFigureTexts, tankMetrics } from './support/bis-file';
+import { hitCapFigures, readBisFile, tankFigureTexts, tankMetrics } from './support/bis-file';
 import { openBis as open, chooseControl } from './support/bis-page';
 
 const SPEC = 'warrior-protection';
@@ -55,7 +55,14 @@ test('the legacy ?preset=bare#band link still opens on the bare 60', async ({ pa
   await expect(answer(page)).toContainText(BARE_FIGURE);
 });
 
-test('the hit-to-cap line follows the preset, white clause only when published', async ({ page }) => {
+async function expectHitCap(page: Page, hit: Parameters<typeof hitCapFigures>[0]): Promise<void> {
+  const figures = hitCapFigures(hit);
+  const caps = page.getByTestId('bis-hit-cap');
+  await expect(caps.locator('dt')).toHaveText(figures.labels);
+  await expect(caps.locator('dd')).toHaveText(figures.values);
+}
+
+test('Hit to cap follows the preset, white swings only when published', async ({ page }) => {
   const retribution = (preset: 'raid' | 'bare') =>
     readBisFile('paladin-retribution').bands.find((b) => b.band === 60 && (b.preset ?? 'bare') === preset)!;
   const fury = readBisFile('warrior-fury').bands.find((b) => b.band === 60 && b.preset === 'raid')!;
@@ -63,15 +70,15 @@ test('the hit-to-cap line follows the preset, white clause only when published',
   expect(fury.hit_to_cap?.white).toBeDefined();
 
   await open(page, '/bis/paladin/retribution?band=60');
-  const line = page.getByTestId('bis-hit-cap');
-  await expect(line).toHaveText(hitCapText(retribution('raid').hit_to_cap!));
-  await expect(line).toHaveAttribute('title', /full weight until the cap and nothing past it/);
-  await expect(line).toHaveAttribute('title', /\d+ hit rating and \d+ crit rating are 1%/);
+  const caps = page.getByTestId('bis-hit-cap');
+  await expectHitCap(page, retribution('raid').hit_to_cap!);
+  await expect(caps).toHaveAttribute('title', /full weight until the cap and nothing past it/);
+  await expect(caps).toHaveAttribute('title', /\d+ hit rating and \d+ crit rating are 1%/);
   await chooseControl(page, 'preset', 'bare');
-  await expect(line).toHaveText(hitCapText(retribution('bare').hit_to_cap!));
+  await expectHitCap(page, retribution('bare').hit_to_cap!);
 
   await open(page, '/bis/warrior/fury?band=60');
-  await expect(page.getByTestId('bis-hit-cap')).toHaveText(hitCapText(fury.hit_to_cap!));
+  await expectHitCap(page, fury.hit_to_cap!);
 });
 
 test('a band without the key shows no hit-to-cap line and keeps the weights in place', async ({ page }) => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import activeBuild from '../../data/active-build.json';
 import { loadTalentFile } from '../guides/build-tree';
 import { indexTalents } from '../planner/rules';
-import { stackView } from './frame-view';
+import { stackRows } from './stack-view';
 import { loadBisFile } from './load';
 import { buildBisPageData } from './page-data';
 import { setFigureFor } from './source-choice';
@@ -25,10 +25,10 @@ function survivalModels() {
 /** Every number a model's view would print: the set figure, weights, runner-up deltas. */
 function printedNumbers(model: ReturnType<typeof numberlessModel>): string[] {
   const figure = setFigureFor(model, [], 0)?.value;
-  const stack = stackView(model);
+  const stack = stackRows(model.weights.rows);
   return [
     ...(figure === undefined ? [] : [figure]),
-    ...stack.rows.map((row) => String(row.scaleFactor)),
+    ...stack.map((row) => row.value),
     ...model.weights.rows.map((row) => String(row.scaleFactor)),
     ...model.rows
       .flatMap((row) => [...row.alts, ...(row.ranking ?? [])].filter((alt) => alt.delta !== 0))

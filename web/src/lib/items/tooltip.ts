@@ -47,7 +47,7 @@ export interface ItemTooltipModel {
    *  the same way the client's own tooltip omits it. */
   armor: number | null;
   weapon: WeaponLine | null;
-  /** "+18 Strength", "+14 Crit", … in STAT_KEYS' own order (armor excluded -- it has its
+  /** "+18 Strength", "+14 Critical Strike Rating", … in STAT_KEYS' own order (armor excluded -- it has its
    *  own row above). Only the stats the item actually carries. */
   stats: string[];
   /** The weapon's on-hit/on-use/on-equip line the data pipeline already renders as prose
@@ -225,9 +225,13 @@ const EQUIP_STAT_LINES: Partial<Record<StatKey, (value: number) => string>> = {
   block_value: (value) => `Equip: Increases the block value of your shield by ${value}.`,
 };
 
-/** The client's casing for a white stat line ("+10 Shadow Resistance"); the site's own labels
+/** The client's words for a white stat line ("+10 Shadow Resistance", "+20 Hit Rating"); the site's own labels
  *  (STAT_LABELS) are sentence case for its panels. */
 const CLIENT_STAT_LABELS: Partial<Record<StatKey, string>> = {
+  // Forever's gear carries ratings, and the client names them (ITEM_MOD_CRIT_RATING_SHORT,
+  // ITEM_MOD_HIT_RATING_SHORT; the addon reads the same globals): "+28 Critical Strike Rating".
+  crit: 'Critical Strike Rating',
+  hit: 'Hit Rating',
   fire_res: 'Fire Resistance',
   frost_res: 'Frost Resistance',
   nature_res: 'Nature Resistance',

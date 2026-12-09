@@ -15,9 +15,16 @@ const unpriced = (candidate: BisCandidate): BisCandidate => ({ id: candidate.id,
 
 /** The model without a number: no set figure, no weights, no runner-up or tournament deltas. */
 export function numberlessModel(model: BisBandModel): BisBandModel {
-  const { figure: _figure, error: _error, filtered: _filtered, ...answer } = model.answer;
+  const {
+    figure: _figure,
+    error: _error,
+    filtered: _filtered,
+    dungeonsOnly: _dungeonsOnly,
+    ...answer
+  } = model.answer;
+  const { raceNotes: _raceNotes, ...rest } = model;
   return {
-    ...model,
+    ...rest,
     answer,
     weights: { rows: [], note: '' },
     rows: model.rows.map((row) => ({

@@ -199,9 +199,22 @@ export function hasteCaptionFor(
   if (hasteRow === undefined) return undefined;
   const reading = readingOf(hasteRow);
   if (reading !== 'value') return bisCopy.weightsPerPercentReading('Haste', reading);
+  const factor = hasteFactorFor(weights, publishedHasteScaleFactor, byStat);
+  if (factor === undefined) return undefined;
+  return bisCopy.weightsHasteCaption(factor, !hasteOnItems);
+}
+
+/** Haste's scale factor per 1%, on the table's own 1.00 (the BiS What to stack footer turns it into
+ *  DPS); undefined when the spec has no haste stat or its weight is not a measured value. */
+export function hasteFactorFor(
+  weights: readonly BisStatWeight[],
+  publishedHasteScaleFactor: number | null,
+  byStat: ReadonlyMap<string, ScaleFactors>,
+): number | undefined {
+  const hasteRow = weights.find((w) => isHasteStat(w.stat));
+  if (hasteRow === undefined || readingOf(hasteRow) !== 'value') return undefined;
   const scaleFactor = publishedHasteScaleFactor ?? byStat.get(hasteRow.stat)?.scaleFactor;
-  if (scaleFactor === undefined) return undefined;
-  return bisCopy.weightsHasteCaption(scaleFactor / perPointDivisor(weights, byStat), !hasteOnItems);
+  return scaleFactor === undefined ? undefined : scaleFactor / perPointDivisor(weights, byStat);
 }
 
 export function perPointUnitFor(unit: SlotScoreUnit): string {
@@ -222,6 +235,8 @@ export interface ScaleView {
    *  significant per-point stat could anchor the table. */
   noteLine: string;
   hasteCaption: string | undefined;
+  /** Haste per 1% on the table's 1.00 (`hasteFactorFor`). */
+  hasteFactor?: number;
 }
 
 /** A table with nothing measured: no rows, the unmeasured line, no haste caption. */
@@ -253,6 +268,8 @@ export function scaleViewFor(input: ScaleViewInput): ScaleView {
   const rows = buildScaleRows(input.weights, input.spec, byStat, perPointUnitFor(input.unit));
   // The note names the top per-point row the table normalizes to (never a per-1% stat).
   const topRow = rows.find((row) => row.reading === 'value');
+  const hasteFactor =
+    anchorStat === '' ? undefined : hasteFactorFor(input.weights, input.publishedHasteScaleFactor, byStat);
   const captions = [
     hasteCaptionFor(input.weights, input.publishedHasteScaleFactor, byStat, input.hasteOnItems),
     ...perPercentCaptionsFor(input.weights, byStat, input.spec),
@@ -264,5 +281,6 @@ export function scaleViewFor(input: ScaleViewInput): ScaleView {
         ? bisCopy.weightsUnmeasuredLine
         : scaleNoteFor(statLabelForSpec(topRow.stat, input.spec), input.unit),
     hasteCaption: captions.length === 0 ? undefined : captions.join('. '),
+    ...(hasteFactor === undefined ? {} : { hasteFactor }),
   };
 }

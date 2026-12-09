@@ -9,6 +9,7 @@
 
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { KIND_CHIP_CLASS } from '../../lib/ui/primitives';
 
   const BOXED = 'rounded-field h-[22px] border px-2 tracking-[.01em]';
   const TONES: Readonly<Record<TagTone, string>> = {
@@ -20,7 +21,7 @@
     warn: `${BOXED} text-warn border-warn/40 bg-warn/12`,
     // The viewer's own row ("Yours", "You"): the selected state's accent edge and tint, white ink.
     yours: `${BOXED} text-strong border-selected-mark bg-selected`,
-    kind: 'text-muted bg-chip shadow-chip rounded-[2px] h-[18px] px-[6px] leading-[18px]',
+    kind: KIND_CHIP_CLASS,
   };
 
   let {

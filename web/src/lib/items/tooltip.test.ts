@@ -83,7 +83,7 @@ describe('itemTooltipModel', () => {
       NO_SOURCES,
     );
     // STAT_KEYS order: strength, agility, stamina, ..., crit, hit, ...
-    expect(model.stats).toEqual(['+18 Strength', '+20 Stamina', '+14 Crit']);
+    expect(model.stats).toEqual(['+18 Strength', '+20 Stamina', '+14 Critical Strike Rating']);
   });
 
   it('renders school spell damage and spell penetration (Elemental Mage Staff)', () => {
@@ -507,7 +507,7 @@ describe('statLines sign', () => {
 
   it('keeps a rating stat flat when the row marks no percent', () => {
     expect(itemTooltipModel(item({ stats: { hit: 20 }, percent_stats: {} }), NO_SOURCES).stats).toEqual([
-      '+20 Hit',
+      '+20 Hit Rating',
     ]);
   });
 
@@ -518,7 +518,7 @@ describe('statLines sign', () => {
     expect(itemTooltipModel(gauntlets, NO_SOURCES).stats).toEqual([
       '+14 Agility',
       '+10 Stamina',
-      '+10 Hit',
+      '+10 Hit Rating',
       '+20 Expertise',
     ]);
   });
@@ -578,7 +578,7 @@ describe('statLines sign', () => {
       loot: { sources: [], quests: {} },
       sets: [],
     });
-    expect(model.stats).toContain('+14 Crit');
+    expect(model.stats).toContain('+14 Critical Strike Rating');
     expect(model.stats).toContain('-15 Parry');
   });
 });

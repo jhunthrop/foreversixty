@@ -8,7 +8,7 @@ import type { DollCell, DollFlag, DollNote } from '../ui/paperdoll';
 import type { GainFigure, ItemRef } from '../ui/primitives';
 import { signedFigure } from '../ui/primitives';
 import { gearCopy } from '../gear/copy';
-import type { BisBandModel, BisCandidate, BisItem, BisRowModel, GainUnit } from './page-model';
+import type { BisBandModel, BisCandidate, BisItem, BisRowModel, BisSourceInfo, GainUnit } from './page-model';
 import { bisCopy } from './copy';
 import { filterKindOfSource, filteredBand, pickKinds, type FilteredPick } from './source-filter';
 import type { BisByKindEntry, SourceFilterKind } from './types';
@@ -528,6 +528,24 @@ const KIND_TITLE: Readonly<Record<string, string>> = {
   other: 'Other',
 };
 
+/** A source's Where to go group: its kind, and the place it is grouped by (an instance, a
+ *  profession, a reputation) for the kinds a place names. */
+function whereGroupOf(info: Pick<BisSourceInfo, 'kind' | 'place'> | undefined): {
+  kind: string;
+  place?: string;
+} {
+  const kind = GROUP_KIND[info?.kind ?? ''] ?? 'other';
+  const placed = kind === 'dungeon' || kind === 'raid' || kind === 'crafted' || kind === 'rep';
+  return placed && info?.place !== undefined ? { kind, place: info.place } : { kind };
+}
+
+/** The key of a source's Where to go group ("dungeon:Blackrock Spire", "quest"); the itinerary's
+ *  stop anchors are made from it (frame-view.ts `stopAnchor`). */
+export function whereGroupKey(info: Pick<BisSourceInfo, 'kind' | 'place'> | undefined): string {
+  const { kind, place } = whereGroupOf(info);
+  return place === undefined ? kind : `${kind}:${place}`;
+}
+
 /** The cells grouped by where to go: instances by pieces (most first), then crafted, reputation,
  *  quest, vendor, world drops and PvP. Empty slots are left out. */
 export function whereGroups(model: BisBandModel, cells: readonly DollCell[]): WhereGroup[] {
@@ -536,10 +554,8 @@ export function whereGroups(model: BisBandModel, cells: readonly DollCell[]): Wh
   for (const cell of cells) {
     if (cell.item === null) continue;
     const info = rows.get(cell.slot)?.sources[cell.item.id];
-    const kind = GROUP_KIND[info?.kind ?? ''] ?? 'other';
-    const place =
-      kind === 'dungeon' || kind === 'raid' || kind === 'crafted' || kind === 'rep' ? info?.place : undefined;
-    const key = place === undefined ? kind : `${kind}:${place}`;
+    const { kind, place } = whereGroupOf(info);
+    const key = whereGroupKey(info);
     const title =
       place === undefined
         ? (KIND_TITLE[kind] ?? 'Other')

@@ -1,18 +1,13 @@
 // web/src/lib/bis/frame-view.ts
 // The paperdoll-led BiS page's own views (design/specs/2026-11-09-directions.md, Paperdoll and
-// Best in slot): beside the frame, What to stack (the top weights and what 1.00 is worth) and
-// Where to go (the stops and how many pieces each gives); below it, the itinerary (each stop's
+// Best in slot): below the frame, the itinerary (each stop's
 // pieces, each row saying only what its heading does not). Everything reads the band's model and
 // the doll's cells, so the frame, the side and the itinerary never disagree.
 import type { DollCell } from '../ui/paperdoll';
 import type { GainFigure } from '../ui/primitives';
 import { gearCopy } from '../gear/copy';
 import type { BisBandModel } from './page-model';
-import type { ScaleRow } from './scale-view';
 import { whereGroups } from './doll-view';
-
-/** What to stack lists this many stats; the sim's weights page has them all. */
-export const STACK_ROWS = 4;
 
 /** The source line's separator (doll-view's lines read "Skum · Wailing Caverns (15-24) · 50%"). */
 const SEP = ' · ';
@@ -20,23 +15,6 @@ const SEP = ' · ';
 const PLACE_RANGE = /^(.*) \((\d+)-(\d+)\)$/;
 /** "Leatherworking (skill 300)": a name and its worded note (never a level, "Molten Core (60)"). */
 const NAME_NOTE = /^(.*) \(([a-z][^()]*)\)$/;
-
-export interface StackView {
-  rows: readonly ScaleRow[];
-  /** "1.00 = 0.316 DPS": the stack's first row names the stat 1.00 is. */
-  unitLine?: string;
-}
-
-/** The band's significant weights, loudest first, and what 1.00 is worth. */
-export function stackView(model: BisBandModel): StackView {
-  const rows = model.weights.rows.filter((row) => row.significant).slice(0, STACK_ROWS);
-  const lead = rows[0];
-  if (lead?.dpsPerPoint === undefined) return { rows };
-  return {
-    rows,
-    unitLine: `${lead.scaleFactor.toFixed(2)} = ${lead.dpsPerPoint.toFixed(3)} ${lead.perPointUnit}`,
-  };
-}
 
 export interface ItineraryRow {
   cell: DollCell;
@@ -55,6 +33,11 @@ export interface ItineraryStop {
   rows: ItineraryRow[];
 }
 
+/** The id of a Where to go group's stop in the itinerary ("stop-dungeon-blackrock-spire"). */
+export function stopAnchor(key: string): string {
+  return `stop-${key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+}
+
 /** The stops in route order with their pieces (doll-view's Where to go groups). */
 export function itinerary(model: BisBandModel, cells: readonly DollCell[]): ItineraryStop[] {
   const bySlot = new Map(cells.map((cell) => [cell.slot, cell]));
@@ -70,7 +53,7 @@ export function itinerary(model: BisBandModel, cells: readonly DollCell[]): Itin
       key: group.key,
       title: group.title,
       ...(range === undefined ? {} : { range }),
-      anchor: `stop-${group.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      anchor: stopAnchor(group.key),
       rows: rows.map((cell) => ({ cell, line: rowLine(cell, group.title) })),
     };
   });
