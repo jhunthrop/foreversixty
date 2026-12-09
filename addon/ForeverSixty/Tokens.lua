@@ -142,6 +142,117 @@ local Tokens = {
 			focus = "f0cf73",
 			--- The viewer's own row and the current character in the drawer.
 			ownRow = "4a1d14",
+			--- The torn leather's fibrous rim at the tear's lit side (ledger.css .bar-rim).
+			rimBarHi = "6b5640",
+			--- The torn leather's rim at its shaded side.
+			rimBarLo = "5a4632",
+			--- The oxblood ribbon's lit lip: the top on Android's pill, the left edge on iOS's ribbon.
+			ribbonEdgeLit = "e39552",
+			--- The ribbon's dimmer edge (iOS's right edge).
+			ribbonEdgeDim = "c9773f",
+			--- The ribbon pill's lip at its foot.
+			ribbonEdgeFoot = "56140a",
+			--- The active tab's label on the ribbon.
+			ribbonInkHi = "fff1dc",
+			--- The dark ring around a count badge.
+			badgeRing = "1d140d",
+			--- A count badge's figure.
+			badgeInk = "fff3dc",
+			--- A plate's 1 px border.
+			plateEdge = "3e2d1f",
+			--- The outline outside a plate (0 0 0 1px).
+			plateOutline = "0f0a06",
+			--- The hairline of light inside a plate's top edge.
+			plateInnerLight = "ffdeaa",
+			--- The ornate plate's face at its foot (surfaceHero at the top).
+			heroFoot = "30221a",
+			--- The warm glow a plate's face takes from the top (at the plate's own alpha).
+			plateGlow = "ffc478",
+			--- The lamp light over the cave art behind the lead plates.
+			caveLamp = "3c2816",
+			--- The ornate plate's inner gilt rule.
+			ruleGiltStrong = "d8b25a",
+			--- The ornate plate's second rule; the segmented control's dividers.
+			ruleGiltMid = "d8b25a",
+			--- The quiet segmented control's dividers.
+			ruleGiltFaint = "d8b25a",
+			--- The oxblood button's seam.
+			seamPrimary = "250400",
+			--- The bronze button's seam.
+			seamSecondary = "241000",
+			--- The iron (danger and quiet) button's seam.
+			seamDanger = "0b0908",
+			--- A disabled button's seam.
+			seamOff = "14100e",
+			--- The oxblood button's bevel light.
+			bevelPrimary = "c96459",
+			--- The bronze button's bevel light.
+			bevelSecondary = "dfb070",
+			--- The iron button's bevel light.
+			bevelDanger = "beb4aa",
+			--- A disabled button's bevel light.
+			bevelOff = "c8b9aa",
+			--- The oxblood button's lip.
+			lipPrimary = "712a1f",
+			--- The bronze button's lip.
+			lipSecondary = "744e32",
+			--- The iron button's lip.
+			lipDanger = "3c3632",
+			--- The oxblood button's label.
+			inkPrimary = "f5dbbb",
+			--- The bronze button's label.
+			inkSecondary = "f8e0b8",
+			--- A disabled button's label.
+			offInk = "9e8f83",
+			--- The oxblood button label's letterpress shadow.
+			inkShadowPrimary = "280400",
+			--- The bronze button label's letterpress shadow.
+			inkShadowSecondary = "281200",
+			--- The dark line outside a button's rim.
+			buttonOutline = "1f1104",
+			--- The quiet (gilt text) button pressed.
+			quietPressed = "b88f45",
+			--- The quiet button disabled.
+			quietOff = "7d6a52",
+			--- A segment at rest.
+			segmentRest = "1f1612",
+			--- A segment's label at rest.
+			segmentRestInk = "cdb999",
+			--- The chosen segment's edge.
+			segmentOnEdge = "7a6450",
+			--- The light along the chosen segment's top.
+			segmentOnLight = "ffe1b4",
+			--- The quiet segmented control's edge.
+			segmentQuietEdge = "3a2f26",
+			--- The chosen segment's face at its foot (gradient.segmentFace's last stop): the widget's
+			--- checked answer and the live notification's.
+			segmentOnFoot = "3a2a1f",
+			--- A gilt track under a gilt fill: the raid notification's progress track.
+			trackGilt = "d8b25a",
+			--- The S tier plate's well.
+			wellS = "6b4a1d",
+			--- The A tier plate's well.
+			wellA = "4e443a",
+			--- The B tier plate's well.
+			wellB = "3a2815",
+			--- The C tier plate's well.
+			wellC = "2b2119",
+			--- The D tier plate's well.
+			wellD = "211a15",
+			--- A tier plate's letter.
+			tierInk = "fff2d6",
+			--- The light rim around a tier plate's well.
+			tierWellRim = "fff0c8",
+			--- A meter's track.
+			meterWell = "140d09",
+			--- A meter's and a track's edge.
+			trackEdge = "3d2e21",
+			--- The dark keyline between a crest and its ring.
+			crestKeyline = "120b06",
+			--- The 4 px mark at the start of your own row.
+			ownMark = "b0402a",
+			--- The glow under a gilt glyph.
+			giltGlow = "e8c46e",
 		},
 		tier = {
 			S = "d8b25a",
@@ -461,6 +572,24 @@ local Tokens = {
 		ledger = {
 			ruleGilt = 0.32,
 			ruleGiltSoft = 0.16,
+			plateInnerLight = 0.08,
+			caveLamp = 0.28,
+			ruleGiltStrong = 0.45,
+			ruleGiltMid = 0.22,
+			ruleGiltFaint = 0.12,
+			bevelPrimary = 0.85,
+			bevelSecondary = 0.85,
+			bevelDanger = 0.25,
+			bevelOff = 0.12,
+			lipPrimary = 0.9,
+			lipSecondary = 0.95,
+			lipDanger = 0.9,
+			inkShadowPrimary = 0.9,
+			inkShadowSecondary = 0.9,
+			segmentOnLight = 0.12,
+			trackGilt = 0.3,
+			tierWellRim = 0.38,
+			giltGlow = 0.95,
 		},
 		forever = {
 			panelEdge = 0.55,

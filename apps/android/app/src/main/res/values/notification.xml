@@ -5,5 +5,5 @@
          from tokens.json into core/designsystem's colors_gen.xml. -->
     <color name="notification_accent">@color/fs_ledger_metal_gilt</color>
     <!-- A progress bar's track: the same gilt at 30%. -->
-    <color name="notification_accent_track">#4DD8B25A</color>
+    <color name="notification_accent_track">@color/fs_ledger_track_gilt</color>
 </resources>

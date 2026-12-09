@@ -144,6 +144,6 @@ describe('the Android XML colours', () => {
 
   it('opens the window, so the splash, on the token ground', () => {
     const themes = readFileSync(join(res, 'values/themes.xml'), 'utf8');
-    assert.match(themes, /android:windowBackground">@color\/fs_bg</);
+    assert.match(themes, /android:windowBackground">@color\/fs_ledger_surface_canvas</);
   });
 });

@@ -12,8 +12,22 @@
     <color name="fs_ledger_surface_canvas">#FF16110D</color>
     <!-- color.ledger.surfaceChrome: The leather of the top bar, tab bar and drawer; the system bars. -->
     <color name="fs_ledger_surface_chrome">#FF2A1E15</color>
+    <!-- color.ledger.surfacePanel: A plate's face. -->
+    <color name="fs_ledger_surface_panel">#FF241A12</color>
+    <color name="fs_ledger_surface_raised">#FF2F2117</color>
     <!-- color.ledger.metalGilt: Gilt: quiet links, bar tools, the selected state, the default embed and notification accent. -->
     <color name="fs_ledger_metal_gilt">#FFD8B25A</color>
+    <color name="fs_ledger_rule_gilt_soft">#29D8B25A</color>
+    <color name="fs_ledger_rim_pewter">#FF8A6C52</color>
+    <color name="fs_ledger_rim_pewter_lo">#FF4B3423</color>
+    <!-- color.ledger.lineInset: The neutral frame of a boss or zone icon, and the inset controls' edge. -->
+    <color name="fs_ledger_line_inset">#FF4A3D34</color>
+    <!-- color.ledger.segmentRest: A segment at rest. -->
+    <color name="fs_ledger_segment_rest">#FF1F1612</color>
+    <!-- color.ledger.segmentOnFoot: The chosen segment's face at its foot (gradient.segmentFace's last stop): the widget's checked answer and the live notification's. -->
+    <color name="fs_ledger_segment_on_foot">#FF3A2A1F</color>
+    <!-- color.ledger.trackGilt: A gilt track under a gilt fill: the raid notification's progress track. -->
+    <color name="fs_ledger_track_gilt">#4DD8B25A</color>
     <!-- color.forever.tealEdge: c: the primary button's edge (the site's primary button, exactly). -->
     <color name="fs_teal_edge">#FF408076</color>
     <!-- color.forever.killWash: The home-screen widget's checked answer: the kill colour as a wash under its kill underline. -->

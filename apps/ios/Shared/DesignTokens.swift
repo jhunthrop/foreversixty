@@ -163,6 +163,117 @@ public enum FSColor {
     public static let ledgerFocus = Color(tokenHex: 0xF0CF73)
     /// The viewer's own row and the current character in the drawer.
     public static let ledgerOwnRow = Color(tokenHex: 0x4A1D14)
+    /// The torn leather's fibrous rim at the tear's lit side (ledger.css .bar-rim).
+    public static let ledgerRimBarHi = Color(tokenHex: 0x6B5640)
+    /// The torn leather's rim at its shaded side.
+    public static let ledgerRimBarLo = Color(tokenHex: 0x5A4632)
+    /// The oxblood ribbon's lit lip: the top on Android's pill, the left edge on iOS's ribbon.
+    public static let ledgerRibbonEdgeLit = Color(tokenHex: 0xE39552)
+    /// The ribbon's dimmer edge (iOS's right edge).
+    public static let ledgerRibbonEdgeDim = Color(tokenHex: 0xC9773F)
+    /// The ribbon pill's lip at its foot.
+    public static let ledgerRibbonEdgeFoot = Color(tokenHex: 0x56140A)
+    /// The active tab's label on the ribbon.
+    public static let ledgerRibbonInkHi = Color(tokenHex: 0xFFF1DC)
+    /// The dark ring around a count badge.
+    public static let ledgerBadgeRing = Color(tokenHex: 0x1D140D)
+    /// A count badge's figure.
+    public static let ledgerBadgeInk = Color(tokenHex: 0xFFF3DC)
+    /// A plate's 1 px border.
+    public static let ledgerPlateEdge = Color(tokenHex: 0x3E2D1F)
+    /// The outline outside a plate (0 0 0 1px).
+    public static let ledgerPlateOutline = Color(tokenHex: 0x0F0A06)
+    /// The hairline of light inside a plate's top edge.
+    public static let ledgerPlateInnerLight = Color(tokenHex: 0xFFDEAA, opacity: 0.08)
+    /// The ornate plate's face at its foot (surfaceHero at the top).
+    public static let ledgerHeroFoot = Color(tokenHex: 0x30221A)
+    /// The warm glow a plate's face takes from the top (at the plate's own alpha).
+    public static let ledgerPlateGlow = Color(tokenHex: 0xFFC478)
+    /// The lamp light over the cave art behind the lead plates.
+    public static let ledgerCaveLamp = Color(tokenHex: 0x3C2816, opacity: 0.28)
+    /// The ornate plate's inner gilt rule.
+    public static let ledgerRuleGiltStrong = Color(tokenHex: 0xD8B25A, opacity: 0.45)
+    /// The ornate plate's second rule; the segmented control's dividers.
+    public static let ledgerRuleGiltMid = Color(tokenHex: 0xD8B25A, opacity: 0.22)
+    /// The quiet segmented control's dividers.
+    public static let ledgerRuleGiltFaint = Color(tokenHex: 0xD8B25A, opacity: 0.12)
+    /// The oxblood button's seam.
+    public static let ledgerSeamPrimary = Color(tokenHex: 0x250400)
+    /// The bronze button's seam.
+    public static let ledgerSeamSecondary = Color(tokenHex: 0x241000)
+    /// The iron (danger and quiet) button's seam.
+    public static let ledgerSeamDanger = Color(tokenHex: 0x0B0908)
+    /// A disabled button's seam.
+    public static let ledgerSeamOff = Color(tokenHex: 0x14100E)
+    /// The oxblood button's bevel light.
+    public static let ledgerBevelPrimary = Color(tokenHex: 0xC96459, opacity: 0.85)
+    /// The bronze button's bevel light.
+    public static let ledgerBevelSecondary = Color(tokenHex: 0xDFB070, opacity: 0.85)
+    /// The iron button's bevel light.
+    public static let ledgerBevelDanger = Color(tokenHex: 0xBEB4AA, opacity: 0.25)
+    /// A disabled button's bevel light.
+    public static let ledgerBevelOff = Color(tokenHex: 0xC8B9AA, opacity: 0.12)
+    /// The oxblood button's lip.
+    public static let ledgerLipPrimary = Color(tokenHex: 0x712A1F, opacity: 0.9)
+    /// The bronze button's lip.
+    public static let ledgerLipSecondary = Color(tokenHex: 0x744E32, opacity: 0.95)
+    /// The iron button's lip.
+    public static let ledgerLipDanger = Color(tokenHex: 0x3C3632, opacity: 0.9)
+    /// The oxblood button's label.
+    public static let ledgerInkPrimary = Color(tokenHex: 0xF5DBBB)
+    /// The bronze button's label.
+    public static let ledgerInkSecondary = Color(tokenHex: 0xF8E0B8)
+    /// A disabled button's label.
+    public static let ledgerOffInk = Color(tokenHex: 0x9E8F83)
+    /// The oxblood button label's letterpress shadow.
+    public static let ledgerInkShadowPrimary = Color(tokenHex: 0x280400, opacity: 0.9)
+    /// The bronze button label's letterpress shadow.
+    public static let ledgerInkShadowSecondary = Color(tokenHex: 0x281200, opacity: 0.9)
+    /// The dark line outside a button's rim.
+    public static let ledgerButtonOutline = Color(tokenHex: 0x1F1104)
+    /// The quiet (gilt text) button pressed.
+    public static let ledgerQuietPressed = Color(tokenHex: 0xB88F45)
+    /// The quiet button disabled.
+    public static let ledgerQuietOff = Color(tokenHex: 0x7D6A52)
+    /// A segment at rest.
+    public static let ledgerSegmentRest = Color(tokenHex: 0x1F1612)
+    /// A segment's label at rest.
+    public static let ledgerSegmentRestInk = Color(tokenHex: 0xCDB999)
+    /// The chosen segment's edge.
+    public static let ledgerSegmentOnEdge = Color(tokenHex: 0x7A6450)
+    /// The light along the chosen segment's top.
+    public static let ledgerSegmentOnLight = Color(tokenHex: 0xFFE1B4, opacity: 0.12)
+    /// The quiet segmented control's edge.
+    public static let ledgerSegmentQuietEdge = Color(tokenHex: 0x3A2F26)
+    /// The chosen segment's face at its foot (gradient.segmentFace's last stop): the widget's
+    /// checked answer and the live notification's.
+    public static let ledgerSegmentOnFoot = Color(tokenHex: 0x3A2A1F)
+    /// A gilt track under a gilt fill: the raid notification's progress track.
+    public static let ledgerTrackGilt = Color(tokenHex: 0xD8B25A, opacity: 0.3)
+    /// The S tier plate's well.
+    public static let ledgerWellS = Color(tokenHex: 0x6B4A1D)
+    /// The A tier plate's well.
+    public static let ledgerWellA = Color(tokenHex: 0x4E443A)
+    /// The B tier plate's well.
+    public static let ledgerWellB = Color(tokenHex: 0x3A2815)
+    /// The C tier plate's well.
+    public static let ledgerWellC = Color(tokenHex: 0x2B2119)
+    /// The D tier plate's well.
+    public static let ledgerWellD = Color(tokenHex: 0x211A15)
+    /// A tier plate's letter.
+    public static let ledgerTierInk = Color(tokenHex: 0xFFF2D6)
+    /// The light rim around a tier plate's well.
+    public static let ledgerTierWellRim = Color(tokenHex: 0xFFF0C8, opacity: 0.38)
+    /// A meter's track.
+    public static let ledgerMeterWell = Color(tokenHex: 0x140D09)
+    /// A meter's and a track's edge.
+    public static let ledgerTrackEdge = Color(tokenHex: 0x3D2E21)
+    /// The dark keyline between a crest and its ring.
+    public static let ledgerCrestKeyline = Color(tokenHex: 0x120B06)
+    /// The 4 px mark at the start of your own row.
+    public static let ledgerOwnMark = Color(tokenHex: 0xB0402A)
+    /// The glow under a gilt glyph.
+    public static let ledgerGiltGlow = Color(tokenHex: 0xE8C46E, opacity: 0.95)
     public static let tierS = Color(tokenHex: 0xD8B25A)
     public static let tierA = Color(tokenHex: 0xC4C8CC)
     public static let tierB = Color(tokenHex: 0xC38B55)
@@ -544,6 +655,52 @@ public enum FSGradient {
         Gradient.Stop(color: Color(tokenHex: 0x000000, opacity: 0.5), location: 0.5),
         Gradient.Stop(color: Color(tokenHex: 0x000000, opacity: 0.18), location: 0.75),
         Gradient.Stop(color: Color(tokenHex: 0x000000, opacity: 0), location: 1),
+    ]
+    /// The iron (danger and quiet) button's frame.
+    public static let ironRim: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xA49B93, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x6C645E, opacity: 1), location: 0.3),
+        Gradient.Stop(color: Color(tokenHex: 0x4D4642, opacity: 1), location: 0.6),
+        Gradient.Stop(color: Color(tokenHex: 0x221E1C, opacity: 1), location: 1),
+    ]
+    /// The iron button's face.
+    public static let ironFace: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x3A3330, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x2B2624, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x1E1A18, opacity: 1), location: 1),
+    ]
+    /// A disabled button's frame.
+    public static let offRim: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x8A7E74, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x6A6058, opacity: 1), location: 0.4),
+        Gradient.Stop(color: Color(tokenHex: 0x3E3833, opacity: 1), location: 1),
+    ]
+    /// A disabled button's face.
+    public static let offFace: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x433934, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x352C28, opacity: 1), location: 1),
+    ]
+    /// The segmented control's tray, top to foot.
+    public static let segmentTray: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x2A1F17, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x1D150F, opacity: 1), location: 1),
+    ]
+    /// The chosen segment's face, top to foot.
+    public static let segmentFace: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x4A3521, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x3A2A1F, opacity: 1), location: 1),
+    ]
+    /// Your own row's oxblood tint, start to end (its first stop is color.ledger.ownRow).
+    public static let ownRow: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x4A1D14, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x42190F, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x3D1A12, opacity: 1), location: 1),
+    ]
+    /// The veil over the cave art behind the lead plates, start to end.
+    public static let caveVeil: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x120C08, opacity: 0.94), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x120C08, opacity: 0.86), location: 0.52),
+        Gradient.Stop(color: Color(tokenHex: 0x120C08, opacity: 0.62), location: 1),
     ]
 }
 

@@ -228,6 +228,172 @@ var ColorLedgerFocus = color.NRGBA{R: 0xF0, G: 0xCF, B: 0x73, A: 0xFF}
 // The viewer's own row and the current character in the drawer.
 var ColorLedgerOwnRow = color.NRGBA{R: 0x4A, G: 0x1D, B: 0x14, A: 0xFF}
 
+// The torn leather's fibrous rim at the tear's lit side (ledger.css .bar-rim).
+var ColorLedgerRimBarHi = color.NRGBA{R: 0x6B, G: 0x56, B: 0x40, A: 0xFF}
+
+// The torn leather's rim at its shaded side.
+var ColorLedgerRimBarLo = color.NRGBA{R: 0x5A, G: 0x46, B: 0x32, A: 0xFF}
+
+// The oxblood ribbon's lit lip: the top on Android's pill, the left edge on iOS's ribbon.
+var ColorLedgerRibbonEdgeLit = color.NRGBA{R: 0xE3, G: 0x95, B: 0x52, A: 0xFF}
+
+// The ribbon's dimmer edge (iOS's right edge).
+var ColorLedgerRibbonEdgeDim = color.NRGBA{R: 0xC9, G: 0x77, B: 0x3F, A: 0xFF}
+
+// The ribbon pill's lip at its foot.
+var ColorLedgerRibbonEdgeFoot = color.NRGBA{R: 0x56, G: 0x14, B: 0x0A, A: 0xFF}
+
+// The active tab's label on the ribbon.
+var ColorLedgerRibbonInkHi = color.NRGBA{R: 0xFF, G: 0xF1, B: 0xDC, A: 0xFF}
+
+// The dark ring around a count badge.
+var ColorLedgerBadgeRing = color.NRGBA{R: 0x1D, G: 0x14, B: 0x0D, A: 0xFF}
+
+// A count badge's figure.
+var ColorLedgerBadgeInk = color.NRGBA{R: 0xFF, G: 0xF3, B: 0xDC, A: 0xFF}
+
+// A plate's 1 px border.
+var ColorLedgerPlateEdge = color.NRGBA{R: 0x3E, G: 0x2D, B: 0x1F, A: 0xFF}
+
+// The outline outside a plate (0 0 0 1px).
+var ColorLedgerPlateOutline = color.NRGBA{R: 0x0F, G: 0x0A, B: 0x06, A: 0xFF}
+
+// The hairline of light inside a plate's top edge.
+var ColorLedgerPlateInnerLight = color.NRGBA{R: 0xFF, G: 0xDE, B: 0xAA, A: 0x14}
+
+// The ornate plate's face at its foot (surfaceHero at the top).
+var ColorLedgerHeroFoot = color.NRGBA{R: 0x30, G: 0x22, B: 0x1A, A: 0xFF}
+
+// The warm glow a plate's face takes from the top (at the plate's own alpha).
+var ColorLedgerPlateGlow = color.NRGBA{R: 0xFF, G: 0xC4, B: 0x78, A: 0xFF}
+
+// The lamp light over the cave art behind the lead plates.
+var ColorLedgerCaveLamp = color.NRGBA{R: 0x3C, G: 0x28, B: 0x16, A: 0x47}
+
+// The ornate plate's inner gilt rule.
+var ColorLedgerRuleGiltStrong = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x73}
+
+// The ornate plate's second rule; the segmented control's dividers.
+var ColorLedgerRuleGiltMid = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x38}
+
+// The quiet segmented control's dividers.
+var ColorLedgerRuleGiltFaint = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x1F}
+
+// The oxblood button's seam.
+var ColorLedgerSeamPrimary = color.NRGBA{R: 0x25, G: 0x04, B: 0x00, A: 0xFF}
+
+// The bronze button's seam.
+var ColorLedgerSeamSecondary = color.NRGBA{R: 0x24, G: 0x10, B: 0x00, A: 0xFF}
+
+// The iron (danger and quiet) button's seam.
+var ColorLedgerSeamDanger = color.NRGBA{R: 0x0B, G: 0x09, B: 0x08, A: 0xFF}
+
+// A disabled button's seam.
+var ColorLedgerSeamOff = color.NRGBA{R: 0x14, G: 0x10, B: 0x0E, A: 0xFF}
+
+// The oxblood button's bevel light.
+var ColorLedgerBevelPrimary = color.NRGBA{R: 0xC9, G: 0x64, B: 0x59, A: 0xD9}
+
+// The bronze button's bevel light.
+var ColorLedgerBevelSecondary = color.NRGBA{R: 0xDF, G: 0xB0, B: 0x70, A: 0xD9}
+
+// The iron button's bevel light.
+var ColorLedgerBevelDanger = color.NRGBA{R: 0xBE, G: 0xB4, B: 0xAA, A: 0x40}
+
+// A disabled button's bevel light.
+var ColorLedgerBevelOff = color.NRGBA{R: 0xC8, G: 0xB9, B: 0xAA, A: 0x1F}
+
+// The oxblood button's lip.
+var ColorLedgerLipPrimary = color.NRGBA{R: 0x71, G: 0x2A, B: 0x1F, A: 0xE6}
+
+// The bronze button's lip.
+var ColorLedgerLipSecondary = color.NRGBA{R: 0x74, G: 0x4E, B: 0x32, A: 0xF2}
+
+// The iron button's lip.
+var ColorLedgerLipDanger = color.NRGBA{R: 0x3C, G: 0x36, B: 0x32, A: 0xE6}
+
+// The oxblood button's label.
+var ColorLedgerInkPrimary = color.NRGBA{R: 0xF5, G: 0xDB, B: 0xBB, A: 0xFF}
+
+// The bronze button's label.
+var ColorLedgerInkSecondary = color.NRGBA{R: 0xF8, G: 0xE0, B: 0xB8, A: 0xFF}
+
+// A disabled button's label.
+var ColorLedgerOffInk = color.NRGBA{R: 0x9E, G: 0x8F, B: 0x83, A: 0xFF}
+
+// The oxblood button label's letterpress shadow.
+var ColorLedgerInkShadowPrimary = color.NRGBA{R: 0x28, G: 0x04, B: 0x00, A: 0xE6}
+
+// The bronze button label's letterpress shadow.
+var ColorLedgerInkShadowSecondary = color.NRGBA{R: 0x28, G: 0x12, B: 0x00, A: 0xE6}
+
+// The dark line outside a button's rim.
+var ColorLedgerButtonOutline = color.NRGBA{R: 0x1F, G: 0x11, B: 0x04, A: 0xFF}
+
+// The quiet (gilt text) button pressed.
+var ColorLedgerQuietPressed = color.NRGBA{R: 0xB8, G: 0x8F, B: 0x45, A: 0xFF}
+
+// The quiet button disabled.
+var ColorLedgerQuietOff = color.NRGBA{R: 0x7D, G: 0x6A, B: 0x52, A: 0xFF}
+
+// A segment at rest.
+var ColorLedgerSegmentRest = color.NRGBA{R: 0x1F, G: 0x16, B: 0x12, A: 0xFF}
+
+// A segment's label at rest.
+var ColorLedgerSegmentRestInk = color.NRGBA{R: 0xCD, G: 0xB9, B: 0x99, A: 0xFF}
+
+// The chosen segment's edge.
+var ColorLedgerSegmentOnEdge = color.NRGBA{R: 0x7A, G: 0x64, B: 0x50, A: 0xFF}
+
+// The light along the chosen segment's top.
+var ColorLedgerSegmentOnLight = color.NRGBA{R: 0xFF, G: 0xE1, B: 0xB4, A: 0x1F}
+
+// The quiet segmented control's edge.
+var ColorLedgerSegmentQuietEdge = color.NRGBA{R: 0x3A, G: 0x2F, B: 0x26, A: 0xFF}
+
+// The chosen segment's face at its foot (gradient.segmentFace's last stop): the widget's checked
+// answer and the live notification's.
+var ColorLedgerSegmentOnFoot = color.NRGBA{R: 0x3A, G: 0x2A, B: 0x1F, A: 0xFF}
+
+// A gilt track under a gilt fill: the raid notification's progress track.
+var ColorLedgerTrackGilt = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x4D}
+
+// The S tier plate's well.
+var ColorLedgerWellS = color.NRGBA{R: 0x6B, G: 0x4A, B: 0x1D, A: 0xFF}
+
+// The A tier plate's well.
+var ColorLedgerWellA = color.NRGBA{R: 0x4E, G: 0x44, B: 0x3A, A: 0xFF}
+
+// The B tier plate's well.
+var ColorLedgerWellB = color.NRGBA{R: 0x3A, G: 0x28, B: 0x15, A: 0xFF}
+
+// The C tier plate's well.
+var ColorLedgerWellC = color.NRGBA{R: 0x2B, G: 0x21, B: 0x19, A: 0xFF}
+
+// The D tier plate's well.
+var ColorLedgerWellD = color.NRGBA{R: 0x21, G: 0x1A, B: 0x15, A: 0xFF}
+
+// A tier plate's letter.
+var ColorLedgerTierInk = color.NRGBA{R: 0xFF, G: 0xF2, B: 0xD6, A: 0xFF}
+
+// The light rim around a tier plate's well.
+var ColorLedgerTierWellRim = color.NRGBA{R: 0xFF, G: 0xF0, B: 0xC8, A: 0x61}
+
+// A meter's track.
+var ColorLedgerMeterWell = color.NRGBA{R: 0x14, G: 0x0D, B: 0x09, A: 0xFF}
+
+// A meter's and a track's edge.
+var ColorLedgerTrackEdge = color.NRGBA{R: 0x3D, G: 0x2E, B: 0x21, A: 0xFF}
+
+// The dark keyline between a crest and its ring.
+var ColorLedgerCrestKeyline = color.NRGBA{R: 0x12, G: 0x0B, B: 0x06, A: 0xFF}
+
+// The 4 px mark at the start of your own row.
+var ColorLedgerOwnMark = color.NRGBA{R: 0xB0, G: 0x40, B: 0x2A, A: 0xFF}
+
+// The glow under a gilt glyph.
+var ColorLedgerGiltGlow = color.NRGBA{R: 0xE8, G: 0xC4, B: 0x6E, A: 0xF2}
+
 var ColorTierS = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0xFF}
 
 var ColorTierA = color.NRGBA{R: 0xC4, G: 0xC8, B: 0xCC, A: 0xFF}

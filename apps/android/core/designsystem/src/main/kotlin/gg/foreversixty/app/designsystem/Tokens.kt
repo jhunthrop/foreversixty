@@ -141,6 +141,117 @@ object FsColor {
     val ledgerFocus = Color(0xFFF0CF73)
     // The viewer's own row and the current character in the drawer.
     val ledgerOwnRow = Color(0xFF4A1D14)
+    // The torn leather's fibrous rim at the tear's lit side (ledger.css .bar-rim).
+    val ledgerRimBarHi = Color(0xFF6B5640)
+    // The torn leather's rim at its shaded side.
+    val ledgerRimBarLo = Color(0xFF5A4632)
+    // The oxblood ribbon's lit lip: the top on Android's pill, the left edge on iOS's ribbon.
+    val ledgerRibbonEdgeLit = Color(0xFFE39552)
+    // The ribbon's dimmer edge (iOS's right edge).
+    val ledgerRibbonEdgeDim = Color(0xFFC9773F)
+    // The ribbon pill's lip at its foot.
+    val ledgerRibbonEdgeFoot = Color(0xFF56140A)
+    // The active tab's label on the ribbon.
+    val ledgerRibbonInkHi = Color(0xFFFFF1DC)
+    // The dark ring around a count badge.
+    val ledgerBadgeRing = Color(0xFF1D140D)
+    // A count badge's figure.
+    val ledgerBadgeInk = Color(0xFFFFF3DC)
+    // A plate's 1 px border.
+    val ledgerPlateEdge = Color(0xFF3E2D1F)
+    // The outline outside a plate (0 0 0 1px).
+    val ledgerPlateOutline = Color(0xFF0F0A06)
+    // The hairline of light inside a plate's top edge.
+    val ledgerPlateInnerLight = Color(0x14FFDEAA)
+    // The ornate plate's face at its foot (surfaceHero at the top).
+    val ledgerHeroFoot = Color(0xFF30221A)
+    // The warm glow a plate's face takes from the top (at the plate's own alpha).
+    val ledgerPlateGlow = Color(0xFFFFC478)
+    // The lamp light over the cave art behind the lead plates.
+    val ledgerCaveLamp = Color(0x473C2816)
+    // The ornate plate's inner gilt rule.
+    val ledgerRuleGiltStrong = Color(0x73D8B25A)
+    // The ornate plate's second rule; the segmented control's dividers.
+    val ledgerRuleGiltMid = Color(0x38D8B25A)
+    // The quiet segmented control's dividers.
+    val ledgerRuleGiltFaint = Color(0x1FD8B25A)
+    // The oxblood button's seam.
+    val ledgerSeamPrimary = Color(0xFF250400)
+    // The bronze button's seam.
+    val ledgerSeamSecondary = Color(0xFF241000)
+    // The iron (danger and quiet) button's seam.
+    val ledgerSeamDanger = Color(0xFF0B0908)
+    // A disabled button's seam.
+    val ledgerSeamOff = Color(0xFF14100E)
+    // The oxblood button's bevel light.
+    val ledgerBevelPrimary = Color(0xD9C96459)
+    // The bronze button's bevel light.
+    val ledgerBevelSecondary = Color(0xD9DFB070)
+    // The iron button's bevel light.
+    val ledgerBevelDanger = Color(0x40BEB4AA)
+    // A disabled button's bevel light.
+    val ledgerBevelOff = Color(0x1FC8B9AA)
+    // The oxblood button's lip.
+    val ledgerLipPrimary = Color(0xE6712A1F)
+    // The bronze button's lip.
+    val ledgerLipSecondary = Color(0xF2744E32)
+    // The iron button's lip.
+    val ledgerLipDanger = Color(0xE63C3632)
+    // The oxblood button's label.
+    val ledgerInkPrimary = Color(0xFFF5DBBB)
+    // The bronze button's label.
+    val ledgerInkSecondary = Color(0xFFF8E0B8)
+    // A disabled button's label.
+    val ledgerOffInk = Color(0xFF9E8F83)
+    // The oxblood button label's letterpress shadow.
+    val ledgerInkShadowPrimary = Color(0xE6280400)
+    // The bronze button label's letterpress shadow.
+    val ledgerInkShadowSecondary = Color(0xE6281200)
+    // The dark line outside a button's rim.
+    val ledgerButtonOutline = Color(0xFF1F1104)
+    // The quiet (gilt text) button pressed.
+    val ledgerQuietPressed = Color(0xFFB88F45)
+    // The quiet button disabled.
+    val ledgerQuietOff = Color(0xFF7D6A52)
+    // A segment at rest.
+    val ledgerSegmentRest = Color(0xFF1F1612)
+    // A segment's label at rest.
+    val ledgerSegmentRestInk = Color(0xFFCDB999)
+    // The chosen segment's edge.
+    val ledgerSegmentOnEdge = Color(0xFF7A6450)
+    // The light along the chosen segment's top.
+    val ledgerSegmentOnLight = Color(0x1FFFE1B4)
+    // The quiet segmented control's edge.
+    val ledgerSegmentQuietEdge = Color(0xFF3A2F26)
+    // The chosen segment's face at its foot (gradient.segmentFace's last stop): the widget's
+    // checked answer and the live notification's.
+    val ledgerSegmentOnFoot = Color(0xFF3A2A1F)
+    // A gilt track under a gilt fill: the raid notification's progress track.
+    val ledgerTrackGilt = Color(0x4DD8B25A)
+    // The S tier plate's well.
+    val ledgerWellS = Color(0xFF6B4A1D)
+    // The A tier plate's well.
+    val ledgerWellA = Color(0xFF4E443A)
+    // The B tier plate's well.
+    val ledgerWellB = Color(0xFF3A2815)
+    // The C tier plate's well.
+    val ledgerWellC = Color(0xFF2B2119)
+    // The D tier plate's well.
+    val ledgerWellD = Color(0xFF211A15)
+    // A tier plate's letter.
+    val ledgerTierInk = Color(0xFFFFF2D6)
+    // The light rim around a tier plate's well.
+    val ledgerTierWellRim = Color(0x61FFF0C8)
+    // A meter's track.
+    val ledgerMeterWell = Color(0xFF140D09)
+    // A meter's and a track's edge.
+    val ledgerTrackEdge = Color(0xFF3D2E21)
+    // The dark keyline between a crest and its ring.
+    val ledgerCrestKeyline = Color(0xFF120B06)
+    // The 4 px mark at the start of your own row.
+    val ledgerOwnMark = Color(0xFFB0402A)
+    // The glow under a gilt glyph.
+    val ledgerGiltGlow = Color(0xF2E8C46E)
     val tierS = Color(0xFFD8B25A)
     val tierA = Color(0xFFC4C8CC)
     val tierB = Color(0xFFC38B55)
@@ -535,6 +646,52 @@ object FsGradient {
         0.5f to Color(0x80000000),
         0.75f to Color(0x2E000000),
         1f to Color(0x00000000),
+    )
+    // The iron (danger and quiet) button's frame.
+    val ironRim: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xFFA49B93),
+        0.3f to Color(0xFF6C645E),
+        0.6f to Color(0xFF4D4642),
+        1f to Color(0xFF221E1C),
+    )
+    // The iron button's face.
+    val ironFace: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xFF3A3330),
+        0.5f to Color(0xFF2B2624),
+        1f to Color(0xFF1E1A18),
+    )
+    // A disabled button's frame.
+    val offRim: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xFF8A7E74),
+        0.4f to Color(0xFF6A6058),
+        1f to Color(0xFF3E3833),
+    )
+    // A disabled button's face.
+    val offFace: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xFF433934),
+        1f to Color(0xFF352C28),
+    )
+    // The segmented control's tray, top to foot.
+    val segmentTray: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xFF2A1F17),
+        1f to Color(0xFF1D150F),
+    )
+    // The chosen segment's face, top to foot.
+    val segmentFace: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xFF4A3521),
+        1f to Color(0xFF3A2A1F),
+    )
+    // Your own row's oxblood tint, start to end (its first stop is color.ledger.ownRow).
+    val ownRow: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xFF4A1D14),
+        0.5f to Color(0xFF42190F),
+        1f to Color(0xFF3D1A12),
+    )
+    // The veil over the cave art behind the lead plates, start to end.
+    val caveVeil: List<Pair<Float, Color>> = listOf(
+        0f to Color(0xF0120C08),
+        0.52f to Color(0xDB120C08),
+        1f to Color(0x9E120C08),
     )
 }
 
