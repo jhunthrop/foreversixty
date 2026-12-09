@@ -320,12 +320,6 @@ var ColorForeverTooltipYellow = color.NRGBA{R: 0xFF, G: 0xD1, B: 0x00, A: 0xFF}
 // (Direction B's ember, kept by the P15 sweep).
 var ColorForeverWarn = color.NRGBA{R: 0xD6, G: 0x6E, B: 0x28, A: 0xFF}
 
-// The apps' tab bar: the selected tab's icon and label (spec Tab-bar icons).
-var ColorForeverTabOn = color.NRGBA{R: 0xFF, G: 0xD3, B: 0x6B, A: 0xFF}
-
-// The apps' tab bar: an unselected tab, muted white.
-var ColorForeverTabOff = color.NRGBA{R: 0xFF, G: 0xFF, B: 0xFF, A: 0xD1}
-
 // The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
 var ColorForeverPaperdollGround = color.NRGBA{R: 0x14, G: 0x17, B: 0x1F, A: 0xFF}
 

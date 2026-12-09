@@ -224,10 +224,6 @@ public enum FSColor {
     /// A warning's ink: a slow checkout, a busy coach, a warning tag, the sim timeline's warn mark
     /// (Direction B's ember, kept by the P15 sweep).
     public static let warn = Color(tokenHex: 0xD66E28)
-    /// The apps' tab bar: the selected tab's icon and label (spec Tab-bar icons).
-    public static let tabOn = Color(tokenHex: 0xFFD36B)
-    /// The apps' tab bar: an unselected tab, muted white.
-    public static let tabOff = Color(tokenHex: 0xFFFFFF, opacity: 0.82)
     /// The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
     public static let paperdollGround = Color(tokenHex: 0x14171F)
 }

@@ -206,10 +206,6 @@ local Tokens = {
 			--- A warning's ink: a slow checkout, a busy coach, a warning tag, the sim timeline's warn mark
 			--- (Direction B's ember, kept by the P15 sweep).
 			warn = "d66e28",
-			--- The apps' tab bar: the selected tab's icon and label (spec Tab-bar icons).
-			tabOn = "ffd36b",
-			--- The apps' tab bar: an unselected tab, muted white.
-			tabOff = "ffffff",
 			--- The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
 			paperdollGround = "14171f",
 		},
@@ -472,7 +468,6 @@ local Tokens = {
 			veilNight = 0.3,
 			veilBand = 0.38,
 			veilCave = 0.36,
-			tabOff = 0.82,
 		},
 		addon = {
 			plate = 0.84,

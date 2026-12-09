@@ -201,10 +201,6 @@ object FsColor {
     // A warning's ink: a slow checkout, a busy coach, a warning tag, the sim timeline's warn mark
     // (Direction B's ember, kept by the P15 sweep).
     val warn = Color(0xFFD66E28)
-    // The apps' tab bar: the selected tab's icon and label (spec Tab-bar icons).
-    val tabOn = Color(0xFFFFD36B)
-    // The apps' tab bar: an unselected tab, muted white.
-    val tabOff = Color(0xD1FFFFFF)
     // The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
     val paperdollGround = Color(0xFF14171F)
 }
