@@ -63,7 +63,7 @@ class FlowPrimitivesTest {
         compose.setContent {
             Column {
                 Spacer(Modifier.height(FsTarget.min))
-                FlowLinkLine("60 raid · Alliance", FlowSubLink("Change") { taps += 1 }, FsType.small, FsColor.text)
+                FlowLinkLine("60 raid · Alliance", FlowSubLink("Change") { taps += 1 }, FsType.small, FsColor.ledgerInk1)
                 Spacer(Modifier.height(FsTarget.min))
             }
         }
@@ -136,10 +136,10 @@ class FlowPrimitivesTest {
     }
 
     @Test
-    fun `the chosen answer fills teal inside the teal edge, as iOS and the web primary (a1)`() {
+    fun `the chosen answer is marked in gold, never oxblood, as iOS and the web ledger (a1)`() {
         val enabled = ChoiceColors.of(true)
-        assertEquals(gg.foreversixty.app.designsystem.FsColor.teal, enabled.selected)
-        assertEquals(gg.foreversixty.app.designsystem.FsColor.tealEdge, enabled.selectedEdge)
+        assertEquals(gg.foreversixty.app.designsystem.FsColor.ledgerMetalGilt, enabled.selectedEdge)
+        assertEquals(gg.foreversixty.app.designsystem.FsColor.ledgerMetalGiltHi, enabled.selectedText)
     }
 
     private companion object {

@@ -89,7 +89,7 @@ class HomeScreenshotTest {
         val sources = HomeFixtures.tooltipSources()
         val probe = HomePresenter.tooltipRequest(ItemLook(0), home, HomeFixtures.velaren, res)
         val blocker = GearModel.offHandBlocker(home, emptyMap(), sources.items, ItemTooltipModel.band(probe, sources.bis))
-        Box(Modifier.fillMaxSize().background(FsColor.bg).verticalScroll(rememberScrollState())) {
+        Box(Modifier.fillMaxSize().background(FsColor.ledgerSurfaceCanvas).verticalScroll(rememberScrollState())) {
             GearList(
                 GearModel.rows(home, emptyMap(), sources.items, res, blocker),
                 "What you wear, and the pick for 60 · raid.",
@@ -111,14 +111,14 @@ class HomeScreenshotTest {
         )
         val model = ItemTooltipModel.build(request, sources, res)
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-            Box(Modifier.fillMaxSize().background(FsColor.bg))
+            Box(Modifier.fillMaxSize().background(FsColor.ledgerSurfaceCanvas))
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
             Column(
                 Modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                    .background(FsColor.raised),
+                    .background(FsColor.ledgerSurfacePanel),
             ) {
                 Box(Modifier.fillMaxWidth().height(22.dp), contentAlignment = Alignment.Center) {
-                    Box(Modifier.fillMaxWidth(0.1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(FsColor.muted))
+                    Box(Modifier.fillMaxWidth(0.1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(FsColor.ledgerInk2))
                 }
                 ItemTooltipContent(request, ItemTooltipPhase.Loaded(model))
             }

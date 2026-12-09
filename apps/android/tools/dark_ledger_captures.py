@@ -1,0 +1,65 @@
+"""Copies the Roborazzi renders of the seven dark-ledger boards into the review folder, with a
+side-by-side against each board (design/reviews/2026-12-09-dark-ledger/android/).
+
+Usage: python3 apps/android/tools/dark_ledger_captures.py   (from the repo root, after recordRoborazziDebug)
+"""
+import pathlib
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+SHOTS = ROOT / "apps/android/app/src/test/screenshots"
+BOARDS = ROOT / "design/mocks/apps/dark-ledger/png"
+OUT = ROOT / "design/reviews/2026-12-09-dark-ledger/android"
+PHONE_HEIGHT = 2401
+SIDE_HEIGHT = 1600
+GAP = 24
+GROUND = (22, 17, 13)
+
+# Board -> the render that shows it (the lock board joins the push and the widgets).
+SCREENS = {
+    "android-1-home": ["parity/android-home-raid-day.png"],
+    "android-2-guild": ["parity/android-guild-tab.png"],
+    "android-3-raid": ["raids/raid-page-unsigned-and.png"],
+    "android-4-gear": ["parity/android-gear.png"],
+    "android-5-activity": ["parity/android-activity.png"],
+    "android-6-drawer": ["parity/android-menu.png"],
+    "android-7-lock": ["widgets/and-live-raid.png", "widgets/and-raid4x2-not-signed-up.png", "widgets/and-upgrade2x2.png"],
+}
+
+
+def phone(paths: list[str]) -> Image.Image:
+    images = [Image.open(SHOTS / p).convert("RGB") for p in paths if (SHOTS / p).exists()]
+    if not images:
+        raise SystemExit(f"no render among {paths}")
+    if len(images) == 1:
+        first = images[0]
+        return first.crop((0, 0, first.width, min(first.height, PHONE_HEIGHT)))
+    width = max(i.width for i in images)
+    sheet = Image.new("RGB", (width, sum(i.height for i in images) + GAP * (len(images) - 1)), GROUND)
+    y = 0
+    for image in images:
+        sheet.paste(image, (0, y))
+        y += image.height + GAP
+    return sheet
+
+
+def scaled(image: Image.Image, height: int) -> Image.Image:
+    return image.resize((round(image.width * height / image.height), height), Image.LANCZOS)
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for board, paths in SCREENS.items():
+        render = phone(paths)
+        render.save(OUT / f"{board}.png")
+        left, right = scaled(render, SIDE_HEIGHT), scaled(Image.open(BOARDS / f"{board}.png").convert("RGB"), SIDE_HEIGHT)
+        side = Image.new("RGB", (left.width + GAP + right.width, SIDE_HEIGHT), GROUND)
+        side.paste(left, (0, 0))
+        side.paste(right, (left.width + GAP, 0))
+        side.save(OUT / f"{board}-vs-board.png")
+        print(OUT.relative_to(ROOT) / f"{board}.png")
+
+
+if __name__ == "__main__":
+    main()

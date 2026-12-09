@@ -5,7 +5,6 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.hasText
@@ -193,7 +192,8 @@ class RaidSignupFlowTest {
         // The head scrolled off, so the page is pushed as the head's tap pushes it.
         compose.runOnIdle { flow.navigator.push(RaidsDestination.Raid(FlowPlayer.GUILD, FlowPlayer.RAID)) }
         compose.waitUntil(SETTLE_MILLIS) { compose.onAllNodes(hasText(text(SignupState.Bench.label)) and SELECTABLE).fetchSemanticsNodes().isNotEmpty() }
-        answer(SignupState.Bench).performScrollTo().performClick()
+        // The answers sit in the raid page's sticky bar (board android-3): always in view.
+        answer(SignupState.Bench).performClick()
         compose.settle(flow.service)
         compose.runOnIdle { flow.navigator.pop() }
         compose.waitForIdle()

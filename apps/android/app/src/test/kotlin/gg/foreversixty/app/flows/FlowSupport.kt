@@ -149,7 +149,7 @@ private object NoToken : TokenProvider {
 @Composable
 fun FlowFrame(tab: ForeverTab, content: @Composable () -> Unit) {
     ForeverTheme {
-        Box(Modifier.fillMaxSize().background(FsColor.bg)) {
+        Box(Modifier.fillMaxSize().background(FsColor.ledgerSurfaceCanvas)) {
             ForeverTabScaffold(selected = tab, onSelect = {}) {
                 CompositionLocalProvider(
                     // A ripple fades on the wall clock under Robolectric and lands on a different frame each

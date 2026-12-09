@@ -69,7 +69,7 @@ class HomeParityTest {
         ParityCheck.state(compose, screen, fontScale = fontScale) {
             Tab(TabBadges(guild = raid, activity = activity)) {
                 HomeFlowScreen(view, HomeActions()) {
-                    CompositionLocalProvider(LocalOpenMenu provides {}, LocalPortraitPainter provides MenuFixtures.repoPortraits) { CharacterBar(barFor(view)) }
+                    CompositionLocalProvider(LocalOpenMenu provides {}, LocalPortraitPainter provides MenuFixtures.repoPortraits) { CharacterBar(barFor(view), "Forever Sixty", brand = true) }
                 }
             }
         }

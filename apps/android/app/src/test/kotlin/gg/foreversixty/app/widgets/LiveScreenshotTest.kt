@@ -139,7 +139,7 @@ class LiveScreenshotTest {
         if (large) RuntimeEnvironment.setFontScale(2f)
         compose.setContent {
             ForeverTheme {
-                Box(Modifier.testTag(TAG).fillMaxWidth().background(FsColor.bg).padding(16.dp)) { content() }
+                Box(Modifier.testTag(TAG).fillMaxWidth().background(FsColor.ledgerSurfaceCanvas).padding(16.dp)) { content() }
             }
         }
         compose.onNodeWithTag(TAG).captureRoboImage("src/test/screenshots/widgets/$name.png", roborazziOptions = STRICT_SNAPSHOT)
@@ -169,18 +169,18 @@ private fun TileRender(tile: TileFigures) {
     ) {
         androidx.compose.material3.Icon(
             androidx.compose.ui.res.painterResource(gg.foreversixty.app.R.drawable.ic_tile_raid), contentDescription = null,
-            tint = if (tile.active) FsColor.bg else FsColor.text,
+            tint = if (tile.active) FsColor.ledgerSurfaceCanvas else FsColor.ledgerInk1,
         )
         androidx.compose.foundation.layout.Spacer(Modifier.width(12.dp))
         androidx.compose.foundation.layout.Column {
-            androidx.compose.material3.Text(tile.label, color = if (tile.active) FsColor.bg else FsColor.strong)
-            androidx.compose.material3.Text(tile.subtitle, color = if (tile.active) FsColor.bg else FsColor.muted)
+            androidx.compose.material3.Text(tile.label, color = if (tile.active) FsColor.ledgerSurfaceCanvas else FsColor.ledgerInk1)
+            androidx.compose.material3.Text(tile.subtitle, color = if (tile.active) FsColor.ledgerSurfaceCanvas else FsColor.ledgerInk2)
         }
     }
 }
 
 private fun Modifier.tileGround(active: Boolean) =
-    background(if (active) FsColor.gold else Color(0xFF283041), androidx.compose.foundation.shape.RoundedCornerShape(40.dp))
+    background(if (active) FsColor.ledgerMetalGilt else Color(0xFF283041), androidx.compose.foundation.shape.RoundedCornerShape(40.dp))
 
 private const val TAG = "live"
 

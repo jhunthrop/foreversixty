@@ -232,7 +232,7 @@ class RaidScreenshotTest {
     fun officer_moveMenu() {
         val controller = makeController(RaidFixture.raid("guild.raid.officer"))
         val kraggor = RosterGroups(controller.raid).groups[0].rows.first { it.name == "Kraggor" }
-        capture("officer-move-menu-and") { Box(Modifier.background(FsColor.raised)) { PlaceMenu(kraggor, {}, initiallyOpen = true) } }
+        capture("officer-move-menu-and") { Box(Modifier.background(FsColor.ledgerSurfacePanel)) { PlaceMenu(kraggor, {}, initiallyOpen = true) } }
     }
 
     // Sheets and Your raid night (F4.3, F4.22, F4.23)

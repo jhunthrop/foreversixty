@@ -84,7 +84,7 @@ class GearParityTest {
         Icons {
             Column(Modifier.fillMaxSize().parityContent()) {
                 Spacer(Modifier.fillMaxWidth().height(DIM))
-                Column(Modifier.fillMaxWidth().background(FsColor.raised, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
+                Column(Modifier.fillMaxWidth().background(FsColor.ledgerSurfacePanel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
                     Box(Modifier.fillMaxWidth().padding(top = 9.dp, bottom = 9.dp), Alignment.Center) {
                         Box(Modifier.size(36.dp, 5.dp).background(FsColor.line, RoundedCornerShape(3.dp)))
                     }

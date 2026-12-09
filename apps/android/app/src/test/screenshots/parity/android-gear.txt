@@ -1,5 +1,3 @@
-Open the menu
-Gear
 Fury Warrior
 1,004 DPS
 60 raid · Alliance · 5 of 17 slots match the list · Change
@@ -99,6 +97,8 @@ Lionheart Helm, Ironwood Blade · ask a blacksmith
 Stormpike Guard
 Don Julio's Band, needs revered
 1 upgrade · +6.8 DPS
+Open the menu
+Gear
 Home
 1 new
 Guild

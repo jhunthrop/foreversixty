@@ -1,5 +1,14 @@
 package gg.foreversixty.app.system
 
+import androidx.compose.foundation.layout.size
+import gg.foreversixty.app.designsystem.ownRow
+import gg.foreversixty.app.designsystem.enamelPill
+import gg.foreversixty.app.designsystem.WaxSeal
+import gg.foreversixty.app.designsystem.TornEdgeDepth
+import gg.foreversixty.app.designsystem.TierPlate
+import gg.foreversixty.app.designsystem.Tier
+import gg.foreversixty.app.designsystem.Meter
+import gg.foreversixty.app.designsystem.LedgerBadge
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -74,7 +83,7 @@ class DesignSystemSheetScreenshotTest {
     val compose = createComposeRule()
 
     @Test
-    fun `the round-5 design system on one sheet`() {
+    fun `the dark ledger design system on one sheet`() {
         val portrait = portrait()
         compose.setContent {
             ForeverTheme {
@@ -104,6 +113,7 @@ private fun Sheet(portrait: Painter?) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = FsSpace.space4), verticalArrangement = Arrangement.spacedBy(FsSpace.space5)) {
             Buttons()
             Panels()
+            Marks()
             Tags()
             PaperdollHeader(
                 title = "Fury Warrior",
@@ -121,12 +131,12 @@ private fun Sheet(portrait: Painter?) {
 @Composable
 private fun Bar(portrait: Painter?) {
     Row(
-        Modifier.fillMaxWidth().surfaceBand().padding(horizontal = FsSpace.space4, vertical = FsSpace.space4),
+        Modifier.fillMaxWidth().surfaceBand().padding(start = FsSpace.space4, end = FsSpace.space4, top = FsSpace.space4, bottom = FsSpace.space4 + TornEdgeDepth),
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PaperdollMedallion(portrait, 32.dp)
-        Text("Gear", style = FsType.title.copy(fontSize = ScaledType.cardHead.fontSize, shadow = TITLE_SHADOW), color = FsColor.cream)
+        Text("Gear", style = FsType.title.copy(fontSize = ScaledType.cardHead.fontSize, shadow = TITLE_SHADOW), color = FsColor.ledgerInk1)
     }
 }
 
@@ -134,9 +144,9 @@ private fun Bar(portrait: Painter?) {
 private fun Buttons() {
     Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
         Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
-            BrandButton("I'm in", BrandButtonKind.Primary, {}, Modifier.weight(1f), height = 48.dp)
-            BrandButton("Late", BrandButtonKind.Secondary, {}, Modifier.weight(1f), height = 48.dp)
-            BrandButton("Can't come", BrandButtonKind.Secondary, {}, Modifier.weight(1f), height = 48.dp)
+            BrandButton("Ping 5", BrandButtonKind.Primary, {}, Modifier.weight(1f), height = 48.dp)
+            BrandButton("Plan a raid", BrandButtonKind.Secondary, {}, Modifier.weight(1f), height = 48.dp)
+            BrandButton("Change", BrandButtonKind.Secondary, {}, Modifier.weight(1f), height = 48.dp)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
             BrandButton("Turn on", BrandButtonKind.Accent, {}, Modifier.weight(1f), height = 48.dp)
@@ -151,8 +161,8 @@ private fun Panels() {
     Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space4)) {
         Box(Modifier.fillMaxWidth().panel(PanelFrame.Ornate, cave = true)) {
             Column(Modifier.padding(18.dp)) {
-                Text("Onyxia's Lair", style = FsType.sectionReading, color = FsColor.cream)
-                Text("Wed 6 Jan · 7:30 pm", style = ScaledType.meta, color = FsColor.text)
+                Text("Onyxia's Lair", style = FsType.sectionReading, color = FsColor.ledgerInk1)
+                Text("Wed 6 Jan · 7:30 pm", style = ScaledType.meta, color = FsColor.ledgerInk1)
                 Row(Modifier.padding(top = FsSpace.space2), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                     Figure("2", "days")
                     Figure("4", "hours")
@@ -166,9 +176,33 @@ private fun Panels() {
                 "Your guild's sims",
                 Modifier.weight(1f).panel(PanelFrame.Plain).padding(FsSpace.space4),
                 style = ScaledType.bodyStrong,
-                color = FsColor.strong,
+                color = FsColor.ledgerInk1,
             )
-            Text("Updated 2 h ago", Modifier.weight(1f).quietCard().padding(FsSpace.space4), style = ScaledType.meta, color = FsColor.muted)
+            Text("Updated 2 h ago", Modifier.weight(1f).quietCard().padding(FsSpace.space4), style = ScaledType.meta, color = FsColor.ledgerInk2)
+        }
+    }
+}
+
+/** The ledger's small marks: the wax seals (level 0 shows I), the tier plates, a gilt meter, your own row. */
+@Composable
+private fun Marks() {
+    Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3), verticalAlignment = Alignment.CenterVertically) {
+            listOf(0, 1, 2, 3).forEach { WaxSeal(it, 40.dp) }
+            Tier.entries.forEach { TierPlate(it, 40.dp) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3), verticalAlignment = Alignment.CenterVertically) {
+            Text("Healers", style = ScaledType.body, color = FsColor.ledgerInk1)
+            Meter(0.75f, Modifier.weight(1f))
+            Text("6 of 8", style = ScaledType.meta, color = FsColor.ledgerInk2)
+        }
+        Row(Modifier.fillMaxWidth().ownRow().padding(horizontal = FsSpace.space4, vertical = FsSpace.space2)) {
+            Text("12  Thandrel", style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+            Text("1,004 DPS", style = ScaledType.tabular, color = FsColor.ledgerInk1)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(64.dp, 32.dp).enamelPill())
+            LedgerBadge(4)
         }
     }
 }
@@ -176,8 +210,8 @@ private fun Panels() {
 @Composable
 private fun Figure(value: String, unit: String) {
     Column {
-        Text(value, style = FsType.figureBig, color = FsColor.strong)
-        Text(unit, style = ScaledType.meta, color = FsColor.muted)
+        Text(value, style = FsType.figureBig, color = FsColor.ledgerInk1)
+        Text(unit, style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -185,12 +219,12 @@ private fun Figure(value: String, unit: String) {
 private fun Tags() {
     Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
         Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
-            Tag("Officer", FsColor.gold)
+            Tag("Officer", FsColor.ledgerMetalGilt)
             Tag("Killed", FsColor.kill)
             Tag("Wiped", FsColor.wipe)
             Tag("In", FsColor.kill, checked = true)
         }
-        Label12("New for you", color = FsColor.mutedGround)
+        Label12("New for you", color = FsColor.ledgerInk2)
         OfflineStrip("Offline · showing Tuesday's raid")
         StaleStrip("Couldn't refresh the roster", action = "Retry", onAction = {})
     }

@@ -1,5 +1,3 @@
-Open the menu
-Guild
 No raid posted yet.
 Olympus XXVII
 Roster
@@ -10,6 +8,8 @@ Loot history
 Last raid: 4 pieces
 Guild sims
 #7 of 14 in guild sims
+Open the menu
+Guild
 Home
 Guild
 Gear
