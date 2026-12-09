@@ -36,7 +36,7 @@ describe('GearDoll', () => {
     const body = doll({ mode: 'report', meta: 'Warrior', figure: { value: '182.4', unit: 'DPS' } });
     expect(body).toContain('data-testid="paperdoll-frame-slot-head"');
     expect(body).toMatch(/class="pdf-centre[\s\S]*Lionheart Helm[\s\S]*Item level 66 · Stamina \+10/);
-    expect(body).toContain('182.4 <small');
+    expect(body).toMatch(/182\.4<span[^>]*>DPS<\/span>/);
   });
 
   it('lists a worn set with its enchant in green and never draws the frame', () => {

@@ -17,7 +17,7 @@ const option = (page: Page, preset: 'raid' | 'bare') => page.getByTestId(`contro
 const open = (page: Page, url = HEALER_PAGE): Promise<void> => openBis(page, url);
 
 async function expectHealerCells(page: Page): Promise<void> {
-  await expect(figure(page)).toHaveText(/^\d+\.\d HPS$/);
+  await expect(figure(page)).toHaveText(/^Set HPS \d+\.\dHPS/);
   await expect(set(page).getByTestId('bis-healer-overheal')).toHaveText(/^\d+%$/);
   await expect(set(page).getByTestId('bis-healer-mana')).toHaveText(MANA_VALUE);
   await expect(set(page).getByTestId('bis-healer-hpm')).toHaveText(/\d+\.\d/);
@@ -66,7 +66,7 @@ test('no band-level number on a healer band says DPS, and the simulator link is 
 test('the slot lines read in HPS', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the frame shows from 423 px');
   await open(page);
-  const gain = page.locator('[data-region="paperdoll-centre"]').getByTestId('bis-slot-gain');
+  const gain = page.getByTestId('bis-alternatives').getByTestId('bis-slot-gain');
   await expect(gain).toBeVisible();
   await expect(gain).not.toContainText('DPS');
 });

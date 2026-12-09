@@ -168,7 +168,8 @@ test.describe('signed out', () => {
     await expect(band.getByRole('heading', { level: 1 })).toHaveText('Pick your spec');
     await expect(band).toContainText(/Build [\d.]+ · sims updated \d{1,2} [A-Z][a-z]{2}/);
     const box = await band.boundingBox();
-    expect(Math.round(box?.height ?? 0)).toBe(170);
+    // The shared PageHeader band, as on /tiers.
+    expect(Math.round(box?.height ?? 0)).toBe(86);
     await page.setViewportSize({ width: 360, height: 640 });
     await expect(page.getByTestId('home-sign-in')).toBeInViewport();
     await expect(page.getByTestId('home-sign-in')).toHaveAttribute(

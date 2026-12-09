@@ -68,15 +68,6 @@ export const CAVE_ART = art('cave', 800, 1600);
 /** The link preview's background, 1200 x 630 (lib/og.ts). */
 export const OG_ART = `${DIR}/og-art.jpg`;
 
-/** The paperdoll frame (paperdoll_asset.py: real alpha, the owner's band in the centre). */
-export const PAPERDOLL_FRAME = {
-  x1: `${DIR}/paperdoll-frame@1x.webp`,
-  x2: `${DIR}/paperdoll-frame@2x.webp`,
-  /** The frame's intrinsic size at 2x, for the aspect ratio. */
-  width: 1774,
-  height: 2222,
-} as const;
-
 /** The favicons, at the site root where browsers look for them. */
 export const FAVICON = {
   /** The tiny bold flat seal, the tab's icon wherever SVG favicons work. */

@@ -28,6 +28,8 @@ import { button } from '../lib/ui/button';
 import ClassPicker from '../components/ui/ClassPicker.svelte';
 import Page from '../components/ui/Page.svelte';
 import SectionTitle from '../components/ui/SectionTitle.svelte';
+import ArtBleed from '../components/ui/ArtBleed.astro';
+import { LANDSCAPE_ART } from '../lib/ui/hero-art';
 import SpecHero from '../components/tiers/SpecHero.astro';
 import HomeBand from '../components/home/HomeBand.astro';
 import HomeDeletedNotice from '../components/home/HomeDeletedNotice.svelte';
@@ -81,6 +83,7 @@ const classes = pickerClasses(BIS_LINKS);
     }
   </script>
   <main id="main" tabindex="-1" class="home" data-testid="home">
+    <div class="home-out home-out-bleed"><ArtBleed art={LANDSCAPE_ART} /></div>
     <Page testid="home-page">
       <HomeDeletedNotice client:idle-after-load />
       <div class="home-in" data-testid="home-signed-in-root">
@@ -136,13 +139,13 @@ const classes = pickerClasses(BIS_LINKS);
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     /* Beside This week the excerpt has half a column, less than the compact row's fixed tracks
-       need: the name takes what is left (one line, ellipsis), the figures size to their text,
+       need: the name takes what is left (one line, ellipsis), the figures keep fixed tracks under their heads,
        and the bar shows only where the half column holds it (from 1440). */
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-row.ui-rank-cols) {
-      grid-template-columns: 28px 36px minmax(0, 1fr) auto auto;
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-cols) {
+      grid-template-columns: 28px 36px minmax(0, 1fr) 72px 60px;
       column-gap: 12px;
     }
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-bar) {
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] :is(.ui-rr-bar, .ui-rank-heads > :nth-child(4), .ui-rank-heads > :last-child)) {
       display: none;
     }
     .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-title) {
@@ -155,10 +158,10 @@ const classes = pickerClasses(BIS_LINKS);
     }
   }
   @media (min-width: 1440px) {
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-row.ui-rank-cols) {
-      grid-template-columns: 28px 36px minmax(0, 1fr) minmax(48px, 96px) auto auto;
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-cols) {
+      grid-template-columns: 28px 36px minmax(0, 1fr) minmax(48px, 96px) 72px 60px;
     }
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-bar) {
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] :is(.ui-rr-bar, .ui-rank-heads > :nth-child(4))) {
       display: flex;
     }
   }

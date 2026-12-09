@@ -28,6 +28,7 @@
     title,
     meta,
     avatar = null,
+    crest,
     cells,
     gear,
     band,
@@ -48,6 +49,8 @@
     meta?: string;
     /** The character's Battle.net head render (`avatar_url`), else null for the seal. */
     avatar?: string | null;
+    /** Without an avatar, the medallion is this class's crest. */
+    crest?: { cls: string; spec?: string };
     cells: readonly DollCell[];
     gear: readonly CharacterGearSlot[];
     band: BisBand | null;
@@ -190,14 +193,12 @@
 
 <Section
   title={sectionTitle}
-  panel
-  frame="framed"
   action={bisHref === null ? undefined : { label: characterPageCopy.gearAction, href: bisHref }}
   {head}
   testid="character-gear-section"
 >
   <!-- The frame keeps to 640 px, centred. The Upgrades sit in its centre; where it gives way to its
-       list form (under MIN_FRAME_PX, 423 px, lib/ui/paperdoll-frame.ts) they follow the list; on a
+       list (under PHONE_FRAME_PX, 440 px, lib/ui/paperdoll-frame.ts) they follow the list; on a
        panel of 980 px and up (the wide page frame) they stand beside it, every row, and the centre
        keeps the chosen slot. -->
   <div class="@container/gear">
@@ -211,12 +212,13 @@
           {title}
           {meta}
           {avatar}
+          {crest}
           bind:selected
           {centre}
           label={gearCopy.listLabel}
           testid="character-doll"
         />
-        {#if upgrades.length > 0 && !loading}<div class="hidden @max-[423px]:mt-3 @max-[423px]:block">
+        {#if upgrades.length > 0 && !loading}<div class="hidden @max-[439px]:mt-3 @max-[439px]:block">
             {@render upgradeList()}
           </div>{/if}
       </div>

@@ -84,7 +84,7 @@
   :global(.ui-prose:empty + astro-island) .guide-doll-frame {
     margin-top: 0;
   }
-  /* Under the frame's minimum (lib/ui/paperdoll-frame.ts MIN_FRAME_PX) the lane's list says it all. */
+  /* On a phone's column the lane's list says it all. */
   @container (max-width: 422.98px) {
     .guide-doll-frame {
       display: none;

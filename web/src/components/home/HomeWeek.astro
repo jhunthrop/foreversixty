@@ -23,17 +23,18 @@ const { views, build } = Astro.props;
 const CREST_PX = 28;
 ---
 
-<Plate flush={false} testid="home-week">
+<Plate testid="home-week">
   {TIER_FACTION_ORDER.map((faction) => {
     const view = views[faction];
     return (
       <section class="home-week" data-home-faction-panel={faction} aria-labelledby={`home-week-${faction}`}>
-        <header class="home-week-head">
+        <header class="ui-plate-band home-week-head">
           <h2 class="home-week-title" id={`home-week-${faction}`}>
             {weekCopy.title}
           </h2>
           <p class="home-week-since">{view.since}</p>
         </header>
+        <div class="home-week-body">
         <h3 class="home-week-sub home-week-sub--figures">
           {weekCopy.moves}
           <span class="home-week-unit">{weekCopy.unit}</span>
@@ -86,23 +87,28 @@ const CREST_PX = 28;
             ))}
           </div>
         )}
+        </div>
       </section>
     );
   })}
 </Plate>
 
 <style>
+  /* The PlateBand: the title and the since-line (dark ledger spec 9). */
   .home-week-head {
-    display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     align-items: baseline;
     gap: 4px 14px;
-    margin-bottom: 10px;
+    padding-block: 12px;
   }
   .home-week-title {
     margin: 0;
-    font: 400 22px/28px var(--font-title);
-    color: var(--color-text);
+    font: 400 20px/26px var(--font-title);
+    color: var(--color-cream);
+  }
+  .home-week-body {
+    padding: 2px 16px 14px;
   }
   .home-week-since,
   .home-week-empty {

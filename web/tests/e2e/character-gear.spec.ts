@@ -113,8 +113,8 @@ test.describe('the Gear frame at 1440', () => {
     await expect(frameSlot(page, 'head')).toHaveAccessibleName('Head: Green Lens');
     await expect(frameSlot(page, 'off_hand')).toHaveAccessibleName(/two-handed$/);
     await expect(frameSlot(page, 'trinket2')).toHaveCount(0);
-    // No slot line carries the item level (ai-slop review): the frame shows icons alone.
-    await expect(section).not.toContainText('Item level 49');
+    // The named frame (mock 06-paperdoll): each socket's item over its item level.
+    await expect(frameSlot(page, 'head').locator('..')).toContainText(/Green Lens\s*Item level 49/);
     const upgrades = page.locator('.pdf-frame').getByTestId('character-upgrades');
     await expect(upgrades).toBeVisible();
     await expect(upgrades.getByRole('heading', { name: 'Upgrades' })).toBeVisible();
@@ -203,14 +203,14 @@ test.describe('the Gear frame at 1440', () => {
 test.describe('the Gear list form at 390', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('every slot in two columns with its name, the Upgrades under them, never the frame image', async ({
+  test('the compact frame, every slot listed under it with its name, the Upgrades under them', async ({
     page,
   }) => {
     const errors = await open(page);
     await drawn(page);
-    await expect(page.locator('.pdf-frame')).toBeHidden();
+    await expect(page.locator('.pdf-frame')).toBeVisible();
     await expect(listSlot(page, 'head')).toContainText('Green Lens');
-    await expect(listSlot(page, 'head')).not.toContainText('Item level');
+    await expect(listSlot(page, 'head')).toContainText('Head · Item level 49');
     const below = page.getByTestId('character-gear').getByTestId('character-upgrades').last();
     await expect(below).toBeVisible();
     await expect(below).toContainText('Halo of Transcendence');

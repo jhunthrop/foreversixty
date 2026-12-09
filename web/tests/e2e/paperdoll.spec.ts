@@ -44,7 +44,7 @@ test.describe('the sim card at 1280', () => {
     // is the spec and the level, since the page's head already names the character.
     await expect(doll(page).locator('.pdf-frame')).toBeVisible();
     await expect(doll(page).locator('.pdf-list')).toBeHidden();
-    await expect(doll(page).locator('.pdf-title-text')).toHaveText('Fury Warrior');
+    await expect(doll(page).locator('.pdf-title')).toHaveText('Fury Warrior');
     await expect(doll(page).locator('.pdf-meta')).toHaveText('Level 33');
     await expect(socket(page, 'neck')).toHaveCount(0);
     await expect(socket(page, 'off_hand')).toHaveAccessibleName(/Arcanite Reaper, two-handed$/);
@@ -79,8 +79,8 @@ test.describe('the sim card on a 390 phone', () => {
 
   test('the list form: a tap opens the item, a second tap closes it', async ({ page }) => {
     await loadSim(page);
-    // Under the frame's 423 px minimum the frame gives way to the list, and its image is never fetched.
-    await expect(doll(page).locator('.pdf-frame')).toBeHidden();
+    // A phone draws the compact frame with the list under it (mock 02c-phone-bis).
+    await expect(doll(page).locator('.pdf-frame')).toBeVisible();
     await expect(slot(page, 'off_hand')).toContainText('Two-handed');
     // The frame's list form says it all: the worn list beside the frame is hidden here.
     await expect(page.getByTestId('sim-gear-rows')).toBeHidden();
@@ -141,20 +141,27 @@ test.describe('the report "At pull" at 1280', () => {
   });
 });
 
-test.describe('the BiS title plate at 1440', () => {
+test.describe('the BiS frame centre at 1440', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
-  test('the whole title and the figure with its unit sit inside the plate', async ({ page }) => {
+  test('the whole title and the figure with its unit sit inside the centre', async ({ page }) => {
     await page.goto('/bis/hunter/marksmanship/60');
-    const plate = page.locator('.pdf-title').first();
-    await expect(plate.locator('.pdf-figure')).toBeVisible();
-    const edges = await plate.evaluate((el) => {
+    const centre = page.locator('.pdf-centre').first();
+    await expect(centre.locator('.pdf-figure')).toBeVisible();
+    const edges = await centre.evaluate((el) => {
       const box = el.getBoundingClientRect();
       const figure = el.querySelector('.pdf-figure')!.getBoundingClientRect();
-      const title = el.querySelector('.pdf-title-text')!;
-      return { right: box.right, figureRight: figure.right, titleClipped: title.scrollWidth > title.clientWidth };
+      const title = el.querySelector('.pdf-title')!;
+      return {
+        left: box.left,
+        right: box.right,
+        figureLeft: figure.left,
+        figureRight: figure.right,
+        titleClipped: title.scrollWidth > title.clientWidth,
+      };
     });
+    expect(edges.figureLeft).toBeGreaterThanOrEqual(edges.left);
     expect(edges.figureRight).toBeLessThanOrEqual(edges.right);
     expect(edges.titleClipped).toBe(false);
   });

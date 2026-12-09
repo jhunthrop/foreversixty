@@ -46,6 +46,12 @@ export const bisCopy = {
   /** The title bar's meta: "20 to 29", "Pre-raid 60". The faction is the control band's. */
   /** The well's runners-up under the slot's tooltip (book spec 4.3). */
   alternativesTitle: 'Alternatives',
+  /** The readout band's right: what each runner-up's figure is. */
+  alternativesLead: (unit: string): string => `Next best, with the ${unit} each loses`,
+  /** The frame centre's figure label: "Set DPS". */
+  setFigureLabel: (unit: string): string => `Set ${unit}`,
+  /** The frame centre's weights head: "Scale factors, Strength = 1.00". */
+  stackHead: (top: string): string => `Scale factors, ${top} = 1.00`,
   /** The Sources filter leaves no pick at this band: the well says so and offers every source. */
   sourcesEmpty: 'Nothing in these sources for this band.',
   showAllSources: 'Show all sources',
