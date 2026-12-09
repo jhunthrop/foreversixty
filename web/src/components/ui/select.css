@@ -1,10 +1,11 @@
 /* web/src/components/ui/select.css
    The Select primitive's own styles (Select.svelte, Select.astro, SelectSheet and the listbox
    modules in lib/ui; design/specs/2026-10-30-controls-charts.md §A4, §A5, restyled to the flat
-   system of design/specs/2026-11-05-web-layout.md §3.4): the closed field (`.sel`, the face over
+   system of design/specs/2026-11-05-web-layout.md §3.4, then to the dark ledger's recessed field
+   with a bronze rim, design/specs/2026-12-08-dark-ledger-components.md): the closed field (`.sel`, the face over
    the native control or the listbox trigger, identical in both modes so the swap moves nothing)
    and the open list (`.sel-pop`, shown in the top layer by listbox.ts). The field is the
-   segmented control's outline (1 px --color-line, the field radius); the list is the overlay
+   recessed chrome field (--color-chrome-field, a 1 px --color-chrome-field-edge rim); the list is the overlay
    surface (ui/overlay.css). Imported by global.css, so static pages carry it. Tokens only. */
 
 @layer components {
@@ -92,10 +93,10 @@
     align-items: center;
     gap: 8px;
     padding: 0 40px 0 var(--sel-pad);
-    border: 0;
+    border: 1px solid var(--color-chrome-field-edge);
     border-radius: 3px;
-    background: var(--color-trough);
-    box-shadow: var(--shadow-trough);
+    background: var(--color-chrome-field);
+    box-shadow: var(--shadow-chrome-field);
     color: var(--color-text);
     font-size: var(--sel-text);
     font-weight: 600;
@@ -146,7 +147,7 @@
     position: absolute;
     top: 50%;
     right: var(--sel-chev-right);
-    color: var(--color-muted);
+    color: var(--color-chrome-icon);
     translate: 0 -50%;
     transition: rotate 120ms;
   }
@@ -166,7 +167,7 @@
   /* Hover, focus, pressed, open: the control bar's states (layout spec §3.4). */
   .sel:not([data-blocked='true']):hover > .sel-face {
     background:
-      linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-trough);
+      linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-chrome-field);
   }
   .sel:not([data-blocked='true']):hover > .sel-face .sel-chev {
     color: var(--color-strong);
@@ -180,7 +181,7 @@
   }
   .sel[data-open='true'] > .sel-face {
     background:
-      linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-trough);
+      linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-chrome-field);
   }
   .sel[data-open='true'] > .sel-face .sel-chev {
     rotate: 180deg;
@@ -336,7 +337,7 @@
     background: var(--color-hover);
   }
   [role='listbox']:not([aria-multiselectable='true']) .sel-row[aria-selected='true'] {
-    background: var(--color-you-tint);
+    background: var(--color-selected-tint);
     box-shadow: var(--shadow-selected-bar);
   }
   .sel-row[aria-disabled='true'] {
@@ -399,7 +400,7 @@
     position: absolute;
     top: 50%;
     right: 12px;
-    color: var(--color-here);
+    color: var(--color-gilt);
     translate: 0 -50%;
   }
 
@@ -416,9 +417,9 @@
     color: transparent;
   }
   .sel-row[aria-selected='true'] .sel-box {
-    border-color: var(--color-here);
-    background: var(--color-here);
-    color: var(--color-strong);
+    border-color: var(--color-gilt);
+    background: var(--color-gilt);
+    color: var(--color-bg);
   }
 
   /* Group heads stick while their rows scroll (§A4.3). */
@@ -542,8 +543,8 @@
   }
   button.chip-preset[aria-pressed='true'],
   .chip-preset.is-inert[data-lit='true'] {
-    border-color: var(--color-here);
-    background: var(--color-you-tint);
+    border-color: var(--color-gilt);
+    background: var(--color-selected-tint);
     color: var(--color-strong);
   }
   button.chip-preset:focus-visible {

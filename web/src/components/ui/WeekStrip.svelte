@@ -37,6 +37,6 @@
     background: var(--color-line-soft);
   }
   i.on {
-    background: var(--color-here);
+    background: var(--color-gilt);
   }
 </style>

@@ -3,6 +3,7 @@
 @import './tokens.css';
 @import './book.css';
 @import '../components/ui/panel.css';
+@import '../components/ui/button.css';
 @import '../components/ui/band.css';
 @import '../components/ui/overlay.css';
 @import '../components/ui/bar-popover.css';
@@ -32,7 +33,7 @@
 
   html {
     /* The themed scrollbar's thumb (below): a warm grey between the line and the muted text. */
-    --scrollbar-thumb: var(--color-ink-muted);
+    --scrollbar-thumb: var(--color-chrome-muted);
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
@@ -76,10 +77,11 @@
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
-  /* Oxblood checkboxes, site-wide (book spec 3.8: the primary): a disabled one is muted, and
-     the focus ring is the page's gold ring. Surfaces add no local accent-* of their own. */
+  /* Gilt checkboxes, site-wide (dark ledger: a selection is gold, oxblood marks only you and the
+     active nav ribbon): a disabled one is muted, and the focus ring is the page's gold ring.
+     Surfaces add no local accent-* of their own. */
   input[type='checkbox'] {
-    accent-color: var(--color-primary);
+    accent-color: var(--color-gilt);
     color-scheme: dark;
   }
   input[type='checkbox']:disabled {

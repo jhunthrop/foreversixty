@@ -7,7 +7,6 @@ import Button from './Button.svelte';
 import ControlBar from './ControlBar.svelte';
 import Field from './Field.svelte';
 import Figure from './Figure.svelte';
-import Frame from './Frame.svelte';
 import FormRow from './FormRow.svelte';
 import Inspector from './Inspector.svelte';
 import ItemIcon from './ItemIcon.svelte';
@@ -114,17 +113,18 @@ describe('Plate', () => {
     expect(body).not.toContain('card-surface');
   });
 
-  it('frames a featured panel with the bookplate, the lead with the gilt one; no corner flourishes', () => {
+  it('frames a featured panel with the double rule, the lead with the gilt one', () => {
     const framed = html(Plate, { frame: 'framed', children: text('<p>x</p>') });
     const lead = html(Plate, { frame: 'lead', children: text('<p>x</p>') });
     expect(framed).toContain('ui-surface ui-framed');
     expect(lead).toContain('ui-lead');
-    expect(framed + lead).not.toContain('ui-frame-corner');
   });
 
-  it('draws the flat variant and the one fleuron', () => {
+  it('draws the flat variant and the ornate level with its gilt corners, no fleuron', () => {
     expect(html(Plate, { flat: true, children: text('<p>x</p>') })).toContain('ui-surface-flat');
-    expect(html(Plate, { ornate: true, children: text('<p>x</p>') }).match(/ui-fleuron/g)).toHaveLength(1);
+    const ornate = html(Plate, { frame: 'ornate', children: text('<p>x</p>') });
+    expect(ornate).toContain('ui-surface ui-ornate');
+    expect(ornate).not.toContain('ui-fleuron');
   });
 });
 
@@ -133,12 +133,12 @@ describe('frameClass (book spec 3.3)', () => {
     expect(frameClass('plain')).toBe('ui-surface');
     expect(frameClass('framed')).toContain('ui-surface ui-framed');
     expect(frameClass('lead')).toContain('ui-lead');
+    expect(frameClass('ornate')).toBe('ui-surface ui-ornate');
     expect(frameClass('plain', { flat: true })).toContain('ui-surface-flat');
   });
 
-  it('Frame with ornate renders exactly one fleuron', () => {
-    const body = html(Frame, { ornate: true, children: text('<p>x</p>') });
-    expect(body.match(/class="ui-fleuron"/g)).toHaveLength(1);
+  it('Frame and Fleuron are gone: Plate is the one panel', () => {
+    expect(Object.keys(import.meta.glob(['./Frame.svelte', './Fleuron.svelte']))).toEqual([]);
   });
 
   it('FrameCorners is gone', () => {
@@ -203,10 +203,10 @@ describe('Row', () => {
     expect(html(Row, { title: 'Olympus' })).toMatch(/^<div/);
   });
 
-  it('marks the selected row with the you tint and the oxblood edge', () => {
+  it('marks the selected row with the gilt tint and edge', () => {
     const body = html(Row, { title: 'Head', selected: true, rank: '1' });
     expect(body).toContain('aria-current="true"');
-    expect(body).toContain('bg-(--color-you-tint) shadow-(--shadow-selected-bar)');
+    expect(body).toContain('bg-(--color-selected-tint) shadow-(--shadow-selected-bar)');
     expect(body).toContain('grid-cols-[auto_minmax(0,1fr)_auto]');
   });
 
@@ -285,7 +285,7 @@ describe('ItemRow', () => {
   it('is one pressed button when it picks its item, its name no tab stop of its own', () => {
     const body = html(ItemRow, { item: HOOD, build: BUILD, onselect: () => {}, selected: true });
     expect(body).toMatch(/<button[^>]*type="button"[^>]*aria-pressed="true"/);
-    expect(body).toContain('bg-selected');
+    expect(body).toContain('bg-(--color-selected-tint)');
     expect(body).not.toContain('tabindex="0"');
     expect(html(ItemRow, { item: HOOD, build: BUILD })).not.toContain('<button');
   });

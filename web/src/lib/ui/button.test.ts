@@ -26,19 +26,18 @@ describe('button recipes', () => {
     },
   );
 
-  it('primary is the oxblood fill with its dark edge and cream ink (book spec 3.7)', () => {
-    expect(BUTTON_PRIMARY).toContain('bg-primary ');
-    expect(BUTTON_PRIMARY).toContain('border-primary-edge');
+  // The dark ledger (design/specs/2026-12-08-dark-ledger-components.md): the two filled tones
+  // are materials in ui/button.css, so their fill, rim, hover and press live there.
+  it('primary is the red enamel with cream ink', () => {
+    expect(BUTTON_PRIMARY).toContain('ui-enamel ');
     expect(BUTTON_PRIMARY).toContain('text-primary-text');
-    expect(BUTTON_PRIMARY).toContain('hover:bg-primary-hover');
-    expect(BUTTON_PRIMARY).toContain('active:bg-primary-pressed');
+    expect(BUTTON_PRIMARY).not.toContain('bg-primary ');
   });
 
-  it('secondary is the gilt edge on a dark wash with gold ink, pressing to the pressed fill', () => {
-    expect(BUTTON_SECONDARY).toContain('bg-secondary ');
-    expect(BUTTON_SECONDARY).toContain('border-secondary-edge');
-    expect(BUTTON_SECONDARY).toContain('text-gold');
-    expect(BUTTON_SECONDARY).toContain('active:bg-pressed');
+  it('secondary is the gilt bronze with cream ink', () => {
+    expect(BUTTON_SECONDARY).toContain('ui-gilt-bronze ');
+    expect(BUTTON_SECONDARY).toContain('text-primary-text');
+    expect(BUTTON_SECONDARY).not.toContain('bg-secondary ');
   });
 
   it('ghost is gold ink on no ground with 10 px padding', () => {
@@ -76,10 +75,10 @@ describe('button recipes', () => {
     for (const recipe of ALL) expect(recipe).not.toContain('hover:hover:');
   });
 
-  it('md is 40 px; sm is 40 px until a fine pointer at 1024 and up, then 36 px', () => {
+  it('md is 40 px; sm is 40 px until a fine pointer at 1024 and up, then 32 px', () => {
     expect(BUTTON_MD).toBe('h-10');
     expect(BUTTON_SM).toContain('h-10');
-    expect(BUTTON_SM).toContain('lg:[@media(pointer:fine)]:h-9');
+    expect(BUTTON_SM).toContain('lg:[@media(pointer:fine)]:h-8');
   });
 
   it('button() composes a tone and a size, md by default', () => {

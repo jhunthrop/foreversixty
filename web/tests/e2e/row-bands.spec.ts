@@ -137,7 +137,7 @@ test.describe('book rows', () => {
     const mine = page.getByTestId('tier-faction-panel-alliance').getByTestId('tier-row-warrior-fury');
     await expect(mine).toHaveAttribute('aria-current', 'true');
     await expect(mine.locator('[data-rr-you]')).toHaveText('You');
-    await expect(mine).toHaveCSS('box-shadow', await computedShadow(page, '--shadow-selected-bar'));
+    await expect(mine).toHaveCSS('box-shadow', await computedShadow(page, '--shadow-you-bar'));
   });
 
   test('sticky first column ellipsises with title', async ({ page }) => {

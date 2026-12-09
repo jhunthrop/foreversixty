@@ -59,6 +59,6 @@
   }
   .ui-toc a[aria-current] {
     color: var(--color-strong);
-    box-shadow: inset 2px 0 0 var(--color-here);
+    box-shadow: inset 2px 0 0 var(--color-gilt);
   }
 </style>

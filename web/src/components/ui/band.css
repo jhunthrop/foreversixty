@@ -1,8 +1,7 @@
 /* web/src/components/ui/band.css
-   The full-bleed wrapper and the ornamental rule (book spec 2026-12-08 3.2). The painted band is
-   gone: heads and control bars draw on the desk. The ornament sits under the tabs and the toggle,
-   a groove pair with a 6 px diamond at its centre, inside the content column, never wider.
-   Imported by global.css. */
+   The full-bleed wrapper and the rule under the tabs and the toggle (book spec 2026-12-08 3.2; the
+   dark ledger drops the old diamond ornament): a hairline gilt rule over its dark groove, inside
+   the content column, never wider. Imported by global.css. */
 
 @layer components {
   .ui-band {
@@ -13,19 +12,7 @@
     height: 2px;
     margin-top: -1px;
     background:
-      linear-gradient(var(--color-groove), var(--color-groove)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--color-groove-hi), var(--color-groove-hi)) 0 1px / 100% 1px no-repeat;
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 6px;
-      height: 6px;
-      translate: -50% -50%;
-      rotate: 45deg;
-      background: var(--color-ornament);
-    }
+      linear-gradient(var(--rule-gilt), var(--rule-gilt)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--color-groove), var(--color-groove)) 0 1px / 100% 1px no-repeat;
   }
 }

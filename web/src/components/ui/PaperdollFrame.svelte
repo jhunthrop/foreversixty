@@ -440,7 +440,7 @@
     content: '';
     position: absolute;
     inset: -9%;
-    border: 3px solid var(--color-here);
+    border: 3px solid var(--color-gilt);
     border-radius: var(--radius-field);
     box-shadow:
       inset 0 0 0 2px black,
@@ -605,7 +605,7 @@
     height: 38px;
   }
   .pdf-item.pdf-sel .pdf-cell {
-    outline: 2px solid var(--color-here);
+    outline: 2px solid var(--color-gilt);
     outline-offset: 2px;
   }
   .pdf-name {

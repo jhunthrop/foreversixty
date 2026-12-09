@@ -67,19 +67,32 @@
     flex: 0 0 auto;
   }
 }
-/* The trough group (the faction toggle, book spec 3.4): the options sit in a sunk 40 px track,
-   radius 3, so the pair never reads as more tabs; the checked one keeps the tabs' 3 px underline,
-   the hover fill is the shared one above. On a phone the track is the full width, two equal
-   segments. */
+/* Segmented (dark ledger spec 12), the trough group (the faction toggle): one bevelled control,
+   a dark recessed tray with a thin bronze rim; the pressed segment is a raised warm leather plate
+   with a lighter top edge (no underline), so the pair never reads as more tabs. Each faction keeps
+   its crest. On a phone the tray is the full width, two equal segments. */
 .ui-seg--trough {
   gap: 0;
-  border-radius: var(--radius-field);
+  padding: 3px;
+  border-radius: 4px;
   background: var(--color-trough);
-  box-shadow: var(--shadow-trough);
+  box-shadow:
+    var(--shadow-trough),
+    0 0 0 1px var(--color-chrome-field-edge);
 }
 .ui-seg--trough .ui-seg-item {
-  height: 40px;
-  border-radius: var(--radius-field);
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 3px;
+}
+.ui-seg--trough .ui-seg-item[aria-checked='true'] {
+  background:
+    linear-gradient(rgb(255 226 180 / 0.1), transparent 60%),
+    var(--color-raised-lift);
+  box-shadow:
+    inset 0 1px 0 rgb(255 226 180 / 0.22),
+    inset 0 0 0 1px rgb(150 108 58 / 0.55),
+    0 1px 2px rgb(0 0 0 / 0.6);
 }
 @media (max-width: 767px) {
   .ui-seg--trough .ui-seg-item {

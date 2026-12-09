@@ -51,14 +51,13 @@ describe('row bands (row-band sweep 2026-11-01)', () => {
     expect(GLOBAL_CSS).toMatch(
       /:is\(\.row-band-own, \.row-band-mark, \.row-band-target:target, \.row-band-hover:active\) \{\s*border-radius: var\(--radius-field\);/,
     );
-    // The own, marked and addressed rows share the you tint; the own row takes the oxblood edge,
-    // a marked or addressed one the here edge only (book spec 3.5).
+    // The own row takes the you tint and the oxblood edge; a marked or addressed row is selected,
+    // the gilt tint and edge (dark ledger: oxblood marks only you and the nav ribbon).
     expect(GLOBAL_CSS).toMatch(
-      /\.row-band-own,\s*\.row-band-mark,\s*\.row-band-target:target \{\s*background-color: var\(--color-you-tint\);/,
+      /\.row-band-own \{\s*background-color: var\(--color-you-tint\);\s*box-shadow: var\(--shadow-you-bar\);/,
     );
-    expect(GLOBAL_CSS).toMatch(/\.row-band-own \{\s*box-shadow: var\(--shadow-selected-bar\);/);
     expect(GLOBAL_CSS).toMatch(
-      /\.row-band-mark,\s*\.row-band-target:target \{\s*box-shadow: inset 3px 0 0 var\(--color-here\);/,
+      /\.row-band-mark,\s*\.row-band-target:target \{\s*background-color: var\(--color-selected-tint\);\s*box-shadow: var\(--shadow-selected-bar\);/,
     );
     expect(GLOBAL_CSS).toContain(
       '.row-rule:has(+ :is(.row-band-own, .row-band-mark, .row-band-target:target',

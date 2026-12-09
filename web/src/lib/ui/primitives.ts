@@ -241,14 +241,17 @@ export function basisText(basis: GainBasis): string {
 export const PLATE_BASE = 'ui-plate min-w-0';
 export const PLATE_SURFACE = `${PLATE_BASE} ui-surface`;
 
-/** A panel's level (book spec 3.3, each a superset of the last): `plain` the leather pad, `framed`
- *  the pad and the bookplate rule, `lead` the pad and the gilt bookplate rule. */
-export type PanelFrame = 'plain' | 'framed' | 'lead';
+/** A plate's level (dark ledger spec 8, each a superset of the last): `plain` the leather pad with
+ *  its bevelled rim, `framed` plus the bronze double rule, `lead` the gilt double rule (guild boost
+ *  level III), `ornate` the gilt double rule with the gilt corner brackets on raised leather (the
+ *  page's hero card). */
+export type PanelFrame = 'plain' | 'framed' | 'lead' | 'ornate';
 
 const FRAME_CLASS: Record<PanelFrame, string> = {
   plain: 'ui-surface',
   framed: 'ui-surface ui-framed',
   lead: 'ui-surface ui-lead',
+  ornate: 'ui-surface ui-ornate',
 };
 
 /** The classes that draw a panel: its pad and frame, flat (no tile, no lit top) when asked. */

@@ -182,7 +182,7 @@
   color: var(--color-strong);
 }
 .tt-tabs button[aria-selected='true'] {
-  background: var(--color-you-tint);
+  background: var(--color-selected-tint);
   color: var(--color-strong);
   box-shadow: var(--shadow-selected-underline);
 }

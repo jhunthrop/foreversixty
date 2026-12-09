@@ -66,7 +66,7 @@
   }
   .ui-inspector[data-placement='inline'] {
     box-shadow: var(--shadow-selected-bar);
-    background: var(--color-you-tint);
+    background: var(--color-selected-tint);
   }
   .ui-inspector-head,
   .ui-inspector-section {

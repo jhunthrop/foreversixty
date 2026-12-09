@@ -44,20 +44,17 @@
     background-color 120ms ease-out,
     box-shadow 120ms ease-out;
 }
-/* The selected states (book spec 3.5): the viewer's own row takes the you tint and the oxblood
-   edge with its here line; a marked fight and the addressed row the same tint with the here edge
-   only. */
-.row-band-own,
-.row-band-mark,
-.row-band-target:target {
-  background-color: var(--color-you-tint);
-}
+/* The row states (book spec 3.5, dark ledger): the viewer's own row takes the you tint and the
+   oxblood edge with its here line; a marked fight and the addressed row are selected, the gilt
+   tint and edge. */
 .row-band-own {
-  box-shadow: var(--shadow-selected-bar);
+  background-color: var(--color-you-tint);
+  box-shadow: var(--shadow-you-bar);
 }
 .row-band-mark,
 .row-band-target:target {
-  box-shadow: inset 3px 0 0 var(--color-here);
+  background-color: var(--color-selected-tint);
+  box-shadow: var(--shadow-selected-bar);
 }
 .row-band-hover:active {
   background-color: var(--color-raised);

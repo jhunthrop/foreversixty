@@ -1,7 +1,8 @@
 // web/src/lib/ui/button.ts
-// The button recipes (book spec 2026-12-08 3.7): primary the oxblood fill with its dark edge and
-// a cream label, secondary the gilt edge on a dark wash with a gold label, ghost the gold text
-// link, danger the wipe outline; 3 px radius, 600 15 sentence case. A caller composes
+// The button recipes (dark ledger spec 11): primary the oxblood enamel, secondary the gilt bronze,
+// both with a cream label (their materials are ui/button.css .ui-enamel and .ui-gilt-bronze), ghost
+// the quiet gold text link, danger the wipe outline; 3 px radius, 600 15 sentence case, 40 px or
+// 32 px. A caller composes
 // `${BUTTON_PRIMARY} ${BUTTON_MD}`, or takes `button('primary', 'md')`. Disabled keeps its focus
 // (aria-disabled) and reads in the disabled ink; a busy button keeps its look and width
 // (aria-busy="true"; the caller swaps the glyph for ui/Spinner).
@@ -21,16 +22,14 @@ const BASE =
 // string is never emitted.
 
 export const BUTTON_PRIMARY =
-  `${BASE} border-primary-edge text-primary-text bg-primary shadow-[inset_0_1px_0_rgb(255_255_255/.14),0_1px_2px_rgb(0_0_0/.5)] ` +
-  '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary-hover [@media(hover:hover)_and_(pointer:fine)]:hover:text-white ' +
-  'active:bg-primary-pressed active:shadow-[inset_0_1px_2px_rgb(0_0_0/.5)] ' +
-  'disabled:not-aria-busy:bg-primary/35 disabled:not-aria-busy:text-muted aria-disabled:not-aria-busy:bg-primary/35 aria-disabled:not-aria-busy:text-muted';
+  `${BASE} ui-enamel text-primary-text ` +
+  '[@media(hover:hover)_and_(pointer:fine)]:hover:text-white ' +
+  'disabled:not-aria-busy:text-muted aria-disabled:not-aria-busy:text-muted';
 
 export const BUTTON_SECONDARY =
-  `${BASE} border-secondary-edge text-gold bg-secondary shadow-[inset_0_1px_0_rgb(255_226_180/.16)] ` +
-  '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-secondary-hover [@media(hover:hover)_and_(pointer:fine)]:hover:text-gold-hover ' +
-  'active:bg-pressed ' +
-  'disabled:not-aria-busy:text-disabled-text disabled:not-aria-busy:border-gilt/20 aria-disabled:not-aria-busy:text-disabled-text aria-disabled:not-aria-busy:border-gilt/20';
+  `${BASE} ui-gilt-bronze text-primary-text ` +
+  '[@media(hover:hover)_and_(pointer:fine)]:hover:text-white ' +
+  'disabled:not-aria-busy:text-disabled-text aria-disabled:not-aria-busy:text-disabled-text';
 
 export const BUTTON_GHOST =
   `${BASE} text-gold border-transparent bg-transparent px-[10px] ` +
@@ -47,8 +46,8 @@ export const BUTTON_DANGER =
 /** 40 px everywhere (spec 3.7). */
 export const BUTTON_MD = 'h-10';
 
-/** 36 px from 1024 with a fine pointer; 40 px below. */
-export const BUTTON_SM = 'h-10 lg:[@media(pointer:fine)]:h-9';
+/** 32 px from 1024 with a fine pointer (dark ledger spec 11); 40 px below, a finger's size. */
+export const BUTTON_SM = 'h-10 lg:[@media(pointer:fine)]:h-8 lg:[@media(pointer:fine)]:px-[14px]';
 
 export type ButtonTone = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'md' | 'sm';

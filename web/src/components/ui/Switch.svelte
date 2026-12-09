@@ -50,13 +50,13 @@
 >
   <span
     class="group-[:not(:disabled)]:group-hover:border-gold/30 relative block h-[22px] w-10 rounded-full border transition-colors duration-[120ms] motion-reduce:transition-none {checked
-      ? 'border-primary-edge bg-primary'
+      ? 'border-(--btn-rim-hi) bg-(--btn-bronze-top)'
       : 'border-panel-ink bg-trough shadow-trough'}"
     aria-hidden="true"
   >
     <span
       class="absolute top-1/2 block -translate-y-1/2 rounded-full transition-[left,width,background-color] duration-[120ms] group-active:w-5 motion-reduce:transition-none {checked
-        ? 'bg-gilt left-[18px] h-[18px] w-[18px] group-active:left-[16px]'
+        ? 'bg-text left-[18px] h-[18px] w-[18px] group-active:left-[16px]'
         : 'bg-muted left-[2px] h-[18px] w-[18px]'}"
     ></span>
   </span>

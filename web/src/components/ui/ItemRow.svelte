@@ -89,7 +89,7 @@
       slotLabel ? 'ui-item-row--slot' : 'grid-cols-[auto_minmax(0,1fr)_auto]',
       onselect &&
         'hover:bg-hover active:bg-pressed focus-visible:outline-gold cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2',
-      selected && 'bg-selected shadow-selected-bar',
+      selected && 'bg-(--color-selected-tint) shadow-selected-bar',
     ]}
     data-testid={testid}
     data-item-id={item?.id}

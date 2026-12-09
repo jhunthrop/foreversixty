@@ -259,7 +259,7 @@
     flex: none;
     width: 10px;
     height: 3px;
-    background: var(--color-here);
+    background: var(--color-gilt);
   }
   @media (max-width: 767px) {
     .porder-m {

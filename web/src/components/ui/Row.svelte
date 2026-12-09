@@ -101,7 +101,7 @@
     open && selected && '-mx-4',
     element === 'a' &&
       'active:bg-pressed focus-visible:outline-focus hover:bg-(--color-row-hover) focus-visible:outline-2 focus-visible:-outline-offset-2',
-    selected && 'bg-(--color-you-tint) shadow-(--shadow-selected-bar)',
+    selected && 'bg-(--color-selected-tint) shadow-(--shadow-selected-bar)',
   ]}
   aria-current={selected ? 'true' : undefined}
   {id}
