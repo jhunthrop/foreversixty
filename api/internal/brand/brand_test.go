@@ -1,6 +1,7 @@
 package brand
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"flag"
 	"image"
@@ -119,5 +120,29 @@ func TestPreviewLedger(t *testing.T) {
 	defer f.Close()
 	if err := png.Encode(f, img); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSupporterRoleIconIsTheSealAt64(t *testing.T) {
+	raw, err := SupporterRoleIcon()
+	if err != nil {
+		t.Fatal(err)
+	}
+	img, err := png.Decode(bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b := img.Bounds(); b.Dx() != RoleIconPx || b.Dy() != RoleIconPx {
+		t.Fatalf("role icon is %v, want %d square", b, RoleIconPx)
+	}
+	if _, _, _, a := img.At(0, 0).RGBA(); a != 0 {
+		t.Errorf("corner alpha %d, want transparent", a)
+	}
+	r, g, _, a := img.At(RoleIconPx/2, RoleIconPx/2).RGBA()
+	if a == 0 || r <= g {
+		t.Errorf("centre is not red wax: r %d g %d a %d", r, g, a)
+	}
+	if len(raw) > 256<<10 {
+		t.Errorf("role icon is %d bytes, Discord caps it at 256 KiB", len(raw))
 	}
 }

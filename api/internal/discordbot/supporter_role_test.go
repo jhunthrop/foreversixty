@@ -39,8 +39,19 @@ func TestRemoveGuildRoleTakesTheSupporterRole(t *testing.T) {
 	if last.Method != "RemoveMemberRole" || last.ServerID != "srv1" || last.UserID != "998877" || last.RoleID != role {
 		t.Fatalf("call = %+v", last)
 	}
-	rest.ErrFor = map[string]error{"RemoveMemberRole": &APIError{Status: 403, Code: 50013, Message: "Missing Permissions"}}
+	if got, err := svc.SetGuildRoleIcon(ctx, g, role); err != nil || got != guilds.OutcomeGranted {
+		t.Fatalf("icon: %q, %v", got, err)
+	}
+	calls = rest.Calls()
+	if icon := calls[len(calls)-1]; icon.Method != "SetRoleIcon" || icon.ServerID != "srv1" || icon.RoleID != role || len(icon.Icon) == 0 {
+		t.Fatalf("icon call = %+v", icon)
+	}
+	rest.ErrFor = map[string]error{"SetRoleIcon": &APIError{Status: 400, Code: 50101, Message: "boost level"},
+		"RemoveMemberRole":&APIError{Status: 403, Code: 50013, Message: "Missing Permissions"}}
 	if got, err := svc.RemoveGuildRole(ctx, g, supporter, role); err != nil || got != guilds.OutcomeDiscordRefuse {
 		t.Fatalf("refused: %q, %v", got, err)
+	}
+	if got, err := svc.SetGuildRoleIcon(ctx, g, role); err != nil || got != guilds.OutcomeDiscordRefuse {
+		t.Fatalf("icon refused: %q, %v", got, err)
 	}
 }

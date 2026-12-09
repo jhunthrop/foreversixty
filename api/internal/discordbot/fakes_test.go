@@ -10,6 +10,7 @@ import (
 type RESTCall struct {
 	Method, ServerID, ChannelID, MessageID, Token string
 	UserID, RoleID                                string
+	Icon                                          []byte
 	Message                                       Message
 	Commands                                      []Command
 }
@@ -103,6 +104,10 @@ func (f *FakeREST) FollowUp(_ context.Context, token string, m Message) error {
 
 func (f *FakeREST) AddMemberRole(_ context.Context, serverID, userID, roleID string) error {
 	return f.record(RESTCall{Method: "AddMemberRole", ServerID: serverID, UserID: userID, RoleID: roleID})
+}
+
+func (f *FakeREST) SetRoleIcon(_ context.Context, serverID, roleID string, png []byte) error {
+	return f.record(RESTCall{Method: "SetRoleIcon", ServerID: serverID, RoleID: roleID, Icon: png})
 }
 
 func (f *FakeREST) RemoveMemberRole(_ context.Context, serverID, userID, roleID string) error {

@@ -23,12 +23,8 @@ import (
 // post) loads the site's hosted art from here, whatever environment sent it.
 const SiteOrigin = "https://foreversixty.gg"
 
-// SealPath is the round-5 painted seal the site serves as a raster (web/public/seal-400.png): the
-// email header, which has not moved to the book yet.
-const SealPath = "/seal-400.png"
-
 // BookSealPath is the book's oxblood seal as a 400 px PNG (web/public/art/book/seal-400.png): the
-// Discord footer icon and webhook avatar, since Discord draws no SVG.
+// email header, the Discord footer icon and the webhook avatar, since neither draws SVG.
 const BookSealPath = "/art/book/seal-400.png"
 
 // The site's art, copied byte for byte by make sheet-assets (brand_test.go compares the hashes).
@@ -253,4 +249,28 @@ func parsePolygons(d string) ([][][2]float32, error) {
 		out = append(out, cur)
 	}
 	return out, nil
+}
+
+// RoleIconPx is the Discord role icon's size: Discord shows role icons at 16 to 20 px and
+// recommends 64 px art.
+const RoleIconPx = 64
+
+// SupporterRoleIcon is the Supporter role's icon in a guild's Discord server, as PNG bytes: the
+// red wax seal of a level II boost (dark ledger d5), aspect-fit on transparent at RoleIconPx.
+func SupporterRoleIcon() ([]byte, error) {
+	seal, err := BoostBadge(2)
+	if err != nil {
+		return nil, err
+	}
+	out := image.NewNRGBA(image.Rect(0, 0, RoleIconPx, RoleIconPx))
+	b := seal.Bounds()
+	scale := math.Min(float64(RoleIconPx)/float64(b.Dx()), float64(RoleIconPx)/float64(b.Dy()))
+	w, h := int(math.Round(float64(b.Dx())*scale)), int(math.Round(float64(b.Dy())*scale))
+	x0, y0 := (RoleIconPx-w)/2, (RoleIconPx-h)/2
+	xdraw.CatmullRom.Scale(out, image.Rect(x0, y0, x0+w, y0+h), seal, b, xdraw.Over, nil)
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, out); err != nil {
+		return nil, fmt.Errorf("brand: supporter role icon: %w", err)
+	}
+	return buf.Bytes(), nil
 }
