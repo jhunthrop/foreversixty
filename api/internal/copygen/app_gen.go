@@ -4391,6 +4391,9 @@ const RaidHeadSize = "{n}-man"
 // RaidHeadPull is raid.head.pull: pull {clock}
 const RaidHeadPull = "pull {clock}"
 
+// ActivityPosted is activity.posted: Posted {when}
+const ActivityPosted = "Posted {when}"
+
 // GuildTabBelow is guild.tab.below: {n} below {level}
 const GuildTabBelow = "{n} below {level}"
 

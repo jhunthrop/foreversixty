@@ -1616,6 +1616,7 @@
     <string name="raid_role_shortBy" tools:ignore="PluralsCandidate">%1$d short</string>
     <string name="raid_head_size" tools:ignore="PluralsCandidate">%1$d-man</string>
     <string name="raid_head_pull">pull %1$s</string>
+    <string name="activity_posted">Posted %1$s</string>
     <string name="guild_tab_below" tools:ignore="PluralsCandidate">%1$d below %2$d</string>
     <string name="guild_tab_atRange" tools:ignore="PluralsCandidate">%1$d at %2$d to %3$d</string>
     <string name="home_head_level">Level %1$d %2$s</string>

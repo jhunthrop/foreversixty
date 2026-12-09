@@ -5382,6 +5382,11 @@ enum Copy {
         format("raid.head.pull", clock)
     }
 
+    /// Posted {when}
+    static func activityPosted(when: String) -> String {
+        format("activity.posted", when)
+    }
+
     /// {n} below {level}
     static func guildTabBelow(n: Int, level: Int) -> String {
         format("guild.tab.below", n, level)

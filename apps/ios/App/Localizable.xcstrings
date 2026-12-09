@@ -258,6 +258,18 @@
         }
       }
     },
+    "activity.posted": {
+      "comment": "Arguments: 1 when (string)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posted %1$@"
+          }
+        }
+      }
+    },
     "activity.thisWeek": {
       "extractionState": "manual",
       "localizations": {
