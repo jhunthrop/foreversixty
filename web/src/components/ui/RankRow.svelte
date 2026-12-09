@@ -82,7 +82,7 @@
 
 {#snippet figure(item: RankFigure, first: boolean)}
   <span
-    class={['ui-rr-fig', item.phoneOnly && 'md:hidden']}
+    class={['ui-rr-fig', item.phoneOnly && 'md:hidden', item.wideOnly && 'max-md:hidden']}
     data-first={first ? 'true' : undefined}
     data-best={item.best ? 'true' : undefined}
     title={item.best ? item.bestTitle : undefined}
@@ -115,7 +115,12 @@
 >
   <span class="ui-rr-rank" style:color={rankColor} data-testid="rank-rank">{rank}</span>
   <span class="ui-rr-lead"
-    >{#if classSlug !== undefined}<Crest cls={classSlug} spec={specSlug} size={36} class="ui-rr-crest" />{/if}</span
+    >{#if classSlug !== undefined}<Crest
+        cls={classSlug}
+        spec={specSlug}
+        size={36}
+        class="ui-rr-crest"
+      />{/if}</span
   >
   <span class="ui-rr-name">
     <span class="ui-rr-title"

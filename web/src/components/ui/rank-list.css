@@ -540,6 +540,13 @@
   .ui-rank-list[data-compact='true'] .ui-rr-fig {
     font-size: 15px;
   }
+  /* A long spec name takes two lines at most, so a row holds its 56 px (book spec 4.2). */
+  .ui-rank-list[data-compact='true'] .ui-rr-link {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
   /* The row stays two lines: no bar, gap or link strip (the figure itself opens the report). */
   .ui-rank-list[data-compact='true'] .ui-rr-bar,
   .ui-rank-list[data-compact='true'] .ui-rr-gap,

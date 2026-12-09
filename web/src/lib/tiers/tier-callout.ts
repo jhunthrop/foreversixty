@@ -121,7 +121,8 @@ function neighbourAt(rows: readonly TierRow[], index: number): HeroNeighbourInpu
 
 function heroOf(row: TierRow, rows: readonly TierRow[], top: TierRow, faction: Faction): HeroView {
   const index = rows.indexOf(row);
-  const above = index > 0 ? neighbourAt(rows, index - 1) : undefined;
+  // The row above is shown unless it is the leader, which the #1 stat already names.
+  const above = index > 1 ? neighbourAt(rows, index - 1) : undefined;
   const below = neighbourAt(rows, index + 1);
   return heroView({
     spec: heroSpecOf(row),

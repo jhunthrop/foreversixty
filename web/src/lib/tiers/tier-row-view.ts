@@ -9,7 +9,7 @@ import { specViewKey } from './tier-callout';
 import { formatMetric, gapText, specFullName, tiersCopy } from './tier-copy';
 import { hrefsFor, type TierRow } from './tier-list';
 import type { TierCsvRow } from './tier-controls';
-import { moveDelta, moveDirection, moveLabel, moveText, type TierMove } from './tier-moves';
+import { moveCell, moveDirection, moveLabel, moveText, type TierMove } from './tier-moves';
 
 export interface TierRankRowProps {
   rank: string;
@@ -25,6 +25,8 @@ export interface TierRankRowProps {
   nameTestid: string;
   testid: string;
   note?: RankNote;
+  /** Under the bar: a DPS spec level with another to the tenth. */
+  tie?: RankNote;
 }
 
 /** The bar starts at 90% of the lowest spec, so the field's spread shows (directions spec, Tier list). */
@@ -136,18 +138,49 @@ const MOVE_COLOURS: Readonly<Record<ReturnType<typeof moveDirection>, string | u
   new: 'var(--color-muted)',
 };
 
-/** The Change column: "▲2 +12.3" (arrow and number, the colour only a second cue), its words on
- *  hover; on a phone it sits beside the vs #1 under the figure. */
-export function moveFigure(row: TierRow, { move, since }: RowMove): RankFigure {
+/** The Change column: "▼1 −77.4" from 768 (arrow and number, the colour only a second cue), the
+ *  places alone ("▼1") beside vs #1 on a phone; its words on hover. The phone's comes first so a
+ *  phone row keeps it and the vs #1 (RankList `phoneFigures`), the wide one last. */
+export function moveFigures(row: TierRow, { move, since }: RowMove): { phone: RankFigure; wide: RankFigure } {
   const format = (value: number): string => formatMetric(row.role, value);
-  return {
-    value: [moveText(move), moveDelta(move, format)].filter((part) => part !== '').join(' '),
+  const shared = {
     label: since,
     title: moveLabel(move, tiersCopy.units[row.role], format),
     bare: true,
     color: MOVE_COLOURS[moveDirection(move)],
-    testid: 'tier-move',
   };
+  return {
+    phone: { ...shared, value: moveText(move), phoneOnly: true, testid: 'tier-move-phone' },
+    wide: { ...shared, value: moveCell(move, format), wideOnly: true, testid: 'tier-move' },
+  };
+}
+
+function withMove(row: TierRow, figures: RankFigure[], move: RowMove | undefined): RankFigure[] {
+  if (move === undefined) return figures;
+  const { phone, wide } = moveFigures(row, move);
+  const [sorted, ...rest] = figures;
+  const extras = rest.slice(0, -1);
+  const gap = rest.slice(-1);
+  // Phone extras read in order: the move, then vs #1 (both phone-only), then the wide figures.
+  return row.role === 'tank'
+    ? [sorted!, ...extras, wide, phone, ...gap]
+    : [sorted!, phone, ...gap, ...extras, wide];
+}
+
+/** A DPS spec whose figure reads the same as another's to the tenth: the ranks are kept (tier
+ *  rules), the note says the two are level so opposite arrows never read as a real gap. */
+function levelWith(row: TierRow, rows: readonly TierRow[]): RankNote | undefined {
+  if (row.role !== 'dps') return undefined;
+  const shown = formatMetric(row.role, row.metric);
+  const level = rows.filter((other) => other !== row && formatMetric(other.role, other.metric) === shown);
+  if (level.length === 0) return undefined;
+  const names = level.map(specFullName).join(' and ');
+  return { text: `${tiersCopy.levelWith} ${names}`, title: tiersCopy.levelWithTitle };
+}
+
+function levelOf(row: TierRow, rows: readonly TierRow[]): Pick<TierRankRowProps, 'tie'> {
+  const tie = levelWith(row, rows);
+  return tie === undefined ? {} : { tie };
 }
 
 export function rankRowProps(row: TierRow, rows: readonly TierRow[], move?: RowMove): TierRankRowProps {
@@ -161,8 +194,7 @@ export function rankRowProps(row: TierRow, rows: readonly TierRow[], move?: RowM
     specSlug: row.specSlug,
     fraction: barFraction(row, rows),
     // Before the phone-only vs #1, so a phone keeps the gap under the figure at the right.
-    figures:
-      move === undefined ? figures : [...figures.slice(0, -1), moveFigure(row, move), ...figures.slice(-1)],
+    figures: withMove(row, figures, move),
     // The leader's gap reads "best": the column reads against it (the mock's "vs #1").
     gap: {
       text: gapOf(row),
@@ -173,6 +205,7 @@ export function rankRowProps(row: TierRow, rows: readonly TierRow[], move?: RowM
     key: specViewKey(row.classSlug, row.specSlug),
     nameTestid: 'tier-spec-link',
     testid: `tier-row-${row.classSlug}-${row.specSlug}`,
+    ...levelOf(row, rows),
     ...noteOf(row),
   };
 }

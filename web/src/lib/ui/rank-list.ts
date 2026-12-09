@@ -26,6 +26,8 @@ export interface RankFigure {
   color?: string;
   /** Drawn below 768 only: a fact the wide row has a column for (the tier list's vs #1). */
   phoneOnly?: boolean;
+  /** Drawn from 768 only: the wide row's column whose phone form is a shorter sibling figure. */
+  wideOnly?: boolean;
   testid?: string;
 }
 

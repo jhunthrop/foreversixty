@@ -4,7 +4,10 @@
 import { describe, expect, it } from 'vitest';
 import { oneDecimal } from '../format/number';
 import {
+  anyMoved,
+  moveCell,
   moveDelta,
+  movesKey,
   moveDirection,
   moveLabel,
   moveText,
@@ -80,6 +83,25 @@ describe('the move in text', () => {
     expect(moveLabel(fury, 'DPS', oneDecimal)).toBe('Up 1 place, +13.1 DPS');
     expect(moveLabel(mm, 'DPS', oneDecimal)).toBe('Down 1 place, −4.4 DPS');
     expect(moveLabel(combat, 'DPS', oneDecimal)).toBe('New on this list');
+  });
+
+  it('writes the wide cell: places, then a shown change; a held spec its change alone', () => {
+    expect(moveCell(fury, oneDecimal)).toBe('▲1 +13.1');
+    expect(moveCell({ key: 'x', rankChange: 2, metricChange: 0 }, oneDecimal)).toBe('▲2');
+    expect(moveCell(feral, oneDecimal)).toBe('+10.7');
+    expect(moveCell({ key: 'x', rankChange: 0, metricChange: 0.01 }, oneDecimal)).toBe('–');
+    expect(moveCell(combat, oneDecimal)).toBe('New');
+  });
+
+  it('says whether anything on the list moved', () => {
+    const still = { key: 'x', rankChange: 0, metricChange: 0.02 };
+    expect(anyMoved([still, still], oneDecimal)).toBe(false);
+    expect(anyMoved([still, fury], oneDecimal)).toBe(true);
+    expect(anyMoved([combat], oneDecimal)).toBe(true);
+  });
+
+  it('keys the column in the role unit', () => {
+    expect(movesKey('taken / s')).toBe('▲▼ places, then taken / s');
   });
 
   it('says what it compares against', () => {

@@ -105,10 +105,10 @@ describe('mountTierPage', () => {
     const { mountTierPage } = await import('./tier-client');
     mountTierPage();
     await settle();
-    expect(card()).toBe('Protection Paladin | #1 of 1');
+    // No figures from the tank list on the damage page: where it stands, and the link there.
+    expect(card()).toBe('Protection Paladin | Protection Paladin is 1st of 1 Tank specs.');
     expect(shown()).toEqual(['other']);
     expect(field('other').textContent).toBe('On the Tanks list ›');
-    expect(field('guide').getAttribute('href')).toBe('/guides/paladin/protection');
     expect(field('other').getAttribute('href')).toBe('/tiers/tank');
     expect(marked()).toEqual([]);
   });

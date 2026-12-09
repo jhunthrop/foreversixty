@@ -147,14 +147,14 @@ test('the title band names the fight, and the bars are the class colour from 90%
 
 test('only the healer list says under its title what HPS does not count', async ({ page }) => {
   await page.goto('/tiers/healer');
-  // The sentence itself is tier-copy.test.ts's; here it is the one lead on the page, on this list only.
-  await expect(page.locator('.ui-page-header-lead')).toContainText('Shields count for what they soak');
+  // The sentence itself is tier-copy.test.ts's; here it is the band line's title, on this list only.
+  const band = activePanel(page).getByTestId('tier-band-line');
+  await expect(band).toHaveAttribute('title', /Shields count for what they soak/);
   // It names the fight the list ranks on: the logged raid kill, or the stand-in until then.
-  await expect(page.locator('.ui-page-header-lead')).toContainText(
-    /Ranked on (one healer’s share|a stand-in fight)/,
-  );
-  await page.goto('/tiers');
+  await expect(band).toHaveAttribute('title', /Ranked on (one healer’s share|a stand-in fight)/);
   await expect(page.locator('.ui-page-header-lead')).toHaveCount(0);
+  await page.goto('/tiers');
+  await expect(activePanel(page).getByTestId('tier-band-line')).not.toHaveAttribute('title', /.+/);
 });
 
 test('tank list sorts on damage taken, shows maximum health, and the best of each column is green', async ({
@@ -401,7 +401,9 @@ test('signed in on a tank spec: the DPS page points at the Tanks list', async ({
   await page.goto('/tiers');
   await expect(page.getByTestId('tier-answer-other')).toHaveText('On the Tanks list ›');
   await expect(page.getByTestId('tier-answer-other')).toHaveAttribute('href', '/tiers/tank');
-  await expect(page.getByTestId('tier-answer-guide')).toHaveAttribute('href', '/guides/paladin/protection');
+  // No tank figures on the damage page: where it stands on its own list, and the way there.
+  await expect(page.getByTestId('tier-hero')).toContainText(/is \d+(st|nd|rd|th) of \d+ Tank specs\./);
+  await expect(page.getByTestId('tier-hero')).not.toContainText('DPS');
   await expect(activePanel(page).locator('[aria-current="true"]')).toHaveCount(0);
   await page.goto('/tiers/tank');
   await expect(page.getByTestId('tier-answer-name')).toHaveText('Protection Paladin');
@@ -623,14 +625,22 @@ for (const role of ['dps', 'tank', 'healer'] as const) {
     const panel = activePanel(page);
     const rows = panel.locator('[data-rank-key]');
     const count = await rows.count();
-    await expect(panel.getByTestId('tier-move')).toHaveCount(count);
-    for (const text of await panel.getByTestId('tier-move').allTextContents()) {
-      expect(text.trim()).toMatch(/^(?:(?:[▲▼]\d+|–) (?:[+−][\d,]+(?:\.\d)?|0(?:\.0)?)|New)$/);
+    const moves = await panel.getByTestId('tier-move').count();
+    // A list where nothing moved drops the column rather than fill it with dashes.
+    if (moves === 0) {
+      await expect(panel.locator('.ui-rank-heads')).not.toContainText('Change');
+      return;
     }
+    expect(moves).toBe(count);
+    for (const text of await panel.getByTestId('tier-move').allTextContents()) {
+      expect(text.trim()).toMatch(/^(?:[▲▼]\d+(?: [+−][\d,]+(?:\.\d)?)?|[+−][\d,]+(?:\.\d)?|–|New)$/);
+    }
+    // The band says what the arrows and numbers compare against, on a phone as well.
+    await expect(panel.getByTestId('tier-moves-since')).toHaveText(
+      /^ · Since build \d+\.\d+\.\d+\.\d+, \d{1,2} [A-Z][a-z]{2} · ▲▼ places, then .+$/,
+    );
+    await expect(panel.getByTestId('tier-moves-since')).toBeVisible();
     if (test.info().project.name === 'desktop') {
-      await expect(panel.getByTestId('tier-moves-since')).toHaveText(
-        /^ · Since build \d+\.\d+\.\d+\.\d+, \d{1,2} [A-Z][a-z]{2}$/,
-      );
       await expect(panel.locator('.ui-rank-heads')).toContainText('Change');
     }
   });
@@ -647,7 +657,10 @@ test('the hero gives the gap in DPS beside the percent, and at 1920 the specs ei
   await expect(hero.locator('[data-hero-field="gap-dps"]')).toHaveText(/^\d[\d,]*\.\d DPS$/);
   const nbs = hero.locator('.spec-hero-nbs');
   await expect(nbs).toBeVisible();
-  await expect(nbs.locator('[data-hero-nb]:visible')).toHaveCount(2);
+  // The spec below always; the one above unless it is #1, which the hero already names.
+  await expect(nbs.locator('[data-hero-nb="below"]')).toBeVisible();
+  const leader = (await activePanel(page).getByTestId('tier-spec-link').first().textContent())!.trim();
+  await expect(nbs).not.toContainText(leader);
   await expect(nbs.locator('[data-hero-nb="below"] [data-hero-field="nb-delta"]')).toHaveText(
     /^−\d[\d,]*\.\d DPS$/,
   );

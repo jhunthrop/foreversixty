@@ -413,6 +413,9 @@ export const tiersCopy = {
   copyCsv: 'Copy CSV',
   /** The column of each spec's move since the previous build (owner 2026-12-08). */
   changeHead: 'Change',
+  /** A DPS row whose figure equals another's to the tenth. */
+  levelWith: '= level with',
+  levelWithTitle: 'The same DPS to the tenth: the order between them is not a real gap',
   copyCsvLabel: (role: BisRole, faction: Faction): string =>
     `Copy the ${ROLE_LABELS[role]} tier list, ${FACTION_LABELS[faction]}, as CSV`,
   /** The class filter in the control bar. */

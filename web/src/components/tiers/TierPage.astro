@@ -31,11 +31,18 @@ import {
   TIER_FACTION_ORDER,
 } from '../../lib/tiers/tier-controls';
 import { tierCsvRow, type RowMove } from '../../lib/tiers/tier-row-view';
-import { movesSince, tierMoves } from '../../lib/tiers/tier-moves';
+import { anyMoved, movesKey, movesSince, tierMoves } from '../../lib/tiers/tier-moves';
 import { button } from '../../lib/ui/button';
 import { CLASS_SLUGS } from '../../lib/ui/primitives';
 import { specViewKey, tierHeroViews, tierSpecViews } from '../../lib/tiers/tier-callout';
-import { FACTION_LABELS, ROLE_PATHS, ROLE_TABS, classNameOf, tiersCopy } from '../../lib/tiers/tier-copy';
+import {
+  FACTION_LABELS,
+  ROLE_PATHS,
+  ROLE_TABS,
+  classNameOf,
+  formatMetric,
+  tiersCopy,
+} from '../../lib/tiers/tier-copy';
 import { TIER_ROLES, groupByTier, roleHasTiers } from '../../lib/tiers/tier-list';
 import { loadPreviousTierData, loadTierData } from '../../lib/tiers/tier-load';
 import { tierCardModel, tierCardVersion } from '../../lib/tiers/tier-card';
@@ -64,7 +71,16 @@ const moves = Object.fromEntries(TIER_FACTION_ORDER.map((f) => [f, movesFor(f)])
   Faction,
   Map<string, RowMove> | null
 >;
-const hasMoves = TIER_FACTION_ORDER.every((f) => moves[f] !== null);
+// A list that did not change at all (every place held, every figure the same) shows no column.
+const hasMoves =
+  TIER_FACTION_ORDER.every((f) => moves[f] !== null) &&
+  TIER_FACTION_ORDER.some((f) =>
+    anyMoved(
+      [...(moves[f]?.values() ?? [])].map((m) => m.move),
+      (value) => formatMetric(role, value),
+    ),
+  );
+const movesLine = since === null ? null : `${since} · ${movesKey(tiersCopy.units[role])}`;
 const hasData = data.updated !== null;
 const isTank = role === 'tank';
 // The class filter offers the classes this role's lists hold, in the site's class order.
@@ -177,12 +193,7 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
   </script>
   <main id="main" tabindex="-1" class="tier-page" data-testid="tier-page" data-role={role}>
     <Page testid="tier-body">
-      <PageHeader
-        slot="header"
-        title={tiersCopy.title}
-        lead={tiersCopy.lead(role, healerFight)}
-        tone="strong"
-      >
+      <PageHeader slot="header" title={tiersCopy.title} tone="strong">
         <span slot="meta">
           {metaLine}
           {data.updated !== null && (
@@ -237,14 +248,18 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
                 ) : (
                   <Fragment>
                     <div class="tier-tools" data-testid="tier-tools">
-                      <span class="tier-count">
+                      <span
+                        class="tier-count"
+                        title={tiersCopy.lead(role, healerFight)}
+                        data-testid="tier-band-line"
+                      >
                         <span data-tier-count data-testid="tier-count">
                           {tiersCopy.specCount(role, rows.length, rows.length)}
                         </span>
-                        {hasMoves && since !== null && (
+                        {hasMoves && movesLine !== null && (
                           <span data-testid="tier-moves-since">
                             {' · '}
-                            {since}
+                            {movesLine}
                           </span>
                         )}
                       </span>
@@ -359,8 +374,15 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
     font: 600 13px/20px var(--font-body);
     color: var(--color-muted);
   }
+  /* On a phone the band keeps its line (what the Change column compares against), not Copy CSV. */
   @media (max-width: 639px) {
     .tier-tools {
+      min-height: 36px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .tier-tools :global([data-tier-csv]) {
       display: none;
     }
   }

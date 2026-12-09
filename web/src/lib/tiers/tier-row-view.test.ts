@@ -46,18 +46,38 @@ describe('tierCsvRow', () => {
     expect(tierCsvRow(tanks[1]!)).toMatchObject({ value: '300', gap: '+22%' });
   });
 
-  it('adds the move since the previous build as the last figure: arrow, change, words on hover', () => {
-    const move = { key: 'warrior/arms', rankChange: 2, metricChange: 12.34 };
+  it('adds the move since the previous build: the places on a phone, places and change wide', () => {
+    const move = { key: 'warrior/arms', rankChange: -1, metricChange: -12.34 };
     const props = rankRowProps(dps[1]!, dps, { move, since: 'Since build 1.60.1.71037, 2 Dec' });
-    expect(props.figures.at(-2)).toEqual({
-      value: '▲2 +12.3',
+    const phone = props.figures.find((f) => f.testid === 'tier-move-phone');
+    const wide = props.figures.find((f) => f.testid === 'tier-move');
+    expect(phone).toMatchObject({ value: '▼1', phoneOnly: true, color: 'var(--color-wipe)' });
+    expect(wide).toMatchObject({
+      value: '▼1 −12.3',
+      wideOnly: true,
       label: 'Since build 1.60.1.71037, 2 Dec',
-      title: 'Up 2 places, +12.3 DPS',
-      bare: true,
-      color: 'var(--color-kill)',
-      testid: 'tier-move',
+      title: 'Down 1 place, −12.3 DPS',
     });
+    // A phone reads the move, then vs #1; the wide figure comes last.
+    expect(props.figures.map((f) => f.testid)).toEqual([
+      'tier-number',
+      'tier-move-phone',
+      'tier-gap-phone',
+      'tier-move',
+    ]);
     expect(rankRowProps(dps[1]!, dps).figures.some((f) => f.testid === 'tier-move')).toBe(false);
+  });
+
+  it('notes a DPS spec level with another to the tenth', () => {
+    const level = rankRole(
+      [
+        dpsInput('rogue', 'assassination', 'Assassination', 936.1),
+        dpsInput('rogue', 'subtlety', 'Subtlety', 936.1),
+      ],
+      'dps',
+    );
+    expect(rankRowProps(level[0]!, level).tie?.text).toBe('= level with Subtlety Rogue');
+    expect(rankRowProps(dps[0]!, dps).tie).toBeUndefined();
   });
 
   it('carries the spec crest slug on the row props', () => {

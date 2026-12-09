@@ -88,12 +88,14 @@ function showButtons(slot: HTMLElement, shown: readonly CardButton[]): void {
 }
 
 function showSpec(slot: HTMLElement, view: TierSpecView, hero: HeroView, config: ClientConfig): void {
-  fillHero(slot, hero, { bis: view.bisHref, guide: view.guideHref });
   if (view.role === config.role) {
+    fillHero(slot, hero, { bis: view.bisHref, guide: view.guideHref });
     showButtons(slot, []);
     return;
   }
-  // On another role's list: where it stands there, and that list one tab away.
+  // Not on this list: no figures from another role's list here, only where it stands there and
+  // that list one tab away.
+  showHeroMessage(slot, view.fullName, view.title);
   const other = cardButton(slot, 'other');
   other.textContent = `${tiersCopy.card.otherRole(view.role)} ›`;
   other.setAttribute('href', hrefWithFaction(view.rolePath, currentFaction(config)));

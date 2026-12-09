@@ -55,11 +55,31 @@ export function tierMoves(current: readonly MoveRow[], previous: readonly MoveRo
 }
 
 /** "▲2", "▼1", "–" held, "New" for a spec the previous list lacks: an arrow and a number, never
- *  colour alone. */
+ *  colour alone. The phone's form of the cell. */
 export function moveText(move: TierMove): string {
   if (move.rankChange === null) return 'New';
   if (move.rankChange === 0) return HELD;
   return `${move.rankChange > 0 ? UP : DOWN}${Math.abs(move.rankChange)}`;
+}
+
+/** The wide cell: the places moved, then the figure's change when it has one ("▲2", "▼1 −77.4");
+ *  a held spec reads its change alone ("+0.7"), and "–" when nothing moved at all. */
+export function moveCell(move: TierMove, format: (value: number) => string): string {
+  if (move.rankChange === null) return 'New';
+  const delta = moveDelta(move, format);
+  const changed = !/^0(?:\.0)?$/.test(delta);
+  if (move.rankChange === 0) return changed ? delta : HELD;
+  return changed ? `${moveText(move)} ${delta}` : moveText(move);
+}
+
+/** Whether any spec on the list moved a place or changed its figure by a shown digit: a list that
+ *  did not change shows no Change column (nothing to read in a column of dashes). */
+export function anyMoved(moves: Iterable<TierMove>, format: (value: number) => string): boolean {
+  for (const move of moves) {
+    if (move.rankChange === null || move.rankChange !== 0) return true;
+    if (moveCell(move, format) !== HELD) return true;
+  }
+  return false;
 }
 
 /** "+12.3", "−4.1" (U+2212), "0.0" with no change worth a digit; empty for a new spec. */
@@ -92,4 +112,9 @@ export function moveLabel(move: TierMove, unit: string, format: (value: number) 
 /** "Since build 1.60.1.71037, 2 Dec": what the moves compare against. */
 export function movesSince(basis: MovesBasis): string {
   return `Since build ${basis.build}, ${formatDate(basis.updated)}`;
+}
+
+/** The column's key, after the band's "Since build" line: "▲▼ places, then DPS". */
+export function movesKey(unit: string): string {
+  return `${UP}${DOWN} places, then ${unit}`;
 }
