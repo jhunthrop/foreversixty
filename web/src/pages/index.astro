@@ -1,78 +1,144 @@
 ---
 // web/src/pages/index.astro
-// Home, round 5 (design/specs/2026-11-09-directions.md "Home"; mocks design/mocks/directions/png/
-// g-home-*; the parity gate in tests/e2e/parity-home.spec.ts). Signed out, server-rendered on the
-// camp-road hero: "Pick your class" with Sign in beside it, the nine classes leading, then Latest
-// on Forever with the rail beside it: How to start and the raid plaque (the first raids opening), and
-// at the foot the site's own words (HomeAbout: what it does, BiS by role, the build). Signed in, the HomeSignedIn island
-// draws the selected character; the session hint hides the signed-out page before paint
-// (global.css, HOME_OUT_ATTR). The feed's floor of real dated site events is built here, at build
-// time. After an account deletion (`/?deleted=1`) a one-time notice sits under the head.
-import { getCollection } from 'astro:content';
+// Home, the torn-page book (design/specs/2026-12-08-book-redesign.md 4.1; mocks
+// design/mocks/web/torn-nav/shots/review/home-{in,out}-*.png). No slogan (tenet 14).
+// Signed out, server-rendered: the band on the dusk road camp ("Pick your spec", the build and the
+// sims' day, Sign in), "Best in slot by class", then the tier excerpt on Alliance. Signed in: the
+// player's spec card (the tier list's SpecHero on the same art) with the BiS gap as its bottom row,
+// then "This week" beside the tier excerpt. The session hint hides the signed-out page before paint
+// (global.css); the HomeSignedIn island in the card's foot paints the character in. Everything but
+// the gap is built here from the nightly files, for both factions.
 import Base from '../layouts/Base.astro';
 import { HOME_DESCRIPTION, SITE_NAME } from '../lib/seo';
 import { battlenetStartUrl } from '../lib/account/api';
-import { homeCopy } from '../lib/home/home-view';
-import { FLOOR_MIN } from '../lib/home/feed';
-import { buildFloor } from '../lib/home/floor';
-import { floorInputs, raidsOpenIso } from '../lib/home/floor-load';
-import { loadRaidFacts } from '../lib/home/raid-facts-load';
-import PageHeader from '../components/ui/PageHeader.svelte';
+import { BIS_LINKS, pickerClasses } from '../lib/class-picker';
+import { utcDayMonth } from '../lib/dates';
+import { CURRENT_CHARACTER_STORAGE_KEY } from '../lib/current-character-events';
+import { HOME_FACTION_ATTR } from '../lib/home/home-layout';
+import { HOME_HERO_CONFIG_ID, HOME_HERO_ID, type HomeHeroConfig } from '../lib/home/home-hero';
+import { homeCopy, homeHrefs } from '../lib/home/home-view';
+import { loadWeekViews } from '../lib/home/week-load';
+import { readItemTooltipModel } from '../lib/items/lookup-node';
+import { BIS_TOOLTIP_MODELS_ID } from '../lib/bis/page-registry';
+import { tierHeroViews, tierSpecViews } from '../lib/tiers/tier-callout';
+import { TIER_FACTION_ORDER } from '../lib/tiers/tier-controls';
+import { tiersCopy } from '../lib/tiers/tier-copy';
+import { loadTierData } from '../lib/tiers/tier-load';
+import { button } from '../lib/ui/button';
 import ClassPicker from '../components/ui/ClassPicker.svelte';
-import Plate from '../components/ui/Plate.svelte';
+import Page from '../components/ui/Page.svelte';
+import SectionTitle from '../components/ui/SectionTitle.svelte';
+import SpecHero from '../components/tiers/SpecHero.astro';
+import HomeBand from '../components/home/HomeBand.astro';
 import HomeDeletedNotice from '../components/home/HomeDeletedNotice.svelte';
-import HomeFeed from '../components/home/HomeFeed.svelte';
-import HomeFirstRaids from '../components/home/HomeFirstRaids.svelte';
-import HomeGrid from '../components/home/HomeGrid.svelte';
-import HomeHowToStart from '../components/home/HomeHowToStart.svelte';
 import HomeSignedIn from '../components/home/HomeSignedIn.svelte';
-import HomeAbout from '../components/home/HomeAbout.svelte';
-import FeaturedGuilds from '../components/home/FeaturedGuilds.svelte';
-import { aboutView } from '../lib/home/about';
-import { loadAboutFacts } from '../lib/home/about-load';
+import HomeTierExcerpt from '../components/home/HomeTierExcerpt.astro';
+import HomeWeek from '../components/home/HomeWeek.astro';
 import activeBuild from '../data/active-build.json';
 
-const now = new Date();
-const raidsOpen = raidsOpenIso(now);
-const guides = (await getCollection('guides')).map((g) => ({
-  classSlug: g.data.classSlug,
-  spec: g.data.spec,
-  updated: g.data.updated,
-}));
-const changelog = (await getCollection('changelog')).map((e) => ({
-  id: e.id,
-  title: e.data.title,
-  date: e.data.date,
-}));
-const floor = buildFloor(floorInputs(guides, changelog, now));
+const tiers = loadTierData();
+const build = tiers.build ?? activeBuild.build;
+const updated = tiers.updated === null ? null : utcDayMonth(tiers.updated.toISOString());
 const signInHref = battlenetStartUrl('/account?signed_in=1');
-const raids = loadRaidFacts();
-const about = aboutView(loadAboutFacts(raidsOpen));
+const dpsLists = Object.fromEntries(TIER_FACTION_ORDER.map((f) => [f, tiers.lists[f].dps])) as Record<
+  (typeof TIER_FACTION_ORDER)[number],
+  (typeof tiers.lists)['alliance']['dps']
+>;
+const specViews = tierSpecViews(tiers.lists.alliance);
+const heroConfig: HomeHeroConfig = {
+  heroes: Object.fromEntries(
+    TIER_FACTION_ORDER.map((faction) => [faction, tierHeroViews(tiers.lists[faction], faction)]),
+  ) as HomeHeroConfig['heroes'],
+  links: Object.fromEntries(
+    Object.entries(specViews).map(([key, view]) => [key, { bis: view.bisHref, guide: view.guideHref }]),
+  ),
+};
+const week = loadWeekViews(tiers);
+const weekModels = Object.fromEntries(
+  week === null
+    ? []
+    : TIER_FACTION_ORDER.flatMap((faction) =>
+        week[faction].picks.flatMap((pick) => {
+          const model = readItemTooltipModel(build, pick.classSlug, pick.itemId);
+          return model === null ? [] : [[String(pick.itemId), model]];
+        }),
+      ),
+);
+const json = (value: unknown): string => JSON.stringify(value).replace(/</g, '\\u003c');
+const classes = pickerClasses(BIS_LINKS);
 ---
 
 <Base title={SITE_NAME} description={HOME_DESCRIPTION} path="/">
-  <main id="main" tabindex="-1" data-testid="home">
-    <div class="home-out" data-testid="home-signed-out">
-      <PageHeader title={homeCopy.pickClass} />
+  <script is:inline define:vars={{ attribute: HOME_FACTION_ATTR, pointerKey: CURRENT_CHARACTER_STORAGE_KEY }}>
+    // lib/home/home-hero.ts showFaction before paint, from the current character (an inline
+    // script cannot import): a Horde character's excerpt and week never flash Alliance first.
+    try {
+      if (JSON.parse(localStorage.getItem(pointerKey) || 'null')?.faction === 'horde') {
+        document.documentElement.setAttribute(attribute, 'horde');
+      }
+    } catch {
+      // No stored character: the page opens on Alliance.
+    }
+  </script>
+  <main id="main" tabindex="-1" class="home" data-testid="home">
+    <Page testid="home-page">
       <HomeDeletedNotice client:idle-after-load />
-      <HomeGrid>
-        <Plate slot="lead" flush={false} label={homeCopy.pickClass} testid="home-class-picker">
-          <ClassPicker testidPrefix="home-class-" />
-        </Plate>
-        <HomeFeed
-          client:idle-after-load
-          signedIn={false}
-          floor={floor.slice(0, FLOOR_MIN)}
-          build={activeBuild.build}
-        />
-        <HomeHowToStart slot="rail" {signInHref} />
-        <HomeFirstRaids slot="rail" client:idle-after-load {raidsOpen} {raids} build={activeBuild.build} />
-        <div slot="foot" class="flex flex-col gap-(--section-gap)">
-          <FeaturedGuilds client:idle-after-load />
-          <HomeAbout view={about} />
+      <div class="home-in" data-testid="home-signed-in-root">
+        <h1 class="sr-only">{tiersCopy.card.heading}</h1>
+        <div id={HOME_HERO_ID} data-testid="home-signed-in">
+          <SpecHero background="art" nameSize="home" bisHref="/bis" guideHref="/guides" testid="home-hero">
+            <button type="button" class={button('secondary')} data-field="retry" hidden>
+              {homeCopy.tryAgain}
+            </button>
+            <button type="button" class={button('secondary')} data-field="check" hidden>
+              {homeCopy.checkAgain}
+            </button>
+            <a class={button('secondary')} href={homeHrefs.addon} data-field="setup" hidden>
+              {homeCopy.setupAction}
+            </a>
+            <HomeSignedIn slot="foot" client:idle-after-load {build} />
+          </SpecHero>
         </div>
-      </HomeGrid>
-    </div>
-    <HomeSignedIn client:idle-after-load {floor} {raidsOpen} {raids} />
+        <div class="home-in-pair">
+          {week !== null && <HomeWeek views={week} {build} />}
+          <HomeTierExcerpt lists={dpsLists} testid="home-excerpt" />
+        </div>
+      </div>
+      <div class="home-out" data-testid="home-signed-out">
+        <HomeBand {build} {updated} {signInHref} />
+        <section class="home-classes" aria-labelledby="home-classes-title" data-testid="home-class-picker">
+          <SectionTitle id="home-classes-title" title={homeCopy.bestByClass} />
+          <ClassPicker {classes} layout="cards" testidPrefix="home-class-" />
+        </section>
+        <HomeTierExcerpt lists={dpsLists} testid="home-out-excerpt" />
+      </div>
+    </Page>
   </main>
+  <script is:inline type="application/json" id={HOME_HERO_CONFIG_ID} set:html={json(heroConfig)}></script>
+  <script is:inline type="application/json" id={BIS_TOOLTIP_MODELS_ID} set:html={json(weekModels)}></script>
 </Base>
+
+<style>
+  .home-in,
+  .home-out {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+  .home-in-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--gap);
+  }
+  @media (min-width: 1024px) {
+    .home-in-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .home-classes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+</style>

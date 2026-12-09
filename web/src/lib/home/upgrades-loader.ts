@@ -102,6 +102,9 @@ export interface CachedUpgrades {
   band: number;
   result: UpgradesResult;
   items: Item[];
+  /** The band's full best-in-slot set in its own unit (the gap row's "to" figure); absent on an
+   *  answer cached before it was kept. */
+  setDps?: number;
 }
 
 /** One hour, the same shelf life as the data files it is computed from (public/_headers). */
@@ -152,7 +155,13 @@ export function cachedUpgradesFor(
       const ctx = await loadBisContextFor(character, fetchFile);
       if (ctx === null) return null;
       const result = upgradesFor(character, ctx.band, ctx.items);
-      return { specKey: ctx.specKey, band: ctx.band.band, result, items: itemsNamedBy(result, ctx.items) };
+      return {
+        specKey: ctx.specKey,
+        band: ctx.band.band,
+        result,
+        items: itemsNamedBy(result, ctx.items),
+        setDps: ctx.band.set_dps,
+      };
     },
     { scope: 'private', ttlMs: UPGRADES_TTL_MS },
   );

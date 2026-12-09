@@ -1,223 +1,213 @@
 // web/tests/e2e/home.spec.ts
-// Home, round 5 (design/specs/2026-11-09-directions.md, on home B's states): what each state offers
-// and where it leads. The layout is the parity gate's (parity-home.spec.ts); this spec is the behaviour.
+// Home, the torn-page book (design/specs/2026-12-08-book-redesign.md 4.1): signed in it opens on
+// the player's spec card with the BiS gap as the card's bottom row, then This week beside the tier
+// excerpt; signed out a band, the class picker and the excerpt. No slogan on either.
+import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { homeEnvelope, openHome } from './support/home-page';
+import { homeEnvelope, openHome, routeHome } from './support/home-page';
+import { drainShifts, recordShifts } from './support/layout-shift';
 
-// The fixtures' raid starts at 8 pm in the guild's own zone; read it as a player there would.
-test.use({ timezoneId: 'America/Chicago' });
+const SIXTY = { me: 'me-60.json', home: 'home-60.json', guild: 'guild-home-60.json' };
+/** Spec 4.1 item 4: no page ends on more than this much empty desk above the footer. */
+const TRAILING_DESK_MAX = 120;
 
-const SIXTY = { me: 'me-60.json', feed: 'feed-60.json', home: 'home-60.json', guild: 'guild-home-60.json' };
+type MeEnvelope = { json: { data: { characters: Record<string, unknown>[] } } };
 
-test('signed out: Pick your class with Sign in, the nine classes, the feed, how to start and the first raids', async ({
-  page,
-}) => {
-  await openHome(page, { feed: 'feed-out.json' });
-  const out = page.getByTestId('home-signed-out');
-  await expect(out.getByRole('heading', { level: 1 })).toHaveText('Pick your class');
-  await expect(page.getByTestId('home-sign-in')).toHaveAttribute(
-    'href',
-    /\/v1\/auth\/battlenet\/start\?next=/,
-  );
-  await expect(page.getByTestId('home-class-picker').getByRole('link')).toHaveCount(9);
-  const plaque = out.getByTestId('home-raids-countdown');
-  await expect(plaque.getByRole('heading', { level: 2 })).toHaveText('First raids open');
-  await expect(plaque.getByRole('timer')).toHaveAccessibleName('32 days, 6 hours');
-  await expect(plaque.getByTestId('home-raid-zone')).toHaveText([
-    /^\s*Barrow Deeps\s*$/,
-    /^\s*Hyjal Summit\s*$/,
-    /^\s*Onyxia's Lair\s*$/,
-  ]);
-  await expect(out.getByTestId('home-feed-row')).toHaveCount(7);
-  await expect(out.getByTestId('home-feed').getByRole('radiogroup')).toHaveCount(0);
-  await expect(out.getByTestId('home-feed-row').first()).toContainText('4 min ago');
-  await expect(page.getByTestId('home-how-to-start').getByRole('link')).toHaveCount(2);
-  await expect(page.getByTestId('home-signed-in-root')).toBeHidden();
-});
+/** The 60 fixture's character changed in place (no gear, a Horde race). */
+async function routeMeWith(page: Page, change: Record<string, unknown>): Promise<void> {
+  const me = homeEnvelope('me-60.json') as MeEnvelope;
+  me.json.data.characters = me.json.data.characters.map((c) => ({ ...c, ...change }));
+  await page.route('**/v1/me', (route) => route.fulfill(me));
+}
 
-test('signed in at 34: the sim, the first raids with Find a guild, the feed, upgrades and the grade', async ({
-  page,
-}) => {
-  await openHome(page, { me: 'me-34.json', feed: 'feed-34.json', home: 'home-34.json' });
-  await expect(page.getByTestId('home-signed-out')).toBeHidden();
-  const head = page.getByTestId('home-head');
-  await expect(head.getByRole('heading', { level: 1 })).toHaveText('Felsnap');
-  await expect(head).toContainText('Level 34 Dwarf Beast Mastery Hunter');
-  await expect(page.getByTestId('home-figure-sim')).toHaveText(/58\.4\s*DPS/);
-  const plaque = page.getByTestId('home-signed-in-root').getByTestId('home-raids-countdown');
-  await expect(plaque.getByRole('link', { name: /Guilds/ })).toHaveAttribute('href', '/guild');
-  await expect(page.getByTestId('home-feed').getByRole('radiogroup')).toHaveCount(0);
-  await expect(page.getByTestId('home-upgrade')).toHaveCount(5);
-  await expect(page.getByTestId('home-spec-week')).toContainText(
-    'Up from B last week, #4 of 23 damage specs',
-  );
-  await expect(page.getByTestId('home-movers')).toContainText('Climbing this week');
-  await expect(page.getByTestId('home-mover')).toHaveCount(3);
-  await expect(page.getByTestId('home-mover').first()).toContainText('+6');
-  await expect(page.getByTestId('home-upgrades-total')).toContainText(/\+[0-9.,]+ DPS/);
-  await expect(page.getByTestId('home-upgrades-total')).toContainText('1 best in slot');
-  await expect(page.getByTestId('home-guild-sims')).toHaveCount(0);
-});
-
-test('signed in at 60, the guild with no raid planned: the first raids with the guild and your standing', async ({
-  page,
-}) => {
-  await openHome(page, { ...SIXTY, feed: 'feed-guild-none.json', guild: 'guild-home-none.json' });
-  const plaque = page.getByTestId('home-signed-in-root').getByTestId('home-raids-countdown');
-  await expect(plaque).toContainText('Olympus XXVII: no raid planned');
-  await expect(page.getByTestId('home-signed-in-root').getByTestId('home-feed')).not.toContainText('posted');
-  await expect(page.getByTestId('home-guild-facts')).toHaveText(
-    /14 raiders\s*#2 of 4 guild Fury Warriors by item level\s*3 of 4 raid nights attended/,
-  );
-});
-
-test('signed in at 60 in a guild: the raid plaque, the feed, the sims ladder and your spec this week', async ({
-  page,
-}) => {
-  await openHome(page, SIXTY);
-  const plaque = page.getByTestId('home-raid');
-  await expect(plaque.getByRole('heading', { level: 2 })).toHaveText("Onyxia's Lair");
-  await expect(plaque).toContainText('Olympus XXVII · Wednesday 9 December · 8 pm');
-  await expect(plaque.getByRole('timer')).toHaveAccessibleName('33 days, 8 hours');
-  await expect(plaque).toContainText('3 tanks');
-  await expect(page.getByTestId('home-raid-signup-late')).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByTestId('home-raid-signup-in')).toHaveAttribute('aria-checked', 'false');
-  await expect(page.getByTestId('home-raid-signup').getByRole('radio')).toHaveText([
-    'In',
-    'Late',
-    'Bench',
-    'Maybe',
-    'Out',
-  ]);
-  await expect(page.getByTestId('home-raid-prep').getByRole('listitem')).toHaveCount(2);
-  const feed = page.getByTestId('home-signed-in-root').getByTestId('home-feed');
-  await expect(feed).not.toContainText('posted Onyxia');
-  await expect(feed.getByTestId('home-feed-row').first()).toContainText('4 min ago');
-  await expect(feed.getByTestId('home-feed-row').filter({ hasText: 'Thalrin' })).toContainText(
-    'simmed 987 DPS, #2 of 14 (Fury Warrior, 60 raid)',
-  );
-  await expect(feed).not.toContainText('in Olympus XXVII');
-  await expect(page.getByTestId('home-guild-sim')).toHaveCount(6);
-  await expect(page.getByTestId('home-guild-sim').last()).toContainText('Thandrel');
-  await expect(page.getByTestId('home-guild-sim').first()).toContainText('63.7 DPS ahead of you');
-  await expect(page.getByTestId('home-guild-sim').last()).not.toContainText('of you');
-  await expect(page.getByTestId('home-guild-sims')).not.toContainText('Guild page');
-  await expect(page.getByTestId('home-raid-standing')).toHaveText(
-    /#2 of 4 guild Fury Warriors by item level\s*3 of 4 raid nights attended/,
-  );
-  await expect(page.getByTestId('home-head')).toContainText('Item level 61');
-  await expect(page.getByTestId('home-spec-week')).toContainText('#2 of 23 damage specs');
-  await expect(page.getByTestId('home-movers')).toContainText('Top this week');
-  await expect(page.getByTestId('home-upgrades-total')).toContainText('best in slot');
-  await expect(page.getByTestId('home-upgrade-over')).toHaveCount(5);
-});
-
-test('signed in at 41 as a tank: every upgrade and the gap count in score, never DPS', async ({ page }) => {
-  await openHome(page, { me: 'me-41.json', feed: 'feed-34.json', home: 'home-41.json' });
-  await expect(page.getByTestId('home-head')).toContainText('Level 41 Human Protection Warrior');
-  const rows = page.getByTestId('home-upgrade');
-  await expect(rows).toHaveCount(5);
-  await expect(rows.first()).toContainText(/\+[0-9.,]+\s*score/);
-  await expect(page.getByTestId('home-upgrades')).not.toContainText('DPS');
-  await expect(page.getByTestId('home-upgrades-total')).toContainText(/\+[0-9.,]+ score/);
-  await expect(page.getByTestId('home-upgrades-all')).toHaveAttribute('href', /^\/bis\/warrior\/protection/);
-});
-
-test('signed in at 34 in a guild with no raid: one row per sim, the guild beside the clock, See all upgrades', async ({
-  page,
-}) => {
-  await openHome(page, {
-    me: 'me-34-guild.json',
-    feed: 'feed-34-guild.json',
-    home: 'home-34-guild.json',
-    guild: 'guild-home-34.json',
+async function trailingDesk(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const footer = document.querySelector('footer');
+    const panels = [...document.querySelectorAll<HTMLElement>('main .ui-plate')].filter(
+      (node) => node.offsetParent !== null,
+    );
+    const last = Math.max(...panels.map((node) => node.getBoundingClientRect().bottom));
+    return (footer?.getBoundingClientRect().top ?? last) - last;
   });
-  const feed = page.getByTestId('home-signed-in-root').getByTestId('home-feed');
-  const rows = feed.getByTestId('home-feed-row');
-  await expect(rows).toHaveCount(7);
-  await expect(rows.filter({ hasText: 'simmed' })).toHaveCount(3);
-  await expect(rows.filter({ hasText: 'Vessa' })).toHaveCount(1);
-  await expect(rows.filter({ hasText: 'Vessa' })).toContainText(
-    'Vessa simmed 71.2 DPS +3.2 (Combat Rogue, 30 to 39)',
-  );
-  await expect(rows.filter({ hasText: 'Kaelra' })).toContainText('66.9 DPS +2.8');
-  await expect(feed).not.toContainText('Olympus XXVII');
-  await expect(rows.filter({ hasText: 'uploaded' }).first()).toBeVisible();
-  const plaque = page.getByTestId('home-signed-in-root').getByTestId('home-raids-countdown');
-  await expect(plaque.getByTestId('home-raids-guild')).toContainText('Olympus XXVII: no raid planned');
-  // Barrow Deeps and Hyjal Summit have no loot rows yet, so no raid carries a line.
-  await expect(plaque.getByTestId('home-raid-zone').last()).toHaveText(/^\s*Onyxia's Lair\s*$/);
-  await expect(page.getByTestId('home-upgrade')).toHaveCount(5);
-  await expect(page.getByTestId('home-upgrade-over').first()).toContainText(/^over \S/);
-  await expect(page.getByTestId('home-upgrades-all')).toHaveText('See all 13 ›');
-  await expect(page.getByTestId('home-upgrades-all')).toHaveAttribute(
-    'href',
-    /^\/bis\/hunter\/beast-mastery/,
-  );
-});
+}
 
-test('the plaque signs up in place: In saves and checks', async ({ page }) => {
-  await openHome(page, SIXTY);
-  let body: unknown = null;
-  const next = (homeEnvelope('guild-home-60.json').json.data as { next_raid: { counts: object } }).next_raid;
-  await page.route('**/v1/guilds/2/raids/41/signups/**', async (route) => {
-    body = route.request().postDataJSON();
-    // The PUT answers with the raid page's view: the viewer's characters and the signups.
-    const key = decodeURIComponent(new URL(route.request().url()).pathname.split('/signups/')[1]);
-    const raid = {
-      ...next,
-      counts: { ...next.counts, bench: 0, out: 0 },
-      signups: [],
-      viewer: { characters: [{ character_key: key, state: 'in', role: 'dps' }] },
-    };
-    await route.fulfill({ json: { ok: true, data: { raid, moved: null }, error: null, request_id: 'home' } });
+test.describe('signed in', () => {
+  test('answer above the fold: the spec card, its two buttons and the gap row with three upgrades', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await openHome(page, SIXTY);
+    const hero = page.getByTestId('home-hero');
+    await expect(hero.getByTestId('tier-answer-name')).toHaveText('Fury Warrior');
+    await expect(hero.getByTestId('spec-hero-crest')).toHaveAttribute(
+      'src',
+      '/icons/hd/specs/warrior-fury.webp',
+    );
+    await expect(hero.getByTestId('tier-answer-bis')).toBeInViewport();
+    await expect(hero.getByTestId('tier-answer-guide')).toBeInViewport();
+    await expect(page.getByTestId('home-gap-upgrade')).toHaveCount(3);
+    for (const row of await page.getByTestId('home-gap-upgrade').all()) await expect(row).toBeInViewport();
+    await expect(page.getByTestId('home-gap-count')).toHaveText(/^\d+$/);
+    await expect(page.getByTestId('home-gap-figures')).toContainText(/948\.6\s*→?\s*to?\s*[\d,]+\.\d\s*DPS/);
+    await expect(page.getByTestId('home-gap-bis')).toHaveText('Your BiS list');
   });
-  await page.getByTestId('home-raid-signup-in').click();
-  await expect(page.getByTestId('home-raid-signup-in')).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByTestId('home-raid-signup-late')).toHaveAttribute('aria-checked', 'false');
-  expect(body).toMatchObject({ state: 'in', role: 'dps' });
+
+  test('answer above the fold on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await openHome(page, SIXTY);
+    const hero = page.getByTestId('home-hero');
+    await expect(hero.getByTestId('tier-answer-name')).toBeInViewport();
+    await expect(hero.getByTestId('tier-answer-bis')).toBeInViewport();
+  });
+
+  test('two columns from 1024: This week beside the tier excerpt', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await openHome(page, SIXTY);
+    const week = await page.getByTestId('home-week').boundingBox();
+    const excerpt = await page.getByTestId('home-excerpt').boundingBox();
+    expect(week && excerpt && Math.abs(week.y - excerpt.y)).toBeLessThan(2);
+    await expect(page.getByTestId('home-week-move').filter({ visible: true }).first()).toContainText(
+      /[▲▼] #\d+ → #\d+/,
+    );
+  });
+
+  test('the excerpt shows the top five and marks the player', async ({ page }) => {
+    await openHome(page, SIXTY);
+    const rows = page.getByTestId('home-excerpt-rows').locator('li[data-rank-key]').filter({ visible: true });
+    const own = page
+      .getByTestId('home-excerpt-rows')
+      .locator('li[aria-current="true"]')
+      .filter({ visible: true });
+    await expect(own).toHaveCount(1);
+    await expect(own).toHaveAttribute('data-rank-key', 'warrior/fury');
+    expect(await rows.count()).toBeLessThanOrEqual(6);
+  });
+
+  test('no trailing desk at any width', async ({ page }) => {
+    for (const width of [360, 1024, 1440, 2000]) {
+      await page.setViewportSize({ width, height: 900 });
+      await openHome(page, SIXTY);
+      expect(await trailingDesk(page)).toBeLessThanOrEqual(TRAILING_DESK_MAX);
+    }
+  });
+
+  test('no slogan', async ({ page }) => {
+    await openHome(page, SIXTY);
+    await expect(page.locator('body')).not.toContainText(/play your class better/i);
+  });
+
+  test('without imported gear the row says so and points at the sim', async ({ page }) => {
+    await routeHome(page, SIXTY);
+    await routeMeWith(page, { build: undefined });
+    await page.goto('/');
+    await expect(page.getByTestId('home-gap-no-gear')).toContainText("Thandrel's gear isn't imported.");
+    await expect(page.getByTestId('home-gap-no-gear').getByRole('link')).toHaveText('Open in the sim ›');
+  });
+
+  test('faction follows the character', async ({ page }) => {
+    await routeHome(page, SIXTY);
+    await routeMeWith(page, { race: 'Tauren', faction: 'horde' });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-home-faction', 'horde');
+    await expect(page.getByTestId('home-excerpt').locator('[data-home-faction-panel="horde"]')).toBeVisible();
+    await expect(page.getByTestId('home-hero').locator('[data-hero-faction="horde"]')).toBeVisible();
+  });
+
+  test('skeleton holds height: no shift when the account answers late', async ({ page }) => {
+    await recordShifts(page);
+    await routeHome(page, SIXTY);
+    await page.unroute('**/v1/me');
+    const me = homeEnvelope('me-60.json');
+    await page.route('**/v1/me', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      await route.fulfill(me);
+    });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(page.getByTestId('home-gap-loading')).toBeVisible();
+    await drainShifts(page);
+    await expect(page.getByTestId('tier-answer-name').first()).toHaveText('Fury Warrior', {
+      timeout: 10_000,
+    });
+    const shifts = await drainShifts(page);
+    expect(shifts.reduce((a, b) => a + b, 0)).toBeLessThan(0.01);
+  });
+
+  test('error keeps the picker', async ({ page }) => {
+    await routeHome(page, SIXTY);
+    await page.unroute('**/v1/me');
+    await page.route('**/v1/me', (route) => route.fulfill({ status: 500, json: { ok: false, data: null } }));
+    await page.goto('/');
+    const hero = page.getByTestId('home-hero');
+    await expect(hero).toContainText('Your character did not load.');
+    await expect(hero.getByRole('button', { name: 'Try again' })).toBeVisible();
+    await expect(page.getByTestId('home-class-picker')).toBeVisible();
+  });
+
+  test('no character: the card says so, Check again, and the picker under it', async ({ page }) => {
+    await openHome(page, { me: 'me-new.json' });
+    const hero = page.getByTestId('home-hero');
+    await expect(hero).toContainText('Get your character in');
+    await expect(hero.getByRole('button', { name: 'Check again' })).toBeVisible();
+    await expect(page.getByTestId('home-class-picker')).toBeVisible();
+    await expect(page.getByTestId('home-band')).toBeHidden();
+  });
 });
 
-test('a quiet feed fills with real dated site events, the raid opening left to the plaque', async ({
-  page,
-}) => {
-  await openHome(page, { me: 'me-34.json', feed: 'feed-empty.json', home: 'home-34.json' });
-  const rows = page.getByTestId('home-signed-in-root').getByTestId('home-feed-row');
-  await expect(rows).toHaveCount(5);
-  await expect(page.getByTestId('home-signed-in-root').getByTestId('home-feed')).not.toContainText(
-    'First raids open',
-  );
-});
+test.describe('signed out', () => {
+  test('signed out band', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openHome(page, {});
+    const band = page.getByTestId('home-band');
+    await expect(band.getByRole('heading', { level: 1 })).toHaveText('Pick your spec');
+    await expect(band).toContainText(/Build [\d.]+ · sims updated \d{1,2} [A-Z][a-z]{2}/);
+    const box = await band.boundingBox();
+    expect(Math.round(box?.height ?? 0)).toBe(170);
+    await page.setViewportSize({ width: 360, height: 640 });
+    await expect(page.getByTestId('home-sign-in')).toBeInViewport();
+    await expect(page.getByTestId('home-sign-in')).toHaveAttribute(
+      'href',
+      /\/v1\/auth\/battlenet\/start\?next=/,
+    );
+  });
 
-test('the feed fails on its own and comes back with Try again', async ({ page }) => {
-  await openHome(page, { me: 'me-34.json', feed: 'fail', home: 'home-34.json' });
-  const root = page.getByTestId('home-signed-in-root');
-  const error = root.getByTestId('home-feed-error');
-  await expect(error).toContainText('We could not load what is happening on Forever.');
-  await expect(page.getByTestId('home-upgrade')).toHaveCount(5);
-  await page.unroute('**/v1/feed?**');
-  await page.route('**/v1/feed?**', (route) => route.fulfill(homeEnvelope('feed-34.json')));
-  await error.getByRole('button', { name: 'Try again' }).click();
-  await expect(root.getByTestId('home-feed-row')).toHaveCount(7);
-});
+  test('picker grid: 4, 2 and 1 columns; spec links to their best in slot', async ({ page }) => {
+    const columns = async (): Promise<number> =>
+      new Set(
+        await page
+          .getByTestId('home-class-picker')
+          .locator('li')
+          .evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().left))),
+      ).size;
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await openHome(page, {});
+    expect(await columns()).toBe(4);
+    await expect(page.getByTestId('home-class-warrior')).toBeInViewport();
+    await expect(page.getByTestId('home-class-warrior').getByRole('link', { name: 'Fury' })).toHaveAttribute(
+      'href',
+      '/bis/warrior/fury',
+    );
+    await page.setViewportSize({ width: 800, height: 900 });
+    expect(await columns()).toBe(2);
+    await page.setViewportSize({ width: 390, height: 900 });
+    expect(await columns()).toBe(1);
+  });
 
-test('signed in with no character: check again, paste, the addon, and the classes', async ({ page }) => {
-  await openHome(page, { me: 'me-new.json' });
-  await expect(page.getByTestId('home-signed-in-root').getByRole('heading', { level: 1 })).toHaveText(
-    'Get your character in',
-  );
-  await expect(page.getByTestId('home-get-in')).toContainText('Battle.net lists a character');
-  await expect(page.getByTestId('home-check-again')).toBeVisible();
-  await expect(page.getByTestId('home-get-in').getByRole('link')).toHaveCount(2);
-  await expect(
-    page.getByTestId('home-signed-in-root').getByTestId('home-class-picker').getByRole('link'),
-  ).toHaveCount(9);
-});
+  test('tier excerpt defaults to Alliance', async ({ page }) => {
+    await openHome(page, {});
+    const excerpt = page.getByTestId('home-out-excerpt');
+    await expect(excerpt.locator('[data-home-faction-panel="alliance"]')).toBeVisible();
+    await expect(excerpt.locator('[data-home-faction-panel="horde"]')).toBeHidden();
+    await expect(excerpt.locator('li[data-rank-key]').filter({ visible: true })).toHaveCount(5);
+  });
 
-test('a stale session hint gives the signed-out page back', async ({ page }) => {
-  await page.route('**/v1/feed?**', (route) => route.fulfill(homeEnvelope('feed-empty.json')));
-  await page.context().addCookies([{ name: 'fs_csrf', value: 'token', domain: 'localhost', path: '/' }]);
-  await page.goto('/');
-  await expect(page.getByTestId('home-signed-out')).toBeVisible();
-  await expect(page.locator('html[data-home-out]')).toHaveCount(1);
+  test('no slogan, and a stale session hint gives the signed-out page back', async ({ page }) => {
+    await page.context().addCookies([{ name: 'fs_csrf', value: 'token', domain: 'localhost', path: '/' }]);
+    await page.route('**/v1/me', (route) =>
+      route.fulfill({ status: 401, json: { ok: false, data: null, error: { code: 'unauthorized' } } }),
+    );
+    await page.goto('/');
+    await expect(page.getByTestId('home-signed-out')).toBeVisible();
+    await expect(page.locator('body')).not.toContainText(/play your class better/i);
+  });
 });

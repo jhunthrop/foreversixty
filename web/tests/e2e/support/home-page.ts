@@ -81,16 +81,9 @@ export async function routeHome(page: Page, state: HomeState): Promise<void> {
 export async function openHome(page: Page, state: HomeState): Promise<void> {
   await routeHome(page, state);
   await page.goto('/');
-  await expect(page.locator('astro-island:has([data-testid="home-signed-in-root"]):not([ssr])')).toHaveCount(
-    1,
-  );
+  // The book Home's one island is the spec card's foot (components/home/HomeSignedIn.svelte).
+  await expect(page.locator('astro-island:has([data-testid="home-gap"]):not([ssr])')).toHaveCount(1);
   if (state.me === 'pending') return;
-  if (state.me === undefined) {
-    await expect(page.locator('astro-island:has([data-testid="home-feed"]):not([ssr])')).toHaveCount(1);
-  }
-  if (state.home !== undefined) await expect(page.getByTestId('home-figure-sim')).toBeVisible();
-  if (state.feed !== undefined && state.feed !== 'pending') {
-    await expect(page.locator('[data-testid="home-feed"]:visible [aria-busy="true"]')).toHaveCount(0);
-  }
-  if (state.feed !== 'pending') await page.waitForLoadState('networkidle');
+  if (state.me !== undefined) await expect(page.getByTestId('home-gap-loading')).toHaveCount(0);
+  await page.waitForLoadState('networkidle');
 }

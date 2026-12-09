@@ -8,6 +8,7 @@
 // The crests are 128 px lossy WebP (4-7 KB each); the PNGs are gone from public/.
 import { classSlugFromName } from './report/format';
 import { sealFor } from './ui/seal';
+import { specCrestSrc } from './spec-crest';
 import { classColor, isClassSlug, type ClassSlug } from './ui/primitives';
 
 /** The answer boxes' crest (ui/CharacterAnswer `.ui-cans-crest`), painted by the BiS and guide mounts. */
@@ -41,12 +42,16 @@ export interface CrestImage {
 /** The neutral ring around the LX fallback: visible on the row, never a class colour. */
 const NEUTRAL_RING = 'var(--color-muted)';
 
-/** The crest for a class name or slug at a drawn size; an unknown class the LX seal in a muted ring. */
-export function crestImage(cls: string | null | undefined, size: number): CrestImage {
+/** The crest for a class name or slug at a drawn size; an unknown class the LX seal in a muted ring.
+ *  With a spec slug the picture is the spec's own (lib/spec-crest.ts) in the class's ring. */
+export function crestImage(cls: string | null | undefined, size: number, spec?: string): CrestImage {
   const slug = crestSlug(cls);
-  return slug === null
-    ? { src: sealFor(size), ring: NEUTRAL_RING, known: false }
-    : { src: classCrestSrc(slug), ring: classColor(slug), known: true };
+  if (slug === null) return { src: sealFor(size), ring: NEUTRAL_RING, known: false };
+  return {
+    src: spec === undefined ? classCrestSrc(slug) : specCrestSrc(slug, spec),
+    ring: classColor(slug),
+    known: true,
+  };
 }
 
 /** Paints a DOM-built crest `<img>` (the typeahead, the answer boxes): src, ring and fallback flag. */

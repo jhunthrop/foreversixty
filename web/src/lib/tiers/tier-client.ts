@@ -7,6 +7,7 @@ import type { Faction } from '../bis/types';
 import { onCurrentCharacterChange } from '../current-character-events';
 import { afterLoad, hasSessionHint } from '../page-load';
 import { CONTROL_BAR_EVENT, type ControlBarChange } from '../ui/control-bar';
+import { markOwnRow } from '../ui/rank-mark';
 import { hrefWithFaction } from './tier-controls';
 import type { TierSpecView } from './tier-callout';
 import { fillHero, showHeroMessage } from './hero-fill';
@@ -40,17 +41,6 @@ function checkedFaction(config: ClientConfig): Faction | null {
     `[data-param="${config.factionParam}"] [role="radio"][aria-checked="true"]`,
   )?.dataset.value;
   return value === 'horde' || value === 'alliance' ? value : null;
-}
-
-/** Marks the visitor's own row: aria-current and its visually hidden "You" (ui/RankRow.svelte). */
-function markRows(key: string | undefined): void {
-  for (const row of document.querySelectorAll<HTMLElement>('[data-rank-key]')) {
-    const own = key !== undefined && row.dataset.rankKey === key;
-    if (own) row.setAttribute('aria-current', 'true');
-    else row.removeAttribute('aria-current');
-    const you = row.querySelector<HTMLElement>('[data-rr-you]');
-    if (you !== null) you.hidden = !own;
-  }
 }
 
 function applyFaction(config: ClientConfig, faction: Faction): void {
@@ -104,7 +94,7 @@ export function renderAnswer(config: ClientConfig, me: TierMe): void {
   const key = me.kind === 'spec' ? me.key : undefined;
   const view = key === undefined ? undefined : config.views[faction][key];
   const hero = key === undefined ? undefined : config.heroes[faction][key];
-  markRows(view?.role === config.role ? key : undefined);
+  markOwnRow(document, view?.role === config.role ? key : undefined);
   if (view !== undefined && hero !== undefined) showSpec(slot, view, hero, config);
   else showMessage(slot, me);
 }

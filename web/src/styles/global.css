@@ -538,6 +538,21 @@ html:not([data-session='1']) .home-in,
 html[data-home-out] .home-in {
   display: none;
 }
+/* The signed-in card with no spec to show (lib/home/home-layout.ts HOME_MESSAGE_ATTR): its message
+   stays, and the signed-out picker and excerpt show under it in place of the week (book spec 4.1
+   States); the band's Sign in is not for a signed-in player. */
+html[data-session='1'][data-home-message]:not([data-home-out]) .home-out {
+  display: flex;
+}
+html[data-home-message] .home-in-pair,
+html[data-home-message] .home-out-band {
+  display: none;
+}
+/* The tier excerpt and the week are in the HTML for both factions; the character's shows. */
+html:not([data-home-faction='horde']) [data-home-faction-panel='horde'],
+html[data-home-faction='horde'] [data-home-faction-panel='alliance'] {
+  display: none;
+}
 
 /* Blocks that exist only signed in or only signed out, on the same pre-paint session hint, as a
    display:none swap: the hint lands before layout settles, so neither direction shifts. */

@@ -1,0 +1,119 @@
+---
+// web/src/components/home/HomeTierExcerpt.astro
+// The tier list excerpt on Home (book spec 4.1 item 3 and signed out (c)): "Tier list" with the
+// faction label and "damage, level 60", "All N specs ›", the top five rows in the tier list's own
+// rank rows, and the player's row under them with a "…" separator when it is further down. Both
+// factions and every row are in the HTML; the character's faction shows (global.css), the rows
+// past five stay hidden until lib/ui/rank-mark.ts marks one as the player's.
+import FactionLabel from '../ui/FactionLabel.astro';
+import Plate from '../ui/Plate.svelte';
+import RankList from '../ui/RankList.svelte';
+import TierRankRow from '../tiers/TierRankRow.astro';
+import type { Faction } from '../../lib/bis/types';
+import type { TierRow } from '../../lib/tiers/tier-list';
+import { ROLE_PATHS } from '../../lib/tiers/tier-copy';
+import { TIER_FACTION_ORDER, hrefWithFaction } from '../../lib/tiers/tier-controls';
+import { excerptCopy } from '../../lib/home/excerpt-copy';
+import { LINK } from '../../lib/ui/primitives';
+
+interface Props {
+  lists: Record<Faction, readonly TierRow[]>;
+  testid: string;
+}
+
+const { lists, testid } = Astro.props;
+---
+
+<Plate flush={false} testid={testid}>
+  {TIER_FACTION_ORDER.map((faction) => {
+    const rows = lists[faction];
+    return (
+      <section
+        class="home-excerpt"
+        data-home-faction-panel={faction}
+        aria-labelledby={`${testid}-${faction}`}
+      >
+        <header class="home-excerpt-head">
+          <h2 class="home-excerpt-title" id={`${testid}-${faction}`}>
+            {excerptCopy.title}
+          </h2>
+          <span class="home-excerpt-meta">
+            <FactionLabel faction={faction} size={18} />
+            <span>{excerptCopy.meta}</span>
+          </span>
+          <a class={`${LINK} home-excerpt-all`} href={hrefWithFaction(ROLE_PATHS.dps, faction)}>
+            {excerptCopy.all(rows.length)} ›
+          </a>
+        </header>
+        {rows.length === 0 ? (
+          <p class="home-excerpt-empty">{excerptCopy.empty}</p>
+        ) : (
+          <div class="home-excerpt-rows" data-testid={`${testid}-rows`}>
+            <RankList compact label={excerptCopy.listLabel(faction)}>
+              {rows.map((row) => (
+                <TierRankRow row={row} rows={rows} />
+              ))}
+            </RankList>
+          </div>
+        )}
+      </section>
+    );
+  })}
+</Plate>
+
+<style>
+  .home-excerpt-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-bottom: 8px;
+  }
+  .home-excerpt-title {
+    margin: 0;
+    font: 400 22px/28px var(--font-title);
+    color: var(--color-text);
+  }
+  .home-excerpt-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text);
+  }
+  .home-excerpt-all {
+    margin-left: auto;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .home-excerpt-empty {
+    margin: 0;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-muted);
+  }
+  /* The top five (book spec 4.1: "top 5 plus the player's row"), and the player's own row when it is further down, under a groove with a centred
+     "…". Every row is in the HTML (rank-mark.ts marks the own row after load). */
+  .home-excerpt-rows :global(li[data-rank-key]:nth-of-type(n + 6):not([aria-current='true'])) {
+    display: none;
+  }
+  .home-excerpt-rows :global(li[data-rank-key]:nth-of-type(n + 6)[aria-current='true']) {
+    margin-top: 21px;
+    position: relative;
+    overflow: visible;
+  }
+  .home-excerpt-rows :global(li[data-rank-key]:nth-of-type(n + 6)[aria-current='true']::before) {
+    content: '…';
+    position: absolute;
+    top: -21px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    border-top: 1px solid var(--color-groove);
+    font-size: 13px;
+    line-height: 16px;
+    text-align: center;
+    color: var(--color-muted);
+  }
+</style>

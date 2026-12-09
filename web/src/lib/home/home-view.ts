@@ -21,6 +21,7 @@ import {
   sharedHomePickClass,
   sharedHomeSetupAction,
   sharedHomeSignIn,
+  sharedHomeSignedOutTitle,
 } from '../copy/shared/home.generated';
 
 import { oneDecimal } from '../format/number';
@@ -33,6 +34,14 @@ const BAND_SPAN = 9;
 
 export const homeCopy = {
   pickClass: sharedHomePickClass,
+  /** The signed-out band (book spec 5). */
+  pickSpec: sharedHomeSignedOutTitle,
+  signIn: sharedHomeSignIn,
+  bandMeta: (build: string, date: string): string => `Build ${build} · sims updated ${date}`,
+  bestByClass: 'Best in slot by class',
+  /** The signed-in card when the account read fails (book spec 4.1 States). */
+  loadError: 'Your character did not load.',
+  tryAgain: 'Try again',
   howToStart: sharedHomeHowToStart,
   steps: [{ title: sharedHomeSignIn }, { title: ctaCopy.installAddonAndCompanion }],
   openBis: sharedHomeOpenBis,

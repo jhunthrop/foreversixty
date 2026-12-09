@@ -7,6 +7,8 @@ import { CREST_CLASS, crestImage } from '../../lib/class-crest';
 interface Props {
   /** A class name or slug. */
   cls: string;
+  /** A spec slug ('fury'): the spec's own crest in the class's ring (lib/spec-crest.ts). */
+  spec?: string;
   size: number;
   /** Above the fold: skip the lazy deferral (never fetchpriority high, see crest.css). */
   eager?: boolean;
@@ -14,8 +16,8 @@ interface Props {
   testid?: string;
 }
 
-const { cls, size, eager = false, class: extra, testid } = Astro.props;
-const image = crestImage(cls, size);
+const { cls, spec, size, eager = false, class: extra, testid } = Astro.props;
+const image = crestImage(cls, size, spec);
 ---
 
 <img
