@@ -95,17 +95,17 @@ struct ForeverShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: SignUpForRaidIntent(state: .in, askFirst: true),
             phrases: ["Sign me up for tonight's raid in \(.applicationName)"],
-            shortTitle: "intent.state.in", systemImageName: "checkmark.circle"
+            shortTitle: "shared.raid.answer.going", systemImageName: "checkmark.circle"
         )
         AppShortcut(
             intent: SignUpForRaidIntent(state: .late, askFirst: true),
             phrases: ["Tell \(.applicationName) I'm late"],
-            shortTitle: "intent.state.late", systemImageName: "clock"
+            shortTitle: "shared.raid.answer.late", systemImageName: "clock"
         )
         AppShortcut(
             intent: SignUpForRaidIntent(state: .out, askFirst: true),
             phrases: ["Mark me out of the next raid in \(.applicationName)"],
-            shortTitle: "intent.state.out", systemImageName: "xmark.circle"
+            shortTitle: "shared.raid.answer.cant", systemImageName: "xmark.circle"
         )
         AppShortcut(
             intent: NextUpgradeIntent(), phrases: ["What's my next upgrade in \(.applicationName)"],

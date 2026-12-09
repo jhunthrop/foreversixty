@@ -111,11 +111,11 @@ class CalendarPlanner(private val res: Resources, private val clock: RaidClock) 
 
     @StringRes
     private fun stateWord(state: SignupState?): Int = when (state) {
-        SignupState.In -> R.string.calendar_event_in
-        SignupState.Late -> R.string.calendar_event_late
-        SignupState.Bench -> R.string.calendar_event_bench
-        SignupState.Maybe -> R.string.raid_state_maybe
-        SignupState.Out -> R.string.calendar_event_out
+        SignupState.In -> R.string.shared_raid_answer_going
+        SignupState.Late -> R.string.shared_raid_answer_late
+        SignupState.Bench -> R.string.shared_raid_answer_bench
+        SignupState.Maybe -> R.string.shared_raid_answer_maybe
+        SignupState.Out -> R.string.shared_raid_answer_cant
         null -> R.string.calendar_event_notSigned
     }
 

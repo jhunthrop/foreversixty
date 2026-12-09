@@ -72,10 +72,10 @@ struct RosterGroups: Equatable, Sendable {
             case .tanks: Copy.raidGroupTanks
             case .healers: Copy.raidGroupHealers
             case .dps: Copy.raidGroupDps
-            case .late: Copy.raidGroupLate
-            case .bench: Copy.raidGroupBench
-            case .maybe: Copy.raidGroupMaybe
-            case .out: Copy.raidGroupOut
+            case .late: Copy.sharedRaidAnswerLate
+            case .bench: Copy.sharedRaidAnswerBench
+            case .maybe: Copy.sharedRaidAnswerMaybe
+            case .out: Copy.sharedRaidAnswerCant
             }
         }
 

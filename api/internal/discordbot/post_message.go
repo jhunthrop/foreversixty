@@ -27,13 +27,13 @@ const (
 )
 
 // signUpStates are the five sign-up buttons, in row order: Label is the button's answer
-// (Going, Late, Bench, Maybe, Can't), Word the state as a sentence says it ("is In").
+// (Going, Late, Bench, Maybe, Can't), Word the state as a sentence says it ("is Going").
 var signUpStates = []struct{ State, Label, Word string }{
-	{guilds.SignupIn, copygen.SharedRaidAnswerGoing, copygen.RaidStateIn},
-	{guilds.SignupLate, copygen.SharedRaidAnswerLate, copygen.RaidStateLate},
-	{guilds.SignupBench, copygen.SharedRaidAnswerBench, copygen.RaidStateBench},
-	{guilds.SignupMaybe, copygen.SharedRaidAnswerMaybe, copygen.RaidStateMaybe},
-	{guilds.SignupOut, copygen.SharedRaidAnswerCant, copygen.RaidStateOut},
+	{guilds.SignupIn, copygen.SharedRaidAnswerGoing, copygen.SharedRaidAnswerGoing},
+	{guilds.SignupLate, copygen.SharedRaidAnswerLate, copygen.SharedRaidAnswerLate},
+	{guilds.SignupBench, copygen.SharedRaidAnswerBench, copygen.SharedRaidAnswerBench},
+	{guilds.SignupMaybe, copygen.SharedRaidAnswerMaybe, copygen.SharedRaidAnswerMaybe},
+	{guilds.SignupOut, copygen.SharedRaidAnswerCant, copygen.SharedRaidAnswerCant},
 }
 
 // answerRows are the sign-up answers on one row and the link after them on its own: five

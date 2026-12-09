@@ -124,14 +124,14 @@ object RaidNotificationActions {
         val ids = when (category) {
             // Raid night's countdown carries the same four answers (spec F2, mock m-android-lock).
             RaidPushCategory.SIGNUP, RaidPushCategory.LIVE -> listOf(
-                RaidPushCategory.ACTION_IN to context.getString(R.string.push_action_in),
-                RaidPushCategory.ACTION_LATE to context.getString(R.string.push_action_late),
-                RaidPushCategory.ACTION_BENCH to context.getString(R.string.push_action_bench),
-                RaidPushCategory.ACTION_OUT to context.getString(R.string.push_action_out),
+                RaidPushCategory.ACTION_IN to context.getString(R.string.shared_raid_answer_going),
+                RaidPushCategory.ACTION_LATE to context.getString(R.string.shared_raid_answer_late),
+                RaidPushCategory.ACTION_BENCH to context.getString(R.string.shared_raid_answer_bench),
+                RaidPushCategory.ACTION_OUT to context.getString(R.string.shared_raid_answer_cant),
             )
             RaidPushCategory.ASK_SPEC -> listOf(
                 RaidPushCategory.ACTION_ASK_SPEC to context.getString(R.string.push_action_askSpec),
-                RaidPushCategory.ACTION_OUT to context.getString(R.string.push_action_out),
+                RaidPushCategory.ACTION_OUT to context.getString(R.string.shared_raid_answer_cant),
             )
             RaidPushCategory.CHOOSE -> listOf(RaidPushCategory.ACTION_CHOOSE to context.getString(R.string.push_action_choose))
             else -> emptyList()

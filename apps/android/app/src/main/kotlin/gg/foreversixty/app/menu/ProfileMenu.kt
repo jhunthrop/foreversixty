@@ -386,13 +386,13 @@ private fun characterLine(character: AccountCharacter): String = listOfNotNull(
 
 @StringRes
 private fun labelOf(destination: MenuDestination): Int = when (destination) {
-    MenuDestination.Guides -> R.string.menu_guides
-    MenuDestination.Tiers -> R.string.menu_tiers
+    MenuDestination.Guides -> R.string.shared_nav_guides
+    MenuDestination.Tiers -> R.string.shared_nav_tierList
     MenuDestination.PatchNotes -> R.string.menu_patchNotes
-    MenuDestination.Sims -> R.string.menu_sims
-    MenuDestination.Logs -> R.string.menu_logs
-    MenuDestination.Planner -> R.string.menu_planner
-    MenuDestination.Rankings -> R.string.menu_rankings
+    MenuDestination.Sims -> R.string.shared_nav_sim
+    MenuDestination.Logs -> R.string.shared_nav_reports
+    MenuDestination.Planner -> R.string.shared_nav_planner
+    MenuDestination.Rankings -> R.string.shared_nav_rankings
     MenuDestination.Notifications -> R.string.menu_notifications
     MenuDestination.Devices -> R.string.menu_devices
     MenuDestination.OfflineData -> R.string.menu_offlineData

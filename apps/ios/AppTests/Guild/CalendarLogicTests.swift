@@ -25,9 +25,9 @@ struct CalendarPlanTests {
     func title() throws {
         #expect(try draft(31).title == "Onyxia's Lair · In")
         #expect(try draft(32).title == "Barrow Deeps · Not signed up")
-        #expect(CalendarPlan.state(of: ["out", "bench"]) == Copy.calendarEventBench)
-        #expect(CalendarPlan.state(of: ["late", "in"]) == Copy.calendarEventIn)
-        #expect(CalendarPlan.state(of: ["out"]) == Copy.calendarEventOut)
+        #expect(CalendarPlan.state(of: ["out", "bench"]) == Copy.sharedRaidAnswerBench)
+        #expect(CalendarPlan.state(of: ["late", "in"]) == Copy.sharedRaidAnswerGoing)
+        #expect(CalendarPlan.state(of: ["out"]) == Copy.sharedRaidAnswerCant)
         #expect(CalendarPlan.state(of: []) == Copy.calendarEventNotSigned)
     }
 

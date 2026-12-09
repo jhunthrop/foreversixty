@@ -1209,21 +1209,6 @@ enum Copy {
     /// Your sign-up
     static var raidYourSignup: String { text("raid.yourSignup") }
 
-    /// In
-    static var raidStateIn: String { text("raid.state.in") }
-
-    /// Late
-    static var raidStateLate: String { text("raid.state.late") }
-
-    /// Bench
-    static var raidStateBench: String { text("raid.state.bench") }
-
-    /// Maybe
-    static var raidStateMaybe: String { text("raid.state.maybe") }
-
-    /// Out
-    static var raidStateOut: String { text("raid.state.out") }
-
     /// Tank
     static var raidRoleTank: String { text("raid.role.tank") }
 
@@ -1301,18 +1286,6 @@ enum Copy {
 
     /// DPS
     static var raidGroupDps: String { text("raid.group.dps") }
-
-    /// Late
-    static var raidGroupLate: String { text("raid.group.late") }
-
-    /// Bench
-    static var raidGroupBench: String { text("raid.group.bench") }
-
-    /// Maybe
-    static var raidGroupMaybe: String { text("raid.group.maybe") }
-
-    /// Out
-    static var raidGroupOut: String { text("raid.group.out") }
 
     /// Not signed up
     static var raidGroupNotSigned: String { text("raid.group.notSigned") }
@@ -1491,13 +1464,13 @@ enum Copy {
     /// Copied
     static var officerCopied: String { text("officer.copied") }
 
-    /// Locking tells everyone signed up whether they are In or on the Bench.
+    /// Locking tells everyone signed up whether they are Going or on the Bench.
     static var officerLockNote: String { text("officer.lockNote") }
 
     /// Locked. Everyone signed up was told the roster; moves you make now tell the raider at once.
     static var officerLockedNote: String { text("officer.lockedNote") }
 
-    /// Sign-ups locked. {n} In and {b} on the Bench were told.
+    /// Sign-ups locked. {n} Going and {b} on the Bench were told.
     static func officerLockedToast(n: Int, b: Int) -> String {
         format("officer.lockedToast", n, b)
     }
@@ -1510,7 +1483,7 @@ enum Copy {
         format("officer.menu.head", name, state, role)
     }
 
-    /// Move to In
+    /// Move to Going
     static var officerMoveIn: String { text("officer.move.in") }
 
     /// Move to Bench
@@ -1519,7 +1492,7 @@ enum Copy {
     /// Remove from the raid
     static var officerMoveRemove: String { text("officer.move.remove") }
 
-    /// Add as In
+    /// Add as Going
     static var officerMoveAddIn: String { text("officer.move.addIn") }
 
     /// Add as Bench
@@ -1996,7 +1969,7 @@ enum Copy {
     /// A raid is short a day before
     static var notifEventRaidShort: String { text("notif.event.raidShort") }
 
-    /// Someone drops to Out inside a day
+    /// Someone drops to Can't inside a day
     static var notifEventLateChange: String { text("notif.event.lateChange") }
 
     /// Phase and raid dates
@@ -2048,15 +2021,6 @@ enum Copy {
     /// Your notification settings did not load.
     static var notifFailed: String { text("notif.failed") }
 
-    /// In
-    static var pushActionIn: String { text("push.action.in") }
-
-    /// Late
-    static var pushActionLate: String { text("push.action.late") }
-
-    /// Out
-    static var pushActionOut: String { text("push.action.out") }
-
     /// Choose a spec
     static var pushActionAskSpec: String { text("push.action.askSpec") }
 
@@ -2068,9 +2032,6 @@ enum Copy {
 
     /// Open
     static var pushActionOpenLoot: String { text("push.action.openLoot") }
-
-    /// Bench
-    static var pushActionBench: String { text("push.action.bench") }
 
     /// Review
     static var pushActionReview: String { text("push.action.review") }
@@ -2188,7 +2149,7 @@ enum Copy {
     /// You’re in
     static var firstPermissionEyebrow: String { text("first.permission.eyebrow") }
 
-    /// Get raid sign-ups here. Answer In, Late, Bench or Out from the notification, without opening the app.
+    /// Get raid sign-ups here. Answer Going, Late, Bench, Maybe or Can't from the notification, without opening the app.
     static var firstPermissionBody: String { text("first.permission.body") }
 
     /// Turn on notifications
@@ -2569,26 +2530,8 @@ enum Copy {
     /// Hide low-level characters
     static var menuHideLow: String { text("menu.hideLow") }
 
-    /// Guides
-    static var menuGuides: String { text("menu.guides") }
-
-    /// Tiers
-    static var menuTiers: String { text("menu.tiers") }
-
     /// Patch notes
     static var menuPatchNotes: String { text("menu.patchNotes") }
-
-    /// Sims
-    static var menuSims: String { text("menu.sims") }
-
-    /// Logs and reports
-    static var menuLogs: String { text("menu.logs") }
-
-    /// Planner
-    static var menuPlanner: String { text("menu.planner") }
-
-    /// Rankings
-    static var menuRankings: String { text("menu.rankings") }
 
     /// Offline data
     static var menuOfflineData: String { text("menu.offlineData") }
@@ -3995,7 +3938,7 @@ enum Copy {
     /// Current character
     static var widgetCurrentCharacter: String { text("widget.currentCharacter") }
 
-    /// Your guild's next raid and your answer. Answer In, Late, Bench or Out from here.
+    /// Your guild's next raid and your answer. Answer Going, Late, Bench, Maybe or Can't from here.
     static var widgetGalleryRaid: String { text("widget.gallery.raid") }
 
     /// Your next upgrades and what each one gains.
@@ -4689,7 +4632,7 @@ enum Copy {
     /// All planned
     static var calendarWhichAll: String { text("calendar.which.all") }
 
-    /// Only ones I am In or Late for
+    /// Only ones I am Going or Late for
     static var calendarWhichMine: String { text("calendar.which.mine") }
 
     /// Alert
@@ -4758,7 +4701,7 @@ enum Copy {
     /// The link was not reset. Try again.
     static var calendarResetError: String { text("calendar.resetError") }
 
-    /// Your sign-up shows in the event title: “Onyxia's Lair · In”. Changing it in the app changes the event.
+    /// Your sign-up shows in the event title: “Onyxia's Lair · Going”. Changing it in the app changes the event.
     static var calendarFooter: String { text("calendar.footer") }
 
     /// Forever Sixty raids
@@ -4768,18 +4711,6 @@ enum Copy {
     static func calendarEventTitle(zone: String, state: String) -> String {
         format("calendar.event.title", zone, state)
     }
-
-    /// In
-    static var calendarEventIn: String { text("calendar.event.in") }
-
-    /// Late
-    static var calendarEventLate: String { text("calendar.event.late") }
-
-    /// Bench
-    static var calendarEventBench: String { text("calendar.event.bench") }
-
-    /// Out
-    static var calendarEventOut: String { text("calendar.event.out") }
 
     /// Not signed up
     static var calendarEventNotSigned: String { text("calendar.event.notSigned") }
@@ -5223,17 +5154,8 @@ enum Copy {
     /// Open my best in slot list
     static var intentOpenBisTitle: String { text("intent.openBis.title") }
 
-    /// In for the next raid
+    /// Going to the next raid
     static var intentControlTitle: String { text("intent.control.title") }
-
-    /// In
-    static var intentStateIn: String { text("intent.state.in") }
-
-    /// Late
-    static var intentStateLate: String { text("intent.state.late") }
-
-    /// Out
-    static var intentStateOut: String { text("intent.state.out") }
 
     /// Sign {name} up as {state} for {zone}, {weekday} {time}?
     static func intentConfirmSignup(name: String, state: String, zone: String, weekday: String, time: String) -> String {
@@ -5355,7 +5277,7 @@ enum Copy {
     /// Next raid
     static var shortcutNextRaid: String { text("shortcut.nextRaid") }
 
-    /// Sign up In
+    /// Answer Going
     static var shortcutSignupIn: String { text("shortcut.signupIn") }
 
     /// My upgrades
@@ -5364,7 +5286,7 @@ enum Copy {
     /// Search
     static var shortcutSearch: String { text("shortcut.search") }
 
-    /// You are In for {zone}.
+    /// You are Going to {zone}.
     static func shortcutSignupToast(zone: String) -> String {
         format("shortcut.signupToast", zone)
     }
@@ -5986,7 +5908,7 @@ enum Copy {
         format("raid.tab.countBench", n)
     }
 
-    /// Out {n}
+    /// Can't {n}
     static func raidTabCountOut(n: Int) -> String {
         format("raid.tab.countOut", n)
     }
@@ -6040,12 +5962,12 @@ enum Copy {
         format("raid.na.mentionAll", n)
     }
 
-    /// {names}: {zone} is {when} and we need {role}. Answer In, Late, Bench or Out in the app or on the raid page.
+    /// {names}: {zone} is {when} and we need {role}. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page.
     static func raidNaPreview(names: String, zone: String, when: String, role: String) -> String {
         format("raid.na.preview", names, zone, when, role)
     }
 
-    /// {names}: {zone} is {when}. Answer In, Late, Bench or Out in the app or on the raid page.
+    /// {names}: {zone} is {when}. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page.
     static func raidNaPreviewAll(names: String, zone: String, when: String) -> String {
         format("raid.na.previewAll", names, zone, when)
     }
@@ -6060,7 +5982,7 @@ enum Copy {
         format("raid.na.metaPlain", n, total)
     }
 
-    /// Mark In
+    /// Mark Going
     static var raidNaMarkIn: String { text("raid.na.markIn") }
 
     /// Discord DM
@@ -6098,7 +6020,7 @@ enum Copy {
     /// on the bench
     static var raidNaOnBench: String { text("raid.na.onBench") }
 
-    /// If {names} are In, {role} are full.
+    /// If {names} are Going, {role} are full.
     static func raidNaFills(names: String, role: String) -> String {
         format("raid.na.fills", names, role)
     }
@@ -6443,6 +6365,27 @@ enum Copy {
 
     /// Can't
     static var sharedRaidAnswerCant: String { text("shared.raid.answer.cant") }
+
+    /// Guides
+    static var sharedNavGuides: String { text("shared.nav.guides") }
+
+    /// Tier list
+    static var sharedNavTierList: String { text("shared.nav.tierList") }
+
+    /// Sim
+    static var sharedNavSim: String { text("shared.nav.sim") }
+
+    /// Planner
+    static var sharedNavPlanner: String { text("shared.nav.planner") }
+
+    /// Upload a log
+    static var sharedNavUploadLog: String { text("shared.nav.uploadLog") }
+
+    /// Your reports
+    static var sharedNavReports: String { text("shared.nav.reports") }
+
+    /// Rankings
+    static var sharedNavRankings: String { text("shared.nav.rankings") }
 
     /// Get the addon and companion
     static var sharedCtaGetAddonAndCompanion: String { text("shared.cta.getAddonAndCompanion") }

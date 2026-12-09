@@ -4,6 +4,15 @@
 // renders from this and NavGuild.svelte from GUILD_PAGES; nav.test.ts asserts against it
 // directly, so a reordering shows up as a data-level test failure rather than a markup diff.
 
+import {
+  sharedNavGuides,
+  sharedNavPlanner,
+  sharedNavRankings,
+  sharedNavReports,
+  sharedNavSim,
+  sharedNavTierList,
+  sharedNavUploadLog,
+} from './copy/shared/nav.generated';
 import type { UiIconName } from './ui/ui-icons';
 
 export interface NavItem {
@@ -40,19 +49,19 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     doors: [
       door('Home', '/', 'home'),
       door('Best in slot', '/bis', 'bis'),
-      door('Guides', '/guides', 'guides'),
-      door('Tier list', '/tiers', 'tier-list'),
-      door('Sim', '/sim', 'sim'),
-      door('Planner', '/planner', 'planner'),
+      door(sharedNavGuides, '/guides', 'guides'),
+      door(sharedNavTierList, '/tiers', 'tier-list'),
+      door(sharedNavSim, '/sim', 'sim'),
+      door(sharedNavPlanner, '/planner', 'planner'),
     ],
   },
   {
     id: 'logs',
     label: 'Logs',
     doors: [
-      door('Upload a log', '/logs', 'upload'),
-      door('Your reports', '/reports', 'logs'),
-      door('Rankings', '/rankings', 'rankings'),
+      door(sharedNavUploadLog, '/logs', 'upload'),
+      door(sharedNavReports, '/reports', 'logs'),
+      door(sharedNavRankings, '/rankings', 'rankings'),
     ],
   },
   {

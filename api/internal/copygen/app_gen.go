@@ -980,21 +980,6 @@ const RaidBreakdown = "{t} tanks · {h} healers · {d} DPS · {l} late"
 // RaidYourSignup is raid.yourSignup: Your sign-up
 const RaidYourSignup = "Your sign-up"
 
-// RaidStateIn is raid.state.in: In
-const RaidStateIn = "In"
-
-// RaidStateLate is raid.state.late: Late
-const RaidStateLate = "Late"
-
-// RaidStateBench is raid.state.bench: Bench
-const RaidStateBench = "Bench"
-
-// RaidStateMaybe is raid.state.maybe: Maybe
-const RaidStateMaybe = "Maybe"
-
-// RaidStateOut is raid.state.out: Out
-const RaidStateOut = "Out"
-
 // RaidRoleTank is raid.role.tank: Tank
 const RaidRoleTank = "Tank"
 
@@ -1066,18 +1051,6 @@ const RaidGroupHealers = "Healers"
 
 // RaidGroupDps is raid.group.dps: DPS
 const RaidGroupDps = "DPS"
-
-// RaidGroupLate is raid.group.late: Late
-const RaidGroupLate = "Late"
-
-// RaidGroupBench is raid.group.bench: Bench
-const RaidGroupBench = "Bench"
-
-// RaidGroupMaybe is raid.group.maybe: Maybe
-const RaidGroupMaybe = "Maybe"
-
-// RaidGroupOut is raid.group.out: Out
-const RaidGroupOut = "Out"
 
 // RaidGroupNotSigned is raid.group.notSigned: Not signed up
 const RaidGroupNotSigned = "Not signed up"
@@ -1226,14 +1199,14 @@ const OfficerCopy = "Copy the list"
 // OfficerCopied is officer.copied: Copied
 const OfficerCopied = "Copied"
 
-// OfficerLockNote is officer.lockNote: Locking tells everyone signed up whether they are In or on the Bench.
-const OfficerLockNote = "Locking tells everyone signed up whether they are In or on the Bench."
+// OfficerLockNote is officer.lockNote: Locking tells everyone signed up whether they are Going or on the Bench.
+const OfficerLockNote = "Locking tells everyone signed up whether they are Going or on the Bench."
 
 // OfficerLockedNote is officer.lockedNote: Locked. Everyone signed up was told the roster; moves you make now tell the raider at once.
 const OfficerLockedNote = "Locked. Everyone signed up was told the roster; moves you make now tell the raider at once."
 
-// OfficerLockedToast is officer.lockedToast: Sign-ups locked. {n} In and {b} on the Bench were told.
-const OfficerLockedToast = "Sign-ups locked. {n} In and {b} on the Bench were told."
+// OfficerLockedToast is officer.lockedToast: Sign-ups locked. {n} Going and {b} on the Bench were told.
+const OfficerLockedToast = "Sign-ups locked. {n} Going and {b} on the Bench were told."
 
 // OfficerMemberLocked is officer.memberLocked: Sign-ups are locked. Members cannot change theirs; officers can.
 const OfficerMemberLocked = "Sign-ups are locked. Members cannot change theirs; officers can."
@@ -1241,8 +1214,8 @@ const OfficerMemberLocked = "Sign-ups are locked. Members cannot change theirs; 
 // OfficerMenuHead is officer.menu.head: {name} · {state} as {role}
 const OfficerMenuHead = "{name} · {state} as {role}"
 
-// OfficerMoveIn is officer.move.in: Move to In
-const OfficerMoveIn = "Move to In"
+// OfficerMoveIn is officer.move.in: Move to Going
+const OfficerMoveIn = "Move to Going"
 
 // OfficerMoveBench is officer.move.bench: Move to Bench
 const OfficerMoveBench = "Move to Bench"
@@ -1250,8 +1223,8 @@ const OfficerMoveBench = "Move to Bench"
 // OfficerMoveRemove is officer.move.remove: Remove from the raid
 const OfficerMoveRemove = "Remove from the raid"
 
-// OfficerMoveAddIn is officer.move.addIn: Add as In
-const OfficerMoveAddIn = "Add as In"
+// OfficerMoveAddIn is officer.move.addIn: Add as Going
+const OfficerMoveAddIn = "Add as Going"
 
 // OfficerMoveAddBench is officer.move.addBench: Add as Bench
 const OfficerMoveAddBench = "Add as Bench"
@@ -1649,8 +1622,8 @@ const NotifEventApplicant = "Someone applies to the guild"
 // NotifEventRaidShort is notif.event.raidShort: A raid is short a day before
 const NotifEventRaidShort = "A raid is short a day before"
 
-// NotifEventLateChange is notif.event.lateChange: Someone drops to Out inside a day
-const NotifEventLateChange = "Someone drops to Out inside a day"
+// NotifEventLateChange is notif.event.lateChange: Someone drops to Can't inside a day
+const NotifEventLateChange = "Someone drops to Can't inside a day"
 
 // NotifEventMilestone is notif.event.milestone: Phase and raid dates
 const NotifEventMilestone = "Phase and raid dates"
@@ -1694,15 +1667,6 @@ const NotifDeniedButton = "Open settings"
 // NotifFailed is notif.failed: Your notification settings did not load.
 const NotifFailed = "Your notification settings did not load."
 
-// PushActionIn is push.action.in: In
-const PushActionIn = "In"
-
-// PushActionLate is push.action.late: Late
-const PushActionLate = "Late"
-
-// PushActionOut is push.action.out: Out
-const PushActionOut = "Out"
-
 // PushActionAskSpec is push.action.askSpec: Choose a spec
 const PushActionAskSpec = "Choose a spec"
 
@@ -1714,9 +1678,6 @@ const PushActionOpenList = "Open the list"
 
 // PushActionOpenLoot is push.action.openLoot: Open
 const PushActionOpenLoot = "Open"
-
-// PushActionBench is push.action.bench: Bench
-const PushActionBench = "Bench"
 
 // PushActionReview is push.action.review: Review
 const PushActionReview = "Review"
@@ -1820,8 +1781,8 @@ const FirstPickMainFailed = "That did not save. Try again."
 // FirstPermissionEyebrow is first.permission.eyebrow: You’re in
 const FirstPermissionEyebrow = "You’re in"
 
-// FirstPermissionBody is first.permission.body: Get raid sign-ups here. Answer In, Late, Bench or Out from the notification, without opening the app.
-const FirstPermissionBody = "Get raid sign-ups here. Answer In, Late, Bench or Out from the notification, without opening the app."
+// FirstPermissionBody is first.permission.body: Get raid sign-ups here. Answer Going, Late, Bench, Maybe or Can't from the notification, without opening the app.
+const FirstPermissionBody = "Get raid sign-ups here. Answer Going, Late, Bench, Maybe or Can't from the notification, without opening the app."
 
 // FirstPermissionTurnOn is first.permission.turnOn: Turn on notifications
 const FirstPermissionTurnOn = "Turn on notifications"
@@ -2141,26 +2102,8 @@ const MenuShowLow = "Show low-level characters ({n})"
 // MenuHideLow is menu.hideLow: Hide low-level characters
 const MenuHideLow = "Hide low-level characters"
 
-// MenuGuides is menu.guides: Guides
-const MenuGuides = "Guides"
-
-// MenuTiers is menu.tiers: Tiers
-const MenuTiers = "Tiers"
-
 // MenuPatchNotes is menu.patchNotes: Patch notes
 const MenuPatchNotes = "Patch notes"
-
-// MenuSims is menu.sims: Sims
-const MenuSims = "Sims"
-
-// MenuLogs is menu.logs: Logs and reports
-const MenuLogs = "Logs and reports"
-
-// MenuPlanner is menu.planner: Planner
-const MenuPlanner = "Planner"
-
-// MenuRankings is menu.rankings: Rankings
-const MenuRankings = "Rankings"
 
 // MenuOfflineData is menu.offlineData: Offline data
 const MenuOfflineData = "Offline data"
@@ -3290,8 +3233,8 @@ const WidgetCharacterSetting = "Character"
 // WidgetCurrentCharacter is widget.currentCharacter: Current character
 const WidgetCurrentCharacter = "Current character"
 
-// WidgetGalleryRaid is widget.gallery.raid: Your guild's next raid and your answer. Answer In, Late, Bench or Out from here.
-const WidgetGalleryRaid = "Your guild's next raid and your answer. Answer In, Late, Bench or Out from here."
+// WidgetGalleryRaid is widget.gallery.raid: Your guild's next raid and your answer. Answer Going, Late, Bench, Maybe or Can't from here.
+const WidgetGalleryRaid = "Your guild's next raid and your answer. Answer Going, Late, Bench, Maybe or Can't from here."
 
 // WidgetGalleryUpgrade is widget.gallery.upgrade: Your next upgrades and what each one gains.
 const WidgetGalleryUpgrade = "Your next upgrades and what each one gains."
@@ -3854,8 +3797,8 @@ const CalendarWhich = "Which raids"
 // CalendarWhichAll is calendar.which.all: All planned
 const CalendarWhichAll = "All planned"
 
-// CalendarWhichMine is calendar.which.mine: Only ones I am In or Late for
-const CalendarWhichMine = "Only ones I am In or Late for"
+// CalendarWhichMine is calendar.which.mine: Only ones I am Going or Late for
+const CalendarWhichMine = "Only ones I am Going or Late for"
 
 // CalendarAlert is calendar.alert: Alert
 const CalendarAlert = "Alert"
@@ -3923,26 +3866,14 @@ const CalendarLinkError = "The link did not load. Try again."
 // CalendarResetError is calendar.resetError: The link was not reset. Try again.
 const CalendarResetError = "The link was not reset. Try again."
 
-// CalendarFooter is calendar.footer: Your sign-up shows in the event title: “Onyxia's Lair · In”. Changing it in the app changes the event.
-const CalendarFooter = "Your sign-up shows in the event title: “Onyxia's Lair · In”. Changing it in the app changes the event."
+// CalendarFooter is calendar.footer: Your sign-up shows in the event title: “Onyxia's Lair · Going”. Changing it in the app changes the event.
+const CalendarFooter = "Your sign-up shows in the event title: “Onyxia's Lair · Going”. Changing it in the app changes the event."
 
 // CalendarName is calendar.name: Forever Sixty raids
 const CalendarName = "Forever Sixty raids"
 
 // CalendarEventTitle is calendar.event.title: {zone} · {state}
 const CalendarEventTitle = "{zone} · {state}"
-
-// CalendarEventIn is calendar.event.in: In
-const CalendarEventIn = "In"
-
-// CalendarEventLate is calendar.event.late: Late
-const CalendarEventLate = "Late"
-
-// CalendarEventBench is calendar.event.bench: Bench
-const CalendarEventBench = "Bench"
-
-// CalendarEventOut is calendar.event.out: Out
-const CalendarEventOut = "Out"
 
 // CalendarEventNotSigned is calendar.event.notSigned: Not signed up
 const CalendarEventNotSigned = "Not signed up"
@@ -4298,17 +4229,8 @@ const IntentWhoIsComingTitle = "Who is coming"
 // IntentOpenBisTitle is intent.openBis.title: Open my best in slot list
 const IntentOpenBisTitle = "Open my best in slot list"
 
-// IntentControlTitle is intent.control.title: In for the next raid
-const IntentControlTitle = "In for the next raid"
-
-// IntentStateIn is intent.state.in: In
-const IntentStateIn = "In"
-
-// IntentStateLate is intent.state.late: Late
-const IntentStateLate = "Late"
-
-// IntentStateOut is intent.state.out: Out
-const IntentStateOut = "Out"
+// IntentControlTitle is intent.control.title: Going to the next raid
+const IntentControlTitle = "Going to the next raid"
 
 // IntentConfirmSignup is intent.confirmSignup: Sign {name} up as {state} for {zone}, {weekday} {time}?
 const IntentConfirmSignup = "Sign {name} up as {state} for {zone}, {weekday} {time}?"
@@ -4394,8 +4316,8 @@ const IntentRaid = "Raid"
 // ShortcutNextRaid is shortcut.nextRaid: Next raid
 const ShortcutNextRaid = "Next raid"
 
-// ShortcutSignupIn is shortcut.signupIn: Sign up In
-const ShortcutSignupIn = "Sign up In"
+// ShortcutSignupIn is shortcut.signupIn: Answer Going
+const ShortcutSignupIn = "Answer Going"
 
 // ShortcutUpgrades is shortcut.upgrades: My upgrades
 const ShortcutUpgrades = "My upgrades"
@@ -4403,8 +4325,8 @@ const ShortcutUpgrades = "My upgrades"
 // ShortcutSearch is shortcut.search: Search
 const ShortcutSearch = "Search"
 
-// ShortcutSignupToast is shortcut.signupToast: You are In for {zone}.
-const ShortcutSignupToast = "You are In for {zone}."
+// ShortcutSignupToast is shortcut.signupToast: You are Going to {zone}.
+const ShortcutSignupToast = "You are Going to {zone}."
 
 // ShortcutCharacterSub is shortcut.characterSub: Forever Sixty · character
 const ShortcutCharacterSub = "Forever Sixty · character"
@@ -4865,8 +4787,8 @@ const RaidTabInviteSize = "Invites {time} · {n}-man"
 // RaidTabCountBench is raid.tab.countBench: Bench {n}
 const RaidTabCountBench = "Bench {n}"
 
-// RaidTabCountOut is raid.tab.countOut: Out {n}
-const RaidTabCountOut = "Out {n}"
+// RaidTabCountOut is raid.tab.countOut: Can't {n}
+const RaidTabCountOut = "Can't {n}"
 
 // RaidTabCountNotAnswered is raid.tab.countNotAnswered: {n} not answered
 const RaidTabCountNotAnswered = "{n} not answered"
@@ -4901,11 +4823,11 @@ const RaidNaMentionRole = "Mention the {people} in Discord"
 // RaidNaMentionAll is raid.na.mentionAll: Mention all {n}
 const RaidNaMentionAll = "Mention all {n}"
 
-// RaidNaPreview is raid.na.preview: {names}: {zone} is {when} and we need {role}. Answer In, Late, Bench or Out in the app or on the raid page.
-const RaidNaPreview = "{names}: {zone} is {when} and we need {role}. Answer In, Late, Bench or Out in the app or on the raid page."
+// RaidNaPreview is raid.na.preview: {names}: {zone} is {when} and we need {role}. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page.
+const RaidNaPreview = "{names}: {zone} is {when} and we need {role}. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page."
 
-// RaidNaPreviewAll is raid.na.previewAll: {names}: {zone} is {when}. Answer In, Late, Bench or Out in the app or on the raid page.
-const RaidNaPreviewAll = "{names}: {zone} is {when}. Answer In, Late, Bench or Out in the app or on the raid page."
+// RaidNaPreviewAll is raid.na.previewAll: {names}: {zone} is {when}. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page.
+const RaidNaPreviewAll = "{names}: {zone} is {when}. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page."
 
 // RaidNaMeta is raid.na.meta: {n} of {total}, {role} first
 const RaidNaMeta = "{n} of {total}, {role} first"
@@ -4913,8 +4835,8 @@ const RaidNaMeta = "{n} of {total}, {role} first"
 // RaidNaMetaPlain is raid.na.metaPlain: {n} of {total}
 const RaidNaMetaPlain = "{n} of {total}"
 
-// RaidNaMarkIn is raid.na.markIn: Mark In
-const RaidNaMarkIn = "Mark In"
+// RaidNaMarkIn is raid.na.markIn: Mark Going
+const RaidNaMarkIn = "Mark Going"
 
 // RaidNaDiscordDM is raid.na.discordDM: Discord DM
 const RaidNaDiscordDM = "Discord DM"
@@ -4943,8 +4865,8 @@ const RaidNaBench = "{role} on the bench"
 // RaidNaOnBench is raid.na.onBench: on the bench
 const RaidNaOnBench = "on the bench"
 
-// RaidNaFills is raid.na.fills: If {names} are In, {role} are full.
-const RaidNaFills = "If {names} are In, {role} are full."
+// RaidNaFills is raid.na.fills: If {names} are Going, {role} are full.
+const RaidNaFills = "If {names} are Going, {role} are full."
 
 // RaidNaSite is raid.na.site: Creating and editing raids stays on the site.
 const RaidNaSite = "Creating and editing raids stays on the site."

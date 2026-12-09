@@ -970,39 +970,6 @@
         }
       }
     },
-    "calendar.event.bench": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bench"
-          }
-        }
-      }
-    },
-    "calendar.event.in": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In"
-          }
-        }
-      }
-    },
-    "calendar.event.late": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Late"
-          }
-        }
-      }
-    },
     "calendar.event.location": {
       "comment": "Arguments: 1 guild (string), 2 zone (string)",
       "extractionState": "manual",
@@ -1050,17 +1017,6 @@
         }
       }
     },
-    "calendar.event.out": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Out"
-          }
-        }
-      }
-    },
     "calendar.event.title": {
       "comment": "Arguments: 1 zone (string), 2 state (string)",
       "extractionState": "manual",
@@ -1079,7 +1035,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your sign-up shows in the event title: “Onyxia's Lair · In”. Changing it in the app changes the event."
+            "value": "Your sign-up shows in the event title: “Onyxia's Lair · Going”. Changing it in the app changes the event."
           }
         }
       }
@@ -1321,7 +1277,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only ones I am In or Late for"
+            "value": "Only ones I am Going or Late for"
           }
         }
       }
@@ -2270,7 +2226,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Get raid sign-ups here. Answer In, Late, Bench or Out from the notification, without opening the app."
+            "value": "Get raid sign-ups here. Answer Going, Late, Bench, Maybe or Can't from the notification, without opening the app."
           }
         }
       }
@@ -5816,7 +5772,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In for the next raid"
+            "value": "Going to the next raid"
           }
         }
       }
@@ -6071,39 +6027,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Which spec is %1$@ on %2$@?"
-          }
-        }
-      }
-    },
-    "intent.state.in": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In"
-          }
-        }
-      }
-    },
-    "intent.state.late": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Late"
-          }
-        }
-      }
-    },
-    "intent.state.out": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Out"
           }
         }
       }
@@ -8324,17 +8247,6 @@
         }
       }
     },
-    "menu.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        }
-      }
-    },
     "menu.help": {
       "extractionState": "manual",
       "localizations": {
@@ -8376,17 +8288,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "© %1$@ Commish LLC d/b/a Forever Sixty"
-          }
-        }
-      }
-    },
-    "menu.logs": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logs and reports"
           }
         }
       }
@@ -8503,17 +8404,6 @@
         }
       }
     },
-    "menu.planner": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planner"
-          }
-        }
-      }
-    },
     "menu.privacy": {
       "extractionState": "manual",
       "localizations": {
@@ -8521,17 +8411,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy"
-          }
-        }
-      }
-    },
-    "menu.rankings": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rankings"
           }
         }
       }
@@ -8603,17 +8482,6 @@
         }
       }
     },
-    "menu.sims": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sims"
-          }
-        }
-      }
-    },
     "menu.switch": {
       "extractionState": "manual",
       "localizations": {
@@ -8632,17 +8500,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Battle.net refresh failed"
-          }
-        }
-      }
-    },
-    "menu.tiers": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiers"
           }
         }
       }
@@ -9210,7 +9067,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Someone drops to Out inside a day"
+            "value": "Someone drops to Can't inside a day"
           }
         }
       }
@@ -9698,7 +9555,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign-ups locked. %1$lld In and %2$lld on the Bench were told."
+            "value": "Sign-ups locked. %1$lld Going and %2$lld on the Bench were told."
           }
         }
       }
@@ -9709,7 +9566,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Locking tells everyone signed up whether they are In or on the Bench."
+            "value": "Locking tells everyone signed up whether they are Going or on the Bench."
           }
         }
       }
@@ -9754,7 +9611,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add as In"
+            "value": "Add as Going"
           }
         }
       }
@@ -9776,7 +9633,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move to In"
+            "value": "Move to Going"
           }
         }
       }
@@ -11181,17 +11038,6 @@
         }
       }
     },
-    "push.action.bench": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bench"
-          }
-        }
-      }
-    },
     "push.action.choose": {
       "extractionState": "manual",
       "localizations": {
@@ -11210,28 +11056,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Decline"
-          }
-        }
-      }
-    },
-    "push.action.in": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In"
-          }
-        }
-      }
-    },
-    "push.action.late": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Late"
           }
         }
       }
@@ -11265,17 +11089,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open"
-          }
-        }
-      }
-    },
-    "push.action.out": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Out"
           }
         }
       }
@@ -12294,17 +12107,6 @@
         }
       }
     },
-    "raid.group.bench": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bench"
-          }
-        }
-      }
-    },
     "raid.group.damage": {
       "extractionState": "manual",
       "localizations": {
@@ -12338,28 +12140,6 @@
         }
       }
     },
-    "raid.group.late": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Late"
-          }
-        }
-      }
-    },
-    "raid.group.maybe": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maybe"
-          }
-        }
-      }
-    },
     "raid.group.notSigned": {
       "extractionState": "manual",
       "localizations": {
@@ -12367,17 +12147,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not signed up"
-          }
-        }
-      }
-    },
-    "raid.group.out": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Out"
           }
         }
       }
@@ -12537,7 +12306,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If %1$@ are In, %2$@ are full."
+            "value": "If %1$@ are Going, %2$@ are full."
           }
         }
       }
@@ -12584,7 +12353,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mark In"
+            "value": "Mark Going"
           }
         }
       }
@@ -12723,7 +12492,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@: %2$@ is %3$@ and we need %4$@. Answer In, Late, Bench or Out in the app or on the raid page."
+            "value": "%1$@: %2$@ is %3$@ and we need %4$@. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page."
           }
         }
       }
@@ -12735,7 +12504,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@: %2$@ is %3$@. Answer In, Late, Bench or Out in the app or on the raid page."
+            "value": "%1$@: %2$@ is %3$@. Answer Going, Late, Bench, Maybe or Can't in the app or on the raid page."
           }
         }
       }
@@ -13473,61 +13242,6 @@
         }
       }
     },
-    "raid.state.bench": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bench"
-          }
-        }
-      }
-    },
-    "raid.state.in": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In"
-          }
-        }
-      }
-    },
-    "raid.state.late": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Late"
-          }
-        }
-      }
-    },
-    "raid.state.maybe": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maybe"
-          }
-        }
-      }
-    },
-    "raid.state.out": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Out"
-          }
-        }
-      }
-    },
     "raid.status.cancelled": {
       "extractionState": "manual",
       "localizations": {
@@ -13716,7 +13430,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Out %1$lld"
+            "value": "Can't %1$lld"
           }
         }
       }
@@ -19021,6 +18735,83 @@
         }
       }
     },
+    "shared.nav.guides": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guides"
+          }
+        }
+      }
+    },
+    "shared.nav.planner": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planner"
+          }
+        }
+      }
+    },
+    "shared.nav.rankings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rankings"
+          }
+        }
+      }
+    },
+    "shared.nav.reports": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your reports"
+          }
+        }
+      }
+    },
+    "shared.nav.sim": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sim"
+          }
+        }
+      }
+    },
+    "shared.nav.tierList": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tier list"
+          }
+        }
+      }
+    },
+    "shared.nav.uploadLog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload a log"
+          }
+        }
+      }
+    },
     "shared.paperdoll.best": {
       "extractionState": "manual",
       "localizations": {
@@ -19385,7 +19176,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign up In"
+            "value": "Answer Going"
           }
         }
       }
@@ -19397,7 +19188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are In for %1$@."
+            "value": "You are Going to %1$@."
           }
         }
       }
@@ -21551,7 +21342,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your guild's next raid and your answer. Answer In, Late, Bench or Out from here."
+            "value": "Your guild's next raid and your answer. Answer Going, Late, Bench, Maybe or Can't from here."
           }
         }
       }

@@ -358,11 +358,6 @@
     <string name="raid_countNoSize" tools:ignore="PluralsCandidate">%1$d signed up</string>
     <string name="raid_breakdown" tools:ignore="PluralsCandidate">%1$d tanks · %2$d healers · %3$d DPS · %4$d late</string>
     <string name="raid_yourSignup">Your sign-up</string>
-    <string name="raid_state_in">In</string>
-    <string name="raid_state_late">Late</string>
-    <string name="raid_state_bench">Bench</string>
-    <string name="raid_state_maybe">Maybe</string>
-    <string name="raid_state_out">Out</string>
     <string name="raid_role_tank">Tank</string>
     <string name="raid_role_healer">Healer</string>
     <string name="raid_role_dps">DPS</string>
@@ -387,10 +382,6 @@
     <string name="raid_group_tanks">Tanks</string>
     <string name="raid_group_healers">Healers</string>
     <string name="raid_group_dps">DPS</string>
-    <string name="raid_group_late">Late</string>
-    <string name="raid_group_bench">Bench</string>
-    <string name="raid_group_maybe">Maybe</string>
-    <string name="raid_group_out">Out</string>
     <string name="raid_group_notSigned">Not signed up</string>
     <string name="raid_emptyRole_tank">No tanks yet.</string>
     <string name="raid_emptyRole_healer">No healers yet.</string>
@@ -452,15 +443,15 @@
     <string name="officer_unlock">Open sign-ups</string>
     <string name="officer_copy">Copy the list</string>
     <string name="officer_copied">Copied</string>
-    <string name="officer_lockNote">Locking tells everyone signed up whether they are In or on the Bench.</string>
+    <string name="officer_lockNote">Locking tells everyone signed up whether they are Going or on the Bench.</string>
     <string name="officer_lockedNote">Locked. Everyone signed up was told the roster; moves you make now tell the raider at once.</string>
-    <string name="officer_lockedToast">Sign-ups locked. %1$d In and %2$d on the Bench were told.</string>
+    <string name="officer_lockedToast">Sign-ups locked. %1$d Going and %2$d on the Bench were told.</string>
     <string name="officer_memberLocked">Sign-ups are locked. Members cannot change theirs; officers can.</string>
     <string name="officer_menu_head">%1$s · %2$s as %3$s</string>
-    <string name="officer_move_in">Move to In</string>
+    <string name="officer_move_in">Move to Going</string>
     <string name="officer_move_bench">Move to Bench</string>
     <string name="officer_move_remove">Remove from the raid</string>
-    <string name="officer_move_addIn">Add as In</string>
+    <string name="officer_move_addIn">Add as Going</string>
     <string name="officer_move_addBench">Add as Bench</string>
     <string name="officer_add">Add</string>
     <string name="officer_gate">Comp targets, Discord pings, assignments and log matching are part of the guild plan.</string>
@@ -611,7 +602,7 @@
     <string name="notif_event_rosterPending">Characters waiting for approval</string>
     <string name="notif_event_applicant">Someone applies to the guild</string>
     <string name="notif_event_raidShort">A raid is short a day before</string>
-    <string name="notif_event_lateChange">Someone drops to Out inside a day</string>
+    <string name="notif_event_lateChange">Someone drops to Can\'t inside a day</string>
     <string name="notif_event_milestone">Phase and raid dates</string>
     <string name="notif_channel_push">Push</string>
     <string name="notif_channel_discord">Discord</string>
@@ -627,14 +618,10 @@
     <string name="notif_denied_body">Turn them on in Android settings to get raid reminders here.</string>
     <string name="notif_denied_button">Open settings</string>
     <string name="notif_failed">Your notification settings did not load.</string>
-    <string name="push_action_in">In</string>
-    <string name="push_action_late">Late</string>
-    <string name="push_action_out">Out</string>
     <string name="push_action_askSpec">Choose a spec</string>
     <string name="push_action_choose">Choose a character</string>
     <string name="push_action_openList">Open the list</string>
     <string name="push_action_openLoot">Open</string>
-    <string name="push_action_bench">Bench</string>
     <string name="push_action_review">Review</string>
     <string name="push_action_mention">Mention in Discord</string>
     <string name="push_action_decline">Decline</string>
@@ -669,7 +656,7 @@
     <string name="first_pickMain_continue">Continue with %1$s</string>
     <string name="first_pickMain_failed">That did not save. Try again.</string>
     <string name="first_permission_eyebrow">You’re in</string>
-    <string name="first_permission_body">Get raid sign-ups here. Answer In, Late, Bench or Out from the notification, without opening the app.</string>
+    <string name="first_permission_body">Get raid sign-ups here. Answer Going, Late, Bench, Maybe or Can\'t from the notification, without opening the app.</string>
     <string name="first_permission_turnOn">Turn on notifications</string>
     <string name="first_permission_notNow">Not now</string>
     <string name="menu_character_line" tools:ignore="PluralsCandidate">%1$s · %2$d</string>
@@ -782,13 +769,7 @@
     <string name="menu_updated">Updated %1$s from Battle.net</string>
     <string name="menu_showLow" tools:ignore="PluralsCandidate">Show low-level characters (%1$d)</string>
     <string name="menu_hideLow">Hide low-level characters</string>
-    <string name="menu_guides">Guides</string>
-    <string name="menu_tiers">Tiers</string>
     <string name="menu_patchNotes">Patch notes</string>
-    <string name="menu_sims">Sims</string>
-    <string name="menu_logs">Logs and reports</string>
-    <string name="menu_planner">Planner</string>
-    <string name="menu_rankings">Rankings</string>
     <string name="menu_offlineData">Offline data</string>
     <string name="menu_offlineData_line">%1$s on this phone</string>
     <string name="menu_out_title">Forever Sixty</string>
@@ -1198,7 +1179,7 @@
     <string name="widget_noGain">—</string>
     <string name="widget_characterSetting">Character</string>
     <string name="widget_currentCharacter">Current character</string>
-    <string name="widget_gallery_raid">Your guild\'s next raid and your answer. Answer In, Late, Bench or Out from here.</string>
+    <string name="widget_gallery_raid">Your guild\'s next raid and your answer. Answer Going, Late, Bench, Maybe or Can\'t from here.</string>
     <string name="widget_gallery_upgrade">Your next upgrades and what each one gains.</string>
     <string name="widget_a11y_raid">Next raid, %1$s, %2$s, %3$s.</string>
     <string name="widget_a11y_you">You are %1$s as %2$s.</string>
@@ -1425,7 +1406,7 @@
     <string name="calendar_switchNote">A calendar called Forever Sixty raids. The app keeps it up to date.</string>
     <string name="calendar_which">Which raids</string>
     <string name="calendar_which_all">All planned</string>
-    <string name="calendar_which_mine">Only ones I am In or Late for</string>
+    <string name="calendar_which_mine">Only ones I am Going or Late for</string>
     <string name="calendar_alert">Alert</string>
     <string name="calendar_alert_none">None</string>
     <string name="calendar_alert_minutes15">15 minutes before</string>
@@ -1448,13 +1429,9 @@
     <string name="calendar_linkElsewhere">This link was shown on another phone or browser. Reset it to copy a link here.</string>
     <string name="calendar_linkError">The link did not load. Try again.</string>
     <string name="calendar_resetError">The link was not reset. Try again.</string>
-    <string name="calendar_footer">Your sign-up shows in the event title: “Onyxia\'s Lair · In”. Changing it in the app changes the event.</string>
+    <string name="calendar_footer">Your sign-up shows in the event title: “Onyxia\'s Lair · Going”. Changing it in the app changes the event.</string>
     <string name="calendar_name">Forever Sixty raids</string>
     <string name="calendar_event_title">%1$s · %2$s</string>
-    <string name="calendar_event_in">In</string>
-    <string name="calendar_event_late">Late</string>
-    <string name="calendar_event_bench">Bench</string>
-    <string name="calendar_event_out">Out</string>
     <string name="calendar_event_notSigned">Not signed up</string>
     <string name="calendar_event_location">%1$s · %2$s</string>
     <string name="calendar_event_notes" tools:ignore="PluralsCandidate">Pull %1$s. %2$d of %3$d signed up.</string>
@@ -1579,10 +1556,7 @@
     <string name="intent_nextRaid_title">Next raid</string>
     <string name="intent_whoIsComing_title">Who is coming</string>
     <string name="intent_openBis_title">Open my best in slot list</string>
-    <string name="intent_control_title">In for the next raid</string>
-    <string name="intent_state_in">In</string>
-    <string name="intent_state_late">Late</string>
-    <string name="intent_state_out">Out</string>
+    <string name="intent_control_title">Going to the next raid</string>
     <string name="intent_confirmSignup">Sign %1$s up as %2$s for %3$s, %4$s %5$s?</string>
     <string name="intent_confirmAction">Sign up</string>
     <string name="intent_which">Which raid?</string>
@@ -1617,10 +1591,10 @@
     <string name="intent_character">Character</string>
     <string name="intent_raid">Raid</string>
     <string name="shortcut_nextRaid">Next raid</string>
-    <string name="shortcut_signupIn">Sign up In</string>
+    <string name="shortcut_signupIn">Answer Going</string>
     <string name="shortcut_upgrades">My upgrades</string>
     <string name="shortcut_search">Search</string>
-    <string name="shortcut_signupToast">You are In for %1$s.</string>
+    <string name="shortcut_signupToast">You are Going to %1$s.</string>
     <string name="shortcut_characterSub">Forever Sixty · character</string>
     <string name="shortcut_disabled">Open Forever Sixty to use this shortcut.</string>
     <string name="spotlight_characterSub">%1$s %2$s · %3$s · %4$s</string>
@@ -1783,7 +1757,7 @@
     <string name="raid_tab_damageSplit" tools:ignore="PluralsCandidate">%1$d melee, %2$d ranged</string>
     <string name="raid_tab_inviteSize" tools:ignore="PluralsCandidate">Invites %1$s · %2$d-man</string>
     <string name="raid_tab_countBench" tools:ignore="PluralsCandidate">Bench %1$d</string>
-    <string name="raid_tab_countOut" tools:ignore="PluralsCandidate">Out %1$d</string>
+    <string name="raid_tab_countOut" tools:ignore="PluralsCandidate">Can\'t %1$d</string>
     <string name="raid_tab_countNotAnswered" tools:ignore="PluralsCandidate">%1$d not answered</string>
     <string name="raid_tab_notSyncedNames">Not synced this week: %1$s</string>
     <string name="raid_tab_coverMissing">Missing %1$s</string>
@@ -1795,11 +1769,11 @@
     <string name="raid_na_filter" tools:ignore="PluralsCandidate">%1$s %2$d</string>
     <string name="raid_na_mentionRole">Mention the %1$s in Discord</string>
     <string name="raid_na_mentionAll" tools:ignore="PluralsCandidate">Mention all %1$d</string>
-    <string name="raid_na_preview">%1$s: %2$s is %3$s and we need %4$s. Answer In, Late, Bench or Out in the app or on the raid page.</string>
-    <string name="raid_na_previewAll">%1$s: %2$s is %3$s. Answer In, Late, Bench or Out in the app or on the raid page.</string>
+    <string name="raid_na_preview">%1$s: %2$s is %3$s and we need %4$s. Answer Going, Late, Bench, Maybe or Can\'t in the app or on the raid page.</string>
+    <string name="raid_na_previewAll">%1$s: %2$s is %3$s. Answer Going, Late, Bench, Maybe or Can\'t in the app or on the raid page.</string>
     <string name="raid_na_meta" tools:ignore="PluralsCandidate">%1$d of %2$d, %3$s first</string>
     <string name="raid_na_metaPlain" tools:ignore="PluralsCandidate">%1$d of %2$d</string>
-    <string name="raid_na_markIn">Mark In</string>
+    <string name="raid_na_markIn">Mark Going</string>
     <string name="raid_na_discordDM">Discord DM</string>
     <string name="raid_na_marked">Marked %1$s</string>
     <string name="raid_na_undo">Undo</string>
@@ -1809,7 +1783,7 @@
     <string name="raid_na_sub">%1$s · %2$s</string>
     <string name="raid_na_bench">%1$s on the bench</string>
     <string name="raid_na_onBench">on the bench</string>
-    <string name="raid_na_fills">If %1$s are In, %2$s are full.</string>
+    <string name="raid_na_fills">If %1$s are Going, %2$s are full.</string>
     <string name="raid_na_site">Creating and editing raids stays on the site.</string>
     <string name="raid_na_siteLink">Edit on the site ›</string>
     <string name="raid_na_empty">Everyone has answered.</string>
@@ -1912,6 +1886,13 @@
     <string name="shared_raid_answer_bench">Bench</string>
     <string name="shared_raid_answer_maybe">Maybe</string>
     <string name="shared_raid_answer_cant">Can\'t</string>
+    <string name="shared_nav_guides">Guides</string>
+    <string name="shared_nav_tierList">Tier list</string>
+    <string name="shared_nav_sim">Sim</string>
+    <string name="shared_nav_planner">Planner</string>
+    <string name="shared_nav_uploadLog">Upload a log</string>
+    <string name="shared_nav_reports">Your reports</string>
+    <string name="shared_nav_rankings">Rankings</string>
     <string name="shared_cta_getAddonAndCompanion">Get the addon and companion</string>
     <string name="shared_cta_installAddonAndCompanion">Install the addon and the companion</string>
     <string name="shared_cta_installAddonAndCompanionInline">install the addon and the companion</string>
