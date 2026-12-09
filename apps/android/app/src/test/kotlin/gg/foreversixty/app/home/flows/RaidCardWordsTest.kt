@@ -24,7 +24,7 @@ class RaidCardWordsTest {
 
     @Test fun `one character in the guild - no answer line once answered, the segmented control shows it`() {
         assertEquals(null, card(one, SignupState.In).me)
-        assertEquals(true, card(one, SignupState.In).sub?.endsWith("late"))
+        assertEquals(true, card(one, SignupState.In).sub?.endsWith("Late"))
         assertEquals("You have not answered", card(one, null).me)
     }
 

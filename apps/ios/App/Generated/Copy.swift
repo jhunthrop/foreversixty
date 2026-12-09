@@ -4029,7 +4029,7 @@ enum Copy {
         format("live.pullTitleNow", zone)
     }
 
-    /// {in} in, {late} late · {tanks} tanks, {healers} heals
+    /// {in} Going, {late} Late · {tanks} tanks, {healers} heals
     static func liveCounts(`in`: Int, late: Int, tanks: Int, healers: Int) -> String {
         format("live.counts", `in`, late, tanks, healers)
     }
@@ -4141,7 +4141,7 @@ enum Copy {
         format("widget.card.hoursMinutes", hours, minutes)
     }
 
-    /// {in} in, {late} late
+    /// {in} Going, {late} Late
     static func widgetCardCounts(`in`: Int, late: Int) -> String {
         format("widget.card.counts", `in`, late)
     }
@@ -5453,7 +5453,7 @@ enum Copy {
         format("home.raid.lineSubAlone", counts)
     }
 
-    /// {in} in, {late} late
+    /// {in} Going, {late} Late
     static func homeRaidCounts(`in`: Int, late: Int) -> String {
         format("home.raid.counts", `in`, late)
     }
@@ -5882,6 +5882,16 @@ enum Copy {
 
     /// Assign in planner ›
     static var guildTabAssignPlanner: String { text("guild.tab.assignPlanner") }
+
+    /// Applications · {n}
+    static func guildTabApplicationsButton(n: Int) -> String {
+        format("guild.tab.applicationsButton", n)
+    }
+
+    /// Setup {n} of {of}
+    static func guildTabSetupButton(n: Int, of: Int) -> String {
+        format("guild.tab.setupButton", n, of)
+    }
 
     /// {tally} · {n} short
     static func raidTabTallyShort(tally: String, n: Int) -> String {

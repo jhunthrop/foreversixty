@@ -32,7 +32,7 @@ class LiveRaidPushTest {
         assertEquals("Onyxia's Lair", content?.title)
         assertEquals("OLYMPUS XXVII · You are Going", content?.text)
         assertEquals(Instant.ofEpochSecond(1796954400L), content?.countdownTo)
-        assertEquals("Starts 8:00 pm CST · 36 in, 2 late · 2 tanks, 5 heals", content?.line)
+        assertEquals("Starts 8:00 pm CST · 36 Going, 2 Late · 2 tanks, 5 heals", content?.line)
         assertEquals("inv_misc_head_dragon_black", content?.zoneIcon)
     }
 

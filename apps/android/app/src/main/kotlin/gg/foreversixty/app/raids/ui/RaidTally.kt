@@ -49,7 +49,7 @@ fun TallyPlate(controller: SignupController, facts: RaidFacts) {
             figures.forEach { Figure(it, Modifier.weight(1f)) }
         }
         if (roster.notSigned.isNotEmpty()) {
-            Text(stringResource(R.string.raid_tally_notAnswered, roster.notSigned.size), style = ScaledType.meta, color = FsColor.ledgerWarn)
+            Text(stringResource(R.string.home_officer_unanswered, roster.notSigned.size), style = ScaledType.meta, color = FsColor.ledgerWarn)
         }
         TallyNote(controller.raid.notesHtml)
     }

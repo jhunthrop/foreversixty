@@ -30,7 +30,7 @@ class RaidNightPageTest {
         assertEquals("Tanks 1 of 2" to "Grunvald · 1 short", c.roles[0])
         assertEquals("Healers 1 of 8" to "Brightwen · 7 short", c.roles[1])
         assertEquals("Damage 1 of 30", c.roles[2].first)
-        assertTrue(c.aside.endsWith("36 in, 2 late"))
+        assertTrue(c.aside.endsWith("36 Going, 2 Late"))
     }
 
     @Test

@@ -3394,6 +3394,18 @@
         }
       }
     },
+    "guild.tab.applicationsButton": {
+      "comment": "Arguments: 1 n (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applications · %1$lld"
+          }
+        }
+      }
+    },
     "guild.tab.applied": {
       "comment": "Arguments: 1 day (string)",
       "extractionState": "manual",
@@ -3815,6 +3827,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Setup"
+          }
+        }
+      }
+    },
+    "guild.tab.setupButton": {
+      "comment": "Arguments: 1 n (int), 2 of (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setup %1$lld of %2$lld"
           }
         }
       }
@@ -5239,7 +5263,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld in, %2$lld late"
+            "value": "%1$lld Going, %2$lld Late"
           }
         }
       }
@@ -7868,7 +7892,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld in, %2$lld late · %3$lld tanks, %4$lld heals"
+            "value": "%1$lld Going, %2$lld Late · %3$lld tanks, %4$lld heals"
           }
         }
       }
@@ -21137,7 +21161,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld in, %2$lld late"
+            "value": "%1$lld Going, %2$lld Late"
           }
         }
       }

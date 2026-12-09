@@ -3290,8 +3290,8 @@ const LivePullTitle = "{zone} starts in {n} minutes"
 // LivePullTitleNow is live.pullTitleNow: {zone} starts now
 const LivePullTitleNow = "{zone} starts now"
 
-// LiveCounts is live.counts: {in} in, {late} late · {tanks} tanks, {healers} heals
-const LiveCounts = "{in} in, {late} late · {tanks} tanks, {healers} heals"
+// LiveCounts is live.counts: {in} Going, {late} Late · {tanks} tanks, {healers} heals
+const LiveCounts = "{in} Going, {late} Late · {tanks} tanks, {healers} heals"
 
 // LiveStartsAt is live.startsAt: Starts {time}
 const LiveStartsAt = "Starts {time}"
@@ -3374,8 +3374,8 @@ const WidgetCardDaysHours = "{days}d {hours}h"
 // WidgetCardHoursMinutes is widget.card.hoursMinutes: {hours}h {minutes}m
 const WidgetCardHoursMinutes = "{hours}h {minutes}m"
 
-// WidgetCardCounts is widget.card.counts: {in} in, {late} late
-const WidgetCardCounts = "{in} in, {late} late"
+// WidgetCardCounts is widget.card.counts: {in} Going, {late} Late
+const WidgetCardCounts = "{in} Going, {late} Late"
 
 // WidgetCardUpgrades is widget.card.upgrades: Upgrades
 const WidgetCardUpgrades = "Upgrades"
@@ -4436,8 +4436,8 @@ const HomeRaidLineSub = "{counts} · you have not answered, as {name}, {role}"
 // HomeRaidLineSubAlone is home.raid.lineSubAlone: {counts} · you have not answered
 const HomeRaidLineSubAlone = "{counts} · you have not answered"
 
-// HomeRaidCounts is home.raid.counts: {in} in, {late} late
-const HomeRaidCounts = "{in} in, {late} late"
+// HomeRaidCounts is home.raid.counts: {in} Going, {late} Late
+const HomeRaidCounts = "{in} Going, {late} Late"
 
 // HomeRaidReady is home.raid.ready: {n} things before you pull
 var HomeRaidReady = Plural{Count: "n", One: "1 thing before you pull", Other: "{n} things before you pull"}
@@ -4771,6 +4771,12 @@ const GuildTabJobLine = "{boss} · {purpose}"
 
 // GuildTabAssignPlanner is guild.tab.assignPlanner: Assign in planner ›
 const GuildTabAssignPlanner = "Assign in planner ›"
+
+// GuildTabApplicationsButton is guild.tab.applicationsButton: Applications · {n}
+const GuildTabApplicationsButton = "Applications · {n}"
+
+// GuildTabSetupButton is guild.tab.setupButton: Setup {n} of {of}
+const GuildTabSetupButton = "Setup {n} of {of}"
 
 // RaidTabTallyShort is raid.tab.tallyShort: {tally} · {n} short
 const RaidTabTallyShort = "{tally} · {n} short"

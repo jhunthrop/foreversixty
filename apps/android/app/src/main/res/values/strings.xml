@@ -377,7 +377,6 @@
     <string name="raid_waitingCharacter">Waiting for approval. You can sign it up once an officer approves it.</string>
     <string name="raid_classes">Classes coming</string>
     <string name="raid_notes">Notes</string>
-    <string name="raid_tally_notAnswered" tools:ignore="PluralsCandidate">%1$d have not answered</string>
     <string name="raid_notesEmpty">No notes for this raid.</string>
     <string name="raid_signups">Sign-ups</string>
     <string name="raid_group_tanks">Tanks</string>
@@ -1208,7 +1207,7 @@
     <string name="live_pullTitleOne">%1$s starts in 1 minute</string>
     <string name="live_pullTitle" tools:ignore="PluralsCandidate">%1$s starts in %2$d minutes</string>
     <string name="live_pullTitleNow">%1$s starts now</string>
-    <string name="live_counts" tools:ignore="PluralsCandidate">%1$d in, %2$d late · %3$d tanks, %4$d heals</string>
+    <string name="live_counts" tools:ignore="PluralsCandidate">%1$d Going, %2$d Late · %3$d tanks, %4$d heals</string>
     <string name="live_startsAt">Starts %1$s</string>
     <string name="live_invitesAt">Invites %1$s</string>
     <string name="live_answer">%1$s · You are %2$s</string>
@@ -1239,7 +1238,7 @@
     <string name="widget_card_line">%1$s · %2$s</string>
     <string name="widget_card_daysHours" tools:ignore="PluralsCandidate">%1$dd %2$dh</string>
     <string name="widget_card_hoursMinutes" tools:ignore="PluralsCandidate">%1$dh %2$dm</string>
-    <string name="widget_card_counts" tools:ignore="PluralsCandidate">%1$d in, %2$d late</string>
+    <string name="widget_card_counts" tools:ignore="PluralsCandidate">%1$d Going, %2$d Late</string>
     <string name="widget_card_upgrades">Upgrades</string>
     <string name="widget_card_nextUpgrade">next upgrade</string>
     <string name="widget_card_item">%1$s, %2$s</string>
@@ -1632,7 +1631,7 @@
     <string name="home_raid_lineTitle">%1$s · %2$s</string>
     <string name="home_raid_lineSub">%1$s · you have not answered, as %2$s, %3$s</string>
     <string name="home_raid_lineSubAlone">%1$s · you have not answered</string>
-    <string name="home_raid_counts" tools:ignore="PluralsCandidate">%1$d in, %2$d late</string>
+    <string name="home_raid_counts" tools:ignore="PluralsCandidate">%1$d Going, %2$d Late</string>
     <plurals name="home_raid_ready">
         <item quantity="one">1 thing before you pull</item>
         <item quantity="other">%1$d things before you pull</item>
@@ -1738,8 +1737,6 @@
     <string name="guild_tab_applicantMore" tools:ignore="PluralsCandidate">%1$s, and %2$d more</string>
     <string name="guild_tab_waiting" tools:ignore="PluralsCandidate">%1$d waiting</string>
     <string name="guild_tab_setup">Setup</string>
-    <string name="guild_tab_applicationsButton" tools:ignore="PluralsCandidate">Applications · %1$d</string>
-    <string name="guild_tab_setupButton" tools:ignore="PluralsCandidate">Setup %1$d of %2$d</string>
     <string name="guild_tab_setupDone" tools:ignore="PluralsCandidate">%1$d of %2$d done</string>
     <string name="guild_tab_setupToGo">%1$s to go</string>
     <string name="guild_tab_stepRanks">officer ranks</string>
@@ -1755,6 +1752,8 @@
     <string name="guild_tab_applied">Applied %1$s</string>
     <string name="guild_tab_jobLine">%1$s · %2$s</string>
     <string name="guild_tab_assignPlanner">Assign in planner ›</string>
+    <string name="guild_tab_applicationsButton" tools:ignore="PluralsCandidate">Applications · %1$d</string>
+    <string name="guild_tab_setupButton" tools:ignore="PluralsCandidate">Setup %1$d of %2$d</string>
     <string name="raid_tab_tallyShort" tools:ignore="PluralsCandidate">%1$s · %2$d short</string>
     <string name="raid_tab_tallyCompact" tools:ignore="PluralsCandidate">%1$d/%2$d</string>
     <string name="raid_tab_damageSplit" tools:ignore="PluralsCandidate">%1$d melee, %2$d ranged</string>
