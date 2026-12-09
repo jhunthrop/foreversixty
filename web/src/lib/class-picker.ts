@@ -37,6 +37,12 @@ export const GUIDE_LINKS: PickerLinks = {
   specHref: (classSlug, specSlug) => `/guides/${classSlug}/${specSlug}`,
 };
 
+/** Best in slot: /bis/<class> and /bis/<class>/<spec> (Home's "Best in slot by class"). */
+export const BIS_LINKS: PickerLinks = {
+  classHref: (classSlug) => `/bis/${classSlug}`,
+  specHref: (classSlug, specSlug) => `/bis/${classSlug}/${specSlug}`,
+};
+
 export function pickerClasses(
   links: PickerLinks = GUIDE_LINKS,
   specs: readonly Spec[] = SPECS,
