@@ -637,6 +637,28 @@
         "spec_icon": "spell_holy_guardianspirit",
         "group": "healer",
         "spec_key": "priest-holy"
+      },
+      {
+        "character_key": "us/pvp/varok",
+        "name": "Varok",
+        "class": "rogue",
+        "spec": "rogue-combat",
+        "role": "dps",
+        "spec_name": "Combat",
+        "spec_icon": "ability_backstab",
+        "group": "melee",
+        "spec_key": "rogue-combat"
+      },
+      {
+        "character_key": "us/pvp/myrel",
+        "name": "Myrel",
+        "class": "druid",
+        "spec": "druid-restoration",
+        "role": "healer",
+        "spec_name": "Restoration",
+        "spec_icon": "spell_nature_healingtouch",
+        "group": "healer",
+        "spec_key": "druid-restoration"
       }
     ],
     "viewer": {

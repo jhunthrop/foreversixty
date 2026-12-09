@@ -7,7 +7,7 @@
         "ruleset": "pvp",
         "name": "Gorvash",
         "class": "warrior",
-        "level": 58,
+        "level": 60,
         "faction": "horde",
         "race": "orc",
         "gender": "male",
@@ -37,7 +37,7 @@
               0
             ]
           },
-          "level": 58,
+          "level": 60,
           "data_build": "1.60.1.70658",
           "median_sync_gap_sec": 5400,
           "sync_error": null
