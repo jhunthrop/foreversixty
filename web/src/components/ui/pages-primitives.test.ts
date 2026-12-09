@@ -177,7 +177,6 @@ describe('PageHeader on the desk (book spec 3.2)', () => {
   });
 
   it('takes no art prop', () => {
-    // @ts-expect-error the painted band is gone: PageHeader has no `art`
     const body = html(PageHeader, { title: 'Home', art: 'hero' });
     expect(body).not.toContain('data-art');
   });
