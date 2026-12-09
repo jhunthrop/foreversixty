@@ -160,12 +160,12 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
         val rows = Activity.items(inputs.activity)
             .filter { (section.group == null || it.row.group == section.group) && it.row.kind !in excluded }
             .take(section.limit ?: LIMIT)
-            .map { HomeActivityRow(it.row, it.row.body, age(it.at)) }
+            .map { HomeActivityRow(it.row, it.row.body, age(it.at, it.row.kind)) }
         return HomeBlock.Activity(rows, inputs.unread)
     }
 
     /** The when on its own meta line, Activity's buckets (row 3): `3 h ago`, `6:02 pm`, `Sat`, `3 Nov`. */
-    fun age(at: Instant): String = ActivityTime.label(res, at, now, zone)
+    fun age(at: Instant, kind: String? = null): String = ActivityTime.label(res, at, now, zone, kind)
 
     private fun toBand(level: Int): String {
         val next = (level / BisRange.BAND_STEP + 1) * BisRange.BAND_STEP

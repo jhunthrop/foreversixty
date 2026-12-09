@@ -197,7 +197,7 @@ private fun Days(state: ActivityState.Loaded, build: String?, now: Instant, zone
                     line = item.row.body,
                     build = build,
                     last = at == section.items.lastIndex,
-                    meta = ActivityTime.label(LocalResources.current, item.at, section.day, now, zone),
+                    meta = ActivityTime.label(LocalResources.current, item.at, section.day, now, zone, item.row.kind),
                     onClick = { actions.onOpen(item.row) },
                 )
             }

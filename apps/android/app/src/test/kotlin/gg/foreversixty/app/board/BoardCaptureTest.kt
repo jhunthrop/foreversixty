@@ -61,6 +61,7 @@ import gg.foreversixty.app.network.ApiEndpoints
 import gg.foreversixty.app.raids.ui.LocalRaidIconBuild
 import gg.foreversixty.app.raids.MemoryRaidCache
 import gg.foreversixty.app.raids.clock
+import gg.foreversixty.app.raids.makeController
 import gg.foreversixty.app.raids.flows.ApplicantModel
 import gg.foreversixty.app.raids.flows.RaidTabActions
 import gg.foreversixty.app.raids.flows.RaidTabExtras
@@ -116,7 +117,7 @@ class BoardCaptureTest {
     }
 
     @Test fun guild() = capture("android-2-guild", ForeverTab.Guild) {
-        val view = requireNotNull(RaidTabPresenter(res, clock(), now).view(tab.state, null, badge, hasExtras = true, extras = guildExtras()))
+        val view = requireNotNull(RaidTabPresenter(res, clock(), now).view(tab.state, makeController(BoardDay.raid, now = now), badge, hasExtras = true, extras = guildExtras()))
         RaidTabScreen(view, RaidTabActions(), topBar = { CharacterBar(character, res.getString(R.string.tab_guild)) })
     }
 
@@ -180,7 +181,7 @@ class BoardCaptureTest {
         val list = BisListBuilder(res, BisTestData.items().items, worn, BoardDay.ZONE).list(file, band, specLabel, BisLabels.range(res, selection.range))
         val loot = BisTestData.fixture("cdn.loot", LootFile.serializer())
         val picks = WhereToGo.picks(home.upgrades, band.slots, WhereToGo.sources(loot))
-        GearComposer(res).content(list, selection.faction, home.upgrades, picks, home, setDps = band.setDps)
+        GearComposer(res, now).content(list, selection.faction, home.upgrades, picks, home, setDps = band.setDps)
     }
 
     /** An endpoint for the character's `{region}/{ruleset}/{name}` path, from its key. */

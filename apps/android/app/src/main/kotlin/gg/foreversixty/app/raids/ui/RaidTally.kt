@@ -34,7 +34,7 @@ private val GOING_KINDS = setOf(RosterKind.Tanks, RosterKind.Healers, RosterKind
 /**
  * The raid page's lead (board android-3 `.tally`): Going, Late, Bench, Maybe and Can't as a compact strip
  * of figures under their names, then `5 have not answered · Ping on Discord` (the ping for an officer,
- * [onPing]), then the raid's note.
+ * [onPing]). The raid's note sits under the roster ([RaidNoteCard]), so the first roles show on the first screen.
  */
 @Composable
 fun TallyPlate(controller: SignupController, facts: RaidFacts, onPing: (() -> Unit)? = null) {
@@ -54,7 +54,6 @@ fun TallyPlate(controller: SignupController, facts: RaidFacts, onPing: (() -> Un
         if (roster.notSigned.isNotEmpty()) {
             NotAnsweredLine(roster.notSigned.size, onPing.takeIf { facts.showsOfficerTools })
         }
-        TallyNote(controller.raid.notesHtml)
     }
 }
 
@@ -85,13 +84,15 @@ internal fun NotAnsweredLine(count: Int, onPing: (() -> Unit)?) {
     }
 }
 
-/** The raid's note as the board sets it: the text alone, its links and bold kept. */
+/** The raid's note as the board sets it, in its own card under the roster: the text alone, its links and bold kept. */
 @Composable
-private fun TallyNote(notesHtml: String) {
-    if (notesHtml.isBlank()) {
-        Text(stringResource(R.string.raid_notesEmpty), style = ScaledType.body, color = FsColor.ledgerInk2)
-    } else {
-        Text(NotesText.annotated(notesHtml, FsColor.ledgerMetalGilt), style = ScaledType.body, color = FsColor.ledgerInk2)
+fun RaidNoteCard(notesHtml: String) {
+    Column(Modifier.raidPrimaryCard()) {
+        if (notesHtml.isBlank()) {
+            Text(stringResource(R.string.raid_notesEmpty), style = ScaledType.body, color = FsColor.ledgerInk2)
+        } else {
+            Text(NotesText.annotated(notesHtml, FsColor.ledgerMetalGilt), style = ScaledType.body, color = FsColor.ledgerInk2)
+        }
     }
 }
 

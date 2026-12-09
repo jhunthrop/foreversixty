@@ -37,6 +37,16 @@ class GuildTabSectionsTest {
         assertNull(s.lootNight)
     }
 
+    @Test fun `the head's level split buckets every member, the below bucket only when it has any`() {
+        val home = GuildFixture.home()
+        val levels = home.members.map { it.level }
+        val atCap = levels.count { (it ?: 0) >= 60 }
+        val close = levels.count { it != null && it in 55..59 }
+        val below = home.members.size - atCap - close
+        val expected = listOfNotNull("$atCap at 60", "$close at 55 to 59", "$below below 55".takeIf { below > 0 }).joinToString(" · ")
+        assertEquals(expected, sections(60).head.levels)
+    }
+
     @Test fun `at 60 the spread names the raiders and the newest loot night lists its drops`() {
         val s = sections(60, RaidFixture.load(LootNights.serializer(), "guild.loot.nights"))
         assertFalse(s.leveler)

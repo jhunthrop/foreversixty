@@ -43,7 +43,6 @@ import gg.foreversixty.app.model.AccountCharacter
 import gg.foreversixty.app.model.GuideFile
 import gg.foreversixty.app.navigation.ForeverTab
 import gg.foreversixty.app.navigation.ForeverTabScaffold
-import java.io.File
 import java.time.Instant
 import org.junit.Rule
 import org.junit.Test
@@ -56,7 +55,6 @@ import gg.foreversixty.app.testing.STRICT_SNAPSHOT
 /**
  * Every F9 screen and state on a Pixel 9 (412 x 915 dp) with the five-tab bar, at the default size
  * and at font scale 2.0 (spec W3 §9), from the W3-C1 fixtures. Record: ./gradlew :app:recordRoborazziDebug
- * Each PNG is also copied to design/reviews/2026-11-01-mobile-guides/build/and for the design review.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -85,15 +83,6 @@ class GuidesScreenshotTest {
         }
         val path = "src/test/screenshots/guides/$name.png"
         compose.onRoot().captureRoboImage(path, roborazziOptions = STRICT_SNAPSHOT)
-        copyForReview(path, name)
-    }
-
-    /** The review copy, written only when the capture exists (record runs; verify runs compare). */
-    private fun copyForReview(path: String, name: String) {
-        val png = File(path)
-        if (!png.exists()) return
-        val folder = File(REVIEW_DIR).apply { mkdirs() }
-        png.copyTo(File(folder, "$name.png"), overwrite = true)
     }
 
     @Composable
@@ -238,8 +227,6 @@ private const val ELEMENTAL_BYTES = 21_800L
 private const val RESTORATION_BYTES = 20_400L
 private const val PROTECTION_BYTES = 24_100L
 
-/** From apps/android/app (Gradle's test working directory) to the review folder. */
-private const val REVIEW_DIR = "../../../design/reviews/2026-11-01-mobile-guides/build/and"
 
 /** Pixel 9: 412 x 915 dp at 420 dpi. */
 private const val PIXEL_9 = "w412dp-h915dp-normal-long-notround-any-420dpi-keyshidden-nonav"

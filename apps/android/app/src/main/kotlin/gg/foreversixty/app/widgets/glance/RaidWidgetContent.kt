@@ -92,7 +92,7 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
     Column(GlanceModifier.fillMaxSize().semantics { contentDescription = figures.description }) {
         Text(card.key, style = styles.cardKey, maxLines = 1)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
-        Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.ledgerInk1), maxLines = 1)
+        BigFigure(card, medium)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
         Text(card.name, style = styles.cardName, maxLines = if (medium) 1 else 2)
         // Beside the answer pills there is no room for the meter (round 3: it showed as a stray partial rule);
@@ -108,6 +108,37 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
         }
     }
 }
+
+/**
+ * The big countdown with `to the pull, 7:00 pm CST`. On the 4 x 2 the pull sits beside the figure,
+ * so the name keeps its line above the answer pills; the 2 x 2 stacks it under the figure.
+ */
+@Composable
+private fun BigFigure(card: RaidCard, medium: Boolean) {
+    val styles = widgetStyles()
+    val big: @Composable () -> Unit = {
+        Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.ledgerInk1), maxLines = 1)
+    }
+    val pull = card.pull
+    if (pull == null) {
+        big()
+        return
+    }
+    if (!medium) {
+        big()
+        Text(pull, style = styles.muted, maxLines = 1)
+        return
+    }
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+        big()
+        Spacer(GlanceModifier.width(PULL_GAP))
+        Text(pull, style = styles.muted, maxLines = 1, modifier = GlanceModifier.padding(bottom = PULL_BASELINE))
+    }
+}
+
+/** Space between the countdown and the pull time, and the lift that sets the small text on its baseline. */
+private val PULL_GAP = 8.dp
+private val PULL_BASELINE = 4.dp
 
 /** The board's meter row: a gilt meter of signed up out of the size, `24 of 40` beside it. */
 @Composable

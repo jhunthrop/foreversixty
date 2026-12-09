@@ -355,15 +355,15 @@ private fun MenuRow(@StringRes title: Int, line: String?, @DrawableRes icon: Int
 private fun iconOf(destination: MenuDestination): Int = when (destination) {
     MenuDestination.Guides -> DsR.drawable.ic_ledger_guides
     MenuDestination.Tiers -> DsR.drawable.ic_ledger_tier_list
-    MenuDestination.PatchNotes -> DsR.drawable.ic_ledger_setup
+    MenuDestination.PatchNotes -> DsR.drawable.ic_ledger_envelope
     MenuDestination.Sims -> DsR.drawable.ic_ledger_sim
-    MenuDestination.Logs -> DsR.drawable.ic_ledger_logs
+    MenuDestination.Logs -> DsR.drawable.ic_ledger_upload
     MenuDestination.Planner -> DsR.drawable.ic_ledger_planner
     MenuDestination.Rankings -> DsR.drawable.ic_ledger_rankings
     MenuDestination.Notifications -> DsR.drawable.ic_ledger_bell
-    MenuDestination.Devices -> DsR.drawable.ic_ledger_account
+    MenuDestination.Devices -> DsR.drawable.ic_ledger_character
     MenuDestination.OfflineData -> DsR.drawable.ic_ledger_download
-    MenuDestination.Settings -> DsR.drawable.ic_ledger_manage
+    MenuDestination.Settings -> DsR.drawable.ic_ledger_setup
 }
 
 @Composable

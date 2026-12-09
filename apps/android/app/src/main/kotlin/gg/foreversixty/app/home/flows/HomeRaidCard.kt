@@ -41,6 +41,7 @@ import gg.foreversixty.app.flows.FlowTally
 import gg.foreversixty.app.flows.FlowTallyLine
 import gg.foreversixty.app.flows.lineBox
 import gg.foreversixty.app.common.FactionText
+import gg.foreversixty.app.raids.ui.GoldLink
 import gg.foreversixty.app.raids.ui.NotAnsweredLine
 
 /**
@@ -68,7 +69,8 @@ fun HomeRaidCard(raid: RaidCardModel, actions: HomeActions) {
         if (unanswered != null) {
             HorizontalDivider(Modifier.padding(vertical = TALLY_TOP), color = FsColor.lineWarm)
             NotAnsweredLine(unanswered) { actions.onPreviewMention(raid.raidId) }
-            raid.officer?.applicants?.let { FlowRow(it, raid.officer.applicantLine, last = true, onClick = actions.onApplicants) }
+            // Round 4: the applicants are a link to Applications, as the footer's ping is.
+            raid.officer?.applicants?.let { GoldLink(it, actions.onApplicants, trailing = true) }
         } else {
             raid.officer?.let { Column(Modifier.padding(top = FsSpace.space1)) { RaidOfficerItems(raid.raidId, it, actions) } }
         }

@@ -64,7 +64,8 @@ data class GuildLootNight(val zone: String, val day: String, val drops: List<Dro
     )
 }
 
-data class GuildTabHead(val name: String, val faction: String?, val crestUrl: String?, val line: String)
+/** [levels] is the muted level split under the line (board android-2, iOS GuildSpread.line): `30 at 60 · 5 at 55 to 59 · 3 below 55`. */
+data class GuildTabHead(val name: String, val faction: String?, val crestUrl: String?, val line: String, val levels: String? = null)
 
 /** `31 at 60 · 3 55 to 59 · 36 your level` under 60, or `24 raiders` at 60; [own] draws the third figure in gold. */
 data class GuildSpread(val atCap: Int, val close: Int, val third: Int, val thirdLabel: String, val own: Boolean)
@@ -112,7 +113,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
         val officerView = home.viewer.officerTools || inputs.badge?.officer == true
         val lootNight = if (leveler) null else inputs.lootNights?.nights?.firstOrNull()?.let { lootNight(it, inputs.yourKeys) }
         return GuildTabSections(
-            head = head(home, guildName),
+            head = head(home, guildName).copy(levels = levelSplit(atCap, close, home.members.size - atCap - close)),
             spread = if (leveler) {
                 GuildSpread(atCap, close, inputs.level ?: 0, res.getString(R.string.guild_tab_you), own = true)
             } else {
@@ -132,6 +133,13 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
             yourAttendance = yourAttendance(home, inputs.characterKey),
         )
     }
+
+    /** `30 at 60 · 5 at 55 to 59 · 3 below 55`: the three buckets sum to the members, the last only when it has any. */
+    private fun levelSplit(atCap: Int, close: Int, below: Int): String = listOfNotNull(
+        "$atCap ${res.getString(R.string.guild_tab_atCap, MAX_LEVEL)}",
+        res.getString(R.string.guild_tab_atRange, close, CLOSE_FROM, MAX_LEVEL - 1),
+        below.takeIf { it > 0 }?.let { res.getString(R.string.guild_tab_below, it, CLOSE_FROM) },
+    ).joinToString(SEPARATOR)
 
     private fun head(home: GuildHome, name: String): GuildTabHead {
         val members = res.getQuantityString(R.plurals.raid_pages_members, home.counts.onRoster, home.counts.onRoster)

@@ -180,12 +180,12 @@ private fun Cell(
         Socket(item ?: slot.coveredBy, covered = item == null, selected = selected, icon = icon)
         Column(Modifier.weight(1f)) {
             if (item != null) {
-                // Round 3: every cell keeps to its lines, the name on one and the slot and detail on the next.
+                // Round 4: a long name wraps to a second line rather than losing its end; the slot line too.
                 Text(
                     item.name,
                     style = FsType.paperdollName,
                     color = item.quality,
-                    maxLines = 1,
+                    maxLines = CELL_LINES,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Sub(slot.label, item.detail, item.isGain)
@@ -198,14 +198,14 @@ private fun Cell(
 }
 
 /**
- * The slot's word and its detail (`Main Hand · +5.9 DPS`) on one line (round 3), the gain in its bold
- * green; a cell too narrow for both ends in an ellipsis rather than a second line.
+ * The slot's word and its detail (`Main Hand · +5.9 DPS`), the gain in its bold green; a cell too narrow
+ * for both wraps to a second line (round 4).
  */
 @Composable
 private fun Sub(label: String, detail: String?, gain: Boolean) {
     val style = FsType.paperdollDetail
     if (detail == null) {
-        Text(label, style = style, color = FsColor.ledgerInk2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, style = style, color = FsColor.ledgerInk2, maxLines = CELL_LINES, overflow = TextOverflow.Ellipsis)
         return
     }
     val line = buildAnnotatedString {
@@ -217,7 +217,7 @@ private fun Sub(label: String, detail: String?, gain: Boolean) {
         line,
         style = style,
         color = FsColor.ledgerInk2,
-        maxLines = 1,
+        maxLines = CELL_LINES,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.clearAndSetSemantics { contentDescription = "$label, $detail" },
     )
@@ -298,3 +298,6 @@ private const val COVERED_ALPHA = 0.55f
 
 /** Inside the ornate rim and its rule. */
 private val ORNATE_INSET = 6.dp
+
+/** A cell's name and its slot line each wrap to at most two lines (round 4). */
+private const val CELL_LINES = 2

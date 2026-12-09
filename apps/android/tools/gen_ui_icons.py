@@ -10,7 +10,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "design/mocks/_ledger/img/ui"
 TARGET = ROOT / "apps/android/core/designsystem/src/main/res/drawable"
-GLYPHS = ["guides", "tier-list", "sim", "logs", "planner", "rankings", "bell", "account", "manage", "download", "setup"]
+GLYPHS = ["guides", "tier-list", "sim", "planner", "rankings", "bell", "download", "setup", "envelope", "upload", "character"]
 SIZE_DP = 24
 
 TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>

@@ -24,6 +24,8 @@ data class RaidCard(
     val lock: String,
     val cancelled: Boolean = false,
     val counts: String? = null,
+    /** `to the pull, 7:00 pm CST` under a raid's countdown (round 4); null for any other card. */
+    val pull: String? = null,
 )
 
 /** The answer as the card says it: `You are In`, `Not signed up`, `Choose a spec`, `Locked`. */
@@ -63,7 +65,8 @@ class RaidCards(private val res: Resources, private val zone: ZoneId, private va
         val whenText = res.getString(R.string.raids_when_date, clock.shortDate(start), clock.guildClock(start, zone))
         val line = if (cancelled) whenText else res.getString(R.string.widget_card_line, whenText, answerWords(answer))
         val counts = raid.inCount?.let { res.getString(R.string.widget_card_counts, it, raid.late ?: 0) }
-        return card(raid.guildName, big, raid.zoneName, line, cancelled, counts)
+        val pull = res.getString(R.string.raid_countdown_toPull, clock.guildClock(start, zone)).takeIf { countdown is Countdown.Left && !cancelled }
+        return card(raid.guildName, big, raid.zoneName, line, cancelled, counts).copy(pull = pull)
     }
 
     private fun answerWords(answer: CardAnswer): String = when {

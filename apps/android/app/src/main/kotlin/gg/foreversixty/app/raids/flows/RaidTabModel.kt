@@ -129,7 +129,8 @@ class RaidTabPresenter(private val res: Resources, private val clock: RaidClock,
             } else {
                 shown?.let { RaidTabFacts(res).foot(it, officer, extras.home?.roster.orEmpty(), now) }.orEmpty()
             },
-            notes = next?.let { shown?.notesHtml?.takeIf { html -> html.isNotBlank() } },
+            // The Raid page's note: the full raid the controller holds, else the list's summary.
+            notes = next?.let { (controller?.raid?.takeIf { it.id == shown?.id } ?: shown)?.notesHtml?.takeIf { html -> html.isNotBlank() } },
             needsFirst = officer,
             ready = ready,
             readyStamp = stamp,

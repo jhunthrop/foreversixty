@@ -76,6 +76,7 @@ fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?, officer: List<Offic
             Spacer(Modifier.width(FsSpace.space2))
             FactionText(head.line, style = FsType.small, color = FsColor.ledgerInk2)
         }
+        head.levels?.let { Text(it, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = FsSpace.space1)) }
         if (officer.isNotEmpty()) OfficerButtons(officer, onOfficer)
         if (spread != null) FlowPanel(Modifier.padding(top = FsSpace.space3)) { SpreadFigures(spread) }
     }

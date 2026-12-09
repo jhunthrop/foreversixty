@@ -104,6 +104,14 @@ class HomeComposerTest {
         assertNull((blocks[1] as HomeBlock.Upgrades).bestRun)
     }
 
+    @Test fun `a posted raid's when says when it went up, other rows keep the plain when`() {
+        val zone = ZoneId.of("America/Chicago")
+        val at = Instant.parse("2026-11-03T15:00:00Z")
+        val plain = ActivityTime.label(res, at, now, zone)
+        assertEquals("Posted $plain", ActivityTime.label(res, at, now, zone, "raid.posted"))
+        assertEquals(plain, ActivityTime.label(res, at, now, zone, "loot.awarded"))
+    }
+
     @Test fun `the raid day card leaves the Best run line out`() {
         val card = HomeFixtures.raid()
         val blocks = composer.blocks(inputs(listOf(HomeSection("next_raid", style = "card"), HomeSection("upgrades", limit = 3)), card))

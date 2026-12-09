@@ -209,6 +209,8 @@ fun RaidPageContent(
                     if (facts.showsOfficerTools && facts.isSignable) OfficerRow(controller, clock)
                     if (!sticky) SignupCard(controller, facts, clock, currentKey, requestPermission)
                     Roster(controller, facts, toCover)
+                    // Round 4: the raid's note closes the roster, so tanks and healers lead the first screen.
+                    RaidNoteCard(controller.raid.notesHtml)
                     // Round 3: the note sits under the roster, so the roster's first rows clear the sticky bar.
                     if (sticky && facts.chip != RaidChip.Locked) SignupNotes(controller, facts.viewerCharacters(currentKey))
                     // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): your job, and for an officer the whole
@@ -264,12 +266,14 @@ fun RaidHead(raid: RaidView, facts: RaidFacts, clock: RaidClock, now: () -> Inst
     }
 }
 
-/** `Invites 7:45 pm · Pull 8:00 pm · Ends 11:00 pm`: labels in [ink] (muted on a panel, mutedGround on the band), times tabular. */
+/** `Invites 7:45 pm · Pull 8:00 pm CST · Ends 11:00 pm`: labels in [ink] (muted on a panel, mutedGround on the band), times tabular. */
 @Composable
 fun TimesLine(facts: RaidFacts, clock: RaidClock, showsEnd: Boolean, ink: Color = FsColor.ledgerInk2) {
     val parts = buildList {
         facts.inviteAt?.let { add(R.string.raid_invites to clock.clock(it)) }
-        add(R.string.raid_pull to clock.clock(facts.startsAt))
+        // Round 4: the pull carries its zone (`Pull 7:00 pm CST`), the time the guild raids by.
+        val guildZone = runCatching { java.time.ZoneId.of(facts.raid.guildTimezone) }.getOrDefault(clock.zone)
+        add(R.string.raid_pull to clock.guildClock(facts.startsAt, guildZone))
         if (showsEnd || facts.inviteAt == null) add(R.string.raid_ends to clock.clock(facts.endsAt))
     }
     val templates = parts.map { (label, time) -> stringResource(label, MARK) to time }
