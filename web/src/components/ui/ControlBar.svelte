@@ -9,7 +9,7 @@
      option's own href for a path choice such as the spec), so it works before any script; the URL
      is the truth (lib/ui/control-bar.ts). Static pages use ControlBar.astro, which boots it; an
      island passes `onchange`. A `compact` group (the class picker, ruling P10) shows its option
-     icons (round ringed crests with `ring`) and its labels only from 1280 and in the open phone
+     icons (round ringed crests with `ring`) and its labels only from 1440 and in the open phone
      stack, where it lays out as a 3 × 3 grid. -->
 <script lang="ts">
   const SUMMARY_SEPARATOR = ' · ';

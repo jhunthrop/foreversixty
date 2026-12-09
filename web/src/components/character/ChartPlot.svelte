@@ -8,7 +8,7 @@
   import type { ChartSize } from '../../lib/character/history-scales';
   import { nearestIndex, type Step } from '../../lib/character/history-select';
   import { tierLabel, tierTextColor } from '../../lib/score/score';
-  import { CHART_ACCENT, CHART_INK, inkCss } from '../../lib/chart/theme';
+  import { CHART_ACCENT, CHART_GRID_DASHARRAY, CHART_INK, inkCss } from '../../lib/chart/theme';
 
   /** The viewport width below which the chart uses its phone aspect, margins and labels. */
   const PHONE_BELOW_PX = 640;
@@ -161,6 +161,8 @@
             y1={tick.y}
             y2={tick.y}
             stroke={inkCss(CHART_INK.grid)}
+            stroke-dasharray={CHART_GRID_DASHARRAY}
+            stroke-linecap="round"
           />
         {/if}
         <text

@@ -7,7 +7,8 @@
      rest of the page stands. The ready chunk draws its own Section (same title and meta).
      `fold`: below 768 px the section starts as one Disclosure line under its title, so a phone
      reads the answer, the ability table, the spread and the gear before the long secondary
-     sections (h-audit 2026-11-09); opened, it loads and draws as on desktop. -->
+     sections (h-audit 2026-11-09), its line on a plate (ui/FoldPanel); opened, it loads and draws
+     as on desktop. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
@@ -17,7 +18,7 @@
   import LoadError from '../ui/LoadError.svelte';
   import Section from '../ui/Section.svelte';
   import Skeleton from '../ui/Skeleton.svelte';
-  import Disclosure from '../ui/Disclosure.svelte';
+  import FoldPanel from '../ui/FoldPanel.svelte';
 
   let {
     id,
@@ -104,9 +105,9 @@
 
 {#if folded}
   <div class="px-[var(--page-inset)]" data-testid={`sim-section-${id}-folded`}>
-    <Disclosure summary={title} bind:open={opened} summaryTestid={`sim-section-${id}-fold`}>
+    <FoldPanel summary={title} bind:open={opened} summaryTestid={`sim-section-${id}-fold`}>
       {@render section()}
-    </Disclosure>
+    </FoldPanel>
   </div>
 {:else}
   {@render section()}

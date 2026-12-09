@@ -101,6 +101,7 @@
     data-size={cellSize}
     data-mode={mode}
     data-bare={editable ? undefined : ''}
+    data-framed={editable && title && frame !== 'plain' ? '' : undefined}
     data-tip-scope={tipScope ? '' : undefined}
     bind:this={root}
   >

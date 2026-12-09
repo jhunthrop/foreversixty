@@ -3,7 +3,7 @@
 // The class landing (directions mock b2-guide-class, round 5): the title band (the crest, the
 // class name in its colour, the Updated stamp, the signed-in answer), a panel per spec (a link
 // Row: icon, name, its role when it heals or tanks, Read the guide ›; the header character's
-// spec marked after load), then What changed from 1.12 on its panel with the Races and the raid or
+// spec marked after load), then What changed from 1.12 on the flat ReadingPanel (dark ledger mock 07-reading) with the Races and the raid or
 // leveling notes in the rail beside it, then the Sources full width. No intro paragraph and no card blurb
 // (owner 2026-11-09). index.md is split by its fixed heading vocabulary (class-landing.ts).
 import { catalogueIconUrl } from '../../../lib/ui/assets';
@@ -18,6 +18,8 @@ import Page from '../../../components/ui/Page.svelte';
 import PageHeader from '../../../components/ui/PageHeader.svelte';
 import Plate from '../../../components/ui/Plate.svelte';
 import Prose from '../../../components/ui/Prose.svelte';
+import ReadingPanel from '../../../components/ui/ReadingPanel.svelte';
+import ReadingSection from '../../../components/ui/ReadingSection.svelte';
 import Section from '../../../components/ui/Section.svelte';
 import classes from '../../../data/classes.json';
 import activeBuild from '../../../data/active-build.json';
@@ -32,7 +34,7 @@ import {
   splitClassLanding,
 } from '../../../lib/guides/class-landing';
 import UpdatedStamp from '../../../components/UpdatedStamp.astro';
-import { renderGuideMarkdown } from '../../../lib/guides/markdown';
+import { markLeadIns, renderGuideMarkdown } from '../../../lib/guides/markdown';
 import { slugify } from '../../../lib/guides/sections';
 import { readSpecCatalog } from '../../../lib/bis/load';
 import { decodeBuildTrees } from '../../../lib/guides/build-tree';
@@ -140,14 +142,16 @@ const tone = { classSlug: classSlug as ClassSlug };
       </div>
     </Page>
     <Page layout="split">
-      {mainSections.map((section) => (
-        <Section title={section.heading} anchor={section.id} boxed testid={`class-landing-${section.id}`}>
-          <Prose html={section.html} />
-        </Section>
-      ))}
+      <ReadingPanel testid="class-landing-reading">
+        {mainSections.map((section) => (
+          <ReadingSection title={section.heading} anchor={section.id} testid={`class-landing-${section.id}`}>
+            <Prose html={markLeadIns(section.html)} />
+          </ReadingSection>
+        ))}
+      </ReadingPanel>
       <Fragment slot="rail">
         {railSections.map((section) => (
-          <Section title={section.heading} anchor={section.id} boxed testid={`class-landing-${section.id}`}>
+          <Section title={section.heading} anchor={section.id} panel testid={`class-landing-${section.id}`}>
             {section.heading === 'Races' && <GuideRaceList build={build} classSlug={classSlug} />}
             {section.html !== '' && <Prose html={section.html} mods={['lane']} />}
           </Section>

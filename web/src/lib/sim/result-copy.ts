@@ -38,8 +38,7 @@ export const powerCopy = { rage: 'Rage', energy: 'Energy', mana: 'Mana' } as con
 
 export const warningsCopy = {
   stale: 'This run used an older engine. A run today may give a different number.',
-  capstone: (spell: string) =>
-    `${spell} was never pressed in this run. Check the talents in Open in the sim.`,
+  capstone: (spell: string) => `${spell} was never pressed in this run. Check that the talents take it.`,
   missingTalent: (spell: string, spec: string) =>
     `${spell} is in the ${spec} rotation, but these talents do not take it.`,
   atCap: (amount: string, resource: string, percent: string) =>

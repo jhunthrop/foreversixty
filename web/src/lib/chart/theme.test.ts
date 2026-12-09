@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { CHART_ACCENT, CHART_INK, chartFont, inkCanvas, inkCss } from './theme';
+import { CHART_ACCENT, CHART_GRID_DASHARRAY, CHART_INK, chartFont, inkCanvas, inkCss } from './theme';
 
 const TOKENS = readFileSync(
   path.join(path.dirname(fileURLToPath(import.meta.url)), '../../styles/tokens.css'),
@@ -18,9 +18,12 @@ describe('the chart theme', () => {
     }
   });
 
-  it('draws the primary series in the accent and gridlines in faint white', () => {
+  it('draws the primary series in the accent and the grid, axis and labels in the muted ink at 4.5:1', () => {
     expect(CHART_ACCENT).toBe('var(--color-gilt)');
-    expect(inkCss(CHART_INK.grid)).toBe('color-mix(in srgb, var(--color-strong) 8%, transparent)');
+    expect(inkCss(CHART_INK.grid)).toBe('color-mix(in srgb, var(--color-muted) 75%, transparent)');
+    expect(inkCss(CHART_INK.frame)).toBe('var(--color-muted)');
+    expect(inkCss(CHART_INK.label)).toBe('var(--color-muted)');
+    expect(CHART_GRID_DASHARRAY).toBe('1 5');
   });
 
   it('resolves an ink against the computed tokens for a canvas', () => {

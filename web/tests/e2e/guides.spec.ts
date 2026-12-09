@@ -32,7 +32,8 @@ const PAGES = ['/guides', '/guides/hunter', '/guides/hunter/survival'] as const;
  *  per class on /guides, a panel per spec on a class landing, the one At a glance on a spec guide. */
 const PLATES: Record<(typeof PAGES)[number], number> = {
   '/guides': 9,
-  '/guides/hunter': 3,
+  // The three spec plates and the Races rail (its heading inside its panel, beside the flat reading panel).
+  '/guides/hunter': 4,
   '/guides/hunter/survival': 1,
 };
 const SURVIVAL = '/guides/hunter/survival';

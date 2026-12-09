@@ -2,10 +2,10 @@
 // web/src/pages/guides/[class]/[spec].astro
 // A spec guide (directions mock b2-guide-spec, round 5): the title band (the spec and class in
 // the class colour, the role and Updated stamp, the signed-in answer), the ControlBar on the band
-// (the class's specs, On this page below 1024), the Overview's one sentence on the ground, the
+// (the class's specs, On this page below 1760), the Overview's one sentence on the ground, the
 // framed At a glance plate, then the nine sections of SPEC_SECTIONS as ReadingSections on one
 // ReadingPanel: the guide's own prose beside the lane its data builds (lib/guides/*, W.18), never
-// a word of the guide changed. Sources, the data line, and from 1024 the contents rail. No
+// a word of the guide changed. Sources, the data line, and from 1760 the contents rail in a framed plate (dark ledger mock 07-reading: the prose keeps its 70ch and its lane beside it at 1440). No
 // markdown component is embedded: splitSpecSections renders each section on its own, so every
 // heading keeps its id.
 import { getCollection } from 'astro:content';
@@ -45,7 +45,7 @@ import { rankedBisFile } from '../../../lib/guides/class-dps';
 import { guidesCopy } from '../../../lib/guides/copy';
 import { atLevel60, glanceRotation, markCheapRanks, topRankAt60 } from '../../../lib/guides/glance';
 import { buildRaces } from '../../../lib/guides/build-races';
-import { renderGuideMarkdown } from '../../../lib/guides/markdown';
+import { markLeadIns, renderGuideMarkdown } from '../../../lib/guides/markdown';
 import {
   splitSpecSections,
   slugify,
@@ -142,7 +142,7 @@ const describedCode = raidTrees === undefined ? buildCode : raidCode;
 
 const proseTargets = proseNames(build, classSlug, raidTrees ?? buildTrees, tipBundle);
 async function prose(markdown: string): Promise<string> {
-  return linkProse(await renderGuideMarkdown(markdown), proseTargets);
+  return linkProse(markLeadIns(await renderGuideMarkdown(markdown)), proseTargets);
 }
 
 const overview = splitOverview(sections.get('Overview') ?? '', entry.id);
@@ -314,7 +314,7 @@ const jsonLd = [
   {pageStyles !== undefined && <script slot="head" is:inline set:html={styleHeadScript(pageStyles)}></script>}
   {pageStyles !== undefined && <style slot="head" is:inline set:html={styleRegionCss(pageStyles)}></style>}
   <main id="main" tabindex="-1" class="guide-page" data-testid="guide-page">
-    <Page layout="reading" tocFrom={1024} testid="guide-body">
+    <Page layout="reading" tocFrom={1760} testid="guide-body">
       <PageHeader slot="header" title={title} tone={{ classSlug: classSlug as ClassSlug }}>
         <Crest slot="crest" cls={classSlug} size={56} eager />
         <span slot="meta">{guidesCopy.headerMeta(role, formatDate(updated))}</span>
@@ -378,6 +378,7 @@ const jsonLd = [
         label={guidesCopy.tocBarLabel}
         items={tocItems}
         current={tocItems[0]?.id}
+        framed
         testid="guide-toc"
       />
 
@@ -568,10 +569,12 @@ const jsonLd = [
 </Base>
 
 <style>
+  /* The contents rail is a framed plate (mock 07-reading): it takes the room its double rule needs. */
   .guide-page {
+    --toc-w: 280px;
     padding-bottom: 40px;
   }
-  /* The contents rail from 1024 (tocFrom) without a document's top gap: the lede sits 28 px
+  /* The contents rail from 1760 (tocFrom) without a document's top gap: the lede sits 28 px
      under the band, as the split pages' bodies do. */
   .guide-page :global(.ui-page[data-toc-from]) {
     padding-top: 28px;
@@ -627,10 +630,10 @@ const jsonLd = [
   .guide-sw-head {
     margin: 0;
     padding-bottom: 8px;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 20px;
+    font-family: var(--font-title);
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 24px;
     color: var(--color-cream);
   }
   @media (min-width: 768px) {

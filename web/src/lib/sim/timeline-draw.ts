@@ -20,7 +20,7 @@ import {
   type ZoomWindow,
 } from './timeline';
 import { timelineCopy } from './timeline-copy';
-import { CHART_INK, inkCss } from '../chart/theme';
+import { CHART_GRID_DASHARRAY, CHART_INK, inkCss } from '../chart/theme';
 
 /** Axis steps (spec 3.7): 15 s on a wide plot, 30 s under 900 px of plot, 5 s in Close up. */
 const CLOSE_UP_STEP_S = 5;
@@ -89,7 +89,11 @@ export function axisStepSeconds(view: Pick<PlotView, 'closeUp' | 'width'>): numb
 
 /** The labelled times in view, in ms, on whole steps. The pull is drawn on its own. */
 export function axisTimes(view: PlotView): number[] {
-  const stepMs = axisStepSeconds(view) * 1000;
+  const spanMs = view.window.endMs - view.window.startMs;
+  const wholeStepMs = axisStepSeconds(view) * 1000;
+  // A fight shorter than two whole steps (a dummy, a short trash pull) takes the close-up step, so
+  // the axis always carries times beside the pull.
+  const stepMs = spanMs < 2 * wholeStepMs ? CLOSE_UP_STEP_S * 1000 : wholeStepMs;
   const times: number[] = [];
   for (let at = Math.ceil(view.window.startMs / stepMs) * stepMs; at < view.window.endMs; at += stepMs) {
     times.push(at);
@@ -244,9 +248,11 @@ function axisMarkup(height: number, view: PlotView): string {
     if (at === 0) continue;
     const position = xOf(at, view);
     const x = round(position);
-    marks += `<line x1="${x}" x2="${x}" y1="${GRID_TOP}" y2="${height}" stroke="${COLOUR.grid}"/>`;
-    if (position < AXIS_LABEL_MARGIN_PX || position > view.width - AXIS_LABEL_MARGIN_PX) continue;
-    marks += `<text x="${x}" y="${AXIS_LABEL_Y}" text-anchor="middle" font-size="13" font-weight="600" fill="${COLOUR.label}">${clockLabel(at)}</text>`;
+    marks += `<line x1="${x}" x2="${x}" y1="${GRID_TOP}" y2="${height}" stroke="${COLOUR.grid}" stroke-dasharray="${CHART_GRID_DASHARRAY}" stroke-linecap="round"/>`;
+    if (position < AXIS_LABEL_MARGIN_PX) continue;
+    // A time near the plot's end reads back from its line, so a short fight keeps its last time.
+    const anchor = position > view.width - AXIS_LABEL_MARGIN_PX ? 'end' : 'middle';
+    marks += `<text x="${x}" y="${AXIS_LABEL_Y}" text-anchor="${anchor}" font-size="13" font-weight="600" fill="${COLOUR.label}">${clockLabel(at)}</text>`;
   }
   if (view.window.startMs <= 0 && view.window.endMs > 0) {
     const x = xOf(0, view);
@@ -301,10 +307,14 @@ export function brushLine(
   if (spanMs <= 0) return '';
   const inset = 8;
   const usable = height - inset * 2;
-  return line.points
-    .map(
-      ([at, value], index) =>
-        `${index === 0 ? 'M' : 'L'}${round(((at - model.startMs) / spanMs) * width)},${round(inset + usable - (value / line.cap) * usable)}`,
+  const xOfAt = (at: number): string => round(((at - model.startMs) / spanMs) * width);
+  const yOfValue = (value: number): string => round(inset + usable - (value / line.cap) * usable);
+  // A step line, as the plot draws the resource: a value holds until the next event, never a ramp
+  // between two samples the engine did not report (dark ledger mock 05-charts: no made-up curves).
+  const steps = line.points
+    .map(([at, value], index) =>
+      index === 0 ? `M${xOfAt(at)},${yOfValue(value)}` : `H${xOfAt(at)}V${yOfValue(value)}`,
     )
     .join('');
+  return steps === '' ? '' : `${steps}H${round(width)}`;
 }
