@@ -8,6 +8,7 @@ import type { Page } from '@playwright/test';
 import { GUILD_OVERVIEW_READS, apiUnreachable, expect, test } from './support/test';
 import { gotoHydrated } from './support/hydrated';
 import { navWidth, openPhoneNav } from './support/shell';
+import { tokenColour } from './support/tokens';
 import { OBNOXIOUS, armoryPointer, signInWith, signedOut, storePointer } from './support/selector';
 import { guildHref } from '../../src/lib/characters';
 import { NAV_SECTIONS } from '../../src/lib/nav';
@@ -222,15 +223,6 @@ test.describe('sign in on every page', () => {
 // colours are the tokens styles/shell.css paints with, resolved on the page.
 const TEAR_PAST_NAV_PX = 2;
 const RIBBON_TAIL_PX = 16;
-const tokenColour = (page: Page, prop: string): Promise<string> =>
-  page.evaluate((name) => {
-    const probe = document.createElement('i');
-    probe.style.color = `var(${name})`;
-    document.body.append(probe);
-    const colour = getComputedStyle(probe).color;
-    probe.remove();
-    return colour;
-  }, prop);
 
 const ribbonRight = (page: Page, label: string): Promise<number> =>
   door(page, label).evaluate((el) => {

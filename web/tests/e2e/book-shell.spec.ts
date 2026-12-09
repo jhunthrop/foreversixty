@@ -5,9 +5,11 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { drainShifts, recordShifts, sumShifts } from './support/layout-shift';
+import { tokenColour } from './support/tokens';
 
 const PROOF_PAGE = '/tiers';
-const DESK_FLAT = 'rgb(26, 18, 12)';
+/** The flat desk colour under the tiles: the dark ledger canvas. */
+const DESK_FLAT = '--color-desk';
 const SLOW_TEXTURE_MS = 5_000;
 const FRAME_PARTS = ['.paper', '.paper-v', '.paper-h', '.tear-v', '.tear-h', '.tear-gutter'] as const;
 
@@ -46,9 +48,10 @@ test('textures throttled: no shift, flat colours', async ({ page }) => {
   await page.goto(PROOF_PAGE, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-tex', 'pending');
   const desk = page.locator('.desk');
-  expect(await desk.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(DESK_FLAT);
+  const flat = await tokenColour(page, DESK_FLAT);
+  expect(await desk.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(flat);
   expect(await tileOpacity(page)).toBe('0');
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(DESK_FLAT);
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(flat);
   await drainShifts(page);
   release();
   await expect(page.locator('html')).toHaveAttribute('data-tex', 'ready', { timeout: 3_000 });
@@ -69,7 +72,9 @@ test('textures failed: flat colours stay, nothing moves', async ({ page }) => {
   await drainShifts(page);
   release();
   await expect(page.locator('html')).toHaveAttribute('data-tex', 'ready', { timeout: 3_000 });
-  expect(await page.locator('.desk').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(DESK_FLAT);
+  expect(await page.locator('.desk').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+    await tokenColour(page, DESK_FLAT),
+  );
   expect(sumShifts(await drainShifts(page))).toBe(0);
 });
 

@@ -5,9 +5,9 @@
 // the skeleton still; reduced transparency darkens the modal scrim.
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { tokenColour } from './support/tokens';
 
 const PROOF_PAGE = '/tiers';
-const TEXT_COLOUR = '#efe9e0';
 const SOLID_SCRIM = 'rgba(10, 6, 4, 0.92)';
 
 /** Appends an element with `className` (and `attrs`) to the page and returns one computed property. */
@@ -77,10 +77,8 @@ test('prefers contrast more', async ({ page }) => {
     .evaluate((el) => getComputedStyle(el, '::before').backgroundImage);
   expect(deskTile).toBe('none');
   expect(await probe(page, 'ui-surface', 'background-image')).toBe('none');
-  const muted = await page.evaluate(() =>
-    getComputedStyle(document.documentElement).getPropertyValue('--color-muted').trim(),
-  );
-  expect(muted.toLowerCase()).toBe(TEXT_COLOUR);
+  // The muted ink lifts to the body text.
+  expect(await tokenColour(page, '--color-muted')).toBe(await tokenColour(page, '--color-text'));
 });
 
 test('reduced motion', async ({ page }) => {
