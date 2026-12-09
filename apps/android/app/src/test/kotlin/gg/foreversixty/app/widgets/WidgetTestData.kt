@@ -11,6 +11,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 
 /** The shared golden vectors (apps/shared/widgets/figures.json) and snapshots built from the fixtures. */
@@ -57,7 +58,7 @@ object WidgetTestData {
      */
     val boardRaid = JsonObject(
         mapOf(
-            "guild_name" to JsonPrimitive(BoardDay.GUILD_WIRE),
+            "guild_name" to JsonPrimitive(BoardDay.GUILD),
             "starts_at" to JsonPrimitive(BoardDay.PULL.toString()),
             "pull_at" to JsonPrimitive(BoardDay.PULL.toString()),
             "invite_at" to JsonPrimitive(BoardDay.INVITES.toString()),
@@ -71,30 +72,42 @@ object WidgetTestData {
         ),
     )
 
-    /** Gorvash, the board day's character, with his top three upgrades (Gear's figures). */
-    private val boardCharacter = json(mapOf("key" to BOARD_KEY, "name" to BoardDay.CHARACTER, "class" to "warrior", "spec_name" to BoardDay.SPEC))
+    /** The board day's home answer (character.home.gorvash.json): the widget's character and upgrades read it. */
+    private val boardHome: JsonObject by lazy {
+        RaidFixture.text("character.home.gorvash").let { ApiJson.parseToJsonElement(it).jsonObject.getValue("data").jsonObject }
+    }
 
-    private fun upgrade(slot: String, label: String, id: Int, name: String, icon: String, itemLevel: Int, source: String, gain: Double) =
-        mapOf(
-            "slot" to slot,
-            "slot_label" to label,
-            "pick" to mapOf("id" to id, "name" to name, "quality" to 4, "icon" to icon, "item_level" to itemLevel, "source_line" to source),
-            "gain" to gain,
-        )
-
-    private val boardUpgrades = json(
-        mapOf(
-            "state" to "ok",
-            "count" to 11,
-            "total_gain" to 44.3,
-            "unit" to "dps",
-            "rows" to listOf(
-                upgrade("head", "Head", 12640, "Lionheart Helm", "inv_helmet_36", 61, "Blacksmithing", 14.5),
-                upgrade("finger1", "Finger", 19325, "Don Julio's Band", "inv_jewelry_ring_35", 60, "Frostwolf Clan", 6.8),
-                upgrade("main_hand", "Main hand", 279259, "Ironwood Blade", "inv_sword_07", 65, "Blacksmithing", 5.9),
+    /** Gorvash as me.json and the raid's viewer name him. */
+    private val boardCharacter: JsonObject by lazy {
+        JsonObject(
+            mapOf(
+                "key" to boardHome.getValue("character"),
+                "name" to JsonPrimitive(BoardDay.CHARACTER),
+                "class" to JsonPrimitive(BoardDay.CLASS),
+                "spec_name" to JsonPrimitive(BoardDay.SPEC),
             ),
-        ),
-    )
+        )
+    }
+
+    /** The home answer's count, total and first rows, as many as the widget shows. */
+    private val boardUpgrades: JsonObject by lazy {
+        val rows = boardHome.getValue("upgrades").jsonArray.take(WIDGET_UPGRADE_ROWS).map { row ->
+            JsonObject(row.jsonObject.filterKeys { it in UPGRADE_KEYS })
+        }
+        JsonObject(
+            mapOf(
+                "state" to boardHome.getValue("state"),
+                "count" to boardHome.getValue("upgrade_count"),
+                "total_gain" to boardHome.getValue("total_gain"),
+                "unit" to boardHome.getValue("unit"),
+                "rows" to JsonArray(rows),
+            ),
+        )
+    }
+
+    /** The widget's upgrade rows (widget.get.json carries three) and the keys a row carries. */
+    private const val WIDGET_UPGRADE_ROWS = 3
+    private val UPGRADE_KEYS = setOf("slot", "slot_label", "pick", "gain")
 
     /** The board day's moment: Saturday 19 December, 2:48 pm in Chicago, 4 h 12 min before the pull. */
     val boardRaidNow: Instant = BoardDay.NOW

@@ -75,8 +75,8 @@ fun OfficerRow(controller: SignupController, clock: RaidClock) {
     val facts = controller.facts
     val locked = facts.chip == RaidChip.Locked
     val ended = controller.raid.viewer.toolsEnded == true
+    // Round 3: Lock and Copy on one compact row, no heading over them.
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionLabel(stringResource(R.string.officer_label))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             RaidSecondaryButton(
                 text = stringResource(if (locked) R.string.officer_unlock else R.string.officer_lock),

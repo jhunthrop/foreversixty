@@ -38,7 +38,7 @@ val LocalOpenMenu = staticCompositionLocalOf<(() -> Unit)?> { null }
 
 /**
  * The profile button at the top left of a tab root's bar (spec 2026-11-08 section 3): the selected
- * character's Battle.net portrait in its faction ring, the person glyph signed out. It opens the menu,
+ * character's ringed class crest in its faction ring (one crest language), the person glyph signed out. It opens the menu,
  * where characters switch.
  */
 @Composable
@@ -46,7 +46,7 @@ fun ProfileButton(session: SessionManager?, modifier: Modifier = Modifier) {
     CharacterButton(currentCharacter(session), modifier)
 }
 
-/** The profile button for [character]: its portrait, else its class crest, in its faction ring; the glyph signed out. */
+/** The profile button for [character]: its class crest in its faction ring; the glyph signed out. */
 @Composable
 fun CharacterButton(character: AccountCharacter?, modifier: Modifier = Modifier) {
     val open = LocalOpenMenu.current ?: return
@@ -61,7 +61,7 @@ fun CharacterButton(character: AccountCharacter?, modifier: Modifier = Modifier)
     ) {
         // The bar is chrome above the content, as the mocks' nav sits outside `main`: its images never count.
         CompositionLocalProvider(LocalParityRecorder provides null) {
-            CharacterPortrait(character?.avatarUrl, character?.faction, SIZE, Modifier.padding((TOUCH - SIZE) / 2))
+            CharacterPortrait(character?.faction, SIZE, Modifier.padding((TOUCH - SIZE) / 2), className = character?.className)
         }
     }
 }

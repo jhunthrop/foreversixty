@@ -29,7 +29,7 @@ class RaidCardWordsTest {
     }
 
     @Test fun `two characters in the guild name the one answering`() {
-        assertEquals("As Gorvash, Damage", card(two, SignupState.In).me)
+        assertEquals("As Gorvash, Fury", card(two, SignupState.In).me)
         assertEquals("You have not answered, as Gorvash, Damage", card(two, null).me)
     }
 
@@ -39,9 +39,9 @@ class RaidCardWordsTest {
         assertEquals(true, model.place.startsWith("Olympus XXVII · "))
     }
 
-    @Test fun `the Raid tab head names the character only with two in the guild`() {
-        assertEquals(null, card(one, SignupState.In).who)
-        assertEquals("As Gorvash, Damage", card(two, SignupState.In).who)
+    @Test fun `the Raid tab head names the character and spec, one in the guild or two`() {
+        assertEquals("As Gorvash, Fury", card(one, SignupState.In).who)
+        assertEquals("As Gorvash, Fury", card(two, SignupState.In).who)
     }
 
     @Test fun `a Late answer with minutes carries them, and the word reads them`() {

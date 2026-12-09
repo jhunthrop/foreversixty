@@ -29,10 +29,13 @@ class ComingCountsTest {
         assertEquals(melee.toInt() + ranged.toInt(), damage.have)
     }
 
-    @Test fun `Home's tally equals the Raid tab's for every role`() {
-        val home = RaidCardWords(resources(), clock(), RaidTime.now).roleTally(raid).map { it.label to it.have }
-        val tab = RaidRoleLines(resources()).of(raid).map { it.tally.label to it.tally.have }
-        assertEquals(tab, home)
+    @Test fun `Home's tally agrees with the Raid tab's, its melee and ranged splitting the damage line`() {
+        val home = RaidCardWords(resources(), clock(), RaidTime.now).roleTally(raid).map { it.have }
+        val tab = RaidRoleLines(resources()).of(raid).map { it.tally.have }
+        val (tanks, healers, melee, ranged) = home
+        assertEquals(tab, listOf(tanks, healers, melee + ranged))
+        val counts = ComingCounts.of(raid)
+        assertEquals(listOf(counts.tanks, counts.healers, counts.melee, counts.ranged), home)
     }
 
     @Test fun `bench and out never count, and a damage sign-up without a melee group reads ranged`() {

@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.rememberAsyncImagePainter
 import gg.foreversixty.app.bis.BisModel
 import gg.foreversixty.app.bis.BisOwner
 import gg.foreversixty.app.bis.BisPhase
@@ -26,6 +25,7 @@ import gg.foreversixty.app.bis.BisPickerContent
 import gg.foreversixty.app.bis.BisRoute
 import gg.foreversixty.app.bis.BisSelection
 import gg.foreversixty.app.bis.band
+import gg.foreversixty.app.common.crestOf
 import gg.foreversixty.app.designsystem.BrandArt
 import gg.foreversixty.app.designsystem.GameColors
 import gg.foreversixty.app.gear.WhereToGo
@@ -51,10 +51,9 @@ class GearDeps(
 }
 
 /**
- * Whose Gear: the session's current character, its guild, its Battle.net portrait (the paperdoll's
- * medallion), and whether its characters are still arriving.
+ * Whose Gear: the session's current character, its guild, and whether its characters are still arriving.
  */
-data class GearOwner(val characterKey: String? = null, val guildId: Long? = null, val waiting: Boolean = false, val avatarUrl: String? = null)
+data class GearOwner(val characterKey: String? = null, val guildId: Long? = null, val waiting: Boolean = false)
 
 /**
  * The Gear tab (spec 2026-11-08 4.3): signed in, the character's list with where to go and every slot;
@@ -83,9 +82,8 @@ fun GearRoute(model: BisModel, deps: GearDeps, owner: GearOwner, onSearch: (() -
         }
     }
     var open by remember { mutableStateOf<GearSlotRow?>(null) }
-    // A portrait that fails to load draws the seal, as no portrait does (never an empty medallion).
-    val seal = painterResource(BrandArt.Seal.res)
-    val portrait = owner.avatarUrl?.takeIf { it.isNotBlank() }?.let { rememberAsyncImagePainter(it, error = seal, fallback = seal) }
+    // One crest language (round 3): the medallion is the list's class crest, the seal only for a class it does not know.
+    val portrait = painterResource(crestOf(selection.classSlug) ?: BrandArt.Seal.res)
     // No list for the spec and band, or it did not load: the list line with Change and one row, never a blank page.
     val notice = GearComposer(res).notice(state.phase, model.specLabel(selection), state.context.rangeLabel(res, selection.range), selection.faction)
     val scope = rememberCoroutineScope()

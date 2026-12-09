@@ -11,7 +11,6 @@ import gg.foreversixty.app.items.ItemLook
 import gg.foreversixty.app.items.LocalItemIconPainter
 import gg.foreversixty.app.menu.LocalOpenMenu
 import gg.foreversixty.app.menu.CharacterBar
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.model.AccountCharacter
 import gg.foreversixty.app.model.ActivityRow
@@ -70,7 +69,7 @@ class HomeParityTest {
         ParityCheck.state(compose, screen, fontScale = fontScale) {
             Tab(TabBadges(guild = raid, activity = activity)) {
                 HomeFlowScreen(view, HomeActions()) {
-                    CompositionLocalProvider(LocalOpenMenu provides {}, LocalPortraitPainter provides MenuFixtures.repoPortraits) { CharacterBar(barFor(view), "Forever Sixty", brand = true) }
+                    CompositionLocalProvider(LocalOpenMenu provides {}) { CharacterBar(barFor(view), "Forever Sixty", brand = true) }
                 }
             }
         }
@@ -99,7 +98,7 @@ class HomeParityTest {
 object HomeFixtures {
     private const val BUILD = ActivityFixtures.BUILD
     private const val ONY = "inv_misc_head_dragon_black"
-    private const val SYNCED = BoardDay.SYNCED
+    private val SYNCED = BoardDay.SYNCED
 
     val head = HomeHead(BoardDay.CHARACTER, "warrior", listOf("Level 60 Fury Warrior", "item level ${BoardDay.ITEM_LEVEL}"))
     private val felsnap = HomeHead("Felsnap", "hunter", listOf("Level 34 Beast Mastery Hunter", "6 levels to the 40 list"))
@@ -140,14 +139,15 @@ object HomeFixtures {
     private val tally = listOf(
         TallyItem("Tanks", BoardDay.TANKS, BoardDay.TANKS_WANT),
         TallyItem("Healers", BoardDay.HEALERS, BoardDay.HEALERS_WANT),
-        TallyItem("Damage", BoardDay.DAMAGE, BoardDay.DAMAGE_WANT),
+        TallyItem("Melee", BoardDay.MELEE, BoardDay.MELEE_WANT),
+        TallyItem("Ranged", BoardDay.RANGED, BoardDay.RANGED_WANT),
     )
 
     /** `23 in, 1 late`. */
-    private const val COMING = "${BoardDay.GOING} in, ${BoardDay.LATE} late"
+    private val COMING = "${BoardDay.GOING} in, ${BoardDay.LATE} late"
 
     /** Every upgrade but Molten Heart of the Mountain, whose effect the engine does not model. */
-    const val UPGRADES_META = "11 upgrades · +44.3 DPS"
+    val UPGRADES_META = "11 upgrades · +44.3 DPS"
 
     /** An officer's open items: the 5 who have not answered, the healer gap, Mirelle's application. */
     val OFFICER = OfficerItems("${BoardDay.NOT_ANSWERED} have not answered, 1 of them a healer", "Healers short by 2", "1 applicant", "Mirelle, Holy Priest 60, 2 min ago")
@@ -161,8 +161,8 @@ object HomeFixtures {
         aside = BoardDay.WHEN,
         title = "Onyxia's Lair · ${BoardDay.WHEN}",
         // AS5: once answered the segmented control is the answer; the line only names the character.
-        sub = if (answer == null) "$COMING · you have not answered, as ${BoardDay.CHARACTER}, ${BoardDay.ROLE}" else "$COMING · ${BoardDay.WHO}",
-        me = if (answer == null) "You have not answered, as ${BoardDay.CHARACTER}, ${BoardDay.ROLE}" else BoardDay.WHO,
+        sub = if (answer == null) "$COMING · you have not answered, as ${BoardDay.CHARACTER}, ${BoardDay.SPEC}" else "$COMING · ${BoardDay.WHO}",
+        me = if (answer == null) "You have not answered, as ${BoardDay.CHARACTER}, ${BoardDay.SPEC}" else BoardDay.WHO,
         answer = answer,
         lateOpen = lateOpen,
         lateMinutes = 30.takeIf { answer == SignupState.Late },
@@ -181,7 +181,7 @@ object HomeFixtures {
     fun raidLive() = HomeView.Blocks(
         head,
         listOf(
-            HomeBlock.RaidLive(RaidLiveModel(41, "${BoardDay.GUILD} · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · $COMING · you are In as ${BoardDay.CHARACTER}, ${BoardDay.ROLE}")),
+            HomeBlock.RaidLive(RaidLiveModel(41, "${BoardDay.GUILD} · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · $COMING · you are In as ${BoardDay.CHARACTER}, ${BoardDay.SPEC}")),
             newForYou(
                 listOf(
                     act(9, ONY, "Brightwen is Late, 15 min", "Onyxia's Lair", true, "4 min ago"),

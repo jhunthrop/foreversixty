@@ -61,7 +61,10 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
         val role = roleWord(who?.role)
         val minutes = lateMinutes.takeIf { answer == SignupState.Late }
         val said = answer?.let { answerWord(it, minutes) }
-        val asWho = who?.let { res.getString(R.string.raid_tab_as, it.name, role) }
+        // `As Gorvash, Fury`: the spec the answer is for, the role only when the spec has no name. The card's
+        // line names the character only with two in the guild (E7); the Raid tab head always does (board android-2).
+        val asWho = who?.let(::asCharacter)
+        val you = viewerCharacter(raid, characterKey)?.let(::asCharacter)
         // AS5: once answered, the segmented control is the answer; the line only names the character (E7).
         val me = when {
             said != null -> asWho
@@ -92,7 +95,7 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
             place = res.getString(R.string.home_raid_place, guild, whenText),
             headLine = headLine(facts.startsAt, zone, whenText),
             facts = headFacts(raid, zone),
-            who = asWho,
+            who = you,
             lateMinutes = minutes,
         )
     }
@@ -124,6 +127,14 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
         if (mine.size < 2) return null
         return mine.firstOrNull { it.characterKey == characterKey } ?: mine.first()
     }
+
+    /** `As Gorvash, Fury`, the role word when the spec has no name. */
+    private fun asCharacter(character: RaidViewerCharacter): String =
+        res.getString(R.string.raid_tab_as, character.name, character.specName ?: roleWord(character.role))
+
+    /** The character the viewer answers as, even when it is their only one (the `As Gorvash, Fury` line). */
+    private fun viewerCharacter(raid: RaidView, characterKey: String?): RaidViewerCharacter? =
+        raid.viewer.characters.firstOrNull { it.characterKey == characterKey } ?: raid.viewer.characters.firstOrNull()
 
     /** The clock to [start] (`02 hours 48 min`) and the timer read aloud. */
     fun countdown(start: Instant): Pair<List<ClockPart>, String> {
@@ -167,14 +178,18 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
 
     private fun counts(raid: RaidView) = res.getString(R.string.home_raid_counts, raid.counts.signedIn, raid.counts.late)
 
-    /** Tanks, healers and damage against the comp target (none without one): the one tally model (S6). */
+    /**
+     * Tanks, healers, melee and ranged, In plus Late, against the comp target (none without one): the
+     * one tally model (S6), the four meters iOS and the boards draw.
+     */
     fun roleTally(raid: RaidView): List<TallyItem> {
         val target = raid.compTarget
         val c = ComingCounts.of(raid)
         return listOf(
             TallyItem(res.getString(R.string.raid_group_tanks), c.tanks, target?.tanks),
             TallyItem(res.getString(R.string.raid_group_healers), c.healers, target?.healers),
-            TallyItem(res.getString(R.string.raid_group_damage), c.damage, target?.let { it.melee + it.ranged }),
+            TallyItem(res.getString(R.string.raid_group_melee), c.melee, target?.melee),
+            TallyItem(res.getString(R.string.raid_group_ranged), c.ranged, target?.ranged),
         )
     }
 

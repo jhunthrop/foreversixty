@@ -103,7 +103,7 @@ class GuidesScreenshotTest {
 
     @Composable
     private fun Selector(character: AccountCharacter?) {
-        if (character != null) Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { CharacterPortrait(character.avatarUrl, character.faction, 36.dp) }
+        if (character != null) Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { CharacterPortrait(character.faction, 36.dp, className = character.className) }
     }
 
     private fun home(name: String, character: AccountCharacter?, large: Boolean = false, phase: Loadable<gg.foreversixty.app.model.GuideIndex> = Loadable.Loaded(index, null)) =

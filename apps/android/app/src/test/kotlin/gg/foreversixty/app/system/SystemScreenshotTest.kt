@@ -183,7 +183,7 @@ class SystemScreenshotTest {
     private fun guidesBar(large: Boolean) = capture("f15-guides-search", large, ForeverTab.Home) {
         val index = GuidesTestData.index()
         GuidesRootLayout(GuidesSegment.visible(tiersOn = true), GuidesSegment.Guides, {}, selector = {
-            RootSearchBar({}) { Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { CharacterPortrait(GuidesTestData.lightningbolltz.avatarUrl, GuidesTestData.lightningbolltz.faction, 36.dp) } }
+            RootSearchBar({}) { Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { CharacterPortrait(GuidesTestData.lightningbolltz.faction, 36.dp, className = GuidesTestData.lightningbolltz.className) } }
         }) {
             GuidesHome(GuidesHomeState(Loadable.Loaded(index, null), savedGuides, Guides.yourGuide(index, GuidesTestData.lightningbolltz)), GuidesHomeActions())
         }

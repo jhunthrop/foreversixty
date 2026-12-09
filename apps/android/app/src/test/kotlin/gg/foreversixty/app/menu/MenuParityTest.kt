@@ -59,9 +59,7 @@ class MenuParityTest {
 
     @androidx.compose.runtime.Composable
     private fun Menu(model: MenuModel?, lowOpen: Boolean = false) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalPortraitPainter provides MenuFixtures.repoPortraits) {
-            ProfileMenu(model, MenuFixtures.lines, MenuActions(), Modifier.width(DRAWER_WIDTH), lowLevelOpen = lowOpen)
-        }
+        ProfileMenu(model, MenuFixtures.lines, MenuActions(), Modifier.width(DRAWER_WIDTH), lowLevelOpen = lowOpen)
     }
 
     private companion object {
@@ -113,15 +111,6 @@ object MenuFixtures {
         character("Bankalt", "mage", null, 1, avatar = false),
     )
 
-    /** The mock's portraits (design/mocks/data/avatars/<name>.jpg) for the fixtures' `<name>-avatar.jpg` URLs. */
-    val repoPortraits = PortraitPainterSource { url ->
-        androidx.compose.runtime.remember(url) {
-            val name = url.substringAfterLast('/').removeSuffix("-avatar.jpg")
-            java.io.File(gg.foreversixty.app.home.HomeFixtures.repoRoot, "design/mocks/data/avatars/$name.jpg").takeIf { it.exists() }
-                ?.let { android.graphics.BitmapFactory.decodeFile(it.path) }
-                ?.let { androidx.compose.ui.graphics.painter.BitmapPainter(it.asImageBitmap()) }
-        }
-    }
 
     val lines = MenuLines(
         // The drawer's own builder over the account fixture (round 7 row 4), every channel on, so the

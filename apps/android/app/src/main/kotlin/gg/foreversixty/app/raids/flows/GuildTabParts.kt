@@ -2,6 +2,7 @@ package gg.foreversixty.app.raids.flows
 
 import gg.foreversixty.app.flows.FlowButton
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import gg.foreversixty.app.raids.ui.LocalRaidIconBuild
@@ -83,8 +84,13 @@ fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?, officer: List<Offic
 /** An officer's shortcuts as bronze buttons under the guild head (board android-2): Plan a raid, Applications, Setup. */
 @Composable
 private fun OfficerButtons(rows: List<OfficerShortcut>, onOfficer: (OfficerKind) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = FsSpace.space4), horizontalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
-        rows.forEach { row -> FlowButton(row.button, { onOfficer(row.kind) }, Modifier.weight(1f, fill = false).testTag("guild-officer-button-${row.kind.name.lowercase()}")) }
+    // Each button keeps its whole label (`Applications · 1`, `Setup 4 of 8`); a row too narrow for all three wraps.
+    FlowRow(
+        Modifier.fillMaxWidth().padding(top = FsSpace.space4),
+        horizontalArrangement = Arrangement.spacedBy(FsSpace.space2),
+        verticalArrangement = Arrangement.spacedBy(FsSpace.space2),
+    ) {
+        rows.forEach { row -> FlowButton(row.button, { onOfficer(row.kind) }, Modifier.testTag("guild-officer-button-${row.kind.name.lowercase()}")) }
     }
 }
 

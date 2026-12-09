@@ -206,10 +206,11 @@ fun RaidPageContent(
                 Column(verticalArrangement = Arrangement.spacedBy(22.dp), modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = bottom)) {
                     // Board android-3: the tally plate leads, then the role groups, then the rest.
                     TallyPlate(controller, facts, openNotAnswered)
-                    if (sticky && facts.chip != RaidChip.Locked) SignupNotes(controller, facts.viewerCharacters(currentKey))
                     if (facts.showsOfficerTools && facts.isSignable) OfficerRow(controller, clock)
                     if (!sticky) SignupCard(controller, facts, clock, currentKey, requestPermission)
                     Roster(controller, facts, toCover)
+                    // Round 3: the note sits under the roster, so the roster's first rows clear the sticky bar.
+                    if (sticky && facts.chip != RaidChip.Locked) SignupNotes(controller, facts.viewerCharacters(currentKey))
                     // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): your job, and for an officer the whole
                     // list, read only, with the site's planner one tap away.
                     val res = LocalResources.current
@@ -360,7 +361,7 @@ fun SignupCard(
             }
             RaidChip.Done -> Unit
             else -> {
-                facts.viewerCharacters(currentKey).forEach { SignupBlockView(controller, it, showsNote = framed, reservesStatus = framed) }
+                facts.viewerCharacters(currentKey).forEach { SignupBlockView(controller, it, showsNote = framed, reservesStatus = framed, compact = !framed) }
                 if (controller.showsReminderAsk) {
                     ReminderAsk(
                         turnOn = { controller.dismissReminderAsk(); requestPermission() },

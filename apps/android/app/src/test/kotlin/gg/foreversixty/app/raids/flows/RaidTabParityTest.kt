@@ -13,7 +13,6 @@ import gg.foreversixty.app.home.flows.OfficerItems
 import gg.foreversixty.app.home.flows.RaidLiveModel
 import gg.foreversixty.app.menu.LocalOpenMenu
 import gg.foreversixty.app.menu.CharacterBar
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.model.AccountCharacter
 import gg.foreversixty.app.navigation.ForeverTab
@@ -69,7 +68,6 @@ class RaidTabParityTest {
                 LocalOpenMenu provides {},
                 LocalRaidIconBuild provides ActivityFixtures.BUILD,
                 LocalItemIconPainter provides gg.foreversixty.app.home.HomeFixtures.repoIcons,
-                LocalPortraitPainter provides MenuFixtures.repoPortraits,
             ) { content() }
         }
     }
@@ -97,7 +95,7 @@ object RaidTabFixtures {
     private val coming = listOf(
         role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
         role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)"),
-        role("Damage", BoardDay.DAMAGE, BoardDay.DAMAGE_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
+        role("Damage", BoardDay.MELEE + BoardDay.RANGED, BoardDay.MELEE_WANT + BoardDay.RANGED_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 12 more", "${BoardDay.MELEE} melee, ${BoardDay.RANGED} ranged"),
     )
 
     /** The lines under Who is coming: the other answers and what the comp misses; officers also see readiness. */
@@ -159,11 +157,11 @@ object RaidTabFixtures {
         foot = emptyList(),
         notes = null,
         next = null,
-        live = RaidLiveModel(41, "${BoardDay.GUILD} · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · ${BoardDay.GOING} in, ${BoardDay.LATE} late · you are In as ${BoardDay.CHARACTER}, ${BoardDay.ROLE}"),
+        live = RaidLiveModel(41, "${BoardDay.GUILD} · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · ${BoardDay.GOING} in, ${BoardDay.LATE} late · you are In as ${BoardDay.CHARACTER}, ${BoardDay.SPEC}"),
         roles = listOf(
             role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
             role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late\u00a0·\u00a015\u00a0min)"),
-            role("Damage", BoardDay.DAMAGE, BoardDay.DAMAGE_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
+            role("Damage", BoardDay.MELEE + BoardDay.RANGED, BoardDay.MELEE_WANT + BoardDay.RANGED_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 12 more", "${BoardDay.MELEE} melee, ${BoardDay.RANGED} ranged"),
         ),
     )
 }

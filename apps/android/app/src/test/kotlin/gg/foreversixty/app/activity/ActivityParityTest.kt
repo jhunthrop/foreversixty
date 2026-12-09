@@ -6,7 +6,6 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import gg.foreversixty.app.menu.LocalOpenMenu
 import gg.foreversixty.app.menu.CharacterBar
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.home.HomeFixtures
 import gg.foreversixty.app.items.LocalItemIconPainter
@@ -81,7 +80,7 @@ class ActivityParityTest {
     private fun Tab(unread: Int, content: @Composable () -> Unit) {
         ForeverTabScaffold(selected = ForeverTab.Activity, onSelect = {}, badges = TabBadges(activity = unread)) {
             // The game icons from the repo's build data, as Home's parity test paints them.
-            CompositionLocalProvider(LocalOpenMenu provides {}, LocalItemIconPainter provides HomeFixtures.repoIcons, LocalPortraitPainter provides MenuFixtures.repoPortraits) { content() }
+            CompositionLocalProvider(LocalOpenMenu provides {}, LocalItemIconPainter provides HomeFixtures.repoIcons) { content() }
         }
     }
 

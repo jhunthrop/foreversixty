@@ -226,23 +226,30 @@ fun SignupBlockView(
     showsNote: Boolean = true,
     /** The raid page reserves the status line; the next raid card draws it only with text. */
     reservesStatus: Boolean = true,
+    /** The sticky answer bar: who answers on one line, so the roster above it keeps its rows. */
+    compact: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     val key = character.characterKey
     val block = controller.block(key)
+    val change: (@Composable () -> Unit)? = if (character.raidSpec != null && controller.segmentsEnabled(key)) {
+        { GoldLink(stringResource(R.string.spec_change), { controller.changeSpec(key) }) }
+    } else {
+        null
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        WhoLine(
-            name = character.name,
-            className = character.className,
-            specName = character.specName,
-            specIcon = character.specIcon,
-            role = character.role,
-            trailing = if (character.raidSpec != null && controller.segmentsEnabled(key)) {
-                { GoldLink(stringResource(R.string.spec_change), { controller.changeSpec(key) }) }
-            } else {
-                null
-            },
-        )
+        if (compact) {
+            CompactWho(character, change)
+        } else {
+            WhoLine(
+                name = character.name,
+                className = character.className,
+                specName = character.specName,
+                specIcon = character.specIcon,
+                role = character.role,
+                trailing = change,
+            )
+        }
         if (character.verified) {
             Segments(character.name, block, controller.segmentsEnabled(key)) { state ->
                 scope.launch { controller.press(key, state) }
@@ -252,6 +259,22 @@ fun SignupBlockView(
         } else {
             Text(stringResource(R.string.raid_waitingCharacter), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
+    }
+}
+
+/** `Gorvash · Fury` and Change spec on one line: the sticky bar's who (board android-3 `Your answer, as`). */
+@Composable
+private fun CompactWho(character: RaidViewerCharacter, trailing: (@Composable () -> Unit)?) {
+    val spec = character.specName ?: character.role.takeIf { it.isNotEmpty() }?.let { stringResource(roleLabel(it)) }
+    val line = spec?.let { stringResource(R.string.raids_who, character.name, it) } ?: character.name
+    // The name leads the line in its class colour; the spec after it in the quiet ink.
+    val text = androidx.compose.ui.text.buildAnnotatedString {
+        append(line)
+        addStyle(androidx.compose.ui.text.SpanStyle(color = classColor(character.className), fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), 0, character.name.length)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, style = ScaledType.body, color = FsColor.ledgerInk2, maxLines = 1, modifier = Modifier.weight(1f))
+        trailing?.invoke()
     }
 }
 

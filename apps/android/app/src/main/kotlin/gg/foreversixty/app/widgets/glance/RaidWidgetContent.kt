@@ -95,7 +95,9 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
         Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.ledgerInk1), maxLines = 1)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
         Text(card.name, style = styles.cardName, maxLines = if (medium) 1 else 2)
-        if (medium) MeterRow(figures)
+        // Beside the answer pills there is no room for the meter (round 3: it showed as a stray partial rule);
+        // the corner's counts carry the figure there.
+        if (medium && !figures.buttons) MeterRow(figures)
         card.line?.let {
             Spacer(GlanceModifier.height(WidgetDesign.cardGap))
             Text(it, style = styles.cardLine, maxLines = if (medium) 1 else 3)

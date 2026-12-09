@@ -1,5 +1,7 @@
 package gg.foreversixty.app.raids.flows
 
+import gg.foreversixty.app.flows.FlowTally
+
 import gg.foreversixty.app.designsystem.OrnatePlate
 import gg.foreversixty.app.designsystem.panel
 import androidx.compose.foundation.background
@@ -98,6 +100,8 @@ internal fun RaidHead(raid: RaidCardModel, actions: HomeActions, notes: String? 
             }
         }
         RaidAnswers(raid, actions, Modifier.padding(top = FsSpace.space3))
+        // Round 3 (board android-2): tanks, healers, melee and ranged, Going plus Late, against the comp target.
+        if (raid.tally.any { it.want != null }) FlowTally(raid.tally, Modifier.padding(top = FsSpace.space4))
         // Row 9: the officer notes (`Bring flasks`) close the card, on both apps.
         notes?.let { RaidNotes(it) { actions.onRaid(raid.raidId) } }
     }

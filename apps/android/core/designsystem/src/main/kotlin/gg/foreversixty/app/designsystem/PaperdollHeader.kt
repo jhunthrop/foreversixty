@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,6 +45,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -180,10 +180,13 @@ private fun Cell(
         Socket(item ?: slot.coveredBy, covered = item == null, selected = selected, icon = icon)
         Column(Modifier.weight(1f)) {
             if (item != null) {
+                // Round 3: every cell keeps to its lines, the name on one and the slot and detail on the next.
                 Text(
                     item.name,
                     style = FsType.paperdollName,
                     color = item.quality,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Sub(slot.label, item.detail, item.isGain)
             } else {
@@ -195,8 +198,8 @@ private fun Cell(
 }
 
 /**
- * The slot's word and its detail (`Main Hand · +5.9 DPS`). Each part keeps its words together, so
- * when both do not fit the detail wraps under the word whole and never runs into the next column.
+ * The slot's word and its detail (`Main Hand · +5.9 DPS`) on one line (round 3), the gain in its bold
+ * green; a cell too narrow for both ends in an ellipsis rather than a second line.
  */
 @Composable
 private fun Sub(label: String, detail: String?, gain: Boolean) {
@@ -205,17 +208,19 @@ private fun Sub(label: String, detail: String?, gain: Boolean) {
         Text(label, style = style, color = FsColor.ledgerInk2, maxLines = 1, overflow = TextOverflow.Ellipsis)
         return
     }
-    // The separator joins its word and the detail in one node, so TalkBack never reads a lone `·` (N6).
-    FlowRow(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$label, $detail" }) {
-        Text("${label.replace(' ', NBSP)}$NBSP·$NBSP", style = style, color = FsColor.ledgerInk2, maxLines = 1, softWrap = false)
-        Text(
-            detail.replace(' ', NBSP),
-            style = style.copy(fontWeight = if (gain) FontWeight.Bold else null),
-            color = if (gain) FsColor.gain else FsColor.ledgerInk2,
-            maxLines = 1,
-            softWrap = false,
-        )
+    val line = buildAnnotatedString {
+        append("$label$NBSP·$NBSP")
+        withStyle(SpanStyle(color = if (gain) FsColor.gain else FsColor.ledgerInk2, fontWeight = if (gain) FontWeight.Bold else null)) { append(detail) }
     }
+    // The separator joins its word and the detail in one node, so TalkBack never reads a lone `·` (N6).
+    Text(
+        line,
+        style = style,
+        color = FsColor.ledgerInk2,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.clearAndSetSemantics { contentDescription = "$label, $detail" },
+    )
 }
 
 @Composable

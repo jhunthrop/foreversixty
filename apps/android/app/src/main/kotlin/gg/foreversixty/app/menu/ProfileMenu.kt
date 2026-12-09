@@ -169,7 +169,7 @@ private fun YouHead(you: AccountCharacter, model: MenuModel, refresh: MenuRefres
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(FsSpace.space4),
         ) {
-            CharacterPortrait(you.avatarUrl, you.faction, CREST)
+            CharacterPortrait(you.faction, CREST, className = you.className)
             Column(Modifier.weight(1f)) {
                 Text(you.name, style = NAME, color = classColor(you.className), modifier = Modifier.semantics { heading() })
                 Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD_META)) {
@@ -305,7 +305,8 @@ private fun CharacterRow(character: AccountCharacter, last: Boolean, onSwitch: (
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space3),
     ) {
-        CharacterPortrait(character.avatarUrl, character.faction, PORTRAIT, className = character.className)
+        // One crest language (round 3): the drawer's characters are their ringed class crests, never race portraits.
+        CharacterPortrait(character.faction, PORTRAIT, className = character.className)
         Column {
             Text(character.name, style = FsType.item, color = classColor(character.className))
             Text(switchLine(character), style = SUB, color = FsColor.ledgerInk2)

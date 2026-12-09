@@ -8,7 +8,6 @@ import gg.foreversixty.app.activity.ActivityFixtures
 import gg.foreversixty.app.items.LocalItemIconPainter
 import gg.foreversixty.app.menu.CharacterBar
 import gg.foreversixty.app.menu.LocalOpenMenu
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.model.RaidAssignedName
 import gg.foreversixty.app.navigation.ForeverTab
@@ -87,7 +86,6 @@ class GuildTabParityTest {
                 LocalOpenMenu provides {},
                 LocalRaidIconBuild provides ActivityFixtures.BUILD,
                 LocalItemIconPainter provides gg.foreversixty.app.home.HomeFixtures.repoIcons,
-                LocalPortraitPainter provides MenuFixtures.repoPortraits,
             ) { content() }
         }
     }

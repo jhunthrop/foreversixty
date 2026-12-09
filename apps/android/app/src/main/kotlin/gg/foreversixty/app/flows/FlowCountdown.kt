@@ -101,9 +101,14 @@ fun FlowTally(items: List<TallyItem>, modifier: Modifier = Modifier) {
             items.forEach { TallyRole(it, Modifier.fillMaxWidth()) }
         }
     } else {
-        // Each role's share of the row follows its words, so `Damage 14/28` gets the room `Tanks 3/4` does not need.
-        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
-            items.forEach { TallyRole(it, Modifier.weight((it.label.length + it.ratio.length).toFloat())) }
+        // Four roles sit two to a row so every name and count has room; within a row each role's share
+        // follows its words, so `Ranged 8/16` gets the room `Tanks 3/4` does not need.
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
+            items.chunked(if (items.size > ONE_ROW) PER_ROW else ONE_ROW).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FsSpace.space4)) {
+                    row.forEach { TallyRole(it, Modifier.weight(1f)) }
+                }
+            }
         }
     }
 }
@@ -133,6 +138,8 @@ private val COUNT_GAP = 6.dp
 private const val GLOW = 0.1f
 private val GLOW_RADIUS = 300.dp
 private const val STACK_SCALE = 1.3f
+private const val ONE_ROW = 3
+private const val PER_ROW = 2
 private val EYEBROW = FsType.tag
 private val CLOCK = FsType.countdown
 private val UNIT = FsType.figureUnit

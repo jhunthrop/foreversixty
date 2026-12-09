@@ -38,7 +38,6 @@ import gg.foreversixty.app.items.ItemTooltipModel
 import gg.foreversixty.app.items.LocalItemIconPainter
 import gg.foreversixty.app.menu.LocalOpenMenu
 import gg.foreversixty.app.menu.CharacterBar
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.menu.ProfileBar
 import gg.foreversixty.app.model.ItemHolder
@@ -212,7 +211,7 @@ class GearParityTest {
     @Composable
     private fun Tab(content: @Composable () -> Unit) {
         ForeverTabScaffold(selected = ForeverTab.Gear, onSelect = {}, badges = TabBadges(guild = 1, activity = 3)) {
-            CompositionLocalProvider(LocalOpenMenu provides {}, LocalPortraitPainter provides MenuFixtures.repoPortraits) { Icons(content) }
+            CompositionLocalProvider(LocalOpenMenu provides {}) { Icons(content) }
         }
     }
 
