@@ -35,7 +35,11 @@ describe('CharacterSearch', () => {
       ['home-character-search-region', copy.regionLabel],
       ['home-character-search-ruleset', copy.rulesetLabel],
     ]) {
-      expect(html).toMatch(new RegExp(`<label class="${FIELD_LABEL.replace(/[[\]]/g, '\\$&')}" for="${id}"[^>]*>${label}</label>`));
+      expect(html).toMatch(
+        new RegExp(
+          `<label class="${FIELD_LABEL.replace(/[[\]]/g, '\\$&')}" for="${id}"[^>]*>${label}</label>`,
+        ),
+      );
     }
   });
 

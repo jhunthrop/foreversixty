@@ -82,7 +82,6 @@ describe('book vectors', () => {
   });
 
   it('ships the two static tears', () => {
-    for (const name of ['tear-v.svg', 'tear-h.svg'])
-      expect(existsSync(path.join(BOOK, name))).toBe(true);
+    for (const name of ['tear-v.svg', 'tear-h.svg']) expect(existsSync(path.join(BOOK, name))).toBe(true);
   });
 });

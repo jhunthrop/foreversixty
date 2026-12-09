@@ -97,7 +97,11 @@
 }
 /* The design sheet forces hover and press with `data-state` so one capture shows every state. */
 :is(.ui-enamel, .ui-gilt-bronze, .ui-iron)[data-state='hover'] {
-  --btn-rim-paint: linear-gradient(var(--btn-rim-hover-hi), var(--btn-rim-hover) 50%, var(--btn-rim-hover-lo));
+  --btn-rim-paint: linear-gradient(
+    var(--btn-rim-hover-hi),
+    var(--btn-rim-hover) 50%,
+    var(--btn-rim-hover-lo)
+  );
   background:
     linear-gradient(rgb(255 232 200 / 0.07), rgb(255 232 200 / 0.07)) padding-box,
     linear-gradient(var(--btn-top), var(--btn-bottom)) padding-box,
@@ -105,14 +109,21 @@
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.ui-enamel, .ui-gilt-bronze, .ui-iron):not(:disabled, [aria-disabled='true']):hover {
-    --btn-rim-paint: linear-gradient(var(--btn-rim-hover-hi), var(--btn-rim-hover) 50%, var(--btn-rim-hover-lo));
+    --btn-rim-paint: linear-gradient(
+      var(--btn-rim-hover-hi),
+      var(--btn-rim-hover) 50%,
+      var(--btn-rim-hover-lo)
+    );
     background:
       linear-gradient(rgb(255 232 200 / 0.07), rgb(255 232 200 / 0.07)) padding-box,
       linear-gradient(var(--btn-top), var(--btn-bottom)) padding-box,
       var(--btn-rim-paint) border-box;
   }
 }
-:is(.ui-enamel, .ui-gilt-bronze, .ui-iron):not(:disabled, [aria-disabled='true']):is(:active, [data-state='active']) {
+:is(.ui-enamel, .ui-gilt-bronze, .ui-iron):not(:disabled, [aria-disabled='true']):is(
+    :active,
+    [data-state='active']
+  ) {
   background:
     linear-gradient(var(--btn-bottom), var(--btn-top)) padding-box,
     var(--btn-rim-paint) border-box;

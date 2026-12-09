@@ -48,6 +48,9 @@
       <i style:width={`${progressPercent(view.boosts)}%`}></i>
     </span>
     <span class="nav-support-line" data-testid="nav-support-line">{supportCardLine(view.boosts)}</span>
-    <a class={`${button('primary')} nav-support-boost w-full text-center !whitespace-normal`} href={`${href}#support`}>{topbarCopy.boostGuild(guildName)}</a>
+    <a
+      class={`${button('primary')} nav-support-boost w-full text-center !whitespace-normal`}
+      href={`${href}#support`}>{topbarCopy.boostGuild(guildName)}</a
+    >
   </div>
 {/if}

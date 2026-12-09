@@ -28,7 +28,9 @@ const envelope = (data: unknown) => ({ json: { ok: true, data, error: null, requ
 
 /** The dense guild at level II with its analytics open, so the Support and Analytics tabs show. */
 async function routeGuildExtras(page: Page): Promise<void> {
-  await page.route(`**/v1/guilds/${GUILD_ID}/support`, (route) => route.fulfill(envelope(fixtureSupport(false))));
+  await page.route(`**/v1/guilds/${GUILD_ID}/support`, (route) =>
+    route.fulfill(envelope(fixtureSupport(false))),
+  );
   const days = Array.from({ length: 14 }, (_, i) => ({
     day: `2026-12-${String(i + 26 > 31 ? i - 5 : i + 26).padStart(2, '0')}`,
     page_views: 20 + ((i * 37) % 60),
@@ -43,8 +45,22 @@ async function routeGuildExtras(page: Page): Promise<void> {
         card_views: 1184,
         applications: 7,
         classes: [
-          { class: 'priest', viewers: 41, specs: [{ spec: 'priest-holy', viewers: 30 }, { spec: 'priest-shadow', viewers: 11 }] },
-          { class: 'warrior', viewers: 33, specs: [{ spec: 'warrior-protection', viewers: 19 }, { spec: 'warrior-fury', viewers: 14 }] },
+          {
+            class: 'priest',
+            viewers: 41,
+            specs: [
+              { spec: 'priest-holy', viewers: 30 },
+              { spec: 'priest-shadow', viewers: 11 },
+            ],
+          },
+          {
+            class: 'warrior',
+            viewers: 33,
+            specs: [
+              { spec: 'warrior-protection', viewers: 19 },
+              { spec: 'warrior-fury', viewers: 14 },
+            ],
+          },
           { class: 'mage', viewers: 22, specs: [{ spec: 'mage-frost', viewers: 22 }] },
           { class: 'shaman', viewers: 12, specs: [{ spec: 'shaman-restoration', viewers: 12 }] },
         ],
@@ -60,10 +76,42 @@ async function openDirectory(page: Page): Promise<void> {
   const mc = { bosses_raid: 'Molten Core', bosses_total: 10 };
   const rows = [
     guildRow({ guild_id: 11, name: 'Ember Covenant', level: 3, bosses_down: 6, ...mc }),
-    guildRow({ guild_id: 12, name: 'Iron Vanguard', faction: 'horde', level: 2, bosses_down: 3, play_style: 'hardcore', ...mc }),
-    guildRow({ guild_id: 13, name: 'Ashen Covenant', faction: 'horde', level: 1, supporters: 3, members: 41, ...mc }),
-    guildRow({ guild_id: 14, name: 'Pinewood Wardens', level: 0, supporters: 0, members: 27, play_style: 'casual', ...mc }),
-    guildRow({ guild_id: 15, name: 'The Last Watch', faction: 'horde', level: 0, supporters: 1, members: 63, ...mc }),
+    guildRow({
+      guild_id: 12,
+      name: 'Iron Vanguard',
+      faction: 'horde',
+      level: 2,
+      bosses_down: 3,
+      play_style: 'hardcore',
+      ...mc,
+    }),
+    guildRow({
+      guild_id: 13,
+      name: 'Ashen Covenant',
+      faction: 'horde',
+      level: 1,
+      supporters: 3,
+      members: 41,
+      ...mc,
+    }),
+    guildRow({
+      guild_id: 14,
+      name: 'Pinewood Wardens',
+      level: 0,
+      supporters: 0,
+      members: 27,
+      play_style: 'casual',
+      ...mc,
+    }),
+    guildRow({
+      guild_id: 15,
+      name: 'The Last Watch',
+      faction: 'horde',
+      level: 0,
+      supporters: 1,
+      members: 63,
+      ...mc,
+    }),
   ];
   await stubDirectory(page, rows.slice(1), rows.slice(0, 1));
   const top = [
@@ -88,10 +136,12 @@ async function openDirectory(page: Page): Promise<void> {
   await expect(page.getByTestId('guild-card').first()).toBeVisible();
 }
 
-const guildTab = (state: string, extras = false) => async (page: Page) => {
-  if (extras) await routeGuildExtras(page);
-  await openGuildState(page, state);
-};
+const guildTab =
+  (state: string, extras = false) =>
+  async (page: Page) => {
+    if (extras) await routeGuildExtras(page);
+    await openGuildState(page, state);
+  };
 
 async function openGuildHash(page: Page, hash: string, ready: string): Promise<void> {
   await routeGuildExtras(page);
@@ -102,10 +152,26 @@ async function openGuildHash(page: Page, hash: string, ready: string): Promise<v
 }
 
 const LFG_PLAYERS = [
-  ['Solenne', 'Priest', 'Holy', 'healer', 'horde', 'semi_hardcore', 'Raided Naxx in 2006. Two nights a week, mic ready.'],
+  [
+    'Solenne',
+    'Priest',
+    'Holy',
+    'healer',
+    'horde',
+    'semi_hardcore',
+    'Raided Naxx in 2006. Two nights a week, mic ready.',
+  ],
   ['Brakkus', 'Warrior', 'Protection', 'tank', 'horde', 'hardcore', 'Main tank, full T1, fire resist set.'],
   ['Vexil', 'Warlock', 'Destruction', 'damage', 'alliance', 'casual', ''],
-  ['Tidewhisper', 'Shaman', 'Restoration', 'healer', 'horde', 'semi_hardcore', 'Totems down before the pull.'],
+  [
+    'Tidewhisper',
+    'Shaman',
+    'Restoration',
+    'healer',
+    'horde',
+    'semi_hardcore',
+    'Totems down before the pull.',
+  ],
   ['Kael', 'Mage', 'Frost', 'damage', 'alliance', 'hardcore', 'Looking for a Thursday and Sunday team.'],
 ] as const;
 
@@ -178,7 +244,10 @@ const PAGES: readonly LanePage[] = [
     id: 'report-deaths',
     open: (page) => openReportState(page, 'report-deaths', '/reports/sample?fight=20&tab=deaths'),
   },
-  { id: 'report-loading', open: (page) => openReportState(page, 'report-loading', '/reports/sample?tab=summary') },
+  {
+    id: 'report-loading',
+    open: (page) => openReportState(page, 'report-loading', '/reports/sample?tab=summary'),
+  },
   {
     id: 'report-timelines',
     open: async (page) => {
@@ -232,7 +301,10 @@ test.describe('dark ledger logs-guilds captures', () => {
         await page.setViewportSize({ width, height: width === 2576 ? 1380 : width === 360 ? 800 : 900 });
         await openFramePage(page, lanePage);
         await settle(page);
-        await page.screenshot({ path: path.join(OUT, `${lanePage.id}-${width}.png`), fullPage: width !== 2576 });
+        await page.screenshot({
+          path: path.join(OUT, `${lanePage.id}-${width}.png`),
+          fullPage: width !== 2576,
+        });
       });
     }
   }

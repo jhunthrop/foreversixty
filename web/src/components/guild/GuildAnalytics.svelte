@@ -134,8 +134,7 @@
                 onkeydown={(event) => moveFocus(event, i)}
                 data-testid="guild-analytics-bar"
               >
-                <span class="bg-meter/35 block rounded-t-[2px]" style:height="{bar.cardHeight * 100}%"
-                ></span>
+                <span class="bg-meter/35 block rounded-t-[2px]" style:height="{bar.cardHeight * 100}%"></span>
                 <span class="bg-meter block" style:height="{bar.pageHeight * 100}%"></span>
               </button>
             </div>

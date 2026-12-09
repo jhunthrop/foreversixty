@@ -51,7 +51,10 @@ describe('PaperdollFrame', () => {
   });
 
   it('puts the title (the heading), its meta and the figure with its unit in the centre', () => {
-    const body = doll({ heading: 'h1', figure: { value: '91.0', unit: 'DPS', label: 'Set DPS', caption: '±1.1' } });
+    const body = doll({
+      heading: 'h1',
+      figure: { value: '91.0', unit: 'DPS', label: 'Set DPS', caption: '±1.1' },
+    });
     expect(body).toMatch(
       /class="pdf-centre[\s\S]*<h1 class="pdf-title[^"]*">Beast Mastery Hunter<\/h1>[\s\S]*20 to 29 · Alliance[\s\S]*Set DPS[\s\S]*91\.0<span[^>]*>DPS<\/span>[\s\S]*±1\.1/,
     );
@@ -59,7 +62,12 @@ describe('PaperdollFrame', () => {
 
   it('names each socket from its item and source on a wide frame, and the weapons by their slot', () => {
     const cells: DollCell[] = [
-      { slot: 'head', label: 'Head', item: { id: 1, name: 'Lionheart Helm', quality: 4, icon: 'a' }, source: 'Crafted' },
+      {
+        slot: 'head',
+        label: 'Head',
+        item: { id: 1, name: 'Lionheart Helm', quality: 4, icon: 'a' },
+        source: 'Crafted',
+      },
       { slot: 'main_hand', label: 'Main hand', item: HARPOON, source: 'Blackrock Spire' },
     ];
     const body = doll({ cells });
@@ -82,7 +90,9 @@ describe('PaperdollFrame', () => {
     const body = doll({ crest: { cls: 'warrior', spec: 'fury' } });
     expect(body).not.toContain(SEAL.painted256);
     expect(body).toContain('pdf-medal-crest');
-    expect(doll({ crest: { cls: 'warrior' }, avatar: 'https://example.test/a.jpg' })).toContain('https://example.test/a.jpg');
+    expect(doll({ crest: { cls: 'warrior' }, avatar: 'https://example.test/a.jpg' })).toContain(
+      'https://example.test/a.jpg',
+    );
   });
 
   it('stands the character render in the centre only when given', () => {

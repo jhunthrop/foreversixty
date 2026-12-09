@@ -82,7 +82,8 @@ function retiredPattern(): RegExp {
 }
 
 /** The Tailwind colour utilities that read a property through the theme (bg-x reads --color-x). */
-const COLOUR_UTILITIES = 'bg|text|border(?:-[trblxy])?|ring|outline|fill|stroke|from|via|to|decoration|divide|accent|caret|placeholder|shadow';
+const COLOUR_UTILITIES =
+  'bg|text|border(?:-[trblxy])?|ring|outline|fill|stroke|from|via|to|decoration|divide|accent|caret|placeholder|shadow';
 
 /** A retired colour as a utility class (bg-accent, aria-pressed:ring-selected-mark, text-nav/60):
  *  Tailwind emits nothing for a theme colour that no longer exists, so the element loses its paint
@@ -115,7 +116,9 @@ describe('retired tokens (book spec 2.5)', () => {
         (utility) => `${path.relative(ROOT, file)}: ${utility}`,
       ),
     );
-    expect(hits, 'use the live token (bg-meter for a fill, bg-gilt or border-you-edge for a mark)').toEqual([]);
+    expect(hits, 'use the live token (bg-meter for a fill, bg-gilt or border-you-edge for a mark)').toEqual(
+      [],
+    );
   });
 
   it('the utility pattern catches a retired colour and spares SVG fill-rule', () => {

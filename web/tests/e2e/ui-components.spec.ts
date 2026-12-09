@@ -108,7 +108,9 @@ test.describe('component sheet', () => {
     // The switch rings its track (ui/field.css), the field ring: a desk gap then 2 px of gold.
     const toggle = page.getByTestId('sheet-switch-on');
     await focusByKeyboard(page, toggle);
-    const trackRing = await toggle.evaluate((el) => getComputedStyle(el.querySelector('.ui-switch')!).boxShadow);
+    const trackRing = await toggle.evaluate(
+      (el) => getComputedStyle(el.querySelector('.ui-switch')!).boxShadow,
+    );
     expect(trackRing).toMatch(/0px 0px 0px 4px/);
   });
 });

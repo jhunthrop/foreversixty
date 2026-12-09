@@ -123,9 +123,11 @@ export function simGearDoll(page: Page) {
 
 /** The doll's slot in the form the width shows: the frame's socket or the list's row. */
 function shownGearSlot(page: Page, slot: string) {
-  return simGearDoll(page).locator(
-    `[data-testid="paperdoll-frame-slot-${slot}"]:visible, [data-testid="paperdoll-list-slot-${slot}"]:visible`,
-  ).first(); // a phone draws the frame and its list; the frame's socket comes first
+  return simGearDoll(page)
+    .locator(
+      `[data-testid="paperdoll-frame-slot-${slot}"]:visible, [data-testid="paperdoll-list-slot-${slot}"]:visible`,
+    )
+    .first(); // a phone draws the frame and its list; the frame's socket comes first
 }
 
 const escapeRegExp = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&');

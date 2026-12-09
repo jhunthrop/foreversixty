@@ -142,7 +142,12 @@
             <!-- The Featured guilds (level III, up to 3, rotated daily by the API and left out of
                  the ranked list) lead the grid in their framed cards, at the cards' own width. -->
             {#if featured.length > 0}
-              <div class="contents" role="group" aria-label="Featured guilds" data-testid="directory-featured">
+              <div
+                class="contents"
+                role="group"
+                aria-label="Featured guilds"
+                data-testid="directory-featured"
+              >
                 {#each featured as guild (guild.guild_id)}
                   <GuildCard {guild} featured fits={fits && guild.schedule_matched} />
                 {/each}

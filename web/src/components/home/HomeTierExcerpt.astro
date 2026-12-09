@@ -51,7 +51,10 @@ const heads: RankHead[] = tiersCopy.heads.dps.map((label, index, all) => ({
             <FactionLabel faction={faction} size={18} />
             <span>{excerptCopy.meta}</span>
           </span>
-          <a class={`${button('secondary', 'sm')} home-excerpt-all`} href={hrefWithFaction(ROLE_PATHS.dps, faction)}>
+          <a
+            class={`${button('secondary', 'sm')} home-excerpt-all`}
+            href={hrefWithFaction(ROLE_PATHS.dps, faction)}
+          >
             {excerptCopy.all(rows.length)}
           </a>
         </header>

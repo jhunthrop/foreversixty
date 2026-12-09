@@ -175,7 +175,11 @@
   <div data-testid="payouts-signed-out">
     <div class="max-w-[600px]">
       <Plate flush={false}>
-        <SignInPrompt line={adminCreatorsCopy.signedOut} next="/admin/creators/payouts" testid="payouts-signin" />
+        <SignInPrompt
+          line={adminCreatorsCopy.signedOut}
+          next="/admin/creators/payouts"
+          testid="payouts-signin"
+        />
       </Plate>
     </div>
   </div>

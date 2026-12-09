@@ -304,7 +304,9 @@ test.describe('the book bar on a desktop', () => {
     });
   }
 
-  test('the selector names the character in chrome ink; the class colour stays on the crest', async ({ page }) => {
+  test('the selector names the character in chrome ink; the class colour stays on the crest', async ({
+    page,
+  }) => {
     await signInAsOfficer(page);
     await stubTopBar(page);
     await page.goto('/guides');

@@ -15,7 +15,9 @@
 
 {#if !reserve && status !== null}
   <div class="mt-4" data-testid="discord-status">
-    <NoticeBox tone={status.ok ? 'ok' : 'error'} role={status.ok ? 'status' : 'alert'}>{status.message}</NoticeBox>
+    <NoticeBox tone={status.ok ? 'ok' : 'error'} role={status.ok ? 'status' : 'alert'}
+      >{status.message}</NoticeBox
+    >
   </div>
 {:else if reserve}
   <div class="mt-2 text-[13px] {reserve ? 'min-h-[21px]' : ''}" data-testid="discord-status">

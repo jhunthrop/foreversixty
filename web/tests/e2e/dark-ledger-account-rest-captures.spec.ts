@@ -44,7 +44,9 @@ async function openAccount(page: Page): Promise<void> {
   const facts = JSON.parse(
     readFileSync(path.join(PARITY_OUT, 'mocks/account/account-facts.json'), 'utf8'),
   ) as { raw_accounts: Record<string, unknown>; raw_devices: Record<string, unknown> };
-  const envelope = (data: unknown) => ({ json: { ok: true, data: renamed(data), error: null, request_id: 'a' } });
+  const envelope = (data: unknown) => ({
+    json: { ok: true, data: renamed(data), error: null, request_id: 'a' },
+  });
   await page.route('**/v1/me', (route) => route.fulfill(envelope(facts.raw_accounts.linked)));
   await page.route('**/v1/devices', (route) => route.fulfill(envelope(facts.raw_devices.one)));
   await page.goto('/account');
@@ -98,7 +100,10 @@ async function settle(page: Page): Promise<void> {
   await page.evaluate((names) => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
-      node.textContent = names.reduce((text, [from, to]) => text.split(from).join(to), node.textContent ?? '');
+      node.textContent = names.reduce(
+        (text, [from, to]) => text.split(from).join(to),
+        node.textContent ?? '',
+      );
     }
   }, CAPTURE_NAMES);
 }

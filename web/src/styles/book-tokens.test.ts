@@ -41,7 +41,8 @@ const EXPECTED: Record<string, string> = {
   '--panel-lit': 'radial-gradient(ellipse 46% 120px at 50% 0, rgb(255 196 130 / .075), transparent)',
   '--color-panel-edge': 'rgb(216 178 90 / .42)',
   '--color-panel-ink': '#050302',
-  '--shadow-panel': 'inset 0 0 0 1px rgb(150 108 58 / .5), inset 0 2px 0 rgb(255 226 180 / .08), inset 0 -2px 2px rgb(0 0 0 / .45), 0 1px 1px rgb(0 0 0 / .85), 0 6px 14px rgb(0 0 0 / .55)',
+  '--shadow-panel':
+    'inset 0 0 0 1px rgb(150 108 58 / .5), inset 0 2px 0 rgb(255 226 180 / .08), inset 0 -2px 2px rgb(0 0 0 / .45), 0 1px 1px rgb(0 0 0 / .85), 0 6px 14px rgb(0 0 0 / .55)',
   '--radius-plate': '9px',
   '--radius-field': '3px',
   '--color-groove': 'rgb(0 0 0 / .55)',

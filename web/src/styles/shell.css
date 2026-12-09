@@ -588,7 +588,11 @@
     );
     background:
       radial-gradient(circle at var(--boost-cap) 50%, rgb(255 240 200 / 0.55) 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at calc(100% - var(--boost-cap)) 50%, rgb(255 240 200 / 0.55) 0 1.5px, transparent 2.5px),
+      radial-gradient(
+        circle at calc(100% - var(--boost-cap)) 50%,
+        rgb(255 240 200 / 0.55) 0 1.5px,
+        transparent 2.5px
+      ),
       linear-gradient(var(--boost-rim-hi), var(--boost-rim) 45%, var(--boost-rim-lo));
   }
   .tb-boost::after {

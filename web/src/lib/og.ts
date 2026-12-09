@@ -54,7 +54,17 @@ export const INK = {
 /** The framed plate's double gilt rule (ui/panel.css .ui-framed), inset from the card's edge. */
 export function ledgerFrame(): unknown[] {
   const rule = (inset: number) =>
-    box({ position: 'absolute', top: inset, left: inset, right: inset, bottom: inset, border: `1px solid ${INK.gilt}` }, []);
+    box(
+      {
+        position: 'absolute',
+        top: inset,
+        left: inset,
+        right: inset,
+        bottom: inset,
+        border: `1px solid ${INK.gilt}`,
+      },
+      [],
+    );
   return [rule(16), rule(22)];
 }
 
@@ -64,7 +74,9 @@ export async function ledgerGround(withArt: boolean): Promise<Record<string, unk
   const layers = withArt
     ? [INK.glow, INK.bleed, `url(${await art})`, `url(${await leather})`]
     : [INK.glow, `url(${await leather})`];
-  const sizes = withArt ? ['1200px 630px', '1200px 630px', '1200px 630px', '384px 384px'] : ['1200px 630px', '384px 384px'];
+  const sizes = withArt
+    ? ['1200px 630px', '1200px 630px', '1200px 630px', '384px 384px']
+    : ['1200px 630px', '384px 384px'];
   return {
     backgroundColor: INK.raised,
     backgroundImage: layers.join(', '),

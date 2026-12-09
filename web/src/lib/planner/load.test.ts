@@ -165,7 +165,9 @@ describe('loadItemsWithCurrentFallback', () => {
 
   it('rejects when the export build is broken rather than absent', async () => {
     stubFetch({ [`/data/${OLD}/items/hunter.json`]: {} }, 500);
-    await expect(loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', NONE)).rejects.toThrow(DATA_LOAD_FAILED);
+    await expect(loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', NONE)).rejects.toThrow(
+      DATA_LOAD_FAILED,
+    );
   });
 });
 

@@ -25,7 +25,13 @@
     { tone: 'warn', text: 'The bot lost its channel. Pick another.' },
     { tone: 'error', text: 'Discord switched the webhook off.' },
   ];
-  const CHECKS: readonly { id: string; label: string; checked: boolean; disabled?: boolean; force?: string }[] = [
+  const CHECKS: readonly {
+    id: string;
+    label: string;
+    checked: boolean;
+    disabled?: boolean;
+    force?: string;
+  }[] = [
     { id: 'chk-off', label: 'off', checked: false },
     { id: 'chk-on', label: 'on', checked: true },
     { id: 'chk-hover', label: 'hover', checked: false, force: 'hover' },
@@ -56,7 +62,12 @@
 <section class="flex flex-col gap-5" aria-labelledby="sheet-fields" data-testid="sheet-fields">
   <h2 id="sheet-fields" class="text-strong text-[22px] leading-7">Fields</h2>
   <div class="grid gap-6 md:grid-cols-2">
-    <Field id="sheet-field-default" label="Webhook URL" bind:value={webhook} hint="We store the URL encrypted." />
+    <Field
+      id="sheet-field-default"
+      label="Webhook URL"
+      bind:value={webhook}
+      hint="We store the URL encrypted."
+    />
     <div data-force="focus-visible">
       <Field id="sheet-field-focus" label="Focused" value="delete" />
     </div>
@@ -103,8 +114,15 @@
   <div class="max-w-[620px]">
     <Overlay kind="dialog" role="none">
       <div class="flex flex-col gap-4 px-6 pt-7 pb-7 md:px-10">
-        <DialogHead id="sheet-ledger-dialog-title" title="Remove the channel?" line="The old channel stops getting posts." onclose={() => {}} />
-        <p class="m-0 text-[15px] leading-[22px]">Posts stop at once. You can connect another channel any time.</p>
+        <DialogHead
+          id="sheet-ledger-dialog-title"
+          title="Remove the channel?"
+          line="The old channel stops getting posts."
+          onclose={() => {}}
+        />
+        <p class="m-0 text-[15px] leading-[22px]">
+          Posts stop at once. You can connect another channel any time.
+        </p>
         <div class="flex justify-end gap-3 pt-2">
           <Button>Cancel</Button>
           <Button tone="danger">Remove channel</Button>

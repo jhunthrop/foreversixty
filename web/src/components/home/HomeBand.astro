@@ -20,7 +20,13 @@ const { build, updated, signInHref } = Astro.props;
 <div class="home-out-band" data-testid="home-band">
   <PageHeader title={homeCopy.pickSpec} tone="strong">
     <span slot="meta">{updated !== null && homeCopy.bandMeta(build, updated)}</span>
-    <a slot="actions" class={button('primary')} href={signInHref} data-signed-out-only data-testid="home-sign-in">
+    <a
+      slot="actions"
+      class={button('primary')}
+      href={signInHref}
+      data-signed-out-only
+      data-testid="home-sign-in"
+    >
       {homeCopy.signIn}
     </a>
   </PageHeader>

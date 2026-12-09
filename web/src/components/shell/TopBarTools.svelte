@@ -199,7 +199,8 @@
         bind:this={boostButton}
         onclick={() => void open('boost', boostButton)}
       >
-        {#if supportRead.status === 'loading'}<span class="tb-boost-hold" aria-hidden="true"></span>{:else}<SupportSeal
+        {#if supportRead.status === 'loading'}<span class="tb-boost-hold" aria-hidden="true"
+          ></span>{:else}<SupportSeal
             level={boostMarkLevel(support?.level ?? null)}
             size={hidden && support !== null ? FOLDED_SEAL_PX : PILL_SEAL_PX}
             label={support !== null && support.level > 0 ? undefined : ''}

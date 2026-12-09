@@ -13,7 +13,9 @@ const EMBER = guildRow();
 const VIGIL = guildRow({ guild_id: 8, name: 'Silent Vigil', path: '/guild/us/normal/silent-vigil' });
 const CROWN = guildRow({ guild_id: 9, name: 'Ashen Crown', level: 3, path: '/guild/us/normal/ashen-crown' });
 
-test('the count, the Featured cards leading the grid, then the ranked cards, each a link to its guild', async ({ page }) => {
+test('the count, the Featured cards leading the grid, then the ranked cards, each a link to its guild', async ({
+  page,
+}) => {
   const asked = await stubDirectory(page, [EMBER, VIGIL], [CROWN]);
   await page.goto('/guild');
   await expect(page.getByTestId('directory-count')).toHaveText('3');

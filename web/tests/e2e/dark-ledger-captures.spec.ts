@@ -26,7 +26,12 @@ const OUT = path.join(ROOT, 'design/reviews/2026-12-09-dark-ledger');
 const REFERENCE = path.join(ROOT, 'design/mocks/web/dark-ledger/reference-tiers-2576.png');
 /** The reference is a 2576 x 1380 CSS px first screen. */
 const WIDE = { width: 2576, height: 1380 } as const;
-const TIER_VIEWPORTS = [WIDE, { width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 360, height: 800 }];
+const TIER_VIEWPORTS = [
+  WIDE,
+  { width: 1440, height: 900 },
+  { width: 1024, height: 768 },
+  { width: 360, height: 800 },
+];
 /** The pages the shell change reaches, checked for legibility at 1440 (frame-pages.ts openers). */
 const SWEEP = ['home', 'bis', 'guides-spec', 'guild', 'account'] as const;
 
@@ -79,7 +84,10 @@ async function signInWithSupport(page: Page, level = 2): Promise<void> {
 }
 
 async function sealPage(browser: Browser): Promise<Page> {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: SEAL_SCALE });
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: SEAL_SCALE,
+  });
   const page = await context.newPage();
   await routeRealIcons(page);
   return page;
@@ -137,7 +145,10 @@ test.describe('dark ledger captures', () => {
     await strip.scrollIntoViewIfNeeded();
     await expect(page.getByTestId('guild-tabs-fade-end')).toHaveCSS('opacity', '1');
     const box = (await strip.boundingBox())!;
-    await page.screenshot({ path: path.join(OUT, 'guild-tabs-360.png'), clip: { x: 0, y: box.y - 8, width: 360, height: box.height + 16 } });
+    await page.screenshot({
+      path: path.join(OUT, 'guild-tabs-360.png'),
+      clip: { x: 0, y: box.y - 8, width: 360, height: box.height + 16 },
+    });
   });
 
   // The buttons' real states, drawn by the browser: rest, hover, pressed and keyboard focus.
@@ -177,7 +188,9 @@ test.describe('dark ledger captures', () => {
         path: path.join(OUT, `boost-bar-l${level}@2x.png`),
         clip: { x: pill.x - 24, y: 0, width: pill.width + 48, height: 68 },
       });
-      await page.getByTestId('nav-support').screenshot({ path: path.join(OUT, `boost-nav-l${level}@2x.png`) });
+      await page
+        .getByTestId('nav-support')
+        .screenshot({ path: path.join(OUT, `boost-nav-l${level}@2x.png`) });
       await page.context().close();
     });
   }
@@ -185,14 +198,24 @@ test.describe('dark ledger captures', () => {
   test('boost seals on the guild cards, 2x', async ({ browser }) => {
     const page = await sealPage(browser);
     const rows = [1, 2, 3].map((level) =>
-      guildRow({ guild_id: 10 + level, name: `Level ${level} Guild`, level, path: `/guild/us/normal/l${level}` }),
+      guildRow({
+        guild_id: 10 + level,
+        name: `Level ${level} Guild`,
+        level,
+        path: `/guild/us/normal/l${level}`,
+      }),
     );
     await stubDirectory(page, rows.slice(0, 2), rows.slice(2));
     await page.goto('/guild');
     await expect(page.getByTestId('guild-card-badge')).toHaveCount(3);
     await settle(page);
-    await page.getByTestId('guild-card').first().screenshot({ path: path.join(OUT, 'boost-guild-card-l3@2x.png') });
-    await page.getByTestId('directory-results').screenshot({ path: path.join(OUT, 'boost-guild-cards@2x.png') });
+    await page
+      .getByTestId('guild-card')
+      .first()
+      .screenshot({ path: path.join(OUT, 'boost-guild-card-l3@2x.png') });
+    await page
+      .getByTestId('directory-results')
+      .screenshot({ path: path.join(OUT, 'boost-guild-cards@2x.png') });
     await page.context().close();
   });
 

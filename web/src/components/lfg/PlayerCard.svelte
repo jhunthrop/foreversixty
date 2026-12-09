@@ -116,7 +116,12 @@
     </div>
   </div>
   <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 px-4 text-[13.5px]">
-    {#if c.faction !== null}<FactionLabel faction={c.faction} size={16} gap={6} testid="player-card-faction" />{/if}
+    {#if c.faction !== null}<FactionLabel
+        faction={c.faction}
+        size={16}
+        gap={6}
+        testid="player-card-faction"
+      />{/if}
     {#each facts as fact (fact)}<span>{fact}</span>{/each}
   </div>
   <div class="flex flex-wrap items-end gap-x-3 gap-y-1 px-4 py-3" data-testid="player-card-when">
