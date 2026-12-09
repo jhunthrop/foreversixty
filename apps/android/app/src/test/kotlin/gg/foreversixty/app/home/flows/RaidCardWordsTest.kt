@@ -70,6 +70,20 @@ class RaidCardWordsTest {
         assertEquals(true, minutes.card(one, "Olympus XXVII", null, null, lateOpen = false, badge = null).headLine.endsWith(" · pull in 12 min"))
     }
 
+    @Test fun `under a day to the pull the card carries the raid-day plate, a day out it does not`() {
+        val pull = Instant.parse("2026-12-20T01:00:00Z")
+        val soon = RaidCardWords(resources(), clock(), pull.minus(Duration.ofMinutes(252)))
+        val badge = gg.foreversixty.app.model.RaidBadge(count = 6, youUnanswered = false, officer = true, unanswered = 5, applicants = 1)
+        val plate = requireNotNull(soon.card(one, "Olympus XXVII", "us/pvp/gorvash", null, lateOpen = false, badge = badge, faction = "horde").plate)
+        assertEquals("Olympus XXVII · Horde", plate.head)
+        assertEquals("${one.zoneName} tonight", plate.title)
+        assertEquals("4 h 12 min", plate.countdown)
+        assertEquals(true, plate.toPull.startsWith("to the pull, "))
+        assertEquals(one.notSigned.size, plate.unanswered)
+        val far = RaidCardWords(resources(), clock(), pull.minus(Duration.ofDays(2)))
+        assertEquals(null, far.card(one, "Olympus XXVII", "us/pvp/gorvash", null, lateOpen = false, badge = null).plate)
+    }
+
     @Test fun `a day or more out the head line gives the date and time`() {
         val model = card(one, null)
         assertEquals(model.aside, model.headLine)

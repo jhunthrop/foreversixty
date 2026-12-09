@@ -29,12 +29,19 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
      * once), the minutes its last write stored and its live state; else the raid's own sign-up. Late's
      * minutes stay open under the answers while Late is the answer, the chosen one selected (F1).
      */
-    fun card(raid: RaidView, guild: String, characterKey: String?, controller: SignupController?, badge: RaidBadge?): RaidCardModel {
+    fun card(
+        raid: RaidView,
+        guild: String,
+        characterKey: String?,
+        controller: SignupController?,
+        badge: RaidBadge?,
+        faction: String? = null,
+    ): RaidCardModel {
         val held = controller?.takeIf { it.raid.id == raid.id }
         val view = held?.raid ?: raid
         val answer = characterKey?.let { held?.block(it)?.shown } ?: ownAnswer(view, characterKey)
         val control = held?.let { c -> characterKey?.let { AnswerControl(c.segmentsEnabled(it), c.answerStatus(it), c.canRetry(it)) } }
-        val card = card(view, guild, characterKey, answer, lateOpen = true, badge = badge, lateMinutes = ownLateMinutes(view, characterKey))
+        val card = card(view, guild, characterKey, answer, lateOpen = true, badge = badge, lateMinutes = ownLateMinutes(view, characterKey), faction = faction)
         return control?.let { card.copy(control = it) } ?: card
     }
 
@@ -50,6 +57,7 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
         lateOpen: Boolean,
         badge: RaidBadge?,
         lateMinutes: Int? = null,
+        faction: String? = null,
     ): RaidCardModel {
         val facts = RaidFacts(raid, now)
         val zone = runCatching { ZoneId.of(raid.guildTimezone) }.getOrDefault(clock.zone)
@@ -97,6 +105,7 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
             facts = headFacts(raid, zone),
             who = you,
             lateMinutes = minutes,
+            plate = plate(raid, facts, zone, guild, faction, badge),
         )
     }
 
@@ -110,12 +119,38 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
 
     /** Within a day: `8:00 pm CST · pull in 2 h 48 min`; further out the date and time ([whenText]). */
     private fun headLine(start: Instant, zone: ZoneId, whenText: String): String {
-        val until = Duration.between(now, start).coerceAtLeast(Duration.ZERO)
-        if (until >= Duration.ofDays(1)) return whenText
+        val left = untilPull(start) ?: return whenText
+        return res.getString(R.string.raid_tab_pullIn, clock.guildClock(start, zone), left)
+    }
+
+    /** `2 h 48 min` or `12 min` to [start] while it is under a day away and not yet started; else null. */
+    private fun untilPull(start: Instant): String? {
+        val until = Duration.between(now, start)
+        if (until.isNegative || until >= Duration.ofDays(1)) return null
         val hours = until.toHours().toInt()
         val minutes = (until.toMinutes() % MINUTES_PER_HOUR).toInt()
-        val left = if (hours > 0) res.getString(R.string.raid_tab_untilHours, hours, minutes) else res.getString(R.string.raid_tab_untilMinutes, minutes)
-        return res.getString(R.string.raid_tab_pullIn, clock.guildClock(start, zone), left)
+        return if (hours > 0) res.getString(R.string.raid_tab_untilHours, hours, minutes) else res.getString(R.string.raid_tab_untilMinutes, minutes)
+    }
+
+    /** The raid-day plate's words while the pull is under a day away ([RaidPlate]); null otherwise. */
+    private fun plate(raid: RaidView, facts: RaidFacts, zone: ZoneId, guild: String, faction: String?, badge: RaidBadge?): RaidPlate? {
+        val left = untilPull(facts.startsAt) ?: return null
+        val side = factionWord(faction)
+        return RaidPlate(
+            head = listOfNotNull(guild.takeIf { it.isNotBlank() }, side).joinToString(SEPARATOR),
+            title = res.getString(R.string.home_raid_plateTitle, raid.zoneName),
+            countdown = left,
+            toPull = res.getString(R.string.raid_countdown_toPull, clock.guildClock(facts.startsAt, zone)),
+            signed = facts.countLine(res),
+            unanswered = raid.notSigned.size.takeIf { badge?.officer == true && it > 0 },
+        )
+    }
+
+    /** `Horde` or `Alliance` (the line's crest comes from FactionText); null for an unknown slug. */
+    private fun factionWord(faction: String?): String? = when (faction) {
+        HORDE -> res.getString(R.string.bis_faction_horde)
+        ALLIANCE -> res.getString(R.string.bis_faction_alliance)
+        else -> null
     }
 
     /**
@@ -226,6 +261,8 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
         const val HEALER = "healer"
         const val MINUTES_PER_HOUR = 60L
         const val SEPARATOR = " · "
+        const val HORDE = "horde"
+        const val ALLIANCE = "alliance"
     }
 }
 

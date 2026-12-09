@@ -56,11 +56,12 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
 
     fun blocks(inputs: HomeInputs): List<HomeBlock> {
         val sections = inputs.sections.ifEmpty { DEFAULT }
-        val hasCard = sections.any { it.type == NEXT_RAID && it.style == CARD } && inputs.raidCard != null
+        val hasCard = sections.any { it.type == NEXT_RAID && (it.style == CARD || inputs.raidCard?.plate != null) } && inputs.raidCard != null
         return raidFirst(sections.mapNotNull { section ->
             when (section.type) {
                 UPGRADES -> upgrades(inputs, section.limit ?: LIMIT, bestRun = !hasCard)
-                NEXT_RAID -> inputs.raidCard?.let { if (section.style == CARD) HomeBlock.NextRaidCard(it) else HomeBlock.NextRaidLine(it) }
+                // Under a day to the pull the raid-day plate shows whatever form the section names (iOS, board android-1).
+                NEXT_RAID -> inputs.raidCard?.let { if (section.style == CARD || it.plate != null) HomeBlock.NextRaidCard(it) else HomeBlock.NextRaidLine(it) }
                 RAID_LIVE -> inputs.raidLive?.let { HomeBlock.RaidLive(it) }
                 RAID_SUMMARY -> lastNight(inputs, sections)
                 ACTIVITY -> activity(inputs, section)

@@ -5,6 +5,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -140,7 +146,7 @@ class BoardCaptureTest {
     private fun homeView(): HomeView {
         val sections = BoardApi.get(ApiEndpoints.getHome(character.key)).sections
         val words = RaidCardWords(res, clock(), now)
-        val card = PlannedRaids(content.planned, now).next?.let { words.card(it, content.head.name, character.key, null, badge) }
+        val card = PlannedRaids(content.planned, now).next?.let { words.card(it, content.head.name, character.key, null, badge, character.faction) }
         val rows = (activity.state as gg.foreversixty.app.activity.ActivityState.Loaded).rows
         val composer = HomeComposer(res, now, BoardDay.ZONE)
         val inputs = HomeInputs(sections, home, null, card, null, rows, activity.unread, firstRaids = null)
@@ -186,6 +192,7 @@ class BoardCaptureTest {
     /** One board: the theme on the ground, the tab shell with the fixtures' badges, the repo's game icons. */
     private fun capture(name: String, tab: ForeverTab?, content: @Composable () -> Unit) {
         compose.setContent {
+            StatusBarInset()
             ForeverTheme {
                 Box(Modifier.fillMaxSize().screenGround()) {
                     CompositionLocalProvider(
@@ -202,8 +209,25 @@ class BoardCaptureTest {
         compose.onRoot().captureRoboImage("src/test/screenshots/board/$name.png", roborazziOptions = STRICT_SNAPSHOT)
     }
 
+    /**
+     * The phone's status bar as the boards draw it: Robolectric reports no inset, so the tab bars would
+     * sit under the capture's top edge. The insets go to the view the way the system sends them.
+     */
+    @Composable
+    private fun StatusBarInset() {
+        val view = LocalView.current
+        val top = with(LocalDensity.current) { STATUS_BAR.roundToPx() }
+        LaunchedEffect(view, top) {
+            val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, top, 0, 0)).build()
+            ViewCompat.dispatchApplyWindowInsets(view, insets)
+        }
+    }
+
     private companion object {
         /** The drawer's width: 85% of 412. */
         val DRAWER_WIDTH = 350.dp
+
+        /** A Pixel's status bar. */
+        val STATUS_BAR = 24.dp
     }
 }

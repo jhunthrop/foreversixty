@@ -69,7 +69,7 @@ private fun Figure(figure: TallyFigure, modifier: Modifier) {
 
 /** `5 have not answered`, its count in the warning tone, and for an officer `· Ping on Discord ›`. */
 @Composable
-private fun NotAnsweredLine(count: Int, onPing: (() -> Unit)?) {
+internal fun NotAnsweredLine(count: Int, onPing: (() -> Unit)?) {
     val template = stringResource(R.string.home_officer_unanswered, count)
     val figure = count.toString()
     val line = buildAnnotatedString {

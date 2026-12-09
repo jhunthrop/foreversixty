@@ -24,10 +24,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.R
 import gg.foreversixty.app.designsystem.OrnatePlate
 import gg.foreversixty.app.designsystem.FsColor
+import gg.foreversixty.app.designsystem.FsFont
 import gg.foreversixty.app.designsystem.FsSpace
 import gg.foreversixty.app.designsystem.FsType
 import gg.foreversixty.app.designsystem.PanelFrame
@@ -38,19 +40,22 @@ import gg.foreversixty.app.flows.FlowRow
 import gg.foreversixty.app.flows.FlowTally
 import gg.foreversixty.app.flows.FlowTallyLine
 import gg.foreversixty.app.flows.lineBox
+import gg.foreversixty.app.common.FactionText
+import gg.foreversixty.app.raids.ui.NotAnsweredLine
 
 /**
- * The raid card on raid day (spec F1, round 5): the lead panel, ornate on the cave. The zone, the guild
- * and the time, the countdown, who the answer is for (E7), the four answers as one segmented pill with
- * Late's minutes under them, who is coming, what is not ready, and an officer's open items.
+ * The raid card on raid day (spec F1, round 5; board android-1): the lead panel, ornate on the cave.
+ * Under a day to the pull it is the board's plate: the guild with its faction crest, `Onyxia's Lair
+ * tonight`, the big `4 h 12 min` to the pull beside who has signed, who the answer is for, the five
+ * answers with Late's minutes under them, the four meters, what is not ready, and for an officer
+ * `5 have not answered · Ping on Discord ›` with the applicants.
  */
 @Composable
 fun HomeRaidCard(raid: RaidCardModel, actions: HomeActions) {
     LeadPanel {
-        Text(raid.zone, style = HOME_CARD_TITLE, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
-        Text(raid.place, style = FsType.small, color = FsColor.ledgerInk1)
-        Clock(raid.clock, raid.clockLabel, Modifier.padding(top = FsSpace.space2))
-        raid.me?.let { Text(it, style = FsType.small, color = FsColor.ledgerInk1, modifier = Modifier.padding(top = FsSpace.space3)) }
+        val plate = raid.plate
+        if (plate != null) PlateHead(plate) else CardHead(raid)
+        (raid.who ?: raid.me)?.let { Text(it, style = FsType.small, color = FsColor.ledgerInk1, modifier = Modifier.padding(top = FsSpace.space3)) }
         RaidAnswers(raid, actions, Modifier.padding(top = FsSpace.space2), LateChipsStyle.Asked)
         // Row 2: the meters against a target, else the plain counts (`Healers 6`), never nothing.
         val tallyTop = Modifier.padding(top = TALLY_TOP)
@@ -59,8 +64,38 @@ fun HomeRaidCard(raid: RaidCardModel, actions: HomeActions) {
             HorizontalDivider(Modifier.padding(top = TALLY_TOP), color = FsColor.lineWarm)
             FlowRow(ready.title, ready.sub, slim = true, last = true, onClick = { actions.onReady(raid.raidId) })
         }
-        raid.officer?.let { Column(Modifier.padding(top = FsSpace.space1)) { RaidOfficerItems(raid.raidId, it, actions) } }
+        val unanswered = plate?.unanswered
+        if (unanswered != null) {
+            HorizontalDivider(Modifier.padding(vertical = TALLY_TOP), color = FsColor.lineWarm)
+            NotAnsweredLine(unanswered) { actions.onPreviewMention(raid.raidId) }
+            raid.officer?.applicants?.let { FlowRow(it, raid.officer.applicantLine, last = true, onClick = actions.onApplicants) }
+        } else {
+            raid.officer?.let { Column(Modifier.padding(top = FsSpace.space1)) { RaidOfficerItems(raid.raidId, it, actions) } }
+        }
     }
+}
+
+/** The plate's head: the guild and its faction crest, the zone tonight, the countdown beside who has signed. */
+@Composable
+private fun PlateHead(plate: RaidPlate) {
+    FactionText(plate.head, FsType.small, FsColor.ledgerInk2)
+    Text(plate.title, style = HOME_CARD_TITLE, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+    Row(Modifier.fillMaxWidth().padding(top = FsSpace.space2), verticalAlignment = Alignment.Bottom) {
+        Column(Modifier.weight(1f)) {
+            Text(plate.countdown, style = PLATE_CLOCK, color = FsColor.ledgerInk1)
+            Text(plate.toPull, style = FsType.small, color = FsColor.ledgerInk2)
+        }
+        Text(plate.signed, style = FsType.small, color = FsColor.ledgerInk1)
+    }
+    HorizontalDivider(Modifier.padding(top = TALLY_TOP), color = FsColor.lineWarm)
+}
+
+/** The card's head a day or more out: the zone, the guild and the time, the clock. */
+@Composable
+private fun CardHead(raid: RaidCardModel) {
+    Text(raid.zone, style = HOME_CARD_TITLE, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+    Text(raid.place, style = FsType.small, color = FsColor.ledgerInk1)
+    Clock(raid.clock, raid.clockLabel, Modifier.padding(top = FsSpace.space2))
 }
 
 /** The raid while it runs: the green dot, the guild and zone, the pull and your answer, Open raid night. */
@@ -109,4 +144,6 @@ private val TALLY_TOP = 14.dp
 private val CLOCK_GAP = 18.dp
 private val LIVE_DOT = 8.dp
 private val CLOCK = FsType.countdown
+/** The plate's `4 h 12 min` in the display face (board android-1). */
+private val PLATE_CLOCK = FsType.countdown.copy(fontFamily = FsFont.title, fontWeight = FontWeight.Normal)
 private val UNIT = FsType.figureUnit

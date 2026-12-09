@@ -59,6 +59,22 @@ data class RaidCardModel(
     val lateMinutes: Int? = null,
     /** The answers' live state from the raid's controller: enabled, the status line, Try again. */
     val control: AnswerControl = AnswerControl(),
+    /** The raid-day plate's words while the pull is under a day away; null further out or once it started. */
+    val plate: RaidPlate? = null,
+)
+
+/**
+ * The raid-day plate (board android-1, iOS NextRaidCardView): `Olympus XXVII · Horde` over
+ * `Onyxia's Lair tonight`, the big `4 h 12 min` with `to the pull, 7:00 pm CST`, `24 of 40 signed up`,
+ * and for an officer how many have not answered.
+ */
+data class RaidPlate(
+    val head: String,
+    val title: String,
+    val countdown: String,
+    val toPull: String,
+    val signed: String,
+    val unanswered: Int?,
 )
 
 /**

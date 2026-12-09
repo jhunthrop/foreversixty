@@ -159,7 +159,7 @@ private fun homeView(
     if (phase is HomePhase.Loading) return HomeView.Loading(head)
     if (phase is HomePhase.Failed && home == null) return HomeView.Failed(head)
     val guild = state.raidContent?.head?.name.orEmpty()
-    val card = state.nextRaid?.let { words.card(it, guild, character.key, controller, badge) }
+    val card = state.nextRaid?.let { words.card(it, guild, character.key, controller, badge, character.faction) }
     val live = state.liveRaid?.let { words.live(it, guild, character.key, words.ownAnswer(it, character.key)) }
     val inputs = HomeInputs(state.sections, home, state.bestRun, card, live, state.rows, unread, firstRaids = null)
     return HomeView.Blocks(head, composer.blocks(inputs), home?.dataBuild)

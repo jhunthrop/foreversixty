@@ -1536,6 +1536,7 @@
     "home.upgrades.replacesWorn": "replaces {item}",
     "home.answer.synced": "Synced {age}",
     "home.raid.tonight": "{guild} · {raid} tonight",
+    "home.raid.plateTitle": "{raid} tonight",
     "home.raid.live": "{guild} · {raid} in progress",
     "home.raid.hours": "hours",
     "home.raid.min": "min",

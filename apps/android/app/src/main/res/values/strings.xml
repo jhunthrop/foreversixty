@@ -1631,6 +1631,7 @@
     <string name="home_upgrades_replacesWorn">replaces %1$s</string>
     <string name="home_answer_synced">Synced %1$s</string>
     <string name="home_raid_tonight">%1$s · %2$s tonight</string>
+    <string name="home_raid_plateTitle">%1$s tonight</string>
     <string name="home_raid_live">%1$s · %2$s in progress</string>
     <string name="home_raid_hours">hours</string>
     <string name="home_raid_min">min</string>
