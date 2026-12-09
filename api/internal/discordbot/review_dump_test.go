@@ -198,7 +198,6 @@ func webhookPosts() []webhookPost {
 				{Name: "Corvane", Metric: "DPS", Boss: "Onyxia", Value: 776},
 				{Name: "Pyrewisp", Metric: "DPS", Boss: "Onyxia", Value: 741},
 			},
-			CoachReady:  true,
 			ZoneTileURL: sheet.ZoneTileURL(reviewSite, gearBuild, zoneicons.For("raid:onyxias-lair")),
 		}, at)},
 	}

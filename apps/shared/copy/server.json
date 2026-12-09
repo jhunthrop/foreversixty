@@ -26,7 +26,6 @@
     "discord.coach.lineAll": "Fix first: {stem}, on all {m} bosses. [Open your coach's review]({url})",
     "discord.coach.named": "**{Character}** · {line}",
     "discord.coach.pending": "[Your coach's review is on the site.]({url})",
-    "discord.coach.raidNight": "Coach reviews of tonight's pulls are in the report and /report.",
     "discord.command.raidUnlinked": "Link your Discord account to see your guild's next raid.",
     "discord.command.raidFallback": "No raid planned yet. Your guild's next {kind}:",
     "discord.command.raidIn": "{Name} is going as {Role}.",

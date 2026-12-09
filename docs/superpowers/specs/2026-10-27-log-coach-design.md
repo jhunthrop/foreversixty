@@ -276,11 +276,9 @@ Review:
   to the coach panel. One boss in the night reads `Fix first: {stem}.`, every boss `on all {m}
   bosses`. `Share in channel` re-renders without it.
 - **Raid-night post (`report_ready`, in the guild channel).** That post is counts only and
-  never names a raider (rule R-A3, `api/internal/notify/report_embed.go`). The coach keeps the
-  rule. When at least one raider in the log holds `log_coach` on a character they own, the
-  description gains one sentence that names and counts nobody: `Coach reviews for tonight's
-  pulls are ready; open the report or use /report.` The coach writes only when a review is
-  opened, so the sentence says the reviews are ready, never that they were written.
+  never names a raider (rule R-A3, `api/internal/notify/report_embed.go`). It carries no coach
+  sentence: the one it had only described the feature and was cut on 2026-12-09 (dark ledger
+  Discord round 2).
 - **Night line rule.** Read from the evidence packs, with no model call. Take the rank-1
   findings across one character's fights that night. Choose by severity, then by the finding
   type that showed on the most bosses, then the earliest boss. It is worded from the title stem
@@ -807,9 +805,8 @@ Add `FeatureLogCoach Feature = "log_coach"` in `api/internal/entitlements/entitl
 
 - `discordbot/cmd_report.go` calls the coach service in-process for the night line. `share.go`
   renders without it.
-- `notify.ReportReady` gains `CoachReady bool`. `guilds.sendReport` sets it when any owned
-  character in the log belongs to an account holding `log_coach`. The embed appends the §5.5
-  sentence.
+- `notify.ReportReady` carried `CoachReady bool` for the §5.5 sentence until 2026-12-09, when
+  the sentence, `guilds.CoachHolders` and `coach.AnyCoachHolder` were removed.
 - Copy lives in the existing copy files (`discordbot/copy_*.go`, `notify/report_embed.go`).
 
 Performance: a cached pack or review is one indexed read. A pack miss is one bucket read plus

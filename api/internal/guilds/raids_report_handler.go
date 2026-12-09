@@ -223,7 +223,7 @@ func (s *Service) sendReport(r *http.Request, guildID int64, raid Raid) error {
 	if err != nil {
 		return err
 	}
-	posted, err := s.RaidEvents.ReportReady(ctx, guildID, s.reportReady(ctx, g, view, s.coachReady(ctx, view)))
+	posted, err := s.RaidEvents.ReportReady(ctx, guildID, s.reportReady(ctx, g, view))
 	if err != nil {
 		return fmt.Errorf("guilds: post report: %w", err)
 	}
@@ -237,19 +237,6 @@ func (s *Service) sendReport(r *http.Request, guildID int64, raid Raid) error {
 	return nil
 }
 
-// coachReady is whether the post gains the coach sentence; a failed read logs and leaves it out.
-func (s *Service) coachReady(ctx context.Context, v RaidView) bool {
-	if s.CoachHolders == nil || v.Match == nil {
-		return false
-	}
-	holds, err := s.CoachHolders.AnyCoachHolder(ctx, v.Match.ReportID)
-	if err != nil {
-		s.logger().Warn("guilds", "op", "report_coach_holders", "raid_id", v.ID, "err", err)
-		return false
-	}
-	return holds
-}
-
 // zoneTileURL is the zone's framed tile in the active build, a report's thumbnail.
 func (s *Service) zoneTileURL(icon string) string {
 	build, _ := s.ActiveBuild()
@@ -261,9 +248,9 @@ const reportTopParses = 3
 
 // reportReady is the embed input of a done raid's view (an officer's view: every row). It names
 // the best parses and the loot winners, never who died (notify.ReportReady).
-func (s *Service) reportReady(ctx context.Context, g Guild, v RaidView, coachReady bool) notify.ReportReady {
+func (s *Service) reportReady(ctx context.Context, g Guild, v RaidView) notify.ReportReady {
 	in := notify.ReportReady{RaidPosted: s.raidPost(ctx, g, v), Wipes: v.Night.Wipes, Came: v.Night.Came, Signed: v.Night.Signed,
-		CoachReady: coachReady, Time: time.Duration(v.Night.DurationMS) * time.Millisecond, Deaths: v.Report.Headline.Deaths}
+		Time: time.Duration(v.Night.DurationMS) * time.Millisecond, Deaths: v.Report.Headline.Deaths}
 	in.RaidURL = strings.TrimRight(in.RaidURL, "/")
 	in.ZoneTileURL = s.zoneTileURL(v.ZoneIcon)
 	for _, k := range v.Report.KillOrder {

@@ -264,8 +264,7 @@ func TestDumpCoachPayloads(t *testing.T) {
 			line("Zulmara", zulmaraStem, 5, 8), line("Duskstrider", "Aimed Shot casts lost", 8, 8)),
 		w.dumpReport(t, fc, "report-coach-pending", "pending", CoachLine{Character: "Zulmara", Pending: true}),
 		w.dumpShared(t, fc, "report-shared", "after Share in channel", line("Zulmara", zulmaraStem, 5, 8)),
-		dumpRaidNight(true),
-		dumpRaidNight(false),
+		dumpRaidNight(),
 	}
 	raw, err := json.MarshalIndent(frames, "", "  ")
 	if err != nil {
@@ -316,22 +315,19 @@ func (w *officerWorld) dumpShared(t *testing.T, fc *fakeCoach, id, title string,
 	return dumpedFrame{}
 }
 
-func dumpRaidNight(coachReady bool) dumpedFrame {
+func dumpRaidNight() dumpedFrame {
 	post := notify.ReportReady{
 		RaidPosted: notify.RaidPosted{
 			RaidID: 7, GuildName: "Olympus XXVII", Title: "Molten Core",
 			StartsAt: time.Date(2026, 12, 11, 2, 0, 0, 0, time.UTC), Timezone: "America/Chicago",
 			RaidURL: "https://foreversixty.gg/guild/us/normal/olympus-xxvii/raids/7",
 		},
-		Came: 22, Signed: 23, LootItems: 6, CoachReady: coachReady,
+		Came: 22, Signed: 23, LootItems: 6,
 	}
 	for i, boss := range moltenCoreKills {
 		post.Kills = append(post.Kills, notify.ReportKill{Boss: boss, Duration: time.Duration(150+20*i) * time.Second})
 	}
-	id, title := "report-ready-coach", "report_ready with the coach sentence"
-	if !coachReady {
-		id, title = "report-ready-plain", "report_ready without the coach sentence"
-	}
+	id, title := "report-ready-plain", "report_ready"
 	return dumpedFrame{ID: id, Row: "A11", Title: title, Surface: "channel",
 		Clock: dumpClock.Format(time.RFC3339), Message: Message{Embeds: []notify.Embed{notify.ReportReadyEmbed(post, dumpClock)}}}
 }

@@ -30,7 +30,6 @@ func TestCoachCopyIsTheSpec(t *testing.T) {
 		"discordLineAll":   coachCopy.LineAll,
 		"discordLineNamed": coachCopy.Named,
 		"discordPending":   coachCopy.Pending,
-		"raidNight":        coachCopy.RaidNight,
 	} {
 		if want := coachSpecWords(t, key); got != want {
 			t.Errorf("%s = %q, spec %q", key, got, want)

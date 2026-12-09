@@ -77,9 +77,6 @@ const DiscordCoachNamed = "**{Character}** · {line}"
 // DiscordCoachPending is discord.coach.pending: [Your coach's review is on the site.]({url})
 const DiscordCoachPending = "[Your coach's review is on the site.]({url})"
 
-// DiscordCoachRaidNight is discord.coach.raidNight: Coach reviews of tonight's pulls are in the report and /report.
-const DiscordCoachRaidNight = "Coach reviews of tonight's pulls are in the report and /report."
-
 // DiscordCommandRaidUnlinked is discord.command.raidUnlinked: Link your Discord account to see your guild's next raid.
 const DiscordCommandRaidUnlinked = "Link your Discord account to see your guild's next raid."
 

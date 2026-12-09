@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/rating/presence"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 )
 
@@ -39,15 +38,6 @@ select distinct c.key, c.name from characters c
 join rating_scores rs on rs.player_key = c.key
 where rs.report_id = $1 and c.user_id = $2
 order by c.name, c.key`
-
-// holdersInReportSQL is the accounts owning a character with a rated fight in the report,
-// when the report is evidence (presence.EvidenceReport: not private, not flagged).
-var holdersInReportSQL = `
-select distinct c.user_id from characters c
-join rating_scores rs on rs.player_key = c.key
-join reports rep on rep.id = rs.report_id
-where rs.report_id = $1 and c.user_id is not null and ` + presence.EvidenceReport("rep") + `
-order by c.user_id`
 
 // CoachLine is one character's night line for Discord (Task 32): Pending when its packs
 // were not ready inside the budget (they warm in the background).
@@ -236,16 +226,4 @@ func (s *Service) ownedInReport(ctx context.Context, userID int64, reportID stri
 		out = append(out, c)
 	}
 	return out, rows.Err()
-}
-
-// AnyCoachHolder answers notify's raid-night sentence (Task 32): whether any account owning
-// a character with a rated fight in the report exists (the coach is free). Only an evidence report
-// (presence.EvidenceReport) has the sentence: it is posted to the guild's channel, so a
-// private report (open only to its uploader) and a flagged one never carry it.
-func (s *Service) AnyCoachHolder(ctx context.Context, reportID string) (bool, error) {
-	var any bool
-	if err := s.Store.DB.QueryRow(ctx, "select exists ("+holdersInReportSQL+")", reportID).Scan(&any); err != nil {
-		return false, fmt.Errorf("coach: holders in %s: %w", reportID, err)
-	}
-	return any, nil
 }

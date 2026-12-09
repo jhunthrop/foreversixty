@@ -5,8 +5,6 @@ import (
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/jhunthrop/foreversixty/api/internal/spectable"
 )
 
 const coachSpecPath = "../../../design/specs/2026-10-28-log-coach.md"
@@ -103,16 +101,9 @@ func TestReportReadyEmbedFramesTheZone(t *testing.T) {
 	}
 }
 
-func TestReportReadyEmbed_CoachSentenceNamesNobody(t *testing.T) {
-	in := onyxiaReport()
-	in.CoachReady = true
-	want := spectable.Collapse(spectable.Cell(t, coachSpecPath, "### 8.3 Discord", "raidNight")[0])
-	if got := ReportReadyEmbed(in, fixedFinish).Description; got != want {
-		t.Fatalf("description = %q, want %q", got, want)
-	}
-}
-
-func TestReportReadyEmbed_NoSentenceWithoutCoachReady(t *testing.T) {
+// The post carries no description: the fields are the night (the coach sentence was cut
+// 2026-12-09, dark ledger round 2).
+func TestReportReadyEmbedHasNoDescription(t *testing.T) {
 	if got := ReportReadyEmbed(onyxiaReport(), fixedFinish).Description; got != "" {
 		t.Fatal(got)
 	}

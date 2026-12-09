@@ -346,28 +346,11 @@ func TestNightLinesFor_FlaggedOrHiddenReportHasNoLines(t *testing.T) {
 	if lines, err := f.svc.NightLinesFor(ctx, f.premium, t30Report, time.Second); err != nil || len(lines) != 0 {
 		t.Fatalf("flagged: %+v %v", lines, err)
 	}
-	if any, err := f.svc.AnyCoachHolder(ctx, t30Report); err != nil || any {
-		t.Fatalf("a flagged report has no coach sentence: %v %v", any, err)
-	}
 	if _, err := f.pool.Exec(ctx, `update reports set flagged = null, visibility = 'private' where id = $1`, t30Report); err != nil {
 		t.Fatal(err)
 	}
 	if lines, err := f.svc.NightLinesFor(ctx, f.premium, t30Report, time.Second); err != nil || len(lines) != 0 {
 		t.Fatalf("a private report the viewer may not view: %+v %v", lines, err)
-	}
-	if any, err := f.svc.AnyCoachHolder(ctx, t30Report); err != nil || any {
-		t.Fatalf("a private report has no coach sentence: %v %v", any, err)
-	}
-}
-
-func TestAnyCoachHolder(t *testing.T) {
-	f := newT31(t)
-	if any, err := f.svc.AnyCoachHolder(context.Background(), t30Report); err != nil || any {
-		t.Fatalf("no rated owner yet: %v %v", any, err)
-	}
-	f.rate(t, f.furyKey, 1, capsNow.Add(-time.Hour))
-	if any, err := f.svc.AnyCoachHolder(context.Background(), t30Report); err != nil || !any {
-		t.Fatalf("every owner holds the coach: %v %v", any, err)
 	}
 }
 

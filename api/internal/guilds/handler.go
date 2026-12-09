@@ -70,8 +70,6 @@ type Service struct {
 	RaidEvents RaidEvents
 	// RaidPings posts a raid's "Ping on Discord" (the bot); nil answers discord_not_connected.
 	RaidPings RaidPinger
-	// CoachHolders tells whether any raider in a log holds log_coach; nil: never.
-	CoachHolders CoachHolders
 	// PublicBaseURL is the site origin the raid posts link to.
 	PublicBaseURL string
 	Log           *slog.Logger
@@ -382,8 +380,3 @@ func (s *Service) releaseClaim(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// CoachHolders answers the report_ready post's coach sentence, which names nobody.
-type CoachHolders interface {
-	// AnyCoachHolder reports whether any raider in the log holds log_coach on an owned character.
-	AnyCoachHolder(ctx context.Context, reportID string) (bool, error)
-}

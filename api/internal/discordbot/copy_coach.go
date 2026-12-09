@@ -14,9 +14,6 @@ var coachCopy = struct {
 	Named string
 	// Pending stands in for a line whose packs were not cached inside the interaction's budget.
 	Pending string
-	// RaidNight is the sentence the report_ready post gains; it names and counts nobody. The
-	// notify package words the post, so notify pins its own copy of this string.
-	RaidNight string
 }{
 	FieldName: copygen.DiscordCoachFieldName,
 	Line:      copygen.DiscordCoachLine,
@@ -24,5 +21,4 @@ var coachCopy = struct {
 	LineAll:   copygen.DiscordCoachLineAll,
 	Named:     copygen.DiscordCoachNamed,
 	Pending:   copygen.DiscordCoachPending,
-	RaidNight: copygen.DiscordCoachRaidNight,
 }
