@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   controlSummary,
+  controlSummaryParts,
   factSegments,
   isClassSlug,
   rowElement,
@@ -47,6 +48,34 @@ describe('controlSummary', () => {
       },
     ] as const;
     expect(controlSummary(groups)).toBe('Beast Mastery · 20-29');
+  });
+});
+
+describe('controlSummaryParts', () => {
+  it("names each group's choice, and carries a faction choice's faction for its crest", () => {
+    const groups = [
+      {
+        label: 'Role',
+        param: 'role',
+        kind: 'segmented',
+        value: 'dps',
+        options: [{ value: 'dps', label: 'Damage' }],
+      },
+      {
+        label: 'Faction',
+        param: 'faction',
+        kind: 'segmented',
+        value: 'horde',
+        options: [
+          { value: 'alliance', label: 'Alliance', faction: 'alliance' },
+          { value: 'horde', label: 'Horde', faction: 'horde' },
+        ],
+      },
+    ] as const;
+    expect(controlSummaryParts(groups)).toEqual([
+      { param: 'role', label: 'Damage', faction: undefined },
+      { param: 'faction', label: 'Horde', faction: 'horde' },
+    ]);
   });
 });
 

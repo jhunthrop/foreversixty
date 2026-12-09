@@ -809,7 +809,8 @@
 /* The current door lies on an oxblood silk bookmark: a lengthwise sheen, a fine weave, stitched hems
    and a 10 px V tail. In the nav it runs from 10 px left of the door to 16 px past the tear
    (--tear, styles/book.css), with a lit crown on the paper's edge, a crease, and the tail lying lower
-   on the desk in the page's shadow. In the phone drawer it stays on the page. */
+   on the desk in the page's shadow. The phone drawer's tear is its own (--tear on the drawer,
+   styles/shell.css), so the same ribbon crosses it. */
 @layer components {
   .side .door[aria-current],
   .side .door[aria-current]:hover {
@@ -861,13 +862,5 @@
       var(--silk);
     clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
     pointer-events: none;
-  }
-  /* The drawer has no tear in its column: the ribbon ends 10 px inside the door. */
-  @media (max-width: 1023px) {
-    .side .door[aria-current]::before {
-      right: 10px;
-      width: auto;
-      background: var(--silk);
-    }
   }
 }

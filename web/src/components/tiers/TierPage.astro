@@ -2,10 +2,10 @@
 // web/src/components/tiers/TierPage.astro
 // The tier list page for one role (directions mock g-tiers, round 5; the rules are
 // 2026-10-09-tier-list.md's). /tiers, /tiers/tank and /tiers/healer render this with a different
-// role. The title band (title, the fight's facts, the role and faction tabs), then a split page:
-// per faction the one Plate holding a compact RankList (S to D on the damage list), and the spec
-// panel in the rail from 1760, stacked above the list below it (the tank row needs the column's
-// full width beside the side nav). Both factions are in the HTML and an inline pre-paint
+// role. The title band (title, the fight's facts, the role tabs and the faction trough at the
+// right), then one column at every width (book spec 4.2, no rail): the spec card above, then per
+// faction the one Plate holding a compact RankList (S to D on the damage list) whose heads stick
+// under the stuck bar. Both factions are in the HTML and an inline pre-paint
 // script picks the one the URL (or the current character) asks for, so there is no island above
 // the fold; the only client work after paint is the faction choice and the spec panel.
 import Base from '../../layouts/Base.astro';
@@ -58,6 +58,8 @@ const groups: ControlGroup[] = [
     kind: 'segmented',
     value: DEFAULT_FACTION,
     defaultValue: DEFAULT_FACTION,
+    trough: true,
+    end: true,
     options: TIER_FACTION_ORDER.map((faction) => ({
       value: faction,
       label: FACTION_LABELS[faction],
@@ -127,7 +129,7 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
     if (faction === 'horde') document.documentElement.setAttribute(attribute, 'horde');
   </script>
   <main id="main" tabindex="-1" class="tier-page" data-testid="tier-page" data-role={role}>
-    <Page layout="split" railFirst splitFrom={1760} testid="tier-body">
+    <Page testid="tier-body">
       <PageHeader
         slot="header"
         title={tiersCopy.title}
@@ -149,21 +151,26 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
           id="tier-bar"
           label={tiersCopy.controlsLabel}
           groups={groups}
-          labelsFrom={1920}
+          labelsFrom={0}
           testid="tier-bar"
         />
         <script is:inline define:vars={{ attribute: FACTION_ATTRIBUTE, param: FACTION_PARAM }}>
           // The bar is server-rendered on Alliance; a Horde page (set before paint above) checks
-          // Horde before the bar is painted, so the selection never flashes.
+          // Horde, and puts its crest and name on the phone line, before the bar is painted, so
+          // neither flashes (lib/ui/control-bar.ts showSummaryChoice, repeated: no imports here).
           if (document.documentElement.getAttribute(attribute) === 'horde') {
             for (const radio of document.querySelectorAll(`[data-param="${param}"] [role="radio"]`)) {
               const on = radio.dataset.value === 'horde';
               radio.setAttribute('aria-checked', String(on));
               radio.tabIndex = on ? 0 : -1;
+              const label = radio.querySelector('.ui-faction-label');
+              const part = document.querySelector(`[data-testid="tier-bar"] [data-summary-part="${param}"]`);
+              if (on && label && part) part.replaceChildren(label.cloneNode(true));
             }
           }
         </script>
       </Fragment>
+      <TierSpecCard path={ROLE_PATHS[role]} />
       {TIER_FACTION_ORDER.map((faction) => {
         const rows = data.lists[faction][role];
         return (
@@ -181,6 +188,7 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
                   grouped={roleHasTiers(role)}
                   compact
                   phoneFigures={isTank ? undefined : 1}
+                  stickyHead
                   label={tiersCopy.listLabel(role, faction)}
                   testid="tier-list"
                 >
@@ -204,7 +212,6 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
           </div>
         );
       })}
-      <TierSpecCard slot="rail" path={ROLE_PATHS[role]} />
     </Page>
   </main>
   <script

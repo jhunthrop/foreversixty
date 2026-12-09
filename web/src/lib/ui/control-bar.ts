@@ -16,6 +16,30 @@ export function stickyTop(): string {
   return STICKY_TOP;
 }
 
+/** The custom property holding a sticky bar's height, so a table head sticks right under it
+ *  (book spec 3.9; ui/rank-list.css reads it, with --bar-h until the bar is measured). */
+export const CONTROL_BAR_HEIGHT = '--control-bar-h';
+
+/** Keeps CONTROL_BAR_HEIGHT on the root at a sticky bar's height (the phone bar grows when open). */
+function trackBarHeight(bar: HTMLElement): void {
+  if (!bar.hasAttribute('data-sticky') || typeof ResizeObserver === 'undefined') return;
+  const root = document.documentElement;
+  new ResizeObserver(() => {
+    root.style.setProperty(CONTROL_BAR_HEIGHT, `${bar.getBoundingClientRect().height}px`);
+  }).observe(bar);
+}
+
+/** A static bar's phone line after a choice: a faction part takes the chosen radio's own
+ *  FactionLabel (crest and name, book spec 3.5); a plain part keeps its server-rendered words. */
+export function showSummaryChoice(bar: HTMLElement, radio: HTMLElement): void {
+  const param = radio.closest<HTMLElement>('[role="radiogroup"][data-param]')?.dataset.param;
+  if (param === undefined) return;
+  const part = bar.querySelector<HTMLElement>(`[data-summary-part="${param}"]`);
+  const label = radio.querySelector('.ui-faction-label');
+  if (part === null || label === null || part.querySelector('.ui-faction-label') === null) return;
+  part.replaceChildren(label.cloneNode(true));
+}
+
 export interface ControlBarChange {
   param: string;
   value: string;
@@ -106,7 +130,9 @@ function onRadioActivate(bar: HTMLElement, radio: HTMLElement, event: Event): vo
   event.preventDefault();
   const group = radio.closest<HTMLElement>('[role="radiogroup"]');
   const change = checkRadio(radio);
-  if (change) applyChange(bar, change, group?.dataset.default);
+  if (change === null) return;
+  showSummaryChoice(bar, radio);
+  applyChange(bar, change, group?.dataset.default);
 }
 
 function onRadioKey(bar: HTMLElement, event: KeyboardEvent): void {
@@ -125,6 +151,7 @@ function onRadioKey(bar: HTMLElement, event: KeyboardEvent): void {
 export function bootControlBar(bar: HTMLElement): void {
   if (bar.dataset.booted === 'true') return;
   bar.dataset.booted = 'true';
+  trackBarHeight(bar);
   bar.addEventListener('click', (event) => {
     const target = event.target as Element | null;
     const toggle = target?.closest<HTMLElement>('[data-control-bar-toggle]');

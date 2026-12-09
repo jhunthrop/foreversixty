@@ -67,6 +67,26 @@
     flex: 0 0 auto;
   }
 }
+/* The trough group (the faction toggle, book spec 3.4): the options sit in a sunk 40 px track,
+   radius 3, so the pair never reads as more tabs; the checked one keeps the tabs' 3 px underline,
+   the hover fill is the shared one above. On a phone the track is the full width, two equal
+   segments. */
+.ui-seg--trough {
+  gap: 0;
+  border-radius: var(--radius-field);
+  background: var(--color-trough);
+  box-shadow: var(--shadow-trough);
+}
+.ui-seg--trough .ui-seg-item {
+  height: 40px;
+  border-radius: var(--radius-field);
+}
+@media (max-width: 767px) {
+  .ui-seg--trough .ui-seg-item {
+    flex: 1 1 0;
+  }
+}
+
 /* The in-row size is a pointer size: below 768 every item keeps the 44 px phone target (§3.4). */
 @media (min-width: 768px) {
   .ui-seg--sm .ui-seg-item {

@@ -433,8 +433,49 @@ describe('ControlBar', () => {
 
   it('carries the phone summary line and its toggle', () => {
     const body = html(ControlBar, { groups, label: 'x' });
-    expect(body).toContain('20-29 · BM');
+    expect(body.replace(/<[^>]+>/g, '')).toContain('20-29 · BM');
     expect(body).toContain('data-control-bar-toggle');
     expect(body).toContain('aria-expanded="false"');
+  });
+
+  const tierGroups = [
+    {
+      label: 'Role',
+      param: 'role',
+      kind: 'segmented' as const,
+      value: 'dps',
+      options: [{ value: 'dps', label: 'Damage', href: '/tiers' }],
+    },
+    {
+      label: 'Faction',
+      param: 'faction',
+      kind: 'segmented' as const,
+      value: 'alliance',
+      trough: true,
+      end: true,
+      options: [
+        { value: 'alliance', label: 'Alliance', faction: 'alliance' as const },
+        { value: 'horde', label: 'Horde', faction: 'horde' as const },
+      ],
+    },
+  ];
+
+  it('draws a faction choice in the phone line with its crest (book spec 3.5)', () => {
+    const body = html(ControlBar, { groups: tierGroups, label: 'x' });
+    const toggle = body.slice(body.indexOf('data-control-bar-toggle'), body.indexOf('ui-cbar-groups'));
+    expect(toggle).toContain('Damage');
+    expect(toggle).toMatch(/data-summary-part="faction"[^>]*>\s*<span class="ui-faction-label[^"]*" data-faction="alliance"/);
+  });
+
+  it('draws a trough group in the trough at the bar end (book spec 3.4)', () => {
+    const body = html(ControlBar, { groups: tierGroups, label: 'x' });
+    expect(body).toMatch(/class="ui-cbar-group[^"]*"[^>]*data-end=""[^>]*>[\s\S]*?class="ui-seg ui-seg--trough[ "]/);
+    expect(body.match(/ui-seg--trough/g)).toHaveLength(1);
+  });
+
+  it('never shows the group captions with labelsFrom 0', () => {
+    expect(html(ControlBar, { groups: tierGroups, label: 'x', labelsFrom: 0 })).toContain(
+      'data-labels-from="0"',
+    );
   });
 });

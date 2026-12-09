@@ -119,13 +119,33 @@ export interface ControlGroup {
   /** The label shows from 1280 on a bar whose labels wait for 1920: a choice its options do not
    *  name by themselves ("Playstyle" over Melee and Weave, where a spec tab names its spec). */
   labelFrom1280?: boolean;
+  /** A segmented group drawn in a trough, the checked option underlined (the faction toggle,
+   *  book spec 3.4), so it never reads as more tabs beside a TabStrip-like group. */
+  trough?: boolean;
+  /** The group sits at the bar's right end from 768 (the faction toggle, book spec 4.2). */
+  end?: boolean;
+}
+
+/** One group's choice on the phone bar's line; a faction choice carries its faction for the crest. */
+export interface ControlSummaryPart {
+  param: string;
+  label: string;
+  faction: Faction | undefined;
+}
+
+/** The phone bar's line as parts: each group's chosen option, in order, the unnamed left out. */
+export function controlSummaryParts(groups: readonly ControlGroup[]): ControlSummaryPart[] {
+  return groups.flatMap((group) => {
+    const option = group.options.find((candidate) => candidate.value === group.value);
+    if (option === undefined || option.label === '') return [];
+    return [{ param: group.param, label: option.label, faction: option.faction }];
+  });
 }
 
 /** The phone bar's one line: each group's chosen label, joined with a middle dot. */
 export function controlSummary(groups: readonly ControlGroup[]): string {
-  return groups
-    .map((group) => group.options.find((option) => option.value === group.value)?.label)
-    .filter((label): label is string => label !== undefined && label !== '')
+  return controlSummaryParts(groups)
+    .map((part) => part.label)
     .join(' · ');
 }
 

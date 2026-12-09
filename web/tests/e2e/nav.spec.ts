@@ -7,6 +7,7 @@
 import type { Page } from '@playwright/test';
 import { GUILD_OVERVIEW_READS, apiUnreachable, expect, test } from './support/test';
 import { gotoHydrated } from './support/hydrated';
+import { openPhoneNav } from './support/shell';
 import { OBNOXIOUS, armoryPointer, signInWith, signedOut, storePointer } from './support/selector';
 import { guildHref } from '../../src/lib/characters';
 import { NAV_SECTIONS } from '../../src/lib/nav';
@@ -284,5 +285,22 @@ test.describe('the paper nav', () => {
     await page.goto('/guides');
     await expect(page.getByTestId('nav-guild')).toHaveCount(0);
     await expect(page.getByTestId('nav-support')).toHaveCount(0);
+  });
+});
+
+test.describe('the phone drawer', () => {
+  test.skip(() => test.info().project.name !== 'mobile', 'phone layout only');
+
+  test('the current door\'s ribbon tail crosses the torn edge onto the desk (spec 2.8, 2.9)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/guides');
+    await openPhoneNav(page);
+    await expect(door(page, 'Guides')).toHaveAttribute('aria-current', 'page');
+    // The drawer's tear runs down min(86vw, 360px); the tail ends 16 px past it, unclipped.
+    const tear = Math.min(390 * 0.86, 360);
+    // The drawer slides in; measure once it rests.
+    await expect.poll(() => ribbonRight(page, 'Guides')).toBeCloseTo(tear + RIBBON_TAIL_PX, 0);
+    const side = await sideNav(page).evaluate((el) => el.getBoundingClientRect().right);
+    expect(side).toBeGreaterThanOrEqual(tear + RIBBON_TAIL_PX);
   });
 });

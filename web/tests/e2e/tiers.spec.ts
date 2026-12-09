@@ -471,6 +471,81 @@ test('Tier list is a door of its own and current, not Logs', async ({ page }) =>
   await expect(nav.locator('a[aria-current="page"]')).toHaveCount(1);
 });
 
+// Phase 0 gate (book spec 3.2, 3.4, 3.9, 4.2): one column with the spec card above the list at
+// every width, one bar with no captions, the faction trough at its right, and a head that sticks.
+const TROUGH = 'rgb(17, 10, 5)';
+const HERE_UNDERLINE = 'rgb(224, 83, 60) 0px -3px 0px 0px inset';
+
+for (const width of [1440, 1920, 2000]) {
+  test(`at ${width} the spec card sits above the list in one centred column, no rail`, async ({ page }) => {
+    test.skip(test.info().project.name !== 'desktop', 'desktop layout only');
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/tiers');
+    const body = page.getByTestId('tier-body');
+    await expect(body.locator('.ui-page-rail')).toHaveCount(0);
+    const card = (await page.getByTestId('tier-card').boundingBox())!;
+    const list = (await activePanel(page).getByTestId('tier-plate').boundingBox())!;
+    expect(card.y + card.height).toBeLessThanOrEqual(list.y);
+    // The list takes the column's full width, and the column is centred in the page beside the nav.
+    const column = (await body.boundingBox())!;
+    const inset = await body.evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft));
+    expect(Math.abs(list.width - (column.width - 2 * inset))).toBeLessThanOrEqual(1);
+    const shell = (await page.locator('.shell-page').boundingBox())!;
+    const left = column.x - shell.x;
+    const right = shell.x + shell.width - (column.x + column.width);
+    expect(Math.abs(left - right)).toBeLessThanOrEqual(2);
+  });
+}
+
+for (const width of [1024, 1440, 1920, 2000]) {
+  test(`at ${width} the bar has no captions and the faction trough sits at its right`, async ({ page }) => {
+    test.skip(test.info().project.name !== 'desktop', 'desktop layout only');
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/tiers');
+    const bar = page.getByTestId('tier-bar');
+    for (const label of await bar.locator('.ui-cbar-label').all()) await expect(label).toBeHidden();
+    const trough = bar.getByTestId('control-faction');
+    await expect(trough).toHaveCSS('background-color', TROUGH);
+    await expect(trough).toHaveCSS('border-top-left-radius', '3px');
+    expect((await trough.boundingBox())!.height).toBeCloseTo(40, 0);
+    const rule = (await bar.getByTestId('rule-ornament').boundingBox())!;
+    const box = (await trough.boundingBox())!;
+    expect(Math.abs(box.x + box.width - (rule.x + rule.width))).toBeLessThanOrEqual(1);
+    const roles = (await bar.getByTestId('control-role').boundingBox())!;
+    expect(box.x).toBeGreaterThan(roles.x + roles.width + 40);
+    await expect(bar.getByTestId('control-faction-alliance')).toHaveCSS('box-shadow', HERE_UNDERLINE);
+    await expect(bar.getByTestId('control-faction-horde')).toHaveCSS('box-shadow', 'none');
+    await expect(bar.getByTestId('control-faction-horde')).toHaveCSS('color', 'rgb(207, 197, 182)');
+  });
+}
+
+for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
+  test(`at ${viewport.width}, scrolled, the head row sticks under the bar and the diamond stays in it`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/tiers');
+    await expect(page.getByTestId('tier-bar')).toHaveAttribute('data-booted', 'true');
+    await page.mouse.move(viewport.width / 2, viewport.height / 2);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+    const bar = page.getByTestId('tier-bar');
+    const head = activePanel(page).locator('.ui-rank-heads');
+    await expect
+      .poll(async () => {
+        const barBox = (await bar.boundingBox())!;
+        const headBox = (await head.boundingBox())!;
+        return Math.round(headBox.y - (barBox.y + barBox.height));
+      })
+      .toBe(0);
+    await expect(head).toBeInViewport();
+    // The diamond's half diagonal (6 px square turned 45 degrees) stays above the bar's foot.
+    const rule = (await bar.getByTestId('rule-ornament').boundingBox())!;
+    const barBox = (await bar.boundingBox())!;
+    expect(rule.y + rule.height / 2 + (6 * Math.SQRT2) / 2).toBeLessThanOrEqual(barBox.y + barBox.height);
+  });
+}
+
 test('the BiS index links to the tier list', async ({ page }) => {
   await page.goto('/bis');
   await expect(page.getByTestId('bis-index-tier-link')).toHaveAttribute('href', '/tiers');
@@ -499,6 +574,34 @@ test.describe('phone', () => {
       }
     });
   }
+
+  for (const width of [390, 360]) {
+    test(`at ${width} the bar's line names the faction with its crest, and follows the choice`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/tiers');
+      const line = page.getByTestId('tier-bar').locator('[data-control-bar-toggle] > span').first();
+      await expect(line).toHaveText('Damage · Alliance');
+      const part = line.locator('[data-summary-part="faction"] .ui-faction-label');
+      await expect(part).toHaveAttribute('data-faction', 'alliance');
+      await expect(part.locator('img')).toBeVisible();
+      await openBar(page);
+      for (const label of await page.getByTestId('tier-bar').locator('.ui-cbar-label').all()) {
+        await expect(label).toBeHidden();
+      }
+      await page.getByTestId('control-faction-horde').click();
+      await expect(line).toHaveText('Damage · Horde');
+      await expect(part).toHaveAttribute('data-faction', 'horde');
+    });
+  }
+
+  test('a Horde page opens with the Horde crest on the bar line', async ({ page }) => {
+    await page.goto('/tiers?faction=horde');
+    const part = page.getByTestId('tier-bar').locator('[data-summary-part="faction"] .ui-faction-label');
+    await expect(part).toHaveAttribute('data-faction', 'horde');
+    await expect(part).toHaveCount(1);
+  });
 
   test('tank rows keep health, threat and vs #1 on their own line, labelled', async ({ page }) => {
     await page.goto('/tiers/tank');

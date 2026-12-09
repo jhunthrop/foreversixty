@@ -18,6 +18,7 @@
     grouped = false,
     compact = false,
     phoneFigures,
+    stickyHead = false,
     label,
     testid,
     children,
@@ -39,6 +40,8 @@
      *  line, so a row stays two lines (the log rankings' percentile under the DPS). Left out, a
      *  phone row shows every extra figure on its own line, as before. */
     phoneFigures?: 1 | 2;
+    /** The heads stick under the stuck control bar (book spec 3.9): a list taller than a screen. */
+    stickyHead?: boolean;
     /** The list's accessible name. */
     label?: string;
     testid?: string;
@@ -52,6 +55,7 @@
   data-compact={compact ? 'true' : undefined}
   data-phone-figures={compact && phoneFigures !== undefined ? phoneFigures : undefined}
   data-leads={leads ? undefined : 'none'}
+  data-sticky-head={stickyHead ? 'true' : undefined}
   style={rankListStyle({ figures, links, figureWidth })}
   data-testid={testid}
 >

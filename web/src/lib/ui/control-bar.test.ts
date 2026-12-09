@@ -1,6 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CONTROL_BAR_EVENT, bootControlBar, paramValue, radioKeyTarget, stickyTop, withParam } from './control-bar';
+import {
+  CONTROL_BAR_EVENT,
+  CONTROL_BAR_HEIGHT,
+  bootControlBar,
+  paramValue,
+  radioKeyTarget,
+  showSummaryChoice,
+  stickyTop,
+  withParam,
+} from './control-bar';
 
 describe('withParam', () => {
   it('sets, replaces and drops a parameter, keeping the others', () => {
@@ -98,6 +107,80 @@ describe('bootControlBar', () => {
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
     link.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(false);
+  });
+});
+
+describe('the phone line follows a faction choice', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+    window.history.replaceState(null, '', '/');
+  });
+
+  const label = (faction: string) =>
+    `<span class="ui-faction-label" data-faction="${faction}"><img alt=""><span>${faction}</span></span>`;
+
+  function bar(): HTMLElement {
+    document.body.innerHTML = `
+      <div data-control-bar>
+        <button data-control-bar-toggle aria-expanded="false"><span>
+          <span data-summary-part="role">Damage</span> · <span data-summary-part="faction">${label('alliance')}</span>
+        </span></button>
+        <div role="radiogroup" data-param="faction" data-default="alliance">
+          <a role="radio" href="?faction=alliance" data-value="alliance" aria-checked="true">${label('alliance')}</a>
+          <a role="radio" href="?faction=horde" data-value="horde" aria-checked="false">${label('horde')}</a>
+        </div>
+      </div>`;
+    return document.querySelector<HTMLElement>('[data-control-bar]')!;
+  }
+
+  it('copies the chosen faction label, crest and name, into the line', () => {
+    const element = bar();
+    bootControlBar(element);
+    element.querySelector<HTMLElement>('[data-value="horde"]')!.click();
+    const part = element.querySelector('[data-summary-part="faction"]')!;
+    expect(part.querySelectorAll('.ui-faction-label')).toHaveLength(1);
+    expect(part.querySelector('.ui-faction-label')!.getAttribute('data-faction')).toBe('horde');
+    expect(part.querySelector('img')).not.toBeNull();
+  });
+
+  it('leaves a part with no faction label alone', () => {
+    const element = bar();
+    showSummaryChoice(element, element.querySelector<HTMLElement>('[data-value="horde"]')!);
+    expect(element.querySelector('[data-summary-part="role"]')!.textContent).toBe('Damage');
+  });
+});
+
+describe('the stuck bar height', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+    document.documentElement.style.removeProperty(CONTROL_BAR_HEIGHT);
+    vi.unstubAllGlobals();
+  });
+
+  it('publishes a sticky bar height for what sticks under it (book spec 3.9)', () => {
+    let observed: ResizeObserverCallback | undefined;
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          observed = callback;
+        }
+        observe(): void {}
+        disconnect(): void {}
+      },
+    );
+    document.body.innerHTML = '<div data-control-bar data-sticky></div>';
+    const element = document.querySelector<HTMLElement>('[data-control-bar]')!;
+    element.getBoundingClientRect = () => ({ height: 63.5 }) as DOMRect;
+    bootControlBar(element);
+    observed!([], {} as ResizeObserver);
+    expect(document.documentElement.style.getPropertyValue(CONTROL_BAR_HEIGHT)).toBe('63.5px');
+  });
+
+  it('publishes nothing for a bar that does not stick', () => {
+    document.body.innerHTML = '<div data-control-bar></div>';
+    bootControlBar(document.querySelector<HTMLElement>('[data-control-bar]')!);
+    expect(document.documentElement.style.getPropertyValue(CONTROL_BAR_HEIGHT)).toBe('');
   });
 });
 

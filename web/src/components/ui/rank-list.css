@@ -72,6 +72,15 @@
 .ui-rank-heads > [data-align='end'] {
   text-align: right;
 }
+/* A list taller than a screen keeps its heads under the stuck control bar (book spec 3.9): the bar's
+   measured height (lib/ui/control-bar.ts) below the top bar and the gutter, on the pad's own
+   opaque ground so no row shows through. */
+.ui-rank-list[data-sticky-head='true'] > .ui-rank-heads {
+  position: sticky;
+  top: calc(var(--top-h) + var(--tear-gutter) + var(--control-bar-h, var(--bar-h)));
+  z-index: 2;
+  background: var(--color-raised);
+}
 
 /* RankGroup: the letter column, its 3 px metal edge and 7% metal tint (ui/tier-plate.css) */
 .ui-rank-group {
@@ -428,7 +437,7 @@
 
 /* Compact (round 5, the tier list beside its rail; directions mock g-tiers): the name takes the
    room and the bar holds at 160 at most (the mock's); a three-figure tank row still needs about
-   780 px, so the tier page stacks its rail above the list below 1760 (Page splitFrom); 49 px rows
+   780 px, so the tier page holds its spec card above the list at every width; 49 px rows
    (56 on a phone); a letter column at every width (44 px, 64 px from 1280) with the tier plate
    alone. Below 768 the bar goes: rank, crest, name, and the figure over its gap. */
 .ui-rank-list[data-compact='true'] {

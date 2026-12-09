@@ -739,20 +739,23 @@
       overflow: hidden;
     }
     /* The drawer (book spec 3.1 Phone): the same nav as the torn page from the left, full height,
-       min(86vw, 360px) of paper whose right edge is the static tear. The box runs half a tear
-       past the page so the strip's desk side lies over the scrim; the paper stops in the content
-       box, the tear sits on the box's right edge. */
+       min(86vw, 360px) of paper whose right edge is the static tear, its centre line at
+       --drawer-w. The box runs --ribbon-reach past that line, over the scrim, so the current
+       door's ribbon tail crosses the tear onto the desk as in the nav (spec 2.8, 2.9; a scroll box
+       clips both axes); the paper stops in the content box, at the tear's left edge. */
     .side {
       --drawer-w: min(86vw, 360px);
+      --tear: var(--drawer-w);
       position: fixed;
       inset: 0 auto 0 0;
       z-index: 50;
-      width: calc(var(--drawer-w) + var(--tear-w) / 2);
+      width: calc(var(--drawer-w) + var(--ribbon-reach));
       height: 100dvh;
       margin-right: 0;
-      padding-right: var(--tear-w);
+      padding-right: calc(var(--ribbon-reach) + var(--tear-w) / 2);
       background:
-        url(/art/book/tear-v.svg) right 0 top 0 / var(--tear-w) 2048px repeat-y border-box border-box,
+        url(/art/book/tear-v.svg) right calc(var(--ribbon-reach) - var(--tear-w) / 2) top 0 / var(--tear-w)
+          2048px repeat-y border-box border-box,
         var(--paper-tile) 0 0 / var(--paper-tile-size) var(--paper-tile-size) content-box content-box,
         linear-gradient(var(--color-paper), var(--color-paper)) content-box content-box;
       filter: var(--paper-shade);

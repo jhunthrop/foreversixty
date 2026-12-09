@@ -66,6 +66,17 @@ describe('RankList', () => {
     expect(body).toMatch(/<ol class="ui-rank-body" aria-label="DPS tier list"><li>row<\/li><\/ol>/);
   });
 
+  it('sticks its heads under the stuck control bar only when asked (book spec 3.9)', () => {
+    const heads = [{ label: 'DPS', align: 'end' as const }];
+    const sticky = html(RankList, { heads, stickyHead: true, children: text('<li>r</li>') });
+    expect(sticky).toContain('data-sticky-head="true"');
+    expect(html(RankList, { heads, children: text('<li>r</li>') })).not.toContain('data-sticky-head');
+    const css = readFileSync(new URL('./rank-list.css', import.meta.url), 'utf8');
+    expect(css).toMatch(
+      /\[data-sticky-head='true'\] > \.ui-rank-heads \{[^}]*position: sticky;[^}]*top: calc\(var\(--top-h\) \+ var\(--tear-gutter\) \+ var\(--control-bar-h, var\(--bar-h\)\)\)/,
+    );
+  });
+
   it('draws no heads when it has none', () => {
     expect(html(RankList, { children: text('<li>r</li>') })).not.toContain('ui-rank-heads');
   });

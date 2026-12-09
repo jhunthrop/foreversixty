@@ -94,7 +94,7 @@ test.describe('the desk head', () => {
       await page.setViewportSize({ width, height: 900 });
       await openTiersState(page, 'dps');
       const rule = (await page.getByTestId('rule-ornament').first().boundingBox())!;
-      const panel = (await page.locator('main .ui-surface').first().boundingBox())!;
+      const panel = (await page.locator('main .ui-surface:visible').first().boundingBox())!;
       expect(Math.abs(rule.x - panel.x)).toBeLessThanOrEqual(1);
       expect(Math.abs(rule.x + rule.width - (panel.x + panel.width))).toBeLessThanOrEqual(1);
     });

@@ -1,8 +1,10 @@
 <!-- web/src/components/ui/ControlBar.svelte -->
 <!-- The one control bar (web layout spec 2026-11-05 §3.4): a full-bleed 56 px row, sticky under the
      header, hairlines above and below, content in the page column. Left to right: segmented groups,
-     then selects, then the `end` content. Group labels show from 1280 (or 1920, `labelsFrom`). Below 768 it is one 48 px line,
-     the choices in words and "Change", that expands the controls in place, stacked and full width,
+     then selects, then the `end` content; a group marked `end` sits at the right, and a `trough`
+     group is drawn in a trough (the faction toggle). Group labels show from 1280 (or 1920, or never,
+     `labelsFrom`). Below 768 it is one 48 px line, the choices in words (a faction with its crest)
+     and "Change", that expands the controls in place, stacked and full width,
      and collapses on a choice. A segmented group is a radio group of links (`?param=value`, or the
      option's own href for a path choice such as the spec), so it works before any script; the URL
      is the truth (lib/ui/control-bar.ts). Static pages use ControlBar.astro, which boots it; an
@@ -15,7 +17,7 @@
   import type { Snippet } from 'svelte';
   import { REGION } from '../../lib/ui/regions';
   import { checkRadio, stickyTop } from '../../lib/ui/control-bar';
-  import { controlSummary, type ControlGroup, type ControlOption } from '../../lib/ui/primitives';
+  import { controlSummaryParts, type ControlGroup, type ControlOption } from '../../lib/ui/primitives';
   import FactionLabel from './FactionLabel.svelte';
   import Icon from './Icon.svelte';
   import { ICON_CHEVRON_DOWN } from '../../lib/ui/ui-icons';
@@ -62,8 +64,9 @@
     /** The phone toggle's word, "Change" by default; a bar that is mostly a jump menu says so. */
     toggleLabel?: string;
     /** The width the group labels show from: 1280 by default; 1920 for a bar whose choices name
-     *  themselves and need the room to stay on one row (the BiS bar). */
-    labelsFrom?: 1280 | 1920;
+     *  themselves and need the room to stay on one row (the BiS bar); 0 for never, on a bar whose
+     *  every choice names itself (the tier list's roles and factions). */
+    labelsFrom?: 1280 | 1920 | 0;
     /** Server-rendered for ControlBar.astro: its script wires the radios and selects. */
     staticField?: boolean;
     onchange?: (param: string, value: string) => void;
@@ -72,7 +75,7 @@
   } = $props();
 
   let open = $state(false);
-  const line = $derived(summary ?? controlSummary(groups));
+  const parts = $derived(summary === undefined ? controlSummaryParts(groups) : []);
 
   function href(group: ControlGroup, option: ControlOption): string {
     return option.href ?? `?${new URLSearchParams({ [group.param]: option.value }).toString()}`;
@@ -96,6 +99,7 @@
   data-open={open ? '' : undefined}
   data-inline={inline ? '' : undefined}
   data-labels-from={labelsFrom}
+  data-sticky={sticky ? '' : undefined}
   role="group"
   aria-label={label}
   data-testid={testid}
@@ -111,7 +115,12 @@
       data-control-bar-toggle
       onclick={staticField ? undefined : () => (open = !open)}
     >
-      <span class="min-w-0 truncate">{line}</span>
+      <span class="min-w-0 truncate"
+        >{#if summary !== undefined}{summary}{:else}{#each parts as part, index (part.param)}{#if index > 0}{' · '}{/if}<span
+              data-summary-part={part.param}
+              >{#if part.faction !== undefined}<FactionLabel faction={part.faction} size={18} gap={5} />{:else}{part.label}{/if}</span
+            >{/each}{/if}</span
+      >
       <span class="text-gold ml-auto flex items-center gap-1 text-[13px]"
         >{toggleLabel} <Icon icon={ICON_CHEVRON_DOWN} size={14} /></span
       >
@@ -128,13 +137,14 @@
           class="ui-cbar-group"
           data-kind={group.kind}
           data-label-1280={group.labelFrom1280 ? '' : undefined}
+          data-end={group.end ? '' : undefined}
         >
           <span class="ui-cbar-label text-label text-muted font-semibold" id={`${id}-${group.param}-label`}
             >{group.label}</span
           >
           {#if group.kind === 'segmented'}
             <div
-              class={['ui-seg', group.compact && 'ui-seg--compact']}
+              class={['ui-seg', group.compact && 'ui-seg--compact', group.trough && 'ui-seg--trough']}
               role="radiogroup"
               aria-labelledby={`${id}-${group.param}-label`}
               data-param={group.param}
@@ -211,7 +221,7 @@
     </div>
     {#if action}<div class="ui-cbar-action">{@render action()}</div>{/if}
   </div>
-  <div class="page-column" aria-hidden="true">
+  <div class="page-column ui-cbar-rule" aria-hidden="true">
     <div class="ui-rule-ornament" data-testid="rule-ornament"></div>
   </div>
 </div>
@@ -227,6 +237,25 @@
   }
   .ui-cbar--sticky {
     position: sticky;
+  }
+  /* The rule's diamond (half its 8.5 px diagonal past the groove) stays inside the bar's box, so a
+     stuck bar never draws over the rows under it. On a phone it sits 18 px under the line. */
+  .ui-cbar-rule {
+    padding-bottom: 5px;
+  }
+  @media (max-width: 767px) {
+    .ui-cbar-rule {
+      padding-top: 9px;
+    }
+  }
+  /* A faction choice on the phone line keeps the line's ink and sits on its baseline. */
+  .ui-cbar-toggle :global(.ui-faction-label) {
+    color: inherit;
+    vertical-align: middle;
+  }
+  /* labelsFrom 0: the choices name themselves; the caption stays only as the radiogroup's name. */
+  .ui-cbar[data-labels-from='0'] .ui-cbar-label {
+    display: none;
   }
   /* The phone inset only: from 768 .page-column's own gutter puts the bar on the content edge. */
   @media (max-width: 767px) {
@@ -347,6 +376,9 @@
        the group before it. */
     .ui-cbar[data-labels-from='1920'] .ui-cbar-groups {
       column-gap: 12px;
+    }
+    .ui-cbar-group[data-end] {
+      margin-left: auto;
     }
     .ui-cbar-select[data-fixed-width='true'] {
       width: var(--cbar-field-w);
