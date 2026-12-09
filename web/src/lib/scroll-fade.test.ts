@@ -1,7 +1,7 @@
 // web/src/lib/scroll-fade.test.ts
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { revealInStrip, updateScrollFade } from './scroll-fade';
+import { revealInStrip, scrolledEdge, updateScrollFade } from './scroll-fade';
 
 function rect(left: number, right: number): DOMRect {
   return {
@@ -73,5 +73,24 @@ describe('revealInStrip', () => {
 
   it('leaves a tab that is already in the strip where it is', () => {
     expect(tabAt([0, 100], [10, 60], 5)).toBe(5);
+  });
+});
+
+describe('scrolledEdge (book spec 3.9)', () => {
+  it('marks a table scrolled off its start, and ready once it listens', () => {
+    const table = document.createElement('div');
+    const action = scrolledEdge(table);
+    expect(table.dataset.scrollReady).toBe('true');
+    expect(table.classList.contains('is-scrolled')).toBe(false);
+    table.scrollLeft = 200;
+    table.dispatchEvent(new Event('scroll'));
+    expect(table.classList.contains('is-scrolled')).toBe(true);
+    action.destroy();
+  });
+
+  it('does nothing on a table that is not wide', () => {
+    const table = document.createElement('div');
+    scrolledEdge(table, false);
+    expect(table.dataset.scrollReady).toBeUndefined();
   });
 });

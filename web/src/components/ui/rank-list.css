@@ -2,6 +2,9 @@
    The ranked list's one grid (tiers spec 2026-11-06 §4.4): RankList sets the columns, ColumnHeads
    and every RankRow lay out on them, RankGroup adds the letter column. Global, because the four
    primitives are separate components that must share one template.
+   The book's rows (book spec 2.9, 3.0, 3.5): a groove rule with its highlight, a quiet even-row
+   tone, a hover in --color-row-hover with a 3 px edge in the row's class colour (--row-class), an
+   inset focus ring on the row, the own row's tint and oxblood edge, the engraved bar trough.
    The desktop row and the letter column start at 1280: a three-figure list (the tanks) needs about
    1,140 px of row and the grouped DPS list about 1,100, more than a 1024 or 1100 column holds. */
 
@@ -57,9 +60,11 @@
   align-items: end;
   min-height: 40px;
   padding: 12px 16px 10px calc(16px + var(--rl-group-w));
-  border-bottom: 1px solid var(--color-line-soft);
+  border-bottom: 1px solid var(--color-groove);
 }
 .ui-rank-heads > span {
+  font: 600 12px/16px var(--font-body);
+  color: var(--color-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -68,18 +73,20 @@
   text-align: right;
 }
 
-/* RankGroup: the letter column, the tier rail at the list's x 0 */
+/* RankGroup: the letter column, its 3 px metal edge and 7% metal tint (ui/tier-plate.css) */
 .ui-rank-group {
   display: grid;
   grid-template-columns: var(--rl-group-w) minmax(0, 1fr);
-  border-top: 1px solid var(--color-line);
+  border-top: 2px solid var(--color-groove);
+  box-shadow: inset 0 1px 0 var(--color-groove-hi);
 }
 .ui-rank-group:first-child {
   border-top: 0;
+  box-shadow: none;
 }
 .ui-rank-group-head {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
     'letter band'
     'letter count';
@@ -87,13 +94,11 @@
   align-items: center;
   column-gap: 10px;
   padding: 10px 12px 10px 14px;
-  border-left: 3px solid var(--rg-tone);
-  border-right: 1px solid var(--color-line-soft);
+  border-left: 3px solid var(--metal);
+  background: color-mix(in srgb, var(--metal) 7%, transparent);
 }
 .ui-rg-letter {
   grid-area: letter;
-  font: 700 32px/36px var(--font-body);
-  color: var(--rg-tone);
 }
 .ui-rg-band {
   grid-area: band;
@@ -118,34 +123,52 @@
   border-bottom: 1px solid var(--color-line-soft);
   transition: background-color 120ms ease-out;
 }
+/* The rule's pressed highlight, under the groove (a pseudo, so the row's box-shadow is its state). */
+.ui-rank-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--color-row-rule-hi);
+  pointer-events: none;
+}
 .ui-rank-row:last-child {
   border-bottom: 0;
 }
-/* The row's slice of the rail: at the list's x 0, over the letter rail when grouped. */
-.ui-rank-row::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(-1 * var(--rl-group-w));
-  width: 3px;
-  background: transparent;
-  z-index: 1;
+.ui-rank-row:last-child::after {
+  content: none;
+}
+.ui-rank-row:nth-child(even):not([aria-current='true']) {
+  background: var(--color-row-even);
 }
 .ui-rank-row:hover {
-  background: var(--color-hover);
+  cursor: pointer;
+  background: var(--color-row-hover);
+  box-shadow: inset 3px 0 0 var(--row-class);
 }
-.ui-rank-row:hover::before {
-  background: var(--rr-tone);
+.ui-rank-row:active {
+  background: var(--color-pressed);
 }
-.ui-rank-row:hover .ui-meter > i {
-  filter: brightness(1.18);
+/* Focus: the ring on the row, drawn inside it; the name link inside takes none of its own. */
+.ui-rank-row:has(.ui-rr-link:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: 2px;
 }
+/* The player's own row: the you tint and the oxblood edge with its here line. */
 .ui-rank-row[aria-current='true'] {
-  background: var(--color-selected);
+  background: var(--color-you-tint);
+  box-shadow: var(--shadow-selected-bar);
 }
-.ui-rank-row[aria-current='true']::before {
-  background: var(--color-selected-mark);
+.ui-rank-row[aria-current='true']:hover {
+  box-shadow: var(--shadow-selected-bar), var(--shadow-own-row-hover);
+}
+/* A marked or addressed row: the here edge only. */
+.ui-rank-row[data-marked='true'] {
+  background: var(--color-you-tint);
+  box-shadow: inset 3px 0 0 var(--color-here);
 }
 .ui-rr-rank {
   text-align: right;
@@ -172,8 +195,8 @@
   gap: 8px;
 }
 .ui-rr-link {
-  font: 700 16px/20px var(--font-body);
-  color: var(--rr-tone);
+  font: 600 15px/20px var(--font-body);
+  color: var(--row-class);
   border-radius: 3px;
 }
 .ui-rr-link:hover {
@@ -197,6 +220,19 @@
   gap: 4px;
   min-width: 0;
 }
+/* The bar: an engraved trough, the class colour at 66% with a top highlight and a clear end cap. */
+.ui-rr-bar .ui-meter {
+  height: 10px;
+  border-radius: 2px;
+  background: var(--color-trough);
+  box-shadow: var(--shadow-trough);
+}
+.ui-rr-bar .ui-meter > i {
+  border-radius: 1px;
+  box-shadow:
+    var(--shadow-bar-fill),
+    inset -2px 0 0 color-mix(in srgb, var(--row-class) 85%, var(--color-strong));
+}
 .ui-rr-tie {
   font: 700 12px/16px var(--font-body);
   color: var(--color-strong);
@@ -206,9 +242,9 @@
 }
 .ui-rr-fig {
   text-align: right;
-  font: 700 16px/20px var(--font-body);
+  font: 600 15px/20px var(--font-body);
   font-variant-numeric: tabular-nums;
-  color: var(--color-strong);
+  color: var(--color-figure);
   white-space: nowrap;
 }
 .ui-rr-fig small {
@@ -225,9 +261,9 @@
 }
 .ui-rr-gap {
   text-align: right;
-  font: 600 15px/20px var(--font-body);
+  font: 400 15px/20px var(--font-body);
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
+  color: var(--color-gap);
   white-space: nowrap;
 }
 .ui-rr-gap[data-leader='true'] {
@@ -257,7 +293,9 @@
 .ui-rr-links a:active {
   background: var(--color-pressed);
 }
-.ui-rr-link:focus-visible,
+.ui-rr-link:focus-visible {
+  outline: 0;
+}
 .ui-rr-fig-link:focus-visible,
 .ui-rr-links a:focus-visible {
   outline: 2px solid var(--color-gold);
@@ -301,15 +339,10 @@
   }
   .ui-rank-group-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 12px;
     padding: 8px 14px 8px 12px;
-    border-right: 0;
     border-bottom: 1px solid var(--color-line-soft);
-  }
-  .ui-rg-letter {
-    font-size: 22px;
-    line-height: 24px;
   }
   .ui-rg-count {
     margin-left: auto;
@@ -379,6 +412,13 @@
   }
 }
 
+/* A phone drops the bar: the figure and the gap carry the row (book spec 3.5). */
+@media (max-width: 767px) {
+  .ui-rr-bar {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ui-rank-row,
   .ui-rr-links a {
@@ -388,8 +428,9 @@
 
 /* Compact (round 5, the tier list beside its rail; directions mock g-tiers): the name takes the
    room and the bar holds at 160 at most (the mock's); a three-figure tank row still needs about
-   780 px, so the tier page stacks its rail above the list below 1760 (Page splitFrom); 48 px rows; a letter column at every width (44 px, 64 px from 1280) with the letter alone in the title face, and the accent
-   tint on the selected row. Below 768 the bar and the gap go: rank, crest, name and the figure. */
+   780 px, so the tier page stacks its rail above the list below 1760 (Page splitFrom); 49 px rows
+   (56 on a phone); a letter column at every width (44 px, 64 px from 1280) with the tier plate
+   alone. Below 768 the bar goes: rank, crest, name, and the figure over its gap. */
 .ui-rank-list[data-compact='true'] {
   /* every row is its own grid, so the tracks are fixed: 170 holds the longest tank name on a line */
   --rl-name: minmax(170px, 1fr);
@@ -417,16 +458,10 @@
   display: block;
   padding: 10px 0 0;
   text-align: center;
-  border-left: 0;
-  border-right: 1px solid var(--color-line-soft);
   border-bottom: 0;
 }
-.ui-rank-list[data-compact='true'] .ui-rg-letter {
-  font: 400 40px/44px var(--font-title);
-  color: var(--color-cream);
-}
 .ui-rank-list[data-compact='true'] .ui-rank-row {
-  min-height: 48px;
+  min-height: 49px;
   padding-block: 6px;
 }
 /* A compact list keeps the one-line row and its heads from 1024 (it has the column's full width
@@ -473,10 +508,6 @@
   .ui-rank-list[data-compact='true'] .ui-rank-heads > span:not(:nth-child(5)) {
     display: none;
   }
-  .ui-rank-list[data-compact='true'] .ui-rg-letter {
-    font-size: 30px;
-    line-height: 36px;
-  }
   .ui-rank-list[data-compact='true'] .ui-rank-row.ui-rank-cols {
     padding: 8px 14px;
   }
@@ -488,6 +519,7 @@
       '. . extra extra';
     grid-template-columns: 22px 30px minmax(0, 1fr) auto;
     column-gap: 8px;
+    min-height: 56px;
     padding: 6px 10px 6px 8px;
   }
   /* The crest at 30 and the name at 15 px, so a full spec name holds one line at 390. */

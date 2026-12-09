@@ -4,11 +4,13 @@
 // the one that matches the visitor's selected character, so the text is written once, here, and
 // tested. The apps' tiers file reads the same views (lib/app-data/tiers-file.ts).
 import { classSlugFromName } from '../report/tree-sizes';
-import type { BisRole } from '../bis/types';
+import type { BisRole, Faction } from '../bis/types';
 import { bisBandPath } from '../bis/band-path';
 import { MAX_BAND, MIN_BAND } from '../bis/band-levels';
 import { ROLE_LABELS, ROLE_PATHS, formatMetric, specFullName, tiersCopy } from './tier-copy';
-import type { TierRow } from './tier-list';
+import { roleHasTiers, type TierRow } from './tier-list';
+import { TIER_BANDS } from './tier-rules';
+import { heroView, type HeroTier, type HeroView } from './hero-view';
 import { ordinal } from '../format/number';
 
 /** What the page needs to answer for one spec. Every field is final text or a path. */
@@ -96,4 +98,43 @@ export function tierSpecViews(lists: Record<BisRole, readonly TierRow[]>): TierS
     }
   }
   return views;
+}
+
+/** The tier lines of a list in its own figure: each letter's floor is where the next letter's
+ *  band starts (S runs down to 5% behind the top); the last letter has none. */
+function heroTiers(role: BisRole, top: TierRow): HeroTier[] {
+  if (!roleHasTiers(role)) return [];
+  return TIER_BANDS.map((band, index) => {
+    const next = TIER_BANDS[index + 1];
+    return { letter: band.letter, minDps: next === undefined ? 0 : top.metric * (1 - next.from / 100) };
+  });
+}
+
+function heroOf(row: TierRow, rows: readonly TierRow[], top: TierRow, faction: Faction): HeroView {
+  return heroView({
+    spec: { classSlug: row.classSlug, name: specFullName(row) },
+    rank: row.rank,
+    of: rows.length,
+    faction,
+    dps: row.metric,
+    leader: { spec: { classSlug: top.classSlug, name: specFullName(top) }, dps: top.metric },
+    tiers: heroTiers(row.role, top),
+    unit: tiersCopy.units[row.role],
+    format: (value) => formatMetric(row.role, value),
+  });
+}
+
+/** The hero card's view per spec of one faction's lists (book spec 3.5), keyed as the spec views. */
+export function tierHeroViews(
+  lists: Record<BisRole, readonly TierRow[]>,
+  faction: Faction,
+): Record<string, HeroView> {
+  const heroes: Record<string, HeroView> = {};
+  for (const rows of Object.values(lists)) {
+    const top = rows[0];
+    if (top === undefined) continue;
+    for (const row of rows)
+      heroes[specViewKey(row.classSlug, row.specSlug)] = heroOf(row, rows, top, faction);
+  }
+  return heroes;
 }

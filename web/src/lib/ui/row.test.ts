@@ -51,9 +51,14 @@ describe('row bands (row-band sweep 2026-11-01)', () => {
     expect(GLOBAL_CSS).toMatch(
       /:is\(\.row-band-own, \.row-band-mark, \.row-band-target:target, \.row-band-hover:active\) \{\s*border-radius: var\(--radius-field\);/,
     );
-    // The own, marked and addressed rows are the one selected state (accent tint and bar).
+    // The own, marked and addressed rows share the you tint; the own row takes the oxblood edge,
+    // a marked or addressed one the here edge only (book spec 3.5).
     expect(GLOBAL_CSS).toMatch(
-      /\.row-band-own,\s*\.row-band-mark,\s*\.row-band-target:target \{\s*background-color: var\(--color-selected\);\s*box-shadow: var\(--shadow-selected-bar\);/,
+      /\.row-band-own,\s*\.row-band-mark,\s*\.row-band-target:target \{\s*background-color: var\(--color-you-tint\);/,
+    );
+    expect(GLOBAL_CSS).toMatch(/\.row-band-own \{\s*box-shadow: var\(--shadow-selected-bar\);/);
+    expect(GLOBAL_CSS).toMatch(
+      /\.row-band-mark,\s*\.row-band-target:target \{\s*box-shadow: inset 3px 0 0 var\(--color-here\);/,
     );
     expect(GLOBAL_CSS).toContain(
       '.row-rule:has(+ :is(.row-band-own, .row-band-mark, .row-band-target:target',

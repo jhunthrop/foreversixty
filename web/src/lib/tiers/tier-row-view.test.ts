@@ -37,7 +37,6 @@ describe('rankRowProps', () => {
       rank: '2',
       name: 'Arms Warrior',
       href: '/bis/warrior/arms/60',
-      barTone: 'accent',
       key: 'warrior/arms',
       testid: 'tier-row-warrior-arms',
       gap: { text: '−0.8%', label: 'Gap to the top', leader: false },

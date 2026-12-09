@@ -21,6 +21,10 @@
   } from '../../lib/ui/ui-icons';
   import SettingsRow from './SettingsRow.svelte';
   import SelectSheet from './SelectSheet.svelte';
+  import Crest from './Crest.svelte';
+  import Plate from './Plate.svelte';
+  import StatRow from './StatRow.svelte';
+  import StatTable from './StatTable.svelte';
   import StatTile from './StatTile.svelte';
   import Switch from './Switch.svelte';
   import Tag from './Tag.svelte';
@@ -50,6 +54,19 @@
     ghost: { hover: 'text-gold-hover bg-gold/[.06]', 'focus-visible': RING, active: 'text-gold-hover' },
     danger: { hover: 'bg-wipe/[.12]', 'focus-visible': RING, active: 'bg-wipe/[.16]' },
   };
+
+  /** The wide table (book spec 3.9): a roster whose columns outrun a phone. */
+  const WIDE_COLUMNS = [
+    { id: 'dps', label: 'DPS' },
+    { id: 'parse', label: 'Parse' },
+    { id: 'kills', label: 'Kills' },
+    { id: 'ilvl', label: 'Item level' },
+  ];
+  const WIDE_ROWS = [
+    { cls: 'warrior', name: 'Bartholomewthebolder', figures: ['1,053.1', '94', '12', '71'] },
+    { cls: 'mage', name: 'Ysolde', figures: ['1,013.9', '88', '11', '70'] },
+    { cls: 'priest', name: 'Anselm', figures: ['–', '–', '9', '68'] },
+  ];
 
   let simSwitch = $state(true);
   let privateSwitch = $state(false);
@@ -239,6 +256,27 @@
       <StatTile value="3" label="Runs this month" />
       <StatTile value="88" label="Forever Score" />
     </div>
+  </section>
+
+  <section class="flex flex-col gap-4" aria-labelledby="sheet-wide-table-title">
+    <h2 id="sheet-wide-table-title" class="text-strong text-[22px] leading-7 font-bold">Wide table</h2>
+    <Plate>
+      <StatTable
+        columns={WIDE_COLUMNS}
+        nameHead="Raider"
+        bar={false}
+        wide
+        label="Raiders"
+        testid="sheet-wide-table"
+      >
+        {#each WIDE_ROWS as row (row.name)}
+          <StatRow bar={false} nameTitle={row.name} figures={row.figures.map((value) => ({ value }))}>
+            {#snippet icon()}<Crest cls={row.cls} size={28} />{/snippet}
+            {#snippet name()}{row.name}{/snippet}
+          </StatRow>
+        {/each}
+      </StatTable>
+    </Plate>
   </section>
 
   <SelectSheet />

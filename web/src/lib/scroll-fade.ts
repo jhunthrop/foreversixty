@@ -28,6 +28,23 @@ export function revealInStrip(scroller: HTMLElement, tab: HTMLElement): void {
   else if (box.right > edge.right) scroller.scrollLeft += box.right - edge.right;
 }
 
+/** The class a sideways-scrolled table carries while it is scrolled off its start: its sticky
+ *  first column shows its edge shadow then (book spec 3.9). */
+export const SCROLLED_CLASS = 'is-scrolled';
+
+/** Svelte action for a table that scrolls inside its panel: keeps `is-scrolled` current, and marks
+ *  `data-scroll-ready` once it listens. */
+export function scrolledEdge(scroller: HTMLElement, on = true): { destroy: () => void } {
+  if (!on) return { destroy: () => undefined };
+  const update = (): void => {
+    scroller.classList.toggle(SCROLLED_CLASS, scroller.scrollLeft > EPSILON_PX);
+  };
+  scroller.addEventListener('scroll', update, { passive: true });
+  update();
+  scroller.dataset.scrollReady = 'true';
+  return { destroy: () => scroller.removeEventListener('scroll', update) };
+}
+
 /** Svelte action for the scroller: keeps the wrapper's fade attributes current. */
 export function scrollFade(scroller: HTMLElement): { destroy: () => void } {
   const update = (): void => updateScrollFade(scroller);

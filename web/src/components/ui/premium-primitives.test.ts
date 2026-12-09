@@ -68,7 +68,7 @@ describe('PlanHead', () => {
       tag: raw('<span class="tag">Your plan</span>'),
     } as never);
     expect(body).toMatch(/<h2 class="ui-plh-name[^"]*">Free<span class="tag">Your plan<\/span><\/h2>/);
-    expect(body).toMatch(/text-strong[^"]*">\$0</);
+    expect(body).toMatch(/text-\(--color-figure\)[^"]*">\$0</);
     const custom = html(PlanHead, {
       name: 'Guild',
       audience: 'a',

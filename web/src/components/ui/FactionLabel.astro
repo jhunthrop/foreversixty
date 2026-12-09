@@ -1,0 +1,13 @@
+---
+// web/src/components/ui/FactionLabel.astro
+// FactionLabel.svelte's static twin for the server-rendered pages: the same markup rendered at
+// build time with no Svelte runtime (book spec 3.5, the one faction label).
+import type { ComponentProps } from 'svelte';
+import FactionLabel from './FactionLabel.svelte';
+
+type Props = ComponentProps<typeof FactionLabel>;
+
+const props = Astro.props as Props;
+---
+
+<FactionLabel {...props} />

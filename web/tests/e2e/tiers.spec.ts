@@ -34,7 +34,8 @@ function fullName(classSlug: string, specSlug: string): string {
 
 const ROLE_PATH: Record<TierRole, string> = { dps: '/tiers', tank: '/tiers/tank', healer: '/tiers/healer' };
 const PHONE = { width: 390, height: 844 };
-const ACCENT = 'rgb(0, 147, 178)';
+/** The own row's oxblood edge (--shadow-selected-bar, book spec 2.4). */
+const OWN_EDGE = 'rgb(158, 42, 30) 3px 0px 0px 0px inset';
 
 const envelope = (data: unknown) => ({
   status: 200,
@@ -105,7 +106,7 @@ for (const role of ['dps', 'tank', 'healer'] as const) {
   });
 }
 
-test('the title band names the fight, and the bars are the accent from 90% of the lowest spec', async ({
+test('the title band names the fight, and the bars are the class colour from 90% of the lowest spec', async ({
   page,
 }) => {
   await page.goto('/tiers');
@@ -128,7 +129,11 @@ test('the title band names the fight, and the bars are the accent from 90% of th
       }));
   const top = await fill(0);
   const last = await fill((await rows.count()) - 1);
-  expect(top).toEqual({ width: 100, colour: ACCENT });
+  expect(top.width).toBe(100);
+  // The class colour over the trough's dark: each row's own, never one accent for the list.
+  const colours = new Set<string>();
+  for (let index = 0; index < (await rows.count()); index += 1) colours.add((await fill(index)).colour);
+  expect(colours.size).toBeGreaterThan(1);
   // The lowest spec sits a tenth above the floor: (x - 0.9x) / (top - 0.9x) of the bar, well under the share.
   expect(last.width).toBeGreaterThan(0);
   expect(last.width).toBeLessThan(50);
@@ -372,20 +377,17 @@ test('signed out: the spec panel offers sign-in and no row is marked', async ({ 
   await expect(activePanel(page).getByTestId('tier-list')).toBeVisible();
 });
 
-test('signed in on a DPS spec: the panel names it and marks its row, with no line repeating it', async ({
-  page,
-}) => {
+test('signed in on a DPS spec: the hero names it with its standing and marks its row', async ({ page }) => {
   await signIn(page, { class: 'Warrior', spec: 'Fury' });
   await page.goto('/tiers');
   await expect(page.getByTestId('tier-answer-name')).toHaveText('Fury Warrior');
-  await expect(page.getByTestId('tier-answer-standing')).toBeHidden();
+  await expect(page.getByTestId('tier-answer-standing')).toHaveText(/^#\d+ of \d+$/);
   await expect(page.getByTestId('tier-answer-bis')).toHaveAttribute('href', '/bis/warrior/fury/60');
   await expect(page.getByTestId('tier-answer-guide')).toHaveAttribute('href', '/guides/warrior/fury');
   await expect(page.getByTestId('tier-card-signed-out')).toBeHidden();
   const mine = page.getByTestId('tier-row-warrior-fury').first();
   await expect(mine).toHaveAttribute('aria-current', 'true');
-  const edge = await mine.evaluate((row) => getComputedStyle(row, '::before').backgroundColor);
-  expect(edge).toBe(ACCENT);
+  await expect(mine).toHaveCSS('box-shadow', new RegExp(`^${OWN_EDGE.replace(/[()]/g, '\\$&')}`));
 });
 
 test('signed in on a tank spec: the DPS page points at the Tanks list', async ({ page }) => {
@@ -397,7 +399,7 @@ test('signed in on a tank spec: the DPS page points at the Tanks list', async ({
   await expect(activePanel(page).locator('[aria-current="true"]')).toHaveCount(0);
   await page.goto('/tiers/tank');
   await expect(page.getByTestId('tier-answer-name')).toHaveText('Protection Paladin');
-  await expect(page.getByTestId('tier-answer-standing')).toBeHidden();
+  await expect(page.getByTestId('tier-answer-standing')).toHaveText(/^#\d+ of \d+$/);
 });
 
 test('the spec panel holds its size from loading to answered: nothing under it moves', async ({ page }) => {
@@ -448,11 +450,15 @@ test('keyboard: arrows choose the faction and the role, and a row link shows a f
   await page.keyboard.press('End');
   await expect(page).toHaveURL(/\/tiers\/healer\?faction=horde$/);
   await page.goto('/tiers');
-  const link = activePanel(page).locator('[data-testid="tier-spec-link"]').first();
+  const row = activePanel(page).locator('[data-testid^="tier-row-"]').first();
+  const link = row.getByTestId('tier-spec-link');
   await link.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
-  await expect(link).toHaveCSS('outline-style', 'solid');
-  await expect(link).toHaveCSS('outline-color', 'rgb(255, 236, 113)');
+  // The ring is the row's, drawn inside it (book spec 3.0).
+  await expect(row).toHaveCSS('outline-style', 'solid');
+  await expect(row).toHaveCSS('outline-color', 'rgb(255, 236, 113)');
 });
 
 test('Tier list is a door of its own and current, not Logs', async ({ page }) => {

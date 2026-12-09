@@ -593,7 +593,6 @@
                   href={view.href}
                   sub={view.sub}
                   fraction={view.fraction}
-                  barTone="accent"
                   figures={view.figures}
                   gap={view.gap}
                   links={view.links}
@@ -710,7 +709,7 @@
       figures={view.figures}
       gap={view.gap}
       links={view.links}
-      selected={you}
+      own={you}
       {label}
       {testid}
     >

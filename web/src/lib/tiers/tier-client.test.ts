@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CURRENT_CHARACTER_CHANGED } from '../current-character';
 import { dpsInput, tankInput } from './tier-test-support';
 import { rankRole } from './tier-list';
-import { tierSpecViews } from './tier-callout';
+import { tierHeroViews, tierSpecViews } from './tier-callout';
 import type { TierMe } from './tier-me';
 
 const findTierMe = vi.fn<() => Promise<TierMe>>();
@@ -26,13 +26,16 @@ const tank = rankRole(
   'tank',
 );
 const views = tierSpecViews({ dps, tank, healer: [] });
+const heroes = (faction: 'alliance' | 'horde') => tierHeroViews({ dps, tank, healer: [] }, faction);
 
-/** The spec panel and rows as TierSpecCard.astro and TierPage.astro render them, reduced to what the
- *  script reads. */
-const CARD = `<div id="tier-answer"><div data-answer-skeleton></div><div data-answer-body hidden>
-  <h2 data-field="name"></h2><p><span data-field="standing"></span><a data-field="other" hidden></a></p>
-  <div><a data-field="bis"></a><a data-field="guide"></a>
-  <button data-field="choose" hidden></button><button data-field="retry" hidden></button></div>
+/** The spec card and rows as TierSpecCard.astro (SpecHero) and TierPage.astro render them, reduced
+ *  to what the script reads. */
+const CARD = `<div id="tier-answer"><div data-hero-state="loading">
+  <h2 data-hero-field="name"></h2><span data-hero-field="standing"></span>
+  <p data-hero-field="message"></p>
+  <a data-hero-field="bis"></a><a data-hero-field="guide"></a>
+  <a data-field="other" hidden></a>
+  <button data-field="choose" hidden></button><button data-field="retry" hidden></button>
 </div></div>`;
 
 function renderPage(): void {
@@ -43,6 +46,7 @@ function renderPage(): void {
   const config = JSON.stringify({
     role: 'dps',
     views: { alliance: views, horde: views },
+    heroes: { alliance: heroes('alliance'), horde: heroes('horde') },
     factionParam: 'faction',
     factionAttribute: 'data-faction',
   });
@@ -53,12 +57,14 @@ async function settle(): Promise<void> {
   await vi.advanceTimersByTimeAsync(10);
 }
 
-const field = (name: string) => document.querySelector<HTMLElement>(`[data-field="${name}"]`)!;
+const field = (name: string) =>
+  document.querySelector<HTMLElement>(`[data-field="${name}"], [data-hero-field="${name}"]`)!;
+const state = () => document.querySelector<HTMLElement>('[data-hero-state]')!.dataset.heroState;
 const card = (): string =>
-  document.querySelector<HTMLElement>('[data-answer-body]')!.hidden
-    ? ''
+  state() === 'message'
+    ? `${field('name').textContent} | ${field('message').textContent}`
     : `${field('name').textContent} | ${field('standing').textContent}`;
-const shown = () => ['bis', 'guide', 'other', 'choose', 'retry'].filter((name) => !field(name).hidden);
+const shown = () => ['other', 'choose', 'retry'].filter((name) => !field(name).hidden);
 const marked = () =>
   [...document.querySelectorAll('[aria-current="true"]')].map((n) => n.getAttribute('data-rank-key'));
 
@@ -73,15 +79,15 @@ describe('mountTierPage', () => {
     vi.resetModules();
   });
 
-  it('names the spec in its class colour, marks its row (no line repeats it), and moves the mark', async () => {
+  it('names the spec in its class colour with its standing, marks its row, and moves the mark', async () => {
     findTierMe.mockResolvedValue(spec('warrior/arms'));
     const { mountTierPage } = await import('./tier-client');
     mountTierPage();
     await settle();
-    expect(card()).toBe('Arms Warrior | ');
-    expect(field('standing').parentElement!.hidden).toBe(true);
+    expect(state()).toBe('spec');
+    expect(card()).toBe('Arms Warrior | #1 of 3');
     expect(field('name').style.color).toBe('var(--color-class-warrior)');
-    expect(shown()).toEqual(['bis', 'guide']);
+    expect(shown()).toEqual([]);
     expect(field('bis').getAttribute('href')).toBe('/bis/warrior/arms/60');
     expect(field('guide').getAttribute('href')).toBe('/guides/warrior/arms');
     expect(marked()).toEqual(['warrior/arms']);
@@ -90,7 +96,7 @@ describe('mountTierPage', () => {
     window.dispatchEvent(new Event(CURRENT_CHARACTER_CHANGED));
     await settle();
 
-    expect(card()).toBe('Beast Mastery Hunter | ');
+    expect(card()).toBe('Beast Mastery Hunter | #2 of 3');
     expect(marked()).toEqual(['hunter/beast-mastery']);
   });
 
@@ -99,8 +105,8 @@ describe('mountTierPage', () => {
     const { mountTierPage } = await import('./tier-client');
     mountTierPage();
     await settle();
-    expect(card()).toBe('Protection Paladin | ');
-    expect(shown()).toEqual(['bis', 'guide', 'other']);
+    expect(card()).toBe('Protection Paladin | #1 of 1');
+    expect(shown()).toEqual(['other']);
     expect(field('other').textContent).toBe('On the Tanks list ›');
     expect(field('guide').getAttribute('href')).toBe('/guides/paladin/protection');
     expect(field('other').getAttribute('href')).toBe('/tiers/tank');

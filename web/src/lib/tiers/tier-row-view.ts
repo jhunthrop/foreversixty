@@ -1,7 +1,7 @@
 // web/src/lib/tiers/tier-row-view.ts
 // A tier row as the ui/RankRow preset reads it (directions mock g-tiers, round 5): the spec's
 // full name as the row's main link (its best in slot; a DPS row's figure opens the ranking sim
-// run behind it), the accent bar, the figures under heads
+// run behind it), the class-coloured bar, the figures under heads
 // that name their units, and the gap to the top. Pure, so the row's text is tested once here and
 // the page only places it.
 import type { RankFigure, RankGap, RankNote } from '../ui/rank-list';
@@ -15,7 +15,6 @@ export interface TierRankRowProps {
   href: string;
   classSlug: string;
   fraction: number;
-  barTone: 'accent';
   figures: RankFigure[];
   gap: RankGap;
   key: string;
@@ -128,7 +127,6 @@ export function rankRowProps(row: TierRow, rows: readonly TierRow[]): TierRankRo
     href: hrefsFor(row).bis,
     classSlug: row.classSlug,
     fraction: barFraction(row, rows),
-    barTone: 'accent',
     figures: tierFigures(row, count),
     // The leader's gap reads "best": the column reads against it (the mock's "vs #1").
     gap: {

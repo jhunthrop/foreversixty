@@ -3,7 +3,7 @@
      hairline, 58 px (44 px `slim`), no box. The lead is a snippet (an icon, a crest) or a rank; the
      body a title (body face 700, a class colour from a prop) and a muted sub line; the trail a
      Figure, a Tag or one Button. A row is a link (`href`) or holds an action in its trail, never
-     both. Hover is the S2 ground; `selected` the gold ground and a 3 px gold bar. `open` drops the
+     both. Hover is the faint row lift; `selected` the you tint and the oxblood edge (book spec 3.5). `open` drops the
      side padding for rows in an open Section on S0. `foot` is a full-width line of controls under
      the body, for a row in a narrow rail (a link row never takes one). `fillTrail` gives the
      title a 180 px label column and the trail the rest of the row, a control at full width (the
@@ -100,8 +100,8 @@
     // Open and selected: the gold band reaches into the panel's padding, the content stays on the column.
     open && selected && '-mx-4',
     element === 'a' &&
-      'hover:bg-hover active:bg-pressed focus-visible:outline-gold focus-visible:outline-2 focus-visible:-outline-offset-2',
-    selected && 'bg-selected shadow-[inset_3px_0_0_var(--color-accent)]',
+      'active:bg-pressed focus-visible:outline-focus hover:bg-(--color-row-hover) focus-visible:outline-2 focus-visible:-outline-offset-2',
+    selected && 'bg-(--color-you-tint) shadow-(--shadow-selected-bar)',
   ]}
   aria-current={selected ? 'true' : undefined}
   {id}

@@ -1,6 +1,6 @@
 <!-- web/src/components/ui/Figure.svelte -->
-<!-- A compared number (web layout spec 2026-11-05 §3.3, §3A.2): the body face 700 with tabular
-     figures (no mono, no condensed face), an optional unit after it and a label above or a caption
+<!-- A compared number (web layout spec 2026-11-05 §3.3, §3A.2, book spec 3.5): the body face 700
+     in the figure ink, with tabular figures (no mono, no condensed face), an optional unit after it and a label above or a caption
      below it. Sizes: sm 16/20 (a paperdoll gain), default 28/32, big 36/40 (the page's answer), xl 56/60 (44/48
      below 768: the sim's answer, spec 2026-11-06-sim 4.3, its unit 18 px). -->
 <script lang="ts">
@@ -31,6 +31,8 @@
     testid?: string;
   } = $props();
 
+  // A plain figure takes the figure ink (book spec 3.5); a toned one keeps its tone.
+  const FIGURE_TEXT = { ...TONE_TEXT, strong: 'text-(--color-figure)' };
   const SIZE = {
     sm: 'text-[16px] leading-5',
     default: 'text-[28px] leading-8',
@@ -47,7 +49,7 @@
   data-testid={testid}
 >
   {#if label}<span class="text-label text-muted font-bold">{label}</span>{/if}
-  <span class={['font-bold whitespace-nowrap tabular-nums', SIZE[size], TONE_TEXT[tone]]} style:color
+  <span class={['font-bold whitespace-nowrap tabular-nums', SIZE[size], FIGURE_TEXT[tone]]} style:color
     >{value}{#if unit}<span
         class={[
           'text-muted font-semibold tracking-normal',

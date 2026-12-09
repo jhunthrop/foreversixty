@@ -28,7 +28,7 @@ import {
   FACTION_PARAM,
   TIER_FACTION_ORDER,
 } from '../../lib/tiers/tier-controls';
-import { tierSpecViews } from '../../lib/tiers/tier-callout';
+import { tierHeroViews, tierSpecViews } from '../../lib/tiers/tier-callout';
 import { FACTION_LABELS, ROLE_PATHS, ROLE_TABS, tiersCopy } from '../../lib/tiers/tier-copy';
 import { TIER_ROLES, groupByTier, roleHasTiers } from '../../lib/tiers/tier-list';
 import { loadTierData } from '../../lib/tiers/tier-load';
@@ -58,13 +58,20 @@ const groups: ControlGroup[] = [
     kind: 'segmented',
     value: DEFAULT_FACTION,
     defaultValue: DEFAULT_FACTION,
-    options: TIER_FACTION_ORDER.map((faction) => ({ value: faction, label: FACTION_LABELS[faction], faction })),
+    options: TIER_FACTION_ORDER.map((faction) => ({
+      value: faction,
+      label: FACTION_LABELS[faction],
+      faction,
+    })),
   },
 ];
 const clientConfig = {
   role,
   views: Object.fromEntries(
     TIER_FACTION_ORDER.map((faction) => [faction, tierSpecViews(data.lists[faction])]),
+  ),
+  heroes: Object.fromEntries(
+    TIER_FACTION_ORDER.map((faction) => [faction, tierHeroViews(data.lists[faction], faction)]),
   ),
   factionParam: FACTION_PARAM,
   factionAttribute: FACTION_ATTRIBUTE,

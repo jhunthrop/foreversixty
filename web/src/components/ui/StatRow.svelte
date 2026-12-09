@@ -20,6 +20,7 @@
     phone,
     total = false,
     action,
+    nameTitle,
     testid,
   }: {
     icon?: Snippet;
@@ -35,6 +36,8 @@
     total?: boolean;
     /** The row's action, in the table's action column (StatTable `action`). */
     action?: Snippet;
+    /** The name's full text on hover, where a wide table's sticky column ellipsises it. */
+    nameTitle?: string;
     testid?: string;
     /** Never rendered: an Astro caller's whitespace between named slots arrives as children. */
     children?: Snippet;
@@ -45,7 +48,7 @@
   <span class="ui-st-icon" aria-hidden="true"
     >{#if icon}{@render icon()}{/if}</span
   >
-  <div class="ui-st-name" role="cell">
+  <div class="ui-st-name" role="cell" title={nameTitle}>
     {@render name()}
     {#if sub}<div class="ui-st-sub">{@render sub()}</div>{/if}
   </div>

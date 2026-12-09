@@ -1,7 +1,7 @@
 // web/src/lib/tiers/tier-client.ts
 // The tier list page's browser behaviour: the faction choice (the ControlBar writes the URL and
 // announces it; this shows that faction's list and keeps it on the role links) and the signed-in
-// spec panel in the rail (the visitor's spec, where it stands and its row marked, or the list
+// spec card (the SpecHero: the visitor's spec, where it stands and its row marked, or the list
 // that has it). The lists are static HTML; nothing here is needed to read them.
 import type { Faction } from '../bis/types';
 import { onCurrentCharacterChange } from '../current-character-events';
@@ -9,21 +9,21 @@ import { afterLoad, hasSessionHint } from '../page-load';
 import { CONTROL_BAR_EVENT, type ControlBarChange } from '../ui/control-bar';
 import { hrefWithFaction } from './tier-controls';
 import type { TierSpecView } from './tier-callout';
+import { fillHero, showHeroMessage } from './hero-fill';
+import type { HeroView } from './hero-view';
 import type { TierMe } from './tier-me';
 import { tiersCopy } from './tier-copy';
 
 interface ClientConfig {
   role: string;
   views: Record<Faction, Record<string, TierSpecView>>;
+  heroes: Record<Faction, Record<string, HeroView>>;
   factionParam: string;
   factionAttribute: string;
 }
 
-/** The spec panel's parts, found once in the server-rendered template (TierSpecCard.astro). */
-type CardField = 'name' | 'standing' | 'bis' | 'guide' | 'other' | 'choose' | 'retry';
-
-/** The panel's buttons; each state shows some of them. */
-const BUTTONS = ['bis', 'guide', 'other', 'choose', 'retry'] as const satisfies readonly CardField[];
+/** The card's own buttons beside the hero's (TierSpecCard.astro); each state shows some of them. */
+const BUTTONS = ['other', 'choose', 'retry'] as const;
 type CardButton = (typeof BUTTONS)[number];
 
 function readConfig(): ClientConfig | null {
@@ -42,10 +42,14 @@ function checkedFaction(config: ClientConfig): Faction | null {
   return value === 'horde' || value === 'alliance' ? value : null;
 }
 
+/** Marks the visitor's own row: aria-current and its visually hidden "You" (ui/RankRow.svelte). */
 function markRows(key: string | undefined): void {
   for (const row of document.querySelectorAll<HTMLElement>('[data-rank-key]')) {
-    if (key !== undefined && row.dataset.rankKey === key) row.setAttribute('aria-current', 'true');
+    const own = key !== undefined && row.dataset.rankKey === key;
+    if (own) row.setAttribute('aria-current', 'true');
     else row.removeAttribute('aria-current');
+    const you = row.querySelector<HTMLElement>('[data-rr-you]');
+    if (you !== null) you.hidden = !own;
   }
 }
 
@@ -58,66 +62,51 @@ function applyFaction(config: ClientConfig, faction: Faction): void {
   }
 }
 
-function fields(slot: HTMLElement): (name: CardField) => HTMLElement {
-  return (name) => {
-    const found = slot.querySelector<HTMLElement>(`[data-field="${name}"]`);
-    if (found === null) throw new Error(`tier spec panel: the template has no ${name}`);
-    return found;
-  };
+function cardButton(slot: HTMLElement, name: CardButton): HTMLElement {
+  const found = slot.querySelector<HTMLElement>(`[data-field="${name}"]`);
+  if (found === null) throw new Error(`tier spec card: the template has no ${name}`);
+  return found;
 }
 
-/** One state of the panel: its heading, its line and the buttons it shows. */
-function paint(
-  field: (name: CardField) => HTMLElement,
-  name: string,
-  line: string,
-  shown: readonly CardButton[],
-) {
-  field('name').textContent = name;
-  field('standing').textContent = line;
-  for (const button of BUTTONS) field(button).hidden = !shown.includes(button);
-  // An empty line (the spec on its own list, its row marked) takes no room.
-  const row = field('standing').parentElement;
-  if (row !== null) row.hidden = line === '' && field('other').hidden;
+function showButtons(slot: HTMLElement, shown: readonly CardButton[]): void {
+  for (const name of BUTTONS) cardButton(slot, name).hidden = !shown.includes(name);
 }
 
-function showSpec(field: (name: CardField) => HTMLElement, view: TierSpecView, config: ClientConfig): void {
-  field('bis').setAttribute('href', view.bisHref);
-  field('guide').setAttribute('href', view.guideHref);
-  field('name').style.color = `var(--color-class-${view.classSlug})`;
+function showSpec(slot: HTMLElement, view: TierSpecView, hero: HeroView, config: ClientConfig): void {
+  fillHero(slot, hero, { bis: view.bisHref, guide: view.guideHref });
   if (view.role === config.role) {
-    // The row is marked on the list beside it: its tier, place and figure are not repeated here.
-    paint(field, view.fullName, '', ['bis', 'guide']);
+    showButtons(slot, []);
     return;
   }
-  // On another role's list: where it stands is that list's answer, one tab away.
-  field('other').textContent = `${tiersCopy.card.otherRole(view.role)} ›`;
-  field('other').setAttribute('href', hrefWithFaction(view.rolePath, currentFaction(config)));
-  paint(field, view.fullName, '', ['bis', 'guide', 'other']);
+  // On another role's list: where it stands there, and that list one tab away.
+  const other = cardButton(slot, 'other');
+  other.textContent = `${tiersCopy.card.otherRole(view.role)} ›`;
+  other.setAttribute('href', hrefWithFaction(view.rolePath, currentFaction(config)));
+  showButtons(slot, ['other']);
 }
 
-function showMessage(field: (name: CardField) => HTMLElement, me: TierMe): void {
+function showMessage(slot: HTMLElement, me: TierMe): void {
   const { card } = tiersCopy;
-  field('name').style.color = '';
-  if (me.kind === 'error') paint(field, card.heading, card.error, ['retry']);
-  else if (me.kind === 'unknown') paint(field, card.heading, card.unknown(me.name), ['choose']);
-  else paint(field, card.heading, card.none, ['choose']);
+  if (me.kind === 'error') {
+    showHeroMessage(slot, card.heading, card.error);
+    showButtons(slot, ['retry']);
+    return;
+  }
+  showHeroMessage(slot, card.heading, me.kind === 'unknown' ? card.unknown(me.name) : card.none);
+  showButtons(slot, ['choose']);
 }
 
-/** Paints the spec panel for one read of the account, and marks the visitor's row. */
+/** Paints the spec card for one read of the account, and marks the visitor's row. */
 export function renderAnswer(config: ClientConfig, me: TierMe): void {
   const slot = document.getElementById('tier-answer');
   if (slot === null) return;
-  const view = me.kind === 'spec' ? config.views[currentFaction(config)][me.key] : undefined;
-  markRows(view !== undefined && view.role === config.role && me.kind === 'spec' ? me.key : undefined);
-  const body = slot.querySelector<HTMLElement>('[data-answer-body]');
-  if (body === null) return;
-  const field = fields(body);
-  if (view !== undefined) showSpec(field, view, config);
-  else showMessage(field, me);
-  const skeleton = slot.querySelector<HTMLElement>('[data-answer-skeleton]');
-  if (skeleton !== null) skeleton.hidden = true;
-  body.hidden = false;
+  const faction = currentFaction(config);
+  const key = me.kind === 'spec' ? me.key : undefined;
+  const view = key === undefined ? undefined : config.views[faction][key];
+  const hero = key === undefined ? undefined : config.heroes[faction][key];
+  markRows(view?.role === config.role ? key : undefined);
+  if (view !== undefined && hero !== undefined) showSpec(slot, view, hero, config);
+  else showMessage(slot, me);
 }
 
 function openCharacterSelector(): void {

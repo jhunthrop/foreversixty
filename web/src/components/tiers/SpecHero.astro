@@ -1,0 +1,342 @@
+---
+// web/src/components/tiers/SpecHero.astro
+// The hero card (book spec 3.5): the player's spec on its list, one component for the tier list,
+// BiS and Home with two backgrounds. The ornate framed pad (the bookplate rule and the fleuron);
+// the spec's ringed crest at 72; the name in the class colour (28/32 on Home, 24/28 under a page
+// title); the tier plate, "#2 of 20" and the faction label; three stats (the figure, the gap to #1
+// as the primary figure, the #1 spec with its crest) and the boundary to the next tier; "Best in
+// slot" and "Guide". `background="art"` lays the existing hero painting under the veil after
+// first paint (lib/ui/hero-art.ts); `pad` is the plain lit pad. Without a `view` it renders its
+// skeleton at final size and a page script fills it (lib/tiers/hero-fill.ts). Extra actions (the
+// tier page's "On the Tanks list", "Choose a character") go in the default slot.
+import Crest from '../ui/Crest.astro';
+import FactionLabel from '../ui/FactionLabel.astro';
+import Plate from '../ui/Plate.svelte';
+import { button } from '../../lib/ui/button';
+import { tiersCopy } from '../../lib/tiers/tier-copy';
+import type { HeroView } from '../../lib/tiers/hero-view';
+import type { HeroState } from '../../lib/tiers/hero-fill';
+import { uiCopy } from '../../lib/ui/copy';
+import { TIER_FACTION_ORDER } from '../../lib/tiers/tier-controls';
+
+interface Props {
+  view?: HeroView;
+  background: 'art' | 'pad';
+  nameSize: 'home' | 'page';
+  bisHref: string;
+  guideHref: string;
+  testid?: string;
+}
+
+const { view, background, nameSize, bisHref, guideHref, testid = 'spec-hero' } = Astro.props;
+const state: HeroState = view === undefined ? 'loading' : 'spec';
+const faction = view?.faction ?? 'alliance';
+const copy = tiersCopy.card;
+const classColour = (slug: string | undefined) => (slug ? `color: var(--color-class-${slug})` : undefined);
+---
+
+<Plate frame="framed" ornate flush={false} testid={testid}>
+  <div class="spec-hero-box">
+    {background === 'art' && <div class="spec-hero-art" aria-hidden="true" data-hero-art />}
+    <div class="spec-hero" data-hero data-hero-state={state} data-name-size={nameSize}>
+      <div class="spec-hero-skeleton" role="status" aria-busy="true">
+        <span class="sr-only">{uiCopy.loading}</span>
+        <span class="skeleton-block spec-hero-sk-crest" aria-hidden="true"></span>
+        <span class="skeleton-block spec-hero-sk-name" aria-hidden="true"></span>
+      </div>
+      <span class="spec-hero-crest" data-hero-field="crest">
+        <Crest
+          cls={view?.classSlug ?? ''}
+          size={72}
+          eager
+          class="spec-hero-crest-img"
+          testid="spec-hero-crest"
+        />
+      </span>
+      <div class="spec-hero-id">
+        <h2
+          class="spec-hero-name"
+          style={classColour(view?.classSlug)}
+          data-hero-field="name"
+          data-testid="tier-answer-name"
+        >
+          {view?.name}
+        </h2>
+        <p class="spec-hero-standing" data-hero-only>
+          <span
+            class="ui-tier-plate"
+            data-size="hero"
+            data-tier={view?.tierLetter ?? ''}
+            hidden={view?.tierLetter === null}
+            data-hero-field="plate"
+            data-testid="spec-hero-plate"
+          >
+            {view?.tierLetter}
+          </span>
+          <span data-hero-field="standing" data-testid="tier-answer-standing">
+            {view?.standing}
+          </span>
+          <span aria-hidden="true">·</span>
+          {TIER_FACTION_ORDER.map((f) => (
+            <span data-hero-faction={f} hidden={f !== faction}>
+              <FactionLabel faction={f} size={20} gap={6} />
+            </span>
+          ))}
+        </p>
+        <p class="spec-hero-message" data-hero-field="message" data-message-only></p>
+      </div>
+      <div class="spec-hero-stats" data-hero-only>
+        <dl>
+          <div>
+            <dt data-hero-field="unit">{view?.unit}</dt>
+            <dd data-hero-field="value">{view?.value}</dd>
+          </div>
+          <div>
+            <dt>{copy.gapLabel}</dt>
+            <dd class="spec-hero-big" data-hero-field="gap" title={view?.gapDps}>
+              {view?.gapPct}
+            </dd>
+          </div>
+          <div>
+            <dt>{copy.leaderLabel}</dt>
+            <dd class="spec-hero-leader">
+              <span class="spec-hero-leader-crest" data-hero-field="leader-crest">
+                <Crest cls={view?.leaderClass ?? ''} size={20} class="spec-hero-leader-crest-img" />
+              </span>
+              <span style={classColour(view?.leaderClass)} data-hero-field="leader">
+                {view?.leaderName}
+              </span>
+            </dd>
+          </div>
+        </dl>
+        <p class="spec-hero-boundary" data-hero-field="boundary" hidden={!view?.boundary}>
+          {view?.boundary}
+        </p>
+      </div>
+      <div class="spec-hero-actions">
+        <a
+          class={button('primary')}
+          href={bisHref}
+          data-hero-field="bis"
+          data-hero-only
+          data-testid="tier-answer-bis"
+        >
+          {copy.bis}
+        </a>
+        <a
+          class={button('secondary')}
+          href={guideHref}
+          data-hero-field="guide"
+          data-hero-only
+          data-testid="tier-answer-guide"
+        >
+          {copy.guide}
+        </a>
+        <slot />
+      </div>
+    </div>
+  </div>
+</Plate>
+
+<script>
+  // The art lands after first paint, decoded, so the card never shifts or flashes half an image.
+  import { afterPaint } from '../../lib/after-paint';
+  import { showHeroArt } from '../../lib/ui/hero-art';
+
+  afterPaint(() => {
+    const layers = [...document.querySelectorAll<HTMLElement>('[data-hero-art]')];
+    void showHeroArt(layers, window.innerWidth).catch(() => undefined);
+  });
+</script>
+
+<style>
+  .spec-hero-box {
+    position: relative;
+    container-type: inline-size;
+  }
+  .spec-hero {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 16px;
+    min-height: 72px;
+  }
+  /* The art under the veil, laid in once decoded; the pad shows through until then. */
+  .spec-hero-art {
+    position: absolute;
+    inset: -22px -24px;
+    border-radius: var(--radius-plate);
+    background: var(--hero-veil);
+    opacity: 1;
+  }
+  .spec-hero-art[data-ready='true'] {
+    background:
+      var(--hero-veil),
+      var(--hero-art) center 40% / cover no-repeat;
+    animation: spec-hero-art-in var(--texture-fade) ease-out;
+  }
+  @keyframes spec-hero-art-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spec-hero-art[data-ready='true'] {
+      animation: none;
+    }
+  }
+  .spec-hero-crest {
+    display: flex;
+  }
+  .spec-hero-crest :global(.spec-hero-crest-img) {
+    width: 72px;
+    height: 72px;
+  }
+  .spec-hero-id {
+    min-width: 0;
+  }
+  .spec-hero-name {
+    margin: 0;
+    min-height: 28px;
+    font: 400 24px/28px var(--font-title);
+    letter-spacing: -0.01em;
+  }
+  .spec-hero[data-name-size='home'] .spec-hero-name {
+    min-height: 32px;
+    font-size: 28px;
+    line-height: 32px;
+  }
+  .spec-hero-standing,
+  .spec-hero-message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    min-height: 28px;
+    margin: 6px 0 0;
+    font: 600 14px/20px var(--font-body);
+    color: var(--color-text);
+  }
+  .spec-hero-standing [hidden] {
+    display: none;
+  }
+  .spec-hero-stats {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-groove);
+    box-shadow: inset 0 1px 0 var(--color-groove-hi);
+  }
+  .spec-hero-stats dl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin: 0;
+  }
+  .spec-hero-stats dt {
+    min-height: 16px;
+    font: 600 12px/16px var(--font-body);
+    color: var(--color-label);
+  }
+  .spec-hero-stats dd {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 22px;
+    margin: 4px 0 0;
+    font: 600 15px/22px var(--font-body);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .spec-hero-stats .spec-hero-big {
+    font: 700 24px/22px var(--font-body);
+    color: var(--color-figure);
+  }
+  .spec-hero-leader-crest {
+    display: flex;
+  }
+  .spec-hero-leader-crest :global(.spec-hero-leader-crest-img) {
+    width: 20px;
+    height: 20px;
+  }
+  .spec-hero-boundary {
+    margin: 8px 0 0;
+    font: 400 13px/18px var(--font-body);
+    color: var(--color-gap);
+  }
+  .spec-hero-boundary[hidden] {
+    display: none;
+  }
+  .spec-hero-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .spec-hero-actions > :global(a),
+  .spec-hero-actions > :global(button) {
+    flex: 1;
+  }
+  .spec-hero-actions :global([hidden]) {
+    display: none;
+  }
+
+  /* One row where the card has the room: crest, name and standing, stats, actions. */
+  @container (min-width: 880px) {
+    .spec-hero {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      gap: 22px;
+    }
+    .spec-hero-stats {
+      grid-column: auto;
+      padding: 0 26px;
+      border-top: 0;
+      border-left: 1px solid var(--color-groove);
+      box-shadow: inset 1px 0 0 var(--color-groove-hi);
+    }
+    .spec-hero-stats dl {
+      flex-wrap: nowrap;
+      gap: 30px;
+    }
+    .spec-hero-actions {
+      grid-column: auto;
+    }
+    .spec-hero-actions > :global(a),
+    .spec-hero-actions > :global(button) {
+      flex: none;
+    }
+  }
+
+  /* States: a message shows the heading, its line and its one action; loading the skeleton, the
+     parts held at their final size underneath. */
+  .spec-hero[data-hero-state='message'] [data-hero-only],
+  .spec-hero:not([data-hero-state='message']) [data-message-only] {
+    display: none;
+  }
+  .spec-hero-skeleton {
+    display: none;
+  }
+  .spec-hero[data-hero-state='loading'] .spec-hero-skeleton {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .spec-hero[data-hero-state='loading'] > :not(.spec-hero-skeleton) {
+    visibility: hidden;
+  }
+  .spec-hero-sk-crest {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+  }
+  .spec-hero-sk-name {
+    width: 200px;
+    height: 28px;
+  }
+</style>

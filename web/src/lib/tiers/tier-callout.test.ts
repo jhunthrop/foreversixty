@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { dpsInput, healerInput, tankInput } from './tier-test-support';
 import { rankRole } from './tier-list';
-import { specViewKey, specViewKeyForCharacter, tierSpecViews } from './tier-callout';
+import { specViewKey, specViewKeyForCharacter, tierHeroViews, tierSpecViews } from './tier-callout';
 
 const dps = rankRole(
   [
@@ -107,5 +107,41 @@ describe('specViewKeyForCharacter', () => {
   it('is undefined until both are known', () => {
     expect(specViewKeyForCharacter({ class: 'Warrior' })).toBeUndefined();
     expect(specViewKeyForCharacter({ spec: 'Fury' })).toBeUndefined();
+  });
+});
+
+describe('tierHeroViews (book spec 3.5)', () => {
+  const field = rankRole(
+    [
+      dpsInput('warrior', 'fury', 'Fury', 100),
+      dpsInput('warrior', 'arms', 'Arms', 95.7),
+      dpsInput('mage', 'fire', 'Fire', 78),
+    ],
+    'dps',
+  );
+  const heroes = tierHeroViews({ dps: field, tank, healer: [] }, 'horde');
+
+  it("reads each DPS spec's hero against the list's leader and tier lines", () => {
+    expect(heroes['mage/fire']).toMatchObject({
+      name: 'Fire Mage',
+      tierLetter: 'C',
+      standing: '#3 of 3',
+      gapPct: '\u221222.0%',
+      leaderName: 'Fury Warrior',
+      boundary: '2.0 DPS to B',
+      faction: 'horde',
+    });
+    // Within 5% of the top is S, the letter the list groups it under; nothing above it.
+    expect(heroes['warrior/arms']).toMatchObject({ tierLetter: 'S', boundary: null });
+    expect(heroes['warrior/fury']?.boundary).toBeNull();
+  });
+
+  it('gives a tank its own unit, whole figures and no letter', () => {
+    expect(heroes['warrior/protection']).toMatchObject({
+      tierLetter: null,
+      value: '345',
+      unit: 'taken / s',
+      gapPct: '+15.0%',
+    });
   });
 });

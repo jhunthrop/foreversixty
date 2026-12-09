@@ -1,0 +1,80 @@
+---
+// web/src/components/tiers/SpecHeroLine.astro
+// The hero card on a phone below 640 (book spec 3.5): one 40 px line on its pad, a link to the
+// spec's best in slot. The 22 px tier plate, the name in the class colour, then "#2 · 1,053.1 DPS ·
+// −4.3%" in tabular figures; only the figures ellipsise. No fleuron, no buttons, no crest. Without a
+// `view` it holds its 40 px empty and a page script fills it with the card (lib/tiers/hero-fill.ts).
+import Plate from '../ui/Plate.svelte';
+import type { HeroView } from '../../lib/tiers/hero-view';
+import type { HeroState } from '../../lib/tiers/hero-fill';
+import '../ui/tier-plate.css';
+
+interface Props {
+  view?: HeroView;
+  href: string;
+  testid?: string;
+}
+
+const { view, href, testid = 'spec-hero-line' } = Astro.props;
+const state: HeroState = view === undefined ? 'loading' : 'spec';
+---
+
+<Plate testid={testid}>
+  <a class="spec-hero-line" href={href} data-hero-state={state} data-hero-field="bis">
+    <span
+      class="ui-tier-plate"
+      data-size="line"
+      data-tier={view?.tierLetter ?? ''}
+      hidden={view?.tierLetter === null}
+      data-hero-field="plate"
+    >
+      {view?.tierLetter}
+    </span>
+    <span
+      class="spec-hero-line-name"
+      style={view ? `color: var(--color-class-${view.classSlug})` : undefined}
+      data-hero-field="name"
+    >
+      {view?.name}
+    </span>
+    <span class="spec-hero-line-figures" data-hero-field="phone">
+      {view?.phoneLine}
+    </span>
+  </a>
+</Plate>
+
+<style>
+  .spec-hero-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    font: 600 14px/20px var(--font-body);
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: var(--radius-plate);
+  }
+  .spec-hero-line:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  .spec-hero-line[data-hero-state='message'],
+  .spec-hero-line[data-hero-state='loading'] {
+    pointer-events: none;
+  }
+  .spec-hero-line[data-hero-state='message'] > * {
+    display: none;
+  }
+  .spec-hero-line-name {
+    flex: none;
+    font-weight: 700;
+  }
+  .spec-hero-line-figures {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

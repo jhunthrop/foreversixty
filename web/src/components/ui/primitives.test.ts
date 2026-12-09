@@ -203,10 +203,10 @@ describe('Row', () => {
     expect(html(Row, { title: 'Olympus' })).toMatch(/^<div/);
   });
 
-  it('marks the selected row with the gold ground and bar', () => {
+  it('marks the selected row with the you tint and the oxblood edge', () => {
     const body = html(Row, { title: 'Head', selected: true, rank: '1' });
     expect(body).toContain('aria-current="true"');
-    expect(body).toContain('bg-selected');
+    expect(body).toContain('bg-(--color-you-tint) shadow-(--shadow-selected-bar)');
     expect(body).toContain('grid-cols-[auto_minmax(0,1fr)_auto]');
   });
 

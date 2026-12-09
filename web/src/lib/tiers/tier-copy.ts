@@ -449,6 +449,9 @@ export const tiersCopy = {
     signInHref: (path: string): string => `/login?next=${encodeURIComponent(path)}`,
     bis: 'Best in slot',
     guide: 'Guide',
+    /** The hero's stat labels (book spec 3.5); the figure's own label is its unit. */
+    gapLabel: 'Gap to #1',
+    leaderLabel: '#1',
     otherRole: (role: BisRole): string => `On the ${ROLE_TABS[role]} list`,
     none: 'No character chosen.',
     unknown: answerCopy.unknown,

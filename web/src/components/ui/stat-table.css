@@ -34,15 +34,16 @@
   grid-template-columns: var(--st-icon) var(--st-name) repeat(var(--st-n), var(--st-fig));
 }
 
-/* Heads: 12 px caps at .06em, muted, 40 px; the sorted head strong; numeric heads right-aligned. */
+/* Heads (book spec 3.9): a 44 px band, labels 600 12/16 muted over a groove; the sorted head
+   strong; numeric heads right-aligned. */
 .ui-st-h {
-  min-height: 40px;
-  padding: 12px 16px 10px;
-  border-bottom: 1px solid var(--color-line-soft);
+  min-height: 44px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--color-groove);
 }
 .ui-st-head {
   min-width: 0;
-  font: 700 var(--text-label) / var(--text-label--line-height) var(--font-body);
+  font: 600 var(--text-label) / var(--text-label--line-height) var(--font-body);
   letter-spacing: 0;
   color: var(--color-muted);
 }
@@ -72,7 +73,7 @@
   color: var(--color-gold);
 }
 
-/* Rows: min 56 px, 8 x 16, a hairline; hover S2. */
+/* Rows: min 56 px, 8 x 16, a hairline; hover the faint row lift (book spec 3.0). */
 .ui-st-r {
   min-height: 56px;
   padding: 8px 16px;
@@ -83,7 +84,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .ui-st-r:hover {
-    background: var(--color-hover);
+    background: var(--color-row-hover);
   }
 }
 .ui-st-r[data-total='true'] {
@@ -258,5 +259,76 @@
   }
   .ui-st[data-icons='false'][data-open='true'] .ui-st-r .ui-st-f[data-primary='true'] {
     grid-column: 2;
+  }
+}
+
+/* Wide (book spec 3.9: rankings, reports, guild rosters): the table scrolls inside its panel,
+   never the page. Below 1024 it keeps every column; the first column (the icon and the name, 140
+   px at most) is sticky on an opaque pad, so nothing shows through it, and casts its edge shadow
+   once the table is scrolled (lib/scroll-fade.ts scrolledEdge). Cells take their gap as padding,
+   so the sticky name covers the gap beside the icon. */
+.ui-st[data-wide='true'] {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+@media (max-width: 1023px) {
+  .ui-st[data-wide='true'] .ui-st-h {
+    display: grid;
+  }
+  .ui-st[data-wide='true'] .ui-st-c,
+  .ui-st[data-wide='true'][data-bar='false'] .ui-st-c {
+    width: max-content;
+    min-width: 100%;
+    column-gap: 0;
+    grid-template-columns: var(--st-icon) 140px repeat(var(--st-n), var(--st-fig));
+  }
+  .ui-st[data-wide='true'][data-bar='true'] .ui-st-c {
+    grid-template-columns: var(--st-icon) 140px 120px repeat(var(--st-n), var(--st-fig));
+  }
+  .ui-st[data-wide='true'] .ui-st-c > * + * {
+    padding-left: 12px;
+  }
+  .ui-st[data-wide='true'] .ui-st-r .ui-st-bar,
+  .ui-st[data-wide='true'] .ui-st-r .ui-st-f {
+    display: block;
+  }
+  .ui-st[data-wide='true'] .ui-st-f .ui-st-phone {
+    display: none;
+  }
+  .ui-st[data-wide='true'] :is(.ui-st-icon, .ui-st-name) {
+    position: sticky;
+    z-index: 1;
+    align-self: stretch;
+    background: var(--color-raised);
+  }
+  .ui-st[data-wide='true'] .ui-st-h > :is(.ui-st-icon, .ui-st-icon + .ui-st-head) {
+    position: sticky;
+    z-index: 1;
+    background: var(--color-raised);
+  }
+  .ui-st[data-wide='true'] .ui-st-icon {
+    left: 0;
+    display: flex;
+    align-items: center;
+    height: auto;
+  }
+  .ui-st[data-wide='true'] .ui-st-h > .ui-st-icon + .ui-st-head {
+    left: var(--st-icon);
+  }
+  .ui-st[data-wide='true'] .ui-st-name {
+    left: var(--st-icon);
+    max-width: 140px;
+    align-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ui-st[data-wide='true'].is-scrolled .ui-st-name {
+    box-shadow: var(--shadow-sticky-col);
+  }
+}
+@media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  .ui-st[data-wide='true'] .ui-st-r:hover :is(.ui-st-icon, .ui-st-name) {
+    background: var(--color-hover);
   }
 }

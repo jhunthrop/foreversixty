@@ -1,5 +1,6 @@
 // The ranked-list primitives (tiers spec 2026-11-06 §4.4, owner decision T6): RankList, ColumnHeads,
 // RankGroup, RankRow and Meter's class tone. What each renders and the rules each holds.
+import { readFileSync } from 'node:fs';
 import { createRawSnippet, type Component } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
@@ -81,17 +82,16 @@ describe('ColumnHeads', () => {
 });
 
 describe('RankGroup', () => {
-  it('names the group for assistive tech, shows the letter in its tone, and lists its rows', () => {
+  it('names the group for assistive tech, shows the letter on its metal plate, and lists its rows', () => {
     const body = html(RankGroup, {
       letter: 'B',
-      tone: 'var(--color-rarity-rare-text)',
       band: '10 to 20% behind',
       count: '8 specs',
       label: 'Tier B',
       testid: 'tier-group',
       children: text('<li>row</li>'),
     });
-    expect(body).toContain('--rg-tone: var(--color-rarity-rare-text)');
+    expect(body).toContain('data-tier="B"');
     expect(body).toMatch(/<span class="sr-only">Tier B: <\/span><span aria-hidden="true">B<\/span>/);
     expect(body).toContain('10 to 20% behind');
     expect(body).toContain('8 specs');
@@ -103,12 +103,12 @@ describe('RankRow', () => {
   it('links the name in the class colour, fills the bar in it, and is no link itself', () => {
     const body = html(RankRow, ROW);
     expect(body).toMatch(/^<li class="ui-rank-row ui-rank-cols"/);
-    expect(body).toContain('--rr-tone: var(--color-class-warrior)');
+    expect(body).toContain('--row-class: var(--color-class-warrior)');
     expect(body).toMatch(
       /<a class="ui-rr-link" href="\/bis\/warrior\/arms" data-testid="rank-name">Arms<\/a>/,
     );
     expect(body).toContain('width: 88.6%');
-    expect(body).toContain('background: var(--color-class-warrior)');
+    expect(body).toContain('background: color-mix(in srgb, var(--row-class) 66%, var(--color-bar-base))');
     expect(body).not.toContain('aria-current');
   });
 
@@ -149,7 +149,7 @@ describe('RankRow', () => {
   it('makes the first link primary, carries each aria label, and marks a selected row current', () => {
     const body = html(RankRow, {
       ...ROW,
-      selected: true,
+      own: true,
       key: 'warrior/arms',
       gap: { ...ROW.gap, leader: true },
     });
@@ -173,7 +173,7 @@ describe('RankRow', () => {
       links: [],
       tag: text('<span>Your spec</span>'),
     });
-    expect(body).toContain('--rr-tone: var(--color-gold)');
+    expect(body).toContain('--row-class: var(--color-gold)');
     expect(body).toContain('<span class="ui-rr-lead"></span>');
     expect(body).toContain('Arms</a><span>Your spec</span>');
     expect(body).not.toContain('ui-rr-links');
@@ -208,23 +208,17 @@ describe('the compact ranked list (round 5)', () => {
     expect(body).toContain('<span aria-hidden="true">B</span>');
     expect(body).not.toContain('ui-rg-band');
     expect(body).not.toContain('ui-rg-count');
-    expect(body).not.toContain('--rg-tone');
   });
 
-  it("fills the bar in the accent on request, and drops a figure's unit when the head names it", () => {
+  it("drops a figure's unit when the head names it", () => {
     const body = html(RankRow, {
       ...ROW,
       sub: undefined,
       links: [],
-      barTone: 'accent',
       figures: [{ value: '942.2', label: 'Damage per second' }],
     });
-    expect(body).toContain('bg-accent');
-    expect(body).not.toContain('background: var(--color-class-warrior)');
     expect(body).not.toContain('<small>');
     expect(body).not.toContain('ui-rr-sub');
-    // The class tone stays the default.
-    expect(html(RankRow, ROW)).toContain('background: var(--color-class-warrior)');
   });
 });
 
@@ -234,5 +228,55 @@ describe('Meter class tone', () => {
       'background: var(--color-class-mage)',
     );
     expect(() => html(Meter, { value: 0.5, tone: 'class' })).toThrow(/needs a color/);
+  });
+});
+
+describe('the book rows (book spec 3.5)', () => {
+  const css = readFileSync(new URL('./rank-list.css', import.meta.url), 'utf8');
+
+  it("marks the player's own row current, with a visually hidden You before the name", () => {
+    const body = html(RankRow, { ...ROW, own: true });
+    expect(body).toContain('aria-current="true"');
+    expect(body).toMatch(/<span class="sr-only" data-rr-you="">You<\/span><a class="ui-rr-link"/);
+    // The even-row tone never lands on the own row.
+    expect(css).toMatch(/\.ui-rank-row:nth-child\(even\):not\(\[aria-current='true'\]\)/);
+  });
+
+  it('keeps the You hidden on every other row', () => {
+    const body = html(RankRow, ROW);
+    expect(body).toMatch(/<span class="sr-only" data-rr-you="" hidden="">You<\/span>/);
+    expect(body).not.toContain('aria-current');
+  });
+
+  it('marks a marked row with the here edge only', () => {
+    const body = html(RankRow, { ...ROW, marked: true });
+    expect(body).toContain('data-marked="true"');
+    expect(body).not.toContain('aria-current');
+    expect(css).toMatch(
+      /\.ui-rank-row\[data-marked='true'\] \{[^}]*box-shadow: inset 3px 0 0 var\(--color-here\)/,
+    );
+  });
+
+  it("sets the row's class colour for its hover edge and bar", () => {
+    expect(html(RankRow, ROW)).toContain('--row-class: var(--color-class-warrior)');
+    expect(css).toMatch(/\.ui-rank-row:hover \{[^}]*box-shadow: inset 3px 0 0 var\(--row-class\)/);
+  });
+
+  it('sets the column heads at 600 12/16 in the muted ink', () => {
+    expect(css).toMatch(
+      /\.ui-rank-heads > span \{[^}]*font: 600 12px\/16px var\(--font-body\);[^}]*color: var\(--color-muted\)/,
+    );
+  });
+
+  it('draws a group letter on a tier plate keyed by its letter', () => {
+    const body = html(RankGroup, { letter: 'S', label: 'Tier S', children: text('<li>r</li>') });
+    expect(body).toMatch(/class="ui-rg-letter ui-tier-plate" data-tier="S"/);
+  });
+
+  it('fills the bar in the class colour and hides it from assistive tech', () => {
+    const body = html(RankRow, ROW);
+    expect(body).toMatch(/<span class="ui-rr-bar" aria-hidden="true">/);
+    expect(body).toContain('--row-class: var(--color-class-warrior)');
+    expect(body).toContain('background: color-mix(in srgb, var(--row-class) 66%');
   });
 });

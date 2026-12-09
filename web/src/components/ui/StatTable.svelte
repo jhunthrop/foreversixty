@@ -5,9 +5,13 @@
      no side padding) it is the Rage sources and the aura uptimes. An ARIA table: the heads are
      columnheaders, a sortable head holds a button and carries aria-sort; with no `nameHead` the
      table draws no head row (an open list whose columns explain themselves). `wrap` lets a reading
-     section's lane carry its rows under the prose, the head row repeated (lib/ui/reading-wrap.ts). -->
+     section's lane carry its rows under the prose, the head row repeated (lib/ui/reading-wrap.ts).
+     `wide` (book spec 3.9: rankings, reports, rosters) keeps every column on a narrow screen: the
+     table scrolls inside its panel, never the page, its first column (icon and name, 140 px at
+     most) sticky on an opaque pad, with an edge shadow once scrolled (lib/scroll-fade.ts). -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { scrolledEdge } from '../../lib/scroll-fade';
   import { ariaSortOf, sortMark, type StatColumn, type StatSort } from '../../lib/ui/stat-table';
   import './stat-table.css';
 
@@ -24,6 +28,7 @@
     onsort,
     label,
     wrap = false,
+    wide = false,
     testid,
     children,
   }: {
@@ -49,6 +54,8 @@
     label?: string;
     /** In a reading section's lane: the rows may wrap under the prose, the head row with them. */
     wrap?: boolean;
+    /** Every column at every width, scrolling inside the panel with a sticky first column. */
+    wide?: boolean;
     testid?: string;
     /** The StatRows. */
     children: Snippet;
@@ -66,6 +73,8 @@
   data-icons={icons ? undefined : 'false'}
   style:--st-n={Math.max(columns.length, 1)}
   data-wrap-list={wrap ? '' : undefined}
+  data-wide={wide ? 'true' : undefined}
+  use:scrolledEdge={wide}
   data-testid={testid}
 >
   {#if nameHead !== undefined}
