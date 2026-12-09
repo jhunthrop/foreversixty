@@ -32,6 +32,12 @@
         "mage": 2,
         "warlock": 2,
         "druid": 3
+      },
+      "late_groups": {
+        "tanks": 0,
+        "healers": 0,
+        "melee": 1,
+        "ranged": 0
       }
     },
     "composition": {
