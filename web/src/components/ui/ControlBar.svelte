@@ -107,7 +107,11 @@
   data-region={REGION.controls}
   style:top={sticky ? stickyTop() : undefined}
 >
-  <div class="page-column ui-cbar-inner" data-has-action={action ? '' : undefined}>
+  <div
+    class="page-column ui-cbar-inner"
+    data-has-action={action ? '' : undefined}
+    data-captioned={groups.some((group) => group.caption) ? '' : undefined}
+  >
     <button
       type="button"
       class="ui-cbar-toggle"
@@ -144,10 +148,16 @@
           data-label-1280={group.labelFrom1280 ? '' : undefined}
           data-end={group.end ? '' : undefined}
           data-from-tablet={group.fromTablet ? '' : undefined}
+          data-caption={group.caption ? '' : undefined}
         >
           <span class="ui-cbar-label text-label text-muted font-semibold" id={`${id}-${group.param}-label`}
             >{group.label}</span
           >
+          {#if group.caption}<span
+              class="ui-cbar-caption"
+              data-same={group.caption === group.label ? '' : undefined}
+              data-testid={`control-caption-${group.param}`}>{group.caption}</span
+            >{/if}
           {#if group.kind === 'segmented'}
             <div
               class={['ui-seg', group.compact && 'ui-seg--compact', group.trough && 'ui-seg--trough']}
@@ -416,6 +426,38 @@
       display: flex;
       gap: 16px;
       align-items: center;
+    }
+  }
+  /* Captions (book spec 3.2): 12/16 muted. On a phone a caption that only repeats the label hides. */
+  .ui-cbar-caption {
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  @media (max-width: 767px) {
+    .ui-cbar-caption[data-same] {
+      display: none;
+    }
+  }
+  /* From 768 a caption sits over its group's control and takes no room in the row: the row keeps
+     one line and every control its centre line; the bar opens 18 px of headroom for them. A
+     select's caption is a reading of its value (the race's margin), so it sits beside the field. */
+  @media (min-width: 768px) {
+    .ui-cbar-inner[data-captioned] {
+      padding-top: 22px;
+    }
+    .ui-cbar-group[data-caption] {
+      position: relative;
+    }
+    .ui-cbar-caption {
+      position: absolute;
+      bottom: calc(100% + 1px);
+      left: 12px;
+    }
+    .ui-cbar-group[data-kind='select'] .ui-cbar-caption {
+      position: static;
+      order: 1;
     }
   }
   @media (min-width: 1280px) {

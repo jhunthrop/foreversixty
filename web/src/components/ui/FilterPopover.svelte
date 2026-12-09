@@ -10,7 +10,6 @@
   import Icon from './Icon.svelte';
   import Overlay from './Overlay.svelte';
   import { ICON_CHEVRON_DOWN } from '../../lib/ui/ui-icons';
-  import { button as buttonClass } from '../../lib/ui/button';
   import { popoverSupported } from '../../lib/ui/listbox-model';
   import type { PopoverHandle } from '../../lib/ui/popover';
 
@@ -107,7 +106,7 @@
     <button
       bind:this={trigger}
       type="button"
-      class="{buttonClass('secondary', 'sm')} ui-filter-pop-button"
+      class="ui-filter-pop-button"
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-controls={id}
@@ -157,15 +156,29 @@
     gap: 8px;
     height: 40px;
     padding: 0 12px;
-    color: var(--color-strong);
+    border: 0;
+    border-radius: 3px;
+    background: var(--color-trough);
+    box-shadow: var(--shadow-trough);
+    color: var(--color-text);
     font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
-    transition: border-color 120ms;
+    cursor: pointer;
   }
+  /* A select's trough and states (book spec 3.4, ui/select.css): no gilt edge, a lift on hover
+     and while open, the focus ring on the keyboard. */
   .ui-filter-pop-button:hover,
   .ui-filter-pop-button[aria-expanded='true'] {
-    border-color: var(--color-gold);
+    background:
+      linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-trough);
+  }
+  .ui-filter-pop-button:active {
+    background: var(--color-pressed);
+  }
+  .ui-filter-pop-button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
   .ui-filter-pop-button :global(.ui-filter-pop-chev) {
     color: var(--color-muted);

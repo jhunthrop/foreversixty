@@ -20,6 +20,16 @@
   import BisSlotLines from './BisSlotLines.svelte';
   import BisSide from './BisSide.svelte';
   import BisItinerary from './BisItinerary.svelte';
+  import ItemIcon from '../ui/ItemIcon.svelte';
+  import ItemName from '../ui/ItemName.svelte';
+  import {
+    defaultReadoutSlot,
+    dollTitle,
+    readoutAlternatives,
+    type Alternative,
+  } from '../../lib/bis/readout';
+  import { bandSlug } from '../../lib/bis/band-path';
+  import { presetLabel } from '../../lib/bis/page-context';
   import { addTooltipModels, readBisPageData, readTooltipModels } from '../../lib/bis/page-registry';
   import { bandModelKey } from '../../lib/bis/model-key';
   import type { BisFullData } from '../../lib/bis/page-model';
@@ -42,7 +52,7 @@
     twoHandedSockets,
     type DollCharacter,
   } from '../../lib/bis/doll-view';
-  import { itinerary, simWeightsHref, stackView } from '../../lib/bis/frame-view';
+  import { itinerary, simWeightsHref } from '../../lib/bis/frame-view';
   import { numberlessModel } from '../../lib/bis/style-model';
   import { bisCopy } from '../../lib/bis/copy';
   import { defaultSelection, type DollCell } from '../../lib/ui/paperdoll';
@@ -50,9 +60,10 @@
   import type { CompareSession } from '../../lib/bis/compare-session';
   import { readStoredSources, storeSources } from '../../lib/bis/source-store';
   import type { BisPresetId, Faction, SourceFilterKind } from '../../lib/bis/types';
+  import { SOURCE_FILTER_KINDS } from '../../lib/bis/source-filter';
   import type { ControlOption } from '../../lib/ui/primitives';
   import { bisContext } from '../../lib/bis/page-context';
-  import { bisBarGroups, bisBarSummary } from '../../lib/bis/bar-groups';
+  import { bisBarGroups } from '../../lib/bis/bar-groups';
   import { bandHash, bisBandPath, bisSpecPath, isFoldedBand } from '../../lib/bis/band-path';
   import { bisSeoCopy } from '../../lib/bis/seo-copy';
   import {
@@ -198,7 +209,6 @@
   /** A playstyle's list draws a two-hander's off hand as the dark "Two-handed" socket (spec 4.2). */
   const cells = $derived(styleModel ? twoHandedSockets(listCells) : listCells);
   const stops = $derived(itinerary(model, cells));
-  const stack = $derived(stackView(model));
   /** A style with no weights of its own: its guide's stat order fills What to stack. */
   const statOrder = $derived(shownStyle === fallbackStyle ? [] : (styleStatOrder[shownStyle ?? ''] ?? []));
   const figure = $derived(setFigureFor(model, state.sources, changed));
@@ -216,23 +226,40 @@
   // The spec's full name, the catalogue's own ("Feral Druid (Bear)"): the h1, the list's label, the guide link.
   const fullName = $derived(specLabel(spec));
   const seoSubject = $derived({ fullName, preRaid: preRaid || preRaidView });
-  const notes = $derived(
-    [
-      model.weights.hitCap
-        ? { text: model.weights.hitCap.text, title: model.weights.hitCap.title, testid: 'bis-hit-cap' }
-        : undefined,
-      model.weights.expertiseCap
-        ? {
-            text: model.weights.expertiseCap.text,
-            title: model.weights.expertiseCap.title,
-            testid: 'bis-expertise-cap',
-          }
-        : undefined,
-    ].filter((note) => note !== undefined),
-  );
-  /** The selected slot, else the doll's default (the first upgrade, else the first pick). */
+  /** The well's default (book spec 4.3): signed in, the first upgrade over what is worn; else the
+   *  pick with the largest lead over its next best, so the readout is never empty. */
+  const openingSlot = $derived.by(() => {
+    if (character !== undefined) return defaultSelection(cells);
+    const shown = new Map(
+      cells.filter((cell) => cell.item !== null).map((cell) => [cell.slot, cell.item!.id]),
+    );
+    const slot = defaultReadoutSlot(
+      model.rows.filter((row) => row.id !== undefined && shown.get(row.slot) === row.id),
+    );
+    return slot ?? defaultSelection(cells);
+  });
+  /** The selected slot, else the well's default. */
   const shownSlot = $derived(
-    selected !== null && cells.some((cell) => cell.slot === selected) ? selected : defaultSelection(cells),
+    selected !== null && cells.some((cell) => cell.slot === selected) ? selected : openingSlot,
+  );
+  const shownCell = $derived(cells.find((each) => each.slot === shownSlot));
+  const shownAlts = $derived(shownCell?.item ? alternativesFor(shownCell) : []);
+  /** The well's runners-up for a cell: only while it shows the band's own pick (a source filter's
+   *  re-pick has no published runners-up of its own). */
+  function alternativesFor(cell: DollCell): Alternative[] {
+    const row = model.rows.find((candidate) => candidate.slot === cell.slot);
+    return row !== undefined && row.id !== undefined && row.id === cell.item?.id
+      ? readoutAlternatives(row, items, model.unit)
+      : [];
+  }
+  /** The doll's meta, the control values word for word (book spec 4.3): "Level 60 · Raid-ready". */
+  const doll = $derived(
+    dollTitle({
+      spec: fullName,
+      level: bandSlug(state.band),
+      gear: context.presetsFor(state.faction, state.band).length > 1 ? presetLabel(state.preset) : undefined,
+      preRaid: state.band >= 60 && preRaidView,
+    }),
   );
   const preRaidAction = $derived.by(() => {
     if (!preRaidToggle) return undefined;
@@ -267,9 +294,14 @@
     }),
   );
   const groupsBar = $derived(
-    bisBarGroups(barPage, state, context.presetsFor(state.faction, state.band), playstyleBar),
+    bisBarGroups(
+      barPage,
+      state,
+      context.presetsFor(state.faction, state.band),
+      playstyleBar,
+      model.raceNotes?.[state.race],
+    ),
   );
-  const barSummary = $derived(bisBarSummary(groupsBar));
 
   function apply(next: BisPageState, push = true): void {
     if (data.models[bandModelKey(next.faction, next.band, next.preset)] === undefined) return;
@@ -327,7 +359,7 @@
     else if (param === STYLE_PARAM) chooseStyle(value);
   }
 
-  function onSources(next: SourceFilterKind[]): void {
+  function onSources(next: readonly SourceFilterKind[]): void {
     storeSources(state.band, next);
     whenReady(() => apply(withChange(state, { sources: next }, context)));
   }
@@ -343,17 +375,30 @@
     if (!isDefaultState(initial, context)) apply(initial, false);
   }
 
-  onMount(() => {
+  /** The full data failed: the first band stays shown, with the error line and Try again. */
+  let loadFailed = $state(false);
+
+  function load(): void {
     ready = loadFull();
     void ready
       .then(
         () => {
+          loadFailed = false;
           applyUrlState();
           void applyStoredStyle().catch(() => {}); // the default style stands
         },
-        (error: unknown) => console.error('BiS page data failed to load', error),
+        (error: unknown) => {
+          console.error('BiS page data failed to load', error);
+          loadFailed = true;
+        },
       )
-      .finally(() => document.documentElement.removeAttribute('data-bis-pending'));
+      .finally(() => {
+        document.documentElement.removeAttribute('data-bis-pending');
+      });
+  }
+
+  onMount(() => {
+    load();
     const show = (detail: BisShowDetail) => {
       if (root !== undefined) delete root.dataset.bisShow;
       if (!data.bands.includes(detail.band)) return;
@@ -394,14 +439,43 @@
       <small class="bis-who-as">{bisCopy.asLastLoggedOut}</small>
     </p>
   {/if}
-  {#if tip}
-    <div class="bis-tip" data-form={form} data-picked={selected !== null ? '' : undefined}>
-      <ItemTooltip model={tip} build={data.build} floating={false}>
-        {#snippet tail()}<BisSlotLines {cell} />{/snippet}
-      </ItemTooltip>
-    </div>
-  {/if}
+  <div class="bis-well">
+    {#if tip}
+      <div class="bis-tip" data-form={form} data-picked={selected !== null ? '' : undefined}>
+        <ItemTooltip model={tip} build={data.build} floating={false}>
+          {#snippet tail()}<BisSlotLines {cell} />{/snippet}
+        </ItemTooltip>
+      </div>
+    {:else if form === 'frame' && cells.every((each) => each.item === null)}
+      <p class="bis-well-empty" data-testid="bis-well-empty">
+        {bisCopy.sourcesEmpty}
+        <button type="button" class="bis-sim-link" onclick={() => onSources(SOURCE_FILTER_KINDS)}
+          >{bisCopy.showAllSources} ›</button
+        >
+      </p>
+    {/if}
+  </div>
   {#if character === undefined}{@render simLink()}{/if}
+{/snippet}
+
+<!-- The shown slot's runners-up, under the frame: the well cannot hold three whole rows under a
+     long tooltip, and a name is never cut (wow-player r2). Each row: icon, name, source, gain. -->
+{#snippet alternatives(alts: Alternative[])}
+  <section class="bis-alts" aria-label={bisCopy.alternativesTitle} data-testid="bis-alternatives">
+    <h3 class="bis-alts-title">{bisCopy.alternativesTitle}</h3>
+    <ul class="bis-alts-list">
+      {#each alts as alt (alt.id)}
+        <li class="bis-alt">
+          <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={24} />
+          <span class="bis-alt-text">
+            <ItemName id={alt.id} name={alt.name} quality={alt.quality} />
+            {#if alt.source}<small>{alt.source}</small>{/if}
+          </span>
+          {#if alt.dpsGain}<b class="bis-alt-gain">{alt.dpsGain}</b>{/if}
+        </li>
+      {/each}
+    </ul>
+  </section>
 {/snippet}
 
 <div
@@ -418,18 +492,23 @@
     {#snippet bar()}
       <ControlBar
         groups={groupsBar}
-        summary={barSummary}
         label="Best in slot controls"
-        labelsFrom={1920}
+        labelsFrom={0}
         onchange={onControl}
         testid="bis-controls"
       >
-        {#snippet tail()}
+        {#snippet end()}
           <BisSources on={state.sources} {counts} band={state.band} onchange={onSources} />
         {/snippet}
       </ControlBar>
     {/snippet}
 
+    {#if loadFailed}
+      <!-- Loaded on demand: the error state is rare and the island's budget is full. -->
+      {#await import('../ui/LoadError.svelte') then { default: LoadError }}
+        <LoadError message={bisCopy.loadFailed} onRetry={load} testid="bis-load-error" />
+      {/await}
+    {/if}
     <div class="bis-pending-hide" data-testid={`bis-band-${state.faction}-${state.band}`}>
       <div class="bis-top">
         <div class="bis-doll">
@@ -438,7 +517,7 @@
             build={data.build}
             title={bisSeoCopy.heading(seoSubject)}
             shortTitle={fullName}
-            meta={bisCopy.frameMeta(model.label, state.band >= 60 && seoSubject.preRaid)}
+            meta={doll.meta}
             figure={figure ? { value: figure.value, unit: figureUnit } : undefined}
             avatar={character?.avatar ?? null}
             render={character?.render ?? null}
@@ -449,6 +528,7 @@
             label={`${fullName} best in slot, ${model.label}`}
             testid="bis-doll"
           />
+          {#if shownAlts.length > 0}<div class="bis-alts-wrap">{@render alternatives(shownAlts)}</div>{/if}
           {#if (marked || styleMissing) && shownStyle !== undefined}
             <div class="bis-after">
               <Plate flush={false}>
@@ -476,9 +556,8 @@
         </div>
         <BisSide
           {model}
-          {stack}
-          {stops}
-          {notes}
+          {cells}
+          build={data.build}
           weightsHref={simWeightsHref(model.answer.simHref)}
           whereAction={preRaidAction}
           {statOrder}
@@ -554,6 +633,89 @@
   }
   .bis-after {
     margin-top: 12px;
+  }
+  /* The well (book spec 4.3): the tooltip, then its Alternatives at the tooltip's own width. The
+     tooltip keeps its height; the Alternatives give way when the centre runs out of room. */
+  .bis-well {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 0;
+  }
+  .bis-well > .bis-tip {
+    flex: none;
+  }
+  /* The source filter emptied every slot: say so, with the press that turns every source back on. */
+  .bis-well-empty {
+    max-width: 260px;
+    text-align: center;
+    color: var(--color-text);
+    font-size: 14px;
+  }
+  .bis-well-empty button {
+    display: block;
+    margin: 6px auto 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  /* The Alternatives under the frame, on the client's dark tooltip ground so the quality colours
+     read as they do in game; only beside the frame form (the phone list's readout is the item's
+     own tooltip, book spec 4.3). */
+  .bis-doll {
+    container-type: inline-size;
+  }
+  .bis-alts-wrap {
+    display: none;
+    margin-top: 12px;
+  }
+  @container (min-width: 423px) {
+    .bis-alts-wrap {
+      display: block;
+    }
+  }
+  .bis-alts {
+    padding: 8px 12px;
+    border: 1px solid var(--color-tooltip-edge);
+    border-radius: var(--radius-icon);
+    background: var(--color-tooltip);
+  }
+  .bis-alts-title {
+    margin: 0 0 4px;
+    color: var(--color-muted);
+    font: 600 12px/16px var(--font-body);
+  }
+  .bis-alts-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bis-alt {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .bis-alt-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .bis-alt-text small {
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .bis-alt-gain {
+    color: var(--color-muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   /* The one quiet line for a style not yet checked against logs (spec section 8): 12/16, muted
      ink on the card ground (a Plate), never on the page ground. */

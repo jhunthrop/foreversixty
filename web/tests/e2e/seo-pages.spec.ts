@@ -43,7 +43,7 @@ test.describe('without JavaScript, as a crawler fetches', () => {
       'https://foreversixty.gg/bis/warrior/fury',
     );
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fury Warrior BiS');
-    await expect(page.locator('.pdf-frame .pdf-meta')).toHaveText('Pre-raid 60');
+    await expect(page.locator('.pdf-frame .pdf-meta')).toHaveText('Level 60 · Raid-ready');
     // The folded leveling bands are in its HTML, Alliance shown.
     const leveling = page.getByTestId('bis-leveling');
     await expect(leveling.getByRole('heading', { level: 2 })).toHaveText('Leveling 20 to 59');

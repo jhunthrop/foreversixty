@@ -22,6 +22,11 @@ import { filterKindOfSource, pickKinds } from './source-filter';
 import { resolveSourceCell, type SourceCell } from './source-cell';
 import { fullSourceLine, standingOf, type InstanceLevels } from './source-line';
 import type { TankHeadline } from './tank-view';
+import { raceMargin, type RaceSweep } from './readout';
+import { stackPanel, type StackPanel } from './stack-view';
+import { dungeonsOnlyLine } from './sources-view';
+import { expertiseIsGained } from './expertise-cap';
+import { bandHasNumbers } from './style-model';
 import type {
   BisAlternative,
   BisBand,
@@ -100,7 +105,8 @@ export interface BisRowModel {
   /** The enchant the raid-ready set wears here, by name. */
   enchant?: string;
   setBonus?: string;
-  /** Runners-up, best first, DPS against the pick (negative is worse). */
+  /** Runners-up, best first (sorted here, so the page never sorts), DPS against the pick
+   *  (negative is worse). */
   alts: BisCandidate[];
   /** The runners-up carry no figure: a style band the ranker has not simmed (`style-model.ts`). */
   unpriced?: true;
@@ -116,6 +122,8 @@ export interface BisAnswerModel {
   figure?: string;
   error?: number;
   filtered?: Partial<Record<BisFilteredSetKey, BisFilteredSetDps>>;
+  /** Where to go's closing line, worded at build time (sources-view.ts `dungeonsOnlyLine`). */
+  dungeonsOnly?: string;
   tank?: TankHeadline;
   healer?: HealerSetView;
   /** The trust line's facts, in order (§5.10 item 6). */
@@ -136,6 +144,9 @@ export interface BisWeightsModel {
   haste?: string;
   hitCap?: HitCapLine;
   expertiseCap?: ExpertiseCapLine;
+  /** What to stack's share bars, footer and Hit to cap figures (lib/bis/stack-view.ts), built
+   *  here at build time so the page's island carries the words, not the arithmetic. */
+  stack?: StackPanel;
 }
 
 export interface BisBandModel {
@@ -152,6 +163,9 @@ export interface BisBandModel {
   rows: BisRowModel[];
   /** True when the file publishes no `by_kind`: filters re-pick over the listed runners-up. */
   listedOnly: boolean;
+  /** The race select's caption per race the band's sweep measured ("Human · 0.4% under Night Elf",
+   *  lib/bis/readout.ts `raceMargin`), worded here at build time so the island carries no arithmetic. */
+  raceNotes?: Record<string, string>;
   /** A two-handed main hand: "Legionite Glaive is a two-hander: the off hand stays empty". */
   weaponNote?: string;
 }
@@ -266,6 +280,7 @@ function rowModel(
   faction: Faction,
   deps: PageModelDeps,
   mainHand: BisSlot | undefined,
+  priced: boolean,
 ): BisRowModel {
   const sources: Record<number, BisSourceInfo> = {};
   const base = { slot: row.slot, label: row.slotLabel, alts: [] as BisCandidate[], sources };
@@ -304,7 +319,10 @@ function rowModel(
   return {
     ...base,
     id: raw.item_id,
-    alts: (raw.alternatives ?? []).map((alt) => ({ id: alt.item_id, delta: alt.dps_delta })),
+    alts: (raw.alternatives ?? [])
+      .filter((alt) => !priced || alt.dps_delta !== 0)
+      .map((alt) => ({ id: alt.item_id, delta: alt.dps_delta }))
+      .sort((a, b) => b.delta - a.delta),
     ...(raw.ranking
       ? { ranking: raw.ranking.map((entry) => ({ id: entry.item_id, delta: entry.dps_delta })) }
       : {}),
@@ -358,13 +376,22 @@ function trustFacts(file: BisFile, raw: BisBand, info: BandInfo): string[] {
   return facts;
 }
 
+/** "1,234.5" -> 1234.5: the shown figure as the number the dungeons-only gap is measured from. */
+function figureValue(figure: string): number {
+  return Number(figure.replace(/,/g, ''));
+}
+
 function answerModel(file: BisFile, raw: BisBand, info: BandInfo, deps: PageModelDeps): BisAnswerModel {
   const preset = presetOf(raw);
   const meta = preset === 'raid' ? file.presets?.raid : undefined;
+  const figure = info.tank === undefined ? (info.healer?.figure ?? oneDecimal(raw.set_dps)) : undefined;
+  const dungeonsOnly =
+    figure === undefined ? undefined : dungeonsOnlyLine(raw.filtered_set_dps, figureValue(figure), info.unit);
   return {
-    figure: info.tank === undefined ? (info.healer?.figure ?? oneDecimal(raw.set_dps)) : undefined,
+    figure,
     ...(raw.set_dps_error === undefined ? {} : { error: raw.set_dps_error }),
     ...(raw.filtered_set_dps === undefined ? {} : { filtered: raw.filtered_set_dps }),
+    ...(dungeonsOnly === undefined ? {} : { dungeonsOnly }),
     ...(info.tank === undefined ? {} : { tank: info.tank }),
     ...(info.healer === undefined ? {} : { healer: info.healer }),
     trust: trustFacts(file, raw, info),
@@ -381,7 +408,10 @@ export function bandModelFor(info: BandInfo, raw: BisBand, deps: PageModelDeps):
   const faction = raw.faction as Faction;
   const bySlot = new Map(raw.slots.map((slot) => [slot.slot, slot]));
   const mainHand = bySlot.get('main_hand');
-  const rows = info.rows.map((row) => rowModel(row, bySlot.get(row.slot), faction, deps, mainHand));
+  // A priced band's runner-up at exactly 0 was never simmed against the pick (a two-hander beside a
+  // dual-wield pick, a cloth piece for a warrior): no sim lands on 0.000, so it is not a tie.
+  const priced = bandHasNumbers(raw);
+  const rows = info.rows.map((row) => rowModel(row, bySlot.get(row.slot), faction, deps, mainHand, priced));
   const twoHander =
     mainHand !== undefined && typeof mainHand.item_id === 'number' && isTwoHand(mainHand, deps.details);
   return {
@@ -400,11 +430,31 @@ export function bandModelFor(info: BandInfo, raw: BisBand, deps: PageModelDeps):
       ...(info.hasteCaptionLine === undefined ? {} : { haste: info.hasteCaptionLine }),
       ...(info.hitCap === undefined ? {} : { hitCap: info.hitCap }),
       ...(info.expertiseCap === undefined ? {} : { expertiseCap: info.expertiseCap }),
+      stack: stackPanel({
+        rows: info.scaleRows,
+        hit: raw.hit_to_cap,
+        // Haste per 1% only where an item of the band carries haste: otherwise no gear raises it.
+        hasteFactor: raw.haste_on_items === false ? undefined : info.hasteFactor,
+        ...(raw.expertise_to_cap && expertiseIsGained(raw.expertise_to_cap)
+          ? { expertiseToCap: raw.expertise_to_cap.dodge, expertiseParry: raw.expertise_to_cap.parry }
+          : {}),
+      }),
     },
+    ...(raw.race_sweep ? { raceNotes: raceNotesOf(raw.race_sweep) } : {}),
     rows,
     listedOnly: !raw.slots.some((slot) => slot.by_kind !== undefined),
     ...(twoHander ? { weaponNote: `${mainHand.item_name} is a two-hander: the off hand stays empty.` } : {}),
   };
+}
+
+/** Each measured race's caption, keyed by its slug. */
+function raceNotesOf(sweep: RaceSweep): Record<string, string> {
+  return Object.fromEntries(
+    sweep.races.flatMap((entry) => {
+      const note = raceMargin(sweep, entry.race);
+      return note === undefined ? [] : [[entry.race, note] as const];
+    }),
+  );
 }
 
 /** Every id a set of band models names, for the item dictionary and the tooltip models. */

@@ -37,12 +37,24 @@ export const bisCopy = {
   setTitle: 'This set',
   openInSim: 'Open in the sim',
   allWeightsLink: 'All stat weights in the sim',
+  /** What to stack's empty state (book spec 5). */
+  noWeightsYet: 'No weights for this spec yet.',
   asLastLoggedOut: 'As last logged out',
   whoLine: (level: number, raceClass: string | undefined): string =>
     `Level ${level}${raceClass ? ` ${raceClass}` : ''}`,
   offHandCovered: (twoHander: string): string => `${twoHander} is a two-hander: the off hand stays empty.`,
   /** The title bar's meta: "20 to 29", "Pre-raid 60". The faction is the control band's. */
-  frameMeta: (bandLabel: string, preRaid = false): string => `${preRaid ? 'Pre-raid ' : ''}${bandLabel}`,
+  /** The well's runners-up under the slot's tooltip (book spec 4.3). */
+  alternativesTitle: 'Alternatives',
+  /** The Sources filter leaves no pick at this band: the well says so and offers every source. */
+  sourcesEmpty: 'Nothing in these sources for this band.',
+  showAllSources: 'Show all sources',
+  /** Where to go with no pick to route to. */
+  whereEmpty: 'Nothing to list from these sources.',
+  /** The full page data failed (book spec 4.3 States); the first band stays shown. */
+  loadFailed: 'The BiS list did not load.',
+  /** A slot whose every runner-up ties the pick: "Ties with Ancient Bone Bow". */
+  tiesWith: 'Ties with',
   noDataYet: 'No leveling BiS list yet for this spec.',
   noDataYetBody:
     'The simulator has not ranked this spec’s gear across the level ranges yet. Check back once the nightly ranking run covers it.',
@@ -108,6 +120,10 @@ export const bisCopy = {
    *  its own implementation lives in `items/source-labels.ts`, this file's own import. */
   craftedSourceLabel,
   vendorSourceLabel: (npc: string): string => `Vendor: ${npc}`,
+  /** "Theramore Expeditionary Force reputation": the one title of a reputation source, on the BiS
+   *  row's source line, its Where to go group and Home's New best in slot. Every faction named is
+   *  one the client lists (forever-reputations.test.ts). */
+  reputationTitle: (factionName: string): string => `${factionName} reputation`,
   repSourceLabel: (factionName: string, standing?: string): string =>
     standing === undefined ? factionName : `${factionName} (${standing})`,
   placeSourceLabel: (place: string): string => place,

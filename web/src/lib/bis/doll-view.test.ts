@@ -148,7 +148,7 @@ describe('dollCellFor, signed out', () => {
       OUT,
     );
     expect(tie.gain?.basis).toEqual({
-      prefix: '−0.4 DPS vs',
+      prefix: '+0.4 DPS vs',
       item: { id: 5, name: 'Item 5', quality: 1, icon: undefined },
     });
     expect(JSON.stringify(tie.gain)).not.toContain("Trapper's Leather Hood");
@@ -166,11 +166,11 @@ describe('dollCellFor, signed out', () => {
       { ...OUT, unit: 'score' },
     );
     expect(tie.gain?.basis?.item?.name).toBe("Serpent's Shoulders");
-    expect(tie.gain?.basis?.prefix).toBe('−2.3 score vs');
+    expect(tie.gain?.basis?.prefix).toBe('+2.3 score vs');
     expect(tie.gain?.value).toBe('Same');
   });
 
-  it('says "No close alternative" when every runner-up ties', () => {
+  it('names the tie when every runner-up ties', () => {
     const tie = dollCellFor(
       {
         ...ROW,
@@ -181,7 +181,8 @@ describe('dollCellFor, signed out', () => {
       },
       OUT,
     );
-    expect(tie.gain?.basis).toEqual({ prefix: 'No close alternative' });
+    expect(tie.gain?.basis?.prefix).toBe('Ties with');
+    expect(tie.gain?.basis?.item).toBeDefined();
     expect(tie.gain?.value).toBe('Same');
   });
 

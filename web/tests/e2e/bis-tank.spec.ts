@@ -60,10 +60,12 @@ test('the Raid-ready / Bare control switches the displayed figures', async ({ pa
 test('What to stack reads in score, never DPS, with the expertise line', async ({ page }) => {
   await open(page);
   const weights = page.getByTestId('bis-weights');
-  await expect(weights.locator('dt')).not.toHaveCount(0);
+  await expect(weights.locator('[data-testid^="bis-weight-row-"]')).not.toHaveCount(0);
   await expect(weights.getByTestId('bis-weights-unit')).toHaveText(/^1\.00 = \d+\.\d{3} score$/);
   await expect(weights).not.toContainText('DPS');
-  await expect(weights.getByTestId('bis-expertise-cap')).toContainText(/^Expertise to cap: /);
+  await expect(weights.getByTestId('bis-weights-expertise')).toHaveText(
+    /^Expertise \d+(\.\d)? to cap, \d+(\.\d)? for parry$/,
+  );
 });
 
 test('nothing at band level says DPS on a tank band but its own damage', async ({ page }) => {

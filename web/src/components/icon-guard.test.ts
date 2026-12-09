@@ -62,6 +62,7 @@ const RULES: readonly Rule[] = [
         // The primitives that own the hook: the name, the row, the doll, the icon's own hover.
         'components/ui/ItemName.svelte',
         'components/ui/ItemRow.svelte',
+        'components/ui/ItemIcon.svelte',
         'components/ui/PaperdollFrame.svelte',
         'components/ui/SpellIcon.svelte',
         // The host that opens the tooltip from the hook.

@@ -108,13 +108,19 @@ export function bisPreset(spec: string, preset: BisPresetId): PresetFile {
   return found;
 }
 
-/** "Hit to cap: 7% for specials[, 27% for white swings]" for a whole-percent melee cap. */
-export function hitCapText(hitToCap: BisHitToCapFile): string {
+/** What to stack's Hit to cap figures for a melee band (book spec 4.3), labels then values:
+ *  the set's hit, then each cap's distance, "capped" at none to go. */
+export function hitCapFigures(hitToCap: BisHitToCapFile): { labels: string[]; values: string[] } {
   // One decimal, trailing zero dropped: the page's own formatCapPercent (lib/bis/hit-cap.ts).
   const pct = (value: number): string => String(Number(value.toFixed(1)));
-  const white = hitToCap.white === undefined ? '' : `, ${pct(hitToCap.white)}% for white swings`;
-  const spell = hitToCap.spell === undefined ? '' : `, ${pct(hitToCap.spell)}% for spells`;
-  return `Hit to cap: ${pct(hitToCap.specials)}% for specials${white}${spell}`;
+  const toGo = (value: number): string => (value <= 0 ? 'capped' : `${pct(value)}% to go`);
+  const figures: [string, string][] = [
+    ['Hit on this set', `${pct(hitToCap.baseline)}%`],
+    ['Specials, 9% cap', toGo(hitToCap.specials)],
+  ];
+  if (hitToCap.white !== undefined) figures.push(['White swings, 28% cap', toGo(hitToCap.white)]);
+  if (hitToCap.spell !== undefined) figures.push(['Spells, 16% cap', toGo(hitToCap.spell)]);
+  return { labels: figures.map(([label]) => label), values: figures.map(([, value]) => value) };
 }
 
 const WHOLE = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });

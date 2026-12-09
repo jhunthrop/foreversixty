@@ -195,7 +195,11 @@ const PAGE_ISLAND_BUDGETS = [
   // through the shared ui/SpellIcon and ItemIcon with iconUrl. Measured 85,177 on the merged
   // fixture build, with the usual ~0.5 KB slack.
   // Closure 85,700 -> 90,700, batch L (2026-11-11): the shared Crest, CharacterName and crest.css (lane D) and the shared states, copy and retry (lane E) ride in every island's startup closure; measured on the box's fixture and real-data builds of the merged tree, which read the same, with the usual ~2% slack. BisSpecPage read 88,966.
-  { component: 'BisSpecPage', limitBytes: 20 * 1024, closureLimitBytes: 90700 },
+  // Closure 90,700 -> 91,600, book redesign integration (2026-12-08): the BiS lane's control bar,
+  // doll readout, What to stack and Where to go read 90,651 alone; merged with the tier list and
+  // Home lanes (the spec crest path, the control bar's tablet-only group, the shared primitives)
+  // and the hover-owning ItemIcon it measures 91,100 on the fixture build. ~0.5% slack.
+  { component: 'BisSpecPage', limitBytes: 20 * 1024, closureLimitBytes: 91600 },
   // The shared dropdown's lazy chunk (design/specs/2026-10-30-controls-charts.md §A11.2):
   // lib/ui/listbox.ts with its list renderer, the popover core and Floating UI, loaded after
   // first paint on a fine pointer only. The spec asked for 9 KB; it measures 10,221 bytes
@@ -203,7 +207,9 @@ const PAGE_ISLAND_BUDGETS = [
   // offset, shift and size is about 5.1 KB on its own (its autoUpdate and hide were replaced
   // by popover.ts's own watcher to save 1 KB). 10.5 KB holds it with the fixture/CI gap.
   // Closure 17,276 -> 17,800, batch L (2026-11-11): the shared Crest, CharacterName and crest.css (lane D) and the shared states, copy and retry (lane E) ride in every island's startup closure; measured on the box's fixture and real-data builds of the merged tree, which read the same, with the usual ~2% slack. listbox read 17,460.
-  { component: 'listbox', limitBytes: 10.5 * 1024, closureLimitBytes: 17800 },
+  // Closure 17,800 -> 18,000, book redesign integration (2026-12-08): lib/ui/primitives.ts gained
+  // the control bar's caption and tablet-only fields and the row hairline; measured 17,809.
+  { component: 'listbox', limitBytes: 10.5 * 1024, closureLimitBytes: 18000 },
   // The top bar's utilities (spec 2026-12-07-top-bar.md): the next raid, Boost, Messages and the
   // bell with their counts, on every page signed in, hydrated after load. Measured 4,293 gzipped
   // (closure 60,702, most of it the Svelte runtime and the me query every shell island shares) on

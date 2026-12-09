@@ -47,13 +47,23 @@ function shotPath(shot: BookShot): string {
   return path.join(REVIEWS, shot.step, `${shot.name}-${shot.width}${state}${scrolled}.png`);
 }
 
-/** Textures painted and fonts loaded: nothing arrives after the shutter. */
+/** Textures painted, fonts loaded and every lazy image fetched (a full-page shot never scrolls
+ *  them into view, so below-the-fold icons would draw as bare frames): nothing arrives after the
+ *  shutter. */
 async function settle(page: Page): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-tex', 'ready');
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    const lazy = [...document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')];
+    for (const img of lazy) img.loading = 'eager';
+    await Promise.all(lazy.map((img) => img.decode().catch(() => undefined)));
+    await document.fonts.ready;
+  });
 }
 
 async function scrollBy(page: Page, px: number): Promise<void> {
+  // Wheel over the page's centre: at the corner the pointer sits on the nav, which scrolls itself.
+  const viewport = page.viewportSize();
+  if (viewport !== null) await page.mouse.move(viewport.width / 2, viewport.height / 2);
   await page.mouse.wheel(0, px);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(px - 1);
 }

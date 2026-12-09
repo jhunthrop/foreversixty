@@ -461,6 +461,15 @@ export interface BisHealBandPulls {
   pull: { dungeon: string; mobs: { name: string; count: number }[] };
 }
 
+/** `BisBand.race_sweep`: each race's measured figure and the best race's lead over the guide's. */
+export interface BisRaceSweep {
+  guide_race?: string;
+  best_race: string;
+  margin?: number;
+  margin_pct?: number;
+  races: { race: string; score: number; error?: number }[];
+}
+
 export interface BisBand {
   /** The role the band was ranked for. Absent on a file published before roles:
    *  `normaliseBisFile` defaults it to `'dps'`. On a healer band every `*_dps*` key is
@@ -483,6 +492,9 @@ export interface BisBand {
   talents: string;
   talent_points: number;
   weights: BisStatWeight[];
+  /** The race sweep (`sim/cmd/leveling-bis`): every playable race's set figure on this band's
+   *  gear, the best one and its margin over the guide's race. Absent on older files. */
+  race_sweep?: BisRaceSweep | null;
   /** See `BisHitToCap`. Absent on a file published before the key, and on a spec with no hit table;
    *  `normaliseBisFile` (`load.ts`) defaults it to `null`. */
   hit_to_cap?: BisHitToCap | null;

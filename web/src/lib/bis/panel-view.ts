@@ -495,6 +495,8 @@ export interface BandInfo {
   /** Haste's own one-line caption (`hasteCaptionFor`) -- `undefined` when this spec carries
    *  no haste weight_stat, or the band's own weights could not be trusted at all. */
   hasteCaptionLine: string | undefined;
+  /** Haste per 1% on the table's 1.00 (`hasteFactorFor`); undefined when not measured. */
+  hasteFactor?: number;
   /** The "Hit to cap" line under the rail (`hitCapLine`) -- `undefined` when the band
    *  publishes no `hit_to_cap` (a caster, or a file older than the key). */
   hitCap: HitCapLine | undefined;
@@ -627,6 +629,7 @@ export function bandInfosFor(
         scaleRows,
         scaleNoteLine,
         hasteCaptionLine,
+        ...(scale.hasteFactor === undefined ? {} : { hasteFactor: scale.hasteFactor }),
         hitCap: hitCapLine(bandData.hit_to_cap),
         expertiseCap: expertiseCapLine(bandData.expertise_to_cap),
         totalSlots,

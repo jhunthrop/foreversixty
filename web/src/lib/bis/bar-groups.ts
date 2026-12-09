@@ -14,6 +14,8 @@ import type { BisPresetId, Faction } from './types';
 /** Fits "Night Elf"; the rare long race name ("High Order Skyborne") truncates in the field only. */
 const RACE_FIELD_PX = 112;
 const FACTIONS: readonly Faction[] = ['alliance', 'horde'];
+/** The preset group's name and caption (book spec 3.2, verdict wow SHOULD 7). */
+const GEAR_LABEL = 'Gear';
 
 export interface BisBarPage {
   spec: string;
@@ -32,11 +34,20 @@ export function bisBarGroups(
   state: Pick<BisPageState, 'band' | 'faction' | 'preset' | 'race'>,
   presets: readonly BisPresetId[],
   playstyle?: ControlGroup,
+  raceNote?: string,
 ): ControlGroup[] {
   const groups: ControlGroup[] = [
-    { label: 'Spec', param: 'spec', kind: 'segmented', options: page.specOptions, value: page.spec },
+    {
+      label: 'Spec',
+      param: 'spec',
+      kind: 'segmented',
+      options: page.specOptions,
+      value: page.spec,
+      summary: false,
+    },
     {
       label: 'Level',
+      caption: 'Level',
       param: 'band',
       kind: 'segmented',
       options: page.bands.map((band) => ({
@@ -51,6 +62,7 @@ export function bisBarGroups(
       label: 'Faction',
       param: 'faction',
       kind: 'segmented',
+      trough: true,
       options: [
         { value: 'alliance', label: 'Alliance', faction: 'alliance' },
         { value: 'horde', label: 'Horde', faction: 'horde' },
@@ -61,7 +73,8 @@ export function bisBarGroups(
   if (playstyle !== undefined) groups.push(playstyle);
   if (presets.length > 1) {
     groups.push({
-      label: 'Profile',
+      label: GEAR_LABEL,
+      caption: GEAR_LABEL,
       param: 'preset',
       kind: 'segmented',
       options: presets.map((preset) => ({ value: preset, label: presetLabel(preset) })),
@@ -75,20 +88,16 @@ export function bisBarGroups(
     options: page.raceOptions[state.faction],
     value: state.race,
     fieldWidth: RACE_FIELD_PX,
+    summary: false,
+    ...(raceNote === undefined ? {} : { caption: raceNote }),
   });
   return groups;
-}
-
-/** The phone line: range, faction and profile. The spec is the doll's title and the race sits in
- *  the open stack, so the line fits 390 without cutting a word. */
-export function bisBarSummary(groups: readonly ControlGroup[]): string {
-  return controlSummary(groups.filter((group) => group.param !== 'spec' && group.param !== 'race'));
 }
 
 /** What the bar shows at one faction and band, opened from the page's default. */
 export interface BisBarState {
   summary: string;
-  /** The Profile group shows. */
+  /** The Gear (preset) group shows. */
   profile: boolean;
 }
 
@@ -107,7 +116,7 @@ export function bisBarStates(
         const presets = presetsOffered(data, faction, band);
         return [
           barStateKey(faction, band),
-          { summary: bisBarSummary(bisBarGroups(page, state, presets)), profile: presets.length > 1 },
+          { summary: controlSummary(bisBarGroups(page, state, presets)), profile: presets.length > 1 },
         ];
       }),
   );

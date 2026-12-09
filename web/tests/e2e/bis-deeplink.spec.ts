@@ -34,6 +34,9 @@ test('the default band never shows under a deep link: the doll is hidden until t
   });
   await page.goto('/bis/hunter/marksmanship?band=60');
   await expect(page.locator('html[data-bis-pending]')).toHaveCount(1);
-  await expect(page.locator('[data-testid^="bis-band-alliance-"]')).toBeHidden();
+  // The frame and its empty sockets keep their place (ui/PaperdollFrame --pdf-content); no item shows.
+  await expect(
+    page.locator('[data-testid^="bis-band-alliance-"] .pdf-icon:not(.pdf-socket)').first(),
+  ).toBeHidden();
   await expect(page.getByTestId('bis-band-alliance-60')).toBeVisible({ timeout: 10_000 });
 });

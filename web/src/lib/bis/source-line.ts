@@ -6,6 +6,7 @@
 // data/curated/raids/events.json) and the item's bind rule. A fact the data does not carry is
 // left out, never guessed: the craft skill and quest zone show only when loot.json carries them
 // (loot-fields lane), and a source's own level range wins over the curated instance table.
+import { bisCopy } from './copy';
 import { describeSourceCell, type SourceCell } from './source-cell';
 import { titleCase } from '../text';
 
@@ -54,7 +55,7 @@ export function fullSourceLine(cell: SourceCell, context: SourceLineContext): st
         : `Crafted · ${titleCase(cell.name)} (skill ${cell.skill})`;
     case 'rep':
       return [
-        `${cell.faction} reputation`,
+        bisCopy.reputationTitle(cell.faction),
         cell.standing === undefined ? undefined : titleCase(cell.standing),
         cell.place,
       ]

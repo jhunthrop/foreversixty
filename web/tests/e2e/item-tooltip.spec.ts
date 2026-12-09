@@ -9,6 +9,11 @@
 // tooltip host below is untouched by that ruling and remains this file's full coverage.
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { ACTIVE_BUILD } from './support/active-build';
+import { bisBand } from './support/bis-file';
+import { REPO_ROOT } from './support/parity';
 
 // Lane bis-tooltip-host (2026-09-29): /bis/<class>/<spec> no longer wraps each row in its
 // own ItemHover island -- one shared BisTooltipHost island now delegates hover/focus/tap
@@ -151,4 +156,65 @@ test('the item tooltip keeps the game look: its ground and edge, no texture', as
     return { ground: style.backgroundColor, edge: style.borderTopColor, texture: style.backgroundImage };
   });
   expect(look).toEqual({ ground: 'rgb(6, 9, 20)', edge: 'rgb(139, 143, 156)', texture: 'none' });
+});
+
+// Book spec 4.3 and tenet 8: the well's tooltip words every line the client does, from item data
+// only: the ratings by their client names, the bind line, Requires Level. Three slot kinds.
+interface ItemRow {
+  id: number;
+  name: string;
+  stats: Record<string, number>;
+  bonding: 'pickup' | 'equip' | 'use' | null;
+  required_level: number;
+}
+
+const CLIENT_RATING: Readonly<Record<string, string>> = { crit: 'Critical Strike Rating', hit: 'Hit Rating' };
+const BIND_LINE: Readonly<Record<string, string>> = {
+  pickup: 'Binds when picked up',
+  equip: 'Binds when equipped',
+  use: 'Binds when used',
+};
+const SLOT_KINDS: readonly (readonly string[])[] = [
+  ['head', 'shoulder', 'chest', 'legs', 'hands', 'feet', 'wrist', 'waist', 'back'],
+  ['neck', 'finger1', 'finger2'],
+  ['trinket1', 'trinket2'],
+];
+
+test('the well words ratings, the bind line and Requires Level as the client does', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'the frame shows from 423 px; a phone has the list form');
+  const file = path.join(REPO_ROOT, 'data/builds', ACTIVE_BUILD, 'items/warrior.json');
+  const items = new Map(
+    (JSON.parse(readFileSync(file, 'utf8')) as { items: ItemRow[] }).items.map((item) => [item.id, item]),
+  );
+  const picks = new Map(
+    (bisBand('warrior-fury', 'alliance', 60).slots ?? []).map((slot) => [
+      slot.slot,
+      items.get(slot.item_id ?? 0),
+    ]),
+  );
+  const rated = (item: ItemRow | undefined): item is ItemRow =>
+    item !== undefined && Object.keys(item.stats).some((stat) => stat in CLIENT_RATING);
+  const chosen = SLOT_KINDS.map((slots) => slots.find((slot) => rated(picks.get(slot))));
+  expect(chosen.filter(Boolean).length).toBeGreaterThanOrEqual(2);
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/bis/warrior/fury?band=60');
+  await expect(page.locator('html[data-bis-pending]')).toHaveCount(0);
+  const tooltip = page.locator('[data-region="paperdoll-centre"]').getByTestId('item-tooltip');
+  for (const slot of chosen) {
+    if (slot === undefined) continue;
+    const item = picks.get(slot)!;
+    await page.getByTestId(`paperdoll-frame-slot-${slot}`).hover();
+    await expect(tooltip).toContainText(item.name);
+    for (const [stat, label] of Object.entries(CLIENT_RATING)) {
+      if (item.stats[stat] !== undefined)
+        await expect(tooltip).toContainText(`+${item.stats[stat]} ${label}`);
+    }
+    if (item.bonding !== null) await expect(tooltip).toContainText(BIND_LINE[item.bonding]!);
+    if (item.required_level > 1) await expect(tooltip).toContainText(`Requires Level ${item.required_level}`);
+    await expect(tooltip).not.toContainText(/Crit rating|Hit rating/);
+  }
 });

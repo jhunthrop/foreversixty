@@ -5,13 +5,15 @@
 // lib/home/week-view.ts words it.
 import {
   bandEntry,
+  instanceLevels,
   itemDetails,
   loadBisFile,
   loadLootFile,
   loadPublishedBisFile,
   readSpecCatalog,
 } from '../bis/load';
-import { describeSourceCell, resolveSourceCell } from '../bis/source-cell';
+import { resolveSourceCell } from '../bis/source-cell';
+import { fullSourceLine, type InstanceLevels } from '../bis/source-line';
 import type { BisFile, Faction, LootQuestsFile, SpecCatalogEntry } from '../bis/types';
 import type { LootFile } from '../sim/loot';
 import { SLOT_LABELS, type Slot } from '../planner/types';
@@ -52,6 +54,7 @@ function picksFor(
   faction: Faction,
   build: string,
   loot: LootFile & LootQuestsFile,
+  levels: InstanceLevels,
 ): WeekPick[] {
   const now = bandEntry(current, WEEK_BAND, faction);
   const was = bandEntry(previous, WEEK_BAND, faction);
@@ -71,8 +74,12 @@ function picksFor(
         classSlug: entry.class_slug,
         specName: name,
         slot: slotWord(slot.slot),
-        // The BiS page's own source line: the faction's quest, the boss and its drop chance.
-        source: describeSourceCell(resolveSourceCell(slot, faction, loot, slot.source)),
+        // The BiS row's own source line (bis/source-line.ts): the boss, the instance and its
+        // drop chance, a reputation as "<faction> reputation · Revered · <place>".
+        source: fullSourceLine(resolveSourceCell(slot, faction, loot, slot.source), {
+          instanceLevels: levels,
+          ...(detail?.bonding ? { bonding: detail.bonding } : {}),
+        }),
       };
     });
 }
@@ -91,6 +98,7 @@ export function loadWeekViews(current: TierData): Record<Faction, WeekView> | nu
   if (build === null || previous === null) return null;
   const catalog = readSpecCatalog();
   const loot = loadLootFile(build);
+  const levels = instanceLevels();
   const files = catalog.flatMap((entry) => {
     const now = loadBisFile(entry.spec, build);
     const was = loadPublishedBisFile(entry.spec, previous.build);
@@ -101,7 +109,7 @@ export function loadWeekViews(current: TierData): Record<Faction, WeekView> | nu
     const picks = roundRobin(
       files
         .toSorted((a, b) => order.indexOf(a.entry.spec) - order.indexOf(b.entry.spec))
-        .map(({ entry, now, was }) => picksFor(entry, now, was, faction, build, loot)),
+        .map(({ entry, now, was }) => picksFor(entry, now, was, faction, build, loot, levels)),
     );
     const view = weekView({
       basis: previous.basis,

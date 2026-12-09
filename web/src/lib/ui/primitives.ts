@@ -127,6 +127,12 @@ export interface ControlGroup {
   /** The group shows from 768 only: a refinement (the tier list's class filter) that would make an
    *  `inline` phone bar a third sticky row over a list short enough to scan. */
   fromTablet?: boolean;
+  /** A 12/16 muted caption over the group from 768 (book spec 3.2: "Level" over the band strip,
+   *  "Gear" over the preset; the BiS race margin over the race select). It takes no room in the
+   *  row, so the controls keep one line; on a phone it shows under the label when it says more. */
+  caption?: string;
+  /** False leaves the group out of the phone's summary line (the BiS spec is the doll's title). */
+  summary?: false;
 }
 
 /** One group's choice on the phone bar's line; a faction choice carries its faction for the crest. */
@@ -139,6 +145,7 @@ export interface ControlSummaryPart {
 /** The phone bar's line as parts: each group's chosen option, in order, the unnamed left out. */
 export function controlSummaryParts(groups: readonly ControlGroup[]): ControlSummaryPart[] {
   return groups.flatMap((group) => {
+    if (group.summary === false) return [];
     const option = group.options.find((candidate) => candidate.value === group.value);
     if (option === undefined || option.label === '') return [];
     return [{ param: group.param, label: option.label, faction: option.faction }];
@@ -248,3 +255,14 @@ const FRAME_CLASS: Record<PanelFrame, string> = {
 export function frameClass(frame: PanelFrame, opts: { flat?: boolean } = {}): string {
   return opts.flat === true ? `${FRAME_CLASS[frame]} ui-surface-flat` : FRAME_CLASS[frame];
 }
+
+/** The book's kind chip (spec 3.6: Dungeon, Quest, Vendor, Crafted, Raid): never a link, never gold,
+ *  12/18 600 muted on the dark fill with its inset hairline, 2 px radius. Tag's `kind` tone, and a
+ *  bare span where an island's budget cannot carry the Tag component (BisSide). */
+export const KIND_CHIP_CLASS =
+  'inline-flex items-center text-[12px] font-semibold whitespace-nowrap text-muted bg-chip shadow-chip rounded-[2px] h-[18px] px-[6px] leading-[18px]';
+
+/** The Row primitive's hairline alone, under a row a list or table lays out itself (BiS What to
+ *  stack, Where to go): the --color-line-soft rule, no box, no padding. Here beside the kind chip
+ *  so the BiS island carries no module for it. */
+export const ROW_HAIRLINE = 'border-line-soft border-b';

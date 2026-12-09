@@ -3,7 +3,8 @@
      hue, 5 px radius, width and height always set (no layout shift). With no icon it draws the
      dark socket, never a broken image (an image that fails to load becomes the socket too);
      `unknown` tints it red (an id missing from our data). A
-     badge disc sits on the lower right: gold ▲ for an upgrade, green ✓ for the worn pick. -->
+     badge disc sits on the lower right: gold ▲ for an upgrade, green ✓ for the worn pick. With
+     `hover` the icon alone is the item: one keyboard stop that opens its tooltip, read by its name. -->
 <script lang="ts">
   import { iconUrl } from '../../lib/ui/assets';
   import { onMount } from 'svelte';
@@ -21,6 +22,7 @@
     unknown = false,
     eager = false,
     deferred = false,
+    hover,
     testid,
   }: {
     /** The icon's file stem (`inv_helmet_04`); absent, the empty socket. */
@@ -36,6 +38,8 @@
      *  icons sits near the fold keeps them off its first paint's critical path (the frame and its
      *  quality border still render at once, so nothing shifts). */
     deferred?: boolean;
+    /** An icon with no name beside it (a row of pieces): the tooltip's hook, a stop, its name. */
+    hover?: { id: number; name: string };
     testid?: string;
   } = $props();
 
@@ -62,9 +66,13 @@
 </script>
 
 <span
-  class="ui-item-icon relative inline-flex shrink-0"
+  class={['ui-item-icon relative inline-flex shrink-0', hover && 'ui-item-icon-hover']}
   style:width="{size}px"
   style:height="{size}px"
+  data-bis-item={hover?.id}
+  tabindex={hover ? 0 : undefined}
+  role={hover ? 'img' : undefined}
+  aria-label={hover?.name}
   data-testid={testid}
 >
   {#if face === 'frame'}
@@ -104,3 +112,13 @@
     >
   {/if}
 </span>
+
+<style>
+  .ui-item-icon-hover {
+    border-radius: var(--radius-icon);
+  }
+  .ui-item-icon-hover:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+</style>
