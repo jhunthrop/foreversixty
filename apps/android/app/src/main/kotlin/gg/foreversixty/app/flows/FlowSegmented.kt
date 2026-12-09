@@ -1,5 +1,10 @@
 package gg.foreversixty.app.flows
 
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.background
 import gg.foreversixty.app.home.LARGE_TEXT_SCALE
 import androidx.compose.ui.platform.LocalDensity
@@ -22,7 +27,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -63,12 +67,11 @@ fun FlowSegmented(labels: List<String>, selected: String?, modifier: Modifier = 
 
 @Composable
 private fun Segment(label: String, on: Boolean, enabled: Boolean, colors: ChoiceColors, modifier: Modifier, onPress: () -> Unit) {
-    val face = RoundedCornerShape(FACE_RADIUS)
     Box(
         modifier
             .height(FsTarget.min)
             .parityItem(ParityItemKind.Button)
-            .then(if (on) Modifier.padding(2.dp).clip(face).background(colors.selectedBrush).border(1.dp, colors.selectedEdge, face) else Modifier)
+            .then(if (on) Modifier.chosenFace(colors) else Modifier)
             .clickable(enabled = enabled, role = Role.Button, onClick = onPress)
             .semantics { this.selected = on },
         contentAlignment = Alignment.Center,
@@ -76,6 +79,20 @@ private fun Segment(label: String, on: Boolean, enabled: Boolean, colors: Choice
         Text(label, style = ScaledType.segment, color = if (on) colors.selectedText else colors.text, maxLines = 1)
     }
 }
+
+/**
+ * The chosen segment's face, drawn 2 dp inside the segment so its bounds (and touch target) stay
+ * the segment's: the raised leather in its gilt edge. The raid page's control draws the same face.
+ */
+internal fun Modifier.chosenFace(colors: ChoiceColors): Modifier = drawBehind {
+    val inset = FACE_INSET.toPx()
+    val radius = CornerRadius(FACE_RADIUS.toPx())
+    val faceSize = Size(size.width - 2 * inset, size.height - 2 * inset)
+    drawRoundRect(colors.selectedBrush, Offset(inset, inset), faceSize, radius)
+    drawRoundRect(colors.selectedEdge, Offset(inset, inset), faceSize, radius, style = Stroke(1.dp.toPx()))
+}
+
+private val FACE_INSET = 2.dp
 
 /** Two answers to a row when they stack. */
 private const val STACK_COLUMNS = 2

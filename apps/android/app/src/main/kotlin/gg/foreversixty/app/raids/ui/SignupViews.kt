@@ -1,5 +1,7 @@
 package gg.foreversixty.app.raids.ui
 
+import gg.foreversixty.app.flows.chosenFace
+import gg.foreversixty.app.flows.ChoiceColors
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import gg.foreversixty.app.common.ClassCrest
@@ -94,24 +96,26 @@ private const val GRID_FONT_SCALE = 1.5f
 fun Segments(characterName: String, block: SignupBlock, enabled: Boolean, press: (SignupState) -> Unit) {
     val grid = LocalDensity.current.fontScale >= GRID_FONT_SCALE
     val label = stringResource(R.string.raids_a11y_segments, characterName)
-    val shape = if (grid) RoundedCornerShape(FsRadius.field) else RoundedCornerShape(percent = 50)
+    // The ledger's answer control (FlowSegmented): one tray, gilt hairlines, the chosen face gold-edged.
+    val colors = ChoiceColors.of(true)
+    val shape = RoundedCornerShape(TRAY_RADIUS)
     Column(
         Modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.5f)
             .clip(shape)
-            .background(FsColor.ledgerSurfacePanel)
-            .border(1.dp, FsColor.rule, shape)
+            .background(colors.trayBrush)
+            .border(1.dp, colors.edge, shape)
             .semantics { contentDescription = label }
             .selectableGroup(),
     ) {
         val rows = if (grid) SignupState.entries.chunked(2) else listOf(SignupState.entries)
         rows.forEachIndexed { index, row ->
-            if (index > 0) HorizontalDivider(color = FsColor.rule)
+            if (index > 0) HorizontalDivider(color = colors.divider)
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                 row.forEachIndexed { i, state ->
-                    if (i > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(FsColor.rule))
-                    Segment(state, block, enabled, press)
+                    if (i > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(colors.divider))
+                    Segment(state, block, enabled, colors, press)
                 }
             }
         }
@@ -119,18 +123,17 @@ fun Segments(characterName: String, block: SignupBlock, enabled: Boolean, press:
 }
 
 @Composable
-private fun RowScope.Segment(state: SignupState, block: SignupBlock, enabled: Boolean, press: (SignupState) -> Unit) {
+private fun RowScope.Segment(state: SignupState, block: SignupBlock, enabled: Boolean, colors: ChoiceColors, press: (SignupState) -> Unit) {
     val checked = block.shown == state
     val pending = block.pending == state
     val saving = stringResource(R.string.raids_a11y_saving)
     val pendingText = stringResource(R.string.raids_a11y_pending)
-    val ground = if (checked) FsColor.ledgerSurfaceRaised else FsColor.ledgerSurfacePanel
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .weight(1f)
             .heightIn(min = 48.dp)
-            .background(ground)
+            .then(if (checked) Modifier.chosenFace(colors) else Modifier)
             .selectable(selected = checked, enabled = enabled, role = Role.RadioButton) { press(state) }
             .semantics {
                 when {
@@ -151,7 +154,7 @@ private fun RowScope.Segment(state: SignupState, block: SignupBlock, enabled: Bo
                 }
             },
     ) {
-        Text(stringResource(state.label), style = ScaledType.segment, color = if (checked) FsColor.ledgerInk1 else FsColor.ledgerInk1, maxLines = 1, softWrap = false)
+        Text(stringResource(state.label), style = ScaledType.segment, color = if (checked) colors.selectedText else colors.text, maxLines = 1, softWrap = false)
     }
 }
 
@@ -408,3 +411,5 @@ fun SpecSheetContent(ask: SpecAsk, character: RaidViewerCharacter, raidTitle: St
         Spacer(Modifier.height(8.dp))
     }
 }
+
+private val TRAY_RADIUS = 8.dp

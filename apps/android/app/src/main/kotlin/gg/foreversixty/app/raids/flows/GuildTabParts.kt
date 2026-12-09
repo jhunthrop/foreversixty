@@ -66,7 +66,7 @@ data class GuildTabActions(
 fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?) {
     // Board android-2: the guild's name as the page title on the canvas, its crest and line under it.
     FlowBlock(ParityRegion.section(stringResource(R.string.tab_guild)), top = 0.dp) {
-        Text(head.name.uppercase(), style = ScaledType.title, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+        Text(head.name, style = ScaledType.title, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
         Row(Modifier.padding(top = FsSpace.space1), verticalAlignment = Alignment.CenterVertically) {
             GuildCrestMark(head.faction)
             Spacer(Modifier.width(FsSpace.space2))

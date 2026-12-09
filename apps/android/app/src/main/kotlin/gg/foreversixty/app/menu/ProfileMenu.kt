@@ -313,7 +313,7 @@ private fun MenuSection(@StringRes title: Int, rows: @Composable () -> Unit) {
     val text = stringResource(title)
     Column(Modifier.parityRegion(ParityRegion.section(text))) {
         Row(Modifier.padding(top = SECTION_TOP, bottom = SECTION_BOTTOM), verticalAlignment = Alignment.CenterVertically) {
-            Text(text.uppercase(), style = SECTION, color = FsColor.ledgerInk3, modifier = Modifier.semantics { heading() })
+            Text(text, style = SECTION, color = FsColor.ledgerInk3, modifier = Modifier.semantics { heading() })
             Box(Modifier.padding(start = FsSpace.space3).weight(1f).height(1.dp).background(FsColor.ledgerRuleGiltSoft))
         }
         rows()
