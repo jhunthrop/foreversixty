@@ -1,9 +1,12 @@
 {
   "generator": {
     "path": "web/scripts/gen-addon-icons.mjs",
-    "sha256": "24a75a273709b61bc6d855f7ee58ff4bbe19ec9dec8c595403c6e5facdde50ca"
+    "sha256": "5ba0ca159bd02df87f4eea97a701456557c06b56d03e0587926a2027dde68bfa"
   },
   "sources": {
+    "design/assets/brand/boost-v2/boost-1-64.webp": "9df084b048a7ba9f48beb5987624b74b547a0e13b50f2aaa87ca98de47aad451",
+    "design/assets/brand/boost-v2/boost-2-64.webp": "22423143536933974b02110fa11a75f6e9bfbaa8224f7bdf1bcca0f33ab7e131",
+    "design/assets/brand/boost-v2/boost-3-64.webp": "2131881f45b82adf74c6e0e553724e24d797adf258cef81d0ae63fe860a181bd",
     "design/assets/icons/ui/bis.svg": "4869cc91379c3caa9525f822121d2dad297401a31041d9224628ee8a4f684906",
     "design/assets/icons/ui/character.svg": "1e5fbe5feaeff039edd960ad1b3e1ed15fd8268a31f2e1d4f28b2e3830727028",
     "design/assets/icons/ui/guild.svg": "85ee45232f5ca16ea9b3fbd9ff09f897be3f10aedea4a14d8c90d95138637ddd",
@@ -22,12 +25,12 @@
     "design/assets/icons/ui/planner.svg": "8fc8de21213ffbca25c12d8499f38ca6fd17535d2d8d60faf703ebe1d15ff924",
     "design/assets/icons/ui/search.svg": "3e9f90fd3fa25d55e49238831d22bda3110f8ed1848a6cc390ab45bf10eb6b1e",
     "design/assets/icons/ui/sim.svg": "a6c0c6cc4d5d4be3f9c261ff43eaa279960ccd0a9087e2731dae732dcef3a40d",
-    "design/assets/ornaments/corner-filigree.svg": "4a04b7b76ddb1a76463c390e58cc276214ce7aa1bd64073d655edecf92b56415",
-    "web/public/art/band-2400.webp": "6477dcaa662e4b376a500a118b96900f17920bc5287a8128a484598b8307ae23",
-    "web/public/art/cave-1600.webp": "dba7087ad06808f460a5bed34d46f4a640f2cc40f3f79a103370b9a16b6eed5a",
-    "web/public/art/ground.webp": "862bd8f441e173f18efa40db03754c4dac7b7323e431b9a73b85f97401e439c1",
-    "web/public/art/paperdoll-frame@2x.webp": "4dd852a2afda28fee8c2022821918addc8e3ccc30e81e174b1e27acb6a350b14",
-    "web/public/art/seal-flat-small.svg": "e5cf57a78984ff570a63c443e14209fc110225beccf6e7688b4d0c5440ee84ab",
+    "design/mocks/addon/dark-ledger/addon.css": "90c537a04c3b26d5dcdcb0cbf5ccaf50a1c79bb442b89664015db6cac419e8c0",
+    "design/mocks/addon/dark-ledger/vendor/ledger-corner.svg": "90e3c31abb07f7fbf71e69041ea91604bf2e766053580dbbcbe13b293a243935",
+    "design/mocks/addon/dark-ledger/vendor/ledger.css": "789a38120c2c963303a950a213e954d3fb6443a6ceab85e1249ada932630031d",
+    "web/public/art/book/leather.webp": "f735f64d4fe9660732564434e050e1d578bd6810c91d123739f2377b2bc7e3da",
+    "web/public/art/book/seal.webp": "469bb3795962939b46727618e853e47b4ddff6dc89f3a50189f86db4a0e69a6e",
+    "web/public/art/book/tear-h.svg": "2685db73d0386c2d4ca3f7c653a7794972c01628e554a4dddf6fae5bd74f8724",
     "web/public/icons/hd/crests/druid.webp": "50b8dbe7db440487850cb167a477baef4eb8ba8faabca487593e8ccb492957b4",
     "web/public/icons/hd/crests/hunter.webp": "ed29400e69245ebeeaf9a969da1b652fa5ea2756c8eaadf051f8eaf1978cdc54",
     "web/public/icons/hd/crests/mage.webp": "5f287a327f64de028859e92434c5ab494a736f5838b173ce8ee364c8cf779d62",
@@ -39,42 +42,6 @@
     "web/public/icons/hd/crests/warrior.webp": "33b0af9e8d9ff932d1dedafa43ef8b6b4438ad941ccdd71ff9a50e281711dab0"
   },
   "files": {
-    "band-builds.tga": {
-      "width": 512,
-      "height": 64,
-      "bytes": 131090,
-      "sha256": "10201624335c1c31562361f7a2cd4b0df8fb562bcdf8befb340de4ef2c205862"
-    },
-    "band-cave.tga": {
-      "width": 512,
-      "height": 64,
-      "bytes": 131090,
-      "sha256": "b697e6d78dbf3db442dc5f6e8670caecb6c47a680f9c50f7f1360465449264bc"
-    },
-    "band-gear.tga": {
-      "width": 512,
-      "height": 64,
-      "bytes": 131090,
-      "sha256": "97d9a68755b934ea9a819f7f63fc9ab90d54bb9023dd8467f2aa648091346c96"
-    },
-    "band-me.tga": {
-      "width": 512,
-      "height": 64,
-      "bytes": 131090,
-      "sha256": "57107315f307cb3dd4aa756c54325cf8aa9f99a0dec913c1a306e27a5b6d5bdb"
-    },
-    "band-rotation.tga": {
-      "width": 512,
-      "height": 64,
-      "bytes": 131090,
-      "sha256": "648f998318c4d92432aab19d09aeb6b020408e42b89100db0b0c6f704f842bce"
-    },
-    "cave.tga": {
-      "width": 256,
-      "height": 128,
-      "bytes": 131090,
-      "sha256": "58a9e523c8fe56bb5ea437f390bbc75cea170e8979aca0e1b1291dff5a91e599"
-    },
     "crests/druid.tga": {
       "width": 128,
       "height": 128,
@@ -134,18 +101,6 @@
       "height": 128,
       "bytes": 65554,
       "sha256": "0ea4df3b1430bdbb613b89d0c7995596b613c5631232a5af34da27ca8cc23e66"
-    },
-    "filigree.tga": {
-      "width": 64,
-      "height": 64,
-      "bytes": 16402,
-      "sha256": "7a04a60f14dd5015e32cc8bcfbe41c1499fe129ce7db59983290bf8211f6a4a0"
-    },
-    "ground.tga": {
-      "width": 256,
-      "height": 256,
-      "bytes": 262162,
-      "sha256": "25811dcc88bfb8fe6fe239663b5351a4b51f8275af584a3e6034221f650cd019"
     },
     "icons/bis.tga": {
       "width": 32,
@@ -255,12 +210,78 @@
       "bytes": 4114,
       "sha256": "20de0bddc98673e5bbe3ba8a518011ade4012dc683d0ad2a333906ff105da641"
     },
-    "seal.tga": {
+    "ledger/buttons.tga": {
+      "width": 256,
+      "height": 128,
+      "bytes": 131090,
+      "sha256": "af85c7c2838b880bb71c1995ed6e1a749a29100764782658651647bb75af2f09"
+    },
+    "ledger/controls.tga": {
+      "width": 256,
+      "height": 128,
+      "bytes": 131090,
+      "sha256": "61d5625a825b01f5dc4ad79427282df04ae70721954b3838dd7005c6793fd307"
+    },
+    "ledger/emblems.tga": {
+      "width": 256,
+      "height": 128,
+      "bytes": 131090,
+      "sha256": "fb2de4cdc3f04f2ae9451df70c1a95693cfb211b4881d0ee5a4fa307f681c2e4"
+    },
+    "ledger/gilt-corner.tga": {
       "width": 64,
       "height": 64,
       "bytes": 16402,
-      "sha256": "57f89d30f9f110d1cf897b49987ce0df5967b4877160394bb0e15a1e1a09fb6f"
+      "sha256": "c67d8ff0fd38167d93b455b32c10c19188fdfbf1898a0685436ecd7e2069ce23"
+    },
+    "ledger/glow.tga": {
+      "width": 256,
+      "height": 64,
+      "bytes": 65554,
+      "sha256": "76b38f68cc767ac7cb9b3d55afd8684eca674d05d0247b0b51ae0ef0dcc2d3a6"
+    },
+    "ledger/grain.tga": {
+      "width": 256,
+      "height": 256,
+      "bytes": 262162,
+      "sha256": "3053fbeb7f81966319d0e63d8256fbfb32b3392d792a2feb31d650247ec46dc1"
+    },
+    "ledger/rim-ornate.tga": {
+      "width": 64,
+      "height": 64,
+      "bytes": 16402,
+      "sha256": "c2f6874bd9a3923c882ee0ac06a3ed713f444c741916be4a0e4e4e66daab4462"
+    },
+    "ledger/rim-plate.tga": {
+      "width": 32,
+      "height": 32,
+      "bytes": 4114,
+      "sha256": "fa430eee69ab8157aab1e8da1ea588375a5dc4073cde76d776a977ef569b1f3b"
+    },
+    "ledger/rim-window.tga": {
+      "width": 64,
+      "height": 64,
+      "bytes": 16402,
+      "sha256": "7b3f63b864ffaf0f0a5db8078d74e6fdf1af88c56bc9a6dbea19260a913f8c20"
+    },
+    "ledger/seal-lx.tga": {
+      "width": 64,
+      "height": 64,
+      "bytes": 16402,
+      "sha256": "c2d8b1c3f0ab17ce80e202e96a65a10ea07eb8cfded999d64bf11a7c323bd2a8"
+    },
+    "ledger/seals.tga": {
+      "width": 128,
+      "height": 32,
+      "bytes": 16402,
+      "sha256": "6e378b572e6aad9a0c0a0542f197e9d6d10dcce248da067ddde44e1c293f9d0e"
+    },
+    "ledger/tear-h.tga": {
+      "width": 1024,
+      "height": 32,
+      "bytes": 131090,
+      "sha256": "e1affc28e73db73984e543540b6c93f7d25bc801910ef241ab3058626089a72c"
     }
   },
-  "totalBytes": 1811098
+  "totalBytes": 1667792
 }
