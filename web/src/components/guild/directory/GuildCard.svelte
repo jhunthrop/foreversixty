@@ -1,7 +1,7 @@
 <!-- web/src/components/guild/directory/GuildCard.svelte -->
 <!-- One recruiting guild (design/mocks/leftnav, Find a guild; persona gate 2026-12-06): the
      header image from level I, crest, name (it wraps, never truncates), size and play style, the
-     painted support badge from level I; on the Featured row a "Featured" tag beside the raid week;
+     painted support badge from level I; on a Featured card a "Featured" tag beside the raid week;
      where it plays, its language, loot and tier progress; the guild's own pitch in two lines; the
      raid week in the viewer's clock; one chip per wanted line ("Holy Priest", the note on hover);
      the reply speed and "Supported by N members". Level II wears the framed panel, level III the
@@ -42,7 +42,7 @@
     guild: DirectoryGuild;
     /** The support level the card dresses for (the guild's own unless a preview says otherwise). */
     level?: number;
-    /** On the Featured row: the card says so. */
+    /** A Featured guild: the card says so. */
     featured?: boolean;
     /** The viewer asked for days or hours and the guild's week answers them. */
     fits?: boolean;

@@ -13,16 +13,17 @@ const EMBER = guildRow();
 const VIGIL = guildRow({ guild_id: 8, name: 'Silent Vigil', path: '/guild/us/normal/silent-vigil' });
 const CROWN = guildRow({ guild_id: 9, name: 'Ashen Crown', level: 3, path: '/guild/us/normal/ashen-crown' });
 
-test('the count, the Featured row and the ranked cards, each card a link to its guild', async ({ page }) => {
+test('the count, the Featured cards leading the grid, then the ranked cards, each a link to its guild', async ({ page }) => {
   const asked = await stubDirectory(page, [EMBER, VIGIL], [CROWN]);
   await page.goto('/guild');
   await expect(page.getByTestId('directory-count')).toHaveText('3');
   await expect(page.getByTestId('directory-featured').getByTestId('guild-card')).toHaveCount(1);
   await expect(page.getByTestId('directory-featured')).toContainText('Ashen Crown');
   const results = page.getByTestId('directory-results').getByTestId('guild-card');
-  await expect(results).toHaveCount(2);
-  await expect(results.first()).toContainText('Ember Covenant');
-  await expect(results.first()).toHaveAttribute('href', EMBER.path);
+  await expect(results).toHaveCount(3);
+  await expect(results.first()).toContainText('Ashen Crown');
+  await expect(results.nth(1)).toContainText('Ember Covenant');
+  await expect(results.nth(1)).toHaveAttribute('href', EMBER.path);
   const query = new URLSearchParams(asked[0]);
   expect(query.get('tz')).toBe(ZONE);
   expect(query.get('page')).toBe('1');

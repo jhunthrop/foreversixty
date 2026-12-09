@@ -25,3 +25,16 @@ Seen: logs, reports, report summary/deaths/timeline, rankings (landing, board), 
 
 ## Checked, no problem
 Class colours (shaman blue, paladin pink, druid orange, rogue yellow), parse colour ladder (100 gold, 99 pink, 95 orange, 75 purple, 50 blue, 25 green), faction crest on every Alliance/Horde label in Find a guild and LFG, enhancement shaman shown with no second weapon, Onyxia drops (Vis'kag, T2 helms, Sapphiron Drape), no em dashes seen.
+
+## Fix round
+
+1. guild-directory-1440: boss progress FIXED ("Molten Core 6/10", "3/10"); Top guilds populated FIXED; three lower panels now one height (1097-1417) FIXED. Featured card width OPEN: it is one column wide, alone in its row, leaving a ~360px empty hole to its right (Ember Covenant sits at left, nothing beside it) and a gap under the filter panel; make Featured span both columns or sit beside a second card. Minor: Top guilds wraps "Ember Covenant" and "first kill" into narrow lines.
+2. guild-readiness-1440: raider names no longer break mid-word. FIXED.
+3. report-summary-1440: Players names not clipped, ability tables have right padding off the plate edge, wraps are on word boundaries ("Thunder / Clap"). FIXED.
+4. report-timelines-1440: LX crest on Warden Kelthas, Elyra Duskvale, Thalgrit and the "fixture night" title are fixture data (no class, fixture-only route). Accepted as fixture artifact, not a defect.
+
+Verdict: SHIP WITH FIXES (Featured card dead space on Find a guild).
+
+## Featured follow-up
+
+Featured cards now lead the results grid as ordinary-width cards (FeaturedRow deleted): no lone row with dead space beside it, and no squeezed card at 1024. Recaptured at 2576, 1440, 1024 and 360.

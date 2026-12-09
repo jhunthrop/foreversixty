@@ -24,3 +24,15 @@ Reviewed: 1440 and 360 for every page, plus 2576/1024 for the six listed pages. 
 - report 360: tab strip clips "Dam", same fix.
 - rankings 1440: a wide dead gap (about 360 px) between the name block and the DPS bar. Pull the bar next to the DPS number or widen the name column, as tiers does.
 - report fixtures: the 1440 summary ends with a floating "What these mean" link. Move it into the page-head row.
+
+## Fix round
+1. report-summary: FIXED at 1440 and 1024. Ability tables now carry about 15 px right padding on Amount. Player names are whole ("Hollis Glimmerwick", "Fenwick Silverlode"). Players figures are tight, about 10 px between columns, but right-aligned under their headers and legible, so acceptable. At 1024 the table drops Healing-adjacent columns past Taken / s, which is also acceptable.
+2. guild-directory: 1440 FIXED. The Featured card is 340 px like its siblings, there is no dead space under the grid, and Open a guild / Run a guild / Top guilds share one height. Polish: Featured sits alone in the first row with an empty 340 px slot beside it, and "Supported by 6 members" on Iron Vanguard touches the frame bottom.
+   1024 OPEN (must fix): the Featured card is only about 235 px wide while its siblings are about 485 px. "Ember Covenant" breaks to "Covena / nt", "84 members" and "Semi-hardcore" are clipped, and the Featured pill overflows the card edge. Fix: below 1100 px Featured takes the full column width like its siblings. At 1024 the three lower panels also wrap to 2 + 1, leaving a hole beside Top guilds (polish).
+3. rankings and rankings-board 1440: FIXED. The explainer paragraph is gone. The title row is Tier list link plus Updated stamp, and the table is the first content.
+
+Verdict: SHIP WITH FIXES. The single remaining item is the 1024 Featured card width and clipping.
+
+## Featured follow-up
+
+Featured cards now lead the results grid as ordinary-width cards (FeaturedRow deleted): no lone row with dead space beside it, and no squeezed card at 1024. Recaptured at 2576, 1440, 1024 and 360.
