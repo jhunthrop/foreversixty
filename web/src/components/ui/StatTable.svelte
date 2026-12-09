@@ -62,10 +62,14 @@
   } = $props();
 </script>
 
+<!-- A wide table scrolls sideways inside its panel on a phone, so a keyboard can reach and scroll
+     it (axe scrollable-region-focusable). -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
   class="ui-st"
   role="table"
   aria-label={label}
+  tabindex={wide ? 0 : undefined}
   data-open={open ? 'true' : undefined}
   data-dense={dense ? 'true' : undefined}
   data-action={action ? 'true' : undefined}

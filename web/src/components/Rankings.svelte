@@ -551,8 +551,9 @@
       >
         {#if status === 'loading' && seedPage !== null}
           <!-- The snapshot's rows until the live board answers; before the board knows who is looking
-               they are for a signed-out visitor only (a hinted session opens its own board). -->
-          <div class="contents" data-signed-out-only={aimed ? undefined : true}>
+               they are for a signed-out visitor only (a hinted session opens its own board). They
+               hold the loading reserve too, so a read that fails after them moves nothing. -->
+          <div class={RANKINGS_LOADING_MIN_H} data-signed-out-only={aimed ? undefined : true}>
             {@render legend()}
             {@render board(seedPage.rows, heads)}
           </div>

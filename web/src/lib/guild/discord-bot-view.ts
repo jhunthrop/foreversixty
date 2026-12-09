@@ -34,14 +34,15 @@ export const guildBotState = (discord: BotFacts, changingChannel: boolean): Guil
  * 301 px at 390 and 232 px from 768 (re-measured 2026-11-09 on the Section panel, the head inside the plate); nothing connected 262 / 243; removed in Discord 199 / 179
  * (with the webhook's fallback line; 196 / 177 without); the can't-be-used notice is at most
  * 238 / 199, and its reserve sits 10 px under installed's, so choosing a channel from the notice
- * moves the page by 10 px at most (A.2, item 17). The old estimates still counted the Card head's
+ * moves the page by 10 px at most (A.2, item 17). The dark ledger's notice box (ui/NoticeBox, 2026-12-09)
+ * grew the notice to 248 px from 768, so it holds 248 and installed 238, still 10 apart. The old estimates still counted the Card head's
  * 62 px and left the section up to ~100 px taller than its content.
  * A webhook-only section keeps G1's two heights plus the offer (WEBHOOK_OFFER_RESERVE).
  */
 export const GUILD_BOT_RESERVE: Readonly<Record<Exclude<GuildBotState, 'webhook-only'>, string>> = {
   picker: 'min-h-[462px] md:min-h-[392px]',
-  installed: 'min-h-[302px] md:min-h-[232px]',
-  unusable: 'min-h-[292px] md:min-h-[222px]',
+  installed: 'min-h-[302px] md:min-h-[238px]',
+  unusable: 'min-h-[292px] md:min-h-[248px]',
   removed: 'min-h-[199px] md:min-h-[179px]',
   nothing: 'min-h-[262px] md:min-h-[243px]',
 };
