@@ -87,7 +87,7 @@ fun Modifier.itemSocket(quality: Color?): Modifier = drawWithContent {
 
 /** Your own row in a ranking or roster (ledger.css `.trow.is-own`): the oxblood tint and its 4 dp mark. */
 fun Modifier.ownRow(): Modifier = drawBehind {
-    drawRect(Brush.horizontalGradient(OWN_ROW))
+    drawRect(Brush.horizontalGradient(*OWN_ROW.toTypedArray()))
     drawRect(OWN_MARK, size = Size(OWN_MARK_WIDTH.toPx(), size.height))
 }
 
@@ -111,11 +111,11 @@ fun WaxSeal(level: Int, size: Dp, modifier: Modifier = Modifier) {
 
 /** A tier's letter (ledger.css `.boss.metal-*`). */
 enum class Tier(val letter: String, val face: List<Pair<Float, Color>>, val well: Color) {
-    S("S", FsGradient.bossS, Color(0xFF6B4A1D)),
-    A("A", FsGradient.bossA, Color(0xFF4E443A)),
-    B("B", FsGradient.bossB, Color(0xFF3A2815)),
-    C("C", FsGradient.bossC, Color(0xFF2B2119)),
-    D("D", FsGradient.bossD, Color(0xFF211A15)),
+    S("S", FsGradient.bossS, FsColor.ledgerWellS),
+    A("A", FsGradient.bossA, FsColor.ledgerWellA),
+    B("B", FsGradient.bossB, FsColor.ledgerWellB),
+    C("C", FsGradient.bossC, FsColor.ledgerWellC),
+    D("D", FsGradient.bossD, FsColor.ledgerWellD),
 }
 
 /** The tier plate's emblem (ledger.css `.boss`): the raised metal boss (a star for S), its sunk well and the letter. */
@@ -153,27 +153,27 @@ private val STAR = listOf(
 
 private val METER_HEIGHT = 12.dp
 private val METER_RADIUS = 4.dp
-private val METER_WELL = Color(0xFF140D09)
-private val METER_EDGE = Color(0xFF3D2E21)
+private val METER_WELL = FsColor.ledgerMeterWell
+private val METER_EDGE = FsColor.ledgerTrackEdge
 private const val WELL_SHADE = 0.6f
 private const val FILL_LIGHT = 0.3f
 private const val FILL_SHADE = 0.25f
 private const val DROP_ALPHA = 0.55f
 private val CREST_RING = 2.dp
 private val CREST_KEY = 3.5.dp
-private val CREST_KEYLINE = Color(0xFF120B06)
+private val CREST_KEYLINE = FsColor.ledgerCrestKeyline
 private val SOCKET_RADIUS = 4.dp
 private val SOCKET_RING = 1.5.dp
 private const val BOSS_KEY_ALPHA = 0.6f
-private val OWN_ROW = listOf(Color(0xFF4A1D14), Color(0xFF42190F), Color(0xFF3D1A12))
-private val OWN_MARK = Color(0xFFB0402A)
+private val OWN_ROW = FsGradient.ownRow
+private val OWN_MARK = FsColor.ledgerOwnMark
 private val OWN_MARK_WIDTH = 4.dp
 private const val MAX_SEAL = 3
 private const val SEAL_SHADOW_REACH = 0.42f
 private val TIER_SIZE = 46.dp
 private const val TIER_LETTER = 0.52f
-private val TIER_INK = Color(0xFFFFF2D6)
+private val TIER_INK = FsColor.ledgerTierInk
 private const val WELL_INSET = 0.23f
-private val WELL_RIM = Color(0x61FFF0C8)
+private val WELL_RIM = FsColor.ledgerTierWellRim
 private const val WELL_KEY = 0.5f
 private const val WELL_DARK = 0.7f

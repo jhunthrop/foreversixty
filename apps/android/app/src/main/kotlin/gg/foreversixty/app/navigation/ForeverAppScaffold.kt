@@ -398,7 +398,7 @@ private const val SITE = "https://foreversixty.gg"
 private const val TAB_LABEL_MAX_FONT_SCALE = 1.3f
 
 /** The active tab's label (phone.css `.android .tab-i.on`). */
-private val TAB_ON = Color(0xFFFFF1DC)
+private val TAB_ON = FsColor.ledgerRibbonInkHi
 
 /** The enamel pill in the icon slot (phone.css `.android .tab-i .pill`). */
 private val TAB_PILL_WIDTH = 64.dp

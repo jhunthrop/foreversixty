@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.designsystem.FsColor
+import gg.foreversixty.app.designsystem.FsGradient
 import gg.foreversixty.app.designsystem.FsRadius
 import gg.foreversixty.app.designsystem.FsTarget
 import gg.foreversixty.app.designsystem.ParityItemKind
@@ -113,13 +114,13 @@ internal data class ChoiceColors(
     val selectedText: Color,
 ) {
     companion object {
-        private val TRAY = Brush.verticalGradient(listOf(Color(0xFF2A1F17), Color(0xFF1D150F)))
-        private val FACE = Brush.verticalGradient(listOf(Color(0xFF4A3521), Color(0xFF3A2A1F)))
+        private val TRAY = Brush.verticalGradient(*FsGradient.segmentTray.toTypedArray())
+        private val FACE = Brush.verticalGradient(*FsGradient.segmentFace.toTypedArray())
         private val ENABLED = ChoiceColors(
-            TRAY, FsColor.ledgerLineInset, Color(0x38D8B25A), FACE, FsColor.ledgerMetalGilt, FsColor.ledgerInk1, FsColor.ledgerMetalGiltHi,
+            TRAY, FsColor.ledgerLineInset, FsColor.ledgerRuleGiltMid, FACE, FsColor.ledgerMetalGilt, FsColor.ledgerInk1, FsColor.ledgerMetalGiltHi,
         )
         private val DISABLED = ChoiceColors(
-            SolidColor(Color(0xFF1D150F)), Color(0xFF3A2F26), Color(0x1FD8B25A), FACE, FsColor.ledgerLineInset, FsColor.ledgerInk3, FsColor.ledgerInk2,
+            SolidColor(FsGradient.segmentTray.last().second), FsColor.ledgerSegmentQuietEdge, FsColor.ledgerRuleGiltFaint, FACE, FsColor.ledgerLineInset, FsColor.ledgerInk3, FsColor.ledgerInk2,
         )
 
         fun of(enabled: Boolean): ChoiceColors = if (enabled) ENABLED else DISABLED

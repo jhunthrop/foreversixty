@@ -180,7 +180,7 @@ private fun DrawScope.drawPlateFace(grain: Brush, art: ImageBitmap?, ornate: Boo
         val area = Size(size.width - inset * 2, size.height - inset * 2)
         drawCover(art, area, Offset(inset, inset))
         drawRect(
-            Brush.horizontalGradient(0f to VEIL_0, VEIL_MID to VEIL_52, 1f to VEIL_100, startX = inset, endX = size.width - inset),
+            Brush.horizontalGradient(*FsGradient.caveVeil.toTypedArray(), startX = inset, endX = size.width - inset),
             topLeft = Offset(inset, inset),
             size = area,
         )
@@ -262,25 +262,21 @@ private val ORNATE_RIM = 3.dp
 private val ORNATE_RULE_INSET = 7.dp
 private val RULE_GAP = 4.dp
 private val RULE_RADIUS = 3.dp
-private val ORNATE_RULE = Color(0x73D8B25A)
-private val ORNATE_RULE_SOFT = Color(0x38D8B25A)
+private val ORNATE_RULE = FsColor.ledgerRuleGiltStrong
+private val ORNATE_RULE_SOFT = FsColor.ledgerRuleGiltMid
 private const val GRAIN_ALPHA = 0.55f
 private const val DROP_STEPS = 3
 private const val DROP_SPREAD = 3f
-private val PLATE_OUTER = Color(0xFF0F0A06)
-private val PLATE_BORDER = Color(0xFF3E2D1F)
-private val PLATE_HIGHLIGHT = Color(0x14FFDEAA)
-private val ORNATE_FOOT = Color(0xFF30221A)
-private val GLOW = Color(0xFFFFC478)
+private val PLATE_OUTER = FsColor.ledgerPlateOutline
+private val PLATE_BORDER = FsColor.ledgerPlateEdge
+private val PLATE_HIGHLIGHT = FsColor.ledgerPlateInnerLight
+private val ORNATE_FOOT = FsColor.ledgerHeroFoot
+private val GLOW = FsColor.ledgerPlateGlow
 private const val GLOW_PLAIN = 0.06f
 private const val GLOW_ORNATE = 0.12f
 private const val GLOW_REACH = 0.6f
-private val VEIL_0 = Color(0xF0120C08)
-private val VEIL_52 = Color(0xDB120C08)
-private val VEIL_100 = Color(0x9E120C08)
-private const val VEIL_MID = 0.52f
 private const val CAVE_FOCUS = 0.4f
-private val LAMP = Color(0x473C2816)
+private val LAMP = FsColor.ledgerCaveLamp
 private const val LAMP_STOP = 0.6f
 private const val LAMP_X = 0.6f
 private const val LAMP_WIDTH = 1.2f

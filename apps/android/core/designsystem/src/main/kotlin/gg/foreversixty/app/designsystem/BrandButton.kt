@@ -170,36 +170,36 @@ fun contentColor(kind: BrandButtonKind): Color = when (kind) {
 
 private val ENAMEL = Metal(
     rim = FsGradient.pewterRim,
-    seam = Color(0xFF250400),
+    seam = FsColor.ledgerSeamPrimary,
     face = FsGradient.oxbloodEnamel,
-    bevel = Color(0xD9C96459),
-    lip = Color(0xE6712A1F),
+    bevel = FsColor.ledgerBevelPrimary,
+    lip = FsColor.ledgerLipPrimary,
 )
 private val BRONZE = Metal(
     rim = FsGradient.pewterRim,
-    seam = Color(0xFF241000),
+    seam = FsColor.ledgerSeamSecondary,
     face = FsGradient.bronzeFace,
-    bevel = Color(0xD9DFB070),
-    lip = Color(0xF2744E32),
+    bevel = FsColor.ledgerBevelSecondary,
+    lip = FsColor.ledgerLipSecondary,
 )
 private val IRON = Metal(
-    rim = listOf(0f to Color(0xFFA49B93), 0.3f to Color(0xFF6C645E), 0.6f to Color(0xFF4D4642), 1f to Color(0xFF221E1C)),
-    seam = Color(0xFF0B0908),
-    face = listOf(0f to Color(0xFF3A3330), 0.5f to Color(0xFF2B2624), 1f to Color(0xFF1E1A18)),
-    bevel = Color(0x40BEB4AA),
-    lip = Color(0xE63C3632),
+    rim = FsGradient.ironRim,
+    seam = FsColor.ledgerSeamDanger,
+    face = FsGradient.ironFace,
+    bevel = FsColor.ledgerBevelDanger,
+    lip = FsColor.ledgerLipDanger,
 )
 private val DISABLED = Metal(
-    rim = listOf(0f to Color(0xFF8A7E74), 0.4f to Color(0xFF6A6058), 1f to Color(0xFF3E3833)),
-    seam = Color(0xFF14100E),
-    face = listOf(0f to Color(0xFF433934), 1f to Color(0xFF352C28)),
-    bevel = Color(0x1FC8B9AA),
+    rim = FsGradient.offRim,
+    seam = FsColor.ledgerSeamOff,
+    face = FsGradient.offFace,
+    bevel = FsColor.ledgerBevelOff,
     lip = Color.Transparent,
 )
-private val ENAMEL_INK = Color(0xFFF5DBBB)
-private val BRONZE_INK = Color(0xFFF8E0B8)
-private val DISABLED_INK = Color(0xFF9E8F83)
-private val INK_SHADOW = Color(0xE6280400)
+private val ENAMEL_INK = FsColor.ledgerInkPrimary
+private val BRONZE_INK = FsColor.ledgerInkSecondary
+private val DISABLED_INK = FsColor.ledgerOffInk
+private val INK_SHADOW = FsColor.ledgerInkShadowPrimary
 private val RIM = 3.5.dp
 private val BEVEL = 1.5.dp
 private const val SHADOW_ALPHA = 0.5f
