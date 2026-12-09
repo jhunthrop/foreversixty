@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { dpsInput, healerInput, tankInput } from './tier-test-support';
 import { rankRole } from './tier-list';
-import { barFraction, rankRowProps } from './tier-row-view';
+import { barFraction, rankRowProps, tierCsvRow } from './tier-row-view';
 
 const dps = rankRole(
   [
@@ -29,6 +29,41 @@ const tanks = rankRole(
   ],
   'tank',
 );
+
+describe('tierCsvRow', () => {
+  it('writes plain figures and an ASCII gap, the leader at 0.0%', () => {
+    expect(tierCsvRow(dps[0]!)).toEqual({
+      classSlug: 'hunter',
+      rank: '1',
+      spec: 'Survival Hunter',
+      value: '950.2',
+      gap: '0.0%',
+    });
+    expect(tierCsvRow(dps[1]!).gap).toBe('-0.8%');
+  });
+
+  it('writes a tank gap as more damage taken, whole', () => {
+    expect(tierCsvRow(tanks[1]!)).toMatchObject({ value: '300', gap: '+22%' });
+  });
+
+  it('adds the move since the previous build as the last figure: arrow, change, words on hover', () => {
+    const move = { key: 'warrior/arms', rankChange: 2, metricChange: 12.34 };
+    const props = rankRowProps(dps[1]!, dps, { move, since: 'Since build 1.60.1.71037, 2 Dec' });
+    expect(props.figures.at(-2)).toEqual({
+      value: '▲2 +12.3',
+      label: 'Since build 1.60.1.71037, 2 Dec',
+      title: 'Up 2 places, +12.3 DPS',
+      bare: true,
+      color: 'var(--color-kill)',
+      testid: 'tier-move',
+    });
+    expect(rankRowProps(dps[1]!, dps).figures.some((f) => f.testid === 'tier-move')).toBe(false);
+  });
+
+  it('carries the spec crest slug on the row props', () => {
+    expect(rankRowProps(dps[1]!, dps).specSlug).toBe('arms');
+  });
+});
 
 describe('rankRowProps', () => {
   it('names a row by its full spec name, keys it, and makes the name its one link, to BiS', () => {

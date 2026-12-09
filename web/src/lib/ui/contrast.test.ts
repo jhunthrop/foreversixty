@@ -66,7 +66,7 @@ describe('composite', () => {
 describe('the book holds 4.5:1', () => {
   const classes = hexTokens(/--color-class-([a-z]+):\s*(#[0-9a-f]{6})/gi).filter(([name]) => name !== 'monk');
   const hovered = composite('rgb(255 226 180 / .025)', PANEL);
-  const own = composite('rgb(216 140 90 / .035)', PANEL);
+  const own = composite('rgb(110 24 16 / .25)', PANEL);
 
   it('reads the nine class colours', () => {
     expect(classes.map(([name]) => name)).toHaveLength(9);

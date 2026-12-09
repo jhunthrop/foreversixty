@@ -4,6 +4,7 @@
 // script share these names, so the URL parameter and the attribute the CSS reads are spelled
 // once.
 import type { Faction } from '../bis/types';
+import { isClassSlug, type ClassSlug } from '../ui/primitives';
 
 export const FACTION_PARAM = 'faction';
 /** The `<html>` attribute the stylesheet reads to show one faction's lists. */
@@ -30,6 +31,44 @@ export function initialFaction(search: string, pointer: { faction?: unknown } | 
   const fromUrl = TIER_FACTION_ORDER.find((faction) => faction === asked);
   if (fromUrl !== undefined) return fromUrl;
   return TIER_FACTION_ORDER.find((faction) => faction === pointer?.faction) ?? DEFAULT_FACTION;
+}
+
+/** The class filter's query parameter and its "every class" value (book spec 4.2). */
+export const CLASS_PARAM = 'class';
+export const ALL_CLASSES = 'all';
+export type ClassFilter = ClassSlug | typeof ALL_CLASSES;
+
+/** The class a query string filters to; anything that is not a class is every class. */
+export function parseClassFilter(search: string): ClassFilter {
+  const asked = new URLSearchParams(search).get(CLASS_PARAM) ?? '';
+  return isClassSlug(asked) ? asked : ALL_CLASSES;
+}
+
+/** The rows of one class, in their order; every row for all. */
+export function classFilter<T extends { classSlug: string }>(rows: readonly T[], cls: ClassFilter): T[] {
+  return cls === ALL_CLASSES ? [...rows] : rows.filter((row) => row.classSlug === cls);
+}
+
+/** One row of the Copy CSV export, every cell final text. */
+export interface TierCsvRow {
+  classSlug: string;
+  rank: string;
+  spec: string;
+  value: string;
+  gap: string;
+}
+
+function csvCell(text: string): string {
+  return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+/** The rows as CSV: "Rank,Spec,{unit},vs #1", then one line a row. */
+export function rowsCsv(rows: readonly TierCsvRow[], unit: string): string {
+  const lines = [
+    ['Rank', 'Spec', unit, 'vs #1'],
+    ...rows.map((row) => [row.rank, row.spec, row.value, row.gap]),
+  ];
+  return lines.map((cells) => `${cells.map(csvCell).join(',')}\n`).join('');
 }
 
 /** The index a tab strip's focus moves to for a key, or `null` for a key it ignores (the BiS

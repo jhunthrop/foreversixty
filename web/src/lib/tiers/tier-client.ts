@@ -7,7 +7,18 @@ import type { Faction } from '../bis/types';
 import { onCurrentCharacterChange } from '../current-character-events';
 import { afterLoad, hasSessionHint } from '../page-load';
 import { CONTROL_BAR_EVENT, type ControlBarChange } from '../ui/control-bar';
-import { hrefWithFaction } from './tier-controls';
+import {
+  ALL_CLASSES,
+  classFilter,
+  hrefWithFaction,
+  parseClassFilter,
+  rowsCsv,
+  type ClassFilter,
+  type TierCsvRow,
+} from './tier-controls';
+import { createCopyFeedback, type CopyFeedbackState } from '../ui/copy-feedback';
+import { uiCopy } from '../ui/copy';
+import type { BisRole } from '../bis/types';
 import type { TierSpecView } from './tier-callout';
 import { fillHero, showHeroMessage } from './hero-fill';
 import type { HeroView } from './hero-view';
@@ -15,11 +26,15 @@ import type { TierMe } from './tier-me';
 import { tiersCopy } from './tier-copy';
 
 interface ClientConfig {
-  role: string;
+  role: BisRole;
   views: Record<Faction, Record<string, TierSpecView>>;
   heroes: Record<Faction, Record<string, HeroView>>;
   factionParam: string;
   factionAttribute: string;
+  classParam: string;
+  /** The CSV's figure head ("DPS", "HPS", "Taken / s"). */
+  csvUnit: string;
+  csv: Record<Faction, TierCsvRow[]>;
 }
 
 /** The card's own buttons beside the hero's (TierSpecCard.astro); each state shows some of them. */
@@ -116,15 +131,73 @@ function openCharacterSelector(): void {
   trigger?.click();
 }
 
+function classOfKey(key: string | undefined): string | undefined {
+  return key?.split('/')[0];
+}
+
+/** Shows one class's rows on both factions' lists (or every row), hides a letter left empty,
+ *  and says how many specs show; an empty filter says so in the spec's words. */
+export function applyClassFilter(config: ClientConfig, cls: ClassFilter): void {
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-testid^="tier-faction-panel-"]')) {
+    const rows = [...panel.querySelectorAll<HTMLElement>('[data-rank-key]')];
+    let shown = 0;
+    for (const row of rows) {
+      const on = cls === ALL_CLASSES || classOfKey(row.dataset.rankKey) === cls;
+      row.style.display = on ? '' : 'none';
+      if (on) shown += 1;
+    }
+    for (const group of panel.querySelectorAll<HTMLElement>('[data-testid="tier-group"]')) {
+      const any = [...group.querySelectorAll<HTMLElement>('[data-rank-key]')].some(
+        (r) => r.style.display !== 'none',
+      );
+      group.style.display = any ? '' : 'none';
+    }
+    const count = panel.querySelector<HTMLElement>('[data-tier-count]');
+    if (count !== null) count.textContent = tiersCopy.specCount(config.role, shown, rows.length);
+    const empty = panel.querySelector<HTMLElement>('[data-tier-filter-empty]');
+    if (empty !== null) empty.hidden = shown > 0;
+  }
+}
+
+/** Copy CSV: the shown faction's rows under the class filter, with "Copied" for about 2 s. */
+function wireCsv(config: ClientConfig, currentClass: () => ClassFilter): void {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-tier-csv]')) {
+    const faction: Faction = button.dataset.tierCsv === 'horde' ? 'horde' : 'alliance';
+    const label = button.querySelector<HTMLElement>('[data-tier-csv-label]');
+    const idle = label?.textContent ?? tiersCopy.copyCsv;
+    const words: Record<CopyFeedbackState, string> = {
+      idle,
+      copied: uiCopy.copied,
+      failed: uiCopy.copyFailed,
+    };
+    const feedback = createCopyFeedback((state) => {
+      if (label !== null) label.textContent = words[state];
+    });
+    button.addEventListener('click', () => {
+      void feedback.copy(rowsCsv(classFilter(config.csv[faction], currentClass()), config.csvUnit));
+    });
+  }
+}
+
 export function mountTierPage(): void {
   const config = readConfig();
   if (config === null) return;
   let me: TierMe = { kind: 'none' };
   let answered = false;
+  let cls = parseClassFilter(window.location.search);
+  applyClassFilter(config, cls);
+  const classSelect = document.querySelector<HTMLSelectElement>(`[data-param="${config.classParam}"] select`);
+  if (classSelect !== null) classSelect.value = cls;
+  wireCsv(config, () => cls);
   // The bar may have booted first and taken a choice already: its checked radio is the truth.
   applyFaction(config, checkedFaction(config) ?? currentFaction(config));
   document.addEventListener(CONTROL_BAR_EVENT, (event) => {
     const change = (event as CustomEvent<ControlBarChange>).detail;
+    if (change.param === config.classParam) {
+      cls = parseClassFilter(`?${config.classParam}=${change.value}`);
+      applyClassFilter(config, cls);
+      return;
+    }
     if (change.param !== config.factionParam) return;
     applyFaction(config, change.value === 'horde' ? 'horde' : 'alliance');
     if (answered) renderAnswer(config, me);

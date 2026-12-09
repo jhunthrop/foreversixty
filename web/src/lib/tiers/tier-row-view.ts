@@ -8,12 +8,16 @@ import type { RankFigure, RankGap, RankNote } from '../ui/rank-list';
 import { specViewKey } from './tier-callout';
 import { formatMetric, gapText, specFullName, tiersCopy } from './tier-copy';
 import { hrefsFor, type TierRow } from './tier-list';
+import type { TierCsvRow } from './tier-controls';
+import { moveDelta, moveDirection, moveLabel, moveText, type TierMove } from './tier-moves';
 
 export interface TierRankRowProps {
   rank: string;
   name: string;
   href: string;
   classSlug: string;
+  /** The spec's own crest (book spec 3.5). */
+  specSlug: string;
   fraction: number;
   figures: RankFigure[];
   gap: RankGap;
@@ -119,15 +123,46 @@ function leaderOf(rows: readonly TierRow[]): TierRow | undefined {
   return rows.find(isLeader);
 }
 
-export function rankRowProps(row: TierRow, rows: readonly TierRow[]): TierRankRowProps {
+/** A row's move since the previous build, and what it compares against ("Since build …, 2 Dec"). */
+export interface RowMove {
+  move: TierMove;
+  since: string;
+}
+
+const MOVE_COLOURS: Readonly<Record<ReturnType<typeof moveDirection>, string | undefined>> = {
+  up: 'var(--color-kill)',
+  down: 'var(--color-wipe)',
+  held: 'var(--color-muted)',
+  new: 'var(--color-muted)',
+};
+
+/** The Change column: "▲2 +12.3" (arrow and number, the colour only a second cue), its words on
+ *  hover; on a phone it sits beside the vs #1 under the figure. */
+export function moveFigure(row: TierRow, { move, since }: RowMove): RankFigure {
+  const format = (value: number): string => formatMetric(row.role, value);
+  return {
+    value: [moveText(move), moveDelta(move, format)].filter((part) => part !== '').join(' '),
+    label: since,
+    title: moveLabel(move, tiersCopy.units[row.role], format),
+    bare: true,
+    color: MOVE_COLOURS[moveDirection(move)],
+    testid: 'tier-move',
+  };
+}
+
+export function rankRowProps(row: TierRow, rows: readonly TierRow[], move?: RowMove): TierRankRowProps {
   const count = rows.length;
+  const figures = tierFigures(row, count);
   return {
     rank: tiersCopy.rankLabel(row),
     name: specFullName(row),
     href: hrefsFor(row).bis,
     classSlug: row.classSlug,
+    specSlug: row.specSlug,
     fraction: barFraction(row, rows),
-    figures: tierFigures(row, count),
+    // Before the phone-only vs #1, so a phone keeps the gap under the figure at the right.
+    figures:
+      move === undefined ? figures : [...figures.slice(0, -1), moveFigure(row, move), ...figures.slice(-1)],
     // The leader's gap reads "best": the column reads against it (the mock's "vs #1").
     gap: {
       text: gapOf(row),
@@ -139,6 +174,20 @@ export function rankRowProps(row: TierRow, rows: readonly TierRow[]): TierRankRo
     nameTestid: 'tier-spec-link',
     testid: `tier-row-${row.classSlug}-${row.specSlug}`,
     ...noteOf(row),
+  };
+}
+
+/** One row for Copy CSV (book spec 4.2): the figure without separators and the gap in ASCII, so
+ *  a spreadsheet reads both as numbers. */
+export function tierCsvRow(row: TierRow): TierCsvRow {
+  const percent = row.role === 'tank' ? Math.round(row.gapPercent).toString() : row.gapPercent.toFixed(1);
+  const gap = row.gapPercent === 0 ? '0.0%' : `${row.role === 'tank' ? '+' : '-'}${percent}%`;
+  return {
+    classSlug: row.classSlug,
+    rank: tiersCopy.rankLabel(row),
+    spec: specFullName(row),
+    value: row.role === 'tank' ? Math.round(row.metric).toString() : row.metric.toFixed(1),
+    gap,
   };
 }
 

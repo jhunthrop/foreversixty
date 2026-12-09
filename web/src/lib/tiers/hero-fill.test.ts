@@ -6,12 +6,13 @@ import { fillHero, showHeroMessage } from './hero-fill';
 import { heroView } from './hero-view';
 
 const VIEW = heroView({
-  spec: { classSlug: 'warrior', name: 'Fury Warrior' },
+  spec: { classSlug: 'warrior', specSlug: 'fury', name: 'Fury Warrior' },
   rank: 2,
   of: 20,
   faction: 'horde',
   dps: 1053.1,
-  leader: { spec: { classSlug: 'druid', name: 'Feral Druid' }, dps: 1100.4 },
+  leader: { spec: { classSlug: 'druid', specSlug: 'feral', name: 'Feral Druid' }, dps: 1100.4 },
+  above: { spec: { classSlug: 'druid', specSlug: 'feral', name: 'Feral Druid' }, rank: 1, dps: 1100.4 },
   tiers: [
     { letter: 'S', minDps: 1080 },
     { letter: 'A', minDps: 1000 },
@@ -30,6 +31,12 @@ function hero(): HTMLElement {
       <dd data-hero-field="gap"></dd><span data-hero-field="leader"></span>
       <img data-hero-field="leader-crest" />
       <p data-hero-field="boundary" hidden></p><p data-hero-field="message"></p>
+      <span data-hero-field="gap-dps"></span>
+      <ol>
+        <li data-hero-nb="above"><span data-hero-field="nb-rank"></span><span data-hero-field="nb-crest"><img /></span>
+          <span data-hero-field="nb-name"></span><span data-hero-field="nb-value"></span><span data-hero-field="nb-delta"></span></li>
+        <li data-hero-nb="below"><span data-hero-field="nb-name"></span></li>
+      </ol>
       <a data-hero-field="bis" href="/bis"></a><a data-hero-field="guide" href="/guides"></a>
     </div>
     <a data-hero-state="loading" data-hero-field="bis" href="/bis"><span data-hero-field="phone"></span></a>`;
@@ -50,8 +57,16 @@ describe('fillHero', () => {
     expect(field(root, 'gap').title).toBe('47.3 DPS');
     expect(field(root, 'boundary').hidden).toBe(false);
     expect(field(root, 'phone').textContent).toBe('#2 · 1,053.1 DPS · −4.3%');
-    expect(field(root, 'crest').querySelector('img')!.getAttribute('src')).toContain('warrior');
-    expect(field(root, 'leader-crest').getAttribute('src')).toContain('druid');
+    expect(field(root, 'crest').querySelector('img')!.getAttribute('src')).toBe(
+      '/icons/hd/specs/warrior-fury.webp',
+    );
+    expect(field(root, 'leader-crest').getAttribute('src')).toBe('/icons/hd/specs/druid-feral.webp');
+    expect(field(root, 'gap-dps').textContent).toBe('47.3 DPS');
+    const above = root.querySelector<HTMLElement>('[data-hero-nb="above"]')!;
+    expect(above.hidden).toBe(false);
+    expect(above.querySelector('[data-hero-field="nb-name"]')!.textContent).toBe('Feral Druid');
+    expect(above.querySelector('[data-hero-field="nb-delta"]')!.textContent).toBe('+47.3 DPS');
+    expect(root.querySelector<HTMLElement>('[data-hero-nb="below"]')!.hidden).toBe(true);
     expect(root.querySelector<HTMLElement>('[data-hero-faction="horde"]')!.hidden).toBe(false);
     expect(root.querySelector<HTMLElement>('[data-hero-faction="alliance"]')!.hidden).toBe(true);
     const links = [...root.querySelectorAll('[data-hero-field="bis"]')].map((a) => a.getAttribute('href'));

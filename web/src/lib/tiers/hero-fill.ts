@@ -4,7 +4,7 @@
 // `data-hero-field`, so one call paints the card and its phone line alike. The text is
 // lib/tiers/hero-view.ts's; this only places it.
 import { paintCrest } from '../class-crest';
-import type { HeroView } from './hero-view';
+import type { HeroNeighbour, HeroView } from './hero-view';
 
 /** What a hero shows: its spec, a one-line message (no character, an error), or its skeleton. */
 export type HeroState = 'spec' | 'message' | 'loading';
@@ -16,6 +16,7 @@ export interface HeroLinks {
 
 const HERO_CREST_PX = 72;
 const LEADER_CREST_PX = 20;
+const NEIGHBOUR_CREST_PX = 20;
 
 function each<T extends HTMLElement>(root: ParentNode, field: string, paint: (node: T) => void): void {
   for (const node of root.querySelectorAll<T>(`[data-hero-field="${field}"]`)) paint(node);
@@ -32,10 +33,15 @@ function crestImg(node: HTMLElement): HTMLImageElement | null {
   return node instanceof HTMLImageElement ? node : node.querySelector('img');
 }
 
-function paintCrestField(root: ParentNode, field: string, classSlug: string, size: number): void {
+function paintCrestField(
+  root: ParentNode,
+  field: string,
+  crest: { classSlug: string; specSlug: string },
+  size: number,
+): void {
   each(root, field, (node) => {
     const img = crestImg(node);
-    if (img !== null) paintCrest(img, classSlug, size);
+    if (img !== null) paintCrest(img, crest.classSlug, size, crest.specSlug);
   });
 }
 
@@ -57,8 +63,30 @@ function paintNames(root: ParentNode, view: HeroView): void {
     node.textContent = view.leaderName;
     node.style.color = classColour(view.leaderClass);
   });
-  paintCrestField(root, 'crest', view.classSlug, HERO_CREST_PX);
-  paintCrestField(root, 'leader-crest', view.leaderClass, LEADER_CREST_PX);
+  paintCrestField(root, 'crest', view, HERO_CREST_PX);
+  paintCrestField(
+    root,
+    'leader-crest',
+    { classSlug: view.leaderClass, specSlug: view.leaderSpec },
+    LEADER_CREST_PX,
+  );
+}
+
+/** The rows either side (SpecHero's `data-hero-nb` items): each filled, or hidden with none. */
+function paintNeighbours(root: ParentNode, neighbours: readonly HeroNeighbour[]): void {
+  for (const item of root.querySelectorAll<HTMLElement>('[data-hero-nb]')) {
+    const found = neighbours.find((n) => n.place === item.dataset.heroNb);
+    item.hidden = found === undefined;
+    if (found === undefined) continue;
+    setText(item, 'nb-rank', found.rank);
+    setText(item, 'nb-value', found.value);
+    setText(item, 'nb-delta', found.delta);
+    each(item, 'nb-name', (node) => {
+      node.textContent = found.name;
+      node.style.color = classColour(found.classSlug);
+    });
+    paintCrestField(item, 'nb-crest', found, NEIGHBOUR_CREST_PX);
+  }
 }
 
 function paintStanding(root: ParentNode, view: HeroView): void {
@@ -75,6 +103,7 @@ function paintStanding(root: ParentNode, view: HeroView): void {
     node.textContent = view.gapPct;
     node.title = view.gapDps;
   });
+  setText(root, 'gap-dps', view.gapDps);
   each(root, 'boundary', (node) => {
     node.textContent = view.boundary ?? '';
     node.hidden = view.boundary === null;
@@ -88,6 +117,7 @@ function paintStanding(root: ParentNode, view: HeroView): void {
 export function fillHero(root: ParentNode, view: HeroView, links: HeroLinks): void {
   paintNames(root, view);
   paintStanding(root, view);
+  paintNeighbours(root, view.neighbours);
   each<HTMLAnchorElement>(root, 'bis', (link) => link.setAttribute('href', links.bis));
   each<HTMLAnchorElement>(root, 'guide', (link) => link.setAttribute('href', links.guide));
   setHeroState(root, 'spec');

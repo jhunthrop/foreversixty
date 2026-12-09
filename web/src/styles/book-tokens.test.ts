@@ -82,7 +82,7 @@ const EXPECTED: Record<string, string> = {
   '--color-secondary-hover': 'rgb(255 226 180 / .06)',
   '--color-here': '#e0533c',
   '--color-you-edge': '#9e2a1e',
-  '--color-you-tint': 'rgb(216 140 90 / .035)',
+  '--color-you-tint': 'rgb(110 24 16 / .25)',
   '--shadow-selected-bar': 'inset 3px 0 0 #9e2a1e, inset 4px 0 0 rgb(224 83 60 / .7)',
   '--shadow-selected-underline': 'inset 0 -3px 0 #e0533c',
   '--color-tier-s': '#d8b25a',

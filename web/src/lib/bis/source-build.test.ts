@@ -3,7 +3,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { bisSourceBuild, compareBuildsDescending } from '../../../scripts/bis-source-build.mjs';
+import {
+  bisSourceBuild,
+  compareBuildsDescending,
+  previousBisBuild,
+} from '../../../scripts/bis-source-build.mjs';
 
 let repoRoot: string;
 
@@ -51,6 +55,22 @@ describe('bisSourceBuild', () => {
   it('never falls back for an id that is not a build directory', () => {
     addBuild('1.60.1.70009', ['a.json']);
     expect(bisSourceBuild(repoRoot, 'no-such-build')).toBe('no-such-build');
+  });
+});
+
+describe('previousBisBuild', () => {
+  it('is the newest older build with BiS files, skipping one without', () => {
+    addBuild('1.60.1.70009', ['a.json']);
+    addBuild('1.60.1.70291');
+    addBuild('1.60.1.70338', ['a.json']);
+    addBuild('1.60.1.70400', ['a.json']);
+    expect(previousBisBuild(repoRoot, '1.60.1.70338')).toBe('1.60.1.70009');
+    expect(previousBisBuild(repoRoot, '1.60.1.70400')).toBe('1.60.1.70338');
+  });
+
+  it('is null with no older ranked build', () => {
+    addBuild('1.60.1.70009', ['a.json']);
+    expect(previousBisBuild(repoRoot, '1.60.1.70009')).toBeNull();
   });
 });
 

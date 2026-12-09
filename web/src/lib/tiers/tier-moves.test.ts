@@ -1,0 +1,90 @@
+// web/src/lib/tiers/tier-moves.test.ts
+// Each spec's move since the previous build (owner 2026-12-08): places gained or lost and the change
+// in its figure, shared by the tier list and Home's tier moves.
+import { describe, expect, it } from 'vitest';
+import { oneDecimal } from '../format/number';
+import {
+  moveDelta,
+  moveDirection,
+  moveLabel,
+  moveText,
+  movesSince,
+  tierMoves,
+  type MoveRow,
+} from './tier-moves';
+
+const row = (classSlug: string, specSlug: string, rank: number, metric: number): MoveRow => ({
+  classSlug,
+  specSlug,
+  rank,
+  metric,
+});
+
+const previous = [
+  row('druid', 'feral', 1, 1090),
+  row('hunter', 'marksmanship', 2, 1020),
+  row('warrior', 'fury', 3, 1040),
+];
+const current = [
+  row('druid', 'feral', 1, 1100.7),
+  row('warrior', 'fury', 2, 1053.1),
+  row('hunter', 'marksmanship', 3, 1015.6),
+  row('rogue', 'combat', 4, 922.4),
+];
+
+describe('tierMoves', () => {
+  const moves = tierMoves(current, previous);
+
+  it('counts places gained and lost, and the change in the figure', () => {
+    expect(moves.get('warrior/fury')).toEqual({
+      key: 'warrior/fury',
+      rankChange: 1,
+      metricChange: 1053.1 - 1040,
+    });
+    expect(moves.get('hunter/marksmanship')?.rankChange).toBe(-1);
+    expect(moves.get('druid/feral')?.rankChange).toBe(0);
+  });
+
+  it('marks a spec the previous list lacks as new, with no change', () => {
+    expect(moves.get('rogue/combat')).toEqual({ key: 'rogue/combat', rankChange: null, metricChange: null });
+  });
+
+  it('keys every current row and nothing else', () => {
+    expect([...moves.keys()]).toEqual(['druid/feral', 'warrior/fury', 'hunter/marksmanship', 'rogue/combat']);
+  });
+});
+
+describe('the move in text', () => {
+  const moves = tierMoves(current, previous);
+  const fury = moves.get('warrior/fury')!;
+  const mm = moves.get('hunter/marksmanship')!;
+  const feral = moves.get('druid/feral')!;
+  const combat = moves.get('rogue/combat')!;
+
+  it('is an arrow and a number, a dash when held, New when new', () => {
+    expect(moveText(fury)).toBe('▲1');
+    expect(moveText(mm)).toBe('▼1');
+    expect(moveText(feral)).toBe('–');
+    expect(moveText(combat)).toBe('New');
+  });
+
+  it('signs the change in the figure with a true minus', () => {
+    expect(moveDelta(fury, oneDecimal)).toBe('+13.1');
+    expect(moveDelta(mm, oneDecimal)).toBe('−4.4');
+    expect(moveDelta(combat, oneDecimal)).toBe('');
+    expect(moveDelta({ key: 'x', rankChange: 0, metricChange: 0.01 }, oneDecimal)).toBe('0.0');
+  });
+
+  it('names the direction and says it in words', () => {
+    expect([fury, mm, feral, combat].map(moveDirection)).toEqual(['up', 'down', 'held', 'new']);
+    expect(moveLabel(fury, 'DPS', oneDecimal)).toBe('Up 1 place, +13.1 DPS');
+    expect(moveLabel(mm, 'DPS', oneDecimal)).toBe('Down 1 place, −4.4 DPS');
+    expect(moveLabel(combat, 'DPS', oneDecimal)).toBe('New on this list');
+  });
+
+  it('says what it compares against', () => {
+    expect(movesSince({ build: '1.60.1.71037', updated: new Date('2026-12-02T03:00:00Z') })).toBe(
+      'Since build 1.60.1.71037, 2 Dec',
+    );
+  });
+});

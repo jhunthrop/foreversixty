@@ -143,6 +143,7 @@
           data-kind={group.kind}
           data-label-1280={group.labelFrom1280 ? '' : undefined}
           data-end={group.end ? '' : undefined}
+          data-from-tablet={group.fromTablet ? '' : undefined}
         >
           <span class="ui-cbar-label text-label text-muted font-semibold" id={`${id}-${group.param}-label`}
             >{group.label}</span
@@ -198,6 +199,7 @@
             <div
               class="ui-cbar-select"
               data-param={group.param}
+              data-default={group.defaultValue}
               data-fixed-width={group.fieldWidth === undefined ? undefined : 'true'}
               style:--cbar-field-w={group.fieldWidth === undefined ? undefined : `${group.fieldWidth}px`}
             >
@@ -313,6 +315,11 @@
     flex-direction: column;
     gap: 4px;
     min-width: 0;
+  }
+  @media (max-width: 767px) {
+    .ui-cbar-group[data-from-tablet] {
+      display: none;
+    }
   }
   .ui-cbar-groups[data-busy] {
     opacity: 0.5;

@@ -1,0 +1,95 @@
+// web/src/lib/tiers/tier-moves.ts
+// What changed on a tier list since the previous client build (owner 2026-12-08: "whether each
+// spec went up or down since the last build change"): each spec's rank movement and the change in
+// its figure, read from the previous build's published BiS files (data/builds/<build>/bis). Pure,
+// so the tier list's rows and Home's "This week" tier moves (book spec 4.1) read the same answer.
+// Every figure comes from the files; nothing here is typed in.
+import { formatDate } from '../dates';
+
+/** The fields a move is read from: a tier row (lib/tiers/tier-list.ts) has them all. */
+export interface MoveRow {
+  classSlug: string;
+  specSlug: string;
+  rank: number;
+  metric: number;
+}
+
+export interface TierMove {
+  /** `<class>/<spec>`, the tier list's row key. */
+  key: string;
+  /** Places gained (2 is up two, -1 down one, 0 held); `null` for a spec the previous list lacks. */
+  rankChange: number | null;
+  /** The figure now less the figure then; `null` for a spec the previous list lacks. */
+  metricChange: number | null;
+}
+
+/** The build the list is compared against and when that list was published. */
+export interface MovesBasis {
+  build: string;
+  updated: Date;
+}
+
+const UP = '▲';
+const DOWN = '▼';
+const HELD = '–';
+const MINUS = '−';
+
+export function moveKey(row: Pick<MoveRow, 'classSlug' | 'specSlug'>): string {
+  return `${row.classSlug}/${row.specSlug}`;
+}
+
+/** Each current row's move against the previous list of the same role and faction. */
+export function tierMoves(current: readonly MoveRow[], previous: readonly MoveRow[]): Map<string, TierMove> {
+  const before = new Map(previous.map((row) => [moveKey(row), row]));
+  return new Map(
+    current.map((row) => {
+      const key = moveKey(row);
+      const then = before.get(key);
+      const move: TierMove =
+        then === undefined
+          ? { key, rankChange: null, metricChange: null }
+          : { key, rankChange: then.rank - row.rank, metricChange: row.metric - then.metric };
+      return [key, move];
+    }),
+  );
+}
+
+/** "▲2", "▼1", "–" held, "New" for a spec the previous list lacks: an arrow and a number, never
+ *  colour alone. */
+export function moveText(move: TierMove): string {
+  if (move.rankChange === null) return 'New';
+  if (move.rankChange === 0) return HELD;
+  return `${move.rankChange > 0 ? UP : DOWN}${Math.abs(move.rankChange)}`;
+}
+
+/** "+12.3", "−4.1" (U+2212), "0.0" with no change worth a digit; empty for a new spec. */
+export function moveDelta(move: TierMove, format: (value: number) => string): string {
+  if (move.metricChange === null) return '';
+  const text = format(Math.abs(move.metricChange));
+  if (/^0(?:\.0)?$/.test(text)) return text;
+  return `${move.metricChange < 0 ? MINUS : '+'}${text}`;
+}
+
+/** The direction for colour and for a test: up, down, held or new. */
+export function moveDirection(move: TierMove): 'up' | 'down' | 'held' | 'new' {
+  if (move.rankChange === null) return 'new';
+  if (move.rankChange === 0) return 'held';
+  return move.rankChange > 0 ? 'up' : 'down';
+}
+
+function places(n: number): string {
+  return `${n} place${n === 1 ? '' : 's'}`;
+}
+
+/** The move in words, for assistive tech and the hover: "Up 2 places, +12.3 DPS". */
+export function moveLabel(move: TierMove, unit: string, format: (value: number) => string): string {
+  const rank = move.rankChange;
+  if (rank === null) return 'New on this list';
+  const where = rank === 0 ? 'Same place' : `${rank > 0 ? 'Up' : 'Down'} ${places(Math.abs(rank))}`;
+  return `${where}, ${moveDelta(move, format)} ${unit}`;
+}
+
+/** "Since build 1.60.1.71037, 2 Dec": what the moves compare against. */
+export function movesSince(basis: MovesBasis): string {
+  return `Since build ${basis.build}, ${formatDate(basis.updated)}`;
+}

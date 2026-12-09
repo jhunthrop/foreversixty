@@ -401,8 +401,23 @@ export const tiersCopy = {
   rowTie,
   listLabel: (role: BisRole, faction: Faction): string =>
     `${ROLE_LABELS[role]} tier list, ${FACTION_LABELS[faction]}`,
-  emptyRole: (role: BisRole): string => `No ${ROLE_LABELS[role]} specs are simmed yet.`,
-  noData: 'No tier list is published for this build yet.',
+  /** Book spec 3.5 and 5: the list's empty and error states. */
+  empty: 'Nothing to rank for this faction yet.',
+  loadError: 'The tier list did not load.',
+  retry: 'Try again',
+  /** The table's head band (book spec 4.2): how many specs it shows, and Copy CSV. */
+  specCount: (role: BisRole, shown: number, of: number): string => {
+    const noun = `${ROLE_NOUNS[role]} spec${of === 1 ? '' : 's'}`;
+    return shown === of ? `${of} ${noun}` : `${shown} of ${of} ${noun}`;
+  },
+  copyCsv: 'Copy CSV',
+  /** The column of each spec's move since the previous build (owner 2026-12-08). */
+  changeHead: 'Change',
+  copyCsvLabel: (role: BisRole, faction: Faction): string =>
+    `Copy the ${ROLE_LABELS[role]} tier list, ${FACTION_LABELS[faction]}, as CSV`,
+  /** The class filter in the control bar. */
+  classGroupLabel: 'Class',
+  allClasses: 'All classes',
   /** The unit after each figure: the sorted one, then a tank's health and threat. */
   units: {
     dps: 'DPS',
@@ -452,6 +467,8 @@ export const tiersCopy = {
     /** The hero's stat labels (book spec 3.5); the figure's own label is its unit. */
     gapLabel: 'Gap to #1',
     leaderLabel: '#1',
+    /** The rows either side of the spec's, on the wide card. */
+    neighboursLabel: 'Either side on the list',
     otherRole: (role: BisRole): string => `On the ${ROLE_TABS[role]} list`,
     none: 'No character chosen.',
     unknown: answerCopy.unknown,

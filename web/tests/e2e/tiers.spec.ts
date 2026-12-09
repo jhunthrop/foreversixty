@@ -43,6 +43,12 @@ const envelope = (data: unknown) => ({
   body: JSON.stringify({ ok: true, data, error: null, request_id: 'r' }),
 });
 
+/** The class filter's listbox (ui/Select on a fine pointer): open it and pick an option by name. */
+async function chooseClass(page: Page, name: string): Promise<void> {
+  await page.getByTestId('control-class-trigger').click();
+  await page.getByRole('option', { name, exact: true }).click();
+}
+
 function activePanel(page: Page, faction: TierFaction = 'alliance') {
   return page.getByTestId(`tier-faction-panel-${faction}`);
 }
@@ -476,7 +482,7 @@ test('Tier list is a door of its own and current, not Logs', async ({ page }) =>
 const TROUGH = 'rgb(17, 10, 5)';
 const HERE_UNDERLINE = 'rgb(224, 83, 60) 0px -3px 0px 0px inset';
 
-for (const width of [1440, 1920, 2000]) {
+for (const width of [1024, 1440, 1920, 2000]) {
   test(`at ${width} the spec card sits above the list in one centred column, no rail`, async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'desktop layout only');
     await page.setViewportSize({ width, height: 900 });
@@ -546,6 +552,109 @@ for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
   });
 }
 
+test('class filter and Copy CSV: one class shows, the count says so, and the CSV holds those rows', async ({
+  page,
+  context,
+}) => {
+  test.skip(test.info().project.name !== 'desktop', 'the filter shows from 768');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/tiers');
+  const bar = page.getByTestId('tier-bar');
+  await expect(bar).toHaveAttribute('data-booted', 'true');
+  const panel = activePanel(page);
+  const total = await panel.locator('[data-rank-key]').count();
+  await expect(panel.getByTestId('tier-count')).toHaveText(`${total} damage specs`);
+  await chooseClass(page, 'Warrior');
+  await expect(page).toHaveURL(/[?&]class=warrior/);
+  const shown = panel.locator('[data-rank-key]:visible');
+  await expect(shown.first()).toBeVisible();
+  for (const key of await shown.evaluateAll((rows) => rows.map((r) => (r as HTMLElement).dataset.rankKey))) {
+    expect(key).toMatch(/^warrior\//);
+  }
+  const warriors = await shown.count();
+  await expect(panel.getByTestId('tier-count')).toHaveText(`${warriors} of ${total} damage specs`);
+  await panel.getByTestId('tier-copy-csv').click();
+  await expect(panel.getByTestId('tier-copy-csv')).toHaveText('Copied');
+  const csv = await page.evaluate(() => navigator.clipboard.readText());
+  const lines = csv.trim().split('\n');
+  expect(lines[0]).toBe('Rank,Spec,DPS,vs #1');
+  expect(lines).toHaveLength(warriors + 1);
+  for (const line of lines.slice(1))
+    expect(line).toMatch(/^\d+,[A-Za-z ]+ Warrior,\d+\.\d,(0\.0|-\d+\.\d)%$/);
+  await chooseClass(page, 'All classes');
+  await expect(panel.locator('[data-rank-key]:visible')).toHaveCount(total);
+  await expect(page).not.toHaveURL(/class=/);
+});
+
+test("every row and the hero show the spec's own crest, so Arms and Fury differ", async ({ page }) => {
+  await signIn(page, { class: 'Warrior', spec: 'Fury' });
+  await page.goto('/tiers');
+  const panel = activePanel(page);
+  for (const [cls, spec] of [
+    ['warrior', 'fury'],
+    ['warrior', 'arms'],
+    ['hunter', 'marksmanship'],
+    ['hunter', 'survival'],
+  ]) {
+    const crest = panel.getByTestId(`tier-row-${cls}-${spec}`).locator('img.crest');
+    await expect(crest).toHaveAttribute('src', `/icons/hd/specs/${cls}-${spec}.webp`);
+    await expect(panel.getByTestId(`tier-row-${cls}-${spec}`)).toContainText(fullName(cls, spec));
+  }
+  await expect(page.getByTestId('tier-answer-name')).toHaveText('Fury Warrior');
+  await expect(page.getByTestId('spec-hero-crest')).toHaveAttribute(
+    'src',
+    '/icons/hd/specs/warrior-fury.webp',
+  );
+});
+
+test("the player's row carries the oxblood tint as well as its edge", async ({ page }) => {
+  await signIn(page, { class: 'Warrior', spec: 'Fury' });
+  await page.goto('/tiers');
+  const mine = activePanel(page).getByTestId('tier-row-warrior-fury');
+  await expect(mine).toHaveAttribute('aria-current', 'true');
+  await expect(mine).toHaveCSS('background-color', 'rgba(110, 24, 16, 0.25)');
+});
+
+for (const role of ['dps', 'tank', 'healer'] as const) {
+  test(`${role}: every row says how it moved since the previous build, and the band names that build`, async ({
+    page,
+  }) => {
+    await page.goto(ROLE_PATH[role]);
+    const panel = activePanel(page);
+    const rows = panel.locator('[data-rank-key]');
+    const count = await rows.count();
+    await expect(panel.getByTestId('tier-move')).toHaveCount(count);
+    for (const text of await panel.getByTestId('tier-move').allTextContents()) {
+      expect(text.trim()).toMatch(/^(?:(?:[▲▼]\d+|–) (?:[+−][\d,]+(?:\.\d)?|0(?:\.0)?)|New)$/);
+    }
+    if (test.info().project.name === 'desktop') {
+      await expect(panel.getByTestId('tier-moves-since')).toHaveText(
+        /^ · Since build \d+\.\d+\.\d+\.\d+, \d{1,2} [A-Z][a-z]{2}$/,
+      );
+      await expect(panel.locator('.ui-rank-heads')).toContainText('Change');
+    }
+  });
+}
+
+test('the hero gives the gap in DPS beside the percent, and at 1920 the specs either side', async ({
+  page,
+}) => {
+  test.skip(test.info().project.name !== 'desktop', 'desktop layout only');
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await signIn(page, { class: 'Warrior', spec: 'Fury' });
+  await page.goto('/tiers');
+  const hero = page.getByTestId('tier-hero');
+  await expect(hero.locator('[data-hero-field="gap-dps"]')).toHaveText(/^\d[\d,]*\.\d DPS$/);
+  const nbs = hero.locator('.spec-hero-nbs');
+  await expect(nbs).toBeVisible();
+  await expect(nbs.locator('[data-hero-nb]:visible')).toHaveCount(2);
+  await expect(nbs.locator('[data-hero-nb="below"] [data-hero-field="nb-delta"]')).toHaveText(
+    /^−\d[\d,]*\.\d DPS$/,
+  );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(nbs).toBeHidden();
+});
+
 test('the BiS index links to the tier list', async ({ page }) => {
   await page.goto('/bis');
   await expect(page.getByTestId('bis-index-tier-link')).toHaveAttribute('href', '/tiers');
@@ -576,31 +685,58 @@ test.describe('phone', () => {
   }
 
   for (const width of [390, 360]) {
-    test(`at ${width} the bar's line names the faction with its crest, and follows the choice`, async ({
+    test(`at ${width} the three role tabs show, then the faction toggle at full width, no menu`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto('/tiers');
-      const line = page.getByTestId('tier-bar').locator('[data-control-bar-toggle] > span').first();
-      await expect(line).toHaveText('Damage · Alliance');
-      const part = line.locator('[data-summary-part="faction"] .ui-faction-label');
-      await expect(part).toHaveAttribute('data-faction', 'alliance');
-      await expect(part.locator('img')).toBeVisible();
-      await openBar(page);
-      for (const label of await page.getByTestId('tier-bar').locator('.ui-cbar-label').all()) {
-        await expect(label).toBeHidden();
+      const bar = page.getByTestId('tier-bar');
+      await expect(bar).toHaveAttribute('data-booted', 'true');
+      await expect(bar.locator('[data-control-bar-toggle]')).toBeHidden();
+      for (const role of ['dps', 'tank', 'healer']) {
+        await expect(bar.getByTestId(`control-role-${role}`)).toBeVisible();
       }
-      await page.getByTestId('control-faction-horde').click();
-      await expect(line).toHaveText('Damage · Horde');
-      await expect(part).toHaveAttribute('data-faction', 'horde');
+      const roles = (await bar.getByTestId('control-role').boundingBox())!;
+      const alliance = (await bar.getByTestId('control-faction-alliance').boundingBox())!;
+      const horde = (await bar.getByTestId('control-faction-horde').boundingBox())!;
+      expect(alliance.y).toBeGreaterThanOrEqual(roles.y + roles.height);
+      expect(Math.abs(alliance.width - horde.width)).toBeLessThanOrEqual(1);
+      expect(alliance.height).toBeGreaterThanOrEqual(40);
+      await expect(
+        bar.getByTestId('control-faction-alliance').locator('.ui-faction-label img'),
+      ).toBeVisible();
+      // The class filter waits for 768: the stuck bar stays two rows on a phone.
+      await expect(bar.locator('select')).toBeHidden();
+      await bar.getByTestId('control-faction-horde').click();
+      await expect(bar.getByTestId('control-faction-horde')).toHaveAttribute('aria-checked', 'true');
+      await expect(activePanel(page, 'horde').getByTestId('tier-list')).toBeVisible();
     });
   }
 
-  test('a Horde page opens with the Horde crest on the bar line', async ({ page }) => {
+  test('a Horde page opens with the Horde option checked', async ({ page }) => {
     await page.goto('/tiers?faction=horde');
-    const part = page.getByTestId('tier-bar').locator('[data-summary-part="faction"] .ui-faction-label');
-    await expect(part).toHaveAttribute('data-faction', 'horde');
-    await expect(part).toHaveCount(1);
+    await expect(page.getByTestId('control-faction-horde')).toHaveAttribute('aria-checked', 'true');
+    await expect(page.getByTestId('control-faction-alliance')).toHaveAttribute('aria-checked', 'false');
+  });
+
+  test("at 360 x 640, signed in, the player's row is on the first screen under a 40 px hero line", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await signIn(page, { class: 'Warrior', spec: 'Fury' });
+    await page.goto('/tiers');
+    const line = page.getByTestId('tier-hero-line');
+    await expect(line).toContainText('Fury Warrior');
+    expect(Math.round((await line.locator('.spec-hero-line').boundingBox())!.height)).toBe(40);
+    const mine = activePanel(page).getByTestId('tier-row-warrior-fury');
+    await expect(mine).toHaveAttribute('aria-current', 'true');
+    const box = (await mine.boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(640);
+    // DPS over the gap, a two-line stack at the right.
+    const figure = (await mine.getByTestId('tier-number').boundingBox())!;
+    const gap = (await mine.getByTestId('tier-gap-phone').boundingBox())!;
+    expect(gap.y + gap.height / 2).toBeGreaterThan(figure.y + figure.height / 2);
+    expect(Math.abs(gap.x + gap.width - (figure.x + figure.width))).toBeLessThanOrEqual(12);
   });
 
   test('tank rows keep health, threat and vs #1 on their own line, labelled', async ({ page }) => {

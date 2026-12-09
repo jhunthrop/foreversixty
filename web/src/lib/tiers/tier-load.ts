@@ -7,7 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import activeBuild from '../../data/active-build.json';
 import { latest } from '../dates';
-import { bandEntry, loadBisFile, readSpecCatalog } from '../bis/load';
+import { bandEntry, loadBisFile, loadPublishedBisFile, readSpecCatalog } from '../bis/load';
+import { bisSourceBuild, previousBisBuild } from '../../../scripts/bis-source-build.mjs';
 import { presetLabelFor } from '../bis/presets';
 import { rankingSimHrefFor } from '../bis/sim-link';
 import type { BisBand, BisFile, BisRole, Faction, SpecCatalogEntry } from '../bis/types';
@@ -181,4 +182,25 @@ export function loadTierData(): TierData {
     readBossSwingSeconds,
     rankingSimHref: tierRankingSimHref(activeBuild.build),
   });
+}
+
+/** The tier lists of the newest build before the one served (its published files only), and that
+ *  build, for the moves since then (lib/tiers/tier-moves.ts); `null` when no older build was
+ *  ranked. */
+export interface PreviousTierData {
+  build: string;
+  data: TierData;
+}
+
+export function loadPreviousTierData(): PreviousTierData | null {
+  const served = bisSourceBuild(REPO_ROOT, activeBuild.build);
+  const build = previousBisBuild(REPO_ROOT, served);
+  if (build === null) return null;
+  const data = buildTierData({
+    catalog: readSpecCatalog(),
+    loadFile: (spec) => loadPublishedBisFile(spec, build),
+    readBossSwingSeconds,
+    rankingSimHref: () => undefined,
+  });
+  return data.updated === null ? null : { build, data };
 }

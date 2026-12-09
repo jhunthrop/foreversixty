@@ -7,6 +7,7 @@
 //
 // The crests are 128 px lossy WebP (4-7 KB each); the PNGs are gone from public/.
 import { classSlugFromName } from './report/format';
+import { specCrestSrc } from './spec-crest';
 import { sealFor } from './ui/seal';
 import { classColor, isClassSlug, type ClassSlug } from './ui/primitives';
 
@@ -41,17 +42,24 @@ export interface CrestImage {
 /** The neutral ring around the LX fallback: visible on the row, never a class colour. */
 const NEUTRAL_RING = 'var(--color-muted)';
 
-/** The crest for a class name or slug at a drawn size; an unknown class the LX seal in a muted ring. */
-export function crestImage(cls: string | null | undefined, size: number): CrestImage {
+/** The crest for a class name or slug at a drawn size; an unknown class the LX seal in a muted ring.
+ *  With `spec` (a spec slug, 'fury'), the spec's own crest (lib/spec-crest.ts) in the class's ring,
+ *  so Arms and Fury, or the three Hunter specs, are told apart (book spec 3.5, verdict wow MUST 2). */
+export function crestImage(cls: string | null | undefined, size: number, spec?: string): CrestImage {
   const slug = crestSlug(cls);
-  return slug === null
-    ? { src: sealFor(size), ring: NEUTRAL_RING, known: false }
-    : { src: classCrestSrc(slug), ring: classColor(slug), known: true };
+  if (slug === null) return { src: sealFor(size), ring: NEUTRAL_RING, known: false };
+  const src = spec === undefined || spec === '' ? classCrestSrc(slug) : specCrestSrc(slug, spec);
+  return { src, ring: classColor(slug), known: true };
 }
 
 /** Paints a DOM-built crest `<img>` (the typeahead, the answer boxes): src, ring and fallback flag. */
-export function paintCrest(img: HTMLImageElement, cls: string | null | undefined, size: number): void {
-  const image = crestImage(cls, size);
+export function paintCrest(
+  img: HTMLImageElement,
+  cls: string | null | undefined,
+  size: number,
+  spec?: string,
+): void {
+  const image = crestImage(cls, size, spec);
   img.src = image.src;
   img.style.setProperty('--c', image.ring);
   img.classList.add(CREST_CLASS);

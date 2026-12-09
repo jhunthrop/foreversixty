@@ -10,7 +10,7 @@ import { MAX_BAND, MIN_BAND } from '../bis/band-levels';
 import { ROLE_LABELS, ROLE_PATHS, formatMetric, specFullName, tiersCopy } from './tier-copy';
 import { roleHasTiers, type TierRow } from './tier-list';
 import { TIER_BANDS } from './tier-rules';
-import { heroView, type HeroTier, type HeroView } from './hero-view';
+import { heroView, type HeroNeighbourInput, type HeroSpec, type HeroTier, type HeroView } from './hero-view';
 import { ordinal } from '../format/number';
 
 /** What the page needs to answer for one spec. Every field is final text or a path. */
@@ -110,17 +110,31 @@ function heroTiers(role: BisRole, top: TierRow): HeroTier[] {
   });
 }
 
+function heroSpecOf(row: TierRow): HeroSpec {
+  return { classSlug: row.classSlug, specSlug: row.specSlug, name: specFullName(row) };
+}
+
+function neighbourAt(rows: readonly TierRow[], index: number): HeroNeighbourInput | undefined {
+  const row = rows[index];
+  return row === undefined ? undefined : { spec: heroSpecOf(row), rank: row.rank, dps: row.metric };
+}
+
 function heroOf(row: TierRow, rows: readonly TierRow[], top: TierRow, faction: Faction): HeroView {
+  const index = rows.indexOf(row);
+  const above = index > 0 ? neighbourAt(rows, index - 1) : undefined;
+  const below = neighbourAt(rows, index + 1);
   return heroView({
-    spec: { classSlug: row.classSlug, name: specFullName(row) },
+    spec: heroSpecOf(row),
     rank: row.rank,
     of: rows.length,
     faction,
     dps: row.metric,
-    leader: { spec: { classSlug: top.classSlug, name: specFullName(top) }, dps: top.metric },
+    leader: { spec: heroSpecOf(top), dps: top.metric },
     tiers: heroTiers(row.role, top),
     unit: tiersCopy.units[row.role],
     format: (value) => formatMetric(row.role, value),
+    ...(above === undefined ? {} : { above }),
+    ...(below === undefined ? {} : { below }),
   });
 }
 

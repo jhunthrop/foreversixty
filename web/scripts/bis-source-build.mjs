@@ -59,3 +59,19 @@ export function bisSourceBuild(repoRoot, activeBuild) {
     .sort(compareBuildsDescending)[0];
   return newest ?? activeBuild;
 }
+
+/**
+ * The newest build older than `build` whose bis/ directory holds published files: what the tier
+ * list's moves compare against (owner 2026-12-08). `null` when no older ranked build exists.
+ * @param {string} repoRoot
+ * @param {string} build
+ * @returns {string | null}
+ */
+export function previousBisBuild(repoRoot, build) {
+  const buildsDir = path.join(repoRoot, 'data/builds');
+  if (!existsSync(buildsDir)) return null;
+  const older = readdirSync(buildsDir)
+    .filter((name) => compareBuildsDescending(name, build) > 0 && buildHasBisFiles(repoRoot, name))
+    .sort(compareBuildsDescending);
+  return older[0] ?? null;
+}

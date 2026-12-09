@@ -124,6 +124,9 @@ export interface ControlGroup {
   trough?: boolean;
   /** The group sits at the bar's right end from 768 (the faction toggle, book spec 4.2). */
   end?: boolean;
+  /** The group shows from 768 only: a refinement (the tier list's class filter) that would make an
+   *  `inline` phone bar a third sticky row over a list short enough to scan. */
+  fromTablet?: boolean;
 }
 
 /** One group's choice on the phone bar's line; a faction choice carries its faction for the crest. */

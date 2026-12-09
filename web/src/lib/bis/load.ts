@@ -79,6 +79,15 @@ export function realBisPath(build: string, spec: string): string {
   return path.join(REPO_ROOT, 'data/builds', source, 'bis', `${spec}.json`);
 }
 
+/** A spec's file published for exactly `build` (no fallback to another build or a fixture), in
+ *  its default playstyle: the previous build's list the tier moves compare against. */
+export function loadPublishedBisFile(spec: string, build: string): BisFile | null {
+  const file = path.join(REPO_ROOT, 'data/builds', build, 'bis', `${spec}.json`);
+  if (!existsSync(file)) return null;
+  const fallback = SPEC_BY_KEY[spec]?.styles?.find((entry) => entry.default)?.id;
+  return bisFileForStyle(normaliseBisFile(readJson<BisFile>(file)), undefined, fallback);
+}
+
 function fixtureBisPath(spec: string): string {
   return path.join(WEB_ROOT, 'src/data/fixtures/bis', `${spec}.json`);
 }

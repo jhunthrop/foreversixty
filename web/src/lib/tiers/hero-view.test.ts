@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { heroView, type HeroInput } from './hero-view';
 
-const FURY = { classSlug: 'warrior', name: 'Fury Warrior' };
-const FERAL = { classSlug: 'druid', name: 'Feral Druid' };
+const FURY = { classSlug: 'warrior', specSlug: 'fury', name: 'Fury Warrior' };
+const FERAL = { classSlug: 'druid', specSlug: 'feral', name: 'Feral Druid' };
 
 const INPUT: HeroInput = {
   spec: FURY,
@@ -58,6 +58,44 @@ describe('heroView', () => {
   it('signs a gap above the leader with a plus (a tank takes more damage)', () => {
     const view = heroView({ ...INPUT, tiers: [], dps: 330, leader: { spec: FERAL, dps: 300 } });
     expect(view.gapPct).toBe('+10.0%');
+  });
+
+  it('names the rows either side with their figure and the difference, and the spec crests', () => {
+    const view = heroView({
+      ...INPUT,
+      above: { spec: FERAL, rank: 1, dps: 1100.4 },
+      below: {
+        spec: { classSlug: 'hunter', specSlug: 'marksmanship', name: 'Marksmanship Hunter' },
+        rank: 3,
+        dps: 1015.6,
+      },
+    });
+    expect(view.specSlug).toBe('fury');
+    expect(view.leaderSpec).toBe('feral');
+    expect(view.neighbours).toEqual([
+      {
+        place: 'above',
+        rank: '#1',
+        name: 'Feral Druid',
+        classSlug: 'druid',
+        specSlug: 'feral',
+        value: '1,100.4',
+        delta: '+47.3 DPS',
+      },
+      {
+        place: 'below',
+        rank: '#3',
+        name: 'Marksmanship Hunter',
+        classSlug: 'hunter',
+        specSlug: 'marksmanship',
+        value: '1,015.6',
+        delta: '−37.5 DPS',
+      },
+    ]);
+  });
+
+  it('has no neighbours when none are given', () => {
+    expect(heroView(INPUT).neighbours).toEqual([]);
   });
 
   it('fails fast on a rank outside its list', () => {

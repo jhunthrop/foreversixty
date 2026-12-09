@@ -23,17 +23,23 @@ import { CURRENT_CHARACTER_STORAGE_KEY } from '../../lib/current-character-event
 import type { ControlGroup } from '../../lib/ui/primitives';
 import type { RankHead } from '../../lib/ui/rank-list';
 import {
+  ALL_CLASSES,
+  CLASS_PARAM,
   DEFAULT_FACTION,
   FACTION_ATTRIBUTE,
   FACTION_PARAM,
   TIER_FACTION_ORDER,
 } from '../../lib/tiers/tier-controls';
-import { tierHeroViews, tierSpecViews } from '../../lib/tiers/tier-callout';
-import { FACTION_LABELS, ROLE_PATHS, ROLE_TABS, tiersCopy } from '../../lib/tiers/tier-copy';
+import { tierCsvRow, type RowMove } from '../../lib/tiers/tier-row-view';
+import { movesSince, tierMoves } from '../../lib/tiers/tier-moves';
+import { button } from '../../lib/ui/button';
+import { CLASS_SLUGS } from '../../lib/ui/primitives';
+import { specViewKey, tierHeroViews, tierSpecViews } from '../../lib/tiers/tier-callout';
+import { FACTION_LABELS, ROLE_PATHS, ROLE_TABS, classNameOf, tiersCopy } from '../../lib/tiers/tier-copy';
 import { TIER_ROLES, groupByTier, roleHasTiers } from '../../lib/tiers/tier-list';
-import { loadTierData } from '../../lib/tiers/tier-load';
+import { loadPreviousTierData, loadTierData } from '../../lib/tiers/tier-load';
 import { tierCardModel, tierCardVersion } from '../../lib/tiers/tier-card';
-import type { BisRole } from '../../lib/bis/types';
+import type { BisRole, Faction } from '../../lib/bis/types';
 import { searchCopy } from '../../lib/search-copy';
 
 interface Props {
@@ -42,8 +48,28 @@ interface Props {
 
 const { role } = Astro.props;
 const data = loadTierData();
+// The moves since the previous build (owner 2026-12-08): per faction, only where that build ranked
+// this role, so a list the previous build never published shows no column rather than all "New".
+const previous = loadPreviousTierData();
+const since = previous?.data.updated
+  ? movesSince({ build: previous.build, updated: previous.data.updated })
+  : null;
+const movesFor = (faction: Faction): Map<string, RowMove> | null => {
+  const before = previous?.data.lists[faction][role] ?? [];
+  if (since === null || before.length === 0) return null;
+  const moves = tierMoves(data.lists[faction][role], before);
+  return new Map([...moves].map(([key, move]) => [key, { move, since }]));
+};
+const moves = Object.fromEntries(TIER_FACTION_ORDER.map((f) => [f, movesFor(f)])) as Record<
+  Faction,
+  Map<string, RowMove> | null
+>;
+const hasMoves = TIER_FACTION_ORDER.every((f) => moves[f] !== null);
 const hasData = data.updated !== null;
 const isTank = role === 'tank';
+// The class filter offers the classes this role's lists hold, in the site's class order.
+const listedClasses = new Set(TIER_FACTION_ORDER.flatMap((f) => data.lists[f][role].map((r) => r.classSlug)));
+const classOptions = CLASS_SLUGS.filter((slug) => listedClasses.has(slug));
 const groups: ControlGroup[] = [
   {
     label: tiersCopy.roleGroupLabel,
@@ -51,6 +77,18 @@ const groups: ControlGroup[] = [
     kind: 'segmented',
     value: role,
     options: TIER_ROLES.map((r) => ({ value: r, label: ROLE_TABS[r], href: ROLE_PATHS[r] })),
+  },
+  {
+    label: tiersCopy.classGroupLabel,
+    param: CLASS_PARAM,
+    kind: 'select',
+    value: ALL_CLASSES,
+    defaultValue: ALL_CLASSES,
+    fromTablet: true,
+    options: [
+      { value: ALL_CLASSES, label: tiersCopy.allClasses },
+      ...classOptions.map((slug) => ({ value: slug, label: classNameOf(slug) })),
+    ],
   },
   {
     label: tiersCopy.factionGroupLabel,
@@ -77,6 +115,11 @@ const clientConfig = {
   ),
   factionParam: FACTION_PARAM,
   factionAttribute: FACTION_ATTRIBUTE,
+  classParam: CLASS_PARAM,
+  csvUnit: tiersCopy.heads[role][4],
+  csv: Object.fromEntries(
+    TIER_FACTION_ORDER.map((faction) => [faction, data.lists[faction][role].map(tierCsvRow)]),
+  ),
 };
 const stampTitle =
   data.build === null
@@ -85,14 +128,18 @@ const stampTitle =
 // A tank list shows Health only when every band publishes it (no half-filled column).
 const tankHealth =
   isTank && TIER_FACTION_ORDER.every((f) => data.lists[f].tank.every((r) => r.health !== undefined));
-const headLabels: readonly string[] =
+const baseHeads: readonly string[] =
   isTank && !tankHealth ? tiersCopy.tankHeadsWithoutHealth : tiersCopy.heads[role];
+// The Change column sits after the figures, before vs #1.
+const headLabels: readonly string[] = hasMoves
+  ? [...baseHeads.slice(0, -2), tiersCopy.changeHead, ...baseHeads.slice(-2)]
+  : baseHeads;
 const heads: RankHead[] = headLabels.map((label, index, all) => ({
   label,
   // The figures and the gap: every head after the bar but the empty link column's.
   align: index > 3 && index < all.length - 1 ? 'end' : 'start',
 }));
-const figureCount = isTank ? (tankHealth ? 3 : 2) : 1;
+const figureCount = (isTank ? (tankHealth ? 3 : 2) : 1) + (hasMoves ? 1 : 0);
 const healerFight = {
   healerBasis: data.healerBasis,
   healSeconds: data.healSeconds,
@@ -152,6 +199,7 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
           label={tiersCopy.controlsLabel}
           groups={groups}
           labelsFrom={0}
+          inline
           testid="tier-bar"
         />
         <script is:inline define:vars={{ attribute: FACTION_ATTRIBUTE, param: FACTION_PARAM }}>
@@ -170,48 +218,107 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
           }
         </script>
       </Fragment>
-      <TierSpecCard path={ROLE_PATHS[role]} />
-      {TIER_FACTION_ORDER.map((faction) => {
-        const rows = data.lists[faction][role];
-        return (
-          <div class="tier-faction" data-faction={faction} data-testid={`tier-faction-panel-${faction}`}>
-            <Plate label={tiersCopy.listLabel(role, faction)} testid="tier-plate">
-              {!hasData ? (
-                <EmptyState inset message={tiersCopy.noData} testid="tier-no-data" />
-              ) : rows.length === 0 ? (
-                <EmptyState inset message={tiersCopy.emptyRole(role)} testid="tier-empty" />
-              ) : (
-                <RankList
-                  heads={heads}
-                  figures={figureCount}
-                  figureWidth={isTank ? 96 : 88}
-                  grouped={roleHasTiers(role)}
-                  compact
-                  phoneFigures={isTank ? undefined : 1}
-                  stickyHead
-                  label={tiersCopy.listLabel(role, faction)}
-                  testid="tier-list"
-                >
-                  {roleHasTiers(role)
-                    ? groupByTier(rows).map((group) => (
-                        <RankGroup
-                          letter={group.letter}
-                          label={tiersCopy.tierLabel(group.letter)}
-                          title={tiersCopy.tierBand(group.letter)}
-                          testid="tier-group"
-                        >
-                          {group.rows.map((row) => (
-                            <TierRankRow row={row} rows={rows} />
+      <div class="tier-stack">
+        <TierSpecCard path={ROLE_PATHS[role]} />
+        {TIER_FACTION_ORDER.map((faction) => {
+          const rows = data.lists[faction][role];
+          return (
+            <div class="tier-faction" data-faction={faction} data-testid={`tier-faction-panel-${faction}`}>
+              <Plate label={tiersCopy.listLabel(role, faction)} testid="tier-plate">
+                {!hasData ? (
+                  <div class="tier-error" role="alert" data-testid="tier-error">
+                    <p>{tiersCopy.loadError}</p>
+                    <a class={button('secondary', 'sm')} href={ROLE_PATHS[role]}>
+                      {tiersCopy.retry}
+                    </a>
+                  </div>
+                ) : rows.length === 0 ? (
+                  <EmptyState inset message={tiersCopy.empty} testid="tier-empty" />
+                ) : (
+                  <Fragment>
+                    <div class="tier-tools" data-testid="tier-tools">
+                      <span class="tier-count">
+                        <span data-tier-count data-testid="tier-count">
+                          {tiersCopy.specCount(role, rows.length, rows.length)}
+                        </span>
+                        {hasMoves && since !== null && (
+                          <span data-testid="tier-moves-since">
+                            {' · '}
+                            {since}
+                          </span>
+                        )}
+                      </span>
+                      <button
+                        type="button"
+                        class={button('secondary', 'sm')}
+                        data-tier-csv={faction}
+                        aria-label={tiersCopy.copyCsvLabel(role, faction)}
+                        data-testid="tier-copy-csv"
+                      >
+                        <span aria-live="polite" data-tier-csv-label>
+                          {tiersCopy.copyCsv}
+                        </span>
+                      </button>
+                    </div>
+                    <p
+                      class="tier-filter-empty"
+                      data-tier-filter-empty
+                      hidden
+                      data-testid="tier-filter-empty"
+                    >
+                      {tiersCopy.empty}
+                    </p>
+                    <RankList
+                      heads={heads}
+                      figures={figureCount}
+                      figureWidth={isTank ? 96 : 88}
+                      grouped={roleHasTiers(role)}
+                      compact
+                      phoneFigures={isTank ? undefined : hasMoves ? 2 : 1}
+                      stickyHead
+                      label={tiersCopy.listLabel(role, faction)}
+                      testid="tier-list"
+                    >
+                      {roleHasTiers(role)
+                        ? groupByTier(rows).map((group) => (
+                            <RankGroup
+                              letter={group.letter}
+                              label={tiersCopy.tierLabel(group.letter)}
+                              title={tiersCopy.tierBand(group.letter)}
+                              testid="tier-group"
+                            >
+                              {group.rows.map((row) => (
+                                <TierRankRow
+                                  row={row}
+                                  rows={rows}
+                                  move={
+                                    hasMoves
+                                      ? moves[faction]?.get(specViewKey(row.classSlug, row.specSlug))
+                                      : undefined
+                                  }
+                                />
+                              ))}
+                            </RankGroup>
+                          ))
+                        : rows.map((row) => (
+                            <TierRankRow
+                              row={row}
+                              rows={rows}
+                              move={
+                                hasMoves
+                                  ? moves[faction]?.get(specViewKey(row.classSlug, row.specSlug))
+                                  : undefined
+                              }
+                            />
                           ))}
-                        </RankGroup>
-                      ))
-                    : rows.map((row) => <TierRankRow row={row} rows={rows} />)}
-                </RankList>
-              )}
-            </Plate>
-          </div>
-        );
-      })}
+                    </RankList>
+                  </Fragment>
+                )}
+              </Plate>
+            </div>
+          );
+        })}
+      </div>
     </Page>
   </main>
   <script
@@ -235,6 +342,50 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
   /* The list ends a section gap above the footer, as the mock's does. */
   .tier-page {
     padding-bottom: var(--section-gap);
+  }
+  /* The hero and the table read as one answer: a gap apart, not a section apart (book spec 4.2). */
+  .tier-stack {
+    display: grid;
+    gap: var(--gap);
+  }
+  /* The table's head band: the count and Copy CSV, non-class text (book spec 3.3, 4.2). */
+  .tier-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 14px;
+    font: 600 13px/20px var(--font-body);
+    color: var(--color-muted);
+  }
+  @media (max-width: 639px) {
+    .tier-tools {
+      display: none;
+    }
+  }
+  .tier-filter-empty {
+    margin: 0;
+    padding: 16px 14px;
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--color-muted);
+  }
+  .tier-filter-empty[hidden] {
+    display: none;
+  }
+  .tier-error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 16px 14px;
+  }
+  .tier-error p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--color-wipe);
   }
   :global(html:not([data-tier-faction='horde'])) .tier-faction[data-faction='horde'],
   :global(html[data-tier-faction='horde']) .tier-faction[data-faction='alliance'] {

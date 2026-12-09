@@ -17,6 +17,27 @@ const HEALER_LEAD_SHORT =
   'HPS is effective healing. Shields count for what they soak, and buffs on others are not counted.';
 const HEALER_LEAD =
   'HPS is effective healing, overheal left out. A shield counts for what it soaks, not for the death it stopped by being up before the big hit, and buffs on others, like Power Infusion, are not counted.';
+describe('the book tier list copy (spec 4.2, 5)', () => {
+  it('says the empty and error states in the spec words', () => {
+    expect(tiersCopy.empty).toBe('Nothing to rank for this faction yet.');
+    expect(tiersCopy.loadError).toBe('The tier list did not load.');
+    expect(tiersCopy.retry).toBe('Try again');
+  });
+
+  it('names the table tools', () => {
+    expect(tiersCopy.copyCsv).toBe('Copy CSV');
+    expect(tiersCopy.copyCsvLabel('dps', 'alliance')).toBe('Copy the DPS tier list, Alliance, as CSV');
+    expect(tiersCopy.classGroupLabel).toBe('Class');
+    expect(tiersCopy.allClasses).toBe('All classes');
+  });
+
+  it('counts the specs shown, and of how many once filtered', () => {
+    expect(tiersCopy.specCount('dps', 20, 20)).toBe('20 damage specs');
+    expect(tiersCopy.specCount('tank', 3, 5)).toBe('3 of 5 tank specs');
+    expect(tiersCopy.specCount('healer', 1, 1)).toBe('1 healer spec');
+  });
+});
+
 describe('ordinal', () => {
   it.each([
     [1, '1st'],

@@ -127,7 +127,7 @@ Tokens live in one place. `design/tokens/tokens.json` is the source; `design/tok
 | `--color-secondary` | `rgb(0 0 0 / .18)`, edge `--color-secondary-edge` `rgb(216 178 90 / .55)`, text `--color-gold`, hover fill `rgb(255 226 180 / .06)` and text `--color-gold-hover` | replaces `--color-blue` `#114f72`, `--color-blue-edge` `#1d6a96` |
 | `--color-here` | `#e0533c` | replaces `--color-accent` `#0093b2` and `--color-selected-mark`. The desk's "you are here": tab underline, faction underline, a marked fight. |
 | `--color-you-edge` | `#9e2a1e` | new |
-| `--color-you-tint` | `rgb(216 140 90 / .035)` | **changed**, sheet says `.08`. Replaces `--color-selected` `rgb(0 147 178 / .16)`. |
+| `--color-you-tint` | `rgb(110 24 16 / .25)` | **changed**, sheet says warm `.08`; the warm `.035` read too faint at Phase 0, so the tint is an oxblood wash that moves hue, not lightness (shaman 4.56, warlock 4.98). Replaces `--color-selected` `rgb(0 147 178 / .16)`. |
 | `--shadow-selected-bar` | `inset 3px 0 0 #9e2a1e, inset 4px 0 0 rgb(224 83 60 / .7)` | `inset 3px 0 0 #0093b2` (the second line is the added cue, below) |
 | `--shadow-selected-underline` | `inset 0 -3px 0 #e0533c` | teal underline |
 | `--color-tier-s`, `-a`, `-b`, `-c` | `#d8b25a`, `#c4c8cc`, `#c38b55`, `#9a948c` (C, D and E share `-c`) | new |
@@ -144,7 +144,7 @@ Retained untouched: `--color-cream`, `--color-cream-2`, all class colours, quali
 | Overlay | Sheet alpha | Shaman | Warlock | Value used | Shaman | Warlock |
 |---|---|---|---|---|---|---|
 | Row hover (`rgb(255 226 180 / a)`) | .06 | 4.14 | 4.52 | **.025** | about 4.55 | above 4.8 |
-| Own-row tint (`rgb(216 140 90 / a)`) | .08 | 4.24 | 4.63 | **.035** | 4.57 | 4.99 |
+| Own-row tint | `rgb(216 140 90 / .08)` | 4.24 | 4.63 | **`rgb(110 24 16 / .25)`** | 4.56 | 4.98 |
 | Own row plus even-row tone stacked | | 4.02 | | the own row drops the even-row tone | 4.57 | |
 | Top-lit gradient at the panel's top edge | .10 at y 0 | 3.69 | 4.03 | rule: no class-coloured text within 32 px of a panel's top (4.53 at 32 px) | | |
 
