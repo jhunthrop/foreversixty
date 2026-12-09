@@ -71,16 +71,22 @@ test.describe('signed in', () => {
     );
   });
 
-  test('the excerpt shows the top five and marks the player', async ({ page }) => {
-    await openHome(page, SIXTY);
+  test('the excerpt marks the player: the top ten beside This week, five on a phone', async ({ page }) => {
     const rows = page.getByTestId('home-excerpt-rows').locator('li[data-rank-key]').filter({ visible: true });
     const own = page
       .getByTestId('home-excerpt-rows')
       .locator('li[aria-current="true"]')
       .filter({ visible: true });
-    await expect(own).toHaveCount(1);
-    await expect(own).toHaveAttribute('data-rank-key', 'warrior/fury');
-    expect(await rows.count()).toBeLessThanOrEqual(6);
+    for (const [width, top] of [
+      [1440, 10],
+      [390, 5],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await openHome(page, SIXTY);
+      await expect(own).toHaveCount(1);
+      await expect(own).toHaveAttribute('data-rank-key', 'warrior/fury');
+      await expect(rows).toHaveCount(top);
+    }
   });
 
   test('no trailing desk at any width', async ({ page }) => {

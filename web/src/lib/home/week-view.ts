@@ -47,6 +47,12 @@ export interface WeekInput {
   picks: readonly WeekPick[];
 }
 
+/** One new item on the block: every spec that took it, on one row. */
+export interface WeekPickRow extends Omit<WeekPick, 'specName'> {
+  /** "Assassination Rogue, Subtlety Rogue · Head" */
+  specLine: string;
+}
+
 export interface WeekMove {
   key: string;
   classSlug: string;
@@ -68,10 +74,13 @@ export interface WeekView {
   /** "Since build 1.60.1.71309 went live, 7 Dec" */
   since: string;
   moves: WeekMove[];
-  picks: WeekPick[];
-  /** Every changed pick across every spec, the head's count. */
+  picks: WeekPickRow[];
+  /** Every new item across every spec, the head's count. */
   pickCount: number;
 }
+
+/** How many spec names a merged row spells out before "and N more". */
+const SPECS_NAMED = 2;
 
 export const weekCopy = {
   title: 'This week',
@@ -81,6 +90,12 @@ export const weekCopy = {
   picksCount: (count: number): string => `${count} across every spec`,
   noMoves: 'No spec changed place.',
   noPicks: 'No pick changed.',
+  /** The figure column's unit, over the moves. */
+  unit: 'DPS',
+  specs: (names: readonly string[]): string =>
+    names.length <= SPECS_NAMED
+      ? names.join(', ')
+      : `${names.slice(0, SPECS_NAMED).join(', ')} and ${names.length - SPECS_NAMED} more`,
 } as const;
 
 const ARROW = { up: '▲', down: '▼' } as const;
@@ -121,11 +136,22 @@ export function tierMoves(current: readonly WeekSpec[], previous: readonly WeekS
     .map(({ was, after }) => moveOf(was, after));
 }
 
+/** The picks merged by item, in the order each item first appears: two rogue specs taking the
+ *  same cap make one row naming both. */
+export function mergePicks(picks: readonly WeekPick[]): WeekPickRow[] {
+  return [...Map.groupBy(picks, (pick) => pick.itemId).values()].map((group) => {
+    const { specName: _first, ...pick } = group[0];
+    const names = [...new Set(group.map((each) => each.specName))];
+    return { ...pick, specLine: `${weekCopy.specs(names)} · ${pick.slot}` };
+  });
+}
+
 export function weekView(input: WeekInput): WeekView {
+  const rows = mergePicks(input.picks);
   return {
     since: weekCopy.since(input.build, utcDayMonth(input.liveAt)),
     moves: tierMoves(input.current, input.previous),
-    picks: input.picks.slice(0, WEEK_ROWS),
-    pickCount: input.picks.length,
+    picks: rows.slice(0, WEEK_ROWS),
+    pickCount: rows.length,
   };
 }

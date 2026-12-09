@@ -6,8 +6,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildHasBisFiles, compareBuildsDescending } from '../../../scripts/bis-source-build.mjs';
-import { bandEntry, itemDetails, loadBisFile, readSpecCatalog } from '../bis/load';
-import type { BisFile, Faction, SpecCatalogEntry } from '../bis/types';
+import { bandEntry, itemDetails, loadBisFile, loadLootFile, readSpecCatalog } from '../bis/load';
+import { describeSourceCell, resolveSourceCell } from '../bis/source-cell';
+import type { BisFile, Faction, LootQuestsFile, SpecCatalogEntry } from '../bis/types';
+import type { LootFile } from '../sim/loot';
 import { SLOT_LABELS, type Slot } from '../planner/types';
 import { TIER_FACTION_ORDER } from '../tiers/tier-controls';
 import { formatMetric, specFullName } from '../tiers/tier-copy';
@@ -66,6 +68,7 @@ function picksFor(
   previous: BisFile,
   faction: Faction,
   build: string,
+  loot: LootFile & LootQuestsFile,
 ): WeekPick[] {
   const now = bandEntry(current, WEEK_BAND, faction);
   const was = bandEntry(previous, WEEK_BAND, faction);
@@ -85,7 +88,8 @@ function picksFor(
         classSlug: entry.class_slug,
         specName: name,
         slot: slotWord(slot.slot),
-        source: slot.source,
+        // The BiS page's own source line: the faction's quest, the boss and its drop chance.
+        source: describeSourceCell(resolveSourceCell(slot, faction, loot, slot.source)),
       };
     });
 }
@@ -105,6 +109,7 @@ export function loadWeekViews(current: TierData): Record<Faction, WeekView> | nu
   const live = liveAt(build);
   if (previousBuild === null || live === null) return null;
   const catalog = readSpecCatalog();
+  const loot = loadLootFile(build);
   const previous = buildTierData({
     catalog,
     loadFile: (spec) => loadBisFile(spec, previousBuild),
@@ -121,7 +126,7 @@ export function loadWeekViews(current: TierData): Record<Faction, WeekView> | nu
     const picks = roundRobin(
       files
         .toSorted((a, b) => order.indexOf(a.entry.spec) - order.indexOf(b.entry.spec))
-        .map(({ entry, now, was }) => picksFor(entry, now, was, faction, build)),
+        .map(({ entry, now, was }) => picksFor(entry, now, was, faction, build, loot)),
     );
     const view = weekView({
       build,

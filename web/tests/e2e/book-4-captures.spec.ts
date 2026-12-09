@@ -1,24 +1,23 @@
 // web/tests/e2e/book-4-captures.spec.ts
 // Step 4's captures (book plan Tasks A3.1 and A3.2, P2): Home signed in, signed out, signed in with
 // no gear imported and the loading skeleton at the six widths; the side-by-sides with the mock's
-// home-in-* and home-out-*; and the warm-grade decision's compare (Task A3.1 Step 6): the Home card
-// and a raid panel on the shipped art and on Task 0.3's graded candidates at 1440 and 390. Files in
-// design/reviews/2026-12-08-book-redesign/4/. Run on demand: BOOK_CAPTURE=1.
+// home-in-* and home-out-*. Files in design/reviews/2026-12-08-book-redesign/4/. Run on demand:
+// BOOK_CAPTURE=1. (The warm-grade compare of Task A3.1 Step 6 ran once; the gate kept the shipped
+// art, its grade-compare-*.png stay as the record and the candidates are gone.)
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import sharp from 'sharp';
 import { expect, test } from './support/test';
-import { BOOK_WIDTHS, captureBook, sideBySide, type BookWidth } from './support/book-capture';
+import { BOOK_WIDTHS, captureBook, sideBySide } from './support/book-capture';
 import { homeEnvelope, routeHome, type HomeState } from './support/home-page';
+import { routeRealIcons } from './support/real-icons';
 
 const STEP = '4';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const REVIEW = path.join(ROOT, 'design/reviews/2026-12-08-book-redesign');
 const MOCKS = path.join(ROOT, 'design/mocks/web/torn-nav/shots/review');
-const GRADED = path.join(REVIEW, 'art-grade');
 const SIXTY: HomeState = { me: 'me-60.json', home: 'home-60.json', guild: 'guild-home-60.json' };
-const GRADE_WIDTHS: readonly BookWidth[] = [1440, 390];
 
 type MeEnvelope = { json: { data: { characters: Record<string, unknown>[] } } };
 
@@ -38,47 +37,6 @@ async function noGear(page: Page): Promise<void> {
   await page.route('**/v1/me', (route) => route.fulfill(me));
 }
 
-/** Serves Task 0.3's graded candidates under the shipped names. */
-async function gradedArt(page: Page): Promise<void> {
-  for (const name of ['hero-1200.webp', 'hero-2400.webp', 'cave-800.webp', 'cave-1600.webp']) {
-    await page.route(`**/art/${name}`, (route) => route.fulfill({ path: path.join(GRADED, name) }));
-  }
-}
-
-/** A raid panel on the cave art beside the card: the leather pad, the hero veil, the cave painting
- *  and the text runs a guild plaque sets on it (no page ships the cave plaque before the guild lane). */
-async function addRaidPanel(page: Page, width: number): Promise<void> {
-  const src = width >= 640 ? '/art/cave-1600.webp' : '/art/cave-800.webp';
-  await page.evaluate(async (art) => {
-    const image = new Image();
-    image.src = art;
-    await image.decode();
-    const panel = document.createElement('div');
-    panel.className = 'ui-plate ui-surface';
-    panel.setAttribute('data-testid', 'grade-raid-panel');
-    panel.style.cssText = `position:relative;min-height:200px;padding:22px 24px;overflow:hidden;background:var(--hero-veil),url(${art}) center 40%/cover no-repeat,var(--color-raised)`;
-    panel.innerHTML =
-      '<h2 style="margin:0;font:400 24px/28px var(--font-title);color:var(--color-cream)">Onyxia\'s Lair</h2>' +
-      '<p style="margin:6px 0 0;font:600 14px/20px var(--font-body);color:var(--color-text)">Olympus XXVII · Wednesday 9 December · 8 pm</p>' +
-      '<p style="margin:6px 0 0;font-size:13px;line-height:20px;color:var(--color-muted)">3 tanks · 6 healers · 31 damage</p>';
-    document.querySelector('[data-testid="home-signed-in"]')?.after(panel);
-  }, src);
-}
-
-async function gradeShot(page: Page, width: BookWidth, graded: boolean): Promise<string> {
-  return captureBook(page, {
-    step: STEP,
-    name: `grade-${graded ? 'graded' : 'shipped'}`,
-    path: '/',
-    width,
-    prepare: async (p) => {
-      await settled(p);
-      await addRaidPanel(p, width);
-      await p.evaluate(() => window.scrollTo(0, 0));
-    },
-  });
-}
-
 async function crop(png: string, height: number): Promise<string> {
   const out = png.replace(/\.png$/, '-top.png');
   const meta = await sharp(png).metadata();
@@ -92,6 +50,8 @@ test.describe('book step 4 captures', () => {
   test.skip(process.env.BOOK_CAPTURE !== '1', 'captures run on demand');
   test.skip(({ isMobile }) => isMobile, 'one project takes every width');
   test.describe.configure({ timeout: 120_000 });
+  // The fixture build stubs most game icons as black squares; a capture a person reads shows the real ones.
+  test.beforeEach(({ page }) => routeRealIcons(page));
 
   for (const width of BOOK_WIDTHS) {
     test(`signed in at ${width}`, async ({ page }) => {
@@ -149,22 +109,4 @@ test.describe('book step 4 captures', () => {
       expect((await sharp(out).metadata()).width).toBeGreaterThan(width);
     }
   });
-
-  for (const width of GRADE_WIDTHS) {
-    test(`grade compare at ${width}`, async ({ page, browser }) => {
-      await signedIn(page);
-      const shipped = await gradeShot(page, width, false);
-      const gradedPage = await browser.newPage();
-      await signedIn(gradedPage);
-      await gradedArt(gradedPage);
-      const graded = await gradeShot(gradedPage, width, true);
-      await gradedPage.close();
-      const top = width >= 640 ? 900 : 1400;
-      await sideBySide(
-        await crop(shipped, top),
-        await crop(graded, top),
-        path.join(REVIEW, STEP, `grade-compare-${width}.png`),
-      );
-    });
-  }
 });

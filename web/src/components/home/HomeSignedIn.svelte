@@ -162,9 +162,12 @@
       </p>
       {#if gap.to !== null}
         <p class="home-gap-figures" data-testid="home-gap-figures">
-          {#if gap.from !== null}{gap.from} <span aria-hidden="true">→</span><span class="sr-only">to</span>
-          {/if}<span class="home-gap-to">{gap.to}</span>
-          {gap.unit}
+          <span class="home-gap-label">{gapCopy.figures(gap.from !== null)}</span>
+          <span>
+            {#if gap.from !== null}{gap.from} <span aria-hidden="true">→</span><span class="sr-only">to</span>{' '}
+            {/if}<span class="home-gap-to">{gap.to}</span>
+            {gap.unit}
+          </span>
         </p>
       {/if}
       <div class="home-gap-items">
@@ -231,6 +234,11 @@
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+  .home-gap-label {
+    display: block;
+    font: 400 12px/16px var(--font-body);
+    color: var(--color-label);
   }
   .home-gap-to {
     color: var(--color-figure);

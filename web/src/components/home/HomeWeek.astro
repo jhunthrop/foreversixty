@@ -32,7 +32,10 @@ const CREST_PX = 28;
           </h2>
           <p class="home-week-since">{view.since}</p>
         </header>
-        <h3 class="home-week-sub">{weekCopy.moves}</h3>
+        <h3 class="home-week-sub home-week-sub--figures">
+          {weekCopy.moves}
+          <span class="home-week-unit">{weekCopy.unit}</span>
+        </h3>
         {view.moves.length === 0 ? (
           <p class="home-week-empty">{weekCopy.noMoves}</p>
         ) : (
@@ -71,9 +74,12 @@ const CREST_PX = 28;
                 item={{ id: pick.itemId, name: pick.itemName, quality: pick.quality, icon: pick.icon }}
                 {build}
                 iconSize={32}
-                source={`${pick.specName} · ${pick.slot}`}
+                source={pick.specLine}
                 testid="home-week-pick"
               >
+                <span slot="detail" class="home-week-source-under">
+                  {pick.source}
+                </span>
                 <span slot="trail" class="home-week-source" title={pick.source}>
                   {pick.source}
                 </span>
@@ -113,6 +119,14 @@ const CREST_PX = 28;
     margin: 14px 0 4px;
     font: 600 12px/16px var(--font-body);
     color: var(--color-label);
+  }
+  .home-week-sub--figures {
+    justify-content: space-between;
+  }
+  .home-week-unit {
+    padding-right: 2px;
+    font-weight: 400;
+    color: var(--color-muted);
   }
   .home-week-count {
     font-weight: 400;
@@ -179,5 +193,42 @@ const CREST_PX = 28;
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--color-muted);
+  }
+  .home-week-source-under {
+    display: none;
+  }
+  /* A phone: the spec name keeps its line (the move and figure sit under it), and an item's source
+     goes under its spec and slot, so neither the name nor the source is cut short. */
+  @media (max-width: 639px) {
+    .home-week-move {
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      grid-template-areas:
+        'crest name value'
+        'crest move .';
+      gap: 0 10px;
+      padding-block: 6px;
+    }
+    .home-week-move > :global(:first-child) {
+      grid-area: crest;
+    }
+    .home-week-name {
+      grid-area: name;
+      white-space: normal;
+    }
+    .home-week-arrow {
+      grid-area: move;
+      font-size: 13px;
+      line-height: 18px;
+    }
+    .home-week-value {
+      grid-area: value;
+      min-width: 0;
+    }
+    .home-week-source {
+      display: none;
+    }
+    .home-week-source-under {
+      display: inline;
+    }
   }
 </style>

@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { WEEK_ROWS, weekView, type WeekPick, type WeekSpec } from './week-view';
+import { WEEK_ROWS, mergePicks, weekView, type WeekPick, type WeekSpec } from './week-view';
 
 function spec(key: string, rank: number, value = '1,000.0'): WeekSpec {
   const [classSlug, specSlug] = key.split('/') as [string, string];
   return { key, classSlug, specSlug, name: key, rank, value };
 }
 
-function pick(itemId: number): WeekPick {
+function pick(itemId: number, specName = 'Fury Warrior'): WeekPick {
   return {
     itemId,
     itemName: `Item ${itemId}`,
     quality: 4,
     classSlug: 'warrior',
-    specName: 'Fury Warrior',
+    specName,
     slot: 'Head',
     source: 'Blackrock Spire',
   };
@@ -58,5 +58,18 @@ describe('weekView', () => {
     expect(view.moves).toHaveLength(WEEK_ROWS);
     expect(view.picks).toHaveLength(WEEK_ROWS);
     expect(view.pickCount).toBe(62);
+  });
+});
+
+describe('mergePicks', () => {
+  it('lists an item once, naming every spec that took it', () => {
+    const rows = mergePicks([pick(1, 'Assassination Rogue'), pick(2), pick(1, 'Subtlety Rogue')]);
+    expect(rows.map((row) => row.itemId)).toEqual([1, 2]);
+    expect(rows[0]?.specLine).toBe('Assassination Rogue, Subtlety Rogue · Head');
+  });
+
+  it('names two specs and counts the rest', () => {
+    const rows = mergePicks(['A', 'B', 'C', 'D'].map((name) => pick(7, name)));
+    expect(rows[0]?.specLine).toBe('A, B and 2 more · Head');
   });
 });

@@ -22,6 +22,7 @@
     name,
     href,
     classSlug,
+    specSlug,
     sub,
     note,
     tie,
@@ -47,6 +48,8 @@
     /** The crest, the name's and the bar's colour; without one no crest, and the name and bar are
      *  the strong text and gold. */
     classSlug?: string;
+    /** With classSlug, the spec's own crest in the class ring (book spec 3.5). */
+    specSlug?: string;
     sub?: string;
     /** A third line under the name ("Stat weights less certain"). */
     note?: RankNote;
@@ -112,7 +115,12 @@
 >
   <span class="ui-rr-rank" style:color={rankColor} data-testid="rank-rank">{rank}</span>
   <span class="ui-rr-lead"
-    >{#if classSlug !== undefined}<Crest cls={classSlug} size={36} class="ui-rr-crest" />{/if}</span
+    >{#if classSlug !== undefined}<Crest
+        cls={classSlug}
+        spec={specSlug}
+        size={36}
+        class="ui-rr-crest"
+      />{/if}</span
   >
   <span class="ui-rr-name">
     <span class="ui-rr-title"

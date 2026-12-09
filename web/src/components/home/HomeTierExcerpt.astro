@@ -19,9 +19,11 @@ import { LINK } from '../../lib/ui/primitives';
 interface Props {
   lists: Record<Faction, readonly TierRow[]>;
   testid: string;
+  /** From 1024, show the top ten instead of five: beside This week, the column's height to fill. */
+  tenWide?: boolean;
 }
 
-const { lists, testid } = Astro.props;
+const { lists, testid, tenWide = false } = Astro.props;
 ---
 
 <Plate flush={false} testid={testid}>
@@ -48,8 +50,11 @@ const { lists, testid } = Astro.props;
         {rows.length === 0 ? (
           <p class="home-excerpt-empty">{excerptCopy.empty}</p>
         ) : (
-          <div class="home-excerpt-rows" data-testid={`${testid}-rows`}>
-            <RankList compact label={excerptCopy.listLabel(faction)}>
+          <div
+            class:list={['home-excerpt-rows', { 'home-excerpt-rows--ten': tenWide }]}
+            data-testid={`${testid}-rows`}
+          >
+            <RankList compact phoneFigures={1} label={excerptCopy.listLabel(faction)}>
               {rows.map((row) => (
                 <TierRankRow row={row} rows={rows} />
               ))}
@@ -115,5 +120,16 @@ const { lists, testid } = Astro.props;
     line-height: 16px;
     text-align: center;
     color: var(--color-muted);
+  }
+  /* Beside This week from 1024: rows six to ten show too, the own row among them unmarked by the
+     separator, which then only sets off a row past ten. */
+  @media (min-width: 1024px) {
+    .home-excerpt-rows--ten :global(li[data-rank-key]:nth-of-type(n + 6):nth-of-type(-n + 10)) {
+      display: grid;
+      margin-top: 0;
+    }
+    .home-excerpt-rows--ten :global(li[data-rank-key]:nth-of-type(n + 6):nth-of-type(-n + 10)::before) {
+      content: none;
+    }
   }
 </style>

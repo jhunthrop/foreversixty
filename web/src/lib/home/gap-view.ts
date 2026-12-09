@@ -14,6 +14,8 @@ export const GAP_TOP = 3;
 
 export const gapCopy = {
   slots: 'slots not yet best in slot',
+  /** Over the figures: the character's own sim, not the spec card's list figure. */
+  figures: (from: boolean): string => (from ? 'Your gear now → in full BiS' : 'Your gear in full BiS'),
   bisList: 'Your BiS list',
   noGear: (name: string): string => `${name}'s gear isn't imported.`,
   openSim: 'Open in the sim',
