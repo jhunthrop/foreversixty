@@ -58,3 +58,12 @@ export async function openPhoneSearch(page: Page): Promise<void> {
   if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
   await expect(page.getByTestId('site-search-input')).toBeFocused();
 }
+
+/** The side nav's width at the page's viewport, styles/shell.css `--nav-w` (dark ledger: 272 px
+ *  from 1280, 296 px from 1760, the 72 px rail from 1024), read from the page so no spec restates it. */
+export async function navWidth(page: Page): Promise<number> {
+  const value = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--nav-w'));
+  const px = Number.parseFloat(value);
+  if (!Number.isFinite(px)) throw new Error(`--nav-w is not a length: "${value}"`);
+  return px;
+}

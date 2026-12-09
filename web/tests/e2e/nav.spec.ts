@@ -7,12 +7,13 @@
 import type { Page } from '@playwright/test';
 import { GUILD_OVERVIEW_READS, apiUnreachable, expect, test } from './support/test';
 import { gotoHydrated } from './support/hydrated';
-import { openPhoneNav } from './support/shell';
+import { navWidth, openPhoneNav } from './support/shell';
 import { OBNOXIOUS, armoryPointer, signInWith, signedOut, storePointer } from './support/selector';
 import { guildHref } from '../../src/lib/characters';
 import { NAV_SECTIONS } from '../../src/lib/nav';
 
-const SIDE_NAV_PX = 248;
+/** The side nav at 1440 (dark ledger, styles/shell.css --nav-w). */
+const SIDE_NAV_PX = 272;
 const RAIL_PX = 72;
 const PHONE_BAR_MAX_PX = 60;
 
@@ -57,8 +58,9 @@ test.describe('the side nav', () => {
     await expect(page.getByTestId('menu-button')).toBeHidden();
   });
 
-  test('is 248 px wide, pinned left, with the page beside it', async ({ page }) => {
+  test('is 272 px wide, pinned left, with the page beside it', async ({ page }) => {
     await page.goto('/guides');
+    expect(await navWidth(page)).toBe(SIDE_NAV_PX);
     const nav = (await navColumn(page).boundingBox())!;
     expect(nav.x).toBe(0);
     expect(Math.round(nav.width)).toBe(SIDE_NAV_PX);
@@ -216,11 +218,19 @@ test.describe('sign in on every page', () => {
   });
 });
 
-// The paper nav (book spec 2026-12-08 3.1 Nav and its state table).
+// The nav's door states (book spec 2026-12-08 3.1, on the dark ledger's chrome leather): the
+// colours are the tokens styles/shell.css paints with, resolved on the page.
 const TEAR_PAST_NAV_PX = 2;
 const RIBBON_TAIL_PX = 16;
-const INK_HOVER = 'rgba(90, 60, 25, 0.08)';
-const INK_RING = 'rgb(36, 24, 14)';
+const tokenColour = (page: Page, prop: string): Promise<string> =>
+  page.evaluate((name) => {
+    const probe = document.createElement('i');
+    probe.style.color = `var(${name})`;
+    document.body.append(probe);
+    const colour = getComputedStyle(probe).color;
+    probe.remove();
+    return colour;
+  }, prop);
 
 const ribbonRight = (page: Page, label: string): Promise<number> =>
   door(page, label).evaluate((el) => {
@@ -229,7 +239,7 @@ const ribbonRight = (page: Page, label: string): Promise<number> =>
     return box.left + Number.parseFloat(before.left) + Number.parseFloat(before.width);
   });
 
-test.describe('the paper nav', () => {
+test.describe('the nav door states', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
   test('door states', async ({ page }) => {
@@ -240,7 +250,8 @@ test.describe('the paper nav', () => {
     expect(await ribbonRight(page, 'Guides')).toBeCloseTo(SIDE_NAV_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
     const sim = door(page, 'Sim');
     await sim.hover();
-    await expect.poll(() => sim.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(INK_HOVER);
+    const hover = await tokenColour(page, '--color-chrome-hover');
+    await expect.poll(() => sim.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(hover);
     await page.mouse.move(800, 600);
     await sim.focus();
     await page.keyboard.press('Shift+Tab');
@@ -249,7 +260,7 @@ test.describe('the paper nav', () => {
       const style = getComputedStyle(el);
       return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.outlineOffset];
     });
-    expect(ring).toEqual(['solid', '2px', INK_RING, '2px']);
+    expect(ring).toEqual(['solid', '2px', await tokenColour(page, '--color-focus'), '2px']);
   });
 
   test('rail at 1100', async ({ page }) => {
@@ -262,7 +273,9 @@ test.describe('the paper nav', () => {
     await page.keyboard.press('Tab');
     const tip = sim.locator('.door-label');
     await expect(tip).toBeVisible();
-    expect(await tip.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(INK_RING);
+    expect(await tip.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+      await tokenColour(page, '--color-bg'),
+    );
     expect(await ribbonRight(page, 'Guides')).toBeCloseTo(RAIL_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
   });
 

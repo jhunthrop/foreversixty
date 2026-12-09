@@ -7,13 +7,12 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { FRAME_PAGES, measureFrame, openFramePage } from './support/frame-pages';
+import { navWidth } from './support/shell';
 import { openGuildState } from './support/guild-parity';
 import { openTiersState } from './support/tiers-parity';
 
 const WIDTH = 1920;
 const HEIGHT = 1000;
-/** The side nav's width from 1280 (plan 2026-12-06-left-nav-shell.md). */
-const NAV_WIDTH = 248;
 
 test.describe('one page frame', () => {
   test.skip(({ isMobile }) => isMobile, 'a desktop width');
@@ -26,7 +25,7 @@ test.describe('one page frame', () => {
       test.slow();
       await openFramePage(page, framePage);
       const frame = await measureFrame(page);
-      expect(frame.page).toEqual({ left: NAV_WIDTH, right: WIDTH });
+      expect(frame.page).toEqual({ left: await navWidth(page), right: WIDTH });
       expect(frame.columns.map((column) => column.where)).toEqual(expect.arrayContaining(['body', 'footer']));
       const [first] = frame.columns;
       expect(Math.abs(first.left - frame.page.left - (frame.page.right - first.right))).toBeLessThanOrEqual(
@@ -52,15 +51,17 @@ test.describe('one page frame', () => {
     test(`${id} carries the full side nav and the character's name`, async ({ page }) => {
       await open(page);
       await expect(page.getByTestId('selector-name')).toBeVisible();
-      expect((await page.getByTestId('primary-nav').boundingBox())?.width).toBe(NAV_WIDTH);
+      expect((await page.getByTestId('primary-nav').boundingBox())?.width).toBe(await navWidth(page));
     });
   }
 });
 
-// The desk head (book spec 3.2): the page starts one gutter under the tear, a stuck control bar
-// stops under the gutter on the desk, and the ornamental rule keeps to the content column.
-const DESK = 'rgb(26, 18, 12)';
-const TOP_H = 56;
+// The desk head (book spec 3.2, kept by the dark ledger): the page starts one gutter under the tear,
+// a stuck control bar stops under the gutter with its canvas paint showing, and the ornamental rule
+// keeps to the content column. The bar's height and the gutter are styles/shell.css --top-h (68 px
+// on a desktop, 56 px on a phone) and --tear-gutter, read from the page.
+const cssPx = (page: Page, name: string): Promise<number> =>
+  page.evaluate((prop) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(prop)), name);
 
 test.describe('the desk head', () => {
   for (const { width, gutter } of [
@@ -74,7 +75,8 @@ test.describe('the desk head', () => {
         .locator('header.ui-page-header')
         .first()
         .evaluate((el) => el.getBoundingClientRect().top + parseFloat(getComputedStyle(el).paddingTop));
-      expect(top).toBe(TOP_H + gutter);
+      expect(await cssPx(page, '--tear-gutter')).toBe(gutter);
+      expect(top).toBe((await cssPx(page, '--top-h')) + gutter);
     });
   }
 
@@ -85,10 +87,14 @@ test.describe('the desk head', () => {
       page,
       FRAME_PAGES.find((framePage) => framePage.id === 'bis')!,
     );
+    // Wheel over the page column: at (0, 0) the wheel lands on the side nav, its own scroll box.
+    await page.mouse.move(900, 600);
     await page.mouse.wheel(0, 600);
     const bar = page.locator('[data-control-bar]').first();
-    await expect.poll(async () => (await bar.boundingBox())?.y).toBe(TOP_H + 16);
-    expect(await bar.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(DESK);
+    const stuckAt = (await cssPx(page, '--top-h')) + (await cssPx(page, '--tear-gutter'));
+    await expect.poll(async () => (await bar.boundingBox())?.y).toBe(stuckAt);
+    // Stuck, the bar reads as the canvas it covers: its paint layer shows.
+    await expect.poll(() => bar.locator('.ui-cbar-paint').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   });
 
   for (const width of [1440, 1920, 2000]) {

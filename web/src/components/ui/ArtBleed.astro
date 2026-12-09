@@ -5,7 +5,8 @@
 // under the bar's torn edge. It sits in the page column at the head's top and takes no room and no
 // pointer; the head's title, meta, tabs and controls draw over it. The art comes from
 // lib/ui/hero-art.ts (one source for the painted files). Hidden below 768, where the head has no
-// room beside its title for a landscape.
+// room beside its title for a landscape. It is placed inside the page body, which is already the
+// page column, so it never takes .page-column itself (that would inset the art by a second gutter).
 import type { ArtSet } from '../../lib/ui/hero-art';
 
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
 const { art, height = 196 } = Astro.props;
 ---
 
-<div class="page-column ui-art-bleed-frame" aria-hidden="true">
+<div class="ui-art-bleed-frame" aria-hidden="true">
   <div
     class="ui-art-bleed"
     style={`--bleed-src: url(${art.large}); --bleed-h: ${height}px`}
