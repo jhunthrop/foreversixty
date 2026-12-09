@@ -47,8 +47,8 @@ describe('readoutAlternatives', () => {
     slot: 'head',
     id: 1,
     alts: [
-      { id: 100, delta: -9.02 },
       { id: 101, delta: -5.19 },
+      { id: 100, delta: -9.02 },
       { id: 102, delta: -12 },
       { id: 103, delta: -20 },
     ],

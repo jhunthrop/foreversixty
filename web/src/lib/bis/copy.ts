@@ -46,6 +46,13 @@ export const bisCopy = {
   /** The title bar's meta: "20 to 29", "Pre-raid 60". The faction is the control band's. */
   /** The well's runners-up under the slot's tooltip (book spec 4.3). */
   alternativesTitle: 'Alternatives',
+  /** The Sources filter leaves no pick at this band: the well says so and offers every source. */
+  sourcesEmpty: 'Nothing in these sources for this band.',
+  showAllSources: 'Show all sources',
+  /** Where to go with no pick to route to. */
+  whereEmpty: 'Nothing to list from these sources.',
+  /** The full page data failed (book spec 4.3 States); the first band stays shown. */
+  loadFailed: 'The BiS list did not load.',
   /** A slot whose every runner-up ties the pick: "Ties with Ancient Bone Bow". */
   tiesWith: 'Ties with',
   noDataYet: 'No leveling BiS list yet for this spec.',

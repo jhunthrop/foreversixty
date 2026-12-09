@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { test } from './support/test';
 import { captureBook, captureSet, sideBySide } from './support/book-capture';
-import { waitForBis } from './support/bis-page';
+import { routeCompareFile, waitForBis } from './support/bis-page';
 import { signInWith } from './support/selector';
 
 const STEP = 'step3';
@@ -144,6 +144,7 @@ test.describe('book step 3 captures (BiS)', () => {
     await page.getByTestId('paperdoll-list-slot-hands').tap();
     await page.getByTestId('paperdoll-list-slot-hands').scrollIntoViewIfNeeded();
     await view(page, 'bis-fury-390-tapped');
+    await routeCompareFile(page, 'warrior-fury');
     await signInWith(page, [
       {
         name: 'Grumbles',
@@ -158,6 +159,8 @@ test.describe('book step 3 captures (BiS)', () => {
     ]);
     await page.goto('/bis/warrior/fury');
     await ready(page);
+    // The compare loads after the island: the summary line says the gear isn't imported.
+    await page.getByTestId('bis-summary').waitFor();
     await view(page, 'bis-fury-390-signed-in');
     await context.close();
   });

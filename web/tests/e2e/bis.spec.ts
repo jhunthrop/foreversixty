@@ -191,12 +191,28 @@ test.describe('the well and the frame at 1440', () => {
   test('the well is never empty', async ({ page }) => {
     await openBis(page, FURY);
     await expect(centre(page).getByTestId('item-tooltip')).toBeVisible();
-    const alternatives = centre(page).getByTestId('bis-alternatives');
+    // The runners-up stand under the frame, whole: no name or source is cut (wow-player r2).
+    const alternatives = page.getByTestId('bis-alternatives');
     await expect(alternatives.getByRole('heading', { name: 'Alternatives' })).toBeVisible();
     const rows = alternatives.locator('li');
     expect(await rows.count()).toBeGreaterThan(0);
     expect(await rows.count()).toBeLessThanOrEqual(3);
     await expect(rows.first()).toContainText(/(−\d+\.\d DPS|Same)$/);
+    const cut = await rows
+      .locator('a, small')
+      .evaluateAll((nodes) =>
+        nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.textContent),
+      );
+    expect(cut).toEqual([]);
+  });
+
+  test('a filter that empties the doll says so and turns every source back on', async ({ page }) => {
+    await openBis(page, '/bis/hunter/marksmanship?band=20&sources=pvp');
+    const empty = centre(page).getByTestId('bis-well-empty');
+    await expect(empty).toContainText('Nothing in these sources for this band.');
+    await expect(page.getByTestId('bis-where-empty')).toBeVisible();
+    await empty.getByRole('button', { name: /Show all sources/ }).click();
+    await expect(centre(page).getByTestId('item-tooltip')).toBeVisible();
   });
 
   test('hover and keyboard swap the readout', async ({ page }) => {

@@ -4,14 +4,10 @@
 // behind the tooltip with the name and "As last logged out" above it, and the slot's lines and
 // Open in the sim go in the bar under the frame. A render that fails falls back: the medallion
 // to the seal, the centre to no model, never a broken image. Stub images only, never Blizzard's.
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/test';
-import { openBis } from './support/bis-page';
+import { openBis, routeCompareFile } from './support/bis-page';
 import { signInWith, type FixtureCharacter } from './support/selector';
-import { ACTIVE_BUILD } from './support/active-build';
-import { REPO_ROOT } from './support/parity';
 
 const AVATAR = '/fixtures/avatar-placeholder.jpg';
 const RENDER = '/fixtures/render-placeholder.png';
@@ -27,16 +23,8 @@ const HUNTER: FixtureCharacter = {
   renderUrl: RENDER,
 };
 
-/** The spec's published list the page compares against once signed in (data/builds, every band). */
-async function routeCompareFiles(page: Page): Promise<void> {
-  const file = path.join(REPO_ROOT, 'data/builds', ACTIVE_BUILD, 'bis/hunter-beast-mastery.json');
-  await page.route('**/data/*/bis/hunter-beast-mastery.json', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(file, 'utf8') }),
-  );
-}
-
 async function signIn(page: Page): Promise<void> {
-  await routeCompareFiles(page);
+  await routeCompareFile(page, 'hunter-beast-mastery');
   await signInWith(page, [HUNTER]);
 }
 

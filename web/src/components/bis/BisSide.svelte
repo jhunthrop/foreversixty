@@ -128,8 +128,10 @@
         >{/if}
     </div>
   </Section>
-  {#if sources.length > 0}
-    <Section title={bisCopy.whereTitle} boxed testid="bis-where">
+  <Section title={bisCopy.whereTitle} boxed testid="bis-where">
+    {#if sources.length === 0}
+      <p class="bis-side-line" data-testid="bis-where-empty">{bisCopy.whereEmpty}</p>
+    {:else}
       <table class="bis-where" data-testid="bis-where-table">
         <thead>
           <tr
@@ -164,22 +166,20 @@
           {/each}
         </tbody>
       </table>
-      {#if dungeons}<p class="bis-side-line bis-where-foot" data-testid="bis-dungeons-only">
-          {dungeons}
-        </p>{/if}
-      {#if whereAction}<p class="bis-side-after">
-          <a
-            class="bis-side-link"
-            href={whereAction.href}
-            onclick={whereAction.onclick}
-            data-testid="bis-pre-raid-toggle">{whereAction.label} ›</a
-          >
-        </p>{/if}
-      <div class="bis-side-install">{@render installAddon()}</div>
-    </Section>
-  {:else}
-    {@render installAddon()}
-  {/if}
+    {/if}
+    {#if dungeons}<p class="bis-side-line bis-where-foot" data-testid="bis-dungeons-only">
+        {dungeons}
+      </p>{/if}
+    {#if whereAction}<p class="bis-side-after">
+        <a
+          class="bis-side-link"
+          href={whereAction.href}
+          onclick={whereAction.onclick}
+          data-testid="bis-pre-raid-toggle">{whereAction.label} ›</a
+        >
+      </p>{/if}
+    <div class="bis-side-install">{@render installAddon()}</div>
+  </Section>
 </div>
 
 {#snippet installAddon()}

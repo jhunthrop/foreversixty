@@ -60,9 +60,10 @@
   import type { CompareSession } from '../../lib/bis/compare-session';
   import { readStoredSources, storeSources } from '../../lib/bis/source-store';
   import type { BisPresetId, Faction, SourceFilterKind } from '../../lib/bis/types';
+  import { SOURCE_FILTER_KINDS } from '../../lib/bis/source-filter';
   import type { ControlOption } from '../../lib/ui/primitives';
   import { bisContext } from '../../lib/bis/page-context';
-  import { bisBarGroups, bisBarSummary } from '../../lib/bis/bar-groups';
+  import { bisBarGroups } from '../../lib/bis/bar-groups';
   import { bandHash, bisBandPath, bisSpecPath, isFoldedBand } from '../../lib/bis/band-path';
   import { bisSeoCopy } from '../../lib/bis/seo-copy';
   import {
@@ -241,6 +242,8 @@
   const shownSlot = $derived(
     selected !== null && cells.some((cell) => cell.slot === selected) ? selected : openingSlot,
   );
+  const shownCell = $derived(cells.find((each) => each.slot === shownSlot));
+  const shownAlts = $derived(shownCell?.item ? alternativesFor(shownCell) : []);
   /** The well's runners-up for a cell: only while it shows the band's own pick (a source filter's
    *  re-pick has no published runners-up of its own). */
   function alternativesFor(cell: DollCell): Alternative[] {
@@ -299,7 +302,6 @@
       model.raceNotes?.[state.race],
     ),
   );
-  const barSummary = $derived(bisBarSummary(groupsBar));
 
   function apply(next: BisPageState, push = true): void {
     if (data.models[bandModelKey(next.faction, next.band, next.preset)] === undefined) return;
@@ -357,7 +359,7 @@
     else if (param === STYLE_PARAM) chooseStyle(value);
   }
 
-  function onSources(next: SourceFilterKind[]): void {
+  function onSources(next: readonly SourceFilterKind[]): void {
     storeSources(state.band, next);
     whenReady(() => apply(withChange(state, { sources: next }, context)));
   }
@@ -373,17 +375,30 @@
     if (!isDefaultState(initial, context)) apply(initial, false);
   }
 
-  onMount(() => {
+  /** The full data failed: the first band stays shown, with the error line and Try again. */
+  let loadFailed = $state(false);
+
+  function load(): void {
     ready = loadFull();
     void ready
       .then(
         () => {
+          loadFailed = false;
           applyUrlState();
           void applyStoredStyle().catch(() => {}); // the default style stands
         },
-        (error: unknown) => console.error('BiS page data failed to load', error),
+        (error: unknown) => {
+          console.error('BiS page data failed to load', error);
+          loadFailed = true;
+        },
       )
-      .finally(() => document.documentElement.removeAttribute('data-bis-pending'));
+      .finally(() => {
+        document.documentElement.removeAttribute('data-bis-pending');
+      });
+  }
+
+  onMount(() => {
+    load();
     const show = (detail: BisShowDetail) => {
       if (root !== undefined) delete root.dataset.bisShow;
       if (!data.bands.includes(detail.band)) return;
@@ -424,7 +439,6 @@
       <small class="bis-who-as">{bisCopy.asLastLoggedOut}</small>
     </p>
   {/if}
-  {@const alts = form === 'frame' && cell?.item ? alternativesFor(cell) : []}
   <div class="bis-well">
     {#if tip}
       <div class="bis-tip" data-form={form} data-picked={selected !== null ? '' : undefined}>
@@ -432,28 +446,30 @@
           {#snippet tail()}<BisSlotLines {cell} />{/snippet}
         </ItemTooltip>
       </div>
+    {:else if form === 'frame' && cells.every((each) => each.item === null)}
+      <p class="bis-well-empty" data-testid="bis-well-empty">
+        {bisCopy.sourcesEmpty}
+        <button type="button" class="bis-sim-link" onclick={() => onSources(SOURCE_FILTER_KINDS)}
+          >{bisCopy.showAllSources} ›</button
+        >
+      </p>
     {/if}
-    {#if alts.length > 0}{@render alternatives(alts)}{/if}
   </div>
-  {#if character === undefined && alts.length === 0}{@render simLink()}{/if}
+  {#if character === undefined}{@render simLink()}{/if}
 {/snippet}
 
-<!-- The well's runners-up: one line each at the tooltip's width; the rows the well has no room
-     for drop whole (the list wraps them into a clipped column), never over the slots. -->
+<!-- The shown slot's runners-up, under the frame: the well cannot hold three whole rows under a
+     long tooltip, and a name is never cut (wow-player r2). Each row: icon, name, source, gain. -->
 {#snippet alternatives(alts: Alternative[])}
   <section class="bis-alts" aria-label={bisCopy.alternativesTitle} data-testid="bis-alternatives">
-    <div class="bis-alts-head">
-      <h3 class="bis-alts-title">{bisCopy.alternativesTitle}</h3>
-      {#if character === undefined}{@render simLink()}{/if}
-    </div>
+    <h3 class="bis-alts-title">{bisCopy.alternativesTitle}</h3>
     <ul class="bis-alts-list">
       {#each alts as alt (alt.id)}
-        <li class="bis-alt" data-bis-item={alt.id} title={alt.source}>
-          <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={18} />
+        <li class="bis-alt" data-bis-item={alt.id}>
+          <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={24} />
           <span class="bis-alt-text">
-            <ItemName id={alt.id} name={alt.name} quality={alt.quality} />{#if alt.source}<small
-                >{alt.source}</small
-              >{/if}
+            <ItemName id={alt.id} name={alt.name} quality={alt.quality} />
+            {#if alt.source}<small>{alt.source}</small>{/if}
           </span>
           {#if alt.dpsGain}<b class="bis-alt-gain">{alt.dpsGain}</b>{/if}
         </li>
@@ -476,7 +492,6 @@
     {#snippet bar()}
       <ControlBar
         groups={groupsBar}
-        summary={barSummary}
         label="Best in slot controls"
         labelsFrom={0}
         onchange={onControl}
@@ -488,6 +503,12 @@
       </ControlBar>
     {/snippet}
 
+    {#if loadFailed}
+      <!-- Loaded on demand: the error state is rare and the island's budget is full. -->
+      {#await import('../ui/LoadError.svelte') then { default: LoadError }}
+        <LoadError message={bisCopy.loadFailed} onRetry={load} testid="bis-load-error" />
+      {/await}
+    {/if}
     <div class="bis-pending-hide" data-testid={`bis-band-${state.faction}-${state.band}`}>
       <div class="bis-top">
         <div class="bis-doll">
@@ -507,6 +528,7 @@
             label={`${fullName} best in slot, ${model.label}`}
             testid="bis-doll"
           />
+          {#if shownAlts.length > 0}<div class="bis-alts-wrap">{@render alternatives(shownAlts)}</div>{/if}
           {#if (marked || styleMissing) && shownStyle !== undefined}
             <div class="bis-after">
               <Plate flush={false}>
@@ -624,61 +646,70 @@
   .bis-well > .bis-tip {
     flex: none;
   }
-  /* The client's dark tooltip ground, so the quality colours read as they do in game. */
+  /* The source filter emptied every slot: say so, with the press that turns every source back on. */
+  .bis-well-empty {
+    max-width: 260px;
+    text-align: center;
+    color: var(--color-text);
+    font-size: 14px;
+  }
+  .bis-well-empty button {
+    display: block;
+    margin: 6px auto 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  /* The Alternatives under the frame, on the client's dark tooltip ground so the quality colours
+     read as they do in game; only beside the frame form (the phone list's readout is the item's
+     own tooltip, book spec 4.3). */
+  .bis-doll {
+    container-type: inline-size;
+  }
+  .bis-alts-wrap {
+    display: none;
+    margin-top: 12px;
+  }
+  @container (min-width: 423px) {
+    .bis-alts-wrap {
+      display: block;
+    }
+  }
   .bis-alts {
-    display: flex;
-    flex-direction: column;
-    flex: 0 1 auto;
-    width: 0;
-    min-width: 100%;
-    min-height: 52px;
-    padding: 6px 10px;
+    padding: 8px 12px;
     border: 1px solid var(--color-tooltip-edge);
     border-radius: var(--radius-icon);
     background: var(--color-tooltip);
   }
-  .bis-alts-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 2px;
-  }
   .bis-alts-title {
-    margin: 0;
+    margin: 0 0 4px;
     color: var(--color-muted);
     font: 600 12px/16px var(--font-body);
   }
-  .bis-alts-head .bis-sim-link {
-    font-size: 12px;
-    line-height: 16px;
-  }
   .bis-alts-list {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    min-height: 0;
-    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .bis-alt {
     display: grid;
-    grid-template-columns: 18px minmax(0, 1fr) auto;
-    gap: 8px;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 10px;
     align-items: center;
-    width: 100%;
-    height: 24px;
+    padding: 4px 0;
     font-size: 13px;
     line-height: 20px;
   }
   .bis-alt-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
   .bis-alt-text small {
-    margin-left: 6px;
     color: var(--color-muted);
     font-size: 12px;
+    line-height: 16px;
   }
   .bis-alt-gain {
     color: var(--color-muted);

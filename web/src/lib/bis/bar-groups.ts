@@ -37,7 +37,14 @@ export function bisBarGroups(
   raceNote?: string,
 ): ControlGroup[] {
   const groups: ControlGroup[] = [
-    { label: 'Spec', param: 'spec', kind: 'segmented', options: page.specOptions, value: page.spec },
+    {
+      label: 'Spec',
+      param: 'spec',
+      kind: 'segmented',
+      options: page.specOptions,
+      value: page.spec,
+      summary: false,
+    },
     {
       label: 'Level',
       caption: 'Level',
@@ -81,15 +88,10 @@ export function bisBarGroups(
     options: page.raceOptions[state.faction],
     value: state.race,
     fieldWidth: RACE_FIELD_PX,
+    summary: false,
     ...(raceNote === undefined ? {} : { caption: raceNote }),
   });
   return groups;
-}
-
-/** The phone line: range, faction and profile. The spec is the doll's title and the race sits in
- *  the open stack, so the line fits 390 without cutting a word. */
-export function bisBarSummary(groups: readonly ControlGroup[]): string {
-  return controlSummary(groups.filter((group) => group.param !== 'spec' && group.param !== 'race'));
 }
 
 /** What the bar shows at one faction and band, opened from the page's default. */
@@ -114,7 +116,7 @@ export function bisBarStates(
         const presets = presetsOffered(data, faction, band);
         return [
           barStateKey(faction, band),
-          { summary: bisBarSummary(bisBarGroups(page, state, presets)), profile: presets.length > 1 },
+          { summary: controlSummary(bisBarGroups(page, state, presets)), profile: presets.length > 1 },
         ];
       }),
   );

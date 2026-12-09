@@ -8,7 +8,7 @@ import { oneDecimal } from '../format/number';
 import { upperFirst } from '../text';
 import { gearCopy } from '../gear/copy';
 import { isTie } from './doll-view';
-import type { BisCandidate, BisItem, BisRowModel, GainUnit } from './page-model';
+import type { BisItem, BisRowModel, GainUnit } from './page-model';
 
 /** The well lists this many alternatives at most. */
 export const READOUT_ALTERNATIVES = 3;
@@ -23,8 +23,8 @@ export type ReadoutRow = Pick<BisRowModel, 'slot' | 'id' | 'alts' | 'sources' | 
 
 /** How far a pick is ahead of its next best, in the band's unit; undefined with no priced runner-up. */
 export function pickMargin(row: ReadoutRow): number | undefined {
-  if (row.id === undefined || row.unpriced || row.alts.length === 0) return undefined;
-  return -Math.max(...row.alts.map((alt) => alt.delta));
+  const next = row.alts[0];
+  return row.id === undefined || row.unpriced || next === undefined ? undefined : -next.delta;
 }
 
 /** The slot the well opens on: the pick with the largest lead over its next best; with no priced
@@ -58,28 +58,25 @@ export function deltaText(delta: number, unit: GainUnit): string {
   return `${sign}${oneDecimal(Math.abs(delta))} ${unit}`;
 }
 
-/** Up to `n` runners-up of a slot, the closest to the pick first. */
+/** Up to `n` runners-up of a slot, the closest to the pick first (the row holds them best first). */
 export function readoutAlternatives(
   row: ReadoutRow,
   items: Readonly<Record<number, BisItem>>,
   unit: GainUnit,
   n = READOUT_ALTERNATIVES,
 ): Alternative[] {
-  return [...row.alts]
-    .sort((a: BisCandidate, b: BisCandidate) => b.delta - a.delta)
-    .slice(0, n)
-    .map((alt) => {
-      const item = items[alt.id];
-      const line = row.sources[alt.id]?.line;
-      return {
-        id: alt.id,
-        name: item?.name ?? `Item ${alt.id}`,
-        quality: item?.quality ?? 1,
-        ...(item?.icon === undefined ? {} : { icon: item.icon }),
-        ...(row.unpriced ? {} : { dpsGain: deltaText(alt.delta, unit) }),
-        ...(line ? { source: line } : {}),
-      };
-    });
+  return row.alts.slice(0, n).map((alt) => {
+    const item = items[alt.id];
+    const line = row.sources[alt.id]?.line;
+    return {
+      id: alt.id,
+      name: item?.name ?? `Item ${alt.id}`,
+      quality: item?.quality ?? 1,
+      ...(item?.icon === undefined ? {} : { icon: item.icon }),
+      ...(row.unpriced ? {} : { dpsGain: deltaText(alt.delta, unit) }),
+      ...(line ? { source: line } : {}),
+    };
+  });
 }
 
 export interface DollControls {

@@ -128,6 +128,8 @@ export interface ControlGroup {
    *  "Gear" over the preset; the BiS race margin over the race select). It takes no room in the
    *  row, so the controls keep one line; on a phone it shows under the label when it says more. */
   caption?: string;
+  /** False leaves the group out of the phone's summary line (the BiS spec is the doll's title). */
+  summary?: false;
 }
 
 /** One group's choice on the phone bar's line; a faction choice carries its faction for the crest. */
@@ -140,6 +142,7 @@ export interface ControlSummaryPart {
 /** The phone bar's line as parts: each group's chosen option, in order, the unnamed left out. */
 export function controlSummaryParts(groups: readonly ControlGroup[]): ControlSummaryPart[] {
   return groups.flatMap((group) => {
+    if (group.summary === false) return [];
     const option = group.options.find((candidate) => candidate.value === group.value);
     if (option === undefined || option.label === '') return [];
     return [{ param: group.param, label: option.label, faction: option.faction }];

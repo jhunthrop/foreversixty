@@ -105,7 +105,8 @@ export interface BisRowModel {
   /** The enchant the raid-ready set wears here, by name. */
   enchant?: string;
   setBonus?: string;
-  /** Runners-up, best first, DPS against the pick (negative is worse). */
+  /** Runners-up, best first (sorted here, so the page never sorts), DPS against the pick
+   *  (negative is worse). */
   alts: BisCandidate[];
   /** The runners-up carry no figure: a style band the ranker has not simmed (`style-model.ts`). */
   unpriced?: true;
@@ -320,7 +321,8 @@ function rowModel(
     id: raw.item_id,
     alts: (raw.alternatives ?? [])
       .filter((alt) => !priced || alt.dps_delta !== 0)
-      .map((alt) => ({ id: alt.item_id, delta: alt.dps_delta })),
+      .map((alt) => ({ id: alt.item_id, delta: alt.dps_delta }))
+      .sort((a, b) => b.delta - a.delta),
     ...(raw.ranking
       ? { ranking: raw.ranking.map((entry) => ({ id: entry.item_id, delta: entry.dps_delta })) }
       : {}),
