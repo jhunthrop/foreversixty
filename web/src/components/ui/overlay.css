@@ -5,8 +5,8 @@
    two attributes, `class="ui-overlay" data-kind="menu"`, so there is one surface and one place to
    change it. Imported by global.css, so the static pages and the API's island pages carry it.
 
-   Kinds:
-     menu     S1 ground, the 1 px --color-line edge, the plate radius, the overlay shadow
+   Kinds (book spec 3.10):
+     menu     the leather pad (ui/panel.css .ui-surface's paint) with the overlay shadow
      sheet    the menu's box anchored to the bottom edge: top corners rounded, no bottom edge
      tooltip  the in-game tooltip frame (the best-addon tenet): a dark translucent ground and a thin
               light frame, the client's own look, with the same radius and shadow
@@ -15,17 +15,27 @@
    above a part, `ui-overlay-rule-b` under one), a scroll list fades into the ground
    (`ui-overlay-fade`), a row takes the S2 hover ground on hover, keyboard selection and focus
    (`ui-overlay-row`), and a sheet carries its grab handle (`ui-overlay-grab`). The part classes
-   draw only inside a `.ui-overlay`. */
+   draw only inside a `.ui-overlay`.
+
+   `.ui-scrim` is the one modal scrim (Sheet, ConfirmDialog, the account deletion dialog), drawn
+   from the desk wash; styles/modes.css darkens it under prefers-reduced-transparency. */
 
 @layer components {
   .ui-overlay {
     min-width: 0;
-    border: 1px solid black;
+    border: 1px solid var(--color-panel-ink);
     border-radius: var(--radius-plate);
-    background: var(--color-raised);
-    box-shadow:
-      0 0 0 1px var(--color-panel-edge),
-      var(--shadow-overlay);
+    background:
+      var(--panel-lit),
+      var(--panel-tile) 0 0 / var(--panel-tile-size) var(--panel-tile-size),
+      var(--color-raised);
+    box-shadow: var(--shadow-panel), var(--shadow-overlay);
+  }
+  .ui-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--color-scrim);
   }
   /* One edge: the inset frame line and the corner flourishes are a featured panel's (ui/panel.css
      .ui-framed), never a menu's, a sheet's or a tooltip's. */
@@ -57,7 +67,15 @@
   .ui-overlay .ui-overlay-row:hover,
   .ui-overlay .ui-overlay-row[aria-selected='true'],
   .ui-overlay .ui-overlay-row:focus-visible {
-    background: var(--color-hover);
+    background: var(--color-secondary-hover);
+    color: var(--color-gold-hover);
+  }
+  .ui-overlay .ui-overlay-row:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  .ui-overlay .ui-overlay-row:active {
+    background: var(--color-pressed);
   }
   .ui-overlay .ui-overlay-fade {
     background: linear-gradient(180deg, transparent, var(--color-raised));

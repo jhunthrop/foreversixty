@@ -72,7 +72,7 @@
   }
 </script>
 
-<div class="ui-confirm-scrim" aria-hidden="true" onclick={close}></div>
+<div class="ui-scrim" aria-hidden="true" onclick={close}></div>
 <div
   bind:this={panel}
   class="ui-confirm"
@@ -99,7 +99,7 @@
       {#if children}{@render children()}{/if}
     </div>
     <div class="ui-confirm-actions ui-overlay-rule-t">
-      <Button tone="ghost" onclick={close} disabled={busy} testid={`${testid}-cancel`}>{cancelLabel}</Button>
+      <Button tone="secondary" onclick={close} disabled={busy} testid={`${testid}-cancel`}>{cancelLabel}</Button>
       <Button
         tone={disabled ? 'secondary' : tone}
         {busy}
@@ -113,12 +113,6 @@
 </div>
 
 <style>
-  .ui-confirm-scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: #05070bcc;
-  }
   .ui-confirm {
     position: fixed;
     z-index: 61;

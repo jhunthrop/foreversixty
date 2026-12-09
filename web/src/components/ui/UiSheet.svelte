@@ -220,6 +220,7 @@
       <Tag tone="success" dot>On · 2 events</Tag>
       <Tag tone="muted">Sample</Tag>
       <Tag tone="danger">Off · needs attention</Tag>
+      <Tag tone="kind">Dungeon</Tag>
     </div>
   </section>
 

@@ -22,7 +22,7 @@
   } from '../../../lib/guild/directory';
   import { progressLine } from '../../../lib/guild/progress-line';
   import { replySpeedLine } from '../../../lib/guild/reply-speed';
-  import { levelNumeral, supportBadgeSrc } from '../../../lib/support';
+  import SupportSeal from '../../support/SupportSeal.svelte';
   import { PLATE_BASE, classColor, frameClass } from '../../../lib/ui/primitives';
   import Crest from '../../ui/Crest.svelte';
   import FactionCrest from '../../character/FactionCrest.svelte';
@@ -109,15 +109,7 @@
       </div>
     </div>
     {#if badge !== null}
-      <img
-        class="size-14 flex-none self-start"
-        src={supportBadgeSrc(badge, 56)}
-        alt={`Level ${levelNumeral(badge)}`}
-        width="56"
-        height="56"
-        loading="lazy"
-        data-testid="guild-card-badge"
-      />
+      <span class="flex-none self-start"><SupportSeal level={badge} size={56} testid="guild-card-badge" /></span>
     {/if}
   </div>
   <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 {inset} text-[13.5px]">

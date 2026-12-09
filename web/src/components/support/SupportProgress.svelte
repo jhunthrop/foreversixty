@@ -9,7 +9,7 @@
   import { levelNumeral, progressPercent, supportCardLine } from '../../lib/support';
   import type { SupportView } from '../../lib/support-api';
   import { topbarCopy } from '../../lib/topbar/copy';
-  import SupportBadge from './SupportBadge.svelte';
+  import SupportSeal from './SupportSeal.svelte';
 
   type Status = 'loading' | 'ready' | 'error';
 
@@ -38,7 +38,7 @@
 {:else if status === 'ready' && view !== null}
   <div class="nav-support" data-testid="nav-support">
     <span class="nav-support-name">
-      {#if view.level > 0}<SupportBadge level={view.level} size={SEAL_PX} />{:else}<span
+      {#if view.level > 0}<SupportSeal level={view.level} size={SEAL_PX} />{:else}<span
           class="boost-ring"
           aria-hidden="true"
         ></span>{/if}

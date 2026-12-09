@@ -13,7 +13,8 @@ describe('Tag', () => {
   it('is 22 px, 12 px 600 in sentence case with a 1 px border', () => {
     const body = tag();
     expect(body).toContain('h-[22px]');
-    expect(body).toContain('text-[12px] font-semibold tracking-[.01em]');
+    expect(body).toContain('text-[12px] font-semibold');
+    expect(body).toContain('tracking-[.01em]');
     expect(body).not.toContain('uppercase');
     expect(body).toMatch(/ border /);
     expect(body).toContain('rounded-field');
@@ -44,6 +45,18 @@ describe('Tag', () => {
   it('draws a glowing 7 px dot only when asked', () => {
     expect(tag({ dot: true })).toContain('h-[7px] w-[7px]');
     expect(tag()).not.toContain('tag-dot');
+  });
+
+  it('kind chip (book spec 3.6): never a link, 12/18 600 muted on the dark fill, 2 px radius, never gold', () => {
+    const body = tag({ tone: 'kind' });
+    expect(body).not.toContain('<a');
+    expect(body).toContain('text-muted');
+    expect(body).toContain('bg-chip');
+    expect(body).toContain('shadow-chip');
+    expect(body).toContain('rounded-[2px]');
+    expect(body).toContain('leading-[18px]');
+    expect(body).toContain('px-[6px]');
+    expect(body).not.toContain('text-gold');
   });
 
   it('carries a title and a testid', () => {

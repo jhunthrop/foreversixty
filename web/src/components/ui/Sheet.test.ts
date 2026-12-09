@@ -1,5 +1,6 @@
 // The overlay sheet (sim spec 2026-11-06 §5.2): a labelled modal dialog with a close control, a
 // body and a foot; nothing at all while closed.
+import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { createRawSnippet } from 'svelte';
 import { describe, expect, it } from 'vitest';
@@ -30,6 +31,18 @@ describe('Sheet', () => {
     expect(html).toContain('aria-label="Close"');
     expect(html).toContain('<p>Body</p>');
     expect(html).toContain('<span>Foot</span>');
+  });
+
+  it('is a plain leather panel over the shared scrim (book spec 3.10)', () => {
+    const html = body(true);
+    expect(html).toMatch(/class="ui-scrim"/);
+    expect(html).toMatch(/class="ui-sheet ui-surface[" ]/);
+    expect(html).not.toContain('bg-raised');
+  });
+
+  it('carries no raw scrim colour of its own', () => {
+    const source = readFileSync(new URL('./Sheet.svelte', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/#05070b|ui-sheet-scrim/);
   });
 
   it('renders nothing while closed', () => {

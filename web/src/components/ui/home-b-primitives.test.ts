@@ -1,4 +1,5 @@
 // Home B's primitives (spec 2026-11-07): Countdown, FeedRow, GradeTile.
+import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import { createRawSnippet } from 'svelte';
 import { describe, expect, it } from 'vitest';
@@ -26,6 +27,11 @@ describe('Countdown', () => {
     expect(body).toContain('aria-label="32 days, 6 hours"');
     expect(body).toContain('ui-countdown-live');
     expect(body).toContain('<span>raids</span>');
+  });
+
+  it('keeps its live dot still: no pulse, no retired art or veil (book spec)', () => {
+    const source = readFileSync(new URL('./Countdown.svelte', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/@keyframes|animation|pulse|--art-cave|--color-veil/);
   });
 
   it('shows only its content with no instant', () => {

@@ -363,6 +363,12 @@
   --color-disabled-text: #8f8577;
   --color-scrim: rgb(10 6 4 / .72);
   --color-scrim-drawer: rgb(10 6 4 / .5);
+  /* The modal scrim under prefers-reduced-transparency (spec 3.10, 3.15). */
+  --color-scrim-solid: rgb(10 6 4 / .92);
+  /* A kind chip's fill (Dungeon, Quest, Vendor; spec 3.6). */
+  --color-chip: rgb(0 0 0 / .25);
+  /* A kind chip's inset hairline (spec 3.6). */
+  --shadow-chip: inset 0 0 0 1px rgb(255 226 180 / .1);
   --shadow-sticky-col: 6px 0 8px -4px rgb(0 0 0 / .55);
   /* The own row on hover adds only this top line (spec 3.5). */
   --shadow-own-row-hover: inset 0 1px 0 rgb(255 226 180 / .12);

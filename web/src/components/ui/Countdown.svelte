@@ -3,7 +3,7 @@
      countdown of days, hours and minutes to a known instant (lib/ui/countdown.ts) and the panel's
      own content at the right. It ticks on the shared minute clock from the instant it is given;
      `now` freezes it (tests). With no instant, or once it has passed, only the content shows. The
-     live dot pulses only when the reader allows motion. -->
+     live dot is a still mark (book spec: nothing on the page moves by itself). -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { clockLabel, clockParts } from '../../lib/ui/countdown';
@@ -22,7 +22,7 @@
     /** An ISO instant; null: no clock. */
     target: string | null;
     live?: boolean;
-    tone?: 'raid' | 'guild' | 'neutral';
+    tone?: 'raid' | 'neutral';
     now?: Date;
     testid?: string;
     children?: Snippet;
@@ -61,14 +61,6 @@
     border-radius: 8px;
     background: var(--color-raised);
   }
-  /* Round 5's raid plaque (the guild's next raid): the cave mouth and its lava glow in the
-     plaque's right edge, under the cave veil (text 11.9:1). The first-raids countdown stays plain. */
-  .ui-countdown[data-tone='guild'] {
-    background:
-      linear-gradient(var(--color-veil-cave), var(--color-veil-cave)),
-      var(--art-cave, none) right center / 160% auto no-repeat,
-      var(--color-raised);
-  }
   .ui-countdown-eyebrow {
     margin: 0;
     font-weight: 700;
@@ -85,22 +77,6 @@
     border-radius: 50%;
     background: var(--color-kill);
     vertical-align: 1px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .ui-countdown-live {
-      animation: ui-countdown-pulse 2s infinite;
-    }
-  }
-  @keyframes ui-countdown-pulse {
-    0% {
-      box-shadow: 0 0 0 0 #7fd48a88;
-    }
-    70% {
-      box-shadow: 0 0 0 8px #7fd48a00;
-    }
-    100% {
-      box-shadow: 0 0 0 0 #7fd48a00;
-    }
   }
   .ui-countdown-row {
     display: flex;

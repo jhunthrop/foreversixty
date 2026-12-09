@@ -4,7 +4,7 @@
      "Supported by"; the viewer's own boost or the blue Boost button with the price; the foot's
      "Levels and perks" and "Hide from the bar". -->
 <script lang="ts">
-  import SupportBadge from '../../support/SupportBadge.svelte';
+  import SupportSeal from '../../support/SupportSeal.svelte';
   import SupportedBy from '../../support/SupportedBy.svelte';
   import { boostHeadLine, isSupporting, nextPerks, trackTicks } from '../../../lib/topbar/boost';
   import { topbarCopy as copy } from '../../../lib/topbar/copy';
@@ -35,7 +35,7 @@
 </script>
 
 <div class="boost-head">
-  {#if view.level > 0}<SupportBadge level={view.level} size={48} />{:else}<span
+  {#if view.level > 0}<SupportSeal level={view.level} size={48} />{:else}<span
       class="boost-ring boost-ring-lg"
       aria-hidden="true"
     ></span>{/if}
@@ -64,7 +64,7 @@
 {/if}
 {#if isSupporting(view) && view.mine !== null}
   <div class="boost-mine" data-testid="boost-mine">
-    <SupportBadge level={view.level > 0 ? view.level : 1} size={24} />
+    <SupportSeal level={view.level > 0 ? view.level : 1} size={24} />
     <span>You give <b>{view.mine.boosts}</b> boost{view.mine.boosts === 1 ? '' : 's'}</span>
     <a class="bar-pop-link ml-auto" href={supportHref}>{copy.change}</a>
   </div>

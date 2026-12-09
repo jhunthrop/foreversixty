@@ -13,7 +13,7 @@
   import type { Component } from 'svelte';
   import Icon from '../ui/Icon.svelte';
   import ZoneIcon from '../ui/ZoneIcon.svelte';
-  import SupportBadge from '../support/SupportBadge.svelte';
+  import SupportSeal from '../support/SupportSeal.svelte';
   import { ME_QUERY_VERSION, ME_TTL_MS, fetchMeOnce, meKey, type Me } from '../../lib/account/api';
   import { createQueryState } from '../../lib/data/query.svelte';
   import { onCurrentCharacterChange, readCurrent, type CurrentCharacter } from '../../lib/current-character';
@@ -193,7 +193,7 @@
         bind:this={boostButton}
         onclick={() => void open('boost', boostButton)}
       >
-        {#if support !== null && support.level > 0}<SupportBadge
+        {#if support !== null && support.level > 0}<SupportSeal
             level={support.level}
             size={40}
           />{:else}<span class="boost-ring" aria-hidden="true"></span>{/if}

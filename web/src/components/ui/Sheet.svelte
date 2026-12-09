@@ -1,6 +1,7 @@
 <!-- web/src/components/ui/Sheet.svelte -->
-<!-- The overlay sheet (sim spec 2026-11-06 §5.2, ruling S7; mock ws_prims `Sheet`): a dialog over a
-     scrim with a title and a 44 px close control, a scrolling body and a foot of actions. From
+<!-- The overlay sheet (sim spec 2026-11-06 §5.2, ruling S7; mock ws_prims `Sheet`; book spec 3.10):
+     a plain leather panel over the shared scrim (ui/overlay.css `.ui-scrim`) with a title and a
+     44 px close control, a scrolling body and a foot of actions. From
      768 px a 480 px panel at the right, full height; below, a bottom sheet of at most 88vh with
      16 px top corners. It is fixed, so the page under it never moves. Focus goes to the title on
      open, stays inside, and returns to the control that opened it; Escape and the scrim close. -->
@@ -53,10 +54,10 @@
 </script>
 
 {#if open}
-  <div class="ui-sheet-scrim" aria-hidden="true" onclick={onclose}></div>
+  <div class="ui-scrim" aria-hidden="true" onclick={onclose}></div>
   <div
     bind:this={panel}
-    class="ui-sheet bg-raised border-line"
+    class="ui-sheet ui-surface"
     role="dialog"
     aria-modal="true"
     aria-labelledby={testid ? `${testid}-title` : 'ui-sheet-title'}
@@ -87,12 +88,6 @@
 {/if}
 
 <style>
-  .ui-sheet-scrim {
-    position: fixed;
-    inset: 0;
-    background: #05070bcc;
-    z-index: 60;
-  }
   .ui-sheet {
     position: fixed;
     z-index: 61;
@@ -102,9 +97,9 @@
     left: 0;
     bottom: 0;
     max-height: 88vh;
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+    border-radius: var(--radius-plate) var(--radius-plate) 0 0;
+    box-shadow: var(--shadow-panel), var(--shadow-overlay);
     outline: none;
   }
   .ui-sheet-head {
@@ -125,7 +120,7 @@
     border-radius: 4px;
   }
   .ui-sheet-close:focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .ui-sheet-body {
@@ -153,7 +148,8 @@
       width: 480px;
       max-height: none;
       border-radius: 0;
-      border-width: 0 0 0 1px;
+      border-block: 0;
+      border-right: 0;
     }
   }
 </style>

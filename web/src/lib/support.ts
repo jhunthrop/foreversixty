@@ -53,7 +53,8 @@ const SEAL_SETS = [
 ] as const;
 
 /** The sizes a boost seal is drawn at. None is ever below 24 CSS px; a smaller spot uses "II". */
-export type SupportBadgeSize = 24 | 32 | 40 | 48 | 56 | 72 | 128;
+export const SUPPORT_SEAL_SIZES = [24, 32, 40, 48, 56, 72, 128] as const;
+export type SupportBadgeSize = (typeof SUPPORT_SEAL_SIZES)[number];
 
 /** The seal file for `level` drawn at `size` CSS px: the tiny (rimmed) set at 24, the equal-body
  *  small set from 25 to 47, the growing set from 48; within a set the smallest file at least twice

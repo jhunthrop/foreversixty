@@ -21,7 +21,7 @@
   import Ruled from '../ui/Ruled.svelte';
   import Section from '../ui/Section.svelte';
   import Tag from '../ui/Tag.svelte';
-  import SupportBadge from './SupportBadge.svelte';
+  import SupportSeal from './SupportSeal.svelte';
   import SupportControls, { type SupportCharacter } from './SupportControls.svelte';
   import SupportLevels from './SupportLevels.svelte';
   import SupportPerks from './SupportPerks.svelte';
@@ -104,7 +104,7 @@
                   data-testid={s.you ? 'support-supporter-you' : undefined}
                 >
                   <span style:color={classColorVar(s.class)}>{s.character}</span>
-                  <SupportBadge level={s.level} size={24} />
+                  <SupportSeal level={s.level} size={24} />
                   {#if s.you}
                     <Tag tone="yours">You</Tag>
                     <span class="text-muted ml-auto text-[13px] font-normal"

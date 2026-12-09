@@ -85,7 +85,7 @@
   }
 </script>
 
-<div class="account-delete-scrim" aria-hidden="true" onclick={close}></div>
+<div class="ui-scrim" aria-hidden="true" onclick={close}></div>
 <div
   bind:this={panel}
   class="account-delete-dialog"
@@ -176,12 +176,6 @@
 </div>
 
 <style>
-  .account-delete-scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
-  }
   .account-delete-dialog {
     position: fixed;
     z-index: 61;

@@ -79,8 +79,7 @@
     {#if inFlight}
       <span class="text-strong" data-testid={`server-run-state-${row.sim_id}`}
         ><span
-          class="bg-gold mr-1 inline-block h-2 w-2 rounded-full align-middle"
-          class:server-run-dot-pulse={state !== 'queued'}
+          class="server-run-dot bg-gold mr-1 inline-block h-2 w-2 rounded-full align-middle"
           aria-hidden="true"
         ></span>{state === 'queued' ? serverRunsCopy.queued : serverRunsCopy.running}{mutedSuffix}</span
       > ·
@@ -105,19 +104,3 @@
   open
   testid={`server-run-${row.sim_id}`}
 />
-
-<style>
-  .server-run-dot-pulse {
-    animation: server-run-pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes server-run-pulse {
-    50% {
-      opacity: 0.35;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .server-run-dot-pulse {
-      animation: none;
-    }
-  }
-</style>

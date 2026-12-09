@@ -141,11 +141,11 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
 <script>
   // The art lands after first paint, decoded, so the card never shifts or flashes half an image.
   import { afterPaint } from '../../lib/after-paint';
-  import { showHeroArt } from '../../lib/ui/hero-art';
+  import { HERO_ART, showArt } from '../../lib/ui/hero-art';
 
   afterPaint(() => {
     const layers = [...document.querySelectorAll<HTMLElement>('[data-hero-art]')];
-    void showHeroArt(layers, window.innerWidth).catch(() => undefined);
+    void showArt(HERO_ART, layers, window.innerWidth).catch(() => undefined);
   });
 </script>
 

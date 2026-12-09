@@ -1,0 +1,100 @@
+/* web/src/styles/modes.css
+   The book's accessibility modes (spec design/specs/2026-12-08-book-redesign.md 3.15). Imported
+   once by global.css, outside every layer and after every other sheet, so the static pages and
+   the API's island pages carry it and a mode always outranks the look it replaces.
+
+     forced-colors: active          every texture and the torn paper go; system colours draw the
+                                    panels, the current door, the own row, focus and the bars.
+     prefers-contrast: more         the tiles go flat, the muted text lifts to the body text, the
+                                    gilt hairline, row rules, secondary edge and focus ring harden.
+     prefers-reduced-motion         nothing transitions and nothing scrolls smoothly; the drawer,
+                                    the texture fade and the skeleton shimmer stop in their own
+                                    sheets (shell.css, book.css, skeleton.css).
+     prefers-reduced-transparency   the modal scrim (ui/overlay.css .ui-scrim) all but opaque.
+     print                          styles/book.css: ink on white, no textures. */
+
+@media (forced-colors: active) {
+  :is(.desk, .paper, .tear-v, .tear-h, .tear-c, .tear-gutter) {
+    display: none;
+  }
+  body {
+    background: Canvas;
+    color: CanvasText;
+  }
+  :is(.ui-surface, .ui-overlay) {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .side {
+    border-right: 1px solid CanvasText;
+  }
+  [data-top-bar] {
+    border-bottom: 1px solid CanvasText;
+  }
+  .side .door[aria-current],
+  .side .door[aria-current]:hover {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  :is(.ui-rank-row[aria-current='true'], .row-band-own) {
+    border-left: 3px solid Highlight;
+  }
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+  .ui-tier-plate {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+  }
+  .ui-meter {
+    border: 1px solid CanvasText;
+  }
+  .ui-meter > i {
+    forced-color-adjust: none;
+  }
+  :is(button, a)[class~='bg-primary'] {
+    forced-color-adjust: none;
+    border: 1px solid ButtonText;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: var(--color-text);
+    --color-line-soft: color-mix(in srgb, black 60%, transparent);
+    --color-secondary-edge: var(--color-gilt);
+    --shadow-panel: inset 0 0 0 1px color-mix(in srgb, var(--color-gilt) 80%, transparent);
+  }
+  :is(.desk, .tear-gutter)::before {
+    background: none;
+  }
+  :is(.ui-surface, .ui-overlay:not([data-kind='tooltip'])) {
+    background: var(--color-raised);
+  }
+  :is(.paper-v, .paper-h) {
+    background: var(--color-paper);
+  }
+  :focus-visible {
+    outline-width: 3px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-scrim {
+    background: var(--color-scrim-solid);
+  }
+}

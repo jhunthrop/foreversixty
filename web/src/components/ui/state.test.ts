@@ -24,6 +24,13 @@ describe('LoadError', () => {
     expect(body).toContain(uiCopy.retry);
   });
 
+  it('draws the message in the wipe colour, both shapes (book spec 3.0 Error)', () => {
+    for (const variant of ['line', 'panel'] as const) {
+      const { body } = render(LoadError, { props: { message: 'Gone.', variant } });
+      expect(body).toMatch(/class="text-wipe[^"]*">Gone\./);
+    }
+  });
+
   it('shows no button without a retry', () => {
     const { body } = render(LoadError, { props: { message: 'Gone.' } });
     expect(body).not.toContain('<button');

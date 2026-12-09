@@ -8,7 +8,7 @@
 <script lang="ts">
   import Tag from '../ui/Tag.svelte';
   import { levelNumeral, levelPriceLines, SUPPORT } from '../../lib/support';
-  import SupportBadge from './SupportBadge.svelte';
+  import SupportSeal from './SupportSeal.svelte';
 
   let {
     level,
@@ -34,7 +34,7 @@
       data-testid={`support-level-${threshold.level}`}
     >
       <div class="flex items-center gap-3">
-        <span class="shrink-0"><SupportBadge level={threshold.level} size={72} /></span>
+        <span class="shrink-0"><SupportSeal level={threshold.level} size={72} /></span>
         <div class="flex min-w-0 flex-1 flex-col items-start gap-1">
           <h3 class="text-strong m-0 text-[16px] leading-5 font-bold">
             Level {levelNumeral(threshold.level)}

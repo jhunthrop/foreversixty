@@ -7,10 +7,11 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import type { SupportView } from '../../lib/support-api';
 import GuildSupport from './GuildSupport.svelte';
-import SupportBadge from './SupportBadge.svelte';
 import SupportControls from './SupportControls.svelte';
 import SupportedBy from './SupportedBy.svelte';
 import SupportProgress from './SupportProgress.svelte';
+import SupportSeal from './SupportSeal.svelte';
+import { SUPPORT_SEAL_SIZES } from '../../lib/support';
 
 const SUPPORTERS = [
   { character: 'Uzi', class: 'warrior', boosts: 3, level: 2 },
@@ -44,12 +45,21 @@ function view(over: Partial<SupportView> = {}): SupportView {
 const doc = (body: string): Document => new JSDOM(body).window.document;
 const byTestid = (d: Document, id: string): Element | null => d.querySelector(`[data-testid="${id}"]`);
 
-describe('SupportBadge', () => {
-  it('draws the level badge and nothing at level 0', () => {
-    const d = doc(render(SupportBadge, { props: { level: 2, size: 56 } }).body);
+describe('SupportSeal', () => {
+  it('draws the level seal, named "Level II", and nothing at level 0', () => {
+    const d = doc(render(SupportSeal, { props: { level: 2, size: 56 } }).body);
     expect(d.querySelector('img')?.getAttribute('src')).toBe('/art/boost/boost-2-128.webp');
     expect(d.querySelector('img')?.getAttribute('alt')).toBe('Level II');
-    expect(render(SupportBadge, { props: { level: 0 } }).body).not.toContain('<img');
+    expect(render(SupportSeal, { props: { level: 0 } }).body).not.toContain('<img');
+  });
+
+  it('takes a caller label as its accessible name', () => {
+    const d = doc(render(SupportSeal, { props: { level: 3, size: 32, label: 'Boost level III' } }).body);
+    expect(d.querySelector('img')?.getAttribute('alt')).toBe('Boost level III');
+  });
+
+  it('is never drawn below 24 CSS px (book spec 3.6)', () => {
+    expect(Math.min(...SUPPORT_SEAL_SIZES)).toBe(24);
   });
 });
 

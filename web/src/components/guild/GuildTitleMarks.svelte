@@ -4,7 +4,7 @@
 <script lang="ts">
   import { tagLabel } from '../../lib/guild/header-api';
   import { hasLevelPerks } from '../../lib/support';
-  import SupportBadge from '../support/SupportBadge.svelte';
+  import SupportSeal from '../support/SupportSeal.svelte';
 
   let { level, tag = null }: { level: number; tag?: string | null } = $props();
 
@@ -13,7 +13,7 @@
 
 {#if hasLevelPerks(level)}
   <span class="inline-flex items-center gap-2">
-    <SupportBadge {level} size={32} testid="guild-support-badge" />
+    <SupportSeal {level} size={32} testid="guild-support-badge" />
     {#if label !== ''}<span class="text-muted text-[16px] font-semibold" data-testid="guild-header-tag"
         >{label}</span
       >{/if}

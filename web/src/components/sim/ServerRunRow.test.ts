@@ -40,14 +40,14 @@ describe('ServerRunRow states', () => {
     expect(text(body)).toContain('Started just now');
     expect(body).not.toContain('<a');
     expect(body).not.toContain('<button');
-    expect(body).not.toContain('server-run-dot-pulse');
+    expect(body).toContain('server-run-dot');
   });
 
-  it('running with an estimate: Running, takes about 3 minutes, pulsing dot', () => {
+  it('running with an estimate: Running, takes about 3 minutes, a still dot', () => {
     const body = renderRow(row({ state: 'running', estimate_seconds: 180 }));
     expect(text(body)).toContain('Running · takes about 3 minutes');
     expect(text(body)).toContain('Started 2 minutes ago');
-    expect(body).toContain('server-run-dot-pulse');
+    expect(body).toContain('server-run-dot');
     expect(body).not.toContain('<a');
     expect(body).not.toContain('<button');
   });
@@ -127,11 +127,9 @@ describe('ServerRunRow states', () => {
   });
 });
 
-describe('the pulse', () => {
-  it('is switched off under prefers-reduced-motion in the component stylesheet', () => {
+describe('the dot', () => {
+  it('never pulses (book spec: no glows or pulses)', () => {
     const source = readFileSync(new URL('./ServerRunRow.svelte', import.meta.url), 'utf8');
-    expect(source).toMatch(
-      /@media \(prefers-reduced-motion: reduce\)[\s\S]*server-run-dot-pulse[\s\S]*animation: none/,
-    );
+    expect(source).not.toMatch(/@keyframes|animation|pulse/);
   });
 });

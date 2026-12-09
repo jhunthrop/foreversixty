@@ -137,3 +137,18 @@ test.describe('the BiS page shares one tooltip host across every row', () => {
     expect(box!.y + box!.height).toBeLessThanOrEqual(viewport!.height + 1);
   });
 });
+
+// Book spec 3.10: the item tooltip keeps the client's dark frame, never the leather or the paper.
+test('the item tooltip keeps the game look: its ground and edge, no texture', async ({ page }) => {
+  await page.goto('/bis/hunter/marksmanship');
+  await page.locator('html[data-tooltip-host="ready"]').waitFor({ state: 'attached' });
+  const icon = firstVisibleBand(page).locator('[data-testid^="item-hover-"][tabindex="0"]').first();
+  await icon.focus();
+  const tooltip = floatingTooltip(page);
+  await expect(tooltip).toBeVisible();
+  const look = await tooltip.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return { ground: style.backgroundColor, edge: style.borderTopColor, texture: style.backgroundImage };
+  });
+  expect(look).toEqual({ ground: 'rgb(6, 9, 20)', edge: 'rgb(139, 143, 156)', texture: 'none' });
+});
