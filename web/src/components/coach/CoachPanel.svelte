@@ -139,7 +139,7 @@
             <Tag tone="gold" testid="coach-officer-pill">{coachCopy.officerPill}</Tag>
           {:else if statusText !== ''}
             {#if view.state === 'writing' && !late}
-              <span class="bg-gold h-2 w-2 rounded-full motion-safe:animate-pulse" aria-hidden="true"></span>
+              <span class="bg-gold h-2 w-2 rounded-full" aria-hidden="true"></span>
             {/if}
             <span class="text-muted">{statusText}</span>
           {:else if swapped}

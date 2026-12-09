@@ -129,7 +129,7 @@
   </span>
   {#if loading}
     <span
-      class="bg-line h-3 w-24 animate-pulse rounded-full motion-reduce:animate-none max-[479px]:order-last max-[479px]:basis-full {phoneIndent}"
+      class="skeleton-block h-3 w-24 rounded-full max-[479px]:order-last max-[479px]:basis-full {phoneIndent}"
       data-testid="settings-row-loading"
     ></span>
   {:else if shownValue !== undefined || error !== undefined}

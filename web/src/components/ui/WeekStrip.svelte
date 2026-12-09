@@ -37,6 +37,6 @@
     background: var(--color-line-soft);
   }
   i.on {
-    background: var(--color-accent);
+    background: var(--color-here);
   }
 </style>

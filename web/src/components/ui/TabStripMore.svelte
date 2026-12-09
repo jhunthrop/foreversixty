@@ -181,7 +181,7 @@
     padding: 0 16px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--color-nav);
+    color: var(--color-strong);
     box-shadow: inset 3px 0 0 transparent;
   }
   .ui-tsm-item:hover,

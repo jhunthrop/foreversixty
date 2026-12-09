@@ -145,7 +145,7 @@
     text-align: center;
     font-size: 11px;
     line-height: 14px;
-    color: var(--color-rule);
+    color: var(--color-muted);
     font-variant-numeric: tabular-nums;
   }
   .porder-r {
@@ -259,7 +259,7 @@
     flex: none;
     width: 10px;
     height: 3px;
-    background: var(--color-selected-mark);
+    background: var(--color-here);
   }
   @media (max-width: 767px) {
     .porder-m {

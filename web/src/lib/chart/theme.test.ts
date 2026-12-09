@@ -19,17 +19,17 @@ describe('the chart theme', () => {
   });
 
   it('draws the primary series in the accent and gridlines in faint white', () => {
-    expect(CHART_ACCENT).toBe('var(--color-accent)');
+    expect(CHART_ACCENT).toBe('var(--color-here)');
     expect(inkCss(CHART_INK.grid)).toBe('color-mix(in srgb, var(--color-strong) 8%, transparent)');
   });
 
   it('resolves an ink against the computed tokens for a canvas', () => {
     const el = document.createElement('div');
-    el.style.setProperty('--color-accent', '#0093b2');
+    el.style.setProperty('--color-here', '#e0533c');
     el.style.setProperty('--font-body', "'Open Sans', Arial, sans-serif");
     document.body.append(el);
-    expect(inkCanvas(el, CHART_INK.accent)).toBe('#0093b2');
-    expect(inkCanvas(el, CHART_INK.selection)).toBe('rgba(0, 147, 178, 0.14)');
+    expect(inkCanvas(el, CHART_INK.accent)).toBe('#e0533c');
+    expect(inkCanvas(el, CHART_INK.selection)).toBe('rgba(224, 83, 60, 0.14)');
     expect(chartFont(el)).toBe("400 12px 'Open Sans', Arial, sans-serif");
     el.remove();
   });

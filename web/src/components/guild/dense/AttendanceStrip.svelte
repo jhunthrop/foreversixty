@@ -83,7 +83,7 @@
     border-radius: 2px;
     font: 700 10px/14px var(--font-body);
     text-align: center;
-    color: var(--color-ground);
+    color: var(--color-desk);
   }
   .att-cell[data-cell='present'] {
     background: var(--color-kill);

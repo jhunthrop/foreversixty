@@ -6,10 +6,10 @@
 // that matter for this spec under it (GuideRacials); a line for a recommended race the prose
 // does not name. A race the build ships no portrait for takes a Row with no lead, so its name
 // never sits behind an empty lead column.
+import FactionLabel from '../ui/FactionLabel.astro';
 import SpellIcon from '../ui/SpellIcon.astro';
 import Row from '../ui/Row.svelte';
 import GuideRacials from './GuideRacials.astro';
-import { guidesCopy } from '../../lib/guides/copy';
 import { raceIconsFor } from '../../lib/guides/build-races';
 import { racesByFaction } from '../../lib/guides/glance';
 import type { GuideRaceRow } from '../../lib/guides/race-table';
@@ -30,7 +30,7 @@ const raceIcons = raceIconsFor(build);
   {groups.map((group) => (
     <div class="guide-race-group" data-faction={group.faction}>
       <h4 class="guide-race-sub">
-        {group.faction === 'alliance' ? guidesCopy.alliancePicksHeading : guidesCopy.hordePicksHeading}
+        <FactionLabel faction={group.faction} heading />
       </h4>
       <div class="guide-race-rows">
         {group.rows.map((race) => {

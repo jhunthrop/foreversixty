@@ -1050,9 +1050,9 @@
     white-space: nowrap;
   }
   .selection {
-    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
-    border-left: 1px solid var(--color-accent);
-    border-right: 1px solid var(--color-accent);
+    background: color-mix(in srgb, var(--color-here) 14%, transparent);
+    border-left: 1px solid var(--color-here);
+    border-right: 1px solid var(--color-here);
     pointer-events: none;
   }
   .drag-label {

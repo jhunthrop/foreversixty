@@ -208,7 +208,7 @@
     vector-effect: non-scaling-stroke;
   }
   .phase {
-    border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+    border-color: color-mix(in srgb, var(--color-here) 50%, transparent);
   }
   .death {
     border-left: 1.5px solid var(--color-death);
@@ -218,8 +218,8 @@
     pointer-events: none;
   }
   .window {
-    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-accent) 80%, transparent);
+    background: color-mix(in srgb, var(--color-here) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-here) 80%, transparent);
   }
   /* The two range inputs lie over the whole strip; only their thumbs take the pointer, so the
      body under them stays draggable and a press on bare strip does nothing. */
@@ -254,7 +254,7 @@
     background:
       linear-gradient(var(--color-bg), var(--color-bg)) center 9px / 2px 1px no-repeat,
       linear-gradient(var(--color-bg), var(--color-bg)) center 26px / 2px 1px no-repeat,
-      linear-gradient(var(--color-accent), var(--color-accent)) center / 8px 24px no-repeat;
+      linear-gradient(var(--color-here), var(--color-here)) center / 8px 24px no-repeat;
     border-radius: 3px;
   }
   .handle::-moz-range-thumb {
@@ -264,7 +264,7 @@
     height: 24px;
     border: none;
     border-radius: 3px;
-    background: var(--color-accent);
+    background: var(--color-here);
   }
   .handle:focus-visible::-webkit-slider-thumb {
     outline: 2px solid var(--color-gold);
@@ -278,6 +278,6 @@
   .overview[data-coarse='true'] .handle::-webkit-slider-thumb {
     width: 44px;
     height: 44px;
-    background: linear-gradient(var(--color-accent), var(--color-accent)) center / 12px 24px no-repeat;
+    background: linear-gradient(var(--color-here), var(--color-here)) center / 12px 24px no-repeat;
   }
 </style>

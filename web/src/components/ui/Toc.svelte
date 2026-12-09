@@ -1,6 +1,6 @@
 <!-- web/src/components/ui/Toc.svelte -->
 <!-- The contents rail of a reading page (guides spec 2026-11-08 §3A): a label, then one link per
-     section, 14/18 600 in --color-nav on 32 px rows with a 2 px --color-line-soft bar; the current
+     section, 14/18 600 in --color-strong on 32 px rows with a 2 px --color-line-soft bar; the current
      one white over the accent bar, the selected state (`aria-current="location"`, kept by the page's observer). -->
 <script lang="ts">
   let {
@@ -47,7 +47,7 @@
     font-size: 14px;
     line-height: 18px;
     font-weight: 600;
-    color: var(--color-nav);
+    color: var(--color-strong);
     box-shadow: inset 2px 0 0 var(--color-line-soft);
   }
   .ui-toc a:hover {
@@ -59,6 +59,6 @@
   }
   .ui-toc a[aria-current] {
     color: var(--color-strong);
-    box-shadow: inset 2px 0 0 var(--color-selected-mark);
+    box-shadow: inset 2px 0 0 var(--color-here);
   }
 </style>

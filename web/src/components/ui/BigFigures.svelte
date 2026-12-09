@@ -54,7 +54,7 @@
   }
   .ui-big-figures-rule {
     width: 1px;
-    background: var(--color-frame-line);
+    background: var(--color-panel-edge);
   }
   .ui-big-figure {
     display: flex;

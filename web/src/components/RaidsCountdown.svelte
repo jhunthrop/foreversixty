@@ -54,6 +54,6 @@
     line-height: 16px;
     font-weight: 600;
     text-align: center;
-    color: var(--color-nav);
+    color: var(--color-strong);
   }
 </style>

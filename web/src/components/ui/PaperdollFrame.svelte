@@ -407,12 +407,12 @@
     content: '';
     position: absolute;
     inset: -9%;
-    border: 3px solid var(--color-selected-mark);
+    border: 3px solid var(--color-here);
     border-radius: var(--radius-field);
     box-shadow:
       inset 0 0 0 2px black,
       0 0 0 1px var(--color-strong),
-      0 0 12px 2px color-mix(in srgb, var(--color-selected-mark) 60%, transparent);
+      0 0 12px 2px color-mix(in srgb, var(--color-here) 60%, transparent);
   }
   .pdf-slot:focus-visible::after {
     border-color: var(--color-cream);
@@ -501,7 +501,7 @@
     padding: 8px 12px;
     border: 1px solid black;
     border-radius: var(--radius-plate) var(--radius-plate) 0 0;
-    background: var(--color-nav-bar);
+    background: var(--color-bg);
     box-shadow: 0 0 0 1px var(--color-panel-edge);
   }
   .pdf-strip-medal {
@@ -573,7 +573,7 @@
     height: 38px;
   }
   .pdf-item.pdf-sel .pdf-cell {
-    outline: 2px solid var(--color-selected-mark);
+    outline: 2px solid var(--color-here);
     outline-offset: 2px;
   }
   .pdf-name {

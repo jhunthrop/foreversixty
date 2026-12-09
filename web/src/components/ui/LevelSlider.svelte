@@ -106,7 +106,7 @@
     border: 1px solid var(--color-line);
     border-radius: var(--radius-field);
     background: none;
-    color: var(--color-nav);
+    color: var(--color-strong);
   }
   .ui-lvl-step:not(:disabled):hover {
     color: var(--color-strong);

@@ -825,7 +825,7 @@
     top: 26px;
     bottom: 0;
     width: 1px;
-    background: var(--color-accent);
+    background: var(--color-here);
     pointer-events: none;
   }
   .time-chip {
@@ -838,7 +838,7 @@
     width: 52px;
     height: 20px;
     border-radius: var(--radius-icon);
-    background: var(--color-accent);
+    background: var(--color-here);
     color: var(--color-strong);
     font-size: 13px;
     font-weight: 700;

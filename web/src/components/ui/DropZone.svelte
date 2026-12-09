@@ -70,7 +70,7 @@
     line-height: 20px;
   }
   .ui-drop:hover:not([data-off]) {
-    border-color: var(--color-nav);
+    border-color: var(--color-strong);
   }
   .ui-drop[data-dragging='true'] {
     border-color: var(--color-gold);

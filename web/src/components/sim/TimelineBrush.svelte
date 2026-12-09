@@ -135,9 +135,9 @@
     position: absolute;
     top: 4px;
     bottom: 4px;
-    border: 1px solid var(--color-accent);
+    border: 1px solid var(--color-here);
     border-radius: 4px;
-    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    background: color-mix(in srgb, var(--color-here) 10%, transparent);
     cursor: grab;
     touch-action: none;
   }
@@ -171,11 +171,11 @@
     width: 6px;
     height: 20px;
     border-radius: 2px;
-    background: var(--color-accent);
+    background: var(--color-here);
   }
   @media (hover: hover) and (pointer: fine) {
     .grip:hover::after {
-      background: color-mix(in srgb, var(--color-accent) 80%, var(--color-strong));
+      background: color-mix(in srgb, var(--color-here) 80%, var(--color-strong));
     }
   }
   @media (pointer: coarse) {

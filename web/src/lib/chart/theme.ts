@@ -3,7 +3,8 @@
 // (the report's time series, the sim timeline and distribution, the character score and parse
 // charts) takes its ink from here, so the charts read as one system on the dark card. Faint white
 // gridlines and frame, half-strength white tick labels in the body face with tabular numerals, the
-// accent blue for the primary series and the selection, gold only for a highlight a player acts on.
+// here red (--color-here) for the primary series and the selection, gold only for a highlight a
+// player acts on.
 // Class, school, parse and outcome colours stay their own tokens.
 //
 // Every ink names a token and an alpha, never a hex: `inkCss` gives the CSS/SVG string (a
@@ -28,15 +29,15 @@ export const CHART_INK = {
   /** Tick labels and axis captions. */
   label: ink('--color-strong', 0.55),
   /** The primary series (one player's line, a distribution's bars), the selection and crosshair. */
-  accent: ink('--color-accent'),
+  accent: ink('--color-here'),
   /** The primary series' filled area under its line. */
-  accentArea: ink('--color-accent', 0.18),
+  accentArea: ink('--color-here', 0.18),
   /** A selected window or brushed range. */
-  selection: ink('--color-accent', 0.14),
+  selection: ink('--color-here', 0.14),
   /** Every second phase: a faint wash under the lines. */
-  band: ink('--color-accent', 0.06),
+  band: ink('--color-here', 0.06),
   /** A phase start's dashed line. */
-  phase: ink('--color-accent', 0.7),
+  phase: ink('--color-here', 0.7),
   /** A highlight a player acts on (a marked cast, the pull line): gold, sparingly. */
   highlight: ink('--color-gold'),
   /** A highlight's faint plot line. */

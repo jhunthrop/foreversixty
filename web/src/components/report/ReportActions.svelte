@@ -94,7 +94,7 @@
     font-size: 14px;
     font-weight: 600;
     text-align: left;
-    color: var(--color-nav);
+    color: var(--color-strong);
   }
   .report-action:hover,
   .report-action:focus-visible {
