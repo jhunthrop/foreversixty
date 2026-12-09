@@ -154,15 +154,89 @@ var ColorRarityRareText = color.NRGBA{R: 0x3D, G: 0x94, B: 0xF0, A: 0xFF}
 
 var ColorRarityEpicText = color.NRGBA{R: 0xB8, G: 0x66, B: 0xF5, A: 0xFF}
 
-var ColorTierS = color.NRGBA{R: 0xFF, G: 0x80, B: 0x00, A: 0xFF}
+// The canvas behind every screen (ledger.css --surface-canvas); the window and splash ground.
+var ColorLedgerSurfaceCanvas = color.NRGBA{R: 0x16, G: 0x11, B: 0x0D, A: 0xFF}
 
-var ColorTierA = color.NRGBA{R: 0xB8, G: 0x66, B: 0xF5, A: 0xFF}
+// The leather of the top bar, tab bar and drawer; the system bars.
+var ColorLedgerSurfaceChrome = color.NRGBA{R: 0x2A, G: 0x1E, B: 0x15, A: 0xFF}
 
-var ColorTierB = color.NRGBA{R: 0x3D, G: 0x94, B: 0xF0, A: 0xFF}
+// A plate's face.
+var ColorLedgerSurfacePanel = color.NRGBA{R: 0x24, G: 0x1A, B: 0x12, A: 0xFF}
 
-var ColorTierC = color.NRGBA{R: 0x1E, G: 0xFF, B: 0x00, A: 0xFF}
+// The ornate plate's lit face.
+var ColorLedgerSurfaceHero = color.NRGBA{R: 0x3A, G: 0x28, B: 0x17, A: 0xFF}
 
-var ColorTierD = color.NRGBA{R: 0x9D, G: 0x9D, B: 0x9D, A: 0xFF}
+var ColorLedgerSurfaceRaised = color.NRGBA{R: 0x2F, G: 0x21, B: 0x17, A: 0xFF}
+
+// Wells, fields and meter tracks.
+var ColorLedgerSurfaceInset = color.NRGBA{R: 0x15, G: 0x0E, B: 0x09, A: 0xFF}
+
+var ColorLedgerInk1 = color.NRGBA{R: 0xF2, G: 0xE6, B: 0xCF, A: 0xFF}
+
+var ColorLedgerInk2 = color.NRGBA{R: 0xBD, G: 0xAE, B: 0x96, A: 0xFF}
+
+var ColorLedgerInk3 = color.NRGBA{R: 0xA8, G: 0x95, B: 0x7A, A: 0xFF}
+
+// Tab and drawer glyphs at rest.
+var ColorLedgerInkIcon = color.NRGBA{R: 0xB8, G: 0x94, B: 0x5C, A: 0xFF}
+
+// Gilt: quiet links, bar tools, the selected state, the default embed and notification accent.
+var ColorLedgerMetalGilt = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0xFF}
+
+var ColorLedgerMetalGiltHi = color.NRGBA{R: 0xF3, G: 0xD9, B: 0x93, A: 0xFF}
+
+var ColorLedgerRuleGilt = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x52}
+
+var ColorLedgerRuleGiltSoft = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x29}
+
+var ColorLedgerRimPewterHi = color.NRGBA{R: 0xBD, G: 0xA0, B: 0x81, A: 0xFF}
+
+var ColorLedgerRimPewter = color.NRGBA{R: 0x8A, G: 0x6C, B: 0x52, A: 0xFF}
+
+var ColorLedgerRimPewterLo = color.NRGBA{R: 0x4B, G: 0x34, B: 0x23, A: 0xFF}
+
+// Badge counts and the unread dot.
+var ColorLedgerOxbloodHi = color.NRGBA{R: 0x8A, G: 0x24, B: 0x18, A: 0xFF}
+
+var ColorLedgerOxblood = color.NRGBA{R: 0x6C, G: 0x1F, B: 0x12, A: 0xFF}
+
+var ColorLedgerOxbloodLo = color.NRGBA{R: 0x5A, G: 0x16, B: 0x0B, A: 0xFF}
+
+var ColorLedgerOxbloodEdge = color.NRGBA{R: 0x2C, G: 0x05, B: 0x00, A: 0xFF}
+
+// Ink and glyph on the oxblood ribbon (the active tab).
+var ColorLedgerRibbonInk = color.NRGBA{R: 0xFB, G: 0xE3, B: 0xBD, A: 0xFF}
+
+var ColorLedgerBronzeHi = color.NRGBA{R: 0x8A, G: 0x56, B: 0x1D, A: 0xFF}
+
+var ColorLedgerBronzeLo = color.NRGBA{R: 0x62, G: 0x3A, B: 0x1A, A: 0xFF}
+
+// The neutral frame of a boss or zone icon, and the inset controls' edge.
+var ColorLedgerLineInset = color.NRGBA{R: 0x4A, G: 0x3D, B: 0x34, A: 0xFF}
+
+var ColorLedgerUp = color.NRGBA{R: 0x7F, G: 0xC8, B: 0x6A, A: 0xFF}
+
+var ColorLedgerDown = color.NRGBA{R: 0xEC, G: 0x6A, B: 0x55, A: 0xFF}
+
+// Amber: not answered, late, a missing flask (css --warn).
+var ColorLedgerWarn = color.NRGBA{R: 0xE0, G: 0xA5, B: 0x4A, A: 0xFF}
+
+var ColorLedgerDangerInk = color.NRGBA{R: 0xF0, G: 0x8A, B: 0x74, A: 0xFF}
+
+var ColorLedgerFocus = color.NRGBA{R: 0xF0, G: 0xCF, B: 0x73, A: 0xFF}
+
+// The viewer's own row and the current character in the drawer.
+var ColorLedgerOwnRow = color.NRGBA{R: 0x4A, G: 0x1D, B: 0x14, A: 0xFF}
+
+var ColorTierS = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0xFF}
+
+var ColorTierA = color.NRGBA{R: 0xC4, G: 0xC8, B: 0xCC, A: 0xFF}
+
+var ColorTierB = color.NRGBA{R: 0xC3, G: 0x8B, B: 0x55, A: 0xFF}
+
+var ColorTierC = color.NRGBA{R: 0x9A, G: 0x94, B: 0x8C, A: 0xFF}
+
+var ColorTierD = color.NRGBA{R: 0x8A, G: 0x7E, B: 0x72, A: 0xFF}
 
 // s: the earth ground under the painted tile (lib/ui/assets.ts).
 var ColorForeverGround = color.NRGBA{R: 0x67, G: 0x56, B: 0x3A, A: 0xFF}
@@ -576,13 +650,16 @@ const SpaceRowPadX = 16
 const SpaceRowPadY = 10
 
 // The flat system's radii (spec P1, 3.4): the one Plate and overlays; segments, selects, fields.
-const RadiusPlate = 10
+const RadiusPlate = 6
 
 const RadiusField = 6
 
 const RadiusPill = 3
 
 const RadiusControl = 4
+
+// The ornate plate's outer corner (ledger.css .plate.ornate).
+const RadiusOrnate = 7
 
 const RadiusWidget = 22
 

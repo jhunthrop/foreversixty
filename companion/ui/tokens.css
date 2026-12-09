@@ -89,8 +89,8 @@
   --color-rarity-rare-text: #3d94f0;
   --color-rarity-epic-text: #b866f5;
 
-  /* Tier list grades, the quality ladder: S legendary, A epic, B rare, C uncommon, D poor
-     (text-safe variants). */
+  /* Tier list grades are metals on every surface (dark ledger): S antique gilt, A pewter, B bronze,
+     C umber, D iron. Quality colours stay for items only. */
   --color-tier-s: #d8b25a;
   --color-tier-a: #c4c8cc;
   --color-tier-b: #c38b55;

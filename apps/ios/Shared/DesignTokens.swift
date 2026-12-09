@@ -120,11 +120,54 @@ public enum FSColor {
     public static let rarityLegendary = Color(tokenHex: 0xFF8000)
     public static let rarityRareText = Color(tokenHex: 0x3D94F0)
     public static let rarityEpicText = Color(tokenHex: 0xB866F5)
-    public static let tierS = Color(tokenHex: 0xFF8000)
-    public static let tierA = Color(tokenHex: 0xB866F5)
-    public static let tierB = Color(tokenHex: 0x3D94F0)
-    public static let tierC = Color(tokenHex: 0x1EFF00)
-    public static let tierD = Color(tokenHex: 0x9D9D9D)
+    /// The canvas behind every screen (ledger.css --surface-canvas); the window and splash ground.
+    public static let ledgerSurfaceCanvas = Color(tokenHex: 0x16110D)
+    /// The leather of the top bar, tab bar and drawer; the system bars.
+    public static let ledgerSurfaceChrome = Color(tokenHex: 0x2A1E15)
+    /// A plate's face.
+    public static let ledgerSurfacePanel = Color(tokenHex: 0x241A12)
+    /// The ornate plate's lit face.
+    public static let ledgerSurfaceHero = Color(tokenHex: 0x3A2817)
+    public static let ledgerSurfaceRaised = Color(tokenHex: 0x2F2117)
+    /// Wells, fields and meter tracks.
+    public static let ledgerSurfaceInset = Color(tokenHex: 0x150E09)
+    public static let ledgerInk1 = Color(tokenHex: 0xF2E6CF)
+    public static let ledgerInk2 = Color(tokenHex: 0xBDAE96)
+    public static let ledgerInk3 = Color(tokenHex: 0xA8957A)
+    /// Tab and drawer glyphs at rest.
+    public static let ledgerInkIcon = Color(tokenHex: 0xB8945C)
+    /// Gilt: quiet links, bar tools, the selected state, the default embed and notification accent.
+    public static let ledgerMetalGilt = Color(tokenHex: 0xD8B25A)
+    public static let ledgerMetalGiltHi = Color(tokenHex: 0xF3D993)
+    public static let ledgerRuleGilt = Color(tokenHex: 0xD8B25A, opacity: 0.32)
+    public static let ledgerRuleGiltSoft = Color(tokenHex: 0xD8B25A, opacity: 0.16)
+    public static let ledgerRimPewterHi = Color(tokenHex: 0xBDA081)
+    public static let ledgerRimPewter = Color(tokenHex: 0x8A6C52)
+    public static let ledgerRimPewterLo = Color(tokenHex: 0x4B3423)
+    /// Badge counts and the unread dot.
+    public static let ledgerOxbloodHi = Color(tokenHex: 0x8A2418)
+    public static let ledgerOxblood = Color(tokenHex: 0x6C1F12)
+    public static let ledgerOxbloodLo = Color(tokenHex: 0x5A160B)
+    public static let ledgerOxbloodEdge = Color(tokenHex: 0x2C0500)
+    /// Ink and glyph on the oxblood ribbon (the active tab).
+    public static let ledgerRibbonInk = Color(tokenHex: 0xFBE3BD)
+    public static let ledgerBronzeHi = Color(tokenHex: 0x8A561D)
+    public static let ledgerBronzeLo = Color(tokenHex: 0x623A1A)
+    /// The neutral frame of a boss or zone icon, and the inset controls' edge.
+    public static let ledgerLineInset = Color(tokenHex: 0x4A3D34)
+    public static let ledgerUp = Color(tokenHex: 0x7FC86A)
+    public static let ledgerDown = Color(tokenHex: 0xEC6A55)
+    /// Amber: not answered, late, a missing flask (css --warn).
+    public static let ledgerWarn = Color(tokenHex: 0xE0A54A)
+    public static let ledgerDangerInk = Color(tokenHex: 0xF08A74)
+    public static let ledgerFocus = Color(tokenHex: 0xF0CF73)
+    /// The viewer's own row and the current character in the drawer.
+    public static let ledgerOwnRow = Color(tokenHex: 0x4A1D14)
+    public static let tierS = Color(tokenHex: 0xD8B25A)
+    public static let tierA = Color(tokenHex: 0xC4C8CC)
+    public static let tierB = Color(tokenHex: 0xC38B55)
+    public static let tierC = Color(tokenHex: 0x9A948C)
+    public static let tierD = Color(tokenHex: 0x8A7E72)
     /// s: the earth ground under the painted tile (lib/ui/assets.ts).
     public static let ground = Color(tokenHex: 0x67563A)
     /// Muted ink on the earth ground, AA on its lightest 200 px window (white at .5 there is
@@ -313,6 +356,13 @@ public enum FSSize {
     /// on a phone; the web's book redesign 2026-12-08 dropped the band). The apps' tab roots draw
     /// it under the bars (iOS BandPage, Android FlowBandPage).
     public static let bandFade: CGFloat = 64
+    /// The ledger button's cut corner.
+    public static let chamfer: CGFloat = 6
+    /// The gilt filigree corner of an ornate plate: 38 on a phone, 44 on a sheet (the Discord
+    /// cards).
+    public static let giltCorner: CGFloat = 38
+    /// The leather grain tile's edge (web/public/art/book/leather.webp).
+    public static let leatherTile: CGFloat = 384
     public static let segment: CGFloat = 44
     /// A spell icon beside a name in a line of text (the Covered line).
     public static let icon20: CGFloat = 20
@@ -337,10 +387,12 @@ public enum FSTarget {
 public enum FSRadius {
     /// The flat system's radii (spec P1, 3.4): the one Plate and overlays; segments, selects,
     /// fields.
-    public static let plate: CGFloat = 10
+    public static let plate: CGFloat = 6
     public static let field: CGFloat = 6
     public static let pill: CGFloat = 3
     public static let control: CGFloat = 4
+    /// The ornate plate's outer corner (ledger.css .plate.ornate).
+    public static let ornate: CGFloat = 7
     public static let widget: CGFloat = 22
     public static let sheet: CGFloat = 12
     public static let legacyPanel: CGFloat = 10
@@ -356,6 +408,12 @@ public enum FSStroke {
 }
 
 public enum FSElevation {
+    /// A plain plate's drop (ledger.css .plate).
+    public static let plate = FSShadow(color: Color(tokenHex: 0x000000, opacity: 0.35), x: 0, y: 12, blur: 26, spread: 0)
+    /// The ornate plate's deeper drop.
+    public static let plateOrnate = FSShadow(color: Color(tokenHex: 0x000000, opacity: 0.5), x: 0, y: 14, blur: 34, spread: 0)
+    /// A ledger button's contact shadow.
+    public static let button = FSShadow(color: Color(tokenHex: 0x000000, opacity: 0.5), x: 0, y: 3, blur: 3, spread: 0)
     /// Overlays and tooltips. Native sheets use the platform's own scrim and no extra shadow.
     public static let overlay = FSShadow(color: Color(tokenHex: 0x000000, opacity: 0.6), x: 0, y: 12, blur: 32, spread: 0)
 }
@@ -363,6 +421,125 @@ public enum FSElevation {
 /// Opacity ramps a surface masks its art with: stops of black at an alpha, positions from the top
 /// (0) to the foot (1).
 public enum FSGradient {
+    /// The primary button's enamel face, top to foot.
+    public static let oxbloodEnamel: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x872318, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x772016, opacity: 1), location: 0.45),
+        Gradient.Stop(color: Color(tokenHex: 0x621A0E, opacity: 1), location: 0.75),
+        Gradient.Stop(color: Color(tokenHex: 0x4E1208, opacity: 1), location: 1),
+    ]
+    /// The active tab's oxblood ribbon, across its width.
+    public static let ribbon: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x5E160B, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x8A2616, opacity: 1), location: 0.06),
+        Gradient.Stop(color: Color(tokenHex: 0xB13A24, opacity: 1), location: 0.3),
+        Gradient.Stop(color: Color(tokenHex: 0xA8321F, opacity: 1), location: 0.55),
+        Gradient.Stop(color: Color(tokenHex: 0x962B1A, opacity: 1), location: 0.8),
+        Gradient.Stop(color: Color(tokenHex: 0x56140A, opacity: 1), location: 1),
+    ]
+    /// Android's active indicator in the same enamel, top to foot.
+    public static let ribbonPill: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xB13A24, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x962B1A, opacity: 1), location: 0.6),
+        Gradient.Stop(color: Color(tokenHex: 0x7E2214, opacity: 1), location: 1),
+    ]
+    /// The secondary button's bronze face.
+    public static let bronzeFace: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x8A581D, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x74461B, opacity: 1), location: 0.45),
+        Gradient.Stop(color: Color(tokenHex: 0x603A17, opacity: 1), location: 0.75),
+        Gradient.Stop(color: Color(tokenHex: 0x4D2D12, opacity: 1), location: 1),
+    ]
+    /// A button's chamfered pewter frame.
+    public static let pewterRim: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xC4A884, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x8E7058, opacity: 1), location: 0.3),
+        Gradient.Stop(color: Color(tokenHex: 0x725843, opacity: 1), location: 0.6),
+        Gradient.Stop(color: Color(tokenHex: 0x533C2B, opacity: 1), location: 0.85),
+        Gradient.Stop(color: Color(tokenHex: 0x38261A, opacity: 1), location: 1),
+    ]
+    /// The ornate plate's pewter border.
+    public static let ornateRim: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xA28B6C, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x78624A, opacity: 1), location: 0.35),
+        Gradient.Stop(color: Color(tokenHex: 0x523F2D, opacity: 1), location: 0.65),
+        Gradient.Stop(color: Color(tokenHex: 0x8A7459, opacity: 1), location: 1),
+    ]
+    /// The leather top bar's light from the top.
+    public static let bar: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x382819, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x2F2218, opacity: 1), location: 0.55),
+        Gradient.Stop(color: Color(tokenHex: 0x2A1E15, opacity: 1), location: 1),
+    ]
+    /// An item socket's bronze frame.
+    public static let socket: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xC6A986, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0xA47B5D, opacity: 1), location: 0.3),
+        Gradient.Stop(color: Color(tokenHex: 0x7E624A, opacity: 1), location: 0.62),
+        Gradient.Stop(color: Color(tokenHex: 0x4B3423, opacity: 1), location: 1),
+    ]
+    /// The S tier plate.
+    public static let metalS: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xC39A4C, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0xA87A35, opacity: 1), location: 0.45),
+        Gradient.Stop(color: Color(tokenHex: 0x9E702E, opacity: 1), location: 0.75),
+        Gradient.Stop(color: Color(tokenHex: 0xB08440, opacity: 1), location: 1),
+    ]
+    /// The A tier plate.
+    public static let metalA: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x9C8E7C, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x857766, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x6F6252, opacity: 1), location: 1),
+    ]
+    /// The B tier plate.
+    public static let metalB: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x6F4E2F, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x5D4128, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x4F3721, opacity: 1), location: 1),
+    ]
+    /// The C tier plate.
+    public static let metalC: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x4F3F32, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x43352A, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x392D24, opacity: 1), location: 1),
+    ]
+    /// The D tier plate.
+    public static let metalD: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x3D322A, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x332A23, opacity: 1), location: 1),
+    ]
+    /// The S emblem's boss, corner to corner.
+    public static let bossS: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xF2CF80, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0xB98A3E, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x8E6427, opacity: 1), location: 1),
+    ]
+    public static let bossA: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xD6C8B2, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x9A8B78, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x6C5E4F, opacity: 1), location: 1),
+    ]
+    public static let bossB: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xB88D5C, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x7A5634, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x4A321D, opacity: 1), location: 1),
+    ]
+    public static let bossC: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x8C7660, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x5E4C3C, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x3A2D23, opacity: 1), location: 1),
+    ]
+    public static let bossD: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0x6E5F50, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0x4A3D32, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0x2E251E, opacity: 1), location: 1),
+    ]
+    /// A meter's gilt fill.
+    public static let meterGilt: [Gradient.Stop] = [
+        Gradient.Stop(color: Color(tokenHex: 0xF0D48A, opacity: 1), location: 0),
+        Gradient.Stop(color: Color(tokenHex: 0xD8B25A, opacity: 1), location: 0.5),
+        Gradient.Stop(color: Color(tokenHex: 0xB58A3C, opacity: 1), location: 1),
+    ]
     /// The band's fade into the ground over size.bandFade: an eased ramp, since a straight one
     /// shows its start as a line (the apps' band pages).
     public static let bandFade: [Gradient.Stop] = [

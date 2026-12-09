@@ -98,12 +98,57 @@ local Tokens = {
 			rareText = "3d94f0",
 			epicText = "b866f5",
 		},
+		ledger = {
+			--- The canvas behind every screen (ledger.css --surface-canvas); the window and splash ground.
+			surfaceCanvas = "16110d",
+			--- The leather of the top bar, tab bar and drawer; the system bars.
+			surfaceChrome = "2a1e15",
+			--- A plate's face.
+			surfacePanel = "241a12",
+			--- The ornate plate's lit face.
+			surfaceHero = "3a2817",
+			surfaceRaised = "2f2117",
+			--- Wells, fields and meter tracks.
+			surfaceInset = "150e09",
+			ink1 = "f2e6cf",
+			ink2 = "bdae96",
+			ink3 = "a8957a",
+			--- Tab and drawer glyphs at rest.
+			inkIcon = "b8945c",
+			--- Gilt: quiet links, bar tools, the selected state, the default embed and notification accent.
+			metalGilt = "d8b25a",
+			metalGiltHi = "f3d993",
+			ruleGilt = "d8b25a",
+			ruleGiltSoft = "d8b25a",
+			rimPewterHi = "bda081",
+			rimPewter = "8a6c52",
+			rimPewterLo = "4b3423",
+			--- Badge counts and the unread dot.
+			oxbloodHi = "8a2418",
+			oxblood = "6c1f12",
+			oxbloodLo = "5a160b",
+			oxbloodEdge = "2c0500",
+			--- Ink and glyph on the oxblood ribbon (the active tab).
+			ribbonInk = "fbe3bd",
+			bronzeHi = "8a561d",
+			bronzeLo = "623a1a",
+			--- The neutral frame of a boss or zone icon, and the inset controls' edge.
+			lineInset = "4a3d34",
+			up = "7fc86a",
+			down = "ec6a55",
+			--- Amber: not answered, late, a missing flask (css --warn).
+			warn = "e0a54a",
+			dangerInk = "f08a74",
+			focus = "f0cf73",
+			--- The viewer's own row and the current character in the drawer.
+			ownRow = "4a1d14",
+		},
 		tier = {
-			S = "ff8000",
-			A = "b866f5",
-			B = "3d94f0",
-			C = "1eff00",
-			D = "9d9d9d",
+			S = "d8b25a",
+			A = "c4c8cc",
+			B = "c38b55",
+			C = "9a948c",
+			D = "8a7e72",
 		},
 		forever = {
 			--- s: the earth ground under the painted tile (lib/ui/assets.ts).
@@ -361,6 +406,12 @@ local Tokens = {
 		--- a phone; the web's book redesign 2026-12-08 dropped the band). The apps' tab roots draw it
 		--- under the bars (iOS BandPage, Android FlowBandPage).
 		bandFade = 120,
+		--- The ledger button's cut corner.
+		chamfer = 6,
+		--- The gilt filigree corner of an ornate plate: 38 on a phone, 44 on a sheet (the Discord cards).
+		giltCorner = 44,
+		--- The leather grain tile's edge (web/public/art/book/leather.webp).
+		leatherTile = 384,
 		segment = 40,
 		icon = {
 			--- A spell icon beside a name in a line of text (the Covered line).
@@ -382,10 +433,12 @@ local Tokens = {
 	},
 	radius = {
 		--- The flat system's radii (spec P1, 3.4): the one Plate and overlays; segments, selects, fields.
-		plate = 10,
+		plate = 6,
 		field = 6,
 		pill = 3,
 		control = 4,
+		--- The ornate plate's outer corner (ledger.css .plate.ornate).
+		ornate = 7,
 		widget = 22,
 		sheet = 12,
 		legacy = {
@@ -408,6 +461,10 @@ local Tokens = {
 		},
 		legacy = {
 			lineCard = 0.55,
+		},
+		ledger = {
+			ruleGilt = 0.32,
+			ruleGiltSoft = 0.16,
 		},
 		forever = {
 			panelEdge = 0.55,
