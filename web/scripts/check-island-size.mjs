@@ -199,7 +199,11 @@ const PAGE_ISLAND_BUDGETS = [
   // doll readout, What to stack and Where to go read 90,651 alone; merged with the tier list and
   // Home lanes (the spec crest path, the control bar's tablet-only group, the shared primitives)
   // and the hover-owning ItemIcon it measures 91,100 on the fixture build. ~0.5% slack.
-  { component: 'BisSpecPage', limitBytes: 20 * 1024, closureLimitBytes: 91600 },
+  // Closure 91,600 -> 94,200, dark ledger home-bis (2026-12-09): the gilt frame's centre keeps the
+  // client tooltip (owner ruling 2026-11-11) beside the ledger head (PageHeader, the spec crest),
+  // the centre's two figures (Figure) and the shared average item level (lib/gear/paperdoll);
+  // measured 93,669 on the fixture build. ~0.5% slack.
+  { component: 'BisSpecPage', limitBytes: 20 * 1024, closureLimitBytes: 94200 },
   // The shared dropdown's lazy chunk (design/specs/2026-10-30-controls-charts.md §A11.2):
   // lib/ui/listbox.ts with its list renderer, the popover core and Floating UI, loaded after
   // first paint on a fine pointer only. The spec asked for 9 KB; it measures 10,221 bytes

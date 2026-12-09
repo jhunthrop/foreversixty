@@ -3,7 +3,7 @@
 // the medallion holds the character's Battle.net head render, the centre stands the full render
 // behind the tooltip with the name and "As last logged out" above it, and the slot's lines and
 // Open in the sim go in the bar under the frame. A render that fails falls back: the medallion
-// to the seal, the centre to no model, never a broken image. Stub images only, never Blizzard's.
+// to the spec's crest, the centre to no model, never a broken image. Stub images only, never Blizzard's.
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/test';
 import { openBis, routeCompareFile } from './support/bis-page';
@@ -49,20 +49,20 @@ test.describe('signed in, on the frame', () => {
     await expect(page.getByTestId('bis-after').getByTestId('bis-sim-link')).toBeVisible();
   });
 
-  test('a render that fails leaves the seal and no model, never a broken image', async ({ page }) => {
+  test('a render that fails leaves the crest and no model, never a broken image', async ({ page }) => {
     await page.route(`**${AVATAR}`, (route) => route.fulfill({ status: 403, body: '' }));
     await page.route(`**${RENDER}`, (route) => route.fulfill({ status: 404, body: '' }));
     await signIn(page);
     await openBis(page, '/bis/hunter/beast-mastery');
-    await expect(medallion(page)).toHaveAttribute('src', /seal/);
+    await expect(medallion(page)).toHaveAttribute('src', /\/specs\/hunter-beast-mastery\./);
     await expect(centre(page).locator('img.pdf-model')).toHaveCount(0);
   });
 });
 
-test('signed out, the medallion is the seal and the centre has no model', async ({ page, isMobile }) => {
+test('signed out, the medallion is the crest and the centre has no model', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the frame shows from 423 px');
   await openBis(page, '/bis/hunter/beast-mastery');
-  await expect(medallion(page)).toHaveAttribute('src', /seal/);
+  await expect(medallion(page)).toHaveAttribute('src', /\/specs\/hunter-beast-mastery\./);
   await expect(centre(page).locator('img.pdf-model')).toHaveCount(0);
   await expect(centre(page).getByTestId('bis-sim-link')).toBeVisible();
 });

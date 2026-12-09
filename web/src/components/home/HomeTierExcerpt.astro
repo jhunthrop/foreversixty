@@ -1,7 +1,8 @@
 ---
 // web/src/components/home/HomeTierExcerpt.astro
-// The tier list excerpt on Home (book spec 4.1 item 3 and signed out (c)): "Tier list" with the
-// faction label and "damage, level 60", "All N specs ›", the top five rows in the tier list's own
+// The tier list excerpt on Home (book spec 4.1 item 3 and signed out (c)), the tier list's RankTable
+// (dark ledger spec, layer 2): the PlateBand with "Tier list", the faction label and "damage, level
+// 60" and "All N specs" at its right, the column heads, then the top five rows in the tier list's own
 // rank rows, and the player's row under them with a "…" separator when it is further down. Both
 // factions and every row are in the HTML; the character's faction shows (global.css), the rows
 // past five stay hidden until lib/ui/rank-mark.ts marks one as the player's.
@@ -14,7 +15,9 @@ import type { TierRow } from '../../lib/tiers/tier-list';
 import { ROLE_PATHS } from '../../lib/tiers/tier-copy';
 import { TIER_FACTION_ORDER, hrefWithFaction } from '../../lib/tiers/tier-controls';
 import { excerptCopy } from '../../lib/home/excerpt-copy';
-import { LINK } from '../../lib/ui/primitives';
+import { button } from '../../lib/ui/button';
+import { tiersCopy } from '../../lib/tiers/tier-copy';
+import type { RankHead } from '../../lib/ui/rank-list';
 
 interface Props {
   lists: Record<Faction, readonly TierRow[]>;
@@ -24,9 +27,14 @@ interface Props {
 }
 
 const { lists, testid, tenWide = false } = Astro.props;
+// The tier list's own damage heads: the figures and the gap align to the end.
+const heads: RankHead[] = tiersCopy.heads.dps.map((label, index, all) => ({
+  label,
+  align: index > 3 && index < all.length - 1 ? 'end' : 'start',
+}));
 ---
 
-<Plate flush={false} testid={testid}>
+<Plate testid={testid}>
   {TIER_FACTION_ORDER.map((faction) => {
     const rows = lists[faction];
     return (
@@ -35,7 +43,7 @@ const { lists, testid, tenWide = false } = Astro.props;
         data-home-faction-panel={faction}
         aria-labelledby={`${testid}-${faction}`}
       >
-        <header class="home-excerpt-head">
+        <header class="ui-plate-band home-excerpt-head">
           <h2 class="home-excerpt-title" id={`${testid}-${faction}`}>
             {excerptCopy.title}
           </h2>
@@ -43,8 +51,8 @@ const { lists, testid, tenWide = false } = Astro.props;
             <FactionLabel faction={faction} size={18} />
             <span>{excerptCopy.meta}</span>
           </span>
-          <a class={`${LINK} home-excerpt-all`} href={hrefWithFaction(ROLE_PATHS.dps, faction)}>
-            {excerptCopy.all(rows.length)} ›
+          <a class={`${button('secondary', 'sm')} home-excerpt-all`} href={hrefWithFaction(ROLE_PATHS.dps, faction)}>
+            {excerptCopy.all(rows.length)}
           </a>
         </header>
         {rows.length === 0 ? (
@@ -54,10 +62,7 @@ const { lists, testid, tenWide = false } = Astro.props;
             class:list={['home-excerpt-rows', { 'home-excerpt-rows--ten': tenWide }]}
             data-testid={`${testid}-rows`}
           >
-            <p class="home-excerpt-unit" aria-hidden="true">
-              {excerptCopy.unit}
-            </p>
-            <RankList compact phoneFigures={1} label={excerptCopy.listLabel(faction)}>
+            <RankList heads={heads} compact phoneFigures={1} label={excerptCopy.listLabel(faction)}>
               {rows.map((row) => (
                 <TierRankRow row={row} rows={rows} />
               ))}
@@ -71,16 +76,15 @@ const { lists, testid, tenWide = false } = Astro.props;
 
 <style>
   .home-excerpt-head {
-    display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    justify-content: flex-start;
     gap: 6px 14px;
-    margin-bottom: 8px;
+    padding-block: 8px;
   }
   .home-excerpt-title {
     margin: 0;
-    font: 400 22px/28px var(--font-title);
-    color: var(--color-text);
+    font: 400 20px/26px var(--font-title);
+    color: var(--color-cream);
   }
   .home-excerpt-meta {
     display: inline-flex;
@@ -92,19 +96,10 @@ const { lists, testid, tenWide = false } = Astro.props;
   }
   .home-excerpt-all {
     margin-left: auto;
-    font-size: 14px;
-    line-height: 20px;
-  }
-  /* The figures' unit and the gap's, over the two right-hand columns. */
-  .home-excerpt-unit {
-    margin: 0 0 2px;
-    padding-right: 16px;
-    text-align: right;
-    font: 400 12px/16px var(--font-body);
-    color: var(--color-muted);
   }
   .home-excerpt-empty {
     margin: 0;
+    padding: 16px;
     font-size: 15px;
     line-height: 22px;
     color: var(--color-muted);

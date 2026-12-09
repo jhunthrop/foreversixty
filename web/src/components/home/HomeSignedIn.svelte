@@ -303,7 +303,7 @@
   }
   @media (min-width: 1440px) {
     .home-gap-skeleton {
-      height: 46px;
+      height: 58px;
     }
     .home-gap-row {
       grid-template-areas: 'count figures items list';

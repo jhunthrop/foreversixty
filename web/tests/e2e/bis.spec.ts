@@ -159,9 +159,9 @@ test.describe('the controls at 390', () => {
     await expect(page.getByTestId('control-band-60')).toHaveAttribute('aria-checked', 'true');
   });
 
-  test('show the list form with the sim link inside the page', async ({ page }) => {
+  test('show the compact frame, its list and the sim link inside the page', async ({ page }) => {
     await openBis(page, '/bis/warrior/fury');
-    await expect(page.locator('.pdf-frame')).toBeHidden();
+    await expect(page.locator('.pdf-frame')).toBeVisible();
     await expect(page.locator('[data-testid^="paperdoll-list-slot-"]').first()).toBeVisible();
     const link = page.locator('[data-testid="bis-sim-link"]:visible');
     await expect(link).toHaveCount(1);
@@ -185,7 +185,7 @@ const FURY = '/bis/warrior/fury?band=60';
 const centre = (page: Page) => page.locator('[data-region="paperdoll-centre"]');
 
 test.describe('the well and the frame at 1440', () => {
-  test.skip(({ isMobile }) => isMobile, 'the frame shows from 423 px; a phone has the list form');
+  test.skip(({ isMobile }) => isMobile, 'a mouse on the named frame');
   test.use({ viewport: { width: 1440, height: 1000 } });
 
   test('the well is never empty', async ({ page }) => {
@@ -193,7 +193,7 @@ test.describe('the well and the frame at 1440', () => {
     await expect(centre(page).getByTestId('item-tooltip')).toBeVisible();
     // The runners-up stand under the frame, whole: no name or source is cut (wow-player r2).
     const alternatives = page.getByTestId('bis-alternatives');
-    await expect(alternatives.getByRole('heading', { name: 'Alternatives' })).toBeVisible();
+    await expect(alternatives).toContainText('Next best, with the DPS each loses');
     const rows = alternatives.locator('li');
     expect(await rows.count()).toBeGreaterThan(0);
     expect(await rows.count()).toBeLessThanOrEqual(3);
@@ -233,8 +233,8 @@ test.describe('the well and the frame at 1440', () => {
     for (const slot of ['shirt', 'tabard']) {
       const empty = page.getByTestId(`paperdoll-frame-empty-${slot}`);
       await expect(empty).toBeVisible();
-      const glyph = await empty.evaluate((el) => {
-        const after = getComputedStyle(el, '::after');
+      const glyph = await empty.locator('.pdf-glyph').evaluate((el) => {
+        const after = getComputedStyle(el, '::before');
         return {
           opacity: after.opacity,
           mask: after.maskImage || after.getPropertyValue('-webkit-mask-image'),
@@ -245,9 +245,8 @@ test.describe('the well and the frame at 1440', () => {
     }
   });
 
-  // The approved mock (f-lit-bis-1440) sets the choices on one row and the race and All sources
-  // on the next; at 1440 the spec tabs, bands, faction and gear fill the first row on their own.
-  test('control bar sets the choices on one row at 1440', async ({ page }) => {
+  // Mock 06-paperdoll sets spec, level and faction on one row, then gear, race and All sources.
+  test('control bar sets the choices in two rows at 1440', async ({ page }) => {
     await openBis(page, FURY);
     const bar = page.getByTestId('bis-controls');
     const topOf = (selector: string) =>
@@ -260,7 +259,10 @@ test.describe('the well and the frame at 1440', () => {
         );
     const choices = await topOf('.ui-cbar-group > [role="radiogroup"]');
     expect(choices.length).toBe(4);
-    expect(Math.max(...choices) - Math.min(...choices)).toBeLessThanOrEqual(2);
+    const firstRow = choices.slice(0, 3);
+    expect(Math.max(...firstRow) - Math.min(...firstRow)).toBeLessThanOrEqual(2);
+    // Gear starts the second row, under the first.
+    expect(choices[3]!).toBeGreaterThan(Math.max(...firstRow) + 20);
     const race = (await page.getByTestId('control-caption-race').boundingBox())!;
     const sources = (await page.getByTestId('bis-sources-button').boundingBox())!;
     expect(Math.abs(race.y + race.height / 2 - (sources.y + sources.height / 2))).toBeLessThanOrEqual(2);
@@ -279,7 +281,8 @@ test.describe('the list form at 390', () => {
     const boxes = await rows.evaluateAll((all) =>
       all.map((el) => el.getBoundingClientRect().toJSON() as DOMRect),
     );
-    expect(new Set(boxes.map((box) => Math.round(box.left))).size).toBe(2);
+    // One slot to a row under the compact frame (mock 02c-phone-bis).
+    expect(new Set(boxes.map((box) => Math.round(box.left))).size).toBe(1);
     for (const box of boxes) expect(box.height).toBeGreaterThanOrEqual(44);
     const hands = page.getByTestId('paperdoll-list-slot-hands');
     await hands.tap();

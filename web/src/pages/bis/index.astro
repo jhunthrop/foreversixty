@@ -15,6 +15,8 @@ import { catalogueIconUrl } from '../../lib/ui/assets';
 import BisLandingAnswer from '../../components/bis/BisLandingAnswer.astro';
 import ControlBar from '../../components/ui/ControlBar.astro';
 import Page from '../../components/ui/Page.svelte';
+import ArtBleed from '../../components/ui/ArtBleed.astro';
+import { LANDSCAPE_ART } from '../../lib/ui/hero-art';
 import PageHeader from '../../components/ui/PageHeader.svelte';
 import activeBuild from '../../data/active-build.json';
 import { landingCopy } from '../../lib/bis/landing-copy';
@@ -46,6 +48,7 @@ const pickerGroups = pickerClasses({
 
 <Base title={searchCopy.bisIndex.title} description={searchCopy.bisIndex.description} path="/bis">
   <main id="main" tabindex="-1" class="bis-landing" data-testid="bis-landing">
+    <ArtBleed art={LANDSCAPE_ART} />
     <Page layout="ledger">
       <PageHeader slot="header" title={landingCopy.title} tone="strong">
         <Fragment slot="meta">

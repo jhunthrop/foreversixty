@@ -17,7 +17,7 @@ const option = (page: Page, preset: 'raid' | 'bare') => page.getByTestId(`contro
 const open = (page: Page, url = HEALER_PAGE): Promise<void> => openBis(page, url);
 
 async function expectHealerCells(page: Page): Promise<void> {
-  await expect(figure(page)).toHaveText(/^\d+\.\d HPS$/);
+  await expect(figure(page)).toHaveText(/^Set HPS [\d,]+\.\d ±\d+\.\dItem level \d+\.\d average$/);
   await expect(set(page).getByTestId('bis-healer-overheal')).toHaveText(/^\d+%$/);
   await expect(set(page).getByTestId('bis-healer-mana')).toHaveText(MANA_VALUE);
   await expect(set(page).getByTestId('bis-healer-hpm')).toHaveText(/\d+\.\d/);

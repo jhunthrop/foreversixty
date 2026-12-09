@@ -17,92 +17,100 @@ import { weekCopy, type WeekView } from '../../lib/home/week-view';
 interface Props {
   views: Record<Faction, WeekView>;
   build: string;
+  /** The panel's test id and its headings' id prefix: Home draws it signed in and signed out. */
+  testid?: string;
 }
 
-const { views, build } = Astro.props;
+const { views, build, testid = 'home-week' } = Astro.props;
 const CREST_PX = 28;
 ---
 
-<Plate flush={false} testid="home-week">
+<Plate testid={testid}>
   {TIER_FACTION_ORDER.map((faction) => {
     const view = views[faction];
     return (
-      <section class="home-week" data-home-faction-panel={faction} aria-labelledby={`home-week-${faction}`}>
-        <header class="home-week-head">
-          <h2 class="home-week-title" id={`home-week-${faction}`}>
+      <section class="home-week" data-home-faction-panel={faction} aria-labelledby={`${testid}-${faction}`}>
+        <header class="ui-plate-band home-week-head">
+          <h2 class="home-week-title" id={`${testid}-${faction}`}>
             {weekCopy.title}
           </h2>
           <p class="home-week-since">{view.since}</p>
         </header>
-        <h3 class="home-week-sub home-week-sub--figures">
-          {weekCopy.moves}
-          <span class="home-week-unit">{weekCopy.unit}</span>
-        </h3>
-        {view.moves.length === 0 ? (
-          <p class="home-week-empty">{weekCopy.noMoves}</p>
-        ) : (
-          <Ruled edge="bottom">
-            {view.moves.map((move) => (
-              <div class="home-week-move" data-testid="home-week-move">
-                <Crest cls={move.classSlug} spec={move.specSlug} size={CREST_PX} />
-                <a
-                  class="home-week-name"
-                  href={`/bis/${move.classSlug}/${move.specSlug}`}
-                  style={`color: var(--color-class-${move.classSlug})`}
-                >
-                  {move.name}
-                </a>
-                <span class="home-week-arrow" data-direction={move.direction} title={move.title}>
-                  <span aria-hidden="true">
-                    <span class="home-week-glyph">{move.arrow}</span> {move.places}
+        <div class="home-week-body">
+          <h3 class="home-week-sub home-week-sub--figures">
+            {weekCopy.moves}
+            <span class="home-week-unit">{weekCopy.unit}</span>
+          </h3>
+          {view.moves.length === 0 ? (
+            <p class="home-week-empty">{weekCopy.noMoves}</p>
+          ) : (
+            <Ruled edge="bottom">
+              {view.moves.map((move) => (
+                <div class="home-week-move" data-testid="home-week-move">
+                  <Crest cls={move.classSlug} spec={move.specSlug} size={CREST_PX} />
+                  <a
+                    class="home-week-name"
+                    href={`/bis/${move.classSlug}/${move.specSlug}`}
+                    style={`color: var(--color-class-${move.classSlug})`}
+                  >
+                    {move.name}
+                  </a>
+                  <span class="home-week-arrow" data-direction={move.direction} title={move.title}>
+                    <span aria-hidden="true">
+                      <span class="home-week-glyph">{move.arrow}</span> {move.places}
+                    </span>
+                    <span class="sr-only">{move.title}</span>
                   </span>
-                  <span class="sr-only">{move.title}</span>
-                </span>
-                <span class="home-week-value">{move.value}</span>
-              </div>
-            ))}
-          </Ruled>
-        )}
-        <h3 class="home-week-sub">
-          {weekCopy.picks}
-          {view.pickCount > 0 && <span class="home-week-count">{weekCopy.picksCount(view.pickCount)}</span>}
-        </h3>
-        {view.picks.length === 0 ? (
-          <p class="home-week-empty">{weekCopy.noPicks}</p>
-        ) : (
-          <div class="home-week-picks">
-            {view.picks.map((pick) => (
-              <ItemRow
-                item={{ id: pick.itemId, name: pick.itemName, quality: pick.quality, icon: pick.icon }}
-                {build}
-                iconSize={32}
-                source={pick.specLine}
-                testid="home-week-pick"
-              >
-                <span slot="detail" class="home-week-source">
-                  {pick.source}
-                </span>
-              </ItemRow>
-            ))}
-          </div>
-        )}
+                  <span class="home-week-value">{move.value}</span>
+                </div>
+              ))}
+            </Ruled>
+          )}
+          <h3 class="home-week-sub">
+            {weekCopy.picks}
+            {view.pickCount > 0 && <span class="home-week-count">{weekCopy.picksCount(view.pickCount)}</span>}
+          </h3>
+          {view.picks.length === 0 ? (
+            <p class="home-week-empty">{weekCopy.noPicks}</p>
+          ) : (
+            <div class="home-week-picks">
+              {view.picks.map((pick) => (
+                <ItemRow
+                  item={{ id: pick.itemId, name: pick.itemName, quality: pick.quality, icon: pick.icon }}
+                  {build}
+                  iconSize={32}
+                  source={pick.specLine}
+                  testid="home-week-pick"
+                >
+                  <span slot="detail" class="home-week-source">
+                    {pick.source}
+                  </span>
+                </ItemRow>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
     );
   })}
 </Plate>
 
 <style>
+  /* The PlateBand: the title and the since-line (dark ledger spec 9). */
   .home-week-head {
-    display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     align-items: baseline;
     gap: 4px 14px;
-    margin-bottom: 10px;
+    padding-block: 12px;
   }
   .home-week-title {
     margin: 0;
-    font: 400 22px/28px var(--font-title);
-    color: var(--color-text);
+    font: 400 20px/26px var(--font-title);
+    color: var(--color-cream);
+  }
+  .home-week-body {
+    padding: 2px 16px 14px;
   }
   .home-week-since,
   .home-week-empty {

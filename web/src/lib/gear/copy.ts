@@ -77,6 +77,8 @@ export const gearCopy = {
     nothingBetter: sharedPaperdollNothingBetter,
     /** A worn cell's line 2 when it has no enchant: "Item level 62". */
     itemLevelLine: (level: number): string => `Item level ${level}`,
+    /** The phone list's band under the frame: "17 slots". */
+    slotCount: (count: number): string => `${count} slots`,
     /** The average over the equipped slots, beside the heading. */
     averageItemLevel: (level: string): string => `Item level ${level}`,
     simHead: 'Character',

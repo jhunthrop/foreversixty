@@ -466,6 +466,7 @@
           title={specClassLabel(data.character.class, pageSpec(data, own))}
           meta={level === null ? undefined : copy.levelMeta(level)}
           avatar={data.character.avatar_url ?? own?.avatar_url ?? null}
+          crest={classSlug ? { cls: classSlug } : undefined}
           {cells}
           {gear}
           {band}

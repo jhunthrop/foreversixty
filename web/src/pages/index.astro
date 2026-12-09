@@ -28,6 +28,8 @@ import { button } from '../lib/ui/button';
 import ClassPicker from '../components/ui/ClassPicker.svelte';
 import Page from '../components/ui/Page.svelte';
 import SectionTitle from '../components/ui/SectionTitle.svelte';
+import ArtBleed from '../components/ui/ArtBleed.astro';
+import { LANDSCAPE_ART } from '../lib/ui/hero-art';
 import SpecHero from '../components/tiers/SpecHero.astro';
 import HomeBand from '../components/home/HomeBand.astro';
 import HomeDeletedNotice from '../components/home/HomeDeletedNotice.svelte';
@@ -81,6 +83,9 @@ const classes = pickerClasses(BIS_LINKS);
     }
   </script>
   <main id="main" tabindex="-1" class="home" data-testid="home">
+    <div class="home-out home-out-bleed">
+      <ArtBleed art={LANDSCAPE_ART} />
+    </div>
     <Page testid="home-page">
       <HomeDeletedNotice client:idle-after-load />
       <div class="home-in" data-testid="home-signed-in-root">
@@ -99,7 +104,7 @@ const classes = pickerClasses(BIS_LINKS);
             <HomeSignedIn slot="foot" client:idle-after-load {build} />
           </SpecHero>
         </div>
-        <div class="home-in-pair">
+        <div class="home-pair home-in-pair">
           {week !== null && <HomeWeek views={week} {build} />}
           <HomeTierExcerpt lists={dpsLists} testid="home-excerpt" tenWide />
         </div>
@@ -110,7 +115,10 @@ const classes = pickerClasses(BIS_LINKS);
           <SectionTitle id="home-classes-title" title={homeCopy.bestByClass} />
           <ClassPicker {classes} layout="cards" testidPrefix="home-class-" />
         </section>
-        <HomeTierExcerpt lists={dpsLists} testid="home-out-excerpt" />
+        <div class="home-pair">
+          {week !== null && <HomeWeek views={week} {build} testid="home-out-week" />}
+          <HomeTierExcerpt lists={dpsLists} testid="home-out-excerpt" tenWide />
+        </div>
       </div>
     </Page>
   </main>
@@ -125,40 +133,48 @@ const classes = pickerClasses(BIS_LINKS);
     flex-direction: column;
     gap: var(--gap);
   }
-  .home-in-pair {
+  .home-pair {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: var(--gap);
   }
   @media (min-width: 1024px) {
-    .home-in-pair {
+    .home-pair {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    /* Nine classes, three up: no class left alone on a row. */
+    .home-classes :global(.cpick-cards) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     /* Beside This week the excerpt has half a column, less than the compact row's fixed tracks
-       need: the name takes what is left (one line, ellipsis), the figures size to their text,
-       and the bar shows only where the half column holds it (from 1440). */
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-row.ui-rank-cols) {
-      grid-template-columns: 28px 36px minmax(0, 1fr) auto auto;
+       need: the name takes what is left, the figures keep fixed tracks under their heads, and the
+       bar shows only where the half column holds it beside a whole spec name (from 1760). */
+    .home-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-cols) {
+      grid-template-columns: 28px 36px minmax(0, 1fr) 72px 60px;
       column-gap: 12px;
     }
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-bar) {
+    .home-pair
+      :global(
+        .ui-rank-list[data-compact='true']
+          :is(.ui-rr-bar, .ui-rank-heads > :nth-child(4), .ui-rank-heads > :last-child)
+      ) {
       display: none;
     }
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-title) {
+    .home-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-title) {
       flex-wrap: nowrap;
     }
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-link) {
+    .home-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-link) {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
   }
-  @media (min-width: 1440px) {
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-row.ui-rank-cols) {
-      grid-template-columns: 28px 36px minmax(0, 1fr) minmax(48px, 96px) auto auto;
+  @media (min-width: 1760px) {
+    .home-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-cols) {
+      grid-template-columns: 28px 36px minmax(0, 1fr) minmax(48px, 96px) 72px 60px;
     }
-    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-bar) {
+    .home-pair :global(.ui-rank-list[data-compact='true'] :is(.ui-rr-bar, .ui-rank-heads > :nth-child(4))) {
       display: flex;
     }
   }

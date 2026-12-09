@@ -15,8 +15,9 @@ export const READOUT_ALTERNATIVES = 3;
 
 /** The source line's separator ("Vendor: Pix Xizzix, Booty Bay · 75 Tarnished Undermine Reals"). */
 const SEP = ' · ';
-/** The minus the site prints in figures. */
-const MINUS = '−';
+/** The sign a runner-up's loss against the pick starts with. */
+export const LOSS_SIGN = '−';
+const MINUS = LOSS_SIGN;
 
 /** The fields of a band row the readout reads. */
 export type ReadoutRow = Pick<BisRowModel, 'slot' | 'id' | 'alts' | 'sources' | 'unpriced'>;

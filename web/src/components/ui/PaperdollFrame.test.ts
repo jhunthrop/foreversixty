@@ -50,11 +50,39 @@ describe('PaperdollFrame', () => {
     expect(doll()).toContain('--qb: var(--color-rarity-rare)');
   });
 
-  it('puts the title (the heading alone), its meta and the figure with its unit on the one title bar', () => {
-    const body = doll({ heading: 'h1' });
+  it('puts the title (the heading), its meta and the figure with its unit in the centre', () => {
+    const body = doll({ heading: 'h1', figure: { value: '91.0', unit: 'DPS', label: 'Set DPS', caption: '±1.1' } });
     expect(body).toMatch(
-      /class="pdf-title[^"]*"[^>]*>\s*<h1 class="pdf-title-text[^"]*">Beast Mastery Hunter<\/h1>[\s\S]*20 to 29 · Alliance[\s\S]*91\.0 <small[^>]*>DPS<\/small>/,
+      /class="pdf-centre[\s\S]*<h1 class="pdf-title[^"]*">Beast Mastery Hunter<\/h1>[\s\S]*20 to 29 · Alliance[\s\S]*Set DPS[\s\S]*91\.0<span[^>]*>DPS<\/span>[\s\S]*±1\.1/,
     );
+  });
+
+  it('names each socket from its item and source on a wide frame, and the weapons by their slot', () => {
+    const cells: DollCell[] = [
+      { slot: 'head', label: 'Head', item: { id: 1, name: 'Lionheart Helm', quality: 4, icon: 'a' }, source: 'Crafted' },
+      { slot: 'main_hand', label: 'Main hand', item: HARPOON, source: 'Blackrock Spire' },
+    ];
+    const body = doll({ cells });
+    expect(body).toMatch(/Lionheart Helm<\/span>\s*<span class="pdf-src[^"]*">Crafted<\/span>/);
+    expect(body).toMatch(/Impaling Harpoon<\/span>\s*<span class="pdf-src[^"]*">Main hand<\/span>/);
+  });
+
+  it('names the empty shirt and tabard sockets as the client does', () => {
+    const body = doll();
+    expect(body).toMatch(/<span class="pdf-faint[^"]*">Shirt<\/span>/);
+    expect(body).toMatch(/<span class="pdf-faint[^"]*">Tabard<\/span>/);
+  });
+
+  it('sets a second figure beside the first when given one', () => {
+    const body = doll({ asideFigure: { value: '60.8', label: 'Item level', caption: 'average' } });
+    expect(body).toMatch(/class="pdf-figure[\s\S]*91\.0[\s\S]*Item level[\s\S]*60\.8[\s\S]*average/);
+  });
+
+  it('shows the spec crest in the medallion without an avatar when given one', () => {
+    const body = doll({ crest: { cls: 'warrior', spec: 'fury' } });
+    expect(body).not.toContain(SEAL.painted256);
+    expect(body).toContain('pdf-medal-crest');
+    expect(doll({ crest: { cls: 'warrior' }, avatar: 'https://example.test/a.jpg' })).toContain('https://example.test/a.jpg');
   });
 
   it('stands the character render in the centre only when given', () => {
@@ -101,11 +129,10 @@ describe('PaperdollFrame', () => {
     expect(body).toContain('data-testid="paperdoll-list-slot-head"');
   });
 
-  it('drops the strip with head={false}', () => {
-    expect(doll()).toContain('class="pdf-strip');
-    const body = doll({ form: 'list', head: false });
-    expect(body).not.toContain('class="pdf-strip');
-    expect(body).toMatch(/class="pdf-items[^"]*pdf-headless/);
+  it('draws the strip on the list form only, and drops it with head={false}', () => {
+    expect(doll({ form: 'list' })).toContain('class="pdf-strip');
+    expect(doll()).not.toContain('class="pdf-strip');
+    expect(doll({ form: 'list', head: false })).not.toContain('class="pdf-strip');
   });
 
   it('gives each row its line 2 and gain with facts: the enchant in green, the pick icon and figure', () => {
@@ -139,7 +166,8 @@ describe('PaperdollFrame', () => {
     expect(body).not.toContain('pdf-list-centre');
   });
 
-  it('draws a headless list straight on the page panel', () => {
-    expect(doll({ form: 'list', head: false })).toMatch(/class="pdf-items[^"]*pdf-headless/);
+  it('puts the phone list under the frame on its own plate with the slot count', () => {
+    expect(doll()).toMatch(/class="ui-plate-band[^"]*">17 slots</);
+    expect(doll({ form: 'list' })).not.toContain('17 slots');
   });
 });
