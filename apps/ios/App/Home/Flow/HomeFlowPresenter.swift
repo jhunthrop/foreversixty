@@ -323,7 +323,9 @@ struct HomeFlowPresenter {
     func officer(_ inputs: HomeFlowInputs, raid: RaidView?) -> OfficerContent? {
         guard let badge = inputs.badge, badge.officer else { return nil }
         // Row 6: the raid's own not-answered list, the population Who is coming's foot counts.
-        let unanswered: HomeLine? = if let raid, raid.notAnsweredCount > 0 { unansweredLine(raid.notAnsweredCount, raid: raid) } else { nil }
+        // The badge's count when it is this raid's: the server's officer count, as the Guild plate reads it.
+        let count = raid.map { badge.raidId == $0.id ? badge.unanswered : $0.notAnsweredCount } ?? 0
+        let unanswered: HomeLine? = if let raid, count > 0 { unansweredLine(count, raid: raid) } else { nil }
         let applicants: HomeLine? = badge.applicants > 0 ? HomeLine(
             title: Copy.homeOfficerApplicants(n: badge.applicants),
             sub: inputs.applicants.first.map { applicant in
