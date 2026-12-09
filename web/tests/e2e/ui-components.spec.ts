@@ -6,6 +6,7 @@ import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { gotoHydrated } from './support/hydrated';
 import { expectNoAxeViolations } from './support/officer-tools';
+import { hitHeight, minTarget } from './support/short-controls';
 
 const SHEET = '[data-testid="ui-sheet"]';
 
@@ -68,12 +69,12 @@ test.describe('component sheet', () => {
     }
   });
 
-  test('every button is at least 44 px tall below 1024', async ({ page }) => {
+  test('every button keeps the touch floor below 1024', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await openSheet(page);
+    const floor = await minTarget(page);
     for (const control of await page.locator('[data-testid^="sheet-buttons-"] button').all()) {
-      const box = await control.boundingBox();
-      expect(box?.height).toBeGreaterThanOrEqual(44);
+      expect(await hitHeight(control)).toBeGreaterThanOrEqual(floor);
     }
   });
 

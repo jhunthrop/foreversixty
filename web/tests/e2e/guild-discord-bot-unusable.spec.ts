@@ -21,13 +21,13 @@ import {
 import { gotoHydrated } from './support/hydrated';
 import { expectNoAxeViolations } from './support/officer-tools';
 import { choose, fieldControl } from './support/select';
+import { minTarget } from './support/short-controls';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
 const SECTION = '#discord';
 const PHONE = { width: 360, height: 800 };
 const DESKTOP = { width: 1440, height: 1000 };
-const MIN_TARGET = 44;
 /** A.2's caps, phone then desktop. */
 const CAP = [382, 302] as const; // 320 / 240 plus the Card head's 62 px (site alignment)
 /** The reserves of 2b and state 2 differ by design (320 / 330 and 240 / 250). */
@@ -68,7 +68,7 @@ test.describe('11 · deleted', () => {
     );
     await expect(id(page, 'bot-choose-channel')).toHaveText(guildBotCopy.channelUnusable.choose);
     await expect(id(page, 'bot-open')).toHaveCount(0);
-    await expect(section(page).locator('button.bg-primary, a.bg-primary')).toHaveCount(1);
+    await expect(section(page).locator('button.ui-enamel, a.ui-enamel')).toHaveCount(1);
     await expectNoDestination(page);
   });
 
@@ -263,10 +263,13 @@ test.describe('17 · axe, 44 px targets, caps and layout', () => {
             .locator('button, a[data-testid="bot-open"]')
             .evaluateAll((nodes) =>
               nodes.map((node) => {
-                return node.getBoundingClientRect().height;
+                const after = getComputedStyle(node, '::after');
+                const padded = after.position === 'absolute' ? parseFloat(after.height) || 0 : 0;
+                return Math.max(node.getBoundingClientRect().height, padded);
               }),
             );
-          for (const h of heights) expect(h).toBeGreaterThanOrEqual(MIN_TARGET);
+          const floor = await minTarget(page);
+          for (const h of heights) expect(h).toBeGreaterThanOrEqual(floor);
         }
       }
     });

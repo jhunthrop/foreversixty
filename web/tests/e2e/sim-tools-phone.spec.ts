@@ -7,6 +7,7 @@ import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test } from './support/test';
 import { openMoreSettings } from './support/sim-page';
+import { minTarget } from './support/short-controls';
 
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/builds?*'));
@@ -67,7 +68,8 @@ for (const route of ROUTES) {
     // planner" and SettingsBar's rotation link all now clear 44px), so the mechanism itself
     // went with it rather than standing empty -- a plain assertion reads cleaner than an
     // allowlist with nothing left to allow.
-    const bad = await page.evaluate(() => {
+    const floor = await minTarget(page);
+    const bad = await page.evaluate((min) => {
       const bad: string[] = [];
       for (const element of document.querySelectorAll('button, a[href], select, input, label')) {
         const box = element.getBoundingClientRect();
@@ -83,11 +85,14 @@ for (const route of ROUTES) {
             ? (element.closest('label') as HTMLElement)
             : element;
         const target = hitTarget.getBoundingClientRect();
-        if (target.height >= 44 && target.width >= 44) continue;
+        // A button's padded hit area (.ui-hit, ui/button.css) counts toward its height.
+        const after = getComputedStyle(hitTarget, '::after');
+        const padded = after.position === 'absolute' ? parseFloat(after.height) || 0 : 0;
+        if (Math.max(target.height, padded) >= min && target.width >= min) continue;
         bad.push(element.outerHTML.slice(0, 80));
       }
       return bad;
-    });
+    }, floor);
 
     expect(bad, 'a control is under 44px in some dimension').toEqual([]);
   });

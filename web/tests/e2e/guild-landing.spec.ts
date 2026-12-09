@@ -6,6 +6,7 @@ import type { Page } from '@playwright/test';
 import { apiUnreachable, expect, test, GUILD_OVERVIEW_READS } from './support/test';
 import { choose, nativeSelect } from './support/select';
 import { stubDirectory } from './support/guild-directory';
+import { hitHeight, minTarget } from './support/short-controls';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
@@ -54,7 +55,7 @@ test.describe('guild landing', () => {
     await stubRankings(page);
     await stubSignedOut(page);
     await page.goto('/guild');
-    await expect(page.getByRole('heading', { level: 1, name: 'Guilds' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Find a guild' })).toBeVisible();
     await expect(page.getByTestId('guild-lookup')).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Top guilds' })).toBeVisible();
     await expect(page.getByTestId('home-top-guilds')).toContainText('The Last Watch');
@@ -126,9 +127,9 @@ test.describe('guild landing', () => {
     await page.goto('/guild');
     await expect(page.getByTestId('guild-lookup')).toBeVisible();
     const controls = page.getByTestId('guild-lookup').locator('input, select:not([hidden]), button');
+    const floor = await minTarget(page);
     for (const control of await controls.all()) {
-      const box = await control.boundingBox();
-      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      expect(await hitHeight(control)).toBeGreaterThanOrEqual(floor);
     }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

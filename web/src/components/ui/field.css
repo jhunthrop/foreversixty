@@ -67,6 +67,13 @@
     background: var(--field-well-disabled);
     box-shadow: none;
   }
+  /* The touch floor (ui/button.css .ui-hit): a field is a 44 px target on a coarse pointer. A
+     replaced element takes no ::after, so the well itself keeps the height. */
+  @media (pointer: coarse) {
+    .ui-input {
+      min-height: 44px;
+    }
+  }
 
   /* ------------------------------------------------------------------ Switch */
   .ui-switch {

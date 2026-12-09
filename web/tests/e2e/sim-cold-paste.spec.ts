@@ -9,6 +9,7 @@
 import { expect, test } from './support/test';
 import { simPageCopy } from '../../src/lib/sim/page-copy';
 import { gotoSim, SIM_FURY as FURY, simCharacter } from './support/sim-page';
+import { hitHeight, minTarget } from './support/short-controls';
 // Only an export that names its character becomes the current one.
 const NAMED_FURY = `${FURY}|who=Simfury:Realm`;
 
@@ -103,9 +104,8 @@ test.describe('phone, 390', () => {
 
   test('the paste field and Run are real 44px hit targets', async ({ page }) => {
     await gotoSim(page);
-    const input = await page.getByTestId('sim-cold-paste-input').boundingBox();
-    const run = await page.getByTestId('sim-cold-paste-run').boundingBox();
-    expect(input?.height ?? 0).toBeGreaterThanOrEqual(44);
-    expect(run?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const floor = await minTarget(page);
+    expect(await hitHeight(page.getByTestId('sim-cold-paste-input'))).toBeGreaterThanOrEqual(floor);
+    expect(await hitHeight(page.getByTestId('sim-cold-paste-run'))).toBeGreaterThanOrEqual(floor);
   });
 });

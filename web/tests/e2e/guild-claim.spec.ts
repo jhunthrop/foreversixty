@@ -9,6 +9,7 @@ import { setupFixture } from '../../src/test-support/guild-setup-fixture';
 import { gotoHydrated } from './support/hydrated';
 import { expectNoAxeViolations } from './support/officer-tools';
 import { expectTapHeight, routeMeCell } from './support/subscribe-stubs';
+import { hitHeight, minTarget } from './support/short-controls';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
@@ -119,13 +120,13 @@ test('an unclaimed guild asks an officer first, then says "You hold" and where t
     'href',
     '/guild/us/hardcore/the-last-watch#roster',
   );
+  const floor = await minTarget(page);
   for (const id of ['guild-claim-next-setup', 'guild-claim-next-roster']) {
-    const box = await page.getByTestId(id).boundingBox();
-    expect(box?.height).toBe(44);
+    expect(await hitHeight(page.getByTestId(id))).toBeGreaterThanOrEqual(floor);
   }
   await page.mouse.move(0, 0);
-  await expect(page.getByTestId('guild-claim-next-setup')).toHaveClass(/\bbg-primary\b/);
-  await expect(page.getByTestId('guild-claim-next-roster')).not.toHaveClass(/\bbg-primary\b/);
+  await expect(page.getByTestId('guild-claim-next-setup')).toHaveClass(/\bui-enamel\b/);
+  await expect(page.getByTestId('guild-claim-next-roster')).not.toHaveClass(/\bui-enamel\b/);
   if (process.env.FS_CAPTURE !== undefined)
     await page.screenshot({
       path: `${process.env.FS_CAPTURE}/claim-done-${test.info().project.name}.png`,

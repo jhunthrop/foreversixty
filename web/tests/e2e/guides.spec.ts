@@ -77,7 +77,9 @@ test.describe('every guide page', () => {
     test(`${path} has its panels and one h1, the Marcellus title`, async ({ page }) => {
       await page.goto(path);
       // The Best in slot doll's own Plates (the shared PaperdollFrame) are the frame, not page panels.
-      await expect(page.locator('[data-region="plate"]:not(.pdf [data-region="plate"])')).toHaveCount(PLATES[path]);
+      await expect(page.locator('[data-region="plate"]:not(.pdf [data-region="plate"])')).toHaveCount(
+        PLATES[path],
+      );
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1')).toHaveAttribute('data-testid', 'page-title');
     });

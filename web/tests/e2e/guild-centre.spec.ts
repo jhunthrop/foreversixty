@@ -25,6 +25,7 @@ import {
 } from '../../src/fixtures/guild/mock-guild';
 import { stubLootCouncil } from './support/officer-tools';
 import { openRosterAccounts } from './support/guild-roster-accounts';
+import { hitHeight, minTarget } from './support/short-controls';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
@@ -745,12 +746,17 @@ test.describe('roster at 390px: three blocks under the name, nothing past the ed
 
     // Remove: the secondary button (a visible border, so it never reads as a link; stage 2 player verdict), 44px high on a phone, sitting on the name row; it asks with a name.
     const remove = page.locator('[data-testid="guild-roster-remove"][aria-label="Remove Windtalon"]');
-    const style = await remove.evaluate((node) => {
+    // The dark ledger's metal buttons paint their rim as the border-box layer of the background
+    // under a transparent border (ui/button.css), so a rim is a border either way.
+    const rimmed = await remove.evaluate((node) => {
       const css = getComputedStyle(node);
-      return { border: css.borderTopColor, height: node.getBoundingClientRect().height };
+      const width = parseFloat(css.borderTopWidth);
+      return (
+        width > 0 && (css.borderTopColor !== 'rgba(0, 0, 0, 0)' || css.backgroundClip.includes('border-box'))
+      );
     });
-    expect(style.border).not.toBe('rgba(0, 0, 0, 0)');
-    expect(style.height).toBeGreaterThanOrEqual(44);
+    expect(rimmed).toBe(true);
+    expect(await hitHeight(remove)).toBeGreaterThanOrEqual(await minTarget(page));
     const windtalon = page
       .getByTestId('guild-roster-rows')
       .locator('.guild-roster-row')

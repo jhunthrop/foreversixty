@@ -140,3 +140,24 @@
   box-shadow: none;
   text-shadow: none;
 }
+
+/* The touch floor (owner ruling 2026-12-09): an interactive target is at least 44 px on a coarse
+   pointer. A 40 px (or 32 px) button keeps its look and takes a padded hit area: an invisible
+   ::after, centred on the button, 44 px tall and as wide as it. Every recipe in lib/ui/button.ts
+   carries .ui-hit. In the components layer, so a caller's own `absolute` or `fixed` utility still
+   places the button. */
+@layer components {
+  @media (pointer: coarse) {
+    .ui-hit {
+      position: relative;
+    }
+    .ui-hit::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: max(100%, 44px);
+      transform: translateY(-50%);
+    }
+  }
+}

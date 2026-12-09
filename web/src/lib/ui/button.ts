@@ -8,7 +8,8 @@
 // (aria-busy="true"; the caller swaps the glyph for ui/Spinner).
 
 const BASE =
-  'rounded-[3px] inline-flex items-center justify-center gap-2 border px-[18px] button-label whitespace-nowrap ' +
+  // ui-hit: the 44 px touch hit area on a coarse pointer (ui/button.css).
+  'ui-hit rounded-[3px] inline-flex items-center justify-center gap-2 border px-[18px] button-label whitespace-nowrap ' +
   'transition-[background-color,border-color,color] duration-[120ms] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ' +
   'disabled:cursor-not-allowed aria-disabled:cursor-not-allowed ' +

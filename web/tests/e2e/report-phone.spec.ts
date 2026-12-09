@@ -12,6 +12,7 @@ import { apiUnreachable, expect, test } from './support/test';
 import { assertNoHorizontalScroll } from './support/phone-scroll';
 import { openChartIfCollapsed } from './support/report-chart';
 import { choose } from './support/select';
+import { hitBox } from './support/short-controls';
 
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/rankings?*'));
@@ -140,8 +141,9 @@ test('every interactive control clears 44px', async ({ page }) => {
       ))
         ? control.locator('xpath=ancestor::label[1]')
         : control;
-      const box = await target.boundingBox();
-      if (box === null) continue;
+      if ((await target.boundingBox()) === null) continue;
+      // A button's padded hit area (.ui-hit, ui/button.css) counts toward its height.
+      const box = await hitBox(target);
       // Inline links inside a sentence are text, not targets; everything else is a target.
       // The skip link is the one control that is 1px on purpose -- it is clipped until it
       // takes focus, at which point Base.astro's `focus:h-11` gives it the same 44px as

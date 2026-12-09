@@ -6,13 +6,14 @@
 // warm layout shift at 390 and 1440. /v1/me, /v1/devices, /v1/reports and the unlink route are
 // stubbed; the start route is the API's and is only observed.
 import { createRequire } from 'node:module';
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { discordLinkCopy as copy } from '../../src/lib/account/discord-link-copy';
 import { E2E_API_BASE, envelope } from './support/discord-notifications';
 import { addSessionHint, createHold, measureHeldLoad, seedWarm, type Hold } from './support/account-reserve';
 import { gotoHydrated } from './support/hydrated';
 import { recordShifts } from './support/layout-shift';
+import { hitHeight, minTarget } from './support/short-controls';
 
 const START_URL = `${E2E_API_BASE}/v1/discord/link/start`;
 const UNLINK_GLOB = '**/v1/discord/link';
@@ -20,7 +21,6 @@ const DISPLAY_NAME = 'zulmara';
 const GUILD_NAME = 'Olympus XXVII';
 const MAX_SHIFT = 0.02;
 const STUCK_MS = 10_000;
-const MIN_TARGET_PX = 44;
 const PHONE = { width: 390, height: 844 };
 const SMALL_PHONE = { width: 360, height: 700 };
 const DESKTOP = { width: 1440, height: 1000 };
@@ -92,7 +92,6 @@ async function openAccount(page: Page, state: LinkState, path = '/account#you'):
 const row = (page: Page) => page.getByTestId('account-discord-link');
 const link = (page: Page) => page.getByTestId('discord-link-start');
 const unlink = (page: Page) => page.getByTestId('discord-unlink');
-const heightOf = async (locator: Locator): Promise<number> => (await locator.boundingBox())?.height ?? 0;
 const status = (page: Page) => page.getByTestId('discord-link-status');
 
 test.describe('unlinked', () => {
@@ -101,13 +100,13 @@ test.describe('unlinked', () => {
     await expect(row(page)).toContainText(copy.lead);
     await expect(link(page)).toHaveText(copy.link);
     await expect(link(page)).toHaveAttribute('href', START_URL);
-    await expect(link(page)).not.toHaveClass(/\bbg-primary\b/);
+    await expect(link(page)).not.toHaveClass(/\bui-enamel\b/);
   });
 
   test('suggested: the guild lead and the one fill', async ({ page }) => {
     await openAccount(page, { suggested: GUILD_NAME });
     await expect(row(page)).toContainText(copy.leadSuggested(GUILD_NAME));
-    await expect(link(page)).toHaveClass(/\bbg-primary\b/);
+    await expect(link(page)).toHaveClass(/\bui-enamel\b/);
   });
 
   test('absent when the deployment has the bot off', async ({ page }) => {
@@ -220,19 +219,19 @@ test.describe('layout', () => {
     expect(top).toBeLessThanOrEqual(100);
   });
 
-  test('every control is 44 px tall at 360', async ({ page }) => {
+  test('every control keeps the touch floor at 360', async ({ page }) => {
     await page.setViewportSize(SMALL_PHONE);
     await openAccount(page, {});
-    expect(await heightOf(link(page))).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+    expect(await hitHeight(link(page))).toBeGreaterThanOrEqual(await minTarget(page));
   });
 
-  test('the linked row and its question are 44 px tall at 360', async ({ page }) => {
+  test('the linked row and its question keep the touch floor at 360', async ({ page }) => {
     await page.setViewportSize(SMALL_PHONE);
     await openAccount(page, { linked: true });
-    expect(await heightOf(unlink(page))).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+    expect(await hitHeight(unlink(page))).toBeGreaterThanOrEqual(await minTarget(page));
     await unlink(page).click();
     for (const id of ['discord-unlink-confirm', 'discord-unlink-cancel']) {
-      expect(await heightOf(page.getByTestId(id))).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+      expect(await hitHeight(page.getByTestId(id))).toBeGreaterThanOrEqual(await minTarget(page));
     }
   });
 });

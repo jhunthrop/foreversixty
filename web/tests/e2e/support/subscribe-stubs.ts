@@ -5,7 +5,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import type { Me } from '../../../src/lib/account/me-types';
 import { envelope } from './guild-billing';
-import { MIN_TARGET_PX } from './short-controls';
+import { hitHeight, minTarget } from './short-controls';
 
 /** The signed-out answer every `/v1/me` stub shares. */
 export const SIGNED_OUT = {
@@ -71,6 +71,5 @@ export async function plantSessionHint(page: Page): Promise<void> {
 }
 
 export async function expectTapHeight(control: Locator): Promise<void> {
-  const box = await control.boundingBox();
-  expect(box?.height ?? 0).toBeGreaterThanOrEqual(MIN_TARGET_PX);
+  expect(await hitHeight(control)).toBeGreaterThanOrEqual(await minTarget(control.page()));
 }

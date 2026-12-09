@@ -25,8 +25,8 @@ import { plantSessionHint } from './support/subscribe-stubs';
 import { shortControls } from './support/short-controls';
 
 const ROW_PX = 56;
-/** The shared LoadOlder is the small Button: 36 px from 1024 with a fine pointer, 44 below. */
-const OLDER_PX = 36;
+/** The shared LoadOlder is the small Button: 32 px from 1024 with a fine pointer (dark ledger spec 11). */
+const OLDER_PX = 32;
 const SEPARATOR = ' · ';
 const list = (page: Page) => page.getByTestId('coach-history-list');
 const rows = (page: Page) => page.getByTestId('coach-history-row');

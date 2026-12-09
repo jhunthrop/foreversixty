@@ -61,7 +61,10 @@ test.describe('one page frame', () => {
 // keeps to the content column. The bar's height and the gutter are styles/shell.css --top-h (68 px
 // on a desktop, 56 px on a phone) and --tear-gutter, read from the page.
 const cssPx = (page: Page, name: string): Promise<number> =>
-  page.evaluate((prop) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(prop)), name);
+  page.evaluate(
+    (prop) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(prop)),
+    name,
+  );
 
 test.describe('the desk head', () => {
   for (const { width, gutter } of [
@@ -94,7 +97,9 @@ test.describe('the desk head', () => {
     const stuckAt = (await cssPx(page, '--top-h')) + (await cssPx(page, '--tear-gutter'));
     await expect.poll(async () => (await bar.boundingBox())?.y).toBe(stuckAt);
     // Stuck, the bar reads as the canvas it covers: its paint layer shows.
-    await expect.poll(() => bar.locator('.ui-cbar-paint').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    await expect
+      .poll(() => bar.locator('.ui-cbar-paint').evaluate((el) => getComputedStyle(el).opacity))
+      .toBe('1');
   });
 
   for (const width of [1440, 1920, 2000]) {

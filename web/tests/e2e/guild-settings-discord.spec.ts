@@ -22,6 +22,7 @@ import {
 import { gotoHydrated } from './support/hydrated';
 import { expectNoAxeViolations } from './support/officer-tools';
 import { fieldBox } from './support/select';
+import { minTarget } from './support/short-controls';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
@@ -31,7 +32,6 @@ test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/guilds/*/billing'));
 const SECTION = '#discord';
 const PHONE = { width: 360, height: 800 };
 const DESKTOP = { width: 1440, height: 1000 };
-const MIN_TARGET = 44;
 /** §3.8's caps, phone (360) then desktop (1440); each carries the Card head's 62 px (site alignment). */
 const CAPS = {
   'not-connected': [272, 224],
@@ -164,7 +164,7 @@ test.describe('connected', () => {
     page,
   }) => {
     await open(page, { discord: SWITCHED_OFF });
-    await expect(section(page).locator('button.bg-primary, a.bg-primary')).toHaveCount(1);
+    await expect(section(page).locator('button.ui-enamel, a.ui-enamel')).toHaveCount(1);
     await expect(section(page).getByTestId('discord-test')).toHaveText(copy.testAndSwitchOn);
     await section(page).getByTestId('discord-test').click();
     await expect(section(page).getByRole('status')).toHaveText(copy.testSentSwitchedOn);
@@ -239,8 +239,15 @@ test.describe('axe, 44 px targets at 360, and the §3.8 caps', () => {
         if (viewport === PHONE) {
           const heights = await section(page)
             .locator('button, a[data-testid^="discord-"]:not([data-testid="discord-open"])')
-            .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
-          for (const h of heights) expect(h).toBeGreaterThanOrEqual(MIN_TARGET);
+            .evaluateAll((nodes) =>
+              nodes.map((node) => {
+                const after = getComputedStyle(node, '::after');
+                const padded = after.position === 'absolute' ? parseFloat(after.height) || 0 : 0;
+                return Math.max(node.getBoundingClientRect().height, padded);
+              }),
+            );
+          const floor = await minTarget(page);
+          for (const h of heights) expect(h).toBeGreaterThanOrEqual(floor);
         }
       }
     });

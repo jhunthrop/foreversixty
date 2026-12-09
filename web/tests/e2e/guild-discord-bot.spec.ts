@@ -26,13 +26,13 @@ import {
 import { gotoHydrated } from './support/hydrated';
 import { expectNoAxeViolations } from './support/officer-tools';
 import { choose, fieldControl } from './support/select';
+import { minTarget } from './support/short-controls';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
 const SECTION = '#discord';
 const PHONE = { width: 360, height: 800 };
 const DESKTOP = { width: 1440, height: 1000 };
-const MIN_TARGET = 44;
 const RETURN = (flag: string): string => `${SETTINGS_GUILD_PATH}?discord_bot=${flag}#discord`;
 /** §3.1's caps, phone (360) then desktop (1440); each carries the Card head's 62 px (site alignment). */
 const CAPS = {
@@ -65,7 +65,7 @@ test.describe('state 5, nothing connected', () => {
     await expect(id(page, 'bot-webhook')).toHaveText(guildBotCopy.webhookPath);
     await expect(id(page, 'bot-webhook')).toHaveAttribute('href', GUILD_CONNECT_HREF);
     await expect(section(page)).toContainText(guildBotCopy.webhookPathNote);
-    await expect(section(page).locator('a.bg-primary')).toHaveCount(1);
+    await expect(section(page).locator('a.ui-enamel')).toHaveCount(1);
   });
 
   test('with the bot off, G1 draws exactly as shipped', async ({ page }) => {
@@ -224,7 +224,7 @@ test.describe('installed', () => {
     );
     await expect(id(page, 'bot-open')).toHaveAttribute('rel', 'noopener');
     await expect(id(page, 'bot-linked-members')).toHaveText(guildBotCopy.installed.linkedMembers(9, 31));
-    await expect(section(page).locator('button.bg-primary, a.bg-primary')).toHaveCount(0);
+    await expect(section(page).locator('button.ui-enamel, a.ui-enamel')).toHaveCount(0);
   });
 
   test('the linked-members line in its three forms', async ({ page }) => {
@@ -285,7 +285,7 @@ test.describe('webhook only', () => {
     const seen = await open(page, { discord: WEBHOOK_AND_BOT });
     await expect(id(page, 'bot-offer')).toContainText(guildBotCopy.offer);
     await expect(id(page, 'bot-add')).toHaveAttribute('href', BOT_INSTALL_HREF);
-    await expect(section(page).locator('button.bg-primary, a.bg-primary')).toHaveCount(0);
+    await expect(section(page).locator('button.ui-enamel, a.ui-enamel')).toHaveCount(0);
     await id(page, 'discord-test').click();
     await expect(section(page).getByRole('status')).toHaveText(copy.testSent);
     expect(seen.base.tests).toBe(1);
@@ -365,8 +365,15 @@ test.describe('axe, 44 px targets at 360, and the §3.1 caps', () => {
         if (viewport === PHONE) {
           const heights = await section(page)
             .locator('button, a[data-testid^="bot-"]:not([data-testid="bot-open"]), select:not([hidden])')
-            .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
-          for (const h of heights) expect(h).toBeGreaterThanOrEqual(MIN_TARGET);
+            .evaluateAll((nodes) =>
+              nodes.map((node) => {
+                const after = getComputedStyle(node, '::after');
+                const padded = after.position === 'absolute' ? parseFloat(after.height) || 0 : 0;
+                return Math.max(node.getBoundingClientRect().height, padded);
+              }),
+            );
+          const floor = await minTarget(page);
+          for (const h of heights) expect(h).toBeGreaterThanOrEqual(floor);
         }
       }
     });

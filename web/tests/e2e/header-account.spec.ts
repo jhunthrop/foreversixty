@@ -7,6 +7,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { OBNOXIOUS, armoryPointer, keyOf, signInWith, signedOut, storePointer } from './support/selector';
+import { tokenColour } from './support/tokens';
 
 const ACCOUNT_ME = { user: { battletag: 'Hunthrop#1894' } };
 const MIN_TARGET = 44;
@@ -180,7 +181,7 @@ test.describe('the account panel, signed in', () => {
     expect(new Set(insets).size).toBe(1);
   });
 
-  test("the current row is the compact list's selection: the accent tint, the accent rail and a check", async ({
+  test("the current row is the compact list's selection: the tint, the gilt rail and a check", async ({
     page,
   }) => {
     await signedInPage(page);
@@ -189,7 +190,8 @@ test.describe('the account panel, signed in', () => {
     await expect(row).toHaveCSS('border-left-width', '0px');
     await expect(row).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     const rail = await row.evaluate((element) => getComputedStyle(element, '::before').backgroundColor);
-    expect(rail).toBe('rgb(0, 147, 178)');
+    // A selection is gold metal in the dark ledger (ui/field.css), never the old accent.
+    expect(rail).toBe(await tokenColour(page, '--color-gilt'));
     await expect(row.locator('.csel-check')).toBeVisible();
   });
 
