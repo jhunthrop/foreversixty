@@ -122,6 +122,8 @@ public struct FSTally: View {
     static var columnGap: CGFloat { FSSpace.space3 }
     /// A role and its count at 14/20 bold: `Damage 11/30` holds one line in a third of 393 pt.
     static var fit: CGFloat { 0.75 }
+    /// Up to three meters keep the role and its count on one line.
+    static var inlineColumns: Int { 3 }
     static var role: TypeRole { TypeRole(face: FSFont.bodyBold, size: 14, lineHeight: 20, scalesWith: .body, tabular: true) }
     static var meterHeight: CGFloat { 8 }
 
@@ -135,12 +137,21 @@ public struct FSTally: View {
         layout {
             ForEach(items) { item in
                 VStack(alignment: .leading, spacing: 6) {
-                    // The role and its count share the line; a tight column shrinks both a little
-                    // rather than clip a role's name (`Damage 11/30` at 393 pt).
-                    HStack(spacing: FSSpace.space1) {
-                        Text(item.label).type(Self.role).foregroundStyle(FSColor.ledgerInk1)
-                        Spacer(minLength: 0)
-                        count(item)
+                    // The role and its count share the line; with more columns than fit both (four
+                    // meters at 393 pt) every count drops under its role, so the meters stay level.
+                    Group {
+                        if items.count > Self.inlineColumns {
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text(item.label).type(Self.role).foregroundStyle(FSColor.ledgerInk1)
+                                count(item)
+                            }
+                        } else {
+                            HStack(spacing: FSSpace.space1) {
+                                Text(item.label).type(Self.role).foregroundStyle(FSColor.ledgerInk1)
+                                Spacer(minLength: 0)
+                                count(item)
+                            }
+                        }
                     }
                     .lineLimit(1)
                     .minimumScaleFactor(Self.fit)

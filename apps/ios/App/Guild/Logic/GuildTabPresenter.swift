@@ -75,11 +75,8 @@ struct GuildSpread: Equatable {
     /// own level is the plate's raids-open line, so it is not repeated here.
     var line: String {
         let max = GuildTabPresenter.maxLevel
-        let from = GuildTabPresenter.closeFrom
-        let range = Copy.guildTabCloseRange(from: from, to: max - 1)
-        // `at 55 to 59`: the at-cap words with the range in the level's place.
-        let atRange = Copy.guildTabAtCap(level: from).replacingOccurrences(of: String(from), with: range)
-        return ["\(atCap) \(Copy.guildTabAtCap(level: max))", "\(close) \(atRange)"].joined(separator: FactionFactsLine.separator)
+        let atRange = Copy.guildTabAtRange(n: close, from: GuildTabPresenter.closeFrom, to: max - 1)
+        return ["\(atCap) \(Copy.guildTabAtCap(level: max))", atRange].joined(separator: FactionFactsLine.separator)
     }
 }
 

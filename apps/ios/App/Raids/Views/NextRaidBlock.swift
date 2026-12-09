@@ -40,13 +40,7 @@ struct NextRaidCardView: View {
             }
             RaidAnswerControl(content: content, actions: actions, question: true)
                 .padding(.top, FSSpace.space2)
-            // Against a target the meters; without one the counts (`Tanks 3 · Healers 6 · Damage 15`).
-            let meters = content.tally.compactMap(\.meter)
-            if !meters.isEmpty, meters.count == content.tally.count {
-                FSTally(meters).padding(.top, Self.tallyTop)
-            } else if !content.tally.isEmpty {
-                RaidTallyLine(roles: content.tally).padding(.top, Self.tallyTop)
-            }
+            RaidRoleTally(roles: content.tally).padding(.top, Self.tallyTop)
             if let ready = content.ready {
                 Hairline(FSColor.ledgerLineInset).padding(.top, Self.tallyTop)
                 Button(action: actions.openReady) {
@@ -126,6 +120,21 @@ struct RaidTallyLine: View {
         .type(RowType.sub)
         .frame(maxWidth: .infinity, alignment: .leading)
         .parityItem(.row)
+    }
+}
+
+/// Who is coming by role on every plate: against a target the meters with each role's shortfall
+/// (dark ledger ios-2), without one the counts (`Tanks 3 · Healers 6 · Damage 15`).
+struct RaidRoleTally: View {
+    let roles: [RoleLineContent]
+
+    var body: some View {
+        let meters = roles.compactMap(\.meter)
+        if !meters.isEmpty, meters.count == roles.count {
+            FSTally(meters)
+        } else if !roles.isEmpty {
+            RaidTallyLine(roles: roles)
+        }
     }
 }
 
@@ -226,7 +235,7 @@ struct NextRaidLineView: View {
             // Within the day the countdown and who has signed (`04 hours 12 min · 24 of 40 signed`).
             if Self.pullSoon(content) { RaidPullLine(content: content).padding(.top, FSSpace.space2) }
             // The role tally on one line (`Healers 5/8 · 3 short`, a short role in wipe red; `Healers 6` without a target).
-            if !content.tally.isEmpty { RaidTallyLine(roles: content.tally).padding(.top, FSSpace.space2) }
+            RaidRoleTally(roles: content.tally).padding(.top, FSSpace.space2)
             GiltRule().padding(.vertical, Self.ruleGap)
             // Who the answer is for (`Your answer, as Gorvash · Fury`), the answers, then an officer's unanswered.
             if let you = content.you ?? content.who ?? (content.answer.isEmpty ? nil : content.answer) {

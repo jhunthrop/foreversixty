@@ -253,11 +253,12 @@ struct RaidHead: View {
         }
     }
 
-    /// `Sat 19 Dec · Pull 7:00 pm CST` in the guild's zone (dark ledger ios-3).
+    /// `Sat 19 Dec · pull 7:00 pm CST · 40-man` in the guild's zone (dark ledger ios-3).
     static func line(_ raid: RaidView, clock: RaidClock) -> String {
         let zone = TimeZone(identifier: raid.guildTimezone) ?? clock.zone
-        return [clock.shortDate(raid.startsAt), Copy.raidPull(clock: clock.guildClock(raid.startsAt, guildZone: zone))]
-            .joined(separator: RaidFlowPresenter.separator)
+        let parts = [clock.shortDate(raid.startsAt), Copy.raidHeadPull(clock: clock.guildClock(raid.startsAt, guildZone: zone))]
+            + (raid.size.map { [Copy.raidHeadSize(n: $0)] } ?? [])
+        return parts.joined(separator: RaidFlowPresenter.separator)
     }
 }
 

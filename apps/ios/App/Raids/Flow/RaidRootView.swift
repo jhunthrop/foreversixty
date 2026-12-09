@@ -338,7 +338,7 @@ struct RaidHeadView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Button(action: actions.openRaid) { head }.buttonStyle(RowPressStyle())
                 RaidPullLine(content: content).padding(.top, FSSpace.space3)
-                roles.padding(.top, FSSpace.space3)
+                RaidRoleTally(roles: content.tally).padding(.top, FSSpace.space3)
                 facts
                 GiltRule().padding(.top, FSSpace.space3)
                 signup.padding(.top, FSSpace.space3)
@@ -369,16 +369,6 @@ struct RaidHeadView: View {
         .contentShape(.rect)
     }
 
-    /// Against a target the gilt meters; without one the counts.
-    @ViewBuilder
-    private var roles: some View {
-        let meters = content.tally.compactMap(\.meter)
-        if !meters.isEmpty, meters.count == content.tally.count {
-            FSTally(meters)
-        } else if !content.tally.isEmpty {
-            RaidTallyLine(roles: content.tally)
-        }
-    }
 
     private var facts: some View {
         ForEach([content.answerTally, content.buffs].compactMap(\.self), id: \.self) { line in
