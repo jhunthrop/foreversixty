@@ -265,15 +265,18 @@ struct RaidFlowLogicTests {
         #expect(composer.content(.signedOut, extras: RaidRootExtras()) == .signedOut)
     }
 
+    static let levelingMember = 58
+
     @Test("the root: a guild member under 60 sees the guild's raid, not the leveler")
     func guildMemberUnder60() async throws {
         let tab = RaidsTabModel(service: FakeRaidService(), cache: NoRaidCache(), now: { RaidTime.now })
         await tab.load()
         guard case let .loaded(content) = tab.state else { Issue.record("not loaded"); return }
-        #expect((content.character.level ?? RaidFlowPresenter.maxLevel) < RaidFlowPresenter.maxLevel)
+        // The fixture's raider is 60; the member here is read at 58.
+        let member = RaidsTabState.loaded(content.at(level: Self.levelingMember))
         var extras = RaidRootExtras()
         extras.ready = try RaidFixture.load(ReadyCheck.self, "character.ready")
-        guard case let .guild(guild) = RaidRootComposer(presenter: presenter).content(tab.state, extras: extras) else {
+        guard case let .guild(guild) = RaidRootComposer(presenter: presenter).content(member, extras: extras) else {
             Issue.record("expected the guild's raid")
             return
         }

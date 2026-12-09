@@ -122,13 +122,7 @@ struct RoleLineContent: Equatable, Identifiable {
 
     /// The card's meter, only against a target.
     var meter: FSTally.Item? {
-        want.map { FSTally.Item(label: role, have: have, want: $0, short: short.map(Self.shortWords)) }
-    }
-
-    /// `3 short`: the tally-short words without a tally before them.
-    static func shortWords(_ n: Int) -> String {
-        let lead = Copy.raidTabTallyShort(tally: "", n: n)
-        return lead.drop { $0 == " " || $0 == "·" }.description
+        want.map { FSTally.Item(label: role, have: have, want: $0, short: short.map(Copy.raidRoleShortBy(n:))) }
     }
 
     /// The line without its target, `Healers 5`: under 60 the Guild tab shows who is coming, not what the raid

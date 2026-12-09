@@ -98,7 +98,7 @@ struct RaidPageContent: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     // The head continues the band from under the clear bar, as the web's page head (N3).
-                    RaidHead(raid: raid, facts: facts, clock: clock, now: now, guildName: guildName)
+                    RaidHead(raid: raid, facts: facts, clock: clock, guildName: guildName)
                         .padding(.horizontal, RaidPageLayout.gutter)
                         .padding(.top, FSSpace.space2)
                         .padding(.bottom, RaidPageLayout.gutter)
@@ -230,24 +230,17 @@ struct RaidHead: View {
     let raid: RaidView
     let facts: RaidFacts
     let clock: RaidClock
-    let now: () -> Date
     var guildName: String?
-    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.subInk) private var subInk
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                Text(Copy.raidEyebrow).font(ScaledType.label)
-                    .tracking(typeSize.isAccessibilitySize ? 0 : 1.5).lineLimit(1).minimumScaleFactor(0.5).foregroundStyle(FSColor.ledgerMetalGilt)
-                TagView(chip: facts.chip)
-                if let guildName, !typeSize.isAccessibilitySize {
-                    Text(guildName).font(ScaledType.meta).foregroundStyle(subInk).lineLimit(1)
+            // A planned raid reads as the board's head; any other state keeps its chip and the guild.
+            if facts.chip != .planned {
+                HStack(spacing: 8) {
+                    TagView(chip: facts.chip)
+                    if let guildName { Text(guildName).font(ScaledType.meta).foregroundStyle(subInk).lineLimit(1) }
                 }
-            }
-            if let guildName, typeSize.isAccessibilitySize {
-                // Large text: the guild name drops to its own line.
-                Text(guildName).font(ScaledType.meta).foregroundStyle(subInk)
             }
             HStack(alignment: .firstTextBaseline, spacing: 0) {
                 Text(raid.title).font(ScaledType.title).foregroundStyle(facts.chip == .cancelled ? FSColor.ledgerInk2 : FSColor.ledgerInk1)
@@ -256,71 +249,15 @@ struct RaidHead: View {
                     Text(Copy.raidsZoneSuffix(zone: raid.zoneName)).font(ScaledType.body).foregroundStyle(subInk)
                 }
             }
-            Text(clock.longDate(raid.startsAt)).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
-            TimesLine(raid: raid, clock: clock, showsEnd: true)
-            CountdownLine(raid: raid, facts: facts, clock: clock, now: now)
-            if let zone = TimeZone(identifier: raid.guildTimezone), clock.offsetDiffers(at: raid.startsAt, guildZone: zone) {
-                Text(Copy.raidGuildTime(clock: clock.guildClock(raid.startsAt, guildZone: zone)))
-                    .font(ScaledType.meta).foregroundStyle(subInk)
-            }
+            Text(Self.line(raid, clock: clock)).font(ScaledType.body).foregroundStyle(subInk)
         }
     }
-}
 
-/// `Invites 7:45 pm · Pull 8:00 pm · Ends 11:00 pm`: labels in the surface's secondary ink (muted on
-/// a panel, mutedGround on the band), times tabular.
-struct TimesLine: View {
-    let raid: RaidView
-    let clock: RaidClock
-    let showsEnd: Bool
-    @Environment(\.subInk) private var subInk
-
-    var body: some View {
-        let end = raid.startsAt.addingTimeInterval(TimeInterval(raid.durationMinutes * 60))
-        var parts: [(String, String)] = []
-        if let invite = raid.inviteAt { parts.append((Copy.raidInvites(clock: "{}"), clock.clock(invite))) }
-        parts.append((Copy.raidPull(clock: "{}"), clock.clock(raid.startsAt)))
-        if showsEnd || raid.inviteAt == nil { parts.append((Copy.raidEnds(clock: "{}"), clock.clock(end))) }
-        return parts.enumerated().reduce(Text("")) { line, item in
-            let (label, time) = item.element
-            let pieces = label.components(separatedBy: "{}")
-            let separator = item.offset == 0 ? Text("") : Text(" · ").foregroundStyle(subInk)
-            let head = Text(pieces.first ?? "").foregroundStyle(subInk)
-            // Only the digits are mono; `pm` stays in the body face (UX should 2).
-            let digits = time.split(separator: " ", maxSplits: 1).map(String.init)
-            let figure = Text(digits.first ?? time).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
-            let unit = Text(digits.count > 1 ? " " + digits[1] : "").foregroundStyle(FSColor.ledgerInk1)
-            let tail = Text(pieces.dropFirst().joined()).foregroundStyle(subInk)
-            return Text("\(line)\(separator)\(head)\(figure)\(unit)\(tail)")
-        }
-        .font(ScaledType.body)
-        .fixedSize(horizontal: false, vertical: true)
-    }
-}
-
-/// `Invites in 2 days 2 h` (or `Starts …`), the countdown in mono gold, ticking each minute.
-struct CountdownLine: View {
-    let raid: RaidView
-    let facts: RaidFacts
-    let clock: RaidClock
-    let now: () -> Date
-
-    var body: some View {
-        TimelineView(.everyMinute) { _ in
-            let current = now()
-            let target = facts.countdownTarget
-            let countdown = clock.countdown(to: target, end: facts.endsAt, now: current)
-            let template = raid.inviteAt != nil ? Copy.raidCountdownInvites(countdown: "{}") : Copy.raidCountdownStarts(countdown: "{}")
-            let pieces = template.components(separatedBy: "{}")
-            let live = facts.chip == .planned || facts.chip == .locked
-            let running = live && target > current
-            let head = Text(pieces.first ?? "").foregroundStyle(FSColor.ledgerInk1)
-            let figure = Text(countdown).font(ScaledType.bodyStrong).foregroundStyle(running ? FSColor.ledgerMetalGilt : FSColor.ledgerInk2)
-            let tail = Text(pieces.dropFirst().joined()).foregroundStyle(FSColor.ledgerInk1)
-            Text("\(head)\(figure)\(tail)")
-                .font(ScaledType.body)
-                .accessibilityLabel(Copy.raidA11yCountdown(span: RaidClock.spanWords(target.timeIntervalSince(current))))
-        }
+    /// `Sat 19 Dec · Pull 7:00 pm CST` in the guild's zone (dark ledger ios-3).
+    static func line(_ raid: RaidView, clock: RaidClock) -> String {
+        let zone = TimeZone(identifier: raid.guildTimezone) ?? clock.zone
+        return [clock.shortDate(raid.startsAt), Copy.raidPull(clock: clock.guildClock(raid.startsAt, guildZone: zone))]
+            .joined(separator: RaidFlowPresenter.separator)
     }
 }
 

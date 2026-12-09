@@ -135,10 +135,12 @@ struct UnansweredLine: View {
     let title: String
     let action: () -> Void
     var busy = false
+    /// The link's words: `Ping on Discord` on the plates, `Ping 5` on the Guild plate (ios-2).
+    var actionTitle = Copy.homeOfficerPreviewMention
 
     var body: some View {
         Button(action: action) {
-            Text("\(Text(title).foregroundColor(FSColor.ledgerInk1))\(Text(RaidFlowPresenter.separator).foregroundColor(FSColor.ledgerInk2))\(Text("\(Copy.homeOfficerPreviewMention) ›").foregroundColor(FSColor.ledgerMetalGilt).font(ScaledType.bodyStrong))")
+            Text("\(Text(title).foregroundColor(FSColor.ledgerInk1))\(Text(RaidFlowPresenter.separator).foregroundColor(FSColor.ledgerInk2))\(Text("\(actionTitle) ›").foregroundColor(FSColor.ledgerMetalGilt).font(ScaledType.bodyStrong))")
                 .font(ScaledType.body)
                 .frame(maxWidth: .infinity, minHeight: FSTarget.min, alignment: .leading)
                 .contentShape(.rect)
@@ -154,11 +156,16 @@ struct RaidPullLine: View {
     let content: NextRaidContent
 
     var body: some View {
-        HStack(alignment: .lastTextBaseline, spacing: FSSpace.space4) {
-            CardClock(parts: content.clock, label: content.clockLabel)
-            if let signed = content.signed {
-                Text(signed).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: FSSpace.space1) {
+            HStack(alignment: .lastTextBaseline, spacing: FSSpace.space4) {
+                CardClock(parts: content.clock, label: content.clockLabel)
+                if let signed = content.signed {
+                    Text(signed).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            if !content.clock.isEmpty, let pull = content.pullTime {
+                Text(Copy.raidCountdownToPull(time: pull)).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
             }
         }
     }

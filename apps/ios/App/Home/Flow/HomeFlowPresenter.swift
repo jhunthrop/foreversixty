@@ -214,6 +214,7 @@ struct HomeFlowPresenter {
         content.headLine = headLine(to: raid.startsAt, zone: zone, when: time)
         content.who = named.map { Copy.raidTabAs(name: $0.name, role: role) }
         content.signed = RaidPushPlateView.signedLine(raid)
+        content.pullTime = clock.clock(raid.startsAt)
         content.you = viewer.map { Self.you($0, answered: selected != nil) }
         content.answerTally = Self.answerTally(raid.counts)
         content.buffs = Self.buffs(raid.composition?.buffs ?? [])
@@ -299,17 +300,21 @@ struct HomeFlowPresenter {
         ]
     }
 
-    /// Who is coming by role from the one count model (rows 1 and 2): against the comp target when the
-    /// raid has one (`Healers 5/8 · 3 short`), the plain count without (`Healers 6`).
+    /// Who is coming by role from the one count model (rows 1 and 2): against the comp target the four
+    /// meters (`Melee 6 of 12`, dark ledger ios-2), the plain count without (`Tanks 3 · Healers 6 · Damage 15`).
     func tally(_ raid: RaidView) -> [RoleLineContent] {
         let counts = RaidRoleCounts.of(raid)
-        let target = raid.compTarget
-        let roles: [(wire: String, label: String, want: Int?)] = [
-            (RaidRoleCounts.tank, Copy.raidGroupTanks, target?.tanks),
-            (RaidRoleCounts.healer, Copy.raidGroupHealers, target?.healers),
-            (RaidRoleCounts.dps, Copy.homeRaidDamage, target.map { $0.melee + $0.ranged }),
-        ]
-        return roles.map { RoleLineContent(role: $0.label, have: counts.count($0.wire), want: $0.want, names: "") }
+        guard let target = raid.compTarget else {
+            return [
+                (Copy.raidGroupTanks, counts.tanks), (Copy.raidGroupHealers, counts.healers), (Copy.homeRaidDamage, counts.damage),
+            ].map { RoleLineContent(role: $0.0, have: $0.1, want: nil, names: "") }
+        }
+        return [
+            (Copy.raidGroupTanks, counts.tanks, target.tanks),
+            (Copy.raidGroupHealers, counts.healers, target.healers),
+            (Copy.raidGroupMelee, counts.melee, target.melee),
+            (Copy.raidGroupRanged, counts.ranged, target.ranged),
+        ].map { RoleLineContent(role: $0.0, have: $0.1, want: $0.2, names: "") }
     }
 
     func ready(_ check: ReadyCheck?) -> HomeLine? {
@@ -323,9 +328,7 @@ struct HomeFlowPresenter {
     func officer(_ inputs: HomeFlowInputs, raid: RaidView?) -> OfficerContent? {
         guard let badge = inputs.badge, badge.officer else { return nil }
         // Row 6: the raid's own not-answered list, the population Who is coming's foot counts.
-        // The badge's count when it is this raid's: the server's officer count, as the Guild plate reads it.
-        let count = raid.map { badge.raidId == $0.id ? badge.unanswered : $0.notAnsweredCount } ?? 0
-        let unanswered: HomeLine? = if let raid, count > 0 { unansweredLine(count, raid: raid) } else { nil }
+        let unanswered: HomeLine? = if let raid, raid.notAnsweredCount > 0 { unansweredLine(raid.notAnsweredCount, raid: raid) } else { nil }
         let applicants: HomeLine? = badge.applicants > 0 ? HomeLine(
             title: Copy.homeOfficerApplicants(n: badge.applicants),
             sub: inputs.applicants.first.map { applicant in

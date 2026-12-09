@@ -403,7 +403,7 @@ struct RaidHeadView: View {
     /// An officer's `5 have not answered · Ping on Discord ›` (the ping goes at once), and what it did.
     private var ping: some View {
         VStack(alignment: .leading, spacing: FSSpace.space2) {
-            UnansweredLine(title: Copy.homeOfficerUnanswered(n: content.unanswered), action: actions.ping, busy: content.pinging)
+            UnansweredLine(title: Copy.homeOfficerUnanswered(n: content.unanswered), action: actions.ping, busy: content.pinging, actionTitle: Copy.raidPingCount(n: content.unanswered))
             if let status = content.pingStatus {
                 Text(status).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
             }
