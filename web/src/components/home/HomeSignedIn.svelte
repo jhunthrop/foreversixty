@@ -19,6 +19,7 @@
     HOME_HERO_ID,
     characterFaction,
     paintHomeHero,
+    heroFigure,
     readHomeHeroConfig,
     showFaction,
   } from '../../lib/home/home-hero';
@@ -51,6 +52,14 @@
   let upgrades = $state<CachedUpgrades | null>(null);
   let currentDps = $state<number | null>(null);
   let loaded = $state(false);
+
+  /** The card's figure for the character's spec, where the gap row's arrow ends. */
+  function fullFigure(target: NonNullable<typeof character>): string | null {
+    const config = readHomeHeroConfig();
+    return config === null
+      ? null
+      : heroFigure(config, specViewKeyForCharacter(target), characterFaction(target));
+  }
 
   function heroRoot(): HTMLElement | null {
     return document.getElementById(HOME_HERO_ID);
@@ -136,7 +145,13 @@
   const gap = $derived<GapView | null>(
     character === null || !loaded
       ? null
-      : gapView({ name: character.name, gear: character.build?.gear, upgrades, currentDps }),
+      : gapView({
+          name: character.name,
+          gear: character.build?.gear,
+          upgrades,
+          currentDps,
+          fullDps: fullFigure(character),
+        }),
   );
   const bis = $derived(character === null ? null : bisLink(character));
   const classSlug = $derived(classSlugFromName(character?.class ?? ''));
@@ -162,12 +177,11 @@
       </p>
       {#if gap.to !== null}
         <p class="home-gap-figures" data-testid="home-gap-figures">
-          <span class="home-gap-label">{gapCopy.figures(gap.from !== null)}</span>
-          <span>
-            {#if gap.from !== null}{gap.from} <span aria-hidden="true">→</span><span class="sr-only">to</span>{' '}
-            {/if}<span class="home-gap-to">{gap.to}</span>
-            {gap.unit}
-          </span>
+          {#if gap.from !== null}{gap.from} <span aria-hidden="true">→&#32;</span><span class="sr-only"
+              >to</span
+            >
+          {/if}<span class="home-gap-to">{gap.to}</span>
+          {gap.unit}
         </p>
       {/if}
       <div class="home-gap-items">
@@ -234,11 +248,6 @@
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-  }
-  .home-gap-label {
-    display: block;
-    font: 400 12px/16px var(--font-body);
-    color: var(--color-label);
   }
   .home-gap-to {
     color: var(--color-figure);

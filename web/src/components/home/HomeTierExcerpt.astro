@@ -54,6 +54,9 @@ const { lists, testid, tenWide = false } = Astro.props;
             class:list={['home-excerpt-rows', { 'home-excerpt-rows--ten': tenWide }]}
             data-testid={`${testid}-rows`}
           >
+            <p class="home-excerpt-unit" aria-hidden="true">
+              {excerptCopy.unit}
+            </p>
             <RankList compact phoneFigures={1} label={excerptCopy.listLabel(faction)}>
               {rows.map((row) => (
                 <TierRankRow row={row} rows={rows} />
@@ -91,6 +94,14 @@ const { lists, testid, tenWide = false } = Astro.props;
     margin-left: auto;
     font-size: 14px;
     line-height: 20px;
+  }
+  /* The figures' unit and the gap's, over the two right-hand columns. */
+  .home-excerpt-unit {
+    margin: 0 0 2px;
+    padding-right: 16px;
+    text-align: right;
+    font: 400 12px/16px var(--font-body);
+    color: var(--color-muted);
   }
   .home-excerpt-empty {
     margin: 0;

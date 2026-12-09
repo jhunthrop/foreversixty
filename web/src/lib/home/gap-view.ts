@@ -14,8 +14,6 @@ export const GAP_TOP = 3;
 
 export const gapCopy = {
   slots: 'slots not yet best in slot',
-  /** Over the figures: the character's own sim, not the spec card's list figure. */
-  figures: (from: boolean): string => (from ? 'Your gear now → in full BiS' : 'Your gear in full BiS'),
   bisList: 'Your BiS list',
   noGear: (name: string): string => `${name}'s gear isn't imported.`,
   openSim: 'Open in the sim',
@@ -52,6 +50,9 @@ export interface GapInput {
   upgrades: CachedUpgrades | null;
   /** The sim of the imported gear, in the band's unit. */
   currentDps: number | null;
+  /** The spec's full best-in-slot figure as the card shows it ("1,053.1"): the arrow ends there,
+   *  so the row and the card read one number. */
+  fullDps: string | null;
 }
 
 /** A ring is a Finger, whichever of the two (the client's word). */
@@ -85,7 +86,7 @@ export function gapView(input: GapInput): GapView {
     kind: 'gap',
     count: result.upgrades.length,
     from: rate && input.currentDps !== null ? oneDecimal(input.currentDps) : null,
-    to: rate && upgrades.setDps !== undefined ? oneDecimal(upgrades.setDps) : null,
+    to: rate ? input.fullDps : null,
     unit,
     top,
   };

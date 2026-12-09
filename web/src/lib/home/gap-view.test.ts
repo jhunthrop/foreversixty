@@ -35,7 +35,6 @@ function cached(upgrades: SlotUpgrade[], scoreUnit: UpgradesResult['scoreUnit'] 
     band: 60,
     result: { upgrades, alreadyBis: [], totalGainDps: 0, scoreUnit, notSimCheckedCount: 0 },
     items,
-    setDps: 1053.1,
   };
 }
 
@@ -44,7 +43,13 @@ const GEAR = { head: 1 };
 
 describe('gapView', () => {
   it('counts the slots not yet best in slot and sets the sim beside the full set', () => {
-    const view = gapView({ name: 'Gohogs', gear: GEAR, upgrades: cached(ELEVEN), currentDps: 974.8 });
+    const view = gapView({
+      name: 'Gohogs',
+      gear: GEAR,
+      upgrades: cached(ELEVEN),
+      currentDps: 974.8,
+      fullDps: '1,053.1',
+    });
     expect(view).toMatchObject({ kind: 'gap', count: 11, from: '974.8', to: '1,053.1', unit: 'DPS' });
   });
 
@@ -59,6 +64,7 @@ describe('gapView', () => {
         upgrade('feet', 4, 1),
       ]),
       currentDps: null,
+      fullDps: '1,053.1',
     });
     if (view.kind !== 'gap') throw new Error(view.kind);
     expect(view.top.map((u) => u.line)).toEqual(['Head · +22.4 DPS', 'Finger · +12.5 DPS', 'Legs']);
@@ -67,18 +73,28 @@ describe('gapView', () => {
   });
 
   it('says the gear is not imported, never an assumed set', () => {
-    expect(gapView({ name: 'Gohogs', gear: undefined, upgrades: null, currentDps: null })).toEqual({
+    expect(
+      gapView({ name: 'Gohogs', gear: undefined, upgrades: null, currentDps: null, fullDps: null }),
+    ).toEqual({
       kind: 'no-gear',
       name: 'Gohogs',
     });
-    expect(gapView({ name: 'Gohogs', gear: {}, upgrades: cached(ELEVEN), currentDps: 900 }).kind).toBe(
-      'no-gear',
-    );
+    expect(
+      gapView({ name: 'Gohogs', gear: {}, upgrades: cached(ELEVEN), currentDps: 900, fullDps: null }).kind,
+    ).toBe('no-gear');
   });
 
   it('shows nothing without a published list, and no rate figures for a tank', () => {
-    expect(gapView({ name: 'A', gear: GEAR, upgrades: null, currentDps: null })).toEqual({ kind: 'none' });
-    const tank = gapView({ name: 'A', gear: GEAR, upgrades: cached(ELEVEN, 'tank_score'), currentDps: 500 });
+    expect(gapView({ name: 'A', gear: GEAR, upgrades: null, currentDps: null, fullDps: null })).toEqual({
+      kind: 'none',
+    });
+    const tank = gapView({
+      name: 'A',
+      gear: GEAR,
+      upgrades: cached(ELEVEN, 'tank_score'),
+      currentDps: 500,
+      fullDps: '1,053.1',
+    });
     expect(tank).toMatchObject({ kind: 'gap', from: null, to: null, unit: 'score' });
   });
 });

@@ -49,6 +49,11 @@ function paintSpecCrest(root: ParentNode, key: string): void {
   }
 }
 
+/** The card's figure for the spec ("1,053.1"), or null when the page carries no view for it. */
+export function heroFigure(config: HomeHeroConfig, key: string | undefined, faction: Faction): string | null {
+  return key === undefined ? null : (config.heroes[faction][key]?.value ?? null);
+}
+
 /** Paints the spec into the card; false when the page carries no view for it. */
 export function paintHomeHero(
   root: HTMLElement,
