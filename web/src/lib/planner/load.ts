@@ -3,9 +3,29 @@
 // per build id and a data swap never serves stale trees.
 import type { WeightsFile } from '../addon/score';
 import { query } from '../data/query';
-import { ITEM_SUPERSETS, currentItemsCover, type ItemSupersets } from './item-supersets';
 import type { ReferenceData } from './store.svelte';
 import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, TalentFile } from './types';
+
+/** Which older builds' item files the active build's file covers (item-supersets.ts reads the
+ *  sync's table; callers pass it in so this module never imports generated data). */
+export interface ItemSupersets {
+  /** The build the table was written against; a table for another build covers nothing. */
+  active: string;
+  /** Build -> the class slugs whose items the active build's file covers. */
+  builds: Readonly<Record<string, readonly string[]>>;
+}
+
+/** True when `currentBuild`'s items file for the class holds every item `build`'s did. */
+export function currentItemsCover(
+  table: ItemSupersets,
+  build: string,
+  currentBuild: string,
+  classSlug: string,
+): boolean {
+  if (build === currentBuild) return true;
+  if (table.active !== currentBuild) return false;
+  return table.builds[build]?.includes(classSlug) ?? false;
+}
 
 /** The one message the planner shows when data cannot be read; the UI adds a retry. */
 export const DATA_LOAD_FAILED = 'Talent data did not load';
@@ -72,7 +92,7 @@ export async function loadItemsWithCurrentFallback(
   build: string,
   currentBuild: string,
   classSlug: string,
-  supersets: ItemSupersets = ITEM_SUPERSETS,
+  supersets: ItemSupersets,
 ): Promise<ItemFile> {
   if (currentItemsCover(supersets, build, currentBuild, classSlug)) return loadItems(currentBuild, classSlug);
   const [own, current] = await Promise.all([

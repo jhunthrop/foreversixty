@@ -67,6 +67,8 @@ describe('loadItemsWithCurrentFallback', () => {
   const OLD = '1.60.1.70450';
   const CURRENT = '1.60.1.70707';
   const row = (id: number, name: string, icon: string) => ({ id, name, icon });
+  // A table that covers nothing: the export's own build is read beside the current one.
+  const NONE = { active: CURRENT, builds: {} };
 
   // An old export is read against its own build's items, but an item added since (Quick
   // Strike Ring 288927 on 1.60.1.70707) is only in the current build's file; without the
@@ -84,7 +86,7 @@ describe('loadItemsWithCurrentFallback', () => {
         items: [row(1, 'Renamed Bow', 'inv_bow_new'), row(288927, 'Quick Strike Ring', 'inv_jewelry_ring')],
       },
     });
-    const file = await loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter');
+    const file = await loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', NONE);
     expect(file.build).toBe(OLD);
     expect(file.items.find((item) => item.id === 288927)).toMatchObject({
       name: 'Quick Strike Ring',
@@ -103,7 +105,7 @@ describe('loadItemsWithCurrentFallback', () => {
         items: [row(288927, 'Quick Strike Ring', 'r')],
       },
     });
-    const file = await loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter');
+    const file = await loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', NONE);
     expect(file.items.map((item) => item.id)).toEqual([288927]);
   });
 
@@ -115,7 +117,7 @@ describe('loadItemsWithCurrentFallback', () => {
         items: [row(1, 'Bow', 'b')],
       },
     });
-    const file = await loadItemsWithCurrentFallback(CURRENT, CURRENT, 'hunter');
+    const file = await loadItemsWithCurrentFallback(CURRENT, CURRENT, 'hunter', NONE);
     expect(file.items).toHaveLength(1);
     expect(fetch).toHaveBeenCalledTimes(1);
   });
@@ -163,7 +165,7 @@ describe('loadItemsWithCurrentFallback', () => {
 
   it('rejects when the export build is broken rather than absent', async () => {
     stubFetch({ [`/data/${OLD}/items/hunter.json`]: {} }, 500);
-    await expect(loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter')).rejects.toThrow(DATA_LOAD_FAILED);
+    await expect(loadItemsWithCurrentFallback(OLD, CURRENT, 'hunter', NONE)).rejects.toThrow(DATA_LOAD_FAILED);
   });
 });
 

@@ -13,6 +13,7 @@
 //     player asks for a number. `init.pool` exists for tests and for the planner, which
 //     brings its own.
 import { loadPresetSets } from './preset-sets';
+import { ITEM_SUPERSETS } from '../planner/item-supersets';
 import { loadItemsWithCurrentFallback, loadReference, loadTalents, playableRaces } from '../planner/load';
 import type { Item, RaceRow, TalentFile } from '../planner/types';
 import { indexTalents } from '../planner/rules';
@@ -259,7 +260,7 @@ export function createSimStore(init: SimStoreInit) {
     // The character's own build names its items; an item added since (an old export wearing it)
     // takes the current build's name and icon.
     const itemFile = settle(
-      loadItemsWithCurrentFallback(loaded.tree_version, init.treeVersion, loaded.class_slug),
+      loadItemsWithCurrentFallback(loaded.tree_version, init.treeVersion, loaded.class_slug, ITEM_SUPERSETS),
     );
     // The talent file the character's point order was built against. `run()` needs a TalentIndex
     // to turn `point_order` into the engine's talents string, and this is the one place that
