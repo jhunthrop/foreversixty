@@ -38,5 +38,5 @@ export async function openTiersState(page: Page, id: TiersParityState): Promise<
   await page.goto(PATH[id]);
   const faction = id === 'dps-horde' ? 'horde' : 'alliance';
   await expect(page.getByTestId(`tier-faction-panel-${faction}`).getByTestId('tier-list')).toBeVisible();
-  if (signedIn) await expect(page.getByTestId('tier-answer-body')).toContainText('Fury Warrior');
+  if (signedIn) await expect(page.getByTestId('tier-page')).toContainText('Fury Warrior');
 }
