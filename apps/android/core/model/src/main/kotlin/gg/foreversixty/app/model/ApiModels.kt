@@ -3519,7 +3519,7 @@ data class SignupAnswer(
     @SerialName("confirmation") val confirmation: SignupConfirmation? = null,
 )
 
-/** The notification the app posts in place of the raid push after answering from it without opening (spec 2026-11-08-app-flows F1), composed on the server after the write. title is "You're In for Onyxia's Lair", "You're Late (30 min) for Onyxia's Lair", "You're on the Bench for ..." or "You're Out for ..."; body names the character, with the pull time (In, Late) or the arrival time (Late with minutes) in the guild's raid time zone ("Kraggor, arriving 8:30 pm CST."), and " Sunderfel moved to Bench." when the server benched another of the account's characters. The server always sends it; it is optional on SignupAnswer only so a client built before it still decodes. */
+/** The notification the app posts in place of the raid push after answering from it without opening (spec 2026-11-08-app-flows F1), composed on the server after the write. title is the zone and the answer in the shared words (shared.raid.answer.*): "Onyxia's Lair: Going", "Onyxia's Lair: Late, 30 min", "Onyxia's Lair: Bench", "Onyxia's Lair: Maybe" or "Onyxia's Lair: Can't"; body names the character, with the pull time (Going, Late) or the arrival time (Late with minutes) in the guild's raid time zone ("Kraggor, arriving 8:30 pm CST."), and " Sunderfel moved to Bench." when the server benched another of the account's characters. The server always sends it; it is optional on SignupAnswer only so a client built before it still decodes. */
 @Serializable
 data class SignupConfirmation(
     @SerialName("title") val title: String,

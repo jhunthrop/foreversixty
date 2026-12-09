@@ -483,7 +483,7 @@ class RaidLogicTest {
         assertEquals("in", service.signups.first().second.state)
         // The server's confirmation names the character and the pull time.
         assertEquals(
-            RaidPushPayload.Answer("You're In for Onyxia's Lair", "Gorvash, pull at 7 pm CST."),
+            RaidPushPayload.Answer("Onyxia's Lair: Going", "Gorvash, pull at 7 pm CST."),
             (outcome as RaidPushOutcome.Answered).answer,
         )
     }

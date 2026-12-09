@@ -18,6 +18,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/events"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
@@ -26,13 +27,12 @@ import (
 )
 
 // raidCopy is the words of the raid notifications. Every line names only what the raid page
-// shows a member.
+// shows a member. A line that names an answer is push.event.raid* in server.json, the answer
+// word from answerWords.
 var raidEventCopy = struct {
-	Posted, SignedOf, SignedOpen, Nudge, Moved, Cancelled, RosterIn, RosterBench, RosterOther string
-	Starting, Minute, Minutes, Short, ShortRole, ShortNotIn, LateChange, LateAnswer           string
-	ShortTitle, ShortTitleSeats                                                               string
-	MovedIn, MovedBench, MovedLate, MovedMaybe, MovedOut                                      string
-	ActionIn, ActionLate, ActionBench, ActionOut                                              string
+	Posted, SignedOf, SignedOpen, Nudge, Moved, Cancelled                           string
+	Starting, Minute, Minutes, Short, ShortRole, ShortNotIn, LateChange, LateAnswer string
+	ShortTitle, ShortTitleSeats                                                     string
 }{
 	Posted:          "%s. %s.",
 	SignedOf:        "%d of %d signed",
@@ -40,9 +40,6 @@ var raidEventCopy = struct {
 	Nudge:           "%s is today at %s. Are you coming?",
 	Moved:           "Moved to %s.",
 	Cancelled:       "This raid was cancelled.",
-	RosterIn:        "The roster is set. You are In.",
-	RosterBench:     "The roster is set. You are on the bench.",
-	RosterOther:     "The roster is set.",
 	Starting:        "Starts in %s.",
 	Minute:          "1 minute",
 	Minutes:         "%d minutes",
@@ -53,15 +50,6 @@ var raidEventCopy = struct {
 	LateAnswer:      "%s answered %s, %s before the start.",
 	ShortTitle:      "%s: %d %s short",
 	ShortTitleSeats: "%s: %d short",
-	MovedIn:         "An officer moved %s to In.",
-	MovedBench:      "An officer moved %s to the bench.",
-	MovedLate:       "An officer marked %s Late.",
-	MovedMaybe:      "An officer marked %s Maybe.",
-	MovedOut:        "An officer took %s off the roster.",
-	ActionIn:        "In",
-	ActionLate:      "Late",
-	ActionBench:     "Bench",
-	ActionOut:       "Out",
 }
 
 // SignupCharacterPlaceholder stands for the account's character in an action's path: the app
@@ -83,17 +71,15 @@ func signedWords(p notify.RaidPosted) string {
 	return fmt.Sprintf(raidEventCopy.SignedOpen, signed)
 }
 
-// signupActions are the In, Late, Bench and Out buttons: the sign-up PUT the app calls with
-// its own session token, in the background (Late's minutes, when picked, join the body).
+// signupActions are the Going, Late, Bench and Can't buttons: the sign-up PUT the app calls
+// with its own session token, in the background (Late's minutes, when picked, join the body).
 func signupActions(guildID, raidID int64) []events.Action {
 	path := fmt.Sprintf("/v1/guilds/%d/raids/%d/signups/%s", guildID, raidID, SignupCharacterPlaceholder)
-	action := func(state, title string) events.Action {
-		return events.Action{ID: "signup_" + state, Title: title, Method: "PUT", Path: path, Body: map[string]string{"state": state}}
+	action := func(state string) events.Action {
+		return events.Action{ID: "signup_" + state, Title: answerWords[state], Method: "PUT", Path: path,
+			Body: map[string]string{"state": state}}
 	}
-	return []events.Action{
-		action(SignupIn, raidEventCopy.ActionIn), action(SignupLate, raidEventCopy.ActionLate),
-		action(SignupBench, raidEventCopy.ActionBench), action(SignupOut, raidEventCopy.ActionOut),
-	}
+	return []events.Action{action(SignupIn), action(SignupLate), action(SignupBench), action(SignupOut)}
 }
 
 // raidEvent is the parts every raid event shares: the raid's title, its page, one thread per
@@ -107,11 +93,6 @@ func raidEvent(kind events.Kind, guildID int64, p notify.RaidPosted, key string,
 		Data: map[string]string{"guild_id": strconv.FormatInt(guildID, 10), "raid_id": strconv.FormatInt(p.RaidID, 10),
 			"starts_at": p.StartsAt.UTC().Format(time.RFC3339)},
 	}
-}
-
-// signupWords is each sign-up state in the raid card's own words.
-var signupWords = map[string]string{
-	SignupIn: "I'm in", SignupLate: "Late", SignupBench: "Bench", SignupMaybe: "Maybe", SignupOut: "Can't come",
 }
 
 // zoneName is the raid's zone as a player names it, the raid's title when the zone is unknown.
@@ -199,11 +180,11 @@ func rosterSetEvent(guildID int64, p notify.RaidPosted, userID int64, state stri
 		events.Users(userID))
 	switch state {
 	case SignupIn, SignupLate:
-		e.Body = raidEventCopy.RosterIn
+		e.Body = copygen.Fill(copygen.PushEventRaidRosterPlace, "{answer}", answerWords[SignupIn])
 	case SignupBench:
-		e.Body = raidEventCopy.RosterBench
+		e.Body = copygen.Fill(copygen.PushEventRaidRosterPlace, "{answer}", answerWords[SignupBench])
 	default:
-		e.Body = raidEventCopy.RosterOther
+		e.Body = copygen.PushEventRaidRosterSet
 	}
 	return e
 }
@@ -304,20 +285,20 @@ func joinSentences(sentences ...string) string {
 	return strings.Join(out, " ")
 }
 
-// lateChange is the raider who answered Can't come close to the start: the character, its class
+// lateChange is the raider who answered Can't close to the start: the character, its class
 // (the name's colour) and its answer before ("" when it had none).
 type lateChange struct {
 	key, name, class, was string
 }
 
 // lateChangeEvent tells the officers in the raid card's words, the earlier answer beside it:
-// "Uzi changed to Can't come (was I'm in), 3 hours before the start."
+// "Uzi changed to Can't (was Going), 3 hours before the start."
 func lateChangeEvent(guildID int64, p notify.RaidPosted, c lateChange, before time.Duration) events.Event {
 	e := raidEvent(events.RaidLateChange, guildID, p, raidKey(events.RaidLateChange, p, c.key),
 		events.Audience{Kind: events.ToGuildOfficers, GuildID: guildID})
 	name := events.Name(c.name, c.class)
-	out, hours := events.Text(signupWords[SignupOut]), events.Text(roundedHours(before))
-	if was, ok := signupWords[c.was]; ok && c.was != SignupOut {
+	out, hours := events.Text(answerWords[SignupOut]), events.Text(roundedHours(before))
+	if was, ok := answerWords[c.was]; ok && c.was != SignupOut {
 		e.Segments = events.Segmentf(raidEventCopy.LateChange, name, out, events.Text(was), hours)
 	} else {
 		e.Segments = events.Segmentf(raidEventCopy.LateAnswer, name, out, hours)
@@ -464,11 +445,7 @@ func (s *Service) publishLateChange(ctx context.Context, raid Raid, c lateChange
 func rosterMovedEvent(guildID int64, p notify.RaidPosted, userID int64, name, was, now string, at time.Time) events.Event {
 	e := raidEvent(events.RaidRosterMoved, guildID, p,
 		raidKey(events.RaidRosterMoved, p, name, was, now, strconv.FormatInt(at.UnixNano(), 10)), events.Users(userID))
-	format := map[string]string{
-		SignupIn: raidEventCopy.MovedIn, SignupBench: raidEventCopy.MovedBench,
-		SignupLate: raidEventCopy.MovedLate, SignupMaybe: raidEventCopy.MovedMaybe, SignupOut: raidEventCopy.MovedOut,
-	}[now]
-	e.Body = fmt.Sprintf(format, name)
+	e.Body = copygen.Fill(copygen.PushEventRaidOfficerMoved, "{name}", name, "{answer}", answerWords[now])
 	return e
 }
 

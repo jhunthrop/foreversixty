@@ -94,11 +94,11 @@ func TestRaidEventsReadPlainlyAndThreadPerRaid(t *testing.T) {
 		t.Fatal("a moved raid is not nudged again")
 	}
 	late := lateChangeEvent(3, p, lateChange{key: "k", name: "Kraggor", class: "warrior", was: SignupIn}, 5*time.Hour)
-	if late.Body != "Kraggor changed to Can't come (was I'm in), 5 hours before the start." || late.Data["class"] != "warrior" ||
+	if late.Body != "Kraggor changed to Can't (was Going), 5 hours before the start." || late.Data["class"] != "warrior" ||
 		late.Crest != "warrior" || len(late.Segments) == 0 || late.Segments[0].Class != "warrior" {
 		t.Fatalf("late %+v", late)
 	}
-	if e := lateChangeEvent(3, p, lateChange{key: "k", name: "Kraggor", class: "warrior"}, time.Hour); e.Body != "Kraggor answered Can't come, 1 hour before the start." {
+	if e := lateChangeEvent(3, p, lateChange{key: "k", name: "Kraggor", class: "warrior"}, time.Hour); e.Body != "Kraggor answered Can't, 1 hour before the start." {
 		t.Fatalf("late without a prior answer %q", e.Body)
 	}
 	// Every raid event carries its start, so the web writes it in the viewer's zone and folds a
@@ -106,8 +106,14 @@ func TestRaidEventsReadPlainlyAndThreadPerRaid(t *testing.T) {
 	if posted.Data["starts_at"] != "2026-11-05T02:00:00Z" || late.Data["starts_at"] != "2026-11-05T02:00:00Z" {
 		t.Fatalf("starts_at %q %q", posted.Data["starts_at"], late.Data["starts_at"])
 	}
-	if e := rosterSetEvent(3, p, 7, SignupBench, time.Unix(1, 0)); e.Body != raidEventCopy.RosterBench || e.Audience.UserIDs[0] != 7 {
+	if e := rosterSetEvent(3, p, 7, SignupBench, time.Unix(1, 0)); e.Body != "The roster is set: Bench." || e.Audience.UserIDs[0] != 7 {
 		t.Fatalf("roster %+v", e)
+	}
+	if e := rosterSetEvent(3, p, 7, SignupLate, time.Unix(1, 0)); e.Body != "The roster is set: Going." {
+		t.Fatalf("roster late %q", e.Body)
+	}
+	if titles := []string{posted.Actions[0].Title, posted.Actions[1].Title, posted.Actions[2].Title, posted.Actions[3].Title}; !slices.Equal(titles, []string{"Going", "Late", "Bench", "Can't"}) {
+		t.Fatalf("action titles %v", titles)
 	}
 	for _, e := range []events.Event{posted, moved, raidNudgeEvent(3, p, []int64{1}), raidStartingEvent(3, p, time.Hour, events.Users(1), ""), raidShortEvent(3, p, reminderLead, 0, true)} {
 		if err := e.Validate(); err != nil {
@@ -357,7 +363,7 @@ func TestRaidWritesPublishTheirEvents(t *testing.T) {
 		t.Fatalf("lock %d", res.StatusCode)
 	}
 	roster := pub.waitFor(t, events.RaidRosterSet, 1)
-	if len(roster) != 1 || roster[0].Audience.UserIDs[0] != w.member || roster[0].Body != raidEventCopy.RosterBench {
+	if len(roster) != 1 || roster[0].Audience.UserIDs[0] != w.member || roster[0].Body != "The roster is set: Bench." {
 		t.Fatalf("roster %+v", roster)
 	}
 	if res := w.h.do(http.MethodPost, w.path("/raids/%d/cancel", raid.ID), ""); res.StatusCode != http.StatusOK {
@@ -376,7 +382,7 @@ func TestAnOutInsideADayTellsTheOfficers(t *testing.T) {
 	w.signup(t, raid.ID, memberKeyA, `{"state":"in"}`)
 	w.signup(t, raid.ID, memberKeyA, `{"state":"out"}`)
 	late := pub.waitFor(t, events.RaidLateChange, 1)[0]
-	if late.Audience.Kind != events.ToGuildOfficers || !strings.HasPrefix(late.Body, "Kraggor changed to Can't come (was I'm in), ") ||
+	if late.Audience.Kind != events.ToGuildOfficers || !strings.HasPrefix(late.Body, "Kraggor changed to Can't (was Going), ") ||
 		late.Data["class"] != "warrior" {
 		t.Fatalf("late %+v", late)
 	}
@@ -443,7 +449,7 @@ func TestAnOfficerMovingAPlayerOnASetRosterTellsThem(t *testing.T) {
 		t.Fatalf("moves %+v", got)
 	}
 	bodies := map[int64]string{got[0].Audience.UserIDs[0]: got[0].Body, got[1].Audience.UserIDs[0]: got[1].Body}
-	if bodies[w.member] != "An officer moved Kraggor to the bench." || bodies[w.member2] != "An officer moved Mirelle to In." {
+	if bodies[w.member] != "An officer moved Kraggor to Bench." || bodies[w.member2] != "An officer moved Mirelle to Going." {
 		t.Fatalf("bodies %v", bodies)
 	}
 }

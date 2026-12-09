@@ -908,6 +908,30 @@ var PushEventBossFights = Plural{Count: "n", One: "1 boss fight", Other: "{n} bo
 // PushEventLogKillsNone is push.event.logKillsNone: no kills
 const PushEventLogKillsNone = "no kills"
 
+// PushEventRaidAnswered is push.event.raidAnswered: {raid}: {answer}
+const PushEventRaidAnswered = "{raid}: {answer}"
+
+// PushEventRaidAnsweredLate is push.event.raidAnsweredLate: {raid}: {answer}, {minutes} min
+const PushEventRaidAnsweredLate = "{raid}: {answer}, {minutes} min"
+
+// PushEventRaidPull is push.event.raidPull: {name}, pull at {time}.
+const PushEventRaidPull = "{name}, pull at {time}."
+
+// PushEventRaidArriving is push.event.raidArriving: {name}, arriving {time}.
+const PushEventRaidArriving = "{name}, arriving {time}."
+
+// PushEventRaidName is push.event.raidName: {name}.
+const PushEventRaidName = "{name}."
+
+// PushEventRaidRosterSet is push.event.raidRosterSet: The roster is set.
+const PushEventRaidRosterSet = "The roster is set."
+
+// PushEventRaidRosterPlace is push.event.raidRosterPlace: The roster is set: {answer}.
+const PushEventRaidRosterPlace = "The roster is set: {answer}."
+
+// PushEventRaidOfficerMoved is push.event.raidOfficerMoved: An officer moved {name} to {answer}.
+const PushEventRaidOfficerMoved = "An officer moved {name} to {answer}."
+
 // DiscordEmbedLogVisibleName is discord.embed.logVisibleName: Visible to
 const DiscordEmbedLogVisibleName = "Visible to"
 
