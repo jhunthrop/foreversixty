@@ -2,7 +2,7 @@
   "spec": "paladin-retribution",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-08T19:33:58Z",
+  "generated_at": "2026-12-09T22:36:08Z",
   "bands": [
     {
       "spec": "paladin-retribution",
@@ -1148,8 +1148,8 @@
         "finger2: Lorekeeper's Ring",
         "main_hand: Verigan's Fist"
       ],
-      "weights_run_seconds": 6.180735001,
-      "verify_run_seconds": 15.84758729,
+      "weights_run_seconds": 9.457146496,
+      "verify_run_seconds": 23.374161537,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2391,8 +2391,8 @@
         "finger2: Legionnaire's Band",
         "main_hand: Forsaken Greataxe"
       ],
-      "weights_run_seconds": 6.180735001,
-      "verify_run_seconds": 16.322385333,
+      "weights_run_seconds": 9.457146496,
+      "verify_run_seconds": 23.277223277,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3728,8 +3728,8 @@
         "finger2: Lorekeeper's Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 6.775169149,
-      "verify_run_seconds": 17.456532941,
+      "weights_run_seconds": 10.426095647,
+      "verify_run_seconds": 26.162317545999997,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5045,8 +5045,8 @@
         "finger2: Advisor's Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 6.775169149,
-      "verify_run_seconds": 16.380731435,
+      "weights_run_seconds": 10.426095647,
+      "verify_run_seconds": 24.713256861,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6419,8 +6419,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Libram of Invocation"
       ],
-      "weights_run_seconds": 6.70105213,
-      "verify_run_seconds": 17.146043125,
+      "weights_run_seconds": 10.330713944,
+      "verify_run_seconds": 23.858538525,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7777,8 +7777,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Libram of Invocation"
       ],
-      "weights_run_seconds": 6.70105213,
-      "verify_run_seconds": 23.115291467000002,
+      "weights_run_seconds": 10.330713944,
+      "verify_run_seconds": 34.707528239,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9347,8 +9347,8 @@
         "trinket2: Thunderbrew's Boot Flask",
         "main_hand: Warmonger"
       ],
-      "weights_run_seconds": 6.569150286,
-      "verify_run_seconds": 27.144259121,
+      "weights_run_seconds": 10.1733549,
+      "verify_run_seconds": 39.617594696,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10890,8 +10890,8 @@
         "trinket2: Rune of the Guard Captain",
         "main_hand: Warmonger"
       ],
-      "weights_run_seconds": 6.569150286,
-      "verify_run_seconds": 23.321497754,
+      "weights_run_seconds": 10.1733549,
+      "verify_run_seconds": 33.410174215,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12597,8 +12597,8 @@
         "main_hand: Blade of Hanna",
         "ranged: Libram of Fervor"
       ],
-      "weights_run_seconds": 6.603095254,
-      "verify_run_seconds": 96.459283095,
+      "weights_run_seconds": 10.650949337,
+      "verify_run_seconds": 133.742508197,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14275,8 +14275,8 @@
         "main_hand: Blade of Hanna",
         "ranged: Libram of Fervor"
       ],
-      "weights_run_seconds": 6.603095254,
-      "verify_run_seconds": 86.88158825100001,
+      "weights_run_seconds": 10.650949337,
+      "verify_run_seconds": 119.64009779199999,
       "coverage": {
         "back": {
           "eligible": 472,
@@ -15917,8 +15917,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Libram of Law"
       ],
-      "weights_run_seconds": 6.822731733,
-      "verify_run_seconds": 93.308392257,
+      "weights_run_seconds": 10.386529299,
+      "verify_run_seconds": 129.506053363,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17615,8 +17615,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Libram of Law"
       ],
-      "weights_run_seconds": 6.822731733,
-      "verify_run_seconds": 94.53588070800001,
+      "weights_run_seconds": 10.386529299,
+      "verify_run_seconds": 132.899679816,
       "coverage": {
         "back": {
           "eligible": 472,
