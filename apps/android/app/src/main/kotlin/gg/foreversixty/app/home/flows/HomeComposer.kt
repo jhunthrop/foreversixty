@@ -82,7 +82,10 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
         return HomeBlock.Upgrades(rows, run, home.dataBuild, upgradesMeta(home, unit), syncedStamp(home), syncAge(home)?.isStale() == true)
     }
 
-    /** One upgrade: `Head · Blacksmithing · 4% · replaces Lionheart Helm` (round 2: the drop chance, the worn item). */
+    /**
+     * One upgrade on one line, slot then source (board android-1): `Head · Onyxia's Lair · 4%`. What it replaces
+     * is the item sheet's to say.
+     */
     private fun upgradeLine(upgrade: HomeUpgrade, unit: String): UpgradeLine {
         val pick = upgrade.pick
         val gain = upgrade.gain?.takeIf { upgrade.modelled }
@@ -90,7 +93,6 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
             upgrade.slotLabel,
             pick.sourceLine,
             pick.dropChance?.let(::percent),
-            upgrade.worn?.takeIf { it.known }?.name?.let { res.getString(R.string.home_upgrades_replacesWorn, it) },
         ).joinToString(SEPARATOR)
         return UpgradeLine(
             look = ItemLook(pick.id, pick.name, pick.quality, pick.icon, pick.itemLevel),

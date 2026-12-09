@@ -64,6 +64,9 @@ internal class WidgetStyles(private val fit: Float, private val unscaled: Float)
     /** The card's four lines (mocks `widgets-guild`, `-noguild`, `-open`): label 12, big 30, name 15, line 13. */
     val cardKey = style(12f, FsColor.ledgerInk2, FontWeight.Bold)
     val cardName = style(15f, FsColor.ledgerInk1, FontWeight.Bold)
+
+    /** An item's name in its quality colour. */
+    fun itemName(quality: Color): TextStyle = style(14f, quality, FontWeight.Bold)
     val cardLine = style(13f, FsColor.ledgerInk2)
 
     fun cardBig(color: Color = FsColor.ledgerInk1): TextStyle =

@@ -49,6 +49,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.STRICT_SNAPSHOT
 
 /**
@@ -115,11 +116,11 @@ class WidgetScreenshotTest {
         },
     )
 
-    private val unsigned = patch("my" to patch("state" to null, "spec" to "Elemental", "role" to "dps"))
+    private val unsigned = patch("my" to patch("state" to null, "spec" to BoardDay.SPEC, "role" to "dps"))
     private val noSpec = patch("my" to patch("state" to null, "spec" to null, "role" to "dps"))
     private val locked = patch("status" to "locked", "can_sign_up" to false)
     private val cancelled = patch("status" to "cancelled", "can_sign_up" to false)
-    private fun answered(state: String) = patch("my" to patch("state" to state, "spec" to "Elemental", "role" to "dps"))
+    private fun answered(state: String) = patch("my" to patch("state" to state, "spec" to BoardDay.SPEC, "role" to "dps"))
 
     private fun noRaid(): WidgetSnapshot = WidgetTestData.snapshot().let { it.copy(widget = it.widget.copy(nextRaid = null)) }
 
@@ -195,8 +196,8 @@ class WidgetScreenshotTest {
 
     @Test
     fun nextUpgrade() {
-        upgrades("and-upgrade2x2", WidgetTestData.snapshot(), medium = false)
-        upgrades("and-upgrade4x2", WidgetTestData.snapshot(), medium = true)
+        upgrades("and-upgrade2x2", WidgetTestData.boardSnapshot(), medium = false)
+        upgrades("and-upgrade4x2", WidgetTestData.boardSnapshot(), medium = true)
         upgrades("and-upgrade2x2-no-gear", WidgetTestData.snapshot("widget.get.no-guild"), medium = false)
         upgrades("and-upgrade4x2-no-gear", WidgetTestData.snapshot("widget.get.no-guild"), medium = true)
         upgrades("and-upgrade2x2-no-home", WidgetTestData.snapshot().let { it.copy(widget = it.widget.copy(upgrades = null)) }, medium = false)

@@ -21,6 +21,7 @@ import gg.foreversixty.app.navigation.ForeverTabScaffold
 import gg.foreversixty.app.navigation.TabBadges
 import gg.foreversixty.app.raids.logic.SignupState
 import gg.foreversixty.app.raids.ui.LocalRaidIconBuild
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.PARITY_PIXEL_9
 import gg.foreversixty.app.testing.ParityCheck
 import org.junit.Rule
@@ -73,10 +74,10 @@ class RaidTabParityTest {
         }
     }
 
-    /** The bar's character: none signed out, else Thandrel (the mocks' portraits). */
+    /** The bar's character: none signed out, else Gorvash. */
     private fun barFor(view: RaidTabView): AccountCharacter? = when (view) {
         RaidTabView.SignedOut -> null
-        else -> MenuFixtures.thandrel
+        else -> MenuFixtures.gorvash
     }
 }
 
@@ -96,13 +97,13 @@ object RaidTabFixtures {
     private val coming = listOf(
         role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
         role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)"),
-        role("Damage", 14, 28, "Thandrel, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
+        role("Damage", BoardDay.DAMAGE, BoardDay.DAMAGE_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
     )
 
     /** The lines under Who is coming: the other answers and what the comp misses; officers also see readiness. */
     // Row 6: the foot's not answered is the same population as Needs you's `5 have not answered`.
     private fun foot(officer: Boolean) = listOfNotNull(
-        RoleFoot("Bench 1 · Can't 3 · 5 not answered"),
+        RoleFoot("Bench ${BoardDay.BENCH} · Can't ${BoardDay.CANT} · ${BoardDay.NOT_ANSWERED} not answered"),
         RoleFoot("Missing Fort · WF 1 of 2", cover = COVER),
         RoleFoot(
             "Not synced this week: Kaelra, Thalrin, Brakka, Mirethil",
@@ -129,9 +130,9 @@ object RaidTabFixtures {
 
     fun head(answer: SignupState, lateMinutes: Int? = null, control: AnswerControl = AnswerControl()) =
         HomeFixtures.raid(answer, lateOpen = answer == SignupState.Late).copy(
-            headLine = "Sat 19 Dec, 7:00 pm CST · pull in 2 h 48 min",
+            headLine = "${BoardDay.WHEN} · pull in ${BoardDay.TO_PULL}",
             facts = "Invites 6:45 pm · 40-man",
-            who = "As Thandrel, Damage",
+            who = BoardDay.WHO,
             lateMinutes = lateMinutes,
             control = control,
         )
@@ -139,7 +140,7 @@ object RaidTabFixtures {
     fun guild(officer: Boolean = false) = RaidTabView.Guild(
         guild = "Olympus XXVII",
         next = head(SignupState.In),
-        needs = if (officer) OfficerItems("3 have not answered, 1 of them a healer", "Healers short by 2", "1 applicant", "Mirelle, Holy Priest 60, 2 min ago") else null,
+        needs = if (officer) HomeFixtures.OFFICER else null,
         needsCount = 6,
         live = null,
         roles = coming,
@@ -147,7 +148,7 @@ object RaidTabFixtures {
         notes = NOTES,
         needsFirst = officer,
         ready = ready,
-        readyStamp = "From your last log-out, 9 h ago",
+        readyStamp = "From your last log-out, 2 h ago",
         pages = pages,
     )
 
@@ -158,11 +159,11 @@ object RaidTabFixtures {
         foot = emptyList(),
         notes = null,
         next = null,
-        live = RaidLiveModel(41, "Olympus XXVII · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · 22 in, 1 late · you are In as Thandrel, Damage"),
+        live = RaidLiveModel(41, "${BoardDay.GUILD} · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · ${BoardDay.GOING} in, ${BoardDay.LATE} late · you are In as ${BoardDay.CHARACTER}, ${BoardDay.ROLE}"),
         roles = listOf(
             role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
             role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late\u00a0·\u00a015\u00a0min)"),
-            role("Damage", 14, 28, "Thandrel, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
+            role("Damage", BoardDay.DAMAGE, BoardDay.DAMAGE_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 11 more", "6 melee, 8 ranged"),
         ),
     )
 }

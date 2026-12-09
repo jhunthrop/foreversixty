@@ -14,6 +14,7 @@ import gg.foreversixty.app.push.NotificationsLine
 import gg.foreversixty.app.model.NotificationSettings
 import gg.foreversixty.app.raids.RaidFixture
 import gg.foreversixty.app.raids.resources
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.PARITY_PIXEL_9_TALL
 import gg.foreversixty.app.testing.ParityCheck
 import kotlinx.serialization.json.jsonObject
@@ -38,7 +39,7 @@ class MenuParityTest {
 
     @Test fun menuAt2() = state("menu", MenuFixtures.all, fontScale = 2f)
 
-    @Test fun menuOne() = state("menu-one", listOf(MenuFixtures.thandrel))
+    @Test fun menuOne() = state("menu-one", listOf(MenuFixtures.gorvash))
 
     @Test fun menuLow() = state("menu-low", MenuFixtures.all, lowOpen = true)
 
@@ -69,12 +70,12 @@ class MenuParityTest {
     }
 }
 
-/** The mock's account: Thandrel (the main) and the alts of `ws_app_flows.py` CHARACTERS and LOW, avatars and factions as there. */
+/** The account: Gorvash (the main, an officer of the Horde guild, his crest until a portrait arrives) and the alts of `ws_app_flows.py` CHARACTERS and LOW. */
 object MenuFixtures {
-    /** The parity clock (design/parity.md "Native"). */
-    val NOW: Instant = Instant.parse("2026-11-06T18:00:00Z")
+    /** The board's clock (BoardDay). */
+    val NOW: Instant = BoardDay.NOW
 
-    private val guild = CharacterGuild(id = 2, name = "Olympus XXVII", rank = "Raider", verified = true)
+    private val guild = CharacterGuild(id = 2, name = BoardDay.GUILD, rank = "Officer", verified = true)
 
     private fun character(
         name: String,
@@ -100,10 +101,10 @@ object MenuFixtures {
         itemLevel = itemLevel,
     )
 
-    val thandrel = character("Thandrel", "warrior", "fury", 60, guilded = true)
+    val gorvash = character(BoardDay.CHARACTER, "warrior", "fury", 60, guilded = true, avatar = false, faction = "horde", itemLevel = BoardDay.ITEM_LEVEL)
     val all = listOf(
-        thandrel,
-        character("Lightvow", "paladin", "holy", 60, guilded = true, itemLevel = 61),
+        gorvash,
+        character("Lightvow", "paladin", "holy", 60, itemLevel = 61),
         character("Kaelor", "mage", "frost", 47, faction = "horde", itemLevel = 44),
         character("Felsnap", "hunter", "beast mastery", 34, itemLevel = 31),
         character("Brewmist", "shaman", "enhancement", 22, faction = "horde", itemLevel = 19),
@@ -139,8 +140,11 @@ object MenuFixtures {
         val raw = requireNotNull(javaClass.classLoader?.getResource("fixtures/app/me.json")) { "no me.json" }.readText()
         val data = requireNotNull(ApiJson.parseToJsonElement(raw).jsonObject["data"])
         return ApiJson.decodeFromJsonElement(Me.serializer(), data)
-            .copy(characters = characters, mainCharacterKey = thandrel.key, bnetImportedAt = "2026-11-06T16:00:00Z")
+            .copy(characters = characters, mainCharacterKey = gorvash.key, bnetImportedAt = BNET_IMPORTED)
     }
 
-    fun model(characters: List<AccountCharacter>): MenuModel = MenuModel.of(me(characters), thandrel, NOW)
+    fun model(characters: List<AccountCharacter>): MenuModel = MenuModel.of(me(characters), gorvash, NOW)
+
+    /** Battle.net refreshed 4 min before now (board android-6). */
+    private const val BNET_IMPORTED = "2026-12-19T20:44:00Z"
 }

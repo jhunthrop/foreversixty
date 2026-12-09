@@ -18,6 +18,7 @@ import gg.foreversixty.app.raids.logic.AssignmentEncounterLine
 import gg.foreversixty.app.raids.logic.RaidJobLine
 import gg.foreversixty.app.raids.logic.SignupState
 import gg.foreversixty.app.raids.ui.LocalRaidIconBuild
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.PARITY_PIXEL_9
 import gg.foreversixty.app.testing.ParityCheck
 import org.junit.Rule
@@ -74,7 +75,7 @@ class GuildTabParityTest {
     ) =
         ParityCheck.state(compose, screen, expectedDrift = drift) {
             Tab(TabBadges(guild = guild, activity = activity)) {
-                val bar = if (felsnap) MenuFixtures.all.first { it.name == "Felsnap" } else MenuFixtures.thandrel
+                val bar = if (felsnap) MenuFixtures.all.first { it.name == "Felsnap" } else MenuFixtures.gorvash
                 RaidTabScreen(view, RaidTabActions(), topBar = { CharacterBar(bar, "Guild") })
             }
         }
@@ -92,9 +93,9 @@ class GuildTabParityTest {
     }
 }
 
-/** The mock's guild for the Guild tab: Olympus XXVII, 38 members, 31 at 60; Thandrel at 60, Felsnap at 36. */
+/** The board's guild for the Guild tab: Olympus XXVII (Horde), 38 members, 31 at 60; Gorvash at 60, Felsnap at 36. */
 object GuildTabFixtures {
-    private val head = GuildTabHead("Olympus XXVII", "alliance", null, "38 members · Alliance · US PvP")
+    private val head = GuildTabHead(BoardDay.GUILD, "horde", null, "38 members · Horde · US PvP")
 
     private val recent = listOf(
         GuildMemberLine("Grunvald", "warrior", null, "60 · Protection Warrior · ilvl 66", "just now"),
@@ -113,7 +114,7 @@ object GuildTabFixtures {
         "Onyxia's Lair", "Wed 16 Dec",
         listOf(
             GuildLootNight.Drop(18205, "Eskhandar's Collar", "inv_jewelry_necklace_07", 4, "Kraggor", "warrior"),
-            GuildLootNight.Drop(17067, "Ancient Cornerstone Grimoire", "inv_misc_book_07", 4, "Thandrel", "warrior", yours = true),
+            GuildLootNight.Drop(17068, "Deathbringer", "inv_axe_09", 4, BoardDay.CHARACTER, "warrior", yours = true),
             GuildLootNight.Drop(18422, "Head of Onyxia", "inv_misc_head_dragon_01", 4, null, null),
         ),
     )
@@ -130,7 +131,7 @@ object GuildTabFixtures {
         GuildMemberLine("Kaelra", "mage", null, "Frost Mage · ilvl 61", "22 DPS"),
     )
 
-    private val yourAttendance = GuildMemberLine("Thandrel", "warrior", null, "Fury Warrior", "7 of 8 nights")
+    private val yourAttendance = GuildMemberLine(BoardDay.CHARACTER, "warrior", null, "Fury Warrior", "7 of 8 nights")
 
     private val logs = listOf(
         GuildLogLine("r3", "UBRS, Sunday", "Blackrock Spire · 7/8 kills · 1 h 32 min", "Sun 13 Dec", clean = false),
@@ -141,7 +142,7 @@ object GuildTabFixtures {
     private val officerRows = listOf(
         OfficerShortcut(OfficerKind.Plan, "Plan a raid", "Onyxia Wed, Barrow Deeps Sat", null),
         OfficerShortcut(OfficerKind.Applications, "Applications", "Mirelle, Holy Priest 60", "1 waiting"),
-        OfficerShortcut(OfficerKind.Setup, "Setup", "Discord bot, raid schedule and addon sync to go", "4 of 8 done"),
+        OfficerShortcut(OfficerKind.Setup, "Setup", "Addon sync to go", "5 of 6 done"),
     )
 
     private fun sections(leveler: Boolean, officer: Boolean) = GuildTabSections(
@@ -183,7 +184,7 @@ object GuildTabFixtures {
                 ),
                 slot("off_tank_heals", "Off tank healers", 2),
                 slot("fear_cover", "Fear cover", 2, picked("Mirethil", "priest")),
-                slot("whelps_west", "Whelps, west cave", 3, picked("Thandrel", "warrior", own = true), picked("Kaelra", "mage"), picked("Thalrin", "hunter")),
+                slot("whelps_west", "Whelps, west cave", 3, picked(BoardDay.CHARACTER, "warrior", own = true), picked("Kaelra", "mage"), picked("Thalrin", "hunter")),
                 slot("whelps_east", "Whelps, east cave", 3),
             ),
         ),
@@ -215,8 +216,8 @@ object GuildTabFixtures {
     fun noGuild(leveler: Boolean) = RaidTabView.NoGuild(
         if (leveler) "Beast Mastery Hunter" else "Fury Warrior",
         listOf(
-            RecruitingGuild(2, "Olympus XXVII", "Alliance · Wed and Sat, 7:00 pm CST · needs damage", applied = "Applied Mon"),
-            RecruitingGuild(3, "Dawnbreak", "Alliance · Tue and Thu, 9:00 pm EST · needs damage"),
+            RecruitingGuild(2, BoardDay.GUILD, "Horde · Wed and Sat, 7:00 pm CST · needs damage", applied = "Applied Mon"),
+            RecruitingGuild(3, "Dawnbreak", "Horde · Tue and Thu, 9:00 pm EST · needs damage"),
         ),
         raidsOpen = if (leveler) "Raids open at 60 · you're 36" else null,
     )

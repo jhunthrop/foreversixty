@@ -88,6 +88,8 @@ data class UpgradeFigures(
     /** The next upgrade's gain, `+14.5 DPS`, and its item with where it comes from (`Lionheart Helm, Blacksmithing`). */
     val gain: String? = null,
     val item: String? = null,
+    /** The next upgrade's slot and where it comes from, `Head · Blacksmithing` (round 2 MUST 8). */
+    val where: String? = null,
 )
 
 /**
@@ -197,7 +199,7 @@ class WidgetFigures(private val res: Resources, private val zone: ZoneId = ZoneI
     private fun liveLine(invites: Instant?, start: Instant, coming: String?): String {
         val time = invites?.let { res.getString(R.string.live_invitesAt, clock.guildClock(it, zone)) }
             ?: res.getString(R.string.live_startsAt, clock.guildClock(start, zone))
-        return listOfNotNull(time, coming).joinToString(" · ")
+        return listOfNotNull(time, coming).joinToString(SEPARATOR)
     }
 
     /** `18 in, 3 late · 2 tanks, 5 heals` when the server sent all four counts. */
@@ -265,6 +267,7 @@ class WidgetFigures(private val res: Resources, private val zone: ZoneId = ZoneI
             className = className,
             gain = rows.firstOrNull()?.gain,
             item = first?.let { row -> row.pick.sourceLine?.let { res.getString(R.string.widget_card_item, row.pick.name, it) } ?: row.pick.name },
+            where = first?.let { row -> listOfNotNull(row.slotLabel, row.pick.sourceLine).joinToString(SEPARATOR) },
         )
     }
 
@@ -383,3 +386,6 @@ sealed interface Countdown {
         }
     }
 }
+
+/** Between the parts of a line, `Head · Blacksmithing`. */
+private const val SEPARATOR = " · "

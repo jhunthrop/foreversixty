@@ -51,9 +51,9 @@ class NotAnsweredTest {
         assertEquals("healers short by 2", c.facts.last())
         assertEquals("Mention the 1 healer in Discord", c.mention?.role)
         assertEquals("Mention all 3", c.mention?.all)
-        assertEquals("3 of 31, healers first", c.listMeta)
+        assertEquals("3 of 33, healers first", c.listMeta)
         assertEquals("Not answered 3", c.chips.first().title)
-        assertEquals("All 31", c.chips.last().title)
+        assertEquals("All 33", c.chips.last().title)
     }
 
     @Test

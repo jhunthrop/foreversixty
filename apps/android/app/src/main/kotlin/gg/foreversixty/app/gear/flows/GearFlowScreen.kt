@@ -36,8 +36,9 @@ import gg.foreversixty.app.flows.FlowPage
 import gg.foreversixty.app.flows.FlowRow
 import gg.foreversixty.app.flows.FlowSection
 import gg.foreversixty.app.flows.FlowSkeleton
-import gg.foreversixty.app.flows.FlowSubLink
-import gg.foreversixty.app.flows.FlowLinkLine
+import gg.foreversixty.app.common.FactionText
+import gg.foreversixty.app.designsystem.BrandButton
+import gg.foreversixty.app.designsystem.BrandButtonKind
 import gg.foreversixty.app.items.ItemIcon
 import gg.foreversixty.app.items.ItemQuality
 
@@ -110,14 +111,15 @@ fun GearNoticeScreen(notice: GearNotice, actions: GearActions, topBar: @Composab
 }
 
 /**
- * The line that names the list, `60 raid · Alliance · 4 of 17 slots match the list · Change`, and under
- * it the measured [header] (`+157.6 DPS from 13 upgrades · synced 2 h ago`).
+ * The line that names the list, `60 raid · Horde · 4 of 17 slots match the list`, under it the measured
+ * [header] (`+157.6 DPS from 13 upgrades · synced 2 h ago`), then Change as its own button (board android-4).
  */
 @Composable
 private fun Lead(facts: String, header: GearHeader?, onChange: () -> Unit) {
     Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.CONTROLS)) {
-        FlowLinkLine(facts, FlowSubLink(stringResource(R.string.gear_change), onChange), LEAD, FsColor.ledgerInk1, Modifier.fillMaxWidth())
+        FactionText(facts, LEAD, FsColor.ledgerInk1, Modifier.fillMaxWidth())
         header?.let { HeaderLine(it) }
+        BrandButton(stringResource(R.string.gear_change), BrandButtonKind.Secondary, onChange, Modifier.padding(top = FsSpace.space3), fill = false)
     }
 }
 

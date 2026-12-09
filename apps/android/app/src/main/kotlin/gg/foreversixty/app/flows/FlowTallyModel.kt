@@ -45,6 +45,9 @@ data class TallyItem(val label: String, val have: Int, val want: Int?) {
         return if (short > 0) res.getString(R.string.raid_tab_tallyShort, of, short) else of
     }
 
+    /** `14/28` above a meter: the count over the target, or over itself without one. */
+    val ratio: String get() = "$have/${want ?: have}"
+
     /** `2/2`, `5/8 · 3 short` (row 2: red alone does not say how many), or the count alone without a target. */
     fun compact(res: Resources): String {
         val target = want ?: return have.toString()

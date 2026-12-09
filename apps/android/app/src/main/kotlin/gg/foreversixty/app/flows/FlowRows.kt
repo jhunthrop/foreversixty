@@ -34,6 +34,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -241,7 +242,14 @@ fun FlowItemRow(
         val gainUnder = LocalDensity.current.fontScale >= LARGE_TEXT_SCALE
         Column(Modifier.weight(1f)) {
             Text(look.name.orEmpty(), style = ITEM_NAME, color = ItemQuality(look.quality).text)
-            Text(source, style = SUB, color = FsColor.ledgerInk2)
+            // Board android-1: slot and source stay on one line; large text lets them wrap.
+            Text(
+                source,
+                style = SUB,
+                color = FsColor.ledgerInk2,
+                maxLines = if (gainUnder) Int.MAX_VALUE else 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             if (gain != null && gainUnder) ItemGain(gain, unit, gainNote, Alignment.Start)
         }
         if (gain != null && !gainUnder) {

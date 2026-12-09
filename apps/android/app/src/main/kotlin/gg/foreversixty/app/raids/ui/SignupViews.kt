@@ -255,6 +255,22 @@ fun SignupBlockView(
     }
 }
 
+/**
+ * The notes for the officers, one per answered character, in the page while the answers ride in the
+ * sticky bar (round 2: the bar holds only who answers and the answers, so it never covers the roster).
+ */
+@Composable
+fun SignupNotes(controller: SignupController, characters: List<RaidViewerCharacter>) {
+    val answered = characters.filter { it.verified && controller.block(it.characterKey).shown != null }
+    if (answered.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.raidPrimaryCard()) {
+        answered.forEach { character ->
+            if (answered.size > 1) Text(character.name, style = ScaledType.meta, color = FsColor.ledgerInk2)
+            NoteField(controller, character.characterKey, controller.block(character.characterKey))
+        }
+    }
+}
+
 @Composable
 private fun NoteField(controller: SignupController, key: String, block: SignupBlock) {
     val scope = rememberCoroutineScope()

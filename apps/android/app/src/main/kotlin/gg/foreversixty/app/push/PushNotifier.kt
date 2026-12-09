@@ -24,9 +24,14 @@ import gg.foreversixty.app.raids.push.RaidNotificationActions
  */
 object PushNotifier {
     fun show(context: Context, message: PushMessage) {
+        notify(context, tagOf(message), idOf(message), build(context, message))
+    }
+
+    /** The push as the shade draws it, posted under [tagOf] and [idOf]; the screenshot tests draw it too. */
+    fun build(context: Context, message: PushMessage): Notification {
         PushGroup.createChannels(context)
-        val tag = message.collapse ?: "${message.kind}-${message.title.hashCode()}"
-        val id = message.group.ordinal + 1
+        val tag = tagOf(message)
+        val id = idOf(message)
         val builder = builder(context, message.group.channelId)
             .setContentTitle(message.title)
             .setContentText(message.body)
@@ -40,8 +45,13 @@ object PushNotifier {
             else -> RaidNotificationActions.actions(context, category, message.data, tag, id)
         }
         actions.forEach(builder::addAction)
-        notify(context, tag, id, builder.build())
+        return builder.build()
     }
+
+    /** One notification per collapse id, so a later message for the same raid replaces the earlier one. */
+    private fun tagOf(message: PushMessage): String = message.collapse ?: "${message.kind}-${message.title.hashCode()}"
+
+    private fun idOf(message: PushMessage): Int = message.group.ordinal + 1
 
     /** A push's builder on [channelId]: the flat seal as the small icon over the seal's turquoise. */
     fun builder(context: Context, channelId: String): NotificationCompat.Builder =

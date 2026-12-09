@@ -24,13 +24,13 @@ CAPTION_PLATE = (10, 7, 5)
 
 # Board -> the render that shows it (the lock board joins the push and the widgets).
 SCREENS = {
-    "android-1-home": ["parity/android-home-raid-day.png"],
-    "android-2-guild": ["parity/android-guild-tab.png"],
-    "android-3-raid": ["raids/raid-page-unsigned-and.png"],
+    "android-1-home": ["parity/android-home-raid-day-officer.png"],
+    "android-2-guild": ["parity/android-guild-tab-officer.png"],
+    "android-3-raid": ["raids/raid-page-board-and.png"],
     "android-4-gear": ["parity/android-gear.png"],
     "android-5-activity": ["parity/android-activity.png"],
     "android-6-drawer": ["parity/android-menu.png"],
-    "android-7-lock": ["widgets/and-live-raid.png", "widgets/and-raid4x2-not-signed-up.png", "widgets/and-upgrade2x2.png"],
+    "android-7-lock": ["widgets/and-push-raid-posted.png", "widgets/and-raid4x2-in.png", "widgets/and-upgrade2x2.png"],
 }
 
 

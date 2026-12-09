@@ -41,6 +41,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.STRICT_SNAPSHOT
 
 /**
@@ -93,16 +94,28 @@ class LiveScreenshotTest {
     }
 
     @Test
-    fun raidCountdown() = raid("and-live-raid", Instant.parse("2026-12-20T00:21:48Z"))
+    fun raidCountdown() = raid("and-live-raid", LIVE_MOMENT)
 
     @Test
-    fun raidCountdownCollapsed() = raid("and-live-raid-collapsed", Instant.parse("2026-12-20T00:21:48Z"), collapsed = true)
+    fun raidCountdownCollapsed() = raid("and-live-raid-collapsed", LIVE_MOMENT, collapsed = true)
 
     @Test
     fun raidCountdownFiveMinutes() = raid("and-live-raid-5-min", Instant.parse("2026-12-20T00:55:00Z"))
 
     @Test
-    fun raidCancelled() = raid("and-live-raid-cancelled", Instant.parse("2026-12-20T00:21:48Z"), kotlinx.serialization.json.JsonObject(MOCK_RAID + WidgetTestData.cancelled))
+    fun raidCancelled() = raid("and-live-raid-cancelled", LIVE_MOMENT, kotlinx.serialization.json.JsonObject(MOCK_RAID + WidgetTestData.cancelled))
+
+    /**
+     * Board android-7's lock notification on the board day (BoardDay): the raid posted push with its
+     * answers, `24 of 40 signed. Sat 19 Dec, 7 pm CST.` The live card only starts an hour before invites.
+     */
+    @Test
+    fun raidPosted() {
+        val message = requireNotNull(gg.foreversixty.app.push.DebugPush.parse(gg.foreversixty.app.raids.RaidFixture.push("push.raid-posted.fcm")))
+        // Robolectric's template counts its relative stamp from 1970 ("in 57y"); the capture drops the stamp.
+        val built = gg.foreversixty.app.push.PushNotifier.build(context, message).apply { extras.putBoolean(Notification.EXTRA_SHOW_WHEN, false) }
+        notification("and-push-raid-posted", built)
+    }
 
     @Test
     fun simFailed() {
@@ -184,10 +197,12 @@ private fun Modifier.tileGround(active: Boolean) =
 
 private const val TAG = "live"
 
-/** The mock's raid night (m-android-lock): Olympus XXVII, 18 in, 3 late, 2 tanks and 5 healers. */
+/** 38 min before the board raid's invites: inside the live card's hour. */
+private val LIVE_MOMENT: Instant = Instant.parse("2026-12-20T00:21:48Z")
+
 /** The board raid the other captures share, its guild in the notification's title case. */
 private val MOCK_RAID = kotlinx.serialization.json.JsonObject(
-    WidgetTestData.boardRaid + ("guild_name" to kotlinx.serialization.json.JsonPrimitive("Olympus XXVII")),
+    WidgetTestData.boardRaid + ("guild_name" to kotlinx.serialization.json.JsonPrimitive(BoardDay.GUILD)),
 )
 private val SHADE = Color(0xFFDADDE3)
 /** The system template draws dark text: a light shade, as on a light-theme phone. */

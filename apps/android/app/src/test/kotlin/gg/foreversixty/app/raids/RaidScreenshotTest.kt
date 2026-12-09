@@ -42,6 +42,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.STRICT_SNAPSHOT
 
 /**
@@ -137,8 +138,14 @@ class RaidScreenshotTest {
     // Raid page (F4.2, F4.6 to F4.12, F4.18 to F4.21)
 
     @Composable
-    private fun Page(controller: SignupController, offline: Instant? = null) =
-        RaidPageContent(controller, clock(), now, null, offline, "OLYMPUS XXVII", null, {}, {}, {})
+    private fun Page(controller: SignupController, offline: Instant? = null, at: () -> Instant = now) =
+        RaidPageContent(controller, clock(), at, null, offline, "OLYMPUS XXVII", null, {}, {}, {}, openNotAnswered = {})
+
+    /** Board android-3 on the board day (BoardDay): Gorvash, an officer, answered Going, 4 h 12 min to the pull. */
+    @Test
+    fun raidPage_board() = capture("raid-page-board-and") {
+        Page(makeController(RaidFixture.raid("guild.raid.officer"), now = BoardDay.NOW), at = { BoardDay.NOW })
+    }
 
     @Test
     fun raidPage_member() = capture("raid-page-member-and") { Page(makeController()) }

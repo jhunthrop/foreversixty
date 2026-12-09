@@ -91,7 +91,7 @@ fun Modifier.lineBox(lineHeight: TextUnit): Modifier = layout { measurable, cons
 }
 
 /**
- * Who is coming (the mock's Tally): three roles, 16 apart, each its count coloured by how close it is.
+ * Who is coming (the mock's Tally): three roles, 12 apart, each its count coloured by how close it is.
  * At large text the roles go one per line, full width, so no role name is clipped.
  */
 @Composable
@@ -101,8 +101,9 @@ fun FlowTally(items: List<TallyItem>, modifier: Modifier = Modifier) {
             items.forEach { TallyRole(it, Modifier.fillMaxWidth()) }
         }
     } else {
-        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FsSpace.space4)) {
-            items.forEach { TallyRole(it, Modifier.weight(1f)) }
+        // Each role's share of the row follows its words, so `Damage 14/28` gets the room `Tanks 3/4` does not need.
+        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
+            items.forEach { TallyRole(it, Modifier.weight((it.label.length + it.ratio.length).toFloat())) }
         }
     }
 }
@@ -114,7 +115,8 @@ private fun TallyRole(item: TallyItem, modifier: Modifier) {
     Column(modifier.semantics(mergeDescendants = true) {}) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(item.label, style = FsType.item, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f), maxLines = 1)
-            Text("${item.have}/$want", style = FsType.item, color = tone)
+            // The count keeps its gap from even the widest role name (round 2: `Damage14/28`).
+            Text(item.ratio, style = FsType.item, color = tone, modifier = Modifier.padding(start = COUNT_GAP), maxLines = 1)
         }
         val share = if (want > 0) (item.have.toFloat() / want).coerceIn(0f, 1f) else 1f
         // Board android-2: every role's meter is gilt in its sunk well; the count carries the tone.
@@ -127,6 +129,7 @@ private val LIVE_DOT = 8.dp
 private val EYEBROW_GAP = 10.dp
 private val CLOCK_GAP = 14.dp
 private val METER_GAP = 6.dp
+private val COUNT_GAP = 6.dp
 private const val GLOW = 0.1f
 private val GLOW_RADIUS = 300.dp
 private const val STACK_SCALE = 1.3f

@@ -101,6 +101,8 @@ fun RaidPageScreen(
     back: () -> Unit,
     requestPermission: () -> Unit,
     toCover: Boolean = false,
+    /** An officer's `Ping on Discord`: the not-answered list with its mention. */
+    openNotAnswered: (() -> Unit)? = null,
 ) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     LaunchedEffect(model) { model.load() }
@@ -114,6 +116,7 @@ fun RaidPageScreen(
             stale = model.stale,
             retry = { scope.launch { model.load() } },
             toCover = toCover,
+            openNotAnswered = openNotAnswered,
         )
         RaidPageModel.State.Failed -> PageMessage(back) {
             ErrorRegion(stringResource(R.string.raid_failed)) { scope.launch { model.load() } }
@@ -161,6 +164,8 @@ fun RaidPageContent(
     retry: () -> Unit = {},
     /** Opened from the Raid tab's `and N more`: the composition's cover scrolls into view. */
     toCover: Boolean = false,
+    /** An officer's `Ping on Discord` beside who has not answered. */
+    openNotAnswered: (() -> Unit)? = null,
 ) {
     val raid = controller.raid
     val facts = controller.facts
@@ -196,9 +201,12 @@ fun RaidPageContent(
                     RaidHead(raid, facts, clock, now, guildName)
                 }
                 offlineSince?.let { SavedAnswerStrip(clock.stripTime(it, now()), stale, retry) }
-                Column(verticalArrangement = Arrangement.spacedBy(22.dp), modifier = Modifier.padding(16.dp)) {
+                // Round 2: the last row clears the sticky answer bar's shadow with room to spare.
+                val bottom = if (sticky) 16.dp + STICKY_INSET else 16.dp
+                Column(verticalArrangement = Arrangement.spacedBy(22.dp), modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = bottom)) {
                     // Board android-3: the tally plate leads, then the role groups, then the rest.
-                    TallyPlate(controller, facts)
+                    TallyPlate(controller, facts, openNotAnswered)
+                    if (sticky && facts.chip != RaidChip.Locked) SignupNotes(controller, facts.viewerCharacters(currentKey))
                     if (facts.showsOfficerTools && facts.isSignable) OfficerRow(controller, clock)
                     if (!sticky) SignupCard(controller, facts, clock, currentKey, requestPermission)
                     Roster(controller, facts, toCover)
@@ -324,7 +332,10 @@ private fun AnswerBar(content: @Composable () -> Unit) {
     ) { content() }
 }
 
-/** The sign-up card (spec F4.2 item 5, F4.9 cancelled); [framed] false inside the sticky answer bar. */
+/**
+ * The sign-up card (spec F4.2 item 5, F4.9 cancelled); [framed] false inside the sticky answer bar, where
+ * it is only who answers and the answers (board android-3): the notes stay in the page ([SignupNotes]).
+ */
 @Composable
 fun SignupCard(
     controller: SignupController,
@@ -335,7 +346,7 @@ fun SignupCard(
     framed: Boolean = true,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = if (framed) Modifier.raidPrimaryCard() else Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.raid_yourSignup), style = ScaledType.sec, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+        if (framed) Text(stringResource(R.string.raid_yourSignup), style = ScaledType.sec, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
         when (facts.chip) {
             RaidChip.Cancelled -> {
                 Text(stringResource(R.string.raid_cancelled), style = ScaledType.body, color = FsColor.ledgerInk1)
@@ -349,7 +360,7 @@ fun SignupCard(
             }
             RaidChip.Done -> Unit
             else -> {
-                facts.viewerCharacters(currentKey).forEach { SignupBlockView(controller, it) }
+                facts.viewerCharacters(currentKey).forEach { SignupBlockView(controller, it, showsNote = framed, reservesStatus = framed) }
                 if (controller.showsReminderAsk) {
                     ReminderAsk(
                         turnOn = { controller.dismissReminderAsk(); requestPermission() },
@@ -393,4 +404,7 @@ private fun Toast(text: String, modifier: Modifier) {
 
 private const val MARK = "\u0000"
 private val ANSWER_BAR_SHADOW = 8.dp
+
+/** Room under the last row above the sticky answer bar: its shadow plus a breath. */
+private val STICKY_INSET = ANSWER_BAR_SHADOW + 16.dp
 private const val MINUTE_MILLIS = 60_000L

@@ -162,7 +162,7 @@ class RaidLogicTest {
         assertEquals(RosterKind.entries.filter { it != RosterKind.Maybe }, roster.groups.map { it.kind })
         assertEquals(listOf("Ironhide", "Kraggor", "Bramblehoof"), roster.groups[0].rows.map { it.name })
         assertEquals("Draknar", roster.groups[2].rows.first().name)
-        assertEquals(listOf("Brokk", "Zulmara", "Sennah"), roster.notSigned.map { it.name })
+        assertEquals(listOf("Brokk", "Zulmara", "Varok", "Sennah", "Myrel"), roster.notSigned.map { it.name })
     }
 
     @Test

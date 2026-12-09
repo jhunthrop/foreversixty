@@ -86,7 +86,7 @@ class HomeComposerTest {
         val one = composer.blocks(
             HomeInputs(listOf(HomeSection("upgrades")), home.copy(upgrades = upgrades), null, null, null, emptyList(), 0, null),
         ).first() as HomeBlock.Upgrades
-        assertEquals("Head · Onyxia's Lair · 4% · replaces Crown of Destruction", one.rows.single().source)
+        assertEquals("Head · Onyxia's Lair · 4%", one.rows.single().source)
     }
 
     @Test fun `the raid day card leaves the Best run line out`() {
