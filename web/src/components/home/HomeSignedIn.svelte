@@ -197,7 +197,7 @@
 {#if character !== null}<BisTooltipHost {build} {resolve} />{/if}
 
 <style>
-  /* The row's final height while the account and the list load (1440: one row of 40 px items;
+  /* The row's final height while the account and the list load (from 1440 one line of 40 px items, 640 to 1439 two lines;
      the phone: the stacked count, figures, three items and the button). */
   .home-gap-skeleton {
     height: 46px;
@@ -254,18 +254,43 @@
       height: 288px;
     }
   }
-  @media (min-width: 1024px) {
+  /* From 640 the count, the figures and the button share a line and the three upgrades sit in a row
+     under it; from 1440 (the mock's width) everything is one line. */
+  @media (min-width: 640px) {
+    .home-gap-skeleton {
+      height: 100px;
+    }
     .home-gap-row {
       grid-template-columns: auto auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        'count figures . list'
+        'items items items items';
       align-items: center;
-      gap: 24px;
+      gap: 14px 24px;
+    }
+    .home-gap-count {
+      grid-area: count;
+    }
+    .home-gap-figures {
+      grid-area: figures;
     }
     .home-gap-items {
+      grid-area: items;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
     .home-gap-list {
+      grid-area: list;
       justify-self: end;
+    }
+  }
+  @media (min-width: 1440px) {
+    .home-gap-skeleton {
+      height: 46px;
+    }
+    .home-gap-row {
+      grid-template-areas: 'count figures items list';
+      grid-template-columns: auto auto minmax(0, 1fr) auto;
     }
   }
 </style>

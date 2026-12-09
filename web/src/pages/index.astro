@@ -135,6 +135,32 @@ const classes = pickerClasses(BIS_LINKS);
     .home-in-pair {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    /* Beside This week the excerpt has half a column, less than the compact row's fixed tracks
+       need: the name takes what is left (one line, ellipsis), the figures size to their text,
+       and the bar shows only where the half column holds it (from 1440). */
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-row.ui-rank-cols) {
+      grid-template-columns: 28px 36px minmax(0, 1fr) auto auto;
+      column-gap: 12px;
+    }
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-bar) {
+      display: none;
+    }
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-title) {
+      flex-wrap: nowrap;
+    }
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-link) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  @media (min-width: 1440px) {
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rank-row.ui-rank-cols) {
+      grid-template-columns: 28px 36px minmax(0, 1fr) minmax(48px, 96px) auto auto;
+    }
+    .home-in-pair :global(.ui-rank-list[data-compact='true'] .ui-rr-bar) {
+      display: flex;
+    }
   }
   .home-classes {
     display: flex;

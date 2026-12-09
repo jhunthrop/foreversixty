@@ -120,8 +120,16 @@ test.describe('book step 4 captures', () => {
       });
     });
     test(`loading at ${width}`, async ({ page }) => {
+      // The account never answers, so the page never reaches networkidle: shoot once the skeleton is up.
       await signedIn(page, { me: 'pending' });
-      await captureBook(page, { step: STEP, name: 'home-in', path: '/', width, state: 'loading' });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      await expect(page.getByTestId('home-gap-loading')).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({
+        path: path.join(REVIEW, STEP, `home-in-${width}-loading.png`),
+        fullPage: true,
+      });
     });
   }
 
