@@ -236,7 +236,6 @@ struct ProfileMenuView: View {
                 .padding(.top, Self.statusBar + Self.youTop)
                 .padding(.bottom, Self.youBottom)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background { ChromeLeather() }
                 .overlay(alignment: .bottom) { GiltRule() }
                 VStack(alignment: .leading, spacing: 0) {
                     if summary.you != nil {

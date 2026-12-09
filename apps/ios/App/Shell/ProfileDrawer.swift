@@ -28,9 +28,6 @@ struct ProfileDrawer<Menu: View>: ViewModifier {
                                 .transition(.opacity)
                             menu()
                                 .frame(width: geo.size.width * Self.widthShare)
-                                .overlay(alignment: .trailing) {
-                                    Rectangle().fill(FSColor.ledgerLineInset).frame(width: FSStroke.hairline)
-                                }
                                 .background(TornLeather(.trailing).ignoresSafeArea())
                                 .gesture(DragGesture(minimumDistance: 12).onEnded { value in
                                     if value.translation.width < -Self.closeDistance { shell.closeMenu() }
