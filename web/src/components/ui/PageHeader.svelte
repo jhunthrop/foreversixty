@@ -143,6 +143,12 @@
     .ui-page-header-answer {
       order: 1;
     }
+    /* Under the title the answer reads from the left edge like the title, even when a page sets its
+       Figure to align="end" for the wide head (creators, ratings, a report). */
+    .ui-page-header-answer :global(.ui-figure) {
+      align-items: flex-start;
+      text-align: left;
+    }
     .ui-page-header-actions {
       order: 2;
     }
