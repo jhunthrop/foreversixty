@@ -74,24 +74,49 @@ func Chrome(dst draw.Image, r image.Rectangle, s float64) error {
 		a := chromeLitAlpha * (1 - float64(y)/float64(lit))
 		FillRect(dst, image.Rect(r.Min.X, r.Min.Y+y, r.Max.X, r.Min.Y+y+1), WithAlpha(chromeLit, a))
 	}
-	return tear(dst, r, s, leather)
+	return tear(dst, r, s, leather, r.Max.Y-int(math.Round(tearAboveCSS*s)), false)
 }
 
-// tear draws the torn foot: the rim polygon in the rim colour, then the leather through the
-// sheet polygon, repeated along the strip.
-func tear(dst draw.Image, r image.Rectangle, s float64, leather image.Image) error {
+// ChromeFoot paints the chrome leather into r with the torn edge along its top: the foot band
+// under a hero image, the top bar's tear turned over (the mock's raid header).
+func ChromeFoot(dst draw.Image, r image.Rectangle, s float64) error {
+	leather, err := leatherAt(s)
+	if err != nil {
+		return err
+	}
+	tileOver(dst, r, leather, nil)
+	strip := int(math.Round(tearStripCSS * s))
+	return tear(dst, r, s, leather, r.Min.Y+int(math.Round(tearAboveCSS*s))-strip, true)
+}
+
+// tear draws a torn edge across r's width from y: the rim polygon in the rim colour, then the
+// leather through the sheet polygon, repeated along the strip; up turns it over.
+func tear(dst draw.Image, r image.Rectangle, s float64, leather image.Image, y int, up bool) error {
 	rim, sheet, err := tearMasks(s)
 	if err != nil {
 		return err
 	}
-	top := r.Max.Y - int(math.Round(tearAboveCSS*s))
-	for x := r.Min.X; x < r.Max.X; x += rim.Bounds().Dx() {
-		at := image.Pt(x, top)
-		clip := image.Rect(x, top, min(r.Max.X, x+rim.Bounds().Dx()), top+rim.Bounds().Dy())
+	if up {
+		rim, sheet = flipMask(rim), flipMask(sheet)
+	}
+	w, h := rim.Bounds().Dx(), rim.Bounds().Dy()
+	for x := r.Min.X; x < r.Max.X; x += w {
+		at := image.Pt(x, y)
+		clip := image.Rect(x, y, min(r.Max.X, x+w), y+h)
 		draw.DrawMask(dst, clip, image.NewUniform(ColorLedgerChromeRim), image.Point{}, rim, image.Point{}, draw.Over)
 		tileOver(dst, clip, leather, &maskAt{sheet, at})
 	}
 	return nil
+}
+
+// flipMask is m turned upside down.
+func flipMask(m *image.Alpha) *image.Alpha {
+	b := m.Bounds()
+	out := image.NewAlpha(image.Rect(0, 0, b.Dx(), b.Dy()))
+	for y := range b.Dy() {
+		copy(out.Pix[y*out.Stride:y*out.Stride+b.Dx()], m.Pix[(b.Dy()-1-y)*m.Stride:(b.Dy()-1-y)*m.Stride+b.Dx()])
+	}
+	return out
 }
 
 // maskAt is a mask placed with its origin at a point of the destination.
