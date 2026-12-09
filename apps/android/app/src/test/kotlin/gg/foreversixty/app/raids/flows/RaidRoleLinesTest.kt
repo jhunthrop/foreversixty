@@ -48,7 +48,7 @@ class RaidRoleLinesTest {
     }
 
     @Test fun `without a target a role reads its count alone, no tone`() {
-        val healers = lines.of(raid)[1].tally
+        val healers = lines.of(raid.copy(compTarget = null))[1].tally
         assertEquals("6", healers.count(resources()))
         assertEquals(TallyTone.None, healers.tone)
     }
