@@ -74,7 +74,6 @@ import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.FsType
 import gg.foreversixty.app.designsystem.FsRadius
 import gg.foreversixty.app.model.RaidView
-import gg.foreversixty.app.raids.logic.NotesText
 import gg.foreversixty.app.raids.logic.RaidChip
 import gg.foreversixty.app.raids.logic.RaidClock
 import gg.foreversixty.app.raids.logic.RaidFacts
@@ -197,9 +196,11 @@ fun RaidPageContent(
                 }
                 offlineSince?.let { SavedAnswerStrip(clock.stripTime(it, now()), stale, retry) }
                 Column(verticalArrangement = Arrangement.spacedBy(22.dp), modifier = Modifier.padding(16.dp)) {
-                    CountBlock(facts, muted = facts.chip == RaidChip.Cancelled, ink = FsColor.ledgerInk2)
+                    // Board android-3: the tally plate leads, then the role groups, then the rest.
+                    TallyPlate(controller, facts)
                     if (facts.showsOfficerTools && facts.isSignable) OfficerRow(controller, clock)
                     if (!sticky) SignupCard(controller, facts, clock, currentKey, requestPermission)
+                    Roster(controller, facts, toCover)
                     // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): your job, and for an officer the whole
                     // list, read only, with the site's planner one tap away.
                     val res = LocalResources.current
@@ -212,8 +213,6 @@ fun RaidPageContent(
                     raid.match?.reportId?.takeIf { facts.chip == RaidChip.Done }?.let { report ->
                         GoldLink(stringResource(R.string.raid_report), { uri.openUri(RaidLinks.report(report)) })
                     }
-                    Notes(raid)
-                    Roster(controller, facts, toCover)
                 }
             }
             if (sticky) AnswerBar { SignupCard(controller, facts, clock, currentKey, requestPermission, framed = false) }
@@ -367,18 +366,6 @@ private fun NightRow(open: () -> Unit) {
     ) {
         Text(stringResource(R.string.night_title), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2)
-    }
-}
-
-@Composable
-private fun Notes(raid: RaidView) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.raid_notes), style = ScaledType.h2, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
-        if (raid.notesHtml.isBlank()) {
-            Text(stringResource(R.string.raid_notesEmpty), style = ScaledType.body, color = FsColor.ledgerInk2)
-        } else {
-            Text(NotesText.annotated(raid.notesHtml, FsColor.ledgerMetalGilt), style = ScaledType.body, color = FsColor.ledgerInk1)
-        }
     }
 }
 

@@ -241,7 +241,7 @@ class RaidDeepLinkFlowTest {
     @Test
     fun `the ongoing raid notification opens the raid and answers through the receiver`() {
         val content = RaidLiveContent(
-            title = "Onyxia's Lair", text = "OLYMPUS XXVII · You are In", line = null, zoneIcon = null,
+            title = "Onyxia's Lair", text = "OLYMPUS XXVII · You are Going", line = null, zoneIcon = null,
             countdownTo = FlowTime.now.plusSeconds(LIVE_LEAD_SECONDS), guildId = FlowPlayer.GUILD, raidId = FlowPlayer.RAID,
             description = "Onyxia's Lair", answer = SignupState.In,
         )

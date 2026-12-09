@@ -39,7 +39,7 @@ class RaidCardsTest {
         assertEquals(
             RaidCard(
                 key = "OLYMPUS XXVII", big = "2d 2h", name = "Onyxia's Lair",
-                line = "Thu 10 Dec, 8:00 pm CST · You are In", lock = "2d 2h · Onyxia's Lair", counts = "24 in, 0 late",
+                line = "Thu 10 Dec, 8:00 pm CST · You are Going", lock = "2d 2h · Onyxia's Lair", counts = "24 in, 0 late",
             ),
             card(WidgetTestData.snapshot()),
         )

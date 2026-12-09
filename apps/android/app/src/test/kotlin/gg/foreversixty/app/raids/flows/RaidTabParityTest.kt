@@ -102,7 +102,7 @@ object RaidTabFixtures {
     /** The lines under Who is coming: the other answers and what the comp misses; officers also see readiness. */
     // Row 6: the foot's not answered is the same population as Needs you's `5 have not answered`.
     private fun foot(officer: Boolean) = listOfNotNull(
-        RoleFoot("Bench 1 · Out 3 · 5 not answered"),
+        RoleFoot("Bench 1 · Can't 3 · 5 not answered"),
         RoleFoot("Missing Fort · WF 1 of 2", cover = COVER),
         RoleFoot(
             "Not synced this week: Kaelra, Thalrin, Brakka, Mirethil",

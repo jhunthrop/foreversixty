@@ -29,6 +29,9 @@ internal object WidgetDesign {
     /** The gap between the card's lines. */
     val cardGap: Dp = 3.dp
 
+    /** The card's gilt meter (board android-7). */
+    val meterHeight: Dp = 6.dp
+
     fun color(color: Color): ColorProvider = ColorProvider(color)
 
     /**

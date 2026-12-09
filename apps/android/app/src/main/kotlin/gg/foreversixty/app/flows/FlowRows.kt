@@ -118,7 +118,8 @@ fun FlowRow(
                         Modifier
                             .offset(x = -DOT_INSET, y = -DOT_RISE)
                             .requiredSize(DOT)
-                            .background(FsColor.ledgerMetalGilt, CircleShape)
+                            .background(FsColor.ledgerOxbloodHi, CircleShape)
+                            .border(DOT_RING, FsColor.ledgerMetalGilt, CircleShape)
                             .semantics { contentDescription = unreadLabel },
                     )
                 }
@@ -372,7 +373,9 @@ private val CHECK_TEXT = FsType.buttonSmall
 private val ROW_PAD = 10.dp
 private val SLIM_PAD = 6.dp
 private val SLIM_MIN = 44.dp
-private val DOT = 6.dp
+// The unread dot (board android-5): oxblood in a gilt ring.
+private val DOT = 8.dp
+private val DOT_RING = 1.5.dp
 private val DOT_INSET = 10.dp
 private val DOT_RISE = 3.dp
 private val ITEM_ROW_BODY: Dp = 46.dp

@@ -206,7 +206,7 @@ private fun Guild(view: RaidTabView.Guild, actions: RaidTabActions) {
     val next = view.next
     val tab = view.tab
     // The guild leads the tab at every level (board android-2); its spread only under 60 (spec 2.1).
-    if (tab != null) GuildHeadBlock(tab.head, tab.spread.takeIf { tab.leveler })
+    if (tab != null) GuildHeadBlock(tab.head, tab.spread.takeIf { tab.leveler }, tab.officer, actions.guild.onOfficer)
     when {
         live != null -> RaidNightBlock(live, view.roles)
         next != null -> {

@@ -42,6 +42,8 @@ data class RaidFigures(
     val inlineAnswer: String? = null,
     val signedUp: String? = null,
     val size: Int? = null,
+    /** Signed up out of the size, 0 to 1, for the card's gilt meter; null without a size. */
+    val filled: Float? = null,
     val stale: String? = null,
     val buttons: Boolean = false,
     /** The answer checked on the 4 x 2 widget: the pending press, else the snapshot's. */
@@ -157,6 +159,7 @@ class WidgetFigures(private val res: Resources, private val zone: ZoneId = ZoneI
             time = time, timeShort = timeShort,
             inline = res.getString(R.string.widget_inline, raid.zoneName, timeShort, inlineAnswer), inlineAnswer = inlineAnswer,
             you = res.getString(R.string.widget_you, answer), signedUp = signedUp, size = raid.size,
+            filled = raid.size?.takeIf { it > 0 }?.let { (raid.signedUp.toFloat() / it).coerceIn(0f, 1f) },
             stale = stale, buttons = raid.canSignUp && raid.status == STATUS_OPEN, checked = state,
             notSaved = overlay?.takeIf { it.isFailed(now) }?.signupState, asksSpec = asksSpec,
             liveActive = live != null, liveTitle = live?.first, liveUntil = live?.second,

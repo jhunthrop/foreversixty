@@ -50,6 +50,7 @@ import gg.foreversixty.app.designsystem.FsType
 import gg.foreversixty.app.designsystem.ParityItemKind
 import gg.foreversixty.app.designsystem.ParityRegion
 import gg.foreversixty.app.designsystem.classColor
+import gg.foreversixty.app.designsystem.ownRow
 import gg.foreversixty.app.designsystem.parityContent
 import gg.foreversixty.app.designsystem.parityItem
 import gg.foreversixty.app.designsystem.parityRegion
@@ -157,8 +158,13 @@ private fun Body(content: @Composable () -> Unit) {
 @Composable
 private fun YouHead(you: AccountCharacter, model: MenuModel, refresh: MenuRefresh, onRefresh: () -> Unit) {
     Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD)) {
+        // The current character is your own row (board android-6): the oxblood tint and its 4 dp mark.
         Row(
-            Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD_TITLE),
+            Modifier
+                .fillMaxWidth()
+                .parityRegion(ParityRegion.HEAD_TITLE)
+                .ownRow()
+                .padding(start = FsSpace.space3, top = FsSpace.space2, bottom = FsSpace.space2),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(FsSpace.space4),
         ) {

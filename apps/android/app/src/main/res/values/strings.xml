@@ -377,6 +377,7 @@
     <string name="raid_waitingCharacter">Waiting for approval. You can sign it up once an officer approves it.</string>
     <string name="raid_classes">Classes coming</string>
     <string name="raid_notes">Notes</string>
+    <string name="raid_tally_notAnswered" tools:ignore="PluralsCandidate">%1$d have not answered</string>
     <string name="raid_notesEmpty">No notes for this raid.</string>
     <string name="raid_signups">Sign-ups</string>
     <string name="raid_group_tanks">Tanks</string>
@@ -1737,6 +1738,8 @@
     <string name="guild_tab_applicantMore" tools:ignore="PluralsCandidate">%1$s, and %2$d more</string>
     <string name="guild_tab_waiting" tools:ignore="PluralsCandidate">%1$d waiting</string>
     <string name="guild_tab_setup">Setup</string>
+    <string name="guild_tab_applicationsButton" tools:ignore="PluralsCandidate">Applications · %1$d</string>
+    <string name="guild_tab_setupButton" tools:ignore="PluralsCandidate">Setup %1$d of %2$d</string>
     <string name="guild_tab_setupDone" tools:ignore="PluralsCandidate">%1$d of %2$d done</string>
     <string name="guild_tab_setupToGo">%1$s to go</string>
     <string name="guild_tab_stepRanks">officer ranks</string>

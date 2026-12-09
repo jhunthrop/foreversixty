@@ -14,6 +14,7 @@ import androidx.glance.action.actionParametersOf
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.actionRunCallback
+import androidx.glance.appwidget.LinearProgressIndicator
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -22,6 +23,7 @@ import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
@@ -85,6 +87,7 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
         Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.ledgerInk1), maxLines = 1)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
         Text(card.name, style = styles.cardName, maxLines = if (medium) 1 else 2)
+        if (medium) MeterRow(figures)
         card.line?.let {
             Spacer(GlanceModifier.height(WidgetDesign.cardGap))
             Text(it, style = styles.cardLine, maxLines = if (medium) 2 else 3)
@@ -92,6 +95,25 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
         figures.stale?.let {
             Spacer(GlanceModifier.defaultWeight())
             Text(it, style = styles.muted, maxLines = 1)
+        }
+    }
+}
+
+/** The board's meter row: a gilt meter of signed up out of the size, `24 of 40` beside it. */
+@Composable
+private fun MeterRow(figures: RaidFigures) {
+    val filled = figures.filled ?: return
+    Spacer(GlanceModifier.height(WidgetDesign.cardGap))
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        LinearProgressIndicator(
+            progress = filled,
+            modifier = GlanceModifier.defaultWeight().height(WidgetDesign.meterHeight),
+            color = WidgetDesign.color(FsColor.ledgerMetalGilt),
+            backgroundColor = WidgetDesign.color(FsColor.ledgerSurfaceInset),
+        )
+        figures.signedUp?.let {
+            Spacer(GlanceModifier.width(6.dp))
+            Text(it, style = widgetStyles().muted, maxLines = 1)
         }
     }
 }

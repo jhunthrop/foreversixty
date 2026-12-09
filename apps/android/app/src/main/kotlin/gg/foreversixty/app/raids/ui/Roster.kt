@@ -124,8 +124,6 @@ fun Roster(controller: SignupController, facts: RaidFacts, toCover: Boolean = fa
             Text(stringResource(R.string.raid_signups), style = ScaledType.h2, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
             Text(facts.ratio, style = ScaledType.tabular, color = FsColor.ledgerInk2, modifier = Modifier.padding(bottom = 4.dp))
         }
-        val res = androidx.compose.ui.platform.LocalResources.current
-        gg.foreversixty.app.raids.logic.CompositionRead.of(controller.raid.composition, res)?.let { CompositionBlock(it, Modifier.coverFocus(toCover)) }
         roster.groups.forEach { group ->
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SectionLabel(stringResource(group.kind.label), trailing = "${group.rows.size}")
@@ -155,6 +153,9 @@ fun Roster(controller: SignupController, facts: RaidFacts, toCover: Boolean = fa
                 }
             }
         }
+        // The composition (buffs covered and missing) sits under the groups (board android-3).
+        val res = androidx.compose.ui.platform.LocalResources.current
+        gg.foreversixty.app.raids.logic.CompositionRead.of(controller.raid.composition, res)?.let { CompositionBlock(it, Modifier.coverFocus(toCover)) }
     }
 }
 

@@ -1,5 +1,7 @@
 package gg.foreversixty.app.raids.flows
 
+import gg.foreversixty.app.flows.FlowButton
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import gg.foreversixty.app.raids.ui.LocalRaidIconBuild
@@ -63,7 +65,7 @@ data class GuildTabActions(
 
 /** The guild head: the crest (the faction mark, a guild with none), the name and its line; below 60 the level spread. */
 @Composable
-fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?) {
+fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?, officer: List<OfficerShortcut> = emptyList(), onOfficer: (OfficerKind) -> Unit = {}) {
     // Board android-2: the guild's name as the page title on the canvas, its crest and line under it.
     FlowBlock(ParityRegion.section(stringResource(R.string.tab_guild)), top = 0.dp) {
         Text(head.name, style = ScaledType.title, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
@@ -72,7 +74,16 @@ fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?) {
             Spacer(Modifier.width(FsSpace.space2))
             Text(head.line, style = FsType.small, color = FsColor.ledgerInk2)
         }
+        if (officer.isNotEmpty()) OfficerButtons(officer, onOfficer)
         if (spread != null) FlowPanel(Modifier.padding(top = FsSpace.space3)) { SpreadFigures(spread) }
+    }
+}
+
+/** An officer's shortcuts as bronze buttons under the guild head (board android-2): Plan a raid, Applications, Setup. */
+@Composable
+private fun OfficerButtons(rows: List<OfficerShortcut>, onOfficer: (OfficerKind) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = FsSpace.space4), horizontalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
+        rows.forEach { row -> FlowButton(row.button, { onOfficer(row.kind) }, Modifier.weight(1f, fill = false).testTag("guild-officer-button-${row.kind.name.lowercase()}")) }
     }
 }
 

@@ -1,5 +1,6 @@
 package gg.foreversixty.app.raids.flows
 
+import gg.foreversixty.app.R
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import gg.foreversixty.app.model.RaidCompTarget
 import gg.foreversixty.app.model.RaidNotSignedRaider
@@ -44,7 +45,7 @@ class NotAnsweredTest {
     fun `the short role leads the rows, the head and the mention`() {
         val c = content()
         assertEquals(listOf("Sennah", "Zulmara", "Brokk"), c.rows.map { it.name })
-        assertEquals("Holy Priest · was In last week", c.rows[0].sub)
+        assertEquals("Holy Priest · was ${resources().getString(R.string.shared_raid_answer_going)} last week", c.rows[0].sub)
         assertEquals("Marksmanship Hunter · missed last week", c.rows[1].sub)
         assertEquals("Arms Warrior · new this week", c.rows[2].sub)
         assertEquals("healers short by 2", c.facts.last())

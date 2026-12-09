@@ -79,7 +79,8 @@ data class GuildProgressLine(val title: String, val line: String)
 enum class OfficerKind { Plan, Applications, Setup }
 
 /** One officer shortcut (spec 2.3), one tap from the tab. */
-data class OfficerShortcut(val kind: OfficerKind, val title: String, val line: String?, val count: String?)
+/** An officer's one-tap item; [button] is its label as a bronze button under the guild head (board android-2). */
+data class OfficerShortcut(val kind: OfficerKind, val title: String, val line: String?, val count: String?, val button: String = title)
 
 /** What the Guild tab reads for its own sections; each part is optional and a failed call leaves it out. */
 data class GuildTabInputs(
@@ -267,6 +268,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
                 OfficerKind.Applications, res.getString(R.string.guild_tab_applications),
                 line ?: res.getString(R.string.guild_tab_noApplications),
                 if (waiting > 0) res.getString(R.string.guild_tab_waiting, waiting) else null,
+                if (waiting > 0) res.getString(R.string.guild_tab_applicationsButton, waiting) else res.getString(R.string.guild_tab_applications),
             ),
         )
         inputs.setup?.takeIf { !it.finished }?.let { setup ->
@@ -275,6 +277,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
                 OfficerKind.Setup, res.getString(R.string.guild_tab_setup),
                 todo.takeIf { it.isNotEmpty() }?.let { res.getString(R.string.guild_tab_setupToGo, list(it)).replaceFirstChar { c -> c.titlecase(Locale.US) } },
                 res.getString(R.string.guild_tab_setupDone, setup.done, setup.total),
+                res.getString(R.string.guild_tab_setupButton, setup.done, setup.total),
             )
         }
         return rows

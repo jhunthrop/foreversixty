@@ -29,10 +29,11 @@ class ActivityRowTest {
 
     private fun row(kind: String): ActivityRow = requireNotNull(rows.firstOrNull { it.kind == kind }) { "no $kind row in activity.list" }
 
-    @Test fun `loot names the winner in class colour and the item in its quality, and its text is the body`() {
+    @Test fun `your loot names the item in its quality, no winner of its own, and its text is the body`() {
+        // The contract (33a27bc29) words loot to you as `Deathbringer to you, Onyxia's Lair`: no name segment.
         val loot = row("loot.awarded")
         val parts = requireNotNull(ActivityBody.parts(loot))
-        assertTrue(ActivityBody.Part("Gorvash", ActivityBody.Tone.ClassName("warrior")) in parts)
+        assertTrue(parts.none { it.tone is ActivityBody.Tone.ClassName })
         assertTrue(ActivityBody.Part("Deathbringer", ActivityBody.Tone.Quality(4)) in parts)
         assertEquals(loot.body, parts.joinToString("") { it.text })
         assertNull(ActivityBody.figure(loot, "DPS"))
