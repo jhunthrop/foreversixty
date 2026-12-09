@@ -77,12 +77,15 @@ func (p PreviewFacts) Version() string {
 }
 
 // Where is the region and ruleset as the preview says them: "US Normal".
-func (p PreviewFacts) Where() string {
-	label, ok := rulesetLabels[p.Ruleset]
+func (p PreviewFacts) Where() string { return whereLabel(p.Region, p.Ruleset) }
+
+// whereLabel is a region and ruleset in the site's words: "US PvP".
+func whereLabel(region, ruleset string) string {
+	label, ok := rulesetLabels[ruleset]
 	if !ok {
-		label = p.Ruleset
+		label = ruleset
 	}
-	return strings.ToUpper(p.Region) + " " + label
+	return strings.ToUpper(region) + " " + label
 }
 
 // rulesetLabels are the rulesets in the site's words (copygen, web lib/characters.ts RULESETS).

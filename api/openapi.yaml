@@ -8806,14 +8806,37 @@ paths:
       operationId: getGuildPreviewImage
       summary: A guild's 1200 x 630 link preview image (public)
       description: >-
-        Level II and III: the guild's header art (the cave art without one) under the veil, its
-        crest, name, region and ruleset, progression, recruiting needs and support badge. Any
-        other level: the site's brand card. v (the guild page's preview_version) only busts
-        caches. Cached a day.
+        Level II and III: the guild card on the dark ledger plate: name, faction, region and
+        ruleset, members, loot rules, the raid week and hours, the last raid, progression,
+        recruiting crests, the next raid and the wax seal with its supporters. Any other level:
+        the site's brand card. v (the guild page's preview_version) only busts caches. Cached a
+        day.
       tags: [web]
       parameters:
         - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
         - { name: v, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: "The PNG"
+          content: { image/png: { schema: { type: string, format: binary } } }
+        '404':
+          description: "not_found"
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+  /v1/guilds/{id}/raids/{raid}/header.png:
+    get:
+      operationId: getRaidHeaderImage
+      summary: A raid post's 1200 x 300 header image (capability URL)
+      description: >-
+        The guild, region and ruleset, the zone, its size and the start in the guild's clock over
+        the guild's own header (level I and up) or the cave art, with its crest (else the faction
+        crest) in a ring. Raids are members only, so v is a hash of everything drawn plus the
+        raid's creation instant; the raid posts carry it. A wrong, stale or missing v is a 404.
+        Immutable under one v, cached a year.
+      tags: [web]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+        - { name: raid, in: path, required: true, schema: { type: integer, format: int64 } }
+        - { name: v, in: query, required: true, schema: { type: string } }
       responses:
         '200':
           description: "The PNG"
