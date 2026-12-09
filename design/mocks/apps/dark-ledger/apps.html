@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Apps, dark ledger</title>
+<link rel="stylesheet" href="../../_ledger/fonts.css">
+<link rel="stylesheet" href="../../_ledger/ledger.css">
+<link rel="stylesheet" href="../../_ledger/mock.css">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body><div class="sheet">
+<h1>iOS and Android in the dark ledger</h1>
+<p class="lead">Every main screen at 390 pt. Content is one design on both platforms; the chrome is each platform's own: iOS tab bar, back chevron and large titles; Android top app bar, navigation bar with its active indicator and system back. The leather, the torn edge, gilt and the oxblood ribbon carry over from the website, and oxblood marks only the active tab. Data from docs/contracts/fixtures/app (Gorvash, Fury Warrior, OLYMPUS XXVII).</p>
+<div id="ios" class="row-of"></div>
+<div id="android" class="row-of" style="margin-top:60px"></div>
+</div>
+<script>
+const L = '../../_ledger/';
+const corners = '<i class="gc tl"></i><i class="gc tr"></i><i class="gc bl"></i><i class="gc br"></i>';
+const btn = (kind, label, size = 'sm', extra = '') => `<span class="btn ${kind} ${size} ${extra}"><span class="face">${label}</span></span>`;
+const crest = (cls, spec, px) =>
+  `<span class="crest c-${cls}" style="width:${px}px;height:${px}px"><img src="${L}img/specs/${cls}-${spec}.webp" alt=""></span>`;
+const item = (icon, q, px = 36, miss = '') => `<span class="item q-${q} ${miss}" style="--s:${px}px"><img src="${L}img/items/${icon}.webp" alt=""></span>`;
+const boss = (icon, px = 36) => `<span class="item boss" style="--s:${px}px"><img src="${L}img/items/${icon}.webp" alt=""></span>`;
+const horde = (px = 18) => `<span class="fac" style="--fs:${px}px"><img src="${L}img/faction/horde-logo-64.webp" alt="">Horde</span>`;
+
+// ---- Platform chrome -----------------------------------------------------------------------
+const TABS = [['home', 'Home'], ['guild', 'Guild', 2], ['gear', 'Gear'], ['activity', 'Activity', 4]];
+const statusBar = (p) => p === 'ios'
+  ? `<div class="island"></div><div class="sbar"><span>2:48</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bat"><i></i></span></span></div>`
+  : `<div class="punch"></div><div class="sbar"><span>2:48</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span class="bat"><i></i></span></span></div>`;
+const profile = `<span class="pcrest">${crest('warrior', 'fury', 34)}</span>`;
+const searchIcon = `<span class="i i-search" style="--is:22px"></span>`;
+const brand = `<div class="brand"><img src="${L}img/brand-seal.webp" alt="">Forever Sixty</div>`;
+function topBar(p, kind, title) {
+  let inner;
+  if (kind === 'root-brand') inner = `${profile}${brand}<span class="acts">${searchIcon}</span>`;
+  else if (kind === 'root') inner = p === 'ios'
+    ? `${profile}<span class="acts">${searchIcon}</span>`
+    : `${profile}<span class="ttl">${title}</span><span class="acts">${searchIcon}</span>`;
+  else inner = p === 'ios'
+    ? `<span class="back"><span class="i i-chev" style="transform:scaleX(-1)"></span>${kind}</span><span class="ttl center">${title}</span><span class="acts"><span class="i i-link" style="--is:20px"></span></span>`
+    : `<span class="back"><span class="i i-arrow" style="transform:scaleX(-1)"></span></span><span class="ttl">${title}</span><span class="acts"><span class="i i-link" style="--is:20px"></span></span>`;
+  return `<div class="bar-wrap top chrome"><div class="bar-rim"></div><div class="bar"></div><div class="bar-in">${inner}</div></div>`;
+}
+function tabBar(p, active) {
+  const items = TABS.map(([key, label, count]) => {
+    const glyph = `<span class="g tg-${key}"></span>`;
+    const icon = p === 'android' ? `<span class="pill">${glyph}</span>` : glyph;
+    const badge = count ? `<span class="cnt">${count}</span>` : '';
+    return `<div class="tab-i${key === active ? ' on' : ''}">${icon}${badge}<span>${label}</span></div>`;
+  }).join('');
+  return `<div class="tabs-wrap"><div class="bar-rim"></div><div class="bar"></div><div class="tabs-in">${items}</div></div>`;
+}
+function phone(p, shot, caption, { bar, tab, body, extra = '', cls = '' }) {
+  return `<div><div class="cap"><b>${p === 'ios' ? 'iOS' : 'Android'} · ${caption}</b></div>
+    <div class="phone ${p} ${cls} shot" data-shot="${p}-${shot}">${statusBar(p)}${bar ? topBar(p, ...bar) : ''}
+      <div class="scroll${tab ? '' : ' full'}">${body(p)}</div>${tab ? tabBar(p, tab) : ''}${extra}<div class="home-ind"></div></div></div>`;
+}
+
+// ---- Content, shared by both platforms ----------------------------------------------------
+// shared.raid.answer.* (api/internal/copygen/shared_gen.go), in order; nothing is filled before an answer.
+const ANSWERS = ['Going', 'Late', 'Bench', 'Maybe', "Can't"];
+const answer = `<div class="seg full answer">${ANSWERS.map((a) => `<span class="opt">${a}</span>`).join('')}</div>`;
+const raidCard = () => `
+  <div class="plate ornate pl has-art"><i class="art"></i>${corners}
+    <div class="label-sm" style="display:flex;gap:6px;align-items:center">OLYMPUS XXVII · ${horde(20)}</div>
+    <div class="h3" style="font-size:21px;margin-top:2px">Onyxia's Lair tonight</div>
+    <div class="figs" style="margin-top:10px">
+      <div class="cd"><b>4 h 12 min</b><div class="label-sm">to the pull, 7:00 pm</div></div>
+      <div style="margin-left:auto;text-align:right"><div class="v">24<span class="muted" style="font-size:15px;font-weight:400"> of 40</span></div><div class="label-sm">signed</div></div></div>
+    <div class="hr"></div>
+    <div class="label-sm">Your answer, as <b class="c-warrior" style="font-weight:600">Gorvash</b> · Fury</div>
+    ${answer}
+    <div class="hr"></div>
+    <div class="offi"><span><b style="color:var(--warn);font-weight:600">5</b> have not answered</span><span class="end"><span class="quiet">Ping on Discord ›</span></span></div>
+  </div>`;
+const upgrades = [
+  ['inv_weapon_shortblade_25', 'epic', 'Felstriker', 'Off hand · Rend Blackhand, UBRS · 1%', '+4.0'],
+  ['inv_shoulder_10', 'rare', 'Truestrike Shoulders', 'Shoulder · Pyroguard Emberseer, UBRS', '+3.1'],
+  ['inv_jewelry_talisman_01', 'rare', 'Hand of Justice', 'Trinket · Emperor Thaurissan, BRD', '+2.7'],
+  ['inv_bracer_17', 'rare', 'Battleborn Armbraces', 'Wrist · Rend Blackhand, UBRS', '+1.8'],
+  ['inv_boots_01', 'rare', 'Bloodmail Boots', 'Feet · Scholomance', '+1.6'],
+  ['inv_jewelry_ring_17', 'rare', 'Blackstone Ring', 'Finger · Princess Theradras, Maraudon · 25%', '+1.4'],
+  ['inv_jewelry_ring_35', 'epic', "Don Julio's Band", 'Finger · Frostwolf Clan, reputation', '+1.2'],
+];
+const upRow = ([icon, q, n, s, g]) => `<div>${item(icon, q)}<div class="tx"><div class="n q-${q}">${n}</div><div class="s">${s}</div></div><div class="fig gain">${g}<small>DPS</small></div></div>`;
+
+const home = () => `
+  <div style="padding:8px 16px 0"><div class="h2" style="font-size:26px;line-height:1.1">Gorvash</div>
+      <div class="muted" style="font-size:14px;margin-top:2px">Level 60 <span class="c-warrior">Fury Warrior</span> · item level 56</div></div>
+  <div style="height:14px"></div>${raidCard()}
+  <div class="sh"><h2>Next upgrades</h2><span class="end"><span class="quiet">Gear ›</span></span></div>
+  <div class="plate pl lines">${upgrades.slice(0, 3).map(upRow).join('')}</div>
+  <div class="sh"><h2>Last night</h2></div>
+  <div class="plate pl lines"><div>${item('inv_axe_09', 'epic')}<div class="tx"><div class="n">You got it from Onyxia · Main hand</div><div class="s"><span class="q-epic">Deathbringer</span> · Onyxia's Lair report</div></div><span class="i i-chev chev"></span></div>
+    <div><span class="i i-sim" style="color:var(--ink-icon);margin:0 8px"></span><div class="tx"><div class="n">Sim again with your new gear</div></div><span class="i i-chev chev"></span></div></div>`;
+
+const guild = () => `
+  <div class="lt"><h1>OLYMPUS XXVII</h1><div class="meta">38 members · ${horde(20)} · US PvP</div></div>
+  <div class="acts3" style="margin-top:10px">${btn('secondary', 'Plan a raid')}${btn('secondary', 'Applications · 1')}${btn('secondary', 'Setup 5 of 6')}</div>
+  <div class="sh"><h2>Next raid</h2><span class="end"><span class="quiet">Raid page ›</span></span></div>
+  <div class="plate ornate pl has-art"><i class="art"></i>${corners}
+    <div class="h3" style="font-size:21px">Onyxia's Lair</div>
+    <div class="muted" style="font-size:14px">Sat 19 Dec · invites 6:45 pm · 40&#8209;man</div>
+    <div class="figs" style="margin-top:10px"><div class="cd" style="white-space:nowrap"><b>4 h 12 min</b><div class="label-sm">to the pull · 24 of 40 signed</div></div>
+      <div style="margin-left:auto;text-align:right;font-size:14px;white-space:nowrap"><b class="c-warrior" style="font-weight:600">Gorvash</b> · Fury<br><span style="color:var(--warn);font-weight:600">Not answered</span></div></div>
+    <div class="hr"></div>
+    <div class="rolebar"><span>Tanks</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:75%"></i></span><span class="r">3 of 4</span></div>
+    <div class="rolebar"><span>Healers</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:75%"></i></span><span class="r">6 of 8</span></div>
+    <div class="rolebar"><span>Melee</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:50%"></i></span><span class="r">6 of 12</span></div>
+    <div class="rolebar"><span>Ranged</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:50%"></i></span><span class="r">8 of 16</span></div>
+    <div class="tally">${TALLY}</div>
+    <div class="offi" style="margin-top:10px"><span><b style="color:var(--warn);font-weight:600">5 not answered</b></span><span class="end">${btn('primary', 'Ping 5')}</span></div>
+    <div class="label-sm" style="margin-top:12px">Buffs signed</div>
+    <div class="buffs" style="margin-top:6px;font-size:13px;flex-wrap:wrap;row-gap:6px">${BUFFS.map(([ic, n]) => `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:6px">${item(ic, 'common', 24)}<span>${n}</span></span>`).join('')}</div>
+    <div class="buffs" style="margin-top:6px;font-size:13px"><span style="color:var(--warn)">No paladin blessings:</span>${item('spell_magic_magearmor', 'x', 24, 'miss')}${item('spell_holy_fistofjustice', 'x', 24, 'miss')}${item('spell_holy_sealofwisdom', 'x', 24, 'miss')}<span class="muted">Kings, Might, Wisdom</span></div>
+  </div>
+  <div class="sh"><h2>Loot</h2><span class="end"><span class="quiet">Loot history ›</span></span></div>
+  <div class="plate pl lines">
+    <div>${item('inv_axe_09', 'epic')}<div class="tx"><div class="n q-epic">Deathbringer</div><div class="s">Onyxia · to <span class="c-warrior">Gorvash</span></div></div><span class="when">Mon</span></div>
+    <div>${item('inv_jewelry_ring_13', 'epic')}<div class="tx"><div class="n q-epic">Ring of Binding</div><div class="s">Onyxia · not awarded yet</div></div>${btn('secondary', 'Award')}</div>
+    <div>${item('inv_belt_12', 'epic')}<div class="tx"><div class="n q-epic">Eskhandar's Collar</div><div class="s">Onyxia · <span class="c-warrior">Kraggor</span> needs it</div></div></div></div>
+  <div class="sh"><h2>Recent logs</h2></div>
+  <div class="plate pl lines dense"><div><div class="tx"><div class="n">Onyxia's Lair · <span class="kill">1/1 kills</span> · 38 min</div><div class="s">Mon 14 Dec · 38 raiders</div></div><span class="i i-chev chev"></span></div></div>`;
+
+const READY = { ok: 'ok', warn: 'warn', none: '' };
+const BUFFS = [['spell_holy_wordfortitude', 'Fortitude 4'], ['spell_nature_regeneration', 'Mark of the Wild 3'], ['spell_holy_magicalsentry', 'Intellect 2'], ['spell_holy_prayerofshadowprotection', 'Shadow Protection 4'], ['spell_nature_windfury', 'Windfury 4'], ['spell_nature_earthbindtotem', 'Strength of Earth 1']];
+const TALLY = [['Going', 23], ['Late', 1], ['Bench', 1], ['Maybe', 0], ["Can't", 3]].map(([k, n]) => `<span><b>${n}</b> ${k}</span>`).join('');
+const ROLE = (title, rows, more = '') => `<div class="grp">${title}</div>
+  <div class="plate pl lines dense">${rows.map(([n, c, sp, s, note, r, rk = 'ok']) => `<div>${crest(c, sp, 30)}<div class="tx"><div class="n c-${c}">${n}</div><div class="s">${s}${note ? ` · ${note}` : ''}</div></div>${r ? `<span class="ready ${READY[rk]}">${r}</span>` : ''}</div>`).join('')}${more}</div>`;
+const raid = () => `
+  <div class="lt"><h1>Onyxia's Lair</h1><div class="meta">Sat 19 Dec · pull 7:00 pm CST · 40&#8209;man</div></div>
+  <div class="plate pl" style="margin-top:12px;padding:12px 16px">
+    <div class="figs" style="justify-content:space-between">
+      <div><div class="label-sm">Going</div><div class="v kill">23</div></div><div><div class="label-sm">Late</div><div class="v" style="color:var(--warn)">1</div></div>
+      <div><div class="label-sm">Bench</div><div class="v">1</div></div><div><div class="label-sm">Maybe</div><div class="v">0</div></div><div><div class="label-sm">Can't</div><div class="v">3</div></div></div>
+    <div style="font-size:14px;margin-top:8px"><b class="wipe">5</b> have not answered · <span class="quiet">Ping on Discord ›</span></div>
+    <div class="muted" style="font-size:13.5px;margin-top:8px">Bring <b style="color:var(--ink-1);font-weight:600">fire resistance</b> gear and flasks.</div></div>
+  <div class="plate pl lines dense" style="margin-top:10px"><div>${item('inv_belt_12', 'epic', 30)}<div class="tx"><div class="n q-epic">Eskhandar's Collar</div><div class="s">Onyxia · <span class="c-warrior">Kraggor</span> needs it</div></div></div></div>
+  ${ROLE('Tanks · 3 of 4', [['Kraggor', 'warrior', 'protection', 'Protection'], ['Ironhide', 'warrior', 'protection', 'Protection', '', 'No flask', 'warn'], ['Bramblehoof', 'druid', 'feral-bear', 'Feral Bear']])}
+  ${ROLE('Healers · 6 of 8', [['Mendara', 'priest', 'holy', 'Holy'], ['Rainspeaker', 'shaman', 'restoration', 'Restoration', '', 'Boots not enchanted', 'warn'], ['Tidecaller', 'shaman', 'restoration', 'Restoration', 'Can swap to Elemental']], MORE(3))}
+  ${ROLE('Melee · 6 of 12', [['Draknar', 'warrior', 'fury', 'Fury'], ['Skarn', 'rogue', 'combat', 'Combat', '', 'No flask', 'warn'], ['Gorehowl', 'warrior', 'fury', 'Fury']], MORE(3))}
+  ${ROLE('Ranged · 8 of 16', [['Zekra', 'mage', 'fire', 'Fire'], ['Varkas', 'warlock', 'destruction', 'Destruction', '', 'No flask', 'warn']], MORE(6))}
+  ${ROLE('Not answered · 5', [['Zulmara', 'hunter', 'marksmanship', 'Marksmanship'], ['Brokk', 'warrior', 'arms', 'Arms', '', 'Not attuned', 'warn']], MORE(3))}`;
+const MORE = (n) => `<div><span class="muted" style="font-size:13.5px;padding-left:4px">and ${n} more</span></div>`;
+const raidSticky = `<div class="sticky"><div class="label-sm">Your answer, as <b class="c-warrior">Gorvash</b> · Fury</div>
+  ${answer}</div>`;
+
+const WHERE = [['Blackrock Spire', 'Off hand, Shoulder, Wrist', '+8.9'], ['Blackrock Depths', 'Trinket', '+2.7'], ['Scholomance', 'Feet', '+1.6'],
+  ['Maraudon', 'Finger', '+1.4'], ['Frostwolf Clan', 'Finger, reputation', '+1.2']];
+const gear = (p) => `
+  <div class="lt">${p === 'ios' ? '<h1>Gear</h1>' : ''}<div class="meta"><span class="c-warrior">Fury Warrior</span> · Level 60 list · from your last log-out</div></div>
+  <div class="plate ornate pl" style="margin-top:12px">${corners}
+    <div class="figs"><div><div class="v" style="font-size:28px;font-family:var(--font-display);font-weight:400">4 <span class="muted" style="font-size:17px">of 17</span></div><div class="label-sm">slots match the list</div></div>
+      <div style="margin-left:auto;text-align:right"><div class="v gain" style="font-size:28px;font-family:var(--font-display);font-weight:400">+15.8</div><div class="label-sm">DPS across 7 slots</div></div></div>
+    <div style="display:flex;gap:10px;margin-top:12px">${btn('secondary', 'Change')}<span class="label-sm" style="align-self:center">Bare · level 63 boss</span></div></div>
+  <div class="sh"><h2>Where to go</h2></div>
+  <div class="plate pl lines dense">
+    ${WHERE.map(([n, s, g]) => `<div><div class="tx"><div class="n">${n}</div><div class="s">${s}</div></div><div class="fig gain">${g}<small>DPS</small></div><span class="i i-chev chev"></span></div>`).join('')}</div>
+  <div class="sh"><h2>Every slot</h2></div>
+  <div class="plate pl lines">${upgrades.map(upRow).join('')}
+    <div>${item('inv_helmet_36', 'epic')}<div class="tx"><div class="n q-epic">Lionheart Helm</div><div class="s">Head · Equipped</div></div><div class="fig" style="color:var(--ink-3);font-weight:400">No gain</div></div></div>`;
+
+const ACT = [
+  ['This week', [
+    [crest('priest', 'holy', 36), 'New applicant: Mirelle', 'Holy Priest 60. Item level 63.', 'just now', true],
+    [item('spell_holy_holybolt', 'x', 36), 'Healers 5 of 8', '5 not answered. 21 of 40 signed, 24 hours out.', '1 d ago', true],
+    [boss('inv_misc_head_dragon_black'), 'Molten Core', '18 of 40 signed. Thu 24 Dec, 8:00 pm CST.', '2 d ago', true],
+    [item('inv_axe_09', 'epic', 36), 'Loot awarded', '<span class="q-epic">Deathbringer</span> to you, Onyxia\'s Lair', '5 d ago', true]]],
+  ['Earlier', [
+    [crest('warrior', 'fury', 36), 'Brakka passed you in the guild ladder', '+<b>12</b> over your 191 (Fury Warrior, 60).', '7 Nov', false]]],
+];
+const activity = (p) => `
+  <div class="lt" style="display:flex;align-items:baseline">${p === 'ios' ? '<h1>Activity</h1>' : ''}<span class="quiet" style="margin-left:auto">Mark all read</span></div>
+  <div class="chips">${['All', 'Raids', 'Gear and sims', 'Logs', 'Guild ladder'].map((c, i) => `<span class="chip-f${i ? '' : ' on'}">${c}</span>`).join('')}</div>
+  ${ACT.map(([day, rows]) => `<div class="grp">${day}</div><div class="plate pl lines">${rows.map(([ic, t, b, w, u]) =>
+    `<div>${ic}<div class="tx"><div class="n" style="white-space:normal;font-weight:${u ? 600 : 400}">${t}</div><div class="s">${b}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="when">${w}</span>${u ? '<span class="unread"></span>' : ''}</div></div>`).join('')}</div>`).join('')}
+  <div style="text-align:center;margin-top:14px"><span class="quiet">Show older</span></div>`;
+
+const drawer = `<div class="scrim2"></div><div class="drawer"><div class="nav-rim" style="clip-path:var(--tear-nav-rim)"></div><div class="nav"></div>
+  <div class="nav-in">
+    <div class="who">${crest('warrior', 'fury', 48)}<div><div class="nm">Gorvash</div><div class="muted" style="font-size:13.5px">60 <span class="c-warrior">Fury Warrior</span> · ${horde(15)}</div></div></div>
+    <div class="upd">Updated 4 min ago from Battle.net<span class="end"><span class="quiet" style="font-size:14px">Refresh</span></span></div>
+    <div class="nav-section">Switch character</div>
+    <div class="alt cur">${crest('warrior', 'fury', 30)}<div><div class="c-warrior" style="font-weight:600">Gorvash</div><div class="s">60 · item level 56 · OLYMPUS XXVII</div></div></div>
+    <div class="alt">${crest('hunter', 'beast-mastery', 30)}<div><div class="c-hunter">Yellfury</div><div class="s">31 · Beast Mastery</div></div></div>
+    <div class="nav-section">Tools</div>
+    <div class="door-stack">
+      <a class="door"><span class="i i-guides"></span>Guides</a><a class="door"><span class="i i-tier"></span>Tiers</a>
+      <a class="door"><span class="i i-sim"></span>Sims</a><a class="door"><span class="i i-logs"></span>Logs and reports</a>
+      <a class="door"><span class="i i-planner"></span>Planner</a><a class="door"><span class="i i-rankings"></span>Rankings</a></div>
+    <div class="nav-section">Account</div>
+    <div class="door-stack"><a class="door"><span class="i i-bell"></span>Notifications<span class="end">All on</span></a>
+      <a class="door"><span class="i i-account"></span>Devices<span class="end">3 signed in</span></a></div>
+  </div></div>`;
+
+// Lock screen and widgets: the push itself is the system's; the content extension and widgets are ours.
+function lock(p) {
+  const nextRaid = `<div class="widget" style="margin:14px 16px 0">
+      <div style="display:flex;gap:12px;align-items:center">${boss('inv_misc_head_dragon_01', 40)}<div><div class="k">Next raid · OLYMPUS XXVII</div><div class="z">Onyxia's Lair</div></div>
+        <div style="margin-left:auto;text-align:right"><div class="cd">in 4 h 12 min</div><div class="k">Not answered</div></div></div>
+      <div class="rolebar" style="grid-template-columns:1fr 70px;margin-top:10px"><span class="meter" style="--c:var(--metal-gilt)"><i style="width:60%"></i></span><span class="r">24 of 40</span></div></div>`;
+  const upgrade = `<div class="widget" style="margin:12px 16px 0;width:170px">
+      <div class="k">Next upgrade</div><div style="display:flex;gap:10px;align-items:center;margin-top:6px">${item('inv_weapon_shortblade_25', 'epic', 36)}<div><div class="q-epic" style="font-size:14px;line-height:1.2">Felstriker</div><div class="gain" style="font-weight:600">+4.0 DPS</div></div></div></div>`;
+  if (p === 'ios') return `<div class="clock"><div class="d">Saturday 19 December</div><div class="t">2:48</div></div>
+    <div style="height:26px"></div>
+    <div class="notif"><div class="hd"><img src="${L}img/brand-seal.webp" alt="">FOREVER SIXTY<span class="when">2 min ago</span></div>
+      <div class="b">Onyxia's Lair</div><div>24 of 40 signed. Sat 19 Dec, 7:00 pm CST.</div>
+      <div class="plate ext-in">
+        <div class="rolebar"><span>Tanks</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:75%"></i></span><span class="r">3 of 4</span></div>
+        <div class="rolebar"><span>Healers</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:75%"></i></span><span class="r">6 of 8</span></div>
+        <div class="rolebar"><span>Melee</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:50%"></i></span><span class="r">6 of 12</span></div>
+        <div class="rolebar"><span>Ranged</span><span class="meter" style="--c:var(--metal-gilt)"><i style="width:50%"></i></span><span class="r">8 of 16</span></div></div>
+      <div class="acts-sys">${ANSWERS.map((a) => `<div>${a}</div>`).join('')}</div></div>
+    ${nextRaid}`;
+  return `<div class="clock"><div class="t">2:48</div><div class="d" style="font-weight:400;margin-top:4px">Sat, 19 Dec</div></div>
+    <div style="height:22px"></div>
+    <div class="notif"><div class="hd"><span class="i i-guild" style="--is:16px"></span>Forever Sixty · Raids · now</div>
+      <div class="b">Onyxia's Lair</div><div>24 of 40 signed. Sat 19 Dec, 7:00 pm CST.</div>
+      <div class="ab"><span>Going</span><span>Late</span><span>Can't</span></div></div>
+    <div class="notif" style="margin-top:6px"><div class="hd"><span class="i i-guild" style="--is:16px"></span>Forever Sixty · Officer · Fri</div>
+      <div class="b">Healers 5 of 8</div><div>5 not answered. 21 of 40 signed, 24 hours out.</div>
+      <div class="ab"><span>Mention in Discord</span></div></div>
+    ${nextRaid}${upgrade}`;
+}
+
+for (const p of ['ios', 'android']) {
+  document.getElementById(p).innerHTML = [
+    phone(p, '1-home', 'Home: the raid tonight leads, then upgrades', { bar: ['root-brand'], tab: 'home', body: home }),
+    phone(p, '2-guild', 'Guild tab, officer', { bar: ['root', 'Guild'], tab: 'guild', body: guild }),
+    phone(p, '3-raid', 'Raid page, pushed from Guild', { bar: ['Guild', 'Raid'], tab: null, body: raid, extra: raidSticky }),
+    phone(p, '4-gear', 'Gear tab', { bar: ['root', 'Gear'], tab: 'gear', body: gear }),
+    phone(p, '5-activity', 'Activity tab', { bar: ['root', 'Activity'], tab: 'activity', body: activity }),
+    phone(p, '6-drawer', 'Profile menu over Home', { bar: ['root-brand'], tab: 'home', body: home, extra: drawer, cls: 'dimmed' }),
+    `<div><div class="cap"><b>${p === 'ios' ? 'iOS' : 'Android'} · Lock screen: the raid push expanded (our content extension, the system's action list), widgets</b></div>
+      <div class="phone ${p} lock shot" data-shot="${p}-7-lock">${statusBar(p)}${lock(p)}<div class="home-ind"></div></div></div>`,
+  ].join('');
+}
+</script></body></html>
