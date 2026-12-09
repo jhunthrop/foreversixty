@@ -55,11 +55,12 @@
     twoHandedSockets,
     type DollCharacter,
   } from '../../lib/bis/doll-view';
-  import { itinerary, simWeightsHref } from '../../lib/bis/frame-view';
+  import { itinerary, pickedSlots, simWeightsHref } from '../../lib/bis/frame-view';
   import { numberlessModel } from '../../lib/bis/style-model';
   import { bisCopy } from '../../lib/bis/copy';
   import { oneDecimal } from '../../lib/format/number';
   import { defaultSelection, type DollCell } from '../../lib/ui/paperdoll';
+  import { averageItemLevel } from '../../lib/gear/paperdoll';
   import { BIS_SHOW_EVENT, takePendingShow, type BisShowDetail } from '../../lib/bis/show-event';
   import type { CompareSession } from '../../lib/bis/compare-session';
   import { readStoredSources, storeSources } from '../../lib/bis/source-store';
@@ -214,8 +215,10 @@
   /** A style with no weights of its own: its guide's stat order fills What to stack. */
   const statOrder = $derived(shownStyle === fallbackStyle ? [] : (styleStatOrder[shownStyle ?? ''] ?? []));
   const figure = $derived(setFigureFor(model, state.sources, changed));
-  /** A figure of a style not yet checked against logs says "simmed" in its unit line. */
-  const figureUnit = $derived(marked ? `${model.unit}, ${playstyleCopy.simmed}` : model.unit);
+  /** The label carries the unit ("Set DPS"); a style not yet checked against logs says "simmed". */
+  const figureUnit = $derived(marked ? playstyleCopy.simmed : undefined);
+  /** The shown picks' mean item level, beside the set's figure. */
+  const averageIlvl = $derived(averageItemLevel(pickedSlots(cells, items)));
   const counts = $derived(sourceCounts(model));
   const preRaidView = $derived(isPreRaidView(state.band, state.sources));
   /** The Pre-raid toggle shows by itself once a level 60 band holds raid or PvP gear. */
@@ -481,17 +484,19 @@
       </div>
       <div class="bis-readout-lines"><BisSlotLines {cell} /></div>
       {#if alts.length > 0}<ul class="bis-alts-list">
-        {#each alts as alt (alt.id)}
-          <li class="bis-alt">
-            <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={36} />
-            <span class="bis-alt-text">
-              <ItemName id={alt.id} name={alt.name} quality={alt.quality} />
-              {#if alt.source}<small>{alt.source}</small>{/if}
-            </span>
-            {#if alt.dpsGain}<b class="bis-alt-gain" class:bis-alt-loss={alt.dpsGain.startsWith(LOSS_SIGN)}>{alt.dpsGain}</b>{/if}
-          </li>
-        {/each}
-      </ul>{/if}
+          {#each alts as alt (alt.id)}
+            <li class="bis-alt">
+              <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={36} />
+              <span class="bis-alt-text">
+                <ItemName id={alt.id} name={alt.name} quality={alt.quality} />
+                {#if alt.source}<small>{alt.source}</small>{/if}
+              </span>
+              {#if alt.dpsGain}<b class="bis-alt-gain" class:bis-alt-loss={alt.dpsGain.startsWith(LOSS_SIGN)}
+                  >{alt.dpsGain}</b
+                >{/if}
+            </li>
+          {/each}
+        </ul>{/if}
     </Plate>
   </section>
 {/snippet}
@@ -546,9 +551,13 @@
                 value: figure.value,
                 unit: figureUnit,
                 label: bisCopy.setFigureLabel(model.unit),
-                caption: figure.caption ?? (figure.error === undefined ? undefined : `±${oneDecimal(figure.error)}`),
+                caption:
+                  figure.caption ?? (figure.error === undefined ? undefined : `±${oneDecimal(figure.error)}`),
               }
             : undefined}
+          asideFigure={averageIlvl === null
+            ? undefined
+            : { value: averageIlvl, label: bisCopy.itemLevelLabel, caption: bisCopy.itemLevelCaption }}
           avatar={character?.avatar ?? null}
           render={character?.render ?? null}
           crest={{ cls: classSlug, spec: specSlug }}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { placeRange, rowFigure, rowLine, simWeightsHref } from './frame-view';
+import { pickedSlots, placeRange, rowFigure, rowLine, simWeightsHref } from './frame-view';
+import { averageItemLevel } from '../gear/paperdoll';
 import type { DollCell } from '../ui/paperdoll';
 
 const cell = (source: string, label = 'Back'): DollCell => ({
@@ -53,5 +54,21 @@ describe('rowFigure', () => {
       tone: 'muted',
     });
     expect(rowFigure(undefined)).toBeUndefined();
+  });
+});
+
+describe('pickedSlots', () => {
+  const cell = (slot: string, id: number | null): DollCell => ({
+    slot,
+    label: slot,
+    item: id === null ? null : { id, name: `Item ${id}`, quality: 3, icon: 'x' },
+  });
+
+  it('feeds the shared mean: picks with a level, empty slots skipped, never a partial mean', () => {
+    const items = { 1: { name: 'a', quality: 3, ilvl: 61 }, 2: { name: 'b', quality: 3, ilvl: 60 } };
+    expect(
+      averageItemLevel(pickedSlots([cell('head', 1), cell('neck', 2), cell('trinket1', null)], items)),
+    ).toBe('60.5');
+    expect(averageItemLevel(pickedSlots([cell('head', 1), cell('neck', 3)], items))).toBeNull();
   });
 });

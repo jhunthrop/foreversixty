@@ -67,6 +67,17 @@ describe('PaperdollFrame', () => {
     expect(body).toMatch(/Impaling Harpoon<\/span>\s*<span class="pdf-src[^"]*">Main hand<\/span>/);
   });
 
+  it('names the empty shirt and tabard sockets as the client does', () => {
+    const body = doll();
+    expect(body).toMatch(/<span class="pdf-faint[^"]*">Shirt<\/span>/);
+    expect(body).toMatch(/<span class="pdf-faint[^"]*">Tabard<\/span>/);
+  });
+
+  it('sets a second figure beside the first when given one', () => {
+    const body = doll({ asideFigure: { value: '60.8', label: 'Item level', caption: 'average' } });
+    expect(body).toMatch(/class="pdf-figure[\s\S]*91\.0[\s\S]*Item level[\s\S]*60\.8[\s\S]*average/);
+  });
+
   it('shows the spec crest in the medallion without an avatar when given one', () => {
     const body = doll({ crest: { cls: 'warrior', spec: 'fury' } });
     expect(body).not.toContain(SEAL.painted256);

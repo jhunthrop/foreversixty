@@ -42,7 +42,13 @@ const SHOTS: readonly Shot[] = [
   {
     id: 'home-in',
     widths: [1440, 360],
-    open: (page) => openHome(page, { me: 'me-60.json', feed: 'feed-60.json', home: 'home-60.json', guild: 'guild-home-60.json' }),
+    open: (page) =>
+      openHome(page, {
+        me: 'me-60.json',
+        feed: 'feed-60.json',
+        home: 'home-60.json',
+        guild: 'guild-home-60.json',
+      }),
   },
   { id: 'bis-landing', widths: [1440, 360], open: framePage('bis-landing') },
   {

@@ -1,7 +1,7 @@
 <!-- web/src/components/bis/BisStack.svelte -->
 <!-- What to stack in the paperdoll's centre (dark ledger mock 06-paperdoll): "Scale factors,
      Strength = 1.00", the top weights as label and value with the sim's error on hover, what 1.00
-     is worth and haste per 1%, then Hit to cap as small figures. A playstyle with no weights of its
+     is worth and haste per 1%, then Hit to cap a line a cap. A playstyle with no weights of its
      own shows its guide's stat order ranked; a band with neither says so. -->
 <script lang="ts">
   import type { StackPanel } from '../../lib/bis/stack-view';
@@ -123,28 +123,31 @@
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
   }
-  /* Hit to cap: small figures in one ruled row. */
+  /* Hit to cap: under a rule, one line a cap, read as the weights are (label left, figure right). */
   .bis-caps {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 18px;
+    display: grid;
+    gap: 2px;
     width: 100%;
     margin: 8px 0 0;
     padding-top: 8px;
     border-top: 1px solid var(--color-row-rule);
   }
+  .bis-caps div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 18px;
+  }
   .bis-caps dt {
     color: var(--color-muted);
-    font-size: 12px;
-    line-height: 16px;
   }
   .bis-caps dd {
     margin: 0;
     color: var(--color-figure);
-    font-size: 14px;
     font-weight: 600;
-    line-height: 20px;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 </style>

@@ -30,7 +30,7 @@
   import { COSMETIC_SLOTS, FRAME_BOTTOM, FRAME_LEFT, FRAME_RIGHT, FRAME_SLOTS } from '../../lib/gear/slots';
   import { iconUrl, slotGlyphUrl } from '../../lib/ui/assets';
   import type { Snippet } from 'svelte';
-  import { medallionSrc } from '../../lib/ui/paperdoll-frame';
+  import { medallionSrc, type FrameFigure } from '../../lib/ui/paperdoll-frame';
   import type { DollCell } from '../../lib/ui/paperdoll';
   import { rarityBorderColorFor, rarityClassFor } from '../../lib/planner/items';
   import { FACT_SEPARATOR, type ItemRef } from '../../lib/ui/primitives';
@@ -48,6 +48,7 @@
     title,
     meta,
     figure,
+    asideFigure,
     avatar = null,
     render = null,
     crest,
@@ -71,7 +72,9 @@
     /** Under the title, small: "Level 60 · Raid-ready". */
     meta?: string;
     /** The set's figure: its value, its unit, and a label above or a caption (the error) under it. */
-    figure?: { value: string; unit: string; label?: string; caption?: string };
+    figure?: FrameFigure;
+    /** A second figure beside it (mock 06-paperdoll: the set's average item level). */
+    asideFigure?: FrameFigure;
     /** The character's Battle.net head render URL (`characters.avatar_url`); null for none. */
     avatar?: string | null;
     /** The character's Battle.net full render URL (`characters.render_url`); null for none. */
@@ -114,6 +117,11 @@
     if (name !== undefined) failedIcons = { ...failedIcons, [name]: true };
   }
   const model = $derived(render && !renderFailed ? render : null);
+  /** A slot's word with no cell: the BiS slot labels, plus the client's shirt and tabard. */
+  function slotWord(slot: string): string {
+    if (slot === 'shirt' || slot === 'tabard') return gearCopy.paperdoll[slot];
+    return SLOT_DISPLAY_LABELS[slot as Slot];
+  }
   const medallion = $derived(medallionSrc(avatar, avatarFailed));
   const crestMedal = $derived(crest !== undefined && (!avatar || avatarFailed));
   const bySlot = $derived(new Map(cells.map((cell) => [cell.slot, cell])));
@@ -205,7 +213,7 @@
       <span class="pdf-name {rarityClassFor(face.item.quality)}">{face.item.name}</span>
       <span class="pdf-src">{weapon ? cell.label : (cell.source ?? cell.label)}</span>
     {:else}
-      <span class="pdf-faint">{cell?.label ?? SLOT_DISPLAY_LABELS[slot as Slot]}</span>
+      <span class="pdf-faint">{cell?.label ?? slotWord(slot)}</span>
       {#if face?.covered}<span class="pdf-src">{gearCopy.paperdoll.twoHanded}</span>{/if}
       {#if cell?.socket}<span class="pdf-src">{cell.socket}</span>{/if}
     {/if}
@@ -248,54 +256,54 @@
 {/snippet}
 
 {#snippet items()}
-    <ul class="pdf-items" class:pdf-facts={facts}>
-      {#each listed as slot (slot)}
-        {@const cell = bySlot.get(slot)}
-        {@const face = shown(cell)}
-        <li>
-          {#if cell && face}
-            <button
-              type="button"
-              class="pdf-item"
-              class:pdf-sel={slot === selected && centre !== undefined && listCentre}
-              aria-pressed={slot === selected}
-              data-bis-item={face.item.id}
-              data-testid="paperdoll-list-slot-{slot}"
-              onclick={() => choose(slot)}
-            >
-              <span class="pdf-cell">{@render icon(face)}</span>
-              <span class="min-w-0">
-                {#if face.covered}
-                  <span class="pdf-sub">{cell.label}</span><span class="pdf-sub"
-                    >{gearCopy.paperdoll.twoHanded}</span
-                  >
-                {:else}
-                  <span class="pdf-list-name {rarityClassFor(face.item.quality)}">{face.item.name}</span>
-                  {#if facts}{@render rowFacts(cell)}{:else}<span class="pdf-sub"
-                      >{cell.label}{#if cell.source}{FACT_SEPARATOR}{cell.source}{/if}</span
-                    >{/if}
-                {/if}
-              </span>
-              {#if facts && !face.covered}{@render rowGain(cell)}{/if}
-            </button>
-          {:else}
-            <span class="pdf-item pdf-empty">
-              <span
-                class="pdf-cell"
-                class:pdf-glyph={!cell?.socket}
-                style:--glyph={cell?.socket ? undefined : `url('${slotGlyphUrl(slot)}')`}
-              ></span>
-              <span class="min-w-0">
-                <span class="pdf-sub">{cell?.label ?? SLOT_DISPLAY_LABELS[slot as Slot]}</span>
-                {#if cell?.socket}<span class="pdf-sub" data-testid="paperdoll-list-socket-{slot}"
-                    >{cell.socket}</span
+  <ul class="pdf-items" class:pdf-facts={facts}>
+    {#each listed as slot (slot)}
+      {@const cell = bySlot.get(slot)}
+      {@const face = shown(cell)}
+      <li>
+        {#if cell && face}
+          <button
+            type="button"
+            class="pdf-item"
+            class:pdf-sel={slot === selected && centre !== undefined && listCentre}
+            aria-pressed={slot === selected}
+            data-bis-item={face.item.id}
+            data-testid="paperdoll-list-slot-{slot}"
+            onclick={() => choose(slot)}
+          >
+            <span class="pdf-cell">{@render icon(face)}</span>
+            <span class="min-w-0">
+              {#if face.covered}
+                <span class="pdf-sub">{cell.label}</span><span class="pdf-sub"
+                  >{gearCopy.paperdoll.twoHanded}</span
+                >
+              {:else}
+                <span class="pdf-list-name {rarityClassFor(face.item.quality)}">{face.item.name}</span>
+                {#if facts}{@render rowFacts(cell)}{:else}<span class="pdf-sub"
+                    >{cell.label}{#if cell.source}{FACT_SEPARATOR}{cell.source}{/if}</span
                   >{/if}
-              </span>
+              {/if}
             </span>
-          {/if}
-        </li>
-      {/each}
-    </ul>
+            {#if facts && !face.covered}{@render rowGain(cell)}{/if}
+          </button>
+        {:else}
+          <span class="pdf-item pdf-empty">
+            <span
+              class="pdf-cell"
+              class:pdf-glyph={!cell?.socket}
+              style:--glyph={cell?.socket ? undefined : `url('${slotGlyphUrl(slot)}')`}
+            ></span>
+            <span class="min-w-0">
+              <span class="pdf-sub">{cell?.label ?? slotWord(slot)}</span>
+              {#if cell?.socket}<span class="pdf-sub" data-testid="paperdoll-list-socket-{slot}"
+                  >{cell.socket}</span
+                >{/if}
+            </span>
+          </span>
+        {/if}
+      </li>
+    {/each}
+  </ul>
 {/snippet}
 
 <div
@@ -327,12 +335,12 @@
             <svelte:element this={heading} class="pdf-title">{title}</svelte:element>
             {#if meta}<p class="pdf-meta">{meta}</p>{/if}
             {#if figure}<span class="pdf-figure"
-                ><Figure
-                  value={figure.value}
-                  unit={figure.unit}
-                  label={figure.label}
-                  caption={figure.caption}
-                /></span
+                >{#each asideFigure ? [figure, asideFigure] : [figure] as each, index (index)}<Figure
+                    value={each.value}
+                    unit={each.unit}
+                    label={each.label}
+                    caption={each.caption}
+                  />{/each}</span
               >{/if}
             {#if centre}<div class="pdf-centre-body" class:pdf-tip-centre={frameTips}>
                 {@render centre(selectedCell, 'frame')}
@@ -642,8 +650,14 @@
     line-height: 18px;
     color: var(--color-muted);
   }
+  /* A second figure sits beside the first where the centre holds both, else under it. */
   .pdf-figure {
     position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    max-width: 100%;
     margin-top: 12px;
   }
   .pdf-figure :global(.ui-figure) {
@@ -672,6 +686,7 @@
       line-height: 20px;
     }
     .pdf-figure {
+      column-gap: 40px;
       margin-top: 16px;
     }
     .pdf-centre {

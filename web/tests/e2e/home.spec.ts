@@ -178,7 +178,7 @@ test.describe('signed out', () => {
     );
   });
 
-  test('picker grid: 4, 2 and 1 columns; spec links to their best in slot', async ({ page }) => {
+  test('picker grid: 3, 2 and 1 columns; spec links to their best in slot', async ({ page }) => {
     const columns = async (): Promise<number> =>
       new Set(
         await page
@@ -188,7 +188,8 @@ test.describe('signed out', () => {
       ).size;
     await page.setViewportSize({ width: 1280, height: 720 });
     await openHome(page, {});
-    expect(await columns()).toBe(4);
+    // Nine classes three up: no class alone on a row.
+    expect(await columns()).toBe(3);
     await expect(page.getByTestId('home-class-warrior')).toBeInViewport();
     await expect(page.getByTestId('home-class-warrior').getByRole('link', { name: 'Fury' })).toHaveAttribute(
       'href',
@@ -205,7 +206,9 @@ test.describe('signed out', () => {
     const excerpt = page.getByTestId('home-out-excerpt');
     await expect(excerpt.locator('[data-home-faction-panel="alliance"]')).toBeVisible();
     await expect(excerpt.locator('[data-home-faction-panel="horde"]')).toBeHidden();
-    await expect(excerpt.locator('li[data-rank-key]').filter({ visible: true })).toHaveCount(5);
+    // Ten rows beside This week from 1024 (the signed-in excerpt's count), five on a phone.
+    const shown = excerpt.locator('li[data-rank-key]').filter({ visible: true });
+    await expect(shown).toHaveCount((page.viewportSize()?.width ?? 0) >= 1024 ? 10 : 5);
   });
 
   test('no slogan, and a stale session hint gives the signed-out page back', async ({ page }) => {

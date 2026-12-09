@@ -4,9 +4,10 @@
 // pieces, each row saying only what its heading does not). Everything reads the band's model and
 // the doll's cells, so the frame, the side and the itinerary never disagree.
 import type { DollCell } from '../ui/paperdoll';
+import type { PaperdollSlot, PaperdollSlotKey } from '../gear/paperdoll';
 import type { GainFigure } from '../ui/primitives';
 import { gearCopy } from '../gear/copy';
-import type { BisBandModel } from './page-model';
+import type { BisBandModel, BisItem } from './page-model';
 import { whereGroups } from './doll-view';
 
 /** The source line's separator (doll-view's lines read "Skum · Wailing Caverns (15-24) · 50%"). */
@@ -15,6 +16,23 @@ const SEP = ' · ';
 const PLACE_RANGE = /^(.*) \((\d+)-(\d+)\)$/;
 /** "Leatherworking (skill 300)": a name and its worded note (never a level, "Molten Core (60)"). */
 const NAME_NOTE = /^(.*) \(([a-z][^()]*)\)$/;
+
+/** The doll's picks as equipped slots, for lib/gear/paperdoll averageItemLevel (the frame
+ *  centre's "Item level, average", mock 06-paperdoll): a pick our item data has no level for is
+ *  unknown, so the mean is never partial; an empty or covered slot is not equipped. */
+export function pickedSlots(
+  cells: readonly DollCell[],
+  items: Readonly<Record<number, BisItem>>,
+): PaperdollSlot[] {
+  return cells.map((cell): PaperdollSlot => {
+    const slot = cell.slot as PaperdollSlotKey;
+    if (cell.item === null) return { slot, state: 'empty' };
+    const { id, name, quality } = cell.item;
+    const itemLevel = items[id]?.ilvl;
+    if (itemLevel === undefined) return { slot, state: 'unknown', unknownId: id };
+    return { slot, state: 'item', item: { id, name, icon: null, quality, itemLevel, twoHand: false } };
+  });
+}
 
 export interface ItineraryRow {
   cell: DollCell;
