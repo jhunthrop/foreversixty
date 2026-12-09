@@ -124,12 +124,15 @@ struct ItemSheetNextRaidTests {
 @Suite("Gear parity")
 struct GearParityTests {
     static let device = CGSize(width: 393, height: 852)
+    /// The device's width at the height the mock draws: Every slot sits under Where to go since the dark ledger, and the
+    /// paperdoll's grid reports only the cells a window holds.
+    static let tall = CGSize(width: 393, height: 1300)
 
     @Test("ios-gear")
     func gear() async throws {
         let view = GearListView(content: GearTestData.content, build: GearTestData.build, portrait: GearTestData.portrait)
             .environment(\.itemIconSource, RepoItemIconSource())
-        try await ParityCheck.assert(view, screen: "gear", size: Self.device)
+        try await ParityCheck.assert(view, screen: "gear", size: Self.tall)
     }
 
     @Test("ios-gear-out")

@@ -34,62 +34,18 @@ enum ParityCheck {
         // The raid flows' heads sit on the band under the clear bar (N3), 16 above the content; the
         // mocks draw the head on the ground under an opaque bar, so every region below is ~20 lower.
         "raid-unanswered": ["controls", "section-not-answered", "section-healers-on-the-bench"].map(bandHead),
-        // Home's raid-day card draws the one answer control (44 pt and its 1 pt ring, lane mobile-rest's
-        // brand ruling: one answer control everywhere); the mock's older answers are shorter, so New for
-        // you sits 8 to 9 lower and Next upgrades 13 to 14. Clears when the Home mock draws the segmented answers.
-        "home-raid-day": [
-            Drift(prefix: "section-new-for-you: y", since: "2026-11-10", lane: "mobile-rest"),
-            Drift(prefix: "section-next-upgrades: y", since: "2026-11-11", lane: "batch K one answer control"),
-        ],
-        "home-raid-day-late": [
-            Drift(prefix: "section-new-for-you: y", since: "2026-11-10", lane: "mobile-rest"),
-            Drift(prefix: "section-next-upgrades: y", since: "2026-11-11", lane: "batch K one answer control"),
-        ],
-        "home-raid-day-officer": [
-            Drift(prefix: "section-new-for-you: y", since: "2026-11-10", lane: "mobile-rest"),
-            Drift(prefix: "section-next-upgrades: y", since: "2026-11-11", lane: "batch K one answer control"),
-        ],
         "raid-applicant": applicantBandDrift,
-        // Round 3 mocks set `.sub` lines at 18.29 and the Segmented inside a 1 px border; the app's row
-        // line is RowType.sub's 18. Over the Raid tab's and Activity's ~30 lines that sums to 8 to 11 pt
-        // by the last section, inside each section's own tolerance.
-        "raid": [Drift(prefix: "section-olympus-xxvii: y", since: "2026-11-10", lane: "row line box 18.29")],
-        "raid-signup": [Drift(prefix: "section-olympus-xxvii: y", since: "2026-11-10", lane: "row line box 18.29")],
         // The Guild tab (lane guild-tab): the same 18.29 row line box as the Raid tab's over ~40 rows, so the
         // guild's sections under the raid sit 9 to 17 pt higher than the mock's; each section's own height holds.
-        "guild-tab": ["section-guild", "section-roster", "section-loot", "section-recent-logs", "section-progression", "section-pages"]
+        "guild-tab": ["section-loot", "section-recent-logs", "section-progression", "section-pages"].map(guildRowDrift),
+        "guild-tab-officer": ["section-roster", "section-loot", "section-recent-logs", "section-progression", "section-pages"]
             .map(guildRowDrift),
-        "guild-tab-officer": [
-            "section-before-you-pull", "section-guild", "section-roster", "section-loot",
-            "section-recent-logs", "section-progression", "section-pages",
-        ].map(guildRowDrift),
-        // Under 60 the Close to 60 rows add four more 18.29 line boxes, so the sections under the roster sit 13 to
-        // 15 pt higher than the mock's.
-        "guild-tab-leveler": ["section-recent-logs", "section-progression", "section-pages"].map(guildRowDrift),
         // The recruiting rows' trail (Apply, or Applied Mon) sits 13 shorter than the mock's `.tr` margin.
         "guild-tab-none": [
             guildRowDrift("section-find-your-guild"),
             Drift(prefix: "section-guilds-recruiting-a-fury-warrior: height", since: "2026-11-11", lane: "guild-tab row trail"),
         ],
         "guild-tab-none-leveler": [guildRowDrift("section-find-your-guild")],
-        "raid-officer": [
-            Drift(prefix: "section-olympus-xxvii: y", since: "2026-11-10", lane: "row line box 18.29"),
-        ],
-        // Round-4 mock: Home's raid line title (`Onyxia's Lair · Sat 19 Dec, 7:00 pm CST`) holds one
-        // line in the runner's Chromium and wraps on the phone, so the block is 16 pt taller.
-        "home-60": [
-            Drift(prefix: "countdowns: height", since: "2026-11-10", lane: "round-4 mocks"),
-            Drift(prefix: "section-new-for-you: y", since: "2026-11-10", lane: "round-4 mocks"),
-        ],
-        "home-60-noavatar": [
-            Drift(prefix: "countdowns: height", since: "2026-11-10", lane: "round-4 mocks"),
-            Drift(prefix: "section-new-for-you: y", since: "2026-11-10", lane: "round-4 mocks"),
-        ],
-        "home-60-answered": [
-            Drift(prefix: "countdowns: height", since: "2026-11-10", lane: "round-4 mocks"),
-            Drift(prefix: "section-new-for-you: y", since: "2026-11-10", lane: "round-4 mocks"),
-        ],
-        "activity": [Drift(prefix: "section-this-week: y", since: "2026-11-10", lane: "row line box 18.29")],
     ]
 
     private static let nightAnswersDrift = [
