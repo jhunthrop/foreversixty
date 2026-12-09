@@ -33,7 +33,7 @@
 </script>
 
 <div class="sim-hold" data-testid="sim-hold" aria-busy="true">
-  <PageHeader title="" testid="sim-hold-head">
+  <PageHeader title="" testid="sim-hold-head" titleTestid="sim-hold-title">
     {#snippet crest()}<span class="crest sim-hold-crest" aria-hidden="true"></span>{/snippet}
     {#snippet meta()}
       <!-- The room of the ready head's two meta lines (race, spec, level, talents, item level;
@@ -66,7 +66,7 @@
         ></span
       >
     {/snippet}
-    {#snippet tabs()}<SimToolTabs />{/snippet}
+    {#snippet tabs()}<SimToolTabs testid="sim-hold-nav" />{/snippet}
   </PageHeader>
   <div inert>
     <SimRunBar

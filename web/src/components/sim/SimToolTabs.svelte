@@ -19,6 +19,7 @@
     source = null,
     fallbackCode = null,
     keep = false,
+    testid = 'sim-nav',
   }: {
     /** The tab this page is. */
     active?: SimTabId;
@@ -28,6 +29,9 @@
     fallbackCode?: string | null;
     /** The page views a character (`keep=1`): every tab keeps the reader's header character. */
     keep?: boolean;
+    /** The strip's testid stem (`<stem>-tabs`, `<stem>-tab-<id>`): the shell's holding copy takes
+     *  its own, so a page carries one sim-nav-tabs. */
+    testid?: string;
   } = $props();
 
   const tabs = $derived(
@@ -35,10 +39,10 @@
       id: tab.id,
       label: tab.label,
       href: tabHref(tab.href, tabStateFor(source, tab.supportsCode ? fallbackCode : null, keep)),
-      testid: `sim-nav-tab-${tab.id}`,
+      testid: `${testid}-tab-${tab.id}`,
       attrs: { [SIM_TAB_ATTR]: tab.id },
     })),
   );
 </script>
 
-<TabStrip {tabs} {active} label="Simulator tools" testid="sim-nav-tabs" wrap />
+<TabStrip {tabs} {active} label="Simulator tools" testid={`${testid}-tabs`} wrap />
