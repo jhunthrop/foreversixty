@@ -4,10 +4,10 @@ import { entityStyle, withAlpha } from './palette';
 
 describe('entityStyle', () => {
   it('takes the palette in order and dashes the seventh line', () => {
-    expect(entityStyle(0)).toEqual({ colour: 'var(--color-here)' });
+    expect(entityStyle(0)).toEqual({ colour: 'var(--color-gilt)' });
     expect(entityStyle(1).colour).toBe('var(--color-school-nature)');
     expect(entityStyle(5).colour).toBe('var(--color-school-frost)');
-    expect(entityStyle(6)).toEqual({ colour: 'var(--color-here)', dash: [4, 3] });
+    expect(entityStyle(6)).toEqual({ colour: 'var(--color-gilt)', dash: [4, 3] });
   });
 });
 

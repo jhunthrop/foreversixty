@@ -123,7 +123,7 @@
           <button
             type="button"
             class="focus-visible:outline-gold flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2"
-            style={owned.guid === unit?.guid ? 'box-shadow: 0 0 0 2px var(--color-here)' : ''}
+            style={owned.guid === unit?.guid ? 'box-shadow: 0 0 0 2px var(--color-gilt)' : ''}
             aria-label={splitUnitName(owned.name).name}
             aria-pressed={owned.guid === unit?.guid}
             title={splitUnitName(owned.name).name}

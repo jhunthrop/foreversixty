@@ -6,7 +6,7 @@
 // side by side.
 
 export const ENTITY_PALETTE = [
-  'var(--color-here)',
+  'var(--color-gilt)',
   'var(--color-school-nature)',
   'var(--color-school-arcane)',
   'var(--color-school-fire)',

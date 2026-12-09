@@ -187,7 +187,7 @@
     color: var(--color-death);
   }
   .row.hl {
-    background: color-mix(in srgb, var(--color-here) 12%, transparent);
+    background: color-mix(in srgb, var(--color-gilt) 12%, transparent);
   }
   @media (prefers-reduced-motion: reduce) {
     .chart-tooltip {

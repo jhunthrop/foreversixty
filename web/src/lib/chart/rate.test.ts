@@ -196,7 +196,7 @@ describe('buildRateModel', () => {
     });
     const single = model.series.find((line) => line.id === 'Player-12')!;
     expect(single.kind).toBe('single');
-    expect(single.colour).toBe('var(--color-here)');
+    expect(single.colour).toBe('var(--color-gilt)');
   });
 
   it('ends a dead player’s line at their death', () => {

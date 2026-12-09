@@ -316,7 +316,7 @@
     { id: 'buff', label: 'Buffs', swatch: 'color-mix(in srgb, var(--color-kill) 60%, transparent)' },
     { id: 'debuff', label: 'Debuffs', swatch: 'color-mix(in srgb, var(--color-wipe) 60%, transparent)' },
     { id: 'death', label: 'Deaths', swatch: 'var(--color-death)' },
-    { id: 'taunt', label: 'Taunts', swatch: 'var(--color-here)' },
+    { id: 'taunt', label: 'Taunts', swatch: 'var(--color-gilt)' },
   ];
   const chips = $derived(
     MARKS.filter((mark) => mark.id !== 'taunt' || windowedTaunts.length > 0).map((mark) => ({

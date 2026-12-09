@@ -73,7 +73,7 @@ describe('SimTimeline', () => {
     expect(count(body, '<rect ')).toBeGreaterThan(100);
     expect(body).toContain(timelineCopy.executeWash);
     expect(body).toContain(timelineCopy.axisPull);
-    expect(body).toContain('stroke="var(--color-here)"');
+    expect(body).toContain('stroke="var(--color-gilt)"');
     expect(body).toContain('peak ');
   });
 
