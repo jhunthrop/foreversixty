@@ -7,7 +7,7 @@
       {
         "title": "Onyxia's Lair · Sat 12 Dec",
         "description": "You have not signed up yet.",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2054",
+        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2497",
         "fields": [
           {
             "name": "When",
@@ -40,18 +40,18 @@
         "components": [
           {
             "type": 3,
-            "custom_id": "gsgn:1:raid:2054:us/normal/duskstrider",
+            "custom_id": "gsgn:1:raid:2497:us/normal/duskstrider",
             "placeholder": "Choose a raid",
             "options": [
               {
                 "label": "Onyxia's Lair · Sat 12 Dec",
-                "value": "2054",
+                "value": "2497",
                 "description": "0 of 40 signed up",
                 "default": true
               },
               {
                 "label": "Molten Core · Tue 15 Dec",
-                "value": "2055",
+                "value": "2498",
                 "description": "0 of 40 signed up"
               }
             ]
@@ -63,7 +63,7 @@
         "components": [
           {
             "type": 3,
-            "custom_id": "gsgn:1:char:2054:us/normal/duskstrider",
+            "custom_id": "gsgn:1:char:2497:us/normal/duskstrider",
             "placeholder": "Choose a character",
             "options": [
               {
@@ -88,31 +88,31 @@
             "type": 2,
             "style": 2,
             "label": "Going",
-            "custom_id": "gsgn:1:in:2054:us/normal/duskstrider"
+            "custom_id": "gsgn:1:in:2497:us/normal/duskstrider"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Late",
-            "custom_id": "gsgn:1:late:2054:us/normal/duskstrider"
+            "custom_id": "gsgn:1:late:2497:us/normal/duskstrider"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Bench",
-            "custom_id": "gsgn:1:bench:2054:us/normal/duskstrider"
+            "custom_id": "gsgn:1:bench:2497:us/normal/duskstrider"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Maybe",
-            "custom_id": "gsgn:1:maybe:2054:us/normal/duskstrider"
+            "custom_id": "gsgn:1:maybe:2497:us/normal/duskstrider"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Can't",
-            "custom_id": "gsgn:1:out:2054:us/normal/duskstrider"
+            "custom_id": "gsgn:1:out:2497:us/normal/duskstrider"
           }
         ]
       },
@@ -123,7 +123,7 @@
             "type": 2,
             "style": 5,
             "label": "Raid page",
-            "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2054"
+            "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2497"
           }
         ]
       }

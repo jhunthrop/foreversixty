@@ -7,7 +7,7 @@
       {
         "title": "Onyxia's Lair · Thu 10 Dec",
         "description": "You have not signed up yet.",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2064",
+        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2507",
         "fields": [
           {
             "name": "When",
@@ -63,31 +63,31 @@
             "type": 2,
             "style": 2,
             "label": "Going",
-            "custom_id": "raid:2064:in"
+            "custom_id": "raid:2507:in"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Late",
-            "custom_id": "raid:2064:late"
+            "custom_id": "raid:2507:late"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Bench",
-            "custom_id": "raid:2064:bench"
+            "custom_id": "raid:2507:bench"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Maybe",
-            "custom_id": "raid:2064:maybe"
+            "custom_id": "raid:2507:maybe"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Can't",
-            "custom_id": "raid:2064:out"
+            "custom_id": "raid:2507:out"
           }
         ]
       },
@@ -98,7 +98,7 @@
             "type": 2,
             "style": 5,
             "label": "Raid page",
-            "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2064"
+            "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/2507"
           }
         ]
       }

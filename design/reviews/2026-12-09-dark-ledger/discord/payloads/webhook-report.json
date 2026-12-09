@@ -41,7 +41,7 @@
           },
           {
             "name": "Loot",
-            "value": "Deathbringer to Kraggor\nVis'kag the Bloodletter to Corvane\nEskhandar's Collar to Zulmara\nRing of Binding to Ironvale\nSapphiron Drape to Pyrewisp\n+2 more"
+            "value": "Deathbringer to Kraggor\nEskhandar's Collar to Zulmara\nBloodfang Hood to Duskmantle\nNetherwind Crown to Frostwhisk"
           }
         ],
         "footer": {
@@ -51,6 +51,9 @@
         "author": {
           "name": "Olympus XXVII",
           "icon_url": "https://foreversixty.gg/icons/hd/crests/warrior.webp"
+        },
+        "thumbnail": {
+          "url": "https://foreversixty.gg/v1/discord/tiles/zone/1.60.1.70658/inv_misc_head_dragon_black.png"
         },
         "timestamp": "2026-12-10T22:00:00Z",
         "color": 8377482

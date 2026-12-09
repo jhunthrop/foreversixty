@@ -42,6 +42,8 @@ function localFile(raw) {
   const p = decodeURIComponent(url.pathname);
   const tile = /^\/v1\/discord\/tiles\/[^/]+\/(\d+)\.png$/.exec(p);
   if (tile) return path.join(PAYLOADS, "tiles", `${tile[1]}.png`);
+  const zone = /^\/v1\/discord\/tiles\/zone\/[^/]+\/([a-z0-9_]+)\.png$/.exec(p);
+  if (zone) return path.join(PAYLOADS, "tiles", `zone-${zone[1]}.png`);
   // The raid header (card.RenderRaidHeader), rendered beside the review by the card dump.
   if (/^\/v1\/guilds\/\d+\/raids\/\d+\/header\.png$/.test(p)) return path.join(REVIEW, "raid-header-horde.png");
   if (/^\/v1\/guilds\/\d+\/crest/.test(p)) return path.join(ROOT, "web/public/icons/hd/crests/warrior.webp");

@@ -39,13 +39,13 @@
               {
                 "label": "Onyxia's Lair · Fri 11 Dec",
                 "value": "3",
-                "description": "8:32 pm UTC",
+                "description": "2:54 pm CST",
                 "default": true
               },
               {
                 "label": "Molten Core · Mon 14 Dec",
                 "value": "4",
-                "description": "8:32 pm UTC"
+                "description": "2:54 pm CST"
               }
             ]
           }

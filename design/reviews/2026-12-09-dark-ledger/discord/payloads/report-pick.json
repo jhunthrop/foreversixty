@@ -5,7 +5,7 @@
   "message": {
     "embeds": [
       {
-        "title": "Report: Onyxia's Lair · Thu 10 Dec",
+        "title": "Report: Onyxia's Lair · Wed 9 Dec",
         "description": "22 of 23 came · 1 kill · 3 wipes · 14 deaths · 2 h 41 min",
         "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6#report",
         "fields": [
@@ -15,9 +15,12 @@
           },
           {
             "name": "Loot",
-            "value": "7 items"
+            "value": "4 items"
           }
         ],
+        "thumbnail": {
+          "url": "https://api.test/v1/discord/tiles/zone/1.60.1.99999/inv_misc_head_dragon_black.png"
+        },
         "color": 8377482
       },
       {
@@ -30,45 +33,18 @@
         "color": 10696174
       },
       {
-        "title": "Vis'kag the Bloodletter",
-        "description": "Epic · item level 74\nto Corvane · Onyxia",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=17075-1#report",
-        "thumbnail": {
-          "url": "https://api.test/v1/discord/tiles/1.60.1.99999/17075.png"
-        },
-        "color": 10696174
-      },
-      {
         "title": "Eskhandar's Collar",
         "description": "Epic · item level 71\nto Zulmara · Onyxia",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=18205-2#report",
+        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=18205-1#report",
         "thumbnail": {
           "url": "https://api.test/v1/discord/tiles/1.60.1.99999/18205.png"
         },
         "color": 10696174
       },
       {
-        "title": "Ring of Binding",
-        "description": "Epic · item level 73\nto Ironvale · Onyxia",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=18813-3#report",
-        "thumbnail": {
-          "url": "https://api.test/v1/discord/tiles/1.60.1.99999/18813.png"
-        },
-        "color": 10696174
-      },
-      {
-        "title": "Sapphiron Drape",
-        "description": "Epic · item level 72\nto Pyrewisp · Onyxia",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=17078-4#report",
-        "thumbnail": {
-          "url": "https://api.test/v1/discord/tiles/1.60.1.99999/17078.png"
-        },
-        "color": 10696174
-      },
-      {
         "title": "Bloodfang Hood",
         "description": "Epic · item level 76\nto Duskmantle · Onyxia",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=16908-5#report",
+        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=16908-2#report",
         "thumbnail": {
           "url": "https://api.test/v1/discord/tiles/1.60.1.99999/16908.png"
         },
@@ -77,7 +53,7 @@
       {
         "title": "Netherwind Crown",
         "description": "Epic · item level 76\nto Frostwhisk · Onyxia",
-        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=16914-6#report",
+        "url": "https://site.test/guild/us/normal/olympus-xxvii/raids/6?item=16914-3#report",
         "footer": {
           "text": "Olympus XXVII · Forever Sixty",
           "icon_url": "https://site.test/art/book/seal-400.png"
@@ -110,12 +86,12 @@
             "placeholder": "Another night",
             "options": [
               {
-                "label": "Onyxia's Lair · Fri 11 Dec",
+                "label": "Onyxia's Lair · Thu 10 Dec",
                 "value": "7",
                 "description": "22 of 23 came · 1 kill · 3 wipes · 14 deaths · 2 h 41 min"
               },
               {
-                "label": "Onyxia's Lair · Fri 4 Dec",
+                "label": "Onyxia's Lair · Wed 9 Dec",
                 "value": "6",
                 "description": "22 of 23 came · 1 kill · 3 wipes · 14 deaths · 2 h 41 min",
                 "default": true

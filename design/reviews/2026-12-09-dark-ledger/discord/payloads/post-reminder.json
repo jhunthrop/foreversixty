@@ -12,31 +12,31 @@
             "type": 2,
             "style": 2,
             "label": "Going",
-            "custom_id": "raid:2061:in"
+            "custom_id": "raid:2504:in"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Late",
-            "custom_id": "raid:2061:late"
+            "custom_id": "raid:2504:late"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Bench",
-            "custom_id": "raid:2061:bench"
+            "custom_id": "raid:2504:bench"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Maybe",
-            "custom_id": "raid:2061:maybe"
+            "custom_id": "raid:2504:maybe"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Can't",
-            "custom_id": "raid:2061:out"
+            "custom_id": "raid:2504:out"
           }
         ]
       },
@@ -55,7 +55,7 @@
     "allowed_mentions": {
       "parse": []
     },
-    "nonce": "q1l9.tpuyw0",
+    "nonce": "q1xk.tpuyw0",
     "enforce_nonce": true,
     "message_reference": {
       "message_id": "m1",
@@ -136,31 +136,31 @@
             "type": 2,
             "style": 2,
             "label": "Going",
-            "custom_id": "raid:2061:in"
+            "custom_id": "raid:2504:in"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Late",
-            "custom_id": "raid:2061:late"
+            "custom_id": "raid:2504:late"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Bench",
-            "custom_id": "raid:2061:bench"
+            "custom_id": "raid:2504:bench"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Maybe",
-            "custom_id": "raid:2061:maybe"
+            "custom_id": "raid:2504:maybe"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Can't",
-            "custom_id": "raid:2061:out"
+            "custom_id": "raid:2504:out"
           }
         ]
       },

@@ -45,3 +45,39 @@ Notes per reviewer:
 - guild-officer (raid post, /report): CLOSE. The post answers who is going, the comp gaps and
   missing buffs at a glance; the /report reply still lacks the mock's "Most deaths" and
   "No flask" rows (needs data: consumable audit per raider).
+
+## Round 2: sheet layout, mail seal, Supporter role icon, report thumbnail
+
+New renders: `sheet-*.png` in the mock's layout, `supporter-role-icon.png` (the level II wax
+seal at 64 px, set as the Supporter role's icon), `zone-tile-onyxia.png` (the zone in the
+ledger's lineInset frame, the /report, logged-night and webhook report thumbnail), and the
+re-rendered `discord/report-*` and `discord/webhook-report-*` boards.
+
+MUSTs found, and fixed:
+
+1. wow-player, ai-slop, info-density: the empty Trinket 2 read "Upgrade available". Fixed: it
+   names the pick, with the "BiS:" lead-in on the muted label when the full line is too long.
+2. wow-player, guild-officer: the picked night was "Fri 4 Dec" in the select over a "Thu 10 Dec"
+   embed, before raids opened. Fixture: opening night Wed 9 Dec, select read in the guild zone.
+3. wow-player: seven epics from one Onyxia kill. Fixture: four.
+
+Pushed back, accepted: the band footer, "DPS · 6 slots" and "Epic" carry data (ai-slop); the
+two upgrade-line patterns (figure with pick, or "Upgrade:" pick with no figure) are kept, the
+pick dropped only where the line overflows (wow-player).
+
+Owner decision, not changed here: ai-slop holds a MUST on the webhook report's coach sentence
+("Coach reviews of tonight's pulls are in the report and /report."), specced copy from the
+log-coach spec §8.3; cut it, or make it a count once the post carries one.
+
+| Reviewer | Sheet | Report + thumbnail | Role icon |
+|---|---|---|---|
+| brand-consistency-reviewer | CONSISTENT | CONSISTENT | CONSISTENT |
+| ux-designer | SHIP | SHIP | SHIP |
+| wow-player | SHIP | SHIP | SHIP |
+| ai-slop-reviewer | PASS | coach sentence (owner) | PASS |
+| info-density-reviewer | DENSE WITH ADDITIONS | DENSE WITH ADDITIONS | n/a |
+| guild-officer-reviewer | n/a | CLOSE, no MUST | CLOSE |
+
+Follow-ups (SHOULD, need data): set DPS on the sheet, top parses in /report, names on Came and
+Deaths, "Most deaths" and "No flask" in the webhook report. Accuracy to verify: Signet Ring of
+the Bronze Dragonflight in a Phase 1 band; Creeg Bothunk sources on an Alliance character.

@@ -76,31 +76,31 @@
             "type": 2,
             "style": 2,
             "label": "Going",
-            "custom_id": "raid:2059:in"
+            "custom_id": "raid:2502:in"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Late",
-            "custom_id": "raid:2059:late"
+            "custom_id": "raid:2502:late"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Bench",
-            "custom_id": "raid:2059:bench"
+            "custom_id": "raid:2502:bench"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Maybe",
-            "custom_id": "raid:2059:maybe"
+            "custom_id": "raid:2502:maybe"
           },
           {
             "type": 2,
             "style": 2,
             "label": "Can't",
-            "custom_id": "raid:2059:out"
+            "custom_id": "raid:2502:out"
           }
         ]
       },
@@ -119,7 +119,7 @@
     "allowed_mentions": {
       "parse": []
     },
-    "nonce": "r1l7.mxgl3nxr",
+    "nonce": "r1xi.mxglw6ok",
     "enforce_nonce": true
   }
 }
