@@ -57,3 +57,12 @@
     }
   }
 }
+
+/* prefers-contrast: more (book spec 3.15, styles/modes.css): the pads go flat, no tile and no lit
+   top. Outside the layer, like modes.css, so the mode outranks the look it replaces; the client's
+   tooltip keeps its own ground. */
+@media (prefers-contrast: more) {
+  :is(.ui-surface, .ui-overlay:not([data-kind='tooltip'])) {
+    background: var(--color-raised);
+  }
+}

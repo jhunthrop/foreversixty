@@ -6,7 +6,8 @@
      forced-colors: active          every texture and the torn paper go; system colours draw the
                                     panels, the current door, the own row, focus and the bars.
      prefers-contrast: more         the tiles go flat, the muted text lifts to the body text, the
-                                    gilt hairline, row rules, secondary edge and focus ring harden.
+                                    gilt hairline, row rules, secondary edge and focus ring harden;
+                                    the pads go flat in their own sheet (ui/panel.css).
      prefers-reduced-motion         nothing transitions and nothing scrolls smoothly; the drawer,
                                     the texture fade and the skeleton shimmer stop in their own
                                     sheets (shell.css, book.css, skeleton.css).
@@ -70,9 +71,6 @@
   }
   :is(.desk, .tear-gutter)::before {
     background: none;
-  }
-  :is(.ui-surface, .ui-overlay:not([data-kind='tooltip'])) {
-    background: var(--color-raised);
   }
   :is(.paper-v, .paper-h) {
     background: var(--color-paper);
