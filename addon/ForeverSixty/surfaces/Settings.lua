@@ -27,6 +27,7 @@ local Compat = ns.Compat or require("Compat")
 local Codec = ns.Codec or require("Codec")
 local MinimapButton = ns.Minimap or require("Minimap")
 local Score = ns.Score or require("Score")
+local HubPlates = ns.HubPlates or require("HubPlates")
 
 local SettingsPage = {}
 
@@ -272,8 +273,8 @@ SettingsPage.rowHeight = Widgets.toggleRowHeight
 --- (`rowHeights`, in switch order; Theme.SIZES.settingsRow where one is missing) and whether
 --- the title carries the warning line (`warned`: true for one line, or the line's measured
 --- height, never less than one line; L3.7 item 39), and the foot lines' measured heights
---- (`dataHeights`, never less than one line each): the left edge, the hint's indent and width
---- (the width minus the 40 px indent and the right padding), the width of Reset's sentence
+--- (`dataHeights`, never less than one line each): the left edge, a switch row's width (the line's) and
+--- its hint's wrap width (Widgets.toggleHintWidth), the width of Reset's sentence
 --- and of a full line, and the y of the title, the warning line (nil without one), the Commands
 --- heading and its lines (first, under the title), each switch section's heading and each switch
 --- row, Reset, and the two foot lines, and the height it all needs with the foot's pad (the page
@@ -286,8 +287,8 @@ function SettingsPage.layout(width, rowHeights, warned, dataHeights)
 	end
 	local layout = {
 		x = S.padding,
-		hintIndent = Widgets.toggleIndent(),
-		hintWidth = width - S.settingsHintInset - S.padding,
+		rowWidth = width - S.padding * 2,
+		hintWidth = Widgets.toggleHintWidth(width - S.padding * 2),
 		-- Reset's sentence sits right of the button and wraps before the right padding.
 		resetHintWidth = width - S.padding * 2 - S.buttonWidth - S.gap * 2,
 		lineWidth = width - S.padding * 2,
@@ -303,7 +304,7 @@ function SettingsPage.layout(width, rowHeights, warned, dataHeights)
 		layout.warning = -y
 		y = y + (type(warned) == "number" and math.max(warned, S.settingsLine) or S.settingsLine)
 	end
-	y = y + S.gap * 2
+	y = y + S.plateSectionGap
 	-- A.2: the commands lead, right under the title, where the list is short and always on the first
 	-- screen; the switches (the long part) follow and the page scrolls through them.
 	layout.commandsHeading = -y
@@ -313,7 +314,7 @@ function SettingsPage.layout(width, rowHeights, warned, dataHeights)
 		y = y + S.settingsLine
 	end
 	for index, section in ipairs(SettingsPage.sections()) do
-		y = y + S.padding
+		y = y + S.plateSectionGap
 		layout.sections[index] = -y
 		y = y + S.settingsLine
 		for row = section.first, section.last do
@@ -322,7 +323,7 @@ function SettingsPage.layout(width, rowHeights, warned, dataHeights)
 			y = y + ((type(height) == "number" and height > 0) and height or S.settingsRow)
 		end
 	end
-	y = y + S.padding
+	y = y + S.plateSectionGap
 	layout.reset = -y
 	y = y + S.clientButtonHeight + S.padding
 	for index = 1, 2 do
@@ -398,6 +399,21 @@ end
 
 --- Put everything at the layout's numbers for the rows' measured heights and the warning
 --- line (`warned`), and size the scroll to match.
+--- The page's plates (board 08, the window's materials): the commands, each switch section (the first one
+--- the ornate lead plate) and Reset with the foot lines, each on its own plate.
+local function markPlates(layout)
+	local column = SettingsPage.plateColumn
+	column:ClearAllPoints()
+	column:SetPoint("TOPLEFT", SettingsPage.content, "TOPLEFT", layout.x, 0)
+	column:SetSize(layout.lineWidth, 1)
+	HubPlates.mark(column, SettingsPage.commandsHeading, -layout.commandsHeading)
+	for index, heading in ipairs(SettingsPage.sectionHeadings) do
+		HubPlates.mark(column, heading, -layout.sections[index], index == 1 and HubPlates.LEAD or nil)
+	end
+	HubPlates.mark(column, SettingsPage.resetButton, -layout.reset)
+	HubPlates.layout(SettingsPage.content, layout.height)
+end
+
 local function arrange(warned)
 	local content = SettingsPage.content
 	local heights = {}
@@ -415,7 +431,8 @@ local function arrange(warned)
 		dataHeights[index] = type(measured) == "number" and measured or nil
 	end
 	local layout = SettingsPage.layout(SettingsPage.backdrop:GetWidth(), heights, warned, dataHeights)
-	place(SettingsPage.title, content, layout.x, layout.title)
+	place(SettingsPage.seal, content, layout.x, layout.title)
+	place(SettingsPage.title, content, layout.x + Theme.SIZES.settingsSeal + Theme.SIZES.gap * 2, layout.title)
 	place(SettingsPage.warningLabel, content, layout.x, layout.warning or layout.title)
 	for index, toggle in ipairs(SettingsPage.toggles) do
 		place(toggle.frame, content, layout.x, layout.rows[index])
@@ -432,6 +449,7 @@ local function arrange(warned)
 		place(label, content, layout.x, layout.data[index])
 	end
 	SettingsPage.scroll:SetContentHeight(layout.height)
+	markPlates(layout)
 	return layout
 end
 
@@ -457,39 +475,53 @@ function SettingsPage.build(panel)
 	SettingsPage.scroll = scroll
 	local content = scroll.content
 	SettingsPage.content = content
-	SettingsPage.title = Theme.titleFont(Widgets.label(content, L.addonName, "bone"), S.windowTitle)
+	-- The plates (board 08) on their own frame under the page's: every label, switch and button sits on
+	-- `page`, one level above them.
+	SettingsPage.plateColumn = CreateFrame("Frame", nil, content)
+	HubPlates.register(SettingsPage.plateColumn, content, 0)
+	local page = CreateFrame("Frame", nil, content)
+	page:SetAllPoints(content)
+	if type(page.SetFrameLevel) == "function" and type(SettingsPage.plateColumn.GetFrameLevel) == "function" then
+		page:SetFrameLevel((SettingsPage.plateColumn:GetFrameLevel() or 0) + 1)
+	end
+	SettingsPage.page = page
+	SettingsPage.seal = Theme.newTexture(page, "ARTWORK", 0)
+	SettingsPage.seal:SetTexture(Theme.MEDIA.seal)
+	SettingsPage.seal:SetSize(S.settingsSeal, S.settingsSeal)
+	SettingsPage.title = Theme.titleFont(Widgets.label(page, L.addonName, "bone"), S.windowTitle)
+
 	-- The first data state that is not current, repeated where the page opens (item 5).
-	local warning = Widgets.label(content, "", "warning")
+	local warning = Widgets.label(page, "", "warning")
 	warning:SetWidth(layout.lineWidth)
 	warning:Hide()
 	SettingsPage.warningLabel = warning
 	SettingsPage.toggles = {}
 	for index, switch in ipairs(SettingsPage.switches()) do
 		local key = switch.key
-		local toggle = Widgets.toggle(content, switch.label, SettingsPage.checked(key), function(value)
+		local toggle = Widgets.toggle(page, switch.label, SettingsPage.checked(key), function(value)
 			SettingsPage.onToggle(key, value)
-		end, switch.hint, layout.hintWidth)
+		end, switch.hint, layout.rowWidth)
 		toggle.key = key
 		SettingsPage.toggles[index] = toggle
 	end
-	local reset = Widgets.fitButton(Widgets.clientButton(content, L.settingsReset, SettingsPage.reset),
+	local reset = Widgets.fitButton(Widgets.clientButton(page, L.settingsReset, SettingsPage.reset),
 		S.buttonWidth)
 	SettingsPage.resetButton = reset
-	local resetHint = Widgets.label(content, L.settingsResetHint, "muted")
+	local resetHint = Widgets.label(page, L.settingsResetHint, "muted")
 	resetHint:SetPoint("LEFT", reset, "RIGHT", S.gap * 2, 0)
 	resetHint:SetWidth(layout.resetHintWidth)
-	SettingsPage.commandsHeading = SettingsPage.heading(content, L.settingsCommandsHeading)
+	SettingsPage.commandsHeading = SettingsPage.heading(page, L.settingsCommandsHeading)
 	SettingsPage.sectionHeadings = {}
 	for index, section in ipairs(SettingsPage.sections()) do
-		SettingsPage.sectionHeadings[index] = SettingsPage.heading(content, section.heading)
+		SettingsPage.sectionHeadings[index] = SettingsPage.heading(page, section.heading)
 	end
 	SettingsPage.commandLabels = {}
 	for index, line in ipairs(SettingsPage.commandLines()) do
-		SettingsPage.commandLabels[index] = Widgets.label(content, SettingsPage.commandText(line), "muted")
+		SettingsPage.commandLabels[index] = Widgets.label(page, SettingsPage.commandText(line), "muted")
 	end
 	SettingsPage.dataLabels = {}
 	for index = 1, #layout.data do
-		SettingsPage.dataLabels[index] = Widgets.label(content, "", "muted")
+		SettingsPage.dataLabels[index] = Widgets.label(page, "", "muted")
 		SettingsPage.dataLabels[index]:SetWidth(layout.lineWidth)
 	end
 	arrange(false)
@@ -525,11 +557,11 @@ end
 --- The render check (spec section 2.4), on every show: the page holds every control it
 --- was built with. Otherwise one /fs diag note for the session. True when it passes.
 function SettingsPage.selfCheck()
-	local content = SettingsPage.content
-	if content == nil or SettingsPage.toggles == nil then
+	local page = SettingsPage.page
+	if page == nil or SettingsPage.toggles == nil then
 		return true
 	end
-	local count = #{ content:GetChildren() }
+	local count = #{ page:GetChildren() }
 	if count == SettingsPage.expectedChildren() then
 		return true
 	end

@@ -653,7 +653,7 @@ describe("Options", function()
 			expected[index] = Theme.chatLine(line)
 		end
 		assert.are.same(expected, state.printed)
-		assert.are.equal("|cffffec71Forever Sixty|r: " .. Locale.settingsCommands[1], state.printed[1])
+		assert.are.equal("|cffd8b25aForever Sixty|r: " .. Locale.settingsCommands[1], state.printed[1])
 	end)
 
 	-- Spec 2026-11-13-addon-hub 10: the one key binding toggles the window as /fs does; the minimap button and

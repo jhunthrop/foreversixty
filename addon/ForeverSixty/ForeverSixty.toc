@@ -12,6 +12,7 @@
 ## OptionalDeps: ForeverSixtyInbox, ForeverSixtyData
 
 Tokens.lua
+CopyGen.lua
 Locale.lua
 Data.lua
 Compat.lua
@@ -21,6 +22,7 @@ Talents.lua
 Style.lua
 Prefs.lua
 Theme.lua
+Ledger.lua
 Widgets.lua
 TalentClick.lua
 Cards.lua

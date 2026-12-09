@@ -12,17 +12,22 @@
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local Theme = ns.Theme or require("Theme")
+local Ledger = ns.Ledger or require("Ledger")
 
 local Widgets = {}
 
+--- A window or panel of our own (the dark ledger): the canvas leather (the grain tinted canvas) with the
+--- pewter window rim outside it. `foreverSixtyBackground` is the grain (Ledger.fitGrain it to a new size),
+--- `foreverSixtyRim` the rim's slice.
 function Widgets.panel(parent, width, height, name)
 	local frame = CreateFrame("Frame", name, parent)
 	Theme.noteFrame(name or "Panel", "a window or panel built")
 	frame:SetSize(width, height)
-	local background = Theme.texture(frame, "BACKGROUND", "background", Theme.ALPHA.window)
+	local background = Ledger.grain(frame, "BACKGROUND", -8, "canvas")
 	background:SetAllPoints(frame)
+	Ledger.fitGrain(background, width, height)
 	frame.foreverSixtyBackground = background
-	frame.foreverSixtyBorder = Theme.outline(frame, Theme.SIZES.border, "border")
+	frame.foreverSixtyRim = Ledger.rim(frame, frame, "BORDER", "rimWindow")
 	return frame
 end
 
@@ -34,63 +39,27 @@ function Widgets.label(parent, text, hexKey, fontKey)
 	return region
 end
 
---- A button that must read as the addon's own on the client's art (the character panel's
---- "Forever Sixty" tab, L4.3 fix round 1, item 5): the panel fill under a 1 px gold edge, its
---- label in the chip's gold font (the client's own font at Theme.SIZES.chipText), `width` x
---- `height`; under the cursor the fill lifts to the hover ground and the edge and label to
---- the brighter gold. `name` (optional) names the frame for a /run probe.
+--- A door on the client's own frames (the guild frame's and the character pane's "Forever Sixty", board 07):
+--- the ledger's secondary bronze button with the LX seal before its label, `width` x `height`. `name`
+--- (optional) names the frame for a /run probe.
 function Widgets.edgedButton(parent, text, onClick, name, width, height)
 	local S = Theme.SIZES
-	local button = Theme.createFrame("Button", name, parent)
+	local button = Widgets.button(parent, text, onClick, "secondary", name)
 	button:SetSize(width or S.buttonWidth, height or S.buttonHeight)
-	local ground = Theme.texture(button, "BACKGROUND", "background", Theme.ALPHA.window)
-	ground:SetAllPoints(button)
-	button.foreverSixtyGround = ground
-	button.foreverSixtyEdges = Theme.outline(button, S.border, "gold")
-	local label = Theme.fontString(button, "OVERLAY", "normal")
-	local fontPath, _, fontFlags = label:GetFont()
-	label:SetFont(fontPath or Theme.FALLBACK_FONT.path, S.chipText, fontFlags)
-	label:SetTextColor(Theme.rgb(Theme.HEX.gold))
-	label:SetPoint("CENTER", button, "CENTER", 0, 0)
-	button.foreverSixtyLabel = label
-	button.SetText = function(self, value)
-		self.foreverSixtyLabel:SetText(value or "")
-	end
-	button.GetText = function(self)
-		return self.foreverSixtyLabel:GetText()
-	end
-	--- Rest or lit: the fill, the edge and the label together.
-	local function look(lit)
-		Theme.paint(ground, lit and "hover" or "background", not lit and Theme.ALPHA.window or nil)
-		for _, edge in ipairs(button.foreverSixtyEdges) do
-			Theme.paint(edge, lit and "goldHover" or "gold")
-		end
-		label:SetTextColor(Theme.rgb(Theme.HEX[lit and "goldHover" or "gold"]))
-	end
-	button.foreverSixtyLook = look
-	button:SetScript("OnEnter", function()
-		look(true)
-	end)
-	button:SetScript("OnLeave", function()
-		look(false)
-	end)
-	Theme.pressable(button, label, function()
-		Theme.paint(ground, "inset")
-	end, function(_, over)
-		look(over)
-	end)
-	button:SetScript("OnClick", function(self, ...)
-		if self:IsEnabled() then
-			onClick(self, ...)
-		end
-	end)
-	button:SetText(text)
+	local seal = Theme.newTexture(button, "ARTWORK", 2)
+	seal:SetTexture(Theme.MEDIA.seal)
+	seal:SetSize(S.doorSeal, S.doorSeal)
+	local label = button.foreverSixtyLabel
+	label:ClearAllPoints()
+	label:SetPoint("CENTER", button, "CENTER", (S.doorSeal + S.gap) / 2, 0)
+	seal:SetPoint("RIGHT", label, "LEFT", -S.gap, 0)
+	button.foreverSixtySeal = seal
 	return button
 end
 
 --- A label the player can click, with no border or background of its own
 --- -- a "+N more" or "Show fewer" affordance sitting inside a card,
---- muted at rest and gold under the cursor like a plain text link. Sizes
+--- muted at rest and gilt under the cursor like the ledger's quiet link. Sizes
 --- itself to the text's own width (GetStringWidth), so the caller only
 --- ever positions it, never sizes it. `restKey` (a Theme.HEX key, muted by default) is its colour at
 --- rest: the panel's gold "Change" is the same link at rest in the client's gold.
@@ -110,7 +79,7 @@ function Widgets.textButton(parent, text, onClick, restKey)
 		return self.foreverSixtyLabel:GetText()
 	end
 	button:SetScript("OnEnter", function()
-		label:SetTextColor(Theme.rgb(Theme.HEX.gold))
+		label:SetTextColor(Theme.rgb(Theme.HEX.linkHover))
 	end)
 	button:SetScript("OnLeave", function()
 		label:SetTextColor(Theme.rgb(Theme.HEX[restKey]))
@@ -130,42 +99,38 @@ end
 --- the band took the click.
 Widgets.CLOSE_BUTTON_RAISE = 5
 
---- The close X: the site's close glyph, tab-off white at rest, the strong white on a hover ground under the
---- cursor (Theme.CONTROL_STATES.close), inset while pressed. Always above its parent's other children
---- (Widgets.CLOSE_BUTTON_RAISE).
+--- The close X where WoW puts it (board 09): the ledger's small square of secondary bronze, one cell a state
+--- (Ledger.ATLAS.controls close), the close glyph on it in the button ink. Always above its parent's other
+--- children (Widgets.CLOSE_BUTTON_RAISE).
 function Widgets.closeButton(parent, onClick)
 	local states = Theme.CONTROL_STATES.close
+	local atlas = Ledger.ATLAS.controls
 	local button = Theme.createFrame("Button", nil, parent)
 	button:SetSize(Theme.SIZES.closeButton, Theme.SIZES.closeButton)
 	if type(parent.GetFrameLevel) == "function" and type(button.SetFrameLevel) == "function" then
 		button:SetFrameLevel((parent:GetFrameLevel() or 0) + Widgets.CLOSE_BUTTON_RAISE)
 	end
-	local ground = Theme.texture(button, "BACKGROUND", states.hoverGround)
-	ground:SetAllPoints(button)
-	ground:Hide()
-	button.foreverSixtyGround = ground
+	local face = Theme.newTexture(button, "BACKGROUND", 0)
+	face:SetAllPoints(button)
+	Ledger.cell(face, atlas, atlas.cells.close.rest)
+	button.foreverSixtyGround = face
 	local glyph = Theme.glyph(button, "ARTWORK", "close", Theme.SIZES.closeGlyph, states.label)
 	glyph:SetPoint("CENTER", button, "CENTER", 0, 0)
 	button.foreverSixtyGlyph = glyph
-	button:SetScript("OnEnter", function(self)
-		Theme.paint(ground, states.hoverGround)
-		ground:Show()
-		Theme.tint(self.foreverSixtyGlyph, states.hoverLabel)
+	local function look(state)
+		Ledger.cell(face, atlas, atlas.cells.close[state])
+		Theme.tint(glyph, state == "hover" and states.hoverLabel or states.label)
+	end
+	button:SetScript("OnEnter", function()
+		look("hover")
 	end)
-	button:SetScript("OnLeave", function(self)
-		ground:Hide()
-		Theme.tint(self.foreverSixtyGlyph, states.label)
+	button:SetScript("OnLeave", function()
+		look("rest")
 	end)
 	Theme.pressable(button, glyph, function()
-		Theme.paint(ground, states.pressed)
-		ground:Show()
+		look("pressed")
 	end, function(_, over)
-		Theme.paint(ground, states.hoverGround)
-		if over then
-			ground:Show()
-		else
-			ground:Hide()
-		end
+		look(over and "hover" or "rest")
 	end)
 	button:SetScript("OnClick", function(self)
 		onClick(self)
@@ -173,40 +138,54 @@ function Widgets.closeButton(parent, onClick)
 	return button
 end
 
+--- Enable or disable `widget`. A ledger button draws its own disabled cell (Widgets.repaintButton); any
+--- other control fades to Theme.ALPHA.disabled.
 function Widgets.setEnabled(widget, enabled)
 	if enabled then
 		widget:Enable()
-		widget:SetAlpha(1)
 	else
 		widget:Disable()
-		widget:SetAlpha(Theme.ALPHA.disabled)
+	end
+	if widget.foreverSixtyFace ~= nil and widget.foreverSixtyStyle ~= nil then
+		widget:SetAlpha(1)
+		Widgets.repaintButton(widget)
+	else
+		widget:SetAlpha(enabled and 1 or Theme.ALPHA.disabled)
 	end
 	return enabled
 end
 
---- A tab on the site's nav bar (design/specs/2026-11-14-addon-brand.md section 2.4): the site glyph
---- `glyphName` (optional) and the label in tab-off white; under the cursor both white on the hover
---- ground; the active tab white on the band's ground over the accent underline. The label keeps one
+--- A tab on the ledger's tab strip (board 01, the web's TabStrip): the site glyph `glyphName` (optional)
+--- and the label in the secondary ink; under the cursor the body ink; the active tab the body ink over the
+--- gilt underline (Ledger.ATLAS.controls underline) with the candle glow behind it. The label keeps one
 --- weight in every state, so a tab never changes width.
 function Widgets.tab(parent, text, onClick, glyphName)
 	local S, states = Theme.SIZES, Theme.CONTROL_STATES.tab
 	local tab = Theme.createFrame("Button", nil, parent)
 	tab:SetSize(S.tabWidth, S.tabHeight)
-	local ground = Theme.texture(tab, "BACKGROUND", states.active)
+	local ground = Theme.texture(tab, "BACKGROUND", states.hover)
 	ground:SetAllPoints(tab)
 	ground:Hide()
 	tab.foreverSixtyGround = ground
+	local glow = Ledger.glow(tab, "BORDER", S.tabWidth, S.tabHeight, Theme.HEX_ALPHA[states.glow])
+	glow:ClearAllPoints()
+	glow:SetPoint("BOTTOMLEFT", tab, "BOTTOMLEFT", 0, 0)
+	glow:SetPoint("TOPRIGHT", tab, "TOPRIGHT", 0, 0)
+	glow:SetTexCoord(0, 1, 1, 0)
+	glow:Hide()
+	tab.foreverSixtyGlow = glow
 	local label = Widgets.label(tab, text, states.label, "highlight")
 	tab.foreverSixtyLabel = label
 	if glyphName ~= nil then
-		local glyph = Theme.glyph(tab, "ARTWORK", glyphName, S.tabGlyph, states.label)
+		local glyph = Theme.glyph(tab, "ARTWORK", glyphName, S.tabGlyph, states.glyph)
 		glyph:SetPoint("LEFT", tab, "LEFT", S.tabPad, 0)
 		label:SetPoint("LEFT", glyph, "RIGHT", S.tabGlyphGap, 0)
 		tab.foreverSixtyGlyph = glyph
 	else
 		label:SetPoint("CENTER", tab, "CENTER", 0, 0)
 	end
-	local underline = Theme.texture(tab, "OVERLAY", states.underline)
+	local underline = Theme.newTexture(tab, "OVERLAY", 0)
+	Ledger.cell(underline, Ledger.ATLAS.controls, Ledger.ATLAS.controls.cells.underline)
 	underline:SetPoint("BOTTOMLEFT", tab, "BOTTOMLEFT", 0, 0)
 	underline:SetPoint("BOTTOMRIGHT", tab, "BOTTOMRIGHT", 0, 0)
 	underline:SetHeight(S.tabUnderline)
@@ -218,7 +197,7 @@ function Widgets.tab(parent, text, onClick, glyphName)
 		end
 	end)
 	Theme.pressable(tab, label, function()
-		Theme.paint(ground, states.active, states.pressedAlpha)
+		Theme.paint(ground, states.pressed)
 		ground:Show()
 	end, function(self)
 		Widgets.setTabActive(self, self.foreverSixtyActive == true)
@@ -232,11 +211,13 @@ function Widgets.tab(parent, text, onClick, glyphName)
 	return tab
 end
 
---- A tab's label and glyph in `labelKey`, its ground in `groundKey` (hidden when nil).
+--- A tab's label (and its glyph, in the glyph ink at rest) in `labelKey`, its ground in `groundKey`
+--- (hidden when nil).
 function Widgets.paintTab(tab, labelKey, groundKey)
+	local states = Theme.CONTROL_STATES.tab
 	tab.foreverSixtyLabel:SetTextColor(Theme.rgb(Theme.HEX[labelKey], Theme.HEX_ALPHA[labelKey]))
 	if tab.foreverSixtyGlyph ~= nil then
-		Theme.tint(tab.foreverSixtyGlyph, labelKey)
+		Theme.tint(tab.foreverSixtyGlyph, labelKey == states.label and states.glyph or labelKey)
 	end
 	if groundKey ~= nil then
 		Theme.paint(tab.foreverSixtyGround, groundKey)
@@ -257,12 +238,11 @@ end
 function Widgets.setTabActive(tab, active)
 	local states = Theme.CONTROL_STATES.tab
 	if active then
-		Widgets.paintTab(tab, states.activeLabel, states.active)
-		tab.foreverSixtyUnderline:Show()
+		Widgets.paintTab(tab, states.activeLabel, nil)
 	else
 		Widgets.paintTab(tab, states.label, nil)
-		tab.foreverSixtyUnderline:Hide()
 	end
+	Theme.setShown({ tab.foreverSixtyUnderline, tab.foreverSixtyGlow }, active == true)
 	tab.foreverSixtyActive = active
 	return active
 end
@@ -278,8 +258,7 @@ end
 --- field is what a caller positions, shows and hides (Widgets.field).
 function Widgets.editBox(parent, width, height, readOnly, singleLine)
 	local inset = Theme.SIZES.gap
-	local field = Widgets.panel(parent, width, height)
-	Theme.paint(field.foreverSixtyBackground, "inset")
+	local field = Widgets.field9(parent, width, height)
 	if type(field.SetClipsChildren) == "function" then
 		field:SetClipsChildren(true)
 	end
@@ -305,6 +284,19 @@ function Widgets.editBox(parent, width, height, readOnly, singleLine)
 	end
 	Widgets.releaseFocusWhenDone(box)
 	return box
+end
+
+--- The ledger's inset field (Ledger.ATLAS.controls field, a nine-slice), `width` x `height`, with a 1 px
+--- outline in the field's own edge ink (`foreverSixtyBorder`) a caller paints gold for focus.
+function Widgets.field9(parent, width, height)
+	local atlas = Ledger.ATLAS.controls
+	local field = CreateFrame("Frame", nil, parent)
+	field:SetSize(width, height)
+	local well = Ledger.nine(field, "BACKGROUND", 0, atlas.path, atlas.size, atlas.cells.field, atlas.corner,
+		Ledger.SIZES.controlCorner)
+	field.foreverSixtyWell = Ledger.placeNine(well, field, 0)
+	field.foreverSixtyBorder = Theme.outline(field, Theme.SIZES.border, "border")
+	return field
 end
 
 --- The panel an edit box sits in: the thing to anchor, show and hide.
@@ -466,9 +458,11 @@ end
 --- Pixels one notch of the wheel moves a scrollable page.
 Widgets.SCROLL_STEP = 40
 
---- How far right of a switch's left edge its label and hint start: the square and a gap.
-function Widgets.toggleIndent()
-	return Theme.SIZES.iconSize + Theme.SIZES.gap * 2
+--- The width a switch row `rowWidth` wide wraps its hint at: the row less the switch and a gap either side
+--- of it. Pure.
+function Widgets.toggleHintWidth(rowWidth)
+	local S = Theme.SIZES
+	return rowWidth - S.switchWidth - S.gap * 2
 end
 
 --- A switch row's height from its measured label and hint (fix round 2, item 3): the gap,
@@ -491,81 +485,58 @@ local function stringHeight(region)
 	return type(height) == "number" and height or nil
 end
 
---- A switch (L3.5 ruling 2): on, a gold square with the client's check mark tinted dark on
---- it; off, a 1 px border outline. With a `hint`, a row as tall as its label and wrapped
---- hint measure (Widgets.toggleRowHeight, at least Theme.SIZES.settingsRow; the whole row is
---- the target): the label in body, the hint muted under it, wrapped at `hintWidth`. Hover
---- and pressed come from Theme.CONTROL_STATES.toggle. `onChange` gets the new value.
-function Widgets.toggle(parent, text, checked, onChange, hint, hintWidth)
+--- A switch or a check box on the ledger's control atlas (Theme.CONTROL_STATES.toggle).
+--- With a `hint`, a Settings row `rowWidth` wide (board 08): the label in body, the muted hint wrapped under
+--- it (Widgets.toggleHintWidth), the switch (switchOn / switchOff) at the row's right; the row as tall as its label and
+--- hint measure (Widgets.toggleRowHeight) and the whole row the target. Without one, a check box (checkOn /
+--- checkOff) left of a small label (Gear's Sources, board 02). The label brightens under the cursor and
+--- drops a pixel while held. `onChange` gets the new value.
+function Widgets.toggle(parent, text, checked, onChange, hint, rowWidth)
 	local S = Theme.SIZES
 	local states = Theme.CONTROL_STATES.toggle
-	local indent = Widgets.toggleIndent()
+	local atlas = Ledger.ATLAS.controls
 	local frame = Theme.createFrame("Button", nil, parent)
-	local box = CreateFrame("Frame", nil, frame)
-	box:SetSize(S.iconSize, S.iconSize)
-	local fill = Theme.texture(box, "ARTWORK", states.on)
-	fill:SetAllPoints(box)
-	local edges = Theme.outline(box, S.border, states.edge)
-	local tick = Theme.tinted(box, "OVERLAY", Theme.MEDIA.check, states.check)
-	tick:SetAllPoints(box)
-	local label = Widgets.label(frame, text, "body", hint ~= nil and "normal" or "small")
-	local toggle = { frame = frame, box = box, fill = fill, edges = edges, tick = tick, label = label }
+	local face = Theme.newTexture(frame, "ARTWORK", 0)
+	local label = Widgets.label(frame, text, states.label, hint ~= nil and "normal" or "small")
+	local toggle = { frame = frame, face = face, label = label, switch = hint ~= nil }
 	if hint ~= nil then
-		frame:SetSize(indent + (hintWidth or S.buttonWidth), S.settingsRow)
-		box:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -S.gap)
-		label:SetPoint("TOPLEFT", frame, "TOPLEFT", indent, -S.gap)
-		-- The explanation is the body size in the muted token: the label leads, the hint follows (L10 review).
+		local width = rowWidth or S.buttonWidth
+		frame:SetSize(width, S.settingsRow)
+		face:SetSize(S.switchWidth, S.switchHeight)
+		face:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, -S.gap)
+		label:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -S.gap)
 		local hintLabel = Widgets.label(frame, hint, states.hint, "normal")
 		hintLabel:SetPoint("TOPLEFT", label, "BOTTOMLEFT", 0, -S.gap)
-		hintLabel:SetWidth(hintWidth or S.buttonWidth)
+		hintLabel:SetWidth(Widgets.toggleHintWidth(width))
 		frame:SetHeight(Widgets.toggleRowHeight(stringHeight(label), stringHeight(hintLabel)))
 		toggle.hint = hintLabel
 	else
 		frame:SetSize(S.buttonWidth, S.rowHeight)
-		box:SetPoint("LEFT", frame, "LEFT", 0, 0)
-		label:SetPoint("LEFT", box, "RIGHT", S.gap, 0)
+		face:SetSize(S.checkSize, S.checkSize)
+		face:SetPoint("LEFT", frame, "LEFT", 0, 0)
+		label:SetPoint("LEFT", face, "RIGHT", S.gap, 0)
 	end
-	--- Paint the square for its value and the cursor: "rest", "hover" or "pressed".
-	local function paint(look)
-		if toggle.checked then
-			local key = look == "pressed" and states.onPressed or look == "hover" and states.onHover or states.on
-			Theme.paint(fill, key)
-			fill:Show()
-			tick:Show()
-			for _, edge in ipairs(edges) do
-				Theme.paint(edge, key)
-			end
-		else
-			tick:Hide()
-			if look == "pressed" then
-				Theme.paint(fill, states.offPressed)
-				fill:Show()
-			else
-				fill:Hide()
-			end
-			for _, edge in ipairs(edges) do
-				Theme.paint(edge, look == "rest" and states.edge or states.edgeHover)
-			end
-		end
+	local cells = toggle.switch and { on = "switchOn", off = "switchOff" } or { on = "checkOn", off = "checkOff" }
+	local function paint(over)
+		Ledger.cell(face, atlas, atlas.cells[toggle.checked and cells.on or cells.off])
+		label:SetTextColor(Theme.rgb(Theme.HEX[over and states.hoverLabel or states.label]))
 	end
 	function toggle:SetChecked(value)
 		self.checked = value and true or false
-		paint(self.over and "hover" or "rest")
+		paint(self.over)
 		return self.checked
 	end
 	frame:SetScript("OnEnter", function()
 		toggle.over = true
-		paint("hover")
+		paint(true)
 	end)
 	frame:SetScript("OnLeave", function()
 		toggle.over = false
-		paint("rest")
+		paint(false)
 	end)
-	Theme.pressable(frame, label, function()
-		paint("pressed")
-	end, function(_, over)
+	Theme.pressable(frame, label, function() end, function(_, over)
 		toggle.over = over
-		paint(over and "hover" or "rest")
+		paint(over)
 	end)
 	frame:SetScript("OnClick", function()
 		onChange(toggle:SetChecked(not toggle.checked))
@@ -683,41 +654,100 @@ function Widgets.withHint(button, lines)
 	return button
 end
 
---- Paints a client button's face for its state (Theme.CONTROL_STATES.siteButton): the secondary
---- face at rest, the primary's teal over it while selected, each a step brighter under the cursor.
-local function paintSiteButton(button, over)
-	local states = Theme.CONTROL_STATES.siteButton
-	local look = button.foreverSixtySelected and states.selected or states.rest
-	Theme.paint(button.foreverSixtyGround, over and look.hover or look.ground)
-	for _, edge in ipairs(button.foreverSixtyEdges) do
-		Theme.paint(edge, look.edge)
+-- Buttons (the dark ledger's enamel and bronze, board 09) ---------------------------------------------
+--
+-- One button for every surface, in one of five styles (Theme.CONTROL_STATES.button):
+--   primary    the oxblood enamel, the frame's one primary action
+--   secondary  the bronze, every other action (the default)
+--   danger     the blackened iron with the ember label
+--   segment    an option of a segmented control (Widgets.tray): bare at rest, the raised cell when chosen
+--   tab        a small tab (Gear's Level, Raid-ready): the gilt underline when chosen
+-- A primary, secondary or danger button is a three-slice of media/ledger/buttons (rest, hover, pressed and
+-- disabled cells); a selected secondary takes the primary's enamel (Widgets.setSelected), so a chosen
+-- action reads as the one primary on its frame.
+
+local SLICED = { primary = true, secondary = true, danger = true }
+
+--- The button's look for the cursor: "rest", "hover", "pressed" or "disabled".
+local function buttonLook(button, over, held)
+	if type(button.IsEnabled) == "function" and not button:IsEnabled() then
+		return "disabled"
 	end
-	Theme.setShown(button.foreverSixtyTeal, button.foreverSixtySelected == true)
-	for _, part in ipairs(button.foreverSixtyTeal) do
-		Theme.paint(part, part == button.foreverSixtyTeal[1] and (over and look.hover or look.ground) or look.edge)
-	end
+	return held and "pressed" or over and "hover" or "rest"
 end
 
---- The site's button (web/src/lib/ui/button.ts), `Theme.SIZES.clientButtonHeight` tall: the
---- secondary recipe (blue in its blue edge, a white label) at rest, the primary (teal in the teal
---- edge) while selected (Widgets.setSelected): the frame's one primary or chosen action. The label
---- drops a pixel while held. The click runs only while the button is enabled.
-function Widgets.clientButton(parent, text, onClick)
-	local S, states = Theme.SIZES, Theme.CONTROL_STATES.siteButton
-	local button = Theme.createFrame("Button", nil, parent)
-	button:SetHeight(S.clientButtonHeight)
-	local ground = Theme.texture(button, "BACKGROUND", states.rest.ground)
-	ground:SetAllPoints(button)
-	button.foreverSixtyGround = ground
-	button.foreverSixtyEdges = Theme.outline(button, S.border, states.rest.edge)
-	local teal = Theme.texture(button, "BORDER", states.selected.ground)
-	teal:SetPoint("TOPLEFT", button, "TOPLEFT", S.border, -S.border)
-	teal:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", -S.border, S.border)
-	button.foreverSixtyTeal = { teal }
-	for _, edge in ipairs(Theme.outline(button, S.border, states.selected.edge)) do
-		button.foreverSixtyTeal[#button.foreverSixtyTeal + 1] = edge
+--- The kind a sliced button draws: a selected secondary is the primary.
+local function slicedKind(button)
+	local style = button.foreverSixtyStyle
+	if style == "secondary" and button.foreverSixtySelected then
+		return "primary"
 	end
-	local label = Widgets.label(button, text or "", states.label, "highlight")
+	return style
+end
+
+--- Paint `button` for `look` (buttonLook) in its style.
+local function paintButton(button, look)
+	local states = Theme.CONTROL_STATES.button
+	local style = button.foreverSixtyStyle
+	local label = button.foreverSixtyLabel
+	if SLICED[style] then
+		local kind = slicedKind(button)
+		Ledger.cutThree(button.foreverSixtyFace, Ledger.ATLAS.buttons.cells[kind][look])
+		local ink = look == "disabled" and states.disabledLabel or look == "hover" and states.hoverLabel
+			or states.label[kind]
+		label:SetTextColor(Theme.rgb(Theme.HEX[ink]))
+		return
+	end
+	local selected = button.foreverSixtySelected == true
+	Ledger.showSlice(button.foreverSixtyFace, selected)
+	Theme.setShown({ button.foreverSixtyHover }, not selected and (look == "hover" or look == "pressed"))
+	local ink = look == "disabled" and states.disabledLabel
+		or (selected or look == "hover") and states[style].onLabel or states[style].label
+	label:SetTextColor(Theme.rgb(Theme.HEX[ink]))
+end
+
+--- The face a style draws on: a three-slice for the sliced kinds, the raised segment nine-slice or the
+--- gilt underline for the others (hidden until chosen).
+local function buttonFace(button, style)
+	local S = Ledger.SIZES
+	if SLICED[style] then
+		local atlas = Ledger.ATLAS.buttons
+		return Ledger.three(button, "BACKGROUND", 0, atlas.path, atlas.size, atlas.cells[style].rest, atlas.cap,
+			S.buttonCap)
+	end
+	local atlas = Ledger.ATLAS.controls
+	if style == "segment" then
+		local face = Ledger.nine(button, "BACKGROUND", 1, atlas.path, atlas.size, atlas.cells.segment, atlas.corner,
+			S.controlCorner)
+		return Ledger.placeNine(face, button, 0)
+	end
+	local underline = Theme.newTexture(button, "ARTWORK", 0)
+	Ledger.cell(underline, atlas, atlas.cells.underline)
+	underline:SetPoint("BOTTOMLEFT", button, "BOTTOMLEFT", 0, 0)
+	underline:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 0, 0)
+	underline:SetHeight(Theme.SIZES.tabUnderline)
+	return { parts = { underline } }
+end
+
+--- A ledger button (`style` one of Theme.CONTROL_STATES.button's styles, secondary by default),
+--- Theme.SIZES.clientButtonHeight tall, the label centred and dropping a pixel while held. The click runs
+--- only while the button is enabled. `name` (optional) names the frame for a /run probe.
+function Widgets.button(parent, text, onClick, style, name)
+	style = style or "secondary"
+	if Theme.CONTROL_STATES.button.label[style] == nil and Theme.CONTROL_STATES.button[style] == nil then
+		error("Widgets.button: unknown style " .. tostring(style))
+	end
+	local button = Theme.createFrame("Button", name, parent)
+	button:SetHeight(Theme.SIZES.clientButtonHeight)
+	button.foreverSixtyStyle = style
+	button.foreverSixtyFace = buttonFace(button, style)
+	if not SLICED[style] then
+		local hover = Theme.texture(button, "BACKGROUND", Theme.CONTROL_STATES.button[style].hover)
+		hover:SetAllPoints(button)
+		hover:Hide()
+		button.foreverSixtyHover = hover
+	end
+	local label = Widgets.label(button, text or "", "body", "highlight")
 	label:SetJustifyH("CENTER")
 	label:SetPoint("CENTER", button, "CENTER", 0, 0)
 	button.foreverSixtyLabel = label
@@ -728,15 +758,18 @@ function Widgets.clientButton(parent, text, onClick)
 		return self.foreverSixtyLabel:GetText()
 	end
 	button:SetScript("OnEnter", function(self)
-		if self:IsEnabled() then
-			paintSiteButton(self, true)
-		end
+		self.foreverSixtyOver = true
+		paintButton(self, buttonLook(self, true, false))
 	end)
 	button:SetScript("OnLeave", function(self)
-		paintSiteButton(self, false)
+		self.foreverSixtyOver = false
+		paintButton(self, buttonLook(self, false, false))
 	end)
-	Theme.pressable(button, label, function() end, function(self, over)
-		paintSiteButton(self, over)
+	Theme.pressable(button, label, function(self)
+		paintButton(self, buttonLook(self, true, true))
+	end, function(self, over)
+		self.foreverSixtyOver = over
+		paintButton(self, buttonLook(self, over, false))
 	end)
 	button:SetScript("OnClick", function(self, ...)
 		if self:IsEnabled() then
@@ -747,17 +780,42 @@ function Widgets.clientButton(parent, text, onClick)
 	return button
 end
 
---- A client button's selected look: the primary's teal face, else the secondary's; the label stays
---- white on both, as the site's. Returns `selected`.
+--- The addon's everyday button: a secondary ledger button (Widgets.button).
+function Widgets.clientButton(parent, text, onClick, style)
+	return Widgets.button(parent, text, onClick, style or "secondary")
+end
+
+--- A button's chosen look: the raised option (segment), the gilt underline (tab) or the enamel (a
+--- secondary turned primary). Returns `selected`.
 function Widgets.setSelected(button, selected)
 	button.foreverSixtySelected = selected == true
-	if button.foreverSixtyGround ~= nil then
-		paintSiteButton(button, false)
+	if button.foreverSixtyFace ~= nil then
+		paintButton(button, buttonLook(button, button.foreverSixtyOver == true, false))
 	end
 	return button.foreverSixtySelected
 end
 
---- A client button's label made whole for `text`: on its own button's centre, shown, white, and
+--- A button repainted after its enabled state changed (Widgets.setEnabled calls it).
+function Widgets.repaintButton(button)
+	if button.foreverSixtyFace ~= nil then
+		paintButton(button, buttonLook(button, button.foreverSixtyOver == true, false))
+	end
+	return button
+end
+
+--- The tray a segmented control's options sit in (board 05's answers): the inset nine-slice, `width` x
+--- `height`. Lay segment buttons (Widgets.button style "segment") inside it, Theme.SIZES.trayPad in.
+function Widgets.tray(parent, width, height)
+	local atlas = Ledger.ATLAS.controls
+	local tray = CreateFrame("Frame", nil, parent)
+	tray:SetSize(width, height)
+	local well = Ledger.nine(tray, "BACKGROUND", 0, atlas.path, atlas.size, atlas.cells.tray, atlas.corner,
+		Ledger.SIZES.controlCorner)
+	tray.foreverSixtyWell = Ledger.placeNine(well, tray, 0)
+	return tray
+end
+
+--- A button's label made whole for `text`: on its own button's centre, shown, in its style's ink, and
 --- any held press forgotten (Theme.pressable). A pooled button (the panel's) runs it on every draw,
 --- so a role it had before (a press held across a redraw, a hidden label) can never carry over.
 function Widgets.resetButtonLabel(button, text)
@@ -766,8 +824,8 @@ function Widgets.resetButtonLabel(button, text)
 	label:ClearAllPoints()
 	label:SetPoint("CENTER", button, "CENTER", 0, 0)
 	label:SetText(text or "")
-	label:SetTextColor(Theme.rgb(Theme.HEX[Theme.CONTROL_STATES.siteButton.label]))
 	label:Show()
+	Widgets.repaintButton(button)
 	return button
 end
 

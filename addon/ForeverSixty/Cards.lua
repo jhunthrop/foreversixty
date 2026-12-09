@@ -86,42 +86,11 @@ function Cards.iconTile(parent, size, path)
 	return tile
 end
 
---- The one button on a page the player is most likely there to press:
---- gold ground, dark label. Same click rule as Widgets.button.
+--- The one button on a page the player is most likely there to press: the ledger's oxblood enamel
+--- (Widgets.button "primary"), Theme.SIZES.buttonWidth wide.
 function Cards.primaryButton(parent, text, onClick)
-	local button = Theme.createFrame("Button", nil, parent)
-	button:SetSize(Theme.SIZES.buttonWidth, Theme.SIZES.buttonHeight + Theme.SIZES.gap)
-	local background = Theme.texture(button, "BACKGROUND", "gold")
-	background:SetAllPoints(button)
-	button.foreverSixtyGround = background
-	local label = Widgets.label(button, text, "onGold", "small")
-	label:SetPoint("CENTER", button, "CENTER", 0, 0)
-	button.foreverSixtyLabel = label
-	button.SetText = function(self, value)
-		self.foreverSixtyLabel:SetText(value)
-	end
-	button.GetText = function(self)
-		return self.foreverSixtyLabel:GetText()
-	end
-	local states = Theme.CONTROL_STATES.primary
-	button:SetScript("OnEnter", function(self)
-		if self:IsEnabled() then
-			Theme.paint(background, states.hover)
-		end
-	end)
-	button:SetScript("OnLeave", function()
-		Theme.paint(background, states.rest)
-	end)
-	Theme.pressable(button, label, function()
-		Theme.paint(background, states.pressed)
-	end, function(_, over)
-		Theme.paint(background, over and states.hover or states.rest)
-	end)
-	button:SetScript("OnClick", function(self, ...)
-		if self:IsEnabled() then
-			onClick(self, ...)
-		end
-	end)
+	local button = Widgets.button(parent, text, onClick, "primary")
+	button:SetWidth(Theme.SIZES.buttonWidth)
 	return button
 end
 

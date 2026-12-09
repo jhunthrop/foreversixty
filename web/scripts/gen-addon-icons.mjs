@@ -4,10 +4,8 @@
 // sections 3 to 5):
 // - icons/<name>.tga: ADDON_ICONS from the site's icon set (design/assets/icons/ui, read through
 //   gen-ui-icons.mjs), a white glyph on transparent that the addon tints with SetVertexColor.
-// - seal.tga: the flat seal (web/public/art/seal-flat-small.svg) in its own colours.
-// - filigree.tga: the lead panel's corner (design/assets/ornaments/corner-filigree.svg), white.
-// - ground.tga: the painted earth tile (web/public/art/ground.webp), whole, so it stays seamless.
-// - band-<mood>.tga: the header art per tab (BAND_CROPS), cave.tga: the raid plate's backdrop.
+// - ledger/*.tga: the dark ledger's grain, torn edge, glow, rims, corners, button, control and emblem
+//   atlases and seals (gen-addon-ledger.mjs, design/mocks/addon/dark-ledger/10-texture-plan.html).
 // - crests/<class>.tga and crests/ring.tga: the site's ringed HD crests and one tintable ring.
 // - MANIFEST.json: every file written with its size and sha256, and the sha256 of every source and of
 //   this script. `--check` re-hashes the sources, this script and the files on disk against it
@@ -22,16 +20,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
-import { LINE_DIR, ICON_DIR, parseCorner, readIcons } from './gen-ui-icons.mjs';
+import { LINE_DIR, ICON_DIR, readIcons } from './gen-ui-icons.mjs';
+import { ledgerSourceFiles, renderLedger } from './gen-addon-ledger.mjs';
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(WEB, '..');
 export const MEDIA = path.join(ROOT, 'addon/ForeverSixty/media');
 export const MANIFEST = path.join(MEDIA, 'MANIFEST.json');
-const ART = path.join(WEB, 'public/art');
 const CRESTS = path.join(WEB, 'public/icons/hd/crests');
-const SEAL_SVG = path.join(ART, 'seal-flat-small.svg');
-const CORNER_SVG = path.join(ROOT, 'design/assets/ornaments/corner-filigree.svg');
 const SELF = fileURLToPath(import.meta.url);
 
 /** The site glyphs the addon draws (spec section 3): the six tab icons, then the row glyphs. */
@@ -67,27 +63,9 @@ export const CLASSES = [
   'warlock',
   'druid',
 ];
-/** Each header mood: its source in web/public/art, the crop as fractions (left, top, right, bottom)
- *  and whether it is mirrored. The approved mock's crops (design/mocks/addon_brand.py BAND_CROPS). */
-export const BAND_CROPS = {
-  me: { source: 'band-2400.webp', box: [0, 0.3, 1, 0.52], mirror: false },
-  builds: { source: 'band-2400.webp', box: [0, 0.48, 1, 0.7], mirror: true },
-  gear: { source: 'paperdoll-frame@2x.webp', box: [0.22, 0.42, 0.78, 0.5], mirror: false },
-  rotation: { source: 'band-2400.webp', box: [0, 0.62, 1, 0.84], mirror: false },
-  cave: { source: 'cave-1600.webp', box: [0.3, 0.12, 1, 0.4], mirror: false },
-};
-/** The raid plate's backdrop: the cave mouth and its glow, in source pixels (x, y, width, height). */
-const CAVE_PLATE = { source: 'cave-1600.webp', region: [480, 60, 1120, 560] };
 /** Texture sides, in px. */
 const SIZE = {
   icon: 32,
-  seal: 64,
-  filigree: 64,
-  ground: 256,
-  bandW: 512,
-  bandH: 64,
-  caveW: 256,
-  caveH: 128,
   crest: 128,
 };
 /** The ring: its outer radius and thickness at the 128 px crest (the 64 px ring's 31 and 4, doubled). */
@@ -140,22 +118,6 @@ async function rasterTga(input, width, height) {
   return tga(width, height, data);
 }
 
-async function bandTga({ source, box, mirror }) {
-  const image = sharp(path.join(ART, source));
-  const { width, height } = await image.metadata();
-  const [l, t, r, b] = box;
-  let cut = image
-    .extract({
-      left: Math.round(l * width),
-      top: Math.round(t * height),
-      width: Math.round((r - l) * width),
-      height: Math.round((b - t) * height),
-    })
-    .resize(SIZE.bandW, SIZE.bandH, { fit: 'fill', kernel: 'lanczos3' });
-  if (mirror) cut = cut.flop();
-  return rasterTga(cut, SIZE.bandW, SIZE.bandH);
-}
-
 /** Every source this generator reads, for the manifest. */
 function sources() {
   const { custom, line } = readIcons();
@@ -167,11 +129,7 @@ function sources() {
   });
   const files = [
     ...icons.map((entry) => entry.file),
-    SEAL_SVG,
-    CORNER_SVG,
-    path.join(ART, 'ground.webp'),
-    path.join(ART, CAVE_PLATE.source),
-    ...new Set(Object.values(BAND_CROPS).map((crop) => path.join(ART, crop.source))),
+    ...ledgerSourceFiles(ROOT),
     ...CLASSES.map((slug) => path.join(CRESTS, `${slug}.webp`)),
   ];
   return { icons, files: [...new Set(files)].sort() };
@@ -180,6 +138,19 @@ function sources() {
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const rel = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 
+/** The blue-teal brand's textures, retired with the dark ledger: removed from media/ on a run. */
+const RETIRED = [
+  'seal.tga',
+  'filigree.tga',
+  'ground.tga',
+  'cave.tga',
+  'band-me.tga',
+  'band-builds.tga',
+  'band-gear.tga',
+  'band-rotation.tga',
+  'band-cave.tga',
+];
+
 /** Every texture by its path under media/, as TGA bytes. */
 export async function renderAddonMedia() {
   const { icons } = sources();
@@ -187,31 +158,9 @@ export async function renderAddonMedia() {
   for (const { icon } of icons) {
     out.set(`icons/${icon.name}.tga`, tga(SIZE.icon, SIZE.icon, svgPixels(glyphSvg(icon), SIZE.icon)));
   }
-  out.set('seal.tga', tga(SIZE.seal, SIZE.seal, svgPixels(readFileSync(SEAL_SVG, 'utf8'), SIZE.seal)));
-  const corner = parseCorner();
-  const cornerSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${corner.box} ${corner.box}" fill="#fff">${corner.body}</svg>`;
-  out.set('filigree.tga', tga(SIZE.filigree, SIZE.filigree, svgPixels(cornerSvg, SIZE.filigree)));
-  // The whole tile, so the texture repeats without a seam; the addon draws it at Theme.SIZES.groundRepeat.
-  out.set(
-    'ground.tga',
-    await rasterTga(
-      sharp(path.join(ART, 'ground.webp')).resize(SIZE.ground, SIZE.ground, { kernel: 'lanczos3' }),
-      SIZE.ground,
-      SIZE.ground,
-    ),
-  );
-  for (const [mood, crop] of Object.entries(BAND_CROPS)) out.set(`band-${mood}.tga`, await bandTga(crop));
-  const [x, y, w, h] = CAVE_PLATE.region;
-  out.set(
-    'cave.tga',
-    await rasterTga(
-      sharp(path.join(ART, CAVE_PLATE.source))
-        .extract({ left: x, top: y, width: w, height: h })
-        .resize(SIZE.caveW, SIZE.caveH, { fit: 'fill', kernel: 'lanczos3' }),
-      SIZE.caveW,
-      SIZE.caveH,
-    ),
-  );
+  for (const [file, [width, height, rgba]] of Object.entries(await renderLedger(ROOT))) {
+    out.set(file, tga(width, height, rgba));
+  }
   for (const slug of CLASSES) {
     const source = sharp(path.join(CRESTS, `${slug}.webp`));
     const { data } = await source.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -248,8 +197,8 @@ export function manifestFor(files) {
   };
 }
 
-/** Files under media/ the generator does not own: the fonts and the minimap seal (addon/tools). */
-export const NOT_GENERATED = [/^fonts\//, /^minimap\.tga$/, /^MANIFEST\.json$/];
+/** Files under media/ the generator does not own: the fonts and the manifest itself. */
+export const NOT_GENERATED = [/^fonts\//, /^MANIFEST\.json$/];
 
 function listMedia(dir = MEDIA, prefix = '') {
   return readdirSync(dir).flatMap((name) => {
@@ -301,7 +250,8 @@ if (process.argv[1] === SELF) {
     console.log('addon media are current');
   } else {
     const files = await renderAddonMedia();
-    rmSync(path.join(MEDIA, 'icons'), { recursive: true, force: true });
+    for (const stale of ['icons', 'ledger', ...RETIRED])
+      rmSync(path.join(MEDIA, stale), { recursive: true, force: true });
     for (const [file, bytes] of files) {
       mkdirSync(path.dirname(path.join(MEDIA, file)), { recursive: true });
       writeFileSync(path.join(MEDIA, file), bytes);

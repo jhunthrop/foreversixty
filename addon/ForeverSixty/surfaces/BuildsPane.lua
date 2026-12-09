@@ -35,7 +35,7 @@ BuildsPane.MAX_ROWS = BuildsPane.MAX_SPECS * #BuildsPane.KINDS
 BuildsPane.LAYOUT = {
 	heading = 24, specLine = 18, specIcon = 16, indent = 22, playstyleGap = 6,
 	rowGap = 6, blockGap = Theme.SIZES.plateSectionGap - 6, lineGap = 1, afterHeading = 4,
-	groundLead = 6, followedGround = "selectedActive", followedEdge = "accent", pressedGround = "inset",
+	groundLead = 6, followedGround = "ownRow", followedEdge = "ownRowEdge", pressedGround = "inset",
 	nextIcon = 14, nextIconGap = 4,
 }
 BuildsPane.ICON_ROOT = "Interface\\Icons\\"

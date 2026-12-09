@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forever Sixty addon, dark ledger mocks</title>
+<style>
+  body{margin:0;padding:28px 36px 60px;background:#16110d;color:#f2e6cf;font:15px/1.5 'Open Sans',Arial,sans-serif}
+  h1{font:400 28px Marcellus,Georgia,serif;margin:0 0 4px}
+  p{color:#bdae96;max-width:900px;margin:0 0 22px}
+  nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:28px}
+  nav a{color:#d8b25a;text-decoration:none}
+  nav a:hover{text-decoration:underline}
+  section{margin:0 0 44px}
+  h2{font:400 20px Marcellus,Georgia,serif;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(216,178,90,.32)}
+  img{display:block;max-width:100%;height:auto;box-shadow:0 0 0 1px #2c2117}
+</style>
+</head>
+<body>
+<h1>Forever Sixty addon, dark ledger</h1>
+<p>Mocks only, at in-game scale (1 CSS px = 1 UI unit, the window 740 wide), rendered at 2x. Source:
+design/mocks/addon/dark-ledger/ (gen.py, gen_small.py, gen_textures.py, shoot.mjs).</p>
+<nav id="toc"></nav>
+<main id="boards"></main>
+<script>
+  const boards = [
+    ['01-me', 'Window, Me tab'], ['01b-me-setup', 'Me tab, first open'], ['02-gear', 'Gear tab (best in slot)'],
+    ['03-builds', 'Builds tab'], ['04-rotation', 'Rotation tab'], ['05-guild', 'Guild tab'], ['06-officer', 'Officer tab'],
+    ['06b-officer-loot', 'Officer tab, master loot'], ['07-hooks', 'Outside the window'], ['08-settings', 'Settings'],
+    ['09-states', 'Every state'], ['10-texture-plan', 'Texture plan'],
+  ];
+  const toc = document.getElementById('toc');
+  const main = document.getElementById('boards');
+  for (const [file, title] of boards) {
+    const a = document.createElement('a');
+    a.href = `#${file}`;
+    a.textContent = title;
+    toc.append(a);
+    const s = document.createElement('section');
+    s.id = file;
+    const h = document.createElement('h2');
+    h.textContent = title;
+    const img = document.createElement('img');
+    img.src = `boards/${file}.webp`;
+    img.alt = title;
+    img.loading = 'lazy';
+    s.append(h, img);
+    main.append(s);
+  }
+</script>
+</body>
+</html>

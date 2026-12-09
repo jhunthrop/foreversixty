@@ -19,27 +19,37 @@ local Theme = {}
 --- design/tokens/build.mjs from design/tokens/tokens.json, the site's one source). No colour is
 --- written here or anywhere else in the addon; tests/palette_spec.lua fails on one.
 local C = Tokens.color
+local LG = C.ledger
 Theme.HEX = {
-	--- The window's ground, the site's page ground.
-	background = C.base.bg,
-	--- A field the player reads or types in, and a pressed control: darker than the window.
+	--- The dark ledger (design/mocks/addon/dark-ledger): the window's canvas, the chrome leather of the title
+	--- bar, the chip and the footer, the panel leather of a plate, the lead plate's warmer hero leather.
+	--- A surface drawn with the grain (Ledger.grain) is the grain tinted one of these.
+	background = LG.surfaceCanvas,
+	canvas = LG.surfaceCanvas,
+	chrome = LG.surfaceChrome,
+	panel = LG.surfacePanel,
+	hero = LG.surfaceHero,
+	--- A field the player reads or types in, and a pressed control: the inset well.
 	inset = C.addon.inset,
-	--- A button at rest, and under the cursor.
-	raised = C.base.raised,
-	hover = C.base.hover,
-	--- A card on a page: the site's plate.
-	card = C.base.raised,
+	--- A raised cell, and a row under the cursor (raised leather between gilt hairlines).
+	raised = LG.surfaceRaised,
+	hover = C.addon.rowHover,
+	card = LG.surfacePanel,
 	--- A progress bar's empty track.
-	track = C.base.lineSoft,
-	--- The label on a gold control (a Settings switch's check).
-	onGold = C.base.bg,
-	goldHover = C.base.goldHover,
-	success = C.outcome.kill,
+	track = LG.surfaceInset,
+	success = LG.up,
 	shadow = C.addon.shadow,
-	--- Every hairline: a frame's edge, a rule, a secondary control's border.
-	border = C.base.line,
-	gold = C.base.gold,
-	muted = C.base.muted,
+	--- Every hairline: an inset field's edge, a secondary control's border.
+	border = LG.lineInset,
+	--- Gilt: the waiting dot, the score, a link, the active tab's underline, a selected mark.
+	gold = LG.metalGilt,
+	goldHover = LG.metalGiltHi,
+	--- The inks on leather: body, secondary (notes, sub-lines) and muted (column heads, hints).
+	body = LG.ink1,
+	soft = LG.ink2,
+	muted = LG.ink3,
+	--- A glyph at rest on leather (a tab's icon).
+	icon = LG.inkIcon,
 	--- Muted text on a row drawn at ALPHA.dim (an offline guildmate's "no logs"): `muted` reads
 	--- 2.4:1 there; this reaches 3.1:1 and stays below `body`.
 	mutedDimmed = C.addon.mutedDimmed,
@@ -51,10 +61,13 @@ Theme.HEX = {
 	tooltipBody = C.base.strong,
 	--- The client's own tooltip gold (its item-set and "Requires" lines).
 	clientGold = C.forever.tooltipYellow,
-	body = C.base.text,
-	--- White: a label on a filled button, and a common item's name.
+	--- White: a common item's name.
 	strong = C.base.strong,
-	warning = C.outcome.wipe,
+	warning = LG.down,
+	--- Amber: not answered, late, a missing flask.
+	warn = LG.warn,
+	--- An error line's ink.
+	dangerInk = LG.dangerInk,
 	--- A scroll track one step lighter than `border`, so the guild tab's track reads on the panel.
 	scrollTrack = C.legacy.lineWarm,
 	--- The score tiers on the dark panel, the site's rarity text colours (Theme.PANEL_TIER).
@@ -63,55 +76,41 @@ Theme.HEX = {
 	legendaryBright = C.rarity.legendary,
 	--- The item tooltip's last Shift line (the attribution), one step dimmer than tooltipMuted.
 	tooltipDim = C.addon.tooltipDim,
-	--- The window's titles in cream in the title face, and the site's secondary button (blue in its blue
-	--- edge) and its one primary (teal in the teal edge), each with a white label.
-	bone = C.forever.cream,
-	blue = C.forever.blue,
-	blueEdge = C.forever.blueEdge,
-	tealTop = C.forever.teal,
-	tealEdge = C.forever.tealEdge,
-	--- The buttons a step lighter under the cursor.
-	tealHover = C.addon.tealHover,
-	blueHover = C.addon.blueHover,
-	--- The site's chrome on the Forever Sixty window (design/specs/2026-11-14-addon-brand.md section 2):
-	--- the earth under everything, the nav bar under the tabs, the accent of every selected and current
-	--- mark (the active tab's underline, a selected row's bar, a link), the selected row's ground.
-	ground = C.forever.ground,
-	navBar = C.forever.navBar,
-	accent = C.forever.accent,
-	selected = C.base.selected,
+	--- The window's titles: the body ink in the title face.
+	bone = LG.ink1,
+	--- Ink on the oxblood enamel (the primary button) and on the bronze (a secondary button's label).
+	ribbonInk = LG.ribbonInk,
+	--- The accent of every selected and current mark: gilt (selection is gold, never oxblood).
+	accent = LG.metalGilt,
+	selected = C.addon.selectedActive,
 	selectedActive = C.addon.selectedActive,
-	--- The umber plates on the earth, their warm hairline edge, the rule under a plate's title, the
-	--- footer plate.
+	--- The own row (the viewer's line, as on the web tier list): oxblood from the left to the right end,
+	--- with its 3 px edge.
+	ownRow = LG.ownRow,
+	ownRowTo = C.addon.ownRowTo,
+	ownRowEdge = C.addon.ownRowEdge,
+	--- The plates, the gilt rule under a plate's title and between rows, the footer band.
 	plate = C.addon.plate,
-	plateEdge = C.forever.panelEdge,
-	titleRule = C.addon.titleRule,
+	plateEdge = LG.ruleGilt,
+	titleRule = LG.ruleGilt,
+	rowRule = LG.ruleGiltSoft,
 	footer = C.addon.footer,
 	--- Rows on a plate: every other row of a dense table, and a row under the cursor.
 	zebra = C.addon.zebra,
 	rowHover = C.addon.rowHover,
-	--- The nav strip's tabs: a tab at rest, under the cursor, and the active one's ground.
-	tabOff = C.forever.tabOff,
+	--- The strip's tabs: a tab at rest, under the cursor, and the candle glow over the active one.
+	tabOff = LG.ink2,
 	tabHover = C.addon.tabHover,
 	tabActive = C.addon.tabActive,
-	--- The painted header band's veils (per mood), its left fade behind the crest, its figures line and
-	--- the hairline where it meets the strip.
-	veilBand = C.forever.veilBand,
-	veilNight = C.forever.veilNight,
-	veilCave = C.forever.veilCave,
-	headerFade = C.addon.headerFade,
-	headerNote = C.addon.headerNote,
+	--- The gilt rule under the tab strip, the lead plate's corners and its candle glow.
 	headerJoin = C.addon.headerJoin,
-	--- The Officer tab's header join: the warm rule, so the two raid tabs that share the cave read apart.
-	ruleWarm = C.forever.ruleWarm,
-	--- The lead plate's filigree corners, and the raid lead plate's fill over its cave art.
 	corner = C.addon.corner,
-	caveFadeFrom = C.addon.caveFadeFrom,
-	caveFadeTo = C.addon.caveFadeTo,
-	--- A text link (going somewhere) and the link under the cursor: the site's accent, white on hover.
-	--- Gold is only for the waiting dot and the score (owner ruling, 2026-11-14).
-	link = C.forever.accent,
-	linkHover = C.base.strong,
+	glow = C.addon.glow,
+	--- The keyboard focus ring.
+	focus = LG.focus,
+	--- A text link (going somewhere) and the link under the cursor: gilt, brighter on hover.
+	link = LG.metalGilt,
+	linkHover = LG.metalGiltHi,
 	--- A gain and a loss as the site writes them (the item tooltip's verdict, spec section 7).
 	gain = C.forever.gain,
 	loss = C.forever.warn,
@@ -121,26 +120,16 @@ Theme.HEX = {
 --- token's path): Theme.paint applies it unless a caller passes its own.
 local A = Tokens.alpha
 Theme.HEX_ALPHA = {
-	selected = A.base.selected,
+	selected = A.addon.selectedActive,
 	selectedActive = A.addon.selectedActive,
-	plate = A.addon.plate,
-	plateEdge = A.forever.panelEdge,
-	titleRule = A.addon.titleRule,
-	footer = A.addon.footer,
+	plateEdge = A.ledger.ruleGilt,
+	titleRule = A.ledger.ruleGilt,
+	rowRule = A.ledger.ruleGiltSoft,
 	zebra = A.addon.zebra,
-	rowHover = A.addon.rowHover,
-	tabOff = A.forever.tabOff,
 	tabHover = A.addon.tabHover,
 	tabActive = A.addon.tabActive,
-	veilBand = A.forever.veilBand,
-	veilNight = A.forever.veilNight,
-	veilCave = A.forever.veilCave,
-	headerFade = A.addon.headerFade,
-	headerNote = A.addon.headerNote,
 	headerJoin = A.addon.headerJoin,
-	corner = A.addon.corner,
-	caveFadeFrom = A.addon.caveFadeFrom,
-	caveFadeTo = A.addon.caveFadeTo,
+	glow = A.addon.glow,
 }
 
 Theme.ALPHA = {
@@ -151,8 +140,6 @@ Theme.ALPHA = {
 	dim = 0.55,
 	disabled = 0.4,
 	shadow = 0.5,
-	--- The talent window's strip ground (spec section 4.2).
-	strip = 0.9,
 	--- A talent badge's dark plate (near-opaque, L3.2 fix round 4: a bright
 	--- icon washed a 70 % plate's digit out), a badge's edge beyond the
 	--- points spendable now, and the talent ring's dark outer edge.
@@ -182,11 +169,6 @@ Theme.SIZES = {
 	rollLineWidth = 240,
 	windowWidth = 720,
 	windowHeight = 500,
-	--- The left navigation, and one item in it.
-	sidebarWidth = 150,
-	navHeight = 30,
-	navIcon = 16,
-	navBar = 2,
 	--- How far the drop shadow reaches past the window.
 	shadow = 5,
 	cardGap = 12,
@@ -199,8 +181,8 @@ Theme.SIZES = {
 	--- The two lines under the title bar: who this is, and which data build.
 	headerHeight = 56,
 	tabHeight = 24,
-	tabUnderline = 2,
-	closeButton = 20,
+	tabUnderline = 3,
+	closeButton = 22,
 	--- The close glyph inside it.
 	closeGlyph = 12,
 	tabWidth = 96,
@@ -323,25 +305,17 @@ Theme.SIZES = {
 	windowLeft = 388,
 	windowGutter = 32,
 	windowRight = 288,
-	--- The window's plates (design/specs/2026-11-14-addon-brand.md section 2.2): the earth showing at the
+	--- The window's plates (dark ledger board 01): the canvas leather showing at the
 	--- window's sides (`hubSide`), above the first and below the last plate (`hubMargin`) and between
 	--- plates (`plateGap`); a plate's padding round its text (`platePadFirst` over a column's first
 	--- section, where the lead plate's corners sit); the room a tab leaves between two sections, so the
-	--- plates between them meet at `plateGap` (two paddings, two borders and the gap); the lead plate's
-	--- filigree corners and their inset.
-	hubSide = 11,
-	hubMargin = 6,
-	plateGap = 6,
+	--- plates between them meet at `plateGap` (two paddings, two borders and the gap).
+	hubSide = 10,
+	hubMargin = 10,
+	plateGap = 8,
 	platePad = 8,
 	platePadFirst = 15,
-	plateSectionGap = 24,
-	plateCorner = 20,
-	plateCornerInset = 0,
-	--- The painted earth tile repeats every `groundRepeat` px (its 256 px texture is the whole site tile,
-	--- drawn at the site's grain); the header's left fade behind the crest and the name is `headerFade`
-	--- wide (spec 2.3).
-	groundRepeat = 640,
-	headerFade = 260,
+	plateSectionGap = 26,
 	--- The seal at the head of our block on a client tooltip (spec section 7).
 	tooltipSeal = 12,
 	--- The player's crest at the head of our lines on a player's tooltip (owner ruling 2026-11-14).
@@ -370,9 +344,10 @@ Theme.SIZES = {
 	--- Under the foot's last line, so a cut at the bottom of the scroll never lands on text
 	--- (fix round 2, item 5).
 	settingsFootPad = 12,
-	settingsHintInset = 40,
 	settingsLine = 18,
 	settingsTitle = 24,
+	--- The LX seal before the page's title (board 08).
+	settingsSeal = 24,
 	settingsWidth = 600,
 	settingsHeight = 560,
 	--- How far inside the canvas the page's own opaque backdrop sits (fix round 1, item 9).
@@ -435,8 +410,16 @@ Theme.SIZES = {
 	lootPlannedWidth = 76,
 	lootColumnGap = 6,
 	lootMaxRows = 8,
-	--- The height of a client button (Widgets.clientButton).
-	clientButtonHeight = 20,
+	--- The height of a ledger button (Widgets.button; the mock's xs button is 24, one step under it so the
+	--- tab rows keep their measured pitch).
+	clientButtonHeight = 22,
+	--- A Settings switch (board 08, the mock's xs switch), a Sources check box (board 02), the LX seal on
+	--- a door button (board 07), a segmented control's tray padding round its options.
+	switchWidth = 30,
+	switchHeight = 16,
+	checkSize = 14,
+	doorSeal = 14,
+	trayPad = 2,
 }
 
 --- The client's own font objects: a font string inherits one for its shadow and the client's
@@ -486,25 +469,29 @@ Theme.TEMPLATES = {
 }
 
 --- The addon's own media folder: every texture under it is written by web/scripts/gen-addon-icons.mjs
---- (media/MANIFEST.json) except the minimap seal and the inline arrow (addon/tools).
+--- (media/MANIFEST.json).
 local MEDIA_DIR = "Interface\\AddOns\\ForeverSixty\\media\\"
 
 Theme.MEDIA = {
-	minimapIcon = MEDIA_DIR .. "minimap",
-	--- The site's art (design/specs/2026-11-14-addon-brand.md sections 2 to 5): the painted earth tile,
-	--- the flat seal, the lead plate's filigree corner, the raid plate's cave backdrop, and the header
-	--- band per mood (Hub.BANDS).
-	ground = MEDIA_DIR .. "ground",
-	seal = MEDIA_DIR .. "seal",
-	filigree = MEDIA_DIR .. "filigree",
-	cave = MEDIA_DIR .. "cave",
-	bands = {
-		me = MEDIA_DIR .. "band-me",
-		builds = MEDIA_DIR .. "band-builds",
-		gear = MEDIA_DIR .. "band-gear",
-		rotation = MEDIA_DIR .. "band-rotation",
-		cave = MEDIA_DIR .. "band-cave",
+	--- The dark ledger's materials (design/mocks/addon/dark-ledger/10-texture-plan.html; the atlases' cells
+	--- are Ledger.ATLAS): the grain every leather surface is tinted from, the torn edge under the title bar,
+	--- the candle glow, the window, plate and ornate rims, the gilt corner, the button, control and emblem
+	--- atlases and the boost wax seals.
+	ledger = {
+		grain = MEDIA_DIR .. "ledger\\grain",
+		tear = MEDIA_DIR .. "ledger\\tear-h",
+		glow = MEDIA_DIR .. "ledger\\glow",
+		rimWindow = MEDIA_DIR .. "ledger\\rim-window",
+		rimPlate = MEDIA_DIR .. "ledger\\rim-plate",
+		rimOrnate = MEDIA_DIR .. "ledger\\rim-ornate",
+		giltCorner = MEDIA_DIR .. "ledger\\gilt-corner",
+		buttons = MEDIA_DIR .. "ledger\\buttons",
+		controls = MEDIA_DIR .. "ledger\\controls",
+		emblems = MEDIA_DIR .. "ledger\\emblems",
+		seals = MEDIA_DIR .. "ledger\\seals",
 	},
+	--- The LX seal: the title bar, the minimap button, the head of our lines on a client tooltip.
+	seal = MEDIA_DIR .. "ledger\\seal-lx",
 	--- The character header's own class-colour ring (design section 2's
 	--- own crest bullet): one plain white ring, class-coloured at
 	--- runtime through SetVertexColor (Window.applyHeader), rather than
@@ -794,43 +781,36 @@ function Theme.dimHex(hexKey, alpha)
 	return Theme.hexOf(r * alpha + gr * (1 - alpha), g * alpha + gg * (1 - alpha), b * alpha + gb * (1 - alpha))
 end
 
---- Every button's states (L3.4 fix round 3 ruling), one table every surface reads.
---- Hover: a secondary button raised to hover, the primary gold to goldHover, an inactive tab's
---- label muted to body over a 2 px underline in the border colour, the close x muted to body on
---- a hover ground. Pressed: the primary fills goldPressed, the others inset, and every label
---- drops PRESSED_LABEL_DROP px until the mouse comes up. No focus-visible state (no button
---- takes the keyboard) and no disabled style beyond Widgets.setEnabled's alpha, save a
---- secondary button that has acted and waits (Settings' "Positions reset", fix round 2,
---- item 4): its label and its 1 px border in the muted-text grey at full alpha, so it reads.
+--- Every control's inks (the dark ledger, board 09), one table every surface reads. The grounds are the
+--- ledger atlases' own cells (Ledger.ATLAS); these name the label inks and the flat hover grounds. Every
+--- label drops PRESSED_LABEL_DROP px while held. A secondary button that has acted and waits (Settings'
+--- "Positions reset") shows its label in the muted ink (`face`).
 Theme.CONTROL_STATES = {
-	primary = { rest = "gold", hover = "goldHover", pressed = "goldPressed" },
-	secondary = { rest = "raised", hover = "hover", pressed = "inset" },
+	--- The ledger button (Widgets.button, board 09): the label ink per sliced kind (the enamel's and the
+	--- bronze's ribbon ink, the iron's ember), brighter under the cursor, muted while disabled; a segment
+	--- option (in its tray) and a small tab in the secondary ink, the body ink when chosen or hovered.
+	button = {
+		label = { primary = "ribbonInk", secondary = "ribbonInk", danger = "dangerInk" },
+		hoverLabel = "body",
+		disabledLabel = "muted",
+		segment = { label = "soft", onLabel = "body", hover = "tabHover" },
+		tab = { label = "soft", onLabel = "body", hover = "tabHover" },
+	},
 	--- A secondary button's label and 1 px border: at rest, and while it has acted and waits.
-	face = { label = "gold", edge = "border", waitingLabel = "muted", waitingEdge = "muted" },
-	--- The nav strip's tab (spec 2.4): tab-off white at rest, white on the hover ground, the active one
-	--- white on the band's ground (pressed: the same ground stronger) over the accent underline.
-	tab = { label = "tabOff", hoverLabel = "strong", hover = "tabHover", activeLabel = "strong", active = "tabActive",
-		pressedAlpha = 0.8, underline = "accent" },
+	face = { label = "ribbonInk", edge = "border", waitingLabel = "muted", waitingEdge = "muted" },
+	--- The tab strip's tab (board 01): the secondary ink at rest, the body ink under the cursor on the hover
+	--- ground, the active one the body ink over the gilt underline with the candle glow behind it.
+	tab = { label = "tabOff", hoverLabel = "body", hover = "tabHover", activeLabel = "body", pressed = "tabHover",
+		glyph = "icon", glow = "tabActive" },
 	--- A sortable column header (the guild tab, L5.1 fix round 1, item 5): muted, brightened to
-	--- the text white under the cursor and on an inset ground while held; the sorted column
-	--- gold whatever the cursor does.
+	--- the body ink under the cursor and on an inset ground while held; the sorted column
+	--- gilt whatever the cursor does.
 	header = { label = "muted", hoverLabel = "body", active = "accent", pressed = "inset" },
-	close = { label = "tabOff", hoverLabel = "strong", hoverGround = "hover", pressed = "inset" },
-	--- The site's button recipes on the addon's own frames (Widgets.clientButton; web
-	--- lib/ui/button.ts): the secondary (blue, blue edge) at rest and the primary (teal, teal edge)
-	--- while selected, a white label on both; under the cursor the ground takes its edge colour.
-	siteButton = {
-		label = "strong",
-		rest = { ground = "blue", edge = "blueEdge", hover = "blueEdge" },
-		selected = { ground = "tealTop", edge = "tealEdge", hover = "tealEdge" },
-	},
-	--- A Settings switch (L3.5, fix round 1; the accent since the brand skin, 2026-11-14): on, an accent
-	--- square (lighter under the cursor, dimmer held) with a white check; off, a 1 px outline in the muted-text grey,
-	--- body under the cursor, an inset ground while held. The hint is muted body-size text (L10 review).
-	toggle = {
-		on = "accent", onHover = "accentHover", onPressed = "accentPressed", check = "strong",
-		edge = "muted", edgeHover = "body", offPressed = "inset", hint = "muted",
-	},
+	--- The close X on its bronze square: the ribbon ink, brighter under the cursor.
+	close = { label = "ribbonInk", hoverLabel = "body" },
+	--- A Settings switch or a Sources check box (the cells carry on and off): the label in body, gilt-hi under
+	--- the cursor; the hint muted body-size text (L10 review).
+	toggle = { label = "body", hoverLabel = "goldHover", hint = "muted" },
 }
 Theme.PRESSED_LABEL_DROP = 1
 
@@ -901,11 +881,8 @@ function Theme.rgb(hex, alpha)
 		alpha or 1
 end
 
---- The primary button's pressed ground: its gold one step dimmer.
-Theme.HEX.goldPressed = Theme.dimHex("gold", 0.85)
---- A switch's accent square under the cursor (the selected ground's colour lifted to the seal teal) and held.
-Theme.HEX.accentHover = Tokens.color.forever.seal
-Theme.HEX.accentPressed = Theme.dimHex("accent", 0.85)
+--- Dark ink on a gilt ground (a next-talent badge's digits): the inset leather.
+Theme.HEX.onGold = Theme.HEX.inset
 
 -- Contrast on the dark panel (L5.1 fix round 1, item 4) ---------------------------------------
 

@@ -26,6 +26,7 @@ local Hub = ns.Hub or require("Hub")
 local BuildsPane = ns.BuildsPane or require("BuildsPane")
 local MeTab = ns.MeTab or require("MeTab")
 local MeFrame = ns.MeFrame or require("MeFrame")
+local HubPlates = ns.HubPlates or require("HubPlates")
 local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 local TourExample = ns.TourExample or require("TourExample")
 
@@ -277,6 +278,8 @@ function Onboarding.draw(parent, width, model, y)
 	local kit, O = MeFrame.kit, Onboarding.LAYOUT
 	Onboarding.section = Onboarding.section or build(parent, width)
 	local section = Onboarding.section
+	-- Set up leads the right column (the tab's lead plate) while Right now has nothing to say.
+	section.plateLook = y == 0 and HubPlates.LEAD or nil
 	y = kit.heading(section, parent, width, y, model.note)
 	for index, row in ipairs(section.rows) do
 		local step = model.rows[index]

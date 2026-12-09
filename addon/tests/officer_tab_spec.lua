@@ -366,7 +366,7 @@ describe("the Officer tab in the window", function()
 					texts[#texts + 1] = region.text
 				end
 			end
-			if node.foreverSixtyLabel ~= nil and node.foreverSixtyTeal ~= nil then
+			if node.foreverSixtyLabel ~= nil and node.foreverSixtyStyle ~= nil then
 				buttons[node.foreverSixtyLabel.text] = node
 			end
 			for _, child in ipairs(node.children or {}) do
@@ -451,7 +451,7 @@ describe("the Officer tab in the window", function()
 		-- No build loaded: Send to guild cannot go.
 		assert.is_false(buttons[L.offSend]:IsEnabled())
 		assert.are.equal(L.offWhisperHint, Hub.footer.enter.text)
-		assert.is_truthy(Hub.headerFor(Hub.tab("officer")).note:find("Thornwake Company · Officer", 1, true))
+		assert.is_truthy(Hub.headerFor(Hub.tab("officer")).identity:find("Thornwake Company", 1, true))
 	end)
 
 	it("caps the roster at what the screen holds and sorts on a heading click", function()

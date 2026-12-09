@@ -118,16 +118,15 @@
      (Direction B's ember, kept by the P15 sweep). */
   --color-warn: #d66e28;
 
-  /* Dark ledger surfaces for the natives that cannot read the web's CSS
-     (design/mocks/apps/dark-ledger/native-assets.md): the companion's Windows title bar and the
-     ground behind its webview. Web and Go only until the apps' lanes take the rest of the set. */
-  /* The canvas behind everything (book.desk.base): the companion's window ground, so nothing
-     flashes before the page paints. */
+  /* The dark ledger off the web (design/mocks/apps/dark-ledger/native-assets.md): the surfaces,
+     inks, metals and marks the surfaces outside the web's stylesheets draw with (the addon, the
+     companion's native chrome, the Go renderers for Discord, the apps). The web reads the same
+     materials from book.* (ledger.css). One group, merged from the lanes on 2026-12-09. */
+  /* The canvas under everything: the window ground. */
   --surface-canvas: #16110d;
-  /* Chrome leather as one flat colour: the companion's native title bar, read as one band with the
-     page's top bar. */
+  /* Chrome leather: the title bar, the top bar, the chip. */
   --surface-chrome: #2a1e15;
-  /* The cream ink on the leather: the title bar's text. */
+  /* Body ink on leather. */
   --ink-1: #f2e6cf;
 
   /* Web: Open Sans 400, 600 and 700 (theirs exactly), body, labels and figures; 'Open Sans

@@ -327,7 +327,9 @@ local function drawParts(score, parent, model, y)
 			part.track:SetSize(length, G.track)
 			place(part.track, parent, G.partLabel, top + (G.partRow - G.track) / 2)
 			local filled = math.floor(length * row.fill + 0.5)
-			Theme.paint(part.fill, "accent")
+			-- The ledger Meter: the class colour on the recessed track (board 01).
+			local _, _, classToken = Compat.playerRaceClass()
+			Theme.paintRGB(part.fill, Theme.classColor(classToken))
 			Theme.setShown({ part.fill }, filled > 0)
 			if filled > 0 then
 				part.fill:SetSize(filled, G.track)

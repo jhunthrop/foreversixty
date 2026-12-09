@@ -168,10 +168,78 @@ local Tokens = {
 			--- The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
 			paperdollGround = "14171f",
 		},
+		ledger = {
+			--- The canvas under everything: the window ground.
+			surfaceCanvas = "16110d",
+			--- Chrome leather: the title bar, the top bar, the chip.
+			surfaceChrome = "2a1e15",
+			--- Panel leather: a plain plate or tray.
+			surfacePanel = "241a12",
+			--- The ornate lead plate, one per screen.
+			surfaceHero = "3a2817",
+			--- A raised row under the cursor or a lifted cell.
+			surfaceRaised = "2f2117",
+			--- The well of a field, a paste box, a meter track.
+			surfaceInset = "150e09",
+			--- Body ink on leather.
+			ink1 = "f2e6cf",
+			--- Secondary ink: notes, sub-lines.
+			ink2 = "bdae96",
+			--- Muted ink: column heads, hints.
+			ink3 = "a8957a",
+			--- A glyph at rest on leather.
+			inkIcon = "b8945c",
+			--- Gilt: corners, the active underline, links, selection.
+			metalGilt = "d8b25a",
+			--- Gilt under the cursor.
+			metalGiltHi = "f3d993",
+			--- The gilt rule under a plate title.
+			ruleGilt = "d8b25a",
+			--- The hairline between rows.
+			ruleGiltSoft = "d8b25a",
+			--- The pewter rim, its lit edge.
+			rimPewterHi = "bda081",
+			--- The pewter rim of a plate or window.
+			rimPewter = "8a6c52",
+			--- The pewter rim, its shadowed edge.
+			rimPewterLo = "4b3423",
+			--- Oxblood enamel, lit; the unread dot.
+			oxbloodHi = "8a2418",
+			--- Oxblood enamel: the primary button, the active ribbon, the own row.
+			oxblood = "6c1f12",
+			--- Oxblood enamel, shadowed.
+			oxbloodLo = "5a160b",
+			--- The seam round oxblood enamel.
+			oxbloodEdge = "2c0500",
+			--- Ink on the oxblood ribbon and the primary button.
+			ribbonInk = "fbe3bd",
+			--- The bronze secondary button, lit; a switch or check that is on.
+			bronzeHi = "8a561d",
+			--- The bronze secondary button, shadowed.
+			bronzeLo = "623a1a",
+			--- The edge of an inset field.
+			lineInset = "4a3d34",
+			--- A gain.
+			up = "7fc86a",
+			--- A loss.
+			down = "ec6a55",
+			--- Amber: not answered, late, a missing flask.
+			warn = "e0a54a",
+			--- Ink on a danger control and an error line.
+			dangerInk = "f08a74",
+			--- The keyboard focus ring.
+			focus = "f0cf73",
+			--- The own row: the viewer's line, as on the web tier list.
+			ownRow = "4a1d14",
+			--- The torn edge's fibrous rim (book.chrome.rim).
+			chromeRim = "6b5643",
+			--- The Discord embed bar of a locked or ended raid.
+			embedMuted = "8c7961",
+		},
 		addon = {
 			--- A field the player reads or types in, and a pressed control: one step darker than bg, so it
 			--- reads as set into the frame.
-			inset = "0b0705",
+			inset = "150e09",
 			--- The 1 px drop shadow behind titles and badge digits, and the window's drop shadow.
 			shadow = "000000",
 			--- Muted text on a row drawn at the dim alpha (an offline guildmate): muted reads 2.4:1 there;
@@ -196,27 +264,27 @@ local Tokens = {
 			blueHover = "17608a",
 			--- A plate in the addon's window: base.raised over the painted earth, open enough that the earth
 			--- warms it (spec 2.1, L5).
-			plate = "170e09",
+			plate = "241a12",
 			--- The addon window's footer plate: forever.foot over the earth (spec 2.5).
-			footer = "170e09",
+			footer = "2a1e15",
 			--- Every other row of a dense table on a plate (spec 2.5).
-			zebra = "ffffff",
+			zebra = "ffe2b4",
 			--- A row under the cursor on a plate: base.hover, the plate showing through a little (spec 2.5).
-			rowHover = "241b15",
+			rowHover = "3a2a1d",
 			--- The selected row while it is the one in use (the followed build, an open detail):
 			--- base.selected a step stronger (spec 2.5).
-			selectedActive = "0093b2",
+			selectedActive = "d8b25a",
 			--- A nav-strip tab under the cursor (spec 2.4).
-			tabHover = "ffffff",
+			tabHover = "ffe2b4",
 			--- The active nav-strip tab's ground: forever.band over the nav bar (spec 2.4).
-			tabActive = "054562",
+			tabActive = "ffbe6e",
 			--- The left fade behind the header's crest and name, over the band art (spec 2.3).
 			headerFade = "0b0705",
 			--- The hairline where the header band meets the nav strip: forever.accent at half (spec 2.3).
-			headerJoin = "0093b2",
+			headerJoin = "d8b25a",
 			--- The lead plate's filigree corners: forever.cream at 0.8, as the site's panel.css draws them
 			--- (spec 2.5).
-			corner = "f3eee2",
+			corner = "d8b25a",
 			--- The raid lead plate's fill over its cave art at the text side (Guild, Officer; spec 2.5).
 			caveFadeFrom = "170e09",
 			--- The raid lead plate's fill over its cave art at the right edge, where the cave glow shows
@@ -227,16 +295,12 @@ local Tokens = {
 			titleRule = "ffffff",
 			--- The figures line under the name on the addon window's painted header band (spec 2.3).
 			headerNote = "ffffff",
-		},
-		ledger = {
-			--- The canvas behind everything (book.desk.base): the companion's window ground, so nothing
-			--- flashes before the page paints.
-			surfaceCanvas = "16110d",
-			--- Chrome leather as one flat colour: the companion's native title bar, read as one band with
-			--- the page's top bar.
-			surfaceChrome = "2a1e15",
-			--- The cream ink on the leather: the title bar's text.
-			ink1 = "f2e6cf",
+			--- The own row's gradient at its right end (from ledger.ownRow at the left).
+			ownRowTo = "3d1a12",
+			--- The own row's 3 px edge.
+			ownRowEdge = "b0402a",
+			--- The candle glow over a lead plate's head (additive).
+			glow = "ffbe6e",
 		},
 	},
 	font = {
@@ -427,21 +491,22 @@ local Tokens = {
 			veilCave = 0.36,
 			tabOff = 0.82,
 		},
+		ledger = {
+			ruleGilt = 0.32,
+			ruleGiltSoft = 0.16,
+		},
 		addon = {
-			plate = 0.84,
-			footer = 0.85,
 			zebra = 0.03,
-			rowHover = 0.9,
-			selectedActive = 0.24,
+			selectedActive = 0.1,
 			tabHover = 0.06,
-			tabActive = 0.55,
+			tabActive = 0.35,
 			headerFade = 0.35,
-			headerJoin = 0.5,
-			corner = 0.8,
+			headerJoin = 0.32,
 			caveFadeFrom = 0.9,
 			caveFadeTo = 0.5,
 			titleRule = 0.09,
 			headerNote = 0.72,
+			glow = 0.45,
 		},
 	},
 }

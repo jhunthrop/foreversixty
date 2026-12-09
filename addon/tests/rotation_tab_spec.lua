@@ -241,7 +241,8 @@ describe("the Rotation tab", function()
 			_G.ForeverSixtyInbox = { format = 2, messages = { LAST_RAID } }
 			assert.are.equal("rotation", Hub.open("rotation"))
 			local header = Hub.headerFor(Hub.tab("rotation"))
-			assert.are.equal("Level 60 Hunter · Beast Mastery raid build · followed 84% on Tuesday", header.note)
+			assert.are.equal("Level 60 Hunter", header.identity)
+			assert.are.equal("Beast Mastery raid build · followed 84% on Tuesday", header.figures)
 			local view = RotationTab.view
 			local left, right = textsOf(view.left), textsOf(view.right)
 			assert.is_true(left["Aimed Shot"])
@@ -268,8 +269,9 @@ describe("the Rotation tab", function()
 			assert.are.equal(40, view.model.shown)
 			assert.is_true(textsOf(view.left)[string.format(L.rotLevel, 40)])
 			assert.is_nil(textsOf(view.left)["Aimed Shot"])
-			local note = Hub.headerFor(Hub.tab("rotation")).note
-			assert.are.equal("Level 60 Hunter", note)
+			local header = Hub.headerFor(Hub.tab("rotation"))
+			assert.are.equal("Level 60 Hunter", header.identity)
+			assert.is_nil(header.figures)
 			assert.is_true(state ~= nil)
 		end)
 

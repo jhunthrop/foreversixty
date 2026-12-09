@@ -1,15 +1,12 @@
 -- addon/tests/media_guard_spec.lua
 -- The addon draws only the textures web/scripts/gen-addon-icons.mjs wrote from the site's art
--- (media/MANIFEST.json), the minimap seal, and the client paths Theme.NATIVE_PATHS allows
+-- (media/MANIFEST.json), the fonts, and the client paths Theme.NATIVE_PATHS allows
 -- (design/specs/2026-11-14-addon-brand.md section 3). A texture path anywhere else in the addon's Lua,
 -- a glyph name the generator never wrote, or a media path with no file fails here; the guard checks
 -- itself on planted paths first, so a pattern that matches nothing cannot pass silently.
 local helper = require("spec_helper")
 
 local ROOT = "ForeverSixty/"
---- Media files the generator does not own (gen-addon-icons.mjs NOT_GENERATED, the fonts aside).
-local NOT_GENERATED = { ["minimap.tga"] = true }
-
 local function read(path)
 	local file = assert(io.open(path, "rb"), path .. " is missing")
 	local text = file:read("*a")
@@ -44,11 +41,11 @@ end
 local OWN = "Interface\\AddOns\\ForeverSixty\\media\\"
 
 --- Whether `path`, under the addon's own media folder, is the folder, a shipped font, or a texture the
---- manifest (`glyphs`) or NOT_GENERATED lists.
+--- manifest (`glyphs`) lists.
 local function ownMedia(path, glyphs)
 	local rest = path:sub(#OWN + 1)
 	local file = rest:gsub("\\", "/") .. ".tga"
-	return rest == "" or rest:match("^fonts\\") ~= nil or glyphs[file] == true or NOT_GENERATED[file] == true
+	return rest == "" or rest:match("^fonts\\") ~= nil or glyphs[file] == true
 end
 
 --- The violations in one source text: an "Interface\\" literal that is not the addon's own media (the
@@ -127,7 +124,7 @@ describe("the addon's textures", function()
 		end
 		assert.is_true(#named > 20)
 		for _, file in ipairs(named) do
-			assert.is_true(manifest[file] == true or NOT_GENERATED[file] == true, file .. " is not a generated texture")
+			assert.is_true(manifest[file] == true, file .. " is not a generated texture")
 		end
 	end)
 

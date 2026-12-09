@@ -1157,7 +1157,7 @@ end
 --- in this dialog, the build followed). Every row hovers in the secondary buttons' hover ground,
 --- the cue that it can be clicked.
 BuildDialog.ROW_ACTIVE_EDGE = { width = 2, token = "body" }
-BuildDialog.ROW_HOVER = Theme.CONTROL_STATES.secondary.hover
+BuildDialog.ROW_HOVER = "rowHover"
 
 --- The no-keyboard note for /fs diag, once a session.
 function BuildDialog.noteNoFocus()

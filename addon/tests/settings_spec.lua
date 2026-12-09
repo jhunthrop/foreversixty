@@ -448,10 +448,12 @@ describe("SettingsPage, the layout", function()
 		SettingsPage = helper.load("Settings")
 	end)
 
-	it("wraps each hint to the panel width minus 40, inside the right padding", function()
+	it("runs each switch row the line's width, its hint wrapping clear of the switch at the right", function()
+		local S = Theme.SIZES
 		local layout = SettingsPage.layout(600)
-		assert.are.equal(600 - 40 - Theme.SIZES.padding, layout.hintWidth)
-		assert.are.equal(40, layout.x + layout.hintIndent)
+		assert.are.equal(600 - S.padding * 2, layout.rowWidth)
+		assert.are.equal(layout.rowWidth, layout.lineWidth)
+		assert.are.equal(layout.rowWidth - S.switchWidth - S.gap * 2, layout.hintWidth)
 	end)
 
 	it("wraps Reset's sentence before the right padding", function()
@@ -504,7 +506,7 @@ describe("SettingsPage, the layout", function()
 	-- L3.7 item 37: "tooltips." must not end a wrapped hint on its own line at the page's width.
 	it("trims the Gear-tips hint so no line of it is one orphaned word at the settings width", function()
 		local S = Theme.SIZES
-		local width = S.settingsWidth - S.settingsHintInset - S.padding
+		local width = SettingsPage.layout(S.settingsWidth).hintWidth
 		-- The 10 px small font averages 4.3 to 5 px a character; the greedy wrap of the client's.
 		for _, perCharacter in ipairs({ 4.3, 4.5, 4.7, 5 }) do
 			local lines, current = {}, ""
@@ -543,7 +545,7 @@ describe("SettingsPage, the layout", function()
 				end
 				if index > 1 then
 					local above = SettingsPage.sections()[index - 1].last
-					assert.are.equal(layout.rows[above] - S.settingsRow - S.padding, layout.sections[index])
+					assert.are.equal(layout.rows[above] - S.settingsRow - S.plateSectionGap, layout.sections[index])
 				end
 			end
 			assert.is_true(layout.rows[1] < layout.title)
@@ -601,7 +603,6 @@ describe("SettingsPage, the layout", function()
 		assert.is_true(Theme.ALPHA.window >= 0.9)
 		-- A.2: the explanation lines are the body size at full contrast, not the weakest text on the page.
 		assert.are.equal("muted", Theme.CONTROL_STATES.toggle.hint)
-		assert.are.equal("muted", Theme.CONTROL_STATES.toggle.edge)
 	end)
 
 	it("expects one control per switch and the Reset button: the gear sources are the Gear tab's", function()

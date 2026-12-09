@@ -1,0 +1,228 @@
+/* design/mocks/addon/dark-ledger/addon.css
+   The addon in the dark ledger look, at in-game scale: 1 CSS px = 1 UI unit, the window 740 wide.
+   Materials, controls and states come from vendor/ledger.css (a copy of the live component sheet);
+   this file only scales them to the addon's type tokens (Tokens.type.addon: body 12, strong 12/600,
+   small 10, large 16, heading 15, title 19) and lays out the window. Every ornament named here maps
+   to one texture in texture-plan.html. */
+
+@font-face{font-family:'FS Open Sans';src:url('../../../../addon/ForeverSixty/media/fonts/OpenSans-Regular.ttf');font-weight:400}
+@font-face{font-family:'FS Open Sans';src:url('../../../../addon/ForeverSixty/media/fonts/OpenSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'FS Open Sans';src:url('../../../../addon/ForeverSixty/media/fonts/OpenSans-Bold.ttf');font-weight:700}
+@font-face{font-family:'FS Marcellus';src:url('../../../../addon/ForeverSixty/media/fonts/Marcellus-Regular.ttf')}
+
+:root{
+  /* Addon target tokens. design/tokens/build.mjs emits these names into addon/ForeverSixty/Tokens.lua with the
+     ledger's layer 0; this block mirrors them so the mock and the Lua read one set. Values are vendor/ledger.css's. */
+  --ink-name:#f3d9a8;--ink-gold:#f0cf73;--ink-warn:#e59a4c;--ink-badge:#fff2d6;--ink-glyph:#e8d9c0;
+  --chrome-hi:#382819;--chrome-mid:#2f2218;--chrome-lo:#2a1e15;--foot-hi:#2c2016;--foot-lo:#261b13;
+  --rim-hi:#6b5640;--rim:#5a4632;--rim-edge:#0b0704;--rule-tab:#4a3b2c;--plate-edge:#3e2d1f;--plate-outline:#0f0a06;
+  --row-hover:#3a2a1d;--own-a:#4a1d14;--own-b:#42190f;--own-c:#3d1a12;--own-edge:#b0402a;
+  --tab-bar-hi:#f7ce8a;--tab-bar-lo:#7c5c25;--client-green:#1eff00;
+  --socket:linear-gradient(180deg,#c6a986,#a47b5d 30%,#7e624a 62%,#4b3423);
+  --rim-ornate:linear-gradient(180deg,#a28b6c,#78624a 35%,#523f2d 65%,#8a7459);
+  --badge-bronze:linear-gradient(135deg,#b88d5c,#7a5634 50%,#4a321d);
+  --dot:var(--dot);--live-off:#7d6a52;
+  /* Type steps (Tokens.type.addon). Every size below is one of these. */
+  --fs-small:10px;--fs-body:12px;--fs-heading:15px;--fs-large:16px;--fs-title:19px;
+  /* The client's own look, kept where our marks sit on its frames (never ours to restyle). */
+  --client-black:#000;--client-slot-rim:#555;--client-chat-guild:#40ff40;--client-chat-whisper:#ff80ff;
+  --client-panel:#101010;--client-list:#161616;--client-edge:#5b5b5b;--client-mute:#999;--client-sel:#2b2b2b;
+  --client-gold:#ffd100;--client-mm-face:#1a120c;--client-mm-ring:#c9a24a;--client-mm-edge:#3a2a10;
+  --font-body:'FS Open Sans',Arial,sans-serif;
+  --font-display:'FS Marcellus',Georgia,serif;
+  /* Class colours (Tokens.class), never changed. */
+  --c-warrior:#c69b6d;--c-paladin:#f48cba;--c-hunter:#aad372;--c-rogue:#fff468;--c-priest:#ffffff;
+  --c-shaman:#3f8fe0;--c-mage:#3fc7eb;--c-warlock:#8788ee;--c-druid:#ff7c0a;
+  /* Quality text (Tokens.quality *Text on dark) and the raw border colours. */
+  --q-poor:#9d9d9d;--q-common:#ffffff;--q-uncommon:#1eff00;--q-rare:#3d94f0;--q-epic:#b866f5;--q-legendary:#ff8000;
+  --qb-uncommon:#1eff00;--qb-rare:#0070dd;--qb-epic:#a335ee;
+}
+
+/* ---- board furniture: .board, .world, .sw, .cap are the sheet, never ported to Lua -------------------------------- */
+body.sheet{font-family:var(--font-body);font-size:12px;line-height:15px;color:var(--ink-1);background:#0d0a08;padding:0}
+.board{display:inline-block;padding:28px 32px 32px;background:
+  radial-gradient(90% 70% at 50% 0,rgba(70,48,28,.35),transparent 70%),#0f0c0a}
+.board>h1{font-family:var(--font-display);font-weight:400;font-size:20px;color:var(--ink-1);margin-bottom:4px}
+.board>.lede{font-size:12px;color:var(--ink-2);max-width:900px;margin-bottom:18px;line-height:17px}
+.board>.lede b{color:var(--ink-1);font-weight:600}
+.cols{display:flex;gap:32px;align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:20px}
+.cap{font-size:11px;color:var(--ink-3);margin:8px 0 0;line-height:14px;max-width:740px}
+.cap b{color:var(--ink-2);font-weight:600}
+/* A game-world stand-in behind hooked frames: the dim of the client's world, not our art. */
+.world{background:linear-gradient(160deg,#20262a,#151a1c 50%,#1d1a16);padding:18px;border-radius:2px}
+
+/* ---- the window ----------------------------------------------------------------------------- */
+.win{position:relative;width:740px;background:
+    radial-gradient(70% 160px at 50% 40px,rgba(255,196,120,.07),transparent 70%),var(--grain),var(--surface-canvas);
+  box-shadow:0 0 0 1px var(--rim-edge),0 0 0 2px var(--rim),0 0 0 3px var(--rim-edge),0 16px 40px rgba(0,0,0,.65)}
+.win.w-loot{width:740px}
+
+/* Title bar: chrome leather, one torn edge over the canvas (bar.tga + tear-h.tga). The drag handle. */
+.tbar-wrap{position:relative;height:50px;z-index:3;filter:drop-shadow(0 2px 1px rgba(0,0,0,.8)) drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.tbar,.tbar-rim{position:absolute;inset:0}
+.tbar-rim{clip-path:var(--tear-bar-rim);background:linear-gradient(180deg,var(--rim-hi),var(--rim))}
+.tbar{clip-path:var(--tear-bar);background:var(--grain),linear-gradient(180deg,var(--chrome-hi) 0%,var(--chrome-mid) 55%,var(--chrome-lo) 100%)}
+.tbar-in{position:relative;height:42px;display:flex;align-items:center;gap:10px;padding:0 8px 0 10px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-size:var(--fs-large);color:var(--ink-1);white-space:nowrap}
+.brand img{width:26px;height:26px;border-radius:50%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.who{margin-left:auto;display:flex;align-items:center;gap:9px;padding-left:12px;border-left:1px solid var(--rule-gilt-soft);height:28px}
+.who .nm{font-size:var(--fs-body);font-weight:600;line-height:15px;color:var(--ink-name)}
+.who .sub{font-size:var(--fs-small);line-height:13px;color:var(--ink-2)}
+
+/* Close: WoW's place and size (22 x 22 at the top right), drawn as the ledger's secondary button, square. */
+.btn.sq{width:22px;height:22px;--chamfer:4px;--rim:2.5px;flex:none;margin-left:10px}
+.btn.sq>.face{padding:0}
+.btn.sq .xg{display:block;width:10px;height:10px;background:currentColor;-webkit-mask:var(--gl-close) center/contain no-repeat}
+
+/* Tab strip under the tear: ledger TabStrip at addon size, the tab's figures line at the right. */
+.thead{position:relative;display:flex;align-items:flex-end;gap:12px;padding:0 10px;margin-top:-4px;height:34px;
+  border-bottom:1px solid var(--rule-tab);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.thead .tabs{border:0;box-shadow:none;gap:0}
+.thead .tab{font-size:var(--fs-body);padding:6px 10px 8px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.thead .tab .g{display:inline-block;width:14px;height:14px;background:currentColor;opacity:.85}
+.thead .tab.is-on .g{opacity:1}
+.thead .tab:is(.is-on)::after{height:3px;bottom:-1px;background:linear-gradient(180deg,var(--tab-bar-hi) 0 2px,var(--tab-bar-lo) 2px)}
+.thead .meta{margin-left:auto;padding-bottom:9px;font-size:var(--fs-small);color:var(--ink-2);white-space:nowrap}
+.thead .meta b{font-weight:600}
+.dot,.dot-slot{display:inline-block;flex:none;}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe7a8,#d8b25a 60%,#8d6428);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6);margin-left:1px}
+.tab.is-dim{opacity:.4}
+
+/* Body: two columns (Theme.SIZES windowLeft 388, windowRight 288, gutter 32 shared as plate gaps). */
+.body{display:grid;grid-template-columns:400px 1fr;gap:8px;padding:10px 10px 10px}
+.body.even{grid-template-columns:1fr 1fr}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+
+/* Plates: ledger Plate at addon size. plain = the tray; lead = ornate with the gilt corners. */
+.pl{position:relative;border-radius:4px;padding:8px 10px 9px;
+  background:radial-gradient(70% 80px at 50% 0,rgba(255,196,120,.05),transparent 70%),var(--grain),var(--surface-panel);
+  border:1px solid var(--plate-edge);box-shadow:0 0 0 1px var(--plate-outline),inset 0 1px 0 rgba(255,222,170,.08),inset 0 -1px 0 rgba(0,0,0,.45),0 8px 18px rgba(0,0,0,.35)}
+.pl.lead{border:2px solid transparent;border-radius:5px;padding:13px 18px 14px;
+  background:radial-gradient(60% 110px at 50% 0,rgba(255,190,110,.11),transparent 70%) padding-box,var(--grain) padding-box,
+    linear-gradient(180deg,var(--surface-hero),var(--surface-panel)) padding-box,
+    var(--rim-ornate) border-box;
+  box-shadow:0 0 0 1px var(--plate-outline),inset 0 1px 0 rgba(255,226,170,.14),inset 0 0 0 1px rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.5)}
+.pl.lead::before{content:"";position:absolute;inset:4px;border:1px solid rgba(216,178,90,.42);border-radius:2px;pointer-events:none;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,0),inset 0 0 0 3px rgba(216,178,90,.18)}
+.pl .gc{width:26px;height:26px;z-index:2}
+.pl .gc.tl{left:1px;top:1px}.pl .gc.tr{right:1px;top:1px}.pl .gc.bl{left:1px;bottom:1px}.pl .gc.br{right:1px;bottom:1px}
+.pl.grow{flex:1}
+.ph{display:flex;align-items:baseline;gap:10px;padding-bottom:5px;margin-bottom:6px;position:relative}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,var(--rule-gilt),var(--rule-gilt) 80%,transparent)}
+.ph h2{font-family:var(--font-display);font-weight:400;font-size:var(--fs-heading);line-height:18px;color:var(--ink-1);white-space:nowrap}
+.ph .note{margin-left:auto;font-size:var(--fs-small);color:var(--ink-2);white-space:nowrap}
+.ph .note .quiet{font-size:var(--fs-small)}
+/* The PlateBand at the top of a table plate (ledger .band at addon size). */
+.pl.tray{padding:0}
+.pl.tray .bandx{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 10px;border-radius:3px 3px 0 0;
+  background:linear-gradient(180deg,var(--chrome-hi),var(--chrome-mid));border-bottom:1px solid rgba(0,0,0,.6);
+  box-shadow:0 1px 0 rgba(255,220,170,.05),inset 0 1px 0 rgba(255,222,170,.06);font-size:var(--fs-small);color:var(--ink-2)}
+.pl.tray .bandx h2{font-family:var(--font-display);font-weight:400;font-size:var(--fs-heading);color:var(--ink-1);margin-right:4px}
+.pl.tray .bandx .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pl.tray .inner{padding:4px 10px 8px}
+
+/* Type */
+.t{font-size:12px;line-height:15px;color:var(--ink-1)}
+.m{color:var(--ink-2)} .f{color:var(--ink-3)} .s{font-size:10px;line-height:13px}
+.st{font-weight:600}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.up{color:var(--up)} .down{color:var(--down)} .warn{color:var(--ink-warn)} .gold{color:var(--ink-gold)}
+.big{font-family:var(--font-body);font-weight:700;font-size:26px;line-height:28px}
+.lg{font-size:var(--fs-large);line-height:20px;font-weight:600}
+.cw{color:var(--c-warrior)}.cp{color:var(--c-paladin)}.ch{color:var(--c-hunter)}.cr{color:var(--c-rogue)}.cpr{color:var(--c-priest)}
+.cs{color:var(--c-shaman)}.cm{color:var(--c-mage)}.cwl{color:var(--c-warlock)}.cd{color:var(--c-druid)}
+.qu{color:var(--q-uncommon)}.qr{color:var(--q-rare)}.qe{color:var(--q-epic)}.ql{color:var(--q-legendary)}.qc{color:var(--q-common)}
+.ln{display:flex;align-items:center;gap:6px;min-height:17px}
+.sep{color:var(--ink-3);margin:0 3px}
+.quiet{font-size:12px}
+.quiet .chev{display:inline-block;width:8px;height:8px;background:currentColor;-webkit-mask:var(--gl-chevron-right) center/contain no-repeat}
+
+/* Rows (ledger RankRow at addon size): hairline rules, raised hover, the own row in oxblood. */
+.rows{display:flex;flex-direction:column}
+.r>*{min-width:0}
+.r{display:grid;align-items:center;column-gap:8px;min-height:20px;padding:0 6px;margin:0 -6px;
+  border-bottom:1px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,220,170,.035);position:relative}
+.r:last-child{border-bottom:0;box-shadow:none}
+.r.hd{font-size:var(--fs-small);color:var(--ink-2);min-height:18px}
+.r.is-hover{background:var(--row-hover);box-shadow:inset 0 1px 0 rgba(216,178,90,.3),inset 0 -1px 0 rgba(216,178,90,.3)}
+.r.is-own{background:linear-gradient(90deg,var(--own-a),var(--own-b) 55%,var(--own-c));box-shadow:inset 3px 0 0 var(--own-edge)}
+.r.tall{min-height:34px;padding-top:3px;padding-bottom:3px}
+
+/* Item and spell icons: the client's icon, quality border, in a metal socket (socket.tga). */
+.ic{position:relative;display:inline-block;flex:none;width:var(--s,20px);height:var(--s,20px);padding:2px;border-radius:3px;
+  background:var(--socket);box-shadow:0 0 0 1px var(--plate-outline),0 1px 2px rgba(0,0,0,.6)}
+.ic img{display:block;width:100%;height:100%;border-radius:2px;box-shadow:0 0 0 1px var(--q,#2a1f16)}
+.ic.q2{--q:var(--qb-uncommon)}.ic.q3{--q:var(--qb-rare)}.ic.q4{--q:var(--qb-epic)}
+.ic.bare{padding:0;background:none;box-shadow:0 0 0 1px var(--rim-edge)}
+.ic.bare img{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+
+/* Crest: the ringed HD crest, ring in the class colour (crests/ring.tga tinted). */
+.crest{--c:var(--c-hunter)}
+.crest.w{--c:var(--c-warrior)}.crest.p{--c:var(--c-paladin)}.crest.h{--c:var(--c-hunter)}.crest.ro{--c:var(--c-rogue)}
+.crest.pr{--c:var(--c-priest)}.crest.sh{--c:var(--c-shaman)}.crest.ma{--c:var(--c-mage)}.crest.wl{--c:var(--c-warlock)}.crest.dr{--c:var(--c-druid)}
+
+/* Meter: recessed track, class-colour fill (ledger Meter). */
+.meter.sm{height:8px;border-radius:3px}
+.meter.sm i{border-radius:1px}
+
+/* Controls at addon size. */
+.btn.xs{height:24px;font-size:12px;--chamfer:4px;--rim:2.5px}
+.btn.xs>.face{padding:0 12px;gap:6px}
+.btn.xxs{height:20px;font-size:var(--fs-small);--chamfer:3px;--rim:2px}
+.btn.xxs>.face{padding:0 9px}
+.tabs.sm{gap:0;border-bottom-color:var(--plate-edge)}
+.tabs.sm .tab{font-size:12px;padding:3px 9px 6px}
+.tabs.sm .tab.is-on::after{height:3px;bottom:-1px;background:linear-gradient(180deg,var(--tab-bar-hi) 0 2px,var(--tab-bar-lo) 2px)}
+.tabs.sm .tab.is-on::before{height:16px}
+.seg.xs{padding:2px;gap:2px;border-radius:5px}
+.seg.xs>.opt{height:22px;font-size:12px;padding:0 10px;border-radius:4px}
+.input.xs{height:24px;border-radius:4px;font-size:var(--fs-body);padding:1px 8px 0;line-height:22px}
+.input.box{height:auto;min-height:40px;align-items:flex-start;padding:6px 8px;line-height:15px;border-radius:4px;font-size:12px}
+.check.xs{width:14px;height:14px;border-radius:3px}
+.check.xs::after{width:4px!important;height:8px!important;border-width:0 2px 2px 0!important}
+.switch.xs{width:30px;height:16px;border-radius:8px}
+.switch.xs::after{width:12px;height:12px;top:1px;left:1px}
+.switch.xs.is-on::after{left:15px}
+
+/* Footer: chrome leather, the hint and the sync line. */
+.foot{display:flex;align-items:center;gap:10px;height:24px;padding:0 10px;font-size:var(--fs-small);color:var(--ink-3);
+  background:var(--grain),linear-gradient(180deg,var(--foot-hi),var(--foot-lo));border-top:1px solid var(--rule-tab);box-shadow:inset 0 1px 0 rgba(255,222,170,.05)}
+.foot .end{margin-left:auto}
+
+/* Gear doll: two columns of sockets, as the character pane lays them out. */
+.doll{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.slot{display:flex;align-items:center;gap:7px;min-height:38px}
+.slot.r2{flex-direction:row-reverse;text-align:right}
+.slot .ic{--s:32px;padding:3px;border-radius:4px}
+.slot>span:last-child{min-width:0;flex:1}
+.slot .nm{font-size:12px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .why{font-size:var(--fs-small);line-height:13px;color:var(--ink-2)}
+.mark-up{position:absolute;left:2px;top:2px;width:14px;height:14px;background:var(--client-green);-webkit-mask:var(--gl-upgrade) center/contain no-repeat;
+  filter:drop-shadow(0 0 1px var(--client-black)) drop-shadow(0 1px 0 var(--client-black))}
+
+/* The game's own tooltip (ledger .tt): opaque, square, the client's colours and face. */
+.tt{font-size:12px;line-height:15px;padding:7px 9px;border-radius:3px;width:max-content;max-width:300px}
+.tt .h{font-size:14px;line-height:17px}
+.tt .lr{display:flex;justify-content:space-between;gap:16px}
+.tt .w{color:#fff} .tt .mute{color:#b8b8b8}
+.stand{font-family:Georgia,'Times New Roman',serif}
+
+/* Small hooked parts. */
+.chip{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px 0 3px;border-left:0;border-radius:14px;
+  background:var(--grain),linear-gradient(180deg,var(--chrome-hi),var(--chrome-lo));box-shadow:0 0 0 1px var(--rim-edge),inset 0 0 0 1px var(--rim-hi),inset 0 2px 0 rgba(255,222,170,.08),0 3px 6px rgba(0,0,0,.6);
+  font-size:12px;white-space:nowrap}
+.chip .more{color:var(--ink-3);margin-left:-2px}
+.badge-n{display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;font-size:var(--fs-small);font-weight:700;color:var(--ink-badge);
+  font-family:var(--font-body);border-radius:3px;text-shadow:0 1px 0 rgba(0,0,0,.7);
+  background:var(--badge-bronze);box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,240,200,.35)}
+.label-plate{display:inline-flex;align-items:center;gap:5px;padding:1px 5px;font-size:var(--fs-small);border-radius:3px;
+  background:var(--grain),var(--surface-panel);box-shadow:0 0 0 1px var(--rim-edge),inset 0 0 0 1px var(--rim)}
+.live{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--up);box-shadow:0 0 0 1px rgba(0,0,0,.6);vertical-align:1px}
+.live.off{background:var(--live-off)}
+.sw{background:var(--rim-edge);padding:10px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--foot-hi)}
+figcaption{max-width:320px;color:var(--ink-2)}
+.r.is-focus{box-shadow:inset 0 0 0 2px var(--focus)}
+.r.roomy{min-height:23px}

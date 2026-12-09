@@ -255,16 +255,104 @@ var ColorForeverTabOff = color.NRGBA{R: 0xFF, G: 0xFF, B: 0xFF, A: 0xD1}
 // The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
 var ColorForeverPaperdollGround = color.NRGBA{R: 0x14, G: 0x17, B: 0x1F, A: 0xFF}
 
-// The canvas behind everything (book.desk.base): the companion's window ground, so nothing flashes
-// before the page paints.
+// The canvas under everything: the window ground.
 var ColorLedgerSurfaceCanvas = color.NRGBA{R: 0x16, G: 0x11, B: 0x0D, A: 0xFF}
 
-// Chrome leather as one flat colour: the companion's native title bar, read as one band with the
-// page's top bar.
+// Chrome leather: the title bar, the top bar, the chip.
 var ColorLedgerSurfaceChrome = color.NRGBA{R: 0x2A, G: 0x1E, B: 0x15, A: 0xFF}
 
-// The cream ink on the leather: the title bar's text.
+// Panel leather: a plain plate or tray.
+var ColorLedgerSurfacePanel = color.NRGBA{R: 0x24, G: 0x1A, B: 0x12, A: 0xFF}
+
+// The ornate lead plate, one per screen.
+var ColorLedgerSurfaceHero = color.NRGBA{R: 0x3A, G: 0x28, B: 0x17, A: 0xFF}
+
+// A raised row under the cursor or a lifted cell.
+var ColorLedgerSurfaceRaised = color.NRGBA{R: 0x2F, G: 0x21, B: 0x17, A: 0xFF}
+
+// The well of a field, a paste box, a meter track.
+var ColorLedgerSurfaceInset = color.NRGBA{R: 0x15, G: 0x0E, B: 0x09, A: 0xFF}
+
+// Body ink on leather.
 var ColorLedgerInk1 = color.NRGBA{R: 0xF2, G: 0xE6, B: 0xCF, A: 0xFF}
+
+// Secondary ink: notes, sub-lines.
+var ColorLedgerInk2 = color.NRGBA{R: 0xBD, G: 0xAE, B: 0x96, A: 0xFF}
+
+// Muted ink: column heads, hints.
+var ColorLedgerInk3 = color.NRGBA{R: 0xA8, G: 0x95, B: 0x7A, A: 0xFF}
+
+// A glyph at rest on leather.
+var ColorLedgerInkIcon = color.NRGBA{R: 0xB8, G: 0x94, B: 0x5C, A: 0xFF}
+
+// Gilt: corners, the active underline, links, selection.
+var ColorLedgerMetalGilt = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0xFF}
+
+// Gilt under the cursor.
+var ColorLedgerMetalGiltHi = color.NRGBA{R: 0xF3, G: 0xD9, B: 0x93, A: 0xFF}
+
+// The gilt rule under a plate title.
+var ColorLedgerRuleGilt = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x52}
+
+// The hairline between rows.
+var ColorLedgerRuleGiltSoft = color.NRGBA{R: 0xD8, G: 0xB2, B: 0x5A, A: 0x29}
+
+// The pewter rim, its lit edge.
+var ColorLedgerRimPewterHi = color.NRGBA{R: 0xBD, G: 0xA0, B: 0x81, A: 0xFF}
+
+// The pewter rim of a plate or window.
+var ColorLedgerRimPewter = color.NRGBA{R: 0x8A, G: 0x6C, B: 0x52, A: 0xFF}
+
+// The pewter rim, its shadowed edge.
+var ColorLedgerRimPewterLo = color.NRGBA{R: 0x4B, G: 0x34, B: 0x23, A: 0xFF}
+
+// Oxblood enamel, lit; the unread dot.
+var ColorLedgerOxbloodHi = color.NRGBA{R: 0x8A, G: 0x24, B: 0x18, A: 0xFF}
+
+// Oxblood enamel: the primary button, the active ribbon, the own row.
+var ColorLedgerOxblood = color.NRGBA{R: 0x6C, G: 0x1F, B: 0x12, A: 0xFF}
+
+// Oxblood enamel, shadowed.
+var ColorLedgerOxbloodLo = color.NRGBA{R: 0x5A, G: 0x16, B: 0x0B, A: 0xFF}
+
+// The seam round oxblood enamel.
+var ColorLedgerOxbloodEdge = color.NRGBA{R: 0x2C, G: 0x05, B: 0x00, A: 0xFF}
+
+// Ink on the oxblood ribbon and the primary button.
+var ColorLedgerRibbonInk = color.NRGBA{R: 0xFB, G: 0xE3, B: 0xBD, A: 0xFF}
+
+// The bronze secondary button, lit; a switch or check that is on.
+var ColorLedgerBronzeHi = color.NRGBA{R: 0x8A, G: 0x56, B: 0x1D, A: 0xFF}
+
+// The bronze secondary button, shadowed.
+var ColorLedgerBronzeLo = color.NRGBA{R: 0x62, G: 0x3A, B: 0x1A, A: 0xFF}
+
+// The edge of an inset field.
+var ColorLedgerLineInset = color.NRGBA{R: 0x4A, G: 0x3D, B: 0x34, A: 0xFF}
+
+// A gain.
+var ColorLedgerUp = color.NRGBA{R: 0x7F, G: 0xC8, B: 0x6A, A: 0xFF}
+
+// A loss.
+var ColorLedgerDown = color.NRGBA{R: 0xEC, G: 0x6A, B: 0x55, A: 0xFF}
+
+// Amber: not answered, late, a missing flask.
+var ColorLedgerWarn = color.NRGBA{R: 0xE0, G: 0xA5, B: 0x4A, A: 0xFF}
+
+// Ink on a danger control and an error line.
+var ColorLedgerDangerInk = color.NRGBA{R: 0xF0, G: 0x8A, B: 0x74, A: 0xFF}
+
+// The keyboard focus ring.
+var ColorLedgerFocus = color.NRGBA{R: 0xF0, G: 0xCF, B: 0x73, A: 0xFF}
+
+// The own row: the viewer's line, as on the web tier list.
+var ColorLedgerOwnRow = color.NRGBA{R: 0x4A, G: 0x1D, B: 0x14, A: 0xFF}
+
+// The torn edge's fibrous rim (book.chrome.rim).
+var ColorLedgerChromeRim = color.NRGBA{R: 0x6B, G: 0x56, B: 0x43, A: 0xFF}
+
+// The Discord embed bar of a locked or ended raid.
+var ColorLedgerEmbedMuted = color.NRGBA{R: 0x8C, G: 0x79, B: 0x61, A: 0xFF}
 
 // Web: Open Sans 400, 600 and 700 (theirs exactly), body, labels and figures; 'Open Sans Fallback'
 // (fonts.css) is a size-adjusted Arial. The apps keep Barlow until the mobile lane bundles Open

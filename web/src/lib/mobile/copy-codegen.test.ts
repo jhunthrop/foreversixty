@@ -9,6 +9,7 @@ import {
   goDeclaration,
   parseEntry,
   renderAndroid,
+  renderAddon,
   renderGo,
   renderXcstrings,
   swiftAccessor,
@@ -108,6 +109,20 @@ describe('mobile copy codegen', () => {
     for (const [file, text] of Object.entries(outputs)) {
       if (!file.includes('/companion/')) expect(text, file).not.toContain('Stop logging and quit');
     }
+  });
+
+  it('gives the addon only the shared raid answers, as ns.Copy fields, and no plural', () => {
+    const shared = JSON.stringify({
+      strings: { 'shared.raid.answer.cant': "Can't", 'shared.raid.title': 'Raid' },
+    });
+    const lua = renderAddon(buildCatalog('{"strings":{}}', shared));
+    expect(lua).toContain('raidAnswerCant = "Can\'t",');
+    expect(lua).not.toContain('Raid"');
+    expect(lua).toContain('ns.Copy = Copy');
+    const plural = JSON.stringify({
+      strings: { 'shared.raid.answer.n': { count: 'n', one: '{n} going', other: '{n} going' } },
+    });
+    expect(() => renderAddon(buildCatalog('{"strings":{}}', plural))).toThrow(/single words only/);
   });
 
   it('lets a server string carry a bare percent but never a printf verb', () => {

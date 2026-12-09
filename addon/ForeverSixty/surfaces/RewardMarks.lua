@@ -27,6 +27,7 @@ local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
+local Ledger = ns.Ledger or require("Ledger")
 local Prefs = ns.Prefs or require("Prefs")
 local Compat = ns.Compat or require("Compat")
 local Progress = ns.Progress or require("Progress")
@@ -342,8 +343,23 @@ local function paintText(text, color)
 	text:SetTextColor(Theme.rgb(Theme.HEX[color] or Theme.HEX.body))
 end
 
---- A small font string on a new overlay of `owner`, and the green arrow (hidden) on it. The text casts
---- the client's own 1 px shadow, as its gold text does wherever it sits on the quest frame.
+--- The chrome plate round a label's text (board 07): the chrome grain in the pewter plate rim,
+--- Theme.SIZES.labelPad outside the text, shown and hidden with it.
+local function plateFor(overlay, text)
+	local pad = Theme.SIZES.labelPad
+	local fill = Ledger.grain(overlay, "BACKGROUND", 0, "chrome")
+	fill:SetPoint("TOPLEFT", text, "TOPLEFT", -pad * 2, pad)
+	fill:SetPoint("BOTTOMRIGHT", text, "BOTTOMRIGHT", pad * 2, -pad)
+	return { fill = fill, rim = Ledger.rim(overlay, fill, "BORDER", "rimPlate") }
+end
+
+local function showPlate(plate, shown)
+	Theme.setShown({ plate.fill }, shown)
+	Ledger.showSlice(plate.rim, shown)
+end
+
+--- A small font string on a new overlay of `owner`, on its chrome plate, and the green arrow (hidden) on
+--- it. The text casts the client's own 1 px shadow.
 local function labelParts(owner)
 	local overlay = overlayFor(owner)
 	local text = Theme.fontString(overlay, "OVERLAY", "small")
@@ -355,7 +371,9 @@ local function labelParts(owner)
 	arrow:SetTexture(Theme.MEDIA.arrowInline)
 	arrow:SetSize(Theme.SIZES.mark, Theme.SIZES.mark)
 	arrow:Hide()
-	return { overlay = overlay, text = text, arrow = arrow }
+	local plate = plateFor(overlay, text)
+	showPlate(plate, false)
+	return { overlay = overlay, text = text, arrow = arrow, plate = plate }
 end
 
 --- A child region of a client frame by key or by its global name's suffix, or nil.
@@ -386,7 +404,7 @@ end
 local function place(drawn, icon, name)
 	drawn.text:ClearAllPoints()
 	if name ~= nil then
-		drawn.text:SetPoint("TOPLEFT", name, "BOTTOMLEFT", 0, -1)
+		drawn.text:SetPoint("TOPLEFT", name, "BOTTOMLEFT", Theme.SIZES.labelPad * 2, -Theme.SIZES.labelPad * 2)
 	else
 		local pad = Theme.SIZES.labelPad
 		drawn.text:SetPoint("BOTTOMRIGHT", drawn.overlay, "BOTTOMRIGHT", -pad * 2, pad * 2)
@@ -403,6 +421,7 @@ local function show(drawn, line)
 	if line == nil then
 		drawn.text:Hide()
 		drawn.arrow:Hide()
+		showPlate(drawn.plate, false)
 		return
 	end
 	if line.text ~= nil then
@@ -414,6 +433,7 @@ local function show(drawn, line)
 	else
 		drawn.text:Hide()
 	end
+	showPlate(drawn.plate, line.text ~= nil)
 	if line.arrow then
 		drawn.arrow:Show()
 	else
