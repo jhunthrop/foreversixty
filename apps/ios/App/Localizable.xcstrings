@@ -19164,6 +19164,18 @@
         }
       }
     },
+    "shared.raid.roleLate": {
+      "comment": "Arguments: 1 n (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld late"
+          }
+        }
+      }
+    },
     "shared.selector.refreshing": {
       "extractionState": "manual",
       "localizations": {

@@ -10,3 +10,5 @@ export const sharedRaidAnswerBench = 'Bench';
 export const sharedRaidAnswerMaybe = 'Maybe';
 /** Can't */
 export const sharedRaidAnswerCant = 'Can\'t';
+/** {n} late */
+export const sharedRaidRoleLate = '{n} late';

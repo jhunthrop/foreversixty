@@ -5,6 +5,8 @@
 // Rows whose source is not tracked yet are dropped here, never drawn with a stand-in (7.4).
 import { bisHref } from '../character-profile';
 import { counted } from '../plural';
+import { fillShared } from '../copy/shared';
+import { sharedRaidRoleLate } from '../copy/shared/raid.generated';
 import type { CellTone, MarkTone } from '../ui/cells';
 import type { GridRowModel } from '../ui/cells';
 import type { GuildRaidCounts, GuildRaidCoverRow, GuildRaidView } from './api';
@@ -245,7 +247,7 @@ export function compGridRows(counts: GuildRaidCounts, target: GuildCompTarget): 
     return {
       key: role,
       label: ROLE_LABEL[role],
-      sub: late > 0 ? `${late} late` : undefined,
+      sub: late > 0 ? fillShared(sharedRaidRoleLate, { n: late }) : undefined,
       cells: [
         { tone: 'none', text: String(want), label: `Needs ${want}` },
         { tone, text: String(have), label: `${have} in` },

@@ -1900,6 +1900,7 @@
     <string name="shared_raid_answer_bench">Bench</string>
     <string name="shared_raid_answer_maybe">Maybe</string>
     <string name="shared_raid_answer_cant">Can\'t</string>
+    <string name="shared_raid_roleLate" tools:ignore="PluralsCandidate">%1$d late</string>
     <string name="shared_nav_guides">Guides</string>
     <string name="shared_nav_tierList">Tier list</string>
     <string name="shared_nav_sim">Sim</string>
