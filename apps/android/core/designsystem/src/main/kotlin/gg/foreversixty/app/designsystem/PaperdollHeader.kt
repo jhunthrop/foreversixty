@@ -100,7 +100,8 @@ fun PaperdollHeader(
     lead: (@Composable () -> Unit)? = null,
     icon: @Composable (PaperdollListSlot.Item) -> Unit,
 ) {
-    Column(modifier.fillMaxWidth().panel()) {
+    // Board android-4: the gear summary is the page's lead plate, ornate.
+    Column(modifier.fillMaxWidth().panel(PanelFrame.Ornate).padding(ORNATE_INSET)) {
         Strip(title, figure, unit, portrait)
         // The line that names the list (the band, the faction, how much of it is worn), under the strip.
         if (lead != null) Box(Modifier.fillMaxWidth().padding(start = FsSpace.space3, end = FsSpace.space3, top = FsSpace.space3)) { lead() }
@@ -127,8 +128,7 @@ private fun Strip(title: String, figure: String?, unit: String, portrait: Painte
     Row(
         Modifier
             .fillMaxWidth()
-            .background(FsColor.navBar)
-            .drawBehind { drawLine(Color.Black, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx()) }
+            .drawBehind { drawLine(FsColor.ledgerRuleGilt, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx()) }
             .padding(horizontal = FsSpace.space3, vertical = FsSpace.space2),
         horizontalArrangement = Arrangement.spacedBy(STRIP_GAP),
         verticalAlignment = Alignment.CenterVertically,
@@ -138,16 +138,16 @@ private fun Strip(title: String, figure: String?, unit: String, portrait: Painte
             title,
             modifier = Modifier.weight(1f).semantics { heading() },
             style = FsType.sectionReading,
-            color = FsColor.cream,
+            color = FsColor.ledgerInk1,
         )
         if (figure != null) {
             Text(
                 buildAnnotatedString {
                     append(figure)
-                    withStyle(FsType.figureUnit.toSpanStyle().copy(color = FsColor.text)) { append(" $unit") }
+                    withStyle(FsType.figureUnit.toSpanStyle().copy(color = FsColor.ledgerInk1)) { append(" $unit") }
                 },
                 style = FsType.figureSm.copy(shadow = Shadow(Color.Black, Offset(0f, 1f), 2f)),
-                color = FsColor.strong,
+                color = FsColor.ledgerInk1,
                 maxLines = 1,
             )
         }
@@ -202,16 +202,16 @@ private fun Cell(
 private fun Sub(label: String, detail: String?, gain: Boolean) {
     val style = FsType.paperdollDetail
     if (detail == null) {
-        Text(label, style = style, color = FsColor.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, style = style, color = FsColor.ledgerInk2, maxLines = 1, overflow = TextOverflow.Ellipsis)
         return
     }
     // The separator joins its word and the detail in one node, so TalkBack never reads a lone `·` (N6).
     FlowRow(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "$label, $detail" }) {
-        Text("${label.replace(' ', NBSP)}$NBSP·$NBSP", style = style, color = FsColor.muted, maxLines = 1, softWrap = false)
+        Text("${label.replace(' ', NBSP)}$NBSP·$NBSP", style = style, color = FsColor.ledgerInk2, maxLines = 1, softWrap = false)
         Text(
             detail.replace(' ', NBSP),
             style = style.copy(fontWeight = if (gain) FontWeight.Bold else null),
-            color = if (gain) FsColor.gain else FsColor.muted,
+            color = if (gain) FsColor.gain else FsColor.ledgerInk2,
             maxLines = 1,
             softWrap = false,
         )
@@ -227,7 +227,7 @@ private fun Socket(item: PaperdollListSlot.Item?, covered: Boolean, selected: Bo
         ring
             .size(CELL_SIZE)
             .clip(shape)
-            .background(FsColor.bg)
+            .background(FsColor.ledgerSurfaceCanvas)
             .border(1.dp, FsColor.line, shape)
             .padding(ICON_INSET),
     ) {
@@ -242,7 +242,7 @@ private fun DrawScope.drawSelectedRing() {
     val stroke = SELECTED_RING.toPx()
     val outset = SELECTED_GAP.toPx() + stroke / 2
     drawRoundRect(
-        FsColor.cream,
+        FsColor.ledgerInk1,
         topLeft = Offset(-outset, -outset),
         size = Size(size.width + outset * 2, size.height + outset * 2),
         cornerRadius = CornerRadius(FsRadius.pill.toPx() + outset),
@@ -290,3 +290,6 @@ private val STRIP_GAP = 10.dp
 private val SELECTED_RING = 2.dp
 private val SELECTED_GAP = 3.dp
 private const val COVERED_ALPHA = 0.55f
+
+/** Inside the ornate rim and its rule. */
+private val ORNATE_INSET = 6.dp

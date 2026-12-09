@@ -13,7 +13,7 @@ fun classColor(className: String?): Color = when (className?.lowercase()) {
     "mage" -> FsColor.classMage
     "warlock" -> FsColor.classWarlock
     "druid" -> FsColor.classDruid
-    else -> FsColor.text
+    else -> FsColor.ledgerInk1
 }
 
 /**
@@ -25,7 +25,7 @@ object GameColors {
 
     // The surfaces the tokens name by another role, in round 5's palette (lane M0).
     /** A picker sheet's ground: the panel brown-black. */
-    val sheet = FsColor.raised
+    val sheet = FsColor.ledgerSurfacePanel
 
     /** The tooltip's inner panel (the client's navy), and the 1 dp line around it and around a spec icon (their rule). */
     val tooltipPanel = FsColor.tooltip
@@ -33,13 +33,13 @@ object GameColors {
 
     /** A chip or secondary control's 4.5% white fill, and the pressed 10% gold wash. */
     val controlFill = Color.White.copy(alpha = 0.045f)
-    val pressedWash = FsColor.gold.copy(alpha = 0.10f)
+    val pressedWash = FsColor.ledgerMetalGilt.copy(alpha = 0.10f)
 
     /** The viewer's own row (a roster's own line): gold at 5%. */
-    val rowWash = FsColor.gold.copy(alpha = 0.05f)
+    val rowWash = FsColor.ledgerMetalGilt.copy(alpha = 0.05f)
 
     /** The offline strip's ground: the deepest brown-black well. */
-    val offlineGround = FsColor.bg
+    val offlineGround = FsColor.ledgerSurfaceCanvas
 
     /** A parse percentile's colour (`--color-parse-*`). */
     fun parse(percentile: Int): Color = when {
