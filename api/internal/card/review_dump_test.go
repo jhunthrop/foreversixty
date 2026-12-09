@@ -35,7 +35,10 @@ func TestDumpReviewCards(t *testing.T) {
 			return RenderReport(ReportInput{Title: "Olympus XXVII Thursday Molten Core", Zone: "Molten Core", Bosses: mc,
 				DurationMS: int64((2*time.Hour + 5*time.Minute) / time.Millisecond), Deaths: 38})
 		},
-		"card-fallback": func() ([]byte, error) { return Fallback(), nil },
+		"card-fallback":        func() ([]byte, error) { return Fallback(), nil },
+		"raid-header-horde":    func() ([]byte, error) { return RenderRaidHeader(raidHeaderSample("horde")) },
+		"raid-header-alliance": func() ([]byte, error) { return RenderRaidHeader(raidHeaderSample("alliance")) },
+		"guild-card":           func() ([]byte, error) { return RenderGuild(guildSample()) },
 	}
 	for name, draw := range cards {
 		png, err := draw()

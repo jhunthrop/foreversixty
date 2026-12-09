@@ -30,10 +30,10 @@ type ItemFacts struct {
 // lineJoin joins the parts of an item embed's lines.
 const lineJoin = " · "
 
-// The stripes besides class and quality: the teal accent on a normal answer (round 5,
-// color.forever.accent) and the kill green on a done raid and its report.
+// The stripes besides class and quality: the ledger's gilt on a normal answer
+// (color.ledger.metalGilt) and the kill green on a done raid and its report.
 var (
-	accentColor = brand.RGB(brand.ColorForeverAccent)
+	accentColor = brand.RGB(brand.ColorLedgerMetalGilt)
 	doneGreen   = brand.RGB(brand.ColorOutcomeKill)
 )
 

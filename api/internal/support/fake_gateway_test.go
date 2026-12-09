@@ -145,6 +145,13 @@ func (f *fakeRoles) GrantGuildRole(_ context.Context, guildID, userID int64, rol
 	return "granted", nil
 }
 
+func (f *fakeRoles) SetGuildRoleIcon(_ context.Context, guildID int64, roleID string) (string, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.calls = append(f.calls, fmt.Sprintf("icon %d %s", guildID, roleID))
+	return "granted", nil
+}
+
 func (f *fakeRoles) RemoveGuildRole(_ context.Context, guildID, userID int64, roleID string) (string, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()

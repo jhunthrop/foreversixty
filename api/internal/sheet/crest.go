@@ -38,10 +38,28 @@ func CrestURL(apiBase, classSlug string) string {
 	return strings.TrimRight(apiBase, "/") + CrestPath + classSlug + ".png"
 }
 
-var crestMasks = sync.OnceValues(func() (*image.Alpha, *image.Alpha) {
-	return brand.RingMask(CrestSide, CrestSide, CrestSide/2, crestRing),
-		brand.RoundRectMask(crestDisc, crestDisc, crestDisc/2)
-})
+// Ring is a ringed disc's measure: its side, the ring's width and the ring's opacity.
+type Ring struct {
+	Side, Width int
+	Alpha       float64
+}
+
+// crestRingSpec is the crest thumbnail's ring.
+var crestRingSpec = Ring{Side: CrestSide, Width: crestRing, Alpha: crestRingAlpha}
+
+// EmojiRing is the roster emoji's ring (dark ledger d1): Discord draws an emoji at 20 to 22 px,
+// so the ring is 8 of 128 px (about 1.4 px on screen) at full strength, where the crest
+// thumbnail's 55 % hairline would vanish.
+var EmojiRing = Ring{Side: 128, Width: 8, Alpha: 1}
+
+var crestMasks = sync.OnceValues(func() (*image.Alpha, *image.Alpha) { return ringMasks(crestRingSpec) })
+
+// ringMasks are r's ring and its inner disc.
+func ringMasks(r Ring) (*image.Alpha, *image.Alpha) {
+	disc := r.Side - 2*r.Width
+	return brand.RingMask(r.Side, r.Side, float64(r.Side)/2, float64(r.Width)),
+		brand.RoundRectMask(disc, disc, float64(disc)/2)
+}
 
 // CrestPNG draws classSlug's ringed crest, or the LX seal in a muted ring for any other slug.
 func CrestPNG(classSlug string) ([]byte, error) {
@@ -55,24 +73,37 @@ func CrestPNG(classSlug string) ([]byte, error) {
 // CrestImage is the ringed crest as an image, for a card that composes it onto its own canvas:
 // the only class image any Go surface draws (the bare art stays inside this package).
 func CrestImage(classSlug string) (*image.NRGBA, error) {
-	ring, known := ClassColor(classSlug)
+	_, known := ClassColor(classSlug)
 	art, err := crestArt(classSlug, known)
 	if err != nil {
 		return nil, err
 	}
+	ringMask, discMask := crestMasks()
+	return ringed(art, classSlug, crestRingSpec, ringMask, discMask), nil
+}
+
+// Ringed is art clipped to a disc inside r's ring in classSlug's colour, the disc's ground
+// tinted by the class; a slug that is not a class takes the muted ring and an untinted disc.
+func Ringed(art image.Image, classSlug string, r Ring) *image.NRGBA {
+	ringMask, discMask := ringMasks(r)
+	return ringed(art, classSlug, r, ringMask, discMask)
+}
+
+func ringed(art image.Image, classSlug string, r Ring, ringMask, discMask *image.Alpha) *image.NRGBA {
+	ring, known := ClassColor(classSlug)
 	disc := colorEmptyFill
 	if known {
 		disc = brand.Over(colorEmptyFill, ring, crestTint)
 	} else {
 		ring = opaque(brand.ColorBaseMuted)
 	}
-	ringMask, discMask := crestMasks()
-	img := image.NewNRGBA(image.Rect(0, 0, CrestSide, CrestSide))
-	brand.FillMask(img, image.Point{}, ringMask, withAlpha(ring, crestRingAlpha))
-	p := image.Pt(crestRing, crestRing)
+	img := image.NewNRGBA(image.Rect(0, 0, r.Side, r.Side))
+	brand.FillMask(img, image.Point{}, ringMask, withAlpha(ring, r.Alpha))
+	p := image.Pt(r.Width, r.Width)
+	side := r.Side - 2*r.Width
 	brand.FillMask(img, p, discMask, disc)
-	brand.PlaceImage(img, p, crestDisc, crestDisc, art, discMask)
-	return img, nil
+	brand.PlaceImage(img, p, side, side, art, discMask)
+	return img
 }
 
 func crestArt(classSlug string, known bool) (image.Image, error) {

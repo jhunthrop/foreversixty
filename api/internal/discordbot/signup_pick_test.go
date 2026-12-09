@@ -64,7 +64,7 @@ func TestSignupByPick(t *testing.T) {
 	}
 	w.exec(t, `update guild_characters set raid_spec = $1 where character_key = 'us/normal/vela-thornbrook'`, pressSpec)
 	in := w.signupAs(t, "d-new", opt(optStatus, "in"), opt(optCharacter, directory.PickValue(101)))
-	if strings.HasPrefix(in.Message.Content, lead) || !strings.Contains(in.Message.Content, "Vela Thornbrook is In") {
+	if strings.HasPrefix(in.Message.Content, lead) || !strings.Contains(in.Message.Content, "Vela Thornbrook is going") {
 		t.Fatalf("second pick reply = %q, want the In outcome alone", in.Message.Content)
 	}
 	var only bool
@@ -79,7 +79,7 @@ func TestSignupByPick(t *testing.T) {
 	wantReply(t, taken, fill(pickCopy.Taken, "{Name}", "Vela Thornbrook"), false)
 	// The picked character is the account's now: a press on the post signs it up with no pick.
 	out := w.pressAs(t, "d-new", w.raidID, "out")
-	if !strings.Contains(out.Message.Content, "Vela Thornbrook is Out") {
+	if !strings.Contains(out.Message.Content, "Vela Thornbrook can't make") {
 		t.Fatalf("press = %q", out.Message.Content)
 	}
 }

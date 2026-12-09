@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/jhunthrop/foreversixty/api/internal/brand"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 )
 
@@ -21,6 +22,28 @@ func (s *Service) GrantGuildRole(ctx context.Context, guildID, userID int64, rol
 // GrantGuildRole's, OutcomeRemoved when it was taken.
 func (s *Service) RemoveGuildRole(ctx context.Context, guildID, userID int64, roleID string) (string, error) {
 	return s.changeGuildRole(ctx, guildID, userID, roleID, s.d.REST.RemoveMemberRole, guilds.OutcomeRemoved)
+}
+
+// SetGuildRoleIcon gives roleID, in the guild's own Discord server, the Supporter seal as its
+// icon (dark ledger d5: the level II wax seal at 64 px). The outcomes are GrantGuildRole's
+// install and refusal words, OutcomeGranted when it is set; a server under boost level 2 has no
+// role icons and answers a refusal.
+func (s *Service) SetGuildRoleIcon(ctx context.Context, guildID int64, roleID string) (string, error) {
+	in, found, err := s.d.Store.InstallFor(ctx, guildID)
+	if err != nil {
+		return "", err
+	}
+	if !found || in.RemovedInDiscord {
+		return guilds.OutcomeNoBot, nil
+	}
+	icon, err := brand.SupporterRoleIcon()
+	if err != nil {
+		return "", err
+	}
+	if err := s.d.REST.SetRoleIcon(ctx, in.ServerID, roleID, icon); err != nil {
+		return refusedOr(err)
+	}
+	return guilds.OutcomeGranted, nil
 }
 
 // changeGuildRole finds the guild's server and the account's Discord user and makes one role call.

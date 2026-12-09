@@ -233,7 +233,7 @@ Changes to `Commands()`; the commands hash changes, so every scope registers aga
 | Command | Option | Was | Becomes |
 |---|---|---|---|
 | `/char` | `name` | required | optional; description `A character name. Yours if left out.` |
-| `/signup` | `status` | required | optional; description `In, Late, Bench or Out. Leave out to pick on a card.` |
+| `/signup` | `status` | required | optional; description `Going, Late, Bench, Maybe or Can't. Leave out to pick on a card.` |
 | `/bis` | `class` | `The class. Yours if left out.` | `The class. Leave out to pick it.` |
 | `/bis` | `spec` | `The spec. Yours if left out.` | `The spec. Leave out to pick it.` |
 | `/readiness` | `raid` | absent | optional, autocomplete; description `Which raid. The next one if left out.` (the existing `raid` string) |
@@ -331,7 +331,7 @@ Site strings join `raidCopy.form` (beside `postToDiscord`); Discord strings join
 | `roster.ranged` | `Ranged · {n}` |
 | `roster.late` | `Late · {n}` |
 | `roster.bench` | `Bench · {n}` |
-| `roster.out` | `Out · {n}` |
+| `roster.out` | `Can't · {n}` |
 | `roster.continued` | U+200B (a continuation field's name) |
 | `roster.empty` | `None yet` |
 | `roster.line` | `{emoji} {Name}`; no spec `{Name} · {Class}`; no class `{Name}` |
@@ -381,7 +381,7 @@ The post embed's fields, in order. "Inline" fields sit three to a row on the des
 4. The four groups, inline, in this order: `Tanks · {n}`, `Healers · {n}`, `Melee · {n}`, `Ranged · {n}`. They count and list In rows only. All four are drawn as soon as one person is In or Late; a group with nobody reads `None yet`, so a missing role is the first thing a raid leader sees (`post-partial`: `Healers · 0`).
 5. `Late · {n}`, inline, only when someone is Late: lines as in a group.
 6. `Bench · {n}`, inline, only when someone is on the Bench: lines as in a group.
-7. `Out · {n}`, full width, only when someone is Out: names only, A to Z, joined `, `.
+7. `Can't · {n}`, full width, only when someone answered Can't: names only, A to Z, joined `, `.
 
 With nobody In or Late, fields 4 to 6 are absent and `Signed up` reads `None yet` (`post-scheduled`). Field 7 still shows any Out.
 

@@ -118,7 +118,7 @@ func (s *Service) reportMessage(ctx context.Context, guildID int64, viewer *int6
 		}
 		link = s.d.PublicBaseURL + guilds.RaidPagePath(path, ans.Raid.ID) + reportAnchor
 	}
-	embeds := []notify.Embed{reportHead(ans, link, s.now())}
+	embeds := []notify.Embed{reportHead(ans, link, s.zoneTile(ans.Raid.ZoneIcon), s.now())}
 	if ans.Member {
 		embeds = append(embeds, s.lootEmbeds(ans.Report, link)...)
 	}
@@ -140,13 +140,20 @@ func raidTitle(title string, startsAt time.Time, zone *string, now time.Time) st
 	return memberText(title) + lineJoin + textfmt.WeekdayDayMonth(startsAt, loc, now)
 }
 
-// reportHead is the report's main embed: the night line and kill order, and for a member the
-// Loot count, with the officer rows before it for an officer.
-func reportHead(ans guilds.ReportAnswer, link string, now time.Time) notify.Embed {
+// zoneTile is a zone icon's framed tile in the active build (dark ledger d2), the report
+// embeds' thumbnail; empty for a zone with no icon of its own.
+func (s *Service) zoneTile(icon string) string {
+	build, _ := s.d.Guilds.ActiveBuild()
+	return sheet.ZoneTileURL(s.d.APIBaseURL, build, icon)
+}
+
+// reportHead is the report's main embed: the zone's framed tile, the night line and kill order,
+// and for a member the Loot count, with the officer rows before it for an officer.
+func reportHead(ans guilds.ReportAnswer, link, tile string, now time.Time) notify.Embed {
 	v := ans.Raid
 	e := notify.Embed{
 		Title: officerCopy.ReportPrefix + raidTitle(v.Title, v.StartsAt, v.GuildTimezone, now), URL: link, Color: doneGreen,
-		Description: nightLine(*v.Night),
+		Description: nightLine(*v.Night), Thumbnail: tile,
 	}
 	if kills := boundedLines(killLines(ans.Report.KillOrder)); kills != "" {
 		e.Fields = append(e.Fields, notify.EmbedField{Name: officerCopy.KillOrder, Value: kills})

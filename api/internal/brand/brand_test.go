@@ -1,6 +1,7 @@
 package brand
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"flag"
 	"image"
@@ -47,7 +48,7 @@ func TestEveryFaceParses(t *testing.T) {
 }
 
 func TestArtDecodes(t *testing.T) {
-	for _, get := range []func() (image.Image, error){Seal, groundImage, bandImage} {
+	for _, get := range []func() (image.Image, error){Seal, leatherImage, CaveArt} {
 		img, err := get()
 		if err != nil {
 			t.Fatal(err)
@@ -58,30 +59,33 @@ func TestArtDecodes(t *testing.T) {
 	}
 }
 
-func TestCornerMirrors(t *testing.T) {
-	const side = 64
-	tl, err := CornerMask(side, TopLeft)
-	if err != nil {
-		t.Fatal(err)
-	}
-	br, err := CornerMask(side, BottomRight)
-	if err != nil {
-		t.Fatal(err)
-	}
-	ink := 0
-	for y := range side {
-		for x := range side {
-			a, b := tl.AlphaAt(x, y).A, br.AlphaAt(side-1-x, side-1-y).A
-			if diff := int(a) - int(b); diff > 24 || diff < -24 {
-				t.Fatalf("(%d,%d): top left %d, bottom right mirrored %d", x, y, a, b)
-			}
-			if a > 128 {
-				ink++
-			}
+// The gilt corner comes at each rasterised size, and between them scaled from the larger.
+func TestGiltCornerSizes(t *testing.T) {
+	for _, side := range []int{88, 144, 100} {
+		img, err := cornerImage(side)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if img.Bounds().Dx() != side || img.Bounds().Dy() != side {
+			t.Fatalf("%d px corner is %v", side, img.Bounds())
 		}
 	}
-	if share := float64(ink) / side / side; share < 0.02 || share > 0.6 {
-		t.Fatalf("the ornament inks %.0f%% of its square", share*100)
+	if _, err := cornerImage(400); err == nil {
+		t.Fatal("a corner larger than any raster was drawn")
+	}
+}
+
+// The tear's two shapes parse, and the leather sheet covers the strip's top edge.
+func TestTearMasks(t *testing.T) {
+	rim, sheet, err := tearMasks(2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rim.Bounds() != sheet.Bounds() || rim.Bounds().Dx() != 4096 || rim.Bounds().Dy() != 48 {
+		t.Fatalf("strip %v %v", rim.Bounds(), sheet.Bounds())
+	}
+	if sheet.AlphaAt(100, 0).A != 255 || sheet.AlphaAt(100, 47).A != 0 {
+		t.Fatal("the sheet does not run from the strip's top to a ragged foot")
 	}
 }
 
@@ -92,34 +96,53 @@ func TestParsePolygonsRejectsCurves(t *testing.T) {
 }
 
 func TestRGB(t *testing.T) {
-	if got := RGB(ColorForeverAccent); got != 0x0093b2 {
-		t.Fatalf("accent %06x", got)
+	if got := RGB(ColorLedgerMetalGilt); got != 0xd8b25a {
+		t.Fatalf("gilt %06x", got)
 	}
 }
 
-func TestPreviewPanel(t *testing.T) {
+func TestPreviewLedger(t *testing.T) {
 	if *preview == "" {
 		t.Skip("no -preview directory")
 	}
 	img := image.NewRGBA(image.Rect(0, 0, 1200, 800))
-	if err := Ground(img, img.Bounds()); err != nil {
+	Canvas(img, img.Bounds())
+	if err := Chrome(img, image.Rect(0, 0, 1200, 140), 2); err != nil {
 		t.Fatal(err)
 	}
-	if err := Band(img, image.Rect(0, 0, 1200, 140)); err != nil {
+	if err := Plate(img, image.Rect(40, 200, 1160, 760), 2, 44); err != nil {
 		t.Fatal(err)
 	}
-	if err := Panel(img, image.Rect(40, 200, 560, 760), 2, PanelStyle{Ornate: true}); err != nil {
-		t.Fatal(err)
-	}
-	if err := Panel(img, image.Rect(640, 200, 1160, 760), 2, PanelStyle{Framed: true}); err != nil {
-		t.Fatal(err)
-	}
-	f, err := os.Create(filepath.Join(*preview, "brand-panel.png"))
+	f, err := os.Create(filepath.Join(*preview, "brand-ledger.png"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer f.Close()
 	if err := png.Encode(f, img); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSupporterRoleIconIsTheSealAt64(t *testing.T) {
+	raw, err := SupporterRoleIcon()
+	if err != nil {
+		t.Fatal(err)
+	}
+	img, err := png.Decode(bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b := img.Bounds(); b.Dx() != RoleIconPx || b.Dy() != RoleIconPx {
+		t.Fatalf("role icon is %v, want %d square", b, RoleIconPx)
+	}
+	if _, _, _, a := img.At(0, 0).RGBA(); a != 0 {
+		t.Errorf("corner alpha %d, want transparent", a)
+	}
+	r, g, _, a := img.At(RoleIconPx/2, RoleIconPx/2).RGBA()
+	if a == 0 || r <= g {
+		t.Errorf("centre is not red wax: r %d g %d a %d", r, g, a)
+	}
+	if len(raw) > 256<<10 {
+		t.Errorf("role icon is %d bytes, Discord caps it at 256 KiB", len(raw))
 	}
 }

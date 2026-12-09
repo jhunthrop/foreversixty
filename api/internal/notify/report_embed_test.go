@@ -5,8 +5,6 @@ import (
 	"strings"
 	"testing"
 	"time"
-
-	"github.com/jhunthrop/foreversixty/api/internal/spectable"
 )
 
 const coachSpecPath = "../../../design/specs/2026-10-28-log-coach.md"
@@ -88,16 +86,24 @@ func TestReportReadyEmbedEdges(t *testing.T) {
 	}
 }
 
-func TestReportReadyEmbed_CoachSentenceNamesNobody(t *testing.T) {
+func TestReportReadyEmbedFramesTheZone(t *testing.T) {
 	in := onyxiaReport()
-	in.CoachReady = true
-	want := spectable.Collapse(spectable.Cell(t, coachSpecPath, "### 8.3 Discord", "raidNight")[0])
-	if got := ReportReadyEmbed(in, fixedFinish).Description; got != want {
-		t.Fatalf("description = %q, want %q", got, want)
+	if e := ReportReadyEmbed(in, fixedFinish); e.Thumbnail != "" {
+		t.Fatalf("no tile, thumbnail %q", e.Thumbnail)
+	}
+	in.ZoneTileURL = "https://api.foreversixty.gg/v1/discord/tiles/zone/1.60.1.71309/inv_misc_head_dragon_black.png"
+	if e := ReportReadyEmbed(in, fixedFinish); e.Thumbnail != in.ZoneTileURL {
+		t.Fatalf("thumbnail %q", e.Thumbnail)
+	}
+	in.ZoneTileURL = "/v1/discord/tiles/zone/x.png" // Discord answers 400 to a relative URL
+	if e := ReportReadyEmbed(in, fixedFinish); e.Thumbnail != "" {
+		t.Fatalf("relative tile, thumbnail %q", e.Thumbnail)
 	}
 }
 
-func TestReportReadyEmbed_NoSentenceWithoutCoachReady(t *testing.T) {
+// The post carries no description: the fields are the night (the coach sentence was cut
+// 2026-12-09, dark ledger round 2).
+func TestReportReadyEmbedHasNoDescription(t *testing.T) {
 	if got := ReportReadyEmbed(onyxiaReport(), fixedFinish).Description; got != "" {
 		t.Fatal(got)
 	}

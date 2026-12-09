@@ -125,9 +125,7 @@ func (s *Service) raidPost(ctx context.Context, g Guild, v RaidView) notify.Raid
 	if crest := CrestURL(s.Store.APIBaseURL, g.ID, g.CrestKey); crest != nil {
 		in.CrestURL = *crest
 	}
-	if header := supportPerksOf(s.Store.APIBaseURL, g).HeaderURL; header != nil {
-		in.HeaderURL = *header
-	}
+	in.HeaderURL = s.raidHeaderURLFor(ctx, g, v.ID, in.Timezone)
 	if v.Size != nil {
 		in.Size, in.SizeKnown = *v.Size, true
 	}

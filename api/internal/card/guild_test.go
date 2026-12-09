@@ -17,8 +17,14 @@ var updateGolden = flag.Bool("update-golden", false, "rewrite the guild preview 
 const goldenTolerance = 1.5
 
 func guildSample() GuildInput {
-	return GuildInput{Name: "Censored", Where: "US Normal", Progression: "4/10 bosses down, First tier",
-		Recruiting: "Recruiting Holy Priest, Fury Warrior", Level: 2}
+	return GuildInput{Name: "OLYMPUS XXVII", Faction: "horde", Where: "US PvP", Members: "38 members",
+		Loot: "Loot council", RaidDays: [7]bool{true, false, false, true, false, true, false},
+		DayLetters: [7]string{"M", "T", "W", "T", "F", "S", "S"}, Hours: "Mon, Thu, Sat · 7 to 10 pm CST",
+		ProgressLabel: "Progression", Progress: "Onyxia's Lair", ProgressCount: "1/1",
+		RecruitingLabel: "Recruiting", Recruiting: []string{"priest", "hunter", "mage"},
+		NextRaidLabel: "Next raid", NextRaid: "Sat 19 Dec, 7 pm", Level: 3, Supported: "Supported by 12 members",
+		LastLabel: "Last raid", LastWhere: "Onyxia's Lair, Mon 14 Dec", LastKills: "1 kill",
+		LastRest: []string{"2 wipes", "38 raiders"}}
 }
 
 func TestRenderGuildIs1200x630(t *testing.T) {
@@ -54,7 +60,7 @@ func TestRenderGuildMatchesGolden(t *testing.T) {
 	}
 }
 
-// The name is drawn: another name changes the pixels of the title line and nothing at the top.
+// The name is drawn: another name changes the pixels of the title line and nothing in the columns.
 func TestRenderGuildDrawsTheName(t *testing.T) {
 	a, err := RenderGuild(guildSample())
 	if err != nil {
@@ -67,12 +73,12 @@ func TestRenderGuildDrawsTheName(t *testing.T) {
 		t.Fatal(err)
 	}
 	ia, ib := decodeImage(t, a), decodeImage(t, b)
-	title := image.Rect(marginX+guildMarkPx, 300, Width-marginX, 420)
+	title := image.Rect(guildPlateInset+guildPadX, 70, 900, 150)
 	if meanDiffIn(ia, ib, title) == 0 {
 		t.Fatal("a different name drew the same title line")
 	}
-	if meanDiffIn(ia, ib, image.Rect(0, 0, Width, 160)) != 0 {
-		t.Fatal("the name changed the top of the card")
+	if meanDiffIn(ia, ib, image.Rect(0, 420, Width, Height)) != 0 {
+		t.Fatal("the name changed the card's columns")
 	}
 }
 

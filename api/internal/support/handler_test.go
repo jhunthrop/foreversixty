@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -183,5 +184,9 @@ func TestDiscordRoleIsForOfficers(t *testing.T) {
 	}
 	if w := h.call("PUT", path, officer, map[string]any{"role_id": "123456789012345678"}); w.Code != http.StatusOK {
 		t.Fatalf("officer = %d %s", w.Code, w.Body)
+	}
+	// Setting the role gives it the Supporter seal as its icon.
+	if want := fmt.Sprintf("icon %d 123456789012345678", g); !slices.Contains(h.roles.calls, want) {
+		t.Fatalf("calls = %v, want %q", h.roles.calls, want)
 	}
 }

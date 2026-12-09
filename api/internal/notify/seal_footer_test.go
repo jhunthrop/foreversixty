@@ -4,7 +4,7 @@ import "testing"
 
 // Every footer carries the seal; an embed with no footer, or its own icon, is left as it is.
 func TestWithSealFooter(t *testing.T) {
-	const seal = "https://foreversixty.gg/seal-400.png"
+	const seal = "https://foreversixty.gg/art/book/seal-400.png"
 	if got := WithSealFooter(Embed{Footer: "Forever Sixty"}, seal); got.FooterIcon != seal {
 		t.Fatalf("footer icon %q", got.FooterIcon)
 	}

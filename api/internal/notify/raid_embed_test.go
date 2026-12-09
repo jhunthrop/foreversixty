@@ -19,10 +19,10 @@ func onyxiaThursday() RaidPosted {
 }
 
 const (
-	wireHead   = `{"username":"Forever Sixty","avatar_url":"https://foreversixty.gg/seal-400.png","embeds":[`
+	wireHead   = `{"username":"Forever Sixty","avatar_url":"https://foreversixty.gg/art/book/seal-400.png","embeds":[`
 	wireTail   = `],"allowed_mentions":{"parse":[]}}`
 	raidLink   = `"url":"https://foreversixty.gg/guild/us/normal/olympus-xxvii/raids/7",`
-	raidFoot   = `"footer":{"text":"Olympus XXVII · Forever Sixty","icon_url":"https://foreversixty.gg/seal-400.png"},"thumbnail":{"url":"https://api.foreversixty.gg/v1/guilds/7/crest.webp?v=abc"},"timestamp":"2026-10-25T18:30:00Z",`
+	raidFoot   = `"footer":{"text":"Olympus XXVII · Forever Sixty","icon_url":"https://foreversixty.gg/art/book/seal-400.png"},"author":{"name":"Olympus XXVII","icon_url":"https://api.foreversixty.gg/v1/guilds/7/crest.webp?v=abc"},"timestamp":"2026-10-25T18:30:00Z",`
 	raidWhen   = `{"name":"When","value":"\u003ct:1796954400:t\u003e (\u003ct:1796954400:R\u003e)","inline":true}`
 	raidSigned = `{"name":"Signed up","value":"**23 of 40**","inline":true}`
 )
@@ -40,7 +40,7 @@ func TestRaidEmbedsMatchTheCopyTable(t *testing.T) {
 			RaidPostedEmbed(onyxiaThursday(), fixedFinish),
 			`{"title":"Onyxia's Lair · Thu 10 Dec","description":"Sign up on Forever Sixty.",` + raidLink +
 				`"fields":[` + raidWhen + `,` + raidSigned + `],` +
-				raidFoot + `"color":37810}`,
+				raidFoot + `"color":14201434}`,
 		},
 		"moved": {
 			RaidChangedEmbed(moved, fixedFinish),
@@ -48,7 +48,7 @@ func TestRaidEmbedsMatchTheCopyTable(t *testing.T) {
 				raidLink + `"fields":[{"name":"When","value":"\u003ct:1797040800:t\u003e (\u003ct:1797040800:R\u003e)","inline":true},` +
 				`{"name":"Was","value":"Thu 10 Dec, 8 pm CST","inline":true},` +
 				`` + raidSigned + `],` +
-				raidFoot + `"color":37810}`,
+				raidFoot + `"color":14201434}`,
 		},
 		"cancelled": {
 			RaidChangedEmbed(cancelled, fixedFinish),
@@ -82,7 +82,10 @@ func TestRaidPostedEdges(t *testing.T) {
 		t.Fatalf("fields = %+v", e.Fields)
 	}
 	if e.Thumbnail != "" {
-		t.Fatalf("relative crest posted as thumbnail %q", e.Thumbnail)
+		t.Fatalf("raid post has a thumbnail %q", e.Thumbnail)
+	}
+	if e.Author != "Olympus_XXVII" || e.AuthorIcon != "" {
+		t.Fatalf("author = %q, icon %q (a relative crest must not post)", e.Author, e.AuthorIcon)
 	}
 	if e.Footer != "Olympus_XXVII · Forever Sixty" {
 		t.Fatalf("footer = %q", e.Footer)
@@ -97,16 +100,24 @@ func TestRaidPostedEdges(t *testing.T) {
 	}
 }
 
-func TestRaidPostCarriesTheHeaderImageOnlyWhenGiven(t *testing.T) {
+func TestRaidPostCarriesTheHeaderImageWhileTheRaidIsAhead(t *testing.T) {
 	in := onyxiaThursday()
 	if e := RaidPostedEmbed(in, fixedFinish); e.Image != "" {
-		t.Fatalf("unsupported guild's post carries image %q", e.Image)
+		t.Fatalf("a post without a header URL carries image %q", e.Image)
 	}
-	in.HeaderURL = "https://api.forever.test/v1/guilds/7/header.webp?v=abc"
+	in.HeaderURL = "https://api.forever.test/v1/guilds/7/raids/9/header.png?v=abc"
 	if e := RaidPostedEmbed(in, fixedFinish); e.Image != in.HeaderURL {
-		t.Fatalf("supported guild's post image = %q, want %q", e.Image, in.HeaderURL)
+		t.Fatalf("post image = %q, want %q", e.Image, in.HeaderURL)
 	}
 	if !strings.Contains(wireOf(t, RaidPostedEmbed(in, fixedFinish)), `"image":{"url":"`+in.HeaderURL+`"}`) {
 		t.Fatal("the wire embed has no image")
+	}
+	for _, state := range []RaidPostState{PostCancelled, PostDone} {
+		if e := RaidPostEmbed(RaidPost{RaidPosted: in, State: state}, fixedFinish); e.Image != "" {
+			t.Fatalf("state %v carries the header %q", state, e.Image)
+		}
+	}
+	if e := ReportReadyEmbed(ReportReady{RaidPosted: in}, fixedFinish); e.Image != "" {
+		t.Fatalf("the report carries the header %q", e.Image)
 	}
 }

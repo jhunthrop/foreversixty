@@ -21,7 +21,7 @@ const (
 	reportPathPrefix   = "/reports/"
 	// sealPath is the raster Forever Sixty seal the web serves; Discord
 	// does not draw SVG avatars.
-	sealPath = brand.SealPath
+	sealPath = brand.BookSealPath
 
 	// Discord's limits: 256 for a title, 1024 for a field value.
 	maxTitleRunes = 256
@@ -32,8 +32,8 @@ const (
 	maxReportTitle    = 200
 )
 
-// embedColor is every normal post's stripe: the teal accent (round 5, color.forever.accent).
-var embedColor = brand.RGB(brand.ColorForeverAccent)
+// embedColor is every normal post's stripe: the dark ledger's gilt (color.ledger.metalGilt).
+var embedColor = brand.RGB(brand.ColorLedgerMetalGilt)
 
 // embedCopy is the words of every message the channel receives (spec 6.2).
 var embedCopy = struct {

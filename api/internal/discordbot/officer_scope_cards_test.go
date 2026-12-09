@@ -46,7 +46,7 @@ func TestReadinessSelect(t *testing.T) {
 	rep := w.attendanceCard(t, rdyPickID, "4")
 	assertCardLimits(t, rep.Message)
 	if !rep.Update || !strings.Contains(rep.Message.Embeds[0].Title, "Molten Core") ||
-		!strings.Contains(rep.Message.Embeds[0].Description, "11 signed") {
+		!strings.Contains(rep.Message.Embeds[0].Description, "11 going") {
 		t.Fatalf("pick = %+v", rep)
 	}
 	if o := rep.Message.Components[1][0].Options; o[0].Default || !o[1].Default {

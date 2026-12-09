@@ -66,7 +66,7 @@ var shell = template.Must(template.New("mail").Funcs(template.FuncMap{
 
 func renderHTML(l Letter, now time.Time) (string, error) {
 	view := shellView{
-		Letter: l, S: style, SiteURL: brand.SiteOrigin, SealURL: brand.SiteOrigin + brand.SealPath,
+		Letter: l, S: style, SiteURL: brand.SiteOrigin, SealURL: brand.SiteOrigin + brand.BookSealPath,
 		Wordmark: copygen.AppName, Fallback: copygen.MailLinkFallback, Footer: footerOf(now),
 	}
 	var b bytes.Buffer

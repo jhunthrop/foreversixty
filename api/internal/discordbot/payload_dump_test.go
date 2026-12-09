@@ -170,14 +170,16 @@ func dumpOfficerFrames(d frameDumper) {
 	last.Report.Loot = onyxiaLoot()
 	older := onyxiaReport(false, false)
 	older.Report.Loot = onyxiaLoot()
-	// The week before: the same raid, so its kill order and its loot are Onyxia's.
+	// Opening night, the day before: the same raid, so its kill order and its loot are Onyxia's.
 	older.Raid.ID = 6
+	older.Raid.StartsAt = last.Raid.StartsAt.Add(-24 * time.Hour)
+	w.og.zone = "America/Chicago"
 	w.og.items = onyxiaLootLevels()
 	w.og.report = last
 	w.og.reports = map[int64]*guilds.ReportAnswer{7: last, 6: older}
 	w.og.done = []guilds.Raid{
 		{ID: 7, Title: last.Raid.Title, StartsAt: last.Raid.StartsAt},
-		{ID: 6, Title: "Onyxia's Lair", StartsAt: last.Raid.StartsAt.Add(-7 * 24 * time.Hour)},
+		{ID: 6, Title: "Onyxia's Lair", StartsAt: older.Raid.StartsAt},
 	}
 	d.reply("attendance-select", "/attendance, an officer: the lowest-attendance select", w.run(t, pressDiscord, "attendance"))
 	d.reply("attendance-modal", "Type a name: the name field", w.attendanceCard(t, attAskID))
@@ -262,12 +264,10 @@ func onyxiaLoot() []guilds.ReportLootBoss {
 	award := func(id int, name, icon, winner string) guilds.ReportLootAward {
 		return guilds.ReportLootAward{ItemID: id, ItemName: name, Quality: 4, Icon: icon, Name: winner}
 	}
+	// One Onyxia kill: two tier 2 helms and two more, as she drops them.
 	return []guilds.ReportLootBoss{{Boss: "Onyxia", Awards: []guilds.ReportLootAward{
 		award(17068, "Deathbringer", "inv_axe_09", "Kraggor"),
-		award(17075, "Vis'kag the Bloodletter", "inv_sword_18", "Corvane"),
 		award(18205, "Eskhandar's Collar", "inv_belt_12", "Zulmara"),
-		award(18813, "Ring of Binding", "inv_jewelry_ring_13", "Ironvale"),
-		award(17078, "Sapphiron Drape", "inv_misc_cape_16", "Pyrewisp"),
 		award(16908, "Bloodfang Hood", "inv_helmet_41", "Duskmantle"),
 		award(16914, "Netherwind Crown", "inv_helmet_70", "Frostwhisk"),
 	}}}

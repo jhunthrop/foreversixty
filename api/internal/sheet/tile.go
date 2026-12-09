@@ -8,6 +8,7 @@ import (
 	"sync"
 
 	"github.com/jhunthrop/foreversixty/api/internal/brand"
+	"github.com/jhunthrop/foreversixty/api/internal/zoneicons"
 )
 
 // The tile (spec §A.4): a 72 x 72 PNG, a 4 px ring in the quality colour around the icon at
@@ -30,6 +31,19 @@ func TileURL(apiBase, build string, itemID int) string {
 	return strings.TrimRight(apiBase, "/") + TilePath + build + "/" + strconv.Itoa(itemID) + ".png"
 }
 
+// ZonePath is the zone tiles' prefix: {apiBase}/v1/discord/tiles/zone/{build}/{icon}.png.
+const ZonePath = TilePath + "zone/"
+
+// ZoneTileURL is a raid zone's framed tile, the report embeds' thumbnail (dark ledger d2), or
+// empty for an icon that is not a zone's own (a guild event's generic book says nothing) or no
+// build.
+func ZoneTileURL(apiBase, build, icon string) string {
+	if build == "" || !zoneicons.IsZoneIcon(icon) {
+		return ""
+	}
+	return strings.TrimRight(apiBase, "/") + ZonePath + build + "/" + icon + ".png"
+}
+
 var tileMasks = sync.OnceValues(func() (*image.Alpha, *image.Alpha) {
 	return brand.RoundRectMask(TileSide, TileSide, tileOuter), brand.RoundRectMask(tileIcon, tileIcon, tileInner)
 })
@@ -41,6 +55,12 @@ func Tile(icon image.Image, quality int) ([]byte, error) {
 		ring = qualityRing[quality]
 	}
 	return encodePNG(tileImage(icon, ring))
+}
+
+// ZoneTile draws a zone or boss icon in the ledger's neutral frame (color.ledger.lineInset):
+// quality rings are for items only. Same measure as Tile: 64 px art 1:1 in a 4 px frame.
+func ZoneTile(icon image.Image) ([]byte, error) {
+	return encodePNG(tileImage(icon, opaque(brand.ColorLedgerLineInset)))
 }
 
 func tileImage(icon image.Image, ring color.RGBA) *image.NRGBA {

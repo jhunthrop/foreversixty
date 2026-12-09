@@ -1,0 +1,63 @@
+{
+  "id": "webhook-report",
+  "title": "webhook: an officer posts the report",
+  "clock": "2026-12-10T22:00:00Z",
+  "message": {
+    "avatar_url": "https://foreversixty.gg/art/book/seal-400.png",
+    "embeds": [
+      {
+        "title": "Report: Onyxia's Lair · Thu 10 Dec",
+        "url": "https://foreversixty.gg/guild/us/normal/olympus-xxvii/raids/7#report",
+        "fields": [
+          {
+            "name": "Kills",
+            "value": "Onyxia 1:42",
+            "inline": true
+          },
+          {
+            "name": "Wipes",
+            "value": "3",
+            "inline": true
+          },
+          {
+            "name": "Time",
+            "value": "2 h 41 min",
+            "inline": true
+          },
+          {
+            "name": "Came",
+            "value": "22 of 23",
+            "inline": true
+          },
+          {
+            "name": "Deaths",
+            "value": "14",
+            "inline": true
+          },
+          {
+            "name": "Top parses",
+            "value": "Zulmara 812 DPS on Onyxia\nCorvane 776 DPS on Onyxia\nPyrewisp 741 DPS on Onyxia"
+          },
+          {
+            "name": "Loot",
+            "value": "Deathbringer to Kraggor\nEskhandar's Collar to Zulmara\nBloodfang Hood to Duskmantle\nNetherwind Crown to Frostwhisk"
+          }
+        ],
+        "footer": {
+          "text": "Olympus XXVII · Forever Sixty",
+          "icon_url": "https://foreversixty.gg/art/book/seal-400.png"
+        },
+        "author": {
+          "name": "Olympus XXVII",
+          "icon_url": "https://foreversixty.gg/icons/hd/crests/warrior.webp"
+        },
+        "thumbnail": {
+          "url": "https://foreversixty.gg/v1/discord/tiles/zone/1.60.1.70658/inv_misc_head_dragon_black.png"
+        },
+        "timestamp": "2026-12-10T22:00:00Z",
+        "color": 8377482
+      }
+    ],
+    "username": "Forever Sixty"
+  }
+}

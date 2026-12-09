@@ -32,6 +32,24 @@ func fit(t *testing.T, kind string, sl Slot) cellText {
 	return ct
 }
 
+func TestEmptySlotNamesALongPick(t *testing.T) {
+	trinket := fit(t, KindChar, fixtureSlot(t, "sheet-char", "trinket2"))
+	if trinket.gold != "Molten Heart of the Mountain" {
+		t.Fatalf("empty trinket gold line = %q, want the pick's bare name", trinket.gold)
+	}
+	// The lead-in moves to the label, so the gold name never reads as the worn item.
+	if got, _ := labelText(trinket); got != "Trinket 2 · Empty · BiS:" {
+		t.Fatalf("empty trinket label = %q", got)
+	}
+	short := Slot{Slot: "trinket2", Empty: true, Gain: "Upgrade available", Pick: "Hand of Justice"}
+	if got := fit(t, KindChar, short).gold; got != CopyBisPick+"Hand of Justice" {
+		t.Fatalf("short pick gold line = %q", got)
+	}
+	if got := fit(t, KindChar, Slot{Slot: "trinket2", Empty: true, Gain: "Upgrade available"}).gold; got != "Upgrade available" {
+		t.Fatalf("no pick gold line = %q", got)
+	}
+}
+
 func TestFitRuleNames(t *testing.T) {
 	gloves := fit(t, KindBis, fixtureSlot(t, "sheet-bis", "hands"))
 	if len(gloves.name) != 1 || gloves.nameStyle.size != nameMaxPx || gloves.name[0] != "Raider Gloves" {
@@ -51,38 +69,27 @@ func TestFitRuleNames(t *testing.T) {
 }
 
 func TestFitRuleMeta(t *testing.T) {
-	// Every meta line leads with the slot's label; the full source first, then a quest by its
-	// name, then the short form.
-	waist := fit(t, KindBis, fixtureSlot(t, "sheet-bis", "waist"))
-	if strings.Join(waist.meta, " ") != "Waist · Quest: A Collection of Heads" || len(waist.meta) != 2 {
-		t.Fatalf("waist meta %q", waist.meta)
+	// The meta line is the source, as the dark ledger mock reads ("Vosh'gajin · LBRS"): the
+	// full source first, broken between its parts, then a quest by its name, then the short
+	// form, and the slot's word only when nothing else fits.
+	cases := map[string][]string{
+		"waist":   {"Quest: A Collection of Heads", "requires level 58"},
+		"head":    {"Quest: Saving the Best for Last", "requires level 58"},
+		"back":    {"Stratholme · Baron Rivendare"},
+		"finger1": {"Vendor: Anachronos"}, // one line under a two-line name
 	}
-	head := fit(t, KindBis, fixtureSlot(t, "sheet-bis", "head"))
-	if !slices.Equal(head.meta, []string{"Head · Quest: Saving the", "Best for Last"}) {
-		t.Fatalf("head meta %q", head.meta)
+	for key, want := range cases {
+		if got := fit(t, KindBis, fixtureSlot(t, "sheet-bis", key)).meta; !slices.Equal(got, want) {
+			t.Errorf("%s meta %q, want %q", key, got, want)
+		}
 	}
-	neck := fit(t, KindBis, fixtureSlot(t, "sheet-bis", "neck"))
-	if !slices.Equal(neck.meta, []string{"Neck · Quest", "requires level 55"}) {
-		t.Fatalf("neck meta %q", neck.meta)
-	}
-	back := fit(t, KindBis, fixtureSlot(t, "sheet-bis", "back"))
-	if !slices.Equal(back.meta, []string{"Back · Stratholme", "Baron Rivendare"}) {
-		t.Fatalf("back meta %q", back.meta)
-	}
-	signet := fit(t, KindBis, fixtureSlot(t, "sheet-bis", "finger1"))
-	// "Finger 1 · Vendor: Anachronos" is wider than the 196 px line under a two-line name, so
-	// the fit rule keeps the slot word alone (the client's word, paperdoll spec §3.1).
-	if !slices.Equal(signet.meta, []string{"Finger 1"}) {
-		t.Fatalf("signet meta %q", signet.meta)
-	}
-	// A source that fits no candidate leaves the label alone: the slot is always named.
 	none := fit(t, KindBis, Slot{Slot: "head", Name: "Cap", Quality: 4, Icon: "inv_helmet_24",
 		Meta: "Vendor: Sorcerer-Thane-Thaurissan-of-the-Shadowforge-Dynasty-and-All-Its-Halls"})
 	if !slices.Equal(none.meta, []string{"Head"}) {
 		t.Fatalf("a source that fits no candidate kept %q", none.meta)
 	}
 	gold := fit(t, KindChar, fixtureSlot(t, "sheet-char", "legs"))
-	if !slices.Equal(gold.meta, []string{"Legs · item level 71"}) || gold.gold != "+9.3 DPS" {
+	if !slices.Equal(gold.meta, []string{"item level 71"}) || gold.gold != "+9.3 DPS" {
 		t.Fatalf("char legs %q %q", gold.meta, gold.gold)
 	}
 }
@@ -130,21 +137,21 @@ func TestEveryCellState(t *testing.T) {
 		wantColor  color.RGBA
 	}{
 		{"bis pick", KindBis, Slot{Slot: "feet", Name: "Beastmaster's Treads", Quality: 4, Icon: "inv_boots_plate_07", Meta: "Vendor: Mokvar"},
-			"Beastmaster's Treads", []string{"Feet · Vendor: Mokvar"}, "", qualityText[4]},
+			"Beastmaster's Treads", []string{"Vendor: Mokvar"}, "", qualityText[4]},
 		{"char worn, no gain", KindChar, Slot{Slot: "neck", Name: "Amulet of the Darkmoon", Quality: 4, Icon: "inv_jewelry_necklace_14", ItemLevel: 65},
-			"Amulet of the Darkmoon", []string{"Neck · item level 65"}, "", qualityText[4]},
+			"Amulet of the Darkmoon", []string{"item level 65"}, "", qualityText[4]},
 		{"char worn, gain", KindChar, Slot{Slot: "chest", Name: "Shadowcraft Tunic", Quality: 3, Icon: "inv_chest_leather_07", ItemLevel: 63, Gain: "+11.0 DPS"},
-			"Shadowcraft Tunic", []string{"Chest · item level 63"}, "+11.0 DPS", qualityText[3]},
+			"Shadowcraft Tunic", []string{"item level 63"}, "+11.0 DPS", qualityText[3]},
 		{"char worn, tank gain", KindChar, Slot{Slot: "chest", Name: "Shadowcraft Tunic", Quality: 3, Icon: "inv_chest_leather_07", ItemLevel: 63, Gain: "+4.0 points"},
-			"Shadowcraft Tunic", []string{"Chest · item level 63"}, "+4.0 points", qualityText[3]},
+			"Shadowcraft Tunic", []string{"item level 63"}, "+4.0 points", qualityText[3]},
 		{"char worn, not modelled", KindChar, Slot{Slot: "head", Name: "Outlaw's Collar", Quality: 4, Icon: "inv_misc_bandana_03", ItemLevel: 65, Gain: CopyNotModelled},
-			"Outlaw's Collar", []string{"Head · item level 65"}, "", qualityText[4]},
+			"Outlaw's Collar", []string{"item level 65"}, "", qualityText[4]},
 		{"char worn, not modelled, its pick named", KindChar, Slot{Slot: "head", Name: "Outlaw's Collar", Quality: 4, Icon: "inv_misc_bandana_03", ItemLevel: 65, Gain: CopyNotModelled, Pick: "Beastmaster's Cap"},
-			"Outlaw's Collar", []string{"Head · item level 65"}, "Upgrade: Beastmaster's Cap", qualityText[4]},
+			"Outlaw's Collar", []string{"item level 65"}, "Upgrade: Beastmaster's Cap", qualityText[4]},
 		{"char worn, gain naming its pick", KindChar, Slot{Slot: "chest", Name: "Shadowcraft Tunic", Quality: 3, Icon: "inv_chest_leather_07", ItemLevel: 63, Gain: "+11.0 DPS", Pick: "Dawn Armor"},
-			"Shadowcraft Tunic", []string{"Chest · item level 63"}, "+11.0 DPS · Dawn Armor", qualityText[3]},
+			"Shadowcraft Tunic", []string{"item level 63"}, "+11.0 DPS · Dawn Armor", qualityText[3]},
 		{"unknown item", KindBis, Slot{Slot: "head", Name: "Mystery Hood", Quality: -1, Meta: "Vendor: Mokvar"},
-			"Mystery Hood", []string{"Head · Vendor: Mokvar"}, "", colorText},
+			"Mystery Hood", []string{"Vendor: Mokvar"}, "", colorText},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -152,7 +159,7 @@ func TestEveryCellState(t *testing.T) {
 			if strings.Join(ct.name, " ") != c.wantName || !slices.Equal(ct.meta, c.wantMeta) || ct.gold != c.wantGold || ct.nameColor != c.wantColor {
 				t.Fatalf("got name %q meta %q gold %q colour %v", ct.name, ct.meta, ct.gold, ct.nameColor)
 			}
-			cl, err := testRenderer(t).layoutCell(c.kind, c.slot)
+			cl, err := testRenderer(t).layoutCell(c.kind, c.slot, textW)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -194,7 +201,7 @@ func TestEveryEmptyState(t *testing.T) {
 			if len(ct.label) > 3 {
 				t.Fatalf("%d lines overflow the cell", len(ct.label))
 			}
-			cl, err := testRenderer(t).layoutCell(c.kind, c.slot)
+			cl, err := testRenderer(t).layoutCell(c.kind, c.slot, textW)
 			if err != nil || !cl.empty {
 				t.Fatalf("socket: empty %v err %v", cl.empty, err)
 			}
@@ -202,7 +209,7 @@ func TestEveryEmptyState(t *testing.T) {
 	}
 }
 
-func TestTwoHandDrawsAnEmptyOffHand(t *testing.T) {
+func TestTwoHandCoversTheOffHand(t *testing.T) {
 	placed := map[string]bool{}
 	for _, p := range placements() {
 		placed[p.key] = true
@@ -212,8 +219,8 @@ func TestTwoHandDrawsAnEmptyOffHand(t *testing.T) {
 	}
 	s := loadFixture(t, "sheet-bis")
 	s.Slots = append(s.Slots, Slot{Slot: SlotOff, Name: "Bulwark", Quality: 4, Icon: "inv_spear_05", Meta: "Vendor: Mokvar"})
-	// The off-hand socket's ring sits at its top edge's midpoint.
-	px, py := at(rightX+cellW-sockW/2, weaponsRow)
+	// The off-hand socket's ring sits at its top edge's midpoint, in the weapons row's middle column.
+	px, py := at(pad+weaponColW+weaponColW/2, weaponsRow)
 	ringAt := image.Pt(int(px), int(py)+1)
 	for _, twoHand := range []bool{true, false} {
 		s.TwoHand = twoHand
@@ -226,8 +233,17 @@ func TestTwoHandDrawsAnEmptyOffHand(t *testing.T) {
 			t.Fatalf("twoHand %v: off-hand quality ring drawn %v (pixel %v)", twoHand, ring, got)
 		}
 		if empty := closeColor(got, colorEmptyRing); empty != twoHand {
-			t.Fatalf("twoHand %v: empty off-hand socket drawn %v (pixel %v)", twoHand, empty, got)
+			t.Fatalf("twoHand %v: covered off-hand ring drawn %v (pixel %v)", twoHand, empty, got)
 		}
+	}
+	// The covered socket holds the two-hander, greyed, as the site's paperdoll does.
+	s.TwoHand = true
+	covered, err := testRenderer(t).layoutCell(KindBis, s.cellFor(SlotOff), weaponTxtW)
+	if err != nil || covered.empty || covered.icon == nil {
+		t.Fatalf("covered off hand: empty %v icon %v err %v", covered.empty, covered.icon != nil, err)
+	}
+	if r, g, b, _ := covered.icon.At(20, 20).RGBA(); r != g || g != b {
+		t.Fatalf("covered icon not grey: %d %d %d", r, g, b)
 	}
 	for _, kind := range []string{KindBis, KindChar} {
 		s.Kind, s.TwoHand = kind, true
@@ -235,30 +251,44 @@ func TestTwoHandDrawsAnEmptyOffHand(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if all, gold := labelText(ct); all != "Off hand · Two-hand in main hand" || gold != "" {
+		if all, gold := labelText(ct); all != "Off hand · Two-handed" || gold != "" {
 			t.Fatalf("%s: off hand reads %q, gold %q", kind, all, gold)
 		}
 	}
 }
 
-func TestCharCentreOmitsAnUnknownItemLevel(t *testing.T) {
+func TestCharFiguresOmitAnUnknownItemLevel(t *testing.T) {
 	s := loadFixture(t, "sheet-char")
-	if lines := centreLines(s); len(lines) != 6 || lines[0].text != CopyItemLevel || lines[1].text != "63.5" ||
-		lines[2].text != CopyUpgrades || lines[3].text != "+54.2" || lines[4].text != "DPS" || lines[5].text != "6 slots" {
-		t.Fatalf("known item level: %+v", lines)
+	got := figureList(s)
+	if len(got) != 2 || got[0].label != CopyItemLevel || got[0].value != "63.5" ||
+		got[1].label != CopyUpgrades || got[1].value != "+54.2" || got[1].sub != "DPS · 6 slots" || got[1].col != colorGain {
+		t.Fatalf("known item level: %+v", got)
 	}
 	s.Subtitle, s.UpgradeTotal = "", ""
-	if lines := centreLines(s); len(lines) != 0 {
-		t.Fatalf("an unknown item level still draws %d centre lines", len(lines))
+	if got := figureList(s); len(got) != 0 {
+		t.Fatalf("an unknown item level still draws %d figures", len(got))
 	}
 	if _, err := Render(s, testIcons()); err != nil {
 		t.Fatal(err)
+	}
+	bis := loadFixture(t, "sheet-bis")
+	if got := figureList(bis); len(got) != 1 || got[0].label != CopyLevel || got[0].value != "60" {
+		t.Fatalf("bis figures: %+v", got)
+	}
+	if kickerLine(bis) != "Best in slot · Phase 1 raid" {
+		t.Fatalf("bis kicker %q", kickerLine(bis))
 	}
 }
 
 func TestEveryIconTopSitsOnThePitch(t *testing.T) {
 	at := map[string]int{}
 	for _, p := range placements() {
+		if p.weapon {
+			if p.y != weaponsRow {
+				t.Errorf("weapon %s at y %d, off the weapons row %d", p.key, p.y, weaponsRow)
+			}
+			continue
+		}
 		if (p.y-row0)%pitch != 0 {
 			t.Errorf("%s at y %d is off the %d px pitch", p.key, p.y, pitch)
 		}

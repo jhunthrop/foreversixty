@@ -114,9 +114,6 @@ func TestMountCoach_SetsTheRatingHook(t *testing.T) {
 	if _, ok := w.rating.Hook.(*coach.ProfileWriter); !ok {
 		t.Fatalf("hook %T", w.rating.Hook)
 	}
-	if w.deps.Guilds.CoachHolders != svc {
-		t.Fatalf("guilds coach holders %T", w.deps.Guilds.CoachHolders)
-	}
 }
 
 func TestMountCoach_NoBucketIsNil(t *testing.T) {

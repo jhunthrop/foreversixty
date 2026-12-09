@@ -11,6 +11,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
+	"github.com/jhunthrop/foreversixty/api/internal/zoneicons"
 )
 
 // tileCacheEntries is the tiles' in-process LRU (spec Part C): 2,048 tiles of about 10 KB.
@@ -49,6 +50,19 @@ func newTiles(items TileItems, icons func(string) IconSource, log *slog.Logger) 
 func (t *Tiles) Mount(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+TilePath+"{build}/{file}", t.serve)
 	mux.HandleFunc("GET "+CrestPath+"{file}", t.serveCrest)
+	mux.HandleFunc("GET "+ZonePath+"{build}/{file}", t.serveZone)
+}
+
+// serveZone serves GET /v1/discord/tiles/zone/{build}/{icon}.png: a raid zone's icon in the
+// neutral frame. Only the zone table's icons are drawn, so the route cannot be walked.
+func (t *Tiles) serveZone(w http.ResponseWriter, r *http.Request) {
+	build := r.PathValue("build")
+	icon, ok := strings.CutSuffix(r.PathValue("file"), ".png")
+	if !ok || !zoneicons.IsZoneIcon(icon) || !t.items.KnownBuild(build) {
+		httpx.WriteError(w, r, http.StatusNotFound, "not_found", "no such tile", nil)
+		return
+	}
+	t.serveSpec(w, r, build, tileSpec{key: "zone/" + build + "/" + icon, icon: icon, zone: true, cacheable: true})
 }
 
 // serveCrest serves GET /v1/discord/tiles/crest/{slug}.png: a class's ringed crest, or the LX
@@ -81,13 +95,17 @@ func (t *Tiles) serve(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, http.StatusNotFound, "not_found", "no such tile", nil)
 		return
 	}
-	tile := t.lookup(build, id)
+	t.serveSpec(w, r, build, t.lookup(build, id))
+}
+
+// serveSpec answers one tile from the LRU, drawing and keeping it on a miss.
+func (t *Tiles) serveSpec(w http.ResponseWriter, r *http.Request, build string, tile tileSpec) {
 	png, hit := t.cache.get(tile.key)
 	if !hit {
 		var err error
 		png, err = t.render(build, &tile)
 		if err != nil {
-			t.log.Error("discord tile", "op", "tile", "build", build, "item", id, "err", err)
+			t.log.Error("discord tile", "op", "tile", "build", build, "key", tile.key, "err", err)
 			httpx.WriteError(w, r, http.StatusInternalServerError, "internal", "could not draw the tile", nil)
 			return
 		}
@@ -123,6 +141,7 @@ type tileSpec struct {
 	key         string // the LRU key: build/id, or build/? for every item the build lacks
 	icon        string
 	quality     int
+	zone        bool // a zone icon in the neutral frame, not an item in its quality ring
 	provisional bool // the question mark: a short cache, not immutable
 	cacheable   bool // kept in the LRU; false for a known item whose icon file is missing
 }
@@ -149,6 +168,9 @@ func (t *Tiles) render(build string, tile *tileSpec) ([]byte, error) {
 	}
 	if err != nil {
 		return nil, err
+	}
+	if tile.zone {
+		return ZoneTile(img)
 	}
 	return Tile(img, tile.quality)
 }

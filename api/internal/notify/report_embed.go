@@ -30,44 +30,40 @@ const (
 // reportCopy is the words of the report_ready post.
 var reportCopy = struct {
 	TitlePrefix string
-	// CoachSentence is the description when a raider has the log coach: it
-	// names and counts nobody (R-A3; experience spec 2026-10-28-log-coach §8.3 raidNight).
-	CoachSentence string
-	KillsName     string
-	KillLine      string // %s the escaped boss, %s the kill time (markup, no words)
-	MoreKills     string // {n} the kills left out
-	NoKills       string
-	WipesName     string
-	CameName      string
-	CameOf        string // {came} came, {of} signed
-	LootName      string
-	LootOne       string
-	LootMany      string // {n} items
-	LootLine      string // {item} the item, {winner} the raider
-	MoreLoot      string // {n} awards left out
-	TimeName      string
-	DeathsName    string
-	ParsesName    string
-	ParseLine     string // {name} the raider, {value} the figure, {metric} the metric, {boss} the boss
+	KillsName   string
+	KillLine    string // %s the escaped boss, %s the kill time (markup, no words)
+	MoreKills   string // {n} the kills left out
+	NoKills     string
+	WipesName   string
+	CameName    string
+	CameOf      string // {came} came, {of} signed
+	LootName    string
+	LootOne     string
+	LootMany    string // {n} items
+	LootLine    string // {item} the item, {winner} the raider
+	MoreLoot    string // {n} awards left out
+	TimeName    string
+	DeathsName  string
+	ParsesName  string
+	ParseLine   string // {name} the raider, {value} the figure, {metric} the metric, {boss} the boss
 }{
-	TitlePrefix:   copygen.DiscordOfficerReportPrefix,
-	CoachSentence: copygen.DiscordCoachRaidNight,
-	KillsName:     copygen.DiscordRaidKillsName,
-	KillLine:      "%s %s",
-	MoreKills:     copygen.DiscordReportMoreKills,
-	NoKills:       copygen.DiscordReportNoKills,
-	WipesName:     copygen.DiscordReportWipesName,
-	CameName:      copygen.DiscordRaidCameName,
-	CameOf:        copygen.DiscordRaidCameOf,
-	LootName:      copygen.DiscordOfficerLoot,
-	LootOne:       copygen.DiscordReportLootOne,
-	LootMany:      copygen.DiscordOfficerLootAll,
-	LootLine:      copygen.DiscordReportLootLine,
-	MoreLoot:      copygen.DiscordReportMoreKills,
-	TimeName:      copygen.DiscordReportTimeName,
-	DeathsName:    copygen.DiscordReportDeathsName,
-	ParsesName:    copygen.DiscordReportParsesName,
-	ParseLine:     copygen.DiscordReportParseLine,
+	TitlePrefix: copygen.DiscordOfficerReportPrefix,
+	KillsName:   copygen.DiscordRaidKillsName,
+	KillLine:    "%s %s",
+	MoreKills:   copygen.DiscordReportMoreKills,
+	NoKills:     copygen.DiscordReportNoKills,
+	WipesName:   copygen.DiscordReportWipesName,
+	CameName:    copygen.DiscordRaidCameName,
+	CameOf:      copygen.DiscordRaidCameOf,
+	LootName:    copygen.DiscordOfficerLoot,
+	LootOne:     copygen.DiscordReportLootOne,
+	LootMany:    copygen.DiscordOfficerLootAll,
+	LootLine:    copygen.DiscordReportLootLine,
+	MoreLoot:    copygen.DiscordReportMoreKills,
+	TimeName:    copygen.DiscordReportTimeName,
+	DeathsName:  copygen.DiscordReportDeathsName,
+	ParsesName:  copygen.DiscordReportParsesName,
+	ParseLine:   copygen.DiscordReportParseLine,
 }
 
 // ReportKill is one boss killed on the night.
@@ -105,8 +101,8 @@ type ReportReady struct {
 	Deaths int
 	// TopParses are the night's best damage parses, best first; none leaves the field out.
 	TopParses []ReportParse
-	// CoachReady adds the coach sentence: some raider in the log holds log_coach.
-	CoachReady bool
+	// ZoneTileURL is the zone's framed tile (sheet.ZoneTileURL), the thumbnail when absolute.
+	ZoneTileURL string
 }
 
 // ReportReadyEmbed is the report_ready message.
@@ -117,7 +113,9 @@ func ReportReadyEmbed(in ReportReady, now time.Time) Embed {
 	}
 	e := raidBaseEmbed(post, reportCopy.TitlePrefix, now)
 	e.Color = reportColor
-	e.Description = reportDescription(in.CoachReady)
+	if isAbsolute(in.ZoneTileURL) {
+		e.Thumbnail = in.ZoneTileURL
+	}
 	e.Fields = []EmbedField{
 		raidField(reportCopy.KillsName, killsValue(in.Kills)),
 		raidField(reportCopy.WipesName, fmt.Sprint(in.Wipes)),
@@ -144,15 +142,6 @@ func parsesValue(parses []ReportParse) string {
 			"{boss}", escapedWithin(collapse(p.Boss), maxBossRunes, maxBossRunes*2))
 	}
 	return strings.Join(lines, "\n")
-}
-
-// reportDescription is the coach sentence when a raider has the log coach, else nothing: the
-// fields are the night (round 5 dropped the line that described them).
-func reportDescription(coachReady bool) string {
-	if coachReady {
-		return reportCopy.CoachSentence
-	}
-	return ""
 }
 
 func killsValue(kills []ReportKill) string {

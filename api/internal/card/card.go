@@ -54,6 +54,7 @@ const (
 	copyFanLine = "Fan-made player tool for WoW: Forever"
 	copyBuild   = "Talent build"
 	copyReport  = "Raid report"
+	copyGuild   = "Guild"
 	lineJoin    = " · "
 )
 
@@ -64,6 +65,11 @@ var (
 	inkText   = brand.ColorBaseText
 	inkKill   = brand.ColorOutcomeKill
 	inkWipe   = brand.ColorOutcomeWipe
+
+	// The dark ledger's inks, for the guild card and the raid header.
+	inkLedger1 = brand.ColorLedgerInk1
+	inkLedger2 = brand.ColorLedgerInk2
+	inkLedger3 = brand.ColorLedgerInk3
 )
 
 // Input is everything a build card shows. Split is points per tree in client order and Trees

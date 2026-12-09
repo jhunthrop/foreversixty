@@ -15,10 +15,10 @@ import (
 )
 
 // The raid post's stripe besides the accent: a cancelled raid in the wipe red, a locked or ended
-// one in the card's muted ink.
+// one in the ledger's muted bronze (color.ledger.embedMuted).
 var (
 	cancelColor = brand.RGB(brand.ColorOutcomeWipe)
-	mutedColor  = brand.RGB(brand.ColorForeverMutedCard)
+	mutedColor  = brand.RGB(brand.ColorLedgerEmbedMuted)
 )
 
 const (
@@ -124,10 +124,11 @@ type RaidPosted struct {
 	StartsAt         time.Time
 	// Timezone is the guild's IANA zone; empty reads as UTC and shows no Guild time.
 	Timezone string
-	// RaidURL is the raid page; CrestURL the guild's crest_url (a thumbnail only when absolute).
+	// RaidURL is the raid page; CrestURL the guild's crest_url (the author line's icon only when
+	// absolute).
 	RaidURL, CrestURL string
-	// HeaderURL is a supported guild's header image (level I and up), the embed's large image
-	// when absolute; empty for any other guild.
+	// HeaderURL is the raid's generated header image (GET .../raids/{raid}/header.png), the
+	// embed's large image while the raid is ahead, when absolute; empty leaves it out.
 	HeaderURL string
 	Counts    RaidCounts
 	Size      int
@@ -208,6 +209,11 @@ func RaidPostEmbed(p RaidPost, now time.Time) Embed {
 	e.Fields = postFields(p)
 	if hasRoster(p.State) {
 		e.Fields = append(e.Fields, rosterFields(p.Roster, p.Marks, p.Target, embedChars(e), p.NoRoles)...)
+		// The header names the raid ahead (dark ledger d1); a cancelled or done raid and the
+		// report do without it.
+		if isAbsolute(p.HeaderURL) {
+			e.Image = p.HeaderURL
+		}
 	}
 	return e
 }
@@ -285,7 +291,7 @@ func buffsValue(in RaidPosted) string {
 
 // raidBaseEmbed is the guild embed every raid post shares: prefix, the escaped title and
 // the guild's date as the site's raid row writes it ("Wed 13 Jan", the year only in another
-// year), linking to the raid page, with the crest when absolute.
+// year), linking to the raid page, under the guild and its crest (when absolute).
 func raidBaseEmbed(in RaidPosted, prefix string, now time.Time) Embed {
 	date := textfmt.WeekdayDayMonth(in.StartsAt, textfmt.Location(in.Timezone), now)
 	room := maxTitleRunes - len([]rune(prefix)) - len([]rune(fmt.Sprintf(raidCopy.TitleFormat, "", date)))
@@ -297,11 +303,11 @@ func raidBaseEmbed(in RaidPosted, prefix string, now time.Time) Embed {
 		link = in.RaidURL
 	}
 	e := guildBaseEmbed(in.GuildName, title, link, now)
+	// The guild once, in the author line with its crest (dark ledger d1): the header image
+	// carries the crest large, so there is no thumbnail.
+	e.Author = truncateRunes(collapse(in.GuildName), maxGuildNameRunes)
 	if isAbsolute(in.CrestURL) {
-		e.Thumbnail = in.CrestURL
-	}
-	if isAbsolute(in.HeaderURL) {
-		e.Image = in.HeaderURL
+		e.AuthorIcon = in.CrestURL
 	}
 	return e
 }

@@ -3,6 +3,7 @@ package discordbot
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -56,6 +57,8 @@ type REST interface {
 	AddMemberRole(ctx context.Context, serverID, userID, roleID string) error
 	// RemoveMemberRole takes a role from a server member.
 	RemoveMemberRole(ctx context.Context, serverID, userID, roleID string) error
+	// SetRoleIcon sets a role's icon to a PNG (the server needs boost level 2 for role icons).
+	SetRoleIcon(ctx context.Context, serverID, roleID string, png []byte) error
 	// OpenDM is the bot's direct-message channel with a Discord user.
 	OpenDM(ctx context.Context, userID string) (string, error)
 	// StartThread starts a public thread from a message; the thread's channel id.
@@ -344,6 +347,12 @@ func (r *HTTPREST) AddMemberRole(ctx context.Context, serverID, userID, roleID s
 func (r *HTTPREST) RemoveMemberRole(ctx context.Context, serverID, userID, roleID string) error {
 	path := "/guilds/" + url.PathEscape(serverID) + "/members/" + url.PathEscape(userID) + "/roles/" + url.PathEscape(roleID)
 	return r.do(ctx, call{method: http.MethodDelete, path: path, botAuth: true})
+}
+
+func (r *HTTPREST) SetRoleIcon(ctx context.Context, serverID, roleID string, png []byte) error {
+	path := "/guilds/" + url.PathEscape(serverID) + "/roles/" + url.PathEscape(roleID)
+	body := map[string]string{"icon": "data:image/png;base64," + base64.StdEncoding.EncodeToString(png)}
+	return r.do(ctx, call{method: http.MethodPatch, path: path, botAuth: true, body: body})
 }
 
 func (r *HTTPREST) OpenDM(ctx context.Context, userID string) (string, error) {

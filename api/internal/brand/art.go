@@ -5,13 +5,16 @@ import (
 	"embed"
 	"fmt"
 	"image"
+	"image/draw"
 	"image/jpeg"
 	"image/png"
+	"math"
 	"regexp"
 	"strconv"
 	"strings"
 	"sync"
 
+	xdraw "golang.org/x/image/draw"
 	"golang.org/x/image/vector"
 	"golang.org/x/image/webp"
 )
@@ -20,33 +23,39 @@ import (
 // post) loads the site's hosted art from here, whatever environment sent it.
 const SiteOrigin = "https://foreversixty.gg"
 
-// SealPath is the painted seal the site serves as a raster (web/public/seal-400.png, ArtSources):
-// the Discord avatar and the email header, since neither draws an SVG.
-const SealPath = "/seal-400.png"
+// BookSealPath is the book's oxblood seal as a 400 px PNG (web/public/art/book/seal-400.png): the
+// email header, the Discord footer icon and the webhook avatar, since neither draws SVG.
+const BookSealPath = "/art/book/seal-400.png"
 
-// The site's art, copied byte for byte by make sheet-assets (art_test.go compares the hashes).
+// The site's art, copied byte for byte by make sheet-assets (brand_test.go compares the hashes).
 const (
-	sealFile    = "art/seal-400.png"
+	sealFile    = "art/seal-book-400.png"
 	groundFile  = "art/ground.webp"
 	bandFile    = "art/band-1200.webp"
-	cornerFile  = "art/corner-filigree.svg"
 	linkFile    = "art/og-art.jpg"
 	navSealFile = "art/seal-flat-small.svg"
 	caveFile    = "art/cave-1600.webp"
+	leatherFile = "art/leather.webp"
+	tearFile    = "art/tear-h.svg"
 )
 
-// boostFiles are the painted support badges, levels I to III, at 128 px.
+// boostFiles are the painted support badges (the wax seals, boost-v2), levels I to III, at 128 px.
 var boostFiles = [3]string{"art/boost-1-128.webp", "art/boost-2-128.webp", "art/boost-3-128.webp"}
 
-// ArtSources maps each embedded file to the site file it copies, from the repo root.
+// cornerFiles are the gilt corner (design/mocks/_ledger/ledger-corner.svg, the top left one)
+// rasterised by design/mocks/discord/dark-ledger/export_assets.py, keyed by side in device px.
+var cornerFiles = map[int]string{88: "art/ledger-corner-88.png", 144: "art/ledger-corner-144.png"}
+
+// ArtSources maps each embedded file copied from the site to the site file, from the repo root.
 var ArtSources = map[string]string{
-	sealFile:      "web/public/seal-400.png",
+	sealFile:      "web/public/art/book/seal-400.png",
 	groundFile:    "web/public/art/ground.webp",
 	bandFile:      "web/public/art/band-1200.webp",
-	cornerFile:    "design/assets/ornaments/corner-filigree.svg",
 	linkFile:      "web/public/art/og-art.jpg",
 	navSealFile:   "web/public/art/seal-flat-small.svg",
 	caveFile:      "web/public/art/cave-1600.webp",
+	leatherFile:   "web/public/art/book/leather.webp",
+	tearFile:      "web/public/art/book/tear-h.svg",
 	boostFiles[0]: "web/public/art/boost/boost-1-128.webp",
 	boostFiles[1]: "web/public/art/boost/boost-2-128.webp",
 	boostFiles[2]: "web/public/art/boost/boost-3-128.webp",
@@ -80,18 +89,17 @@ func decodeArt(name string) (image.Image, error) {
 
 // The decoded art, each decoded once and only ever read.
 var (
-	sealImage   = sync.OnceValues(func() (image.Image, error) { return decodeArt(sealFile) })
-	groundImage = sync.OnceValues(func() (image.Image, error) { return decodeArt(groundFile) })
-	bandImage   = sync.OnceValues(func() (image.Image, error) { return decodeArt(bandFile) })
-	linkImage   = sync.OnceValues(func() (image.Image, error) { return decodeArt(linkFile) })
-	caveImage   = sync.OnceValues(func() (image.Image, error) { return decodeArt(caveFile) })
+	sealImage    = sync.OnceValues(func() (image.Image, error) { return decodeArt(sealFile) })
+	linkImage    = sync.OnceValues(func() (image.Image, error) { return decodeArt(linkFile) })
+	caveImage    = sync.OnceValues(func() (image.Image, error) { return decodeArt(caveFile) })
+	leatherImage = sync.OnceValues(func() (image.Image, error) { return decodeArt(leatherFile) })
 )
 
 // CaveArt is the cave mouth and its lava glow, 1600 x 845: the site's guild header art when a
 // guild has no header image of its own (web/src/lib/ui/assets.ts CAVE_ART).
 func CaveArt() (image.Image, error) { return caveImage() }
 
-// BoostBadge is the painted support badge for level 1 to 3, at 128 px.
+// BoostBadge is the wax seal for support level 1 to 3, at 128 px.
 func BoostBadge(level int) (image.Image, error) {
 	if level < 1 || level > len(boostFiles) {
 		return nil, fmt.Errorf("brand: no boost badge for level %d", level)
@@ -114,32 +122,103 @@ func BandWebP() ([]byte, error) { return artFS.ReadFile(bandFile) }
 // (web/src/lib/ui/assets.ts GROUND_TILE_PX).
 const GroundTilePx = 1600
 
-// Seal is the LX seal v4 at 400 px, with real transparency.
+// Seal is the book's oxblood LX seal at 400 px, with real transparency.
 func Seal() (image.Image, error) { return sealImage() }
 
 // LinkArt is the link preview's art, 1200 x 630: the owner's valley road under its glow, cropped
 // by tools/art/build_art.py.
 func LinkArt() (image.Image, error) { return linkImage() }
 
-// cornerShapes is the corner ornament's outline: closed polygons in its 1761-unit view box.
-// The traced file draws with straight segments only (M, L, Z).
-var cornerShapes = sync.OnceValues(func() ([][][2]float32, error) {
-	raw, err := artFS.ReadFile(cornerFile)
+// cornerImage is the top-left gilt corner side px on a side: the rasterised size when there is
+// one, else the nearest larger one scaled down.
+func cornerImage(side int) (*image.NRGBA, error) {
+	best := 0
+	for px := range cornerFiles {
+		if px >= side && (best == 0 || px < best) {
+			best = px
+		}
+	}
+	if best == 0 {
+		return nil, fmt.Errorf("brand: no gilt corner for %d px", side)
+	}
+	src, err := decodeArt(cornerFiles[best])
 	if err != nil {
-		return nil, fmt.Errorf("brand: read %s: %w", cornerFile, err)
+		return nil, err
 	}
-	m := regexp.MustCompile(` d="([^"]+)"`).FindSubmatch(raw)
-	if m == nil {
-		return nil, fmt.Errorf("brand: %s has no path", cornerFile)
+	out := image.NewNRGBA(image.Rect(0, 0, side, side))
+	if best == side {
+		draw.Draw(out, out.Bounds(), src, src.Bounds().Min, draw.Src)
+		return out, nil
 	}
-	return parsePolygons(string(m[1]))
+	xdraw.CatmullRom.Scale(out, out.Bounds(), src, src.Bounds(), xdraw.Src, nil)
+	return out, nil
+}
+
+// tearPaths is the tear strip's two shapes (web/public/art/book/tear-h.svg, 2048 x 24): the
+// fibrous rim, then the leather sheet over it, each as closed polygons.
+var tearPaths = sync.OnceValues(func() ([2][][][2]float32, error) {
+	var out [2][][][2]float32
+	raw, err := artFS.ReadFile(tearFile)
+	if err != nil {
+		return out, fmt.Errorf("brand: read %s: %w", tearFile, err)
+	}
+	m := regexp.MustCompile(` d="([^"]+)"`).FindAllSubmatch(raw, -1)
+	if len(m) != len(out) {
+		return out, fmt.Errorf("brand: %s has %d paths, want %d", tearFile, len(m), len(out))
+	}
+	for i := range out {
+		if out[i], err = parsePolygons(string(m[i][1])); err != nil {
+			return out, err
+		}
+	}
+	return out, nil
 })
 
-// cornerView is the ornament's view box side.
-const cornerView = 1761
+type tearKey struct{ w, h int }
+
+var (
+	tearMu    sync.Mutex
+	tearCache = map[tearKey][2]*image.Alpha{}
+)
+
+// tearMasks are the rim's and the sheet's coverage in one strip at scale s.
+func tearMasks(s float64) (rim, sheet *image.Alpha, err error) {
+	w, h := int(math.Round(tearWidthCSS*s)), int(math.Round(tearStripCSS*s))
+	tearMu.Lock()
+	defer tearMu.Unlock()
+	if m, ok := tearCache[tearKey{w, h}]; ok {
+		return m[0], m[1], nil
+	}
+	paths, err := tearPaths()
+	if err != nil {
+		return nil, nil, err
+	}
+	var masks [2]*image.Alpha
+	for i, polys := range paths {
+		masks[i] = rasterize(polys, w, h, float32(s))
+	}
+	tearCache[tearKey{w, h}] = masks
+	return masks[0], masks[1], nil
+}
+
+// rasterize is the coverage of polygons scaled by k into a w x h mask.
+func rasterize(polys [][][2]float32, w, h int, k float32) *image.Alpha {
+	z := vector.NewRasterizer(w, h)
+	for _, poly := range polys {
+		z.MoveTo(poly[0][0]*k, poly[0][1]*k)
+		for _, p := range poly[1:] {
+			z.LineTo(p[0]*k, p[1]*k)
+		}
+		z.ClosePath()
+	}
+	m := image.NewAlpha(image.Rect(0, 0, w, h))
+	z.Draw(m, m.Bounds(), image.Opaque, image.Point{})
+	return m
+}
 
 var pathToken = regexp.MustCompile(`[MLZ]|-?\d+(?:\.\d+)?`)
 
+// parsePolygons reads an SVG path drawn with straight segments only (M, L, Z).
 func parsePolygons(d string) ([][][2]float32, error) {
 	var out [][][2]float32
 	var cur [][2]float32
@@ -153,17 +232,17 @@ func parsePolygons(d string) ([][][2]float32, error) {
 			cur = nil
 		case "M", "L":
 			if i+2 >= len(tokens) {
-				return nil, fmt.Errorf("brand: corner path ends inside a %s", tokens[i])
+				return nil, fmt.Errorf("brand: path ends inside a %s", tokens[i])
 			}
 			x, errX := strconv.ParseFloat(tokens[i+1], 32)
 			y, errY := strconv.ParseFloat(tokens[i+2], 32)
 			if errX != nil || errY != nil {
-				return nil, fmt.Errorf("brand: corner path: bad point %s,%s", tokens[i+1], tokens[i+2])
+				return nil, fmt.Errorf("brand: path: bad point %s,%s", tokens[i+1], tokens[i+2])
 			}
 			cur = append(cur, [2]float32{float32(x), float32(y)})
 			i += 2
 		default:
-			return nil, fmt.Errorf("brand: corner path: unexpected %q", tokens[i])
+			return nil, fmt.Errorf("brand: path: unexpected %q", tokens[i])
 		}
 	}
 	if len(cur) > 0 {
@@ -172,63 +251,26 @@ func parsePolygons(d string) ([][][2]float32, error) {
 	return out, nil
 }
 
-// Corner is which corner of a panel an ornament sits in; the file draws the top left, and the
-// others mirror it, as the site's FrameCorners does.
-type Corner int
+// RoleIconPx is the Discord role icon's size: Discord shows role icons at 16 to 20 px and
+// recommends 64 px art.
+const RoleIconPx = 64
 
-// The four corners.
-const (
-	TopLeft Corner = iota
-	TopRight
-	BottomRight
-	BottomLeft
-)
-
-type cornerKey struct {
-	side   int
-	corner Corner
-}
-
-var (
-	cornerMu    sync.Mutex
-	cornerCache = map[cornerKey]*image.Alpha{}
-)
-
-// CornerMask is the ornament's coverage in a side x side square, mirrored for corner.
-func CornerMask(side int, corner Corner) (*image.Alpha, error) {
-	cornerMu.Lock()
-	defer cornerMu.Unlock()
-	key := cornerKey{side, corner}
-	if m, ok := cornerCache[key]; ok {
-		return m, nil
-	}
-	shapes, err := cornerShapes()
+// SupporterRoleIcon is the Supporter role's icon in a guild's Discord server, as PNG bytes: the
+// red wax seal of a level II boost (dark ledger d5), aspect-fit on transparent at RoleIconPx.
+func SupporterRoleIcon() ([]byte, error) {
+	seal, err := BoostBadge(2)
 	if err != nil {
 		return nil, err
 	}
-	k := float32(side) / cornerView
-	flipX := corner == TopRight || corner == BottomRight
-	flipY := corner == BottomRight || corner == BottomLeft
-	pt := func(p [2]float32) (float32, float32) {
-		x, y := p[0]*k, p[1]*k
-		if flipX {
-			x = float32(side) - x
-		}
-		if flipY {
-			y = float32(side) - y
-		}
-		return x, y
+	out := image.NewNRGBA(image.Rect(0, 0, RoleIconPx, RoleIconPx))
+	b := seal.Bounds()
+	scale := math.Min(float64(RoleIconPx)/float64(b.Dx()), float64(RoleIconPx)/float64(b.Dy()))
+	w, h := int(math.Round(float64(b.Dx())*scale)), int(math.Round(float64(b.Dy())*scale))
+	x0, y0 := (RoleIconPx-w)/2, (RoleIconPx-h)/2
+	xdraw.CatmullRom.Scale(out, image.Rect(x0, y0, x0+w, y0+h), seal, b, xdraw.Over, nil)
+	var buf bytes.Buffer
+	if err := png.Encode(&buf, out); err != nil {
+		return nil, fmt.Errorf("brand: supporter role icon: %w", err)
 	}
-	z := vector.NewRasterizer(side, side)
-	for _, poly := range shapes {
-		z.MoveTo(pt(poly[0]))
-		for _, p := range poly[1:] {
-			z.LineTo(pt(p))
-		}
-		z.ClosePath()
-	}
-	m := image.NewAlpha(image.Rect(0, 0, side, side))
-	z.Draw(m, m.Bounds(), image.Opaque, image.Point{})
-	cornerCache[key] = m
-	return m, nil
+	return buf.Bytes(), nil
 }

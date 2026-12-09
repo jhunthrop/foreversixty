@@ -406,7 +406,7 @@ func TestPressFlowSentences(t *testing.T) {
 		{name: "R3 move", update: true, setup: func(t *testing.T, w *pressWorld) {
 			zulmara(t, w)
 			w.addChar(t, w.gid, w.uid, keyDusk, "Duskstrider", true)
-			if rep := w.pick(t, "in", keyDusk); !strings.Contains(rep.Message.Content, "Duskstrider is In") {
+			if rep := w.pick(t, "in", keyDusk); !strings.Contains(rep.Message.Content, "Duskstrider is going") {
 				t.Fatalf("first pick = %q", rep.Message.Content)
 			}
 		},
@@ -420,7 +420,7 @@ func TestPressFlowSentences(t *testing.T) {
 			zulmara(t, w)
 			w.press(t, "in")
 		}, want: func(w *pressWorld) string {
-			return spec(t, "Press: outcomes", 6, map[string]string{"Name": "Zulmara", "State": "In", "Role": "DPS", "Title": title, "Date": w.day()})
+			return spec(t, "Press: outcomes", 6, map[string]string{"Name": "Zulmara", "State": "Going", "Role": "DPS", "Title": title, "Date": w.day()})
 		}, buttons: func(w *pressWorld) []wantButton { return []wantButton{changeSpecButton(w, keyZulmara)} }},
 		{name: "rate limited", setup: func(t *testing.T, w *pressWorld) {
 			zulmara(t, w)
@@ -508,7 +508,7 @@ func TestSelectOrderAndCap(t *testing.T) {
 	if err := w.st.Pool.QueryRow(context.Background(), `select starts_at from guild_raids where id = $1`, w.raidID).Scan(&starts); err != nil {
 		t.Fatal(err)
 	}
-	prompt := spec(t, "Press: select", 0, map[string]string{"State": "**In**", "Title": "Onyxia's Lair", "unix": fmt.Sprint(starts.Unix())})
+	prompt := spec(t, "Press: select", 0, map[string]string{"State": "**Going**", "Title": "Onyxia's Lair", "unix": fmt.Sprint(starts.Unix())})
 	wantText := prompt + " " + spec(t, "Press: select", 4, map[string]string{"n": "30"})
 	if rep.Message.Content != wantText || !rep.Message.Ephemeral || rep.Update {
 		t.Fatalf("text = %q, want %q", rep.Message.Content, wantText)
@@ -552,7 +552,7 @@ func TestAPressReadsCandidatesFresh(t *testing.T) {
 	w.suggest(t, pressDiscord, optCharacter, "") // caches the pending character
 	w.exec(t, `update guild_characters set verified_at = now() where character_key = $1`, keyZulmara)
 	w.recompute(t, w.gid, w.uid)
-	if rep := w.press(t, "in"); !strings.HasPrefix(rep.Message.Content, "Zulmara is In as DPS") {
+	if rep := w.press(t, "in"); !strings.HasPrefix(rep.Message.Content, "Zulmara is going as DPS") {
 		t.Fatalf("press after approval = %q", rep.Message.Content)
 	}
 }

@@ -16,7 +16,7 @@ func TestAnEventSignUpAsksNoSpec(t *testing.T) {
 	paladin(t, w)
 	w.exec(t, `update guild_raids set zone = 'event:guild', title = 'Guild meeting' where id = $1`, w.raidID)
 	rep := w.press(t, "in")
-	if len(rep.Message.Embeds) != 0 || !strings.HasPrefix(rep.Message.Content, "Zulmara is In") {
+	if len(rep.Message.Embeds) != 0 || !strings.HasPrefix(rep.Message.Content, "Zulmara is going") {
 		t.Fatalf("event press = %+v", rep.Message)
 	}
 	for _, row := range rep.Message.Components {
@@ -43,7 +43,7 @@ func TestALoggedSpecIsNotAskedAgain(t *testing.T) {
 		t.Fatal(err)
 	}
 	rep := w.press(t, "in")
-	if len(rep.Message.Embeds) != 0 || !strings.HasPrefix(rep.Message.Content, "Zulmara is In as Healer") {
+	if len(rep.Message.Embeds) != 0 || !strings.HasPrefix(rep.Message.Content, "Zulmara is going as Healer") {
 		t.Fatalf("press = %+v", rep.Message)
 	}
 }
@@ -53,11 +53,11 @@ func TestOutTakesTheOneSignedUpCharacter(t *testing.T) {
 	w := newPressWorld(t)
 	w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true)
 	w.addChar(t, w.gid, w.uid, keyDusk, "Duskstrider", true)
-	if rep := w.pick(t, "in", keyZulmara); !strings.HasPrefix(rep.Message.Content, "Zulmara is In") {
+	if rep := w.pick(t, "in", keyZulmara); !strings.HasPrefix(rep.Message.Content, "Zulmara is going") {
 		t.Fatalf("in = %+v", rep.Message)
 	}
 	rep := w.press(t, "out")
-	if !strings.HasPrefix(rep.Message.Content, "Zulmara is Out") {
+	if !strings.HasPrefix(rep.Message.Content, "Zulmara can't make") {
 		t.Fatalf("out = %+v, want Zulmara out with no select", rep.Message)
 	}
 	// With neither signed up, Out still asks which.

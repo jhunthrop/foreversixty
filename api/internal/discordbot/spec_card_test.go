@@ -89,7 +89,7 @@ func TestAnInWithNoSpecAsksWhichSpec(t *testing.T) {
 		t.Fatalf("reply = %+v, signups %d", rep, w.signups(t))
 	}
 	e := m.Embeds[0]
-	lead := fill(guideCopy.SpecLead, "{Name}", "Zulmara", "{State}", "In", "{Title}", "Onyxia's Lair", "{Date}", w.day())
+	lead := fill(guideCopy.SpecLead, "{Name}", "Zulmara", "{State}", "Going", "{Title}", "Onyxia's Lair", "{Date}", w.day())
 	if e.Title != guideCopy.SpecTitle || e.Description != lead || e.Color != classColorOf("paladin") ||
 		e.Thumbnail != pressAPI+"/v1/discord/tiles/crest/paladin.png" || e.Footer != cardFooter || e.Timestamp.IsZero() || e.Author != "" {
 		t.Fatalf("embed = %+v", e)
@@ -119,7 +119,7 @@ func TestOutNeverAsksAndAKnownSpecSignsUpAtOnce(t *testing.T) {
 	}
 	w.exec(t, `update guild_characters set raid_spec = 'paladin-protection' where character_key = $1`, keyZulmara)
 	rep := w.press(t, "in")
-	if !strings.HasPrefix(rep.Message.Content, "Zulmara is In as Tank") {
+	if !strings.HasPrefix(rep.Message.Content, "Zulmara is going as Tank") {
 		t.Fatalf("in = %q", rep.Message.Content)
 	}
 }
@@ -139,7 +139,7 @@ func TestTheSpecPickSavesAndSignsUpWithItsRole(t *testing.T) {
 	w := newPressWorld(t)
 	paladin(t, w)
 	rep := w.mustSpecPress(t, specPickID(w, "in", keyZulmara), "paladin-holy")
-	want := "Zulmara is In as Healer for Onyxia's Lair, " + w.day() + ". 1 of 40 signed up. Zulmara signs up as Holy from now on."
+	want := "Zulmara is going as Healer for Onyxia's Lair, " + w.day() + ". 1 of 40 signed up. Zulmara signs up as Holy from now on."
 	wantReply(t, rep, want, true, changeSpecButton(w, keyZulmara))
 	if w.raidSpecOf(t, keyZulmara) != "paladin-holy" {
 		t.Fatal("raid_spec not saved")
@@ -263,7 +263,7 @@ func TestAFailedSpecSaveStillAnswersTheSignUp(t *testing.T) {
 	paladin(t, w)
 	w.port.saveSpecErr = errors.New("boom")
 	rep := w.mustSpecPress(t, specPickID(w, "in", keyZulmara), "paladin-holy")
-	want := "Zulmara is In as Healer for Onyxia's Lair, " + w.day() + ". 1 of 40 signed up."
+	want := "Zulmara is going as Healer for Onyxia's Lair, " + w.day() + ". 1 of 40 signed up."
 	wantReply(t, rep, want, true, changeSpecButton(w, keyZulmara))
 	if w.signups(t) != 1 || w.raidSpecOf(t, keyZulmara) != "" || !strings.Contains(w.log.String(), "save_failed") {
 		t.Fatalf("signups %d spec %q log %s", w.signups(t), w.raidSpecOf(t, keyZulmara), w.log.String())

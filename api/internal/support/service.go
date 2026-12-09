@@ -12,6 +12,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/creators"
+	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 )
 
@@ -47,6 +48,8 @@ type Standing interface {
 type RoleBot interface {
 	GrantGuildRole(ctx context.Context, guildID, userID int64, roleID string) (string, error)
 	RemoveGuildRole(ctx context.Context, guildID, userID int64, roleID string) (string, error)
+	// SetGuildRoleIcon gives the role the Supporter seal as its icon.
+	SetGuildRoleIcon(ctx context.Context, guildID int64, roleID string) (string, error)
 }
 
 // Service is guild support. Gateway nil (Stripe not configured) refuses every write.
@@ -326,8 +329,24 @@ func (s *Service) SetDiscordRole(ctx context.Context, guildID, userID int64, rol
 	if err := s.Store.SetDiscordRole(ctx, guildID, role); err != nil {
 		return err
 	}
+	if role != nil {
+		s.setRoleIcon(ctx, guildID, *role)
+	}
 	s.SyncRoles(ctx, guildID)
 	return nil
+}
+
+// setRoleIcon gives a newly set Supporter role the red wax seal as its icon. A cosmetic perk
+// never fails the change it rides on: a refusal (no bot, a server under boost level 2, a role
+// above the bot) is logged and the role works without it.
+func (s *Service) setRoleIcon(ctx context.Context, guildID int64, roleID string) {
+	if s.Roles == nil {
+		return
+	}
+	word, err := s.Roles.SetGuildRoleIcon(ctx, guildID, roleID)
+	if err != nil || word != guilds.OutcomeGranted {
+		s.logger().Warn("support", "op", "role_icon", "guild_id", guildID, "outcome", word, "err", err)
+	}
 }
 
 // discordID reports whether s is a Discord snowflake: 17 to 20 digits.

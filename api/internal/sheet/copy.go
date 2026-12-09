@@ -15,7 +15,7 @@ const (
 	CopyEmpty       = "Empty"         // sheet.empty
 	CopyBisPick     = "BiS: "         // an empty /char slot's waiting pick
 	CopyUpgradePick = "Upgrade: "     // a pick whose gain is not modelled
-	CopyUpgrades    = "Upgrades"      // the centre's summary label
+	CopyUpgrades    = "Upgrades"      // the /char summary figure's label
 	CopySlotsOne    = "1 slot"
 	CopySlotsMany   = "%d slots"
 	CopyUpgrade     = "Upgrade available"                    // sheet.upgrade
@@ -23,7 +23,7 @@ const (
 	CopyMark        = "foreversixty.gg"                      // sheet.mark
 	CopyNotModelled = "Gain not modelled yet"                // item.notModelled
 	CopyAltOffHand  = "Off hand: none, two-handed main hand" // sheet.alt.offhand
-	CopyTwoHand     = "Two-hand in main hand"                // paperdoll: the off hand under a two-hander
+	CopyTwoHand     = "Two-handed"                           // web gearCopy.paperdoll.twoHanded: the covered off hand
 
 	altBisLead  = "Best in slot sheet, "
 	altCharLead = "Character sheet, "
@@ -109,20 +109,8 @@ func ShortSource(full string) string {
 	return out
 }
 
-// metaJoin joins a meta line's slot label to what follows it ("Head · Vendor: Mokvar").
+// metaJoin joins a line's parts ("Vosh'gajin · LBRS", "Off hand · Two-handed").
 const metaJoin = " · "
-
-// labelled leads each meta candidate with the slot's label, then offers the label alone, so
-// every cell names its slot whatever fits (the persona round's ruling).
-func labelled(label string, candidates ...string) []string {
-	out := make([]string, 0, len(candidates)+1)
-	for _, c := range candidates {
-		if c != "" {
-			out = append(out, label+metaJoin+c)
-		}
-	}
-	return append(out, label)
-}
 
 // metaCandidates is a /bis cell's meta lines, longest first and without repeats: the full
 // source line, then its short form.

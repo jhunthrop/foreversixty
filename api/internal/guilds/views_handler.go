@@ -45,6 +45,7 @@ func mountViewRoutes(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	})))
 	mux.HandleFunc("GET /v1/guilds/{id}/analytics", auth.RequireSession(s.analytics))
 	mux.HandleFunc("GET /v1/guilds/{id}/og.png", s.ogImage)
+	mux.HandleFunc("GET /v1/guilds/{id}/raids/{raid}/header.png", s.raidHeader)
 }
 
 func (s *Service) recordView(w http.ResponseWriter, r *http.Request, trustedProxyHops int) {

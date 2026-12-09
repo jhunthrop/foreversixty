@@ -12,9 +12,9 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
-	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
 	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
+	"github.com/jhunthrop/foreversixty/api/internal/zoneicons"
 )
 
 // reviewDirEnv names the folder TestDumpReviewPayloads writes every Discord-visible message
@@ -51,20 +51,53 @@ func TestDumpReviewPayloads(t *testing.T) {
 	}
 	writeEmojiMap(t, dir)
 	writeTiles(t, dir)
+	writeZoneTiles(t, dir)
+}
+
+// writeZoneTiles draws every raid zone's framed tile, as the zone tiles route serves it, into
+// tiles/zone-{icon}.png, from the site's icons (REVIEW_SPEC_ICONS_DIR).
+func writeZoneTiles(t *testing.T, dir string) {
+	icons := sheet.NewFileIcons(os.Getenv("REVIEW_SPEC_ICONS_DIR"))
+	for _, name := range zoneicons.Names() {
+		icon, err := icons.Icon(zoneicons.ForName(name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		png, err := sheet.ZoneTile(icon)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "tiles", "zone-"+zoneicons.ForName(name)+".png"), png, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
 }
 
 // writeEmojiMap is emoji.json: each application emoji's name and the image it is drawn from
-// (a spec's build icon by its file name, or a quality dot's PNG under emoji/), for the boards.
+// (the ringed spec emoji and the quality dots, as PNGs under emoji/), for the boards.
 func writeEmojiMap(t *testing.T, dir string) {
 	out := map[string]string{}
-	for _, sp := range raidspec.All() {
-		out[sp.Emoji()] = "icon:" + sp.Icon
+	if err := os.MkdirAll(filepath.Join(dir, "emoji"), 0o755); err != nil {
+		t.Fatal(err)
 	}
-	dots, err := sheet.QualityDots()
+	// The spec emoji as the sync uploads them: the ringed PNGs, from the site's icons
+	// (REVIEW_SPEC_ICONS_DIR, web/public/data/{build}/icons; the data builds lack some).
+	iconsDir := os.Getenv("REVIEW_SPEC_ICONS_DIR")
+	if iconsDir == "" {
+		t.Fatal("REVIEW_SPEC_ICONS_DIR is not set: point it at web/public/data/{build}/icons")
+	}
+	specs, err := EmojiImages(iconsDir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := os.MkdirAll(filepath.Join(dir, "emoji"), 0o755); err != nil {
+	for _, e := range specs {
+		if err := os.WriteFile(filepath.Join(dir, "emoji", e.Name+".png"), e.PNG, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		out[e.Name] = "emoji/" + e.Name + ".png"
+	}
+	dots, err := sheet.QualityDots()
+	if err != nil {
 		t.Fatal(err)
 	}
 	for _, dot := range dots {
@@ -122,7 +155,9 @@ func reviewRaid() notify.RaidPosted {
 		StartsAt: boardStart, Timezone: "America/Chicago",
 		RaidURL:  reviewSite + "/guild/us/normal/olympus-xxvii/raids/7",
 		CrestURL: reviewSite + "/icons/hd/crests/warrior.webp",
-		RaidID:   7, Counts: notify.RaidCounts{In: 23, Late: 2, Bench: 1, Out: 3, Tanks: 3, Healers: 6, DPS: 14},
+		// The rendered header (card.RenderRaidHeader); render.mjs maps it to raid-header-horde.png.
+		HeaderURL: reviewSite + "/v1/guilds/2/raids/7/header.png?v=review",
+		RaidID:    7, Counts: notify.RaidCounts{In: 23, Late: 2, Bench: 1, Out: 3, Tanks: 3, Healers: 6, DPS: 14},
 		Size: 40, SizeKnown: true,
 		Target:  &notify.RoleTarget{Tanks: 2, Healers: 8, Melee: 10, Ranged: 20},
 		Missing: []string{"Windfury Totem"}, Short: []string{"Blessing of Kings"},
@@ -153,19 +188,17 @@ func webhookPosts() []webhookPost {
 			RaidPosted: reviewRaid(),
 			// The night /report shows (report-pick): 3 wipes, 14 deaths, 2 h 41 min, its awards.
 			Kills: []notify.ReportKill{{Boss: "Onyxia", Duration: 102 * time.Second}},
-			Wipes: 3, Came: 22, Signed: 23, LootItems: 7, Time: 161 * time.Minute, Deaths: 14,
+			Wipes: 3, Came: 22, Signed: 23, LootItems: 4, Time: 161 * time.Minute, Deaths: 14,
 			Loot: []notify.ReportLoot{
-				{Item: "Deathbringer", Winner: "Kraggor"}, {Item: "Vis'kag the Bloodletter", Winner: "Corvane"},
-				{Item: "Eskhandar's Collar", Winner: "Zulmara"}, {Item: "Ring of Binding", Winner: "Ironvale"},
-				{Item: "Sapphiron Drape", Winner: "Pyrewisp"}, {Item: "Bloodfang Hood", Winner: "Duskmantle"},
-				{Item: "Netherwind Crown", Winner: "Frostwhisk"},
+				{Item: "Deathbringer", Winner: "Kraggor"}, {Item: "Eskhandar's Collar", Winner: "Zulmara"},
+				{Item: "Bloodfang Hood", Winner: "Duskmantle"}, {Item: "Netherwind Crown", Winner: "Frostwhisk"},
 			},
 			TopParses: []notify.ReportParse{
 				{Name: "Zulmara", Metric: "DPS", Boss: "Onyxia", Value: 812},
 				{Name: "Corvane", Metric: "DPS", Boss: "Onyxia", Value: 776},
 				{Name: "Pyrewisp", Metric: "DPS", Boss: "Onyxia", Value: 741},
 			},
-			CoachReady: true,
+			ZoneTileURL: sheet.ZoneTileURL(reviewSite, gearBuild, zoneicons.For("raid:onyxias-lair")),
 		}, at)},
 	}
 }

@@ -216,7 +216,7 @@ func (s *Store) Guild(ctx context.Context, region, ruleset, name string) (Guild,
 		return Guild{}, false, fmt.Errorf("rankings: read guild: %w", err)
 	}
 	out.Guild.CrestURL = guilds.CrestURL(s.APIBaseURL, out.Guild.ID, crestKey)
-	facts, err := (&guilds.Store{Pool: s.Pool}).PreviewFacts(ctx, out.Guild.ID)
+	facts, err := (&guilds.Store{Pool: s.Pool}).PreviewFacts(ctx, out.Guild.ID, time.Now())
 	if err != nil {
 		return Guild{}, false, fmt.Errorf("rankings: guild preview: %w", err)
 	}

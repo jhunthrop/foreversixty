@@ -7,7 +7,9 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
+	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
+	"github.com/jhunthrop/foreversixty/api/internal/zoneicons"
 )
 
 // officerGuilds is the real guilds service with the officer reads scripted: what each read
@@ -30,7 +32,11 @@ type officerGuilds struct {
 	reports   map[int64]*guilds.ReportAnswer
 	// items answers BuildItem by id; an id it does not hold reads item level 74.
 	items map[int]trees.Item
+	// zone is the guild's raid zone; empty reads as UTC.
+	zone string
 }
+
+func (o *officerGuilds) GuildRaidTimezone(context.Context, int64) (string, error) { return o.zone, nil }
 
 func (o *officerGuilds) PlannedRaids(ctx context.Context, guildID int64, now time.Time) ([]guilds.Raid, error) {
 	if o.planned != nil {
@@ -149,7 +155,7 @@ func onyxiaReport(officer, public bool) *guilds.ReportAnswer {
 		Loot:        []guilds.ReportLootBoss{{Boss: "Onyxia", Awards: loot}},
 	}
 	return &guilds.ReportAnswer{
-		Raid: guilds.RaidView{ID: 7, Title: "Onyxia's Lair", Status: guilds.RaidDone, GuildTimezone: &tz,
+		Raid: guilds.RaidView{ID: 7, Title: "Onyxia's Lair", Status: guilds.RaidDone, GuildTimezone: &tz, ZoneIcon: zoneicons.For("raid:onyxias-lair"),
 			StartsAt: time.Date(2026, 12, 11, 2, 0, 0, 0, time.UTC), Match: &guilds.MatchView{ReportID: "abc"},
 			Night: &guilds.NightView{Signed: 23, Came: 22, Kills: 1, Wipes: 3, Deaths: 14, DurationMS: (2*60 + 41) * 60_000}},
 		Report: report, Officer: officer, Public: public,
@@ -190,6 +196,10 @@ func TestReportMemberAndOfficer(t *testing.T) {
 	wantTitle := specString(t, pressHeading, "`/report`", 0, map[string]string{"Title": "Onyxia's Lair", "Weekday": "Thu", "d": "10", "Month": "Dec"})
 	if head.Title != wantTitle || head.Color != doneGreen || head.Description != "22 of 23 came · 1 kill · 3 wipes · 14 deaths · 2 h 41 min" {
 		t.Fatalf("head = %q %d %q", head.Title, head.Color, head.Description)
+	}
+	// The zone in the ledger frame (dark ledger d2).
+	if !strings.HasSuffix(head.Thumbnail, sheet.ZonePath+lookupBuild+"/inv_misc_head_dragon_black.png") {
+		t.Fatalf("thumbnail = %q", head.Thumbnail)
 	}
 	fields := headFields(member)
 	if fields[segment(1)] != "1. Onyxia 1:42 after 3 wipes" {
