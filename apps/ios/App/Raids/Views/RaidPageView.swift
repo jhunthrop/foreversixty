@@ -337,8 +337,9 @@ struct SignupCard: View {
             } else if facts.chip == .done {
                 EmptyView()
             } else {
+                let sticky = StickyAnswerBar.character(facts: facts, currentKey: currentKey)?.characterKey
                 ForEach(facts.viewerCharacters(currentKey: currentKey), id: \.characterKey) { character in
-                    SignupBlockView(controller: controller, character: character)
+                    SignupBlockView(controller: controller, character: character, showsAnswer: character.characterKey != sticky)
                 }
                 if controller.showsReminderAsk {
                     ReminderAskView { turnOn in Task { await controller.answerReminderAsk(turnOn: turnOn) } }

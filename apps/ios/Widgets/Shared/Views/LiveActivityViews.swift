@@ -90,7 +90,7 @@ struct RaidLiveLockView: View {
             HStack(spacing: 10) {
                 zoneIcon
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(attributes.zoneName).font(.custom(FSFont.bodyBold, size: 17, relativeTo: .headline))
+                    Text(attributes.zoneName).font(.custom(FSFont.title, size: 20, relativeTo: .headline))
                         .foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
                     Text(Self.answerLine(attributes, state)).font(.custom(FSFont.body, size: 13, relativeTo: .footnote))
                         .foregroundStyle(FSColor.ledgerInk1).lineLimit(1)

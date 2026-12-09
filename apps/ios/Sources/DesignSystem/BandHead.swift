@@ -28,6 +28,48 @@ public extension View {
             .navigationBarTitleDisplayMode(.inline)
             .background { BandBar(hidesTitleAtRest: true).frame(width: 0, height: 0).accessibilityHidden(true) }
     }
+
+    /// A tab root's bar (dark ledger ios-2, -4, -5): the same short leather bar as a pushed screen,
+    /// the title on the canvas under it (`PageTitle`), shown in the bar once it scrolls under.
+    func tabRootBar(_ title: String) -> some View {
+        pushedBandBar(title)
+    }
+}
+
+/// A tab root's title on the canvas (ios-2, -4, -5): the display face at the title size, its facts
+/// under it, an optional trailing action (Mark all read) on the title's line.
+public struct PageTitle<Facts: View, Trailing: View>: View {
+    private let title: String
+    private let facts: Facts
+    private let trailing: Trailing
+
+    public init(_ title: String, @ViewBuilder facts: () -> Facts, @ViewBuilder trailing: () -> Trailing) {
+        self.title = title
+        self.facts = facts()
+        self.trailing = trailing()
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: BandHead<EmptyView, EmptyView, EmptyView>.factsGap) {
+            HStack(alignment: .firstTextBaseline, spacing: FSSpace.space3) {
+                Text(title)
+                    .type(FSType.title)
+                    .foregroundStyle(FSColor.ledgerInk1)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                trailing
+            }
+            facts
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+public extension PageTitle where Trailing == EmptyView {
+    init(_ title: String, @ViewBuilder facts: () -> Facts) {
+        self.init(title, facts: facts, trailing: { EmptyView() })
+    }
 }
 
 /// A pushed screen's head on the band (the guide reader's and the character's pattern, shared): an

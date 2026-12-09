@@ -158,6 +158,14 @@ enum HomeBlockContent: Equatable, Identifiable {
         case .notice: "notice"
         }
     }
+
+    /// The next raid in any of its forms: the raid-day card, the line, raid night.
+    var isRaid: Bool {
+        switch self {
+        case .raidCard, .raidLine, .raidLive: true
+        default: false
+        }
+    }
 }
 
 /// What Home shows.

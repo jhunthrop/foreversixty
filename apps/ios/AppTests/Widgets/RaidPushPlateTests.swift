@@ -1,0 +1,47 @@
+@testable import ForeverSixty
+import DesignSystem
+import Models
+import SnapshotTesting
+import SwiftUI
+import Testing
+import UIKit
+
+/// The raid push's plate (dark ledger ios-7): what it says, and the plate as the content extension
+/// draws it over the system's answers.
+@MainActor
+@Suite("Raid push plate")
+struct RaidPushPlateTests {
+    @Test("signed against the size, the meters against the guild's target")
+    func lines() throws {
+        let raid = try RaidFixture.raid()
+        let signed = raid.counts.signedIn + raid.counts.late
+        #expect(RaidPushPlateView.signedLine(raid) == raid.size.map { Copy.raidCount(n: signed, size: $0) } ?? Copy.raidCountNoSize(n: signed))
+        let meters = RaidPushPlateView.meters(raid)
+        if let target = raid.compTarget {
+            #expect(meters.map(\.want) == [target.tanks, target.healers, target.melee + target.ranged])
+            #expect(meters.map(\.have) == [raid.counts.tanks, raid.counts.healers, raid.counts.dps])
+        } else {
+            #expect(meters.isEmpty)
+        }
+    }
+
+    @Test("the plate as the notification draws it")
+    func plate() throws {
+        let raid = try RaidFixture.raid()
+        let width: CGFloat = 370
+        let view = RaidPushPlateView(raid: raid)
+            .frame(width: width)
+            .padding(16)
+            .background(FSColor.ledgerSurfaceCanvas)
+            .preferredColorScheme(.dark)
+        let traits = UITraitCollection { $0.userInterfaceStyle = .dark }
+        assertSnapshot(
+            of: view,
+            as: .image(
+                precision: SnapshotTolerance.precision, perceptualPrecision: SnapshotTolerance.perceptualPrecision,
+                layout: .fixed(width: width + 32, height: 220), traits: traits
+            ),
+            testName: "ios-push-plate"
+        )
+    }
+}

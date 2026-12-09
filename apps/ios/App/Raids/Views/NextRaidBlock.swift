@@ -155,25 +155,42 @@ struct OfficerItemsView: View {
     }
 }
 
-/// The next raid on another day (mocks ios-home-60, -answered): one line with its answers, on a panel.
+/// The next raid on another day (dark ledger ios-1): the same ornate plate on the cave as raid day,
+/// with the date in place of the countdown. The guild and the date, the zone, who is coming, the
+/// role tally, who the answer is for, then the five answers.
 struct NextRaidLineView: View {
     let content: NextRaidContent
     let build: String
     var actions = NextRaidActions()
 
+    static let ruleGap: CGFloat = 14
+
     var body: some View {
-        PanelBlock {
+        LeadPanel {
             Button(action: actions.openRaid) {
-                PanelRow(content.line.title, sub: Text(content.line.sub), last: true) {
+                HStack(alignment: .center, spacing: FSSpace.space3) {
+                    VStack(alignment: .leading, spacing: FSSpace.space1) {
+                        Text(content.place).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
+                        Text(content.zone)
+                            .type(FSType.cardTitle)
+                            .foregroundStyle(FSColor.ledgerInk1)
+                            .shadow(color: .black.opacity(PanelShadow.opacity), radius: PanelShadow.radius, y: PanelShadow.drop)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(content.line.sub).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     ItemIconView(icon: content.icon, quality: nil, build: build, size: FSSize.icon40).parityItem(.image)
                 }
+                .contentShape(.rect)
             }
-            .buttonStyle(RowPressStyle())
+            .buttonStyle(.plain)
             // The role tally on one line (`Healers 5/8 · 3 short`, a short role in wipe red; `Healers 6` without a target).
-            // Round 4, row 6: 8 pt between the tally and the Segmented, as Android.
-            if !content.tally.isEmpty { RaidTallyLine(roles: content.tally).padding(.bottom, FSSpace.space2) }
+            if !content.tally.isEmpty { RaidTallyLine(roles: content.tally).padding(.top, FSSpace.space2) }
+            GiltRule().padding(.vertical, Self.ruleGap)
+            if let who = content.who ?? (content.answer.isEmpty ? nil : content.answer) {
+                Text(who).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).padding(.bottom, FSSpace.space2)
+            }
             RaidAnswerControl(content: content, actions: actions, question: true)
-                .padding(.bottom, content.tally.isEmpty ? FSSpace.space1 : 0)
         }
         .parityRegion(.countdowns)
     }

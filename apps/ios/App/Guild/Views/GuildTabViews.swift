@@ -12,28 +12,52 @@ struct GuildTabActions {
     var officer: (OfficerShortcut.Kind) -> Void = { _ in }
 }
 
-/// The guild head: the crest (the faction mark when the guild has none), the name, members and
-/// faction; below 60 the level spread under it as three figures.
+/// The guild head on the canvas (dark ledger ios-2): the crest (the faction mark when the guild has
+/// none), the name in the display face, members, faction and realm; an officer's shortcuts on the
+/// bronze buttons under it; below 60 the level spread on a plate.
 struct GuildHeadBlock: View {
     let head: GuildTabHead
     let spread: GuildSpread?
+    var officer: [OfficerShortcut] = []
+    var open: (OfficerShortcut.Kind) -> Void = { _ in }
 
     static let crest: CGFloat = 48
 
     var body: some View {
-        PanelBlock {
-            HStack(alignment: .top, spacing: FSSpace.space3) {
+        VStack(alignment: .leading, spacing: FSSpace.space3) {
+            HStack(alignment: .center, spacing: FSSpace.space3) {
                 GuildCrestMark(url: head.crestURL, faction: head.faction, size: Self.crest)
-                VStack(alignment: .leading, spacing: 0) {
-                    PanelTitle(head.name)
+                PageTitle(head.name) {
                     Text(head.line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
                 }
-                Spacer(minLength: 0)
             }
-            .padding(.vertical, FSSpace.space2)
-            if let spread { SpreadFigures(spread: spread) }
+            if !officer.isEmpty { OfficerButtons(rows: officer, open: open) }
+            if let spread { PanelBlock { SpreadFigures(spread: spread) } }
         }
         .parityRegion(.section(Copy.tabGuild))
+    }
+}
+
+/// An officer's shortcuts (ios-2): Plan a raid, Applications with the count, Setup with its progress,
+/// as bronze buttons that wrap to a second line when they do not fit.
+struct OfficerButtons: View {
+    let rows: [OfficerShortcut]
+    let open: (OfficerShortcut.Kind) -> Void
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: FSSpace.space2) { buttons }
+            VStack(alignment: .leading, spacing: FSSpace.space2) { buttons }
+        }
+    }
+
+    private var buttons: some View {
+        ForEach(rows) { row in
+            Button(row.count.map { "\(row.title) · \($0)" } ?? row.title) { open(row.kind) }
+                .buttonStyle(LedgerButtonStyle(.secondary, height: FSTarget.min, padX: 14))
+                .lineLimit(1)
+                .accessibilityIdentifier("guild-officer-\(row.kind.rawValue)")
+        }
     }
 }
 
@@ -57,7 +81,6 @@ private struct SpreadFigures: View {
             figure(String(spread.third), spread.thirdLabel, spread.own ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
         }
         .padding(.vertical, FSSpace.space2)
-        .overlay(alignment: .top) { Hairline(FSColor.ledgerLineInset) }
         .accessibilityElement(children: .combine)
     }
 
@@ -350,28 +373,5 @@ struct GuildLootSection: View {
         var line = AttributedString(name)
         line.foregroundColor = yours ? FSColor.ledgerMetalGilt : ClassColor.of(className)
         return Text(line)
-    }
-}
-
-/// Officer (spec 2.3): Plan a raid, Applications with their count, Setup with its progress; one tap each.
-struct OfficerSection: View {
-    let rows: [OfficerShortcut]
-    let open: (OfficerShortcut.Kind) -> Void
-
-    var body: some View {
-        if !rows.isEmpty {
-            PanelSection(Copy.guildTabOfficer) {
-                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                    Button { open(row.kind) } label: {
-                        PanelRow(
-                            row.title, sub: row.line.map { Text($0) }, last: index == rows.count - 1, chevron: true, value: row.count,
-                            lead: { EmptyView() }, trail: { EmptyView() }
-                        )
-                    }
-                    .buttonStyle(RowPressStyle())
-                    .accessibilityIdentifier("guild-officer-\(row.kind.rawValue)")
-                }
-            }
-        }
     }
 }

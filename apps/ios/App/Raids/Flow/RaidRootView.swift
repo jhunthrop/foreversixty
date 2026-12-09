@@ -119,11 +119,12 @@ struct RaidGuildView: View {
     var body: some View {
         if let stamp = content.offlineStamp { OfflineStrip(text: Copy.offlineStrip(time: stamp)) }
         if let stale = content.staleStamp { StaleStrip(time: stale, retry: actions.retry) }
-        // Under 60 the guild leads (spec 2.1); at 60 the raid does (2.2).
-        if let tab = content.tab, tab.leveler { GuildHeadBlock(head: tab.head, spread: tab.spread) }
+        // Dark ledger ios-2: the guild's head leads on the canvas, an officer's shortcuts under it, then the raid.
+        if let tab = content.tab {
+            GuildHeadBlock(head: tab.head, spread: tab.spread, officer: tab.officer, open: actions.guild.officer)
+        }
         raid
         if let tab = content.tab {
-            if !tab.leveler { GuildHeadBlock(head: tab.head, spread: tab.spread) }
             GuildRosterSection(content: tab, open: actions.guild.openRoster)
             GuildLootSection(night: tab.lootNight, loot: tab.loot, open: actions.guild.openLoot)
             GuildLogsSection(logs: tab.logs, actions: actions.guild)
@@ -137,8 +138,16 @@ struct RaidGuildView: View {
         if let night = content.night {
             RaidNightBlock(content: night)
         } else if let next = content.next {
-            RaidHeadView(content: next, notes: content.notes, actions: actions.raid).parityRegion(RaidRootView.nextRaidRegion)
-                .environment(\.answersOffline, content.offlineStamp != nil)
+            VStack(alignment: .leading, spacing: FSSpace.space2) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(Copy.raidTabNextRaid).font(ScaledType.sectionTitle).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: FSSpace.space2)
+                    Button("\(Copy.sharedHomeRaidPageLink) ›", action: actions.raid.openRaid).buttonStyle(GoldLinkStyle())
+                }
+                RaidHeadView(content: next, notes: content.notes, actions: actions.raid)
+                    .environment(\.answersOffline, content.offlineStamp != nil)
+            }
+            .parityRegion(RaidRootView.nextRaidRegion)
             raidsOpen
             // G3: an officer's open items sit directly under the head, the officer's rows with them; then your job.
             needsYou
@@ -180,10 +189,9 @@ struct RaidGuildView: View {
         }
     }
 
-    /// An officer's shortcuts and the raid's assignments, read only (spec 2.3, 2.3a).
+    /// The raid's assignments, read only (spec 2.3a); an officer's shortcuts sit under the guild's head.
     @ViewBuilder
     private var officer: some View {
-        if let tab = content.tab { OfficerSection(rows: tab.officer, open: actions.guild.officer) }
         if let assignments = content.assignments { AssignmentsSection(encounters: assignments, openPlanner: actions.guild.openPlanner) }
     }
 
@@ -329,9 +337,16 @@ struct RaidHeadView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        PanelBlock {
+        LeadPanel {
             VStack(alignment: .leading, spacing: 0) {
                 Button(action: actions.openRaid) { line }.buttonStyle(RowPressStyle())
+                let meters = content.tally.compactMap(\.meter)
+                if !meters.isEmpty, meters.count == content.tally.count {
+                    FSTally(meters).padding(.top, FSSpace.space3)
+                } else if !content.tally.isEmpty {
+                    RaidTallyLine(roles: content.tally).padding(.top, FSSpace.space3)
+                }
+                GiltRule().padding(.top, FSSpace.space3)
                 RaidAnswerControl(content: content, actions: actions).padding(.top, FSSpace.space3)
                 if let notes {
                     Text((try? AttributedString(markdown: notes)) ?? AttributedString(notes))

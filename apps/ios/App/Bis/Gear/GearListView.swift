@@ -24,18 +24,35 @@ struct GearListView: View {
     var body: some View {
         ScrollView {
             BandPage {
-                EmptyView()
-            } content: {
-                PaperdollHeader(
-                    title: content.title, figure: content.figure, unit: content.unit, portrait: portrait,
-                    slots: content.slots.map(paperdollSlot),
-                    onSelect: { id in content.slots.first { $0.slot == id }?.pick.map { actions.openItem($0.item) } }
-                ) {
-                    GearListLine(facts: content.facts, summary: content.summary, change: actions.openPicker)
-                } icon: { item in
-                    let look = looks[item.id]
-                    ItemIconView(icon: look?.icon, quality: look?.quality, build: build, size: Self.socketIcon).parityItem(.image)
+                PageTitle(AppTab.gear.title) {
+                    Text(content.title).type(FSType.factLine).foregroundStyle(FSColor.ledgerMetalGilt)
                 }
+                .padding(.horizontal, FSSpace.space4)
+                .padding(.top, FSSpace.space2)
+            } content: {
+                GearSummaryPlate(content: content, change: actions.openPicker)
+                tonight
+                VStack(alignment: .leading, spacing: FSSpace.space2) {
+                    Text(Copy.gearEverySlot).font(ScaledType.sectionTitle).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
+                    PaperdollHeader(
+                        title: content.title, figure: content.figure, unit: content.unit, portrait: portrait,
+                        slots: content.slots.map(paperdollSlot),
+                        onSelect: { id in content.slots.first { $0.slot == id }?.pick.map { actions.openItem($0.item) } }
+                    ) {
+                        EmptyView()
+                    } icon: { item in
+                        let look = looks[item.id]
+                        ItemIconView(icon: look?.icon, quality: look?.quality, build: build, size: Self.socketIcon).parityItem(.image)
+                    }
+                }
+            }
+        }
+        .tabRootScroll()
+        .screenGround()
+    }
+
+    @ViewBuilder
+    private var tonight: some View {
                 if !content.tonight.isEmpty {
                     PanelSection(Copy.gearWhereTonight) {
                         ForEach(Array(content.tonight.enumerated()), id: \.element.id) { index, place in
@@ -48,10 +65,6 @@ struct GearListView: View {
                         }
                     }
                 }
-            }
-        }
-        .tabRootScroll()
-        .screenGround()
     }
 
     /// What the place gives, then `2 upgrades · +20.4 DPS` on its own line.
@@ -83,6 +96,36 @@ struct GearListView: View {
 }
 
 /// The line that names the list, `60 raid · Alliance · 4 of 17 slots on the list · Change` (14/20).
+/// Gear's summary (ios-4): the ornate plate with the list's line and what the answer adds up to,
+/// the set's figure on the right, Change on the bronze button.
+struct GearSummaryPlate: View {
+    let content: GearContent
+    let change: () -> Void
+
+    var body: some View {
+        PanelBlock(frame: .ornate, padding: EdgeInsets(top: 18, leading: 18, bottom: 16, trailing: 18)) {
+            HStack(alignment: .firstTextBaseline, spacing: FSSpace.space3) {
+                Text(content.facts).type(FSType.factLine).foregroundStyle(FSColor.ledgerInk1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let figure = content.figure {
+                    Text("\(Text(figure).font(.custom(FSFont.title, size: 30, relativeTo: .title))) \(Text(content.unit).foregroundColor(FSColor.ledgerInk2))")
+                        .type(FSType.factLine).foregroundStyle(FSColor.ledgerInk1)
+                        .fixedSize()
+                }
+            }
+            if let summary = content.summary, !summary.line.isEmpty {
+                Text(summary.line).type(RowType.sub).foregroundStyle(summary.stale ? FSColor.ledgerWarn : FSColor.ledgerInk2)
+                    .padding(.top, FSSpace.space1)
+            }
+            Button(Copy.gearChange, action: change)
+                .buttonStyle(LedgerButtonStyle(.secondary, fullWidth: false))
+                .accessibilityHint(Copy.bisPickerTitle)
+                .padding(.top, FSSpace.space3)
+        }
+        .parityRegion(.controls)
+    }
+}
+
 struct GearListLine: View {
     let facts: String
     /// `+157.6 DPS from 13 upgrades · synced 2 h ago`, muted under the line; a stale age in the warning tone.

@@ -13,8 +13,14 @@ struct StickyAnswerBar: View {
     static let id = "raid-page"
     private static let tearAllowance: CGFloat = 12
 
+    /// The character the bar answers for: the first verified one while sign-ups are open.
+    static func character(facts: RaidFacts, currentKey: String?) -> RaidViewerCharacter? {
+        guard facts.isSignable else { return nil }
+        return facts.viewerCharacters(currentKey: currentKey).first(where: \.verified)
+    }
+
     var body: some View {
-        if facts.isSignable, let character = facts.viewerCharacters(currentKey: currentKey).first(where: \.verified) {
+        if let character = Self.character(facts: facts, currentKey: currentKey) {
             let key = character.characterKey
             VStack(alignment: .leading, spacing: FSSpace.space2) {
                 Text(Copy.raidTabAs(name: character.name, role: RaidRole.label(character.role)))

@@ -60,9 +60,8 @@ struct BisScreen: View {
             root
                 .refreshable { await model.refresh() }
                 .modifier(BisSearchMode(text: $model.searchText, isUniversal: search != nil))
-                // Round 5 on iOS (m-ios-gear): the tab's large title on the band, under the profile button.
-                .navigationTitle(AppTab.gear.title)
-                .toolbarTitleDisplayMode(.large)
+                // Dark ledger ios-4: the short bar, the title and the spec on the canvas.
+                .tabRootBar(AppTab.gear.title)
                 .tabRootChrome()
                 .navigationDestination(isPresented: $listShown) {
                     list.refreshable { await model.refresh() }.pushedBandBar(Copy.bisTitle)
@@ -122,7 +121,6 @@ struct BisScreen: View {
                 portrait: portrait,
                 actions: GearActions(openPicker: { model.isPickerPresented = true }, openItem: open)
             )
-            .bandBar()
             .safeAreaInset(edge: .top, spacing: 0) { strips(offlineSince) }
         } else if let notice = GearPresenter(context: model.context).notice(phase: model.phase, title: model.specLabel(model.context.selection)) {
             // No list for the spec and band, or it did not load: the Gear tab's list line and one row.

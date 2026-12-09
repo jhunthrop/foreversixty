@@ -40,7 +40,7 @@ struct HomeFlowView: View {
                 case .loading: loading
                 case .failed: failed
                 case let .loaded(blocks):
-                    ForEach(blocks) { block in self.block(block) }
+                    ForEach(Self.raidFirst(blocks)) { block in self.block(block) }
                 }
             }
         }
@@ -48,6 +48,12 @@ struct HomeFlowView: View {
         .environment(\.answersOffline, content.offlineStamp != nil)
         .tabRootScroll()
         .screenGround()
+    }
+
+    /// The board's order (dark ledger ios-1): the next raid leads under the head, the other blocks
+    /// keep the server's order after it.
+    static func raidFirst(_ blocks: [HomeBlockContent]) -> [HomeBlockContent] {
+        blocks.filter(\.isRaid) + blocks.filter { !$0.isRaid }
     }
 
     private var loading: some View {

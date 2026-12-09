@@ -48,12 +48,10 @@ struct ActivityScreen: View {
                         )
                     )
                     .refreshable { await model.load() }
-                    .bandBar()
                 }
             }
-            // Round 5 on iOS (m-ios-activity): the tab's large title on the band, the chips under it.
-            .navigationTitle(AppTab.activity.title)
-            .toolbarTitleDisplayMode(.large)
+            // Dark ledger ios-5: the short bar, the title and Mark all read on the canvas, the chips under it.
+            .tabRootBar(AppTab.activity.title)
             .tabRootChrome()
         }
         .task {
@@ -89,8 +87,21 @@ struct ActivityView: View {
     var body: some View {
         ScrollView {
             BandPage {
-                // Nothing to filter with no rows at all: no chips under the bar.
-                if !isEmpty { ActivityFilterChips(filter: filter, select: actions.select) }
+                VStack(alignment: .leading, spacing: FSSpace.space3) {
+                    PageTitle(AppTab.activity.title) {
+                        EmptyView()
+                    } trailing: {
+                        if hasUnread {
+                            Button(Copy.activityMarkAllRead, action: actions.markAllRead).buttonStyle(GoldLinkStyle())
+                        }
+                    }
+                    // The chips scroll to the edge; the title's line keeps the side margin for Mark all read.
+                    .padding(.trailing, FSSpace.space4)
+                    // Nothing to filter with no rows at all: no chips under the title.
+                    if !isEmpty { ActivityFilterChips(filter: filter, select: actions.select) }
+                }
+                .padding(.leading, FSSpace.space4)
+                .padding(.top, FSSpace.space2)
             } content: {
                 switch phase {
                 case .loading:
@@ -130,16 +141,24 @@ struct ActivityView: View {
         return false
     }
 
+    private var hasUnread: Bool {
+        sections.sections.contains { $0.rows.contains { !$0.row.read } }
+    }
+
+    /// A day's group (ios-5): the muted label on its gilt rule, the rows on one plate.
     private func daySection(_ section: ActivitySections.Section, first: Bool) -> some View {
-        let markAll = first && section.rows.contains { !$0.row.read }
-        return PanelSection(section.day.title, action: markAll ? (Copy.activityMarkAllRead, actions.markAllRead) : nil) {
-            ForEach(Array(section.rows.enumerated()), id: \.element.id) { index, item in
-                Button { actions.open(item.row) } label: {
-                    ActivityRowView(row: item.row, line: item.row.body, meta: item.when, build: build, last: index == section.rows.count - 1)
+        VStack(alignment: .leading, spacing: FSSpace.space2) {
+            GroupRule(section.day.title).padding(.horizontal, FSSpace.space1)
+            PanelBlock {
+                ForEach(Array(section.rows.enumerated()), id: \.element.id) { index, item in
+                    Button { actions.open(item.row) } label: {
+                        ActivityRowView(row: item.row, line: item.row.body, meta: item.when, build: build, last: index == section.rows.count - 1)
+                    }
+                    .buttonStyle(RowPressStyle())
                 }
-                .buttonStyle(RowPressStyle())
             }
         }
+        .parityRegion(.section(section.day.title))
     }
 }
 

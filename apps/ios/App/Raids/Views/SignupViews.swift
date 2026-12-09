@@ -99,6 +99,8 @@ struct SignupBlockView: View {
     var showsNote = true
     /// The raid page reserves the status line; the next raid card draws it only with text.
     var reservesStatus = true
+    /// False for the character the raid page's sticky bar answers for: the answer shows once.
+    var showsAnswer = true
     @FocusState private var noteFocused: Bool
 
     var body: some View {
@@ -113,8 +115,10 @@ struct SignupBlockView: View {
                     : nil
             )
             if character.verified {
-                SegmentsView(characterName: character.name, block: block, enabled: controller.segmentsEnabled(key)) { state in
-                    Task { await controller.press(key, state) }
+                if showsAnswer {
+                    SegmentsView(characterName: character.name, block: block, enabled: controller.segmentsEnabled(key)) { state in
+                        Task { await controller.press(key, state) }
+                    }
                 }
                 StatusLineView(status: controller.restingStatus(key), reserves: reservesStatus)
                 if showsNote, block.shown != nil {
