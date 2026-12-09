@@ -47,7 +47,12 @@ test('forced colors', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto(PROOF_PAGE);
   for (const part of ['.desk', '.paper']) {
-    expect(await page.locator(part).first().evaluate((el) => getComputedStyle(el).display)).toBe('none');
+    expect(
+      await page
+        .locator(part)
+        .first()
+        .evaluate((el) => getComputedStyle(el).display),
+    ).toBe('none');
   }
   const highlight = await systemColour(page, 'Highlight');
   const door = page.locator('.side .door[aria-current]').first();
@@ -67,7 +72,9 @@ test('forced colors', async ({ page }) => {
 test('prefers contrast more', async ({ page }) => {
   await page.emulateMedia({ contrast: 'more' });
   await page.goto(PROOF_PAGE);
-  const deskTile = await page.locator('.desk').evaluate((el) => getComputedStyle(el, '::before').backgroundImage);
+  const deskTile = await page
+    .locator('.desk')
+    .evaluate((el) => getComputedStyle(el, '::before').backgroundImage);
   expect(deskTile).toBe('none');
   expect(await probe(page, 'ui-surface', 'background-image')).toBe('none');
   const muted = await page.evaluate(() =>

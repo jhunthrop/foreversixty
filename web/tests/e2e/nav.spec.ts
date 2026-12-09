@@ -291,7 +291,9 @@ test.describe('the paper nav', () => {
 test.describe('the phone drawer', () => {
   test.skip(() => test.info().project.name !== 'mobile', 'phone layout only');
 
-  test('the current door\'s ribbon tail crosses the torn edge onto the desk (spec 2.8, 2.9)', async ({ page }) => {
+  test("the current door's ribbon tail crosses the torn edge onto the desk (spec 2.8, 2.9)", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/guides');
     await openPhoneNav(page);

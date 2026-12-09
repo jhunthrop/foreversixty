@@ -53,7 +53,12 @@
   data-testid={testid}
   data-region={region}
 >
-  {#if art === 'cave'}<div class="ui-frame-art" data-raid-art aria-hidden="true" bind:this={artLayer}></div>{/if}
+  {#if art === 'cave'}<div
+      class="ui-frame-art"
+      data-raid-art
+      aria-hidden="true"
+      bind:this={artLayer}
+    ></div>{/if}
   {#if ornate}<Fleuron />{/if}
   {@render children()}
 </div>

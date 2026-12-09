@@ -183,6 +183,8 @@ describe('PageHeader on the desk (book spec 3.2)', () => {
 
   it('Band is a full-bleed wrapper with no art', () => {
     const body = html(Band, { children: text('<p>x</p>') });
-    expect(body).toMatch(/^<div class="ui-band full-bleed"><div class="page-column"><p>x<\/p><\/div><\/div>$/);
+    expect(body).toMatch(
+      /^<div class="ui-band full-bleed"><div class="page-column"><p>x<\/p><\/div><\/div>$/,
+    );
   });
 });

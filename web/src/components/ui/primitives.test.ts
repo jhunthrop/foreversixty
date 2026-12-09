@@ -464,12 +464,16 @@ describe('ControlBar', () => {
     const body = html(ControlBar, { groups: tierGroups, label: 'x' });
     const toggle = body.slice(body.indexOf('data-control-bar-toggle'), body.indexOf('ui-cbar-groups'));
     expect(toggle).toContain('Damage');
-    expect(toggle).toMatch(/data-summary-part="faction"[^>]*>\s*<span class="ui-faction-label[^"]*" data-faction="alliance"/);
+    expect(toggle).toMatch(
+      /data-summary-part="faction"[^>]*>\s*<span class="ui-faction-label[^"]*" data-faction="alliance"/,
+    );
   });
 
   it('draws a trough group in the trough at the bar end (book spec 3.4)', () => {
     const body = html(ControlBar, { groups: tierGroups, label: 'x' });
-    expect(body).toMatch(/class="ui-cbar-group[^"]*"[^>]*data-end=""[^>]*>[\s\S]*?class="ui-seg ui-seg--trough[ "]/);
+    expect(body).toMatch(
+      /class="ui-cbar-group[^"]*"[^>]*data-end=""[^>]*>[\s\S]*?class="ui-seg ui-seg--trough[ "]/,
+    );
     expect(body.match(/ui-seg--trough/g)).toHaveLength(1);
   });
 

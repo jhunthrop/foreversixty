@@ -56,15 +56,21 @@ describe('book textures', () => {
   });
 
   it('keeps the existing hero and cave art inside its budget', () => {
-    for (const small of ['hero-1200.webp', 'cave-800.webp']) expect(statSync(art(small)).size).toBeLessThanOrEqual(60_000);
-    for (const large of ['hero-2400.webp', 'cave-1600.webp']) expect(statSync(art(large)).size).toBeLessThanOrEqual(150_000);
+    for (const small of ['hero-1200.webp', 'cave-800.webp'])
+      expect(statSync(art(small)).size).toBeLessThanOrEqual(60_000);
+    for (const large of ['hero-2400.webp', 'cave-1600.webp'])
+      expect(statSync(art(large)).size).toBeLessThanOrEqual(150_000);
   });
 });
 
 describe('book vectors', () => {
   it('draws one slot glyph per paperdoll slot', () => {
     const files = readdirSync(path.join(BOOK, 'slot-glyphs')).sort();
-    expect(files).toEqual(Object.keys(slotsJson.slots).map((s) => `${s}.svg`).sort());
+    expect(files).toEqual(
+      Object.keys(slotsJson.slots)
+        .map((s) => `${s}.svg`)
+        .sort(),
+    );
   });
 
   it('traces the flat seal as a vector', () => {
@@ -74,6 +80,7 @@ describe('book vectors', () => {
   });
 
   it('ships the three static tears', () => {
-    for (const name of ['tear-v.svg', 'tear-h.svg', 'tear-c.svg']) expect(existsSync(path.join(BOOK, name))).toBe(true);
+    for (const name of ['tear-v.svg', 'tear-h.svg', 'tear-c.svg'])
+      expect(existsSync(path.join(BOOK, name))).toBe(true);
   });
 });

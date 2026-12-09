@@ -7,7 +7,10 @@ const answer = (status: number, body: unknown): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 async function reads(guildId: number, response: Response): Promise<SupportRead[]> {
-  vi.stubGlobal('fetch', vi.fn(async () => response));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => response),
+  );
   const seen: SupportRead[] = [];
   watchGuildSupportRead(guildId, (read) => seen.push(read));
   await vi.waitFor(() => expect(seen.length).toBeGreaterThan(1));
@@ -37,7 +40,10 @@ describe('watchGuildSupportRead', () => {
   });
 
   it('drops an answer that lands after the cleanup', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => answer(200, { ok: true, data: { level: 1 }, error: null })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => answer(200, { ok: true, data: { level: 1 }, error: null })),
+    );
     const seen: SupportRead[] = [];
     const stop = watchGuildSupportRead(9104, (read) => seen.push(read));
     stop();

@@ -193,14 +193,17 @@
         bind:this={boostButton}
         onclick={() => void open('boost', boostButton)}
       >
-        {#if support !== null && support.level > 0}<SupportSeal
-            level={support.level}
-            size={40}
-          />{:else}<span class="boost-ring" aria-hidden="true"></span>{/if}
+        {#if support !== null && support.level > 0}<SupportSeal level={support.level} size={40} />{:else}<span
+            class="boost-ring"
+            aria-hidden="true"
+          ></span>{/if}
         <span class="tb-boost-word">{copy.boost}</span>
       </button>
-      {#if support !== null}<span class="tb-tip ui-overlay" data-kind="tooltip" role="tooltip" id="tb-boost-tip"
-          >{boostTip(name, support)}</span
+      {#if support !== null}<span
+          class="tb-tip ui-overlay"
+          data-kind="tooltip"
+          role="tooltip"
+          id="tb-boost-tip">{boostTip(name, support)}</span
         >{/if}
     </span>
   {/if}

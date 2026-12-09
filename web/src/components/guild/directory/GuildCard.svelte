@@ -109,7 +109,9 @@
       </div>
     </div>
     {#if badge !== null}
-      <span class="flex-none self-start"><SupportSeal level={badge} size={56} testid="guild-card-badge" /></span>
+      <span class="flex-none self-start"
+        ><SupportSeal level={badge} size={56} testid="guild-card-badge" /></span
+      >
     {/if}
   </div>
   <div class="text-text flex flex-wrap gap-x-3.5 gap-y-1 {inset} text-[13.5px]">

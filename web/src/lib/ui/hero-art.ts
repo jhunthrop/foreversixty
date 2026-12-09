@@ -34,7 +34,11 @@ export function artSrc(art: ArtSet, viewportWidth: number): string {
 }
 
 /** Decodes the art for this viewport, then sets it on each layer and marks it ready to fade in. */
-export async function showArt(art: ArtSet, layers: readonly HTMLElement[], viewportWidth: number): Promise<void> {
+export async function showArt(
+  art: ArtSet,
+  layers: readonly HTMLElement[],
+  viewportWidth: number,
+): Promise<void> {
   if (layers.length === 0) return;
   const src = artSrc(art, viewportWidth);
   const image = new Image();

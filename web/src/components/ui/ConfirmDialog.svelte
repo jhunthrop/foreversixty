@@ -99,7 +99,9 @@
       {#if children}{@render children()}{/if}
     </div>
     <div class="ui-confirm-actions ui-overlay-rule-t">
-      <Button tone="secondary" onclick={close} disabled={busy} testid={`${testid}-cancel`}>{cancelLabel}</Button>
+      <Button tone="secondary" onclick={close} disabled={busy} testid={`${testid}-cancel`}
+        >{cancelLabel}</Button
+      >
       <Button
         tone={disabled ? 'secondary' : tone}
         {busy}

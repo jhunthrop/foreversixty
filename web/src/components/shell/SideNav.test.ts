@@ -53,7 +53,7 @@ describe('SideNav', () => {
     expect([...doc.querySelectorAll('a.door')].map((a) => a.getAttribute('href'))).not.toContain('/account');
   });
 
-  it('writes on the book\'s paper: group heads are .grp-h, nothing paints an inline ground', async () => {
+  it("writes on the book's paper: group heads are .grp-h, nothing paints an inline ground", async () => {
     const doc = await renderDoc('/guides');
     expect([...doc.querySelectorAll('h2')].every((h) => h.classList.contains('grp-h'))).toBe(true);
     const inline = [...doc.querySelectorAll('[style]')].filter((el) =>

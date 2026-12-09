@@ -107,10 +107,25 @@ const EXPECTED: Record<string, string> = {
 };
 
 const RETIRED_WEB = [
-  '--color-band', '--color-nav-bar', '--color-navy', '--color-night', '--color-veil-band',
-  '--color-veil-night', '--color-veil-cave', '--color-teal', '--color-teal-edge', '--color-blue',
-  '--color-blue-edge', '--color-rule', '--color-rule-warm', '--color-frame-line', '--color-ground',
-  '--color-accent', '--color-selected', '--color-selected-mark', '--color-nav',
+  '--color-band',
+  '--color-nav-bar',
+  '--color-navy',
+  '--color-night',
+  '--color-veil-band',
+  '--color-veil-night',
+  '--color-veil-cave',
+  '--color-teal',
+  '--color-teal-edge',
+  '--color-blue',
+  '--color-blue-edge',
+  '--color-rule',
+  '--color-rule-warm',
+  '--color-frame-line',
+  '--color-ground',
+  '--color-accent',
+  '--color-selected',
+  '--color-selected-mark',
+  '--color-nav',
 ];
 
 describe('book tokens', () => {

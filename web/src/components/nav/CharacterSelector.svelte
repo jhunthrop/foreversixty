@@ -9,7 +9,6 @@
      Base.astro's pre-paint script has already filled from the stored pointer, so the box, the
      crest and the name are where they will be when the island swaps in the button. -->
 <script lang="ts">
-  import CharacterName from '../ui/CharacterName.svelte';
   import Icon from '../ui/Icon.svelte';
   import { ICON_ACCOUNT, ICON_CHEVRON_DOWN } from '../../lib/ui/ui-icons';
   import { tick } from 'svelte';

@@ -165,7 +165,8 @@
 
   /* Hover, focus, pressed, open: the control bar's states (layout spec §3.4). */
   .sel:not([data-blocked='true']):hover > .sel-face {
-    background: linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-trough);
+    background:
+      linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-trough);
   }
   .sel:not([data-blocked='true']):hover > .sel-face .sel-chev {
     color: var(--color-strong);
@@ -178,7 +179,8 @@
     background: var(--color-pressed);
   }
   .sel[data-open='true'] > .sel-face {
-    background: linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-trough);
+    background:
+      linear-gradient(var(--color-secondary-hover), var(--color-secondary-hover)), var(--color-trough);
   }
   .sel[data-open='true'] > .sel-face .sel-chev {
     rotate: 180deg;

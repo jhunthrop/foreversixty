@@ -81,7 +81,10 @@ test.describe('the desk head', () => {
   test('stuck control bar stops under the gutter', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'desktop layout only');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await openFramePage(page, FRAME_PAGES.find((framePage) => framePage.id === 'bis')!);
+    await openFramePage(
+      page,
+      FRAME_PAGES.find((framePage) => framePage.id === 'bis')!,
+    );
     await page.mouse.wheel(0, 600);
     const bar = page.locator('[data-control-bar]').first();
     await expect.poll(async () => (await bar.boundingBox())?.y).toBe(TOP_H + 16);

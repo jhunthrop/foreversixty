@@ -12,6 +12,7 @@
      icons (round ringed crests with `ring`) and its labels only from 1280 and in the open phone
      stack, where it lays out as a 3 × 3 grid. -->
 <script lang="ts">
+  const SUMMARY_SEPARATOR = ' · ';
   import Crest from './Crest.svelte';
   import SpellIcon from './SpellIcon.svelte';
   import type { Snippet } from 'svelte';
@@ -116,9 +117,13 @@
       onclick={staticField ? undefined : () => (open = !open)}
     >
       <span class="min-w-0 truncate"
-        >{#if summary !== undefined}{summary}{:else}{#each parts as part, index (part.param)}{#if index > 0}{' · '}{/if}<span
+        >{#if summary !== undefined}{summary}{:else}{#each parts as part, index (part.param)}{#if index > 0}{SUMMARY_SEPARATOR}{/if}<span
               data-summary-part={part.param}
-              >{#if part.faction !== undefined}<FactionLabel faction={part.faction} size={18} gap={5} />{:else}{part.label}{/if}</span
+              >{#if part.faction !== undefined}<FactionLabel
+                  faction={part.faction}
+                  size={18}
+                  gap={5}
+                />{:else}{part.label}{/if}</span
             >{/each}{/if}</span
       >
       <span class="text-gold ml-auto flex items-center gap-1 text-[13px]"
@@ -171,16 +176,21 @@
                   data-testid={`control-${group.param}-${option.value}`}
                   onclick={(event) => choose(event, option)}
                 >
-                  {#if option.faction !== undefined}<FactionLabel faction={option.faction} size={18} gap={5} />{:else}
-                  {#if option.crest !== undefined}<Crest
-                      cls={option.crest}
-                      size={22}
-                    />{:else if option.icon}<SpellIcon url={option.icon} size={22} />{/if}
-                  {#if group.compact}<span class="ui-seg-lbl">{option.label}</span>{:else}<span
-                      >{option.label}</span
-                    >{/if}
-                  {#if option.count !== undefined}<span class="ui-seg-count tabular-nums">{option.count}</span
-                    >{/if}{/if}
+                  {#if option.faction !== undefined}<FactionLabel
+                      faction={option.faction}
+                      size={18}
+                      gap={5}
+                    />{:else}
+                    {#if option.crest !== undefined}<Crest
+                        cls={option.crest}
+                        size={22}
+                      />{:else if option.icon}<SpellIcon url={option.icon} size={22} />{/if}
+                    {#if group.compact}<span class="ui-seg-lbl">{option.label}</span>{:else}<span
+                        >{option.label}</span
+                      >{/if}
+                    {#if option.count !== undefined}<span class="ui-seg-count tabular-nums"
+                        >{option.count}</span
+                      >{/if}{/if}
                 </a>
               {/each}
             </div>

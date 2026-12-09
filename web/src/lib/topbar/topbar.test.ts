@@ -17,15 +17,7 @@ import {
   unreadPath,
 } from './api';
 import { bellItems, bellTabs, inTab, needsYou, newestId, rowTime } from './bell';
-import {
-  boostHeadLine,
-  boostName,
-  boostTip,
-  nextPerks,
-  readHidden,
-  trackTicks,
-  writeHidden,
-} from './boost';
+import { boostHeadLine, boostName, boostTip, nextPerks, readHidden, trackTicks, writeHidden } from './boost';
 import { countedName, pillText, risingLine, signupWord } from './copy';
 import { inboxRow, inboxRows } from './inbox';
 import { nextRaidView, raidDay } from './next-raid';

@@ -821,9 +821,10 @@
   }
   .side .door[aria-current]::before {
     --silk:
-      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 3px / 100% 1px no-repeat,
-      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 calc(100% - 4px) / 100% 1px
+      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 3px / 100% 1px
         no-repeat,
+      repeating-linear-gradient(90deg, rgb(58 12 6 / 0.75) 0 3px, transparent 3px 5px) 0 calc(100% - 4px) /
+        100% 1px no-repeat,
       linear-gradient(
         transparent 5px,
         rgb(255 216 200 / 0.14) 5px 6px,
@@ -832,7 +833,11 @@
         transparent 0
       ),
       linear-gradient(rgb(0 0 0 / 0.2) 0 5px, transparent 5px calc(100% - 5px), rgb(0 0 0 / 0.2) 0),
-      repeating-linear-gradient(rgb(255 240 230 / 0.035) 0 1px, transparent 1px 2px, rgb(0 0 0 / 0.035) 2px 3px),
+      repeating-linear-gradient(
+        rgb(255 240 230 / 0.035) 0 1px,
+        transparent 1px 2px,
+        rgb(0 0 0 / 0.035) 2px 3px
+      ),
       linear-gradient(
         rgb(0 0 0 / 0.12),
         rgb(255 214 196 / 0) 20%,

@@ -91,9 +91,7 @@ export function watchGuildSupport(
 /** A support read as a surface draws it (book spec 3.0): in flight, answered (null where support is
  *  off), or failed. */
 export type SupportRead =
-  | { status: 'loading' }
-  | { status: 'ready'; view: SupportView | null }
-  | { status: 'error' };
+  { status: 'loading' } | { status: 'ready'; view: SupportView | null } | { status: 'error' };
 
 /** Reads the guild's support into `onRead`, starting with `loading`, so the nav card and the bar's
  *  Boost can hold their final size and show a failure (the bar's panel owns its "did not load").

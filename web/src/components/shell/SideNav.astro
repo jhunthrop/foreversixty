@@ -28,7 +28,14 @@ const currentOf = (door: NavDoor): 'page' | undefined => (isCurrent(door, path) 
 <aside id={SHELL_NAV_ID} class="side" aria-label="Site" data-site-nav>
   <div class="side-top">
     <a href="/" class="brand" data-testid="nav-brand">
-      <img src={sealFor(BRAND_SEAL_PX)} width={BRAND_SEAL_PX} height={BRAND_SEAL_PX} alt="" loading="eager" decoding="async" />
+      <img
+        src={sealFor(BRAND_SEAL_PX)}
+        width={BRAND_SEAL_PX}
+        height={BRAND_SEAL_PX}
+        alt=""
+        loading="eager"
+        decoding="async"
+      />
       <span class="brand-name">{SITE_NAME}</span>
     </a>
     <button type="button" class="side-close" aria-label="Close the menu" data-nav-close>
