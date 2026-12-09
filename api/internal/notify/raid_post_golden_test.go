@@ -17,11 +17,11 @@ func TestRaidPostStatesMatchTheCopyTable(t *testing.T) {
 		want string
 	}{
 		"open": {post(PostOpen), `{"title":"Onyxia's Lair · Thu 10 Dec",` +
-			raidLink + `"fields":[` + raidWhen + `,` + raidSigned + `],` + raidFoot + `"color":37810}`},
+			raidLink + `"fields":[` + raidWhen + `,` + raidSigned + `],` + raidFoot + `"color":14201434}`},
 		"locked": {post(PostLocked), `{"title":"Onyxia's Lair · Thu 10 Dec","description":"` + lockedText + `",` +
-			raidLink + `"fields":[` + raidWhen + `,` + raidSigned + `],` + raidFoot + `"color":9144196}`},
+			raidLink + `"fields":[` + raidWhen + `,` + raidSigned + `],` + raidFoot + `"color":9206113}`},
 		"ended": {post(PostEnded), `{"title":"Onyxia's Lair · Thu 10 Dec","description":"This raid has ended.",` +
-			raidLink + `"fields":[` + raidWhen + `,` + raidSigned + `],` + raidFoot + `"color":9144196}`},
+			raidLink + `"fields":[` + raidWhen + `,` + raidSigned + `],` + raidFoot + `"color":9206113}`},
 		"done": {done, `{"title":"Done: Onyxia's Lair · Thu 10 Dec","description":"Logged as a raid night.",` +
 			raidLink + `"fields":[` + raidWhen + `,{"name":"Came","value":"22 of 23","inline":true},` +
 			`{"name":"Kills","value":"Onyxia 1:42"}],` + raidFoot + `"color":8377482}`},

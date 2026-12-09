@@ -15,10 +15,10 @@ import (
 )
 
 // The raid post's stripe besides the accent: a cancelled raid in the wipe red, a locked or ended
-// one in the card's muted ink.
+// one in the ledger's muted bronze (color.ledger.embedMuted).
 var (
 	cancelColor = brand.RGB(brand.ColorOutcomeWipe)
-	mutedColor  = brand.RGB(brand.ColorForeverMutedCard)
+	mutedColor  = brand.RGB(brand.ColorLedgerEmbedMuted)
 )
 
 const (

@@ -12,7 +12,7 @@ var fixedFinish = time.Date(2026, 10, 25, 18, 30, 0, 0, time.UTC)
 const (
 	testBase   = "https://foreversixty.gg"
 	testAPI    = "https://api.foreversixty.gg"
-	testAvatar = "https://foreversixty.gg/seal-400.png"
+	testAvatar = "https://foreversixty.gg/art/book/seal-400.png"
 )
 
 func wireOf(t *testing.T, e Embed) string {
@@ -24,12 +24,12 @@ func wireOf(t *testing.T, e Embed) string {
 	return string(b)
 }
 
-const common = `"footer":{"text":"Forever Sixty","icon_url":"https://foreversixty.gg/seal-400.png"},"timestamp":"2026-10-25T18:30:00Z","color":37810`
-const footer = `"footer":{"text":"Forever Sixty","icon_url":"https://foreversixty.gg/seal-400.png"},`
-const stamp = `"timestamp":"2026-10-25T18:30:00Z","color":37810`
+const common = `"footer":{"text":"Forever Sixty","icon_url":"https://foreversixty.gg/art/book/seal-400.png"},"timestamp":"2026-10-25T18:30:00Z","color":14201434`
+const footer = `"footer":{"text":"Forever Sixty","icon_url":"https://foreversixty.gg/art/book/seal-400.png"},`
+const stamp = `"timestamp":"2026-10-25T18:30:00Z","color":14201434`
 
 func TestEmbedsMatchTheCopyTable(t *testing.T) {
-	head := `{"username":"Forever Sixty","avatar_url":"https://foreversixty.gg/seal-400.png","embeds":[`
+	head := `{"username":"Forever Sixty","avatar_url":"https://foreversixty.gg/art/book/seal-400.png","embeds":[`
 	tail := `],"allowed_mentions":{"parse":[]}}`
 	cases := map[string]struct {
 		embed Embed
