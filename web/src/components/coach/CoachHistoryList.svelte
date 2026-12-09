@@ -74,7 +74,7 @@
   <section
     bind:this={section}
     id={SECTION_ID}
-    class="flex scroll-mt-[calc(var(--bar-h)+12px)] flex-col"
+    class="flex scroll-mt-(--anchor-bar) flex-col"
     aria-label={coachCopy.titleGeneric}
     data-testid="coach-history-list"
   >

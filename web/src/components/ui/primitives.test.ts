@@ -163,7 +163,7 @@ describe('Section', () => {
     expect(body).toContain('href="/setup"');
     expect(body).not.toContain('uppercase');
     // A sticky control bar or section nav never covers a section it scrolls to.
-    expect(body).toContain('scroll-mt-[calc(var(--bar-h)+12px)]');
+    expect(body).toContain('scroll-mt-(--anchor-bar)');
   });
 
   it('puts a boxed body on the panel, with no hairline', () => {

@@ -110,7 +110,7 @@
 
 <section
   id={id ?? anchor}
-  class={['ui-section min-w-0 scroll-mt-[calc(var(--bar-h)+12px)]', panel && 'ui-section-panel']}
+  class={['ui-section min-w-0 scroll-mt-(--anchor-bar)', panel && 'ui-section-panel']}
   data-testid={testid}
   data-region={sectionRegion(title)}
   aria-labelledby={id ? (focusId ?? `${id}-title`) : undefined}

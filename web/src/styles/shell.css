@@ -374,9 +374,16 @@
     overflow-wrap: anywhere;
   }
   /* ------------------------------------------------------------------ top bar */
-  /* Anchored scrolls land under the bar, whatever the target's own margin. */
+  /* Anchored scrolls land under the bar and the tear's gutter, whatever the target's own margin.
+     A page with a sticky control bar lands them under that too: --anchor-bar is the scroll margin
+     of every Section, ReadingSection and dated group (the bar's measured height from
+     lib/ui/control-bar.ts, its resting height until then), and nothing on a page without one. */
   html {
-    scroll-padding-top: var(--top-h);
+    --anchor-bar: 0px;
+    scroll-padding-top: calc(var(--top-h) + var(--tear-gutter));
+  }
+  html:has(.ui-cbar--sticky) {
+    --anchor-bar: calc(var(--control-bar-h, var(--bar-h)) + 12px);
   }
   /* Over the pages' sticky control bars (30) and the book's paper (38, styles/book.css), whose
      sheet is the bar's ground; under the side nav (40). Its popovers and the typeahead are inside

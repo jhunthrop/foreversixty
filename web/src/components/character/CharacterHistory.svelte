@@ -73,7 +73,7 @@
 <section
   bind:this={section}
   id={SECTION_ID}
-  class="flex scroll-mt-[calc(var(--bar-h)+12px)] flex-col gap-4"
+  class="flex scroll-mt-(--anchor-bar) flex-col gap-4"
   class:history-reserve={source.status === 'loading'}
   aria-label={historyCopy.heading}
   aria-busy={source.status === 'loading' ? 'true' : undefined}

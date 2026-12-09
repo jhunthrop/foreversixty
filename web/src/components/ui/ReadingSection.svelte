@@ -39,7 +39,7 @@
 
 <section
   id={anchor}
-  class="ui-rsec min-w-0 scroll-mt-[calc(var(--bar-h)+12px)]"
+  class="ui-rsec min-w-0 scroll-mt-(--anchor-bar)"
   data-region={sectionRegion(title)}
   data-testid={testid}
 >
