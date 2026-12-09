@@ -127,13 +127,17 @@ describe('planner-island.css', () => {
   });
 
   // Two regressions in one assertion. A relative `url()` would resolve against
-  // https://foreversixty.gg/planner-island.css and 404, and a `data:` URL would mean the
+  // https://foreversixty.gg/planner-island.css and 404, and any other `data:` URL would mean the
   // build has gone back to inlining every face -- which is what `build.lib` does whatever
-  // assetsInlineLimit says, and what turned this stylesheet into 307 kB of base64 once.
+  // assetsInlineLimit says, and what turned this stylesheet into 307 kB of base64 once. The
+  // book's hand-written SVG rules (book.css: the bookplate and the fleuron) are the one inline
+  // kind: a few hundred bytes of markup that resolve the same on any host.
   it('references its font files at root-absolute URLs, not inlined and not relative', () => {
     const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map(([, url]) => url.replace(/['"]/g, '').trim());
     expect(urls.length).toBeGreaterThanOrEqual(4);
-    expect(urls.filter((url) => !url.startsWith('/'))).toEqual([]);
+    expect(
+      urls.filter((url) => !url.startsWith('/') && !url.startsWith('data:image/svg+xml;utf8,<svg')),
+    ).toEqual([]);
   });
 
   // `sentinel` is a class the component is known to render, so a broken extraction cannot
@@ -166,7 +170,7 @@ describe('planner-island.css', () => {
       return [...body.matchAll(/"([^"]*)"/g)].flatMap(([, part]) => part.split(/\s+/).filter(Boolean));
     };
     const names = [...recipe('primaryButtonClass'), ...recipe('linkClass'), 'page-column', 'bg-bg'];
-    expect(names).toContain('h-11');
+    expect(names).toContain('h-10');
     expect(names.filter((className) => !hasSelector(css, className))).toEqual([]);
   });
 });

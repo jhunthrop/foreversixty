@@ -87,7 +87,7 @@ func TestNotFoundPageOffersThePlannerTheGuidesAndAsksTheSender(t *testing.T) {
 	body := rec.Body.String()
 	for _, want := range []string{
 		`<div class="page-column" data-page-body>`,
-		`<div class="b-band ui-band ui-band-end full-bleed" data-art="band">`,
+		`<div class="ui-band full-bleed">`,
 		`<h1 class="b-title" data-testid="page-title">Build not found</h1>`,
 		`<div class="b-panel ui-surface ui-framed" data-region="plate" data-testid="b-message-panel">`,
 		`data-testid="b-message-sentence">That link does not point at a saved build. ` +

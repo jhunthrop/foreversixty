@@ -78,17 +78,17 @@ var buildPage = template.Must(template.New("build").Parse(`<!doctype html>
 const askSenderLine = "Ask whoever sent it for a fresh link."
 
 // The system Button's primary recipe at its md size and the flat link (web/src/lib/ui/button.ts
-// `button('primary', 'md')`, lib/ui/primitives.ts `LINK`), whole: Tailwind utilities the site
-// already uses, so planner-island.css carries every one. page_test.go holds each token to those
-// two files.
+// `button('primary', 'md')`, lib/ui/primitives.ts `LINK`): every utility a link can wear, so not
+// the disabled, busy and pressed states a button element takes. Tailwind utilities the site already
+// uses, so planner-island.css carries every one. page_test.go holds each token to those two files.
 const (
-	primaryButtonClass = "rounded-field inline-flex items-center justify-center gap-2 border px-5 button-label whitespace-nowrap " +
-		"transition-[filter,background-color,border-color] duration-[120ms] " +
-		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold " +
-		"disabled:cursor-not-allowed disabled:not-aria-busy:opacity-45 aria-disabled:cursor-not-allowed aria-disabled:not-aria-busy:opacity-45 " +
-		"aria-pressed:border-selected-mark aria-pressed:ring-1 aria-pressed:ring-selected-mark " +
-		"border-teal-edge text-strong bg-teal " +
-		"[@media(hover:hover)_and_(pointer:fine)]:hover:bg-teal-edge active:translate-y-px active:brightness-[.92] h-11"
+	primaryButtonClass = "rounded-[3px] inline-flex items-center justify-center gap-2 border px-[18px] button-label whitespace-nowrap " +
+		"transition-[background-color,border-color,color] duration-[120ms] " +
+		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus " +
+		"disabled:cursor-not-allowed aria-disabled:cursor-not-allowed " +
+		"border-primary-edge text-primary-text bg-primary shadow-[inset_0_1px_0_rgb(255_255_255/.14),0_1px_2px_rgb(0_0_0/.5)] " +
+		"[@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary-hover [@media(hover:hover)_and_(pointer:fine)]:hover:text-white " +
+		"active:bg-primary-pressed active:shadow-[inset_0_1px_2px_rgb(0_0_0/.5)] h-10"
 	linkClass = "text-gold font-semibold hover:text-gold-hover active:text-gold-hover rounded-field " +
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
 )
@@ -108,9 +108,9 @@ type messageData struct {
 	Footer      template.HTML
 }
 
-// messagePage is the shared build's message page in round 5, the shape of the site's static
-// b-unavailable page (web/src/pages/b-unavailable.astro, directions mock b4-unavailable): the title
-// band (ui/PageHeader: the title in Marcellus on the painted band under the bar), then the form
+// messagePage is the shared build's message page, the shape of the site's static b-unavailable
+// page (web/src/pages/b-unavailable.astro): the page head (ui/PageHeader, book spec 2026-12-08 3.2:
+// the title in Marcellus on the desk, one gutter under the bar's tear), then the form
 // layout's 560 px column holding one framed panel with the sentence, the planner as the primary and
 // the guides' builds as a link. The band, the column and the frame are global classes
 // planner-island.css carries (ui/band.css, global.css, the surface recipes); PageHeader's and
@@ -126,21 +126,19 @@ var messagePage = template.Must(template.New("message").Parse(`<!doctype html>
 <link rel="icon" href="{{.FaviconURL}}" type="image/svg+xml">
 <link rel="stylesheet" href="{{.StylesURL}}">
 <style>
-.b-band{--band-y:var(--site-top-h,80px)}
-.b-head{padding:16px var(--page-inset) 14px}
+.b-head{padding:var(--tear-gutter) var(--page-inset) 14px}
 .b-title{margin:0;font-family:var(--font-title);font-weight:400;font-size:var(--text-title-phone);line-height:var(--text-title-phone--line-height);letter-spacing:var(--tracking-heading);color:var(--color-cream);overflow-wrap:anywhere}
 .b-form{padding:20px var(--page-inset) 0}
 .b-panel{max-width:560px;padding:22px 24px}
 .b-panel p{margin:0}
 .b-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
 @media (min-width:768px){.b-title{font-size:var(--text-title);line-height:var(--text-title--line-height)}}
-@media (min-width:1024px){.b-head{padding-top:26px}}
 </style>
 </head>
 <body class="min-h-screen">
 {{.Header}}
 <main id="main" tabindex="-1">
-<div class="b-band ui-band ui-band-end full-bleed" data-art="band">
+<div class="ui-band full-bleed">
 <div class="page-column">
 <header class="b-head" data-region="head">
 <div data-region="head-title">

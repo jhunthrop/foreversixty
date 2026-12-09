@@ -41,10 +41,10 @@ which every site build writes (web/scripts/chrome-aliases.mjs), so a site deploy
 // the slot with two inert comments, so the cut is at the page's content whatever the shell
 // around it renders.
 const (
-	deskStart     = `<div class="desk"`
-	contentStart  = "<!--fs:page-content-->"
-	contentEnd    = "<!--/fs:page-content-->"
-	bodyEnd       = "</body>"
+	deskStart    = `<div class="desk"`
+	contentStart = "<!--fs:page-content-->"
+	contentEnd   = "<!--/fs:page-content-->"
+	bodyEnd      = "</body>"
 )
 
 // extractChrome pulls the site's chrome out of a built page. The header half is everything the
