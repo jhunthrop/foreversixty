@@ -164,6 +164,68 @@ object FsColor {
     val tabOff = Color(0xD1FFFFFF)
     // The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
     val paperdollGround = Color(0xFF14171F)
+    // The canvas under everything: the window ground.
+    val ledgerSurfaceCanvas = Color(0xFF16110D)
+    // Chrome leather: the title bar, the top bar, the chip.
+    val ledgerSurfaceChrome = Color(0xFF2A1E15)
+    // Panel leather: a plain plate or tray.
+    val ledgerSurfacePanel = Color(0xFF241A12)
+    // The ornate lead plate, one per screen.
+    val ledgerSurfaceHero = Color(0xFF3A2817)
+    // A raised row under the cursor or a lifted cell.
+    val ledgerSurfaceRaised = Color(0xFF2F2117)
+    // The well of a field, a paste box, a meter track.
+    val ledgerSurfaceInset = Color(0xFF150E09)
+    // Body ink on leather.
+    val ledgerInk1 = Color(0xFFF2E6CF)
+    // Secondary ink: notes, sub-lines.
+    val ledgerInk2 = Color(0xFFBDAE96)
+    // Muted ink: column heads, hints.
+    val ledgerInk3 = Color(0xFFA8957A)
+    // A glyph at rest on leather.
+    val ledgerInkIcon = Color(0xFFB8945C)
+    // Gilt: corners, the active underline, links, selection.
+    val ledgerMetalGilt = Color(0xFFD8B25A)
+    // Gilt under the cursor.
+    val ledgerMetalGiltHi = Color(0xFFF3D993)
+    // The gilt rule under a plate title.
+    val ledgerRuleGilt = Color(0x52D8B25A)
+    // The hairline between rows.
+    val ledgerRuleGiltSoft = Color(0x29D8B25A)
+    // The pewter rim, its lit edge.
+    val ledgerRimPewterHi = Color(0xFFBDA081)
+    // The pewter rim of a plate or window.
+    val ledgerRimPewter = Color(0xFF8A6C52)
+    // The pewter rim, its shadowed edge.
+    val ledgerRimPewterLo = Color(0xFF4B3423)
+    // Oxblood enamel, lit; the unread dot.
+    val ledgerOxbloodHi = Color(0xFF8A2418)
+    // Oxblood enamel: the primary button, the active ribbon, the own row.
+    val ledgerOxblood = Color(0xFF6C1F12)
+    // Oxblood enamel, shadowed.
+    val ledgerOxbloodLo = Color(0xFF5A160B)
+    // The seam round oxblood enamel.
+    val ledgerOxbloodEdge = Color(0xFF2C0500)
+    // Ink on the oxblood ribbon and the primary button.
+    val ledgerRibbonInk = Color(0xFFFBE3BD)
+    // The bronze secondary button, lit; a switch or check that is on.
+    val ledgerBronzeHi = Color(0xFF8A561D)
+    // The bronze secondary button, shadowed.
+    val ledgerBronzeLo = Color(0xFF623A1A)
+    // The edge of an inset field.
+    val ledgerLineInset = Color(0xFF4A3D34)
+    // A gain.
+    val ledgerUp = Color(0xFF7FC86A)
+    // A loss.
+    val ledgerDown = Color(0xFFEC6A55)
+    // Amber: not answered, late, a missing flask.
+    val ledgerWarn = Color(0xFFE0A54A)
+    // Ink on a danger control and an error line.
+    val ledgerDangerInk = Color(0xFFF08A74)
+    // The keyboard focus ring.
+    val ledgerFocus = Color(0xFFF0CF73)
+    // The own row: the viewer's line, as on the web tier list.
+    val ledgerOwnRow = Color(0xFF4A1D14)
 }
 
 object FsFont {

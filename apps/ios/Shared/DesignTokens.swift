@@ -187,6 +187,68 @@ public enum FSColor {
     public static let tabOff = Color(tokenHex: 0xFFFFFF, opacity: 0.82)
     /// The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
     public static let paperdollGround = Color(tokenHex: 0x14171F)
+    /// The canvas under everything: the window ground.
+    public static let ledgerSurfaceCanvas = Color(tokenHex: 0x16110D)
+    /// Chrome leather: the title bar, the top bar, the chip.
+    public static let ledgerSurfaceChrome = Color(tokenHex: 0x2A1E15)
+    /// Panel leather: a plain plate or tray.
+    public static let ledgerSurfacePanel = Color(tokenHex: 0x241A12)
+    /// The ornate lead plate, one per screen.
+    public static let ledgerSurfaceHero = Color(tokenHex: 0x3A2817)
+    /// A raised row under the cursor or a lifted cell.
+    public static let ledgerSurfaceRaised = Color(tokenHex: 0x2F2117)
+    /// The well of a field, a paste box, a meter track.
+    public static let ledgerSurfaceInset = Color(tokenHex: 0x150E09)
+    /// Body ink on leather.
+    public static let ledgerInk1 = Color(tokenHex: 0xF2E6CF)
+    /// Secondary ink: notes, sub-lines.
+    public static let ledgerInk2 = Color(tokenHex: 0xBDAE96)
+    /// Muted ink: column heads, hints.
+    public static let ledgerInk3 = Color(tokenHex: 0xA8957A)
+    /// A glyph at rest on leather.
+    public static let ledgerInkIcon = Color(tokenHex: 0xB8945C)
+    /// Gilt: corners, the active underline, links, selection.
+    public static let ledgerMetalGilt = Color(tokenHex: 0xD8B25A)
+    /// Gilt under the cursor.
+    public static let ledgerMetalGiltHi = Color(tokenHex: 0xF3D993)
+    /// The gilt rule under a plate title.
+    public static let ledgerRuleGilt = Color(tokenHex: 0xD8B25A, opacity: 0.32)
+    /// The hairline between rows.
+    public static let ledgerRuleGiltSoft = Color(tokenHex: 0xD8B25A, opacity: 0.16)
+    /// The pewter rim, its lit edge.
+    public static let ledgerRimPewterHi = Color(tokenHex: 0xBDA081)
+    /// The pewter rim of a plate or window.
+    public static let ledgerRimPewter = Color(tokenHex: 0x8A6C52)
+    /// The pewter rim, its shadowed edge.
+    public static let ledgerRimPewterLo = Color(tokenHex: 0x4B3423)
+    /// Oxblood enamel, lit; the unread dot.
+    public static let ledgerOxbloodHi = Color(tokenHex: 0x8A2418)
+    /// Oxblood enamel: the primary button, the active ribbon, the own row.
+    public static let ledgerOxblood = Color(tokenHex: 0x6C1F12)
+    /// Oxblood enamel, shadowed.
+    public static let ledgerOxbloodLo = Color(tokenHex: 0x5A160B)
+    /// The seam round oxblood enamel.
+    public static let ledgerOxbloodEdge = Color(tokenHex: 0x2C0500)
+    /// Ink on the oxblood ribbon and the primary button.
+    public static let ledgerRibbonInk = Color(tokenHex: 0xFBE3BD)
+    /// The bronze secondary button, lit; a switch or check that is on.
+    public static let ledgerBronzeHi = Color(tokenHex: 0x8A561D)
+    /// The bronze secondary button, shadowed.
+    public static let ledgerBronzeLo = Color(tokenHex: 0x623A1A)
+    /// The edge of an inset field.
+    public static let ledgerLineInset = Color(tokenHex: 0x4A3D34)
+    /// A gain.
+    public static let ledgerUp = Color(tokenHex: 0x7FC86A)
+    /// A loss.
+    public static let ledgerDown = Color(tokenHex: 0xEC6A55)
+    /// Amber: not answered, late, a missing flask.
+    public static let ledgerWarn = Color(tokenHex: 0xE0A54A)
+    /// Ink on a danger control and an error line.
+    public static let ledgerDangerInk = Color(tokenHex: 0xF08A74)
+    /// The keyboard focus ring.
+    public static let ledgerFocus = Color(tokenHex: 0xF0CF73)
+    /// The own row: the viewer's line, as on the web tier list.
+    public static let ledgerOwnRow = Color(tokenHex: 0x4A1D14)
 }
 
 public enum FSFont {
