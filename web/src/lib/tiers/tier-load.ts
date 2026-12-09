@@ -2,7 +2,7 @@
 // Build-time data for the /tiers pages: the level 60 raid band of every written spec, ranked
 // per faction and role. Files come through the BiS loaders (`lib/bis/load.ts`), so a build the
 // nightly has not ranked yet reads the newest other build's files exactly as the BiS pages do.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import activeBuild from '../../data/active-build.json';
@@ -12,6 +12,7 @@ import { bisSourceBuild, previousBisBuild } from '../../../scripts/bis-source-bu
 import { presetLabelFor } from '../bis/presets';
 import { rankingSimHrefFor } from '../bis/sim-link';
 import type { BisBand, BisFile, BisRole, Faction, SpecCatalogEntry } from '../bis/types';
+import type { MovesBasis } from './tier-moves';
 import { loadTalentFile } from '../guides/build-tree';
 import { indexTalents, type TalentIndex } from '../planner/rules';
 import {
@@ -184,23 +185,35 @@ export function loadTierData(): TierData {
   });
 }
 
-/** The tier lists of the newest build before the one served (its published files only), and that
- *  build, for the moves since then (lib/tiers/tier-moves.ts); `null` when no older build was
- *  ranked. */
+/** The tier lists of the newest build before the one served (its published files only), that
+ *  build, and the served build with the day it went live, for the moves since then
+ *  (lib/tiers/tier-moves.ts); `null` when no older build was ranked or the served build's
+ *  manifest has no fetch time. The tier list and Home's This week both read this one answer. */
 export interface PreviousTierData {
   build: string;
   data: TierData;
+  /** The served build and when it went live: movesSince's "Since build … went live, 7 Dec". */
+  basis: MovesBasis;
+}
+
+/** When a build went live: its manifest's fetch time; `null` without one. */
+export function buildLiveAt(build: string): Date | null {
+  const file = path.join(REPO_ROOT, 'data/builds', build, 'manifest.json');
+  if (!existsSync(file)) return null;
+  const fetched = (JSON.parse(readFileSync(file, 'utf8')) as { fetched_at?: string }).fetched_at;
+  return fetched === undefined ? null : new Date(fetched);
 }
 
 export function loadPreviousTierData(): PreviousTierData | null {
   const served = bisSourceBuild(REPO_ROOT, activeBuild.build);
   const build = previousBisBuild(REPO_ROOT, served);
-  if (build === null) return null;
+  const liveAt = buildLiveAt(served);
+  if (build === null || liveAt === null) return null;
   const data = buildTierData({
     catalog: readSpecCatalog(),
     loadFile: (spec) => loadPublishedBisFile(spec, build),
     readBossSwingSeconds,
     rankingSimHref: () => undefined,
   });
-  return data.updated === null ? null : { build, data };
+  return data.updated === null ? null : { build, data, basis: { build: served, liveAt } };
 }

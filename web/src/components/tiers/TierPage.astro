@@ -58,9 +58,7 @@ const data = loadTierData();
 // The moves since the previous build (owner 2026-12-08): per faction, only where that build ranked
 // this role, so a list the previous build never published shows no column rather than all "New".
 const previous = loadPreviousTierData();
-const since = previous?.data.updated
-  ? movesSince({ build: previous.build, updated: previous.data.updated })
-  : null;
+const since = previous === null ? null : movesSince(previous.basis);
 const movesFor = (faction: Faction): Map<string, RowMove> | null => {
   const before = previous?.data.lists[faction][role] ?? [];
   if (since === null || before.length === 0) return null;

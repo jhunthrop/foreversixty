@@ -1,0 +1,229 @@
+---
+// web/src/components/home/HomeWeek.astro
+// "This week" on the signed-in Home (book spec 4.1 item 3): what the build that went live changed,
+// rendered at build time from the nightly files (lib/home/week-load.ts) for both factions; the
+// character's shows (global.css, data-home-faction). Tier moves: the spec's own crest, its name in
+// the class colour, the move as an arrow and both places, and its figure. New best in slot: the
+// item in its quality colour with its tooltip, the spec and slot, and where it drops.
+import Crest from '../ui/Crest.astro';
+import ItemRow from '../ui/ItemRow.svelte';
+import Plate from '../ui/Plate.svelte';
+import Ruled from '../ui/Ruled.svelte';
+import type { Faction } from '../../lib/bis/types';
+import { TIER_FACTION_ORDER } from '../../lib/tiers/tier-controls';
+import { weekCopy, type WeekView } from '../../lib/home/week-view';
+
+interface Props {
+  views: Record<Faction, WeekView>;
+  build: string;
+}
+
+const { views, build } = Astro.props;
+const CREST_PX = 28;
+---
+
+<Plate flush={false} testid="home-week">
+  {TIER_FACTION_ORDER.map((faction) => {
+    const view = views[faction];
+    return (
+      <section class="home-week" data-home-faction-panel={faction} aria-labelledby={`home-week-${faction}`}>
+        <header class="home-week-head">
+          <h2 class="home-week-title" id={`home-week-${faction}`}>
+            {weekCopy.title}
+          </h2>
+          <p class="home-week-since">{view.since}</p>
+        </header>
+        <h3 class="home-week-sub home-week-sub--figures">
+          {weekCopy.moves}
+          <span class="home-week-unit">{weekCopy.unit}</span>
+        </h3>
+        {view.moves.length === 0 ? (
+          <p class="home-week-empty">{weekCopy.noMoves}</p>
+        ) : (
+          <Ruled edge="bottom">
+            {view.moves.map((move) => (
+              <div class="home-week-move" data-testid="home-week-move">
+                <Crest cls={move.classSlug} spec={move.specSlug} size={CREST_PX} />
+                <a
+                  class="home-week-name"
+                  href={`/bis/${move.classSlug}/${move.specSlug}`}
+                  style={`color: var(--color-class-${move.classSlug})`}
+                >
+                  {move.name}
+                </a>
+                <span class="home-week-arrow" data-direction={move.direction} title={move.title}>
+                  <span aria-hidden="true">
+                    <span class="home-week-glyph">{move.arrow}</span> {move.places}
+                  </span>
+                  <span class="sr-only">{move.title}</span>
+                </span>
+                <span class="home-week-value">{move.value}</span>
+              </div>
+            ))}
+          </Ruled>
+        )}
+        <h3 class="home-week-sub">
+          {weekCopy.picks}
+          {view.pickCount > 0 && <span class="home-week-count">{weekCopy.picksCount(view.pickCount)}</span>}
+        </h3>
+        {view.picks.length === 0 ? (
+          <p class="home-week-empty">{weekCopy.noPicks}</p>
+        ) : (
+          <div class="home-week-picks">
+            {view.picks.map((pick) => (
+              <ItemRow
+                item={{ id: pick.itemId, name: pick.itemName, quality: pick.quality, icon: pick.icon }}
+                {build}
+                iconSize={32}
+                source={pick.specLine}
+                testid="home-week-pick"
+              >
+                <span slot="detail" class="home-week-source-under">
+                  {pick.source}
+                </span>
+                <span slot="trail" class="home-week-source" title={pick.source}>
+                  {pick.source}
+                </span>
+              </ItemRow>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  })}
+</Plate>
+
+<style>
+  .home-week-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin-bottom: 10px;
+  }
+  .home-week-title {
+    margin: 0;
+    font: 400 22px/28px var(--font-title);
+    color: var(--color-text);
+  }
+  .home-week-since,
+  .home-week-empty {
+    margin: 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-muted);
+  }
+  .home-week-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    margin: 14px 0 4px;
+    font: 600 12px/16px var(--font-body);
+    color: var(--color-label);
+  }
+  .home-week-sub--figures {
+    justify-content: space-between;
+  }
+  .home-week-unit {
+    padding-right: 2px;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .home-week-count {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+  .home-week-move {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+  }
+  .home-week-move:last-child {
+    border-bottom: 0;
+  }
+  .home-week-name {
+    overflow: hidden;
+    font: 600 15px/20px var(--font-body);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .home-week-name:hover {
+    text-decoration: underline;
+  }
+  .home-week-name:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .home-week-arrow {
+    font: 600 14px/20px var(--font-body);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+  .home-week-arrow[data-direction='up'] .home-week-glyph {
+    color: var(--color-kill);
+  }
+  .home-week-arrow[data-direction='down'] .home-week-glyph {
+    color: var(--color-wipe);
+  }
+  .home-week-value {
+    min-width: 64px;
+    text-align: right;
+    font: 600 15px/20px var(--font-body);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-figure);
+  }
+  .home-week-picks :global(.ui-item-row) {
+    padding-inline: 0;
+  }
+  .home-week-source {
+    display: block;
+    max-width: min(24ch, 36vw);
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-muted);
+  }
+  .home-week-source-under {
+    display: none;
+  }
+  /* A phone: the spec name keeps its line (the move and figure sit under it), and an item's source
+     goes under its spec and slot, so neither the name nor the source is cut short. */
+  @media (max-width: 639px) {
+    .home-week-move {
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      grid-template-areas:
+        'crest name value'
+        'crest move .';
+      gap: 0 10px;
+      padding-block: 6px;
+    }
+    .home-week-move > :global(:first-child) {
+      grid-area: crest;
+    }
+    .home-week-name {
+      grid-area: name;
+      white-space: normal;
+    }
+    .home-week-arrow {
+      grid-area: move;
+      font-size: 13px;
+      line-height: 18px;
+    }
+    .home-week-value {
+      grid-area: value;
+      min-width: 0;
+    }
+    .home-week-source {
+      display: none;
+    }
+    .home-week-source-under {
+      display: inline;
+    }
+  }
+</style>

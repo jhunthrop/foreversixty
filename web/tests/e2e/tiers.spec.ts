@@ -642,7 +642,7 @@ for (const role of ['dps', 'tank', 'healer'] as const) {
     }
     // The band says what the arrows and numbers compare against, on a phone as well.
     await expect(panel.getByTestId('tier-moves-since')).toHaveText(
-      /^ · Since build \d+\.\d+\.\d+\.\d+, \d{1,2} [A-Z][a-z]{2} · ▲▼ places, then .+$/,
+      /^ · Since build \d+\.\d+\.\d+\.\d+ went live, \d{1,2} [A-Z][a-z]{2} · ▲▼ places, then .+$/,
     );
     await expect(panel.getByTestId('tier-moves-since')).toBeVisible();
     if (test.info().project.name === 'desktop') {

@@ -21,11 +21,13 @@ import {
   sharedHomePickClass,
   sharedHomeSetupAction,
   sharedHomeSignIn,
+  sharedHomeSignedOutTitle,
 } from '../copy/shared/home.generated';
 
 import { oneDecimal } from '../format/number';
 import { dayMonth, utcDayMonth } from '../dates';
 import { titleCase } from '../text';
+import { uiCopy } from '../ui/copy';
 /** How many upgrades home lists (round 5 mock: five in the framed rail). */
 export const UPGRADES_SHOWN = 5;
 const MAX_LEVEL = 60;
@@ -33,6 +35,14 @@ const BAND_SPAN = 9;
 
 export const homeCopy = {
   pickClass: sharedHomePickClass,
+  /** The signed-out band (book spec 5). */
+  pickSpec: sharedHomeSignedOutTitle,
+  signIn: sharedHomeSignIn,
+  bandMeta: (build: string, date: string): string => `Build ${build} · sims updated ${date}`,
+  bestByClass: 'Best in slot by class',
+  /** The signed-in card when the account read fails (book spec 4.1 States). */
+  loadError: 'Your character did not load.',
+  tryAgain: uiCopy.retry,
   howToStart: sharedHomeHowToStart,
   steps: [{ title: sharedHomeSignIn }, { title: ctaCopy.installAddonAndCompanion }],
   openBis: sharedHomeOpenBis,

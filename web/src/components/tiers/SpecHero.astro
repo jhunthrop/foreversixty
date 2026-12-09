@@ -8,7 +8,8 @@
 // slot" and "Guide". `background="art"` lays the existing hero painting under the veil after
 // first paint (lib/ui/hero-art.ts); `pad` is the plain lit pad. Without a `view` it renders its
 // skeleton at final size and a page script fills it (lib/tiers/hero-fill.ts). Extra actions (the
-// tier page's "On the Tanks list", "Choose a character") go in the default slot.
+// tier page's "On the Tanks list", "Choose a character") go in the default slot; the `foot` slot is
+// the card's own bottom row under a groove rule (Home's BiS gap, book spec 4.1 item 2).
 import Crest from '../ui/Crest.astro';
 import FactionLabel from '../ui/FactionLabel.astro';
 import Plate from '../ui/Plate.svelte';
@@ -176,6 +177,11 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
         <slot />
       </div>
     </div>
+    {Astro.slots.has('foot') && (
+      <div class="spec-hero-foot">
+        <slot name="foot" />
+      </div>
+    )}
   </div>
 </Plate>
 
@@ -227,6 +233,19 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
     .spec-hero-art[data-ready='true'] {
       animation: none;
     }
+  }
+  .spec-hero-foot {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-groove);
+    box-shadow: inset 0 1px 0 var(--color-groove-hi);
+  }
+  /* A message has no foot; a foot with nothing to say marks itself empty. */
+  .spec-hero-box:has(.spec-hero[data-hero-state='message']) .spec-hero-foot,
+  .spec-hero-foot:has([data-foot-empty]) {
+    display: none;
   }
   .spec-hero-crest {
     display: flex;

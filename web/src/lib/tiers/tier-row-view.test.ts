@@ -48,14 +48,14 @@ describe('tierCsvRow', () => {
 
   it('adds the move since the previous build: the places on a phone, places and change wide', () => {
     const move = { key: 'warrior/arms', rankChange: -1, metricChange: -12.34 };
-    const props = rankRowProps(dps[1]!, dps, { move, since: 'Since build 1.60.1.71037, 2 Dec' });
+    const props = rankRowProps(dps[1]!, dps, { move, since: 'Since build 1.60.1.71309 went live, 7 Dec' });
     const phone = props.figures.find((f) => f.testid === 'tier-move-phone');
     const wide = props.figures.find((f) => f.testid === 'tier-move');
     expect(phone).toMatchObject({ value: '▼1', phoneOnly: true, color: 'var(--color-wipe)' });
     expect(wide).toMatchObject({
       value: '▼1 −12.3',
       wideOnly: true,
-      label: 'Since build 1.60.1.71037, 2 Dec',
+      label: 'Since build 1.60.1.71309 went live, 7 Dec',
       title: 'Down 1 place, −12.3 DPS',
     });
     // A phone reads the move, then vs #1; the wide figure comes last.

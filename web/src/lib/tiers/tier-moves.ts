@@ -2,7 +2,8 @@
 // What changed on a tier list since the previous client build (owner 2026-12-08: "whether each
 // spec went up or down since the last build change"): each spec's rank movement and the change in
 // its figure, read from the previous build's published BiS files (data/builds/<build>/bis). Pure,
-// so the tier list's rows and Home's "This week" tier moves (book spec 4.1) read the same answer.
+// so the tier list's rows and Home's "This week" tier moves (book spec 4.1) read the same answer
+// (lib/home/week-view.ts words Home's from these).
 // Every figure comes from the files; nothing here is typed in.
 import { formatDate } from '../dates';
 
@@ -23,10 +24,11 @@ export interface TierMove {
   metricChange: number | null;
 }
 
-/** The build the list is compared against and when that list was published. */
+/** What the moves are dated by: the build the list is ranked on and when it went live. The list
+ *  is compared with the newest older ranked build, so "since it went live" is the same span. */
 export interface MovesBasis {
   build: string;
-  updated: Date;
+  liveAt: Date;
 }
 
 const UP = '▲';
@@ -121,9 +123,10 @@ export function moveLabel(move: TierMove, unit: string, format: (value: number) 
   return `${where}, ${moveDelta(move, format)} ${unit}`;
 }
 
-/** "Since build 1.60.1.71037, 2 Dec": what the moves compare against. */
+/** "Since build 1.60.1.71309 went live, 7 Dec": the one wording of the moves' span, on the tier
+ *  list's band and Home's This week alike. */
 export function movesSince(basis: MovesBasis): string {
-  return `Since build ${basis.build}, ${formatDate(basis.updated)}`;
+  return `Since build ${basis.build} went live, ${formatDate(basis.liveAt)}`;
 }
 
 /** The column's key, after the band's "Since build" line: "▲▼ places, then DPS". */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pickerClasses, specSummary } from './class-picker';
+import { BIS_LINKS, pickerClasses, specSummary } from './class-picker';
 import { CLASS_SLUGS } from './ui/primitives';
 
 describe('pickerClasses', () => {
@@ -24,6 +24,19 @@ describe('pickerClasses', () => {
     expect(bis[0].href).toBeUndefined();
     expect(bis[0].specs[0].href).toBe('/bis/warrior/arms');
     expect(bis[0].specs[0].icon).toMatch(/^\/i\//);
+  });
+});
+
+describe('BIS_LINKS', () => {
+  it('links each class and every spec, a role variant too, to its best in slot', () => {
+    const druid = pickerClasses(BIS_LINKS).find((c) => c.slug === 'druid')!;
+    expect(druid.href).toBe('/bis/druid');
+    expect(druid.specs.map((s) => s.href)).toEqual([
+      '/bis/druid/balance',
+      '/bis/druid/feral',
+      '/bis/druid/feral-bear',
+      '/bis/druid/restoration',
+    ]);
   });
 });
 

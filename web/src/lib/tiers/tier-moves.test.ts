@@ -121,8 +121,8 @@ describe('the move in text', () => {
   });
 
   it('says what it compares against', () => {
-    expect(movesSince({ build: '1.60.1.71037', updated: new Date('2026-12-02T03:00:00Z') })).toBe(
-      'Since build 1.60.1.71037, 2 Dec',
+    expect(movesSince({ build: '1.60.1.71309', liveAt: new Date('2026-12-07T00:15:58Z') })).toBe(
+      'Since build 1.60.1.71309 went live, 7 Dec',
     );
   });
 });

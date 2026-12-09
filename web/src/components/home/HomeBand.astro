@@ -1,0 +1,92 @@
+---
+// web/src/components/home/HomeBand.astro
+// The signed-out Home's band (book spec 4.1 signed out (a)): a plain panel, not full bleed, with
+// the existing dusk road camp painting behind the hero veil; "Pick your spec", the build and the
+// day the sims last ran, and "Sign in with Battle.net". No slogan. The art layer carries
+// `data-hero-art`, so the hero card's one art script (tiers/SpecHero.astro, on this page too)
+// lays it in after first paint, decoded, as it does the card's.
+import Plate from '../ui/Plate.svelte';
+import { button } from '../../lib/ui/button';
+import { homeCopy } from '../../lib/home/home-view';
+
+interface Props {
+  build: string;
+  /** "8 Dec": when the sims last ran; null without a ranking. */
+  updated: string | null;
+  signInHref: string;
+}
+
+const { build, updated, signInHref } = Astro.props;
+---
+
+<div class="home-out-band">
+  <Plate testid="home-band">
+    <div class="home-band">
+      <div class="home-band-art" aria-hidden="true" data-hero-art></div>
+      <div class="home-band-text">
+        <h1 class="home-band-title">{homeCopy.pickSpec}</h1>
+        {updated !== null && <p class="home-band-meta">{homeCopy.bandMeta(build, updated)}</p>}
+        <a class={button('primary')} href={signInHref} data-signed-out-only data-testid="home-sign-in">
+          {homeCopy.signIn}
+        </a>
+      </div>
+    </div>
+  </Plate>
+</div>
+
+<style>
+  .home-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 168px;
+    padding: 20px 34px;
+    overflow: hidden;
+    border-radius: var(--radius-plate);
+  }
+  .home-band-art {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-veil);
+  }
+  .home-band-art[data-ready='true'] {
+    background:
+      var(--hero-veil),
+      var(--hero-art) center 40% / cover no-repeat;
+    animation: home-band-art-in var(--texture-fade) ease-out;
+  }
+  @keyframes home-band-art-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-band-art[data-ready='true'] {
+      animation: none;
+    }
+  }
+  .home-band-text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .home-band-title {
+    margin: 0;
+    font: 400 28px/32px var(--font-title);
+    color: var(--color-cream);
+  }
+  .home-band-meta {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-muted);
+  }
+  @media (max-width: 639px) {
+    .home-band {
+      min-height: 158px;
+      padding: 16px 18px;
+    }
+  }
+</style>

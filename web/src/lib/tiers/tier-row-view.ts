@@ -123,7 +123,7 @@ function leaderOf(rows: readonly TierRow[]): TierRow | undefined {
   return rows.find(isLeader);
 }
 
-/** A row's move since the previous build, and what it compares against ("Since build …, 2 Dec"). */
+/** A row's move since the previous build, and what it compares against ("Since build … went live, 7 Dec"). */
 export interface RowMove {
   move: TierMove;
   since: string;
