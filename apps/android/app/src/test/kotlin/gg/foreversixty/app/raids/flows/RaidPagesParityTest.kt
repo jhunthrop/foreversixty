@@ -88,7 +88,7 @@ object RaidPagesFixtures {
         clockLabel = "0 hours 42 minutes",
         live = true,
         aside = "Wed 6 Jan, 8:00 pm CST · 18 in, 3 late",
-        tag = if (answered) "You are Going" else "Not signed up",
+        tag = if (answered) "Your answer: Going" else "Not signed up",
         answered = answered,
         selected = if (answered) SignupState.In else null,
         lateOpen = false,

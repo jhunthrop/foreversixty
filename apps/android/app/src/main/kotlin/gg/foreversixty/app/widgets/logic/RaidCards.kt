@@ -28,7 +28,7 @@ data class RaidCard(
     val pull: String? = null,
 )
 
-/** The answer as the card says it: `You are Going`, `Not signed up`, `Choose a spec`, `Locked`. */
+/** The answer as the card says it: `Your answer: Going`, `Not signed up`, `Choose a spec`, `Locked`. */
 data class CardAnswer(val state: SignupState?, val asksSpec: Boolean, val locked: Boolean)
 
 /**

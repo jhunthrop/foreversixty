@@ -23,7 +23,7 @@ data class RaidNightPageContent(
     /** The green dot: the raid is on or starts within the hour (`raid.starting`). */
     val live: Boolean,
     val aside: String,
-    /** `You are Going` (kill green) or `Not signed up` (muted). */
+    /** `Your answer: Going` (kill green) or `Not signed up` (muted). */
     val tag: String,
     val answered: Boolean,
     val selected: SignupState?,
