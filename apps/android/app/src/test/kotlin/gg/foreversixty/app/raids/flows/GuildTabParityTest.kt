@@ -38,17 +38,7 @@ class GuildTabParityTest {
 
     @Test fun atCap() = state("guild-tab", GuildTabFixtures.atCap(), guild = 0, activity = 3)
 
-    // 2026-11-11, lane guild-tab: the officer's roster is 11 rows under four group labels; their 18.29 line boxes run 2 to 3
-    // taller than the mock's over the roster, so the sections under it sit 13 to 14 lower; each section's own height holds.
-    @Test fun officer() = state(
-        "guild-tab-officer", GuildTabFixtures.atCap(officer = true), guild = 6, activity = 3,
-        drift = setOf(
-            "section-loot: y 3122, the mock has 3108 (within 8)",
-            "section-pages: y 3752, the mock has 3738 (within 8)",
-            "section-progression: y 3622, the mock has 3609 (within 8)",
-            "section-recent-logs: y 3374, the mock has 3360 (within 8)",
-        ),
-    )
+    @Test fun officer() = state("guild-tab-officer", GuildTabFixtures.atCap(officer = true), guild = 6, activity = 3)
 
     @Test fun leveler() = state("guild-tab-leveler", GuildTabFixtures.leveler(), activity = 1, felsnap = true)
 

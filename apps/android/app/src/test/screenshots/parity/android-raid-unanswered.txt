@@ -5,10 +5,11 @@ Olympus XXVII
 Wed 6 Jan, 8:00 pm CST
 healers short by 3
 Not answered 4
-In 19
+Going 19
 Late 3
 Bench 2
-Out 3
+Maybe 0
+Can't 3
 All 31
 Mention the 2 healers in Discord
 Mention all 4
@@ -16,33 +17,33 @@ Mention all 4
 Not answered
 4 of 31, healers first
 Mirethil
-Holy Priest · was In last week
-Mark In
+Holy Priest · was Going last week
+Mark Going
 Bench
 Discord DM
 Selka
 Restoration Druid · was Late last week
-Mark In
+Mark Going
 Bench
 Discord DM
 Grunvald
-Protection Warrior · was In last week
-Marked In ·
+Protection Warrior · was Going last week
+Marked Going ·
 Undo
 Varro
 Combat Rogue · missed last week
-Mark In
+Mark Going
 Bench
 Discord DM
 Ysolde
 Fire Mage · new this week
-Mark In
+Mark Going
 Bench
 Discord DM
 Healers on the bench
 Aurelith
 Holy Paladin · on the bench
-Mark In
+Mark Going
 If Mirethil, Selka and Aurelith are In, healers are full.
 Creating and editing raids stays on the site. Edit on the site ›
 Home

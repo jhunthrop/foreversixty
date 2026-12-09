@@ -1,18 +1,18 @@
-Thandrel
-Level 60 Fury Warrior · Olympus XXVII
+Gorvash
+Level 60 Fury Warrior · item level 66
 Next upgrades
-12 upgrades · +47.5 DPS
+11 upgrades · +44.3 DPS
 Gear ›
-Synced 2 h ago from the addon
+Synced 2 h ago
 Lionheart Helm
-Head · Blacksmithing · replaces Helm of Valor
+Head · Blacksmithing
 +14.5 DPS
 Don Julio's Band
-Finger · Stormpike Guard, needs revered
+Finger · Frostwolf Clan
 +6.8 DPS
-Timbermaw Tunic
-Chest · Leatherworking
-+5.3 DPS
+Ironwood Blade
+Main hand · Blacksmithing
++5.9 DPS
 Blackcrow
 Best run · Blackrock Spire · 8%
 +1.9 DPS
@@ -23,12 +23,13 @@ Kaelra passed you in the guild sims
 1,012 DPS, you are #7 of 14
 1 h ago
 Unread
-Sim done: 949 DPS ±6
+Healers short for Onyxia tonight
+2 of 8 missing
+2 h ago
+Unread
+Sim done: 894 DPS ±6
 +21 vs your last
 3 h ago
-Fury Warrior BiS changed
-A new pick for Hands
-6:02 pm
 Join a guild to sign up for its raids here.
 Find a guild
 Open the menu
