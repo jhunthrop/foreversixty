@@ -14,6 +14,7 @@ local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
+local Ledger = ns.Ledger or require("Ledger")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
@@ -251,10 +252,13 @@ end
 
 local function makePriorityRow(parent)
 	local width = Theme.SIZES.windowLeft - G.number - G.icon - G.iconGap * 2
-	local row = { number = text(parent, "muted", G.number), icon = Theme.newTexture(parent, "ARTWORK"),
+	local row = { number = text(parent, "ribbonInk", G.number), icon = Theme.newTexture(parent, "ARTWORK"),
 		name = text(parent, "strong", width, "highlight"), at = text(parent, "muted"),
 		condition = text(parent, "muted", width), over = hoverArea(parent) }
 	row.number:SetJustifyH("CENTER")
+	-- The order on the bronze tier emblem (board 04), as the talent window's order badges.
+	row.emblem = Ledger.cell(Theme.newTexture(parent, "BORDER", 0), Ledger.ATLAS.emblems, Ledger.ATLAS.emblems.cells.b)
+	row.emblem:SetSize(G.number, G.number)
 	row.icon:SetSize(G.icon, G.icon)
 	if type(row.condition.SetWordWrap) == "function" then
 		row.condition:SetWordWrap(true)
@@ -273,6 +277,7 @@ local function drawPriorityRow(row, line, parent, y)
 	local alpha = line.at ~= nil and Theme.ALPHA.dim or 1
 	row.number:SetText(tostring(line.number))
 	place(row.number, parent, 0, y + (G.icon - textHeight(row.number)) / 2)
+	place(row.emblem, parent, 0, y + (G.icon - G.number) / 2)
 	row.icon:SetTexture(Compat.spellTexture(line.spellId) or Theme.UNKNOWN_ICON)
 	place(row.icon, parent, x, y)
 	row.name:SetText(line.name)
@@ -281,7 +286,7 @@ local function drawPriorityRow(row, line, parent, y)
 	placeRight(row.at, parent, width, y - 1)
 	row.condition:SetText(line.condition or "")
 	place(row.condition, parent, x + G.icon + G.iconGap, y - 1 + G.rowLine)
-	for _, region in ipairs({ row.number, row.icon, row.name }) do
+	for _, region in ipairs({ row.number, row.emblem, row.icon, row.name }) do
 		region:SetAlpha(alpha)
 	end
 	row.over.spellId, row.over.lines = line.spellId, nil

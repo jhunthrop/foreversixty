@@ -37,7 +37,6 @@ local GuildHubTab = {}
 --- least Follow width, the raid's name size.
 GuildHubTab.LAYOUT = {
 	sectionGap = Theme.SIZES.plateSectionGap, head = 18, line = 15, raidIcon = 32, iconGap = 8, answerWidth = 52,
-	answerGap = 4,
 	buttonsGap = 6, rankWidth = 18, specIcon = 14, specGap = 4, scoreWidth = 44, attendanceWidth = 40,
 	dateWidth = 112, raidWidth = 98, buildIcon = 20, prepLabel = 132, followWidth = 64, raidName = 14, ownGap = 4,
 }
@@ -158,15 +157,21 @@ local function itemText(itemId)
 	return HubDraw.itemText(itemId, GuildHubTab.redraw)
 end
 
+--- The sign-up answers as one segmented control (board 05): the five shared answers in the inset tray, the
+--- player's answer raised.
 local function drawAnswerButtons(view, parent, section, y)
-	local G = GuildHubTab.LAYOUT
-	local x = 0
+	local G, S = GuildHubTab.LAYOUT, Theme.SIZES
+	local pad = S.trayPad
+	if view.answerTray == nil then
+		view.answerTray = Widgets.tray(parent, 1, S.clientButtonHeight + pad * 2)
+	end
+	local x = pad
 	for index, answer in ipairs(section.buttons) do
 		local button = view.buttons[index]
 		if button == nil then
-			button = Widgets.clientButton(parent, L.guildAnswers[answer], function(self)
+			button = Widgets.button(parent, L.guildAnswers[answer], function(self)
 				GuildRaid.answer(self.foreverSixtyRaid, self.foreverSixtyAnswer)
-			end)
+			end, "segment")
 			view.buttons[index] = button
 		end
 		Widgets.resetButtonLabel(button, L.guildAnswers[answer])
@@ -174,11 +179,16 @@ local function drawAnswerButtons(view, parent, section, y)
 		button.foreverSixtyRaid, button.foreverSixtyAnswer = section.raidId, answer
 		Widgets.setSelected(button, answer == section.selected)
 		button:ClearAllPoints()
-		button:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -y)
+		button:SetPoint("TOPLEFT", parent, "TOPLEFT", x, -(y + pad))
 		button:Show()
-		x = x + button:GetWidth() + G.answerGap
+		x = x + button:GetWidth() + pad
 	end
-	return y + Theme.SIZES.clientButtonHeight
+	local tray = view.answerTray
+	tray:ClearAllPoints()
+	tray:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -y)
+	tray:SetWidth(x)
+	tray:Show()
+	return y + S.clientButtonHeight + pad * 2
 end
 
 local function drawJobs(view, parent, width, jobs, y, classes)
@@ -348,6 +358,9 @@ end
 local function drawStanding(view, parent, width, row, key, y)
 	local G = GuildHubTab.LAYOUT
 	local right = width - G.attendanceWidth - G.scoreWidth
+	if row.short == Compat.playerName() then
+		HubDraw.ownRow(view, parent, key .. ".own", y, width, G.line)
+	end
 	textLine(view, parent, key .. ".n", 0, y, G.rankWidth, tostring(row.place), "muted")
 	-- The ringed class crest, every character's one image (as the site's rows).
 	HubDraw.crest(view, parent, key, G.specIcon, row.classToken, G.rankWidth, y + (G.line - G.specIcon) / 2)
@@ -457,6 +470,9 @@ local function drawLeft(view, model)
 	for _, button in ipairs(view.buttons) do
 		button:Hide()
 	end
+	if view.answerTray ~= nil then
+		view.answerTray:Hide()
+	end
 	if model.tonight == nil then
 		if view.raidIcon ~= nil then
 			view.raidIcon:Hide()
@@ -532,7 +548,7 @@ end
 function GuildHubTab.build(content)
 	GuildHubTab.view = HubDraw.view(content)
 	-- Tonight is the tab's lead plate over the cave art (spec 2.5).
-	GuildHubTab.view.plateLooks = { tonight = HubPlates.RAID_LEAD }
+	GuildHubTab.view.plateLooks = { tonight = HubPlates.LEAD }
 	return GuildHubTab.view
 end
 

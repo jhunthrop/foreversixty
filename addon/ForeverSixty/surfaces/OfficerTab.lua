@@ -179,15 +179,16 @@ local function cell(view, parent, key, x, y, width, text, hexKey, right)
 	return region
 end
 
---- A button from the tab's pool by `key`, labelled `text`, its click `onClick` (set every draw).
-local function button(view, parent, key, text, least, onClick)
+--- A button from the tab's pool by `key`, labelled `text`, its click `onClick` (set every draw), in
+--- `style` (Widgets.button; secondary by default: Send to guild is the tab's one primary, board 06).
+local function button(view, parent, key, text, least, onClick, style)
 	local made = view.buttons[key]
 	if made == nil then
 		made = Widgets.clientButton(parent, text, function(self)
 			if self.foreverSixtyAction ~= nil then
 				self.foreverSixtyAction()
 			end
-		end)
+		end, style)
 		view.buttons[key] = made
 	end
 	view.usedButtons[key] = true
@@ -334,6 +335,10 @@ local function drawRow(view, parent, row, index, y)
 	local old = row.age ~= nil and row.age > Officer.OLD_REPORT
 	local cells = OfficerTab.cells(row)
 	local top = y + (G.row - HubDraw.LAYOUT.line) / 2
+	-- Your own row in the oxblood (board 06), as on the guild tab and the web's rankings.
+	if row.short == Compat.playerName() then
+		HubDraw.ownRow(view, parent, key .. ".own", y, Theme.SIZES.windowLeft, G.row)
+	end
 	HubDraw.crest(view, parent, key, G.crest, row.classToken, 0, y + (G.row - G.crest) / 2)
 	local nameX = G.crest + G.crestGap
 	local room = OfficerTab.COLUMNS[1].width - nameX - (row.live ~= nil and (G.dot + G.dotGap) or 0)
@@ -639,7 +644,7 @@ local function drawPush(view, parent, width, push, y)
 				OfficerTab.flash(L.offSentToGuild)
 			end
 			OfficerTab.redraw()
-		end)
+		end, "primary")
 		yes:ClearAllPoints()
 		yes:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -y)
 		local no = button(view, parent, "push.no", L.offCancel, 64, function()
@@ -653,7 +658,7 @@ local function drawPush(view, parent, width, push, y)
 	local send = button(view, parent, "push.send", L.offSend, 64, function()
 		OfficerTab.confirming = true
 		OfficerTab.redraw()
-	end)
+	end, "primary")
 	Widgets.setEnabled(send, push.canPush)
 	send:ClearAllPoints()
 	send:SetPoint("TOPRIGHT", parent, "TOPRIGHT", 0, -top)
@@ -966,7 +971,7 @@ end
 function OfficerTab.build(content)
 	local view = HubDraw.view(content)
 	-- The roster, and a loot session's head, are the tab's lead plate over the cave art (spec 2.5).
-	view.plateLooks = { roster = HubPlates.RAID_LEAD, session = HubPlates.RAID_LEAD }
+	view.plateLooks = { roster = HubPlates.LEAD, session = HubPlates.LEAD }
 	view.dots, view.usedButtons, view.usedDots = {}, {}, {}
 	OfficerTab.view = view
 	return view

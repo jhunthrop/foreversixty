@@ -1,11 +1,11 @@
 -- addon/ForeverSixty/surfaces/HubPlates.lua
--- The plates of the Forever Sixty window (design/specs/2026-11-14-addon-brand.md section 2.5): every
--- section of a tab sits on its own umber plate over the painted earth, as the site's panels sit on its
--- ground. A tab's drawing marks where each section starts (HubPlates.mark: the section's first region
--- and its y on the column); after the draw the hub lays the plates out from the marks that are showing
--- (HubPlates.layout): one plate per section, the plates of a column 6 px apart, the last one reaching
--- the body's bottom so both columns end level. The tab's lead plate carries the site's two top
--- filigree corners; the raid tabs' lead plate lies over the cave art.
+-- The plates of the Forever Sixty window (the dark ledger, board 01): every section of a tab sits on its
+-- own plate of panel leather over the canvas, as the site's Plate sits on its page. A tab's drawing marks
+-- where each section starts (HubPlates.mark: the section's first region and its y on the column); after
+-- the draw the hub lays the plates out from the marks that are showing (HubPlates.layout): one plate per
+-- section, the plates of a column Theme.SIZES.plateGap apart, the last one reaching the body's bottom so
+-- both columns end level. A plain plate is the panel grain in the pewter plate rim; the tab's one lead
+-- plate is the hero leather in the ornate rim with the four gilt corners and the candle glow at its top.
 --
 -- A plate reaches Theme.SIZES.platePad plus the border outside its column's text on every side (the
 -- first plate of a column platePadFirst above it), so a tab spaces its sections by
@@ -13,14 +13,14 @@
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local Theme = ns.Theme or require("Theme")
+local Ledger = ns.Ledger or require("Ledger")
 
 local HubPlates = {}
 
---- The looks a tab gives its lead section (HubPlates.mark): the corners; on the raid tabs over the cave.
+--- The look a tab gives its lead section (HubPlates.mark): the ornate plate.
 HubPlates.LEAD = { lead = true }
-HubPlates.RAID_LEAD = { lead = true, cave = true }
 
---- Every column that has marks, with its marks keyed by region: { [region] = { y, lead, cave } }.
+--- Every column that has marks, with its marks keyed by region: { [region] = { y, lead } }.
 HubPlates.columns = {}
 --- Each tab body's columns, in the order the tab registered them: { [content] = { column, ... } }.
 HubPlates.bodies = {}
@@ -35,14 +35,14 @@ function HubPlates.register(column, content, top)
 end
 
 --- A section of `column` starts at `y` (px down from the column's top) with `region` (shown while the
---- section draws). `look` (optional): { lead = true } for the tab's lead plate, cave = true for the raid
---- tabs' lead plate over the cave art. A region marked again moves its section.
+--- section draws). `look` (optional): HubPlates.LEAD for the tab's lead plate. A region marked again moves
+--- its section.
 function HubPlates.mark(column, region, y, look)
 	local marks = HubPlates.columns[column]
 	if marks == nil then
 		return y
 	end
-	marks.regions[region] = { y = y, lead = look ~= nil and look.lead == true, cave = look ~= nil and look.cave == true }
+	marks.regions[region] = { y = y, lead = look ~= nil and look.lead == true }
 	return y
 end
 
@@ -72,7 +72,7 @@ function HubPlates.sections(column)
 end
 
 --- The plates for `sections` on a column whose body ends `bottom` px below its top: each { top, bottom,
---- lead, cave } in column px. A column with no section showing gets one plate from its top. Pure.
+--- lead } in column px. A column with no section showing gets one plate from its top. Pure.
 function HubPlates.rects(sections, bottom)
 	local S = Theme.SIZES
 	local edge = S.platePad + S.border
@@ -85,69 +85,48 @@ function HubPlates.rects(sections, bottom)
 		local top = section.y - (first and S.platePadFirst or S.platePad) - S.border
 		local nextSection = sections[index + 1]
 		local last = nextSection == nil and bottom or nextSection.y - edge - S.plateGap
-		rects[index] = { top = top, bottom = last, lead = section.lead == true, cave = section.cave == true }
+		rects[index] = { top = top, bottom = last, lead = section.lead == true }
 	end
 	return rects
 end
 
---- One plate's regions on `column`, made the first time: the fill, the cave art under it, the four
---- edges and the two top corners.
+--- One plate's regions on `column`, made the first time: the fill (the grain, tinted per look), the plain
+--- rim, the ornate rim, the four gilt corners and the glow.
 local function plate(column, marks, index)
 	local made = marks.plates[index]
 	if made ~= nil then
 		return made
 	end
-	local S = Theme.SIZES
-	made = { cave = Theme.newTexture(column, "BACKGROUND", -8), fill = Theme.texture(column, "BACKGROUND", "plate") }
-	made.cave:SetTexture(Theme.MEDIA.cave)
-	made.cave:SetAllPoints(made.fill)
-	made.edges = {}
-	for side, edge in ipairs(Theme.EDGES) do
-		local texture = Theme.texture(column, "BORDER", "plateEdge")
-		texture:SetPoint(edge.from, made.fill, edge.from, 0, 0)
-		texture:SetPoint(edge.to, made.fill, edge.to, 0, 0)
-		if edge.horizontal then
-			texture:SetHeight(Theme.wholePixels(texture, S.border))
-		else
-			texture:SetWidth(Theme.wholePixels(texture, S.border))
-		end
-		made.edges[side] = texture
-	end
-	made.corners = {}
-	for side, point in ipairs({ "TOPLEFT", "TOPRIGHT" }) do
-		local corner = Theme.tinted(column, "BORDER", Theme.MEDIA.filigree, "corner")
-		corner:SetSize(S.plateCorner, S.plateCorner)
-		local inset = S.plateCornerInset
-		corner:SetPoint(point, made.fill, point, side == 1 and inset or -inset, -inset)
-		if side == 2 and type(corner.SetTexCoord) == "function" then
-			corner:SetTexCoord(1, 0, 0, 1)
-		end
-		made.corners[side] = corner
-	end
+	made = { fill = Ledger.grain(column, "BACKGROUND", -6, "panel") }
+	made.rim = Ledger.rim(column, made.fill, "BORDER", "rimPlate")
+	made.ornate = Ledger.rim(column, made.fill, "BORDER", "rimOrnate")
+	made.corners = Ledger.corners(column, made.fill, "ARTWORK", -1)
+	made.glow = Ledger.glow(column, "BACKGROUND", 1, Ledger.SIZES.glow)
+	made.glow:ClearAllPoints()
+	made.glow:SetPoint("TOPLEFT", made.fill, "TOPLEFT", 0, 0)
+	made.glow:SetPoint("TOPRIGHT", made.fill, "TOPRIGHT", 0, 0)
 	marks.plates[index] = made
 	return made
 end
 
---- The fill of a plate: the plate colour, or over the cave art the fade from the text side to the glow.
-local function paintFill(made, cave)
-	if cave and type(CreateColor) == "function" and type(made.fill.SetGradient) == "function" then
-		Theme.paintRGB(made.fill, 1, 1, 1, 1)
-		local from = { Theme.rgb(Theme.HEX.caveFadeFrom, Theme.HEX_ALPHA.caveFadeFrom) }
-		local to = { Theme.rgb(Theme.HEX.caveFadeTo, Theme.HEX_ALPHA.caveFadeTo) }
-		if pcall(made.fill.SetGradient, made.fill, "HORIZONTAL", CreateColor(from[1], from[2], from[3], from[4]),
-			CreateColor(to[1], to[2], to[3], to[4])) then
-			return true
-		end
-	end
-	Theme.paint(made.fill, cave and "caveFadeFrom" or "plate")
-	return false
+--- Show a plate in its look: the hero leather, ornate rim, corners and glow for the lead; else the panel
+--- leather in the plain rim.
+local function showPlate(made, lead, width, height)
+	Ledger.fitGrain(made.fill, width, height)
+	made.fill:SetVertexColor(Theme.rgb(Theme.HEX[lead and "hero" or "panel"]))
+	made.fill:Show()
+	Ledger.showSlice(made.rim, not lead)
+	Ledger.showSlice(made.ornate, lead)
+	Theme.setShown(made.corners, lead)
+	Theme.setShown({ made.glow }, lead)
 end
 
 local function hidePlate(made)
 	made.fill:Hide()
-	made.cave:Hide()
-	Theme.setShown(made.edges, false)
+	Ledger.showSlice(made.rim, false)
+	Ledger.showSlice(made.ornate, false)
 	Theme.setShown(made.corners, false)
+	made.glow:Hide()
 end
 
 --- Lay `column`'s plates out for a body that ends `bottom` px below the column's top; hide the rest.
@@ -157,16 +136,13 @@ function HubPlates.layoutColumn(column, bottom)
 	local marks = HubPlates.columns[column]
 	local rects = HubPlates.rects(HubPlates.sections(column), bottom)
 	local edge = S.platePad + S.border
+	local width = column:GetWidth() or 0
 	for index, rect in ipairs(rects) do
 		local made = plate(column, marks, index)
 		made.fill:ClearAllPoints()
 		made.fill:SetPoint("TOPLEFT", column, "TOPLEFT", -edge, -rect.top)
 		made.fill:SetPoint("BOTTOMRIGHT", column, "TOPRIGHT", edge, -rect.bottom)
-		paintFill(made, rect.cave)
-		made.fill:Show()
-		Theme.setShown({ made.cave }, rect.cave)
-		Theme.setShown(made.edges, true)
-		Theme.setShown(made.corners, rect.lead)
+		showPlate(made, rect.lead, width + edge * 2, rect.bottom - rect.top)
 	end
 	for index = #rects + 1, #marks.plates do
 		hidePlate(marks.plates[index])

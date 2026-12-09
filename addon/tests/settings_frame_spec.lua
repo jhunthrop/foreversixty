@@ -195,9 +195,10 @@ describe("SettingsPage, the canvas", function()
 		assert.are.same({ "TOPLEFT", panel, "TOPLEFT", inset, -inset }, { table.unpack(mock.firstCall(backdrop,
 			"SetPoint")) })
 		assert.are.same({ 600 - inset * 2, 560 - inset * 2 }, { backdrop:GetWidth(), backdrop:GetHeight() })
+		-- The window's canvas leather (Widgets.panel): the grain tinted canvas, opaque.
 		local ground = backdrop.foreverSixtyBackground
-		local r, g, b = Theme.rgb(Theme.HEX.background)
-		assert.are.same({ r, g, b, Theme.ALPHA.window }, { table.unpack(mock.lastCall(ground, "SetColorTexture")) })
+		local r, g, b = Theme.rgb(Theme.HEX.canvas)
+		assert.are.same({ r, g, b }, { table.unpack(mock.lastCall(ground, "SetVertexColor"), 1, 3) })
 	end)
 
 	it("builds one toggle per switch and the Reset button on the first show, and only once", function()
@@ -206,9 +207,9 @@ describe("SettingsPage, the canvas", function()
 		local panel = show()
 		assert.are.equal(#SettingsPage.SWITCHES, #SettingsPage.toggles)
 		assert.are.equal(12, #SettingsPage.toggles)
-		assert.are.equal(SettingsPage.expectedChildren(), #children(SettingsPage.content))
+		assert.are.equal(SettingsPage.expectedChildren(), #children(SettingsPage.page))
 		panel:GetScript("OnShow")(panel)
-		assert.are.equal(SettingsPage.expectedChildren(), #children(SettingsPage.content))
+		assert.are.equal(SettingsPage.expectedChildren(), #children(SettingsPage.page))
 		assert.are.same({}, Theme.diagnostics())
 	end)
 
@@ -397,7 +398,7 @@ describe("SettingsPage, the canvas", function()
 		assert.are.equal(0, scroll.offset)
 	end)
 
-	it("wraps each hint to the layout's width, in the body token at full alpha and the body size (A.2)", function()
+	it("wraps each hint to the layout's width, in the muted ink at full alpha and the body size (A.2)", function()
 		start()
 		SettingsPage.register()
 		show()
@@ -453,25 +454,25 @@ describe("SettingsPage, the canvas", function()
 		end
 	end)
 
-	it("draws on as an accent square with the client's check in white, off as a 1 px muted border", function()
+	it("draws every switch as the ledger's switch, on and off cells of the control atlas (board 08)", function()
 		start()
 		SettingsPage.register()
 		show()
+		local Ledger = require("Ledger")
+		local atlas = Ledger.ATLAS.controls
+		local function coords(name)
+			local cell = atlas.cells[name]
+			return { Ledger.coords(atlas.size, cell, 0, 0, cell[3], cell[4]) }
+		end
 		local toggle = toggleFor("tooltip")
+		assert.is_true(toggle.switch)
 		assert.is_true(toggle.checked)
-		assert.is_true(toggle.fill:IsShown())
-		assert.is_true(toggle.tick:IsShown())
-		assert.are.equal(Theme.MEDIA.check, mock.lastCall(toggle.tick, "SetTexture")[1])
-		assert.are.same(color("strong"), { table.unpack(mock.lastCall(toggle.tick, "SetVertexColor")) })
+		assert.are.same(coords("switchOn"), { table.unpack(mock.lastCall(toggle.face, "SetTexCoord"), 1, 4) })
+		assert.are.same({ Theme.SIZES.switchWidth, Theme.SIZES.switchHeight },
+			{ table.unpack(mock.lastCall(toggle.face, "SetSize"), 1, 2) })
 		toggle.frame:GetScript("OnClick")(toggle.frame)
 		assert.is_false(toggle.checked)
-		assert.is_false(toggle.fill:IsShown())
-		assert.is_false(toggle.tick:IsShown())
-		for _, edge in ipairs(toggle.edges) do
-			assert.is_true(edge:IsShown())
-			assert.are.same(color("muted"), { table.unpack(mock.lastCall(edge, "SetColorTexture")) })
-		end
-		assert.are.equal(Theme.SIZES.border, mock.lastCall(toggle.edges[1], "SetHeight")[1])
+		assert.are.same(coords("switchOff"), { table.unpack(mock.lastCall(toggle.face, "SetTexCoord"), 1, 4) })
 	end)
 
 	it("has the Marks on the talent window switch, writing its pref", function()
@@ -528,37 +529,38 @@ describe("SettingsPage, the canvas", function()
 		assert.is_true(reset:IsEnabled())
 	end)
 
-	-- The window's one button recipe (spec 3.5): blue with a white label, muted while it waits, and a second
-	-- click does nothing.
-	it("is the window's blue button, reading Positions reset disabled for 2 s after a click", function()
+	-- The ledger's secondary bronze (board 08), its own disabled cell while it waits, and a second click
+	-- does nothing.
+	it("is the ledger's secondary button, reading Positions reset disabled for 2 s after a click", function()
 		start()
 		SettingsPage.register()
 		show()
+		local cells = require("Ledger").ATLAS.buttons.cells.secondary
 		local reset = SettingsPage.resetButton
-		local states = Theme.CONTROL_STATES.siteButton
+		local states = Theme.CONTROL_STATES.button
 		assert.are.equal(L.settingsReset, reset:GetText())
 		assert.are.equal(Theme.SIZES.clientButtonHeight, reset:GetHeight())
-		assert.are.same(color(states.rest.ground), { table.unpack(mock.lastCall(reset.foreverSixtyGround,
-			"SetColorTexture")) })
-		assert.are.same(color(states.label), { table.unpack(mock.lastCall(reset.foreverSixtyLabel, "SetTextColor")) })
+		assert.are.equal(cells.rest, reset.foreverSixtyFace.cell)
+		assert.are.same(color(states.label.secondary), { table.unpack(mock.lastCall(reset.foreverSixtyLabel,
+			"SetTextColor")) })
 		reset:GetScript("OnClick")(reset)
 		assert.is_false(reset:IsEnabled())
 		assert.are.equal(L.settingsResetDone, reset:GetText())
-		assert.are.equal(Theme.ALPHA.disabled, mock.lastCall(reset, "SetAlpha")[1])
+		assert.are.equal(cells.disabled, reset.foreverSixtyFace.cell)
 		local timers = #state.timers
 		reset:GetScript("OnClick")(reset)
 		assert.are.equal(timers, #state.timers)
 		mock.runTimers(state)
 		assert.is_true(reset:IsEnabled())
 		assert.are.equal(L.settingsReset, reset:GetText())
-		assert.are.equal(1, mock.lastCall(reset, "SetAlpha")[1])
+		assert.are.equal(cells.rest, reset.foreverSixtyFace.cell)
 	end)
 
 	it("notes a page short of its controls in /fs diag, once", function()
 		start()
 		SettingsPage.register()
 		show()
-		SettingsPage.content.GetChildren = function()
+		SettingsPage.page.GetChildren = function()
 			return nil
 		end
 		assert.is_false(SettingsPage.selfCheck())

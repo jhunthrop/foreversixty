@@ -335,9 +335,9 @@ describe("the window's off-plan list and the preview's changes (shipped data)", 
 		assert.is_truthy(line:find("^.+ 5/5 \194\183 Survival"), line)
 		-- The header's two figures carry the points off plan ahead of the points waiting; the talents are on
 		-- the figures' hover and over the list (spec 2026-11-13-addon-hub 3.2).
-		local header = require("Hub").header
-		assert.is_truthy(header.note:GetText():find(" off plan", 1, true))
-		assert.is_truthy(header.noteLines[1]:find("Survival", 1, true), header.noteLines[1])
+		local strip = require("Hub").strip
+		assert.is_truthy(strip.figures:GetText():find(" off plan", 1, true))
+		assert.is_truthy(strip.figureLines[1]:find("Survival", 1, true), strip.figureLines[1])
 	end)
 
 	it("lists the pasted build's talents against the character's under the preview", function()

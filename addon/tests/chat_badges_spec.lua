@@ -36,7 +36,7 @@ local function record()
 end
 
 local DOT = "\194\183" -- the middle dot
-local MUTED_DOT = "|cff8b8784" .. DOT .. "|r"
+local MUTED_DOT = "|cffa8957a" .. DOT .. "|r"
 local RARE = "|cff3d94f0FS 1240|r " .. MUTED_DOT
 local EPIC = "|cffb866f5FS 1610|r " .. MUTED_DOT
 
@@ -106,7 +106,7 @@ describe("ChatBadges", function()
 			local list = args("testing an addon", "Bow Jackzon-ClassicBetaPvP")
 			local shown = run("CHAT_MSG_GUILD", list)[2]
 			assert.are.equal("FS %d", L.badge)
-			assert.are.equal("|cff3d94f0FS 1240|r |cff8b8784" .. DOT .. "|r testing an addon", shown)
+			assert.are.equal("|cff3d94f0FS 1240|r |cffa8957a" .. DOT .. "|r testing an addon", shown)
 			local plain = shown:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
 			assert.are.equal("FS 1240 " .. DOT .. " testing an addon", plain)
 			assert.is_nil(plain:find("[", 1, true))
@@ -234,7 +234,7 @@ describe("ChatBadges", function()
 			local stale = ChatBadges.badgeText({ score = 1240, stale = true,
 				tierColor = { r = 0, g = 0.44, b = 0.87, a = 1 } })
 			assert.are.equal("|cff0070deFS 1240|r " .. MUTED_DOT, fresh)
-			assert.are.equal("|cff8b8784FS 1240|r " .. MUTED_DOT, stale)
+			assert.are.equal("|cffa8957aFS 1240|r " .. MUTED_DOT, stale)
 		end)
 	end)
 

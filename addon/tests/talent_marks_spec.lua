@@ -48,7 +48,7 @@ end
 -- design/specs/2026-11-08-addon-ux.md 1.8: "Next at 25: Lethal Attacks · 12 of 15 · 3 off plan".
 -- The next step leads, then the count, then the off-plan count as a warning from one point; no build
 -- name, no "points" word, no "none off plan", no Apply Changes (the client's lit button says it).
-local WARN = "|cfff0736b"
+local WARN = "|cffec6a55"
 
 describe("the strip's line (TalentMarks.stripSegments)", function()
 	it("leads with the next point's level and talent: Next at 25: Lethal Attacks · 12 of 15 · 3 off plan", function()
@@ -201,8 +201,8 @@ end)
 
 describe("Theme.inlineColor", function()
 	it("wraps text in the client's colour escape for a token", function()
-		assert.are.equal("|cfff0736bx|r", Theme.inlineColor("warning", "x"))
-		assert.are.equal("|cffffec71y|r", Theme.inlineColor("gold", "y"))
+		assert.are.equal("|cffec6a55x|r", Theme.inlineColor("warning", "x"))
+		assert.are.equal("|cffd8b25ay|r", Theme.inlineColor("gold", "y"))
 	end)
 end)
 
@@ -292,21 +292,21 @@ describe("TalentMarks.badgeLook", function()
 	end)
 
 	it("keeps a cell bright while its first point is reachable", function()
-		assert.are.same({ plate = "background", plateAlpha = 0.9, edgeAlpha = 1, digits = "gold", digitsAlpha = 1 },
+		assert.are.same({ plate = "background", plateAlpha = 0.9, edgeAlpha = 1, digits = "ribbonInk", digitsAlpha = 1 },
 			TalentMarks.badgeLook({ next = false, have = 0, want = 2, firstIndex = 12, lastIndex = 13 }, 12))
 	end)
 
 	it("dims beyond the reachable points with a darker plate, never a thinner one", function()
 		local look = TalentMarks.badgeLook({ next = false, have = 0, want = 3, firstIndex = 13, lastIndex = 15 }, 12)
-		assert.are.same({ plate = "inset", plateAlpha = 0.9, edgeAlpha = 0.5, digits = "gold", digitsAlpha = 0.6 }, look)
+		assert.are.same({ plate = "inset", plateAlpha = 0.9, edgeAlpha = 0.5, digits = "ribbonInk", digitsAlpha = 0.6 }, look)
 	end)
 
 	-- Task L3.2 fix (runs): the dimming reads the run the badge names.
 	it("dims a split cell by its next run's first point", function()
 		local lethal = hunterCell({ [2] = { ["1:3"] = 4 } }, 2, 1, 3)
-		assert.are.same({ plate = "inset", plateAlpha = 0.9, edgeAlpha = 0.5, digits = "gold", digitsAlpha = 0.6 },
+		assert.are.same({ plate = "inset", plateAlpha = 0.9, edgeAlpha = 0.5, digits = "ribbonInk", digitsAlpha = 0.6 },
 			TalentMarks.badgeLook(lethal, 30))
-		assert.are.equal("gold", TalentMarks.badgeLook(lethal, 36).digits)
+		assert.are.equal("ribbonInk", TalentMarks.badgeLook(lethal, 36).digits)
 		assert.are.equal(1, TalentMarks.badgeLook(lethal, 36).digitsAlpha)
 	end)
 
@@ -368,7 +368,7 @@ end)
 
 -- design/specs/2026-11-08-addon-ux.md 1.8: one line on the node's own tooltip, every run of the
 -- plan's points there in body colour, without the addon's name; an off-plan node a warning.
-local BODY = "|cffe3dfd9"
+local BODY = "|cfff2e6cf"
 
 describe("TalentMarks.nodeLine", function()
 	it("names the plan's points in the cell", function()

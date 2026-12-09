@@ -52,26 +52,21 @@ local HubPlates = ns.HubPlates or require("HubPlates")
 local Hub = {}
 
 Hub.FRAME_NAME = "ForeverSixtyWindow"
---- Pixel layout: the header band and its crest, the tab strip (only while two tabs or more show), the
---- body's padding above the columns' text (the earth, the first plate's border and padding) and below
---- it, the footer band, the gap between tabs, the tab dot and its gap; the strip's seal, the wordmark's
---- size and the gaps either side of it (design/specs/2026-11-14-addon-brand.md section 2.4).
-Hub.LAYOUT = { header = 56, crest = 40, crestGap = 10, strip = 28, bodyPad = 22, bodyPadBottom = 15, footer = 28,
-	tabGap = 0, dot = 6, dotGap = 4, seal = 20, sealLeft = 8, wordmark = 15, wordmarkGap = 6, tabsGap = 14 }
-
---- Each tab's header art (Theme.MEDIA.bands) and the veil over it (spec section 5): the site's band on Me,
---- Builds and Rotation, the paperdoll's teal on Gear, the cave on the two raid tabs; Officer's join line
---- is the warm rule, so the two read apart.
-Hub.BANDS = {
-	me = { art = "me", veil = "veilBand", join = "headerJoin" },
-	builds = { art = "builds", veil = "veilBand", join = "headerJoin" },
-	gear = { art = "gear", veil = "veilNight", join = "headerJoin" },
-	rotation = { art = "rotation", veil = "veilBand", join = "headerJoin" },
-	guild = { art = "cave", veil = "veilNight", join = "headerJoin" },
-	officer = { art = "cave", veil = "veilNight", join = "ruleWarm" },
+--- Pixel layout (the dark ledger, board 01): the title bar and how far the body starts under it (the bar
+--- and its torn edge), the seal, the wordmark and their gaps at its left; the chip's crest, its gaps, its
+--- rule and the close's inset at its right; the tab strip, a tab, the strip's side padding and how far
+--- the figures sit above the tab rule; the candle glow under the strip; the body's padding above the
+--- columns' text (the canvas margin, the first plate's border and padding) and below it; the footer; the
+--- gap between tabs, the tab dot and its gap.
+local SIZES = Theme.SIZES
+Hub.LAYOUT = {
+	titleBar = 42, header = 46, seal = 26, sealLeft = 10, wordmark = 16, wordmarkGap = 8,
+	crest = 30, crestGap = 9, closeGap = 10, closeRight = 8, chipRule = 28,
+	strip = 34, tab = 29, stripPad = 10, figuresDrop = 9, groundGlow = 160,
+	bodyPad = SIZES.hubMargin + SIZES.border + SIZES.platePadFirst,
+	bodyPadBottom = SIZES.hubMargin + SIZES.border + SIZES.platePad,
+	footer = 24, tabGap = 0, dot = 6, dotGap = 4,
 }
---- The footer's hints: the muted token at this alpha, a step dimmer than the text.
-Hub.HINT_ALPHA = 0.75
 
 --- The strip's order (spec 3.3): Me, Builds, Gear, Rotation, Guild, Officer.
 Hub.ORDER = { me = 1, builds = 2, gear = 3, rotation = 4, guild = 5, officer = 6 }
@@ -360,18 +355,38 @@ function Hub.figuresOf(tab)
 	return kept, ok and type(lines) == "table" and lines or nil
 end
 
---- The header for `tab`: { classToken, title, note, noteLines }. The title is the character's name on
---- every tab (the addon's name where the client gives none); the note is the identity, then the tab's
---- figures, joined as the site joins them.
+--- The player's guild name, or nil (unguilded, or a client that cannot say).
+function Hub.guildName()
+	if type(GetGuildInfo) ~= "function" then
+		return nil
+	end
+	local ok, name = pcall(GetGuildInfo, "player")
+	return ok and type(name) == "string" and name ~= "" and name or nil
+end
+
+--- The header for `tab`: { classToken, title, identity, figures, figureLines }. The title is the
+--- character's name on every tab (the addon's name where the client gives none); the identity is the
+--- chip's line ("Level 60 Hunter · Thornwake Company"); the figures are the tab's own, joined as the site
+--- joins them, without a part the identity already says; the figure lines are what their hover lists.
 function Hub.headerFor(tab)
 	local _, _, classToken = Compat.playerRaceClass()
 	local parts, lines = Hub.figuresOf(tab)
-	local note = { Hub.identity() }
+	local guild = Hub.guildName()
+	local identity = {}
+	for _, part in ipairs({ Hub.identity() or false, guild or false }) do
+		if part then
+			identity[#identity + 1] = part
+		end
+	end
+	local figures = {}
 	for _, part in ipairs(parts) do
-		note[#note + 1] = part
+		if part ~= guild then
+			figures[#figures + 1] = part
+		end
 	end
 	return { classToken = classToken, title = Compat.playerName() or L.addonName,
-		note = #note > 0 and table.concat(note, L.dialogSeparator) or nil, noteLines = lines }
+		identity = #identity > 0 and table.concat(identity, L.dialogSeparator) or nil,
+		figures = #figures > 0 and table.concat(figures, L.dialogSeparator) or nil, figureLines = lines }
 end
 
 -- What waits, and which tab an open lands on (spec 3.6) -----------------------------------------------
@@ -456,9 +471,9 @@ function Hub.landing()
 	return nil
 end
 
---- The strip's height: none with a single tab showing (one tab is not a choice), else Hub.LAYOUT.strip.
+--- The strip's height: Hub.LAYOUT.strip always (its figures show even when one tab alone hides the tabs).
 function Hub.stripHeight()
-	return #Hub.visibleTabs() > 1 and Hub.LAYOUT.strip or 0
+	return Hub.LAYOUT.strip
 end
 
 --- From the window's top to its body: the header and the strip.
@@ -493,11 +508,6 @@ local function drawStrip()
 			button:Hide()
 		end
 	end
-	local buttons = {}
-	for _, tab in ipairs(shown) do
-		buttons[#buttons + 1] = strip.buttons[tab.id]
-	end
-	HubFrame.stripLead(strip, buttons, Hub)
 	local previous
 	for _, tab in ipairs(shown) do
 		local button = strip.buttons[tab.id]
@@ -564,7 +574,6 @@ function Hub.ensure()
 	end
 	local S = Theme.SIZES
 	local frame = Widgets.panel(UIParent, Hub.width(), S.dialogHeight, Hub.FRAME_NAME)
-	HubFrame.ground(frame)
 	frame:Hide()
 	frame:SetFrameStrata("DIALOG")
 	frame:SetClampedToScreen(true)
@@ -572,6 +581,7 @@ function Hub.ensure()
 	frame:EnableMouse(true)
 	Hub.frame = frame
 	Hub.height = S.dialogHeight
+	HubFrame.ground(frame, Hub)
 	Hub.header = HubFrame.header(frame, Hub)
 	Hub.strip = HubFrame.strip(frame, Hub)
 	Hub.footer = HubFrame.footer(frame, Hub)
@@ -605,22 +615,21 @@ end
 
 -- The header and the footer, as the active tab sets them ----------------------------------------
 
---- Draw `header` (Hub.headerFor): no crest without a class token, no note line without a note.
+--- Draw `header` (Hub.headerFor): the chip (no crest without a class token, no identity line without
+--- one) and the strip's figures with their hover lines.
 local function drawHeader(header)
-	local parts = Hub.header
+	local parts, strip = Hub.header, Hub.strip
+	Theme.setShown({ parts.crest, parts.ring }, header.classToken ~= nil)
 	if header.classToken ~= nil then
 		Theme.paintCrest(parts.crest, parts.ring, header.classToken)
-		parts.crest:Show()
-		parts.ring:Show()
-	else
-		parts.crest:Hide()
-		parts.ring:Hide()
 	end
-	HubFrame.paintBand(parts, Hub.BANDS[Hub.active or ""] or Hub.BANDS.me)
 	parts.title:SetText(header.title or L.addonName)
-	parts.noteLines = header.noteLines
-	parts.note:SetText(header.note or "")
-	Theme.setShown({ parts.note, parts.noteHover }, header.note ~= nil and header.note ~= "")
+	parts.identity:SetText(header.identity or "")
+	Theme.setShown({ parts.identity }, header.identity ~= nil)
+	HubFrame.placeChip(parts, Hub)
+	strip.figureLines = header.figureLines
+	strip.figures:SetText(header.figures or "")
+	Theme.setShown({ strip.figures, strip.figuresHover }, header.figures ~= nil)
 	return header
 end
 
@@ -716,14 +725,21 @@ end
 -- Where it sits ----------------------------------------------------------------------------------
 
 --- Where the window sits: the saved spot after a drag, else the middle of the screen. Taller than its
---- ordinary height, it keeps its top edge where it was: a centred frame moves down by half of what it grew.
+--- ordinary height, it keeps its top edge where it was: a centred frame moves down by half of what it grew,
+--- never so far that its footer leaves the screen.
 function Hub.place()
 	local frame = Hub.frame
 	if frame == nil then
 		return nil
 	end
 	frame:ClearAllPoints()
-	local lower = ((Hub.height or Theme.SIZES.dialogHeight) - Theme.SIZES.dialogHeight) / 2
+	local height = Hub.height or Theme.SIZES.dialogHeight
+	local lower = (height - Theme.SIZES.dialogHeight) / 2
+	-- Never so far down that the footer leaves the screen: a centred frame's bottom is half the room below.
+	local screen = type(UIParent.GetHeight) == "function" and UIParent:GetHeight() or nil
+	if type(screen) == "number" and screen > 0 then
+		lower = math.max(0, math.min(lower, (screen - height) / 2))
+	end
 	local point = Prefs.get("hub", "point")
 	if type(point) == "string" and point ~= "" then
 		local y = Prefs.get("hub", "y")

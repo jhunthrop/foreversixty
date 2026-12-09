@@ -17,6 +17,7 @@ local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
+local Ledger = ns.Ledger or require("Ledger")
 local Prefs = ns.Prefs or require("Prefs")
 local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
@@ -716,8 +717,11 @@ function Chip.ensure()
 	frame:EnableMouse(true)
 	frame:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	frame:RegisterForDrag("LeftButton")
-	Theme.texture(frame, "BACKGROUND", "raised"):SetAllPoints(frame)
-	Theme.outline(frame, S.border, "border")
+	-- Chrome leather in the pewter plate rim (board 07), as the window's title bar.
+	local leather = Ledger.grain(frame, "BACKGROUND", 0, "chrome")
+	leather:SetAllPoints(frame)
+	Ledger.fitGrain(leather, S.chipWide, S.chip)
+	Ledger.rim(frame, frame, "BORDER", "rimPlate")
 	Chip.crest, Chip.ring = Theme.buildCrest(frame, S.chipCrest)
 	Chip.crest:SetPoint("LEFT", frame, "LEFT", S.chipCrestInset, 0)
 	local text = sizedText(frame, S.chipText, "body")
@@ -782,6 +786,7 @@ local function pulseRing(frame)
 	Theme.outline(ring, S.chipRingThickness, "clientGold")
 	local group = type(ring.CreateAnimationGroup) == "function" and ring:CreateAnimationGroup() or nil
 	if type(group) ~= "table" or type(group.CreateAnimation) ~= "function" then
+		ring:Hide()
 		return nil
 	end
 	for step = 1, Chip.PULSE_CYCLES * 2 do

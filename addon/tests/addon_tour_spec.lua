@@ -251,10 +251,12 @@ describe("the Builds dialog's own builds (2026-11-13 spec 1), the frame", functi
 		local header = require("Hub").header
 		assert.is_true(header.crest:IsShown())
 		assert.is_true(header.ring:IsShown())
-		-- The character's name over Level 13 Warrior and the tab's figures (spec 2026-11-13-addon-hub 3.2).
+		-- The chip: the character's name over Level 13 Warrior; the tab's figures at the strip's right
+		-- (spec 2026-11-13-addon-hub 3.2, dark ledger board 03).
 		assert.are.equal("Bob", header.title:GetText())
-		assert.are.equal("Level 13 Warrior · " .. require("Theme").inlineColor("clientGold", "2 to spend"),
-			header.note:GetText())
+		assert.are.equal("Level 13 Warrior", header.identity:GetText())
+		assert.are.equal(require("Theme").inlineColor("clientGold", "2 to spend"),
+			require("Hub").strip.figures:GetText())
 		assert.is_true(paste.site.heading:IsShown())
 		assert.are.equal(L.dialogSiteHeading, paste.site.heading:GetText())
 		assert.are.equal(L.dialogKindLeveling, pane.rows[1].label:GetText())

@@ -30,6 +30,7 @@ local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
+local Ledger = ns.Ledger or require("Ledger")
 local Widgets = ns.Widgets or require("Widgets")
 local Follow = ns.Follow or require("Follow")
 local Talents = ns.Talents or require("Talents")
@@ -232,9 +233,9 @@ function TalentMarks.badgeLook(cell, reach)
 	local first = run ~= nil and run[1] or cell.firstIndex or cell.lastIndex or 0
 	if type(reach) == "number" and first > reach then
 		return { plate = "inset", plateAlpha = A.plate, edgeAlpha = A.unreachable,
-			digits = "gold", digitsAlpha = A.dimDigits }
+			digits = "ribbonInk", digitsAlpha = A.dimDigits }
 	end
-	return { plate = "background", plateAlpha = A.plate, edgeAlpha = 1, digits = "gold", digitsAlpha = 1 }
+	return { plate = "background", plateAlpha = A.plate, edgeAlpha = 1, digits = "ribbonInk", digitsAlpha = 1 }
 end
 
 --- Every run of a cell, as the node tooltip lists them: "8–12",
@@ -440,20 +441,28 @@ local function tipOn(button, cell)
 	end
 end
 
+--- The tier emblem a badge sits on (board 07): the gilt S emblem for the next point, the bronze B for
+--- every other, by the look's plate.
+TalentMarks.EMBLEMS = { gold = "s" }
+TalentMarks.EMBLEM = "b"
+--- How much of an emblem's 48 px cell is its corner, and how wide that corner draws on the 16 px badge.
+TalentMarks.EMBLEM_CORNER = 5
+
 --- One badge: its own frame (raised over the node's art and the ring in
---- placeBadge), a plate (painted per look) with a 1 px gold edge and the
---- digits centred.
+--- placeBadge), the tier emblem as a nine-slice (Ledger.ATLAS.emblems, recut
+--- per look) and the digits centred.
 local function newBadge(parent)
 	local S = Theme.SIZES
 	local badge = CreateFrame("Frame", nil, parent)
 	Theme.noteFrame("Talent badge", "the talent window first shown")
 	badge:SetSize(S.orderBadge, S.orderBadge)
-	local plate = Theme.texture(badge, "BACKGROUND", "background", Theme.ALPHA.plate)
-	plate:SetAllPoints(badge)
-	badge.edges = Theme.outline(badge, S.border, "gold")
+	local atlas = Ledger.ATLAS.emblems
+	local plate = Ledger.nine(badge, "BACKGROUND", 0, atlas.path, atlas.size, atlas.cells[TalentMarks.EMBLEM],
+		atlas.corner * 2, TalentMarks.EMBLEM_CORNER)
+	Ledger.placeNine(plate, badge, 0)
 	local digits = sized(Theme.fontString(badge, "OVERLAY", "normal"), S.orderBadgeText)
 	digits:SetPoint("CENTER", badge, "CENTER", 0, 0)
-	badge.plate, badge.digits = plate, digits
+	badge.emblem, badge.digits = plate, digits
 	badge:Hide()
 	return badge
 end
@@ -488,9 +497,10 @@ local function placeBadge(index, button, cell, reach)
 	badge.digits:SetText(TalentMarks.badgeText(cell))
 	badge:SetWidth(TalentMarks.badgeWidth(textWidth(badge.digits)))
 	local look = TalentMarks.badgeLook(cell, reach)
-	Theme.paint(badge.plate, look.plate, look.plateAlpha)
-	for _, edge in ipairs(badge.edges) do
-		edge:SetAlpha(look.edgeAlpha)
+	local atlas = Ledger.ATLAS.emblems
+	Ledger.cutNine(badge.emblem, atlas.cells[TalentMarks.EMBLEMS[look.plate] or TalentMarks.EMBLEM])
+	for _, part in pairs(badge.emblem.parts) do
+		part:SetAlpha(look.plateAlpha)
 	end
 	badge.digits:SetTextColor(Theme.rgb(Theme.HEX[look.digits]))
 	badge.digits:SetAlpha(look.digitsAlpha)
@@ -622,8 +632,11 @@ local function ensureStrip(frame)
 	if strip == nil then
 		strip = CreateFrame("Frame", nil, host)
 		Theme.noteFrame("Talent strip", "the talent window first shown")
-		local ground = Theme.texture(strip, "BACKGROUND", "background", Theme.ALPHA.strip)
+		-- Chrome leather in the pewter plate rim (board 07), as the chip and the window's title bar.
+		local ground = Ledger.grain(strip, "BACKGROUND", 0, "chrome")
 		ground:SetAllPoints(strip)
+		Ledger.fitGrain(ground, Theme.SIZES.chipWide, S.talentStrip)
+		Ledger.rim(strip, strip, "BORDER", "rimPlate")
 		local label = sized(Widgets.label(strip, "", "body", "normal"), S.talentStripText)
 		label:SetPoint("LEFT", strip, "LEFT", S.talentStripPadding, 0)
 		if type(label.SetWordWrap) == "function" then

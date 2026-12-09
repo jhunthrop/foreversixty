@@ -258,12 +258,13 @@ local function buildWeights(parent, width)
 	return section
 end
 
---- A client button whose hover shows `view.conditionTips[condition]`, its own hover look kept.
+--- A small tab (the web BiS page's own, board 02) whose hover shows `view.conditionTips[condition]`, its own
+--- hover look kept.
 local function conditionButton(view, condition, label)
 	local button = Widgets.clientButton(view.left, label, function()
 		GearTabView.condition = condition
 		GearTabView.draw()
-	end)
+	end, "tab")
 	local enter, leave = button:GetScript("OnEnter"), button:GetScript("OnLeave")
 	button:SetScript("OnEnter", function(self, ...)
 		if enter ~= nil then
@@ -348,7 +349,7 @@ function GearTabView.build(content)
 		local button = Widgets.clientButton(view.left, tostring(band), function()
 			GearTabView.band = band
 			GearTabView.draw()
-		end)
+		end, "tab")
 		button:SetWidth(G.band)
 		button:SetPoint("TOPLEFT", view.left, "TOPLEFT", G.controlLabel + (index - 1) * (G.band + G.bandGap), 0)
 		view.bands[index] = button

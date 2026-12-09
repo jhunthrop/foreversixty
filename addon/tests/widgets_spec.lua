@@ -15,6 +15,19 @@ describe("Widgets", function()
 		return state
 	end
 
+	--- The texture coordinates of a cell of the ledger's control atlas.
+	local function cellCoords(name)
+		local Ledger = require("Ledger")
+		local atlas = Ledger.ATLAS.controls
+		local cell = atlas.cells[name]
+		return { Ledger.coords(atlas.size, cell, 0, 0, cell[3], cell[4]) }
+	end
+
+	--- A texture's last texture coordinates.
+	local function lastCoords(texture)
+		return { table.unpack(mock.lastCall(texture, "SetTexCoord"), 1, 4) }
+	end
+
 	after_each(function()
 		mock.uninstall()
 	end)
@@ -24,11 +37,17 @@ describe("Widgets", function()
 		assert.are.equal(0, #helper.builtFrames(state))
 	end)
 
-	it("draws a panel from a background and four border edges, with no template", function()
+	it("draws a panel from the canvas leather inside the window rim, with no template", function()
 		start({ templates = {} })
 		local panel = Widgets.panel(_G.UIParent, 200, 100)
-		assert.are.equal(1 + #Theme.EDGES, #panel.regions)
-		assert.are.equal(#Theme.EDGES, #panel.foreverSixtyBorder)
+		local rimParts = 0
+		for _ in pairs(panel.foreverSixtyRim.parts) do
+			rimParts = rimParts + 1
+		end
+		assert.are.equal(8, rimParts)
+		assert.are.equal(1 + rimParts, #panel.regions)
+		assert.are.same({ table.unpack({ Theme.rgb(Theme.HEX.canvas) }, 1, 3) },
+			{ table.unpack(mock.lastCall(panel.foreverSixtyBackground, "SetVertexColor"), 1, 3) })
 	end)
 
 	it("gives the panel the global name a caller asked for", function()
@@ -98,30 +117,44 @@ describe("Widgets", function()
 
 	it("dims a widget it turns off and brightens it again", function()
 		start({ templates = {} })
-		local button = Widgets.clientButton(_G.UIParent, "Equip", function() end)
-		Widgets.setEnabled(button, false)
-		assert.are.equal(Theme.ALPHA.disabled, mock.lastCall(button, "SetAlpha")[1])
-		Widgets.setEnabled(button, true)
-		assert.are.equal(1, mock.lastCall(button, "SetAlpha")[1])
-		assert.is_true(button:IsEnabled())
+		local link = Widgets.textButton(_G.UIParent, "+3 more", function() end)
+		Widgets.setEnabled(link, false)
+		assert.are.equal(Theme.ALPHA.disabled, mock.lastCall(link, "SetAlpha")[1])
+		Widgets.setEnabled(link, true)
+		assert.are.equal(1, mock.lastCall(link, "SetAlpha")[1])
+		assert.is_true(link:IsEnabled())
 	end)
 
-	it("marks the active tab white on the band's ground over the accent underline, the others tab-off white", function()
+	it("draws a ledger button turned off from its own disabled cell in the muted ink, never faded", function()
 		start({ templates = {} })
+		local Ledger = require("Ledger")
+		local button = Widgets.clientButton(_G.UIParent, "Equip", function() end)
+		Widgets.setEnabled(button, false)
+		assert.are.equal(1, mock.lastCall(button, "SetAlpha")[1])
+		assert.are.equal(Ledger.ATLAS.buttons.cells.secondary.disabled, button.foreverSixtyFace.cell)
+		local ink = mock.lastCall(button.foreverSixtyLabel, "SetTextColor")
+		assert.are.equal(Theme.HEX[Theme.CONTROL_STATES.button.disabledLabel], Theme.hexOf(ink[1], ink[2], ink[3]))
+		Widgets.setEnabled(button, true)
+		assert.are.equal(Ledger.ATLAS.buttons.cells.secondary.rest, button.foreverSixtyFace.cell)
+	end)
+
+	it("marks the active tab in the body ink over the gilt underline and the candle glow, the others tab-off", function()
+		start({ templates = {} })
+		local states = Theme.CONTROL_STATES.tab
 		local tab = Widgets.tab(_G.UIParent, "Follow", function() end, "planner")
 		Widgets.setTabActive(tab, true)
-		local white = mock.lastCall(tab.foreverSixtyLabel, "SetTextColor")
-		assert.are.same({ Theme.rgb(Theme.HEX.strong) }, { white[1], white[2], white[3], white[4] })
+		local active = mock.lastCall(tab.foreverSixtyLabel, "SetTextColor")
+		assert.are.same({ Theme.rgb(Theme.HEX[states.activeLabel]) }, { active[1], active[2], active[3], active[4] })
 		local glyph = mock.lastCall(tab.foreverSixtyGlyph, "SetVertexColor")
-		assert.are.same({ Theme.rgb(Theme.HEX.strong) }, { table.unpack(glyph) })
-		assert.is_true(tab.foreverSixtyGround:IsShown())
-		assert.are.same({ Theme.rgb(Theme.HEX.accent) },
-			{ table.unpack(mock.lastCall(tab.foreverSixtyUnderline, "SetColorTexture")) })
+		assert.are.same({ Theme.rgb(Theme.HEX[states.activeLabel]) }, { table.unpack(glyph) })
+		assert.is_true(tab.foreverSixtyUnderline:IsShown())
+		assert.is_true(tab.foreverSixtyGlow:IsShown())
 		assert.is_true(tab.foreverSixtyActive)
 		Widgets.setTabActive(tab, false)
 		local off = mock.lastCall(tab.foreverSixtyLabel, "SetTextColor")
 		assert.are.same({ Theme.rgb(Theme.HEX.tabOff, Theme.HEX_ALPHA.tabOff) }, { off[1], off[2], off[3], off[4] })
-		assert.is_false(tab.foreverSixtyGround:IsShown())
+		assert.is_false(tab.foreverSixtyUnderline:IsShown())
+		assert.is_false(tab.foreverSixtyGlow:IsShown())
 		assert.is_false(tab.foreverSixtyActive)
 	end)
 
@@ -172,18 +205,27 @@ describe("Widgets", function()
 		local toggle = Widgets.toggle(_G.UIParent, "Show the tracker", false, function(value)
 			seen = value
 		end)
-		assert.is_false(toggle.tick:IsShown())
+		assert.are.same(cellCoords("checkOff"), lastCoords(toggle.face))
 		toggle.frame:GetScript("OnClick")(toggle.frame)
 		assert.is_true(seen)
 		assert.is_true(toggle.checked)
-		assert.is_true(toggle.tick:IsShown())
+		assert.are.same(cellCoords("checkOn"), lastCoords(toggle.face))
 	end)
 
 	it("starts a toggle ticked when it was given a checked value", function()
 		start({ templates = {} })
 		local toggle = Widgets.toggle(_G.UIParent, "Show the tracker", true, function() end)
 		assert.is_true(toggle.checked)
-		assert.is_true(toggle.tick:IsShown())
+		assert.are.same(cellCoords("checkOn"), lastCoords(toggle.face))
+	end)
+
+	it("draws a toggle with a hint as the switch at the row's right", function()
+		start({ templates = {} })
+		local toggle = Widgets.toggle(_G.UIParent, "Show the chip", false, function() end, "The line by the minimap.", 300)
+		assert.is_true(toggle.switch)
+		assert.are.same(cellCoords("switchOff"), lastCoords(toggle.face))
+		toggle.frame:GetScript("OnClick")(toggle.frame)
+		assert.are.same(cellCoords("switchOn"), lastCoords(toggle.face))
 	end)
 
 	it("runs a text button's handler when clicked and sizes itself to the text", function()
@@ -319,12 +361,6 @@ describe("Widgets", function()
 
 	-- The site's buttons on the Forever Sixty window.
 	describe("the site's buttons", function()
-		--- A texture's last colour, as six hex digits.
-		local function paintOf(texture)
-			local call = mock.lastCall(texture, "SetColorTexture")
-			return call and Theme.hexOf(call[1], call[2], call[3]) or nil
-		end
-
 		it("draws the site's button, never the client's red template, and clicks only while enabled", function()
 			start({ templates = ALL_TEMPLATES })
 			local clicked = 0
@@ -340,22 +376,19 @@ describe("Widgets", function()
 			assert.are.equal(1, clicked)
 		end)
 
-		it("is the secondary recipe at rest and the primary while selected, a white label on both", function()
+		it("is the bronze secondary at rest and the oxblood primary while selected, in the ribbon ink", function()
 			start()
+			local Ledger = require("Ledger")
+			local cells = Ledger.ATLAS.buttons.cells
 			local made = Widgets.clientButton(_G.UIParent, "Late", function() end)
-			assert.are.equal(Theme.HEX.blue, paintOf(made.foreverSixtyGround))
-			assert.are.equal(Theme.HEX.blueEdge, paintOf(made.foreverSixtyEdges[1]))
-			assert.is_false(made.foreverSixtyTeal[1].shown)
+			assert.are.equal(cells.secondary.rest, made.foreverSixtyFace.cell)
 			assert.is_true(Widgets.setSelected(made, true))
-			for _, part in ipairs(made.foreverSixtyTeal) do
-				assert.is_true(part.shown)
-			end
-			assert.are.equal(Theme.HEX.tealTop, paintOf(made.foreverSixtyTeal[1]))
-			assert.are.equal(Theme.HEX.tealEdge, paintOf(made.foreverSixtyTeal[2]))
+			assert.are.equal(cells.primary.rest, made.foreverSixtyFace.cell)
 			local label = mock.lastCall(made.foreverSixtyLabel, "SetTextColor")
-			assert.are.equal(Theme.HEX.strong, Theme.hexOf(label[1], label[2], label[3]))
+			local ink = Theme.HEX[Theme.CONTROL_STATES.button.label.primary]
+			assert.are.equal(ink, Theme.hexOf(label[1], label[2], label[3]))
 			assert.is_false(Widgets.setSelected(made, false))
-			assert.is_false(made.foreverSixtyTeal[1].shown)
+			assert.are.equal(cells.secondary.rest, made.foreverSixtyFace.cell)
 		end)
 
 		it("closes with the flat X, never the client's red one", function()

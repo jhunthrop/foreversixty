@@ -18,6 +18,7 @@ ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Compat = ns.Compat or require("Compat")
 local Theme = ns.Theme or require("Theme")
+local Ledger = ns.Ledger or require("Ledger")
 local Prefs = ns.Prefs or require("Prefs")
 local Score = ns.Score or require("Score")
 local Export = ns.Export or require("Export")
@@ -80,13 +81,14 @@ function PlayerTooltip.section(record, shift, now)
 	end
 	return out
 end
---- The "Supporter" line for a player who supports the viewer's guild (Support.isSupporter), in the
---- body colour; nil for anyone else. Pure.
+--- The "Supporter" line for a player who supports the viewer's guild (Support.isSupporter): the boost wax
+--- seal (the level I seal: the inbox carries no guild level) and the word in the body colour; nil for anyone
+--- else. Pure.
 function PlayerTooltip.supporterLine(isSupporter)
 	if not isSupporter then
 		return nil
 	end
-	return line(L.supporterLine, "tooltipBody")
+	return line(Ledger.sealMarkup(nil, Theme.SIZES.tooltipSeal) .. " " .. L.supporterLine, "tooltipBody")
 end
 
 --- The line that opens our lines on a player's tooltip (owner ruling 2026-11-14, spec section 7): the

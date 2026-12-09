@@ -1108,7 +1108,7 @@ describe("BuildDialog, builds from the site", function()
 		assert.is_nil(BuildDialog.rowsView(rows, 2, nil, 0).active)
 		-- Spec 6.4: gold means the build followed, so the cursor's edge is the body colour.
 		assert.are.same({ width = 2, token = "body" }, BuildDialog.ROW_ACTIVE_EDGE)
-		assert.are.equal(require("Theme").CONTROL_STATES.secondary.hover, BuildDialog.ROW_HOVER)
+		assert.are.equal("rowHover", BuildDialog.ROW_HOVER)
 	end)
 
 end)
@@ -1151,15 +1151,16 @@ describe("BuildDialog, the frame's pure rules", function()
 	it("pins the control states once, in Theme (fix 3, 12)", function()
 		local Theme = require("Theme")
 		local C = Theme.CONTROL_STATES
-		assert.are.same({ rest = "gold", hover = "goldHover", pressed = "goldPressed" }, C.primary)
-		assert.are.equal(Theme.dimHex("gold", 0.85), Theme.HEX.goldPressed)
-		assert.are.same({ rest = "raised", hover = "hover", pressed = "inset" }, C.secondary)
-		assert.are.same({ label = "tabOff", hoverLabel = "strong", hover = "tabHover", activeLabel = "strong",
-			active = "tabActive", pressedAlpha = 0.8, underline = "accent" }, C.tab)
-		assert.are.same({ label = "tabOff", hoverLabel = "strong", hoverGround = "hover", pressed = "inset" }, C.close)
+		-- The ledger buttons draw their own cells (Ledger.ATLAS.buttons); Theme names only the inks.
+		assert.are.same({ primary = "ribbonInk", secondary = "ribbonInk", danger = "dangerInk" }, C.button.label)
+		assert.are.equal("body", C.button.hoverLabel)
+		assert.are.equal("muted", C.button.disabledLabel)
+		assert.are.same({ label = "tabOff", hoverLabel = "body", hover = "tabHover", activeLabel = "body",
+			pressed = "tabHover", glyph = "icon", glow = "tabActive" }, C.tab)
+		assert.are.same({ label = "ribbonInk", hoverLabel = "body" }, C.close)
 		assert.are.equal(1, Theme.PRESSED_LABEL_DROP)
-		assert.are.equal(2, Theme.SIZES.tabUnderline)
-		assert.are.equal(20, Theme.SIZES.closeButton)
+		assert.are.equal(3, Theme.SIZES.tabUnderline)
+		assert.are.equal(22, Theme.SIZES.closeButton)
 	end)
 
 	it("names the planner's own controls in the transfer sections (spec 3.3), and the site once", function()
@@ -1172,9 +1173,7 @@ describe("BuildDialog, the frame's pure rules", function()
 		assert.is_nil(L.dialogTabHint)
 	end)
 
-	it("hints Escape and Enter in the footer, a step dimmer than the text (spec 3.4)", function()
-		local Theme = require("Theme")
-		assert.are.equal(0.75, Hub.HINT_ALPHA)
+	it("hints Escape and Enter in the footer (spec 3.4)", function()
 		local BuildsWindow = require("BuildsWindow")
 		assert.are.same({ L.windowEscClose }, { BuildsWindow.footer({}) })
 		assert.are.same({ L.windowEscClose, L.dialogEnterFollow }, { BuildsWindow.footer({ cursor = "own" }) })
@@ -1182,7 +1181,7 @@ describe("BuildDialog, the frame's pure rules", function()
 		assert.are.same({ L.windowEscBack, L.dialogEnterHint }, { BuildsWindow.footer({ previewing = true }) })
 		assert.are.same({ L.windowEscBack, L.dialogUseFurtherHint },
 			{ BuildsWindow.footer({ previewing = true, useBlocked = true }) })
-		assert.is_truthy(Theme.dimHex("muted", Hub.HINT_ALPHA))
+
 	end)
 
 	it("notes a missing keyboard once a session (fix 2, 21)", function()

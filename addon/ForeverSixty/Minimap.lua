@@ -162,7 +162,7 @@ function MinimapButton.ensure()
 	ground:SetSize(Theme.SIZES.minimapGround, Theme.SIZES.minimapGround)
 	ground:SetPoint("CENTER", button, "CENTER", 0, 0)
 	local icon = button:CreateTexture(nil, "ARTWORK")
-	icon:SetTexture(Theme.MEDIA.minimapIcon)
+	icon:SetTexture(Theme.MEDIA.seal)
 	icon:SetSize(Theme.SIZES.minimapIcon, Theme.SIZES.minimapIcon)
 	icon:SetPoint("CENTER", button, "CENTER", 0, 0)
 	if type(icon.SetMask) == "function" then
@@ -217,7 +217,7 @@ function MinimapButton.registerCompartment()
 	end
 	local ok = pcall(AddonCompartmentFrame.RegisterAddon, AddonCompartmentFrame, {
 		text = L.addonName,
-		icon = Theme.MEDIA.minimapIcon,
+		icon = Theme.MEDIA.seal,
 		notCheckable = true,
 		-- The dropdown form only passes a right-click on with this set.
 		registerForAnyClick = true,

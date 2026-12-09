@@ -357,11 +357,6 @@ end)
 describe("BuildDialog, round 4 frame checks", function()
 	local state, BuildDialog, Theme, export
 
-	local function rgbOf(texture)
-		local call = mock.lastCall(texture, "SetColorTexture")
-		return call and { call[1], call[2], call[3] } or nil
-	end
-
 	local function rgb(key)
 		local r, g, b = Theme.rgb(Theme.HEX[key])
 		return { r, g, b }
@@ -393,18 +388,19 @@ describe("BuildDialog, round 4 frame checks", function()
 		mock.uninstall()
 	end)
 
-	it("paints Use this build's hover and pressed fills, and drops its label a pixel (fix 4, 2 and 8)", function()
+	it("paints Use this build's hover and pressed cells, and drops its label a pixel (fix 4, 2 and 8)", function()
+		local cells = require("Ledger").ATLAS.buttons.cells.primary
 		local button = require("Cards").primaryButton(_G.UIParent, "Use", function() end)
-		local ground, label = button.foreverSixtyGround, button.foreverSixtyLabel
+		local face, label = button.foreverSixtyFace, button.foreverSixtyLabel
 		button:GetScript("OnEnter")(button)
-		assert.are.same(rgb("goldHover"), rgbOf(ground))
+		assert.are.equal(cells.hover, face.cell)
 		local rest = mock.lastCall(label, "SetPoint")
 		button:GetScript("OnMouseDown")(button)
-		assert.are.same(rgb("goldPressed"), rgbOf(ground))
+		assert.are.equal(cells.pressed, face.cell)
 		local down = mock.lastCall(label, "SetPoint")
 		assert.are.equal((rest[5] or 0) - Theme.PRESSED_LABEL_DROP, down[5])
 		button:GetScript("OnMouseUp")(button)
-		assert.are.same(rgb("gold"), rgbOf(ground))
+		assert.are.equal(cells.rest, face.cell)
 		assert.are.equal(rest[5] or 0, mock.lastCall(label, "SetPoint")[5])
 	end)
 
@@ -425,16 +421,18 @@ describe("BuildDialog, round 4 frame checks", function()
 		local button = require("Widgets").edgedButton(_G.UIParent, "Equip", function() end)
 		local label = button.foreverSixtyLabel
 		local rest = mock.lastCall(label, "SetPoint")
+		local cells = require("Ledger").ATLAS.buttons.cells.secondary
+		local face = button.foreverSixtyFace
 		button:GetScript("OnMouseDown")(button)
 		require("Widgets").setEnabled(button, false)
 		button:GetScript("OnMouseUp")(button)
-		assert.are.same(rgb("background"), rgbOf(button.foreverSixtyGround))
+		assert.are.equal(cells.disabled, face.cell)
 		require("Widgets").setEnabled(button, true)
 		button:GetScript("OnMouseDown")(button)
-		assert.are.same(rgb("inset"), rgbOf(button.foreverSixtyGround))
+		assert.are.equal(cells.pressed, face.cell)
 		button:GetScript("OnHide")(button)
 		assert.are.equal(rest[5] or 0, mock.lastCall(label, "SetPoint")[5])
-		assert.are.same(rgb("background"), rgbOf(button.foreverSixtyGround))
+		assert.are.equal(cells.rest, face.cell)
 	end)
 
 	it("shows Enter to use on the preview only (fix 4, 5)", function()
@@ -859,10 +857,10 @@ describe("BuildDialog, round 6 frame checks", function()
 		assert.is_truthy(row.name:GetText():find(L.ellipsis, 1, true))
 	end)
 
-	it("paints the footer's hints in the hint colour (fix 6, 10; spec 3.4)", function()
+	it("paints the footer's hints in the muted ink (fix 6, 10; spec 3.4)", function()
 		BuildDialog.open("paste")
 		local Hub = require("Hub")
-		local r, g, b = Theme.rgb(Theme.dimHex("muted", Hub.HINT_ALPHA))
+		local r, g, b = Theme.rgb(Theme.HEX.muted)
 		for _, hint in ipairs({ Hub.footer.escape, Hub.footer.enter }) do
 			local color = lastCall(hint, "SetTextColor")
 			assert.are.same({ r, g, b }, { color[1], color[2], color[3] })

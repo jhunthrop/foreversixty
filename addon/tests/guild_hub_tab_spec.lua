@@ -271,7 +271,7 @@ describe("the Guild tab in the window", function()
 					texts[#texts + 1] = region.text
 				end
 			end
-			if node.foreverSixtyLabel ~= nil and node.foreverSixtyTeal ~= nil then
+			if node.foreverSixtyLabel ~= nil and node.foreverSixtyStyle ~= nil then
 				buttons[node.foreverSixtyLabel.text] = node
 			end
 			for _, child in ipairs(node.children or {}) do
@@ -341,12 +341,12 @@ describe("the Guild tab in the window", function()
 		assert.is_truthy(text:find("Tanks 2 of 4", 1, true))
 		assert.is_falsy(text:find("jobs filled", 1, true))
 		assert.are.equal("Velisandre", Hub.headerFor(Hub.tab("guild")).title)
-		assert.is_truthy(Hub.headerFor(Hub.tab("guild")).note:find("Thornwake Company · Officer", 1, true))
+		assert.is_truthy(Hub.headerFor(Hub.tab("guild")).identity:find("Thornwake Company", 1, true))
 		assert.are.same({ "signup", "job" }, { Hub.waitingOf(Hub.tab("guild"))[1].key,
 			Hub.waitingOf(Hub.tab("guild"))[2].key })
 	end)
 
-	it("queues an answer in the outbox, the pressed one teal, the footer saying when it sends", function()
+	it("queues an answer in the outbox, the pressed one chosen, the footer saying when it sends", function()
 		start({ accepts = { "raid_answer" }, messages = { signup() } })
 		Hub.open("guild")
 		local _, buttons = drawn()

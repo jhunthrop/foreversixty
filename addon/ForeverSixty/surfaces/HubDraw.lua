@@ -21,7 +21,7 @@ HubDraw.LAYOUT = { head = 18, line = 15 }
 --- The tab's body, once, into the hub's content frame: the two columns on their plates (Hub.columns),
 --- and the pools a draw fills.
 function HubDraw.view(content)
-	local view = { texts = {}, hits = {}, icons = {}, crests = {}, buttons = {} }
+	local view = { texts = {}, hits = {}, icons = {}, crests = {}, buttons = {}, grounds = {} }
 	HubDraw.begin(view)
 	view.left, view.right = Hub.columns(content)
 	return view
@@ -29,7 +29,7 @@ end
 
 --- A new draw: nothing in the pools is used yet.
 function HubDraw.begin(view)
-	view.used, view.usedHits, view.usedIcons, view.usedCrests = {}, {}, {}, {}
+	view.used, view.usedHits, view.usedIcons, view.usedCrests, view.usedGrounds = {}, {}, {}, {}, {}
 	return view
 end
 
@@ -56,6 +56,38 @@ function HubDraw.sweep(view)
 			crest.ring:Hide()
 		end
 	end
+	for key, ground in pairs(view.grounds or {}) do
+		if not view.usedGrounds[key] then
+			ground.fill:Hide()
+			ground.edge:Hide()
+		end
+	end
+end
+
+--- The own row's oxblood (board 05, the web's own RankRow): the ground `width` x `height` at `y`,
+--- HubDraw.OWN_LEAD px left of the text and as far past its right, the oxblood edge at its left.
+HubDraw.OWN_LEAD = 6
+HubDraw.OWN_EDGE = 3
+function HubDraw.ownRow(view, parent, key, y, width, height)
+	view.grounds = view.grounds or {}
+	local ground = view.grounds[key]
+	if ground == nil then
+		ground = { fill = Theme.texture(parent, "BACKGROUND", "ownRow"),
+			edge = Theme.texture(parent, "BORDER", "ownRowEdge") }
+		view.grounds[key] = ground
+	end
+	view.usedGrounds = view.usedGrounds or {}
+	view.usedGrounds[key] = true
+	local lead = HubDraw.OWN_LEAD
+	ground.fill:ClearAllPoints()
+	ground.fill:SetPoint("TOPLEFT", parent, "TOPLEFT", -lead, -y)
+	ground.fill:SetSize(width + lead * 2, height)
+	ground.edge:ClearAllPoints()
+	ground.edge:SetPoint("TOPLEFT", ground.fill, "TOPLEFT", 0, 0)
+	ground.edge:SetSize(HubDraw.OWN_EDGE, height)
+	ground.fill:Show()
+	ground.edge:Show()
+	return ground
 end
 
 --- A region's drawn height, never under a text line.

@@ -4,6 +4,8 @@
 -- against these keys, so a wording change is one diff in one file.
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
+--- The words the addon shares with the site and the apps (CopyGen.lua, generated from shared.json).
+local Copy = ns.Copy or require("CopyGen")
 
 --- The site's address, written once: every line that names the site reads it.
 local SITE = "foreversixty.gg"
@@ -1305,7 +1307,8 @@ L.guildInHours = "in %d h %d min"
 L.guildInMinutes = "in %d min"
 L.guildNow = "now"
 L.guildYourSignup = "Your sign-up:"
-L.guildAnswers = { ["in"] = "Going", late = "Late", bench = "Bench", maybe = "Maybe", out = "Can't" }
+L.guildAnswers = { ["in"] = Copy.raidAnswerGoing, late = Copy.raidAnswerLate, bench = Copy.raidAnswerBench,
+	maybe = Copy.raidAnswerMaybe, out = Copy.raidAnswerCant }
 L.guildNotSigned = "Not signed up"
 L.guildOnRoster = "On the roster"
 L.guildRoles = { tank = "Tank", healer = "Healer", dps = "DPS" }
