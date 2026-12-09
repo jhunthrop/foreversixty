@@ -233,7 +233,7 @@
 </script>
 
 {#snippet rail()}
-  <Section panel title={spreadCopy.title} testid="sim-spread-card">
+  <Section panel flat title={spreadCopy.title} testid="sim-spread-card">
     <DpsDistribution
       estimate={result.dps}
       iterationsRun={result.iterations_run}

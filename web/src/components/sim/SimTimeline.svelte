@@ -182,7 +182,9 @@
   const plotWidth = $derived.by(() => {
     if (phone) {
       const perSecond = closeUp ? PHONE_CLOSE_PX_PER_S : PHONE_WHOLE_PX_PER_S;
-      return Math.round(((viewWindow.endMs - viewWindow.startMs) / 1000) * perSecond);
+      const scaled = Math.round(((viewWindow.endMs - viewWindow.startMs) / 1000) * perSecond);
+      // A short fight still fills the card: the plot never narrows past the room beside the labels.
+      return Math.max(scaled, rootWidth - LABEL_WIDTH_PHONE);
     }
     if (rootWidth > 0) return Math.max(0, rootWidth - labelWidth);
     // Nothing is drawn in a browser until the first measure; a server has none to wait for.
@@ -415,7 +417,7 @@
   </div>
 {/snippet}
 
-<Section panel title={timelineCopy.title} testid="sim-timeline">
+<Section panel flat title={timelineCopy.title} testid="sim-timeline">
   {#if model === null}
     <p class="text-text text-[15px]" data-testid="timeline-no-sample">
       {timelineCopy.noSample}

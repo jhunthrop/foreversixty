@@ -204,6 +204,13 @@
 .tt-trees[data-bare]:not([data-size='sm']) .tt-col {
   padding: 12px 0 0;
 }
+/* In a framed plate the columns clear its double rule (inset 11 px, ui/panel.css); from 1280 the
+   columns' own 20 px padding does. */
+@media (max-width: 1279.98px) {
+  .tt-trees[data-framed] .tt-cols {
+    padding-inline: 10px;
+  }
+}
 @media (max-width: 767px) {
   .tt-trees:not([data-size='sm']) .tt-col:not(.on) {
     display: none;

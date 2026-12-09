@@ -33,6 +33,7 @@
     boxed = false,
     panel = false,
     frame = 'plain',
+    flat = false,
     flush = false,
     children,
   }: {
@@ -63,6 +64,8 @@
     panel?: boolean;
     /** `panel` only: the Plate's frame (two or three framed panels a page, one lead). */
     frame?: PanelFrame;
+    /** `panel` only: the Plate without its tile and glow (a chart's plot, dark ledger mock 05-charts). */
+    flat?: boolean;
     /** `panel` only: the body runs edge to edge (a table that pads its own first and last cells). */
     flush?: boolean;
     children: Snippet;
@@ -113,7 +116,7 @@
   aria-labelledby={id ? (focusId ?? `${id}-title`) : undefined}
 >
   {#if panel}
-    <Plate {frame}>
+    <Plate {frame} {flat}>
       {@render headRow()}
       <div class={['ui-section-body', flush ? 'ui-section-panel-flush' : 'ui-section-panel-body']}>
         {@render children()}

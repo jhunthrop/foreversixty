@@ -15,6 +15,7 @@
   import { resolveColour, withAlpha } from '../../lib/chart/palette';
   import {
     CHART_FONT_PX,
+    CHART_GRID_DASH,
     CHART_INK,
     chartFont,
     inkCanvas,
@@ -267,7 +268,7 @@
           stroke: () => themed('label'),
           gap: 8,
           ticks: { show: false },
-          grid: { show: true, width: 1, stroke: () => themed('grid') },
+          grid: { show: true, width: 1, stroke: () => themed('grid'), dash: [...CHART_GRID_DASH] },
           splits: (u) => (scale === 'log' ? logTicks(u.scales.y.max ?? 10) : valueTicks(u.scales.y.max ?? 1)),
           values: (_u, splits) => splits.map((value) => valueLabel(value)),
         },

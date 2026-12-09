@@ -20,7 +20,7 @@ import {
   type ZoomWindow,
 } from './timeline';
 import { timelineCopy } from './timeline-copy';
-import { CHART_INK, inkCss } from '../chart/theme';
+import { CHART_GRID_DASHARRAY, CHART_INK, inkCss } from '../chart/theme';
 
 /** Axis steps (spec 3.7): 15 s on a wide plot, 30 s under 900 px of plot, 5 s in Close up. */
 const CLOSE_UP_STEP_S = 5;
@@ -244,7 +244,7 @@ function axisMarkup(height: number, view: PlotView): string {
     if (at === 0) continue;
     const position = xOf(at, view);
     const x = round(position);
-    marks += `<line x1="${x}" x2="${x}" y1="${GRID_TOP}" y2="${height}" stroke="${COLOUR.grid}"/>`;
+    marks += `<line x1="${x}" x2="${x}" y1="${GRID_TOP}" y2="${height}" stroke="${COLOUR.grid}" stroke-dasharray="${CHART_GRID_DASHARRAY}" stroke-linecap="round"/>`;
     if (position < AXIS_LABEL_MARGIN_PX || position > view.width - AXIS_LABEL_MARGIN_PX) continue;
     marks += `<text x="${x}" y="${AXIS_LABEL_Y}" text-anchor="middle" font-size="13" font-weight="600" fill="${COLOUR.label}">${clockLabel(at)}</text>`;
   }
@@ -301,10 +301,14 @@ export function brushLine(
   if (spanMs <= 0) return '';
   const inset = 8;
   const usable = height - inset * 2;
-  return line.points
-    .map(
-      ([at, value], index) =>
-        `${index === 0 ? 'M' : 'L'}${round(((at - model.startMs) / spanMs) * width)},${round(inset + usable - (value / line.cap) * usable)}`,
+  const xOfAt = (at: number): string => round(((at - model.startMs) / spanMs) * width);
+  const yOfValue = (value: number): string => round(inset + usable - (value / line.cap) * usable);
+  // A step line, as the plot draws the resource: a value holds until the next event, never a ramp
+  // between two samples the engine did not report (dark ledger mock 05-charts: no made-up curves).
+  const steps = line.points
+    .map(([at, value], index) =>
+      index === 0 ? `M${xOfAt(at)},${yOfValue(value)}` : `H${xOfAt(at)}V${yOfValue(value)}`,
     )
     .join('');
+  return steps === '' ? '' : `${steps}H${round(width)}`;
 }

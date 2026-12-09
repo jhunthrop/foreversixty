@@ -22,3 +22,9 @@ export async function renderGuideMarkdown(markdown: string): Promise<string> {
   const { code } = await render(markdown);
   return code;
 }
+
+/** Marks a paragraph's opening bold ("**The pull.** Bloodrage...") as its lead-in, which the
+ *  ReadingPanel sets in gold (dark ledger mock 07-reading); a bold later in a sentence stays as it is. */
+export function markLeadIns(html: string): string {
+  return html.replaceAll('<p><strong>', '<p><strong data-lead>');
+}
