@@ -1,8 +1,9 @@
 ---
 // web/src/components/tiers/SpecHero.astro
 // The hero card (book spec 3.5): the player's spec on its list, one component for the tier list,
-// BiS and Home with two backgrounds. The ornate framed pad (the bookplate rule and the fleuron);
-// the spec's ringed crest at 72; the name in the class colour (28/32 on Home, 24/28 under a page
+// BiS and Home with two backgrounds. The ornate Plate (dark ledger spec 8: the gilt double rule
+// and the gilt corner brackets on raised leather); the spec's ringed crest at 72, 88 where the card
+// is one row; the name in the class colour (28/32 on Home, 24/28 under a page
 // title); the tier plate, "#2 of 20" and the faction label; three stats (the figure, the gap to #1
 // as the primary figure, the #1 spec with its crest) and the boundary to the next tier; "Best in
 // slot" and "Guide". `background="art"` lays the existing hero painting under the veil after
@@ -37,7 +38,7 @@ const NEIGHBOUR_PLACES = ['above', 'below'] as const;
 const classColour = (slug: string | undefined) => (slug ? `color: var(--color-class-${slug})` : undefined);
 ---
 
-<Plate frame="framed" ornate flush={false} testid={testid}>
+<Plate frame="ornate" flush={false} testid={testid}>
   <div class="spec-hero-box">
     {background === 'art' && <div class="spec-hero-art" aria-hidden="true" data-hero-art />}
     <div class="spec-hero" data-hero data-hero-state={state} data-name-size={nameSize}>
@@ -50,7 +51,7 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
         <Crest
           cls={view?.classSlug ?? ''}
           spec={view?.specSlug}
-          size={72}
+          size={88}
           eager
           class="spec-hero-crest-img"
           testid="spec-hero-crest"
@@ -200,6 +201,10 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
   .spec-hero-box {
     position: relative;
     container-type: inline-size;
+  }
+  /* Clear of the gilt corner brackets (ui/panel.css .ui-ornate). */
+  :global(.ui-ornate):has(> .spec-hero-box) {
+    padding: 24px 34px;
   }
   .spec-hero {
     position: relative;
@@ -392,6 +397,15 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
     .spec-hero {
       grid-template-columns: auto minmax(0, 1fr) auto auto;
       gap: 22px;
+      min-height: 88px;
+    }
+    .spec-hero-crest :global(.spec-hero-crest-img) {
+      width: 88px;
+      height: 88px;
+    }
+    .spec-hero-name {
+      font-size: 30px;
+      line-height: 34px;
     }
     .spec-hero-stats {
       grid-column: auto;

@@ -107,6 +107,7 @@
   data-region={REGION.controls}
   style:top={sticky ? stickyTop() : undefined}
 >
+  {#if sticky}<div class="ui-cbar-paint" aria-hidden="true"></div>{/if}
   <div
     class="page-column ui-cbar-inner"
     data-has-action={action ? '' : undefined}
@@ -249,19 +250,39 @@
 </div>
 
 <style>
-  /* The controls sit on the desk (book spec 3.2): the desk paint, so a stuck bar reads as the desk
-     it covers, and the ornamental rule at its foot in the content column. A stuck bar stops under
-     the bar and the tear's gutter (lib/ui/control-bar.ts stickyTop). */
+  /* The controls sit on the canvas (book spec 3.2), the gilt rule at their foot in the content
+     column. A bar in the flow is clear, so a page head's art (ui/ArtBleed) shows behind it. A sticky
+     bar carries a desk-paint layer, so stuck it reads as the canvas it covers, and stops under the
+     bar and the tear's gutter (lib/ui/control-bar.ts stickyTop). Where the browser reports the stuck
+     state the layer shows only while stuck; elsewhere it always shows. */
   .ui-cbar {
     position: relative;
     z-index: 30;
-    background: var(--desk-paint);
   }
   .ui-cbar--sticky {
     position: sticky;
   }
-  /* The rule's diamond (half its 8.5 px diagonal past the groove) stays inside the bar's box, so a
-     stuck bar never draws over the rows under it. On a phone it sits 18 px under the line. */
+  .ui-cbar-paint {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--desk-paint);
+  }
+  @supports (container-type: scroll-state) {
+    .ui-cbar--sticky {
+      container-type: scroll-state;
+    }
+    .ui-cbar-paint {
+      opacity: 0;
+    }
+    @container scroll-state(stuck: top) {
+      .ui-cbar-paint {
+        opacity: 1;
+      }
+    }
+  }
+  /* The rule stays inside the bar's box, so a stuck bar never draws over the rows under it. On a
+     phone it sits 18 px under the line. */
   .ui-cbar-rule {
     padding-bottom: 5px;
   }

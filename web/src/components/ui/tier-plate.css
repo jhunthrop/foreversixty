@@ -1,24 +1,35 @@
 /* web/src/components/ui/tier-plate.css
-   The tier letter's engraved metal plate (book spec 2.9, 3.5): a 1 px metal border on a dark fill,
-   a 2 px dark and a 3 px metal line inside it, radius 2, the letter in Marcellus. S is gilt, A
-   silver, B bronze, C and below iron. One plate in three sizes: the list's 46 px group letter (36
-   on a phone), the hero's 28 px and the hero line's 22 px. A ranked list's group takes the same
-   metal for its edge and tint. */
+   TierPlate (dark ledger spec 15): the tier letter on filled metal. S antique gold, A pewter, B dark
+   bronze, C and below umber (tokens --metal-*), each a face and a highlight. Two forms:
+
+     the column plate   a ranked list's letter column (ui/RankGroup in a compact list): the whole
+                        cell spanning the group's rows is the brushed metal, bevelled, with the
+                        letter on a raised chamfered emblem at its top.
+     the inline badge   .ui-tier-plate alone (the hero's "S" beside "#2 of 20", the hero line's):
+                        a small chamfered plate of the same metal with its bevel.
+
+   The letter is Marcellus, embossed (a light edge above, a dark one below). The plate's sizes: the
+   list's 46 px emblem (36 on a phone), the hero's 28 px and the hero line's 22 px. */
 
 :is(.ui-tier-plate, .ui-rank-group) {
-  --metal: var(--color-tier-c);
+  --metal: var(--metal-umber);
+  --metal-hi: var(--metal-umber-hi);
 }
 :is(.ui-tier-plate[data-tier='S'], .ui-rank-group[data-group='S']) {
-  --metal: var(--color-tier-s);
+  --metal: var(--metal-gold);
+  --metal-hi: var(--metal-gold-hi);
 }
 :is(.ui-tier-plate[data-tier='A'], .ui-rank-group[data-group='A']) {
-  --metal: var(--color-tier-a);
+  --metal: var(--metal-silver);
+  --metal-hi: var(--metal-silver-hi);
 }
 :is(.ui-tier-plate[data-tier='B'], .ui-rank-group[data-group='B']) {
-  --metal: var(--color-tier-b);
+  --metal: var(--metal-bronze);
+  --metal-hi: var(--metal-bronze-hi);
 }
 
 .ui-tier-plate {
+  --chamfer: 6px;
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -27,13 +38,27 @@
   height: 46px;
   padding-top: 2px;
   font: 400 32px/1 var(--font-title);
-  color: var(--metal);
-  border: 1px solid var(--metal);
-  border-radius: 2px;
-  background: var(--color-plate-fill);
+  color: var(--metal-emblem-ink);
+  text-shadow:
+    0 -1px 0 rgb(0 0 0 / 0.55),
+    0 1px 0 color-mix(in srgb, var(--metal-hi) 70%, transparent);
+  clip-path: polygon(
+    var(--chamfer) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer)),
+    0 var(--chamfer)
+  );
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--metal-hi) 70%, transparent), transparent 45%),
+    linear-gradient(var(--metal-hi), var(--metal) 55%, color-mix(in srgb, var(--metal) 70%, black));
   box-shadow:
-    inset 0 0 0 2px var(--color-plate-inner),
-    inset 0 0 0 3px color-mix(in srgb, var(--metal) 45%, transparent);
+    inset 0 0 0 1px rgb(0 0 0 / 0.45),
+    inset 0 0 0 2px color-mix(in srgb, var(--metal-hi) 60%, transparent),
+    inset 0 -3px 4px rgb(0 0 0 / 0.35);
 }
 .ui-tier-plate[hidden] {
   display: none;
@@ -42,12 +67,14 @@
   color: inherit;
 }
 .ui-tier-plate[data-size='hero'] {
+  --chamfer: 4px;
   width: 28px;
   height: 28px;
   padding-top: 1px;
   font-size: 20px;
 }
 .ui-tier-plate[data-size='line'] {
+  --chamfer: 3px;
   width: 22px;
   height: 22px;
   padding-top: 1px;
@@ -59,4 +86,34 @@
     height: 36px;
     font-size: 22px;
   }
+}
+
+/* The column plate: the letter cell of a compact ranked list is the metal itself, brushed, with a
+   bevel (light at its top and left, dark at its foot and right), the emblem raised on it. */
+.ui-rank-list[data-compact='true'] .ui-rank-group-head {
+  position: relative;
+  border-left: 0;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--metal) 80%, black),
+      var(--metal) 22%,
+      color-mix(in srgb, var(--metal) 88%, var(--metal-hi)) 55%,
+      color-mix(in srgb, var(--metal) 75%, black)
+    );
+  box-shadow:
+    inset 1px 1px 0 color-mix(in srgb, var(--metal-hi) 55%, transparent),
+    inset -1px -1px 0 rgb(0 0 0 / 0.55),
+    inset 0 0 0 3px rgb(0 0 0 / 0.12);
+}
+.ui-rank-list[data-compact='true'] .ui-rank-group-head .ui-tier-plate {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--metal-hi) 80%, transparent), transparent 50%),
+    linear-gradient(var(--metal-hi), var(--metal) 60%, color-mix(in srgb, var(--metal) 65%, black));
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 0 0 0 2px color-mix(in srgb, var(--metal-hi) 70%, transparent),
+    inset 0 -4px 5px rgb(0 0 0 / 0.35),
+    inset 0 3px 3px rgb(255 255 255 / 0.12);
 }

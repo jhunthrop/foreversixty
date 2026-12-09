@@ -259,12 +259,12 @@ describe('the book rows (book spec 3.5)', () => {
     expect(body).not.toContain('aria-current');
   });
 
-  it('marks a marked row with the here edge only', () => {
+  it('marks a marked row with the gilt selected edge (dark ledger: selection is gold)', () => {
     const body = html(RankRow, { ...ROW, marked: true });
     expect(body).toContain('data-marked="true"');
     expect(body).not.toContain('aria-current');
     expect(css).toMatch(
-      /\.ui-rank-row\[data-marked='true'\] \{[^}]*box-shadow: inset 3px 0 0 var\(--color-here\)/,
+      /\.ui-rank-row\[data-marked='true'\] \{[^}]*box-shadow: var\(--shadow-selected-bar\)/,
     );
   });
 

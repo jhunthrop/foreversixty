@@ -10,6 +10,7 @@
 // the fold; the only client work after paint is the faction choice and the spec panel.
 import Base from '../../layouts/Base.astro';
 import UpdatedStamp from '../UpdatedStamp.astro';
+import ArtBleed from '../ui/ArtBleed.astro';
 import TierRankRow from './TierRankRow.astro';
 import TierSpecCard from './TierSpecCard.astro';
 import ControlBar from '../ui/ControlBar.astro';
@@ -48,6 +49,7 @@ import { loadPreviousTierData, loadTierData } from '../../lib/tiers/tier-load';
 import { tierCardModel, tierCardVersion } from '../../lib/tiers/tier-card';
 import type { BisRole, Faction } from '../../lib/bis/types';
 import { searchCopy } from '../../lib/search-copy';
+import { LANDSCAPE_ART } from '../../lib/ui/hero-art';
 
 interface Props {
   role: BisRole;
@@ -190,6 +192,7 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
     if (faction === 'horde') document.documentElement.setAttribute(attribute, 'horde');
   </script>
   <main id="main" tabindex="-1" class="tier-page" data-testid="tier-page" data-role={role}>
+    <ArtBleed art={LANDSCAPE_ART} />
     <Page testid="tier-body">
       <PageHeader slot="header" title={tiersCopy.title} tone="strong">
         <span slot="meta">
@@ -245,7 +248,7 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
                   <EmptyState inset message={tiersCopy.empty} testid="tier-empty" />
                 ) : (
                   <Fragment>
-                    <div class="tier-tools" data-testid="tier-tools">
+                    <div class="ui-plate-band tier-tools" data-testid="tier-tools">
                       <span
                         class="tier-count"
                         title={tiersCopy.lead(role, healerFight)}
@@ -352,8 +355,11 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
 </Base>
 
 <style>
-  /* The list ends a section gap above the footer, as the mock's does. */
+  /* The list ends a section gap above the footer, as the mock's does; the head's art bleeds in
+     behind the page (ui/ArtBleed.astro), so the page is its own stacking context. */
   .tier-page {
+    position: relative;
+    isolation: isolate;
     padding-bottom: var(--section-gap);
   }
   /* The hero and the table read as one answer: a gap apart, not a section apart (book spec 4.2). */
@@ -361,25 +367,9 @@ const ogVersion = tierCardVersion(tierCardModel(data, role));
     display: grid;
     gap: var(--gap);
   }
-  /* The table's head band: the count and Copy CSV, non-class text (book spec 3.3, 4.2). */
-  .tier-tools {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 44px;
-    padding: 0 14px;
-    font: 600 13px/20px var(--font-body);
-    color: var(--color-muted);
-  }
-  /* On a phone the band keeps its line (what the Change column compares against), not Copy CSV. */
+  /* The table's PlateBand (ui/panel.css): the count and Copy CSV. On a phone the band keeps its
+     line (what the Change column compares against), not Copy CSV. */
   @media (max-width: 639px) {
-    .tier-tools {
-      min-height: 36px;
-      padding: 8px 10px;
-      font-size: 12px;
-      line-height: 16px;
-    }
     .tier-tools :global([data-tier-csv]) {
       display: none;
     }

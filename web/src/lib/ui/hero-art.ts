@@ -1,8 +1,10 @@
 // web/src/lib/ui/hero-art.ts
-// The painted art (book spec 2.6, 3.5, 3.14): the hero card's dusk road camp and the raid plaque's
-// cave, the small file below 640 and the large above. Each is laid in after first paint and only
-// once decoded, through its own custom property, so the card shows its veil over the pad until
-// then and nothing moves. One source for the files.
+// The painted art (book spec 2.6, 3.5, 3.14; dark ledger spec 22): the hero card's dusk road camp
+// and the tier list's golden-hour landscape band, the small file below 640 and the large above.
+// The hero art is laid in after first paint and only once decoded, through its own custom property,
+// so the card shows its veil over the pad until then and nothing moves; the landscape is ArtBleed's
+// (ui/ArtBleed.astro). One source for the files. All of it is AI-generated (Nano Banana), never
+// licensed or hand-painted art.
 
 export interface ArtSet {
   readonly small: string;
@@ -21,12 +23,14 @@ export const HERO_ART = {
   property: '--hero-art',
 } as const satisfies ArtSet;
 
-/** The raid plaque's cave (ui/Frame.svelte `art="cave"`). */
-export const RAID_ART = {
-  small: '/art/cave-800.webp',
-  large: '/art/cave-1600.webp',
-  largeFrom: 640,
-  property: '--raid-art',
+/** The tier list's head band (ui/ArtBleed.astro): the golden-hour landscape cut from the owner's
+ *  dark ledger reference render (Nano Banana) by design/mocks/web/dark-ledger/cut_header_art.mjs.
+ *  One 1x file, about 1200 CSS px: soft on a high-density screen until a 2x is painted. */
+export const LANDSCAPE_ART = {
+  small: '/art/landscape-1x.webp',
+  large: '/art/landscape-1x.webp',
+  largeFrom: 0,
+  property: '--bleed-src',
 } as const satisfies ArtSet;
 
 export function artSrc(art: ArtSet, viewportWidth: number): string {

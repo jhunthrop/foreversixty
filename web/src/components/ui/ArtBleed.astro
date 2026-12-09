@@ -1,0 +1,61 @@
+---
+// web/src/components/ui/ArtBleed.astro
+// ArtBleed (dark ledger spec 22): a painted band behind a page's head, on the canvas, masked in
+// from the right (fully gone under the title at the left), faded down into the canvas and darkened
+// under the bar's torn edge. It sits in the page column at the head's top and takes no room and no
+// pointer; the head's title, meta, tabs and controls draw over it. The art comes from
+// lib/ui/hero-art.ts (one source for the painted files). Hidden below 768, where the head has no
+// room beside its title for a landscape.
+import type { ArtSet } from '../../lib/ui/hero-art';
+
+interface Props {
+  art: ArtSet;
+  /** The band's height in CSS px: from the tear to the top of the page's first plate. */
+  height?: number;
+}
+
+const { art, height = 196 } = Astro.props;
+---
+
+<div class="page-column ui-art-bleed-frame" aria-hidden="true">
+  <div
+    class="ui-art-bleed"
+    style={`--bleed-src: url(${art.large}); --bleed-h: ${height}px`}
+    data-testid="art-bleed"
+  >
+  </div>
+</div>
+
+<style>
+  .ui-art-bleed-frame {
+    position: relative;
+    height: 0;
+  }
+  .ui-art-bleed {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    width: min(1320px, 56%);
+    height: var(--bleed-h);
+    background:
+      linear-gradient(var(--color-desk), transparent 12%),
+      var(--bleed-src) right center / cover no-repeat;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 26%, #000 84%, transparent),
+      linear-gradient(#000 64%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+  /* Wide columns give the head's title and meta room, so the band reaches further left. */
+  @media (min-width: 1760px) {
+    .ui-art-bleed {
+      width: min(1320px, 72%);
+    }
+  }
+  @media (max-width: 767px) {
+    .ui-art-bleed-frame {
+      display: none;
+    }
+  }
+</style>

@@ -34,7 +34,7 @@ function fullName(classSlug: string, specSlug: string): string {
 
 const ROLE_PATH: Record<TierRole, string> = { dps: '/tiers', tank: '/tiers/tank', healer: '/tiers/healer' };
 const PHONE = { width: 390, height: 844 };
-/** The own row's oxblood edge (--shadow-selected-bar, book spec 2.4). */
+/** The own row's oxblood edge (--shadow-you-bar, book spec 2.4). */
 const OWN_EDGE = 'rgb(158, 42, 30) 3px 0px 0px 0px inset';
 
 const envelope = (data: unknown) => ({

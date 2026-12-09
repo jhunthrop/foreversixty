@@ -2,9 +2,10 @@
    The ranked list's one grid (tiers spec 2026-11-06 §4.4): RankList sets the columns, ColumnHeads
    and every RankRow lay out on them, RankGroup adds the letter column. Global, because the four
    primitives are separate components that must share one template.
-   The book's rows (book spec 2.9, 3.0, 3.5): a groove rule with its highlight, a quiet even-row
-   tone, a hover in --color-row-hover with a 3 px edge in the row's class colour (--row-class), an
-   inset focus ring on the row, the own row's tint and oxblood edge, the engraved bar trough.
+   RankRow (dark ledger spec 16): a hairline gilt rule between rows, a quiet even-row tone, a raised
+   hover in --color-row-hover with a 3 px edge in the row's class colour (--row-class), an inset
+   focus ring on the row, the own row's oxblood tint and edge; Meter (spec 17): the bar in a
+   recessed, rimmed dark track.
    The desktop row and the letter column start at 1280: a three-figure list (the tanks) needs about
    1,140 px of row and the grouped DPS list about 1,100, more than a 1024 or 1100 column holds. */
 
@@ -129,25 +130,11 @@
   align-items: center;
   min-height: var(--row-h);
   padding: 8px 16px;
-  border-bottom: 1px solid var(--color-line-soft);
+  border-bottom: 1px solid var(--color-row-rule);
   transition: background-color 120ms ease-out;
-}
-/* The rule's pressed highlight, under the groove (a pseudo, so the row's box-shadow is its state). */
-.ui-rank-row::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: var(--color-row-rule-hi);
-  pointer-events: none;
 }
 .ui-rank-row:last-child {
   border-bottom: 0;
-}
-.ui-rank-row:last-child::after {
-  content: none;
 }
 .ui-rank-row:nth-child(even):not([aria-current='true']) {
   background: var(--color-row-even);
@@ -169,15 +156,15 @@
 /* The player's own row: the you tint and the oxblood edge with its here line. */
 .ui-rank-row[aria-current='true'] {
   background: var(--color-you-tint);
-  box-shadow: var(--shadow-selected-bar);
+  box-shadow: var(--shadow-you-bar);
 }
 .ui-rank-row[aria-current='true']:hover {
-  box-shadow: var(--shadow-selected-bar), var(--shadow-own-row-hover);
+  box-shadow: var(--shadow-you-bar), var(--shadow-own-row-hover);
 }
-/* A marked or addressed row: the here edge only. */
+/* A marked or addressed row: the gilt selected edge. */
 .ui-rank-row[data-marked='true'] {
-  background: var(--color-you-tint);
-  box-shadow: inset 3px 0 0 var(--color-here);
+  background: var(--color-selected-tint);
+  box-shadow: var(--shadow-selected-bar);
 }
 .ui-rr-rank {
   text-align: right;
@@ -229,15 +216,19 @@
   gap: 4px;
   min-width: 0;
 }
-/* The bar: an engraved trough, the class colour at 66% with a top highlight and a clear end cap. */
+/* The bar: a recessed dark track with an inset shadow and a thin bronze rim, rounded; the class
+   colour at 66% with a top highlight and a lighter end cap. */
 .ui-rr-bar .ui-meter {
-  height: 10px;
-  border-radius: 2px;
+  height: 12px;
+  padding: 2px;
+  border-radius: 6px;
   background: var(--color-trough);
-  box-shadow: var(--shadow-trough);
+  box-shadow:
+    var(--shadow-trough),
+    0 0 0 1px rgb(150 108 58 / 0.3);
 }
 .ui-rr-bar .ui-meter > i {
-  border-radius: 1px;
+  border-radius: 4px;
   box-shadow:
     var(--shadow-bar-fill),
     inset -2px 0 0 color-mix(in srgb, var(--row-class) 85%, var(--color-strong));
@@ -451,13 +442,18 @@
 }
 @media (min-width: 1280px) {
   .ui-rank-list[data-compact='true'][data-grouped='true'] {
-    --rl-group-w: 64px;
+    --rl-group-w: 68px;
   }
 }
+/* The wide frame: the reference's 76 px letter column and 196 px bar. */
 @media (min-width: 1760px) {
   .ui-rank-list[data-compact='true'] {
     --rl-name: minmax(170px, 1fr);
-    --rl-bar: minmax(48px, 160px);
+    --rl-bar: minmax(48px, 196px);
+    --rl-gap: 96px;
+  }
+  .ui-rank-list[data-compact='true'][data-grouped='true'] {
+    --rl-group-w: 76px;
   }
 }
 .ui-rank-list[data-compact='true'] .ui-rank-group {
@@ -469,9 +465,10 @@
   text-align: center;
   border-bottom: 0;
 }
+/* The reference's 59 px row pitch: 58 px and the hairline. */
 .ui-rank-list[data-compact='true'] .ui-rank-row {
-  min-height: 49px;
-  padding-block: 6px;
+  min-height: 58px;
+  padding-block: 8px;
 }
 /* A compact list keeps the one-line row and its heads from 1024 (it has the column's full width
    there, its rail stacked above it); below 1024 it is the stacked row. */
