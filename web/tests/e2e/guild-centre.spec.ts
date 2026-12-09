@@ -770,7 +770,7 @@ test.describe('roster at 390px: three blocks under the name, nothing past the ed
       'They can rejoin with the invite link.',
     );
     await expect(page.getByTestId('guild-roster-remove-cancel')).toBeFocused();
-    // The danger button (lib/ui/button.ts BUTTON_DANGER): wipe ink on a wipe hairline, never filled.
+    // The danger button (lib/ui/button.ts BUTTON_DANGER): blackened iron with an ember label, its 2 px rim.
     const yes = await page
       .getByTestId('guild-roster-remove-yes')
       .evaluate((n) => [getComputedStyle(n).color, getComputedStyle(n).borderTopWidth]);
@@ -778,7 +778,7 @@ test.describe('roster at 390px: three blocks under the name, nothing past the ed
       .getByTestId('guild-roster-remove-cancel')
       .evaluate((n) => getComputedStyle(n).color);
     expect(yes[0]).not.toBe(cancel);
-    expect(yes[1]).toBe('1px');
+    expect(yes[1]).toBe('2px');
   });
 
   // The line shows only while no rank is known at all (d05e718ba): a roster row's rank is the addon's.

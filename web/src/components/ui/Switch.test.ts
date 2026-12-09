@@ -31,29 +31,23 @@ describe('Switch', () => {
     expect(tag({ checked: true })).toContain('aria-checked="true"');
   });
 
-  it('draws the on track gilt bronze with a cream knob (dark ledger: selection is never oxblood), the off track a trough', () => {
+  it('draws the ledger track (ui/field.css .ui-switch): on and off by data-on, never oxblood', () => {
     const on = render(Switch, { props: { checked: true, onchange: () => {}, label: 'x' } }).body;
     const off = render(Switch, { props: { checked: false, onchange: () => {}, label: 'x' } }).body;
-    expect(on).toContain('bg-(--btn-bronze-top)');
-    expect(on).toContain('border-(--btn-rim-hi)');
-    expect(on).toContain('bg-text');
-    expect(off).toContain('bg-trough');
-    expect(off).toContain('border-panel-ink');
-    expect(`${on}${off}`).not.toMatch(/glow|linear-gradient/);
+    expect(on).toContain('ui-switch');
+    expect(on).toContain('data-on="true"');
+    expect(off).toContain('data-on="false"');
   });
 
-  it('has a 44 x 44 hit area around the 40 x 22 track', () => {
+  it('has a hit area at least 44 px tall around the 48 x 26 track', () => {
     const body = render(Switch, { props: { checked: false, onchange: () => {}, label: 'x' } }).body;
-    expect(body).toMatch(/<button[^>]*class="[^"]*\bh-11 w-11\b/);
-    expect(body).toContain('h-[22px] w-10');
+    expect(body).toMatch(/<button[^>]*class="[^"]*\bh-11 w-\[56px\]/);
   });
 
-  it('disabled is a real disabled button at 45 %, so it leaves the tab order', () => {
+  it('disabled is a real disabled button, so it leaves the tab order', () => {
     const button = tag({ disabled: true });
     expect(button).toContain('disabled=""');
-    expect(button).toContain('disabled:opacity-45');
   });
-
   it('saving is busy and shows at 60 %, still focusable', () => {
     const button = tag({ saving: true });
     expect(button).toContain('aria-busy="true"');
@@ -68,9 +62,8 @@ describe('Switch', () => {
     expect(button).toContain('aria-describedby="help"');
   });
 
-  it('moves the knob in 120 ms and not at all under reduced motion', () => {
+  it('does not move the knob under reduced motion', () => {
     const body = render(Switch, { props: { checked: true, onchange: () => {}, label: 'x' } }).body;
-    expect(body).toContain('duration-[120ms]');
     expect(body).toContain('motion-reduce:transition-none');
   });
 });

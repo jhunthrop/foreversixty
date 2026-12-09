@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import type { BisRole } from '../bis/types';
 import { updatedLabel } from '../dates';
+import type { Faction } from '../faction-mark';
 import { DEFAULT_FACTION } from './tier-controls';
 import { FACTION_LABELS, ROLE_TABS, formatMetric, specFullName, tiersCopy } from './tier-copy';
 import { groupByTier, roleHasTiers, type TierRow } from './tier-list';
@@ -29,8 +30,12 @@ export interface TierCardGroup {
 
 export interface TierCardModel {
   title: string;
-  /** "Damage · Alliance": the page's role tab and the faction its numbers are for. */
+  /** "Damage": the page's role tab. */
   role: string;
+  /** The faction the numbers are for, drawn as the one faction label (crest and name). */
+  faction: Faction;
+  /** "Alliance" */
+  factionName: string;
   /** "Best in slot, raid buffs · vs a level 63 boss · 3 min · Updated 12 Nov" */
   meta: string;
   groups: TierCardGroup[];
@@ -65,7 +70,9 @@ export function tierCardModel(data: TierData, role: BisRole): TierCardModel {
   const updated = data.updated === null ? '' : updatedLabel(data.updated);
   return {
     title: tiersCopy.title,
-    role: `${ROLE_TABS[role]} · ${FACTION_LABELS[DEFAULT_FACTION]}`,
+    role: ROLE_TABS[role],
+    faction: DEFAULT_FACTION,
+    factionName: FACTION_LABELS[DEFAULT_FACTION],
     meta: updated === '' ? meta : `${meta} · ${updated}`,
     groups,
   };

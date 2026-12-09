@@ -2,7 +2,7 @@
 // The shared component set on /design-sheet (polish spec 4.2): axe on every state, the switch
 // operated with Space and Enter and announcing its state, a disabled switch out of the tab order,
 // 44 px hit areas, and the settings row's phone layout (the value under the label below 480 px).
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { gotoHydrated } from './support/hydrated';
 import { expectNoAxeViolations } from './support/officer-tools';
@@ -98,20 +98,24 @@ test.describe('component sheet', () => {
 
   test('keyboard focus draws a 2 px gold ring on a primary button and a switch', async ({ page }) => {
     await openSheet(page);
-    const targets = [
-      page.locator('[data-testid="sheet-buttons-primary"] button').first(),
-      page.getByTestId('sheet-switch-on'),
-    ];
-    for (const target of targets) {
-      await target.focus();
-      await page.keyboard.press('Shift+Tab');
-      await page.keyboard.press('Tab');
-      await expect(target).toBeFocused();
-      const ring = await target.evaluate((el) => {
-        const style = getComputedStyle(el);
-        return { width: style.outlineWidth, style: style.outlineStyle };
-      });
-      expect(ring).toEqual({ width: '2px', style: 'solid' });
-    }
+    const button = page.locator('[data-testid="sheet-buttons-primary"] button').first();
+    await focusByKeyboard(page, button);
+    const ring = await button.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { width: style.outlineWidth, style: style.outlineStyle };
+    });
+    expect(ring).toEqual({ width: '2px', style: 'solid' });
+    // The switch rings its track (ui/field.css), the field ring: a desk gap then 2 px of gold.
+    const toggle = page.getByTestId('sheet-switch-on');
+    await focusByKeyboard(page, toggle);
+    const trackRing = await toggle.evaluate((el) => getComputedStyle(el.querySelector('.ui-switch')!).boxShadow);
+    expect(trackRing).toMatch(/0px 0px 0px 4px/);
   });
 });
+
+async function focusByKeyboard(page: Page, target: Locator): Promise<void> {
+  await target.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(target).toBeFocused();
+}

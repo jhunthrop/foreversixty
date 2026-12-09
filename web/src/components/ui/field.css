@@ -1,0 +1,198 @@
+/* web/src/components/ui/field.css
+   The form set's materials (dark ledger "Extending": Field, the inset input, Switch, Checkbox;
+   mock design/mocks/web/dark-ledger/unseen/03-forms-1440 on branch dark-ledger-mocks, its
+   ledger.css `.input`, `.switch`, `.check`). Drawn here once, so every text field, switch and
+   checkbox on every page is the same object:
+
+     .ui-input   the inset field: a dark well cut into the leather, a 1 px umber rim, an inner
+                 shadow at its top. Hover warms the rim; focus takes a gilt rim and the gold ring
+                 outside a canvas gap; invalid takes the ember rim; disabled goes flat.
+     .ui-switch  the track of ui/Switch.svelte: off a dark inset slot with a pewter knob, on bronze
+                 with a gilt knob.
+     input[type=checkbox]  every native checkbox, site-wide: off a dark well, on a bronze plate
+                 with a cream tick. A selection is gold metal, never oxblood.
+
+   Imported by global.css, so static pages and the API's island pages carry it. */
+
+:root {
+  --field-well: linear-gradient(180deg, #120b07, #1a120c);
+  --field-rim: #4a3d34;
+  --field-rim-hover: #6e5a48;
+  --field-rim-focus: #b99a62;
+  --field-rim-invalid: #c8553f;
+  --field-well-disabled: #1d150f;
+  --field-rim-disabled: #3a2f26;
+  --field-shadow: inset 0 2px 4px rgb(0 0 0 / 0.75), 0 1px 0 rgb(255 220 170 / 0.06);
+  --field-ring: 0 0 0 2px var(--color-desk), 0 0 0 4px var(--color-focus);
+  --switch-knob-off: radial-gradient(circle at 40% 30%, #c9bba6, #8a7c68 60%, #5d4f3f);
+  --switch-knob-on: radial-gradient(circle at 40% 30%, #fff0c0, #d8b25a 55%, #8d6428);
+  --switch-on: linear-gradient(180deg, #6c4117, #8a561d);
+  --switch-on-rim: #b39a7a;
+  --check-on: linear-gradient(180deg, #9a6224, #6c4117);
+  --check-on-rim: #c9ad84;
+  --check-tick: #fff3dc;
+}
+
+@layer components {
+  .ui-input {
+    border: 1px solid var(--field-rim);
+    border-radius: 6px;
+    background: var(--field-well);
+    box-shadow: var(--field-shadow);
+    transition:
+      border-color 120ms,
+      box-shadow 120ms;
+  }
+  .ui-input:hover:not(:disabled) {
+    border-color: var(--field-rim-hover);
+  }
+  .ui-input:focus-visible {
+    border-color: var(--field-rim-focus);
+    outline: none;
+    box-shadow: var(--field-shadow), var(--field-ring);
+  }
+  .ui-input[aria-invalid='true'] {
+    border-color: var(--field-rim-invalid);
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.75),
+      0 0 0 1px rgb(200 85 63 / 0.5);
+  }
+  .ui-input[aria-invalid='true']:focus-visible {
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.75),
+      var(--field-ring);
+  }
+  .ui-input:disabled {
+    border-color: var(--field-rim-disabled);
+    background: var(--field-well-disabled);
+    box-shadow: none;
+  }
+
+  /* ------------------------------------------------------------------ Switch */
+  .ui-switch {
+    position: relative;
+    display: block;
+    width: 48px;
+    height: 26px;
+    border: 1px solid var(--field-rim);
+    border-radius: 13px;
+    background: #120b07;
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.85),
+      0 1px 0 rgb(255 220 170 / 0.05);
+    transition: border-color 120ms;
+  }
+  .ui-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--switch-knob-off);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.75),
+      inset 0 1px 0 rgb(255 255 255 / 0.3);
+    transition:
+      left 120ms,
+      width 120ms;
+  }
+  .ui-switch[data-on='true'] {
+    border-color: var(--switch-on-rim);
+    background: var(--switch-on);
+    box-shadow:
+      inset 0 2px 3px rgb(30 12 0 / 0.75),
+      0 1px 0 rgb(255 220 170 / 0.08);
+  }
+  .ui-switch[data-on='true']::after {
+    left: 24px;
+    background: var(--switch-knob-on);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:not(:disabled):hover > .ui-switch {
+      border-color: var(--field-rim-hover);
+    }
+    button:not(:disabled):hover > .ui-switch::after {
+      filter: brightness(1.15);
+    }
+    button:not(:disabled):hover > .ui-switch[data-on='true'] {
+      border-color: #dcc29a;
+    }
+  }
+  button:not(:disabled):active > .ui-switch::after {
+    width: 24px;
+  }
+  button:not(:disabled):active > .ui-switch[data-on='true']::after {
+    left: 20px;
+  }
+  button:focus-visible > .ui-switch {
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.85),
+      var(--field-ring);
+  }
+  button:disabled > .ui-switch {
+    filter: grayscale(0.7) brightness(0.6);
+  }
+
+  /* ------------------------------------------------------------------ Checkbox */
+  input[type='checkbox'] {
+    appearance: none;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1px solid #5e4b3b;
+    border-radius: 4px;
+    background: #120b07;
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.8);
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  input[type='checkbox']:checked,
+  input[type='checkbox']:indeterminate {
+    border-color: var(--check-on-rim);
+    background: var(--check-on);
+    box-shadow:
+      inset 0 1px 0 rgb(255 220 160 / 0.45),
+      inset 0 -1px 0 rgb(30 12 0 / 0.6);
+  }
+  input[type='checkbox']:checked::after {
+    content: '';
+    width: 5px;
+    height: 10px;
+    margin-top: -2px;
+    border: solid var(--check-tick);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    filter: drop-shadow(0 1px 0 rgb(30 12 0 / 0.8));
+  }
+  input[type='checkbox']:indeterminate::after {
+    content: '';
+    width: 10px;
+    height: 2.5px;
+    border-radius: 1px;
+    background: var(--check-tick);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    input[type='checkbox']:not(:disabled):hover {
+      border-color: #8a7056;
+    }
+  }
+  input[type='checkbox']:not(:disabled):active {
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.9);
+  }
+  input[type='checkbox']:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 2px 3px rgb(0 0 0 / 0.8),
+      var(--field-ring);
+  }
+  input[type='checkbox']:disabled {
+    filter: grayscale(0.7) brightness(0.6);
+    cursor: not-allowed;
+  }
+}

@@ -1,7 +1,7 @@
 <!-- web/src/components/ui/Switch.svelte -->
-<!-- The on/off control (polish spec 4.2): `button role="switch" aria-checked`, a 44 x 24 track
-     with a 44 x 44 hit area. Off is a dark track with a muted knob; on is the primary gradient
-     with the gold glow and a dark knob. Space and Enter toggle it (a native button); disabled is
+<!-- The on/off control (polish spec 4.2; dark ledger mock 03): `button role="switch" aria-checked`,
+     a 48 x 26 track (ui/field.css `.ui-switch`) in a 56 x 44 hit area. Off is a dark inset slot with
+     a pewter knob; on is bronze with a gilt knob; focus is the gold ring outside the track. Space and Enter toggle it (a native button); disabled is
      not focusable; `saving` shows the new position at 60 % and ignores presses until the save
      answers. The caller names it with `labelledby` (the row's label) or `label`, and owns the
      state: this component only reports the requested value. -->
@@ -44,20 +44,13 @@
   {disabled}
   onclick={press}
   data-testid={testid}
-  class="group focus-visible:outline-gold -my-2 -mr-2 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-3 disabled:cursor-not-allowed disabled:opacity-45 {saving
+  class="-my-[9px] -mr-1 inline-flex h-11 w-[56px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent p-0 outline-none disabled:cursor-not-allowed {saving
     ? 'opacity-60'
     : ''}"
 >
   <span
-    class="group-[:not(:disabled)]:group-hover:border-gold/30 relative block h-[22px] w-10 rounded-full border transition-colors duration-[120ms] motion-reduce:transition-none {checked
-      ? 'border-(--btn-rim-hi) bg-(--btn-bronze-top)'
-      : 'border-panel-ink bg-trough shadow-trough'}"
+    class="ui-switch motion-reduce:transition-none motion-reduce:after:transition-none"
+    data-on={checked ? 'true' : 'false'}
     aria-hidden="true"
-  >
-    <span
-      class="absolute top-1/2 block -translate-y-1/2 rounded-full transition-[left,width,background-color] duration-[120ms] group-active:w-5 motion-reduce:transition-none {checked
-        ? 'bg-text left-[18px] h-[18px] w-[18px] group-active:left-[16px]'
-        : 'bg-muted left-[2px] h-[18px] w-[18px]'}"
-    ></span>
-  </span>
+  ></span>
 </button>

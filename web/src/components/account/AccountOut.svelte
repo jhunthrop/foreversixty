@@ -17,8 +17,8 @@
 
 <Page layout="form" testid="account-form">
   {#snippet header()}<PageHeader title={accountPageCopy.title} testid="account-head" />{/snippet}
-  <Plate label="Sign in">
-    <div class="flex flex-col items-start gap-3 px-5 pt-4 pb-5" data-testid="account-signin">
+  <Plate label="Sign in" flush={false}>
+    <div class="flex flex-col items-start gap-3" data-testid="account-signin">
       <p class="text-[15px] leading-6">{accountSignInCopy.reason}</p>
       <a class={button('primary')} href={battlenetStartUrl(SIGN_IN_NEXT)} data-testid="battlenet"
         >{myReportsCopy.signInAction}</a

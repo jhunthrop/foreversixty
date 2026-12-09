@@ -20,7 +20,7 @@ import { accountSignInCopy } from '../lib/account/signin-copy';
   <main id="main" tabindex="-1" class="flex w-full flex-col pb-(--section-gap)">
     <Page layout="form" testid="login-page">
       <PageHeader slot="header" title={accountSignInCopy.title} testid="login-head" />
-      <Plate label={accountSignInCopy.title}>
+      <Plate label={accountSignInCopy.title} flush={false}>
         <Account client:load mode="login" next="/account?signed_in=1" />
       </Plate>
     </Page>

@@ -21,6 +21,7 @@
   import Grid from '../ui/Grid.svelte';
   import LoadError from '../ui/LoadError.svelte';
   import Page from '../ui/Page.svelte';
+  import Plate from '../ui/Plate.svelte';
   import Section from '../ui/Section.svelte';
   import Skeleton from '../ui/Skeleton.svelte';
 
@@ -79,7 +80,11 @@
   <div data-testid="testers-loading"><Skeleton lines={6} rowHeight="h-6" minHeight="min-h-[320px]" /></div>
 {:else if phase === 'signed-out'}
   <div data-testid="testers-signed-out">
-    <SignInPrompt line={copy.signedOut} next="/admin/testers" testid="testers-signin" />
+    <div class="max-w-[600px]">
+      <Plate flush={false}>
+        <SignInPrompt line={copy.signedOut} next="/admin/testers" testid="testers-signin" />
+      </Plate>
+    </div>
   </div>
 {:else if phase === 'not-owner'}
   <p class="text-[15px]" data-testid="testers-not-owner">{copy.notOwner}</p>

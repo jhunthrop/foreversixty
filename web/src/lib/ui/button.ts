@@ -1,7 +1,7 @@
 // web/src/lib/ui/button.ts
 // The button recipes (dark ledger spec 11): primary the oxblood enamel, secondary the gilt bronze,
 // both with a cream label (their materials are ui/button.css .ui-enamel and .ui-gilt-bronze), ghost
-// the quiet gold text link, danger the wipe outline; 3 px radius, 600 15 sentence case, 40 px or
+// the quiet gold text link, danger blackened iron; 3 px radius, 600 15 sentence case, 40 px or
 // 32 px. A caller composes
 // `${BUTTON_PRIMARY} ${BUTTON_MD}`, or takes `button('primary', 'md')`. Disabled keeps its focus
 // (aria-disabled) and reads in the disabled ink; a busy button keeps its look and width
@@ -35,11 +35,11 @@ export const BUTTON_GHOST =
   '[@media(hover:hover)_and_(pointer:fine)]:hover:text-gold-hover active:text-gold-hover ' +
   'disabled:not-aria-busy:text-disabled-text aria-disabled:not-aria-busy:text-disabled-text';
 
-/** A destructive confirm (premium spec 2026-11-08 section 3A): wipe ink and a 40 % wipe hairline,
- *  never filled; hover takes the full wipe border. */
+/** A destructive confirm (dark ledger mock 04a): blackened iron with an ember label
+ *  (ui/button.css .ui-iron), never the enamel; hover warms the rim and the ember. */
 export const BUTTON_DANGER =
-  `${BASE} text-wipe border-wipe/40 bg-transparent ` +
-  '[@media(hover:hover)_and_(pointer:fine)]:hover:border-wipe active:bg-pressed ' +
+  `${BASE} ui-iron text-(--btn-ember) ` +
+  '[@media(hover:hover)_and_(pointer:fine)]:hover:text-(--btn-ember-hover) ' +
   'disabled:not-aria-busy:text-disabled-text aria-disabled:not-aria-busy:text-disabled-text';
 
 /** 40 px everywhere (spec 3.7). */

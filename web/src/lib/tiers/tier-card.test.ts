@@ -29,7 +29,9 @@ describe('tierCardModel', () => {
     );
     expect(model.groups.flatMap((g) => g.specs).length).toBe(data.lists.alliance.dps.length);
     expect(model.title).toBe('Tier list at 60');
-    expect(model.role).toBe(`${ROLE_TABS.dps} · Alliance`);
+    expect(model.role).toBe(ROLE_TABS.dps);
+    expect(model.faction).toBe('alliance');
+    expect(model.factionName).toBe('Alliance');
   });
 
   it('carries the page meta line and the Updated stamp', () => {

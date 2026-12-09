@@ -8,6 +8,9 @@
    Kinds (book spec 3.10):
      menu     the leather pad (ui/panel.css .ui-surface's paint) with the overlay shadow
      sheet    the menu's box anchored to the bottom edge: top corners rounded, no bottom edge
+     dialog   the ornate plate (dark ledger mocks 04a, 04b): the hero leather with its candle glow,
+              a gilt rim and the gilt corner brackets (panel.css .ui-ornate's frame). Every modal
+              dialog and sheet draws it on the dim scrim.
      tooltip  the in-game tooltip frame (the best-addon tenet): a dark translucent ground and a thin
               light frame, the client's own look, with the same radius and shadow
 
@@ -42,6 +45,32 @@
   .ui-overlay:is(.ui-framed, .ui-lead)::before {
     content: none;
   }
+  .ui-overlay[data-kind='dialog'] {
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--color-gilt) 55%, var(--color-panel-ink));
+    background:
+      var(--hero-glow) no-repeat,
+      linear-gradient(var(--color-row-lift), var(--color-row-lift)),
+      var(--panel-tile) 0 0 / var(--panel-tile-size) var(--panel-tile-size),
+      var(--color-row-raised);
+    box-shadow:
+      0 0 0 1px var(--color-panel-ink),
+      var(--shadow-panel),
+      var(--shadow-overlay);
+  }
+  .ui-overlay[data-kind='dialog']::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    z-index: 0;
+    border: 46px solid transparent;
+    border-image: url(/art/ledger/frame-ornate.svg) 48 / 46px stretch;
+    pointer-events: none;
+  }
+  .ui-overlay[data-kind='dialog'] > * {
+    position: relative;
+    z-index: 1;
+  }
   .ui-overlay[data-kind='sheet'] {
     border-bottom: 0;
     border-radius: var(--radius-plate) var(--radius-plate) 0 0;
@@ -60,6 +89,9 @@
 
   .ui-overlay .ui-overlay-rule-t {
     border-top: 1px solid var(--color-line-soft);
+  }
+  .ui-overlay[data-kind='dialog'] .ui-overlay-rule-t {
+    border-top-color: var(--rule-gilt);
   }
   .ui-overlay .ui-overlay-rule-b {
     border-bottom: 1px solid var(--color-line-soft);

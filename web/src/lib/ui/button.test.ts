@@ -47,12 +47,9 @@ describe('button recipes', () => {
     expect(BUTTON_GHOST).toContain('hover:text-gold-hover');
   });
 
-  it('danger is wipe ink on a 40 % wipe hairline, never filled; hover takes the full border', () => {
-    expect(BUTTON_DANGER).toContain('text-wipe');
-    expect(BUTTON_DANGER).toContain('bg-transparent');
-    expect(BUTTON_DANGER).toContain('border-wipe/40');
-    expect(BUTTON_DANGER).toContain('hover:border-wipe');
-    expect(BUTTON_DANGER).not.toMatch(/bg-wipe/);
+  it('danger is blackened iron with an ember label (ui/button.css .ui-iron), never the enamel', () => {
+    expect(BUTTON_DANGER).toContain('ui-iron');
+    expect(BUTTON_DANGER).not.toMatch(/ui-enamel|bg-wipe/);
   });
 
   it('no tone keeps the retired gold gradient or a glow', () => {

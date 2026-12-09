@@ -20,6 +20,7 @@
     ICON_SIM,
   } from '../../lib/ui/ui-icons';
   import SettingsRow from './SettingsRow.svelte';
+  import LedgerSheet from './LedgerSheet.svelte';
   import SelectSheet from './SelectSheet.svelte';
   import Crest from './Crest.svelte';
   import Plate from './Plate.svelte';
@@ -47,12 +48,13 @@
     danger: 'Remove channel',
   };
   const RING = 'outline-2 outline-offset-2 outline-gold';
-  /** The look a real hover or press gives each tone, as static classes. */
+  /** The focus ring as a static class; hover and press come from the button's own `data-state`
+   *  (ui/button.css draws the metals' forced states for the sheet). */
   const FORCED: Readonly<Record<ButtonTone, Partial<Record<ForcedState, string>>>> = {
-    primary: { hover: 'brightness-[1.08]', 'focus-visible': RING, active: 'translate-y-px brightness-[.92]' },
-    secondary: { hover: 'border-gold/30 bg-white/[.08]', 'focus-visible': RING, active: 'bg-raised' },
-    ghost: { hover: 'text-gold-hover bg-gold/[.06]', 'focus-visible': RING, active: 'text-gold-hover' },
-    danger: { hover: 'bg-wipe/[.12]', 'focus-visible': RING, active: 'bg-wipe/[.16]' },
+    primary: { 'focus-visible': RING },
+    secondary: { 'focus-visible': RING },
+    ghost: { hover: 'text-gold-hover', 'focus-visible': RING, active: 'text-gold-hover' },
+    danger: { 'focus-visible': RING },
   };
 
   /** The wide table (book spec 3.9): a roster whose columns outrun a phone. */
@@ -280,20 +282,24 @@
     </Plate>
   </section>
 
+  <LedgerSheet />
   <SelectSheet />
 </div>
 
 <style>
   /* Forced states for the controls that take them from the pointer or keyboard on a real page. */
-  :global([data-force='focus-visible'] [role='switch']) {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 3px;
+  :global([data-force='focus-visible'] .ui-switch) {
+    box-shadow:
+      inset 0 2px 4px var(--color-groove),
+      0 0 0 2px var(--color-desk),
+      0 0 0 4px var(--color-focus);
   }
-  :global([data-force='hover'] [role='switch'] > span:first-child) {
-    border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
+  :global([data-force='hover'] .ui-switch) {
+    border-color: var(--color-gilt);
   }
-  :global([data-force='active'] [role='switch'] > span > span) {
-    width: 20px;
+  :global([data-force='active'] .ui-switch::after) {
+    left: 20px;
+    width: 24px;
   }
   :global([data-force='hover'] a[href]) {
     background: var(--color-hover);

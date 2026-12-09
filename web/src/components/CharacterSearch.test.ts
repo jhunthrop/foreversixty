@@ -29,13 +29,13 @@ describe('CharacterSearch', () => {
     expect(html).toContain('data-character-search-primary');
   });
 
-  it('labels all three fields in the 12 px caps field label, Character name, Region and Ruleset', () => {
+  it('labels all three fields in the shared field label, Character name, Region and Ruleset', () => {
     for (const [id, label] of [
       ['home-character-search-name', copy.nameLabel],
       ['home-character-search-region', copy.regionLabel],
       ['home-character-search-ruleset', copy.rulesetLabel],
     ]) {
-      expect(html).toMatch(new RegExp(`<label class="${FIELD_LABEL}" for="${id}"[^>]*>${label}</label>`));
+      expect(html).toMatch(new RegExp(`<label class="${FIELD_LABEL.replace(/[[\]]/g, '\\$&')}" for="${id}"[^>]*>${label}</label>`));
     }
   });
 

@@ -1,14 +1,14 @@
 <!-- web/src/components/ui/Sheet.svelte -->
-<!-- The overlay sheet (sim spec 2026-11-06 §5.2, ruling S7; mock ws_prims `Sheet`; book spec 3.10):
-     a plain leather panel over the shared scrim (ui/overlay.css `.ui-scrim`) with a title and a
-     44 px close control, a scrolling body and a foot of actions. From
-     768 px a 480 px panel at the right, full height; below, a bottom sheet of at most 88vh with
-     16 px top corners. It is fixed, so the page under it never moves. Focus goes to the title on
+<!-- The overlay sheet (sim spec 2026-11-06 §5.2, ruling S7; dark ledger mock 04b): the ornate plate
+     (ui/overlay.css kind dialog) over the shared scrim, with DialogHead's title and 44 px close
+     control, a scrolling body and a foot of actions. From 768 px a 440 px plate floats at the top
+     right; below, a bottom sheet of at most 88vh. It is fixed, so the page under it never moves. Focus goes to the title on
      open, stays inside, and returns to the control that opened it; Escape and the scrim close. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { tick } from 'svelte';
   import { trapTab } from '../../lib/ui/focus-trap';
+  import DialogHead from './DialogHead.svelte';
 
   let {
     open,
@@ -30,6 +30,7 @@
 
   let panel = $state<HTMLElement | undefined>(undefined);
   let heading = $state<HTMLElement | undefined>(undefined);
+  const titleId = $derived(testid ? `${testid}-title` : 'ui-sheet-title');
   /** The control focused when the sheet opened, given focus back on close. */
   let opener: HTMLElement | null = null;
 
@@ -57,33 +58,27 @@
   <div class="ui-scrim" aria-hidden="true" onclick={onclose}></div>
   <div
     bind:this={panel}
-    class="ui-sheet ui-surface"
+    class="ui-sheet ui-overlay"
+    data-kind="dialog"
     role="dialog"
     aria-modal="true"
-    aria-labelledby={testid ? `${testid}-title` : 'ui-sheet-title'}
+    aria-labelledby={titleId}
     data-testid={testid}
     tabindex="-1"
     {onkeydown}
   >
-    <div class="ui-sheet-head border-line-soft">
-      <h2
-        bind:this={heading}
-        id={testid ? `${testid}-title` : 'ui-sheet-title'}
-        class="text-strong m-0 flex-1 text-[20px] leading-6 font-bold outline-none"
-        tabindex="-1"
-      >
+    <div class="ui-sheet-head">
+      <DialogHead
+        id={titleId}
         {title}
-      </h2>
-      <button
-        type="button"
-        class="ui-sheet-close text-strong"
-        aria-label={closeLabel}
-        onclick={onclose}
-        data-testid={testid ? `${testid}-close` : undefined}>×</button
-      >
+        bind:heading
+        {closeLabel}
+        {onclose}
+        closeTestid={testid ? `${testid}-close` : undefined}
+      />
     </div>
     <div class="ui-sheet-body">{@render children()}</div>
-    {#if foot}<div class="ui-sheet-foot border-line-soft">{@render foot()}</div>{/if}
+    {#if foot}<div class="ui-sheet-foot">{@render foot()}</div>{/if}
   </div>
 {/if}
 
@@ -97,31 +92,10 @@
     left: 0;
     bottom: 0;
     max-height: 88vh;
-    border-bottom: 0;
-    border-radius: var(--radius-plate) var(--radius-plate) 0 0;
-    box-shadow: var(--shadow-panel), var(--shadow-overlay);
     outline: none;
   }
   .ui-sheet-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 24px;
-    border-bottom-width: 1px;
-    border-bottom-style: solid;
-  }
-  .ui-sheet-close {
-    width: 44px;
-    height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    border-radius: 4px;
-  }
-  .ui-sheet-close:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
+    padding: 26px 24px 0;
   }
   .ui-sheet-body {
     flex: 1;
@@ -131,25 +105,34 @@
   .ui-sheet-foot {
     display: flex;
     gap: 12px;
+    align-items: center;
     justify-content: flex-end;
-    padding: 16px 24px;
-    border-top-width: 1px;
-    border-top-style: solid;
+    padding: 16px 24px calc(24px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule-gilt);
   }
   @media (max-width: 767px) {
     .ui-sheet-foot > :global(*) {
       flex: 1;
     }
   }
+  /* From 768 a 440 px ornate plate floats at the top right, 16 px in (mock 04b). */
   @media (min-width: 768px) {
     .ui-sheet {
-      top: 0;
+      top: 16px;
+      right: 16px;
+      bottom: auto;
       left: auto;
-      width: 480px;
-      max-height: none;
-      border-radius: 0;
-      border-block: 0;
-      border-right: 0;
+      width: 440px;
+      max-height: calc(100vh - 32px);
+    }
+    .ui-sheet-head {
+      padding: 30px 34px 0;
+    }
+    .ui-sheet-body {
+      padding: 8px 34px 16px;
+    }
+    .ui-sheet-foot {
+      padding: 18px 34px 30px;
     }
   }
 </style>

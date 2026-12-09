@@ -27,6 +27,7 @@
   import Page from '../ui/Page.svelte';
   import PageHeader from '../ui/PageHeader.svelte';
   import Row from '../ui/Row.svelte';
+  import Plate from '../ui/Plate.svelte';
   import Section from '../ui/Section.svelte';
   import Skeleton from '../ui/Skeleton.svelte';
   import Tag from '../ui/Tag.svelte';
@@ -168,7 +169,11 @@
     {#if phase === 'loading'}
       <div data-testid="stats-loading"><Skeleton lines={5} rowHeight="h-6" /></div>
     {:else if phase === 'signed-out'}
-      <SignInPrompt line={copy.signedOut} next="/creators/stats" testid="stats-signin" />
+      <div class="max-w-[600px]">
+        <Plate flush={false}>
+          <SignInPrompt line={copy.signedOut} next="/creators/stats" testid="stats-signin" />
+        </Plate>
+      </div>
     {:else if phase === 'not-creator'}
       <Section title={onboardingCopy.stripeTitle} panel>
         <p data-testid="stats-not-creator">{onboardingCopy.notCreator}</p>
