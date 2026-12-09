@@ -7,103 +7,98 @@
 <link rel="preload" href="fonts/marcellus-400-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/open-sans-400-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/open-sans-600-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/archivo-600-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/book/leather.webp" as="image">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="top">
-  <header class="col">
-    <a class="wordmark" id="wordmark" href="https://foreversixty.gg" data-open><img class="seal" src="seal.svg" width="32" height="32" alt="">Forever Sixty</a>
-    <nav aria-label="Pages">
-      <button data-page="status" data-icon="upload" aria-current="page">Status</button>
-      <button data-page="reports" data-icon="logs">Reports</button>
-      <button data-page="device" data-icon="account">Device</button>
-      <button data-page="settings" data-icon="setup">Settings</button>
-    </nav>
-  </header>
-</div>
-<div class="bar bad" id="poll-bar" role="alert" hidden></div>
-<div class="bar" id="tray-bar" role="status" hidden>
-  <span id="tray-bar-text"></span>
-  <button class="ghost" id="tray-bar-dismiss" type="button">Dismiss</button>
-</div>
-<p class="col first-check" id="first-check" role="status">Checking…</p>
-<main id="main" hidden>
-  <div class="col page">
+<!-- The chrome leather: the nav's sheet and the bar's, each with its torn edge (the site's book.css). -->
+<div class="paper" aria-hidden="true"><div class="paper-v"></div><div class="paper-h"></div><div class="tear-v"></div><div class="tear-h"></div></div>
+<header class="topbar">
+  <a class="brand" id="wordmark" href="https://foreversixty.gg" data-open><img class="seal" src="art/book/seal.webp" width="30" height="30" alt=""><span class="brand-name">Forever Sixty</span></a>
+  <div class="chip" id="chip" role="status"></div>
+</header>
+<nav class="side" aria-label="Pages">
+  <div class="doors">
+    <button class="door" data-page="status" data-icon="upload" aria-current="page"></button>
+    <button class="door" data-page="reports" data-icon="logs"></button>
+    <button class="door" data-page="device" data-icon="account"></button>
+    <button class="door" data-page="settings" data-icon="setup"></button>
+  </div>
+  <div class="navfoot" id="nav-foot">
+    <span class="foot-version" id="foot-version">Companion</span>
+    <a class="foot-site" id="foot-site" href="https://foreversixty.gg" data-open>foreversixty.gg</a>
+  </div>
+</nav>
+<main id="main">
+  <div class="strip bad" id="poll-bar" role="alert" hidden></div>
+  <div class="strip" id="tray-bar" role="status" hidden>
+    <span id="tray-bar-text"></span>
+    <button class="quiet end" id="tray-bar-dismiss" type="button">Dismiss</button>
+  </div>
+  <p class="first-check" id="first-check" role="status">Checking…</p>
+  <div class="pages" id="pages" hidden>
     <section id="status">
-      <h2 class="sr" tabindex="-1">Status</h2>
-      <div class="panel lead headline" id="headline" aria-live="polite"></div>
-      <div class="panel rows secondary" id="status-rows"></div>
-      <h3 id="folders-title">Game folders</h3>
-      <div class="panel list" id="installs"></div>
+      <div class="phead"><h2 tabindex="-1">Status</h2></div>
+      <div class="plate ornate hero" id="headline" aria-live="polite"></div>
+      <div class="plate facts" id="status-rows"></div>
+      <div class="plate" id="installs-plate">
+        <div class="band"><b id="folders-title">Game folders</b><button class="quiet end" id="folders-settings" type="button"></button></div>
+        <div class="list" id="installs"></div>
+      </div>
     </section>
 
     <section id="reports" hidden>
-      <div class="h2line">
+      <div class="phead">
         <h2 tabindex="-1">Your reports</h2>
-        <a id="reports-all" href="#" data-open></a>
+        <a class="btn secondary sm end" id="reports-all" href="#" data-open></a>
       </div>
-      <div class="panel flush" id="report-panel"></div>
+      <div class="plate" id="report-panel"></div>
     </section>
 
     <section id="device" hidden>
-      <h2 tabindex="-1">This device</h2>
-      <div class="panel lead" id="device-panel"></div>
+      <div class="phead"><h2 tabindex="-1">This device</h2></div>
+      <div class="stack" id="device-panel"></div>
     </section>
 
     <section id="settings" hidden>
-      <h2 tabindex="-1">Settings</h2>
-      <div class="panel">
-        <div class="group">
-          <label for="visibility" id="visibility-label">New reports are</label>
+      <div class="phead"><h2 tabindex="-1">Settings</h2></div>
+      <div class="plate set">
+        <div class="srow">
+          <div><label class="t" for="visibility" id="visibility-label">New reports are</label><p class="d" id="visibility-help"></p></div>
           <div class="select"><select id="visibility">
             <option value="public">Public</option>
             <option value="unlisted">Unlisted</option>
             <option value="private">Private</option>
             <option value="guild">Guild only</option>
           </select></div>
-          <p class="help" id="visibility-help"></p>
         </div>
-
-        <div class="group">
-          <label class="switch" for="keep-addon"><input type="checkbox" role="switch" id="keep-addon" checked><span id="keep-addon-label">Keep the addon up to date</span></label>
-          <p class="help" id="keep-addon-help"></p>
+        <div class="srow">
+          <div><label class="t" for="keep-addon" id="keep-addon-label">Keep the addon up to date</label><p class="d" id="keep-addon-help"></p></div>
+          <input class="switch" type="checkbox" role="switch" id="keep-addon" checked>
         </div>
-
-        <div class="group">
-          <label for="logging-character" id="character-label">Reports are credited to</label>
+        <div class="srow">
+          <div><label class="t" for="logging-character" id="character-label">Reports are credited to</label><p class="d" id="character-help"></p></div>
           <div class="select"><select id="logging-character"></select></div>
-          <p class="help" id="character-help"></p>
         </div>
-
-        <div class="group">
-          <div class="label-row">
-            <div class="label" id="folders-label">Game folders</div>
-            <button class="ghost small" id="add-folder" type="button">Add a folder...</button>
-          </div>
-          <ul class="folders" id="folder-list" aria-labelledby="folders-label"></ul>
-          <p class="note" id="folder-note" role="status"></p>
-        </div>
-
+      </div>
+      <div class="plate">
+        <div class="band"><b id="folders-label">Game folders</b><button class="btn secondary sm end" id="add-folder" type="button">Add a folder…</button></div>
+        <ul class="folders" id="folder-list" aria-labelledby="folders-label"></ul>
+        <p class="note" id="folder-note" role="status"></p>
       </div>
       <div class="save-row">
         <div class="save-msg">
           <p class="state" id="save-state">No changes</p>
           <p class="note" id="settings-note" role="status"></p>
         </div>
-        <button class="action primary big" id="save" type="button" disabled>Save changes</button>
+        <button class="btn primary" id="save" type="button" disabled>Save changes</button>
       </div>
     </section>
+
+    <div class="strip" id="update-bar" role="status" hidden><span class="mark" id="update-mark"></span><span id="update-text"></span><button class="quiet end" id="update-dismiss" type="button">Dismiss</button></div>
   </div>
 </main>
-<div class="bar update" id="update-bar" role="status" hidden><span id="update-text"></span><button class="ghost small" id="update-dismiss" type="button">Dismiss</button></div>
-<footer id="footer">
-  <div class="inner col">
-    <span class="foot-left" id="foot-version">Companion</span>
-    <a class="foot-right" id="foot-site" href="https://foreversixty.gg" data-open>foreversixty.gg</a>
-  </div>
-</footer>
 <script src="icons.js"></script>
 <script src="copy_gen.js"></script>
 <script src="copy.js"></script>

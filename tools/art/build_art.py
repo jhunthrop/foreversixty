@@ -4,8 +4,8 @@
 
 Reads design/assets (the owner's sources) and the mock pipeline's processing (design/mocks/directions: art.py for the
 periodic, band-shaped ground tile; paperdoll/ for the cleaned frame and slots.json), and writes every file the site
-serves under web/public/art plus web/src/lib/ui/paperdoll-slots.json, and the desktop companion's copy of the ground
-and the band (companion/ui/art, embedded in its binary). web/src/lib/ui/assets.ts is the one module that
+serves under web/public/art plus web/src/lib/ui/paperdoll-slots.json, and the desktop companion's copy of the ledger
+art (companion/ui/art, embedded in its binary). web/src/lib/ui/assets.ts is the one module that
 names these files; pages never hard-code a path. The build is deterministic: run twice, the outputs are identical.
 
 Generated art is the owner's explicit choice (2026-11-09): background only, never captioned as a screenshot.
@@ -24,8 +24,10 @@ DIRECTIONS = DESIGN / 'mocks/directions'
 OUT = REPO / 'web/public/art'
 SLOTS_OUT = REPO / 'web/src/lib/ui/paperdoll-slots.json'
 COMPANION_OUT = REPO / 'companion/ui/art'
-# The companion window is one 800 px window: the ground tile and the phone-width band, byte for byte the site's files.
-COMPANION_ART = ('ground.webp', 'band-1200.webp')
+# The companion window wears the dark ledger: the chrome leather tile, the torn edges, the ornate plate's gilt frame
+# and the painted seal, byte for byte the site's files (written by design/mocks/web/torn-nav/export_book.py and
+# design/mocks/web/dark-ledger/make_frames.py).
+COMPANION_ART = ('book/leather.webp', 'book/tear-v.svg', 'book/tear-h.svg', 'book/seal.webp', 'ledger/frame-ornate.svg')
 
 sys.path.insert(0, str(DIRECTIONS))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -104,8 +106,8 @@ def build_paperdoll() -> None:
 
 
 def build_companion() -> None:
-    COMPANION_OUT.mkdir(parents=True, exist_ok=True)
     for name in COMPANION_ART:
+        (COMPANION_OUT / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(OUT / name, COMPANION_OUT / name)
 
 

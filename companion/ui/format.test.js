@@ -293,10 +293,10 @@ test('the Save strip says No changes (Save disabled) or Unsaved changes (Save en
   assert.ok(read('app.js').includes('FORMAT.saveStrip('));
 });
 
-test('Settings has a page heading, and Add a folder sits in the Game folders label row', () => {
+test('Settings has a page heading, and Add a folder sits in the Game folders plate band', () => {
   const html = read('index.html');
-  assert.match(html, /<section id="settings"[^>]*>\s*<h2 tabindex="-1">Settings<\/h2>/);
-  const row = html.slice(html.indexOf('class="label-row"'));
+  assert.match(html, /<section id="settings"[^>]*>\s*<div class="phead"><h2 tabindex="-1">Settings<\/h2>/);
+  const row = html.slice(html.lastIndexOf('class="band"', html.indexOf('id="add-folder"')));
   assert.ok(row.indexOf('id="folders-label"') < row.indexOf('id="add-folder"'));
   assert.ok(row.indexOf('id="add-folder"') < row.indexOf('id="folder-list"'), 'the button is above the list, never under the fade');
   assert.match(html, /<h2 tabindex="-1">This device<\/h2>/, 'the Device page shows its heading again');
@@ -354,8 +354,8 @@ test('the Save strip is the last thing in Settings, held at the foot of the page
   assert.match(css, /--save-h: 60px/);
 });
 
-test('the nav opens with Status current, so no tab changes at first paint', () => {
-  assert.match(read('index.html'), /<button data-page="status" data-icon="upload" aria-current="page">/);
+test('the nav opens with Status current, so no door changes at first paint', () => {
+  assert.match(read('index.html'), /<button class="door" data-page="status" data-icon="upload" aria-current="page">/);
 });
 
 test('the connected token line is muted, never a warning', () => {
@@ -397,10 +397,12 @@ test('every count is in the body face, the poll failure disables Check for build
   const css = read('styles.css');
   assert.match(css, /\.headline \.sub[^}]*text-wrap: pretty/);
   assert.match(css, /\.expiry \{ width: 200px/);
-  assert.match(css, /\.bar\.update \{\s*align-items: flex-start/);
-  assert.ok(!/\.bar\.update \{\s*justify-content: flex-start/.test(css));
-  assert.match(css, /\.tag \{[^}]*var\(--color-teal\)/);
-  assert.match(css, /footer a \{ color: var\(--color-ink-soft\)/);
+  // Every strip (the service down, the tray notice, the update) starts with its words.
+  assert.match(css, /\.strip \{[^}]*text-wrap: pretty/);
+  assert.ok(!/\.strip[^{]*\{[^}]*justify-content/.test(css));
+  // The watched folder's tag is gilt, as every selection is; teal is retired.
+  assert.match(css, /\.tag \{[^}]*var\(--color-gilt\)/);
+  assert.doesNotMatch(css, /--color-teal/);
 });
 
 test('the Fights row never shows a bare 0 on an open report', () => {
@@ -439,12 +441,11 @@ test('the fixtures: a fresh report reads Uploading, Ready has no fights row', ()
   assert.strictEqual(FORMAT.fightRows(fixture('status-ready.json').pipeline, COPY.status).show, false);
 });
 
-test('the Device page keeps its heading visible and only Status hides its heading', () => {
+test('every page shows its heading first, as the dark ledger boards do', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  const heads = [...html.matchAll(/<section id="(\w+)"[^>]*>\s*(?:<div class="h2line">\s*)?<h2 ([^>]*)>/g)];
-  const hidden = heads.filter((m) => /class="sr"/.test(m[2])).map((m) => m[1]);
-  assert.deepStrictEqual(hidden, ['status']);
-  assert.strictEqual(heads.length, 4);
+  const heads = [...html.matchAll(/<section id="(\w+)"[^>]*>\s*<div class="phead">\s*<h2 ([^>]*)>/g)];
+  assert.deepStrictEqual(heads.map((m) => m[1]), ['status', 'reports', 'device', 'settings']);
+  assert.ok(heads.every((m) => !/class="sr"/.test(m[2])));
 });
 
 test('in a short window the character help is one line, the addon switch keeps its condition, and the bar balances its text', () => {
@@ -452,8 +453,9 @@ test('in a short window the character help is one line, the addon switch keeps i
   const short = css.match(/@media \(max-height: 520px\) \{[\s\S]*?\n\}/)[0];
   assert.match(short, /#character-help \{[^}]*white-space: nowrap[^}]*text-overflow: ellipsis/);
   assert.doesNotMatch(short, /#keep-addon-help|#settings \.help \{/);
-  assert.match(css, /\.bar \{[^}]*text-wrap: pretty/);
-  assert.match(css, /@media \(max-width: 520px\)[\s\S]*\.row \.v \.check-builds \{ margin: 6px 0 0 -10px; \}/);
+  assert.match(css, /\.strip \{[^}]*text-wrap: pretty/);
+  // At the minimum width the nav folds to its glyphs and names each on hover.
+  assert.match(css, /@media \(max-width: 680px\)[\s\S]*--nav-w: 64px[\s\S]*content: attr\(data-label\)/);
 });
 
 // The Addon row's version lines and the install buttons arrive worded by the Go side (copy.go);
@@ -504,7 +506,7 @@ test('the Settings switch says what the ruling says, and the page carries it und
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const at = (id) => html.indexOf('id="' + id + '"');
   assert.ok(at('visibility') > 0 && at('visibility') < at('keep-addon') && at('keep-addon') < at('logging-character'));
-  assert.match(html, /<input type="checkbox" role="switch" id="keep-addon" checked>/);
+  assert.match(html, /<input class="switch" type="checkbox" role="switch" id="keep-addon" checked>/);
 });
 
 test('a build waiting for the game is one line on the Addon row, and it never offers a reload', () => {

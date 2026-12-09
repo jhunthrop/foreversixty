@@ -18,6 +18,9 @@ const COPY = (() => {
   return {
     title: T.title,
 
+    // The account chip at the right of the top bar: the account and this PC, or why nothing uploads.
+    chip: { notConnected: T.deviceNotConnected, idle: T.chipIdle, down: T.chipDown },
+
     nav: { status: T.navStatus, reports: T.navReports, device: T.navDevice, settings: T.navSettings },
     pages: { status: T.pagesStatus, reports: T.pagesReports, device: T.pagesDevice, settings: T.pagesSettings },
 
@@ -127,6 +130,8 @@ const COPY = (() => {
       notOnSite: T.reportsNotOnSite,
       notOnSiteWhen: T.reportsNotOnSiteWhen,
       fights: (n) => count(T.countFights, n),
+      // The band over the list: "4 reports · 21 fights from this PC".
+      band: (reports, fights) => fill(T.reportsBand, { reports: count(T.countReports, reports), fights: count(T.countFights, fights) }),
       copyLink: T.copyLink,
       copied: T.copied,
       today: T.reportsToday,
@@ -174,7 +179,8 @@ const COPY = (() => {
       joint: T.joint,
       openReports: T.reportsOpen,
       forget: T.deviceForget,
-      forgetAsk: T.deviceForgetAsk,
+      forgetTitle: T.deviceForgetTitle,
+      forgetBody: T.deviceForgetBody,
       forgetYes: T.deviceForgetYes,
       forgetNo: T.deviceForgetNo,
       forgottenRemoved: T.deviceForgottenRemoved,

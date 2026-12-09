@@ -228,6 +228,16 @@ local Tokens = {
 			--- The figures line under the name on the addon window's painted header band (spec 2.3).
 			headerNote = "ffffff",
 		},
+		ledger = {
+			--- The canvas behind everything (book.desk.base): the companion's window ground, so nothing
+			--- flashes before the page paints.
+			surfaceCanvas = "16110d",
+			--- Chrome leather as one flat colour: the companion's native title bar, read as one band with
+			--- the page's top bar.
+			surfaceChrome = "2a1e15",
+			--- The cream ink on the leather: the title bar's text.
+			ink1 = "f2e6cf",
+		},
 	},
 	font = {
 		--- Web: Open Sans 400, 600 and 700 (theirs exactly), body, labels and figures; 'Open Sans

@@ -255,6 +255,17 @@ var ColorForeverTabOff = color.NRGBA{R: 0xFF, G: 0xFF, B: 0xFF, A: 0xD1}
 // The apps' paperdoll: the ground behind the sockets (spec W3 section 4, brand S5).
 var ColorForeverPaperdollGround = color.NRGBA{R: 0x14, G: 0x17, B: 0x1F, A: 0xFF}
 
+// The canvas behind everything (book.desk.base): the companion's window ground, so nothing flashes
+// before the page paints.
+var ColorLedgerSurfaceCanvas = color.NRGBA{R: 0x16, G: 0x11, B: 0x0D, A: 0xFF}
+
+// Chrome leather as one flat colour: the companion's native title bar, read as one band with the
+// page's top bar.
+var ColorLedgerSurfaceChrome = color.NRGBA{R: 0x2A, G: 0x1E, B: 0x15, A: 0xFF}
+
+// The cream ink on the leather: the title bar's text.
+var ColorLedgerInk1 = color.NRGBA{R: 0xF2, G: 0xE6, B: 0xCF, A: 0xFF}
+
 // Web: Open Sans 400, 600 and 700 (theirs exactly), body, labels and figures; 'Open Sans Fallback'
 // (fonts.css) is a size-adjusted Arial. The apps keep Barlow until the mobile lane bundles Open
 // Sans.

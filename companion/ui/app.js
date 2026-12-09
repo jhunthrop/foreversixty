@@ -64,12 +64,6 @@ function icon(name, size, cls) {
   return svgOf(g.box, g.body, Object.assign({ width: String(size), height: String(size), class: 'icon' + (cls ? ' ' + cls : '') }, paint));
 }
 
-// frameCorners are the lead panel's four corner flourishes (the site's
-// ui/FrameCorners), one generated path mirrored per corner.
-function frameCorners() {
-  return ['tl', 'tr', 'br', 'bl'].map((c) => svgOf(FRAME_CORNER.box, FRAME_CORNER.body, { class: 'corner ' + c, fill: 'currentColor' }));
-}
-
 // ---- talking to the companion ----------------------------------------
 
 // api answers {ok, data} or {ok: false, error: {code, message}}. A
@@ -157,8 +151,9 @@ function showBar(id, text, ms) {
 // copiedLabel is the "Copied." a Copy link button says for two seconds,
 // with the check before it, then goes back to its own words.
 function copiedLabel(btn, was, copied) {
-  btn.replaceChildren(icon('check', 14, 'ok'), copied);
-  setTimeout(() => { btn.replaceChildren(...[].concat(was)); }, 2000);
+  btn.replaceChildren(icon('check', 14), copied);
+  btn.classList.add('ok');
+  setTimeout(() => { btn.classList.remove('ok'); btn.replaceChildren(...[].concat(was)); }, 2000);
 }
 
 async function copyText(text) {
@@ -226,7 +221,7 @@ function show(name, focus) {
   // The incoming page eases in; the outgoing one is simply gone, and a
   // poll that only changes data never gets here.
   if (leaving !== null && leaving !== name) replay($(name), 'enter', ENTER_MS);
-  for (const b of document.querySelectorAll('nav button')) {
+  for (const b of document.querySelectorAll('.door')) {
     if (b.dataset.page === name) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   }
@@ -235,8 +230,11 @@ function show(name, focus) {
   if (focus) $(name).querySelector('h2').focus();
 }
 
-for (const b of document.querySelectorAll('nav button')) {
-  b.textContent = COPY.nav[b.dataset.page];
+// Each door is its glyph and its label; at the minimum width the label folds away and shows on
+// hover (styles.css, data-label).
+for (const b of document.querySelectorAll('.door')) {
+  b.replaceChildren(icon(b.dataset.icon, 20), h('span', { class: 'label', text: COPY.nav[b.dataset.page] }));
+  b.dataset.label = COPY.nav[b.dataset.page];
   b.addEventListener('click', () => show(b.dataset.page, true));
 }
 for (const s of document.querySelectorAll('main section')) s.querySelector('h2').textContent = COPY.pages[s.id];
@@ -264,28 +262,17 @@ function renderStatus(s) {
   // The fights the site holds, as the headline's figure while a report is open and a number says it.
   const fr = FORMAT.fightRows(p, COPY.status);
   const figure = !failed && fr.show && /^\d+$/.test(fr.text) ? Number(fr.text) : null;
-  region('headline', $('headline'), { hd, reportURL, figure }, (el) => {
+  const open = (s.reports || []).find((r) => r.key === p.report_key) || {};
+  const report = p.report_id ? { zone: open.zone || '', credit: s.credit,
+    started: FORMAT.when(open.started_at, new Date(), COPY.reports),
+    visibility: COPY.settings.visibilitySaved[s.visibility] || '',
+    written: p.last_append ? FORMAT.ago(p.last_append, new Date()) : '' } : (p.report_key ? 'starting' : 'none');
+  // While logging, the report being written is the headline's foot; the facts plate keeps the rest.
+  const heroReport = !failed && hd.key === 'logging' && typeof report === 'object' ? report : null;
+  region('headline', $('headline'), { hd, reportURL, figure, heroReport }, (el) => {
     el.dataset.tone = hd.tone;
     el.dataset.key = hd.key;
-    el.classList.toggle('has-fig', figure !== null);
-    el.replaceChildren();
-    // Connecting shows a spinner where every other state has its dot.
-    const mark = hd.key === 'connecting' ? h('span', { class: 'spinner', 'aria-hidden': 'true' }) : dot(hd.tone);
-    el.append(
-      ...frameCorners(),
-      h('div', { class: 'head' }, mark, h('div', { class: 'title', text: hd.title }),
-        figure === null ? null : h('div', { class: 'fig' }, h('b', { text: String(figure) }), h('span', { text: COPY.status.figFights(figure) }))),
-      h('p', { class: 'sub', text: hd.sub }),
-    );
-    const actions = [];
-    if (hd.action) {
-      // The account button is for signing in and nothing else.
-      const account = hd.key === 'not_connected' || hd.key === 'signed_out';
-      actions.push(h('button', { class: account ? 'account' : 'action primary big', type: 'button', 'data-fid': 'headline-action',
-        onclick: () => show(hd.action.page, true) }, hd.action.label));
-    }
-    if (hd.key === 'logging' && reportURL) actions.push(ext(COPY.status.reportLogging, reportURL, { 'data-fid': 'headline-report' }));
-    if (actions.length) el.append(h('div', { class: 'actions' }, ...actions));
+    el.replaceChildren(...headlineView(hd, figure, heroReport, reportURL));
     if (hd.key !== lastHeadlineKey) {
       lastHeadlineKey = hd.key;
       replay(el, 'enter', ENTER_MS);
@@ -293,10 +280,7 @@ function renderStatus(s) {
   });
 
   const rows = {
-    report: p.report_id ? { zone: ((s.reports || []).find((r) => r.key === p.report_key) || {}).zone || '', credit: s.credit,
-      started: FORMAT.when(((s.reports || []).find((r) => r.key === p.report_key) || {}).started_at, new Date(), COPY.reports),
-      visibility: COPY.settings.visibilitySaved[s.visibility] || '',
-      written: p.last_append ? FORMAT.ago(p.last_append, new Date()) : '' } : (p.report_key ? 'starting' : 'none'),
+    report, heroReport: !!heroReport,
     held: p.held || null, figure,
     // The words, not the time: the relative time moves on its own, and the
     // region only redraws when what it holds changes.
@@ -317,21 +301,13 @@ function renderStatus(s) {
   region('status-rows', $('status-rows'), rows, (el) => {
     el.replaceChildren();
     if (rows.failed) el.append(h('div', { class: 'stale-cap', text: COPY.status.lastKnown }));
-    let report;
-    if (rows.report === 'none') report = h('span', { class: 'v', text: COPY.status.noReport });
-    else if (rows.report === 'starting') report = h('span', { class: 'v', text: COPY.status.starting });
-    else {
-      // "In progress · credited to Bow Jackzon", or "... · not credited yet" in
-      // the warning token with the one muted line that says what to do.
-      // "Onyxia's Lair · Today 18:40 · public", with the log's last write under it. Who it is
-      // credited to is the headline's; the row names the credit only when it is missing.
-      const cr = FORMAT.currentReport(rows.report, COPY.status);
-      const facts = [cr.lead, rows.report.started, rows.report.visibility].filter(Boolean).join(cr.separator);
-      report = h('span', { class: 'v', title: cr.help || null }, facts,
-        cr.credited ? null : [cr.separator, h('span', { class: cr.noName ? 'muted-word' : 'warn', text: cr.credit })],
-        rows.report.written ? h('span', { class: 'sub', text: COPY.status.logWritten(rows.report.written) }) : null);
+    if (!rows.heroReport) {
+      let cell;
+      if (rows.report === 'none') cell = h('span', { class: 'v muted', text: COPY.status.noReport });
+      else if (rows.report === 'starting') cell = h('span', { class: 'v', text: COPY.status.starting });
+      else cell = h('span', { class: 'v' }, ...reportFacts(rows.report));
+      el.append(h('div', { class: 'row' }, h('span', { class: 'k', text: COPY.status.rows.report }), cell));
     }
-    el.append(h('div', { class: 'row' }, h('span', { class: 'k', text: COPY.status.rows.report }), report));
     // An open report with no fight yet says so, rather than a bare 0 that reads as lost;
     // with no report open the count is "None yet", like the Current report row above it.
     // Every count is in the body face with tabular digits.
@@ -355,7 +331,7 @@ function renderStatus(s) {
     if (rows.installError) v.append(h('span', { class: 'sub warn', text: rows.installError }));
     for (const o of rows.addon.offers) {
       const working = rows.installing === o.path;
-      v.append(h('button', { class: 'ghost small check-builds', type: 'button', 'data-fid': 'install-addon-' + o.path,
+      v.append(h('button', { class: 'btn secondary sm check-builds', type: 'button', 'data-fid': 'install-addon-' + o.path,
         disabled: !!rows.installing || rows.failed, onclick: () => onInstallAddon(o.path) },
       working ? h('span', { class: 'spinner small', 'aria-hidden': 'true' }) : null,
       working ? COPY.status.installingAddon : o.label));
@@ -364,7 +340,7 @@ function renderStatus(s) {
     // Fetch my builds sits under the row's name, in the space the label leaves, not on a line of its own.
     const k = h('span', { class: 'k', text: COPY.status.rows.addon });
     if (rows.paired) {
-      k.append(h('button', { class: 'link check-builds', type: 'button', 'data-fid': 'check-builds',
+      k.append(h('button', { class: 'quiet small check-builds', type: 'button', 'data-fid': 'check-builds',
         disabled: rows.checking || !rows.canCheck || rows.failed, onclick: onCheckBuilds },
       rows.checking ? h('span', { class: 'spinner small', 'aria-hidden': 'true' }) : null,
       rows.checking ? COPY.status.checking : COPY.status.checkBuilds));
@@ -384,12 +360,48 @@ function renderStatus(s) {
       if (s.headline.key === 'no_folder') {
         el.append(h('p', { class: 'note', text: COPY.status.noFolders }));
       } else {
-        el.append(h('p', { class: 'note' }, COPY.status.noInstall + ' ', h('button', { class: 'link', type: 'button', 'data-fid': 'no-install-settings', onclick: () => show('settings', true) }, COPY.status.noInstallLink), '.'));
+        el.append(h('p', { class: 'note' }, COPY.status.noInstall + ' ', h('button', { class: 'quiet small', type: 'button', 'data-fid': 'no-install-settings', onclick: () => show('settings', true) }, COPY.status.noInstallLink), '.'));
       }
       return;
     }
     for (const i of s.installs) el.append(installRow(i, s.headline.key));
   });
+}
+
+// headlineView is the ornate plate's content: the state with its dot and one line, the fights
+// figure at the right, and a foot with the report being written, or the one thing to do.
+function headlineView(hd, figure, heroReport, reportURL) {
+  // Connecting shows a spinner where every other state has its dot.
+  // Signed out is a resting state, not a fault: its dot is grey, as in the chip.
+  const account = hd.key === 'not_connected' || hd.key === 'signed_out';
+  const mark = hd.key === 'connecting' ? h('span', { class: 'spinner', 'aria-hidden': 'true' }) : dot(account ? 'off' : hd.tone);
+  const top = h('div', { class: 'top' },
+    h('div', { class: 'lead' }, h('div', { class: 'title' }, mark, h('span', { text: hd.title })), h('p', { class: 'sub', text: hd.sub })),
+    figure === null ? null : h('div', { class: 'fig' }, h('b', { text: String(figure) }), h('span', { text: COPY.status.figFights(figure) })));
+  const foot = [];
+  if (heroReport) foot.push(h('div', { class: 'report' }, ...reportFacts(heroReport)));
+  if (hd.action) {
+    // Signing in is the window's one primary action: it opens the browser from here.
+    foot.push(h('button', { class: 'btn primary', type: 'button', 'data-fid': 'headline-action',
+      onclick: account ? () => { show('device', false); startConnect(); } : () => show(hd.action.page, true) }, hd.action.label));
+    if (account) foot.push(h('span', { class: 'fine', text: COPY.device.signInNote }));
+  }
+  if (hd.key === 'logging' && reportURL) {
+    foot.push(ext([COPY.status.reportLogging, icon('chevron-right', 14)], reportURL, { class: 'quiet end', 'data-fid': 'headline-report' }));
+  }
+  return foot.length ? [top, h('div', { class: 'foot' }, ...foot)] : [top];
+}
+
+// reportFacts is the report being written: "Onyxia's Lair · Today 7:02 pm · public", the credit
+// only when it is missing (in the warning ink, its help as the title), the log's last write under it.
+function reportFacts(report) {
+  const cr = FORMAT.currentReport(report, COPY.status);
+  const facts = [cr.lead, report.started, report.visibility].filter(Boolean).join(cr.separator);
+  return [
+    h('span', { title: cr.help || null }, facts,
+      cr.credited ? null : [cr.separator, h('span', { class: cr.noName ? 'muted-word' : 'warn', text: cr.credit })]),
+    report.written ? h('span', { class: 'sub written', text: COPY.status.logWritten(report.written) }) : null,
+  ];
 }
 
 // lastSyncRow is the Last sync row's words, or null when the Addon row's
@@ -435,11 +447,11 @@ async function onCheckBuilds() {
 
 function installRow(i, headlineKey) {
   const top = h('div', { class: 'top-line' },
-    h('div', { class: 'name' }, i.flavor_name || i.flavor,
-      i.watching ? h('span', { class: 'tag', title: COPY.status.watchingTitle, text: COPY.status.watching }) : null),
-    advancedLabel(i, headlineKey));
+    h('span', { class: 'name', text: i.flavor_name || i.flavor }),
+    i.watching ? h('span', { class: 'tag', title: COPY.status.watchingTitle, text: COPY.status.watching }) : null,
+    advancedLabel(i, headlineKey),
+    h('span', { class: 'played', text: FORMAT.lastPlayed(i.last_played, new Date(), COPY.status) }));
   const row = h('div', { class: 'install' }, top,
-    h('span', { class: 'played', text: FORMAT.lastPlayed(i.last_played, new Date(), COPY.status) }),
     h('span', { class: 'path', title: i.path, text: FORMAT.pathTruncate(i.path, FORMAT.pathBudget(window.innerWidth, true)) }));
   // The instruction lives in the headline when the headline is about
   // advanced logging; a row keeps its short line only for the watched
@@ -473,7 +485,7 @@ function renderReports(s) {
       const box = h('div', { class: 'empty' });
       if (!s.paired) {
         box.append(h('p', { class: 'big-line', text: COPY.reports.unpairedTitle }),
-          h('button', { class: 'account', type: 'button', onclick: () => show('device', true) }, COPY.reports.unpairedButton));
+          h('button', { class: 'btn primary', type: 'button', onclick: () => { show('device', false); startConnect(); } }, COPY.reports.unpairedButton));
       } else {
         box.append(h('p', { class: 'big-line', text: COPY.reports.emptyTitle }),
           h('p', { class: 'note', text: COPY.reports.emptyBody }));
@@ -485,7 +497,8 @@ function renderReports(s) {
     const now = new Date();
     const usual = FORMAT.usualCredit(shown);
     for (const r of shown) list.append(reportRow(r, now, usual));
-    el.append(list);
+    const fights = s.reports.reduce((n, r) => n + (r.fights || 0), 0);
+    el.append(h('div', { class: 'band' }, h('b', { text: COPY.reports.band(s.reports.length, fights) })), list);
   });
 }
 
@@ -517,7 +530,7 @@ function reportRow(r, now, usual) {
   parts.forEach((p, n) => { if (n) meta.append(credit.separator); meta.append(p); });
   const li = h('li', {}, marker, h('div', { class: 'what' }, h('div', { class: 'zone' }, title), meta));
   if (r.url) {
-    const btn = h('button', { class: 'ghost small outline', type: 'button', 'data-fid': 'copy-' + r.key }, COPY.reports.copyLink);
+    const btn = h('button', { class: 'quiet small', type: 'button', 'data-fid': 'copy-' + r.key }, COPY.reports.copyLink);
     btn.addEventListener('click', async () => {
       if (await copyText(r.url)) copiedLabel(btn, COPY.reports.copyLink, COPY.reports.copied);
     });
@@ -540,12 +553,16 @@ function renderDevice(s) {
     l: { open: local.pairOpen, confirm: local.confirmForget, forgot: local.forgot, flash: local.flash, copied: local.copied, busy: local.busyPair, starting: local.starting },
   };
   region('device', $('device-panel'), data, (el) => {
-    el.replaceChildren(...frameCorners());
-    if (s.paired) el.append(...pairedView(s));
-    else if (connecting) el.append(...signingInView(c));
-    else el.append(...notConnectedView(s, c));
+    if (s.paired) el.replaceChildren(...pairedView(s));
+    else if (connecting) el.replaceChildren(...signingInView(c));
+    else el.replaceChildren(...notConnectedView(s, c));
   });
   tickCountdown();
+}
+
+// hero is the page's ornate plate: the state line, then what goes with it.
+function hero(stateLine, ...body) {
+  return h('div', { class: 'plate ornate hero device-hero' }, stateLine, ...body);
 }
 
 function notConnectedView(s, c) {
@@ -554,17 +571,17 @@ function notConnectedView(s, c) {
   if (failed && c.message) body.push(h('div', { class: 'reason', role: 'alert', text: c.message }));
   if (s.signed_out) body.push(h('div', { class: 'reason', role: 'alert', text: COPY.device.signedOutBar(s.signed_out.account_label) }));
   body.push(h('p', { class: 'lede', text: COPY.device.intro }));
-  const btn = h('button', { class: 'account', type: 'button', id: 'connect', 'data-fid': 'connect',
+  const btn = h('button', { class: 'btn primary', type: 'button', id: 'connect', 'data-fid': 'connect',
     onclick: startConnect });
   btn.append(local.starting ? COPY.device.starting : (failed ? COPY.device.tryAgain : COPY.device.signIn));
   if (local.starting) btn.disabled = true;
-  body.push(h('div', { class: 'cta' }, btn));
+  body.push(h('div', { class: 'buttons' }, btn));
   body.push(h('p', { class: 'fine', text: COPY.device.signInNote }));
 
   const open = local.pairOpen || failed;
   const fb = h('div', { class: 'fallback' });
   if (!open) {
-    fb.append(h('button', { class: 'link', type: 'button', 'data-fid': 'fallback-toggle',
+    fb.append(h('button', { class: 'quiet small', type: 'button', 'data-fid': 'fallback-toggle',
       'aria-expanded': 'false', onclick: () => { local.pairOpen = true; renderDevice(snap); const i = $('pair-code'); if (i) i.focus(); } },
     COPY.device.fallbackToggle));
   } else {
@@ -572,16 +589,13 @@ function notConnectedView(s, c) {
   }
   body.push(fb);
   body.push(h('p', { class: 'note', id: 'device-note', role: 'status' }));
-  return [
-    h('div', { class: 'state-line' }, dot('bad'), COPY.device.notConnected),
-    h('div', { class: 'device-body' }, ...body),
-  ];
+  return [hero(h('div', { class: 'state-line' }, dot('off'), COPY.device.notConnected), ...body)];
 }
 
 function pairForm() {
   const input = h('input', { id: 'pair-code', class: 'mono', 'data-keep': 'pair-code', 'data-fid': 'pair-code', autocomplete: 'off',
     spellcheck: 'false', placeholder: COPY.device.fallbackPlaceholder, 'aria-describedby': 'pair-help' });
-  const submit = h('button', { class: 'action', type: 'submit', id: 'pair', 'data-fid': 'pair' },
+  const submit = h('button', { class: 'btn secondary sm', type: 'submit', id: 'pair', 'data-fid': 'pair' },
     local.busyPair ? COPY.device.fallbackBusy : COPY.device.fallbackButton);
   if (local.busyPair) submit.disabled = true;
   return h('form', { id: 'pair-form', onsubmit: onPair },
@@ -595,9 +609,10 @@ function signingInView(c) {
   const body = [
     // The browser-blocked state has its own sentence below, in place of this one.
     c.state === 'blocked' ? null : h('p', { class: 'lede', text: COPY.device.opened }),
-    h('p', { class: 'lede', text: COPY.device.checkCode }),
-    h('div', { class: 'code-plate' }, h('span', { class: 'code', text: c.user_code })),
-    h('p', { class: 'fine expires', id: 'countdown', 'data-expires': c.expires_at || '' }),
+    // The code in the inset well, the time it has left at the right.
+    h('div', { class: 'code-row' },
+      h('div', {}, h('p', { class: 'code-label', text: COPY.device.checkCode }), h('span', { class: 'code', text: c.user_code })),
+      h('p', { class: 'fine expires countdown', id: 'countdown', 'data-expires': c.expires_at || '' })),
     h('div', { class: 'expiry', 'aria-hidden': 'true' }, h('i', { id: 'expiry-fill' })),
   ];
   if (c.trouble) body.push(h('p', { class: 'note warn', role: 'status', text: COPY.device.trouble }));
@@ -608,54 +623,55 @@ function signingInView(c) {
   }
   const buttons = [];
   if (c.state === 'blocked') {
-    buttons.push(h('button', { class: 'action primary', type: 'button', 'data-fid': 'copylink', onclick: async (e) => {
+    buttons.push(h('button', { class: 'btn primary', type: 'button', 'data-fid': 'copylink', onclick: async (e) => {
       const btn = e.currentTarget;
       if (await copyText(c.url)) copiedLabel(btn, COPY.device.copyLink, COPY.device.copied);
     } }, COPY.device.copyLink));
   } else {
-    buttons.push(h('button', { class: 'action', type: 'button', 'data-fid': 'reopen', onclick: onReopen }, COPY.device.reopen));
+    buttons.push(h('button', { class: 'btn secondary', type: 'button', 'data-fid': 'reopen', onclick: onReopen }, COPY.device.reopen));
   }
-  buttons.push(h('button', { class: 'ghost', type: 'button', 'data-fid': 'cancel', onclick: onCancel }, COPY.device.cancel));
+  buttons.push(h('button', { class: 'btn danger', type: 'button', 'data-fid': 'cancel', onclick: onCancel }, COPY.device.cancel));
   body.push(h('div', { class: 'buttons' }, ...buttons));
   body.push(h('p', { class: 'note', id: 'device-note', role: 'status' }));
-  return [
-    h('div', { class: 'state-line' }, h('span', { class: 'spinner', 'aria-hidden': 'true' }),
-      h('span', { role: 'status', text: COPY.device.waiting })),
-    h('div', { class: 'device-body' }, ...body),
-  ];
+  return [hero(h('div', { class: 'state-line' }, h('span', { class: 'spinner', 'aria-hidden': 'true' }),
+    h('span', { role: 'status', text: COPY.device.waiting })), ...body)];
 }
 
 function pairedView(s) {
-  const body = [];
+  const lead = [];
   if (local.flash) {
     // The check draws once, on the render that first has the flash; a redraw
     // while the four seconds run shows it settled.
     const first = !local.flashDrawn;
     local.flashDrawn = true;
-    body.push(h('p', { class: 'connected-flash' + (first ? ' draw' : ''), role: 'status' }, icon('check', 14), COPY.device.flash));
+    lead.push(h('p', { class: 'connected-flash' + (first ? ' draw' : ''), role: 'status' }, icon('check', 14), COPY.device.flash));
     if (first) replay($('device-panel'), 'flash', 1200);
   }
-  // Where the key lives, in the player's words, with one muted line that says what
-  // the store is. Never a warning colour: the file fallback still uploads.
-  // The device's name and the API it talks to, one mono line under the heading.
-  body.push(h('p', { class: 'device-id mono', text: s.device_name + COPY.device.joint + s.api_base_url.replace(/^https?:\/\//, '') }));
-  body.push(h('div', { class: 'facts' }, ...deviceFacts(s).map(([k, v]) => h('div', { class: 'row' }, h('span', { class: 'k', text: k }), h('span', { class: 'v', text: v })))));
-  if (local.confirmForget) {
-    body.push(h('div', { class: 'ask', role: 'alertdialog', 'aria-label': COPY.device.forgetAsk },
-      h('p', { text: COPY.device.forgetAsk }),
-      h('div', { class: 'ask-buttons' },
-        h('button', { class: 'action danger', type: 'button', id: 'forget-yes', 'data-fid': 'forget-yes', onclick: onForget }, COPY.device.forgetYes),
-        h('button', { class: 'action', type: 'button', id: 'forget-no', 'data-fid': 'forget-no', onclick: () => cancelForget(true) }, COPY.device.forgetNo))));
-  } else {
-    body.push(h('div', { class: 'buttons' },
-      h('button', { class: 'action', type: 'button', 'data-fid': 'my-reports', onclick: () => openLink(s.site_base_url + '/logs') }, COPY.device.openReports),
-      h('button', { class: 'ghost danger-text', type: 'button', 'data-fid': 'forget', onclick: askForget }, COPY.device.forget)));
-  }
-  body.push(h('p', { class: 'note', id: 'device-note', role: 'status' }));
-  return [
-    h('div', { class: 'state-line' }, dot('on'), COPY.device.connectedAs(s.account_label)),
-    h('div', { class: 'device-body' }, ...body),
+  // The device's name and the API it talks to, one mono line under the state.
+  lead.push(h('p', { class: 'device-id mono', text: s.device_name + COPY.device.joint + s.api_base_url.replace(/^https?:\/\//, '') }));
+  const out = [
+    hero(h('div', { class: 'state-line' }, dot('on'), COPY.device.connectedAs(s.account_label)), ...lead),
+    // Where the key lives, in the player's words; never a warning colour: the file fallback still uploads.
+    h('div', { class: 'plate facts' }, ...deviceFacts(s).map(([k, v]) => h('div', { class: 'row' }, h('span', { class: 'k', text: k }), h('span', { class: 'v', text: v })))),
+    h('div', { class: 'buttons' },
+      h('button', { class: 'btn secondary', type: 'button', 'data-fid': 'my-reports', onclick: () => openLink(s.site_base_url + '/logs') }, COPY.device.openReports),
+      h('button', { class: 'btn danger', type: 'button', 'data-fid': 'forget', onclick: askForget }, COPY.device.forget)),
+    h('p', { class: 'note', id: 'device-note', role: 'status' }),
   ];
+  if (local.confirmForget) out.push(forgetDialog());
+  return out;
+}
+
+// forgetDialog is the Forget confirm: the ornate plate on the scrim. Focus starts on Cancel
+// (askForget), Escape and a click on the scrim cancel.
+function forgetDialog() {
+  return h('div', { class: 'scrim', onclick: (e) => { if (e.target === e.currentTarget) cancelForget(true); } },
+    h('div', { class: 'plate ornate dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'forget-title', 'aria-describedby': 'forget-body' },
+      h('h3', { id: 'forget-title', text: COPY.device.forgetTitle }),
+      h('p', { id: 'forget-body', text: COPY.device.forgetBody }),
+      h('div', { class: 'acts' },
+        h('button', { class: 'btn secondary', type: 'button', id: 'forget-no', 'data-fid': 'forget-no', onclick: () => cancelForget(true) }, COPY.device.forgetNo),
+        h('button', { class: 'btn danger', type: 'button', id: 'forget-yes', 'data-fid': 'forget-yes', onclick: onForget }, COPY.device.forgetYes))));
 }
 
 // deviceFacts are the connected page's rows: where the key is kept and
@@ -842,7 +858,7 @@ function renderSettings(s) {
           h('span', { class: 'played', text: FORMAT.lastPlayed(i.last_played, new Date(), COPY.status) })),
         h('span', { class: 'path', title: i.path, text: FORMAT.pathTruncate(i.path, FORMAT.pathBudget(window.innerWidth)) }));
       const side = i.added
-        ? h('button', { class: 'ghost small danger-text', type: 'button', 'data-fid': 'remove-' + i.path, onclick: (e) => onRemove(e.currentTarget, i.path) }, COPY.settings.remove)
+        ? h('button', { class: 'quiet small danger-text', type: 'button', 'data-fid': 'remove-' + i.path, onclick: (e) => onRemove(e.currentTarget, i.path) }, COPY.settings.remove)
         : h('span', { class: 'auto', text: COPY.settings.foundAutomatically });
       el.append(h('li', {}, where, side));
     }
@@ -911,7 +927,8 @@ function updatedShowing(s) {
 
 function renderChrome(s) {
   const updated = updatedShowing(s);
-  region('footer', $('footer'), { v: s.app_version, u: s.update_staged, site: s.site_base_url, upd: updated ? s.updated_to : '' }, () => {
+  renderChip(s);
+  region('nav-foot', $('nav-foot'), { v: s.app_version, u: s.update_staged, site: s.site_base_url, upd: updated ? s.updated_to : '' }, () => {
     // The version stays on screen after an update; only "just updated" is green.
     const left = $('foot-version');
     left.replaceChildren(COPY.footer.version(s.app_version));
@@ -921,6 +938,20 @@ function renderChrome(s) {
     $('wordmark').setAttribute('href', s.site_base_url);
     $('update-bar').hidden = !s.update_staged || local.updateDismissed;
     $('update-text').textContent = s.update_staged ? COPY.footer.updateReady : '';
+  });
+}
+
+// renderChip is the account chip at the right of the top bar (the site's character chip): the
+// account and this PC under a green dot, or why nothing uploads.
+function renderChip(s) {
+  const down = local.pollFailed;
+  region('chip', $('chip'), { paired: s.paired, who: s.account_label, pc: s.device_name, down }, (el) => {
+    const tone = down ? 'bad' : (s.paired ? 'on' : 'off');
+    const name = s.paired ? s.account_label : COPY.chip.notConnected;
+    const sub = down ? COPY.chip.down : (s.paired ? s.device_name : COPY.chip.idle);
+    el.replaceChildren(dot(tone), h('div', {},
+      h('div', { class: 'nm' + (s.paired ? '' : ' off'), text: name, title: name }),
+      h('div', { class: 'sub', text: sub })));
   });
 }
 
@@ -936,12 +967,14 @@ if (window.__trayNotice) window.trayNotice(window.__trayNotice);
 
 // The labels that never change are written once, the page tabs with their door glyphs.
 document.title = COPY.title;
-for (const b of document.querySelectorAll('nav button')) b.prepend(icon(b.dataset.icon, 18));
 // A select's chevron is the line family's, painted through a mask in the muted ink (styles.css .select).
 document.documentElement.style.setProperty('--chevron', 'url("data:image/svg+xml,' + encodeURIComponent(
   '<svg xmlns="' + SVG_NS + '" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
   UI_ICONS['chevron-down'].body + '</svg>') + '")');
 $('folders-title').textContent = COPY.status.folders;
+$('folders-settings').replaceChildren(COPY.status.noInstallLink, icon('chevron-right', 14));
+$('folders-settings').addEventListener('click', () => show('settings', true));
+$('update-mark').append(icon('upgrade', 16));
 $('reports-all').textContent = COPY.reports.all;
 $('visibility-label').textContent = COPY.settings.visibility;
 for (const o of $('visibility').options) o.textContent = COPY.settings.visibilityOptions[o.value];
@@ -969,8 +1002,8 @@ function applySnapshot(s) {
   if (page === null) {
     // First paint: an unpaired companion opens on Device.
     $('first-check').hidden = true;
-    $('main').hidden = false;
-    replay($('main'), 'enter', ENTER_MS);
+    $('pages').hidden = false;
+    replay($('pages'), 'enter', ENTER_MS);
     show(s.paired ? 'status' : 'device', false);
   }
   renderChrome(s);
@@ -1011,7 +1044,7 @@ async function refresh() {
     // headline that says so.
     if (!local.pollFailed) {
       local.pollFailed = true;
-      if (snap) { renderStatus(snap); renderReports(snap); }
+      if (snap) { renderStatus(snap); renderReports(snap); renderChip(snap); }
     }
     return;
   }

@@ -233,6 +233,12 @@ const ReportsYesterday = "Yesterday"
 // DeviceNotConnected is companion.device.notConnected: Not connected
 const DeviceNotConnected = "Not connected"
 
+// ChipIdle is companion.chip.idle: Nothing is uploading
+const ChipIdle = "Nothing is uploading"
+
+// ChipDown is companion.chip.down: Not answering
+const ChipDown = "Not answering"
+
 // DeviceIntro is companion.device.intro: Sign in on foreversixty.gg so the companion can upload your fights and keep the addon up to date.
 const DeviceIntro = "Sign in on foreversixty.gg so the companion can upload your fights and keep the addon up to date."
 
@@ -305,8 +311,11 @@ const DeviceAddonSeen = "Addon last seen in game"
 // DeviceForget is companion.device.forget: Forget this device
 const DeviceForget = "Forget this device"
 
-// DeviceForgetAsk is companion.device.forgetAsk: Forget this device? Uploads stop until you sign in again. Your reports on the site stay.
-const DeviceForgetAsk = "Forget this device? Uploads stop until you sign in again. Your reports on the site stay."
+// DeviceForgetTitle is companion.device.forgetTitle: Forget this device?
+const DeviceForgetTitle = "Forget this device?"
+
+// DeviceForgetBody is companion.device.forgetBody: Uploads stop until you sign in again. Your reports on the site stay.
+const DeviceForgetBody = "Uploads stop until you sign in again. Your reports on the site stay."
 
 // DeviceForgetYes is companion.device.forgetYes: Forget
 const DeviceForgetYes = "Forget"
@@ -595,6 +604,9 @@ const DeviceConnectedAs = "Connected as {who}"
 
 // DeviceUploadedValue is companion.device.uploadedValue: {reports}, {fights}
 const DeviceUploadedValue = "{reports}, {fights}"
+
+// ReportsBand is companion.reports.band: {reports} · {fights} from this PC
+const ReportsBand = "{reports} · {fights} from this PC"
 
 // SettingsCharacterAutoNow is companion.settings.characterAutoNow: Automatic (currently {name})
 const SettingsCharacterAutoNow = "Automatic (currently {name})"

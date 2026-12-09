@@ -10,8 +10,9 @@ import (
 	"testing"
 )
 
-// The six faces, the art and the seal are what the stylesheet and the
-// page ask for; a missing file would be a silent fall back to a system face.
+// The six faces and the ledger art are what the stylesheet and the page ask
+// for; a missing file would be a silent fall back to a system face or a bare
+// colour.
 func TestTheFacesArtAndSealAreEmbedded(t *testing.T) {
 	for _, name := range []string{
 		"fonts/open-sans-400-subset.woff2",
@@ -20,7 +21,8 @@ func TestTheFacesArtAndSealAreEmbedded(t *testing.T) {
 		"fonts/marcellus-400-subset.woff2",
 		"fonts/archivo-600-subset.woff2",
 		"fonts/jetbrains-mono-500-subset.woff2",
-		"art/ground.webp", "art/band-1200.webp", "seal.svg",
+		"art/book/leather.webp", "art/book/tear-v.svg", "art/book/tear-h.svg", "art/book/seal.webp",
+		"art/ledger/frame-ornate.svg",
 		"index.html", "styles.css", "tokens.css", "icons.js", "app.js", "copy_gen.js", "copy.js", "format.js",
 	} {
 		b, err := fs.ReadFile(Assets, name)
@@ -43,19 +45,19 @@ func TestEveryFontFileIsAWoff2(t *testing.T) {
 	}
 }
 
-// The header seal is the site's small flat seal, byte for byte (tools/icons/render.py copies it).
-func TestTheSealIsTheSitesFlatSeal(t *testing.T) {
-	ours, _ := fs.ReadFile(Assets, "seal.svg")
-	theirs, err := os.ReadFile("../../web/public/art/seal-flat-small.svg")
-	if err != nil || !bytes.Equal(ours, theirs) {
-		t.Errorf("seal.svg is not the site's art/seal-flat-small.svg (%v)", err)
-	}
-}
-
 // The faces and the art are the site's own files, byte for byte.
 func TestTheFacesAndArtAreTheSitesFiles(t *testing.T) {
 	files, _ := fs.Glob(Assets, "fonts/*.woff2")
-	art, _ := fs.Glob(Assets, "art/*.webp")
+	var art []string
+	_ = fs.WalkDir(Assets, "art", func(path string, d fs.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			art = append(art, path)
+		}
+		return err
+	})
+	if len(art) == 0 {
+		t.Fatal("no art embedded")
+	}
 	site := map[string]string{"fonts/": "../../web/src/assets/fonts/", "art/": "../../web/public/art/"}
 	for _, f := range append(files, art...) {
 		dir := f[:strings.Index(f, "/")+1]

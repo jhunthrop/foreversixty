@@ -1,0 +1,48 @@
+/* Shared helpers for the dark-ledger surface mocks (companion, apps, Discord).
+   ledger.css is the web's component sheet, copied unchanged; this file only adds what the mocks need
+   on top of it: the site's icon glyphs as masks, the sheet the frames sit on, and the class colours. */
+
+/* The site's icon set (design/assets/icons/ui), drawn in currentColor. */
+.i{display:inline-block;flex:none;width:var(--is,20px);height:var(--is,20px);background:currentColor;
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.i-home{--ic:url(img/ui/home.svg)} .i-bis{--ic:url(img/ui/bis.svg)} .i-guides{--ic:url(img/ui/guides.svg)}
+.i-tier{--ic:url(img/ui/tier-list.svg)} .i-sim{--ic:url(img/ui/sim.svg)} .i-planner{--ic:url(img/ui/planner.svg)}
+.i-upload{--ic:url(img/ui/upload.svg)} .i-logs{--ic:url(img/ui/logs.svg)} .i-rankings{--ic:url(img/ui/rankings.svg)}
+.i-guild{--ic:url(img/ui/guild.svg)} .i-account{--ic:url(img/ui/account.svg)} .i-setup{--ic:url(img/ui/setup.svg)}
+.i-bell{--ic:url(img/ui/bell.svg)} .i-envelope{--ic:url(img/ui/envelope.svg)} .i-search{--ic:url(img/ui/search.svg)}
+.i-character{--ic:url(img/ui/character.svg)} .i-link{--ic:url(img/ui/link.svg)} .i-manage{--ic:url(img/ui/manage.svg)}
+.i-signout{--ic:url(img/ui/sign-out.svg)}
+.i-check{--ic:url(img/ui/line/check.svg)} .i-chev{--ic:url(img/ui/line/chevron-right.svg)}
+.i-chevd{--ic:url(img/ui/line/chevron-down.svg)} .i-close{--ic:url(img/ui/line/close.svg)}
+.i-menu{--ic:url(img/ui/line/menu.svg)} .i-refresh{--ic:url(img/ui/line/refresh.svg)} .i-skull{--ic:url(img/ui/line/skull.svg)}
+.i-send{--ic:url(img/ui/line/send.svg)} .i-upgrade{--ic:url(img/ui/line/upgrade.svg)} .i-target{--ic:url(img/ui/line/target.svg)}
+.i-pin{--ic:url(img/ui/line/pin.svg)} .i-arrow{--ic:url(img/ui/line/arrow-right.svg)}
+
+/* Class colours, unchanged from tokens.json color.class. */
+.c-warrior{color:#c69b6d;--c:#c69b6d} .c-paladin{color:#f48cba;--c:#f48cba} .c-hunter{color:#aad372;--c:#aad372}
+.c-rogue{color:#fff468;--c:#fff468} .c-priest{color:#ffffff;--c:#ffffff} .c-shaman{color:#3f8fe0;--c:#3f8fe0}
+.c-mage{color:#3fc7eb;--c:#3fc7eb} .c-warlock{color:#8788ee;--c:#8788ee} .c-druid{color:#ff7c0a;--c:#ff7c0a}
+.q-epic{color:#b866f5;--q:#a335ee} .q-rare{color:#3d94f0;--q:#0070dd} .q-uncommon{color:#1eff00;--q:#1eff00}
+.q-legendary{color:#ff8000;--q:#ff8000}
+.kill{color:#7fd48a} .wipe{color:#f0736b}
+
+/* Faction label: always the crest with the name. */
+.fac{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.fac img{width:var(--fs,20px);height:var(--fs,20px);object-fit:contain;flex:none}
+
+/* Item icon with its quality border, as on the web's ItemRow. */
+.item{display:inline-block;flex:none;width:var(--s,36px);height:var(--s,36px);border-radius:4px;overflow:hidden;
+  box-shadow:0 0 0 1.5px var(--q,#3a2c1f),0 0 0 2.5px #0c0805,0 2px 4px rgba(0,0,0,.6)}
+.item img{width:100%;height:100%;display:block}
+
+/* The sheet the frames sit on. */
+.sheet{padding:40px 48px 64px;background:#0d0906;min-height:100vh}
+.sheet>h1{font-family:var(--font-display);font-weight:400;font-size:30px;color:var(--ink-1)}
+.sheet>.lead{max-width:96ch;margin-top:6px;color:var(--ink-2);font-size:14.5px}
+.row-of{display:flex;flex-wrap:wrap;gap:44px 36px;margin-top:30px;align-items:flex-start}
+.cap{font-size:13px;color:var(--ink-3);margin:0 0 8px 2px;max-width:var(--capw,390px)}
+.cap b{color:var(--ink-2);font-weight:600}
+.shot{display:inline-block}
+
+/* Amber warn: not answered, late, a missing flask. Proposed color.ledger.warn. */
+:root{--warn:#e0a54a}

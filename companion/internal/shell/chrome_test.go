@@ -29,14 +29,16 @@ func TestTheTitleBarColoursAreTheWindowTokens(t *testing.T) {
 		t.Fatal(err)
 	}
 	for name, got := range map[string]uint32{
-		"--color-nav-bar": captionColor,
-		"--color-cream":   captionText,
-		"--color-foot":    borderColor,
-		"--color-ground":  pageColor,
+		"--surface-chrome": captionColor,
+		"--ink-1":          captionText,
+		"--surface-canvas": pageColor,
 	} {
 		if want := tokenRef(t, css, name); got != want {
 			t.Errorf("%s = %#08x, want %#08x", name, got, want)
 		}
+	}
+	if borderColor != pageColor {
+		t.Errorf("the window edge %#08x is not the canvas %#08x", borderColor, pageColor)
 	}
 	r, g, b := pageColor&0xff, pageColor>>8&0xff, pageColor>>16&0xff
 	if want := fmt.Sprintf("FF%02X%02X%02X", r, g, b); !strings.EqualFold(pageARGB, want) {
