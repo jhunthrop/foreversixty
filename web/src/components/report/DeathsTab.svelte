@@ -370,7 +370,7 @@
             {:else}
               <button
                 type="button"
-                class="text-nav text-[14px] font-semibold whitespace-nowrap [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:py-3"
+                class="text-strong text-[14px] font-semibold whitespace-nowrap [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:py-3"
                 aria-expanded="false"
                 data-testid="death-toggle"
                 onclick={() => openCard(death)}>Open ›</button

@@ -42,7 +42,7 @@
     <RotationDisclosure
       {spec}
       idPrefix="sim-rotation-card"
-      triggerClass="text-nav text-[14px] underline decoration-dotted underline-offset-2"
+      triggerClass="text-strong text-[14px] underline decoration-dotted underline-offset-2"
       triggerTestId="sim-rotation-card-link"
     />
     <FidelityNote {fidelity} testid="sim-rotation-card-note" class="pt-2" />

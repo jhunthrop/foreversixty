@@ -358,6 +358,9 @@
   --color-gap: #d8cebf;
   --color-figure: #fffaf0;
   --color-gilt: #d8b25a;
+  /* The default data fill of a meter, bar or progress track: gilt, since data marks never take the
+     oxblood (owner 2026-12-09); replaces --color-accent as a fill. */
+  --color-meter: #d8b25a;
   /* The oxblood primary; replaces --color-teal. */
   --color-primary: #9e2a1e;
   --color-primary-edge: #5e1710;

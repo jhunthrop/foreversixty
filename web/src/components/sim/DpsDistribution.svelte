@@ -127,7 +127,7 @@
         >
           {#each spread.bars as bar, index (bar.low)}
             <span
-              class={`min-w-0 flex-1 rounded-t-[2px] ${index === active ? 'bg-accent' : bar.central ? 'bg-accent/70' : 'bg-strong/20'}`}
+              class={`min-w-0 flex-1 rounded-t-[2px] ${index === active ? 'bg-meter' : bar.central ? 'bg-meter/70' : 'bg-strong/20'}`}
               style:height={`${Math.max(1, (bar.count / spread.peak) * 100)}%`}
               data-testid="sim-spread-bar"
               onpointerenter={() => (active = index)}
@@ -167,7 +167,7 @@
       <div class="flex flex-col gap-2 pt-2" data-testid="sim-spread-range">
         <div class="bg-line-soft relative h-2 rounded-[4px]">
           <span
-            class="bg-accent/35 absolute inset-y-0"
+            class="bg-meter/35 absolute inset-y-0"
             style:left={`${Math.max(0, pct(estimate.mean - estimate.stddev))}%`}
             style:right={`${Math.max(0, 100 - pct(estimate.mean + estimate.stddev))}%`}
           ></span>

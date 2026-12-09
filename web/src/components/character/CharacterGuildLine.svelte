@@ -32,7 +32,7 @@
 
 <span class="text-muted text-[13px]" data-testid={`${testid}-line`}>
   {#if href !== null}
-    <a {href} class="text-nav" data-testid={`${testid}-link`}>{guild.name}</a>
+    <a {href} class="text-strong" data-testid={`${testid}-link`}>{guild.name}</a>
   {:else}
     {guild.name}
   {/if}

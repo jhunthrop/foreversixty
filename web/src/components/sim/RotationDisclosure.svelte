@@ -85,7 +85,7 @@
     href={`/sim/specs#${spec}`}
     target="_blank"
     rel="noopener"
-    class="text-nav text-[12px] underline decoration-dotted underline-offset-2"
+    class="text-strong text-[12px] underline decoration-dotted underline-offset-2"
     data-testid="sim-rotation-drawer-fidelity-link"
   >
     {simCopy.rotationDrawerFidelityLink}

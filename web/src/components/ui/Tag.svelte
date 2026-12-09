@@ -19,8 +19,8 @@
     danger: `${BOXED} text-wipe border-wipe/40 bg-wipe/10`,
     // The site has no separate warning hue; ember is its amber (a state to look at, not a failure).
     warn: `${BOXED} text-warn border-warn/40 bg-warn/12`,
-    // The viewer's own row ("Yours", "You"): the selected state's accent edge and tint, white ink.
-    yours: `${BOXED} text-strong border-selected-mark bg-selected`,
+    // The viewer's own row ("Yours", "You"): the own row's oxblood edge and tint, white ink.
+    yours: `${BOXED} text-strong border-you-edge bg-you-tint`,
     kind: KIND_CHIP_CLASS,
   };
 

@@ -15,7 +15,7 @@ describe('SpellIcon', () => {
   it('draws the art in the warm frame at its size, decorative beside a printed name', () => {
     const body = html({ url: URL, size: 24 });
     expect(body).toContain(`src="${URL}"`);
-    expect(body).toContain('border-rule-warm');
+    expect(body).toContain('border-chrome-rim');
     expect(body).toContain('width: 24px');
     expect(body).toContain('aria-hidden="true"');
     expect(body).toContain(ICON_HIDE_ON_FAIL);
@@ -30,8 +30,8 @@ describe('SpellIcon', () => {
   });
 
   it('is an unframed glyph at 16 px and below', () => {
-    expect(html({ url: URL, size: 16 })).not.toContain('border-rule-warm');
-    expect(html({ url: URL, size: 18 })).toContain('border-rule-warm');
+    expect(html({ url: URL, size: 16 })).not.toContain('border-chrome-rim');
+    expect(html({ url: URL, size: 18 })).toContain('border-chrome-rim');
   });
 
   it("opens the spell's or the item's tooltip and names an icon that stands alone", () => {

@@ -16,7 +16,7 @@ export const INLINE_MAX_PX = 16;
  *  only the radius. */
 export function spellIconFrame(size: SpellIconSize): string {
   const base = 'ui-spell-icon rounded-icon inline-flex shrink-0 overflow-hidden';
-  return size <= INLINE_MAX_PX ? base : `${base} border-rule-warm border bg-[var(--color-bg)]`;
+  return size <= INLINE_MAX_PX ? base : `${base} border-chrome-rim border bg-[var(--color-bg)]`;
 }
 
 /** The art inside the frame. */

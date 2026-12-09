@@ -76,7 +76,7 @@
       </h2>
       <button
         type="button"
-        class="ui-sheet-close text-nav"
+        class="ui-sheet-close text-strong"
         aria-label={closeLabel}
         onclick={onclose}
         data-testid={testid ? `${testid}-close` : undefined}>×</button

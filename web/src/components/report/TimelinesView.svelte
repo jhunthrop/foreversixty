@@ -429,7 +429,7 @@
                       {/each}
                       {#each shown.taunt ? lane.taunts : [] as taunt (tauntKey(taunt))}
                         <span
-                          class="bg-accent absolute -top-[4px] h-[calc(100%+8px)] w-[3px]"
+                          class="bg-meter absolute -top-[4px] h-[calc(100%+8px)] w-[3px]"
                           style:left="{pct(taunt.at_ms)}%"
                           data-testid="taunt-mark"
                           title={`Taunt · ${clockDuration(taunt.at_ms)} · by ${splitUnitName(taunt.source_name).name}`}
@@ -486,7 +486,7 @@
                       {/each}
                       {#each shown.taunt ? lane.taunts : [] as taunt (tauntKey(taunt))}
                         <span
-                          class="bg-accent absolute -top-[4px] h-[calc(100%+8px)] w-[3px]"
+                          class="bg-meter absolute -top-[4px] h-[calc(100%+8px)] w-[3px]"
                           style:left="{pct(taunt.at_ms)}%"
                           data-testid="taunt-mark"
                           title={`Taunt · ${clockDuration(taunt.at_ms)} · on ${splitUnitName(taunt.target_name).name}`}

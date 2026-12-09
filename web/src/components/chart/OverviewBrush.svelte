@@ -181,12 +181,12 @@
     <span class="text-muted absolute left-0">0:00</span>
     {#if zoomed}
       <span
-        class="text-accent absolute -translate-x-1/2 font-bold"
+        class="text-gilt absolute -translate-x-1/2 font-bold"
         style:left="{pct(shown.startMs)}%"
         data-testid="brush-start-label">{clockLabel(shown.startMs)}</span
       >
       <span
-        class="text-accent absolute -translate-x-1/2 font-bold"
+        class="text-gilt absolute -translate-x-1/2 font-bold"
         style:left="{pct(shown.endMs)}%"
         data-testid="brush-end-label">{edgeLabel(shown.endMs)}</span
       >

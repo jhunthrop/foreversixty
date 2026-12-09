@@ -335,7 +335,7 @@
           {:else if view.viewer === 'stranger'}
             <p class="text-[14px]" data-testid="guild-claim-not-member">
               {guildClaimCopy.notAMember}
-              <a class="text-nav" href={setupHrefFor(SETUP_NAV_ITEM.href, claimPath)}
+              <a class="text-strong" href={setupHrefFor(SETUP_NAV_ITEM.href, claimPath)}
                 >{SETUP_NAV_ITEM.label}</a
               >
             </p>

@@ -80,7 +80,7 @@
           </div>
           <div class="bg-line-soft relative mt-[14px] mb-[6px] h-2 rounded-[4px]" aria-hidden="true">
             <i
-              class="bg-accent absolute inset-y-0 left-0 rounded-[4px]"
+              class="bg-meter absolute inset-y-0 left-0 rounded-[4px]"
               style:width={`${progressPercent(view.boosts)}%`}
             ></i>
             {#each SUPPORT.levels as t (t.level)}

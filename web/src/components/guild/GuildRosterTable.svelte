@@ -364,7 +364,7 @@
 {#snippet entryInGame(entry: GuildRosterEntry)}
   {@const facts = entryFacts(entry, now)}
   <div
-    class={`text-nav min-w-0 basis-full pl-12 text-[12px] break-words max-xl:order-2 xl:shrink-0 xl:basis-[260px] xl:pl-0 ${facts.length === 0 ? 'hidden xl:block' : ''}`}
+    class={`text-strong min-w-0 basis-full pl-12 text-[12px] break-words max-xl:order-2 xl:shrink-0 xl:basis-[260px] xl:pl-0 ${facts.length === 0 ? 'hidden xl:block' : ''}`}
     data-testid="guild-roster-entry-ingame"
   >
     {#if facts.length > 0}
@@ -749,7 +749,7 @@
                         />
                         {#if entrySpecLine(entry) !== ''}
                           <span
-                            class="text-nav text-[12px] max-lg:break-words lg:truncate"
+                            class="text-strong text-[12px] max-lg:break-words lg:truncate"
                             title={entrySpecLine(entry)}
                             data-testid="guild-roster-entry-spec">{entrySpecLine(entry)}</span
                           >
@@ -761,7 +761,7 @@
                         <!-- A name only the addon saw carries the state word alone: the snapshot has no rank for
                  it, and saying "Member" would be a rank nobody gave it. -->
                         {#if entry.state !== 'no_account'}
-                          <span class="text-nav text-[12px]" data-testid="guild-roster-entry-rank"
+                          <span class="text-strong text-[12px]" data-testid="guild-roster-entry-rank"
                             >{entryRankWord(entry)}</span
                           >
                         {/if}
@@ -772,7 +772,7 @@
                             testid="guild-roster-entry-state">{stateWord(entry.state)}</Tag
                           >
                         {:else}
-                          <span class="text-nav text-[12px]" data-testid="guild-roster-entry-state"
+                          <span class="text-strong text-[12px]" data-testid="guild-roster-entry-state"
                             >{stateWord(entry.state)}</span
                           >
                         {/if}

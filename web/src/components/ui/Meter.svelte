@@ -1,6 +1,6 @@
 <!-- web/src/components/ui/Meter.svelte -->
-<!-- A bar: an 8 px --color-line-soft track and a fill in the cyan accent (round 5: the tier list's
-     relative bar), gold, kill or muted, for weights, tier bars, progression and readiness; `class` fills it in the
+<!-- A bar: an 8 px --color-line-soft track and a fill in the gilt --color-meter by default (data
+     marks never take the oxblood), gold, kill or muted, for weights, tier bars, progression and readiness; `class` fills it in the
      colour a ranked row passes (tiers spec 2026-11-06 §4.4, the Details! bar). `segments` draws that many
      equal cells with 2 px gaps (a role mix). Decorative by default: the figure beside it carries the
      number; pass `label` to make it a meter for assistive tech. -->
@@ -25,7 +25,7 @@
 
   const fraction = $derived(Math.min(1, Math.max(0, Number.isFinite(value) ? value : 0)));
   const FILL = {
-    accent: 'bg-accent',
+    accent: 'bg-meter',
     gold: 'bg-gold',
     kill: 'bg-kill',
     muted: 'bg-muted/50',

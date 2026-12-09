@@ -62,7 +62,7 @@ describe('button recipes', () => {
   it('a pressed toggle takes the selected accent edge, on every tone', () => {
     for (const recipe of ALL)
       expect(recipe).toContain(
-        'aria-pressed:border-selected-mark aria-pressed:ring-1 aria-pressed:ring-selected-mark',
+        'aria-pressed:border-gilt aria-pressed:ring-1 aria-pressed:ring-gilt',
       );
   });
 

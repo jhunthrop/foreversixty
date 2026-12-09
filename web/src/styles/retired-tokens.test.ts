@@ -81,6 +81,22 @@ function retiredPattern(): RegExp {
   return new RegExp(`(?<![\\w-])(?:${names.join('|')})`, 'g');
 }
 
+/** The Tailwind colour utilities that read a property through the theme (bg-x reads --color-x). */
+const COLOUR_UTILITIES = 'bg|text|border(?:-[trblxy])?|ring|outline|fill|stroke|from|via|to|decoration|divide|accent|caret|placeholder|shadow';
+
+/** A retired colour as a utility class (bg-accent, aria-pressed:ring-selected-mark, text-nav/60):
+ *  Tailwind emits nothing for a theme colour that no longer exists, so the element loses its paint
+ *  silently. An attribute or declaration (fill-rule=, fill-rule:) is not a utility. */
+function retiredUtilityPattern(): RegExp {
+  const colours = RETIRED_TOKENS.filter((name) => name.startsWith('--color-') && !name.endsWith('-')).map(
+    (name) => name.slice('--color-'.length),
+  );
+  return new RegExp(
+    `(?<![\\w-])(?:${COLOUR_UTILITIES})-(?:${colours.join('|')})(?:/[\\w.\\[\\]]+)?(?![\\w-]|\\s*[=:])`,
+    'g',
+  );
+}
+
 describe('retired tokens (book spec 2.5)', () => {
   it('no guarded file reads a retired token', () => {
     const pattern = retiredPattern();
@@ -90,6 +106,24 @@ describe('retired tokens (book spec 2.5)', () => {
       ),
     );
     expect(hits, 'use the spec 2.4 replacement token').toEqual([]);
+  });
+
+  it('no guarded file paints with a retired colour utility', () => {
+    const pattern = retiredUtilityPattern();
+    const hits = GUARDED_ROOTS.flatMap((root) => files(path.join(ROOT, root))).flatMap((file) =>
+      (code(readFileSync(file, 'utf8')).match(pattern) ?? []).map(
+        (utility) => `${path.relative(ROOT, file)}: ${utility}`,
+      ),
+    );
+    expect(hits, 'use the live token (bg-meter for a fill, bg-gilt or border-you-edge for a mark)').toEqual([]);
+  });
+
+  it('the utility pattern catches a retired colour and spares SVG fill-rule', () => {
+    const pattern = retiredUtilityPattern();
+    expect('class="h-2 bg-accent"'.match(pattern)).toEqual(['bg-accent']);
+    expect('aria-pressed:ring-selected-mark'.match(pattern)).toEqual(['ring-selected-mark']);
+    expect('<path fill-rule="evenodd" />'.match(pattern)).toBeNull();
+    expect('bg-meter text-strong'.match(pattern)).toBeNull();
   });
 
   it('the retired art files are deleted', () => {

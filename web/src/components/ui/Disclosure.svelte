@@ -39,7 +39,7 @@
 <details class={['ui-disclosure', link && 'ui-disclosure-link']} bind:open data-testid={testid}>
   <summary
     data-testid={summaryTestid}
-    class="text-nav focus-visible:outline-gold flex min-h-11 cursor-pointer list-none items-center gap-2 text-[14px] leading-5 font-semibold select-none focus-visible:outline-2 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden"
+    class="text-strong focus-visible:outline-gold flex min-h-11 cursor-pointer list-none items-center gap-2 text-[14px] leading-5 font-semibold select-none focus-visible:outline-2 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden"
   >
     {summary}{#if meta}<span class="text-small text-muted ml-1 font-normal">{meta}</span>{/if}{#if link}<span
         class="text-gold"

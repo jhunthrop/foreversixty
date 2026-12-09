@@ -92,10 +92,10 @@
         data-testid="guild-analytics-legend"
       >
         <span class="inline-flex items-center gap-2"
-          ><i class="bg-accent inline-block size-[10px] rounded-[2px]"></i>{SERIES.page}</span
+          ><i class="bg-meter inline-block size-[10px] rounded-[2px]"></i>{SERIES.page}</span
         >
         <span class="inline-flex items-center gap-2"
-          ><i class="bg-accent/35 inline-block size-[10px] rounded-[2px]"></i>{SERIES.card}</span
+          ><i class="bg-meter/35 inline-block size-[10px] rounded-[2px]"></i>{SERIES.card}</span
         >
       </div>
       <div class="relative">
@@ -134,9 +134,9 @@
                 onkeydown={(event) => moveFocus(event, i)}
                 data-testid="guild-analytics-bar"
               >
-                <span class="bg-accent/35 block rounded-t-[2px]" style:height="{bar.cardHeight * 100}%"
+                <span class="bg-meter/35 block rounded-t-[2px]" style:height="{bar.cardHeight * 100}%"
                 ></span>
-                <span class="bg-accent block" style:height="{bar.pageHeight * 100}%"></span>
+                <span class="bg-meter block" style:height="{bar.pageHeight * 100}%"></span>
               </button>
             </div>
           {/each}

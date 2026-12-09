@@ -12,9 +12,8 @@ const BASE =
   'transition-[background-color,border-color,color] duration-[120ms] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ' +
   'disabled:cursor-not-allowed aria-disabled:cursor-not-allowed ' +
-  // A pressed toggle (the current choice of a set) takes the selected state's accent edge, 2 px with
-  // its ring; keyboard focus stays the gold ring outside it.
-  'aria-pressed:border-selected-mark aria-pressed:ring-1 aria-pressed:ring-selected-mark';
+  // A pressed toggle (the current choice of a set) takes the gilt edge, 2 px with its ring; keyboard focus stays the gold ring outside it.
+  'aria-pressed:border-gilt aria-pressed:ring-1 aria-pressed:ring-gilt';
 
 // Hover applies only where a pointer can hover, so a tap never leaves a stuck hover look. Each
 // hover class is written out whole, `[@media(hover:hover)_and_(pointer:fine)]:hover:<utility>`:
