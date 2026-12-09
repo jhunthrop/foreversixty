@@ -12,6 +12,8 @@
 @import './typeahead.css';
 @import './crest.css';
 @import '../components/ui/select.css';
+/* The form set: the inset field, the switch track and every checkbox (dark ledger mock 03). */
+@import '../components/ui/field.css';
 @import '../components/ui/skeleton.css';
 @import '../components/ui/row.css';
 @import '../components/ui/socket.css';
@@ -74,20 +76,6 @@
     color: var(--color-strong);
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 2px;
-  }
-  /* Gilt checkboxes, site-wide (dark ledger: a selection is gold, oxblood marks only you and the
-     active nav ribbon): a disabled one is muted, and the focus ring is the page's gold ring.
-     Surfaces add no local accent-* of their own. */
-  input[type='checkbox'] {
-    accent-color: var(--color-gilt);
-    color-scheme: dark;
-  }
-  input[type='checkbox']:disabled {
-    accent-color: var(--color-muted);
-  }
-  input[type='checkbox']:focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }

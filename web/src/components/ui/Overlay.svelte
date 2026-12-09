@@ -17,7 +17,8 @@
     children,
     foot,
   }: {
-    kind?: 'tooltip' | 'sheet' | 'menu';
+    /** `dialog` is the ornate plate every modal draws (dark ledger mocks 04a, 04b). */
+    kind?: 'tooltip' | 'sheet' | 'menu' | 'dialog';
     role?: string;
     label?: string;
     testid?: string;

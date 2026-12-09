@@ -1,6 +1,6 @@
 <!-- web/src/components/ui/ConfirmDialog.svelte -->
-<!-- The one modal confirm (mock ws_prims `Dialog`; the account deletion dialog's geometry): a sheet
-     over a scrim, a 560 px box centred from 768, a full-width bottom sheet below. A title, one line
+<!-- The one modal confirm (dark ledger mock 04a): the ornate plate (Overlay kind="dialog") over the
+     dim scrim, a 620 px box centred from 768, a full-width bottom sheet below. A title, one line
      that says what the confirm does, any lines the caller adds (a balance, a problem), then Cancel
      and the confirm Button, which reads busy (spinner plus the busy word) while the call runs and
      is off while `disabled`. Focus goes to the title on open and stays inside (lib/ui/focus-trap);
@@ -14,6 +14,7 @@
   import { trapTab } from '../../lib/ui/focus-trap';
   import { REGION } from '../../lib/ui/regions';
   import Button from './Button.svelte';
+  import DialogHead from './DialogHead.svelte';
   import Overlay from './Overlay.svelte';
 
   let {
@@ -84,21 +85,20 @@
   data-testid={`${testid}-dialog`}
   {onkeydown}
 >
-  <Overlay kind="sheet" role="none" class="ui-confirm-box">
-    <div class="flex flex-col gap-1 px-5 pt-5 pb-4">
-      <h2
-        bind:this={heading}
+  <Overlay kind="dialog" role="none" class="ui-confirm-box">
+    <div class="ui-confirm-body">
+      <DialogHead
         id={titleId}
-        class="text-strong m-0 text-[20px] leading-6 font-bold outline-none"
-        tabindex="-1"
-        data-testid={titleId}
-      >
         {title}
-      </h2>
-      <p class="m-0 text-[15px] leading-[22px]">{line}</p>
+        bind:heading
+        closeLabel={cancelLabel}
+        closeDisabled={busy}
+        onclose={close}
+      />
+      <p class="m-0 pt-4 text-[15px] leading-[22px]">{line}</p>
       {#if children}{@render children()}{/if}
     </div>
-    <div class="ui-confirm-actions ui-overlay-rule-t">
+    <div class="ui-confirm-actions">
       <Button tone="secondary" onclick={close} disabled={busy} testid={`${testid}-cancel`}
         >{cancelLabel}</Button
       >
@@ -125,10 +125,17 @@
     flex-direction: column;
     outline: none;
   }
+  .ui-confirm-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 30px 28px 0;
+  }
   .ui-confirm-actions {
     display: flex;
+    justify-content: flex-end;
     gap: 12px;
-    padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+    padding: 22px 28px calc(28px + env(safe-area-inset-bottom));
   }
   @media (max-width: 767px) {
     .ui-confirm-actions > :global(*) {
@@ -141,16 +148,15 @@
       right: auto;
       bottom: auto;
       left: 50%;
-      width: 560px;
+      width: 620px;
       max-width: calc(100% - 48px);
       transform: translate(-50%, -50%);
     }
-    .ui-confirm > :global(.ui-confirm-box) {
-      border-bottom-width: 1px;
-      border-radius: var(--radius-plate);
+    .ui-confirm-body {
+      padding: 34px 40px 0;
     }
     .ui-confirm-actions {
-      padding-bottom: 16px;
+      padding: 22px 40px 32px;
     }
   }
 </style>

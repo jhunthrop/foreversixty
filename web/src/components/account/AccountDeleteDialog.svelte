@@ -1,6 +1,6 @@
 <!-- web/src/components/account/AccountDeleteDialog.svelte -->
-<!-- The account deletion confirm (DELETE /v1/me; mock ws_prims `Dialog`, web-account-delete): the
-     overlay sheet over a scrim, a 560 px box centred from 768, a full-width bottom sheet below. It
+<!-- The account deletion confirm (DELETE /v1/me; dark ledger mock 04a): the ornate plate over the
+     dim scrim, a 620 px box centred from 768, a full-width bottom sheet below. It
      says what is deleted and what is kept, then asks for the BattleTag (or "delete") typed out; the
      danger button stays off until what is typed matches, by the server's own rule. Focus goes to
      the title on open and stays inside; Escape, the scrim and Cancel close it (not while the call
@@ -14,6 +14,7 @@
   import { LINK } from '../../lib/ui/primitives';
   import { REGION } from '../../lib/ui/regions';
   import Button from '../ui/Button.svelte';
+  import DialogHead from '../ui/DialogHead.svelte';
   import Overlay from '../ui/Overlay.svelte';
 
   let {
@@ -97,21 +98,21 @@
   data-testid="account-delete-dialog"
   {onkeydown}
 >
-  <Overlay kind="sheet" role="none" class="account-delete-box">
+  <Overlay kind="dialog" role="none" class="account-delete-box">
     <form class="contents" onsubmit={submit} novalidate>
-      <div class="flex flex-col gap-1 px-5 pt-5 pb-1">
-        <h2
-          bind:this={heading}
+      <div class="account-delete-head">
+        <DialogHead
           id={ids.title}
-          class="text-strong m-0 text-[20px] leading-6 font-bold outline-none"
-          tabindex="-1"
-        >
-          {copy.title}
-        </h2>
-        <p class="m-0 text-[15px] leading-[22px]">{copy.intro}</p>
+          title={copy.title}
+          line={copy.intro}
+          bind:heading
+          closeLabel={copy.cancel}
+          closeDisabled={busy}
+          onclose={close}
+        />
       </div>
       <div class="account-delete-body">
-        <h3 class="account-delete-group text-wipe">{copy.deletedLabel}</h3>
+        <h3 class="account-delete-group">{copy.deletedLabel}</h3>
         <ul class="account-delete-list" data-testid="account-delete-deleted">
           {#each copy.deleted as line (line.text)}
             {@const parts = lineParts(line)}
@@ -121,14 +122,14 @@
             </li>
           {/each}
         </ul>
-        <h3 class="account-delete-group text-muted">{copy.keptLabel}</h3>
-        <ul class="account-delete-list" data-testid="account-delete-kept">
+        <h3 class="account-delete-group">{copy.keptLabel}</h3>
+        <ul class="account-delete-list text-muted" data-testid="account-delete-kept">
           {#each copy.kept as line (line.text)}
             <li>{line.text}</li>
           {/each}
         </ul>
         <div class="mt-5 flex flex-col gap-[6px]">
-          <label for={ids.field} class="text-[15px] leading-[22px]"
+          <label for={ids.field} class="text-[14px] leading-5 font-semibold"
             >{labelParts[0]}<b class="text-strong">{word}</b>{labelParts[1]}</label
           >
           <input
@@ -160,7 +161,8 @@
             {refusal}
           </p>{/if}
       </div>
-      <div class="account-delete-actions ui-overlay-rule-t">
+      <div class="account-delete-actions">
+        <Button onclick={close} disabled={busy} testid="account-delete-cancel">{copy.cancel}</Button>
         <Button
           type="submit"
           tone="danger"
@@ -169,7 +171,6 @@
           busyLabel={copy.busy}
           testid="account-delete-submit">{copy.confirm}</Button
         >
-        <Button onclick={close} disabled={busy} testid="account-delete-cancel">{copy.cancel}</Button>
       </div>
     </form>
   </Overlay>
@@ -193,6 +194,9 @@
     flex-direction: column;
     min-height: 0;
   }
+  .account-delete-head {
+    padding: 30px 28px 0;
+  }
   .account-delete-body {
     display: flex;
     flex: 1;
@@ -200,32 +204,47 @@
     min-height: 0;
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 8px 20px 20px;
+    padding: 2px 28px 4px;
   }
   .account-delete-group {
-    margin: 16px 0 6px;
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 700;
+    margin: 16px 0 8px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
     letter-spacing: 0;
+    color: var(--color-muted);
   }
+  /* Each line hangs off a small gilt lozenge (mock 04a). */
   .account-delete-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
     margin: 0;
-    padding-left: 20px;
-    list-style: disc;
+    padding: 0;
+    list-style: none;
     font-size: 15px;
     line-height: 22px;
   }
-  .account-delete-list li::marker {
-    color: var(--color-muted);
+  .account-delete-list li {
+    position: relative;
+    padding-left: 18px;
+  }
+  .account-delete-list li::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--color-gilt);
+    transform: rotate(45deg);
   }
   .account-delete-actions {
     display: flex;
+    justify-content: flex-end;
     gap: 12px;
-    padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+    padding: 22px 28px calc(28px + env(safe-area-inset-bottom));
   }
   @media (max-width: 767px) {
     .account-delete-actions > :global(*) {
@@ -240,17 +259,19 @@
       right: auto;
       bottom: auto;
       left: 50%;
-      width: 560px;
+      width: 620px;
       max-width: calc(100% - 48px);
       max-height: calc(100vh - 64px);
       transform: translate(-50%, -50%);
     }
-    .account-delete-dialog > :global(.account-delete-box) {
-      border-bottom-width: 1px;
-      border-radius: var(--radius-plate);
+    .account-delete-head {
+      padding: 34px 40px 0;
+    }
+    .account-delete-body {
+      padding: 2px 40px 4px;
     }
     .account-delete-actions {
-      padding-bottom: 16px;
+      padding: 22px 40px 32px;
     }
   }
 </style>

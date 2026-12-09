@@ -81,11 +81,10 @@ describe('PlanHead', () => {
 });
 
 describe('Button danger', () => {
-  it('draws the destructive confirm as an outline in wipe ink, never filled', () => {
+  it('draws the destructive confirm in blackened iron with an ember label, never the enamel', () => {
     const body = html(Button, { tone: 'danger', size: 'sm', children: raw('Leave guild') } as never);
-    expect(body).toContain('text-wipe');
-    expect(body).toContain('border-wipe/40');
-    expect(body).not.toMatch(/bg-wipe/);
+    expect(body).toContain('ui-iron');
+    expect(body).not.toMatch(/bg-wipe|ui-enamel/);
     expect(body).toContain('>Leave guild</button>');
   });
 });

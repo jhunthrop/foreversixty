@@ -7,7 +7,7 @@
   import SupportSeal from './SupportSeal.svelte';
 </script>
 
-<div class="flex items-start gap-4 py-2">
+<div class="flex items-center gap-4 py-2">
   <span class="shrink-0">
     <SupportSeal level={1} size={32} />
   </span>

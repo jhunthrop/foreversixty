@@ -45,6 +45,7 @@
   import LoadError from '../ui/LoadError.svelte';
   import Page from '../ui/Page.svelte';
   import Row from '../ui/Row.svelte';
+  import Plate from '../ui/Plate.svelte';
   import Section from '../ui/Section.svelte';
   import Skeleton from '../ui/Skeleton.svelte';
   import Tag from '../ui/Tag.svelte';
@@ -230,7 +231,11 @@
   <div data-testid="creators-loading"><Skeleton lines={6} rowHeight="h-6" minHeight="min-h-[320px]" /></div>
 {:else if phase === 'signed-out'}
   <div data-testid="creators-signed-out">
-    <SignInPrompt line={copy.signedOut} next="/admin/creators" testid="creators-signin" />
+    <div class="max-w-[600px]">
+      <Plate flush={false}>
+        <SignInPrompt line={copy.signedOut} next="/admin/creators" testid="creators-signin" />
+      </Plate>
+    </div>
   </div>
 {:else if phase === 'not-owner'}
   <p class="text-[15px]" data-testid="creators-not-owner">{copy.notOwner}</p>

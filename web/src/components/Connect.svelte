@@ -228,7 +228,7 @@
             <Button tone="primary" disabled={busy} onclick={onConnect} testid="connect-approve">
               {busy ? connectCopy.connecting : connectCopy.connect}
             </Button>
-            <Button disabled={busy} onclick={onCancel} testid="connect-deny">{connectCopy.cancel}</Button>
+            <Button tone="ghost" disabled={busy} onclick={onCancel} testid="connect-deny">{connectCopy.cancel}</Button>
           {:else if state === 'success'}
             <Button tone="primary" href="/setup" testid="connect-setup">{connectCopy.getSetUp}</Button>
             <Button href="/account" testid="connect-account">{connectCopy.yourAccount}</Button>

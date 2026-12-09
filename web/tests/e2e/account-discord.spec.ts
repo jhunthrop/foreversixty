@@ -155,7 +155,7 @@ test.describe('saved webhook', () => {
     );
     await page.getByTestId('discord-test').click();
     await expect(status(page)).toContainText(copy.testFailed('Missing Permissions'));
-    await expect(status(page).getByRole('alert')).toHaveClass(/text-wipe/);
+    await expect(status(page).getByRole('alert')).toHaveAttribute('data-tone', 'error');
     expect(seen.tests).toBe(1);
   });
 

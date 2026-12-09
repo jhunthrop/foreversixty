@@ -33,10 +33,11 @@ describe('Sheet', () => {
     expect(html).toContain('<span>Foot</span>');
   });
 
-  it('is a plain leather panel over the shared scrim (book spec 3.10)', () => {
+  it('is the ornate plate over the shared scrim (dark ledger mock 04b)', () => {
     const html = body(true);
     expect(html).toMatch(/class="ui-scrim"/);
-    expect(html).toMatch(/class="ui-sheet ui-surface[" ]/);
+    expect(html).toMatch(/class="ui-sheet ui-overlay[" ]/);
+    expect(html).toContain('data-kind="dialog"');
     expect(html).not.toContain('bg-raised');
   });
 

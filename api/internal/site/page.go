@@ -78,7 +78,8 @@ var buildPage = template.Must(template.New("build").Parse(`<!doctype html>
 const askSenderLine = "Ask whoever sent it for a fresh link."
 
 // The system Button's primary recipe at its md size and the flat link (web/src/lib/ui/button.ts
-// `button('primary', 'md')`, lib/ui/primitives.ts `LINK`): every utility a link can wear, so not
+// `button('primary', 'md')`: the dark ledger's oxblood enamel, ui/button.css `.ui-enamel`;
+// lib/ui/primitives.ts `LINK`): every utility a link can wear, so not
 // the disabled, busy and pressed states a button element takes. Tailwind utilities the site already
 // uses, so planner-island.css carries every one. page_test.go holds each token to those two files.
 const (
@@ -86,9 +87,7 @@ const (
 		"transition-[background-color,border-color,color] duration-[120ms] " +
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus " +
 		"disabled:cursor-not-allowed aria-disabled:cursor-not-allowed " +
-		"border-primary-edge text-primary-text bg-primary shadow-[inset_0_1px_0_rgb(255_255_255/.14),0_1px_2px_rgb(0_0_0/.5)] " +
-		"[@media(hover:hover)_and_(pointer:fine)]:hover:bg-primary-hover [@media(hover:hover)_and_(pointer:fine)]:hover:text-white " +
-		"active:bg-primary-pressed active:shadow-[inset_0_1px_2px_rgb(0_0_0/.5)] h-10"
+		"ui-enamel text-primary-text [@media(hover:hover)_and_(pointer:fine)]:hover:text-white h-10"
 	linkClass = "text-gold font-semibold hover:text-gold-hover active:text-gold-hover rounded-field " +
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
 )
