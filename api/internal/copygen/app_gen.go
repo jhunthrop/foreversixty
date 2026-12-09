@@ -4370,6 +4370,21 @@ const ShareAction = "Share"
 // RaidGroupDamage is raid.group.damage: Damage
 const RaidGroupDamage = "Damage"
 
+// RaidGroupMelee is raid.group.melee: Melee
+const RaidGroupMelee = "Melee"
+
+// RaidGroupRanged is raid.group.ranged: Ranged
+const RaidGroupRanged = "Ranged"
+
+// RaidCountdownToPull is raid.countdown.toPull: to the pull, {time}
+const RaidCountdownToPull = "to the pull, {time}"
+
+// RaidPingCount is raid.ping.count: Ping {n}
+const RaidPingCount = "Ping {n}"
+
+// RaidRoleShortBy is raid.role.shortBy: {n} short
+const RaidRoleShortBy = "{n} short"
+
 // HomeHeadLevel is home.head.level: Level {n} {who}
 const HomeHeadLevel = "Level {n} {who}"
 

@@ -5351,6 +5351,27 @@ enum Copy {
     /// Damage
     static var raidGroupDamage: String { text("raid.group.damage") }
 
+    /// Melee
+    static var raidGroupMelee: String { text("raid.group.melee") }
+
+    /// Ranged
+    static var raidGroupRanged: String { text("raid.group.ranged") }
+
+    /// to the pull, {time}
+    static func raidCountdownToPull(time: String) -> String {
+        format("raid.countdown.toPull", time)
+    }
+
+    /// Ping {n}
+    static func raidPingCount(n: Int) -> String {
+        format("raid.ping.count", n)
+    }
+
+    /// {n} short
+    static func raidRoleShortBy(n: Int) -> String {
+        format("raid.role.shortBy", n)
+    }
+
     /// Level {n} {who}
     static func homeHeadLevel(n: Int, who: String) -> String {
         format("home.head.level", n, who)

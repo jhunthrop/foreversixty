@@ -1609,6 +1609,11 @@
     <string name="share_report">%1$s · %2$s</string>
     <string name="share_action">Share</string>
     <string name="raid_group_damage">Damage</string>
+    <string name="raid_group_melee">Melee</string>
+    <string name="raid_group_ranged">Ranged</string>
+    <string name="raid_countdown_toPull">to the pull, %1$s</string>
+    <string name="raid_ping_count" tools:ignore="PluralsCandidate">Ping %1$d</string>
+    <string name="raid_role_shortBy" tools:ignore="PluralsCandidate">%1$d short</string>
     <string name="home_head_level">Level %1$d %2$s</string>
     <string name="home_head_toBand" tools:ignore="PluralsCandidate">%1$d levels to the %2$d list</string>
     <string name="home_head_toBandOne" tools:ignore="PluralsCandidate">1 level to the %1$d list</string>

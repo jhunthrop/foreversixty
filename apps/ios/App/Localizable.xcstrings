@@ -12041,6 +12041,18 @@
         }
       }
     },
+    "raid.countdown.toPull": {
+      "comment": "Arguments: 1 time (string)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to the pull, %1$@"
+          }
+        }
+      }
+    },
     "raid.countNoSize": {
       "comment": "Arguments: 1 n (int)",
       "extractionState": "manual",
@@ -12164,6 +12176,17 @@
         }
       }
     },
+    "raid.group.melee": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melee"
+          }
+        }
+      }
+    },
     "raid.group.notSigned": {
       "extractionState": "manual",
       "localizations": {
@@ -12171,6 +12194,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not signed up"
+          }
+        }
+      }
+    },
+    "raid.group.ranged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranged"
           }
         }
       }
@@ -13030,6 +13064,18 @@
         }
       }
     },
+    "raid.ping.count": {
+      "comment": "Arguments: 1 n (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ping %1$lld"
+          }
+        }
+      }
+    },
     "raid.pull": {
       "comment": "Arguments: 1 clock (string)",
       "extractionState": "manual",
@@ -13240,6 +13286,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Healer"
+          }
+        }
+      }
+    },
+    "raid.role.shortBy": {
+      "comment": "Arguments: 1 n (int)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld short"
           }
         }
       }
