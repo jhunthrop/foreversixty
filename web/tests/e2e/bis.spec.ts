@@ -196,7 +196,7 @@ test.describe('the well and the frame at 1440', () => {
     const rows = alternatives.locator('li');
     expect(await rows.count()).toBeGreaterThan(0);
     expect(await rows.count()).toBeLessThanOrEqual(3);
-    await expect(rows.first()).toContainText(/(−\d+\.\d|0\.0) DPS$/);
+    await expect(rows.first()).toContainText(/(−\d+\.\d DPS|Same)$/);
   });
 
   test('hover and keyboard swap the readout', async ({ page }) => {

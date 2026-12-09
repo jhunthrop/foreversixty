@@ -58,14 +58,14 @@ describe('readoutAlternatives', () => {
     },
   };
 
-  it('returns at most three, the closest to the pick first, with their source', () => {
+  it('returns at most three, the closest to the pick first, with their whole source line', () => {
     const alts = readoutAlternatives(head, items, 'DPS');
     expect(alts.map((alt) => alt.name)).toEqual([
       "Lieutenant Commander's Plate Helm",
       'Fury Visor',
       'Helm of Valor',
     ]);
-    expect(alts[0]).toMatchObject({ dpsGain: '−5.2 DPS', source: 'Vendor: Outfitter Eric, Stormwind' });
+    expect(alts[0]).toMatchObject({ dpsGain: '−5.2 DPS', source: 'Vendor: Outfitter Eric, Stormwind · PvP rank 10' });
     expect(alts[2]?.source).toBeUndefined();
   });
 
@@ -77,7 +77,8 @@ describe('readoutAlternatives', () => {
 describe('deltaText', () => {
   it('signs a figure and keeps the unit', () => {
     expect(deltaText(0.44, 'HPS')).toBe('+0.4 HPS');
-    expect(deltaText(0, 'DPS')).toBe('0.0 DPS');
+    expect(deltaText(0, 'DPS')).toBe('Same');
+    expect(deltaText(-0.04, 'DPS')).toBe('Same');
   });
 });
 

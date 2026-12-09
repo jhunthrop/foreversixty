@@ -46,6 +46,8 @@ export const bisCopy = {
   /** The title bar's meta: "20 to 29", "Pre-raid 60". The faction is the control band's. */
   /** The well's runners-up under the slot's tooltip (book spec 4.3). */
   alternativesTitle: 'Alternatives',
+  /** A slot whose every runner-up ties the pick: "Ties with Ancient Bone Bow". */
+  tiesWith: 'Ties with',
   noDataYet: 'No leveling BiS list yet for this spec.',
   noDataYetBody:
     'The simulator has not ranked this spec’s gear across the level ranges yet. Check back once the nightly ranking run covers it.',

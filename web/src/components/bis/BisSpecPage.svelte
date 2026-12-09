@@ -424,36 +424,42 @@
       <small class="bis-who-as">{bisCopy.asLastLoggedOut}</small>
     </p>
   {/if}
-  {#if tip}
-    <div class="bis-tip" data-form={form} data-picked={selected !== null ? '' : undefined}>
-      <ItemTooltip model={tip} build={data.build} floating={false}>
-        {#snippet tail()}<BisSlotLines {cell} />{/snippet}
-      </ItemTooltip>
-    </div>
-  {/if}
-  {#if form === 'frame' && cell?.item}{@render alternatives(cell)}{/if}
-  {#if character === undefined}{@render simLink()}{/if}
+  {@const alts = form === 'frame' && cell?.item ? alternativesFor(cell) : []}
+  <div class="bis-well">
+    {#if tip}
+      <div class="bis-tip" data-form={form} data-picked={selected !== null ? '' : undefined}>
+        <ItemTooltip model={tip} build={data.build} floating={false}>
+          {#snippet tail()}<BisSlotLines {cell} />{/snippet}
+        </ItemTooltip>
+      </div>
+    {/if}
+    {#if alts.length > 0}{@render alternatives(alts)}{/if}
+  </div>
+  {#if character === undefined && alts.length === 0}{@render simLink()}{/if}
 {/snippet}
 
-{#snippet alternatives(cell: DollCell)}
-  {@const alts = alternativesFor(cell)}
-  {#if alts.length > 0}
-    <section class="bis-alts" aria-label={bisCopy.alternativesTitle} data-testid="bis-alternatives">
+<!-- The well's runners-up: one line each at the tooltip's width; the rows the well has no room
+     for drop whole (the list wraps them into a clipped column), never over the slots. -->
+{#snippet alternatives(alts: Alternative[])}
+  <section class="bis-alts" aria-label={bisCopy.alternativesTitle} data-testid="bis-alternatives">
+    <div class="bis-alts-head">
       <h3 class="bis-alts-title">{bisCopy.alternativesTitle}</h3>
-      <ul>
-        {#each alts as alt (alt.id)}
-          <li class="bis-alt" data-bis-item={alt.id}>
-            <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={24} />
-            <span class="bis-alt-text">
-              <ItemName id={alt.id} name={alt.name} quality={alt.quality} />
-              {#if alt.source}<small>{alt.source}</small>{/if}
-            </span>
-            {#if alt.dpsGain}<b class="bis-alt-gain">{alt.dpsGain}</b>{/if}
-          </li>
-        {/each}
-      </ul>
-    </section>
-  {/if}
+      {#if character === undefined}{@render simLink()}{/if}
+    </div>
+    <ul class="bis-alts-list">
+      {#each alts as alt (alt.id)}
+        <li class="bis-alt" data-bis-item={alt.id} title={alt.source}>
+          <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={18} />
+          <span class="bis-alt-text">
+            <ItemName id={alt.id} name={alt.name} quality={alt.quality} />{#if alt.source}<small
+                >{alt.source}</small
+              >{/if}
+          </span>
+          {#if alt.dpsGain}<b class="bis-alt-gain">{alt.dpsGain}</b>{/if}
+        </li>
+      {/each}
+    </ul>
+  </section>
 {/snippet}
 
 <div
@@ -606,40 +612,73 @@
   .bis-after {
     margin-top: 12px;
   }
-  /* The well's Alternatives (book spec 4.3): up to three runners-up under the tooltip, on the
-     client's dark tooltip ground so the quality colours read as they do in game. */
+  /* The well (book spec 4.3): the tooltip, then its Alternatives at the tooltip's own width. The
+     tooltip keeps its height; the Alternatives give way when the centre runs out of room. */
+  .bis-well {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 0;
+  }
+  .bis-well > .bis-tip {
+    flex: none;
+  }
+  /* The client's dark tooltip ground, so the quality colours read as they do in game. */
   .bis-alts {
-    width: min(100%, 320px);
-    padding: 8px 10px 6px;
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    width: 0;
+    min-width: 100%;
+    min-height: 52px;
+    padding: 6px 10px;
     border: 1px solid var(--color-tooltip-edge);
     border-radius: var(--radius-icon);
     background: var(--color-tooltip);
   }
+  .bis-alts-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 2px;
+  }
   .bis-alts-title {
-    margin: 0 0 4px;
+    margin: 0;
     color: var(--color-muted);
     font: 600 12px/16px var(--font-body);
   }
-  .bis-alt {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    gap: 8px;
-    align-items: center;
-    min-height: 32px;
-    font-size: 13px;
+  .bis-alts-head .bis-sim-link {
+    font-size: 12px;
     line-height: 16px;
   }
-  .bis-alt-text {
+  .bis-alts-list {
     display: flex;
     flex-direction: column;
-    min-width: 0;
-  }
-  .bis-alt-text small {
+    flex-wrap: wrap;
+    min-height: 0;
     overflow: hidden;
-    color: var(--color-muted);
-    font-size: 12px;
+  }
+  .bis-alt {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    height: 24px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .bis-alt-text {
+    overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .bis-alt-text small {
+    margin-left: 6px;
+    color: var(--color-muted);
+    font-size: 12px;
   }
   .bis-alt-gain {
     color: var(--color-muted);

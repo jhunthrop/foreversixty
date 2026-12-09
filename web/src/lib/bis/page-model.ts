@@ -26,6 +26,7 @@ import { raceMargin, type RaceSweep } from './readout';
 import { stackPanel, type StackPanel } from './stack-view';
 import { dungeonsOnlyLine } from './sources-view';
 import { expertiseIsGained } from './expertise-cap';
+import { bandHasNumbers } from './style-model';
 import type {
   BisAlternative,
   BisBand,
@@ -278,6 +279,7 @@ function rowModel(
   faction: Faction,
   deps: PageModelDeps,
   mainHand: BisSlot | undefined,
+  priced: boolean,
 ): BisRowModel {
   const sources: Record<number, BisSourceInfo> = {};
   const base = { slot: row.slot, label: row.slotLabel, alts: [] as BisCandidate[], sources };
@@ -316,7 +318,9 @@ function rowModel(
   return {
     ...base,
     id: raw.item_id,
-    alts: (raw.alternatives ?? []).map((alt) => ({ id: alt.item_id, delta: alt.dps_delta })),
+    alts: (raw.alternatives ?? [])
+      .filter((alt) => !priced || alt.dps_delta !== 0)
+      .map((alt) => ({ id: alt.item_id, delta: alt.dps_delta })),
     ...(raw.ranking
       ? { ranking: raw.ranking.map((entry) => ({ id: entry.item_id, delta: entry.dps_delta })) }
       : {}),
@@ -402,7 +406,10 @@ export function bandModelFor(info: BandInfo, raw: BisBand, deps: PageModelDeps):
   const faction = raw.faction as Faction;
   const bySlot = new Map(raw.slots.map((slot) => [slot.slot, slot]));
   const mainHand = bySlot.get('main_hand');
-  const rows = info.rows.map((row) => rowModel(row, bySlot.get(row.slot), faction, deps, mainHand));
+  // A priced band's runner-up at exactly 0 was never simmed against the pick (a two-hander beside a
+  // dual-wield pick, a cloth piece for a warrior): no sim lands on 0.000, so it is not a tie.
+  const priced = bandHasNumbers(raw);
+  const rows = info.rows.map((row) => rowModel(row, bySlot.get(row.slot), faction, deps, mainHand, priced));
   const twoHander =
     mainHand !== undefined && typeof mainHand.item_id === 'number' && isTwoHand(mainHand, deps.details);
   return {
@@ -424,7 +431,8 @@ export function bandModelFor(info: BandInfo, raw: BisBand, deps: PageModelDeps):
       stack: stackPanel({
         rows: info.scaleRows,
         hit: raw.hit_to_cap,
-        hasteFactor: info.hasteFactor,
+        // Haste per 1% only where an item of the band carries haste: otherwise no gear raises it.
+        hasteFactor: raw.haste_on_items === false ? undefined : info.hasteFactor,
         ...(raw.expertise_to_cap && expertiseIsGained(raw.expertise_to_cap)
           ? { expertiseToCap: raw.expertise_to_cap.dodge, expertiseParry: raw.expertise_to_cap.parry }
           : {}),

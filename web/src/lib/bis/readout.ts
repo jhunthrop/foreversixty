@@ -6,6 +6,8 @@
 // race sweep. Pure: the page passes the band model, the item dictionary and the controls.
 import { oneDecimal } from '../format/number';
 import { upperFirst } from '../text';
+import { gearCopy } from '../gear/copy';
+import { isTie } from './doll-view';
 import type { BisCandidate, BisItem, BisRowModel, GainUnit } from './page-model';
 
 /** The well lists this many alternatives at most. */
@@ -48,8 +50,10 @@ export interface Alternative {
   source?: string;
 }
 
-/** A delta against the pick, signed, one decimal, with its unit: "−5.2 DPS", "+0.4 DPS", "0.0 DPS". */
+/** A delta against the pick, signed, one decimal, with its unit: "−5.2 DPS", "+0.4 DPS"; a tie
+ *  inside the sim's noise reads "Same", as the doll's gain line says it. */
 export function deltaText(delta: number, unit: GainUnit): string {
+  if (isTie(delta)) return gearCopy.paperdoll.same;
   const sign = delta < 0 ? MINUS : delta > 0 ? '+' : '';
   return `${sign}${oneDecimal(Math.abs(delta))} ${unit}`;
 }
@@ -73,7 +77,7 @@ export function readoutAlternatives(
         quality: item?.quality ?? 1,
         ...(item?.icon === undefined ? {} : { icon: item.icon }),
         ...(row.unpriced ? {} : { dpsGain: deltaText(alt.delta, unit) }),
-        ...(line ? { source: line.split(SEP)[0] } : {}),
+        ...(line ? { source: line } : {}),
       };
     });
 }

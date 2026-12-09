@@ -149,7 +149,9 @@ function levelFlag(required: number | undefined, character: DollCharacter | unde
 
 /**
  * Signed out: the pick's lead over its best runner-up, with the runner-up named under it (§5.10
- * items 1 and 5, option C). A tied runner-up names the nearest alternative that does not tie.
+ * items 1 and 5, option C). A tied runner-up names the nearest alternative that does not tie, or
+ * the tie itself. Always the pick against the other item, so the sign reads the way the well's
+ * Alternatives read theirs from the other side ("+0.8 DPS vs X" beside X's "−0.8 DPS").
  */
 function leadGain(row: BisRowModel, deps: DollViewDeps): GainFigure | undefined {
   // No figure, no word in its place: an unpriced row says nothing there (build review r2).
@@ -172,10 +174,14 @@ function leadGain(row: BisRowModel, deps: DollViewDeps): GainFigure | undefined 
       undefined,
     );
   if (different === undefined)
-    return { value: DOLL.same, basis: { prefix: 'No close alternative' }, tone: 'muted' };
+    return {
+      value: DOLL.same,
+      basis: { prefix: bisCopy.tiesWith, item: itemRef(next.id, deps) },
+      tone: 'muted',
+    };
   return {
     value: DOLL.same,
-    basis: { prefix: `${signedFigure(different.delta)} ${unit} vs`, item: itemRef(different.id, deps) },
+    basis: { prefix: `${signedFigure(-different.delta)} ${unit} vs`, item: itemRef(different.id, deps) },
     tone: 'muted',
   };
 }
