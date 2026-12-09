@@ -1795,7 +1795,7 @@ _PD_SLOTS = ['head', 'neck', 'shoulder', 'back', 'chest', 'shirt', 'tabard', 'wr
              'hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2',
              'main_hand', 'off_hand', 'ranged']
 _PD_LIST = [s for s in _PD_SLOTS if s not in ('shirt', 'tabard')]
-_PD_SEAL = _data_uri(_WEB / 'public/art/seal-disc-128.webp')
+_PD_SEAL = _data_uri(_WEB / 'public/art/book/seal-256.webp')  # web/src/lib/ui/seal.ts SEAL.painted256, paperdoll-frame.ts's fallback
 
 PRIM_CSS += '''
 .pdf{container-type:inline-size;width:100%}.pdf-frame,.pdf-list{display:none}
