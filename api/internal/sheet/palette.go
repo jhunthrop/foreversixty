@@ -7,19 +7,19 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/brand"
 )
 
-// The sheet's and the tiles' inks, every one a site token (brand.Color*, generated from
-// design/tokens/tokens.json): the round-5 web values.
+// The sheet's and the tiles' inks, every one a token (brand.Color*, generated from
+// design/tokens/tokens.json): the dark ledger's inks on the chrome and the plate.
 var (
-	colorText      = opaque(brand.ColorBaseText)         // words on the band and the card
-	colorMuted     = opaque(brand.ColorForeverMutedCard) // the card's muted ink
-	colorGold      = opaque(brand.ColorBaseGold)         // a status the player acts on
-	colorGain      = opaque(brand.ColorForeverGain)      // a modelled gain
-	colorCream     = opaque(brand.ColorForeverCream)     // titles without a class
-	colorFooter    = opaque(brand.ColorForeverCream2)    // the line on the ground under the card
+	colorText      = opaque(brand.ColorLedgerInk1)      // words on the band and the plate
+	colorMuted     = opaque(brand.ColorLedgerInk2)      // the plate's muted ink
+	colorGold      = opaque(brand.ColorLedgerMetalGilt) // a status the player acts on
+	colorGain      = opaque(brand.ColorForeverGain)     // a modelled gain
+	colorCream     = opaque(brand.ColorLedgerInk1)      // titles without a class
+	colorFooter    = opaque(brand.ColorLedgerInk3)      // the line on the canvas under the plate
 	colorAlliance  = opaque(brand.ColorFactionAlliance)
 	colorHorde     = opaque(brand.ColorFactionHorde)
-	colorEmptyFill = opaque(brand.ColorBaseBg)   // the empty socket's fill
-	colorEmptyRing = opaque(brand.ColorBaseLine) // the empty and unknown ring
+	colorEmptyFill = opaque(brand.ColorLedgerSurfaceInset) // the empty socket's well
+	colorEmptyRing = opaque(brand.ColorLedgerLineInset)    // the empty and unknown ring
 	colorBlack     = color.RGBA{A: 0xff}
 )
 

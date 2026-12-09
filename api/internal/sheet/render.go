@@ -6,14 +6,15 @@ import (
 	"image/color"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/jhunthrop/foreversixty/api/internal/brand"
 )
 
 // The geometry in logical px (round 5, design/specs/2026-11-09-directions.md); the PNG is drawn
-// at scale 2. The sheet is the site's character page in small: the blue title band across the
-// top, then the brown ground with the gear on one card, the card's frame and corners marking it
-// as the sheet's one lead panel, and the footer line on the ground under it.
+// at scale 2. The sheet is the site's character page in small, in the dark ledger: the leather
+// title band with its torn foot across the top, then the canvas with the gear on one ornate plate
+// (the pewter rim, gilt rules and gilt corners), and the footer line on the canvas under it.
 const (
 	scale = 2
 
@@ -27,9 +28,10 @@ const (
 	// Discord shows the sheet about 550 px wide on desktop and 350 px on a phone, so the type
 	// is set large against the canvas: a 18 px meta line is about 15 px on desktop.
 	bandH   = 80 // the title band
-	edge    = 10 // the ground around the card
+	edge    = 10 // the canvas around the plate
+	tearGap = 6  // the tear's ragged foot reaches about 6 px under the band
 	inset   = 26 // the card's padding: the corner ornaments sit in it
-	cardTop = bandH + edge
+	cardTop = bandH + edge + tearGap
 	cornerW = 44 // the ornaments at the site's small size
 
 	pad    = edge + inset // the slots' left edge
@@ -125,17 +127,29 @@ func (r *renderer) draw(s Sheet) (*image.RGBA, error) {
 	return r.img, nil
 }
 
-// surface is the ground, the band and the card.
+// surface is the canvas, the chrome band with its torn foot, and the ornate plate: the same for
+// every sheet, so painted once and copied.
 func (r *renderer) surface(Sheet) error {
-	if err := brand.Ground(r.img, r.img.Bounds()); err != nil {
+	bg, err := surfaceImage()
+	if err != nil {
 		return err
 	}
-	if err := brand.Band(r.img, image.Rect(0, 0, Width, int(d(bandH)))); err != nil {
-		return err
+	copy(r.img.Pix, bg.Pix)
+	return nil
+}
+
+var surfaceImage = sync.OnceValues(func() (*image.RGBA, error) {
+	img := image.NewRGBA(image.Rect(0, 0, Width, Height))
+	brand.Canvas(img, img.Bounds())
+	if err := brand.Chrome(img, image.Rect(0, 0, Width, int(d(bandH))), scale); err != nil {
+		return nil, err
 	}
 	card := image.Rect(int(d(edge)), int(d(cardTop)), int(d(sheetW-edge)), int(d(cardBottom)))
-	return brand.Panel(r.img, card, scale, brand.PanelStyle{Ornate: true, CornerSide: cornerW})
-}
+	if err := brand.Plate(img, card, scale, cornerW); err != nil {
+		return nil, err
+	}
+	return img, nil
+})
 
 // header is the band's words: the class crest, the title over the kicker, and the site's seal and
 // name at the right.
@@ -188,8 +202,8 @@ func (r *renderer) mark() error {
 	}
 	textRight := d(right - bandSeal - 10)
 	y := (bandH - styleBrand.lineHeight - styleMark.lineHeight) / 2
-	name.draw(r.img, colorFooter, textRight-name.width(CopyBrand), d(y), CopyBrand)
-	url.draw(r.img, colorText, textRight-url.width(CopyMark), d(y+styleBrand.lineHeight), CopyMark)
+	name.draw(r.img, colorText, textRight-name.width(CopyBrand), d(y), CopyBrand)
+	url.draw(r.img, colorMuted, textRight-url.width(CopyMark), d(y+styleBrand.lineHeight), CopyMark)
 	return nil
 }
 
