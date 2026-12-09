@@ -85,13 +85,6 @@ describe('PaperdollFrame', () => {
     expect(doll({ crest: { cls: 'warrior' }, avatar: 'https://example.test/a.jpg' })).toContain('https://example.test/a.jpg');
   });
 
-  it('hands its sockets to the page tooltip host with hoverTips', () => {
-    const centre = createRawSnippet(() => ({ render: () => '<p>centre</p>' }));
-    const body = doll({ centre, hoverTips: true, listCentre: false });
-    expect(body).not.toContain('data-inline-tip');
-    expect(body).toContain('<p>centre</p>');
-  });
-
   it('stands the character render in the centre only when given', () => {
     expect(doll()).not.toContain('pdf-model');
     const body = doll({ render: '/fixtures/render-placeholder.png' });

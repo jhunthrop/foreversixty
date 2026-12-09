@@ -18,12 +18,13 @@
   import Crest from '../ui/Crest.svelte';
   import Plate from '../ui/Plate.svelte';
   import BisSources from './BisSources.svelte';
-  import BisStack from './BisStack.svelte';
   import BisSlotLines from './BisSlotLines.svelte';
   import BisSide from './BisSide.svelte';
   import BisItinerary from './BisItinerary.svelte';
   import ItemIcon from '../ui/ItemIcon.svelte';
   import ItemName from '../ui/ItemName.svelte';
+  import ItemTooltip from '../ItemTooltip.svelte';
+  import type { ItemTooltipModel } from '../../lib/items/tooltip';
   import {
     defaultReadoutSlot,
     dollTitle,
@@ -34,7 +35,7 @@
   } from '../../lib/bis/readout';
   import { bandSlug } from '../../lib/bis/band-path';
   import { presetLabel } from '../../lib/bis/page-context';
-  import { addTooltipModels, readBisPageData } from '../../lib/bis/page-registry';
+  import { addTooltipModels, readBisPageData, readTooltipModels } from '../../lib/bis/page-registry';
   import { bandModelKey } from '../../lib/bis/model-key';
   import type { BisFullData } from '../../lib/bis/page-model';
   import {
@@ -133,6 +134,8 @@
   } = $props();
 
   const inline = readBisPageData(spec);
+  const inlineTooltips = readTooltipModels(spec);
+  let lateTooltips = $state.raw<ReadonlyMap<number, ItemTooltipModel>>(new Map());
   let data = $state.raw(inline);
   const context = $derived(bisContext(data, raceOptions, pathBand, pathPreRaid));
   const firstBand = (): number => data.bands[0] ?? pathBand;
@@ -155,7 +158,7 @@
     const response = await fetch(dataHref);
     if (!response.ok) throw new Error(`${dataHref} answered ${response.status}`);
     const { tooltips: more, ...full } = (await response.json()) as BisFullData;
-    addTooltipModels(more);
+    lateTooltips = new Map(addTooltipModels(more));
     data = full;
   }
 
@@ -270,7 +273,6 @@
   const dollName = $derived(`${raceName(state.race)} ${fullName}`);
   /** The head's fact line: the band's controls word for word, then when the sims ran. */
   const headMeta = $derived([doll.meta, model.answer.simmed].join(' · '));
-  const weightsHref = $derived(simWeightsHref(model.answer.simHref));
   const preRaidAction = $derived.by(() => {
     if (!preRaidToggle) return undefined;
     const target = {
@@ -439,18 +441,27 @@
     >{/if}
 {/snippet}
 
-<!-- The frame's centre (mock 06-paperdoll): the signed-in character, then the scale factors with
-     what 1.00 is worth, the caps, and the sim's links. A slot's tooltip floats beside its socket
-     (the page's tooltip host); its runners-up are the readout under the frame. -->
-{#snippet centre()}
-  {#if character?.render}
+<!-- The frame's centre (owner ruling 2026-11-11): the signed-in character, then the selected
+     slot's client tooltip, game-dark under the frame's gilt rule, ending in what the pick is worth;
+     its runners-up are the readout under the frame. -->
+{#snippet centre(cell: DollCell | undefined, form: 'frame' | 'list')}
+  {@const shown = cell?.item ?? cell?.coveredBy}
+  {@const tip = shown ? (inlineTooltips.get(shown.id) ?? lateTooltips.get(shown.id)) : undefined}
+  {#if form === 'frame' && character?.render}
     <p class="bis-who" style:--c={crestColor} data-testid="bis-who">
       <b>{character.name}</b>
       <small>{bisCopy.whoLine(character.level, character.raceClass)}</small>
       <small class="bis-who-as">{bisCopy.asLastLoggedOut}</small>
     </p>
   {/if}
-  {#if cells.every((each) => each.item === null)}
+  {#if form === 'frame'}<span class="bis-rule" aria-hidden="true"></span>{/if}
+  {#if tip}
+    <div class="bis-tip" data-form={form} data-picked={selected !== null ? '' : undefined}>
+      <ItemTooltip model={tip} build={data.build} floating={false}>
+        {#snippet tail()}<BisSlotLines {cell} />{/snippet}
+      </ItemTooltip>
+    </div>
+  {:else if form === 'frame' && cells.every((each) => each.item === null)}
     <p class="bis-well-empty" data-testid="bis-well-empty">
       {bisCopy.sourcesEmpty}
       <button type="button" class="bis-sim-link" onclick={() => onSources(SOURCE_FILTER_KINDS)}
@@ -458,14 +469,7 @@
       >
     </p>
   {/if}
-  <span class="bis-rule" aria-hidden="true"></span>
-  <BisStack stack={model.weights.stack} {statOrder} hitTitle={model.weights.hitCap?.title} />
-  <span class="bis-centre-links">
-    {#if character === undefined}{@render simLink()}{/if}
-    {#if weightsHref}<a class="bis-sim-link" href={weightsHref} data-testid="bis-weights-sim-link"
-        >{bisCopy.allWeightsLink} ›</a
-      >{/if}
-  </span>
+  {#if character === undefined}{@render simLink()}{/if}
 {/snippet}
 
 <!-- The readout under the frame (mock 06-paperdoll): the shown slot and its pick on the band, then
@@ -480,23 +484,22 @@
           {#if item}<ItemName id={item.id} name={item.name} quality={item.quality} />{/if}
           {#if cell.source}<span class="bis-readout-source">{cell.source}</span>{/if}
         </h2>
-        {#if alts.length > 0}<span class="bis-readout-lead">{bisCopy.alternativesLead(model.unit)}</span>{/if}
+        <span class="bis-readout-lead">{bisCopy.alternativesLead(model.unit)}</span>
       </div>
-      <div class="bis-readout-lines"><BisSlotLines {cell} /></div>
-      {#if alts.length > 0}<ul class="bis-alts-list">
-          {#each alts as alt (alt.id)}
-            <li class="bis-alt">
-              <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={36} />
-              <span class="bis-alt-text">
-                <ItemName id={alt.id} name={alt.name} quality={alt.quality} />
-                {#if alt.source}<small>{alt.source}</small>{/if}
-              </span>
-              {#if alt.dpsGain}<b class="bis-alt-gain" class:bis-alt-loss={alt.dpsGain.startsWith(LOSS_SIGN)}
-                  >{alt.dpsGain}</b
-                >{/if}
-            </li>
-          {/each}
-        </ul>{/if}
+      <ul class="bis-alts-list">
+        {#each alts as alt (alt.id)}
+          <li class="bis-alt">
+            <ItemIcon icon={alt.icon} quality={alt.quality} build={data.build} size={36} />
+            <span class="bis-alt-text">
+              <ItemName id={alt.id} name={alt.name} quality={alt.quality} />
+              {#if alt.source}<small>{alt.source}</small>{/if}
+            </span>
+            {#if alt.dpsGain}<b class="bis-alt-gain" class:bis-alt-loss={alt.dpsGain.startsWith(LOSS_SIGN)}
+                >{alt.dpsGain}</b
+              >{/if}
+          </li>
+        {/each}
+      </ul>
     </Plate>
   </section>
 {/snippet}
@@ -564,13 +567,11 @@
           selected={shownSlot}
           onselect={(slot) => (selected = slot)}
           {centre}
-          listCentre={false}
-          hoverTips
           label={`${fullName} best in slot, ${model.label}`}
           testid="bis-doll"
         />
       </div>
-      {#if shownCell?.item || shownCell?.coveredBy}{@render readout(shownCell, shownAlts)}{/if}
+      {#if shownCell?.item && shownAlts.length > 0}{@render readout(shownCell, shownAlts)}{/if}
       {#if (marked || styleMissing) && shownStyle !== undefined}
         <div class="bis-after">
           <Plate flush={false}>
@@ -596,7 +597,14 @@
         </div>
       {/if}
       <div class="bis-side-wrap">
-        <BisSide {model} {cells} build={data.build} whereAction={preRaidAction} />
+        <BisSide
+          {model}
+          {cells}
+          build={data.build}
+          weightsHref={simWeightsHref(model.answer.simHref)}
+          whereAction={preRaidAction}
+          {statOrder}
+        />
       </div>
       <div class="bis-route">
         <BisItinerary {stops} build={data.build} label={`${fullName}, where to go`} />
@@ -636,11 +644,18 @@
     height: 1px;
     background: var(--rule-gilt);
   }
-  .bis-centre-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 16px;
+  /* The tooltip keeps the client's dark ground; the gilt hairline seats it in the frame. */
+  .bis-tip[data-form='frame'] {
+    max-width: 100%;
+    text-align: left;
+    outline: 1px solid var(--rule-gilt);
+    outline-offset: 3px;
+  }
+  /* The phone list shows a slot's tooltip once the player taps it, never one left open by default. */
+  @media (max-width: 767px) {
+    .bis-tip[data-form='list']:not([data-picked]) {
+      display: none;
+    }
   }
   /* The source filter emptied every slot: say so, with the press that turns every source back on. */
   .bis-well-empty {
@@ -686,18 +701,6 @@
   .bis-readout-lead {
     font-weight: 400;
     color: var(--color-muted);
-  }
-  /* What the pick is worth, its enchant, a re-pick or a covered off hand, above its runners-up. */
-  .bis-readout-lines {
-    padding: 10px 24px 10px 16px;
-    font-size: 14px;
-    line-height: 20px;
-  }
-  .bis-readout-lines:empty {
-    display: none;
-  }
-  .bis-readout-lines + .bis-alts-list {
-    border-top: 1px solid var(--color-row-rule);
   }
   .bis-alts-list {
     margin: 0;

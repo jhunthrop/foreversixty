@@ -53,8 +53,6 @@ export const bisCopy = {
   /** The frame centre's second figure (mock 06-paperdoll): the picks' mean item level. */
   itemLevelLabel: 'Item level',
   itemLevelCaption: 'average',
-  /** The frame centre's weights head: "Scale factors, Strength = 1.00". */
-  stackHead: (top: string): string => `Scale factors, ${top} = 1.00`,
   /** The Sources filter leaves no pick at this band: the well says so and offers every source. */
   sourcesEmpty: 'Nothing in these sources for this band.',
   showAllSources: 'Show all sources',

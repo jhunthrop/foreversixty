@@ -1,9 +1,8 @@
 // web/tests/e2e/bis.spec.ts
 // The Best in slot page on the in-game paperdoll (design/specs/2026-11-09-directions.md,
 // Paperdoll): the index links to a spec page; one island owns faction and band, switched from the
-// control bar with no reload; the frame draws a button per filled slot, its client tooltip floats
-// beside the socket (mock 06-paperdoll) and the readout under the frame says what the pick is worth
-// and lists its runners-up; the centre holds What to stack; the itinerary lists every pick by
+// control bar with no reload; the frame draws a button per filled slot and its centre shows the
+// selected slot's client tooltip, ending in what it is worth; the itinerary lists every pick by
 // where it drops, each a hover target in the shared tooltip; What to stack carries the top weights
 // and sends the rest to the sim; the controls and the sim link fit a 390 px phone. Picks come from
 // the published nightly data, so the assertions read shapes and known copy, never a pinned item.
@@ -72,30 +71,29 @@ test('BiS: a spec with no ranked list yet shows the empty state, not a 404', asy
   await expect(page.getByTestId('bis-empty-state')).toContainText('No leveling BiS list yet');
 });
 
-test('BiS: a slot shows its item in the readout, its tooltip floats beside the socket', async ({
+test('BiS: a slot shows its item in the centre, the itinerary opens the shared tooltip', async ({
   page,
   isMobile,
 }) => {
-  test.skip(isMobile, 'hover is a mouse');
+  test.skip(isMobile, 'the frame shows from 423 px; hover is a mouse');
   await openBis(page, '/bis/hunter/beast-mastery');
-  const readout = page.getByTestId('bis-alternatives');
+  const centre = page.locator('[data-region="paperdoll-centre"]');
   const first = page.locator('[data-testid^="paperdoll-frame-slot-"][aria-pressed="true"]');
   const firstItem = (await first.getAttribute('aria-label'))!.split(': ')[1]!;
-  await expect(readout).toContainText(firstItem);
-  // The readout says what the pick is worth, never "+0.0".
-  await expect(readout.getByTestId('bis-slot-gain')).toHaveText(/\S/);
-  await expect(page.getByTestId('bis-page')).not.toContainText('+0.0 DPS');
+  await expect(centre.getByTestId('item-tooltip')).toContainText(firstItem);
+  // It ends in what the pick is worth, never "+0.0".
+  await expect(centre.getByTestId('bis-slot-gain')).toHaveText(/\S/);
+  await expect(page.getByTestId('bis-doll')).not.toContainText('+0.0 DPS');
 
-  // Hover another slot: the readout swaps and the page's one tooltip floats beside the socket.
+  // Hover another slot: the centre swaps, and no floating tooltip opens over the frame.
   const back = page.getByTestId('paperdoll-frame-slot-back');
   const backItem = (await back.getAttribute('aria-label'))!.split(': ')[1]!;
   await back.hover();
   await expect(back).toHaveAttribute('aria-pressed', 'true');
-  await expect(readout).toContainText(backItem);
-  await expect(page.locator('#bis-item-tooltip')).toContainText(backItem);
-  await page.mouse.move(0, 0);
+  await expect(centre.getByTestId('item-tooltip')).toContainText(backItem);
+  await expect(page.locator('#bis-item-tooltip')).toHaveCount(0);
 
-  // The itinerary's names open the same floating tooltip.
+  // The itinerary's names open the page's one floating tooltip.
   const row = page.getByTestId('bis-itinerary').locator('[data-testid^="item-hover-"]').first();
   const rowName = (await row.innerText()).trim();
   await row.hover();
@@ -107,12 +105,12 @@ test('BiS: a slot shows its item in the readout, its tooltip floats beside the s
 });
 
 test('BiS: a covered off hand says the two-hander takes it', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'a click on the frame socket');
+  test.skip(isMobile, 'the frame shows from 423 px');
   await openBis(page, '/bis/hunter/beast-mastery');
   const offHand = page.getByTestId('paperdoll-frame-slot-off_hand');
   test.skip((await offHand.count()) === 0, 'no two-hander on this band with the current data');
   await offHand.click();
-  await expect(page.getByTestId('bis-alternatives')).toContainText(
+  await expect(page.locator('[data-region="paperdoll-centre"]')).toContainText(
     /is a two-hander: the off hand stays empty\./,
   );
 });
@@ -125,12 +123,10 @@ test('BiS: What to stack lists the top weights, what 1.00 is worth, and sends th
   await expect(weights).toBeVisible();
   const rows = weights.locator('[data-testid^="bis-weight-row-"]');
   await expect(rows).toHaveCount(4);
-  // The frame's centre (mock 06-paperdoll): the top stat is 1.00, its error in the row's title.
-  await expect(page.locator('[data-region="paperdoll-centre"]').getByTestId('bis-weights')).toBeVisible();
-  await expect(rows.first().locator('dd')).toHaveText('1.00');
-  await expect(rows.first()).toHaveAttribute('title', /^1\.00 ±(\d\.\d\d|<0\.01)$/);
+  await expect(rows.first().locator('.bis-stack-value')).toHaveText('1.00');
+  await expect(rows.first().locator('.bis-stack-error')).toHaveText(/^±(\d\.\d\d|<0\.01)$/);
   await expect(weights.getByTestId('bis-weights-unit')).toHaveText(/^1\.00 = \d\.\d\d\d DPS$/);
-  await expect(page.getByTestId('bis-weights-sim-link')).toHaveAttribute('href', /^\/sim\/weights\?code=/);
+  await expect(weights.getByTestId('bis-weights-sim-link')).toHaveAttribute('href', /^\/sim\/weights\?code=/);
   // No other addon is ever named (owner rule, 2026-09-30).
   await expect(page.getByTestId('bis-page')).not.toContainText(/Pawn/);
 });
@@ -194,6 +190,7 @@ test.describe('the well and the frame at 1440', () => {
 
   test('the well is never empty', async ({ page }) => {
     await openBis(page, FURY);
+    await expect(centre(page).getByTestId('item-tooltip')).toBeVisible();
     // The runners-up stand under the frame, whole: no name or source is cut (wow-player r2).
     const alternatives = page.getByTestId('bis-alternatives');
     await expect(alternatives).toContainText('Next best, with the DPS each loses');
@@ -215,20 +212,19 @@ test.describe('the well and the frame at 1440', () => {
     await expect(empty).toContainText('Nothing in these sources for this band.');
     await expect(page.getByTestId('bis-where-empty')).toBeVisible();
     await empty.getByRole('button', { name: /Show all sources/ }).click();
-    await expect(page.getByTestId('bis-alternatives')).toBeVisible();
+    await expect(centre(page).getByTestId('item-tooltip')).toBeVisible();
   });
 
   test('hover and keyboard swap the readout', async ({ page }) => {
     await openBis(page, FURY);
     const itemOf = async (slot: string) =>
       (await page.getByTestId(`paperdoll-frame-slot-${slot}`).getAttribute('aria-label'))!.split(': ')[1]!;
-    const readout = page.getByTestId('bis-alternatives');
     await page.getByTestId('paperdoll-frame-slot-hands').hover();
-    await expect(readout).toContainText(await itemOf('hands'));
+    await expect(centre(page).getByTestId('item-tooltip')).toContainText(await itemOf('hands'));
     const feet = page.getByTestId('paperdoll-frame-slot-feet');
     await feet.focus();
     await expect(feet).toHaveAttribute('aria-pressed', 'true');
-    await expect(readout).toContainText(await itemOf('feet'));
+    await expect(centre(page).getByTestId('item-tooltip')).toContainText(await itemOf('feet'));
   });
 
   test('empty slots show the glyph at 35%', async ({ page }) => {

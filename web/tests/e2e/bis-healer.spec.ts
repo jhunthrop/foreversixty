@@ -66,7 +66,7 @@ test('no band-level number on a healer band says DPS, and the simulator link is 
 test('the slot lines read in HPS', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the frame shows from 423 px');
   await open(page);
-  const gain = page.getByTestId('bis-alternatives').getByTestId('bis-slot-gain');
+  const gain = page.locator('[data-region="paperdoll-centre"]').getByTestId('bis-slot-gain');
   await expect(gain).toBeVisible();
   await expect(gain).not.toContainText('DPS');
 });

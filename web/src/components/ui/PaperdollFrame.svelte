@@ -15,9 +15,8 @@
        `crest` is given; else the seal), the title (the heading), the meta line and the set's
        figure, then the caller's `centre` snippet. With `render` (signed in) the character's model
        stands faint behind the centre.
-     - Tooltips: by default the frame shows each item's tooltip in its centre, so it carries
-       `data-inline-tip` and the page's floating tooltip host leaves its slots alone; `hoverTips`
-       hands the sockets to the floating host instead (BiS: the centre holds the set's summary).
+     - Tooltips: the frame shows each item's tooltip in its centre (owner ruling 2026-11-11), so
+       it carries `data-inline-tip` and the page's floating tooltip host leaves its slots alone.
      - The list (under PHONE_FRAME_PX, 440 px): the slots as rows under the frame, each item's name,
        its slot and source, and its gain; `form="list"` draws only the list, with its header strip
        (`head`), at every width (the sim's saved-runs strip). `facts` gives each row the cell's line 2
@@ -62,7 +61,6 @@
     head = true,
     facts = false,
     listCentre = true,
-    hoverTips = false,
     testid = 'paperdoll-frame',
   }: {
     cells: readonly DollCell[];
@@ -101,8 +99,6 @@
     facts?: boolean;
     /** False: the centre shows in the frame only; the list's items open the page's tooltip. */
     listCentre?: boolean;
-    /** The sockets open the page's floating tooltip host; the centre is the caller's own. */
-    hoverTips?: boolean;
     testid?: string;
   } = $props();
 
@@ -126,7 +122,7 @@
   const crestMedal = $derived(crest !== undefined && (!avatar || avatarFailed));
   const bySlot = $derived(new Map(cells.map((cell) => [cell.slot, cell])));
   const selectedCell = $derived(selected === null ? undefined : bySlot.get(selected));
-  const frameTips = $derived(centre !== undefined && !hoverTips);
+  const frameTips = $derived(centre !== undefined);
   /** The list's slots: every slot but the cosmetic two. */
   const listed = FRAME_SLOTS.filter((slot) => !COSMETIC_SLOTS.has(slot));
 
@@ -312,7 +308,7 @@
   data-testid={testid}
   role="group"
   aria-label={label ?? title}
-  data-inline-tip={centre !== undefined && listCentre && !hoverTips ? '' : undefined}
+  data-inline-tip={centre !== undefined && listCentre ? '' : undefined}
 >
   {#if form !== 'list'}
     <div class="pdf-plate">
