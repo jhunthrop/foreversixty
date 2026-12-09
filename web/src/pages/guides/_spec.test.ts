@@ -117,9 +117,7 @@ describe('/guides/warrior/fury (the page structure)', () => {
       // The Best in slot section's doll (the shared PaperdollFrame) carries its own regions: the
       // ornate frame's Plate around the slots, the centre and its medallion, then the phone list's Plate.
       ...ANCHORS.flatMap((anchor) =>
-        anchor === 'best-in-slot'
-          ? [`section-${anchor}`, ...FRAME_REGIONS]
-          : [`section-${anchor}`],
+        anchor === 'best-in-slot' ? [`section-${anchor}`, ...FRAME_REGIONS] : [`section-${anchor}`],
       ),
       'section-sources',
     ]);
