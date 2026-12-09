@@ -182,6 +182,13 @@
         }
       ]
     },
+    "comp_target": {
+      "tanks": 4,
+      "healers": 8,
+      "melee": 12,
+      "ranged": 16,
+      "source": "raid"
+    },
     "signups": [
       {
         "character_key": "us/pvp/kraggor",
