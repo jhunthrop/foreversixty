@@ -49,7 +49,7 @@ enum ActivityBody {
     private static func styled(_ part: Part) -> Text {
         switch part.tone {
         case .plain: Text(part.text)
-        case .strong: Text(part.text).foregroundColor(FSColor.strong).fontWeight(.semibold)
+        case .strong: Text(part.text).foregroundColor(FSColor.ledgerInk1).fontWeight(.semibold)
         case let .className(slug): Text(part.text).foregroundColor(ClassColor.of(slug))
         case let .quality(value): Text(part.text).foregroundColor(ItemQuality(value: value).text)
         }

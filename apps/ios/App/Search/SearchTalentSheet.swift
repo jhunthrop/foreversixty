@@ -26,11 +26,11 @@ struct SearchTalentSheet: View {
             SecondaryButton(title: Copy.searchTalentOpenPlanner, systemImage: "arrow.up.right", fullWidth: true, action: openPlanner)
                 .padding(.horizontal, 20)
                 .padding(.bottom, 12)
-                .background(FSColor.raised)
+                .background(FSColor.ledgerSurfacePanel)
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .presentationBackground(FSColor.raised)
+        .presentationBackground(FSColor.ledgerSurfacePanel)
         .task { await load() }
     }
 
@@ -58,8 +58,8 @@ private struct SearchTalentPlaceholder: View {
             HStack(spacing: 12) {
                 SearchTalentIcon(icon: talent.icon, name: talent.name, build: build, size: 56)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(talent.name).font(ScaledType.name).foregroundStyle(FSColor.strong)
-                    Text(Copy.searchTalentRank(rank: 0, max: talent.maxRank)).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                    Text(talent.name).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
+                    Text(Copy.searchTalentRank(rank: 0, max: talent.maxRank)).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
             if failed {

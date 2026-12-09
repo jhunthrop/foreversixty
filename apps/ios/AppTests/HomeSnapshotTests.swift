@@ -44,7 +44,7 @@ struct HomeSnapshotTests {
             home: try HomeFixtures.home(), character: HomeFixtures.velaren, sourceLine: "Crafted: Leatherworking", wornID: 279_253
         )
         let model = ItemTooltipModel.build(request, sources: try HomeFixtures.tooltipSources())
-        let behind = FSColor.bg
+        let behind = FSColor.ledgerSurfaceCanvas
         snap(SheetFrame(height: 470, behind: behind) { ItemTooltipContent(request: request, phase: .loaded(model)) }, named: "tooltip-medium")
         snap(SheetFrame(height: 800, behind: behind) { ItemTooltipContent(request: request, phase: .loaded(model)) }, named: "tooltip-large")
         snap(SheetFrame(height: 800, behind: behind) { ItemTooltipContent(request: request, phase: .loaded(model)) }, large: true, named: "tooltip-large-xl")
@@ -79,12 +79,12 @@ struct HomeCaptureFrame<Content: View>: View {
                 content
             } else {
                 ScrollView { content }
-                    .background(FSColor.bg)
+                    .background(FSColor.ledgerSurfaceCanvas)
                     .navigationTitle(title)
                     .navigationBarTitleDisplayMode(.inline)
             }
         }
-        .tint(FSColor.gold)
+        .tint(FSColor.ledgerMetalGilt)
     }
 }
 
@@ -99,11 +99,11 @@ struct SheetFrame<Behind: View, Sheet: View>: View {
             behind
             Color.black.opacity(0.45).ignoresSafeArea()
             VStack(spacing: 0) {
-                Capsule().fill(FSColor.muted.opacity(0.6)).frame(width: 36, height: 5).padding(.top, 6)
+                Capsule().fill(FSColor.ledgerInk2.opacity(0.6)).frame(width: 36, height: 5).padding(.top, 6)
                 sheet
             }
             .frame(height: height)
-            .background(FSColor.raised)
+            .background(FSColor.ledgerSurfacePanel)
             .clipShape(UnevenRoundedRectangle(topLeadingRadius: 36, topTrailingRadius: 36))
         }
         .ignoresSafeArea(edges: .bottom)

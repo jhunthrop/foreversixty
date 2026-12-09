@@ -31,7 +31,7 @@ struct ItemLineView: View {
                 .padding(.bottom, Self.iconDescent)
             VStack(alignment: .leading, spacing: 0) {
                 Text(name).type(FSType.item).foregroundStyle(ItemQuality(value: quality).text)
-                Text(source).type(RowType.sub).foregroundStyle(FSColor.muted)
+                Text(source).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
                 if typeSize.isAccessibilitySize { gainView(alignment: .leading) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -51,15 +51,15 @@ struct ItemLineView: View {
         if let gain {
             VStack(alignment: alignment, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: FSSpace.space1) {
-                    Text(gain.figure).type(FSType.figureSm).foregroundStyle(FSColor.strong)
+                    Text(gain.figure).type(FSType.figureSm).foregroundStyle(FSColor.ledgerInk1)
                     if !gain.unit.isEmpty {
                         Text(gain.unit)
                             .font(.custom(FSFont.bodySemibold, size: 13, relativeTo: .footnote))
-                            .foregroundStyle(FSColor.muted)
+                            .foregroundStyle(FSColor.ledgerInk2)
                     }
                 }
                 if let caption {
-                    Text(caption).type(RowType.detail).foregroundStyle(FSColor.muted)
+                    Text(caption).type(RowType.detail).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
             .fixedSize()

@@ -27,14 +27,14 @@ struct NextRaidCardView: View {
         LeadPanel {
             Text(content.zone)
                 .type(FSType.cardTitle)
-                .foregroundStyle(FSColor.cream)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .shadow(color: .black.opacity(PanelShadow.opacity), radius: PanelShadow.radius, y: PanelShadow.drop)
                 .accessibilityAddTraits(.isHeader)
-            Text(content.place).type(FSType.small).foregroundStyle(FSColor.text)
+            Text(content.place).type(FSType.small).foregroundStyle(FSColor.ledgerInk1)
             CardClock(parts: content.clock, label: content.clockLabel).padding(.top, FSSpace.space2)
             // AS5: once answered the Segmented is the answer; the line names only the character (E7), if any.
             if !content.answer.isEmpty {
-                Text(content.answer).type(FSType.small).foregroundStyle(FSColor.text).padding(.top, FSSpace.space3)
+                Text(content.answer).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.top, FSSpace.space3)
             }
             RaidAnswerControl(content: content, actions: actions, question: true)
                 .padding(.top, content.answer.isEmpty ? FSSpace.space3 : FSSpace.space2)
@@ -46,7 +46,7 @@ struct NextRaidCardView: View {
                 RaidTallyLine(roles: content.tally).padding(.top, Self.tallyTop)
             }
             if let ready = content.ready {
-                Hairline(FSColor.line).padding(.top, Self.tallyTop)
+                Hairline(FSColor.ledgerLineInset).padding(.top, Self.tallyTop)
                 Button(action: actions.openReady) {
                     PanelRow(ready.title, sub: Text(ready.sub), slim: true, last: content.officer == nil)
                 }
@@ -90,11 +90,11 @@ struct CardClock: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(part.value)
                             .type(FSType.countdown)
-                            .foregroundStyle(FSColor.strong)
+                            .foregroundStyle(FSColor.ledgerInk1)
                             .frame(height: valueLine)
                         Text(part.unit)
                             .type(FSType.figureUnit)
-                            .foregroundStyle(FSColor.muted)
+                            .foregroundStyle(FSColor.ledgerInk2)
                     }
                 }
             }
@@ -116,10 +116,10 @@ struct RaidTallyLine: View {
             let tone: Color = switch role.tone {
             case .short: FSColor.wipe
             case .met: FSColor.kill
-            case .plain: FSColor.strong
+            case .plain: FSColor.ledgerInk1
             }
-            let part = Text("\(role.role) \(Text(role.compactTally).foregroundColor(tone))").foregroundColor(FSColor.muted)
-            return entry.offset == 0 ? part : Text("\(text)\(Text(RaidFlowPresenter.separator).foregroundColor(FSColor.muted))\(part)")
+            let part = Text("\(role.role) \(Text(role.compactTally).foregroundColor(tone))").foregroundColor(FSColor.ledgerInk2)
+            return entry.offset == 0 ? part : Text("\(text)\(Text(RaidFlowPresenter.separator).foregroundColor(FSColor.ledgerInk2))\(part)")
         }
         .type(RowType.sub)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -193,7 +193,7 @@ struct RaidAnswerControl: View {
             RaidAnswerButtons(selected: content.selected, busy: content.busy, answer: actions.answer)
                 .disabled(!content.answersEnabled)
             if content.lateOpen {
-                if question { Text(Copy.pushLateQuestion).type(FSType.small).foregroundStyle(FSColor.text).padding(.top, FSSpace.space3) }
+                if question { Text(Copy.pushLateQuestion).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.top, FSSpace.space3) }
                 // Under `How late?` the chips sit straight under the question (the mock's `.me + .chips`).
                 LateMinutesRow(chosen: content.lateMinutes, height: question ? FSButtonStyle.smallHeight : FSTarget.min, late: actions.late)
                     .padding(.top, question ? 0 : FSSpace.space2)
@@ -214,9 +214,9 @@ struct RaidAnswerControl: View {
     }
 }
 
-/// In, Late, Bench, Out as one segmented control (Android `FlowSegmented`): one pill on the 1 pt rule
-/// with hairline dividers, 44 high; the answer given fills its segment in the teal edge, the others sit
-/// on the opaque panel in body ink, and nothing is filled before an answer. The one answer control:
+/// The five answers as one segmented control (Android `FlowSegmented`): the ledger tray on the 1 pt
+/// rule with gilt hairline dividers, 44 high; the answer given raised in the gold selection, the others
+/// in body ink, and nothing is filled before an answer. The one answer control:
 /// Home, the Raid tab, the raid page and raid night all draw it. `pending` rings the answer waiting to
 /// send; `busy` reads the shown one as saving. Disabled (offline, locked), the whole control is at 50%.
 /// At the accessibility sizes the answers go two by two on the field radius, so no word breaks.
@@ -238,28 +238,28 @@ struct RaidAnswerButtons: View {
 
     private var isGrid: Bool { typeSize.isAccessibilitySize }
     private var shape: AnyShape {
-        isGrid ? AnyShape(RoundedRectangle(cornerRadius: FSRadius.field)) : AnyShape(Capsule())
+        AnyShape(RoundedRectangle(cornerRadius: LedgerTray.radius))
     }
 
     var body: some View {
         let rows = isGrid ? [Array(SignupState.allCases.prefix(3)), Array(SignupState.allCases.dropFirst(3))] : [SignupState.allCases]
         VStack(spacing: 0) {
             ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
-                if index > 0 { FSColor.rule.frame(height: FSStroke.hairline) }
+                if index > 0 { LedgerTray.divider.frame(height: FSStroke.hairline) }
                 HStack(spacing: 0) {
                     ForEach(Array(row.enumerated()), id: \.element) { position, state in
-                        if position > 0 { FSColor.rule.frame(width: FSStroke.hairline) }
+                        if position > 0 { LedgerTray.divider.frame(width: FSStroke.hairline) }
                         segment(state)
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .background(FSColor.raised)
+        .background(LedgerTray.fill)
         .clipShape(shape)
-        // The 1 pt rule as a ring of fill round the pill: a stroked capsule draws stray ticks at its ends.
+        // The 1 pt rule as a ring of fill round the tray.
         .padding(FSStroke.hairline)
-        .background(FSColor.rule, in: shape)
+        .background(FSColor.ledgerLineInset, in: shape)
         .disabled(offline)
         .opacity(isEnabled && !offline ? 1 : Self.disabledOpacity)
         .accessibilityElement(children: .contain)
@@ -273,13 +273,13 @@ struct RaidAnswerButtons: View {
                 .font(ScaledType.segment)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-                .foregroundStyle(on ? FSColor.strong : FSColor.text)
+                .foregroundStyle(on ? FSColor.ledgerMetalGiltHi : FSColor.ledgerInk1)
                 .frame(maxWidth: .infinity, minHeight: FSTarget.min)
-                .background(on ? FSColor.tealEdge : .clear)
+                .background { if on { GoldSelection(Rectangle()) } }
                 .overlay {
                     if state == pending {
                         RoundedRectangle(cornerRadius: FSRadius.field)
-                            .strokeBorder(FSColor.gold, style: StrokeStyle(lineWidth: Self.pendingLine, dash: Self.pendingDash))
+                            .strokeBorder(FSColor.ledgerMetalGilt, style: StrokeStyle(lineWidth: Self.pendingLine, dash: Self.pendingDash))
                             .padding(Self.pendingInset)
                     }
                 }
@@ -314,14 +314,14 @@ struct LateMinutesChips: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(Copy.pushLateQuestion).type(FSType.small).foregroundStyle(FSColor.text).padding(.top, questionTop)
+            Text(Copy.pushLateQuestion).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.top, questionTop)
             LateMinutesRow(height: FSButtonStyle.smallHeight, late: late)
         }
     }
 }
 
 /// The three minute chips alone (the Raid tab sets them under the answers without the question, 44
-/// tall); `chosen` marks the minutes already said, in teal.
+/// tall); `chosen` marks the minutes already said, in the gold selection.
 struct LateMinutesRow: View {
     var chosen: Int?
     var height = FSTarget.min
@@ -338,7 +338,7 @@ struct LateMinutesRow: View {
     }
 }
 
-/// A choice chip (round 5): the rule's outline, 8 radius, the chosen one filled in the teal edge.
+/// A choice chip: the rule's outline, 8 radius, the chosen one in the gold selection.
 /// `fillsWidth`: the minute chips share their row; a filter chip (Not answered) hugs its label.
 struct MinuteChipStyle: ButtonStyle {
     let on: Bool
@@ -350,11 +350,12 @@ struct MinuteChipStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .type(FSType.chip)
-            .foregroundStyle(FSColor.strong)
+            .foregroundStyle(FSColor.ledgerInk1)
             .padding(.horizontal, FSSpace.space4)
             .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: height)
-            .background(on || configuration.isPressed ? FSColor.tealEdge : .clear, in: .rect(cornerRadius: Self.radius))
-            .overlay(RoundedRectangle(cornerRadius: Self.radius).strokeBorder(FSColor.rule, lineWidth: FSStroke.hairline))
+            .foregroundStyle(on ? FSColor.ledgerMetalGiltHi : FSColor.ledgerInk1)
+            .background { if on || configuration.isPressed { GoldSelection(RoundedRectangle(cornerRadius: Self.radius)) } }
+            .overlay { if !on { RoundedRectangle(cornerRadius: Self.radius).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline) } }
             .contentShape(.rect)
             .parityItem(.button)
     }

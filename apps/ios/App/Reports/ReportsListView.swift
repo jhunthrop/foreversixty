@@ -54,7 +54,7 @@ struct ReportsListView: View {
             VStack(alignment: .leading, spacing: 22) {
                 if !sections.thisWeek.isEmpty { section(Copy.reportsThisWeek, sections.thisWeek, content: content) }
                 if !sections.earlier.isEmpty { section(Copy.reportsEarlier, sections.earlier, content: content) }
-                Text(Copy.reportsFooter).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                Text(Copy.reportsFooter).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .dynamicTypeSize(...ReportsLayout.rowTypeCap)
@@ -91,13 +91,13 @@ struct ReportsListView: View {
             }
             .padding(16)
         } else if content.hasMorePages && content.offlineSince == nil {
-            ProgressView().tint(FSColor.gold).frame(maxWidth: .infinity, minHeight: ReportsLayout.spinnerRow)
+            ProgressView().tint(FSColor.ledgerMetalGilt).frame(maxWidth: .infinity, minHeight: ReportsLayout.spinnerRow)
         }
     }
 
     private var empty: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(Copy.reportsEmpty).font(ScaledType.lead).foregroundStyle(FSColor.text)
+            Text(Copy.reportsEmpty).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             Button(Copy.reportsGetCompanion, action: actions.getCompanion)
                 .buttonStyle(BrandButtonStyle(.secondary))
@@ -110,11 +110,11 @@ struct ReportsListView: View {
 
     private var signedOut: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(Copy.reportsSignedOut).font(ScaledType.lead).foregroundStyle(FSColor.text)
+            Text(Copy.reportsSignedOut).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: actions.signIn) {
                 if isSigningIn {
-                    ProgressView().tint(FSColor.bg).frame(width: 20, height: 20)
+                    ProgressView().tint(FSColor.ledgerSurfaceCanvas).frame(width: 20, height: 20)
                 } else {
                     Text(Copy.signinButton)
                 }
@@ -173,12 +173,12 @@ struct ReportRowView: View {
     }
 
     private var name: some View {
-        Text(ReportsList.name(row)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+        Text(ReportsList.name(row)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
             .fixedSize(horizontal: false, vertical: true)
     }
 
     private var meta: some View {
-        Text(ReportsCopy.rowMeta(row, now: now, clock: clock)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+        Text(ReportsCopy.rowMeta(row, now: now, clock: clock)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -186,7 +186,7 @@ struct ReportRowView: View {
     private var tag: some View {
         switch ReportRowState(status: row.status) {
         case .live: LiveTag()
-        case .processing: TagView(text: Copy.reportsStateProcessing, color: FSColor.gold)
+        case .processing: TagView(text: Copy.reportsStateProcessing, color: FSColor.ledgerMetalGilt)
         case .failed: TagView(text: Copy.reportsStateFailed, color: FSColor.wipe)
         case .complete: EmptyView()
         }
@@ -196,7 +196,7 @@ struct ReportRowView: View {
         let visibility = ReportVisibility(row.visibility)
         return Image(systemName: visibility.systemImage)
             .font(.system(size: min(glyphSize, ReportsLayout.glyphCap)))
-            .foregroundStyle(FSColor.muted)
+            .foregroundStyle(FSColor.ledgerInk2)
             .accessibilityLabel(ReportsCopy.visibility(visibility))
     }
 }
@@ -205,7 +205,7 @@ struct ReportRowView: View {
 struct ReportsChevron: View {
     var body: some View {
         Image(systemName: "chevron.right").font(ScaledType.meta.weight(.semibold))
-            .foregroundStyle(FSColor.muted).accessibilityHidden(true)
+            .foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
     }
 }
 
@@ -244,7 +244,7 @@ struct ReportsSkeleton: View {
         VStack(spacing: 0) {
             ForEach(0..<Self.rows, id: \.self) { _ in
                 HStack(spacing: 12) {
-                    Circle().fill(FSColor.cardTop).frame(width: ReportsLayout.crest, height: ReportsLayout.crest)
+                    Circle().fill(FSColor.ledgerSurfacePanel).frame(width: ReportsLayout.crest, height: ReportsLayout.crest)
                     VStack(alignment: .leading, spacing: 8) { SkeletonBar(width: 160, height: 15); SkeletonBar(width: 200, height: 12) }
                     Spacer()
                 }
@@ -265,7 +265,7 @@ struct SkeletonBar: View {
     let height: CGFloat
 
     var body: some View {
-        RoundedRectangle(cornerRadius: 4).fill(FSColor.cardTop).frame(width: width, height: height)
+        RoundedRectangle(cornerRadius: 4).fill(FSColor.ledgerSurfacePanel).frame(width: width, height: height)
     }
 }
 

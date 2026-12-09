@@ -8,7 +8,7 @@ extension View {
         background {
             ZStack {
                 Capsule().fill(line)
-                Capsule().inset(by: 1).fill(FSColor.bg)
+                Capsule().inset(by: 1).fill(FSColor.ledgerSurfaceCanvas)
                 Capsule().inset(by: 1).fill(fill)
             }
         }
@@ -28,7 +28,7 @@ struct GuildSwitchStyle: ToggleStyle {
             configuration.label
             Spacer(minLength: 8)
             ZStack(alignment: configuration.isOn ? .trailing : .leading) {
-                Capsule().fill(configuration.isOn ? FSColor.gold : FSColor.line)
+                Capsule().fill(configuration.isOn ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset)
                 Circle().fill(Color.white).frame(width: Self.knob, height: Self.knob).padding(2)
                     .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
             }

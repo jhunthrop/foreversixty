@@ -22,7 +22,7 @@ struct ItemTooltipSheet: View {
         ItemTooltipContent(request: request, phase: phase, retry: { Task { await load() } }, moreAbout: moreAbout)
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
-            .presentationBackground(FSColor.raised)
+            .presentationBackground(FSColor.ledgerSurfacePanel)
             .task { await load() }
     }
 
@@ -50,7 +50,7 @@ struct ItemTooltipContent: View {
                 switch phase {
                 case .loading:
                     header(look: request.fallback, meta: ItemQuality(value: request.fallback.quality).name)
-                    Text(Copy.itemsLoading).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(Copy.itemsLoading).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 case let .loaded(model):
                     // The panel opens with the name, as the game's tooltip does; the header does not repeat it.
                     header(look: model.look, meta: model.headerMeta, showsName: false)
@@ -58,7 +58,7 @@ struct ItemTooltipContent: View {
                     sourceSection(model)
                     nextBest(model)
                     if let footer = model.pickFooter {
-                        Text(footer).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(footer).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     }
                     if let moreAbout { moreAboutRow(moreAbout) }
                 case .failed:
@@ -72,7 +72,7 @@ struct ItemTooltipContent: View {
             .padding(.top, 24)
             .padding(.bottom, 32)
         }
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
     }
 
     private func header(look: HomeItemLook, meta: String, showsName: Bool = true) -> some View {
@@ -85,7 +85,7 @@ struct ItemTooltipContent: View {
                         .foregroundStyle(ItemQuality(value: look.quality).text)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
         .accessibilityElement(children: .combine)
@@ -96,10 +96,10 @@ struct ItemTooltipContent: View {
     private func moreAboutRow(_ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                Text(Copy.itemPageMoreAbout).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                Text(Copy.itemPageMoreAbout).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                 Spacer()
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                    .foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
             }
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -114,7 +114,7 @@ struct ItemTooltipContent: View {
         if let source = model.source {
             VStack(alignment: .leading, spacing: 6) {
                 Label12(Copy.tooltipSource)
-                Text(source).font(ScaledType.body).foregroundStyle(FSColor.strong)
+                Text(source).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
             }
             .accessibilityElement(children: .combine)
         }
@@ -126,7 +126,7 @@ struct ItemTooltipContent: View {
             VStack(alignment: .leading, spacing: 0) {
                 Label12(Copy.tooltipNextBest).padding(.bottom, 8)
                 if model.alternatives.isEmpty {
-                    Text(Copy.tooltipNothingElse).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(Copy.tooltipNothingElse).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 }
                 ForEach(model.alternatives) { alt in
                     HStack(spacing: 12) {
@@ -134,9 +134,9 @@ struct ItemTooltipContent: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(alt.look.name ?? Copy.itemsNotInData).font(ScaledType.body)
                                 .foregroundStyle(ItemQuality(value: alt.look.quality).text)
-                            Text(alt.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                            Text(alt.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                             if let source = alt.source {
-                                Text(source).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                                Text(source).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                             }
                         }
                     }
@@ -160,7 +160,7 @@ struct ItemTooltipPanel: View {
             Text(model.look.name ?? Copy.itemsNotInData).foregroundStyle(ItemQuality(value: model.look.quality).text)
                 .type(TypeRole(face: FSFont.bodyBold, size: 17, lineHeight: 22, scalesWith: .body))
             if !model.known {
-                line(Copy.itemsNotInData, color: FSColor.muted)
+                line(Copy.itemsNotInData, color: FSColor.ledgerInk2)
             }
             if let binds = model.binds { line(binds) }
             if model.unique { line(Copy.tooltipUnique) }
@@ -177,7 +177,7 @@ struct ItemTooltipPanel: View {
                     }
                 }
                 .font(ScaledType.tooltip)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
             }
             if let armor = model.armor { line(armor) }
             if let damage = model.weaponDamage, let speed = model.weaponSpeed {
@@ -185,7 +185,7 @@ struct ItemTooltipPanel: View {
                     HStack { Text(damage); Spacer(minLength: 12); Text(speed) }
                     VStack(alignment: .leading, spacing: 4) { Text(damage); Text(speed) }
                 }
-                .font(ScaledType.tooltip).foregroundStyle(FSColor.strong)
+                .font(ScaledType.tooltip).foregroundStyle(FSColor.ledgerInk1)
             }
             if let dps = model.weaponDPS { line(dps) }
             ForEach(model.stats, id: \.self) { line($0) }
@@ -196,11 +196,11 @@ struct ItemTooltipPanel: View {
             if let effect = model.effect { line(effect, color: FSColor.parseGreen) }
             if let set = model.setName {
                 line(set, color: FSColor.parseGold).padding(.top, 6)
-                ForEach(model.setBonuses, id: \.self) { line($0, color: FSColor.muted) }
+                ForEach(model.setBonuses, id: \.self) { line($0, color: FSColor.ledgerInk2) }
             }
             if let level = model.itemLevel { line(level, color: FSColor.parseGold) }
             if let gain {
-                Text(gain).font(ScaledType.tooltip.weight(.semibold)).foregroundStyle(FSColor.gold)
+                Text(gain).font(ScaledType.tooltip.weight(.semibold)).foregroundStyle(FSColor.ledgerMetalGilt)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -212,7 +212,7 @@ struct ItemTooltipPanel: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func line(_ text: String, color: Color = FSColor.strong) -> some View {
+    private func line(_ text: String, color: Color = FSColor.ledgerInk1) -> some View {
         Text(text).type(Self.lineBox).foregroundStyle(color).fixedSize(horizontal: false, vertical: true)
     }
 

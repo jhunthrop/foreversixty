@@ -48,8 +48,8 @@ struct GuildMessageCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-            Text(note).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+            Text(note).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
         .raidCardBox(16).quietCard()
         .accessibilityElement(children: .combine)
@@ -89,7 +89,7 @@ struct GuildFooter: View {
     let text: String
 
     var body: some View {
-        Text(text).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+        Text(text).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 6)
     }

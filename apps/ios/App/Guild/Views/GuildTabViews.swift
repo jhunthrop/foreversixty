@@ -26,7 +26,7 @@ struct GuildHeadBlock: View {
                 GuildCrestMark(url: head.crestURL, faction: head.faction, size: Self.crest)
                 VStack(alignment: .leading, spacing: 0) {
                     PanelTitle(head.name)
-                    Text(head.line).type(RowType.sub).foregroundStyle(FSColor.muted)
+                    Text(head.line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
                 }
                 Spacer(minLength: 0)
             }
@@ -48,23 +48,23 @@ private struct SpreadFigures: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: FSSpace.space2))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
         layout {
-            figure(String(spread.atCap), Copy.guildTabAtCap(level: GuildTabPresenter.maxLevel), FSColor.strong)
+            figure(String(spread.atCap), Copy.guildTabAtCap(level: GuildTabPresenter.maxLevel), FSColor.ledgerInk1)
             figure(
                 String(spread.close),
                 Copy.guildTabCloseRange(from: GuildTabPresenter.closeFrom, to: GuildTabPresenter.maxLevel - 1),
-                FSColor.strong
+                FSColor.ledgerInk1
             )
-            figure(String(spread.third), spread.thirdLabel, spread.own ? FSColor.gold : FSColor.strong)
+            figure(String(spread.third), spread.thirdLabel, spread.own ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
         }
         .padding(.vertical, FSSpace.space2)
-        .overlay(alignment: .top) { Hairline(FSColor.line) }
+        .overlay(alignment: .top) { Hairline(FSColor.ledgerLineInset) }
         .accessibilityElement(children: .combine)
     }
 
     private func figure(_ value: String, _ label: String, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(value).type(FSType.itemLg).monospacedDigit().foregroundStyle(color)
-            Text(label).type(FSType.small).foregroundStyle(FSColor.muted)
+            Text(label).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -81,7 +81,7 @@ struct GuildCrestMark: View {
 
     var body: some View {
         ZStack {
-            Circle().fill(FSColor.raised)
+            Circle().fill(FSColor.ledgerSurfacePanel)
             if let url {
                 AsyncImage(url: url) { image in
                     image.resizable().scaledToFill()
@@ -147,7 +147,7 @@ private struct GroupLabel: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(text).type(FSType.small).fontWeight(.semibold).foregroundStyle(FSColor.muted)
+        Text(text).type(FSType.small).fontWeight(.semibold).foregroundStyle(FSColor.ledgerInk2)
             .padding(.top, FSSpace.space2)
             .accessibilityAddTraits(.isHeader)
     }
@@ -173,11 +173,11 @@ private struct MemberRows: View {
 /// A row with a lead, the title and its line, and a short word at the right (`Seen 2 h ago`, `57`, the day).
 struct GuildLineRow<Lead: View>: View {
     let title: String
-    var titleColor: Color = FSColor.strong
+    var titleColor: Color = FSColor.ledgerInk1
     let sub: String
     /// A line in colours (an assignment slot's names) in place of `sub`.
     var styledSub: Text?
-    var subColor: Color = FSColor.muted
+    var subColor: Color = FSColor.ledgerInk2
     let trail: String?
     var trailStrong = false
     let last: Bool
@@ -203,20 +203,20 @@ struct GuildLineRow<Lead: View>: View {
                     .type(trailStrong
                         ? TypeRole(face: FSFont.bodyBold, size: 15, lineHeight: 20, scalesWith: .subheadline, tabular: true)
                         : RowType.sub)
-                    .foregroundStyle(trailStrong ? FSColor.strong : FSColor.muted)
+                    .foregroundStyle(trailStrong ? FSColor.ledgerInk1 : FSColor.ledgerInk2)
                     .multilineTextAlignment(.trailing)
                     .fixedSize()
             }
             if chevron {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(FSColor.muted)
+                    .foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
         }
         .padding(.vertical, FSSpace.rowPadY)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.line) } }
+        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.ledgerLineInset) } }
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .parityItem(.row)
@@ -285,13 +285,13 @@ struct AssignmentsSection: View {
     var body: some View {
         PanelSection(Copy.sharedAssignTitle, action: (Copy.guildTabAssignPlanner, openPlanner)) {
             if encounters.isEmpty {
-                Text(Copy.sharedAssignNothingYet).type(RowType.sub).foregroundStyle(FSColor.text).padding(.vertical, FSSpace.space2)
+                Text(Copy.sharedAssignNothingYet).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1).padding(.vertical, FSSpace.space2)
             }
             ForEach(encounters) { encounter in
                 GroupLabel(encounter.title)
                 ForEach(encounter.slots) { slot in
                     GuildLineRow(
-                        title: slot.label, titleColor: slot.names.isEmpty ? FSColor.muted : FSColor.strong, sub: "",
+                        title: slot.label, titleColor: slot.names.isEmpty ? FSColor.ledgerInk2 : FSColor.ledgerInk1, sub: "",
                         styledSub: slot.names.isEmpty ? nil : AssignedNames.text(slot.names), trail: slot.filled, last: false
                     ) { EmptyView() }
                 }
@@ -308,11 +308,11 @@ enum AssignedNames {
         for (index, name) in names.enumerated() {
             if index > 0 {
                 var comma = AttributedString(", ")
-                comma.foregroundColor = FSColor.muted
+                comma.foregroundColor = FSColor.ledgerInk2
                 line += comma
             }
             var piece = AttributedString(name.name)
-            piece.foregroundColor = name.own ? FSColor.gold : FSColor.muted
+            piece.foregroundColor = name.own ? FSColor.ledgerMetalGilt : FSColor.ledgerInk2
             line += piece
         }
         return Text(line)
@@ -348,7 +348,7 @@ struct GuildLootSection: View {
     }
     static func winner(_ name: String, className: String?, yours: Bool) -> Text {
         var line = AttributedString(name)
-        line.foregroundColor = yours ? FSColor.gold : ClassColor.of(className)
+        line.foregroundColor = yours ? FSColor.ledgerMetalGilt : ClassColor.of(className)
         return Text(line)
     }
 }

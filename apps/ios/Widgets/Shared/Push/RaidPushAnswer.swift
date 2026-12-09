@@ -21,6 +21,7 @@ enum RaidPushCategory {
     static let actionIn = "signup_in"
     static let actionLate = "signup_late"
     static let actionBench = "signup_bench"
+    static let actionMaybe = "signup_maybe"
     static let actionOut = "signup_out"
     static let actionAskSpec = "ask_spec"
     static let actionChoose = "choose"
@@ -42,6 +43,7 @@ enum RaidPushCategory {
         case actionIn: PushSignup(state: "in")
         case actionLate: PushSignup(state: "late")
         case actionBench: PushSignup(state: "bench")
+        case actionMaybe: PushSignup(state: "maybe")
         case actionOut: PushSignup(state: "out")
         default:
             lateMinutes.first { actionLate(minutes: $0) == id }.map { PushSignup(state: "late", lateMinutes: $0) }

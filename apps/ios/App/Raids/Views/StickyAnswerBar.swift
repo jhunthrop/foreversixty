@@ -1,0 +1,33 @@
+import DesignSystem
+import Models
+import SwiftUI
+
+/// The raid page's sticky answer bar (dark ledger ios-3): on the torn leather where the tab bar sits,
+/// who the answer is for and the five answers for the character shown first. The sign-up card above
+/// keeps every character's block, note and status line; this bar is the same answer, always in reach.
+struct StickyAnswerBar: View {
+    let controller: SignupController
+    let facts: RaidFacts
+    let currentKey: String?
+
+    static let id = "raid-page"
+    private static let tearAllowance: CGFloat = 12
+
+    var body: some View {
+        if facts.isSignable, let character = facts.viewerCharacters(currentKey: currentKey).first(where: \.verified) {
+            let key = character.characterKey
+            VStack(alignment: .leading, spacing: FSSpace.space2) {
+                Text(Copy.raidTabAs(name: character.name, role: RaidRole.label(character.role)))
+                    .font(ScaledType.meta)
+                    .foregroundStyle(FSColor.ledgerInk2)
+                SegmentsView(characterName: character.name, block: controller.block(key), enabled: controller.segmentsEnabled(key)) { state in
+                    Task { await controller.press(key, state) }
+                }
+            }
+            .padding(.horizontal, RaidPageLayout.gutter)
+            .padding(.top, FSSpace.space3 + Self.tearAllowance)
+            .padding(.bottom, FSSpace.space2)
+            .background { TornLeather(.top).ignoresSafeArea(edges: .bottom) }
+        }
+    }
+}

@@ -146,7 +146,7 @@ struct GearParityTests {
             ItemSheetView(content: GearTestData.sheet, build: GearTestData.build)
                 .clipShape(.rect(topLeadingRadius: 16, topTrailingRadius: 16))
         }
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
         .parityContent()
         .environment(\.itemIconSource, RepoItemIconSource())
         try await ParityCheck.assert(view, screen: "item-sheet", size: Self.device)

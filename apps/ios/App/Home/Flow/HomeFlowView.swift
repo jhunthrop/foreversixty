@@ -30,7 +30,7 @@ struct HomeFlowView: View {
 
     var body: some View {
         ScrollView {
-            BandPage(art: .hero) {
+            BandPage {
                 HomeHeroHead(title: content.head.name, facts: content.head.facts, className: content.head.className)
             } notice: {
                 if let stamp = content.offlineStamp { OfflineStrip(text: Copy.offlineStrip(time: stamp)) }
@@ -113,7 +113,7 @@ struct HomeHeroHead: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(title)
                     .type(FSType.heroName)
-                    .foregroundStyle(className.map { ClassColor.of($0) } ?? FSColor.cream)
+                    .foregroundStyle(className.map { ClassColor.of($0) } ?? FSColor.ledgerInk1)
                     .shadow(color: .black.opacity(PanelShadow.opacity), radius: PanelShadow.radius, y: PanelShadow.drop)
                     .accessibilityAddTraits(.isHeader)
                 if !facts.isEmpty {
@@ -125,7 +125,7 @@ struct HomeHeroHead: View {
                             ForEach(Array(facts.enumerated()), id: \.offset) { Text($0.element).type(FSType.factLine) }
                         }
                     }
-                    .foregroundStyle(FSColor.text)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(facts.joined(separator: HomeHeroHead.factSeparator))
@@ -154,7 +154,7 @@ struct HomeUpgradesSection: View {
             Copy.homeUpgradesNext, meta: content.meta, stamp: content.stamp, stampStale: content.stampStale, action: (Copy.homeUpgradesGear, openGear), frame: .plain
         ) {
             ForEach(Array(content.rows.enumerated()), id: \.element.id) { index, row in
-                if index > 0 { Hairline(FSColor.line) }
+                if index > 0 { Hairline(FSColor.ledgerLineInset) }
                 Button { open(row) } label: {
                     ItemLineView(
                         name: row.look.name ?? Copy.itemsNotInData, quality: row.look.quality, icon: row.look.icon,
@@ -164,11 +164,11 @@ struct HomeUpgradesSection: View {
                 .buttonStyle(RowPressStyle())
             }
             if let note = content.note {
-                Hairline(FSColor.line)
+                Hairline(FSColor.ledgerLineInset)
                 Button(action: openGear) { PanelRow(note, slim: true, last: true) }.buttonStyle(RowPressStyle())
             }
             if let run = content.bestRun {
-                Hairline(FSColor.line)
+                Hairline(FSColor.ledgerLineInset)
                 Button(action: openGear) {
                     ItemLineView(
                         name: run.place, quality: nil, icon: run.icon, source: run.line,
@@ -197,13 +197,13 @@ struct RaidLiveCard: View {
             HStack(spacing: FSSpace.space2) {
                 Circle().fill(FSColor.kill).frame(width: Self.liveDot, height: Self.liveDot)
                     .accessibilityHidden(true)
-                Text(content.eyebrow).type(FSType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(content.eyebrow).type(FSType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
             }
-            Text(content.line).type(FSType.small).foregroundStyle(FSColor.text).padding(.top, FSSpace.space2)
+            Text(content.line).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.top, FSSpace.space2)
             if let open {
                 Button(Copy.homeRaidOpenNight, action: open)
                     .type(FSType.bodyStrong)
-                    .foregroundStyle(FSColor.gold)
+                    .foregroundStyle(FSColor.ledgerMetalGilt)
                     .frame(minHeight: FSTarget.min)
                     .contentShape(.rect)
                     .padding(.vertical, -(FSTarget.min - Self.linkLine) / 2)
@@ -276,7 +276,7 @@ struct FindGuildBlock: View {
 
     var body: some View {
         PanelBlock {
-            Text(line).type(FSType.small).foregroundStyle(FSColor.text).padding(.top, FSSpace.space2)
+            Text(line).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.top, FSSpace.space2)
             FSButton(Copy.homeFindGuildButton, action: find).padding(.vertical, FSSpace.space3)
         }
         .parityRegion(.section(Copy.homeFindGuildTitle))
@@ -289,7 +289,7 @@ struct HomeNoCharacterView: View {
 
     var body: some View {
         ScrollView {
-            BandPage(art: .hero) {
+            BandPage {
                 HomeHeroHead(title: Copy.homeNewTitle, facts: [Copy.homeNewLine], className: nil)
             } content: {
                 FSButton(Copy.homeNewCheck, kind: .primary, action: checkAgain)
@@ -307,6 +307,6 @@ struct SectionLink: View {
     var body: some View {
         Button(title, action: action)
             .font(.custom(FSFont.bodySemibold, size: FSType.small.size, relativeTo: .footnote))
-            .foregroundStyle(FSColor.strong)
+            .foregroundStyle(FSColor.ledgerInk1)
     }
 }

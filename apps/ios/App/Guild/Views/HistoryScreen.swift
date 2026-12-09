@@ -68,7 +68,7 @@ struct HistoryContentView: View {
             Button(action: loadMore) {
                 HStack(spacing: 8) {
                     Text(Copy.historyMore)
-                    if paging.loadingMore { ProgressView().controlSize(.small).tint(FSColor.gold) }
+                    if paging.loadingMore { ProgressView().controlSize(.small).tint(FSColor.ledgerMetalGilt) }
                 }
             }
             .buttonStyle(GoldLinkStyle())
@@ -101,7 +101,7 @@ struct HistoryRow: View {
                     DateBlock(date: night.start, clock: clock, width: large ? 64 : 48, height: 52)
                     text(large: large)
                 }
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .padding(.top, 4)
                     .accessibilityHidden(true)
             }
@@ -117,7 +117,7 @@ struct HistoryRow: View {
 
     private func text(large: Bool) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(night.zone).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+            Text(night.zone).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             meta(night.factsLine, large: large)
             meta(night.sizeLine, large: large)
@@ -135,7 +135,7 @@ struct HistoryRow: View {
     /// The body face with tabular figures, so `1 h 48 m` reads tight.
     @ViewBuilder
     private func meta(_ line: String, large: Bool) -> some View {
-        let text = Text(line).font(ScaledType.meta.monospacedDigit()).foregroundStyle(FSColor.muted)
+        let text = Text(line).font(ScaledType.meta.monospacedDigit()).foregroundStyle(FSColor.ledgerInk2)
         if large {
             text.fixedSize(horizontal: false, vertical: true)
         } else {

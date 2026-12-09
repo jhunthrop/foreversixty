@@ -22,15 +22,15 @@ struct UpgradeSnippetView: View {
                 Text(answer.itemName)
                     .font(ScaledType.bodyStrong)
                     .foregroundStyle(ItemQuality(value: answer.quality).text)
-                Text(answer.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
-                Text(answer.gain).font(ScaledType.body).foregroundStyle(FSColor.text)
+                Text(answer.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
+                Text(answer.gain).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
             }
             .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(FSSpace.space4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
         .accessibilityElement(children: .combine)
     }
 }
@@ -51,20 +51,20 @@ struct IntentAnswerCard: View {
         VStack(alignment: .leading, spacing: FSSpace.space3) {
             HStack(spacing: FSSpace.space2) {
                 Image(uiImage: BrandImages.seal ?? UIImage()).resizable().frame(width: 20, height: 20).clipShape(.circle).accessibilityHidden(true)
-                Text(Copy.appName).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.appName).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             // With a snippet, the snippet is the answer (board F15.2); Siri speaks the sentence.
             if let snippet {
                 UpgradeSnippetView(answer: snippet, image: snippetImage).clipShape(.rect(cornerRadius: 12))
             } else {
-                Text(text).font(ScaledType.body).foregroundStyle(FSColor.strong).fixedSize(horizontal: false, vertical: true)
+                Text(text).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
             }
             ForEach(options, id: \.self) { option in
-                Text(option).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(option).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, FSSpace.space4).padding(.vertical, FSSpace.space3)
                     .frame(maxWidth: .infinity, minHeight: Self.buttonHeight, alignment: .leading)
-                    .background(FSColor.line.opacity(0.6), in: .rect(cornerRadius: 14))
+                    .background(FSColor.ledgerLineInset.opacity(0.6), in: .rect(cornerRadius: 14))
             }
             if let buttons {
                 // Side by side while they fit; stacked at the largest sizes, never clipped.
@@ -88,7 +88,7 @@ struct IntentAnswerCard: View {
             .padding(.horizontal, FSSpace.space4)
             .padding(.vertical, FSSpace.space2)
             .frame(maxWidth: .infinity, minHeight: Self.buttonHeight)
-            .background(accept ? FSColor.gold : FSColor.line, in: .capsule)
-            .foregroundStyle(accept ? FSColor.bg : FSColor.strong)
+            .background(accept ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset, in: .capsule)
+            .foregroundStyle(accept ? FSColor.ledgerSurfaceCanvas : FSColor.ledgerInk1)
     }
 }

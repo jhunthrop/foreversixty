@@ -19,15 +19,15 @@ struct NewDataStrip: View {
             Spacer(minLength: 0)
             Button(Copy.offlineUpdate, action: action)
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(minWidth: Self.target, minHeight: Self.target)
                 .contentShape(Rectangle())
         }
-        .foregroundStyle(FSColor.text)
+        .foregroundStyle(FSColor.ledgerInk1)
         .padding(.horizontal, FSSpace.space4)
         .frame(minHeight: Self.height)
-        .background(FSColor.gold.opacity(Self.groundOpacity))
-        .overlay(alignment: .bottom) { FSColor.line.frame(height: 1) }
+        .background(FSColor.ledgerMetalGilt.opacity(Self.groundOpacity))
+        .overlay(alignment: .bottom) { FSColor.ledgerLineInset.frame(height: 1) }
         .accessibilityElement(children: .contain)
         .onAppear { AccessibilityNotification.Announcement(text).post() }
     }
@@ -62,15 +62,15 @@ struct StaleStrip: View {
             Spacer(minLength: 0)
             Button(Copy.offlineRetry, action: retry)
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(minWidth: Self.target, minHeight: Self.target)
                 .contentShape(Rectangle())
         }
-        .foregroundStyle(FSColor.nav)
+        .foregroundStyle(FSColor.ledgerInk1)
         .padding(.horizontal, FSSpace.space4)
         .frame(minHeight: Self.height)
         .background(GameColors.offlineGround)
-        .overlay(alignment: .bottom) { FSColor.line.frame(height: 1) }
+        .overlay(alignment: .bottom) { FSColor.ledgerLineInset.frame(height: 1) }
         .accessibilityElement(children: .contain)
         .onAppear { AccessibilityNotification.Announcement(text).post() }
     }

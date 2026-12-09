@@ -95,25 +95,25 @@ struct GearListLine: View {
             if let summary {
                 summaryText(summary)
                     .type(RowType.sub)
-                    .foregroundStyle(FSColor.muted)
+                    .foregroundStyle(FSColor.ledgerInk2)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
 
     private func summaryText(_ summary: GearSummary) -> Text {
-        let synced = summary.synced.map { Text($0).foregroundColor(summary.stale ? FSColor.warn : FSColor.muted) }
+        let synced = summary.synced.map { Text($0).foregroundColor(summary.stale ? FSColor.ledgerWarn : FSColor.ledgerInk2) }
         guard let figures = summary.figures else { return synced ?? Text("") }
-        let lead = Text(figures).foregroundColor(FSColor.muted)
+        let lead = Text(figures).foregroundColor(FSColor.ledgerInk2)
         guard let synced else { return lead }
-        return Text("\(lead)\(Text(GearPresenter.separator).foregroundColor(FSColor.muted))\(synced)")
+        return Text("\(lead)\(Text(GearPresenter.separator).foregroundColor(FSColor.ledgerInk2))\(synced)")
     }
 
     private var line: some View {
         Button(action: change) {
             Text.line(facts, link: Copy.gearChange, size: FSType.factLine.size)
                 .type(FSType.factLine)
-                .foregroundStyle(FSColor.text)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .parityRegion(.controls)

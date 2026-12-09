@@ -73,12 +73,16 @@ struct PushLandingTests {
         #expect(PushLanding.destination(userInfo: info) == .link(.raid(guild: 2, raid: 41)))
     }
 
-    @Test("Bench is a background answer like In, Late and Out")
+    @Test("The five answers are background actions: Going, Late, Bench, Maybe, Can't")
     @MainActor
-    func bench() {
+    func fiveAnswers() {
         #expect(RaidPushCategory.signup(forAction: RaidPushCategory.actionBench) == PushSignup(state: "bench"))
+        #expect(RaidPushCategory.signup(forAction: RaidPushCategory.actionMaybe) == PushSignup(state: "maybe"))
         let signup = RaidNotificationCenter.categories.first { $0.identifier == RaidPushCategory.signup }
-        #expect(signup?.actions.map(\.identifier) == ["signup_in", "signup_late", "signup_bench", "signup_out"])
+        #expect(signup?.actions.map(\.identifier) == ["signup_in", "signup_late", "signup_bench", "signup_maybe", "signup_out"])
+        #expect(signup?.actions.map(\.title) == [
+            Copy.sharedRaidAnswerGoing, Copy.sharedRaidAnswerLate, Copy.sharedRaidAnswerBench, Copy.sharedRaidAnswerMaybe, Copy.sharedRaidAnswerCant,
+        ])
     }
 
     /// The contract fixture's APNs payload as userInfo.

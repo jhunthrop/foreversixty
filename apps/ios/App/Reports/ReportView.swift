@@ -27,7 +27,7 @@ struct ReportView: View {
             case .failed:
                 ReportsErrorCard(text: Copy.reportFailed, retry: actions.retry).padding(16)
             case .notYours:
-                ReportStateCard(title: Copy.reportNotYoursTitle, detail: Copy.reportNotYoursBody, color: FSColor.strong).padding(16)
+                ReportStateCard(title: Copy.reportNotYoursTitle, detail: Copy.reportNotYoursBody, color: FSColor.ledgerInk1).padding(16)
             case let .loaded(content):
                 loaded(content)
             }
@@ -49,7 +49,7 @@ struct ReportView: View {
         VStack(alignment: .leading, spacing: 22) {
             switch report.status {
             case ReportStatus.processing:
-                ReportStateCard(title: Copy.reportProcessingTitle, detail: Copy.reportProcessingBody, color: FSColor.strong)
+                ReportStateCard(title: Copy.reportProcessingTitle, detail: Copy.reportProcessingBody, color: FSColor.ledgerInk1)
             case ReportStatus.failed:
                 ReportStateCard(title: Copy.reportUnreadableTitle, detail: Copy.reportUnreadableBody, color: FSColor.wipe)
             default:
@@ -66,7 +66,7 @@ struct ReportView: View {
                         CoachCard(state: coach, clock: clock)
                     }
                 }
-                Text(Copy.reportFooter).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                Text(Copy.reportFooter).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -78,10 +78,10 @@ struct ReportView: View {
     private func header(_ report: Report) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                Label12(Copy.reportTag, color: FSColor.gold)
-                TagView(text: ReportsCopy.visibility(ReportVisibility(report.visibility)), color: FSColor.nav)
+                Label12(Copy.reportTag, color: FSColor.ledgerMetalGilt)
+                TagView(text: ReportsCopy.visibility(ReportVisibility(report.visibility)), color: FSColor.ledgerInk1)
             }
-            Text(ReportsCopy.reportMeta(report, clock: clock)).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+            Text(ReportsCopy.reportMeta(report, clock: clock)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .dynamicTypeSize(...ReportsLayout.rowTypeCap)
@@ -104,7 +104,7 @@ struct ReportStateCard: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(ScaledType.lead).foregroundStyle(color)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(detail).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(detail).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
@@ -121,14 +121,14 @@ struct ParsesCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Label12(Copy.reportYourParses, color: FSColor.gold)
+            Label12(Copy.reportYourParses, color: FSColor.ledgerMetalGilt)
                 .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 4)
             switch state {
             case .hidden:
                 EmptyView()
             case .loading:
                 HStack(spacing: 12) {
-                    Circle().fill(FSColor.cardTop).frame(width: ReportsLayout.crest, height: ReportsLayout.crest)
+                    Circle().fill(FSColor.ledgerSurfacePanel).frame(width: ReportsLayout.crest, height: ReportsLayout.crest)
                     VStack(alignment: .leading, spacing: 8) { SkeletonBar(width: 120, height: 15); SkeletonBar(width: 180, height: 12) }
                     Spacer()
                 }
@@ -144,7 +144,7 @@ struct ParsesCard: View {
             case let .loaded(me):
                 let rows = ParseRows.rows(me)
                 if rows.isEmpty {
-                    Text(Copy.reportNoKills).font(ScaledType.body).foregroundStyle(FSColor.text)
+                    Text(Copy.reportNoKills).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(16)
                 } else {
@@ -185,23 +185,23 @@ struct ParseRowView: View {
 
     private var words: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(row.fight.encounter).font(ScaledType.name).foregroundStyle(FSColor.strong)
-            Text(ReportsCopy.parseMeta(row)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(row.fight.encounter).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
+            Text(ReportsCopy.parseMeta(row)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
-            if row.fight.newBest { TagView(text: Copy.reportNewBest, color: FSColor.gold) }
+            if row.fight.newBest { TagView(text: Copy.reportNewBest, color: FSColor.ledgerMetalGilt) }
         }
     }
 
     private func figure(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(ReportsCopy.figure(row.fight.value)).font(ReportsLayout.figure).foregroundStyle(FSColor.strong)
-                Text(ReportsCopy.unit(row.fight.unit)).font(ScaledType.label).foregroundStyle(FSColor.muted)
+                Text(ReportsCopy.figure(row.fight.value)).font(ReportsLayout.figure).foregroundStyle(FSColor.ledgerInk1)
+                Text(ReportsCopy.unit(row.fight.unit)).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
             }
             if let percentile = row.fight.percentile {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text(ReportsCopy.ordinal(percentile)).font(ReportsLayout.parseNumber).foregroundStyle(ParseLadder.color(ParseTier(percentile)))
-                    Text(Copy.reportPercentile).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(Copy.reportPercentile).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
         }
@@ -274,9 +274,9 @@ struct FightRowView: View {
             Circle().fill(dot).frame(width: ReportsLayout.outcomeDot, height: ReportsLayout.outcomeDot)
                 .frame(height: firstLine)
             VStack(alignment: .leading, spacing: 2) {
-                Text(ReportsCopy.title(row, pulls: pulls)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(ReportsCopy.title(row, pulls: pulls)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(ReportsCopy.meta(row)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(ReportsCopy.meta(row)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -294,8 +294,8 @@ struct FightRowView: View {
     private var dot: Color {
         switch row {
         case let .boss(fight): fight.kill ? FSColor.kill : FSColor.wipe
-        case .inProgress: FSColor.gold
-        case .trash, .loneTrash: FSColor.muted
+        case .inProgress: FSColor.ledgerMetalGilt
+        case .trash, .loneTrash: FSColor.ledgerInk2
         }
     }
 }
@@ -306,8 +306,8 @@ struct ReportSkeleton: View {
         VStack(alignment: .leading, spacing: 16) {
             SkeletonBar(width: 220, height: 30)
             SkeletonBar(width: 260, height: 12)
-            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.cardTop).frame(height: ReportsLayout.parseRow + 40)
-            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.cardTop).frame(height: ReportsLayout.fightRow * 4)
+            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.ledgerSurfacePanel).frame(height: ReportsLayout.parseRow + 40)
+            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.ledgerSurfacePanel).frame(height: ReportsLayout.fightRow * 4)
         }
         .padding(16)
         .accessibilityElement(children: .ignore)

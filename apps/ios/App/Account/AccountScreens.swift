@@ -96,7 +96,7 @@ struct SettingsScreen: View {
             }
             .task { deviceCount = (try? await session.devices())?.count }
         } else {
-            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity).background(FSColor.bg)
+            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity).background(FSColor.ledgerSurfaceCanvas)
         }
     }
 }

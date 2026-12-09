@@ -13,15 +13,15 @@ struct CoachCard: View {
             case .hidden:
                 EmptyView()
             case .writing:
-                line(Copy.coachWriting, color: FSColor.text)
+                line(Copy.coachWriting, color: FSColor.ledgerInk1)
             case .preparing:
-                line(Copy.coachPreparing, color: FSColor.text)
+                line(Copy.coachPreparing, color: FSColor.ledgerInk1)
             case .failed:
                 line(Copy.coachFailed, color: FSColor.wipe)
             case let .ready(review):
                 head(review)
                 ForEach(Coach.sections(review.review)) { section in sectionView(section) }
-                Text(ReportsCopy.coachFooter(review, clock: clock)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(ReportsCopy.coachFooter(review, clock: clock)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -35,7 +35,7 @@ struct CoachCard: View {
     }
 
     private func title(_ review: CoachReview) -> some View {
-        Text(Copy.coachTitle(spec: review.spec)).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+        Text(Copy.coachTitle(spec: review.spec)).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
     }
@@ -46,10 +46,10 @@ struct CoachCard: View {
             ForEach(Array(section.lines.enumerated()), id: \.offset) { _, line in
                 VStack(alignment: .leading, spacing: 2) {
                     if let title = line.title {
-                        Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                        Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    Text(line.body).font(ScaledType.body).foregroundStyle(FSColor.text)
+                    Text(line.body).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.top, 2)

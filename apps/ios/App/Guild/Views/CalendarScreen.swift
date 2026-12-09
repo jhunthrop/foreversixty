@@ -49,7 +49,7 @@ struct CalendarContentView: View {
     private var accessOffCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.calendarOff).font(ScaledType.bodyStrong).foregroundStyle(FSColor.wipe)
-            Text(Copy.calendarOffBody).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(Copy.calendarOffBody).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             SecondaryButton(title: Copy.calendarOpenSettings, action: actions.openSettings)
         }
         .raidCardBox(16).quietCard()
@@ -62,8 +62,8 @@ struct CalendarContentView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Toggle(isOn: Binding(get: { isOn }, set: { actions.setEnabled($0) })) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(Copy.calendarSwitch).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                        Text(Copy.calendarSwitchNote).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(Copy.calendarSwitch).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                        Text(Copy.calendarSwitchNote).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -71,7 +71,7 @@ struct CalendarContentView: View {
                 .disabled(accessOff)
                 .opacity(accessOff ? 0.5 : 1)
                 if state.sync == .removed {
-                    Text(Copy.calendarRemoved).font(ScaledType.meta).foregroundStyle(FSColor.gold)
+                    Text(Copy.calendarRemoved).font(ScaledType.meta).foregroundStyle(FSColor.ledgerMetalGilt)
                 }
                 if state.syncFailed {
                     Text(Copy.calendarSyncFailed).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
@@ -102,12 +102,12 @@ struct CalendarContentView: View {
             Group {
                 if large {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                        Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                         valueLabel(value)
                     }
                 } else {
                     HStack(spacing: 8) {
-                        Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                        Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                         Spacer(minLength: 8)
                         valueLabel(value)
                     }
@@ -127,12 +127,12 @@ struct CalendarContentView: View {
     /// text; a long value wraps in its own column, never under the chevron.
     private func valueLabel(_ value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(value).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(value).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .multilineTextAlignment(large ? .leading : .trailing)
                 .fixedSize(horizontal: false, vertical: true)
             Image(systemName: "chevron.up.chevron.down")
                 .font(ScaledType.meta.weight(.semibold))
-                .foregroundStyle(FSColor.muted)
+                .foregroundStyle(FSColor.ledgerInk2)
                 .accessibilityHidden(true)
         }
     }
@@ -146,14 +146,14 @@ struct CalendarContentView: View {
                 : AnyLayout(HStackLayout(alignment: .top, spacing: 12))) {
                 Image(systemName: "link")
                     .font(.callout)
-                    .foregroundStyle(FSColor.gold)
+                    .foregroundStyle(FSColor.ledgerMetalGilt)
                     .frame(width: 32, height: 32)
-                    .background(FSColor.gold.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyPill))
+                    .background(FSColor.ledgerMetalGilt.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyPill))
                     .fixedSize()
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(Copy.calendarLink).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                    Text(Copy.calendarLinkNote).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(Copy.calendarLink).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                    Text(Copy.calendarLinkNote).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -167,12 +167,12 @@ struct CalendarContentView: View {
     private var linkBody: some View {
         switch state.link {
         case .loading:
-            ProgressView().tint(FSColor.gold).frame(maxWidth: .infinity, minHeight: 48)
+            ProgressView().tint(FSColor.ledgerMetalGilt).frame(maxWidth: .infinity, minHeight: 48)
         case .failed:
             Text(state.linkMessage ?? Copy.calendarLinkError).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
             SecondaryButton(title: Copy.commonTryAgain, action: actions.retryLink)
         case .elsewhere:
-            Text(Copy.calendarLinkElsewhere).font(ScaledType.meta).foregroundStyle(FSColor.text)
+            Text(Copy.calendarLinkElsewhere).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             resetButton.frame(maxWidth: .infinity)
             messageLine

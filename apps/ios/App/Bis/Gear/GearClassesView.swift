@@ -36,6 +36,6 @@ struct GearClassesView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .parityContent()
         }
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
     }
 }

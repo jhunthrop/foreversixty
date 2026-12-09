@@ -57,7 +57,7 @@ struct SimResultView: View {
                     Image(systemName: "arrow.up.right.square").accessibilityHidden(true)
                 }
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(minHeight: 44)
             }
             .buttonStyle(.plain)
@@ -73,7 +73,7 @@ struct SimResultView: View {
             Label12(model.kind)
             meta(model).padding(.top, 4)
             answer(model.answer).padding(.top, 12)
-            Text(model.errorLine).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+            Text(model.errorLine).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true).padding(.top, 4)
         }
         .padding(16)
@@ -86,7 +86,7 @@ struct SimResultView: View {
         let className = Text(model.className).foregroundStyle(ClassColor.of(model.classSlug))
         return Text("\(model.specName) \(className)\(level)")
             .font(ScaledType.meta)
-            .foregroundStyle(FSColor.text)
+            .foregroundStyle(FSColor.ledgerInk1)
     }
 
     @ViewBuilder
@@ -99,18 +99,18 @@ struct SimResultView: View {
             }
             .accessibilityElement(children: .combine)
         case let .sentence(text):
-            Text(text).type(FSType.itemLg).foregroundStyle(FSColor.strong)
+            Text(text).type(FSType.itemLg).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     /// A Figure (spec 3.4): tabular Open Sans with its unit, never the display face.
     private func figure(_ value: String) -> some View {
-        Text(value).type(FSType.figureXl).foregroundStyle(FSColor.strong)
+        Text(value).type(FSType.figureXl).foregroundStyle(FSColor.ledgerInk1)
     }
 
     private var dpsWord: some View {
-        Text(Copy.bisUnitDps).font(ScaledType.bodyStrong).foregroundStyle(FSColor.muted)
+        Text(Copy.bisUnitDps).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk2)
     }
 
     private func gear(_ model: SimResultModel) -> some View {
@@ -158,7 +158,7 @@ struct ChangedCorner: View {
             path.addLine(to: CGPoint(x: 12, y: 12))
             path.closeSubpath()
         }
-        .fill(FSColor.gold)
+        .fill(FSColor.ledgerMetalGilt)
         .frame(width: 12, height: 12)
         .accessibilityHidden(true)
     }
@@ -183,6 +183,6 @@ struct SimResultSkeleton: View {
     }
 
     private func bar(_ width: CGFloat, _ height: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: 4).fill(FSColor.cardTop).frame(width: width, height: height)
+        RoundedRectangle(cornerRadius: 4).fill(FSColor.ledgerSurfacePanel).frame(width: width, height: height)
     }
 }

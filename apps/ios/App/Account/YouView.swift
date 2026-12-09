@@ -68,7 +68,7 @@ struct YouView: View {
             VStack(alignment: .leading, spacing: 0) {
                 // The head names the screen and the account on the band (N3); the bar has no title at rest.
                 BandHead(title: Copy.youTitle) {
-                    Text(summary.battletag).font(ScaledType.name).foregroundStyle(FSColor.strong)
+                    Text(summary.battletag).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
                     BandFact(Copy.youSignedInWith)
                 }
                 .accessibilityElement(children: .combine)
@@ -136,7 +136,7 @@ struct YouView: View {
             .buttonStyle(BrandButtonStyle(.destructive, height: 48))
             .padding(FSSpace.space4)
             .quietCard()
-            Text(summary.version).font(ScaledType.label).foregroundStyle(FSColor.mutedGround)
+            Text(summary.version).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
@@ -147,8 +147,8 @@ struct YouView: View {
         HStack(spacing: FSSpace.space3) {
             ClassCrest(className: character.className, size: 32)
             VStack(alignment: .leading, spacing: 2) {
-                Text(Copy.accountYouCharacter).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text("\(Text(character.name).foregroundStyle(ClassColor.of(character.className)))\(Text(" · \(character.place)").foregroundStyle(FSColor.muted))")
+                Text(Copy.accountYouCharacter).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text("\(Text(character.name).foregroundStyle(ClassColor.of(character.className)))\(Text(" · \(character.place)").foregroundStyle(FSColor.ledgerInk2))")
                     .font(ScaledType.meta)
             }
             Spacer(minLength: 0)
@@ -178,9 +178,9 @@ struct AboutView: View {
     private var about: some View {
         VStack(alignment: .leading, spacing: FSSpace.space4) {
             Seal(size: 64)
-            Text(Copy.appName).font(ScaledType.wordmark).tracking(2).foregroundStyle(FSColor.strong)
-            Text(version).font(ScaledType.body).foregroundStyle(FSColor.text)
-            Text(Copy.aboutNotAffiliated).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+            Text(Copy.appName).font(ScaledType.wordmark).tracking(2).foregroundStyle(FSColor.ledgerInk1)
+            Text(version).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
+            Text(Copy.aboutNotAffiliated).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -198,7 +198,7 @@ struct AccountRow: View {
     var chevron = false
     /// Opens the browser: the external glyph instead of the chevron.
     var external = false
-    var tint: Color = FSColor.strong
+    var tint: Color = FSColor.ledgerInk1
     /// The icon tile grows with the text, so a large glyph never spills over the title.
     @ScaledMetric(relativeTo: .callout) private var tile: CGFloat = 32
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -212,28 +212,28 @@ struct AccountRow: View {
                 : AnyLayout(HStackLayout(spacing: FSSpace.space3))) {
                 Image(systemName: icon)
                     .font(.callout)
-                    .foregroundStyle(tint == FSColor.strong ? FSColor.gold : tint)
+                    .foregroundStyle(tint == FSColor.ledgerInk1 ? FSColor.ledgerMetalGilt : tint)
                     .frame(width: tile, height: tile)
-                    .background(FSColor.gold.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyPill))
+                    .background(FSColor.ledgerMetalGilt.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyPill))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(ScaledType.bodyStrong).foregroundStyle(tint)
                     if let subtitle {
-                        Text(subtitle).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(subtitle).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     }
                 }
             }
             Spacer(minLength: FSSpace.space2)
-            if let tag { TagView(text: tag, color: FSColor.gold) }
+            if let tag { TagView(text: tag, color: FSColor.ledgerMetalGilt) }
             if let trailing {
-                Text(trailing).font(ScaledType.meta).foregroundStyle(FSColor.muted).multilineTextAlignment(.trailing)
+                Text(trailing).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).multilineTextAlignment(.trailing)
             }
             if external {
-                Image(systemName: "arrow.up.right.square").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: "arrow.up.right.square").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
             if chevron {
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
         }

@@ -109,7 +109,7 @@ struct ActivityView: View {
                         // The same words as Android, left-aligned under the list as the web's pager link
                         // (round 4, row 7), a 44 pt target; disabled while the page loads.
                         Button(action: actions.more) {
-                            Text(Copy.activityMore).type(FSType.bodyStrong).foregroundStyle(FSColor.gold)
+                            Text(Copy.activityMore).type(FSType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                                 .frame(minHeight: FSTarget.min)
                                 .contentShape(.rect)
                         }
@@ -144,7 +144,7 @@ struct ActivityView: View {
 }
 
 /// Activity's group chips on the band (round 5): 36 pt faces in 44 pt targets, the selected one in
-/// `teal` with a `tealEdge` hairline as the Segmented (round 4, row 9), scrolling sideways under a
+/// the gold selection as the Segmented, scrolling sideways under a
 /// trailing fade.
 struct ActivityFilterChips: View {
     let filter: ActivityFilter
@@ -184,12 +184,12 @@ struct ActivityFilterChips: View {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .type(FSType.chip)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(on ? FSColor.ledgerMetalGiltHi : FSColor.ledgerInk1)
                 .padding(.horizontal, FSSpace.space4)
                 .frame(height: ActivityFilterChips.face)
-                .background(on ? FSColor.teal : .clear, in: .rect(cornerRadius: ActivityFilterChips.radius))
-                .overlay { if configuration.isPressed { TealPress.veil.clipShape(.rect(cornerRadius: ActivityFilterChips.radius)) } }
-                .overlay(RoundedRectangle(cornerRadius: ActivityFilterChips.radius).strokeBorder(on ? FSColor.tealEdge : FSColor.rule, lineWidth: FSStroke.hairline))
+                .background { if on { GoldSelection(RoundedRectangle(cornerRadius: ActivityFilterChips.radius)) } }
+                .overlay { if configuration.isPressed { LedgerPress.veil.clipShape(.rect(cornerRadius: ActivityFilterChips.radius)) } }
+                .overlay { if !on { RoundedRectangle(cornerRadius: ActivityFilterChips.radius).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline) } }
                 // The 36 pt face in its 44 pt target.
                 .padding(.vertical, (FSTarget.min - ActivityFilterChips.face) / 2)
                 .contentShape(.rect)
@@ -204,7 +204,7 @@ struct ActivityNote: View {
 
     var body: some View {
         PanelBlock {
-            Text(text).type(FSType.small).foregroundStyle(FSColor.text).padding(.vertical, FSSpace.space2)
+            Text(text).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.vertical, FSSpace.space2)
         }
     }
 }
@@ -220,7 +220,7 @@ struct ActivitySignedOutView: View {
                 EmptyView()
             } content: {
                 PanelBlock {
-                    Text(Copy.activityOut).type(FSType.small).foregroundStyle(FSColor.text).padding(.vertical, FSSpace.space2)
+                    Text(Copy.activityOut).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.vertical, FSSpace.space2)
                     FSButton(Copy.signinButton, kind: .primary, action: signIn)
                         .disabled(signingIn)
                         .padding(.vertical, FSSpace.space3)

@@ -87,7 +87,7 @@ struct CharacterView: View {
             if CharacterPage.hasScore(profile) {
                 ScoreCard(profile: profile, openHow: actions.openHow)
             } else if CharacterPage.showsScoreSection(profile) {
-                ReportStateCard(title: CharacterPage.noScoreTitle(profile), detail: Copy.charNoScore(name: profile.character.name), color: FSColor.strong)
+                ReportStateCard(title: CharacterPage.noScoreTitle(profile), detail: Copy.charNoScore(name: profile.character.name), color: FSColor.ledgerInk1)
             }
             let builds = CharacterPage.builds(profile, clock: clock)
             if !builds.isEmpty {
@@ -103,9 +103,9 @@ struct CharacterView: View {
     private var notFound: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(Copy.charNotFound(name: ref.name)).font(ScaledType.lead).foregroundStyle(FSColor.strong)
+                Text(Copy.charNotFound(name: ref.name)).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(Copy.charNotFoundHelp).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.charNotFoundHelp).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             SecondaryButton(title: Copy.charSearchAgain, action: actions.searchAgain)
@@ -140,7 +140,7 @@ struct CharacterView: View {
     @ViewBuilder
     private func gear(_ profile: CharacterProfile) -> some View {
         if profile.gear.isEmpty {
-            Text(Copy.charNoGear(name: profile.character.name)).font(ScaledType.body).foregroundStyle(FSColor.text)
+            Text(Copy.charNoGear(name: profile.character.name)).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -162,9 +162,9 @@ struct CharacterView: View {
                         ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
                         : AnyLayout(HStackLayout())
                     layout {
-                        Text(Copy.charGap).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                        Text(Copy.charGap).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                         if !typeSize.isAccessibilitySize { Spacer() }
-                        Text(gap).font(ScaledType.tabular).foregroundStyle(FSColor.strong).fixedSize()
+                        Text(gap).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1).fixedSize()
                     }
                     .padding(.vertical, typeSize.isAccessibilitySize ? 10 : 0)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -185,12 +185,12 @@ struct CharacterView: View {
                 if index > 0 { Divider().overlay(FSColor.lineSoft) }
                 HStack(spacing: 12) {
                     Image(systemName: "point.3.connected.trianglepath.dotted").font(.system(size: 16))
-                        .foregroundStyle(FSColor.goldHover).frame(width: 36, height: 36)
+                        .foregroundStyle(FSColor.ledgerMetalGiltHi).frame(width: 36, height: 36)
                         .background(GameColors.controlFill, in: .rect(cornerRadius: FSRadius.legacyControl))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(build.trees).font(ScaledType.tabular.weight(.bold)).foregroundStyle(FSColor.strong)
-                        Text(build.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(build.trees).font(ScaledType.tabular.weight(.bold)).foregroundStyle(FSColor.ledgerInk1)
+                        Text(build.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -204,10 +204,10 @@ struct CharacterView: View {
                 Divider().overlay(FSColor.lineSoft)
                 Button(action: openPlanner) {
                     HStack {
-                        Text(Copy.charOpenPlanner).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                        Text(Copy.charOpenPlanner).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer()
-                        Image(systemName: "chevron.right").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                        Image(systemName: "chevron.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
                     }
                     .padding(.horizontal, 16)
                     .frame(minHeight: 52)
@@ -222,9 +222,9 @@ struct CharacterView: View {
     private func linkRow(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack {
-                Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                 Spacer()
-                Image(systemName: "arrow.up.right").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                Image(systemName: "arrow.up.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
             }
             .padding(.horizontal, 16)
             .frame(minHeight: 52)
@@ -249,8 +249,8 @@ struct CharacterHead: View {
         } facts: {
             if yours || profile.supporter {
                 HStack(spacing: 8) {
-                    if yours { TagView(text: Copy.charYou, color: FSColor.gold) }
-                    if profile.supporter { TagView(text: Copy.sharedPremiumSupporterChip, color: FSColor.goldHover, systemImage: "heart.fill") }
+                    if yours { TagView(text: Copy.charYou, color: FSColor.ledgerMetalGilt) }
+                    if profile.supporter { TagView(text: Copy.sharedPremiumSupporterChip, color: FSColor.ledgerMetalGiltHi, systemImage: "heart.fill") }
                 }
             }
             BandFact(CharacterPage.descriptor(profile, specs: specs))
@@ -270,13 +270,13 @@ struct ScoreCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Label12(Copy.charScore, color: FSColor.gold)
+                    Label12(Copy.charScore, color: FSColor.ledgerMetalGilt)
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .firstTextBaseline, spacing: 8) { figure; tier }
                         VStack(alignment: .leading, spacing: 4) { figure; tier }
                     }
                     if let asOf = CharacterPage.asOf(profile.asOf) {
-                        Text(asOf).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(asOf).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     }
                 }
                 .accessibilityElement(children: .ignore)
@@ -292,7 +292,7 @@ struct ScoreCard: View {
             // The link's 44 pt target reaches past its line, so the card ends at its own padding.
             Button(Copy.charHow, action: openHow)
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .contentShape(Rectangle().inset(by: -RankingsLayout.linkSlop))
         }
         .padding(.horizontal, 16)
@@ -305,7 +305,7 @@ struct ScoreCard: View {
 private extension ScoreCard {
     /// The figure never breaks (`1,83` / `0`); at the largest sizes the tier drops under it.
     var figure: some View {
-        Text(CharacterPage.score(profile)).font(ScaledType.scoreFigure).foregroundStyle(FSColor.strong).fixedSize()
+        Text(CharacterPage.score(profile)).font(ScaledType.scoreFigure).foregroundStyle(FSColor.ledgerInk1).fixedSize()
     }
 
     @ViewBuilder
@@ -326,17 +326,17 @@ struct ScoreBarRow: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
             : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
         layout {
-            Text(bar.label).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(bar.label).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .frame(width: typeSize.isAccessibilitySize ? nil : RankingsLayout.barLabel, alignment: .leading)
             HStack(spacing: 10) {
                 GeometryReader { proxy in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(FSColor.cardTop)
-                        Capsule().fill(FSColor.gold).frame(width: proxy.size.width * bar.fraction)
+                        Capsule().fill(FSColor.ledgerSurfacePanel)
+                        Capsule().fill(FSColor.ledgerMetalGilt).frame(width: proxy.size.width * bar.fraction)
                     }
                 }
                 .frame(height: RankingsLayout.bar)
-                Text("\(bar.value)").font(ScaledType.tabularMeta.weight(.semibold)).foregroundStyle(FSColor.strong)
+                Text("\(bar.value)").font(ScaledType.tabularMeta.weight(.semibold)).foregroundStyle(FSColor.ledgerInk1)
                     .frame(minWidth: 34, alignment: .trailing)
                     .fixedSize()
             }
@@ -398,9 +398,9 @@ struct FightLineView: View {
 
     private var words: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(line.encounter).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+            Text(line.encounter).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(line.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(line.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -408,13 +408,13 @@ struct FightLineView: View {
     private func figure(_ alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(line.value).font(ScaledType.tabular).foregroundStyle(FSColor.strong)
-                Text(line.unit).font(ScaledType.label).foregroundStyle(FSColor.muted)
+                Text(line.value).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
+                Text(line.unit).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
             }
             if !recent, let percentile = line.percentile {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text(ReportsCopy.ordinal(percentile)).font(ReportsLayout.parseNumber).foregroundStyle(ParseLadder.color(ParseTier(percentile)))
-                    Text(Copy.charPercentile).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(Copy.charPercentile).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
         }
@@ -427,11 +427,11 @@ struct CharacterSkeleton: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 14) {
-                Circle().fill(FSColor.cardTop).frame(width: RankingsLayout.headCrest, height: RankingsLayout.headCrest)
+                Circle().fill(FSColor.ledgerSurfacePanel).frame(width: RankingsLayout.headCrest, height: RankingsLayout.headCrest)
                 VStack(alignment: .leading, spacing: 8) { SkeletonBar(width: 160, height: 24); SkeletonBar(width: 220, height: 12) }
             }
-            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.cardTop).frame(height: 240)
-            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.cardTop).frame(height: RankingsLayout.bestRow * 2)
+            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.ledgerSurfacePanel).frame(height: 240)
+            RoundedRectangle(cornerRadius: FSRadius.legacyPanel).fill(FSColor.ledgerSurfacePanel).frame(height: RankingsLayout.bestRow * 2)
         }
         .padding(16)
         .accessibilityElement(children: .ignore)

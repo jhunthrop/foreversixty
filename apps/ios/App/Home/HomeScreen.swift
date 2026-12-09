@@ -90,8 +90,8 @@ struct HomeTab: View {
             NavigationStack {
                 VStack(alignment: .leading, spacing: 12) {
                     if me != nil {
-                        Text(Copy.signinNoCharsTitle).font(ScaledType.sec).foregroundStyle(FSColor.strong)
-                        Text(Copy.signinNoCharsBody).font(ScaledType.body).foregroundStyle(FSColor.muted)
+                        Text(Copy.signinNoCharsTitle).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
+                        Text(Copy.signinNoCharsBody).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2)
                     } else if meFailed {
                         Text(Copy.homeAnswerFailed).font(ScaledType.lead).foregroundStyle(FSColor.wipe)
                         SecondaryButton(title: Copy.commonTryAgain, systemImage: "arrow.clockwise") { Task { await loadMe() } }
@@ -100,7 +100,7 @@ struct HomeTab: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(FSColor.bg)
+                .background(FSColor.ledgerSurfaceCanvas)
             }
             .task { await loadMe() }
         }

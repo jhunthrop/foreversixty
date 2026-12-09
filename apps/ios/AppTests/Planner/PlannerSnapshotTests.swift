@@ -91,7 +91,7 @@ struct PlannerSnapshotTests {
     @Test("F13.3 the share confirm with a title")
     func share() {
         let sheet = VStack(spacing: 0) {
-            Capsule().fill(FSColor.muted.opacity(0.6)).frame(width: 36, height: 5).padding(.top, 6)
+            Capsule().fill(FSColor.ledgerInk2.opacity(0.6)).frame(width: 36, height: 5).padding(.top, 6)
             PlannerShareSheet(title: .constant("Elemental raid"), signedIn: true, state: .idle, proceed: {}, cancel: {})
         }
         .frame(height: 560)

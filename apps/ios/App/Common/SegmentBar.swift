@@ -23,26 +23,26 @@ struct SegmentBar<Item: Hashable>: View {
                 Button { select(item) } label: {
                     Text(title(item))
                         .font(ScaledType.segment)
-                        .foregroundStyle(checked ? FSColor.strong : FSColor.muted)
+                        .foregroundStyle(checked ? FSColor.ledgerInk1 : FSColor.ledgerInk2)
                         .lineLimit(1)
                         .minimumScaleFactor(Self.minimumScale)
                         .padding(.horizontal, 8)
                         .padding(.vertical, typeSize.isAccessibilitySize ? 10 : 0)
                         .frame(maxWidth: .infinity, minHeight: Self.minHeight)
                         .overlay(alignment: .top) {
-                            if typeSize.isAccessibilitySize, item != items.first { FSColor.line.frame(height: 1) }
+                            if typeSize.isAccessibilitySize, item != items.first { FSColor.ledgerLineInset.frame(height: 1) }
                         }
-                        .background(checked ? FSColor.gold.opacity(0.12) : .clear)
-                        .overlay(alignment: .bottom) { if checked { FSColor.gold.frame(height: 2) } }
+                        .background(checked ? FSColor.ledgerMetalGilt.opacity(0.12) : .clear)
+                        .overlay(alignment: .bottom) { if checked { FSColor.ledgerMetalGilt.frame(height: 2) } }
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(checked ? .isSelected : [])
             }
         }
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
         .clipShape(.rect(cornerRadius: FSRadius.legacyControl))
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset, lineWidth: 1))
         .haptic(.selection, trigger: selection)
     }
 }

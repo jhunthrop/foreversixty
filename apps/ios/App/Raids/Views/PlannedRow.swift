@@ -21,11 +21,11 @@ struct PlannedRow: View {
                 DateBlock(date: raid.startsAt, clock: clock, width: large ? 56 : 48, height: 52)
                     .frame(width: large ? 56 : nil)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(raid.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong).lineLimit(2)
-                    Text(clock.when(raid.startsAt, now: now)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(raid.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1).lineLimit(2)
+                    Text(clock.when(raid.startsAt, now: now)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     HStack(spacing: 8) {
                         Text(raid.size == nil ? facts.countLine : facts.ratio)
-                            .font(ScaledType.tabularMeta).foregroundStyle(FSColor.strong)
+                            .font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk1)
                         if let fill = facts.fill, !large { FillBar(fill: fill, width: 64) }
                     }
                     // Large text: the chip moves under the title and wraps inside the row.
@@ -49,7 +49,7 @@ struct PlannedRow: View {
         let (text, color): (String, Color) = switch chip {
         case let .status(status): (status.label, TagView.color(for: status))
         case let .signed(text): (text, FSColor.kill)
-        case .notSigned: (Copy.raidChipNotSigned, FSColor.gold)
+        case .notSigned: (Copy.raidChipNotSigned, FSColor.ledgerMetalGilt)
         }
         if wraps {
             WrappingTag(text: text, color: color)

@@ -98,9 +98,9 @@ struct PaperdollCell: View {
             .opacity(look == nil ? PaperdollLayout.emptyOpacity : 1)
             .overlay(alignment: .topTrailing) {
                 if slot.better {
-                    Circle().fill(FSColor.gold)
+                    Circle().fill(FSColor.ledgerMetalGilt)
                         .frame(width: PaperdollLayout.dot, height: PaperdollLayout.dot)
-                        .overlay(Circle().stroke(FSColor.raised, lineWidth: 2))
+                        .overlay(Circle().stroke(FSColor.ledgerSurfacePanel, lineWidth: 2))
                         .offset(x: PaperdollLayout.dotOffset, y: -PaperdollLayout.dotOffset)
                 }
             }
@@ -113,7 +113,7 @@ struct PaperdollCell: View {
                 .fixedSize(horizontal: false, vertical: true)
             // An unknown item's name already carries its slot (`Wrist · Item 288887`).
             if PaperdollModel.showsSlotLine(slot) {
-                Text(micro).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(micro).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -125,7 +125,7 @@ struct PaperdollCell: View {
 
     private var nameColor: Color {
         if let look = slot.look { return ItemQuality(value: look.quality).text }
-        return FSColor.muted
+        return FSColor.ledgerInk2
     }
 
     /// `Head · ilvl 61`, or the slot word alone.

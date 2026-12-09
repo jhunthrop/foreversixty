@@ -38,7 +38,7 @@ struct GameIcon: View {
 /// cream, as the tab roots' sections) with an optional tabular count in the surface's secondary ink.
 struct SectionLabel: View {
     let text: String
-    var color: Color = FSColor.cream
+    var color: Color = FSColor.ledgerInk1
     var trailing: String?
     @Environment(\.subInk) private var subInk
 
@@ -60,10 +60,10 @@ extension TagView {
 
     static func color(for chip: RaidChip) -> Color {
         switch chip {
-        case .planned: FSColor.gold
+        case .planned: FSColor.ledgerMetalGilt
         case .cancelled: FSColor.wipe
         case .done: FSColor.kill
-        case .locked, .ended: FSColor.muted
+        case .locked, .ended: FSColor.ledgerInk2
         }
     }
 }
@@ -78,9 +78,9 @@ struct DateBlock: View {
     var body: some View {
         let parts = clock.dateBlock(date)
         VStack(spacing: 0) {
-            Text(parts.weekday).font(ScaledType.label).foregroundStyle(FSColor.muted)
-            Text(parts.day).font(ScaledType.tabularDay).foregroundStyle(FSColor.strong)
-            Text(parts.month).font(ScaledType.label).foregroundStyle(FSColor.muted)
+            Text(parts.weekday).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
+            Text(parts.day).font(ScaledType.tabularDay).foregroundStyle(FSColor.ledgerInk1)
+            Text(parts.month).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
         }
         // The block keeps its width at every size; its words shrink, never break.
         .lineLimit(1)
@@ -89,8 +89,8 @@ struct DateBlock: View {
         .padding(.horizontal, 2)
         .frame(width: width)
         .frame(minHeight: height)
-        .background(FSColor.bg.opacity(0.5), in: .rect(cornerRadius: FSRadius.legacyControl))
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line))
+        .background(FSColor.ledgerSurfaceCanvas.opacity(0.5), in: .rect(cornerRadius: FSRadius.legacyControl))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
         .accessibilityHidden(true)
     }
 }
@@ -105,7 +105,7 @@ struct FillBar: View {
         Capsule().fill(FSColor.lineSoft)
             .overlay(alignment: .leading) {
                 GeometryReader { proxy in
-                    Capsule().fill(muted ? FSColor.muted : FSColor.gold).frame(width: proxy.size.width * fill)
+                    Capsule().fill(muted ? FSColor.ledgerInk2 : FSColor.ledgerMetalGilt).frame(width: proxy.size.width * fill)
                 }
             }
             .frame(width: width, height: 8)
@@ -137,12 +137,12 @@ struct CountBlock: View {
         VStack(alignment: .leading, spacing: 6) {
             if typeSize.isAccessibilitySize {
                 // Large text: the count above a full-width bar (spec 10).
-                Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 if let fill = facts.fill { FillBar(fill: fill, width: nil, muted: muted) }
             } else {
                 HStack(spacing: 12) {
                     if let fill = facts.fill { FillBar(fill: fill, width: 120, muted: muted) }
-                    Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                    Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 }
             }
             Text(facts.breakdown).font(ScaledType.meta).foregroundStyle(subInk)
@@ -166,7 +166,7 @@ struct GoldLinkStyle: ButtonStyle {
             .font(ScaledType.bodyStrong)
             .lineLimit(1)
             .minimumScaleFactor(0.6)
-            .foregroundStyle(configuration.isPressed ? FSColor.goldHover : FSColor.gold)
+            .foregroundStyle(configuration.isPressed ? FSColor.ledgerMetalGiltHi : FSColor.ledgerMetalGilt)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
     }

@@ -20,7 +20,7 @@ struct HomeSkeleton: View {
             VStack(spacing: 0) {
                 ForEach(0..<HomePresenter.visibleRows, id: \.self) { _ in
                     HStack(alignment: .top, spacing: 12) {
-                        RoundedRectangle(cornerRadius: FSRadius.legacyPill).fill(FSColor.cardTop).frame(width: 44, height: 44)
+                        RoundedRectangle(cornerRadius: FSRadius.legacyPill).fill(FSColor.ledgerSurfacePanel).frame(width: 44, height: 44)
                         VStack(alignment: .leading, spacing: 6) {
                             bar(width: 180, height: 14)
                             bar(width: 140, height: 11)
@@ -36,7 +36,7 @@ struct HomeSkeleton: View {
             .quietCard()
             .padding(.horizontal, 16)
             .padding(.top, 16)
-            Text(Copy.homeAnswerLoading).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(Copy.homeAnswerLoading).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .padding(16)
         }
         .accessibilityElement(children: .ignore)
@@ -44,6 +44,6 @@ struct HomeSkeleton: View {
     }
 
     private func bar(width: CGFloat, height: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: 4).fill(FSColor.cardTop).frame(width: width, height: height)
+        RoundedRectangle(cornerRadius: 4).fill(FSColor.ledgerSurfacePanel).frame(width: width, height: height)
     }
 }

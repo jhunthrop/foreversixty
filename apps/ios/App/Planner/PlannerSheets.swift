@@ -12,7 +12,7 @@ struct PlannerRaceSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(Copy.planRaceSheet).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+            Text(Copy.planRaceSheet).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
                 .padding(EdgeInsets(top: 20, leading: 16, bottom: 8, trailing: 16))
                 .accessibilityAddTraits(.isHeader)
             ScrollView {
@@ -20,10 +20,10 @@ struct PlannerRaceSheet: View {
                     ForEach(races, id: \.id) { race in
                         Button { pick(race.slug) } label: {
                             HStack {
-                                Text(race.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                                Text(race.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                                 Spacer()
                                 if race.slug == selected {
-                                    Image(systemName: "checkmark").foregroundStyle(FSColor.gold).accessibilityHidden(true)
+                                    Image(systemName: "checkmark").foregroundStyle(FSColor.ledgerMetalGilt).accessibilityHidden(true)
                                 }
                             }
                             .padding(.horizontal, 16)
@@ -37,7 +37,7 @@ struct PlannerRaceSheet: View {
                 }
             }
         }
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
         .presentationDetents([.medium, .large])
     }
 }
@@ -50,21 +50,21 @@ struct PlannerLevelSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(Copy.planLevelSheet).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+            Text(Copy.planLevelSheet).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
                 .accessibilityAddTraits(.isHeader)
             Stepper {
-                Text(Copy.planLevel(n: level)).font(ScaledType.tabularDay).foregroundStyle(FSColor.strong)
+                Text(Copy.planLevel(n: level)).font(ScaledType.tabularDay).foregroundStyle(FSColor.ledgerInk1)
             } onIncrement: {
                 set(min(PlannerRules.maxLevel, level + 1))
             } onDecrement: {
                 set(max(minimum, level - 1))
             }
             Text(Copy.planLevelSheetLine(n: PlannerRules.pointsAvailable(atLevel: level)))
-                .font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
         .presentationDetents([.height(220), .medium])
     }
 }
@@ -80,13 +80,13 @@ struct PlannerShareSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(Copy.planShareTitle).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+                Text(Copy.planShareTitle).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
                     .accessibilityAddTraits(.isHeader)
-                Text(Copy.planShareIntro).font(ScaledType.body).foregroundStyle(FSColor.text)
+                Text(Copy.planShareIntro).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(fields, id: \.self) { field in
-                        Text("· " + field).font(ScaledType.body).foregroundStyle(FSColor.text)
+                        Text("· " + field).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -101,13 +101,13 @@ struct PlannerShareSheet: View {
                 Button(Copy.commonCancel, action: cancel)
                     .buttonStyle(BrandButtonStyle(.quiet, height: 48))
                 if signedIn {
-                    Text(Copy.planShareSignedIn).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(Copy.planShareSignedIn).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(EdgeInsets(top: 22, leading: 16, bottom: 16, trailing: 16))
         }
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
     }
 
     private var trimmed: String { title.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -122,15 +122,15 @@ struct PlannerShareSheet: View {
             HStack {
                 TextField("", text: limited)
                     .font(ScaledType.body)
-                    .foregroundStyle(FSColor.strong)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .accessibilityLabel(Copy.planShareTitleField)
                 Text(Copy.planShareTitleCount(n: title.count, max: PlannerEditorModel.titleLimit))
-                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
             }
             .padding(.horizontal, 12)
             .frame(minHeight: 48)
-            .background(FSColor.raised, in: .rect(cornerRadius: FSRadius.legacyControl))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.gold, lineWidth: 1))
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyControl))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerMetalGilt, lineWidth: 1))
         }
     }
 

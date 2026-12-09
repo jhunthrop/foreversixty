@@ -186,7 +186,7 @@ struct ItemQuality: Equatable {
         case 3: FSColor.rarityRare
         case 4: FSColor.rarityEpic
         case 5: FSColor.rarityLegendary
-        default: FSColor.line
+        default: FSColor.ledgerLineInset
         }
     }
 
@@ -195,7 +195,7 @@ struct ItemQuality: Equatable {
         switch value {
         case 3: FSColor.rarityRareText
         case 4: FSColor.rarityEpicText
-        case nil: FSColor.muted
+        case nil: FSColor.ledgerInk2
         default: border
         }
     }

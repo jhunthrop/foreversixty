@@ -32,7 +32,7 @@ struct ClassCrest: View {
     var body: some View {
         let color = ClassColor.of(className)
         ZStack {
-            Circle().fill(FSColor.raised)
+            Circle().fill(FSColor.ledgerSurfacePanel)
             if let image = BrandImages.crest(className) {
                 Image(uiImage: image).resizable().scaledToFill()
             }
@@ -73,7 +73,7 @@ struct Seal: View {
             if let image = BrandImages.seal {
                 Image(uiImage: image).resizable().scaledToFit()
             } else {
-                Circle().stroke(FSColor.gold, lineWidth: 2)
+                Circle().stroke(FSColor.ledgerMetalGilt, lineWidth: 2)
             }
         }
         .frame(width: size, height: size)

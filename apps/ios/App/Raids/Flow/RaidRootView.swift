@@ -77,7 +77,7 @@ struct RaidRootView: View {
     @ViewBuilder
     private func noGuild(_ recruiting: RecruitingContent) -> some View {
         if let raidsOpen = recruiting.raidsOpen {
-            Text(raidsOpen).type(RowType.sub).foregroundStyle(FSColor.text).frame(maxWidth: .infinity, alignment: .leading)
+            Text(raidsOpen).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1).frame(maxWidth: .infinity, alignment: .leading)
         }
         if !recruiting.rows.isEmpty {
             PanelSection(recruiting.heading, frame: .plain) {
@@ -86,7 +86,7 @@ struct RaidRootView: View {
                         EmptyView()
                     } trail: {
                         if let applied = row.applied {
-                            Text(applied).type(RowType.sub).foregroundStyle(FSColor.muted)
+                            Text(applied).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
                         } else {
                             Button(Copy.raidTabApply) { actions.apply(row) }.buttonStyle(FSButtonStyle(fullWidth: false))
                         }
@@ -174,7 +174,7 @@ struct RaidGuildView: View {
     @ViewBuilder
     private var raidsOpen: some View {
         if let line = content.raidsOpen {
-            Text(line).type(RowType.sub).foregroundStyle(FSColor.text)
+            Text(line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("guild-raids-open")
         }
@@ -207,7 +207,7 @@ private struct ComingFoot: View {
     var body: some View {
         if answers != nil || cover != nil || notSynced != nil {
             VStack(alignment: .leading, spacing: FSSpace.space2) {
-                if let answers { Text(answers).type(RowType.sub).foregroundStyle(FSColor.muted) }
+                if let answers { Text(answers).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
                 if let cover {
                     if cover.more > 0 {
                         // The names it leaves out are on the raid page's cover list (round 5, row 4).
@@ -221,9 +221,9 @@ private struct ComingFoot: View {
                 if let notSynced {
                     Button { openUnsynced(notSynced.keys) } label: {
                         HStack(spacing: FSSpace.space1) {
-                            Text(notSynced.line).type(RowType.sub).foregroundStyle(FSColor.text)
+                            Text(notSynced.line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            Image(systemName: "chevron.right").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                            Image(systemName: "chevron.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
                         }
                         .frame(minHeight: FSTarget.min)
                         .contentShape(.rect)
@@ -234,7 +234,7 @@ private struct ComingFoot: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, FSSpace.rowPadY)
-            .overlay(alignment: .top) { Hairline(FSColor.line) }
+            .overlay(alignment: .top) { Hairline(FSColor.ledgerLineInset) }
         }
     }
 }
@@ -251,11 +251,11 @@ private struct CoverLine: View {
     var body: some View {
         WrapLayout(spacing: FSSpace.space1, lineSpacing: FSSpace.space1, centresLines: true) {
             if !content.missing.isEmpty {
-                Text(Copy.raidTabCoverLabel).foregroundStyle(FSColor.muted)
+                Text(Copy.raidTabCoverLabel).foregroundStyle(FSColor.ledgerInk2)
             }
             gaps(content.missing + content.short)
             if content.more > 0 {
-                Text(Copy.raidTabAndMore(names: "", n: content.more).trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.gold)
+                Text(Copy.raidTabAndMore(names: "", n: content.more).trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.ledgerMetalGilt)
             }
         }
         .type(RowType.sub)
@@ -269,11 +269,11 @@ private struct CoverLine: View {
         ForEach(Array(gaps.enumerated()), id: \.offset) { index, gap in
             HStack(spacing: 0) {
                 if index > 0 {
-                    Text(RaidFlowPresenter.separator.trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.muted)
+                    Text(RaidFlowPresenter.separator.trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.ledgerInk2)
                         .padding(.trailing, FSSpace.space1)
                 }
                 CoverIcon(icon: gap.icon, build: build ?? "")
-                Text("\(Text(gap.name).foregroundColor(FSColor.wipe))\(Text(count(gap)).foregroundColor(FSColor.muted))")
+                Text("\(Text(gap.name).foregroundColor(FSColor.wipe))\(Text(count(gap)).foregroundColor(FSColor.ledgerInk2))")
             }
             .lineLimit(1)
             .fixedSize()
@@ -335,7 +335,7 @@ struct RaidHeadView: View {
                 RaidAnswerControl(content: content, actions: actions).padding(.top, FSSpace.space3)
                 if let notes {
                     Text((try? AttributedString(markdown: notes)) ?? AttributedString(notes))
-                        .type(RowType.sub).foregroundStyle(FSColor.text)
+                        .type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
                         .lineLimit(Self.notesLines)
                         .padding(.top, FSSpace.space4)
                 }
@@ -345,14 +345,14 @@ struct RaidHeadView: View {
     }
 
     private var headLineText: some View {
-        Text(content.headLine).type(RowType.sub).foregroundStyle(FSColor.muted)
+        Text(content.headLine).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
     }
 
     private var line: some View {
         HStack(spacing: FSSpace.space3) {
             ZoneIcon(icon: content.icon)
             VStack(alignment: .leading, spacing: 0) {
-                Text(content.zone).type(FSType.item).foregroundStyle(FSColor.strong).accessibilityAddTraits(.isHeader)
+                Text(content.zone).type(FSType.item).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
                 // One line, as the mock holds it (shrinking a little); at the accessibility sizes it wraps,
                 // since the time carries meaning and never truncates (spec 3.2).
                 if typeSize.isAccessibilitySize {
@@ -360,8 +360,8 @@ struct RaidHeadView: View {
                 } else {
                     headLineText.lineLimit(1).minimumScaleFactor(Self.lineScale)
                 }
-                if let invites = content.invites { Text(invites).type(RowType.sub).foregroundStyle(FSColor.muted) }
-                if let who = content.who { Text(who).type(RowType.sub).foregroundStyle(FSColor.muted) }
+                if let invites = content.invites { Text(invites).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
+                if let who = content.who { Text(who).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -377,7 +377,7 @@ struct ZoneIcon: View {
     var body: some View {
         ItemIconView(icon: icon, quality: nil, build: build ?? "", size: FSSize.icon40)
             .clipShape(.rect(cornerRadius: FSRadius.control))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.line, lineWidth: FSStroke.hairline))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline))
             .parityItem(.image)
     }
 }
@@ -406,7 +406,7 @@ private struct RoleRow: View {
         }
         .padding(.vertical, FSSpace.rowPadY)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.line) } }
+        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.ledgerLineInset) } }
         .accessibilityElement(children: .combine)
         .parityItem(.row)
     }
@@ -415,24 +415,24 @@ private struct RoleRow: View {
         let tone: Color = switch line.tone {
         case .met: FSColor.kill
         case .short: FSColor.wipe
-        case .plain: FSColor.strong
+        case .plain: FSColor.ledgerInk1
         }
         let tally = Text(line.tally).foregroundColor(tone)
-        let head = Text("\(line.role) \(tally)").foregroundColor(FSColor.strong)
+        let head = Text("\(line.role) \(tally)").foregroundColor(FSColor.ledgerInk1)
         guard let split = line.split else { return head }
         let tail = Text(RaidFlowPresenter.separator + split).font(.custom(FSFont.body, size: FSType.item.size, relativeTo: .body))
-        return Text("\(head)\(tail.foregroundColor(FSColor.muted))")
+        return Text("\(head)\(tail.foregroundColor(FSColor.ledgerInk2))")
     }
 
     /// The names in class colour, `, ` between; past five `and N more`.
     private var names: Text {
-        guard !line.people.isEmpty else { return Text(line.names).foregroundColor(FSColor.muted) }
+        guard !line.people.isEmpty else { return Text(line.names).foregroundColor(FSColor.ledgerInk2) }
         let named = line.people.enumerated().reduce(Text("")) { text, entry in
             let name = Text(entry.element.text).foregroundColor(ClassColor.of(entry.element.className))
-            return entry.offset == 0 ? name : Text("\(text)\(Text(RaidFlowPresenter.nameSeparator).foregroundColor(FSColor.muted))\(name)")
+            return entry.offset == 0 ? name : Text("\(text)\(Text(RaidFlowPresenter.nameSeparator).foregroundColor(FSColor.ledgerInk2))\(name)")
         }
         guard line.more > 0 else { return named }
-        return Text("\(named)\(Text(Copy.raidTabAndMore(names: "", n: line.more)).foregroundColor(FSColor.muted))")
+        return Text("\(named)\(Text(Copy.raidTabAndMore(names: "", n: line.more)).foregroundColor(FSColor.ledgerInk2))")
     }
 }
 
@@ -444,12 +444,12 @@ struct RaidNightBlock: View {
         PanelSection(Copy.raidTabRaidNight, frame: .plain) {
             HStack(spacing: FSSpace.space2) {
                 Circle().fill(FSColor.kill).frame(width: RaidLiveCard.liveDot, height: RaidLiveCard.liveDot).accessibilityHidden(true)
-                Text(content.live.eyebrow).type(FSType.bodyStrong).foregroundStyle(FSColor.strong).accessibilityAddTraits(.isHeader)
+                Text(content.live.eyebrow).type(FSType.bodyStrong).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
             }
             .padding(.top, FSSpace.space3)
             RaidNote(content.live.line).padding(.top, -FSSpace.space1).padding(.bottom, FSSpace.space2)
             if !content.roles.isEmpty {
-                Hairline(FSColor.line)
+                Hairline(FSColor.ledgerLineInset)
                 RoleRowsView(roles: content.roles)
             }
         }
@@ -469,7 +469,7 @@ struct RaidNote: View {
     var body: some View {
         Text(text)
             .type(FSType.small)
-            .foregroundStyle(strong ? FSColor.strong : FSColor.text)
+            .foregroundStyle(strong ? FSColor.ledgerInk1 : FSColor.ledgerInk1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, FSSpace.space2)
     }
@@ -542,7 +542,7 @@ struct ReadyPanelList: View {
             .disabled(row.link == nil)
         }
         if let stamp = content.stamp {
-            Text(stamp).type(FSType.small).foregroundStyle(FSColor.muted).padding(.vertical, FSSpace.space2)
+            Text(stamp).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).padding(.vertical, FSSpace.space2)
         }
     }
 }

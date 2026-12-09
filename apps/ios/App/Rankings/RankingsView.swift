@@ -67,7 +67,7 @@ struct RankingsView: View {
             // Your row exists only for a signed-in viewer's current character.
             let own = account.current == nil ? OwnRow.none : OwnRow.placement(rows: content.rows, characterRank: content.first.characterRank)
             if content.rows.isEmpty {
-                Text(Copy.rankEmpty).font(ScaledType.body).foregroundStyle(FSColor.text)
+                Text(Copy.rankEmpty).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -78,7 +78,7 @@ struct RankingsView: View {
                         withAnimation { proxy.scrollTo(rank, anchor: .center) }
                     }
                     .font(ScaledType.bodyStrong)
-                    .foregroundStyle(FSColor.gold)
+                    .foregroundStyle(FSColor.ledgerMetalGilt)
                     .multilineTextAlignment(.leading)
                     .frame(minHeight: 44)
                 }
@@ -141,7 +141,7 @@ struct RankingsView: View {
             }
             .padding(16)
         } else if content.hasMorePages && content.offlineSince == nil {
-            ProgressView().tint(FSColor.gold).frame(maxWidth: .infinity, minHeight: ReportsLayout.spinnerRow)
+            ProgressView().tint(FSColor.ledgerMetalGilt).frame(maxWidth: .infinity, minHeight: ReportsLayout.spinnerRow)
                 .accessibilityLabel(Copy.rankLoadingMore)
         }
     }
@@ -190,11 +190,11 @@ struct FilterLine: View {
                 if !signedIn {
                     Button(choose, action: actions.chooseSpec)
                         .font(ScaledType.bodyStrong)
-                        .foregroundStyle(FSColor.gold)
+                        .foregroundStyle(FSColor.ledgerMetalGilt)
                         .frame(minHeight: 44)
                 }
                 Text(RankingsCopy.filterLine(filters, encounterName: encounterName))
-                    .font(ScaledType.meta).foregroundStyle(FSColor.nav)
+                    .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -220,7 +220,7 @@ struct AnswerCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label12(Copy.rankLabel, color: FSColor.gold)
+            Label12(Copy.rankLabel, color: FSColor.ledgerMetalGilt)
             switch answer {
             case let .ranked(ordinal, tier, unit, meta, name):
                 ViewThatFits(in: .horizontal) {
@@ -229,9 +229,9 @@ struct AnswerCard: View {
                 }
                 metaText(meta, name: name)
             case let .unranked(title, meta):
-                Text(title).font(ScaledType.lead).foregroundStyle(FSColor.strong)
+                Text(title).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -247,17 +247,17 @@ struct AnswerCard: View {
     }
 
     private func unitText(_ unit: String) -> some View {
-        Text(unit).font(ScaledType.body).foregroundStyle(FSColor.muted).fixedSize(horizontal: false, vertical: true)
+        Text(unit).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2).fixedSize(horizontal: false, vertical: true)
     }
 
     /// The meta, its leading character name in gold (F11.1, F11.3).
     private func metaText(_ meta: String, name: String) -> some View {
         var text = AttributedString(meta)
         if let range = text.range(of: name) {
-            text[range].foregroundColor = FSColor.gold
+            text[range].foregroundColor = FSColor.ledgerMetalGilt
             text[range].font = ScaledType.bodyStrong
         }
-        return Text(text).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+        return Text(text).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -294,9 +294,9 @@ struct RankRowView: View {
                 HStack(spacing: 6) {
                     Text(row.player.name).font(ScaledType.bodyStrong.weight(.bold)).foregroundStyle(ClassColor.of(row.player.className))
                         .fixedSize(horizontal: false, vertical: true)
-                    if yours { TagView(text: Copy.rankYou, color: FSColor.gold) }
+                    if yours { TagView(text: Copy.rankYou, color: FSColor.ledgerMetalGilt) }
                 }
-                Text(RankingsCopy.rowMeta(row, now: now)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(RankingsCopy.rowMeta(row, now: now)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
                 if typeSize.isAccessibilitySize { value(alignment: .leading).padding(.top, 4) }
             }
@@ -309,7 +309,7 @@ struct RankRowView: View {
         .frame(minHeight: RankingsLayout.row)
         .background(mine ? GameColors.rowWash : .clear)
         .overlay(alignment: .leading) {
-            if mine { FSColor.gold.frame(width: ReportsLayout.mineEdge) }
+            if mine { FSColor.ledgerMetalGilt.frame(width: ReportsLayout.mineEdge) }
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
@@ -325,8 +325,8 @@ struct RankRowView: View {
 
     private func value(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 0) {
-            Text(RankingsCopy.value(row, metric: metric)).font(ScaledType.tabular).foregroundStyle(FSColor.strong)
-            Text(RankingsCopy.unit(metric)).font(ScaledType.label).foregroundStyle(FSColor.muted)
+            Text(RankingsCopy.value(row, metric: metric)).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
+            Text(RankingsCopy.unit(metric)).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
         }
         .fixedSize()
     }

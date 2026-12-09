@@ -19,7 +19,7 @@ struct MetersView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(title).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+                Text(title).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.horizontal, 16)
@@ -52,11 +52,11 @@ struct MetersView: View {
         HStack(alignment: .top, spacing: 8) {
             Circle().fill(dot).frame(width: ReportsLayout.outcomeDot, height: ReportsLayout.outcomeDot)
                 .frame(height: firstLine)
-            let meta = Text(ReportsCopy.metersHead(target, meters: meters)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            let meta = Text(ReportsCopy.metersHead(target, meters: meters)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             if target.isTrash {
                 meta.fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("\(Text(target.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong))  \(meta)")
+                Text("\(Text(target.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1))  \(meta)")
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -64,7 +64,7 @@ struct MetersView: View {
     }
 
     private var dot: Color {
-        if target.isTrash { return FSColor.muted }
+        if target.isTrash { return FSColor.ledgerInk2 }
         return (meters?.kill ?? target.kill) ? FSColor.kill : FSColor.wipe
     }
 
@@ -76,9 +76,9 @@ struct MetersView: View {
         case .failed:
             ReportsErrorCard(text: Copy.metersFailed, retry: retry).padding(.horizontal, 16)
         case .flagged:
-            Text(Copy.metersFlagged).font(ScaledType.body).foregroundStyle(FSColor.text).padding(.horizontal, 16)
+            Text(Copy.metersFlagged).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1).padding(.horizontal, 16)
         case let .loaded(meters) where meters.players.isEmpty:
-            Text(Copy.metersEmpty).font(ScaledType.body).foregroundStyle(FSColor.muted).padding(.horizontal, 16)
+            Text(Copy.metersEmpty).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2).padding(.horizontal, 16)
         case let .loaded(meters):
             rows(meters.players)
         }
@@ -99,7 +99,7 @@ struct MetersView: View {
             if MeterRows.hasMore(players, limit: limit, showAll: showAll) {
                 Button(Copy.metersShowAll(n: players.count), action: expand)
                     .font(ScaledType.bodyStrong)
-                    .foregroundStyle(FSColor.gold)
+                    .foregroundStyle(FSColor.ledgerMetalGilt)
                     .frame(minHeight: ReportsLayout.meterRow)
                     .padding(.horizontal, 16)
             }
@@ -121,19 +121,19 @@ struct MeterSegments: View {
                 Button { select(item) } label: {
                     Text(ReportsCopy.segment(item))
                         .font(ScaledType.segment)
-                        .foregroundStyle(checked ? FSColor.strong : FSColor.muted)
+                        .foregroundStyle(checked ? FSColor.ledgerInk1 : FSColor.ledgerInk2)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(checked ? FSColor.gold.opacity(0.12) : .clear)
-                        .overlay(alignment: .bottom) { if checked { FSColor.gold.frame(height: 2) } }
+                        .background(checked ? FSColor.ledgerMetalGilt.opacity(0.12) : .clear)
+                        .overlay(alignment: .bottom) { if checked { FSColor.ledgerMetalGilt.frame(height: 2) } }
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(checked ? .isSelected : [])
             }
         }
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
         .clipShape(.rect(cornerRadius: FSRadius.legacyControl))
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset, lineWidth: 1))
         .haptic(.selection, trigger: metric)
     }
 }
@@ -153,7 +153,7 @@ struct MeterRowView: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
-            Text("\(rank)").font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted).frame(minWidth: 20, alignment: .leading)
+            Text("\(rank)").font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2).frame(minWidth: 20, alignment: .leading)
             mark
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 2) { name; value }
@@ -169,7 +169,7 @@ struct MeterRowView: View {
         .background(alignment: .leading) { bar }
         .background(player.mine ? GameColors.rowWash : .clear)
         .overlay(alignment: .leading) {
-            if player.mine { FSColor.gold.frame(width: ReportsLayout.mineEdge) }
+            if player.mine { FSColor.ledgerMetalGilt.frame(width: ReportsLayout.mineEdge) }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(ReportsCopy.meterA11y(rank: rank, player: player, metric: metric))
@@ -200,8 +200,8 @@ struct MeterRowView: View {
 
     private var value: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
-            Text(ReportsCopy.figure(metric.value(player))).font(ScaledType.tabular).foregroundStyle(FSColor.strong)
-            Text(ReportsCopy.unit(metric.unit)).font(ScaledType.label).foregroundStyle(FSColor.muted)
+            Text(ReportsCopy.figure(metric.value(player))).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
+            Text(ReportsCopy.unit(metric.unit)).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
         }
         .fixedSize()
     }
@@ -226,7 +226,7 @@ struct MeterSkeleton: View {
                 .frame(height: ReportsLayout.meterRow)
                 .background(alignment: .leading) {
                     GeometryReader { proxy in
-                        FSColor.raised.frame(width: proxy.size.width * (1 - Double(index) * Self.taper))
+                        FSColor.ledgerSurfacePanel.frame(width: proxy.size.width * (1 - Double(index) * Self.taper))
                     }
                 }
             }

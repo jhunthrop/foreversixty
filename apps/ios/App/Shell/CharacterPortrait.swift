@@ -58,7 +58,7 @@ struct CharacterPortrait: View {
 
     var body: some View {
         ZStack {
-            Circle().fill(FSColor.raised)
+            Circle().fill(FSColor.ledgerSurfacePanel)
             if let shown = image ?? avatarURL.flatMap(source.cached) {
                 Image(uiImage: shown).resizable().scaledToFill().parityItem(.image)
             } else if let crestClass, let crest = BrandImages.crest(crestClass) {
@@ -68,7 +68,7 @@ struct CharacterPortrait: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: size * Self.glyphShare * 0.6, height: size * Self.glyphShare * 0.6)
-                    .foregroundStyle(FSColor.muted)
+                    .foregroundStyle(FSColor.ledgerInk2)
             }
         }
         .frame(width: size, height: size)
@@ -80,7 +80,7 @@ struct CharacterPortrait: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: size * Self.badgeShare, height: size * Self.badgeShare)
-                    .shadow(color: FSColor.bg, radius: 1)
+                    .shadow(color: FSColor.ledgerSurfaceCanvas, radius: 1)
                     .parityItem(.image)
                     .offset(Self.badgeOffset)
             }
@@ -96,7 +96,7 @@ struct CharacterPortrait: View {
         switch faction {
         case "alliance": FSColor.allianceBar
         case "horde": FSColor.hordeBar
-        default: FSColor.muted
+        default: FSColor.ledgerInk2
         }
     }
 }
@@ -128,10 +128,10 @@ struct ProfileButton: View {
                 } else {
                     Image(systemName: "person")
                         .font(.system(size: Self.anonGlyph * 0.7))
-                        .foregroundStyle(FSColor.muted)
+                        .foregroundStyle(FSColor.ledgerInk2)
                         .frame(width: Self.portraitSize, height: Self.portraitSize)
-                        .background(FSColor.raised, in: .circle)
-                        .overlay(Circle().stroke(FSColor.muted, lineWidth: FSStroke.crestRing))
+                        .background(FSColor.ledgerSurfacePanel, in: .circle)
+                        .overlay(Circle().stroke(FSColor.ledgerInk2, lineWidth: FSStroke.crestRing))
                 }
             }
             .frame(width: FSTarget.min, height: FSTarget.min)

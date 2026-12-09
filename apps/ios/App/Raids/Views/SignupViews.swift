@@ -46,7 +46,7 @@ struct StatusLineView: View {
         switch status {
         case .saved: FSColor.kill
         case .error: FSColor.wipe
-        case .info, nil: FSColor.muted
+        case .info, nil: FSColor.ledgerInk2
         }
     }
 }
@@ -85,7 +85,7 @@ struct WhoLine: View {
             HStack(spacing: 6) {
                 GameIcon(stem: specIcon, size: 18)
                 Text(specName.map { Copy.raidsWho(spec: $0, role: RaidRole.label(role)) } ?? RaidRole.label(role))
-                    .font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
         .accessibilityElement(children: .combine)
@@ -121,7 +121,7 @@ struct SignupBlockView: View {
                     noteField(key, block: block)
                 }
             } else {
-                Text(Copy.raidWaitingCharacter).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.raidWaitingCharacter).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
     }
@@ -134,7 +134,7 @@ struct SignupBlockView: View {
                 text: Binding(get: { controller.notes[key] ?? "" }, set: { controller.editNote(key, $0) })
             )
             .font(ScaledType.body)
-            .foregroundStyle(FSColor.text)
+            .foregroundStyle(FSColor.ledgerInk1)
             .focused($noteFocused)
             .submitLabel(.done)
             .onSubmit { Task { await controller.saveNote(key) } }
@@ -145,16 +145,16 @@ struct SignupBlockView: View {
             .frame(minHeight: 48)
             .background(Color.black.opacity(0.35), in: .rect(cornerRadius: FSRadius.legacyControl))
             .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(
-                block.noteFailed ? FSColor.wipe : noteFocused ? FSColor.gold : FSColor.lineCard
+                block.noteFailed ? FSColor.wipe : noteFocused ? FSColor.ledgerMetalGilt : FSColor.lineSoft
             ))
             .disabled(!controller.segmentsEnabled(key))
             if block.noteBusy {
-                Text(Copy.raidsNoteSaving).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.raidsNoteSaving).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             } else if block.noteFailed {
                 Text(Copy.raidNoteFailed).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
             } else if text.count >= SignupController.noteCounterFrom {
                 Text(Copy.raidNoteLeft(n: SignupController.noteLimit - text.count))
-                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
     }
@@ -167,17 +167,17 @@ struct ReminderAskView: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "bell")
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(width: 32, height: 32)
-                .background(FSColor.gold.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyControl))
+                .background(FSColor.ledgerMetalGilt.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyControl))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 8) {
-                Text(Copy.askRaidTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text(Copy.askRaidBody).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.askRaidTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(Copy.askRaidBody).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 HStack(spacing: 12) {
                     Button(Copy.askTurnOnRaid) { answer(true) }.buttonStyle(BrandButtonStyle(.accent, height: 48, fullWidth: false))
                     Button(Copy.askNotNow) { answer(false) }
-                        .font(ScaledType.button).foregroundStyle(FSColor.nav)
+                        .font(ScaledType.button).foregroundStyle(FSColor.ledgerInk1)
                         .frame(minHeight: 44)
                 }
             }
@@ -199,8 +199,8 @@ struct SpecSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 // The sheet's title row, as the BiS picker's.
-                SectionTitle(Copy.specTitle, color: FSColor.strong)
-                Text(lead).font(ScaledType.body).foregroundStyle(FSColor.text)
+                SectionTitle(Copy.specTitle, color: FSColor.ledgerInk1)
+                Text(lead).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                 VStack(spacing: 0) {
                     ForEach(character.specOptions ?? [], id: \.spec) { option in
                         Button { pick(option) } label: { row(option) }
@@ -225,7 +225,7 @@ struct SpecSheet: View {
         var text = AttributedString(sentence)
         if let range = text.range(of: character.name) {
             text[range].font = ScaledType.bodyStrong
-            text[range].foregroundColor = FSColor.strong
+            text[range].foregroundColor = FSColor.ledgerInk1
         }
         return text
     }
@@ -235,12 +235,12 @@ struct SpecSheet: View {
         return HStack(spacing: 12) {
             GameIcon(stem: option.icon, size: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text(option.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text(RaidRole.label(option.role)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(option.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(RaidRole.label(option.role)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             Spacer()
             Image(systemName: checked ? "checkmark" : "chevron.right")
-                .foregroundStyle(checked ? FSColor.kill : FSColor.muted)
+                .foregroundStyle(checked ? FSColor.kill : FSColor.ledgerInk2)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, 14)

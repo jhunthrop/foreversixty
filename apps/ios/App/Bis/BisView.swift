@@ -58,7 +58,7 @@ struct BisView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(specChipLabel).font(ScaledType.cardHead).foregroundStyle(ClassColor.of(selection.classSlug))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(Copy.bisTitle).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                    Text(Copy.bisTitle).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .combine)
@@ -85,10 +85,10 @@ struct BisView: View {
             HStack(spacing: Theme.Spacing.sm) {
                 FactionMark(faction: selection.faction, size: Self.factionMark)
                 Text([range, faction].joined(separator: GearPresenter.separator))
-                    .font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                    .font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text(Copy.gearChange).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
-                Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold)).foregroundStyle(FSColor.gold)
+                Text(Copy.gearChange).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
+                Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold)).foregroundStyle(FSColor.ledgerMetalGilt)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .frame(maxWidth: .infinity, minHeight: Self.controlBarHeight)
@@ -135,7 +135,7 @@ private struct SetDpsLine: View {
     var body: some View {
         Text(attributed)
             .font(ScaledType.meta)
-            .foregroundStyle(FSColor.mutedGround)
+            .foregroundStyle(FSColor.ledgerInk2)
     }
 
     private var attributed: AttributedString {
@@ -144,7 +144,7 @@ private struct SetDpsLine: View {
         if figureEnd > 0 {
             let range = text.startIndex..<text.index(text.startIndex, offsetByCharacters: figureEnd)
             text[range].font = ScaledType.tabular
-            text[range].foregroundColor = FSColor.strong
+            text[range].foregroundColor = FSColor.ledgerInk1
         }
         return text
     }
@@ -175,7 +175,7 @@ private struct BisRowsCard: View {
                 }
             }
         }
-        .background(FSColor.raised, in: .rect(cornerRadius: FSRadius.legacyPanel))
+        .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyPanel))
         .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyPanel).stroke(FSColor.lineSoft))
         .clipShape(.rect(cornerRadius: FSRadius.legacyPanel))
     }
@@ -227,7 +227,7 @@ struct BisPickRow: View {
     private func meta(_ text: String) -> some View {
         Text(text)
             .font(ScaledType.meta)
-            .foregroundStyle(FSColor.muted)
+            .foregroundStyle(FSColor.ledgerInk2)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -253,12 +253,12 @@ private struct BisEmptyRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: Theme.Spacing.sm + Theme.Spacing.xs) {
             RoundedRectangle(cornerRadius: FSRadius.legacyPill)
-                .strokeBorder(FSColor.line, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                .strokeBorder(FSColor.ledgerLineInset, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
                 .frame(width: 44, height: 44)
                 .accessibilityHidden(true)
             Text(reason)
                 .font(ScaledType.meta)
-                .foregroundStyle(FSColor.muted)
+                .foregroundStyle(FSColor.ledgerInk2)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, Theme.Spacing.sm + Theme.Spacing.xs)
@@ -277,11 +277,11 @@ private struct BisSkeleton: View {
             ForEach(0..<Self.rows, id: \.self) { index in
                 if index > 0 { Rectangle().fill(FSColor.lineSoft).frame(height: 1) }
                 HStack(alignment: .top, spacing: Theme.Spacing.sm + Theme.Spacing.xs) {
-                    RoundedRectangle(cornerRadius: FSRadius.legacyPill).fill(FSColor.cardTop).frame(width: 44, height: 44)
+                    RoundedRectangle(cornerRadius: FSRadius.legacyPill).fill(FSColor.ledgerSurfacePanel).frame(width: 44, height: 44)
                     VStack(alignment: .leading, spacing: 6) {
-                        Capsule().fill(FSColor.cardTop).frame(width: 170, height: 12)
-                        Capsule().fill(FSColor.cardTop).frame(width: 220, height: 10)
-                        Capsule().fill(FSColor.cardTop).frame(width: 190, height: 10)
+                        Capsule().fill(FSColor.ledgerSurfacePanel).frame(width: 170, height: 12)
+                        Capsule().fill(FSColor.ledgerSurfacePanel).frame(width: 220, height: 10)
+                        Capsule().fill(FSColor.ledgerSurfacePanel).frame(width: 190, height: 10)
                     }
                     Spacer(minLength: 0)
                 }
@@ -290,7 +290,7 @@ private struct BisSkeleton: View {
                 .frame(minHeight: BisPickRow.minHeight)
             }
         }
-        .background(FSColor.raised, in: .rect(cornerRadius: FSRadius.legacyPanel))
+        .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyPanel))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Copy.bisLoading)
         .onAppear { AccessibilityNotification.Announcement(Copy.bisLoading).post() }
@@ -303,7 +303,7 @@ private struct Notice: View {
     var body: some View {
         Text(text)
             .font(ScaledType.body)
-            .foregroundStyle(FSColor.text)
+            .foregroundStyle(FSColor.ledgerInk1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, Theme.Spacing.sm)
     }
@@ -317,7 +317,7 @@ private struct StateNotice: View {
     var body: some View {
         Text(text)
             .font(ScaledType.body)
-            .foregroundStyle(FSColor.mutedGround)
+            .foregroundStyle(FSColor.ledgerInk2)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

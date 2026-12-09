@@ -32,7 +32,7 @@ struct DesignSystemSheet: View {
         VStack(alignment: .leading, spacing: FSSpace.space2) {
             HStack(spacing: FSSpace.space3) {
                 PaperdollMedallion(portrait: portrait, size: 32)
-                Text("Gear").font(Font(Theme.Typography.barTitle ?? .systemFont(ofSize: 17))).foregroundStyle(FSColor.strong)
+                Text("Gear").font(Font(Theme.Typography.barTitle ?? .systemFont(ofSize: 17))).foregroundStyle(FSColor.ledgerInk1)
                 Spacer()
             }
             Text("Gear").type(FSType.title).foregroundStyle(Theme.Palette.title).shadow(color: .black.opacity(0.45), radius: 2, y: 1)
@@ -46,7 +46,7 @@ struct DesignSystemSheet: View {
 
     private var typeSection: some View {
         VStack(alignment: .leading, spacing: 0) {
-            PageHeader(title: "Onyxia's Lair") { SmallText("Wed 6 Jan · 7:30 pm · 38 signed", color: FSColor.text) }
+            PageHeader(title: "Onyxia's Lair") { SmallText("Wed 6 Jan · 7:30 pm · 38 signed", color: FSColor.ledgerInk1) }
             FSSection("Next upgrades", trailing: { Text("All gear").font(ScaledType.meta).foregroundStyle(Theme.Palette.accent) }) {
                 FSRow(title: "Lionheart Helm", titleColor: ItemQuality(value: 4).text, sub: "Head · Blacksmithing", inset: 0) {
                     ItemIconView(icon: "inv_helmet_36", quality: 4, build: build, size: 40)
@@ -88,7 +88,7 @@ struct DesignSystemSheet: View {
         VStack(spacing: FSSpace.space4) {
             VStack(alignment: .leading, spacing: FSSpace.space2) {
                 Text("Onyxia's Lair").type(FSType.sectionReading).foregroundStyle(Theme.Palette.title)
-                Text("Wed 6 Jan · 7:30 pm").font(ScaledType.meta).foregroundStyle(FSColor.text)
+                Text("Wed 6 Jan · 7:30 pm").font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                 HStack(spacing: 18) {
                     figure("2", "days")
                     figure("4", "hours")
@@ -99,9 +99,9 @@ struct DesignSystemSheet: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .panel(frame: .ornate, art: .cave)
             HStack(spacing: FSSpace.space3) {
-                Text("Your guild's sims").font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text("Your guild's sims").font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                     .padding(FSSpace.space4).frame(maxWidth: .infinity, alignment: .leading).panel()
-                Text("Updated 2 h ago").font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text("Updated 2 h ago").font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .padding(FSSpace.space4).frame(maxWidth: .infinity, alignment: .leading).quietCard()
             }
         }
@@ -109,8 +109,8 @@ struct DesignSystemSheet: View {
 
     private func figure(_ value: String, _ unit: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).type(FSType.figureBig).foregroundStyle(FSColor.strong)
-            Text(unit).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(value).type(FSType.figureBig).foregroundStyle(FSColor.ledgerInk1)
+            Text(unit).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
     }
 
@@ -123,7 +123,7 @@ struct DesignSystemSheet: View {
                 FSTag("Bench", tone: .muted)
                 TagView(text: "In", color: FSColor.kill, systemImage: "checkmark")
             }
-            Label12("New for you", color: Theme.Palette.mutedOnGround)
+            Label12("New for you", color: Theme.Palette.muted)
             OfflineStrip(text: "Offline · showing Tuesday's raid")
         }
     }
@@ -136,15 +136,10 @@ struct DesignSystemSheet: View {
     }
 
     private var tabBar: some View {
-        TabView(selection: .constant(AppTab.gear)) {
-            ForEach(AppTab.allCases) { tab in
-                Tab(tab.title, image: tab.icon, value: tab) { Color.clear }
-                    .badge(tab == .guild ? 1 : tab == .activity ? 3 : 0)
-            }
-        }
-        .tint(Theme.Palette.tabSelected)
-        .frame(height: 120)
-        .clipShape(.rect(cornerRadius: Theme.Radius.panel))
+        LedgerTabBar(
+            tabs: AppTab.allCases.map { LedgerTab($0, title: $0.title, icon: $0.icon, badge: $0 == .guild ? 1 : $0 == .activity ? 3 : 0) },
+            selection: .constant(AppTab.gear)
+        )
     }
 }
 

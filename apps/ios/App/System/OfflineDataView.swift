@@ -41,7 +41,7 @@ struct OfflineDataView: View {
             switches
             actions
             Text(words.footer(checkedAt: checkedAt, now: now))
-                .font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(FSSpace.space4)
@@ -59,8 +59,8 @@ struct OfflineDataView: View {
 
     private var empty: some View {
         VStack(alignment: .leading, spacing: FSSpace.space1) {
-            Text(Copy.offlineDataEmpty).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-            Text(Copy.offlineDataEmptySub).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(Copy.offlineDataEmpty).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+            Text(Copy.offlineDataEmptySub).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -85,7 +85,7 @@ struct OfflineDataView: View {
             .buttonStyle(BrandButtonStyle(.primary, height: 48))
             .disabled(!online || update == .updating)
             .opacity(online ? 1 : Self.disabledOpacity)
-            if let status { Text(status).font(ScaledType.meta).foregroundStyle(FSColor.muted) }
+            if let status { Text(status).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2) }
             Button { confirmingRemove = true } label: {
                 Text(Copy.offlineDataRemove).foregroundStyle(FSColor.wipe)
             }
@@ -116,12 +116,12 @@ private struct OfflineDataRow: View {
         HStack(alignment: .top, spacing: FSSpace.space3) {
             Image(systemName: row.category.systemImage)
                 .font(.system(size: 16))
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(width: Self.tile, height: Self.tile)
-                .background(FSColor.gold.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyPill))
+                .background(FSColor.ledgerMetalGilt.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyPill))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(row.category.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(row.category.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 MetaParts(meta: meta)
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -143,7 +143,7 @@ private struct MetaParts: View {
         let parts = meta.components(separatedBy: " · ")
         WrapLayout(spacing: gap) {
             ForEach(Array(parts.enumerated()), id: \.offset) { index, part in
-                Text(index < parts.count - 1 ? part + " ·" : part).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(index < parts.count - 1 ? part + " ·" : part).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -160,11 +160,11 @@ private struct OfflineToggle: View {
     var body: some View {
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.text)
-                Text(note).font(ScaledType.meta).foregroundStyle(FSColor.muted).fixedSize(horizontal: false, vertical: true)
+                Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(note).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).fixedSize(horizontal: false, vertical: true)
             }
         }
-        .tint(FSColor.gold)
+        .tint(FSColor.ledgerMetalGilt)
         .padding(.horizontal, FSSpace.space4)
         .padding(.vertical, FSSpace.space3)
         .frame(minHeight: 56)

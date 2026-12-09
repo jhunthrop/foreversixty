@@ -235,7 +235,7 @@ extension View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     ShareButton(item: share) {
-                        Image(systemName: "square.and.arrow.up").foregroundStyle(FSColor.strong)
+                        Image(systemName: "square.and.arrow.up").foregroundStyle(FSColor.ledgerInk1)
                             .frame(width: RankingsLayout.star, height: RankingsLayout.star)
                     }
                     .accessibilityLabel(Copy.charShare)
@@ -255,7 +255,7 @@ struct WatchStar: View {
     var body: some View {
         Button(action: toggle) {
             Image(systemName: watching ? "star.fill" : "star")
-                .foregroundStyle(watching ? FSColor.gold : FSColor.muted)
+                .foregroundStyle(watching ? FSColor.ledgerMetalGilt : FSColor.ledgerInk2)
                 .frame(width: RankingsLayout.star, height: RankingsLayout.star)
                 .contentShape(Rectangle())
         }

@@ -33,7 +33,7 @@ struct TiersView: View {
             let rows = TiersLogic.rows(list, yourSpec: yourSpec)
             if let unit = rows.first?.row.unit, !unit.isEmpty {
                 // The figures' column head, as the web's table head.
-                Label12(unit, color: FSColor.mutedGround)
+                Label12(unit, color: FSColor.ledgerInk2)
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .padding(.trailing, GuidesLayout.cardPadding)
             }
@@ -75,10 +75,10 @@ struct TierChips: View {
         Button(action: action) {
             Text(title)
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(isOn ? FSColor.gold : FSColor.strong)
+                .foregroundStyle(isOn ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
                 .padding(.horizontal, 16)
                 .frame(minHeight: BisChip<EmptyView>.height)
-                .chipSurface(fill: isOn ? FSColor.gold.opacity(0.12) : GameColors.controlFill, line: isOn ? FSColor.gold : FSColor.lineCard)
+                .chipSurface(fill: isOn ? FSColor.ledgerMetalGilt.opacity(0.12) : GameColors.controlFill, line: isOn ? FSColor.ledgerMetalGilt : FSColor.lineSoft)
                 .frame(minHeight: 44)
         }
         .buttonStyle(.plain)
@@ -96,10 +96,10 @@ struct TierCalloutCard: View {
             HStack(alignment: .top, spacing: 12) {
                 TierSpecIcon(row: callout.row, build: build, size: GuidesLayout.rowIcon)
                 VStack(alignment: .leading, spacing: 4) {
-                    Label12(Copy.tiersYours, color: FSColor.gold)
-                    Text(callout.row.title).font(ScaledType.lead).foregroundStyle(FSColor.strong)
+                    Label12(Copy.tiersYours, color: FSColor.ledgerMetalGilt)
+                    Text(callout.row.title).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(callout.row.detail).font(ScaledType.meta).foregroundStyle(FSColor.nav)
+                    Text(callout.row.detail).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -109,7 +109,7 @@ struct TierCalloutCard: View {
             .primaryCard()
             .accessibilityElement(children: .combine)
             if let note = callout.note {
-                Text(note).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround).fixedSize(horizontal: false, vertical: true)
+                Text(note).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -159,7 +159,7 @@ struct TierRowView: View {
         .padding(.vertical, 12)
         .frame(minHeight: GuidesLayout.tierRow)
         .background(model.isYours ? GameColors.rowWash : .clear)
-        .overlay(alignment: .leading) { if model.isYours { FSColor.gold.frame(width: GuidesLayout.yoursEdge) } }
+        .overlay(alignment: .leading) { if model.isYours { FSColor.ledgerMetalGilt.frame(width: GuidesLayout.yoursEdge) } }
         .contentShape(Rectangle())
     }
 
@@ -212,7 +212,7 @@ struct TierRowView: View {
     }
 
     private var rank: some View {
-        Text("\(row.rank)").font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted).frame(minWidth: 20, alignment: .leading)
+        Text("\(row.rank)").font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2).frame(minWidth: 20, alignment: .leading)
     }
 
     private var name: some View {
@@ -221,25 +221,25 @@ struct TierRowView: View {
     }
 
     private var race: some View {
-        Text(row.race).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+        Text(row.race).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
     }
 
     private var yours: some View {
-        TagView(text: Copy.tiersYoursTag, color: FSColor.gold)
+        TagView(text: Copy.tiersYoursTag, color: FSColor.ledgerMetalGilt)
     }
 
     @ViewBuilder
     private func trailing(alignment: HorizontalAlignment) -> some View {
         if model.letter != nil {
             VStack(alignment: alignment, spacing: 2) {
-                Text(model.metric).font(ScaledType.tabular).foregroundStyle(FSColor.strong)
-                Text(model.gap).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                Text(model.metric).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
+                Text(model.gap).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
             }
         } else {
             VStack(alignment: alignment, spacing: 2) {
-                Text(model.metric).font(ScaledType.tabular).foregroundStyle(FSColor.strong)
-                Text(row.unit).font(ScaledType.meta).foregroundStyle(FSColor.muted)
-                Text(model.gap).font(ScaledType.tabularMeta).foregroundStyle(FSColor.text)
+                Text(model.metric).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
+                Text(row.unit).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
+                Text(model.gap).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk1)
             }
         }
     }
@@ -253,7 +253,7 @@ enum TierColors {
         case "A": FSColor.rarityEpicText
         case "B": FSColor.rarityRareText
         case "C": FSColor.rarityUncommon
-        default: FSColor.muted
+        default: FSColor.ledgerInk2
         }
     }
 }
