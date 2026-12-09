@@ -9,7 +9,6 @@ header, where the seal is 44 px or smaller and the painted one turns to mud. It 
     internal/icon/assets/seal-tray-{off,on,warn,bad}.png    macOS menu bar and Linux tray, embedded there (flat)
     internal/icon/assets/seal.ico     the Windows exe's icon resource (go-winres): window, taskbar, Explorer (painted)
     internal/icon/assets/seal.icns    the macOS bundle's icon (tools/package-mac-companion.sh): Dock, Finder (painted)
-    ui/seal.svg                       the window's header seal at 32 px: the site's small flat seal, byte for byte
 seal.ico and seal.icns are never embedded in the binary; each platform's go:embed (internal/icon) carries its
 own tray images alone.
 
@@ -31,7 +30,6 @@ the tray and the Status headline never disagree. The build is deterministic: run
 """
 import io
 import re
-import shutil
 import struct
 import subprocess
 import sys
@@ -43,7 +41,7 @@ from PIL import Image, ImageDraw, ImageFilter
 COMPANION = Path(__file__).resolve().parents[2]
 REPO = COMPANION.parent
 sys.path.insert(0, str(REPO / 'tools/art'))
-from flat_seal import SMALL_SVG, flat_seal  # noqa: E402  (the flat seal at 44 px and below: one source with the site)
+from flat_seal import flat_seal  # noqa: E402  (the flat seal at 44 px and below: one source with the site)
 LOGO = REPO / 'design/assets/logo'
 SEAL_VERSION = 'v4'
 MASTER = LOGO / f'lx-seal-{SEAL_VERSION}.png'
@@ -216,8 +214,7 @@ def main() -> None:
         colour = token(name)
         (OUT / f'seal-tray-{tone}.ico').write_bytes(ico([(s, with_dot(s, colour, ring)) for s in TRAY_ICO_SIZES]))
         (OUT / f'seal-tray-{tone}.png').write_bytes(png_bytes(with_dot(TRAY_PNG_SIZE, colour, ring)))
-    shutil.copyfile(SMALL_SVG, COMPANION / 'ui/seal.svg')
-    print(f'wrote the seal icons to {OUT.relative_to(REPO)} and companion/ui/seal.svg')
+    print(f'wrote the seal icons to {OUT.relative_to(REPO)}')
 
 
 if __name__ == '__main__':

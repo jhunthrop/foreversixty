@@ -236,8 +236,8 @@ take the site's flat seal instead (owner 2026-11-10, `design/assets/brand/seal-f
 the tiny bold seal at 24 px and below, the small seal with its swash above. The tray is the flat
 seal with a dot in the Status headline's tone (green, amber, red; the same tokens the window uses), drawn in colour
 on every platform, macOS included: a template image is drawn from its alpha alone and would erase both the seal's
-colours and the tone dot. The rendered files live in `internal/icon/assets/` (and the window's header seal in
-`ui/seal.svg`, the site's `art/seal-flat-small.svg` byte for byte) and are committed. Each binary embeds only its own tray images (the four tray ICOs on Windows,
+colours and the tone dot. The rendered files live in `internal/icon/assets/` and are committed; the window's own seal is
+the site's painted `art/book/seal.webp`, copied byte for byte into `ui/art/book/`. Each binary embeds only its own tray images (the four tray ICOs on Windows,
 the four 32 px tray PNGs on macOS and Linux); `seal.ico` reaches the Windows exe as its icon resource and
 `seal.icns` the macOS bundle, and neither is embedded. Every PNG is palette-quantized and recompressed, so the
 icons add about 90 KB to a Windows binary (tray ICOs and the resource) and 7 KB to a macOS or Linux one. To
