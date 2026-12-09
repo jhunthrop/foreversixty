@@ -104,7 +104,7 @@ public struct TornLeather: View {
     }
 
     /// The torn rim's leather core (ledger.css `.bar-rim`).
-    static let rim = [Color(red: 0x6B / 255, green: 0x56 / 255, blue: 0x40 / 255), Color(red: 0x5A / 255, green: 0x46 / 255, blue: 0x32 / 255)]
+    static let rim = [FSColor.ledgerRimBarHi, FSColor.ledgerRimBarLo]
 
     private var rimStart: UnitPoint { side == .trailing ? .leading : .top }
     private var rimEnd: UnitPoint { side == .trailing ? .trailing : .bottom }
@@ -119,7 +119,7 @@ public struct LedgerCanvas: View {
         ZStack {
             FSColor.ledgerSurfaceCanvas
             RadialGradient(
-                colors: [Color(red: 60 / 255, green: 40 / 255, blue: 22 / 255).opacity(0.28), .clear],
+                colors: [FSColor.ledgerCaveLamp, .clear],
                 center: UnitPoint(x: 0.6, y: 0), startRadius: 0, endRadius: Self.lightReach
             )
         }
@@ -220,7 +220,7 @@ struct Plate: ViewModifier {
         case .framed:
             RoundedRectangle(cornerRadius: 3).strokeBorder(FSColor.ledgerRuleGilt, lineWidth: FSStroke.hairline).padding(Self.frameInset)
         case .ornate:
-            RoundedRectangle(cornerRadius: 3).strokeBorder(FSColor.ledgerMetalGilt.opacity(0.45), lineWidth: FSStroke.hairline).padding(Self.ornateInset)
+            RoundedRectangle(cornerRadius: 3).strokeBorder(FSColor.ledgerRuleGiltStrong, lineWidth: FSStroke.hairline).padding(Self.ornateInset)
         }
     }
 
@@ -233,11 +233,7 @@ struct Plate: ViewModifier {
             if art == .cave, let cave = BrandArt.cave {
                 Image(uiImage: cave).resizable().scaledToFill()
                 // The web's hero veil: dark at the text, lighter to the right.
-                LinearGradient(stops: [
-                    .init(color: Self.veil.opacity(0.94), location: 0),
-                    .init(color: Self.veil.opacity(0.86), location: 0.52),
-                    .init(color: Self.veil.opacity(0.62), location: 1),
-                ], startPoint: .leading, endPoint: .trailing)
+                LinearGradient(stops: FSGradient.caveVeil, startPoint: .leading, endPoint: .trailing)
             }
             // The top light (`radial-gradient(70% 120px at 50% 0, ...)`).
             RadialGradient(colors: [Self.topLight.opacity(level == .ornate ? 0.12 : 0.06), .clear],
@@ -245,14 +241,13 @@ struct Plate: ViewModifier {
         }
     }
 
-    static let edge = Color(red: 0x3E / 255, green: 0x2D / 255, blue: 0x1F / 255)
-    static let outline = Color(red: 0x0F / 255, green: 0x0A / 255, blue: 0x06 / 255)
-    static let innerLight = Color(red: 1, green: 222 / 255, blue: 170 / 255).opacity(0.08)
+    static let edge = FSColor.ledgerPlateEdge
+    static let outline = FSColor.ledgerPlateOutline
+    static let innerLight = FSColor.ledgerPlateInnerLight
     static let innerFoot = Color.black.opacity(0.45)
-    static let heroFoot = Color(red: 0x30 / 255, green: 0x22 / 255, blue: 0x1A / 255)
-    static let topLight = Color(red: 1, green: 196 / 255, blue: 120 / 255)
+    static let heroFoot = FSColor.ledgerHeroFoot
+    static let topLight = FSColor.ledgerPlateGlow
     static let topLightReach: CGFloat = 160
-    static let veil = Color(red: 18 / 255, green: 12 / 255, blue: 8 / 255)
     /// The grain over a plate's face: the leather at a whisper, as `var(--grain)` is on the web.
     static let grainOpacity = 0.35
 }

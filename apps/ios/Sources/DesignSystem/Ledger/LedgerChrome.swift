@@ -93,7 +93,7 @@ public struct LedgerTabBar<Value: Hashable>: View {
         .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
     }
 
-    static var onInk: Color { Color(red: 1, green: 0xF1 / 255, blue: 0xDC / 255) }
+    static var onInk: Color { FSColor.ledgerRibbonInkHi }
 }
 
 /// The bookmark ribbon (phone.css `.ios .tab-i.on::before`): the oxblood band with its two gilt
@@ -116,8 +116,8 @@ public struct TabRibbon: View {
         .accessibilityHidden(true)
     }
 
-    static let edgeLeft = Color(red: 0xE3 / 255, green: 0x95 / 255, blue: 0x52 / 255)
-    static let edgeRight = Color(red: 0xC9 / 255, green: 0x77 / 255, blue: 0x3F / 255)
+    static let edgeLeft = FSColor.ledgerRibbonEdgeLit
+    static let edgeRight = FSColor.ledgerRibbonEdgeDim
 }
 
 /// The ribbon's outline: a band whose foot folds into a notch (`polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)`).

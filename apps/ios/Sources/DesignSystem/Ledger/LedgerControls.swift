@@ -72,7 +72,7 @@ struct LedgerButtonFace: ViewModifier {
     }
 
     private var faceFill: LinearGradient {
-        guard enabled else { return LinearGradient(colors: Self.offFace, startPoint: .top, endPoint: .bottom) }
+        guard enabled else { return LinearGradient(stops: Self.offFace, startPoint: .top, endPoint: .bottom) }
         let stops: [Gradient.Stop] = switch kind {
         case .primary: FSGradient.oxbloodEnamel
         case .secondary: FSGradient.bronzeFace
@@ -83,59 +83,51 @@ struct LedgerButtonFace: ViewModifier {
 
     private var seam: Color {
         switch kind {
-        case .primary: Color(red: 0x25 / 255, green: 0x04 / 255, blue: 0)
-        case .secondary: Color(red: 0x24 / 255, green: 0x10 / 255, blue: 0)
-        case .danger, .quiet: Color(red: 0x0B / 255, green: 0x09 / 255, blue: 0x08 / 255)
+        case .primary: FSColor.ledgerSeamPrimary
+        case .secondary: FSColor.ledgerSeamSecondary
+        case .danger, .quiet: FSColor.ledgerSeamDanger
         }
     }
 
     private var bevel: Color {
         switch kind {
-        case .primary: Color(red: 201 / 255, green: 100 / 255, blue: 89 / 255).opacity(0.85)
-        case .secondary: Color(red: 223 / 255, green: 176 / 255, blue: 112 / 255).opacity(0.85)
-        case .danger, .quiet: Color(red: 190 / 255, green: 180 / 255, blue: 170 / 255).opacity(0.25)
+        case .primary: FSColor.ledgerBevelPrimary
+        case .secondary: FSColor.ledgerBevelSecondary
+        case .danger, .quiet: FSColor.ledgerBevelDanger
         }
     }
 
     private var lip: Color {
         switch kind {
-        case .primary: Color(red: 113 / 255, green: 42 / 255, blue: 31 / 255).opacity(0.9)
-        case .secondary: Color(red: 116 / 255, green: 78 / 255, blue: 50 / 255).opacity(0.95)
-        case .danger, .quiet: Color(red: 60 / 255, green: 54 / 255, blue: 50 / 255).opacity(0.9)
+        case .primary: FSColor.ledgerLipPrimary
+        case .secondary: FSColor.ledgerLipSecondary
+        case .danger, .quiet: FSColor.ledgerLipDanger
         }
     }
 
     private var ink: Color {
         switch kind {
-        case .primary: Color(red: 0xF5 / 255, green: 0xDB / 255, blue: 0xBB / 255)
-        case .secondary: Color(red: 0xF8 / 255, green: 0xE0 / 255, blue: 0xB8 / 255)
+        case .primary: FSColor.ledgerInkPrimary
+        case .secondary: FSColor.ledgerInkSecondary
         case .danger, .quiet: FSColor.ledgerDangerInk
         }
     }
 
     private var inkShadow: Color {
         switch kind {
-        case .primary: Color(red: 40 / 255, green: 4 / 255, blue: 0).opacity(0.9)
-        case .secondary: Color(red: 40 / 255, green: 18 / 255, blue: 0).opacity(0.9)
+        case .primary: FSColor.ledgerInkShadowPrimary
+        case .secondary: FSColor.ledgerInkShadowSecondary
         case .danger, .quiet: Color.black.opacity(0.95)
         }
     }
 
-    static let outline = Color(red: 0x1F / 255, green: 0x11 / 255, blue: 0x04 / 255)
-    static let iron: [Gradient.Stop] = [
-        .init(color: Color(red: 0x3A / 255, green: 0x33 / 255, blue: 0x30 / 255), location: 0),
-        .init(color: Color(red: 0x2B / 255, green: 0x26 / 255, blue: 0x24 / 255), location: 0.5),
-        .init(color: Color(red: 0x1E / 255, green: 0x1A / 255, blue: 0x18 / 255), location: 1),
-    ]
-    static let offRim: [Gradient.Stop] = [
-        .init(color: Color(red: 0x8A / 255, green: 0x7E / 255, blue: 0x74 / 255), location: 0),
-        .init(color: Color(red: 0x6A / 255, green: 0x60 / 255, blue: 0x58 / 255), location: 0.4),
-        .init(color: Color(red: 0x3E / 255, green: 0x38 / 255, blue: 0x33 / 255), location: 1),
-    ]
-    static let offFace = [Color(red: 0x43 / 255, green: 0x39 / 255, blue: 0x34 / 255), Color(red: 0x35 / 255, green: 0x2C / 255, blue: 0x28 / 255)]
-    static let offInk = Color(red: 0x9E / 255, green: 0x8F / 255, blue: 0x83 / 255)
-    static let quietPressed = Color(red: 0xB8 / 255, green: 0x8F / 255, blue: 0x45 / 255)
-    static let quietOff = Color(red: 0x7D / 255, green: 0x6A / 255, blue: 0x52 / 255)
+    static let outline = FSColor.ledgerButtonOutline
+    static let iron = FSGradient.ironFace
+    static let offRim = FSGradient.offRim
+    static let offFace = FSGradient.offFace
+    static let offInk = FSColor.ledgerOffInk
+    static let quietPressed = FSColor.ledgerQuietPressed
+    static let quietOff = FSColor.ledgerQuietOff
 }
 
 public extension View {
@@ -201,7 +193,7 @@ public struct LedgerMeter: View {
         .accessibilityHidden(true)
     }
 
-    static let trackEdge = Color(red: 0x3D / 255, green: 0x2E / 255, blue: 0x21 / 255)
+    static let trackEdge = FSColor.ledgerTrackEdge
 }
 
 /// The red wax Boost seal (design/assets/brand/boost-v2, `seal-boost-<n>` in Brand.xcassets) for a
@@ -224,7 +216,7 @@ public struct WaxSeal: View {
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)
-            .shadow(color: Color(red: 232 / 255, green: 196 / 255, blue: 110 / 255).opacity(0.95), radius: 0.6)
+            .shadow(color: FSColor.ledgerGiltGlow, radius: 0.6)
             .shadow(color: .black.opacity(0.8), radius: 1, x: 0, y: 1)
             .accessibilityHidden(true)
     }
@@ -252,11 +244,11 @@ public struct TierPlate: View {
             RoundedRectangle(cornerRadius: 3)
                 .fill(LinearGradient(colors: [well, well.mix(with: .black, by: 0.3)], startPoint: .top, endPoint: .bottom))
                 .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Color.black.opacity(0.5), lineWidth: 1.5))
-                .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color(red: 1, green: 240 / 255, blue: 200 / 255).opacity(0.38), lineWidth: 1).padding(-1.5))
+                .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(FSColor.ledgerTierWellRim, lineWidth: 1).padding(-1.5))
                 .padding(size * 0.23)
             Text(grade.rawValue)
                 .font(.custom(FSFont.title, size: size * 0.52))
-                .foregroundStyle(Color(red: 1, green: 0xF2 / 255, blue: 0xD6 / 255))
+                .foregroundStyle(FSColor.ledgerTierInk)
                 .shadow(color: .black.opacity(0.6), radius: 0, x: 0, y: -1)
         }
         .frame(width: size, height: size)
@@ -288,11 +280,11 @@ public struct TierPlate: View {
 
     private var well: Color {
         switch grade {
-        case .s: Color(red: 0x6B / 255, green: 0x4A / 255, blue: 0x1D / 255)
-        case .a: Color(red: 0x4E / 255, green: 0x44 / 255, blue: 0x3A / 255)
-        case .b: Color(red: 0x3A / 255, green: 0x28 / 255, blue: 0x15 / 255)
-        case .c: Color(red: 0x2B / 255, green: 0x21 / 255, blue: 0x19 / 255)
-        case .d: Color(red: 0x21 / 255, green: 0x1A / 255, blue: 0x15 / 255)
+        case .s: FSColor.ledgerWellS
+        case .a: FSColor.ledgerWellA
+        case .b: FSColor.ledgerWellB
+        case .c: FSColor.ledgerWellC
+        case .d: FSColor.ledgerWellD
         }
     }
 }
@@ -337,24 +329,22 @@ public struct LedgerChipStyle: ButtonStyle {
             .frame(minHeight: 34)
             .background {
                 if selected {
-                    shape.fill(LinearGradient(colors: [Self.onTop, Self.onFoot], startPoint: .top, endPoint: .bottom))
+                    shape.fill(LinearGradient(stops: FSGradient.segmentFace, startPoint: .top, endPoint: .bottom))
                 } else {
                     shape.fill(configuration.isPressed ? FSColor.ledgerSurfaceInset : Self.rest)
                 }
             }
             .overlay { shape.strokeBorder(selected ? Self.onEdge : FSColor.ledgerLineInset, lineWidth: FSStroke.hairline) }
             .overlay(alignment: .top) {
-                if selected { shape.stroke(Color(red: 1, green: 225 / 255, blue: 180 / 255).opacity(0.12), lineWidth: 1).padding(1).mask(alignment: .top) { Rectangle().frame(height: 4) } }
+                if selected { shape.stroke(FSColor.ledgerSegmentOnLight, lineWidth: 1).padding(1).mask(alignment: .top) { Rectangle().frame(height: 4) } }
             }
             .frame(minHeight: FSTarget.min)
             .contentShape(.rect)
     }
 
-    static let rest = Color(red: 0x1F / 255, green: 0x16 / 255, blue: 0x12 / 255)
-    static let restInk = Color(red: 0xCD / 255, green: 0xB9 / 255, blue: 0x99 / 255)
-    static let onTop = Color(red: 0x4A / 255, green: 0x35 / 255, blue: 0x21 / 255)
-    static let onFoot = Color(red: 0x3A / 255, green: 0x2A / 255, blue: 0x1F / 255)
-    static let onEdge = Color(red: 0x7A / 255, green: 0x64 / 255, blue: 0x50 / 255)
+    static let rest = FSColor.ledgerSegmentRest
+    static let restInk = FSColor.ledgerSegmentRestInk
+    static let onEdge = FSColor.ledgerSegmentOnEdge
 }
 
 /// The unread dot (the mock's `.unread`): oxblood with a gilt ring, as the web's unread dot.
@@ -380,11 +370,11 @@ public struct CountBadge: View {
     public var body: some View {
         Text("\(count)")
             .font(.custom(FSFont.bodySemibold, size: 11, relativeTo: .caption2))
-            .foregroundStyle(Color(red: 1, green: 0xF3 / 255, blue: 0xDC / 255))
+            .foregroundStyle(FSColor.ledgerBadgeInk)
             .padding(.horizontal, 5)
             .frame(minWidth: 18, minHeight: 18)
             .background(FSColor.ledgerOxbloodHi, in: .capsule)
-            .overlay(Capsule().strokeBorder(Color(red: 0x1D / 255, green: 0x14 / 255, blue: 0x0D / 255), lineWidth: 1.5).padding(-1.5))
+            .overlay(Capsule().strokeBorder(FSColor.ledgerBadgeRing, lineWidth: 1.5).padding(-1.5))
             .accessibilityHidden(true)
     }
 }
@@ -400,13 +390,11 @@ public struct GoldSelection<S: InsettableShape>: View {
     }
 
     public var body: some View {
-        shape.fill(LinearGradient(colors: [Self.top, Self.foot], startPoint: .top, endPoint: .bottom))
+        shape.fill(LinearGradient(stops: FSGradient.segmentFace, startPoint: .top, endPoint: .bottom))
             .overlay { shape.strokeBorder(FSColor.ledgerMetalGilt.opacity(Self.edgeOpacity), lineWidth: Self.edge) }
             .accessibilityHidden(true)
     }
 
-    public static var top: Color { Color(red: 0x4A / 255, green: 0x35 / 255, blue: 0x21 / 255) }
-    public static var foot: Color { Color(red: 0x3A / 255, green: 0x2A / 255, blue: 0x1F / 255) }
     static var edgeOpacity: Double { 0.7 }
     static var edge: CGFloat { 1.5 }
 }
@@ -415,10 +403,8 @@ public struct GoldSelection<S: InsettableShape>: View {
 /// a 1 pt inset rule round it. Nothing in it is filled before an answer.
 public enum LedgerTray {
     public static var fill: LinearGradient {
-        LinearGradient(colors: [top, foot], startPoint: .top, endPoint: .bottom)
+        LinearGradient(stops: FSGradient.segmentTray, startPoint: .top, endPoint: .bottom)
     }
-    public static var divider: Color { FSColor.ledgerMetalGilt.opacity(0.22) }
+    public static var divider: Color { FSColor.ledgerRuleGiltMid }
     public static let radius: CGFloat = 8
-    static var top: Color { Color(red: 0x2A / 255, green: 0x1F / 255, blue: 0x17 / 255) }
-    static var foot: Color { Color(red: 0x1D / 255, green: 0x15 / 255, blue: 0x0F / 255) }
 }
