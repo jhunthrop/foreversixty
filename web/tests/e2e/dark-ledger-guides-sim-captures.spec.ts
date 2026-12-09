@@ -31,10 +31,30 @@ const PAGES: readonly { id: string; widths: readonly { width: number; height: nu
   { id: 'changelog', widths: [WIDE, DESKTOP, PHONE] },
 ];
 
+/** Scrolls the page top to bottom so every lazy image and section loads, then waits for every
+ *  image to decode: a full-page capture never shows an icon box still empty. */
+async function loadEverything(page: Page): Promise<void> {
+  // A lazy image the sweep passes too fast never starts: load them all for a full-page shot.
+  await page.evaluate(() => {
+    for (const image of document.images) image.loading = 'eager';
+  });
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y <= height; y += 600) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(40);
+  }
+  await page.waitForLoadState('networkidle');
+  await page.waitForFunction(() => [...document.images].every((image) => image.complete));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  // The sweep leaves the pointer over whatever scrolled under it: park it so no tooltip is shot.
+  await page.mouse.move(0, 0);
+}
+
 async function settle(page: Page): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-tex', 'ready');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForLoadState('networkidle');
+  await loadEverything(page);
 }
 
 test.describe('dark ledger guides and sim captures', () => {

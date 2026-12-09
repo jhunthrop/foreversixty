@@ -24,7 +24,12 @@ async function loadEveryCard(page: Page): Promise<void> {
     await page.evaluate((top) => window.scrollTo(0, top), y);
     await page.waitForTimeout(30);
   }
-  await expect(page.locator('[data-testid$="-skeleton"]')).toHaveCount(0);
+  // A card the sweep passed before the island attached its observers loads once it is back in view.
+  const skeletons = page.locator('[data-testid$="-skeleton"]');
+  await expect(async () => {
+    await page.evaluate(() => document.querySelector('[data-testid$="-skeleton"]')?.scrollIntoView());
+    await expect(skeletons).toHaveCount(0, { timeout: 1000 });
+  }).toPass();
 }
 
 /** The lazy holders (LazySection's `sim-section-<id>`), not their skeleton or error inside, nor a phone fold's wrapper. */

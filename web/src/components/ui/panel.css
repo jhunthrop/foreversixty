@@ -28,7 +28,10 @@
       var(--color-raised);
     box-shadow: var(--shadow-panel);
   }
+  /* --plate-ground: the flat pad's own colour, for a chart's sticky labels and notices that must
+     cover what scrolls under them in the plate's colour, never the canvas's. */
   .ui-surface-flat {
+    --plate-ground: var(--color-raised);
     background: var(--color-raised);
   }
   /* The hero leather: the tile lifted to --color-row-raised, then the candle glow. */

@@ -43,9 +43,7 @@ describe('simWarnings', () => {
   it('W2: fires with the Bloodthirst rows removed, whether or not the talents decode', () => {
     const notes = simWarnings({ result: withoutBloodthirst, names, fact, capstone });
     expect(notes[0]).toMatchObject({ id: 'capstone', action: 'sim', actionKey: 'spell:23894' });
-    expect(notes[0]?.text).toBe(
-      'Bloodthirst was never pressed in this run. Check the talents in Open in the sim.',
-    );
+    expect(notes[0]?.text).toBe('Bloodthirst was never pressed in this run. Check that the talents take it.');
   });
 
   it('W2: a lower rank of the capstone counts as pressed', () => {
@@ -143,8 +141,6 @@ describe('the older fixture (result.json: 0 Bloodthirst casts, talents that no l
     expect(capstoneSpellOf('warrior-fury')).toBe(23894);
     const notes = simWarnings({ result: olderFixture as unknown as SimResult, names, fact });
     expect(notes.map((note) => note.id)).toEqual(['capstone']);
-    expect(notes[0]!.text).toBe(
-      'Bloodthirst was never pressed in this run. Check the talents in Open in the sim.',
-    );
+    expect(notes[0]!.text).toBe('Bloodthirst was never pressed in this run. Check that the talents take it.');
   });
 });
