@@ -24,7 +24,7 @@
         "kind": "guildsim.passed",
         "group": "ladder",
         "title": "Brakka passed you in the guild ladder",
-        "body": "+12 over your 191 (Fury Warrior, 60).",
+        "body": "+12 over your 894 (Fury Warrior, 60).",
         "link": "https://foreversixty.gg/app/guild/2",
         "web_link": "/guild/us/pvp/olympus-xxvii",
         "data": {
@@ -42,11 +42,11 @@
             "style": "strong"
           },
           {
-            "text": " over your 191 (Fury Warrior, 60)."
+            "text": " over your 894 (Fury Warrior, 60)."
           }
         ],
         "crest": "warrior",
-        "figure": 203.6
+        "figure": 906.4
       },
       {
         "id": 4163,
@@ -86,7 +86,7 @@
         "occurred_at": "2026-12-18T15:40:02Z",
         "read": true,
         "icon": "inv_misc_pocketwatch_01",
-        "figure": 190.4
+        "figure": 894.1
       }
     ],
     "unread": 3,
