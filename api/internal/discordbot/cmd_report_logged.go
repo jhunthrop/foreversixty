@@ -9,6 +9,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
+	"github.com/jhunthrop/foreversixty/api/internal/zoneicons"
 )
 
 // loggedNightReply is a bare /report's answer when no planned raid has a matched log: the
@@ -31,7 +32,7 @@ func (s *Service) loggedNightReply(ctx context.Context, guildID, viewer int64, u
 	if ans.PlannedRaid != nil {
 		note = plannedNote(ans.PlannedRaid.Title, s.raidPageURL(ctx, ans.PlannedRaid.ID))
 	}
-	embeds := []notify.Embed{loggedNightEmbed(ans, link, note, s.now())}
+	embeds := []notify.Embed{loggedNightEmbed(ans, link, note, s.zoneTile(zoneicons.ForName(ans.Zone)), s.now())}
 	s.closeEmbeds(embeds, fill(guildFooter, "{Guild}", notify.Collapse(g.Name)), s.now())
 	button := Component{Kind: KindButton, Style: StyleLink, Label: officerCopy.OpenReport, URL: link}
 	msg := Message{Embeds: embeds, Components: []ActionRow{{button}}}
@@ -52,14 +53,14 @@ func plannedNote(title, raidURL string) string {
 
 // loggedNightEmbed is the logged night's head: "Report: Onyxia's Lair · Thursday 10 December",
 // "5 present · 1 kill · 3 wipes · 14 deaths · 2 h 41 min", the note, then the kill order.
-func loggedNightEmbed(ans guilds.LoggedNightAnswer, link, note string, now time.Time) notify.Embed {
+func loggedNightEmbed(ans guilds.LoggedNightAnswer, link, note, tile string, now time.Time) notify.Embed {
 	name := ans.Zone
 	if name == "" {
 		name = ans.Title
 	}
 	e := notify.Embed{
 		Title: officerCopy.ReportPrefix + raidTitle(name, ans.At, ans.GuildTimezone, now), URL: link, Color: doneGreen,
-		Description: loggedNightLine(ans) + "\n" + note,
+		Description: loggedNightLine(ans) + "\n" + note, Thumbnail: tile,
 	}
 	if kills := boundedLines(killLines(ans.KillOrder)); kills != "" {
 		e.Fields = append(e.Fields, notify.EmbedField{Name: officerCopy.KillOrder, Value: kills})

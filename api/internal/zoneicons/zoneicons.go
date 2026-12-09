@@ -57,6 +57,16 @@ func For(key string) string {
 	return Generic
 }
 
+// IsZoneIcon reports whether name is one of the zones' own icons (never Generic).
+func IsZoneIcon(name string) bool {
+	for _, z := range zones {
+		if z.Icon == name {
+			return true
+		}
+	}
+	return false
+}
+
 // ForName is the icon of the zone with this name ("Onyxia's Lair"), Generic for any other.
 func ForName(name string) string {
 	for _, z := range zones {

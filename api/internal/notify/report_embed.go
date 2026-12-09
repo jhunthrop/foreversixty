@@ -107,6 +107,8 @@ type ReportReady struct {
 	TopParses []ReportParse
 	// CoachReady adds the coach sentence: some raider in the log holds log_coach.
 	CoachReady bool
+	// ZoneTileURL is the zone's framed tile (sheet.ZoneTileURL), the thumbnail when absolute.
+	ZoneTileURL string
 }
 
 // ReportReadyEmbed is the report_ready message.
@@ -118,6 +120,9 @@ func ReportReadyEmbed(in ReportReady, now time.Time) Embed {
 	e := raidBaseEmbed(post, reportCopy.TitlePrefix, now)
 	e.Color = reportColor
 	e.Description = reportDescription(in.CoachReady)
+	if isAbsolute(in.ZoneTileURL) {
+		e.Thumbnail = in.ZoneTileURL
+	}
 	e.Fields = []EmbedField{
 		raidField(reportCopy.KillsName, killsValue(in.Kills)),
 		raidField(reportCopy.WipesName, fmt.Sprint(in.Wipes)),

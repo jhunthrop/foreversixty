@@ -25,6 +25,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/rating/presence"
+	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 )
 
 func mountRaidReportRoutes(mux *http.ServeMux, s *Service, officerLimit func(http.Handler) http.Handler) {
@@ -249,6 +250,12 @@ func (s *Service) coachReady(ctx context.Context, v RaidView) bool {
 	return holds
 }
 
+// zoneTileURL is the zone's framed tile in the active build, a report's thumbnail.
+func (s *Service) zoneTileURL(icon string) string {
+	build, _ := s.ActiveBuild()
+	return sheet.ZoneTileURL(s.Store.APIBaseURL, build, icon)
+}
+
 // reportTopParses is how many best parses the post names.
 const reportTopParses = 3
 
@@ -258,6 +265,7 @@ func (s *Service) reportReady(ctx context.Context, g Guild, v RaidView, coachRea
 	in := notify.ReportReady{RaidPosted: s.raidPost(ctx, g, v), Wipes: v.Night.Wipes, Came: v.Night.Came, Signed: v.Night.Signed,
 		CoachReady: coachReady, Time: time.Duration(v.Night.DurationMS) * time.Millisecond, Deaths: v.Report.Headline.Deaths}
 	in.RaidURL = strings.TrimRight(in.RaidURL, "/")
+	in.ZoneTileURL = s.zoneTileURL(v.ZoneIcon)
 	for _, k := range v.Report.KillOrder {
 		if k.Killed && k.KillMS != nil {
 			in.Kills = append(in.Kills, notify.ReportKill{Boss: k.Name, Duration: time.Duration(*k.KillMS) * time.Millisecond})

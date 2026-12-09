@@ -88,6 +88,21 @@ func TestReportReadyEmbedEdges(t *testing.T) {
 	}
 }
 
+func TestReportReadyEmbedFramesTheZone(t *testing.T) {
+	in := onyxiaReport()
+	if e := ReportReadyEmbed(in, fixedFinish); e.Thumbnail != "" {
+		t.Fatalf("no tile, thumbnail %q", e.Thumbnail)
+	}
+	in.ZoneTileURL = "https://api.foreversixty.gg/v1/discord/tiles/zone/1.60.1.71309/inv_misc_head_dragon_black.png"
+	if e := ReportReadyEmbed(in, fixedFinish); e.Thumbnail != in.ZoneTileURL {
+		t.Fatalf("thumbnail %q", e.Thumbnail)
+	}
+	in.ZoneTileURL = "/v1/discord/tiles/zone/x.png" // Discord answers 400 to a relative URL
+	if e := ReportReadyEmbed(in, fixedFinish); e.Thumbnail != "" {
+		t.Fatalf("relative tile, thumbnail %q", e.Thumbnail)
+	}
+}
+
 func TestReportReadyEmbed_CoachSentenceNamesNobody(t *testing.T) {
 	in := onyxiaReport()
 	in.CoachReady = true
