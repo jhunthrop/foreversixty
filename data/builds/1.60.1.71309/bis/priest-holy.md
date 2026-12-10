@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (human, 000000000000000000-03502001000000000-00000000000000000)
 
-Set DPS (verified): 41.8. Weights run: 21.7s. Verify run: 128.6s. 203 eligible items had no known source.
+Set DPS (verified): 41.8. Weights run: 20.2s. Verify run: 116.5s. 203 eligible items had no known source.
 
 Race sweep: human 41.8 ± 0.0, gnome 40.4 ± 0.0, night-elf 39.1 ± 0.0, dwarf 38.7 ± 0.0 (heal_score); the guide race human is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 203, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (human, 000000000000000000-33502003030110000-00000000000000000)
 
-Set DPS (verified): 76.2. Weights run: 22.0s. Verify run: 145.1s. 326 eligible items had no known source.
+Set DPS (verified): 76.2. Weights run: 20.2s. Verify run: 129.9s. 326 eligible items had no known source.
 
 Race sweep: human 76.2 ± 0.0, gnome 72.2 ± 0.0, night-elf 70.4 ± 0.0, dwarf 69.8 ± 0.0 (heal_score); the guide race human is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 326, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (human, 000000000000000000-33502003030121431-00000000000000000)
 
-Set DPS (verified): 175.1. Weights run: 96.2s. Verify run: 225.9s. 462 eligible items had no known source.
+Set DPS (verified): 175.1. Weights run: 88.8s. Verify run: 204.3s. 462 eligible items had no known source.
 
 Race sweep: human 175.1 ± 0.2, gnome 171.2 ± 0.2, night-elf 168.8 ± 0.2, dwarf 167.8 ± 0.2 (heal_score); the guide race human is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 462, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (human, 005005000000000000-33502003030121431-00000000000000000)
 
-Set DPS (verified): 257.8. Weights run: 36.9s. Verify run: 340.2s. 609 eligible items had no known source.
+Set DPS (verified): 257.8. Weights run: 33.9s. Verify run: 297.6s. 609 eligible items had no known source.
 
 Race sweep: human 257.6 ± 0.2, gnome 251.2 ± 0.2, night-elf 246.8 ± 0.2, dwarf 245.4 ± 0.2 (heal_score); the guide race human is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 609, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (human, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 426.2. Weights run: 34.4s. Verify run: 832.0s. 1511 eligible items had no known source.
+Set DPS (verified): 426.2. Weights run: 31.5s. Verify run: 771.4s. 1511 eligible items had no known source.
 
 Race sweep: human 426.0 ± 0.3, gnome 412.4 ± 0.3, night-elf 400.4 ± 0.3, dwarf 397.3 ± 0.3 (heal_score); the guide race human is best.
 
@@ -168,7 +168,7 @@ No-known-source sample (15 of 1511, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (human, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 895.7. Weights run: 20.8s. Verify run: 415.3s. 1511 eligible items had no known source.
+Set DPS (verified): 895.7. Weights run: 19.5s. Verify run: 385.3s. 1511 eligible items had no known source.
 
 Race sweep: human 895.4 ± 0.5, gnome 882.3 ± 0.5, night-elf 867.3 ± 0.5, dwarf 864.0 ± 0.5 (heal_score); the guide race human is best.
 
@@ -202,7 +202,7 @@ No-known-source sample (15 of 1511, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 20 (undead, 000000000000000000-03502001000000000-00000000000000000)
 
-Set DPS (verified): 41.0. Weights run: 21.7s. Verify run: 119.4s. 196 eligible items had no known source.
+Set DPS (verified): 41.0. Weights run: 20.2s. Verify run: 108.2s. 196 eligible items had no known source.
 
 Race sweep: undead 41.0 ± 0.0, troll 37.3 ± 0.0 (heal_score); the guide race undead is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 196, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (undead, 000000000000000000-33502003030110000-00000000000000000)
 
-Set DPS (verified): 79.3. Weights run: 22.0s. Verify run: 139.5s. 319 eligible items had no known source.
+Set DPS (verified): 79.3. Weights run: 20.2s. Verify run: 125.7s. 319 eligible items had no known source.
 
 Race sweep: undead 79.4 ± 0.0, troll 70.8 ± 0.0 (heal_score); the guide race undead is best.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 319, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (undead, 000000000000000000-33502003030121431-00000000000000000)
 
-Set DPS (verified): 182.0. Weights run: 96.2s. Verify run: 218.6s. 455 eligible items had no known source.
+Set DPS (verified): 182.0. Weights run: 88.8s. Verify run: 197.4s. 455 eligible items had no known source.
 
 Race sweep: undead 181.8 ± 0.2, troll 167.3 ± 0.2 (heal_score); the guide race undead is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 455, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (undead, 005005000000000000-33502003030121431-00000000000000000)
 
-Set DPS (verified): 272.0. Weights run: 36.9s. Verify run: 308.2s. 602 eligible items had no known source.
+Set DPS (verified): 272.0. Weights run: 33.9s. Verify run: 268.7s. 602 eligible items had no known source.
 
 Race sweep: undead 271.7 ± 0.2, troll 244.5 ± 0.2 (heal_score); the guide race undead is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 602, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (undead, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 435.5. Weights run: 34.4s. Verify run: 824.0s. 1506 eligible items had no known source.
+Set DPS (verified): 435.5. Weights run: 31.5s. Verify run: 757.8s. 1506 eligible items had no known source.
 
 Race sweep: undead 435.4 ± 0.3, troll 396.6 ± 0.3 (heal_score); the guide race undead is best.
 
@@ -362,7 +362,7 @@ No-known-source sample (15 of 1506, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (undead, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 908.4. Weights run: 20.8s. Verify run: 416.6s. 1506 eligible items had no known source.
+Set DPS (verified): 908.4. Weights run: 19.5s. Verify run: 386.7s. 1506 eligible items had no known source.
 
 Race sweep: undead 908.9 ± 0.5, troll 863.3 ± 0.5 (heal_score); the guide race undead is best.
 

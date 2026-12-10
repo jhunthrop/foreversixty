@@ -2,7 +2,7 @@
   "spec": "priest-discipline",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-09T22:17:15Z",
+  "generated_at": "2026-12-10T16:32:55Z",
   "bands": [
     {
       "spec": "priest-discipline",
@@ -1142,8 +1142,8 @@
         "main_hand: Staff of Westfall",
         "ranged: Sizzle Stick"
       ],
-      "weights_run_seconds": 15.894343592,
-      "verify_run_seconds": 74.431462733,
+      "weights_run_seconds": 15.51100921,
+      "verify_run_seconds": 68.650308572,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2386,8 +2386,8 @@
         "main_hand: Living Root",
         "ranged: Sizzle Stick"
       ],
-      "weights_run_seconds": 15.894343592,
-      "verify_run_seconds": 68.71450777599999,
+      "weights_run_seconds": 15.51100921,
+      "verify_run_seconds": 62.179375986,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3796,8 +3796,8 @@
         "off_hand: Orb of Souls",
         "ranged: Wand of Mana Concentration"
       ],
-      "weights_run_seconds": 16.934129328,
-      "verify_run_seconds": 94.271501619,
+      "weights_run_seconds": 15.744870499,
+      "verify_run_seconds": 85.46504756600001,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5186,8 +5186,8 @@
         "off_hand: Orb of Souls",
         "ranged: Wand of Mana Concentration"
       ],
-      "weights_run_seconds": 16.934129328,
-      "verify_run_seconds": 90.49780334100001,
+      "weights_run_seconds": 15.744870499,
+      "verify_run_seconds": 82.102967986,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6649,8 +6649,8 @@
         "off_hand: Orb of Lorica",
         "ranged: Jaina's Firestarter"
       ],
-      "weights_run_seconds": 27.106247764,
-      "verify_run_seconds": 171.830037019,
+      "weights_run_seconds": 24.841299742,
+      "verify_run_seconds": 156.436625363,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8087,8 +8087,8 @@
         "off_hand: Prophetic Cane",
         "ranged: Jaina's Firestarter"
       ],
-      "weights_run_seconds": 27.106247764,
-      "verify_run_seconds": 169.300090975,
+      "weights_run_seconds": 24.841299742,
+      "verify_run_seconds": 152.036765935,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9711,8 +9711,8 @@
         "main_hand: Glowing Brightwood Staff",
         "ranged: Cairnstone Sliver"
       ],
-      "weights_run_seconds": 28.31795178,
-      "verify_run_seconds": 247.129992144,
+      "weights_run_seconds": 25.965715629,
+      "verify_run_seconds": 225.53746630999999,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11296,8 +11296,8 @@
         "main_hand: Glowing Brightwood Staff",
         "ranged: Wand of Mana Concentration"
       ],
-      "weights_run_seconds": 28.31795178,
-      "verify_run_seconds": 241.44666493,
+      "weights_run_seconds": 25.965715629,
+      "verify_run_seconds": 217.473453448,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13037,8 +13037,8 @@
         "trinket2: Burst of Knowledge",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 27.590761274,
-      "verify_run_seconds": 742.340397982,
+      "weights_run_seconds": 26.311907004,
+      "verify_run_seconds": 666.591567127,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14757,8 +14757,8 @@
         "trinket2: Burst of Knowledge",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 27.590761274,
-      "verify_run_seconds": 737.285440042,
+      "weights_run_seconds": 26.311907004,
+      "verify_run_seconds": 661.582883292,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16521,8 +16521,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 19.029295176,
-      "verify_run_seconds": 346.99776272500003,
+      "weights_run_seconds": 17.966041778,
+      "verify_run_seconds": 320.04945946,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18256,8 +18256,8 @@
         "trinket2: Serenity Field",
         "ranged: Wand of Eternal Light"
       ],
-      "weights_run_seconds": 19.029295176,
-      "verify_run_seconds": 335.72374869000004,
+      "weights_run_seconds": 17.966041778,
+      "verify_run_seconds": 307.95211388599995,
       "coverage": {
         "back": {
           "eligible": 473,
