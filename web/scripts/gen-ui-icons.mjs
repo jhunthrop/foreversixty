@@ -31,7 +31,16 @@ const CORNER_SVG = path.resolve(WEB, '../design/assets/ornaments/corner-filigree
  *  account Device, setup Settings), the check of a done action, a select's chevron, the chevron
  *  after a link that leaves the page and the update notice's mark. Its other actions are words
  *  alone (ai-slop-reviewer, batch G). Its ornate plate's corners are the site's frame-ornate.svg. */
-export const COMPANION_ICONS = ['account', 'check', 'chevron-down', 'chevron-right', 'logs', 'setup', 'upgrade', 'upload'];
+export const COMPANION_ICONS = [
+  'account',
+  'check',
+  'chevron-down',
+  'chevron-right',
+  'logs',
+  'setup',
+  'upgrade',
+  'upload',
+];
 
 /** The line family's one grid. */
 const LINE_BOX = 24;
