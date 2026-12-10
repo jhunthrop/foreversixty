@@ -99,3 +99,46 @@ Final code head 033f30e8f (the apps merge and everything after it).
 | Go discordbot, guilds, notify at 033f30e8f | box | 0 | all three pass |
 | Go companion `-tags nogui` | laptop | 1 | the same 4 failures as origin/main |
 | full Playwright, 12 workers, at e1178647a | box | 1 | 16 failed, 3,145 passed. 10 also fail on main (round 1 list). The other 6 (topbar bell count, planner race, onboarding clock, guild-landing, item-tooltip x2) passed on a re-run at 033f30e8f: 80 passed, exit 0 |
+
+## Round 3 (2026-12-10)
+
+### Final gate fixes
+
+- f273ab843: the addon's role lines and iOS `RaidFacts.coming` count Going only, with each role's late beside it (MUST 1, MUST 2).
+- f9ad8640d: Discord's sign-up press confirms in the shared `{raid}: {answer}` line (MUST 3).
+- df85a8767: the seven SHOULDs, plus one role parity fixture (`docs/contracts/fixtures/role-parity.json`) read by the web, Discord (notify), the addon payload (guilds) and both apps.
+- 90c5e5807, 4c07f60ff: the companion relays each role's late; the addon writes it in brackets, as the web does.
+- 93b94c1a5: five iOS suites read the branch's app fixtures (Gorvash 60, 906 and 894 DPS), as Android already did.
+
+### Merges, in order
+
+1. origin/main 47d7bb015 (log engine 0.6.1, metrics, roster crediting, companion copy), 759a504f2: clean; copy generator and token build left no diff.
+2. `fix/quiet-close-after-encounter-end` 839cd97e6: clean. No engine bump.
+3. `worktree-agent-a914efc2a6e1ca7f0` 2e5f69fa4 (realm-less placement, engine 0.6.2, no Forever realm names): no textual conflict. astro check then failed on two leftovers, fixed in f3e4be457: the `me` fixtures still set `realm`, and the realm guard test's path was untyped. Engine is 0.6.2.
+
+### Pre-existing, proved on origin/main
+
+- iOS: the 7 suites run on an origin/main archive with main's data. Push landings ("billing and seat events open the plan") and Reports store (`report_free_makesNoCoachCall`) fail the same way on main. BiS list, BiS model, Planner follow-ups, Talents model and two Activity rows tests were ours (stale fixtures) and are fixed in 93b94c1a5. Main also fails the Activity loot test, which the branch fixes.
+- logs: `TestPresetsJSONMatchesRaidConsumes` fails on an origin/main archive with the same message.
+- companion: the same 4 failures as main.
+- `ReportRow.test.ts` arrived from main unformatted; prettier applied.
+
+### Results
+
+| Gate | Where | Exit | Result |
+|---|---|---|---|
+| iOS `make test` at 93b94c1a5 | laptop | 2 | 945 tests; only the 2 failures proved on main |
+| Android `testDebugUnitTest` at df85a8767 | laptop | 0 | 1,174 tests |
+| vitest at df85a8767 | box | 0 | full suite |
+| Go API, 18 packages at df85a8767 | box | 1 | only `sheet` TestBudget (render p95 298 ms over 250 ms, a timing budget) |
+| addon luacheck + busted at 7b38eafde | box | 0 | |
+| go test -race logs fight, session; companion pipeline | laptop | 0, 0 | |
+| logs engine at 71a9e2277 | laptop | 1 | only the presets test proved on main |
+| vitest, realm branch files at 71a9e2277 | laptop | 0 | 78 files, 937 tests |
+| astro check, lint, format:check, `npm run build` at f3e4be457 | laptop | 0, 0, 0, 0 | |
+| go build api, companion, logs | laptop | 0 | |
+| Go API, 11 packages at f3e4be457 (addon, auth, rankings, metrics, reports, copygen, guilds, notify, discordbot, contract, sheet) | box | 1 | all pass but `sheet` TestBudget |
+
+**Open, ours: `sheet` TestBudget.** On the box the branch's sheet renders at p95 298 to 301 ms (PNG 1,376 KB) against main's 187 ms (637 KB) on the same box, so the 250 ms budget fails twice. On the laptop it passes at 114 ms (1,434 KB). 71% of the time is PNG encoding of the redesigned, textured sheet. `png.BestSpeed` pushes it to 1.58 MB, over the 1.5 MB cap, so it was not kept. api.yml measures this on a GitHub runner; it needs a real fix (lighter texture or a smaller encode) or an owner call on the budget.
+
+Full Playwright was stopped by the coordinator's instruction. The six-persona re-review of the round 3 captures did not run.
