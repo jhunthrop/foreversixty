@@ -59,24 +59,6 @@ def _class_lua(slug: str, tabs: list) -> str:
     return "\n".join(lines)
 
 
-def _race_ids_lua(ids: dict[str, int]) -> str:
-    """`, raceSpellId = { ["undead"] = .., .. }` for a line whose rank a race's
-    row changes (round 13), else nothing. Keys are the site's race slugs,
-    quoted because `night-elf` is no bare Lua name."""
-    if not ids:
-        return ""
-    pairs = ", ".join(f"[{_quote(race)}] = {ids[race]}" for race in sorted(ids))
-    return f", raceSpellId = {{ {pairs} }}"
-
-
-def _rotation_line_lua(line) -> str:
-    races = _race_ids_lua(line.race_spell_ids)
-    return (
-        f"{{ spellId = {line.spell_id}, name = {_quote(line.name)}, "
-        f"condition = {_quote(line.condition)}{races} }}"
-    )
-
-
 def _pool(literals: list[str]) -> dict[str, int]:
     """Each distinct Lua table literal -> its 1-based slot in a shared pool, in
     first-use order, so the render is stable."""
@@ -91,40 +73,6 @@ def _pool_lua(name: str, index: dict[str, int]) -> list[str]:
     goes out of scope when the chunk returns, so only the tables the data
     still points at stay on the heap."""
     return [f"local {name} = {{"] + [f"\t{literal}," for literal in index] + ["}"]
-
-
-#: The shared pool of rotation lines (_rotations_lua).
-ROTATION_POOL = "rotationLines"
-
-
-def _rotations_lua(rotations: dict) -> tuple[list[str], list[str]]:
-    """The rotation pool, then `rotations[spec] = { { level, lines = { line, ... } }, ... }`.
-
-    A band repeats every line the band before it kept, so each distinct line
-    is ONE table in a pool that every band of every spec points at: 5,786
-    lines were 1,086 distinct on 1.60.1.70790, and the copies were 1.2 MB of
-    the Lua 5.1 heap (DATA_LUA_IDLE_BUDGET_KB's note in tests/test_addondata.py).
-    The addon only reads a line (Rotation.lua copies one before changing its
-    rank), so a shared table is safe. Returns (pool lines, data lines)."""
-    index = _pool(
-        [
-            _rotation_line_lua(line)
-            for spec in sorted(rotations)
-            for band in rotations[spec]
-            for line in band.lines
-        ]
-    )
-    lines = ["\trotations = {"]
-    for spec in sorted(rotations):
-        lines.append(f"\t\t[{_quote(spec)}] = {{")
-        for band in rotations[spec]:
-            refs = ", ".join(
-                f"{ROTATION_POOL}[{index[_rotation_line_lua(line)]}]" for line in band.lines
-            )
-            lines.append(f"\t\t\t{{ level = {band.level}, lines = {{ {refs} }} }},")
-        lines.append("\t\t},")
-    lines.append("\t},")
-    return _pool_lua(ROTATION_POOL, index), lines
 
 
 def _source_kind_code(source_kind: str) -> str:
@@ -479,43 +427,15 @@ def _bis_items_lua(bis_names: dict, bis_dps: dict) -> list[str]:
     return lines
 
 
-#: The shared pool of talent points (_default_builds_lua).
-POINT_POOL = "talentPoints"
-
-
-def _point_lua(point) -> str:
-    return "{" + ",".join(str(n) for n in point) + "}"
-
-
-def _default_builds_lua(default_builds: dict) -> tuple[list[str], list[str]]:
-    """The point pool, then `defaultBuilds[spec].leveling|raid = { name, why, order = {
-    {tab,tier,column}, ... } }` (docs/contracts/addon-v2.md, contract 1): the guide's why
-    for the build, then one 1-based triple per point in learning order, the codec's own
-    triple. A triple names no class, so 28 specs x 2 builds x 51 points share the few
-    dozen distinct triples from one pool (the addon only reads them), not a table per
-    point. Returns (pool lines, data lines)."""
-    builds = [
-        default_builds[spec][kind]
-        for spec in sorted(default_builds)
-        for kind in ("leveling", "raid")
-        if kind in default_builds[spec]
-    ]
-    index = _pool([_point_lua(point) for build in builds for point in build.order])
-    lines = ["\tdefaultBuilds = {"]
-    for spec in sorted(default_builds):
-        lines.append(f"\t\t[{_quote(spec)}] = {{")
-        for kind in ("leveling", "raid"):
-            build = default_builds[spec].get(kind)
-            if build is None:
-                continue
-            order = ", ".join(f"{POINT_POOL}[{index[_point_lua(point)]}]" for point in build.order)
-            lines.append(
-                f"\t\t\t{kind} = {{ name = {_quote(build.name)}, why = {_quote(build.why)},"
-                f" order = {{ {order} }} }},"
-            )
-        lines.append("\t\t},")
+def _raid_builds_lua(raid_builds: dict) -> list[str]:
+    """`raidBuilds[spec] = { points = { a, b, c } }` (contract 1): each raid build's
+    points per tree, in tree order, keyed by spec and `<spec>:<style>`."""
+    lines = ["\traidBuilds = {"]
+    for spec in sorted(raid_builds):
+        points = ", ".join(str(n) for n in raid_builds[spec].points)
+        lines.append(f"\t\t[{_quote(spec)}] = {{ points = {{ {points} }} }},")
     lines.append("\t},")
-    return _pool_lua(POINT_POOL, index), lines
+    return lines
 
 
 def _spec_icons_lua(spec_icons: dict[str, str]) -> list[str]:
@@ -577,8 +497,8 @@ def _hand_ref_lua(ref) -> str:
 
 
 def _hands_lua(hands) -> list[str]:
-    """A band's `hands = { twoHand, mainHand, offHand, gap, refs }`
-    (sim/cmd/dps-per-point/hands.go), closing the band's table."""
+    """A spec's `hands = { twoHand, mainHand, offHand, gap, refs }`
+    (sim/cmd/dps-per-point/hands.go), closing the spec's table."""
     refs = hands.refs
     terms = (
         f"twoHand = {_number(hands.two_hand)}, mainHand = {_number(hands.main_hand)}, "
@@ -588,39 +508,27 @@ def _hands_lua(hands) -> list[str]:
         f"twoHand = {_hand_ref_lua(refs.two_hand)}, mainHand = {_hand_ref_lua(refs.main_hand)}, "
         f"offHand = {_hand_ref_lua(refs.off_hand)}"
     )
-    return [f"\t\t\t\thands = {{ {terms},", f"\t\t\t\t\trefs = {{ {weapons} }} }} }},"]
+    return [f"\t\t\thands = {{ {terms},", f"\t\t\t\trefs = {{ {weapons} }} }} }},"]
 
 
 def _dps_per_point_lua(dps_per_point: dict) -> list[str]:
-    """`dpsPerPoint[spec] = { reference, dps, healing, weaponDps, [band] = {
-    reference, dps, weaponDps } }` (contract 1; bands from task L1.5). A
-    spec with no entry is left out, never written as zero: the addon reads
-    a missing key as "show score units"."""
+    """`dpsPerPoint[spec] = { reference, dps, healing, weaponDps, hands }` (contract 1),
+    the level-60 raid character's figures; `hands` only where the sim measured them. A
+    spec with no entry is left out, never written as zero: the addon reads a missing key
+    as "show score units"."""
     lines = ["\tdpsPerPoint = {"]
     for spec in sorted(dps_per_point):
         entry = dps_per_point[spec]
         healing = "true" if entry.healing else "false"
         head = (
             f"\t\t[{_quote(spec)}] = {{ reference = {_quote(entry.reference)}, "
-            f"dps = {_number(entry.dps)}, healing = {healing}"
+            f"dps = {_number(entry.dps)}, healing = {healing}, "
+            f"weaponDps = {_number(entry.weapon_dps)}"
         )
-        if not entry.bands and not entry.weapon_dps:
+        if entry.hands is None:
             lines.append(head + " },")
-            continue
-        # Task L1.5: the level-60 raid figure stays at the spec level for the
-        # current reader; each band's own figures sit under its band key.
-        lines.append(head + f", weaponDps = {_number(entry.weapon_dps)},")
-        for band in sorted(entry.bands):
-            row = entry.bands[band]
-            head = (
-                f"\t\t\t[{band}] = {{ reference = {_quote(row.reference)}, "
-                f"dps = {_number(row.dps)}, weaponDps = {_number(row.weapon_dps)}"
-            )
-            if row.hands is None:
-                lines.append(head + " },")
-            else:
-                lines.extend([head + ",", *_hands_lua(row.hands)])
-        lines.append("\t\t},")
+        else:
+            lines.extend([head + ",", *_hands_lua(entry.hands)])
     lines.append("\t},")
     return lines
 
@@ -656,18 +564,7 @@ def _consumables_lua(consumables: dict) -> list[str]:
     return lines
 
 
-def _ability_levels_lua(ability_levels: dict) -> list[str]:
-    """`abilityLevels[spellId] = level` (contract 1), one id per line, ids ascending."""
-    lines = ["\tabilityLevels = {"]
-    for spell_id in sorted(ability_levels):
-        lines.append(f"\t\t[{spell_id}] = {ability_levels[spell_id]},")
-    lines.append("\t},")
-    return lines
-
-
 def render_lua(data: AddonData) -> str:
-    rotation_pool, rotations = _rotations_lua(data.rotations)
-    point_pool, default_builds = _default_builds_lua(data.default_builds)
     hit_cap_pool, hit_to_cap = _hit_to_cap_lua({"bare": data.bis, "raid": data.bis_raid})
     lines = [
         GENERATED,
@@ -676,8 +573,6 @@ def render_lua(data: AddonData) -> str:
         'ns = type(ns) == "table" and ns or {}',
         "",
         "-- Tables many entries below share; the addon only reads them.",
-        *rotation_pool,
-        *point_pool,
         *hit_cap_pool,
         "",
         "ns.Data = {",
@@ -695,7 +590,6 @@ def render_lua(data: AddonData) -> str:
         )
         lines.append(f"\t\t[{_quote(spec)}] = {{ {pairs} }},")
     lines.append("\t},")
-    lines.extend(rotations)
     lines.extend(_bis_lua(data.bis, data.bis_sources))
     if data.bis_raid:
         lines.extend(_bis_lua(data.bis_raid, data.bis_sources, name="bisRaid"))
@@ -706,13 +600,12 @@ def render_lua(data: AddonData) -> str:
     lines.extend(_bis_items_lua(data.bis_names, data.bis_dps))
     lines.extend(_bis_sources_lua(data.bis_sources))
     lines.extend(_enchants_lua(data.enchant_plans, data.enchant_records))
-    lines.extend(default_builds)
+    lines.extend(_raid_builds_lua(data.raid_builds))
     lines.extend(_spec_icons_lua(data.spec_icons))
     lines.extend(_spec_styles_lua(data.spec_styles))
     lines.extend(_dps_per_point_lua(data.dps_per_point))
     lines.extend(_encounter_needs_lua(data.encounter_needs))
     lines.extend(_consumables_lua(data.consumables))
-    lines.extend(_ability_levels_lua(data.ability_levels))
     lines.append("}")
     lines.append("")
     lines.append("return ns.Data")

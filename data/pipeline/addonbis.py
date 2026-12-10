@@ -39,14 +39,11 @@ Four decisions are load-bearing:
 * The bis/ directory does not exist on main yet: .github/workflows/bis.yml
   writes it nightly and had not run as of this module's introduction.
   `build_bis` answers an empty mapping for a missing directory rather than
-  raising, unlike pipeline.addonrotation.build_rotations, which refuses a
-  curated/apl file it expects to already exist -- the two directories are
-  at different points in their rollout and get different rules.
+  raising.
 * A slot entry with no `item_id` (raid-bis found no eligible item for
   it at that band -- an off-hand band before the spec's weapon choice
-  needs one, say) names no pick and is left out, the same way
-  pipeline.addonrotation leaves an unlearned line out of its band rather
-  than emitting a null.
+  needs one, say) names no pick and is left out rather than emitted as
+  a null.
 """
 
 from __future__ import annotations
@@ -88,11 +85,8 @@ SPELL_HIT_CAP = 16.0
 #: carry float noise such as 6.1000000000000005).
 HIT_CAP_TOLERANCE = 0.05
 
-#: sim/cmd/raid-bis/main.go's own defaultBandsFlag: 20 through 60 step
-#: 10 (owner ruling 2026-09-29). Not the rotation ladder's seven rungs
-#: (pipeline.addonrotation.LEVEL_BANDS) -- the two lists are kept
-#: separately on purpose and only happen to share 20/30/40/50/60.
-BIS_LEVEL_BANDS = list(range(20, 61, 10))
+#: sim/cmd/raid-bis/main.go's own bisBand: raid-bis ranks level 60 only.
+BIS_LEVEL_BANDS = [60]
 
 #: raid-bis's closed source_kind vocabulary (sim/cmd/raid-bis/
 #: band.go's sourceKindPriority). pipeline.addonlua encodes a value from

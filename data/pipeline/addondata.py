@@ -29,18 +29,16 @@ from pathlib import Path
 
 from pipeline.addonbis import build_bis_items, build_bis_sources, build_bis_tables
 from pipeline.addonenchants import build_enchant_plans
-from pipeline.addonrotation import build_ability_levels, build_rotations
 from pipeline.addonstyles import addon_spec_styles, gate_keys, load_style_gate
 from pipeline.encounters import load_encounter_needs
 from pipeline.models import (
     AddonClass,
     AddonData,
-    AddonDefaultBuild,
     AddonDpsPerPoint,
-    AddonDpsPerPointBand,
     AddonHandRef,
     AddonHandRefs,
     AddonHands,
+    AddonRaidBuild,
     AddonTab,
     AddonTalent,
 )
@@ -97,34 +95,48 @@ def _tabs(root: Path, build: str, class_slug: str) -> list[AddonTab]:
     return tabs
 
 
-def _default_builds(root: Path, build: str) -> dict[str, dict[str, AddonDefaultBuild]]:
-    """data/builds/<build>/addon-builds.json, which sim/cmd/addon-builds
-    writes from each spec's guide builds: the build the addon loads for a
-    character with none saved. Empty when the file does not exist, so a
-    build directory the sim has not run against yet simply ships none."""
-    path = root / build / "addon-builds.json"
+#: The raid build code's shape: FS1:<build>:<class>:<race>:<tree>/<tree>/<tree>:<glyphs>.
+RAID_BUILD_TREES_FIELD = 4
+RAID_BUILD_TREE_COUNT = 3
+
+
+def _tree_points(code: str) -> tuple[int, int, int]:
+    """Each tree's points in a raid build code (one digit per talent rank)."""
+    fields = code.split(":")
+    trees = []
+    if len(fields) > RAID_BUILD_TREES_FIELD:
+        trees = fields[RAID_BUILD_TREES_FIELD].split("/")
+    if len(trees) != RAID_BUILD_TREE_COUNT or not all(tree.isdigit() for tree in trees):
+        raise AddonDataError(f"raid build {code!r} does not hold three trees of digits")
+    a, b, c = (sum(int(rank) for rank in tree) for tree in trees)
+    return a, b, c
+
+
+def _raid_builds(curated_dir: Path) -> dict[str, AddonRaidBuild]:
+    """data/curated/raid-builds.json as each raid build's tree points, keyed by spec and by
+    `<spec>:<style>` for a playstyle's own build."""
+    path = curated_dir / "raid-builds.json"
     if not path.exists():
-        return {}
-    file = json.loads(path.read_text(encoding="utf-8"))
-    return {
-        spec: {kind: AddonDefaultBuild(**entry) for kind, entry in builds.items()}
-        for spec, builds in file.items()
-    }
+        raise AddonDataError(f"missing {path}")
+    out: dict[str, AddonRaidBuild] = {}
+    for spec, entry in json.loads(path.read_text(encoding="utf-8")).items():
+        out[spec] = AddonRaidBuild(points=_tree_points(entry["build"]))
+        for style, styled in (entry.get("styles") or {}).items():
+            out[f"{spec}:{style}"] = AddonRaidBuild(points=_tree_points(styled["build"]))
+    return dict(sorted(out.items()))
 
 
 def _spec_icons(root: Path, build: str, curated_dir: Path) -> dict[str, str]:
     """Each spec's icon as the site's planner draws it (pipeline.specs.
     spec_icons, the rule specs.ts is generated from), for every class whose
-    talent trees the build directory holds (a real build holds all nine;
-    test_every_addon_build_ends_on_the_sites_guide_build asks for every
-    spec's icon)."""
+    talent trees the build directory holds (a real build holds all nine)."""
     talents = root / build / "talents"
     specs = [s for s in load_specs(curated_dir) if (talents / f"{s.class_slug}.json").exists()]
     return spec_icons(specs, root / build) if specs else {}
 
 
 def _hands(row: dict | None) -> AddonHands | None:
-    """A band's `hands` (sim/cmd/dps-per-point/hands.go) as the addon reads
+    """A spec's `hands` (sim/cmd/dps-per-point/hands.go) as the addon reads
     them: the three terms, the gap and the reference weapons; the standard
     errors stay in the JSON."""
     if not row:
@@ -160,15 +172,7 @@ def _dps_per_point(root: Path, build: str) -> dict[str, AddonDpsPerPoint]:
             dps=entry["dps"],
             healing=entry["healing"],
             weapon_dps=entry.get("weapon_dps", 0.0),
-            bands={
-                int(band): AddonDpsPerPointBand(
-                    reference=entry["reference"],
-                    dps=row["dps"],
-                    weapon_dps=row["weapon_dps"],
-                    hands=_hands(row.get("hands")),
-                )
-                for band, row in (entry.get("bands") or {}).items()
-            },
+            hands=_hands(entry.get("hands")),
         )
         for spec, entry in sorted(file.items())
     }
@@ -186,7 +190,6 @@ def build_addon_data(
     weights = gate_keys(
         {key: entry.weights for key, entry in load_weights(curated_dir).items()}, gate
     )
-    rotations = build_rotations(root, build, curated_dir=curated_dir, gate=gate)
     bis = build_bis_tables(root, build, gate)
     bis_names, bis_dps = build_bis_items(root, build, bis.bare, bis.raid)
     enchant_plans, enchant_records = build_enchant_plans(root, build, curated_dir, list(bis.bare))
@@ -194,16 +197,14 @@ def build_addon_data(
         build=build,
         classes=classes,
         weights=weights,
-        rotations=rotations,
         bis=bis.bare,
         bis_raid=bis.raid,
         bis_conditions=bis.conditions,
-        default_builds=gate_keys(_default_builds(root, build), gate),
+        raid_builds=gate_keys(_raid_builds(curated_dir), gate),
         spec_icons=_spec_icons(root, build, curated_dir),
         dps_per_point=_dps_per_point(root, build),
         encounter_needs=load_encounter_needs(root, build, curated_dir),
         consumables=load_consumables(root, build, curated_dir),
-        ability_levels=build_ability_levels(root, build, curated_dir=curated_dir),
         bis_names=bis_names,
         bis_dps=bis_dps,
         bis_sources=build_bis_sources(bis.bare, bis.raid),
