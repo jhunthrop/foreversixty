@@ -34,6 +34,8 @@ export interface Placement {
   percentile: number | null;
   /** 0 when the API predates the count. */
   ranked: number;
+  /** The kills a parse needs, on a bracket the API called too thin; absent otherwise. */
+  minSample?: number;
   /** Why there is no parse: the cell's hover. */
   why?: string;
 }
@@ -66,6 +68,21 @@ export function noParseReason(tab: string, role: string): string {
 /** The hover of a bracket the API holds too few kills in to call a parse. */
 function tooFewWhy(ranked: number, minSample: number): string {
   return `Too few logs of this spec yet (${ranked} of ${minSample})`;
+}
+
+/**
+ * The one visible line for a kill where nobody has a parse because every bracket asked is
+ * under the minimum sample (raid leader r4 N1: a column of dashes with the reason only on
+ * hover read as broken), or null when any row has a parse or no answer was a thin bracket.
+ */
+export function noParsesLine(placements: Iterable<Placement>): string | null {
+  const all = [...placements];
+  if (all.some((placed) => placed.percentile !== null)) return null;
+  const thin = all.filter((placed) => (placed.minSample ?? 0) > 0);
+  if (thin.length === 0) return null;
+  const needed = Math.max(...thin.map((placed) => placed.minSample ?? 0));
+  const most = Math.max(...thin.map((placed) => placed.ranked));
+  return `No parses yet: a parse needs ${needed} logged kills of a spec on this boss, and the most any spec here has is ${most}.`;
 }
 
 /** The placeholder of a Parse cell with no number. */
@@ -113,7 +130,7 @@ async function thinBracket(response: Response): Promise<Placement | null> {
     if (error?.code !== 'too_few_logs') return null;
     const ranked = Number(error.fields?.ranked ?? 0);
     const minSample = Number(error.fields?.min_sample ?? 0);
-    return { percentile: null, ranked, why: tooFewWhy(ranked, minSample) };
+    return { percentile: null, ranked, minSample, why: tooFewWhy(ranked, minSample) };
   } catch {
     return null;
   }

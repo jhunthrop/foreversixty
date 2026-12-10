@@ -105,6 +105,10 @@
     height: 100lvh;
     z-index: 38;
     pointer-events: none;
+    /* The sheets' contact shadows stop at the viewport's foot, where they are never seen live;
+       past it they drew a dark line across the nav's column (.paper-column) in a full-page
+       capture. */
+    overflow: hidden;
   }
   /* The 16 px leather gutter under the tear: content scrolls away behind it, never into a gap. */
   .tear-gutter {
@@ -160,6 +164,19 @@
     height: var(--tear-w);
     background: url(/art/book/tear-h.svg) 0 0 / 2048px var(--tear-w) repeat-x;
   }
+  /* The nav's sheet again, in the page's flow and its whole height: the fixed paper above is one
+     viewport tall, so a full-page capture or an overscroll showed the desk under the nav below
+     it (raid leader r4). It sits under the fixed paper, which covers it wherever both are, and
+     both start at the page origin, so the leather and the tear run on in phase. */
+  .paper-column {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(var(--tear-x) + var(--tear-w));
+    z-index: -1;
+    pointer-events: none;
+  }
   /* Below 1024 the bar is the only sheet: no nav column. */
   @media (max-width: 1023px) {
     .paper-v,
@@ -170,7 +187,8 @@
 
   @media print {
     .desk,
-    .paper {
+    .paper,
+    .paper-column {
       display: none;
     }
   }

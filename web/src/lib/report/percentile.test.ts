@@ -1,6 +1,13 @@
 // web/src/lib/report/percentile.test.ts
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createPercentileLoader, noParseReason, parseCell, parseMetric, percentileKey } from './percentile';
+import {
+  createPercentileLoader,
+  noParseReason,
+  noParsesLine,
+  parseCell,
+  parseMetric,
+  percentileKey,
+} from './percentile';
 
 const API = 'https://api.foreversixty.test';
 type GlobalFetch = (...args: Parameters<typeof fetch>) => Promise<Response>;
@@ -128,6 +135,7 @@ describe('a parse waits for its bracket', () => {
     expect(placements.get(percentileKey(query))).toEqual({
       percentile: null,
       ranked: 2,
+      minSample: 20,
       why: 'Too few logs of this spec yet (2 of 20)',
     });
     await loader.load([query]);
@@ -146,6 +154,25 @@ describe('a parse waits for its bracket', () => {
       value: '98',
       label: '98th percentile',
     });
+  });
+});
+
+// Raid leader r4 N1: a kill where no spec had 20 logs showed a Parse column of dashes with
+// the reason only on hover, which reads as broken. The page says it once, in words.
+describe('a kill with no parse at all says why once', () => {
+  const thin = (ranked: number) => ({ percentile: null, ranked, minSample: 20, why: 'thin' });
+  const tank = { percentile: null, ranked: 0, why: 'Tanks are not parsed' };
+
+  it('names the minimum and the closest spec when every parsed row is under it', () => {
+    expect(noParsesLine([thin(3), tank, thin(11), thin(0)])).toBe(
+      'No parses yet: a parse needs 20 logged kills of a spec on this boss, and the most any spec here has is 11.',
+    );
+  });
+
+  it('says nothing while any row has a parse, or when no answer was a thin bracket', () => {
+    expect(noParsesLine([thin(3), { percentile: 42, ranked: 25 }])).toBeNull();
+    expect(noParsesLine([tank])).toBeNull();
+    expect(noParsesLine([])).toBeNull();
   });
 });
 

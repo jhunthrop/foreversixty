@@ -15,7 +15,7 @@
      print                          styles/book.css: ink on white, no textures. */
 
 @media (forced-colors: active) {
-  :is(.desk, .paper, .tear-v, .tear-h, .tear-gutter) {
+  :is(.desk, .paper, .paper-column, .tear-v, .tear-h, .tear-gutter) {
     display: none;
   }
   body {

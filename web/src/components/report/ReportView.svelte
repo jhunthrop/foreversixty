@@ -165,6 +165,7 @@
   import {
     createPercentileLoader,
     noParseReason,
+    noParsesLine,
     parseMetric,
     percentileKey,
     type Placement,
@@ -1577,6 +1578,7 @@
     if (groupMissing) out.push({ id: 'report-group-missing', text: reportCopy.groupMissing });
     if (error !== '') out.push({ id: 'report-fight-error', text: error });
     if (parsesUnknownHere) out.push({ id: 'parse-unavailable-line', text: '' });
+    if (noParsesHere !== null) out.push({ id: 'parse-none-line', text: noParsesHere });
     // A flagged report says why once, on the tabs that would carry parses or ratings, night or pull.
     if (reportFlagged && (nightMode || fight?.kind === 'encounter') && FLAG_TABS.has(state.tab))
       out.push({ id: 'parse-flagged', text: flaggedLine(meta?.flagged ?? '') });
@@ -1602,7 +1604,20 @@
    *  column of question marks never stands in for figures; the line over the table says so and
    *  offers Try again. */
   const parseColumn = $derived(
-    showParse && fight?.kind === 'encounter' && fight.kill && !percentilesUnavailable && !reportFlagged,
+    showParse &&
+      fight?.kind === 'encounter' &&
+      fight.kill &&
+      !percentilesUnavailable &&
+      !reportFlagged &&
+      noParses === null,
+  );
+  /** A kill where every bracket asked is under the minimum sample: no column of dashes, one
+   *  line over the table that says why (raid leader r4 N1). */
+  const noParses = $derived(percentilesPending ? null : noParsesLine(percentiles.values()));
+  const noParsesHere = $derived(
+    noParses !== null && showParse && fight?.kind === 'encounter' && PARSE_TABS.has(state.tab)
+      ? noParses
+      : null,
   );
   /** A flagged report is not ranked: no Parse column, and one line over the table says why. */
   const reportFlagged = $derived((meta?.flagged ?? '') !== '');

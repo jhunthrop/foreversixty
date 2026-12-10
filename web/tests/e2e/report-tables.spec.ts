@@ -251,6 +251,32 @@ test('rankings that did not answer drop the Parse column and say so once, with T
   await expect(page.getByTestId('parse-unavailable')).toHaveCount(0);
 });
 
+// Raid leader r4 N1: a kill where no spec has enough logs read as a column of dashes with the
+// reason only on hover. It is one visible line instead, and no Parse column.
+test('a kill no spec has enough logs for says so once, in words, with no Parse column', async ({ page }) => {
+  await page.route('**/v1/rankings/percentile?**', (route) =>
+    route.fulfill({
+      status: 404,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ok: false,
+        data: null,
+        error: { code: 'too_few_logs', message: 'too few logs', fields: { ranked: '4', min_sample: '20' } },
+        request_id: 'r',
+      }),
+    }),
+  );
+  await page.goto(FIGHT);
+  await expect(page.getByTestId('parse-none-line')).toContainText(
+    'No parses yet: a parse needs 20 logged kills of a spec on this boss, and the most any spec here has is 4.',
+  );
+  await expect(page.getByTestId('summary-tab').getByRole('columnheader', { name: 'Parse' })).toHaveCount(0);
+  await expect(page.getByTestId('parse-unavailable')).toHaveCount(0);
+  await page.goto(`${FIGHT}&tab=deaths`);
+  await expect(page.getByTestId('deaths-tab')).toBeVisible();
+  await expect(page.getByTestId('parse-none-line')).toHaveCount(0);
+});
+
 test('the trash fight’s interrupts and dispels do have rows', async ({ page }) => {
   await page.goto('/reports/fixture2abcd?fight=1&tab=interrupts');
   await expect(page.getByTestId('exchange-table')).toContainText('Pummel');

@@ -97,5 +97,12 @@ describe('Base layout', () => {
       expect(paper?.querySelector(`.${part}`), part).not.toBeNull();
     }
     expect(doc.querySelector('.site-top')).toBeNull();
+    // The fixed paper is one viewport tall, so the nav column also carries its sheet and tear
+    // for the whole page (raid leader r4: the panel ended ~900 px down a full-page capture).
+    const column = doc.querySelector('.app > .paper-column');
+    expect(column?.getAttribute('aria-hidden')).toBe('true');
+    for (const part of ['paper-v', 'tear-v']) {
+      expect(column?.querySelector(`.${part}`), part).not.toBeNull();
+    }
   });
 });

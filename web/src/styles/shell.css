@@ -45,6 +45,7 @@
   }
 
   .app {
+    position: relative;
     display: grid;
     grid-template-columns: var(--nav-w) minmax(0, 1fr);
     min-height: 100vh;

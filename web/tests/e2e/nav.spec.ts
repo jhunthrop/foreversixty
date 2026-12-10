@@ -277,7 +277,7 @@ test.describe('the nav door states', () => {
     await page.goto('/guides');
     const side = sideNav(page);
     expect(await side.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
-    const tear = page.locator('.tear-v');
+    const tear = page.locator('.paper .tear-v');
     const before = await tear.boundingBox();
     await side.evaluate((el) => el.scrollBy(0, 200));
     await expect.poll(() => side.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);

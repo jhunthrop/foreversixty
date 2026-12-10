@@ -373,6 +373,14 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
       <SideNav path={navPath}>
         <NavGuild client:idle-after-load slot="guild" />
       </SideNav>
+      {/* The nav's sheet and tear again, in flow and the page's whole height, under the fixed
+          paper (styles/book.css .paper-column): the fixed one is a viewport tall. */}
+      <div class="paper-column" aria-hidden="true">
+        <div class="paper-sheet">
+          <div class="paper-v"></div>
+          <div class="tear-v"></div>
+        </div>
+      </div>
       <div class="shell-page" id={SHELL_PAGE_ID}>
         <TopBar>
           {/* Every page carries the same character selector (owner 2026-10-04: "it should always

@@ -107,10 +107,29 @@ for (const width of [1440, 390] as const) {
   });
 }
 
+// The fixed paper covers one viewport; the nav column's own sheet runs the page's whole height, so
+// a full-page capture or an overscroll never shows the desk under the nav (raid leader r4).
+test('the nav column is leather the whole page down', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(PROOF_PAGE);
+  const sizes = await page.evaluate(() => {
+    const column = document.querySelector('.paper-column')!.getBoundingClientRect();
+    const tear = document.querySelector('.paper-column .tear-v')!.getBoundingClientRect();
+    return {
+      column: column.bottom - column.top,
+      tear: tear.bottom,
+      page: document.documentElement.scrollHeight,
+    };
+  });
+  expect(sizes.page).toBeGreaterThan(900);
+  expect(Math.abs(sizes.column - sizes.page)).toBeLessThanOrEqual(1);
+  expect(Math.abs(sizes.tear - sizes.page)).toBeLessThanOrEqual(1);
+});
+
 test('print hides the book', async ({ page }) => {
   await page.goto(PROOF_PAGE);
   await page.emulateMedia({ media: 'print' });
-  for (const layer of ['.desk', '.paper']) {
+  for (const layer of ['.desk', '.paper', '.paper-column']) {
     expect(await page.locator(layer).evaluate((el) => getComputedStyle(el).display), layer).toBe('none');
   }
 });
