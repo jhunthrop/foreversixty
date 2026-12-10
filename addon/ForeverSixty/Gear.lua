@@ -694,8 +694,6 @@ end
 --- or the message's own weights, never a band's measured bis_weights. `measuredBand` is the band
 --- the DPS per point was measured at (nil: the spec-level figure, the level-60 raid character's, or
 --- none): with `tag`, what the weights' source says. Pure.
---- ("build" is the tag a build carrying its own weights will take; none
---- does yet.)
 function Gear.currentWeights(data, spec, inbox, characterKey, level)
 	if data == nil or spec == nil then
 		return nil
@@ -722,7 +720,7 @@ function Gear.currentWeights(data, spec, inbox, characterKey, level)
 			dpsPerPoint = message.dps_per_point,
 			weaponDps = weaponDps, weapon = Gear.weaponTerm(perPoint, message.dps_per_point),
 			tag = "sim", caps = caps, healing = healing, spec = spec, measuredBand = band,
-			-- When the sim ran (contract 3, once the API sends it): the build dialog names its copy.
+			-- When the sim ran (contract 3, once the API sends it).
 			generatedAt = message.generated_at,
 			reference = perPoint ~= nil and perPoint.reference or Gear.referenceStat(simWeights),
 		}

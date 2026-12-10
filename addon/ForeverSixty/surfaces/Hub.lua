@@ -1,5 +1,5 @@
 -- addon/ForeverSixty/surfaces/Hub.lua
--- The Forever Sixty window (design/specs/2026-11-13-addon-hub.md section 3; the frame and the Builds tab:
+-- The Forever Sixty window (design/specs/2026-11-13-addon-hub.md section 3; the frame:
 -- 2026-11-13-addon-builds-window.md): the addon's one framed window, tabbed like the game's character
 -- and talent frames. The hub owns everything the tabs share: the header (the class crest, the character's
 -- name, the figures line), the tab strip and its dots, the footer, the height, where the window sits,
@@ -10,7 +10,7 @@
 --
 --   Hub.register { id, label, build(content), show(options), hide(), escape(), empty(), figures(),
 --                  waiting(), lead(), available(), order }
---     id        one of Hub.ORDER's keys (me, builds, gear, rotation, guild, officer); `order` and the
+--     id        one of Hub.ORDER's keys (me, gear, guild, officer); `order` and the
 --               shared availability rule (Hub.RULES, spec 3.3) come from the id. Registering an id again
 --               replaces the tab (the placeholders below are replaced this way).
 --     build     once, into the tab's own content frame (the body under the header and the strip).
@@ -43,7 +43,6 @@ local Theme = ns.Theme or require("Theme")
 local Widgets = ns.Widgets or require("Widgets")
 local Prefs = ns.Prefs or require("Prefs")
 local Compat = ns.Compat or require("Compat")
-local Talents = ns.Talents or require("Talents")
 local Style = ns.Style or require("Style")
 local Context = ns.Context or require("Context")
 local HubFrame = ns.HubFrame or require("HubFrame")
@@ -68,11 +67,11 @@ Hub.LAYOUT = {
 	footer = 24, tabGap = 0, dot = 6, dotGap = 4,
 }
 
---- The strip's order (spec 3.3): Me, Builds, Gear, Rotation, Guild, Officer.
-Hub.ORDER = { me = 1, builds = 2, gear = 3, rotation = 4, guild = 5, officer = 6 }
---- Which tab's waiting items come first (spec 3.6): the raid tonight, a loot session, the talents, a bag
---- upgrade, a raid night not yet seen. Rotation has none.
-Hub.URGENT_ORDER = { "guild", "officer", "builds", "gear", "me" }
+--- The strip's order (spec 3.3): Me, Gear, Guild, Officer.
+Hub.ORDER = { me = 1, gear = 2, guild = 3, officer = 4 }
+--- Which tab's waiting items come first (spec 3.6): the raid tonight, a loot session, a bag upgrade, a
+--- raid night not yet seen.
+Hub.URGENT_ORDER = { "guild", "officer", "gear", "me" }
 --- The header's figures after `Level 60 Hunter`: at most this many parts.
 Hub.FIGURES_MAX = 2
 --- Gear shows from this level (spec 3.3).
@@ -147,22 +146,6 @@ end
 
 -- Availability ---------------------------------------------------------------------------------------
 
---- Whether the shipped data has a rotation for any spec of `classSlug` (Data.rotations keys are
---- "<class>-<spec>"). Pure.
-function Hub.hasRotation(data, classSlug)
-	local rotations = type(data) == "table" and data.rotations or nil
-	if type(rotations) ~= "table" or type(classSlug) ~= "string" then
-		return false
-	end
-	local prefix = classSlug .. "-"
-	for spec in pairs(rotations) do
-		if type(spec) == "string" and spec:sub(1, #prefix) == prefix then
-			return true
-		end
-	end
-	return false
-end
-
 --- Whether the player runs a master loot session now (the Officer tab shows its Master loot section
 --- to a master looter without the gate).
 function Hub.masterLooting()
@@ -179,9 +162,6 @@ Hub.RULES = {
 		local level = Compat.playerLevel()
 		return type(level) == "number" and level >= Hub.GEAR_MIN_LEVEL
 	end,
-	rotation = function()
-		return Hub.hasRotation(Hub.data or ns.Data, ask(Talents.playerClassSlug))
-	end,
 	guild = function()
 		return Theme.inGuild() == true
 	end,
@@ -191,7 +171,6 @@ Hub.RULES = {
 }
 Hub.REASONS = {
 	gear = string.format(L.hubGearLevel, Hub.GEAR_MIN_LEVEL),
-	rotation = L.hubNoRotation,
 	guild = L.hubNotInGuild,
 	officer = L.offOnly,
 }
@@ -905,7 +884,7 @@ function Hub.afterEnteringWorld(initial, reloading)
 end
 
 -- The tabs other lanes fill, kept off the strip until their lane registers the id again with content.
-for _, id in ipairs({ "me", "gear", "rotation", "guild", "officer" }) do
+for _, id in ipairs({ "me", "gear", "guild", "officer" }) do
 	local key = "hubTab" .. id:sub(1, 1):upper() .. id:sub(2)
 	Hub.register({ id = id, label = L[key], placeholder = true })
 end

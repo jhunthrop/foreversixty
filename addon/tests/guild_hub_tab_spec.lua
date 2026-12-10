@@ -402,17 +402,6 @@ describe("the Guild tab in the window", function()
 		assert.are.equal("Molten Core", GuildHubTab.current.tonight.raid)
 	end)
 
-	it("names the build the officers sent, who sent it and the day, and whether you follow it", function()
-		start(nil)
-		local sent = GuildHubTab.officersSent({ { code = "FSB1:x", name = "Beast Mastery raid build", from = "Brannoc-Realm",
-			at = startAt } }, function()
-			return true
-		end)
-		assert.are.same({ "Beast Mastery raid build", "Brannoc-Realm", true }, { sent.name, sent.from, sent.following })
-		assert.are.equal(GuildRaid.weekday(startAt), sent.day)
-		assert.is_nil(GuildHubTab.officersSent({}, function() end))
-	end)
-
 	it("leaves the tab off the strip outside a guild", function()
 		start(nil, { guildless = true })
 		assert.is_false(Hub.isAvailable(Hub.tab("guild")))

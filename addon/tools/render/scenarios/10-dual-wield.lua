@@ -2,7 +2,8 @@
 -- Board 10: a two-hander against a dual wielder's pair (Hands). A level 60 Horde Fury warrior with
 -- the talents 30303213002/050530045122100231/0 (Dual Wield Specialization 5/5, Furious Precision
 -- 3/3) wields Axe of the Deep Woods and Frostbite with High Warlord's Greatsword in the bags; then
--- the same gear under an Arms build with Two-Handed Weapon Specialization 3/3 and no Fury hand talents.
+-- the same gear under Arms talents with Two-Handed Weapon Specialization 3/3 and no Fury hand talents. The
+-- addon reads the spec from the talents themselves.
 local V = require("velisandre")
 local World = require("world")
 
@@ -43,24 +44,23 @@ local function setup()
 	}
 end
 
---- The warrior's talents set to `code`, the greatsword in the bags and the spec's raid build followed.
-local function prepare(ns, state, code, spec)
+--- The warrior's talents set to `code` (the spec the addon reads) and the greatsword in the bags.
+local function prepare(ns, state, code)
 	if ns.Hub.frame ~= nil then
 		ns.Hub.frame:Hide()
 	end
 	state.talents = talentWindow(ns.Options.data, code)
 	state.bags[0] = { World.link(GREATSWORD) }
-	ns.Chip.choosePath(spec, "raid")
 	ns.Options.refreshWeightsMessage(60)
 end
 
-local function tooltipShot(name, label, code, spec)
+local function tooltipShot(name, label, code)
 	return {
 		name = name,
 		label = label,
 		setup = setup(),
 		run = function(ns, state)
-			prepare(ns, state, code, spec)
+			prepare(ns, state, code)
 			local link = World.link(GREATSWORD)
 			GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
 			GameTooltip:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 40, -40)
@@ -73,13 +73,13 @@ local function tooltipShot(name, label, code, spec)
 	}
 end
 
-local function chipShot(name, label, code, spec)
+local function chipShot(name, label, code)
 	return {
 		name = name,
 		label = label,
 		setup = setup(),
 		run = function(ns, state)
-			prepare(ns, state, code, spec)
+			prepare(ns, state, code)
 			ForeverSixtyDB.chipSeenAt = 1
 			ns.Chip.refresh()
 			ns.Chip.stopPulse()
@@ -91,12 +91,10 @@ end
 return {
 	title = "A two-hander against a pair",
 	shots = {
-		tooltipShot("fury-tooltip", "Fury, dual wield talents: High Warlord's Greatsword hovered", FURY_TALENTS,
-			"warrior-fury"),
-		chipShot("fury-chip", "Fury, dual wield talents: the chip with the greatsword in the bags", FURY_TALENTS,
-			"warrior-fury"),
+		tooltipShot("fury-tooltip", "Fury, dual wield talents: High Warlord's Greatsword hovered", FURY_TALENTS),
+		chipShot("fury-chip", "Fury, dual wield talents: the chip with the greatsword in the bags", FURY_TALENTS),
 		tooltipShot("arms-tooltip", "Arms, Two-Handed Weapon Specialization: the same greatsword hovered",
-			ARMS_TALENTS, "warrior-arms"),
-		chipShot("arms-chip", "Arms, Two-Handed Weapon Specialization: the chip", ARMS_TALENTS, "warrior-arms"),
+			ARMS_TALENTS),
+		chipShot("arms-chip", "Arms, Two-Handed Weapon Specialization: the chip", ARMS_TALENTS),
 	},
 }

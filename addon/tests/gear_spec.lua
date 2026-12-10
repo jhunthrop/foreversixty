@@ -270,14 +270,6 @@ describe("Gear", function()
 			local bare = { classes = { druid = { tabs = { { name = "Balance" }, { name = "Feral Combat" } } } } }
 			assert.are.equal("druid-feral-combat", Gear.specOf(bare, "druid", { [2] = { ["1:1"] = 2 } }))
 		end)
-
-		it("gives a feral druid a default build at login, the cat's by default", function()
-			local Follow = helper.load("Follow")
-			local build = Follow.ensureDefault(Real, { classSlug = "druid", level = 20,
-				ranks = { [2] = { ["1:1"] = 2 } } })
-			assert.is_not_nil(build)
-			assert.are.equal("druid-feral", build.spec)
-		end)
 	end)
 
 	it("names no spec on a tie or with no points: the player is asked (spec section 6.2)", function()

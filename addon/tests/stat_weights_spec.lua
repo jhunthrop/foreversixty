@@ -1,8 +1,8 @@
 -- addon/tests/stat_weights_spec.lua
--- The Stat weights block (surfaces/StatWeights.lua) the Gear and Rotation tabs share: every stat per rating
--- point over the top stat's (the SimC convention, the top stat 1.00), attack power and ranged attack power
--- in one row where the spec weighs them alike, haste apart per 1%, the source note, and both tabs drawing
--- the same heading, columns and rows.
+-- The Stat weights block (surfaces/StatWeights.lua) on the Gear tab: every stat per rating point over the
+-- top stat's (the SimC convention, the top stat 1.00), attack power and ranged attack power in one row where
+-- the spec weighs them alike, haste apart per 1%, the source note, and the tab drawing the heading, columns
+-- and rows.
 local helper = require("spec_helper")
 local mock = require("wow_mock")
 local L = require("Locale")
@@ -72,16 +72,13 @@ describe("the Stat weights block", function()
 	end)
 end)
 
-describe("the Gear and Rotation tabs' weights", function()
+describe("the Gear tab's weights", function()
 	local KEY = "us/normal/velisandre"
 	local SPEC = "hunter-beast-mastery"
 	local DATA = {
 		build = "1.60.1.70938",
 		classes = { hunter = { tabs = { { name = "Beast Mastery", talents = {} }, { name = "Marksmanship", talents = {} },
 			{ name = "Survival", talents = {} } } } },
-		rotations = { [SPEC] = { { level = 60, lines = { { spellId = 3044, name = "Arcane Shot",
-			condition = "when nothing else is ready" } } } } },
-		abilityLevels = { [3044] = 6 },
 		weights = { [SPEC] = HUNTER },
 		dpsPerPoint = { [SPEC] = { reference = "ranged_attack_power", dps = 0.1351, weaponDps = 1.17,
 			[60] = { reference = "ranged_attack_power", dps = 0.1351, weaponDps = 1.17 } } },
@@ -116,17 +113,10 @@ describe("the Gear and Rotation tabs' weights", function()
 			return KEY
 		end
 		helper.load("Gear")
-		helper.load("Follow").build = { classSlug = "hunter", spec = SPEC, name = "Beast Mastery raid", kind = "raid",
-			default = true, order = {} }
-		helper.load("BuildsWindow")
 		helper.load("StatWeights")
 		local GearTab = helper.load("GearTab")
-		local RotationTab = helper.load("RotationTab")
-		-- Both tabs on one hub: helper.load would make the hub again and drop the Rotation tab.
-		package.loaded.GearTabView = nil
-		require("GearTabView")
-		local Hub = require("Hub")
-		Hub.data, RotationTab.data = DATA, DATA
+		helper.load("GearTabView")
+		require("Hub").data = DATA
 		local current = require("Gear").currentWeights(DATA, SPEC, nil, KEY, 60)
 		GearTab.read = function()
 			return { data = DATA, spec = SPEC, level = 60, faction = "horde", current = current, equipped = {},
@@ -148,13 +138,10 @@ describe("the Gear and Rotation tabs' weights", function()
 		mock.uninstall()
 	end)
 
-	it("draw one block: the same heading, columns, labels and figures, attack power once", function()
+	it("draws one block: the heading, columns, labels and figures, attack power once", function()
 		local Hub = require("Hub")
 		assert.are.equal("gear", Hub.open("gear"))
 		local gear = weightTexts(require("GearTabView").view.weights)
-		assert.are.equal("rotation", Hub.open("rotation"))
-		local rotation = weightTexts(require("RotationTab").view.weights)
-		assert.are.same(rotation, gear)
 		assert.are.same({ L.weightsTitle, "Stat", "Weight", "DPS per point", "Hit rating", "1.00", "0.41",
 			"Agility", "0.53", "0.22", "Crit rating", "0.43", "0.17", "Ranged attack power", "0.33", "0.14",
 			"Strength", "0.07", "0.03", "Haste: 0.54 DPS per 1% haste" }, gear)

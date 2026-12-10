@@ -6,7 +6,7 @@
 -- raid asks of you, RaidPrep.summary), Sign-ups (the guild's answers and roles against the raid's comp
 -- target, from the companion's raid_roster). Right: Next raids (each with your answer; a click puts it
 -- in Tonight's place), the guild (its standing, then the top five raiders by Forever Score and your
--- place, from the ratings pack), Officers sent (the last build an officer pushed, and Follow).
+-- place, from the ratings pack).
 --
 -- Every section reads only what the companion and the ratings pack carry; a section with nothing to
 -- say is left out (spec 8). An answer is queued in the companion outbox (contract 4 `raid_answer`) and
@@ -18,9 +18,7 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
-local Codec = ns.Codec or require("Codec")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
 local GuildRaid = ns.GuildRaid or require("GuildRaid")
 local RaidPrep = ns.RaidPrep or require("RaidPrep")
 local HubDraw = ns.HubDraw or require("HubDraw")
@@ -32,28 +30,16 @@ local GuildHubTab = {}
 --- Pixel layout: the gap between sections, a section heading's line, a text line, the raid icon and
 --- the gap after it, the answer buttons (their least width and the gap between them), the gap above
 --- the buttons, the standings' columns (rank, the spec icon and its gap, score, attendance), the
---- Next raids' date and raid columns, the build icon of Officers sent, Your prep's label column, the
---- least Follow width, the raid's name size.
+--- Next raids' date and raid columns, Your prep's label column, the raid's name size.
 GuildHubTab.LAYOUT = {
 	sectionGap = Theme.SIZES.plateSectionGap, head = 18, line = 15, raidIcon = 32, iconGap = 8, answerWidth = 52,
 	buttonsGap = 6, rankWidth = 18, specIcon = 14, specGap = 4, scoreWidth = 44, attendanceWidth = 40,
-	dateWidth = 112, raidWidth = 98, buildIcon = 20, prepLabel = 132, followWidth = 64, raidName = 14, ownGap = 4,
+	dateWidth = 112, raidWidth = 98, prepLabel = 132, raidName = 14, ownGap = 4,
 }
 
 local SEP = L.dialogSeparator
 
 -- The model -------------------------------------------------------------------------------------
-
---- Officers sent (spec 4.5 right 3): the newest pushed build { code, name, from, day, following }, or nil.
---- `following(code)` answers whether the player follows that build now. Pure over its inputs.
-function GuildHubTab.officersSent(pushed, following)
-	local newest = type(pushed) == "table" and pushed[1] or nil
-	if type(newest) ~= "table" or type(newest.code) ~= "string" then
-		return nil
-	end
-	return { code = newest.code, name = newest.name, from = newest.from, day = GuildRaid.weekday(newest.at),
-		following = following(newest.code) == true }
-end
 
 --- The shipped data (ns.Data); a spec sets it.
 GuildHubTab.data = nil
@@ -62,18 +48,8 @@ local function dataOf()
 	return GuildHubTab.data or GuildRaid.data or ns.Data
 end
 
---- Whether the player follows the build `code` now: the same talent order as the build followed.
-local function followsCode(code)
-	local build = Follow.build
-	if build == nil then
-		return false
-	end
-	local pushed = Codec.loadBuild(code, dataOf())
-	return pushed ~= nil and Follow.orderDiffCount(build, pushed) == 0
-end
-
 --- The whole tab's model, read now. `selectedId` names the raid on top (a Next raids click), else the
---- soonest. { tonight, empty, prep, prepFor, signups, nextRaids, guild, sent }.
+--- soonest. { tonight, empty, prep, prepFor, signups, nextRaids, guild }.
 function GuildHubTab.model(selectedId)
 	local ctx = GuildRaid.context()
 	local raids = GuildRaid.liveRaids()
@@ -100,7 +76,6 @@ function GuildHubTab.model(selectedId)
 		model.empty = L.guildNoRaid
 	end
 	model.guild = GuildRaid.guildModel(guildName)
-	model.sent = GuildHubTab.officersSent(Follow.pushedBuilds(Export.characterKey()), followsCode)
 	return model
 end
 
@@ -132,15 +107,6 @@ end
 function GuildHubTab.select(raidId)
 	GuildHubTab.selected = raidId
 	GuildHubTab.redraw()
-end
-
---- Follow the build the officers sent (the Builds tab's own use, so every surface redraws).
-function GuildHubTab.follow(sent)
-	local BuildDialog = ns.BuildDialog or package.loaded.BuildDialog
-	if BuildDialog ~= nil and sent ~= nil then
-		BuildDialog.use(sent.code, sent.name)
-		GuildHubTab.redraw()
-	end
 end
 
 -- The frame ------------------------------------------------------------------------------------------
@@ -409,59 +375,6 @@ local function drawGuild(view, parent, width, guild, y)
 	return y
 end
 
---- Officers sent (spec 4.5 right 3): the build's name, who sent it, and Follow or "you follow it".
-local function drawSent(view, parent, width, sent, y)
-	local G = GuildHubTab.LAYOUT
-	y = heading(view, parent, "sent", width, y, L.guildOfficersSent, nil)
-	local x = 0
-	local spec = Follow.buildSpec(dataOf(), Codec.loadBuild(sent.code, dataOf()))
-	local path = spec ~= nil and Theme.specIcon(dataOf(), spec) or nil
-	if path ~= nil then
-		local icon = view.sentIcon
-		if icon == nil then
-			icon = Theme.icon(parent, "ARTWORK", path, G.buildIcon)
-			view.sentIcon = icon
-		end
-		icon:SetTexture(path)
-		place(icon, parent, 0, y + 2)
-		x = G.buildIcon + G.iconGap
-	elseif view.sentIcon ~= nil then
-		view.sentIcon:Hide()
-	end
-	local follow = view.follow
-	local room = width - x - (sent.following and 0 or G.followWidth + G.iconGap)
-	local top = y
-	y = textLine(view, parent, "sent.name", x, y, room, sent.name or "", "body")
-	local from = {}
-	if sent.from ~= nil and sent.from ~= "" then
-		local short = sent.from:match("^([^%-]+)") or sent.from
-		local who = nameText(short, view.classes[short])
-		from[#from + 1] = sent.day ~= nil and string.format(L.guildFromOn, who, sent.day) or string.format(L.guildFrom, who)
-	end
-	if sent.following then
-		from[#from + 1] = L.guildYouFollow
-	end
-	if #from > 0 then
-		y = textLine(view, parent, "sent.from", x, y, room, table.concat(from, SEP), "muted")
-	end
-	if not sent.following then
-		if follow == nil then
-			follow = Widgets.clientButton(parent, L.guildFollow, function()
-				GuildHubTab.follow(GuildHubTab.current ~= nil and GuildHubTab.current.sent or nil)
-			end)
-			view.follow = follow
-		end
-		Widgets.resetButtonLabel(follow, L.guildFollow)
-		Widgets.fitButton(follow, G.followWidth)
-		follow:ClearAllPoints()
-		follow:SetPoint("TOPRIGHT", parent, "TOPRIGHT", 0, -top)
-		follow:Show()
-	elseif follow ~= nil then
-		follow:Hide()
-	end
-	return math.max(y, top + Theme.SIZES.clientButtonHeight)
-end
-
 --- The left column: Tonight (or the empty line), Your prep, Sign-ups. Its height.
 local function drawLeft(view, model)
 	local parent, width = view.left, Theme.SIZES.windowLeft
@@ -490,7 +403,7 @@ local function drawLeft(view, model)
 	return y
 end
 
---- The right column: Next raids, the guild, Officers sent. Its height.
+--- The right column: Next raids, the guild. Its height.
 local function drawRight(view, model)
 	local parent, width = view.right, Theme.SIZES.windowRight
 	local G = GuildHubTab.LAYOUT
@@ -505,14 +418,6 @@ local function drawRight(view, model)
 	end
 	if model.guild ~= nil then
 		y = drawGuild(view, parent, width, model.guild, gap())
-	end
-	if model.sent ~= nil then
-		y = drawSent(view, parent, width, model.sent, gap())
-	elseif view.follow ~= nil then
-		view.follow:Hide()
-	end
-	if view.sentIcon ~= nil and model.sent == nil then
-		view.sentIcon:Hide()
 	end
 	return y
 end

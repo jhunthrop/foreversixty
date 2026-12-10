@@ -1,6 +1,6 @@
 -- addon/tools/render/scenarios/01b-me-setup.lua
--- Board 01b: the first open of a tour version. No companion yet (no inbox), the spec picked from the
--- Builds tab, and the worn bow hovered: the client's item tooltip with the addon's lines added.
+-- Board 01b: the first open of a tour version. No companion yet (no inbox), the spec read from her own
+-- talents, and the worn bow hovered: the client's item tooltip with the addon's lines added.
 local V = require("velisandre")
 local World = require("world")
 

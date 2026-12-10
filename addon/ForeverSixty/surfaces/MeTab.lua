@@ -27,9 +27,8 @@ MeTab.MAX_GAINS = 3
 MeTab.MAX_BOSSES = 15
 --- A raid night waits on Me (the tab's dot, the chip's line) this long after its date, until it is seen.
 MeTab.RAID_NIGHT_SECONDS = 2 * 24 * 60 * 60
---- Right now's order for the tabs with nothing waiting, after the waiting ones (Hub.URGENT_ORDER): the
---- weakest boss before the build that is on plan.
-MeTab.CALM_ORDER = { "guild", "officer", "gear", "rotation", "builds" }
+--- Right now's order for the tabs with nothing waiting, after the waiting ones (Hub.URGENT_ORDER).
+MeTab.CALM_ORDER = { "guild", "officer", "gear" }
 --- The bosses each raid has, for "8 of 10 bosses", by zone key (the client's instance name: last_raid.zone_key).
 MeTab.RAID_BOSSES = {
 	["Molten Core"] = 10,
@@ -280,24 +279,18 @@ end
 
 --- Right now's rows from each other tab's entry { tab, label, lead, waiting }: a tab with something
 --- waiting first, in Hub.URGENT_ORDER, then the others in CALM_ORDER; each row is the tab's own `lead`
---- ({ icon, itemId, line, sub }), else its first waiting line; at most MAX_NOW. `urgentOrder` is the hub's;
---- `said` names the tabs whose lead the tab already says elsewhere: only their waiting line shows, its
---- `short` form where it has one (the talent is named beside it).
+--- ({ icon, itemId, line, sub }), else its first waiting line; at most MAX_NOW. `urgentOrder` is the hub's.
 --- Pure.
-function MeTab.rightNow(entries, urgentOrder, said)
+function MeTab.rightNow(entries, urgentOrder)
 	local rows = {}
 	for _, entry in ipairs(entries or {}) do
 		local lead = type(entry.lead) == "table" and type(entry.lead.line) == "string" and entry.lead or nil
 		local first = type(entry.waiting) == "table" and entry.waiting[1] or nil
-		local told = said ~= nil and said[entry.tab]
-		if told then
-			lead = nil
-		end
 		if lead ~= nil or first ~= nil then
 			rows[#rows + 1] = {
 				tab = entry.tab, label = entry.label, urgent = first ~= nil,
 				icon = lead and lead.icon, itemId = lead and lead.itemId,
-				line = lead and lead.line or (told and first.short) or first.line,
+				line = lead and lead.line or first.line,
 				sub = lead and lead.sub or nil,
 			}
 		end
@@ -376,8 +369,6 @@ MeTab.MAX_STANDING = 5
 MeTab.MAX_LOCAL_ENCHANTS = 2
 MeTab.MAX_LOCAL_GAINS = 3
 MeTab.FIRST_TALENT_LEVEL = 10
---- Where you stand already says the build: the Builds tab's lead leaves Right now (its waiting line stays).
-MeTab.QUIET_SAID = { builds = true }
 
 --- Whether the site has brought nothing for this character yet: no score record, no boss in a last raid,
 --- no sim. Then Me shows what the client knows instead of the score and the raid. Pure.
@@ -407,21 +398,13 @@ local function levelRow(own)
 		own.xpMax)), note = rested > 0 and string.format(L.meRested, rested) or nil }
 end
 
---- The build row and the next point's row from `own.build` ({ name, matched, allowed, next = { name,
---- icon, level, now } }).
-local function buildRows(own)
-	local build = own.build
-	if type(build) ~= "table" or type(build.name) ~= "string" then
-		return { { key = "build", label = L.meBuild, value = L.meNoBuild, muted = true } }
+--- The spec row from `own.specName` (Context.currentSpec's, read from the talents), with its icon; muted
+--- "No spec yet" while the talents read none.
+local function specRow(own)
+	if type(own.specName) ~= "string" then
+		return { key = "spec", label = L.meSpec, value = L.meSpecUnread, muted = true }
 	end
-	local rows = { { key = "build", label = L.meBuild, value = build.name,
-		note = (build.allowed or 0) > 0 and string.format(L.windowOnPlan, build.matched, build.allowed) or nil } }
-	local nextPoint = build.next
-	if type(nextPoint) == "table" and type(nextPoint.name) == "string" then
-		rows[2] = { key = "point", label = L.meNextPoint, value = nextPoint.name, icon = nextPoint.icon,
-			note = nextPoint.now and L.meNow or (nextPoint.level and string.format(L.meAtLevel, nextPoint.level)) }
-	end
-	return rows
+	return { key = "spec", label = L.meSpec, value = own.specName, icon = own.specIcon }
 end
 
 --- The next thing the level brings: the first talent point below FIRST_TALENT_LEVEL, else the next band
@@ -438,7 +421,8 @@ local function unlockRow(own)
 end
 
 --- Where you stand: { rows }, each { key, label, value, note, icon, fill, muted }, at most MAX_STANDING.
---- `own`: { level, maxLevel, xp, xpMax, rested, build, professions ({ name, rank }), nextBand }. Pure.
+--- `own`: { level, maxLevel, xp, xpMax, rested, specName, specIcon, professions ({ name, rank }), nextBand }.
+--- Pure.
 function MeTab.standing(own)
 	local rows = {}
 	local function add(row)
@@ -447,9 +431,7 @@ function MeTab.standing(own)
 		end
 	end
 	add(levelRow(own))
-	for _, row in ipairs(buildRows(own)) do
-		add(row)
-	end
+	add(specRow(own))
 	if type(own.professions) == "table" and #own.professions > 0 then
 		local named = {}
 		for index, skill in ipairs(own.professions) do
@@ -512,8 +494,7 @@ function MeTab.model(input)
 		standing = quiet and MeTab.standing(input.own) or nil,
 		gear = quiet and MeTab.localGear(input.own.gear) or nil,
 		site = quiet and MeTab.siteLine(companion, setup) or nil,
-		rightNow = setup == nil and MeTab.rightNow(input.leads, input.urgentOrder, quiet and MeTab.QUIET_SAID or nil)
-			or {},
+		rightNow = setup == nil and MeTab.rightNow(input.leads, input.urgentOrder) or {},
 		setup = setup,
 		sim = MeTab.sim({ companion = companion, sim = input.sim, upgrades = input.upgrades, spec = input.spec,
 			queued = input.queued }),
@@ -603,30 +584,6 @@ local function clientNumber(name, ...)
 	return type(value) == "number" and value or nil
 end
 
---- The followed build with its points on plan and next point: { name, matched, allowed, next = { name, icon,
---- level, now } }, nil with no build followed.
-local function readBuild(data, level)
-	local Follow = ns.Follow or require("Follow")
-	local Progress = ns.Progress or require("Progress")
-	local Talents = ns.Talents or require("Talents")
-	local build = Follow.build
-	if type(build) ~= "table" or type(build.name) ~= "string" or build.name == "" then
-		return nil
-	end
-	local ranks = Talents.readRanks(data) or {}
-	local progress = Progress.build(build, ranks, level)
-	local allowed = Progress.pointsAllowed(build, level)
-	local found = { name = build.name, matched = math.min(progress.matched, allowed), allowed = allowed }
-	local point = progress.point
-	local talent = point ~= nil and Talents.cellOf(data, build.classSlug, point.tab, point.tier, point.column) or nil
-	if type(talent) == "table" and type(talent.name) == "string" and talent.name ~= "" then
-		local now = Progress.unspentPoints(level, ranks) > 0
-		found.next = { name = talent.name, icon = Talents.iconFor(talent), now = now,
-			level = not now and Progress.nextPointLevel(level, ranks) or nil }
-	end
-	return found
-end
-
 --- The lowest band above `level` the spec has a gear list for, or nil.
 local function nextBand(data, spec, level)
 	local bySpec = spec ~= nil and type(data) == "table" and type(data.bis) == "table" and data.bis[spec] or nil
@@ -678,16 +635,19 @@ end
 --- Where the character stands from the client and the shipped data (MeTab.standing's `own`, with `gear`).
 --- The gear read is the Gear tab's whole model; a failure there leaves Gear out, never the tab.
 function MeTab.readOwn(data)
-	local Follow = ns.Follow or require("Follow")
+	local Context = ns.Context or require("Context")
 	local Progress = ns.Progress or require("Progress")
 	local level = Compat.playerLevel()
 	local ok, gear = pcall(readGear, data)
+	local spec = Context.currentSpec(data)
 	return {
 		level = level, maxLevel = Progress.MAX_LEVEL,
 		xp = clientNumber("UnitXP", "player"), xpMax = clientNumber("UnitXPMax", "player"),
 		rested = clientNumber("GetXPExhaustion"),
-		build = readBuild(data, level), professions = readProfessions(),
-		nextBand = nextBand(data, Follow.buildSpec(data, Follow.build), level),
+		specName = spec ~= nil and Context.specName(spec) or nil,
+		specIcon = spec ~= nil and Theme.specIcon(data, spec) or nil,
+		professions = readProfessions(),
+		nextBand = nextBand(data, Context.bisSpec(data, spec), level),
 		gear = ok and gear or nil,
 	}
 end

@@ -2,12 +2,11 @@
 -- The Officer tab's model (design/specs/2026-11-13-addon-hub.md 4.6, hub-officer.png): who is coming
 -- tonight, are they ready, and what does the officer still have to chase. The roster joins the client's
 -- guild roster with the ratings pack (Forever Score, tier, attendance, best parse), the members' own
--- addons (Comms.seen: their build, gear gap and snapshot v2 readiness), the inspect cache (item level and
+-- addons (Comms.seen: their spec, gear gap and snapshot v2 readiness), the inspect cache (item level and
 -- enchants) and the next raid's sign-ups by name (the officer's raid_roster, L9). Tonight's readiness
--- counts the coming members' addons, builds, enchants, attunement, encounter items and supplies, and the
--- jobs; Sign-ups carry the site's approvals; Push a build sends the officer's build to the guild (the
--- guild flyout's push, rebuilt here). Pure over its inputs except the reads in Officer.input and the
--- sends at the end.
+-- counts the coming members' addons, enchants, attunement, encounter items and supplies, and the
+-- jobs; Sign-ups carry the site's approvals. Pure over its inputs except the reads in Officer.input and
+-- the sends at the end.
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
@@ -15,10 +14,8 @@ local Theme = ns.Theme or require("Theme")
 local Compat = ns.Compat or require("Compat")
 local Codec = ns.Codec or require("Codec")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
 local Score = ns.Score or require("Score")
 local Comms = ns.Comms or require("Comms")
-local Talents = ns.Talents or require("Talents")
 local Inspect = ns.Inspect or require("Inspect")
 local RaidPrep = ns.RaidPrep or require("RaidPrep")
 local GuildRaid = ns.GuildRaid or require("GuildRaid")
@@ -48,8 +45,6 @@ function Officer.answerOf(member)
 end
 --- The columns a heading click sorts by; a number sorts high to low first.
 Officer.NUMERIC = { score = true, attendance = true, gap = true, enchants = true, ilvl = true }
---- The most pushes kept per guild, one per class.
-Officer.MAX_PUSHES = 12
 
 --- The shipped data (ns.Data); Options sets it.
 Officer.data = nil
@@ -305,9 +300,9 @@ local function carries(row, kinds)
 end
 
 --- The readiness rows on the addon's own facts (spec 4.6 right 1). `coming`: the rows of the members
---- coming (In or Late), else the raiders online; `ctx`: { zone, data, pushes (class slug -> { name }),
+--- coming (In or Late), else the raiders online; `ctx`: { zone, data,
 --- version (this addon's), roster (Codec.readRaidRoster's), check (ReadyCheck.result) }. In order: Addon
---- live, an older addon, Raid build, Enchants, Attunement, each encounter item, each supply the raid
+--- live, an older addon, Enchants, Attunement, each encounter item, each supply the raid
 --- needs, Jobs, the ready check. A row a fact cannot be read for is left out. Pure.
 function Officer.readiness(coming, ctx)
 	local out = {}
@@ -461,136 +456,6 @@ function Officer.remindText(raid, day, clock, unsigned)
 	return string.format(L.offRemindLine, raid, day or "", clock or "", unsigned)
 end
 
--- Push a build (the guild flyout's push, rebuilt) -------------------------------------------------------------
-
---- One UTF-8 character off the end of a name.
-local function shorten(name)
-	return (name:gsub("[%z\1-\127\192-\255][\128-\191]*$", ""))
-end
-
---- The push's fields, { code, name }: the active build as an FSB1 code (contract 2; its gear left out
---- when the whole would not fit one addon message) and its name (Follow.buildName, shortened to fit,
---- never split). nil with no build or nothing that fits.
-function Officer.pushFields(data, build)
-	if type(build) ~= "table" or type(build.classSlug) ~= "string" then
-		return nil
-	end
-	local dataBuild = build.dataBuild or (type(data) == "table" and data.build or nil)
-	if dataBuild == nil then
-		return nil
-	end
-	local parts = { dataBuild = dataBuild, classSlug = build.classSlug, order = build.order or {}, gear = build.gear }
-	local fields = { Codec.encodeFSB1(parts), Follow.buildName(data or {}, build) }
-	if Comms.encode("push", fields) == nil then
-		parts.gear = nil
-		fields[1] = Codec.encodeFSB1(parts)
-	end
-	while Comms.encode("push", fields) == nil and fields[2] ~= "" do
-		fields[2] = shorten(fields[2])
-	end
-	if Comms.encode("push", fields) == nil then
-		return nil
-	end
-	return fields
-end
-
---- The pushes this officer sent or heard in `guild`, newest first: { { code, name, classSlug, at, from } }.
-function Officer.sentPushes(guild)
-	local all = type(ForeverSixtyDB) == "table" and type(ForeverSixtyDB.officerPushes) == "table"
-		and ForeverSixtyDB.officerPushes or {}
-	local list = guild ~= nil and all[guild] or nil
-	return type(list) == "table" and list or {}
-end
-
---- Keeps a push this officer sent: the newest per class, at most MAX_PUSHES.
-function Officer.keepPush(guild, fields, classSlugOf, at)
-	if guild == nil then
-		return nil
-	end
-	ForeverSixtyDB = ForeverSixtyDB or {}
-	ForeverSixtyDB.officerPushes = type(ForeverSixtyDB.officerPushes) == "table" and ForeverSixtyDB.officerPushes or {}
-	local list = Officer.sentPushes(guild)
-	for index = #list, 1, -1 do
-		if list[index].classSlug == classSlugOf then
-			table.remove(list, index)
-		end
-	end
-	table.insert(list, 1, { code = fields[1], name = fields[2], classSlug = classSlugOf, at = at })
-	while #list > Officer.MAX_PUSHES do
-		table.remove(list)
-	end
-	ForeverSixtyDB.officerPushes[guild] = list
-	return list[1]
-end
-
---- A push heard on GUILD from another officer (Comms has checked the sender's rank): kept as the build its
---- class was told to follow, whatever the player's own class (Options takes the player's own as a build
---- to choose). The kept push, or nil for a code that is not a build.
-function Officer.hearPush(named, sender, guild)
-	local code = type(named) == "table" and named.buildCode or nil
-	local build = type(code) == "string" and Codec.decodeFSB1(code) or nil
-	if build == nil or type(build.classSlug) ~= "string" then
-		return nil
-	end
-	local name = type(named.buildName) == "string" and named.buildName ~= "" and named.buildName or nil
-	local kept = Officer.keepPush(guild or Theme.playerGuild(), { code, name }, build.classSlug,
-		type(time) == "function" and time() or nil)
-	if kept ~= nil then
-		kept.from = Officer.shortName(sender)
-	end
-	return kept
-end
-
---- The build each class was last told to follow, by class slug: this officer's own pushes and, for the
---- player's class, a push another officer sent (Follow.pushedBuilds), the newer of the two. Pure over its
---- inputs.
-function Officer.pushesByClass(sent, received, ownClass)
-	local byClass = {}
-	for _, push in ipairs(sent) do
-		if push.classSlug ~= nil and byClass[push.classSlug] == nil then
-			byClass[push.classSlug] = push
-		end
-	end
-	local heard = received[1]
-	if heard ~= nil and ownClass ~= nil then
-		local mine = byClass[ownClass]
-		if mine == nil or (heard.at or 0) > (mine.at or 0) then
-			byClass[ownClass] = { code = heard.code, name = heard.name, classSlug = ownClass, at = heard.at, from = heard.from }
-		end
-	end
-	return byClass
-end
-
---- The Push a build section (spec 4.6 right 3): the officer's build { name, code, spec, sent (the
---- weekday it went), follow (live guildmates on it), canPush, why }. Pure over its inputs.
-function Officer.pushModel(data, build, sentPushes, rows)
-	local fields = Officer.pushFields(data, build)
-	local model = { canPush = fields ~= nil }
-	if build == nil then
-		model.why = L.offPushNoBuild
-		return model
-	end
-	model.name = Follow.buildName(data or {}, build)
-	model.spec = Follow.buildSpec(data, build)
-	if fields == nil then
-		model.why = L.offPushNoCode
-		return model
-	end
-	for _, push in ipairs(sentPushes) do
-		if push.code == fields[1] then
-			model.sent = GuildRaid.weekday(push.at) or ""
-			local follow = 0
-			for _, row in ipairs(rows) do
-				if row.live ~= nil and row.buildName == fields[2] then
-					follow = follow + 1
-				end
-			end
-			model.follow = follow
-		end
-	end
-	return model
-end
-
 -- Reading the client --------------------------------------------------------------------------------------------
 
 --- The player's own live fields, read on this client: { short, spec, gearGap, unit, readiness }.
@@ -646,12 +511,6 @@ function Officer.input(raid)
 	}
 end
 
---- The pushes by class now: this officer's own and the newest one heard for the player's class.
-function Officer.pushesNow()
-	return Officer.pushesByClass(Officer.sentPushes(Theme.playerGuild()), Follow.pushedBuilds(Export.characterKey()),
-		Talents.playerClassSlug())
-end
-
 -- Acting -----------------------------------------------------------------------------------------------------------
 
 --- Asks for the roster and the guild's snapshots, each at most once a minute; in a group the inspects
@@ -667,16 +526,6 @@ function Officer.askLive()
 		Officer.lastAsk = now
 	end
 	GroupMembers.askLive()
-end
-
---- Sends the push on GUILD (Comms.send("push", { code, name })) and keeps it. True, or false and why.
-function Officer.push(fields, build)
-	local ok, why = Comms.send("push", fields, "GUILD")
-	if ok then
-		Officer.keepPush(Theme.playerGuild(), fields, build ~= nil and build.classSlug or nil,
-			type(time) == "function" and time() or nil)
-	end
-	return ok, why
 end
 
 --- `Remind N in chat`: the one line to guild chat. True when sent.

@@ -1,8 +1,7 @@
 -- addon/tests/site_status_spec.lua
--- X.3: /fs diag says what the site has of this character and what the inbox holds; the one chat
--- line at login, only when true, five seconds in; the chip's hover when a build waits.
--- The 1.60 taint rules: no frame is written (the idle chip's click opens the dialog the player
--- asked for), and nothing here runs on OnUpdate.
+-- X.3: /fs diag says what the site has of this character and what the inbox holds; a login keeps its
+-- time for the inbox line and says nothing in chat.
+-- The 1.60 taint rules: no frame is written, and nothing here runs on OnUpdate.
 local helper = require("spec_helper")
 local mock = require("wow_mock")
 
@@ -15,14 +14,12 @@ local DATA = {
 }
 
 local KEY = "us/Ashbringer/Bob"
-local ARMS = "FSB1:1.60.1.70291:warrior:111:"
-local FURY = "FSB1:1.60.1.70291:warrior:211:"
 local GEAR = "FS1:1.60.1.70450:warrior:human:0/0/0:head=250528|level=21"
 local NO_GEAR = "FS1:1.60.1.70450:warrior:human:0/0/0:|level=21"
 local HEAD = "|Hitem:12640|h"
 
 describe("what the site has and what the inbox holds", function()
-	local state, Civil, NOW, L, Theme, Options, SiteStatus, BuildDialog, savedTime
+	local state, Civil, NOW, L, Options, SiteStatus, savedTime
 
 	--- RFC 3339 UTC for `seconds` ago.
 	local function ago(seconds)
@@ -35,8 +32,8 @@ describe("what the site has and what the inbox holds", function()
 			requested_at = ago(seconds), sim_request_state = "done" }
 	end
 
-	local function build(name, code, character)
-		return { type = "build", character = character or KEY, name = name, code = code }
+	local function guild(text, character)
+		return { type = "guild", character = character, text = text }
 	end
 
 	local function inbox(...)
@@ -60,16 +57,6 @@ describe("what the site has and what the inbox holds", function()
 		Options.onEvent(Options.frame, event, ...)
 	end
 
-	local function timersAt(seconds)
-		local count = 0
-		for _, timer in ipairs(state.timers) do
-			if timer.seconds == seconds then
-				count = count + 1
-			end
-		end
-		return count
-	end
-
 	before_each(function()
 		state = mock.install({
 			class = { name = "Warrior", token = "WARRIOR" }, race = { name = "Human", token = "Human" },
@@ -79,8 +66,7 @@ describe("what the site has and what the inbox holds", function()
 			itemStats = { [HEAD] = { __itemId = 12640, __slot = "INVTYPE_HEAD" } },
 		})
 		savedTime = _G.time
-		Theme = require("Theme")
-		Theme.reset()
+		require("Theme").reset()
 		L = helper.load("Locale")
 		_G.ForeverSixtyDB, _G.ForeverSixtyInbox = nil, nil
 		helper.load("Prefs")
@@ -89,13 +75,9 @@ describe("what the site has and what the inbox holds", function()
 		helper.load("Export")
 		helper.load("Gear")
 		helper.load("ItemTooltip")
-		helper.load("Follow")
-		helper.load("TalentGlow")
 		helper.load("Chip")
-		helper.load("TalentMarks")
 		helper.load("Minimap")
 		helper.load("Comms")
-		BuildDialog = helper.load("BuildDialog")
 		Civil = helper.load("CopyBox")
 		NOW = Civil.civilSeconds(2026, 10, 19, 12, 0, 0)
 		_G.time = function(fields)
@@ -115,7 +97,6 @@ describe("what the site has and what the inbox holds", function()
 		SiteStatus = helper.load("SiteStatus")
 		Options = helper.load("Options")
 		Options.data = DATA
-		BuildDialog.data = DATA
 		Options.register()
 		-- Equipment that reads nothing: the export's own refresh leaves the record as it is.
 		state.equipped = {}
@@ -194,71 +175,57 @@ describe("what the site has and what the inbox holds", function()
 			inbox()
 			fire("PLAYER_ENTERING_WORLD", true, false)
 			-- The site's clock drops ":00" on the hour (Compat.clockText, 2026-11-13).
-			assert.is_truthy(SiteStatus.inboxLine(DATA):find("as of your login at 12 pm.", 1, true))
+			assert.is_truthy(SiteStatus.inboxLine():find("as of your login at 12 pm.", 1, true))
+		end)
+
+		it("reads the ack's receive time and ignores the export's own change time", function()
+			record(GEAR, { gearAt = "2026-10-19 11:00" })
+			local acked = ack(10 * 60)
+			acked.export_changed_at = ago(5 * 3600)
+			inbox(acked)
+			assert.are.equal(NOW - 600, SiteStatus.facts().seen)
+			assert.are.equal("Site: has your save from 10 min ago (1 character)", SiteStatus.siteLine(SiteStatus.facts()))
 		end)
 	end)
 
 	describe("the Inbox line", function()
 		it("is empty with nothing for this character, as of the login, and says /reload does not read it (X.5)", function()
-			inbox(ack(3600), build("Fury", FURY, "US/Ashbringer/Alice"))
+			inbox(ack(3600), guild("Raid at 8", "US/Ashbringer/Alice"))
 			-- No login on record yet (a first run, or an old saved variable): no time to name.
-			assert.are.equal("Inbox: empty. Builds arrive when you log in, not on /reload.", SiteStatus.inboxLine(DATA))
+			assert.are.equal("Inbox: empty. Messages arrive when you log in, not on /reload.", SiteStatus.inboxLine())
 			fire("PLAYER_ENTERING_WORLD", true, false)
-			assert.are.equal("Inbox: empty, as of your login at 12:00. Builds arrive when you log in, not on /reload.",
-				SiteStatus.inboxLine(DATA))
+			assert.are.equal("Inbox: empty, as of your login at 12:00. Messages arrive when you log in, not on /reload.",
+				SiteStatus.inboxLine())
 			_G.ForeverSixtyInbox = nil
-			assert.are.equal("Inbox: empty, as of your login at 12:00. Builds arrive when you log in, not on /reload.",
-				SiteStatus.inboxLine(DATA))
+			assert.are.equal("Inbox: empty, as of your login at 12:00. Messages arrive when you log in, not on /reload.",
+				SiteStatus.inboxLine())
 			-- A /reload keeps the login's time, and a later login moves it.
 			NOW = NOW + 3600
 			fire("PLAYER_ENTERING_WORLD", false, true)
-			assert.are.equal("Inbox: empty, as of your login at 12:00. Builds arrive when you log in, not on /reload.",
-				SiteStatus.inboxLine(DATA))
+			assert.are.equal("Inbox: empty, as of your login at 12:00. Messages arrive when you log in, not on /reload.",
+				SiteStatus.inboxLine())
 			fire("PLAYER_ENTERING_WORLD", true, false)
-			assert.are.equal("Inbox: empty, as of your login at 13:00. Builds arrive when you log in, not on /reload.",
-				SiteStatus.inboxLine(DATA))
+			assert.are.equal("Inbox: empty, as of your login at 13:00. Messages arrive when you log in, not on /reload.",
+				SiteStatus.inboxLine())
 		end)
 
 		it("says the day of a login that was not today, in the chat's clock", function()
 			fire("PLAYER_ENTERING_WORLD", true, false)
 			NOW = NOW + 86400
-			assert.is_truthy(SiteStatus.inboxLine(DATA):find("as of your login at yesterday 12:00.", 1, true))
+			assert.is_truthy(SiteStatus.inboxLine():find("as of your login at yesterday 12:00.", 1, true))
 		end)
 
-		it("counts a build waiting, named, and the messages by kind (X.5)", function()
-			inbox(ack(3600), build("Human Warrior", ARMS))
-			assert.are.equal("Inbox: 1 build waiting (Human Warrior)", SiteStatus.inboxLine(DATA))
-			inbox(build("Human Warrior", ARMS), { type = "guild", character = KEY, text = "Raid at 8" })
-			assert.are.equal("Inbox: 1 build waiting (Human Warrior) \194\183 1 guild message", SiteStatus.inboxLine(DATA))
-			inbox(build("Human Warrior", ARMS), { type = "guild", character = KEY, text = "Raid at 8" },
-				{ type = "guild", text = "Bring flasks" })
-			assert.are.equal("Inbox: 1 build waiting (Human Warrior) \194\183 2 guild messages",
-				SiteStatus.inboxLine(DATA))
+		it("counts the messages by kind (X.5)", function()
+			inbox(ack(3600), guild("Raid at 8", KEY))
+			assert.are.equal("Inbox: 1 guild message", SiteStatus.inboxLine())
+			inbox(guild("Raid at 8", KEY), guild("Bring flasks"))
+			assert.are.equal("Inbox: 2 guild messages", SiteStatus.inboxLine())
+			assert.are.equal(string.format(L.diagInboxHolds, "2 guild messages"), SiteStatus.inboxLine())
 			-- Kinds that mix are only "messages".
-			inbox(build("Human Warrior", ARMS), { type = "guild", character = KEY, text = "Raid at 8" },
-				{ type = "last_raid", character = KEY, date = "2026-10-18", bosses = {} })
-			assert.are.equal("Inbox: 1 build waiting (Human Warrior) \194\183 2 messages", SiteStatus.inboxLine(DATA))
+			inbox(guild("Raid at 8", KEY), { type = "last_raid", character = KEY, date = "2026-10-18", bosses = {} })
+			assert.are.equal("Inbox: 2 messages", SiteStatus.inboxLine())
 			inbox({ type = "last_raid", character = KEY, date = "2026-10-18", bosses = {} })
-			assert.are.equal("Inbox: no builds waiting \194\183 1 raid recap", SiteStatus.inboxLine(DATA))
-		end)
-
-		it("names several builds", function()
-			inbox(build("Arms raid", ARMS), build("Fury leveling", FURY))
-			assert.are.equal("Inbox: 2 builds waiting (Fury leveling, Arms raid)", SiteStatus.inboxLine(DATA))
-			inbox(build("Arms raid", ARMS), build("Fury leveling", FURY), { type = "guild", character = KEY, text = "x" })
-			assert.are.equal("Inbox: 2 builds waiting (Fury leveling, Arms raid) \194\183 1 guild message",
-				SiteStatus.inboxLine(DATA))
-		end)
-
-		it("does not count a dismissed or used build", function()
-			inbox(build("Arms raid", ARMS))
-			require("Follow").dismissInbox(ARMS)
-			assert.are.equal("Inbox: empty. Builds arrive when you log in, not on /reload.", SiteStatus.inboxLine(DATA))
-		end)
-
-		it("does not count a build for a same-named character on another realm that names its realm (X.5)", function()
-			inbox(build("Theirs", ARMS, "US/Whitemane/Bob"), build("Mine", FURY, "us/normal/bob"))
-			assert.are.equal("Inbox: 1 build waiting (Mine)", SiteStatus.inboxLine(DATA))
+			assert.are.equal("Inbox: 1 raid recap", SiteStatus.inboxLine())
 		end)
 	end)
 
@@ -277,12 +244,12 @@ describe("what the site has and what the inbox holds", function()
 
 		it("puts the Site and Inbox lines right after the Export line", function()
 			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS))
+			inbox(ack(3600), guild("Raid at 8", KEY))
 			local list = lines()
 			local export = at(list, require("Export").diagLine())
 			assert.is_truthy(export)
 			assert.are.equal("Site: has your save from 1 h ago (1 character)", list[export + 1])
-			assert.are.equal("Inbox: 1 build waiting (Arms raid)", list[export + 2])
+			assert.are.equal("Inbox: 1 guild message", list[export + 2])
 		end)
 
 		it("says everything is working only with gear and a site that saw the character within a day", function()
@@ -316,34 +283,25 @@ describe("what the site has and what the inbox holds", function()
 		end)
 	end)
 
-	describe("the login line", function()
-		--- A login from the character screen (the event's isInitialLogin), and the line's timer run.
+	describe("the login", function()
+		--- A login from the character screen (the event's isInitialLogin), and its timers run.
 		local function login()
 			fire("PLAYER_ENTERING_WORLD", true, false)
 			mock.runTimers(state)
 		end
 
-		--- A /reload (isReloadingUi), and a loading screen in the world (neither).
+		--- A /reload (isReloadingUi).
 		local function reload()
 			fire("PLAYER_ENTERING_WORLD", false, true)
 			mock.runTimers(state)
 		end
 
-		local function zone()
-			fire("PLAYER_ENTERING_WORLD", false, false)
-			mock.runTimers(state)
-		end
-
-		local function only(text)
-			assert.are.same({ Theme.chatLine(text) }, state.printed)
-		end
-
-		it("says nothing at login without builds waiting: the site and the companion are the Me tab's footer", function()
+		it("says nothing in chat: the site and the companion are the Me tab's footer", function()
 			record(GEAR, { gearAt = "2026-10-19 11:00" })
 			inbox()
 			login()
 			assert.are.same({}, state.printed)
-			inbox(ack(2 * 3600))
+			inbox(ack(2 * 3600), guild("Raid at 8", KEY))
 			login()
 			assert.are.same({}, state.printed)
 			inbox(ack(5 * 86400))
@@ -351,130 +309,32 @@ describe("what the site has and what the inbox holds", function()
 			assert.are.same({}, state.printed)
 		end)
 
-		it("says a build is waiting, by name and for whom (X.5)", function()
+		it("keeps the login's time in the saved variable, per character, and a /reload leaves it", function()
 			record(GEAR)
-			inbox(ack(3600), build("Human Warrior", ARMS))
+			inbox(ack(3600))
 			login()
-			only("a build for Bob is waiting: Human Warrior. /fs opens it.")
-			assert.are.equal("a build for Bob is waiting: Human Warrior. /fs opens it.",
-				string.format(L.siteLoginBuild, "Bob", "Human Warrior"))
-		end)
-
-		it("says several builds wait in the one line", function()
-			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS), build("Fury leveling", FURY))
-			login()
-			only("2 builds for Bob are waiting: Fury leveling, Arms raid. /fs opens them.")
-		end)
-
-		it("says a waiting build even when the site has never seen the character", function()
-			record(GEAR)
-			inbox(build("Arms raid", ARMS))
-			login()
-			only(string.format(L.siteLoginBuild, "Bob", "Arms raid"))
-		end)
-
-		it("waits five seconds, after the export's refresh", function()
-			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS))
-			fire("PLAYER_ENTERING_WORLD", true, false)
-			assert.are.same({}, state.printed)
-			assert.are.equal(2, timersAt(5))
-			mock.runTimers(state)
-			only(string.format(L.siteLoginBuild, "Bob", "Arms raid"))
-		end)
-
-		-- X.5: once per login. A login says its line; a /reload says it only when it changed; a
-		-- loading screen never says it.
-		it("says its line at every login, never after a /reload or a loading screen for the same inbox", function()
-			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS))
-			login()
-			only(string.format(L.siteLoginBuild, "Bob", "Arms raid"))
-			state.printed = {}
-			reload()
-			zone()
-			reload()
-			assert.are.same({}, state.printed)
-			-- The next login is a new reading of the inbox: the build still waits, and is said again.
-			login()
-			only(string.format(L.siteLoginBuild, "Bob", "Arms raid"))
-		end)
-
-		it("says a /reload's line when it is not the one said last, and then not again", function()
-			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS))
-			login()
-			state.printed = {}
-			inbox(ack(3600), build("Arms raid", ARMS), build("Fury leveling", FURY))
-			reload()
-			only(string.format(L.siteLoginBuilds, 2, "Bob", "Fury leveling, Arms raid"))
-			state.printed = {}
-			reload()
-			assert.are.same({}, state.printed)
-		end)
-
-		it("remembers the line across a /reload in the saved variable, per character", function()
-			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS))
-			login()
-			assert.are.equal(string.format(L.siteLoginBuild, "Bob", "Arms raid"),
-				_G.ForeverSixtyDB.site[KEY].said)
-			assert.is_number(_G.ForeverSixtyDB.site[KEY].loginAt)
+			assert.are.equal(NOW, _G.ForeverSixtyDB.site[KEY].loginAt)
 			-- A new Lua state after the /reload: the module's own memory is gone, the saved variable stays.
 			SiteStatus.announced = nil
-			state.printed = {}
+			NOW = NOW + 600
 			reload()
-			assert.are.same({}, state.printed)
-		end)
-
-		it("never says it for pressing Use this build (the line is for entering the world only)", function()
-			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS))
-			login()
-			state.printed = {}
-			BuildDialog.data = DATA
-			BuildDialog.open("paste")
-			mock.runTimers(state)
-			BuildDialog.useCurrent()
-			BuildDialog.choose(BuildDialog.rows[1])
-			BuildDialog.useCurrent()
-			mock.runTimers(state)
-			for _, line in ipairs(state.printed) do
-				assert.is_nil(line:find("is waiting", 1, true), line)
-			end
+			assert.are.equal(NOW - 600, _G.ForeverSixtyDB.site[KEY].loginAt)
 		end)
 
 		it("treats a client that passes neither flag as a login the first time, a /reload after", function()
 			record(GEAR)
-			inbox(ack(3600), build("Arms raid", ARMS))
+			inbox(ack(3600))
 			fire("PLAYER_ENTERING_WORLD")
-			mock.runTimers(state)
-			only(string.format(L.siteLoginBuild, "Bob", "Arms raid"))
-			state.printed = {}
+			assert.are.equal(NOW, _G.ForeverSixtyDB.site[KEY].loginAt)
+			NOW = NOW + 600
 			fire("PLAYER_ENTERING_WORLD")
-			mock.runTimers(state)
-			assert.are.same({}, state.printed)
+			assert.are.equal(NOW - 600, _G.ForeverSixtyDB.site[KEY].loginAt)
 		end)
 
-		it("reads the ack's receive time and ignores the export's own change time", function()
-			record(GEAR, { gearAt = "2026-10-19 11:00" })
-			local acked = ack(10 * 60)
-			acked.export_changed_at = ago(5 * 3600)
-			inbox(acked)
-			assert.are.equal(NOW - 600, SiteStatus.facts().seen)
-			assert.are.equal("Site: has your save from 10 min ago (1 character)", SiteStatus.siteLine(SiteStatus.facts()))
-		end)
-	end)
-
-	describe("the login", function()
-		it("says no welcome in chat and runs no OnUpdate", function()
+		it("runs no OnUpdate", function()
 			record(GEAR)
 			inbox(ack(3600))
-			state.printed = {}
-			fire("PLAYER_ENTERING_WORLD", true, false)
-			mock.runTimers(state)
-			assert.are.same({}, state.printed)
+			login()
 			for _, frame in ipairs(state.frames) do
 				assert.is_nil(frame:GetScript("OnUpdate"))
 			end

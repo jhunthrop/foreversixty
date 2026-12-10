@@ -237,7 +237,7 @@ local function buildUpgrades(parent, width)
 	return section
 end
 
---- The Stat weights block (StatWeights, the Rotation tab's own) with the hit-cap lines under it.
+--- The Stat weights block (StatWeights) with the hit-cap lines under it.
 local function buildWeights(parent, width)
 	local section = StatWeights.build(parent, width)
 	section.hit = {}

@@ -265,8 +265,6 @@ describe("ItemTooltip.attributionText", function()
 			ItemTooltip.attributionText("Arms", nil))
 		assert.are.equal(string.format(L.tooltipAttrSim, "Arms"),
 			ItemTooltip.attributionText("Arms", "sim"))
-		assert.are.equal(string.format(L.tooltipAttrBuild, "Arms"),
-			ItemTooltip.attributionText("Arms", "build"))
 		assert.are.equal(L.addonName, ItemTooltip.attributionText(nil, "sim"))
 		assert.are.equal("8a8a8a", Theme.HEX.tooltipDim)
 	end)
@@ -1032,7 +1030,7 @@ describe("ItemTooltip.section", function()
 	end)
 
 	-- Case 14.
-	it("says Not for your build for gear no weights score and no pick names", function()
+	it("says Not for your spec for gear no weights score and no pick names", function()
 		local lines = ItemTooltip.section(ctx({ item = { itemId = 90, link = "item:90", equipLocation = "INVTYPE_NECK",
 			itemClass = 4, itemSubClass = 0, stats = { spirit = 4 } } }))
 		assert.are.same({ L.tooltipNotForBuild }, texts(lines))

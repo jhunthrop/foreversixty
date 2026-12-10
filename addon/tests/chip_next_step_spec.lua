@@ -41,8 +41,8 @@ local function boot(chipPrefs, level)
 		combatHide = true, byCharacter = {} }
 	_G.ForeverSixtyDB = { welcomedAt = 1793000000, ui = { chip = chipPrefs } }
 	require("Theme").reset()
-	for _, name in ipairs({ "Prefs", "Widgets", "Export", "Talents", "Gear", "ItemTooltip", "Follow", "TalentGlow",
-		"Chip", "TalentMarks", "Minimap", "Comms", "BuildDialog", "Settings", "SiteStatus" }) do
+	for _, name in ipairs({ "Prefs", "Hub", "Widgets", "Export", "Talents", "Gear", "ItemTooltip", "Chip", "Minimap",
+		"Comms", "Settings", "SiteStatus" }) do
 		helper.load(name)
 	end
 	local Options = helper.load("Options")
@@ -58,14 +58,18 @@ end
 
 local EQUIP = "Equip Gloves of Holy Might +11.2"
 
---- The Gear tab replaced by one that has `items` waiting (Hub.register by id, as a tab lane does).
-local function gearWaiting(items)
+--- The tab `id` replaced by one that has `items` waiting (Hub.register by id, as a tab lane does).
+local function tabWaiting(id, items)
 	local Hub, L = require("Hub"), require("Locale")
-	Hub.register({ id = "gear", label = L.hubTabGear, build = function() end, show = function() end,
-		waiting = function()
+	Hub.register({ id = id, label = L["hubTab" .. id:sub(1, 1):upper() .. id:sub(2)], build = function() end,
+		show = function() end, waiting = function()
 			return items
 		end })
 	return Hub
+end
+
+local function gearWaiting(items)
+	return tabWaiting("gear", items)
 end
 
 local function click(frame, button)
@@ -93,10 +97,12 @@ describe("the chip as the launcher", function()
 
 	it("opens the tab the line names even while the window shows another", function()
 		boot()
+		tabWaiting("me", {})
 		local Hub = gearWaiting({ { key = "bag", line = EQUIP } })
 		local Chip = require("Chip")
 		Chip.refresh()
-		Hub.open("builds")
+		Hub.open("me")
+		assert.are.equal("me", Hub.active)
 		click(Chip.frame)
 		assert.is_true(Hub.isShown())
 		assert.are.equal("gear", Hub.active)
@@ -115,12 +121,14 @@ describe("the chip as the launcher", function()
 
 	it("says Forever Sixty with nothing waiting, and a click opens the last tab", function()
 		boot()
-		local Chip, Hub, Prefs, L = require("Chip"), require("Hub"), require("Prefs"), require("Locale")
-		Prefs.set("hub", "tab", "builds")
+		tabWaiting("me", {})
+		local Chip, Hub, Prefs, L = require("Chip"), gearWaiting({}), require("Prefs"), require("Locale")
+		-- Gear, not the first tab on the strip: the click lands where the player left the window.
+		Prefs.set("hub", "tab", "gear")
 		Chip.refresh()
 		assert.are.equal(L.addonName, Chip.text:GetText())
 		click(Chip.frame)
-		assert.are.equal("builds", Hub.active)
+		assert.are.equal("gear", Hub.active)
 	end)
 
 	it("opens Settings on a right-click, and opens no window", function()

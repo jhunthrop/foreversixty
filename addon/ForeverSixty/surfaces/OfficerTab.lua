@@ -4,8 +4,8 @@
 --
 -- Left: the Roster (fixed columns summing to the column: Raider with the class crest and the addon dot,
 -- Score, Att., Sign-up, Gap, Ench., iLvl), raiders by default, a heading click sorts, the filters under it.
--- Right: Tonight's readiness, Sign-ups with the site's queue and Remind, Push a build with its in-window
--- confirm, and Master loot's one line between sessions. While the master looter runs a session the left
+-- Right: Tonight's readiness, Sign-ups with the site's queue and Remind, and Master loot's one line
+-- between sessions. While the master looter runs a session the left
 -- column is the session (the item, a row per member with a gain, Give twice) and the right column the
 -- boss's items; Escape and the gold Roster go back. Shown behind Hub.officer(), or to the master looter
 -- during a session with the session only. Model: Officer.lua, OfficerLoot.lua; drawing: HubDraw.
@@ -15,7 +15,6 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Score = ns.Score or require("Score")
 local LootCouncil = ns.LootCouncil or require("LootCouncil")
@@ -46,26 +45,25 @@ OfficerTab.LOOT_COLUMNS = {
 	{ key = "won", width = 28, right = true }, { key = "att", width = 34, right = true },
 }
 --- Pixel layout: a roster row, the column heading row, the gap between columns, the crest and its gap,
---- the addon dot and its gap, the gap between sections, readiness's label and count columns, the push
---- icon, the session item's icon, an item row's icon, the Give button's least width, the least and most
+--- the addon dot and its gap, the gap between sections, readiness's label and count columns, the
+--- session item's icon, an item row's icon, the Give button's least width, the least and most
 --- roster rows, the room kept off the screen's height.
 OfficerTab.LAYOUT = {
 	row = 18, headRow = 16, colGap = 6, crest = 14, crestGap = 4, dot = 6, dotGap = 4,
 	sectionGap = Theme.SIZES.plateSectionGap,
-	readyLabel = 84, readyCount = 48, readyGap = 6, buildIcon = 20, itemIcon = 32, listIcon = 20, giveWidth = 40,
+	readyLabel = 84, readyCount = 48, readyGap = 6, itemIcon = 32, listIcon = 20, giveWidth = 40,
 	minRows = 8, maxRows = 30, screenMargin = 160, iconGap = 8, wearsInset = 4,
 }
 
 local SEP = L.dialogSeparator
 
---- The roster's state: the filter, the sort, the mode ("roster" or "loot"), the push confirm open, the
---- footer's flash, the last model.
+--- The roster's state: the filter, the sort, the mode ("roster" or "loot"), the footer's flash, the
+--- last model.
 OfficerTab.filter = "raiders"
 OfficerTab.sort = nil
 --- The first roster row shown (a long roster pages by the window's rows).
 OfficerTab.offset = 0
 OfficerTab.mode = "roster"
-OfficerTab.confirming = false
 
 -- The model --------------------------------------------------------------------------------------------
 
@@ -94,7 +92,7 @@ local function screenHeight()
 end
 
 --- The whole tab's model now: { roster = { rows, counts, shown, cap }, raid, readiness, readyNote,
---- signups, site, unsigned, push, lootLine, session }.
+--- signups, site, unsigned, lootLine, session }.
 function OfficerTab.model()
 	local raid = nextRaid()
 	local input = Officer.input(raid)
@@ -122,7 +120,7 @@ function OfficerTab.model()
 	if not counts.signups then
 		model.readyNote = L.offReadyOnline
 	end
-	model.readiness = Officer.readiness(coming, { zone = zone, data = input.data, pushes = Officer.pushesNow(),
+	model.readiness = Officer.readiness(coming, { zone = zone, data = input.data,
 		version = Comms.addonVersion(), roster = raid ~= nil and raid.roster or nil, check = ReadyCheck.result })
 	model.nobodyLive = #coming > 0 and model.readiness[1].empty == true
 	if raid ~= nil and raid.roster ~= nil then
@@ -132,7 +130,6 @@ function OfficerTab.model()
 		model.remind = Officer.remindText(raid.raid, day, clock, model.unsigned)
 	end
 	model.site = Officer.siteLine(Officer.guildMessage())
-	model.push = Officer.pushModel(input.data, Follow.build, Officer.sentPushes(Theme.playerGuild()), everyone)
 	model.lootLine = OfficerLoot.lastNight(RaidDrops.nights())
 	return model
 end
@@ -609,74 +606,6 @@ local function drawSignups(view, parent, width, model, y)
 	return y
 end
 
---- Push a build: the officer's build, when it went and how many follow it, Send to guild; the confirm
---- in place of the button once clicked.
-local function drawPush(view, parent, width, push, y)
-	local G = OfficerTab.LAYOUT
-	y = heading(view, parent, "push", width, y, L.offPush, nil)
-	local x = 0
-	local path = push.spec ~= nil and Theme.specIcon(Officer.data or ns.Data, push.spec) or nil
-	if path ~= nil then
-		local icon = HubDraw.icon(view, parent, "push", G.buildIcon)
-		icon:SetTexture(path)
-		place(icon, parent, 0, y + 2)
-		x = G.buildIcon + G.iconGap
-	end
-	local top = y
-	if OfficerTab.confirming and push.canPush then
-		y = textLine(view, parent, "pu.q", 0, y, width, string.format(L.offPushConfirm, push.name), "body", true) + 6
-		local yes = button(view, parent, "push.yes", L.offPushYes, 64, function()
-			OfficerTab.confirming = false
-			local fields = Officer.pushFields(Officer.data or ns.Data, Follow.build)
-			local ok, why = false, L.offPushNoCode
-			if fields ~= nil then
-				ok, why = Officer.push(fields, Follow.build)
-			end
-			OfficerTab.pushFailed = not ok and string.format(L.offPushFailed, tostring(why or "")) or nil
-			if ok then
-				OfficerTab.flash(L.offSentToGuild)
-			end
-			OfficerTab.redraw()
-		end, "primary")
-		yes:ClearAllPoints()
-		yes:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -y)
-		local no = button(view, parent, "push.no", L.offCancel, 64, function()
-			OfficerTab.confirming = false
-			OfficerTab.redraw()
-		end)
-		no:ClearAllPoints()
-		no:SetPoint("LEFT", yes, "RIGHT", 4, 0)
-		return y + Theme.SIZES.clientButtonHeight
-	end
-	local send = button(view, parent, "push.send", L.offSend, 64, function()
-		OfficerTab.confirming = true
-		OfficerTab.redraw()
-	end, "primary")
-	Widgets.setEnabled(send, push.canPush)
-	send:ClearAllPoints()
-	send:SetPoint("TOPRIGHT", parent, "TOPRIGHT", 0, -top)
-	send:SetScript("OnEnter", not push.canPush and function(self)
-		Theme.showLines(self, { push.why }, "ANCHOR_RIGHT")
-	end or nil)
-	send:SetScript("OnLeave", function()
-		Theme.hideTooltip()
-	end)
-	local room = width - x - send:GetWidth() - 8
-	y = textLine(view, parent, "pu.n", x, y, room, push.name or push.why, push.name ~= nil and "body" or "muted")
-	local sub
-	if OfficerTab.pushFailed ~= nil then
-		sub = Theme.inlineColor("warning", OfficerTab.pushFailed)
-	elseif push.sent ~= nil then
-		sub = string.format(L.offPushSent, push.sent, push.follow or 0)
-	elseif push.name ~= nil then
-		sub = L.offPushNotSent
-	end
-	if sub ~= nil then
-		y = textLine(view, parent, "pu.s", x, y, room, sub, "muted")
-	end
-	return math.max(y, top + Theme.SIZES.clientButtonHeight)
-end
-
 --- Master loot between sessions: one muted line, and the night's count.
 local function drawLootLine(view, parent, width, model, y)
 	y = heading(view, parent, "lootline", width, y, L.offLoot, nil)
@@ -694,7 +623,6 @@ local function drawRight(view, model)
 	if model.signups ~= nil or model.site ~= nil then
 		y = drawSignups(view, parent, width, model, y + G.sectionGap - 3)
 	end
-	y = drawPush(view, parent, width, model.push, y + G.sectionGap)
 	return drawLootLine(view, parent, width, model, y + G.sectionGap)
 end
 
@@ -989,7 +917,6 @@ function OfficerTab.hide()
 	if OfficerTab.view ~= nil then
 		OfficerTab.view.shown = false
 	end
-	OfficerTab.confirming = false
 	OfficerTab.mode = "roster"
 	OfficerTab.offset = 0
 	Theme.hideTooltip()
@@ -999,11 +926,6 @@ end
 function OfficerTab.escape()
 	if OfficerTab.mode == "loot" and Hub.officer() and OfficerLoot.session() ~= nil then
 		OfficerTab.mode = "roster"
-		OfficerTab.redraw()
-		return true
-	end
-	if OfficerTab.confirming then
-		OfficerTab.confirming = false
 		OfficerTab.redraw()
 		return true
 	end
@@ -1032,10 +954,6 @@ function OfficerTab.register()
 	OfficerLoot.openSession = OfficerTab.openSession
 	ReadyCheck.onChange = OfficerTab.redraw
 	Comms.on("snapshot!", OfficerTab.redraw)
-	Comms.on("push", function(named, sender)
-		Officer.hearPush(named, sender)
-		OfficerTab.redraw()
-	end)
 	Comms.on("hello", OfficerTab.redraw)
 	if type(CreateFrame) ~= "function" then
 		return nil

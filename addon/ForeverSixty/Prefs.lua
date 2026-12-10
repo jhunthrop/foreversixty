@@ -17,7 +17,7 @@ Prefs.DEFAULTS = {
 	-- The chip (design/specs/2026-11-13-addon-hub.md 6). Choices: shown (the Settings switch), hidden in
 	-- combat (else faded). Placement: `point` "" is the default anchor beside the minimap; a shift-drag
 	-- saves the chip's TOPRIGHT against UIParent's. `byCharacter` keeps one entry per character key,
-	-- { pathChosen, pathKind }: the spec picked, so an alt's choice never overwrites a main's.
+	-- { pathChosen }: the spec picked, so an alt's choice never overwrites a main's.
 	-- `pathChosen` and `pathFor` are the OLD shared slot (L3.7, "" for none: a saved nil would be
 	-- dropped by normalise); Prefs.current moves it into its character's entry once and empties it.
 	chip = {
@@ -37,9 +37,6 @@ Prefs.DEFAULTS = {
 	-- with my guild").
 	badges = true,
 	broadcast = true,
-	-- The talent window's marks (spec section 4.2): the ring, the badges and the strip, all
-	-- or none ("Marks on the talent window"; TalentMarks.enabled is the one reader).
-	talentMarks = true,
 	-- The minimap button: where it sits on the ring, and the "Show the minimap button" switch.
 	-- Off for new installs (design/specs/2026-11-08-addon-ux.md 1.6: the chip is the one door); an install
 	-- that saved its choice keeps it.
@@ -47,7 +44,7 @@ Prefs.DEFAULTS = {
 	-- The green arrow and gold corner on the bags and the character pane ("Marks on your bags and
 	-- character pane"; SlotMarks.enabled is the one reader).
 	slotMarks = true,
-	-- "Tooltips only" (spec 3.3): on, it turned the chip, the talent marks and the slot marks off in one
+	-- "Tooltips only" (spec 3.3): on, it turned the chip and the slot marks off in one
 	-- step; each keeps its own switch afterwards.
 	tooltipsOnly = false,
 	-- "Show my Forever Score to others" (design/specs/2026-11-08-addon-ux.md 3.1, owner ruling): on by
@@ -176,7 +173,7 @@ function Prefs.current()
 	return ui
 end
 
---- This character's chip entry ({ pathChosen, pathKind }), or nil. `same`
+--- This character's chip entry ({ pathChosen }), or nil. `same`
 --- (Context.sameCharacter) lets a key saved before the client said its region still count;
 --- `create` makes the entry under `key` when none matches.
 function Prefs.chipCharacter(key, same, create)
@@ -219,7 +216,7 @@ function Prefs.set(section, key, value)
 	return value
 end
 
---- A top-level boolean: tooltip, badges, broadcast, autoSave, talentMarks.
+--- A top-level boolean: tooltip, badges, broadcast, autoSave.
 function Prefs.flag(name)
 	return Prefs.current()[name]
 end
@@ -229,11 +226,11 @@ function Prefs.setFlag(name, value)
 	return value
 end
 
---- What runs after Reset positions: each surface that is on screen moves at once (the
---- build dialog adds its own place). Functions taking no argument.
+--- What runs after Reset positions: each surface that is on screen moves at once.
+--- Functions taking no argument.
 Prefs.onReset = {}
 
---- Put the chip, the minimap button and the build dialog back where they started.
+--- Put the chip, the minimap button and the Forever Sixty window back where they started.
 function Prefs.resetPositions()
 	local ui = Prefs.current()
 	local fresh = Prefs.withDefaults(nil)

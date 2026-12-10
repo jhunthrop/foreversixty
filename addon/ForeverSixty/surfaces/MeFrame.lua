@@ -310,7 +310,7 @@ end
 
 -- Drawing ------------------------------------------------------------------------------------------------
 
---- A section's heading (the Builds tab's, HubDraw.drawSection) and its note at `y`; the y under it.
+--- A section's heading (HubDraw.drawSection) and its note at `y`; the y under it.
 local function heading(section, parent, width, y, note)
 	return HubDraw.drawSection(section, parent, width, y, note, fit, textHeight) + MeFrame.LAYOUT.underHead
 end

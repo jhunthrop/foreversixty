@@ -2,7 +2,7 @@
 -- The Gear tab's model (design/specs/2026-11-13-addon-hub.md 4.3): what you wear, what beats it and where
 -- you get it. The doll by band (each slot's worn item against the band's pick: Best in slot, the gain,
 -- in your bags, No enchant), the upgrades with their DPS gains and total, the hit cap under the stat
--- weights (StatWeights draws the weights themselves, the Rotation tab's block), and the source filter
+-- weights (StatWeights draws the weights themselves), and the source filter
 -- with its counts. Pure over the inputs GearTab.read gathers once a
 -- draw: every gain is Progress.slotTargets' (the tooltip's Next line, the slot marks and the guild gap
 -- read the same one), every source line the tooltip's own (ItemTooltip.sourceParts: the drop chance only

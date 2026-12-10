@@ -9,7 +9,7 @@ local Theme = require("Theme")
 
 local SIGN_UP = "Onyxia's Lair 20:00 · " .. Theme.inlineColor("clientGold", "Sign up")
 local EQUIP = "Equip Gloves of Holy Might +11.2"
-local SPEND = "Spend 1 point: Intimidation"
+local RAID = "Tuesday: median 74, best Golemagg"
 
 --- Hub.urgent's answer for `items` ({ tab, key, line }), as the hub hands it.
 local function urgent(items)
@@ -27,9 +27,8 @@ end
 describe("Chip.entries", function()
 	it("lists the hub's items in its order", function()
 		local entries = Chip.entries(urgent({ { tab = "gear", key = "bag", line = EQUIP, fact = "x" },
-			{ tab = "me", key = "raid", line = "Tuesday: median 74, best Golemagg" } }))
-		assert.are.same({ { tab = "gear", key = "bag", line = EQUIP },
-			{ tab = "me", key = "raid", line = "Tuesday: median 74, best Golemagg" } }, entries)
+			{ tab = "me", key = "raid", line = RAID } }))
+		assert.are.same({ { tab = "gear", key = "bag", line = EQUIP }, { tab = "me", key = "raid", line = RAID } }, entries)
 	end)
 
 	it("leads with tonight's raid once you answered, though it is no waiting item", function()
@@ -62,10 +61,8 @@ describe("Chip.model", function()
 		local cases = {
 			{ tab = "guild", key = "job", line = "Onyxia's Lair 20:00 · Phase 2 ranged, west side" },
 			{ tab = "officer", key = "loot", line = "Striker's Mark · 2 of 2 answered" },
-			{ tab = "builds", key = "site", line = "2 builds from the site" },
-			{ tab = "builds", key = "spend", line = SPEND },
 			{ tab = "gear", key = "bag", line = EQUIP },
-			{ tab = "me", key = "raid", line = "Tuesday: median 74, best Golemagg" },
+			{ tab = "me", key = "raid", line = RAID },
 		}
 		for _, item in ipairs(cases) do
 			local chip = model({ entries = Chip.entries(urgent({ item })) })
@@ -76,21 +73,11 @@ describe("Chip.model", function()
 	end)
 
 	it("says Forever Sixty, muted, with nothing waiting, and names the tab an open lands on", function()
-		local chip = model({ landing = "builds" })
+		local chip = model({ landing = "gear" })
 		assert.are.equal(L.addonName, chip.line)
 		assert.is_true(chip.muted)
 		assert.is_nil(chip.opens)
-		assert.are.equal("builds", chip.hintTab)
-	end)
-
-	it("puts the talent window under the click only while the line is a point to spend", function()
-		assert.is_true(model({ entries = Chip.entries(urgent({ { tab = "builds", key = "spend", line = SPEND } })) }).talent)
-		assert.is_falsy(model({ entries = Chip.entries(urgent({ { tab = "builds", key = "site", line = "x" } })) }).talent)
-		assert.is_falsy(model({ entries = Chip.entries(urgent({ { tab = "builds", key = "spend", line = SPEND } })),
-			inCombat = true, combatHide = false }).talent)
-		-- With the talent window open the click only opens Builds: it never closes the window.
-		assert.is_falsy(model({ entries = Chip.entries(urgent({ { tab = "builds", key = "spend", line = SPEND } })),
-			talentsOpen = true }).talent)
+		assert.are.equal("gear", chip.hintTab)
 	end)
 
 	it("reads After combat, faded, and opens nothing in combat when the player keeps it shown", function()
@@ -120,12 +107,12 @@ end)
 
 describe("Chip.hoverLines", function()
 	local function labelOf(id)
-		return ({ guild = "Guild", gear = "Gear", builds = "Builds" })[id]
+		return ({ guild = "Guild", gear = "Gear", me = "Me" })[id]
 	end
 
 	it("is titled Forever Sixty, lists every item with its tab and the raid's countdown, then the hints", function()
 		local chip = model({ entries = Chip.entries(urgent({ { tab = "gear", key = "bag", line = EQUIP },
-			{ tab = "builds", key = "site", line = "2 builds from the site" } }), { line = "Onyxia's Lair 20:00 · In" }),
+			{ tab = "me", key = "raid", line = RAID } }), { line = "Onyxia's Lair 20:00 · In" }),
 			starts = "in 3 h 12 min" })
 		local lines = Chip.hoverLines(chip, labelOf, L.chipHintDrag)
 		assert.are.same({
@@ -133,7 +120,7 @@ describe("Chip.hoverLines", function()
 			{ text = "Onyxia's Lair 20:00 · In", right = "Guild" },
 			Theme.inlineColor("tooltipMuted", "Starts in 3 h 12 min"),
 			{ text = EQUIP, right = "Gear" },
-			{ text = "2 builds from the site", right = "Builds" },
+			{ text = RAID, right = "Me" },
 			Theme.inlineColor("tooltipMuted", "Click: open on Guild"),
 			Theme.inlineColor("tooltipMuted", "Right-click: settings"),
 			Theme.inlineColor("tooltipMuted", "Shift-drag: move"),
@@ -141,15 +128,9 @@ describe("Chip.hoverLines", function()
 	end)
 
 	it("names the tab an open lands on with nothing waiting, and leaves the drag out for the compartment", function()
-		local lines = Chip.hoverLines(model({ landing = "builds" }), labelOf, nil)
-		assert.are.same({ "Forever Sixty", Theme.inlineColor("tooltipMuted", "Click: open on Builds"),
+		local lines = Chip.hoverLines(model({ landing = "gear" }), labelOf, nil)
+		assert.are.same({ "Forever Sixty", Theme.inlineColor("tooltipMuted", "Click: open on Gear"),
 			Theme.inlineColor("tooltipMuted", "Right-click: settings") }, lines)
-	end)
-
-	it("names the talent window in the click hint while the line is a point to spend", function()
-		local chip = model({ entries = Chip.entries(urgent({ { tab = "builds", key = "spend", line = SPEND } })) })
-		local lines = Chip.hoverLines(chip, labelOf, nil)
-		assert.are.equal(Theme.inlineColor("tooltipMuted", "Click: open on Builds and the talent window"), lines[3])
 	end)
 
 	it("says Click: open Forever Sixty with no tab to name", function()
@@ -171,8 +152,7 @@ describe("Chip.figureOf and Chip.shownText", function()
 		assert.are.equal(" +11.2 DPS", Chip.figureOf("Equip Gloves of Holy Might +11.2 DPS"))
 		assert.are.equal(" " .. Theme.inlineColor("success", "+11.2"),
 			Chip.figureOf("Equip Gloves of Holy Might " .. Theme.inlineColor("success", "+11.2")))
-		assert.is_nil(Chip.figureOf(SPEND))
-		assert.is_nil(Chip.figureOf("Tuesday: median 74, best Golemagg"))
+		assert.is_nil(Chip.figureOf(RAID))
 	end)
 
 	it("shows the line whole when it fits, and counts the others apart from it", function()
@@ -196,8 +176,8 @@ describe("Chip.figureOf and Chip.shownText", function()
 	end)
 
 	it("cuts a line with no figure at its end", function()
-		local chip = model({ entries = Chip.entries(urgent({ { tab = "builds", key = "spend",
-			line = "Spend 1 point: Improved Tactical Mastery and more" } })) })
+		local chip = model({ entries = Chip.entries(urgent({ { tab = "me", key = "raid",
+			line = "Tuesday: median 74, best Golemagg and Ragnaros" } })) })
 		local shown = Chip.shownText(chip, measure, 20 * 6)
 		assert.are.equal(L.ellipsis, shown:sub(-#L.ellipsis))
 		assert.is_true(measure(shown) <= 20 * 6)
@@ -284,25 +264,6 @@ describe("Chip.fit", function()
 
 	it("treats a measure that answers nothing as fitting", function()
 		assert.are.equal("Take Deflection", Chip.fit("Take Deflection", function() return nil end, 184))
-	end)
-end)
-
-describe("Chip.pointLabel", function()
-	it("labels the next talent with its rank where the plan wants more than one", function()
-		assert.are.equal("Improved Heroic Strike (1 of 3)", Chip.pointLabel("Improved Heroic Strike", { have = 0, want = 3 }))
-		assert.are.equal("Improved Heroic Strike (2 of 3)", Chip.pointLabel("Improved Heroic Strike", { have = 1, want = 3 }))
-		assert.are.equal("Anger Management", Chip.pointLabel("Anger Management", { have = 0, want = 1 }))
-		assert.are.equal("Deflection", Chip.pointLabel("Deflection", { have = 5, want = 5 }))
-		assert.are.equal("Deflection", Chip.pointLabel("Deflection", nil))
-	end)
-end)
-
-describe("Chip.talentName", function()
-	-- Fix round 4: an unknown name is nil, so each line words it for itself.
-	it("names the talent, or nothing, never a cell like 3:2", function()
-		assert.are.equal("Deflection", Chip.talentName({ name = "Deflection" }))
-		assert.is_nil(Chip.talentName(nil))
-		assert.is_nil(Chip.talentName({ name = "" }))
 	end)
 end)
 

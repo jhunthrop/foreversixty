@@ -17,10 +17,9 @@ and why. Everything else on a board comes from the addon's own Lua over `velisan
 
 - **Focus rings (09).** No widget has a focus state yet; the sheet draws rest, hover, pressed and
   disabled, which come from the widgets' own OnEnter and OnMouseDown.
-- **Marks on the client's frames (07).** Slot and bag marks (SlotMarks, BagAddons), the talent window
-  badges and strip (TalentMarks, TalentGlow), quest reward and roll marks (RewardMarks) and the doors on
+- **Marks on the client's frames (07).** Slot and bag marks (SlotMarks, BagAddons), quest reward and roll marks (RewardMarks) and the doors on
   the guild frame and character pane (GuildTab, PanelTab) hang on client frames (CharacterFrame, the bag
-  frames, PlayerTalentFrame, QuestInfoRewardsFrame, GuildFrame) the mock does not build.
+  frames, QuestInfoRewardsFrame, GuildFrame) the mock does not build.
 - **The chip in combat (07).** The chip draws nothing once `Chip.setCombat(true)` runs in the mock;
   whether the faded "After combat" face needs a client call the mock lacks is open.
 - **The chip's bag upgrade (07).** Gloves of Holy Might in the bags do not make an upgrade for a level 60

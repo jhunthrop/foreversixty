@@ -6,7 +6,7 @@
 -- The API (api/internal/addon/contracts_test.go) and the companion
 -- (companion/internal/addon/contracts_test.go) pin the same files from their side, so a change
 -- to a fixture fails all three until each is updated.
-local helper = require("spec_helper")
+require("spec_helper")
 local json = require("dkjson")
 
 -- busted runs from addon/ (the CI and the local command); a run from the repository root also works.
@@ -241,17 +241,6 @@ describe("the v2 wire contracts, addon side", function()
 			assert.are.equal(legacy.name, message.name)
 			assert.are.equal(legacy.code, message.code)
 			assert.are.equal(legacy.character, message.character)
-		end)
-
-		it("carries FSB1 build codes the codec reads", function()
-			local Codec = helper.load("Codec")
-			for _, message in ipairs(inbox.messages) do
-				if message.type == "build" then
-					local build, err = Codec.decodeFSB1(message.code)
-					assert.is_nil(err)
-					assert.are.equal("warrior", build.classSlug)
-				end
-			end
 		end)
 
 		it("gives upgrade and loot_values a unit of dps or score", function()

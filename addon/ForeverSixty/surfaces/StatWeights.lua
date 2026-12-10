@@ -1,8 +1,7 @@
 -- addon/ForeverSixty/surfaces/StatWeights.lua
--- The Stat weights block of the Forever Sixty window, one component for every tab that shows it (the
--- Gear tab's right column, the Rotation tab's left): the heading with where the weights come from, the
--- Stat, Weight and DPS per point columns, and haste apart per 1%. Weights follow the SimC convention:
--- each stat per rating point over the top stat's, so the top stat reads 1.00 (design/specs/
+-- The Stat weights block of the Forever Sixty window (the Gear tab's right column): the heading with where
+-- the weights come from, the Stat, Weight and DPS per point columns, and haste apart per 1%. Weights
+-- follow the SimC convention: each stat per rating point over the top stat's, so the top stat reads 1.00 (design/specs/
 -- 2026-11-13-addon-hub.md 4.3, 4.4).
 --
 -- The pure model first (StatWeights.model), then the frames (build once, draw on each show).

@@ -188,7 +188,6 @@ describe("LootCouncil", function()
 		helper.load("Compat")
 		helper.load("Export")
 		helper.load("Score")
-		helper.load("Follow")
 		helper.load("Gear")
 		helper.load("Progress")
 		Comms = helper.load("Comms")
@@ -314,12 +313,11 @@ describe("LootCouncil", function()
 			assert.are.equal("nodata", why(nil))
 		end)
 
-		-- Raid first, ruling 1: the player's own talents name the spec, never a followed build.
+		-- Raid first, ruling 1: the player's own talents name the spec, over an old saved pick.
 		it("scores against own talents' spec at 60", function()
 			start()
-			package.loaded["Follow"].build = { classSlug = "hunter", spec = "hunter-survival", name = "Someone else's" }
+			require("Prefs").chipCharacter(require("Export").characterKey(), nil, true).pathChosen = "hunter-survival"
 			local who = LootCouncil.ownWho(LootCouncil.data)
-			package.loaded["Follow"].build = nil
 			assert.are.same({ "hunter-marksmanship", 60 }, { who.spec, who.level })
 			assert.are.equal(12, LootCouncil.valueFor(LootCouncil.data, 100, who).value)
 		end)

@@ -250,8 +250,7 @@ describe("Comms, the FS1 protocol", function()
 		local WORN = { ranged = { itemId = 9002, link = "item:9002", stats = { weapon_dps = 4 } } }
 
 		-- L5.1 fix round 3: the gap follows the tooltip's targets (Progress.slotTargets), scored as the
-		-- tooltip's Next line scores them. Fix round 4: every target is the band's pick; a build's gear
-		-- list (a build code's snapshot of equipment) is never one.
+		-- tooltip's Next line scores them. Fix round 4: every target is the band's pick.
 		--- DATA with the band's ranged pick, a bow priced from Data.bisDps at `bowDps` weapon DPS.
 		local function withPick(bowDps)
 			local data = {}
@@ -266,7 +265,7 @@ describe("Comms, the FS1 protocol", function()
 			-- 3.5 DPS behind (7.5 - 4 weapon DPS at 1 DPS each), shown 3.5, sent as 4.
 			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26,
 				"alliance") })
-			-- The build's gear list alone is no target: with no band pick there is nothing to measure.
+			-- With no band pick there is nothing to measure.
 			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 26, "alliance"))
 		end)
 
@@ -278,18 +277,12 @@ describe("Comms, the FS1 protocol", function()
 			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 26))
 		end)
 
-		it("measures a default build (no gear list) against the band's picks, as the tooltip does", function()
+		it("measures against the band's picks, as the tooltip does", function()
 			-- The band's Ranger Bow at 7.5 over the worn 4: +3.5 DPS, sent as 4.
 			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26,
 				"alliance") })
-			-- The tooltip's targets need no build: neither does the gap.
-			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26,
-				"alliance") })
-			-- A build gear list is ignored: the band's pick wins over the build's entry for the slot.
+			-- A better band pick, a bigger gap: 20 over the worn 4.
 			assert.are.same({ 16, "dps" }, { Comms.gearGap(withPick(20), "hunter-marksmanship", WORN, 26,
-				"alliance") })
-			-- A saved build's gear list (the equipment at export) is not read at all: the same figure.
-			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26,
 				"alliance") })
 			-- No faction: no band pick to measure against.
 			assert.is_nil(Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26))

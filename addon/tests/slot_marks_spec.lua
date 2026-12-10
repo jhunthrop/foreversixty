@@ -114,7 +114,7 @@ local SLOT_IDS = { head = 1, chest = 5, legs = 7, finger1 = 11, finger2 = 12, tr
 	main_hand = 16, off_hand = 17 }
 
 describe("SlotMarks", function()
-	local SlotMarks, ItemTooltip, Chip, Theme, Prefs, Follow, BagAddons
+	local SlotMarks, ItemTooltip, Chip, Theme, Prefs, BagAddons
 	local state
 
 	--- `worn` is { [slot] = link }, `bag` a list of links in bag 0, `extra` more client globals.
@@ -166,7 +166,6 @@ describe("SlotMarks", function()
 		helper.load("Gear")
 		helper.load("Talents")
 		Prefs = helper.load("Prefs")
-		Follow = helper.load("Follow")
 		helper.load("Progress")
 		ItemTooltip = helper.load("ItemTooltip")
 		Chip = helper.load("Chip")
@@ -300,12 +299,11 @@ describe("SlotMarks", function()
 			assert.is_false(arrowOn(_G.ContainerFrame1Item1))
 		end)
 
-		-- Raid first, ruling 1: the arrows read the player's own talents, never a followed build.
+		-- Raid first, ruling 1: the arrows read the player's own talents, over an old saved pick.
 		it("arrows show with a read spec and no followed build", function()
 			start({ chest = WORN_CHEST }, { BAG_CHEST })
-			Follow.build = { classSlug = "warrior", spec = "warrior-fury", name = "Someone else's" }
 			assert.is_true(SlotMarks.compute(DATA).arrows.chest)
-			Follow.build = nil
+			Prefs.chipCharacter(require("Export").characterKey(), nil, true).pathChosen = "warrior-fury"
 			assert.is_true(SlotMarks.compute(DATA).arrows.chest)
 		end)
 	end)
@@ -1240,7 +1238,6 @@ describe("SlotMarks", function()
 			helper.load("Gear")
 			helper.load("Talents")
 			helper.load("Prefs")
-			helper.load("Follow")
 			helper.load("Progress")
 			ItemTooltip = helper.load("ItemTooltip")
 			helper.load("Chip")

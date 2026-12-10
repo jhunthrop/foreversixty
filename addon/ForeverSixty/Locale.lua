@@ -26,12 +26,12 @@ local L = {
 	-- adds the testers' two lines after it, muted (fix round 1, item 16; fix round 3, item 5:
 	-- one line read as options of /fs diag; /fs record's arguments are in its own usage,
 	-- recorderHelp). The hub (design/specs/2026-11-13-addon-hub.md 10): /fs opens the window, a tab's
-	-- name opens that tab; /fs build and /fs inspect move to the testers' lines; /fs group and /fs floor
+	-- name opens that tab; /fs inspect moves to the testers' lines; /fs group and /fs floor
 	-- went with the Officer lane, /fs chip with the chip lane (the Settings switch hides the line).
 	settingsCommands = {
 		"/fs: open the Forever Sixty window",
 		"/fs copy: copy my character for the site",
-		"/fs me, builds, gear, rotation, guild, officer: open that tab",
+		"/fs me, gear, guild, officer: open that tab",
 		"/fs link: copy a player's site page",
 		"/fs tour: the Set up steps on Me again",
 		"/fs ready: check flasks, food and buffs now",
@@ -42,7 +42,7 @@ local L = {
 	},
 	helpTesters = {
 		"For testers: /fs diag verbose",
-		"For testers: /fs inbox, /fs hello, /fs seen, /fs record, /fs drops, /fs inspect, /fs build",
+		"For testers: /fs hello, /fs seen, /fs record, /fs drops, /fs inspect",
 	},
 	-- How a printed line is prefixed with the addon's name.
 	chatLine = "%s: %s",
@@ -57,54 +57,7 @@ local L = {
 	diagNoEvent = "This client refused the event %s.",
 	diagNoEquipApi = "This client has no equip function; the Equip buttons are off.",
 	diagNoTooltipApi = "This client has no %s; the item tooltip could not be shown.",
-	diagNoTalentButton = "No talent button matched the next point; the Forever Sixty line still names it.",
-	diagNoTalentCover = "This client refused the Talents click; press N to open your talents.",
-	diagTalentTabUnknown = "This client does not say which talent tab is open; "
-		.. "the glow may be on the wrong tree.",
 	diagNoSettingsPanel = "This client has no Settings page API; right-click prints the commands instead.",
-	diagTalentFrame = "Talent window found: %s (%s mapping)",
-	diagTalentButton = "Glow on button %s, width %.1f, shown %s",
-	-- The talent marks' render check (spec section 2.4): how many of the
-	-- order badges found no node button to sit on.
-	diagTalentBadges = "%d of %d talent badges found no button; badges are off",
-	-- A finding, once per session: where the talent strip landed, for the
-	-- tester to read off /fs diag (L3.2 fix round 1: it never drew).
-	diagTalentStrip = "Talent strip: %s anchor on %s, at %s, %s, %s by %s, strata %s level %s, "
-		.. "visible %s; talents frame level %s",
-
-	-- /fs diag's line for the talent marks' own render check, and the same
-	-- once the check has turned the badges off for the session.
-	diagTalentBadgesLine = "Talent badges: %d drawn, %d missing",
-	diagTalentBadgesOff = "Talent badges: off (%d found no button)",
-	-- /fs diag verbose: which rank fields the client's trait nodes fill.
-	diagTalentNodeFields = "Talent node: activeRank %s, currentRank %s, ranksPurchased %s; staged %s",
-
-	-- The talent window's strip (spec section 4.2, L3.2 fix rounds 2-3), in
-	-- segments joined by talentStripSeparator: the build, the plan's count,
-	-- then "spend N now" while points wait (the client shows the same
-	-- count), else the level the next point arrives at (none at the cap),
-	-- or "complete"; then the points off plan (muted at 0, a warning from 1).
-	talentStripSeparator = " · ",
-	-- design/specs/2026-11-08-addon-ux.md 1.8: "Next at 25: Lethal Attacks · 12 of 15 · 3 off plan".
-	talentStripLead = "Next at %d: %s",
-	talentStripSpendOn = "Spend %d now: %s",
-	talentStripCount = "%d of %d",
-	talentStripSpend = "Spend %d now",
-	talentStripNext = "Next point at level %d",
-	talentStripDoneNext = "Build complete · next point at level %d",
-	talentStripDone = "Build complete",
-	talentStripOffPlan = "%d off plan",
-	-- A run of the plan's points at a cell, en dash: a badge names the next
-	-- run ("8–11", then "36"), the node tooltip lists every one.
-	talentBadgeRange = "%d–%d",
-	-- One line on the client's own node tooltip: every run of the plan's points there ("Your build:
-	-- points 8–11 and 36", "Your build: point 12"); on a node holding a point the plan never wanted,
-	-- one warning line (design/specs/2026-11-08-addon-ux.md 1.8).
-	talentNodeLine = "Your build: points %s",
-	talentNodeRunsSeparator = ", ",
-	talentNodeRunsLast = " and ",
-	talentNodeLineOne = "Your build: point %d",
-	talentNodeOffPlan = "Not in your build",
 
 	-- "<tree> <points>", joined by exportTreeSeparator: "Arms 0 · Fury 0 · Protection 0".
 	exportTreeSeparator = " · ",
@@ -118,70 +71,23 @@ local L = {
 	-- does.
 	-- Never echoes the paste (L3.4 fix 19). Every refusal's second sentence is the advice the
 	-- build dialog shows under it in body colour (fix round 3, item 10).
-	codecWrongPrefix = "That is not a Forever Sixty build code. Copy the whole code from " .. SITE
-		.. ", it starts with FSB1.",
+	codecWrongPrefix = "That is not a Forever Sixty character code. It starts with FS1.",
 	codecShort = "That code is missing its talent and gear fields.",
 	codecTrees = "That code has %d talent trees; a build has %d.",
 	codecRank = "That code has an unreadable talent rank: %s.",
 	codecGearEntry = "That code has an unreadable gear entry: %s.",
 	codecItemEntry = "That code has an unreadable item entry: %s.",
 	codecSlot = "That code names a slot this planner does not have: %s.",
-	codecOrderLength = "That code's talent order is not a whole number of points.",
-	codecOrderCell = "That code names talent cell %s, which is not on any tree.",
-	codecStatPair = "That code has an unreadable stat: %s.",
 	codecGuildRank = "That code has an unreadable guild rank: %s.",
 	-- Same wording as the site's decoder (fs1.ts), digits only 1..60: a malformed
 	-- level refuses the whole code the same way a malformed guild rank does.
 	codecLevel = "That code has an unreadable level: %s.",
-	-- FSB1 only: an empty data build or class field. FS1 accepts an empty
-	-- field in either position (parity with the shipped site decoder).
-	codecEmptyField = "That code's %s field is empty.",
-	-- The two field names codecEmptyField names, each its own key: player-visible
-	-- words passed as a refuse() argument, not fragments of untrusted input.
-	codecFieldDataBuild = "data build",
-	codecFieldClass = "class",
 	codecTooLong = "That code is too long to read.",
-	-- No build ids (L3.4 ruling): the build dialog shows this reason as it stands.
-	codecNewerBuild = "That code is for a newer patch than this addon. Update the addon, then paste it again.",
-	-- A build for another class than the one logged in (L3.4 fix 18): "That code is for a Mage, not a Warrior."
-	-- The third %s is the player's class again: "Pick a Warrior build on foreversixty.gg."
-	codecWrongClass = "That code is for a %s, not a %s. Pick a %s build on " .. SITE .. ".",
 	codecUnknownClass = "That code is for a %s; this addon carries no tree for that class.",
 
-	-- Follow
-	followNone = "No build loaded. Paste a build code above and press Load.",
-	-- The Follow tab's empty state, named: a player with more than one
-	-- character wants to know whose build it would load before pasting one.
-	followDone = "This build is finished; every point is spent.",
-	followNext = "%s (%s, tier %d)",
-	-- A talent this addon's data has no name for, named by its position
-	-- instead, so the player can still find the cell.
-	followUnknownCell = "%d:%d",
-	-- Controller ruling 2: neither code format carries a build name, so a
-	-- pasted code is named after its class.
-	followBuildName = "%s build",
-	-- A default build names its kind (2026-11-13) in the site planner's words: "Beast Mastery level 60
-	-- build", "Arms raid build".
-	followKindBuildName = "%s %s build",
-	followKindWord = { leveling = "level 60", raid = "raid" },
-	-- Between the two trees an unnamed build is named after: "Arms / Fury build".
-	followSplitSeparator = " / ",
-
-	-- Named build slots (design section 1). "slot" .. Follow.SLOTS[n],
-	-- title-cased, is the lookup Follow.slotsFor uses, so a new slot id
-	-- needs a matching key here or it falls back to the raw id.
-	slotRaid = "Raid",
-	slotLeveling = "Leveling",
-	slotPvp = "PvP",
 	-- The talent window's dual spec tabs, where the client has no DUAL_SPEC_PRIMARY/SECONDARY.
 	specGroupPrimary = "Primary",
 	specGroupSecondary = "Secondary",
-
-	-- The diff summary under the title: how this compares to what is
-	-- already loaded in the active slot.
-	buildArrivedFirst = "This is the first build queued for this character.",
-	buildArrivedSame = "It matches your current build point for point.",
-	buildArrivedDiff = "%d talent points differ from your current build.",
 
 	-- What finishes "Not for you: ..." when a carried piece asks for more than the character has
 	-- (Gear.restriction): the line, the Gear page and /fs loot all read these.
@@ -199,10 +105,6 @@ local L = {
 		main_hand = "Main Hand", off_hand = "Off Hand", ranged = "Ranged",
 	},
 
-	-- Inbox
-	inboxEmpty = "No builds waiting. Send one from " .. SITE .. ".",
-	inboxCount = "%d build(s) from the site waiting. Type /fs to use one.",
-
 	-- Measurement recorder (/fs record)
 	recorderHelp = "/fs record on | off | status | clear -- records energy, swings, Windfury and mana "
 		.. "for the simulator; /reload after off writes it to disk",
@@ -216,7 +118,7 @@ local L = {
 	recorderNoApi = "This client has no %s; nothing is recorded.",
 	recorderSchema = "The saved record is schema %s, this addon writes %s. /fs record clear discards it.",
 
-	-- The Settings page (spec section 4.11, L3.5 and fix rounds 1 and 2): nine switches, each
+	-- The Settings page (spec section 4.11, L3.5 and fix rounds 1 and 2): the switches, each
 	-- hint saying what the switch does; Reset positions; the command list; the addon data and
 	-- the player ratings lines at the foot, which never print a build number (the first that
 	-- is not current repeated under the title). ASCII ">" only: this client's font has no
@@ -234,8 +136,6 @@ local L = {
 	settingsSlotMarksHint = "Green arrow: beats what you wear. Gold corner: an upgrade to chase.",
 	settingsCombatHide = "Hide the Forever Sixty line in combat",
 	settingsCombatHideHint = "When off, it fades to 25% and reads After combat.",
-	settingsTalentMarks = "Marks on the talent window",
-	settingsTalentMarksHint = "Numbers your build in order and rings the next talent.",
 	settingsMinimap = "Show the minimap button",
 	settingsMinimapHint = "Adds a button on the minimap's edge that works like the line.",
 	settingsTooltip = "Gear tips on item tooltips",
@@ -304,9 +204,6 @@ local L = {
 	-- own edits to this file costs one diff hunk, not a rebase through
 	-- every key.
 	diagTooltipHookFailed = "The item tooltip hook failed once and turned itself off: %s",
-	-- The Follow tab's own Top Gear upgrade queue reuses this line for its
-	-- overflow hint (FollowView.lua); the Overview's rotation card has its
-	-- own expand-in-place affordance now (overviewRotationMoreCount).
 	bindingHeader = "Forever Sixty",
 	bindingToggle = "Toggle the Forever Sixty window",
 	diagNoTooltipHook = "This client has no tooltip hook API; item tooltips will not show Forever Sixty's lines.",
@@ -365,10 +262,6 @@ local L = {
 	-- %d the level it opens at.
 	rulesNever = "Not for you: %s",
 
-	-- Lane addon-v2 L2.2 (2026-10-11): the level a talent point is taken
-	-- at (Progress.levelForPoint): talents start at 10, one per level.
-	progressTakeAt = "Take at level %d",
-
 	-- The item tooltip (design/specs/2026-11-08-addon-ux.md section 2): one verdict line, at
 	-- most one support line, everything else while Shift is held. Figures print one decimal in
 	-- DPS or HPS and none in score; "Upgrade" and "Downgrade" start at a gain of 1.0 in the unit
@@ -415,7 +308,7 @@ local L = {
 	tooltipNotFor = "Not for %s",
 	tooltipTwoHander = "Not with your two-hander",
 	tooltipDualWield = "Not for dual wield",
-	tooltipNotForBuild = "Not for your build",
+	tooltipNotForBuild = "Not for your spec",
 	tooltipNoPick = "No pick for this slot yet",
 	-- The reason under Shift: "Rogues cannot use two-handed swords",
 	-- "Shamans cannot dual wield".
@@ -471,7 +364,6 @@ local L = {
 	-- The last Shift line, dimmer: where the weights came from.
 	tooltipAttrEstimate = "%s",
 	tooltipAttrSim = "%s, your sim",
-	tooltipAttrBuild = "%s, your build",
 	-- The worn item's enchant, read from its own tooltip (every comparison against it is
 	-- net of it): the client's "Enchanted: %s" line and weapon-speed word where it has no
 	-- global, and the weapon-damage enchant wording, which no client global carries.
@@ -570,11 +462,6 @@ local L = {
 	inspectPaused = "Inspecting is paused while you are in combat; it carries on afterwards.",
 	inspectTooFar = "Too far away to inspect: %d.",
 
-	-- The Builds tab's next talent, "Take Improved Heroic Strike".
-	chipTake = "Take %s",
-	-- The talent with the rank to take when the plan wants more than one there, "Improved Heroic Strike
-	-- (1 of 3)": inside chipTake, and inside talentStripNextTalent on the talent strip.
-	chipPointRank = "%s (%d of %d)",
 	-- "71st": the number and its English suffix (Chip.ordinal), 11th to 13th excepted.
 	ordinal = "%d%s",
 	ordinalSuffixes = { "st", "nd", "rd" },
@@ -584,8 +471,6 @@ local L = {
 	chipMore = "+%d",
 	chipAfterCombat = "After combat",
 	chipHintOpenOn = "Click: open on %s",
-	-- A point to spend: the click opens the talent window too (spec 6).
-	chipHintOpenTalents = "Click: open on %s and the talent window",
 	-- The hover's line under tonight's raid: GuildRaid.countdown's "in 3 h 12 min", "now".
 	chipStarts = "Starts %s",
 	chipHintSettings = "Right-click: settings",
@@ -607,26 +492,12 @@ local L = {
 	diagChipCinematic = "Forever Sixty line: hidden during a cinematic",
 	diagDataAddonOld = "The Forever Sixty Data addon is too old. Update it from the site.",
 	diagDataAddonBroken = "The Forever Sixty Data addon's data is broken or missing. Reinstall it from the site.",
-	-- L3.8: /fs diag's one line for the build in force (Follow.diagLine), and why there is none.
-	diagBuildDefault = "Build: %s (default for %s)",
-	diagBuildSaved = "Build: %s (saved)",
-	diagBuildNone = "Build: none: %s",
-	diagBuildNotYet = "not worked out yet",
-	diagBuildNoDefaults = "the addon's data carries no default builds",
-	diagBuildNoClass = "this class is not in the addon's data",
-	diagBuildNoSpec = "no default build for %s",
-	diagBuildRefused = "the default build for %s does not load",
-	diagBuildUndecided = "spec undecided: %s Nothing loads until the player picks one.",
-	diagBuildSavedRefused = "the saved build does not load",
 	-- /fs diag with dual spec (Context.specGroupsLine): each talent window tab and the spec its points name.
 	diagSpecGroups = "Dual spec: %s",
 	diagSpecGroup = "%s %s",
 	diagSpecGroupActive = "%s %s (active)",
 	diagSpecGroupUndecided = "undecided",
-	-- A talent the data has no name for, never its cell ("3:2").
-	chipNextTalent = "the next talent",
-	-- The card's heading is the spec question (L.pathAsk); its foot the points split (L.pathSplit).
-	-- One line under each spec's button on the "pick a path" card: plain words,
+	-- One line under each spec on Set up's first step: plain words,
 	-- at most eight, naming the weapons or the signature talents the tree is
 	-- known for in this client's data (Data.classes tabs). Keyed by spec slug.
 	specPlaystyle = {
@@ -663,165 +534,34 @@ local L = {
 
 -- The Forever Sixty window (design/specs/2026-11-13-addon-hub.md 3 and 11): the hub's tabs. Only a tab
 -- with content shows; the others are the lanes still to come.
-L.hubTabBuilds = "Builds"
 L.hubTabMe = "Me"
 L.hubTabGear = "Gear"
-L.hubTabRotation = "Rotation"
 L.hubTabGuild = "Guild"
 L.hubTabOfficer = "Officer"
 -- The header's figures line starts with the character on every tab (spec 3.2): "Level 60 Hunter".
 L.hubIdentity = "Level %d %s"
 -- Why `/fs <tab>` cannot open a tab now, one line each (spec 10).
 L.hubGearLevel = "Gear opens at level %d."
-L.hubNoRotation = "No rotation for your class yet."
 L.hubNotInGuild = "Not in a guild."
 L.offOnly = "Officers only."
 L.hubTabSoon = "That tab is not in this version yet."
--- What the Builds tab has waiting (spec 3.6), the chip's own words (spec 6): the spec to choose, the points
--- to spend with the talent the build takes next, the builds the site sent.
-L.hubPickSpec = "Pick your spec"
-L.hubSpendOne = "Spend 1 point"
-L.hubSpendMany = "Spend %d points"
-L.hubSpendOn = "%s: %s"
-L.hubBuildOne = "1 build from the site"
-L.chipBuilds = "%d builds from the site"
--- The footer's Escape hint: closing, or stepping back from a code previewing to the build list.
+-- Set up's first step: the talents decide the spec.
+L.hubPickSpec = "Spend your talent points"
+-- The footer's Escape hint.
 L.windowEscClose = "Esc to close"
 -- The Me tab while the copy box is open: Escape gives the column back.
 L.meCopyEscBack = "Esc to go back"
-L.windowEscBack = "Esc for your builds"
--- The Builds tab's right column (spec section 3.3). Up next: the followed build's next points, a run on one
--- talent as one row ("Now", "Level 43", "Level 44 to 48"; the rank muted, "4/5").
-L.windowUpNext = "Up next"
-L.windowUpNextNow = "Now"
-L.windowUpNextLevel = "Level %d"
-L.windowUpNextLevels = "Levels %d to %d"
-L.windowUpNextRank = "%d/%d"
-L.windowUpNextNone = "Follow a build to see its next points."
--- Under the rows: the points of the build still to come past the ones listed.
-L.windowUpNextMore = "%d more points after these"
-L.windowUpNextMoreOne = "1 more point after these"
-L.windowUpNextDone = "Every point is placed."
--- From the site: what the box is for, in the planner's own words; the line under a good paste.
-L.windowFromSiteWhat = "On the planner, press Copy for the game, then paste here."
-L.windowRead = "Read: %s."
 -- To the site: the copy box, and the line under it before a click selects the code.
 L.windowToSite = "To the site"
 L.windowToSiteWhat = "Talents, gear and professions in one code for the sim\226\128\153s paste box."
 L.windowClickToSelect = "Click the box, then press Ctrl+C."
--- The header's figures: the points waiting to be spent, in the client gold ("1 to spend").
-L.windowToSpend = "%d to spend"
--- Over the build list while points sit where the followed build has none: the heading in the warning
--- colour, then a line a talent (PanelTab.offPlanTalents' own lines), at most OFF_PLAN_ROWS of them.
-L.windowOffPlan = "Off plan"
--- A talent against the followed build, on the Off plan lines: the name with the ranks you have, the tree,
--- and what the plan wants ("Deflection 5/5 \194\183 Survival \194\183 plan 3"); a talent the plan has none of drops
--- the last part ("Hawk Eye 3/3 \194\183 Marksmanship"). Against a pasted build, both ranks as numbers of the
--- same kind (wow-player round 3): "Improved Wrath \194\183 you 0, build 5 \194\183 Balance".
-L.windowTalentHave = "%s %d/%d \194\183 %s"
-L.windowTalentPlan = "%s %d/%d \194\183 %s \194\183 plan %d"
-L.windowTalentBuild = "%s \194\183 you %d, build %d \194\183 %s"
--- The preview's changes against the character's talents, under its gear.
-L.windowChanges = "Against your talents"
--- The header's figures, which add up to the points the level gives: on plan, off plan, to spend.
-L.windowOnPlan = "%d of %d on plan"
-L.windowOffPlanCount = "%d off plan"
--- The build list for a class the data has no builds for.
-L.windowNoBuilds = "No builds for this class yet."
 -- L3.7 item 30: the newest sim result says it failed.
 L.dialogSimFailed = "Sim failed \194\183 ask again"
--- Paste mode: the box's placeholder, and the one gold button once a code loads.
-L.dialogPaste = "Paste a build code (Ctrl+V)"
-L.dialogUse = "Use this build"
--- Above the empty box: "Following: Arms / Fury build · Warrior · 51 points".
-L.dialogFollowingLine = "Following: %s"
--- Under it, muted: the next talent, with its tree in the dialog ("Take Deflection (Arms, 1 of 2)").
-L.dialogNextTalent = "Next talent: %s"
-L.dialogTalentTree = "%s (%s)"
-L.dialogTalentTreeRank = "%s (%s, %d of %d)"
-L.dialogUnnamedTalent = "a talent with no name in this data"
--- Dim, at the bottom right while a preview shows ("Enter to preview" while builds wait, none chosen).
-L.dialogEnterHint = "Enter to use"
-L.dialogEnterPreview = "Enter to preview"
--- The addon's own builds at the top of the Builds tab (spec section 6.4): the heading over them
--- ("Paladin leveling builds"; the spec question, L.pathAsk, while the points do not name a tree),
--- the gold mark on the followed row, the heading over the site rows and the paste box, the Enter
--- hint while the cursor sits on an own row, and the row's line when its default does not load.
--- The Builds tab's own builds (2026-11-13 spec 1.4): each row's label says what the build is for (a
--- player levels with the first).
-L.dialogKindLeveling = "Level 60 build"
-L.dialogKindRaid = "Raid build"
-L.dialogKindBoth = "Level 60 and raid build"
--- Playstyles (design/specs/2026-12-07-survival-playstyles.md 4.7): a style's builds as their own block
--- ("Survival, weave"), a followed style's build name ("Survival (weave) raid build") and the hub
--- footer's one line while the style is not yet checked against logs.
-L.styleBlock = "%s, %s"
-L.styleStem = "%s (%s)"
+-- Playstyles (design/specs/2026-12-07-survival-playstyles.md 4.7): the hub footer's one line while the
+-- style is not yet checked against logs.
 L.styleMarker = "%s is simmed, not yet checked against logs."
-L.dialogFollow = "Follow"
-L.dialogClickFollow = "Click to follow"
-L.dialogFollowingMark = "Following"
-L.dialogSiteHeading = "From the site"
-L.dialogEnterFollow = "Enter to follow"
-L.dialogOwnFailed = "This build did not load."
--- The preview's second line, its parts joined by dialogSeparator:
--- "Warrior · Arms 33 / Fury 16 / Protection 2 · 51 points"; then, on its own line in body colour,
--- "You can place 12 now." while points wait.
+-- The separator between the parts of one line: "Arms 33 · Fury 16".
 L.dialogSeparator = " · "
-L.dialogPoints = "%d points"
-L.dialogOnePoint = "1 point"
-L.dialogNoPoints = "no talent points"
-L.dialogPlaceNow = "You can place %d now."
--- One tree in the split: "Arms 31".
-L.dialogSplitPart = "%s %d"
-L.dialogSplitSeparator = " / "
--- The preview's gear rows: a muted heading at the build's own level ("Gear in this build · level 24 ·
--- 14 of 17 slots"; a build of 60 on a lower character says "at 60"), its hover.
-L.dialogGearHeading = "Gear in this build"
-L.dialogGearAt = "%s · at %d"
-L.dialogGearLevel = "%s · level %d"
--- "Gear in this build · level 24 · 14 of 17 slots": the slots the code carries, every one a row.
-L.dialogGearSlots = "%s · %d of %d slots"
-L.dialogGearHeadingTip = "Every item the code plans. Scroll the list for the rest."
--- A gear row's second line: where the item comes from, in full.
-L.dialogSourceUnknown = "Source unknown"
-L.dialogSourceCraftable = "%s · you can craft this"
--- Above "Use this build", muted: what it replaces and where the two orders first differ (or
--- "same point order"), and the next talent the candidate gives, alone.
--- "%s" the followed build's name, then its size ("51 points"): two builds can share a name.
-L.dialogReplacesSameAll = "Replaces %s (%s) · same points and gear · nothing changes"
-L.dialogReplacesSameOrder = "Replaces %s (%s) · same points, different gear list"
-L.dialogReplacesDiffers = "Replaces %s (%s) · first differs at point %d: %s"
--- X.5: the incoming build is a prefix of the plan ("%s" its points, then the plan's next talent), and
--- why "Use this build" is held back then.
-L.dialogSameAsPlan = "Same as your plan for %s. Yours goes on with %s."
-L.dialogUseFurther = "Your plan is further along."
-L.dialogUseFurtherHint = "Your plan is further along"
--- The incoming build stops short of the points spent and is not a prefix: "%s" its points, then the
--- points spent and the point it keeps following from; above the "first differs at" sentence.
-L.dialogEndsShort = "This build ends at %s; you have spent %d. It keeps following from point %d."
-L.dialogNextWould = "Next talent would be: %s"
--- L3.7 item 32: after a paste was adopted beside a raid build (both "%s" the raid slot's id; fix round 1,
--- item 11: it says the raid build is kept).
-L.dialogUsingPaste = "Using your paste. Your %s build is kept; /fs build %s switches back."
--- /fs build: "Now following Raid build (Raid slot)." and its refusals.
-L.buildSwitched = "Now following %s (%s slot)."
-L.buildSlotEmpty = "Nothing is saved in the %s slot."
-L.buildUsage = "/fs build raid, leveling or pvp switches between your saved builds."
--- One chat line after a build is used: "Now following Arms raid. Take Deflection (1 of 2)."
-L.dialogNowFollowing = "Now following %s."
-L.dialogNowFollowingNext = "Now following %s. Take %s."
--- A.2: with no point to spend now, the level the next one arrives at, and the plan's talent for it.
-L.dialogNowFollowingLater = "Now following %s. Next point at level %d."
-L.dialogNowFollowingLaterTalent = "Now following %s. Next point at level %d: %s."
--- A build the site sent is a row of three lines (X.5): its name and its points, "Hunter · Beast Mastery
--- 11", and a muted "For Bow Jackzon · Classic Beta PvP · 22 Oct" (the day it arrived, so two builds of
--- one name tell apart; the rows sit under "From the site", so no line says it again).
-L.dialogForCharacter = "For %s"
--- A build an officer pushed to the guild or group (L3.7 item 44; "%s" the officer), and the
--- one chat line when it arrives.
-L.dialogFromPush = "pushed by %s"
-L.dialogInboxMore = "and %d more"
 -- Copy mode. The lead line under the tabs until a real Ctrl+C, then the copy claim.
 -- A.2: one line above the export box saying what it holds ("Level 24 Hunter · 14 items · 3 professions ·
 -- your guild and realm are included"; no guild: "your realm is included").
@@ -877,9 +617,6 @@ L.dialogSimState = {
 	invalid = "Sim request invalid",
 	daily_cap = "Daily sim limit reached, try again tomorrow",
 }
--- The dialog's render check (spec section 2.4): off screen turns it off; no keyboard is a note.
-L.diagDialogOff = "The build dialog did not open on screen; /fs printed the commands instead."
-L.diagDialogFocus = "The build dialog opened without the keyboard; click its box to type."
 
 -- The "Forever Sixty" character-panel tab (spec section 4.5, L4.3): the button beside the
 -- client's tabs, and the flyout's header and region titles.
@@ -889,8 +626,6 @@ L.panelTabLabel = L.addonName
 -- ("Improved Wrath · Balance · Rank 4/5 (plan 3)").
 -- L3.7 item 27: each line leads with the points it accounts for, so they sum to the count above
 -- ("B · Arms · 1 off plan (Rank 1/1)", "C · Fury · 2 off plan (Rank 3/5, plan 1)").
-L.panelOffPlanTalent = "%s · %s · %d off plan (Rank %d/%d)"
-L.panelOverPlanTalent = "%s · %s · %d off plan (Rank %d/%d, plan %d)"
 L.diagPanelOpen = "open"
 L.diagPanelClosed = "closed"
 L.diagPanelFailed = "The character panel tab failed and is off until /reload: %s"
@@ -902,7 +637,7 @@ L.diagPlayerTooltipFailed = "The player tooltip hook failed once and turned itse
 L.diagChatBadges = "Chat badges: %s"
 L.diagNoChatFilter = "This client has no chat filter API; chat shows no score badges."
 L.diagChatBadgesFailed = "The chat badges failed once and turned themselves off: %s"
--- /fs link: the build dialog's copy box holds the character's site page.
+-- /fs link: the copy box on Me holds the character's site page.
 L.dialogLinkLead = "%s's page on " .. L.siteName .. ". Press Ctrl+C, then paste it in your browser."
 L.dialogLinkCopied = "You copied %s's page. Paste it in your browser."
 
@@ -924,7 +659,7 @@ L.diagGuildTabFailed = "The guild button failed and is off until /reload: %s"
 -- buff or a class buff, and each need of the bosses as class presence. The Officer tab's roster hover
 -- and the master loot rows share the row words below.
 L.groupSubJoin = " · "
--- A row's hover: the best parse ("71st percentile on Lucifron"), the build, the bare slots, offline.
+-- A row's hover: the best parse ("71st percentile on Lucifron"), the bare slots, offline.
 L.groupBestParse = "Best parse: %s percentile on %s"
 L.groupBareSlots = "No enchant: %s"
 L.groupOffline = "Offline"
@@ -1074,13 +809,9 @@ L.diagSiteOld = "Site: last seen %s, %d days ago"
 L.diagSiteOldOne = "Site: last seen %s, 1 day ago"
 -- X.5: the inbox is read at login only, so an empty one says when (the client clock at login, in the
 -- chat's own format) and that /reload does not read it again.
-L.diagInboxEmpty = "Inbox: empty, as of your login at %s. Builds arrive when you log in, not on /reload."
-L.diagInboxEmptyNoLogin = "Inbox: empty. Builds arrive when you log in, not on /reload."
-L.diagInboxBuilds = "Inbox: %d builds waiting (%s) \194\183 %s"
-L.diagInboxBuildOne = "Inbox: 1 build waiting (%s) \194\183 %s"
-L.diagInboxNoBuilds = "Inbox: no builds waiting \194\183 %s"
-L.diagInboxBuildAlone = "Inbox: 1 build waiting (%s)"
-L.diagInboxBuildsAlone = "Inbox: %d builds waiting (%s)"
+L.diagInboxEmpty = "Inbox: empty, as of your login at %s. Messages arrive when you log in, not on /reload."
+L.diagInboxEmptyNoLogin = "Inbox: empty. Messages arrive when you log in, not on /reload."
+L.diagInboxHolds = "Inbox: %s"
 -- The messages by kind: "1 guild message", "2 guild messages"; "2 messages" only where kinds mix.
 L.diagInboxMessages = "%d messages"
 L.diagInboxMessageOne = "1 message"
@@ -1092,11 +823,6 @@ L.diagInboxKinds = {
 	loot_values = { "loot values message", "loot values messages" },
 	sim_result = { "sim result", "sim results" },
 }
--- The one chat line at login, when builds from the site wait (X.3; the rest is the Me tab's footer).
-L.siteLoginSelf = "this character"
-L.siteLoginBuild = "a build for %s is waiting: %s. /fs opens it."
-L.siteLoginBuilds = "%d builds for %s are waiting: %s. /fs opens them."
-
 -- X.5: every time the addon prints is in the chat's own clock (Compat.clockText): 24-hour "18:20", or
 -- 12-hour "6:20 pm" ("8 pm" on the hour) where the client's chat timestamps (or its locale) are
 -- 12-hour, the site's clock (apps/shared/formats.json).
@@ -1113,9 +839,6 @@ L.panelTabOpens = "Opens Gear."
 L.diagPanelState = "Window: %s"
 -- The chip's hover with nothing waiting and no tab to name.
 L.chipHintOpen = "Click: open Forever Sixty"
--- After a row's source when the item asks for a higher level: " · level 27".
-L.panelTalentAt = "Level %d: %s"
-L.panelSpendNow = "Spend %d now"
 -- The spec question (Context.specQuestion, spec section 6.2): asked wherever a spec is needed and the
 -- character's points do not name a tree (Talents.decideTree). "Are you Holy or Retribution?": the
 -- trees that hold points when two or more do, else every tree of the class. Shared by the tour's
@@ -1124,9 +847,7 @@ L.pathAsk = "Are you %s?"
 L.pathAskComma = ", "
 L.pathAskOr = " or "
 -- The points split beside the question ("2 Holy · 2 Retribution", Context.specSplit, joined by
--- exportTreeSeparator), and the talent the character would take next on a spec's build
--- (Follow.defaultNext), under the tour's tiles, on the panel's Pick rows and at the right of the
--- Builds dialog's own rows.
+-- exportTreeSeparator).
 L.pathSplit = "%d %s"
 
 -- The gear source filter (Sources.lua, design/specs/2026-11-13-addon-source-filter.md): the web BiS
@@ -1195,7 +916,7 @@ L.gearInBags = "in your bags"
 L.gearInBagsLead = "In your bags"
 L.gearNoEnchant = "No enchant"
 L.gearNoList = "No list for this band yet."
-L.gearNoSpec = "Pick your spec on the Builds tab to see your gear."
+L.gearNoSpec = "Spend your talent points to see your gear."
 L.gearNothingBeats = "Nothing on this list beats what you wear."
 L.gearUpgrades = "Upgrades"
 L.gearMoreUpgrades = "More upgrades"
@@ -1213,12 +934,10 @@ L.gearEnchantMissing = "1 enchant missing"
 L.gearEnchantsMissing = "%d enchants missing"
 L.gearShiftLink = "Shift-click an item to link it"
 -- A mark in the world names the tab it opens in one wording (design/specs/2026-11-13-addon-hub.md 2, 5):
--- "Alt-click: open Gear" on a marked paper-doll slot or bag item, "Click: open Builds" on the talent strip.
+-- "Alt-click: open Gear" on a marked paper-doll slot or bag item.
 L.markOpens = "%s: open %s"
 L.markAltClick = "Alt-click"
-L.markClick = "Click"
 L.markAltGear = string.format(L.markOpens, L.markAltClick, L.hubTabGear)
-L.markClickBuilds = string.format(L.markOpens, L.markClick, L.hubTabBuilds)
 L.gearEquipLine = "Equip %s %s"
 
 -- /fs drops (RaidDrops.lua): the raid nights the loot window recorded for the export's drops=.
@@ -1276,8 +995,6 @@ L.meBiggestGains = "Biggest gains"
 L.meGain = "+%.1f DPS"
 L.meSimAgain = "Sim again"
 L.meSimmed = "Simmed %s"
--- The Builds line on Right now (spec 4.1): "51 of 51 points on plan".
-L.mePointsOnPlan = "%d of %d points on plan"
 L.meSimQueued = "Queued"
 -- The first open's Set up (spec 4.1, board hub-me-setup.png): three steps in Right now's place.
 L.meSetUp = "Set up"
@@ -1293,13 +1010,11 @@ L.meNoCompanion = "No companion"
 -- client knows, the gear at its band, and one line for what the site and the companion add.
 L.meStanding = "Where you stand"
 L.meExperience = "Experience"
-L.meBuild = "Build"
-L.meNextPoint = "Next point"
+L.meSpec = "Spec"
 L.mePercent = "%d%%"
 L.meRested = "Rested %d%%"
 L.meAtLevel = "Level %d"
-L.meNow = "Now"
-L.meNoBuild = "No build followed"
+L.meSpecUnread = "No spec yet"
 L.meFirstPoint = "First talent"
 L.meNextList = "New gear list"
 L.meGear = "Gear"
@@ -1314,8 +1029,8 @@ L.meNoPackFoot = "No ratings pack"
 L.mePackOld = "Ratings %d days old"
 
 -- The hub's Guild tab (design/specs/2026-11-13-addon-hub.md 4.5 and 11): tonight's raid, your sign-up
--- and job, your prep, the guild's sign-ups, the next raids, the guild's standings, the build the
--- officers sent. The sign-up words are the web's (web/src/lib/guild/raid-copy.ts).
+-- and job, your prep, the guild's sign-ups, the next raids, the guild's standings. The sign-up words are
+-- the web's (web/src/lib/guild/raid-copy.ts).
 L.guildTonight = "Tonight"
 L.guildNextRaid = "Next raid"
 L.guildWhen = "%s, %s local"
@@ -1382,45 +1097,10 @@ L.guildNights = "%d raid nights in 90 days"
 L.guildRatingsOld = "Ratings %d days old"
 L.guildColumns = { rank = "#", name = "Raider", score = "Score", attendance = "Att." }
 L.guildPercent = "%d%%"
-L.guildOfficersSent = "Officers sent"
-L.guildFrom = "from %s"
-L.guildFromOn = "from %s, %s"
-L.guildYouFollow = "you follow it"
-L.guildFollow = "Follow"
 L.guildSignUp = "Sign up"
 L.guildChipLine = "%s %s · %s"
 
--- The Rotation tab (surfaces/RotationTab.lua, hub spec 4.4 and 11).
-L.rotPriority = "Priority"
-L.rotFor = "for %s"
-L.rotLevel = "Level %d"
--- The stepper's buttons: plain ASCII, the client's font draws the angle quotes as dots.
-L.rotPrevious = "<"
-L.rotNext = ">"
-L.rotAtLevel = "at level %d"
-L.rotPlayed = "How you played it"
-L.rotAllBosses = "%d bosses"
-L.rotNoFigures = "No rotation figures for these fights."
-L.rotBoss = "Boss"
-L.rotFollowed = "Followed"
-L.rotBiggestLoss = "Biggest loss"
-L.rotPercent = "%d%%"
-L.rotMore = "%d more bosses"
-L.rotLost = "Lost across the night"
-L.rotSeconds = "%d s"
-L.rotNone = "-"
-L.rotOnMe = "See parses and deaths"
-L.rotNoRaidLogged = "No raid logged yet."
-L.rotFiguresFollowed = "followed %d%% on %s"
-L.rotWeekdays = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
--- A boss's hover in How you played it.
-L.rotHoverFollowed = "Followed %d%% of the rotation"
-L.rotHoverParse = "Parse %d"
-L.rotHoverLoss = "Biggest loss: %s"
-L.rotHoverDied = "Died %d time"
-L.rotHoverDiedMany = "Died %d times"
-L.rotHoverMissed = "Pulled without: %s"
--- Stat weights (surfaces/StatWeights.lua, on the Gear and Rotation tabs): the source as the section's note,
+-- Stat weights (surfaces/StatWeights.lua, on the Gear tab): the source as the section's note,
 -- the columns, haste apart per 1%.
 L.weightsTitle = "Stat weights"
 L.weightsSim = "your sim"
@@ -1449,7 +1129,7 @@ L.weightsStatNames = {
 }
 
 -- The Officer tab (design/specs/2026-11-13-addon-hub.md 4.6, lane L7): the roster, Tonight's readiness,
--- Sign-ups, Push a build and the master loot session.
+-- Sign-ups and the master loot session.
 L.offRoster = "Roster"
 L.offShown = "%d of %d shown"
 L.offShownRange = "%d to %d of %d shown"
@@ -1506,19 +1186,7 @@ L.offClaims = { unclaimed = "Unclaimed on the site", pending = "Claim pending on
 	contested = "Claim contested on the site" }
 L.offRemind = "Remind %d in chat"
 L.offRemindLine = "%s, %s %s: %d raiders have not signed up yet."
-L.offSentToGuild = "Sent to guild"
 L.offReminded = "Reminder sent to guild chat"
--- Push a build.
-L.offPush = "Push a build"
-L.offSend = "Send to guild"
-L.offPushSent = "sent %s · %d follow it"
-L.offPushNotSent = "not sent yet"
-L.offPushConfirm = "Send %s to the guild? It reaches them as a build to choose, never applied."
-L.offPushYes = "Send"
-L.offCancel = "Cancel"
-L.offPushFailed = "Not sent: %s"
-L.offPushNoBuild = "Load a build on the Builds tab to send it."
-L.offPushNoCode = "this build could not be made into a code to send."
 -- Master loot.
 L.offLoot = "Master loot"
 L.offLootIdle = "Opens here when you loot as master looter."

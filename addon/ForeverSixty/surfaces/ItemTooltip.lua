@@ -27,7 +27,6 @@ local Compat = ns.Compat or require("Compat")
 local Theme = ns.Theme or require("Theme")
 local Prefs = ns.Prefs or require("Prefs")
 local Rules = ns.Rules or require("Rules")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Progress = ns.Progress or require("Progress")
 local Hands = ns.Hands or require("Hands")
@@ -544,7 +543,7 @@ function ItemTooltip.attributionText(specWord, tag)
 	if specWord == nil then
 		return L.addonName
 	end
-	local format = tag == "sim" and L.tooltipAttrSim or tag == "build" and L.tooltipAttrBuild or L.tooltipAttrEstimate
+	local format = tag == "sim" and L.tooltipAttrSim or L.tooltipAttrEstimate
 	return string.format(format, specWord)
 end
 
@@ -1746,7 +1745,7 @@ local function currentSpec(data)
 end
 
 --- Everything ItemTooltip.section reads from the client but the item: the data, the
---- spec and its weights, the class, level, faction, what is worn and the build. The
+--- spec and its weights, the class, level, faction and what is worn. The
 --- empty-slot hover reads this alone; the slot marks read it once for every slot.
 function ItemTooltip.baseContext(data)
 	local spec, classSlug = currentSpec(data)
@@ -1759,7 +1758,7 @@ function ItemTooltip.baseContext(data)
 		bisSpec = Context.bisSpec(data, spec),
 		classToken = classSlug ~= nil and classSlug:upper() or nil,
 		level = Compat.playerLevel(), faction = Compat.playerFaction(),
-		equipped = Gear.readEquipped(), build = Follow.build,
+		equipped = Gear.readEquipped(),
 		-- What the bags carry, read when needed: the pair verdict for a one-hander under a worn
 		-- two-hander (L3.7 item 11).
 		bags = Gear.bagLinks,

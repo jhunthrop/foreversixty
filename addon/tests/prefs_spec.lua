@@ -191,11 +191,11 @@ describe("Prefs, the v2 keys", function()
 		-- L3.4: an empty point is the centre of the screen; a drag saves CENTER and the offset. The tab the
 		-- player last had is a choice, not a placement: a reset keeps it.
 		assert.are.same({ point = "", x = 0, y = 0, tab = "", seen = {} }, Prefs.withDefaults(nil).hub)
-		_G.ForeverSixtyDB = { ui = { hub = { point = "CENTER", x = 40, y = -12, tab = "builds",
-			seen = { ["Bob|builds:spend"] = "13:1" } } } }
+		_G.ForeverSixtyDB = { ui = { hub = { point = "CENTER", x = 40, y = -12, tab = "gear",
+			seen = { ["Bob|gear:upgrade"] = "13:1" } } } }
 		Prefs.resetPositions()
 		-- The seen items are choices too: a reset keeps them.
-		assert.are.same({ point = "", x = 0, y = 0, tab = "builds", seen = { ["Bob|builds:spend"] = "13:1" } },
+		assert.are.same({ point = "", x = 0, y = 0, tab = "gear", seen = { ["Bob|gear:upgrade"] = "13:1" } },
 			_G.ForeverSixtyDB.ui.hub)
 	end)
 
@@ -228,5 +228,15 @@ describe("Prefs, the v2 keys", function()
 
 	it("drops the window's placement now the window is gone", function()
 		assert.is_nil(Prefs.withDefaults({ window = { x = 120 } }).window)
+	end)
+
+	it("talentMarks is not a pref", function()
+		-- The talent window marks went with the followed build: no default, and a value an older
+		-- version saved is dropped on the next read.
+		assert.is_nil(Prefs.DEFAULTS.talentMarks)
+		assert.is_nil(Prefs.withDefaults({ talentMarks = false }).talentMarks)
+		_G.ForeverSixtyDB = { ui = { talentMarks = false } }
+		assert.is_nil(Prefs.current().talentMarks)
+		assert.is_nil(_G.ForeverSixtyDB.ui.talentMarks)
 	end)
 end)

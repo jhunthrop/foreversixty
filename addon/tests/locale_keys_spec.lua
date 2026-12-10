@@ -1,17 +1,13 @@
 -- addon/tests/locale_keys_spec.lua
 -- Every Locale key is read by the addon (docs/superpowers/plans/2026-11-13-addon-hub.md L11): a surface that
 -- goes takes its strings with it. A key counts as read when an addon file names it (`L.key`, or the key quoted
--- for an `L[...]` lookup) or another Locale entry reads it; the two lookups that build a key from parts are
--- listed in DYNAMIC with their readers.
+-- for an `L[...]` lookup) or another Locale entry reads it; the one lookup that builds a key from parts is
+-- listed in DYNAMIC with its reader.
 local ROOT = "ForeverSixty/"
 
---- Keys built from parts: Follow.slotName ("slot" .. Follow.SLOTS) and SettingsPage.ratingsLine
---- ("settingsRatings" .. Score.ratingsState).
+--- Keys built from parts: SettingsPage.ratingsLine ("settingsRatings" .. Score.ratingsState).
 local function dynamicKeys()
 	local keys = {}
-	for _, slot in ipairs(require("Follow").SLOTS) do
-		keys["slot" .. slot:sub(1, 1):upper() .. slot:sub(2)] = true
-	end
 	for _, state in ipairs({ "Missing", "Current", "Newer", "Old", "Broken" }) do
 		keys["settingsRatings" .. state] = true
 	end

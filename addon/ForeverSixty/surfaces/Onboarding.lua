@@ -1,11 +1,11 @@
 -- addon/ForeverSixty/surfaces/Onboarding.lua
 -- The first open (design/specs/2026-11-13-addon-hub.md 4.1, board hub-me-setup.png): the first login of a
 -- new tour version opens the Forever Sixty window on Me with Set up in place of Right now. Three numbered
--- steps, each an icon, the step and its object, and a link to the tab that owns it: Pick your spec (the
--- specs, Builds), Hover an item you wear (the item, Gear, with the client's own tooltip of it drawn under
--- the steps, TourExample), Get the companion app (the gold foreversixty.gg/app). A step done is ticked and
--- muted. Never in combat or inside an instance: then it waits for combat to end or for the zone to change.
--- /fs tour brings it back. It replaces the 640 tour window and its explanatory pages.
+-- steps, each an icon, the step and its object, and a link to the tab that owns it: Spend your talent points
+-- (the specs; the talents decide the spec), Hover an item you wear (the item, Gear, with the client's own
+-- tooltip of it drawn under the steps, TourExample), Get the companion app (the gold foreversixty.gg/app). A
+-- step done is ticked and muted. Never in combat or inside an instance: then it waits for combat to end or
+-- for the zone to change. /fs tour brings it back. It replaces the 640 tour window and its explanatory pages.
 --
 -- When it is due: this tour version not seen on the account (ForeverSixtyDB.tourSeen), so a first install,
 -- a reinstall that wiped SavedVariables, and one that kept an older version's stamp all see it (owner,
@@ -135,7 +135,7 @@ function Onboarding.steps(input)
 	local picked = type(input.spec) == "string"
 	local example = input.example
 	local rows = {
-		{ done = picked, line = L.hubPickSpec, tab = "builds",
+		{ done = picked, line = L.hubPickSpec,
 			sub = picked and input.specName or specNames(input.specs),
 			icon = picked and input.specIcon or nil, crest = not picked and input.classToken or nil },
 		{ done = input.hovered == true, line = L.meStepHover, tab = input.gearOpen and "gear" or nil,
@@ -166,7 +166,7 @@ function Onboarding.inputs(data)
 		specName = spec ~= nil and Context.specName(spec) or nil,
 		specIcon = spec ~= nil and Theme.specIcon(data, spec) or nil,
 		classToken = Chip.classToken(),
-		specs = Chip.pathSpecs(data, classSlug, nil, Chip.level()),
+		specs = Chip.pathSpecs(data, classSlug),
 		example = TourExample.read(data),
 		gearOpen = Hub.reason("gear") == nil,
 		companion = MeTab.hasCompanion(),

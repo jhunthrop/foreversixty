@@ -1,6 +1,6 @@
 -- addon/tools/render/scenarios/velisandre.lua
 -- The boards' one evening (design/mocks/addon/dark-ledger): Velisandre, a level 60 Night Elf Hunter and an
--- officer of Thornwake Company, on Beast Mastery's raid build. Molten Core was Tuesday 15 December; Onyxia's
+-- officer of Thornwake Company, with Beast Mastery's raid talents. Molten Core was Tuesday 15 December; Onyxia's
 -- Lair is Wednesday 16 December at 20:00, 3 h 12 min from now. Every scenario builds its client from here,
 -- in the message shapes the companion writes (the specs' own) and with real item ids from the data build.
 local V = {}
@@ -212,19 +212,23 @@ function V.setup(extra)
 	}
 end
 
---- The client's talent window holding the first `spent` points of `build` (all of them when nil), in
---- the mock's GetTalentInfo shape, from Data.lua's tree for the build's class.
-local function talentWindow(data, build, spent)
+--- The spec whose points Velisandre spends, and the guide's order they come from.
+V.SPEC = "hunter-beast-mastery"
+V.CLASS = "hunter"
+
+--- The client's talent window holding the first `spent` points of `order` (Data.lua's { tab, tier,
+--- column } points; all of them when nil), in the mock's GetTalentInfo shape, from `classSlug`'s tree.
+local function talentWindow(data, classSlug, order, spent)
 	local ranks = {}
-	for index, point in ipairs(build.order or {}) do
+	for index, point in ipairs(order) do
 		if spent ~= nil and index > spent then
 			break
 		end
-		local key = point.tab .. ":" .. point.tier .. ":" .. point.column
+		local key = point[1] .. ":" .. point[2] .. ":" .. point[3]
 		ranks[key] = (ranks[key] or 0) + 1
 	end
 	local window = {}
-	for tab, tree in ipairs(data.classes[build.classSlug].tabs) do
+	for tab, tree in ipairs(data.classes[classSlug].tabs) do
 		local talents = {}
 		for index, talent in ipairs(tree.talents) do
 			talents[index] = { name = talent.name, tier = talent.tier, column = talent.column, maxRank = talent.maxRank,
@@ -235,18 +239,23 @@ local function talentWindow(data, build, spent)
 	return window
 end
 
---- Velisandre's answer to the spec question: the Beast Mastery raid build, as the Builds tab sets it,
---- with `spent` of its points in the talent window (every point when nil). Answers the build.
+--- Velisandre's own talents: the first `spent` points of the Beast Mastery raid guide (every point when
+--- nil) in the client's talent window, so the addon reads her spec from them (Context.currentSpec).
+--- The name is the boards' history; the addon follows no build. Answers the spec, or nil without its guide.
 function V.followBeastMastery(ns, state, spent)
-	local build = ns.Chip.choosePath("hunter-beast-mastery", "raid")
-	if build ~= nil and state ~= nil then
-		state.talents = talentWindow(ns.Options.data, build, spent)
+	local data = ns.Options.data
+	local guide = type(data) == "table" and type(data.defaultBuilds) == "table" and data.defaultBuilds[V.SPEC]
+		or nil
+	local order = guide ~= nil and guide.raid ~= nil and guide.raid.order or nil
+	if order == nil or state == nil then
+		return nil
 	end
-	return build
+	state.talents = talentWindow(data, V.CLASS, order, spent)
+	return V.SPEC
 end
 
---- The window's frame once open on `tab`. With `state`, Velisandre follows the raid build first
---- (V.followBeastMastery, every point spent); without, nothing is followed.
+--- The window's frame once open on `tab`. With `state`, Velisandre's talents hold the raid guide's points
+--- first (V.followBeastMastery, every point spent); without, she has spent none.
 function V.openHub(ns, state, tab, options)
 	if state ~= nil then
 		V.followBeastMastery(ns, state)

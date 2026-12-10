@@ -54,18 +54,16 @@ describe("Style", function()
 		assert.is_nil(Style.detect(data(true), SPEC, ranks(0, 20, 31), 59))
 	end)
 
-	it("never infers, follows or keeps a style that is switched off", function()
+	it("never infers or keeps a style that is switched off", function()
 		local off = data(false)
 		assert.is_nil(Style.detect(off, SPEC, ranks(0, 20, 31), 60))
 		assert.are.same({ style = "melee", source = "default" },
-			Style.resolve(off, SPEC, { followed = "weave", saved = "weave", ranks = ranks(0, 20, 31), level = 60 }))
+			Style.resolve(off, SPEC, { saved = "weave", ranks = ranks(0, 20, 31), level = 60 }))
 	end)
 
-	it("resolves followed, then saved, then inferred, then the default", function()
+	it("resolves saved, then inferred, then the default", function()
 		local on = data(true)
 		local weaver = ranks(0, 20, 31)
-		assert.are.same({ style = "melee", source = "followed" },
-			Style.resolve(on, SPEC, { followed = "melee", saved = "weave", ranks = weaver, level = 60 }))
 		assert.are.same({ style = "melee", source = "saved" },
 			Style.resolve(on, SPEC, { saved = "melee", ranks = weaver, level = 60 }))
 		assert.are.same({ style = "weave", source = "inferred" },

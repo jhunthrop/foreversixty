@@ -164,7 +164,7 @@ local function fieldText(value)
 	return tostring(value)
 end
 
---- "1|hello|20|warrior-arms|14|Arms leveling|2026-11-04" from a kind and its fields in wire
+--- "1|hello|60|warrior-arms|14|2026-11-04" from a kind and its fields in wire
 --- order. Each field is percent-encoded ("|" as %7C, newline as %0A, "%" as %25). Nil and a
 --- reason for an unknown kind, a missing field, a field carrying a carriage return or a NUL
 --- (which decode refuses), or a payload over the client's 255 bytes: a message is never split.

@@ -14,7 +14,6 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
-local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Progress = ns.Progress or require("Progress")
 local Hub = ns.Hub or require("Hub")
@@ -146,58 +145,6 @@ function PanelTab.targets(ctx, sectionOf, bagOf)
 		rows[index] = found[index]
 	end
 	return rows, waiting
-end
-
---- The plan's points the character's level allows (fix round 3, item 1): one a level from 10
---- (level - 9, Progress.unspentPoints' rule), never more than the plan holds; the plan's
---- whole length where the level is not known.
-function PanelTab.pointsAllowed(build, level)
-	return Progress.pointsAllowed(build, level)
-end
-
---- The off-plan talents, one line each (fix round 3, item 1), from what the talent marks
---- compute: each node holding a point the plan never put there (Progress.offPlanCells,
---- "Improved Wrath · Balance · Rank 2/5"), then each planned node holding more than the plan
---- asks (Progress.cells, "... · Rank 4/5 (plan 3)"); by tree, then tier and column. Together
---- they account for Progress.build's offPlan. nil with none, or no data for the class.
-function PanelTab.offPlanTalents(build, ranks, data)
-	if build == nil then
-		return nil
-	end
-	local found = {}
-	for _, cell in ipairs(Progress.offPlanCells(build, ranks, data)) do
-		found[#found + 1] = { tab = cell.tab, tier = cell.tier, column = cell.column, have = cell.have }
-	end
-	for _, cell in ipairs(Progress.cells(build, ranks, data)) do
-		if cell.have > cell.want then
-			found[#found + 1] = { tab = cell.tab, tier = cell.tier, column = cell.column, have = cell.have,
-				want = cell.want }
-		end
-	end
-	table.sort(found, function(left, right)
-		if left.tab ~= right.tab then
-			return left.tab < right.tab
-		end
-		if left.tier ~= right.tier then
-			return left.tier < right.tier
-		end
-		return left.column < right.column
-	end)
-	local lines = {}
-	for _, cell in ipairs(found) do
-		local talent = Talents.cellOf(data, build.classSlug, cell.tab, cell.tier, cell.column)
-		local tree = Talents.tabName(data, build.classSlug, cell.tab)
-		if talent ~= nil and tree ~= nil then
-			local most = tonumber(talent.maxRank) or cell.have
-			if cell.want ~= nil then
-				lines[#lines + 1] = string.format(L.panelOverPlanTalent, talent.name, tree, cell.have - cell.want,
-					cell.have, most, cell.want)
-			else
-				lines[#lines + 1] = string.format(L.panelOffPlanTalent, talent.name, tree, cell.have, cell.have, most)
-			end
-		end
-	end
-	return #lines > 0 and lines or nil
 end
 
 --- The client's character pane, or nil on a client without one.

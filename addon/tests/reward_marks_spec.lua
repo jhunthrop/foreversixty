@@ -142,7 +142,7 @@ local function hooksecurefunc(target, method, hook)
 end
 
 describe("RewardMarks", function()
-	local RewardMarks, ItemTooltip, Prefs, Follow
+	local RewardMarks, ItemTooltip, Prefs
 	local state
 
 	--- `worn` is { [slot] = link }; `extra` more client globals.
@@ -193,12 +193,10 @@ describe("RewardMarks", function()
 		helper.load("Gear")
 		helper.load("Talents")
 		Prefs = helper.load("Prefs")
-		Follow = helper.load("Follow")
 		helper.load("Progress")
 		ItemTooltip = helper.load("ItemTooltip")
 		helper.load("Chip")
 		RewardMarks = helper.load("RewardMarks")
-		Follow.build = nil
 		ItemTooltip.data = DATA
 		RewardMarks.data = DATA
 		return RewardMarks

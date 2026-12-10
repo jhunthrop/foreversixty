@@ -98,22 +98,17 @@ local function loadAddon(state)
 	end
 	helper.load("Talents")
 	helper.load("Gear")
-	helper.load("Follow")
 	helper.load("Chip").data = DATA
 	helper.load("ItemTooltip")
-	helper.load("BuildsPane")
-	local modules = {
-		BuildDialog = helper.load("BuildDialog"),
-	}
+	local modules = {}
 	helper.load("MeTab")
-	package.loaded.MeFrame = nil
-	modules.MeFrame = require("MeFrame")
+	-- Me through the helper: the window is a fresh one, every tab after it lands in that same window.
+	modules.MeFrame = helper.load("MeFrame")
 	modules.Onboarding = helper.load("Onboarding")
 	helper.load("Minimap")
 	modules.Settings = helper.load("Settings")
 	modules.Settings.data = DATA
 	modules.Chip = require("Chip")
-	modules.BuildDialog.data = DATA
 	mock.enterWorld(state)
 	return modules
 end
@@ -207,29 +202,6 @@ describe("every visible button draws its label", function()
 		require("Hub").close()
 	end)
 
-	it("labels every button on the Forever Sixty window's Builds tab", function()
-		local BuildDialog = modules.BuildDialog
-		assert.is_true(BuildDialog.open("paste"))
-		mock.runTimers(state)
-		mock.renderFrame(state)
-		assert.are.same({}, blankLabels(state), "paste")
-		BuildDialog.focusBox("copy")
-		mock.renderFrame(state)
-		assert.are.same({}, blankLabels(state), "copy")
-		BuildDialog.focusBox("paste")
-		assert.are.same({}, blankLabels(state), "paste again")
-		-- A row followed in place redraws every Follow; a code previewing shows Use this build.
-		local row = BuildDialog.paste.builds.rows[2]
-		BuildDialog.followOwn(row.entry)
-		mock.renderFrame(state)
-		assert.are.same({}, blankLabels(state), "after Follow")
-		local box = BuildDialog.paste.box
-		box:SetText("FSB1:" .. DATA.build .. ":warrior:111:")
-		box:GetScript("OnTextChanged")(box, true)
-		mock.renderFrame(state)
-		assert.are.same({}, blankLabels(state), "preview")
-	end)
-
 	it("labels Sim again and every link on the window's Me tab, drawn twice", function()
 		_G.ForeverSixtyInbox = { format = 2, generated_at = "2026-12-09T09:00:00Z", messages = {
 			{ type = "sim_result", dps = 412.6, error = 3.1, generated_at = "2026-12-08T20:00:00Z",
@@ -295,27 +267,6 @@ describe("every visible button draws its label", function()
 		require("GearTabView").draw()
 		assert.are.same({}, blankLabels(state), "the Gear tab")
 		assert.is_true(require("GearTabView").view.sources.default:IsVisible())
-	end)
-
-	it("labels the Rotation tab's stepper at every stop", function()
-		DATA.rotations = { ["warrior-arms"] = {
-			{ level = 10, lines = { { spellId = 772, name = "Rend", condition = "when Rend is off the target" } } },
-			{ level = 20, lines = { { spellId = 772, name = "Rend", condition = "when Rend is off the target" },
-				{ spellId = 12294, name = "Mortal Strike", condition = "on cooldown" } } },
-		} }
-		local Hub = require("Hub")
-		Hub.data = DATA
-		package.loaded.RotationTab = nil
-		local RotationTab = require("RotationTab")
-		RotationTab.data = DATA
-		assert.are.equal("rotation", Hub.open("rotation"))
-		mock.renderFrame(state)
-		assert.are.same({}, blankLabels(state), "level 13")
-		local previous = RotationTab.view.stepper.previous
-		previous:GetScript("OnClick")(previous)
-		mock.renderFrame(state)
-		assert.are.same({}, blankLabels(state), "level 10")
-		DATA.rotations = nil
 	end)
 
 	it("labels the Settings page's toggles and Reset, drawn twice and through Reset's wait", function()
