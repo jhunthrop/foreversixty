@@ -49,10 +49,10 @@ describe('support levels', () => {
     expect(supportBadgeSrc(2, 24)).toMatch(/\/boost-2-tiny-48\.webp$/);
     expect(supportBadgeSrc(1, 32)).toMatch(/\/boost-1-small-64\.webp$/);
     expect(supportBadgeSrc(3, 40)).toMatch(/\/boost-3-small-80\.webp$/);
-    expect(supportBadgeSrc(3, 48)).toMatch(/\/boost-3-96\.webp$/);
-    expect(supportBadgeSrc(2, 56)).toMatch(/\/boost-2-128\.webp$/);
-    expect(supportBadgeSrc(2, 72)).toMatch(/\/boost-2-256\.webp$/);
-    expect(supportBadgeSrc(3, 128)).toMatch(/\/boost-3-256\.webp$/);
+    expect(supportBadgeSrc(3, 48)).toMatch(/\/boost-3-large-96\.webp$/);
+    expect(supportBadgeSrc(2, 56)).toMatch(/\/boost-2-large-128\.webp$/);
+    expect(supportBadgeSrc(2, 72)).toMatch(/\/boost-2-large-256\.webp$/);
+    expect(supportBadgeSrc(3, 128)).toMatch(/\/boost-3-large-256\.webp$/);
   });
 
   it('only ever names a seal file that ships', () => {
@@ -62,6 +62,8 @@ describe('support levels', () => {
         const src = supportBadgeSrc(level, size);
         expect(src).not.toBeNull();
         expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src ?? '').toBe(true);
+        // The retired teal medallions lived at boost-<n>-<px>.webp: no seal may reuse those URLs.
+        expect(src).toMatch(/\/boost-\d-(tiny|small|large)-\d+\.webp$/);
       }
     }
   });

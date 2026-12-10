@@ -45,11 +45,14 @@ export function levelNumeral(level: number): string {
 }
 
 /** The gilded oxblood boost seals (design/assets/brand/boost-v2, book spec 3.6), copied to
- *  web/public/art/boost: each set's largest CSS size, its file infix and its files on disk in px. */
+ *  web/public/art/boost: each set's largest CSS size, its file infix and its files on disk in px.
+ *  Every set carries an infix: /art is not content hashed, and the retired teal medallions
+ *  (design/assets/brand/boost) were served as boost-<n>-<px>.webp, so a cache still holding those
+ *  names would draw the old art under the new seals' URLs. */
 const SEAL_SETS = [
   { maxSize: 24, infix: 'tiny-', files: [32, 40, 48] },
   { maxSize: 47, infix: 'small-', files: [32, 40, 48, 64, 80] },
-  { maxSize: Number.POSITIVE_INFINITY, infix: '', files: [96, 128, 256] },
+  { maxSize: Number.POSITIVE_INFINITY, infix: 'large-', files: [96, 128, 256] },
 ] as const;
 
 /** The sizes a boost seal is drawn at. None is ever below 24 CSS px; a smaller spot uses "II". */

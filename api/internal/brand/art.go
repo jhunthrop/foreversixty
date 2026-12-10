@@ -56,9 +56,9 @@ var ArtSources = map[string]string{
 	caveFile:      "web/public/art/cave-1600.webp",
 	leatherFile:   "web/public/art/book/leather.webp",
 	tearFile:      "web/public/art/book/tear-h.svg",
-	boostFiles[0]: "web/public/art/boost/boost-1-128.webp",
-	boostFiles[1]: "web/public/art/boost/boost-2-128.webp",
-	boostFiles[2]: "web/public/art/boost/boost-3-128.webp",
+	boostFiles[0]: "web/public/art/boost/boost-1-large-128.webp",
+	boostFiles[1]: "web/public/art/boost/boost-2-large-128.webp",
+	boostFiles[2]: "web/public/art/boost/boost-3-large-128.webp",
 }
 
 //go:embed art

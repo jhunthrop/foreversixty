@@ -495,4 +495,4 @@ sheet-assets:
 	cp web/public/art/ground.webp web/public/art/band-1200.webp web/public/art/og-art.jpg web/public/art/seal-flat-small.svg web/public/art/cave-1600.webp $(BRAND_ART_DIR)/
 	cp web/public/art/book/seal-400.png $(BRAND_ART_DIR)/seal-book-400.png
 	cp web/public/art/book/leather.webp web/public/art/book/tear-h.svg $(BRAND_ART_DIR)/
-	cp web/public/art/boost/boost-[123]-128.webp $(BRAND_ART_DIR)/
+	for n in 1 2 3; do cp web/public/art/boost/boost-$$n-large-128.webp $(BRAND_ART_DIR)/boost-$$n-128.webp; done

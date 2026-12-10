@@ -21,7 +21,7 @@ describe('GuildCard', () => {
   it('wears its level badge from I to III, none at 0', () => {
     expect(card(0)).not.toContain('guild-card-badge');
     for (const level of [1, 2, 3]) {
-      expect(card(level)).toContain(`/art/boost/boost-${level}-128.webp`);
+      expect(card(level)).toContain(`/art/boost/boost-${level}-large-128.webp`);
       expect(card(level)).toContain(`alt="Level ${['', 'I', 'II', 'III'][level]}"`);
     }
   });

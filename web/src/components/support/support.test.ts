@@ -48,7 +48,7 @@ const byTestid = (d: Document, id: string): Element | null => d.querySelector(`[
 describe('SupportSeal', () => {
   it('draws the level seal, named "Level II", and nothing at level 0', () => {
     const d = doc(render(SupportSeal, { props: { level: 2, size: 56 } }).body);
-    expect(d.querySelector('img')?.getAttribute('src')).toBe('/art/boost/boost-2-128.webp');
+    expect(d.querySelector('img')?.getAttribute('src')).toBe('/art/boost/boost-2-large-128.webp');
     expect(d.querySelector('img')?.getAttribute('alt')).toBe('Level II');
     expect(render(SupportSeal, { props: { level: 0 } }).body).not.toContain('<img');
   });
