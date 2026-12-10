@@ -99,6 +99,7 @@ function block(view: GuildRaidView): GuildRaidAssignments {
       raid_zone: view.zone_name,
       slots,
       raid_warning: warning,
+      written: true,
     };
   });
   return { encounters, not_in_client: [], candidates, posted_at: null };

@@ -77,7 +77,14 @@ function block(view: GuildRaidView, picks: Picks): GuildRaidAssignments {
     .map((s) => `${WARNING[s.key]}: ${s.names.map((n) => n.name).join(', ')}`);
   return {
     encounters: [
-      { encounter_id: 1084, name: 'Onyxia', raid_zone: "Onyxia's Lair", slots, raid_warning: raidWarning },
+      {
+        encounter_id: 1084,
+        name: 'Onyxia',
+        raid_zone: "Onyxia's Lair",
+        slots,
+        raid_warning: raidWarning,
+        written: true,
+      },
     ],
     not_in_client: [],
     candidates,
