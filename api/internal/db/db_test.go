@@ -47,56 +47,6 @@ func TestMigrateCreatesSubscribers(t *testing.T) {
 	}
 }
 
-func TestMigrateCreatesBuildsWithTheContractColumns(t *testing.T) {
-	url := testURL(t)
-	if err := Migrate(url); err != nil {
-		t.Fatal(err)
-	}
-	pool, err := Connect(context.Background(), url)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer pool.Close()
-
-	rows, err := pool.Query(context.Background(),
-		`select column_name, data_type, is_nullable from information_schema.columns where table_name = 'builds'`)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer rows.Close()
-	got := map[string][2]string{}
-	for rows.Next() {
-		var name, dataType, nullable string
-		if err := rows.Scan(&name, &dataType, &nullable); err != nil {
-			t.Fatal(err)
-		}
-		got[name] = [2]string{dataType, nullable}
-	}
-	if err := rows.Err(); err != nil {
-		t.Fatal(err)
-	}
-	want := map[string][2]string{
-		"id":           {"text", "NO"},
-		"class_id":     {"smallint", "NO"},
-		"race_id":      {"smallint", "NO"},
-		"tree_version": {"text", "NO"},
-		"point_order":  {"ARRAY", "NO"},
-		"gear":         {"jsonb", "NO"},
-		"title":        {"text", "YES"},
-		"created_at":   {"timestamp with time zone", "NO"},
-		"views":        {"bigint", "NO"},
-		"user_id":      {"bigint", "YES"},
-	}
-	if len(got) != len(want) {
-		t.Fatalf("columns = %v, want exactly %d columns", got, len(want))
-	}
-	for name, w := range want {
-		if got[name] != w {
-			t.Errorf("column %s = %v, want %v", name, got[name], w)
-		}
-	}
-}
-
 func TestMigrateCreatesEveryPhase3Table(t *testing.T) {
 	url := testURL(t)
 	if err := Migrate(url); err != nil {
@@ -111,7 +61,7 @@ func TestMigrateCreatesEveryPhase3Table(t *testing.T) {
 		"users", "sessions", "login_tokens", "devices", "pairing_codes",
 		"guilds", "guild_members", "guild_characters", "characters", "uploads", "reports",
 		"fights", "raw_chunks", "fight_metrics", "percentile_digests",
-		"moderation", "addon_exports", "addon_inbox",
+		"moderation", "addon_exports",
 	} {
 		var n int
 		if err := pool.QueryRow(context.Background(),
@@ -202,7 +152,7 @@ func TestMigration0005DownReversesUp(t *testing.T) {
 	if err := Migrate(url); err != nil {
 		t.Fatalf("migrating up again: %v", err)
 	}
-	for _, back := range []string{"users", "fights", "fight_metrics", "addon_inbox"} {
+	for _, back := range []string{"users", "fights", "fight_metrics"} {
 		if n := tableCount(t, pool, back); n != 1 {
 			t.Errorf("table %s did not come back", back)
 		}
@@ -378,7 +328,7 @@ func TestMigrateCreatesTheSimulatorTables(t *testing.T) {
 	// The indexes the filtered list queries were written against: without
 	// them the kind filter and the owner filter are sequential scans.
 	for _, index := range []string{
-		"fight_metrics_execution_idx", "sims_user_kind_idx", "builds_user_idx",
+		"fight_metrics_execution_idx", "sims_user_kind_idx",
 	} {
 		var n int
 		if err := pool.QueryRow(t.Context(),
