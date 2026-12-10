@@ -29,7 +29,7 @@ local function chipShot(name, label, setup, prepare, spent)
 			if ns.Hub.frame ~= nil then
 				ns.Hub.frame:Hide()
 			end
-			V.followBeastMastery(ns, state, spent)
+			V.spendBeastMastery(ns, state, spent)
 			if prepare ~= nil then
 				prepare(ns, state, Boot)
 			end

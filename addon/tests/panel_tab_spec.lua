@@ -17,14 +17,8 @@ local DATA = {
 		{ name = "Protection", talents = {} },
 	} } },
 	weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } },
-	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5,
-		[20] = { reference = "attack_power", dps = 0.1, weaponDps = 0.5 },
-		[60] = { reference = "attack_power", dps = 0.1, weaponDps = 0.5 } } },
+	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5 } },
 	bis = { ["warrior-arms"] = {
-		[20] = { alliance = {
-			chest = "300|D|Wailing Caverns: Mutanus the Devourer|0.33",
-			legs = "400|V|Bernard Brubaker",
-		} },
 		[60] = { alliance = {
 			chest = "300|D|Wailing Caverns: Mutanus the Devourer|0.33",
 			legs = "400|V|Bernard Brubaker",
@@ -112,7 +106,7 @@ describe("PanelTab", function()
 			realm = "Ashbringer",
 			region = 1,
 			playerName = "Bob",
-			level = options.level or 21,
+			level = options.level or 60,
 			equipped = equipped,
 			itemStats = itemStats,
 			talents = {
@@ -229,7 +223,7 @@ describe("PanelTab", function()
 			assert.are.equal("legs", rows[1].slot)
 			assert.are.equal(3.2, rows[1].gain)
 			assert.are.equal("chest", rows[2].slot)
-			assert.are.equal(ItemTooltip.sourceLine(require("Gear").pick("warrior-arms", 20, "alliance", "chest", DATA)),
+			assert.are.equal(ItemTooltip.sourceLine(require("Gear").pick("warrior-arms", 60, "alliance", "chest", DATA)),
 				rows[2].source)
 		end)
 

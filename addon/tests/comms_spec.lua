@@ -244,70 +244,71 @@ describe("Comms, the FS1 protocol", function()
 		local DATA = {
 			classes = { hunter = { tabs = { { name = "Beast Mastery" }, { name = "Marksmanship" }, { name = "Survival" } } } },
 			weights = { ["hunter-marksmanship"] = { agility = 1 } },
-			dpsPerPoint = { ["hunter-marksmanship"] = { reference = "ranged_attack_power", dps = 0.07, weaponDps = 1.1,
-				[20] = { reference = "ranged_attack_power", dps = 0.1, weaponDps = 1 } } },
+			dpsPerPoint = { ["hunter-marksmanship"] = { reference = "ranged_attack_power", dps = 0.1, weaponDps = 1 } },
 		}
 		local WORN = { ranged = { itemId = 9002, link = "item:9002", stats = { weapon_dps = 4 } } }
 
 		-- L5.1 fix round 3: the gap follows the tooltip's targets (Progress.slotTargets), scored as the
-		-- tooltip's Next line scores them. Fix round 4: every target is the band's pick.
-		--- DATA with the band's ranged pick, a bow priced from Data.bisDps at `bowDps` weapon DPS.
+		-- tooltip's Next line scores them. Fix round 4: every target is the level 60 list's pick.
+		--- DATA with the list's ranged pick, a bow priced from Data.bisDps at `bowDps` weapon DPS.
 		local function withPick(bowDps)
 			local data = {}
 			for key, value in pairs(DATA) do
 				data[key] = value
 			end
-			data.bis = { ["hunter-marksmanship"] = { [20] = { alliance = { ranged = "9001|V|Wenna Silkbeard" } } } }
+			data.bis = { ["hunter-marksmanship"] = { [60] = { alliance = { ranged = "9001|V|Wenna Silkbeard" } } } }
 			data.bisDps = { [9001] = bowDps }
 			return data
 		end
-		it("counts the band pick's weapon DPS at the band's weapon term, rounded as the chip shows it", function()
+		it("counts the pick's weapon DPS at the spec's weapon term, rounded as the chip shows it", function()
 			-- 3.5 DPS behind (7.5 - 4 weapon DPS at 1 DPS each), shown 3.5, sent as 4.
-			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26,
+			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 60,
 				"alliance") })
-			-- With no band pick there is nothing to measure.
-			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 26, "alliance"))
+			-- With no pick there is nothing to measure.
+			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 60, "alliance"))
+		end)
+
+		it("carries no gap below level 60, where there are no picks to measure against", function()
+			for _, level in ipairs({ 10, 26, 59 }) do
+				assert.is_nil(Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, level, "alliance"), level)
+			end
 		end)
 
 		it("measures in the talents' spec, and is nil with nothing to score", function()
 			-- No points: nothing to name (Talents.decideTree), so the hello carries no spec.
 			assert.is_nil(Comms.ownSpec(DATA, "hunter", {}))
 			assert.are.equal("hunter-beast-mastery", Comms.ownSpec(DATA, "hunter", { [1] = { ["1:1"] = 2 } }))
-			assert.is_nil(Comms.gearGap(DATA, "hunter-beast-mastery", WORN, 26))
-			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 26))
+			assert.is_nil(Comms.gearGap(DATA, "hunter-beast-mastery", WORN, 60))
+			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 60))
 		end)
 
-		it("measures against the band's picks, as the tooltip does", function()
-			-- The band's Ranger Bow at 7.5 over the worn 4: +3.5 DPS, sent as 4.
-			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26,
+		it("measures against the list's picks, as the tooltip does", function()
+			-- The list's Ranger Bow at 7.5 over the worn 4: +3.5 DPS, sent as 4.
+			assert.are.same({ 4, "dps" }, { Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 60,
 				"alliance") })
-			-- A better band pick, a bigger gap: 20 over the worn 4.
-			assert.are.same({ 16, "dps" }, { Comms.gearGap(withPick(20), "hunter-marksmanship", WORN, 26,
+			-- A better pick, a bigger gap: 20 over the worn 4.
+			assert.are.same({ 16, "dps" }, { Comms.gearGap(withPick(20), "hunter-marksmanship", WORN, 60,
 				"alliance") })
-			-- No faction: no band pick to measure against.
-			assert.is_nil(Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 26))
+			-- No faction: no pick to measure against.
+			assert.is_nil(Comms.gearGap(withPick(7.5), "hunter-marksmanship", WORN, 60))
 		end)
 
 		it("sends a gain between 0 and 0.5 as 1, and a gain that shows as nothing as 0", function()
-			assert.are.same({ 1, "dps" }, { Comms.gearGap(withPick(4.3), "hunter-marksmanship", WORN, 26,
+			assert.are.same({ 1, "dps" }, { Comms.gearGap(withPick(4.3), "hunter-marksmanship", WORN, 60,
 				"alliance") })
-			assert.are.same({ 0, "dps" }, { Comms.gearGap(withPick(4.04), "hunter-marksmanship", WORN, 26,
+			assert.are.same({ 0, "dps" }, { Comms.gearGap(withPick(4.04), "hunter-marksmanship", WORN, 60,
 				"alliance") })
-			assert.are.same({ 0, "dps" }, { Comms.gearGap(withPick(3), "hunter-marksmanship", WORN, 26,
+			assert.are.same({ 0, "dps" }, { Comms.gearGap(withPick(3), "hunter-marksmanship", WORN, 60,
 				"alliance") })
 		end)
 
-		-- L3.7 items 8 and 9: the unit is the band's. A leveler whose spec has only the spec-level
-		-- figure (no band to read) has none, so a guildmate's gap reads in points.
 		-- L3.7 item 45 (ruling, no protocol bump): the receiver infers the unit from the sender's spec
 		-- role in the data's spec table: a healer spec reads "HPS" (round B fix 1), every other spec "DPS" at any level;
 		-- a spec the data has no row for, or none, reads "pts". The hello keeps sending the integer.
 		it("reads a guildmate's gap in HPS for a healer spec, DPS for any other the data knows", function()
-			local banded = { dpsPerPoint = DATA.dpsPerPoint }
-			assert.are.equal("dps", Comms.gapUnit(banded, "hunter-marksmanship", 26))
-			assert.are.equal("dps", Comms.gapUnit(banded, "hunter-marksmanship", 60))
-			local specLevelOnly = { dpsPerPoint = { ["hunter-marksmanship"] = { dps = 0.07, weaponDps = 1.1 } } }
-			assert.are.equal("dps", Comms.gapUnit(specLevelOnly, "hunter-marksmanship", 26))
+			local priced = { dpsPerPoint = DATA.dpsPerPoint }
+			assert.are.equal("dps", Comms.gapUnit(priced, "hunter-marksmanship", 26))
+			assert.are.equal("dps", Comms.gapUnit(priced, "hunter-marksmanship", 60))
 			local roles = { dpsPerPoint = {
 				["priest-holy"] = { dps = 0.28, healing = true },
 				["warrior-protection"] = { dps = 0.1, healing = false },
@@ -316,7 +317,7 @@ describe("Comms, the FS1 protocol", function()
 			assert.are.equal("hps", Comms.gapUnit(roles, "priest-holy", 20))
 			assert.are.equal("dps", Comms.gapUnit(roles, "warrior-protection", 20))
 			assert.are.equal("pts", Comms.gapUnit(roles, "mage-fire", 60))
-			assert.are.equal("pts", Comms.gapUnit(banded, "-", 26))
+			assert.are.equal("pts", Comms.gapUnit(priced, "-", 26))
 			assert.are.equal("pts", Comms.gapUnit(nil, "priest-holy", 60))
 		end)
 
@@ -329,22 +330,21 @@ describe("Comms, the FS1 protocol", function()
 			local data = { weights = {}, dpsPerPoint = {}, bis = {}, bisDps = { [9001] = 7.5 } }
 			for _, slug in ipairs(slugs) do
 				data.weights[slug] = { spell_power = 1 }
-				data.dpsPerPoint[slug] = { reference = "spell_power", dps = 0.28, weaponDps = 1.1, healing = true,
-					[20] = { reference = "spell_power", dps = 0.3, weaponDps = 1 } }
-				data.bis[slug] = { [20] = { alliance = { main_hand = "9001|V|Wenna Silkbeard" } } }
+				data.dpsPerPoint[slug] = { reference = "spell_power", dps = 0.3, weaponDps = 1, healing = true }
+				data.bis[slug] = { [60] = { alliance = { main_hand = "9001|V|Wenna Silkbeard" } } }
 			end
 			for _, slug in ipairs(slugs) do
-				local gap, unit = Comms.gearGap(data, slug, { main_hand = WORN.ranged }, 26, "alliance")
+				local gap, unit = Comms.gearGap(data, slug, { main_hand = WORN.ranged }, 60, "alliance")
 				assert.are.equal(4, gap, slug)
 				assert.are.equal("hps", unit, slug)
-				assert.are.equal(unit, Comms.gapUnit(data, slug, 26), slug)
+				assert.are.equal(unit, Comms.gapUnit(data, slug, 60), slug)
 			end
 		end)
 
 		it("is nil when no pick could be scored (the client has none cached, the data prices none)", function()
 			local data = withPick(7.5)
 			data.bisDps = {}
-			assert.is_nil(Comms.gearGap(data, "hunter-marksmanship", WORN, 26, "alliance"))
+			assert.is_nil(Comms.gearGap(data, "hunter-marksmanship", WORN, 60, "alliance"))
 		end)
 	end)
 

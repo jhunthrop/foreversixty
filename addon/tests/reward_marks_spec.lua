@@ -17,33 +17,28 @@ local DATA = {
 		{ name = "Protection", talents = {} },
 	} } },
 	weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } },
-	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5,
-		[20] = { reference = "attack_power", dps = 0.1, weaponDps = 0.5 } } },
+	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5 } },
 	bis = { ["warrior-arms"] = {
-		[20] = { alliance = {
+		[60] = { alliance = {
 			chest = "300|D|Wailing Caverns: Mutanus the Devourer|0.33",
 		} },
-		[30] = { alliance = {
-			chest = "301|D|Scarlet Monastery: Herod|0.2",
-		} },
 	} },
-	bisNames = { [300] = "Mutant Scale Breastplate", [301] = "Herod's Shoulder" },
+	bisNames = { [300] = "Mutant Scale Breastplate" },
 }
 
---- The band's pick in the item tooltip's own words (ItemTooltip.bestText, hub spec 5): it holds from 20 until
---- the 30 band's pick takes over.
-local BEST = "Best for 20 to 29"
+--- The band's pick in the item tooltip's own words (ItemTooltip.bestText, hub spec 5): the level 60 pick.
+local BEST = "Best at level 60"
 
 local function link(id, name)
-	return "|Hitem:" .. id .. "::::::::21:::::|h[" .. name .. "]|h"
+	return "|Hitem:" .. id .. "::::::::60:::::|h[" .. name .. "]|h"
 end
 
 local WORN_CHEST = link(200, "Worn Chest")
 local BAG_CHEST = link(201, "Bag Chest")
-local PLATE_CHEST = link(202, "Plate Chest")
+local LIBRAM = link(202, "Libram of Might")
 local RAG_CHEST = link(203, "Rag Chest")
 local LIGHT_VEST = link(204, "Light Vest")
-local OLD_CHEST = "|Hitem:205::::::::21:::::|h|h"
+local OLD_CHEST = "|Hitem:205::::::::60:::::|h|h"
 local LONG_CHEST = link(206, "Chestguard of the Unreasonably Long Defias Overseer Name")
 local FILL_VEST = link(207, "Fill Vest")
 local FAIR_CLOAK = link(222, "Fair Cloak")
@@ -63,7 +58,7 @@ local ITEMS = {
 		stats = { ITEM_MOD_STRENGTH_SHORT = 5 } },
 	[BAG_CHEST] = { id = 201, slot = "INVTYPE_CHEST", class = 4, sub = 3, name = "Bag Chest",
 		stats = { ITEM_MOD_STRENGTH_SHORT = 15 } },
-	[PLATE_CHEST] = { id = 202, slot = "INVTYPE_CHEST", class = 4, sub = 4, name = "Plate Chest",
+	[LIBRAM] = { id = 202, slot = "INVTYPE_RELIC", class = 4, sub = 7, name = "Libram of Might",
 		stats = { ITEM_MOD_STRENGTH_SHORT = 40 } },
 	[RAG_CHEST] = { id = 203, slot = "INVTYPE_CHEST", class = 4, sub = 3, name = "Rag Chest",
 		stats = { ITEM_MOD_STAMINA_SHORT = 1 } },
@@ -120,7 +115,7 @@ end
 local SUBTYPES = {
 	[0] = { [1] = "Potion" },
 	[2] = { [1] = "Two-Handed Axes" },
-	[4] = { [1] = "Cloth", [3] = "Mail", [4] = "Plate", [6] = "Shields" },
+	[4] = { [1] = "Cloth", [3] = "Mail", [6] = "Shields", [7] = "Librams" },
 }
 
 --- Item ids the client has not sent yet (GetItemInfo answers nil for them).
@@ -180,7 +175,7 @@ describe("RewardMarks", function()
 		end
 		state = mock.install({
 			class = { name = "Warrior", token = "WARRIOR" },
-			level = level or 21,
+			level = level or 60,
 			talents = helper.decidedTalents({ "Arms", "Fury", "Protection" }),
 			equipped = equipped,
 			itemStats = itemStats,
@@ -308,10 +303,10 @@ describe("RewardMarks", function()
 
 		it("reads the section's own scoring: ItemTooltip.judge is what the section prints first", function()
 			start({ chest = WORN_CHEST })
-			local ctx = ItemTooltip.contextFor(DATA, PLATE_CHEST)
+			local ctx = ItemTooltip.contextFor(DATA, LIBRAM)
 			local judged = ItemTooltip.judge(ctx, {})
 			local lines = ItemTooltip.section(ctx)
-			assert.are.equal(string.format(L.tooltipNotUntil, "Plate armor", 40), judged.primary.text)
+			assert.are.equal(string.format(L.tooltipNotFor, "warriors"), judged.primary.text)
 			assert.are.equal(lines[1].text, judged.primary.text)
 			assert.is_true(judged.gear)
 			assert.are.equal(0, #judged.wearable)
@@ -332,14 +327,14 @@ describe("RewardMarks", function()
 			end
 		end)
 
-		it("writes the tooltip's own Best for 20 to 29 in the client gold under the band's pick, with the arrow "
+		it("writes the tooltip's own Best at level 60 in the client gold under the band's pick, with the arrow "
 			.. "when it is an upgrade", function()
 				start({ chest = WORN_CHEST, back = WORN_BACK })
 				local buttons = offer({ THIN_CLOAK, PICK_CHEST })
 				RewardMarks.onEvent("QUEST_COMPLETE")
 				mock.runTimers(state)
 				assert.are.equal(BEST, labelText(buttons[2]))
-				assert.are.equal(require("ItemTooltip").bestText(20, 30), BEST)
+				assert.are.equal(require("ItemTooltip").bestText(60, nil), BEST)
 				local label = RewardMarks.labelOn(buttons[2])
 				assert.are.same(rgb3("clientGold"), { table.unpack(mock.lastCall(label.text, "SetTextColor"), 1, 3) })
 				assert.are.same({ 1, -1 }, { table.unpack(mock.lastCall(label.text, "SetShadowOffset"), 1, 2) })
@@ -388,9 +383,9 @@ describe("RewardMarks", function()
 			end
 		end)
 
-		it("never marks a plate reward at 21, however it scores: the arrow goes on the mail one", function()
+		it("never marks a libram on a warrior, however it scores: the arrow goes on the mail chest", function()
 			start({ chest = WORN_CHEST, back = WORN_BACK })
-			local buttons = offer({ PLATE_CHEST, BAG_CHEST, THIN_CLOAK })
+			local buttons = offer({ LIBRAM, BAG_CHEST, THIN_CLOAK })
 			RewardMarks.onEvent("QUEST_COMPLETE")
 			mock.runTimers(state)
 			assert.is_false(arrowOn(buttons[1]))
@@ -400,14 +395,14 @@ describe("RewardMarks", function()
 
 		it("never puts Sells for most on a reward the character cannot use", function()
 			start({ chest = WORN_CHEST, back = WORN_BACK, feet = WORN_FEET })
-			sells(PLATE_CHEST, 500)
+			sells(LIBRAM, 500)
 			sells(SOFT_BOOTS, 80)
-			local buttons = offer({ PLATE_CHEST, THIN_CLOAK, SOFT_BOOTS })
+			local buttons = offer({ LIBRAM, THIN_CLOAK, SOFT_BOOTS })
 			RewardMarks.onEvent("QUEST_COMPLETE")
 			mock.runTimers(state)
 			assert.is_nil(labelText(buttons[1]))
 			assert.are.equal(L.rewardSellsForMost, labelText(buttons[3]))
-			sells(PLATE_CHEST, nil)
+			sells(LIBRAM, nil)
 			sells(SOFT_BOOTS, nil)
 		end)
 
@@ -575,9 +570,9 @@ describe("RewardMarks", function()
 			assert.are.equal(string.format(L.rollDowngrade, ItemTooltip.figure(-1, "dps")), lineText(frame))
 		end)
 
-		it("says Not for you on plate at 21 and on a shield under a worn two-hander", function()
+		it("says Not for you on a libram for a warrior and on a shield under a worn two-hander", function()
 			start({ chest = WORN_CHEST })
-			local frame = rollFrame(3, PLATE_CHEST)
+			local frame = rollFrame(3, LIBRAM)
 			RewardMarks.onEvent("START_LOOT_ROLL", 3, 60)
 			assert.are.equal(L.rollNotForYou, lineText(frame))
 			start({ main_hand = WORN_AXE })
@@ -639,7 +634,7 @@ describe("RewardMarks", function()
 			local frame = rollFrame(3, BAG_CHEST)
 			RewardMarks.onEvent("START_LOOT_ROLL", 3, 60)
 			raw("GroupLootFrame1").rollID = 5
-			_G.GetLootRollItemLink = function(id) return id == 5 and PLATE_CHEST or nil end
+			_G.GetLootRollItemLink = function(id) return id == 5 and LIBRAM or nil end
 			RewardMarks.onEvent("START_LOOT_ROLL", 5, 60)
 			assert.are.equal(L.rollNotForYou, lineText(frame))
 			assert.is_false(arrowOn(frame))

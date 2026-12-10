@@ -20,23 +20,23 @@ local function copy(source)
 	return out
 end
 
---- The shipped data with Survival's styles listed (weave `enabled` as given) and, when enabled, the
---- weave's own default builds entry and BiS beside the spec's.
+--- The shipped data with the hunter's raid builds (the nightly's shape: tree point totals, never read
+--- from the real Data.lua, which the regen replaces), Survival's styles listed (weave `enabled` as
+--- given) and, when enabled, the weave's own raid build and BiS beside the spec's.
 local function styledData(enabled)
 	local data = copy(Data)
+	data.raidBuilds = {
+		["hunter-beast-mastery"] = { points = { 31, 20, 0 } },
+		["hunter-marksmanship"] = { points = { 0, 31, 20 } },
+		[SPEC] = { points = { 0, 20, 31 } },
+	}
 	data.specStyles = { [SPEC] = {
 		{ id = "melee", label = "Melee", default = true, fromLevel = 1, logChecked = true, enabled = true },
 		{ id = "weave", label = "Weave", default = false, fromLevel = 60, logChecked = false, enabled = enabled,
 			detect = { tab = 2, ownTab = 3, minPoints = 15 } },
 	} }
 	if enabled then
-		local raid = Data.defaultBuilds[SPEC].raid
-		local order = {}
-		for index = 1, #raid.order - 1 do
-			order[index] = raid.order[index]
-		end
-		data.defaultBuilds = copy(Data.defaultBuilds)
-		data.defaultBuilds[WEAVE_KEY] = { raid = { name = "Survival raid", why = "Melee weaving Aimed Shot", order = order } }
+		data.raidBuilds[WEAVE_KEY] = { points = { 0, 20, 31 } }
 		data.bis = copy(Data.bis)
 		data.bis[WEAVE_KEY] = Data.bis[SPEC]
 	end

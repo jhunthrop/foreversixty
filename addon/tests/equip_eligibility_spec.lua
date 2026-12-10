@@ -177,25 +177,26 @@ describe("what the character can wear", function()
 			return Progress.bagUpgrades(DATA, (classSlug or "warrior") .. "-arms", bag, worn(), nil, level)
 		end
 
-		it("never offers the Shaman gauntlets to a level-21 warrior", function()
-			start()
-			assert.are.same({}, offered({ EARTHFURY }, 21))
+		it("never offers the Shaman gauntlets to a warrior", function()
+			start({ level = 60 })
+			assert.are.same({}, offered({ EARTHFURY }, 60))
 		end)
 
 		it("offers a piece the warrior can wear, scored over what is worn", function()
-			start()
-			local found = offered({ EARTHFURY, PLAIN }, 21)
+			start({ level = 60 })
+			local found = offered({ EARTHFURY, PLAIN }, 60)
 			assert.are.equal(1, #found)
 			assert.are.equal(7001, found[1].itemId)
 			assert.are.equal("hands", found[1].slot)
 			assert.are.equal(8, found[1].delta)
 		end)
 
-		it("skips a piece asking for more level, and takes it once the level is there", function()
+		it("offers nothing below level 60, and a level 60 piece at 60", function()
 			start({ tips = {} })
-			state.itemStats[PLAIN].__minLevel = 30
+			state.itemStats[PLAIN].__minLevel = 60
 			assert.are.same({}, offered({ PLAIN }, 21))
-			assert.are.equal(1, #offered({ PLAIN }, 30))
+			assert.are.same({}, offered({ PLAIN }, 59))
+			assert.are.equal(1, #offered({ PLAIN }, 60))
 		end)
 
 		it("skips a piece for another class, however much it scores", function()
@@ -204,30 +205,29 @@ describe("what the character can wear", function()
 		end)
 
 		it("skips what the client says is not equippable", function()
-			start({ equippable = { [PLAIN] = false } })
-			assert.are.same({}, offered({ PLAIN }, 21))
+			start({ level = 60, equippable = { [PLAIN] = false } })
+			assert.are.same({}, offered({ PLAIN }, 60))
 		end)
 
-		it("skips the armor type the class does not wear yet, and offers it at the level it does", function()
-			start({ tips = {} })
-			-- Cloth-only: a mage never wears mail. Plate: a warrior from 40.
+		it("skips the armor type the class never wears, and offers the one it does", function()
+			start({ level = 60, tips = {} })
+			-- Plate: a warrior at 60 wears it. Cloth-only: a mage never wears mail.
 			state.itemStats[PLAIN].__subclass, state.itemStats[PLAIN].__minLevel = 4, nil
-			assert.are.same({}, offered({ PLAIN }, 21))
-			assert.are.equal(1, #offered({ PLAIN }, 40))
+			assert.are.equal(1, #offered({ PLAIN }, 60))
 			state.itemStats[PLAIN].__subclass = 3
-			assert.are.same({}, offered({ PLAIN }, 21, "mage"))
+			assert.are.same({}, offered({ PLAIN }, 60, "mage"))
 		end)
 	end)
 
 	describe("one baseline for the line and the gap (Progress.slotGain)", function()
 		it("gives the line's delta the number the gap's pick gain rounds from", function()
-			start({ tips = {} })
+			start({ level = 60, tips = {} })
 			local equipped = worn()
 			local weights = WEIGHTS
 			local dps = 0.4
 			local gain = Progress.slotGain("hands", { itemId = 7001, stats = { strength = 12 },
 				equipLocation = "INVTYPE_HAND" }, equipped, weights, dps)
-			local found = Progress.bagUpgrades(DATA, "warrior-arms", { PLAIN }, equipped, dps, 21)
+			local found = Progress.bagUpgrades(DATA, "warrior-arms", { PLAIN }, equipped, dps, 60)
 			assert.are.equal(1, #found)
 			assert.are.equal(gain, found[1].delta)
 			local picked = Progress.pickGain("hands", 7001, { strength = 12 }, equipped,

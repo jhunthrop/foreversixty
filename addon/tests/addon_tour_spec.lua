@@ -17,15 +17,9 @@ local DATA = {
 		{ name = "Protection", talents = { { name = "Shield Specialization", tier = 1, column = 2, maxRank = 5 } } },
 	} } },
 	weights = { ["warrior-arms"] = { strength = 1 }, ["warrior-fury"] = { strength = 1 } },
-	defaultBuilds = {
-		["warrior-arms"] = {
-			leveling = { name = "Arms leveling", order = { { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 2 } } },
-			raid = { name = "Arms raid", order = { { 1, 1, 2 }, { 2, 1, 3 } } },
-		},
-		["warrior-fury"] = {
-			leveling = { name = "Fury leveling", order = { { 2, 1, 3 }, { 2, 1, 3 } } },
-			raid = { name = "Fury raid", order = { { 2, 1, 3 } } },
-		},
+	raidBuilds = {
+		["warrior-arms"] = { points = { 31, 20, 0 } },
+		["warrior-fury"] = { points = { 17, 34, 0 } },
 	},
 }
 

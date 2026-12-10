@@ -243,30 +243,45 @@ describe("Gear", function()
 	end)
 
 	-- L3.7 item 3: the druid's Feral Combat tree is two specs in the data, cat ("druid-feral") and
-	-- bear ("druid-feral-bear"); the tab's own slug ("druid-feral-combat") has neither a default
-	-- build nor weights, so a feral druid with no path card got nothing.
+	-- bear ("druid-feral-bear"); the tab's own slug ("druid-feral-combat") names neither. Raid
+	-- first: the raid builds' points per tree tell them apart (data.raidBuilds, Task S6).
 	describe("a tree the data splits into two specs (the feral druid)", function()
-		local Real = require("Data")
+		local DRUID = {
+			classes = {
+				druid = { tabs = { { name = "Balance" }, { name = "Feral Combat" }, { name = "Restoration" } } },
+				rogue = { tabs = { { name = "Assassination" }, { name = "Combat" }, { name = "Subtlety" } } },
+			},
+			raidBuilds = {
+				["druid-balance"] = { points = { 31, 0, 20 } },
+				["druid-feral"] = { points = { 9, 32, 10 } },
+				["druid-feral-bear"] = { points = { 0, 41, 10 } },
+				["druid-restoration"] = { points = { 11, 0, 40 } },
+				["rogue-combat"] = { points = { 15, 31, 5 } },
+			},
+		}
+		local function spread(a, b, c)
+			return { [1] = { ["1:1"] = a }, [2] = { ["1:1"] = b }, [3] = { ["1:1"] = c } }
+		end
 
-		it("answers the cat spec for the Feral Combat tree on a tie or with cat points", function()
-			assert.are.equal("druid-feral", Gear.specOf(Real, "druid", { [2] = { ["1:1"] = 2 } }))
-			assert.are.equal("druid-feral", Gear.specOf(Real, "druid", { [2] = { ["2:3"] = 2, ["5:1"] = 2 } }))
+		it("specOf tells bear from cat with raidBuilds only", function()
+			assert.are.equal("druid-feral-bear", Gear.specOf(DRUID, "druid", spread(0, 41, 10)))
+			assert.are.equal("druid-feral", Gear.specOf(DRUID, "druid", spread(9, 32, 10)))
+			assert.are.equal("druid-feral-bear", Gear.specOf(DRUID, "druid", spread(0, 38, 3)))
 		end)
 
-		it("answers the bear spec when the points sit in the cells only the bear build takes", function()
-			assert.are.equal("druid-feral-bear",
-				Gear.specOf(Real, "druid", { [2] = { ["2:4"] = 3, ["6:1"] = 5, ["6:3"] = 5 } }))
+		it("answers the cat spec for the Feral Combat tree on a tie", function()
+			assert.are.equal("druid-feral", Gear.specOf(DRUID, "druid", { [2] = { ["1:1"] = 2 } }))
 		end)
 
 		it("leaves the other trees, and every spec the data names by its tree, as they were", function()
-			assert.are.equal("druid-balance", Gear.specOf(Real, "druid", { [1] = { ["1:1"] = 4 } }))
-			assert.are.equal("druid-restoration", Gear.specOf(Real, "druid", { [3] = { ["1:1"] = 4 } }))
-			assert.are.equal("rogue-combat", Gear.specOf(Real, "rogue", { [2] = { ["1:1"] = 4 } }))
+			assert.are.equal("druid-balance", Gear.specOf(DRUID, "druid", { [1] = { ["1:1"] = 4 } }))
+			assert.are.equal("druid-restoration", Gear.specOf(DRUID, "druid", { [3] = { ["1:1"] = 4 } }))
+			assert.are.equal("rogue-combat", Gear.specOf(DRUID, "rogue", { [2] = { ["1:1"] = 4 } }))
 			assert.are.equal("paladin-protection",
 				Gear.specOf(DATA, "paladin", { [2] = { ["1:1"] = 5 } }))
 		end)
 
-		it("answers the tab's own slug when the data has no spec of that name (no defaults, no weights)", function()
+		it("answers the tab's own slug when the data has no spec of that name (no raid builds, no weights)", function()
 			local bare = { classes = { druid = { tabs = { { name = "Balance" }, { name = "Feral Combat" } } } } }
 			assert.are.equal("druid-feral-combat", Gear.specOf(bare, "druid", { [2] = { ["1:1"] = 2 } }))
 		end)
@@ -279,60 +294,59 @@ describe("Gear", function()
 	end)
 end)
 
--- Gear.bandFor: the BiS band for a level, the one rule the tooltip and the chip both read
--- (lifted from Tooltip.lua's own highestBandAtOrBelow / bisBandFor). Pure: no client mock.
+-- Gear.bandFor: the BiS band for a level, the one rule the tooltip and the chip both read. Picks are
+-- level 60 only (raid first): no rounding down to a leveling band. Pure: no client mock.
 describe("Gear.bandFor", function()
 	local Gear
-	local SPEC_BIS = { [20] = "twenty", [30] = "thirty", [50] = "fifty" }
+	local SPEC_BIS = { [60] = "sixty" }
 
 	before_each(function()
 		Gear = helper.load("Gear")
 	end)
 
-	it("rounds the level down to the highest band the spec has", function()
-		assert.are.same({ 20, "twenty" }, { Gear.bandFor(SPEC_BIS, 20) })
-		assert.are.same({ 30, "thirty" }, { Gear.bandFor(SPEC_BIS, 39) })
-		assert.are.same({ 50, "fifty" }, { Gear.bandFor(SPEC_BIS, 60) })
+	it("answers band 60 at level 60", function()
+		assert.are.same({ 60, "sixty" }, { Gear.bandFor(SPEC_BIS, 60) })
 	end)
 
-	it("skips a band the data has not generated yet", function()
-		assert.are.same({ 30, "thirty" }, { Gear.bandFor(SPEC_BIS, 45) })
+	it("never rounds a leveler down to a lower band, even when the data still carries one", function()
+		local legacy = { [20] = "twenty", [30] = "thirty", [60] = "sixty" }
+		assert.is_nil(Gear.bandFor(legacy, 20))
+		assert.is_nil(Gear.bandFor(legacy, 45))
+		assert.is_nil(Gear.bandFor(legacy, 59))
+		assert.are.same({ 60, "sixty" }, { Gear.bandFor(legacy, 60) })
 	end)
 
-	it("answers nothing below 20, with no table, or with no level", function()
-		assert.is_nil(Gear.bandFor(SPEC_BIS, 19))
-		assert.is_nil(Gear.bandFor(nil, 30))
+	it("answers nothing below 60, with no table, with no level, or with no [60] list", function()
+		assert.is_nil(Gear.bandFor(SPEC_BIS, 59))
+		assert.is_nil(Gear.bandFor(nil, 60))
 		assert.is_nil(Gear.bandFor(SPEC_BIS, nil))
-		assert.is_nil(Gear.bandFor({ [40] = "forty" }, 30))
+		assert.is_nil(Gear.bandFor({ [50] = "fifty" }, 60))
 	end)
 end)
 
--- Gear.firstBand (hotfix 2.0.2): the lowest band the spec has, for a character from level 1
--- who is below it -- the "picks start at level N" rung the gear surfaces point at.
+-- Gear.firstBand: band 60 for a character from level 1 who is below it, the "Picks start at
+-- level 60" line the gear surfaces point at.
 describe("Gear.firstBand", function()
 	local Gear
-	local SPEC_BIS = { [30] = "thirty", [20] = "twenty", [50] = "fifty" }
+	local SPEC_BIS = { [60] = "sixty" }
 
 	before_each(function()
 		Gear = helper.load("Gear")
 	end)
 
-	it("answers the lowest band from level 1 up to the band itself", function()
-		assert.are.equal(20, Gear.firstBand(SPEC_BIS, 1))
-		assert.are.equal(20, Gear.firstBand(SPEC_BIS, 6))
-		assert.are.equal(20, Gear.firstBand(SPEC_BIS, 9))
-		assert.are.equal(20, Gear.firstBand(SPEC_BIS, 10))
-		assert.are.equal(20, Gear.firstBand(SPEC_BIS, 18))
-		assert.are.equal(20, Gear.firstBand(SPEC_BIS, 19))
-		assert.are.equal(30, Gear.firstBand({ [30] = "thirty" }, 25))
+	it("answers 60 for every level from 1 to 59", function()
+		for _, level in ipairs({ 1, 6, 19, 20, 45, 59 }) do
+			assert.are.equal(60, Gear.firstBand(SPEC_BIS, level))
+		end
 	end)
 
-	it("answers nothing in or past the first band, or with no table, level or band", function()
-		assert.is_nil(Gear.firstBand(SPEC_BIS, 20))
-		assert.is_nil(Gear.firstBand(SPEC_BIS, 45))
+	it("answers nothing at 60, or with no table, level or [60] list", function()
+		assert.is_nil(Gear.firstBand(SPEC_BIS, 60))
 		assert.is_nil(Gear.firstBand(nil, 15))
 		assert.is_nil(Gear.firstBand(SPEC_BIS, nil))
 		assert.is_nil(Gear.firstBand(SPEC_BIS, "6"))
+		assert.is_nil(Gear.firstBand(SPEC_BIS, 0))
 		assert.is_nil(Gear.firstBand({}, 15))
+		assert.is_nil(Gear.firstBand({ [20] = "twenty" }, 15))
 	end)
 end)

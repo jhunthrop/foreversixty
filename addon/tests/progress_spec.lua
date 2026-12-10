@@ -212,19 +212,25 @@ describe("Progress.bagUpgrades", function()
 		}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped))
 	end)
 
-	-- Contract 10's rules engine: a warrior wears plate from 40 and never a libram.
-	it("never offers an item the character cannot wear yet, or ever", function()
+	it("bag arrows stay off below 60", function()
+		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
+		assert.are.equal(1, #Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, 60))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, 59))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, 20))
+	end)
+
+	-- Contract 10's rules engine: a warrior wears plate at 60 and never a libram.
+	it("never offers an item the character cannot wear", function()
 		local plate = bagItem(30, "Plate Chest", "INVTYPE_CHEST", 40)
 		plate.itemClass, plate.itemSubClass = 4, 4
 		local libram = bagItem(31, "Libram", "INVTYPE_RELIC", 40)
 		libram.itemClass, libram.itemSubClass = 4, 7
 		local mail = bagItem(32, "Mail Chest", "INVTYPE_CHEST", 3)
 		mail.itemClass, mail.itemSubClass = 4, 3
-		local found = Progress.bagUpgrades(DATA, "warrior-arms", { plate, libram, mail }, equipped, nil, 20)
-		assert.are.equal(1, #found)
-		assert.are.equal(32, found[1].itemId)
-		local at40 = Progress.bagUpgrades(DATA, "warrior-arms", { plate }, equipped, nil, 40)
-		assert.are.equal(30, at40[1].itemId)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { plate, libram, mail }, equipped, nil, 60)
+		assert.are.equal(2, #found)
+		assert.are.equal(30, found[1].itemId)
+		assert.are.equal(32, found[2].itemId)
 	end)
 
 	it("scores by the weights it is handed, the sim's when a weights message is in use (L3.4 fix 6, 11)", function()
@@ -245,50 +251,47 @@ describe("Progress.bagUpgrades", function()
 		end
 
 		it("scores by the sim's weights while a weights message is in use", function()
-			local shipped = Chip.scoredUpgrades(DATA, "warrior-arms", nil, nil, KEY, helm(), equipped, 20)
+			local shipped = Chip.scoredUpgrades(DATA, "warrior-arms", nil, nil, KEY, helm(), equipped, 60)
 			assert.are.equal(1, #shipped)
 			local inbox = { messages = { { type = "weights", spec = "warrior-arms",
 				weights = { { stat = "stamina", weight = 1 } } } } }
 			assert.are.same({}, Chip.scoredUpgrades(DATA, "warrior-arms", nil, inbox, KEY, helm(),
-				equipped, 20))
+				equipped, 60))
 		end)
 
 		it("counts in the sim's DPS per point, not the shipped one", function()
 			local inbox = { messages = { { type = "weights", spec = "warrior-arms", dps_per_point = 0.5,
 				weights = { { stat = "strength", weight = 1 } } } } }
 			local found = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, inbox, KEY, helm(),
-				equipped, 20)
+				equipped, 60)
 			assert.are.equal(1, #found)
 			assert.are.equal("dps", found[1].unit)
 			assert.are.equal(5, found[1].delta)
 			local plain = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, nil, KEY, helm(),
-				equipped, 20)
+				equipped, 60)
 			assert.are.equal(60, plain[1].delta)
 		end)
 
-		-- L3.6 ruling 1: the band's DPS per point and its measured weapon term, on
-		-- the main hand only; the chip and the tooltip read the same figures.
-		it("prices a bag weapon at the band's figures, the weapon term on the main hand", function()
+		-- L3.6 ruling 1: the spec's DPS per point and its measured weapon term, on the main hand
+		-- only; the chip and the tooltip read the same figures. Level 60 only: no figure below it.
+		it("prices a bag weapon at the spec's figures, the weapon term on the main hand", function()
 			local Gear = require("Gear")
-			local banded = { classes = DATA.classes, weights = DATA.weights, dpsPerPoint = { ["warrior-arms"] = {
-				reference = "attack_power", dps = 0.2, healing = false, weaponDps = 3,
-				[20] = { reference = "attack_power", dps = 0.05, weaponDps = 0.5 },
-				[30] = { reference = "attack_power", dps = 0.1, weaponDps = 1 } } } }
+			local priced = { classes = DATA.classes, weights = DATA.weights, dpsPerPoint = { ["warrior-arms"] = {
+				reference = "attack_power", dps = 0.1, healing = false, weaponDps = 1 } } }
 			local worn = { main_hand = { itemId = 60, link = "item:60", equipLoc = "INVTYPE_WEAPON",
 				stats = { weapon_dps = 10 } } }
 			local sword = { link = "|Hitem:63|h[Sword]|h", itemId = 63, equipLocation = "INVTYPE_WEAPON", itemClass = 2,
 				itemSubClass = 7, stats = { strength = 5, weapon_dps = 20 } }
 			local function at(level)
-				return Chip.scoredUpgrades(banded, "warrior-arms", Gear.dpsFigure(banded, "warrior-arms", level), nil, KEY,
+				return Chip.scoredUpgrades(priced, "warrior-arms", Gear.dpsFigure(priced, "warrior-arms", level), nil, KEY,
 					{ sword }, worn, level)[1]
 			end
-			-- Band 20: 5 Str x 2 = 10 AP x 0.05 = 0.5 DPS, + 10 weapon DPS x 0.5 = 5.0: 5.5 DPS.
-			assert.are.equal("main_hand", at(25).slot)
-			assert.is_true(math.abs(at(25).delta - 5.5) < 1e-9)
-			-- Band 30: 10 x 0.1 + 10 x 1 = 11 DPS.
-			assert.is_true(math.abs(at(35).delta - 11) < 1e-9)
-			-- Below level 20, band 20; never the spec-level 0.2 / 3.
-			assert.is_true(math.abs(at(15).delta - 5.5) < 1e-9)
+			-- 5 Str x 2 = 10 AP x 0.1 = 1 DPS, + 10 weapon DPS x 1 = 10: 11 DPS.
+			assert.are.equal("main_hand", at(60).slot)
+			assert.are.equal("dps", at(60).unit)
+			assert.is_true(math.abs(at(60).delta - 11) < 1e-9)
+			-- Below 60 the bag arrows stay off.
+			assert.is_nil(at(59))
 		end)
 	end)
 
@@ -310,7 +313,7 @@ describe("Progress.bagUpgrades", function()
 		shield.itemClass, shield.itemSubClass = 4, 6
 		local dagger = bagItem(52, "Dagger", "INVTYPE_WEAPON", 30)
 		dagger.itemClass, dagger.itemSubClass = 2, 15
-		local found = Progress.bagUpgrades(DATA, "warrior-arms", { shield, dagger }, twoHanded, nil, 20)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { shield, dagger }, twoHanded, nil, 60)
 		assert.are.equal(1, #found)
 		assert.are.equal("main_hand", found[1].slot)
 		assert.are.equal(40, found[1].delta)
@@ -323,7 +326,7 @@ describe("Progress.bagUpgrades", function()
 		}
 		local axe = bagItem(62, "Great Axe", "INVTYPE_2HWEAPON", 12)
 		axe.itemClass, axe.itemSubClass = 2, 1
-		local found = Progress.bagUpgrades(DATA, "warrior-arms", { axe }, pair, nil, 20)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { axe }, pair, nil, 60)
 		assert.are.equal(1, #found)
 		assert.are.equal(24 - 10 - 6, found[1].delta)
 	end)
@@ -362,11 +365,11 @@ end)
 
 describe("Progress.slotPicks", function()
 	-- Packed picks as Data.lua stores them (contract 1), under the real data's
-	-- numeric band key.
+	-- numeric band key (60).
 	local HERE_DATA = {
 		bis = {
 			["warrior-arms"] = {
-				[20] = {
+				[60] = {
 					alliance = {
 						head = "10399|D|The Deadmines: Edwin VanCleef",
 						chest = "2317|C|Leatherworking",
@@ -384,20 +387,20 @@ describe("Progress.slotPicks", function()
 	-- L4.1 ruling 5: an empty paper-doll slot's pick follows the pair rule.
 	describe("the pair rule", function()
 		it("gives each slot the band's pick, wherever it drops", function()
-			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 20, "alliance", {})
+			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 60, "alliance", {})
 			assert.are.equal(2317, picks.chest.item_id)
 			assert.are.equal(6089, picks.feet.item_id)
 			assert.are.equal(5187, picks.main_hand.item_id)
 		end)
 
 		it("offers a pick two slots share once, on the first in order", function()
-			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 20, "alliance", {})
+			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 60, "alliance", {})
 			assert.are.equal(1156, picks.finger1.item_id)
 			assert.is_nil(picks.finger2)
 		end)
 
 		it("leaves out a pick worn in any slot, the other of a pair included", function()
-			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 20, "alliance",
+			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 60, "alliance",
 				{ finger2 = { itemId = 1156 }, head = { itemId = 10399 } })
 			assert.is_nil(picks.finger1)
 			assert.is_nil(picks.finger2)
@@ -407,8 +410,8 @@ describe("Progress.slotPicks", function()
 
 		it("gives nothing with no band, faction or spec", function()
 			assert.are.same({}, (Progress.slotPicks(HERE_DATA, "warrior-arms", nil, "alliance", {})))
-			assert.are.same({}, (Progress.slotPicks(HERE_DATA, "warrior-arms", 20, nil, {})))
-			assert.are.same({}, (Progress.slotPicks(HERE_DATA, nil, 20, "alliance", {})))
+			assert.are.same({}, (Progress.slotPicks(HERE_DATA, "warrior-arms", 60, nil, {})))
+			assert.are.same({}, (Progress.slotPicks(HERE_DATA, nil, 60, "alliance", {})))
 		end)
 	end)
 end)
@@ -464,7 +467,7 @@ end)
 -- a snapshot of equipment, never a target, so the helpers take no build.
 describe("Progress.slotTargets", function()
 	local TARGET_DATA = {
-		bis = { ["warrior-arms"] = { [20] = { alliance = {
+		bis = { ["warrior-arms"] = { [60] = { alliance = {
 			chest = "100|D|The Deadmines: Defias Overseer",
 			finger1 = "200|Q|A ring quest",
 			finger2 = "201|Q|Another ring quest",
@@ -483,7 +486,7 @@ describe("Progress.slotTargets", function()
 		return false
 	end
 	local function targets(equipped, current, isMissing, stats)
-		local rows = Progress.slotTargets(TARGET_DATA, "warrior-arms", 20, "alliance", equipped,
+		local rows = Progress.slotTargets(TARGET_DATA, "warrior-arms", 60, "alliance", equipped,
 			current == nil and CURRENT or current, stats or statsOf, isMissing or never)
 		local bySlot = {}
 		for _, row in ipairs(rows) do
@@ -509,17 +512,17 @@ describe("Progress.slotTargets", function()
 			local bySlot = targets({ chest = CHEST })
 			assert.are.same({ 100, 6 }, { bySlot.chest.itemId, bySlot.chest.gain })
 			assert.is_nil(bySlot.wrist)
-			local chest = Progress.slotTarget(TARGET_DATA, "warrior-arms", 20, "alliance", "chest")
+			local chest = Progress.slotTarget(TARGET_DATA, "warrior-arms", 60, "alliance", "chest")
 			assert.are.same({ 100, "D", "The Deadmines: Defias Overseer" }, { chest.item_id, chest.kind, chest.source })
 			assert.is_nil(chest.planned)
-			local legs = Progress.slotTarget(TARGET_DATA, "warrior-arms", 20, "alliance", "legs")
+			local legs = Progress.slotTarget(TARGET_DATA, "warrior-arms", 60, "alliance", "legs")
 			assert.are.same({ 400, "Gone", 401, "A trouser vendor" }, { legs.item_id, legs.source,
 				legs.alternatives[1].item_id, legs.alternatives[1].source })
 			assert.is_nil(Progress.slotTarget(TARGET_DATA, "warrior-arms", nil, "alliance", "legs"))
-			assert.is_nil(Progress.slotTarget(TARGET_DATA, "warrior-arms", 20, nil, "legs"))
-			assert.is_nil(Progress.slotTarget(TARGET_DATA, nil, 20, "alliance", "legs"))
+			assert.is_nil(Progress.slotTarget(TARGET_DATA, "warrior-arms", 60, nil, "legs"))
+			assert.is_nil(Progress.slotTarget(TARGET_DATA, nil, 60, "alliance", "legs"))
 			-- The worn item's own hover reads the same target (Progress.targetFor).
-			local target = Progress.targetFor(TARGET_DATA, "warrior-arms", 20, "alliance", { "chest" }, "chest", 50,
+			local target = Progress.targetFor(TARGET_DATA, "warrior-arms", 60, "alliance", { "chest" }, "chest", 50,
 				{ chest = CHEST }, never)
 			assert.are.equal(100, target.pick.item_id)
 			assert.is_nil(target.isPick)
@@ -624,7 +627,7 @@ end)
 -- Data.bisDps (the client's stats not here yet) is a lower bound, and says so (plan.cold).
 describe("Progress.gearPlan, a cold weapon", function()
 	local DATA_COLD = {
-		bis = { ["warrior-arms"] = { [20] = { alliance = {
+		bis = { ["warrior-arms"] = { [60] = { alliance = {
 			main_hand = "500|V|A weapon vendor",
 			chest = "100|D|The Deadmines: Defias Overseer",
 		} } } },
@@ -640,11 +643,11 @@ describe("Progress.gearPlan, a cold weapon", function()
 			chest = { itemId = 50, link = "item:50", equipLoc = "INVTYPE_CHEST", stats = { strength = 4 } },
 		}
 		local stats = { [100] = chestStats, [500] = weaponStats }
-		local rows = Progress.slotTargets(DATA_COLD, "warrior-arms", 20, "alliance", equipped, CURRENT,
+		local rows = Progress.slotTargets(DATA_COLD, "warrior-arms", 60, "alliance", equipped, CURRENT,
 			function(itemId)
 				return stats[itemId]
 			end, never)
-		return Progress.gearPlan(DATA_COLD, "warrior-arms", 20, "alliance", equipped, CURRENT, never), rows
+		return Progress.gearPlan(DATA_COLD, "warrior-arms", 60, "alliance", equipped, CURRENT, never), rows
 	end
 
 	it("marks the row priced from bisDps as cold, and a plan whose biggest gain is that row", function()
@@ -659,22 +662,22 @@ describe("Progress.gearPlan, a cold weapon", function()
 	end)
 end)
 
--- Hotfix 2.0.2: below the first band the gear plan stays nil -- the guild gap cell blank, the hello 0.
-describe("Progress.gearPlan below the first band", function()
-	local DATA_20 = { bis = { ["warrior-arms"] = { [20] = { alliance = {
+-- Below level 60 the gear plan stays nil: the guild gap cell blank, the hello 0.
+describe("Progress.gearPlan below level 60", function()
+	local DATA_60 = { bis = { ["warrior-arms"] = { [60] = { alliance = {
 		chest = "100|D|The Deadmines: Defias Overseer" } } } } }
 	local CURRENT = { weights = { strength = 1 }, spec = "warrior-arms" }
 	local equipped = { chest = { itemId = 50, link = "item:50", equipLoc = "INVTYPE_CHEST", stats = { strength = 4 } } }
 
-	it("answers nothing at 10 to 19, and a plan from 20", function()
-		for _, level in ipairs({ 10, 15, 19 }) do
-			assert.is_nil(Progress.gearPlan(DATA_20, "warrior-arms", level, "alliance", equipped, CURRENT,
+	it("answers nothing at 10 to 59, and a plan at 60", function()
+		for _, level in ipairs({ 10, 19, 20, 45, 59 }) do
+			assert.is_nil(Progress.gearPlan(DATA_60, "warrior-arms", level, "alliance", equipped, CURRENT,
 				function() return false end), "level " .. level)
 		end
 		local Gear = require("Gear")
 		local real = Gear.itemStatsOf
 		Gear.itemStatsOf = function() return { strength = 9 } end
-		local plan = Progress.gearPlan(DATA_20, "warrior-arms", 20, "alliance", equipped, CURRENT,
+		local plan = Progress.gearPlan(DATA_60, "warrior-arms", 60, "alliance", equipped, CURRENT,
 			function() return false end)
 		Gear.itemStatsOf = real
 		assert.is_not_nil(plan)

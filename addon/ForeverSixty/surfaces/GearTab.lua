@@ -22,8 +22,6 @@ local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 
 local GearTab = {}
 
---- The Level control's bands (the web BiS page's), lowest first.
-GearTab.BANDS = { 20, 30, 40, 50, 60 }
 --- The Conditions control's choices in its order (the web's): the list ranked under raid buffs and
 --- consumables (Data.bisRaid), then the bare character's (Data.bis). Raid-ready where the band has it.
 GearTab.RAID = "raid"
@@ -75,7 +73,8 @@ local function specBis(input)
 	return input.spec ~= nil and type(bis) == "table" and bis[input.spec] or nil
 end
 
---- The character's own band: Gear.bandFor at its level, else (below the first band) that first band.
+--- The band the tab shows: Gear.bandFor at the character's level, else (below 60) the level 60 band it
+--- looks ahead to (Gear.firstBand). nil when the data has no list for the spec.
 function GearTab.ownBand(input)
 	local bySpec = specBis(input)
 	return Gear.bandFor(bySpec, input.level) or Gear.firstBand(bySpec, input.level)
@@ -265,7 +264,7 @@ end
 --- order), cells (every cell by slot), unit }. Each slot is scored by Progress.slotTargets under the
 --- character's source choice at that band. Pure over `input` (GearTab.read's).
 function GearTab.doll(input, band)
-	local sources = Sources.state(band)
+	local sources = Sources.state()
 	local list = GearTab.hasList(input, band)
 	local rows = {}
 	if list then
@@ -490,7 +489,7 @@ function GearTab.sources(data, spec, band, faction)
 	if type(slots) ~= "table" then
 		return nil
 	end
-	local state = Sources.state(band)
+	local state = Sources.state()
 	local published, empty = {}, not state.all
 	for slot in pairs(slots) do
 		published[slot] = Gear.publishedPick(spec, band, faction, slot, data)

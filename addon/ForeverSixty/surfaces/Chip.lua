@@ -146,11 +146,11 @@ local function treeIndex(class, part)
 	return math.huge
 end
 
---- The specs a class plays: every spec the data has a build for, in talent-tree order, each
+--- The specs a class plays: every spec the data has a raid build for (data.raidBuilds), in talent-tree order, each
 --- { slug, name, playstyle }. A spec that shares a tree ("feral-bear") sits beside it. Set up names them.
 function Chip.pathSpecs(data, classSlug)
 	local list = {}
-	local builds = type(data) == "table" and type(data.defaultBuilds) == "table" and data.defaultBuilds or nil
+	local builds = type(data) == "table" and type(data.raidBuilds) == "table" and data.raidBuilds or nil
 	if builds == nil or type(classSlug) ~= "string" then
 		return list
 	end

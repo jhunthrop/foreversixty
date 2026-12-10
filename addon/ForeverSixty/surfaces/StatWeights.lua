@@ -11,7 +11,6 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Compat = ns.Compat or require("Compat")
 local Rules = ns.Rules or require("Rules")
-local Progress = ns.Progress or require("Progress")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local HubDraw = ns.HubDraw or require("HubDraw")
 
@@ -90,23 +89,22 @@ local function hasteWeight(weights)
 	return total
 end
 
---- Where the weights come from: the companion's sim and its day; else the band they were measured at,
---- said only when it is not the level the tab shows (`shown`).
-local function sourceNote(current, shown)
-	if current.tag == "sim" then
-		local stamp = type(current.generatedAt) == "string" and Compat.shortDate(current.generatedAt:sub(1, 10)) or nil
-		return stamp ~= nil and string.format(L.weightsSimOn, stamp) or L.weightsSim
+--- Where the weights come from: the companion's sim and its day; nil for the shipped weights (the
+--- level-60 figures the tab always shows).
+local function sourceNote(current)
+	if current.tag ~= "sim" then
+		return nil
 	end
-	local band = current.measuredBand or Progress.MAX_LEVEL
-	return band ~= shown and string.format(L.weightsShipped, band) or nil
+	local stamp = type(current.generatedAt) == "string" and Compat.shortDate(current.generatedAt:sub(1, 10)) or nil
+	return stamp ~= nil and string.format(L.weightsSimOn, stamp) or L.weightsSim
 end
 
---- The block from Gear.currentWeights' answer `current` at the level the tab shows, or nil without
+--- The block from Gear.currentWeights' answer `current`, or nil without
 --- weights: { rows = { stat, label, hover, scale, value, capped }, haste, unit, note }. `scale` is the
 --- stat per point over the top stat's (the top stat is 1.00), `value` DPS per point (nil without a DPS
 --- figure); rows under FLOOR are left out, at most MAX_ROWS. `haste` is DPS per 1% of haste, `unit`
 --- "DPS" or "HPS", `note` the source. Pure.
-function StatWeights.model(current, shown)
+function StatWeights.model(current)
 	if type(current) ~= "table" or type(current.weights) ~= "table" then
 		return nil
 	end
@@ -128,7 +126,7 @@ function StatWeights.model(current, shown)
 	end
 	local haste = hasteWeight(current.weights)
 	return { rows = kept, haste = (haste ~= nil and dps ~= nil) and haste * dps or nil,
-		unit = current.healing and L.weightsHps or L.weightsDps, note = sourceNote(current, shown) }
+		unit = current.healing and L.weightsHps or L.weightsDps, note = sourceNote(current) }
 end
 
 --- A row's three cells as { text, colour key }: the head, or a stat row.

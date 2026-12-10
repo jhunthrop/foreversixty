@@ -24,8 +24,7 @@ describe("the Stat weights block", function()
 	end)
 
 	it("puts every stat per rating point over the top stat's, one attack power row, haste apart", function()
-		local model = StatWeights.model({ weights = HUNTER, dpsPerPoint = 0.1351, reference = "ranged_attack_power",
-			measuredBand = 60 }, 60)
+		local model = StatWeights.model({ weights = HUNTER, dpsPerPoint = 0.1351, reference = "ranged_attack_power" })
 		local stats, labels = {}, {}
 		for index, row in ipairs(model.rows) do
 			stats[index], labels[index] = row.stat, row.label
@@ -44,19 +43,19 @@ describe("the Stat weights block", function()
 		assert.is_nil(model.note)
 	end)
 
-	it("says the band the weights were measured at, the companion's sim and its day, HPS for a healer", function()
-		assert.are.equal("at level 60", StatWeights.model({ weights = HUNTER, measuredBand = 60 }, 34).note)
+	it("says nothing for the shipped weights, the companion's sim and its day, HPS for a healer", function()
+		assert.is_nil(StatWeights.model({ weights = HUNTER }).note)
 		local sim = StatWeights.model({ tag = "sim", generatedAt = "2026-12-07T21:03:00Z",
-			weights = { strength = 1, hit = 20 }, caps = { "hit" } }, 60)
+			weights = { strength = 1, hit = 20 }, caps = { "hit" } })
 		assert.are.equal("your sim, 7 Dec", sim.note)
 		assert.is_nil(sim.rows[1].value)
 		assert.is_true(sim.rows[1].capped)
 		assert.are.same({ "Capped", "muted" }, StatWeights.cells(sim, sim.rows[1])[2])
 		assert.are.same({ "-", "muted" }, StatWeights.cells(sim, sim.rows[1])[3])
 		assert.is_nil(sim.haste)
-		assert.are.equal("HPS", StatWeights.model({ healing = true, weights = { intellect = 1 } }, 60).unit)
-		assert.is_nil(StatWeights.model(nil, 60))
-		assert.is_nil(StatWeights.model({ weights = { melee_haste = 2 } }, 60))
+		assert.are.equal("HPS", StatWeights.model({ healing = true, weights = { intellect = 1 } }).unit)
+		assert.is_nil(StatWeights.model(nil))
+		assert.is_nil(StatWeights.model({ weights = { melee_haste = 2 } }))
 	end)
 
 	it("keeps at most six rows, the head naming the unit per point", function()
@@ -65,7 +64,7 @@ describe("the Stat weights block", function()
 			"spell_power", "healing_power", "mp5" }) do
 			many[stat] = index
 		end
-		local model = StatWeights.model({ weights = many, dpsPerPoint = 0.1 }, 60)
+		local model = StatWeights.model({ weights = many, dpsPerPoint = 0.1 })
 		assert.are.equal(StatWeights.MAX_ROWS, #model.rows)
 		assert.are.same({ { "Stat", "muted" }, { "Weight", "muted" }, { "DPS per point", "muted" } },
 			StatWeights.cells(model, nil))

@@ -19,9 +19,7 @@ local function lootData()
 			mage = { tabs = { { name = "Arcane", talents = {} } } },
 		},
 		weights = { ["hunter-marksmanship"] = { agility = 1 } },
-		dpsPerPoint = { ["hunter-marksmanship"] = { reference = "agility", dps = 0.5, weaponDps = 0, healing = false,
-			[20] = { reference = "agility", dps = 0.5, weaponDps = 0 },
-			[60] = { reference = "agility", dps = 0.5, weaponDps = 0 } } },
+		dpsPerPoint = { ["hunter-marksmanship"] = { reference = "agility", dps = 0.5, weaponDps = 0, healing = false } },
 		bis = { ["hunter-marksmanship"] = { [60] = { alliance = { chest = "100|D|Lucifron" } } } },
 		bisNames = { [100] = "Robes of Might" },
 		encounterNeeds = {},
@@ -818,7 +816,8 @@ describe("LootCouncil", function()
 		it("names the slot, and says what level an item needs when the character cannot use it yet", function()
 			start({ solo = true, level = 30 })
 			local lines = LootCouncil.command("106")
-			assert.is_truthy(lines[1]:find("Ranger Mail|r (Chest): needs level 40, +8.0 DPS over Worn Robe, not on your list",
+			-- Below 60 there is no DPS figure (L3.7 item 8): the value counts in score.
+			assert.is_truthy(lines[1]:find("Ranger Mail|r (Chest): needs level 40, +16 score over Worn Robe, not on your list",
 				1, true))
 			-- Beyond reach for good: the existing can't-score form.
 			assert.is_truthy(LootCouncil.command("102")[1]:find("can't score: " .. L.lootWhy.cantuse, 1, true))

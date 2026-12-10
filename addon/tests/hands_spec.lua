@@ -38,8 +38,30 @@ local AXE_OF_THE_DEEP_WOODS = {
 local FROSTBITE = { itemId = 19103, equipLoc = "INVTYPE_WEAPON", stats = { weapon_dps = 42.59, strength = 15 } }
 local GREATSWORD = { itemId = 234542, equipLocation = "INVTYPE_2HWEAPON", stats = { weapon_dps = 80.26 } }
 
+--- Data.lua's talents and weights with Arms' and Fury's measured level 60 figures (hand_terms_spec's),
+--- one entry per spec with `hands` at spec level: the nightly's shape, never the real file's figures.
+local REFS = {
+	twoHand = { weapon_dps = 59.43 },
+	mainHand = { weapon_dps = 45.71, crit = 14, hit = 10 },
+	offHand = { weapon_dps = 45.59 },
+}
+local MEASURED = {}
+for key, value in pairs(Data) do
+	MEASURED[key] = value
+end
+MEASURED.dpsPerPoint = {
+	["warrior-arms"] = { reference = "attack_power", dps = 0.1291, healing = false, weaponDps = 2.3425,
+		hands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, gap = 41.9619, refs = REFS } },
+	["warrior-fury"] = { reference = "attack_power", dps = 0.1471, healing = false, weaponDps = 1.4135,
+		hands = { twoHand = 1.5201, mainHand = 1.4135, offHand = 0.7051, gap = -72.3123, refs = REFS } },
+}
+
+local function at60(spec)
+	return Gear.currentWeights(MEASURED, spec, nil, nil, 60)
+end
+
 local function fury60()
-	return Gear.currentWeights(Data, "warrior-fury", nil, nil, 60)
+	return at60("warrior-fury")
 end
 
 describe("Hands", function()
@@ -118,16 +140,19 @@ describe("a two-hander against a worn pair", function()
 		assert.are.equal("hands", answer.state)
 	end)
 
-	--- The greatsword's gain over `equipped` in the hands `hands`, in DPS (Progress.slotGain).
-	local function gain(hands, equipped)
-		local current = Hands.withHands(fury60(), hands)
+	--- The greatsword's gain over `equipped` in the hands `hands`, in DPS (Progress.slotGain), at
+	--- `spec`'s figures (Fury's by default).
+	local function gain(hands, equipped, spec)
+		local current = Hands.withHands(at60(spec or "warrior-fury"), hands)
 		return (Progress.slotGain("main_hand", GREATSWORD, equipped, current.weights, current.dpsPerPoint,
 			current.weapon))
 	end
 
 	it("still wins for a build that favours a two-hander", function()
 		local hands = Hands.resolve(Data, "warrior", { ranks = ranksOf("warrior", ARMS_TALENTS) })
-		assert.is_true(gain(hands, { main_hand = AXE_OF_THE_DEEP_WOODS, off_hand = FROSTBITE }) >= Progress.MIN_GAIN)
+		assert.are.equal("two", hands)
+		assert.is_true(gain(hands, { main_hand = AXE_OF_THE_DEEP_WOODS, off_hand = FROSTBITE }, "warrior-arms")
+			>= Progress.MIN_GAIN)
 	end)
 
 	it("is still scored when the off hand holds no weapon", function()

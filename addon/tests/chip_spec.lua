@@ -290,7 +290,7 @@ describe("Chip.pathSpecs", function()
 			warrior = { tabs = { { name = "Arms" }, { name = "Fury" }, { name = "Protection" } } },
 			druid = { tabs = { { name = "Balance" }, { name = "Feral Combat" }, { name = "Restoration" } } },
 		},
-		defaultBuilds = {
+		raidBuilds = {
 			["warrior-protection"] = {}, ["warrior-arms"] = {}, ["warrior-fury"] = {},
 			["druid-restoration"] = {}, ["druid-feral-bear"] = {}, ["druid-feral"] = {}, ["druid-balance"] = {},
 			["mage-fire"] = {},

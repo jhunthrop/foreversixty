@@ -11,7 +11,7 @@ return {
 			name = "me-setup",
 			setup = V.setup({ inbox = false }),
 			run = function(ns, state)
-				V.followBeastMastery(ns, state)
+				V.spendBeastMastery(ns, state)
 				ns.Onboarding.open()
 				local frame = ns.Hub.frame
 				local link = World.link(V.ITEMS.eaglehorn)

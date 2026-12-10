@@ -212,53 +212,51 @@ function V.setup(extra)
 	}
 end
 
---- The spec whose points Velisandre spends, and the guide's order they come from.
+--- The spec whose points Velisandre spends, and its raid build's talents (data/curated/raid-builds.json's
+--- hunter-beast-mastery code: each tree's digits in Data.lua's talent order).
 V.SPEC = "hunter-beast-mastery"
 V.CLASS = "hunter"
+V.TALENTS = "5420001505001251/00523500014/0"
 
---- The client's talent window holding the first `spent` points of `order` (Data.lua's { tab, tier,
---- column } points; all of them when nil), in the mock's GetTalentInfo shape, from `classSlug`'s tree.
-local function talentWindow(data, classSlug, order, spent)
-	local ranks = {}
-	for index, point in ipairs(order) do
-		if spent ~= nil and index > spent then
-			break
-		end
-		local key = point[1] .. ":" .. point[2] .. ":" .. point[3]
-		ranks[key] = (ranks[key] or 0) + 1
+--- The client's talent window holding the first `spent` points of `code` (tree by tree, talent by
+--- talent; all of them when nil), in the mock's GetTalentInfo shape, from `classSlug`'s tree.
+local function talentWindow(data, classSlug, code, spent)
+	local trees = {}
+	for tree in (code .. "/"):gmatch("([^/]*)/") do
+		trees[#trees + 1] = tree
 	end
+	local left = spent or math.huge
 	local window = {}
 	for tab, tree in ipairs(data.classes[classSlug].tabs) do
 		local talents = {}
 		for index, talent in ipairs(tree.talents) do
+			local rank = math.min(tonumber((trees[tab] or ""):sub(index, index)) or 0, left)
+			left = left - rank
 			talents[index] = { name = talent.name, tier = talent.tier, column = talent.column, maxRank = talent.maxRank,
-				rank = ranks[tab .. ":" .. talent.tier .. ":" .. talent.column] or 0 }
+				rank = rank }
 		end
 		window[tab] = { name = tree.name, talents = talents }
 	end
 	return window
 end
 
---- Velisandre's own talents: the first `spent` points of the Beast Mastery raid guide (every point when
+--- Velisandre's own talents: the first `spent` points of the Beast Mastery raid build (every point when
 --- nil) in the client's talent window, so the addon reads her spec from them (Context.currentSpec).
---- The name is the boards' history; the addon follows no build. Answers the spec, or nil without its guide.
-function V.followBeastMastery(ns, state, spent)
+--- Answers the spec, or nil without the class's trees.
+function V.spendBeastMastery(ns, state, spent)
 	local data = ns.Options.data
-	local guide = type(data) == "table" and type(data.defaultBuilds) == "table" and data.defaultBuilds[V.SPEC]
-		or nil
-	local order = guide ~= nil and guide.raid ~= nil and guide.raid.order or nil
-	if order == nil or state == nil then
+	if state == nil or type(data) ~= "table" or type(data.classes) ~= "table" or data.classes[V.CLASS] == nil then
 		return nil
 	end
-	state.talents = talentWindow(data, V.CLASS, order, spent)
+	state.talents = talentWindow(data, V.CLASS, V.TALENTS, spent)
 	return V.SPEC
 end
 
---- The window's frame once open on `tab`. With `state`, Velisandre's talents hold the raid guide's points
---- first (V.followBeastMastery, every point spent); without, she has spent none.
+--- The window's frame once open on `tab`. With `state`, Velisandre's talents hold the raid build's points
+--- (V.spendBeastMastery, every point spent); without, she has spent none.
 function V.openHub(ns, state, tab, options)
 	if state ~= nil then
-		V.followBeastMastery(ns, state)
+		V.spendBeastMastery(ns, state)
 	end
 	local Hub = ns.Hub
 	Hub.open(tab, options)

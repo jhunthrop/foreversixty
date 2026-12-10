@@ -9,14 +9,14 @@ local L = require("Locale")
 local PLACES = { "World drop", "Blacksmithing", "Kelm Hargunth", "Warsong Outriders",
 	"Shadowfang Keep: Baron Silverlaine" }
 
---- A band like the Fury warrior's 30 horde one (data/builds/1.60.1.70790/bis/warrior-fury.json): an
+--- A list shaped like the Fury warrior's horde one (data/builds/1.60.1.70790/bis/warrior-fury.json): an
 --- Honored reputation ring its quartermaster also sells, a world-drop ring beside it, a dungeon chest
 --- and a crafted two-hander.
 local DATA = {
 	bisSources = PLACES,
 	bis = {
 		["warrior-fury"] = {
-			[30] = {
+			[60] = {
 				horde = {
 					finger1 = "13097|B|World drop||6749|Q|Willix the Importer||D6321,5;W273032,1",
 					finger2 = "19513|R|Warsong Outriders||17694|Q|Allegiance to the Old Gods||"
@@ -25,16 +25,9 @@ local DATA = {
 					main_hand = "1|C|Blacksmithing|||*!;D2,5",
 					off_hand = "3|D|Shadowfang Keep: Baron Silverlaine",
 				},
-			},
-			[60] = {
-				horde = {
-					finger2 = "19513|R|Warsong Outriders|||*Rh",
-				},
-			},
-			-- The owner's 46 hunter (2026-11-14): an Exalted reputation shoulder, then The League of
-			-- Arathor's Exalted Highlander's Chain Pauldrons from its quartermaster (a battleground
-			-- faction: PvP too), then a dungeon pair; and a rank vendor's gloves ahead of a drop.
-			[40] = {
+				-- The owner's hunter (2026-11-14): an Exalted reputation shoulder, then The League of
+				-- Arathor's Exalted Highlander's Chain Pauldrons from its quartermaster (a battleground
+				-- faction: PvP too), then a dungeon pair; and a rank vendor's gloves ahead of a drop.
 				alliance = {
 					shoulder = "271955|R|Theramore Expeditionary Force|||*Re;Ve^20055,3;D12927,5",
 					hands = "220829|V|Kelm Hargunth|||*^;D13255,5",
@@ -48,7 +41,7 @@ describe("Sources, the model", function()
 	local Sources, Gear
 
 	before_each(function()
-		mock.install({ playerName = "Ashvale", level = 34 })
+		mock.install({ playerName = "Ashvale", level = 60 })
 		ForeverSixtyDB = nil
 		Sources = helper.load("Sources")
 		Gear = helper.load("Gear")
@@ -67,41 +60,37 @@ describe("Sources, the model", function()
 		assert.are.same({ "Dungeon", "Raid", "World / BoE", "Quest", "Crafted", "Reputation", "Vendor", "PvP" }, words)
 	end)
 
-	it("defaults below 60 to every kind but Reputation, standings up to Friendly counting, and at 60 to all", function()
-		local leveling = Sources.state(30)
-		assert.is_false(leveling.all)
-		assert.is_true(leveling.levelingDefault)
-		assert.are.equal("friendly", leveling.repCap)
-		assert.are.equal(L.sourcesLevelingDefault, Sources.words(leveling))
-		assert.are.equal(L.sourcesOffLevelingTip, Sources.offLine(leveling))
-		local cap = Sources.state(60)
-		assert.is_true(cap.all)
-		assert.are.equal(L.sourcesAll, Sources.words(cap))
-		assert.is_nil(Sources.offLine(cap))
+	it("defaults to every kind, with no saved choice", function()
+		local default = Sources.state()
+		assert.is_true(default.all)
+		assert.is_false(default.saved)
+		assert.are.same(Sources.KINDS, default.on)
+		assert.are.same(Sources.KINDS, Sources.defaultOn())
+		assert.are_not.equal(Sources.KINDS, Sources.defaultOn())
+		assert.are.equal(L.sourcesAll, Sources.words(default))
+		assert.is_nil(Sources.offLine(default))
 	end)
 
 	it("says a choice in the web's words", function()
-		assert.are.equal("Dungeon only", Sources.words(Sources.stateOf({ "dungeon" }, 30)))
-		assert.are.equal(L.sourcesNone, Sources.words(Sources.stateOf({}, 30)))
-		assert.are.equal("6 of 8 sources", Sources.words(Sources.stateOf({ "dungeon", "world", "quest", "crafted",
-			"rep", "vendor" }, 30)))
-		assert.are.equal(L.sourcesPreRaid, Sources.words(Sources.stateOf({ "dungeon", "world", "quest", "crafted",
-			"rep", "vendor" }, 60)))
-		assert.are.equal("Off: Raid, PvP", Sources.offLine(Sources.stateOf({ "dungeon", "world", "quest", "crafted",
-			"rep", "vendor" }, 30)))
+		local preRaid = { "dungeon", "world", "quest", "crafted", "rep", "vendor" }
+		assert.are.equal("Dungeon only", Sources.words(Sources.stateOf({ "dungeon" })))
+		assert.are.equal(L.sourcesNone, Sources.words(Sources.stateOf({})))
+		assert.are.equal("6 of 8 sources", Sources.words(Sources.stateOf({ "dungeon", "raid", "world", "crafted",
+			"rep", "vendor" })))
+		assert.are.equal(L.sourcesPreRaid, Sources.words(Sources.stateOf(preRaid)))
+		assert.are.equal("Off: Raid, PvP", Sources.offLine(Sources.stateOf(preRaid)))
 	end)
 
 	it("saves a choice per character, literally, and Default clears it", function()
 		Sources.choose({ "dungeon" })
-		assert.are.same({ "dungeon" }, Sources.state(30).on)
-		assert.are.same({ "dungeon" }, Sources.state(60).on)
-		assert.is_true(Sources.state(30).saved)
+		assert.are.same({ "dungeon" }, Sources.state().on)
+		assert.is_true(Sources.state().saved)
 		assert.is_nil(Sources.saved("Someone-Else-EU"))
-		Sources.toggle("quest", 30)
-		assert.are.same({ "dungeon", "quest" }, Sources.state(30).on)
+		Sources.toggle("quest")
+		assert.are.same({ "dungeon", "quest" }, Sources.state().on)
 		Sources.reset()
-		assert.is_false(Sources.state(30).saved)
-		assert.is_true(Sources.state(30).levelingDefault)
+		assert.is_false(Sources.state().saved)
+		assert.is_true(Sources.state().all)
 	end)
 
 	it("tells its listeners once per change", function()
@@ -119,7 +108,7 @@ describe("Sources, the model", function()
 
 	describe("the packed tail", function()
 		it("decodes the head and the entries, places by index", function()
-			local pick = Gear.decodePick(DATA.bis["warrior-fury"][30].horde.finger2, PLACES)
+			local pick = Gear.decodePick(DATA.bis["warrior-fury"][60].horde.finger2, PLACES)
 			assert.are.equal(19513, pick.item_id)
 			assert.are.same({ "rep", "vendor" }, pick.head.kinds)
 			assert.are.same({ rep = "honored", vendor = "honored" }, pick.head.standings)
@@ -134,13 +123,13 @@ describe("Sources, the model", function()
 		end)
 
 		it("reads a two-hander's mark and leaves a pick with no tail as before", function()
-			local main = Gear.decodePick(DATA.bis["warrior-fury"][30].horde.main_hand, PLACES)
+			local main = Gear.decodePick(DATA.bis["warrior-fury"][60].horde.main_hand, PLACES)
 			assert.is_true(main.twoHand)
 			assert.is_false(main.byKind[1].twoHand)
 			assert.are.equal(2, main.byKind[1].item_id)
 			assert.is_true(Gear.decodePick("4|D||||*!", PLACES).twoHand)
 			assert.is_true(Gear.decodePick("5|C||||D!6,1", PLACES).byKind[1].twoHand)
-			local chest = Gear.decodePick(DATA.bis["warrior-fury"][30].horde.chest, PLACES)
+			local chest = Gear.decodePick(DATA.bis["warrior-fury"][60].horde.chest, PLACES)
 			assert.is_nil(chest.head)
 			assert.are.same({}, chest.byKind)
 			assert.is_false(chest.twoHand)
@@ -148,20 +137,20 @@ describe("Sources, the model", function()
 	end)
 
 	describe("the re-pick", function()
-		local function pick(slot, on, band)
-			band = band or 30
-			return Gear.pick("warrior-fury", band, "horde", slot, DATA, on and Sources.stateOf(on, band) or nil)
+		local function pick(slot, on)
+			return Gear.pick("warrior-fury", 60, "horde", slot, DATA, on and Sources.stateOf(on) or nil)
 		end
 
 		it("keeps the published pick with every source on", function()
 			assert.are.equal(19513, pick("finger2", Sources.KINDS).item_id)
 		end)
 
-		it("takes an Honored reputation ring out under the leveling default and picks the best still on", function()
+		it("takes an Honored reputation ring out while Reputation is off and picks the best still on", function()
 			-- finger1 keeps the world-drop 13097; finger2's best entry is the same ring, ruled out beside
-			-- it, the Honored rep and vendor entries are over the cap, so the dungeon ring is next.
-			assert.are.equal(13097, pick("finger1").item_id)
-			local repicked = pick("finger2")
+			-- it, the Honored rep and vendor entries need Reputation, so the dungeon ring is next.
+			local noRep = { "dungeon", "raid", "world", "quest", "crafted", "vendor", "pvp" }
+			assert.are.equal(13097, pick("finger1", noRep).item_id)
+			local repicked = pick("finger2", noRep)
 			assert.are.equal(6321, repicked.item_id)
 			assert.are.equal("D", repicked.kind)
 			assert.are.equal("Shadowfang Keep: Baron Silverlaine", repicked.source)
@@ -170,40 +159,36 @@ describe("Sources, the model", function()
 		end)
 
 		it("reads the PvP gate mark on the head and on an entry", function()
-			local shoulder = Gear.decodePick(DATA.bis["warrior-fury"][40].alliance.shoulder, PLACES)
+			local shoulder = Gear.decodePick(DATA.bis["warrior-fury"][60].alliance.shoulder, PLACES)
 			assert.is_false(shoulder.head.pvp)
 			assert.are.same({ 20055, "vendor", "exalted", true }, { shoulder.byKind[1].item_id,
 				shoulder.byKind[1].filterKind, shoulder.byKind[1].standing, shoulder.byKind[1].pvp })
 			assert.is_false(shoulder.byKind[2].pvp)
-			assert.is_true(Gear.decodePick(DATA.bis["warrior-fury"][40].alliance.hands, PLACES).head.pvp)
+			assert.is_true(Gear.decodePick(DATA.bis["warrior-fury"][60].alliance.hands, PLACES).head.pvp)
 		end)
 
 		it("hides a reputation-gated vendor item while Reputation is off, Vendor on or not", function()
 			local mine = { "dungeon", "raid", "crafted", "vendor", "quest" }
-			local function at40(slot, on)
-				return Gear.pick("warrior-fury", 40, "alliance", slot, DATA, Sources.stateOf(on, 40, true))
+			local function alliancePick(slot, on)
+				return Gear.pick("warrior-fury", 60, "alliance", slot, DATA, Sources.stateOf(on, true))
 			end
-			assert.are.equal(12927, at40("shoulder", mine).item_id)
-			assert.are.equal(271955, at40("shoulder", { "dungeon", "rep" }).item_id)
+			assert.are.equal(12927, alliancePick("shoulder", mine).item_id)
+			assert.are.equal(271955, alliancePick("shoulder", { "dungeon", "rep" }).item_id)
 			-- Reputation on is not enough for a battleground faction's goods: PvP must be on too.
-			local repVendor = Sources.stateOf({ "dungeon", "vendor", "rep" }, 40, true)
+			local repVendor = Sources.stateOf({ "dungeon", "vendor", "rep" }, true)
 			assert.is_false(Sources.allows(repVendor, "vendor", "exalted", true))
 			assert.is_true(Sources.allows(repVendor, "vendor", "exalted", false))
-			assert.is_true(Sources.allows(Sources.stateOf({ "vendor", "rep", "pvp" }, 40, true), "vendor", "exalted", true))
-			assert.are.equal(12927, at40("shoulder", { "dungeon", "vendor", "pvp" }).item_id)
-			assert.is_false(Sources.allows(Sources.stateOf(mine, 40, true), "vendor", "exalted"))
-			assert.is_true(Sources.allows(Sources.stateOf(mine, 40, true), "vendor", nil))
+			assert.is_true(Sources.allows(Sources.stateOf({ "vendor", "rep", "pvp" }, true), "vendor", "exalted", true))
+			assert.are.equal(12927, alliancePick("shoulder", { "dungeon", "vendor", "pvp" }).item_id)
+			assert.is_false(Sources.allows(Sources.stateOf(mine, true), "vendor", "exalted"))
+			assert.is_true(Sources.allows(Sources.stateOf(mine, true), "vendor", nil))
 		end)
 
 		it("holds a PvP rank vendor's item to PvP", function()
-			assert.are.equal(13255, Gear.pick("warrior-fury", 40, "alliance", "hands", DATA,
-				Sources.stateOf({ "dungeon", "vendor" }, 40, true)).item_id)
-			assert.are.equal(220829, Gear.pick("warrior-fury", 40, "alliance", "hands", DATA,
-				Sources.stateOf({ "dungeon", "vendor", "pvp" }, 40, true)).item_id)
-		end)
-
-		it("keeps a reputation item at 60, where every kind is on", function()
-			assert.are.equal(19513, pick("finger2", nil, 60).item_id)
+			assert.are.equal(13255, Gear.pick("warrior-fury", 60, "alliance", "hands", DATA,
+				Sources.stateOf({ "dungeon", "vendor" }, true)).item_id)
+			assert.are.equal(220829, Gear.pick("warrior-fury", 60, "alliance", "hands", DATA,
+				Sources.stateOf({ "dungeon", "vendor", "pvp" }, true)).item_id)
 		end)
 
 		it("re-picks from one kind and leaves a slot with none empty", function()
@@ -232,8 +217,8 @@ describe("Sources, the model", function()
 
 		it("counts the slots with an option from each kind", function()
 			local published = {}
-			for slot in pairs(DATA.bis["warrior-fury"][30].horde) do
-				published[slot] = Gear.publishedPick("warrior-fury", 30, "horde", slot, DATA)
+			for slot in pairs(DATA.bis["warrior-fury"][60].horde) do
+				published[slot] = Gear.publishedPick("warrior-fury", 60, "horde", slot, DATA)
 			end
 			local counts = Sources.counts(published)
 			assert.are.equal(5, counts.dungeon)
@@ -245,13 +230,13 @@ describe("Sources, the model", function()
 
 		it("leaves the picks of a Data.lua made before the filter as they are", function()
 			local old = { bis = DATA.bis }
-			assert.are.equal(19513, Gear.pick("warrior-fury", 30, "horde", "finger2", old).item_id)
+			assert.are.equal(19513, Gear.pick("warrior-fury", 60, "horde", "finger2", old, Sources.stateOf({})).item_id)
 		end)
 
 		it("names the best item each kind gives each slot, for the rows' hover", function()
 			local published = {}
-			for slot in pairs(DATA.bis["warrior-fury"][30].horde) do
-				published[slot] = Gear.publishedPick("warrior-fury", 30, "horde", slot, DATA)
+			for slot in pairs(DATA.bis["warrior-fury"][60].horde) do
+				published[slot] = Gear.publishedPick("warrior-fury", 60, "horde", slot, DATA)
 			end
 			local items = Sources.kindItems(published)
 			assert.are.same({ { slot = "finger1", itemId = 13097 }, { slot = "finger2", itemId = 13097 } }, items.world)
@@ -260,21 +245,28 @@ describe("Sources, the model", function()
 		end)
 
 		it("judges another player's gear on every source", function()
-			assert.are.equal(19513, Gear.pick("warrior-fury", 30, "horde", "finger2", DATA, Sources.ALL).item_id)
+			Sources.choose({ "dungeon" })
+			assert.are.equal(19513, Gear.pick("warrior-fury", 60, "horde", "finger2", DATA, Sources.ALL).item_id)
 		end)
 	end)
 
-	it("gives the flyout's and the Settings group's rows, Reputation off at the leveling default", function()
-		local model = Sources.choiceRows(Sources.state(30), { dungeon = 4, rep = 1 })
+	it("gives the flyout's and the Settings group's rows, every kind on by default", function()
+		local model = Sources.choiceRows(Sources.state(), { dungeon = 4, rep = 1 })
 		assert.are.equal(8, #model.rows)
 		assert.are.equal("4", model.rows[1].count)
 		assert.are.equal("0", model.rows[2].count)
-		assert.is_false(model.rows[6].checked)
-		assert.are.equal(L.sourcesRepTip, model.rows[6].tip)
+		for _, row in ipairs(model.rows) do
+			assert.is_true(row.checked, row.kind)
+			assert.is_nil(row.tip, row.kind)
+		end
 		assert.is_false(model.showDefault)
 		assert.is_true(model.rows[2].empty)
 		assert.is_false(model.rows[1].empty)
-		assert.are.equal(L.sourcesCountNone, Sources.choiceRows(Sources.state(30), nil).rows[1].count)
+		assert.are.equal(L.sourcesCountNone, Sources.choiceRows(Sources.state(), nil).rows[1].count)
+		Sources.toggle("rep")
+		local saved = Sources.choiceRows(Sources.state(), { dungeon = 4, rep = 1 })
+		assert.is_false(saved.rows[6].checked)
+		assert.is_true(saved.showDefault)
 	end)
 end)
 

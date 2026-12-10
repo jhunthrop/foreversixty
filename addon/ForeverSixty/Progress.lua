@@ -409,10 +409,11 @@ Progress.MIN_GAIN = 1
 --- worn is never listed (seen in game: the worn helm offered as an
 --- upgrade over itself), nor is an item scored against its own copy, nor
 --- one Forever's rules say the character cannot wear in that slot at
---- `level` (Rules.canEquip, not "ok": plate before 40, a libram on a
---- warrior). `level` is the client's when nil. `unit` is "dps" when
---- `dpsPerPoint` is given, else "score". A weapon's own DPS counts at the band's
---- measured weapon term at `level` (Gear.weaponTerm), or `current`'s.
+--- `level` (Rules.canEquip, not "ok": a libram on a warrior). `level` is the
+--- client's when nil (none outside the client), and below Gear.BIS_LEVEL nothing is listed (raid first:
+--- upgrades start at 60). `unit` is "dps" when `dpsPerPoint` is given, else
+--- "score". A weapon's own DPS counts at the level-60 measured weapon term
+--- (Gear.weaponTerm), or `current`'s.
 ---
 --- The hands are one pair: with a two-hander worn (its `equipLoc`
 --- INVTYPE_2HWEAPON), nothing goes in the off hand, and a two-hander from
@@ -420,8 +421,11 @@ Progress.MIN_GAIN = 1
 --- net of the whole swap. A gain under MIN_GAIN in its unit is no upgrade, except
 --- for an item that fills an EMPTY slot: that is one at any gain that shows.
 function Progress.bagUpgrades(data, spec, bagLinks, equipped, dpsPerPoint, level, current)
-	local weights = Progress.weightsFor(data, spec)
 	level = level or Compat.playerLevel()
+	if type(level) == "number" and level < Gear.BIS_LEVEL then
+		return {}
+	end
+	local weights = Progress.weightsFor(data, spec)
 	local weapon = Gear.weaponTerm(Gear.dpsFigure(data, spec, level), dpsPerPoint)
 	-- `current` (Gear.currentWeights, as the tooltip reads it): the sim's weights and weapon term
 	-- when a weights message is in use (L3.4 fix 6 ruling: one source of weights).
