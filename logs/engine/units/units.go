@@ -172,9 +172,10 @@ type Options struct {
 type Registry struct {
 	opt   Options
 	units map[string]*Unit
-	// specVotes counts spec-defining casts per player. It is a working tally, not saved
-	// state: a restored registry keeps each unit's Spec and votes again from there.
-	specVotes map[string]map[string]int
+	// votes is each player's class and spec tally (infer.go). It is a working tally, not
+	// saved state: a restored registry keeps each unit's Class and Spec and votes again
+	// from there.
+	votes map[string]*playerVotes
 }
 
 // State is the registry in a form that survives a restart.
@@ -184,7 +185,7 @@ type State struct {
 
 // NewRegistry returns an empty registry.
 func NewRegistry(o Options) *Registry {
-	return &Registry{opt: o, units: map[string]*Unit{}, specVotes: map[string]map[string]int{}}
+	return &Registry{opt: o, units: map[string]*Unit{}, votes: map[string]*playerVotes{}}
 }
 
 // RestoreRegistry rebuilds a registry from saved state.
@@ -242,18 +243,10 @@ func (r *Registry) Observe(e event.Event) {
 		}
 		return
 	}
-	// Otherwise infer from the spell cast, but never overwrite a class that
-	// came from COMBATANT_INFO.
+	// Otherwise infer from the spells the player's lines name (infer.go).
 	if e.Spell.ID != 0 && e.Source.GUID != "" {
-		if class, ok := r.opt.ClassBySpell[e.Spell.ID]; ok {
-			if u := r.units[e.Source.GUID]; u != nil && u.IsPlayer() && u.ClassSource != "combatant_info" {
-				u.Class, u.ClassSource = class, "inferred"
-			}
-		}
-		if spec, ok := r.opt.SpecBySpell[e.Spell.ID]; ok {
-			if u := r.units[e.Source.GUID]; u != nil && u.IsPlayer() && !r.specKnown(u) {
-				r.voteSpec(u, spec)
-			}
+		if u := r.units[e.Source.GUID]; u != nil && u.IsPlayer() {
+			r.infer(u, e)
 		}
 	}
 }
@@ -264,20 +257,6 @@ func (r *Registry) Observe(e event.Event) {
 func (r *Registry) specKnown(u *Unit) bool {
 	_, ok := r.opt.ClassBySpec[u.SpecID]
 	return u.SpecID != 0 && ok
-}
-
-// voteSpec counts one spec-defining cast and gives the unit the spec with the most casts;
-// on a tie the spec it already has stays.
-func (r *Registry) voteSpec(u *Unit, spec string) {
-	votes := r.specVotes[u.GUID]
-	if votes == nil {
-		votes = map[string]int{}
-		r.specVotes[u.GUID] = votes
-	}
-	votes[spec]++
-	if u.Spec == "" || votes[spec] > votes[u.Spec] {
-		u.Spec = spec
-	}
 }
 
 // ownable reports whether a unit can belong to the named owner: a pet or a
