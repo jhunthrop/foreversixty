@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Tests for tools/prod-smoke.sh, the launch-mode production smoke (docs/runbooks/landing.md,
 # "Launch mode"). curl is stubbed (CURL): every page answers 200 with each check's key text,
-# /go/ answers 302, and STUB_STATUS / STUB_BODY / STUB_FAIL break the URL that contains
-# STUB_URL.
+# /go/ and the retired guide and planner URLs redirect, and STUB_STATUS / STUB_BODY /
+# STUB_LOCATION / STUB_FAIL break the URL that contains STUB_URL.
 #
 #   bash tools/tests/test_prod_smoke.sh
 #
@@ -40,13 +40,21 @@ while (($# > 1)); do
   shift
 done
 url=$1
-status=200 location='' body='<title data-og="title">Forever Sixty</title><h1 class="x">Guides</h1>
-<div id="priority" data-c><div data-testid="guide-rotation-priority-row"></div></div> Best in slot <h1>Tier list</h1><h1>Simulator</h1>
+status=200 location='' body='<title data-og="title">Forever Sixty</title>
+Best in slot <h1>Tier list</h1><h1>Simulator</h1>
 {"ok":true,"data":{"status":"ok"}}'
-[[ $url == */go/* ]] && status=302 location="https://site.test/?golink=discord" body=''
+moved() { status=301 location=https://site.test$1 body=''; }
+case $url in
+  */go/*) status=302 location="https://site.test/?golink=discord" body='' ;;
+  */guides) moved /bis ;;
+  */guides/warrior/fury) moved /bis/warrior/fury ;;
+  */planner | */b/x) moved /sim ;;
+  */bis/warrior/fury/60/pre-raid) moved /bis/warrior/fury/pre-raid ;;
+esac
 if [[ -n ${STUB_URL:-} && $url == *"$STUB_URL"* ]]; then
   [[ -n ${STUB_FAIL:-} ]] && { echo "curl: (6) Could not resolve host" >&2; exit 6; }
   status=${STUB_STATUS:-$status}
+  location=${STUB_LOCATION:-$location}
   body=${STUB_BODY:-$body}
 fi
 printf '%s' "$body" >"$out"
@@ -66,23 +74,36 @@ rm -f "$SCRATCH/summary"
 smoke
 assert "a green smoke exits 0" equal $? 0
 out=$(cat "$SCRATCH/out")
-assert "it counts sixteen checks" contains "$out" '0 of 16 failed'
-assert "it checks one guide per class" contains "$out" 'https://site.test/guides/warlock/affliction'
+assert "it counts twelve checks" contains "$out" '0 of 12 failed'
+assert "it checks an old guide link still lands" contains "$out" 'https://site.test/guides/warrior/fury'
+assert "it checks the old planner link still lands" contains "$out" 'https://site.test/planner'
+assert "it checks the pre-raid BiS page" contains "$out" '| ok | https://site.test/bis/warrior/fury/pre-raid |'
+assert "it checks no guide page for its rotation" equal "$(grep -c 'priority' <<<"$out")" 0
 assert "it checks the API's health" contains "$out" 'https://api.test/health'
-assert "the summary reaches the step summary" contains "$(cat "$SCRATCH/summary")" '0 of 16 failed'
+assert "the summary reaches the step summary" contains "$(cat "$SCRATCH/summary")" '0 of 12 failed'
 
 # --- a page that answers 500 ---
-smoke STUB_URL=/guides/mage/frost STUB_STATUS=500
+smoke STUB_URL=/tiers STUB_STATUS=500
 assert "a 500 fails the smoke" equal $? 1
 out=$(cat "$SCRATCH/out")
-assert "the failed page is named with its status" contains "$out" '| FAIL | https://site.test/guides/mage/frost | status 500, want 200 |'
-assert "it is an annotation" contains "$out" '::error title=production smoke::https://site.test/guides/mage/frost'
-assert "the other checks still ran" contains "$out" '1 of 16 failed'
+assert "the failed page is named with its status" contains "$out" '| FAIL | https://site.test/tiers | status 500, want 200 |'
+assert "it is an annotation" contains "$out" '::error title=production smoke::https://site.test/tiers'
+assert "the other checks still ran" contains "$out" '1 of 12 failed'
 
-# --- a guide that renders without its Priority list ---
-smoke STUB_URL=/guides/rogue/combat STUB_BODY='<h1>Combat Rogue</h1>'
+# --- a BiS page that renders without its key text ---
+smoke STUB_URL=/bis/warrior/fury/pre-raid STUB_BODY='<h1>Fury Warrior</h1>'
 assert "a page without its key text fails" equal $? 1
-assert "the missing text is named" contains "$(cat "$SCRATCH/out")" 'https://site.test/guides/rogue/combat | the page lacks'
+assert "the missing text is named" contains "$(cat "$SCRATCH/out")" 'https://site.test/bis/warrior/fury/pre-raid | the page lacks'
+
+# --- a retired guide URL that answers instead of redirecting ---
+smoke STUB_URL=/guides/warrior/fury STUB_STATUS=200
+assert "an old guide URL that answers 200 fails" equal $? 1
+assert "it wants the redirect" contains "$(cat "$SCRATCH/out")" '| FAIL | https://site.test/guides/warrior/fury | status 200, want 30[1278] |'
+
+# --- an old planner link that redirects to the wrong page ---
+smoke STUB_URL=/planner STUB_LOCATION=https://site.test/
+assert "a redirect to the wrong page fails" equal $? 1
+assert "the landing page is named" contains "$(cat "$SCRATCH/out")" "redirects to 'https://site.test/'"
 
 # --- a /go link that stopped redirecting ---
 smoke STUB_URL=/go/discord STUB_STATUS=200

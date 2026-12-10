@@ -10,7 +10,7 @@
 #               which commits data/builds/<build>/ to main; skipped when the build's
 #               directory is already there;
 #   activate -- runs tools/activate-build.sh, which moves the site, the addon and the
-#               guides to the build, runs the test gate (tools/activation-gate.sh: the web
+#               raid builds to the build, runs the test gate (tools/activation-gate.sh: the web
 #               vitest suite and the API's active-build tests; red stops the move before
 #               anything is committed), commits and pushes, tags the addon patch release
 #               (addon-release.yml publishes it) and dispatches the ranking (bis.yml,

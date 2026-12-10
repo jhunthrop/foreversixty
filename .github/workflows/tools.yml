@@ -31,7 +31,7 @@ name: tools
 on:
   push:
     branches: [main, 'land/**']
-    paths: ['tools/**', '.github/workflows/**', '.github/actions/**', '.github/actionlint.yaml', 'data/curated/apl/**', 'data/curated/coach/**', 'web/src/content/guides/**']
+    paths: ['tools/**', '.github/workflows/**', '.github/actions/**', '.github/actionlint.yaml', 'data/curated/apl/**', 'data/curated/coach/**']
   pull_request:
     paths: ['tools/**', '.github/workflows/**', '.github/actions/**', '.github/actionlint.yaml']
   workflow_dispatch:

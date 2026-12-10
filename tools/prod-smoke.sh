@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # tools/prod-smoke.sh: the production smoke check smoke.yml runs after a main deploy in
 # launch mode (docs/runbooks/landing.md, "Launch mode"). It fetches the pages a player
-# reaches first, one guide per class, a BiS page, the tier list, the simulator, the API's
-# health and one /go link, and checks each answers with the expected status and carries its
+# reaches first, the retired guide and planner URLs (each must redirect to its new home),
+# a BiS page and its pre-raid page, the tier list, the simulator, the API's health and one
+# /go link, and checks each answers with the expected status and carries its
 # key text (a redirect: its Location). Every check runs; a summary lists each one and the
 # script exits 1 if any failed.
 #
@@ -23,18 +24,15 @@ readonly CURL=${CURL:-curl}
 # One check per line: url|expected status (an extended regex)|an extended regex the body
 # must match, or for a redirect the Location.
 checks() {
-	local guide
 	cat <<EOF
 $SITE/|200|<title[^>]*>[^<]*Forever Sixty
-$SITE/guides|200|<h1[^>]*>Guides
-EOF
-	# One spec guide per class, each with its rotation's Priority list (its first row).
-	for guide in druid/feral hunter/marksmanship mage/frost paladin/retribution priest/shadow \
-		rogue/combat shaman/enhancement warlock/affliction warrior/fury; do
-		echo "$SITE/guides/$guide|200|id=\"priority\".*guide-rotation-priority-row"
-	done
-	cat <<EOF
+$SITE/guides|30[1278]|/bis/?$
+$SITE/guides/warrior/fury|30[1278]|/bis/warrior/fury/?$
+$SITE/planner|30[1278]|/sim/?$
+$SITE/b/x|30[1278]|/sim/?$
+$SITE/bis/warrior/fury/60/pre-raid|30[1278]|/bis/warrior/fury/pre-raid/?$
 $SITE/bis/warrior/fury|200|Best in slot
+$SITE/bis/warrior/fury/pre-raid|200|Best in slot
 $SITE/tiers|200|<h1[^>]*>Tier list
 $SITE/sim|200|<h1[^>]*>Simulator
 $API/health|200|"status":"ok"

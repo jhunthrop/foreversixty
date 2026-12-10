@@ -120,7 +120,7 @@ assert "moved: the commit's parent is main's new head" equal "$(git -C "$d/origi
 assert "moved: the picks landed" equal "$(origin_file "$d" "data/builds/$BUILD/bis/rogue-combat.json")" '{"pick":"tonight"}'
 assert "moved: Data.lua is rendered from the new picks" equal "$(origin_file "$d" addon/ForeverSixty/Data.lua)" '{"pick":"tonight"}'
 assert "moved: main's other change is kept" equal "$(origin_file "$d" other.txt)" other
-assert "moved: the subject names the build and pin" contains "$(origin_msg "$d")" "chore(bis): nightly leveling BiS for $BUILD @ $PIN"
+assert "moved: the subject names the build and pin" contains "$(origin_msg "$d")" "chore(bis): nightly raid BiS for $BUILD @ $PIN"
 assert "moved: the trailer is kept" contains "$(origin_msg "$d")" "Inputs: 0123456789abcdef"
 assert "moved: an unmoved pin adds no note" lacks "$(origin_msg "$d")" "Ranked on engine"
 assert "moved: no marker without one in the picks" lacks "$(git -C "$d/origin.git" ls-tree -r --name-only main)" ".inputs"
@@ -217,7 +217,7 @@ scaffold "$d"
 run_land "$d" LAND_SUBJECT="chore(bis): re-measured dps-per-point for $BUILD"
 assert "subject: exits 0" equal "$STATUS" 0
 assert "subject: the given subject" contains "$(origin_msg "$d")" "chore(bis): re-measured dps-per-point for $BUILD"
-assert "subject: not the nightly's" lacks "$(origin_msg "$d")" "nightly leveling BiS"
+assert "subject: not the nightly's" lacks "$(origin_msg "$d")" "nightly raid BiS"
 
 # Usage errors.
 d=$SCRATCH/usage

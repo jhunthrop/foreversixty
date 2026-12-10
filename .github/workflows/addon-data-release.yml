@@ -97,7 +97,7 @@ jobs:
           # a .pkgmeta.
           printf 'package-as: ForeverSixtyData\n\nmanual-changelog:\n  filename: CHANGELOG.md\n  markup-type: markdown\n' \
             > "$pkgroot/.pkgmeta"
-          printf '# Forever Sixty Data\n\n## %s\n\nThe nightly ratings and rotation data for the Forever Sixty addon.\n' \
+          printf '# Forever Sixty Data\n\n## %s\n\nThe nightly ratings and BiS data for the Forever Sixty addon.\n' \
             "${{ steps.tag.outputs.tag }}" > "$pkgroot/CHANGELOG.md"
           git -C "$pkgroot" init -q
           origin=$(git remote get-url origin)

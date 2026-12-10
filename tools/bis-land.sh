@@ -75,7 +75,7 @@ apply() {
 message() {
 	local now_pin
 	now_pin=$(engine_pin "$1")
-	MSG=(-m "${LAND_SUBJECT:-chore(bis): nightly leveling BiS for $BUILD @ $PIN}")
+	MSG=(-m "${LAND_SUBJECT:-chore(bis): nightly raid BiS for $BUILD @ $PIN}")
 	if [[ $now_pin != "$PIN" ]]; then
 		MSG+=(-m "Ranked on engine $PIN; $BRANCH pins $now_pin since the ranking started, so the next ranking replaces these picks.")
 		echo "::notice title=engine pin moved during the ranking::ranked on $PIN, $BRANCH pins $now_pin; the picks land and name $PIN"
