@@ -1,7 +1,7 @@
 <!-- web/src/components/guild/PlannedRaidRow.svelte -->
 <!-- One planned raid on the Raids tab (raids spec 3.1): one link to the raid page. Desktop is the
      six-cell grid (date block, title and zone, when, count, chips, chevron); the count cell is as
-     wide as its breakdown, so `1 late (healer)` never takes a second line from 1024 (768 to
+     wide as its breakdown, so `7 healers (1 late)` never takes a second line from 1024 (768 to
      1023 may wrap between clauses); below md the date
      block leads a three-line stack. `now` comes from the tab's one minute tick, so rows run no
      timer of their own. Gold shows once a row: the countdown, or the Not signed up chip. -->

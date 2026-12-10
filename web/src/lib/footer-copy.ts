@@ -7,6 +7,7 @@
 import communityLinks from '../data/links.json';
 import { fillShared } from './copy/shared';
 import { sharedFooterFanLine, sharedFooterOperator } from './copy/shared/footer.generated';
+import { sharedNavChangelog } from './copy/shared/nav.generated';
 
 export interface FooterLink {
   readonly label: string;
@@ -74,7 +75,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: 'About', href: '/about' },
       { label: 'Creators', href: '/creators' },
-      { label: 'Changelog', href: '/changelog' },
+      { label: sharedNavChangelog, href: '/changelog' },
     ],
   },
 ];

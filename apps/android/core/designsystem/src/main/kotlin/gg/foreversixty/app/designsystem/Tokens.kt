@@ -29,12 +29,6 @@ object FsColor {
     val raised = Color(0xFF170E09)
     val hover = Color(0xFF241B15)
     val pressed = Color(0xFF2E241D)
-    // The one selected state's ground (owner 2026-11-09, design/reviews/2026-11-09-selected): on
-    // the web the accent tint under a selected row, cell or tab and the viewer's own row, with the
-    // accent bar or underline (elevation.selectedBar, selectedUnderline). Keyboard focus stays the
-    // gold ring, so the two never read alike. The apps keep the gold wash until the mobile lane
-    // adopts the palette.
-    val selected = Color(0x290093B2)
     val line = Color(0xFF3D342D)
     val lineSoft = Color(0xFF2C241F)
     val text = Color(0xFFE3DFD9)
@@ -119,13 +113,6 @@ object FsColor {
     val cream = Color(0xFFF3EEE2)
     // c: the footer heading.
     val cream2 = Color(0xFFFCEDCF)
-    // c: the primary button (their Buy Now).
-    val teal = Color(0xFF0F6064)
-    // c: the primary button's edge (the site's primary button, exactly).
-    val tealEdge = Color(0xFF408076)
-    // s: the current tab's underline and the chart accent; as --color-selected-mark, every
-    // selected, current and own mark (the bar, the underline, the Yours tag's edge).
-    val accent = Color(0xFF0093B2)
     // c: the secondary button (their Upgrade Now).
     val blue = Color(0xFF114F72)
     val blueEdge = Color(0xFF1D6A96)

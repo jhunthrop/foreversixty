@@ -1,0 +1,6 @@
+{
+  "$comment": "The one raid every surface counts the same (dark ledger final gate): app/guild.raid.json's sign-ups give these role numbers on the web comp, the Discord post's headings, the addon roster payload, iOS and Android. A role counts Going only; its Late stand beside it. Each surface's parity test reads this file and the raid, so a change to either moves every surface at once.",
+  "raid": "app/guild.raid.json",
+  "going": { "tanks": 3, "healers": 6, "melee": 6, "ranged": 8 },
+  "late": { "tanks": 0, "healers": 0, "melee": 1, "ranged": 0 }
+}

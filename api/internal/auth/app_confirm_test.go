@@ -18,12 +18,12 @@ func renderAppConfirm(t *testing.T) string {
 }
 
 // The page is round 5 in the design tokens' own values: the ground, the band, the framed panel and
-// the teal primary, none of the retired gold-on-brown palette or a bare system-ui stack.
+// the oxblood primary, none of the retired gold-on-brown palette or a bare system-ui stack.
 func TestAppConfirmWearsTheDesignTokens(t *testing.T) {
 	body := renderAppConfirm(t)
 	for _, token := range []color.NRGBA{
 		brand.ColorForeverGround, brand.ColorForeverBand, brand.ColorForeverCream, brand.ColorBaseRaised,
-		brand.ColorForeverPanelEdge, brand.ColorForeverFrameLine, brand.ColorForeverTeal, brand.ColorForeverTealEdge,
+		brand.ColorForeverPanelEdge, brand.ColorForeverFrameLine, brand.ColorLedgerOxblood, brand.ColorLedgerOxbloodEdge,
 		brand.ColorForeverMutedCard,
 	} {
 		if !strings.Contains(body, cssColor(token)) {

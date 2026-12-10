@@ -21,7 +21,7 @@ const (
 
 // shellStyle is every colour and face the shell paints with, from the design tokens
 // (brand/tokens_gen.go, generated from design/tokens/tokens.json): the site's earth ground, the
-// raised panel and its text, the teal button, and the footer's muted words. Font
+// raised panel and its text, the oxblood button, and the footer's muted words. Font
 // stacks end in faces every client has (Georgia, Arial), so a client without the site's fonts
 // still reads a serif title over a sans body.
 type shellStyle struct {
@@ -41,11 +41,11 @@ var style = shellStyle{
 	PanelEdge: css(brand.ColorForeverRuleWarm), Rule: css(brand.ColorBaseLine),
 	Title: css(brand.ColorForeverCream2), Text: css(brand.ColorBaseText), Strong: css(brand.ColorBaseStrong),
 	Muted:  css(brand.ColorBaseMuted),
-	Button: css(brand.ColorForeverTeal), ButtonEdge: css(brand.ColorForeverTealEdge),
-	ButtonText: css(brand.ColorForeverCream), FooterText: css(brand.ColorForeverMutedGround),
+	Button: css(brand.ColorLedgerOxblood), ButtonEdge: css(brand.ColorLedgerOxbloodEdge),
+	ButtonText: css(brand.ColorLedgerRibbonInk), FooterText: css(brand.ColorForeverMutedGround),
 	TitleFont: template.CSS(brand.FontTitle), BodyFont: template.CSS(brand.FontBody),
 	GroundAttr: hex(brand.ColorForeverGround), PanelAttr: hex(brand.ColorBaseRaised),
-	ButtonAttr: hex(brand.ColorForeverTeal), ColumnWidth: columnWidth, SealSize: sealSize,
+	ButtonAttr: hex(brand.ColorLedgerOxblood), ColumnWidth: columnWidth, SealSize: sealSize,
 }
 
 // shellView is what the template draws.

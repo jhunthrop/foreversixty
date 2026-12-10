@@ -424,7 +424,7 @@ private fun characterLine(character: AccountCharacter): String = listOfNotNull(
 private fun labelOf(destination: MenuDestination): Int = when (destination) {
     MenuDestination.Guides -> R.string.shared_nav_guides
     MenuDestination.Tiers -> R.string.shared_nav_tierList
-    MenuDestination.PatchNotes -> R.string.menu_patchNotes
+    MenuDestination.PatchNotes -> R.string.shared_nav_changelog
     MenuDestination.Sims -> R.string.shared_nav_sim
     MenuDestination.Logs -> R.string.shared_nav_reports
     MenuDestination.Planner -> R.string.shared_nav_planner

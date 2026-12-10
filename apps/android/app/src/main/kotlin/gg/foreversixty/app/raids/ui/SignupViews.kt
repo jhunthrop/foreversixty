@@ -90,7 +90,7 @@ private const val GRID_FONT_SCALE = 1.5f
 /**
  * The four segments (spec F4.3): In, Late, Bench, Out, in a selectable group; 2 x 2 from 1.5x. Drawn
  * as the tab roots' answers (FlowSegmented, round 5): one pill on the rule, the selected segment on
- * the teal edge, so an answer looks the same on Home, the Raid tab, the raid page and raid night.
+ * the gilt edge, so an answer looks the same on Home, the Raid tab, the raid page and raid night.
  */
 @Composable
 fun Segments(characterName: String, block: SignupBlock, enabled: Boolean, press: (SignupState) -> Unit) {

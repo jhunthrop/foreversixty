@@ -1,7 +1,7 @@
 // web/src/lib/guild/raid-comp.ts
 // The raid comp (design/specs/2026-11-05-guild-raid-comp.md): the one class order, each row's
-// spec and class as the character panel says it, the spec picker's (spec, role) pairs, the late
-// clause and the class row. The roster group is the API's (`group`), never rebuilt here.
+// spec and class as the character panel says it, the spec picker's (spec, role) pairs, the count
+// clauses with each role's late, and the class row. The roster group is the API's (`group`), never rebuilt here.
 import { SPECS, type Spec } from '../sim/specs';
 import type {
   GuildRaidCounts,
@@ -11,6 +11,7 @@ import type {
   GuildRaidSignup,
   GuildRaidView,
 } from './api';
+import type { GuildRoleCounts } from './overview-api';
 import type { SelectOption } from '../ui/listbox-model';
 import { SEP, compCopy, copyList, kindCountsRoles, kindOf, raidCopy } from './raid-copy';
 import { specName } from './spec-name';
@@ -142,30 +143,36 @@ export function pickFor(
   return pickOf(classSlug, pickValue(spec, pairRole));
 }
 
-/** The late rows' tanks and healers, for the late clause. */
-export function lateRoles(signups: readonly GuildRaidSignup[]): { tanks: number; healers: number } {
+/** The late rows by roster group, when the API sends no `late_groups`. */
+export function lateRoles(signups: readonly GuildRaidSignup[]): GuildRoleCounts {
   const late = signups.filter((row) => row.state === 'late');
-  return {
-    tanks: late.filter((row) => rowGroup(row) === 'tank').length,
-    healers: late.filter((row) => rowGroup(row) === 'healer').length,
-  };
+  const count = (group: GuildRaidGroup): number => late.filter((row) => rowGroup(row) === group).length;
+  return { tanks: count('tank'), healers: count('healer'), melee: count('melee'), ranged: count('ranged') };
 }
 
-/** The count line's clauses: `3 tanks`, `7 healers`, `7 melee`, `5 ranged`, then the late clause
- *  when someone is late. */
+/** One role's clause with its late beside it, as the comp grid, Discord and the apps put it:
+ *  `7 healers (1 late)`; the role's figure counts Going only. */
+function roleClause(clause: string, late: number): string {
+  return late > 0 ? `${clause} (${raidCopy.roleLate(late)})` : clause;
+}
+
+/** The count line's clauses: `3 tanks`, `7 healers (1 late)`, `7 melee`, `5 ranged`. Each role
+ *  counts Going and carries its own late; a late player the groups do not place stands at the
+ *  end as `1 late`. */
 export function compBreakdownParts(
   counts: Pick<GuildRaidCounts, 'tanks' | 'healers' | 'dps' | 'melee' | 'ranged' | 'late'>,
-  late: { tanks: number; healers: number },
+  late: GuildRoleCounts,
 ): string[] {
   const melee = counts.melee ?? 0;
   const ranged = counts.ranged ?? counts.dps - melee;
   const parts = [
-    compCopy.tanks(counts.tanks),
-    compCopy.healers(counts.healers),
-    compCopy.melee(melee),
-    compCopy.ranged(ranged),
+    roleClause(compCopy.tanks(counts.tanks), late.tanks),
+    roleClause(compCopy.healers(counts.healers), late.healers),
+    roleClause(compCopy.melee(melee), late.melee),
+    roleClause(compCopy.ranged(ranged), late.ranged),
   ];
-  return counts.late > 0 ? [...parts, compCopy.late(counts.late, late.tanks, late.healers)] : parts;
+  const unplaced = counts.late - (late.tanks + late.healers + late.melee + late.ranged);
+  return unplaced > 0 ? [...parts, raidCopy.roleLate(unplaced)] : parts;
 }
 
 /** The part of a view the comp reads. */
@@ -175,15 +182,15 @@ type CompView = Pick<GuildRaidView, 'counts' | 'signups' | 'zone_kind'>;
  *  is late (guild round 3). */
 export function raidBreakdownParts(raid: CompView): string[] {
   if (!kindCountsRoles(kindOf(raid))) {
-    return raid.counts.late > 0 ? [compCopy.late(raid.counts.late, 0, 0)] : [];
+    return raid.counts.late > 0 ? [raidCopy.roleLate(raid.counts.late)] : [];
   }
-  return compBreakdownParts(raid.counts, lateRoles(raid.signups));
+  return compBreakdownParts(raid.counts, raid.counts.late_groups ?? lateRoles(raid.signups));
 }
 
 const NO_BREAK_SPACE = ' ';
 
 /** The breakdown as the page shows it: each clause glued with no-break spaces, so a line wraps
- *  only between clauses and `1 late (healer)` never splits (the copied list keeps plain spaces). */
+ *  only between clauses and `7 healers (1 late)` never splits (the copied list keeps plain spaces). */
 export function raidBreakdownLine(raid: CompView): string {
   return raidBreakdownParts(raid)
     .map((clause) => clause.replaceAll(' ', NO_BREAK_SPACE))

@@ -358,7 +358,7 @@ function OfficerLoot.select(lootId)
 	changed()
 end
 
---- Give on `row` of `drop`: the first click arms it (teal, "Give to Ilvar?") for ARM_SECONDS, the second
+--- Give on `row` of `drop`: the first click arms it ("Give to Ilvar?") for ARM_SECONDS, the second
 --- hands it out through master loot. `best`: the row is the biggest gain. Answers "armed", "given", or
 --- nil and the reason it could not go.
 function OfficerLoot.give(drop, row, best)

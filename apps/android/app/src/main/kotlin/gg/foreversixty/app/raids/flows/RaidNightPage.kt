@@ -57,7 +57,8 @@ class RaidNightPagePresenter(private val res: Resources, private val clock: Raid
             clockLabel = label,
             live = night.phase == LIVE || java.time.Duration.between(now, start) <= STARTING,
             aside = res.getString(R.string.raid_night_aside, time, res.getString(R.string.home_raid_counts, coming.inCount, coming.late)),
-            tag = selected?.let { res.getString(R.string.raid_night_youAre, res.getString(it.label)) } ?: res.getString(R.string.raid_chip_notSigned),
+            // The shared answer line (shared.raid.answered), as the push confirmation, the web top bar and Discord say it.
+            tag = selected?.let { res.getString(R.string.shared_raid_answered, night.zoneName, res.getString(it.label)) } ?: res.getString(R.string.raid_chip_notSigned),
             answered = selected != null,
             selected = selected,
             lateOpen = lateOpen && selected == SignupState.Late,

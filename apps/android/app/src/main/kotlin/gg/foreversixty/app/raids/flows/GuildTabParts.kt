@@ -82,7 +82,7 @@ fun GuildHeadBlock(head: GuildTabHead, spread: GuildSpread?, officer: List<Offic
     }
 }
 
-/** An officer's shortcuts as bronze buttons under the guild head (board android-2): Plan a raid, Applications, Setup. */
+/** An officer's shortcuts as bronze buttons under the guild head (board android-2): Plan an event, Applications, Setup. */
 @Composable
 private fun OfficerButtons(rows: List<OfficerShortcut>, onOfficer: (OfficerKind) -> Unit) {
     // Each button keeps its whole label (`Applications · 1`, `Setup 4 of 8`); a row too narrow for all three wraps.
@@ -239,7 +239,7 @@ fun GuildLootSection(night: GuildLootNight?, loot: String?, onLoot: () -> Unit) 
     }
 }
 
-/** Officer (spec 2.3): Plan a raid, Applications with their count, Setup with its progress; one tap each. */
+/** Officer (spec 2.3): Plan an event, Applications with their count, Setup with its progress; one tap each. */
 @Composable
 fun OfficerSection(rows: List<OfficerShortcut>, onOfficer: (OfficerKind) -> Unit) {
     if (rows.isEmpty()) return

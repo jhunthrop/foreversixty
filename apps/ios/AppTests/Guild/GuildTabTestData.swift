@@ -55,7 +55,7 @@ enum GuildTabTestData {
     ])
 
     static let officerRows = [
-        OfficerShortcut(kind: .plan, title: Copy.guildTabPlanRaid, line: "Onyxia Wed, Barrow Deeps Sat", count: nil),
+        OfficerShortcut(kind: .plan, title: Copy.sharedRaidPlan, line: "Onyxia Wed, Barrow Deeps Sat", count: nil),
         OfficerShortcut(kind: .applications, title: Copy.guildTabApplications, line: "Mirelle, Holy Priest 60", count: "1 waiting"),
         OfficerShortcut(
             kind: .setup, title: Copy.guildTabSetup, line: "Discord bot, raid schedule and addon sync to go", count: "4 of 8 done"

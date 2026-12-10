@@ -20,7 +20,7 @@ No new control, no new token, **no database migration**.
 
 | Viewer | Question | Answer, no scroll at 360 x 640 and 1280 x 800 |
 |---|---|---|
-| Officer, raid page | "Do I have the buffs and the split for tonight?" | The class row in the band (§3.1): `Warrior 5 · Paladin 3 · Hunter 2 · Rogue 3 · Priest 5 · Mage 3 · Warlock 1 · Druid 1`, and the count line `23 of 40 signed up · 3 tanks · 7 healers · 7 melee · 5 ranged · 1 late (healer)`. Inside the band at every width: y < 440 at 1280, y < 520 at 360. |
+| Officer, raid page | "Do I have the buffs and the split for tonight?" | The class row in the band (§3.1): `Warrior 5 · Paladin 3 · Hunter 2 · Rogue 3 · Priest 5 · Mage 3 · Warlock 1 · Druid 1`, and the count line `23 of 40 signed up · 3 tanks · 7 healers (1 late) · 7 melee · 5 ranged`. Inside the band at every width: y < 440 at 1280, y < 520 at 360. |
 | Member, raid page | "Am I in, as what?" | The strip row: name, `Holy Paladin`, the segments and the spec picker on one line from 768. First strip row ends above y 640 at 360. |
 | Anyone, any time on the page | "When is that for the guild, and for me?" | The when line: `Thursday 10 December · 8:00 pm to 11:00 pm CST`, then `9:00 pm EST your time` when the offsets differ. |
 
@@ -44,7 +44,7 @@ Tokens as the raids spec §3: `--color-raised`, `--color-line`, `--color-line-so
 - Phone: line 1 the date; line 2 `8:00 pm to 11:00 pm CST`; line 3 `9:00 pm EST your time · in 2 days`, or the countdown alone when the offsets match.
 - The phrase `guild time` leaves the when line: the zone says it.
 
-**Line 5, count.** Bar 160 px (120 phone), then `numeric` 15 px `--strong` `23 of 40 signed up`, then 13 px muted ` · 3 tanks · 7 healers · 7 melee · 5 ranged · 1 late (healer)`. `melee` and `ranged` replace `DPS`. A zero clause stays (`0 tanks`), because a missing tank is the news. The late clause names the role when a late player tanks or heals: `1 late (healer)`, `2 late (1 tank, 1 healer)`, `3 late (1 healer)` when the other two are DPS; all DPS reads `2 late`. The worked example sums: 22 In plus 1 late is 23. Unknown size: `23 signed up` and no bar, unchanged.
+**Line 5, count.** Bar 160 px (120 phone), then `numeric` 15 px `--strong` `23 of 40 signed up`, then 13 px muted ` · 3 tanks · 7 healers (1 late) · 7 melee · 5 ranged`. `melee` and `ranged` replace `DPS`. A zero clause stays (`0 tanks`), because a missing tank is the news. Each role counts Going and carries its own late beside it, `7 healers (1 late)`, in the shared words (shared.raid.roleLate) the comp grid, Discord, the addon and the apps use (amended 2026-12-09, dark ledger final gate; it was one pooled `1 late (healer)` clause). The worked example sums: 22 In plus 1 late is 23. Unknown size: `23 signed up` and no bar, unchanged.
 
 **Line 6, class row (new).** 8 px under line 5. `<ul aria-label="Classes signed up">`, `flex flex-wrap`, gap 8 px column and 6 px row. One item per class, the game's order (Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, Druid):
 - `ClassCrestRing` 20 px, 6 px gap, the class name 13 px 600 in class colour, 4 px gap, the count `numeric` 13 px 700 `--strong`. Item height 24 px; it is not interactive.
@@ -110,7 +110,7 @@ Everything in §3.1 to §3.3 applies to raids and dungeon runs. A guild event (z
 ### 3.4 Planned row and band raid line (raids spec §3.1, §3.4)
 
 - Planned row, When cell: `numeric` 14 px `--text` `8:00 pm CST` (guild time and zone); under it 12 px muted `9:00 pm EST your time` only when the offsets differ; then the countdown. Phone line 2: `8:00 pm CST · 9:00 pm EST your time · in 2 days`.
-- Planned row, Count cell breakdown: `3 tanks · 7 healers · 7 melee · 5 ranged · 1 late (healer)`. At 360 it may wrap to two lines; it never truncates.
+- Planned row, Count cell breakdown: `3 tanks · 7 healers (1 late) · 7 melee · 5 ranged`. At 360 it may wrap to two lines; it never truncates.
 - The date block stays in the guild's date (it was the viewer's; one clock leads everywhere).
 - Band raid line `{when}`: `Thursday 8 pm CST`, then ` (9 pm EST your time)` when the offsets differ. Off the hour: `8:30 pm CST`.
 
@@ -127,7 +127,7 @@ Everything in §3.1 to §3.3 applies to raids and dungeon runs. A guild event (z
 
 ### 4.2 Copy the sign-up list (raids spec §4)
 
-Line 2 becomes `23 of 40: 3 tanks, 7 healers, 7 melee, 5 ranged, 1 late (healer)`. A new line 3: `Classes: Warrior 5, Paladin 3, Hunter 2, Rogue 3, Priest 5, Mage 3, Warlock 1, Druid 1` (classes at 0 left out; the figures sum to In plus Late, 23). Then `Tanks: …`, `Healers: …`, `Melee: …`, `Ranged: …`, `Late: …`, `Bench: …`, `Out: …`. Each name is `Kraggor (Protection Warrior)`.
+Line 2 becomes `23 of 40: 3 tanks, 7 healers (1 late), 7 melee, 5 ranged`. A new line 3: `Classes: Warrior 5, Paladin 3, Hunter 2, Rogue 3, Priest 5, Mage 3, Warlock 1, Druid 1` (classes at 0 left out; the figures sum to In plus Late, 23). Then `Tanks: …`, `Healers: …`, `Melee: …`, `Ranged: …`, `Late: …`, `Bench: …`, `Out: …`. Each name is `Kraggor (Protection Warrior)`.
 
 ### 4.3 Discord parity (no new command)
 
@@ -176,7 +176,7 @@ Touch and keyboard: the spec select is a native select (phone picker, arrow keys
 | Roster heads | `Tanks`, `Healers`, `Melee`, `Ranged`, `Late`, `Bench`, `Can't`, `Not signed up` |
 | Empty groups | `No tanks yet.`, `No healers yet.`, `No melee yet.`, `No ranged yet.` |
 | Late row sub-line | `{Spec} {Class} · {Role}` |
-| Count clauses | `{n} tank`/`tanks`, `{n} healer`/`healers`, `{n} melee`, `{n} ranged`, `{n} late`; with tank or healer late players `{n} late ({t} tank, {h} healer)`, a single part alone without its number when it is all of them (`1 late (healer)`). On the page each clause is glued with no-break spaces, so the line wraps only between clauses (amended 2026-11-05, guild round 2 fix); the copied list keeps plain spaces |
+| Count clauses | `{n} tank`/`tanks`, `{n} healer`/`healers`, `{n} melee`, `{n} ranged`, each role's late beside it, `7 healers (1 late)` (amended 2026-12-09, dark ledger final gate); an event, with no roles, `{n} late`. On the page each clause is glued with no-break spaces, so the line wraps only between clauses (amended 2026-11-05, guild round 2 fix); the copied list keeps plain spaces |
 | Class row | list `aria-label` `Classes signed up`; item accessible name `{Class} {n}: {Spec} {n}, …`; item `title` `{Spec} {n}, …`; off-tank part `{Spec} (tank) {n}` |
 | When, guild first | `{Weekday} {d} {Month} · {start} to {end} {ZONE}`; secondary `{start} {ZONE} your time`, or `{Ddd} {start} {ZONE} your time` on another date |
 | Planned row | `{start} {ZONE}`; `{start} {ZONE} your time` |
@@ -212,7 +212,7 @@ Party groups (who goes in group 1 to 8), soft reserves, per-role caps and a clas
 
 | # | State |
 |---|---|
-| 1 | Officer, Onyxia's Lair with 23 of 40: class row, `7 melee · 5 ranged`, four roster columns, a Survival hunter under Melee and a Marksmanship hunter under Ranged, a `Fury · Tank` warrior under Tanks, `1 late (healer)`, the class row in the game's order with a hovered `title` |
+| 1 | Officer, Onyxia's Lair with 23 of 40: class row, `7 melee · 5 ranged`, four roster columns, a Survival hunter under Melee and a Marksmanship hunter under Ranged, a `Fury · Tank` warrior under Tanks, `7 healers (1 late)`, the class row in the game's order with a hovered `title` |
 | 2 | Member, same raid: strip with three characters (one saved spec, one `default_spec` only, one with neither), no blank reserve under any row |
 | 3 | Strip: In pressed with no spec, `Pick a spec first.` and the red select; then picked and `Saved.` |
 | 4 | Guild in `America/Chicago`, viewer in `America/New_York` (`TZ` stubbed): when line, planned row and band raid line each showing `CST` first and `EST your time` |

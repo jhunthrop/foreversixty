@@ -6,7 +6,7 @@ Refresh
 Tools
 Guides
 Tier list
-Patch notes
+Changelog
 Sim
 Your reports
 Planner

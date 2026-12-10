@@ -80,11 +80,11 @@ function text(markup: string, testid: string): string {
 
 describe('RaidBandLine sentence', () => {
   it.each([
-    ['in', 'tank', 'Thursday 8 pm CST, you are Going as Tank, 23 of 40 signed up.', 'Going'],
-    ['late', 'healer', 'Thursday 8 pm CST, you are Late as Healer, 23 of 40 signed up.', 'Late'],
-    ['bench', 'dps', 'Thursday 8 pm CST, you are on the Bench, 23 of 40 signed up.', 'Bench'],
-    ['out', 'dps', "Thursday 8 pm CST, you answered Can't, 23 of 40 signed up.", "Can't"],
-  ] as const)('%s reads the spec sentence with the state word strong', (state, role, sentence, word) => {
+    ['in', 'tank', 'Thursday 8 pm CST: Going as Tank · 23 of 40 signed up', 'Going'],
+    ['late', 'healer', 'Thursday 8 pm CST: Late as Healer · 23 of 40 signed up', 'Late'],
+    ['bench', 'dps', 'Thursday 8 pm CST: Bench · 23 of 40 signed up', 'Bench'],
+    ['out', 'dps', "Thursday 8 pm CST: Can't · 23 of 40 signed up", "Can't"],
+  ] as const)('%s reads the shared answer line with the answer strong', (state, role, sentence, word) => {
     const body = html({ nextRaid: raid({ own: { character_key: KEY, state, role } }) });
     expect(text(body, 'guild-raid-line-sentence')).toBe(sentence);
     expect(body).toMatch(new RegExp(`<strong class="text-strong font-semibold">${word}</strong>`));
@@ -111,7 +111,7 @@ describe('RaidBandLine sentence', () => {
       ],
     });
     expect(text(body, 'guild-raid-line-sentence')).toBe(
-      'Thursday 8 pm CST, you are Going on Sunderfel as Healer, 23 of 40 signed up.',
+      'Thursday 8 pm CST: Going · Sunderfel as Healer · 23 of 40 signed up',
     );
   });
 
@@ -147,7 +147,7 @@ describe('RaidBandLine controls', () => {
         nextRaid: raid({ own: { character_key: ALT, state, role: 'healer' } }),
         ownCharacters: TWO,
       });
-      expect(text(body, 'guild-raid-line-sentence')).toContain('on Sunderfel as Healer');
+      expect(text(body, 'guild-raid-line-sentence')).toContain('· Sunderfel as Healer');
       expect(body).toMatch(
         new RegExp(`aria-checked="true"[^>]*data-testid="guild-raid-line-segments-${state}"`),
       );
@@ -310,12 +310,10 @@ describe('nextRaidAfterRefusal', () => {
     expect(nextRaidAfterRefusal(raid(), new Error('down'))).toBeUndefined();
   });
 
-  it('says no role on a guild event: `you are Going`, never `Going as Tank` (guild round 3)', () => {
+  it('says no role on a guild event: `Going`, never `Going as Tank` (guild round 3)', () => {
     const body = html({
       nextRaid: raid({ zone_kind: 'event', own: { character_key: KEY, state: 'in', role: 'tank' } }),
     });
-    expect(text(body, 'guild-raid-line-sentence')).toBe(
-      'Thursday 8 pm CST, you are Going, 23 of 40 signed up.',
-    );
+    expect(text(body, 'guild-raid-line-sentence')).toBe('Thursday 8 pm CST: Going · 23 of 40 signed up');
   });
 });

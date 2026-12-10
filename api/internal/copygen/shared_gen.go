@@ -23,6 +23,9 @@ const SharedRaidAnswered = "{raid}: {answer}"
 // SharedRaidRoleLate is shared.raid.roleLate: {n} late
 const SharedRaidRoleLate = "{n} late"
 
+// SharedRaidPlan is shared.raid.plan: Plan an event
+const SharedRaidPlan = "Plan an event"
+
 // SharedNavGuides is shared.nav.guides: Guides
 const SharedNavGuides = "Guides"
 
@@ -43,6 +46,9 @@ const SharedNavReports = "Your reports"
 
 // SharedNavRankings is shared.nav.rankings: Rankings
 const SharedNavRankings = "Rankings"
+
+// SharedNavChangelog is shared.nav.changelog: Changelog
+const SharedNavChangelog = "Changelog"
 
 // SharedCtaGetAddonAndCompanion is shared.cta.getAddonAndCompanion: Get the addon and companion
 const SharedCtaGetAddonAndCompanion = "Get the addon and companion"

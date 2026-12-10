@@ -42,7 +42,7 @@ struct GuildHeadBlock: View {
     }
 }
 
-/// An officer's shortcuts (ios-2): Plan a raid, Applications with the count, Setup with its progress,
+/// An officer's shortcuts (ios-2): Plan an event, Applications with the count, Setup with its progress,
 /// as bronze buttons that wrap to a second line when they do not fit.
 struct OfficerButtons: View {
     let rows: [OfficerShortcut]

@@ -14,3 +14,5 @@ export const sharedNavUploadLog = 'Upload a log';
 export const sharedNavReports = 'Your reports';
 /** Rankings */
 export const sharedNavRankings = 'Rankings';
+/** Changelog */
+export const sharedNavChangelog = 'Changelog';

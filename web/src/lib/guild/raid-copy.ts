@@ -9,6 +9,8 @@ import {
   sharedRaidAnswerGoing,
   sharedRaidAnswerLate,
   sharedRaidAnswerMaybe,
+  sharedRaidAnswered,
+  sharedRaidPlan,
   sharedRaidRoleLate,
 } from '../copy/shared/raid.generated';
 import { fillShared } from '../copy/shared';
@@ -57,7 +59,8 @@ export const raidCopy = {
   roleLate: (n: number): string => fillShared(sharedRaidRoleLate, { n }),
   /** A raider's unmet raid requirements, the one word on every board ("2 missing"). */
   missing: (count: number): string => `${count} missing`,
-  planButton: 'Plan an event',
+  /** The apps' officer shortcut too (shared.raid.plan). */
+  planButton: sharedRaidPlan,
   cap: 'A guild plans at most 12 raids ahead.',
   subheads: {
     planned: 'Planned',
@@ -309,25 +312,13 @@ export function countRatio(n: number, size: number | null): string {
 }
 
 /** The raid comp's words (raid comp spec 7): the count clauses, the class row and the spec
- *  picker's options. The groups count In rows, so the late clause (only when someone is late)
- *  makes the parts add up to the signed-up count. */
+ *  picker's options. The groups count Going rows; each role's late stands beside it
+ *  (raidCopy.roleLate). */
 export const compCopy = {
   tanks: (n: number): string => `${n} ${plural(n, 'tank', 'tanks')}`,
   healers: (n: number): string => `${n} ${plural(n, 'healer', 'healers')}`,
   melee: (n: number): string => `${n} melee`,
   ranged: (n: number): string => `${n} ranged`,
-  /** `2 late`; `2 late (1 tank, 1 healer)`; a single part that is all of them drops its number:
-   *  `1 late (healer)`. */
-  late: (n: number, tanks: number, healers: number): string => {
-    const parts = [
-      { n: tanks, word: plural(tanks, 'tank', 'tanks') },
-      { n: healers, word: plural(healers, 'healer', 'healers') },
-    ].filter((part) => part.n > 0);
-    if (parts.length === 0) return `${n} late`;
-    const only = parts.length === 1 && parts[0]?.n === n;
-    const inner = only ? (parts[0]?.word ?? '') : parts.map((part) => `${part.n} ${part.word}`).join(', ');
-    return `${n} late (${inner})`;
-  },
   /** The class row's list name. */
   classRowLabel: 'Classes signed up',
   /** `Holy 3`. */
@@ -473,16 +464,28 @@ export interface BandLineArgs {
   size: number | null;
 }
 
-/** The clause around its state word: `you are ` / `Going` / ` as DPS`; no word while unsigned. The
- *  Overview's own row reads it alone, after the character's spec and level. */
+/** The answer as every surface states a player's own (shared.raid.answered, as Discord's /raid):
+ *  `Going` then ` as DPS`, or ` · Lightbrand as DPS` when the account has two or more characters;
+ *  the role only for Going and Late. No word while unsigned. The Overview's own row reads it
+ *  alone, after the character's spec and level. */
 export function bandClause({ state, role, characterName }: BandLineArgs): BandLineParts {
   if (state === null) return { head: 'you have not signed up yet', word: '', tail: '' };
   const word = SIGNED_UP_STATE_WORDS[state];
-  if (state === 'bench') return { head: 'you are on the ', word, tail: '' };
-  if (state === 'out') return { head: 'you answered ', word, tail: '' };
-  const on = characterName === undefined ? '' : ` on ${characterName}`;
-  const as = role === undefined ? '' : ` as ${raidCopy.roleLabels[role]}`;
-  return { head: 'you are ', word, tail: `${on}${as}` };
+  const attending = state === 'in' || state === 'late';
+  const as = attending && role !== undefined ? ` as ${raidCopy.roleLabels[role]}` : '';
+  return { head: '', word, tail: characterName === undefined ? as : `${SEP}${characterName}${as}` };
+}
+
+/** Stands in for the answer while the shared line is split around it. */
+const ANSWER_MARK = '{answer}';
+
+/** The shared `{raid}: {answer}` line around its answer, the night's when in the raid's place
+ *  (the band's `{Zone} →` link names the raid). */
+function answeredAround(when: string): { head: string; tail: string } {
+  const [head = '', tail = ''] = fillShared(sharedRaidAnswered, { raid: when, answer: ANSWER_MARK }).split(
+    ANSWER_MARK,
+  );
+  return { head, tail };
 }
 
 /** The band sentence in three parts, so the state word can read 600 `--strong` (spec 3.4). */
@@ -494,14 +497,18 @@ export interface BandLineParts {
 
 export function bandLineParts(args: BandLineArgs): BandLineParts {
   const clause = bandClause(args);
-  const count =
-    args.state === null
-      ? `. ${inLine(args.n, args.size)}.`
-      : `, ${args.n === 0 ? NOBODY_SIGNED_UP.toLowerCase() : countLine(args.n, args.size)}.`;
-  return { head: `${args.when}, ${clause.head}`, word: clause.word, tail: `${clause.tail}${count}` };
+  if (args.state === null) {
+    return { head: `${args.when}, ${clause.head}`, word: '', tail: `. ${inLine(args.n, args.size)}.` };
+  }
+  const around = answeredAround(args.when);
+  return {
+    head: around.head,
+    word: clause.word,
+    tail: `${around.tail}${clause.tail}${SEP}${countLine(args.n, args.size)}`,
+  };
 }
 
-/** The guild band's raid sentence: `Tonight 8 pm, you are Going as DPS, 23 of 40 signed up.` */
+/** The guild band's raid line: `Tonight 8 pm: Going as DPS · 23 of 40 signed up`. */
 export function bandLine(args: BandLineArgs): string {
   const { head, word, tail } = bandLineParts(args);
   return `${head}${word}${tail}`;
@@ -516,7 +523,7 @@ export function showsBandLine(verified: boolean, role: GuildViewerRole): boolean
 /** What the copied list needs from the comp rules (raid-comp.ts), passed in so this module stays
  *  free of the spec catalogue. */
 export interface CopyListComp {
-  /** The breakdown clauses: `3 tanks`, ..., `1 late (healer)`. */
+  /** The breakdown clauses: `3 tanks`, `7 healers (1 late)`, .... */
   breakdown: readonly string[];
   /** The class row's items in the game's order. */
   classes: readonly { name: string; count: number }[];

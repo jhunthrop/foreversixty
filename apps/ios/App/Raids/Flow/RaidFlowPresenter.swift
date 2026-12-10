@@ -321,7 +321,8 @@ struct RaidFlowPresenter {
             eyebrow: Copy.homeRaidTonight(guild: night.guildName, raid: night.zoneName),
             clock: home.clockParts(to: night.startsAt),
             aside: Copy.raidNightAside(when: time, counts: Copy.homeRaidCounts(in: night.coming.inCount, late: night.coming.late)),
-            tag: selected.map { Copy.raidNightYouAre(state: $0.label) } ?? Copy.raidChipNotSigned,
+            // The shared answer line (shared.raid.answered), as the push confirmation, the web top bar and Discord say it.
+            tag: selected.map { Copy.sharedRaidAnswered(raid: night.zoneName, answer: $0.label) } ?? Copy.raidChipNotSigned,
             answered: selected != nil,
             selected: selected,
             lateOpen: lateOpen && selected == .late,

@@ -149,7 +149,7 @@ func TestTheSpecPickSavesAndSignsUpWithItsRole(t *testing.T) {
 	}
 	// The next press asks nothing.
 	w.exec(t, `delete from guild_raid_signups`)
-	if rep := w.press(t, "bench"); !strings.Contains(rep.Message.Content, "on the Bench") {
+	if rep := w.press(t, "bench"); !strings.Contains(rep.Message.Content, ": Bench · Zulmara") {
 		t.Fatalf("next press = %+v", rep)
 	}
 }

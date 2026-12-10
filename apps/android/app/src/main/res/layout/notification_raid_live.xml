@@ -2,7 +2,7 @@
 <!--
     Raid night's ongoing notification (spec 2026-11-08 F2, mock m-android-lock): the zone's icon beside
     the zone and your answer with the countdown big at the end; expanded, the time and who is coming,
-    then In, Late, Bench and Out as four pills, your answer in the teal edge (token color.brand.tealEdge).
+    then Going, Late, Bench and Can't as four pills, your answer on the raised leather face in the gilt edge.
     Android draws at most three action buttons, so the four answers live here. Collapsed, the top row
     alone. The text keeps the system's notification text appearances, so it reads on light and dark shades.
 -->

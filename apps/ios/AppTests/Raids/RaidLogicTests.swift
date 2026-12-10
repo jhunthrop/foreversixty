@@ -143,7 +143,7 @@ struct RosterTests {
         #expect(roster.groups.map(\.kind) == [.tanks, .healers, .dps, .late, .bench, .out])
         #expect(roster.groups[0].rows.map(\.name) == ["Ironhide", "Kraggor", "Bramblehoof"])
         #expect(roster.groups[2].rows.first?.name == "Draknar")
-        #expect(roster.notSigned.map(\.name) == ["Brokk", "Zulmara", "Sennah"])
+        #expect(roster.notSigned.map(\.name) == ["Brokk", "Zulmara", "Varok", "Sennah", "Myrel"])
     }
 
     @Test("an empty role says so; an empty Late, Bench or Out is left out")

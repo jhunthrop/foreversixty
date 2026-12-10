@@ -3742,17 +3742,6 @@
         }
       }
     },
-    "guild.tab.planRaid": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan a raid"
-          }
-        }
-      }
-    },
     "guild.tab.progression": {
       "extractionState": "manual",
       "localizations": {
@@ -8461,17 +8450,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forever Sixty"
-          }
-        }
-      }
-    },
-    "menu.patchNotes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Patch notes"
           }
         }
       }
@@ -18900,6 +18878,17 @@
         }
       }
     },
+    "shared.nav.changelog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changelog"
+          }
+        }
+      }
+    },
     "shared.nav.guides": {
       "extractionState": "manual",
       "localizations": {
@@ -19172,6 +19161,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "shared.raid.plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan an event"
           }
         }
       }

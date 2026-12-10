@@ -51,12 +51,6 @@ public enum FSColor {
     public static let raised = Color(tokenHex: 0x170E09)
     public static let hover = Color(tokenHex: 0x241B15)
     public static let pressed = Color(tokenHex: 0x2E241D)
-    /// The one selected state's ground (owner 2026-11-09, design/reviews/2026-11-09-selected): on
-    /// the web the accent tint under a selected row, cell or tab and the viewer's own row, with the
-    /// accent bar or underline (elevation.selectedBar, selectedUnderline). Keyboard focus stays the
-    /// gold ring, so the two never read alike. The apps keep the gold wash until the mobile lane
-    /// adopts the palette.
-    public static let selected = Color(tokenHex: 0x0093B2, opacity: 0.16)
     public static let line = Color(tokenHex: 0x3D342D)
     public static let lineSoft = Color(tokenHex: 0x2C241F)
     public static let text = Color(tokenHex: 0xE3DFD9)
@@ -142,13 +136,6 @@ public enum FSColor {
     public static let cream = Color(tokenHex: 0xF3EEE2)
     /// c: the footer heading.
     public static let cream2 = Color(tokenHex: 0xFCEDCF)
-    /// c: the primary button (their Buy Now).
-    public static let teal = Color(tokenHex: 0x0F6064)
-    /// c: the primary button's edge (the site's primary button, exactly).
-    public static let tealEdge = Color(tokenHex: 0x408076)
-    /// s: the current tab's underline and the chart accent; as --color-selected-mark, every
-    /// selected, current and own mark (the bar, the underline, the Yours tag's edge).
-    public static let accent = Color(tokenHex: 0x0093B2)
     /// c: the secondary button (their Upgrade Now).
     public static let blue = Color(tokenHex: 0x114F72)
     public static let blueEdge = Color(tokenHex: 0x1D6A96)

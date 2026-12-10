@@ -72,7 +72,6 @@ import androidx.core.net.toUri
 import gg.foreversixty.app.R
 import gg.foreversixty.app.common.SavedAnswerStrip
 import gg.foreversixty.app.designsystem.FsColor
-import gg.foreversixty.app.designsystem.FsType
 import gg.foreversixty.app.designsystem.FsRadius
 import gg.foreversixty.app.model.RaidView
 import gg.foreversixty.app.raids.logic.RaidChip
@@ -246,13 +245,16 @@ private fun calendarIntent(raid: RaidView, facts: RaidFacts, location: String, l
 fun RaidHead(raid: RaidView, facts: RaidFacts, clock: RaidClock, now: () -> Instant, guildName: String?) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val large = isLargeText()
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.raid_eyebrow), style = FsType.label, color = FsColor.ledgerMetalGilt, maxLines = 1, softWrap = false)
-            ChipTag(facts.chip)
-            if (!large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2, maxLines = 1) }
+        // A planned raid reads as the board's head, as on iOS and the web; any other state keeps its
+        // chip and the guild.
+        if (facts.chip != RaidChip.Planned) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                ChipTag(facts.chip)
+                if (!large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2, maxLines = 1) }
+            }
+            // Large text: the guild name drops to its own line.
+            if (large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
         }
-        // Large text: the guild name drops to its own line.
-        if (large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
         if (raid.title != raid.zoneName) {
             Text(stringResource(R.string.raids_zoneSuffix, raid.zoneName).trim(), style = ScaledType.body, color = FsColor.ledgerInk2)
         }

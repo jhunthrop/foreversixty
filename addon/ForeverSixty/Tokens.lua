@@ -14,12 +14,6 @@ local Tokens = {
 			raised = "170e09",
 			hover = "241b15",
 			pressed = "2e241d",
-			--- The one selected state's ground (owner 2026-11-09, design/reviews/2026-11-09-selected): on
-			--- the web the accent tint under a selected row, cell or tab and the viewer's own row, with the
-			--- accent bar or underline (elevation.selectedBar, selectedUnderline). Keyboard focus stays the
-			--- gold ring, so the two never read alike. The apps keep the gold wash until the mobile lane
-			--- adopts the palette.
-			selected = "0093b2",
 			line = "3d342d",
 			lineSoft = "2c241f",
 			text = "e3dfd9",
@@ -122,13 +116,6 @@ local Tokens = {
 			cream = "f3eee2",
 			--- c: the footer heading.
 			cream2 = "fcedcf",
-			--- c: the primary button (their Buy Now).
-			teal = "0f6064",
-			--- c: the primary button's edge (the site's primary button, exactly).
-			tealEdge = "408076",
-			--- s: the current tab's underline and the chart accent; as --color-selected-mark, every
-			--- selected, current and own mark (the bar, the underline, the Yours tag's edge).
-			accent = "0093b2",
 			--- c: the secondary button (their Upgrade Now).
 			blue = "114f72",
 			blueEdge = "1d6a96",
@@ -385,9 +372,6 @@ local Tokens = {
 			parchmentGold = "7a5a0c",
 			--- A muted label on the quest frame's parchment.
 			parchmentMuted = "5c4f3c",
-			--- The primary (teal) button under the cursor in the addon's window: forever.teal lifted a step,
-			--- so the hover reads on the umber plate (design/specs/2026-11-14-addon-brand.md section 2.5).
-			tealHover = "12727a",
 			--- The secondary (blue) button under the cursor in the addon's window: forever.blue lifted a
 			--- step (design/specs/2026-11-14-addon-brand.md section 2.5).
 			blueHover = "17608a",
@@ -614,9 +598,6 @@ local Tokens = {
 		crestRing = 2,
 	},
 	alpha = {
-		base = {
-			selected = 0.16,
-		},
 		legacy = {
 			lineCard = 0.55,
 		},

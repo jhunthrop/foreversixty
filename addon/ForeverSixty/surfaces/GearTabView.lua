@@ -397,7 +397,7 @@ end
 
 -- Draw ---------------------------------------------------------------------------------------------
 
---- The Conditions row at a band with a Raid-ready list (`condition` teal), else hidden. The doll's top.
+--- The Conditions row at a band with a Raid-ready list (`condition`), else hidden. The doll's top.
 local function drawConditions(view, input, band, condition)
 	local G = GearTabView.LAYOUT
 	if not GearTab.hasRaidList(input, band) then

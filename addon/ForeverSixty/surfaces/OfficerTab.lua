@@ -233,7 +233,8 @@ function OfficerTab.cells(row)
 	local dash = { text = L.offDash, hex = "muted" }
 	local cells = { score = dash, attendance = dash, signup = dash, gap = dash, enchants = dash, ilvl = dash }
 	if type(row.score) == "number" then
-		cells.score = { text = string.format("%d", row.score), tierHex = Theme.panelTierHex(row.tier, Theme.HEX.body) }
+		-- Plain ink: a score is not an item, so it never takes a quality colour.
+		cells.score = { text = string.format("%d", row.score) }
 	end
 	if type(row.attendance) == "number" then
 		cells.attendance = { text = string.format(L.guildPercent, row.attendance) }
@@ -354,9 +355,6 @@ local function drawRow(view, parent, row, index, y)
 		local value = cells[column.key]
 		local region = cell(view, parent, key .. "." .. column.key, columnX(OfficerTab.COLUMNS, position), top,
 			column.width, value.text, value.hex or "body", column.right)
-		if value.tierHex ~= nil then
-			region:SetTextColor(Theme.rgb(value.tierHex))
-		end
 		if old and value.hex == nil then
 			region:SetTextColor(Theme.rgb(Theme.HEX.muted))
 		end

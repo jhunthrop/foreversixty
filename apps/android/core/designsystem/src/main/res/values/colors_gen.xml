@@ -8,8 +8,6 @@
     <color name="fs_hover">#FF241B15</color>
     <color name="fs_line">#FF3D342D</color>
     <color name="fs_kill">#FF7FD48A</color>
-    <!-- color.forever.tealEdge: c: the primary button's edge (the site's primary button, exactly). -->
-    <color name="fs_teal_edge">#FF408076</color>
     <!-- color.forever.killWash: The home-screen widget's checked answer: the kill colour as a wash under its kill underline. -->
     <color name="fs_kill_wash">#2E7FD48A</color>
     <!-- color.forever.shadeAnswer: A raid-night answer's pill on the system notification shade: a quiet grey that reads on its light and dark shades alike. -->

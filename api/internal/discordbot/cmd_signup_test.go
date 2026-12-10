@@ -50,7 +50,7 @@ func TestSignupCommand(t *testing.T) {
 		w.addRaid(t, w.gid, time.Now().Add(96*time.Hour))
 		w.exec(t, `update guild_raids set zone = 'event:guild', title = 'Guild meeting'`)
 		rep := w.signupCmd(t, opt(optStatus, "in"))
-		if !strings.HasPrefix(rep.Message.Content, "Zulmara is going for Guild meeting, "+w.day()+".") {
+		if !strings.HasPrefix(rep.Message.Content, "Guild meeting, "+w.day()+": Going · Zulmara · ") {
 			t.Fatalf("reply = %q, want no role for a guild event (events spec §3.5)", rep.Message.Content)
 		}
 	})
@@ -58,7 +58,7 @@ func TestSignupCommand(t *testing.T) {
 		for _, c := range []struct{ zone, title, want string }{
 			{"raid:onyxias-lair", "Onyxia's Lair", "Onyxia's Lair, {d}: Late · Zulmara as DPS"},
 			{"dungeon:ragefire-chasm", "Ragefire Chasm", "Ragefire Chasm, {d}: Late · Zulmara as DPS"},
-			{"event:guild", "Guild meeting", "Zulmara is Late for Guild meeting, {d}. Add a note for the officers on the event page."},
+			{"event:guild", "Guild meeting", "Guild meeting, {d}: Late · Zulmara"},
 		} {
 			w := newPressWorld(t)
 			w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true)

@@ -14,3 +14,5 @@ export const sharedRaidAnswerCant = 'Can\'t';
 export const sharedRaidAnswered = '{raid}: {answer}';
 /** {n} late */
 export const sharedRaidRoleLate = '{n} late';
+/** Plan an event */
+export const sharedRaidPlan = 'Plan an event';

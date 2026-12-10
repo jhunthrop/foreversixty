@@ -26,13 +26,6 @@ var ColorBaseHover = color.NRGBA{R: 0x24, G: 0x1B, B: 0x15, A: 0xFF}
 
 var ColorBasePressed = color.NRGBA{R: 0x2E, G: 0x24, B: 0x1D, A: 0xFF}
 
-// The one selected state's ground (owner 2026-11-09, design/reviews/2026-11-09-selected): on the
-// web the accent tint under a selected row, cell or tab and the viewer's own row, with the accent
-// bar or underline (elevation.selectedBar, selectedUnderline). Keyboard focus stays the gold ring,
-// so the two never read alike. The apps keep the gold wash until the mobile lane adopts the
-// palette.
-var ColorBaseSelected = color.NRGBA{R: 0x00, G: 0x93, B: 0xB2, A: 0x29}
-
 var ColorBaseLine = color.NRGBA{R: 0x3D, G: 0x34, B: 0x2D, A: 0xFF}
 
 var ColorBaseLineSoft = color.NRGBA{R: 0x2C, G: 0x24, B: 0x1F, A: 0xFF}
@@ -187,16 +180,6 @@ var ColorForeverCream = color.NRGBA{R: 0xF3, G: 0xEE, B: 0xE2, A: 0xFF}
 
 // c: the footer heading.
 var ColorForeverCream2 = color.NRGBA{R: 0xFC, G: 0xED, B: 0xCF, A: 0xFF}
-
-// c: the primary button (their Buy Now).
-var ColorForeverTeal = color.NRGBA{R: 0x0F, G: 0x60, B: 0x64, A: 0xFF}
-
-// c: the primary button's edge (the site's primary button, exactly).
-var ColorForeverTealEdge = color.NRGBA{R: 0x40, G: 0x80, B: 0x76, A: 0xFF}
-
-// s: the current tab's underline and the chart accent; as --color-selected-mark, every selected,
-// current and own mark (the bar, the underline, the Yours tag's edge).
-var ColorForeverAccent = color.NRGBA{R: 0x00, G: 0x93, B: 0xB2, A: 0xFF}
 
 // c: the secondary button (their Upgrade Now).
 var ColorForeverBlue = color.NRGBA{R: 0x11, G: 0x4F, B: 0x72, A: 0xFF}

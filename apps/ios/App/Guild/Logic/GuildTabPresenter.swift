@@ -159,7 +159,7 @@ struct GuildTabPresenter {
     static let gearGapsShown = 3
     /// Missing raids: at least this many of the last 30 days' nights, and present at under half.
     static let missingNights = 4
-    /// Plan a raid names the next two planned raids, as the Calendar row does.
+    /// Plan an event names the next two planned raids, as the Calendar row does.
     static let plannedShown = 2
     /// A setup step still to do (api/internal/guilds/setup.go SetupTodo).
     static let setupTodo = "todo"
@@ -352,7 +352,7 @@ struct GuildTabPresenter {
         let planned = upcoming.isEmpty ? Copy.guildTabNonePlanned : upcoming.map { raid in
             Copy.raidPagesCalendarItem(zone: raid.title, weekday: String(clock.weekday(raid.startsAt).prefix(3)))
         }.joined(separator: ", ")
-        var rows = [OfficerShortcut(kind: .plan, title: Copy.guildTabPlanRaid, line: planned, count: nil)]
+        var rows = [OfficerShortcut(kind: .plan, title: Copy.sharedRaidPlan, line: planned, count: nil)]
         let waiting = max(inputs.applicants.count, inputs.badge?.applicants ?? 0)
         let newest = inputs.applicants.first.map { Copy.guildTabApplicant(name: $0.name, kind: $0.kind, level: $0.level) }
         let line = newest.map { waiting > 1 ? Copy.guildTabApplicantMore(first: $0, n: waiting - 1) : $0 }

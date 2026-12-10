@@ -3,9 +3,11 @@
 // section 6, gap PG1): the page's title and lead, the Show filter, the month heads, the
 // returning visitor's tag, the empty line, the Coming up block and the site entries' action links.
 import type { ChangelogShow } from './entries';
+import { sharedNavChangelog } from '../copy/shared/nav.generated';
 
 export const changelogCopy = {
-  docTitle: 'Changelog',
+  /** The page's one name, the apps' menu entry too (shared.nav.changelog). */
+  docTitle: sharedNavChangelog,
   description: 'Everything that changed in World of Warcraft: Forever and on this site, dated and sourced.',
   title: 'What changed',
   showLabel: 'Show',

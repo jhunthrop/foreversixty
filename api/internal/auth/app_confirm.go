@@ -30,7 +30,7 @@ var appConfirmCopy = struct {
 // only kind its CSP admits. The one link is the click the flow needs. Round 5 within that
 // (design/mocks/directions/app_confirm.py): the painted band fading into the painted earth, the
 // wordmark as the site's header draws it (seal, then the name in Marcellus), the title, then one
-// framed panel with the teal primary and the not-you line (the title and the button say the
+// framed panel with the oxblood primary and the not-you line (the title and the button say the
 // rest; ai-slop review 2026-11-10).
 var appConfirmPage = template.Must(template.New("confirm").Parse(`<!doctype html>
 <html lang="en">
@@ -158,7 +158,7 @@ border:1px solid %[12]s;border-radius:%[13]dpx;background:%[14]s;color:%[15]s;fo
 		cssColor(brand.ColorForeverBand), brand.FontTitle, cssColor(brand.ColorForeverCream),
 		cssColor(brand.ColorBaseRaised), cssColor(brand.ColorForeverPanelEdge), brand.RadiusPlate,
 		cssColor(brand.ColorForeverFrameLine), brand.RadiusPlate-4,
-		cssColor(brand.ColorForeverTealEdge), brand.RadiusField, cssColor(brand.ColorForeverTeal), cssColor(brand.ColorBaseStrong),
+		cssColor(brand.ColorLedgerOxbloodEdge), brand.RadiusField, cssColor(brand.ColorLedgerOxblood), cssColor(brand.ColorLedgerRibbonInk),
 		brand.StrokeFocus, cssColor(brand.ColorBaseGold), cssColor(brand.ColorForeverMutedCard),
 		columnWidth, wordmarkGap, wordmarkSize, title.TrackingEm,
 		typeCSS(title, title.Size, title.LineHeight), typeCSS(small, small.Size, small.LineHeight),

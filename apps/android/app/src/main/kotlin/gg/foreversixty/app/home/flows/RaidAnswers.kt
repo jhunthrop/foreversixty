@@ -58,7 +58,7 @@ enum class LateChipsStyle(val asks: Boolean, val chipHeight: Dp, val gap: Dp) {
     Asked(asks = true, chipHeight = FLOW_CHIP_SMALL, gap = 0.dp),
 }
 
-/** 15, 30 and 60 min, the chosen one teal (F1); they wrap at large text rather than clip their minutes. */
+/** 15, 30 and 60 min, the chosen one on the gilt edge (F1); they wrap at large text rather than clip their minutes. */
 @Composable
 private fun LateMinuteChips(selected: Int?, enabled: Boolean, style: LateChipsStyle, onLate: (Int) -> Unit) {
     val label = stringResource(R.string.raid_tab_howLate)

@@ -319,7 +319,7 @@ func TestPressCopyMatchesTheSpec(t *testing.T) {
 		"Moved":       {pressCopy.Moved, outcome(5)},
 		"Raid":        {pressCopy.Raid, outcome(6)},
 		"NoRaid":      {pressCopy.NoRaid, specString(t, pressHeading, "`/raid`", 5, nil)},
-		"CountOpen":   {pressCopy.CountOpen, " " + specString(t, pressHeading, "Post fields", 12, nil) + "."},
+		"CountOpen":   {pressCopy.CountOpen, specString(t, pressHeading, "Post fields", 12, nil)},
 	}
 	for name, c := range checks {
 		if c[0] != c[1] {

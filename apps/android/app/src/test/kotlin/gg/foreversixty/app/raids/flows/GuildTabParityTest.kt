@@ -128,7 +128,7 @@ object GuildTabFixtures {
     )
 
     private val officerRows = listOf(
-        OfficerShortcut(OfficerKind.Plan, "Plan a raid", "Onyxia Wed, Barrow Deeps Sat", null),
+        OfficerShortcut(OfficerKind.Plan, "Plan an event", "Onyxia Wed, Barrow Deeps Sat", null),
         OfficerShortcut(OfficerKind.Applications, "Applications", "Mirelle, Holy Priest 60", "1 waiting"),
         OfficerShortcut(OfficerKind.Setup, "Setup", "Addon sync to go", "5 of 6 done"),
     )

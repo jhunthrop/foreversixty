@@ -337,14 +337,6 @@ describe('counts', () => {
     expect([compCopy.melee(7), compCopy.ranged(5)]).toEqual(['7 melee', '5 ranged']);
   });
 
-  it('names the late roles, a single part that is all of them without its number', () => {
-    expect(compCopy.late(1, 0, 1)).toBe('1 late (healer)');
-    expect(compCopy.late(2, 1, 1)).toBe('2 late (1 tank, 1 healer)');
-    expect(compCopy.late(3, 0, 1)).toBe('3 late (1 healer)');
-    expect(compCopy.late(2, 0, 0)).toBe('2 late');
-    expect(compCopy.late(2, 0, 2)).toBe('2 late (healers)');
-  });
-
   it('offers to show them all', () => {
     expect(showAll(7)).toBe(str('Show more', 0, { n: '7' }));
   });
@@ -382,13 +374,13 @@ describe('bandLine', () => {
 
   it('follows the Late, Bench and Out sentences', () => {
     expect(bandLine({ ...base, state: 'late', role: 'tank' })).toBe(
-      'Tonight 8 pm, you are Late as Tank, 23 of 40 signed up.',
+      'Tonight 8 pm: Late as Tank · 23 of 40 signed up',
     );
     expect(bandLine({ ...base, state: 'bench', role: 'tank' })).toBe(
-      'Tonight 8 pm, you are on the Bench, 23 of 40 signed up.',
+      'Tonight 8 pm: Bench · 23 of 40 signed up',
     );
     expect(bandLine({ ...base, state: 'out', role: 'tank' })).toBe(
-      "Tonight 8 pm, you answered Can't, 23 of 40 signed up.",
+      "Tonight 8 pm: Can't · 23 of 40 signed up",
     );
   });
 
@@ -410,41 +402,41 @@ describe('bandLine', () => {
 
   it('drops the size when unknown', () => {
     expect(bandLine({ ...base, size: null, state: 'in', role: 'healer' })).toBe(
-      'Tonight 8 pm, you are Going as Healer, 23 signed up.',
+      'Tonight 8 pm: Going as Healer · 23 signed up',
     );
   });
 
   it('names the character when the account has more than one', () => {
     expect(bandLine({ ...base, state: 'in', role: 'dps', characterName: 'Lightbrand' })).toBe(
-      'Tonight 8 pm, you are Going on Lightbrand as DPS, 23 of 40 signed up.',
+      'Tonight 8 pm: Going · Lightbrand as DPS · 23 of 40 signed up',
     );
-    expect(specCell(SPEC, HEADING, 'Band line')[7]).toBe('you are Going on {Name} as {Role}');
+    expect(specCell(SPEC, HEADING, 'Band line')[7]).toBe('{when}: Going · {Name} as {Role}');
   });
 });
 
 describe('bandLineParts', () => {
   const base = { when: 'Tonight 8 pm', n: 23, size: 40 as number | null };
 
-  it('splits the sentence around its state word', () => {
+  it('splits the shared answer line around its answer', () => {
     expect(bandLineParts({ ...base, state: 'in', role: 'dps' })).toEqual({
-      head: 'Tonight 8 pm, you are ',
+      head: 'Tonight 8 pm: ',
       word: 'Going',
-      tail: ' as DPS, 23 of 40 signed up.',
+      tail: ' as DPS · 23 of 40 signed up',
     });
     expect(bandLineParts({ ...base, state: 'bench', role: 'dps' })).toEqual({
-      head: 'Tonight 8 pm, you are on the ',
+      head: 'Tonight 8 pm: ',
       word: 'Bench',
-      tail: ', 23 of 40 signed up.',
+      tail: ' · 23 of 40 signed up',
     });
     expect(bandLineParts({ ...base, state: 'late', role: 'tank', characterName: 'Late' })).toEqual({
-      head: 'Tonight 8 pm, you are ',
+      head: 'Tonight 8 pm: ',
       word: 'Late',
-      tail: ' on Late as Tank, 23 of 40 signed up.',
+      tail: ' · Late as Tank · 23 of 40 signed up',
     });
   });
 
   it('says nobody rather than 0 signed up', () => {
-    expect(bandLineParts({ ...base, n: 0, state: 'out' }).tail).toBe(', nobody signed up yet.');
+    expect(bandLineParts({ ...base, n: 0, state: 'out' }).tail).toBe(' · Nobody signed up yet');
   });
 
   it('has no state word while unsigned', () => {

@@ -2105,9 +2105,6 @@ const MenuShowLow = "Show low-level characters ({n})"
 // MenuHideLow is menu.hideLow: Hide low-level characters
 const MenuHideLow = "Hide low-level characters"
 
-// MenuPatchNotes is menu.patchNotes: Patch notes
-const MenuPatchNotes = "Patch notes"
-
 // MenuOfflineData is menu.offlineData: Offline data
 const MenuOfflineData = "Offline data"
 
@@ -4738,9 +4735,6 @@ const GuildTabPages = "Pages"
 
 // GuildTabOfficer is guild.tab.officer: Officer
 const GuildTabOfficer = "Officer"
-
-// GuildTabPlanRaid is guild.tab.planRaid: Plan a raid
-const GuildTabPlanRaid = "Plan a raid"
 
 // GuildTabNonePlanned is guild.tab.nonePlanned: None planned
 const GuildTabNonePlanned = "None planned"

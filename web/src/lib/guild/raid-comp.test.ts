@@ -145,12 +145,14 @@ describe('specPicks', () => {
 });
 
 describe('the count clauses', () => {
-  it('reads melee and ranged in place of DPS, a zero clause kept, the late roles named', () => {
-    const counts = { tanks: 3, healers: 7, dps: 12, melee: 7, ranged: 5, late: 1 };
-    expect(compBreakdownParts(counts, { tanks: 0, healers: 1 }).join(' · ')).toBe(
-      '3 tanks · 7 healers · 7 melee · 5 ranged · 1 late (healer)',
+  it('reads melee and ranged in place of DPS, a zero clause kept, each role with its own late', () => {
+    const counts = { tanks: 3, healers: 7, dps: 12, melee: 7, ranged: 5, late: 2 };
+    const none = { tanks: 0, healers: 0, melee: 0, ranged: 0 };
+    expect(compBreakdownParts(counts, { ...none, healers: 1, ranged: 1 }).join(' · ')).toBe(
+      '3 tanks · 7 healers (1 late) · 7 melee · 5 ranged (1 late)',
     );
-    expect(compBreakdownParts({ ...counts, tanks: 0, late: 0 }, { tanks: 0, healers: 0 })).toEqual([
+    expect(compBreakdownParts(counts, { ...none, healers: 1 }).at(-1)).toBe('1 late');
+    expect(compBreakdownParts({ ...counts, tanks: 0, late: 0 }, none)).toEqual([
       '0 tanks',
       '7 healers',
       '7 melee',
@@ -158,7 +160,7 @@ describe('the count clauses', () => {
     ]);
   });
 
-  it('takes the late roles from the rows’ groups', () => {
+  it('takes the late roles from the rows’ groups when the API sends no late_groups', () => {
     const raid = {
       counts: { in: 1, late: 2, bench: 0, out: 0, tanks: 1, healers: 0, dps: 0, melee: 0, ranged: 0 },
       signups: [
@@ -167,7 +169,7 @@ describe('the count clauses', () => {
         signup('Mendara', 'priest', 'priest-holy', 'healer', 'late', 'healer'),
       ],
     };
-    expect(raidBreakdownParts(raid).at(-1)).toBe('2 late (1 tank, 1 healer)');
+    expect(raidBreakdownParts(raid).slice(0, 2)).toEqual(['1 tank (1 late)', '0 healers (1 late)']);
   });
 
   it('glues each shown clause with no-break spaces, so it wraps only between clauses', () => {
@@ -176,7 +178,7 @@ describe('the count clauses', () => {
       signups: [signup('Mendara', 'priest', 'priest-holy', 'healer', 'late', 'healer')],
     };
     const line = raidBreakdownLine(raid);
-    expect(line.split(' · ')).toEqual(['0 tanks', '1 healer', '0 melee', '0 ranged', '1 late (healer)']);
+    expect(line.split(' · ')).toEqual(['0 tanks', '1 healer (1 late)', '0 melee', '0 ranged']);
   });
 
   it('reads a row with no group by its role, DPS as ranged', () => {
@@ -271,7 +273,7 @@ describe('signupListText (spec 4.2)', () => {
   it('writes the count line, the class line and one line per group, names with spec and class', () => {
     expect(signupListText(ONYXIA, CHICAGO).split('\n')).toEqual([
       "Onyxia's Lair · Thu 10 Dec, 8 pm CST · <t:1796954400:F>",
-      '6 of 40: 2 tanks, 1 healer, 1 melee, 1 ranged, 1 late (healer)',
+      '6 of 40: 2 tanks, 1 healer (1 late), 1 melee, 1 ranged',
       'Classes: Warrior 2, Hunter 2, Priest 2',
       'Tanks: Brokk (Fury Warrior), Kraggor (Protection Warrior)',
       'Healers: Mendara (Holy Priest)',

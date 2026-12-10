@@ -79,7 +79,7 @@ struct ProfileMenuSummary: Equatable {
         let title = switch destination {
         case .guides: Copy.sharedNavGuides
         case .tiers: Copy.sharedNavTierList
-        case .patchNotes: Copy.menuPatchNotes
+        case .patchNotes: Copy.sharedNavChangelog
         case .sims: Copy.sharedNavSim
         case .reports: Copy.sharedNavReports
         case .planner: Copy.sharedNavPlanner

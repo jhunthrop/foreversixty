@@ -261,7 +261,7 @@ internal fun RaidNightBlock(live: RaidLiveModel, roles: List<RoleLine>) {
     }
 }
 
-/** A full-width 48 dp button under a panel's line: the flat teal primary, else the secondary. */
+/** A full-width 48 dp button under a panel's line: the oxblood enamel primary, else the gilt-bronze secondary. */
 @Composable
 internal fun RaidWideButton(label: String, primary: Boolean, onClick: () -> Unit) {
     val kind = if (primary) BrandButtonKind.Primary else BrandButtonKind.Secondary

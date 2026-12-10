@@ -2533,9 +2533,6 @@ enum Copy {
     /// Hide low-level characters
     static var menuHideLow: String { text("menu.hideLow") }
 
-    /// Patch notes
-    static var menuPatchNotes: String { text("menu.patchNotes") }
-
     /// Offline data
     static var menuOfflineData: String { text("menu.offlineData") }
 
@@ -5854,9 +5851,6 @@ enum Copy {
     /// Officer
     static var guildTabOfficer: String { text("guild.tab.officer") }
 
-    /// Plan a raid
-    static var guildTabPlanRaid: String { text("guild.tab.planRaid") }
-
     /// None planned
     static var guildTabNonePlanned: String { text("guild.tab.nonePlanned") }
 
@@ -6440,6 +6434,9 @@ enum Copy {
         format("shared.raid.roleLate", n)
     }
 
+    /// Plan an event
+    static var sharedRaidPlan: String { text("shared.raid.plan") }
+
     /// Guides
     static var sharedNavGuides: String { text("shared.nav.guides") }
 
@@ -6460,6 +6457,9 @@ enum Copy {
 
     /// Rankings
     static var sharedNavRankings: String { text("shared.nav.rankings") }
+
+    /// Changelog
+    static var sharedNavChangelog: String { text("shared.nav.changelog") }
 
     /// Get the addon and companion
     static var sharedCtaGetAddonAndCompanion: String { text("shared.cta.getAddonAndCompanion") }

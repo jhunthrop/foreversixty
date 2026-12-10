@@ -30,7 +30,7 @@ struct OfficerRow: View {
         }
     }
 
-    /// Lock sign-ups is the officer row's one primary; Copy the list beside it is the outline.
+    /// Lock sign-ups and Copy the list are the gilt-bronze plate, the web's RAID_BUTTON.
     private func lockButton(locked: Bool, ended: Bool) -> some View {
         Button { Task { await controller.toggleLock() } } label: {
             HStack(spacing: 8) {
@@ -42,7 +42,7 @@ struct OfficerRow: View {
                 Text(locked ? Copy.officerUnlock : Copy.officerLock)
             }
         }
-        .buttonStyle(BrandButtonStyle(.primary, height: Self.buttonHeight, fullWidth: false))
+        .buttonStyle(BrandButtonStyle(.secondary, height: Self.buttonHeight, fullWidth: false))
         .disabled(ended || !controller.facts.canLock || controller.offline)
     }
 
@@ -55,7 +55,7 @@ struct OfficerRow: View {
                 Text(controller.copied ? Copy.officerCopied : Copy.officerCopy)
             }
         }
-        .buttonStyle(BrandButtonStyle(.quiet, height: Self.buttonHeight, fullWidth: false))
+        .buttonStyle(BrandButtonStyle(.secondary, height: Self.buttonHeight, fullWidth: false))
         .disabled(ended)
     }
 }

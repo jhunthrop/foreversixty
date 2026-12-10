@@ -271,7 +271,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
         }
         val line = newest?.let { if (waiting > 1) res.getString(R.string.guild_tab_applicantMore, it, waiting - 1) else it }
         val rows = mutableListOf(
-            OfficerShortcut(OfficerKind.Plan, res.getString(R.string.guild_tab_planRaid), planned, null),
+            OfficerShortcut(OfficerKind.Plan, res.getString(R.string.shared_raid_plan), planned, null),
             OfficerShortcut(
                 OfficerKind.Applications, res.getString(R.string.guild_tab_applications),
                 line ?: res.getString(R.string.guild_tab_noApplications),
@@ -340,7 +340,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
             val rules = if (ruleset.equals("pvp", ignoreCase = true)) "PvP" else ruleset.replaceFirstChar { it.titlecase(Locale.US) }
             return "${Codes.region(region)} $rules"
         }
-        /** Plan a raid names the next two planned raids, as the Calendar row does. */
+        /** Plan an event names the next two planned raids, as the Calendar row does. */
         const val PLANNED_SHOWN = 2
         const val SETUP_TODO = "todo"
         private const val SEPARATOR = " · "

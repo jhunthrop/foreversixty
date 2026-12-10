@@ -16,7 +16,7 @@ func TestAnEventSignUpAsksNoSpec(t *testing.T) {
 	paladin(t, w)
 	w.exec(t, `update guild_raids set zone = 'event:guild', title = 'Guild meeting' where id = $1`, w.raidID)
 	rep := w.press(t, "in")
-	if len(rep.Message.Embeds) != 0 || !strings.HasPrefix(rep.Message.Content, "Zulmara is going") {
+	if len(rep.Message.Embeds) != 0 || !strings.Contains(rep.Message.Content, ": Going · Zulmara · ") {
 		t.Fatalf("event press = %+v", rep.Message)
 	}
 	for _, row := range rep.Message.Components {
@@ -53,7 +53,7 @@ func TestOutTakesTheOneSignedUpCharacter(t *testing.T) {
 	w := newPressWorld(t)
 	w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true)
 	w.addChar(t, w.gid, w.uid, keyDusk, "Duskstrider", true)
-	if rep := w.pick(t, "in", keyZulmara); !strings.HasPrefix(rep.Message.Content, "Zulmara is going") {
+	if rep := w.pick(t, "in", keyZulmara); !strings.Contains(rep.Message.Content, ": Going · Zulmara") {
 		t.Fatalf("in = %+v", rep.Message)
 	}
 	rep := w.press(t, "out")
