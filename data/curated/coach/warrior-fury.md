@@ -4,7 +4,7 @@ role: dps
 status: full
 version: first full edition
 sources:
-  - web/src/content/guides/warrior/fury.md
+  - data/curated/raid-builds.json
   - data/curated/apl/warrior-fury.json
   - data/builds/1.60.1.70790/spellconst/warrior.json
   - logs/engine/mechanics/consumables/catalogue.json
