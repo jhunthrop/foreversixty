@@ -607,7 +607,8 @@ local function chooseSlot(slots, equipped, weights, weapon)
 		end
 	end
 	for _, slot in ipairs(slots) do
-		local score = Progress.itemScore(equipped[slot].stats, weights, slot, weapon)
+		local worn = equipped[slot]
+		local score = Progress.itemScore(worn.stats, weights, Progress.handSlot(slot, worn), weapon)
 		if bestScore == nil or score < bestScore then
 			best, bestScore = slot, score
 		end

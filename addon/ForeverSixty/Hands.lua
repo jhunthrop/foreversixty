@@ -3,9 +3,9 @@
 -- class that may dual wield. The talents say it first (Rules.HAND_TALENTS: Fury's Dual Wield
 -- Specialization and Furious Precision against Arms' Two-Handed Weapon Specialization); a class
 -- or a build with no hand talents takes it from its BiS (a two-hander picked for the main hand,
--- or a one-hand weapon picked for the off hand). The off-hand weapon's own DPS has no measured
--- term (Progress.itemScore counts it at 0), so without this a two-hander's full DPS always beat
--- a pair; with "dual", Progress.weaponVerdict holds a two-hander out of the main hand instead.
+-- or a one-hand weapon picked for the off hand). The scores price each hand type by its own
+-- measured terms (Gear.weaponTerm's byHand); with "dual", Progress.weaponVerdict also holds a
+-- two-hander out of the main hand whatever the swap scores, as the talents chose the pair.
 -- Only the player's own verdicts carry it: another player's talents are not read here.
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}

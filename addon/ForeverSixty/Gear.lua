@@ -601,6 +601,11 @@ end
 --- `dps` is the DPS per point the gain is counted in (a sim's own wins); with none
 --- (a gain in score) the figure's own. nil when the figure's weaponDps is 0 or
 --- missing (casters, healers) or there is no DPS per point to divide by.
+---
+--- A band whose figure carries `hands` (a melee spec whose class picks both hand types) adds
+--- `byHand`: the two-hander's, the pair's main hand's and its off hand's own terms, and the gap
+--- (the two-hand character's DPS minus the pair's), all in the same reference-stat points, with
+--- the reference weapons the gap was measured with (Progress.handsGap).
 function Gear.weaponTerm(figure, dps)
 	local weaponDps = type(figure) == "table" and tonumber(figure.weaponDps) or nil
 	if weaponDps == nil or weaponDps <= 0 then
@@ -610,8 +615,19 @@ function Gear.weaponTerm(figure, dps)
 	if perPoint == nil or perPoint <= 0 then
 		return nil
 	end
-	return { slot = figure.reference == "ranged_attack_power" and "ranged" or "main_hand",
+	local term = { slot = figure.reference == "ranged_attack_power" and "ranged" or "main_hand",
 		weight = weaponDps / perPoint }
+	local hands = figure.hands
+	if term.slot == "main_hand" and type(hands) == "table" and type(hands.refs) == "table" then
+		term.byHand = {
+			two_hand = (tonumber(hands.twoHand) or 0) / perPoint,
+			main_hand = (tonumber(hands.mainHand) or 0) / perPoint,
+			off_hand = (tonumber(hands.offHand) or 0) / perPoint,
+			gap = (tonumber(hands.gap) or 0) / perPoint,
+			refs = hands.refs,
+		}
+	end
+	return term
 end
 
 --- The client's INVTYPE_* -> the site's slot names an item may occupy.

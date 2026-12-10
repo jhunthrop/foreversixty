@@ -206,16 +206,41 @@ local function inUnit(delta, dpsPerPoint)
 	return delta
 end
 
+--- The scoring slot of a two-hander in the main hand (Progress.handSlot): its own measured term
+--- where a band carries one (Gear.weaponTerm's byHand), else the main hand's.
+local TWO_HAND_SLOT = "two_hand"
+
 --- What one point of a weapon's own DPS is worth in `slot` under `weapon`
---- (Gear.weaponTerm's { slot, weight }: the band's measured term, in
---- reference-stat points): its weight on the slot it was measured on, 0 on any
---- other (the off hand, a hunter's melee weapon) and with no term (feral
---- druids, casters, healers, tanks).
+--- (Gear.weaponTerm's { slot, weight, byHand }: the band's measured terms, in
+--- reference-stat points). With `byHand`, each hand type's own: "two_hand" (a
+--- two-hander, Progress.handSlot), the main hand of a pair and its off hand.
+--- Otherwise its weight on the slot it was measured on (a two-hander's main hand
+--- too), 0 on any other (the off hand, a hunter's melee weapon) and with no term
+--- (feral druids, casters, healers, tanks).
 local function weaponWeight(slot, weapon)
-	if type(weapon) ~= "table" or weapon.slot ~= slot then
+	if type(weapon) ~= "table" then
+		return 0
+	end
+	if type(weapon.byHand) == "table" and type(weapon.byHand[slot]) == "number" then
+		return weapon.byHand[slot]
+	end
+	if slot == TWO_HAND_SLOT then
+		slot = "main_hand"
+	end
+	if weapon.slot ~= slot then
 		return 0
 	end
 	return tonumber(weapon.weight) or 0
+end
+
+--- The slot `item` ({ equipLocation } or a worn { equipLoc }) is scored in when it goes in
+--- `slot`: "two_hand" for a two-hander in the main hand, else `slot` itself.
+function Progress.handSlot(slot, item)
+	local location = type(item) == "table" and (item.equipLocation or item.equipLoc) or nil
+	if slot == "main_hand" and location == "INVTYPE_2HWEAPON" then
+		return TWO_HAND_SLOT
+	end
+	return slot
 end
 
 --- An item's score in `slot` under `weights`: its stat line (Gear.score), plus
@@ -344,8 +369,8 @@ function Progress.slotVerdict(slot, plan, worn, weights, dpsPerPoint, weapon)
 	-- copy, a second copy) is two items, scored, never a match.
 	local sameLink = plan == nil or worn == nil or plan.link == nil or worn.link == nil or plan.link == worn.link
 	local scored = weights ~= nil and plannedItemId ~= nil and hasAnyStat(plan.stats)
-	local function score(stats)
-		return Progress.itemScore(stats, weights, slot, weapon)
+	local function score(item)
+		return Progress.itemScore(item.stats, weights, Progress.handSlot(slot, item), weapon)
 	end
 	local state, delta
 	if plannedItemId ~= nil and plannedItemId == equippedItemId and sameLink then
@@ -353,20 +378,21 @@ function Progress.slotVerdict(slot, plan, worn, weights, dpsPerPoint, weapon)
 		delta = scored and 0 or nil
 	elseif equippedItemId == nil then
 		state = "empty"
-		delta = scored and -score(plan.stats) or nil
+		delta = scored and -score(plan) or nil
 	elseif plannedItemId == nil then
 		state = "noplan"
 	else
-		delta = scored and (score(worn.stats) - score(plan.stats)) or nil
+		delta = scored and (score(worn) - score(plan)) or nil
 		state = (delta ~= nil and delta > 0) and "better" or "behind"
 	end
 	local contributions
 	if scored and state ~= "match" then
 		local sides = {}
 		if worn ~= nil then
-			sides[1] = { stats = worn.stats, slot = slot }
+			sides[1] = { stats = worn.stats, slot = Progress.handSlot(slot, worn) }
 		end
-		contributions = Progress.contributions({ stats = plan.stats, slot = slot }, sides, weights, weapon)
+		contributions = Progress.contributions({ stats = plan.stats, slot = Progress.handSlot(slot, plan) }, sides,
+			weights, weapon)
 	end
 	return {
 		slot = slot,
@@ -386,12 +412,33 @@ local ONE_HAND_WEAPONS = { INVTYPE_WEAPON = true, INVTYPE_WEAPONOFFHAND = true }
 --- worn two-hander, "hands" a two-hander for a player whose hands are a pair (Hands).
 Progress.HELD_OUT = { blocked = true, hands = true }
 
---- Whether the player fights with a pair (`weapon.hands`, Hands' answer on the weapon term) and
---- the off hand holds a one-hand weapon now: a two-hander is then no upgrade at any score, as the
---- off hand's own DPS has no measured term to set against it.
+--- Whether a worn off-hand item is a weapon (a pair's second hand), not a shield or a held item.
+local function isPairWeapon(wornOff)
+	return wornOff ~= nil and ONE_HAND_WEAPONS[wornOff.equipLoc] == true
+end
+
+--- Whether the player fights with a pair (`weapon.hands`, Hands' answer from the talents) and
+--- the off hand holds a one-hand weapon now: a two-hander is then no upgrade at any score, the
+--- talents' own choice, whatever the measured terms say of the swap.
 local function handsHoldPair(wornOff, weapon)
-	return type(weapon) == "table" and weapon.hands == Rules.HANDS.DUAL
-		and wornOff ~= nil and ONE_HAND_WEAPONS[wornOff.equipLoc] == true
+	return type(weapon) == "table" and weapon.hands == Rules.HANDS.DUAL and isPairWeapon(wornOff)
+end
+
+--- What a two-hander is worth over a pair beyond each side's own score, in reference-stat points:
+--- the band's measured gap (the two-hand character's DPS minus the pair's, Gear.weaponTerm's
+--- byHand) less what this scoring gives the two-hander it was measured with, plus what it gives
+--- the pair. A two-hander against a pair is then the gap plus each side's score against its own
+--- reference weapon, with the reference weapons' stats valued as `weights` value everything.
+--- 0 with no measured hands.
+function Progress.handsGap(weights, weapon)
+	local byHand = type(weapon) == "table" and weapon.byHand or nil
+	if type(byHand) ~= "table" or type(byHand.refs) ~= "table" then
+		return 0
+	end
+	local refs = byHand.refs
+	return byHand.gap - Progress.itemScore(refs.twoHand, weights, TWO_HAND_SLOT, weapon)
+		+ Progress.itemScore(refs.mainHand, weights, "main_hand", weapon)
+		+ Progress.itemScore(refs.offHand, weights, "off_hand", weapon)
 end
 
 --- One hand slot's verdict, with the two hands as one pair: the rule the
@@ -433,11 +480,13 @@ function Progress.weaponVerdict(slot, hovered, wornMain, wornOff, weights, dpsPe
 			if wornMain ~= nil then
 				worn = worn + Progress.itemScore(wornMain.stats, weights, "main_hand", weapon)
 			end
-			delta = worn - Progress.itemScore(hovered.stats, weights, "main_hand", weapon)
+			-- From a pair to a two-hander: the measured gap between the hand types (Progress.handsGap).
+			local gap = isPairWeapon(wornOff) and Progress.handsGap(weights, weapon) or 0
+			delta = worn - Progress.itemScore(hovered.stats, weights, TWO_HAND_SLOT, weapon) - gap
 		end
 		return {
 			slot = slot,
-			contributions = scored and Progress.contributions({ stats = hovered.stats, slot = "main_hand" }, {
+			contributions = scored and Progress.contributions({ stats = hovered.stats, slot = TWO_HAND_SLOT }, {
 				{ stats = wornOff.stats, slot = "off_hand" },
 				wornMain ~= nil and { stats = wornMain.stats, slot = "main_hand" } or nil,
 			}, weights, weapon) or nil,
@@ -657,8 +706,9 @@ function Progress.pairPartner(hovered, wornMain, bagLinks, weights, dpsPerPoint,
 	if best == nil then
 		return nil
 	end
-	local delta = Progress.itemScore(wornMain.stats, weights, "main_hand", weapon)
+	local delta = Progress.itemScore(wornMain.stats, weights, TWO_HAND_SLOT, weapon)
 		- Progress.itemScore(hovered.stats, weights, "main_hand", weapon) - bestScore
+		+ Progress.handsGap(weights, weapon)
 	return {
 		item = best,
 		delta = inUnit(delta, dpsPerPoint),
