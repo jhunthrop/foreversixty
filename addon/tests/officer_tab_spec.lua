@@ -8,7 +8,9 @@ local helper = require("spec_helper")
 local mock = require("wow_mock")
 local L = require("Locale")
 
-local START = "2026-12-10T02:00:00Z"
+-- A raid tomorrow: the Officer tab draws the roster of a raid still to come, so a fixed date
+-- would turn every roster check red once it passed.
+local START = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time() + 24 * 3600)
 
 --- A guild roster entry as Theme.guildRoster reads it.
 local function member(name, classToken, rankIndex, level, online)
