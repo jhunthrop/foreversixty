@@ -567,12 +567,12 @@ func (a *Accumulator) deathRows() []Death {
 	out := make([]Death, 0, len(a.deaths))
 	for _, d := range a.deaths {
 		row := d.Death
-		row.Last = copySlice(d.Last)
+		row.Last = a.blameAll(d.GUID, copySlice(d.Last))
 		row.Heals = copySlice(d.Heals)
 		row.AurasHeld = a.nameAuraRefs(copySlice(d.AurasHeld))
 		row.AurasLost = a.nameAuraRefs(copySlice(d.AurasLost))
 		if kb := d.KillingBlow; kb != nil {
-			blow := *kb
+			blow := a.blame(d.GUID, *kb)
 			row.KillingBlow = &blow
 		}
 		out = append(out, row)

@@ -165,11 +165,14 @@ type Accumulator struct {
 	// a combatant snapshot can be named by any line that mentions the
 	// spell, not only an aura line on the same target.
 	spellNames map[int64]string
-	casts      map[castKey]*castRow
-	pending    map[castKey]time.Time
-	exchanges  map[exchangeKey]*ExchangeRow
-	resources  map[resourceKey]*resourceTrack
-	threat     map[string]float64
+	// creatureCasts is the creature that last cast each spell name, so a boss debuff the
+	// game writes as its carrier's own aura can be laid at the caster's door (blame.go).
+	creatureCasts map[string]string
+	casts         map[castKey]*castRow
+	pending       map[castKey]time.Time
+	exchanges     map[exchangeKey]*ExchangeRow
+	resources     map[resourceKey]*resourceTrack
+	threat        map[string]float64
 	// threatBy is per-target threat: player guid -> enemy guid -> the pair.
 	threatBy map[string]map[string]*threatPair
 	// engaged is the last instant each hostile unit dealt or took damage,
@@ -212,6 +215,7 @@ func New(o Options) *Accumulator {
 		recentHeals:     map[string][]HealRef{},
 		auras:           map[auraKey]*auraTrack{},
 		spellNames:      map[int64]string{},
+		creatureCasts:   map[string]string{},
 		casts:           map[castKey]*castRow{},
 		pending:         map[castKey]time.Time{},
 		exchanges:       map[exchangeKey]*ExchangeRow{},
@@ -376,6 +380,7 @@ func (a *Accumulator) addNow(e event.Event) {
 	}
 	a.addDamageAndHealing(e)
 	a.addCastsAndExchanges(e)
+	a.noteCreatureCast(e)
 	a.noteMechanicCast(e)
 	a.notePhase(e)
 	a.noteTaunt(e)
