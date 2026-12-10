@@ -4,7 +4,6 @@ role: dps
 status: full
 version: first full edition
 sources:
-  - web/src/content/guides/warrior/fury.md
   - data/curated/apl/warrior-fury.json
   - data/builds/1.60.1.70790/spellconst/warrior.json
   - logs/engine/mechanics/consumables/catalogue.json
@@ -27,7 +26,6 @@ The best Fury warrior on Forever plays two weapons as one rage engine. From fort
 - resource: rage at the cap. A full bar is rage thrown away; Heroic Strike is the answer, and Bloodrage pressed on a full bar is a wasted cooldown.
 - idle: late to the boss after a move or a phase change, swinging at nothing while the boss walks.
 - uptime: Battle Shout lapsing in a long fight, usually after a death or a phase change.
-- adherence: buttons outside the list taking globals Bloodthirst and Whirlwind could have used.
 - ranks: a rotation spell at an older rank than your level calls for, because the trainer visit was skipped.
 - preparation: a missing food, elixir or sharpening stone, or a combat potion never used.
 - death: dying inside Death Wish, or standing where the boss cleaves.
@@ -45,7 +43,6 @@ The best Fury warrior on Forever plays two weapons as one rage engine. From fort
 - drill.ranks: Visit your trainer every time you level, then check Bloodthirst, Whirlwind, Execute, Heroic Strike and Battle Shout against the rank your level calls for.
 - drill.preparation: Before every boss, check food, elixirs, a stone on both weapons, and from forty-six a Mighty Rage Potion on your bars. Do it on the walk to the pull, not after it.
 - drill.death: Before the pull, find the spot behind the boss, out of its cleave. With Death Wish running, keep a healing potion on a key you can reach without looking.
-- drill.adherence: On trash pulls, play only Bloodrage, Death Wish, Battle Shout, Execute, Bloodthirst, Whirlwind, Reckless Swings, Berserker Rage and Heroic Strike for three minutes. Anything else on your bars waits.
 
 ## Voice
 

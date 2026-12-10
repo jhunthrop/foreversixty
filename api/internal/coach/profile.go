@@ -3,7 +3,7 @@ package coach
 import "strconv"
 
 // Profile is one player's measurements on one fight, the §11.1 coach_profiles.profile
-// jsonb (about 1 KB). The pool's median is a Profile too, which F1–F8 read through the
+// jsonb (about 1 KB). The pool's median is a Profile too, which F1–F7 read through the
 // accessors. Task 17 builds it from a fight and writes it.
 type Profile struct {
 	AliveMS   int64 `json:"alive_ms"`
@@ -20,7 +20,6 @@ type Profile struct {
 	ManaLowFirstMS  *int64             `json:"mana_low_first_ms,omitempty"`
 	OverhealByRank  map[string]float64 `json:"overheal"` // heal spell id (the rank) -> %
 	DefensiveUptime map[string]float64 `json:"defensive"`
-	Adherence       *float64           `json:"adherence,omitempty"`
 	Consumables     map[string]bool    `json:"consumables"` // category -> present at the pull
 }
 
@@ -42,14 +41,6 @@ func (p Profile) OverhealOf(spellID int64) (float64, bool) {
 // DefensiveOf is a defensive aura's uptime %.
 func (p Profile) DefensiveOf(spellID int64) (float64, bool) {
 	return bySpellID(p.DefensiveUptime, spellID)
-}
-
-// AdherenceOf is the rotation adherence, 0 to 1.
-func (p Profile) AdherenceOf() (float64, bool) {
-	if p.Adherence == nil {
-		return 0, false
-	}
-	return *p.Adherence, true
 }
 
 // SpellKey is the profile maps' key for a spell id (jsonb object keys are strings).

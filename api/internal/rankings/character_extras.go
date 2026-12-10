@@ -108,8 +108,7 @@ func (s *Store) identity(ctx context.Context, ref *CharacterRef) error {
 // CharacterLevels is each of keys' level as the site knows it, every key present in the
 // answer and nil when no source knows its level: the level the character page shows
 // (identity's rule, newestLevel), from the Battle.net import or the stored addon export's
-// level= section, whichever is newer. One query for all keys. The rater reads it once per
-// fight for the rotation adherence band (api/internal/rating/adherence.go).
+// level= section, whichever is newer. One query for all keys.
 func CharacterLevels(ctx context.Context, q character.Querier, keys []string) (map[string]*int, error) {
 	rows, err := q.Query(ctx,
 		`select k.key, c.level, c.imported_at, ae.export, ae.captured_at

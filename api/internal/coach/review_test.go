@@ -255,14 +255,14 @@ func TestReview_LinksAndBasisLabels(t *testing.T) {
 	}
 }
 
-func TestReview_HealerHasNoIdleOrAdherence(t *testing.T) {
-	// holy with long idle and low adherence -> neither code; no title, detail or strength contains "heal more"
-	p := Review(holyIdleAndOffRotation(t))
+func TestReview_HealerHasNoIdle(t *testing.T) {
+	// holy with long idle -> no idle finding; no title, detail or strength contains "heal more"
+	p := Review(holyIdleLong(t))
 	if p.Status != StatusReady {
 		t.Fatal(p.Status)
 	}
 	for _, f := range p.Findings {
-		if f.Code == CodeIdle || f.Code == CodeAdherence {
+		if f.Code == CodeIdle {
 			t.Errorf("a healer got %s", f.Code)
 		}
 		if strings.Contains(strings.ToLower(f.Title+f.Detail), "heal more") {
@@ -283,7 +283,6 @@ func TestReview_HealerHasNoIdleOrAdherence(t *testing.T) {
 func TestReview_NoRuleFileSkipsItsChecksAndSaysSo(t *testing.T) {
 	in := furyThreeFindings(t)
 	in.Tables.Rules = SpecRules{}
-	in.Tables.RotationOK = true
 	p := Review(in)
 	line := "Core casts, uptimes and the rotation: the coach doesn't know the Fury rotation yet."
 	if n := countOf(p.CouldNotCheck, line); n != 1 || p.CouldNotCheck[2] != line {

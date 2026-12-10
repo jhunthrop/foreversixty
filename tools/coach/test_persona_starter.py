@@ -74,10 +74,17 @@ def test_starter_has_no_digits_outside_drills(tmp_path: Path) -> None:
     assert not re.search(r"\d", strip_section(strip_front_matter(out), "## Drills"))
 
 
-def test_healer_starter_never_says_heal_more_and_skips_idle_and_adherence(tmp_path: Path) -> None:
+def test_healer_starter_never_says_heal_more_and_skips_idle(tmp_path: Path) -> None:
     out = run_starter("druid-restoration", tmp_path)
     assert "heal more" not in strip_voice_rule_lines(out).lower()
-    assert "drill.idle:" not in out and "drill.adherence:" not in out
+    assert "drill.idle:" not in out
+
+
+def test_no_starter_names_rotation_adherence(tmp_path: Path) -> None:
+    for slug in ("mage-frost", "warrior-arms", "druid-feral-bear"):
+        out = run_starter(slug, tmp_path)
+        assert "adherence" not in out.lower()
+    assert "adherence" not in ps.ROLE_CODES["dps"] and "adherence" not in ps.ROLE_CODES["tank"]
 
 
 def test_voice_section_is_the_shared_text(tmp_path: Path) -> None:

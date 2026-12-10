@@ -141,7 +141,7 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 			t.Fatalf("last_raid = %+v", lr)
 		}
 		if b := lr.Bosses[0]; b.Name != "Lucifron" || b.Percentile != 71 || b.BiggestLoss != "downtime" ||
-			b.LossSeconds != 18 || len(b.ConsumablesMissed) != 1 || b.Adherence == nil || *b.Adherence != 0.82 {
+			b.LossSeconds != 18 || len(b.ConsumablesMissed) != 1 {
 			t.Errorf("last_raid boss = %+v", b)
 		}
 		lv := byType[messageLootValues]
@@ -152,23 +152,5 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 			a.RequestedAt != "2026-11-04T14:11:00Z" {
 			t.Errorf("ack = %+v", a)
 		}
-	})
-
-	// adherence is optional (contract 3): absent until the rotation task lands, so a
-	// last_raid without it decodes strictly and stays without it.
-	t.Run("a last_raid boss without adherence decodes and round trips", func(t *testing.T) {
-		lr := byType[messageLastRaid]
-		lr.Bosses = append([]LastRaidBoss(nil), lr.Bosses...)
-		lr.Bosses[0].Adherence = nil
-		b, err := json.Marshal(lr)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if bytes.Contains(b, []byte("adherence")) {
-			t.Fatalf("adherence is on the wire: %s", b)
-		}
-		var again MessageEntry
-		contractStrict(t, b, &again)
-		contractRoundTrip(t, b, again)
 	})
 }

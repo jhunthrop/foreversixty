@@ -88,11 +88,6 @@ const (
 	BasisIdleTop = "Top {n} {Spec} {classPlural} on {Boss} ({size}): {ref}% active. You: {you}%."
 	BasisIdle    = "From your log. Downtime and time spent dead are left out."
 
-	TitleAdherence        = "{pct}% of casts on the rotation"
-	DetailAdherence       = "Most-cast spells outside the written rotation: {spells}."
-	BasisAdherenceTop     = "Top {n} {Spec} {classPlural} on {Boss} ({size}): {ref}% on the rotation. You: {you}%."
-	BasisAdherenceWritten = "Measured against the written {Spec} rotation. Under {floor}% is flagged."
-
 	TitleNoFood           = "No food at the pull"
 	DetailNoFood          = "You pulled with {items} but no food."
 	DetailNoFlaskBare     = "You pulled with no flask."
@@ -137,10 +132,9 @@ const (
 	DetailDiedNotUsed          = "{Killer} killed you at {t}. {Spell} was not used this pull."
 	DetailDiedNotUsedAvoidable = "{Killer} killed you at {t}, and this boss lets you avoid it. {Spell} was not used this pull."
 
-	StrengthCasts     = "{Spell}: {you} casts a minute. Top {n}: {ref}."
-	StrengthCastsSim  = "{Spell}: {you} casts a minute. Our guide's rotation, simulated: {ref}."
-	StrengthAdherence = "{pct}% of your casts were on the written rotation. Top {n}: {ref}%."
-	StrengthOverheal  = "{Spell} (Rank {r}): {pct}% overheal. Top {n}: {ref}%."
+	StrengthCasts    = "{Spell}: {you} casts a minute. Top {n}: {ref}."
+	StrengthCastsSim = "{Spell}: {you} casts a minute. Our guide's rotation, simulated: {ref}."
+	StrengthOverheal = "{Spell} (Rank {r}): {pct}% overheal. Top {n}: {ref}%."
 
 	LinkDeathInGapSentence = "The {Spell} gap at {gap} includes your death at {t}."
 	LinkNoFlaskMana        = "You pulled without a flask and your mana ran out from {t}."
@@ -164,7 +158,6 @@ const (
 	detailUptimeMore             = "Also low: {others}."
 	uptimeMoreItem               = "{Aura} {pct}%"
 	coreMoreEntry                = "{Spell} {n}"
-	adherenceEntry               = "{Spell} ({n})"
 	prepMissingFlask             = "a flask"
 	prepMissingFood              = "food"
 	prepMissingOil               = "a weapon oil or stone"
@@ -187,7 +180,6 @@ const (
 	StemPotions   = "Unused combat potions"
 	StemRaidBuffs = "Missing raid buffs"
 	StemDeath     = "Early deaths"
-	StemAdherence = "Casts off the rotation"
 )
 
 // The §8.1 rows that are lists, in the order the table gives them: the in-game slot names
@@ -217,8 +209,6 @@ func orderedValues[K cmp.Ordered](m map[K]string) []string {
 // experienceCopy is every §8.1 string by the key in the table's first column.
 var experienceCopy = map[string]string{
 	"TitleIdle": TitleIdle, "DetailIdle": DetailIdle, "BasisIdleTop": BasisIdleTop, "BasisIdle": BasisIdle,
-	"TitleAdherence": TitleAdherence, "DetailAdherence": DetailAdherence,
-	"BasisAdherenceTop": BasisAdherenceTop, "BasisAdherenceWritten": BasisAdherenceWritten,
 	"TitleNoFood": TitleNoFood, "DetailNoFood": DetailNoFood, "DetailNoFlaskBare": DetailNoFlaskBare,
 	"DetailNoFoodBare": DetailNoFoodBare, "DetailAlsoMissing": DetailAlsoMissing,
 	"TitleNoWeaponEnchant": TitleNoWeaponEnchant, "DetailNoWeaponEnchant": DetailNoWeaponEnchant,
@@ -235,12 +225,12 @@ var experienceCopy = map[string]string{
 	"KillerPlayerMelee": KillerPlayerMelee, "KillerPet": KillerPet, "TitleDiedNotUsed": TitleDiedNotUsed,
 	"DetailDiedNotUsed": DetailDiedNotUsed, "DetailDiedNotUsedAvoidable": DetailDiedNotUsedAvoidable,
 	"StrengthCasts": StrengthCasts, "StrengthCastsSim": StrengthCastsSim,
-	"StrengthAdherence": StrengthAdherence, "StrengthOverheal": StrengthOverheal,
-	"LinkDeathInGap": LinkDeathInGapSentence, "LinkNoFlaskMana": LinkNoFlaskMana, "LinkPotionDeath": LinkPotionDeath,
+	"StrengthOverheal": StrengthOverheal,
+	"LinkDeathInGap":   LinkDeathInGapSentence, "LinkNoFlaskMana": LinkNoFlaskMana, "LinkPotionDeath": LinkPotionDeath,
 	"StemUptime": StemUptime, "StemIdle": StemIdle, "StemCapped": StemCapped, "StemOutOfMana": StemOutOfMana,
 	"StemLowRank": StemLowRank, "StemHealRank": StemHealRank, "StemNoFlask": StemNoFlask,
 	"StemNoFood": StemNoFood, "StemEnchants": StemEnchants, "StemPotions": StemPotions,
-	"StemRaidBuffs": StemRaidBuffs, "StemDeath": StemDeath, "StemAdherence": StemAdherence,
+	"StemRaidBuffs": StemRaidBuffs, "StemDeath": StemDeath,
 	"DetailCapped": DetailCapped, "BasisCapOwnBar": BasisCapOwnBar, "DetailOutOfManaDeath": DetailOutOfManaDeath,
 	"DetailPotionsOne":   DetailPotionsOne,
 	"pool_lacks_measure": PoolLacksMeasure, "title_no_weapon_oil": TitleNoWeaponOil,
@@ -251,7 +241,7 @@ var experienceCopy = map[string]string{
 	"CannotTalentAura": CannotTalentAura, "CannotOthersDebuff": CannotOthersDebuff,
 	"cannot_death_killer": CannotDeathKiller,
 	"basisUptimeValue":    basisUptimeValue, "detailUptimeMore": detailUptimeMore, "uptimeMoreItem": uptimeMoreItem,
-	"coreMoreEntry": coreMoreEntry, "adherenceEntry": adherenceEntry,
+	"coreMoreEntry":    coreMoreEntry,
 	"prepMissingFlask": prepMissingFlask, "prepMissingFood": prepMissingFood, "prepMissingOil": prepMissingOil,
 	"prepMissingEnchant": prepMissingEnchant, "prepMissingPotions": prepMissingPotions,
 	"prepMissingBlessing": prepMissingBlessing, "prepIncomplete": prepIncomplete,

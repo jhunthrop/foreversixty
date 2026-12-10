@@ -7,20 +7,19 @@ import (
 	"strings"
 )
 
-// needsRuleFile are the checks a spec's rule file drives (core abilities, owned auras,
-// and the rotation check that ships with them).
-var needsRuleFile = []Code{CodeCoreCasts, CodeUptime, CodeAdherence}
+// needsRuleFile are the checks a spec's rule file drives (core abilities and owned auras).
+var needsRuleFile = []Code{CodeCoreCasts, CodeUptime}
 
-// reviewCheck is one of the eight checks and the code its finding carries.
+// reviewCheck is one of the seven checks and the code its finding carries.
 type reviewCheck struct {
 	code Code
 	run  check
 }
 
-// reviewChecks is F1–F8 in check order: the order the couldn't-check lines follow.
+// reviewChecks is F1–F7 in check order: the order the couldn't-check lines follow.
 var reviewChecks = []reviewCheck{
 	{CodeCoreCasts, coreCasts}, {CodeUptime, uptime}, {CodeIdle, idle}, {CodeResource, resource},
-	{CodeRanks, ranks}, {CodePreparation, preparation}, {CodeDeath, death}, {CodeAdherence, adherence},
+	{CodeRanks, ranks}, {CodePreparation, preparation}, {CodeDeath, death},
 }
 
 // checked is one check's outcome with its code.

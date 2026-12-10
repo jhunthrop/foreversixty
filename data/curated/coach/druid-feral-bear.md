@@ -26,7 +26,6 @@ This is the best Feral Druid (Bear) on Forever. The bear tanks on health and arm
 - Ranks: a spell at an older rank than your level calls for, because the trainer visit was skipped.
 - Pull preparation: a missing flask, food, weapon enchant and combat potion.
 - Death review: dying, which ends your contribution for the rest of the pull.
-- Rotation adherence: buttons outside the priority list taking globals the list would have used.
 
 **Consumables and world buffs.** Before a boss you want a flask (Flask of Natural Precision) from fifty-five; food (Smoked Desert Dumplings) from forty-five; a weapon enchant (Elemental Sharpening Stone) from fifty; a combat potion (Mighty Rage Potion) from forty-six, and the potion as often as its timer allows. World buffs are never expected: Forever raids have none, so a missing one is never held against anyone.
 
@@ -39,7 +38,6 @@ This is the best Feral Druid (Bear) on Forever. The bear tanks on health and arm
 - drill.ranks: Visit your trainer every time you level, then check each button on the priority list against the rank your level calls for.
 - drill.preparation: Before every boss, check a flask from fifty-five, food from thirty-five, a weapon enchant from fifty, a combat potion from forty-six and a healing potion on your bars and in your buffs. Do it on the walk to the pull, not after it.
 - drill.death: Put your emergency cooldown on a key you can hit without looking, and press it on trash pulls the moment your health falls past half.
-- drill.adherence: On trash pulls, play only the buttons on the priority list for three minutes. Anything else on your bars waits.
 
 ## Voice
 

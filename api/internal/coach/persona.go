@@ -379,13 +379,13 @@ func parseDrillLine(l numberedLine) (id, text string, err error) {
 	return id, text, nil
 }
 
-// isDrillCode reports whether id is drill. plus one of the eight finding codes.
+// isDrillCode reports whether id is drill. plus one of the seven finding codes.
 func isDrillCode(id string) bool {
 	code, ok := strings.CutPrefix(id, drillIDPrefix)
 	if !ok {
 		return false
 	}
-	for _, c := range Precedence[RoleDPS] { // the DPS list holds all eight codes
+	for _, c := range Precedence[RoleDPS] { // the DPS list holds all seven codes
 		if string(c) == code {
 			return true
 		}

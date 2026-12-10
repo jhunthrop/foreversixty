@@ -26,7 +26,6 @@ This is the best Protection Paladin on Forever. Protection tanks with a shield a
 - Ranks: a spell at an older rank than your level calls for, because the trainer visit was skipped.
 - Pull preparation: a missing flask, food and combat potion.
 - Death review: dying, which ends your contribution for the rest of the pull.
-- Rotation adherence: buttons outside the priority list taking globals the list would have used.
 
 **Consumables and world buffs.** Before a boss you want a flask (Flask of Natural Precision) from fifty-five; food (Baked Salmon) from forty-five; a combat potion (Major Spellblasting Potion) from fifty-five, and the potion as often as its timer allows. World buffs are never expected: Forever raids have none, so a missing one is never held against anyone.
 
@@ -39,7 +38,6 @@ This is the best Protection Paladin on Forever. Protection tanks with a shield a
 - drill.ranks: Visit your trainer every time you level, then check each button on the priority list against the rank your level calls for. Sometimes the right one is a lower, cheaper rank.
 - drill.preparation: Before every boss, check a flask from fifty-five, food from thirty-five, a combat potion from forty-nine and a healing potion on your bars and in your buffs. Do it on the walk to the pull, not after it.
 - drill.death: From twenty, put Templar's Bulwark on a key you can hit without looking, and press it on trash pulls when your health falls to about a third. Divine Shield and Divine Protection wait for Forbearance to fade.
-- drill.adherence: On trash pulls, play only the buttons on the priority list for three minutes. Anything else on your bars waits.
 
 ## Voice
 

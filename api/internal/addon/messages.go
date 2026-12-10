@@ -198,9 +198,7 @@ type SimSlot struct {
 
 // LastRaidBoss is one rated boss fight inside a last_raid message: the card's
 // overall as the percentile, and the facts the rater stored with it
-// (api/internal/rating/last_raid.go). Adherence is the rotation adherence the rater
-// stored (api/internal/rating/adherence.go), absent when it could not be worked out and
-// for a fight rated before migration 0037.
+// (api/internal/rating/last_raid.go).
 type LastRaidBoss struct {
 	Name              string   `json:"name"`
 	Percentile        int      `json:"percentile"`
@@ -208,7 +206,6 @@ type LastRaidBoss struct {
 	LossSeconds       int      `json:"loss_seconds"`
 	Deaths            int      `json:"deaths"`
 	ConsumablesMissed []string `json:"consumables_missed"`
-	Adherence         *float64 `json:"adherence,omitempty"`
 }
 
 // LootItemValue is one item's worth inside a loot_values message.
@@ -628,7 +625,7 @@ func (s *Service) lastRaidMessages(ctx context.Context, keys []string, now time.
 		}
 		m.Bosses = append(m.Bosses, LastRaidBoss{
 			Name: f.Boss, Percentile: int(math.Round(f.Overall)), BiggestLoss: f.BiggestLoss,
-			LossSeconds: f.LossSeconds, Deaths: f.Deaths, ConsumablesMissed: missed, Adherence: f.Adherence,
+			LossSeconds: f.LossSeconds, Deaths: f.Deaths, ConsumablesMissed: missed,
 		})
 	}
 	// A raid whose fights no log or fight row ever named has no boss to show.

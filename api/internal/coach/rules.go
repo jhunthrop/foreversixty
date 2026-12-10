@@ -56,12 +56,6 @@ const (
 	DeathMajorBeforePct = 75.0
 	DeathPotionWindowMS = 10_000
 
-	// F8 rotation adherence.
-	AdherenceFiresPoints   = 10.0
-	AdherenceFiresUnderPct = 85.0
-	AdherenceMajorPoints   = 25.0
-	OffRotationShown       = 3
-
 	// The pool (§11.1).
 	PoolMinPlayers = 20
 	PoolTopN       = 25
@@ -75,9 +69,9 @@ const (
 )
 
 // Precedence is the order within a severity tier (§6.3). A role's list holds only the
-// findings that role gets: a healer has no idle and no adherence.
+// findings that role gets: a healer has no idle.
 var Precedence = map[string][]Code{
-	RoleDPS:    {CodeDeath, CodeCoreCasts, CodeIdle, CodePreparation, CodeUptime, CodeResource, CodeAdherence, CodeRanks},
+	RoleDPS:    {CodeDeath, CodeCoreCasts, CodeIdle, CodePreparation, CodeUptime, CodeResource, CodeRanks},
 	RoleHealer: {CodeDeath, CodeResource, CodeRanks, CodeCoreCasts, CodePreparation, CodeUptime},
-	RoleTank:   {CodeDeath, CodeUptime, CodeCoreCasts, CodeIdle, CodePreparation, CodeResource, CodeAdherence, CodeRanks},
+	RoleTank:   {CodeDeath, CodeUptime, CodeCoreCasts, CodeIdle, CodePreparation, CodeResource, CodeRanks},
 }

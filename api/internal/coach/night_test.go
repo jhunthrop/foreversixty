@@ -82,8 +82,7 @@ func TestStem_EveryTitleForm(t *testing.T) {
 		{CodePreparation, "No Arcane Intellect at the pull", StemRaidBuffs},
 		{CodePreparation, "2 raid buffs missing", StemRaidBuffs},
 		{CodeDeath, "Died at 1:02 with Shield Wall ready", StemDeath},
-		{CodeAdherence, "71% of casts on the rotation", StemAdherence},
-		{CodeAdherence + "x", "Something new", "Something new"},
+		{CodeDeath + "x", "Something new", "Something new"},
 	}
 	for _, c := range cases {
 		if got := Stem(Finding{Code: c.code, Title: c.title}); got != c.want {

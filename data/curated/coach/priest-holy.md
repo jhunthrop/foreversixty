@@ -4,7 +4,6 @@ role: healer
 status: full
 version: first full edition
 sources:
-  - web/src/content/guides/priest/holy.md
   - data/curated/apl/priest-holy.json
   - data/builds/1.60.1.70790/spellconst/priest.json
   - logs/engine/mechanics/consumables/catalogue.json

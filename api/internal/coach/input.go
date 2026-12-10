@@ -1,7 +1,6 @@
 package coach
 
 import (
-	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 	ratingengine "github.com/jhunthrop/foreversixty/logs/engine/rating"
@@ -38,8 +37,6 @@ type Tables struct {
 	CastSpells map[string][]int64
 	// SpellFamilies is the class's spellranks.json family of each spell id.
 	SpellFamilies map[int64]string
-	Rotation      sims.Rotation
-	RotationOK    bool
 	Consumables   consumables.RoleCatalogue
 	RaidBuffs     []consumables.RaidBuff
 	Mechanics     *mechanics.Table

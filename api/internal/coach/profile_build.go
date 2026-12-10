@@ -1,7 +1,6 @@
 package coach
 
 import (
-	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 )
 
@@ -27,9 +26,6 @@ func BuildProfile(in Input) Profile {
 	}
 	measureAuras(in, c, &p)
 	measureResources(in, c, &p)
-	if in.Row.Role != RoleHealer && in.Tables.RotationOK {
-		p.Adherence = rating.FightAdherence(in.Fight, in.Row, in.Tables.Rotation)
-	}
 	return p
 }
 

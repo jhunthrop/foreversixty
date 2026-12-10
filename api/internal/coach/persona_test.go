@@ -99,7 +99,7 @@ func TestPersonaVersion_StableAcrossCheckouts(t *testing.T) {
 }
 
 // refusal is a mutation of the fixture, the line the loader must name and a message part.
-// Fixture lines: spec 2, Drills heading 19, drill.death 27, What they know 15, Voice 30.
+// Fixture lines: spec 2, Drills heading 19, drill.death 27, What they know 15, Voice 29.
 type refusal struct {
 	mutate func(string) string
 	line   int
@@ -109,23 +109,23 @@ type refusal struct {
 func TestParsePersona_Refuses(t *testing.T) {
 	const drillsHeading = 19
 	cases := map[string]refusal{
-		"digit in prose":      {insertAfter("## Voice", "Press it 3 times."), 31, "digit"},
+		"digit in prose":      {insertAfter("## Voice", "Press it 3 times."), 30, "digit"},
 		"digit in What":       {insertAfter("## What they know", "Press it 3 times."), 16, "digit"},
 		"digit in Who":        {insertAfter("## Who they are", "Press it 3 times."), 12, "digit"},
-		"exclamation":         {insertAfter("## Voice", "Go!"), 31, "exclamation"},
+		"exclamation":         {insertAfter("## Voice", "Go!"), 30, "exclamation"},
 		"exclamation drills":  {replace("Before the pull, find", "Go! Before the pull, find"), 27, "exclamation"},
-		"heal more in prose":  {insertAfter("## Voice", "Just heal more."), 31, "heal more"},
-		"heal more spaced":    {insertAfter("## Voice", "Just heal   more."), 31, "heal"},
+		"heal more in prose":  {insertAfter("## Voice", "Just heal more."), 30, "heal more"},
+		"heal more spaced":    {insertAfter("## Voice", "Just heal   more."), 30, "heal"},
 		"heal more in drills": {replace("Before the pull, find", "Heal more. Before the pull, find"), 27, "heal more"},
 		"sections reordered":  {swapSections("Drills", "Voice"), drillsHeading, "section"},
 		"unknown drill id":    {replace("drill.death:", "drill.dying:"), 27, "drill.dying"},
 		"duplicate drill id":  {insertAfter("## Drills", "- drill.death: Twice."), 28, "twice"},
-		"missing a DPS drill": {dropLine("drill.adherence:"), drillsHeading, "drill.adherence"},
+		"missing a DPS drill": {dropLine("drill.idle:"), drillsHeading, "drill.idle"},
 		"no reviewed field":   {dropLine("reviewed:"), noLine, "reviewed"},
 		"unknown status":      {replace("status: full", "status: draft"), 4, "status"},
 		"unknown role":        {replace("role: dps", "role: bard"), 3, "role"},
 		"missing a tank drill": {compose(replace("role: dps", "role: tank"),
-			dropLine("drill.adherence:")), drillsHeading, "drill.adherence"},
+			dropLine("drill.idle:")), drillsHeading, "drill.idle"},
 		"missing a healer drill": {compose(replace("role: dps", "role: healer"),
 			dropLine("drill.ranks:")), drillsHeading, "drill.ranks"},
 		"drill over the cap": {insertAfter("## Drills", "- drill.ranks: "+strings.Repeat("x", 241)), 20, "241"},
@@ -151,10 +151,10 @@ func TestLoadPersona_ErrorNamesFileAndLine(t *testing.T) {
 	}
 	_, err := LoadPersona(dir, "warrior-fury")
 	var pe *PersonaError
-	if !errors.As(err, &pe) || pe.File != filepath.Join(dir, "warrior-fury.md") || pe.Line != 31 {
+	if !errors.As(err, &pe) || pe.File != filepath.Join(dir, "warrior-fury.md") || pe.Line != 30 {
 		t.Fatalf("got %+v (%v)", pe, err)
 	}
-	if !strings.Contains(err.Error(), "warrior-fury.md:31:") {
+	if !strings.Contains(err.Error(), "warrior-fury.md:30:") {
 		t.Fatalf("message %q", err)
 	}
 }
@@ -184,9 +184,9 @@ func TestParsePersona_FrontMatterMayHoldDigitsAndBangs(t *testing.T) {
 	}
 }
 
-func TestParsePersona_HealerNeedsNoIdleOrAdherenceDrill(t *testing.T) {
+func TestParsePersona_HealerNeedsNoIdleDrill(t *testing.T) {
 	s := strings.Replace(fixture(t), "role: dps", "role: healer", 1)
-	s = dropLine("drill.adherence:")(dropLine("drill.idle:")(s))
+	s = dropLine("drill.idle:")(s)
 	if _, err := ParsePersona([]byte(s)); err != nil {
 		t.Fatal(err)
 	}

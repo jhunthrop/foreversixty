@@ -21,8 +21,6 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/api/internal/rating"
-	"github.com/jhunthrop/foreversixty/api/internal/sims"
-	"github.com/jhunthrop/foreversixty/api/internal/trees"
 	"github.com/jhunthrop/foreversixty/logs/engine/event"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
@@ -260,10 +258,6 @@ func poolOverheal(spellID int64, pct float64, n int) Refs {
 	return poolOf(n, Profile{OverhealByRank: map[string]float64{SpellKey(spellID): pct}})
 }
 
-func poolAdherence(adherence float64, n int) Refs {
-	return poolOf(n, Profile{Adherence: &adherence})
-}
-
 // withPool is a copy of in with its Refs replaced.
 func withPool(in Input, r Refs) Input {
 	in.Refs = r
@@ -368,7 +362,6 @@ func fixtureInput(t *testing.T, s summary.Summary, guid string, rules SpecRules,
 	t.Helper()
 	row := rosterRowOf(t, s, guid)
 	slug := rating.DataSpecSlug(row.Class, row.Spec)
-	rot, rotOK := fixtureRotation(t, slug)
 	families, castSpells := fixtureCastSpells(t, slug)
 	cat := consumables.Load()
 	role, ok := cat.For(row.Role)
@@ -382,7 +375,7 @@ func fixtureInput(t *testing.T, s summary.Summary, guid string, rules SpecRules,
 	return Input{
 		Fight: s, Row: row, Size: 40, BossName: onyxiaName, Refs: noPool(0),
 		Tables: Tables{
-			Rules: rules, Spells: spells, Trainable: trainable, Rotation: rot, RotationOK: rotOK,
+			Rules: rules, Spells: spells, Trainable: trainable,
 			CastSpells: castSpells, SpellFamilies: families,
 			Consumables: role, RaidBuffs: cat.RaidBuffs, Mechanics: &table, WorstActions: map[string]bool{},
 		},
@@ -400,11 +393,6 @@ func rosterRowOf(t *testing.T, s summary.Summary, guid string) summary.RosterRow
 	return summary.RosterRow{}
 }
 
-var (
-	gearOnce sync.Once
-	gearErr  error
-)
-
 // fixtureCastSpells is the active build's spell families for spec's class and the spells
 // spec's embedded rotation casts, grouped by family (TablesFor's own reads).
 func fixtureCastSpells(t *testing.T, spec string) (map[int64]string, map[string][]int64) {
@@ -419,23 +407,6 @@ func fixtureCastSpells(t *testing.T, spec string) (map[int64]string, map[string]
 		t.Fatal(err)
 	}
 	return families, cast
-}
-
-// fixtureRotation is the newest build's shipped rotation for spec at level 60.
-func fixtureRotation(t *testing.T, spec string) (sims.Rotation, bool) {
-	t.Helper()
-	gearOnce.Do(func() {
-		data, err := trees.Load(buildsDir)
-		if err != nil {
-			gearErr = err
-			return
-		}
-		sims.SetGearData(data, buildsDir)
-	})
-	if gearErr != nil {
-		t.Fatal(gearErr)
-	}
-	return sims.RotationFor(activeBuild(t), spec, fixtureLevel)
 }
 
 // activeBuild is web/src/data/active-build.json's build, the newest build (Global
