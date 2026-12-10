@@ -349,7 +349,7 @@ func (s *Service) view(ctx context.Context, rep Report) (View, error) {
 		return View{}, err
 	}
 	v := View{
-		ID: rep.ID, Title: rep.Title, Visibility: rep.Visibility, Zone: rep.Zone,
+		ID: rep.ID, Title: rep.Title, Visibility: rep.Visibility, Zone: rep.DisplayZone(),
 		Status: rep.Status, EngineVersion: rep.EngineVersion, Fights: fights, Players: players,
 		CreatedAt: rep.CreatedAt, DataBaseURL: s.dataBaseURL(rep),
 	}

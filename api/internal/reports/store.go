@@ -27,12 +27,13 @@ var ErrOverlap = errors.New("reports: the offset overlaps a different stored ran
 type Store struct{ Pool *pgxpool.Pool }
 
 const reportColumns = `id, owner_id, guild_id, title, visibility, zone, status, engine_version,
-	upload_id, logging_character, health, flagged, created_at, completed_at`
+	upload_id, logging_character, health, flagged, created_at, completed_at, coalesce(log_zone, '')`
 
 func scanReport(row pgx.Row) (Report, error) {
 	var r Report
 	err := row.Scan(&r.ID, &r.OwnerID, &r.GuildID, &r.Title, &r.Visibility, &r.Zone, &r.Status,
-		&r.EngineVersion, &r.UploadID, &r.LoggingCharacter, &r.Health, &r.Flagged, &r.CreatedAt, &r.CompletedAt)
+		&r.EngineVersion, &r.UploadID, &r.LoggingCharacter, &r.Health, &r.Flagged, &r.CreatedAt, &r.CompletedAt,
+		&r.LogZone)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Report{}, ErrNotFound
 	}
@@ -44,16 +45,14 @@ func scanReport(row pgx.Row) (Report, error) {
 
 // Create inserts a report.
 func (s *Store) Create(ctx context.Context, r Report) (Report, error) {
-	err := s.Pool.QueryRow(ctx,
+	created, err := scanReport(s.Pool.QueryRow(ctx,
 		`insert into reports (id, owner_id, guild_id, title, visibility, zone, status, upload_id, logging_character)
 		 values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning `+reportColumns,
-		r.ID, r.OwnerID, r.GuildID, r.Title, r.Visibility, r.Zone, r.Status, r.UploadID, r.LoggingCharacter).
-		Scan(&r.ID, &r.OwnerID, &r.GuildID, &r.Title, &r.Visibility, &r.Zone, &r.Status,
-			&r.EngineVersion, &r.UploadID, &r.LoggingCharacter, &r.Health, &r.Flagged, &r.CreatedAt, &r.CompletedAt)
+		r.ID, r.OwnerID, r.GuildID, r.Title, r.Visibility, r.Zone, r.Status, r.UploadID, r.LoggingCharacter))
 	if err != nil {
 		return Report{}, fmt.Errorf("reports: create %s: %w", r.ID, err)
 	}
-	return r, nil
+	return created, nil
 }
 
 // Get reads one report.
