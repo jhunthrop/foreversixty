@@ -6,12 +6,12 @@ import (
 
 	"github.com/jhunthrop/foreversixty/sim/internal/enginetalents"
 	"github.com/jhunthrop/foreversixty/sim/leveling"
+	"github.com/jhunthrop/foreversixty/sim/raidbuilds"
 )
 
 // integrationRepoRoot is the real site repository root, from this
-// package's own directory (sim/cmd/raid-bis) - the same depth
-// sim/cmd/talent-search's own repoRoot resolves from. The fixture-
-// based tests elsewhere in this package (testdata/reporoot,
+// package's own directory (sim/cmd/raid-bis), three levels up.
+// The fixture-based tests elsewhere in this package (testdata/reporoot,
 // identityTalentLayout) deliberately avoid the real repo; these two
 // tests need it, to exercise a real class the site and engine layouts
 // are known to differ on.
@@ -52,11 +52,15 @@ func TestBandTalentStringsRoutesPaladinAndShamanThroughTheEngineLayout(t *testin
 			if err != nil {
 				t.Fatal(err)
 			}
-			guideBuild, digits, err := leveling.GuideBuildTalents(integrationRepoRoot, tc.class, tc.specSlug)
+			code, err := raidbuilds.DefaultBuild(integrationRepoRoot, tc.class+"-"+tc.specSlug)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := leveling.RequireGuideBuildMatchesActive(guideBuild, build); err != nil {
+			raidBuild, digits, err := leveling.ParseBuildCode(code)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := leveling.RequireGuideBuildMatchesActive(raidBuild, build); err != nil {
 				t.Fatalf("fixture drifted - %v", err)
 			}
 			targets := leveling.GuideTalentTargets(trees, digits)
@@ -78,7 +82,7 @@ func TestBandTalentStringsRoutesPaladinAndShamanThroughTheEngineLayout(t *testin
 }
 
 // TestBandTalentStringsUsesTheGivenLayoutNotTheSiteOrder is a direct
-// unit check, independent of real engine/guide data: a layout whose
+// unit check, independent of real engine or raid-build data: a layout whose
 // Reposition swaps two talents must have that swap reflected in
 // bandTalentStrings' own "engine" return, never silently dropped in
 // favor of the site string it also computes.

@@ -45,7 +45,7 @@ runs:
           echo "::error title=forced failure::$SPEC fails by the fail_spec input (a proof run)"
           exit 1
         fi
-        # -all: bands 20-60 step 10, both factions. weights-iterations 200 per direction,
+        # -all: level 60 (pre-raid and raid), both factions. weights-iterations 200 per direction,
         # double the command's default (the ranker-weights-anchor lane, 2026-10-05). The
         # ranker's own 80-minute per-spec cap ends a hung spec with a non-zero exit.
         if ! go run ./sim/cmd/raid-bis -all -specs "$SPEC" -weights-iterations 200; then

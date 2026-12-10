@@ -168,7 +168,7 @@ func TestBuildReportEmptiesAModelledRelicWhoseGainIsNoise(t *testing.T) {
 	picks := map[string]slotPick{
 		"ranged": {Item: &scored{candidate: relicItem(libramOfLaw, "Libram of Law", "Increases the damage of your Judgement ability by 4%.").candidate, MeasuredDPS: 250, MeasuredGainDPS: 0, MeasuredGainStdErr: 0.4, GainMeasured: true}},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "ranged" {
@@ -184,7 +184,7 @@ func TestBuildReportPublishesAModelledRelicWithARealGain(t *testing.T) {
 	picks := map[string]slotPick{
 		"ranged": {Item: &scored{candidate: relicItem(libramOfLaw, "Libram of Law", "Increases the damage of your Judgement ability by 4%.").candidate, MeasuredDPS: 250, MeasuredGainDPS: 1.5, MeasuredGainStdErr: 0.2, GainMeasured: true}},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "ranged" {
@@ -202,7 +202,7 @@ func relicRow(t *testing.T, gain, stdErr float64) slotRow {
 	picks := map[string]slotPick{
 		"ranged": {Item: &scored{candidate: relicItem(libramOfLaw, "Libram of Law", "Increases the damage of your Judgement ability by 4%.").candidate, MeasuredDPS: 250, MeasuredGainDPS: gain, MeasuredGainStdErr: stdErr, GainMeasured: true}},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	for _, s := range r.Slots {
 		if s.Slot == "ranged" {
 			return s

@@ -12,7 +12,7 @@ import (
 
 func chanceRow(t *testing.T, picks map[string]slotPick, bySlot map[string][]scored, slot string) slotRow {
 	t.Helper()
-	r := buildReport(reportSpec(), 20, "alliance", "human", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, bySlot, 0.1, "")
+	r := buildReport(reportSpec(), 20, "alliance", "human", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, bySlot, 0.1, "")
 	for _, row := range r.Slots {
 		if row.Slot == slot {
 			return row

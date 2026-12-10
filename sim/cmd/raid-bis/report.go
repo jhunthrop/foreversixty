@@ -1262,8 +1262,7 @@ func alternativeCarriesRealEvidence(alts []alternativeRow) bool {
 }
 
 // bandReport is one band's whole answer for one faction: the pick per
-// slot, the verification DPS, the diff against the previous band, and
-// the counts an honest reader needs (how many eligible items had no
+// slot, the verification DPS, and the counts an honest reader needs (how many eligible items had no
 // known source).
 type bandReport struct {
 	Spec string `json:"spec"`
@@ -1326,7 +1325,6 @@ type bandReport struct {
 	// (confirmed.go). Additive: absent means none.
 	UnconfirmedWithinErrorHeld int      `json:"unconfirmed_within_error_held,omitempty"`
 	NoSourceSample             []string `json:"no_source_sample,omitempty"`
-	NewAtBand                  []string `json:"new_at_band"`
 	WeightsRunSeconds          float64  `json:"weights_run_seconds"`
 	VerifyRunSeconds           float64  `json:"verify_run_seconds"`
 	VerifyErrors               []string `json:"verify_errors,omitempty"`
@@ -1622,8 +1620,7 @@ func publishWeightRatingUnits(rows []weightRow, factors ratingFactors) []weightR
 const noSourceSampleSize = 15
 
 // buildReport assembles one band+faction's report from pick() output,
-// the weights this band used, verification results, and the previous
-// band's picks (nil for the first band run). bySlot is candidatesBySlot's
+// the weights this band used and verification results. bySlot is candidatesBySlot's
 // own output for this band+faction (main.go's runSpec builds a fresh one
 // per band iteration) - buildAlternatives reads it to fill each row's
 // Alternatives; a nil/empty bySlot (every test but the ones this lane's
@@ -1640,7 +1637,7 @@ const noSourceSampleSize = 15
 // doc), and ReferenceDPSPerPoint is omitted from the JSON entirely
 // (nil, not a misleading 0) rather than publish the ratio every other
 // weight was never actually normalised against.
-func buildReport(spec specInfo, band int, faction, race, talents string, talentPoints int, weights map[string]api.StatWeight, weightOrder []string, picks map[string]slotPick, setDPS float64, swaps []swapResult, noSource []candidate, previous map[string]slotPick, weightsSeconds, verifySeconds float64, verifyErrors []string, coverage map[string]coverageRow, bySlot map[string][]scored, referenceDPSPerPoint float64, weightsReason string) bandReport {
+func buildReport(spec specInfo, band int, faction, race, talents string, talentPoints int, weights map[string]api.StatWeight, weightOrder []string, picks map[string]slotPick, setDPS float64, swaps []swapResult, noSource []candidate, weightsSeconds, verifySeconds float64, verifyErrors []string, coverage map[string]coverageRow, bySlot map[string][]scored, referenceDPSPerPoint float64, weightsReason string) bandReport {
 	swapBySlot := make(map[string]swapResult, len(swaps))
 	for _, s := range swaps {
 		swapBySlot[s.Slot] = s
@@ -2004,31 +2001,6 @@ func buildReport(spec specInfo, band int, faction, race, talents string, talentP
 		rows = append(rows, row)
 	}
 
-	// This lane's brief (bis-ranker-integrity-6), item 7: this used to
-	// read picks[slot].Item directly - the RAW, pre-gate pick - so a
-	// slot the zero-value gate above just emptied (relicEffectUnmodelled/
-	// trinketLowGain/the default noDPSValueReason case, all of which
-	// replace row with a bare slotRow carrying no ItemID at all) still
-	// named its old, now-published-empty item here (mage-fire band 20
-	// Alliance's own repro: "neck: Sentinel's Medallion", "trinket1:
-	// Rune of Perfection", "trinket2: Rune of Duty" in new_at_band while
-	// every one of those slots' own row published empty). new_at_band
-	// must describe what this band ACTUALLY published, so it is
-	// computed from rows - the final, gated slotRow list - instead.
-	var newAt []string
-	for _, row := range rows {
-		if row.ItemID == 0 {
-			continue
-		}
-		var prevID int
-		if previous != nil && previous[row.Slot].Item != nil {
-			prevID = previous[row.Slot].Item.ID
-		}
-		if prevID != row.ItemID {
-			newAt = append(newAt, fmt.Sprintf("%s: %s", row.Slot, row.ItemName))
-		}
-	}
-
 	// setDPSPartial: this lane's brief, item 1 - see SetDPSPartial's
 	// own doc on bandReport for what it means and why publishing the
 	// real (partial) set_dps rather than omitting it is the honest
@@ -2097,7 +2069,6 @@ func buildReport(spec specInfo, band int, faction, race, talents string, talentP
 		SetDPSPartial:        setDPSPartial,
 		NoSourceCount:        len(noSource),
 		NoSourceSample:       sampleNames,
-		NewAtBand:            nonNil(newAt),
 		WeightsRunSeconds:    weightsSeconds,
 		VerifyRunSeconds:     verifySeconds,
 		VerifyErrors:         verifyErrors,
@@ -2245,7 +2216,7 @@ func writeMarkdown(path string, spec specInfo, reports []bandReport) error {
 		return err
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "# Leveling BiS: %s\n\n", spec.Name)
+	fmt.Fprintf(&b, "# Raid BiS: %s\n\n", spec.Name)
 	fmt.Fprintf(&b, "Prototype output of `sim/cmd/raid-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.\n\n")
 	// Caster sweep, bis-ranker-integrity-4 lane, item 3: this sentence
 	// used to name Earthweave Cloak as one of the two unified-crit
@@ -2443,12 +2414,6 @@ func writeMarkdown(path string, spec specInfo, reports []bandReport) error {
 				fmt.Fprintf(&b, "| %s | %s | %s | %s | %s | %s |\n", row.Slot, item, source, score, verified, alternatives)
 			}
 			b.WriteString("\n")
-
-			if len(r.NewAtBand) > 0 {
-				fmt.Fprintf(&b, "**New at %d:** %s\n\n", r.Band, strings.Join(r.NewAtBand, "; "))
-			} else {
-				b.WriteString("**New at this band:** nothing changed from the previous band.\n\n")
-			}
 
 			if len(r.NoSourceSample) > 0 {
 				fmt.Fprintf(&b, "No-known-source sample (%d of %d, see the JSON for more): %s\n\n",

@@ -12,12 +12,12 @@ import (
 	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
 
-// tankSweepRequestForTest is the band-20 weights request runSpec builds for
-// Protection warrior: the guide's race, the band's talents and the tank
+// tankSweepRequestForTest is the band 60 weights request runSpec builds for
+// Protection warrior: the raid build's race and talents and the tank
 // ladder character, on the active build's real items.
 func tankSweepRequestForTest(t *testing.T, iterations int) (specInfo, api.SimRequest) {
 	t.Helper()
-	const band = 20
+	const band = bisBand
 	si, err := loadSpec(publishedRepoRoot, "warrior-protection")
 	if err != nil {
 		t.Fatal(err)
@@ -27,7 +27,7 @@ func tankSweepRequestForTest(t *testing.T, iterations int) (specInfo, api.SimReq
 		t.Fatal(err)
 	}
 	buildDir := filepath.Join(publishedRepoRoot, "data", "builds", build)
-	targets, err := loadPassTargets(publishedRepoRoot, build, si)
+	targets, err := loadRaidTargets(publishedRepoRoot, build, si)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,7 +52,7 @@ func tankSweepRequestForTest(t *testing.T, iterations int) (specInfo, api.SimReq
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, engineTalents, err := bandTalentStrings(trees, targets.forPass("bare"), si.TreeIndex, band, layout)
+	_, engineTalents, err := bandTalentStrings(trees, targets, si.TreeIndex, band, layout)
 	if err != nil {
 		t.Fatal(err)
 	}

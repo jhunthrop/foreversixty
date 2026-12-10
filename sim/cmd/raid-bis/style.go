@@ -9,8 +9,8 @@ import (
 
 // A playstyle ranking (-style) ranks a spec's non-default style
 // (data/curated/specs.json "styles", e.g. hunter-survival's "weave") as its
-// own set of bands: the raid pass only, on the style's guide build
-// (`styles.<style>.build` in the guide), every request carrying the style so
+// own band 60: the raid pass only, on the style's build
+// (`styles.<style>.build` in data/curated/raid-builds.json), every request carrying the style so
 // sim/request runs its variant rotation. The bands publish with `style` set
 // (the web's bisFileForStyle reads them) into <spec>.<style>.json beside the
 // spec's own file, which a style ranking never touches.
@@ -23,9 +23,8 @@ type specStyle struct {
 }
 
 // withPlaystyle is spec ranked in style: style must be one of the spec's
-// non-default styles and every band at or above its level. An empty style
-// is the spec itself.
-func withPlaystyle(spec specInfo, style string, bands []int) (specInfo, error) {
+// non-default styles, open by level 60. An empty style is the spec itself.
+func withPlaystyle(spec specInfo, style string) (specInfo, error) {
 	if style == "" {
 		return spec, nil
 	}
@@ -37,10 +36,8 @@ func withPlaystyle(spec specInfo, style string, bands []int) (specInfo, error) {
 	if s.Default {
 		return specInfo{}, fmt.Errorf("-style %q is %s's default style; rank it without -style", style, spec.Spec)
 	}
-	for _, band := range bands {
-		if band < s.FromLevel {
-			return specInfo{}, fmt.Errorf("-style %q starts at level %d; band %d is below it", style, s.FromLevel, band)
-		}
+	if bisBand < s.FromLevel {
+		return specInfo{}, fmt.Errorf("-style %q starts at level %d; band %d is below it", style, s.FromLevel, bisBand)
 	}
 	spec.Playstyle = style
 	return spec, nil

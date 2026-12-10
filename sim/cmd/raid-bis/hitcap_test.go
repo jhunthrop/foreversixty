@@ -41,14 +41,15 @@ func TestHitToCapNeverGoesNegative(t *testing.T) {
 func TestRunSpecPublishesHitToCapFromTheEngine(t *testing.T) {
 	outDir := t.TempDir()
 	fake := &fakeEngine{
-		DefaultDPS: 500,
+		ReferenceDPSPerPoint: 1,
+		DefaultDPS:           500,
 		WeightsResult: map[string]api.StatWeight{
 			"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0},
 			"agility":             {Stat: "agility", Weight: 1.8},
 		},
 		HitProfile: core.HitProfile{Physical: true, Hit: 1, Suppression: 1, SpecialCap: 9, WhiteCap: 9},
 	}
-	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{20}, 5, identityTalentLayout)
+	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout)
 	if err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
@@ -238,14 +239,15 @@ func TestExpertiseToCapIsAbsentWithoutAMeleeSwing(t *testing.T) {
 func TestRunSpecPublishesNoExpertiseForARangedHunter(t *testing.T) {
 	outDir := t.TempDir()
 	fake := &fakeEngine{
-		DefaultDPS: 500,
+		ReferenceDPSPerPoint: 1,
+		DefaultDPS:           500,
 		WeightsResult: map[string]api.StatWeight{
 			"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0},
 			"agility":             {Stat: "agility", Weight: 1.8},
 		},
 		HitProfile: meleeProfile,
 	}
-	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{20}, 5, identityTalentLayout)
+	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout)
 	if err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
@@ -278,14 +280,15 @@ func TestRunSpecPublishesNoExpertiseForARangedHunter(t *testing.T) {
 func TestHitProfileIsReadOnThePublishedSet(t *testing.T) {
 	outDir := t.TempDir()
 	fake := &fakeEngine{
-		DefaultDPS: 500,
+		ReferenceDPSPerPoint: 1,
+		DefaultDPS:           500,
 		WeightsResult: map[string]api.StatWeight{
 			"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0},
 			"agility":             {Stat: "agility", Weight: 1.8},
 		},
 		HitProfile: meleeProfile,
 	}
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{20}, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	b, err := os.ReadFile(filepath.Join(outDir, "hunter-marksmanship.json"))

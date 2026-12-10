@@ -43,7 +43,7 @@ func TestRunSpecMeasuresWeightsOnTheBandsOwnGear(t *testing.T) {
 	}
 	// Band 30: the fixture's helm (quest floor 25) joins the bow there.
 	outDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{30}, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	if gearedSweeps == 0 {
@@ -80,7 +80,7 @@ func TestRunSpecKeepsTheLadderWeightsWhenTheGearedSweepIsUntrustworthy(t *testin
 		},
 	}
 	outDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{30}, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	report := readSpecReportForTest(t, filepath.Join(outDir, "hunter-marksmanship.json"))

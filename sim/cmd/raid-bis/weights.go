@@ -23,8 +23,8 @@ import (
 // trust.
 const significanceErrorFraction = 0.25
 
-// weightsRetryIterationsFactor is how much main.go's own retry-then-
-// fallback guard (this lane's brief, item 1's second half) multiplies
+// weightsRetryIterationsFactor is how much main.go's own retry guard
+// multiplies
 // -weights-iterations by for a band whose reference stat measured "not
 // positive beyond its own error" (referenceMeasurementReason):
 // warlock-destruction band 60's own repro (bis-ranker-integrity-11)
@@ -33,9 +33,9 @@ const significanceErrorFraction = 0.25
 // the sqrt(4)=2x this sweep's own merged-sample-count math
 // (adapter.Weights' own sampleCount comment) predicts - but the
 // measured reference DPS/point itself stayed negative (-0.1039), so
-// 4x alone did not resolve that particular band; the guard's fallback
-// half (the nearest lower band's own significant weights) exists for
-// exactly that case.
+// 4x alone did not resolve that particular band. With no lower band to
+// borrow from (raid first), a sweep still untrustworthy after the retry
+// stops the spec with an error naming it.
 const weightsRetryIterationsFactor = 4
 
 // isWeightSignificant applies significanceErrorFraction to one
@@ -132,12 +132,9 @@ func referenceMeasurementReason(referenceStat string, wresult map[string]api.Sta
 }
 
 // referenceMeasurementTrustworthy is the arithmetic
-// referenceMeasurementReason and fallbackWeightsReason (below) both
-// build their wording from - split out so main.go's retry-then-fallback
-// guard (this lane's brief, item 1's second half) and the fallback
-// band's own reason text can each report the SAME raw standard error
-// referenceMeasurementReason already computed, rather than recomputing
-// it with a second formula that could drift from this one.
+// referenceMeasurementReason builds its wording from - split out so the
+// retry guard reports the SAME raw standard error the reason states,
+// rather than recomputing it with a second formula that could drift.
 func referenceMeasurementTrustworthy(referenceStat string, wresult map[string]api.StatWeight, referenceDPSPerPoint float64) (trustworthy bool, rawStderr float64) {
 	ref, ok := wresult[referenceStat]
 	if !ok {
@@ -244,22 +241,6 @@ func trinketGainSignificant(gainDPS, gainStdErr float64) bool {
 // than a DPS-measurement significance test, since the measurement
 // here is not wrong, only the premise that a positive measurement
 // implies real value is.
-
-// fallbackWeightsReason is the weights_reason main.go publishes when a
-// band's own sweep - even re-run once at weightsRetryIterationsFactor
-// iterations (main.go's own guard) - still fails
-// referenceMeasurementTrustworthy: this band's picks are ranked and
-// verified against fromBand's own last-trusted weights instead of an
-// empty map (an empty slot must only ever mean no candidate exists,
-// never that a sweep was noisy - this lane's brief), and the report
-// says exactly that rather than a bare "not significant".
-func fallbackWeightsReason(referenceStat string, wresult map[string]api.StatWeight, referenceDPSPerPoint float64, band, fromBand int) string {
-	_, rawStderr := referenceMeasurementTrustworthy(referenceStat, wresult, referenceDPSPerPoint)
-	return fmt.Sprintf(
-		"weights carried from band %d: band %d's own sweep measured %.4f ± %.4f DPS per point at this band's gear - not positive beyond its own error",
-		fromBand, band, referenceDPSPerPoint, rawStderr,
-	)
-}
 
 func effectiveWeights(weights map[string]api.StatWeight) map[string]float64 {
 	out := make(map[string]float64, len(weights))

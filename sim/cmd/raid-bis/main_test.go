@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -56,38 +57,6 @@ func TestTalentPointsSpent(t *testing.T) {
 	}
 }
 
-func TestParseBands(t *testing.T) {
-	got, err := parseBands("10,20, 30 ,40")
-	if err != nil {
-		t.Fatalf("parseBands: %v", err)
-	}
-	want := []int{10, 20, 30, 40}
-	if len(got) != len(want) {
-		t.Fatalf("parseBands = %v, want %v", got, want)
-	}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Fatalf("parseBands = %v, want %v", got, want)
-		}
-	}
-}
-
-func TestParseBandsInvalidNumber(t *testing.T) {
-	if _, err := parseBands("10,abc,30"); err == nil {
-		t.Fatal("parseBands(10,abc,30): want an error, got nil")
-	}
-}
-
-func TestParseBandsDefaultFlag(t *testing.T) {
-	got, err := parseBands(defaultBandsFlag)
-	if err != nil {
-		t.Fatalf("parseBands(defaultBandsFlag): %v", err)
-	}
-	if len(got) != 5 || got[0] != 20 || got[len(got)-1] != 60 {
-		t.Fatalf("parseBands(defaultBandsFlag) = %v, want 5 bands from 20 to 60", got)
-	}
-}
-
 func TestWriteHeapProfileWritesAFile(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "heap.prof")
@@ -115,17 +84,18 @@ func TestWriteHeapProfileBadPathLogsRatherThanPanics(t *testing.T) {
 	writeHeapProfile(filepath.Join(blocker, "heap.prof"))
 }
 
-func TestRunSpecWritesReportsForEveryBandAndFaction(t *testing.T) {
+func TestRunSpecWritesReportsForBothPassesAndFactions(t *testing.T) {
 	outDir := t.TempDir()
 	fake := &fakeEngine{
-		DefaultDPS: 500,
+		ReferenceDPSPerPoint: 1,
+		DefaultDPS:           500,
 		WeightsResult: map[string]api.StatWeight{
 			"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0},
 			"agility":             {Stat: "agility", Weight: 1.8},
 		},
 	}
 	buildDir := buildDirFixture()
-	err := runSpec(fake, repoRootFixture, buildDir, "testbuild", outDir, "hunter-marksmanship", []int{20, 30}, 5, identityTalentLayout)
+	err := runSpec(fake, repoRootFixture, buildDir, "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout)
 	if err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
@@ -142,14 +112,14 @@ func TestRunSpecWritesReportsForEveryBandAndFaction(t *testing.T) {
 	if !strings.Contains(content, "## Alliance") || !strings.Contains(content, "## Horde") {
 		t.Errorf("markdown missing both faction sections:\n%s", content)
 	}
-	if !strings.Contains(content, "Band 20") || !strings.Contains(content, "Band 30") {
-		t.Errorf("markdown missing both bands:\n%s", content)
+	if !strings.Contains(content, "Band 60 (") || !strings.Contains(content, "Band 60, raid preset") {
+		t.Errorf("markdown missing the pre-raid or the raid band 60:\n%s", content)
 	}
 }
 
 func TestRunSpecUnknownSpecErrors(t *testing.T) {
 	fake := &fakeEngine{}
-	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", t.TempDir(), "no-such-spec", []int{20}, 5, identityTalentLayout)
+	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", t.TempDir(), "no-such-spec", 5, identityTalentLayout)
 	if err == nil {
 		t.Fatal("runSpec(no-such-spec): want an error, got nil")
 	}
@@ -157,7 +127,7 @@ func TestRunSpecUnknownSpecErrors(t *testing.T) {
 
 func TestRunSpecWeightsFailurePropagates(t *testing.T) {
 	fake := &fakeEngine{FailWeights: true}
-	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", t.TempDir(), "hunter-marksmanship", []int{20}, 5, identityTalentLayout)
+	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", t.TempDir(), "hunter-marksmanship", 5, identityTalentLayout)
 	if err == nil {
 		t.Fatal("runSpec with a failing weights run: want an error, got nil")
 	}
@@ -207,6 +177,7 @@ func readSpecReportForTest(t *testing.T, path string) specReport {
 // set_dps differ - the same shape a real regression here would show.
 func TestRunSpecPublishesDifferentSetDPSForDifferentTalentStrings(t *testing.T) {
 	fake := &fakeEngine{
+		ReferenceDPSPerPoint: 1,
 		WeightsResult: map[string]api.StatWeight{
 			"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0},
 			"agility":             {Stat: "agility", Weight: 1.8},
@@ -217,11 +188,11 @@ func TestRunSpecPublishesDifferentSetDPSForDifferentTalentStrings(t *testing.T) 
 	}
 
 	mmDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", mmDir, "hunter-marksmanship", []int{20}, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", mmDir, "hunter-marksmanship", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec(hunter-marksmanship): %v", err)
 	}
 	bmDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", bmDir, "hunter-beast-mastery", []int{20}, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", bmDir, "hunter-beast-mastery", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec(hunter-beast-mastery): %v", err)
 	}
 
@@ -247,13 +218,14 @@ func TestRunSpecPublishesDifferentSetDPSForDifferentTalentStrings(t *testing.T) 
 // value.
 func TestRunSpecEveryPlainDPSRequestCarriesTheBandsTalents(t *testing.T) {
 	fake := &fakeEngine{
-		DefaultDPS: 500,
+		ReferenceDPSPerPoint: 1,
+		DefaultDPS:           500,
 		WeightsResult: map[string]api.StatWeight{
 			"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0},
 			"agility":             {Stat: "agility", Weight: 1.8},
 		},
 	}
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", t.TempDir(), "hunter-marksmanship", []int{20}, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", t.TempDir(), "hunter-marksmanship", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	if len(fake.TalentsSeen) == 0 {
@@ -266,141 +238,76 @@ func TestRunSpecEveryPlainDPSRequestCarriesTheBandsTalents(t *testing.T) {
 	}
 }
 
-// TestRunSpecRetriesWeightsSweepAndUsesTheResolvedResult is this
-// lane's brief, item 1's guard: a band whose reference stat measured
-// "not positive beyond its own error" at the ordinary iteration count
-// re-runs the sweep once at weightsRetryIterationsFactor iterations
-// before giving up on it. Band 20 here always measures significant
-// (one call); band 30's own fake result depends on req.Iterations - the
-// ordinary run (5, this test's own weightsIterations) is not
-// trustworthy, the retry run (5*weightsRetryIterationsFactor) is - so
-// band 30 must publish an EMPTY WeightsReason and its own
-// ReferenceDPSPerPoint, not band 20's carried-forward weights.
+// TestRunSpecRetriesWeightsSweepAndUsesTheResolvedResult is the retry
+// guard: a sweep whose reference stat measured "not positive beyond its
+// own error" at the ordinary iteration count re-runs once at
+// weightsRetryIterationsFactor iterations before giving up. Here the
+// ordinary run (5, this test's own weightsIterations) is not trustworthy
+// and the retry run is, so every band 60 entry publishes an EMPTY
+// WeightsReason and the retry's own ReferenceDPSPerPoint.
 func TestRunSpecRetriesWeightsSweepAndUsesTheResolvedResult(t *testing.T) {
 	const weightsIterations = 5
 	fake := &fakeEngine{
 		DefaultDPS: 500,
 		WeightsFunc: func(req api.SimRequest) (map[string]api.StatWeight, float64, error) {
-			significant := map[string]api.StatWeight{
-				"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0, Error: 0.01},
-				"agility":             {Stat: "agility", Weight: 1.8, Error: 0.05},
-			}
-			if req.Character.Level == 20 {
-				return significant, 1.0, nil
-			}
-			// Band 30: the ordinary iteration count reads noisy (a
-			// small reference delta well within its own error); the
-			// retry count reads clean.
 			if req.Iterations == weightsIterations {
 				return map[string]api.StatWeight{
 					"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1, Error: -5},
 					"agility":             {Stat: "agility", Weight: 1.8, Error: 0.05},
 				}, -0.02, nil
 			}
-			return significant, 1.0, nil
+			return map[string]api.StatWeight{
+				"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0, Error: 0.01},
+				"agility":             {Stat: "agility", Weight: 1.8, Error: 0.05},
+			}, 1.0, nil
 		},
 	}
 	outDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{20, 30}, weightsIterations, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", weightsIterations, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	report := readSpecReportForTest(t, filepath.Join(outDir, "hunter-marksmanship.json"))
-	var band30 *bandReport
-	for i := range report.Bands {
-		if report.Bands[i].Band == 30 {
-			band30 = &report.Bands[i]
-			break
+	if len(report.Bands) == 0 {
+		t.Fatal("no band published")
+	}
+	for _, b := range report.Bands {
+		if b.WeightsReason != "" {
+			t.Errorf("%s %s weights_reason = %q, want \"\" (the retry resolved it)", b.Preset, b.Faction, b.WeightsReason)
+		}
+		if b.ReferenceDPSPerPoint == nil || *b.ReferenceDPSPerPoint != 1.0 {
+			t.Errorf("%s %s reference_dps_per_point = %v, want 1.0 (the retry's own measurement)", b.Preset, b.Faction, b.ReferenceDPSPerPoint)
 		}
 	}
-	if band30 == nil {
-		t.Fatal("no band-30 report published")
-	}
-	if band30.WeightsReason != "" {
-		t.Errorf("band 30 weights_reason = %q, want \"\" (the retry resolved it)", band30.WeightsReason)
-	}
-	if band30.ReferenceDPSPerPoint == nil || *band30.ReferenceDPSPerPoint != 1.0 {
-		t.Errorf("band 30 reference_dps_per_point = %v, want 1.0 (the retry's own measurement)", band30.ReferenceDPSPerPoint)
-	}
-	// Band 20 (significant first try) issues exactly one RunWeights
-	// call; band 30 (insignificant first try) issues two, the second
-	// at weightsRetryIterationsFactor times the ordinary count.
-	// Band 30 then sweeps its geared character (geared_weights.go), which
-	// the same fake reads noisy then clean again.
-	want := []int{weightsIterations, weightsIterations, weightsIterations * weightsRetryIterationsFactor, weightsIterations, weightsIterations * weightsRetryIterationsFactor}
-	if len(fake.WeightsIterationsSeen) != len(want) {
+	// Each pass sweeps its ladder character, then its geared one
+	// (geared_weights.go), and each sweep reads noisy then clean.
+	retried := []int{weightsIterations, weightsIterations * weightsRetryIterationsFactor}
+	want := slices.Concat(retried, retried, retried, retried)
+	if !slices.Equal(fake.WeightsIterationsSeen, want) {
 		t.Fatalf("WeightsIterationsSeen = %v, want %v", fake.WeightsIterationsSeen, want)
-	}
-	for i, w := range want {
-		if fake.WeightsIterationsSeen[i] != w {
-			t.Errorf("WeightsIterationsSeen[%d] = %d, want %d (%v)", i, fake.WeightsIterationsSeen[i], w, fake.WeightsIterationsSeen)
-		}
 	}
 }
 
-// TestRunSpecFallsBackToNearestLowerBandWeightsWhenRetryStillFails is
-// this lane's brief, item 1's fallback half: when even the
-// weightsRetryIterationsFactor-iteration retry still measures the
-// reference stat "not positive beyond its own error", the band ranks
-// and verifies its picks against the nearest LOWER band's own
-// significant weights instead of publishing every slot empty
-// (warlock-destruction band 60's own repro, this lane's report) - and
-// says exactly that in weights_reason.
-func TestRunSpecFallsBackToNearestLowerBandWeightsWhenRetryStillFails(t *testing.T) {
-	const weightsIterations = 5
-	significant := map[string]api.StatWeight{
-		"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0, Error: 0.01},
-		"agility":             {Stat: "agility", Weight: 1.8, Error: 0.05},
-	}
+// TestRunSpecFailsWhenRetryStillFails: with no lower band to borrow
+// weights from (raid first), a sweep that still measures the reference
+// stat "not positive beyond its own error" after its retry stops the run
+// with an error naming the spec, rather than ranking on weights nobody
+// measured.
+func TestRunSpecFailsWhenRetryStillFails(t *testing.T) {
 	fake := &fakeEngine{
 		DefaultDPS: 500,
 		WeightsFunc: func(req api.SimRequest) (map[string]api.StatWeight, float64, error) {
-			if req.Character.Level == 20 {
-				return significant, 1.0, nil
-			}
-			// Band 30 never resolves, at either iteration count.
 			return map[string]api.StatWeight{
 				"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1, Error: -5},
 				"agility":             {Stat: "agility", Weight: 1.8, Error: 0.05},
 			}, -0.02, nil
 		},
 	}
-	outDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{20, 30}, weightsIterations, identityTalentLayout); err != nil {
-		t.Fatalf("runSpec: %v", err)
+	err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", t.TempDir(), "hunter-marksmanship", 5, identityTalentLayout)
+	if err == nil {
+		t.Fatal("runSpec with an untrustworthy sweep: want an error, got nil")
 	}
-	report := readSpecReportForTest(t, filepath.Join(outDir, "hunter-marksmanship.json"))
-	var band30 *bandReport
-	for i := range report.Bands {
-		if report.Bands[i].Band == 30 {
-			band30 = &report.Bands[i]
-			break
-		}
-	}
-	if band30 == nil {
-		t.Fatal("no band-30 report published")
-	}
-	if !strings.Contains(band30.WeightsReason, "weights carried from band 20") {
-		t.Errorf("band 30 weights_reason = %q, want it to say weights were carried from band 20", band30.WeightsReason)
-	}
-	if !strings.Contains(band30.WeightsReason, "band 30's own sweep measured") {
-		t.Errorf("band 30 weights_reason = %q, want it to name band 30's own (still-untrustworthy) measurement", band30.WeightsReason)
-	}
-	if band30.ReferenceDPSPerPoint != nil {
-		t.Errorf("band 30 reference_dps_per_point = %v, want nil (weights_reason is set)", *band30.ReferenceDPSPerPoint)
-	}
-	// The whole point of the guard: an empty slot is only ever
-	// published when no candidate exists, never because a sweep was
-	// noisy - band 30 must score picks the same way band 20 did
-	// (carried weights), not publish every slot no_dps_value.
-	allEmptyForNoDPSValue := true
-	for _, slot := range band30.Slots {
-		if slot.EmptyReason != noDPSValueReason {
-			allEmptyForNoDPSValue = false
-			break
-		}
-	}
-	if allEmptyForNoDPSValue {
-		t.Errorf("band 30 published every slot with empty_reason=%q - the fallback weights should have scored real candidates", noDPSValueReason)
+	if !strings.Contains(err.Error(), "hunter-marksmanship") || !strings.Contains(err.Error(), "no trustworthy weights") {
+		t.Errorf("err = %v, want it to name the spec and the untrustworthy weights", err)
 	}
 }
 
@@ -434,7 +341,7 @@ func TestRunSpecRetriesPrimaryStatWeightAndPublishesTheResolvedAnchor(t *testing
 		},
 	}
 	outDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{20}, weightsIterations, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", weightsIterations, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	report := readSpecReportForTest(t, filepath.Join(outDir, "hunter-marksmanship.json"))
@@ -466,18 +373,21 @@ func TestRunSpecRetriesPrimaryStatWeightAndPublishesTheResolvedAnchor(t *testing
 	if agilityRow.ScaleFactor != 1.0 {
 		t.Errorf("agility.ScaleFactor = %v, want 1.0 (it is the anchor)", agilityRow.ScaleFactor)
 	}
-	// Exactly two RunWeights calls: the ordinary sweep, then the one
-	// primary-stat retry - never a reference-stat retry (it was never
-	// insignificant) and never a second primary-stat retry.
-	want := []int{weightsIterations, weightsIterations * primaryStatRetryIterationsFactor}
-	if len(fake.WeightsIterationsSeen) != len(want) {
+	// Two RunWeights calls per sweep (each pass sweeps its ladder and its
+	// geared character): the ordinary sweep, then the one primary-stat
+	// retry - never a reference-stat retry (it was never insignificant)
+	// and never a second primary-stat retry.
+	if want := primaryRetrySweeps(weightsIterations); !slices.Equal(fake.WeightsIterationsSeen, want) {
 		t.Fatalf("WeightsIterationsSeen = %v, want %v", fake.WeightsIterationsSeen, want)
 	}
-	for i, w := range want {
-		if fake.WeightsIterationsSeen[i] != w {
-			t.Errorf("WeightsIterationsSeen[%d] = %d, want %d (%v)", i, fake.WeightsIterationsSeen[i], w, fake.WeightsIterationsSeen)
-		}
-	}
+}
+
+// primaryRetrySweeps is the RunWeights iteration counts of a run whose
+// every sweep retries its primary stat once: two passes, each sweeping its
+// ladder and its geared character.
+func primaryRetrySweeps(weightsIterations int) []int {
+	sweep := []int{weightsIterations, weightsIterations * primaryStatRetryIterationsFactor}
+	return slices.Concat(sweep, sweep, sweep, sweep)
 }
 
 // TestRunSpecPublishesWeightsLowConfidenceWhenPrimaryStatRetryStill
@@ -499,7 +409,7 @@ func TestRunSpecPublishesWeightsLowConfidenceWhenPrimaryStatRetryStillFails(t *t
 		},
 	}
 	outDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", []int{20}, weightsIterations, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", weightsIterations, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	report := readSpecReportForTest(t, filepath.Join(outDir, "hunter-marksmanship.json"))
@@ -522,10 +432,9 @@ func TestRunSpecPublishesWeightsLowConfidenceWhenPrimaryStatRetryStillFails(t *t
 	if agilityRow.Insignificant {
 		t.Error("agility.Insignificant = true, want false (no primary stat is ever published as not significant, even at low confidence)")
 	}
-	// Exactly one retry - never more, however untrustworthy the
-	// result stays.
-	want := []int{weightsIterations, weightsIterations * primaryStatRetryIterationsFactor}
-	if len(fake.WeightsIterationsSeen) != len(want) {
+	// Exactly one retry per sweep - never more, however untrustworthy
+	// the result stays.
+	if want := primaryRetrySweeps(weightsIterations); !slices.Equal(fake.WeightsIterationsSeen, want) {
 		t.Fatalf("WeightsIterationsSeen = %v, want %v", fake.WeightsIterationsSeen, want)
 	}
 }
