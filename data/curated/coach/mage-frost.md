@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/mage/frost.md
-  - data/curated/apl/mage-frost.json
-  - data/builds/1.60.1.70790/spellconst/mage.json
+  - data/curated/coach/mage-frost.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,20 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Frost Mage on Forever. Frost casts Frostbolt behind Ice Barrier, spends Fingers of Frost on Ice Lance, fires free Missiles on Missile Barrage, and has Ice Block when things go wrong.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Mage Armor from thirty-four before the pull, with your food buff and Arcane Intellect, or Arcane Brilliance from fifty-six. Before thirty-four, wear Frost Armor or Ice Armor.
-- Ice Barrier from forty whenever the shield is down.
-- Frostbolt is the filler, and you never stop casting it to wait on a proc.
-- Ice Lance while Fingers of Frost is up and its eight second cooldown is ready.
-- Arcane Missiles the moment Missile Barrage lights up.
-- Save Cold Snap for a second Ice Block or for an Ice Barrier that broke early on a fight that hits you.
-- Evocation when you are nearly dry and more than thirty seconds of the fight remain.
-- Blizzard from range on packs the tank holds. It channels for eight seconds and costs about one thousand two hundred mana even with Frost Channeling, so it is for big pulls.
-- On a pack that comes to you, Frost Nova, step back out of their reach, then Cone of Cold and Arcane Explosion while they are rooted, and Blink out when the root breaks.
-- Cone of Cold on a boss only within ten yards, above half mana, on five Winter's Chill stacks. At range, skip it.
-- Fire Blast.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

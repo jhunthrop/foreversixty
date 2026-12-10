@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/priest/shadow.md
-  - data/curated/apl/priest-shadow.json
-  - data/builds/1.60.1.70790/spellconst/priest.json
+  - data/curated/coach/priest-shadow.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,20 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Shadow Priest on Forever. Shadow keeps two DoTs ticking, hits Mind Blast and Shadow Word: Death on cooldown, and fills with Mind Flay, all from Shadowform.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Shadowform from forty-two: buff the raid, then shift and drink back to full. The form costs mana, so never shift on the pull.
-- Shadow Word: Pain kept up, unless the fight is close to ending.
-- Vampiric Embrace on the boss whenever it is down.
-- Devouring Plague every time its twenty-four second cooldown is up: every priest has it in Forever, its ticks crit, and it heals you.
-- Inner Focus on Mind Blast every time it is up: the Mind Blast is free and more likely to crit.
-- Mind Blast on cooldown, ahead of Mind Flay.
-- Shadow Word: Death on cooldown, ahead of Mind Flay. Once you have Vampiric Embrace, keep it up so your own damage heals back the backlash.
-- Mind Flay with everything else, and never clip it: a clipped channel loses the rest. Once you have Improved Mind Flay, the third tick is the biggest.
-- Shoot with your wand only when nothing else can be cast, such as out of mana.
-- Fade sheds threat for ten seconds on a thirty second cooldown; use it the moment you climb past the tank, not after the boss turns.
-- Dark Sacrifice if you are Undead, on a long fight once your mana is well down.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

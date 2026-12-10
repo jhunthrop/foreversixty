@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/rogue/combat.md
-  - data/curated/apl/rogue-combat.json
-  - data/builds/1.60.1.70790/spellconst/rogue.json
+  - data/curated/coach/rogue-combat.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,24 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Combat Rogue on Forever. Combat is the steadiest rogue in a raid: a dagger in each hand, Backstab from behind, Eviscerate at five points and Adrenaline Rush with Blade Flurry for the burst.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Garrote: Stealth before the pull, walk in behind the boss, and open with Garrote once the tank has the boss.
-- Ambush and Backstab from stealth both hit into armor that has no shred on it yet, and neither leaves a bleed behind.
-- Cheap Shot is for trash: bosses are immune to stuns.
-- Shank from twenty-four on cooldown, right behind any damage racial and your trinket. It is an off-hand stab for five energy that cannot miss and pays back more than it costs.
-- At sixty, Slice and Dice whenever it drops, at one or two combo points.
-- Eviscerate at five combo points.
-- Backstab needs a dagger in the main hand and you behind the target; with any other weapon there, Sinister Strike is your builder.
-- Sinister Strike only when Backstab cannot be cast, because your main hand is not a dagger or the target is facing you.
-- Adrenaline Rush from forty on cooldown, with your damage racial if your race has one, a trinket and a potion.
-- Blade Flurry from thirty-three, at any energy, for its twenty-five.
-- Kidney Shot trains at thirty. It costs twenty-five energy, sits on a twenty second cooldown and stuns a second longer per combo point. Five seconds at five, six once rank two trains at fifty.
-- Kick from twelve stops a cast for twenty-five energy.
-- Gouge buys a few seconds on a loose add.
-- Redirect lifts your combo points off a target and hands them to the next enemy you hit within fifteen seconds.
-- Feint from sixteen on cooldown on any boss where you sit near the tank's threat.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

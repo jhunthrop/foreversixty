@@ -4,10 +4,9 @@ role: healer
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/paladin/holy.md
-  - data/curated/apl/paladin-holy.json
-  - data/builds/1.60.1.70790/spellconst/paladin.json
+  - data/curated/coach/paladin-holy.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,19 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Holy Paladin on Forever. Holy heals the tank: Oath of Light on them, cheap Flash of Lights on top, and Divine Favor into Holy Light when they are in trouble.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Oath of Light from twenty-five, sworn on the tank a second or two before the pull.
-- Concentration Aura from twenty-two if nobody else in your group runs it.
-- Divine Favor from twenty-one, then Holy Light, when the tank drops below forty percent.
-- Holy Light on the tank below seventy percent, and from thirty-two Holy Shock on anyone below seventy percent. Only with mana to spare: keep your mana no more than five points under the fight left.
-- Flash of Light from twenty is your staple, on the tank below ninety percent. Everyone else gets it below eighty percent. When your mana falls behind the fight, heal with it alone until you catch up. At sixty in a raid that is rank five on everyone; without raid buffs, rank four on the party.
-- Holy Shock from thirty-two, only while your mana is keeping pace with the fight.
-- Light's Vigil from forty, only for a fight where your whole party takes big damage at once. On an ordinary boss its mana goes to the tank.
-- Voice of Truth from twenty makes you immune to silences and interrupts for six seconds, every three minutes. Save it for the caster pack or boss that would lock you out.
-- Lay on Hands heals your target for as much as your own maximum health and gives them five hundred fifty mana at its top rank, on a twenty minute cooldown.
-- Blessing of Protection saves a player who has pulled aggro from a physical attacker, but never use it on the tank. They drop the boss.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a mana or efficiency cooldown left unused through a long fight when its line says to press it.

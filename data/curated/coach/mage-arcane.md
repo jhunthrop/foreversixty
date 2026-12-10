@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/mage/arcane.md
-  - data/curated/apl/mage-arcane.json
-  - data/builds/1.60.1.70790/spellconst/mage.json
+  - data/curated/coach/mage-arcane.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,24 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Arcane Mage on Forever. Arcane stacks Arcane Blast for spell damage, fires free Missiles on Missile Barrage and saves its burst for Arcane Power. In a raid it fills with Fireball; leveling, with Frostbolt.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Arcane Blast to three stacks, from twenty. Past three, keep blasting only while your mana bar is fuller than the boss's health bar. Stop below a fifth of your mana.
-- Arcane Missiles is your main spell until both ranks of Missile Barrage are in. That is twenty-three with the leveling build, twenty-four with the raid build. After that, Missiles only the moment Missile Barrage lights up: the proc makes it free and halves the channel.
-- Pyroblast with the raid build: instant off Presence of Mind from fifty-four. From fifty-seven, also on three Heating Up stacks, when it is a one and a half second cast.
-- Fire Blast every time it is ready with the raid build, once Heating Up is in: every hit is a stack, a crit adds another, and Improved Fire Blast makes it a six second cooldown.
-- Arcane Wrath every time it is ready while you hold three Blast stacks: with the raid build as soon as you have it, from forty-four with the leveling build.
-- Fireball fills in a raid once you stop blasting.
-- Frostbolt is the filler with the leveling build. In a raid, cast it only when you are too low on mana for a Fireball.
-- Arcane Power from forty on cooldown, with Presence of Mind and your on-use trinkets. Add your damage racial if your race has one.
-- Presence of Mind from thirty-one on cooldown, with Arcane Power once you have it. Spend it on Pyroblast with the raid build from fifty-four, on Arcane Wrath before that (from forty-four with the leveling build), and on Frostbolt when Wrath is on cooldown or before you have it. Never spend it on an Arcane Blast.
-- Mage Armor from thirty-four before the pull, with your food buff and Arcane Intellect, or Arcane Brilliance from fifty-six. Before thirty-four, wear Frost Armor or Ice Armor.
-- Evocation when you are nearly dry and more than thirty seconds of the fight remain.
-- Arcane Explosion is instant and hits everything within ten yards, so you stand in the pack with the tank and spam it.
-- Frost Nova.
-- Blink.
-- Blizzard: On spread packs or anything that hits hard, stand back and Blizzard instead.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

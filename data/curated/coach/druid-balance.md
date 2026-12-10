@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/druid/balance.md
-  - data/curated/apl/druid-balance.json
-  - data/builds/1.60.1.70790/spellconst/druid.json
+  - data/curated/coach/druid-balance.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,17 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Balance Druid on Forever. Balance is the Moonkin: two DoTs on the boss, Wrath to bank Eclipse charges, and fast Starfires to spend them, all from a form that gives your group crit.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Moonkin Form from forty: shift into it before the pull and stay there.
-- Moonfire whenever it is not ticking on the target.
-- Insect Swarm from twenty-seven whenever it is not ticking on the target.
-- Wrath whenever no Eclipse charge is banked, from thirty-five: one Wrath, then Starfires. Before twenty it is your filler, and when your mana falls behind the fight, lean on it.
-- Starfire everything else from twenty, spending the charges once you have Eclipse.
-- Innervate goes on you when you will otherwise run dry before the boss dies.
-- Faerie Fire only when no feral druid has it on the boss. In Moonkin Form it costs a global and mana.
-- Hurricane has no cooldown in Forever.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

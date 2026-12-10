@@ -4,10 +4,9 @@ role: tank
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/druid/feral-bear.md
-  - data/curated/apl/druid-feral-bear.json
-  - data/builds/1.60.1.70790/spellconst/druid.json
+  - data/curated/coach/druid-feral-bear.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,20 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Feral Druid (Bear) on Forever. The bear tanks on health and armor, with Dodge as its only avoidance and Lacerate, Primal Bite and Maul for threat.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Dire Bear Form from forty, and Bear Form before then: be in it for the whole fight.
-- Enrage a second before you pull: it gives you rage up front and two a second for ten seconds.
-- Primal Bite on cooldown from forty, every six seconds.
-- Lacerate from twenty-five until it has five stacks, then again when it has under three seconds left.
-- Faerie Fire whenever the boss does not have it.
-- Demoralizing Roar whenever the boss does not have it, and again in its last three seconds, unless a warrior's Demoralizing Shout is already on it.
-- Maul queued on your next swing whenever you have fifteen rage spare. From forty to fifty-three, wait for thirty rage, so Primal Bite seldom waits on rage.
-- Swipe only with two or more targets in front of you, above forty rage. On a single boss, put the rage into Maul, and into Lacerate from twenty-five and Primal Bite from forty.
-- Challenging Roar is your panic button when the pack runs to the healers.
-- Barkskin takes twenty percent off physical damage for fifteen seconds every minute, and Forever lets you cast it in Bear Form.
-- Frenzied Regeneration turns up to ten rage a second into health for ten seconds, and in Forever a full one hundred rage of it heals your whole health bar.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/warlock/demonology.md
-  - data/curated/apl/warlock-demonology.json
-  - data/builds/1.60.1.70790/spellconst/warlock.json
+  - data/curated/coach/warlock-demonology.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,25 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Demonology Warlock on Forever. Demonology sacrifices the Imp for fifteen percent Shadow damage, keeps a Succubus out for ten percent more, and casts Shadow Bolt from the pull to the kill.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Demonic Sacrifice only with the raid build's Demonic Pact, from forty. Sacrifice the Imp about a minute before the pull, then summon the Succubus. Without Pact, never sacrifice: keep the Succubus out.
-- Demon Armor from twenty: put it on, make a Healthstone and Life Tap back to full.
-- Soul Link from thirty, a couple of seconds before the pull, and again after every resummon.
-- Curse of the Elements from twenty when no warlock's is on the target.
-- Corruption whenever it has fallen off.
-- Bane of Doom at sixty, the moment the last one fires, with a minute or more of the fight left.
-- Bane of Agony whenever Bane of Doom is not on the target: all fight before sixty, and the last minute at sixty, once Doom has fired.
-- Immolate with three seconds or less left on it.
-- Soul Fire from forty-eight, every six seconds while Decimation is up below thirty-five percent. The raid build casts it only from rank two at fifty-six, and never at sixty.
-- Shadow Bolt for every other cast.
-- Life Tap below ten percent mana.
-- Curse of Recklessness, Tongues or Weakness only if your raid leader asks. That is only when another warlock holds Curse of the Elements.
-- Portal of Summoning: Each Succubus summon, Soulstone, Healthstone and Spellstone costs one, and Portal of Summoning costs five on a one hour cooldown.
-- In Forever, Drain Soul has a chance to give a shard on every target it damages, not only on a kill.
-- Health Funnel: On fights with heavy raid damage, park her behind the boss and Health Funnel her before she drops.
-- Rain of Fire for trash packs that stay put.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.
