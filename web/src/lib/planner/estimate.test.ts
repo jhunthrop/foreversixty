@@ -1,6 +1,6 @@
 // web/src/lib/planner/estimate.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import type { BisBand } from '../bis/types';
 import type { SimCharacter } from '../sim/character';
 import { bandGear, estimateCharacter } from './estimate';

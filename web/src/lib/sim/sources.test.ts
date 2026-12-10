@@ -64,7 +64,7 @@ function combatantRow(overrides: Partial<CombatantRow> & Pick<CombatantRow, 'gui
 }
 
 // Warrior only, on purpose: the test stub serves the planner fixture's talents
-// (src/fixtures/planner/talents/, warrior and hunter only, never public/data since L8.5
+// (src/fixtures/build-data/talents/, warrior and hunter only, never public/data since L8.5
 // ruling 6), and `fromLoggedFight` throws when `loadTalents` 404s. Fury, Protection and a tank spec all
 // read the same talent file, so one class is enough to cover a dps, a second dps, and a
 // non-dps named combatant.
@@ -559,7 +559,7 @@ describe('an export from an older client build', () => {
 
   function oldWarriorTree(): Response {
     const file = JSON.parse(
-      readFileSync(path_.join(import.meta.dirname, '../../fixtures/planner/talents/warrior.json'), 'utf8'),
+      readFileSync(path_.join(import.meta.dirname, '../../fixtures/build-data/talents/warrior.json'), 'utf8'),
     ) as { build: string; trees: { talents: { id: number }[] }[] };
     const swap = (talents: { id: number }[]) => [talents[6], ...talents.slice(1, 6), talents[0]];
     const trees = file.trees.map((tree, index) =>

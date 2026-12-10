@@ -1,7 +1,7 @@
 // web/src/lib/sim/item-search.test.ts
 import { describe, expect, it } from 'vitest';
-import itemsJson from '../../fixtures/planner/items/warrior.json';
-import lootJson from '../../fixtures/planner/loot.json';
+import itemsJson from '../../fixtures/build-data/items/warrior.json';
+import lootJson from '../../fixtures/build-data/loot.json';
 import {
   defaultItemQuery,
   isDevFixtureItem,
@@ -78,7 +78,7 @@ describe('searchItems', () => {
 
   it('drops an item the engine does not know about when a known set is given, and keeps it when there is none', () => {
     // 21550 (Idol of the White Stag) is the fixture item deliberately left out of
-    // simitems.json -- see web/src/fixtures/planner/simitems.json's own header comment.
+    // simitems.json -- see web/src/fixtures/build-data/simitems.json's own header comment.
     const known = new Set(items.filter((item) => item.id !== 21550).map((item) => item.id));
     const filtered = searchItems(items, defaultItemQuery(), { ...ctx, known });
     expect(filtered.map((item) => item.id)).not.toContain(21550);

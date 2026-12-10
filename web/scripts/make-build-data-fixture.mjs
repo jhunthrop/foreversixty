@@ -1,9 +1,9 @@
-// web/scripts/make-planner-fixture.mjs
-// Regenerates web/src/fixtures/planner/ — a small, contract-shaped stand-in for one
+// web/scripts/make-build-data-fixture.mjs
+// Regenerates web/src/fixtures/build-data/ — a small, contract-shaped stand-in for one
 // data/builds/<build>/ directory, used until the data/ plan emits the real per-class files.
 // Its contents are NOT a source of truth about the game: the talent names and numbers are
 // invented, and every fact the site publishes comes from the pipeline, not from here.
-// Run with: node scripts/make-planner-fixture.mjs   (from web/)
+// Run with: node scripts/make-build-data-fixture.mjs   (from web/)
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.resolve(HERE, '../src/fixtures/planner');
+const OUT = path.resolve(HERE, '../src/fixtures/build-data');
 const BUILD = '1.15.9.69722';
 const PRODUCT = 'wow_classic_era';
 
@@ -379,7 +379,7 @@ function specIcons() {
   return names;
 }
 
-// Only the paths this script writes. src/fixtures/planner/ also holds fixture.test.ts, a
+// Only the paths this script writes. src/fixtures/build-data/ also holds fixture.test.ts, a
 // tracked, hand-written file that must survive regeneration, so we never wipe the directory
 // wholesale.
 const GENERATED_PATHS = [

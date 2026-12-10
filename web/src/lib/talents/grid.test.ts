@@ -1,6 +1,6 @@
 // web/src/lib/talents/grid.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import { gridCells, gridSize } from './grid';
 import type { TalentFile } from '../game/types';
 

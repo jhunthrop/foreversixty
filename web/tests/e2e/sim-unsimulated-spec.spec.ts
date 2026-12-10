@@ -18,7 +18,7 @@ const activeBuild = JSON.parse(
 ) as { build: string };
 
 // The fixture data build (FOREVER_DATA=fixture) ships only a warrior talent tree
-// (src/fixtures/planner/talents/warrior.json) -- tests/e2e/sim-specs.spec.ts's own
+// (src/fixtures/build-data/talents/warrior.json) -- tests/e2e/sim-specs.spec.ts's own
 // ROGUE_TALENTS already established the pattern this follows: stub
 // `/data/<build>/talents/druid.json` with the smallest legal file that decodes to a chosen
 // spec, one point in one talent, no prereq. Three trees (a druid always has three), all

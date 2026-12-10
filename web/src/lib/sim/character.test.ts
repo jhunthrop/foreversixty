@@ -44,11 +44,11 @@ beforeAll(() => loadPresetSets());
 const WEB_ROOT = path.resolve(import.meta.dirname, '../../..');
 const BUILD = '1.15.9.69722';
 
-// Reads the checked-in fixture directly (as src/fixtures/planner/fixture.test.ts does)
+// Reads the checked-in fixture directly (as src/fixtures/build-data/fixture.test.ts does)
 // rather than public/data/<build>/, which only exists after a sync step and is published
 // under src/data/active-build.json's build id, not this fixture's own.
 async function json<T>(relative: string): Promise<T> {
-  return JSON.parse(await readFile(path.join(WEB_ROOT, 'src/fixtures/planner', relative), 'utf8')) as T;
+  return JSON.parse(await readFile(path.join(WEB_ROOT, 'src/fixtures/build-data', relative), 'utf8')) as T;
 }
 const warriorTalents = (): Promise<TalentFile> => json<TalentFile>('talents/warrior.json');
 const classes = (): Promise<ClassRow[]> => json<ClassRow[]>('classes.json');

@@ -1,7 +1,7 @@
 // web/src/lib/game/rules.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureItems from '../../fixtures/planner/items/warrior.json';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureItems from '../../fixtures/build-data/items/warrior.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import {
   canAddPoint,
   canEquip,

@@ -1,9 +1,9 @@
 // web/src/lib/sim/combos.test.ts
 import { describe, expect, it } from 'vitest';
 import bulkResultJson from '../../fixtures/sim/bulk-result.json';
-import itemsJson from '../../fixtures/planner/items/warrior.json';
-import setsJson from '../../fixtures/planner/sets.json';
-import talentsJson from '../../fixtures/planner/talents/warrior.json';
+import itemsJson from '../../fixtures/build-data/items/warrior.json';
+import setsJson from '../../fixtures/build-data/sets.json';
+import talentsJson from '../../fixtures/build-data/talents/warrior.json';
 import { buildCodeFor } from '../addon/build-code';
 import { decodeFSB1 } from '../addon/fsb1';
 import { ranksFromTalentsString } from './character';

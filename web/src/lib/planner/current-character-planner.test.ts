@@ -1,9 +1,9 @@
 // web/src/lib/planner/current-character-planner.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureClasses from '../../fixtures/planner/classes.json';
-import fixtureCombos from '../../fixtures/planner/combos.json';
-import fixtureRaces from '../../fixtures/planner/races.json';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureClasses from '../../fixtures/build-data/classes.json';
+import fixtureCombos from '../../fixtures/build-data/combos.json';
+import fixtureRaces from '../../fixtures/build-data/races.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import type { CurrentCharacter } from '../current-character';
 import {
   decidePlannerLoad,

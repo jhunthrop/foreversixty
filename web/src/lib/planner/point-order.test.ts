@@ -1,7 +1,7 @@
 // web/src/lib/planner/point-order.test.ts
 import { displayDescription } from '../tooltips/game-tip';
 import { describe, expect, it } from 'vitest';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import { aheadOf, pointOrderRows } from './point-order';
 import { indexTalents } from '../game/rules';
 import type { TalentFile } from '../game/types';

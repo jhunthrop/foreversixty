@@ -1,8 +1,8 @@
 // web/src/lib/sim/enchants.test.ts
 import { describe, expect, it } from 'vitest';
-import enchantsJson from '../../fixtures/planner/enchants.json';
-import suffixesJson from '../../fixtures/planner/suffixes.json';
-import itemsJson from '../../fixtures/planner/items/warrior.json';
+import enchantsJson from '../../fixtures/build-data/enchants.json';
+import suffixesJson from '../../fixtures/build-data/suffixes.json';
+import itemsJson from '../../fixtures/build-data/items/warrior.json';
 import {
   ENCHANTS_PER_SLOT_CAP,
   KEEP_CURRENT_ENCHANT,

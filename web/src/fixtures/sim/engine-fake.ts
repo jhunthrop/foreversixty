@@ -26,7 +26,7 @@ import {
   type WeightsRequest,
 } from '../../lib/sim/bulk-types';
 import type { Item } from '../../lib/game/types';
-import fixtureItemsJson from '../planner/items/warrior.json';
+import fixtureItemsJson from '../build-data/items/warrior.json';
 import fixtureResultJson from './result.json';
 import sampleJson from './sample.json';
 

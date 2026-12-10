@@ -1,8 +1,8 @@
 // web/src/lib/game/derive.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureItems from '../../fixtures/planner/items/warrior.json';
-import fixtureSets from '../../fixtures/planner/sets.json';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureItems from '../../fixtures/build-data/items/warrior.json';
+import fixtureSets from '../../fixtures/build-data/sets.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import {
   activeSetBonuses,
   equippedItems,

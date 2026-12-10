@@ -1,6 +1,6 @@
 // web/src/lib/planner/band-compare.test.ts
 import { describe, expect, it } from 'vitest';
-import talents from '../../fixtures/planner/talents/warrior.json';
+import talents from '../../fixtures/build-data/talents/warrior.json';
 import contractWarrior from '../../../../docs/contracts/fixtures/app/cdn.talents.warrior.json';
 import {
   VISITOR_DEFAULT_BAND,

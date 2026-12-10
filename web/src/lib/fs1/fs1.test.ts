@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import talents from '../../fixtures/planner/talents/warrior.json';
+import talents from '../../fixtures/build-data/talents/warrior.json';
 import { repoRoot } from '../data/build-files';
 import { indexTalents } from '../game/rules';
 import type { Talent, TalentFile } from '../game/types';

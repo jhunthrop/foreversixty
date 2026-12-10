@@ -27,7 +27,7 @@ function writeJson(file: string, value: unknown): void {
 /** A web/ tree with active-build.json and a fixture build, matching the real layout. */
 function scaffoldWeb(): void {
   writeJson(path.join(webRoot, 'src/data/active-build.json'), { build: BUILD });
-  const fixture = path.join(webRoot, 'src/fixtures/planner');
+  const fixture = path.join(webRoot, 'src/fixtures/build-data');
   writeJson(path.join(fixture, 'talents/warrior.json'), { build: BUILD, class_slug: 'warrior', trees: [] });
   writeJson(path.join(fixture, 'items/warrior.json'), { build: BUILD, class_slug: 'warrior', items: [] });
   writeJson(path.join(fixture, 'sets.json'), []);

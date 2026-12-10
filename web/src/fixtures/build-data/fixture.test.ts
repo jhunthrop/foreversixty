@@ -1,4 +1,4 @@
-// web/src/fixtures/planner/fixture.test.ts
+// web/src/fixtures/build-data/fixture.test.ts
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -1,6 +1,6 @@
 // web/src/lib/sim/candidates.test.ts
 import { describe, expect, it } from 'vitest';
-import itemsJson from '../../fixtures/planner/items/warrior.json';
+import itemsJson from '../../fixtures/build-data/items/warrior.json';
 import {
   addRow,
   buildBulkSpec,

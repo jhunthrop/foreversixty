@@ -403,7 +403,7 @@ test('a build opens from an addon code in the URL, with the order noted as recon
   page,
 }) => {
   // The fixture warrior's first tier-0 talent is 1001 with max rank 3; see
-  // src/fixtures/planner/talents/warrior.json.
+  // src/fixtures/build-data/talents/warrior.json.
   await page.goto('/planner?code=FS1%3A1.15.9.69722%3Awarrior%3Ahuman%3A3%2F0%2F0%3A');
 
   await expect(page.getByTestId('talent-1001')).toHaveAttribute('data-rank', '3');
@@ -421,7 +421,7 @@ test('a code that spends a locked tier drops it, and the note counts what it dro
   // Warrior's talent 1005 sits at tier 2 of Arms; asking for a point there with nothing spent
   // in the lower tiers is not reachable by any legal order, so orderFromRanks drops it. "00001"
   // is talent 1005's tab position (the fifth of Arms's seven talents) encoded as base-36 digits
-  // with the trailing zeros trimmed; see src/fixtures/planner/talents/warrior.json.
+  // with the trailing zeros trimmed; see src/fixtures/build-data/talents/warrior.json.
   await page.goto('/planner?code=FS1%3A1.15.9.69722%3Awarrior%3Ahuman%3A00001%2F0%2F0%3A');
 
   await expect(page.getByTestId('planner-code-note')).toContainText('minus 1 that no legal order reaches');

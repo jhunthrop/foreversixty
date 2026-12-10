@@ -25,7 +25,7 @@ describe('the planner data the stub serves (L8.5 ruling 6)', () => {
     for (const file of ['loot.json', 'simitems.json', 'classes.json', 'items/warrior.json']) {
       const response = await fetch(`/data/${FIXTURE_DATA_BUILD}/${file}`);
       expect(response.status, file).toBe(200);
-      expect(await response.json(), file).toEqual(fixture(`src/fixtures/planner/${file}`));
+      expect(await response.json(), file).toEqual(fixture(`src/fixtures/build-data/${file}`));
     }
   });
 

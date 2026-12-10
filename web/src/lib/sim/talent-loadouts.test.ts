@@ -1,6 +1,6 @@
 // web/src/lib/sim/talent-loadouts.test.ts
 import { describe, expect, it } from 'vitest';
-import talentsFixture from '../../fixtures/planner/talents/warrior.json';
+import talentsFixture from '../../fixtures/build-data/talents/warrior.json';
 import { indexTalents } from '../game/rules';
 import type { TalentFile } from '../game/types';
 import { bulkCopy } from './copy';

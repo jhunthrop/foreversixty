@@ -37,14 +37,14 @@ All commands are run from this directory (`web/`):
 ```text
 web/
 ├── public/                  # static assets served as-is (favicon, robots.txt); sync-data writes public/data/
-├── scripts/                 # build-time Node scripts (sync-data, make-planner-fixture, check-island-size)
+├── scripts/                 # build-time Node scripts (sync-data, make-build-data-fixture, check-island-size)
 ├── src/
 │   ├── components/          # Astro components and Svelte islands, with their co-located unit tests
 │   │   └── planner/         # the planner island's own Svelte components (Planner, TreeGrid, GearPanel, …)
 │   ├── content/             # Markdown content collections (changelog, dungeons, guides, pages, zones)
 │   ├── data/                # static JSON data (active build, dates, tools, classes, community links, unknowns)
 │   ├── directives/          # custom client directives (e.g. `client:interaction`)
-│   ├── fixtures/planner/    # checked-in planner data the sync falls back to off a deploy
+│   ├── fixtures/build-data/    # checked-in planner data the sync falls back to off a deploy
 │   ├── layouts/             # shared page layouts (Base, Content)
 │   ├── lib/                 # framework-agnostic helpers (dates, sources, OG image generation)
 │   │   └── planner/         # the planner's logic modules — see the table below
@@ -87,9 +87,9 @@ the active build alone, since those are build-time page imports rather than per-
 
 Every path listed in the build's `manifest.json` must exist on disk or the sync fails and names the
 missing files. While `data/builds/<build>/` still holds only the Phase 0 flat files, the sync falls
-back to the checked-in fixture at `src/fixtures/planner/` and says so on stdout. That fallback is
+back to the checked-in fixture at `src/fixtures/build-data/` and says so on stdout. That fallback is
 refused when `CF_PAGES` is set, so a deploy can never publish fixture talent data. Regenerate the
-fixture with `node scripts/make-planner-fixture.mjs`. A `public/data/<build>/` directory this run did
+fixture with `node scripts/make-build-data-fixture.mjs`. A `public/data/<build>/` directory this run did
 not publish is removed, so switching sources or retiring a build never leaves a stale build behind
 for the island to fetch.
 
@@ -101,7 +101,7 @@ rather than being guessed at.
 | Value            | Effect                                                                                           |
 | :--------------- | :----------------------------------------------------------------------------------------------- |
 | `real` (default) | Publishes `data/builds/` as described above, fixture fallback included.                          |
-| `fixture`        | Publishes `src/fixtures/planner/` whatever `data/builds/` holds. Refused when `CF_PAGES` is set. |
+| `fixture`        | Publishes `src/fixtures/build-data/` whatever `data/builds/` holds. Refused when `CF_PAGES` is set. |
 
 **The test suites run on the fixture.** `pretest` sets `FOREVER_DATA=fixture`, and
 `playwright.config.ts` passes `FOREVER_DATA: process.env.FOREVER_DATA ?? 'fixture'` to the build its
@@ -199,7 +199,7 @@ content="noindex">`: nobody should arrive at it from a search result.
 | `PUBLIC_API_BASE_URL` | build time (Astro and the island bundle)       | `https://api.foreversixty.gg`; the e2e build uses `http://127.0.0.1:9`  |
 | `API_BASE_URL`        | `vars` in `wrangler.jsonc`, read by the Worker | `https://api.foreversixty.gg`                                           |
 | `CF_PAGES`            | deploy build only                              | unset; when set, placeholder links and fixture data both fail the build |
-| `FOREVER_DATA`        | `scripts/sync-data.mjs`, so every `pre*` hook  | `real`; `fixture` publishes `src/fixtures/planner/` instead             |
+| `FOREVER_DATA`        | `scripts/sync-data.mjs`, so every `pre*` hook  | `real`; `fixture` publishes `src/fixtures/build-data/` instead             |
 
 ## Combat log reports
 

@@ -2,10 +2,10 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 // Same fixture and pattern src/lib/planner/live-dps.test.ts already uses: the checked-in
-// warrior talent file under src/fixtures/planner/, indexed with the planner's own
+// warrior talent file under src/fixtures/build-data/, indexed with the planner's own
 // indexTalents -- not a hand-built TalentIndex, and not the generated public/data/<build>/
 // one, whose content is whatever npm run sync last pruned it to.
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import { addonCopy } from '../../lib/addon/copy';
 import { indexTalents } from '../../lib/game/rules';
 import type { TalentFile } from '../../lib/game/types';

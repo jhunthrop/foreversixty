@@ -1,6 +1,6 @@
 // web/tests/e2e/real-data.spec.ts
 // The pre-deploy smoke against the real pipeline output. Every other spec in this directory
-// runs on src/fixtures/planner (see playwright.config.ts), because they assert on talent
+// runs on src/fixtures/build-data (see playwright.config.ts), because they assert on talent
 // names, item ids and counts that the real data moves under them on every regeneration. This
 // one runs only under FOREVER_DATA=real -- `npm run test:e2e:real` -- and asserts on
 // structure plus the names it reads back out of the synced data itself, never on hardcoded
