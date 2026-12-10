@@ -1,5 +1,9 @@
 # Forever Sixty
 
+## 2.0.67
+
+Brings out the weapon pricing from 2.0.66, which never reached the download sites.
+
 ## 2.0.66
 
 Weapon upgrades count both hands. Your off-hand weapon's damage now counts toward an upgrade, and a two-hander against a pair of one-handers is priced from fights simmed with each. An Arms warrior sees how much a big two-hander really gains over a pair, and a Fury warrior's pair is no longer beaten on paper by a two-hander it would lose to. The new figures arrive with the next data update.
