@@ -7,6 +7,11 @@ characters; TestFlight's "What to Test" at 4,000.
 
 ## Unreleased
 
+- A new look: every screen is rebuilt in the leather and gilt of the website.
+- Home leads with the next raid when the pull is less than a day away.
+- Raid plates count Melee and Ranged by who is Going, with the Late beside them.
+- Answers read the same everywhere: Going, Late, Bench, Maybe, Can't.
+
 ## 0.1.0 (22), 2026-11-12
 
 - The Raid tab is now the Guild tab: your guild at any level, the next raid with your answer and who is coming, your assignments and your job for the pull, the roster, the newest loot night, recent logs and progression.

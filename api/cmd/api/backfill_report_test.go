@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
@@ -53,6 +54,24 @@ func TestParseBackfillFlagsReadsTheFightsToRefresh(t *testing.T) {
 	for _, bad := range []string{"", "0", "x", "19,,28", "-1"} {
 		if _, err := parseBackfillFlags([]string{"--report", "intw7rravd2v", "--refresh", bad}); err == nil {
 			t.Errorf("--refresh %q should refuse", bad)
+		}
+	}
+}
+
+func TestParseBackfillFlagsReadsTheStartTolerance(t *testing.T) {
+	f, err := parseBackfillFlags([]string{"--report", "intw7rravd2v", "--refresh", "34,53", "--start-tolerance", "5ms"})
+	if err != nil || f.startTolerance != 5*time.Millisecond {
+		t.Fatalf("flags = %+v, %v; want a 5 ms tolerance", f, err)
+	}
+	for _, bad := range [][]string{
+		{"--refresh", "34", "--start-tolerance", "x"},
+		{"--refresh", "34", "--start-tolerance", "-1ms"},
+		{"--refresh", "34", "--start-tolerance", "2s"},
+		{"--start-tolerance", "5ms"},
+		{"--refresh", "34", "--start-tolerance"},
+	} {
+		if _, err := parseBackfillFlags(append([]string{"--report", "intw7rravd2v"}, bad...)); err == nil {
+			t.Errorf("%v should refuse", bad)
 		}
 	}
 }

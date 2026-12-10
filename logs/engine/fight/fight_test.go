@@ -2,6 +2,7 @@
 package fight
 
 import (
+	"math"
 	"testing"
 	"time"
 
@@ -446,6 +447,41 @@ func TestBossWatchReadsTheNamedBossOnly(t *testing.T) {
 	}
 	if got := w.Pct(true); got != 0 {
 		t.Errorf("a kill = %v, want 0", got)
+	}
+}
+
+// The encounter "Priestess of the Eclipse" is fought as the unit "Anara Chillwind"
+// (npc 249787, 1,606,846 health), with a 4,763-health helper of the same name casting
+// Collapsing Star: no unit carries the encounter's name, so report intw7rravd2v's eight
+// Priestess pulls read -1. With no unit named for the encounter, the boss is the hostile
+// creature with the most health.
+func TestBossWatchFallsBackToTheBiggestHostileWhenNoUnitCarriesTheName(t *testing.T) {
+	anara := "Creature-0-6830-2981-8810-249787-000099F709"
+	helper := "Creature-0-6830-2981-8810-265464-00001A1E29"
+	pet := "Pet-0-1-2-3-416-0000000003"
+	w := NewBossWatch("Priestess of the Eclipse")
+	w.Observe(bossSwing(1, helper, "Anara Chillwind", 4763, 4763))
+	w.Observe(bossSwing(2, anara, "Anara Chillwind", 1205134, 1606846))
+	petSwing := bossSwing(3, pet, "Imp", 1, 9000000)
+	petSwing.Source.Flags = 0x1111
+	w.Observe(petSwing)
+	want := float64(1205134) / 1606846 * 100
+	if got := w.Pct(false); math.Abs(got-want) > 1e-9 {
+		t.Errorf("boss health = %v, want %v (the biggest hostile, not the helper or a pet)", got, want)
+	}
+}
+
+// A council is several boss units named for the encounter: the reading is their pooled
+// health, so a pull that killed one of three equal bosses reads two thirds, not the last
+// unit a block happened to describe. A same-named helper under half the biggest boss's
+// health is not part of the pool.
+func TestBossWatchPoolsACouncilsHealth(t *testing.T) {
+	w := NewBossWatch("The Twin Keepers")
+	w.Observe(bossSwing(1, "Creature-0-1-2-3-100-01", "Keeper Thalor", 0, 1000))
+	w.Observe(bossSwing(2, "Creature-0-1-2-3-101-02", "Keeper Velis", 500, 1000))
+	w.Observe(bossSwing(3, "Creature-0-1-2-3-102-03", "Keeper Wisp", 10, 10))
+	if got := w.Pct(false); got != 25 {
+		t.Errorf("council health = %v, want 25 (500 of 2000)", got)
 	}
 }
 

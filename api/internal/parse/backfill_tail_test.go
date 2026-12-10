@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"testing"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/engine"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
@@ -52,6 +53,44 @@ func TestBackfillWritesAnUnendedPullOfACompleteLog(t *testing.T) {
 	}
 	if res.Fights != 1 || res.Held != 0 {
 		t.Fatalf("result = %+v, want the pull written", res)
+	}
+}
+
+// An older companion can store a fight a millisecond off the engine's start (report
+// intw7rravd2v fights 34 and 53: .828 against .829, .222 against .223), and the exact match
+// left both unrefreshed. StartTolerance lets the operator accept a named fight whose start is
+// that close; one further off is still mismatched.
+func TestBackfillRefreshAcceptsAStartWithinTheTolerance(t *testing.T) {
+	d, reportID, _, _ := seedLiveReport(t, len(engine.FixtureLog())/2)
+	ctx := context.Background()
+	if _, err := Backfill(ctx, d, reportID, BackfillOptions{Apply: true}); err != nil {
+		t.Fatal(err)
+	}
+	pool := d.Reports.Pool
+	if _, err := pool.Exec(ctx, `update fights set duration_ms = 1, start_ms = start_ms - 1 where report_id = $1`, reportID); err != nil {
+		t.Fatal(err)
+	}
+	res, err := Backfill(ctx, d, reportID, BackfillOptions{Refresh: []int{1}})
+	if err != nil || res.Refreshed != 0 || len(res.Mismatched) != 1 {
+		t.Fatalf("result = %+v, %v; with no tolerance a start 1 ms off is a mismatch", res, err)
+	}
+	res, err = Backfill(ctx, d, reportID, BackfillOptions{Apply: true, Refresh: []int{1}, StartTolerance: 5 * time.Millisecond})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fights, err := d.Reports.Fights(ctx, reportID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Refreshed != 1 || len(res.Shifted) != 1 || fights[0].DurationMS == 1 {
+		t.Fatalf("result = %+v, fights = %+v; want fight 1 rewritten and listed as shifted", res, fights)
+	}
+	if _, err := pool.Exec(ctx, `update fights set duration_ms = 1, start_ms = start_ms + 5000 where report_id = $1`, reportID); err != nil {
+		t.Fatal(err)
+	}
+	res, err = Backfill(ctx, d, reportID, BackfillOptions{Apply: true, Refresh: []int{1}, StartTolerance: 5 * time.Millisecond})
+	if err != nil || res.Refreshed != 0 || len(res.Mismatched) != 1 {
+		t.Fatalf("result = %+v, %v; a fight 5 s off is another fight", res, err)
 	}
 }
 

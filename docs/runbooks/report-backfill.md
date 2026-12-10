@@ -113,6 +113,21 @@ is listed under `mismatched` and left as it was (an older companion may number t
 fights differently from the engine). Dry-run first: `refreshed` and `mismatched` say what
 `--apply` would do.
 
+An older companion can also store the right fight a millisecond off the engine's start
+(report intw7rravd2v fights 34 and 53: `03:11:37.828` stored, `.829` derived). For those,
+add `--start-tolerance 5ms` (at most `1s`, and only with `--refresh`): a named fight whose
+stored start is within the tolerance is rewritten and listed under `shifted`; anything
+further off is still `mismatched`. Two pulls never start within a second of each other, so
+a match that close is the same fight. Name only the mismatched fights in that run, and read
+`shifted` in the dry run before `--apply`.
+
+```bash
+# the repair of report intw7rravd2v after engine 0.6.4 deploys (dry run, then --apply);
+# expect refreshed 60, mismatched [], shifted [34,53]:
+go run ./cmd/api backfill-report --report intw7rravd2v \
+  --refresh "$(seq 1 60 | paste -sd, -)" --start-tolerance 5ms
+```
+
 ## Verifying afterwards, read-only
 
 ```sql
@@ -128,3 +143,50 @@ No notification row, Discord post or push should exist for the report's completi
 
 The five zero-fight live reports the bug left are the ids beginning `3sdrcw`, `edcgw6`,
 `eygg26`, `ctxicu` and `4q5el2`. Dry-run each, then apply one at a time.
+
+## Re-ranking a report wrongly flagged tampered
+
+`api rerank-report` undoes a false positive of the raw-sample check (`parse.Sample`): it
+clears `reports.flagged = 'tampered'` and writes the report's ranking rows again
+(`parse.Rerank`). The tamper path called `Rank.RemoveReport`, which deleted the report's
+`fight_metrics` and `coach_profiles` rows and appended a `removed` line to `moderation`; the
+fights, their files and the bucket were never touched, so nothing needs re-parsing.
+
+What it does:
+
+- for every verified boss fight, reads the stored events Parquet and derives the ranking rows
+  exactly as the ingest did when the bundle verified (`engine.Rebuild`, `metrics.Derive`);
+- **dry run (default)**: prints `flag`, `fights` and `rows`; writes nothing;
+- **`--apply`**: writes each fight's rows with `Folded` set, so the kills `RemoveReport` left
+  in the percentile digests are not counted a second time, then clears the flag last (a run
+  that fails partway leaves the report flagged, and every ranking read skips a flagged
+  report; running it again is safe);
+- refuses a report flagged anything but `tampered` (a `metrics_mismatch` clears itself when a
+  re-sent bundle verifies), a private report, and a run without `--report`.
+
+It does not restore execution scores (the nightly validation job writes them again), nor
+anything on the rating path: `coach_profiles` are written by the rater's fight hook
+(`coach.ProfileWriter`) and the stored Forever Score of the report's players moves with their
+next rated fight; this command runs neither. The `moderation` log keeps its
+`removed` line: it is append-only, and the run's own log line (with `operator`) is the
+record of the reinstatement.
+
+**Deploy the sample fix first.** Until the API carries it, a report whose fights contain any
+event kind the Parquet reader could not name (`WORLD_MARKER_*`, `DAMAGE_SPLIT`,
+`STAGGER_*`, `SPELL_EMPOWER_*`, `ARENA_MATCH_*`) fails the sample again on its next
+completion. The command must also exist at the deployed sha the worktree sits at.
+
+```bash
+# Steps 1 to 3 of "The commands" above, then, from /tmp/forever-deployed/api with the same env:
+  ... go run ./cmd/api rerank-report --report intw7rravd2v            # dry run
+  ... go run ./cmd/api rerank-report --report intw7rravd2v --apply    # owner approves
+```
+
+Verify, read-only:
+
+```sql
+select id, flagged, engine_version from reports where id = 'intw7rravd2v';   -- flagged null
+select count(distinct fight_index), count(*) from fight_metrics where report_id = 'intw7rravd2v';
+```
+
+The fight count should equal the dry run's `fights` and the row count its `rows`.

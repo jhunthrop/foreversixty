@@ -63,6 +63,13 @@ type RankedFight struct {
 	// schema drops the COMBATANT_INFO payload, so live bundles leave
 	// this empty.
 	Factions map[string]string
+	// Folded says the fight's kills are already in the percentile
+	// digests, so this write must not fold them again. RemoveReport
+	// leaves the digests as they are (a t-digest cannot give a value
+	// back), so re-ranking a withdrawn report (rerank-report) writes its
+	// rows with Folded set; a write after a withdrawal otherwise looks
+	// like a first write and would count the fight twice.
+	Folded bool
 }
 
 // Ranker writes and withdraws ranking rows. The rankings store
@@ -322,6 +329,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 	head := engine.Header{
 		EncounterID: rows[0].EncounterID, Difficulty: rows[0].Difficulty,
 		Size: rows[0].Size, Kill: rows[0].Kill, Zone: rep.Zone,
+		Name: postedEncounterName(posted),
 	}
 	f, rebuilt, err := engine.Rebuild(n, head, events)
 	if err != nil {

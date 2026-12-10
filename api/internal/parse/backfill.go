@@ -7,6 +7,7 @@ import (
 	"io"
 	"log/slog"
 	"slices"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/engine"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
@@ -31,6 +32,10 @@ type BackfillOptions struct {
 	// stored one starts at the same millisecond, so a fight an older companion numbered
 	// differently is never overwritten by another.
 	Refresh []int
+	// StartTolerance is how far a named fight's start may sit from the stored one's and still
+	// be refreshed: an older companion stored report intw7rravd2v's fights 34 and 53 a
+	// millisecond off the engine's start. Zero, the default, is the exact match.
+	StartTolerance time.Duration
 }
 
 // BackfillResult is what one backfill run saw, dry or applied.
@@ -53,7 +58,9 @@ type BackfillResult struct {
 	// because the stored fight starts elsewhere.
 	Refreshed  int
 	Mismatched []int
-	Health     session.Health
+	// Shifted is the refreshed fights whose stored start differed, within StartTolerance.
+	Shifted []int
+	Health  session.Health
 }
 
 // Backfill parses a live report again from the raw chunks its companion uploaded, writing
@@ -168,14 +175,19 @@ func (w *backfillWriter) closed(c session.Closed) error {
 }
 
 // refresh rewrites a fight the run named, when the stored fight of that index starts
-// where the stream's does.
+// where the stream's does, or within the run's StartTolerance of it.
 func (w *backfillWriter) refresh(c session.Closed) error {
 	if !slices.Contains(w.o.Refresh, c.Fight.Index) {
 		return nil
 	}
-	if start, ok := w.stored[c.Fight.Index]; !ok || start != c.Fight.Start.UnixMilli() {
+	start, ok := w.stored[c.Fight.Index]
+	off := time.Duration(c.Fight.Start.UnixMilli()-start) * time.Millisecond
+	if !ok || off.Abs() > w.o.StartTolerance {
 		w.res.Mismatched = append(w.res.Mismatched, c.Fight.Index)
 		return nil
+	}
+	if off != 0 {
+		w.res.Shifted = append(w.res.Shifted, c.Fight.Index)
 	}
 	w.res.Refreshed++
 	if !w.o.Apply {
@@ -280,7 +292,7 @@ func LogBackfill(log *slog.Logger, r BackfillResult) {
 		"fights", r.Fights, "encounters", r.Encounters, "kills", r.Kills,
 		"lines", r.Health.Lines, "parse_errors", r.Health.ParseErrors, "layout", r.Health.Layout,
 		"missing_header", r.Health.MissingHeader, "held", r.Held,
-		"refreshed", r.Refreshed, "mismatched", r.Mismatched}
+		"refreshed", r.Refreshed, "mismatched", r.Mismatched, "shifted", r.Shifted}
 	if r.GapAt != nil {
 		attrs = append(attrs, "gap_at", *r.GapAt)
 	}

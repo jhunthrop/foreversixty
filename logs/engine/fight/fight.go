@@ -379,7 +379,7 @@ func (s *Segmenter) close(line, offset int64) *Fight {
 	// An encounter the log never ended (the stream stopped, the logger restarted) still
 	// says how far the boss got. A restored fight that has not seen the boss since keeps
 	// the reading ENCOUNTER_END already took.
-	if f.Kind == Encounter && (f.boss.seen || f.BossHealthPct == 0) {
+	if f.Kind == Encounter && (f.boss.Seen() || f.BossHealthPct == 0) {
 		f.BossHealthPct = f.boss.Pct(f.Kill)
 	}
 	f.Markers = f.snapshotMarkers()
@@ -421,50 +421,95 @@ func hostileCombat(e event.Event) bool {
 	return units.Enemy(src) != units.Enemy(dst)
 }
 
-// BossWatch follows an encounter's boss through the advanced blocks of a fight's events:
-// the health of the creature carrying the encounter's name, the last time a block
-// described it. The segmenter keeps one per encounter; a caller that rebuilds a fight from
-// its events alone keeps its own.
+// BossWatch follows an encounter's boss through the advanced blocks of a fight's events.
+// The segmenter keeps one per encounter; a caller that rebuilds a fight from its events
+// alone keeps its own.
+//
+// Which units are the boss:
+//   - the hostile creatures carrying the encounter's name (bossNameMatches), when any does;
+//   - otherwise every hostile creature, since an encounter is not always named for the unit
+//     fought ("Priestess of the Eclipse" is the unit "Anara Chillwind").
+//
+// Of those, the boss is every unit holding at least half the health of the biggest one, so
+// a council's members pool and a same-named helper or an add does not. The reading is the
+// pool's health as each unit's last block left it, over the pool's full health.
 type BossWatch struct {
-	name      string
+	name  string
+	units map[string]bossUnit
+}
+
+// bossUnit is one candidate's last reading.
+type bossUnit struct {
 	hp, maxHP int64
-	seen      bool
+	named     bool
 }
 
 // NewBossWatch watches for the boss of the encounter named name.
 func NewBossWatch(name string) BossWatch { return BossWatch{name: name} }
 
-// Observe reads the boss's health from an event's advanced block when the block describes
-// a creature carrying the encounter's name, whichever side of the event it was on.
+// Observe reads a hostile creature's health from an event's advanced block, whichever
+// side of the event the block described.
 func (w *BossWatch) Observe(e event.Event) {
 	if w.name == "" || !e.Adv.OK || e.Adv.MaxHP <= 0 {
 		return
 	}
-	var name string
+	var u event.Unit
 	switch e.Adv.InfoGUID {
 	case e.Source.GUID:
-		name = e.Source.Name
+		u = e.Source
 	case e.Dest.GUID:
-		name = e.Dest.Name
+		u = e.Dest
 	default:
 		return
 	}
-	if !bossNameMatches(w.name, name) || units.Parse(e.Adv.InfoGUID).Kind == units.KindPlayer {
+	if units.Parse(u.GUID).Kind != units.KindCreature || !units.Enemy(u.Flags) ||
+		u.Flags&(units.FlagTypePet|units.FlagTypeGuardian) != 0 {
 		return
 	}
-	w.hp, w.maxHP, w.seen = e.Adv.CurrentHP, e.Adv.MaxHP, true
+	if w.units == nil {
+		w.units = map[string]bossUnit{}
+	}
+	w.units[u.GUID] = bossUnit{hp: e.Adv.CurrentHP, maxHP: e.Adv.MaxHP, named: bossNameMatches(w.name, u.Name)}
 }
 
+// Seen reports whether any block described a unit the watch could read as the boss.
+func (w BossWatch) Seen() bool { return len(w.units) > 0 }
+
 // Pct is what the encounter left the boss at, as a percentage: 0 on a kill, -1 when no
-// block ever described the boss.
+// block ever described a candidate.
 func (w BossWatch) Pct(kill bool) float64 {
 	if kill {
 		return 0
 	}
-	if !w.seen || w.maxHP <= 0 {
+	pool := w.pool()
+	var top, hp, maxHP int64
+	for _, u := range pool {
+		top = max(top, u.maxHP)
+	}
+	for _, u := range pool {
+		if 2*u.maxHP >= top {
+			hp, maxHP = hp+u.hp, maxHP+u.maxHP
+		}
+	}
+	if maxHP <= 0 {
 		return -1
 	}
-	return float64(w.hp) / float64(w.maxHP) * 100
+	return float64(hp) / float64(maxHP) * 100
+}
+
+// pool is the units carrying the encounter's name, or every candidate when none does.
+func (w BossWatch) pool() []bossUnit {
+	var named, all []bossUnit
+	for _, u := range w.units {
+		all = append(all, u)
+		if u.named {
+			named = append(named, u)
+		}
+	}
+	if len(named) > 0 {
+		return named
+	}
+	return all
 }
 
 // bossNameMatches says whether a unit is the encounter's boss by name. The

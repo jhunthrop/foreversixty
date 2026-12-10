@@ -2,6 +2,7 @@ package reports
 
 import (
 	"math"
+	"slices"
 	"strings"
 
 	"github.com/jhunthrop/foreversixty/logs/engine/fight"
@@ -66,11 +67,12 @@ type meterRow struct {
 }
 
 // foldRosters folds the rosters of sums, in order. As on the web, a player's role is the one
-// they first fought as, and the latest class and spec win (a mid-night respec files the player
-// under what they finished as).
+// they first fought as, the latest class wins, and the spec is the one held for the most pull
+// time (nightSpec).
 func foldRosters(sums []summary.Summary) []meterRow {
 	var order []string
 	rows := map[string]*meterRow{}
+	held := map[string]*specTime{}
 	for _, s := range sums {
 		for _, r := range s.Roster {
 			m, ok := rows[r.GUID]
@@ -89,15 +91,46 @@ func foldRosters(sums []summary.Summary) []meterRow {
 				m.Class = r.Class
 			}
 			if r.Spec != "" {
-				m.Spec = r.Spec
+				if held[r.GUID] == nil {
+					held[r.GUID] = &specTime{ms: map[string]int64{}}
+				}
+				held[r.GUID].note(r.Spec, s.DurationMS)
 			}
 		}
 	}
 	out := make([]meterRow, 0, len(order))
 	for _, g := range order {
-		out = append(out, *rows[g])
+		m := *rows[g]
+		if h := held[g]; h != nil {
+			m.Spec = h.nightSpec()
+		}
+		out = append(out, m)
 	}
 	return out
+}
+
+// specTime is the pull time a player held each spec, with the specs in the order last held.
+type specTime struct {
+	ms    map[string]int64
+	order []string
+}
+
+func (h *specTime) note(spec string, ms int64) {
+	h.ms[spec] += ms
+	h.order = append(slices.DeleteFunc(h.order, func(s string) bool { return s == spec }), spec)
+}
+
+// nightSpec is the spec held for the most pull time, so a spec read off one pull's few casts
+// does not relabel a night of another; an even split goes to the one held latest. The Go
+// port of web/src/lib/report/night.ts nightSpec.
+func (h *specTime) nightSpec() string {
+	best, most := "", int64(-1)
+	for _, spec := range h.order {
+		if h.ms[spec] >= most {
+			best, most = spec, h.ms[spec]
+		}
+	}
+	return best
 }
 
 // Figure is a per-second figure as every app surface prints it: rounded to hundredths, the

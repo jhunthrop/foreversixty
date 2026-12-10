@@ -172,7 +172,7 @@ func (s *Store) WriteFight(ctx context.Context, f reports.RankedFight) error {
 	if err != nil {
 		return fmt.Errorf("rankings: withdraw %s/%d: %w", f.ReportID, f.FightIndex, err)
 	}
-	rewrite := withdrawn.RowsAffected() > 0
+	rewrite := withdrawn.RowsAffected() > 0 || f.Folded
 
 	pending := map[digestKey][]float64{}
 

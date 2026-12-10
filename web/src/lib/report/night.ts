@@ -176,9 +176,6 @@ function addPull(
     healing_done: player.healing_done + row.healing_done,
     damage_taken: player.damage_taken + row.damage_taken,
     deaths: player.deaths + row.deaths,
-    // The latest spec wins: a player who respecced mid-night is filed under what they
-    // finished as, which is what the next raid will see.
-    spec: row.spec || player.spec,
     class: row.class || player.class,
     by_fight: [
       ...player.by_fight,
@@ -207,23 +204,50 @@ export function nightPlayers(
   pullOf: (fight: FightEntry) => string = pullLabelsOf(fights),
 ): NightPlayer[] {
   const players = new Map<string, NightPlayer>();
+  const specTime = new Map<string, Map<string, number>>();
   for (const fight of fights) {
     const summary = summaries.get(fight.index);
     if (summary === undefined) continue;
     for (const row of summary.roster) {
       const player = players.get(row.guid) ?? emptyPlayer(row);
       players.set(row.guid, addPull(player, row, fight, summary.duration_ms, pullOf(fight)));
+      if (row.spec) noteSpec(specTime, row.guid, row.spec, summary.duration_ms);
     }
   }
   return [...players.values()]
     .map((player) => ({
       ...player,
+      // The spec held for the most pull time over these pulls (a boss slice reads its own).
+      spec: nightSpec(specTime.get(player.guid)) ?? player.spec,
       dps: perSecond(player.damage_done, player.time_ms),
       hps: perSecond(player.healing_done, player.time_ms),
       dtps: perSecond(player.damage_taken, player.time_ms),
       activity_pct: player.time_ms <= 0 ? 0 : (player.active_ms / player.time_ms) * 100,
     }))
     .sort((a, b) => b.damage_done - a.damage_done || a.name.localeCompare(b.name));
+}
+
+/** Adds a pull's time to the spec a player held in it, moving that spec to the latest. */
+function noteSpec(specTime: Map<string, Map<string, number>>, guid: string, spec: string, ms: number): void {
+  const held = specTime.get(guid) ?? new Map<string, number>();
+  const total = (held.get(spec) ?? 0) + ms;
+  held.delete(spec);
+  held.set(spec, total);
+  specTime.set(guid, held);
+}
+
+/**
+ * The night's spec of a player: the one held for the most pull time, so a spec read off a
+ * pull's few casts does not relabel a night of another (the Go port is
+ * api/internal/reports/fold.go nightSpec). An even split goes to the latest spec held.
+ */
+function nightSpec(held: ReadonlyMap<string, number> | undefined): string | undefined {
+  let best: string | undefined;
+  let most = -1;
+  for (const [spec, ms] of held ?? []) {
+    if (ms >= most) [best, most] = [spec, ms];
+  }
+  return best;
 }
 
 /**

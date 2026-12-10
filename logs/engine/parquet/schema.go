@@ -221,7 +221,7 @@ func EventOf(r Row) event.Event {
 		Line:   r.Line,
 		Offset: r.Offset,
 		Name:   r.Event,
-		Kind:   kindByName(r.Kind),
+		Kind:   event.KindByName(r.Kind),
 
 		Source: event.Unit{GUID: r.SourceGUID, Name: r.SourceName,
 			Flags: uint32(r.SourceFlags), Raid: uint32(r.SourceRaid)},
@@ -261,20 +261,4 @@ func EventOf(r Row) event.Event {
 		}
 	}
 	return e
-}
-
-// kinds is the reverse of event.Kind.String, built once.
-var kinds = func() map[string]event.Kind {
-	m := map[string]event.Kind{}
-	for k := event.Unknown; k <= event.Durability; k++ {
-		m[k.String()] = k
-	}
-	return m
-}()
-
-func kindByName(s string) event.Kind {
-	if k, ok := kinds[s]; ok {
-		return k
-	}
-	return event.Unknown
 }

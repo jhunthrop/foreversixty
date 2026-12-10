@@ -636,6 +636,47 @@ func TestABundleMissingAPartIsRefused(t *testing.T) {
 	}
 }
 
+// A live fight is named by the encounter name its summary carries (ENCOUNTER_START's): the
+// events have no such column, so report intw7rravd2v's last Priestess of the Eclipse pull,
+// where nobody had hit a boss yet, was stored as "Encounter 3341". A name no player could see
+// (control characters, a page of text) falls back to the name read off the events.
+func TestALiveFightTakesTheEncounterNameItsSummaryCarries(t *testing.T) {
+	cases := []struct{ posted, want string }{
+		{"Priestess of the Eclipse", "Priestess of the Eclipse"},
+		{"  Priestess of the Eclipse  ", "Priestess of the Eclipse"},
+		{"Bad\x00Name", ""},
+		{strings.Repeat("x", 200), ""},
+	}
+	for _, tc := range cases {
+		h := newHarness(t)
+		id := h.createReport(Public)
+		b := makeBundleWith(t, func(parts map[string][]byte) {
+			var s map[string]any
+			if err := json.Unmarshal(parts["summary"], &s); err != nil {
+				t.Fatal(err)
+			}
+			s["encounter_name"] = tc.posted
+			parts["summary"] = mustJSON(t, s)
+		})
+		res := h.do(http.MethodPut, "/v1/reports/"+id+"/fights/1", b.contentType, b.body)
+		res.Body.Close()
+		if res.StatusCode != http.StatusCreated {
+			t.Fatalf("%q: status = %d, want 201", tc.posted, res.StatusCode)
+		}
+		fights, err := h.store.Fights(t.Context(), id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := fights[0].Name
+		if tc.want != "" && got != tc.want {
+			t.Errorf("%q: name = %q, want %q", tc.posted, got, tc.want)
+		}
+		if tc.want == "" && (got == "" || got == tc.posted || strings.ContainsRune(got, 0)) {
+			t.Errorf("%q: name = %q, want the events' name instead", tc.posted, got)
+		}
+	}
+}
+
 func TestABundleWithUnreadableEventsIsRefused(t *testing.T) {
 	h := newHarness(t)
 	id := h.createReport(Public)
