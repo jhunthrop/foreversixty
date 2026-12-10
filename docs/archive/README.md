@@ -1,0 +1,3 @@
+# Archive
+
+On 2026-12-10 Forever Sixty went raid first: guides, the talent planner, shared builds, leveling BiS (bands 20 to 59) and rotation advice left every surface (`docs/superpowers/specs/2026-12-10-raid-first-design.md`). The specs, plans, reports and design specs here describe those removed features. They are kept as history, so old commits, reviews and ledgers still resolve, and they bind nothing: no lane builds to them, and a feature they describe is not to be restored from them without a new spec. `specs/` and `plans/` came from `docs/superpowers/`, `reports/` from `docs/superpowers/reports/`, and `design-specs/` from `design/specs/`.

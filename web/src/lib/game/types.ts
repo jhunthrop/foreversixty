@@ -1,5 +1,5 @@
 // web/src/lib/game/types.ts
-// Shapes are copied verbatim from docs/superpowers/specs/2026-09-13-phase-1-interfaces.md.
+// Shapes are copied verbatim from docs/archive/specs/2026-09-13-phase-1-interfaces.md.
 // The API validates the same rules server-side; anything renamed here has to be renamed there.
 import type { SourceKind } from '../sources';
 import { COSMETIC_SLOTS, FRAME_SLOTS, type CosmeticSlot, type FrameSlot } from '../gear/slots';
