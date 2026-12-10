@@ -42,3 +42,27 @@ Branch `raid-first/phase0`, rebased on `origin/main` c06531786. Plan: `docs/supe
 | `.superpowers/sdd/2026-10-28-warlock-sims/fix-report.md` | An old fix report. |
 
 Nothing outside these lists reads guide markdown. The bis inputs hash (`tools/bis-inputs-hash.sh`), the client move (`tools/activate-build.sh`), the coach persona generator (`tools/coach`), coach F5 and the BiS stat priorities on the web no longer read it (Tasks 0.2, 0.4, 0.5, 0.6, 0.12).
+
+## Task 0.14: the gate
+
+Run on the Phase 0 head (Tasks 0.1 to 0.13, the web tasks 0.9 to 0.12 cherry-picked from `raid-first/phase0-web`), each as `cmd; echo "exit=$?"` with the output in a file, never through a pipe.
+
+| Command | Exit | Result |
+|---|---|---|
+| `cd sim && go vet ./... && go test ./raidbuilds ./cmd/raid-bis ./cmd/dps-per-point ./request ./leveling` | 0 | all five packages ok (scratch `go.work`, see the ledger's gate ruling) |
+| `cd api && go test -p 1 ./internal/coach/... ./internal/sims/...` (`TEST_DATABASE_URL` set) | 0 | coach ok, sims ok |
+| `cd data && uv run pytest -q` | 1 | 2400 passed, 12 skipped, 31 failed, none from this branch: see below |
+| `uv run --project data pytest -q --no-cov tools/coach/test_persona_starter.py` | 0 | 21 passed |
+| `bash tools/tests/test_activation.sh` | 0 | ok 167 tests |
+| `cd addon && luacheck ForeverSixty tests && busted` (`TZ=UTC`) | 0 | 0 warnings; 2366 ok |
+| `cd web && npm test` | 0 | 855 files, 9736 tests passed |
+| `cd web && npm run check` | 0 | 0 errors, 0 warnings |
+| `cd web && npm run build` | 0 | every post-build check passed |
+
+**The data failures are on `origin/main` too.** Phase 0 changed only comments under `data/`.
+- 30 `test_bis_class_usable` cases read `data/builds/1.60.1.71346/equip-skills.json`. The 71346 data landing did not commit that file (`git ls-tree origin/main data/builds/1.60.1.71346/` has none).
+- `test_build_stat_keys` finds `melee_crit` and `spell_crit` in `builds/1.60.1.70790/items/` with no web label.
+
+Both are the nightly's data or the data lane's to fix. Phase 0 commits no regenerated data.
+
+**`TZ=UTC` for the addon.** Two `guild_hub_tab_spec` cases format local clock times and fail in US Central on main as well. CI runs in UTC.
