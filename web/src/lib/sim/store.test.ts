@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeEngine } from '../../fixtures/sim/engine-fake';
-import { FIXTURE_BUILD_ID, createSimApi, envelope } from '../../test-support/sim-api';
+import { createSimApi, envelope } from '../../test-support/sim-api';
 import { simCopy } from './copy';
 import { withPreset, withTargets, type BuffPresetId } from './settings';
 import { createSimStore } from './store.svelte';
@@ -59,16 +59,10 @@ describe('createSimStore', () => {
   it('keeps the old character and shows the reason when a load fails', async () => {
     const sim = store();
     await sim.loadAddon(FURY);
-    await sim.loadBuild('zzzzzzzzzzzz');
+    await sim.loadAddon('garbage');
     expect(sim.character?.spec).toBe('warrior-fury');
-    expect(sim.message).toBe(simCopy.buildNotFound);
+    expect(sim.message).not.toBeNull();
     expect(sim.phase).toBe('idle');
-  });
-
-  it('loads a planner build', async () => {
-    const sim = store();
-    await sim.loadBuild(FIXTURE_BUILD_ID);
-    expect(sim.character?.source.kind).toBe('build');
   });
 
   // Task 5: exposed publicly so a bare-load restore of a stored 'code'- or 'addon'-sourced
@@ -84,8 +78,8 @@ describe('createSimStore', () => {
 
   it('setMessage accepts null to clear a refusal, the same shape bulk-store.svelte.ts already takes', async () => {
     const sim = store();
-    await sim.loadBuild('zzzzzzzzzzzz');
-    expect(sim.message).toBe(simCopy.buildNotFound);
+    await sim.loadAddon('garbage');
+    expect(sim.message).not.toBeNull();
     sim.setMessage(null);
     expect(sim.message).toBeNull();
   });
@@ -365,18 +359,6 @@ describe('createSimStore', () => {
       // Not 'addon': an addon export and a "Sim this build" link decode through the same
       // FS1 grammar, but the pill must not claim the addon read this character's gear.
       expect(sim.character?.source.kind).toBe('manual');
-    });
-
-    it('adopts a saved build from source=build&ref= at init', async () => {
-      const sim = createSimStore({
-        treeVersion: '1.15.9.69722',
-        apiBase: 'https://api.test',
-        pool: createPool({ hardwareConcurrency: 2, spawn: () => fakeWorker() }),
-        source: 'build',
-        ref: FIXTURE_BUILD_ID,
-      });
-      await sim.ready;
-      expect(sim.character?.source.kind).toBe('build');
     });
 
     // Fix round 1: `?source=armory&ref=<key>` is the URL LandingState.svelte's "go to /sim"

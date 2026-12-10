@@ -1,16 +1,10 @@
-// Every hand-off link this lane builds, in one place, in exactly the four URL forms the
-// spec names (docs/superpowers/specs/2026-09-21-one-product-design.md section 2): a pasted
-// or carried FS1 code into the planner or the simulator, a fight-sourced character (whole
-// fight or one combatant) into the simulator, and an instance preselected on the drops
-// tool. No other module in this lane's scope should compose one of these paths by hand —
-// that is what lets the coordinator retarget every link at Lane B's
-// `current-character.ts` (`plannerHrefFor`/`simHrefFor`) in this one file at merge time.
+// Every hand-off link into the simulator, in one place (docs/superpowers/specs/
+// 2026-09-21-one-product-design.md section 2): a BiS set, an addon export, a fight-sourced character (whole
+// fight or one combatant) and a stored character. No other module composes one of these paths
+// by hand.
 import { defaultSimState, simSearch, withSimState } from './sim/url';
 
-export function plannerCodeHref(code: string): string {
-  return `/planner?code=${encodeURIComponent(code)}`;
-}
-
+/** A BiS set (the raid build in the band's gear), opened in the simulator as a bare code. */
 export function simCodeHref(code: string): string {
   return `/sim?code=${encodeURIComponent(code)}`;
 }
@@ -36,8 +30,8 @@ export function simFightHref(reportId: string, fightIndex: number, guid?: string
 /** A stored character, by key (spec 2026-09-22 §3.4): loads through the sim's own
  *  `?source=armory&ref=` bootstrap (`store.svelte.ts`'s `bootstrapSource`), which resolves
  *  whichever source the API actually holds -- `'addon'` or `'blizzard'` -- with no extra
- *  fetch needed to build this href, unlike `simCodeHref`/`plannerCodeHref` which need the
- *  FS1 string itself. Used where a whole list of characters needs a working "Open in
+ *  fetch needed to build this href, unlike `simExportHref`, which needs the FS1 string
+ *  itself. Used where a whole list of characters needs a working "Open in
  *  simulator" link without one `sim-input` fetch per row (`CharacterRowLink.svelte`,
  *  `LandingState.svelte`'s own row link already builds the identical URL by hand). */
 export function simArmoryHref(characterKey: string): string {

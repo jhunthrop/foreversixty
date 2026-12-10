@@ -37,7 +37,7 @@
    * Task 3 (healer review BLOCKER, `/sim/weights` "fails silently" for 64s; MAJOR on the
    * other three tools, a raw Go error after "setting up a run"): every tool page mounts
    * this bar, so gating the one run button here covers `/sim/gear`, `/sim/drops`,
-   * `/sim/talents` and `/sim/weights` at once, the same way `isSimulatedSpec` gates
+   * and `/sim/weights` at once, the same way `isSimulatedSpec` gates
    * RunControl.svelte on `/sim` itself. `true` while no character is loaded -- the existing
    * `store.character === null` guard on the button already covers that case, and this must
    * not additionally disable the empty-character state with a spec name it does not have.

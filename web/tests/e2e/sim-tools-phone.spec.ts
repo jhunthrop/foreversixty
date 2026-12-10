@@ -31,7 +31,7 @@ async function load(page: Page, route: string): Promise<void> {
   await expect(page.getByTestId('character-selector')).toBeAttached();
 }
 
-const ROUTES = ['/sim/gear', '/sim/talents', '/sim/drops', '/sim/weights'] as const;
+const ROUTES = ['/sim/gear', '/sim/drops', '/sim/weights'] as const;
 
 for (const route of ROUTES) {
   test(`${route} never scrolls sideways at 360px`, async ({ page }) => {
@@ -114,7 +114,7 @@ test('the run bar stays reachable on /sim/gear after a run', async ({ page }) =>
 test.describe('touch help and hit targets at 390x844 (Task 5)', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  for (const route of ['/sim/gear', '/sim/talents', '/sim/drops'] as const) {
+  for (const route of ['/sim/gear', '/sim/drops'] as const) {
     test(`${route}: "more settings" relies on no hover-only title`, async ({ page }) => {
       await load(page, route);
       await openMoreSettings(page);

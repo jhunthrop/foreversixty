@@ -11,7 +11,6 @@ const requiredProps = {
   message: null,
   signedIn: false,
   onaddon: () => {},
-  onbuild: () => {},
   onfight: () => {},
   onsignin: () => {},
 };
@@ -28,7 +27,8 @@ describe('SourceSwitcher', () => {
     const { body } = render(SourceSwitcher, { props: requiredProps });
     expect(body.match(/data-region="plate"/g)).toHaveLength(2);
     expect(body.indexOf('ui-framed')).toBeLessThan(body.indexOf('sim-addon-input'));
-    expect(body.indexOf('sim-addon-input')).toBeLessThan(body.indexOf('sim-build-input'));
+    expect(body.indexOf('sim-addon-input')).toBeLessThan(body.indexOf('sim-fight-input'));
+    expect(body).not.toContain('sim-build-input');
     expect(body.indexOf('sim-fight-input')).toBeLessThan(body.indexOf('sim-signin'));
     expect(body).toContain(simCopy.sourceOtherWays);
   });

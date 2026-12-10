@@ -6,9 +6,7 @@ import { ctaCopy } from './addon/cta-copy';
 // character-selector/copy.ts with the rest of the selector's words.
 export const currentCharacterCopy = {
   forget: 'Forget',
-  openInPlanner: 'Open in planner',
   openInSimulator: 'Open in simulator',
-  noCharacterLine: 'No character loaded. Paste an addon export in the planner or the simulator.',
   getTheAddon: `Don't have an export? ${ctaCopy.getAddonAndCompanion}.`,
   /** The sim landing list's current-row marker. */
   switchCurrentMarker: 'Current',

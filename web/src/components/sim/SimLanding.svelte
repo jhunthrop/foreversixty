@@ -25,7 +25,6 @@
     pasteError = '',
     message = null,
     onpaste,
-    onbuild,
     onfight,
     onsignin,
     railTail,
@@ -35,23 +34,21 @@
     busy?: boolean;
     /** The paste did not decode. */
     pasteError?: string;
-    /** A source's refusal (a build or fight that would not load). */
+    /** A source's refusal (a fight that would not load). */
     message?: string | null;
     onpaste?: (code: string) => void;
-    onbuild?: (ref: string) => void;
     onfight?: (ref: string) => void;
     onsignin?: () => void;
     /** The rail's tail after the best-in-slot sets (Your sims, signed in). */
     railTail?: Snippet;
   } = $props();
 
-  /** A spec's Guide and BiS: quiet beside its gold sim link, gold on hover. On a phone the target is
+  /** A spec's BiS link: quiet beside its gold sim link, gold on hover. On a phone the target is
    *  44 px square through padding the line does not grow by (the negative margin takes it back). */
   const SECONDARY_LINK =
     'text-muted hover:text-gold focus-visible:text-gold inline-flex min-w-11 items-center justify-center -my-[13px] py-[13px] md:my-0 md:min-w-0 md:py-0';
 
   let paste = $state('');
-  let buildRef = $state('');
   let fightRef = $state('');
 
   // The paste decodes locally (§5 "Paste plate"): Run waits for a paste that decodes, and one that
@@ -113,31 +110,6 @@
           <Button href={onsignin ? undefined : '/account'} onclick={onsignin} testid="sim-sign-in"
             >{copy.ways.signIn}</Button
           >
-        {/snippet}
-      </Row>
-      <Row title={copy.ways.build} open fillTrail>
-        {#snippet trail()}
-          <FormRow
-            label={copy.ways.build}
-            action="/sim"
-            method="get"
-            inline
-            onsubmit={(event) => handle(event, buildRef, onbuild)}
-          >
-            <Field
-              id="sim-build-input"
-              name="ref"
-              label={copy.ways.build}
-              placeholder={copy.ways.buildPlaceholder}
-              labelHidden
-              grow
-              bind:value={buildRef}
-              testid="sim-build-input"
-            />
-            {#snippet submit()}
-              <Button type="submit" disabled={busy} testid="sim-build-load">{copy.ways.load}</Button>
-            {/snippet}
-          </FormRow>
         {/snippet}
       </Row>
       <Row title={copy.ways.fight} open fillTrail>

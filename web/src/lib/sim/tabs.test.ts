@@ -62,8 +62,8 @@ describe('tabStateFor', () => {
   });
 
   it('ignores a fallback code when the source already carries a usable ref', () => {
-    const state = tabStateFor({ kind: 'build', ref: 'b1' }, 'FS1:1:warrior:orc:0/0/0:');
-    expect(state).toEqual({ ...defaultSimState(), source: 'build', ref: 'b1' });
+    const state = tabStateFor({ kind: 'fight', ref: 'r1:1' }, 'FS1:1:warrior:orc:0/0/0:');
+    expect(state).toEqual({ ...defaultSimState(), source: 'fight', ref: 'r1:1' });
   });
 
   // Fix round 1, Finding A: an addon paste or a `?code=` link both stamp `ref: ''`
@@ -123,9 +123,9 @@ describe('syncTabHrefs', () => {
 
   it('rewrites every tab to carry a ref-bearing source’s query', () => {
     const nav = buildStrip();
-    syncTabHrefs({ kind: 'build', ref: 'b1' }, null, document);
+    syncTabHrefs({ kind: 'fight', ref: 'r1:1' }, null, document);
 
-    for (const tab of SIM_TABS) expect(hrefOf(nav, tab.id)).toBe(`${tab.href}?source=build&ref=b1`);
+    for (const tab of SIM_TABS) expect(hrefOf(nav, tab.id)).toBe(`${tab.href}?source=fight&ref=r1%3A1`);
   });
 
   it('leaves every href bare for no character at all', () => {

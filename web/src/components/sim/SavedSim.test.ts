@@ -21,7 +21,7 @@ describe('SavedSim: which view a kind gets', () => {
     expect(body).toContain('data-region="plate"');
     expect(body).toContain('sim-damage-card');
     expect(body).toContain('data-region="section-dps-spread"');
-    for (const id of ['timeline', 'gear', 'talents', 'resource', 'buffs', 'rotation', 'settings']) {
+    for (const id of ['timeline', 'gear', 'talents', 'resource', 'buffs', 'settings']) {
       expect(body).toContain(`data-testid="sim-section-${id}"`);
     }
     for (const region of [
@@ -31,11 +31,11 @@ describe('SavedSim: which view a kind gets', () => {
       'rage',
       'buffs-and-debuffs',
       'this-run',
-      'rotation',
     ]) {
       expect(body).toContain(`data-region="section-${region}"`);
     }
     expect(body).not.toContain('sim-section-nav');
+    expect(body).not.toContain('sim-section-rotation');
   });
 
   it('an older run falls back without a broken section: no bins, no Saved', () => {

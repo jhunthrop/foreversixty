@@ -25,7 +25,7 @@ function stored(source: CurrentCharacter['source'], ref: string): CurrentCharact
 describe('decideBootstrap', () => {
   it('prefers a whole request over everything else, including a stored pointer', () => {
     const decision = decideBootstrap(
-      { code: 'FS1:1:warrior:orc:0/0/0:', source: 'build', ref: 'b1', hasRequest: true },
+      { code: 'FS1:1:warrior:orc:0/0/0:', source: 'fight', ref: 'r1:1', hasRequest: true },
       stored('fight', 'abcdefabcdef:1'),
     );
     expect(decision).toEqual({ kind: 'none', restored: false });
@@ -33,7 +33,7 @@ describe('decideBootstrap', () => {
 
   it('prefers ?code= over everything else', () => {
     const decision = decideBootstrap(
-      { code: 'FS1:1:warrior:orc:0/0/0:', source: 'build', ref: 'b1' },
+      { code: 'FS1:1:warrior:orc:0/0/0:', source: 'armory', ref: 'us/normal/simfury' },
       stored('fight', 'abcdefabcdef:1'),
     );
     expect(decision).toEqual({ kind: 'code', code: 'FS1:1:warrior:orc:0/0/0:', restored: false });
@@ -42,11 +42,6 @@ describe('decideBootstrap', () => {
   it('loads an addon-sourced ?source=&ref= as an addon paste', () => {
     const decision = decideBootstrap({ code: '', source: 'addon', ref: 'FS1:1:warrior:orc:0/0/0:' }, null);
     expect(decision).toEqual({ kind: 'addon', code: 'FS1:1:warrior:orc:0/0/0:', restored: false });
-  });
-
-  it('loads a build-sourced ?source=&ref=', () => {
-    const decision = decideBootstrap({ code: '', source: 'build', ref: 'b1' }, null);
-    expect(decision).toEqual({ kind: 'build', id: 'b1', restored: false });
   });
 
   it('loads a fight-sourced ?source=&ref=', () => {
@@ -64,7 +59,7 @@ describe('decideBootstrap', () => {
   });
 
   it('does not fall through to the stored pointer when ?source=armory&ref= does not parse', () => {
-    const decision = decideBootstrap({ code: '', source: 'armory', ref: 'not-a-key' }, stored('build', 'b1'));
+    const decision = decideBootstrap({ code: '', source: 'armory', ref: 'not-a-key' }, stored('fight', 'abcdefabcdef:1'));
     expect(decision).toEqual({ kind: 'none', restored: false });
   });
 
@@ -74,8 +69,8 @@ describe('decideBootstrap', () => {
   });
 
   it('falls back to the stored pointer when the URL carries no request, no ?code= and no ?source=&ref=', () => {
-    const decision = decideBootstrap({ code: '', source: '', ref: '' }, stored('build', 'b1'));
-    expect(decision).toEqual({ kind: 'build', id: 'b1', restored: true });
+    const decision = decideBootstrap({ code: '', source: '', ref: '' }, stored('fight', 'abcdefabcdef:1'));
+    expect(decision).toEqual({ kind: 'fight', ref: 'abcdefabcdef:1', restored: true });
   });
 
   // 2026-09-21 result-page review round 3, newcomer's own finding: this used to route an
@@ -133,9 +128,9 @@ describe('decideBootstrap', () => {
   it('still falls back to the stored pointer when hasRequest is explicitly false', () => {
     const decision = decideBootstrap(
       { code: '', source: '', ref: '', hasRequest: false },
-      stored('build', 'b1'),
+      stored('fight', 'abcdefabcdef:1'),
     );
-    expect(decision).toEqual({ kind: 'build', id: 'b1', restored: true });
+    expect(decision).toEqual({ kind: 'fight', ref: 'abcdefabcdef:1', restored: true });
   });
 });
 
@@ -194,12 +189,11 @@ describe('settleRestore', () => {
     });
   });
 
-  it('forgets a dead code/addon/build/fight pointer, clearing the store’s error, rather than showing "Restored" beside it', () => {
+  it('forgets a dead code/addon/fight pointer, clearing the store’s error, rather than showing "Restored" beside it', () => {
     for (const decision of [
       { kind: 'code', code: 'x', restored: true } as const,
       { kind: 'addon', code: 'x', restored: true } as const,
-      { kind: 'build', id: 'x', restored: true } as const,
-      { kind: 'fight', ref: 'x', restored: true } as const,
+        { kind: 'fight', ref: 'x', restored: true } as const,
     ]) {
       expect(settleRestore(decision, false)).toEqual({
         clearPointer: true,
@@ -222,7 +216,6 @@ function fakeLoaders() {
   return {
     loadCode: vi.fn().mockResolvedValue(undefined),
     loadAddon: vi.fn().mockResolvedValue(undefined),
-    loadBuild: vi.fn().mockResolvedValue(undefined),
     loadFight: vi.fn().mockResolvedValue(undefined),
     loadStored: vi.fn().mockResolvedValue(undefined),
     setMessage: vi.fn(),
@@ -240,12 +233,6 @@ describe('startBootstrapLoad', () => {
     const loaders = fakeLoaders();
     await startBootstrapLoad(loaders, { kind: 'addon', code: 'FS1:1:warrior:orc:0/0/0:', restored: false });
     expect(loaders.loadAddon).toHaveBeenCalledWith('FS1:1:warrior:orc:0/0/0:');
-  });
-
-  it('calls loadBuild for a build decision', async () => {
-    const loaders = fakeLoaders();
-    await startBootstrapLoad(loaders, { kind: 'build', id: 'b1', restored: true });
-    expect(loaders.loadBuild).toHaveBeenCalledWith('b1');
   });
 
   it('calls loadFight for a fight decision', async () => {
@@ -289,7 +276,7 @@ describe('runBootstrapRestore', () => {
     const restored = await runBootstrapRestore(
       loaders,
       { code: 'FS1:1:warrior:orc:0/0/0:', source: '', ref: '' },
-      stored('build', 'b1'),
+      stored('fight', 'abcdefabcdef:1'),
       () => false,
       { storage },
     );
@@ -303,23 +290,23 @@ describe('runBootstrapRestore', () => {
     const restored = await runBootstrapRestore(
       loaders,
       { code: '', source: '', ref: '' },
-      stored('build', 'b1'),
+      stored('fight', 'abcdefabcdef:1'),
       () => true,
       { storage },
     );
     expect(restored).toBe(true);
-    expect(loaders.loadBuild).toHaveBeenCalledWith('b1');
+    expect(loaders.loadFight).toHaveBeenCalledWith('abcdefabcdef:1');
     expect(loaders.setMessage).not.toHaveBeenCalled();
   });
 
   it('forgets a dead pointer and clears the message when the restore produced no character', async () => {
     const loaders = fakeLoaders();
     const storage = fakeStorage();
-    storage.setItem('fs.currentCharacter', JSON.stringify(stored('build', 'b1')));
+    storage.setItem('fs.currentCharacter', JSON.stringify(stored('fight', 'abcdefabcdef:1')));
     const restored = await runBootstrapRestore(
       loaders,
       { code: '', source: '', ref: '' },
-      stored('build', 'b1'),
+      stored('fight', 'abcdefabcdef:1'),
       () => false,
       { storage },
     );
@@ -367,12 +354,12 @@ describe('runBootstrapRestore', () => {
     const restored = await runBootstrapRestore(
       loaders,
       { code: '', source: '', ref: '' },
-      stored('build', 'b1'),
+      stored('fight', 'abcdefabcdef:1'),
       () => true,
       { storeHandlesUrl: false },
     );
     expect(restored).toBe(true);
-    expect(loaders.loadBuild).toHaveBeenCalledWith('b1');
+    expect(loaders.loadFight).toHaveBeenCalledWith('abcdefabcdef:1');
   });
 
   it('does nothing for a bare URL and no stored pointer, whatever storeHandlesUrl is', async () => {

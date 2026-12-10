@@ -48,7 +48,6 @@ export const warningsCopy = {
   wideError: (margin: string) =>
     `This run's error is ± ${margin} DPS. A difference smaller than that between two runs is noise.`,
   openInSim: 'Open in the sim',
-  openInPlanner: 'Open in planner',
 } as const;
 
 export const damageCopy = {

@@ -6,7 +6,6 @@
 //
 // Voice, per design/DESIGN-SYSTEM.md: reference, not pitch. State the number and stop.
 
-import { plannerSimCopy } from './planner-copy';
 import type { SpecRole } from './specs';
 import { itemNotInDataLine } from '../items/unknown-item-copy';
 
@@ -98,7 +97,6 @@ export const weightsUnsupportedSpec = (specName: string): string =>
 // --- Lane W1 (persona round 1: results, labels, weights) ---
 
 export const simCopy = {
-  ...plannerSimCopy,
   /** Network and API failures. */
   saveFailed: 'The sim could not be saved; try again.',
   loadFailed: 'That sim did not load.',
@@ -141,7 +139,6 @@ export const simCopy = {
   executionScored: (label: string): string => `${label} of what this gear can do, simulated`,
 
   // --- Task 7: the four character sources and the pill that says which. ---
-  buildNotFound: 'No build with that link.',
   fightRefInvalid: 'That is not a fight link; it should look like abc123def456:2.',
   fightNoCombatant: 'That fight did not record this character’s gear and talents.',
   fightNoTalents:
@@ -187,7 +184,6 @@ export const simCopy = {
   // switcher's copy. ---
   noCharacter: 'Load a character first.',
   changeSource: 'Change source',
-  openInPlanner: 'Open in planner',
   // Shown by the strip in place of the gear grid when `gearKnown` is false, which is a
   // saved sim: the stored request carries item ids but the page has no item file for a
   // class it learns only from the result (Task 17).
@@ -203,8 +199,6 @@ export const simCopy = {
 
   sourceAddonTitle: 'From the addon',
   sourceAddonBody: 'Paste the export string from the Forever Sixty addon, or let the companion push it.',
-  sourceBuildTitle: 'From a build',
-  sourceBuildBody: 'Paste a planner link, saved or not, or a saved build id.',
   sourceFightTitle: 'From a logged fight',
   sourceFightBody: 'Paste a report link, or open a fight from a report and choose Sim this fight.',
   sourceAccountTitle: 'Your characters',
@@ -240,8 +234,6 @@ export const simCopy = {
   executePhase: 'Execute phase',
   buffs: 'Buffs',
   rotation: 'Rotation',
-  rotationPrefix: 'Default for',
-  rotationLink: 'What it does',
 
   // --- Task 13: the run control and every state it has. ---
   run: 'Run sim',
@@ -278,8 +270,6 @@ export const simCopy = {
     `Stopped at ${ceiling} iterations with the error still outside half a per cent.`,
 
   // --- Design 5.1: the rotation card beside a result. ---
-  rotationCard: 'Rotation',
-  rotationCardBody: (name: string): string => `This run used the default rotation for ${name}.`,
 
   // --- Design 5.1: the details card. ---
   details: 'This run',
@@ -643,8 +633,6 @@ export const simCopy = {
     'Simulate every combination of the gear, enchants, talents and sets you have for your damage spec, and see which one is best.',
   dropsDescription:
     'Simulate every item a boss drops against your damage spec’s current set, and see which drops are upgrades.',
-  talentsDescription:
-    'Simulate your damage spec’s talent builds against each other on the gear you are wearing, and see which tree wins.',
   weightsDescription: 'What one point of each stat is worth for your damage spec.',
   /**
    * Task 3 (healer review MAJOR): RotationCard's honest branch for a spec
@@ -681,22 +669,6 @@ export const simCopy = {
   /** Solo's own answer: no groups, so the panel says so rather than rendering empty. */
   whatsInItEmpty:
     'Nothing. Bare applies only your class’s own buffs and weapon imbues, and this spec carries none.',
-  /**
-   * Task 6 (newcomer BLOCKER, tank MAJOR): RotationCard's "what it does" trigger
-   * (`rotationLink`, unchanged) no longer navigates to /sim/specs#<spec>, which explains
-   * parse fidelity, not the rotation, and threw away the loaded character and the finished
-   * run on the way -- Back did not restore either. It opens an in-page drawer instead; this
-   * is the drawer's own opening sentence, naming the spec so the drawer (and /sim/specs' own
-   * copy of it) reads on its own.
-   */
-  rotationDrawerIntro: (name: string): string => `${name}'s default rotation, in the order it casts:`,
-  /** The drawer and /sim/specs' per-card panel alike, for a spec whose curated file has no
-   *  step notes yet (sync-rotations.mjs's own "not fatal" case) -- so the drawer never opens
-   *  on a blank list with no explanation. */
-  rotationDrawerEmpty: 'No step-by-step notes for this rotation yet.',
-  /** The drawer's own link to the fidelity detail the drawer does not repeat -- opens a new
-   *  tab so the character and the finished run stay on this one either way. */
-  rotationDrawerFidelityLink: 'fidelity detail on /sim/specs',
 
   // --- Task 7 (newcomer BLOCKER: `[data-tooltip],[role=tooltip],abbr,.tooltip` was 0 on a
   // phone; the two explanations on /sim were `title=`, which never fires on touch, and
@@ -891,18 +863,9 @@ export const bulkCopy = {
   searchAdded: 'Added',
 
   // --- talents and sets ---
-  talentsOwn: 'Your current build',
   /** The published set's own talents at the character's band (talent-loadouts.ts guideLoadout). */
   talentsGuide: (band: number, split: string): string => `Guide build, level ${band} · ${split}`,
-  /** The /sim/talents candidates block's title. */
-  talentBuildsTitle: 'Talent builds',
-  talentsSaved: 'Your saved builds',
-  talentsLoadouts: 'In-game loadouts',
   talentsAddCustom: 'Add a build',
-  /** A build's talents over the character's own, and under it. */
-  talentsGains: 'Gains',
-  talentsDrops: 'Drops',
-  talentsNoSaved: 'No saved builds for this class yet.',
   talentsSavedUnavailable: 'No saved builds',
   setsTitle: 'Whole sets',
   setsIntro: 'A set replaces every slot at once. Paste a second export string to add one.',
@@ -968,7 +931,6 @@ export const bulkCopy = {
   noGain: 'Nothing here beats what you are wearing.',
   slotSummary: 'By slot',
   slotSummaryNote: 'What the winning set uses in each slot, and what that slot contributed.',
-  openInPlanner: 'Open in planner',
   keepFourPiece: 'Only combinations keeping a 4-piece set bonus',
   ranAtStages: (stages: { iterations: number; combos: number }[]): string =>
     stages.map((stage) => `${grouped(stage.combos)} at ${grouped(stage.iterations)}`).join(' · '),

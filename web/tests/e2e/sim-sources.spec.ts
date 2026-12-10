@@ -23,8 +23,7 @@ const activeBuild = JSON.parse(
 const FURY = `FS1:${activeBuild.build}:warrior:orc:0/5530515/0:head=12640,main_hand=11726`;
 
 // The landing's paste Plate (SimLanding.svelte, spec 2026-11-06-sim §4.2) is /sim's one paste
-// surface whenever no character is loaded; "Other ways in" sits under it for a build or a logged
-// fight. The head then carries the character: its name as the title (ruling S1), the meta line
+// surface whenever no character is loaded; "Other ways in" sits under it for a logged fight. The head then carries the character: its name as the title (ruling S1), the meta line
 // and where the gear came from. "Change source" is retired: the header selector changes the
 // character (one way to switch).
 test('pasting a valid addon export loads the character into the head and the gear', async ({ page }) => {
@@ -48,8 +47,8 @@ test('pasting a valid addon export loads the character into the head and the gea
 
 // The Plate validates locally and synchronously (cold-paste.ts's `validateColdPaste`), so a
 // nonsense paste never reaches `store.loadAddon` at all -- it shows the decoder's own refusal
-// under the field, with Run disabled. The box classifies the paste as an addon export or a
-// build link first (`parseBuildInput`); `decodeFS1`'s own FS2-specific sentence is reached
+// under the field, with Run disabled. The box classifies the paste first (`parseBuildInput`);
+// `decodeFS1`'s own FS2-specific sentence is reached
 // through a `?code=` link, the path cold-paste.test.ts proves for a valid code.
 test('a nonsense paste shows the decoder’s own sentence and Run stays disabled', async ({ page }) => {
   await gotoSim(page);
@@ -66,8 +65,8 @@ test('a nonsense paste shows the decoder’s own sentence and Run stays disabled
   await expect(simCharacter(page)).toHaveCount(0);
 });
 
-// Planner.svelte's "Sim this build" link, before the build is saved: `/sim?code=<FS1 code>`.
-// The store adopts it at init, ahead of the component's first render.
+// A BiS set's "Open in simulator" link: `/sim?code=<FS1 code>`, the raid build in the band's
+// gear. The store adopts it at init, ahead of the component's first render.
 test('opening /sim?code=<fs1> adopts the character on load, as a manual source', async ({ page }) => {
   await gotoSim(page, `/sim?code=${encodeURIComponent(FURY)}`);
 
@@ -84,15 +83,17 @@ test('opening /sim?code=<fs1> adopts the character on load, as a manual source',
   await expect(page.getByTestId('sim-sources')).toHaveCount(0);
 });
 
-// "From a build" says it takes a planner link. An unsaved planner link carries the build in
-// ?code=, and the box used to read its last path segment ("planner") as a saved build id.
-test('an unsaved planner link pasted into From a build loads its character', async ({ page }) => {
+// Raid first: no planner and no shared builds, so the landing offers no "From a build" way in
+// and the page links to no planner.
+test('the sim page has no From a build source and no planner link', async ({ page }) => {
   await gotoSim(page);
-  await page
-    .getByTestId('sim-build-input')
-    .fill(`https://foreversixty.gg/planner?code=${encodeURIComponent(FURY)}`);
-  await page.getByTestId('sim-build-load').click();
+  await expect(page.getByTestId('sim-sources')).toBeVisible();
+  await expect(page.getByTestId('sim-build-input')).toHaveCount(0);
+  await expect(page.getByTestId('sim-sources')).not.toContainText('From a build');
+  await expect(page.locator('a[href^="/planner"]')).toHaveCount(0);
 
-  await expect(simCharacter(page)).toContainText('Fury Warrior');
-  await expectSimGearSlot(page, 'head', 'Lionheart Helm');
+  await gotoSim(page, `/sim?code=${encodeURIComponent(FURY)}`);
+  await expect(simCharacter(page)).toBeVisible();
+  await expect(page.getByTestId('sim-open-planner')).toHaveCount(0);
+  await expect(page.locator('a[href^="/planner"]')).toHaveCount(0);
 });

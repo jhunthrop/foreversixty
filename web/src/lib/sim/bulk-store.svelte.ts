@@ -64,14 +64,13 @@ import { loadLoot, sourcesByItem, type LootFile } from './loot';
 import { BUILT_IN_PHASES, fetchPhases, type PhaseRow } from './phase';
 import { loadItems, loadSets, loadTalents } from '../game/load';
 import { isKnownItem, knownItemIds, loadSimItems } from './sim-items';
-import { SLOTS, type Item, type ItemSet, type Slot, type TalentFile } from '../game/types';
+import { type Item, type ItemSet, type Slot, type TalentFile } from '../game/types';
 import { defaultSettings, withSpecForPreset, type SimSettings } from './settings';
 import { loadSimBuffs, type SimBuffFile } from './sim-buffs';
 import {
   fromAddonExport,
   fromLoggedFight,
   fromManualCode,
-  fromPlannerBuild,
   fromStoredCharacter,
   type LoadContext,
   type SourceResult,
@@ -530,7 +529,6 @@ export function createBulkStore(init: BulkStoreInit) {
     },
 
     loadAddon: (code: string) => adopt(fromAddonExport(code, ctx)),
-    loadBuild: (id: string) => adopt(fromPlannerBuild(id, ctx)),
     loadFight: (ref: string) => adopt(fromLoggedFight(ref, ctx)),
     loadCode: (code: string) => adopt(fromManualCode(code, ctx)),
     loadStored: (path: CharacterPath) => adopt(fromStoredCharacter(path, ctx)),

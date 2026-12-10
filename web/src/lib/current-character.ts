@@ -10,10 +10,10 @@ import type { Faction } from './faction-mark';
 import { SIM_TABS, tabHref, type SimTabEntry } from './sim/tabs';
 import { defaultSimState, withSimState } from './sim/url';
 
-/** The five kinds a pointer can come from. Defined once so `isCurrentCharacter` can check
+/** The four kinds a pointer can come from. Defined once so `isCurrentCharacter` can check
  *  membership against the same list the exported union is derived from, rather than the
  *  two drifting apart. */
-export const CURRENT_CHARACTER_SOURCES = ['addon', 'build', 'fight', 'armory', 'code'] as const;
+export const CURRENT_CHARACTER_SOURCES = ['addon', 'fight', 'armory', 'code'] as const;
 
 export type CurrentCharacterSource = (typeof CURRENT_CHARACTER_SOURCES)[number];
 
@@ -149,30 +149,11 @@ export function clearCurrent(storage?: Storage): void {
   }
 }
 
-/** The saved-build permalink; not a page under web/src/pages (API-served, share.ts's own
- *  `cardUrlFor` comment: `PUBLIC_BASE_URL + "/b/" + id`). */
-function buildPermalink(id: string): string {
-  return `/b/${id}`;
-}
-
-export function plannerHrefFor(current: CurrentCharacter): string {
-  if (current.source === 'addon' || current.source === 'code') {
-    return `/planner?code=${encodeURIComponent(current.ref)}`;
-  }
-  if (current.source === 'build') return buildPermalink(current.ref);
-  // An account character opens the planner by key: the planner reads its talents, gear, race
-  // and level from the account (`?character=`), so the build is the character's own.
-  if (current.source === 'armory') return `/planner?character=${encodeURIComponent(current.ref)}`;
-  // 'fight': the pointer alone carries no gear or talents -- the same honest class-only
-  // fallback sim/character.ts's own plannerHrefFor uses when it has no talent index to
-  // encode a full FS1 code from.
-  return `/planner?class=${encodeURIComponent(current.classSlug)}`;
-}
-
 export function simHrefFor(current: CurrentCharacter, tab: SimTabId = 'quick-sim'): string {
   const entry = SIM_TABS.find((row) => row.id === tab) ?? SIM_TABS[0];
+  // A pasted code is an addon export too: both travel as `?source=addon&code=`.
   if (current.source === 'addon' || current.source === 'code') {
-    return tabHref(entry.href, withSimState(defaultSimState(), { code: current.ref }));
+    return tabHref(entry.href, withSimState(defaultSimState(), { source: 'addon', code: current.ref }));
   }
   return tabHref(entry.href, withSimState(defaultSimState(), { source: current.source, ref: current.ref }));
 }

@@ -1,21 +1,22 @@
 // web/src/lib/sim/url.ts
 // /sim's URL state. The page is static and the island reads the query, exactly as the
-// planner reads ?class= and the report reads ?fight=, so a link to "sim this fight" or
-// "sim this build" is a plain URL a player can paste.
+// report reads ?fight=, so a link to "sim this fight" or "sim this character" is a plain URL a
+// player can paste.
 //
 // Everything here is validated against a fixed vocabulary: the query is attacker-controlled
 // and the values reach fetch() paths.
 import type { SimRequest, SourceKind } from './types';
 
-export const SOURCES: readonly SourceKind[] = ['armory', 'addon', 'build', 'fight', 'manual'];
+/** The sources a link may name (raid first: no shared build, no hand-typed code). */
+export const SOURCES: readonly SourceKind[] = ['armory', 'addon', 'fight'];
 const MODES = ['sim', 'compare'] as const;
 export type SimMode = (typeof MODES)[number];
 
-/** A build id is 12, a character key about 40, a fight ref 14. 128 is generous and finite. */
+/** A character key is about 40, a fight ref 14. 128 is generous and finite. */
 const MAX_REF = 128;
 
 /**
- * An FS1 code is now version 2 (contract 7): three tree strings, seventeen gear entries,
+ * An addon export's FS1 code, version 2 (contract 7): three tree strings, seventeen gear entries,
  * and optionally a bag list, a bank list, named sets and named loadouts -- a full bank is
  * several thousand characters on its own (`fs1.ts`'s own comment on `MAX_CODE_LENGTH`).
  * `fs1.ts`'s own decoder refuses anything over `MAX_CODE_LENGTH` for the same reason; this
@@ -24,8 +25,8 @@ const MAX_REF = 128;
  * a test can assert against it rather than hardcoding the number twice.
  *
  * This is deliberately larger than `MAX_REQUEST_PARAM`'s ~8 KB browser/proxy ceiling below,
- * because it protects a different link: `?code=` is "Sim this build" / "Run this
- * yourself", a one-way pointer at an export string, not the request-sharing path (`?req=`,
+ * because it protects a different link: `?source=addon&code=` is the setup paste box's "Open in
+ * simulator", a one-way pointer at an export string, not the request-sharing path (`?req=`,
  * contract 9) that has to survive being pasted into every chat client and proxy unmodified.
  * A `?code=` link big enough to approach either bound is already a rare, large export; if a
  * browser or proxy truncates it in transit, `decodeFS1` reports why, the same as it does
@@ -44,7 +45,7 @@ export const MAX_REQUEST_PARAM = 8192;
 export interface SimState {
   source: SourceKind | '';
   ref: string;
-  /** An FS1 build code, for a "Sim this build" link to a build that has not been saved. */
+  /** An FS1 code: an addon export (`source=addon`) or a BiS set's link (no source). */
   code: string;
   /** A whole request, base64url-encoded: the drawer's share link (design 8). */
   req: string;
@@ -70,12 +71,15 @@ function bounded(value: string | null, max: number): string {
 
 export function parseSimState(search: string): SimState {
   const params = new URLSearchParams(search);
-  const source = params.get('source');
+  const raw = params.get('source');
+  const source = SOURCES.includes(raw as SourceKind) ? (raw as SourceKind) : '';
   const mode = params.get('mode');
   return {
-    source: SOURCES.includes(source as SourceKind) ? (source as SourceKind) : '',
+    source,
     ref: bounded(params.get('ref'), MAX_REF),
-    code: bounded(params.get('code'), MAX_CODE),
+    // A code travels bare (a BiS set: the raid build in its gear) or as an addon export; a
+    // code beside any other source (a shared planner build) is ignored.
+    code: raw === null || raw === 'addon' ? bounded(params.get('code'), MAX_CODE) : '',
     req: bounded(params.get('req'), MAX_REQUEST_PARAM),
     mode: MODES.includes(mode as SimMode) ? (mode as SimMode) : 'sim',
     fight: bounded(params.get('fight'), MAX_REF),

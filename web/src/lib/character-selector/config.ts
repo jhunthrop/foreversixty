@@ -34,5 +34,3 @@ export const OPEN_SELECTOR_EVENT = 'fs:open-character-selector';
  *  session's `SessionGuild` or `null`, and the header's Guild panel follows it. */
 export const SESSION_GUILD_EVENT = 'fs:session-guild';
 
-/** The pages whose state lives in the URL and cannot re-render in place on a choice. */
-export const URL_STATE_PAGES = ['/planner', '/sim'] as const;

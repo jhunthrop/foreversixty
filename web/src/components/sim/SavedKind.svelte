@@ -19,12 +19,10 @@
   import { loadItems } from '../../lib/game/load';
   import type { Item } from '../../lib/game/types';
   import { createLazyComponent, type LazyLoadState } from '../../lib/report/lazy-component.svelte';
-  import { fetchSpecs } from '../../lib/sim/api';
   import { requestKind, type BulkResult, type WeightsResult } from '../../lib/sim/bulk-types';
   import {
     MAX_LEVEL,
     NAMELESS_REQUEST_NAME,
-    plannerHrefForSpec,
     talentPointsFromString,
     type SimCharacter,
   } from '../../lib/sim/character';
@@ -36,9 +34,8 @@
   import { simPageCopy } from '../../lib/sim/page-copy';
   import { grouped } from '../../lib/format/number';
   import { specLabel } from '../../lib/sim/spec-label';
-  import { mergeSpecRows } from '../../lib/sim/spec-state';
   import type { ItemsStatus } from '../../lib/sim/store.svelte';
-  import type { SimResult, SpecFidelity } from '../../lib/sim/types';
+  import type { SimResult } from '../../lib/sim/types';
   import { isStale } from '../../lib/sim/version';
   import { yieldToMain } from '../../lib/yield';
   import Button from '../ui/Button.svelte';
@@ -47,7 +44,6 @@
   import Page from '../ui/Page.svelte';
   import CharacterStrip from './CharacterStrip.svelte';
   import DetailsCard from './DetailsCard.svelte';
-  import LiveRotationCard from './LiveRotationCard.svelte';
   import SimAnswer from './SimAnswer.svelte';
   import SimCharacterHead from './SimCharacterHead.svelte';
 
@@ -126,10 +122,7 @@
     tree_version: activeBuild.build,
     // Genuinely unknowable here, same as a combat-log character (sources.ts): a saved sim's
     // stored request carries the engine's final talent STRING, not the click order that
-    // produced it, and there is no honest way back from one to the other. This is why the
-    // strip's own default "Open in planner" derivation (plannerHrefFor, which needs
-    // point_order to rebuild a talents string) is NOT what this page uses -- see
-    // `plannerHref` below, which reaches the stored talents string directly instead.
+    // produced it, and there is no honest way back from one to the other.
     point_order: [],
     gear: Object.fromEntries(
       result.request.character.gear.map((slot): [string, number] => [slot.slot, slot.item_id]),
@@ -148,21 +141,9 @@
   });
 
   /**
-   * "Open in planner", built straight from the stored request's own `CharacterSpec` --
-   * `result.request.character.talents` is the engine's final talents string, already
-   * correct, with no `point_order`/`TalentIndex` reconstruction needed at all (the same
-   * shortcut `combos.ts`'s `planItHref` takes for a bulk row's own "Plan it" link). Defect
-   * fix: this page used to hand `CharacterStrip` a `character` with `point_order: []` and
-   * let it fall through to its own `plannerHrefFor`, which -- having no order to work with
-   * -- always encoded zeroed talents through `toCharacterSpec`.
-   */
-  const plannerHref = $derived(plannerHrefForSpec(result.request.character, activeBuild.build));
-
-  /**
-   * The talent point count, the same digit-sum `plannerHref` above's own comment describes
-   * for the talents string -- no `point_order` needed (2026-09-21 result-page review round
-   * 3, newcomer's own finding: the live page shows "51 points" beside Open in planner, this
-   * page showed nothing).
+   * The talent point count, a digit-sum of the stored talents string -- no `point_order`
+   * needed (2026-09-21 result-page review round 3, newcomer's own finding: the live page
+   * showed "51 points", this page showed nothing).
    */
   const talentPoints = $derived(talentPointsFromString(result.request.character.talents));
 
@@ -182,19 +163,6 @@
       // The strip renders slot names and "Empty" without the item file; a failed fetch
       // must not stop the rest of the page from rendering.
       items = new Map();
-    }
-  })();
-
-  // One load, for this component's one unchanging result -- not an `$effect`, the same
-  // reason the item-file load above is not one. A failed fetch leaves the card without a
-  // fidelity note, which is the honest rendering of "we do not know yet".
-  let fidelity = $state<SpecFidelity | null>(null);
-  void (async () => {
-    try {
-      const rows = mergeSpecRows(await fetchSpecs());
-      fidelity = rows.find((row) => row.spec === result.request.spec) ?? null;
-    } catch {
-      fidelity = null;
     }
   })();
 
@@ -246,7 +214,6 @@
 {#snippet rail()}
   {#if drawnStage >= 2}
     <DetailsCard {result} />
-    <LiveRotationCard spec={result.request.spec} {fidelity} />
   {/if}
 {/snippet}
 
@@ -298,7 +265,6 @@
       gearKnown={kind !== 'weights' && gearKnown}
       readonly
       plated={false}
-      {plannerHref}
       {talentPoints}
       onchange={() => {}}
     />

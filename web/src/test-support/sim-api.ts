@@ -38,7 +38,6 @@ const WEB_ROOT = path.resolve(import.meta.dirname, '..', '..');
  * way src/pages/_planner.test.ts already reads it for the same reason.
  */
 export const FIXTURE_DATA_BUILD: string = activeBuild.build;
-export const FIXTURE_BUILD_ID = 'bld123456789';
 
 /**
  * The planner's own data files, as FOREVER_DATA=fixture publishes them to public/data/: the
@@ -267,28 +266,7 @@ export function createSimApi(): SimApiStub {
           per_page: 100,
         }),
     },
-    // fromPlannerBuild's GET /v1/builds/{id} read (Task 7). The class and race ids are the
-    // fixture's own -- warrior is 1 and orc is 2 in src/fixtures/build-data/classes.json and
-    // races.json -- so a test reads them from those files rather than repeating the numbers.
-    {
-      method: 'GET',
-      pattern: /\/v1\/builds\/([A-Za-z0-9]+)$/,
-      respond: (match) =>
-        match[1] !== FIXTURE_BUILD_ID
-          ? failure('no such build', 404)
-          : envelope({
-              id: FIXTURE_BUILD_ID,
-              class_id: 1,
-              race_id: 2,
-              tree_version: FIXTURE_DATA_BUILD,
-              point_order: [2001, 2001, 2001, 2001, 2001, 2002, 2002, 2002, 2002, 2002, 2003, 2003, 2003],
-              gear: { head: 12640 },
-              title: 'Fury opener',
-              created_at: '2026-09-13T20:00:00Z',
-              views: 4,
-            }),
-    },
-    // fromPlannerBuild and fromAddonExport (Task 7) both read /data/<build>/… files with
+    // fromAddonExport (Task 7) reads /data/<build>/… files with
     // lib/game/load.ts's own loaders. Last and broadest on purpose: its capture is the
     // whole remaining path, so talents/warrior.json and classes.json are both served by
     // this one route rather than by two that could disagree, and it must stay ordered

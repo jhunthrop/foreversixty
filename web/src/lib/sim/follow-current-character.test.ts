@@ -29,7 +29,6 @@ function fakeLoaders(): FakeLoaders {
   return {
     loadCode: vi.fn<CharacterLoaders['loadCode']>().mockResolvedValue(undefined),
     loadAddon: vi.fn<CharacterLoaders['loadAddon']>().mockResolvedValue(undefined),
-    loadBuild: vi.fn<CharacterLoaders['loadBuild']>().mockResolvedValue(undefined),
     loadFight: vi.fn<CharacterLoaders['loadFight']>().mockResolvedValue(undefined),
     loadStored: vi.fn<CharacterLoaders['loadStored']>().mockResolvedValue(undefined),
     setMessage: vi.fn<CharacterLoaders['setMessage']>(),

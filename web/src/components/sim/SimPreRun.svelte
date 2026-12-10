@@ -1,6 +1,6 @@
 <!-- web/src/components/sim/SimPreRun.svelte -->
 <!-- /sim with a character before its run lands (spec 2026-11-06-sim §4.3, §4.4): not run yet, the
-     Gear panel, the talents and Your sims; the rail the rotation (no cast counts yet). While a
+     Gear panel and the talents; the rail Your sims. While a
      run is in flight the framed Damage by ability panel holds the table's skeleton at its final
      geometry (the heads and 11 rows at 56 px), so the result draws into the space it already has. -->
 <script lang="ts">
@@ -9,7 +9,6 @@
   import Page from '../ui/Page.svelte';
   import Section from '../ui/Section.svelte';
   import SimGearSection from './SimGearSection.svelte';
-  import SimRotationSection from './SimRotationSection.svelte';
   import SimTalentsSection from './SimTalentsSection.svelte';
 
   let {
@@ -59,9 +58,8 @@
   {/if}
   <SimGearSection {request} plated={!running} />
   <SimTalentsSection {request} />
-  <!-- Your sims under the talents, so the two columns end together (h-audit 2026-11-09). -->
-  {#if railTail}{@render railTail()}{/if}
+  <!-- Your sims in the rail, where the rotation was (raid first: the rotation card is gone). -->
   {#snippet rail()}
-    <SimRotationSection {request} />
+    {#if railTail}{@render railTail()}{/if}
   {/snippet}
 </Page>

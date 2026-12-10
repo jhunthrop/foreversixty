@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { decodeFS1, orderFromRanks } from '../fs1/fs1';
 import { indexTalents, validateOrder } from '../game/rules';
 import type { ClassRow, RaceRow, TalentFile } from '../game/types';
 import { simCopy } from './copy';
@@ -20,8 +19,6 @@ import {
   gearFromSlots,
   gearSlots,
   plannerGearFor,
-  plannerHrefFor,
-  plannerHrefForSpec,
   ranksFromTalentsString,
   specForSplit,
   specOf,
@@ -33,7 +30,7 @@ import {
   type SimCharacter,
   needsRace,
 } from './character';
-import type { CharacterSource, CharacterSpec } from './types';
+import type { CharacterSource } from './types';
 import { loadPresetSets } from './preset-sets';
 
 // The Raid-buffed consumables are a chunk loaded on demand (preset-sets.ts).
@@ -738,163 +735,6 @@ describe('codeForCharacterSpec', () => {
     const code = codeForCharacterSpec(spec, BUILD);
 
     expect(code.includes('professions=')).toBe(false);
-  });
-});
-
-/**
- * newcomer MAJOR (review.md:82-88): "Open in planner" used to emit class+race only, landing
- * on an empty character. With a talent index it now carries the same FS1 v2 code
- * ComboResults.svelte's own "Open in planner" link already builds (`codeForCharacterSpec`),
- * so the two links can never disagree about what a code encodes.
- */
-describe('plannerHrefFor', () => {
-  const base: SimCharacter = {
-    name: 'Thrallgar',
-    spec: 'warrior-fury',
-    class_slug: 'warrior',
-    race_slug: 'orc',
-    talent_level: 22,
-    level: 60,
-    tree_version: BUILD,
-    point_order: [],
-    gear: {},
-    gear_slots: [],
-    professions: [],
-    bags: [],
-    bank: [],
-    sets: [],
-    loadouts: [],
-    buffs: [],
-    consumables: [],
-    source,
-  };
-
-  it('is the class+race-only URL, verbatim, when the talent index has not loaded', () => {
-    const character: SimCharacter = { ...base, gear: { head: 12640 } };
-    expect(plannerHrefFor(character, null)).toBe('/planner?class=warrior&race=orc');
-  });
-
-  it('carries the build as an FS1 v2 code once the talent index is available', async () => {
-    const file = await warriorTalents();
-    const index = indexTalents(file);
-    const character: SimCharacter = {
-      ...base,
-      point_order: [2001, 2001, 2001, 2001, 2001, 2002, 2002, 2002, 2002, 2002, 2003, 2003, 2003],
-      gear: { head: 12640 },
-      gear_slots: [{ slot: 'head', item_id: 12640, enchant: 2504, suffix: 1820 }],
-    };
-
-    const href = plannerHrefFor(character, index);
-
-    expect(href.startsWith('/planner?code=')).toBe(true);
-    const code = decodeURIComponent(href.slice('/planner?code='.length));
-    const decoded = decodeFS1(code);
-    expect(decoded.ok).toBe(true);
-    if (!decoded.ok) return;
-    expect(decoded.build.classSlug).toBe('warrior');
-    expect(decoded.build.raceSlug).toBe('orc');
-    // The same talent ranks the character's own point order implies. `decoded.build.treeRanks`
-    // is FS1's own fixed-3-tree shape (encodeTrees pads to TREES regardless of how many trees
-    // this fixture's own class defines), so the comparison goes back through orderFromRanks
-    // and talentsString, the same round trip `characterFromFs1` itself takes.
-    const { order } = orderFromRanks(index, decoded.build.treeRanks);
-    expect(talentsString(index, order)).toBe(talentsString(index, character.point_order));
-    // The same gear item ids, enchant and suffix included.
-    expect(decoded.build.gearSlots).toEqual([{ slot: 'head', itemId: 12640, enchant: 2504, suffix: 1820 }]);
-  });
-
-  it('falls back to gearSlots(character.gear) when the character has no gear_slots, mirroring toCharacterSpec', async () => {
-    const file = await warriorTalents();
-    const index = indexTalents(file);
-    const character: SimCharacter = { ...base, gear: { head: 12640 }, gear_slots: [] };
-
-    const href = plannerHrefFor(character, index);
-    const code = decodeURIComponent(href.slice('/planner?code='.length));
-    const decoded = decodeFS1(code);
-    expect(decoded.ok).toBe(true);
-    if (!decoded.ok) return;
-    expect(decoded.build.gearSlots).toEqual([{ slot: 'head', itemId: 12640 }]);
-  });
-
-  // task-2 fix round 1's review, Important: a first version of plannerHrefFor hand-built its
-  // own CharacterSpec literal instead of calling toCharacterSpec, and in doing so left out
-  // `professions` entirely -- a combat-log character with real profession data would silently
-  // lose it from its own "Open in planner" link. Pinning both directions: professions present
-  // round-trip, and an empty list still gets no `professions=` section (toCharacterSpec omits
-  // the key rather than sending it empty, character.ts:317-319).
-  it('carries professions through the code when the character has them', async () => {
-    const file = await warriorTalents();
-    const index = indexTalents(file);
-    const character: SimCharacter = {
-      ...base,
-      gear: { head: 12640 },
-      gear_slots: [],
-      professions: ['engineering', 'alchemy'],
-    };
-
-    const href = plannerHrefFor(character, index);
-    const code = decodeURIComponent(href.slice('/planner?code='.length));
-    expect(code.includes('professions=')).toBe(true);
-    const decoded = decodeFS1(code);
-    expect(decoded.ok).toBe(true);
-    if (!decoded.ok) return;
-    expect(decoded.build.professions).toEqual(['engineering', 'alchemy']);
-  });
-
-  it('sends no professions= section when the character has none', async () => {
-    const file = await warriorTalents();
-    const index = indexTalents(file);
-    const character: SimCharacter = { ...base, gear: { head: 12640 }, gear_slots: [], professions: [] };
-
-    const href = plannerHrefFor(character, index);
-    const code = decodeURIComponent(href.slice('/planner?code='.length));
-    expect(code.includes('professions=')).toBe(false);
-  });
-});
-
-/**
- * Defect fix: SavedSim.svelte's own "Open in planner" link used to go through
- * `plannerHrefFor`, fed a `character` with `point_order: []` -- genuinely unreconstructible
- * for a saved sim, the same honest-empty case `sources.ts` already carries for a combat log
- * -- so `toCharacterSpec`'s `talentsString(index, [])` always zeroed the talents out
- * (`/planner?code=...warrior:orc:0/0/0:...`), even though the stored request's own
- * `CharacterSpec.talents` had the true, final string the whole time. `plannerHrefForSpec`
- * is the fix: it reaches `codeForCharacterSpec` straight from a `CharacterSpec`, with no
- * `TalentIndex`/`point_order` in the way at all -- the same shortcut `combos.ts`'s
- * `planItHref` already took for a bulk row's own "Plan it" link, now named and shared.
- */
-describe('plannerHrefForSpec', () => {
-  const spec: CharacterSpec = {
-    name: 'Thrallgar',
-    race: 'orc',
-    class: 'warrior',
-    level: 60,
-    talents: '-5530515-',
-    gear: [{ slot: 'head', item_id: 12640 }],
-    buffs: [],
-    consumes: [],
-  };
-
-  it('encodes the CharacterSpec’s own talents string directly, matching codeForCharacterSpec', () => {
-    const href = plannerHrefForSpec(spec, BUILD);
-    expect(href).toBe(`/planner?code=${encodeURIComponent(codeForCharacterSpec(spec, BUILD))}`);
-  });
-
-  // The defect's own repro shape: a real (non-empty) talents string must never encode as
-  // the all-zero code a `point_order`-less path used to produce.
-  it('never zeroes a non-empty talents string, unlike the point_order path it replaces', () => {
-    const href = plannerHrefForSpec(spec, BUILD);
-    expect(href).not.toContain(':0/0/0:');
-    const code = decodeURIComponent(href.slice('/planner?code='.length));
-    const decoded = decodeFS1(code);
-    expect(decoded.ok).toBe(true);
-    if (!decoded.ok) return;
-    // Trailing-zero-trimmed, the same way `talentsString` itself trims (character.ts:203):
-    // an empty tree's own padding (decodeFS1's `[0]`) trims to the same `''` a genuinely
-    // empty `ranksFromTalentsString` segment already is, so this is an exact round trip of
-    // the meaningful digits, not just "not all zero".
-    const trimmed = decoded.build.treeRanks.map((tree) => tree.join('').replace(/0+$/, ''));
-    expect(trimmed).toEqual(spec.talents.split('-'));
   });
 });
 

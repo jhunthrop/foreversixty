@@ -9,7 +9,6 @@ import {
   onCurrentCharacterChange,
   onCurrentCharacterSwitch,
   parseCurrentCharacter,
-  plannerHrefFor,
   readCurrent,
   simHrefFor,
   writeCurrent,
@@ -105,6 +104,12 @@ describe('readCurrent / writeCurrent / clearCurrent', () => {
     expect(readCurrent(storage)).toBeNull();
   });
 
+  it('refuses a stored shared-build pointer (raid first: builds are gone)', () => {
+    const storage = fakeStorage();
+    storage.setItem('fs.currentCharacter', JSON.stringify({ ...sample, source: 'build', ref: 'b1' }));
+    expect(readCurrent(storage)).toBeNull();
+  });
+
   it('is null when a required field is missing', () => {
     const storage = fakeStorage();
     const { label, ...withoutLabel } = sample;
@@ -113,44 +118,24 @@ describe('readCurrent / writeCurrent / clearCurrent', () => {
   });
 });
 
-describe('plannerHrefFor', () => {
-  it('is a ?code= link for an addon-sourced pointer', () => {
-    expect(plannerHrefFor(sample)).toBe(`/planner?code=${encodeURIComponent(sample.ref)}`);
-  });
-
-  it('is a ?code= link for a code-sourced pointer', () => {
-    expect(plannerHrefFor({ ...sample, source: 'code' })).toBe(
-      `/planner?code=${encodeURIComponent(sample.ref)}`,
-    );
-  });
-
-  it('is the saved-build permalink for a build-sourced pointer', () => {
-    expect(plannerHrefFor({ ...sample, source: 'build', ref: 'b1' })).toBe('/b/b1');
-  });
-
-  it('is the honest class-only fallback for a fight-sourced pointer', () => {
-    expect(plannerHrefFor({ ...sample, source: 'fight', ref: 'abc:1' })).toBe('/planner?class=warrior');
-  });
-
-  it('opens an armory-sourced pointer by character key, so the planner loads its own build', () => {
-    expect(plannerHrefFor({ ...sample, source: 'armory', ref: 'us/normal/simfury' })).toBe(
-      '/planner?character=us%2Fnormal%2Fsimfury',
-    );
-  });
-});
-
 describe('simHrefFor', () => {
-  it('is a ?code= link on the bare /sim path for an addon-sourced pointer', () => {
-    expect(simHrefFor(sample)).toBe(`/sim?code=${encodeURIComponent(sample.ref)}`);
+  it('is an addon export link for an addon-sourced pointer', () => {
+    expect(simHrefFor(sample)).toBe(`/sim?source=addon&code=${encodeURIComponent(sample.ref)}`);
   });
 
-  it('carries ?source=&ref= for a build-sourced pointer', () => {
-    expect(simHrefFor({ ...sample, source: 'build', ref: 'b1' })).toBe('/sim?source=build&ref=b1');
+  it('opens a pasted code as the addon export it is', () => {
+    expect(simHrefFor({ ...sample, source: 'code' })).toBe(
+      `/sim?source=addon&code=${encodeURIComponent(sample.ref)}`,
+    );
+  });
+
+  it('carries ?source=&ref= for a fight-sourced pointer', () => {
+    expect(simHrefFor({ ...sample, source: 'fight', ref: 'r:1' })).toBe('/sim?source=fight&ref=r%3A1');
   });
 
   it('targets the named tab’s own path', () => {
-    expect(simHrefFor({ ...sample, source: 'build', ref: 'b1' }, 'drops')).toBe(
-      '/sim/drops?source=build&ref=b1',
+    expect(simHrefFor({ ...sample, source: 'fight', ref: 'r:1' }, 'drops')).toBe(
+      '/sim/drops?source=fight&ref=r%3A1',
     );
   });
 });

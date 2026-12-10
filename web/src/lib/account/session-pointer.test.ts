@@ -64,7 +64,6 @@ describe('pointerToHeal', () => {
       ),
     ).toBeNull();
     expect(pointerToHeal(pointer({ source: 'fight', ref: 'abc:1' }), ME)).toBeNull();
-    expect(pointerToHeal(pointer({ source: 'build', ref: 'b1' }), ME)).toBeNull();
   });
 
   it('writes nothing for an account with no characters', () => {

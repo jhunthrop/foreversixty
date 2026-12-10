@@ -482,12 +482,7 @@ describe('choosing a character', () => {
     expect(wired.urls).toEqual([]);
   });
 
-  it('points the planner and simulator URLs at the choice, before the page is told, with no reload', () => {
-    const planner = deps('/planner', memoryStorage());
-    chooseCharacter(tester, planner);
-    expect(planner.urls).toEqual([`/planner?character=${encodeURIComponent(tester.key)}`]);
-    expect(planner.log).toEqual(['url', 'event']);
-
+  it('points the simulator URL at the choice, before the page is told, with no reload', () => {
     const sim = deps('/sim/gear', memoryStorage());
     chooseCharacter(tester, sim);
     expect(sim.urls).toEqual([`/sim/gear?source=armory&ref=${encodeURIComponent(tester.key)}`]);
@@ -495,8 +490,8 @@ describe('choosing a character', () => {
   });
 
   it('leaves other pages alone', () => {
-    const pointer = writePointerFor('/guides');
-    expect(urlForChosenPointer('/guides', pointer)).toBeNull();
+    const pointer = writePointerFor('/planner');
+    expect(urlForChosenPointer('/planner', pointer)).toBeNull();
     expect(urlForChosenPointer('/bis', pointer)).toBeNull();
   });
 

@@ -241,7 +241,6 @@
       signedIn={me !== null}
       hasCharacters={store.character !== null}
       onaddon={(code) => void store.loadAddon(code)}
-      onbuild={(id) => void store.loadBuild(id)}
       onfight={(ref) => void store.loadFight(ref)}
       onsignin={onSignIn}
       onback={() => (switcherOpen = false)}

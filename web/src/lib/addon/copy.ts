@@ -1,6 +1,4 @@
-import { ctaCopy } from './cta-copy';
 import { INSTALL_ADDON_LINK } from './install-link';
-import { copiedThen } from '../ui/copy';
 // web/src/lib/addon/copy.ts
 // The addon's strings on the site: the paste boxes, the /setup page and what the addon does in
 // the game. Components import from

@@ -1,6 +1,6 @@
 // web/tests/e2e/sim-tabs.spec.ts
 // task-1-brief.md: the one tab strip every simulator page carries. The newcomer and
-// raid-leader persona reviews both found /sim/gear, /sim/drops, /sim/talents and
+// raid-leader persona reviews both found /sim/gear, /sim/drops and
 // /sim/weights "from nowhere" -- this proves the strip is not merely present on /sim but
 // genuinely reachable from every page, says where you are, keeps a loaded character across
 // a click to another tool, and fits a phone.
@@ -55,14 +55,13 @@ const PAGES = [
   { path: '/sim', current: 'quick-sim' },
   { path: '/sim/gear', current: 'gear' },
   { path: '/sim/drops', current: 'drops' },
-  { path: '/sim/talents', current: 'talents' },
   { path: '/sim/weights', current: 'weights' },
   { path: '/sim/specs', current: 'specs' },
 ] as const;
 
 test.describe('the simulator tab strip', () => {
   for (const { path: route, current } of PAGES) {
-    test(`${route} carries all six tabs in order, bare, with "${current}" current`, async ({ page }) => {
+    test(`${route} carries every tab in order, bare, with "${current}" current`, async ({ page }) => {
       await page.goto(route);
       await expect(page.getByTestId('sim-nav-tabs')).toBeVisible();
 
@@ -111,10 +110,7 @@ test.describe('the simulator tab strip', () => {
     await expect(page.getByTestId('sim-character')).toBeVisible();
 
     const expectedQuery = `?source=fight&ref=${encodeURIComponent(FIGHT_REF)}`;
-    await expect(page.getByTestId('sim-nav-tab-talents')).toHaveAttribute(
-      'href',
-      `/sim/talents${expectedQuery}`,
-    );
+    await expect(page.getByTestId('sim-nav-tab-drops')).toHaveAttribute('href', `/sim/drops${expectedQuery}`);
   });
 
   // An addon-pasted character has no server-side ref, so the tab strip falls back to a fresh
@@ -175,7 +171,7 @@ test.describe('the simulator tab strip', () => {
     const specsHref = await specs.getAttribute('href');
     expect(new URL(specsHref ?? '', page.url()).searchParams.get('source')).toBeNull();
 
-    for (const id of ['drops', 'talents', 'weights']) {
+    for (const id of ['drops', 'weights']) {
       const tab = page.getByTestId(`sim-nav-tab-${id}`);
       await expect(tab, `${id} carries the ?code= fallback`).toHaveAttribute(
         'href',
@@ -210,7 +206,7 @@ test.describe('the simulator tab strip at phone width', () => {
 
   // The tool pages carry the same head and strip as /sim (SimToolHead over SimToolTabs): the
   // tabs wrap inside the head, so there is no sideways scroll, edge fade or overscroll to prove.
-  for (const route of ['/sim/gear', '/sim/drops', '/sim/talents', '/sim/weights', '/sim/specs']) {
+  for (const route of ['/sim/gear', '/sim/drops', '/sim/weights', '/sim/specs']) {
     test(`${route} wraps its tabs inside the head, with no page scroll, every tab 44x44`, async ({
       page,
     }) => {

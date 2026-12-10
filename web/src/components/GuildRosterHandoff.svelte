@@ -1,5 +1,5 @@
 <!-- web/src/components/GuildRosterHandoff.svelte -->
-<!-- Open in simulator / Open in planner for one guild roster row at gear/gear_bags
+<!-- Open in simulator for one guild roster row at gear/gear_bags
      consent. The guild home's own version of CharacterHandoffLinks.svelte: same
      lookupAddonExport check, but through lib/guild/roster-links.ts (spec section 4.1's
      "one helper") rather than handoff-links.ts directly, and with no "needs the addon"
@@ -9,7 +9,7 @@
 <script lang="ts">
   import { lookupAddonExport } from '../lib/addon-export';
   import type { CharacterPath } from '../lib/characters';
-  import { rosterPlannerHref, rosterSimHref } from '../lib/guild/roster-links';
+  import { rosterSimHref } from '../lib/guild/roster-links';
   import { guildHomeCopy } from '../lib/guild/copy';
 
   let { path, stacked = false }: { path: CharacterPath; stacked?: boolean } = $props();
@@ -48,9 +48,6 @@
   {:else if code !== null}
     <a class={LINK} href={rosterSimHref(code)} data-testid="guild-roster-open-sim">
       {guildHomeCopy.openSim}
-    </a>
-    <a class={LINK} href={rosterPlannerHref(code)} data-testid="guild-roster-open-planner">
-      {guildHomeCopy.openPlanner}
     </a>
   {/if}
 </div>

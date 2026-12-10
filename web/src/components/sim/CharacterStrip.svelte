@@ -9,7 +9,6 @@
      with no gear list, draws no doll: the identity stands over the "not read" panel or the line
      that says so. -->
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { classColorVar } from '../../lib/report/format';
   import { button } from '../../lib/ui/button';
   import Crest from '../ui/Crest.svelte';
@@ -22,12 +21,11 @@
   import { gearCopy } from '../../lib/gear/copy';
   import { averageItemLevel } from '../../lib/gear/paperdoll';
   import { slotsFromWorn } from '../../lib/gear/paperdoll-slots';
-  import { loadItemNames, loadTalents } from '../../lib/game/load';
-  import { indexTalents, type TalentIndex } from '../../lib/game/rules';
-  import { SLOTS, type Item, type RaceRow, type Slot, type TalentFile } from '../../lib/game/types';
+  import { loadItemNames } from '../../lib/game/load';
+  import { SLOTS, type Item, type RaceRow, type Slot } from '../../lib/game/types';
   import type { ItemsStatus } from '../../lib/sim/store.svelte';
   import type { SimCharacter } from '../../lib/sim/character';
-  import { needsRace, plannerHrefFor } from '../../lib/sim/character';
+  import { needsRace } from '../../lib/sim/character';
   import { simCopy } from '../../lib/sim/copy';
   import { loadEnchants } from '../../lib/sim/enchants';
   import { enchantNames, withEnchants } from '../../lib/sim/enchant-names';
@@ -52,7 +50,6 @@
     races = [],
     gearKnown = true,
     readonly = false,
-    plannerHref,
     talentPoints,
     onchange,
     onrace = () => {},
@@ -71,26 +68,12 @@
      *  wired to a no-op (Task 17's review, MEDIUM). */
     readonly?: boolean;
     /**
-     * The "Open in planner" link, precomputed by the caller -- SavedSim.svelte's own fix:
-     * a saved sim's `character` carries no `point_order` (genuinely unknowable, the same
-     * honest-empty rule `sources.ts` already follows for a combat log) and never will, so
-     * this component's own `plannerHrefFor(character, talentIndex)` below -- which needs
-     * one to reconstruct a talents string through `toCharacterSpec` -- can only ever encode
-     * zeroed talents for it. A saved sim's stored request already carries the true, final
-     * talents string with nothing to reconstruct (`plannerHrefForSpec`, character.ts), so
-     * SavedSim builds the href itself and hands it straight through here rather than this
-     * component trying to re-derive from a `point_order` its caller never had. Absent (the
-     * live /sim page, SimView.svelte): unchanged, this component still computes its own
-     * from `character`/`talentIndex` below.
-     */
-    plannerHref?: string;
-    /**
-     * The point count, precomputed by the caller -- SavedSim.svelte's own fix for the same
-     * reason `plannerHref` above is: `character.point_order` is empty for a saved sim (the
+     * The point count, precomputed by the caller -- SavedSim.svelte's own fix:
+     * `character.point_order` is empty for a saved sim (the
      * click order is genuinely unknowable from the stored request), so this component's own
      * `character.point_order.length` reads 0 and the count used to be hidden entirely
-     * (2026-09-21 result-page review round 3, newcomer's own finding: the live page shows
-     * "51 points" beside Open in planner, the saved page showed nothing). A saved sim's
+     * (2026-09-21 result-page review round 3, newcomer's own finding: the live page showed
+     * "51 points", the saved page showed nothing). A saved sim's
      * stored request already carries the true, final talents string, and the point count is
      * just the sum of its digits (`talentPointsFromString`, character.ts) -- no order
      * needed. Absent (the live /sim page): unchanged, this component still counts
@@ -104,21 +87,6 @@
     plated?: boolean;
   } = $props();
 
-  // "Open in planner" (below) needs the talent tree layout to encode the character's
-  // points into an FS1 code -- the same file TalentCandidates.svelte:41-44 loads for its
-  // own build list. Starts null so the link renders from first paint with the class+race
-  // fallback `plannerHrefFor` gives a null index, and upgrades in place once this resolves.
-  // Skipped entirely when the caller already precomputed `plannerHref` (a saved sim, whose
-  // stored talents this component never needs to re-derive at all): nothing else here reads
-  // `talentIndex`, so fetching this file for it would be a request this page has no use for.
-  let talents = $state<TalentFile | null>(null);
-  onMount(() => {
-    if (plannerHref !== undefined) return;
-    void loadTalents(character.tree_version, character.class_slug)
-      .then((file) => (talents = file))
-      .catch(() => (talents = null));
-  });
-  const talentIndex = $derived<TalentIndex | null>(talents === null ? null : indexTalents(talents));
 
   const colour = $derived(classColorVar(character.class_slug));
   /** An addon export that carried no gear and no talents (W.3): said as "not read yet" in place
@@ -129,8 +97,7 @@
       gearKnown &&
       character.source.kind === 'addon' &&
       !simCharacterHasGear(character) &&
-      (talentPoints ?? 0) === 0 &&
-      plannerHref === undefined,
+      (talentPoints ?? 0) === 0,
   );
 
   // Names for worn items the per-class files leave out, fetched once and only when a slot
@@ -315,19 +282,6 @@
           {#if split > 0 && levelNote === ''}
             <span class="text-strong numeric" data-testid="sim-talent-count">{split} points</span>
           {/if}
-          <!-- 87px wide already clears the 44px hit-target floor, but its own line-height (~20px)
-         does not. `h-11` gives the link itself a real 44px box (what the touch-target check
-         measures); the matching negative `-my-3` cancels that growth back out of this row's
-         own layout contribution, so the fix stays local to the link's hit area rather than
-         growing the strip and shifting the /sim skeleton's CLS-tuned reserved height
-         ([id].astro's own comment) or anything mounted below it. -->
-          <a
-            class="-my-3 ml-auto inline-flex h-11 items-center md:my-0 md:h-auto"
-            href={plannerHref ?? plannerHrefFor(character, talentIndex)}
-            data-testid="sim-open-planner"
-          >
-            {simCopy.openInPlanner}
-          </a>
         </div>
       {/if}
     </div>

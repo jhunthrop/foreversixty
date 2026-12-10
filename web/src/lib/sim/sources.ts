@@ -1,9 +1,9 @@
 // web/src/lib/sim/sources.ts
-// The five ways a character reaches the simulator, and the pill that says which. Every one
-// of them ends in a SimCharacter, so nothing downstream -- the strip, the request builder,
-// the planner link -- knows or cares where it came from. Every one of them also writes the
-// site's current-character pointer (current-character-bridge.ts) on success, so a bare
-// /sim or /planner load can restore whatever was last loaded, from wherever it came from.
+// The ways a character reaches the simulator, and the pill that says which. Every one of them
+// ends in a SimCharacter, so nothing downstream -- the strip, the request builder -- knows or
+// cares where it came from. Every one of them also writes the site's current-character pointer
+// (current-character-bridge.ts) on success, so a bare /sim load can restore whatever was last
+// loaded, from wherever it came from.
 //
 //   stored   GET /v1/characters/<region>/<ruleset>/<name>/sim-input -- whatever the API's
 //            newest source for that character is. Armory is not one of them yet (simulator
@@ -12,27 +12,25 @@
 //            itself -- it copies the one the API returned. The day Armory lands, the pill
 //            starts saying "Armory" with no change here.
 //   addon    an FS1 string, pasted or pushed by the companion
-//   build    GET /v1/builds/<id>, the planner's own record
 //   fight    <report_id>:<fight_index>, read out of the fight's COMBATANT_INFO row
-//   manual   an unsaved planner build's own FS1 code (a "Sim this build" link)
+//   manual   an FS1 code restored from a stored pointer or rebuilt from a shared request
 //
 // Each returns a result rather than throwing: every one of these is something a player
 // typed or pasted, and the page shows the reason inline beside the field.
 import { API_BASE_URL } from '../config';
 import { FS1_PREFIX, decodeFS1 } from '../fs1/fs1';
 import { DataLoadError, loadReference, loadTalents } from '../game/load';
-import type { BuildRecord, TalentFile } from '../game/types';
+import type { TalentFile } from '../game/types';
 import { fetchReportMeta, fetchSummary } from '../report/load';
 import { gearFromCombatant, treeRanksFromTalents } from '../report/combatant-gear';
 import { classSlugFromName } from '../report/format';
 import type { RosterRow } from '../report/types';
-import { fetchMeOnce, requestEnvelope } from '../account/api';
+import { fetchMeOnce } from '../account/api';
 import { nameFromSlug, type CharacterPath } from '../characters';
 import {
   MAX_LEVEL,
   PENDING_RACE,
   characterFromFs1,
-  fromBuildDraft,
   gearSlots,
   specForSplit,
   talentLevel,
@@ -124,14 +122,11 @@ export function sourcePill(source: CharacterSource, now: Date = new Date(), name
       return source.captured_at === ''
         ? 'Addon export'
         : `Addon export, ${sourceAge(source.captured_at, now)}`;
-    case 'build':
-      return 'Build from planner';
     case 'fight':
       return 'From this fight';
     default:
-      // A planner build that carries a character ("Sim this build" from an account
-      // character) says whose gear it is; any other code was typed or linked by hand.
-      return name === '' ? 'Entered by hand' : `Build from planner · ${name}’s gear`;
+      // A code that carries a character says whose gear it is; any other was entered by hand.
+      return name === '' ? 'Entered by hand' : `${name}’s gear`;
   }
 }
 
@@ -312,8 +307,8 @@ export async function fromStoredCharacter(
  * The shared body of `fromAddonExport` and `fromManualCode`: an FS1 string, decoded through
  * the identical `characterFromFs1` grammar, differing only in the `CharacterSource.kind` it
  * stamps on the character and the pointer source it records -- `'addon'`/`'addon'` for a
- * pasted or pushed export, `'manual'`/`'code'` for a "Sim this build" link's own unsaved
- * code. Kept as one private helper (rather than two near-duplicate exported functions) so
+ * pasted or pushed export, `'manual'`/`'code'` for a bare `?code=` link (a BiS set) or a
+ * restored pasted code. Kept as one private helper (rather than two near-duplicate exported functions) so
  * a change to the decode step -- the talent lookup, the error message, the pointer write --
  * only has one place to make it.
  */
@@ -370,11 +365,11 @@ export async function fromLinkedExport(
 }
 
 /**
- * An unsaved planner build's own FS1 code, into a `'manual'`-sourced character. Moved here
+ * A bare FS1 code (a BiS set's "Open in simulator"), into a `'manual'`-sourced character. Moved here
  * from store.svelte.ts (Task 3, current-character spec) so the tools island -- previously
  * blind to `?code=` entirely -- can bootstrap from one too, through the same loader the sim
  * page already used. Identical to `fromAddonExport` in every step but the source it stamps
- * on the character and the pointer: an addon export and a "Sim this build" link decode
+ * on the character and the pointer: an addon export and a bare code link decode
  * through the identical `FS1:…` grammar and the identical `characterFromFs1`, and only
  * differ in where the character came from, which the strip's pill has to say honestly
  * (`sourcePill` reads `'addon'` as "Addon export, …" and anything else, `'manual'`
@@ -386,40 +381,6 @@ export async function fromManualCode(
   storage?: Storage,
 ): Promise<SourceResult> {
   return loadFs1Character(code, ctx, 'manual', 'link', new Date().toISOString(), storage);
-}
-
-export async function fromPlannerBuild(
-  buildId: string,
-  ctx: LoadContext,
-  storage?: Storage,
-): Promise<SourceResult> {
-  let record: BuildRecord | null;
-  try {
-    ({ data: record } = await requestEnvelope<BuildRecord>(
-      `/v1/builds/${buildId}`,
-      ctx.apiBase ?? API_BASE_URL,
-      { credentials: 'omit', failureMessage: simCopy.buildNotFound },
-    ));
-  } catch {
-    return { ok: false, message: simCopy.buildNotFound };
-  }
-  if (record === null) return { ok: false, message: simCopy.buildNotFound };
-
-  try {
-    const { classes, races } = await reference(ctx);
-    const classRow = classes.find((row) => row.id === record.class_id);
-    if (classRow === undefined) return { ok: false, message: simCopy.buildNotFound };
-    const talents = await loadTalents(record.tree_version, classRow.slug);
-    const character = fromBuildDraft(record, talents, classes, races, {
-      name: record.title === undefined ? '' : record.title,
-      source: { kind: 'build', ref: record.id, captured_at: record.created_at },
-    });
-    if (character === null) return { ok: false, message: simCopy.buildNotFound };
-    recordCurrentCharacter(character, 'build', record.id, storage);
-    return { ok: true, character };
-  } catch {
-    return { ok: false, message: simCopy.buildNotFound };
-  }
 }
 
 /**

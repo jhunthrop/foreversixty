@@ -1,14 +1,13 @@
 <!-- web/src/components/sim/SourceSwitcher.svelte -->
 <!-- A tool page with no character (mock design/mocks/ws_simtools.py `*-empty`), the landing's own
      grammar (SimLanding.svelte): the addon export on the page's framed panel, the other ways in on a
-     panel of their own (a build, a logged fight, your characters). The addon export is first because it needs no
+     panel of their own (a logged fight, your characters). The addon export is first because it needs no
      account and gives the most accurate character; "Your characters" is last because it is the one
      that needs a sign-in. Signed in, that row is the way back to the character just left (the
      line's "Change source" opened this). -->
 <script lang="ts">
   import { currentCharacterCopy } from '../../lib/current-character-copy';
   import { landingCopy } from '../../lib/sim/landing-copy';
-  import { parseBuildInput } from '../../lib/sim/build-input';
   import { simCopy } from '../../lib/sim/copy';
   import { fightRefOf } from '../../lib/sim/sources';
   import { LINK } from '../../lib/ui/primitives';
@@ -24,7 +23,6 @@
     message,
     signedIn,
     onaddon,
-    onbuild,
     onfight,
     onsignin,
     onback = () => {},
@@ -34,7 +32,6 @@
     message: string | null;
     signedIn: boolean;
     onaddon: (code: string) => void;
-    onbuild: (id: string) => void;
     onfight: (ref: string) => void;
     onsignin: () => void;
     /** Signed in: back to the character the line's "Change source" left. */
@@ -44,16 +41,7 @@
   } = $props();
 
   let addonCode = $state('');
-  let buildRef = $state('');
   let fightRef = $state('');
-
-  /** A saved link or id loads the saved build; an unsaved planner link loads its code. */
-  function loadBuildInput(): void {
-    const input = parseBuildInput(buildRef);
-    if (input === null) return;
-    if (input.kind === 'code') onaddon(input.code);
-    else onbuild(input.id);
-  }
 
   function submitWith(event: SubmitEvent, run: () => void): void {
     event.preventDefault();
@@ -98,24 +86,6 @@
   </Section>
   <Section title={simCopy.sourceOtherWays} panel>
     <div>
-      <Row title={simCopy.sourceBuildTitle} sub={simCopy.sourceBuildBody} open wrapTrail>
-        {#snippet trail()}
-          <FormRow label={simCopy.sourceBuildTitle} onsubmit={(event) => submitWith(event, loadBuildInput)}>
-            <Field
-              id="sim-build"
-              label={simCopy.sourceBuildTitle}
-              placeholder="foreversixty.gg/b/…"
-              labelHidden
-              disabled={busy}
-              bind:value={buildRef}
-              testid="sim-build-input"
-            />
-            {#snippet submit()}
-              <Button type="submit" disabled={busy} testid="sim-build-load">{simCopy.sourceLoad}</Button>
-            {/snippet}
-          </FormRow>
-        {/snippet}
-      </Row>
       <Row title={simCopy.sourceFightTitle} sub={simCopy.sourceFightBody} open wrapTrail>
         {#snippet trail()}
           <FormRow

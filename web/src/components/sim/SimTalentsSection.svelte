@@ -10,7 +10,6 @@
   import { loadOptional, dataUrl, loadTalents } from '../../lib/game/load';
   import { indexTalents } from '../../lib/game/rules';
   import type { TalentFile } from '../../lib/game/types';
-  import { plannerHrefForSpec } from '../../lib/sim/character';
   import { talentsCardCopy as copy } from '../../lib/sim/input-cards-copy';
   import { talentRanks } from '../../lib/sim/talent-loadouts';
   import { talentsFit } from '../../lib/sim/talents-fit';
@@ -69,14 +68,11 @@
   $effect(() => {
     void load();
   });
-
-  const plannerHref = $derived(plannerHrefForSpec(character, activeBuild.build));
 </script>
 
 <Section
   panel
   title={copy.title}
-  action={{ label: copy.planner, href: plannerHref }}
   testid="sim-talents-card"
 >
   <div>

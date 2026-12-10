@@ -54,9 +54,11 @@ describe('the /sim hold', () => {
     ['', null, false],
     ['?code=FS1:abc', ARMORY, false],
     ['?req=xyz', ARMORY, false],
-    ['?source=build&ref=42', ARMORY, false],
+    ['?source=fight&ref=abc:1', ARMORY, false],
+    // A shared-build link is no source any more (raid first): the pointer restores.
+    ['?source=build&ref=42', ARMORY, true],
     // A source with no ref loads nothing of its own: the pointer still restores.
-    ['?source=build', ARMORY, true],
+    ['?source=fight', ARMORY, true],
     ['?source=armory&ref=us/pvp/other&mode=compare', ARMORY, false],
     ['?run=1', ARMORY, true],
   ])('the shell script and the island agree for %s', (search, pointer, holds) => {

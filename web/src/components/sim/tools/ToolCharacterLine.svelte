@@ -1,8 +1,7 @@
 <!-- web/src/components/sim/tools/ToolCharacterLine.svelte -->
 <!-- Who a tool page is simming (mock design/mocks/ws_simtools.py, region `summary`): one line under
      the run bar, no box and no doll. The crest, the name in the class colour, race, spec and
-     level, the item level and where the gear came from, then "Change" (the source switcher) and
-     "Open in planner". The worn set is the candidates themselves on Top gear, and the doll on
+     level, the item level and where the gear came from, then "Change" (the source switcher). The worn set is the candidates themselves on Top gear, and the doll on
      /sim; a tool page does not draw it a second time. A level note, when the talents stop short
      of the character's level, sits on the line as "20 talent points". -->
 <script lang="ts">
@@ -13,12 +12,11 @@
   import { loadTalents } from '../../../lib/game/load';
   import { indexTalents, type TalentIndex } from '../../../lib/game/rules';
   import type { Item, TalentFile } from '../../../lib/game/types';
-  import { plannerHrefFor, talentsString, type SimCharacter } from '../../../lib/sim/character';
+  import { talentsString, type SimCharacter } from '../../../lib/sim/character';
   import { talentSplit } from '../../../lib/sim/result-band';
   import { simCopy } from '../../../lib/sim/copy';
   import { sourcePill } from '../../../lib/sim/sources';
   import { specLabel } from '../../../lib/sim/spec-label';
-  import { LINK } from '../../../lib/ui/primitives';
   import { REGION } from '../../../lib/ui/regions';
   import Crest from '../../ui/Crest.svelte';
   import Button from '../../ui/Button.svelte';
@@ -61,7 +59,7 @@
       ? ''
       : sourcePill(character.source, new Date(), character.name),
   );
-  /** Talents short of the character's level (a planner build sent at 60): its split, the way every
+  /** Talents short of the character's level (a build sent at 60): its split, the way every
    *  build reads on these pages ("0/20/0"), never a bare count beside another build's split. */
   const levelNote = $derived(
     character.talent_level < character.level && talentIndex !== null
@@ -90,12 +88,7 @@
     {#if levelNote !== ''}<span class="text-muted text-[13px] tabular-nums" data-testid="sim-level-note"
         >{levelNote}</span
       >{/if}
-    <span class="ml-auto flex items-center gap-4 max-md:w-full max-md:justify-between">
-      <a
-        class="{LINK} text-[14px] [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-3"
-        href={plannerHrefFor(character, talentIndex)}
-        data-testid="sim-open-planner">{simCopy.openInPlanner} ›</a
-      >
+    <span class="ml-auto flex items-center gap-4">
       <Button tone="ghost" size="sm" onclick={onchange} testid="sim-change-source"
         >{simCopy.changeSource}</Button
       >

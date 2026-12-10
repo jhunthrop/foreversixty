@@ -93,7 +93,8 @@ describe('simWarnings', () => {
   it('W3: only when W2 did not fire and the talents are known to fit', () => {
     const gaps = [{ actionKey: 'spell:1329555' }];
     const note = simWarnings({ result, names, fact, talentGaps: gaps })[0];
-    expect(note).toMatchObject({ id: 'missing-talent', action: 'planner' });
+    expect(note).toMatchObject({ id: 'missing-talent' });
+    expect(note?.action).toBeUndefined();
     expect(note?.text).toBe('Reckless Swings is in the Fury rotation, but these talents do not take it.');
     const without = simWarnings({ result: withoutBloodthirst, names, fact, capstone, talentGaps: gaps });
     expect(without.map((entry) => entry.id)).not.toContain('missing-talent');

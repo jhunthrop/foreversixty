@@ -39,7 +39,6 @@ import {
   fromLinkedExport,
   fromLoggedFight,
   fromManualCode,
-  fromPlannerBuild,
   fromStoredCharacter,
   type LoadContext,
   type SourceResult,
@@ -85,8 +84,6 @@ function bootstrapSource(
   switch (source) {
     case 'addon':
       return fromAddonExport(ref, ctx);
-    case 'build':
-      return fromPlannerBuild(ref, ctx);
     case 'fight':
       return fromLoggedFight(ref, ctx);
     case 'armory': {
@@ -101,23 +98,20 @@ function bootstrapSource(
 export interface SimStoreInit {
   treeVersion: string;
   apiBase?: string;
-  /** Injected by tests and by the planner, which keeps one pool for its live estimates. */
+  /** Injected by tests. */
   pool?: SimPool;
   /**
    * The URL's own bootstrap, read once by the page that creates this store (SimView, from
    * `window.location.search`) and passed in rather than read from `window` here -- this
    * module stays DOM-free and unit-testable, per the header note above.
    *
-   * `code` is an unsaved planner build's own FS1 code -- Planner.svelte's "Sim this build"
-   * link before the build is saved (`/sim?code=…`, `encodeFS1` on the planner's live
-   * state). It decodes through the same `characterFromFs1` every source funnels through,
-   * adopted as a `'manual'` source: the same kind a hand-built
-   * planner's own live state (character.ts), because that is exactly what this is -- a
-   * build the player has not saved, not an addon export, a saved build or a logged fight.
+   * `code` is an FS1 code: a BiS set's "Open in simulator" (`/sim?code=…`, the raid build in
+   * the band's gear) or an addon export (`/sim?source=addon&code=…`). It decodes through the
+   * same `characterFromFs1` every source funnels through; a bare code is adopted as a
+   * `'manual'` source.
    *
-   * `source`/`ref` is the saved-build link (`/sim?source=build&ref=<id>`) and the same
-   * vocabulary a logged fight or an addon push already uses. `code` wins when both are
-   * present, though no link the site writes ever carries both.
+   * `source`/`ref` is a stored character or a logged fight. `code` wins when both are
+   * present.
    */
   code?: string;
   source?: SourceKind | '';
@@ -547,7 +541,6 @@ export function createSimStore(init: SimStoreInit) {
     },
 
     loadAddon: (code: string) => adopt(fromAddonExport(code, ctx)),
-    loadBuild: (id: string) => adopt(fromPlannerBuild(id, ctx)),
     loadFight: (ref: string) => adopt(fromLoggedFight(ref, ctx)),
     loadStored: (path: CharacterPath) => adopt(fromStoredCharacter(path, ctx)),
     /** A bare `?code=` load, the same `fromManualCode` conversion `init.code` above already

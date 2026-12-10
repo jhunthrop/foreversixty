@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  plannerCodeHref,
   simCodeHref,
   simCompareFightHref,
   simFightHref,
@@ -8,12 +7,6 @@ import {
 } from './handoff-links';
 
 describe('handoff-links', () => {
-  it('builds a planner link carrying the FS1 code, URL-encoded', () => {
-    expect(plannerCodeHref('FS1:1.60:warrior:human:0/0/0:')).toBe(
-      '/planner?code=FS1%3A1.60%3Awarrior%3Ahuman%3A0%2F0%2F0%3A',
-    );
-  });
-
   it('builds a simulator link carrying the FS1 code, URL-encoded', () => {
     expect(simCodeHref('FS1:1.60:warrior:human:0/0/0:')).toBe(
       '/sim?code=FS1%3A1.60%3Awarrior%3Ahuman%3A0%2F0%2F0%3A',

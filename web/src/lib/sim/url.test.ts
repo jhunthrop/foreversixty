@@ -39,28 +39,37 @@ describe('parseSimState', () => {
   });
 
   it('reads run=1 as start-on-load, and anything else as not', () => {
-    expect(parseSimState('?code=FS1%3Ax&run=1').run).toBe(true);
+    expect(parseSimState('?source=armory&ref=us%2Fnormal%2Fbow&run=1').run).toBe(true);
     expect(parseSimState('?run=true').run).toBe(false);
-    expect(simSearch(withSimState(defaultSimState(), { code: 'FS1:x', run: true }))).toBe(
-      '?code=FS1%3Ax&run=1',
+    expect(simSearch(withSimState(defaultSimState(), { source: 'fight', ref: 'r:1', run: true }))).toBe(
+      '?source=fight&ref=r%3A1&run=1',
     );
   });
 
   it('reads every parameter the page writes', () => {
     expect(
       parseSimState(
-        '?source=fight&ref=fixture2abcd%3A2&code=FS1%3A1.15.9.69722%3Awarrior%3Aorc%3A3%2F0%2F0%3A&mode=compare&fight=fixture2abcd%3A3',
+        '?source=fight&ref=fixture2abcd%3A2&mode=compare&fight=fixture2abcd%3A3',
       ),
     ).toEqual({
       source: 'fight',
       ref: 'fixture2abcd:2',
-      code: 'FS1:1.15.9.69722:warrior:orc:3/0/0:',
+      code: '',
       req: '',
       mode: 'compare',
       fight: 'fixture2abcd:3',
       run: false,
       keep: false,
     });
+  });
+
+  it('code and build sources are not parsed (raid first): only an addon export or a BiS set carries a code', () => {
+    const code = encodeURIComponent('FS1:1.15.9.69722:warrior:orc:3/0/0:');
+    expect(parseSimState(`?code=${code}&source=build`)).toEqual(defaultSimState());
+    expect(parseSimState(`?code=${code}&source=fight`).code).toBe('');
+    expect(parseSimState(`?code=${code}`).code).toBe('FS1:1.15.9.69722:warrior:orc:3/0/0:');
+    expect(parseSimState('?source=manual&ref=x').source).toBe('');
+    expect(parseSimState(`?source=addon&code=${code}`).code).toBe('FS1:1.15.9.69722:warrior:orc:3/0/0:');
   });
 
   it('drops a source or mode it does not recognise rather than trusting the URL', () => {
@@ -80,28 +89,28 @@ describe('parseSimState', () => {
     const code = `FS1:1.15.9.69722:warrior:orc:${'1'.repeat(40)}/0/0:${'head=12640,'.repeat(17).slice(0, -1)}`;
     expect(code.length).toBeGreaterThan(128);
     expect(code.length).toBeLessThan(MAX_CODE);
-    expect(parseSimState(`?code=${encodeURIComponent(code)}`).code).toBe(code);
-    expect(parseSimState(`?code=${'x'.repeat(MAX_CODE + 1000)}`).code).toHaveLength(0);
+    expect(parseSimState(`?source=addon&code=${encodeURIComponent(code)}`).code).toBe(code);
+    expect(parseSimState(`?source=addon&code=${'x'.repeat(MAX_CODE + 1000)}`).code).toHaveLength(0);
   });
 });
 
 describe('simSearch', () => {
   it('writes only what differs from the default, so a plain /sim stays clean', () => {
     expect(simSearch(defaultSimState())).toBe('');
-    expect(simSearch({ ...defaultSimState(), source: 'build', ref: 'bld1' })).toBe('?source=build&ref=bld1');
+    expect(simSearch({ ...defaultSimState(), source: 'fight', ref: 'r:1' })).toBe('?source=fight&ref=r%3A1');
   });
 
   it('writes a code the same way it writes a ref', () => {
-    expect(simSearch({ ...defaultSimState(), code: 'FS1:1.15.9.69722:warrior:orc:0/0/0:' })).toBe(
-      '?code=FS1%3A1.15.9.69722%3Awarrior%3Aorc%3A0%2F0%2F0%3A',
-    );
+    expect(
+      simSearch({ ...defaultSimState(), source: 'addon', code: 'FS1:1.15.9.69722:warrior:orc:0/0/0:' }),
+    ).toBe('?source=addon&code=FS1%3A1.15.9.69722%3Awarrior%3Aorc%3A0%2F0%2F0%3A');
   });
 
   it('round-trips every state it writes', () => {
     const state = {
       source: 'fight' as const,
       ref: 'fixture2abcd:2',
-      code: 'FS1:1.15.9.69722:warrior:orc:0/0/0:',
+      code: '',
       req: '',
       mode: 'compare' as const,
       fight: 'fixture2abcd:3',

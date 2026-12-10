@@ -48,7 +48,7 @@ async function loadWeights(page: Page): Promise<void> {
 
 // Residual regressions fix, Finding 1: BulkRunBar mounts SettingsBar with `spec=''` (no
 // character loaded) -- the only page among the four tools that renders the settings bar in
-// this state (/sim/gear, /sim/drops and /sim/talents do not). SettingsBar used to fall into
+// this state (/sim/gear and /sim/drops do not). SettingsBar used to fall into
 // its unsimulated-spec branch here too, and `specDisplayName('')` returns `''`, so the
 // rotation row read "No rotation yet —  is not simulated." -- a double space and a sentence
 // with no subject. There is nothing to claim about a rotation with no character on screen,

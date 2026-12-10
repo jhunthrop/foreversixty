@@ -26,12 +26,10 @@
     type ActionNames,
   } from '../../lib/sim/action-names';
   import { loadBuffNames, type BuffNames } from '../../lib/sim/buff-names';
-  import { plannerHrefForSpec } from '../../lib/sim/character';
   import { extraAttackLines } from '../../lib/sim/extra-attacks';
   import {
     aurasCardCopy,
     gearCardCopy,
-    rotationCardCopy,
     talentsCardCopy,
   } from '../../lib/sim/input-cards-copy';
   import { withoutAbsentPets } from '../../lib/sim/pet-rows';
@@ -142,7 +140,6 @@
   const notes = $derived(
     initialNotes !== undefined && (!namesSettled || !spellsLoaded) ? initialNotes : computedNotes,
   );
-  const plannerHref = $derived(plannerHrefForSpec(character, build));
   const table = $derived(
     abilityTable({
       actors: summary.damage_done,
@@ -206,7 +203,6 @@
   const talentsLazy = createLazyComponent(() => import('./SimTalentsSection.svelte'));
   const resourceLazy = createLazyComponent(() => import('./SimResourceSection.svelte'));
   const buffsLazy = createLazyComponent(() => import('./SimBuffsSection.svelte'));
-  const rotationLazy = createLazyComponent(() => import('./SimRotationSection.svelte'));
   const thisRunLazy = createLazyComponent(() => import('./SimThisRunSection.svelte'));
   const tooltipHostLazy = createLazyComponent(() => import('../BisTooltipHost.svelte'));
 
@@ -242,8 +238,8 @@
       benchmark={benchmarkFor(result, bisBenchmarks)}
     />
   </Section>
-  <!-- Your sims under the spread, so a reader compares the number before the inputs and the
-       rotation (ux-designer, round 5). -->
+  <!-- Your sims under the spread, so a reader compares the number before the inputs
+       (ux-designer, round 5). -->
   {@render railTail?.()}
   {#if drawnRest}
     <LazySection
@@ -254,16 +250,6 @@
       reserve={reserves.settings}
     >
       {#if thisRunLazy.current}<thisRunLazy.current {result} {simId} />{/if}
-    </LazySection>
-    <LazySection
-      id="rotation"
-      fold
-      title={rotationCardCopy.title}
-      lazy={rotationLazy}
-      ready={rotationLazy.current !== null}
-      reserve={reserves.rotation}
-    >
-      {#if rotationLazy.current}<rotationLazy.current {request} {result} {names} />{/if}
     </LazySection>
   {/if}
 {/snippet}
@@ -276,9 +262,6 @@
         <Notice
           text={note.text}
           tone="neutral"
-          action={note.action === 'planner'
-            ? { label: warningsCopy.openInPlanner, href: plannerHref }
-            : undefined}
           testid={`sim-note-${note.id}`}
         >
           {#snippet lead()}

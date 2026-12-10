@@ -4,16 +4,13 @@
 import { describe, expect, it } from 'vitest';
 import fullFixture from '../../fixtures/sim/result-full.json';
 import olderFixture from '../../fixtures/sim/result.json';
-import furyApl from '../../../../data/curated/apl/warrior-fury.json';
 import { indexTalents } from '../game/rules';
 import type { TalentFile } from '../game/types';
-import { rotationLinesOf } from '../../../scripts/rotation-apl.mjs';
 import type { ActionNames } from './action-names';
 import { auraCard } from './aura-card';
 import { damageSchools } from './buff-effect';
 import { enchantNames, gearSlots, setLines, statsBlock } from './gear-card';
 import { resourceCard } from './resource-card';
-import { rotationRows } from './rotation-card';
 import type { SimBuffRow } from './sim-buffs';
 import { talentsFit } from './talents-fit';
 import type { EnchantRow } from './enchants';
@@ -331,140 +328,5 @@ describe('talentsFit', () => {
     ['not digits', '5x0-3'],
   ])('refuses %s', (_why, talents) => {
     expect(talentsFit(talents, index)).toBe(false);
-  });
-});
-
-describe('rotationRows', () => {
-  const lines = {
-    sha: 'x',
-    prepull: [
-      { action: 'spell:2687', at_seconds: 2.5 },
-      { action: 'spell:11551', at_seconds: 1.5 },
-    ],
-    priority: [
-      { action: null, note: '' },
-      { action: 'spell:20662', note: 'First.' },
-      { action: 'spell:23894', note: 'Second.' },
-      { action: 'spell:23894', note: 'Again.' },
-      { action: 'spell:11585', note: 'Never.' },
-    ],
-  };
-  const rows = rotationRows(full, lines, { ...names, spell: { ...names.spell, '11585': 'Overpower' } });
-  const casts = (key: string) => full.summary.casts.find((row) => row.spell_name === key)!.succeeded;
-
-  it('counts casts per fight from the summary, once per spell', () => {
-    expect(rows.priority[1]).toMatchObject({
-      name: 'Execute',
-      casts: casts('spell:20662'),
-      dimmed: false,
-      note: 'First.',
-    });
-    expect(rows.priority[2]!.casts).toBe(casts('spell:23894'));
-    expect(rows.priority[3]!.casts).toBeNull();
-  });
-  it('dims a line never cast', () => {
-    expect(rows.priority[4]).toMatchObject({ dimmed: true, casts: 0 });
-  });
-  it('the cooldown pass lists only what no other line names, swings left out', () => {
-    expect(rows.priority[0]!.note).toContain('Mighty Rage Potion');
-    expect(rows.priority[0]!.note).not.toContain('Bloodthirst');
-    expect(rows.priority[0]!.note).not.toContain('Main hand');
-  });
-  it('a pre-pull row is Cast only when the sample has it before the pull', () => {
-    expect(rows.prepull[0]).toMatchObject({ name: 'Bloodrage', at: '-2.5 s', cast: true });
-    expect(rows.prepull[1]).toMatchObject({ name: 'Battle Shout', cast: false });
-  });
-  it('an older run with no sample says nothing about the pull', () => {
-    const { sample: _sample, ...noSample } = full;
-    expect(rotationRows(noSample as SimResult, lines, names).prepull[0]!.cast).toBeNull();
-  });
-  it('reads a curated APL: pass, sequence and leak guard', () => {
-    const parsed = rotationLinesOf({
-      rotation: {
-        prepullActions: [
-          { action: { castSpell: { spellId: { spellId: 1 } } }, doAtValue: { const: { val: '-1.5s' } } },
-          { action: { castSpell: { spellId: { spellId: 2 } } }, doAtValue: { const: { val: '-3s' } } },
-        ],
-        priorityList: [
-          { action: { autocastOtherCooldowns: {} } },
-          {
-            notes: 'Hit it.',
-            action: { strictSequence: { actions: [{ castSpell: { spellId: { spellId: 3 } } }] } },
-          },
-          { action: { castSpell: { spellId: { itemId: 4 } } } },
-          { action: { wait: {} } },
-        ],
-      },
-    } as Parameters<typeof rotationLinesOf>[0]);
-    expect(parsed.prepull.map((row) => row.action)).toEqual(['spell:2', 'spell:1']);
-    expect(parsed.priority).toEqual([
-      { action: null, note: '' },
-      { action: 'spell:3', note: 'Hit it.' },
-      { action: 'item:4', note: '' },
-    ]);
-  });
-
-  const leveled = {
-    rotation: {
-      priorityList: [
-        { action: { autocastOtherCooldowns: {} } },
-        { notes: 'From 40 it goes first.', action: { castSpell: { spellId: { spellId: 20662 } } } },
-      ],
-    },
-    level_notes: [
-      { from_level: 60, step: 1, notes: 'First.' },
-      { from_level: 50, step: 1, notes: 'Fifty.' },
-    ],
-  } as Parameters<typeof rotationLinesOf>[0];
-
-  it('carries level notes per step, lowest level first, and rejects a bad one', () => {
-    expect(rotationLinesOf(leveled).priority[1]).toEqual({
-      action: 'spell:20662',
-      note: 'From 40 it goes first.',
-      level_notes: [
-        { from_level: 50, note: 'Fifty.' },
-        { from_level: 60, note: 'First.' },
-      ],
-    });
-    const onPass = { ...leveled, level_notes: [{ from_level: 60, step: 0, notes: 'x' }] };
-    expect(() => rotationLinesOf(onPass as typeof leveled)).toThrow(/casts nothing/);
-    const outOfRange = { ...leveled, level_notes: [{ from_level: 60, step: 9, notes: 'x' }] };
-    expect(() => rotationLinesOf(outOfRange as typeof leveled)).toThrow(/level_notes\[0\]/);
-  });
-
-  it('prints the note for the run’s level, and the general note below every level note', () => {
-    const parsed = { ...rotationLinesOf(leveled), sha: null };
-    const at = (level: number) => {
-      const run: SimResult = {
-        ...full,
-        request: { ...full.request, character: { ...full.request.character, level } },
-      };
-      return rotationRows(run, parsed, names).priority[1]!.note;
-    };
-    expect(at(60)).toBe('First.');
-    expect(at(55)).toBe('Fifty.');
-    expect(at(40)).toBe('From 40 it goes first.');
-  });
-
-  it('the curated Fury notes at 60 carry no leveling clause and one Execute wording', () => {
-    const fury = rotationLinesOf(furyApl, 'warrior-fury');
-    const notes = rotationRows(full, { ...fury, sha: null }, names).priority.map((row) => row.note);
-    expect(full.request.character.level).toBe(60);
-    for (const note of notes) {
-      expect(note).not.toMatch(/\b[Ff]rom (36|40)\b|before level|\bat 59\b|below 20%|from 25% down/);
-      expect(note).not.toMatch(/the execute phase/);
-    }
-  });
-
-  it('an older run counts a spell with no cast row from its damage row, as the table does', () => {
-    // result.json: Execute dealt 6 hits and kept no cast row; Bloodthirst has neither.
-    const fury = { ...rotationLinesOf(furyApl, 'warrior-fury'), sha: null };
-    const rows = rotationRows(older, fury, names).priority;
-    expect(rows.find((row) => row.name === 'Execute')).toMatchObject({ casts: 6, dimmed: false });
-    expect(rows.find((row) => row.name === 'Bloodthirst')).toMatchObject({ casts: 0, dimmed: true });
-    // A newer run's second-hand hit (Whirlwind's 462891) is not a second press of Whirlwind.
-    const current = rotationRows(full, fury, { ...names, spell: { ...names.spell, '462891': 'Whirlwind' } });
-    const whirlwind = full.summary.casts.find((row) => row.spell_name === 'spell:1680')!.succeeded;
-    expect(current.priority.find((row) => row.name === 'Whirlwind')?.casts).toBe(Math.round(whirlwind));
   });
 });
