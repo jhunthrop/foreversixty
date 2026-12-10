@@ -43,7 +43,6 @@
     measure,
     spellIcon,
     dataBuild,
-    plannerHref,
     onChart,
     charted = '',
   }: {
@@ -57,8 +56,6 @@
     measure?: (actor: Actor) => Promise<ExactSplit>;
     spellIcon: SpellIconOf;
     dataBuild: string;
-    /** The worn set at the pull as a planner build; null when the class has no planner data. */
-    plannerHref?: string | null;
     /** Puts this ability's line on the chart under the table, or takes it off. */
     onChart?: (actor: Actor, ability: Ability) => void;
     /** `${guid}|${abilityKey(ability)}` of the ability on the chart; '' for none. */
@@ -289,7 +286,6 @@
   <Section
     title="Gear at the pull"
     meta={gearMeta || undefined}
-    action={plannerHref ? { label: 'Open in the planner', href: plannerHref } : undefined}
     testid="report-gear"
     panel
   >

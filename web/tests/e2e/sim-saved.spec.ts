@@ -67,8 +67,7 @@ function failure(message: string, status: number) {
 // for any other id) emits: a mount div carrying no `data-sim-id`, so the island falls back
 // to reading the id off `window.location.pathname` -- `sim-island.ts`'s own `simIdFor`.
 // `astro preview` has no Worker in front of it (that rewrite is Cloudflare-only), so a
-// non-prerendered `/sim/<id>` 404s unless the navigation itself is stubbed, the same reason
-// shared-build.spec.ts stubs `/b/k7x2qm4a` rather than navigating to it directly.
+// non-prerendered `/sim/<id>` 404s unless the navigation itself is stubbed.
 const SHELL_HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Saved sim</title>
 <link rel="stylesheet" href="/sim-island.css"></head>
@@ -113,7 +112,7 @@ test.describe('a saved sim from the prerendered fixture', () => {
     await expect(page.getByTestId('sim-settings-runs')).toContainText(
       fixtureResult.iterations_run.toLocaleString('en-US'),
     );
-    await expect(page.getByTestId('sim-saved-copy-for-game')).toBeVisible();
+    await expect(page.getByTestId('sim-saved-copy-for-game')).toHaveCount(0);
     await expect(page.getByTestId('sim-copy-json')).toBeVisible();
   });
 

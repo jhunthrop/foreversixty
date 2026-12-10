@@ -13,7 +13,7 @@ import { descriptorLines } from '../character-header/descriptor';
 import { isStaleAddonSync } from '../character-header/sync';
 import type { AnswerPlan } from '../character-header/answer-plan';
 import type { HeaderAction, HeaderAnswer } from '../character-header/types';
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import { landingCopy } from './landing-copy';
 
 export interface AnswerLink {

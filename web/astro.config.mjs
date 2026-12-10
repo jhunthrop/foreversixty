@@ -178,9 +178,8 @@ export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [
     svelte(),
-    // /b-unavailable is the 503 fallback src/worker.ts serves when the API cannot answer a
-    // /b/:id request, and /report-shell is the shell the Worker clones for every report id.
-    // Both are plumbing rather than destinations, so they stay out of the sitemap; the
+    // /report-shell is the shell the Worker clones for every report id. It is plumbing
+    // rather than a destination, so it stays out of the sitemap; the
     // report pages people actually link to are /reports/<id>, which cannot be enumerated
     // at build time. /reports, the signed-in "Your reports" list, has nothing to index either.
     // /app/auth is the phone apps' sign-in handoff, plumbing too.
@@ -189,7 +188,6 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !isNoindexPath(new URL(page).pathname) &&
-        !page.endsWith('/b-unavailable') &&
         !page.endsWith('/report-shell') &&
         !page.endsWith('/guild-shell') &&
         !page.endsWith('/design-sheet') &&

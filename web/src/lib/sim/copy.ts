@@ -611,7 +611,6 @@ export const simCopy = {
   /** SimTabs.astro's accessible name for the strip; source: lib/sim/tabs.ts. */
   simTabsLabel: 'Simulator pages',
   tabQuickSim: 'Quick Sim',
-  tabTalents: 'Talents',
   /** The strip's short label for `KIND_TITLES.weights` ("Stat weights"). */
   tabWeights: 'Weights',
   tabSpecs: 'Spec support',

@@ -16,12 +16,10 @@ import { openHome } from './home-page';
 import { openLogsState } from './logs-parity';
 import { openPagesState } from './pages-page';
 import { readParityConfig, waitForChromeHydrated } from './parity';
-import { openPlanner } from './planner-page';
 import { openRankingsState } from './rankings-parity';
 import { openReportState } from './report-parity';
 import { OBNOXIOUS, armoryPointer, signInWith, storePointer } from './selector';
 import { openSetupState } from './setup-page';
-import { SHARED_BUILD_ID, openSharedBuild } from './shared-build-page';
 import { openSimState, openToolState } from './sim-parity';
 import { openTiersState } from './tiers-parity';
 import { PANEL_URL, STATES, routeCoach, signInAs } from './coach-stubs';
@@ -61,7 +59,6 @@ export const FRAME_PAGES: readonly FramePage[] = [
   { id: 'sim', open: (page) => openSimState(page, 'landing-out') },
   { id: 'sim-result', open: (page) => openSimState(page, 'result') },
   { id: 'sim-gear', open: (page) => openToolState(page, 'gear') },
-  { id: 'planner', open: (page) => openPlanner(page, '/planner') },
   { id: 'rankings', open: (page) => openRankingsState(page, 'rankings') },
   { id: 'logs', open: (page) => openLogsState(page, 'logs') },
   { id: 'reports', open: (page) => openLogsState(page, 'reports') },
@@ -83,8 +80,6 @@ export const FRAME_PAGES: readonly FramePage[] = [
   { id: 'legal', open: plain('/privacy') },
   { id: 'about', open: plain('/about') },
   { id: '404', open: plain('/this-page-does-not-exist') },
-  { id: 'b', open: (page) => openSharedBuild(page, 'survival.html', SHARED_BUILD_ID) },
-  { id: 'b-unavailable', open: plain('/b-unavailable') },
 ];
 
 /** The coach's panel on the worked Onyxia pull, the owner with the full review. */

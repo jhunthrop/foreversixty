@@ -11,7 +11,7 @@
   import { reportNightCopy as copy } from '../../../lib/guild/report-night-copy';
   import { fetchItemTooltipModel } from '../../../lib/items/lookup';
   import type { ItemTooltipModel } from '../../../lib/items/tooltip';
-  import { classSlugFromName } from '../../../lib/report/tree-sizes';
+  import { classSlugFromName } from '../../../lib/report/format';
   import BisTooltipHost from '../../BisTooltipHost.svelte';
   import Section from '../../ui/Section.svelte';
   import ReportLootRow from './ReportLootRow.svelte';

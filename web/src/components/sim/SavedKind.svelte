@@ -16,8 +16,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import activeBuild from '../../data/active-build.json';
-  import { loadItems, loadTalents } from '../../lib/game/load';
-  import { indexTalents, type TalentIndex } from '../../lib/game/rules';
+  import { loadItems } from '../../lib/game/load';
   import type { Item } from '../../lib/game/types';
   import { createLazyComponent, type LazyLoadState } from '../../lib/report/lazy-component.svelte';
   import { fetchSpecs } from '../../lib/sim/api';
@@ -34,7 +33,6 @@
   import { savedDay } from '../../lib/sim/result-band';
   import type { AnswerModel } from '../../lib/sim/answer';
   import { confidenceBand, formatMargin } from '../../lib/sim/estimate';
-  import { gameCodeForSimResult } from '../../lib/sim/game-code';
   import { simPageCopy } from '../../lib/sim/page-copy';
   import { grouped } from '../../lib/format/number';
   import { specLabel } from '../../lib/sim/spec-label';
@@ -43,7 +41,6 @@
   import type { SimResult, SpecFidelity } from '../../lib/sim/types';
   import { isStale } from '../../lib/sim/version';
   import { yieldToMain } from '../../lib/yield';
-  import CopyForGame from '../CopyForGame.svelte';
   import Button from '../ui/Button.svelte';
   import CopyButton from '../ui/CopyButton.svelte';
   import Notice from '../ui/Notice.svelte';
@@ -188,29 +185,6 @@
     }
   })();
 
-  // Task L8.1, "Copy for the game": the code needs the class's tree layout to turn the stored
-  // talents string's digits into cells. Nothing else on this page reads it (the strip skips
-  // its own load because `plannerHref` is precomputed), so it is loaded here, once, through
-  // the same cached `loadTalents` the strip and the planner use -- a static build file, not
-  // an API call. A failed load leaves the button disabled rather than copying a build with
-  // no talents in it.
-  let talentIndex = $state<TalentIndex | null>(null);
-  void (async () => {
-    try {
-      talentIndex = indexTalents(await loadTalents(character.tree_version, character.class_slug));
-    } catch {
-      talentIndex = null;
-    }
-  })();
-
-  /**
-   * The build this page's result is about, as the FSB1 code the addon's build dialog reads:
-   * a bulk run's winning set, otherwise the stored request's own character
-   * (`gameCodeForSimResult`, game-code.ts). Item stats come from the item file loaded above;
-   * a slot with no record there is left out of the code.
-   */
-  const gameCode = $derived(gameCodeForSimResult(result, character.tree_version, talentIndex, items));
-
   // One load, for this component's one unchanging result -- not an `$effect`, the same
   // reason the item-file load above is not one. A failed fetch leaves the card without a
   // fidelity note, which is the honest rendering of "we do not know yet".
@@ -271,9 +245,7 @@
 
 {#snippet rail()}
   {#if drawnStage >= 2}
-    <DetailsCard {result}>
-      <CopyForGame code={gameCode} testid="sim-saved-copy-for-game" />
-    </DetailsCard>
+    <DetailsCard {result} />
     <LiveRotationCard spec={result.request.spec} {fidelity} />
   {/if}
 {/snippet}

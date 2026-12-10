@@ -1,5 +1,5 @@
 // web/src/sim-tools-island.ts
-// Entry point for dist/sim-tools-island.js, the bundle /sim/gear, /sim/talents, /sim/drops
+// Entry point for dist/sim-tools-island.js, the bundle /sim/gear, /sim/drops
 // and /sim/weights load.
 //
 // It is a separate build from sim-island for one measured reason: sim-island is budgeted at

@@ -63,7 +63,7 @@
   import { levelingLine, needsLine, standingSentence } from '../lib/guild/standing';
   import { RAID_LEVEL } from '../lib/guild/readiness-view';
   import type { WeekOneCharacter } from '../lib/guild/week-one';
-  import { classSlugFromName } from '../lib/report/tree-sizes';
+  import { classSlugFromName } from '../lib/report/format';
   import { createRefreshingRead } from '../lib/guild/refreshing-read';
   import { rosterProfileHref } from '../lib/guild/roster-profile';
   import {

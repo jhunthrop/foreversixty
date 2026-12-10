@@ -5,7 +5,6 @@ import type { experimental_AstroContainer as AstroContainer } from 'astro/contai
 import { createPageContainer } from '../test-support/page-container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Gear from './sim/gear.astro';
-import Talents from './sim/talents.astro';
 import Drops from './sim/drops.astro';
 import Weights from './sim/weights.astro';
 import { TOOL_SKELETONS } from '../lib/sim/bulk-skeleton';
@@ -28,7 +27,6 @@ const OG_HOOKS = [
 
 const PAGES = [
   { name: 'gear', component: Gear, path: '/sim/gear', heading: 'Top Gear' },
-  { name: 'talents', component: Talents, path: '/sim/talents', heading: 'Talent compare' },
   { name: 'drops', component: Drops, path: '/sim/drops', heading: 'Droptimizer' },
   { name: 'weights', component: Weights, path: '/sim/weights', heading: 'Stat weights' },
 ] as const;
@@ -81,7 +79,7 @@ describe('the weights shell only', () => {
 });
 
 describe('the gear shell only', () => {
-  // The other three sim-tools pages carry the plain, render-blocking `<link>` still --
+  // The other two sim-tools pages carry the plain, render-blocking `<link>` still --
   // gear is this sweep's one assigned page (night-web-perf, 2026-09-28). IslandStyle.astro
   // defers the same 55 KB stylesheet past first paint the way IslandScript.astro already
   // defers the bundle it styles.

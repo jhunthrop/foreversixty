@@ -8,7 +8,7 @@
   import { characterHrefs, characterPageCopy as copy } from '../../lib/character/page-view';
   import { rulesetLabel, type CharacterPath } from '../../lib/characters';
   import { specName } from '../../lib/guild/spec-name';
-  import { classSlugFromName } from '../../lib/report/tree-sizes';
+  import { classSlugFromName } from '../../lib/report/format';
   import type { ClassSlug } from '../../lib/ui/primitives';
   import { REGION } from '../../lib/ui/regions';
   import Button from '../ui/Button.svelte';

@@ -12,7 +12,7 @@
   import { awardTooltipModel } from '../../lib/guild/loot-icon';
   import { fetchItemTooltipModel } from '../../lib/items/lookup';
   import type { ItemTooltipModel } from '../../lib/items/tooltip';
-  import { classSlugFromName } from '../../lib/report/tree-sizes';
+  import { classSlugFromName } from '../../lib/report/format';
   import activeBuild from '../../data/active-build.json';
   import ItemHover from '../ItemHover.svelte';
   import ItemIcon from '../ui/ItemIcon.svelte';

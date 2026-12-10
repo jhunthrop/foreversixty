@@ -4,14 +4,13 @@
 //   <link rel="stylesheet" href="https://foreversixty.gg/report-island.css">
 //   <script type="module" src="https://foreversixty.gg/report-island.js"></script>
 //
-// The two stylesheet imports are load-bearing for the same reason they are in
-// src/planner-island.ts: report-island.css is the only stylesheet the shell links, so it
+// The two stylesheet imports are load-bearing: report-island.css is the only stylesheet the shell links, so it
 // has to carry the tokens, the base rules and the self-hosted faces or the page renders in
 // Georgia and Arial.
 //
 // data-report is an optional bootstrap of GET /v1/reports/{id}'s payload. The prerendered
 // fixture page inlines it so the page renders from static files alone -- which is what
-// Lighthouse measures -- exactly as the API inlines data-build on /b/:id. Worker-served
+// Lighthouse measures. Worker-served
 // shells carry only the id and the island fetches the rest, so the shell stays small
 // enough to be worth caching.
 import { mount } from 'svelte';

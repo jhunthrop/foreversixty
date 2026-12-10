@@ -85,7 +85,6 @@ function simParagraph(): Part[] {
     ...listParts([
       link('Top Gear', '/sim/gear'),
       link('stat weights', '/sim/weights'),
-      link('Talent compare', '/sim/talents'),
       link('the Droptimizer', '/sim/drops'),
     ]),
     text('. The same engine orders every spec on the '),

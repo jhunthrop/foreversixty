@@ -41,7 +41,6 @@ const shell = (label: string, rows: number): string =>
 
 export const TOOL_SKELETONS: Record<SimTool, string> = {
   gear: shell('Loading Top Gear.', 8),
-  talents: shell('Loading talent compare.', 3),
   drops: shell('Loading the Droptimizer.', 6),
   weights: shell('Loading stat weights.', 6),
 };

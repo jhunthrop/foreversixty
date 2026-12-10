@@ -1,24 +1,24 @@
 // web/src/lib/home/upgrades-loader.ts
-// The browser-side half of the "Best in slot"/"Talents"/"Your upgrades" comparison: finds a
+// The browser-side half of the "Best in slot"/"Your upgrades" comparison: finds a level 60
 // character's spec key, fetches its BiS file and item table (both already-published, already
-// runtime-fetchable assets -- `lib/bis/hover.ts`'s own `fetchBisFile` for the planner's hover
-// popover, `lib/game/load.ts`'s `loadItems` for the planner island itself), and resolves
-// the one band entry that applies to this character's level and faction. `lib/home/
-// upgrades.ts` and `lib/home/talent-delta.ts` stay pure and synchronous; every network/async
+// runtime-fetchable assets -- `lib/bis/hover.ts`'s own `fetchBisFile` and `lib/game/load.ts`'s
+// `loadItems`), and resolves the level 60 entry for this character's faction. Below 60 there
+// is no comparison at all (raid first, ruling 6). `lib/home/upgrades.ts` stays pure and
+// synchronous; every network/async
 // concern lives here instead, once, so `HomeHeroCards.svelte` and `HomeUpgradesPanel.svelte`
 // share the identical fetch-and-cache path rather than each growing its own.
 import activeBuild from '../../data/active-build.json';
 import type { MeCharacter } from '../account/api';
-import { bandEntryFor, bandForLevel, fetchBisFile } from '../bis/hover';
+import { bandEntryFor, fetchBisFile } from '../bis/hover';
+import { MAX_LEVEL } from '../bis/band-levels';
 import { withRuleSpec } from '../character-spec';
 import type { BisBand, BisFile } from '../bis/types';
 import { query } from '../data/query';
 import { loadItems } from '../game/load';
 import type { Item } from '../game/types';
 import { upgradesFor, type UpgradesResult } from './upgrades';
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import { SPECS } from '../sim/specs';
-import { levelingSpecKey } from '../leveling/leveling-plan';
 
 /** `character.class` ("Hunter") + `character.spec` ("Marksmanship") -> the canonical spec
  *  key (`"hunter-marksmanship"`) `SPECS`/BiS files key by. `undefined` when either half is
@@ -29,18 +29,6 @@ export function specKeyForCharacter(raw: Pick<MeCharacter, 'class' | 'spec' | 'b
   if (character.class === undefined || character.spec === undefined) return undefined;
   const classSlug = classSlugFromName(character.class);
   return SPECS.find((row) => row.class_slug === classSlug && row.name === character.spec)?.spec;
-}
-
-/** The spec the home page reads a character as: its own (`specKeyForCharacter`), else its class's
- *  leveling spec, so a character with no spec yet is never asked to pick one
- *  (design/specs/2026-11-04-low-level-home.md rule 1). */
-export function homeSpecKeyFor(raw: Pick<MeCharacter, 'class' | 'spec' | 'build'>): string | undefined {
-  return specKeyForCharacter(raw) ?? levelingSpecKey(raw);
-}
-
-/** True when the home page is reading the character as its class's leveling spec. */
-export function readsAsLevelingSpec(raw: Pick<MeCharacter, 'class' | 'spec' | 'build'>): boolean {
-  return specKeyForCharacter(raw) === undefined && levelingSpecKey(raw) !== undefined;
 }
 
 /** One item-file fetch per class slug for the life of the page -- every character of the
@@ -73,7 +61,7 @@ export interface BisContext {
  * Everything a character's own band comparison needs, fetched once and shared by every
  * card/panel that reads it. `null` when any one fact it depends on is missing or this
  * build/spec has nothing published yet -- every honest reason this comparison cannot run:
- * no spec (`specKeyForCharacter`), no level or faction to pick a band with, no BiS file
+ * no spec (`specKeyForCharacter`), a level under 60, no faction, no BiS file
  * published for the spec, or no band entry for this exact level/faction pair in that file.
  * Callers read `null` as "show the not-available state," never retry it into a guess.
  */
@@ -81,12 +69,12 @@ export async function loadBisContextFor(
   character: Pick<MeCharacter, 'class' | 'spec' | 'level' | 'faction' | 'build'>,
   fetchFile: (build: string, spec: string) => Promise<BisFile | null> = fetchBisFile,
 ): Promise<BisContext | null> {
-  const specKey = homeSpecKeyFor(character);
-  if (specKey === undefined || character.level === undefined || character.faction === undefined) return null;
+  const specKey = specKeyForCharacter(character);
+  if (specKey === undefined || character.level !== MAX_LEVEL || character.faction === undefined) return null;
   const classSlug = classSlugFromName(character.class ?? '');
   const [bisFile, items] = await Promise.all([fetchFile(activeBuild.build, specKey), itemsFor(classSlug)]);
   if (bisFile === null) return null;
-  const band = bandEntryFor(bisFile, bandForLevel(character.level), character.faction);
+  const band = bandEntryFor(bisFile, MAX_LEVEL, character.faction);
   if (band === undefined) return null;
   return { specKey, bisFile, band, items };
 }

@@ -1,13 +1,12 @@
 // The rarity colours are the WoW standard, and three of the six were never chosen to be
 // read as small text on a dark panel. This holds every rarity token that reaches text
-// through levelColorClass() or rarityClassFor() to WCAG AA for normal text (4.5:1) against
+// through rarityClassFor() to WCAG AA for normal text (4.5:1) against
 // --color-raised, the panel those labels sit on. The ratios are computed here and the hexes
 // are read from tokens.css, so the test cannot drift from the tokens it guards.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { levelColorClass } from '../lib/levels';
 import { rarityClassFor } from '../lib/game/items';
 
 const TOKENS_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'tokens.css');
@@ -47,13 +46,12 @@ function contrastRatio(foreground: string, background: string): number {
 }
 
 /**
- * The rarity classes the app actually puts on text, taken from the two functions that emit
- * them rather than from a list here, so a new call site or a remapped quality is covered.
+ * The rarity classes the app actually puts on text, taken from the function that emits
+ * it rather than from a list here, so a remapped quality is covered.
  */
 function rarityTextClasses(): string[] {
   const qualities = [0, 1, 2, 3, 4, 5].map((quality) => rarityClassFor(quality));
-  const brackets = [10, 30, 60].map((min) => levelColorClass(min));
-  return [...new Set([...qualities, ...brackets])].filter((name) => name.startsWith('text-rarity-'));
+  return [...new Set(qualities)].filter((name) => name.startsWith('text-rarity-'));
 }
 
 describe('contrastRatio', () => {

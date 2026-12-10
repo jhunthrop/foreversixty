@@ -6,11 +6,9 @@
 // SubstitutionChips.test.ts uses for a component whose whole surface is a few props.
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
-import { decodeFS1 } from '../../../lib/fs1/fs1';
 import type { Item } from '../../../lib/game/types';
 import type { BulkResult, Combo } from '../../../lib/sim/bulk-types';
 import { bulkCopy } from '../../../lib/sim/copy';
-import { handoffCopy } from '../../../lib/sim/handoff-copy';
 import DropResults from './DropResults.svelte';
 
 function comboFor(
@@ -35,11 +33,7 @@ function comboFor(
   };
 }
 
-/**
- * Task 7: every "Every upgrade" row now carries a Plan it link, built from
- * `result.request.character` -- so the fixture result needs a real (if minimal) character
- * on it, where before it needed none.
- */
+/** A result with a real (if minimal) character on its request, as the engine returns it. */
 function resultWith(...combos: Combo[]): BulkResult {
   return {
     request: {
@@ -80,16 +74,9 @@ describe('DropResults', () => {
     expect(body).toContain('Dungeon Blackrock spire 175245');
   });
 
-  it('renders a Plan it link on every upgrade row, targeting the planner with that row’s own item', () => {
+  it('links no upgrade row to the planner (raid first)', () => {
     const body = renderDrops(resultWith(comboFor('drop:raid:molten-core:11502', 'Ragnaros')));
-    expect(body).toContain('/planner?code=');
-    expect(body).toContain(handoffCopy.planIt);
-    const href = /href="(\/planner\?code=[^"]+)"/.exec(body)?.[1];
-    expect(href).toBeDefined();
-    const code = decodeURIComponent(href!.replace('/planner?code=', ''));
-    const decoded = decodeFS1(code);
-    if (!decoded.ok) throw new Error(decoded.message);
-    expect(decoded.build.gearSlots.find((slot) => slot.slot === 'head')?.itemId).toBe(16963);
+    expect(body).not.toContain('/planner');
   });
 
   // Moved from the sim-drops e2e spec, which reached these rows through the server run the web

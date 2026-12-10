@@ -12,7 +12,7 @@ import { selectedCharacter } from '../account/hero-character';
 import type { CurrentCharacter } from '../current-character';
 import { withRuleSpec } from '../character-spec';
 import { descriptorLines } from '../character-header/descriptor';
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import { guidesCopy } from '../guides/copy';
 import { MAX_LEVEL } from '../bis/band-levels';
 import { bandForLevel } from './character-bus';

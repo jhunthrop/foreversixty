@@ -196,7 +196,6 @@
   // own analysis exact.
   const views = {
     gear: () => import('./TopGear.svelte'),
-    talents: () => import('./TopGear.svelte'),
     drops: () => import('./Droptimizer.svelte'),
     weights: () => import('./StatWeights.svelte'),
   } as const;

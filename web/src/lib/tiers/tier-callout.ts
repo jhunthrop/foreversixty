@@ -3,7 +3,7 @@
 // the list. The page embeds one ready-made view per spec and faction, and a small script picks
 // the one that matches the visitor's selected character, so the text is written once, here, and
 // tested. The apps' tiers file reads the same views (lib/app-data/tiers-file.ts).
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import type { BisRole, Faction } from '../bis/types';
 import { bisBandPath } from '../bis/band-path';
 import { MAX_BAND, MIN_BAND } from '../bis/band-levels';

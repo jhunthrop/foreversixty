@@ -24,7 +24,7 @@ import { DataLoadError, loadReference, loadTalents } from '../game/load';
 import type { BuildRecord, TalentFile } from '../game/types';
 import { fetchReportMeta, fetchSummary } from '../report/load';
 import { gearFromCombatant, treeRanksFromTalents } from '../report/combatant-gear';
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import type { RosterRow } from '../report/types';
 import { fetchMeOnce, requestEnvelope } from '../account/api';
 import { nameFromSlug, type CharacterPath } from '../characters';

@@ -22,11 +22,10 @@ export interface WeightsEntry {
 export type WeightsFile = readonly WeightsEntry[];
 
 /**
- * The planner's own stat keys to contract 10.8's, for the ones that differ.
+ * The site's gear stat keys to contract 10.8's, for the ones that differ.
  * `data/pipeline/normalize/gear.py` writes `healing` and `fire_res`; the engine's `Stat`
  * enum -- which is what `Data.lua`'s weights are keyed by and what the addon scores
- * against -- spells them out. One table, imported by `build-code.ts` too: two copies of
- * it is two things to keep right.
+ * against -- spells them out.
  */
 export const CONTRACT_STAT_NAMES: Readonly<Record<string, string>> = {
   healing: 'healing_power',

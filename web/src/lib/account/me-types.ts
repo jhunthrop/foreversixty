@@ -101,7 +101,7 @@ export interface MeCharacter {
     gear?: Record<string, number>;
     /** Three per-tree rank strings in tree order (`"503200000"`, one digit per talent
      *  cell, the identical convention a leveling-BiS band's own `talents` string uses per
-     *  segment -- `lib/home/talent-delta.ts` compares the two directly) and the point sum
+     *  segment) and the point sum
      *  per tree. */
     talents?: { trees: string[]; points: number[] };
     /** The character's level at the moment this build was captured -- distinct from the

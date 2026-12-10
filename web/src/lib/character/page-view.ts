@@ -16,12 +16,12 @@ import type { CharacterPath } from '../characters';
 import { rulesetLabel } from '../characters';
 import { isTie } from '../bis/doll-view';
 import type { PaperdollSlot } from '../gear/paperdoll';
-import { homeHrefs } from '../home/home-view';
 import { parseText, percentileToken } from '../report/format';
 import { executionLabel } from '../sim/execution';
 import { signedFigure } from '../ui/primitives';
 import type { BuildSeen, CharacterFight, CharacterPage } from '../rankings/api';
-import { pointsEarnedAt } from '../leveling/leveling-plan';
+import { BASE_LEVEL } from '../game/types';
+import { MAX_LEVEL } from '../bis/band-levels';
 import { utcDayMonth } from '../dates';
 import { grouped } from '../format/number';
 
@@ -113,7 +113,7 @@ export interface HeadFact {
   href?: string;
 }
 
-/** C3: level and race, spec and class, the talent split (to the planner), the guild, the realm,
+/** C3: level and race, spec and class, the talent split, the guild, the realm,
  *  the ruleset and region; the owner's sync line is added by the caller. Unknown pieces are left out. */
 export function headFacts(
   page: CharacterPage,
@@ -131,16 +131,21 @@ export function headFacts(
         key: 'spec',
         text: specStyleLine(specClassLabel(page.character.class, pageSpec(page, own)), styleLabel),
       });
-      if (piece.split !== undefined) facts.push({ key: 'split', text: piece.split, href: plannerHref(own) });
+      if (piece.split !== undefined) facts.push({ key: 'split', text: piece.split });
     } else facts.push({ key: piece.key, text: piece.text, href: piece.href });
   }
   facts.push({ key: 'chip', text: characterHeaderCopy.chip(path.ruleset, path.region) });
   return facts;
 }
 
-/** The planner: the owner's own character, else the planner's landing. */
-export function plannerHref(own: MeCharacter | null): string {
-  return own === null ? '/planner' : homeHrefs.planner(own.key);
+/** The Forever Score and the upgrades are for level 60 characters only (raid first, ruling 6). */
+export function showScore(level: number | null | undefined): boolean {
+  return level === MAX_LEVEL;
+}
+
+/** The talent points a character has earned by `level`: one a level from 10. */
+export function pointsEarnedAt(level: number): number {
+  return Math.max(0, level - BASE_LEVEL);
 }
 
 /** C2: the priced gains summed (ties and unpriced slots add nothing, never a fabricated figure). */
@@ -174,7 +179,8 @@ export interface WaitingFact {
   /** The words before the fact that a phone drops ("Upgrade: "). */
   lead?: string;
   text: string;
-  href: string | null;
+  /** Where to act on it; the talents fact has nowhere to go. */
+  href?: string | null;
   /** The upgrade's item, drawn as its icon in its quality ring. */
   item?: { icon: string | null; quality: number };
 }
@@ -187,7 +193,7 @@ export function bossOf(source: string): string {
 }
 
 /** C11: what waits on the owner, as plain facts (owner 2026-11-09: no "Next:" nudge): unspent
- *  talent points, then the top upgrade. Empty with neither. */
+ *  talent points, then the top upgrade, which only a level 60 character is offered. Empty with neither. */
 export function characterWaiting(input: {
   own: MeCharacter;
   top: { name: string; source: string; icon: string | null; quality: number } | null;
@@ -206,12 +212,11 @@ export function characterWaiting(input: {
           {
             key: 'talents',
             text: `${toSpend} talent ${toSpend === 1 ? 'point' : 'points'} unspent`,
-            href: homeHrefs.planner(own.key),
           },
         ]
       : [];
   const upgrade: WaitingFact[] =
-    top === null
+    top === null || !showScore(level)
       ? []
       : [
           {

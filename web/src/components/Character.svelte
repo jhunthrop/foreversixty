@@ -9,7 +9,7 @@
   import activeBuild from '../data/active-build.json';
   import { fetchMeOnce, type Me, type MeCharacter } from '../lib/account/api';
   import { slotsHaveGear } from '../lib/addon-export';
-  import { bandForLevel } from '../lib/bis/hover';
+  import { MAX_BAND } from '../lib/bis/band-levels';
   import { scoreUnitWord, slotScoreUnitFor } from '../lib/bis/tank-view';
   import { pickCells, wornCells } from '../lib/character/doll';
   import { gearForBand, loadGearContext, type GearContext } from '../lib/character/gear-context';
@@ -24,7 +24,7 @@
     characterPageCopy as copy,
     headFacts,
     pageSpec,
-    plannerHref,
+    showScore,
     topUpgrade,
     upgradeTotal,
     type FightRowView,
@@ -45,7 +45,7 @@
   import { fetchItemTooltipModel } from '../lib/items/lookup';
   import { factionOfRace } from '../lib/race-faction';
   import { encounterSlug, fetchCharacter, RankingsError, type CharacterPage } from '../lib/rankings/api';
-  import { classSlugFromName } from '../lib/report/tree-sizes';
+  import { classSlugFromName } from '../lib/report/format';
   import { foreverOf, hasScore, ownCharacter } from '../lib/score/score';
   import { signedFigure, LINK, PLATE_SURFACE, type ClassSlug } from '../lib/ui/primitives';
   import { REGION } from '../lib/ui/regions';
@@ -207,15 +207,17 @@
       context = { table: null, band: null };
       return;
     }
-    const input = { build, classSlug, gearSpec: page.gear_spec ?? null, level, faction, style };
+    const input = { build, classSlug, gearSpec: page.gear_spec ?? null, faction, style };
     void loadGearContext(input).then((loaded) => {
       if (data === page) context = loaded;
     });
   });
   const table = $derived(context?.table ?? null);
   const band = $derived(context?.band ?? null);
+  /** Below 60 the page shows gear and the raid list, never a score or an upgrade (ruling 6). */
+  const scoring = $derived(showScore(level));
   const pricer = $derived(
-    table !== null && band !== null ? bandPricer(band, (id) => table.get(id)?.item) : UNPRICED,
+    table !== null && band !== null && scoring ? bandPricer(band, (id) => table.get(id)?.item) : UNPRICED,
   );
   /** The API measures against the default style's band; a style's own band is read here. */
   const gear = $derived(
@@ -257,7 +259,6 @@
     });
   });
   const notReadLine = $derived(own !== null && context !== undefined && unread);
-  const bandLevel = $derived(level === null ? null : bandForLevel(level));
   /** Nothing to show a viewer who does not hold the character: the not-found page (C10). */
   const bare = $derived(
     data !== null &&
@@ -422,7 +423,7 @@
       {/if}
     {/snippet}
     {#snippet rail()}
-      {#if data.score_hidden !== true}
+      {#if data.score_hidden !== true && scoring}
         <Ordered order={2}
           ><CharacterScore
             path={resolved}
@@ -442,7 +443,7 @@
         <Ordered order={6}
           ><Section title={copy.builds} panel testid="character-builds">
             {#each buildRows(data.character.class, data.builds_seen) as row (row.key)}
-              <Row title={row.split} sub={row.sub} href={plannerHref(own)} density="slim" open />
+              <Row title={row.split} sub={row.sub} density="slim" open />
             {/each}
           </Section></Ordered
         >
@@ -462,7 +463,7 @@
     {#if gear.length > 0}
       <Ordered order={1} span
         ><CharacterGear
-          sectionTitle={unread ? notReadCopy.bestInSlot(bandLevel) : copy.gear}
+          sectionTitle={unread ? notReadCopy.bestInSlot(MAX_BAND) : copy.gear}
           title={specClassLabel(data.character.class, pageSpec(data, own))}
           meta={level === null ? undefined : copy.levelMeta(level)}
           avatar={data.character.avatar_url ?? own?.avatar_url ?? null}
@@ -471,7 +472,7 @@
           {gear}
           {band}
           {table}
-          upgrades={unread ? [] : upgradeRows(slots, classSlug ?? '')}
+          upgrades={unread || !scoring ? [] : upgradeRows(slots, classSlug ?? '')}
           {unit}
           {build}
           bisHref={specBis}

@@ -111,7 +111,7 @@ export interface SimStoreInit {
    * `code` is an unsaved planner build's own FS1 code -- Planner.svelte's "Sim this build"
    * link before the build is saved (`/sim?code=…`, `encodeFS1` on the planner's live
    * state). It decodes through the same `characterFromFs1` every source funnels through,
-   * adopted as a `'manual'` source: the same kind `characterFromPlanner` gives the
+   * adopted as a `'manual'` source: the same kind a hand-built
    * planner's own live state (character.ts), because that is exactly what this is -- a
    * build the player has not saved, not an addon export, a saved build or a logged fight.
    *

@@ -6,12 +6,11 @@ import { SIM_TABS, SIM_TAB_ATTR, syncTabHrefs, tabHref, tabStateFor } from './ta
 import { defaultSimState, MAX_CODE } from './url';
 
 describe('SIM_TABS', () => {
-  it('carries exactly the six entries task-1-brief.md names, in its order', () => {
+  it('carries the five tool tabs, with no talent compare tab', () => {
     expect(SIM_TABS).toEqual([
       { id: 'quick-sim', label: 'Quick Sim', href: '/sim', supportsCode: true },
       { id: 'gear', label: 'Top Gear', href: '/sim/gear', supportsCode: true },
       { id: 'drops', label: 'Droptimizer', href: '/sim/drops', supportsCode: true },
-      { id: 'talents', label: 'Talents', href: '/sim/talents', supportsCode: true },
       { id: 'weights', label: 'Weights', href: '/sim/weights', supportsCode: true },
       { id: 'specs', label: 'Spec support', href: '/sim/specs', supportsCode: true },
     ]);

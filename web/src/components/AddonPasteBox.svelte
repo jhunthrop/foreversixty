@@ -1,16 +1,16 @@
 <!-- web/src/components/AddonPasteBox.svelte -->
 <!-- /setup's paste box (setup spec 2026-11-07 section 4, rail "Try an export"): prove a pasted
-     export decodes with the same decoder the planner uses (planner/fs1.ts, read-only import) and
-     hand back the two places it goes next. Never builds a talent draft: it only proves the string
+     export decodes with the site's FS1 decoder (lib/fs1/fs1.ts, read-only import) and hand back
+     where it goes next. Never builds a talent draft: it only proves the string
      is readable and links on with the raw code. Drawn in the flat system: a FormRow with the mono
      export Field and a secondary Load, the decoder's own refusal under it (role="alert"), then the
-     two links and the save block (AddonPasteSave) once an export loads. -->
+     sim link and the save block (AddonPasteSave) once an export loads. -->
 <script lang="ts">
   import { addonCopy } from '../lib/addon/copy';
   import { ADDON_PASTE_STATUS_MIN_H } from '../lib/addon/paste-layout';
   import { decodeFS1, type FS1Build } from '../lib/fs1/fs1';
   import { recordPastedExport } from '../lib/character-selector/paste';
-  import { plannerCodeHref, simExportHref } from '../lib/handoff-links';
+  import { simExportHref } from '../lib/handoff-links';
   import { LINK } from '../lib/ui/primitives';
   import AddonPasteSave from './AddonPasteSave.svelte';
   import Button from './ui/Button.svelte';
@@ -72,11 +72,6 @@
   {#if loaded !== null}
     <div class="reveal flex flex-col gap-3">
       <div class="flex flex-wrap gap-x-4 gap-y-1">
-        <a
-          class="{LINK} inline-flex min-h-11 items-center md:min-h-0"
-          href={plannerCodeHref(loaded)}
-          data-testid="addon-paste-planner">{addonCopy.pasteOpenPlanner} ›</a
-        >
         <a
           class="{LINK} inline-flex min-h-11 items-center md:min-h-0"
           href={simExportHref(loaded)}

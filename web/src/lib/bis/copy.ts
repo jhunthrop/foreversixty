@@ -1,6 +1,6 @@
 // web/src/lib/bis/copy.ts
 // Every string the /bis pages show, in one module (the site's own pattern -- see
-// lib/planner/copy.ts and lib/sim/copy.ts). `craftedSourceLabel`/`pvpSourceLabel` (and
+// lib/sim/copy.ts). `craftedSourceLabel`/`pvpSourceLabel` (and
 // `pvpRankTitle`, re-exported below for existing importers) live in
 // `lib/items/source-labels.ts`, not here, and are only re-attached to this object -- see
 // that file's own header for why (the item tooltip needs those two functions but must
@@ -14,7 +14,6 @@ import {
   worldDropLevelsLabel,
 } from '../items/source-labels';
 import { utcDayMonth } from '../dates';
-import { bandRangeLabel } from '../planner/band-title';
 import type { RateUnit } from './types';
 import { upperFirst } from '../text';
 
@@ -371,7 +370,7 @@ export const bisCopy = {
    *  design system's own explicit rule, never `"60 to 60"` (spec §4.A). Every band in this
    *  contract is a ten-level bracket (`bands` are `[20, 30, 40, 50, 60]`, one entry per
    *  lower bound) except the last, which has no bracket to show. */
-  bandRangeLabel,
+  bandRangeLabel: (band: number): string => (band === 60 ? '60' : `${band} to ${band + 9}`),
   /** The header's one summary sentence (spec §4.A) -- `bandHigh` is `undefined` only for
    *  the plain-60 band, which drops the whole "from X to Y" clause rather than say "at 60
    *  to 60" or invent a range the contract does not have. */

@@ -24,7 +24,7 @@
     type DropRow,
   } from '../../lib/guild/loot-council-view';
   import { LOOT_LOAD_ERROR } from '../../lib/guild/loot-view';
-  import { classSlugFromName } from '../../lib/report/tree-sizes';
+  import { classSlugFromName } from '../../lib/report/format';
   import BisTooltipHost from '../BisTooltipHost.svelte';
   import LoadError from '../ui/LoadError.svelte';
   import ControlBar from '../ui/ControlBar.svelte';

@@ -26,11 +26,11 @@ export const homePanelCopy = {
 } as const;
 
 /**
- * Home rebuild spec §3.B.2's next-action cards (Talents / Simulator -- Best in slot is the
+ * Home rebuild spec §3.B.2's next-action cards (Simulator -- Best in slot is the
  * shared header's answer and action now) and §3.B.3's "Your upgrades" panel, now that
  * `MeCharacter.build.gear`/`.talents` exist (the API lane's own extension to the contract,
  * landed alongside this lane) and
- * `lib/home/upgrades.ts`/`talent-delta.ts` compute the real comparison. Three states remain
+ * `lib/home/upgrades.ts` computes the real comparison. Three states remain
  * genuinely unavailable, each named by its own real reason rather than a generic spinner
  * (tenet 8, never a fabricated figure):
  *
@@ -50,15 +50,6 @@ export const homeHeroCardsCopy = {
    *  spec/band pair yet -- distinct from `bestInSlotNotAvailable` (that names a gap in THIS
    *  character's own data; this one names a gap in the site's own published data). */
   bestInSlotNoListYet: 'No best in slot list published yet for this spec and level range.',
-  talentsLabel: 'Talents',
-  talentsAction: 'Open the planner',
-  talentsNoListYet: 'No talent build published yet for this spec and level range.',
-  talentsOptimizedFigure: 'Optimized',
-  talentsUnoptimizedFigure: 'Unoptimized',
-  /** Fix round 1 item A.3: names whose points the denominator counts (the band's own build),
-   *  not just a bare number next to an unrelated band label. */
-  talentsLine: (pointsDiffer: number, bandTalentPoints: number, bandLabel: string): string =>
-    `${pointsDiffer} of the ${bandTalentPoints} points in the ${bandLabel} build differ · compare in the planner`,
   simulatorLabel: 'Simulator',
   simulatorAction: 'Open the simulator',
   /** The visitor's own latest saved sim, the unit on the figure: "26 DPS now". Shown only
@@ -79,37 +70,6 @@ export const homeHeroCardsCopy = {
  * no-list sentences (the identical real gaps), so only the table's own rows/footer need
  * their own strings here.
  */
-/**
- * A level 1 to 19 character's home (design/specs/2026-11-04-low-level-home.md): the class's
- * leveling spec from its guide, the next talent point, and when gear lists and sim numbers start.
- * Nobody is asked to pick a spec.
- */
-export const levelingHomeCopy = {
-  headerFirstPoint: (level: number): string => `First talent point at level ${level}.`,
-  headerLevelTalent: (level: number, talent: string): string => `Level ${level} talent: ${talent}.`,
-  headerPointsToSpend: (count: number, talent: string): string =>
-    `${count} talent point${count === 1 ? '' : 's'} to spend. Start with ${talent}.`,
-  firstPick: (talent: string): string => `First pick: ${talent}`,
-  talentsAtLevel: 'Your guide build for this level is in the planner.',
-  headerNextPoint: (level: number): string => `Next talent point at level ${level}.`,
-  headerNoPlan: 'Open the leveling guide for your talent order.',
-  /** The header's one button below 20: the leveling guide. */
-  levelAs: (specName: string): string => `Level as ${specName} →`,
-  /** A 20+ character with no spec yet is compared as its class's leveling spec, and told so. */
-  comparedAs: (specName: string): string => `Compared as ${specName}`,
-  levelingAs: (specName: string): string => `Leveling as ${specName}`,
-  otherSpecs: 'Other specs',
-  toSpend: (count: number): string => `${count} to spend now`,
-  nextPointAt: (level: number): string => `Next point at level ${level}.`,
-  orderDone: 'Every leveling point is in. Gear lists start at 20.',
-  talentOrder: 'Open the talent order',
-  talentOrderFailed: 'Talent order did not load.',
-  simLocked: (level: number): string => `Sim numbers start at level ${level}.`,
-  gearLocked: (level: number): string => `Gear lists start at level ${level}.`,
-  gearUntil: 'Until then, wear the best quest rewards you can use.',
-  openLevelingGuide: 'Open the leveling guide',
-} as const;
-
 export const homeUpgradesCopy = {
   heading: 'Your upgrades',
   slotHeader: 'Slot',

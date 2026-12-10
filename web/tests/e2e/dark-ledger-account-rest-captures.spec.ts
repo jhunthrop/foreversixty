@@ -84,7 +84,6 @@ const PAGES: readonly LanePage[] = [
   { id: 'admin-testers', open: plain('/admin/testers') },
   { id: 'admin-creators', open: plain('/admin/creators') },
   { id: '404', open: plain('/this-page-does-not-exist') },
-  { id: 'b-unavailable', open: plain('/b-unavailable') },
   { id: 'design-sheet', open: plain('/design-sheet') },
   { id: 'characters', open: plain('/characters') },
   { id: 'privacy', open: plain('/privacy') },

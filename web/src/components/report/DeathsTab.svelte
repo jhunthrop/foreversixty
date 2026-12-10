@@ -18,7 +18,6 @@
   import { unitLabel } from '../../lib/report/names.svelte';
   import { classColorVar } from '../../lib/report/format';
   import { believableHealth, healthPct } from '../../lib/report/death-health';
-  import { plannerLinkFor } from '../../lib/report/planner-link';
   import type { StatFigure } from '../../lib/ui/stat-table';
   import Meter from '../ui/Meter.svelte';
   import Tag from '../ui/Tag.svelte';
@@ -29,7 +28,7 @@
   import Crest from '../ui/Crest.svelte';
   import SpellIcon from '../ui/SpellIcon.svelte';
   import type { SpellIconOf } from '../../lib/guild/report-spell-icons';
-  import type { CastRow, CombatantRow, DamageRef, Death, HealRef, PullMark } from '../../lib/report/types';
+  import type { CastRow, DamageRef, Death, HealRef, PullMark } from '../../lib/report/types';
   import { deathWindow, type TimeWindow } from '../../lib/report/window';
   import { clockDuration, clockDurationPrecise } from '../../lib/format/duration';
   import { compact } from '../../lib/format/number';
@@ -41,10 +40,7 @@
     onPatch = () => {},
     durationMs,
     pulls = [],
-    combatants,
     classOf,
-    dataBuild,
-    treeSizesFor,
     onWindow,
     spellIcon,
   }: {
@@ -56,11 +52,7 @@
     open?: string[];
     onPatch?: (patch: { openDeaths?: string[] }) => void;
     durationMs: number;
-    combatants: CombatantRow[];
     classOf: Map<string, string>;
-    dataBuild: string;
-    /** Talents per tree for a class, or [] when the planner has no data for it. */
-    treeSizesFor: (className: string | undefined) => number[];
     onWindow: (window: TimeWindow) => void;
     spellIcon: SpellIconOf;
   } = $props();
@@ -239,13 +231,6 @@
       return `Burst: ${compact(total)} in ${spanText}. ${peak}${healedText}`;
     return `${compact(total)} over ${spanText}. ${peak}${healedText}`;
   }
-  function linkFor(death: Death): ReturnType<typeof plannerLinkFor> {
-    const combatant = combatants.find((row) => row.guid === death.guid);
-    if (combatant === undefined) return null;
-    const className = death.class ?? classOf.get(death.guid);
-    return plannerLinkFor({ dataBuild, className, treeSizes: treeSizesFor(className), combatant });
-  }
-
   /** When in its own pull a death came: the night's clock, less the pull's start. */
   function inPull(death: Death): number {
     const pull = pulls.find((mark) => mark.start_ms <= death.at_ms && death.at_ms < mark.end_ms);
@@ -352,7 +337,6 @@
       <EmptyState inset message="Nobody died." testid="table-empty" />
     {/if}
     {#each ordered as death (`${death.guid}-${death.at_ms}`)}
-      {@const link = linkFor(death)}
       {@const card = cardHealth(death)}
       {@const colour = classColorVar(death.class ?? classOf.get(death.guid))}
       {@const footLine = foot(death, card)}
@@ -433,12 +417,8 @@
               {/if}
             {/each}
           </StatTable>
-          {#if footLine !== '' || link}
-            <p class="text-small text-muted px-4 pt-2 pb-3" data-testid="death-shape">
-              {footLine}{#if link}
-                <a class="text-gold ml-1" href={link.href} data-testid="death-build-link">{link.label} ›</a
-                >{/if}
-            </p>
+          {#if footLine !== ''}
+            <p class="text-small text-muted px-4 pt-2 pb-3" data-testid="death-shape">{footLine}</p>
           {/if}
         {/if}
       </div>

@@ -9,7 +9,7 @@ import { heroCharacter } from '../account/hero-character';
 import { fetchMeOnce, type Me } from '../account/api';
 import { specKeyForCharacter } from '../home/upgrades-loader';
 import { readCurrent, type CurrentCharacter } from '../current-character';
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import { decideBisDefault, decideBisFollow, type BisPageState, type SelectedTarget } from './follow-selector';
 import { MIN_BAND } from './hover';
 import { peekPendingShow, sendBisShow } from './show-event';

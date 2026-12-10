@@ -21,8 +21,6 @@ import { openTiersState } from '../../e2e/support/tiers-parity';
 import { openReportState } from '../../e2e/support/report-parity';
 import { openLogsState } from '../../e2e/support/logs-parity';
 import { openRankingsState } from '../../e2e/support/rankings-parity';
-import { openGuidesState } from '../../e2e/support/guides-page';
-import { openPlanner, PLANNER_CODES } from '../../e2e/support/planner-page';
 import { openSetupState } from '../../e2e/support/setup-page';
 import { openAccountState, renderAccountMocks } from '../../e2e/support/account-page';
 import { routePagesState } from '../../e2e/support/pages-page';
@@ -194,19 +192,6 @@ const SHOTS: readonly Shot[] = [
   { id: 'reports-list', open: (page) => openLogsState(page, 'reports-list') },
   { id: 'rankings-you', open: (page) => openRankingsState(page, 'rankings-you') },
   { id: 'rankings-board', open: (page) => openRankingsState(page, 'rankings-board') },
-  { id: 'guides-hunter34', open: (page) => openGuidesState(page, '/guides', 'hunter34') },
-  { id: 'guides-class-warrior-out', open: (page) => openGuidesState(page, '/guides/warrior', 'out') },
-  { id: 'guides-class-druid-out', open: (page) => openGuidesState(page, '/guides/druid', 'out') },
-  { id: 'guides-class-hunter34', open: (page) => openGuidesState(page, '/guides/hunter', 'hunter34') },
-  {
-    id: 'guides-spec-hunter34',
-    open: (page) => openGuidesState(page, '/guides/hunter/beast-mastery', 'hunter34'),
-  },
-  {
-    id: 'planner-felsnap',
-    open: (page) =>
-      openPlanner(page, `/planner?code=${encodeURIComponent(PLANNER_CODES.survival)}`, 'felsnap'),
-  },
   {
     id: 'account-in',
     // The account read settled (the parity fixture's account), never the loading reserve.

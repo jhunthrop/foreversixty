@@ -6,7 +6,7 @@
 import type { MeCharacter } from '../account/api';
 import { parseCharacterKey, type CharacterPath } from '../characters';
 import { withRuleSpec } from '../character-spec';
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import type { SpecRole } from '../sim/specs';
 import type { CharacterFight, CharacterPage, EncounterOption, RankedEncounter } from './api';
 import { phaseAt } from './phases';
