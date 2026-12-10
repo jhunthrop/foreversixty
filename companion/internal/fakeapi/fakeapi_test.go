@@ -67,9 +67,9 @@ func TestFailNextIsConsumedOnce(t *testing.T) {
 func TestSetInboxReplacesTheBody(t *testing.T) {
 	s := New()
 	defer s.Close()
-	s.SetInbox(`{"builds":[{"id":"b1","name":"Holy","code":"FSB1:x"}]}`)
+	s.SetInbox(`{"format":2,"messages":[{"type":"guild","character":"us/normal/x","guild_name":"Sanguine"}]}`)
 	_, body := get(t, s.URL+"/v1/addon/inbox", Token)
-	if !strings.Contains(body, "FSB1:x") {
+	if !strings.Contains(body, "Sanguine") {
 		t.Fatalf("inbox = %s", body)
 	}
 	if len(s.Order()) != 0 || len(s.Reports()) != 0 || len(s.Exports()) != 0 {
