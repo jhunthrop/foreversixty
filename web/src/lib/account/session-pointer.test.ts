@@ -113,37 +113,21 @@ describe('pointerForFreshSession', () => {
   const jackzon = played(JACKZON, 48);
   const pipsqueak = played(PIPSQUEAK, 0.3);
   const me = (characters: MeCharacter[]): Me => ({ characters, main_character_key: JACKZON.key }) as Me;
+  const PIPSQUEAK_POINTER = pointer({ ref: PIPSQUEAK.key, label: 'Pipsqueak', classSlug: 'hunter' });
 
-  it('gives the restored pointer way to the character played since', () => {
-    expect(pointerForFreshSession(JACKZON_POINTER, me([jackzon, pipsqueak]))).toMatchObject({
+  it('starts every visit on the main, not the character played since', () => {
+    expect(pointerForFreshSession(PIPSQUEAK_POINTER, me([jackzon, pipsqueak]))).toMatchObject({
       source: 'armory',
-      ref: PIPSQUEAK.key,
+      ref: JACKZON.key,
     });
   });
 
-  it('lets the restored pointer stand when it names the character played last', () => {
-    expect(pointerForFreshSession(pointer({}), me([jackzon, pipsqueak]))).toBeNull();
+  it('lets the restored pointer stand when it already names the main', () => {
+    expect(pointerForFreshSession(JACKZON_POINTER, me([jackzon, pipsqueak]))).toBeNull();
   });
 
-  it('lets the restored pointer stand on a tie with the character it names', () => {
-    expect(pointerForFreshSession(pointer({}), me([played(JACKZON, 0.3), pipsqueak]))).toBeNull();
-    expect(pointerForFreshSession(JACKZON_POINTER, me([played(JACKZON, 0.3), pipsqueak]))).toBeNull();
-  });
-
-  it('gives way when the character it names has no data and another does', () => {
-    expect(pointerForFreshSession(pointer({}), me([jackzon, PIPSQUEAK]))?.ref).toBe(JACKZON.key);
-  });
-
-  it('stands when no character has data to judge by', () => {
-    expect(pointerForFreshSession(pointer({}), me([JACKZON, PIPSQUEAK]))).toBeNull();
-  });
-
-  it('replaces a nameless paste with the character played last, not the main', () => {
-    expect(pointerForFreshSession(NAMELESS_PASTE, me([jackzon, pipsqueak]))?.ref).toBe(PIPSQUEAK.key);
-  });
-
-  it('still replaces a nameless paste with the main when nobody has data', () => {
-    expect(pointerForFreshSession(NAMELESS_PASTE, me([JACKZON, PIPSQUEAK]))?.ref).toBe(JACKZON.key);
+  it('replaces a nameless paste with the main', () => {
+    expect(pointerForFreshSession(NAMELESS_PASTE, me([jackzon, pipsqueak]))?.ref).toBe(JACKZON.key);
   });
 });
 
@@ -164,10 +148,10 @@ describe('settlePointerForSession in a fresh browser session', () => {
     if (fresh) window.sessionStorage.setItem(SESSION_FRESH_KEY, '1');
   }
 
-  it('moves a restored pointer to the character played since', () => {
-    startSession(JACKZON_POINTER, true);
+  it('moves a restored pointer back to the main', () => {
+    startSession(pointer({ ref: PIPSQUEAK.key, label: 'Pipsqueak', classSlug: 'hunter' }), true);
     settlePointerForSession(me);
-    expect(readCurrent()?.ref).toBe(PIPSQUEAK.key);
+    expect(readCurrent()?.ref).toBe(JACKZON.key);
   });
 
   it('leaves the pointer alone in a session that is not fresh', () => {
@@ -178,8 +162,8 @@ describe('settlePointerForSession in a fresh browser session', () => {
 
   it('never overrides a choice made in this session', () => {
     startSession(pointer({ ref: 'us/pvp/earlier', label: 'Earlier · Mage', classSlug: 'mage' }), true);
-    writeCurrent(JACKZON_POINTER);
+    writeCurrent(pointer({ ref: PIPSQUEAK.key, label: 'Pipsqueak', classSlug: 'hunter' }));
     settlePointerForSession(me);
-    expect(readCurrent()?.ref).toBe(JACKZON.key);
+    expect(readCurrent()?.ref).toBe(PIPSQUEAK.key);
   });
 });

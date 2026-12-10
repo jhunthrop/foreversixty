@@ -7,9 +7,9 @@
 // chooses; signing out clears it.
 //
 // In a fresh browser session (restored.ts: the first page after a long idle gap), a pointer
-// restored from the earlier visit gives way to the character played most recently
-// (last-played.ts): the player logged another character in since. A pointer changed in this
-// session is the player's own choice and always stands.
+// restored from the earlier visit gives way to the account's main: every visit starts on the
+// main, never on whichever character logged out last. A pointer changed in this session is the
+// player's own choice and stands until the session ends.
 import {
   announceSessionHeal,
   clearCurrent,
@@ -19,8 +19,7 @@ import {
 } from '../current-character';
 import { pointerIdentity, readSessionStartPointer, SESSION_FRESH_KEY } from '../character-selector/restored';
 import type { Me } from './api';
-import { heroCharacter, pointerNameOf } from './hero-character';
-import { lastPlayedCharacter } from './last-played';
+import { pointerNameOf } from './hero-character';
 import { mainCharacter, pointerForCharacter } from './main-character';
 
 /** sessionStorage: '1' once the rule has run in this tab's session (Base.astro clears it when a fresh one begins). */
@@ -45,15 +44,12 @@ export function pointerToHeal(pointer: CurrentCharacter | null, me: Me): Current
   return null;
 }
 
-/**
- * The pointer a fresh session writes over a restored one, or null when it stands: the character
- * played last when it is another one (a tie keeps the restored character), else the heal rule.
- */
+/** The pointer a fresh session writes over a restored one: the main, or null when it already is. */
 export function pointerForFreshSession(restored: CurrentCharacter, me: Me): CurrentCharacter | null {
-  const named = heroCharacter(restored, me.characters);
-  const latest = lastPlayedCharacter(me.characters, [named?.key, me.main_character_key]);
-  if (latest === null || latest.key === named?.key) return pointerToHeal(restored, me);
-  return pointerForCharacter(latest);
+  const main = mainCharacter(me.characters, me.main_character_key);
+  if (main === null) return null;
+  if (restored.source === 'armory' && restored.ref === main.key) return pointerToHeal(restored, me);
+  return pointerForCharacter(main);
 }
 
 /** Reads and clears the fresh-session mark Base.astro's pre-paint script set for this tab. */
