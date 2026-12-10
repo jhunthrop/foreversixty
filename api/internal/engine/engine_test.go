@@ -103,6 +103,18 @@ func TestRebuildReadsTheBossHealthOfAWipe(t *testing.T) {
 	}
 }
 
+// A bear tank in Forever casts the trained ranks of its Feral talents (Lacerate 1235827,
+// Primal Bite 1238070) and puts up Leader of the Pack's aura (24932), never the talents'
+// own ids. Report intw7rravd2v's druid tank had no spec on any pull until the table took
+// a talent's same-named ranks too.
+func TestTheSpecTableKnowsATalentsTrainedRanks(t *testing.T) {
+	for _, id := range []int64{1235827, 1238070, 24932} {
+		if got := SpecBySpell()[id]; got != "Feral" {
+			t.Errorf("spell %d spec = %q, want Feral", id, got)
+		}
+	}
+}
+
 func TestRebuildRejectsAnEmptyBundle(t *testing.T) {
 	if _, _, err := Rebuild(0, fixtureHeader(), nil); err != ErrNoEvents {
 		t.Fatalf("err = %v, want ErrNoEvents", err)

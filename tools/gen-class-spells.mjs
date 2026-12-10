@@ -29,13 +29,21 @@ const own = (id, slug) => {
 for (const [slug, byName] of Object.entries(read(join(build, 'spellranks.json')).classes))
   for (const ranks of Object.values(byName)) for (const r of ranks) own(r.id, slug);
 
+const ranksByName = read(join(build, 'spellranks.json')).classes;
 const treeOf = new Map(); // id -> Set("slug/spec")
 for (const f of readdirSync(join(build, 'talents'))) {
   const t = read(join(build, 'talents', f));
   t.trees.forEach((tree, i) => {
     const name = specName(t.class_slug, tree.position ?? i) ?? tree.name;
     for (const ta of tree.talents)
-      for (const id of new Set([ta.spell_id, ...ta.ranks.map((r) => r.spell_id)])) {
+      // A talent's trained ranks and the auras it puts up are spells of its own name with ids
+      // of their own (Lacerate 1235827 and Primal Bite 1238070 in combat, Leader of the
+      // Pack's aura 24932), which the talent's rank ids never name.
+      for (const id of new Set([
+        ta.spell_id,
+        ...ta.ranks.map((r) => r.spell_id),
+        ...(ranksByName[t.class_slug]?.[ta.name] ?? []).map((r) => r.id),
+      ])) {
         if (!id) continue;
         own(id, t.class_slug);
         if (!treeOf.has(id)) treeOf.set(id, new Set());
