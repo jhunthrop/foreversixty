@@ -20,11 +20,11 @@ local WALL = os.time({ year = 2026, month = 11, day = 4, hour = 14, min = 2, sec
 local NOW = 5000
 
 local SEEN = {
-	["Bob-Yell"] = { level = 20, spec = "warrior-arms", gearGap = 14, buildName = "Arms leveling",
+	["Bob-Yell"] = { level = 20, spec = "warrior-arms", gearGap = 14,
 		scoreDate = "2026-11-03", channel = "GUILD", time = NOW - 60 },
-	["Alice-Yell"] = { level = 60, spec = "priest-holy", gearGap = 0, buildName = "",
+	["Alice-Yell"] = { level = 60, spec = "priest-holy", gearGap = 0,
 		scoreDate = "-", channel = "GUILD", time = NOW - 3600 },
-	["Stranger-Yell"] = { level = 40, spec = "mage-fire", gearGap = 3, buildName = "Fire",
+	["Stranger-Yell"] = { level = 40, spec = "mage-fire", gearGap = 3,
 		scoreDate = "-", channel = "RAID", time = NOW - 10 },
 }
 

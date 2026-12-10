@@ -22,7 +22,7 @@ Contract 5 is the public nightly data file.
   (`addon/ForeverSixty/Ratings.lua`) fix some field names. Where a block below keeps one, it
   keeps it unchanged. Where a field is new, or replaces an older one, the contract's
   versioning note says so.
-- **Player-visible text is already plain.** Any string a player will read (`buildName`, `name`,
+- **Player-visible text is already plain.** Any string a player will read (`name`,
   `source`, `biggest_loss`, `consumables_missed`, `item_name`, `guild_name`, and the like) is
   written by its producer as plain words ready to show: no spell or item ids, no build numbers,
   no internal codes. The addon shows it as given and never composes a sentence from a code.
@@ -30,7 +30,7 @@ Contract 5 is the public nightly data file.
   always come from the one function that owns them (spec 2.1). The words "data addon" and
   "companion" never appear in player copy without a four-word explanation beside them.
 - **Ids are for machines.** `item_id`, `spellId`, `npcId`, `lootId` and the keys of
-  `encounterNeeds`, `abilityLevels`, `bisNames`, `bisDps` and `loot_values` items are lookup keys
+  `encounterNeeds`, `bisNames`, `bisDps` and `loot_values` items are lookup keys
   only. They are never printed.
 - **No network call from the addon.** Everything below travels in shipped data, in the client's
   addon-message channels, or in saved-variable files the companion reads and writes.
@@ -44,7 +44,7 @@ pipeline addon-data`) regenerates `Data.lua`, which is committed, and `--check` 
 gate. Lane L2 reads it through `ns.Data`. The file is keyed by the client build id in `build`,
 so a new client patch means a new generated file; the addon compares `build` to the running
 client and says "data is for an older patch" when they differ (the build id itself is never
-shown). The existing keys (`classes`, `weights`, `rotations`, `bis`) keep their current shapes
+shown). The existing keys (`classes`, `weights`, `bis`) keep their current shapes
 and names; the keys marked NEW are added in this version, and an addon that does not know a NEW
 key simply never reads it.
 
@@ -54,37 +54,29 @@ ns.Data = {
   classes = { ... },            -- unchanged
   weights = { ... },            -- unchanged
   -- NEW: DPS (or HPS for healers) per 1.0 of the spec's reference stat, from the site's sim,
-  -- per leveling band, with the DPS one more point of weapon DPS is worth
+  -- at level 60, with the DPS one more point of weapon DPS is worth
   dpsPerPoint = {
     ["warrior-arms"] = {
-      [20] = { reference = "attack_power", dps = 0.0385, weaponDps = 0.5432 },  -- 20 ... 60
-      [60] = { reference = "attack_power", dps = 0.1291, weaponDps = 2.3425,
-        -- a melee attack-power spec whose class picks both hand types (warrior Arms and Fury,
-        -- hunter Survival): each hand type's own terms, the gap and the weapons measured with
-        hands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, gap = 41.9619,
-          refs = { twoHand = { weapon_dps = 59.43 }, mainHand = { weapon_dps = 45.71, crit = 14,
-            hit = 10 }, offHand = { weapon_dps = 45.59 } } } },
-      ...,
-      -- the level-60 raid figure, kept for the current reader (to go once it reads by band)
       reference = "attack_power", dps = 0.2222, healing = false, weaponDps = 3.1536,
+      -- a melee attack-power spec whose class picks both hand types (warrior Arms and Fury,
+      -- hunter Survival): each hand type's own terms, the gap and the weapons measured with
+      hands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, gap = 41.9619,
+        refs = { twoHand = { weapon_dps = 59.43 }, mainHand = { weapon_dps = 45.71, crit = 14,
+          hit = 10 }, offHand = { weapon_dps = 45.59 } } },
     }, ...
   },
-  -- NEW: default builds per spec, as the codec's own triples (tab, tier, column), 1-based
-  -- The addon loads defaultBuilds[<spec>].leveling on first login when no build is saved for the
-  -- character (raid at 60), and marks it default = true so the build dialog can say
-  -- "Using the default Arms leveling build".
-  defaultBuilds = {
-    ["warrior-arms"] = {
-      leveling = { name = "Arms leveling", why = "The level 60 build puts ...", order = { {1,1,1}, ... } },  -- 51 triples
-      raid     = { name = "Arms raid",     why = "The raid build drops ...",     order = { ... } },
-    }, ...
+  -- NEW (2026-12-10, replaces defaultBuilds): the raid build's points in each talent tree, per
+  -- spec, so the addon tells two specs of one tree apart (feral bear from cat) by the points
+  raidBuilds = {
+    ["druid-feral-bear"] = { points = { 0, 31, 20 } },
+    ["warrior-arms"] = { points = { 31, 20, 0 } }, ...
   },
   -- NEW (2026-11-13): the client icon that stands for each spec, the one the site's planner draws
   specIcons = { ["warrior-arms"] = "ability_warrior_savageblow", ... },
   -- NEW: per BiS pick, the drop chance and two alternatives (addonbis renders these beside each pick)
-  --   bis[spec][band][faction][slot] = { item_id, kind, source, chance = 0.14 | nil,
+  --   bis[spec][60][faction][slot] = { item_id, kind, source, chance = 0.14 | nil,
   --                                      alternatives = { { item_id, kind, source }, { ... } } }
-  -- NEW: the display name of every item that is a BiS pick or an alternative in any band, and the
+  -- NEW: the display name of every item that is a BiS pick or an alternative, and the
   -- weapon damage per second of the weapons among them, each stored once per item id
   bisNames = { [6631] = "Living Root", ... },
   bisDps = { [6631] = 21.2, ... },
@@ -94,55 +86,45 @@ ns.Data = {
                                    item = 15138 | nil, consumables = { "fire_protection" } | nil } },
   -- NEW (2026-11-13): the consumables a raid counts, item id -> kind
   consumables = { [13510] = "flask", [13931] = "food", [13457] = "fire_protection", ... },
-  -- NEW: the level each rotation ability is learned, so the rotation region can say "at level N"
-  abilityLevels = { [<spellId>] = 24, ... },
-  rotations = { ... }, bis = { ... },        -- unchanged shapes plus the fields above
+  bis = { ... },        -- unchanged shape plus the fields above
 }
 ```
 
 Notes for the reader:
 
-- `dpsPerPoint` is per spec slug and band: `dpsPerPoint[spec][band]` is `{ reference, dps,
-  weaponDps }` for the BiS bands 20, 30, 40, 50 and 60. Read the band with the same rule as the
-  BiS table (`Gear.bandFor`: the highest band at or below the level, so 20 serves levels 20-29);
-  below level 20 read band 20, never the spec-level figure.
-  A band's figures are measured by the sim on that band's own character: the band's BiS set,
-  the guide's leveling build, at the middle of the band's levels (25 for band 20, 60 for 60). They
-  differ from the level-60 figure by far more than 25 percent (Arms: 0.0385 DPS per attack
-  power at band 20 against 0.2222 at 60), so a level-60 figure must not be applied to a
-  leveling character. `dps` is DPS per 1.0 of `reference`. `weaponDps` is the measured DPS one
+- `dpsPerPoint` is one entry per spec slug: `dpsPerPoint[spec]` is `{ reference, dps, healing,
+  weaponDps, hands }`, measured by the sim on the level-60 raid character (its BiS set and the
+  spec's raid build). There are no band keys (raid first, 2026-12-10), and the addon reads no
+  figure below level 60 (`Gear.dpsFigure`). `dps` is DPS per 1.0 of `reference`.
+  `weaponDps` is the measured DPS one
   more point of the swung weapon's own damage per second is worth (the main hand; the ranged
   weapon when `reference` is `ranged_attack_power`): a weapon's DPS delta is multiplied by it
   directly, never converted to attack power first. It prices only the slot it was measured
   on: the main hand, or the ranged slot for a `ranged_attack_power` spec. A hunter's melee
   weapon has no weapon term; the off hand has one only through `hands`. It is 0 for a spec that does not swing its weapon
-  (casters, healers, feral druids). A band the sim could not measure beyond its own error
-  has no key.
-  A band's optional `hands` price the two hand types apart, for a melee `attack_power` spec
-  whose class picks a two-hander and a pair at that band: `twoHand` is DPS per +1 weapon DPS of
-  a two-hander, `mainHand` and `offHand` of a pair's two hands, each measured on the band
-  character holding that hand type (the class's own band picks, `refs`, in the addon's stat
+  (casters, healers, feral druids). A spec the sim could not measure beyond its own error
+  has no entry.
+  The optional `hands` price the two hand types apart, for a melee `attack_power` spec
+  whose class picks a two-hander and a pair at 60: `twoHand` is DPS per +1 weapon DPS of
+  a two-hander, `mainHand` and `offHand` of a pair's two hands, each measured on the level-60
+  character holding that hand type (the class's own picks, `refs`, in the addon's stat
   names). `gap` is the two-hand character's DPS minus the pair's. A swap from one hand type to
   the other is the gap plus each side's score against its own reference weapon, so the addon
   values the reference weapons' stats exactly as it values the items compared.
-  The spec-level `reference`, `dps`, `healing` and `weaponDps` are the level-60 raid
-  character's figures; `healing = true` means the numbers are healing per second and the addon
+  `healing = true` means the numbers are healing per second and the addon
   says "healing" instead of "damage". A spec with no entry (tanks) shows no DPS wording at all.
-- `defaultBuilds` order lists are the 51 point spends in learning order, one `{tab, tier,
-  column}` triple per point, 1-based, exactly what `Codec` encodes. The saved copy of a default
-  carries `default = true`; the first time the player saves, imports or is pushed a build for
-  that character the flag is dropped. Both builds end on the spec guide's own codes (`build:` and
-  `raidBuild:`, the level 60 build when the guide has one build); `why` is the guide's own line
-  for that build, its frontmatter `buildWhy:` or `raidBuildWhy:` of 64 characters or fewer
-  (`sim/leveling.GuideBuildWhy`), and
-  `data/tests/test_addondata.py` fails when either disagrees with the guide.
+- `raidBuilds[spec].points` is the spec's raid build from `data/curated/raid-builds.json` as
+  points per talent tree, in the client's tab order (three numbers, at most 61 in all). The addon
+  reads the spec from the player's own talents (the tree with the most points); where two specs
+  share a tree (feral bear and cat) it takes the one whose `points` are nearest the player's tree
+  totals (`Gear.treeSpec`). `data/tests/test_addondata.py::test_raid_builds_shape` checks it.
 - `specIcons[spec]` is an icon file name under `Interface\Icons`, from
   `pipeline.specs.spec_icons`, the rule the site's `specs.ts` is generated from.
 - `chance` is a fraction (0.14 is 14 percent) or nil when the pick is not a drop. `source` is
   the plain name a player knows ("Lucifron", "Blackrock Depths", "Tailoring"), never an id.
 - A rare spawn's drop (a creature that is not there on every run: Ironspine, Swiftmane) is
-  never a pick or an alternative while something from another source fills the slot at the
-  band, slot by slot. A paired slot (the two rings, the two trinkets, a dual-wielder's two
+  never a pick or an alternative while something from another source fills the slot,
+  slot by slot. A paired slot (the two rings, the two trinkets, a dual-wielder's two
   weapons) is filled by something else only when two other items can fill the pair; an item
   that adds nothing to the spec (a score of 0) fills nothing. Where nothing else does, it
   stays, and its `source` ends " (rare)" ("Scarlet Monastery: Ironspine (rare)", "Swiftmane
@@ -159,7 +141,7 @@ Notes for the reader:
   `kind` is the one-letter source code. `chance` is a plain number, or empty when it is nil. A
   missing field is empty, so the positions never shift. Trailing empty fields are trimmed, and
   `source` never contains `|`. Readers never split the string themselves:
-  `Gear.pick(spec, band, faction, slot)` returns the logical table shown above,
+  `Gear.pick(spec, 60, faction, slot)` returns the logical table shown above,
   `{ item_id, kind, source, chance, alternatives = { { item_id, kind, source }, ... } }`, and
   `Gear.decodePick(packed)` decodes a single string. Positions 1-3 of that table also hold
   the id, the kind and the source.
@@ -176,15 +158,13 @@ Notes for the reader:
   so every pick, alternative and drop chance is the ranker's own. As a safety net for a bis
   file ranked before that rule, the pipeline passes over any such candidate it still finds
   (its audit line counts them, and reads `skipped 0` for a regenerated build) and takes the
-  next one in the ranker's order that the band's own rules allow: never the same item as the
+  next one in the ranker's order that the slot's own rules allow: never the same item as the
   paired slot (the two rings, the two trinkets, the two hands), never an off hand under a
   two-handed main hand, and never a two-hander in the main hand while the off hand has a pick,
   unless that two-hander is the only confirmed main hand left, in which case it is taken and
   the off hand empties, as the ranker does. A promoted pick carries its `chance` only when the
   loot data states one for it at its own source. A slot with no allowed confirmed candidate
-  has no pick, just like a slot the ranker found nothing for. The "new at <band>" ids are
-  worked out from these final picks: a pick is new at a band when it differs from the same
-  slot's pick at the band before (every pick of a spec's first band is new).
+  has no pick, just like a slot the ranker found nothing for.
 - `encounterNeeds` ids are spell ids for buffs and debuffs and are used only to check the raid's
   auras; the coverage list shows spell names from the client. `resist` is a school name or nil.
   `item` (added 2026-11-13) is the item id a fight asks each player to carry (Nefarian: the
@@ -210,39 +190,34 @@ Notes for the reader:
 limiting in `Comms` (pure functions, tested with busted); Lanes L4 and L5 send and receive
 through it. The prefix is `FS1` and the first payload field is the protocol version `v`, so a
 message from a future version (`v` other than 1) is dropped silently and never shown as an
-error. No message ever causes an action on the recipient's behalf: `push` queues a build the
-player may use, `loot!` is shown to the master looter, nothing is applied automatically.
+error. No message ever causes an action on the recipient's behalf: `loot!` is shown to the
+master looter, nothing is applied automatically.
 
 ```
 prefix "FS1"; payload = "<v>|<type>|<fields...>", fields "|"-separated, values URL-safe (no "|", "\n")
 v = 1
-hello     | level | specSlug | gearGap(int) | buildName | scoreDate(YYYY-MM-DD or "-") [ | addonVersion ]   (optional, added 2026-11-15)
-share     | buildCode
-push      | buildCode | buildName           (sender must be guild rank index <= 1 or raid leader; receivers verify with GetGuildInfo / UnitIsGroupLeader)
+hello     | level | specSlug | gearGap(int) | scoreDate(YYYY-MM-DD or "-") [ | addonVersion ]   (optional, added 2026-11-15)
 loot?     | itemId | lootId
 loot!     | lootId | value(float, DPS or score) | unit("dps"|"score") | currentItemId | planned(0|1)
 snapshot? | (no fields)
 snapshot! | same fields as hello [ | addonVersion | attuned | encounterItems | supplies ]   (v2, optional, added 2026-11-13)
 ```
-Channels: GUILD for hello/share/push/snapshot; RAID or PARTY for loot and snapshot. Rate: at most one `hello` per 60 s per sender; `loot!` only in reply to a `loot?` seen in the last 30 s.
+Channels: GUILD for hello and snapshot; RAID or PARTY for loot and snapshot. Rate: at most one `hello` per 60 s per sender; `loot!` only in reply to a `loot?` seen in the last 30 s.
 
 Notes for the reader:
 
-- "Values URL-safe" means a sender percent-encodes `|`, `\n` and `%` in `buildName` and
-  `buildCode` and a receiver decodes them. A message is one client addon message, so a
-  `buildName` that would push it past the client's 255-byte limit is shortened by the sender,
-  never split across messages.
-- `buildCode` in `share` and `push` is an FSB1 build code: the site's own `FSB1:` form that
-  `Codec.decodeFSB1` reads. It is never an FS1 export string (the character export of contract
-  4). The `FS1` message prefix and the `FS1:` export-string prefix are unrelated names that
-  happen to match.
+- "Values URL-safe" means a sender percent-encodes `|`, `\n` and `%` in every field and a
+  receiver decodes them. A message is one client addon message, never split across messages:
+  one that would pass the client's 255-byte limit is not sent.
+- `specSlug` is the spec the sender's own talents lead (`Context.currentSpec`), or `-` before
+  any point is spent. There are no build messages (raid first, 2026-12-10: `share`, `push`
+  and the hello's `buildName` are gone; a receiver drops an unknown kind as malformed).
+- The `FS1` message prefix and the `FS1:` export-string prefix (the character export of
+  contract 4) are unrelated names that happen to match.
 - `snapshot?` and `snapshot!` go out on GUILD when the guild tab asks and on RAID or PARTY when
   the group panel asks. A receiver answers on the channel the question arrived on.
 - `scoreDate` is the date of the sender's last Forever Score as `YYYY-MM-DD`, or `-` for none.
   The receiver shows it as "as of 4 Nov".
-- `push` is honoured only after the receiver has checked the sender's standing itself, with
-  `GetGuildInfo` for the guild channel and `UnitIsGroupLeader` for raid. A failed check drops the
-  message without a reply.
 - `loot?` and `loot!` carry numbers computed by the one scoring function (spec 2.1). `unit`
   says which, and a `loot!` for a different `lootId` than the open request is ignored.
 - **snapshot! v2** (added 2026-11-13, the hub's Officer readiness; spec
@@ -254,11 +229,11 @@ Notes for the reader:
   `encounterNeeds[*].item` the player wears or carries, comma joined) and `supplies` (the carried
   consumables counted by contract 1's kinds, `flask:2,elixir:6,food:20,fire_protection:5`,
   kinds in that order, none at 0). Each is `-` when the client could not read it (no quest or
-  container API), never "none", and empty when it read nothing. The build followed is the
-  hello's own `buildName`. A snapshot! goes only while "Share my build with my guild" is on, so
+  container API), never "none", and empty when it read nothing. The spec is the
+  hello's own `specSlug`. A snapshot! goes only while "Share my spec and gear with my guild" is on, so
   a player who turned it off sends none of this. `Comms.readiness` reads the four; a receiver
   keeps a sender's last readiness through a later hello.
-- **hello's addonVersion** (added 2026-11-15). One optional field after the hello's five, inside
+- **hello's addonVersion** (added 2026-11-15). One optional field after the hello's four, inside
   version 1: the TOC `Version` ("2.0.56"), as snapshot! v2 carries it. A receiver whose own version
   is older says one chat line a session that an update is out (`Comms.noticeNewerVersion`, which
   reads a snapshot!'s version the same way). A v1 reader keeps the field unread.
@@ -282,12 +257,11 @@ new format number.
 ForeverSixtyInbox = {
   format = 2, generated_at = "2026-11-04T21:03:00Z",
   messages = {
-    { type = "build",      character = "us/normal/obnoxious", name = "Arms raid", code = "FSB1:..." },
-    { type = "upgrade",    character = ..., slot = "chest", item_id = 6627, item_name = ..., source = ..., delta = 4.2, unit = "dps" },
+    { type = "upgrade",    character = "us/normal/obnoxious", slot = "chest", item_id = 6627, item_name = ..., source = ..., delta = 4.2, unit = "dps" },
     { type = "weights",    character = ..., spec = "warrior-arms", weights = { {stat="attack_power", weight=1}, ... },
       caps = {"hit"}, dps_per_point = 0.42, generated_at = "2026-11-04T14:11:00Z", export_seen_at = "2026-11-04T14:03:00Z" },
     { type = "sim_result", character = ..., spec = ..., dps = 412.6, error = 3.1, generated_at = ..., slots = { {slot="chest", item_id=6627, delta=4.2}, ... } },
-    { type = "last_raid",  character = ..., report_id = "r_...", date = "2026-12-09", zone = "Molten Core", zone_key = "Molten Core", bosses = { {name="Lucifron", percentile=71, biggest_loss="downtime", loss_seconds=18, deaths=0, consumables_missed={"flask"}, adherence=0.82}, ... } },
+    { type = "last_raid",  character = ..., report_id = "r_...", date = "2026-12-09", zone = "Molten Core", zone_key = "Molten Core", bosses = { {name="Lucifron", percentile=71, biggest_loss="downtime", loss_seconds=18, deaths=0, consumables_missed={"flask"}}, ... } },
     { type = "loot_values", character = ..., raid = "Molten Core", items = { [17076] = { value = 6.3, unit = "dps", planned = true }, ... } },
     { type = "guild",      character = ..., guild_name = ..., claim_state = ..., pending_approvals = 2, rank = "officer" },
     { type = "ack",        character = ..., export_seen_at = "2026-11-04T14:03:00Z", sim_request_state = "done",
@@ -300,21 +274,21 @@ Notes for the reader:
 
 - **Versioning against the file the companion writes today.** Today's file
   (`companion/internal/addon/addon.go`, `RenderInbox`) writes `version = 2` (informational
-  only, nothing reads it), `generated_at`, a top-level `builds` list of `{id, name, character,
-  code}`, and `messages` of type `upgrade`, `weights` and `guild`. v2 keeps `generated_at`,
-  `messages`, and the field names of `upgrade`, `weights` and `guild` unchanged. New in v2:
-  the top-level `format`; the `build` message type (the same `character`, `name`, `code` as
-  today's `builds` entries, which the companion keeps emitting alongside it until the addon
-  reads only `build`); `unit` on `upgrade` (absent means `"dps"`); `dps_per_point` on
-  `weights`; and the `sim_result`, `last_raid`, `loot_values` and `ack` types.
+  only, nothing reads it), `generated_at`, and `messages` of type `upgrade`, `weights` and
+  `guild`. v2 keeps `generated_at`, `messages`, and the field names of `upgrade`, `weights`
+  and `guild` unchanged. New in v2: the top-level `format`; `unit` on `upgrade` (absent means
+  `"dps"`); `dps_per_point` on `weights`; and the `sim_result`, `last_raid`, `loot_values`
+  and `ack` types. There is no top-level `builds` list and no `build` message (raid first,
+  2026-12-10: saved builds are gone from the site, and the addon ignores both if an older
+  companion still writes them).
 - `character` is the character key `region/ruleset/name-slug` (`"us/normal/obnoxious"`), the
-  form the `upgrade`, `weights` and `guild` messages and the `builds` entries have always
+  form the `upgrade`, `weights` and `guild` messages have always
   carried, and selects which logged character a message is for; the addon reads only the
   messages whose `character` names the one logged in, matched segment by segment, case-folded
-  (`sameCharacter` in `Codec.lua` and `Follow.lua`). It is not `Name-Realm`: the site stores the
+  (`Codec.sameCharacter`). It is not `Name-Realm`: the site stores the
   ruleset a realm maps to, not the realm.
 - **The API's body.** `GET /v1/addon/inbox` answers exactly the shape the companion writes:
-  `{ format = 2, generated_at, builds, messages }`, `generated_at` an RFC 3339 time in UTC.
+  `{ format = 2, generated_at, messages }`, `generated_at` an RFC 3339 time in UTC.
   `docs/contracts/fixtures/inbox-v2.json` is that body.
 - `delta` is always the change for the character, in the message's `unit`; `unit` names what
   the number is measured in (`"dps"`, which for a healer means healing per second, the same
@@ -332,17 +306,6 @@ Notes for the reader:
   the matching `loot_values.raid`, else the date alone. `biggest_loss` is a short plain
   phrase ("downtime", "standing in fire", "dead early") written by the API; the addon shows it
   as given. It is absent on a perfect card, where no component cost a point. `consumables_missed` entries are plain item names ("flask"), not ids.
-  `adherence` is a fraction of the rotation followed (0.82 is 82 percent), to two decimals: of
-  the player's own ability casts in the fight (not white hits, items and trinkets, racials,
-  consumables, dispels, interrupts, taunts, resurrections, self-buffs such as seals, forms and
-  totems, mounts, movement or utility, and not a pet's), the share that are abilities the
-  spec's shipped rotation lists for the character's level band, at any rank; an ability the
-  rotation lists always counts. The spec is the rated card's; the level is the one the site
-  stores for the character when the fight is rated (the newer of the Battle.net import and
-  the addon export, else 60), so a fight re-rated later uses the level of that day. It is
-  optional: absent when the spec has no shipped rotation, when the player cast fewer than 10
-  abilities, when the level could not be read, and for a fight rated before migration 0037.
-  With 10 or more abilities and none listed it is 0, and is sent. It is shown, never scored.
   `percentile` is the fight card's own overall (0 to 100). `loss_seconds` is the downtime
   seconds when the loss is downtime, else the seconds the player lay dead, else 0.
   `consumables_missed` is a list even when empty. One `last_raid` per character, for its
@@ -382,7 +345,7 @@ Notes for the reader:
   time in UTC, whether or not the export had changed since the one before (a re-upload of the
   same export moves it); `ack.export_changed_at` is when the export text last changed, so the
   addon can tell "the site saw it again" from "the site has something new" (optional; the
-  addon ignores it when absent); the build dialog shows it as an age, "Site has your save from 1 h 35 min ago" (older than the addon's own save it adds "Yours is newer: log out to send it."; with no ack at all it reads "Not sent to the site yet · log out to send"). `ack` is sent only
+  addon ignores it when absent); the Me tab's copy box shows it as an age, "Site has your save from 1 h 35 min ago" (older than the addon's own save it adds "Yours is newer: log out to send it."; with no ack at all it reads "Not sent to the site yet · log out to send"). `ack` is sent only
   to an account with a companion paired. Its optional `sim_request_state` is what became of
   the character's newest in-game sim request: `"queued"` (a run started), `"needs_premium"`
   (server sims are a premium feature), `"duplicate"` (another request started a run within
@@ -471,8 +434,8 @@ Notes for the reader:
 **Who writes, who reads, how versioned.** Lane L2 writes it from the addon on `PLAYER_LOGOUT`,
 so it holds what the player's last session left; Lane L7 (the companion) reads it from the
 `ForeverSixty.lua` saved-variables file and sends it to the site. The addon reads back only this
-character's `export.saved_at` (the build dialog compares it with the inbox `ack`,
-`BuildDialog.savedAtFor`); it cannot see whether an upload happened. `format` starts at 1 and is the version this contract
+character's `export.saved_at` (the Me tab's copy box compares it with the inbox `ack`,
+`CopyBox.savedAtFor`); it cannot see whether an upload happened. `format` starts at 1 and is the version this contract
 keys on; the companion ignores an outbox whose `format` it does not know, leaving the file
 untouched. Each of `sim_request` and `roster_snapshot` is `nil` when there is nothing to send,
 and the companion treats a missing key and `nil` the same. `export.code` is the codec's own
@@ -485,7 +448,7 @@ ForeverSixtyDB.outbox = {
   export = { character = "Obnoxious-Yell", code = "FS1:...", saved_at = "2026-11-04 14:02", score_visible = false | nil },
 
   sim_request = { character = ..., spec = "warrior-arms", requested_at = ..., gear_code = "FS1:..." } | nil,
-  roster_snapshot = { guild = "OLYMPUS XXVII", members = { { name=..., level=20, spec="warrior-arms", gear_gap=14, build="Arms leveling", seen_at=..., class="WARRIOR" }, ... } } | nil,
+  roster_snapshot = { guild = "OLYMPUS XXVII", members = { { name=..., level=20, spec="warrior-arms", gear_gap=14, seen_at=..., class="WARRIOR" }, ... } } | nil,
   raid_answer = { { character = ..., raid_id = 42, answer = "in", late_minutes = nil, answered_at = 1796753040 }, ... } | nil,
 }
 ```
@@ -509,14 +472,14 @@ Notes for the reader:
   and leaves a hidden character out of the nightly Data addon (contract 5), so no other player's
   tooltip, chat badge, guild tab or group panel shows it; the inbox's `own_score` (contract 3)
   keeps showing it to the player.
-- `export.saved_at` is the player's local wall time as `YYYY-MM-DD HH:MM`. It is what the build
-  dialog compares the site's ack against; the site's own time is in the inbox `ack`, not here.
+- `export.saved_at` is the player's local wall time as `YYYY-MM-DD HH:MM`. It is what the copy
+  box compares the site's ack against; the site's own time is in the inbox `ack`, not here.
 - `sim_request` exists only after the player asked for a sim; `requested_at` and `gear_code` are
   as of that request, so a request made at level 20 is not answered with gear from level 24.
 - `roster_snapshot.members[*]` mirrors the `hello` fields of contract 2 plus `name` and
-  `seen_at`; `build` is the member's build name as that member's addon announced it, and
+  `seen_at`; `spec` is the slug that member's addon announced and
   `gear_gap` is the same integer. The member fields are exactly `name`, `level`, `spec`,
-  `gear_gap`, `build`, `seen_at` and `class`; there is no `scoreDate` here, because the site
+  `gear_gap`, `seen_at` and `class` (no `build`: raid first, 2026-12-10); there is no `scoreDate` here, because the site
   holds the score itself. `seen_at` is `YYYY-MM-DD HH:MM` local. `class` is the classFilename
   from `GetGuildRosterInfo` ("WARRIOR"), absent for a name the client's guild roster does not
   hold yet. A snapshot carries only the members the guild tab has live data for.
