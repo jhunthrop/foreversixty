@@ -1,5 +1,9 @@
 # Forever Sixty
 
+## 2.0.62
+
+A new look: every window is rebuilt in the dark leather and gilt of the website. Raid role lines count who is Going, with the Late in brackets beside them, and the raid answers read as they do on the site and in Discord.
+
 ## 2.0.61
 
 Data for client build 1.60.1.71309, released: 2.0.60 carried the same data but its release checks stopped on two out-of-date tests.
