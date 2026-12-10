@@ -2,7 +2,7 @@
   "spec": "paladin-holy",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-10T16:24:56Z",
+  "generated_at": "2026-12-10T18:08:42Z",
   "bands": [
     {
       "spec": "paladin-holy",
@@ -1099,8 +1099,8 @@
         "finger2: Minor Channeling Ring",
         "main_hand: Taskmaster Axe"
       ],
-      "weights_run_seconds": 5.793892312,
-      "verify_run_seconds": 41.057017544,
+      "weights_run_seconds": 4.783064938,
+      "verify_run_seconds": 34.513031039,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2312,8 +2312,8 @@
         "finger2: Lavishly Jeweled Ring",
         "main_hand: Taskmaster Axe"
       ],
-      "weights_run_seconds": 5.793892312,
-      "verify_run_seconds": 37.491093333,
+      "weights_run_seconds": 4.783064938,
+      "verify_run_seconds": 31.631189695000003,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3670,8 +3670,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 6.662243868,
-      "verify_run_seconds": 45.305957854999996,
+      "weights_run_seconds": 5.49466698,
+      "verify_run_seconds": 38.540983607,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5003,8 +5003,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 6.662243868,
-      "verify_run_seconds": 46.025930114999994,
+      "weights_run_seconds": 5.49466698,
+      "verify_run_seconds": 38.854987162,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6437,8 +6437,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Beacon of Hope"
       ],
-      "weights_run_seconds": 5.217811106,
-      "verify_run_seconds": 31.928651646000002,
+      "weights_run_seconds": 4.49315748,
+      "verify_run_seconds": 25.626951811999998,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7847,8 +7847,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Prophetic Cane"
       ],
-      "weights_run_seconds": 5.217811106,
-      "verify_run_seconds": 31.973878478,
+      "weights_run_seconds": 4.49315748,
+      "verify_run_seconds": 26.094297865999998,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9497,8 +9497,8 @@
         "trinket1: Enriched Seal",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 12.153568757,
-      "verify_run_seconds": 173.477612312,
+      "weights_run_seconds": 10.156115195,
+      "verify_run_seconds": 145.022357385,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11102,8 +11102,8 @@
         "trinket1: Darkspear Voodoo Seal",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 12.153568757,
-      "verify_run_seconds": 169.33250226200002,
+      "weights_run_seconds": 10.156115195,
+      "verify_run_seconds": 141.240927283,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12862,8 +12862,8 @@
         "main_hand: The Hammer of Grace",
         "off_hand: Lei of the Lifegiver"
       ],
-      "weights_run_seconds": 13.537215856,
-      "verify_run_seconds": 690.483786817,
+      "weights_run_seconds": 11.245698318,
+      "verify_run_seconds": 582.00273584,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14553,8 +14553,8 @@
         "trinket2: Shard of the Splithooves",
         "main_hand: Hammer of the Grand Crusader"
       ],
-      "weights_run_seconds": 13.537215856,
-      "verify_run_seconds": 640.795886339,
+      "weights_run_seconds": 11.245698318,
+      "verify_run_seconds": 540.996429739,
       "coverage": {
         "back": {
           "eligible": 472,
@@ -16279,8 +16279,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "main_hand: Hammer of the Grand Crusader"
       ],
-      "weights_run_seconds": 7.645874342,
-      "verify_run_seconds": 379.30940083,
+      "weights_run_seconds": 6.398138202,
+      "verify_run_seconds": 315.0040543,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17940,8 +17940,8 @@
         "trinket2: Burst of Knowledge",
         "main_hand: Hammer of the Grand Crusader"
       ],
-      "weights_run_seconds": 7.645874342,
-      "verify_run_seconds": 361.08890184700005,
+      "weights_run_seconds": 6.398138202,
+      "verify_run_seconds": 301.232257049,
       "coverage": {
         "back": {
           "eligible": 472,
