@@ -905,7 +905,7 @@ describe("BuildDialog, the frame's pure rules", function()
 
 	it("names the planner's own controls in the transfer sections (spec 3.3), and the site once", function()
 		assert.is_truthy(L.windowFromSiteWhat:find("Copy for the game", 1, true))
-		assert.is_truthy(L.windowToSiteWhat:find("Import from addon", 1, true))
+		assert.is_truthy(L.windowToSiteWhat:find("paste box", 1, true))
 		assert.are.equal("foreversixty.gg", L.siteName)
 		assert.is_nil(L.siteHost)
 		assert.are.equal("Paste a build code (Ctrl+V)", L.dialogPaste)

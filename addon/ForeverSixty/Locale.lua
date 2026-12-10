@@ -687,6 +687,8 @@ L.hubBuildOne = "1 build from the site"
 L.chipBuilds = "%d builds from the site"
 -- The footer's Escape hint: closing, or stepping back from a code previewing to the build list.
 L.windowEscClose = "Esc to close"
+-- The Me tab while the copy box is open: Escape gives the column back.
+L.meCopyEscBack = "Esc to go back"
 L.windowEscBack = "Esc for your builds"
 -- The Builds tab's right column (spec section 3.3). Up next: the followed build's next points, a run on one
 -- talent as one row ("Now", "Level 43", "Level 44 to 48"; the rank muted, "4/5").
@@ -705,7 +707,7 @@ L.windowFromSiteWhat = "On the planner, press Copy for the game, then paste here
 L.windowRead = "Read: %s."
 -- To the site: the copy box, and the line under it before a click selects the code.
 L.windowToSite = "To the site"
-L.windowToSiteWhat = "Talents, gear and professions in one code for the planner\226\128\153s Import from addon box."
+L.windowToSiteWhat = "Talents, gear and professions in one code for the sim\226\128\153s paste box."
 L.windowClickToSelect = "Click the box, then press Ctrl+C."
 -- The header's figures: the points waiting to be spent, in the client gold ("1 to spend").
 L.windowToSpend = "%d to spend"

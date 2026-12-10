@@ -62,6 +62,7 @@ surfaces\HubFrame.lua
 surfaces\Hub.lua
 surfaces\HubDraw.lua
 surfaces\CopyBox.lua
+surfaces\CopyBoxFrame.lua
 surfaces\BuildDialog.lua
 surfaces\MeTab.lua
 surfaces\MeFrame.lua

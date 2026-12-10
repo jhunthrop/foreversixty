@@ -124,39 +124,6 @@ describe("BuildDialog, the Ctrl+C claim in copy mode", function()
 		assert.is_false(claimed())
 	end)
 
-	-- L4.4 ruling 2: /fs link.
-	it("holds a /fs link page selected in the box, and the export again after a close", function()
-		local url = "foreversixty.gg/character/us/normal/smoke-gouda"
-		assert.is_true(require("CopyBox").openLink(url, "Smoke Gouda"))
-		mock.runTimers(state)
-		assert.are.equal(url, box():GetText())
-		assert.is_true(box():HasFocus())
-		assert.is_true(BuildDialog.selected)
-		assert.are.equal(string.format(L.dialogLinkLead, "Smoke Gouda"), BuildDialog.copyBox.lead:GetText())
-		-- Fix round 2, item 6: a link reads in the tooltip text colour, not muted, still selected.
-		local function displayColor()
-			local color = mock.lastCall(BuildDialog.copyBox.display, "SetTextColor")
-			return { color[1], color[2], color[3] }
-		end
-		local function hexColor(key)
-			local Theme = require("Theme")
-			local r, g, b = Theme.rgb(Theme.HEX[key])
-			return { r, g, b }
-		end
-		assert.are.same(hexColor("tooltipText"), displayColor())
-		assert.is_true(BuildDialog.copyBox.selection:IsShown())
-		control = true
-		press("C")
-		assert.are.equal(string.format(L.dialogLinkCopied, "Smoke Gouda"), BuildDialog.copyBox.lead:GetText())
-		assert.are.same(hexColor("tooltipText"), displayColor())
-		local export = require("Export").string(DATA)
-		BuildDialog.close()
-		BuildDialog.open("copy")
-		assert.are.equal(export, box():GetText())
-		assert.are.same(hexColor("muted"), displayColor())
-		assert.are.same({}, state.clientWrites)
-	end)
-
 	it("holds the export byte for byte in the box Ctrl+C copies from (fix 3, 3)", function()
 		local ok, export = pcall(require("Export").string, DATA)
 		assert.is_true(ok)

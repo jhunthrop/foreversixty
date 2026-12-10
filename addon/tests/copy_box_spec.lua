@@ -295,7 +295,7 @@ describe("CopyBox, opening", function()
 	it("/fs copy opens CopyBox: the window with the export selected", function()
 		local Options = helper.load("Options")
 		assert.are.same({}, Options.handle("copy"))
-		assert.are.same({ { id = "builds", options = { focus = "copy" } } }, opened)
+		assert.are.same({ { id = "me", options = { focus = "copy" } } }, opened)
 	end)
 
 	it("/fs link opens the link box on a character's site page", function()
@@ -314,5 +314,191 @@ describe("CopyBox, opening", function()
 		Hub.disabled = true
 		assert.is_false(CopyBox.openLink("foreversixty.gg/log/1", "Bob"))
 		assert.are.equal(1, #opened)
+	end)
+end)
+
+-- The box on the Me tab (raid first, Task A2): CopyBox.open draws it in the tab's right column, only a real
+-- Ctrl+C in the focused, wholly selected box claims a copy, and Escape gives the column back. Driven through
+-- the client mock because the claim lives in a key handler on the real box.
+describe("CopyBoxFrame, the box on the Me tab", function()
+	local helper = require("spec_helper")
+	local mock = require("wow_mock")
+	local DATA = {
+		build = "1.60.1.70291",
+		classes = { warrior = { tabs = {
+			{ name = "Arms", talents = {} }, { name = "Fury", talents = {} }, { name = "Protection", talents = {} },
+		} } },
+		weights = {},
+	}
+	local state, Frame, Hub, MeFrame, savedTime, savedControl, control
+
+	before_each(function()
+		state = mock.install({
+			class = { name = "Warrior", token = "WARRIOR" }, race = { name = "Human", token = "Human" },
+			realm = "Ashbringer", region = 1, playerName = "Bob",
+			talents = { { name = "Arms", talents = {} }, { name = "Fury", talents = {} },
+				{ name = "Protection", talents = {} } },
+		})
+		require("Theme").reset()
+		_G.ForeverSixtyDB = {}
+		_G.ForeverSixtyInbox = nil
+		savedTime, savedControl = _G.time, _G.IsControlKeyDown
+		_G.time = function()
+			return 1793800920
+		end
+		control = false
+		_G.IsControlKeyDown = function()
+			return control
+		end
+		helper.load("Prefs")
+		helper.load("Widgets")
+		helper.load("Export")
+		helper.load("Chip")
+		CopyBox = helper.load("CopyBox")
+		Frame = helper.load("CopyBoxFrame")
+		helper.load("MeTab")
+		-- MeFrame registers a hub tab, so loading it builds a fresh hub (spec_helper.HUB_TABS).
+		MeFrame = helper.load("MeFrame")
+		Hub = require("Hub")
+		MeFrame.data, Hub.data = DATA, DATA
+		assert.is_true(CopyBox.open())
+		mock.runTimers(state)
+	end)
+
+	after_each(function()
+		_G.time, _G.IsControlKeyDown = savedTime, savedControl
+		mock.uninstall()
+	end)
+
+	local function box()
+		return Frame.parts.box
+	end
+
+	local function press(key)
+		box():GetScript("OnKeyDown")(box(), key)
+	end
+
+	local function claimed()
+		local before = L.dialogYouCopied:match("^(.-)%%s")
+		return Frame.parts.lead:GetText():sub(1, #before) == before
+	end
+
+	it("opens the Me tab with the export selected in a focused box and no claim", function()
+		assert.are.equal("me", Hub.active)
+		assert.is_true(MeFrame.copying)
+		assert.is_true(box():HasFocus())
+		assert.is_true(Frame.selected)
+		assert.are.equal(L.dialogSelectedLead, Frame.parts.lead:GetText())
+		assert.are.equal(L.meCopyEscBack, Hub.footer.escape:GetText())
+	end)
+
+	it("holds the export byte for byte in the box Ctrl+C copies from", function()
+		local export = require("Export").string(DATA)
+		assert.are.equal(export, box():GetText())
+		assert.is_nil(box():GetText():find(Frame.BREAK, 1, true))
+	end)
+
+	it("claims the copy on Ctrl+C in the focused, selected box, and keeps the box selected", function()
+		control = true
+		local height = Frame.parts.field.height
+		press("C")
+		assert.is_true(claimed())
+		assert.is_truthy(Frame.parts.lead:GetText():find(L.siteName, 1, true))
+		mock.runTimers(state)
+		assert.is_true(box():HasFocus())
+		assert.is_true(Frame.selected)
+		assert.are.equal(height, Frame.parts.field.height)
+		press("C")
+		assert.is_true(claimed())
+	end)
+
+	it("claims nothing for a plain C, an unfocused box, or a click that placed the cursor", function()
+		press("C")
+		assert.is_false(claimed())
+		box():ClearFocus()
+		control = true
+		press("C")
+		assert.is_false(claimed())
+		box():SetFocus()
+		box():GetScript("OnMouseDown")(box())
+		press("C")
+		assert.is_false(claimed())
+		assert.is_nil(Frame.copiedAt)
+	end)
+
+	it("selects it all again on a click in the box, claiming nothing", function()
+		box():GetScript("OnMouseDown")(box())
+		box():GetScript("OnMouseUp")(box())
+		assert.is_false(claimed())
+		assert.is_true(Frame.selected)
+	end)
+
+	it("puts the export's summary and the site's line under the box", function()
+		local parts = Frame.parts
+		assert.are.equal(CopyBox.exportSummary(Frame.exportCode), parts.summary:GetText())
+		assert.is_true(mock.lastCall(parts.field, "SetPoint")[5] > mock.lastCall(parts.lead, "SetPoint")[5])
+		assert.is_true(mock.lastCall(parts.lead, "SetPoint")[5] > mock.lastCall(parts.summary, "SetPoint")[5])
+		assert.are.equal("Not sent to the site yet \194\183 log out to send", parts.seen:GetText())
+	end)
+
+	it("gives the column back on Escape, and drops the claim", function()
+		control = true
+		press("C")
+		box():GetScript("OnEscapePressed")(box())
+		assert.is_nil(MeFrame.copying)
+		assert.is_nil(Frame.copiedAt)
+		assert.is_false(Frame.parts.field:IsShown())
+		assert.is_true(Hub.isShown())
+		assert.are.equal("me", Hub.active)
+		-- A second Escape closes the window.
+		Hub.escape()
+		assert.is_false(Hub.isShown())
+	end)
+
+	it("holds a /fs link page selected in the box, and the export again after it closes", function()
+		local url = "foreversixty.gg/character/us/normal/smoke-gouda"
+		assert.is_true(CopyBox.openLink(url, "Smoke Gouda"))
+		mock.runTimers(state)
+		assert.are.equal(url, box():GetText())
+		assert.is_true(box():HasFocus())
+		assert.are.equal(string.format(L.dialogLinkLead, "Smoke Gouda"), Frame.parts.lead:GetText())
+		assert.is_false(Frame.parts.summary:IsShown())
+		control = true
+		press("C")
+		assert.are.equal(string.format(L.dialogLinkCopied, "Smoke Gouda"), Frame.parts.lead:GetText())
+		Hub.close()
+		assert.is_true(CopyBox.open())
+		assert.are.equal(require("Export").string(DATA), box():GetText())
+		assert.are.same({}, state.clientWrites)
+	end)
+
+	it("scrolls the export with the wheel past its two lines, with the thumb shown", function()
+		local parts = Frame.parts
+		parts.display.GetStringHeight = function()
+			return 40 * 14
+		end
+		Frame.draw(true, 0)
+		assert.is_true(parts.lines.scroll)
+		assert.is_true(parts.bar.thumb:IsShown())
+		parts.clip:GetScript("OnMouseWheel")(parts.clip, -1)
+		assert.are.equal(1, Frame.offset)
+	end)
+
+	it("shows a no-export reason in place of the box", function()
+		local reason = "This character's export cannot be built on this client right now, so there is nothing to copy."
+		require("Export").string = function()
+			return nil, reason
+		end
+		Hub.close()
+		CopyBox.open()
+		assert.is_false(Frame.parts.field:IsShown())
+		assert.are.equal(reason, Frame.parts.lead:GetText())
+	end)
+
+	it("says the sim failed when the inbox's newest sim result did", function()
+		_G.ForeverSixtyInbox = { format = 2, messages = { { type = "sim_result", failed = true } } }
+		Hub.close()
+		CopyBox.open()
+		assert.are.equal(L.dialogSimFailed, Frame.parts.sim:GetText())
 	end)
 end)
