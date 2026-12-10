@@ -350,13 +350,15 @@ type engineChange struct {
 //     column on the bump's entry, or every report from an older companion
 //     fails the sample.
 //
-// 0.6.1 (fight end), 0.6.2 (spec) and 0.6.3 (boss health on a wipe)
-// changed fights and summaries, not event rows, so they excuse nothing.
+// 0.6.1 (fight end), 0.6.2 (spec), 0.6.3 (boss health on a wipe) and
+// 0.6.4 (boss pool, encounter name, class from own casts) changed fights
+// and summaries, not event rows, so they excuse nothing.
 var engineChanges = []engineChange{
 	{version: "0.6.0"},
 	{version: "0.6.1"},
 	{version: "0.6.2"},
 	{version: "0.6.3"},
+	{version: "0.6.4"},
 }
 
 // excusedColumns is the set of columns the versions after stored, up to
