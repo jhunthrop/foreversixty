@@ -1,0 +1,503 @@
+{
+ "build": "1.60.1.71346",
+ "search_totals": {
+  "AreaTable": 72,
+  "ArmorLocation": 0,
+  "ChrClasses": 0,
+  "ChrRaces": 19,
+  "CurvePoint": 1913,
+  "DungeonEncounter": 28,
+  "Faction": 2,
+  "ItemArmorQuality": 0,
+  "ItemArmorShield": 0,
+  "ItemArmorTotal": 0,
+  "ItemDamageOneHand": 0,
+  "ItemDamageRanged": 0,
+  "ItemDamageThrown": 0,
+  "ItemDamageTwoHand": 0,
+  "ItemDamageWand": 0,
+  "ItemEffect": 72,
+  "ItemSet": 9,
+  "ItemSetSpell": 54,
+  "ItemXItemEffect": 44,
+  "JournalEncounter": 0,
+  "JournalEncounterItem": 0,
+  "JournalInstance": 0,
+  "ManifestInterfaceData": 0,
+  "Map": 8,
+  "MapDifficulty": 3,
+  "RandPropPoints": 0,
+  "SkillLine": 7,
+  "SkillLineAbility": 90,
+  "SkillLineXTraitTree": 0,
+  "SkillRaceClassInfo": 1,
+  "Spell": 1982,
+  "SpellAuraOptions": 241,
+  "SpellCastTimes": 0,
+  "SpellClassOptions": 119,
+  "SpellCooldowns": 103,
+  "SpellDescriptionVariables": 3,
+  "SpellDuration": 4,
+  "SpellEffect": 1764,
+  "SpellEquippedItems": 126,
+  "SpellItemEnchantment": 10,
+  "SpellLevels": 119,
+  "SpellMisc": 2296,
+  "SpellName": 1982,
+  "SpellPower": 124,
+  "SpellRadius": 1,
+  "SpellRange": 0,
+  "SpellReagents": 201,
+  "SpellShapeshift": 39,
+  "SpellTargetRestrictions": 294,
+  "SpellXDescriptionVariables": 12,
+  "Talent": 0,
+  "TalentTab": 0,
+  "TraitCond": 1,
+  "TraitCurrency": 0,
+  "TraitDefinition": 31,
+  "TraitDefinitionEffectPoints": 43,
+  "TraitEdge": 24,
+  "TraitNode": 88,
+  "TraitNodeEntry": 34,
+  "TraitNodeGroup": 0,
+  "TraitNodeGroupXTraitNode": 301,
+  "TraitNodeXTraitNodeEntry": 15
+ },
+ "tables": {
+  "AreaTable": {
+   "added": 3,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "995acebf1800f1ef653be3b37bd2b03cf66bc6f0b32ba455238e63319d605636",
+   "withheld": 0
+  },
+  "ArmorLocation": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "e13b149874fe9f8075411009f9c4e0d4140dd3298a647700feb155e6ad71f2fa",
+   "withheld": 0
+  },
+  "ChrClasses": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "e08c2f00e1652ff6857734915d649a80d8a2a86419986f59dbe82ba3a6975597",
+   "withheld": 0
+  },
+  "ChrRaces": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "8d61c45ec7d23535c3916642ae4b3a8341e38ac0cdca817144536b954488bd23",
+   "withheld": 0
+  },
+  "CurvePoint": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "b1783e0b60daf39577d230dc8e4c4d1a31cf2dd658c2c9806f065b946e443c9f",
+   "withheld": 26
+  },
+  "DungeonEncounter": {
+   "added": 18,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "b9fc4817d8e1913a6f93c4c4b2df80117d6f94a0f4d56e963f532ee197fb2cba",
+   "withheld": 0
+  },
+  "Faction": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "e2751652e3c5047fb872796e695f5eeb6688acdcd6816d3ccb9cd1df3d6fd538",
+   "withheld": 0
+  },
+  "ItemArmorQuality": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "1411c5bd3f36fc9faa8e27b6eb5dd29b839ad85880a19ba83e2cee7f5bdd7354",
+   "withheld": 0
+  },
+  "ItemArmorShield": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "741b0d7741dc4c91be5b45d3ced30a8198c3178ecdbdffe9bb055bb7479a8ff9",
+   "withheld": 0
+  },
+  "ItemArmorTotal": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "2cfdf38cc7dea5a92ca494eab45b4940d3415d3a137f6473716173d2d6413189",
+   "withheld": 0
+  },
+  "ItemDamageOneHand": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "591fd04d419f2cf878e614bec4c37aed120f00291c82b0c54799a24afbce6f7f",
+   "withheld": 0
+  },
+  "ItemDamageRanged": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "8b1516f55d59eaa4e7c42f6ce1d7554dd263224cc7c54e482f6cb84f94a84095",
+   "withheld": 0
+  },
+  "ItemDamageThrown": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "8e22434b5099a25f5bf07807088373d86d3486ecee79168a0c25ebf0e1384626",
+   "withheld": 0
+  },
+  "ItemDamageTwoHand": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "36061d34a6a15fc594be9a69afa0e5f29d1e4892fe88e593e2fac67539ff3f44",
+   "withheld": 0
+  },
+  "ItemDamageWand": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "652c2f8ea55caec49be8eff4a19249ef9b50a378482beb09fc907ccf3b684365",
+   "withheld": 0
+  },
+  "ItemEffect": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "91cb8d9389de3088660965501c1ca720050abd48655e3369efb55565dcee5b99",
+   "withheld": 1
+  },
+  "ItemSet": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "227cea07f3595d34662640c5c761e56c6a3ea2867b84ec5ef53cceccab3298db",
+   "withheld": 0
+  },
+  "ItemSetSpell": {
+   "added": 12,
+   "changed": 0,
+   "removed": 1,
+   "sha256": "4fed4e2a572bf4d7be94d44735c9d84f59d83aa9d204cd26b6097a0815630c12",
+   "withheld": 0
+  },
+  "ItemXItemEffect": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "34545365043a710f0fc9a312fc547dec0162ac5b9ee97d5c58be1ff918bb7fd8",
+   "withheld": 0
+  },
+  "JournalEncounter": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "eba7b8736ae82687ab241c0e2ffb074603c3bc203be0e8958387e7b3fa90e1d5",
+   "withheld": 0
+  },
+  "JournalEncounterItem": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "8c809201732c73090d83849e0bb5a94aee00cd9b8cf1ce1cbf123b9813eef773",
+   "withheld": 0
+  },
+  "JournalInstance": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "24d0304b6b9946abcb20706c90057f6acbfbf58b7b6b4c3cdfdb4eb1dd2c8374",
+   "withheld": 0
+  },
+  "ManifestInterfaceData": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "43e8fd42baedce97e83ff988e4c5fe16fdd142a9077e49a140e13602ad4f9d1d",
+   "withheld": 0
+  },
+  "Map": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "0f5440c01cdf570db47fe63852c689bf1096c89735b3777cb22eedf4057c72ce",
+   "withheld": 0
+  },
+  "MapDifficulty": {
+   "added": 0,
+   "changed": 1,
+   "removed": 0,
+   "sha256": "0b399d4ba71899d11c9bb1f7cab1716926d037a270689c5b18b210bb970b664b",
+   "withheld": 0
+  },
+  "RandPropPoints": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "e4a41af2ea8dc344c0c1ce36b26cba741b7f393cb74197e52d9893e6cb223db5",
+   "withheld": 0
+  },
+  "SkillLine": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "f3867d43ab42d1f5278e6e5028d0151bc06e4ef8e5cbd790a20df6ee57aa654d",
+   "withheld": 0
+  },
+  "SkillLineAbility": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "ecdc96fca011a72281802b0a10e6e36dbcc9c072c2dfae93b5ceaa9f31aa74e7",
+   "withheld": 0
+  },
+  "SkillLineXTraitTree": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "e6774240ba1fda84bef060fda0d0b23e42d5ae9b4d8ae3323f7ccb31f38c5760",
+   "withheld": 0
+  },
+  "SkillRaceClassInfo": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "18ea77eac96dcc3a0a7b4935670d25725b7a613476190b99ccb26c3015ffb33f",
+   "withheld": 0
+  },
+  "Spell": {
+   "added": 65,
+   "changed": 20,
+   "removed": 0,
+   "sha256": "930d36c27f4373a4b78ea15f95b87ee3c95e8a7048e2e73023120ad7267b5ab8",
+   "withheld": 31
+  },
+  "SpellAuraOptions": {
+   "added": 0,
+   "changed": 3,
+   "removed": 8,
+   "sha256": "a9f2f9abd4306fcdbc6aaa7d280336d38aee17b90b1b0a91acdb87f24394f51e",
+   "withheld": 1
+  },
+  "SpellCastTimes": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "f94e1e3a3495d11af875fd7b007124fdd660a19ba626bc1de00a609da81f25d8",
+   "withheld": 0
+  },
+  "SpellClassOptions": {
+   "added": 5,
+   "changed": 0,
+   "removed": 1,
+   "sha256": "52fc1850a2f460cbb573ea62a8e7a6fabe64a434fcabade51d5396de25f81a1b",
+   "withheld": 2
+  },
+  "SpellCooldowns": {
+   "added": 8,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "f7b4b7f2b9569266c49b4b3412c9524761af5061646b8c731cce8a078a440c8d",
+   "withheld": 6
+  },
+  "SpellDescriptionVariables": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "79df159a5e88db2474404384781877c9f2f899e99f93a4008d37662db9a02f5b",
+   "withheld": 0
+  },
+  "SpellDuration": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "a501561ca3923473b6e7389773de6fe275df3bf1815ed51bb62cad80482a6f99",
+   "withheld": 0
+  },
+  "SpellEffect": {
+   "added": 136,
+   "changed": 126,
+   "removed": 1,
+   "sha256": "2398c070c8d928d9ed271c3bfd2ac1b8ad7ff23e2cc6ce386fee2b7d55a0c78e",
+   "withheld": 15
+  },
+  "SpellEquippedItems": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "79ca71d34e94e5170c20d6f421ed9c5023e5cdda79f8e170421134f6588ef30e",
+   "withheld": 33
+  },
+  "SpellItemEnchantment": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "730a40dfa21572097b8baae708dd3d2213b1ca0a0fbfaacdc31f7a945cea6ca9",
+   "withheld": 0
+  },
+  "SpellLevels": {
+   "added": 11,
+   "changed": 3,
+   "removed": 0,
+   "sha256": "c0475f77a98148929343423ec1f58f03541f26049d267c7255f98be975b4b1fe",
+   "withheld": 2
+  },
+  "SpellMisc": {
+   "added": 88,
+   "changed": 34,
+   "removed": 0,
+   "sha256": "683940e6da19fd39a9524851edc750cd46ef367a74ec0a7f34a9c0939d33d453",
+   "withheld": 12
+  },
+  "SpellName": {
+   "added": 65,
+   "changed": 3,
+   "removed": 0,
+   "sha256": "c70fc0eec1adfbbe31cc4e994e66ed2d96bc23d85275c12c785a35dd0cb31263",
+   "withheld": 31
+  },
+  "SpellPower": {
+   "added": 5,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "50ce2a7e89c7e6bf1403aaa0bf0a1bf3e8c35331601e368f48a1e4a0f50b486a",
+   "withheld": 35
+  },
+  "SpellRadius": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "0012d7de3a0c45f2a290790c5a3aff332623c3b38ed71749a6157c300f13805b",
+   "withheld": 0
+  },
+  "SpellRange": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "30734ead3acfb44c57737ed7c9f8ff2feafda2fbffa291711d4c4afef989b1b3",
+   "withheld": 0
+  },
+  "SpellReagents": {
+   "added": 0,
+   "changed": 191,
+   "removed": 0,
+   "sha256": "53f86e2af991ad7c0cd73f3fef7a5a4fdb31e2849431ee04306bbffa49b62060",
+   "withheld": 0
+  },
+  "SpellShapeshift": {
+   "added": 1,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "cb73f392dcd8a2c7fbdacb86c59177fc104b410387b824ff19e6708cf8278e40",
+   "withheld": 0
+  },
+  "SpellTargetRestrictions": {
+   "added": 9,
+   "changed": 2,
+   "removed": 3,
+   "sha256": "58ed01a4ed78a25e6009dce251b2f3961d11d6bdbc06d8cfa633e4e627ef24ef",
+   "withheld": 7
+  },
+  "SpellXDescriptionVariables": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "107b3d23691955ed29b9f7a51705423b88e91a6672d1579ca53b8db59c3ddef3",
+   "withheld": 0
+  },
+  "Talent": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "ef5518c5a3aaa7458e074a7e41e87837f8a1c74da00938244019e2e8c0428b4a",
+   "withheld": 0
+  },
+  "TalentTab": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "9539a388c0e697381f7574247488da528f2647099db4c39096bdb2a8695139b9",
+   "withheld": 0
+  },
+  "TraitCond": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "a31a62336d785cc8a5b4bf98a5bc27c62917ecbdcdc26a1a8e87188f70cc894a",
+   "withheld": 0
+  },
+  "TraitCurrency": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "b2d6ef2dd53501743263af16368e3b2808f917a2356fd9ada6d0870b15c90ef5",
+   "withheld": 0
+  },
+  "TraitDefinition": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "2f5ed7e34ff6b2d648efeb7560c12feb08d29aa4a98e093000d26eb536d5f991",
+   "withheld": 0
+  },
+  "TraitDefinitionEffectPoints": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "35ab256cc265f20197bd1c6b41d0aae6e4c1b4d36338ebb23fe3c9c379ea57b8",
+   "withheld": 0
+  },
+  "TraitEdge": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "f9ca4c42cfa671c7e8b7bb80f12854a1a62a8a78d86e18b4205b3015219c2d85",
+   "withheld": 0
+  },
+  "TraitNode": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "b464b5ce83bee1abc213445d9ff141df6721f2111e1efecc1558f491e21621fb",
+   "withheld": 0
+  },
+  "TraitNodeEntry": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "b8af8d51dcee7f47d302ac292f65315d8b957fd0dcac060b229f71f84226b4cc",
+   "withheld": 0
+  },
+  "TraitNodeGroup": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "84a49cd14fb71f1ace9e139ad44aeebc80172e430e2152756a6cfe6882e875cf",
+   "withheld": 0
+  },
+  "TraitNodeGroupXTraitNode": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "8f3c52a658fef99616d495b42041afc8d0119833fa805e3bf04ed1d0837dc3d4",
+   "withheld": 0
+  },
+  "TraitNodeXTraitNodeEntry": {
+   "added": 0,
+   "changed": 0,
+   "removed": 0,
+   "sha256": "707904b63bcf5908b7c10552cb692e22daf4c30b6779a9b02bbdb091fb4cfd7c",
+   "withheld": 0
+  }
+ }
+}
