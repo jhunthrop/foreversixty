@@ -165,7 +165,7 @@ func TestExportsRefuseNonsense(t *testing.T) {
 // before is claimed by whoever syncs it first.
 // TestPutExportsStampsSourceAddonAndCapturedAt is spec
 // docs/superpowers/specs/2026-09-22-battlenet-first-design.md §2.4: the addon path always
-// writes source='addon', captured_at=now() — even when it overwrites a row a previous addon
+// writes source='addon', captured_at=now() for a new or changed export — even when it overwrites a row a previous addon
 // export already claimed.
 func TestPutExportsStampsSourceAddonAndCapturedAt(t *testing.T) {
 	h := newHarness(t)
@@ -185,6 +185,59 @@ func TestPutExportsStampsSourceAddonAndCapturedAt(t *testing.T) {
 	}
 	if time.Since(capturedAt) > time.Minute {
 		t.Fatalf("captured_at = %v, want stamped to roughly now", capturedAt)
+	}
+}
+
+// TestPutExportsKeepsCapturedAtWhenTheExportIsUnchanged: the companion re-sends every saved
+// character on each sync, and a re-sent save is not a newer capture. Moving captured_at on it
+// let an old addon save outrank every later Battle.net refresh.
+func TestPutExportsKeepsCapturedAtWhenTheExportIsUnchanged(t *testing.T) {
+	h := newHarness(t)
+	ctx := context.Background()
+	export := Export{Name: "Kiloz", Ruleset: "normal", Region: "us", Export: "FS1:1.60.1.70790:warrior:orc:0/0/0:"}
+	if err := h.store.PutExports(ctx, h.owner, []Export{export}); err != nil {
+		t.Fatal(err)
+	}
+	past := time.Now().Add(-time.Hour).UTC().Truncate(time.Second)
+	if _, err := h.pool.Exec(ctx, `update addon_exports set captured_at = $1 where character_key = 'us/normal/kiloz'`, past); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.store.PutExports(ctx, h.owner, []Export{export}); err != nil {
+		t.Fatal(err)
+	}
+	var capturedAt time.Time
+	if err := h.pool.QueryRow(ctx, `select captured_at from addon_exports where character_key = 'us/normal/kiloz'`).
+		Scan(&capturedAt); err != nil {
+		t.Fatal(err)
+	}
+	if !capturedAt.Equal(past) {
+		t.Fatalf("captured_at = %v, want it kept at %v for an unchanged export", capturedAt, past)
+	}
+}
+
+// TestPutExportsRefusesAnOlderSaveOfALowerLevel: characters never lose levels, so an export
+// below the level on file is an old save (a stale SavedVariables) and must not replace it.
+func TestPutExportsRefusesAnOlderSaveOfALowerLevel(t *testing.T) {
+	h := newHarness(t)
+	ctx := context.Background()
+	current := "FS1:1.60.1.71309:hunter:night-elf:0/0/0:|level=60"
+	if _, err := h.pool.Exec(ctx,
+		`insert into addon_exports (character_key, user_id, region, ruleset, name, export, source, captured_at)
+		 values ('us/pvp/laser', $1, 'us', 'pvp', 'Laser', $2, 'blizzard', now() - interval '4 days')`,
+		h.owner, current); err != nil {
+		t.Fatal(err)
+	}
+	stale := Export{Name: "Laser", Ruleset: "pvp", Region: "us", Export: "FS1:1.60.1.70938:hunter:night-elf:0/0/0:|level=46"}
+	if err := h.store.PutExports(ctx, h.owner, []Export{stale}); err != nil {
+		t.Fatal(err)
+	}
+	var source, export string
+	if err := h.pool.QueryRow(ctx, `select source, export from addon_exports where character_key = 'us/pvp/laser'`).
+		Scan(&source, &export); err != nil {
+		t.Fatal(err)
+	}
+	if source != "blizzard" || export != current {
+		t.Fatalf("row = %s %q, want the level 60 Battle.net build kept", source, export)
 	}
 }
 

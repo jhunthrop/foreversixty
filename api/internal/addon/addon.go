@@ -20,6 +20,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/builds"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/events"
+	"github.com/jhunthrop/foreversixty/api/internal/fs1"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
@@ -235,15 +236,29 @@ func (s *Store) deleteCharacter(ctx context.Context, userID int64, key string) e
 // stealing it.
 //
 // seen_at moves on every accepted upload, because the inbox ack tells the addon when the site
-// last received the character; updated_at moves only when the export text differs, so it still
-// means "the export changed" (the ack carries it as export_changed_at).
+// last received the character; updated_at, captured_at and source move only when the export
+// text differs. The companion re-sends every saved character on each sync, and a re-sent save
+// is not a newer capture: stamping it now() let an old addon save outrank every later
+// Battle.net refresh (bnetimport's newest-captured_at-wins rule).
 func (s *Store) putOneExport(ctx context.Context, tx pgx.Tx, userID int64, key, region, ruleset string, e Export) error {
+	stale, err := olderSaveOnFile(ctx, tx, userID, key, e.Export)
+	if err != nil {
+		return err
+	}
+	if stale {
+		s.logger().Info("addon", "op", "stale_export", "key", key)
+		return nil
+	}
 	tag, err := tx.Exec(ctx,
 		`insert into addon_exports (character_key, user_id, region, ruleset, name, export, source, captured_at, updated_at, seen_at)
 		 values ($1, $2, $3, $4, $5, $6, 'addon', now(), now(), now())
 		 on conflict (character_key) do update set
 		   user_id = excluded.user_id, export = excluded.export,
-		   source = 'addon', captured_at = now(), seen_at = now(),
+		   seen_at = now(),
+		   source = case when addon_exports.export is distinct from excluded.export
+		                 then 'addon' else addon_exports.source end,
+		   captured_at = case when addon_exports.export is distinct from excluded.export
+		                      then now() else addon_exports.captured_at end,
 		   updated_at = case when addon_exports.export is distinct from excluded.export
 		                     then now() else addon_exports.updated_at end
 		 where addon_exports.user_id = excluded.user_id`,
@@ -893,4 +908,26 @@ func (s *Service) queueBuild(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteOK(w, r, http.StatusCreated, map[string]string{"build_id": in.BuildID})
+}
+
+// olderSaveOnFile reports whether export is an old save of a character whose row on file is
+// already at a higher level: characters never lose levels, so a lower-level export is a stale
+// SavedVariables (an old install, an old client build) and must not replace a newer build.
+// Rows owned by another account, or either side without a level, never count as stale.
+func olderSaveOnFile(ctx context.Context, tx pgx.Tx, userID int64, key, export string) (bool, error) {
+	var onFile string
+	err := tx.QueryRow(ctx,
+		`select export from addon_exports where character_key = $1 and user_id = $2`, key, userID).Scan(&onFile)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return false, nil
+	}
+	if err != nil {
+		return false, fmt.Errorf("addon: read export on file %s: %w", key, err)
+	}
+	incoming, okIn := fs1.Decode(export)
+	stored, okOn := fs1.Decode(onFile)
+	if !okIn || !okOn || !incoming.HasLevel || !stored.HasLevel {
+		return false, nil
+	}
+	return incoming.Level < stored.Level, nil
 }
