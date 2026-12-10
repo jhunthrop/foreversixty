@@ -34,34 +34,5 @@
         "warrior"
       ]
     }
-  ],
-  "talents": [
-    {
-      "id": 104773,
-      "name": "Convection",
-      "icon": "spell_nature_wispsplode",
-      "class": "shaman",
-      "tree": "Elemental",
-      "spec_name": "Elemental",
-      "max_rank": 5
-    },
-    {
-      "id": 104766,
-      "name": "Elemental Fury",
-      "icon": "spell_fire_volcano",
-      "class": "shaman",
-      "tree": "Elemental",
-      "spec_name": "Elemental",
-      "max_rank": 5
-    }
-  ],
-  "guides": [
-    {
-      "class": "shaman",
-      "spec": "elemental",
-      "spec_name": "Elemental",
-      "role": "dps",
-      "icon": "spell_nature_lightning"
-    }
   ]
 }

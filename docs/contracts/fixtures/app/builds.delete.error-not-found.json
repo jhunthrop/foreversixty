@@ -1,9 +1,0 @@
-{
-  "ok": false,
-  "data": null,
-  "error": {
-    "code": "not_found",
-    "message": "no such build on your list"
-  },
-  "request_id": "9f2c41d07ab3e655"
-}

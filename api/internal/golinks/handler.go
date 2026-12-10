@@ -190,7 +190,7 @@ func linkFields(l Link) map[string]string {
 		fields["slug"] = "lowercase letters, digits and dashes, up to 40"
 	}
 	if !ValidTarget(l.Target) {
-		fields["target"] = "a path on this site, like /guides"
+		fields["target"] = "a path on this site, like /bis"
 	}
 	if !ValidLabel(l.Label) {
 		fields["label"] = "a name for the table, up to 80 characters"

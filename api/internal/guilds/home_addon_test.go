@@ -136,13 +136,13 @@ func TestHomeRosterCarriesTheNewestAddonSnapshot(t *testing.T) {
 	}
 	thorgrim := byName["Thorgrim"].Addon
 	if thorgrim == nil || thorgrim.Level == nil || *thorgrim.Level != 52 || thorgrim.Spec == nil || *thorgrim.Spec != "warrior-arms" || thorgrim.GearGap != nil ||
-		thorgrim.Build == nil || *thorgrim.Build != "Arms raid" || thorgrim.SeenAt != "2026-11-04 14:01" ||
+		thorgrim.SeenAt != "2026-11-04 14:01" ||
 		!thorgrim.SnapshotAt.Equal(newer) {
 		t.Fatalf("Thorgrim's addon = %+v, want the newer snapshot's line", thorgrim)
 	}
 	healbot := byName["Healbot"].Addon
-	if healbot == nil || healbot.Level == nil || *healbot.Level != 40 || healbot.GearGap != nil || healbot.Build != nil || healbot.SeenAt != "2026-11-04 13:55" {
-		t.Fatalf("Healbot's addon = %+v, want level 40, no gear gap (the addon's own figure never shows; these rows have no gear for the site to measure) and a null build (matched by name, any case)", healbot)
+	if healbot == nil || healbot.Level == nil || *healbot.Level != 40 || healbot.GearGap != nil || healbot.SeenAt != "2026-11-04 13:55" {
+		t.Fatalf("Healbot's addon = %+v, want level 40, no gear gap (the addon's own figure never shows; these rows have no gear for the site to measure) (matched by name, any case)", healbot)
 	}
 	if loner := byName["Loner"].Addon; loner != nil {
 		t.Fatalf("Loner's addon = %+v, want null: only the older snapshot carried him", loner)
@@ -159,13 +159,13 @@ func TestHomeRosterCarriesTheNewestAddonSnapshot(t *testing.T) {
 	if got, want := string(thorgrimRaw["snapshot_at"]), `"`+newer.Format(time.RFC3339)+`"`; got != want {
 		t.Fatalf("Thorgrim's addon.snapshot_at = %s, want %s", got, want)
 	}
-	for _, key := range []string{"level", "spec", "gear_gap", "build", "seen_at", "snapshot_at"} {
+	for _, key := range []string{"level", "spec", "gear_gap", "seen_at", "snapshot_at"} {
 		if _, ok := thorgrimRaw[key]; !ok {
 			t.Errorf("Thorgrim's addon has no %q key: %s", key, raws["Thorgrim"])
 		}
 	}
-	if string(byNameRaw(t, top, "Healbot")["build"]) != "null" {
-		t.Fatalf("Healbot's addon.build = %s, want null", byNameRaw(t, top, "Healbot")["build"])
+	if _, ok := thorgrimRaw["build"]; ok {
+		t.Errorf("Thorgrim's addon still carries a build: %s", raws["Thorgrim"])
 	}
 }
 
@@ -250,7 +250,10 @@ func TestHomeAddonFieldsAreNullWithoutGearConsent(t *testing.T) {
 	_, top := readHomeRaw(t, h, gid, reader)
 
 	hb := byNameRaw(t, top, "Healbot")
-	for _, key := range []string{"level", "spec", "gear_gap", "build"} {
+	if _, ok := hb["build"]; ok {
+		t.Errorf("Healbot's addon still carries a build: %s", hb["build"])
+	}
+	for _, key := range []string{"level", "spec", "gear_gap"} {
 		if got, ok := hb[key]; !ok || string(got) != "null" {
 			t.Errorf("roster-consent Healbot addon.%s = %s (present %v), want an explicit null", key, got, ok)
 		}
@@ -288,8 +291,8 @@ func TestHomePendingRowCarriesTheAddonLine(t *testing.T) {
 	if a == nil || a.SeenAt != "2026-11-04 10:00" {
 		t.Fatalf("pending Newbie addon = %+v, want the snapshot line", a)
 	}
-	if a.Level != nil || a.Spec != nil || a.GearGap != nil || a.Build != nil {
-		t.Fatalf("pending Newbie (roster consent) addon = %+v, want the four gated fields null", a)
+	if a.Level != nil || a.Spec != nil || a.GearGap != nil {
+		t.Fatalf("pending Newbie (roster consent) addon = %+v, want the three gated fields null", a)
 	}
 }
 

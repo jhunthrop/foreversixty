@@ -122,7 +122,6 @@ type RosterMember struct {
 	Level   int    `json:"level"`
 	Spec    string `json:"spec"`
 	GearGap int    `json:"gear_gap"`
-	Build   string `json:"build"`
 	SeenAt  string `json:"seen_at"`
 	// Class is the client's classFilename from GetGuildRosterInfo ("WARRIOR"); absent from an
 	// older addon and for a name the guild roster did not hold.
@@ -276,7 +275,7 @@ func (m RosterMember) valid() bool {
 	if m.Level < 1 || m.Level > simapi.MaxLevel {
 		return false
 	}
-	if !plainText(m.Spec) || !plainText(m.Build) || !plainText(m.Class) {
+	if !plainText(m.Spec) || !plainText(m.Class) {
 		return false
 	}
 	_, err := time.Parse(sims.RequestedAtLayout, m.SeenAt)

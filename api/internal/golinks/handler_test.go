@@ -186,7 +186,7 @@ func TestCreateValidatesAndRefusesATakenSlug(t *testing.T) {
 			t.Errorf("create %s = %d %s, want %d naming %q", c.body, rec.Code, rec.Body, c.want, c.field)
 		}
 	}
-	rec := serve(t, f, http.MethodPost, "/v1/admin/golinks", `{"slug":"reddit-tbc","target":"/guides","label":" TBC post "}`, owner)
+	rec := serve(t, f, http.MethodPost, "/v1/admin/golinks", `{"slug":"reddit-tbc","target":"/bis","label":" TBC post "}`, owner)
 	if rec.Code != http.StatusCreated || f.links["reddit-tbc"].Label != "TBC post" {
 		t.Fatalf("create = %d %s, stored %+v", rec.Code, rec.Body, f.links["reddit-tbc"])
 	}

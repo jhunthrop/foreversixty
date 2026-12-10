@@ -19,7 +19,7 @@ func TestValidSlug(t *testing.T) {
 }
 
 func TestValidTargetKeepsEveryLinkOnTheSite(t *testing.T) {
-	for _, s := range []string{"/", "/guides", "/sim", "/bis/hunter/marksmanship", "/premium?plan=guild", "/guides#rogue"} {
+	for _, s := range []string{"/", "/bis", "/sim", "/bis/hunter/marksmanship", "/premium?plan=guild", "/bis#rogue"} {
 		if !ValidTarget(s) {
 			t.Errorf("ValidTarget(%q) = false", s)
 		}

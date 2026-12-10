@@ -322,7 +322,6 @@ func TestOutboxV1FixtureGolden(t *testing.T) {
 				Level   int    `json:"level"`
 				Spec    string `json:"spec"`
 				GearGap int    `json:"gear_gap"`
-				Build   string `json:"build"`
 				SeenAt  string `json:"seen_at"`
 				Class   string `json:"class"`
 			} `json:"members"`
