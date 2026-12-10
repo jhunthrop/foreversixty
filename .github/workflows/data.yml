@@ -337,6 +337,10 @@ jobs:
       # runs here while they are on disk; the engine fork's conformance fixtures are
       # copied from its output (sim/conformance/trainables.go).
       - run: uv run python -m pipeline trainables --build "$BUILD"
+      # equip-skills.json (who equips which weapon and armour, from what level) reads the
+      # raw SkillLine, SkillLineAbility and SkillRaceClassInfo tables, so it runs while they
+      # are on disk; the guild Loot tab and tests/test_bis_class_usable.py read it.
+      - run: uv run python -m pipeline equip-skills --build "$BUILD"
       - run: uv run python -m pipeline levels --build "$BUILD"
       - run: uv run python -m pipeline icons --build "$BUILD"
       - run: uv run python -m pipeline tree-art --build "$BUILD"

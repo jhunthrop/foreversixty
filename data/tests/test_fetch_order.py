@@ -45,3 +45,14 @@ def test_a_stage_runs_after_the_stage_it_reads(producer: str, consumer: str) -> 
     assert stages.index(producer) < stages.index(consumer), (
         f"`{consumer}` reads what `{producer}` writes, but the fetch job runs it first: {stages}"
     )
+
+
+#: Per-build files a data contract reads off the active build, with the stage that writes
+#: them. equip-skills.json was written by hand for 1.60.1.70790 only, so 71037, 71309 and
+#: 71346 landed without it and tests/test_bis_class_usable.py had nothing to read.
+PER_BUILD_EMITTERS = ["equip-skills"]
+
+
+@pytest.mark.parametrize("stage", PER_BUILD_EMITTERS)
+def test_the_fetch_job_writes_every_per_build_file(stage: str) -> None:
+    assert stage in fetch_job_stages(), f"the fetch job never runs `pipeline {stage}`"
