@@ -68,8 +68,8 @@ Theme.HEX = {
 	warn = LG.warn,
 	--- An error line's ink.
 	dangerInk = LG.dangerInk,
-	--- A scroll track one step lighter than `border`, so the guild tab's track reads on the panel.
-	scrollTrack = C.legacy.lineWarm,
+	--- A scroll track: the inset field's edge, so the guild tab's track reads on the panel leather.
+	scrollTrack = LG.lineInset,
 	--- The score tiers on the dark panel, the site's rarity text colours (Theme.PANEL_TIER).
 	rareBright = C.rarity.rareText,
 	epicBright = C.rarity.epicText,
@@ -111,9 +111,9 @@ Theme.HEX = {
 	--- A text link (going somewhere) and the link under the cursor: gilt, brighter on hover.
 	link = LG.metalGilt,
 	linkHover = LG.metalGiltHi,
-	--- A gain and a loss as the site writes them (the item tooltip's verdict, spec section 7).
-	gain = C.forever.gain,
-	loss = C.forever.warn,
+	--- A gain and a loss in the dark ledger's marks (the item tooltip's verdict, spec section 7).
+	gain = LG.up,
+	loss = LG.warn,
 }
 
 --- The alpha each Theme.HEX key carries when its token is not opaque on the web (Tokens.alpha at the
