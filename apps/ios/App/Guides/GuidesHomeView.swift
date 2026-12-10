@@ -13,7 +13,7 @@ struct GuidesHomeView: View {
     var body: some View {
         switch phase {
         case .loading: GuidesHomeSkeleton()
-        case .notCached: GuidesNotCached(text: Copy.guidesListNotCached)
+        case .notCached: StaticNotCached(text: Copy.guidesListNotCached)
         case .failed: ReportsErrorCard(text: Copy.guidesError, retry: retry)
         case let .loaded(home, _): loaded(home)
         }
@@ -25,7 +25,7 @@ struct GuidesHomeView: View {
                 YourGuideCard(spec: mine, build: home.build, saved: home.saved.isSaved(mine.spec)) { openGuide(mine) }
                     .padding(.bottom, 4)
             }
-            GuideSectionLabel(text: Copy.guidesClasses)
+            StaticSectionLabel(text: Copy.guidesClasses)
             ClassGrid(cells: GuidesIndexLogic.cells(home.index), open: openClass)
             Text(home.saved.footer(home.index))
                 .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
@@ -45,7 +45,7 @@ struct YourGuideCard: View {
     var body: some View {
         Button(action: open) {
             HStack(alignment: .center, spacing: 14) {
-                SpecIcon(icon: spec.icon, build: build, size: GuidesLayout.headIcon)
+                SpecIcon(icon: spec.icon, build: build, size: StaticLayout.headIcon)
                 VStack(alignment: .leading, spacing: 4) {
                     Label12(Copy.guidesYours, color: FSColor.ledgerMetalGilt)
                     Text(spec.title).font(ScaledType.sec).foregroundStyle(ClassColor.of(spec.classSlug))
@@ -65,8 +65,8 @@ struct YourGuideCard: View {
                 Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
-            .padding(GuidesLayout.cardPadding)
-            .frame(maxWidth: .infinity, minHeight: GuidesLayout.yourCard, alignment: .leading)
+            .padding(StaticLayout.cardPadding)
+            .frame(maxWidth: .infinity, minHeight: StaticLayout.yourCard, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(RowPressStyle())
@@ -90,7 +90,7 @@ struct ClassGrid: View {
             ForEach(cells) { cell in
                 Button { open(cell) } label: {
                     VStack(spacing: 6) {
-                        ClassCrest(className: cell.classSlug, size: GuidesLayout.crest)
+                        ClassCrest(className: cell.classSlug, size: StaticLayout.crest)
                         Text(cell.name).font(ScaledType.meta.weight(.semibold)).foregroundStyle(ClassColor.of(cell.classSlug))
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
@@ -102,7 +102,7 @@ struct ClassGrid: View {
                 .accessibilityLabel(cell.name)
             }
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .quietCard()
     }
 }
@@ -136,15 +136,15 @@ struct GuideClassView: View {
             BandHead(title: className, titleColor: ClassColor.of(classSlug))
             GuidesOfflineStrip(since: offlineSince, now: now)
             Color.clear.frame(height: BandReach.gap)
-            GuideCardRows(items: specs) { spec in
+            StaticCardRows(items: specs) { spec in
                 Button { open(spec) } label: { GuideSpecRow(spec: spec, build: home.build, saved: home.saved.isSaved(spec.spec)) }
                     .buttonStyle(RowPressStyle())
             }
-            .padding(.horizontal, GuidesLayout.gutter)
+            .padding(.horizontal, StaticLayout.gutter)
             if offlineSince != nil, specs.contains(where: { !home.saved.isSaved($0.spec) }) {
                 Text(Copy.guidesNotCached).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, GuidesLayout.gutter).padding(.top, 12)
+                    .padding(.horizontal, StaticLayout.gutter).padding(.top, 12)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -159,7 +159,7 @@ struct GuideSpecRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            SpecIcon(icon: spec.icon, build: build, size: GuidesLayout.rowIcon)
+            SpecIcon(icon: spec.icon, build: build, size: StaticLayout.rowIcon)
             VStack(alignment: .leading, spacing: 3) {
                 Text(spec.specName).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
                 Text(GuideCopy.rowMeta(spec)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
@@ -171,7 +171,7 @@ struct GuideSpecRow: View {
             Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
                 .accessibilityHidden(true)
         }
-        .padding(.horizontal, GuidesLayout.cardPadding)
+        .padding(.horizontal, StaticLayout.cardPadding)
         .padding(.vertical, 12)
         .frame(minHeight: 64)
         .contentShape(Rectangle())

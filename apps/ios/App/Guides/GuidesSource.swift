@@ -5,10 +5,7 @@ import Networking
 
 /// Everything the Guides tab reads (spec F9 Data): the W3-C1 static files through the offline
 /// cache, the active build and the key dates. A protocol so the stores are tested without a network.
-protocol GuidesSource: Sendable {
-    /// The build the guides are read from: `/data/active-build.json` (or its saved copy), else the
-    /// app config's, else the copy bundled with the app.
-    func activeBuild() async -> String
+protocol GuidesSource: StaticSource {
     /// A fresh read of the active build for the new-data check; nil when it cannot be read now.
     func latestBuild() async -> String?
     func index(build: String) async throws(APIError) -> CachedFile<GuideIndex>
@@ -17,11 +14,6 @@ protocol GuidesSource: Sendable {
     func cachedGuide(build: String, spec: String) -> CachedFile<GuideFile>?
     /// Which of `specs` have their guide file saved, and its size on disk.
     func savedBytes(build: String, specs: [String]) -> SavedGuides
-    func tiers(build: String) async throws(APIError) -> CachedFile<TiersFile>
-    func cachedTiers(build: String) -> CachedFile<TiersFile>?
-    func changelog() async throws(APIError) -> CachedFile<Changelog>
-    func cachedChangelog() -> CachedFile<Changelog>?
-    func keyDates() async -> [KeyDate]
 }
 
 /// The live source: the CDN through `CachedStaticDataClient`, as BiS and Talents read it.

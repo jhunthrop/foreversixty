@@ -54,15 +54,7 @@ struct GuidesSnapshotTests {
     }
 
     private func guidesRoot(_ phase: StaticPhase<GuidesHome>, character: AccountCharacter?) -> GuidesRootView {
-        GuidesRootView(segment: .guides, tiersOn: true, homePhase: phase, character: character, now: now)
-    }
-
-    private func tiersRoot(_ choice: TierChoice, character: AccountCharacter?, phase: StaticPhase<TiersFile>? = nil) throws -> GuidesRootView {
-        GuidesRootView(
-            segment: .tiers, tiersOn: true, homePhase: try home(), character: character,
-            tiersPhase: try phase ?? .loaded(GuidesTestData.tiers(), offlineSince: nil), choice: choice,
-            yourSpec: TiersLogic.specKey(character, specs: SpecCatalog.bundled()), now: now
-        )
+        GuidesRootView(homePhase: phase, character: character, now: now)
     }
 
     private func guide(_ file: GuideFile, newData: NewDataState = .none) -> some View {
@@ -77,10 +69,10 @@ struct GuidesSnapshotTests {
         VStack(alignment: .leading, spacing: 0) {
             GuideSectionStrip(sections: GuideSection.of(file), current: section) { _ in }
             VStack(alignment: .leading, spacing: 0) {
-                GuideSectionLabel(text: section.title)
+                StaticSectionLabel(text: section.title)
                 content()
             }
-            .padding(.horizontal, GuidesLayout.gutter)
+            .padding(.horizontal, StaticLayout.gutter)
             Spacer(minLength: 0)
         }
         .frame(maxHeight: .infinity, alignment: .top)
@@ -167,11 +159,11 @@ struct GuidesSnapshotTests {
         snap(region(file, .races) {
             VStack(alignment: .leading, spacing: 0) {
                 GuideStatsCard(guide: file)
-                GuideSectionLabel(text: GuideSection.gear.title)
+                StaticSectionLabel(text: GuideSection.gear.title)
                 GuideGearRow(guide: file) { _ in }
-                GuideSectionLabel(text: GuideSection.races.title)
+                StaticSectionLabel(text: GuideSection.races.title)
                 GuideRacesCard(races: file.races)
-                GuideSources(sources: file.sources).padding(.top, GuidesLayout.sectionGap)
+                StaticSources(sources: file.sources).padding(.top, StaticLayout.sectionGap)
             }
         }, "f9-guide-sections-ios", height: 1400)
     }
@@ -197,71 +189,5 @@ struct GuidesSnapshotTests {
         snap(pushed(file) {
             GuideReaderView(phase: .loaded(GuideContent(guide: file, build: build), offlineSince: offlineSince), now: now)
         }, "f9-guide-offline-ios")
-    }
-
-    // MARK: F9.4 tier lists
-
-    @Test func tiers_dps() throws {
-        snap(root(try tiersRoot(TierChoice(role: .dps, faction: .horde), character: GuidesTestData.emberquill)), "f9-tiers-dps-ios", height: 2200)
-    }
-
-    @Test func tiers_first() throws {
-        snap(root(try tiersRoot(TierChoice(role: .dps, faction: .horde), character: GuidesTestData.gorvash)), "f9-tiers-first-ios")
-    }
-
-    @Test func tiers_tank() throws {
-        snap(root(try tiersRoot(TierChoice(role: .tank, faction: .horde), character: GuidesTestData.tank)), "f9-tiers-tank-ios")
-    }
-
-    @Test func tiers_healer() throws {
-        snap(root(try tiersRoot(TierChoice(role: .healer, faction: .horde), character: GuidesTestData.healer)), "f9-tiers-healer-ios")
-    }
-
-    @Test func tiers_noCharacter() throws {
-        snap(root(try tiersRoot(.fallback, character: nil)), "f9-tiers-nochar-ios")
-    }
-
-    @Test func tiers_large() throws {
-        snap(root(try tiersRoot(TierChoice(role: .dps, faction: .horde), character: GuidesTestData.emberquill)), "f9-tiers-large-ios", height: 4200, large: true)
-    }
-
-    @Test func tiers_loading() throws {
-        snap(root(try tiersRoot(.fallback, character: GuidesTestData.emberquill, phase: .loading)), "f9-tiers-loading-ios")
-    }
-
-    @Test func tiers_error() throws {
-        snap(root(try tiersRoot(.fallback, character: GuidesTestData.emberquill, phase: .failed)), "f9-tiers-error-ios")
-    }
-
-    // MARK: F9.5 what changed
-
-    private func changesRoot(_ changelog: StaticPhase<Changelog>) throws -> GuidesRootView {
-        GuidesRootView(
-            segment: .changes, tiersOn: true, homePhase: try home(), character: GuidesTestData.lightningbolltz,
-            dates: KeyDatesLogic.rows(try GuidesTestData.dates(), now: now), changelog: changelog, now: now
-        )
-    }
-
-    @Test func changes() throws {
-        snap(root(try changesRoot(.loaded(try GuidesTestData.changelog(), offlineSince: nil))), "f9-changes-ios", height: 1400)
-    }
-
-    @Test func changes_large() throws {
-        snap(root(try changesRoot(.loaded(try GuidesTestData.changelog(), offlineSince: nil))), "f9-changes-large-ios", height: 4000, large: true)
-    }
-
-    @Test func changes_error() throws {
-        snap(root(try changesRoot(.failed)), "f9-changes-error-ios")
-    }
-
-    @Test func changes_entry() throws {
-        let entry = try #require(try GuidesTestData.changelog().entries.first)
-        snap(pushed { ScrollView { ChangelogEntryView(entry: entry) } }, "f9-changes-entry-ios")
-    }
-
-    @Test func guides_tiersOff_hasTwoSegments() throws {
-        let view = GuidesRootView(segment: .guides, tiersOn: false, homePhase: try home(), character: GuidesTestData.lightningbolltz, now: now)
-        #expect(GuidesSegment.available(tiersOn: false) == [.guides, .changes])
-        snap(root(view), "f9-guides-tiersoff-ios")
     }
 }

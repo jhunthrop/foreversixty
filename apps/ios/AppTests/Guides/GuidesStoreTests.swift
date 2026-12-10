@@ -85,19 +85,4 @@ struct GuidesStoreTests {
         #expect(store.newData == .failed("1.60.1.70800"))
         #expect(store.phase.value?.build == GuidesTestData.build)
     }
-
-    @Test func tiers_failInTheirRegion() async {
-        let source = FixtureGuidesSource()
-        source.failing = true
-        let store = TiersStore(source: source, choice: .fallback)
-        await store.load()
-        #expect(store.phase == .failed)
-    }
-
-    @Test func changes_loadDatesAndTheChangelog() async {
-        let store = ChangesStore(source: FixtureGuidesSource(), now: { GuidesTestData.now })
-        await store.load()
-        #expect(store.dates?.map(\.label) == ["Name reservation", "First raids"])
-        #expect(store.changelog.value?.entries.isEmpty == false)
-    }
 }

@@ -34,8 +34,10 @@ project: toolchain
 build: project
 	$(XCODEBUILD) build
 
+# TEST_ARGS scopes a run, e.g. TEST_ARGS='-only-testing:ForeverSixtyTests/TiersLogicTests'.
+TEST_ARGS ?=
 test: project
-	$(LOCKED) $(XCODEBUILD) test
+	$(LOCKED) $(XCODEBUILD) test $(TEST_ARGS)
 
 # Lane F4's tap-driven review captures (UITests/RaidCaptureTests) on the shared simulator.
 captures: project

@@ -2,37 +2,11 @@ import Foundation
 import Observation
 import Routing
 
-/// A screen the Guides tab pushes (spec §3.1): a class page, a guide, a changelog entry.
+/// A screen the Guides tab pushes (spec §3.1): a class page, a guide.
 enum GuidesRoute: Hashable {
     case classPage(String)
     /// A guide by its key, `shaman-elemental`.
     case guide(String)
-    /// A changelog entry by its id.
-    case entry(String)
-}
-
-/// The tab's segments; Tier lists only behind `guide_tiers`.
-enum GuidesSegment: String, CaseIterable, Identifiable {
-    case guides, tiers, changes
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .guides: Copy.guidesSegmentGuides
-        case .tiers: Copy.guidesSegmentTiers
-        case .changes: Copy.guidesSegmentChanges
-        }
-    }
-
-    static func available(tiersOn: Bool) -> [GuidesSegment] {
-        allCases.filter { $0 != .tiers || tiersOn }
-    }
-
-    /// The stored segment when it is still offered, else Guides.
-    static func resolved(_ stored: String, tiersOn: Bool) -> GuidesSegment {
-        GuidesSegment(rawValue: stored).flatMap { available(tiersOn: tiersOn).contains($0) ? $0 : nil } ?? .guides
-    }
 }
 
 /// Where guide links go: the shell pushes Guides, and Guides takes the pending route and pushes it.

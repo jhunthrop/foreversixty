@@ -25,7 +25,7 @@ extension RootView {
                     #endif
                     return await session.refresh()
                 },
-                open: { shell.open($0) },
+                open: { openMenuRow($0) },
                 signIn: { Task { await session.signIn(deviceName: UIDevice.current.name) } },
                 help: { openURL(AccountLinks.help) },
                 privacy: { openURL(AccountLinks.privacy) },
@@ -48,10 +48,12 @@ extension RootView {
     func menuScreen(_ destination: MenuDestination) -> some View {
         let session = signInAvailable ? environment.session : nil
         switch destination {
-        case .guides, .tiers, .patchNotes:
+        case .tiers, .patchNotes:
+            // Never pushed: these rows select Gear's Tiers and Activity's What changed (openMenuRow).
+            EmptyView()
+        case .guides:
             GuidesScreen(
                 dependencies: .live(environment, session: session), session: session,
-                tiersOn: environment.isAvailable(.guideTiers), initialSegment: Self.segment(destination),
                 router: guidesRouter,
                 openBis: { gear in
                     shell.selection = .gear
@@ -104,11 +106,19 @@ extension RootView {
         AccountCopy.version(environment.identity, data: environment.appConfig.current?.activeBuild)
     }
 
-    static func segment(_ destination: MenuDestination) -> GuidesSegment {
+    /// A menu row (ruling 11): Tier list selects Gear on its Tiers segment, What changed selects
+    /// Activity; every other row pushes its screen under the tab the menu was opened on.
+    func openMenuRow(_ destination: MenuDestination) {
         switch destination {
-        case .tiers: .tiers
-        case .patchNotes: .changes
-        default: .guides
+        case .tiers:
+            shell.closeMenu()
+            shell.selection = .gear
+            bisRouter.openTiers()
+        case .patchNotes:
+            shell.closeMenu()
+            shell.selection = .activity
+        default:
+            shell.open(destination)
         }
     }
 

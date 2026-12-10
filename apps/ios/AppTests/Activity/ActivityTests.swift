@@ -149,11 +149,19 @@ struct ActivityModelTests {
 struct ActivityParityTests {
     static let device = CGSize(width: 393, height: 852)
 
+    /// What changed under the feed (ruling 11), from the fixtures.
+    static var changes: ActivityChanges {
+        ActivityChanges(
+            dates: KeyDatesLogic.rows((try? StaticTestData.dates()) ?? [], now: StaticTestData.now),
+            changelog: (try? StaticTestData.changelog()).map { .loaded($0, offlineSince: nil) } ?? .failed
+        )
+    }
+
     private func view(_ rows: [ActivityRow]) -> some View {
         ActivityView(
             phase: .loaded,
             sections: ActivitySections(rows, filter: .all, now: ActivityTestData.now, calendar: ActivityTestData.calendar),
-            filter: .all, build: "1.60.1.70790", older: rows.isEmpty ? nil : .ready
+            filter: .all, build: "1.60.1.70790", changes: Self.changes, older: rows.isEmpty ? nil : .ready
         )
         .environment(\.itemIconSource, RepoItemIconSource())
     }
@@ -170,6 +178,6 @@ struct ActivityParityTests {
 
     @Test("ios-activity-out")
     func signedOut() async throws {
-        try await ParityCheck.assert(ActivitySignedOutView(signingIn: false) {}, screen: "activity-out", size: Self.device)
+        try await ParityCheck.assert(ActivitySignedOutView(signingIn: false, changes: Self.changes) {}, screen: "activity-out", size: Self.device)
     }
 }

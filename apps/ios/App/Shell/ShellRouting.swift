@@ -12,8 +12,9 @@ extension RootView {
             return
         }
         if case .tiersPage = link {
-            guard environment.isAvailable(.guides) else { return }
-            shell.push(.tiers, on: .home)
+            // Ruling 11: the tier lists live in Gear.
+            shell.selection = .gear
+            bisRouter.openTiers()
         } else if case let .guildRaidPage(region, ruleset, guildName, raid) = link {
             openGuildRaid(region: region, ruleset: ruleset, slug: guildName, raid: raid, url: link.url)
         } else if PlannerRouter.handles(link) {

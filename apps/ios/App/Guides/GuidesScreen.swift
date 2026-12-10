@@ -3,67 +3,40 @@ import DesignSystem
 import Models
 import SwiftUI
 
-/// Guides, Tier lists and What changed (spec F9), pushed from the profile menu under the tab it
-/// was opened on (flows spec 2): the segments, preselected by the menu row, and the class pages,
-/// guides and changelog entries it pushes in turn.
+/// Guides (spec F9), pushed from the profile menu under the tab it was opened on (flows spec 2),
+/// and the class pages and guides it pushes in turn.
 struct GuidesScreen: View {
     let dependencies: GuidesDependencies
     /// Lane F1's account, nil while its feature switch is off.
     let session: SessionStore?
-    /// `guide_tiers`: the Tier lists segment.
-    let tiersOn: Bool
-    /// The segment the menu row opens.
-    let initialSegment: GuidesSegment
     @Bindable var router: GuidesRouter
     /// A guide's Gear row: the Gear tab on that list.
     let openBis: (GuideGear) -> Void
 
     @State private var home: GuidesHomeStore
-    @State private var tiers: TiersStore
-    @State private var changes: ChangesStore
-    @State private var segment: GuidesSegment
     @State private var pushed: GuidesRoute?
 
     init(
-        dependencies: GuidesDependencies, session: SessionStore?, tiersOn: Bool, initialSegment: GuidesSegment = .guides,
-        router: GuidesRouter, openBis: @escaping (GuideGear) -> Void
+        dependencies: GuidesDependencies, session: SessionStore?, router: GuidesRouter, openBis: @escaping (GuideGear) -> Void
     ) {
         self.dependencies = dependencies
         self.session = session
-        self.tiersOn = tiersOn
-        self.initialSegment = initialSegment
         self.router = router
         self.openBis = openBis
         _home = State(initialValue: GuidesHomeStore(source: dependencies.source))
-        _tiers = State(initialValue: TiersStore(source: dependencies.source, choice: .fallback))
-        _changes = State(initialValue: ChangesStore(source: dependencies.source, now: dependencies.now))
-        _segment = State(initialValue: GuidesSegment.resolved(initialSegment.rawValue, tiersOn: tiersOn))
     }
 
     private var character: AccountCharacter? { session?.currentCharacter }
 
     var body: some View {
-        GuidesRootView(
-            segment: segment, tiersOn: tiersOn, homePhase: home.phase, character: character,
-            tiersPhase: tiers.phase, choice: tiers.choice, yourSpec: TiersLogic.specKey(character, specs: dependencies.specs),
-            dates: changes.dates, changelog: changes.changelog, now: dependencies.now(), actions: rootActions
-        )
-        .refreshable { await load(segment) }
+        GuidesRootView(homePhase: home.phase, character: character, now: dependencies.now(), actions: rootActions)
+        .refreshable { await home.load() }
         .pushedBandBar(Copy.guidesTitle)
-        .toolbar {
-            if segment == .tiers {
-                ToolbarItem(placement: .topBarTrailing) {
-                    ShareButton(ShareText.tiers(tiers.choice.role), accessibility: Copy.shareAction)
-                }
-            }
-        }
         .toolbarBackground(FSColor.ledgerSurfaceCanvas, for: .navigationBar)
         .navigationDestination(item: $pushed) { route in
             GuidesRouteScreen(route: route, destination: destination)
         }
         .task { await home.load() }
-        .task(id: segment) { await load(segment) }
-        .task(id: character?.key) { tiers.choice = TierChoice.defaults(character, specs: dependencies.specs) }
         .onAppear { takePending() }
         .onChange(of: router.pending) { takePending() }
     }
@@ -75,21 +48,10 @@ struct GuidesScreen: View {
 
     private var rootActions: GuidesRootActions {
         GuidesRootActions(
-            selectSegment: { segment = $0 },
             openGuide: { pushed = .guide($0) },
             openClass: { pushed = .classPage($0) },
-            openEntry: { pushed = .entry($0.id) },
-            selectTiers: { tiers.choice = $0 },
-            retry: { Task { await load(segment) } }
+            retry: { Task { await home.load() } }
         )
-    }
-
-    private func load(_ segment: GuidesSegment) async {
-        switch segment {
-        case .guides: await home.load()
-        case .tiers: await tiers.load()
-        case .changes: await changes.load()
-        }
     }
 
     /// A guide's name from the index (`Elemental Shaman`), for its head before the guide is drawn.
@@ -108,21 +70,13 @@ struct GuidesScreen: View {
                         push(.guide($0.spec))
                     }
                 } else {
-                    GuidesHomeSkeleton().padding(GuidesLayout.gutter)
+                    GuidesHomeSkeleton().padding(StaticLayout.gutter)
                 }
             }
             .screenGround()
             .pushedBandBar(GameClass(rawValue: slug)?.name ?? slug)
         case let .guide(spec):
             GuideScreen(spec: spec, title: guideTitle(spec), dependencies: dependencies, openGear: openBis) { home.refreshSaved() }
-        case let .entry(id):
-            ScrollView {
-                if let entry = changes.changelog.value?.entries.first(where: { $0.id == id }) {
-                    ChangelogEntryView(entry: entry)
-                }
-            }
-            .screenGround()
-            .pushedBandBar(changes.changelog.value?.entries.first(where: { $0.id == id })?.title ?? Copy.guidesTitle)
         }
     }
 }
@@ -142,26 +96,15 @@ private struct GuidesRouteScreen<Content: View>: View {
 
 /// What the root hands back to its screen.
 struct GuidesRootActions {
-    var selectSegment: (GuidesSegment) -> Void = { _ in }
     var openGuide: (String) -> Void = { _ in }
     var openClass: (String) -> Void = { _ in }
-    var openEntry: (ChangelogEntry) -> Void = { _ in }
-    var selectTiers: (TierChoice) -> Void = { _ in }
     var retry: () -> Void = {}
 }
 
 /// The tab's root as drawn from its stores' phases: stateless, so snapshots drive every state.
-/// The segments stay live while a region loads (F9.7).
 struct GuidesRootView: View {
-    let segment: GuidesSegment
-    let tiersOn: Bool
     let homePhase: StaticPhase<GuidesHome>
     let character: AccountCharacter?
-    var tiersPhase: StaticPhase<TiersFile> = .loading
-    var choice: TierChoice = .fallback
-    var yourSpec: String?
-    var dates: [KeyDateRow]?
-    var changelog: StaticPhase<Changelog> = .loading
     let now: Date
     var actions = GuidesRootActions()
 
@@ -169,36 +112,22 @@ struct GuidesRootView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 BandHead(title: Copy.guidesTitle)
-                if segment == .guides, case let .loaded(_, since) = homePhase {
+                if case let .loaded(_, since) = homePhase {
                     GuidesOfflineStrip(since: since, now: now)
                 }
-                SegmentBar(items: GuidesSegment.available(tiersOn: tiersOn), selection: segment, title: \.title, select: actions.selectSegment)
-                    .padding(.horizontal, GuidesLayout.gutter)
-                    .padding(.bottom, 14)
-                region.padding(.horizontal, GuidesLayout.gutter)
+                region.padding(.horizontal, StaticLayout.gutter)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.bottom, GuidesLayout.tabBarClearance)
+            .padding(.bottom, StaticLayout.tabBarClearance)
         }
         .screenGround()
     }
 
-    @ViewBuilder
     private var region: some View {
-        switch segment {
-        case .guides:
-            GuidesHomeView(
-                phase: homePhase, character: character,
-                openGuide: { actions.openGuide($0.spec) }, openClass: { actions.openClass($0.classSlug) }, retry: actions.retry
-            )
-        case .tiers:
-            TiersView(
-                phase: tiersPhase, choice: choice, yourSpec: yourSpec, select: actions.selectTiers,
-                open: { actions.openGuide($0.spec) }, retry: actions.retry
-            )
-        case .changes:
-            ChangesView(dates: dates, changelog: changelog, open: actions.openEntry, retry: actions.retry)
-        }
+        GuidesHomeView(
+            phase: homePhase, character: character,
+            openGuide: { actions.openGuide($0.spec) }, openClass: { actions.openClass($0.classSlug) }, retry: actions.retry
+        )
     }
 }
 

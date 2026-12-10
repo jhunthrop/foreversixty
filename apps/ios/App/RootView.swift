@@ -232,6 +232,7 @@ struct RootView: View {
         case .activity:
             ActivityScreen(
                 service: activityService,
+                changes: .live(environment, session: signInAvailable ? environment.session : nil),
                 session: signInAvailable ? environment.session : nil,
                 build: environment.appConfig.current?.activeBuild ?? BundledBuild.read() ?? "",
                 onUnread: { shell.badges[.activity] = $0 },

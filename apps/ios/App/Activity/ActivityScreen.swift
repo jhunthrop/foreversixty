@@ -5,17 +5,21 @@ import SwiftUI
 
 /// The Activity tab (flows spec 4.4, mocks ios-activity, -empty, -out): every notification event
 /// newest first, by day, unread rows dotted, the group filters (All preselected) and Mark all read.
-/// Each row opens its answer (the F4 table); the list is the push inbox.
+/// Each row opens its answer (the F4 table); the list is the push inbox. Under it, What changed
+/// (ruling 11): the key dates and the changelog, signed in or out.
 struct ActivityScreen: View {
     let session: SessionStore?
     let build: String
     let onUnread: (Int) -> Void
     let open: (IntentDestination) -> Void
     @State private var model: ActivityModel
+    @State private var changes: ChangesStore
+    /// A changelog entry pushed from What changed, by its id.
+    @State private var entry: String?
     @Environment(\.scenePhase) private var scenePhase
 
     init(
-        service: any ActivityService, session: SessionStore?, build: String,
+        service: any ActivityService, changes: StaticDependencies, session: SessionStore?, build: String,
         onUnread: @escaping (Int) -> Void, open: @escaping (IntentDestination) -> Void
     ) {
         self.session = session
@@ -23,19 +27,28 @@ struct ActivityScreen: View {
         self.onUnread = onUnread
         self.open = open
         _model = State(initialValue: ActivityModel(service: service))
+        _changes = State(initialValue: ChangesStore(source: changes.source, now: changes.now))
+    }
+
+    private var whatChanged: ActivityChanges {
+        ActivityChanges(dates: changes.dates, changelog: changes.changelog)
     }
 
     var body: some View {
         NavigationStack {
             Group {
                 if session?.phase.isSignedIn == false {
-                    ActivitySignedOutView(signingIn: session?.phase == .signingIn) {
+                    ActivitySignedOutView(
+                        signingIn: session?.phase == .signingIn, changes: whatChanged,
+                        openEntry: { entry = $0.id }, retryChanges: { Task { await changes.load() } }
+                    ) {
                         Task { await session?.signIn(deviceName: UIDevice.current.name) }
                     }
+                    .refreshable { await changes.load() }
                 } else {
                     ActivityView(
                         phase: model.phase, sections: ActivitySections(model.rows, filter: model.filter, now: AppClock.now()),
-                        filter: model.filter, build: build, older: model.hasOlder ? (model.loadingMore ? .loading : .ready) : nil,
+                        filter: model.filter, build: build, changes: whatChanged, older: model.hasOlder ? (model.loadingMore ? .loading : .ready) : nil,
                         actions: ActivityActions(
                             select: { model.filter = $0 },
                             markAllRead: { Task { await model.markAllRead() } },
@@ -44,21 +57,34 @@ struct ActivityScreen: View {
                                 PushLanding.destination(kind: row.kind, link: link, data: [:]).map(open)
                             },
                             more: { Task { await model.loadMore() } },
-                            retry: { Task { await model.load() } }
+                            retry: { Task { await model.load() } },
+                            openEntry: { entry = $0.id },
+                            retryChanges: { Task { await changes.load() } }
                         )
                     )
-                    .refreshable { await model.load() }
+                    .refreshable {
+                        async let feed: Void = model.load()
+                        async let news: Void = changes.load()
+                        _ = await (feed, news)
+                    }
                 }
             }
             // Dark ledger ios-5: the short bar, the title and Mark all read on the canvas, the chips under it.
             .tabRootBar(AppTab.activity.title)
             .searchButton()
             .tabRootChrome()
+            .navigationDestination(item: $entry) { id in
+                let found = changes.changelog.value?.entries.first { $0.id == id }
+                ScrollView { if let found { ChangelogEntryView(entry: found) } }
+                    .screenGround()
+                    .pushedBandBar(found?.title ?? Copy.changesList)
+            }
         }
         .task {
             model.onUnread = onUnread
             await model.load()
         }
+        .task { await changes.load() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await model.load() } }
         }
@@ -72,6 +98,26 @@ struct ActivityActions {
     var open: (ActivityRow) -> Void = { _ in }
     var more: () -> Void = {}
     var retry: () -> Void = {}
+    var openEntry: (ChangelogEntry) -> Void = { _ in }
+    var retryChanges: () -> Void = {}
+}
+
+/// What changed as Activity draws it (ruling 11): nil dates while they are read.
+struct ActivityChanges: Equatable {
+    let dates: [KeyDateRow]?
+    let changelog: StaticPhase<Changelog>
+}
+
+/// What changed under the feed: the key dates, then the changelog; each fails on its own.
+struct ActivityChangesSection: View {
+    let changes: ActivityChanges
+    var open: (ChangelogEntry) -> Void = { _ in }
+    var retry: () -> Void = {}
+
+    var body: some View {
+        ChangesView(dates: changes.dates, changelog: changes.changelog, open: open, retry: retry)
+            .parityRegion(ParityRegionName("section-what-changed"))
+    }
 }
 
 struct ActivityView: View {
@@ -79,6 +125,7 @@ struct ActivityView: View {
     let sections: ActivitySections
     let filter: ActivityFilter
     let build: String
+    let changes: ActivityChanges
     /// Show older at the list's end (i1): nil with no older page.
     var older: OlderState?
     var actions = ActivityActions()
@@ -131,6 +178,7 @@ struct ActivityView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
+                ActivityChangesSection(changes: changes, open: actions.openEntry, retry: actions.retryChanges)
             }
         }
         .tabRootScroll()
@@ -232,6 +280,9 @@ struct ActivityNote: View {
 /// Activity signed out (mock ios-activity-out): what arrives here, and Sign in.
 struct ActivitySignedOutView: View {
     let signingIn: Bool
+    let changes: ActivityChanges
+    var openEntry: (ChangelogEntry) -> Void = { _ in }
+    var retryChanges: () -> Void = {}
     let signIn: () -> Void
 
     var body: some View {
@@ -246,6 +297,7 @@ struct ActivitySignedOutView: View {
                         .padding(.vertical, FSSpace.space3)
                 }
                 .parityRegion(ParityRegionName("section-activity"))
+                ActivityChangesSection(changes: changes, open: openEntry, retry: retryChanges)
             }
         }
         .screenGround()

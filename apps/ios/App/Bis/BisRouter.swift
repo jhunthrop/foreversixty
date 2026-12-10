@@ -15,7 +15,14 @@ struct BisRequest: Equatable, Sendable {
 @Observable
 final class BisRouter {
     private(set) var request: BisRequest?
+    /// A request for the Tiers segment (the menu's Tier list row, `/tiers`); new each time.
+    private(set) var tiersRequest: UUID?
     static let raidLinkBand = "p1"
+
+    /// Gear's Tiers segment.
+    func openTiers() {
+        tiersRequest = UUID()
+    }
 
     /// A guide's Gear row: that spec at the band with the raid preset.
     func openRaid(spec: String, band: Int) {

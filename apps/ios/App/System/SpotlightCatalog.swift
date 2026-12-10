@@ -78,7 +78,7 @@ struct SpotlightCatalog: Codable, Equatable, Sendable {
         let className = SearchWords.className(guide.spec.classSlug)
         return SpotlightRow(
             id: guide.spec.spec, title: Copy.shareGuide(spec: guide.spec.name, className: className),
-            subtitle: Copy.spotlightGuideSub(date: GuideDates.long(guide.updated))
+            subtitle: Copy.spotlightGuideSub(date: DateStamps.long(guide.updated))
         )
     }
 

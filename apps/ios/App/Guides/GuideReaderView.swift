@@ -27,17 +27,17 @@ struct GuideReaderView: View {
         case .loading:
             ScrollView {
                 BandHead(title: title)
-                GuideSkeleton().padding(.horizontal, GuidesLayout.gutter).padding(.top, BandReach.gap)
+                GuideSkeleton().padding(.horizontal, StaticLayout.gutter).padding(.top, BandReach.gap)
             }
         case .notCached:
             ScrollView {
                 BandHead(title: title)
-                GuidesNotCached(text: Copy.guidesNotCached).padding(GuidesLayout.gutter)
+                StaticNotCached(text: Copy.guidesNotCached).padding(StaticLayout.gutter)
             }
         case .failed:
             ScrollView {
                 BandHead(title: title)
-                LoadError(Copy.guidesError, retryLabel: Copy.commonTryAgain, retry: actions.retry).padding(GuidesLayout.gutter)
+                LoadError(Copy.guidesError, retryLabel: Copy.commonTryAgain, retry: actions.retry).padding(StaticLayout.gutter)
             }
         case let .loaded(content, since):
             GuideScroll(content: content, actions: actions) {
@@ -63,7 +63,7 @@ struct GuideScroll<Strips: View>: View {
 
     /// The last section whose top has passed under the strip; the first before any has.
     private var current: GuideSection? {
-        sections.last { (tops[$0] ?? .infinity) <= GuidesLayout.currentThreshold } ?? sections.first
+        sections.last { (tops[$0] ?? .infinity) <= StaticLayout.currentThreshold } ?? sections.first
     }
 
     var body: some View {
@@ -74,7 +74,7 @@ struct GuideScroll<Strips: View>: View {
                     strips()
                     Section {
                         GuideBody(content: content, space: Self.space, actions: actions) { tops[$0] = $1 }
-                        .padding(.bottom, GuidesLayout.tabBarClearance)
+                        .padding(.bottom, StaticLayout.tabBarClearance)
                     } header: {
                         GuideSectionStrip(sections: sections, current: current) { section in
                             withAnimation { proxy.scrollTo(section, anchor: .top) }
@@ -95,7 +95,7 @@ struct GuideHead: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
-            SpecIcon(icon: guide.icon, build: build, size: GuidesLayout.headIcon)
+            SpecIcon(icon: guide.icon, build: build, size: StaticLayout.headIcon)
             VStack(alignment: .leading, spacing: 4) {
                 Text(GuideCopy.title(guide))
                     .font(ScaledType.h2)
@@ -107,7 +107,7 @@ struct GuideHead: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(GuidesLayout.gutter)
+        .padding(StaticLayout.gutter)
         .frame(maxWidth: .infinity, alignment: .leading)
         // The band runs up under the clear bar and the status bar (N3).
         .bandUnderBars()
@@ -129,7 +129,7 @@ struct GuideSectionStrip: View {
                         chip(section).id(section)
                     }
                 }
-                .padding(.horizontal, GuidesLayout.gutter)
+                .padding(.horizontal, StaticLayout.gutter)
                 .padding(.vertical, 8)
             }
             .onAppear { if let current { proxy.scrollTo(current, anchor: .center) } }
@@ -145,7 +145,7 @@ struct GuideSectionStrip: View {
 
     private func chip(_ section: GuideSection) -> some View {
         let isCurrent = section == current
-        let shape = RoundedRectangle(cornerRadius: GuidesLayout.chip / 2)
+        let shape = RoundedRectangle(cornerRadius: StaticLayout.chip / 2)
         return Button { select(section) } label: {
             Text(section.title)
                 .font(ScaledType.bodyStrong)
@@ -154,7 +154,7 @@ struct GuideSectionStrip: View {
                 .fixedSize()
                 .padding(.horizontal, 14)
                 .padding(.vertical, 4)
-                .frame(minHeight: GuidesLayout.chip)
+                .frame(minHeight: StaticLayout.chip)
                 .background(isCurrent ? FSColor.ledgerMetalGilt.opacity(0.12) : GameColors.controlFill, in: shape)
                 .overlay(shape.strokeBorder(isCurrent ? FSColor.ledgerMetalGilt : FSColor.lineSoft, lineWidth: 1))
                 .frame(minHeight: 44)
@@ -171,10 +171,10 @@ struct GuideSkeleton: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
-                SkeletonBar(width: GuidesLayout.headIcon, height: GuidesLayout.headIcon)
+                SkeletonBar(width: StaticLayout.headIcon, height: StaticLayout.headIcon)
                 VStack(alignment: .leading, spacing: 8) { SkeletonBar(width: 200, height: 24); SkeletonBar(width: 240, height: 12) }
             }
-            HStack(spacing: 8) { ForEach(0..<4, id: \.self) { _ in SkeletonBar(width: 76, height: GuidesLayout.chip) } }
+            HStack(spacing: 8) { ForEach(0..<4, id: \.self) { _ in SkeletonBar(width: 76, height: StaticLayout.chip) } }
             SkeletonBar(width: nil, height: 180)
             SkeletonBar(width: nil, height: 240)
         }

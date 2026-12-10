@@ -2,7 +2,7 @@ import DesignSystem
 import Models
 import SwiftUI
 
-/// F9.5 under the segments: Key dates, then the changelog. Each region fails on its own.
+/// Activity's What changed (ruling 11): Key dates, then the changelog. Each region fails on its own.
 struct ChangesView: View {
     /// Nil while the dates are read.
     let dates: [KeyDateRow]?
@@ -14,15 +14,15 @@ struct ChangesView: View {
         VStack(alignment: .leading, spacing: 0) {
             if let dates, !dates.isEmpty {
                 SectionTitle(Copy.changesDates).accessibilityAddTraits(.isHeader).padding(.bottom, 8)
-                GuideCardRows(items: dates) { KeyDateRowView(row: $0) }
+                StaticCardRows(items: dates) { KeyDateRowView(row: $0) }
             }
-            GuideSectionLabel(text: Copy.changesList)
+            StaticSectionLabel(text: Copy.changesList)
             switch changelog {
             case .loading: SkeletonBar(width: nil, height: 240)
-            case .notCached: GuidesNotCached(text: Copy.guidesListNotCached)
+            case .notCached: StaticNotCached(text: Copy.guidesListNotCached)
             case .failed: ReportsErrorCard(text: Copy.changesError, retry: retry)
             case let .loaded(file, _):
-                GuideCardRows(items: ChangelogLogic.rows(file)) { row in
+                StaticCardRows(items: ChangelogLogic.rows(file)) { row in
                     Button { open(row.entry) } label: { ChangelogRowView(row: row) }
                         .buttonStyle(RowPressStyle())
                 }
@@ -42,7 +42,7 @@ struct KeyDateRowView: View {
                 .foregroundStyle(FSColor.ledgerInk1)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
-                .frame(minWidth: GuidesLayout.dateBlock.width, minHeight: GuidesLayout.dateBlock.height)
+                .frame(minWidth: StaticLayout.dateBlock.width, minHeight: StaticLayout.dateBlock.height)
                 .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyControl))
                 .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
             VStack(alignment: .leading, spacing: 3) {
@@ -53,7 +53,7 @@ struct KeyDateRowView: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .accessibilityElement(children: .combine)
     }
 }
@@ -70,21 +70,21 @@ struct ChangelogRowView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             TagView(text: row.tag, color: FSColor.ledgerInk2)
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .frame(minHeight: 56)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
 }
 
-/// A changelog entry in the guide reader's style: its blocks, then the sources disclosure.
+/// A changelog entry, pushed from What changed: its blocks, then the sources disclosure.
 struct ChangelogEntryView: View {
     let entry: ChangelogEntry
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             // The entry's title and date on the band under the clear bar (N3).
-            BandHead(title: entry.title) { BandFact(GuideDates.long(entry.date)) }
+            BandHead(title: entry.title) { BandFact(DateStamps.long(entry.date)) }
             details
         }
     }
@@ -94,13 +94,13 @@ struct ChangelogEntryView: View {
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(Array(entry.blocks.enumerated()), id: \.offset) { _, block in ChangelogBlockView(block: block) }
             }
-            .padding(GuidesLayout.cardPadding)
+            .padding(StaticLayout.cardPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .quietCard()
-            GuideSources(sources: entry.sources)
+            StaticSources(sources: entry.sources)
         }
-        .padding(GuidesLayout.gutter)
-        .padding(.bottom, GuidesLayout.tabBarClearance)
+        .padding(StaticLayout.gutter)
+        .padding(.bottom, StaticLayout.tabBarClearance)
     }
 }
 

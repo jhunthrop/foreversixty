@@ -1,54 +1,6 @@
 import Foundation
 import Models
 
-/// The guide files' `YYYY-MM-DD` stamps as the spec prints them: `1 Nov 2026` and `1 Nov`.
-enum GuideDates {
-    private static let isoFormat = "yyyy-MM-dd"
-    private static let longFormat = "d MMM"
-    private static let shortFormat = "d MMM"
-    private static let monthDayFormat = "d MMM"
-
-    /// `1 Nov 2026`; the stamp itself when it is not a date.
-    static func long(_ iso: String) -> String { reformat(iso, longFormat) }
-    /// `1 Nov`.
-    static func short(_ iso: String) -> String { reformat(iso, shortFormat) }
-    /// `10/28`, a changelog row's date.
-    static func monthDay(_ iso: String) -> String { reformat(iso, monthDayFormat) }
-
-    /// Today's `YYYY-MM-DD` in `zone`, to compare with a stamp.
-    static func iso(_ date: Date, zone: TimeZone = .current) -> String {
-        formatter(isoFormat, zone: zone).string(from: date)
-    }
-
-    private static func reformat(_ iso: String, _ format: String) -> String {
-        guard let date = formatter(isoFormat, zone: .gmt).date(from: iso) else { return iso }
-        return formatter(format, zone: .gmt).string(from: date)
-    }
-
-    private static func formatter(_ format: String, zone: TimeZone) -> DateFormatter {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_GB")
-        formatter.timeZone = zone
-        formatter.dateFormat = format
-        return formatter
-    }
-}
-
-/// A role word as the guides print it: `DPS`, `Healer`, `Tank`.
-enum GuideRole {
-    static let dps = "dps"
-    static let healer = "healer"
-    static let tank = "tank"
-
-    static func label(_ role: String) -> String {
-        switch role {
-        case healer: Copy.guidesRoleHealer
-        case tank: Copy.guidesRoleTank
-        default: Copy.guidesRoleDps
-        }
-    }
-}
-
 /// One cell of the `All classes` grid.
 struct GuideClassCell: Identifiable, Equatable, Sendable {
     let classSlug: String
@@ -175,7 +127,7 @@ enum GuideCopy {
 
     /// `Updated 1 Nov 2026 · Recommended races: Dwarf, Orc`.
     static func headMeta(_ guide: GuideFile) -> String {
-        let date = GuideDates.long(guide.updated)
+        let date = DateStamps.long(guide.updated)
         let races = guide.recommendedRaces.map(\.name)
         guard !races.isEmpty else { return Copy.guidesHeadMetaNoRaces(date: date) }
         return Copy.guidesHeadMeta(date: date, races: races.joined(separator: listSeparator))
@@ -183,12 +135,12 @@ enum GuideCopy {
 
     /// `DPS · Updated 1 Nov 2026`, the Your guide card.
     static func cardMeta(_ spec: GuideSpecRef) -> String {
-        Copy.guidesCardMeta(role: GuideRole.label(spec.role), date: GuideDates.long(spec.updated))
+        Copy.guidesCardMeta(role: RoleLabel.label(spec.role), date: DateStamps.long(spec.updated))
     }
 
     /// `Healer · Updated 1 Nov`, a class page row.
     static func rowMeta(_ spec: GuideSpecRef) -> String {
-        Copy.guidesCardMeta(role: GuideRole.label(spec.role), date: GuideDates.short(spec.updated))
+        Copy.guidesCardMeta(role: RoleLabel.label(spec.role), date: DateStamps.short(spec.updated))
     }
 
     /// The web page the share sheet sends: `https://foreversixty.gg/guides/{class}/{spec}`.
@@ -270,5 +222,21 @@ enum RotationRows {
         .map { title, spells in
             RotationGroup(title: title, rows: spells.enumerated().map { RotationRow(number: $0.offset + 1, spell: $0.element) })
         }
+    }
+}
+
+/// Keeping the player's classes ready offline (spec F9 Sync).
+enum GuidesSync {
+    /// Foreground checks run at most hourly.
+    static let interval: TimeInterval = 3600
+
+    static func isDue(last: Date?, now: Date) -> Bool {
+        guard let last else { return true }
+        return now.timeIntervalSince(last) >= interval
+    }
+
+    /// The guides of the classes the player has characters in, in index order.
+    static func specs(in index: GuideIndex, classes: Set<String>) -> [String] {
+        index.classes.filter { classes.contains($0.classSlug) }.flatMap { $0.specs.map(\.spec) }
     }
 }

@@ -6,7 +6,7 @@ enum TierRole: String, CaseIterable, Identifiable, Sendable {
     case dps, tank, healer
 
     var id: String { rawValue }
-    var title: String { GuideRole.label(rawValue) }
+    var title: String { RoleLabel.label(rawValue) }
 }
 
 /// The tier list's faction chip.
@@ -98,7 +98,7 @@ enum TiersLogic {
         return TierCallout(row: row, note: list.notes.last)
     }
 
-    /// The character's guide key, `mage-fire`, from the bundled spec catalog.
+    /// The character's spec key, `mage-fire`, from the bundled spec catalog.
     static func specKey(_ character: AccountCharacter?, specs: SpecCatalog) -> String? {
         guard let classSlug = character?.className, let name = character?.spec else { return nil }
         return specs.spec(classSlug: classSlug, named: name)?.spec

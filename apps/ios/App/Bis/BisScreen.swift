@@ -21,15 +21,21 @@ struct BisScreen: View {
     private let needs: (any ItemNeedsSource)?
     /// Lane F1's account, nil while its feature switch is off.
     private let session: SessionStore?
-    /// Lists other tabs and links ask for (a guide's Gear row, `/app/bis`).
+    /// Lists other tabs and links ask for (`/app/bis`, the Tier list row).
     private let router: BisRouter?
+    /// Ruling 11: the tier lists, Gear's second segment.
+    private let tiersDeps: StaticDependencies
+    @State private var segment: GearSegment = .launchSegment
+    @State private var tiers: TiersStore
 
     init(
-        model: BisModel, catalog: ItemCatalog, needs: (any ItemNeedsSource)? = nil, session: SessionStore? = nil,
-        router: BisRouter? = nil
+        model: BisModel, catalog: ItemCatalog, tiers: StaticDependencies, needs: (any ItemNeedsSource)? = nil,
+        session: SessionStore? = nil, router: BisRouter? = nil
     ) {
         _model = State(initialValue: model)
         self.catalog = catalog
+        tiersDeps = tiers
+        _tiers = State(initialValue: TiersStore(source: tiers.source, choice: .fallback))
         self.needs = needs
         self.session = session
         self.router = router
@@ -57,8 +63,8 @@ struct BisScreen: View {
     var body: some View {
         @Bindable var model = model
         NavigationStack {
-            root
-                .refreshable { await model.refresh() }
+            segmentRoot
+                .safeAreaInset(edge: .top, spacing: 0) { GearSegmentBar(selection: segment) { segment = $0 } }
                 .modifier(BisSearchMode(text: $model.searchText, isUniversal: search != nil))
                 // Dark ledger ios-4: the short bar, the title and the spec on the canvas.
                 .tabRootBar(AppTab.gear.title)
@@ -85,6 +91,11 @@ struct BisScreen: View {
         }
         .onChange(of: search?.bisRequest) { Task { await takeBisRequest() } }
         .onChange(of: router?.request) { _, request in Task { await apply(request) } }
+        .onChange(of: router?.tiersRequest) { segment = .tiers }
+        .task(id: segment) { if segment == .tiers { await tiers.load() } }
+        .task(id: session?.currentCharacter?.key) {
+            tiers.choice = TierChoice.defaults(session?.currentCharacter, specs: tiersDeps.specs)
+        }
         // Lane F15: a newer build waits behind the strip; nothing on screen moves.
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await model.checkForNewData() } }
@@ -103,6 +114,27 @@ struct BisScreen: View {
                 if UserDefaults.standard.string(forKey: "FSBisPicker") == "open" { model.isPickerPresented = true }
                 await openFromLaunchArguments()
             #endif
+        }
+    }
+
+    /// The chosen segment: the gear root, or the tier lists (each row opens its spec's raid list).
+    @ViewBuilder
+    private var segmentRoot: some View {
+        switch segment {
+        case .gear:
+            root.refreshable { await model.refresh() }
+        case .tiers:
+            GearTiersPage(
+                phase: tiers.phase, choice: tiers.choice,
+                yourSpec: TiersLogic.specKey(session?.currentCharacter, specs: tiersDeps.specs), now: tiersDeps.now(),
+                select: { tiers.choice = $0 },
+                open: { row in
+                    segment = .gear
+                    Task { await apply(GearTiers.request(row)) }
+                },
+                retry: { Task { await tiers.load() } }
+            )
+            .refreshable { await tiers.load() }
         }
     }
 
@@ -232,7 +264,7 @@ extension BisScreen {
         let store = environment.staticData
         model.latestBuild = { await store.latestBuild() }
         return BisScreen(
-            model: model, catalog: ItemCatalog(store: environment.staticData),
+            model: model, catalog: ItemCatalog(store: environment.staticData), tiers: .live(environment, session: session),
             needs: session == nil ? nil : LiveItemNeedsSource(client: environment.client), session: session, router: router
         )
     }

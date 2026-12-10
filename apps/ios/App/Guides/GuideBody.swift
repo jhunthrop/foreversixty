@@ -19,19 +19,19 @@ struct GuideBody: View {
             ForEach(GuideSection.of(guide)) { section in
                 self.section(section)
                     .background(alignment: .top) {
-                        Color.clear.frame(height: 1).offset(y: -GuidesLayout.stripHeight).id(section)
+                        Color.clear.frame(height: 1).offset(y: -StaticLayout.stripHeight).id(section)
                     }
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(space)).minY } action: { onTop(section, $0) }
             }
-            GuideSources(sources: guide.sources).padding(.top, GuidesLayout.sectionGap)
+            StaticSources(sources: guide.sources).padding(.top, StaticLayout.sectionGap)
         }
-        .padding(.horizontal, GuidesLayout.gutter)
+        .padding(.horizontal, StaticLayout.gutter)
     }
 
     @ViewBuilder
     private func section(_ section: GuideSection) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            GuideSectionLabel(text: section.title)
+            StaticSectionLabel(text: section.title)
             switch section {
             case .overview: GuideOverviewCard(guide: guide)
             case .talents:
@@ -55,13 +55,13 @@ struct GuideGlance: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label12(Copy.guidesRole)
-            Text(guide.roleLine ?? GuideRole.label(guide.role))
+            Text(guide.roleLine ?? RoleLabel.label(guide.role))
                 .font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             Label12(Copy.guidesStatPriority).padding(.top, 6)
             StatChips(chips: GuideCopy.statChips(guide))
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .primaryCard()
         .accessibilityElement(children: .contain)
@@ -80,7 +80,7 @@ struct GuideOverviewCard: View {
             GuideLines(title: Copy.guidesWeaknesses, lines: guide.overview.weaknesses)
             GuideLines(title: Copy.guidesInRaid, lines: guide.overview.raid)
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .quietCard()
     }
@@ -95,8 +95,8 @@ struct GuideTalentsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            GuideCardRows(items: talents.key.map(IdentifiedTalent.init)) { GuideTalentRow(talent: $0.talent, build: build) }
-            GuideCardRows(items: GuideBuildRows.rows(talents)) { GuideBuildRowView(row: $0) }
+            StaticCardRows(items: talents.key.map(IdentifiedTalent.init)) { GuideTalentRow(talent: $0.talent, build: build) }
+            StaticCardRows(items: GuideBuildRows.rows(talents)) { GuideBuildRowView(row: $0) }
             if let openPlanner, let code = (talents.raidBuild ?? talents.levelingBuild)?.code {
                 Button { openPlanner(code) } label: {
                     HStack(spacing: 6) {
@@ -124,7 +124,7 @@ struct GuideTalentRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            SpecIcon(icon: talent.icon, build: build, size: GuidesLayout.rowIcon)
+            SpecIcon(icon: talent.icon, build: build, size: StaticLayout.rowIcon)
             VStack(alignment: .leading, spacing: 4) {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) { name; ranks }
@@ -139,7 +139,7 @@ struct GuideTalentRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .accessibilityElement(children: .combine)
     }
 
@@ -167,7 +167,7 @@ struct GuideBuildRowView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             Text(row.totals).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .frame(minHeight: 56)
         .accessibilityElement(children: .combine)
     }
@@ -183,7 +183,7 @@ struct GuideRotationSection: View {
             ForEach(RotationRows.groups(rotation)) { group in
                 VStack(alignment: .leading, spacing: 8) {
                     Label12(group.title, color: FSColor.ledgerInk2).accessibilityAddTraits(.isHeader)
-                    GuideCardRows(items: group.rows) { GuideRotationRow(row: $0, build: build) }
+                    StaticCardRows(items: group.rows) { GuideRotationRow(row: $0, build: build) }
                 }
             }
         }
@@ -199,7 +199,7 @@ struct GuideRotationRow: View {
             Text("\(row.number)").font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
                 .frame(minWidth: 16, alignment: .leading)
                 .padding(.top, 11)
-            if row.hasTile { SpecIcon(icon: row.spell.icon, build: build, size: GuidesLayout.rowIcon) }
+            if row.hasTile { SpecIcon(icon: row.spell.icon, build: build, size: StaticLayout.rowIcon) }
             VStack(alignment: .leading, spacing: 3) {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) { name; rank }
@@ -209,7 +209,7 @@ struct GuideRotationRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .accessibilityElement(children: .combine)
     }
 
@@ -234,7 +234,7 @@ struct GuideStatsCard: View {
                 Text(hitCap).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
             }
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .quietCard()
     }
@@ -247,7 +247,7 @@ struct GuideGearRow: View {
 
     var body: some View {
         if let gear = guide.gear, let text = GuideCopy.gearRow(guide) {
-            GuideLinkRow(text: text) { open(gear) }.quietCard()
+            StaticLinkRow(text: text) { open(gear) }.quietCard()
         }
     }
 }
@@ -256,7 +256,7 @@ struct GuideRacesCard: View {
     let races: [GuideRaceRow]
 
     var body: some View {
-        GuideCardRows(items: races.map(IdentifiedRace.init)) { GuideRaceRowView(race: $0.race) }
+        StaticCardRows(items: races.map(IdentifiedRace.init)) { GuideRaceRowView(race: $0.race) }
     }
 }
 
@@ -270,7 +270,7 @@ struct GuideRaceRowView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            FactionMark(faction: race.faction, size: GuidesLayout.factionMark)
+            FactionMark(faction: race.faction, size: StaticLayout.factionMark)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
                     Text(race.name).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
@@ -284,7 +284,7 @@ struct GuideRaceRowView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(GuidesLayout.cardPadding)
+        .padding(StaticLayout.cardPadding)
         .accessibilityElement(children: .combine)
     }
 }

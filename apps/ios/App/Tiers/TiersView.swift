@@ -2,12 +2,12 @@ import DesignSystem
 import Models
 import SwiftUI
 
-/// F9.4 under the segments, as drawn from a phase: the role and faction chips, the callout for
+/// Gear's Tiers segment (ruling 11), as drawn from a phase: the role and faction chips, the callout for
 /// your spec, then the file's rows in the file's order (never sorted, gapped or lettered here).
 struct TiersView: View {
     let phase: StaticPhase<TiersFile>
     let choice: TierChoice
-    /// The current character's guide key; nil with no character (no callout, no Yours).
+    /// The current character's spec key; nil with no character (no callout, no Yours).
     let yourSpec: String?
     var select: (TierChoice) -> Void = { _ in }
     var open: (TierRow) -> Void = { _ in }
@@ -18,7 +18,7 @@ struct TiersView: View {
             TierChips(choice: choice, select: select)
             switch phase {
             case .loading: TiersSkeleton()
-            case .notCached: GuidesNotCached(text: Copy.guidesListNotCached)
+            case .notCached: StaticNotCached(text: Copy.guidesListNotCached)
             case .failed: LoadError(Copy.tiersError, retryLabel: Copy.commonTryAgain, retry: retry)
             case let .loaded(file, _): loaded(TiersLogic.list(file, choice: choice), build: file.build)
             }
@@ -35,11 +35,11 @@ struct TiersView: View {
                 // The figures' column head, as the web's table head.
                 Label12(unit, color: FSColor.ledgerInk2)
                     .frame(maxWidth: .infinity, alignment: .trailing)
-                    .padding(.trailing, GuidesLayout.cardPadding)
+                    .padding(.trailing, StaticLayout.cardPadding)
             }
             // The web's anatomy: the tier letter once, at the head of its group.
             let heads = Set(rows.indices.filter { $0 == 0 || rows[$0 - 1].letter != rows[$0].letter }.map { rows[$0].id })
-            GuideCardRows(items: rows) { model in
+            StaticCardRows(items: rows) { model in
                 Button { open(model.row) } label: { TierRowView(model: model, build: build, showsLetter: heads.contains(model.id)) }
                     .buttonStyle(RowPressStyle())
                     .accessibilityLabel(model.a11y)
@@ -94,7 +94,7 @@ struct TierCalloutCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 12) {
-                TierSpecIcon(row: callout.row, build: build, size: GuidesLayout.rowIcon)
+                TierSpecIcon(row: callout.row, build: build, size: StaticLayout.rowIcon)
                 VStack(alignment: .leading, spacing: 4) {
                     Label12(Copy.tiersYours, color: FSColor.ledgerMetalGilt)
                     Text(callout.row.title).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
@@ -104,7 +104,7 @@ struct TierCalloutCard: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(GuidesLayout.cardPadding)
+            .padding(StaticLayout.cardPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .primaryCard()
             .accessibilityElement(children: .combine)
@@ -155,11 +155,11 @@ struct TierRowView: View {
         Group {
             if typeSize.isAccessibilitySize { stacked } else { inline }
         }
-        .padding(.horizontal, GuidesLayout.cardPadding)
+        .padding(.horizontal, StaticLayout.cardPadding)
         .padding(.vertical, 12)
-        .frame(minHeight: GuidesLayout.tierRow)
+        .frame(minHeight: StaticLayout.tierRow)
         .background(model.isYours ? GameColors.rowWash : .clear)
-        .overlay(alignment: .leading) { if model.isYours { FSColor.ledgerMetalGilt.frame(width: GuidesLayout.yoursEdge) } }
+        .overlay(alignment: .leading) { if model.isYours { FSColor.ledgerMetalGilt.frame(width: StaticLayout.yoursEdge) } }
         .contentShape(Rectangle())
     }
 
@@ -208,7 +208,7 @@ struct TierRowView: View {
     }
 
     private var crest: some View {
-        ClassCrest(className: row.classSlug, size: GuidesLayout.tierIcon, flat: true).accessibilityHidden(true)
+        ClassCrest(className: row.classSlug, size: StaticLayout.tierIcon, flat: true).accessibilityHidden(true)
     }
 
     private var rank: some View {
@@ -268,13 +268,13 @@ struct TiersSkeleton: View {
             VStack(spacing: 0) {
                 ForEach(0..<Self.rows, id: \.self) { _ in
                     HStack(spacing: 12) {
-                        SkeletonBar(width: GuidesLayout.tierIcon, height: GuidesLayout.tierIcon)
+                        SkeletonBar(width: StaticLayout.tierIcon, height: StaticLayout.tierIcon)
                         VStack(alignment: .leading, spacing: 8) { SkeletonBar(width: 160, height: 15); SkeletonBar(width: 90, height: 12) }
                         Spacer(minLength: 0)
-                        SkeletonBar(width: GuidesLayout.tierFigure, height: 15)
+                        SkeletonBar(width: StaticLayout.tierFigure, height: 15)
                     }
-                    .padding(.horizontal, GuidesLayout.cardPadding)
-                    .frame(height: GuidesLayout.tierRow)
+                    .padding(.horizontal, StaticLayout.cardPadding)
+                    .frame(height: StaticLayout.tierRow)
                 }
             }
             .quietCard()
