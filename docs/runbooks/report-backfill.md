@@ -113,6 +113,21 @@ is listed under `mismatched` and left as it was (an older companion may number t
 fights differently from the engine). Dry-run first: `refreshed` and `mismatched` say what
 `--apply` would do.
 
+An older companion can also store the right fight a millisecond off the engine's start
+(report intw7rravd2v fights 34 and 53: `03:11:37.828` stored, `.829` derived). For those,
+add `--start-tolerance 5ms` (at most `1s`, and only with `--refresh`): a named fight whose
+stored start is within the tolerance is rewritten and listed under `shifted`; anything
+further off is still `mismatched`. Two pulls never start within a second of each other, so
+a match that close is the same fight. Name only the mismatched fights in that run, and read
+`shifted` in the dry run before `--apply`.
+
+```bash
+# the repair of report intw7rravd2v after engine 0.6.4 deploys (dry run, then --apply);
+# expect refreshed 60, mismatched [], shifted [34,53]:
+go run ./cmd/api backfill-report --report intw7rravd2v \
+  --refresh "$(seq 1 60 | paste -sd, -)" --start-tolerance 5ms
+```
+
 ## Verifying afterwards, read-only
 
 ```sql
