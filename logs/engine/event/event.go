@@ -92,6 +92,27 @@ func (k Kind) String() string {
 	return "unknown"
 }
 
+// kindsByName is kindNames reversed. It is derived from kindNames, never
+// from a range of the constants, so a kind declared at the end of the list
+// reads back as itself: a range ending at Durability once read
+// WORLD_MARKER_* (and every later kind) back from Parquet as Unknown.
+var kindsByName = func() map[string]Kind {
+	m := make(map[string]Kind, len(kindNames))
+	for k, s := range kindNames {
+		m[s] = k
+	}
+	return m
+}()
+
+// KindByName is the reverse of Kind.String. A name it does not know is
+// Unknown.
+func KindByName(s string) Kind {
+	if k, ok := kindsByName[s]; ok {
+		return k
+	}
+	return Unknown
+}
+
 // OptInt is a nullable integer. OK is false when the log did not carry the
 // field at all; a field written as "nil" is also not OK.
 type OptInt struct {

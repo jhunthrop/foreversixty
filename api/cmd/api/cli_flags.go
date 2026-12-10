@@ -1,7 +1,7 @@
 // api/cmd/api/cli_flags.go
 //
-// The helpers the operator CLIs (grant-rank, revoke-rank, backfill-report) share: run by hand
-// against a DATABASE_URL, never exposed on the public internet.
+// The helpers the operator CLIs (grant-rank, revoke-rank, backfill-report, rerank-report)
+// share: run by hand against a DATABASE_URL, never exposed on the public internet.
 package main
 
 import (

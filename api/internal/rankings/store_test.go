@@ -225,6 +225,40 @@ func TestWritingTheSameFightTwiceDoesNotCountItTwice(t *testing.T) {
 	}
 }
 
+// A report withdrawn by RemoveReport keeps its kills in the digests, so
+// re-ranking it (rerank-report) writes with Folded and must not fold them
+// again, even though the withdrawal left no rows for WriteFight to see.
+func TestReRankingAWithdrawnReportDoesNotCountItTwice(t *testing.T) {
+	h := newHarness(t)
+	h.seedReport("report-one")
+	rows := h.seedFight("report-one", 1, engine.FixtureBase, nil)
+	first := h.digested()
+	if err := h.store.RemoveReport(t.Context(), "report-one", "test"); err != nil {
+		t.Fatal(err)
+	}
+	fx, err := engine.NewFixture("report-one")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := h.store.WriteFight(t.Context(), reports.RankedFight{
+		ReportID: "report-one", FightIndex: 1, FoughtAt: engine.FixtureBase, Region: "us", Ruleset: "hardcore",
+		GuildID: &h.guildID, Rows: rows, Combatants: fx.Summary.Combatants, Folded: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if got := h.digested(); got != first {
+		t.Fatalf("digests hold %d values after a re-rank, want them unchanged at %d", got, first)
+	}
+	var n int
+	if err := h.pool.QueryRow(t.Context(),
+		`select count(*) from fight_metrics where report_id = 'report-one'`).Scan(&n); err != nil {
+		t.Fatal(err)
+	}
+	if n != len(rows) {
+		t.Fatalf("rows = %d after a re-rank, want %d", n, len(rows))
+	}
+}
+
 // digested is how many values the stored digests hold between them. The
 // fixture's three players are a tank, a healer and a damage dealer, so
 // they land in one bracket each.
