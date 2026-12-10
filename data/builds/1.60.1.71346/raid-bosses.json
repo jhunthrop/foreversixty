@@ -795,8 +795,99 @@
               "name": "Sylvestris and Stormwraith"
             }
           ],
-          "loot_source": null,
-          "loot": [],
+          "loot_source": "loot.json raid:hyjal-summit npcs 257638 (wowhead; first-tier.json encounter_npcs)",
+          "loot": [
+            {
+              "item_id": 278219,
+              "name": "Featherstorm Longbow",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 2,
+              "subclass_id": 2,
+              "inventory_type": 15
+            },
+            {
+              "item_id": 278220,
+              "name": "Stormwraith's Talon",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 2,
+              "subclass_id": 13,
+              "inventory_type": 13
+            },
+            {
+              "item_id": 278272,
+              "name": "Belt of Restorative Gales",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 1,
+              "inventory_type": 6
+            },
+            {
+              "item_id": 278273,
+              "name": "Roostkeeper's Visage",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 1
+            },
+            {
+              "item_id": 278275,
+              "name": "Cuirass of the Broken Oath",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 5
+            },
+            {
+              "item_id": 278278,
+              "name": "Libram of the Wild Sky",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 7,
+              "inventory_type": 28
+            },
+            {
+              "item_id": 278280,
+              "name": "Tempestwing Circlet",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 1,
+              "inventory_type": 1
+            },
+            {
+              "item_id": 278294,
+              "name": "Dusksong Dungarees",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 7
+            },
+            {
+              "item_id": 278546,
+              "name": "Shockseed Amulet",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 2
+            }
+          ],
           "dropped_items": []
         },
         {
@@ -811,8 +902,149 @@
               "name": "Priestess of the Eclipse"
             }
           ],
-          "loot_source": null,
-          "loot": [],
+          "loot_source": "loot.json raid:hyjal-summit npcs 249787 (wowhead; first-tier.json encounter_npcs)",
+          "loot": [
+            {
+              "item_id": 278221,
+              "name": "Eventide Blade",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 2,
+              "subclass_id": 7,
+              "inventory_type": 21
+            },
+            {
+              "item_id": 278299,
+              "name": "Robe of Veiled Stars",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 1,
+              "inventory_type": 20
+            },
+            {
+              "item_id": 278300,
+              "name": "Astral Bindings",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 9
+            },
+            {
+              "item_id": 278301,
+              "name": "Phasewalkers",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 8
+            },
+            {
+              "item_id": 278302,
+              "name": "Crown of the Crescent Hunt",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 1
+            },
+            {
+              "item_id": 278303,
+              "name": "Shattering Star Girdle",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 6
+            },
+            {
+              "item_id": 278304,
+              "name": "Prism of Duality",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 12
+            },
+            {
+              "item_id": 278305,
+              "name": "Wand of Pale Light",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 2,
+              "subclass_id": 19,
+              "inventory_type": 26
+            },
+            {
+              "item_id": 278306,
+              "name": "Moonstep Slippers",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 1,
+              "inventory_type": 8
+            },
+            {
+              "item_id": 278307,
+              "name": "Starshaper Vestments",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 5
+            },
+            {
+              "item_id": 278309,
+              "name": "Starfall Leggings",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 7
+            },
+            {
+              "item_id": 278310,
+              "name": "Gauntlets of Lunar Resolve",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 10
+            },
+            {
+              "item_id": 278311,
+              "name": "Ring of Last Light",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 11
+            },
+            {
+              "item_id": 278524,
+              "name": "Moon Guard Warhelm",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 1
+            }
+          ],
           "dropped_items": []
         },
         {
@@ -1234,8 +1466,59 @@
               "name": "Kathris the Haunted"
             }
           ],
-          "loot_source": null,
-          "loot": [],
+          "loot_source": "loot.json raid:hyjal-summit npcs 250077 (wowhead; first-tier.json encounter_npcs)",
+          "loot": [
+            {
+              "item_id": 278229,
+              "name": "Soulrip Staff",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 2,
+              "subclass_id": 10,
+              "inventory_type": 17
+            },
+            {
+              "item_id": 278445,
+              "name": "Vambraces of Bound Spirit",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 9
+            },
+            {
+              "item_id": 278449,
+              "name": "Tunic of the Restless",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 5
+            },
+            {
+              "item_id": 278450,
+              "name": "Phantomspeaker Mask",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 1
+            },
+            {
+              "item_id": 278453,
+              "name": "Whisperchain Amulet",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 2
+            }
+          ],
           "dropped_items": []
         },
         {
@@ -1250,8 +1533,29 @@
               "name": "Council of Thorns"
             }
           ],
-          "loot_source": null,
-          "loot": [],
+          "loot_source": "loot.json raid:hyjal-summit npcs 250082 (wowhead; first-tier.json encounter_npcs)",
+          "loot": [
+            {
+              "item_id": 278443,
+              "name": "Leggings of Ancient Council",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 7
+            },
+            {
+              "item_id": 278456,
+              "name": "Rootbinder's Boots",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 8
+            }
+          ],
           "dropped_items": []
         },
         {
