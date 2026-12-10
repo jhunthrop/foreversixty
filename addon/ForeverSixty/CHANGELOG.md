@@ -1,5 +1,9 @@
 # Forever Sixty
 
+## 2.0.64
+
+Dual spec: the addon reads both of your talent window's tabs, Primary and Secondary, and follows the one you are in. Switching specs switches your build, BiS, stat weights and upgrades with it, and your export carries both specs. A two-hander is no longer an upgrade over the two weapons you dual wield: with Dual Wield Specialization or Furious Precision in your talents, a two-hander reads "Not for dual wield". An Arms build with Two-Handed Weapon Specialization still gets its two-hander.
+
 ## 2.0.63
 
 Data for client build 1.60.1.71346: the item, talent and spell tables the addon ships were regenerated for the new client by the client watcher. Nothing else changed.
