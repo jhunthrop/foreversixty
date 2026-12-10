@@ -15,6 +15,7 @@ func TestAttendanceRules(t *testing.T) {
 		return specString(t, pressHeading, "`/attendance`", i, fill)
 	}
 	at := func(d int) time.Time { return time.Date(2026, 12, d, 2, 0, 0, 0, time.UTC) } // the evening before, in Chicago
+	w.og.zone = "America/Chicago"
 	w.og.records = []guilds.AttendanceRecord{
 		{Name: "Zulmara", Class: "hunter", Chip: "7 of 8 raid nights · 26 of the last 30", Last: []guilds.AttendanceLine{
 			{StartsAt: at(11), Outcome: guilds.OutcomePresent},
