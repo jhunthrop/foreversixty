@@ -591,7 +591,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Level range"
+            "value": "List"
           }
         }
       }
@@ -1338,6 +1338,17 @@
         }
       }
     },
+    "changes.segment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What changed"
+          }
+        }
+      }
+    },
     "changes.tag.game": {
       "extractionState": "manual",
       "localizations": {
@@ -1415,29 +1426,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bests"
-          }
-        }
-      }
-    },
-    "char.buildMeta": {
-      "comment": "Arguments: 1 spec (string), 2 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ · first seen %2$@"
-          }
-        }
-      }
-    },
-    "char.builds": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Builds seen"
           }
         }
       }
@@ -1676,17 +1664,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check the spelling, the region and the ruleset."
-          }
-        }
-      }
-    },
-    "char.openPlanner": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in planner"
           }
         }
       }
@@ -2574,7 +2551,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick a class, then a spec and a level range."
+            "value": "Pick a class, then a spec."
           }
         }
       }
@@ -2818,555 +2795,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Equipped"
-          }
-        }
-      }
-    },
-    "guides.a11y.section": {
-      "comment": "Arguments: 1 name (string), 2 n (int), 3 total (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, section %2$lld of %3$lld"
-          }
-        }
-      }
-    },
-    "guides.a11y.stat": {
-      "comment": "Arguments: 1 n (int), 2 stat (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Priority %1$lld, %2$@"
-          }
-        }
-      }
-    },
-    "guides.buildLevel": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 60"
-          }
-        }
-      }
-    },
-    "guides.cardMeta": {
-      "comment": "Arguments: 1 role (string), 2 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ · Updated %2$@"
-          }
-        }
-      }
-    },
-    "guides.classes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All classes"
-          }
-        }
-      }
-    },
-    "guides.cooldowns": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cooldowns"
-          }
-        }
-      }
-    },
-    "guides.error": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This guide did not load."
-          }
-        }
-      }
-    },
-    "guides.footer": {
-      "comment": "Arguments: 1 classes (string), 2 size (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved on this phone: %1$@ · %2$@"
-          }
-        }
-      }
-    },
-    "guides.footerNone": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing is saved on this phone yet. Open a guide once and it stays."
-          }
-        }
-      }
-    },
-    "guides.gearRow": {
-      "comment": "Arguments: 1 spec (string), 2 preset (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Best in slot for %1$@ · 60 · %2$@"
-          }
-        }
-      }
-    },
-    "guides.glance": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Summary"
-          }
-        }
-      }
-    },
-    "guides.headMeta": {
-      "comment": "Arguments: 1 date (string), 2 races (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Updated %1$@ · Recommended races: %2$@"
-          }
-        }
-      }
-    },
-    "guides.headMetaNoRaces": {
-      "comment": "Arguments: 1 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Updated %1$@"
-          }
-        }
-      }
-    },
-    "guides.inRaid": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In a raid"
-          }
-        }
-      }
-    },
-    "guides.levelingBuild": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leveling build"
-          }
-        }
-      }
-    },
-    "guides.listNotCached": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This list is not on your phone yet. Connect once to save it."
-          }
-        }
-      }
-    },
-    "guides.loading": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Loading the guides…"
-          }
-        }
-      }
-    },
-    "guides.notCached": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This guide is not on your phone yet. Connect once to save it."
-          }
-        }
-      }
-    },
-    "guides.notSaved": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not saved"
-          }
-        }
-      }
-    },
-    "guides.opener": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opener"
-          }
-        }
-      }
-    },
-    "guides.priority": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Priority"
-          }
-        }
-      }
-    },
-    "guides.raidBuild": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raid build"
-          }
-        }
-      }
-    },
-    "guides.rank": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rank %1$lld"
-          }
-        }
-      }
-    },
-    "guides.ranks": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "1 rank"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$lld ranks"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "guides.recommended": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recommended"
-          }
-        }
-      }
-    },
-    "guides.role": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Role"
-          }
-        }
-      }
-    },
-    "guides.role.dps": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DPS"
-          }
-        }
-      }
-    },
-    "guides.role.healer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Healer"
-          }
-        }
-      }
-    },
-    "guides.role.tank": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tank"
-          }
-        }
-      }
-    },
-    "guides.rotationFooter": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ranks are the ones you have at 60."
-          }
-        }
-      }
-    },
-    "guides.saved": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved on this phone"
-          }
-        }
-      }
-    },
-    "guides.savedShort": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved"
-          }
-        }
-      }
-    },
-    "guides.section.gear": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gear"
-          }
-        }
-      }
-    },
-    "guides.section.overview": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overview"
-          }
-        }
-      }
-    },
-    "guides.section.races": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Races"
-          }
-        }
-      }
-    },
-    "guides.section.rotation": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rotation"
-          }
-        }
-      }
-    },
-    "guides.section.stats": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stats"
-          }
-        }
-      }
-    },
-    "guides.section.talents": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talents"
-          }
-        }
-      }
-    },
-    "guides.segment.changes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What changed"
-          }
-        }
-      }
-    },
-    "guides.segment.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        }
-      }
-    },
-    "guides.segment.tiers": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tier lists"
-          }
-        }
-      }
-    },
-    "guides.share": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share"
-          }
-        }
-      }
-    },
-    "guides.sources": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sources"
-          }
-        }
-      }
-    },
-    "guides.statPriority": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stat priority"
-          }
-        }
-      }
-    },
-    "guides.strengths": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strengths"
-          }
-        }
-      }
-    },
-    "guides.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        }
-      }
-    },
-    "guides.weaknesses": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weaknesses"
-          }
-        }
-      }
-    },
-    "guides.yours": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your guide"
           }
         }
       }
@@ -4362,6 +3790,17 @@
         }
       }
     },
+    "home.answer.below60": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrades start at level 60."
+          }
+        }
+      }
+    },
     "home.answer.failed": {
       "extractionState": "manual",
       "localizations": {
@@ -4379,7 +3818,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upgrades for your level range"
+            "value": "Your upgrades"
           }
         }
       }
@@ -4424,7 +3863,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No best in slot list published yet for this spec and level range."
+            "value": "No best in slot list published yet for this spec."
           }
         }
       }
@@ -4453,24 +3892,13 @@
         }
       }
     },
-    "home.answer.openPlanner": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open the planner"
-          }
-        }
-      }
-    },
     "home.answer.pickSpec": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set a spec in the planner to see this."
+            "value": "Pick a spec to see this."
           }
         }
       }
@@ -4495,29 +3923,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synced %1$@ from the addon"
-          }
-        }
-      }
-    },
-    "home.answer.under20": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Best in slot starts at 20."
-          }
-        }
-      }
-    },
-    "home.answer.under20Button": {
-      "comment": "Arguments: 1 spec (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ gear for 20 to 29"
           }
         }
       }
@@ -4679,30 +4084,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Level %1$lld %2$@"
-          }
-        }
-      }
-    },
-    "home.head.toBand": {
-      "comment": "Arguments: 1 n (int), 2 band (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld levels to the %2$lld list"
-          }
-        }
-      }
-    },
-    "home.head.toBandOne": {
-      "comment": "Arguments: 1 band (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 level to the %1$lld list"
           }
         }
       }
@@ -5058,63 +4439,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sims"
-          }
-        }
-      }
-    },
-    "home.next.talents": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talents"
-          }
-        }
-      }
-    },
-    "home.next.talentsDiffer": {
-      "comment": "Arguments: 1 n (int), 2 m (int), 3 band (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld of your %2$lld points differ from the %3$@ guide build"
-          }
-        }
-      }
-    },
-    "home.next.talentsMatch": {
-      "comment": "Arguments: 1 spec (string), 2 band (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your build is the %1$@ %2$@ guide build"
-          }
-        }
-      }
-    },
-    "home.next.talentsNoBuild": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No guide build for this level range yet."
-          }
-        }
-      }
-    },
-    "home.next.talentsNone": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No talent export for this character yet. Open the addon once to send it."
           }
         }
       }
@@ -9056,17 +8380,6 @@
         }
       }
     },
-    "notif.event.bandEntered": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New level range"
-          }
-        }
-      }
-    },
     "notif.event.bisChanged": {
       "extractionState": "manual",
       "localizations": {
@@ -9830,7 +9143,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guides and lists save here the first time you open them."
+            "value": "Lists save here the first time you open them."
           }
         }
       }
@@ -9854,17 +9167,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not checked yet. Your characters, sign-ups and sims are not stored here; they load when you are online."
-          }
-        }
-      }
-    },
-    "offlineData.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
           }
         }
       }
@@ -9897,7 +9199,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saves the guide, lists and talents for every class you have a character in."
+            "value": "Saves the lists for every class you have a character in."
           }
         }
       }
@@ -9930,7 +9232,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove downloaded data? It downloads again when you open a guide or list."
+            "value": "Remove downloaded data? It downloads again when you open a list."
           }
         }
       }
@@ -9982,13 +9284,13 @@
         }
       }
     },
-    "offlineData.talents": {
+    "offlineData.tiersChanges": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Talents"
+            "value": "Tiers and changes"
           }
         }
       }
@@ -10076,7 +9378,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Icons and new guides wait for Wi-Fi."
+            "value": "Icons wait for Wi-Fi."
           }
         }
       }
@@ -10098,7 +9400,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guides, lists and talents on this phone"
+            "value": "Lists, tiers and the search index on this phone"
           }
         }
       }
@@ -10146,922 +9448,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ · ilvl %2$lld"
-          }
-        }
-      }
-    },
-    "plan.a11yCell": {
-      "comment": "Arguments: 1 name (string), 2 n (int), 3 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, rank %2$lld of %3$lld"
-          }
-        }
-      }
-    },
-    "plan.a11yLeft": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld points left"
-          }
-        }
-      }
-    },
-    "plan.addPoint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a point"
-          }
-        }
-      }
-    },
-    "plan.builds.empty": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No builds yet. Share one and it shows here."
-          }
-        }
-      }
-    },
-    "plan.builds.failed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your builds did not load."
-          }
-        }
-      }
-    },
-    "plan.builds.footer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove only takes a build off your list. The link keeps working for anyone who has it."
-          }
-        }
-      }
-    },
-    "plan.builds.meta": {
-      "comment": "Arguments: 1 race (string), 2 className (string), 3 totals (string), 4 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ · %3$@ · %4$@"
-          }
-        }
-      }
-    },
-    "plan.builds.newHeader": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan a new build"
-          }
-        }
-      }
-    },
-    "plan.builds.newRow": {
-      "comment": "Arguments: 1 className (string), 2 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, level %2$lld"
-          }
-        }
-      }
-    },
-    "plan.builds.remove": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove"
-          }
-        }
-      }
-    },
-    "plan.builds.rowTitle": {
-      "comment": "Arguments: 1 race (string), 2 className (string), 3 totals (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ %3$@"
-          }
-        }
-      }
-    },
-    "plan.builds.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your builds"
-          }
-        }
-      }
-    },
-    "plan.builds.views": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "1 view"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$lld views"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "plan.cmp.a11yCell": {
-      "comment": "Arguments: 1 name (string), 2 n (int), 3 max (int), 4 g (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, rank %2$lld of %3$lld, shared build rank %4$lld"
-          }
-        }
-      }
-    },
-    "plan.cmp.a11yTab": {
-      "comment": "Arguments: 1 n (int), 2 k (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld points. Talents that differ from the shared build: %2$lld."
-          }
-        }
-      }
-    },
-    "plan.cmp.beyond": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+%1$lld beyond the shared build"
-          }
-        }
-      }
-    },
-    "plan.cmp.differ": {
-      "comment": "Arguments: 1 n (int), 2 m (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld of your %2$lld points differ from the shared build."
-          }
-        }
-      }
-    },
-    "plan.cmp.legend": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashed: your rank differs from the shared build. +n is points over it, −n points under it."
-          }
-        }
-      }
-    },
-    "plan.cmp.match": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your build is this shared build."
-          }
-        }
-      }
-    },
-    "plan.cmp.matchBeyond": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your build has every point of this shared build."
-          }
-        }
-      }
-    },
-    "plan.cmp.missing": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "The shared build takes 1 point you have not."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "The shared build takes %1$lld points you have not."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "plan.cmp.on": {
-      "comment": "Arguments: 1 name (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@'s talents against this build. Change talents in the game; the addon sends them on your next logout."
-          }
-        }
-      }
-    },
-    "plan.cmp.rank": {
-      "comment": "Arguments: 1 g (int), 2 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shared build: rank %1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "plan.cmp.side": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shared build"
-          }
-        }
-      }
-    },
-    "plan.cmp.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compare with mine"
-          }
-        }
-      }
-    },
-    "plan.cmp.toTake": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld of the shared build's points still to take."
-          }
-        }
-      }
-    },
-    "plan.cmp.yours": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your build"
-          }
-        }
-      }
-    },
-    "plan.compare": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compare with mine"
-          }
-        }
-      }
-    },
-    "plan.edit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit a copy"
-          }
-        }
-      }
-    },
-    "plan.left": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld left"
-          }
-        }
-      }
-    },
-    "plan.level": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %1$lld"
-          }
-        }
-      }
-    },
-    "plan.levelSheet": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level"
-          }
-        }
-      }
-    },
-    "plan.levelSheetLine": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld talent points at this level."
-          }
-        }
-      }
-    },
-    "plan.loadedNote": {
-      "comment": "Arguments: 1 band (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Loaded the %1$@ build. The order shown is one way to level into it: the main tree first, each talent as soon as its row opens."
-          }
-        }
-      }
-    },
-    "plan.offline": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing needs a connection. Your build stays here."
-          }
-        }
-      }
-    },
-    "plan.openInPlanner": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open this build in the planner"
-          }
-        }
-      }
-    },
-    "plan.planBuild": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan a build"
-          }
-        }
-      }
-    },
-    "plan.raceSheet": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Race"
-          }
-        }
-      }
-    },
-    "plan.rank": {
-      "comment": "Arguments: 1 n (int), 2 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "plan.rateLimited": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You have shared a lot of builds. Try again in an hour."
-          }
-        }
-      }
-    },
-    "plan.refuse.cap": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A build spends at most %1$lld points"
-          }
-        }
-      }
-    },
-    "plan.refuse.maxRank": {
-      "comment": "Arguments: 1 talent (string), 2 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ is already at %2$lld of %2$lld points"
-          }
-        }
-      }
-    },
-    "plan.refuse.noneLeft": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No points left. Take one off first."
-          }
-        }
-      }
-    },
-    "plan.refuse.noPoints": {
-      "comment": "Arguments: 1 talent (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ has no points to remove"
-          }
-        }
-      }
-    },
-    "plan.refuse.prereq": {
-      "comment": "Arguments: 1 talent (string), 2 n (int), 3 prereq (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ needs %2$lld points in %3$@ first"
-          }
-        }
-      }
-    },
-    "plan.refuse.prereqOne": {
-      "comment": "Arguments: 1 talent (string), 2 prereq (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ needs 1 point in %2$@ first"
-          }
-        }
-      }
-    },
-    "plan.refuse.tierLocked": {
-      "comment": "Arguments: 1 n (int), 2 tree (string), 3 m (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Needs %1$lld points in %2$@. You have %3$lld."
-          }
-        }
-      }
-    },
-    "plan.refuse.unknownTalent": {
-      "comment": "Arguments: 1 id (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talent %1$@ is not in this class"
-          }
-        }
-      }
-    },
-    "plan.removed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Removed."
-          }
-        }
-      }
-    },
-    "plan.removedUndo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Undo"
-          }
-        }
-      }
-    },
-    "plan.removeFailed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That build was not removed. Try again."
-          }
-        }
-      }
-    },
-    "plan.removePoint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove a point"
-          }
-        }
-      }
-    },
-    "plan.reset": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reset"
-          }
-        }
-      }
-    },
-    "plan.resetConfirm": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear all %1$lld points?"
-          }
-        }
-      }
-    },
-    "plan.resetProceed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear"
-          }
-        }
-      }
-    },
-    "plan.share": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share"
-          }
-        }
-      }
-    },
-    "plan.shared.failed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This build did not load."
-          }
-        }
-      }
-    },
-    "plan.shared.head": {
-      "comment": "Arguments: 1 race (string), 2 className (string), 3 totals (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ %3$@"
-          }
-        }
-      }
-    },
-    "plan.shared.meta": {
-      "comment": "Arguments: 1 title (string), 2 date (string), 3 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ · Saved %2$@ · %3$lld views"
-          }
-        }
-      }
-    },
-    "plan.shared.metaNoTitle": {
-      "comment": "Arguments: 1 date (string), 2 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved %1$@ · %2$lld views"
-          }
-        }
-      }
-    },
-    "plan.shared.notFound": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This build does not exist."
-          }
-        }
-      }
-    },
-    "plan.shared.offline": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This build is not on your phone yet. Connect once to open it."
-          }
-        }
-      }
-    },
-    "plan.shared.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shared build"
-          }
-        }
-      }
-    },
-    "plan.shareFailed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That build did not share. Try again."
-          }
-        }
-      }
-    },
-    "plan.shareFieldClassRace": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Class and race"
-          }
-        }
-      }
-    },
-    "plan.shareFieldTalents": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talent order"
-          }
-        }
-      }
-    },
-    "plan.shareFieldTitle": {
-      "comment": "Arguments: 1 title (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Title: “%1$@”"
-          }
-        }
-      }
-    },
-    "plan.shareIntro": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing posts the following to a link anyone can open. Once created, that link cannot be edited:"
-          }
-        }
-      }
-    },
-    "plan.shareProceed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share anyway"
-          }
-        }
-      }
-    },
-    "plan.shareSignedIn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signed in, it also appears in Your builds."
-          }
-        }
-      }
-    },
-    "plan.shareText": {
-      "comment": "Arguments: 1 race (string), 2 className (string), 3 trees (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ · %3$@"
-          }
-        }
-      }
-    },
-    "plan.shareTitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share this build"
-          }
-        }
-      }
-    },
-    "plan.shareTitleCount": {
-      "comment": "Arguments: 1 n (int), 2 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "plan.shareTitleField": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Title (optional)"
-          }
-        }
-      }
-    },
-    "plan.tab": {
-      "comment": "Arguments: 1 tree (string), 2 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$lld"
-          }
-        }
-      }
-    },
-    "plan.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan a build"
-          }
-        }
-      }
-    },
-    "plan.undo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Undo"
-          }
-        }
-      }
-    },
-    "plan.yourBuilds": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your builds"
           }
         }
       }
@@ -16932,18 +15318,6 @@
         }
       }
     },
-    "search.forCharacter.guide": {
-      "comment": "Arguments: 1 spec (string), 2 className (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ guide"
-          }
-        }
-      }
-    },
     "search.forCharacter.rankings": {
       "extractionState": "manual",
       "localizations": {
@@ -16978,17 +15352,6 @@
         }
       }
     },
-    "search.group.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        }
-      }
-    },
     "search.group.items": {
       "extractionState": "manual",
       "localizations": {
@@ -17011,17 +15374,6 @@
         }
       }
     },
-    "search.group.talents": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talents"
-          }
-        }
-      }
-    },
     "search.group.watching": {
       "extractionState": "manual",
       "localizations": {
@@ -17029,18 +15381,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Watching"
-          }
-        }
-      }
-    },
-    "search.guide.meta": {
-      "comment": "Arguments: 1 role (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guide · %1$@"
           }
         }
       }
@@ -17120,7 +15460,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Offline. Items, guides and talents still search; characters need a connection."
+            "value": "Offline. Items still search; characters need a connection."
           }
         }
       }
@@ -17131,7 +15471,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search items, characters, guides"
+            "value": "Search items and characters"
           }
         }
       }
@@ -17158,17 +15498,6 @@
         }
       }
     },
-    "search.recent.guide": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guide"
-          }
-        }
-      }
-    },
     "search.recent.item": {
       "extractionState": "manual",
       "localizations": {
@@ -17176,17 +15505,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Item"
-          }
-        }
-      }
-    },
-    "search.recent.talent": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talent"
           }
         }
       }
@@ -17213,17 +15531,6 @@
         }
       }
     },
-    "search.scope.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        }
-      }
-    },
     "search.scope.items": {
       "extractionState": "manual",
       "localizations": {
@@ -17231,17 +15538,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Items"
-          }
-        }
-      }
-    },
-    "search.scope.talents": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talents"
           }
         }
       }
@@ -17254,65 +15550,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show all %1$lld"
-          }
-        }
-      }
-    },
-    "search.talent.meta": {
-      "comment": "Arguments: 1 spec (string), 2 className (string), 3 tree (string), 4 ranks (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ · %3$@ · %4$@"
-          }
-        }
-      }
-    },
-    "search.talent.openPlanner": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open in planner"
-          }
-        }
-      }
-    },
-    "search.talent.rank": {
-      "comment": "Arguments: 1 rank (int), 2 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rank %1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "search.talent.ranks": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "1 rank"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$lld ranks"
-                }
-              }
-            }
           }
         }
       }
@@ -17359,18 +15596,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@, %2$@ %3$@, level %4$lld"
-          }
-        }
-      }
-    },
-    "share.guide": {
-      "comment": "Arguments: 1 spec (string), 2 class (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@ guide"
           }
         }
       }
@@ -18750,18 +16975,6 @@
         }
       }
     },
-    "shared.home.toBand": {
-      "comment": "Arguments: 1 band (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To band %1$lld"
-          }
-        }
-      }
-    },
     "shared.home.topThree": {
       "comment": "Arguments: 1 spec (string), 2 band (string)",
       "extractionState": "manual",
@@ -19399,7 +17612,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in and your characters arrive with their gear, talents and guild."
+            "value": "Sign in and your characters arrive with their gear and guild."
           }
         }
       }
@@ -19520,7 +17733,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Best in slot, talents and sims for any spec, no account needed."
+            "value": "Best in slot and sims for any spec, no account needed."
           }
         }
       }
@@ -19748,17 +17961,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sim"
-          }
-        }
-      }
-    },
-    "sims.kind.talents": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talent compare"
           }
         }
       }
@@ -20114,18 +18316,6 @@
         }
       }
     },
-    "spotlight.guideSub": {
-      "comment": "Arguments: 1 date (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guide · Updated %1$@"
-          }
-        }
-      }
-    },
     "spotlight.raidSub": {
       "comment": "Arguments: 1 date (string)",
       "extractionState": "manual",
@@ -20240,17 +18430,6 @@
         }
       }
     },
-    "tab.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        }
-      }
-    },
     "tab.guild": {
       "extractionState": "manual",
       "localizations": {
@@ -20295,421 +18474,6 @@
         }
       }
     },
-    "talents.a11yCell": {
-      "comment": "Arguments: 1 name (string), 2 n (int), 3 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, rank %2$lld of %3$lld"
-          }
-        }
-      }
-    },
-    "talents.a11yCellGuide": {
-      "comment": "Arguments: 1 name (string), 2 n (int), 3 max (int), 4 g (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, rank %2$lld of %3$lld, guide rank %4$lld"
-          }
-        }
-      }
-    },
-    "talents.a11yHint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shows the talent"
-          }
-        }
-      }
-    },
-    "talents.a11yTabDiffers": {
-      "comment": "Arguments: 1 n (int), 2 k (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld points. Talents that differ from the guide: %2$lld."
-          }
-        }
-      }
-    },
-    "talents.beyond": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+%1$lld beyond the guide"
-          }
-        }
-      }
-    },
-    "talents.differ": {
-      "comment": "Arguments: 1 n (int), 2 m (int), 3 band (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld of your %2$lld points differ from the %3$@ guide build."
-          }
-        }
-      }
-    },
-    "talents.differs": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Differs"
-          }
-        }
-      }
-    },
-    "talents.failed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your talents did not load."
-          }
-        }
-      }
-    },
-    "talents.footer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change talents in the game; the addon sends them on your next logout."
-          }
-        }
-      }
-    },
-    "talents.guide": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guide build"
-          }
-        }
-      }
-    },
-    "talents.guideFailed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The guide build did not load."
-          }
-        }
-      }
-    },
-    "talents.guideRank": {
-      "comment": "Arguments: 1 g (int), 2 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guide build: rank %1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "talents.legend": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dashed: your rank differs from the guide. +n is points over it, −n points under it."
-          }
-        }
-      }
-    },
-    "talents.loading": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Loading talents…"
-          }
-        }
-      }
-    },
-    "talents.match": {
-      "comment": "Arguments: 1 spec (string), 2 band (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your build is the %1$@ %2$@ guide build."
-          }
-        }
-      }
-    },
-    "talents.matchBeyond": {
-      "comment": "Arguments: 1 spec (string), 2 band (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your build has every point of the %1$@ %2$@ guide build."
-          }
-        }
-      }
-    },
-    "talents.matches": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Matches"
-          }
-        }
-      }
-    },
-    "talents.missing": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "The guide build takes 1 point you have not."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "The guide build takes %1$lld points you have not."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "talents.nextRank": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next rank"
-          }
-        }
-      }
-    },
-    "talents.noList": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No talent build published yet for this spec and level range."
-          }
-        }
-      }
-    },
-    "talents.pickSpec": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No spec for this character yet, so no guide build to compare. Open the addon once to send it."
-          }
-        }
-      }
-    },
-    "talents.planLink": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plan a build on foreversixty.gg/planner"
-          }
-        }
-      }
-    },
-    "talents.points": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "1 point"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$lld points"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "talents.rank": {
-      "comment": "Arguments: 1 n (int), 2 max (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rank %1$lld/%2$lld"
-          }
-        }
-      }
-    },
-    "talents.requiresTalent": {
-      "comment": "Arguments: 1 n (int), 2 talent (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Requires %1$lld points in %2$@"
-          }
-        }
-      }
-    },
-    "talents.requiresTalentOne": {
-      "comment": "Arguments: 1 talent (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Requires 1 point in %1$@"
-          }
-        }
-      }
-    },
-    "talents.requiresTree": {
-      "comment": "Arguments: 1 n (int), 2 tree (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Requires %1$lld points in %2$@ Talents"
-          }
-        }
-      }
-    },
-    "talents.staleExport": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your talent export is from an older game build. Open the addon once to send it again."
-          }
-        }
-      }
-    },
-    "talents.tapHint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap a talent for its rank text."
-          }
-        }
-      }
-    },
-    "talents.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talents"
-          }
-        }
-      }
-    },
-    "talents.toTake": {
-      "comment": "Arguments: 1 n (int), 2 band (string)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld of the %2$@ guide build's points still to take."
-          }
-        }
-      }
-    },
-    "talents.unspent": {
-      "comment": "Arguments: 1 n (int)",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "1 point unspent."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$lld points unspent."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "talents.yours": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your build"
-          }
-        }
-      }
-    },
     "tiers.a11y.behind": {
       "comment": "Arguments: 1 name (string), 2 rank (string), 3 count (string), 4 tier (string), 5 gap (string), 6 race (string)",
       "extractionState": "manual",
@@ -20740,7 +18504,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens the guide"
+            "value": "Opens the best in slot list"
           }
         }
       }
@@ -20813,6 +18577,17 @@
         }
       }
     },
+    "tiers.listNotCached": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This list is not on your phone yet. Connect once to save it."
+          }
+        }
+      }
+    },
     "tiers.loading": {
       "extractionState": "manual",
       "localizations": {
@@ -20820,6 +18595,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading the tier list…"
+          }
+        }
+      }
+    },
+    "tiers.role.dps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DPS"
+          }
+        }
+      }
+    },
+    "tiers.role.healer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Healer"
+          }
+        }
+      }
+    },
+    "tiers.role.tank": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tank"
+          }
+        }
+      }
+    },
+    "tiers.segment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tier lists"
           }
         }
       }

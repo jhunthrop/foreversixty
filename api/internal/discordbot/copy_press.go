@@ -48,7 +48,7 @@ var pressCopy = struct {
 }
 
 // roleWords are the sign-up roles as the sentences say them.
-var roleWords = map[string]string{"tank": copygen.RaidRoleTank, "healer": copygen.RaidRoleHealer, "dps": copygen.GuidesRoleDps}
+var roleWords = map[string]string{"tank": copygen.RaidRoleTank, "healer": copygen.RaidRoleHealer, "dps": copygen.RaidRoleDps}
 
 // pickCopy is the sign-up by character pick (design/specs/2026-10-27-discord-bot.md §6.2, the
 // Pick rows): a Discord user with no site account picks their character from the guild's

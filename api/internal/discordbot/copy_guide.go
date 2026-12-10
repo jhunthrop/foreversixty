@@ -92,7 +92,7 @@ var guideCopy = guideStrings{
 		copygen.DiscordGuideBisRangeDesc1, copygen.DiscordGuideBisRangeDesc2, copygen.DiscordGuideBisRangeDesc3, copygen.DiscordGuideBisRangeDesc4,
 		copygen.DiscordGuideBisRangeDesc5, copygen.DiscordGuideBisRangeDesc6,
 	},
-	BisRole:    [3]string{copygen.GuidesRoleDps, copygen.RaidRoleTank, copygen.RaidRoleHealer},
+	BisRole:    [3]string{copygen.RaidRoleDps, copygen.RaidRoleTank, copygen.RaidRoleHealer},
 	BisShow:    copygen.DiscordGuideBisShow,
 	BisUseMain: copygen.DiscordGuideBisUseMain,
 	BisChange:  copygen.DiscordGuideBisChange,

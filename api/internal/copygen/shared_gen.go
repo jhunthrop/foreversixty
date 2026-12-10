@@ -158,9 +158,6 @@ const SharedHomeImportCharacter = "Import your character"
 // SharedHomeUpgradesCount is shared.home.upgradesCount: {n} upgrades
 var SharedHomeUpgradesCount = Plural{Count: "n", One: "1 upgrade", Other: "{n} upgrades"}
 
-// SharedHomeToBand is shared.home.toBand: To band {band}
-const SharedHomeToBand = "To band {band}"
-
 // SharedHomeLevels is shared.home.levels: levels
 const SharedHomeLevels = "levels"
 

@@ -28,13 +28,6 @@ class ShareAndShortcutsXmlTest {
         assertEquals(ShareMessage("Lightningbolltz", url), ShareText.character(res, url, "Lightningbolltz", null, "Shaman", 60))
     }
 
-    @Test fun `a guide shares its class and spec page`() {
-        assertEquals(
-            ShareMessage("Elemental Shaman guide", "https://foreversixty.gg/guides/shaman/elemental"),
-            ShareText.guide(res, "shaman", "elemental", "Elemental", "Shaman"),
-        )
-    }
-
     @Test fun `a tier list shares its role's page`() {
         assertEquals(ShareMessage("DPS tier list", "https://foreversixty.gg/tiers"), ShareText.tiers(res, TierRole.Dps))
         assertEquals(ShareMessage("Tank tier list", "https://foreversixty.gg/tiers/tank"), ShareText.tiers(res, TierRole.Tank))
@@ -64,5 +57,11 @@ class ShareAndShortcutsXmlTest {
         assertEquals(strip(release).replace("\"gg.foreversixty.app\"", "\"gg.foreversixty.app.debug\""), strip(debug))
         listOf("next_raid", "signup_in", "upgrades", "search").forEach { assertTrue(release.contains("android:shortcutId=\"$it\"")) }
         assertTrue(release.contains("actions.intent.OPEN_APP_FEATURE"))
+    }
+
+    @Test fun `manifest has no b or guides prefixes`() {
+        val manifest = File("src/main/AndroidManifest.xml").readText()
+        listOf("/b/", "/guides/").forEach { assertTrue(it, !manifest.contains("android:pathPrefix=\"$it\"")) }
+        listOf("/app/", "/bis/", "/sim/").forEach { assertTrue(it, manifest.contains("android:pathPrefix=\"$it\"")) }
     }
 }

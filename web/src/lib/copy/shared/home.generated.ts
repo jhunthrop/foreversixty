@@ -58,8 +58,6 @@ export const sharedHomeNoGear = 'No gear imported';
 export const sharedHomeImportCharacter = 'Import your character';
 /** {n} upgrades */
 export const sharedHomeUpgradesCount = { count: 'n', one: '1 upgrade', other: '{n} upgrades' } as const;
-/** To band {band} */
-export const sharedHomeToBand = 'To band {band}';
 /** levels */
 export const sharedHomeLevels = 'levels';
 /** On best in slot */
