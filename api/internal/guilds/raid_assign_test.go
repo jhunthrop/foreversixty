@@ -2,38 +2,77 @@ package guilds
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
 	"time"
 )
 
-// Every boss the client carries has a template, so a new boss fails here until its rows exist.
-func TestEveryClientBossHasAnAssignmentTemplate(t *testing.T) {
-	roles := map[string]bool{slotRoleTank: true, slotRoleHealer: true, slotRoleMelee: true, slotRoleRanged: true, slotRoleAny: true}
+// TestWrittenTemplatesAreComplete holds every written template, and the open slots, to complete
+// slots with unique keys and no em dash; a written template must be a client boss's.
+func TestWrittenTemplatesAreComplete(t *testing.T) {
+	bosses := map[int64]bool{}
 	for _, raid := range firstTierRaids {
 		for _, boss := range raid.Bosses {
-			slots, ok := templateOf(boss.EncounterID)
-			if !ok || len(slots) == 0 {
-				t.Errorf("%s (%d) has no template", boss.Name, boss.EncounterID)
-			}
-			seen := map[string]bool{}
-			for _, s := range slots {
-				if s.Key == "" || len(s.Key) > maxSlotKeyLen || seen[s.Key] {
-					t.Errorf("%s: bad or repeated key %q", boss.Name, s.Key)
-				}
-				seen[s.Key] = true
-				if s.Label == "" || s.Purpose == "" || s.Warning == "" || s.Count < 1 || !roles[s.Role] {
-					t.Errorf("%s/%s: incomplete slot %+v", boss.Name, s.Key, s)
-				}
-				if strings.Contains(s.Purpose, "—") || strings.Contains(s.Label, "—") {
-					t.Errorf("%s/%s: em dash in copy", boss.Name, s.Key)
-				}
-			}
+			bosses[boss.EncounterID] = true
 		}
 	}
-	if _, ok := templateOf(1084); !ok {
-		t.Fatal("Onyxia has no template")
+	for id, slots := range encounterTemplates {
+		if !bosses[id] {
+			t.Errorf("encounter %d has a written template but is no client boss", id)
+		}
+		checkSlots(t, fmt.Sprint(id), slots)
+	}
+	checkSlots(t, "open slots", openSlots)
+	if _, written := templateOf(1084); !written {
+		t.Fatal("Onyxia has no written template")
+	}
+}
+
+func checkSlots(t *testing.T, owner string, slots []slotTemplate) {
+	t.Helper()
+	roles := map[string]bool{slotRoleTank: true, slotRoleHealer: true, slotRoleMelee: true, slotRoleRanged: true, slotRoleAny: true}
+	if len(slots) == 0 {
+		t.Errorf("%s has no slots", owner)
+	}
+	seen := map[string]bool{}
+	for _, s := range slots {
+		if s.Key == "" || len(s.Key) > maxSlotKeyLen || seen[s.Key] {
+			t.Errorf("%s: bad or repeated key %q", owner, s.Key)
+		}
+		seen[s.Key] = true
+		if s.Label == "" || s.Purpose == "" || s.Warning == "" || s.Count < 1 || !roles[s.Role] {
+			t.Errorf("%s/%s: incomplete slot %+v", owner, s.Key, s)
+		}
+		if strings.Contains(s.Purpose, "—") || strings.Contains(s.Label, "—") {
+			t.Errorf("%s/%s: em dash in copy", owner, s.Key)
+		}
+	}
+}
+
+// TestABossWithNoWrittenPlanGetsOpenSlots: a client boss nobody has written a template for still
+// shows, with the open role slots and written false, so officers can assign and the page can say
+// no plan is written; a written boss keeps its own slots.
+func TestABossWithNoWrittenPlanGetsOpenSlots(t *testing.T) {
+	for _, raid := range firstTierRaids {
+		zone, ok := ZoneByKey(raid.Key)
+		if !ok {
+			t.Fatalf("no zone %s", raid.Key)
+		}
+		block := buildAssignments(zone, nil, nil, nil)
+		if len(block.Encounters) != len(raid.Bosses) {
+			t.Fatalf("%s: %d encounters for %d bosses", raid.Name, len(block.Encounters), len(raid.Bosses))
+		}
+		for _, e := range block.Encounters {
+			_, written := encounterTemplates[e.EncounterID]
+			if e.Written != written {
+				t.Errorf("%s: written %v, want %v", e.Name, e.Written, written)
+			}
+			if !written && (len(e.Slots) != len(openSlots) || e.Slots[0].Key != openSlots[0].Key) {
+				t.Errorf("%s: slots %+v, want the open slots", e.Name, e.Slots)
+			}
+		}
 	}
 }
 
@@ -78,19 +117,19 @@ func TestAssignmentsBlockFollowsTheZone(t *testing.T) {
 		t.Fatalf("onyxia assignments = %+v", a)
 	}
 	e := a.Encounters[0]
-	if e.EncounterID != 1084 || e.Name != "Onyxia" || e.RaidZone != "Onyxia's Lair" || len(e.Slots) != 12 || len(e.RaidWarning) != 0 {
+	if e.EncounterID != 1084 || e.Name != "Onyxia" || e.RaidZone != "Onyxia's Lair" || len(e.Slots) != 12 ||
+		len(e.RaidWarning) != 0 || !e.Written {
 		t.Fatalf("encounter = %+v", e)
 	}
 	if len(a.Candidates) != 3 || a.Candidates[0].Group != "tank" || a.Candidates[2].Name != "Mirelle" {
 		t.Fatalf("candidates = %+v", a.Candidates)
 	}
+	// A raid the client carries bosses of lists every one: a boss with no written plan gets the
+	// open slots, a raid whose bosses the client lacks is named in NotInClient.
 	for _, zone := range []string{"raid:barrow-deeps", "raid:hyjal-summit"} {
 		body := strings.Replace(raidBody(futureStart(), 0), raidZoneOny, zone, 1)
 		v := w.createRaids(t, body)[0]
-		if v.Assignments == nil || len(v.Assignments.Encounters) != 0 || len(v.Assignments.NotInClient) != 1 ||
-			v.Assignments.NotInClient[0] != v.ZoneName {
-			t.Errorf("%s assignments = %+v", zone, v.Assignments)
-		}
+		checkZoneAssignments(t, zone, v)
 	}
 	body := `{"zone":"dungeon:scholomance","title":"","starts_at":"` + futureStart() + `","duration_minutes":180,` +
 		`"notes":"","timezone":"America/Chicago","repeat_weeks":0,"post_to_discord":false}`
@@ -226,5 +265,38 @@ func TestNextRaidAssignmentsNamesTheCharactersOwnSlots(t *testing.T) {
 	later, err := w.h.store.NextRaidAssignments(t.Context(), []string{member2Key}, raid.StartsAt.Add(4*time.Hour))
 	if err != nil || len(later) != 0 {
 		t.Fatalf("after the raid = %+v, %v", later, err)
+	}
+}
+
+// checkZoneAssignments holds a raid's assignments block to the boss table: one encounter per
+// table boss of the raid, each with its written plan or the open slots, or the raid named as not
+// in the client when the table has no boss of it.
+func checkZoneAssignments(t *testing.T, zone string, v RaidView) {
+	t.Helper()
+	a := v.Assignments
+	if a == nil {
+		t.Fatalf("%s assignments = nil", zone)
+	}
+	var bosses []lootBoss
+	for _, b := range lootBosses {
+		if b.RaidName == v.ZoneName {
+			bosses = append(bosses, b)
+		}
+	}
+	if len(bosses) == 0 {
+		if len(a.Encounters) != 0 || len(a.NotInClient) != 1 || a.NotInClient[0] != v.ZoneName {
+			t.Errorf("%s assignments = %+v, want the raid named as not in the client", zone, a)
+		}
+		return
+	}
+	if len(a.NotInClient) != 0 || len(a.Encounters) != len(bosses) {
+		t.Fatalf("%s assignments = %d encounters, not in client %v; want %d bosses",
+			zone, len(a.Encounters), a.NotInClient, len(bosses))
+	}
+	for i, e := range a.Encounters {
+		slots, written := templateOf(bosses[i].EncounterID)
+		if e.EncounterID != bosses[i].EncounterID || e.Written != written || len(e.Slots) != len(slots) {
+			t.Errorf("%s encounter %d = %+v, want %s with written %v", zone, i, e, bosses[i].Name, written)
+		}
 	}
 }

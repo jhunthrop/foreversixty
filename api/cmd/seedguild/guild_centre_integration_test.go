@@ -21,6 +21,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -162,8 +163,9 @@ func TestGuildCentreAcrossEveryViewerRole(t *testing.T) {
 	res = h.get(fmt.Sprintf("/v1/guilds/%d/progression", guildID))
 	var prog guilds.ProgressionView
 	h.data(res, &prog)
-	if len(prog.Encounters) != 1 || prog.Encounters[0].Name != "Onyxia" {
-		t.Errorf("progression.encounters = %+v, want exactly Onyxia", prog.Encounters)
+	onyxiaRow := slices.IndexFunc(prog.Encounters, func(e guilds.EncounterProgress) bool { return e.Name == "Onyxia" })
+	if onyxiaRow < 0 || prog.Encounters[onyxiaRow].Kills != 2 {
+		t.Errorf("progression.encounters = %+v, want Onyxia with the seed's two kills", prog.Encounters)
 	}
 	if prog.Tier.Down != 1 {
 		t.Errorf("tier.down = %d, want 1 (the seed's own two Onyxia kills)", prog.Tier.Down)
@@ -258,9 +260,16 @@ func TestGuildCentreAcrossEveryViewerRole(t *testing.T) {
 	res = h.get(fmt.Sprintf("/v1/guilds/%d/loot", guildID))
 	var loot guilds.LootView
 	h.data(res, &loot)
-	// 22 drops, the two "Head of Onyxia" listed as one row.
-	if len(loot.Items) != 21 {
-		t.Errorf("loot.items = %d, want 21", len(loot.Items))
+	// Onyxia's 22 drops, the two "Head of Onyxia" listed as one row; the other table bosses'
+	// drops follow hers.
+	onyxiaItems := 0
+	for _, item := range loot.Items {
+		if item.EncounterID == 1084 {
+			onyxiaItems++
+		}
+	}
+	if onyxiaItems != 21 {
+		t.Errorf("Onyxia loot rows = %d, want 21", onyxiaItems)
 	}
 	// Follow-up fix: loot candidates must not read empty on real data. Every real
 	// armor/weapon drop (a non-empty slot) must carry at least one candidate from this

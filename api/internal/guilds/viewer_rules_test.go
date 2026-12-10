@@ -18,7 +18,7 @@ import (
 // and Loot open to a verified row only.
 
 // seedViewerCounts gives a guild a public Onyxia wipe, a private Onyxia kill and a flagged
-// public Onyxia kill, and in Barrow Deeps a public, a private and a flagged trash pull.
+// public Onyxia kill, and in testUnnamedRaid a public, a private and a flagged trash pull.
 func seedViewerCounts(t *testing.T, h *httpHarness) int64 {
 	t.Helper()
 	gid := seedGuild(t, h.pool, "Viewer Counts")
@@ -36,7 +36,7 @@ func seedViewerCounts(t *testing.T, h *httpHarness) int64 {
 	ctx := context.Background()
 	for _, q := range []string{
 		`update fights set kill = false where report_id = 'vc-public-wipe'`,
-		`update reports set zone = 'Barrow Deeps' where id like 'vc-%-trash'`,
+		`update reports set zone = '` + testUnnamedRaid + `' where id like 'vc-%-trash'`,
 	} {
 		if _, err := h.pool.Exec(ctx, q); err != nil {
 			t.Fatal(err)
@@ -73,19 +73,11 @@ func nightIDs(ep EncounterProgress) []string {
 	return out
 }
 
-func barrowDeeps(view ProgressionView) UnnamedZoneProgress {
-	for _, u := range view.Unnamed {
-		if u.Zone == "Barrow Deeps" {
-			return u
-		}
-	}
-	return UnnamedZoneProgress{}
-}
-
 // Anyone but a verified member reads the public numbers (the public wipe alone, never the
 // private kill or the flagged one), in a shareable response; a verified member reads the
 // private kill too, never the flagged one, in a private response.
 func TestProgressionCountsFollowTheViewer(t *testing.T) {
+	withUnnamedRaid(t)
 	h := newHTTPHarness(t)
 	gid := seedViewerCounts(t, h)
 	member := seedViewer(t, h, gid, "vcmember", true)
@@ -101,7 +93,7 @@ func TestProgressionCountsFollowTheViewer(t *testing.T) {
 		{"an unverified row", auth.Actor{UserID: unverified, Role: "user", Method: "session"}},
 	} {
 		view, cache := h.progressionAs(t, gid, v.actor)
-		ony := view.Encounters[0]
+		ony := onyxiaProgress(t, view.Encounters)
 		if ony.Pulls != 1 || ony.Kills != 0 || ony.FirstKillAt != nil || ony.BestKillMS != nil ||
 			len(ony.PullsByNight) != 1 || ony.PullsByNight[0].ReportID != "vc-public-wipe" {
 			t.Errorf("%s: Onyxia = pulls %d, kills %d, first kill %v, best kill %v, nights %v; "+
@@ -110,8 +102,8 @@ func TestProgressionCountsFollowTheViewer(t *testing.T) {
 		if view.Tier.Down != 0 {
 			t.Errorf("%s: tier down = %d, want 0 (the only kills are private or flagged)", v.who, view.Tier.Down)
 		}
-		if bd := barrowDeeps(view); bd.Pulls != 1 || bd.Nights != 1 {
-			t.Errorf("%s: Barrow Deeps = %+v, want the public night's one pull", v.who, bd)
+		if bd := unnamedRaid(view); bd.Pulls != 1 || bd.Nights != 1 {
+			t.Errorf("%s: unnamed raid = %+v, want the public night's one pull", v.who, bd)
 		}
 		if cache != "public, max-age=30, stale-while-revalidate=60" {
 			t.Errorf("%s: Cache-Control = %q, want the public window", v.who, cache)
@@ -119,7 +111,7 @@ func TestProgressionCountsFollowTheViewer(t *testing.T) {
 	}
 
 	view, cache := h.progressionAs(t, gid, auth.Actor{UserID: member, Role: "user", Method: "session"})
-	ony := view.Encounters[0]
+	ony := onyxiaProgress(t, view.Encounters)
 	nights := nightIDs(ony)
 	if ony.Pulls != 2 || ony.Kills != 1 || ony.FirstKillAt == nil || len(nights) != 2 ||
 		nights[0] != "vc-public-wipe" || nights[1] != "vc-private-kill" {
@@ -129,8 +121,8 @@ func TestProgressionCountsFollowTheViewer(t *testing.T) {
 	if view.Tier.Down != 1 {
 		t.Errorf("verified member: tier down = %d, want 1 (the private kill)", view.Tier.Down)
 	}
-	if bd := barrowDeeps(view); bd.Pulls != 2 || bd.Nights != 2 {
-		t.Errorf("verified member: Barrow Deeps = %+v, want the public and private nights' pulls", bd)
+	if bd := unnamedRaid(view); bd.Pulls != 2 || bd.Nights != 2 {
+		t.Errorf("verified member: unnamed raid = %+v, want the public and private nights' pulls", bd)
 	}
 	if cache != "private, no-cache" {
 		t.Errorf("verified member: Cache-Control = %q, want private, no-cache", cache)

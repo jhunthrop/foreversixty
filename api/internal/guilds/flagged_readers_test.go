@@ -108,10 +108,7 @@ func TestProgressionBestByRoleIgnoresAFlaggedReport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(view.Encounters) != 1 {
-		t.Fatalf("encounters = %+v", view.Encounters)
-	}
-	dps := view.Encounters[0].BestByRole["dps"]
+	dps := onyxiaProgress(t, view.Encounters).BestByRole["dps"]
 	if dps == nil || dps.ReportID != g.cleanReport || dps.Value != 100 {
 		t.Fatalf("best dps = %+v, want the clean report's 100 (the flagged 999 is no parse)", dps)
 	}
@@ -158,9 +155,10 @@ func deref[T any](p *T) any {
 
 // The guild centre's own counts read presence.NotFlagged: a private night still counts, a
 // flagged one never does. seedL612Counts gives a guild one private Onyxia kill and one flagged
-// kill of flaggedEncounter, and in Barrow Deeps one private and one flagged trash pull.
+// kill of flaggedEncounter, and in testUnnamedRaid one private and one flagged trash pull.
 func seedL612Counts(t *testing.T, flaggedEncounter int64) (*Store, int64) {
 	t.Helper()
+	withUnnamedRaid(t)
 	pool := testPool(t)
 	gid := seedGuild(t, pool, "L612 Counts")
 	now := time.Now()
@@ -176,7 +174,7 @@ func seedL612Counts(t *testing.T, flaggedEncounter int64) (*Store, int64) {
 		args []any
 	}{
 		{`update fights set encounter_id = $2 where report_id = $1`, []any{"l612-flagged-kill", flaggedEncounter}},
-		{`update reports set zone = 'Barrow Deeps' where id in ('l612-private-trash', 'l612-flagged-trash')`, nil},
+		{`update reports set zone = $1 where id in ('l612-private-trash', 'l612-flagged-trash')`, []any{testUnnamedRaid}},
 	} {
 		if _, err := pool.Exec(ctx, q.sql, q.args...); err != nil {
 			t.Fatal(err)
@@ -194,7 +192,7 @@ func TestProgressionCountsAPrivateKillAndNeverAFlaggedOne(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ony := view.Encounters[0]
+	ony := onyxiaProgress(t, view.Encounters)
 	if ony.Pulls != 1 || ony.Kills != 1 || ony.FirstKillAt == nil || len(ony.PullsByNight) != 1 ||
 		ony.PullsByNight[0].ReportID != "l612-private-kill" {
 		t.Errorf("Onyxia = pulls %d, kills %d, first kill %v, nights %+v; want the private kill alone",
@@ -203,10 +201,8 @@ func TestProgressionCountsAPrivateKillAndNeverAFlaggedOne(t *testing.T) {
 	if view.Tier.Down != 1 {
 		t.Errorf("tier down = %d, want 1 (the private kill)", view.Tier.Down)
 	}
-	for _, u := range view.Unnamed {
-		if u.Zone == "Barrow Deeps" && (u.Pulls != 1 || u.Nights != 1) {
-			t.Errorf("Barrow Deeps = %+v, want the private night's one pull", u)
-		}
+	if u := unnamedRaid(view); u.Pulls != 1 || u.Nights != 1 {
+		t.Errorf("unnamed raid = %+v, want the private night's one pull", u)
 	}
 }
 
@@ -242,7 +238,7 @@ func TestLootOnFarmNeedsThreeKillNights(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		e := view.Encounters[0]
+		e := onyxiaLoot(t, view.Encounters)
 		if !e.Killed || e.KillNights != nights || e.OnFarm != onFarm {
 			t.Fatalf("encounter = %+v, want killed, %d nights, on_farm %v", e, nights, onFarm)
 		}
@@ -265,7 +261,7 @@ func TestLootKilledIgnoresAFlaggedKillAndCountsAPrivateOne(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if view.Encounters[0].Killed {
+	if onyxiaLoot(t, view.Encounters).Killed {
 		t.Errorf("Onyxia reads killed with only a flagged kill")
 	}
 	if _, err := s.Pool.Exec(ctx, `update fights set kill = true where report_id = 'l612-private-kill'`); err != nil {
@@ -274,7 +270,7 @@ func TestLootKilledIgnoresAFlaggedKillAndCountsAPrivateOne(t *testing.T) {
 	if view, err = s.Loot(ctx, gid); err != nil {
 		t.Fatal(err)
 	}
-	if !view.Encounters[0].Killed {
+	if !onyxiaLoot(t, view.Encounters).Killed {
 		t.Errorf("Onyxia reads not killed with a private kill")
 	}
 }

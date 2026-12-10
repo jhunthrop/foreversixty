@@ -1,10 +1,56 @@
 package guilds
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
-// testOnyxiaEncounter is the encounter the tests' logs and fixtures fight: Onyxia, the one boss
-// the 1.60.1.70790 table carries (DungeonEncounter 1084).
+// testOnyxiaEncounter is the encounter the tests' logs and fixtures fight: Onyxia
+// (DungeonEncounter 1084), a table boss since build 1.60.1.70790.
 const testOnyxiaEncounter = int64(1084)
+
+// testUnnamedRaid stands in for a tier raid whose bosses the game client does not carry yet.
+// Build 1.60.1.71346 carries a boss of every first-tier raid, so a test of the unnamed-zone
+// counts adds this one with withUnnamedRaid.
+const testUnnamedRaid = "Uncharted Halls"
+
+// withUnnamedRaid makes testUnnamedRaid one of this tier's unnamed zones for the test.
+func withUnnamedRaid(t *testing.T) {
+	t.Helper()
+	saved := unnamedZones
+	unnamedZones = append(slices.Clone(saved), testUnnamedRaid)
+	t.Cleanup(func() { unnamedZones = saved })
+}
+
+// onyxiaProgress is Onyxia's row of a Progression view's encounters.
+func onyxiaProgress(t *testing.T, encounters []EncounterProgress) EncounterProgress {
+	t.Helper()
+	i := slices.IndexFunc(encounters, func(e EncounterProgress) bool { return e.EncounterID == testOnyxiaEncounter })
+	if i < 0 {
+		t.Fatalf("encounters = %+v, want an Onyxia row", encounters)
+	}
+	return encounters[i]
+}
+
+// onyxiaLoot is Onyxia's row of a Loot view's encounters.
+func onyxiaLoot(t *testing.T, encounters []LootEncounterOption) LootEncounterOption {
+	t.Helper()
+	i := slices.IndexFunc(encounters, func(e LootEncounterOption) bool { return e.EncounterID == testOnyxiaEncounter })
+	if i < 0 {
+		t.Fatalf("encounters = %+v, want an Onyxia row", encounters)
+	}
+	return encounters[i]
+}
+
+// unnamedRaid is testUnnamedRaid's row of a Progression view, zero when it has none.
+func unnamedRaid(view ProgressionView) UnnamedZoneProgress {
+	for _, u := range view.Unnamed {
+		if u.Zone == testUnnamedRaid {
+			return u
+		}
+	}
+	return UnnamedZoneProgress{}
+}
 
 // testOnyxiaLoot is the table's Onyxia drops, as the loot council reads them.
 var testOnyxiaLoot = func() []lootItem {
@@ -77,8 +123,11 @@ func TestLootRaidGroupsNameEveryFirstTierRaid(t *testing.T) {
 	for _, g := range groups {
 		byKey[g.Key] = g
 	}
-	if byKey["raid:onyxias-lair"].InClient != true || byKey["raid:barrow-deeps"].InClient || byKey["raid:hyjal-summit"].InClient {
-		t.Errorf("groups = %+v, want Onyxia's Lair alone in the client", groups)
+	// 1.60.1.71346 carries all three: Barrow Deeps' 5 bosses, Hyjal Summit's 13, Onyxia.
+	for key, bosses := range map[string]int{"raid:barrow-deeps": 5, "raid:hyjal-summit": 13, "raid:onyxias-lair": 1} {
+		if g := byKey[key]; !g.InClient || len(g.Encounters) != bosses {
+			t.Errorf("%s: in_client %v with %d encounters, want %d", key, g.InClient, len(g.Encounters), bosses)
+		}
 	}
 }
 
@@ -105,4 +154,14 @@ func TestMembersNightsKeepEmptyListsAsArrays(t *testing.T) {
 	if v.Nights[0].Drops == nil || v.Nights[0].Decisions == nil {
 		t.Fatalf("member nights = %+v", v.Nights[0])
 	}
+}
+
+// lootRow is itemID's row of a Loot view.
+func lootRow(t *testing.T, items []LootItemView, itemID int) LootItemView {
+	t.Helper()
+	i := slices.IndexFunc(items, func(it LootItemView) bool { return it.ItemID == itemID })
+	if i < 0 {
+		t.Fatalf("loot rows hold no item %d", itemID)
+	}
+	return items[i]
 }

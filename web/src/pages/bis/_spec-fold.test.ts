@@ -78,8 +78,12 @@ describe.each(SPECS)('/bis/%s/%s', (classSlug, specSlug) => {
   );
 });
 
-/** getStaticPaths builds every spec's page data: about 35 s on the test box. */
-const ALL_SPECS_TIMEOUT_MS = 120_000;
+/**
+ * getStaticPaths builds every spec's page data: about 35 s on the test box, and past two
+ * minutes in the client watcher's activation gate (tools/activation-gate.sh), where the whole
+ * suite shares the runner with the site build and the API's go test leg.
+ */
+const ALL_SPECS_TIMEOUT_MS = 300_000;
 
 describe('band pages', () => {
   it(

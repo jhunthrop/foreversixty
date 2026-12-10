@@ -71,7 +71,7 @@ func TestAnAwardNamesADoneRaid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if item := view.Items[0]; item.ItemID != testOnyxiaLoot[0].ItemID || item.AwardedTo == nil {
+	if item := lootRow(t, view.Items, testOnyxiaLoot[0].ItemID); item.AwardedTo == nil {
 		t.Fatalf("the latest night's award does not mark the drop: %+v", item.AwardedTo)
 	}
 	all, err := w.h.store.lootAwards(t.Context(), w.gid, []int64{testOnyxiaEncounter})
@@ -145,7 +145,7 @@ func TestAnAwardAfterTheWindowGoesToTheLatestKillNight(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if loot.Items[0].AwardedTo == nil {
+	if lootRow(t, loot.Items, testOnyxiaLoot[0].ItemID).AwardedTo == nil {
 		t.Fatal("the Loot tab shows the drop just awarded as free")
 	}
 }

@@ -74,11 +74,10 @@ describe('the checked-in report fixture', () => {
     expect(encounter.encounter_id).toBe(9001);
     expect(encounter.kill).toBe(true);
     expect(encounter.in_progress).toBe(false);
-    // 60000, not the 40s from ENCOUNTER_START to the last event: the engine extends a
-    // fight's window to the next fight's start when nothing else bounds the gap, and since
-    // engine 0.2.6 the summary runs the same wall length, so a pull has one length
-    // everywhere and every per-second figure divides by it.
-    expect(encounter.duration_ms).toBe(60000);
+    // ENCOUNTER_START to its last event: since engine 0.6.1 a fight ends at its last event,
+    // not at the boundary that closed it, and the summary runs the same wall length, so a
+    // pull has one length everywhere and every per-second figure divides by it.
+    expect(encounter.duration_ms).toBe(40000);
     expect(encounter.deaths).toBe(1);
   });
 
@@ -139,9 +138,9 @@ describe('the checked-in report fixture', () => {
     // And the roster's headline figures are the effective ones over the fight's 60 s wall
     // length (the summary and the fight list agree since engine 0.2.6).
     const row = three.roster.find((entry) => entry.guid === 'Player-4184-000000A4');
-    expect(three.duration_ms).toBe(60_000);
+    expect(three.duration_ms).toBe(40_000);
     expect(row?.damage_taken).toBe(5200);
-    expect(row?.dtps).toBeCloseTo(5200 / 60, 5);
+    expect(row?.dtps).toBeCloseTo(5200 / 40, 5);
   });
 
   it('renders the encounter’s mechanics table against what happened', () => {
@@ -189,7 +188,7 @@ describe('the checked-in report fixture', () => {
     // stretch is Phase 1 and needs no entry in the table.
     expect(three.phases).toEqual([
       { name: 'Phase 1', start_ms: 0, end_ms: 14_000 },
-      { name: 'Phase 2', start_ms: 14_000, end_ms: 60_000 },
+      { name: 'Phase 2', start_ms: 14_000, end_ms: 40_000 },
     ]);
     // Skolex has no table, so no phases and an empty list rather than a missing key.
     expect(four.phases).toEqual([]);
@@ -208,7 +207,7 @@ describe('the checked-in report fixture', () => {
     const healer = three.roster.find((row) => row.name === 'Sunwick-Nightslayer');
     expect(healer?.role).toBe('healer');
     expect(healer?.healing_done).toBe(1580);
-    expect(healer?.hps).toBeCloseTo(1580 / 60, 5);
+    expect(healer?.hps).toBeCloseTo(1580 / 40, 5);
     const mage = three.roster.find((row) => row.name === 'Morrowlyn-Nightslayer');
     expect(mage?.class).toBe('Mage');
     expect(mage?.class_source).toBe('combatant_info');

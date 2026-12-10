@@ -38,6 +38,8 @@ type EncounterAssignments struct {
 	Slots       []SlotAssignment `json:"slots"`
 	// RaidWarning is one short line per filled slot, ready for /rw.
 	RaidWarning []string `json:"raid_warning"`
+	// Written is false for a boss with no written plan: its slots are openSlots.
+	Written bool `json:"written"`
 }
 
 // SlotAssignment is one template slot and who holds it.
@@ -113,9 +115,10 @@ func buildAssignments(zone Zone, stored map[slotRef][]string, candidates []Assig
 		byKey[c.CharacterKey] = c
 	}
 	for _, boss := range raid.Bosses {
-		if slots, has := templateOf(boss.EncounterID); has {
-			out.Encounters = append(out.Encounters, encounterAssignments(raid.Name, boss, slots, stored, byKey))
-		}
+		slots, written := templateOf(boss.EncounterID)
+		e := encounterAssignments(raid.Name, boss, slots, stored, byKey)
+		e.Written = written
+		out.Encounters = append(out.Encounters, e)
 	}
 	return out
 }

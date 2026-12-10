@@ -362,7 +362,7 @@ func TestPullsThisTierCountsPullsAndNeverATrashPack(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if prog.Encounters[0].Pulls != sv.PullsThisTier {
-		t.Fatalf("Progression counts %d Onyxia pulls, the header %d; they must agree", prog.Encounters[0].Pulls, sv.PullsThisTier)
+	if ony := onyxiaProgress(t, prog.Encounters); ony.Pulls != sv.PullsThisTier {
+		t.Fatalf("Progression counts %d Onyxia pulls, the header %d; they must agree", ony.Pulls, sv.PullsThisTier)
 	}
 }

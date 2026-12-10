@@ -3254,7 +3254,7 @@ components:
         posted_at: { type: [string, "null"], format: date-time, description: When the assignments last went to Discord. }
     RaidEncounterAssignments:
       type: object
-      required: [encounter_id, name, raid_zone, slots, raid_warning]
+      required: [encounter_id, name, raid_zone, slots, raid_warning, written]
       properties:
         encounter_id: { type: integer, format: int64, description: The client's DungeonEncounter id. }
         name: { type: string }
@@ -3266,6 +3266,9 @@ components:
           type: array
           description: 'One line per filled slot for /rw ("MT: Thornhide"), each at most 255 bytes.'
           items: { type: string }
+        written:
+          type: boolean
+          description: False for a boss with no written plan yet. Its slots are open (tanks, healers, other jobs) for the raid leader to fill.
     RaidAssignmentSlot:
       type: object
       required: [key, label, purpose, count, role, names]

@@ -288,14 +288,16 @@ func TestAShamanIsNeverACandidateForAOneHanderInTheOffHand(t *testing.T) {
 
 func TestAOneHanderOnADualWielderReplacesTheWeakerHand(t *testing.T) {
 	s := realTreesStore(t)
-	// Only the level of what is worn matters to the rule: Vis'kag (74) in the main hand, and Red
-	// Winter Hat (item level 1) stands in for a weak off hand.
+	// Only the level of what is worn matters to the rule: Vis'kag in the main hand, and Red
+	// Winter Hat (item level 1) stands in for a weak off hand. Deathbringer then gains its own
+	// item level less one (1.60.1.71346 states both Onyxia weapons at 65).
 	strong, weak := onyxiaRow(t, 17075).ItemID, 21524
+	deathbringer := onyxiaRow(t, 17068)
 	row := candidate("Warrior", "warrior", "Fury", 60)
 	row.gear = map[string]int{"main_hand": strong, "off_hand": weak}
-	delta, slot, ok := s.fallbackMatch(row, onyxiaRow(t, 17068), characterSlots(row, onyxiaRow(t, 17068), 60))
-	if !ok || slot != "off_hand" || delta != 74 {
-		t.Fatalf("fallbackMatch = %d/%s/%v, want off_hand at +74 (75 over item level 1)", delta, slot, ok)
+	delta, slot, ok := s.fallbackMatch(row, deathbringer, characterSlots(row, deathbringer, 60))
+	if want := deathbringer.ItemLevel - 1; !ok || slot != "off_hand" || delta != want {
+		t.Fatalf("fallbackMatch = %d/%s/%v, want off_hand at +%d", delta, slot, ok, want)
 	}
 }
 
@@ -528,17 +530,24 @@ func TestGainUnitFor(t *testing.T) {
 	}
 }
 
-// buildFile reads a committed file of the build the tables were copied from.
+// buildFile reads a committed file of the build the equip rules were copied from.
 func buildFile(t *testing.T, name string) []byte {
 	t.Helper()
-	body, err := os.ReadFile(filepath.Join(repoDataDirForTrees(t), equipSkillsBuild, name))
+	return buildFileOf(t, equipSkillsBuild, name)
+}
+
+// buildFileOf reads a committed file of one build.
+func buildFileOf(t *testing.T, build, name string) []byte {
+	t.Helper()
+	body, err := os.ReadFile(filepath.Join(repoDataDirForTrees(t), build, name))
 	if err != nil {
 		t.Fatal(err)
 	}
 	return body
 }
 
-// TestOnyxiaLootMatchesTheBuild pins the table's client facts to items.json and classic-db.
+// TestOnyxiaLootMatchesTheBuild pins the table's client facts to the items.json and classic-db of
+// the build the table was generated from.
 func TestOnyxiaLootMatchesTheBuild(t *testing.T) {
 	var items []struct {
 		ID            int `json:"id"`
@@ -548,7 +557,7 @@ func TestOnyxiaLootMatchesTheBuild(t *testing.T) {
 		RequiredLevel int `json:"required_level"`
 		ItemLevel     int `json:"item_level"`
 	}
-	if err := json.Unmarshal(buildFile(t, "items.json"), &items); err != nil {
+	if err := json.Unmarshal(buildFileOf(t, raidBossesBuild, "items.json"), &items); err != nil {
 		t.Fatal(err)
 	}
 	var template struct {
@@ -558,8 +567,12 @@ func TestOnyxiaLootMatchesTheBuild(t *testing.T) {
 			Unique         bool `json:"unique"`
 		} `json:"items"`
 	}
-	if err := json.Unmarshal(buildFile(t, "raw/classicdb/item_template.json"), &template); err != nil {
+	if err := json.Unmarshal(buildFileOf(t, raidBossesBuild, "raw/classicdb/item_template.json"), &template); err != nil {
 		t.Fatal(err)
+	}
+	onyxia := map[int]bool{}
+	for _, it := range testOnyxiaLoot {
+		onyxia[it.ItemID] = true
 	}
 	seen := 0
 	for _, row := range items {
@@ -567,7 +580,9 @@ func TestOnyxiaLootMatchesTheBuild(t *testing.T) {
 		if !ok {
 			continue
 		}
-		seen++
+		if onyxia[row.ID] {
+			seen++
+		}
 		if item.ItemClass != row.ClassID || item.Subclass != row.SubclassID || item.InventoryType != row.InventoryType ||
 			item.RequiredLevel != row.RequiredLevel || item.ItemLevel != row.ItemLevel {
 			t.Errorf("%s: table %+v, items.json %+v", item.Name, item, row)

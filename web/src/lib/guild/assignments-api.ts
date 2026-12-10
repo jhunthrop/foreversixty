@@ -44,6 +44,8 @@ export interface EncounterAssignments {
   slots: AssignmentSlot[];
   /** One /rw line per filled slot. */
   raid_warning: string[];
+  /** False for a boss with no written plan yet: its slots are open for the raid leader to fill. */
+  written: boolean;
 }
 
 export interface GuildRaidAssignments {

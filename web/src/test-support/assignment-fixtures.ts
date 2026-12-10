@@ -66,6 +66,7 @@ export function onyxia(extra: Partial<GuildRaidAssignments> = {}): GuildRaidAssi
           }),
         ],
         raid_warning: ['MT: Bulwark', 'MT heals: Mendara'],
+        written: true,
       },
     ],
     not_in_client: [],

@@ -2,8 +2,9 @@
 <!-- The raid planner's Assignments (web layout spec 2026-11-05 §7.2): one Section per encounter of
      the raid, each slot a Row (AssignmentSlotRow), then Copy as raid warning (the /rw lines) and,
      for officers, Post to Discord (one message under the raid's post). Members read it, their own
-     slots highlighted. A raid whose bosses the client does not carry yet says so. Manual only:
-     the raid leader picks every name. -->
+     slots highlighted. A raid whose bosses the client does not carry yet says so, and a boss with
+     no written plan gets open slots (tanks, healers, other jobs) under a line that says so. Manual
+     only: the raid leader picks every name. -->
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import type { GuildRaidView } from '../../../lib/guild/api';
@@ -82,6 +83,11 @@
     id={`raid-assignments-${encounter.encounter_id}`}
     testid="raid-assignments"
   >
+    {#if !encounter.written}
+      <p class="text-muted pb-2 text-[14px]" data-testid="raid-assignments-no-plan">
+        {assignmentsCopy.noPlan}
+      </p>
+    {/if}
     <ul>
       {#each encounter.slots as slot (slot.key)}
         {@const id = slotId(encounter.encounter_id, slot.key)}

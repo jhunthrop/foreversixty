@@ -13,9 +13,10 @@ import (
 )
 
 // TestProgressionCountsOnyxiaAndUnnamedZones seeds two Onyxia pulls (one wipe, one kill)
-// and a Barrow Deeps night with no named encounter, and checks the tier bar, Onyxia's own
+// and a night in a raid the client carries no boss of, and checks the tier bar, Onyxia's own
 // depth and the unnamed zone's pull count.
 func TestProgressionCountsOnyxiaAndUnnamedZones(t *testing.T) {
+	withUnnamedRaid(t)
 	h := newHTTPHarness(t)
 	ctx := context.Background()
 	gid := seedGuild(t, h.pool, "Forever")
@@ -45,7 +46,7 @@ func TestProgressionCountsOnyxiaAndUnnamedZones(t *testing.T) {
 	}
 	if _, err := h.pool.Exec(ctx,
 		`insert into reports (id, guild_id, visibility, status, zone, created_at)
-		 values ('prog-barrow', $1, 'public', 'complete', 'Barrow Deeps', now())`, gid); err != nil {
+		 values ('prog-barrow', $1, 'public', 'complete', $2, now())`, gid, testUnnamedRaid); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := h.pool.Exec(ctx,
@@ -59,16 +60,19 @@ func TestProgressionCountsOnyxiaAndUnnamedZones(t *testing.T) {
 	var view ProgressionView
 	h.data(res, &view)
 
-	if view.Tier.Name != "First tier" || view.Tier.Down != 1 || view.Tier.NamedEncounters != 1 {
-		t.Fatalf("tier = %+v, want First tier/down=1/named=1", view.Tier)
+	if view.Tier.Name != "First tier" || view.Tier.Down != 1 || view.Tier.NamedEncounters != len(lootBosses) {
+		t.Fatalf("tier = %+v, want First tier/down=1/named=%d", view.Tier, len(lootBosses))
+	}
+	if view.Tier.PullsTotal != 3 {
+		t.Errorf("tier pulls = %d, want 3 (Onyxia's 2 and the unnamed raid's 1)", view.Tier.PullsTotal)
 	}
 	if len(view.Tier.Raids) != 3 || view.Tier.Raids[2] != "Onyxia's Lair" {
 		t.Fatalf("tier.raids = %v, want the 3 real raids ending in Onyxia's Lair", view.Tier.Raids)
 	}
-	if len(view.Encounters) != 1 {
-		t.Fatalf("encounters = %+v, want exactly Onyxia", view.Encounters)
+	if len(view.Encounters) != len(lootBosses) {
+		t.Fatalf("encounters = %d, want one per table boss (%d)", len(view.Encounters), len(lootBosses))
 	}
-	onyxia := view.Encounters[0]
+	onyxia := onyxiaProgress(t, view.Encounters)
 	if onyxia.Pulls != 2 || onyxia.Kills != 1 {
 		t.Errorf("onyxia pulls/kills = %d/%d, want 2/1", onyxia.Pulls, onyxia.Kills)
 	}
@@ -92,17 +96,11 @@ func TestProgressionCountsOnyxiaAndUnnamedZones(t *testing.T) {
 		t.Errorf("best tank = %+v, want Progtank dps 42.0", tank)
 	}
 
-	if len(view.Unnamed) != 2 {
-		t.Fatalf("unnamed = %+v, want 2 zones", view.Unnamed)
+	if len(view.Unnamed) != len(unnamedZones) {
+		t.Fatalf("unnamed = %+v, want one per unnamed zone %v", view.Unnamed, unnamedZones)
 	}
-	var barrow *UnnamedZoneProgress
-	for i := range view.Unnamed {
-		if view.Unnamed[i].Zone == "Barrow Deeps" {
-			barrow = &view.Unnamed[i]
-		}
-	}
-	if barrow == nil || barrow.Pulls != 1 || barrow.Nights != 1 {
-		t.Fatalf("barrow deeps = %+v, want 1 pull, 1 night", barrow)
+	if u := unnamedRaid(view); u.Pulls != 1 || u.Nights != 1 {
+		t.Fatalf("unnamed raid = %+v, want 1 pull, 1 night", u)
 	}
 }
 
@@ -115,10 +113,21 @@ func TestProgressionWithNoDataReadsAllZero(t *testing.T) {
 	res := h.do(http.MethodGet, fmt.Sprintf("/v1/guilds/%d/progression", gid), "")
 	var view ProgressionView
 	h.data(res, &view)
-	if len(view.Encounters) != 1 || view.Encounters[0].Pulls != 0 || view.Tier.Down != 0 {
-		t.Fatalf("encounters = %+v, want one zero-pull Onyxia row and tier.down 0", view.Encounters)
+	if len(view.Encounters) != len(lootBosses) || view.Tier.Down != 0 || view.Tier.PullsTotal != 0 {
+		t.Fatalf("encounters = %d, tier = %+v; want one row per table boss (%d) and a zero tier",
+			len(view.Encounters), view.Tier, len(lootBosses))
 	}
-	if len(view.Unnamed) != 2 || view.Unnamed[0].Pulls != 0 {
-		t.Fatalf("unnamed = %+v, want 2 zero-pull zones", view.Unnamed)
+	for _, e := range view.Encounters {
+		if e.Pulls != 0 || e.Kills != 0 {
+			t.Errorf("%s = %d pulls, %d kills; want zero", e.Name, e.Pulls, e.Kills)
+		}
+	}
+	if len(view.Unnamed) != len(unnamedZones) {
+		t.Fatalf("unnamed = %+v, want one zero-pull row per unnamed zone %v", view.Unnamed, unnamedZones)
+	}
+	for _, u := range view.Unnamed {
+		if u.Pulls != 0 {
+			t.Errorf("%s = %d pulls, want 0", u.Zone, u.Pulls)
+		}
 	}
 }

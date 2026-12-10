@@ -31,6 +31,7 @@ export const assignmentsCopy = {
   notInClient: 'Not in the game client yet',
   notInClientLine: (raid: string) =>
     `${raid} has no bosses in the game client yet. Its jobs show here once the client carries them.`,
+  noPlan: 'No set jobs for this fight yet. The raid leader hands them out.',
   open: 'Open',
   edit: 'Edit',
   done: 'Done',

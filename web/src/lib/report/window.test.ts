@@ -293,7 +293,7 @@ describe('presets', () => {
       'First 30s',
       'Last 30s',
       'Phase 1 · 0:00 to 0:14',
-      'Phase 2 · 0:14 to 1:00',
+      'Phase 2 · 0:14 to 0:40',
       '20s before Thalgrit died · 0:10.1',
     ]);
     expect(presets[0].window).toBeNull();
@@ -305,16 +305,16 @@ describe('presets', () => {
       ...summary,
       phases: [
         { name: 'Phase 1', start_ms: 0, end_ms: 14_000 },
-        { name: 'Phase 2', start_ms: 14_000, end_ms: 60_000 },
+        { name: 'Phase 2', start_ms: 14_000, end_ms: 40_000 },
       ],
     };
     const presets = windowPresets(phased);
     const phases = presets.filter((preset) => preset.label.startsWith('Phase'));
     expect(phases.map((preset) => preset.label)).toEqual([
       'Phase 1 · 0:00 to 0:14',
-      'Phase 2 · 0:14 to 1:00',
+      'Phase 2 · 0:14 to 0:40',
     ]);
-    expect(phases[1].window).toEqual({ startMs: 14_000, endMs: 60_000 });
+    expect(phases[1].window).toEqual({ startMs: 14_000, endMs: 40_000 });
   });
 
   it('clamps a phase against the whole fight, not against a window already set', () => {

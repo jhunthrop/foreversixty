@@ -213,8 +213,12 @@ function carryCode(code, toBuild) {
   };
 }
 
-/** The frontmatter keys that carry an FS1 code: the leveling build and the raid build. */
+/**
+ * The frontmatter keys that carry an FS1 code: the leveling build and the raid build, at the top
+ * level or nested under a playstyle in `styles:` (survival's weave carries its own `build:`).
+ */
 const CODE_KEYS = ['build', 'raidBuild'];
+const CODE_LINE = new RegExp(`^([ \\t]*)(${CODE_KEYS.join('|')}): '(FS1:[^']*)'$`, 'gm');
 
 function findGuides() {
   const guides = [];
@@ -224,14 +228,17 @@ function findGuides() {
       if (!file.endsWith('.md')) continue;
       const path = join(guidesRoot, classDir.name, file);
       const raw = readFileSync(path, 'utf8');
-      for (const key of CODE_KEYS) {
-        const lineMatch = raw.match(new RegExp(`^${key}: '([^']*)'$`, 'm'));
-        if (!lineMatch) continue; // class landing pages carry no build:
+      // class landing pages carry no build:
+      for (const match of raw.matchAll(CODE_LINE)) {
+        const [line, indent, key, oldCode] = match;
+        const lineNo = raw.slice(0, match.index).split('\n').length;
+        const where = indent === '' ? key : `${key}:${lineNo}`;
         guides.push({
-          id: `${classDir.name}/${file.slice(0, -'.md'.length)}#${key}`,
+          id: `${classDir.name}/${file.slice(0, -'.md'.length)}#${where}`,
           path,
-          key,
-          oldCode: lineMatch[1],
+          line,
+          newLine: (newCode) => `${indent}${key}: '${newCode}'`,
+          oldCode,
         });
       }
     }
@@ -270,12 +277,12 @@ function main() {
   }
 
   for (const { guide, result } of results) {
-    const raw = readFileSync(guide.path, 'utf8'); // re-read: a guide has up to two codes
-    const line = new RegExp(`^${guide.key}: '[^']*'$`, 'm');
-    const newRaw = raw.replace(line, `${guide.key}: '${result.newCode}'`);
-    if (!newRaw.includes(`${guide.key}: '${result.newCode}'`)) {
-      throw new Error(`${guide.id}: failed to rewrite ${guide.key}: line`);
+    const raw = readFileSync(guide.path, 'utf8'); // re-read: a guide has several codes
+    const newLine = guide.newLine(result.newCode);
+    if (!raw.includes(guide.line)) {
+      throw new Error(`${guide.id}: failed to find ${guide.line.trim()}`);
     }
+    const newRaw = raw.replace(guide.line, newLine);
     writeFileSync(guide.path, newRaw);
     console.log(`\n${guide.id} (${result.changed ? 'digits moved' : 'stamp-only'})`);
     console.log(describe(result));

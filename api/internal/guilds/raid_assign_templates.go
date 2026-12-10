@@ -1,10 +1,13 @@
 // api/internal/guilds/raid_assign_templates.go
 //
 // The raid assignment templates (spec 2026-11-05-web-layout §7.2, owner decision: manual only,
-// per encounter). Each boss of the client's raid table (raid_bosses_table.go) has one template:
-// the slots a raid leader fills before the pull, in the order the call goes out. A boss the
-// client adds later needs only its rows here; raid_assign_templates_test.go fails until it has
-// them. A raid whose bosses the client does not carry yet reads "not in the game client yet".
+// per encounter). A boss with a written template gets its slots: the jobs a raid leader fills
+// before the pull, in the order the call goes out, each written from the fight's real
+// mechanics. A boss the client carries that has no written template yet (the 1.60.1.71346 raid
+// tier arrived before its fights were researched) gets openSlots instead: the three role
+// groups every pull has and nothing about the fight, so officers still assign and the page
+// says no plan is written. A raid whose bosses the client does not carry yet reads "not in the
+// game client yet".
 package guilds
 
 // Slot role filters: the roster group a slot is for, or any. The filter only orders the picker
@@ -170,10 +173,24 @@ var encounterTemplates = map[int64][]slotTemplate{
 	},
 }
 
-// templateOf is the boss's slots; false when the boss has none.
+// openSlots is the template of a boss with no written one: who tanks, who heals and who takes
+// the other jobs, each called by the raid leader. It states nothing about the fight.
+var openSlots = []slotTemplate{
+	{Key: "tanks", Label: "Tanks", Warning: "Tanks", Count: 3, Role: slotRoleTank,
+		Purpose: "Tank this pull in the order the raid leader calls."},
+	{Key: "healers", Label: "Healers", Warning: "Heals", Count: 8, Role: slotRoleHealer,
+		Purpose: "Heal the targets the raid leader gives you for this pull."},
+	{Key: "jobs", Label: "Other jobs", Warning: "Jobs", Count: 6, Role: slotRoleAny,
+		Purpose: "Any other job the raid leader gives out for this pull."},
+}
+
+// templateOf is the boss's slots and whether they are its written template; a boss with none
+// written gets openSlots.
 func templateOf(encounterID int64) ([]slotTemplate, bool) {
-	slots, ok := encounterTemplates[encounterID]
-	return slots, ok
+	if slots, ok := encounterTemplates[encounterID]; ok {
+		return slots, true
+	}
+	return openSlots, false
 }
 
 // slotOf finds one slot of the boss's template.

@@ -76,12 +76,19 @@ func TestLootListsOnyxiasRealTwentyTwoItems(t *testing.T) {
 	var view LootView
 	h.data(res, &view)
 
-	// Twenty-two drops, listed as 21 rows: the two "Head of Onyxia" items are one row of two.
-	if len(view.Items) != 21 {
-		t.Fatalf("items = %d, want 21", len(view.Items))
+	// Onyxia's twenty-two drops, listed as 21 rows: the two "Head of Onyxia" items are one row
+	// of two. The other table bosses' drops are listed after hers.
+	onyxia := []LootItemView{}
+	for _, it := range view.Items {
+		if it.EncounterID == testOnyxiaEncounter {
+			onyxia = append(onyxia, it)
+		}
+	}
+	if len(onyxia) != 21 {
+		t.Fatalf("Onyxia items = %d, want 21", len(onyxia))
 	}
 	heads := 0
-	for _, it := range view.Items {
+	for _, it := range onyxia {
 		if it.Name == "Head of Onyxia" {
 			heads++
 			if it.Copies != 2 {
@@ -94,8 +101,9 @@ func TestLootListsOnyxiasRealTwentyTwoItems(t *testing.T) {
 	if heads != 1 {
 		t.Fatalf("Head of Onyxia rows = %d, want 1", heads)
 	}
-	if view.Selected != 1084 || len(view.Encounters) != 1 || view.Encounters[0].Name != "Onyxia" {
-		t.Fatalf("encounters/selected = %+v/%d, want Onyxia/1084", view.Encounters, view.Selected)
+	if len(view.Encounters) != len(lootBosses) || onyxiaLoot(t, view.Encounters).Name != "Onyxia" ||
+		view.Selected != view.Encounters[0].EncounterID {
+		t.Fatalf("encounters/selected = %+v/%d, want every table boss, the first selected", view.Encounters, view.Selected)
 	}
 
 	var helmOfWrath, scaleOfOnyxia *LootItemView

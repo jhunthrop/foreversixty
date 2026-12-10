@@ -7045,19 +7045,23 @@ public struct RaidEncounterAssignments: Codable, Sendable, Equatable {
     public let slots: [RaidAssignmentSlot]
     /// One line per filled slot for /rw ("MT: Thornhide"), each at most 255 bytes.
     public let raidWarning: [String]
+    /// False for a boss with no written plan yet. Its slots are open (tanks, healers, other jobs) for the raid leader to fill.
+    public let written: Bool
 
     public init(
         encounterId: Int64,
         name: String,
         raidZone: String,
         slots: [RaidAssignmentSlot] = [],
-        raidWarning: [String] = []
+        raidWarning: [String] = [],
+        written: Bool
     ) {
         self.encounterId = encounterId
         self.name = name
         self.raidZone = raidZone
         self.slots = slots
         self.raidWarning = raidWarning
+        self.written = written
     }
 
     public init(from decoder: any Decoder) throws {
@@ -7067,6 +7071,7 @@ public struct RaidEncounterAssignments: Codable, Sendable, Equatable {
         raidZone = try c.decode(String.self, forKey: .raidZone)
         slots = try c.decodeIfPresent([RaidAssignmentSlot].self, forKey: .slots) ?? []
         raidWarning = try c.decodeIfPresent([String].self, forKey: .raidWarning) ?? []
+        written = try c.decode(Bool.self, forKey: .written)
     }
 }
 

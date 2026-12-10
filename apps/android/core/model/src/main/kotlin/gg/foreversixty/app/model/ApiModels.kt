@@ -2662,6 +2662,8 @@ data class RaidEncounterAssignments(
     @SerialName("slots") val slots: List<RaidAssignmentSlot> = emptyList(),
     /** One line per filled slot for /rw ("MT: Thornhide"), each at most 255 bytes. */
     @SerialName("raid_warning") val raidWarning: List<String> = emptyList(),
+    /** False for a boss with no written plan yet. Its slots are open (tanks, healers, other jobs) for the raid leader to fill. */
+    @SerialName("written") val written: Boolean,
 )
 
 /** A count per roster group (Go raidspec.Group). */
