@@ -69,6 +69,52 @@ func TestRebuildFromParquetMatchesTheOriginalSummary(t *testing.T) {
 	}
 }
 
+// A companion's bundle carries no boss health; the rebuild reads it off the events the way
+// the segmenter does, so a wipe it verifies says how far the boss got. Report intw7rravd2v's
+// Ancient of Decay pulls 28 to 34, all uploaded bundles, listed no boss health.
+func TestRebuildReadsTheBossHealthOfAWipe(t *testing.T) {
+	f, err := NewFixture("rpt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const boss = "Creature-0-2085-2284-7855-9001-0000CC0001"
+	at := f.Events[len(f.Events)-1].Time
+	events := append(append([]event.Event{}, f.Events...),
+		event.Event{Time: at, Kind: event.Damage, Name: "SPELL_DAMAGE",
+			Source: event.Unit{GUID: "Player-4184-000000A1", Name: "Baelgrim-Nightslayer", Flags: 0x511},
+			Dest:   event.Unit{GUID: boss, Name: "Warden Kelthas", Flags: 0xa48},
+			Amount: event.OptInt{V: 1_000_000, OK: true},
+			Adv:    event.Advanced{OK: true, InfoGUID: boss, CurrentHP: 2500, MaxHP: 10000}})
+	wipe := fixtureHeader()
+	wipe.Kill, wipe.Name = false, ""
+	got, _, err := Rebuild(1, wipe, events)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.BossHealthPct != 25 {
+		t.Errorf("boss health = %v, want 25", got.BossHealthPct)
+	}
+	killed, _, err := Rebuild(1, fixtureHeader(), events)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if killed.BossHealthPct != 0 {
+		t.Errorf("a kill's boss health = %v, want 0", killed.BossHealthPct)
+	}
+}
+
+// A bear tank in Forever casts the trained ranks of its Feral talents (Lacerate 1235827,
+// Primal Bite 1238070) and puts up Leader of the Pack's aura (24932), never the talents'
+// own ids. Report intw7rravd2v's druid tank had no spec on any pull until the table took
+// a talent's same-named ranks too.
+func TestTheSpecTableKnowsATalentsTrainedRanks(t *testing.T) {
+	for _, id := range []int64{1235827, 1238070, 24932} {
+		if got := SpecBySpell()[id]; got != "Feral" {
+			t.Errorf("spell %d spec = %q, want Feral", id, got)
+		}
+	}
+}
+
 func TestRebuildRejectsAnEmptyBundle(t *testing.T) {
 	if _, _, err := Rebuild(0, fixtureHeader(), nil); err != ErrNoEvents {
 		t.Fatalf("err = %v, want ErrNoEvents", err)

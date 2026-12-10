@@ -3,6 +3,7 @@ package reports
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"testing"
 )
 
@@ -114,6 +115,34 @@ func TestAttributeGuildNeverOverridesAGuildSetByHand(t *testing.T) {
 	}
 	if !sameGuild(got, b) || !sameGuild(h.reportGuild(id), b) {
 		t.Fatalf("attributed %v, stored %v, want the hand-set guild %d", got, h.reportGuild(id), b)
+	}
+}
+
+// A report whose uploader named no zone shows the zone the log named: report
+// intw7rravd2v (a live companion report) served "zone": "" while its raw-chunk parse had
+// recorded the log's zone, so the page had nothing to call the night but a date.
+func TestTheReportViewFallsBackToTheLogZone(t *testing.T) {
+	h := newHarness(t)
+	id := h.createReport(Public)
+	if _, err := h.store.Pool.Exec(t.Context(), `update reports set zone = '' where id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.store.SetLogZone(t.Context(), id, "Shadowfang Keep"); err != nil {
+		t.Fatal(err)
+	}
+	var view struct {
+		Zone string `json:"zone"`
+	}
+	h.data(h.do(http.MethodGet, "/v1/reports/"+id, "", nil), &view)
+	if view.Zone != "Shadowfang Keep" {
+		t.Errorf("zone = %q, want the log's", view.Zone)
+	}
+	if _, err := h.store.Pool.Exec(t.Context(), `update reports set zone = 'Onyxia''s Lair' where id = $1`, id); err != nil {
+		t.Fatal(err)
+	}
+	h.data(h.do(http.MethodGet, "/v1/reports/"+id, "", nil), &view)
+	if view.Zone != "Onyxia's Lair" {
+		t.Errorf("zone = %q, want the uploader's own", view.Zone)
 	}
 }
 

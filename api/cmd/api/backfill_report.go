@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -27,12 +28,14 @@ import (
 const backfillReportUsage = `usage:
   api backfill-report --report <id>                       # dry run: stream the raw chunks, count the fights, write nothing
   api backfill-report --report <id> --apply               # write the fights, complete the report; never announces
-  api backfill-report --report <id> --layout retail-v22   # parse with a named layout instead of the report's (inferred) one`
+  api backfill-report --report <id> --layout retail-v22   # parse with a named layout instead of the report's (inferred) one
+  api backfill-report --report <id> --refresh 19,28 [--apply]  # derive named fights again and rewrite them, if each still starts where the stored one does`
 
 // backfillFlags is backfill-report's flag set, parsed in grant.go's style.
 type backfillFlags struct {
 	report, layout string
 	apply          bool
+	refresh        []int
 }
 
 func parseBackfillFlags(args []string) (backfillFlags, error) {
@@ -51,6 +54,16 @@ func parseBackfillFlags(args []string) (backfillFlags, error) {
 				return backfillFlags{}, fmt.Errorf("%s needs a value", arg)
 			}
 			f.layout = args[i]
+		case "--refresh":
+			i++
+			if i >= len(args) {
+				return backfillFlags{}, fmt.Errorf("%s needs a value", arg)
+			}
+			ids, err := fightIndexes(args[i])
+			if err != nil {
+				return backfillFlags{}, err
+			}
+			f.refresh = ids
 		case "--apply":
 			f.apply = true
 		default:
@@ -66,6 +79,19 @@ func parseBackfillFlags(args []string) (backfillFlags, error) {
 		}
 	}
 	return f, nil
+}
+
+// fightIndexes reads a comma-separated list of fight indexes, each one or more.
+func fightIndexes(v string) ([]int, error) {
+	var out []int
+	for _, part := range strings.Split(v, ",") {
+		n, err := strconv.Atoi(strings.TrimSpace(part))
+		if err != nil || n < 1 {
+			return nil, fmt.Errorf("--refresh %q: want fight indexes like 19,28", v)
+		}
+		out = append(out, n)
+	}
+	return out, nil
 }
 
 // layoutNames lists the parser's registered layouts, for the --layout error.
@@ -114,8 +140,10 @@ func runBackfillReport(ctx context.Context, log *slog.Logger, args []string) err
 	}
 	deps := newBackfillDeps(cfg, pool, client, treeData, log)
 	began := time.Now()
-	log.Info("backfill-report", "report", f.report, "apply", f.apply, "layout", f.layout, "operator", operatorTag())
-	res, err := parse.Backfill(ctx, deps, f.report, parse.BackfillOptions{Apply: f.apply, Layout: f.layout})
+	log.Info("backfill-report", "report", f.report, "apply", f.apply, "layout", f.layout,
+		"refresh", f.refresh, "operator", operatorTag())
+	res, err := parse.Backfill(ctx, deps, f.report,
+		parse.BackfillOptions{Apply: f.apply, Layout: f.layout, Refresh: f.refresh})
 	parse.LogBackfill(log, res)
 	if err != nil {
 		return err

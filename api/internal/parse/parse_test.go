@@ -365,7 +365,7 @@ func TestStreamPublishesEachFightBeforeTheFileIsRead(t *testing.T) {
 	if err := stream(context.Background(), s, src, func(session.Closed) error {
 		readWhenClosed = append(readWhenClosed, src.read)
 		return nil
-	}); err != nil {
+	}, nil); err != nil {
 		t.Fatal(err)
 	}
 	if len(readWhenClosed) != 2 {
@@ -386,7 +386,7 @@ func (e errReader) Read([]byte) (int, error) { return 0, e.err }
 func TestStreamReportsAReadError(t *testing.T) {
 	s := session.New(engine.SessionOptions("rpt", engine.FixtureBase, true))
 	err := stream(context.Background(), s, errReader{errors.New("connection reset")},
-		func(session.Closed) error { return nil })
+		func(session.Closed) error { return nil }, nil)
 	if err == nil || !strings.Contains(err.Error(), "connection reset") {
 		t.Fatalf("err = %v, want the read error", err)
 	}
@@ -396,7 +396,7 @@ func TestStreamStopsOnACancelledContext(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	s := session.New(engine.SessionOptions("rpt", engine.FixtureBase, true))
-	err := stream(ctx, s, bytes.NewReader(engine.FixtureLog()), func(session.Closed) error { return nil })
+	err := stream(ctx, s, bytes.NewReader(engine.FixtureLog()), func(session.Closed) error { return nil }, nil)
 	if !errors.Is(err, context.Canceled) {
 		t.Fatalf("err = %v, want context.Canceled", err)
 	}

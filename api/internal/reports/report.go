@@ -59,6 +59,17 @@ type Report struct {
 	Flagged          *string
 	CreatedAt        time.Time
 	CompletedAt      *time.Time
+	// LogZone is the zone the engine read from the log, recorded at completion.
+	LogZone string
+}
+
+// DisplayZone is the zone a report is shown under: the uploader's own, else the one the
+// log named.
+func (r Report) DisplayZone() string {
+	if r.Zone != "" {
+		return r.Zone
+	}
+	return r.LogZone
 }
 
 // FightEntry is a fight as the report page reads it: the engine's own

@@ -25,6 +25,13 @@ func (m mustNotNotify) UploadParsed(_ context.Context, e notify.UploadParsed) {
 // 10 Nov 2026 left behind, whose raw chunks hold the fixture log split at cut.
 func seedLiveReport(t *testing.T, cut int) (Deps, string, *memObjects, *fakeCompleted) {
 	t.Helper()
+	return seedRawReport(t, engine.FixtureLog(), cut, reports.StatusComplete)
+}
+
+// seedRawReport seeds a report in status with no fights whose raw chunks hold raw split
+// at cut.
+func seedRawReport(t *testing.T, raw []byte, cut int, status string) (Deps, string, *memObjects, *fakeCompleted) {
+	t.Helper()
 	pool := testPool(t)
 	ctx := context.Background()
 	owner, err := (&auth.Store{Pool: pool}).UpsertEmailUser(ctx, "raider@example.com")
@@ -36,12 +43,11 @@ func seedLiveReport(t *testing.T, cut int) (Deps, string, *memObjects, *fakeComp
 	character := "us/hardcore/baelgrim"
 	if _, err := rs.Create(ctx, reports.Report{
 		ID: reportID, OwnerID: &owner.ID, Title: "Tuesday", Visibility: reports.Public,
-		Status: reports.StatusComplete, LoggingCharacter: &character,
+		Status: status, LoggingCharacter: &character,
 	}); err != nil {
 		t.Fatal(err)
 	}
 	objects := newMemObjects()
-	raw := engine.FixtureLog()
 	for _, part := range [][2]int{{0, cut}, {cut, len(raw)}} {
 		body := raw[part[0]:part[1]]
 		sum := sha256.Sum256(body)

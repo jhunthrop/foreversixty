@@ -63,6 +63,10 @@ type Row struct {
 	// IlvlSource it is set on derived rows only (WithLegacyDuration), never read off the
 	// wire.
 	LegacyDurationMS int64 `json:"-"`
+	// ActivityRole is the role the player's numbers alone give (summary.ActivityRole),
+	// which is what a companion posts: its registry reads no spec off the spells cast, so
+	// it cannot know a Protection paladin is a tank. Set on derived rows only.
+	ActivityRole string `json:"-"`
 }
 
 // Derive projects a rebuilt fight and summary onto the contract's rows,
@@ -72,7 +76,8 @@ func Derive(f fight.Fight, s summary.Summary) []Row {
 	for _, r := range s.Roster {
 		out = append(out, Row{
 			PlayerGUID: r.GUID, Name: r.Name, Class: r.Class, Spec: r.Spec,
-			Role: r.Role, Ilvl: r.ItemLevel, IlvlSource: r.ItemLevelSource,
+			Role: r.Role, ActivityRole: summary.ActivityRole(r),
+			Ilvl: r.ItemLevel, IlvlSource: r.ItemLevelSource,
 			MetricDPS: r.DPS, MetricHPS: r.HPS, DamageTaken: r.DamageTaken,
 			ActiveMS: r.ActiveMS, Deaths: r.Deaths,
 			EncounterID: f.EncounterID, Difficulty: f.Difficulty, Size: f.Size,
@@ -191,16 +196,13 @@ func compareRow(guid string, got, want Row) *Mismatch {
 			return mismatchf(guid, f.name, "%s is %g, the events give %g", f.name, f.got, f.want)
 		}
 	}
-	for _, f := range []struct {
-		name      string
-		got, want string
-	}{
-		{"name", got.Name, want.Name},
-		{"role", got.Role, want.Role},
-	} {
-		if f.got != f.want {
-			return mismatchf(guid, f.name, "%s is %q, the events give %q", f.name, f.got, f.want)
-		}
+	// A player the rebuild saw no named line for is named by GUID (summary's fallback): no
+	// name to contradict. Report intw7rravd2v's 8 s pull 31 was refused on exactly that.
+	if want.Name != want.PlayerGUID && want.Name != "" && got.Name != want.Name {
+		return mismatchf(guid, "name", "name is %q, the events give %q", got.Name, want.Name)
+	}
+	if got.Role != want.Role && got.Role != want.ActivityRole {
+		return mismatchf(guid, "role", "role is %q, the events give %q", got.Role, want.Role)
 	}
 	// Class and spec come from COMBATANT_INFO, whose payload the Parquet
 	// schema does not carry (see engine.Header), and the companion's

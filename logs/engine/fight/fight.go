@@ -66,12 +66,9 @@ type Fight struct {
 	// and on trash; -1 when no advanced block ever named the boss.
 	BossHealthPct float64 `json:"boss_health_pct,omitempty"`
 
-	counts *Counter
-	// The boss's last seen health, from the advanced block of any event
-	// that described a creature carrying the encounter's name.
-	bossHP, bossMaxHP int64
-	bossSeen          bool
-	markers           map[string]Marker
+	counts  *Counter
+	boss    BossWatch
+	markers map[string]Marker
 }
 
 // Duration is the fight's wall length.
@@ -195,6 +192,7 @@ func RestoreSegmenter(o Options, s State) *Segmenter {
 	if s.Open != nil {
 		f := *s.Open
 		f.counts = restoreCounter(sg.opt, f)
+		f.boss = NewBossWatch(f.Name)
 		f.markers = map[string]Marker{}
 		for _, m := range f.Markers {
 			f.markers[m.GUID] = m
@@ -254,6 +252,7 @@ func (s *Segmenter) Feed(e event.Event) Step {
 		s.open = s.newFight(Encounter, e)
 		s.open.EncounterID = e.Encounter.ID
 		s.open.Name = e.Encounter.Name
+		s.open.boss = NewBossWatch(e.Encounter.Name)
 		s.open.Difficulty = e.Encounter.Difficulty
 		s.open.Size = e.Encounter.Size
 		step.Fight, step.Opened = s.open, true
@@ -263,7 +262,7 @@ func (s *Segmenter) Feed(e event.Event) Step {
 	if e.Kind == event.EncounterEnd && e.Encounter != nil && s.open != nil && s.open.Kind == Encounter {
 		s.open.Kill = e.Encounter.Kill
 		s.assign(e)
-		s.open.BossHealthPct = bossHealthPct(s.open)
+		s.open.BossHealthPct = s.open.boss.Pct(s.open.Kill)
 		step.Fight = s.open
 		if s.opt.Trailing > 0 {
 			s.ending, s.endAt = true, e.Time.Add(s.opt.Trailing)
@@ -339,10 +338,12 @@ func (s *Segmenter) newFight(k Kind, e event.Event) *Fight {
 }
 
 func (s *Segmenter) assign(e event.Event) {
-	s.watchBoss(e)
 	f := s.open
 	if f == nil {
 		return
+	}
+	if f.Kind == Encounter {
+		f.boss.Observe(e)
 	}
 	if e.Time.After(f.End) {
 		f.End = e.Time
@@ -375,6 +376,12 @@ func (s *Segmenter) close(line, offset int64) *Fight {
 	}
 	f.InProgress = false
 	f.counts.Apply(f)
+	// An encounter the log never ended (the stream stopped, the logger restarted) still
+	// says how far the boss got. A restored fight that has not seen the boss since keeps
+	// the reading ENCOUNTER_END already took.
+	if f.Kind == Encounter && (f.boss.seen || f.BossHealthPct == 0) {
+		f.BossHealthPct = f.boss.Pct(f.Kill)
+	}
 	f.Markers = f.snapshotMarkers()
 	if f.Kind == Trash && f.Duration() < s.opt.MinTrash {
 		return nil // too short to be a fight; the index is not consumed
@@ -414,12 +421,23 @@ func hostileCombat(e event.Event) bool {
 	return units.Enemy(src) != units.Enemy(dst)
 }
 
-// watchBoss remembers the boss's health from any advanced block that
-// describes a creature carrying the encounter's name, whichever side of
-// the event it was on.
-func (s *Segmenter) watchBoss(e event.Event) {
-	f := s.open
-	if f == nil || f.Kind != Encounter || !e.Adv.OK || e.Adv.MaxHP <= 0 {
+// BossWatch follows an encounter's boss through the advanced blocks of a fight's events:
+// the health of the creature carrying the encounter's name, the last time a block
+// described it. The segmenter keeps one per encounter; a caller that rebuilds a fight from
+// its events alone keeps its own.
+type BossWatch struct {
+	name      string
+	hp, maxHP int64
+	seen      bool
+}
+
+// NewBossWatch watches for the boss of the encounter named name.
+func NewBossWatch(name string) BossWatch { return BossWatch{name: name} }
+
+// Observe reads the boss's health from an event's advanced block when the block describes
+// a creature carrying the encounter's name, whichever side of the event it was on.
+func (w *BossWatch) Observe(e event.Event) {
+	if w.name == "" || !e.Adv.OK || e.Adv.MaxHP <= 0 {
 		return
 	}
 	var name string
@@ -431,10 +449,22 @@ func (s *Segmenter) watchBoss(e event.Event) {
 	default:
 		return
 	}
-	if !bossNameMatches(f.Name, name) || units.Parse(e.Adv.InfoGUID).Kind == units.KindPlayer {
+	if !bossNameMatches(w.name, name) || units.Parse(e.Adv.InfoGUID).Kind == units.KindPlayer {
 		return
 	}
-	f.bossHP, f.bossMaxHP, f.bossSeen = e.Adv.CurrentHP, e.Adv.MaxHP, true
+	w.hp, w.maxHP, w.seen = e.Adv.CurrentHP, e.Adv.MaxHP, true
+}
+
+// Pct is what the encounter left the boss at, as a percentage: 0 on a kill, -1 when no
+// block ever described the boss.
+func (w BossWatch) Pct(kill bool) float64 {
+	if kill {
+		return 0
+	}
+	if !w.seen || w.maxHP <= 0 {
+		return -1
+	}
+	return float64(w.hp) / float64(w.maxHP) * 100
 }
 
 // bossNameMatches says whether a unit is the encounter's boss by name. The
@@ -514,16 +544,4 @@ func abs(n int) int {
 		return -n
 	}
 	return n
-}
-
-// bossHealthPct is what the encounter ended with the boss at: 0 on a kill,
-// -1 when the log never showed the boss's health.
-func bossHealthPct(f *Fight) float64 {
-	if f.Kill {
-		return 0
-	}
-	if !f.bossSeen || f.bossMaxHP <= 0 {
-		return -1
-	}
-	return float64(f.bossHP) / float64(f.bossMaxHP) * 100
 }

@@ -22,7 +22,7 @@ import (
 // Version is the engine version. It travels with every summary, every
 // metrics row, and every report, so a report always says which code
 // produced it. Bump it whenever decoded output changes.
-const Version = "0.6.2"
+const Version = "0.6.3"
 
 // Options configures a session.
 type Options struct {
@@ -363,6 +363,13 @@ func (s *Session) Quiet(idle time.Duration) Result {
 		s.finish(*f, &res)
 	}
 	return res
+}
+
+// Pulling reports whether an encounter is open and has not logged ENCOUNTER_END: a pull
+// still running as far as the stream so far can tell.
+func (s *Session) Pulling() bool {
+	open := s.seg.Open()
+	return open != nil && open.Kind == fight.Encounter && !s.seg.Ending()
 }
 
 // Snapshot is the running summary of the fight in progress. The second

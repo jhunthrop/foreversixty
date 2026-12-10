@@ -162,7 +162,7 @@ func (d Deps) compareFight(ctx, readCtx context.Context, rep reports.Report, f r
 			found = &closed
 		}
 		return nil
-	}); err != nil {
+	}, nil); err != nil {
 		return err
 	}
 	if found == nil {

@@ -352,7 +352,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 			i.fail(w, r, "fight", err, "could not store that fight just now")
 			return
 		}
-		if err := i.Store.Flag(r.Context(), rep.ID, "metrics_mismatch"); err != nil {
+		if err := i.Store.Flag(r.Context(), rep.ID, FlagMetricsMismatch); err != nil {
 			i.fail(w, r, "fight", err, "could not store that fight just now")
 			return
 		}
@@ -383,6 +383,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 	// The fight it publishes carries the rebuild's reading where the post left a
 	// blank, and never overrides a value the companion did send.
 	overlayDerivedRoster(&posted, rebuilt, i.characterLevels(r.Context(), rep, posted))
+	alignDuration(&posted, rebuilt.DurationMS)
 
 	pub := store.Publisher{Keys: Keys(rep.ID), Put: i.Put}
 	if err := pub.WriteFight(r.Context(), n, posted, events); err != nil {
@@ -390,6 +391,10 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if _, err := i.Store.UpsertFight(r.Context(), record); err != nil {
+		i.fail(w, r, "fight", err, "could not store that fight just now")
+		return
+	}
+	if err := i.Store.ClearMismatchFlag(r.Context(), rep.ID); err != nil {
 		i.fail(w, r, "fight", err, "could not store that fight just now")
 		return
 	}

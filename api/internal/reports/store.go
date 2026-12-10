@@ -27,12 +27,13 @@ var ErrOverlap = errors.New("reports: the offset overlaps a different stored ran
 type Store struct{ Pool *pgxpool.Pool }
 
 const reportColumns = `id, owner_id, guild_id, title, visibility, zone, status, engine_version,
-	upload_id, logging_character, health, flagged, created_at, completed_at`
+	upload_id, logging_character, health, flagged, created_at, completed_at, coalesce(log_zone, '')`
 
 func scanReport(row pgx.Row) (Report, error) {
 	var r Report
 	err := row.Scan(&r.ID, &r.OwnerID, &r.GuildID, &r.Title, &r.Visibility, &r.Zone, &r.Status,
-		&r.EngineVersion, &r.UploadID, &r.LoggingCharacter, &r.Health, &r.Flagged, &r.CreatedAt, &r.CompletedAt)
+		&r.EngineVersion, &r.UploadID, &r.LoggingCharacter, &r.Health, &r.Flagged, &r.CreatedAt, &r.CompletedAt,
+		&r.LogZone)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Report{}, ErrNotFound
 	}
@@ -44,16 +45,14 @@ func scanReport(row pgx.Row) (Report, error) {
 
 // Create inserts a report.
 func (s *Store) Create(ctx context.Context, r Report) (Report, error) {
-	err := s.Pool.QueryRow(ctx,
+	created, err := scanReport(s.Pool.QueryRow(ctx,
 		`insert into reports (id, owner_id, guild_id, title, visibility, zone, status, upload_id, logging_character)
 		 values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning `+reportColumns,
-		r.ID, r.OwnerID, r.GuildID, r.Title, r.Visibility, r.Zone, r.Status, r.UploadID, r.LoggingCharacter).
-		Scan(&r.ID, &r.OwnerID, &r.GuildID, &r.Title, &r.Visibility, &r.Zone, &r.Status,
-			&r.EngineVersion, &r.UploadID, &r.LoggingCharacter, &r.Health, &r.Flagged, &r.CreatedAt, &r.CompletedAt)
+		r.ID, r.OwnerID, r.GuildID, r.Title, r.Visibility, r.Zone, r.Status, r.UploadID, r.LoggingCharacter))
 	if err != nil {
 		return Report{}, fmt.Errorf("reports: create %s: %w", r.ID, err)
 	}
-	return r, nil
+	return created, nil
 }
 
 // Get reads one report.
@@ -254,6 +253,23 @@ func (s *Store) Flag(ctx context.Context, id, reason string) error {
 	if _, err := s.Pool.Exec(ctx,
 		`update reports set flagged = nullif($2, '') where id = $1`, id, reason); err != nil {
 		return fmt.Errorf("reports: flag %s: %w", id, err)
+	}
+	return nil
+}
+
+// FlagMetricsMismatch is the flag a fight that does not verify puts on its report.
+const FlagMetricsMismatch = "metrics_mismatch"
+
+// ClearMismatchFlag lifts FlagMetricsMismatch once no fight of the report is unverified:
+// the flag says a fight does not verify, and a corrected send that verifies leaves it
+// saying nothing true. Any other flag stays.
+func (s *Store) ClearMismatchFlag(ctx context.Context, id string) error {
+	if _, err := s.Pool.Exec(ctx,
+		`update reports set flagged = null
+		 where id = $1 and flagged = $2
+		   and not exists (select 1 from fights f where f.report_id = $1 and not f.verified)`,
+		id, FlagMetricsMismatch); err != nil {
+		return fmt.Errorf("reports: clear mismatch flag %s: %w", id, err)
 	}
 	return nil
 }

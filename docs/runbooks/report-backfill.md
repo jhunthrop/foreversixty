@@ -99,6 +99,20 @@ The one `backfill-report` line carries `chunks`, `bytes`, `fights`, `encounters`
 - `gap_at` means a raw chunk never arrived. The fights before the gap are whole and are
   written; the night after it is not recoverable from the bucket.
 
+- `held` is a pull still running where a live report's stream (or a gapped one) stopped. It
+  is not written: the rest of it is not in the bucket yet, and a pull cut there reads as a
+  short wipe with no ENCOUNTER_END (report intw7rravd2v pull 19, backfilled mid-raid).
+
+## Refreshing named fights
+
+A report that already holds fights is refused, except for the fights named with
+`--refresh 19,28`: each is derived again from the raw stream and rewritten through the same
+writer, and the report's status, its other fights and its completion are left alone. A named
+fight is rewritten only when the stored one starts at the same millisecond; one that does not
+is listed under `mismatched` and left as it was (an older companion may number the night's
+fights differently from the engine). Dry-run first: `refreshed` and `mismatched` say what
+`--apply` would do.
+
 ## Verifying afterwards, read-only
 
 ```sql
