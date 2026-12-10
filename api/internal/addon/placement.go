@@ -65,11 +65,17 @@ func (s *Store) placeExport(ctx context.Context, userID int64, e Export) (placed
 }
 
 // ownedRuleset is the ruleset of userID's one character of region and name, "" when the
-// account holds none or more than one.
+// account holds none or more than one. When several exist but exactly one came from Battle.net,
+// that one is the character: the others are copies an earlier realm-less export filed under the
+// default ruleset, and an export must not keep feeding a copy.
 func (s *Store) ownedRuleset(ctx context.Context, userID int64, region, name string) (string, error) {
 	rows, err := s.Pool.Query(ctx,
 		`select ruleset from characters
 		  where user_id = $1 and region = $2 and split_part(key, '/', 3) = $3
+		    and (source = 'bnet' or not exists (
+		          select 1 from characters b
+		           where b.user_id = $1 and b.region = $2 and split_part(b.key, '/', 3) = $3
+		             and b.source = 'bnet'))
 		  limit 2`, userID, region, character.Slug(name))
 	if err != nil {
 		return "", fmt.Errorf("addon: owned ruleset of %s: %w", name, err)

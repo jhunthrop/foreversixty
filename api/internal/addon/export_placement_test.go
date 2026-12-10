@@ -89,3 +89,22 @@ func TestAnExportWithNoRealmAndNoSingleMatchStaysOnTheDefaultRuleset(t *testing.
 		t.Fatalf("exports = %v, want both on the normal ruleset (nothing guessed)", got)
 	}
 }
+
+func TestAnExportWithNoRealmPrefersTheBattleNetCharacterOverAnExportCopy(t *testing.T) {
+	h := newHarness(t)
+	h.ownCharacter("us/pvp/go-hogs", "us", "pvp", "Go Hogs")
+	if _, err := h.pool.Exec(t.Context(),
+		`insert into characters (key, region, ruleset, name, class, user_id, source)
+		 values ('us/normal/go-hogs', 'us', 'normal', 'Go Hogs', 'warrior', $1, 'export')`, h.owner); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.store.PutExports(t.Context(), h.owner, []Export{
+		{Name: "Go Hogs", Ruleset: "", Region: "us", Export: freshFury},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	got := h.exportKeys()
+	if len(got) != 1 || got["us/pvp/go-hogs"] != freshFury {
+		t.Fatalf("exports = %v, want only us/pvp/go-hogs holding the export", got)
+	}
+}
