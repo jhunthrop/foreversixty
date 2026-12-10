@@ -23,7 +23,6 @@ local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
 local GuildRaid = ns.GuildRaid or require("GuildRaid")
 local RaidPrep = ns.RaidPrep or require("RaidPrep")
-local BuildsPane = ns.BuildsPane or require("BuildsPane")
 local HubDraw = ns.HubDraw or require("HubDraw")
 local Hub = ns.Hub or require("Hub")
 local HubPlates = ns.HubPlates or require("HubPlates")
@@ -416,7 +415,7 @@ local function drawSent(view, parent, width, sent, y)
 	y = heading(view, parent, "sent", width, y, L.guildOfficersSent, nil)
 	local x = 0
 	local spec = Follow.buildSpec(dataOf(), Codec.loadBuild(sent.code, dataOf()))
-	local path = spec ~= nil and BuildsPane.specIcon(dataOf(), spec) or nil
+	local path = spec ~= nil and Theme.specIcon(dataOf(), spec) or nil
 	if path ~= nil then
 		local icon = view.sentIcon
 		if icon == nil then

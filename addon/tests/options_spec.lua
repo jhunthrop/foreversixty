@@ -62,13 +62,16 @@ describe("Options", function()
 		mock.uninstall()
 	end)
 
-	-- Spec 2026-11-13-addon-hub 10: a bare /fs toggles the window (it lands on the urgent tab), /fs builds and
-	-- /fs copy open the Builds tab, printing nothing.
-	it("toggles the window on a bare /fs, and opens the Builds tab on /fs builds and /fs copy, printing nothing",
+	-- Spec 2026-11-13-addon-hub 10: a bare /fs toggles the window (it lands on the urgent tab), /fs builds
+	-- opens the Builds tab and /fs copy the copy box (CopyBox.open), printing nothing.
+	it("toggles the window on a bare /fs, and opens the Builds tab on /fs builds and the copy box on /fs copy",
 		function()
 		local opened = {}
 		require("BuildDialog").open = function(focus)
 			opened[#opened + 1] = focus
+		end
+		require("CopyBox").open = function()
+			opened[#opened + 1] = "copy"
 		end
 		require("Hub").toggle = function(id)
 			opened[#opened + 1] = "toggle " .. tostring(id)
@@ -119,7 +122,7 @@ describe("Options", function()
 
 		before_each(function()
 			opened = {}
-			require("BuildDialog").openLink = function(url, name)
+			require("CopyBox").openLink = function(url, name)
 				opened[#opened + 1] = { url = url, name = name }
 				return true
 			end
@@ -183,7 +186,7 @@ describe("Options", function()
 		end)
 
 		it("prints the address where the dialog cannot show itself", function()
-			require("BuildDialog").openLink = function()
+			require("CopyBox").openLink = function()
 				return false
 			end
 			assert.are.same({ "foreversixty.gg/character/us/normal/bob" }, Options.handle("link"))

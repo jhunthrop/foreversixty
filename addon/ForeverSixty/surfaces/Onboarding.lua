@@ -23,7 +23,6 @@ local Follow = ns.Follow or require("Follow")
 local Talents = ns.Talents or require("Talents")
 local Chip = ns.Chip or require("Chip")
 local Hub = ns.Hub or require("Hub")
-local BuildsPane = ns.BuildsPane or require("BuildsPane")
 local MeTab = ns.MeTab or require("MeTab")
 local MeFrame = ns.MeFrame or require("MeFrame")
 local HubPlates = ns.HubPlates or require("HubPlates")
@@ -165,7 +164,7 @@ function Onboarding.inputs(data)
 	return {
 		build = build,
 		buildName = type(build) == "table" and build.name or nil,
-		specIcon = build ~= nil and BuildsPane.specIcon(data, Follow.buildSpec(data, build)) or nil,
+		specIcon = build ~= nil and Theme.specIcon(data, Follow.buildSpec(data, build)) or nil,
 		classToken = Chip.classToken(),
 		specs = Chip.pathSpecs(data, classSlug, nil, Chip.level()),
 		example = TourExample.read(data),

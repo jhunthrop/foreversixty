@@ -14,7 +14,7 @@ local Compat = ns.Compat or require("Compat")
 local Rules = ns.Rules or require("Rules")
 local Progress = ns.Progress or require("Progress")
 local HubFrame = ns.HubFrame or require("HubFrame")
-local BuildsWindow = ns.BuildsWindow or require("BuildsWindow")
+local HubDraw = ns.HubDraw or require("HubDraw")
 
 local StatWeights = {}
 
@@ -175,7 +175,7 @@ end
 
 --- The block on `parent` (`width` wide), built once: the section heading, the row pool, the haste line.
 function StatWeights.build(parent, width)
-	local section = BuildsWindow.buildSection(parent, width, { text = HubFrame.line }, L.weightsTitle, nil)
+	local section = HubDraw.buildSection(parent, width, { text = HubFrame.line }, L.weightsTitle, nil)
 	section.parent, section.width, section.rows = parent, width, {}
 	section.haste = HubFrame.line(parent, "muted", width)
 	return section
@@ -232,7 +232,7 @@ function StatWeights.draw(section, y, model, fit, textHeight)
 		return nil
 	end
 	local G = StatWeights.LAYOUT
-	y = BuildsWindow.drawSection(section, section.parent, section.width, y, model.note, fit, textHeight)
+	y = HubDraw.drawSection(section, section.parent, section.width, y, model.note, fit, textHeight)
 	y = drawRow(section, 1, y, StatWeights.cells(model, nil), nil)
 	for index, row in ipairs(model.rows) do
 		y = drawRow(section, index + 1, y, StatWeights.cells(model, row), row.hover)

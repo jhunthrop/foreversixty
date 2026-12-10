@@ -96,7 +96,7 @@ describe("what the site has and what the inbox holds", function()
 		helper.load("Minimap")
 		helper.load("Comms")
 		BuildDialog = helper.load("BuildDialog")
-		Civil = BuildDialog
+		Civil = helper.load("CopyBox")
 		NOW = Civil.civilSeconds(2026, 10, 19, 12, 0, 0)
 		_G.time = function(fields)
 			if fields ~= nil then

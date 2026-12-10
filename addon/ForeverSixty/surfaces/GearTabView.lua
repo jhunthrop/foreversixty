@@ -16,11 +16,11 @@ local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 local SlotMarks = ns.SlotMarks or require("SlotMarks")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local Hub = ns.Hub or require("Hub")
-local BuildsWindow = ns.BuildsWindow or require("BuildsWindow")
 local GearTab = ns.GearTab or require("GearTab")
 local StatWeights = ns.StatWeights or require("StatWeights")
 local GearEnchants = ns.GearEnchants or require("GearEnchants")
 local HubPlates = ns.HubPlates or require("HubPlates")
+local HubDraw = ns.HubDraw or require("HubDraw")
 
 local GearTabView = {}
 
@@ -220,7 +220,7 @@ end
 
 local function buildUpgrades(parent, width)
 	local G = GearTabView.LAYOUT
-	local section = BuildsWindow.buildSection(parent, width, { text = text }, L.gearUpgrades, nil)
+	local section = HubDraw.buildSection(parent, width, { text = text }, L.gearUpgrades, nil)
 	section.empty = text(parent, "muted", width)
 	section.rows = {}
 	for index = 1, GearTab.UPGRADES do
@@ -286,7 +286,7 @@ end
 
 local function buildSources(parent, width)
 	local G = GearTabView.LAYOUT
-	local section = BuildsWindow.buildSection(parent, width, { text = text }, L.sourcesTitle, nil)
+	local section = HubDraw.buildSection(parent, width, { text = text }, L.sourcesTitle, nil)
 	local column = (width - G.sourceGap) / 2
 	section.rows = {}
 	for index, kind in ipairs(Sources.KINDS) do
@@ -375,7 +375,7 @@ function GearTabView.build(content)
 			view.cells[slot] = buildCell(view.left, slot, side[2])
 		end
 	end
-	view.more = BuildsWindow.buildSection(view.left, S.windowLeft, { text = text }, L.gearMoreUpgrades, nil)
+	view.more = HubDraw.buildSection(view.left, S.windowLeft, { text = text }, L.gearMoreUpgrades, nil)
 	view.more.rows = {}
 	for index = 1, GearTabView.MORE_ROWS do
 		local row = { button = itemButton(view.left, G.moreIcon) }
@@ -460,7 +460,7 @@ local function drawMore(view, rest, unit, y)
 		section.note:Hide()
 		return y
 	end
-	y = BuildsWindow.drawSection(section, view.left, S.windowLeft, y + G.sectionGap, nil, fit, textHeight) + G.under
+	y = HubDraw.drawSection(section, view.left, S.windowLeft, y + G.sectionGap, nil, fit, textHeight) + G.under
 	for index, row in ipairs(section.rows) do
 		local cell = rest[index]
 		if cell ~= nil then
@@ -488,7 +488,7 @@ end
 local function drawUpgrades(section, parent, width, y, upgrades, doll)
 	local G = GearTabView.LAYOUT
 	local note = upgrades.count > 0 and string.format(L.gearInAll, ItemTooltip.figure(upgrades.total, doll.unit)) or nil
-	y = BuildsWindow.drawSection(section, parent, width, y, note, fit, textHeight) + G.under
+	y = HubDraw.drawSection(section, parent, width, y, note, fit, textHeight) + G.under
 	for index, row in ipairs(section.rows) do
 		local cell = upgrades.rows[index]
 		for _, region in ipairs({ row.button, row.name, row.gain, row.where }) do
@@ -581,7 +581,7 @@ local function drawSources(section, parent, width, y, sources)
 	end
 	-- The switches stay shown across a redraw: the one clicked is under the cursor (2.0.51's lesson).
 	-- Nothing to say at All sources; the leveling default's own words carry its off kinds.
-	y = BuildsWindow.drawSection(section, parent, width, y, not sources.state.all and sources.words or nil, fit,
+	y = HubDraw.drawSection(section, parent, width, y, not sources.state.all and sources.words or nil, fit,
 		textHeight) + G.under
 	local column = (width - G.sourceGap) / 2
 	local half = math.ceil(#section.rows / 2)

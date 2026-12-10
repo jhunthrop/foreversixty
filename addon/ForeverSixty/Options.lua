@@ -49,6 +49,7 @@ local Support = ns.Support or require("Support")
 local Sources = ns.Sources or require("Sources")
 local Onboarding = ns.Onboarding or require("Onboarding")
 local Hands = ns.Hands or require("Hands")
+local CopyBox = ns.CopyBox or require("CopyBox")
 
 local Options = {}
 Options.data = Data
@@ -206,9 +207,9 @@ function Options.handle(input)
 	elseif Hub.ORDER[command] ~= nil then
 		return Options.openTab(command)
 	elseif command == "copy" then
-		-- The Builds tab with the copy box selected.
+		-- The copy box, its export selected for Ctrl+C.
 		BuildDialog.data = Options.data
-		BuildDialog.open("copy")
+		CopyBox.open()
 		return {}
 	elseif command == "inbox" then
 		local count, message = Options.readInbox()
@@ -349,7 +350,7 @@ function Options.link(rest)
 	local name, realm = Options.linkTarget(rest)
 	local url = PlayerTooltip.siteLink(name, realm)
 	BuildDialog.data = Options.data
-	if BuildDialog.openLink(url, name) then
+	if CopyBox.openLink(url, name) then
 		return {}
 	end
 	return { url }

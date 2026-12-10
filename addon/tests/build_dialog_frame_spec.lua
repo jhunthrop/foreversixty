@@ -127,7 +127,7 @@ describe("BuildDialog, the Ctrl+C claim in copy mode", function()
 	-- L4.4 ruling 2: /fs link.
 	it("holds a /fs link page selected in the box, and the export again after a close", function()
 		local url = "foreversixty.gg/character/us/normal/smoke-gouda"
-		assert.is_true(BuildDialog.openLink(url, "Smoke Gouda"))
+		assert.is_true(require("CopyBox").openLink(url, "Smoke Gouda"))
 		mock.runTimers(state)
 		assert.are.equal(url, box():GetText())
 		assert.is_true(box():HasFocus())
@@ -541,7 +541,7 @@ describe("BuildDialog, copy mode says what it holds and whether the site has it 
 		mock.runTimers(state)
 		local copy = BuildDialog.copyBox
 		assert.is_true(copy.summary:IsShown())
-		assert.are.equal(BuildDialog.exportSummary(BuildDialog.exportCode), copy.summary:GetText())
+		assert.are.equal(require("CopyBox").exportSummary(BuildDialog.exportCode), copy.summary:GetText())
 		assert.is_truthy(copy.summary:GetText():find("your realm is included", 1, true))
 		-- Spec 3.3 item 3: the box, the status line under it, then the summary.
 		assert.is_true(mock.lastCall(copy.field, "SetPoint")[5] > mock.lastCall(copy.lead, "SetPoint")[5])
@@ -551,7 +551,7 @@ describe("BuildDialog, copy mode says what it holds and whether the site has it 
 	end)
 
 	it("has no summary on a /fs link page", function()
-		BuildDialog.openLink("foreversixty.gg/character/us/pvp/bob", "Bob")
+		require("CopyBox").openLink("foreversixty.gg/character/us/pvp/bob", "Bob")
 		mock.runTimers(state)
 		assert.is_false(BuildDialog.copyBox.summary:IsShown())
 	end)

@@ -38,7 +38,6 @@ BuildsPane.LAYOUT = {
 	groundLead = 6, followedGround = "ownRow", followedEdge = "ownRowEdge", pressedGround = "inset",
 	nextIcon = 14, nextIconGap = 4,
 }
-BuildsPane.ICON_ROOT = "Interface\\Icons\\"
 
 --- The build's trees by the points its order spends in each (Progress.planSplit), biggest first:
 --- "Arms 31 / Fury 20". Empty for a build with no points. Pure.
@@ -137,14 +136,6 @@ local function specRows(data, classSlug, spec, level, followed)
 	return rows
 end
 
---- The spec's icon file as the client draws it, from Data.lua's specIcons (the planner's own
---- icons); nil when the data carries none, and then the line shows no icon.
-function BuildsPane.specIcon(data, spec)
-	local icons = type(data) == "table" and data.specIcons or nil
-	local name = type(icons) == "table" and icons[spec] or nil
-	return type(name) == "string" and name ~= "" and BuildsPane.ICON_ROOT .. name or nil
-end
-
 --- One block's rows for the defaults' `key` (a spec, or a style's "<spec>:<style>"), the followed row
 --- carrying `next` and `nextIcon`: { spec = key, rows }, or nil without a build. Pure.
 local function specBlock(data, classSlug, key, level, followed, ranks)
@@ -184,7 +175,7 @@ function BuildsPane.blocks(data, classSlug, level, followed, ranks)
 			local block = specBlock(data, classSlug, part.key, level, followed, ranks)
 			if block ~= nil then
 				block.name, block.playstyle = part.name, part.playstyle
-				block.icon = BuildsPane.specIcon(data, spec.slug)
+				block.icon = Theme.specIcon(data, spec.slug)
 				blocks[#blocks + 1] = block
 			end
 		end

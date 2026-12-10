@@ -520,6 +520,17 @@ function Theme.glyphPath(name)
 	return MEDIA_DIR .. "icons\\" .. name
 end
 
+--- The client's item and spell icons folder.
+Theme.ICON_ROOT = "Interface\\Icons\\"
+
+--- The spec's icon file as the client draws it, from Data.lua's specIcons (the planner's own
+--- icons); nil when the data carries none, and then the line shows no icon.
+function Theme.specIcon(data, spec)
+	local icons = type(data) == "table" and data.specIcons or nil
+	local name = type(icons) == "table" and icons[spec] or nil
+	return type(name) == "string" and name ~= "" and Theme.ICON_ROOT .. name or nil
+end
+
 --- The only client textures the addon draws, as path prefixes (design/specs/2026-11-14-addon-brand.md
 --- section 3): item and spell icons, the paper doll's empty slots, the client's check mark and sort
 --- arrow, the minimap's round crop, ring and ground. Everything else is the addon's own media

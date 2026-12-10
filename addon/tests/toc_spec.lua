@@ -53,6 +53,8 @@ describe("the TOC", function()
 		"surfaces/HubPlates.lua",
 		"surfaces/BuildsPane.lua", "surfaces/BuildsWindow.lua", "surfaces/HubFrame.lua", "surfaces/Hub.lua",
 		"surfaces/HubDraw.lua",
+		-- The copy box's rules and the one way to open it (/fs copy, /fs link, the Me tab's links).
+		"surfaces/CopyBox.lua",
 		"surfaces/BuildDialog.lua",
 		-- The window's Me tab (hub spec 4.1): the model, then its frame, which registers the tab.
 		"surfaces/MeTab.lua", "surfaces/MeFrame.lua",
