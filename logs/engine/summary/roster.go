@@ -24,6 +24,15 @@ type CombatantRow struct {
 	MissingBuffs []int64      `json:"missing_buffs"`
 }
 
+// Where a roster row's item level came from (RosterRow.ItemLevelSource).
+const (
+	// ItemLevelFromCharacterSheet is COMBATANT_INFO's item level.
+	ItemLevelFromCharacterSheet = "combatant_info"
+	// ItemLevelFromAdvancedLogging is the highest level the advanced block gave the
+	// player in this fight, used when the log has no character sheet for them.
+	ItemLevelFromAdvancedLogging = "advanced_logging"
+)
+
 // RosterRow is one player's line in the fight's roster.
 type RosterRow struct {
 	GUID        string `json:"guid"`
@@ -34,6 +43,11 @@ type RosterRow struct {
 	Spec        string `json:"spec,omitempty"`
 	Role        string `json:"role"`
 	ItemLevel   int64  `json:"item_level,omitempty"`
+	// ItemLevelSource says where ItemLevel came from: ItemLevelFromCharacterSheet or
+	// ItemLevelFromAdvancedLogging, empty when there is no item level. The two disagree
+	// on the same player (the sheet averages the gear, the advanced block is the
+	// client's own figure), so a check comparing two derivations compares like with like.
+	ItemLevelSource string `json:"item_level_source,omitempty"`
 	// Level is the character level. The log never carries it (the advanced
 	// block's level is the item level), so this package never sets it: the
 	// API ingest overlays it from the site's own character record, and 0
@@ -176,9 +190,7 @@ func (a *Accumulator) rosterRows(f fight.Fight, s Summary) []RosterRow {
 		if c, ok := specs[guid]; ok {
 			row.SpecID, row.ItemLevel = c.SpecID, c.ItemLevel
 		}
-		if row.ItemLevel == 0 {
-			row.ItemLevel = a.levels[guid] // advanced logging, when the log has no character sheet
-		}
+		row.ItemLevel, row.ItemLevelSource = a.itemLevel(guid, row.ItemLevel)
 		row.Spec = a.opt.SpecNames[row.SpecID]
 		if row.Spec == "" && row.SpecID == 0 {
 			row.Spec = inferredSpec // read off the spells cast; the log named no spec
@@ -249,6 +261,19 @@ func (a *Accumulator) Metrics(reportID string, f fight.Fight, s Summary, engineV
 		out = append(out, row)
 	}
 	return out
+}
+
+// itemLevel is the player's item level and its source: the character sheet's figure
+// when there is one, else the advanced block's, else none.
+func (a *Accumulator) itemLevel(guid string, sheet int64) (int64, string) {
+	switch {
+	case sheet != 0:
+		return sheet, ItemLevelFromCharacterSheet
+	case a.levels[guid] != 0:
+		return a.levels[guid], ItemLevelFromAdvancedLogging
+	default:
+		return 0, ""
+	}
 }
 
 // noteLevel keeps the highest item level the advanced block reports for the unit

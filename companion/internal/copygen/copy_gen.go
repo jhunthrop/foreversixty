@@ -146,8 +146,8 @@ const StatusCreditNotYet = "not credited yet"
 // StatusCreditNoName is companion.status.credit.noName: name not read yet
 const StatusCreditNoName = "name not read yet"
 
-// StatusCreditNotYetHelp is companion.status.credit.notYetHelp: Log out once in game with the addon loaded. The companion credits this report then.
-const StatusCreditNotYetHelp = "Log out once in game with the addon loaded. The companion credits this report then."
+// StatusCreditNotYetHelp is companion.status.credit.notYetHelp: It is credited to you once a fight with one of your characters uploads.
+const StatusCreditNotYetHelp = "It is credited to you once a fight with one of your characters uploads."
 
 // StatusCheckBuilds is companion.status.checkBuilds: Fetch my builds from the site
 const StatusCheckBuilds = "Fetch my builds from the site"
@@ -740,8 +740,8 @@ const HeadlineLoggingNotCredited = "not credited to you yet"
 // HeadlineLoggingSub is companion.headline.loggingSub: Uploading your fights as they end
 const HeadlineLoggingSub = "Uploading your fights as they end"
 
-// HeadlineLoggingSubNotMatched is companion.headline.loggingSubNotMatched: Uploading your fights as they end. Log out once in game with the addon loaded and it is credited to you.
-const HeadlineLoggingSubNotMatched = "Uploading your fights as they end. Log out once in game with the addon loaded and it is credited to you."
+// HeadlineLoggingSubNotMatched is companion.headline.loggingSubNotMatched: Uploading your fights as they end. Credited to you once a fight with one of your characters uploads.
+const HeadlineLoggingSubNotMatched = "Uploading your fights as they end. Credited to you once a fight with one of your characters uploads."
 
 // HeadlineLoggingSubNoName is companion.headline.loggingSubNoName: Uploading your fights as they end. Your name is read from the first fight.
 const HeadlineLoggingSubNoName = "Uploading your fights as they end. Your name is read from the first fight."

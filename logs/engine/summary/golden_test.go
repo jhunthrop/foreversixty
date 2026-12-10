@@ -138,7 +138,7 @@ func excerptSummary(t *testing.T, path string, lay layout.Layout, base time.Time
 	if err := lx.Flush(emit); err != nil {
 		t.Fatal(err)
 	}
-	if f := seg.Flush(dec.Time()); f != nil {
+	if f := seg.Flush(); f != nil {
 		finish(*f)
 	}
 	if got == nil {

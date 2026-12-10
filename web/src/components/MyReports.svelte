@@ -14,7 +14,7 @@
     type MyReport,
   } from '../lib/account/api';
   import { nightDate } from '../lib/dates';
-  import { LOG_OUT_HINT, creditedName, ownReportRow } from '../lib/logs/report-summary';
+  import { CREDIT_HINT, creditedName, ownReportRow } from '../lib/logs/report-summary';
   import { logsCopy } from '../lib/reports/copy';
   import { myReportsCopy } from '../lib/reports/my-reports-copy';
   import ReportRow from './ReportRow.svelte';
@@ -125,7 +125,7 @@
       {open}
       status={report.status}
       creditHint={ownsRows && report.status === 'live' && creditedName(report.logging_character) === null
-        ? LOG_OUT_HINT
+        ? CREDIT_HINT
         : ''}
     />
   {/each}

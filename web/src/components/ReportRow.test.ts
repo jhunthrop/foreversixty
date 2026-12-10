@@ -51,7 +51,7 @@ describe('ReportRow', () => {
 
   it('adds the credit hint only when given', () => {
     expect(html({})).not.toContain('data-testid="report-row-hint"');
-    expect(html({ status: 'live', creditHint: 'Log out once in game.' })).toContain('Log out once in game.');
+    expect(html({ status: 'live', creditHint: 'Credited once a fight with one of your characters uploads.' })).toContain('Credited once a fight with one of your characters uploads.');
   });
 
   it('draws no surface of its own: the row is the ui Row', () => {

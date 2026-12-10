@@ -2,7 +2,7 @@
   "spec": "shaman-restoration",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-08T19:44:12Z",
+  "generated_at": "2026-12-09T22:04:17Z",
   "bands": [
     {
       "spec": "shaman-restoration",
@@ -1092,8 +1092,8 @@
         "finger2: Minor Channeling Ring",
         "main_hand: Staff of Westfall"
       ],
-      "weights_run_seconds": 7.355770991,
-      "verify_run_seconds": 44.175741998,
+      "weights_run_seconds": 4.732162432,
+      "verify_run_seconds": 28.427246215,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2312,8 +2312,8 @@
         "finger2: Furlfeather Ring",
         "main_hand: Taskmaster Axe"
       ],
-      "weights_run_seconds": 7.355770991,
-      "verify_run_seconds": 47.421072574,
+      "weights_run_seconds": 4.732162432,
+      "verify_run_seconds": 30.460942172,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3666,8 +3666,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 7.92784665,
-      "verify_run_seconds": 47.473416041,
+      "weights_run_seconds": 5.005871788,
+      "verify_run_seconds": 30.488324248999998,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5023,8 +5023,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 7.92784665,
-      "verify_run_seconds": 49.100539592000004,
+      "weights_run_seconds": 5.005871788,
+      "verify_run_seconds": 31.652313651,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6465,8 +6465,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Orb of Lorica"
       ],
-      "weights_run_seconds": 15.752901617,
-      "verify_run_seconds": 172.51410756,
+      "weights_run_seconds": 9.471457732,
+      "verify_run_seconds": 105.863184714,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7902,8 +7902,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Prophetic Cane"
       ],
-      "weights_run_seconds": 15.752901617,
-      "verify_run_seconds": 176.185785925,
+      "weights_run_seconds": 9.471457732,
+      "verify_run_seconds": 109.195339918,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9503,8 +9503,8 @@
         "trinket2: Ankh of Life",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 17.471339276,
-      "verify_run_seconds": 233.12207947,
+      "weights_run_seconds": 10.416800887,
+      "verify_run_seconds": 138.318080745,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11103,8 +11103,8 @@
         "trinket2: Ankh of Life",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 17.471339276,
-      "verify_run_seconds": 237.810115641,
+      "weights_run_seconds": 10.416800887,
+      "verify_run_seconds": 142.85261249500002,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12826,8 +12826,8 @@
         "trinket2: Burst of Knowledge",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 19.997362954,
-      "verify_run_seconds": 728.410332034,
+      "weights_run_seconds": 11.925386833,
+      "verify_run_seconds": 430.482110656,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14559,8 +14559,8 @@
         "trinket2: Burst of Knowledge",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 19.997362954,
-      "verify_run_seconds": 713.1542254599999,
+      "weights_run_seconds": 11.925386833,
+      "verify_run_seconds": 419.559447477,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -16313,8 +16313,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 12.313309863,
-      "verify_run_seconds": 433.781130367,
+      "weights_run_seconds": 7.59743033,
+      "verify_run_seconds": 268.717823817,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18066,8 +18066,8 @@
         "trinket2: Serenity Field",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 12.313309863,
-      "verify_run_seconds": 448.187549178,
+      "weights_run_seconds": 7.59743033,
+      "verify_run_seconds": 277.39726045400005,
       "coverage": {
         "back": {
           "eligible": 474,

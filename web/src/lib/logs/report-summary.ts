@@ -133,7 +133,7 @@ export function reportStatusLabel(status: string): string {
 }
 
 /** Shown on a live row the viewer owns that no character is credited to yet. */
-export const LOG_OUT_HINT = 'Log out once in game.';
+export const CREDIT_HINT = 'Credited once a fight with one of your characters uploads.';
 
 /** The character a row names, from `logging_character` as the API sends it; null when not credited. */
 export function creditedName(

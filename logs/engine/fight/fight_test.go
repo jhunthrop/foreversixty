@@ -109,11 +109,53 @@ func TestTrailingWindowKeepsDotTicksInsideTheEncounter(t *testing.T) {
 	if len(closed) != 1 || closed[0].Kind != Encounter {
 		t.Fatalf("closed = %d fights", len(closed))
 	}
-	if closed[0].End != at(42) {
-		t.Errorf("encounter ended at %s, want the end of the trailing window", closed[0].End)
+	if closed[0].End != at(41) {
+		t.Errorf("encounter ended at %s, want the last event inside the trailing window", closed[0].End)
 	}
 	if !outside {
 		t.Error("the event past the window opens a new trash fight")
+	}
+}
+
+// A fight ends at its own last event however it closes, never at a boundary no event of
+// the fight carries: the ingest rebuilds a fight from its events alone and must arrive at
+// the same end, and so the same duration, as the session that closed it.
+func TestAFightEndsAtItsLastEventHoweverItCloses(t *testing.T) {
+	encounterStart := func(sec float64) event.Event {
+		return event.Event{Time: at(sec), Kind: event.EncounterStart,
+			Encounter: &event.Encounter{ID: 9001, Name: "Warden Kelthas"}}
+	}
+	encounterEnd := func(sec float64) event.Event {
+		return event.Event{Time: at(sec), Kind: event.EncounterEnd,
+			Encounter: &event.Encounter{ID: 9001, Name: "Warden Kelthas"}}
+	}
+	for _, tc := range []struct {
+		name  string
+		evs   []event.Event
+		flush bool // the stream ends with the fight still open
+	}{
+		{"a hit past the trailing window", []event.Event{
+			encounterStart(1), playerHit(2), encounterEnd(40), playerHit(40.5), playerHit(50)}, false},
+		{"the next pull inside the trailing window", []event.Event{
+			encounterStart(1), playerHit(2), encounterEnd(40), playerHit(40.5), encounterStart(41.5)}, false},
+		{"the end of the stream inside the trailing window", []event.Event{
+			encounterStart(1), playerHit(2), encounterEnd(40), playerHit(40.5)}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s := NewSegmenter(Options{Trailing: 2 * time.Second})
+			closed := run(s, tc.evs)
+			if tc.flush {
+				if f := s.Flush(); f != nil {
+					closed = append(closed, f)
+				}
+			}
+			if len(closed) == 0 || closed[0].Kind != Encounter {
+				t.Fatalf("closed = %d fights, want the encounter first", len(closed))
+			}
+			if closed[0].End != at(40.5) {
+				t.Errorf("encounter ended at %s, want its last event at %s", closed[0].End, at(40.5))
+			}
+		})
 	}
 }
 
@@ -136,7 +178,7 @@ func TestTrashIsSegmentedByGapsWithNoEncounterEvents(t *testing.T) {
 	if closed[0].Duration() != 3*time.Second {
 		t.Errorf("first pull duration = %s, want 3s", closed[0].Duration())
 	}
-	last := s.Flush(at(25))
+	last := s.Flush()
 	if last == nil || last.Index != 2 {
 		t.Fatalf("flush = %+v", last)
 	}
@@ -148,12 +190,12 @@ func TestTrashIsSegmentedByGapsWithNoEncounterEvents(t *testing.T) {
 func TestAStraySwingIsNotAFight(t *testing.T) {
 	s := NewSegmenter(Options{Gap: 5 * time.Second, MinTrash: 3 * time.Second})
 	run(s, []event.Event{playerHit(0)})
-	if f := s.Flush(at(1)); f != nil {
+	if f := s.Flush(); f != nil {
 		t.Fatalf("a one-second segment became fight %+v", *f)
 	}
 	// The index was not consumed, so the next real fight is still 1.
 	run(s, []event.Event{playerHit(100), playerHit(104)})
-	f := s.Flush(at(105))
+	f := s.Flush()
 	if f == nil || f.Index != 1 {
 		t.Fatalf("next fight = %+v, want index 1", f)
 	}
@@ -203,7 +245,7 @@ func TestKillsAndDeathsAreCounted(t *testing.T) {
 		playerHit(3),
 	}
 	run(s, evs)
-	f := s.Flush(at(4))
+	f := s.Flush()
 	if f == nil {
 		t.Fatal("no fight")
 	}
@@ -223,7 +265,7 @@ func TestRaidMarkersAreRecordedOnce(t *testing.T) {
 	again := playerHit(1)
 	again.Dest.Raid = 0x08
 	run(s, []event.Event{marked, again})
-	f := s.Flush(at(2))
+	f := s.Flush()
 	if f == nil || len(f.Markers) != 1 {
 		t.Fatalf("markers = %+v", f)
 	}
@@ -258,7 +300,7 @@ func TestStateRoundTripKeepsTheOpenFight(t *testing.T) {
 		Encounter: &event.Encounter{ID: 9001, Name: "Warden Kelthas", Kill: true}})
 	f := end.Closed
 	if f == nil {
-		f = revived.Flush(at(12))
+		f = revived.Flush()
 	}
 	if f == nil {
 		t.Fatal("the open fight was lost across restore")
@@ -272,7 +314,7 @@ func TestStateRoundTripKeepsTheOpenFight(t *testing.T) {
 }
 
 func TestFlushOnAnEmptySegmenterIsNil(t *testing.T) {
-	if f := NewSegmenter(Options{}).Flush(at(0)); f != nil {
+	if f := NewSegmenter(Options{}).Flush(); f != nil {
 		t.Fatalf("flush = %+v, want nil", f)
 	}
 }

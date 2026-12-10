@@ -234,9 +234,9 @@ func (s *Segmenter) Open() *Fight {
 
 // closeInto closes the open fight and records the outcome on step,
 // including the case where the fight was dropped rather than reported.
-func (s *Segmenter) closeInto(step *Step, end time.Time, line, offset int64) {
+func (s *Segmenter) closeInto(step *Step, line, offset int64) {
 	wasOpen := s.open != nil
-	step.Closed = s.close(end, line, offset)
+	step.Closed = s.close(line, offset)
 	step.Discarded = wasOpen && step.Closed == nil
 }
 
@@ -250,7 +250,7 @@ func (s *Segmenter) Feed(e event.Event) Step {
 
 	// An encounter boundary always wins over gap segmentation.
 	if e.Kind == event.EncounterStart && e.Encounter != nil {
-		s.closeInto(&step, e.Time, e.Line, e.Offset)
+		s.closeInto(&step, e.Line, e.Offset)
 		s.open = s.newFight(Encounter, e)
 		s.open.EncounterID = e.Encounter.ID
 		s.open.Name = e.Encounter.Name
@@ -268,7 +268,7 @@ func (s *Segmenter) Feed(e event.Event) Step {
 		if s.opt.Trailing > 0 {
 			s.ending, s.endAt = true, e.Time.Add(s.opt.Trailing)
 		} else {
-			s.closeInto(&step, e.Time, e.Line, e.Offset)
+			s.closeInto(&step, e.Line, e.Offset)
 		}
 		return step
 	}
@@ -278,10 +278,10 @@ func (s *Segmenter) Feed(e event.Event) Step {
 	switch {
 	case s.ending && !e.Time.Before(s.endAt):
 		// The encounter's trailing window has run out.
-		s.closeInto(&step, s.endAt, e.Line, e.Offset)
+		s.closeInto(&step, e.Line, e.Offset)
 	case s.open != nil && s.open.Kind == Trash && e.Time.Sub(s.lastFight) > s.opt.Gap:
 		// Hostile combat has been quiet for longer than the gap.
-		s.closeInto(&step, s.lastFight, e.Line, e.Offset)
+		s.closeInto(&step, e.Line, e.Offset)
 	}
 
 	if s.open == nil {
@@ -301,18 +301,11 @@ func (s *Segmenter) Feed(e event.Event) Step {
 }
 
 // Flush closes the fight still open at the end of the stream.
-func (s *Segmenter) Flush(at time.Time) *Fight {
+func (s *Segmenter) Flush() *Fight {
 	if s.open == nil {
 		return nil
 	}
-	end := at
-	if s.open.Kind == Trash && !s.lastFight.IsZero() && s.lastFight.Before(at) {
-		end = s.lastFight
-	}
-	if s.ending && s.endAt.Before(end) {
-		end = s.endAt
-	}
-	return s.close(end, s.open.EndLine, s.open.EndOffset)
+	return s.close(s.open.EndLine, s.open.EndOffset)
 }
 
 func (s *Segmenter) newFight(k Kind, e event.Event) *Fight {
@@ -349,14 +342,16 @@ func (s *Segmenter) assign(e event.Event) {
 	}
 }
 
-func (s *Segmenter) close(end time.Time, line, offset int64) *Fight {
+// close ends the open fight at its own last event (assign keeps End there), never at
+// the boundary that closed it - the end of a trailing window, the next pull, a logger
+// restart - which no event of the fight carries. The ingest rebuilds a fight from its
+// events alone (api/internal/engine.Rebuild) and verifies the duration exactly, so the
+// session's end must be one the events give.
+func (s *Segmenter) close(line, offset int64) *Fight {
 	f := s.open
 	s.open, s.ending = nil, false
 	if f == nil {
 		return nil
-	}
-	if end.After(f.End) {
-		f.End = end
 	}
 	if line > f.EndLine {
 		f.EndLine, f.EndOffset = line, offset
