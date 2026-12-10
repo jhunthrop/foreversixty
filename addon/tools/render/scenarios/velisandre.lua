@@ -90,7 +90,7 @@ V.MEMBERS = {
 V.ROSTER_MESSAGE = { type = "raid_roster", raid_id = 42, raid = "Onyxia's Lair", title = "Onyxia",
 	starts_at = V.ONYXIA, size = 40, signups = { ["in"] = 11, late = 1, bench = 2, out = 1, none = 16 },
 	roles = { { role = "tank", coming = 2, wanted = 4 }, { role = "healer", coming = 4, wanted = 10 },
-		{ role = "melee", coming = 2, wanted = 12 }, { role = "ranged", coming = 4, wanted = 14 } },
+		{ role = "melee", coming = 2, wanted = 12 }, { role = "ranged", coming = 3, late = 1, wanted = 14 } },
 	jobs = { held = 1, total = 2 }, members = V.MEMBERS,
 	assignments = { { label = "Faerie Fire", count = 1, holders = {} } } }
 

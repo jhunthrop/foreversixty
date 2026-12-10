@@ -1365,7 +1365,7 @@ L.guildRoleComing = "%s %d"
 function L.guildRoleLate(n)
 	return copyFill(Copy.raidRoleLate, { n = n })
 end
-L.guildRoleLateJoin = "%s, %s"
+L.guildRoleLateJoin = "%s (%s)"
 L.guildNext = "Next raids"
 L.guildYouAre = "you are %s of %d raiders"
 L.guildYouAreAtCap = "you are %s of %d at level 60"

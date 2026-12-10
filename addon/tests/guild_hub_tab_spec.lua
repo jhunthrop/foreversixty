@@ -147,7 +147,7 @@ describe("GuildRaid, the Guild tab's model", function()
 			model.counts[6].text })
 		assert.are.same({ "Tanks 2 of 4", "warning" }, { model.roles[1].text, model.roles[1].hex })
 		-- A role counts Going only (11 across the four); its Late stand beside it in the shared words.
-		assert.are.same({ "Ranged 3, 1 late", "muted" }, { model.roles[4].text, model.roles[4].hex })
+		assert.are.same({ "Ranged 3 (1 late)", "muted" }, { model.roles[4].text, model.roles[4].hex })
 		local met = GuildRaid.signups(GuildRaid.raids({ messages = { signup(), roster({ roles = {
 			{ role = "tank", coming = 4, wanted = 4 } } }) } }, nil, 0)[1].roster)
 		assert.are.equal("success", met.roles[1].hex)
