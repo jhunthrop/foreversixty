@@ -6,7 +6,7 @@ import (
 )
 
 // loadRaidTargets reads the talents every pass of a spec spends from, by
-// stable talent id (leveling.GuideTalentTargets), against the active build's
+// stable talent id (leveling.TalentTargets), against the active build's
 // trees: the spec's raid build (data/curated/raid-builds.json). The bare
 // (pre-raid) pass and the raid pass wear the same build; a playstyle
 // (spec.Playstyle) wears its own `styles.<style>.build`. The build's stamp
@@ -21,14 +21,14 @@ func loadRaidTargets(repoRoot, activeBuild string, spec specInfo) (map[int]int, 
 	if err != nil {
 		return nil, err
 	}
-	if err := leveling.RequireGuideBuildMatchesActive(build, activeBuild); err != nil {
+	if err := leveling.RequireBuildMatchesActive(build, activeBuild); err != nil {
 		return nil, err
 	}
 	trees, err := leveling.LoadTalentTrees(repoRoot, build, spec.ClassSlug)
 	if err != nil {
 		return nil, err
 	}
-	return leveling.GuideTalentTargets(trees, digits), nil
+	return leveling.TalentTargets(trees, digits), nil
 }
 
 // raidBuildCode is the FS1 code a spec ranks on: its style's build when it

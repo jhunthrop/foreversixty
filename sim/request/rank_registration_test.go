@@ -130,11 +130,8 @@ func unregisteredRanks(t *testing.T, build string, spec specs.Spec, ranks spellR
 	}
 	talentIDs = expandTalentSpellIDs(talentIDs, abilities)
 
-	guideBuild, treeDigits, err := leveling.GuideBuildTalents(repoRoot, class, spec.SpecSlug)
-	if err != nil {
-		t.Fatal(err)
-	}
-	guideTrees, err := leveling.LoadTalentTrees(repoRoot, guideBuild, class)
+	raidBuild, treeDigits := raidBuildTalents(t, spec.Spec)
+	buildTrees, err := leveling.LoadTalentTrees(repoRoot, raidBuild, class)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +139,7 @@ func unregisteredRanks(t *testing.T, build string, spec specs.Spec, ranks spellR
 	if err != nil {
 		t.Fatal(err)
 	}
-	targets := leveling.GuideTalentTargets(guideTrees, treeDigits)
+	targets := leveling.TalentTargets(buildTrees, treeDigits)
 	engineDir, err := enginetalents.SourceDir(filepath.Join(repoRoot, "sim"))
 	if err != nil {
 		t.Fatal(err)
@@ -155,7 +152,7 @@ func unregisteredRanks(t *testing.T, build string, spec specs.Spec, ranks spellR
 	failedAt := map[int32][]int{}
 	labels := map[int32]string{}
 	for _, level := range rankRegistrationLevels {
-		talents := leveling.LadderTalentString(activeTrees, targets, spec.TreeIndex, level, leveling.ForSpec(spec.Spec))
+		talents := leveling.LadderTalentString(activeTrees, targets, spec.TreeIndex, level)
 		engineTalents, err := engineLayout.Reposition(activeTrees, talents)
 		if err != nil {
 			t.Fatalf("%s level %d: %v", spec.Spec, level, err)

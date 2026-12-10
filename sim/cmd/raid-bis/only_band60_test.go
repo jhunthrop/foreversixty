@@ -46,7 +46,7 @@ func TestPreRaidUsesRaidBuild(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := leveling.GuideTalentTargets(trees, digits); !reflect.DeepEqual(got, want) {
+	if want := leveling.TalentTargets(trees, digits); !reflect.DeepEqual(got, want) {
 		t.Errorf("pre-raid targets = %v, want the raid build's %v", got, want)
 	}
 }

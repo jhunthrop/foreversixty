@@ -325,7 +325,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	// The spec's raid build, read by stable talent id and re-resolved
 	// against the ACTIVE build's own trees so a talent the active build
 	// no longer carries is dropped rather than silently misaligning every
-	// digit after it (sim/leveling's GuideTalentTargets doc). Both passes
+	// digit after it (sim/leveling's TalentTargets doc). Both passes
 	// spend it (raid_build.go); its stamp is checked against the active
 	// build there.
 	targets, err := loadRaidTargets(repoRoot, activeBuild, specInfo)
@@ -515,7 +515,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 		// or paladin and shaman misread every talent at and after the
 		// first talent whose tree position moved between the engine's
 		// proto build and the active one (this lane's own brief).
-		talents, engineTalents, err := bandTalentStrings(activeTrees, targets, specInfo.TreeIndex, band, engineLayout, leveling.ForSpec(specInfo.Spec))
+		talents, engineTalents, err := bandTalentStrings(activeTrees, targets, specInfo.TreeIndex, band, engineLayout)
 		if err != nil {
 			return fmt.Errorf("band %d: %w", band, err)
 		}
@@ -812,8 +812,8 @@ func formatWeights(order []string, weights map[string]api.StatWeight) string {
 // that invariant for a real class the two layouts are known to
 // differ on, rather than trusting every call site to keep passing the
 // right one of the two strings by hand.
-func bandTalentStrings(activeTrees []leveling.TalentTree, targets map[int]int, treeIndex, band int, layout talentLayout, opts ...leveling.LadderOption) (site, engine string, err error) {
-	site = leveling.LadderTalentString(activeTrees, targets, treeIndex, band, opts...)
+func bandTalentStrings(activeTrees []leveling.TalentTree, targets map[int]int, treeIndex, band int, layout talentLayout) (site, engine string, err error) {
+	site = leveling.LadderTalentString(activeTrees, targets, treeIndex, band)
 	engine, err = layout.Reposition(activeTrees, site)
 	if err != nil {
 		return "", "", fmt.Errorf("converting talents to the engine's own layout: %w", err)

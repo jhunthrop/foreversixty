@@ -450,7 +450,7 @@ func raidBuildDigits(repoRoot, active, spec string) ([3]string, error) {
 	if err != nil {
 		return [3]string{}, fmt.Errorf("raid-builds.json %s: %w", spec, err)
 	}
-	if err := leveling.RequireGuideBuildMatchesActive(stamp, active); err != nil {
+	if err := leveling.RequireBuildMatchesActive(stamp, active); err != nil {
 		return [3]string{}, err
 	}
 	return digits, nil
@@ -469,7 +469,7 @@ func raidCharacter(repoRoot, active string, spec specs.Spec) (api.CharacterSpec,
 	if err != nil {
 		return api.CharacterSpec{}, err
 	}
-	positional := leveling.LadderTalentString(trees, leveling.GuideTalentTargets(trees, digits), spec.TreeIndex, level, leveling.ForSpec(spec.Spec))
+	positional := leveling.LadderTalentString(trees, leveling.TalentTargets(trees, digits), spec.TreeIndex, level)
 	engineDir, err := enginetalents.SourceDir(filepath.Join(repoRoot, "sim"))
 	if err != nil {
 		return api.CharacterSpec{}, err
@@ -513,11 +513,15 @@ type bisBand struct {
 // leveling build spent to bandLevel(band), in the compiled engine's
 // layout, wearing the bare band's alliance BiS set and race.
 func bandCharacter(repoRoot, active string, spec specs.Spec, band int) (api.CharacterSpec, error) {
-	stamp, digits, err := leveling.GuideBuildTalents(repoRoot, spec.ClassSlug, spec.SpecSlug)
+	code, err := raidbuilds.DefaultBuild(repoRoot, spec.Spec)
 	if err != nil {
 		return api.CharacterSpec{}, err
 	}
-	if err := leveling.RequireGuideBuildMatchesActive(stamp, active); err != nil {
+	stamp, digits, err := leveling.ParseBuildCode(code)
+	if err != nil {
+		return api.CharacterSpec{}, err
+	}
+	if err := leveling.RequireBuildMatchesActive(stamp, active); err != nil {
 		return api.CharacterSpec{}, err
 	}
 	trees, err := leveling.LoadTalentTrees(repoRoot, active, spec.ClassSlug)
@@ -525,7 +529,7 @@ func bandCharacter(repoRoot, active string, spec specs.Spec, band int) (api.Char
 		return api.CharacterSpec{}, err
 	}
 	lvl := bandLevel(band)
-	positional := leveling.LadderTalentString(trees, leveling.GuideTalentTargets(trees, digits), spec.TreeIndex, lvl, leveling.ForSpec(spec.Spec))
+	positional := leveling.LadderTalentString(trees, leveling.TalentTargets(trees, digits), spec.TreeIndex, lvl)
 	engineDir, err := enginetalents.SourceDir(filepath.Join(repoRoot, "sim"))
 	if err != nil {
 		return api.CharacterSpec{}, err

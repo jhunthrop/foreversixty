@@ -55,7 +55,7 @@ const dpsRegressionTolerance = 0.01
 // loadTalentTrees/guideBuildTalents/guideTalentTargets/
 // ladderTalentString now live there as leveling.TalentNode/
 // leveling.TalentTree/leveling.TalentsFile/leveling.LoadTalentTrees/
-// leveling.GuideBuildTalents/leveling.GuideTalentTargets/
+// leveling.TalentTargets/
 // leveling.LadderTalentString, with identical behaviour; only the call
 // sites below were renamed to match.
 // ---------------------------------------------------------------------

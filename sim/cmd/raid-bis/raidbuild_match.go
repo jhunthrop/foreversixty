@@ -77,7 +77,7 @@ func raidBuildExpectationFor(repoRoot, buildDir, activeBuild string, info specIn
 // talentsFor is the site-layout talent string the ranker publishes for a
 // band: the same LadderTalentString call bandTalentStrings makes.
 func (g raidBuildExpectation) talentsFor(band int) string {
-	return leveling.LadderTalentString(g.trees, g.targets, g.spec.TreeIndex, band, leveling.ForSpec(g.spec.Spec))
+	return leveling.LadderTalentString(g.trees, g.targets, g.spec.TreeIndex, band)
 }
 
 // raidBuildDivergences lists every band whose race or talents differ from

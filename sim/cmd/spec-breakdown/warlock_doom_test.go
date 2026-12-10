@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/sim/internal/inproc"
-	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
 
 // Sim-accuracy round 15 kept Bane of Doom for Affliction and held Amplify
@@ -16,7 +15,7 @@ import (
 // warlock.md). Amplify Curse now goes on the next Agony whenever it is ready
 // and is spent at once.
 func TestAfflictionRaidRotationRunsAgonyAllFightWithoutDoom(t *testing.T) {
-	_, trees, err := leveling.GuideRaidBuildTalents("../../..", "warlock", "affliction")
+	_, trees, err := raidBuildDigits("warlock-affliction")
 	if err != nil {
 		t.Fatal(err)
 	}

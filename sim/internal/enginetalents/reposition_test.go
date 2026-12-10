@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/sim/leveling"
+	"github.com/jhunthrop/foreversixty/sim/raidbuilds"
 	"github.com/wowsims/classic/sim/core"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
@@ -103,14 +104,18 @@ func TestRepositionPutsRankedTalentsOnTheEnginesOwnIndex(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			guideBuild, digits, err := leveling.GuideBuildTalents(repoRoot, tc.class, tc.specSlug)
+			code, err := raidbuilds.DefaultBuild(repoRoot, tc.class+"-"+tc.specSlug)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := leveling.RequireGuideBuildMatchesActive(guideBuild, build); err != nil {
+			raidBuild, digits, err := leveling.ParseBuildCode(code)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := leveling.RequireBuildMatchesActive(raidBuild, build); err != nil {
 				t.Fatalf("fixture drifted - %v", err)
 			}
-			targets := leveling.GuideTalentTargets(trees, digits)
+			targets := leveling.TalentTargets(trees, digits)
 			site := leveling.LadderTalentString(trees, targets, tc.treeIndex, 60)
 
 			engineString, err := layout.Reposition(trees, site)
@@ -124,7 +129,7 @@ func TestRepositionPutsRankedTalentsOnTheEnginesOwnIndex(t *testing.T) {
 			for id, field := range tc.wantField {
 				want := targets[id]
 				if got := engineFieldRank(cl.msg.ProtoReflect(), field); got != want {
-					t.Errorf("talent %d: engine field %q = %d, want %d (the guide's own target)", id, field, got, want)
+					t.Errorf("talent %d: engine field %q = %d, want %d (the raid build's own target)", id, field, got, want)
 				}
 			}
 		})
@@ -164,14 +169,18 @@ func TestSiteAndEngineLayoutsAgreeAfterTheLiveTreeRegeneration(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			guideBuild, digits, err := leveling.GuideBuildTalents(repoRoot, tc.class, tc.specSlug)
+			code, err := raidbuilds.DefaultBuild(repoRoot, tc.class+"-"+tc.specSlug)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := leveling.RequireGuideBuildMatchesActive(guideBuild, build); err != nil {
+			raidBuild, digits, err := leveling.ParseBuildCode(code)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := leveling.RequireBuildMatchesActive(raidBuild, build); err != nil {
 				t.Fatalf("fixture drifted - %v", err)
 			}
-			targets := leveling.GuideTalentTargets(trees, digits)
+			targets := leveling.TalentTargets(trees, digits)
 			site := leveling.LadderTalentString(trees, targets, tc.treeIndex, 60)
 
 			engineString, err := layout.Reposition(trees, site)

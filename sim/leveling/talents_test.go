@@ -16,26 +16,26 @@ import (
 // package carries its own direct coverage rather than relying solely
 // on that integration path.
 
-func TestGuideTalentTargetsMapsByStableID(t *testing.T) {
+func TestTalentTargetsMapsByStableID(t *testing.T) {
 	guideTrees := []TalentTree{
 		{Position: 0, Talents: []TalentNode{{ID: 101, Tier: 0, Column: 0, MaxRank: 5}, {ID: 102, Tier: 1, Column: 0, MaxRank: 5}}},
 		{Position: 1, Talents: []TalentNode{{ID: 201, Tier: 0, Column: 0, MaxRank: 1}}},
 	}
-	got := GuideTalentTargets(guideTrees, [3]string{"32", "1"})
+	got := TalentTargets(guideTrees, [3]string{"32", "1"})
 	want := map[int]int{101: 3, 102: 2, 201: 1}
 	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("GuideTalentTargets = %v, want %v", got, want)
+		t.Fatalf("TalentTargets = %v, want %v", got, want)
 	}
 }
 
-func TestGuideTalentTargetsShortDigitsLeaveZero(t *testing.T) {
+func TestTalentTargetsShortDigitsLeaveZero(t *testing.T) {
 	guideTrees := []TalentTree{
 		{Position: 0, Talents: []TalentNode{{ID: 1, MaxRank: 5}, {ID: 2, MaxRank: 5}}},
 	}
-	got := GuideTalentTargets(guideTrees, [3]string{"4"})
+	got := TalentTargets(guideTrees, [3]string{"4"})
 	want := map[int]int{1: 4, 2: 0}
 	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("GuideTalentTargets = %v, want %v", got, want)
+		t.Fatalf("TalentTargets = %v, want %v", got, want)
 	}
 }
 
@@ -81,12 +81,6 @@ func TestLadderTalentStringCapsAtMaxRank(t *testing.T) {
 func TestLoadTalentTreesMissingFile(t *testing.T) {
 	if _, err := LoadTalentTrees(t.TempDir(), "no-such-build", "hunter"); err == nil {
 		t.Fatal("LoadTalentTrees with a missing build directory: want an error, got nil")
-	}
-}
-
-func TestGuideBuildTalentsMissingGuide(t *testing.T) {
-	if _, _, err := GuideBuildTalents(t.TempDir(), "hunter", "marksmanship"); err == nil {
-		t.Fatal("GuideBuildTalents with a missing guide: want an error, got nil")
 	}
 }
 

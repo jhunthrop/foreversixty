@@ -9,9 +9,9 @@ import (
 
 // Round 24 hunter: -level N inside a band kept the band entry's talents, so a
 // rank row judged at band+3 ran without the points the player has by then
-// (Survival at 33 had no Resourcefulness). -level now wears the guide's
-// published leveling order at N (the ladder string the site and addon
-// compute); -band-talents keeps the entry's.
+// (Survival at 33 had no Resourcefulness). -level now wears the raid
+// build climbed to N (raidLevelTalents);
+// -band-talents keeps the entry's.
 func TestLevelWearsTheLadderTalentsOfThatLevel(t *testing.T) {
 	const spec = "hunter-survival"
 	o := realOptions(spec)
@@ -20,7 +20,7 @@ func TestLevelWearsTheLadderTalentsOfThatLevel(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want, err := leveling.GuideLevelTalents(o.repoRoot, build, specs.ByKey[spec], 33, false)
+	want, err := raidLevelTalents(o.repoRoot, build, specs.ByKey[spec], 33)
 	if err != nil {
 		t.Fatal(err)
 	}

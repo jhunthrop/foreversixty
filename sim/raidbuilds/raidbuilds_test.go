@@ -1,13 +1,10 @@
 package raidbuilds
 
 import (
-	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
-
-	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
 
 const repoRoot = "../.."
@@ -86,41 +83,5 @@ func TestRacesAreTheRecommendedPair(t *testing.T) {
 	}
 	if len(races) != 2 {
 		t.Fatalf("Races(hunter-survival) = %v, want two", races)
-	}
-}
-
-// TestDefaultBuildMatchesGuideRaidBuild pins the move: until the guides go
-// (raid-first Task S2 deletes this test with GuideRaidBuildTalents), every
-// spec's default raid build equals the guide's raidBuild, or its build where
-// the guide has none.
-func TestDefaultBuildMatchesGuideRaidBuild(t *testing.T) {
-	var specs []struct {
-		Spec      string `json:"spec"`
-		ClassSlug string `json:"class_slug"`
-		SpecSlug  string `json:"spec_slug"`
-	}
-	b, err := os.ReadFile(filepath.Join(repoRoot, "data", "curated", "specs.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := json.Unmarshal(b, &specs); err != nil {
-		t.Fatal(err)
-	}
-	for _, s := range specs {
-		got, err := DefaultBuild(repoRoot, s.Spec)
-		if err != nil {
-			t.Fatal(err)
-		}
-		gotBuild, gotTrees, err := leveling.ParseBuildCode(got)
-		if err != nil {
-			t.Fatalf("%s: %v", s.Spec, err)
-		}
-		wantBuild, wantTrees, err := leveling.GuideRaidBuildTalents(repoRoot, s.ClassSlug, s.SpecSlug)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if gotBuild != wantBuild || gotTrees != wantTrees {
-			t.Errorf("%s: raid-builds.json %s %v, guide %s %v", s.Spec, gotBuild, gotTrees, wantBuild, wantTrees)
-		}
 	}
 }

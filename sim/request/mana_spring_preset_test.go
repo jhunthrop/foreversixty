@@ -4,7 +4,6 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/jhunthrop/foreversixty/sim/leveling"
 	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
@@ -15,10 +14,7 @@ import (
 // 5/5, so the raid's Mana Spring is the improved one (round 11, auras lane).
 func TestRaidManaSpringIsTheRestorationShamansImprovedTotem(t *testing.T) {
 	const restorativeTotemsIndex = 10 // Restoration tree, tier 3 column 1
-	_, trees, err := leveling.GuideRaidBuildTalents(repoRoot, "shaman", "restoration")
-	if err != nil {
-		t.Fatal(err)
-	}
+	_, trees := raidBuildTalents(t, "shaman-restoration")
 	if got := trees[2][restorativeTotemsIndex]; got != '5' {
 		t.Fatalf("the Restoration raid build takes Restorative Totems %c/5; this test assumes 5/5", got)
 	}

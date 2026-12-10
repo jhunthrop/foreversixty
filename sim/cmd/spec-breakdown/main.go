@@ -28,6 +28,7 @@ import (
 	"github.com/jhunthrop/foreversixty/sim/enginever"
 	"github.com/jhunthrop/foreversixty/sim/internal/inproc"
 	"github.com/jhunthrop/foreversixty/sim/leveling"
+	"github.com/jhunthrop/foreversixty/sim/raidbuilds"
 	"github.com/jhunthrop/foreversixty/sim/request"
 	"github.com/jhunthrop/foreversixty/sim/specs"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -87,7 +88,7 @@ func main() {
 	flag.StringVar(&o.consumes, "consumes", "", "comma list replacing the kit and preset consumables")
 	flag.StringVar(&o.buffs, "buffs", "", "comma list added to the request's buffs")
 	flag.StringVar(&o.talents, "talents", "", "talent string replacing the published one")
-	flag.BoolVar(&o.bandTalents, "band-talents", false, "with -level, keep the band entry's talents instead of the ones the guide's leveling order gives at that level")
+	flag.BoolVar(&o.bandTalents, "band-talents", false, "with -level, keep the band entry's talents instead of the raid build climbed to that level")
 	flag.StringVar(&o.rank, "rank", "", "comma list of authoredSpellID=rank pairs forced on every reference to that spell (casts and conditions, every line), on -rotation or the spec's own curated rotation; the way to judge a rank row")
 	flag.StringVar(&o.rotation, "rotation", "", "JSON file whose \"rotation\" object (the curated file's shape) replaces the spec's own priority list")
 	flag.StringVar(&o.gear, "gear", "", "comma list of slot:item_id pairs replacing the published entry's items, e.g. off_hand:20688")
@@ -369,10 +370,9 @@ func (o options) characterLevel() (int, error) {
 }
 
 // characterTalents is -talents, else with -level (and not -band-talents) the
-// talents the guide's published order gives at that level (the ladder string
-// the site and the addon show for it, leveling.GuideLevelTalents; the raid
-// build under the raid preset), else the entry's. Round 24 hunter: rank rows
-// judged at band+N used to run without the points a player has by then.
+// spec's raid build climbed to that level (raidLevelTalents), else the
+// entry's. Round 24 hunter: rank rows judged at band+N used to run without
+// the points a player has by then.
 func (o options) characterTalents(entry bisEntry, level int) (string, error) {
 	if o.talents != "" {
 		return o.talents, nil
@@ -384,7 +384,32 @@ func (o options) characterTalents(entry bisEntry, level int) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return leveling.GuideLevelTalents(o.repoRoot, build, specs.ByKey[o.spec], level, o.preset == request.RaidPreset)
+	return raidLevelTalents(o.repoRoot, build, specs.ByKey[o.spec], level)
+}
+
+// raidLevelTalents is the talent string spec's raid build
+// (raidbuilds.DefaultBuild) holds at level: read by stable talent id and
+// climbed to level (leveling.LadderTalentString), in activeBuild's own
+// (tier, column) layout, the one a published BiS entry's talents use.
+func raidLevelTalents(repoRoot, activeBuild string, spec specs.Spec, level int) (string, error) {
+	code, err := raidbuilds.DefaultBuild(repoRoot, spec.Spec)
+	if err != nil {
+		return "", err
+	}
+	codeBuild, digits, err := leveling.ParseBuildCode(code)
+	if err != nil {
+		return "", fmt.Errorf("%s raid build: %w", spec.Spec, err)
+	}
+	buildTrees, err := leveling.LoadTalentTrees(repoRoot, codeBuild, spec.ClassSlug)
+	if err != nil {
+		return "", fmt.Errorf("%s raid build talent trees: %w", spec.Spec, err)
+	}
+	activeTrees, err := leveling.LoadTalentTrees(repoRoot, activeBuild, spec.ClassSlug)
+	if err != nil {
+		return "", fmt.Errorf("%s active talent trees: %w", spec.Spec, err)
+	}
+	targets := leveling.TalentTargets(buildTrees, digits)
+	return leveling.LadderTalentString(activeTrees, targets, spec.TreeIndex, level), nil
 }
 
 // levelGear is gear as a level below the band holds it (request.LevelGear.Fit):

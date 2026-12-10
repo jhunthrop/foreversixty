@@ -60,10 +60,10 @@ func TestBandTalentStringsRoutesPaladinAndShamanThroughTheEngineLayout(t *testin
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := leveling.RequireGuideBuildMatchesActive(raidBuild, build); err != nil {
+			if err := leveling.RequireBuildMatchesActive(raidBuild, build); err != nil {
 				t.Fatalf("fixture drifted - %v", err)
 			}
-			targets := leveling.GuideTalentTargets(trees, digits)
+			targets := leveling.TalentTargets(trees, digits)
 
 			site, engine, err := bandTalentStrings(trees, targets, tc.treeIndex, 60, layout)
 			if err != nil {

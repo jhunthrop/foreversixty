@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/sim/internal/inproc"
-	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
 
 // wrackRowSuffix ends the breakdown's row for Wrack, named "Wrack (1316697)"
@@ -19,7 +18,7 @@ const wrackRowSuffix = "(1316697)"
 // The rotation never cast it, so every band whose build takes Wrack carried a
 // dead capstone, and the raid build left it out.
 func TestAfflictionCastsWrackWhenItsBuildTakesIt(t *testing.T) {
-	_, trees, err := leveling.GuideRaidBuildTalents("../../..", "warlock", "affliction")
+	_, trees, err := raidBuildDigits("warlock-affliction")
 	if err != nil {
 		t.Fatal(err)
 	}
