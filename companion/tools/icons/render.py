@@ -2,27 +2,28 @@
 
     python3 companion/tools/icons/render.py
 
-Reads design/assets/logo/lx-seal-v4*.png (the painted seal v4, 2026-11-09) for the app icons, and the flat seal
-(owner 2026-11-10: design/assets/brand/seal-flat through tools/art/flat_seal.py) for the tray and the window's
-header, where the seal is 44 px or smaller and the painted one turns to mud. It writes only what something uses:
+The seal is the site's (web/src/lib/ui/seal.ts): the dark ledger's oxblood LX seal v5, handed over by
+tools/art/brand_seal.py, the one source the companion, the disk image and the addon share with the web. It writes
+only what something uses:
     internal/icon/assets/seal-tray-{off,on,warn,bad}.ico    Windows tray, embedded in the Windows binary (flat)
     internal/icon/assets/seal-tray-{off,on,warn,bad}.png    macOS menu bar and Linux tray, embedded there (flat)
-    internal/icon/assets/seal.ico     the Windows exe's icon resource (go-winres): window, taskbar, Explorer (painted)
-    internal/icon/assets/seal.icns    the macOS bundle's icon (tools/package-mac-companion.sh): Dock, Finder (painted)
+    internal/icon/assets/seal.ico     the Windows exe's icon resource (go-winres): window, taskbar, Explorer
+    internal/icon/assets/seal.icns    the macOS bundle's icon and the disk image's volume icon
+                                      (tools/package-mac-companion.sh): Dock, Finder, the mounted disk
 seal.ico and seal.icns are never embedded in the binary; each platform's go:embed (internal/icon) carries its
 own tray images alone.
 
 Every loose PNG is palette-quantized (pngquant at quality 90 to 100, dithered) and then losslessly recompressed
-(oxipng), keeping the smaller of that and the plain encode; at 16 to 64 px the 256-colour palette holds every
-colour the seal has. Needs pngquant and oxipng on PATH (brew install pngquant oxipng). The images inside an
-.ico or .icns stay 32-bit RGBA: Windows documents only that for PNG icon entries, and Finder drew palette PNGs
-in an .icns as noise. The .icns is packed by Apple's iconutil, so this runs on a Mac.
+(oxipng), keeping the smaller of that and the plain encode. Needs pngquant and oxipng on PATH (brew install
+pngquant oxipng) and cairosvg. The images inside an .ico or .icns stay 32-bit RGBA: Windows documents only that
+for PNG icon entries, and Finder drew palette PNGs in an .icns as noise. The .icns is packed by Apple's
+iconutil, so this runs on a Mac.
 
-The seal is never redrawn. Each tray size is the flat seal rendered at that size (the tiny bold seal at 24 px and
-below, the small seal with its swash above). For the painted seal, where the owner's set has a size (16, 24, 32, 40, 48, 64, 128, 256, 512, 1024)
-that file is used as it is; any other size is a Lanczos downscale of the 1768 px master. Windows and Linux
-show the seal full bleed, as every round icon there is. macOS sets an app icon on Apple's grid: the body
-spans 824 of 1024 px over a soft shadow, so the seal stands the size of its Dock neighbours.
+The tray is the flat seal at every size (the tray is 48 px and below, where the painted seal turns to mud). The
+Windows exe icon takes the seal the site shows at each size: flat at 24 px and below, painted above. Windows and
+Linux show the seal full bleed, as every round icon there is. macOS sets an app icon on Apple's grid: the owner's
+app tile (the painted seal on the chrome leather, design/assets/art/source/app-icon-v5-source.jpeg) cut to the
+rounded square at 824 of 1024 px over a soft shadow, so it stands the size of its Dock neighbours.
 
 The tone dots take the window's tone colours from companion/ui/tokens.css (generated from
 design/tokens/tokens.json; styles.css maps --tone-on, --tone-warn and --tone-bad to the same three), so
@@ -41,24 +42,16 @@ from PIL import Image, ImageDraw, ImageFilter
 COMPANION = Path(__file__).resolve().parents[2]
 REPO = COMPANION.parent
 sys.path.insert(0, str(REPO / 'tools/art'))
-from flat_seal import flat_seal  # noqa: E402  (the flat seal at 44 px and below: one source with the site)
-LOGO = REPO / 'design/assets/logo'
-SEAL_VERSION = 'v4'
-MASTER = LOGO / f'lx-seal-{SEAL_VERSION}.png'
+import brand_seal  # noqa: E402  (the site's seal: one source for the web, the companion and the addon)
 OUT = COMPANION / 'internal/icon/assets'
 TOKENS_CSS = COMPANION / 'ui/tokens.css'
 
 MAC_BODY = 824 / 1024  # Apple's macOS icon grid
 MAC_CORNER = 185.4 / 824  # the grid's corner radius, as a share of the tile
-MAC_GROUND = REPO / 'design/assets/art/app-icon-background.jpeg'
-MAC_GROUND_INNER = (0.09, 0.91)  # the painted blue inside the art's brass frame
-MAC_SEAL = 0.78  # the seal's share of the tile
 # Windows draws the exe's icon at 16 to 64 px a scale step (small and large icons, 100 to 200 %) and takes 256 for
 # Explorer's large views, scaling it down for 96 and 128.
 ICO_SIZES = (16, 20, 24, 32, 40, 48, 64, 256)
 TRAY_ICO_SIZES = (16, 20, 24, 32, 40, 48)  # Windows' tray at 100, 125, 150, 200, 250 and 300 %
-# The tray's 16 px entry (100 %) draws the LX with a heavier outline: the plain one goes soft at that size.
-HEAVY_LX_PX = 16
 TRAY_PNG_SIZE = 32  # macOS draws the menu-bar image at 16 pt (getlantern/systray): this is its 2x; Linux takes it too
 DOT_RADIUS = 0.12  # of the icon's side
 TONES = {'on': '--color-kill', 'warn': '--color-gold-hover', 'bad': '--color-wipe'}
@@ -68,8 +61,6 @@ RING = '--color-raised'  # the dot's ring, so it reads on a light taskbar and a 
 ICONSET_POINTS = (16, 32, 128, 256, 512)
 ICONSET_MAX_PX = 512
 
-_cache: dict[int, Image.Image] = {}
-
 
 def token(name: str) -> str:
     match = re.search(rf'^\s*{re.escape(name)}:\s*(#[0-9a-f]{{6}});', TOKENS_CSS.read_text(), re.M)
@@ -78,22 +69,10 @@ def token(name: str) -> str:
     return match.group(1)
 
 
-def seal(size: int) -> Image.Image:
-    """The seal at size px, full bleed: the owner's render at that size, else a downscale of the master."""
-    if size not in _cache:
-        own = LOGO / f'lx-seal-{SEAL_VERSION}-{size}.png'
-        im = Image.open(own if own.exists() else MASTER).convert('RGBA')
-        if im.size != (size, size):
-            im = im.resize((size, size), Image.LANCZOS)
-        _cache[size] = im
-    return _cache[size]
-
-
 def mac_seal(size: int) -> Image.Image:
-    """The Mac app icon: a full tile on Apple's grid, the owner's painted blue ground (design/assets/art/
-    app-icon-background.jpeg, inside its brass frame) cut to the rounded square at 824/1024 with Apple's corner,
-    the painted seal centred on it, and a soft shadow under the tile from 64 px up. A tile that fills the shape
-    is what macOS 26 shows as it is; the bare round seal it put on a white plate (owner, 2026-11-10)."""
+    """The Mac app icon: the owner's app tile cut to the rounded square at 824/1024 with Apple's corner, and a
+    soft shadow under it from 64 px up. A tile that fills the shape is what macOS 26 shows as it is; a bare round
+    seal it puts on a white plate (owner, 2026-11-10)."""
     body = round(size * MAC_BODY)
     inset = (size - body) // 2
     scale = 4  # the corner is drawn large and reduced, for a clean edge at every size
@@ -101,15 +80,8 @@ def mac_seal(size: int) -> Image.Image:
     ImageDraw.Draw(mask).rounded_rectangle(
         (0, 0, body * scale - 1, body * scale - 1), radius=round(body * scale * MAC_CORNER), fill=255)
     mask = mask.resize((body, body), Image.LANCZOS)
-    ground = Image.open(MAC_GROUND).convert('RGB')
-    gw, gh = ground.size
-    ground = ground.crop((round(gw * MAC_GROUND_INNER[0]), round(gh * MAC_GROUND_INNER[0]),
-                          round(gw * MAC_GROUND_INNER[1]), round(gh * MAC_GROUND_INNER[1])))
-    tile = ground.resize((body, body), Image.LANCZOS).convert('RGBA')
+    tile = brand_seal.app_tile().resize((body, body), Image.LANCZOS).convert('RGBA')
     tile.putalpha(mask)
-    seal_px = round(body * MAC_SEAL)
-    shape = Image.open(MASTER).convert('RGBA').resize((seal_px, seal_px), Image.LANCZOS)
-    tile.alpha_composite(shape, ((body - seal_px) // 2, (body - seal_px) // 2))
     canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     if size >= 64:
         alpha = Image.new('L', (size, size), 0)
@@ -120,13 +92,8 @@ def mac_seal(size: int) -> Image.Image:
     return canvas
 
 
-def tray_seal(size: int) -> Image.Image:
-    """The flat seal for the tray at size px, its LX heavier at 16 px."""
-    return flat_seal(size, heavy=size == HEAVY_LX_PX)
-
-
 def with_dot(size: int, colour: str, ring: str) -> Image.Image:
-    """The seal with a status dot at its lower right (companion premium spec, section 10.3), drawn at 4x."""
+    """The flat seal with a status dot at its lower right (companion premium spec, section 10.3), drawn at 4x."""
     scale = 4
     big = size * scale
     # A corner badge: about a quarter of the icon across with a ring of at least 3/4 px, its ring touching the
@@ -137,7 +104,7 @@ def with_dot(size: int, colour: str, ring: str) -> Image.Image:
     draw = ImageDraw.Draw(layer)
     draw.ellipse((c - r - edge, c - r - edge, c + r + edge, c + r + edge), fill=ring)
     draw.ellipse((c - r, c - r, c + r, c + r), fill=colour)
-    out = tray_seal(size)
+    out = brand_seal.flat(size)
     out.alpha_composite(layer.reduce(scale))  # a box average: no Lanczos ringing on the flat dot
     return out
 
@@ -163,11 +130,14 @@ def png_bytes(im: Image.Image) -> bytes:
 
 
 def rgba_png(im: Image.Image) -> bytes:
-    """A 32-bit RGBA PNG, never a palette one: what icon containers are documented to hold. oxipng recompresses it
-    losslessly with the colour type kept (--nc)."""
+    """A 32-bit RGBA PNG, never a palette one: what icon containers are documented to hold. Its colours are first
+    reduced to pngquant's palette (the painted leather and enamel would otherwise double the files past the size
+    budget in internal/icon's tests), then it is written back as RGBA and oxipng recompresses it losslessly with
+    the colour type kept (--nc)."""
+    reduced = Image.open(io.BytesIO(png_bytes(im))).convert('RGBA')
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / 'out.png'
-        im.convert('RGBA').save(out, 'PNG', optimize=True)
+        reduced.save(out, 'PNG', optimize=True)
         subprocess.run([*OXIPNG, '--nc', str(out)], check=True)
         return out.read_bytes()
 
@@ -205,11 +175,11 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob('seal-[0-9]*.png'):  # the per-size PNGs nothing reads any more
         old.unlink()
-    (OUT / 'seal.ico').write_bytes(ico([(s, seal(s)) for s in ICO_SIZES]))
+    (OUT / 'seal.ico').write_bytes(ico([(s, brand_seal.seal(s)) for s in ICO_SIZES]))
     (OUT / 'seal.icns').write_bytes(icns())
     ring = token(RING)
-    (OUT / 'seal-tray-off.ico').write_bytes(ico([(s, tray_seal(s)) for s in TRAY_ICO_SIZES]))
-    (OUT / 'seal-tray-off.png').write_bytes(png_bytes(tray_seal(TRAY_PNG_SIZE)))
+    (OUT / 'seal-tray-off.ico').write_bytes(ico([(s, brand_seal.flat(s)) for s in TRAY_ICO_SIZES]))
+    (OUT / 'seal-tray-off.png').write_bytes(png_bytes(brand_seal.flat(TRAY_PNG_SIZE)))
     for tone, name in TONES.items():
         colour = token(name)
         (OUT / f'seal-tray-{tone}.ico').write_bytes(ico([(s, with_dot(s, colour, ring)) for s in TRAY_ICO_SIZES]))

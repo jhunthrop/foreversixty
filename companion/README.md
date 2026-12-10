@@ -228,19 +228,20 @@ on the site.
 
 ## Icons
 
-The Forever Sixty seal v4 (`design/assets/logo/lx-seal-v4*.png`, the painted seal) is the app's icon: the window and
-taskbar, the Dock, Explorer (the Windows exe carries it as a
-resource, with the product and company fields). Windows and Linux show it full bleed; the macOS `.icns` sets it on
-Apple's icon grid (824 of 1024 px, over a soft shadow) so it stands the size of its Dock neighbours. The tray and the window's header, where the seal is 44 px or smaller,
-take the site's flat seal instead (owner 2026-11-10, `design/assets/brand/seal-flat` through `tools/art/flat_seal.py`):
-the tiny bold seal at 24 px and below, the small seal with its swash above. The tray is the flat
+The site's mark, the dark ledger's oxblood LX seal v5 (`web/src/lib/ui/seal.ts`, handed over by
+`tools/art/brand_seal.py`), is the app's icon: the window and taskbar, the Dock, Explorer and the mounted disk image
+(the Windows exe carries it as a resource, with the product and company fields). Windows and Linux show it full
+bleed, the flat seal at 24 px and below and the painted one above, as the site does; the macOS `.icns` is the owner's
+app tile (the painted seal on the chrome leather, `design/assets/art/source/app-icon-v5-source.jpeg`) on Apple's
+icon grid (824 of 1024 px, over a soft shadow) so it stands the size of its Dock neighbours. The tray takes the
+site's flat seal (`web/public/art/book/seal-flat.svg`, the favicon) at every size. The tray is the flat
 seal with a dot in the Status headline's tone (green, amber, red; the same tokens the window uses), drawn in colour
 on every platform, macOS included: a template image is drawn from its alpha alone and would erase both the seal's
 colours and the tone dot. The rendered files live in `internal/icon/assets/` and are committed; the window's own seal is
 the site's painted `art/book/seal.webp`, copied byte for byte into `ui/art/book/`. Each binary embeds only its own tray images (the four tray ICOs on Windows,
 the four 32 px tray PNGs on macOS and Linux); `seal.ico` reaches the Windows exe as its icon resource and
 `seal.icns` the macOS bundle, and neither is embedded. Every PNG is palette-quantized and recompressed, so the
-icons add about 90 KB to a Windows binary (tray ICOs and the resource) and 7 KB to a macOS or Linux one. To
+icons add about 110 KB to a Windows binary (tray ICOs and the resource) and 7 KB to a macOS or Linux one. To
 regenerate them after the seal changes:
 
 ```sh

@@ -77,8 +77,8 @@ def write_tiles(target: Path) -> None:
         save(tone(base, tile.token, 1.0, None), target / OUT / f"{tile.name}-plus.webp", tile.px)
 
 
-def cut_seal(source: str, dst: Path, px: int) -> None:
-    """The seal on white, cut to a clean anti-aliased circle (the ring's own outer edge)."""
+def seal_image(source: str, px: int) -> Image.Image:
+    """The seal on white, cut to a clean anti-aliased circle (the ring's own outer edge), at px."""
     img = Image.open(SOURCE / source).convert("RGB")
     grey = np.asarray(img.convert("L"))
     ys, xs = np.where(grey < 225)
@@ -91,8 +91,13 @@ def cut_seal(source: str, dst: Path, px: int) -> None:
     mask = ((xx - big / 2 + 0.5) ** 2 + (yy - big / 2 + 0.5) ** 2 <= (big / 2 - 4) ** 2).astype(np.uint8) * 255
     alpha = Image.fromarray(mask).resize((side, side), Image.LANCZOS)
     crop.putalpha(alpha)
+    return crop.resize((px, px), Image.LANCZOS)
+
+
+def cut_seal(source: str, dst: Path, px: int) -> None:
+    """seal_image written as a WEBP."""
     dst.parent.mkdir(parents=True, exist_ok=True)
-    crop.resize((px, px), Image.LANCZOS).save(dst, "WEBP", quality=92, method=6)
+    seal_image(source, px).save(dst, "WEBP", quality=92, method=6)
 
 
 # The glyph sheet's cells, left to right then down, and the frame slots that take each one.

@@ -32,7 +32,7 @@ COMPANION_ART = ('book/leather.webp', 'book/tear-v.svg', 'book/tear-h.svg', 'boo
 sys.path.insert(0, str(DIRECTIONS))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from art import ground_tile  # noqa: E402  (the mock pipeline's tile: one source for mocks, web and apps)
-from flat_seal import SMALL_SVG, TINY_SVG  # noqa: E402  (the flat seal the addon and companion still read)
+from flat_seal import SMALL_SVG, TINY_SVG  # noqa: E402  (the flat seal the addon icons still read)
 
 WEBP_QUALITY = 80
 # Each art file at the widths the site asks for (lib/ui/assets.ts: the phone width, then the desktop width).
@@ -45,7 +45,7 @@ ART = {
 # written by design/mocks/web/torn-nav/export_book.py. Here only what other surfaces still read until their Batch C
 # lanes: seal-400.png is the Discord webhook avatar and footer icon (api/internal/notify), the Go cards' seal (make
 # sheet-assets copies it into api/internal/brand/art) and the apps' bundled seal; the flat seal's SVGs under art/
-# are read by the addon icons (web/scripts/gen-addon-icons.mjs) and the companion.
+# are read by the addon icons (web/scripts/gen-addon-icons.mjs).
 SEAL_VERSION = 'v4'
 FAVICONS = {'seal-400.png': (f'logo/lx-seal-{SEAL_VERSION}-512.png', 400)}
 FLAT_SVGS = {'art/seal-flat-small.svg': SMALL_SVG, 'art/seal-flat-tiny-bold.svg': TINY_SVG}
