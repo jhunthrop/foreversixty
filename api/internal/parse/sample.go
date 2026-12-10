@@ -7,6 +7,7 @@ import (
 	"io"
 	"math/rand/v2"
 	"reflect"
+	"strings"
 	"sync"
 	"time"
 
@@ -179,7 +180,13 @@ func (d Deps) compareFight(ctx, readCtx context.Context, rep reports.Report, f r
 	if err != nil {
 		return err
 	}
-	if why := sameEvents(stored, found.Events); why != "" {
+	why, note := sameEvents(stored, found.Events, excusedColumns(rep.EngineVersion, engine.Version))
+	if note != "" {
+		d.logger().Info("parse", "op", "sample", "report", rep.ID, "fight", f.Index,
+			"stored_engine", rep.EngineVersion, "engine", engine.Version,
+			"result", "differs only where the engine changed; not flagged", "diff", note)
+	}
+	if why != "" {
 		return d.tampered(ctx, rep, f.Index, why)
 	}
 	return nil
@@ -221,17 +228,30 @@ func layoutOf(rep reports.Report) string {
 // at a chunk boundary rather than at the top of the file, so its line
 // numbers and byte offsets are its own. Everything that says what
 // happened is compared.
-func sameEvents(stored, reparsed []event.Event) string {
+//
+// It returns why the streams differ, naming the event, the column(s) and
+// both values, or "" when they agree. A difference confined to excused
+// columns (see excusedColumns) is not a mismatch: it comes back as note,
+// for the log, so a stored-vs-reparse gap an engine upgrade explains is
+// still visible without taking an honest report out of the rankings.
+func sameEvents(stored, reparsed []event.Event, excused map[string]bool) (why, note string) {
 	if len(stored) != len(reparsed) {
-		return fmt.Sprintf("%d events stored, the raw bytes give %d", len(stored), len(reparsed))
+		return fmt.Sprintf("%d events stored, the raw bytes give %d", len(stored), len(reparsed)), ""
 	}
 	for i := range stored {
-		a, b := comparableRow(stored[i]), comparableRow(reparsed[i])
-		if !reflect.DeepEqual(a, b) {
-			return fmt.Sprintf("event %d differs: stored %s, the raw bytes give %s", i, a.Event, b.Event)
+		diffs := diffRows(comparableRow(stored[i]), comparableRow(reparsed[i]))
+		if len(diffs) == 0 {
+			continue
+		}
+		msg := fmt.Sprintf("event %d (%s) differs: %s", i, stored[i].Name, describe(diffs))
+		if !allExcused(diffs, excused) {
+			return msg, ""
+		}
+		if note == "" {
+			note = msg
 		}
 	}
-	return ""
+	return "", note
 }
 
 // comparableRow is an event as stored, with the line number and byte
@@ -240,6 +260,129 @@ func comparableRow(e event.Event) logparquet.Row {
 	r := logparquet.RowOf(e)
 	r.Line, r.Offset = 0, 0
 	return r
+}
+
+// fieldDiff is one column two rows disagree on, with both values.
+type fieldDiff struct {
+	column           string
+	stored, reparsed any
+}
+
+// diffRows lists the columns where a and b disagree, by their Parquet
+// column names, in schema order.
+func diffRows(a, b logparquet.Row) []fieldDiff {
+	va, vb := reflect.ValueOf(a), reflect.ValueOf(b)
+	var out []fieldDiff
+	for i := range va.NumField() {
+		if reflect.DeepEqual(va.Field(i).Interface(), vb.Field(i).Interface()) {
+			continue
+		}
+		out = append(out, fieldDiff{
+			column:   columnName(va.Type().Field(i)),
+			stored:   valueOf(va.Field(i)),
+			reparsed: valueOf(vb.Field(i)),
+		})
+	}
+	return out
+}
+
+// columnName is a Row field's Parquet column name, from its tag.
+func columnName(f reflect.StructField) string {
+	name, _, _ := strings.Cut(f.Tag.Get("parquet"), ",")
+	if name == "" {
+		return f.Name
+	}
+	return name
+}
+
+// valueOf prints an optional column's value rather than its pointer.
+func valueOf(v reflect.Value) any {
+	if v.Kind() != reflect.Pointer {
+		return v.Interface()
+	}
+	if v.IsNil() {
+		return "null"
+	}
+	return v.Elem().Interface()
+}
+
+// describe renders the differing columns with both values.
+func describe(diffs []fieldDiff) string {
+	parts := make([]string, len(diffs))
+	for i, d := range diffs {
+		parts[i] = fmt.Sprintf("%s stored %q, the raw bytes give %q",
+			d.column, fmt.Sprint(d.stored), fmt.Sprint(d.reparsed))
+	}
+	return strings.Join(parts, "; ")
+}
+
+func allExcused(diffs []fieldDiff, excused map[string]bool) bool {
+	for _, d := range diffs {
+		if !excused[d.column] {
+			return false
+		}
+	}
+	return true
+}
+
+// engineChange is one engine version and the Parquet columns whose
+// derivation it changed: a column the decoder now fills differently for
+// the same raw line.
+type engineChange struct {
+	version string
+	columns []string
+}
+
+// engineChanges lists every engine version a stored report can carry,
+// oldest first, ending at engine.Version (a test holds it there).
+//
+// The stored events come from the companion's engine, recorded on the
+// report as engine_version; the re-parse runs the server's. When the two
+// differ, a column that some version after the stored one changed can
+// honestly disagree, so a difference confined to those columns is logged
+// and not flagged. That is the whole rule, and it is deliberately narrow:
+//   - engine_version is the companion's own claim, so it can only ever
+//     excuse the columns listed here, never an event count or any other
+//     column;
+//   - a version missing from this list, or one at or after the server's,
+//     excuses nothing, and the comparison stays exact;
+//   - when an engine bump changes how a column is decoded, list that
+//     column on the bump's entry, or every report from an older companion
+//     fails the sample.
+//
+// 0.6.1 (fight end), 0.6.2 (spec) and 0.6.3 (boss health on a wipe)
+// changed fights and summaries, not event rows, so they excuse nothing.
+var engineChanges = []engineChange{
+	{version: "0.6.0"},
+	{version: "0.6.1"},
+	{version: "0.6.2"},
+	{version: "0.6.3"},
+}
+
+// excusedColumns is the set of columns the versions after stored, up to
+// and including current, changed. It is empty when the versions match or
+// either is not in engineChanges.
+func excusedColumns(stored, current string) map[string]bool {
+	from, to := versionIndex(stored), versionIndex(current)
+	if from < 0 || to < 0 || from >= to {
+		return nil
+	}
+	out := map[string]bool{}
+	for _, c := range engineChanges[from+1 : to+1] {
+		for _, col := range c.columns {
+			out[col] = true
+		}
+	}
+	return out
+}
+
+func versionIndex(v string) int {
+	for i, c := range engineChanges {
+		if c.version == v {
+			return i
+		}
+	}
+	return -1
 }
 
 // tampered flags a report and withdraws its ranking rows.

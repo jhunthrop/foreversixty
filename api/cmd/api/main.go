@@ -129,6 +129,12 @@ func main() {
 				os.Exit(1)
 			}
 			return
+		case "rerank-report":
+			if err := runRerankReport(context.Background(), log, os.Args[2:]); err != nil {
+				log.Error("rerank-report", "err", err)
+				os.Exit(1)
+			}
+			return
 		case "raid-posts":
 			if err := runRaidPosts(context.Background(), log); err != nil {
 				log.Error("raid-posts", "err", err)
