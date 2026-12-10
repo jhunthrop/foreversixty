@@ -1079,6 +1079,36 @@ class AddonDefaultBuild(BaseModel):
     order: list[tuple[int, int, int]]
 
 
+class AddonHandRef(BaseModel):
+    """One reference weapon of a band's hands: its own DPS and its stats in the
+    addon's stat names, so the addon scores it as it scores any weapon."""
+
+    weapon_dps: float
+    stats: dict[str, float] = {}
+
+
+class AddonHandRefs(BaseModel):
+    """The two-hander and the pair a band's hands were measured with."""
+
+    two_hand: AddonHandRef
+    main_hand: AddonHandRef
+    off_hand: AddonHandRef
+
+
+class AddonHands(BaseModel):
+    """A band's two hand types measured apart (sim/cmd/dps-per-point/hands.go):
+    DPS per +1 weapon DPS of a two-hander, of a pair's main hand and of its
+    off hand, each on a character holding that hand type, and the gap, the
+    two-hand character's DPS minus the pair's. Only a melee attack-power spec
+    whose class picks both hand types carries them."""
+
+    two_hand: float
+    main_hand: float
+    off_hand: float
+    gap: float
+    refs: AddonHandRefs
+
+
 class AddonDpsPerPointBand(BaseModel):
     """One leveling band's figures (task L1.5): sim/cmd/dps-per-point's
     derivatives on that band's own character -- the bare band's BiS set,
@@ -1092,6 +1122,8 @@ class AddonDpsPerPointBand(BaseModel):
     #: per second is worth (the main hand; the ranged weapon for a
     #: ranged-attack-power spec); 0 for a spec that does not swing it.
     weapon_dps: float
+    #: The band's hands, or None (most specs).
+    hands: AddonHands | None = None
 
 
 class AddonDpsPerPoint(BaseModel):

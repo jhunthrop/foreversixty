@@ -38,6 +38,9 @@ from pipeline.models import (
     AddonDefaultBuild,
     AddonDpsPerPoint,
     AddonDpsPerPointBand,
+    AddonHandRef,
+    AddonHandRefs,
+    AddonHands,
     AddonTab,
     AddonTalent,
 )
@@ -120,6 +123,28 @@ def _spec_icons(root: Path, build: str, curated_dir: Path) -> dict[str, str]:
     return spec_icons(specs, root / build) if specs else {}
 
 
+def _hands(row: dict | None) -> AddonHands | None:
+    """A band's `hands` (sim/cmd/dps-per-point/hands.go) as the addon reads
+    them: the three terms, the gap and the reference weapons; the standard
+    errors stay in the JSON."""
+    if not row:
+        return None
+    refs = row["references"]
+
+    def ref(key: str) -> AddonHandRef:
+        return AddonHandRef(weapon_dps=refs[key]["weapon_dps"], stats=refs[key].get("stats") or {})
+
+    return AddonHands(
+        two_hand=row["two_hand_weapon_dps"],
+        main_hand=row["main_hand_weapon_dps"],
+        off_hand=row["off_hand_weapon_dps"],
+        gap=row["gap"],
+        refs=AddonHandRefs(
+            two_hand=ref("two_hand"), main_hand=ref("main_hand"), off_hand=ref("off_hand")
+        ),
+    )
+
+
 def _dps_per_point(root: Path, build: str) -> dict[str, AddonDpsPerPoint]:
     """data/builds/<build>/dps-per-point.json, which sim/cmd/dps-per-point
     writes: each spec's DPS (HPS for a healer) per point of its reference
@@ -137,7 +162,10 @@ def _dps_per_point(root: Path, build: str) -> dict[str, AddonDpsPerPoint]:
             weapon_dps=entry.get("weapon_dps", 0.0),
             bands={
                 int(band): AddonDpsPerPointBand(
-                    reference=entry["reference"], dps=row["dps"], weapon_dps=row["weapon_dps"]
+                    reference=entry["reference"],
+                    dps=row["dps"],
+                    weapon_dps=row["weapon_dps"],
+                    hands=_hands(row.get("hands")),
                 )
                 for band, row in (entry.get("bands") or {}).items()
             },

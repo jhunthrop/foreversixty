@@ -90,6 +90,10 @@ func (f fakeMeasurer) Measure(spec specs.Spec, _ api.SimRequest) (measurement, e
 	return measurement{PerPoint: v[0], StdErr: v[1], Weapon: v[2], WeaponErr: v[3]}, nil
 }
 
+func (f fakeMeasurer) Plain(specs.Spec, api.SimRequest) (api.Estimate, error) {
+	return api.Estimate{}, errors.New("no plain runs here")
+}
+
 func fakeCharacter(spec specs.Spec) (api.CharacterSpec, error) {
 	return api.CharacterSpec{Name: "x", Race: "human", Class: spec.ClassSlug, Level: 60}, nil
 }
@@ -188,7 +192,7 @@ func TestMeasureBandsKeepsBothTermsAndZeroesAWeaponTermInsideItsError(t *testing
 		levels = append(levels, bandLevel(band))
 		return api.CharacterSpec{Name: "x", Race: "human", Class: spec.ClassSlug, Level: bandLevel(band)}, nil
 	}
-	got, skipped := measureBands(picked, []int{20, 60}, characterFor, m, 100, 7)
+	got, skipped := measureBands(picked, []int{20, 60}, characterFor, nil, m, 100, 7)
 	want := map[string]map[string]bandEntry{
 		"warrior-arms": {
 			"20": {Level: 25, DPS: 0.05, DPSError: 0.001, WeaponDPS: 0.7, WeaponError: 0.02},
@@ -293,7 +297,7 @@ func TestTheCatKeepsItsMeasuredWeaponTerm(t *testing.T) {
 	characterFor := func(spec specs.Spec, band int) (api.CharacterSpec, error) {
 		return api.CharacterSpec{Name: "x", Race: "night-elf", Class: spec.ClassSlug, Level: bandLevel(band)}, nil
 	}
-	bands, _ := measureBands(picked, []int{20, 60}, characterFor, m, 100, 7)
+	bands, _ := measureBands(picked, []int{20, 60}, characterFor, nil, m, 100, 7)
 	for band, figures := range bands["druid-feral"] {
 		if figures.WeaponDPS != 1.1 {
 			t.Fatalf("band %s = %+v, want the measured 1.1 per weapon DPS", band, figures)

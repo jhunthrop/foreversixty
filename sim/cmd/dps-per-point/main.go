@@ -128,14 +128,19 @@ type bandEntry struct {
 	DPSError    float64 `json:"dps_error"`
 	WeaponDPS   float64 `json:"weapon_dps"`
 	WeaponError float64 `json:"weapon_dps_error"`
+	// Hands is the band's two hand types measured apart (hands.go), for a melee attack-power
+	// spec whose class picks both; nil otherwise.
+	Hands *handsEntry `json:"hands,omitempty"`
 }
 
-// measurement is one sweep's two figures: the reference stat's raw
+// measurement is one sweep's figures: the reference stat's raw
 // per-point derivative and the swung weapon's per-weapon-DPS derivative,
-// each with its standard error.
+// each with its standard error, and the off hand's when the character
+// holds one (hands.go).
 type measurement struct {
-	PerPoint, StdErr  float64
-	Weapon, WeaponErr float64
+	PerPoint, StdErr    float64
+	Weapon, WeaponErr   float64
+	OffHand, OffHandErr float64
 }
 
 // bandLevel is the level band is measured at: the middle of the levels
@@ -213,7 +218,10 @@ func run(args []string) error {
 	bandCharacterFor := func(spec specs.Spec, band int) (api.CharacterSpec, error) {
 		return bandCharacter(*repoRoot, active, spec, band)
 	}
-	byBand, bandSkipped := measureBands(picked, bands, bandCharacterFor, m, *iterations, *seed)
+	refsFor := func(spec specs.Spec, band int) (handRefs, bool, error) {
+		return handRefsFor(filepath.Join(*repoRoot, "data", "builds", active), spec, band)
+	}
+	byBand, bandSkipped := measureBands(picked, bands, bandCharacterFor, refsFor, m, *iterations, *seed)
 	for spec, e := range got {
 		e.Bands = byBand[spec]
 		got[spec] = e
@@ -251,10 +259,12 @@ func measured(spec specs.Spec) bool { return spec.Role != tankRole }
 // its figure is healing per second.
 func healing(spec specs.Spec) bool { return spec.ReferenceStat == healingReference }
 
-// measurer is the engine: the reference stat's and the swung weapon's raw
-// derivatives, with their standard errors, for one weights request.
+// measurer is the engine: the reference stat's and the swung weapons' raw
+// derivatives, with their standard errors, for one weights request, and a
+// plain run's DPS for one request that weighs nothing.
 type measurer interface {
 	Measure(spec specs.Spec, req api.SimRequest) (measurement, error)
+	Plain(spec specs.Spec, req api.SimRequest) (api.Estimate, error)
 }
 
 type characterFunc func(specs.Spec) (api.CharacterSpec, error)
@@ -301,13 +311,17 @@ func measureAll(picked []specs.Spec, characterFor characterFunc, presetFor prese
 
 type bandCharacterFunc func(spec specs.Spec, band int) (api.CharacterSpec, error)
 
+// handRefsFunc is handRefsFor over the active build.
+type handRefsFunc func(spec specs.Spec, band int) (handRefs, bool, error)
+
 // measureBands measures every picked spec at every band on that band's
 // own character (no preset), returning spec -> band -> figures and one
 // line per spec or band left out. A band whose reference figure is not
 // positive beyond its error is left out; a weapon term inside its error
 // is kept as 0 (trustedWeapon), with its error, since a caster's zero is
-// a finding.
-func measureBands(picked []specs.Spec, bands []int, characterFor bandCharacterFunc, m measurer, iterations int, seed int64) (map[string]map[string]bandEntry, []string) {
+// a finding. With refsFor, a melee attack-power spec's band also carries
+// its hands (measureHands) wherever its class picks both hand types.
+func measureBands(picked []specs.Spec, bands []int, characterFor bandCharacterFunc, refsFor handRefsFunc, m measurer, iterations int, seed int64) (map[string]map[string]bandEntry, []string) {
 	out := map[string]map[string]bandEntry{}
 	var skipped []string
 	for _, spec := range picked {
@@ -334,16 +348,42 @@ func measureBands(picked []specs.Spec, bands []int, characterFor bandCharacterFu
 			if out[spec.Spec] == nil {
 				out[spec.Spec] = map[string]bandEntry{}
 			}
+			hands, why := bandHandsFor(spec, band, ch, refsFor, m, iterations, seed)
+			if why != "" {
+				skipped = append(skipped, why)
+			}
 			out[spec.Spec][strconv.Itoa(band)] = bandEntry{
 				Level:       ch.Level,
 				DPS:         got.PerPoint,
 				DPSError:    got.StdErr,
 				WeaponDPS:   trustedWeapon(got),
 				WeaponError: got.WeaponErr,
+				Hands:       hands,
 			}
 		}
 	}
 	return out, skipped
+}
+
+// bandHandsFor is one band's hands (measureHands), nil where none are measured, and why not when
+// it tried and failed.
+func bandHandsFor(spec specs.Spec, band int, ch api.CharacterSpec, refsFor handRefsFunc, m measurer, iterations int, seed int64) (*handsEntry, string) {
+	if refsFor == nil || !measuresHands(spec) {
+		return nil, ""
+	}
+	refs, ok, err := refsFor(spec, band)
+	if err != nil {
+		return nil, fmt.Sprintf("%s band %d hands: %v", spec.Spec, band, err)
+	}
+	if !ok {
+		return nil, ""
+	}
+	hands, err := measureHands(spec, ch, refs, m, iterations, seed)
+	if err != nil {
+		return nil, fmt.Sprintf("%s band %d hands: %v", spec.Spec, band, err)
+	}
+	log.Printf("dps-per-point: %s band %d hands: two-hander %.4f, pair %.4f + %.4f per weapon DPS, gap %.1f ± %.1f DPS", spec.Spec, band, hands.TwoHand, hands.MainHand, hands.OffHand, hands.Gap, hands.GapError)
+	return hands, ""
 }
 
 func parseBands(s string) ([]int, error) {
@@ -515,7 +555,18 @@ func loadBand(buildDir, spec string, band int, preset string) (bisBand, error) {
 			return b, nil
 		}
 	}
-	return bisBand{}, fmt.Errorf("%s has no level-%d %s %s band", path, band, bandFaction, preset)
+	return bisBand{}, bandMissing{path: path, band: band, preset: preset}
+}
+
+// bandMissing is loadBand's answer for a file with no such band.
+type bandMissing struct {
+	path   string
+	band   int
+	preset string
+}
+
+func (e bandMissing) Error() string {
+	return fmt.Sprintf("%s has no level-%d %s %s band", e.path, e.band, bandFaction, e.preset)
 }
 
 func (b bisBand) gear() []api.GearSlot {
@@ -547,6 +598,10 @@ func (e engine) Measure(spec specs.Spec, req api.SimRequest) (measurement, error
 	}
 	weapon := weaponPseudoStat(spec)
 	engineReq.PseudoStatsToWeigh = []proto.PseudoStat{weapon}
+	offHand := weapon == proto.PseudoStat_PseudoStatMainHandDps && holdsOffHand(req.Character)
+	if offHand {
+		engineReq.PseudoStatsToWeigh = append(engineReq.PseudoStatsToWeigh, proto.PseudoStat_PseudoStatOffHandDps)
+	}
 	if healing(spec) {
 		e.profile.AttachWeights(engineReq)
 	}
@@ -566,7 +621,17 @@ func (e engine) Measure(spec specs.Spec, req api.SimRequest) (measurement, error
 		return measurement{}, err
 	}
 	w, wErr := pseudoDerivative(values, weapon, req)
-	return measurement{PerPoint: perPoint, StdErr: stdErr, Weapon: w, WeaponErr: wErr}, nil
+	got := measurement{PerPoint: perPoint, StdErr: stdErr, Weapon: w, WeaponErr: wErr}
+	if offHand {
+		got.OffHand, got.OffHandErr = pseudoDerivative(values, proto.PseudoStat_PseudoStatOffHandDps, req)
+	}
+	return got, nil
+}
+
+// Plain is one plain run of req (it weighs nothing): its mean DPS and standard error.
+func (e engine) Plain(_ specs.Spec, req api.SimRequest) (api.Estimate, error) {
+	inproc.Register()
+	return inproc.PlainDPS(req)
 }
 
 // pseudoDerivative is referenceDerivative for a pseudo stat (a weapon's
@@ -610,7 +675,10 @@ func referenceDerivative(values *proto.StatWeightValues, req api.SimRequest) (fl
 // warrior's paired-stream sweep reads "dps_error": 0 for that reason,
 // not because it has no error. And Data.lua's heap stood at 1,992.3 KB
 // under Lua 5.1 after task L1.5, 55.7 KB under the addon's 2 MB budget:
-// the next figure added here needs a size decision first.
+// the next figure added here needs a size decision first. The hands
+// (hands.go) were that decision: only the melee attack-power specs whose
+// class picks both hand types carry them (warrior Arms and Fury, hunter
+// Survival), five bands each, about 2 KB in Data.lua.
 func writeMerged(path string, got map[string]entry) error {
 	merged := map[string]entry{}
 	if b, err := os.ReadFile(path); err == nil {
@@ -653,6 +721,7 @@ func writeMerged(path string, got map[string]entry) error {
 			for band, b := range e.Bands {
 				b.DPS, b.DPSError = round(b.DPS), round(b.DPSError)
 				b.WeaponDPS, b.WeaponError = round(b.WeaponDPS), round(b.WeaponError)
+				b.Hands = b.Hands.rounded(round)
 				bands[band] = b
 			}
 			e.Bands = bands

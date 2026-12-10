@@ -568,6 +568,29 @@ def _spec_styles_lua(spec_styles: dict[str, list[dict]]) -> list[str]:
     return lines
 
 
+def _hand_ref_lua(ref) -> str:
+    """One reference weapon as the addon's stat table: `weapon_dps`, then its
+    stats by name."""
+    parts = [f"weapon_dps = {_number(ref.weapon_dps)}"]
+    parts += [f"{name} = {_number(ref.stats[name])}" for name in sorted(ref.stats)]
+    return "{ " + ", ".join(parts) + " }"
+
+
+def _hands_lua(hands) -> list[str]:
+    """A band's `hands = { twoHand, mainHand, offHand, gap, refs }`
+    (sim/cmd/dps-per-point/hands.go), closing the band's table."""
+    refs = hands.refs
+    terms = (
+        f"twoHand = {_number(hands.two_hand)}, mainHand = {_number(hands.main_hand)}, "
+        f"offHand = {_number(hands.off_hand)}, gap = {_number(hands.gap)}"
+    )
+    weapons = (
+        f"twoHand = {_hand_ref_lua(refs.two_hand)}, mainHand = {_hand_ref_lua(refs.main_hand)}, "
+        f"offHand = {_hand_ref_lua(refs.off_hand)}"
+    )
+    return [f"\t\t\t\thands = {{ {terms},", f"\t\t\t\t\trefs = {{ {weapons} }} }} }},"]
+
+
 def _dps_per_point_lua(dps_per_point: dict) -> list[str]:
     """`dpsPerPoint[spec] = { reference, dps, healing, weaponDps, [band] = {
     reference, dps, weaponDps } }` (contract 1; bands from task L1.5). A
@@ -589,10 +612,14 @@ def _dps_per_point_lua(dps_per_point: dict) -> list[str]:
         lines.append(head + f", weaponDps = {_number(entry.weapon_dps)},")
         for band in sorted(entry.bands):
             row = entry.bands[band]
-            lines.append(
+            head = (
                 f"\t\t\t[{band}] = {{ reference = {_quote(row.reference)}, "
-                f"dps = {_number(row.dps)}, weaponDps = {_number(row.weapon_dps)} }},"
+                f"dps = {_number(row.dps)}, weaponDps = {_number(row.weapon_dps)}"
             )
+            if row.hands is None:
+                lines.append(head + " },")
+            else:
+                lines.extend([head + ",", *_hands_lua(row.hands)])
         lines.append("\t\t},")
     lines.append("\t},")
     return lines

@@ -58,6 +58,12 @@ ns.Data = {
   dpsPerPoint = {
     ["warrior-arms"] = {
       [20] = { reference = "attack_power", dps = 0.0385, weaponDps = 0.5432 },  -- 20 ... 60
+      [60] = { reference = "attack_power", dps = 0.1291, weaponDps = 2.3425,
+        -- a melee attack-power spec whose class picks both hand types (warrior Arms and Fury,
+        -- hunter Survival): each hand type's own terms, the gap and the weapons measured with
+        hands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, gap = 41.9619,
+          refs = { twoHand = { weapon_dps = 59.43 }, mainHand = { weapon_dps = 45.71, crit = 14,
+            hit = 10 }, offHand = { weapon_dps = 45.59 } } } },
       ...,
       -- the level-60 raid figure, kept for the current reader (to go once it reads by band)
       reference = "attack_power", dps = 0.2222, healing = false, weaponDps = 3.1536,
@@ -108,10 +114,18 @@ Notes for the reader:
   more point of the swung weapon's own damage per second is worth (the main hand; the ranged
   weapon when `reference` is `ranged_attack_power`): a weapon's DPS delta is multiplied by it
   directly, never converted to attack power first. It prices only the slot it was measured
-  on: the main hand, or the ranged slot for a `ranged_attack_power` spec. The off hand and a
-  hunter's melee weapon have no weapon term. It is 0 for a spec that does not swing its weapon
+  on: the main hand, or the ranged slot for a `ranged_attack_power` spec. A hunter's melee
+  weapon has no weapon term; the off hand has one only through `hands`. It is 0 for a spec that does not swing its weapon
   (casters, healers, feral druids). A band the sim could not measure beyond its own error
-  has no key. The spec-level `reference`, `dps`, `healing` and `weaponDps` are the level-60 raid
+  has no key.
+  A band's optional `hands` price the two hand types apart, for a melee `attack_power` spec
+  whose class picks a two-hander and a pair at that band: `twoHand` is DPS per +1 weapon DPS of
+  a two-hander, `mainHand` and `offHand` of a pair's two hands, each measured on the band
+  character holding that hand type (the class's own band picks, `refs`, in the addon's stat
+  names). `gap` is the two-hand character's DPS minus the pair's. A swap from one hand type to
+  the other is the gap plus each side's score against its own reference weapon, so the addon
+  values the reference weapons' stats exactly as it values the items compared.
+  The spec-level `reference`, `dps`, `healing` and `weaponDps` are the level-60 raid
   character's figures; `healing = true` means the numbers are healing per second and the addon
   says "healing" instead of "damage". A spec with no entry (tanks) shows no DPS wording at all.
 - `defaultBuilds` order lists are the 51 point spends in learning order, one `{tab, tier,

@@ -761,6 +761,77 @@ def test_dps_per_point_bands_render_beside_the_spec_figure():
     ) in render_lua(data)
 
 
+def test_a_bands_hands_render_with_their_reference_weapons(tmp_path):
+    """The hands (sim/cmd/dps-per-point/hands.go): both hand types' terms, the measured gap and
+    the reference weapons, read from dps-per-point.json and written under the band."""
+    from pipeline.addondata import _dps_per_point
+
+    build = tmp_path / "b"
+    build.mkdir()
+    (build / "dps-per-point.json").write_text(
+        json.dumps(
+            {
+                "warrior-arms": {
+                    "reference": "attack_power",
+                    "dps": 0.13,
+                    "healing": False,
+                    "weapon_dps": 2.3,
+                    "bands": {
+                        "60": {
+                            "level": 60,
+                            "dps": 0.1291,
+                            "dps_error": 0.0001,
+                            "weapon_dps": 2.3425,
+                            "weapon_dps_error": 0.0029,
+                            "hands": {
+                                "two_hand_weapon_dps": 2.3425,
+                                "two_hand_weapon_dps_error": 0.0029,
+                                "main_hand_weapon_dps": 1.8242,
+                                "main_hand_weapon_dps_error": 0.0023,
+                                "off_hand_weapon_dps": 0.3564,
+                                "off_hand_weapon_dps_error": 0.0006,
+                                "gap": 41.9619,
+                                "gap_error": 0.4165,
+                                "references": {
+                                    "two_hand": {"item_id": 12592, "weapon_dps": 59.43},
+                                    "main_hand": {
+                                        "item_id": 22384,
+                                        "weapon_dps": 45.71,
+                                        "stats": {"crit": 14, "hit": 10},
+                                    },
+                                    "off_hand": {"item_id": 12590, "weapon_dps": 45.59},
+                                },
+                            },
+                        },
+                        "50": {
+                            "level": 55,
+                            "dps": 0.11,
+                            "dps_error": 0,
+                            "weapon_dps": 1.9,
+                            "weapon_dps_error": 0,
+                        },
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    from pipeline.models import AddonData
+
+    dps_per_point = _dps_per_point(tmp_path, "b")
+    assert dps_per_point["warrior-arms"].bands[50].hands is None
+    lua = render_lua(AddonData(build="x", classes={}, weights={}, dps_per_point=dps_per_point))
+    assert (
+        '\t\t\t[60] = { reference = "attack_power", dps = 0.1291, weaponDps = 2.3425,\n'
+        "\t\t\t\thands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, "
+        "gap = 41.9619,\n"
+        "\t\t\t\t\trefs = { twoHand = { weapon_dps = 59.43 }, "
+        "mainHand = { weapon_dps = 45.71, crit = 14, hit = 10 }, "
+        "offHand = { weapon_dps = 45.59 } } } },\n"
+    ) in lua
+    assert '\t\t\t[50] = { reference = "attack_power", dps = 0.11, weaponDps = 1.9 },\n' in lua
+
+
 def test_the_real_data_lua_reads_dps_per_point_by_spec_and_band(tmp_path):
     lua_bin = shutil.which("lua") or shutil.which("lua5.4") or shutil.which("lua5.1")
     if not lua_bin:
