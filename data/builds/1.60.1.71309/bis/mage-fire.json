@@ -2,7 +2,7 @@
   "spec": "mage-fire",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-09T21:38:30Z",
+  "generated_at": "2026-12-10T16:00:01Z",
   "bands": [
     {
       "spec": "mage-fire",
@@ -1209,8 +1209,8 @@
         "off_hand: Antipodean Rod",
         "ranged: Cookie's Stirring Rod"
       ],
-      "weights_run_seconds": 2.299620392,
-      "verify_run_seconds": 2.419012498,
+      "weights_run_seconds": 3.338152784,
+      "verify_run_seconds": 2.766215384,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2517,8 +2517,8 @@
         "off_hand: Antipodean Rod",
         "ranged: Cookie's Stirring Rod"
       ],
-      "weights_run_seconds": 2.299620392,
-      "verify_run_seconds": 3.220955804,
+      "weights_run_seconds": 3.338152784,
+      "verify_run_seconds": 3.9643487420000003,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3930,8 +3930,8 @@
         "off_hand: Rod of Molten Fire",
         "ranged: Scorching Wand"
       ],
-      "weights_run_seconds": 2.645715728,
-      "verify_run_seconds": 3.883114123,
+      "weights_run_seconds": 3.5861305310000002,
+      "verify_run_seconds": 5.351318759,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5322,8 +5322,8 @@
         "off_hand: Rod of Molten Fire",
         "ranged: Scorching Wand"
       ],
-      "weights_run_seconds": 2.645715728,
-      "verify_run_seconds": 4.748734337999999,
+      "weights_run_seconds": 3.5861305310000002,
+      "verify_run_seconds": 6.442457111,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6728,8 +6728,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Ragefire Wand"
       ],
-      "weights_run_seconds": 2.71193694,
-      "verify_run_seconds": 4.996097649999999,
+      "weights_run_seconds": 3.962965113,
+      "verify_run_seconds": 6.965115321,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8140,8 +8140,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Ragefire Wand"
       ],
-      "weights_run_seconds": 2.71193694,
-      "verify_run_seconds": 5.17934251,
+      "weights_run_seconds": 3.962965113,
+      "verify_run_seconds": 7.393020259,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9825,8 +9825,8 @@
         "off_hand: Truesilver Conduit",
         "ranged: Pyric Caduceus"
       ],
-      "weights_run_seconds": 2.772666615,
-      "verify_run_seconds": 4.424107491,
+      "weights_run_seconds": 3.99351578,
+      "verify_run_seconds": 5.571611214,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11532,8 +11532,8 @@
         "off_hand: Truesilver Conduit",
         "ranged: Pyric Caduceus"
       ],
-      "weights_run_seconds": 2.772666615,
-      "verify_run_seconds": 4.57132922,
+      "weights_run_seconds": 3.99351578,
+      "verify_run_seconds": 5.7753467480000005,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13287,8 +13287,8 @@
         "off_hand: Tome of Fiery Arcana",
         "ranged: Oblivion's Touch"
       ],
-      "weights_run_seconds": 3.108465167,
-      "verify_run_seconds": 30.89563983,
+      "weights_run_seconds": 4.623857813,
+      "verify_run_seconds": 38.446131146999996,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -15039,8 +15039,8 @@
         "off_hand: Tome of Fiery Arcana",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 3.108465167,
-      "verify_run_seconds": 29.848889295,
+      "weights_run_seconds": 4.623857813,
+      "verify_run_seconds": 36.671696035,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -16796,8 +16796,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 3.464240898,
-      "verify_run_seconds": 25.222336786,
+      "weights_run_seconds": 5.077140232,
+      "verify_run_seconds": 29.840148367,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -18533,8 +18533,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Bonecreeper Stylus"
       ],
-      "weights_run_seconds": 3.464240898,
-      "verify_run_seconds": 25.142109206,
+      "weights_run_seconds": 5.077140232,
+      "verify_run_seconds": 29.952045225000003,
       "coverage": {
         "back": {
           "eligible": 473,
