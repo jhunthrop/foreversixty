@@ -8,9 +8,13 @@ import {
   firstDeathOf,
   historyMeta,
   nightPost,
+  pullPost,
   pullResult,
+  RESET_MAX_DEATHS,
+  RESET_MIN_BOSS_PCT,
   RESET_MS,
 } from './pulls';
+import type { PullRow } from './pulls';
 import type { Death, FightEntry } from './types';
 
 function pull(index: number, name: string, extra: Partial<FightEntry> = {}): FightEntry {
@@ -58,12 +62,29 @@ const night: FightEntry[] = [
 ];
 
 describe('pullResult', () => {
-  it('a short pull nobody died in is a reset; one with a death is a wipe', () => {
+  it('a short pull nobody died in is a reset; kills and live pulls are themselves', () => {
     const base = { kill: false, in_progress: false, duration_ms: RESET_MS - 1, deaths: 0 };
     expect(pullResult(base)).toBe('reset');
-    expect(pullResult({ ...base, deaths: 1 })).toBe('wipe');
     expect(pullResult({ ...base, kill: true })).toBe('kill');
     expect(pullResult({ ...base, in_progress: true })).toBe('live');
+  });
+
+  // Priestess of the Eclipse pulls 2 to 9 on intw7rravd2v: a few seconds, the boss untouched
+  // (100%, or -1 when the log saw no boss health), one player dead at most.
+  it.each([
+    ['boss at 100%, one death', { duration_ms: 3614, deaths: 1, boss_health_pct: 100 }],
+    ['no boss health (-1), one death', { duration_ms: 6967, deaths: 1, boss_health_pct: -1 }],
+    ['no boss health (-1), nobody dead', { duration_ms: 7231, deaths: 0, boss_health_pct: -1 }],
+    ['boss barely scratched', { duration_ms: 8487, deaths: 0, boss_health_pct: 99.998 }],
+  ])('a short pull with the boss untouched is a reset: %s', (_, extra) => {
+    expect(pullResult({ kill: false, in_progress: false, ...extra })).toBe('reset');
+  });
+
+  it('a short pull that hurt the boss or lost two players is a wipe', () => {
+    const base = { kill: false, in_progress: false, duration_ms: 10_000, deaths: 0 };
+    expect(pullResult({ ...base, boss_health_pct: RESET_MIN_BOSS_PCT - 1 })).toBe('wipe');
+    expect(pullResult({ ...base, deaths: RESET_MAX_DEATHS + 1, boss_health_pct: 100 })).toBe('wipe');
+    expect(pullResult({ ...base, duration_ms: RESET_MS, boss_health_pct: 100 })).toBe('wipe');
   });
 });
 
@@ -131,5 +152,48 @@ describe('nightPost', () => {
         'https://foreversixty.gg/reports/x',
       ].join('\n'),
     );
+  });
+});
+
+describe('pullPost', () => {
+  const row = (extra: Partial<PullRow>): PullRow => ({
+    index: 19,
+    pull: 3,
+    result: 'wipe',
+    bossPct: 73.14,
+    duration_ms: 101_000,
+    deaths: 19,
+    firstDeath: {
+      name: 'Cue',
+      guid: 'g',
+      at_ms: 34_000,
+      spellId: 1,
+      spell: 'Spore Explosion',
+      source: 'Fungus',
+    },
+    ...extra,
+  });
+  const url = 'https://foreversixty.gg/reports/x?fight=19';
+
+  it('writes a wipe with the boss health, time, deaths and first death', () => {
+    expect(pullPost('Go Hogs · 9 Dec 2026', 'Old Gloomlurker', row({}), url)).toBe(
+      [
+        'Go Hogs · 9 Dec 2026 · Old Gloomlurker pull 3',
+        'Wipe at 73.1% in 1:41 · 19 deaths · First death 0:34 Cue, Spore Explosion (Fungus)',
+        url,
+      ].join('\n'),
+    );
+  });
+
+  it('writes a kill with its time and a reset as a reset', () => {
+    const kill = pullPost('H', 'B', row({ result: 'kill', bossPct: 0, duration_ms: 284_000 }), url);
+    expect(kill.split('\n')[1]).toMatch(/^Kill in 4:44 · 19 deaths/);
+    const reset = pullPost(
+      'H',
+      'B',
+      row({ result: 'reset', bossPct: undefined, duration_ms: 7_000, deaths: 0, firstDeath: null }),
+      url,
+    );
+    expect(reset.split('\n')[1]).toBe('Reset after 0:07 · 0 deaths');
   });
 });

@@ -1,6 +1,6 @@
 <!-- web/src/components/report/ThisPull.svelte -->
 <!-- The rail's This pull panel (directions b1): only what the band does not say (when it started,
-     a boss pull's phases), then the pull's two actions, Sim this fight and Copy link (a link to
+     a boss pull's phases), Copy summary on a boss pull, then the pull's two actions, Sim this fight and Copy link (a link to
      exactly this view); below 768 those two live in the band's Report actions menu. Over the whole
      night it is `The night` (round 5 b1-report-night): the pulls, kills, wipes, time in combat and
      deaths, Copy summary (a short plain-text night for Discord, raid log spec 2026-12-09 section 6)
@@ -25,7 +25,7 @@
     simHref: string | null;
     /** The panel's title: `The night` over a combined view. */
     title?: string;
-    /** The night's plain-text summary, built when Copy summary is pressed; none over one pull. */
+    /** The plain-text summary (the night, or one boss pull), built when Copy summary is pressed. */
     post?: () => string;
   } = $props();
 

@@ -1,15 +1,17 @@
 // web/src/lib/report/pull-compare.ts
 // A wipe next to the night's best tries at the same boss (raid log verdict r2 N6): this pull, the
-// wipe that got the boss lowest and the fastest kill, each with boss %, time, deaths and raid DPS.
+// wipe that got the boss lowest (the next best on the best wipe itself) and the fastest kill, each with boss %, time, deaths and raid DPS.
 // Only pulls of the same boss in the same report; a row the night does not have is left out.
 import { bossHistories, type PullResult, type PullRow } from './pulls';
 import type { FightEntry, Summary } from './types';
 
-export type CompareRole = 'this' | 'best-wipe' | 'kill';
+export type CompareRole = 'this' | 'best-wipe' | 'next-wipe' | 'kill';
 
 export const COMPARE_ROLE_LABEL: Readonly<Record<CompareRole, string>> = {
   this: 'This pull',
   'best-wipe': 'Best wipe',
+  // On the night's best wipe itself, the other wipe beside it is the next best, not the best.
+  'next-wipe': 'Next best wipe',
   kill: 'Kill',
 };
 
@@ -59,8 +61,13 @@ export function compareRows(fights: readonly FightEntry[], current: number): Com
       (a, b) => (a === undefined || (b.bossPct ?? 100) < (a.bossPct ?? 100) ? b : a),
       undefined,
     );
+  const selfIsBest =
+    self.result === 'wipe' &&
+    self.bossPct !== undefined &&
+    bestWipe !== undefined &&
+    self.bossPct <= (bestWipe.bossPct ?? 100);
   const rows = [
-    bestWipe === undefined ? null : rowOf('best-wipe', bestWipe),
+    bestWipe === undefined ? null : rowOf(selfIsBest ? 'next-wipe' : 'best-wipe', bestWipe),
     kill === undefined ? null : rowOf('kill', kill),
   ].filter((row): row is CompareRow => row !== null);
   return rows.length === 0 ? [] : [rowOf('this', self), ...rows];

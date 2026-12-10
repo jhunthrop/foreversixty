@@ -262,6 +262,8 @@ test('a card with too little measured shows Not rated and the reason, never a nu
             insufficient: true,
             insufficient_reason: 'wipe; no mechanics table for this encounter',
           },
+          // Someone else was rated, so the fight as a whole is not the one-line Not rated.
+          { ...PLAYER, player_key: 'us/normal/other-rated', player_name: 'Other Rated' },
         ],
       }),
     ),
@@ -270,8 +272,42 @@ test('a card with too little measured shows Not rated and the reason, never a nu
 
   await expect(page.getByTestId('rating-tab')).toBeVisible();
   await expect(page.getByTestId('rating-insufficient')).toHaveText('Not rated');
-  await expect(page.getByTestId('rating-overall')).toHaveCount(0);
+  // Only the rated player's card carries a number.
+  await expect(page.getByTestId('rating-overall')).toHaveCount(1);
   await expect(page.getByTestId('rating-insufficient-note')).toContainText('no mechanics table');
-  // The parts that were measured are still listed.
-  await expect(page.getByTestId('rating-components')).toBeVisible();
+  // The parts that were measured are still listed, on both cards.
+  await expect(page.getByTestId('rating-components')).toHaveCount(2);
+});
+
+// Raid leader r3 item 2: when nobody on the pull could be rated, the tab is one plain line saying
+// why and what is needed, not a card per player each saying Not rated.
+test('a pull nobody could be rated on is one line saying why', async ({ page }) => {
+  await page.route('**/v1/reports/fixture2abcd/fights/3/ratings', (route) =>
+    route.fulfill(
+      envelope({
+        fight_index: 3,
+        kill: false,
+        kill_time_band: '',
+        model_version: 'v1',
+        min_sample: 20,
+        players: [
+          {
+            ...PLAYER,
+            overall: 0,
+            overall_uncapped: 0,
+            coverage: 0.3,
+            insufficient: true,
+            insufficient_reason: 'wipe; no mechanics table for this encounter',
+          },
+        ],
+      }),
+    ),
+  );
+  await page.goto(`${REPORT}?fight=3&tab=rating`);
+
+  await expect(page.getByTestId('rating-tab-not-rated')).toHaveText(
+    'Not rated: Warden Kelthas has no mechanics table yet.',
+  );
+  await expect(page.getByTestId('rating-insufficient')).toHaveCount(0);
+  await expect(page.getByTestId('rating-overall')).toHaveCount(0);
 });

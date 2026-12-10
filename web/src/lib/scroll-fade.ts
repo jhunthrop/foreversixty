@@ -6,11 +6,17 @@
 
 const EPSILON_PX = 1;
 
+/** The children that show: a hidden one (display none, a zero box) is no edge. */
+function shownChildren(scroller: HTMLElement): Element[] {
+  return [...scroller.children].filter((child) => child.getBoundingClientRect().width > 0);
+}
+
 export function updateScrollFade(scroller: HTMLElement): void {
   const wrapper = scroller.parentElement;
-  const first = scroller.firstElementChild;
-  const last = scroller.lastElementChild;
-  if (wrapper === null || first === null || last === null) return;
+  const shown = shownChildren(scroller);
+  const first = shown[0];
+  const last = shown.at(-1);
+  if (wrapper === null || first === undefined || last === undefined) return;
   const edge = scroller.getBoundingClientRect();
   wrapper.toggleAttribute('data-fade-start', first.getBoundingClientRect().left < edge.left - EPSILON_PX);
   wrapper.toggleAttribute('data-fade-end', last.getBoundingClientRect().right > edge.right + EPSILON_PX);

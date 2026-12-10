@@ -2,11 +2,20 @@
 <!-- TabStrip with an overflow (logs spec 2026-11-07 section 3A; the mock library's TabStripMore):
      link tabs, the first `md` below 1760 px and the first `xl` from 1760, the rest in a More menu
      on the overlay surface. More reads "More: {tab}" and carries the gold rule while the current
-     tab is inside it. Below 768 the strip is one line that scrolls sideways, edge to edge. A click
+     tab is inside it. Below 768 the strip is one line that scrolls sideways, edge to edge, with
+     TabStrip's fade and chevron on a clipped edge (raid log verdict r3: a phone's strip cut
+     "Damage taken" off with no cue). A click
      on a tab calls `onSelect` (the page routes in place); its href keeps a copied link and a
      middle click working. Escape or a click outside closes the menu and focus returns to More. -->
 <script lang="ts">
-  import { TAB_STRIP, tabClass, type TabItem } from '../../lib/ui/tabs';
+  import { scrollFade } from '../../lib/scroll-fade';
+  import {
+    TAB_STRIP,
+    TAB_STRIP_CHEVRON,
+    tabClass,
+    tabStripFadeTestids,
+    type TabItem,
+  } from '../../lib/ui/tabs';
   import Overlay from './Overlay.svelte';
   import Icon from './Icon.svelte';
   import { ICON_CHEVRON_DOWN } from '../../lib/ui/ui-icons';
@@ -38,6 +47,7 @@
   let root = $state<HTMLElement | null>(null);
 
   const shown = $derived(tabs.slice(0, xl));
+  const fades = $derived(tabStripFadeTestids(testid));
   const rest = $derived({ md: tabs.slice(md), xl: tabs.slice(xl) });
 
   function moreText(list: readonly TabItem[]): string {
@@ -92,35 +102,41 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="ui-tsm" bind:this={root} onkeydown={onKey}>
-  <nav class={`${TAB_STRIP.strip} ui-tsm-strip`} aria-label={label} data-testid={testid}>
-    {#each shown as tab, index (tab.id)}
-      {@const current = tab.id === active}
-      <a
-        href={tab.href}
-        aria-current={current ? 'page' : undefined}
-        aria-disabled={tab.disabled === true ? 'true' : undefined}
-        class={[tabClass(current, tab.disabled === true), index >= md && 'ui-tsm-xl']}
-        data-tab-id={tab.id}
-        data-testid={tab.testid}
-        {...tab.attrs}
-        onclick={(event) => choose(tab, event)}>{tab.label}</a
-      >
-    {/each}
-    {#each ['md', 'xl'] as const as which (which)}
-      {@const list = rest[which]}
-      {@const inside = list.some((tab) => tab.id === active)}
-      <button
-        type="button"
-        class={[tabClass(inside, false), 'ui-tsm-more', `ui-tsm-more-${which}`]}
-        aria-haspopup="menu"
-        aria-expanded={open === which}
-        data-more={which}
-        data-testid={testid === undefined ? undefined : `${testid}-more`}
-        onclick={() => (open = open === which ? null : which)}
-        >{moreText(list)}<Icon icon={ICON_CHEVRON_DOWN} size={14} class="ml-[6px]" /></button
-      >
-    {/each}
-  </nav>
+  <div class={`${TAB_STRIP.wrapper} ui-tsm-edge`}>
+    <nav use:scrollFade class={`${TAB_STRIP.strip} ui-tsm-strip`} aria-label={label} data-testid={testid}>
+      {#each shown as tab, index (tab.id)}
+        {@const current = tab.id === active}
+        <a
+          href={tab.href}
+          aria-current={current ? 'page' : undefined}
+          aria-disabled={tab.disabled === true ? 'true' : undefined}
+          class={[tabClass(current, tab.disabled === true), index >= md && 'ui-tsm-xl']}
+          data-tab-id={tab.id}
+          data-testid={tab.testid}
+          {...tab.attrs}
+          onclick={(event) => choose(tab, event)}>{tab.label}</a
+        >
+      {/each}
+      {#each ['md', 'xl'] as const as which (which)}
+        {@const list = rest[which]}
+        {@const inside = list.some((tab) => tab.id === active)}
+        <button
+          type="button"
+          class={[tabClass(inside, false), 'ui-tsm-more', `ui-tsm-more-${which}`]}
+          aria-haspopup="menu"
+          aria-expanded={open === which}
+          data-more={which}
+          data-testid={testid === undefined ? undefined : `${testid}-more`}
+          onclick={() => (open = open === which ? null : which)}
+          >{moreText(list)}<Icon icon={ICON_CHEVRON_DOWN} size={14} class="ml-[6px]" /></button
+        >
+      {/each}
+    </nav>
+    <div class={TAB_STRIP.fadeStart} aria-hidden="true" data-testid={fades.start}>
+      {TAB_STRIP_CHEVRON.start}
+    </div>
+    <div class={TAB_STRIP.fadeEnd} aria-hidden="true" data-testid={fades.end}>{TAB_STRIP_CHEVRON.end}</div>
+  </div>
   {#if open !== null}
     <div class="ui-tsm-menu">
       <Overlay kind="menu" label={moreLabel}>
@@ -162,8 +178,10 @@
     }
   }
   @media (max-width: 767px) {
-    .ui-tsm-strip {
+    .ui-tsm-edge {
       margin-inline: calc(-1 * var(--page-inset));
+    }
+    .ui-tsm-strip {
       padding-inline: calc(var(--page-inset) - 14px);
     }
   }

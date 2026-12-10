@@ -5,6 +5,8 @@ import ReportSkeleton from '../components/report/ReportSkeleton.svelte';
 // /reports/<any id>, with the head values rewritten from GET /v1/reports/{id}. It carries no
 // report data: the island reads the id out of the path and fetches the rest. /reports itself is
 // the "Your reports" list (reports.astro); the shell keeps its own name so nothing links to it.
+// Its side nav reads /reports/:id, so Your reports is not marked for everyone on anyone's report;
+// the island marks it for the report's owner (ReportView, markDoorCurrent).
 import Base from '../layouts/Base.astro';
 import IslandScript from '../components/IslandScript.astro';
 import EmptyState from '../components/ui/EmptyState.astro';
@@ -14,6 +16,7 @@ import EmptyState from '../components/ui/EmptyState.astro';
   title="Report"
   description="A World of Warcraft: Forever combat log report: fights, damage, healing, deaths and rankings."
   path="/reports"
+  navPath="/reports/:id"
 >
   <link rel="stylesheet" href="/report-island.css" slot="head" />
   <main id="main" tabindex="-1" class="flex w-full flex-col pb-10">

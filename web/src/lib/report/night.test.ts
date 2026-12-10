@@ -61,6 +61,41 @@ function summary(fight_index: number, duration_ms: number, rows: RosterRow[]): S
   };
 }
 
+describe('aggregateNight presence', () => {
+  // Report intw7rravd2v listed every raider on 27 boss pulls, the Priestess resets included,
+  // where most of the raid did nothing at all: a pull counts for a player they took part in.
+  it('counts and times only the pulls a player took part in', () => {
+    const pulls = [fight(1, 'Kryxis', false, 60_000), fight(2, 'Kryxis', false, 6000)];
+    const idle: RosterRow = {
+      ...roster('J', 0),
+      active_ms: 0,
+      activity_pct: 0,
+      damage_taken: 0,
+    };
+    const night = aggregateNight(
+      pulls,
+      new Map([
+        [1, summary(1, 60_000, [roster('J', 6000)])],
+        [2, summary(2, 6000, [idle])],
+      ]),
+    );
+    expect(night.players[0]).toMatchObject({ fights: 1, time_ms: 60_000 });
+    expect(night.players[0].dps).toBeCloseTo(100);
+  });
+
+  it('carries the latest item level a pull logged', () => {
+    const pulls = [fight(1, 'Kryxis', false, 60_000), fight(2, 'Kryxis', true, 60_000)];
+    const night = aggregateNight(
+      pulls,
+      new Map([
+        [1, summary(1, 60_000, [{ ...roster('K', 100), item_level: 49 }])],
+        [2, summary(2, 60_000, [{ ...roster('K', 100), item_level: 51 }])],
+      ]),
+    );
+    expect(night.players[0].item_level).toBe(51);
+  });
+});
+
 describe('aggregateNight specs', () => {
   // Report intw7rravd2v read Joe Frostbolt as Fire on most pulls and Arcane on the last,
   // and the night table took the last. The night's spec is the one held for the most time.
@@ -236,8 +271,9 @@ describe('aggregateNight', () => {
   });
 
   it('the night card counts wipes as the pull history does, resets apart', () => {
-    // Pull 1 (10 s, nobody died) is a reset too; give it a death to make it the one wipe.
-    const pulls = bossPulls.map((entry) => (entry.index === 1 ? { ...entry, deaths: 1 } : entry));
+    // Pull 1 (10 s, nobody died, no boss health) is a reset too; take the boss to 60% to
+    // make it the one wipe.
+    const pulls = bossPulls.map((entry) => (entry.index === 1 ? { ...entry, boss_health_pct: 60 } : entry));
     const reset = { ...fight(5, 'Kaal', false, 8000), deaths: 0 };
     const night = aggregateNight([...pulls, reset], summaries);
     const facts = new Map(nightFacts(night, false).map((fact) => [fact.id, fact.value]));
@@ -252,10 +288,11 @@ describe('aggregateNight', () => {
     const night = aggregateNight(fights, summaries);
     // Trash folded in with the bosses still makes no boss row.
     expect(night.bosses.map((boss) => boss.name)).toEqual(['Kaal', 'Kryxis']);
+    // Kaal's pull 1 (10 s, nobody dead, no boss health) is a reset: a pull, not a wipe.
     expect(night.bosses[0]).toMatchObject({
       pulls: 2,
       kills: 1,
-      wipes: 1,
+      wipes: 0,
       time_ms: 30_000,
       best: { index: 3, duration_ms: 20_000 },
     });

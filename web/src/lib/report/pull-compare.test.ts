@@ -2,7 +2,7 @@
 // On the shape of report intw7rravd2v: Old Gloomlurker wiped seven times and died on pull 8;
 // Ancient of Decay never died, its best wipe at 73.1%.
 import { describe, expect, it } from 'vitest';
-import { compareRows, raidDps } from './pull-compare';
+import { COMPARE_ROLE_LABEL, compareRows, raidDps } from './pull-compare';
 import type { FightEntry, RosterRow } from './types';
 
 function pull(index: number, name: string, extra: Partial<FightEntry> = {}): FightEntry {
@@ -41,10 +41,21 @@ describe('compareRows', () => {
     expect(compareRows(fights, 10)[2]).toMatchObject({ bossPct: 0, duration_ms: 284_000, deaths: 0 });
   });
 
-  it('compares the best wipe with the next best when there is no kill', () => {
+  it('compares the best wipe with the next best when there is no kill, and says which it is', () => {
     expect(compareRows(fights, 28).map((row) => [row.role, row.pull, row.bossPct])).toEqual([
       ['this', 1, 73.14],
-      ['best-wipe', 2, 73.3],
+      ['next-wipe', 2, 73.3],
+    ]);
+    expect(COMPARE_ROLE_LABEL['next-wipe']).toBe('Next best wipe');
+    // The other wipe, not the best of the night, is still "Best wipe" from pull 2.
+    expect(compareRows(fights, 29).map((row) => row.role)).toEqual(['this', 'best-wipe']);
+  });
+
+  it('sets the night’s best wipe against the kill and the next best wipe', () => {
+    expect(compareRows(fights, 11).map((row) => [row.role, row.pull])).toEqual([
+      ['this', 2],
+      ['next-wipe', 1],
+      ['kill', 3],
     ]);
   });
 

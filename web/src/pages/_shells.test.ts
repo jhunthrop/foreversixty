@@ -36,4 +36,16 @@ describe('the report shell', () => {
     expect(html).toContain('id="report"');
     expect(html).toContain('href="/logs"');
   });
+
+  // Every /reports/<id> is this one shell: built as /reports, it marked Your reports current
+  // for every visitor of anyone's report (raid log verdict r3). The island marks it for the owner.
+  it('marks no Your reports door: the shell is anyone’s report', async () => {
+    const container = await createPageContainer();
+    const html = await container.renderToString(Reports);
+    const door = html.match(
+      /<a[^>]*class="[^"]*door[^"]*"[^>]*href="\/reports"[^>]*>|<a[^>]*href="\/reports"[^>]*class="[^"]*door[^"]*"[^>]*>/,
+    );
+    expect(door?.[0]).toBeDefined();
+    expect(door?.[0]).not.toContain('aria-current');
+  });
 });

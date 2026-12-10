@@ -7,7 +7,7 @@
      the tab's own line inside the Plate. -->
 <script lang="ts">
   import EmptyState from '../ui/EmptyState.svelte';
-  import type { Placement } from '../../lib/report/percentile';
+  import { parseCell, type Placement } from '../../lib/report/percentile';
   import { compact, percent } from '../../lib/format/number';
   import { formatRate } from '../../lib/report/frame';
   import type { Actor, RosterRow } from '../../lib/report/types';
@@ -18,7 +18,6 @@
   import StatTable from '../ui/StatTable.svelte';
   import ActorRow from './ActorRow.svelte';
   import CopyCsv from './CopyCsv.svelte';
-  import { parseLabel, parseText, percentileToken } from '../../lib/report/format';
 
   type ActorTab = 'damage-done' | 'healing' | 'damage-taken';
 
@@ -112,17 +111,7 @@
   function figures(actor: Actor): StatFigure[] {
     const placed = percentiles.get(actor.guid);
     return [
-      ...(parse
-        ? [
-            placed === undefined
-              ? { value: parseFallback || '–', muted: true }
-              : {
-                  value: parseText(placed.percentile),
-                  color: percentileToken(placed.percentile),
-                  label: parseLabel(placed.percentile),
-                },
-          ]
-        : []),
+      ...(parse ? [parseCell(placed, parseFallback)] : []),
       { value: `${mark}${compact(actor.effective)}` },
       { value: formatRate(timeOf(actor) === 0 ? 0 : actor.effective / (timeOf(actor) / 1000)) },
       { value: total === 0 ? '0%' : percent((actor.effective / total) * 100) },

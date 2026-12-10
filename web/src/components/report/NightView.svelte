@@ -14,7 +14,7 @@
   import { formatRate } from '../../lib/report/frame';
   import type { Night, NightPlayer } from '../../lib/report/night';
   import type { StatFigure } from '../../lib/ui/stat-table';
-  import { compact, counted, percent } from '../../lib/format/number';
+  import { compact, counted, EMPTY_FIGURE, percent } from '../../lib/format/number';
   import { lowPerformers, lowTail, type LowMark } from '../../lib/report/low-performers';
   import Select from '../ui/Select.svelte';
   import Section from '../ui/Section.svelte';
@@ -60,6 +60,7 @@
 
   const PLAYER_COLUMNS = [
     { id: 'pulls', label: 'Pulls' },
+    { id: 'ilvl', label: 'ilvl' },
     { id: 'damage', label: 'Damage' },
     { id: 'dps', label: 'DPS' },
     { id: 'healing', label: 'Healing' },
@@ -104,6 +105,9 @@
     const mark = lowMarks.get(player.guid);
     return [
       { value: String(player.fights) },
+      player.item_level
+        ? { value: String(player.item_level) }
+        : { value: EMPTY_FIGURE, muted: true, label: 'No item level in the log' },
       { value: compact(player.damage_done) },
       { value: formatRate(player.dps), note: noteFor(mark, 'DPS') },
       { value: compact(player.healing_done) },
@@ -130,7 +134,7 @@
         testid="night-players-boss"
         onchange={(event) => (slice = (event.currentTarget as HTMLSelectElement).value)}
       />{/if}<CopyCsv lines={csvLines} inHead />{/snippet}
-  <!-- Eight figures beside the name: the name keeps a floor (a raider's full name and spec) and the
+  <!-- Nine figures beside the name: the name keeps a floor (a raider's full name and spec) and the
        panel scrolls sideways rather than squeezing it to a letter a line. -->
   <div class="night-players">
     <StatTable
@@ -148,6 +152,7 @@
           bar={false}
           figures={playerFigures(player)}
           phone={`${phoneRate(player)} in ${counted(player.fights, 'pull')}${lowTail(lowMarks.get(player.guid))}`}
+          nameTitle={display.text}
           testid={`night-player-${player.guid}`}
         >
           {#snippet icon()}<Crest cls={cell.class} size={28} />{/snippet}
@@ -173,11 +178,14 @@
   .night-players :global(.ui-st) {
     --st-name: minmax(176px, 2fr);
   }
-  /* A Forever name is first name and surname: it holds one line, the panel scrolls before it folds. */
-  .night-players :global(.ui-st-name),
-  .night-players :global(.ui-st-name > *) {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+  /* A Forever name is first name and surname: from 768 it holds one line and the panel scrolls
+     before it folds; on a phone it wraps whole rather than losing its surname to an ellipsis. */
+  @media (min-width: 768px) {
+    .night-players :global(.ui-st-name),
+    .night-players :global(.ui-st-name > *) {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
   }
 </style>

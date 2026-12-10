@@ -74,8 +74,19 @@ interface Props {
   /** The share card's version, for a card drawn from data (the tier lists): a new version is a
    *  new og:image URL, so Reddit and Discord fetch the new card instead of their cached one. */
   ogVersion?: string;
+  /** The path the side nav marks its door from, when it is not `path`: a shell served for many
+   *  urls (every /reports/<id>) marks none of the list it is named after. Defaults to `path`. */
+  navPath?: string;
 }
-const { title, description, path, canonicalPath = path, jsonLd = [], ogVersion } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  canonicalPath = path,
+  jsonLd = [],
+  ogVersion,
+  navPath = path,
+} = Astro.props;
 const ogImage = `${SITE_URL}/og${path === '/' ? '/index' : path}.png${ogVersion === undefined ? '' : `?v=${ogVersion}`}`;
 const site = SITE_URL;
 const fullTitle = pageTitle(path, title);
@@ -359,7 +370,7 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
         sits in the one page frame (.page-column) and the footer ends the column. Below 1024 the
         top bar is the phone bar and its Menu opens the side nav as a drawer. */}
     <div class="app">
-      <SideNav path={path}>
+      <SideNav path={navPath}>
         <NavGuild client:idle-after-load slot="guild" />
       </SideNav>
       <div class="shell-page" id={SHELL_PAGE_ID}>

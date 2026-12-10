@@ -1,6 +1,6 @@
 // web/src/lib/report/percentile.test.ts
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createPercentileLoader, percentileKey } from './percentile';
+import { createPercentileLoader, noParseReason, parseCell, parseMetric, percentileKey } from './percentile';
 
 const API = 'https://api.foreversixty.test';
 type GlobalFetch = (...args: Parameters<typeof fetch>) => Promise<Response>;
@@ -105,5 +105,68 @@ describe('parse percentiles', () => {
     expect(await loader.load([query])).toEqual({ placements: new Map(), unavailable: false });
     expect(await loader.load([query])).toEqual({ placements: new Map(), unavailable: false });
     expect(upstream).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a parse waits for its bracket', () => {
+  it('keeps a bracket under the minimum sample as no parse, with how far it has to go', async () => {
+    const upstream = vi.fn<GlobalFetch>(
+      async () =>
+        new Response(
+          JSON.stringify({
+            ok: false,
+            data: null,
+            error: { code: 'too_few_logs', fields: { ranked: '2', min_sample: '20' } },
+            request_id: 'r',
+          }),
+          { status: 404, headers: { 'content-type': 'application/json' } },
+        ),
+    );
+    vi.stubGlobal('fetch', upstream);
+    const loader = createPercentileLoader(API);
+    const { placements } = await loader.load([query]);
+    expect(placements.get(percentileKey(query))).toEqual({
+      percentile: null,
+      ranked: 2,
+      why: 'Too few logs of this spec yet (2 of 20)',
+    });
+    await loader.load([query]);
+    expect(upstream).toHaveBeenCalledTimes(1);
+  });
+
+  it('prints no parse as the placeholder with its reason on hover, never a number', () => {
+    const thin = { percentile: null, ranked: 2, why: 'Too few logs of this spec yet (2 of 20)' };
+    expect(parseCell(thin, '')).toEqual({
+      value: '–',
+      muted: true,
+      note: 'Too few logs of this spec yet (2 of 20)',
+    });
+    expect(parseCell(undefined, 'wipe')).toEqual({ value: 'wipe', muted: true });
+    expect(parseCell({ percentile: 98.6, ranked: 40 }, '')).toMatchObject({
+      value: '98',
+      label: '98th percentile',
+    });
+  });
+});
+
+describe('what a row is parsed on', () => {
+  it.each([
+    ['summary', 'dps', 'dps'],
+    ['summary', 'healer', 'hps'],
+    ['summary', 'tank', null],
+    ['damage-done', 'dps', 'dps'],
+    ['damage-done', 'healer', null],
+    ['damage-done', 'tank', null],
+    ['healing', 'healer', 'hps'],
+    ['healing', 'dps', null],
+    ['damage-taken', 'dps', null],
+  ])('%s, %s: %s', (tab, role, metric) => {
+    expect(parseMetric(tab, role)).toBe(metric);
+  });
+
+  it('says why a row has none', () => {
+    expect(noParseReason('summary', 'tank')).toBe('Tanks are not parsed');
+    expect(noParseReason('damage-done', 'healer')).toBe('Healers are parsed on healing');
+    expect(noParseReason('healing', 'dps')).toBe('Parsed on damage');
   });
 });

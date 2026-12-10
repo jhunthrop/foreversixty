@@ -64,7 +64,6 @@
     type FightEntry,
     type ReportFile,
     type ReportMeta,
-    type RosterRow,
     type Summary,
   } from '../../lib/report/types';
   import {
@@ -80,7 +79,7 @@
   import ActorTable from '../coach/GatedActorTable.svelte';
   import DeathsTab from './DeathsTab.svelte';
   import NightView from './NightView.svelte';
-  import { nightPost } from '../../lib/report/pulls';
+  import { bossHistories, nightPost, pullPost } from '../../lib/report/pulls';
   import { wipeRead } from '../../lib/report/wipe';
   import WipeRead from './WipeRead.svelte';
   import PullCompare from './PullCompare.svelte';
@@ -163,7 +162,13 @@
     playerGuids,
     type ReportFilters,
   } from '../../lib/report/filters';
-  import { createPercentileLoader, percentileKey, type Placement } from '../../lib/report/percentile';
+  import {
+    createPercentileLoader,
+    noParseReason,
+    parseMetric,
+    percentileKey,
+    type Placement,
+  } from '../../lib/report/percentile';
   import activeBuild from '../../data/active-build.json';
   import { loadTalents } from '../../lib/planner/load';
   import { encounterSlug as slugFor } from '../../lib/rankings/api';
@@ -1034,24 +1039,6 @@
     return castSince ? null : death.at_ms;
   }
 
-  /**
-   * The metric a table tab's Parse column places every row on, the way Warcraft Logs
-   * does: damage per second on Damage Done and healing per second on Healing, each row
-   * among ranked kills by its own spec, so a healer has a damage parse and a tank has
-   * one too. Damage Taken has no parse: taking more is not doing better.
-   */
-  function tabMetric(tab: string, row: RosterRow): { metric: string; value: number } | null {
-    if (tab === 'healing') return { metric: 'hps', value: row.hps };
-    if (tab === 'damage-taken') return null;
-    return { metric: 'dps', value: row.dps };
-  }
-
-  /** The Summary tab's headline parse: healers on healing, everyone else, tanks too, on damage. */
-  function roleMetric(row: RosterRow): { metric: string; value: number } {
-    if (row.role === 'healer') return { metric: 'hps', value: row.hps };
-    return { metric: 'dps', value: row.dps };
-  }
-
   // Percentiles mean a fight's whole-fight role metric against the rankings, so they are
   // asked for only on an encounter kill at the full window. A brushed window's number is
   // not a parse, and saying otherwise would be worse than saying nothing.
@@ -1094,25 +1081,29 @@
     // One query per roster row that has a spec, kept beside its GUID so the answers can be
     // put back on the right rows. Summary picks each row's role metric; a table tab asks
     // for its own metric for every row.
-    const wanted = summary.roster
-      .filter((row) => row.spec !== undefined && row.spec !== '')
-      .flatMap((row) => {
-        const picked = tab === 'summary' ? roleMetric(row) : tabMetric(tab, row);
-        if (picked === null) return [];
-        return [
-          {
-            guid: row.guid,
-            query: {
-              encounterId,
-              difficulty,
-              spec: row.spec ?? '',
-              phase,
-              metric: picked.metric,
-              value: Math.round(picked.value * 100) / 100,
-            },
+    // A row its role is not parsed on here (a tank anywhere, a healer on Damage done) asks
+    // nothing and says why in its cell (lib/report/percentile.ts parseMetric).
+    const specced = summary.roster.filter((row) => row.spec !== undefined && row.spec !== '');
+    const unparsed = specced
+      .filter((row) => parseMetric(tab, row.role) === null)
+      .map((row) => [row.guid, { percentile: null, ranked: 0, why: noParseReason(tab, row.role) }] as const);
+    const wanted = specced.flatMap((row) => {
+      const metric = parseMetric(tab, row.role);
+      if (metric === null) return [];
+      return [
+        {
+          guid: row.guid,
+          query: {
+            encounterId,
+            difficulty,
+            spec: row.spec ?? '',
+            phase,
+            metric,
+            value: Math.round((metric === 'hps' ? row.hps : row.dps) * 100) / 100,
           },
-        ];
-      });
+        },
+      ];
+    });
 
     percentilesPending = true;
     void loader.load(wanted.map((entry) => entry.query)).then(({ placements, unavailable }) => {
@@ -1123,7 +1114,7 @@
       // assigned whole to `percentiles` (already $state) below, the same reasoning the
       // `summaries` cache above gives for its own eslint-disable.
       // eslint-disable-next-line svelte/prefer-svelte-reactivity
-      const next = new Map<string, Placement>();
+      const next = new Map<string, Placement>(unparsed);
       for (const entry of wanted) {
         const found = placements.get(percentileKey(entry.query));
         if (found !== undefined) next.set(entry.guid, found);
@@ -1606,11 +1597,12 @@
     'dispels',
     'resources',
   ]);
-  /** The tables' Parse column: a boss pull's, and gone while the rankings did not answer, so a
+  /** The tables' Parse column: a boss kill's (a wipe is not ranked, so the column would only
+   *  repeat "wipe"), and gone while the rankings did not answer, so a
    *  column of question marks never stands in for figures; the line over the table says so and
    *  offers Try again. */
   const parseColumn = $derived(
-    showParse && fight?.kind === 'encounter' && !percentilesUnavailable && !reportFlagged,
+    showParse && fight?.kind === 'encounter' && fight.kill && !percentilesUnavailable && !reportFlagged,
   );
   /** A flagged report is not ranked: no Parse column, and one line over the table says why. */
   const reportFlagged = $derived((meta?.flagged ?? '') !== '');
@@ -1808,6 +1800,15 @@
       spellIcon = icons;
     });
   });
+  /** One boss pull as plain text for Discord; none for trash or before the pull's summary lands. */
+  function thisPullPost(): (() => string) | undefined {
+    if (fight === null || fight.kind !== 'encounter' || summary === null) return undefined;
+    const loaded = new Map([[fight.index, summary]]);
+    const history = bossHistories(fights, loaded).find((boss) => boss.name === fight?.name);
+    const row = history?.pulls.find((pull) => pull.index === fight?.index);
+    if (history === undefined || row === undefined) return undefined;
+    return () => pullPost(heading, history.name, row, `${reportUrl()}?fight=${row.index}`);
+  }
   /** The report's own link, no view state: what the night's Discord post ends with. */
   function reportUrl(): string {
     return `${window.location.origin}/reports/${reportId}`;
@@ -1850,7 +1851,7 @@
       post={trashMode ? undefined : () => nightPost(heading, night?.histories ?? [], reportUrl())}
     />
   {:else if fight !== null && !nightMode}
-    <ThisPull facts={pullFacts} {simHref} />
+    <ThisPull facts={pullFacts} {simHref} post={thisPullPost()} />
   {/if}
 {/snippet}
 
@@ -2078,6 +2079,7 @@
               <RatingPanel
                 {reportId}
                 fightIndex={state.fight}
+                boss={fight?.name ?? ''}
                 roster={scoped.roster.map((row) => ({ guid: row.guid, name: row.name, class: row.class }))}
                 tabHref={hrefWith({ tab: 'rating' })}
               />
@@ -2173,7 +2175,7 @@
           {:else if state.tab === 'queries'}
             <QueriesRail />
           {:else if state.tab === 'rating'}
-            <RatingRail ratings={ratingState.data} {roster} />
+            <RatingRail ratings={ratingState.data} boss={fight?.name ?? ''} {roster} />
           {:else if state.tab === 'deaths' && !isTrashPull && summary !== null}
             <!-- Beside the deaths: the boss abilities that did the hurting, with the Mechanics › link. -->
             <KeyMechanics {summary} {spellIcon} tabHref={hrefWith({ tab: 'mechanics' })} />
@@ -2525,6 +2527,7 @@
             <ratingTabLazy.current
               {reportId}
               fightIndex={state.fight}
+              boss={fight?.name ?? ''}
               {roster}
               source={scopeKey}
               onSelectPlayer={(guid) => patch({ source: guid })}

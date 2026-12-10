@@ -9,8 +9,16 @@ import { counted, EMPTY_FIGURE } from '../format/number';
 import type { StatFigure } from '../ui/stat-table';
 import type { Death, FightEntry, Summary } from './types';
 
-/** A pull shorter than this with no deaths and no kill is a reset, not an attempt. */
+/**
+ * A reset, not an attempt: a pull shorter than RESET_MS that lost at most RESET_MAX_DEATHS
+ * players and left the boss at RESET_MIN_BOSS_PCT or above (or showed no boss health at all).
+ * Pulled and dropped, someone caught on the way out: Priestess of the Eclipse pulls of 3 to 7 s
+ * on report intw7rravd2v. One rule for the pull table, the select, the night counts and the
+ * Discord post.
+ */
 export const RESET_MS = 20_000;
+export const RESET_MAX_DEATHS = 1;
+export const RESET_MIN_BOSS_PCT = 99.5;
 
 export type PullResult = 'kill' | 'wipe' | 'reset' | 'live';
 
@@ -58,19 +66,26 @@ export interface BossHistory {
   pulls: PullRow[];
 }
 
-/** Kill, wipe, reset (a short pull nobody died in) or live. */
+/** The boss's health when a wipe ended; undefined when the log has none (absent, or the -1 sentinel). */
+export function wipeBossPct(fight: Pick<FightEntry, 'boss_health_pct'>): number | undefined {
+  const health = fight.boss_health_pct;
+  return health !== undefined && health !== null && health >= 0 ? health : undefined;
+}
+
+/** Kill, wipe, reset (see RESET_MS) or live. */
 export function pullResult(
-  fight: Pick<FightEntry, 'kill' | 'in_progress' | 'duration_ms' | 'deaths'>,
+  fight: Pick<FightEntry, 'kill' | 'in_progress' | 'duration_ms' | 'deaths' | 'boss_health_pct'>,
 ): PullResult {
   if (fight.in_progress) return 'live';
   if (fight.kill) return 'kill';
-  return fight.duration_ms < RESET_MS && (fight.deaths ?? 0) === 0 ? 'reset' : 'wipe';
+  const boss = wipeBossPct(fight);
+  const untouched = boss === undefined || boss >= RESET_MIN_BOSS_PCT;
+  const short = fight.duration_ms < RESET_MS && (fight.deaths ?? 0) <= RESET_MAX_DEATHS;
+  return short && untouched ? 'reset' : 'wipe';
 }
 
 function bossPctOf(fight: FightEntry): number | undefined {
-  if (fight.kill) return 0;
-  const health = fight.boss_health_pct;
-  return health !== undefined && health !== null && health >= 0 ? health : undefined;
+  return fight.kill ? 0 : wipeBossPct(fight);
 }
 
 /** A logged unit's display name; a creature keeps its own. */
@@ -234,4 +249,23 @@ export function nightPost(heading: string, histories: readonly BossHistory[], ur
   // A boss only reset (pulled and dropped) was never attempted: it has no line.
   const attempted = histories.filter((boss) => boss.kills + boss.wipes > 0);
   return [`${heading} · ${tally}`, ...attempted.map(bossPostLine), url].join('\n');
+}
+
+/** A pull's result in words: "Kill in 4:44", "Wipe at 47.5% in 2:21", "Reset after 0:07". */
+function pullOutcomeText(row: PullFigures): string {
+  const time = clockDuration(row.duration_ms);
+  if (row.result === 'kill') return `Kill in ${time}`;
+  if (row.result === 'reset') return `Reset after ${time}`;
+  if (row.result === 'live') return `Live, ${time} in`;
+  return row.bossPct === undefined ? `Wipe in ${time}` : `Wipe at ${bossPctText(row.bossPct)} in ${time}`;
+}
+
+/**
+ * One pull as plain text for Discord: the heading with the boss and pull number, the result with
+ * its deaths and first death, the link to the pull.
+ */
+export function pullPost(heading: string, boss: string, row: PullRow, url: string): string {
+  const facts = [pullOutcomeText(row), counted(row.deaths, 'death')];
+  if (row.firstDeath !== undefined && row.firstDeath !== null) facts.push(firstDeathLine(row.firstDeath));
+  return [`${heading} · ${boss} pull ${row.pull}`, facts.join(' · '), url].join('\n');
 }

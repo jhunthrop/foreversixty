@@ -31,6 +31,7 @@ const ROSTER = [{ guid: 'Player-4184-000000A1', name: 'Simfury', class: 'Warrior
 interface RatingPanelProps {
   reportId: string;
   fightIndex: number;
+  boss: string;
   roster: { guid: string; name: string; class?: string }[];
   tabHref: string;
   apiBase?: string;
@@ -41,6 +42,7 @@ function renderPanel(overrides: Partial<RatingPanelProps> = {}): string {
     props: {
       reportId: 'fixture2abcd',
       fightIndex: 3,
+      boss: 'Old Gloomlurker',
       roster: ROSTER,
       tabHref: '?tab=rating',
       ...overrides,

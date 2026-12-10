@@ -14,15 +14,9 @@
   import SpellIcon from '../ui/SpellIcon.svelte';
   import { unitLabel } from '../../lib/report/names.svelte';
   import { specCell, type UnitClass } from '../../lib/report/roster-class';
-  import {
-    classColorVar,
-    parseLabel,
-    parseText,
-    percentileToken,
-    wholeFightMark,
-  } from '../../lib/report/format';
+  import { classColorVar, wholeFightMark } from '../../lib/report/format';
   import { formatRate } from '../../lib/report/frame';
-  import type { Placement } from '../../lib/report/percentile';
+  import { parseCell, type Placement } from '../../lib/report/percentile';
   import type { RosterRow, Summary } from '../../lib/report/types';
   import type { StatColumn, StatFigure, StatSort } from '../../lib/ui/stat-table';
   import { reportCopy } from '../../lib/report/copy';
@@ -140,17 +134,7 @@
   function figures(row: RosterRow): StatFigure[] {
     const placed = percentiles.get(row.guid);
     const low = lowMarks.get(row.guid);
-    const parse: StatFigure[] = showParse
-      ? [
-          placed === undefined
-            ? { value: parseFallback || NO_FIGURE, muted: true }
-            : {
-                value: parseText(placed.percentile),
-                color: percentileToken(placed.percentile),
-                label: parseLabel(placed.percentile),
-              },
-        ]
-      : [];
+    const parse: StatFigure[] = showParse ? [parseCell(placed, parseFallback)] : [];
     return [
       ...parse,
       ...pairs.flatMap((pair) => {

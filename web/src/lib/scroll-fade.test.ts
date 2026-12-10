@@ -49,6 +49,17 @@ describe('updateScrollFade', () => {
     expect(fits.parentElement?.hasAttribute('data-fade-start')).toBe(false);
     expect(fits.parentElement?.hasAttribute('data-fade-end')).toBe(false);
   });
+
+  // The report's strip ends in the wide-screen More, hidden below 1760 (a zero box): the end
+  // fade reads the last tab that shows, or a phone's clipped strip had no cue at all.
+  it('measures the end against the last child that shows', () => {
+    const scroller = strip([0, 100], [0, 50], [50, 140]);
+    const hidden = document.createElement('button');
+    hidden.getBoundingClientRect = () => rect(0, 0);
+    scroller.append(hidden);
+    updateScrollFade(scroller);
+    expect(scroller.parentElement?.hasAttribute('data-fade-end')).toBe(true);
+  });
 });
 
 describe('revealInStrip', () => {

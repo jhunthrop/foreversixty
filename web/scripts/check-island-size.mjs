@@ -78,7 +78,10 @@ const BUDGETS = [
   // Closure 165,000 since batch L lane E (2026-11-11): the report's empties, errors and filter
   // popover moved onto the shared EmptyState, LoadError (the busy Button with its spinner) and
   // FilterPopover; the fixture build read 163,673 against 161,872. One copy of each, site-wide.
-  { file: 'dist/report-island.js', limitBytes: 140 * 1024, closureLimitBytes: 165000 },
+  // Closure 165,000 -> 167,000, raid log r3 (2026-12-10): the parse floor's reasons, the reset
+  // rule, the not-rated line and the pull's Copy summary; the fixture build read 165,377 against
+  // 163,846 on the branch point.
+  { file: 'dist/report-island.js', limitBytes: 140 * 1024, closureLimitBytes: 167000 },
   // The sim island is the planner's gear grid plus the report's tables plus a run control.
   // 90 KB gzipped is roughly twice what those parts weigh today and well under the report's
   // ceiling; sim.wasm is not counted, since it is a separate immutable asset fetched after
@@ -213,7 +216,10 @@ const PAGE_ISLAND_BUDGETS = [
   // Closure 17,276 -> 17,800, batch L (2026-11-11): the shared Crest, CharacterName and crest.css (lane D) and the shared states, copy and retry (lane E) ride in every island's startup closure; measured on the box's fixture and real-data builds of the merged tree, which read the same, with the usual ~2% slack. listbox read 17,460.
   // Closure 17,800 -> 18,000, book redesign integration (2026-12-08): lib/ui/primitives.ts gained
   // the control bar's caption and tablet-only fields and the row hairline; measured 17,809.
-  { component: 'listbox', limitBytes: 10.5 * 1024, closureLimitBytes: 18000 },
+  // Closure 18,000 -> 18,400, raid log r3 (2026-12-10): lib/format/duration.ts now has a report
+  // importer through lib/report/pulls.ts, so the bundler splits it into its own 408-byte chunk
+  // that the shared format chunk pulls in; no listbox code changed. Measured 18,164 against 17,722.
+  { component: 'listbox', limitBytes: 10.5 * 1024, closureLimitBytes: 18400 },
   // The top bar's utilities (spec 2026-12-07-top-bar.md): the next raid, Boost, Messages and the
   // bell with their counts, on every page signed in, hydrated after load. Measured 4,293 gzipped
   // (closure 60,702, most of it the Svelte runtime and the me query every shell island shares) on

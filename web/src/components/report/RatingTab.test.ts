@@ -36,6 +36,7 @@ const ROSTER = [{ guid: 'Player-4184-000000A1', name: 'Simfury', class: 'Warrior
 interface RatingTabProps {
   reportId: string;
   fightIndex: number;
+  boss: string;
   roster: { guid: string; name: string; class?: string }[];
   source: string;
   onSelectPlayer: (guid: string) => void;
@@ -47,6 +48,7 @@ function renderTab(overrides: Partial<RatingTabProps> = {}): string {
     props: {
       reportId: 'fixture2abcd',
       fightIndex: 3,
+      boss: 'Old Gloomlurker',
       roster: ROSTER,
       source: SOURCE_FRIENDLIES,
       onSelectPlayer: () => {},

@@ -81,6 +81,8 @@ export interface ReportRatings {
   kill: boolean;
   kill_time_band: string;
   model_version: string;
+  /** The logs of a spec a percentile part waits for; absent from an API that predates it. */
+  min_sample?: number;
   players: RatingCardPlayer[];
 }
 

@@ -21,6 +21,7 @@
     RATING_LOADING,
     basisColumn,
     basisSentence,
+    fightNotRatedLine,
     momentText,
     orderedComponents,
     partDefinition,
@@ -42,6 +43,7 @@
   let {
     reportId,
     fightIndex,
+    boss,
     roster,
     source,
     onSelectPlayer,
@@ -50,6 +52,8 @@
   }: {
     reportId: string;
     fightIndex: number;
+    /** The pull's boss, for the line a fight nobody could be rated on reads. */
+    boss: string;
     roster: { guid: string; name: string; class?: string }[];
     source: string;
     onSelectPlayer: (guid: string) => void;
@@ -76,6 +80,9 @@
         ? withGuids
         : withGuids.filter((row) => row.guid === source),
   );
+
+  /** One line for the whole fight when nobody on it could be rated (raid log verdict r3 R3-2). */
+  const notRated = $derived(fightNotRatedLine(fetcher.data?.players ?? [], boss, fetcher.data?.min_sample));
 
   const COLUMNS: readonly StatColumn[] = [
     { id: 'score', label: 'Of 100' },
@@ -218,6 +225,8 @@
       {@render line(ratingCopy.fetchFailed, 'rating-tab-error', true)}
     {:else if source === SOURCE_ENEMIES}
       {@render line(ratingCopy.enemiesHaveNone, 'rating-tab-enemies')}
+    {:else if notRated !== null}
+      {@render line(notRated, 'rating-tab-not-rated')}
     {:else if visible.length === 0 && withGuids.length === 0}
       {@render line(ratingCopy.tabEmpty, 'rating-tab-empty')}
     {:else if visible.length === 0}

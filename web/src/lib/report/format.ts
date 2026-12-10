@@ -4,6 +4,7 @@
 // with tabular numerals (the `numeric` utility), per design/DESIGN-SYSTEM.md.
 
 import { killCounts, killCountsLabel } from './kill-counts';
+import { PULL_RESULT_LABEL, pullResult, wipeBossPct } from './pulls';
 import type { FightEntry, Phase, Taunt } from './types';
 import { compact, ordinal, percent, thousands } from '../format/number';
 import { CLASS_SLUGS } from '../ui/primitives';
@@ -99,7 +100,17 @@ export function joinFacts(...parts: readonly string[]): string {
  * the group killed. '' for trash indexed before engine 0.6.0, which has no true count.
  */
 export function outcomeLabel(
-  fight: Pick<FightEntry, 'kind' | 'kill' | 'in_progress' | 'mob_deaths' | 'group_kills' | 'boss_health_pct'>,
+  fight: Pick<
+    FightEntry,
+    | 'kind'
+    | 'kill'
+    | 'in_progress'
+    | 'mob_deaths'
+    | 'group_kills'
+    | 'boss_health_pct'
+    | 'duration_ms'
+    | 'deaths'
+  >,
   phase = '',
 ): string {
   if (fight.in_progress) return 'Live';
@@ -108,10 +119,12 @@ export function outcomeLabel(
     return counts === null ? '' : killCountsLabel(counts);
   }
   if (fight.kill) return 'Kill';
+  // A pull dropped in its first seconds reads as the pull history reads it (lib/report/pulls.ts).
+  if (pullResult(fight) === 'reset') return PULL_RESULT_LABEL.reset;
   // "Wipe 23%": how far the pull got, which is what separates one wipe from the next.
   // With phases curated for the boss, how far is also which phase it died in.
-  const health = fight.boss_health_pct;
-  const wipe = health !== undefined && health >= 0 ? `Wipe ${Math.round(health)}%` : 'Wipe';
+  const health = wipeBossPct(fight);
+  const wipe = health !== undefined ? `Wipe ${Math.round(health)}%` : 'Wipe';
   return phase === '' ? wipe : `${wipe} · in ${phase}`;
 }
 

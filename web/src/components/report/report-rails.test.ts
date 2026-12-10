@@ -14,6 +14,7 @@ describe('RatingRail', () => {
     const body = render(RatingRail, {
       props: {
         roster: ROSTER,
+        boss: 'Old Gloomlurker',
         ratings: {
           fight_index: 3,
           kill: true,
@@ -46,10 +47,48 @@ describe('RatingRail', () => {
   });
 
   it('draws nothing without ratings: the Rating panel beside it already says why', () => {
-    const body = render(RatingRail, { props: { roster: ROSTER, ratings: null } }).body;
+    const body = render(RatingRail, {
+      props: { roster: ROSTER, boss: 'Old Gloomlurker', ratings: null },
+    }).body;
     expect(body).not.toContain(ratingCopy.noRatingForTrash);
     expect(body).not.toContain(ratingCopy.cappedRule);
     expect(body).not.toContain('data-testid="rating-rail"');
+  });
+});
+
+describe('RatingRail on a fight nobody could be rated on', () => {
+  it('draws no rail: the tab says why in one line', () => {
+    const player = {
+      player_key: 'k',
+      player_name: 'Barion-Oathbringer-PvP-US',
+      class: 'Paladin',
+      spec: 'Protection',
+      role: 'tank',
+      overall: 0,
+      overall_uncapped: 0,
+      overall_capped: false,
+      coverage: 0.3,
+      insufficient: true,
+      insufficient_reason: 'not enough logs to score output',
+      basis: '' as const,
+      components: [],
+    };
+    const body = render(RatingRail, {
+      props: {
+        roster: ROSTER,
+        boss: 'Old Gloomlurker',
+        ratings: {
+          fight_index: 20,
+          kill: true,
+          kill_time_band: 'typical',
+          model_version: 'v1',
+          min_sample: 20,
+          players: [player],
+        },
+      },
+    }).body;
+    expect(body).not.toContain('data-testid="rating-rail"');
+    expect(body).not.toContain(ratingCopy.insufficient);
   });
 });
 

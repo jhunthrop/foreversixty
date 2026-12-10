@@ -7,7 +7,7 @@
   import EmptyState from '../ui/EmptyState.svelte';
   import { unitLabel } from '../../lib/report/names.svelte';
   import { classColorVar } from '../../lib/report/format';
-  import { ratingColour } from '../../lib/report/rating-card';
+  import { fightNotRatedLine, ratingColour } from '../../lib/report/rating-card';
   import { createReportRatingsFetch } from '../../lib/rating/report-ratings.svelte';
   import { ratingCopy } from '../../lib/rating/copy';
   import { classForPlayer, guidForPlayer } from '../../lib/rating/roster-join';
@@ -19,12 +19,15 @@
   let {
     reportId,
     fightIndex,
+    boss,
     roster,
     tabHref,
     apiBase = undefined,
   }: {
     reportId: string;
     fightIndex: number;
+    /** The pull's boss, for the line a fight nobody could be rated on reads. */
+    boss: string;
     roster: { guid: string; name: string; class?: string }[];
     /** The Rating tab's url, kept with the fight. */
     tabHref: string;
@@ -36,6 +39,7 @@
     fetcher.load(reportId, fightIndex);
   });
 
+  const notRated = $derived(fightNotRatedLine(fetcher.data?.players ?? [], boss, fetcher.data?.min_sample));
   const rows = $derived(
     (fetcher.data?.players ?? []).map((player) => ({ player, guid: guidForPlayer(player, roster) })),
   );
@@ -55,6 +59,8 @@
     <EmptyState inset message={ratingCopy.noRatingForTrash} testid="rating-panel-none" />
   {:else if fetcher.status === 'failed'}
     <EmptyState inset message={ratingCopy.fetchFailed} role="alert" testid="rating-panel-error" />
+  {:else if notRated !== null}
+    <EmptyState inset message={notRated} testid="rating-panel-not-rated" />
   {:else if rows.length === 0}
     <EmptyState inset message={ratingCopy.panelEmpty} testid="rating-panel-empty" />
   {:else}

@@ -9,6 +9,8 @@
 // beside a number that is already correct, and a failed ranking service must never be the
 // reason a table does not render.
 import { API_BASE_URL } from '../planner/config';
+import type { StatFigure } from '../ui/stat-table';
+import { parseLabel, parseText, percentileToken } from './format';
 
 export interface PercentileQuery {
   encounterId: number;
@@ -23,11 +25,62 @@ export function percentileKey(query: PercentileQuery): string {
   return [query.encounterId, query.difficulty, query.spec, query.phase, query.metric, query.value].join('|');
 }
 
-/** Where a value sits in its bracket, and how many ranked kills the bracket holds. */
+/**
+ * Where a value sits in its bracket, and how many ranked kills the bracket holds; or no parse
+ * (`percentile` null) and why, for a bracket under the API's minimum sample or a row its role
+ * is not parsed on.
+ */
 export interface Placement {
-  percentile: number;
+  percentile: number | null;
   /** 0 when the API predates the count. */
   ranked: number;
+  /** Why there is no parse: the cell's hover. */
+  why?: string;
+}
+
+/** The figure a parse means: the damage tables rank damage, the healing tables healing. */
+export type ParseMetric = 'dps' | 'hps';
+
+/**
+ * The metric a row is parsed on, the way Warcraft Logs does it, or null for none: healers on
+ * healing, damage dealers on damage, each on the tab that shows that figure (Summary shows
+ * both). Tanks are not parsed: their damage is threat work, not their job's measure.
+ */
+export function parseMetric(tab: string, role: string): ParseMetric | null {
+  if (role === 'tank') return null;
+  const metric: ParseMetric = role === 'healer' ? 'hps' : 'dps';
+  if (tab === 'summary') return metric;
+  if (tab === 'damage-done') return metric === 'dps' ? metric : null;
+  if (tab === 'healing') return metric === 'hps' ? metric : null;
+  return null;
+}
+
+/** Why `parseMetric` gave a row none, for its cell's hover. */
+export function noParseReason(tab: string, role: string): string {
+  if (role === 'tank') return 'Tanks are not parsed';
+  if (tab === 'damage-taken') return 'Damage taken has no parse';
+  if (role === 'healer' && tab !== 'healing') return 'Healers are parsed on healing';
+  return 'Parsed on damage';
+}
+
+/** The hover of a bracket the API holds too few kills in to call a parse. */
+function tooFewWhy(ranked: number, minSample: number): string {
+  return `Too few logs of this spec yet (${ranked} of ${minSample})`;
+}
+
+/** The placeholder of a Parse cell with no number. */
+const EMPTY_PARSE = '–';
+
+/** A parse cell: the floored figure in its colour, or the placeholder with why on hover. */
+export function parseCell(placed: Placement | undefined, fallback: string): StatFigure {
+  if (placed === undefined) return { value: fallback || EMPTY_PARSE, muted: true };
+  if (placed.percentile === null)
+    return { value: EMPTY_PARSE, muted: true, ...(placed.why ? { note: placed.why } : {}) };
+  return {
+    value: parseText(placed.percentile),
+    color: percentileToken(placed.percentile),
+    label: parseLabel(placed.percentile),
+  };
 }
 
 /** The placements that came back, and whether any row's request failed outright. */
@@ -46,6 +99,25 @@ export interface PercentileLoader {
 
 const CONCURRENCY = 6;
 const REQUEST_TIMEOUT_MS = 8000;
+
+/**
+ * A 404's answer: a bracket under the minimum sample ("too_few_logs", with how many it ranks
+ * and needs) is no parse with its reason; anything else is nothing ranked (null).
+ */
+async function thinBracket(response: Response): Promise<Placement | null> {
+  try {
+    const envelope = (await response.json()) as {
+      error?: { code?: string; fields?: { ranked?: string; min_sample?: string } };
+    };
+    const error = envelope.error;
+    if (error?.code !== 'too_few_logs') return null;
+    const ranked = Number(error.fields?.ranked ?? 0);
+    const minSample = Number(error.fields?.min_sample ?? 0);
+    return { percentile: null, ranked, why: tooFewWhy(ranked, minSample) };
+  } catch {
+    return null;
+  }
+}
 
 export function createPercentileLoader(apiBase: string = API_BASE_URL): PercentileLoader {
   // null remembers "nothing is ranked in that bracket": the API's 404 is as final as a
@@ -75,7 +147,7 @@ export function createPercentileLoader(apiBase: string = API_BASE_URL): Percenti
         }),
       );
       if (response.status === 404) {
-        cache.set(key, null);
+        cache.set(key, await thinBracket(response));
         return true;
       }
       if (!response.ok) return false;

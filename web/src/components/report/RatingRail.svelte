@@ -13,17 +13,22 @@
   import { classTone } from '../../lib/ui/primitives';
   import Crest from '../ui/Crest.svelte';
   import Figure from '../ui/Figure.svelte';
-  import { ratingColour } from '../../lib/report/rating-card';
+  import { fightNotRatedLine, ratingColour } from '../../lib/report/rating-card';
   import Row from '../ui/Row.svelte';
   import Section from '../ui/Section.svelte';
 
   let {
     ratings,
+    boss,
     roster,
   }: {
     ratings: ReportRatings | null;
+    /** The pull's boss: a fight nobody could be rated on has no rail (its tab says why). */
+    boss: string;
     roster: { guid: string; name: string; class?: string }[];
   } = $props();
+
+  const notRated = $derived(fightNotRatedLine(ratings?.players ?? [], boss, ratings?.min_sample));
 
   const rows = $derived(
     (ratings?.players ?? []).map((player) => {
@@ -33,9 +38,10 @@
   );
 </script>
 
-<!-- Only with ratings to list: without them the Rating panel beside it already says why (logs lane
-     review 2026-11-09), and the cap has nothing to cap. -->
-{#if rows.length > 0}
+<!-- Only with ratings to list: without them, or when nobody on the fight could be rated, the
+     Rating tab beside it already says why in one line (logs lane review 2026-11-09, raid log
+     verdict r3 R3-2), and the cap has nothing to cap. -->
+{#if rows.length > 0 && notRated === null}
   <div class="flex flex-col gap-[var(--section-gap)]" data-testid="rating-rail">
     <Section title={ratingCopy.panelHeading} panel>
       <div data-testid="rating-rail-rows">

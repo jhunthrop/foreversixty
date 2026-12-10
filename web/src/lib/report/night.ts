@@ -7,7 +7,7 @@
 import type { Fact } from '../ui/facts';
 import { phaseReached } from './format';
 import { encounterKey, mechanicRowKey } from './mechanics';
-import { bossHistories, type BossHistory } from './pulls';
+import { bossHistories, pullResult, wipeBossPct, type BossHistory } from './pulls';
 import { abilityKey } from './types';
 import type {
   Actor,
@@ -48,7 +48,9 @@ export interface NightPlayer {
   class?: string;
   spec?: string;
   role: string;
-  /** Pulls this player was in. */
+  /** The item level the latest pull logged; absent when no pull logged one. */
+  item_level?: number;
+  /** Pulls this player took part in (tookPart). */
   fights: number;
   /** Their pulls' durations added up: what the per-second figures divide by. */
   time_ms: number;
@@ -110,16 +112,18 @@ function foldBoss(bosses: Map<string, NightBoss>, fight: FightEntry): void {
     deaths: 0,
     fights: [],
   };
+  const result = pullResult(fight);
   boss.pulls += 1;
-  boss.kills += fight.kill ? 1 : 0;
-  boss.wipes += fight.kill ? 0 : 1;
+  boss.kills += result === 'kill' ? 1 : 0;
+  // Resets are pulls, not wipes: the pull history's rule (lib/report/pulls.ts).
+  boss.wipes += result === 'wipe' ? 1 : 0;
   boss.time_ms += fight.duration_ms;
   boss.deaths += fight.deaths;
   boss.fights.push(fight.index);
   if (fight.kill && (boss.best === undefined || fight.duration_ms < boss.best.duration_ms))
     boss.best = { index: fight.index, duration_ms: fight.duration_ms };
-  const health = fight.boss_health_pct;
-  if (!fight.kill && health !== undefined && health >= 0)
+  const health = wipeBossPct(fight);
+  if (result === 'wipe' && health !== undefined)
     boss.lowest_wipe_pct = Math.min(boss.lowest_wipe_pct ?? 100, health);
   bosses.set(fight.name, boss);
 }
@@ -159,6 +163,17 @@ function emptyPlayer(row: RosterEntry): NightPlayer {
   };
 }
 
+/**
+ * Whether a roster row took part in its pull: did something, took a hit or died. A pull
+ * dropped in its first seconds lists the whole raid, most of it idle; those rows are no
+ * pull of theirs, for the count or the time the rates divide by.
+ */
+function tookPart(row: RosterEntry): boolean {
+  return (
+    row.active_ms > 0 || row.damage_done > 0 || row.healing_done > 0 || row.damage_taken > 0 || row.deaths > 0
+  );
+}
+
 /** One player's row with one more pull added. */
 function addPull(
   player: NightPlayer,
@@ -177,6 +192,7 @@ function addPull(
     damage_taken: player.damage_taken + row.damage_taken,
     deaths: player.deaths + row.deaths,
     class: row.class || player.class,
+    item_level: row.item_level || player.item_level,
     by_fight: [
       ...player.by_fight,
       {
@@ -208,7 +224,7 @@ export function nightPlayers(
   for (const fight of fights) {
     const summary = summaries.get(fight.index);
     if (summary === undefined) continue;
-    for (const row of summary.roster) {
+    for (const row of summary.roster.filter(tookPart)) {
       const player = players.get(row.guid) ?? emptyPlayer(row);
       players.set(row.guid, addPull(player, row, fight, summary.duration_ms, pullOf(fight)));
       if (row.spec) noteSpec(specTime, row.guid, row.spec, summary.duration_ms);

@@ -75,6 +75,39 @@ export function ratingColour(score: number): string {
   return percentileToken(score);
 }
 
+/** The reasons a part is left out that a whole fight can lack, read off the API's codes. */
+const SAMPLE_SHORT = 'not_enough_samples';
+const NO_TABLE = 'no_mechanics_table';
+const WIPE = 'wipe';
+
+/**
+ * One line for a fight on which nobody could be rated (raid log verdict r3 R3-2), saying why
+ * and what a rating needs, in place of a "Not rated" card per player; null while anyone on
+ * the fight has a rating, or with no players at all.
+ */
+export function fightNotRatedLine(
+  players: readonly RatingCardPlayer[],
+  boss: string,
+  minSample: number | undefined,
+): string | null {
+  if (players.length === 0 || !players.every((player) => player.insufficient)) return null;
+  const reasons = new Set(
+    players.flatMap((player) => player.components.filter((part) => part.excluded).map((part) => part.reason)),
+  );
+  const lacks = [
+    reasons.has(SAMPLE_SHORT)
+      ? `too few logged kills of each spec${minSample ? ` (${minSample} needed)` : ''}`
+      : '',
+    reasons.has(NO_TABLE) ? 'no mechanics table yet' : '',
+  ].filter((part) => part !== '');
+  const bossLacks = lacks.length === 0 ? '' : `${boss} has ${lacks.join(' and ')}`;
+  if (reasons.has(WIPE))
+    return `Not rated: a wipe has no output score${bossLacks === '' ? '' : `, and ${bossLacks}`}.`;
+  return bossLacks === ''
+    ? 'Not rated: too little of this fight could be measured.'
+    : `Not rated: ${bossLacks}.`;
+}
+
 /** `0:12 · Kick`, or the spell alone when the moment has no time. */
 export function momentText(moment: RatingMoment): string {
   const name = moment.spell_name ?? 'Unnamed';
