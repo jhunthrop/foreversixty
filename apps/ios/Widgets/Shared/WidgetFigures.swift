@@ -251,7 +251,7 @@ struct WidgetFigures: Equatable, Sendable {
         }
     }
 
-    /// `Next raid, Onyxia's Lair, Thursday 8 pm, in 2 days 2 hours. You are In as DPS. 24 of 40 signed up.`
+    /// `Next raid, Onyxia's Lair, Thursday 8 pm, in 2 days 2 hours. Your answer: Going, as DPS. 24 of 40 signed up.`
     private static func spoken(_ raid: WidgetNextRaid, kind: WidgetTagKind, role: String, count: Countdown?, clock: WidgetClock) -> String {
         let when = count?.spoken ?? (raid.status == "cancelled" ? Copy.widgetCancelled : Copy.widgetNow)
         var parts = [Copy.widgetA11yRaid(zone: raid.zoneName, when: clock.spokenDayTime(raid.startsAt), countdown: when)]

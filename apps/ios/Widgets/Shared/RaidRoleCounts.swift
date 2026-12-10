@@ -18,12 +18,15 @@ struct RaidRoleCounts: Equatable, Sendable {
     static let meleeGroup = "melee"
 
     /// The answers that count as coming: Going (`in`) and Late. The app's SignupState reads the same set,
-    /// and the widget and notification extensions count with it.
+    /// and the widget and notification extensions count with it; the signed figure (24) is both.
     static let comingStates: Set<String> = ["in", "late"]
+    /// The answer a role figure counts: Going only, as the web's comp grid and the Discord roster do.
+    static let goingState = "in"
 
-    /// The signups In or Late, counted by role; a damage raider not in melee counts as ranged.
+    /// The Going signups by role; a damage raider not in melee counts as ranged. A role is short by its
+    /// target minus these; its Late stand beside it (`late(_:)`), never in the count.
     static func of(_ raid: RaidView) -> RaidRoleCounts {
-        let coming = raid.signups.filter { comingStates.contains($0.state) }
+        let coming = raid.signups.filter { $0.state == goingState }
         let damage = coming.filter { group($0.role) == dps }
         let melee = damage.filter { $0.group == meleeGroup }.count
         return RaidRoleCounts(
@@ -33,6 +36,15 @@ struct RaidRoleCounts: Equatable, Sendable {
             ranged: damage.count - melee
         )
     }
+
+    /// Who is late by role, from the server's `late_groups` (zeros without it).
+    static func late(_ raid: RaidView) -> RaidRoleCounts {
+        let late = raid.counts.lateGroups
+        return RaidRoleCounts(tanks: late?.tanks ?? 0, healers: late?.healers ?? 0, melee: late?.melee ?? 0, ranged: late?.ranged ?? 0)
+    }
+
+    /// `1 late` under a role, nil when nobody in it is late.
+    static func lateNote(_ n: Int) -> String? { n > 0 ? Copy.sharedRaidRoleLate(n: n) : nil }
 
     /// The count for a role group (`tank`, `healer`, `dps`).
     func count(_ wire: String) -> Int {

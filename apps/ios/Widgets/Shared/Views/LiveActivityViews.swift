@@ -139,7 +139,7 @@ struct RaidLiveLockView: View {
         }
     }
 
-    /// `Olympus XXVII · You are In`.
+    /// `Olympus XXVII · Going`.
     static func answerLine(_ attributes: RaidActivityAttributes, _ state: RaidActivityAttributes.ContentState) -> String {
         Copy.liveAnswer(guild: attributes.guildName, state: WidgetFigures.stateWord(state.myState) ?? Copy.widgetNotSignedUp)
     }
@@ -153,7 +153,7 @@ struct RaidLiveLockView: View {
         return "\(when) · \(Copy.liveCounts(in: inCount, late: late, tanks: tanks, healers: healers))"
     }
 
-    /// `Invites for Onyxia's Lair in 38 minutes. You are In.`; the countdown is not read per tick.
+    /// `Invites for Onyxia's Lair in 38 minutes. Your answer: Going.`; the countdown is not read per tick.
     static func spoken(_ attributes: RaidActivityAttributes, _ state: RaidActivityAttributes.ContentState, now: Date) -> String {
         if state.status == "cancelled" { return "\(attributes.zoneName), \(Copy.widgetCancelled)" }
         let span = Copy.widgetA11yMinutes(n: max(0, Countdown(from: now, to: state.targetDate).totalMinutes))
@@ -163,7 +163,7 @@ struct RaidLiveLockView: View {
             : Copy.liveA11yRaid(zone: attributes.zoneName, span: span, state: word)
     }
 
-    /// `You are In · DPS · Thandrel`: the Island's expanded line.
+    /// `Going · DPS · Thandrel`: the Island's expanded line.
     static func you(_ attributes: RaidActivityAttributes, _ state: RaidActivityAttributes.ContentState) -> String {
         Copy.liveYou(
             state: WidgetFigures.stateWord(state.myState) ?? Copy.widgetNotSignedUp,

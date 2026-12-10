@@ -12,7 +12,7 @@ struct IntentAnswersTests {
     func signedUp() throws {
         let raid = try SystemStory.raid()
         #expect(answers.signedUp(state: "in", raid: raid, characterName: "Lightningbolltz", role: "dps")
-            == "You are Going for Onyxia's Lair, Thursday at 8 pm, as DPS on Lightningbolltz. 25 of 40 signed up.")
+            == "Onyxia's Lair, Thursday at 8 pm: Going, as DPS on Lightningbolltz. 25 of 40 signed up.")
     }
 
     @Test("the voice confirmation")
@@ -27,7 +27,7 @@ struct IntentAnswersTests {
     @Test("next raid, answered and unanswered")
     func nextRaid() throws {
         let raid = try #require(SystemStory.widget().nextRaid)
-        #expect(answers.nextRaid(raid) == "Onyxia's Lair, Thursday at 8 pm. You are Going. 25 of 40 signed up.")
+        #expect(answers.nextRaid(raid) == "Onyxia's Lair, Thursday at 8 pm. Your answer: Going. 25 of 40 signed up.")
         let open = try #require(WidgetFixtures.widget("widget.get", patch: [
             "my": .object(["state": .null, "spec": .string("Elemental"), "role": .string("dps")]), "signed_up": .number(24),
         ]).nextRaid)
@@ -42,10 +42,10 @@ struct IntentAnswersTests {
 
     @Test("who is coming, with and without anyone late")
     func whoIsComing() throws {
-        #expect(answers.whoIsComing(try SystemStory.raid()) == "25 of 40 signed up: 3 tanks, 6 healers, 15 DPS, 1 late.")
+        #expect(answers.whoIsComing(try SystemStory.raid()) == "25 of 40 signed up: 3 tanks, 6 healers, 14 DPS, 1 late.")
         let onTime = try SystemStory.raid(counts: ["in": 20, "late": 0, "tanks": 1, "healers": 5, "dps": 14])
-        // The roles come from the sign-ups (Going plus Late), the late part from the counts.
-        #expect(answers.whoIsComing(onTime) == "20 of 40 signed up: 3 tanks, 6 healers, 15 DPS.")
+        // The roles count Going from the sign-ups (the Late are their own part, from the counts).
+        #expect(answers.whoIsComing(onTime) == "20 of 40 signed up: 3 tanks, 6 healers, 14 DPS.")
     }
 
     @Test("the Spotlight raid title")

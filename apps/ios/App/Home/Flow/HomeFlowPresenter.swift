@@ -303,21 +303,26 @@ struct HomeFlowPresenter {
         ]
     }
 
-    /// Who is coming by role from the one count model (rows 1 and 2): against the comp target the four
-    /// meters (`Melee 6 of 12`, dark ledger ios-2), the plain count without (`Tanks 3 · Healers 6 · Damage 15`).
+    /// Going by role from the one count model (rows 1 and 2): against the comp target the four meters
+    /// (`Melee 6/12`, `1 late` under it, `6 short`), the plain Going count without (`Tanks 3 · Healers 6 · Damage 14`).
     func tally(_ raid: RaidView) -> [RoleLineContent] {
         let counts = RaidRoleCounts.of(raid)
+        let late = RaidRoleCounts.late(raid)
         guard let target = raid.compTarget else {
             return [
                 (Copy.raidGroupTanks, counts.tanks), (Copy.raidGroupHealers, counts.healers), (Copy.homeRaidDamage, counts.damage),
             ].map { RoleLineContent(role: $0.0, have: $0.1, want: nil, names: "") }
         }
         return [
-            (Copy.raidGroupTanks, counts.tanks, target.tanks),
-            (Copy.raidGroupHealers, counts.healers, target.healers),
-            (Copy.raidGroupMelee, counts.melee, target.melee),
-            (Copy.raidGroupRanged, counts.ranged, target.ranged),
-        ].map { RoleLineContent(role: $0.0, have: $0.1, want: $0.2, names: "") }
+            (Copy.raidGroupTanks, counts.tanks, target.tanks, late.tanks),
+            (Copy.raidGroupHealers, counts.healers, target.healers, late.healers),
+            (Copy.raidGroupMelee, counts.melee, target.melee, late.melee),
+            (Copy.raidGroupRanged, counts.ranged, target.ranged, late.ranged),
+        ].map { role in
+            var line = RoleLineContent(role: role.0, have: role.1, want: role.2, names: "")
+            line.late = role.3
+            return line
+        }
     }
 
     func ready(_ check: ReadyCheck?) -> HomeLine? {

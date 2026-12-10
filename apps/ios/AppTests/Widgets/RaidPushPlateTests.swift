@@ -20,12 +20,14 @@ struct RaidPushPlateTests {
         let signed = raid.counts.signedIn + raid.counts.late
         #expect(RaidPushPlateView.signedLine(raid) == raid.size.map { Copy.raidCount(n: signed, size: $0) } ?? Copy.raidCountNoSize(n: signed))
         let meters = RaidPushPlateView.meters(raid)
-        // Going plus Late by role, as Home's plate: Tanks, Healers, Melee, Ranged.
+        // Going by role, as Home's plate: Tanks 3/4, Healers 6/8, Melee 6/12 with 1 late, Ranged 8/16.
         let counts = RaidRoleCounts.of(raid)
+        #expect(counts == RaidRoleCounts(tanks: 3, healers: 6, melee: 6, ranged: 8))
         if let target = raid.compTarget {
             #expect(meters.map(\.label) == [Copy.raidGroupTanks, Copy.raidGroupHealers, Copy.raidGroupMelee, Copy.raidGroupRanged])
             #expect(meters.map(\.want) == [target.tanks, target.healers, target.melee, target.ranged])
             #expect(meters.map(\.have) == [counts.tanks, counts.healers, counts.melee, counts.ranged])
+            #expect(meters.map(\.late) == [nil, nil, Copy.sharedRaidRoleLate(n: 1), nil])
         } else {
             #expect(meters.isEmpty)
         }

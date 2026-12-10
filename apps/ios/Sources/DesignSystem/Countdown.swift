@@ -98,12 +98,15 @@ public struct FSTally: View {
         public let want: Int
         /// The shortfall in words (`3 short`), drawn under the role in wipe red; nil when met.
         public let short: String?
+        /// Who is late in the role (`1 late`), outside the count, drawn under the meter in muted ink.
+        public let late: String?
 
-        public init(label: String, have: Int, want: Int, short: String? = nil) {
+        public init(label: String, have: Int, want: Int, short: String? = nil, late: String? = nil) {
             self.label = label
             self.have = have
             self.want = want
             self.short = short
+            self.late = late
         }
 
         public var id: String { label }
@@ -156,6 +159,9 @@ public struct FSTally: View {
                     .lineLimit(1)
                     .minimumScaleFactor(Self.fit)
                     FSMeter(fraction: item.fraction, tone: item.met ? .kill : .gold)
+                    if let late = item.late {
+                        Text(late).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).lineLimit(1).minimumScaleFactor(Self.fit)
+                    }
                     if let short = item.short, !item.met {
                         Text(short).type(FSType.small).foregroundStyle(FSColor.wipe).lineLimit(1).minimumScaleFactor(Self.fit)
                     }

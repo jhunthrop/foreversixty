@@ -54,15 +54,16 @@ struct RaidPushPlateView: View {
         return [starts, clock.clock(raid.startsAt), signedLine(raid)].joined(separator: separator)
     }
 
-    /// The four roles counted Going plus Late (`Tanks`, `Healers`, `Melee`, `Ranged`), as Home's plate.
-    static func roles(_ raid: RaidView) -> [(label: String, have: Int, want: Int?)] {
+    /// The four roles counted Going, with who is Late in each (`Tanks`, `Healers`, `Melee`, `Ranged`), as Home's plate.
+    static func roles(_ raid: RaidView) -> [(label: String, have: Int, want: Int?, late: Int)] {
         let counts = RaidRoleCounts.of(raid)
+        let late = RaidRoleCounts.late(raid)
         let target = raid.compTarget
         return [
-            (Copy.raidGroupTanks, counts.tanks, target?.tanks),
-            (Copy.raidGroupHealers, counts.healers, target?.healers),
-            (Copy.raidGroupMelee, counts.melee, target?.melee),
-            (Copy.raidGroupRanged, counts.ranged, target?.ranged),
+            (Copy.raidGroupTanks, counts.tanks, target?.tanks, late.tanks),
+            (Copy.raidGroupHealers, counts.healers, target?.healers, late.healers),
+            (Copy.raidGroupMelee, counts.melee, target?.melee, late.melee),
+            (Copy.raidGroupRanged, counts.ranged, target?.ranged, late.ranged),
         ]
     }
 
@@ -71,12 +72,15 @@ struct RaidPushPlateView: View {
         guard raid.compTarget != nil else { return [] }
         return roles(raid).compactMap { role in
             role.want.map { want in
-                FSTally.Item(label: role.label, have: role.have, want: want, short: want > role.have ? Copy.raidRoleShortBy(n: want - role.have) : nil)
+                FSTally.Item(
+                    label: role.label, have: role.have, want: want,
+                    short: want > role.have ? Copy.raidRoleShortBy(n: want - role.have) : nil, late: RaidRoleCounts.lateNote(role.late)
+                )
             }
         }
     }
 
-    /// `Tanks 3 · Healers 6 · Melee 7 · Ranged 8` when the guild set no target.
+    /// `Tanks 3 · Healers 6 · Melee 6 · Ranged 8` (Going) when the guild set no target.
     static func countsLine(_ raid: RaidView) -> String {
         roles(raid).map { "\($0.label) \($0.have)" }.joined(separator: separator)
     }
