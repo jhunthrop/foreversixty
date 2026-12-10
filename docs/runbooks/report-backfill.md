@@ -164,12 +164,23 @@ What it does:
 - refuses a report flagged anything but `tampered` (a `metrics_mismatch` clears itself when a
   re-sent bundle verifies), a private report, and a run without `--report`.
 
-It does not restore execution scores (the nightly validation job writes them again), nor
-anything on the rating path: `coach_profiles` are written by the rater's fight hook
-(`coach.ProfileWriter`) and the stored Forever Score of the report's players moves with their
-next rated fight; this command runs neither. The `moderation` log keeps its
-`removed` line: it is append-only, and the run's own log line (with `operator`) is the
-record of the reinstatement.
+It also rates every fight again from its stored `summary.json` (`RateAndRollUp`, the same
+rating the ingest writes), so a role or score the summary now carries reaches
+`rating_scores`. Rating a kill writes its `coach_profiles` in the same transaction, from the
+build data (`TREE_DATA_DIR`) and the coach rule files (`COACH_DATA_DIR`, default `/coach`);
+without them the whole rating rolls back and the kill keeps its old rows. So:
+
+- **`--apply` needs both directories.** The image has them (`/data`, `/coach`); a run from a
+  checkout sets `TREE_DATA_DIR` as in step 3 and `COACH_DATA_DIR=../data/curated/coach`
+  (from `api/`). An applied run without a readable one of them is refused before it starts.
+- the run line carries `rated` and `rate_failed`; any failed rating is logged as
+  `rerank_rate` with the fight and the command exits non-zero. Running it again is safe.
+  (Report intw7rravd2v, 2026-12-10: a run with no `/coach` re-rated every fight but the two
+  kills, 3 and 20, and logged success; that is why the preflight exists.)
+
+It does not restore execution scores (the nightly validation job writes them again). The
+`moderation` log keeps its `removed` line: it is append-only, and the run's own log line
+(with `operator`) is the record of the reinstatement.
 
 **Deploy the sample fix first.** Until the API carries it, a report whose fights contain any
 event kind the Parquet reader could not name (`WORLD_MARKER_*`, `DAMAGE_SPLIT`,
@@ -179,7 +190,8 @@ completion. The command must also exist at the deployed sha the worktree sits at
 ```bash
 # Steps 1 to 3 of "The commands" above, then, from /tmp/forever-deployed/api with the same env:
   ... go run ./cmd/api rerank-report --report intw7rravd2v            # dry run
-  ... go run ./cmd/api rerank-report --report intw7rravd2v --apply    # owner approves
+  ... COACH_DATA_DIR=../data/curated/coach \
+      go run ./cmd/api rerank-report --report intw7rravd2v --apply    # owner approves
 ```
 
 Verify, read-only:

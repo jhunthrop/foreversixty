@@ -79,16 +79,25 @@ type FightRater interface {
 // rate rates a fight the server just wrote. A failure is logged and never fails the write:
 // the fight and its ranking stand, and the next write or rerank rates it again.
 func (d Deps) rate(ctx context.Context, rep reports.Report, index int, encounterID int64, at time.Time, sum summary.Summary) {
+	if err := d.rateFight(ctx, rep, index, encounterID, at, sum); err != nil {
+		d.logger().Error("parse", "op", "rate", "report", rep.ID, "fight", index, "err", err)
+	}
+}
+
+// rateFight rates one fight from sum when Deps.Rate is set and the fight ranks; a failed
+// rating leaves the fight's earlier rows as they were (RateFight rolls back) and is returned.
+func (d Deps) rateFight(ctx context.Context, rep reports.Report, index int, encounterID int64, at time.Time, sum summary.Summary) error {
 	if d.Rate == nil {
-		return
+		return nil
 	}
 	f, ok := reports.RatedFightOf(rep, index, encounterID, at, sum)
 	if !ok {
-		return
+		return nil
 	}
 	if err := d.Rate.RateAndRollUp(ctx, f); err != nil {
-		d.logger().Error("parse", "op", "rate", "report", rep.ID, "fight", index, "err", err)
+		return fmt.Errorf("parse: rate %s/%d: %w", rep.ID, index, err)
 	}
+	return nil
 }
 
 func (d Deps) logger() *slog.Logger {

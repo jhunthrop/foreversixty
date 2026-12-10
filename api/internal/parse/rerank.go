@@ -22,6 +22,9 @@ type RerankResult struct {
 	// Fights is the verified boss fights ranked (or, on a dry run, that would be);
 	// Rows the ranking rows they derive.
 	Fights, Rows int
+	// Rated is the fights rated again from their stored summary; RateFailed the ones whose
+	// rating failed and kept its old rows (the run then fails).
+	Rated, RateFailed int
 }
 
 // Rerank puts a report the raw-sample check wrongly called tampered back into the
@@ -81,27 +84,37 @@ func Rerank(ctx context.Context, d Deps, reportID string, apply bool) (RerankRes
 		if err := d.Rank.WriteFight(ctx, ranked); err != nil {
 			return res, err
 		}
-		d.rateStored(readCtx, rep, f, ranked.FoughtAt)
+		if d.Rate != nil {
+			if err := d.rateStored(readCtx, rep, f, ranked.FoughtAt); err != nil {
+				d.logger().Error("parse", "op", "rerank_rate", "report", rep.ID, "fight", f.Index, "err", err)
+				res.RateFailed++
+			} else {
+				res.Rated++
+			}
+		}
 	}
 	if apply && res.Flag != "" {
-		return res, d.Reports.Flag(ctx, reportID, "")
+		if err := d.Reports.Flag(ctx, reportID, ""); err != nil {
+			return res, err
+		}
+	}
+	if res.RateFailed > 0 {
+		return res, fmt.Errorf("rerank: %d of %d fights of %s kept their old rating (see the rerank_rate errors)",
+			res.RateFailed, res.Fights, reportID)
 	}
 	return res, nil
 }
 
 // rateStored rates a fight again from its stored summary.json, the one the page reads: the
 // Parquet rebuild carries no character sheet, so it is not what a rating reads. A summary
-// that cannot be read is logged and leaves the fight's rating as it was.
-func (d Deps) rateStored(ctx context.Context, rep reports.Report, f reports.FightEntry, at time.Time) {
-	if d.Rate == nil {
-		return
-	}
+// that cannot be read, or a rating that fails, leaves the fight's rating as it was and is
+// returned.
+func (d Deps) rateStored(ctx context.Context, rep reports.Report, f reports.FightEntry, at time.Time) error {
 	sum, err := d.storedSummary(ctx, rep.ID, f.Index)
 	if err != nil {
-		d.logger().Error("parse", "op", "rate", "report", rep.ID, "fight", f.Index, "err", err)
-		return
+		return err
 	}
-	d.rate(ctx, rep, f.Index, f.EncounterID, at, sum)
+	return d.rateFight(ctx, rep, f.Index, f.EncounterID, at, sum)
 }
 
 // storedSummary reads one fight's summary.json back, bounded like every read on this path.

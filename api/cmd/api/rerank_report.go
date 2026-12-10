@@ -13,6 +13,7 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/parse"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
 )
@@ -59,6 +60,9 @@ func runRerankReport(ctx context.Context, log *slog.Logger, args []string) error
 		return err
 	}
 	defer pool.Close()
+	if err := rerankPreflight(cfg, f.apply); err != nil {
+		return err
+	}
 	client := objects(cfg, log)
 	if client == nil {
 		return fmt.Errorf("rerank-report needs R2 credentials")
@@ -72,6 +76,24 @@ func runRerankReport(ctx context.Context, log *slog.Logger, args []string) error
 	log.Info("rerank-report", "report", f.report, "apply", f.apply, "operator", operatorTag())
 	res, err := parse.Rerank(ctx, deps, f.report, f.apply)
 	log.Info("rerank-report", "report", res.ReportID, "applied", res.Applied, "flag", res.Flag,
-		"fights", res.Fights, "rows", res.Rows, "ms", time.Since(began).Milliseconds())
+		"fights", res.Fights, "rows", res.Rows, "rated", res.Rated, "rate_failed", res.RateFailed,
+		"ms", time.Since(began).Milliseconds())
 	return err
+}
+
+// rerankPreflight refuses an applied run that could not re-rate a kill: a kill's rating writes
+// its coach profiles in the same transaction, from the build data and the coach rule files,
+// and rolls back without them. The image has both (/data, /coach); a run from a checkout
+// points TREE_DATA_DIR and COACH_DATA_DIR at data/builds and data/curated/coach.
+func rerankPreflight(cfg config.Config, apply bool) error {
+	if !apply {
+		return nil
+	}
+	if err := readableDir(cfg.TreeDataDir); err != nil {
+		return fmt.Errorf("rerank-report --apply needs TREE_DATA_DIR (data/builds from a checkout): %w", err)
+	}
+	if err := readableDir(cfg.Coach.DataDir); err != nil {
+		return fmt.Errorf("rerank-report --apply needs COACH_DATA_DIR (data/curated/coach from a checkout): %w", err)
+	}
+	return nil
 }

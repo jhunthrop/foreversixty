@@ -95,3 +95,18 @@ func TestRerankRatesEveryFightAgain(t *testing.T) {
 		t.Fatalf("re-rated %v, want %v", rate.indexes(), ranked)
 	}
 }
+
+// A re-rate that fails (a kill whose coach profile cannot be built rolls its rating back) is
+// counted and fails the run: the operator's repair must never report success while a fight
+// keeps its old rating. Production 2026-12-10: fights 3 and 20 of intw7rravd2v kept theirs.
+func TestRerankFailsWhenAFightCannotBeRated(t *testing.T) {
+	d, reportID, _, ranked := tamperedReport(t)
+	d.Rate = &fakeRater{fail: errors.New("coach tables: builds dir: no such file")}
+	res, err := Rerank(context.Background(), d, reportID, true)
+	if err == nil {
+		t.Fatal("a run whose ratings all failed reported success")
+	}
+	if res.RateFailed != len(ranked) || res.Rated != 0 {
+		t.Fatalf("rated %d, failed %d; want 0 and %d", res.Rated, res.RateFailed, len(ranked))
+	}
+}
