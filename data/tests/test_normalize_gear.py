@@ -1545,6 +1545,23 @@ def test_client_rows_carry_their_limit_category():
     assert items[19325].limit_category is None
 
 
+def test_attack_power_against_giants_is_known_and_carries_no_planner_stat():
+    """Strataspike (278614), the Barrow Deeps polearm 1.60.1.71346 brought: slot 3
+    is modifier 130, wowhead Forever's `atkpwrvsgiant` 21. A creature-type bonus
+    like 125, 126 and 129: known (the item is emitted, not refused), no stat."""
+    from pipeline.normalize.gear import STAT_BY_MODIFIER_ID, _stats
+
+    assert STAT_BY_MODIFIER_ID[130] is None
+    row = {
+        "ID": "278614",
+        "StatModifier_bonusStat_0": "3",
+        "StatModifier_bonusAmount_0": "24",
+        "StatModifier_bonusStat_3": "130",
+        "StatModifier_bonusAmount_3": "21",
+    }
+    assert _stats(row) == {"agility": 24}
+
+
 def test_the_mace_skill_modifier_is_known_and_carries_no_planner_stat():
     """Taran Icebreaker (2915) on 1.60.1.70790's hotfixed ItemSparse: slot 0 is
     modifier 100, "Equip: Increased Maces +1" on wowhead Forever. Known (the

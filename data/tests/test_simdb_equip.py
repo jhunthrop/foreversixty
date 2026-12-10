@@ -159,6 +159,17 @@ def test_flat_block_value_is_a_stat():
     assert spell_bonus([23731], effects()).stats == {"block_value": 19.0}
 
 
+def test_expertise_percent_aura_is_the_expertise_stat():
+    """Aura 240 is SPELL_AURA_MOD_EXPERTISE as a flat percentage. 1.60.1.71346's
+    enchant 7875 "Animalistic Expertise" names spell 1213201 "Your melee attacks
+    have $s1% less chance to be Dodged or Parried." with EffectBasePointsF 5:
+    5% expertise, which the engine reads one to one (its client_sets decoder,
+    clientAuraModExpertisePct 240, ExpertiseRatingPerExpertiseChance 1)."""
+    base = next(row for row in effects()[14027] if row["EffectAura"] == "99")
+    row = {**base, "EffectIndex": "0", "EffectAura": "240", "EffectBasePointsF": "5"}
+    assert spell_bonus([1213201], {1213201: [row]}).stats == {"expertise": 5.0}
+
+
 def test_environmental_damage_reduction_grants_nothing_and_does_not_raise():
     """Aura 436 is 'Mod Environmental Damage Taken %', carried by spell 413839
     'Kajaric Icon' (a shaman totem relic): real, classified, and not a stat."""

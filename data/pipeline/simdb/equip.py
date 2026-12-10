@@ -144,6 +144,14 @@ WEAPON_SKILL_BY_SKILL_LINE: dict[int, str | None] = {
 #: EffectAura -> stat key, for the auras whose amount is a flat stat. The four
 #: ids that read EffectMiscValue_0 (13, 22, 29, 30) have their own branches.
 #: 274 is the 1.60 client's flat "Block Value NN"; 564 is the older tables'.
+#: 240 is SPELL_AURA_MOD_EXPERTISE as a flat percentage, added for build
+#: 1.60.1.71346: enchant 7875 "Animalistic Expertise" names spell 1213201
+#: ("Your melee attacks have $s1% less chance to be Dodged or Parried.",
+#: EffectBasePointsF 5), so 5 is 5% expertise. The engine reads the same aura
+#: one to one (sim/core/client_sets.go clientAuraModExpertisePct 240,
+#: ExpertiseRatingPerExpertiseChance 1), and simdb's `expertise` is
+#: StatExpertise. Like every amount here it is a percentage, not the rating
+#: points ItemSparse stat 37 states.
 STAT_AURAS: dict[int, str] = {
     47: "parry",
     49: "dodge",
@@ -158,6 +166,7 @@ STAT_AURAS: dict[int, str] = {
     124: "ranged_attack_power",
     135: "healing",
     138: "melee_haste",
+    240: "expertise",
     274: "block_value",
     AURA_SPELL_CRIT_SCHOOL: "spell_crit",
     AURA_SPELL_CRIT: "spell_crit",

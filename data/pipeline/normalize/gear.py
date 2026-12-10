@@ -259,6 +259,12 @@ STAT_BY_MODIFIER_ID: dict[int, str | None] = {
     # daggers and 103 swords), 94 "Increased Bows +1" (Albinofur Grips 280026),
     # 100 "Increased Maces +1" (Taran Icebreaker 2915), 133 spell damage against
     # Humanoids (Atal'ai Gloves 10787), 137 against Dragonkin (Drakestone 10796).
+    # 130 came with 1.60.1.71346's raid unlock, on one item: Strataspike 278614,
+    # the Barrow Deeps polearm, whose wowhead Forever record states it as
+    # `atkpwrvsgiant` 21, "+21 Attack Power against Giants". A creature-type
+    # bonus like 125, 126 and 129, so no key either: SimItem has no field for a
+    # creature-type bonus, so none of these reaches the engine yet (a known gap,
+    # not a reviewed non-stat).
     93: None,
     94: None,
     100: None,
@@ -280,6 +286,7 @@ STAT_BY_MODIFIER_ID: dict[int, str | None] = {
     127: None,
     128: None,
     129: None,
+    130: None,
     131: None,
     132: None,
     133: None,

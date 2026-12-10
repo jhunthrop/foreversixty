@@ -9,14 +9,17 @@ assignment templates (`api/internal/guilds/raid_bosses_table.go` is generated fr
 when a `Map` row (`MapName_lang`) or a `JournalInstance` row (`Name_lang`) carries the
 announced name exactly; its bosses are the `DungeonEncounter` rows on those maps (and the
 `JournalEncounter` rows of that instance). A map whose name only resembles the announced
-one (2817 Starfall Barrow Den, 2995 Hyjal Crater) is not a tie. A raid the client does not
-name is written with no bosses and the status `not_in_client`.
+one (2817 Starfall Barrow Den, 2995 Hyjal Crater) is not a tie. Where the client's own name
+differs from the announced one, the curated zone states it in `client_name` and the tie is
+exact on that name (1.60.1.71346 names Barrow Deeps' map 3052 "The Barrow Deeps"). A raid
+the client does not name is written with no bosses and the status `not_in_client`.
 
 **Loot** is the boss's `JournalEncounterItem` rows where the client ships the Dungeon
 Journal. 1.60.1.70790 does not (wago answers 400 for all three Journal tables), so a boss
 with no journal loot takes the drops of the build's own `loot.json` raid source of the
-same name (classic-db's creature loot, already filtered to this client) when that source
-names a boss with the encounter's exact name; `loot_source` says which. Every item must be
+raid's client name (loot.json names a raid after its AreaTable zone; classic-db's creature
+loot, already filtered to this client) when that source names a boss with the
+encounter's exact name; `loot_source` says which. Every item must be
 in the build's `items.json`; the ones that are not are counted under `dropped_items`.
 
 **Sources** (all from wago.tools for the build; `fetch` writes them to `raw/`): `Map`,
@@ -191,9 +194,10 @@ def _boss(
 
 def _raid(zone: dict, tables: ClientTables, build: str, items: dict, loot: dict) -> dict:
     name = zone["name"]
-    maps = tables.maps_named(name)
+    client_name = zone.get("client_name", name)
+    maps = tables.maps_named(client_name)
     map_ids = {_int(r, "ID") for r in maps}
-    instances = tables.instances_for(name, map_ids)
+    instances = tables.instances_for(client_name, map_ids)
     map_ids |= {_int(r, "MapID") for r in instances if r.get("MapID")}
     instance_ids = {_int(r, "ID") for r in instances}
     rows = [_row_ref("Map", r, "MapName_lang") for r in maps]
@@ -205,12 +209,13 @@ def _raid(zone: dict, tables: ClientTables, build: str, items: dict, loot: dict)
     ]
     encounters = tables.encounters_on(map_ids)
     bosses = [
-        _boss(tables, e, i + 1, name, instance_ids, items, loot) for i, e in enumerate(encounters)
+        _boss(tables, e, i + 1, client_name, instance_ids, items, loot)
+        for i, e in enumerate(encounters)
     ]
     in_client = bool(maps or instances)
     note = None
     if not in_client:
-        note = f"not in client {build}: no Map or JournalInstance row is named {name!r}"
+        note = f"not in client {build}: no Map or JournalInstance row is named {client_name!r}"
     elif not tables.has_journal:
         note = f"client {build} ships no Dungeon Journal; loot is the build's loot.json source"
     return {

@@ -142,6 +142,56 @@ def test_a_map_whose_name_only_resembles_the_raid_is_not_a_tie(tmp_path):
     assert all(b["encounter_id"] != 9001 for b in raid["bosses"])
 
 
+def test_a_curated_client_name_ties_the_raid_to_the_clients_own_map_name(tmp_path):
+    """1.60.1.71346 names Barrow Deeps' map "The Barrow Deeps" (3052). The curated zone
+    keeps Blizzard's announced name and states the client's in `client_name`; the tie is
+    still exact, on that name."""
+    zones = [
+        {**z, "client_name": "The Barrow Deeps"} if z["key"] == "raid:barrow-deeps" else z
+        for z in ZONES
+    ]
+    maps = [*MAPS, {"ID": 3052, "MapName_lang": "The Barrow Deeps"}]
+    root = _layout(tmp_path, maps=maps)
+    (root / "curated" / "raids" / "first-tier.json").write_text(
+        json.dumps({"zones": zones}), encoding="utf-8"
+    )
+    (root / "builds" / BUILD / "loot.json").write_text(
+        json.dumps(
+            {
+                "sources": [
+                    *LOOT["sources"],
+                    {
+                        "id": "raid:the-barrow-deeps",
+                        "kind": "raid",
+                        "name": "The Barrow Deeps",
+                        "source_origin": "wowhead",
+                        "bosses": [
+                            {
+                                "id": "raid:the-barrow-deeps:9101",
+                                "name": "Chillhowl",
+                                "npc_id": 9101,
+                                "items": [50001],
+                            },
+                        ],
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    _write_csv(
+        root / "builds" / BUILD / "raw" / "DungeonEncounter.csv",
+        [*ENCOUNTERS, {"ID": 3491, "Name_lang": "Chillhowl", "MapID": 3052, "OrderIndex": 0}],
+    )
+    raid = _raid(_doc(root), "raid:barrow-deeps")
+    assert raid["status"] == IN_CLIENT
+    assert raid["name"] == "Barrow Deeps"
+    assert {"table": "Map", "id": 3052, "name": "The Barrow Deeps"} in raid["rows"]
+    # loot.json names its raid source after the client's zone, so the loot ties too.
+    [boss] = raid["bosses"]
+    assert [i["item_id"] for i in boss["loot"]] == [50001]
+
+
 def test_onyxia_ties_by_map_name_and_takes_the_loot_sources_drops(tmp_path):
     raid = _raid(_doc(_layout(tmp_path)), "raid:onyxias-lair")
     assert raid["status"] == IN_CLIENT
