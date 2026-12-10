@@ -23,7 +23,7 @@ import { FS1_PREFIX, decodeFS1 } from '../fs1/fs1';
 import { DataLoadError, loadReference, loadTalents } from '../game/load';
 import type { BuildRecord, TalentFile } from '../game/types';
 import { fetchReportMeta, fetchSummary } from '../report/load';
-import { gearFromCombatant, treeRanksFromTalents } from '../report/planner-link';
+import { gearFromCombatant, treeRanksFromTalents } from '../report/combatant-gear';
 import { classSlugFromName } from '../report/tree-sizes';
 import type { RosterRow } from '../report/types';
 import { fetchMeOnce, requestEnvelope } from '../account/api';

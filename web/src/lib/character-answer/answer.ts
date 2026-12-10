@@ -1,4 +1,4 @@
-// web/src/lib/guides/guide-answer.ts
+// web/src/lib/character-answer/answer.ts
 // The signed-in answer on /guides, a class landing and a spec guide (guides spec 2026-11-08
 // §4.4): the header selector's character (`selectedCharacter`, never the account's first,
 // bug B1) and its next link. On the guide of its own spec below 60 the next step is the
@@ -13,8 +13,9 @@ import type { CurrentCharacter } from '../current-character';
 import { withRuleSpec } from '../character-spec';
 import { descriptorLines } from '../character-header/descriptor';
 import { classSlugFromName } from '../report/tree-sizes';
-import { guidesCopy } from './copy';
-import { bandForLevel, MAX_LEVEL } from './guide-character';
+import { guidesCopy } from '../guides/copy';
+import { MAX_LEVEL } from '../bis/band-levels';
+import { bandForLevel } from './character-bus';
 import { classDisplayName } from '../sim/spec-label';
 
 /** What the page tells the answer about itself. */

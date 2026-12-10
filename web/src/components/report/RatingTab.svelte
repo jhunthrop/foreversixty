@@ -11,7 +11,7 @@
   import CharacterName from '../ui/CharacterName.svelte';
   import { splitUnitName } from '../../lib/characters';
   import { classColorVar } from '../../lib/report/format';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import { SOURCE_ENEMIES, SOURCE_FRIENDLIES } from '../../lib/report/url';
   import { createReportRatingsFetch, type ReportRatingsStatus } from '../../lib/rating/report-ratings.svelte';
   import { ratingCopy, componentLabel } from '../../lib/rating/copy';

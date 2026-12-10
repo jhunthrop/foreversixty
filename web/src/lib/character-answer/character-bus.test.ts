@@ -1,13 +1,13 @@
-// web/src/lib/guides/guide-character.test.ts
+// web/src/lib/character-answer/character-bus.test.ts
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { GuideCharacter } from './guide-answer';
+import type { GuideCharacter } from './answer';
 import {
   bandForLevel,
-  MAX_LEVEL,
   onGuideCharacter,
   publishGuideCharacter,
   resetGuideCharacter,
-} from './guide-character';
+} from './character-bus';
+import { MAX_LEVEL } from '../bis/band-levels';
 
 const BOW: GuideCharacter = {
   name: 'Bow',

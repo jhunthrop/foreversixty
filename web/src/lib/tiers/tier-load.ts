@@ -13,7 +13,7 @@ import { presetLabelFor } from '../bis/presets';
 import { rankingSimHrefFor } from '../bis/sim-link';
 import type { BisBand, BisFile, BisRole, Faction, SpecCatalogEntry } from '../bis/types';
 import type { MovesBasis } from './tier-moves';
-import { loadTalentFile } from '../guides/build-tree';
+import { loadTalentFile } from '../game/talent-file';
 import { indexTalents, type TalentIndex } from '../game/rules';
 import {
   TIER_ROLES,

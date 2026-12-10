@@ -1,4 +1,4 @@
-// web/src/lib/guides/guide-answer-mount.test.ts
+// web/src/lib/character-answer/answer-mount.test.ts
 // @vitest-environment jsdom
 // Paints the answer into ui/CharacterAnswer's own markup as the guides render it (read from the
 // file, so a renamed field fails this test), marks the header character's spec row, and boots from the page's facts:
@@ -9,9 +9,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Me, MeCharacter } from '../account/api';
 import { pointerForCharacter } from '../account/main-character';
 import { CURRENT_CHARACTER_CHANGED, writeCurrent } from '../current-character';
-import type { GuideAnswer as Answer, GuideCharacter } from './guide-answer';
-import { onGuideCharacter, resetGuideCharacter } from './guide-character';
-import { markSpecRows, mountGuideAnswer, paintGuideAnswer } from './guide-answer-mount';
+import type { GuideAnswer as Answer, GuideCharacter } from './answer';
+import { onGuideCharacter, resetGuideCharacter } from './character-bus';
+import { markSpecRows, mountGuideAnswer, paintGuideAnswer } from './answer-mount';
 
 let session: Me | null = null;
 vi.mock('../account/api', () => ({ fetchMeOnce: () => Promise.resolve(session) }));

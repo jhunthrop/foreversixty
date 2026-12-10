@@ -20,15 +20,6 @@ const BLOCKS: Readonly<Record<string, keyof OverviewParts>> = {
   'in a raid': 'raid',
 };
 
-/** Markdown inline marks off a sentence, as plain text. */
-export function plainText(markdown: string): string {
-  return markdown
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 /** `sectionMarkdown` is the raw `## Overview` section, heading line included; `file` names the
  *  guide in the error. Throws on an opening "<Name> is the" line, and on any text before the
  *  first block when the section has blocks. */

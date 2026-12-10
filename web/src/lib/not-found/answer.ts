@@ -1,15 +1,15 @@
 // web/src/lib/not-found/answer.ts
 // The 404's signed-in answer (pages spec 2026-11-08 §4.4, ruling Q6): the header selector's
 // character with its guide and its best in slot at its level band, then a smaller link to its
-// own page. Every other state is the guides' answer (lib/guides/guide-answer.ts). Pure: the
+// own page. Every other state is the guides' answer (lib/character-answer/answer.ts). Pure: the
 // mount feeds it the account read and the pointer.
 import type { Me } from '../account/api';
 import { answerCopy } from '../account/answer-copy';
 import { selectedCharacter } from '../account/hero-character';
 import { characterHref } from '../characters';
 import type { CurrentCharacter } from '../current-character';
-import { guideAnswerFrom, type GuideAnswer } from '../guides/guide-answer';
-import { bandForLevel } from '../guides/guide-character';
+import { guideAnswerFrom, type GuideAnswer } from '../character-answer/answer';
+import { bandForLevel } from '../character-answer/character-bus';
 import { notFoundCopy } from './copy';
 
 /** The index of the smaller third link (`Your character ›`). */

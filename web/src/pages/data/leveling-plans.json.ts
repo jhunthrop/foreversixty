@@ -6,7 +6,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import activeBuild from '../../data/active-build.json';
-import { loadTalentFile } from '../../lib/guides/build-tree';
+import { loadTalentFile } from '../../lib/game/talent-file';
 import { guideLadderOrder, guideLevelingBuilds } from '../../lib/guides/leveling-builds';
 import { guideTipsUrl } from '../../lib/guides/guide-tips';
 import { FIRST_BAND_LEVEL } from '../../lib/bis/landing-bands';

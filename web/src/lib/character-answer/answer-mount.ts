@@ -1,4 +1,4 @@
-// web/src/lib/guides/guide-answer-mount.ts
+// web/src/lib/character-answer/answer-mount.ts
 // Paints the signed-in answer (ui/CharacterAnswer's markup, via GuideAnswer.astro) after load,
 // only when a session is hinted, and again on every change of the header selector's character;
 // only the newest read paints. Plain DOM: the guide pages carry no island above the fold.
@@ -7,8 +7,8 @@ import { onCurrentCharacterChange, readCurrent } from '../current-character';
 import { ANSWER_CREST_PX, paintCrest } from '../class-crest';
 import { classColorVar } from '../report/format';
 import { afterLoad, hasSessionHint } from '../page-load';
-import { answerDetail, guideAnswerFrom, type GuideAnswer, type GuideAnswerPage } from './guide-answer';
-import { publishGuideCharacter } from './guide-character';
+import { answerDetail, guideAnswerFrom, type GuideAnswer, type GuideAnswerPage } from './answer';
+import { publishGuideCharacter } from './character-bus';
 
 type Field = 'crest' | 'name' | 'detail' | 'who' | 'next' | 'links' | 'message' | 'action';
 

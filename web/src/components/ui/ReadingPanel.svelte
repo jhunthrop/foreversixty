@@ -3,7 +3,7 @@
      on one flat panel, the leather's colour with no tile and no glow under the text. Each
      ReadingSection's heading is Marcellus cream with a gilt hairline running on from it to the
      panel's edge (no rule under it, none between sections), each section padded 28/32 (18/16
-     below 768); a paragraph's bold lead-in ("The pull.", lib/guides/markdown.ts markLeadIns) reads in gold. From 1280 the prose keeps
+     below 768); a paragraph's bold lead-in ("The pull.", lib/content-pages/markdown.ts markLeadIns) reads in gold. From 1280 the prose keeps
      its reading measure (70ch) and the lane, behind a gilt hairline, 380 px and the rest. Class,
      quality and faction colours in the lanes sit on the panel, where they clear contrast. Holds
      ReadingSections, or a DatedGroup (a changelog month) drawn the same way. -->

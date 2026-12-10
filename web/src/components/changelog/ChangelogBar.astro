@@ -10,7 +10,7 @@ import Row from '../ui/Row.svelte';
 import Select from '../ui/Select.astro';
 import { changelogCopy } from '../../lib/changelog/copy';
 import { SHOW_PARAM, SHOWS, type ChangelogMonth, type ChangelogShow } from '../../lib/changelog/entries';
-import { guidesCopy } from '../../lib/guides/copy';
+import { contentPagesCopy } from '../../lib/content-pages/copy';
 import type { ControlGroup } from '../../lib/ui/primitives';
 
 interface Props {
@@ -42,8 +42,8 @@ const groups: ControlGroup[] = [
       <span class="cl-toc-select" data-testid="changelog-toc-select">
         <Select
           id="changelog-toc"
-          label={guidesCopy.tocBarLabel}
-          placeholder={guidesCopy.tocBarLabel}
+          label={contentPagesCopy.tocBarLabel}
+          placeholder={contentPagesCopy.tocBarLabel}
           size="dense"
           fit
           align="end"
@@ -51,8 +51,8 @@ const groups: ControlGroup[] = [
         />
       </span>
     )}
-    <nav class="cl-toc-phone" aria-label={guidesCopy.tocBarLabel} data-testid="changelog-toc-phone">
-      <span class="text-label text-muted block pb-1 font-bold">{guidesCopy.tocBarLabel}</span>
+    <nav class="cl-toc-phone" aria-label={contentPagesCopy.tocBarLabel} data-testid="changelog-toc-phone">
+      <span class="text-label text-muted block pb-1 font-bold">{contentPagesCopy.tocBarLabel}</span>
       {months.map((month) => (
         <Row
           title={month.title}

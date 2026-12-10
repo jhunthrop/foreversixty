@@ -13,13 +13,15 @@ import { band60Weights, factionForFirstRace, rankedBisFile } from '../guides/cla
 import { pageUpdatedAt } from '../guides/guide-header';
 import { guideHitCapLine } from '../guides/hit-cap-line';
 import { keyTalentsFor } from '../guides/key-talents';
-import { plainText, splitOverview } from '../guides/overview';
+import { splitOverview } from '../guides/overview';
+import { plainText } from '../text/plain-text';
 import { raceTableFor, specKindOf } from '../guides/race-table';
-import { railStatRows, rankedStatLabels } from '../guides/rail-stats';
+import { railStatRows, rankedStatLabels } from '../bis/rail-stats';
 import { bandTalentHits } from '../guides/talent-hit';
 import { describedBuildTrees, guideRotation } from '../guides/guide-rotation';
 import { type GuideRole, type RotationItem } from '../guides/rotation-lists';
 import { splitSpecSections, type SpecSection } from '../guides/sections';
+import { isoDay } from './changelog-file';
 import type { GuideSource } from './guide-content';
 import { isRealIcon } from '../icons/placeholder';
 
@@ -115,11 +117,6 @@ export interface AppGuideFile {
   sources: AppGuideSourceLink[];
   /** The sections this guide has, in reading order; the section strip draws exactly these. */
   sections: GuideSectionId[];
-}
-
-/** `2026-10-31T…` → `2026-10-31`. */
-export function isoDay(date: Date): string {
-  return date.toISOString().slice(0, 10);
 }
 
 /** The `- ` bullets of a Markdown block, each as plain text. */

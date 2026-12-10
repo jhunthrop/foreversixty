@@ -21,8 +21,7 @@ import { contentPagesCopy } from '../lib/content-pages/copy';
 import { LEGAL_SLUGS, splitDocument, tocFromFor } from '../lib/content-pages/sections';
 import UpdatedStamp from '../components/UpdatedStamp.astro';
 import { FOOTER_LEGAL_LINKS } from '../lib/footer-copy';
-import { guidesCopy } from '../lib/guides/copy';
-import { pageScript } from '../lib/guides/page-script';
+import { pageScript } from '../lib/content-pages/page-script';
 import { articleLd, breadcrumbLd } from '../lib/seo';
 import { REGION } from '../lib/ui/regions';
 
@@ -47,7 +46,7 @@ const tocItems = sections.map((section) => ({ title: section.title, id: section.
 <Base title={title} description={description} path={path} jsonLd={jsonLd}>
   <meta slot="head" property="article:modified_time" content={updated.toISOString()} />
   <main id="main" tabindex="-1" class="pb-(--section-gap)" data-testid="content-page">
-    <Page layout="reading" tocFrom={tocFrom} tocLabel={guidesCopy.tocBarLabel} testid="content-body">
+    <Page layout="reading" tocFrom={tocFrom} tocLabel={contentPagesCopy.tocBarLabel} testid="content-body">
       <PageHeader slot="header" title={title}>
         <UpdatedStamp slot="meta" date={updated} />
         {legal && (
@@ -63,7 +62,7 @@ const tocItems = sections.map((section) => ({ title: section.title, id: section.
       {tocFrom !== 0 && (
         <Toc
           slot="toc"
-          label={guidesCopy.tocBarLabel}
+          label={contentPagesCopy.tocBarLabel}
           items={tocItems}
           current={tocItems[0]?.id}
           testid="content-toc"
@@ -72,7 +71,7 @@ const tocItems = sections.map((section) => ({ title: section.title, id: section.
       {tocFrom !== 0 && (
         <div class="doc-toc-m" data-testid="content-toc-phone">
           <Disclosure
-            summary={guidesCopy.tocBarLabel}
+            summary={contentPagesCopy.tocBarLabel}
             meta={contentPagesCopy.sections(sections.length)}
             eager
           >

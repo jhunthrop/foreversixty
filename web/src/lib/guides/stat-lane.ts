@@ -7,7 +7,7 @@ import { band60Weights } from './class-dps';
 import { guidesCopy } from './copy';
 import { glanceStatRows } from './glance';
 import { guideExpertiseCapLine, guideHitCapLine, type GuideHitCapLine } from './hit-cap-line';
-import { railStatRows, railStatValueText, type RailStatRow } from './rail-stats';
+import { railStatRows, railStatValueText, type RailStatRow } from '../bis/rail-stats';
 import { bandTalentHits } from './talent-hit';
 
 type GuideRole = 'dps' | 'healer' | 'tank';

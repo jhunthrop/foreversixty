@@ -6,7 +6,7 @@
      `onRatings`, so the page fetches the ratings once. -->
 <script lang="ts">
   import { splitUnitName } from '../../lib/characters';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import { ratingCopy } from '../../lib/rating/copy';
   import { classForPlayer, guidForPlayer } from '../../lib/rating/roster-join';
   import type { ReportRatings } from '../../lib/rating/types';

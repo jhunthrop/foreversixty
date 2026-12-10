@@ -16,7 +16,7 @@ import Page from '../components/ui/Page.svelte';
 import PageHeader from '../components/ui/PageHeader.svelte';
 import Plate from '../components/ui/Plate.svelte';
 import classes from '../data/classes.json';
-import { guidesCopy } from '../lib/guides/copy';
+import { contentPagesCopy } from '../lib/content-pages/copy';
 import { notFoundCopy } from '../lib/not-found/copy';
 import { knownPages, SUGGEST_SCRIPT } from '../lib/not-found/suggest';
 import { SPECS } from '../lib/sim/specs';
@@ -39,7 +39,7 @@ const pages = knownPages(
     <Page layout="ledger" testid="not-found-body">
       <PageHeader slot="header" title={notFoundCopy.title}>
         <span slot="meta" id="nf-path" class="nf-path" data-testid="nf-path"></span>
-        <CharacterAnswer slot="answer" label={guidesCopy.answerLabel} id="nf-answer" testid="nf-answer" />
+        <CharacterAnswer slot="answer" label={contentPagesCopy.answerLabel} id="nf-answer" testid="nf-answer" />
       </PageHeader>
       <div id="nf-suggest" data-region={REGION.notes} data-testid="nf-suggest" hidden>
         <Plate frame="framed" flush={false}>

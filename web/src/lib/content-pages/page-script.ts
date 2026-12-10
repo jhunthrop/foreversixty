@@ -1,4 +1,4 @@
-// web/src/lib/guides/page-script.ts
+// web/src/lib/content-pages/page-script.ts
 // The one small script a spec guide runs, inline and after the page has loaded (the same
 // "after paint" rule W.16 set: nothing here is needed for first paint, and the page works
 // without it): it lights the contents rail's current section, `aria-current="location"` on the

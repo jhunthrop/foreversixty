@@ -13,7 +13,7 @@ import activeBuild from '../../data/active-build.json';
 import { bandEntry, loadBisFile, readSpecCatalog } from '../bis/load';
 import { bandReachesTrees } from '../bis/sim-link';
 import type { BisBand, BisFile, Faction } from '../bis/types';
-import { loadTalentFile } from '../guides/build-tree';
+import { loadTalentFile } from '../game/talent-file';
 import { classRows, raceRows } from '../game/reference';
 import { indexTalents } from '../game/rules';
 import { SLOTS, type Slot, type TalentFile } from '../game/types';

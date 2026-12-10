@@ -16,7 +16,7 @@
   import { slotsFromWorn } from '../../lib/gear/paperdoll-slots';
   import { loadItems } from '../../lib/game/load';
   import type { Item } from '../../lib/game/types';
-  import { classSlugOf, wornAtPull } from '../../lib/report/planner-link';
+  import { classSlugOf, wornAtPull } from '../../lib/report/combatant-gear';
   import type { GearItem } from '../../lib/report/types';
 
   let {

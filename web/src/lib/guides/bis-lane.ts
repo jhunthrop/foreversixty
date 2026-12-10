@@ -5,8 +5,8 @@
 // band is in the page as a <template>; only the chosen one is in the document.
 import { specLinkHref } from '../bis/landing-links';
 import { readCurrent } from '../current-character';
-import type { GuideCharacter } from './guide-answer';
-import { bandForLevel, onGuideCharacter } from './guide-character';
+import type { GuideCharacter } from '../character-answer/answer';
+import { bandForLevel, onGuideCharacter } from '../character-answer/character-bus';
 import { rewrapAround } from '../ui/reading-wrap';
 
 /** A stored addon or code build's band (its spent points + 9 is its level), for a visitor whose

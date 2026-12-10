@@ -26,7 +26,7 @@
     judgesPlayers,
     mechanicTable,
   } from '../../lib/report/mechanics';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import { SpellIcons } from '../../lib/report/spell-icons.svelte';
   import Crest from '../ui/Crest.svelte';
   import Row from '../ui/Row.svelte';

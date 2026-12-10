@@ -4,27 +4,12 @@
 // thumbnail): the real, loadable tree `GuideBuildTree.svelte` renders client-side is still
 // the only INTERACTIVE tree on the page (unchanged island) -- these two previews share its
 // own decoder (`decodeFS1`, the FS1 format's own talent-rank grammar) and the same
-// tier/column sort ui/TalentTree renders by, but read the class's talent
-// file straight off disk the way `rotation-view.ts`/`spec-icon.ts` already do for the same
-// reason (Astro's static pages run at build time in Node, never in a browser, so
-// `planner/load.ts`'s `fetch`-based `loadTalents` cannot run here).
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// tier/column sort ui/TalentTree renders by, but read the class's talent file straight off disk
+// (game/talent-file.ts).
 import { bandTreeRanksFrom } from '../talents/tree-ranks';
 import { decodeFS1 } from '../fs1/fs1';
+import { loadTalentFile } from '../game/talent-file';
 import type { Talent, TalentFile } from '../game/types';
-
-function repoRoot(): string {
-  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-}
-
-/** The class's talent file for `build`, read off disk; `undefined` when the build has none. */
-export function loadTalentFile(build: string, classSlug: string): TalentFile | undefined {
-  const file = path.join(repoRoot(), 'data/builds', build, 'talents', `${classSlug}.json`);
-  if (!existsSync(file)) return undefined;
-  return JSON.parse(readFileSync(file, 'utf8')) as TalentFile;
-}
 
 export interface DecodedTalentView extends Talent {
   rank: number;

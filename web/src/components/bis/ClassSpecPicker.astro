@@ -1,12 +1,12 @@
 ---
-// web/src/components/guides/ClassSpecPicker.astro
+// web/src/components/bis/ClassSpecPicker.astro
 // The class and spec picker /guides and /bis share (the lib/class-picker.ts model) (directions mocks b2-guides and the BiS
 // landing, round 5): one panel per class, three across from 1024 and two from 768, each with the
 // class crest and name in the class colour, then its specs in tree order as slim link rows
 // (GuideSpecRow: the spec icon and name, and the hidden "Your spec" Tag the page's answer shows).
 // The class and spec colours sit on the panel, where they clear contrast.
 import Crest from '../ui/Crest.astro';
-import GuideSpecRow from './GuideSpecRow.astro';
+import GuideSpecRow from '../guides/GuideSpecRow.astro';
 import Plate from '../ui/Plate.svelte';
 import Row from '../ui/Row.svelte';
 import type { PickerClass } from '../../lib/class-picker';

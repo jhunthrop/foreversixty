@@ -5,7 +5,7 @@
 // dictionary those models name). The raw BiS file never ships to the browser.
 import { readItemTooltipModel } from '../items/lookup-node';
 import type { ItemTooltipModel } from '../items/tooltip';
-import { readBuildJson } from '../guides/build-files';
+import { readBuildJson } from '../data/build-files';
 import type { TalentIndex } from '../game/rules';
 import { bandLevels, instanceLevels, itemDetails, loadLootFile } from './load';
 import {

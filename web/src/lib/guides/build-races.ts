@@ -5,8 +5,8 @@
 // the two-tree warrior fixture (four classic mage races, no racial sentences); a guide shows
 // the build's races whatever the planner tests run against, so it never reads them there.
 import type { ClassRow, Combo, RaceRow } from '../game/types';
-import { buildIconExists } from '../data/build-files';
-import { readBuildJson, requireBuildJson } from './build-files';
+import { buildIconExists, readBuildJson } from '../data/build-files';
+import { requireBuildJson } from './build-files';
 import { catalogueIconUrl } from '../ui/assets';
 
 interface BuildReference {

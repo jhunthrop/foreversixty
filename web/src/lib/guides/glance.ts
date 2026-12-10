@@ -4,10 +4,10 @@
 // with the spec's filler always there; which stats a player can gear for; the leveller's next
 // talent point; the cheap ranks; the Racials lane in faction groups. Pure over the page's own
 // models, so the page and the mock draw one truth.
-import { readBuildJson } from './build-files';
+import { readBuildJson } from '../data/build-files';
 import type { GuideRaceRow } from './race-table';
 import type { RotationItem } from './rotation-lists';
-import type { RailStatRow } from './rail-stats';
+import type { RailStatRow } from '../bis/rail-stats';
 import type { LadderStep } from './leveling-builds';
 
 /** How many priority lines the plate shows. */

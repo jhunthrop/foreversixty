@@ -4,7 +4,7 @@
 // the island fetches after mount). Keeping the full set out of the HTML keeps it off the first
 // paint's critical path.
 import activeBuild from '../../data/active-build.json';
-import { loadTalentFile } from '../guides/build-tree';
+import { loadTalentFile } from '../game/talent-file';
 import { indexTalents } from '../game/rules';
 import { loadBisFile } from './load';
 import { buildBisPageData, type BisServerPage } from './page-data';

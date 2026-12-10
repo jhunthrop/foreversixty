@@ -5,9 +5,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { CurrentCharacter } from '../current-character';
 import { writeCurrent } from '../current-character';
-import type { GuideCharacter } from './guide-answer';
+import type { GuideCharacter } from '../character-answer/answer';
 import { bisPanelKey, mountBisLane, ownBand, retargetFullList } from './bis-lane';
-import { publishGuideCharacter, resetGuideCharacter } from './guide-character';
+import { publishGuideCharacter, resetGuideCharacter } from '../character-answer/character-bus';
 
 const CODE = (trees: string): string => `FS1:1.60.1.70532:mage:gnome:${trees}:`;
 

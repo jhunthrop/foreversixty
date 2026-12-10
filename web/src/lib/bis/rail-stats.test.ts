@@ -1,8 +1,8 @@
-// web/src/lib/guides/rail-stats.test.ts
+// web/src/lib/bis/rail-stats.test.ts
 import { describe, expect, it } from 'vitest';
 import { railStatRows, railStatValueText, rankedStatLabels } from './rail-stats';
-import { bandEntry, loadBisFile } from '../bis/load';
-import type { BisStatWeight } from '../bis/types';
+import { bandEntry, loadBisFile } from './load';
+import type { BisStatWeight } from './types';
 import { statLabelForSpec } from '../sim/weights-display';
 
 const BUILD = '1.60.1.70374';

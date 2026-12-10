@@ -5,3 +5,5 @@
 export const MIN_BAND = 20;
 export const MAX_BAND = 60;
 export const BAND_STEP = 10;
+/** The level cap: a character at it reads the level-60 band. */
+export const MAX_LEVEL = 60;

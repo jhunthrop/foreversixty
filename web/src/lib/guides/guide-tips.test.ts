@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import activeBuild from '../../data/active-build.json';
 import { talentTipModel, tipFromBundle } from '../tooltips/game-tip';
-import { buildFile, repoRoot } from './build-files';
+import { buildFile, repoRoot } from '../data/build-files';
 import { decodeBuildTrees } from './build-tree';
 import { lineTipKey, proseNames, racialKeyFor, specGuideData } from './guide-tips';
 import { linkProse } from './prose-tips';

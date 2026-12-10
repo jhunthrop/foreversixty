@@ -1,4 +1,4 @@
-// web/src/lib/guides/page-script.test.ts
+// web/src/lib/content-pages/page-script.test.ts
 import { describe, expect, it } from 'vitest';
 import { pageScript } from './page-script';
 

@@ -19,7 +19,7 @@
   import SyncedCrosshair from '../chart/SyncedCrosshair.svelte';
   import { classColorVar, wholeFightMark } from '../../lib/report/format';
   import type { ResourceTrack } from '../../lib/report/types';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import type { StatColumn, StatFigure } from '../../lib/ui/stat-table';
   import { clockDuration } from '../../lib/format/duration';
   import { compact, percent } from '../../lib/format/number';

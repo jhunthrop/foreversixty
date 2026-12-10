@@ -1,4 +1,4 @@
-// web/src/lib/guides/guide-answer.test.ts
+// web/src/lib/character-answer/answer.test.ts
 // The signed-in answer's model (guides spec 2026-11-08 §4.4): its states, the header selector's
 // character (bug B1: never silently the account's first), and the links a character reads on its
 // own spec's guide below 60, at 60, and anywhere else.
@@ -7,14 +7,14 @@ import type { MeCharacter } from '../account/api';
 import { answerCopy } from '../account/answer-copy';
 import { pointerForCharacter } from '../account/main-character';
 import { addonCopy } from '../addon/copy';
-import { guidesCopy } from './copy';
+import { guidesCopy } from '../guides/copy';
 import {
   answerDetail,
   guideAnswerFrom,
   guideCharacterOf,
   type GuideAnswer,
   type GuideAnswerPage,
-} from './guide-answer';
+} from './answer';
 
 describe('answerDetail', () => {
   it('is the level, race and spec: the spec and the name colour say the class', () => {

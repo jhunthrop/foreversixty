@@ -1,4 +1,4 @@
-// web/src/lib/guides/rail-stats.ts
+// web/src/lib/bis/rail-stats.ts
 // The spec guide's Stat priority rail card (rebuild spec §4.C.3, round-1 mock review
 // finding 4): one line per stat the guide's own `statPriority` names, each carrying its
 // real per-point scale number -- `StatWeightsPanel`'s own convention (scale factor
@@ -17,7 +17,7 @@
 // any item". The numbered pills rank only the rows that read as a value (`rankedStatLabels`),
 // so the pills and the table can never disagree.
 import { statLabelForSpec } from '../sim/weights-display';
-import type { BisStatWeight } from '../bis/types';
+import type { BisStatWeight } from './types';
 import {
   bandReadingOf,
   isRanked,
@@ -25,8 +25,8 @@ import {
   readingOf,
   type BandWeightReading,
   type PerPercentStat,
-} from '../bis/weight-reading';
-import { guidesCopy } from './copy';
+} from './weight-reading';
+import { guidesCopy } from '../guides/copy';
 
 export { readingOf, type PerPercentStat };
 

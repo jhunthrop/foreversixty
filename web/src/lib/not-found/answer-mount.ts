@@ -4,7 +4,7 @@
 // newest read paints. The guides' painter draws it; the third link is the smaller one.
 import { fetchMeOnce } from '../account/api';
 import { onCurrentCharacterChange, readCurrent } from '../current-character';
-import { paintGuideAnswer } from '../guides/guide-answer-mount';
+import { paintGuideAnswer } from '../character-answer/answer-mount';
 import { afterLoad, hasSessionHint } from '../page-load';
 import { CHARACTER_LINK_INDEX, notFoundAnswerFrom } from './answer';
 

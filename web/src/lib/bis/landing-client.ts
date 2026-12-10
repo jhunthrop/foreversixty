@@ -6,7 +6,7 @@
 // "Yours" and whose faction rides the links. The page is complete HTML without any of this.
 import type { MeCharacter } from '../account/api';
 import { characterSpecName } from '../character-spec';
-import { markSpecRows } from '../guides/guide-answer-mount';
+import { markSpecRows } from '../character-answer/answer-mount';
 import { afterLoad, hasSessionHint } from '../page-load';
 import { CONTROL_BAR_EVENT, checkRadio, type ControlBarChange } from '../ui/control-bar';
 import { bandLabel, parseBandParam } from './landing-bands';

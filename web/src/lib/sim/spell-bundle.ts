@@ -2,7 +2,7 @@
 // Build-time half of lib/sim/spell-info.ts: one class's spell facts from the client's own
 // `spelltips/<class>.json`. Node only (it reads the build directory); the published file is what
 // the page reads.
-import { readBuildJson } from '../guides/build-files';
+import { readBuildJson } from '../data/build-files';
 import { spellTipModel, type SpellTipRow } from '../tooltips/game-tip';
 import type { SimSpellBundle, SimSpellFact } from './spell-info';
 

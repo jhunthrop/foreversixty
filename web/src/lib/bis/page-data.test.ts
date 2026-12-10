@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import activeBuild from '../../data/active-build.json';
-import { loadTalentFile } from '../guides/build-tree';
+import { loadTalentFile } from '../game/talent-file';
 import { indexTalents } from '../game/rules';
 import { loadBisFile } from './load';
 import { buildBisPageData } from './page-data';

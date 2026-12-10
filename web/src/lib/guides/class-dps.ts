@@ -12,7 +12,7 @@ import { presetLabelFor } from '../bis/presets';
 import { classRows, racesForClass } from '../game/reference';
 import type { BisFile, BisExpertiseToCap, BisHitToCap, BisRole, BisStatWeight, Faction } from '../bis/types';
 import { roleOf } from './role-metric';
-import type { HasteFacts } from './rail-stats';
+import type { HasteFacts } from '../bis/rail-stats';
 
 /**
  * Whether the real pipeline has published a BiS file for this spec -- `loadBisFile` (used

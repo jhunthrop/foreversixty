@@ -1,7 +1,7 @@
 <!-- web/src/components/ui/CharacterAnswer.svelte -->
 <!-- "Your character" as a PageHeader answer (pages spec 2026-11-08 §3A; the guides' answer as a
      primitive): the label (12 px caps), then, painted after load by a page script
-     (lib/guides/guide-answer-mount.ts paintGuideAnswer: the same data-field contract), the crest
+     (lib/character-answer/answer-mount.ts paintGuideAnswer: the same data-field contract), the crest
      40 left of the name 18/22 in the class colour and a Small level line, then its links; or a
      Small message and a link or a retry. Reserved at its final size (380 x 96 from 900) while
      the account loads when a session is hinted (the skeleton); no answer column signed out.

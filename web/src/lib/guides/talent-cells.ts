@@ -6,7 +6,8 @@
 import { viewTrees } from '../talents/view-trees';
 import { indexTalents } from '../game/rules';
 import type { TalentTreeView } from '../ui/talent-tree';
-import { loadTalentFile, type DecodedTreeView } from './build-tree';
+import { loadTalentFile } from '../game/talent-file';
+import type { DecodedTreeView } from './build-tree';
 
 export function guideTalentTrees(
   build: string,
