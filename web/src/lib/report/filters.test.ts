@@ -38,6 +38,14 @@ describe('unit sets from report.json', () => {
   });
 });
 
+describe('a live report with no units yet', () => {
+  it('names the players from the meta, so an empty set never reads as everyone', () => {
+    const players = ['Player-1', 'Player-2'];
+    expect([...playerGuids([], players)]).toEqual(players);
+    expect([...friendlyGuids([], players)]).toEqual(players);
+  });
+});
+
 describe('filter options', () => {
   it('lists every ability and every target present, deduplicated and sorted by size', () => {
     // No Melee: the boss's one swing in this fight is logged as a SWING_DAMAGE_LANDED

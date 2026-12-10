@@ -464,13 +464,13 @@ export function weekdayShort(d: Date, zone: string = viewerZone()): string {
 
 /**
  * A log event's wall time: the house clock with seconds, in the viewer's hour cycle (`11:49:25 pm`,
- * `23:49:25`), read in UTC like the log file itself, so a raid leader comparing a teammate's
- * screenshot sees the same instant (apps/shared/formats.json `clock` with `seconds`). An
+ * `23:49:25`), on the viewer's own clock (raid log spec 2026-12-09: a raid at 8 pm Central reads
+ * 8 pm, not the log file's 2 am UTC) (apps/shared/formats.json `clock` with `seconds`). An
  * unreadable instant is the empty figure.
  */
-export function logClock(iso: string): string {
+export function logClock(iso: string, zone: string = viewerZone()): string {
   const at = new Date(iso);
-  return Number.isNaN(at.getTime()) ? EMPTY_FIGURE : clock(at, 'UTC', { seconds: true });
+  return Number.isNaN(at.getTime()) ? EMPTY_FIGURE : clock(at, zone, { seconds: true });
 }
 
 export { DAY_MS, HOUR_MS, MINUTE_MS };

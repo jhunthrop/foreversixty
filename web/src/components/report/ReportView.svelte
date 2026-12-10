@@ -15,6 +15,7 @@
   import PageHeader from '../ui/PageHeader.svelte';
   import Plate from '../ui/Plate.svelte';
   import Section from '../ui/Section.svelte';
+  import Disclosure from '../ui/Disclosure.svelte';
   import TabStripMore from '../ui/TabStripMore.svelte';
   import Tag from '../ui/Tag.svelte';
   import {
@@ -39,7 +40,8 @@
     sampleFightIndex,
   } from '../../lib/report/fights';
   import { aggregateNight, nightFacts, nightSummary, type Night } from '../../lib/report/night';
-  import { schoolToken, TRASH_PARSE } from '../../lib/report/format';
+  import { itemLevelSpan, schoolToken, TRASH_PARSE } from '../../lib/report/format';
+  import { counted } from '../../lib/format/number';
   import {
     FLAG_LETTERS,
     MISSING_FIGHT,
@@ -78,6 +80,9 @@
   import ActorTable from '../coach/GatedActorTable.svelte';
   import DeathsTab from './DeathsTab.svelte';
   import NightView from './NightView.svelte';
+  import { nightPost } from '../../lib/report/pulls';
+  import { wipeRead } from '../../lib/report/wipe';
+  import WipeRead from './WipeRead.svelte';
   import PlayerView from './PlayerView.svelte';
   import RatingPanel from './RatingPanel.svelte';
   import ReportBar from './ReportBar.svelte';
@@ -294,7 +299,9 @@
   }
   /** The player GUIDs from report.json, for the source scope and the filters. */
   const playerSet = $derived(
-    file === null && summaryFirst ? new Set(meta?.players ?? []) : playerGuids(file?.units ?? []),
+    file === null && summaryFirst
+      ? new Set(meta?.players ?? [])
+      : playerGuids(file?.units ?? [], meta?.players ?? []),
   );
   /**
    * The pulls the scope is read from: the one on show, or the night's boss pulls. report.json's
@@ -333,7 +340,9 @@
   const noun = $derived(scopeNoun(groupScopeNow, state.source));
   /** The players and their pets and totems: what the enemies scope leaves out. */
   const friendlySet = $derived(
-    file === null && summaryFirst ? new Set(meta?.players ?? []) : friendlyGuids(file?.units ?? []),
+    file === null && summaryFirst
+      ? new Set(meta?.players ?? [])
+      : friendlyGuids(file?.units ?? [], meta?.players ?? []),
   );
   /**
    * Every table below reads this, never `summary`: one rescope per window change, then
@@ -1057,6 +1066,7 @@
     // kills read as "0" beside a tooltip saying wipes have no parse.
     if (
       summary === null ||
+      reportFlagged ||
       encounterId === undefined ||
       fight?.kind !== 'encounter' ||
       !windowIsWhole ||
@@ -1571,6 +1581,8 @@
     if (groupMissing) out.push({ id: 'report-group-missing', text: reportCopy.groupMissing });
     if (error !== '') out.push({ id: 'report-fight-error', text: error });
     if (parsesUnknownHere) out.push({ id: 'parse-unavailable-line', text: '' });
+    if (reportFlagged && showParse && fight?.kind === 'encounter' && PARSE_TABS.has(state.tab))
+      out.push({ id: 'parse-flagged', text: reportCopy.parsesFlagged });
     return out.filter((notice) => notice.text !== '' || notice.id === 'parse-unavailable-line');
   });
   /** The tabs whose tables use the glossary's words (Parse, Active, Share, threat, uptime). */
@@ -1591,11 +1603,19 @@
   /** The tables' Parse column: a boss pull's, and gone while the rankings did not answer, so a
    *  column of question marks never stands in for figures; the line over the table says so and
    *  offers Try again. */
-  const parseColumn = $derived(showParse && fight?.kind === 'encounter' && !percentilesUnavailable);
+  const parseColumn = $derived(
+    showParse && fight?.kind === 'encounter' && !percentilesUnavailable && !reportFlagged,
+  );
+  /** A flagged report is not ranked: no Parse column, and one line over the table says why. */
+  const reportFlagged = $derived((meta?.flagged ?? '') !== '');
   /** The tabs with a Parse column: the line that parses did not load shows on them alone. */
   const PARSE_TABS: ReadonlySet<string> = new Set(['summary', 'damage-done', 'healing']);
   const parsesUnknownHere = $derived(
-    percentilesUnavailable && showParse && fight?.kind === 'encounter' && PARSE_TABS.has(state.tab),
+    percentilesUnavailable &&
+      !reportFlagged &&
+      showParse &&
+      fight?.kind === 'encounter' &&
+      PARSE_TABS.has(state.tab),
   );
   /** The report has a logger's group, and this pull ran without any of it. */
   const groupMissing = $derived(
@@ -1669,6 +1689,12 @@
     fight === null || nightMode ? [] : thisPullFacts({ fight, phases: summary?.phases ?? [] }),
   );
   const isTrashPull = $derived(fight !== null && fight.kind !== 'encounter');
+  /** A boss wipe's read (raid log spec 2026-12-09 section 4): why we wiped, from this pull's summary. */
+  const wipe = $derived(
+    !nightMode && scoped !== null && fight?.kind === 'encounter' && !fight.kill && fight.in_progress !== true
+      ? wipeRead(scoped, playerSet)
+      : null,
+  );
   /** A pull a rating can exist for: a boss pull of a report the API keeps (never the bundled sample). */
   const rateable = $derived(!isTrashPull && !isSampleReport(reportId));
   const live = $derived<'live' | 'quiet' | null>(fightIsLive ? (quiet === null ? 'live' : 'quiet') : null);
@@ -1717,6 +1743,10 @@
       spellIcon = icons;
     });
   });
+  /** The report's own link, no view state: what the night's Discord post ends with. */
+  function reportUrl(): string {
+    return `${window.location.origin}/reports/${reportId}`;
+  }
   /** A same-page link (`?tab=…`, `?source=…`) moves in place: no reload, Back still undoes it. */
   function followInPage(event: MouseEvent): void {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey)
@@ -1752,6 +1782,7 @@
       title={trashMode ? 'This trash' : 'The night'}
       facts={nightFacts(night, trashMode, fights.filter((entry) => entry.kind !== 'encounter').length)}
       simHref={null}
+      post={trashMode ? undefined : () => nightPost(heading, night?.histories ?? [], reportUrl())}
     />
   {:else if fight !== null && !nightMode}
     <ThisPull facts={pullFacts} {simHref} />
@@ -1997,27 +2028,35 @@
               tabHref={hrefWith({ tab: 'buffs' })}
             />
             {#if fight?.kind === 'encounter' && scoped.combatants.length > 0}
+              <!-- Folded to one line (raid log spec 2026-12-09 section 7): the players are the table's;
+                   this is the gear check, opened when wanted. -->
               <Section title="At pull" panel testid="at-pull-card">
-                {#each scoped.combatants as combatant (combatant.guid)}
-                  {@const label = unitLabel(combatant.name).text}
-                  <Row
-                    title={label}
-                    sub={`${combatant.spec ?? classOf.get(combatant.guid) ?? ''} · ilvl ${combatant.item_level ?? 0}`}
-                    open
-                  >
-                    {#snippet lead()}<Crest cls={classOf.get(combatant.guid)} size={28} />{/snippet}
-                    {#snippet trail()}<span class="flex gap-3" data-testid="at-pull-links"
-                        ><a
-                          class="text-gold text-[14px] font-semibold [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-3"
-                          href={gearHref(combatant.guid)}>Gear ›</a
-                        ><a
-                          class="text-gold text-[14px] font-semibold [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-3"
-                          href={simLinkFor(reportId, state.fight, combatant.guid).href}
-                          data-testid="combatant-sim-link">Sim ›</a
-                        ></span
-                      >{/snippet}
-                  </Row>
-                {/each}
+                <Disclosure
+                  summary={counted(scoped.combatants.length, 'player')}
+                  meta={itemLevelSpan(scoped.combatants)}
+                  summaryTestid="at-pull-toggle"
+                >
+                  {#each scoped.combatants as combatant (combatant.guid)}
+                    {@const label = unitLabel(combatant.name).text}
+                    <Row
+                      title={label}
+                      sub={`${combatant.spec ?? classOf.get(combatant.guid) ?? ''} · ilvl ${combatant.item_level ?? 0}`}
+                      open
+                    >
+                      {#snippet lead()}<Crest cls={classOf.get(combatant.guid)} size={28} />{/snippet}
+                      {#snippet trail()}<span class="flex gap-3" data-testid="at-pull-links"
+                          ><a
+                            class="text-gold text-[14px] font-semibold [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-3"
+                            href={gearHref(combatant.guid)}>Gear ›</a
+                          ><a
+                            class="text-gold text-[14px] font-semibold [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-3"
+                            href={simLinkFor(reportId, state.fight, combatant.guid).href}
+                            data-testid="combatant-sim-link">Sim ›</a
+                          ></span
+                        >{/snippet}
+                    </Row>
+                  {/each}
+                </Disclosure>
               </Section>
             {/if}
             {#if rankingsHref !== null}
@@ -2115,6 +2154,9 @@
             {playerHref}
             onSelectPlayer={(guid) => patch({ source: guid })}
           />
+          {#if wipe !== null && wipe.deaths > 0}
+            <WipeRead read={wipe} part="deaths" {spellIcon} tabHref={hrefWith({ tab: 'deaths' })} />
+          {/if}
           {@render chart('damage-done')}
           <!-- Two columns from 1440: the long list on the left, the two short ones stacked on the right. -->
           <div class="report-abilities">
@@ -2128,15 +2170,20 @@
               {spellIcon}
             />
             <div class="report-abilities-stack">
-              <SummaryPanels
-                metric="taken"
-                tabHref={hrefWith({ tab: 'damage-taken' })}
-                summary={scoped}
-                durationMs={scoped.duration_ms}
-                players={playerSet}
-                approximate={!windowIsWhole}
-                {spellIcon}
-              />
+              {#if wipe !== null && windowIsWhole && wipe.taken.length > 0}
+                <!-- A wipe's damage taken reads who it hit and how hard, not its rate. -->
+                <WipeRead read={wipe} part="taken" {spellIcon} tabHref={hrefWith({ tab: 'damage-taken' })} />
+              {:else}
+                <SummaryPanels
+                  metric="taken"
+                  tabHref={hrefWith({ tab: 'damage-taken' })}
+                  summary={scoped}
+                  durationMs={scoped.duration_ms}
+                  players={playerSet}
+                  approximate={!windowIsWhole}
+                  {spellIcon}
+                />
+              {/if}
               {#if scoped.healing.some((actor) => playerSet.has(actor.guid) && actor.effective > 0)}
                 <SummaryPanels
                   metric="healing"

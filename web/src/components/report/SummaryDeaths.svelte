@@ -29,7 +29,9 @@
         : blow.spell_name === ''
           ? 'Melee'
           : blow.spell_name;
-    return `${spell} · ${splitUnitName(blow.source_name).name} · ${compact(blow.amount)}`;
+    // A DoT the log credits to its own victim names the spell alone, never the player as their killer.
+    const source = blow.source_guid === death.guid ? '' : splitUnitName(blow.source_name).name;
+    return [spell, source, compact(blow.amount)].filter((part) => part !== '').join(' · ');
   }
 </script>
 

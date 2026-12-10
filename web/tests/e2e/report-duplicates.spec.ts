@@ -73,9 +73,11 @@ test('the whole night folds every boss pull into one table, and each pull opens 
   await page.goto('/reports/fixture2abcd?fight=all');
   await expect(page.locator('select[data-testid="report-fight"]')).toHaveValue('0');
   await expect(page.getByTestId('night-view')).toBeVisible();
-  // The Players panel's meta says what it sums (round 5); the Bosses panel counts the pulls.
+  // The Players panel's meta says what it sums (round 5); the pull history has a panel per boss
+  // (raid log spec 2026-12-09), each kill marked best.
   await expect(page.getByTestId('night-summary')).toContainText('across every boss pull');
-  await expect(page.getByTestId('night-bosses').locator('[data-testid^="night-boss-"]')).toHaveCount(2);
+  await expect(page.getByTestId('pull-history').locator('[data-testid^="pull-row-"]')).toHaveCount(2);
+  await expect(page.getByTestId('pull-best')).toHaveCount(2);
   await expect(
     page.getByTestId('night-players').locator('[data-testid^="night-player-"]').first(),
   ).toBeVisible();
@@ -84,10 +86,32 @@ test('the whole night folds every boss pull into one table, and each pull opens 
   await openTab(page, 'damage-done');
   await expect(page.getByTestId('actor-table')).toBeVisible();
   await openTab(page, 'summary');
-  // Each boss row names its pulls by fight number (round 5): Pull 3 is the first boss pull.
-  await page.getByTestId('night-bosses').getByRole('button', { name: 'Pull 3' }).click();
+  // Each pull row opens its pull: Warden Kelthas's pull 1 is fight 3.
+  await page
+    .getByTestId('pull-history-Warden Kelthas')
+    .getByRole('button', { name: 'Pull 1', exact: true })
+    .click();
   await expect(page.locator('select[data-testid="report-fight"]')).toHaveValue('3');
   await expect(page.getByTestId('summary-tab')).toBeVisible();
+});
+
+test('the night copies a plain-text summary for Discord, and the button says Copied', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only here');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/reports/fixture2abcd?fight=all');
+  await page.getByTestId('copy-summary').click();
+  await expect(page.getByTestId('copy-summary')).toHaveText('Copied');
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text.split('\n')).toEqual([
+    'Sanguine Depths, fixture night · 2 kills, 0 wipes',
+    'Warden Kelthas: Kill on pull 1',
+    'Skolex the Insatiable: Kill on pull 1',
+    expect.stringMatching(/\/reports\/fixture2abcd$/),
+  ]);
 });
 
 test('a bare report link opens on the last boss kill, and fight changes enter history', async ({ page }) => {

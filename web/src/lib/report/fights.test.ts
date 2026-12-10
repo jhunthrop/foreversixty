@@ -91,6 +91,11 @@ describe('defaultFightIndex', () => {
     expect(defaultFightIndex([])).toBe(1);
   });
 
+  it('opens on the whole night when a boss was pulled more than once (raid log spec 2026-12-09)', () => {
+    const wipe = { ...fight(2), name: 'Old Gloomlurker', kill: false };
+    expect(defaultFightIndex([wipe, { ...fight(3), name: 'Old Gloomlurker' }])).toBe(ALL_FIGHTS);
+  });
+
   it('accepts the whole night only when the report has a boss pull', () => {
     expect(resolveFightIndex([fight(1), fight(2)], ALL_FIGHTS, 1)).toBe(ALL_FIGHTS);
     expect(resolveFightIndex([{ ...fight(1), kind: 'trash' }], ALL_FIGHTS, 1)).toBe(1);

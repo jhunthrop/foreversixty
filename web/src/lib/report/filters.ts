@@ -108,9 +108,14 @@ function sameWord(a: string, b: string): boolean {
   return edits + (a.length - i) + (b.length - j) <= 1;
 }
 
-/** The players, and only the players: the rows a friendlies table is made of. */
-export function playerGuids(units: Unit[]): Set<string> {
-  return new Set(units.filter((unit) => unit.kind === 'player').map((unit) => unit.guid));
+/**
+ * The players, and only the players: the rows a friendlies table is made of. A live report's
+ * report.json can carry no units yet; then `fallback` (the meta's `players`) names them, so no
+ * table reads an empty set as "everyone" and lists the boss's abilities as the raid's.
+ */
+export function playerGuids(units: Unit[], fallback: readonly string[] = []): Set<string> {
+  const players = units.filter((unit) => unit.kind === 'player').map((unit) => unit.guid);
+  return new Set(players.length > 0 ? players : fallback);
 }
 
 /**
@@ -118,15 +123,14 @@ export function playerGuids(units: Unit[]): Set<string> {
  * "enemies" scope must not list the raid's own totems among the trash -- but neither is
  * a totem a row of the friendlies table, which is why this is not playerGuids.
  */
-export function friendlyGuids(units: Unit[]): Set<string> {
-  const players = playerGuids(units);
-  return new Set(
-    units
-      .filter(
-        (unit) => players.has(unit.guid) || (unit.owner_guid !== undefined && players.has(unit.owner_guid)),
-      )
+export function friendlyGuids(units: Unit[], fallback: readonly string[] = []): Set<string> {
+  const players = playerGuids(units, fallback);
+  return new Set([
+    ...players,
+    ...units
+      .filter((unit) => unit.owner_guid !== undefined && players.has(unit.owner_guid))
       .map((unit) => unit.guid),
-  );
+  ]);
 }
 
 export interface FilterOption {

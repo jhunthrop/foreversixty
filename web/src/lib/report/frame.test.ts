@@ -74,9 +74,22 @@ describe('the Fight list (decision R2)', () => {
   it('numbers a boss pull and its wipe', () => {
     expect(fightLabel(BOSS, 2)).toBe('Warden Kelthas #2 · Wipe 34% · 1:12');
     const options = fightOptions([BOSS], 90, false);
-    expect(options.map((option) => option.label)).toEqual([
-      'All boss pulls',
-      'Warden Kelthas #1 · Wipe 34% · 1:12',
+    expect(options.map((option) => option.label)).toEqual(['All boss pulls', 'Pull 1 · Wipe 34% · 1:12']);
+    // Grouped under its boss (raid log spec 2026-12-09 section 3); the closed field names the boss.
+    expect(options[1]).toMatchObject({
+      group: 'Warden Kelthas · 1 pull',
+      faceLabel: 'Warden Kelthas #1 · Wipe 34% · 1:12',
+    });
+  });
+
+  it('keeps each boss’s pulls under one group, bosses in the order first pulled', () => {
+    const other = { ...BOSS, index: 91, name: 'Skolex', kill: true };
+    const again = { ...BOSS, index: 92, kill: true };
+    const options = fightOptions([BOSS, other, again], 90, false);
+    expect(options.slice(1).map((option) => [option.group, option.label])).toEqual([
+      ['Warden Kelthas · 1 kill, 2 pulls', 'Pull 1 · Wipe 34% · 1:12'],
+      ['Warden Kelthas · 1 kill, 2 pulls', 'Pull 2 · Kill · 1:12'],
+      ['Skolex · 1 kill, 1 pull', 'Pull 1 · Kill · 1:12'],
     ]);
   });
 });

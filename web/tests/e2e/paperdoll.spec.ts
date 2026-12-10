@@ -122,6 +122,7 @@ test.describe('the report "At pull" at 1280', () => {
     await page.goto('/reports/fixture2abcd?fight=3');
     // At pull's Gear link opens the combatant's own view, whose Gear at the pull is the paperdoll
     // (the report frame, 2026-11-07: GearList inside PlayerView).
+    await page.getByTestId('at-pull-toggle').click();
     await page.getByTestId('at-pull-links').first().getByRole('link', { name: 'Gear ›' }).click();
     const frame = page.getByTestId('gear-list');
     await expect(frame.getByTestId('paperdoll-frame-slot-head')).toHaveAccessibleName('Head: Lionheart Helm');

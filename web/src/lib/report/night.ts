@@ -7,6 +7,7 @@
 import type { Fact } from '../ui/facts';
 import { phaseReached } from './format';
 import { encounterKey, mechanicRowKey } from './mechanics';
+import { bossHistories, type BossHistory } from './pulls';
 import { abilityKey } from './types';
 import type {
   Actor,
@@ -86,6 +87,8 @@ export interface Night {
   deaths: number;
   players: NightPlayer[];
   bosses: NightBoss[];
+  /** Each boss's pulls in order, with the first death once a pull's summary has loaded. */
+  histories: BossHistory[];
   /** Per fight index, the phase that pull reached; only pulls whose summary loaded and had one. */
   phaseReached: Map<number, string>;
 }
@@ -216,6 +219,7 @@ export function aggregateNight(
     deaths,
     players: rows,
     bosses: [...bosses.values()],
+    histories: bossHistories(encounters, summaries),
     phaseReached: phases,
   };
 }

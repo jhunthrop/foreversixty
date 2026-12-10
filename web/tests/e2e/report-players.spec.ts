@@ -192,12 +192,15 @@ test.describe('a beta-log report', () => {
   }) => {
     await serveBetaReport(page, { zone: '' });
     await page.goto(`/reports/${ID}?fight=3`);
-    await expect(page.getByTestId('report-title')).toHaveText(/^26 Sep 2026 · 4 fights$/);
+    await expect(page.getByTestId('report-title')).toHaveText(/^26 Sep 2026 · 2 boss pulls$/);
     const option = (index: number) =>
       page.locator(`select[data-testid="report-fight"] option[value="${index}"]`);
     await expect(option(1)).toHaveText('Trash · 0:06');
     await expect(option(1)).toHaveAttribute('data-description', /· 115 mobs died$/);
-    await expect(option(3)).toContainText('Warden Kelthas');
+    // Boss pulls sit under their boss's group (raid log spec 2026-12-09 section 3).
+    await expect(
+      page.locator('select[data-testid="report-fight"] optgroup[label^="Warden Kelthas"] option[value="3"]'),
+    ).toHaveCount(1);
   });
 
   test('trash from before engine 0.6 shows no kill count rather than the double-counted one', async ({
