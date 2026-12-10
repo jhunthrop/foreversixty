@@ -105,7 +105,7 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 | 30 | 25520000132001000-0000000000000000000-0000000000000000 | main_hand:249392 ranged:5213 | 61.3 | 9 | other:mana_gain=28.4, spell:1456=28.4, spell:1106=20.7, spell:5019=12.5, spell:2941=11.5 | {SpellID: 1316697}, {SpellID: 17941}, {SpellID: 18094}, {SpellID: 18788} |
 | 38 | 25521000132001340-0000000000000000000-0000000000000000 | main_hand:873 ranged:10766 | 93.0 | 9 | other:mana_gain=26.4, spell:11687=26.4, spell:7641=24.6, spell:2941=11.7, spell:7648=10.8 | {SpellID: 1316697}, {SpellID: 17941}, {SpellID: 18094}, {SpellID: 18788} |
 | 40 | 25521000132001351-0000000000000000000-0000000000000000 | main_hand:873 ranged:5216 | 107.4 | 8 | other:mana_gain=23.2, spell:11687=23.2, spell:7648=14.2, spell:1316697=13.3, spell:11711=11.5 | {SpellID: 17941}, {SpellID: 18094}, {SpellID: 18788} |
-| 50 | 25522020135001351-0000000000000000000-0040000000000000 | main_hand:873 ranged:249232 | 167.7 | 8 | other:mana_gain=22.6, spell:11688=22.6, spell:11671=14.9, spell:1316697=14.2, spell:11712=11.9 | {SpellID: 17941}, {SpellID: 18094}, {SpellID: 18788} |
+| 50 | 25522020135001351-0000000000000000000-0040000000000000 | main_hand:287025 ranged:249232 | 166.8 | 8 | other:mana_gain=23.3, spell:11688=23.3, spell:11671=14.8, spell:1316697=14.0, spell:11712=12.0 | {SpellID: 17941}, {SpellID: 18094}, {SpellID: 18788} |
 | 60 | 25522020135201351-0002000000000000000-0050050000000000 | main_hand:22630 ranged:22821 | 310.5 | 9 | other:mana_gain=22.3, spell:11689=22.3, spell:11672=14.8, spell:1316697=13.8, spell:11713=12.4 | {SpellID: 18788} |
 
 ## Learned but unused (informational)
