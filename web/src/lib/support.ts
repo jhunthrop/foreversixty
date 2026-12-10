@@ -70,6 +70,17 @@ export function supportBadgeSrc(level: number, size: SupportBadgeSize): string |
   return `/art/boost/boost-${level}-${set.infix}${px}.webp`;
 }
 
+/** How far the wax disc sits above its file's centre, as a share of the drawn size: the ribbons
+ *  hang below it, so a centred file reads high beside a line of text. Measured on the files: about
+ *  a tenth in every set, except the ribbonless large level I, which is centred. */
+const SEAL_DISC_RISE = 0.105;
+
+/** The px to move a seal down so its disc, not its file box, sits on the line's centre. */
+export function supportSealDrop(level: number, size: SupportBadgeSize): number {
+  const ribbonless = level === 1 && size > SEAL_SETS[1].maxSize;
+  return ribbonless ? 0 : Math.round(size * SEAL_DISC_RISE * 2) / 2;
+}
+
 /** The seal a Boost mark shows (top bar pill, nav card, Boost panel): the guild's level, or
  *  the level I seal at level 0 or with no guild (owner 2026-12-09: never an empty ring). */
 export function boostMarkLevel(level: number | null): number {

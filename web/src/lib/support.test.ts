@@ -13,6 +13,7 @@ import {
   nextLevelLine,
   progressPercent,
   supportBadgeSrc,
+  supportSealDrop,
   type SupportBadgeSize,
   supportFrame,
   supportCardLine,
@@ -104,5 +105,17 @@ describe('guild tag', () => {
     expect(tagError('too-long')).not.toBe('');
     expect(tagLabel('FRV')).toBe('<FRV>');
     expect(tagLabel(null)).toBe('');
+  });
+});
+
+describe('supportSealDrop', () => {
+  it('drops a ribboned seal by about a tenth of its size so the disc centres on the text', () => {
+    expect(supportSealDrop(1, 24)).toBe(2.5);
+    expect(supportSealDrop(2, 72)).toBe(7.5);
+    expect(supportSealDrop(3, 32)).toBe(3.5);
+  });
+
+  it('leaves the ribbonless large level I seal where it is', () => {
+    expect(supportSealDrop(1, 72)).toBe(0);
   });
 });
