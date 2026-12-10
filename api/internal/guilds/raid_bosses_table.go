@@ -24,9 +24,12 @@ var firstTierRaids = []tierRaid{
 			{ItemID: 278614, Name: "Strataspike", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 2, Subclass: 6, InventoryType: 17},
 			{ItemID: 278658, Name: "Crystalline Rampart", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 6, InventoryType: 14},
 			{ItemID: 278662, Name: "Garb of Endless Gleam", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 1, InventoryType: 20},
+			{ItemID: 278663, Name: "Cabochon-Stitched Leggings", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 2, InventoryType: 7},
+			{ItemID: 278914, Name: "Crystalheart Skullcap", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 1},
 			{ItemID: 278918, Name: "Gemcutter's Grips", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 10},
 			{ItemID: 278919, Name: "Pulsewalker Boots", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 8},
 			{ItemID: 278921, Name: "Ring of Violet Diamonds", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 0, InventoryType: 11},
+			{ItemID: 279494, Name: "Vambraces of Echoing Stone", Quality: 4, ItemLevel: 75, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 9},
 		}},
 		{EncounterID: 3486, JournalEncounterID: 0, Name: "Elder Tangleclaw", Order: 3, LootSource: "loot.json raid:the-barrow-deeps:259904 (npc 259904, wowhead)", Loot: []tierItem{
 			{ItemID: 278668, Name: "The Tangleclaw", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 2, Subclass: 13, InventoryType: 21},
@@ -90,10 +93,14 @@ var firstTierRaids = []tierRaid{
 			{ItemID: 278272, Name: "Belt of Restorative Gales", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 1, InventoryType: 6},
 			{ItemID: 278273, Name: "Roostkeeper's Visage", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 2, InventoryType: 1},
 			{ItemID: 278275, Name: "Cuirass of the Broken Oath", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 5},
+			{ItemID: 278277, Name: "Huntmaster's Gauntlets", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 4, InventoryType: 10},
 			{ItemID: 278278, Name: "Libram of the Wild Sky", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 7, InventoryType: 28},
 			{ItemID: 278280, Name: "Tempestwing Circlet", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 1, InventoryType: 1},
 			{ItemID: 278294, Name: "Dusksong Dungarees", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 2, InventoryType: 7},
+			{ItemID: 278295, Name: "Girdle of Soothing Winds", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 6},
+			{ItemID: 278296, Name: "Aerieguard Breastplate", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 4, InventoryType: 5},
 			{ItemID: 278546, Name: "Shockseed Amulet", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 0, InventoryType: 2},
+			{ItemID: 278547, Name: "Nighthunt Signet", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 0, InventoryType: 11},
 		}},
 		{EncounterID: 3341, JournalEncounterID: 0, Name: "Priestess of the Eclipse", Order: 5, LootSource: "loot.json raid:hyjal-summit npcs 249787 (wowhead; first-tier.json encounter_npcs)", Loot: []tierItem{
 			{ItemID: 278221, Name: "Eventide Blade", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 2, Subclass: 7, InventoryType: 21},
@@ -118,6 +125,7 @@ var firstTierRaids = []tierRaid{
 			{ItemID: 278412, Name: "Cloak of the Unerring", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 1, InventoryType: 16},
 		}},
 		{EncounterID: 3344, JournalEncounterID: 0, Name: "Ancient of Decay", Order: 8, LootSource: "loot.json raid:hyjal-summit:250076 (npc 250076, wowhead)", Loot: []tierItem{
+			{ItemID: 278216, Name: "Bulwark of Lost Seasons", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 6, InventoryType: 14},
 			{ItemID: 278217, Name: "Wyr'raendor, the Rotcleaver", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 2, Subclass: 1, InventoryType: 17},
 			{ItemID: 278236, Name: "Robe of Withered Boughs", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 1, InventoryType: 20},
 			{ItemID: 278237, Name: "Mask of Festering Madness", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 2, InventoryType: 1},
@@ -158,6 +166,7 @@ var firstTierRaids = []tierRaid{
 			{ItemID: 278449, Name: "Tunic of the Restless", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 2, InventoryType: 5},
 			{ItemID: 278450, Name: "Phantomspeaker Mask", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 1},
 			{ItemID: 278453, Name: "Whisperchain Amulet", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 0, InventoryType: 2},
+			{ItemID: 278474, Name: "Legplates of Mourning", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 4, InventoryType: 7},
 		}},
 		{EncounterID: 3347, JournalEncounterID: 0, Name: "Council of Thorns", Order: 11, LootSource: "loot.json raid:hyjal-summit npcs 250082 (wowhead; first-tier.json encounter_npcs)", Loot: []tierItem{
 			{ItemID: 278443, Name: "Leggings of Ancient Council", Quality: 4, ItemLevel: 65, RequiredLevel: 60, ItemClass: 4, Subclass: 3, InventoryType: 7},
