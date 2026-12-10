@@ -943,7 +943,7 @@ func TestMeCharacterShapeForAGuildedBnetCharacter(t *testing.T) {
 	}
 	if _, err := h.svc.Store.Pool.Exec(t.Context(),
 		`insert into characters (key, region, ruleset, name, class, user_id, realm_name, level, faction, source, imported_at, refreshed_at)
-		 values ('us/pvp/thoradin', 'us', 'pvp', 'Thoradin', 'warrior', $1, 'Whitemane', 60, 'alliance', 'bnet', now(), now())`,
+		 values ('us/pvp/thoradin', 'us', 'pvp', 'Thoradin', 'warrior', $1, 'CAMWOW US1 Realm 2 PvP', 60, 'alliance', 'bnet', now(), now())`,
 		uid); err != nil {
 		t.Fatal(err)
 	}
@@ -974,7 +974,7 @@ func TestMeCharacterShapeForAGuildedBnetCharacter(t *testing.T) {
 	}
 	c := body.Characters[0]
 	if c.Key != "us/pvp/thoradin" || c.Region != "us" || c.Ruleset != "pvp" || c.Name != "Thoradin" ||
-		c.Class != "warrior" || c.Realm != "Whitemane" || c.Level == nil || *c.Level != 60 ||
+		c.Class != "warrior" || c.Level == nil || *c.Level != 60 ||
 		c.Faction != "alliance" || c.Source != "bnet" {
 		t.Fatalf("character = %+v, does not match spec §6's shape", c)
 	}

@@ -1147,8 +1147,8 @@ components:
       description: >-
         Who the character is in game: the fields GET /v1/characters/{region}/{ruleset}/{name}
         adds to its character object. Each is always present and null when no source knows it.
-        Never an id.
-      required: [guild, level, race, realm]
+        Never an id. No realm: a Forever character is its name and ruleset, never its realm.
+      required: [guild, level, race]
       properties:
         guild:
           type: [object, "null"]
@@ -1172,14 +1172,6 @@ components:
             The race's display name ("Night Elf"), chosen like level: the newest of the addon
             export (its race slug, named by the build data) and the Battle.net import. Null when
             neither has one.
-        realm:
-          type: [string, "null"]
-          description: >-
-            The realm as the client names it, from the first source that has one: the Battle.net
-            import's realm name, else the addon export's who= realm, else the realm half of the
-            newest rated fight's logged unit (which the combat log writes without spaces, e.g.
-            "ClassicBetaPvP"). The nightly data addon keys characters by the same order. Null
-            when no source has one.
     ScorePoint:
       type: object
       description: >-
@@ -1841,7 +1833,6 @@ components:
         name: { type: string, description: 'The full display name, first name and surname ("Elyra Duskvale"); show it whole.' }
         source: { type: string, description: "Which path last wrote this character: export (addon or companion) or bnet." }
         class: { type: string, x-name: className, description: The class slug, lowercase. }
-        realm: { type: string, description: Omitted for Forever characters (rulesets replace realms). }
         level: { type: integer }
         faction: { type: string, enum: [alliance, horde] }
         race: { type: string }
@@ -2011,7 +2002,7 @@ components:
         character:
           type: object
           title: CharacterProfileHeader
-          required: [key, region, ruleset, name, guild, level, race, realm]
+          required: [key, region, ruleset, name, guild, level, race]
           properties:
             key: { type: string }
             region: { type: string }
@@ -2027,7 +2018,6 @@ components:
                 rank: { type: string, enum: [member, officer, leader] }
             level: { type: [integer, "null"] }
             race: { type: [string, "null"] }
-            realm: { type: [string, "null"] }
             class: { type: string, x-name: className }
             avatar_url: { type: string, format: uri }
             render_url: { type: string, format: uri }
@@ -7032,7 +7022,7 @@ paths:
         the export carries them, points: each tree's digit-sum total }), level and
         data_build. A character also gains, filled from the same decode only where
         Battle.net has not already set them (Battle.net always wins): level, race (display
-        name), faction and realm. spec is the character's primary talent tree by points
+        name) and faction. spec is the character's primary talent tree by points
         (the tree with strictly the most) -- omitted on a tie, when no points are spent, or
         whenever any of the above cannot be read. A malformed or out-of-date export never
         fails this route; it simply leaves every one of these fields absent.
@@ -8460,7 +8450,7 @@ paths:
       summary: A character's bests, history, the builds they have been seen in, and their Forever Score
       description: >-
         character is { key, region, ruleset, name, class?, avatar_url?, render_url?, guild,
-        level, race, realm } (schema CharacterIdentity for the last four, each always present
+        level, race } (schema CharacterIdentity for the last three, each always present
         and null when unknown). best[] and history[] rows are { encounter, encounter_id,
         difficulty, metric, value, percentile?, spec?, fought_at, report_id, fight_index,
         execution_score? }; builds_seen[] is { talent_split, spec?, first_seen }. The Forever

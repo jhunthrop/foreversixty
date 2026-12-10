@@ -51,7 +51,6 @@ function character(name: string, overrides: Partial<MeCharacter> = {}): MeCharac
     class: 'Warrior',
     spec: 'Fury',
     level: 60,
-    realm: 'Living Flame',
     faction: 'alliance',
     ...overrides,
   };

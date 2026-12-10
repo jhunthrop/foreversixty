@@ -61,23 +61,20 @@ func (s *Store) anonymized(ctx context.Context, key string) (bool, error) {
 //     does a characters row with no imported_at (its values are undated, never older). An
 //     export's race slug is named by the build data (Store.Trees): "night-elf" is "Night
 //     Elf", the form the Battle.net import stores.
-//   - realm: character.Realm, the order the nightly data addon keys by.
 func (s *Store) identity(ctx context.Context, ref *CharacterRef) error {
 	var (
-		bnetRealm, bnetRace, export, guildName, guildRank, unit *string
-		bnetLevel                                               *int
-		importedAt, capturedAt                                  *time.Time
+		bnetRace, export, guildName, guildRank *string
+		bnetLevel                              *int
+		importedAt, capturedAt                 *time.Time
 	)
 	err := s.Pool.QueryRow(ctx,
-		`select c.realm_name, c.level, c.race, c.imported_at, ae.export, ae.captured_at, g.name, gc.rank,
-		        (select rs.player_name from rating_scores rs where rs.player_key = k.key and rs.player_name <> ''
-		          order by rs.fought_at desc limit 1)
+		`select c.level, c.race, c.imported_at, ae.export, ae.captured_at, g.name, gc.rank
 		 from (select $1::text as key) k
 		 left join characters c on c.key = k.key
 		 left join addon_exports ae on ae.character_key = k.key
 		 left join guild_characters gc on gc.character_key = k.key and gc.verified_at is not null
 		 left join guilds g on g.id = gc.guild_id`, ref.Key).
-		Scan(&bnetRealm, &bnetLevel, &bnetRace, &importedAt, &export, &capturedAt, &guildName, &guildRank, &unit)
+		Scan(&bnetLevel, &bnetRace, &importedAt, &export, &capturedAt, &guildName, &guildRank)
 	if err != nil {
 		return fmt.Errorf("rankings: read identity %s: %w", ref.Key, err)
 	}
@@ -86,16 +83,13 @@ func (s *Store) identity(ctx context.Context, ref *CharacterRef) error {
 	}
 
 	var exportLevel *int
-	var exportRace, whoRealm string
+	var exportRace string
 	if export != nil {
 		if decoded, ok := fs1.Decode(*export); ok {
 			if decoded.HasLevel {
 				exportLevel = &decoded.Level
 			}
 			exportRace = s.raceName(decoded.DataBuild, decoded.RaceSlug)
-			if decoded.HasWho {
-				whoRealm = decoded.Realm
-			}
 		}
 	}
 	race := strings.TrimSpace(deref(bnetRace))
@@ -108,7 +102,6 @@ func (s *Store) identity(ctx context.Context, ref *CharacterRef) error {
 	}
 	ref.Level = level
 	ref.Race = nonEmpty(race)
-	ref.Realm = nonEmpty(character.Realm(deref(bnetRealm), whoRealm, deref(unit)))
 	return nil
 }
 

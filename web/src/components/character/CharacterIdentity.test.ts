@@ -12,7 +12,6 @@ const CHAR: MeCharacter = {
   name: 'Elyra Duskvale',
   class: 'priest',
   race: 'Night Elf',
-  realm: 'Whitemane',
   level: 60,
 };
 
@@ -29,7 +28,7 @@ describe('CharacterIdentity', () => {
     const { body } = render(CharacterIdentity, {
       props: { character: CHAR, size: 'md', descriptor: 'full' },
     });
-    expect(text(body)).toContain('Night Elf Priest · Level 60 · Whitemane (Hardcore US)');
+    expect(text(body)).toContain('Night Elf Priest · Level 60 · Hardcore US');
   });
 
   it('renders the realm descriptor from ruleset and region alone', () => {

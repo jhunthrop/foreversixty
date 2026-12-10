@@ -17,8 +17,6 @@ data class AccountCharacter(
     @SerialName("source") val source: String,
     /** The class slug */
     @SerialName("class") val className: String? = null,
-    /** Omitted for Forever characters (rulesets replace realms). */
-    @SerialName("realm") val realm: String? = null,
     @SerialName("level") val level: Int? = null,
     @SerialName("faction") val faction: String? = null,
     @SerialName("race") val race: String? = null,
@@ -678,7 +676,6 @@ data class CharacterProfileHeader(
     @SerialName("guild") val guild: CharacterProfileGuild? = null,
     @SerialName("level") val level: Int? = null,
     @SerialName("race") val race: String? = null,
-    @SerialName("realm") val realm: String? = null,
     @SerialName("class") val className: String? = null,
     @SerialName("avatar_url") val avatarUrl: String? = null,
     @SerialName("render_url") val renderUrl: String? = null,

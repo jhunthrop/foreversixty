@@ -25,7 +25,8 @@ const page = {
     guild: { name: 'Cx66 Olympus', rank: 'officer' },
     level: 60,
     race: 'Night Elf',
-    realm: 'Doomhowl',
+    // An older API still sent Blizzard's internal realm name; it never renders.
+    realm: 'CAMWOW US1 Realm 2 PvP',
   },
   best: [],
   history: [],
@@ -43,14 +44,13 @@ function gain(slot: string, value: number | null): PaperdollSlot {
 }
 
 describe('headFacts', () => {
-  it('reads level and race, spec, the split to the planner, guild, realm and the ruleset', () => {
+  it('reads level and race, spec, the split to the planner, guild and the ruleset, never the realm', () => {
     const facts = headFacts(page, path, null);
     expect(facts.map((fact) => fact.text)).toEqual([
       'Level 60 Night Elf',
       'Holy Priest',
       '15/31/5',
       '<Cx66 Olympus>',
-      'Doomhowl',
       'Hardcore US',
     ]);
     expect(facts.find((fact) => fact.key === 'split')?.href).toBe('/planner');

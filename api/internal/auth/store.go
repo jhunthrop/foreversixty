@@ -121,10 +121,10 @@ type Character struct {
 	Ruleset string `json:"ruleset"`
 	Name    string `json:"name"`
 	Class   string `json:"class,omitempty"`
-	// Realm, Level and Faction are what Blizzard's profile API adds
-	// (spec §6); omitted when unknown (an export-sourced character that
-	// has never been through the Battle.net import).
-	Realm   string `json:"realm,omitempty"`
+	// Level and Faction are what Blizzard's profile API adds (spec §6);
+	// omitted when unknown (an export-sourced character that has never
+	// been through the Battle.net import). There is no realm: a Forever
+	// character is its name and ruleset, never its realm.
 	Level   *int   `json:"level,omitempty"`
 	Faction string `json:"faction,omitempty"`
 	// Race and Gender come from the Battle.net account-profile capture
@@ -557,7 +557,7 @@ func (s *Store) RevokeOtherDevices(ctx context.Context, userID int64, keepID str
 // characterColumns is every column both Characters and CharactersByKeys
 // select, in the order scanCharacterRows reads them.
 const characterColumns = `c.key, c.region, c.ruleset, c.name, coalesce(c.class, ''),
-	        coalesce(c.realm_name, ''), c.level, coalesce(c.faction, ''), c.source,
+	        c.level, coalesce(c.faction, ''), c.source,
 	        coalesce(c.race, ''), coalesce(c.gender, ''), c.equipped_item_level,
 	        c.avatar_url, c.render_url,
 	        ae.source, ae.captured_at, coalesce(ae.export, ''),
@@ -623,7 +623,7 @@ func (s *Store) scanCharacters(rows pgx.Rows) ([]Character, error) {
 		var rankIndex *int
 		var verified bool
 		if err := rows.Scan(&c.Key, &c.Region, &c.Ruleset, &c.Name, &c.Class,
-			&c.Realm, &c.Level, &c.Faction, &c.Source,
+			&c.Level, &c.Faction, &c.Source,
 			&c.Race, &c.Gender, &c.ItemLevel,
 			&c.AvatarURL, &c.RenderURL,
 			&buildSource, &buildCapturedAt, &export,

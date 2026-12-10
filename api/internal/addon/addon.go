@@ -106,24 +106,24 @@ func (s *Store) logger() *slog.Logger {
 // untouched, so an unrecognised value goes through the API's single
 // realm-to-ruleset mapping like any other realm segment would.
 func (s *Store) PutExports(ctx context.Context, userID int64, exports []Export) error {
-	for _, e := range exports {
-		ruleset := character.RulesetFromRealm(e.Ruleset, "")
-		region := strings.ToLower(e.Region)
-		key := character.Key(e.Region, ruleset, e.Name)
-
+	placed, err := s.placeExports(ctx, userID, exports)
+	if err != nil {
+		return err
+	}
+	for _, p := range placed {
 		tx, err := s.Pool.Begin(ctx)
 		if err != nil {
-			return fmt.Errorf("addon: store export %s: begin: %w", key, err)
+			return fmt.Errorf("addon: store export %s: begin: %w", p.key, err)
 		}
-		if err := s.putOneExport(ctx, tx, userID, key, region, ruleset, e); err != nil {
+		if err := s.putOneExport(ctx, tx, userID, p.key, p.region, p.ruleset, p.Export); err != nil {
 			_ = tx.Rollback(ctx)
 			return err
 		}
 		if err := tx.Commit(ctx); err != nil {
-			return fmt.Errorf("addon: store export %s: commit: %w", key, err)
+			return fmt.Errorf("addon: store export %s: commit: %w", p.key, err)
 		}
 	}
-	dropped, err := s.dropAliasRows(ctx, userID, exports)
+	dropped, err := s.dropAliasRows(ctx, userID, placed)
 	if dropped > 0 {
 		s.logger().Info("addon", "op", "drop_aliases", "user_id", userID, "dropped", dropped)
 	}
@@ -138,10 +138,10 @@ func (s *Store) PutExports(ctx context.Context, userID int64, exports []Export) 
 // slug of its first word go, when the row's class matches the export's (or
 // its export carries no level section, which only the old copies lack) and
 // the batch does not carry it itself. Returns how many characters went.
-func (s *Store) dropAliasRows(ctx context.Context, userID int64, exports []Export) (int, error) {
+func (s *Store) dropAliasRows(ctx context.Context, userID int64, exports []placedExport) (int, error) {
 	inBatch := make(map[string]bool, len(exports))
 	for _, e := range exports {
-		inBatch[character.Key(e.Region, character.RulesetFromRealm(e.Ruleset, ""), e.Name)] = true
+		inBatch[e.key] = true
 	}
 	dropped := 0
 	for _, e := range exports {
@@ -149,8 +149,7 @@ func (s *Store) dropAliasRows(ctx context.Context, userID int64, exports []Expor
 		if !spaced || first == "" {
 			continue
 		}
-		ruleset := character.RulesetFromRealm(e.Ruleset, "")
-		aliasKey := character.Key(e.Region, ruleset, first)
+		aliasKey := character.Key(e.region, e.ruleset, first)
 		if inBatch[aliasKey] {
 			continue
 		}
@@ -174,7 +173,7 @@ func (s *Store) dropAliasRows(ctx context.Context, userID int64, exports []Expor
 		if class == "" && aliasClass != nil {
 			class = *aliasClass
 		}
-		want, _ := ParseFS1Class(e.Export)
+		want, _ := ParseFS1Class(e.Export.Export)
 		hasLevel := aliasExport != nil && strings.Contains("|"+*aliasExport, "|level=")
 		if hasLevel && !strings.EqualFold(class, want) {
 			continue

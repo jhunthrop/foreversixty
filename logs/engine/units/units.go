@@ -251,11 +251,19 @@ func (r *Registry) Observe(e event.Event) {
 			}
 		}
 		if spec, ok := r.opt.SpecBySpell[e.Spell.ID]; ok {
-			if u := r.units[e.Source.GUID]; u != nil && u.IsPlayer() && u.SpecID == 0 {
+			if u := r.units[e.Source.GUID]; u != nil && u.IsPlayer() && !r.specKnown(u) {
 				r.voteSpec(u, spec)
 			}
 		}
 	}
+}
+
+// specKnown reports whether COMBATANT_INFO named u's spec by an id the spec tables know. Forever
+// writes ids of its own (1491 for a 1.60.1 Fury warrior) that no table names, and such an id
+// leaves the spec to the spells cast just as a log with no COMBATANT_INFO does.
+func (r *Registry) specKnown(u *Unit) bool {
+	_, ok := r.opt.ClassBySpec[u.SpecID]
+	return u.SpecID != 0 && ok
 }
 
 // voteSpec counts one spec-defining cast and gives the unit the spec with the most casts;

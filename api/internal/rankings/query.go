@@ -395,12 +395,11 @@ type CharacterRef struct {
 	// when the Battle.net import has not captured them.
 	AvatarURL string `json:"avatar_url,omitempty"`
 	RenderURL string `json:"render_url,omitempty"`
-	// Guild, Level, Race and Realm say who the character is in game (Store.identity); each
-	// is null when no source knows it.
+	// Guild, Level and Race say who the character is in game (Store.identity); each is null
+	// when no source knows it. There is no realm: a Forever character is its name and ruleset.
 	Guild *CharacterGuild `json:"guild"`
 	Level *int            `json:"level"`
 	Race  *string         `json:"race"`
-	Realm *string         `json:"realm"`
 }
 
 // HistoryLimit is how many of a character's fights the page shows.

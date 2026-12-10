@@ -156,55 +156,34 @@ describe('profileHeader (Task L8.4 ruling 1)', () => {
   const FULL = {
     class: 'Priest',
     guild: { name: 'Cx66 Olympus', rank: 'officer' as const },
-    realm: 'Doomhowl',
     level: 60,
     race: 'Night Elf',
   };
   const text = (header: ReturnType<typeof profileHeader>): string =>
     header.pieces.map((piece) => piece.text).join(characterHeaderCopy.separator);
 
-  it('reads "Holy Priest · <Guild> · Realm", then "Level 60 Night Elf", with "Hardcore US" as the chip', () => {
+  it('reads "Holy Priest · <Guild>", then "Level 60 Night Elf", with "Hardcore US" as the chip', () => {
     const header = profileHeader(page(FULL, 'Holy'), PATH);
-    expect(text(header)).toBe('Holy Priest · <Cx66 Olympus> · Doomhowl');
+    expect(text(header)).toBe('Holy Priest · <Cx66 Olympus>');
     expect(header.levelRace).toBe('Level 60 Night Elf');
     expect(header.chip).toBe('Hardcore US');
   });
 
-  it('prints the realm field and nothing else, beside a badge that prints the ruleset (P.1)', () => {
-    const header = profileHeader(page(FULL, 'Holy'), PATH);
-    const realm = header.pieces.find((piece) => piece.key === 'realm');
-    expect(realm?.text).toBe('Doomhowl');
-    expect(header.chip).toBe('Hardcore US');
-    expect(realm?.text).not.toMatch(/realm/i);
-  });
-
   it('links the guild to its page on the character’s region and ruleset', () => {
     const header = profileHeader(page(FULL, 'Holy'), PATH);
-    expect(header.pieces.map((piece) => piece.key)).toEqual(['spec', 'guild', 'realm']);
+    expect(header.pieces.map((piece) => piece.key)).toEqual(['spec', 'guild']);
     expect(header.pieces[1].href).toBe('/guild/us/hardcore/cx66-olympus');
     expect(header.pieces[0].href).toBeUndefined();
-    expect(header.pieces[2].href).toBeUndefined();
   });
 
   it('drops the guild when it is null, never a placeholder', () => {
     const header = profileHeader(page({ ...FULL, guild: null }, 'Holy'), PATH);
-    expect(text(header)).toBe('Holy Priest · Doomhowl');
-  });
-
-  it('drops the realm when it is null or empty', () => {
-    expect(text(profileHeader(page({ ...FULL, realm: null }, 'Holy'), PATH))).toBe(
-      'Holy Priest · <Cx66 Olympus>',
-    );
-    expect(text(profileHeader(page({ ...FULL, realm: '  ' }, 'Holy'), PATH))).toBe(
-      'Holy Priest · <Cx66 Olympus>',
-    );
+    expect(text(header)).toBe('Holy Priest');
   });
 
   it('reads the class alone without a spec, and drops it with no class', () => {
-    expect(text(profileHeader(page(FULL), PATH))).toBe('Priest · <Cx66 Olympus> · Doomhowl');
-    expect(text(profileHeader(page({ ...FULL, class: undefined }, 'Holy'), PATH))).toBe(
-      '<Cx66 Olympus> · Doomhowl',
-    );
+    expect(text(profileHeader(page(FULL), PATH))).toBe('Priest · <Cx66 Olympus>');
+    expect(text(profileHeader(page({ ...FULL, class: undefined }, 'Holy'), PATH))).toBe('<Cx66 Olympus>');
   });
 
   it('has no pieces at all when nothing is known, and the chip still stands', () => {

@@ -43,9 +43,6 @@ func (s *Store) buildFieldsFromExport(c *Character, export string) {
 		level := decoded.Level
 		c.Level = &level
 	}
-	if c.Realm == "" && decoded.HasWho && decoded.Realm != "" {
-		c.Realm = decoded.Realm
-	}
 
 	build := s.treesBuildFor(decoded.DataBuild)
 	if build == nil {

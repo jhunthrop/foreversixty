@@ -235,19 +235,19 @@ func TestCharacterPageCarriesWhoTheCharacterIs(t *testing.T) {
 	for _, tc := range []struct {
 		slug         string
 		level        *int
-		race, realm  *string
+		race         *string
 		guild        *CharacterGuild
 		nullFields   []string
 		describeLine string
 	}{
-		{"cx66-bnet", num(58), str("Night Elf"), str("Classic Beta PvE 2"),
+		{"cx66-bnet", num(58), str("Night Elf"),
 			&CharacterGuild{Name: "Cx66 Olympus", Rank: "officer"}, nil, "Battle.net newest"},
-		{"cx66-export", num(52), str("Dwarf"), str("Classic Beta PvP"), nil, []string{"guild"}, "export newest"},
-		{"cx66-mixed", num(44), str("Human"), str("Classic Beta PvE 2"), nil, []string{"guild"}, "export newest, fields missing"},
-		{"cx66-logged", nil, nil, str("ClassicBetaPvE2"), nil, []string{"guild", "level", "race"}, "logged only"},
-		{"cx66-tie", num(30), str("Human"), str("Classic Beta PvE 2"), nil, []string{"guild"}, "tie"},
-		{"cx66-gap", num(33), str("Dwarf"), str("Classic Beta PvE 2"), nil, []string{"guild"}, "Battle.net newer, fields missing"},
-		{"cx66-undated", num(40), str("Human"), str("Classic Beta PvE 2"), nil, []string{"guild"}, "undated row"},
+		{"cx66-export", num(52), str("Dwarf"), nil, []string{"guild"}, "export newest"},
+		{"cx66-mixed", num(44), str("Human"), nil, []string{"guild"}, "export newest, fields missing"},
+		{"cx66-logged", nil, nil, nil, []string{"guild", "level", "race"}, "logged only"},
+		{"cx66-tie", num(30), str("Human"), nil, []string{"guild"}, "tie"},
+		{"cx66-gap", num(33), str("Dwarf"), nil, []string{"guild"}, "Battle.net newer, fields missing"},
+		{"cx66-undated", num(40), str("Human"), nil, []string{"guild"}, "undated row"},
 	} {
 		status, c, _, ref, body := x.page(tc.slug)
 		if status != http.StatusOK {
@@ -263,9 +263,18 @@ func TestCharacterPageCarriesWhoTheCharacterIs(t *testing.T) {
 		} else if nobody, ok := levels["us/normal/cx66-nobody"]; !ok || nobody != nil {
 			t.Errorf("%s: a key no source knows = %s (present %v), want present and nil", tc.describeLine, show(nobody), ok)
 		}
-		if !eqPtr(got.Level, tc.level) || !eqPtr(got.Race, tc.race) || !eqPtr(got.Realm, tc.realm) {
-			t.Errorf("%s: level %s race %s realm %s; want %s %s %s", tc.describeLine,
-				show(got.Level), show(got.Race), show(got.Realm), show(tc.level), show(tc.race), show(tc.realm))
+		if !eqPtr(got.Level, tc.level) || !eqPtr(got.Race, tc.race) {
+			t.Errorf("%s: level %s race %s; want %s %s", tc.describeLine,
+				show(got.Level), show(got.Race), show(tc.level), show(tc.race))
+		}
+		// A Forever character is its name and ruleset, never its realm, whichever source has one.
+		if _, named := ref["realm"]; named {
+			t.Errorf("%s: the character names a realm: %s", tc.describeLine, ref["realm"])
+		}
+		for _, realm := range []string{"Classic Beta", "ClassicBeta", "Somewhere Else", "OldRealm"} {
+			if strings.Contains(string(body), realm) {
+				t.Errorf("%s: the page names the realm %q", tc.describeLine, realm)
+			}
 		}
 		if (got.Guild == nil) != (tc.guild == nil) || (got.Guild != nil && *got.Guild != *tc.guild) {
 			t.Errorf("%s: guild %+v, want %+v", tc.describeLine, got.Guild, tc.guild)
