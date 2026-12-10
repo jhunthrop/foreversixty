@@ -1,0 +1,254 @@
+{
+ "guild": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guild-roster": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "changelog": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-cbar",
+     "left": 18,
+     "right": 342
+    },
+    {
+     "where": "ui-cbar",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-cbar",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ },
+ "guild-raids": {
+  "360": {
+   "page": {
+    "left": 0,
+    "right": 360
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 6,
+     "right": 352
+    },
+    {
+     "where": "body",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "ui-band",
+     "left": 0,
+     "right": 360
+    },
+    {
+     "where": "footer",
+     "left": 18,
+     "right": 342
+    }
+   ]
+  },
+  "1440": {
+   "page": {
+    "left": 272,
+    "right": 1440
+   },
+   "columns": [
+    {
+     "where": "top",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "body",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "ui-band",
+     "left": 320,
+     "right": 1392
+    },
+    {
+     "where": "footer",
+     "left": 320,
+     "right": 1392
+    }
+   ]
+  }
+ }
+}
