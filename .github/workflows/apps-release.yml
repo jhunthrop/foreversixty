@@ -154,7 +154,14 @@ jobs:
         if: always() && inputs.execute
         run: |
           if [ "$(git rev-list --count origin/main..HEAD)" -gt 0 ]; then
-            git push --follow-tags origin HEAD:main
+            # A release runs ~40 minutes, so main has usually moved: replay the release
+            # commit on the newest main and move its tag along, then push both.
+            tags=$(git tag --points-at HEAD)
+            git fetch origin main
+            git rebase origin/main
+            for t in $tags; do git tag -f "$t" HEAD; done
+            git push origin HEAD:main
+            for t in $tags; do git push origin "refs/tags/$t"; done
           fi
       - name: Keep the Android mapping and bundle
         if: always() && inputs.execute
