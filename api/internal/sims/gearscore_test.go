@@ -224,25 +224,24 @@ func TestFullGearScoreOfASpecWithNoBestInSlotSetIsAnError(t *testing.T) {
 	}
 }
 
-// A character's band is Gear.bandFor's: the highest band at or below its level, rounded down
-// to the ten-level step and capped at 60; below 20 there is none.
-func TestGearBandIsTheHighestBandAtOrBelowTheLevel(t *testing.T) {
+// Raid first: a character is measured at 60 only; below it there is no band.
+func TestGearBandIs60Only(t *testing.T) {
 	useRepoGearData(t)
-	for level, want := range map[int]int{20: 20, 24: 20, 30: 30, 39: 30, 59: 50, 60: 60} {
+	for _, level := range []int{60, 63} {
 		got, ok, err := GearBand(t.Context(), "1.60.1.70291", "warrior-arms", level)
-		if err != nil || !ok || got != want {
-			t.Errorf("GearBand(level %d) = %d, %v, %v; want %d", level, got, ok, err, want)
+		if err != nil || !ok || got != FullGearBand {
+			t.Errorf("GearBand(level %d) = %d, %v, %v; want 60", level, got, ok, err)
 		}
 	}
-	for _, level := range []int{1, 19} {
+	for _, level := range []int{1, 19, 45, 59} {
 		if got, ok, err := GearBand(t.Context(), "1.60.1.70291", "warrior-arms", level); err != nil || ok {
-			t.Errorf("GearBand(level %d) = %d, %v, %v; want no band below 20", level, got, ok, err)
+			t.Errorf("GearBand(level %d) = %d, %v, %v; want no band below 60", level, got, ok, err)
 		}
 	}
 }
 
-// A spec whose bis file skips a band is measured in the next band down, as the addon does.
-func TestGearBandStepsDownPastABandTheSpecHasNoSetFor(t *testing.T) {
+// A spec whose bis file has no level 60 set has no band at all, even at 60.
+func TestGearBandNeedsALevel60Set(t *testing.T) {
 	useRepoGearData(t)
 	const build = "1.60.1.70291"
 	dir := t.TempDir()
@@ -256,16 +255,14 @@ func TestGearBandStepsDownPastABandTheSpecHasNoSetFor(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, build, weightsFile), weights, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	bis := `{"bands": [{"band": 20, "slots": [{"item_id": 6627}]}, {"band": 40, "slots": [{"item_id": 6627}]}]}`
+	bis := `{"bands": [{"band": 40, "slots": [{"item_id": 6627}]}]}`
 	if err := os.WriteFile(filepath.Join(dir, build, "bis", "warrior-arms.json"), []byte(bis), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	SetGearData(repoTrees, dir)
 	t.Cleanup(func() { SetGearData(repoTrees, repoBuilds) })
-	for level, want := range map[int]int{35: 20, 45: 40, 60: 40} {
-		if got, ok, err := GearBand(t.Context(), build, "warrior-arms", level); err != nil || !ok || got != want {
-			t.Errorf("GearBand(level %d) = %d, %v, %v; want %d", level, got, ok, err, want)
-		}
+	if got, ok, err := GearBand(t.Context(), build, "warrior-arms", 60); err != nil || ok {
+		t.Errorf("GearBand(60) = %d, %v, %v; want no band", got, ok, err)
 	}
 	if _, err := FullGearScore(t.Context(), build, "warrior-arms", 30); !errors.Is(err, ErrNoBestInSlot) {
 		t.Errorf("a band with no set: err = %v, want ErrNoBestInSlot", err)

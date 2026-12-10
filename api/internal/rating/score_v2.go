@@ -145,6 +145,11 @@ var DisciplineEnchantSlots = []int{4, 7, 14, 15}
 // never a zero score: the addon shows "no logs yet" and the site shows no score.
 var ErrNoLogs = errors.New("rating: no logs")
 
+// ErrBelow60 is the answer for a character whose level is known and under 60 (raid first,
+// ruling 6): the Forever Score is for level 60 only. It wraps ErrNoLogs, so every reader that
+// shows no score for no logs shows none below 60 either.
+var ErrBelow60 = fmt.Errorf("%w: below level 60", ErrNoLogs)
+
 // ScoreComponents are the score's five parts; they sum to the score.
 type ScoreComponents struct {
 	Gear, Experience, Parses, Attendance, Discipline int
@@ -215,6 +220,13 @@ type characterInputs struct {
 	hasExport bool
 	// faction is characters.faction (the Battle.net import's), "" when unknown.
 	faction string
+	// level is the export's level= section, else characters.level; nil when neither says.
+	level *int
+}
+
+// belowRaidLevel reports whether the character's level is known and under 60.
+func (in characterInputs) belowRaidLevel() bool {
+	return in.level != nil && *in.level < sims.FullGearBand
 }
 
 // characterInputs reads key's rated fights and its export: one query each.
@@ -227,12 +239,14 @@ func (s *Store) characterInputs(ctx context.Context, key string) (characterInput
 	return in, s.readExport(ctx, key, &in)
 }
 
-// readExport fills in's export and faction in one query.
+// readExport fills in's export, faction and level in one query.
 func (s *Store) readExport(ctx context.Context, key string, in *characterInputs) error {
 	var export, faction *string
+	var level *int
 	err := s.Pool.QueryRow(ctx,
 		`select (select export from addon_exports where character_key = $1),
-		        (select faction from characters where key = $1)`, key).Scan(&export, &faction)
+		        (select faction from characters where key = $1),
+		        (select level from characters where key = $1)`, key).Scan(&export, &faction, &level)
 	if err != nil {
 		return fmt.Errorf("rating: export of %s: %w", key, err)
 	}
@@ -242,6 +256,10 @@ func (s *Store) readExport(ctx context.Context, key string, in *characterInputs)
 	if faction != nil {
 		in.faction = *faction
 	}
+	in.level = level
+	if decoded, ok := fs1.Decode(in.export); in.hasExport && ok && decoded.HasLevel {
+		in.level = &decoded.Level
+	}
 	return nil
 }
 
@@ -250,6 +268,9 @@ func (s *Store) scoreV2(ctx context.Context, characterKey string, in characterIn
 	fights := in.fights
 	if fights.count == 0 {
 		return ScoreV2{}, ErrNoLogs
+	}
+	if in.belowRaidLevel() {
+		return ScoreV2{}, ErrBelow60
 	}
 	out := ScoreV2{AsOf: fights.newest, Spec: fights.spec, Fights: fights.count}
 
@@ -337,12 +358,10 @@ func (s *Store) ratedFights(ctx context.Context, key string) (ratedFightSummary,
 }
 
 // gearScore is sims.GearScore of the character's stored addon export under spec, and
-// the mark it is measured against, sims.FullGearScore of the same spec in the export's own
-// data build, for the character's own level band (sims.GearBand, the addon's Gear.bandFor
-// rule): until 60 a character is measured against the best set for its level, not for
-// 60. An export with no level= section (an addon older than that section) is measured
-// against the level-60 set, as every export was before the band rule. No export or no
-// spec is no gear (0, 0). Gear the loaded data cannot score - an unknown spec, build or
+// the mark it is measured against, sims.FullGearScore of the same spec's level 60 set in the
+// export's own data build (sims.GearBand). The score is never computed below 60 (scoreV2);
+// an export with no level= section is measured at 60. No export or no spec is no gear
+// (0, 0). Gear the loaded data cannot score - an unknown spec, build or
 // class, or a spec with no best-in-slot set - is also no gear, with one log line naming
 // the spec, rather than an error: the other four components still stand.
 func (s *Store) gearScore(ctx context.Context, key, spec string, in characterInputs) (raw, full float64, err error) {
@@ -363,9 +382,8 @@ func (s *Store) gearScore(ctx context.Context, key, spec string, in characterInp
 		band, hasBand, err = sims.GearBand(ctx, decoded.DataBuild, spec, gearLevel(decoded))
 	}
 	if err == nil && !hasBand {
-		// Below the first band (level 20) the spec has no best-in-slot set to measure
-		// against, so there is no mark: the gear component is 0, not a share of a
-		// level-60 set the character cannot wear yet.
+		// The spec has no level 60 best-in-slot set to measure against, so there is no
+		// mark: the gear component is 0.
 		return raw, 0, nil
 	}
 	if err == nil {
@@ -382,9 +400,8 @@ func (s *Store) gearScore(ctx context.Context, key, spec string, in characterInp
 }
 
 // gearLevel is the level an export is measured at: its level= section, else 60 (an export
-// from an addon older than that section, measured against the level-60 set as every export
-// was before the band rule). The gear component and the gear panel (characterGear) share it,
-// so both read the same band.
+// from an addon older than that section). The gear component and the gear panel
+// (characterGear) share it, so both read the same band: 60, or none below it.
 func gearLevel(decoded fs1.Decoded) int {
 	if decoded.HasLevel {
 		return decoded.Level

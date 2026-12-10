@@ -9,7 +9,7 @@ package rating
 // The spec is the newest rated fight's, else the one the export's talents name, else the
 // class's first spec (character.SpecFor; the panel returns it with its source). The level and
 // the band are the Gear component's own (gearScore): the export's level= section (else 60)
-// and sims.GearBand. The gap uses
+// and sims.GearBand, so below 60 the panel has no picks and no gaps. The gap uses
 // the component's own scale, GearMax * (pick - worn) / full, where pick and worn are each
 // item's sims.ItemGearScore (the per-item term GearScore and FullGearScore sum) and full is
 // sims.FullGearScore for the band. The gaps do not add up to the component's distance to
@@ -84,8 +84,8 @@ func (s *Service) ScoreAndGear(ctx context.Context, key string) (rankings.Foreve
 //
 //   - worn: the export's item in the slot; null when the slot is empty.
 //   - pick: sims.BandPicks for the spec, band and faction (the export's race's, else
-//     characters.faction); null when the character has no spec, its level is below the first
-//     band, its faction or the spec's bis file is unknown, or the band has no pick for the
+//     characters.faction); null when the character has no spec, its level is below 60, its
+//     faction or the spec's bis file is unknown, or the band has no pick for the
 //     slot.
 //   - gap: 0 when the worn item is the pick or scores at least as much; null when there is no
 //     pick, no mark (sims.FullGearScore cannot be read) or either item is not in the data;
