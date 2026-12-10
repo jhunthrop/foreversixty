@@ -383,6 +383,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 	// The fight it publishes carries the rebuild's reading where the post left a
 	// blank, and never overrides a value the companion did send.
 	overlayDerivedRoster(&posted, rebuilt, i.characterLevels(r.Context(), rep, posted))
+	alignDuration(&posted, rebuilt.DurationMS)
 
 	pub := store.Publisher{Keys: Keys(rep.ID), Put: i.Put}
 	if err := pub.WriteFight(r.Context(), n, posted, events); err != nil {

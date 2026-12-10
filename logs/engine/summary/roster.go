@@ -220,9 +220,24 @@ func (a *Accumulator) rosterRows(f fight.Fight, s Summary) []RosterRow {
 	return out
 }
 
-// role picks the metric a player is ranked on. It is derived from what the
-// player actually did, so it works with or without COMBATANT_INFO.
+// tankSpecs are the specs whose players are tanks whatever one fight had them deal.
+var tankSpecs = map[string]bool{"Protection": true, "Guardian": true}
+
+// role picks the metric a player is ranked on. A tank spec is a tank on every pull, so a
+// Protection paladin is not ranked among the dps on the pull he out-dealt the damage he
+// took; every other player's role is what they did (ActivityRole), which works with or
+// without a spec.
 func role(r RosterRow) string {
+	if tankSpecs[r.Spec] {
+		return "tank"
+	}
+	return ActivityRole(r)
+}
+
+// ActivityRole is the role read off what the player did alone: more healing than damage
+// is a healer, more damage taken than dealt a tank. A companion, whose registry reads no
+// spec off the spells cast, posts this role.
+func ActivityRole(r RosterRow) string {
 	switch {
 	case r.HealingDone > r.DamageDone:
 		return "healer"
