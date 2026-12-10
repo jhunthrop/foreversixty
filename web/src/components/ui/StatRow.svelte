@@ -62,8 +62,10 @@
       data-primary={index === 0 ? 'true' : undefined}
       data-muted={figure.muted === true ? 'true' : undefined}
       data-tone={figure.tone}
+      data-note={figure.note === undefined ? undefined : 'true'}
+      title={figure.note}
       style:color={figure.color}
-      aria-label={figure.label}
+      aria-label={figure.label ?? (figure.note === undefined ? undefined : `${figure.value}, ${figure.note}`)}
       data-testid={figure.testid}
       >{figure.value}{#if index === 0 && phone !== undefined}<span class="ui-st-phone">{phone}</span
         >{/if}</span

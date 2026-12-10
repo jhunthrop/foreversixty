@@ -5,7 +5,8 @@
 // has no boss %, and the best pull is never guessed from anything else.
 import { splitUnitName } from '../characters';
 import { clockDuration } from '../format/duration';
-import { counted } from '../format/number';
+import { counted, EMPTY_FIGURE } from '../format/number';
+import type { StatFigure } from '../ui/stat-table';
 import type { Death, FightEntry, Summary } from './types';
 
 /** A pull shorter than this with no deaths and no kill is a reset, not an attempt. */
@@ -166,6 +167,36 @@ export function bossPctText(pct: number): string {
   return `${pct === 0 ? 0 : pct.toFixed(1)}%`;
 }
 
+/** The figures every pull row shares: what a pull table's Result, Boss, Time and Deaths read. */
+export type PullFigures = Pick<PullRow, 'result' | 'bossPct' | 'duration_ms' | 'deaths'>;
+
+export const PULL_COLUMNS: readonly { id: string; label: string }[] = [
+  { id: 'result', label: 'Result' },
+  { id: 'boss', label: 'Boss' },
+  { id: 'time', label: 'Time' },
+  { id: 'deaths', label: 'Deaths' },
+];
+
+const RESULT_TONE: Partial<Record<PullResult, 'kill' | 'wipe'>> = { kill: 'kill', wipe: 'wipe' };
+
+/** Result, Boss %, Time and Deaths; a boss % the log does not carry is the empty figure, never a guess. */
+export function pullFigures(row: PullFigures): StatFigure[] {
+  return [
+    { value: PULL_RESULT_LABEL[row.result], tone: RESULT_TONE[row.result], muted: row.result === 'reset' },
+    row.bossPct === undefined
+      ? { value: EMPTY_FIGURE, muted: true, label: 'No boss health in the log' }
+      : { value: bossPctText(row.bossPct) },
+    { value: clockDuration(row.duration_ms) },
+    { value: String(row.deaths), muted: row.deaths === 0 },
+  ];
+}
+
+/** The phone line under a pull's Result: "47.5% · 2:21 · 19 deaths". */
+export function pullPhoneLine(row: PullFigures): string {
+  const boss = row.bossPct === undefined ? EMPTY_FIGURE : bossPctText(row.bossPct);
+  return `${boss} · ${clockDuration(row.duration_ms)} · ${counted(row.deaths, 'death')}`;
+}
+
 /** The boss panel's meta: "1 kill · 7 wipes", "8 wipes · 1 reset". */
 export function historyMeta(history: Pick<BossHistory, 'kills' | 'wipes' | 'resets'>): string {
   return [
@@ -183,7 +214,7 @@ function bossPostLine(history: BossHistory): string {
   const wipes = counted(history.wipes, 'wipe');
   const bestWipe = history.bestWipePct === undefined ? '' : `, best wipe ${bossPctText(history.bestWipePct)}`;
   if (kill !== undefined)
-    return `${history.name}: Kill on pull ${kill.pull}${history.wipes > 0 ? ` (${wipes}${bestWipe})` : ''}`;
+    return `${history.name}: Kill on pull ${kill.pull} in ${clockDuration(kill.duration_ms)}${history.wipes > 0 ? ` (${wipes}${bestWipe})` : ''}`;
   const best = history.pulls.find((row) => row.index === history.best);
   const tail =
     best === undefined
@@ -200,5 +231,7 @@ export function nightPost(heading: string, histories: readonly BossHistory[], ur
   const kills = histories.reduce((sum, boss) => sum + boss.kills, 0);
   const wipes = histories.reduce((sum, boss) => sum + boss.wipes, 0);
   const tally = [counted(kills, 'kill'), counted(wipes, 'wipe')].join(', ');
-  return [`${heading} · ${tally}`, ...histories.map(bossPostLine), url].join('\n');
+  // A boss only reset (pulled and dropped) was never attempted: it has no line.
+  const attempted = histories.filter((boss) => boss.kills + boss.wipes > 0);
+  return [`${heading} · ${tally}`, ...attempted.map(bossPostLine), url].join('\n');
 }

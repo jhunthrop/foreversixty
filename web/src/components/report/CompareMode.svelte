@@ -36,6 +36,7 @@
   import { splitUnitName } from '../../lib/characters';
   import { joinFacts, outcomeLabel } from '../../lib/report/format';
   import { fetchSummary } from '../../lib/report/load';
+  import { pullNumbers } from '../../lib/report/fights';
   import type { FightEntry, RosterRow, Summary } from '../../lib/report/types';
   import { clampWindow, scopeSummary, type TimeWindow } from '../../lib/report/window';
   import { reportCopy } from '../../lib/report/copy';
@@ -67,6 +68,7 @@
     vs = '',
     source = '',
     controls = true,
+    inScope = () => true,
     onPatch,
   }: {
     fights: FightEntry[];
@@ -88,6 +90,9 @@
     /** Draws the Compare with, Or a player, Metric and Phase pickers above the table; the page
      *  turns it off once its ControlBar carries them (logs spec 2026-11-07 section 6.1). */
     controls?: boolean;
+    /** The raid: the players the Players table keeps (the group, by default), so both sides
+     *  list the same players, never a passer-by in range. */
+    inScope?: (guid: string) => boolean;
     onPatch: (patch: { compareWith?: number | null; compareMetric?: string; compareVs?: string }) => void;
   } = $props();
 
@@ -266,7 +271,7 @@
     // `percentiles` builder give for their matching eslint-disable.
     // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const byGuid = new Map<string, Line>();
-    for (const row of left.roster) {
+    for (const row of left.roster.filter((entry) => inScope(entry.guid))) {
       byGuid.set(row.guid, {
         guid: row.guid,
         name: row.name,
@@ -277,7 +282,7 @@
       });
     }
     if (right !== null) {
-      for (const row of right.roster) {
+      for (const row of right.roster.filter((entry) => inScope(entry.guid))) {
         const found = byGuid.get(row.guid);
         const value = rowMetric(row, right);
         if (found === undefined) {
@@ -294,7 +299,10 @@
         }
       }
     }
-    return [...byGuid.values()].sort((x, y) => y.a - y.b - (x.a - x.b));
+    // A player with none of the metric on either side (a healer on DPS) has nothing to compare.
+    return [...byGuid.values()]
+      .filter((line) => line.a !== 0 || line.b !== 0)
+      .sort((x, y) => y.a - y.b - (x.a - x.b));
   });
 
   /**
@@ -409,11 +417,16 @@
   const DASH_FIGURE: StatFigure = { value: DASH, muted: true };
   const toneOf = (value: number): 'kill' | 'wipe' | undefined =>
     value > 0 ? 'kill' : value < 0 ? 'wipe' : undefined;
-  /** The other pull's column head: its name and length, as the fight list reads it. */
+  /** The other pull's column head: "Pull 2 · 2:04" for the same boss, else its name and length. */
   const rightHead = $derived(
     rightFight === null
       ? reportCopy.compareWith
-      : joinFacts(rightFight.name, clockDuration(rightFight.duration_ms)),
+      : joinFacts(
+          rightFight.name === currentFight?.name && pullNumbers(fights).has(rightFight.index)
+            ? `Pull ${pullNumbers(fights).get(rightFight.index)?.pull}`
+            : rightFight.name,
+          clockDuration(rightFight.duration_ms),
+        ),
   );
   const playerColumns = $derived<StatColumn[]>(
     versusPlayer

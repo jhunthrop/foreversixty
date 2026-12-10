@@ -4,11 +4,18 @@ import { reportHeading } from './heading';
 const fights = (count: number) => Array.from({ length: count }, () => ({ start: '2026-09-17T20:10:04Z' }));
 
 describe('reportHeading', () => {
-  it('is the upload’s title when it has one, then the zone', () => {
+  it('is the upload’s title when it has one, then the zone and the night’s date', () => {
     expect(
       reportHeading({ title: 'Friday raid', zone: 'Sanguine Depths', created_at: '', fights: fights(2) }),
     ).toBe('Friday raid');
-    expect(reportHeading({ title: '', zone: 'Sanguine Depths', created_at: '', fights: fights(2) })).toBe(
+    expect(
+      reportHeading(
+        { title: '', zone: 'Sanguine Depths', created_at: '', fights: fights(2) },
+        undefined,
+        'UTC',
+      ),
+    ).toBe('Sanguine Depths · 17 Sep 2026');
+    expect(reportHeading({ title: '', zone: 'Sanguine Depths', created_at: '', fights: [] })).toBe(
       'Sanguine Depths',
     );
   });

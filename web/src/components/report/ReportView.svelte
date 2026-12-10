@@ -83,6 +83,8 @@
   import { nightPost } from '../../lib/report/pulls';
   import { wipeRead } from '../../lib/report/wipe';
   import WipeRead from './WipeRead.svelte';
+  import PullCompare from './PullCompare.svelte';
+  import { compareRows, raidDps } from '../../lib/report/pull-compare';
   import PlayerView from './PlayerView.svelte';
   import RatingPanel from './RatingPanel.svelte';
   import ReportBar from './ReportBar.svelte';
@@ -105,7 +107,10 @@
   import ThreatRail from './ThreatRail.svelte';
   import type { ReportRatings } from '../../lib/rating/types';
   import type { ReportRatingsStatus } from '../../lib/rating/report-ratings.svelte';
-  import { reportFacts, reportHeading } from '../../lib/report/heading';
+  import { fightCount, reportFacts, reportHeading } from '../../lib/report/heading';
+  import { flaggedLine } from '../../lib/report/flag';
+  import { fetchMeOnce } from '../../lib/account/api';
+  import { markDoorCurrent, YOUR_REPORTS_HREF } from '../../lib/nav';
   import { hasRankedKill } from '../../lib/report/columns';
   import { quietMinutes } from '../../lib/report/quiet';
   import { isSampleReport } from '../../lib/report/sample';
@@ -1581,8 +1586,9 @@
     if (groupMissing) out.push({ id: 'report-group-missing', text: reportCopy.groupMissing });
     if (error !== '') out.push({ id: 'report-fight-error', text: error });
     if (parsesUnknownHere) out.push({ id: 'parse-unavailable-line', text: '' });
-    if (reportFlagged && showParse && fight?.kind === 'encounter' && PARSE_TABS.has(state.tab))
-      out.push({ id: 'parse-flagged', text: reportCopy.parsesFlagged });
+    // A flagged report says why once, on the tabs that would carry parses or ratings, night or pull.
+    if (reportFlagged && (nightMode || fight?.kind === 'encounter') && FLAG_TABS.has(state.tab))
+      out.push({ id: 'parse-flagged', text: flaggedLine(meta?.flagged ?? '') });
     return out.filter((notice) => notice.text !== '' || notice.id === 'parse-unavailable-line');
   });
   /** The tabs whose tables use the glossary's words (Parse, Active, Share, threat, uptime). */
@@ -1610,6 +1616,8 @@
   const reportFlagged = $derived((meta?.flagged ?? '') !== '');
   /** The tabs with a Parse column: the line that parses did not load shows on them alone. */
   const PARSE_TABS: ReadonlySet<string> = new Set(['summary', 'damage-done', 'healing']);
+  /** The tabs a flagged report's one line shows on: the parse tabs and the Rating tab. */
+  const FLAG_TABS: ReadonlySet<string> = new Set([...PARSE_TABS, 'rating']);
   const parsesUnknownHere = $derived(
     percentilesUnavailable &&
       !reportFlagged &&
@@ -1634,6 +1642,23 @@
   });
   /** The Coach tab is listed only for a signed-in owner of a character in the pull, or an officer. */
   const coachViewer = createCoachViewerState();
+  // Your reports is marked on a report page only for its owner: someone else's public report is
+  // not one of yours (verdict r2).
+  $effect(() => {
+    const ownerId = meta?.owner?.id;
+    if (ownerId === undefined) return;
+    let current = true;
+    fetchMeOnce()
+      .then((me) => {
+        if (current && me?.user.id === ownerId) markDoorCurrent(YOUR_REPORTS_HREF);
+      })
+      .catch(() => {
+        /* Signed out or unreachable: the door stays unmarked, which is right for a visitor. */
+      });
+    return () => {
+      current = false;
+    };
+  });
   const tabs = $derived(listedTabs(coachTabListed(coachViewer.viewer, roster)));
   const tabXl = $derived(TABS_XL - (tabs.some((tab) => tab.id === 'coach') ? 0 : 1));
   /** A url on this page with `next` applied: what every in-page link carries. */
@@ -1695,18 +1720,58 @@
       ? wipeRead(scoped, playerSet)
       : null,
   );
+  /** A wipe set against the boss's best other wipe and fastest kill (verdict r2 N6). */
+  const compareTo = $derived(wipe === null ? [] : compareRows(fights, state.fight));
+  /** The compared pulls' raid DPS by fight index, filled in as their summaries land. */
+  let compareDps = $state<Record<number, number>>({});
+  $effect(() => {
+    const rows = compareTo;
+    const players = playerSet;
+    if (rows.length === 0 || status !== 'ready') return;
+    let cancelled = false;
+    const settle = (index: number, loaded: Summary): void => {
+      if (!cancelled) compareDps = { ...untrack(() => compareDps), [index]: raidDps(loaded, players) };
+    };
+    for (const row of rows) {
+      const cached = summaries.get(row.index);
+      if (cached !== undefined) {
+        settle(row.index, cached);
+        continue;
+      }
+      void fromDataBase((base) => fetchSummary(base, row.index, engineVersion))
+        .then((loaded) => {
+          summaries.set(row.index, loaded);
+          settle(row.index, loaded);
+        })
+        .catch(() => {
+          /* A pull that will not load keeps its empty Raid DPS figure. */
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  });
   /** A pull a rating can exist for: a boss pull of a report the API keeps (never the bundled sample). */
-  const rateable = $derived(!isTrashPull && !isSampleReport(reportId));
+  const rateable = $derived(!isTrashPull && !isSampleReport(reportId) && !reportFlagged);
   const live = $derived<'live' | 'quiet' | null>(fightIsLive ? (quiet === null ? 'live' : 'quiet') : null);
   // The player on screen when one is the Source, else the fight's own first-DPS rule.
   const simHref = $derived(
     fight === null || nightMode ? null : simCompareFightHref(reportId, state.fight, sourcePlayer),
   );
+  /** The uploader named the report: the heading is their title, so the line carries zone and date. */
+  const titled = $derived((meta?.title ?? '') !== '');
   /** The band's meta line: the pull on screen, or the night (zone, date, fight count). */
   const headLine = $derived(
     fight !== null && !nightMode
-      ? reportMeta(facts.zone, fight, pullNumbers(fights).get(fight.index)?.pull)
-      : [facts.zone, fights.length > 0 ? facts.date : '', facts.fights]
+      ? reportMeta(titled ? facts.zone : '', fight, pullNumbers(fights).get(fight.index)?.pull)
+      : // An untitled report's heading already says the zone and the date; the line counts the night
+        // the way the night card does: boss pulls, not every fight.
+        [
+          titled ? facts.zone : '',
+          titled && fights.length > 0 ? facts.date : '',
+          // With no zone either, the heading is the date and this count already.
+          titled || facts.zone !== '' ? fightCount(fights) : '',
+        ]
           .filter((part) => part !== '')
           .join(' · '),
   );
@@ -2155,7 +2220,17 @@
             onSelectPlayer={(guid) => patch({ source: guid })}
           />
           {#if wipe !== null && wipe.deaths > 0}
-            <WipeRead read={wipe} part="deaths" {spellIcon} tabHref={hrefWith({ tab: 'deaths' })} />
+            <WipeRead
+              read={wipe}
+              part="deaths"
+              durationMs={scoped.duration_ms}
+              raidSize={scoped.roster.filter((row) => playerSet.has(row.guid)).length}
+              {spellIcon}
+              tabHref={hrefWith({ tab: 'deaths' })}
+            />
+          {/if}
+          {#if compareTo.length > 0 && windowIsWhole}
+            <PullCompare rows={compareTo} dps={compareDps} onSelect={(index) => patch({ fight: index })} />
           {/if}
           {@render chart('damage-done')}
           <!-- Two columns from 1440: the long list on the left, the two short ones stacked on the right. -->
@@ -2529,6 +2604,7 @@
               metric={state.compareMetric}
               vs={state.compareVs}
               source={scopeKey}
+              inScope={(guid) => inSource(guid, SOURCE_FRIENDLIES, scopePlayers)}
               onPatch={patch}
             />
           {:else}

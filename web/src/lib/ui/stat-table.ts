@@ -29,6 +29,9 @@ export interface StatFigure {
   color?: string;
   /** The cell's spoken name when the figure alone says too little (a parse: "98th percentile"). */
   label?: string;
+  /** Why the figure is marked (a player well under the raid's median): a dotted underline and
+   *  this reason on hover, and read aloud after the figure. */
+  note?: string;
   /** The cell's testid, for a test that reads one figure. */
   testid?: string;
 }

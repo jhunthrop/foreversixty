@@ -2,7 +2,9 @@
 <!-- The whole night, the Summary over "All boss pulls" (logs spec 2026-11-07 6.3; raid log spec
      2026-12-09 section 1): the night's story first, each boss's pull history (PullHistory), then
      the framed panel Players across every boss pull (one StatTable: the crest, the name, the spec,
-     Pulls, Damage and DPS, Healing and HPS, Taken, Active, Deaths). Trash is left out for the reason
+     Pulls, Damage and DPS, Healing and HPS, Taken, Active, Deaths), sliced to one boss's pulls from
+     the select in its head, with the players well behind their role marked (lib/report/low-performers).
+     Trash is left out for the reason
      the rankings leave it out; a zone's trash entry gets the same Players view of its own pulls
      (`trash`), with no pull history. -->
 <script lang="ts">
@@ -12,7 +14,9 @@
   import { formatRate } from '../../lib/report/frame';
   import type { Night, NightPlayer } from '../../lib/report/night';
   import type { StatFigure } from '../../lib/ui/stat-table';
-  import { compact, percent } from '../../lib/format/number';
+  import { compact, counted, percent } from '../../lib/format/number';
+  import { lowPerformers, lowTail, type LowMark } from '../../lib/report/low-performers';
+  import Select from '../ui/Select.svelte';
   import Section from '../ui/Section.svelte';
   import StatRow from '../ui/StatRow.svelte';
   import StatTable from '../ui/StatTable.svelte';
@@ -40,7 +44,19 @@
     inScope?: (guid: string) => boolean;
   } = $props();
 
-  const players = $derived(night.players.filter((player) => inScope(player.guid)));
+  /** The boss the table is sliced to; ALL_BOSSES for every boss pull. */
+  const ALL_BOSSES = '';
+  let slice = $state(ALL_BOSSES);
+  const sliceOptions = $derived([
+    { value: ALL_BOSSES, label: 'All bosses' },
+    ...night.bosses.map((boss) => ({ value: boss.name, label: boss.name })),
+  ]);
+  const sliced = $derived(
+    slice === ALL_BOSSES ? night.players : (night.playersByBoss.get(slice) ?? night.players),
+  );
+  const players = $derived(sliced.filter((player) => inScope(player.guid)));
+  const lowMarks = $derived(lowPerformers(players));
+  const sliceBoss = $derived(night.bosses.find((boss) => boss.name === slice));
 
   const PLAYER_COLUMNS = [
     { id: 'pulls', label: 'Pulls' },
@@ -55,7 +71,11 @@
 
   const meta = $derived(
     [
-      trash ? 'across every trash pull' : 'across every boss pull',
+      trash
+        ? 'across every trash pull'
+        : sliceBoss === undefined
+          ? 'across every boss pull'
+          : `across ${counted(sliceBoss.pulls, 'pull')}`,
       ...(loading ? [`loading ${night.fights} of ${night.expected}`] : []),
     ].join(' · '),
   );
@@ -69,15 +89,27 @@
     ]),
   ];
 
+  /** The phone line's rate: a healer's HPS, everyone else's DPS. */
+  const phoneRate = (player: NightPlayer): string =>
+    player.role === 'healer' ? `${formatRate(player.hps)} HPS` : `${formatRate(player.dps)} DPS`;
+
+  /** The reason a figure is marked, for StatFigure.note; undefined when it is not. */
+  function noteFor(mark: LowMark | undefined, label: string): string | undefined {
+    if (mark === undefined) return undefined;
+    if (label === 'Active') return mark.active || undefined;
+    return mark.outputLabel === label ? mark.output || undefined : undefined;
+  }
+
   function playerFigures(player: NightPlayer): StatFigure[] {
+    const mark = lowMarks.get(player.guid);
     return [
       { value: String(player.fights) },
       { value: compact(player.damage_done) },
-      { value: formatRate(player.dps) },
+      { value: formatRate(player.dps), note: noteFor(mark, 'DPS') },
       { value: compact(player.healing_done) },
-      { value: formatRate(player.hps) },
+      { value: formatRate(player.hps), note: noteFor(mark, 'HPS') },
       { value: compact(player.damage_taken) },
-      { value: percent(player.activity_pct) },
+      { value: percent(player.activity_pct), note: noteFor(mark, 'Active') },
       { value: String(player.deaths), muted: player.deaths === 0 },
     ];
   }
@@ -88,7 +120,16 @@
 {/if}
 
 <Section title="Players" {meta} metaTestid="night-summary" testid="night-view" panel flush>
-  {#snippet head()}<CopyCsv lines={csvLines} inHead />{/snippet}
+  {#snippet head()}{#if !trash && night.bosses.length > 1}<Select
+        id="night-players-boss"
+        class="w-[160px] md:w-[220px]"
+        size="dense"
+        label="Boss"
+        value={slice}
+        options={sliceOptions}
+        testid="night-players-boss"
+        onchange={(event) => (slice = (event.currentTarget as HTMLSelectElement).value)}
+      />{/if}<CopyCsv lines={csvLines} inHead />{/snippet}
   <!-- Eight figures beside the name: the name keeps a floor (a raider's full name and spec) and the
        panel scrolls sideways rather than squeezing it to a letter a line. -->
   <div class="night-players">
@@ -106,7 +147,7 @@
         <StatRow
           bar={false}
           figures={playerFigures(player)}
-          phone={`${formatRate(player.dps)} DPS · ${player.fights} pulls`}
+          phone={`${phoneRate(player)} in ${counted(player.fights, 'pull')}${lowTail(lowMarks.get(player.guid))}`}
           testid={`night-player-${player.guid}`}
         >
           {#snippet icon()}<Crest cls={cell.class} size={28} />{/snippet}
@@ -130,6 +171,13 @@
     overflow-x: auto;
   }
   .night-players :global(.ui-st) {
-    --st-name: minmax(150px, 2fr);
+    --st-name: minmax(176px, 2fr);
+  }
+  /* A Forever name is first name and surname: it holds one line, the panel scrolls before it folds. */
+  .night-players :global(.ui-st-name),
+  .night-players :global(.ui-st-name > *) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 </style>

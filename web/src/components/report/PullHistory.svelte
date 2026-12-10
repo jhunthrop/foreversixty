@@ -4,17 +4,15 @@
      tag and the first death under it, a Meter of how far the boss got, then Result, Boss %, Time and
      Deaths. A boss % the log does not carry is the site's empty figure, never a guess. -->
 <script lang="ts">
-  import { clockDuration } from '../../lib/format/duration';
-  import { EMPTY_FIGURE } from '../../lib/format/number';
   import {
-    bossPctText,
     firstDeathLine,
     historyMeta,
-    PULL_RESULT_LABEL,
+    PULL_COLUMNS,
+    pullFigures,
+    pullPhoneLine,
     type BossHistory,
     type PullRow,
   } from '../../lib/report/pulls';
-  import type { StatFigure } from '../../lib/ui/stat-table';
   import Meter from '../ui/Meter.svelte';
   import Section from '../ui/Section.svelte';
   import StatRow from '../ui/StatRow.svelte';
@@ -28,39 +26,6 @@
     histories: readonly BossHistory[];
     onSelect: (index: number) => void;
   } = $props();
-
-  const COLUMNS = [
-    { id: 'result', label: 'Result' },
-    { id: 'boss', label: 'Boss' },
-    { id: 'time', label: 'Time' },
-    { id: 'deaths', label: 'Deaths' },
-  ];
-
-  const TONE = { kill: 'kill', wipe: 'wipe' } as const;
-
-  function bossCell(row: PullRow): StatFigure {
-    return row.bossPct === undefined
-      ? { value: EMPTY_FIGURE, muted: true, label: 'No boss health in the log' }
-      : { value: bossPctText(row.bossPct) };
-  }
-
-  function figures(row: PullRow): StatFigure[] {
-    return [
-      {
-        value: PULL_RESULT_LABEL[row.result],
-        tone: row.result === 'kill' || row.result === 'wipe' ? TONE[row.result] : undefined,
-        muted: row.result === 'reset',
-      },
-      bossCell(row),
-      { value: clockDuration(row.duration_ms) },
-      { value: String(row.deaths), muted: row.deaths === 0 },
-    ];
-  }
-
-  function phoneLine(row: PullRow): string {
-    const boss = row.bossPct === undefined ? EMPTY_FIGURE : bossPctText(row.bossPct);
-    return `${boss} · ${clockDuration(row.duration_ms)} · ${row.deaths} ${row.deaths === 1 ? 'death' : 'deaths'}`;
-  }
 
   /** How far the boss got: none drawn without a boss %. */
   const progress = (row: PullRow): number | undefined =>
@@ -88,10 +53,10 @@
             onclick={() => onSelect(best.index)}>Best: pull {best.pull} ›</button
           >{/if}
       {/snippet}
-      <StatTable columns={COLUMNS} nameHead="Pull" icons={false} label={`${history.name} pulls`}>
+      <StatTable columns={PULL_COLUMNS} nameHead="Pull" icons={false} label={`${history.name} pulls`}>
         {#each history.pulls as row (row.index)}
           {@const value = progress(row)}
-          <StatRow figures={figures(row)} phone={phoneLine(row)} testid={`pull-row-${row.index}`}>
+          <StatRow figures={pullFigures(row)} phone={pullPhoneLine(row)} testid={`pull-row-${row.index}`}>
             {#snippet name()}<span class="inline-flex items-center gap-2"
                 ><button
                   type="button"

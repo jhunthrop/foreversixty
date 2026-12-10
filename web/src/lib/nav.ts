@@ -43,6 +43,9 @@ const door = (label: string, href: string, icon: UiIconName, exact?: true): NavD
 /** The guild directory: the nav's door, and the bar's Boost for a player with no guild. */
 export const FIND_A_GUILD_HREF = '/guild';
 
+/** Your reports: the nav's door, marked on a report page only for the report's owner. */
+export const YOUR_REPORTS_HREF = '/reports';
+
 export const NAV_SECTIONS: readonly NavSection[] = [
   {
     id: 'tools',
@@ -60,7 +63,9 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: 'Logs',
     doors: [
       door(sharedNavUploadLog, '/logs', 'upload'),
-      door(sharedNavReports, '/reports', 'logs'),
+      // Exact: a report page is anyone's, so it marks Your reports only once the viewer is its
+      // owner (markDoorCurrent, from the report island).
+      door(sharedNavReports, YOUR_REPORTS_HREF, 'logs', true),
       door(sharedNavRankings, '/rankings', 'rankings'),
     ],
   },
@@ -155,4 +160,13 @@ export function isCurrent(item: NavItem, path: string): boolean {
   const bare = path.split(/[?#]/)[0].replace(/(.)\/+$/, '$1');
   if (item.href === '/' || item.exact === true) return bare === item.href;
   return bare === item.href || bare.startsWith(`${item.href}/`);
+}
+
+/**
+ * Marks the side nav's door to `href` current from the client, for a page the server renders the
+ * same for everyone (a report is the viewer's own only once /v1/me says so).
+ */
+export function markDoorCurrent(href: string, root: ParentNode = document): void {
+  for (const link of root.querySelectorAll<HTMLAnchorElement>(`a.door[href="${href}"]`))
+    link.setAttribute('aria-current', 'page');
 }

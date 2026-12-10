@@ -1,5 +1,6 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { GUILD_PAGES, NAV_SECTIONS, guildPageHref, isCurrent } from './nav';
+import { GUILD_PAGES, NAV_SECTIONS, guildPageHref, isCurrent, markDoorCurrent } from './nav';
 import { UI_ICONS } from './ui/ui-icons';
 
 const pairs = (doors: readonly { label: string; href: string }[]) => doors.map((d) => [d.label, d.href]);
@@ -51,6 +52,20 @@ describe('side nav model', () => {
     expect(isCurrent(guides, '/guidesx')).toBe(false);
     expect(isCurrent(home, '/')).toBe(true);
     expect(isCurrent(home, '/bis')).toBe(false);
+  });
+
+  it('marks Your reports on the list alone: a report page is anyone’s until its owner is known', () => {
+    const yours = NAV_SECTIONS[1].doors[1];
+    expect(isCurrent(yours, '/reports')).toBe(true);
+    expect(isCurrent(yours, '/reports/intw7rravd2v')).toBe(false);
+  });
+
+  it('marks a door current from the client', () => {
+    document.body.innerHTML =
+      '<a class="door" href="/reports">Your reports</a><a class="door" href="/logs">Upload</a>';
+    markDoorCurrent('/reports');
+    expect(document.querySelector('a[href="/reports"]')?.getAttribute('aria-current')).toBe('page');
+    expect(document.querySelector('a[href="/logs"]')?.hasAttribute('aria-current')).toBe(false);
   });
 
   it("marks Find a guild on the directory alone, never on a guild's own page", () => {

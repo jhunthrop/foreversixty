@@ -5,6 +5,7 @@ import path from 'node:path';
 import { expect, test } from './support/test';
 
 import { pickFight, openTab } from './support/report-frame';
+import { choose } from './support/select';
 
 const FIXTURES = path.resolve(process.cwd(), 'src/fixtures/report');
 
@@ -81,6 +82,15 @@ test('the whole night folds every boss pull into one table, and each pull opens 
   await expect(
     page.getByTestId('night-players').locator('[data-testid^="night-player-"]').first(),
   ).toBeVisible();
+  // Sliced to one boss (verdict r2 N4b), the table and its meta read that boss's pulls alone.
+  const bossSlice = page.locator('select[data-testid="night-players-boss"]');
+  await choose(bossSlice, 'Warden Kelthas');
+  await expect(page.getByTestId('night-summary')).toContainText('across 1 pull');
+  await expect(
+    page.getByTestId('night-players').locator('[data-testid^="night-player-"]').first(),
+  ).toBeVisible();
+  await choose(bossSlice, '');
+  await expect(page.getByTestId('night-summary')).toContainText('across every boss pull');
   // The whole night keeps the tables and drops the chart: nothing draws a chart over a night.
   await expect(page.getByTestId('time-chart')).toHaveCount(0);
   await openTab(page, 'damage-done');
@@ -108,8 +118,8 @@ test('the night copies a plain-text summary for Discord, and the button says Cop
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text.split('\n')).toEqual([
     'Sanguine Depths, fixture night · 2 kills, 0 wipes',
-    'Warden Kelthas: Kill on pull 1',
-    'Skolex the Insatiable: Kill on pull 1',
+    expect.stringMatching(/^Warden Kelthas: Kill on pull 1 in \d+:\d\d$/),
+    expect.stringMatching(/^Skolex the Insatiable: Kill on pull 1 in \d+:\d\d$/),
     expect.stringMatching(/\/reports\/fixture2abcd$/),
   ]);
 });

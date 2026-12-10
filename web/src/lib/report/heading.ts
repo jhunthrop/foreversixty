@@ -1,5 +1,6 @@
 // web/src/lib/report/heading.ts
-// A report's title: the uploader's own, else the zone, else the log's date, so an untitled
+// A report's title: the uploader's own, else the zone and the night's date ("Hyjal Summit · 9 Dec
+// 2026", so two untitled nights in one raid never share a name), else the log's date, so an untitled
 // upload of a log with no zone reads "17 Sep 2026 · 42 fights" and not blank, and leads with
 // the logging character when the report is credited ("Bow Jackzon · 17 Sep 2026 · 42 fights").
 import { viewerZone, zonedDayMonthYear } from '../dates';
@@ -14,8 +15,8 @@ export function reportHeading(
   zone: string = viewerZone(),
 ): string {
   if (meta.title !== '') return meta.title;
-  if (meta.zone !== '') return meta.zone;
   const date = reportDate(meta, zone);
+  if (meta.zone !== '') return date === '' ? meta.zone : `${meta.zone} · ${date}`;
   const when = date === '' ? fightCount(meta.fights) : `${date} · ${fightCount(meta.fights)}`;
   return character ? `${character} · ${when}` : when;
 }
@@ -32,7 +33,7 @@ function reportDate(
 }
 
 /** "26 boss pulls" when the night has any (trash is not an attempt), else "42 fights". */
-function fightCount(fights: readonly { kind?: string }[]): string {
+export function fightCount(fights: readonly { kind?: string }[]): string {
   const bosses = fights.filter((fight) => fight.kind === 'encounter').length;
   return bosses > 0 ? counted(bosses, 'boss pull') : counted(fights.length, 'fight');
 }

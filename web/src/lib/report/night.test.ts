@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateNight, nightSummary } from './night';
+import { aggregateNight, nightFacts, nightSummary } from './night';
 import type { FightEntry, RosterRow, Summary } from './types';
 
 function fight(index: number, name: string, kill: boolean, duration_ms: number): FightEntry {
@@ -165,6 +165,32 @@ describe('aggregateNight', () => {
     expect(a.deaths).toBe(1);
     expect(a.fights).toBe(2);
     expect(a.by_fight.map((entry) => entry.boss)).toEqual(['Kaal', 'Kaal']);
+  });
+
+  it('slices the players by boss: each boss’s rows cover its own pulls alone', () => {
+    const night = aggregateNight(
+      bossPulls,
+      new Map([...summaries, [4, summary(4, 30_000, [roster('A', 3000), roster('C', 6000)])]]),
+    );
+    expect([...night.playersByBoss.keys()]).toEqual(['Kaal', 'Kryxis']);
+    expect(night.playersByBoss.get('Kaal')?.map((row) => row.guid)).toEqual(['A', 'B']);
+    expect(night.playersByBoss.get('Kaal')?.[0]).toMatchObject({ damage_done: 5000, fights: 2 });
+    expect(night.playersByBoss.get('Kryxis')?.map((row) => row.guid)).toEqual(['C', 'A']);
+    expect(night.playersByBoss.get('Kryxis')?.[1]).toMatchObject({ damage_done: 3000, fights: 1 });
+    expect(night.players.find((row) => row.guid === 'A')).toMatchObject({ damage_done: 8000, fights: 3 });
+  });
+
+  it('the night card counts wipes as the pull history does, resets apart', () => {
+    // Pull 1 (10 s, nobody died) is a reset too; give it a death to make it the one wipe.
+    const pulls = bossPulls.map((entry) => (entry.index === 1 ? { ...entry, deaths: 1 } : entry));
+    const reset = { ...fight(5, 'Kaal', false, 8000), deaths: 0 };
+    const night = aggregateNight([...pulls, reset], summaries);
+    const facts = new Map(nightFacts(night, false).map((fact) => [fact.id, fact.value]));
+    expect(facts.get('wipes')).toBe('1');
+    expect(facts.get('resets')).toBe('1');
+    expect(nightFacts(aggregateNight(pulls, summaries), false).some((fact) => fact.id === 'resets')).toBe(
+      false,
+    );
   });
 
   it('counts pulls, kills, wipes and the quickest kill per boss, including pulls not yet loaded', () => {

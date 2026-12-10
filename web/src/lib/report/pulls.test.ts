@@ -117,16 +117,16 @@ describe('first death', () => {
 });
 
 describe('nightPost', () => {
-  it('writes the heading with the tally, one line per boss, then the link', () => {
+  it('writes the heading with the tally, one line per boss pulled in earnest, then the link', () => {
     const text = nightPost(
       'Go Hogs · 9 Dec 2026',
-      bossHistories(night, new Map()),
+      bossHistories([...night, pull(53, 'Encounter 3341', { duration_ms: 7200, deaths: 0 })], new Map()),
       'https://foreversixty.gg/reports/x',
     );
     expect(text).toBe(
       [
         'Go Hogs · 9 Dec 2026 · 1 kill, 4 wipes',
-        'Old Gloomlurker: Kill on pull 4 (3 wipes, best wipe 47.5%)',
+        'Old Gloomlurker: Kill on pull 4 in 4:44 (3 wipes, best wipe 47.5%)',
         'Ancient of Decay: 1 wipe, no boss health logged',
         'https://foreversixty.gg/reports/x',
       ].join('\n'),

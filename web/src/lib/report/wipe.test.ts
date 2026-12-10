@@ -2,7 +2,7 @@
 // "Why we wiped" reads only the pull's summary: deaths in order, deaths by killing spell, and the
 // raid's damage taken by ability with its biggest hit. Enemies taking damage never count.
 import { describe, expect, it } from 'vitest';
-import { wipeRead } from './wipe';
+import { wipeLine, wipeRead } from './wipe';
 import type { Actor, Death } from './types';
 
 function death(guid: string, at: number, spell: string, source = 'C-1'): Death {
@@ -83,5 +83,21 @@ describe('wipeRead', () => {
   it('sums the raid damage taken by ability with the biggest hit and who took it, enemies left out', () => {
     expect(read.taken.map((row) => row.spell)).toEqual(['Spore Explosion', 'Melee']);
     expect(read.taken[0]).toMatchObject({ total: 7000, players: 2, max: 3914, maxOn: 'Ou' });
+  });
+});
+
+describe('wipeLine', () => {
+  it('leads with when half the raid was dead once it was', () => {
+    expect(wipeLine(read, 101_000, 4)).toBe('First death 0:34 · half the raid dead at 0:36 · 3 deaths');
+  });
+
+  it('counts the first minute when half the raid never went down', () => {
+    expect(wipeLine(read, 101_000, 20)).toBe('First death 0:34 · 2 dead by 1:00 · 3 deaths');
+  });
+
+  it('never says "0 dead by 1:00", nor the first minute of a pull that did not outlast it', () => {
+    const late = { ...read, firstAt: 134_000, deadByMinute: 0, deathTimes: [134_000], deaths: 1 };
+    expect(wipeLine(late, 229_000, 20)).toBe('First death 2:14 · 1 death');
+    expect(wipeLine(read, 40_000, 20)).toBe('First death 0:34 · 3 deaths');
   });
 });

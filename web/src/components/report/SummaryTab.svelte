@@ -34,6 +34,7 @@
   import { roleIcon, roleOf } from '../../lib/report/role-icon';
   import { compact } from '../../lib/format/number';
   import Crest from '../ui/Crest.svelte';
+  import { lowPerformers, lowTail } from '../../lib/report/low-performers';
 
   let {
     summary,
@@ -117,6 +118,19 @@
   /** The Damage column's share bar runs against the top damage, as Damage done's does. */
   const topDamage = $derived(Math.max(1, ...rows.map((row) => row.damage_done)));
   const activeMark = $derived(wholeFightMark(approximate));
+  /** Who fell well behind their role on this pull (lib/report/low-performers.ts), on the window's rates. */
+  const lowMarks = $derived(
+    lowPerformers(
+      summary.roster.map((row) => ({
+        guid: row.guid,
+        role: row.role,
+        activity_pct: row.activity_pct,
+        dps: row.damage_done / seconds,
+        hps: row.healing_done / seconds,
+      })),
+    ),
+  );
+  const noteOf = (text: string | undefined): string | undefined => (text === '' ? undefined : text);
 
   /** An empty cell: no parse yet, or none of that amount (a healer's damage, a tank's healing). */
   const NO_FIGURE = '–';
@@ -125,6 +139,7 @@
 
   function figures(row: RosterRow): StatFigure[] {
     const placed = percentiles.get(row.guid);
+    const low = lowMarks.get(row.guid);
     const parse: StatFigure[] = showParse
       ? [
           placed === undefined
@@ -140,9 +155,11 @@
       ...parse,
       ...pairs.flatMap((pair) => {
         const amount = pair.amountOf(row);
-        return [amountCell(amount, compact(amount)), amountCell(amount, formatRate(rateOf(pair, row)))];
+        const rate = amountCell(amount, formatRate(rateOf(pair, row)));
+        const note = low?.outputLabel === pair.rate ? noteOf(low.output) : undefined;
+        return [amountCell(amount, compact(amount)), note === undefined ? rate : { ...rate, note }];
       }),
-      { value: `${activeMark}${Math.round(row.activity_pct)}%` },
+      { value: `${activeMark}${Math.round(row.activity_pct)}%`, note: noteOf(low?.active) },
       { value: String(row.deaths), muted: row.deaths === 0, tone: row.deaths > 0 ? 'wipe' : undefined },
     ];
   }
@@ -175,7 +192,7 @@
         {@const role = roleOf(row.role)}
         <StatRow
           figures={figures(row)}
-          phone={`${formatRate(row.damage_done / seconds)} DPS`}
+          phone={`${formatRate(row.damage_done / seconds)} DPS${lowTail(lowMarks.get(row.guid))}`}
           testid={`roster-${row.guid}`}
         >
           {#snippet icon()}<Crest cls={cell.class} size={28} />{/snippet}

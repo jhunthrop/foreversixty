@@ -1,15 +1,14 @@
 <!-- web/src/components/report/WipeRead.svelte -->
 <!-- Why a boss pull wiped (raid log spec 2026-12-09 section 4), from the pull's summary alone
-     (lib/report/wipe.ts). `part="deaths"`: the panel Why we wiped, its meta the first death and how
-     many were dead by the first minute, its table the spells that killed (SpellIcon, Deaths, a Meter
+     (lib/report/wipe.ts). `part="deaths"`: the panel Why we wiped, its meta the first death, when half
+     the raid was dead (or the first minute's deaths) and the total (wipeLine), its table the spells that killed (SpellIcon, Deaths, a Meter
      of the share). `part="taken"`: a wipe's Damage taken by ability, the enemy abilities that hit the
      raid with Amount, the Biggest hit, and under the name how many it hit and the biggest on whom; it stands in for the Summary's
      usual Damage taken panel on a wipe. The deaths one by one stay in the rail's Deaths panel. -->
 <script lang="ts">
-  import { clockDuration } from '../../lib/format/duration';
   import { compact, counted, grouped } from '../../lib/format/number';
   import type { SpellIconOf } from '../../lib/guild/report-spell-icons';
-  import type { WipeRead } from '../../lib/report/wipe';
+  import { wipeLine, type WipeRead } from '../../lib/report/wipe';
   import Meter from '../ui/Meter.svelte';
   import Section from '../ui/Section.svelte';
   import SpellIcon from '../ui/SpellIcon.svelte';
@@ -19,11 +18,16 @@
   let {
     read,
     part,
+    durationMs = 0,
+    raidSize = 0,
     spellIcon,
     tabHref,
   }: {
     read: WipeRead;
     part: 'deaths' | 'taken';
+    /** The pull's length and the raid's size, for the head line (lib/report/wipe.ts wipeLine). */
+    durationMs?: number;
+    raidSize?: number;
     spellIcon: SpellIconOf;
     /** The full tab's url: Deaths for `deaths`, Damage taken for `taken`. */
     tabHref: string;
@@ -38,15 +42,7 @@
     { id: 'max', label: 'Biggest hit' },
   ];
 
-  const deathsMeta = $derived(
-    read.firstAt === undefined
-      ? ''
-      : [
-          `First death ${clockDuration(read.firstAt)}`,
-          `${read.deadByMinute} dead by 1:00`,
-          counted(read.deaths, 'death'),
-        ].join(' · '),
-  );
+  const deathsMeta = $derived(wipeLine(read, durationMs, raidSize));
 </script>
 
 {#if part === 'deaths'}

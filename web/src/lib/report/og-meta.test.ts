@@ -39,8 +39,10 @@ describe('shell unfurl values', () => {
     );
   });
 
-  it('falls back to the zone when a report has no title', () => {
-    expect(reportShellMeta({ ...meta, title: '' }, API).title).toBe('Sanguine Depths · Forever Sixty');
+  it('falls back to the zone and the night’s date when a report has no title', () => {
+    expect(reportShellMeta({ ...meta, title: '' }, API).title).toMatch(
+      /^Sanguine Depths · 2[67] Sep 2026 · Forever Sixty$/,
+    );
   });
 
   it('titleizes an encounter slug', () => {

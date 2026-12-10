@@ -4,7 +4,8 @@
 // raid with their biggest hit. No mechanics table and no "avoidable" mark: the encounter has no
 // curated table, so the read names what happened and leaves the judgement to the raid leader.
 import { splitUnitName } from '../characters';
-import { MINUTE_MS } from '../format/duration';
+import { clockDuration, MINUTE_MS } from '../format/duration';
+import { counted } from '../format/number';
 import { deathOf, deathsInOrder, type FirstDeath } from './pulls';
 import type { Summary } from './types';
 
@@ -38,6 +39,8 @@ export interface WipeRead {
   firstAt: number | undefined;
   /** Deaths in the pull's first minute. */
   deadByMinute: number;
+  /** Every death's time, in order. */
+  deathTimes: number[];
   first: FirstDeath[];
   causes: DeathCause[];
   taken: TakenAbility[];
@@ -106,8 +109,33 @@ export function wipeRead(
     deaths: deaths.length,
     firstAt: deaths[0]?.at_ms,
     deadByMinute: deaths.filter((death) => death.at_ms < MINUTE_MS).length,
+    deathTimes: deaths.map((death) => death.at_ms),
     first: deaths.slice(0, FIRST_DEATHS),
     causes: causesOf(deaths, schools).slice(0, WIPE_ROWS),
     taken,
   };
+}
+
+/** When half the raid of `raidSize` was dead; undefined when it never got there. */
+export function halfDeadAt(read: Pick<WipeRead, 'deathTimes'>, raidSize: number): number | undefined {
+  return raidSize <= 0 ? undefined : read.deathTimes[Math.ceil(raidSize / 2) - 1];
+}
+
+/**
+ * The head line of Why we wiped: "First death 0:34 · half the raid dead at 1:02 · 18 deaths". When
+ * half the raid went down, the time it did is the middle; else the first minute's deaths, shown
+ * only when someone died in it and the pull outlived it (a bare "0 dead by 1:00" says nothing).
+ */
+export function wipeLine(read: WipeRead, durationMs: number, raidSize: number): string {
+  if (read.firstAt === undefined) return '';
+  const half = halfDeadAt(read, raidSize);
+  const middle =
+    half !== undefined
+      ? `half the raid dead at ${clockDuration(half)}`
+      : read.deadByMinute > 0 && durationMs > MINUTE_MS
+        ? `${read.deadByMinute} dead by 1:00`
+        : '';
+  return [`First death ${clockDuration(read.firstAt)}`, middle, counted(read.deaths, 'death')]
+    .filter((part) => part !== '')
+    .join(' · ');
 }

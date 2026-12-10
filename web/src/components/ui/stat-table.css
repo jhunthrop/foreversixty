@@ -197,6 +197,15 @@
 .ui-st-f[data-tone='gold'] {
   color: var(--color-gold);
 }
+/* A figure marked as well under the raid's median: the wipe ink and a dotted rule under it, the
+   reason on hover (StatFigure.note). Quiet enough to scan past, plain enough to find. */
+.ui-st-f[data-note='true'] {
+  color: var(--color-wipe);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
 
 /* Phone (below 1024): icon, name and sub, the primary figure over its sub line; the bar and the
    other figures hidden, the heads too. Open mode keeps its bar, under the name. */

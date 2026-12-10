@@ -86,6 +86,8 @@ export interface Night {
   time_ms: number;
   deaths: number;
   players: NightPlayer[];
+  /** The same rows over one boss's pulls alone, by boss name (the Players table's boss slice). */
+  playersByBoss: Map<string, NightPlayer[]>;
   bosses: NightBoss[];
   /** Each boss's pulls in order, with the first death once a pull's summary has loaded. */
   histories: BossHistory[];
@@ -122,26 +124,121 @@ function foldBoss(bosses: Map<string, NightBoss>, fight: FightEntry): void {
   bosses.set(fight.name, boss);
 }
 
+/** "pull 2 of 3" per fight index for a boss pulled more than once; '' for a single pull. */
+function pullLabelsOf(fights: readonly FightEntry[]): (fight: FightEntry) => string {
+  const pullTotals = new Map<string, number>();
+  for (const fight of fights) pullTotals.set(fight.name, (pullTotals.get(fight.name) ?? 0) + 1);
+  const pullNumbers = pullNumbersOf(fights);
+  return (fight) => {
+    const of = pullTotals.get(fight.name) ?? 1;
+    return of > 1 ? `pull ${pullNumbers.get(fight.index) ?? 1} of ${of}` : '';
+  };
+}
+
+type RosterEntry = Summary['roster'][number];
+
+function emptyPlayer(row: RosterEntry): NightPlayer {
+  return {
+    guid: row.guid,
+    name: row.name,
+    class: row.class,
+    spec: row.spec,
+    role: row.role,
+    fights: 0,
+    time_ms: 0,
+    active_ms: 0,
+    damage_done: 0,
+    healing_done: 0,
+    damage_taken: 0,
+    deaths: 0,
+    dps: 0,
+    hps: 0,
+    dtps: 0,
+    activity_pct: 0,
+    by_fight: [],
+  };
+}
+
+/** One player's row with one more pull added. */
+function addPull(
+  player: NightPlayer,
+  row: RosterEntry,
+  fight: FightEntry,
+  durationMs: number,
+  pull: string,
+): NightPlayer {
+  return {
+    ...player,
+    fights: player.fights + 1,
+    time_ms: player.time_ms + durationMs,
+    active_ms: player.active_ms + row.active_ms,
+    damage_done: player.damage_done + row.damage_done,
+    healing_done: player.healing_done + row.healing_done,
+    damage_taken: player.damage_taken + row.damage_taken,
+    deaths: player.deaths + row.deaths,
+    // The latest spec wins: a player who respecced mid-night is filed under what they
+    // finished as, which is what the next raid will see.
+    spec: row.spec || player.spec,
+    class: row.class || player.class,
+    by_fight: [
+      ...player.by_fight,
+      {
+        index: fight.index,
+        boss: fight.name,
+        pull,
+        kill: fight.kill,
+        duration_ms: durationMs,
+        dps: row.dps,
+        hps: row.hps,
+        damage_taken: row.damage_taken,
+        deaths: row.deaths,
+      },
+    ],
+  };
+}
+
+/**
+ * One row per player over the loaded summaries of `fights`, rates over the time they were in,
+ * sorted by damage. `pullOf` names a pull in a player's `by_fight`.
+ */
+export function nightPlayers(
+  fights: readonly FightEntry[],
+  summaries: ReadonlyMap<number, Summary>,
+  pullOf: (fight: FightEntry) => string = pullLabelsOf(fights),
+): NightPlayer[] {
+  const players = new Map<string, NightPlayer>();
+  for (const fight of fights) {
+    const summary = summaries.get(fight.index);
+    if (summary === undefined) continue;
+    for (const row of summary.roster) {
+      const player = players.get(row.guid) ?? emptyPlayer(row);
+      players.set(row.guid, addPull(player, row, fight, summary.duration_ms, pullOf(fight)));
+    }
+  }
+  return [...players.values()]
+    .map((player) => ({
+      ...player,
+      dps: perSecond(player.damage_done, player.time_ms),
+      hps: perSecond(player.healing_done, player.time_ms),
+      dtps: perSecond(player.damage_taken, player.time_ms),
+      activity_pct: player.time_ms <= 0 ? 0 : (player.active_ms / player.time_ms) * 100,
+    }))
+    .sort((a, b) => b.damage_done - a.damage_done || a.name.localeCompare(b.name));
+}
+
 /**
  * Folds the loaded summaries of `fights` (every one but a pull still in progress) into the
  * night. `summaries` may be missing fights (one is still loading, one failed); those are
  * counted in `expected` and left out of every total, so a partial night is an honest partial
- * rather than a wrong whole. Only boss pulls make a row in `bosses`.
+ * rather than a wrong whole. Only boss pulls make a row in `bosses` and a slice in `playersByBoss`.
  */
 export function aggregateNight(
   fights: readonly FightEntry[],
   summaries: ReadonlyMap<number, Summary>,
 ): Night {
   // Pull numbers per boss (or per "Trash"), so a player's row can say "pull 2 of 3" like the fight list.
-  const pullTotals = new Map<string, number>();
-  for (const fight of fights) pullTotals.set(fight.name, (pullTotals.get(fight.name) ?? 0) + 1);
-  const pullNumbers = pullNumbersOf(fights);
-  const pullLabel = (fight: FightEntry): string => {
-    const of = pullTotals.get(fight.name) ?? 1;
-    return of > 1 ? `pull ${pullNumbers.get(fight.index) ?? 1} of ${of}` : '';
-  };
+  const pullOf = pullLabelsOf(fights);
   const encounters = fights.filter((fight) => !fight.in_progress);
-  const players = new Map<string, NightPlayer>();
   const bosses = new Map<string, NightBoss>();
   const phases = new Map<number, string>();
   let time = 0;
@@ -157,67 +254,19 @@ export function aggregateNight(
     if (reached !== '') phases.set(fight.index, reached);
     time += summary.duration_ms;
     deaths += summary.deaths.length;
-    for (const row of summary.roster) {
-      const player = players.get(row.guid) ?? {
-        guid: row.guid,
-        name: row.name,
-        class: row.class,
-        spec: row.spec,
-        role: row.role,
-        fights: 0,
-        time_ms: 0,
-        active_ms: 0,
-        damage_done: 0,
-        healing_done: 0,
-        damage_taken: 0,
-        deaths: 0,
-        dps: 0,
-        hps: 0,
-        dtps: 0,
-        activity_pct: 0,
-        by_fight: [],
-      };
-      player.fights += 1;
-      player.time_ms += summary.duration_ms;
-      player.active_ms += row.active_ms;
-      player.damage_done += row.damage_done;
-      player.healing_done += row.healing_done;
-      player.damage_taken += row.damage_taken;
-      player.deaths += row.deaths;
-      // The latest spec wins: a player who respecced mid-night is filed under what they
-      // finished as, which is what the next raid will see.
-      if (row.spec) player.spec = row.spec;
-      if (row.class) player.class = row.class;
-      player.by_fight.push({
-        index: fight.index,
-        boss: fight.name,
-        pull: pullLabel(fight),
-        kill: fight.kill,
-        duration_ms: summary.duration_ms,
-        dps: row.dps,
-        hps: row.hps,
-        damage_taken: row.damage_taken,
-        deaths: row.deaths,
-      });
-      players.set(row.guid, player);
-    }
   }
-
-  const rows = [...players.values()].map((player) => ({
-    ...player,
-    dps: perSecond(player.damage_done, player.time_ms),
-    hps: perSecond(player.healing_done, player.time_ms),
-    dtps: perSecond(player.damage_taken, player.time_ms),
-    activity_pct: player.time_ms <= 0 ? 0 : (player.active_ms / player.time_ms) * 100,
-  }));
-  rows.sort((a, b) => b.damage_done - a.damage_done || a.name.localeCompare(b.name));
+  const bossPulls = (name: string): FightEntry[] =>
+    encounters.filter((fight) => fight.kind === 'encounter' && fight.name === name);
 
   return {
     fights: loaded,
     expected: encounters.length,
     time_ms: time,
     deaths,
-    players: rows,
+    players: nightPlayers(encounters, summaries, pullOf),
+    playersByBoss: new Map(
+      [...bosses.keys()].map((name) => [name, nightPlayers(bossPulls(name), summaries, pullOf)]),
+    ),
     bosses: [...bosses.values()],
     histories: bossHistories(encounters, summaries),
     phaseReached: phases,
@@ -713,7 +762,10 @@ function mergeCounts(
  */
 export function nightFacts(night: Night, trash: boolean, trashPulls = 0): Fact[] {
   const kills = night.bosses.reduce((sum, boss) => sum + boss.kills, 0);
-  const wipes = night.bosses.reduce((sum, boss) => sum + boss.wipes, 0);
+  // Wipes as the pull history counts them, resets apart, so the card, the boss panels and the
+  // Discord post say one number.
+  const wipes = night.histories.reduce((sum, boss) => sum + boss.wipes, 0);
+  const resets = night.histories.reduce((sum, boss) => sum + boss.resets, 0);
   const fastest = night.bosses
     .filter((boss) => boss.best !== undefined)
     .sort((a, b) => (a.best?.duration_ms ?? 0) - (b.best?.duration_ms ?? 0))[0];
@@ -724,6 +776,7 @@ export function nightFacts(night: Night, trash: boolean, trashPulls = 0): Fact[]
       : [
           { id: 'kills', label: 'Kills', value: String(kills) },
           { id: 'wipes', label: 'Wipes', value: String(wipes) },
+          ...(resets > 0 ? [{ id: 'resets', label: 'Resets', value: String(resets) }] : []),
           ...(fastest?.best === undefined
             ? []
             : [

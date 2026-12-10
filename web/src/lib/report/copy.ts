@@ -76,8 +76,6 @@ export const reportCopy = {
   ratingNight: 'Ratings are one pull’s. Pick a boss pull from the list to see one.',
   /** The Parse column's one line when the rankings did not answer (boss pulls only). */
   parsesUnknown: 'Parses didn’t load.',
-  /** A flagged report has no parses (raid log spec 2026-12-09 section 5): the column is gone and this says why. */
-  parsesFlagged: 'No parses: a pull’s totals in this report did not match the log, so it is not ranked.',
   /** The Live tag while the companion logs. */
   liveTag: 'Live',
   loggingNow: 'Logging now',
