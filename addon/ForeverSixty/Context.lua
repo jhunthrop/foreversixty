@@ -16,6 +16,9 @@ local Context = {}
 --- The message kind the build follower used; no surface that stays reads it.
 local BUILD_KIND = "build"
 
+--- The SavedVariables keys the build follower and Push a build kept (before 2.1.0, raid first).
+Context.RETIRED_KEYS = { "follows", "follow", "pushed", "officerPushes" }
+
 --- Gear loads after this file; looked up when called, never when this file loads.
 local function gearModule()
 	return ns.Gear or require("Gear")
@@ -201,6 +204,18 @@ function Context.messages(inbox, key, kind)
 		return {}
 	end
 	return Codec.newestFirst(Codec.inboxMessages(inbox, key, kind))
+end
+
+--- The one-time 2.1.0 cleanup of `db` (ForeverSixtyDB): the retired keys go. Idempotent; at
+--- PLAYER_LOGIN, before anything reads the saved variables.
+function Context.migrate(db)
+	if type(db) ~= "table" then
+		return db
+	end
+	for _, key in ipairs(Context.RETIRED_KEYS) do
+		db[key] = nil
+	end
+	return db
 end
 
 ns.Context = Context

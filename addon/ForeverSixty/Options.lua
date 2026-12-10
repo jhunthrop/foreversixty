@@ -557,8 +557,9 @@ function Options.onEvent(_, event, ...)
 		return
 	end
 	if event == "PLAYER_LOGIN" then
-		-- A record saved under the key before it carried the region moves to it
-		-- before anything reads one (Export.adoptKey).
+		-- The build follower's saved keys go first (2.1.0), then a record saved under the key
+		-- before it carried the region moves to it before anything reads one (Export.adoptKey).
+		Context.migrate(ForeverSixtyDB)
 		Export.adoptKey(ForeverSixtyDB, Export.characterKey())
 		Options.readInbox()
 		-- The band's picks, asked for once so the tooltip's next upgrade is ready.
@@ -573,7 +574,7 @@ function Options.onEvent(_, event, ...)
 	end
 	if event == "PLAYER_LEVEL_UP" then
 		Chip.onLevelUp(...)
-		-- A new band reads its own DPS figures (Gear.dpsFigure), at the event's
+		-- Reaching 60 turns the DPS figures on (Gear.dpsFigure), at the event's
 		-- level: the client may not have caught up with it yet.
 		Options.refreshWeightsMessage((...))
 		-- The tooltip cache is keyed by item link alone (surfaces/ItemTooltip.lua); a
