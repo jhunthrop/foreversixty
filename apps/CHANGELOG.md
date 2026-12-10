@@ -7,6 +7,8 @@ characters; TestFlight's "What to Test" at 4,000.
 
 ## Unreleased
 
+## 0.1.0 (23), 2026-12-10
+
 - A new look: every screen is rebuilt in the leather and gilt of the website.
 - Home leads with the next raid when the pull is less than a day away.
 - Raid plates count Melee and Ranged by who is Going, with the Late beside them.
