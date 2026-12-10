@@ -192,8 +192,8 @@ func (a *Accumulator) rosterRows(f fight.Fight, s Summary) []RosterRow {
 		}
 		row.ItemLevel, row.ItemLevelSource = a.itemLevel(guid, row.ItemLevel)
 		row.Spec = a.opt.SpecNames[row.SpecID]
-		if row.Spec == "" && row.SpecID == 0 {
-			row.Spec = inferredSpec // read off the spells cast; the log named no spec
+		if row.Spec == "" {
+			row.Spec = inferredSpec // read off the spells cast; the log named no spec we know
 		}
 		row.DamageDone = dd[guid].Effective
 		row.HealingDone = hd[guid].Effective
