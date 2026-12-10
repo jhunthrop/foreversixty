@@ -2,7 +2,7 @@
   "spec": "hunter-marksmanship",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-10T16:04:11Z",
+  "generated_at": "2026-12-10T17:57:40Z",
   "bands": [
     {
       "spec": "hunter-marksmanship",
@@ -1141,8 +1141,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 5.286241386,
-      "verify_run_seconds": 11.324106618999998,
+      "weights_run_seconds": 7.447655388,
+      "verify_run_seconds": 15.214206318,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2393,8 +2393,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 5.286241386,
-      "verify_run_seconds": 8.773725886,
+      "weights_run_seconds": 7.447655388,
+      "verify_run_seconds": 11.68929026,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3761,8 +3761,8 @@
         "off_hand: Sentinel's Blade",
         "ranged: Crystalpine Stinger"
       ],
-      "weights_run_seconds": 5.041018208,
-      "verify_run_seconds": 16.201526033,
+      "weights_run_seconds": 6.697042641,
+      "verify_run_seconds": 22.070629607999997,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5092,8 +5092,8 @@
         "main_hand: Crescent Staff",
         "ranged: Crystalpine Stinger"
       ],
-      "weights_run_seconds": 5.041018208,
-      "verify_run_seconds": 17.091665834,
+      "weights_run_seconds": 6.697042641,
+      "verify_run_seconds": 23.777500184,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6463,8 +6463,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 5.204312992,
-      "verify_run_seconds": 16.978219014,
+      "weights_run_seconds": 6.920861584,
+      "verify_run_seconds": 23.640285377999998,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7840,8 +7840,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 5.204312992,
-      "verify_run_seconds": 17.265380419,
+      "weights_run_seconds": 6.920861584,
+      "verify_run_seconds": 23.513655672,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9310,8 +9310,8 @@
         "main_hand: Warmonger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.263999881,
-      "verify_run_seconds": 23.866763154,
+      "weights_run_seconds": 7.058803336,
+      "verify_run_seconds": 33.193963893,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10835,8 +10835,8 @@
         "main_hand: Warmonger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.263999881,
-      "verify_run_seconds": 23.76270016,
+      "weights_run_seconds": 7.058803336,
+      "verify_run_seconds": 32.716903445999996,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12448,8 +12448,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.123336084,
-      "verify_run_seconds": 55.010056948999996,
+      "weights_run_seconds": 6.936579461,
+      "verify_run_seconds": 73.982670434,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14142,8 +14142,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.123336084,
-      "verify_run_seconds": 55.161016704,
+      "weights_run_seconds": 6.936579461,
+      "verify_run_seconds": 73.651663481,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -15830,8 +15830,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 3.63398666,
-      "verify_run_seconds": 46.879338757,
+      "weights_run_seconds": 4.764430793,
+      "verify_run_seconds": 62.849386966,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17515,8 +17515,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 3.63398666,
-      "verify_run_seconds": 47.406485871,
+      "weights_run_seconds": 4.764430793,
+      "verify_run_seconds": 63.069837269000004,
       "coverage": {
         "back": {
           "eligible": 473,
