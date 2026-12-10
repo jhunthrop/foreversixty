@@ -52,6 +52,10 @@ final class LedgerCaptureTests: XCTestCase {
         CaptureLaunch.openMenu(app)
         sleep(1)
         try save("ios-6-drawer")
+        // The drawer runs past one screen: the second capture shows its end, Settings whole.
+        app.swipeUp()
+        sleep(1)
+        try save("ios-6-drawer-end")
     }
 
     /// The raid push long-pressed in the notification centre: the content extension's plate and the

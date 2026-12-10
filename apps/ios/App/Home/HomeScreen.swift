@@ -218,13 +218,14 @@ struct HomeCharacterScreen: View {
     /// What Home draws: the head always, the blocks once `/v1/home` answers.
     private var flowContent: HomeFlowContent {
         let presenter = HomeFlowPresenter(now: dependencies.flow?.now() ?? AppClock.now())
+        let blocks = flow.map { presenter.blocks($0.blocks, $0.inputs) } ?? []
         let phase: HomeFlowPhase = switch flow?.phase {
-        case .loaded: .loaded(flow.map { presenter.blocks($0.blocks, $0.inputs) } ?? [])
+        case .loaded: .loaded(blocks)
         case .failed: .failed
         case .loading, nil: .loading
         }
         return HomeFlowContent(
-            head: presenter.head(character), phase: phase,
+            head: presenter.head(character, guildShown: HomeFlowPresenter.namesGuild(blocks)), phase: phase,
             staleStamp: store.staleSince.map { HomeTime(now: AppClock.now()).stamp($0) }, offlineStamp: offlineStamp
         )
     }

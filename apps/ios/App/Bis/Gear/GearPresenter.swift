@@ -116,10 +116,8 @@ struct GearPresenter {
         return summary.line.isEmpty ? nil : summary
     }
 
-    /// `60 raid` for the raid list, the band's words otherwise.
-    static func band(_ range: BisRange) -> String {
-        range.preset == BisRange.raidPreset ? Copy.gearBandRaid(band: BisLabels.band(range)) : BisLabels.band(range)
-    }
+    /// `60 · Phase 1 raid` for the raid list, the band's words otherwise (the list's range words, as Android).
+    static func band(_ range: BisRange) -> String { BisLabels.range(range) }
 
     // MARK: Every slot
 

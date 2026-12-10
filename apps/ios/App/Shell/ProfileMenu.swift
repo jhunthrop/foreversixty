@@ -254,6 +254,16 @@ struct ProfileMenuView: View {
         // The last rows clear the home indicator rather than sit under it.
         .contentMargins(.bottom, FSSpace.space6, for: .scrollContent)
         .ignoresSafeArea(edges: .top)
+        // Scrolled rows fade out under the status bar (the drawer's own leather shows there), never
+        // under the clock and battery; at rest the head sits below the fade.
+        .mask {
+            VStack(spacing: 0) {
+                Color.clear.frame(height: Self.statusBar)
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Self.youTop)
+                Color.black
+            }
+            .ignoresSafeArea()
+        }
         .task { devices = await actions.loadDevices() }
         .task { notifications = await actions.loadNotifications() }
     }

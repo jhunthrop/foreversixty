@@ -46,12 +46,14 @@ struct RaidPushPlateView: View {
         return raid.size.map { Copy.raidCount(n: signed, size: $0) } ?? Copy.raidCountNoSize(n: signed)
     }
 
-    /// `Starts in 4 h 12 min · 7:00 pm · 24 of 40 signed up`; the signed count alone once the pull has passed.
+    /// `4 h 12 min to the pull, 7:00 pm CST · 24 of 40 signed up`, the pull in the guild's zone as Home's
+    /// hero reads it (the span, then its `to the pull` line); the signed count alone once the pull has passed.
     static func pullLine(_ raid: RaidView, now: Date, clock: RaidClock) -> String {
         let seconds = raid.startsAt.timeIntervalSince(now)
         guard seconds >= RaidSpan.minute else { return signedLine(raid) }
-        let starts = Copy.raidCountdownStarts(countdown: Copy.raidCountdownIn(span: RaidSpan.short(seconds)))
-        return [starts, clock.clock(raid.startsAt), signedLine(raid)].joined(separator: separator)
+        let zone = TimeZone(identifier: raid.guildTimezone) ?? clock.zone
+        let toPull = Copy.raidCountdownToPull(time: clock.guildClock(raid.startsAt, guildZone: zone))
+        return ["\(RaidSpan.short(seconds)) \(toPull)", signedLine(raid)].joined(separator: separator)
     }
 
     /// The four roles counted Going, with who is Late in each (`Tanks`, `Healers`, `Melee`, `Ranged`), as Home's plate.

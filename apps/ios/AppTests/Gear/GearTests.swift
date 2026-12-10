@@ -387,9 +387,9 @@ struct GearLogicTests {
         #expect(Copy.gearOnList(n: 0, total: 17) == "0 of 17 slots match the list")
     }
 
-    @Test("the summary names the band: 60 raid, or the band's range")
+    @Test("the summary names the band: 60 · Phase 1 raid, or the band's range")
     func band() {
-        #expect(GearPresenter.band(BisRange(band: 60, preset: "raid")) == "60 raid")
+        #expect(GearPresenter.band(BisRange(band: 60, preset: "raid")) == "60 · Phase 1 raid")
         #expect(GearPresenter.band(BisRange(band: 30, preset: "bare")) == "30 to 39")
     }
 

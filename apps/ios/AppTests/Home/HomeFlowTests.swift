@@ -151,6 +151,7 @@ struct HomeFlowLogicTests {
             specName: "Fury", level: 60, guild: "Olympus XXVII", faction: "alliance"
         )
         #expect(presenter.head(sixty).facts == ["Level 60 Fury Warrior", "Olympus XXVII"])
+        #expect(presenter.head(sixty, guildShown: true).facts == ["Level 60 Fury Warrior"], "the raid plate names the guild; Home says it once")
         let leveler = HomeCharacter(
             key: "us/normal/felsnap", region: "us", ruleset: "normal", name: "Felsnap", race: "dwarf", className: "hunter",
             specName: "Beast Mastery", level: 34, guild: nil, faction: "alliance"

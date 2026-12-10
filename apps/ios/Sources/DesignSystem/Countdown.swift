@@ -129,6 +129,29 @@ public struct FSTally: View {
     static var inlineColumns: Int { 3 }
     static var role: TypeRole { TypeRole(face: FSFont.bodyBold, size: 14, lineHeight: 20, scalesWith: .body, tabular: true) }
     static var meterHeight: CGFloat { 8 }
+    static var noteSeparator: String { " · " }
+
+    /// The line under a meter, one line: `1 late` in muted ink, then `6 short` in wipe red when unmet.
+    static func note(_ item: Item) -> AttributedString? {
+        var parts: [AttributedString] = []
+        if let late = item.late {
+            var part = AttributedString(late)
+            part.foregroundColor = FSColor.ledgerInk2
+            parts.append(part)
+        }
+        if let short = item.short, !item.met {
+            var part = AttributedString(short)
+            part.foregroundColor = FSColor.wipe
+            parts.append(part)
+        }
+        guard var line = parts.first else { return nil }
+        for part in parts.dropFirst() {
+            var gap = AttributedString(noteSeparator)
+            gap.foregroundColor = FSColor.ledgerInk2
+            line += gap + part
+        }
+        return line
+    }
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -159,11 +182,8 @@ public struct FSTally: View {
                     .lineLimit(1)
                     .minimumScaleFactor(Self.fit)
                     FSMeter(fraction: item.fraction, tone: item.met ? .kill : .gold)
-                    if let late = item.late {
-                        Text(late).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).lineLimit(1).minimumScaleFactor(Self.fit)
-                    }
-                    if let short = item.short, !item.met {
-                        Text(short).type(FSType.small).foregroundStyle(FSColor.wipe).lineLimit(1).minimumScaleFactor(Self.fit)
+                    if let note = Self.note(item) {
+                        Text(note).type(FSType.small).lineLimit(1).minimumScaleFactor(Self.fit)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -60,7 +60,9 @@ struct HomeFlowPresenter {
 
     // MARK: Head
 
-    func head(_ character: HomeCharacter) -> HomeHeadContent {
+    /// The head's facts; at 60 the guild, unless the raid plate below already names it (`guildShown`):
+    /// Home names the guild once.
+    func head(_ character: HomeCharacter, guildShown: Bool = false) -> HomeHeadContent {
         var facts: [String] = []
         if let level = character.level {
             let kind = [character.specName, character.className.map(HomePresenter.words)].compactMap(\.self).joined(separator: " ")
@@ -68,7 +70,7 @@ struct HomeFlowPresenter {
             if level < Self.maxLevel {
                 let band = min(Self.maxLevel, (level / Self.bandStep + 1) * Self.bandStep)
                 facts.append(Copy.homeHeadToBand(n: band - level, band: band))
-            } else if let guild = character.guild {
+            } else if let guild = character.guild, !guildShown {
                 facts.append(guild)
             }
         }
@@ -76,6 +78,16 @@ struct HomeFlowPresenter {
     }
 
     // MARK: Blocks
+
+    /// Whether a raid plate in the blocks names the guild on its place line.
+    static func namesGuild(_ blocks: [HomeBlockContent]) -> Bool {
+        blocks.contains { block in
+            switch block {
+            case let .raidCard(raid), let .raidLine(raid): raid.placeGuild != nil
+            default: false
+            }
+        }
+    }
 
     func blocks(_ blocks: [HomeBlock], _ inputs: HomeFlowInputs) -> [HomeBlockContent] {
         let bestRun = HomeBlock.showsBestRun(blocks)
@@ -217,7 +229,7 @@ struct HomeFlowPresenter {
         content.placeGuild = guild.isEmpty ? nil : guild
         content.placeWhen = time
         content.faction = inputs.character.faction
-        content.pullTime = clock.clock(raid.startsAt)
+        content.pullTime = clock.guildClock(raid.startsAt, guildZone: zone)
         content.you = viewer.map { Self.you($0, answered: selected != nil) }
         content.answerTally = Self.answerTally(raid.counts)
         content.buffs = Self.buffs(raid.composition?.buffs ?? [])

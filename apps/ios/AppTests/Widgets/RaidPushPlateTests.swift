@@ -19,6 +19,8 @@ struct RaidPushPlateTests {
         let raid = try RaidFixture.raid()
         let signed = raid.counts.signedIn + raid.counts.late
         #expect(RaidPushPlateView.signedLine(raid) == raid.size.map { Copy.raidCount(n: signed, size: $0) } ?? Copy.raidCountNoSize(n: signed))
+        // The pull as Home's hero reads it, in the guild's zone.
+        #expect(RaidPushPlateView.pullLine(raid, now: Self.storyNow, clock: RaidTime.clock) == "4 h 12 min to the pull, 7:00 pm CST · 24 of 40 signed up")
         let meters = RaidPushPlateView.meters(raid)
         // Going by role, as Home's plate: Tanks 3/4, Healers 6/8, Melee 6/12 with 1 late, Ranged 8/16.
         let counts = RaidRoleCounts.of(raid)
