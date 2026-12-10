@@ -365,6 +365,13 @@ func (s *Session) Quiet(idle time.Duration) Result {
 	return res
 }
 
+// Pulling reports whether an encounter is open and has not logged ENCOUNTER_END: a pull
+// still running as far as the stream so far can tell.
+func (s *Session) Pulling() bool {
+	open := s.seg.Open()
+	return open != nil && open.Kind == fight.Encounter && !s.seg.Ending()
+}
+
 // Snapshot is the running summary of the fight in progress. The second
 // return is false when no fight is open.
 func (s *Session) Snapshot() (fight.Fight, summary.Summary, bool) {

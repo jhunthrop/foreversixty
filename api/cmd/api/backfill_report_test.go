@@ -45,6 +45,18 @@ func TestBackfillDepsAreSilent(t *testing.T) {
 	}
 }
 
+func TestParseBackfillFlagsReadsTheFightsToRefresh(t *testing.T) {
+	f, err := parseBackfillFlags([]string{"--report", "intw7rravd2v", "--refresh", "19,28"})
+	if err != nil || len(f.refresh) != 2 || f.refresh[0] != 19 || f.refresh[1] != 28 {
+		t.Fatalf("flags = %+v, %v; want fights 19 and 28", f, err)
+	}
+	for _, bad := range []string{"", "0", "x", "19,,28", "-1"} {
+		if _, err := parseBackfillFlags([]string{"--report", "intw7rravd2v", "--refresh", bad}); err == nil {
+			t.Errorf("--refresh %q should refuse", bad)
+		}
+	}
+}
+
 func TestParseBackfillFlagsValidatesTheLayout(t *testing.T) {
 	if _, err := parseBackfillFlags([]string{"--report", "4q5el2", "--layout", "inferred"}); err == nil || !strings.Contains(err.Error(), "retail-v22") {
 		t.Fatalf("an unknown layout should refuse and name the known ones, got %v", err)

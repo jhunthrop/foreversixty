@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"slices"
 
 	"github.com/jhunthrop/foreversixty/api/internal/engine"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
@@ -24,6 +25,12 @@ type BackfillOptions struct {
 	// names the dialect the night was written in and the engine stops guessing. The CLI
 	// validates it against engine.LayoutByName; an unregistered name here infers as before.
 	Layout string
+	// Refresh names fights of a report that already holds fights to derive again from the
+	// raw stream and rewrite, leaving every other fight and the report's status alone: the
+	// repair for a fight a backfill cut short. A named fight is rewritten only when the
+	// stored one starts at the same millisecond, so a fight an older companion numbered
+	// differently is never overwritten by another.
+	Refresh []int
 }
 
 // BackfillResult is what one backfill run saw, dry or applied.
@@ -39,7 +46,14 @@ type BackfillResult struct {
 	// Fights is every fight the engine closed; Encounters and Kills are the boss fights among
 	// them and the ones won.
 	Fights, Encounters, Kills int
-	Health                    session.Health
+	// Held is the pull still running where the stream of a live report, or a stream cut by
+	// a gap, stopped: not written, since the rest of it is not in the stream.
+	Held int
+	// Refreshed is the named fights rewritten; Mismatched the named ones left alone
+	// because the stored fight starts elsewhere.
+	Refreshed  int
+	Mismatched []int
+	Health     session.Health
 }
 
 // Backfill parses a live report again from the raw chunks its companion uploaded, writing
@@ -53,10 +67,12 @@ type BackfillResult struct {
 // and runs the completion hook (zone, guild, feed). It never announces: the owner's channel
 // was told nothing when the night ended, and a notification days later for a night already
 // over would be noise. A report that already holds fights is refused, since the backfill
-// would overwrite fights the live path verified.
+// would overwrite fights the live path verified, unless the run names fights to Refresh.
+//
+// The raw stream of a live report ends where the companion had uploaded to, and a stream
+// with a gap where the gap is: a pull still running there is held, never written cut short.
 func Backfill(ctx context.Context, d Deps, reportID string, o BackfillOptions) (BackfillResult, error) {
-	apply := o.Apply
-	res := BackfillResult{ReportID: reportID, Applied: apply}
+	res := BackfillResult{ReportID: reportID, Applied: o.Apply}
 	rep, err := d.Reports.Get(ctx, reportID)
 	if err != nil {
 		return res, err
@@ -65,7 +81,7 @@ func Backfill(ctx context.Context, d Deps, reportID string, o BackfillOptions) (
 	if err != nil {
 		return res, err
 	}
-	if len(existing) > 0 {
+	if len(existing) > 0 && len(o.Refresh) == 0 {
 		return res, fmt.Errorf("backfill: report %s already holds %d fights; refusing to overwrite them", reportID, len(existing))
 	}
 	chunks, err := d.Reports.RawChunks(ctx, reportID)
@@ -79,35 +95,93 @@ func Backfill(ctx context.Context, d Deps, reportID string, o BackfillOptions) (
 	readCtx, cancel := context.WithTimeout(ctx, readTimeout)
 	defer cancel()
 	src := &chunkStream{ctx: readCtx, d: d, reportID: reportID, chunks: chunks, res: &res}
-	layoutName := o.Layout
-	if layoutName == "" {
-		layoutName = layoutOf(rep)
-	}
-	s := session.New(engine.SessionOptionsFor(reportID, rep.CreatedAt.UTC(), true, layoutName))
+	s := session.New(engine.SessionOptionsFor(reportID, rep.CreatedAt.UTC(), true, backfillLayout(rep, o)))
 	pub := store.Publisher{Keys: reports.Keys(reportID), Put: d.Objects}
-	var zone logZone
-	onClosed := func(c session.Closed) error {
-		zone.see(c.Fight)
-		res.Fights++
-		if c.Fight.EncounterID != 0 {
-			res.Encounters++
-			if c.Fight.Kill {
-				res.Kills++
-			}
+	w := backfillWriter{d: d, ctx: readCtx, rep: rep, pub: pub, o: o, res: &res, stored: startsOf(existing)}
+	holdTail := func() bool {
+		hold := s.Pulling() && (rep.Status == reports.StatusLive || res.GapAt != nil)
+		if hold {
+			res.Held++
 		}
-		if !apply {
-			return nil
-		}
-		return d.writeFight(readCtx, rep, pub, c)
+		return hold
 	}
-	if err := stream(readCtx, s, src, onClosed); err != nil {
+	if err := stream(readCtx, s, src, w.closed, holdTail); err != nil {
 		return res, fmt.Errorf("backfill: report %s: %w", reportID, err)
 	}
 	res.Health = s.Health()
-	if !apply {
+	switch {
+	case !o.Apply:
 		return res, nil
+	case len(o.Refresh) > 0:
+		_, err := d.writeReport(ctx, pub, rep, s)
+		return res, err
+	default:
+		return res, d.finishBackfill(ctx, rep, pub, s, w.zone)
 	}
-	return res, d.finishBackfill(ctx, rep, pub, s, zone)
+}
+
+// backfillLayout is the layout a backfill parses with: the operator's, else the report's.
+func backfillLayout(rep reports.Report, o BackfillOptions) string {
+	if o.Layout != "" {
+		return o.Layout
+	}
+	return layoutOf(rep)
+}
+
+// startsOf is each stored fight's start, by index.
+func startsOf(fights []reports.FightEntry) map[int]int64 {
+	out := make(map[int]int64, len(fights))
+	for _, f := range fights {
+		out[f.Index] = f.Start.UnixMilli()
+	}
+	return out
+}
+
+// backfillWriter counts each fight the stream closes and writes the ones the run may.
+type backfillWriter struct {
+	d      Deps
+	ctx    context.Context
+	rep    reports.Report
+	pub    store.Publisher
+	o      BackfillOptions
+	res    *BackfillResult
+	stored map[int]int64
+	zone   logZone
+}
+
+func (w *backfillWriter) closed(c session.Closed) error {
+	w.zone.see(c.Fight)
+	w.res.Fights++
+	if c.Fight.EncounterID != 0 {
+		w.res.Encounters++
+		if c.Fight.Kill {
+			w.res.Kills++
+		}
+	}
+	if len(w.o.Refresh) > 0 {
+		return w.refresh(c)
+	}
+	if !w.o.Apply {
+		return nil
+	}
+	return w.d.writeFight(w.ctx, w.rep, w.pub, c)
+}
+
+// refresh rewrites a fight the run named, when the stored fight of that index starts
+// where the stream's does.
+func (w *backfillWriter) refresh(c session.Closed) error {
+	if !slices.Contains(w.o.Refresh, c.Fight.Index) {
+		return nil
+	}
+	if start, ok := w.stored[c.Fight.Index]; !ok || start != c.Fight.Start.UnixMilli() {
+		w.res.Mismatched = append(w.res.Mismatched, c.Fight.Index)
+		return nil
+	}
+	w.res.Refreshed++
+	if !w.o.Apply {
+		return nil
+	}
+	return w.d.writeFight(w.ctx, w.rep, w.pub, c)
 }
 
 // finishBackfill is Report's ending without the announcement: status, the final report.json
@@ -205,7 +279,8 @@ func LogBackfill(log *slog.Logger, r BackfillResult) {
 	attrs := []any{"report", r.ReportID, "mode", mode, "chunks", r.Chunks, "bytes", r.Bytes,
 		"fights", r.Fights, "encounters", r.Encounters, "kills", r.Kills,
 		"lines", r.Health.Lines, "parse_errors", r.Health.ParseErrors, "layout", r.Health.Layout,
-		"missing_header", r.Health.MissingHeader}
+		"missing_header", r.Health.MissingHeader, "held", r.Held,
+		"refreshed", r.Refreshed, "mismatched", r.Mismatched}
 	if r.GapAt != nil {
 		attrs = append(attrs, "gap_at", *r.GapAt)
 	}

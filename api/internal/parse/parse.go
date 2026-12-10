@@ -112,7 +112,7 @@ func Report(ctx context.Context, d Deps, reportID string) error {
 		zone.see(c.Fight)
 		return d.writeFight(readCtx, rep, pub, c)
 	}
-	if err := stream(readCtx, s, src, onClosed); err != nil {
+	if err := stream(readCtx, s, src, onClosed, nil); err != nil {
 		return d.failed(ctx, rep, s.Health(), err)
 	}
 	if err := d.creditLogger(ctx, &rep, s); err != nil {
@@ -272,7 +272,7 @@ func entriesOf(fights []reports.FightEntry) []store.FightEntry {
 // onClosed for each fight as it closes. It reads at most maxDecoded
 // bytes: the upload is a body of whatever length R2 hands back, and an
 // unbounded read of it is an unbounded parse.
-func stream(ctx context.Context, s *session.Session, src io.Reader, onClosed func(session.Closed) error) error {
+func stream(ctx context.Context, s *session.Session, src io.Reader, onClosed func(session.Closed) error, holdTail func() bool) error {
 	buf := make([]byte, chunkSize)
 	offset := s.Offset()
 	read := int64(0)
@@ -303,11 +303,18 @@ func stream(ctx context.Context, s *session.Session, src io.Reader, onClosed fun
 			return fmt.Errorf("parse: read upload: %w", rerr)
 		}
 	}
+	// The fight still open at the end of the stream closes last; holdTail, asked before the
+	// close, may keep it back (Backfill holds a live stream's pull still running).
+	held := holdTail != nil && holdTail()
 	res, err := s.Close()
 	if err != nil {
 		return err
 	}
-	for _, c := range res.Closed {
+	closed := res.Closed
+	if held && len(closed) > 0 {
+		closed = closed[:len(closed)-1]
+	}
+	for _, c := range closed {
 		if err := onClosed(c); err != nil {
 			return err
 		}
