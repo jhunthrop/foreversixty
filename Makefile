@@ -484,15 +484,15 @@ brand-fonts:
 # faction marks; into api/internal/brand/art the book's 400 px oxblood seal, the
 # leather tile and the torn edge (the dark ledger's chrome), the link preview art, the cave
 # art and the three wax seals, and the brown ground, the blue band and the flat header seal
-# the app sign-in confirmation page inlines. The gilt corners are rasterised by
-# design/mocks/discord/dark-ledger/export_assets.py.
+# (the favicon's, web/public/art/book/seal-flat.svg) the app sign-in confirmation page inlines.
+# The gilt corners are rasterised by design/mocks/discord/dark-ledger/export_assets.py.
 SHEET_ASSETS_DIR := api/internal/sheet/assets
 BRAND_ART_DIR := api/internal/brand/art
 sheet-assets:
 	@mkdir -p $(SHEET_ASSETS_DIR)/crests $(SHEET_ASSETS_DIR)/faction $(BRAND_ART_DIR)
 	cp web/public/icons/hd/crests/*.webp $(SHEET_ASSETS_DIR)/crests/
 	cp web/public/icons/hd/faction/alliance.webp web/public/icons/hd/faction/horde.webp web/public/icons/hd/faction/alliance-logo-512.webp web/public/icons/hd/faction/horde-logo-512.webp $(SHEET_ASSETS_DIR)/faction/
-	cp web/public/art/ground.webp web/public/art/band-1200.webp web/public/art/og-art.jpg web/public/art/seal-flat-small.svg web/public/art/cave-1600.webp $(BRAND_ART_DIR)/
+	cp web/public/art/ground.webp web/public/art/band-1200.webp web/public/art/og-art.jpg web/public/art/cave-1600.webp web/public/art/book/seal-flat.svg $(BRAND_ART_DIR)/
 	cp web/public/art/book/seal-400.png $(BRAND_ART_DIR)/seal-book-400.png
 	cp web/public/art/book/leather.webp web/public/art/book/tear-h.svg $(BRAND_ART_DIR)/
 	for n in 1 2 3; do cp web/public/art/boost/boost-$$n-large-128.webp $(BRAND_ART_DIR)/boost-$$n-128.webp; done

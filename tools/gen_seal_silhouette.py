@@ -5,10 +5,11 @@
 # ///
 """Emit the Android one-colour seal drawables from the flat seal.
 
-The source is design/assets/brand/seal-flat/seal-flat-tiny-bold.svg (the seal without the
-swash, bold LX). The silhouette is the seal's whole disc with the LX knocked out, the letters
-taken with their dark outline so they keep the bold weight they have in the mark. Nothing is
-redrawn: the disc is the seal's own outer edge and the letters are its own path and stroke.
+The source is web/public/art/book/seal-flat.svg, the site's flat oxblood LX seal v5 and its
+favicon (web/src/lib/ui/seal.ts), traced in three stacked inks: the dark disc, the gilt and the
+oxblood field. The silhouette is the seal's whole disc with the LX knocked out, the letters taken
+with their dark outline so they keep the weight they have in the mark: the disc outside the
+field, plus the oxblood field itself. Nothing is redrawn: every edge is the seal's own trace.
 
 Two drawables come out of the one silhouette:
 - res/drawable/ic_notification_seal.xml: the notification small icon, 24 dp with the 22 dp live
@@ -18,7 +19,6 @@ Two drawables come out of the one silhouette:
 
 usage: uv run tools/gen_seal_silhouette.py
 """
-import math
 import re
 from pathlib import Path
 
@@ -29,78 +29,61 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "design/assets/brand/seal-flat/seal-flat-tiny-bold.svg"
+SOURCE_REL = "web/public/art/book/seal-flat.svg"
+SOURCE = ROOT / SOURCE_REL
 DRAWABLES = ROOT / "apps/android/app/src/main/res/drawable"
 
-# The source canvas and the seal's outer edge (the outer ring's radius plus half its stroke).
-CANVAS = 512.0
-SEAL_RADIUS = 256.0
-# The letter group's transforms, outermost first, exactly as the SVG nests them.
-LETTER_TRANSFORMS = (
-    Transform().translate(256.0, 256.0).scale(1.01053).translate(-263.25, -240.0),
-    Transform().translate(0, 512).scale(0.125, -0.125),
-)
-# The letters' outline stroke, in the path's own units, as the SVG draws it.
-LETTER_STROKE = 95.0
-# Cubic control-point distance for a quarter circle.
-KAPPA = 4 * (math.sqrt(2) - 1) / 3
+# The trace's inks (design/mocks/web/torn-nav/export_book.py FLAT_INKS): the disc under all, the field on top.
+DISC_INK = "#1c120c"
+FIELD_INK = "#9e2a1e"
 
 
-def attr(svg: str, pattern: str) -> str:
-    match = re.search(pattern, svg)
+def ink_path(svg: str, ink: str) -> pathops.Path:
+    """One ink's even-odd path, resolved to plain filled contours."""
+    match = re.search(rf'<path fill="{re.escape(ink)}" fill-rule="evenodd" d="([^"]+)"', svg)
     if not match:
-        raise SystemExit(f"{SOURCE.name}: no match for {pattern!r}; the seal source changed shape")
-    return match.group(1)
+        raise SystemExit(f"{SOURCE_REL}: no {ink} layer; the seal source changed shape")
+    path = pathops.Path(fillType=pathops.FillType.EVEN_ODD)
+    parse_path(match.group(1), path.getPen())
+    return pathops.simplify(path, fix_winding=True)
 
 
-def letters(svg: str) -> pathops.Path:
-    """The LX with its outline stroke, in source canvas units."""
-    raw = pathops.Path()
-    parse_path(attr(svg, r' d="([^"]+)"'), raw.getPen())
-    outline = pathops.Path(raw)
-    outline.stroke(LETTER_STROKE, pathops.LineCap.BUTT_CAP, pathops.LineJoin.ROUND_JOIN, 4)
-    # Round joins come out as conics, which the boolean ops do not take.
-    outline.convertConicsToQuads()
-    local = pathops.op(raw, outline, pathops.PathOp.UNION)
-    placed = pathops.Path()
-    transform = LETTER_TRANSFORMS[0].transform(LETTER_TRANSFORMS[1])
-    local.draw(TransformPen(placed.getPen(), transform))
-    return placed
+def outer(path: pathops.Path) -> pathops.Path:
+    """The largest contour alone, filled: the shape's outer edge without its holes."""
+    biggest = max(path.contours, key=lambda contour: abs(pathops.Path(contour).area))
+    return pathops.simplify(pathops.Path(biggest), fix_winding=True)
 
 
-def disc(cx: float, cy: float, r: float) -> pathops.Path:
-    path = pathops.Path()
-    k = r * KAPPA
-    path.moveTo(cx + r, cy)
-    path.cubicTo(cx + r, cy + k, cx + k, cy + r, cx, cy + r)
-    path.cubicTo(cx - k, cy + r, cx - r, cy + k, cx - r, cy)
-    path.cubicTo(cx - r, cy - k, cx - k, cy - r, cx, cy - r)
-    path.cubicTo(cx + k, cy - r, cx + r, cy - k, cx + r, cy)
-    path.close()
-    return path
+def view_box(svg: str) -> float:
+    match = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    if not match or match.group(1) != match.group(2):
+        raise SystemExit(f"{SOURCE_REL}: expected a square viewBox")
+    return float(match.group(1))
 
 
-def silhouette() -> pathops.Path:
-    svg = SOURCE.read_text(encoding="utf-8")
-    centre = CANVAS / 2
-    return pathops.op(disc(centre, centre, SEAL_RADIUS), letters(svg), pathops.PathOp.DIFFERENCE)
+def silhouette(svg: str) -> pathops.Path:
+    disc = outer(ink_path(svg, DISC_INK))
+    field = ink_path(svg, FIELD_INK)
+    rim = pathops.op(disc, outer(field), pathops.PathOp.DIFFERENCE)
+    return pathops.op(rim, field, pathops.PathOp.UNION)
 
 
-def path_data(shape: pathops.Path, viewport: float, diameter: float) -> str:
-    """The silhouette scaled to `diameter` and centred in a square `viewport`."""
-    scale = diameter / (2 * SEAL_RADIUS)
+def path_data(shape: pathops.Path, source: float, viewport: float, diameter: float) -> str:
+    """The silhouette (in a `source` unit square) scaled to `diameter` and centred in a square `viewport`."""
+    scale = diameter / source
     offset = (viewport - diameter) / 2
     pen = SVGPathPen(None, ntos=lambda v: f"{v:.3f}".rstrip("0").rstrip("."))
     shape.draw(TransformPen(pen, Transform().translate(offset, offset).scale(scale)))
     return pen.getCommands()
 
 
-def vector(comment: str, size_dp: int, viewport: float, diameter: float, shape: pathops.Path, ignore: str) -> str:
+def vector(comment: str, size_dp: int, viewport: float, diameter: float, shape: pathops.Path, source: float,
+           ignore: str) -> str:
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <!--
 {comment}
     Generated by tools/gen_seal_silhouette.py from
-    design/assets/brand/seal-flat/seal-flat-tiny-bold.svg; edit the generator, not this file.
+    {SOURCE_REL}; edit the generator, not this file.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -108,7 +91,7 @@ def vector(comment: str, size_dp: int, viewport: float, diameter: float, shape: 
     android:width="{size_dp}dp" android:height="{size_dp}dp"
     android:viewportWidth="{viewport:g}" android:viewportHeight="{viewport:g}">
     <path android:fillColor="#FFFFFFFF"
-        android:pathData="{path_data(shape, viewport, diameter)}" />
+        android:pathData="{path_data(shape, source, viewport, diameter)}" />
 </vector>
 """
 
@@ -132,9 +115,11 @@ MONOCHROME = (
 
 
 def main() -> None:
-    shape = silhouette()
+    svg = SOURCE.read_text(encoding="utf-8")
+    shape, source = silhouette(svg), view_box(svg)
     for name, comment, size_dp, viewport, diameter, ignore in (NOTIFICATION, MONOCHROME):
-        (DRAWABLES / name).write_text(vector(comment, size_dp, viewport, diameter, shape, ignore), encoding="utf-8")
+        xml = vector(comment, size_dp, viewport, diameter, shape, source, ignore)
+        (DRAWABLES / name).write_text(xml, encoding="utf-8")
         print(f"wrote {DRAWABLES.relative_to(ROOT) / name}")
 
 

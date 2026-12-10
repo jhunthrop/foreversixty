@@ -92,7 +92,7 @@ public struct OfflineStrip: View {
 /// Loaded once; a missing file draws the plate's flat face instead.
 public enum BrandArt {
     public static let cave = load("cave")
-    /// The LX seal v4 (web/public/seal-400.png, bundled at the root): the medallion without a portrait.
+    /// The oxblood LX seal v5 (web/public/seal-400.png from tools/art/brand_seal.py, bundled at the root).
     public static let seal = load("seal-400", type: "png", folder: nil)
 
     private static func load(_ name: String, type: String = "jpg", folder: String? = "art") -> UIImage? {

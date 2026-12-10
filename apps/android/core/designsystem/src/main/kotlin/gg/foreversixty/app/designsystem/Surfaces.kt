@@ -73,7 +73,7 @@ fun Modifier.pillSurface(fill: Color, line: Color, shape: Shape = RoundedCornerS
 enum class BrandArt(@DrawableRes val res: Int) {
     Cave(R.drawable.art_cave),
 
-    /** The LX seal v4 (web/public/seal-400.png): the medallion without a portrait. */
+    /** The oxblood LX seal v5 (web/public/seal-400.png from tools/art/brand_seal.py). */
     Seal(R.drawable.art_seal),
 
     /** The site's oxblood seal (web/public/art/book/seal-256.webp): the brand beside "Forever Sixty". */

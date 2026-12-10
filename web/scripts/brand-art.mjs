@@ -2,76 +2,49 @@
 // The brand's raster pieces, drawn one way for every generator that needs them: the app icon set
 // (build-app-icon.mjs), the Discord images (design/community/discord/build-assets.mjs) and the
 // store listing images (design/listing/build-store.mjs).
-// - The painted seal v4 (design/assets/logo/lx-seal-v4.png, cut by tools/art/cut_seal.py) at 64 px
-//   and up. It is only scaled and placed, never redrawn.
-// - The flat seal (design/assets/brand/seal-flat, tools/art/flat_seal.py) at 44 px and under.
-// - The tile: the owner's painted blue ground (design/assets/art/app-icon-background.jpeg) with its
-//   brass frame cropped away and the painted seal centred on it. It is the square identity image:
-//   the app icon, the store icons, the Discord server icon and the bot avatar.
+// Every image comes from tools/art/brand_seal.py, the one source the companion, the Mac disk image
+// and the addon share with the site (web/src/lib/ui/seal.ts): the dark ledger's oxblood LX seal v5.
+// - The painted seal (design/assets/art/source/lx-seal-v5-source.jpeg cut to its ring) above 24 px.
+// - The flat seal (web/public/art/book/seal-flat.svg, the favicon) at 24 px and below.
+// - The tile: the owner's app tile, the painted seal on the chrome leather edge to edge
+//   (design/assets/art/source/app-icon-v5-source.jpeg). It is the square identity image: the app
+//   icon, the store icons, the Discord server icon and the bot avatar.
+// Nothing here redraws the seal; it is only scaled, placed and masked.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const GROUND_ART = join(ROOT, 'design/assets/art/app-icon-background.jpeg');
-const SEAL_PNG = join(ROOT, 'design/assets/logo/lx-seal-v4.png');
-/** The flat seal's drawings: `small` for 24 to 44 px, `tiny` (bold, fewer details) for 20 px and under. */
-const FLAT_SVG = {
-  small: join(ROOT, 'design/assets/brand/seal-flat/seal-flat-small.svg'),
-  tiny: join(ROOT, 'design/assets/brand/seal-flat/seal-flat-tiny-bold.svg'),
-};
+const BRAND_SEAL = join(ROOT, 'tools/art/brand_seal.py');
 /** The tile's master size: the App Store's 1024 px icon. */
 export const TILE_SIZE = 1024;
-/** The painted blue inside the ground art's brass frame, as a share of its side (the companion's
- *  macOS tile, companion/tools/icons/render.py MAC_GROUND_INNER): the frame never shows. */
-const GROUND_INNER = [0.09, 0.91];
-/** The seal's diameter as a share of the visible tile. iOS masks the square to its squircle, which
- *  keeps a centred circle of almost the whole side, so the coin's rim stays whole with a margin of
- *  ground round it. The companion's macOS tile uses 0.78 of its body; the phone tile matches it.
- *  A circle mask (Discord, the Play launcher) keeps the same margin. */
-export const SEAL_SHARE = 0.78;
-/** The largest size the flat seal is ever shown at (owner 2026-11-10); the painted seal from 64 up. */
-export const FLAT_SEAL_MAX_PX = 44;
 export const PNG = { compressionLevel: 9, effort: 10 };
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
 
-/** The painted ground, its frame cropped away, at `px` square, opaque. */
-export async function renderGround(px) {
-  const { width, height } = await sharp(GROUND_ART).metadata();
-  const [from, to] = GROUND_INNER;
-  return sharp(GROUND_ART)
-    .extract({
-      left: Math.round(width * from),
-      top: Math.round(height * from),
-      width: Math.round(width * (to - from)),
-      height: Math.round(height * (to - from)),
-    })
-    .resize(px, px, { kernel: 'lanczos3' })
-    .removeAlpha()
-    .png()
-    .toBuffer();
+/** One image from tools/art/brand_seal.py (`render <kind> <px>`), as a PNG buffer. */
+function brandSeal(kind, px) {
+  if (!Number.isInteger(px) || px <= 0)
+    throw new Error(`brand-art: ${kind} size must be a positive integer, got ${px}`);
+  const dir = mkdtempSync(join(tmpdir(), 'brand-art-'));
+  try {
+    const out = join(dir, `${kind}-${px}.png`);
+    execFileSync('python3', [BRAND_SEAL, 'render', kind, String(px), out], {
+      stdio: ['ignore', 'ignore', 'inherit'],
+    });
+    return readFileSync(out);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
-/** The painted seal at `diameter`, on transparency. */
-export const renderSeal = (diameter) =>
-  sharp(SEAL_PNG).resize(diameter, diameter, { kernel: 'lanczos3' }).png().toBuffer();
-
 /** The flat seal at `diameter`, on transparency, rendered from its SVG (never a downscale). */
-export const renderFlatSeal = (diameter, drawing = 'small') =>
-  sharp(FLAT_SVG[drawing], { density: 1200 }).resize(diameter, diameter).png().toBuffer();
+export const renderFlatSeal = async (diameter) => brandSeal('flat', diameter);
 
-/** The seal a placement `px` wide shows: flat at FLAT_SEAL_MAX_PX and under, painted above. */
-export const renderSealFor = (px) => (px <= FLAT_SEAL_MAX_PX ? renderFlatSeal(px) : renderSeal(px));
+/** The owner's app tile at `px` square. Opaque. */
+export const renderTile = async (px) => sharp(brandSeal('tile', px)).removeAlpha().png().toBuffer();
 
 export const transparentCanvas = (px = TILE_SIZE) =>
   sharp({ create: { width: px, height: px, channels: 4, background: TRANSPARENT } });
-
-/** The tile at `px`: the ground with the seal centred at `share` of the side. Opaque. */
-export async function renderTile(px, share = SEAL_SHARE) {
-  const seal = await renderSeal(Math.round(px * share));
-  return sharp(await renderGround(px))
-    .composite([{ input: seal, gravity: 'center' }])
-    .removeAlpha()
-    .png()
-    .toBuffer();
-}

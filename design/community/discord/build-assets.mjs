@@ -51,7 +51,7 @@ const LIVE = {
 async function buildIdentity() {
   copyFileSync(repo(LIVE.icon), out('icon.png'));
   await sharp(await renderTile(SIZE.avatar)).png(PNG).toFile(out('avatar.png'));
-  await sharp(await renderFlatSeal(SIZE.roleIcon, 'tiny')).png(PNG).toFile(out('premium.png'));
+  await sharp(await renderFlatSeal(SIZE.roleIcon)).png(PNG).toFile(out('premium.png'));
   checkSize('icon.png', MAX_BYTES.banner);
   checkSize('avatar.png', MAX_BYTES.banner);
   checkSize('premium.png', MAX_BYTES.roleIcon);

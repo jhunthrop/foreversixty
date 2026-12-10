@@ -153,11 +153,11 @@ Self-host every face (the licences permit it) so no third-party request happens 
 
 ## Logo
 
-The mark is the owner's LX seal, the unit-frame level badge with sixty as the Roman numeral, in two drawings of one mark chosen by size:
+The mark is the owner's oxblood LX seal v5 (the dark ledger), the unit-frame level badge with sixty as the Roman numeral, in two drawings of one mark chosen by size (`web/src/lib/ui/seal.ts` on the web, `tools/art/brand_seal.py` everywhere else):
 
-- **Painted seal v4** at 64px and up (`design/assets/logo/lx-seal-v4*.png`, cut by `tools/art/cut_seal.py`): the footer, the medallion, link previews, the addon icon, banners and store art.
-- **Flat seal** at 44px and under (`design/assets/brand/seal-flat`, `tools/art/flat_seal.py`): the nav, favicons, tray icons, the minimap button, role icons.
-- **The tile**, the painted seal on the owner's painted blue ground (`web/scripts/brand-art.mjs`), is the square identity image: the app icon, the store icons, the Discord server icon and the bot avatar.
+- **Painted seal** above 24px (`design/assets/art/source/lx-seal-v5-source.jpeg`, cut by `design/mocks/web/torn-nav/real_art.py`): the footer, the medallion, link previews, the addon icon, banners and store art.
+- **Flat seal** at 24px and under (`web/public/art/book/seal-flat.svg`, traced by `design/mocks/web/torn-nav/export_book.py`): the favicons, tray icons, the minimap button, role icons.
+- **The tile**, the owner's app tile (the painted seal on the chrome leather, `design/assets/art/source/app-icon-v5-source.jpeg`), is the square identity image: the app icons, the companion's Mac icon, the store icons, the Discord server icon and the bot avatar.
 
 The wordmark is "Forever Sixty" in Marcellus, sentence case. Every identity image is generated (`web/scripts/build-app-icon.mjs`, `design/community/discord/build-assets.mjs`, `design/listing/build-store.mjs`), never placed by hand. The Cinzel seal on a dark disc in `design/logo/*.svg` is retired and read only by older mock boards.
 

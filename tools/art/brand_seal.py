@@ -3,13 +3,19 @@
 The site's mark (web/src/lib/ui/seal.ts) is the oxblood seal v5: the painted seal above 24 px, the flat trace
 (web/public/art/book/seal-flat.svg, the favicon) at 24 px and below. Both come from the owner's art in
 design/assets/art/source, cut and traced by design/mocks/web/torn-nav (real_art.seal_image, export_book.py);
-this module only hands the same images to the companion's icons, the Mac disk image and the addon's list icon.
+this module only hands the same images to the companion's icons, the Mac disk image, the addon's list icon, the
+apps' icons and in-app seal (web/scripts/brand-art.mjs reads them through `render`) and web/public/seal-400.png
+(tools/art/build_art.py).
 The seal is never redrawn: the painted one is the owner's render cut to its ring, the flat one the site's SVG
 rendered straight at each size (cairosvg), never a downscale.
 
     python3 tools/art/brand_seal.py
 
 writes the addon's list icon (addon/ForeverSixty/icon.png, the TOC's IconTexture) from the painted seal.
+
+    python3 tools/art/brand_seal.py render <painted|flat|seal|tile> <px> <out.png>
+
+writes one image at px square as a PNG, for the generators outside Python (web/scripts/brand-art.mjs).
 """
 import io
 import sys
@@ -53,10 +59,33 @@ def app_tile() -> Image.Image:
     return Image.open(APP_TILE).convert('RGB')
 
 
-def main() -> None:
+# The images `render` hands out, each at px square.
+RENDERERS = {
+    'painted': painted,
+    'flat': flat,
+    'seal': seal,
+    'tile': lambda px: app_tile().resize((px, px), Image.LANCZOS),
+}
+
+
+def render(kind: str, px: int, out: Path) -> None:
+    """One image from RENDERERS at px, written as a PNG."""
+    if kind not in RENDERERS:
+        raise SystemExit(f'brand_seal: unknown image {kind!r}; one of {", ".join(RENDERERS)}')
+    if px <= 0:
+        raise SystemExit(f'brand_seal: size must be positive, got {px}')
+    RENDERERS[kind](px).save(out, 'PNG')
+
+
+def main(argv: list[str]) -> None:
+    if argv[:1] == ['render']:
+        if len(argv) != 4:
+            raise SystemExit('usage: brand_seal.py render <painted|flat|seal|tile> <px> <out.png>')
+        render(argv[1], int(argv[2]), Path(argv[3]))
+        return
     painted(ADDON_LIST_ICON_PX).save(ADDON_LIST_ICON, optimize=True)
     print(ADDON_LIST_ICON.relative_to(REPO))
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

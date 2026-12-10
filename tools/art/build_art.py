@@ -32,7 +32,7 @@ COMPANION_ART = ('book/leather.webp', 'book/tear-v.svg', 'book/tear-h.svg', 'boo
 sys.path.insert(0, str(DIRECTIONS))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from art import ground_tile  # noqa: E402  (the mock pipeline's tile: one source for mocks, web and apps)
-from flat_seal import SMALL_SVG, TINY_SVG  # noqa: E402  (the flat seal the addon icons still read)
+import brand_seal  # noqa: E402  (the site's oxblood seal: one source for the web, the apps, the companion and the addon)
 
 WEBP_QUALITY = 80
 # Each art file at the widths the site asks for (lib/ui/assets.ts: the phone width, then the desktop width).
@@ -42,13 +42,10 @@ ART = {
     'cave': ('art/raid-panel-cave.jpeg', (800, 1600)),
 }
 # The web's seal, favicon.svg, favicon.ico and apple-touch-icon.png are the book's oxblood seal (book spec 0),
-# written by design/mocks/web/torn-nav/export_book.py. Here only what other surfaces still read until their Batch C
-# lanes: seal-400.png is the Discord webhook avatar and footer icon (api/internal/notify), the Go cards' seal (make
-# sheet-assets copies it into api/internal/brand/art) and the apps' bundled seal; the flat seal's SVGs under art/
-# are read by the addon icons (web/scripts/gen-addon-icons.mjs).
-SEAL_VERSION = 'v4'
-FAVICONS = {'seal-400.png': (f'logo/lx-seal-{SEAL_VERSION}-512.png', 400)}
-FLAT_SVGS = {'art/seal-flat-small.svg': SMALL_SVG, 'art/seal-flat-tiny-bold.svg': TINY_SVG}
+# written by design/mocks/web/torn-nav/export_book.py. Here only the apps' bundled in-app seal (apps/ios/project.yml,
+# the Android forever.bundled-data and shared-assets plugins): the painted seal v5 from tools/art/brand_seal.py.
+APP_SEAL = 'seal-400.png'
+APP_SEAL_PX = 400
 OG_SIZE, OG_BOX = (1200, 630), (1180, 480, 2600, 1225)  # art_crops.py: the glow over the pass, the road's head
 # The apps' art (lane M0): the screen ground, the band behind the bars, Home's hero and the raid card's cave, each at
 # 1200 px, a 393 pt phone at 3x (the cave runs at 160% of a card about 360 pt wide, so 1200 holds 2x).
@@ -91,12 +88,9 @@ def compress_png(path: Path) -> None:
 
 
 def build_seals() -> None:
-    for name, (rel, px) in FAVICONS.items():
-        path = REPO / 'web/public' / name
-        Image.open(source(rel)).convert('RGBA').resize((px, px), Image.LANCZOS).save(path)
-        compress_png(path)
-    for name, svg in FLAT_SVGS.items():
-        shutil.copyfile(svg, REPO / 'web/public' / name)
+    path = REPO / 'web/public' / APP_SEAL
+    brand_seal.painted(APP_SEAL_PX).save(path)
+    compress_png(path)
 
 
 def build_paperdoll() -> None:

@@ -41,8 +41,8 @@ internal val APP_FONTS = listOf(
 /**
  * The design system's shared files: the faces above as `res/font`, and the round-5 art from
  * apps/shared/brand/art (tools/art/build_art.py: the ground tile, the band behind the bars, Home's
- * hero and the raid card's cave) as `res/drawable-nodpi/art_<name>.jpg`, plus the LX seal
- * (web/public/seal-400.png, seal v4) as `art_seal.png` for the paperdoll medallion, so the design
+ * hero and the raid card's cave) as `res/drawable-nodpi/art_<name>.jpg`, plus the oxblood LX
+ * seal v5 (web/public/seal-400.png) as `art_seal.png` for the paperdoll medallion, so the design
  * system's surfaces (Surfaces.kt `screenGround`, `surfaceBand`, `panel`) draw the same files the
  * iOS app bundles.
  */

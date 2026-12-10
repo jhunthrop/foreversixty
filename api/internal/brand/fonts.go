@@ -6,7 +6,7 @@
 //     design/tokens/tokens.json (node design/tokens/build.mjs), never copied by hand;
 //   - fonts/, the site's own subset faces, Open Sans 400/600/700 and Marcellus 400, as TTF
 //     (make brand-fonts);
-//   - art/, the seal v4, the brown ground tile, the blue band and the lead panel's corner
+//   - art/, the oxblood seal v5 (painted and flat), the brown ground tile, the blue band and the lead panel's corner
 //     ornament, copied byte for byte from the site (make sheet-assets);
 //   - the paint those share: the ground, the band, the panel with its frame and corners.
 package brand

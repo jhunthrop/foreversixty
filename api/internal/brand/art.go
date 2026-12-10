@@ -33,7 +33,7 @@ const (
 	groundFile  = "art/ground.webp"
 	bandFile    = "art/band-1200.webp"
 	linkFile    = "art/og-art.jpg"
-	navSealFile = "art/seal-flat-small.svg"
+	navSealFile = "art/seal-flat.svg"
 	caveFile    = "art/cave-1600.webp"
 	leatherFile = "art/leather.webp"
 	tearFile    = "art/tear-h.svg"
@@ -52,7 +52,7 @@ var ArtSources = map[string]string{
 	groundFile:    "web/public/art/ground.webp",
 	bandFile:      "web/public/art/band-1200.webp",
 	linkFile:      "web/public/art/og-art.jpg",
-	navSealFile:   "web/public/art/seal-flat-small.svg",
+	navSealFile:   "web/public/art/book/seal-flat.svg",
 	caveFile:      "web/public/art/cave-1600.webp",
 	leatherFile:   "web/public/art/book/leather.webp",
 	tearFile:      "web/public/art/book/tear-h.svg",
@@ -107,8 +107,8 @@ func BoostBadge(level int) (image.Image, error) {
 	return decodeArt(boostFiles[level-1])
 }
 
-// NavSealSVG is the flat seal the site's header bar draws at 40 px (web/src/lib/ui/assets.ts
-// sealFor), as SVG source, for an HTML page that inlines it.
+// NavSealSVG is the site's flat oxblood seal (web/public/art/book/seal-flat.svg, the favicon;
+// web/src/lib/ui/seal.ts), as SVG source, for an HTML page that inlines it.
 func NavSealSVG() ([]byte, error) { return artFS.ReadFile(navSealFile) }
 
 // GroundTileWebP is the site's painted earth tile (body background, tiled at GroundTilePx) and
