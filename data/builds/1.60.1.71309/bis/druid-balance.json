@@ -2,7 +2,7 @@
   "spec": "druid-balance",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-09T21:37:12Z",
+  "generated_at": "2026-12-10T15:56:11Z",
   "bands": [
     {
       "spec": "druid-balance",
@@ -1147,8 +1147,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Dwarven Tome"
       ],
-      "weights_run_seconds": 4.300242572,
-      "verify_run_seconds": 6.325378116,
+      "weights_run_seconds": 3.507342725,
+      "verify_run_seconds": 5.207767084,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2394,8 +2394,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Spellbinder Orb"
       ],
-      "weights_run_seconds": 4.300242572,
-      "verify_run_seconds": 6.40991312,
+      "weights_run_seconds": 3.507342725,
+      "verify_run_seconds": 5.482484692,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3752,8 +3752,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.285388105,
-      "verify_run_seconds": 7.755841903,
+      "weights_run_seconds": 3.798065689,
+      "verify_run_seconds": 6.176075209,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5109,8 +5109,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.285388105,
-      "verify_run_seconds": 7.1327039469999995,
+      "weights_run_seconds": 3.798065689,
+      "verify_run_seconds": 5.9019582690000005,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6531,8 +6531,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Talons of Wrath"
       ],
-      "weights_run_seconds": 4.75018577,
-      "verify_run_seconds": 9.759387322,
+      "weights_run_seconds": 3.93333791,
+      "verify_run_seconds": 7.916507359000001,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7933,8 +7933,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Talons of Wrath"
       ],
-      "weights_run_seconds": 4.75018577,
-      "verify_run_seconds": 9.719991616,
+      "weights_run_seconds": 3.93333791,
+      "verify_run_seconds": 7.814117648,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9608,8 +9608,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Orb of the Forgotten Seer"
       ],
-      "weights_run_seconds": 4.909374468,
-      "verify_run_seconds": 12.037222961,
+      "weights_run_seconds": 4.048439427,
+      "verify_run_seconds": 9.786338871,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11221,8 +11221,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Truesilver Conduit"
       ],
-      "weights_run_seconds": 4.909374468,
-      "verify_run_seconds": 12.334263439999999,
+      "weights_run_seconds": 4.048439427,
+      "verify_run_seconds": 9.933409987,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12930,8 +12930,8 @@
         "main_hand: Hand of Edward the Odd",
         "off_hand: Therazane's Touch"
       ],
-      "weights_run_seconds": 4.028456896,
-      "verify_run_seconds": 33.991532393,
+      "weights_run_seconds": 3.403489045,
+      "verify_run_seconds": 29.448201968,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -14763,8 +14763,8 @@
         "main_hand: Hand of Edward the Odd",
         "off_hand: Therazane's Touch"
       ],
-      "weights_run_seconds": 4.028456896,
-      "verify_run_seconds": 35.461946461,
+      "weights_run_seconds": 3.403489045,
+      "verify_run_seconds": 30.712976215,
       "coverage": {
         "back": {
           "eligible": 474,
@@ -16406,8 +16406,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Idol of the Moon"
       ],
-      "weights_run_seconds": 3.583823744,
-      "verify_run_seconds": 30.504606691000003,
+      "weights_run_seconds": 3.3624383509999998,
+      "verify_run_seconds": 26.943252242,
       "coverage": {
         "back": {
           "eligible": 468,
@@ -18146,8 +18146,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Idol of the Moon"
       ],
-      "weights_run_seconds": 3.583823744,
-      "verify_run_seconds": 30.392159454999998,
+      "weights_run_seconds": 3.3624383509999998,
+      "verify_run_seconds": 26.460836313999998,
       "coverage": {
         "back": {
           "eligible": 474,
