@@ -6,15 +6,18 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { MeCharacter } from '../account/api';
+import type { CharacterPath } from '../characters';
 import { characterDescriptor } from '../account/character-descriptor';
 import { profileHeader } from '../character-profile';
 import type { CharacterPage } from '../rankings/api';
 import { headFacts } from './page-view';
 
-const REALMS_GO = fileURLToPath(new URL('../../../../api/internal/bnetapi/forever_realms.go', import.meta.url));
+const REALMS_GO = fileURLToPath(
+  new URL('../../../../api/internal/bnetapi/forever_realms.go', import.meta.url),
+);
 const realmNames = [...readFileSync(REALMS_GO, 'utf8').matchAll(/Name: "([^"]+)"/g)].map((match) => match[1]);
 
-const PATH = { region: 'us', ruleset: 'pvp', slug: 'go-hogs' };
+const PATH: CharacterPath = { region: 'us', ruleset: 'pvp', slug: 'go-hogs' };
 
 function account(realm: string): MeCharacter {
   return {

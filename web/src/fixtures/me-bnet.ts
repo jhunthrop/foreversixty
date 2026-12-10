@@ -2,7 +2,7 @@
 // A GET /v1/me fixture in the section 6 shape (spec 2026-09-22), for e2e specs to route
 // **/v1/me to via page.route -- the bnet-api lane has not landed, so every test here stubs
 // the contract rather than waiting on it. Two characters: one guilded and verified (every
-// new field present), one unguilded (realm/level/faction/guild all omitted, proving the
+// new field present), one unguilded (level/faction/guild all omitted, proving the
 // "omitted when unknown" contract), plus bnet_imported_at set.
 import type { Me } from '../lib/account/api';
 
@@ -15,7 +15,6 @@ export const meBnetFixture: Me = {
       ruleset: 'pvp',
       name: 'Thoradin',
       class: 'Warrior',
-      realm: 'Whitemane',
       level: 60,
       faction: 'alliance',
       source: 'bnet',
