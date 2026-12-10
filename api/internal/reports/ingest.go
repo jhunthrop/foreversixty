@@ -329,7 +329,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 			"those events do not make a fight: "+err.Error(), nil)
 		return
 	}
-	derived := metrics.Derive(f, rebuilt)
+	derived := metrics.WithLegacyDuration(metrics.Derive(f, rebuilt), f, events)
 
 	record := FightRecord{
 		ReportID: rep.ID, Index: n, Name: engine.NameFromEvents(head, rebuilt),

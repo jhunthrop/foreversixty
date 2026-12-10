@@ -187,6 +187,72 @@ func TestDeriveCarriesTheItemLevelSource(t *testing.T) {
 	}
 }
 
+// legacyFixtureRows is the fixture's derived rows with the legacy end attached, and the
+// row a 0.2.55 companion posts for the same fight: the end padded to ENCOUNTER_END plus
+// the trailing window, and the rates divided by that longer duration.
+func legacyFixtureRows(t *testing.T) (derived, legacy []Row) {
+	t.Helper()
+	f, err := engine.NewFixture("rpt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	events, err := parquet.Unmarshal(f.Parquet)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fi, sum, err := engine.Rebuild(1, engine.Header{
+		EncounterID: 9001, Name: "Warden Kelthas", Difficulty: 8, Size: 5, Kill: true,
+	}, events)
+	if err != nil {
+		t.Fatal(err)
+	}
+	derived = WithLegacyDuration(Derive(fi, sum), fi, events)
+	legacy = append([]Row{}, derived...)
+	for i := range legacy {
+		// The fixture's ENCOUNTER_END is its last event, 30 s after the pull.
+		legacy[i].DurationMS = 30000 + LegacyTrailingWindow.Milliseconds()
+		scale := float64(derived[i].DurationMS) / float64(legacy[i].DurationMS)
+		legacy[i].MetricDPS *= scale
+		legacy[i].MetricHPS *= scale
+	}
+	return derived, legacy
+}
+
+func TestCompareAcceptsANewAndALegacyCompanionsEncounterEnd(t *testing.T) {
+	derived, legacy := legacyFixtureRows(t)
+	if err := Compare(derived, derived); err != nil {
+		t.Fatalf("a row ending at the fight's last event must verify: %v", err)
+	}
+	if err := Compare(legacy, derived); err != nil {
+		t.Fatalf("a 0.2.55 row ending at ENCOUNTER_END plus the window must verify: %v", err)
+	}
+}
+
+func TestTheLegacyEncounterEndIsExactNotATolerance(t *testing.T) {
+	derived, legacy := legacyFixtureRows(t)
+	dealer := damageDealer(t, derived)
+	for name, mutate := range map[string]func(*Row){
+		"a duration between the two ends": func(r *Row) { r.DurationMS-- },
+		"the legacy end with the new rates": func(r *Row) {
+			r.MetricDPS, r.MetricHPS = derived[dealer].MetricDPS, derived[dealer].MetricHPS
+		},
+	} {
+		posted := append([]Row{}, legacy...)
+		mutate(&posted[dealer])
+		if err := Compare(posted, derived); err == nil {
+			t.Errorf("%s must be rejected", name)
+		}
+	}
+	// Trash has no ENCOUNTER_END and no trailing window, so no legacy end.
+	trash := append([]Row{}, derived...)
+	for i := range trash {
+		trash[i].LegacyDurationMS = 0
+	}
+	if err := Compare(legacy, trash); err == nil {
+		t.Error("a padded end must be rejected for a fight with no ENCOUNTER_END")
+	}
+}
+
 func TestCompareRejectsChangedIntegers(t *testing.T) {
 	rows := fixtureRows(t)
 	for _, mutate := range []func(*Row){

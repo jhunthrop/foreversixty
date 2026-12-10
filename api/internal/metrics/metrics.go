@@ -14,7 +14,9 @@ import (
 	"fmt"
 	"math"
 	"sort"
+	"time"
 
+	"github.com/jhunthrop/foreversixty/logs/engine/event"
 	"github.com/jhunthrop/foreversixty/logs/engine/fight"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
 )
@@ -22,6 +24,16 @@ import (
 // Tolerance is how far a float may drift before verification calls it a
 // mismatch: half a percent, as the contract sets it. Integers are exact.
 const Tolerance = 0.005
+
+// LegacyTrailingWindow is how far past ENCOUNTER_END a companion on engine 0.6.0 or
+// earlier (companion 0.2.55 and every release before it) ends an encounter its trailing
+// window closed: that segmenter padded the end to ENCOUNTER_END plus the window, a time
+// no event carries, and divided the fight's rates by the padded duration. Engine 0.6.1
+// (the first companion release after 0.2.55) ends a fight at its last event, as the
+// rebuild does. Compare accepts the padded end as an exact alternative, never a range,
+// so installed companions keep verifying until they update. Delete it once no companion
+// at or below 0.2.55 posts any more.
+const LegacyTrailingWindow = 2 * time.Second
 
 // Row is one player's line for one fight. The JSON names are the
 // contract's and the companion writes exactly these.
@@ -46,6 +58,11 @@ type Row struct {
 	// never on the wire: a sender's word on its own source proves nothing, so Compare
 	// reads it only off the derived row.
 	IlvlSource string `json:"-"`
+	// LegacyDurationMS is the duration a companion at or below 0.2.55 posts for this
+	// encounter (LegacyTrailingWindow), zero for a fight with no ENCOUNTER_END. Like
+	// IlvlSource it is set on derived rows only (WithLegacyDuration), never read off the
+	// wire.
+	LegacyDurationMS int64 `json:"-"`
 }
 
 // Derive projects a rebuilt fight and summary onto the contract's rows,
@@ -63,6 +80,28 @@ func Derive(f fight.Fight, s summary.Summary) []Row {
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].PlayerGUID < out[j].PlayerGUID })
+	return out
+}
+
+// WithLegacyDuration returns copies of a rebuilt fight's rows carrying the duration a
+// companion at or below 0.2.55 posts for it: from the pull to the fight's last
+// ENCOUNTER_END plus LegacyTrailingWindow. A fight with no ENCOUNTER_END has none, and
+// its rows come back unchanged.
+func WithLegacyDuration(rows []Row, f fight.Fight, events []event.Event) []Row {
+	out := append([]Row{}, rows...)
+	var end time.Time
+	for _, e := range events {
+		if e.Kind == event.EncounterEnd {
+			end = e.Time
+		}
+	}
+	if f.Kind != fight.Encounter || end.IsZero() {
+		return out
+	}
+	legacy := end.Add(LegacyTrailingWindow).Sub(f.Start).Milliseconds()
+	for i := range out {
+		out[i].LegacyDurationMS = legacy
+	}
 	return out
 }
 
@@ -131,18 +170,22 @@ func compareRow(guid string, got, want Row) *Mismatch {
 		{"encounter_id", got.EncounterID, want.EncounterID},
 		{"difficulty", got.Difficulty, want.Difficulty},
 		{"size", got.Size, want.Size},
-		{"duration_ms", got.DurationMS, want.DurationMS},
 	} {
 		if f.got != f.want {
 			return mismatchf(guid, f.name, "%s is %d, the events give %d", f.name, f.got, f.want)
 		}
 	}
+	scale, ok := durationScale(got.DurationMS, want)
+	if !ok {
+		return mismatchf(guid, "duration_ms", "duration_ms is %d, the events give %d",
+			got.DurationMS, want.DurationMS)
+	}
 	for _, f := range []struct {
 		name      string
 		got, want float64
 	}{
-		{"metric_dps", got.MetricDPS, want.MetricDPS},
-		{"metric_hps", got.MetricHPS, want.MetricHPS},
+		{"metric_dps", got.MetricDPS, want.MetricDPS * scale},
+		{"metric_hps", got.MetricHPS, want.MetricHPS * scale},
 	} {
 		if !within(f.got, f.want) {
 			return mismatchf(guid, f.name, "%s is %g, the events give %g", f.name, f.got, f.want)
@@ -185,6 +228,21 @@ func compareRow(guid string, got, want Row) *Mismatch {
 		return mismatchf(guid, "kill", "kill is %v, the events give %v", got.Kill, want.Kill)
 	}
 	return nil
+}
+
+// durationScale checks a posted duration against the rebuilt one, or exactly against the
+// legacy padded end (LegacyTrailingWindow), and returns what the rebuilt rates must be
+// multiplied by to be the ones a sender of that duration computed: one for the rebuild's
+// own end, the ratio of the two durations for the legacy end.
+func durationScale(posted int64, want Row) (float64, bool) {
+	switch {
+	case posted == want.DurationMS:
+		return 1, true
+	case want.LegacyDurationMS != 0 && posted == want.LegacyDurationMS:
+		return float64(want.DurationMS) / float64(want.LegacyDurationMS), true
+	default:
+		return 0, false
+	}
 }
 
 // compareIlvl holds a posted item level against a rebuilt one only when the rebuild read
