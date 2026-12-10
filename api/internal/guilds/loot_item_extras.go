@@ -72,9 +72,13 @@ var lootItemExtras = map[int]lootItemExtra{
 	278214: {Icon: "inv_boots_plate_02", Slot: "feet", AllowableClass: anyClass},                           // Rootbreaker Boots
 	278215: {Icon: "inv_misc_cape_01", Slot: "back", AllowableClass: anyClass},                             // Drape of the Black Thorn
 	278217: {Icon: "inv_axe_2h_raidhyjalc60_d_01", Slot: "main_hand", AllowableClass: anyClass},            // Wyr'raendor, the Rotcleaver
+	278219: {Icon: "inv_bow_1h_raidhyjalc60_d_01", Slot: "ranged", AllowableClass: anyClass},               // Featherstorm Longbow
+	278220: {Icon: "inv_hand_1h_raidbarrowc60_d_01", Slot: "main_hand", AllowableClass: anyClass},          // Stormwraith's Talon
+	278221: {Icon: "inv_sword_1h_raidhyjalc60_d_01", Slot: "main_hand", AllowableClass: anyClass},          // Eventide Blade
 	278226: {Icon: "inv_wand_1h_raidhyjalc60_d_01", Slot: "ranged", AllowableClass: anyClass},              // Wand of Forgotten Wails
 	278227: {Icon: "inv_axe_1h_raidhyjalc60_d_01", Slot: "main_hand", AllowableClass: anyClass},            // Dreadmire Hatchet
 	278228: {Icon: "inv_polearm_2h_raidhyjalc60_d_01", Slot: "main_hand", AllowableClass: anyClass},        // Halberd of Regret
+	278229: {Icon: "inv_staff_2h_raidhyjalc60_d_01", Slot: "main_hand", AllowableClass: anyClass},          // Soulrip Staff
 	278236: {Icon: "inv_chest_cloth_42", Slot: "chest", AllowableClass: anyClass},                          // Robe of Withered Boughs
 	278237: {Icon: "inv_misc_bandana_01", Slot: "head", AllowableClass: anyClass},                          // Mask of Festering Madness
 	278238: {Icon: "inv_boots_04", Slot: "feet", AllowableClass: anyClass},                                 // Thornrot Treads
@@ -87,6 +91,24 @@ var lootItemExtras = map[int]lootItemExtra{
 	278253: {Icon: "inv_boots_plate_05", Slot: "feet", AllowableClass: anyClass},                           // Fallen Grove Sabatons
 	278270: {Icon: "inv_cape_cloth_raidwarlockhyjalc60_d_01", Slot: "back", AllowableClass: anyClass},      // Decayer's Drape
 	278271: {Icon: "inv_jewelry_necklace_01", Slot: "neck", AllowableClass: anyClass},                      // Seed of Unreason
+	278272: {Icon: "inv_belt_cloth_raidpriesthyjalc60_d_01", Slot: "waist", AllowableClass: anyClass},      // Belt of Restorative Gales
+	278273: {Icon: "inv_helmet_17", Slot: "head", AllowableClass: anyClass},                                // Roostkeeper's Visage
+	278275: {Icon: "inv_chest_chain_05", Slot: "chest", AllowableClass: anyClass},                          // Cuirass of the Broken Oath
+	278278: {Icon: "inv_misc_book_02", Slot: "ranged", AllowableClass: anyClass},                           // Libram of the Wild Sky
+	278280: {Icon: "inv_helmet_32", Slot: "head", AllowableClass: anyClass},                                // Tempestwing Circlet
+	278294: {Icon: "inv_pants_08", Slot: "legs", AllowableClass: anyClass},                                 // Dusksong Dungarees
+	278299: {Icon: "inv_shirt_17", Slot: "chest", AllowableClass: anyClass},                                // Robe of Veiled Stars
+	278300: {Icon: "inv_bracer_08", Slot: "wrist", AllowableClass: anyClass},                               // Astral Bindings
+	278301: {Icon: "inv_boots_cloth_14", Slot: "feet", AllowableClass: anyClass},                           // Phasewalkers
+	278302: {Icon: "inv_helmet_04", Slot: "head", AllowableClass: anyClass},                                // Crown of the Crescent Hunt
+	278303: {Icon: "inv_belt_plate_raidwarriorhyjalc60_d_01", Slot: "waist", AllowableClass: anyClass},     // Shattering Star Girdle
+	278304: {Icon: "ability_druid_eclipse", Slot: "trinket", AllowableClass: anyClass},                     // Prism of Duality
+	278305: {Icon: "inv_wand_1h_raidhyjalc60_d_01", Slot: "ranged", AllowableClass: anyClass},              // Wand of Pale Light
+	278306: {Icon: "inv_boots_cloth_03", Slot: "feet", AllowableClass: anyClass},                           // Moonstep Slippers
+	278307: {Icon: "inv_chest_cloth_14", Slot: "chest", AllowableClass: anyClass},                          // Starshaper Vestments
+	278309: {Icon: "inv_pants_leather_01", Slot: "legs", AllowableClass: anyClass},                         // Starfall Leggings
+	278310: {Icon: "inv_gauntlets_30", Slot: "hands", AllowableClass: anyClass},                            // Gauntlets of Lunar Resolve
+	278311: {Icon: "inv_jewelry_ring_34", Slot: "finger", AllowableClass: anyClass},                        // Ring of Last Light
 	278389: {Icon: "inv_pants_07", Slot: "legs", AllowableClass: anyClass},                                 // Wildweave Pants
 	278390: {Icon: "inv_gauntlets_19", Slot: "hands", AllowableClass: anyClass},                            // Godhunter Grips
 	278394: {Icon: "inv_shoulder_15", Slot: "shoulder", AllowableClass: anyClass},                          // Drake Root Pauldrons
@@ -113,6 +135,12 @@ var lootItemExtras = map[int]lootItemExtra{
 	278436: {Icon: "inv_pants_03", Slot: "legs", AllowableClass: anyClass},                                 // Leggings of Borrowed Flesh
 	278439: {Icon: "inv_boots_plate_09", Slot: "feet", AllowableClass: anyClass},                           // Monolith Sabatons
 	278442: {Icon: "inv_shoulder_01", Slot: "shoulder", AllowableClass: anyClass},                          // Sunken Spaulders
+	278443: {Icon: "inv_pants_mail_06", Slot: "legs", AllowableClass: anyClass},                            // Leggings of Ancient Council
+	278445: {Icon: "inv_bracer_19", Slot: "wrist", AllowableClass: anyClass},                               // Vambraces of Bound Spirit
+	278449: {Icon: "inv_chest_leather_03", Slot: "chest", AllowableClass: anyClass},                        // Tunic of the Restless
+	278450: {Icon: "inv_helmet_56", Slot: "head", AllowableClass: anyClass},                                // Phantomspeaker Mask
+	278453: {Icon: "inv_jewelry_necklace_04", Slot: "neck", AllowableClass: anyClass},                      // Whisperchain Amulet
+	278456: {Icon: "inv_boots_cloth_04", Slot: "feet", AllowableClass: anyClass},                           // Rootbinder's Boots
 	278464: {Icon: "inv_gauntlets_21", Slot: "hands", AllowableClass: anyClass},                            // Gloves of Bitter Service
 	278473: {Icon: "inv_bracer_mail_raidhunterhyjalc60_d_01", Slot: "wrist", AllowableClass: anyClass},     // Sky-Shorn Bracers
 	278475: {Icon: "inv_jewelry_necklace_12", Slot: "neck", AllowableClass: anyClass},                      // Gorget of Remorse
@@ -127,7 +155,9 @@ var lootItemExtras = map[int]lootItemExtra{
 	278513: {Icon: "inv_belt_33", Slot: "waist", AllowableClass: anyClass},                                 // Belt of Fallen Kingdoms
 	278514: {Icon: "inv_cape_mail_raidshamanhyjalc60_d_01", Slot: "back", AllowableClass: anyClass},        // Shroud of Bygone Thrones
 	278519: {Icon: "inv_jewelry_ring_56", Slot: "finger", AllowableClass: anyClass},                        // Votive Ring
+	278524: {Icon: "inv_helmet_43", Slot: "head", AllowableClass: anyClass},                                // Moon Guard Warhelm
 	278545: {Icon: "inv_bracer_03", Slot: "wrist", AllowableClass: anyClass},                               // Dawnbloom Bracers
+	278546: {Icon: "inv_jewelry_necklace_16", Slot: "neck", AllowableClass: anyClass},                      // Shockseed Amulet
 	278555: {Icon: "8095489", Slot: "main_hand", AllowableClass: anyClass},                                 // Deepscar Knucklebreaker
 	278607: {Icon: "inv_shoulder_05", Slot: "shoulder", AllowableClass: anyClass},                          // Auroral Epaulets
 	278611: {Icon: "inv_pants_mail_15", Slot: "legs", AllowableClass: anyClass},                            // Legguards of Bitter Cold
