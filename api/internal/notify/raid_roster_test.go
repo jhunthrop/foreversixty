@@ -6,6 +6,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
+	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/raidspec"
 )
 
@@ -102,7 +103,9 @@ func TestRosterFieldsFollowTheLayout(t *testing.T) {
 		line("Garrowe", "warrior", "Arms", "dps", "out"),
 	}
 	e := rosterPost(roster, allMarks())
-	want := "When,Signed up,Tanks · 1,Healers · 0,Melee · 2,Ranged · 2,Late · 1,Bench · 1,Can't · 2"
+	// A role counts Going only; its Late stand beside it in the shared words (shared.raid.roleLate).
+	ranged := "Ranged · 2 · " + copygen.Fill(copygen.SharedRaidRoleLate, "{n}", "1")
+	want := "When,Signed up,Tanks · 1,Healers · 0,Melee · 2," + ranged + ",Late · 1,Bench · 1,Can't · 2"
 	if got := strings.Join(fieldNames(e), ","); got != want {
 		t.Fatalf("fields %s", got)
 	}
@@ -117,7 +120,7 @@ func TestRosterFieldsFollowTheLayout(t *testing.T) {
 	if melee != "<:fs_hunter_survival:1301000000000000007> Kelthar\nCorvane · Rogue" {
 		t.Fatalf("melee %q", melee)
 	}
-	if v := fieldValue(t, e, "Ranged · 2").Value; v != "<:fs_hunter_beast_mastery:1301000000000000005> Zulmara\nPyrewisp · Mage" {
+	if v := fieldValue(t, e, ranged).Value; v != "<:fs_hunter_beast_mastery:1301000000000000005> Zulmara\nPyrewisp · Mage" {
 		t.Fatalf("ranged %q", v)
 	}
 	out := fieldValue(t, e, "Can't · 2")

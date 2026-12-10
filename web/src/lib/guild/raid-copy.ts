@@ -9,7 +9,9 @@ import {
   sharedRaidAnswerGoing,
   sharedRaidAnswerLate,
   sharedRaidAnswerMaybe,
+  sharedRaidRoleLate,
 } from '../copy/shared/raid.generated';
+import { fillShared } from '../copy/shared';
 import type {
   GuildRaidGroup,
   GuildRaidRole,
@@ -50,6 +52,9 @@ export const raidPostCopy = {
 } as const;
 
 export const raidCopy = {
+  /** A role's Late beside its Going count (`1 late`), the words the Discord post and the apps
+   *  show (shared.raid.roleLate); a role counts Going only. */
+  roleLate: (n: number): string => fillShared(sharedRaidRoleLate, { n }),
   /** A raider's unmet raid requirements, the one word on every board ("2 missing"). */
   missing: (count: number): string => `${count} missing`,
   planButton: 'Plan an event',

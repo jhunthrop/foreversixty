@@ -171,7 +171,8 @@ func rosterFieldsWithin(roster []RosterLine, marks Marks, target *RoleTarget, li
 						"{want}", strconv.Itoa(want), "{over}", strconv.Itoa(over))
 				}
 			}
-			fields = append(fields, groupFields(heading, lines(rows, marks), lim.group[i])...)
+			fields = append(fields, groupFields(withRoleLate(heading, len(stateInGroup(roster, g, rosterLate))),
+				lines(rows, marks), lim.group[i])...)
 		}
 		fields = append(fields, listFields(roster, marks, lim)...)
 	}
@@ -253,8 +254,13 @@ func ShortRoles(p RaidPosted) []RoleShort {
 }
 
 func inGroup(roster []RosterLine, g rosterGroup) []RosterLine {
+	return stateInGroup(roster, g, rosterIn)
+}
+
+// stateInGroup is the group's rows in one sign-up state, sorted as sortedState.
+func stateInGroup(roster []RosterLine, g rosterGroup, state string) []RosterLine {
 	var out []RosterLine
-	for _, r := range sortedState(roster, rosterIn) {
+	for _, r := range sortedState(roster, state) {
 		if raidspec.Group(r.Class, r.Spec, r.Role) == g.group {
 			out = append(out, r)
 		}
@@ -399,6 +405,15 @@ func outValue(names []string, budget int) string {
 }
 
 // counted fills a label's {n}: "Tanks · 4", "and 3 more".
+// withRoleLate puts the group's Late beside its Going count ("Healers · 7 · 1 late"), the shared role
+// rule (shared.raid.roleLate) the web's comp and the apps read; a group with nobody late keeps its heading.
+func withRoleLate(heading string, late int) string {
+	if late == 0 {
+		return heading
+	}
+	return heading + rosterCopy.Sep + copygen.Fill(copygen.SharedRaidRoleLate, "{n}", strconv.Itoa(late))
+}
+
 func counted(label string, n int) string {
 	return copygen.Fill(label, "{n}", strconv.Itoa(n))
 }

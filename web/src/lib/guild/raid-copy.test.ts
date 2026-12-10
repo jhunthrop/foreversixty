@@ -25,6 +25,8 @@ import {
   yourTimeLine,
   zonedClock,
 } from './raid-copy';
+import { fillShared } from '../copy/shared';
+import { sharedRaidRoleLate } from '../copy/shared/raid.generated';
 
 const SPEC = new URL('../../../../design/specs/2026-10-26-guild-raids.md', import.meta.url);
 const HEADING = '### 6.1 On the page';
@@ -459,5 +461,12 @@ describe('showsBandLine', () => {
     expect(showsBandLine(false, 'member')).toBe(false);
     expect(showsBandLine(false, 'officer')).toBe(false);
     expect(showsBandLine(true, 'public')).toBe(false);
+  });
+});
+
+describe('raidCopy.roleLate', () => {
+  it('reads the shared role rule, the words the Discord post and the apps show', () => {
+    expect(raidCopy.roleLate(1)).toBe(fillShared(sharedRaidRoleLate, { n: 1 }));
+    expect(raidCopy.roleLate(3)).toBe('3 late');
   });
 });

@@ -27,7 +27,7 @@
         : { value: '✓', tone: 'kill' as const },
       { value: String(row.need), muted: true },
       { value: String(row.in) },
-      row.late > 0 ? { value: String(row.late) } : { value: '–', muted: true },
+      row.late > 0 ? { value: raidCopy.roleLate(row.late) } : { value: '–', muted: true },
     ];
   }
 </script>
