@@ -1,5 +1,9 @@
 # Forever Sixty
 
+## 2.0.65
+
+The raid unlock, client build 1.60.1.71346, and dual spec in one release: 2.0.63 and 2.0.64 never went out, so everything listed under them arrives here. Nothing else changed.
+
 ## 2.0.64
 
 Dual spec: the addon reads both of your talent window's tabs, Primary and Secondary, and follows the one you are in. Switching specs switches your build, BiS, stat weights and upgrades with it, and your export carries both specs. A two-hander is no longer an upgrade over the two weapons you dual wield: with Dual Wield Specialization or Furious Precision in your talents, a two-hander reads "Not for dual wield". An Arms build with Two-Handed Weapon Specialization still gets its two-hander.
