@@ -1165,46 +1165,42 @@ func TestWrittenSpecs(t *testing.T) {
 	}
 }
 
-func TestLoadGuideRaces(t *testing.T) {
-	races, err := loadGuideRaces(repoRootFixture, buildDirFixture(), "hunter", "marksmanship")
+func TestLoadRaidRaces(t *testing.T) {
+	races, err := loadRaidRaces(repoRootFixture, buildDirFixture(), "hunter-marksmanship")
 	if err != nil {
-		t.Fatalf("loadGuideRaces: %v", err)
+		t.Fatalf("loadRaidRaces: %v", err)
 	}
 	if races.AllianceRace != "dwarf" || races.HordeRace != "troll" {
 		t.Errorf("races = %+v, want dwarf/troll", races)
 	}
 }
 
-func TestLoadGuideRacesMissingFile(t *testing.T) {
-	if _, err := loadGuideRaces(repoRootFixture, buildDirFixture(), "hunter", "nonexistent-spec"); err == nil {
-		t.Fatal("loadGuideRaces for a missing guide: want an error, got nil")
+func TestLoadRaidRacesMissingSpec(t *testing.T) {
+	if _, err := loadRaidRaces(repoRootFixture, buildDirFixture(), "hunter-nonexistent"); err == nil {
+		t.Fatal("loadRaidRaces for a spec with no raid build: want an error, got nil")
 	}
 }
 
-func TestLoadGuideRacesNoFrontmatterLine(t *testing.T) {
+// writeRaidRaces writes a scratch raid-builds.json whose paladin-retribution
+// entry recommends races.
+func writeRaidRaces(t *testing.T, races string) string {
+	t.Helper()
 	dir := t.TempDir()
-	guideDir := filepath.Join(dir, "web", "src", "content", "guides", "hunter")
-	if err := writeFile(t, filepath.Join(guideDir, "broken.md"), "---\ntitle: no races here\n---\n"); err != nil {
+	body := `{"paladin-retribution": {"build": "FS1:testbuild:paladin:human:0/0/5:", "statPriority": ["Strength"], "recommendedRaces": ` + races + `}}`
+	if err := writeFile(t, filepath.Join(dir, "data", "curated", "raid-builds.json"), body); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := loadGuideRaces(dir, buildDirFixture(), "hunter", "broken"); err == nil {
-		t.Fatal("loadGuideRaces with no recommendedRaces line: want an error, got nil")
-	}
+	return dir
 }
 
 // This lane's brief (bis-ranker-integrity, 2026-09-29), item 4: the
 // exact shape of the paladin-retribution defect - a third race in the
 // list silently taking HordeRace's slot instead of the real Horde race
 // - must fail to load, not silently publish the wrong faction's race.
-func TestLoadGuideRacesRejectsMoreThanTwoRaces(t *testing.T) {
-	dir := t.TempDir()
-	guideDir := filepath.Join(dir, "web", "src", "content", "guides", "paladin")
-	if err := writeFile(t, filepath.Join(guideDir, "retribution.md"), "---\ntitle: broken\nrecommendedRaces: [human, dwarf, undead]\n---\n"); err != nil {
-		t.Fatal(err)
-	}
-	_, err := loadGuideRaces(dir, buildDirFixture(), "paladin", "retribution")
-	if err == nil {
-		t.Fatal("loadGuideRaces with 3 races: want an error, got nil")
+func TestLoadRaidRacesRejectsMoreThanTwoRaces(t *testing.T) {
+	dir := writeRaidRaces(t, `["human", "dwarf", "undead"]`)
+	if _, err := loadRaidRaces(dir, buildDirFixture(), "paladin-retribution"); err == nil {
+		t.Fatal("loadRaidRaces with 3 races: want an error, got nil")
 	}
 }
 
@@ -1212,15 +1208,10 @@ func TestLoadGuideRacesRejectsMoreThanTwoRaces(t *testing.T) {
 // faction the slot claims (a copy-paste of an Alliance-only race into
 // HordeRace, or vice versa), must fail against races.json rather than
 // publish an unplayable faction/race pairing.
-func TestLoadGuideRacesRejectsAllianceRaceInHordeSlot(t *testing.T) {
-	dir := t.TempDir()
-	guideDir := filepath.Join(dir, "web", "src", "content", "guides", "paladin")
-	if err := writeFile(t, filepath.Join(guideDir, "retribution.md"), "---\ntitle: broken\nrecommendedRaces: [human, dwarf]\n---\n"); err != nil {
-		t.Fatal(err)
-	}
-	_, err := loadGuideRaces(dir, buildDirFixture(), "paladin", "retribution")
-	if err == nil {
-		t.Fatal("loadGuideRaces with an Alliance-only race (dwarf) in the Horde slot: want an error, got nil")
+func TestLoadRaidRacesRejectsAllianceRaceInHordeSlot(t *testing.T) {
+	dir := writeRaidRaces(t, `["human", "dwarf"]`)
+	if _, err := loadRaidRaces(dir, buildDirFixture(), "paladin-retribution"); err == nil {
+		t.Fatal("loadRaidRaces with an Alliance-only race (dwarf) in the Horde slot: want an error, got nil")
 	}
 }
 

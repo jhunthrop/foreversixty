@@ -30,7 +30,7 @@
 // normalised (sim/adapter.Weights divides every weight by exactly this
 // number): one weights run per spec that weighs only the reference stat,
 // on the level-60 character the raid preset's BiS band wears - the
-// guide's raid build (leveling.GuideRaidBuildTalents), that band's gear
+// spec's raid build (data/curated/raid-builds.json), that band's gear
 // and race, the class kit and the raid preset's buffs and consumables,
 // against a level-63 target of no creature type. A healer is swept over
 // the curated heal profile and reads the engine's healing table.
@@ -70,6 +70,7 @@ import (
 	"github.com/jhunthrop/foreversixty/sim/internal/simdb"
 	"github.com/jhunthrop/foreversixty/sim/internal/statid"
 	"github.com/jhunthrop/foreversixty/sim/leveling"
+	"github.com/jhunthrop/foreversixty/sim/raidbuilds"
 	"github.com/jhunthrop/foreversixty/sim/request"
 	"github.com/jhunthrop/foreversixty/sim/specs"
 	"github.com/wowsims/classic/sim/core"
@@ -437,16 +438,31 @@ func weightsRequest(spec specs.Spec, ch api.CharacterSpec, preset *request.Resol
 	}
 }
 
-// raidCharacter is spec's level-60 raid character: the guide's raid
-// build, re-read by stable talent id against the active trees and
-// written in the compiled engine's own talent layout, wearing the raid
-// preset band's BiS set and race.
-func raidCharacter(repoRoot, active string, spec specs.Spec) (api.CharacterSpec, error) {
-	stamp, digits, err := leveling.GuideRaidBuildTalents(repoRoot, spec.ClassSlug, spec.SpecSlug)
+// raidBuildDigits is spec's default raid build (raidbuilds.DefaultBuild)
+// as its three trees' digit strings, after checking its stamp names the
+// active client build.
+func raidBuildDigits(repoRoot, active, spec string) ([3]string, error) {
+	code, err := raidbuilds.DefaultBuild(repoRoot, spec)
 	if err != nil {
-		return api.CharacterSpec{}, err
+		return [3]string{}, err
+	}
+	stamp, digits, err := leveling.ParseBuildCode(code)
+	if err != nil {
+		return [3]string{}, fmt.Errorf("raid-builds.json %s: %w", spec, err)
 	}
 	if err := leveling.RequireGuideBuildMatchesActive(stamp, active); err != nil {
+		return [3]string{}, err
+	}
+	return digits, nil
+}
+
+// raidCharacter is spec's level-60 raid character: its raid build,
+// re-read by stable talent id against the active trees and written in the
+// compiled engine's own talent layout, wearing the raid preset band's BiS
+// set and race.
+func raidCharacter(repoRoot, active string, spec specs.Spec) (api.CharacterSpec, error) {
+	digits, err := raidBuildDigits(repoRoot, active, spec.Spec)
+	if err != nil {
 		return api.CharacterSpec{}, err
 	}
 	trees, err := leveling.LoadTalentTrees(repoRoot, active, spec.ClassSlug)

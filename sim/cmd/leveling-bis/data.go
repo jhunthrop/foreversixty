@@ -14,12 +14,12 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strconv"
 	"strings"
 
 	"github.com/jhunthrop/foreversixty/sim/internal/simdb"
 	"github.com/jhunthrop/foreversixty/sim/leveling"
+	"github.com/jhunthrop/foreversixty/sim/raidbuilds"
 	"github.com/jhunthrop/foreversixty/sim/request"
 )
 
@@ -1432,28 +1432,18 @@ func writtenSpecs(repoRoot string) ([]string, error) {
 	return out, nil
 }
 
-// guideRaces is what this lane reads out of a spec guide's frontmatter:
-// the two recommended races, one per faction (guides/*.md's own
-// convention - see marksmanship.md's `recommendedRaces: [dwarf,
-// troll]`, Alliance then Horde). The guide's level-60 talent BUILD
-// (the `build:` line this struct used to also carry as Trees) is no
-// longer read here - sim/leveling.GuideBuildTalents reads it directly
-// by stable talent id instead (see runSpec's talent truncation, and
-// sim/leveling's own package doc for why: a positional read here would
-// silently misalign against an active build whose tree lost a talent
-// since the guide was authored).
-type guideRaces struct {
-	// AllianceRace, HordeRace are recommendedRaces[0], [1]: the guide
-	// states Alliance first, Horde second, and loadGuideRaces itself now
+// raidRaces is a spec's two recommended races, one per faction, from
+// data/curated/raid-builds.json's recommendedRaces (Alliance first, Horde
+// second).
+type raidRaces struct {
+	// AllianceRace, HordeRace are recommendedRaces[0], [1]. loadRaidRaces
 	// checks each against data/builds/<build>/races.json's own
-	// slug->faction fact before returning (this lane's brief, item 4) -
-	// a caller holding a guideRaces value already knows both races are
-	// real and on the faction the field name says.
+	// slug->faction fact before returning, so a caller holding a raidRaces
+	// value already knows both races are real and on the faction the field
+	// name says.
 	AllianceRace string
 	HordeRace    string
 }
-
-var racesLineRE = regexp.MustCompile(`^recommendedRaces:\s*\[([^\]]*)\]\s*$`)
 
 // raceFaction is race slug -> "alliance"/"horde", from
 // data/builds/<build>/races.json - the client's own, single source of
@@ -1483,62 +1473,33 @@ func loadRaceFactions(buildDir string) (raceFaction, error) {
 	return out, nil
 }
 
-// loadGuideRaces reads a spec guide's frontmatter for its recommended
-// races. It is a small, deliberately line-oriented reader rather than a
-// YAML parser: the frontmatter is one line this command needs out of a
-// much larger file, and a full YAML dependency for one regex is not
-// worth adding to the sim module.
+// loadRaidRaces reads spec's recommended races from raid-builds.json.
 //
-// The guide's own convention (guideRaces' own doc) is exactly 2 races,
-// Alliance then Horde - racesLineRE's own match is split on every comma
-// with no bound on how many. Before this lane, a third entry (a copy-
-// paste slip, not a typo: paladin/retribution.md's own frontmatter read
-// "recommendedRaces: [human, dwarf, undead]" - three viable-looking
-// races, but position [1] silently became HordeRace) was accepted
-// without complaint, positions [0]/[1] taken and everything after
-// dropped on the floor - reading Alliance-only Dwarf into HordeRace for
-// every band of paladin-retribution's Horde list (Forever's actual new
-// Horde Paladin race is Undead, research/01-official-facts.md; the
-// guide's own prose already said so, just not its frontmatter). Fixed
-// two ways: parts is now rejected outright unless it has exactly 2
-// entries (fail fast on the shape this bug actually took), and each
+// The convention is exactly 2 races, Alliance then Horde. A third entry
+// once silently became HordeRace (paladin/retribution's guide read
+// "[human, dwarf, undead]", publishing Alliance-only Dwarf on every Horde
+// band), so the list is rejected unless it has exactly 2 entries, and each
 // race is checked against raceFactions - the client's own
-// faction_restriction fact, not another hand-maintained guess - so a
-// future guide naming a Horde race for Alliance (or vice versa) fails
-// the same load instead of silently mis-racing every band it publishes.
-func loadGuideRaces(repoRoot, buildDir, classSlug, specSlug string) (guideRaces, error) {
-	path := filepath.Join(repoRoot, "web", "src", "content", "guides", classSlug, specSlug+".md")
-	b, err := os.ReadFile(path)
+// faction_restriction fact - so a Horde race named for Alliance (or vice
+// versa) fails the load instead of mis-racing every band it publishes.
+func loadRaidRaces(repoRoot, buildDir, spec string) (raidRaces, error) {
+	races, err := raidbuilds.Races(repoRoot, spec)
 	if err != nil {
-		return guideRaces{}, fmt.Errorf("reading %s: %w", path, err)
+		return raidRaces{}, err
+	}
+	if len(races) != 2 {
+		return raidRaces{}, fmt.Errorf("raid-builds.json %s: recommendedRaces: want exactly 2 races (Alliance, Horde), got %d: %q", spec, len(races), races)
 	}
 	factions, err := loadRaceFactions(buildDir)
 	if err != nil {
-		return guideRaces{}, err
+		return raidRaces{}, err
 	}
-	var out guideRaces
-	var found bool
-	for _, line := range strings.Split(string(b), "\n") {
-		m := racesLineRE.FindStringSubmatch(line)
-		if m == nil {
-			continue
-		}
-		found = true
-		parts := strings.Split(m[1], ",")
-		if len(parts) != 2 {
-			return guideRaces{}, fmt.Errorf("%s: recommendedRaces: want exactly 2 races (Alliance, Horde), got %d: %q", path, len(parts), m[1])
-		}
-		out.AllianceRace = strings.Trim(strings.TrimSpace(parts[0]), "'\"")
-		out.HordeRace = strings.Trim(strings.TrimSpace(parts[1]), "'\"")
-	}
-	if !found || out.AllianceRace == "" || out.HordeRace == "" {
-		return guideRaces{}, fmt.Errorf("%s: recommendedRaces: frontmatter did not parse into 2 races, got %q/%q", path, out.AllianceRace, out.HordeRace)
-	}
+	out := raidRaces{AllianceRace: races[0], HordeRace: races[1]}
 	if f := factions[out.AllianceRace]; f != "alliance" {
-		return guideRaces{}, fmt.Errorf("%s: recommendedRaces: %q is not an Alliance race per races.json (faction %q)", path, out.AllianceRace, f)
+		return raidRaces{}, fmt.Errorf("raid-builds.json %s: recommendedRaces: %q is not an Alliance race per races.json (faction %q)", spec, out.AllianceRace, f)
 	}
 	if f := factions[out.HordeRace]; f != "horde" {
-		return guideRaces{}, fmt.Errorf("%s: recommendedRaces: %q is not a Horde race per races.json (faction %q)", path, out.HordeRace, f)
+		return raidRaces{}, fmt.Errorf("raid-builds.json %s: recommendedRaces: %q is not a Horde race per races.json (faction %q)", spec, out.HordeRace, f)
 	}
 	return out, nil
 }

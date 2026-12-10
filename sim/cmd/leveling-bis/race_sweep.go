@@ -196,7 +196,7 @@ func runRaceSweep(runner engineRunner, cfg raceSweepConfig, resolveLayout talent
 	if spec.RaidEnchants, err = loadRaidEnchants(cfg.RepoRoot, spec); err != nil {
 		return err
 	}
-	guide, err := loadGuideRaces(cfg.RepoRoot, cfg.BuildDir, spec.ClassSlug, spec.SpecSlug)
+	guide, err := loadRaidRaces(cfg.RepoRoot, cfg.BuildDir, spec.Spec)
 	if err != nil {
 		return err
 	}

@@ -48,7 +48,7 @@ func tankSweepRequestForTest(t *testing.T, iterations int) (specInfo, api.SimReq
 		t.Fatal(err)
 	}
 	items = withEngineWeaponDamage(markNotInSimDB(convertCandidateRatings(items, factors)), simdb.Weapon)
-	guide, err := loadGuideRaces(publishedRepoRoot, buildDir, si.ClassSlug, si.SpecSlug)
+	guide, err := loadRaidRaces(publishedRepoRoot, buildDir, si.Spec)
 	if err != nil {
 		t.Fatal(err)
 	}

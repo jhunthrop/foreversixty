@@ -11,7 +11,7 @@ import (
 
 func fixtureGuideExpectation(t *testing.T) guideExpectation {
 	t.Helper()
-	root := writeRaidFixture(t, "build: 'FS1:testbuild:hunter:dwarf:2/50/0:'\nraidBuild: 'FS1:testbuild:hunter:dwarf:4/05/0:'\n")
+	root := writeRaidFixture(t, "build: 'FS1:testbuild:hunter:dwarf:2/50/0:'\n", raidBuildsJSON("FS1:testbuild:hunter:dwarf:4/05/0:"))
 	targets, err := loadPassTargets(root, "testbuild", raidFixtureSpec)
 	if err != nil {
 		t.Fatal(err)
@@ -20,10 +20,8 @@ func fixtureGuideExpectation(t *testing.T) guideExpectation {
 	if err != nil {
 		t.Fatal(err)
 	}
-	spec := raidFixtureSpec
-	spec.Spec = "hunter-marksmanship"
 	return guideExpectation{
-		spec:    spec,
+		spec:    raidFixtureSpec,
 		races:   map[string]string{"alliance": "night-elf", "horde": "troll"},
 		trees:   trees,
 		targets: targets,
@@ -56,8 +54,8 @@ func TestGuideDivergencesNameAStaleRaceAndAStaleRaidBuild(t *testing.T) {
 	if !strings.Contains(got[0], `race "dwarf"`) || !strings.Contains(got[0], `"night-elf"`) {
 		t.Errorf("race line = %q", got[0])
 	}
-	if !strings.Contains(got[1], "raidBuild") {
-		t.Errorf("talents line = %q, want it to name raidBuild", got[1])
+	if !strings.Contains(got[1], "raid-builds.json") {
+		t.Errorf("talents line = %q, want it to name raid-builds.json", got[1])
 	}
 }
 

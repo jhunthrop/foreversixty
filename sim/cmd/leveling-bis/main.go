@@ -336,7 +336,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	if specInfo.RaidEnchants, err = loadRaidEnchants(repoRoot, specInfo); err != nil {
 		return err
 	}
-	guide, err := loadGuideRaces(repoRoot, buildDir, specInfo.ClassSlug, specInfo.SpecSlug)
+	guide, err := loadRaidRaces(repoRoot, buildDir, specInfo.Spec)
 	if err != nil {
 		return err
 	}

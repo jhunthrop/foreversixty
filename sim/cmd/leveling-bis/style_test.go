@@ -83,7 +83,9 @@ func TestEveryStyleRequestCarriesThePlaystyle(t *testing.T) {
 }
 
 func TestAStyleSpendsItsGuideBuildInEveryPass(t *testing.T) {
-	root := writeRaidFixture(t, "build: 'FS1:testbuild:hunter:dwarf:2/50/0:'\nstyles:\n  weave:\n    build: 'FS1:testbuild:hunter:dwarf:4/05/0:'\n")
+	root := writeRaidFixture(t, "build: 'FS1:testbuild:hunter:dwarf:2/50/0:'\n",
+		`{"hunter-survival": {"build": "FS1:testbuild:hunter:dwarf:2/50/0:", "recommendedRaces": ["night-elf", "orc"], "statPriority": ["Hit"],
+		  "styles": {"weave": {"build": "FS1:testbuild:hunter:dwarf:4/05/0:", "statPriority": ["Hit"]}}}}`)
 	weave, err := withPlaystyle(survivalStyles, "weave", []int{60})
 	if err != nil {
 		t.Fatal(err)
