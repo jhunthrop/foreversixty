@@ -322,6 +322,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 	head := engine.Header{
 		EncounterID: rows[0].EncounterID, Difficulty: rows[0].Difficulty,
 		Size: rows[0].Size, Kill: rows[0].Kill, Zone: rep.Zone,
+		Name: postedEncounterName(posted),
 	}
 	f, rebuilt, err := engine.Rebuild(n, head, events)
 	if err != nil {

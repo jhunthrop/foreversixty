@@ -154,6 +154,23 @@ func fixtureFight() fight.Fight {
 	}
 }
 
+// A live bundle's events carry no ENCOUNTER_START payload, so the summary names the encounter
+// for the ingest; report intw7rravd2v's last Priestess pull read "Encounter 3341" without it.
+// Trash has no encounter name.
+func TestSnapshotNamesTheEncounter(t *testing.T) {
+	_, _, s := build(t)
+	if s.EncounterName != "Warden Kelthas" {
+		t.Errorf("encounter name = %q, want Warden Kelthas", s.EncounterName)
+	}
+	o, _ := opts(t)
+	a := New(o)
+	a.Start(at(0))
+	trash := fight.Fight{Index: 2, Kind: fight.Trash, Name: "Trash", Start: at(0), End: at(5)}
+	if got := a.Snapshot(trash, "test").EncounterName; got != "" {
+		t.Errorf("trash encounter name = %q, want none", got)
+	}
+}
+
 func build(t *testing.T) (*Accumulator, fight.Fight, Summary) {
 	t.Helper()
 	o, reg := opts(t)
