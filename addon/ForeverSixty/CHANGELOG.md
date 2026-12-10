@@ -1,5 +1,9 @@
 # Forever Sixty
 
+## 2.0.66
+
+Weapon upgrades count both hands. Your off-hand weapon's damage now counts toward an upgrade, and a two-hander against a pair of one-handers is priced from fights simmed with each. An Arms warrior sees how much a big two-hander really gains over a pair, and a Fury warrior's pair is no longer beaten on paper by a two-hander it would lose to. The new figures arrive with the next data update.
+
 ## 2.0.65
 
 The raid unlock, client build 1.60.1.71346, and dual spec in one release: 2.0.63 and 2.0.64 never went out, so everything listed under them arrives here. Nothing else changed.
