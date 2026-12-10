@@ -45,12 +45,12 @@ func TestRanks_ABookRankIsNeverTheRankF5AsksFor(t *testing.T) {
 // the site, so F5 never calls it low.
 func TestRanks_TheRankTheBandsRotationNamesIsNeverFlagged(t *testing.T) {
 	in := protSunderRank(t, 60, 4, 22)
-	in.Tables.Rotation = in.Tables.Rotation.Naming(sunderRank4ID)
+	in = withCastSpells(in, sunderRank4ID)
 	if o := ranks(in, CountedTime(in)); o.Finding != nil {
 		t.Fatalf("the band's own rank was flagged: %+v", o.Finding)
 	}
 	in = protSunderRank(t, 60, 3, 22)
-	in.Tables.Rotation = in.Tables.Rotation.Naming(sunderRank4ID)
+	in = withCastSpells(in, sunderRank4ID)
 	if o := ranks(in, CountedTime(in)); o.Finding == nil {
 		t.Fatal("a rank below the band's own must still fire")
 	}

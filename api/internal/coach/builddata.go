@@ -5,14 +5,17 @@ package coach
 // (data/builds/<build>/trainables/<class>.json, the SkillLineAbility "what a Forever player
 // learns" source), so production reads the files the fixtures are proved against
 // (TestFixtureSpellConstMatchesData, TestFixtureTrainablesMatchData). spellranks.json is
-// read for one fact the trainables file lacks: which ranks are Ahn'Qiraj books
-// (ParseBookRanks), which no site rotation casts.
+// read for two facts the trainables file lacks: which ranks are Ahn'Qiraj books
+// (ParseBookRanks), which no site rotation casts, and each spell id's family
+// (ParseSpellFamilies), which groups F5's casts.
 
 import (
 	"encoding/json"
 	"fmt"
 	"slices"
 	"strconv"
+
+	"github.com/jhunthrop/foreversixty/sim/request"
 )
 
 // spellConstFile is the shape of data/builds/<build>/spellconst/<class>.json, the fields
@@ -157,6 +160,42 @@ func ParseBookRanks(data []byte, class string) (map[int64]bool, error) {
 		}
 	}
 	return books, nil
+}
+
+// ParseSpellFamilies is the family name of each of class's spell ids in a spellranks.json
+// file. An id two families share (rare: an alternate id) names the first family by name, so
+// the answer is the same on every load.
+func ParseSpellFamilies(data []byte, class string) (map[int64]string, error) {
+	var f spellRanksFile
+	if err := json.Unmarshal(data, &f); err != nil {
+		return nil, fmt.Errorf("coach spellranks: %w", err)
+	}
+	families := map[int64]string{}
+	for name, ranks := range f.Classes[class] {
+		for _, r := range ranks {
+			if prev, seen := families[r.ID]; !seen || name < prev {
+				families[r.ID] = name
+			}
+		}
+	}
+	return families, nil
+}
+
+// CastSpellsFor is Tables.CastSpells: the spell ids spec's embedded rotation casts
+// (request.CastSpellIDs), grouped by family. An id that is no rank of a class spell (an
+// item's or a racial's) is left out. A spec with no embedded rotation is an error.
+func CastSpellsFor(spec string, families map[int64]string) (map[string][]int64, error) {
+	ids, err := request.CastSpellIDs(spec)
+	if err != nil {
+		return nil, fmt.Errorf("coach cast spells: %w", err)
+	}
+	out := map[string][]int64{}
+	for _, id := range ids {
+		if family, ok := families[int64(id)]; ok {
+			out[family] = append(out[family], int64(id))
+		}
+	}
+	return out, nil
 }
 
 // withoutBookRanks is trainable with every book rank left out: the trainer's top rank is

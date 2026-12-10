@@ -1168,6 +1168,31 @@ func extractCastSpellIDs(node any, out map[int]bool) {
 	}
 }
 
+// CastSpellIDs is every spell id spec's embedded rotation
+// (apl/<spec>.apl.json, kept equal to data/curated/apl/<spec>.json by
+// `make apl-check`) names in a castSpell action, at the ranks it was
+// authored at, sorted ascending with no duplicates. The log coach's F5
+// reads it for the ranks the site's own rotation casts. A spec with no
+// embedded rotation is an error naming it.
+func CastSpellIDs(spec string) ([]int, error) {
+	b, err := aplFS.ReadFile(aplPath(spec))
+	if err != nil {
+		return nil, fmt.Errorf("request: no embedded rotation for spec %s: %w", spec, err)
+	}
+	var tree any
+	if err := json.Unmarshal(b, &tree); err != nil {
+		return nil, fmt.Errorf("request: parsing the embedded rotation for spec %s: %w", spec, err)
+	}
+	found := map[int]bool{}
+	extractCastSpellIDs(tree, found)
+	ids := make([]int, 0, len(found))
+	for id := range found {
+		ids = append(ids, id)
+	}
+	sort.Ints(ids)
+	return ids, nil
+}
+
 // authoredCastSpellIDs is every spell id a curated rotation's own JSON
 // (its "rotation" field, the same source apl/<spec>.apl.json embeds)
 // names in a castSpell action - the lines the rotation lane wrote down,

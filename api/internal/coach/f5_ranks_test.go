@@ -26,11 +26,11 @@ func TestRanks(t *testing.T) {
 		// or above its pick is no "lower rank" mistake: the top rank, and any rank between.
 		{name: "the top rank is never flagged where the site's row downranks", in: withRankChoice(protSunderRank(t, 60, 5, 22), "Sunder Armor", 3), none: true},
 		{name: "a rank between the site's downrank and the top is never flagged", in: withRankChoice(protSunderRank(t, 60, 4, 22), "Sunder Armor", 3), none: true},
-		{name: "a rank between the rank the rotation names and the top is never flagged", in: withRotationNaming(protSunderRank(t, 60, 4, 22), sunderRank3ID(t)), none: true},
+		{name: "a rank between the rank the rotation names and the top is never flagged", in: withCastSpells(protSunderRank(t, 60, 4, 22), sunderRank3ID(t)), none: true},
 		// Round 11: the rank the site's own shipped rotation names at the band is what it
 		// casts (Elemental's raid-60 Lightning Bolt rank 9 is authored, not a rank choice).
-		{name: "the rank the site's rotation names at the band is never flagged", in: withRotationNaming(protSunderRank(t, 60, 4, 22), sunderRank4ID), none: true},
-		{name: "a rank the site's rotation does not name still fires", in: withRotationNaming(protSunderRank(t, 60, 3, 22), sunderRank4ID),
+		{name: "the rank the site's rotation names at the band is never flagged", in: withCastSpells(protSunderRank(t, 60, 4, 22), sunderRank4ID), none: true},
+		{name: "a rank the site's rotation does not name still fires", in: withCastSpells(protSunderRank(t, 60, 3, 22), sunderRank4ID),
 			wantTitle: "Sunder Armor: 22 casts of Rank 3", wantSev: SeverityMinor},
 		{name: "no level: couldn't check", in: protSunderRank(t, 0, 4, 22), none: true, wantCannot: true},
 		{name: "one stray cast of a once-cast family is quiet", in: protSunderRank(t, 60, 4, 1), none: true},

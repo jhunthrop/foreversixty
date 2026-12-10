@@ -59,6 +59,7 @@ type classData struct {
 	spells    map[int64]SpellConst
 	trainable map[string][]TrainableRank
 	baseMana  map[int64]int64 // level -> base mana; nil when the build has no levels.json
+	families  map[int64]string
 }
 
 // BuildAt is the client build in force at t: the newest client build (numeric compare, as
@@ -181,7 +182,10 @@ func (f *FileTables) TablesFor(ctx context.Context, row summary.RosterRow, encou
 		return Tables{}, err
 	}
 	t := Tables{Rules: rules, Spells: class.spells, BaseMana: class.baseMana[row.Level], Trainable: class.trainable,
-		RankChoices: choices, WorstActions: worst}
+		RankChoices: choices, WorstActions: worst, SpellFamilies: class.families}
+	// A spec with no embedded rotation has no cast spells, and F5 reads no low ranks for it,
+	// as it read none when the addon shipped no rotation for the spec.
+	t.CastSpells, _ = CastSpellsFor(slug, class.families)
 	t.Rotation, t.RotationOK = sims.RotationFor(build, slug, int(row.Level))
 	cat := consumables.Load()
 	t.Consumables, _ = cat.ForPlayer(row.Role, slug, row.Level)
@@ -229,7 +233,7 @@ func (f *FileTables) classFor(build, class string) (classData, error) {
 	if err != nil {
 		return classData{}, err
 	}
-	books, err := readBookRanks(f.BuildsDir, build, class)
+	books, families, err := readSpellRanks(f.BuildsDir, build, class)
 	if err != nil {
 		return classData{}, err
 	}
@@ -241,27 +245,31 @@ func (f *FileTables) classFor(build, class string) (classData, error) {
 	if f.classes == nil {
 		f.classes = map[classKey]classData{}
 	}
-	c := classData{spells: spells, trainable: trainable, baseMana: baseMana}
+	c := classData{spells: spells, trainable: trainable, baseMana: baseMana, families: families}
 	f.classes[key] = c
 	return c, nil
 }
 
-// readBookRanks is class's book rank ids from <builds>/<build>/spellranks.json; a missing
-// file is ErrNoTables, as for the class files.
-func readBookRanks(buildsDir, build, class string) (map[int64]bool, error) {
+// readSpellRanks is class's book rank ids and spell families from
+// <builds>/<build>/spellranks.json; a missing file is ErrNoTables, as for the class files.
+func readSpellRanks(buildsDir, build, class string) (map[int64]bool, map[int64]string, error) {
 	path := filepath.Join(buildsDir, build, "spellranks.json")
 	data, err := os.ReadFile(path)
 	if errors.Is(err, fs.ErrNotExist) {
-		return nil, fmt.Errorf("%w: %s is absent", ErrNoTables, path)
+		return nil, nil, fmt.Errorf("%w: %s is absent", ErrNoTables, path)
 	}
 	if err != nil {
-		return nil, fmt.Errorf("coach tables: %s: %w", path, err)
+		return nil, nil, fmt.Errorf("coach tables: %s: %w", path, err)
 	}
 	books, err := ParseBookRanks(data, class)
 	if err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
+		return nil, nil, fmt.Errorf("%s: %w", path, err)
 	}
-	return books, nil
+	families, err := ParseSpellFamilies(data, class)
+	if err != nil {
+		return nil, nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return books, families, nil
 }
 
 // readBaseMana is class's base mana by level from <builds>/<build>/levels.json. A build
