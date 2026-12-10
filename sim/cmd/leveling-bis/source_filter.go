@@ -91,16 +91,42 @@ type sourceFilterInputs struct {
 
 // rankedPool is the pool a slot is decided from, in rank order: pick()'s
 // own list, minus the pair-mate exclusion (not_with carries that instead).
-func rankedPool(spec, slot string, pickBySlot map[string][]scored) []scored {
+// pick is the slot's published item (nil: none); a dual wielder's main hand
+// keeps its hand type (mainHandPool).
+func rankedPool(spec, slot string, pickBySlot map[string][]scored, pick *scored) []scored {
 	switch slot {
 	case "main_hand":
-		if leveling.DualWieldSpecs[spec] && !twoHandBeatsPair(pickBySlot) {
+		if pick == nil && leveling.DualWieldSpecs[spec] && !twoHandBeatsPair(pickBySlot) {
 			return excludeTwoHand(pickBySlot[slot])
 		}
+		return mainHandPool(spec, slot, pickBySlot[slot], pick)
 	case "off_hand":
 		return offHandCandidates(spec, pickBySlot, nil)
 	}
 	return pickBySlot[slot]
+}
+
+// mainHandPool is list, a slot's ranked pool, as the stand-ins for pick: for
+// a dual wielder's main hand, only weapons of pick's own hand type. The hand
+// type was settled for the whole set (pick()'s pair rule, then
+// rankWeaponHands' head-to-head by sim), and a two-hander is not one hand of a
+// pair: offered beside a dual-wield pick at its capped +0.00 it read as an
+// equal choice (warrior-fury band 60 led its alternatives with Grand
+// Marshal's Claymore, 2026-12-10), and a one-hander beside a two-hander pick
+// is half a set. Every other slot and spec keeps the whole list: a one-hander
+// and shield against a two-hander is a real choice for a spec that does not
+// dual wield.
+func mainHandPool(spec, slot string, list []scored, pick *scored) []scored {
+	if slot != "main_hand" || pick == nil || !leveling.DualWieldSpecs[spec] {
+		return list
+	}
+	out := make([]scored, 0, len(list))
+	for _, c := range list {
+		if c.TwoHand == pick.TwoHand {
+			out = append(out, c)
+		}
+	}
+	return out
 }
 
 // filterEligible is whether a pool candidate may stand in for the pick:
@@ -117,7 +143,7 @@ func withSourceKindPicks(rows []slotRow, in sourceFilterInputs) []slotRow {
 	choices := make(map[string][]scored, len(pairSecondOf))
 	for i, row := range rows {
 		pk := in.Picks[row.Slot]
-		list := rankedPool(in.Spec, row.Slot, in.PickBySlot)
+		list := rankedPool(in.Spec, row.Slot, in.PickBySlot, pk.Item)
 		firstSlot, isSecond := pairSecondOf[row.Slot]
 		var mateChoices []scored
 		if isSecond {

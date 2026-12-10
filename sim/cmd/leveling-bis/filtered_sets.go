@@ -99,7 +99,7 @@ func repickFiltered(spec string, picks map[string]slotPick, pickBySlot map[strin
 		if pk.Item != nil {
 			ordered = append(ordered, *pk.Item)
 		}
-		for _, c := range rankedPool(spec, slot, pickBySlot) {
+		for _, c := range rankedPool(spec, slot, pickBySlot, pk.Item) {
 			if (pk.Item == nil || c.ID != pk.Item.ID) && filterEligible(c, slot) {
 				ordered = append(ordered, c)
 			}

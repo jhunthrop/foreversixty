@@ -1714,7 +1714,7 @@ func buildReport(spec specInfo, band int, faction, race, talents string, talentP
 			if s, ok := swapBySlot[slot]; ok {
 				swForSlot = &s
 			}
-			row.Alternatives = buildAlternatives(pk, slot, bySlot[slot], picks, referenceDPSPerPoint, swForSlot, setDPS)
+			row.Alternatives = buildAlternatives(pk, slot, mainHandPool(spec.Spec, slot, bySlot[slot], pk.Item), picks, referenceDPSPerPoint, swForSlot, setDPS)
 			row.RunnersUp = runnersUp(row.Alternatives)
 			row.Ranking = trinketRanking(pk)
 			// This lane's brief, item 3: reconcile row.Ties against
