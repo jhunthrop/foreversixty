@@ -6,6 +6,7 @@
     "shared.raid.answer.bench": "Bench",
     "shared.raid.answer.maybe": "Maybe",
     "shared.raid.answer.cant": "Can't",
+    "shared.raid.answered": "{raid}: {answer}",
     "shared.raid.roleLate": { "text": "{n} late", "notPlural": true, "args": { "n": "int" } },
     "shared.nav.guides": "Guides",
     "shared.nav.tierList": "Tier list",

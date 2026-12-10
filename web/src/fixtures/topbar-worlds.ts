@@ -147,7 +147,7 @@ export const TOPBAR_WORLD: TopBarWorld = {
     gaps: [{ role: 'Healer', nouns: HEALERS, have: 3, want: 5 }],
     unanswered: 3,
     changes: [
-      { name: 'Uzi Uzi', class: 'warrior', was: "I'm in", minutesAgo: 9 },
+      { name: 'Uzi Uzi', class: 'warrior', was: 'Going', minutesAgo: 9 },
       { name: 'Roy Mcavoy', class: 'paladin', was: 'Late', minutesAgo: 50 },
     ],
     notReady: [
@@ -244,7 +244,7 @@ export const TOPBAR_DENSE_WORLD: TopBarWorld = {
       { role: 'Melee', nouns: MELEE, have: 10, want: 12 },
       { role: 'Ranged', nouns: RANGED, have: 9, want: 16 },
     ],
-    // The 7 on the page and the two who have since answered Can't come.
+    // The 7 on the page and the two who have since answered Can't.
     unanswered: 9,
     changes: [
       { name: 'Brightvow', class: 'priest', was: null, minutesAgo: 25 },

@@ -17,6 +17,9 @@ const SharedRaidAnswerMaybe = "Maybe"
 // SharedRaidAnswerCant is shared.raid.answer.cant: Can't
 const SharedRaidAnswerCant = "Can't"
 
+// SharedRaidAnswered is shared.raid.answered: {raid}: {answer}
+const SharedRaidAnswered = "{raid}: {answer}"
+
 // SharedRaidRoleLate is shared.raid.roleLate: {n} late
 const SharedRaidRoleLate = "{n} late"
 

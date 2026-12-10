@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 )
@@ -68,34 +69,28 @@ func (s *Service) cmdRaid(ctx context.Context, in Interaction) (Reply, error) {
 	return Reply{Message: msg}, nil
 }
 
-// ownStateSentence is the viewer's state on the raid, named by the character that signed.
-// A character missing from the candidates is not named (its key is not a name).
-func ownStateSentence(own *guilds.NextRaidOwn, cands []guilds.SignupCandidate, noRoles bool) string {
+// ownStateSentence is the viewer's answer on the raid in the shared line ("Onyxia's Lair: Going"),
+// then the character that signed and, for Going and Late on a raid with roles, its role. A
+// character missing from the candidates is not named (its key is not a name).
+func ownStateSentence(own *guilds.NextRaidOwn, cands []guilds.SignupCandidate, raid string, noRoles bool) string {
 	if own == nil {
 		return commandCopy.RaidUnsigned
 	}
-	name, named := "", false
-	for _, c := range cands {
-		if c.CharacterKey == own.CharacterKey {
-			name, named = memberText(c.Name), true
-		}
-	}
-	templates := map[string][2]string{
-		guilds.SignupIn:    {commandCopy.RaidInNameless, commandCopy.RaidIn},
-		guilds.SignupLate:  {commandCopy.RaidLateNameless, commandCopy.RaidLate},
-		guilds.SignupBench: {commandCopy.RaidBenchNameless, commandCopy.RaidBench},
-		guilds.SignupMaybe: {commandCopy.RaidMaybeNameless, commandCopy.RaidMaybe},
-		guilds.SignupOut:   {commandCopy.RaidOutNameless, commandCopy.RaidOut},
-	}
-	pair, ok := templates[own.State]
+	answer, ok := answerWord(own.State)
 	if !ok {
 		return commandCopy.RaidUnsigned
 	}
-	template := pair[0]
-	if named {
-		template = pair[1]
+	template := commandCopy.RaidAnswerNameless
+	name := ""
+	for _, c := range cands {
+		if c.CharacterKey == own.CharacterKey {
+			template, name = commandCopy.RaidAnswer, memberText(c.Name)
+		}
 	}
-	return fill(roleless(template, noRoles), "{Name}", name, "{Role}", roleWord(own.Role))
+	attending := own.State == guilds.SignupIn || own.State == guilds.SignupLate
+	answered := fill(copygen.SharedRaidAnswered, "{raid}", raid, "{answer}", answer)
+	return fill(roleless(template, noRoles || !attending), "{answered}", answered, "{Name}", name,
+		"{Role}", roleWord(own.Role))
 }
 
 // postStateOf is the state the raid's post shows now.
@@ -107,6 +102,6 @@ func (s *Service) postStateOf(facts guilds.RaidPostFacts, movedFrom *time.Time) 
 // state: the /raid answer, and the embed of the /signup card.
 func (s *Service) raidAnswerEmbed(_ context.Context, facts guilds.RaidPostFacts, movedFrom *time.Time, own *guilds.NextRaidOwn, cands []guilds.SignupCandidate) notify.Embed {
 	embed := notify.RaidPostEmbed(postFor(facts, s.postStateOf(facts, movedFrom), movedFrom), s.now())
-	embed.Description = ownStateSentence(own, cands, facts.Post.NoRoles)
+	embed.Description = ownStateSentence(own, cands, facts.Post.Title, facts.Post.NoRoles)
 	return embed
 }

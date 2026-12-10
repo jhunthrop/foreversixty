@@ -21,16 +21,16 @@ func (w *pressWorld) raidCmdAs(t *testing.T, discordUser string) Reply {
 
 func TestRaidCommandStates(t *testing.T) {
 	segment := func(i int) string { return specString(t, commandHeading, "`/raid`", i, nil) }
-	if segment(0) != "{Name} is going as {Role}." || segment(5) != commandCopy.RaidNone {
+	if segment(0) != "{Raid}: Going · {Name} as {Role}" || segment(5) != commandCopy.RaidNone {
 		t.Fatalf("spec segments moved: %q %q", segment(0), segment(5))
 	}
 	cases := []struct {
 		state, want string
 	}{
-		{"in", "Zulmara is going as DPS."},
-		{"late", "Zulmara is Late as DPS."},
-		{"bench", "Zulmara is on the Bench."},
-		{"out", "Zulmara can't make it."},
+		{"in", "Onyxia's Lair: Going · Zulmara as DPS"},
+		{"late", "Onyxia's Lair: Late · Zulmara as DPS"},
+		{"bench", "Onyxia's Lair: Bench · Zulmara"},
+		{"out", "Onyxia's Lair: Can't · Zulmara"},
 	}
 	for _, c := range cases {
 		t.Run(c.state, func(t *testing.T) {
@@ -165,7 +165,7 @@ func TestRaidCommandShowsAMovedRaidAsItsPostDoes(t *testing.T) {
 // The nameless sentences are the /raid row's segments 7 to 10, read back from the spec.
 func TestRaidCommandNamesNoCharacterItCannotFind(t *testing.T) {
 	nameless := func(i int) string {
-		return specString(t, commandHeading, "`/raid`", i, map[string]string{"Role": "DPS"})
+		return specString(t, commandHeading, "`/raid`", i, map[string]string{"Raid": "Onyxia's Lair", "Role": "DPS"})
 	}
 	for i, state := range []string{"in", "late", "bench", "out"} {
 		t.Run(state, func(t *testing.T) {

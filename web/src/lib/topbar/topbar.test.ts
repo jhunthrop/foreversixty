@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { sharedRaidAnswerCant, sharedRaidAnswerGoing } from '../copy/shared/raid.generated';
 import {
   fixtureActivity,
   fixtureActivityRows,
@@ -44,9 +45,9 @@ describe('the count pill and names', () => {
     expect(risingLine(1, 4)).toBe('3 new notifications');
   });
   it("writes the sign-up in the raid card's words", () => {
-    expect(signupWord('in')).toEqual({ word: "You're In", tone: 'in' });
+    expect(signupWord('in')).toEqual({ word: sharedRaidAnswerGoing, tone: 'in' });
     expect(signupWord(null)).toEqual({ word: 'Sign up', tone: 'answer' });
-    expect(signupWord('out').word).toBe("Can't come");
+    expect(signupWord('out').word).toBe(sharedRaidAnswerCant);
   });
 });
 
@@ -146,7 +147,8 @@ describe('the next raid', () => {
     );
     expect(view).toMatchObject({
       zone: 'Hyjal Summit',
-      stateWord: "You're In",
+      stateWord: 'Going',
+      label: expect.stringMatching(/^Hyjal Summit: Going, today /),
       signed: '17 of 20 signed',
       until: 'in 2 h',
     });
@@ -190,7 +192,7 @@ describe('the bell', () => {
     const hyjal = bellItems(parsedRows(), 'all', NOW).find((item) => item.row.kind === 'raid.short')!;
     expect(hyjal.row.title).toBe('Hyjal Summit: 2 healers short');
     expect(hyjal.row.body).toBe('Healer 3 of 5, 3 not answered. 17 of 20 signed, 24 hours out.');
-    expect(hyjal.change?.body).toBe("Uzi Uzi changed to Can't come (was I'm in), 2 hours before the start.");
+    expect(hyjal.change?.body).toBe("Uzi Uzi changed to Can't (was Going), 2 hours before the start.");
     expect(hyjal.earlier).toBe(1);
     expect(hyjal.ids).toHaveLength(3);
   });

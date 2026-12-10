@@ -4,6 +4,8 @@
 // explainers.
 import {
   sharedRaidAnswerBench,
+  sharedRaidAnswerCant,
+  sharedRaidAnswerGoing,
   sharedRaidAnswerLate,
   sharedRaidAnswerMaybe,
 } from '../copy/shared/raid.generated';
@@ -73,11 +75,12 @@ export function risingLine(before: number | null, after: number): string {
 
 export type StateTone = 'in' | 'answer' | 'plain';
 
-/** The viewer's sign-up in the raid card's words; gold "Sign up" while unanswered. */
+/** The viewer's sign-up in the shared answer words (Going, Late, Bench, Maybe, Can't); gold
+ *  "Sign up" while unanswered. */
 export function signupWord(state: SignupState | null): { word: string; tone: StateTone } {
   switch (state) {
     case 'in':
-      return { word: "You're In", tone: 'in' };
+      return { word: sharedRaidAnswerGoing, tone: 'in' };
     case 'late':
       return { word: sharedRaidAnswerLate, tone: 'plain' };
     case 'bench':
@@ -85,7 +88,7 @@ export function signupWord(state: SignupState | null): { word: string; tone: Sta
     case 'maybe':
       return { word: sharedRaidAnswerMaybe, tone: 'plain' };
     case 'out':
-      return { word: "Can't come", tone: 'plain' };
+      return { word: sharedRaidAnswerCant, tone: 'plain' };
     default:
       return { word: 'Sign up', tone: 'answer' };
   }

@@ -83,38 +83,14 @@ const DiscordCommandRaidUnlinked = "Link your Discord account to see your guild'
 // DiscordCommandRaidFallback is discord.command.raidFallback: No raid planned yet. Your guild's next {kind}:
 const DiscordCommandRaidFallback = "No raid planned yet. Your guild's next {kind}:"
 
-// DiscordCommandRaidIn is discord.command.raidIn: {Name} is going as {Role}.
-const DiscordCommandRaidIn = "{Name} is going as {Role}."
+// DiscordCommandRaidAnswer is discord.command.raidAnswer: {answered} · {Name} as {Role}
+const DiscordCommandRaidAnswer = "{answered} · {Name} as {Role}"
 
-// DiscordCommandRaidLate is discord.command.raidLate: {Name} is Late as {Role}.
-const DiscordCommandRaidLate = "{Name} is Late as {Role}."
-
-// DiscordCommandRaidBench is discord.command.raidBench: {Name} is on the Bench.
-const DiscordCommandRaidBench = "{Name} is on the Bench."
-
-// DiscordCommandRaidMaybe is discord.command.raidMaybe: {Name} is a Maybe.
-const DiscordCommandRaidMaybe = "{Name} is a Maybe."
-
-// DiscordCommandRaidOut is discord.command.raidOut: {Name} can't make it.
-const DiscordCommandRaidOut = "{Name} can't make it."
+// DiscordCommandRaidAnswerNameless is discord.command.raidAnswerNameless: {answered} as {Role}
+const DiscordCommandRaidAnswerNameless = "{answered} as {Role}"
 
 // DiscordCommandRaidUnsigned is discord.command.raidUnsigned: You have not signed up yet.
 const DiscordCommandRaidUnsigned = "You have not signed up yet."
-
-// DiscordCommandRaidInNameless is discord.command.raidInNameless: You are going as {Role}.
-const DiscordCommandRaidInNameless = "You are going as {Role}."
-
-// DiscordCommandRaidLateNameless is discord.command.raidLateNameless: You are Late as {Role}.
-const DiscordCommandRaidLateNameless = "You are Late as {Role}."
-
-// DiscordCommandRaidBenchNameless is discord.command.raidBenchNameless: You are on the Bench.
-const DiscordCommandRaidBenchNameless = "You are on the Bench."
-
-// DiscordCommandRaidMaybeNameless is discord.command.raidMaybeNameless: You are a Maybe.
-const DiscordCommandRaidMaybeNameless = "You are a Maybe."
-
-// DiscordCommandRaidOutNameless is discord.command.raidOutNameless: You can't make it.
-const DiscordCommandRaidOutNameless = "You can't make it."
 
 // DiscordCommandHelpTitle is discord.command.helpTitle: Commands
 const DiscordCommandHelpTitle = "Commands"
@@ -904,9 +880,6 @@ var PushEventBossFights = Plural{Count: "n", One: "1 boss fight", Other: "{n} bo
 
 // PushEventLogKillsNone is push.event.logKillsNone: no kills
 const PushEventLogKillsNone = "no kills"
-
-// PushEventRaidAnswered is push.event.raidAnswered: {raid}: {answer}
-const PushEventRaidAnswered = "{raid}: {answer}"
 
 // PushEventRaidAnsweredLate is push.event.raidAnsweredLate: {raid}: {answer}, {minutes} min
 const PushEventRaidAnsweredLate = "{raid}: {answer}, {minutes} min"

@@ -6430,6 +6430,11 @@ enum Copy {
     /// Can't
     static var sharedRaidAnswerCant: String { text("shared.raid.answer.cant") }
 
+    /// {raid}: {answer}
+    static func sharedRaidAnswered(raid: String, answer: String) -> String {
+        format("shared.raid.answered", raid, answer)
+    }
+
     /// {n} late
     static func sharedRaidRoleLate(n: Int) -> String {
         format("shared.raid.roleLate", n)

@@ -164,7 +164,7 @@
 
 {#if me !== null}
   {#if nextRaid !== null}
-    <a class="tb-raid" href={nextRaid.href} data-testid="topbar-next-raid">
+    <a class="tb-raid" href={nextRaid.href} aria-label={nextRaid.label} data-testid="topbar-next-raid">
       <ZoneIcon zone={nextRaid.zone} {build} size={28} />
       <span class="tb-raid-text">
         <span class="tb-raid-zone">{nextRaid.zone}</span>

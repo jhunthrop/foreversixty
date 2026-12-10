@@ -3,6 +3,8 @@
 // pure: shown when the raid starts in the next 7 days; its day as "today", "tomorrow" or the night
 // date, its time on the viewer's clock, the viewer's own sign-up word and how far off it is. Every
 // time goes through lib/dates.ts; the API writes none.
+import { fillShared } from '../copy/shared';
+import { sharedRaidAnswered } from '../copy/shared/raid.generated';
 import { DAY_MS, clock, compactIn, nightDate, viewerZone } from '../dates';
 import type { NextRaidSummary } from './api-types';
 import { signupWord, type StateTone } from './copy';
@@ -19,6 +21,9 @@ export interface NextRaidView {
   when: string;
   stateWord: string;
   stateTone: StateTone;
+  /** The link's name: "Hyjal Summit: Going, today 8 pm", the shared line every surface shows
+   *  (shared.raid.answered); "Hyjal Summit, today 8 pm" while unanswered. */
+  label: string;
   /** "17 of 20 signed"; "17 signed" while the size is unknown. */
   signed: string;
   /** "in 2 h". */
@@ -45,12 +50,18 @@ export function nextRaidView(
   const ahead = start.getTime() - now.getTime();
   if (Number.isNaN(ahead) || ahead > NEXT_RAID_WINDOW_MS || ahead < -STARTED_GRACE_MS) return null;
   const { word, tone } = signupWord(raid.own_state);
+  const when = `${raidDay(start, now)} ${clock(start, zone)}`;
+  const head =
+    raid.own_state === null
+      ? raid.zone_name
+      : fillShared(sharedRaidAnswered, { raid: raid.zone_name, answer: word });
   return {
     href: raid.path,
     zone: raid.zone_name,
-    when: `${raidDay(start, now)} ${clock(start, zone)}`,
+    when,
     stateWord: word,
     stateTone: tone,
+    label: `${head}, ${when}`,
     signed: raid.size === null ? `${raid.signed} signed` : `${raid.signed} of ${raid.size} signed`,
     until: compactIn(start, now),
   };

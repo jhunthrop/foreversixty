@@ -13,27 +13,18 @@ var commandCopy = struct {
 	// RaidFallback leads the answer when no raid is planned and the next night is a dungeon run
 	// or a guild event; {kind} is its kind word from kindWords.
 	RaidFallback string
-	// The viewer's state sentences on /raid.
-	RaidIn, RaidLate, RaidBench, RaidMaybe, RaidOut, RaidUnsigned string
-	// The same sentences when the signed character cannot be named.
-	RaidInNameless, RaidLateNameless, RaidBenchNameless, RaidMaybeNameless, RaidOutNameless string
+	// The viewer's answer on /raid: the shared "{raid}: {answer}" line, then the character and its
+	// role ("Onyxia's Lair: Going · Zulmara as DPS"); Nameless when the character cannot be named.
+	RaidAnswer, RaidAnswerNameless, RaidUnsigned string
 	// HelpTitle heads /help; HelpLine is one command's line.
 	HelpTitle, HelpLine string
 }{
 	RaidUnlinked:      copygen.DiscordCommandRaidUnlinked,
 	RaidNone:          copygen.RaidsEmpty,
 	RaidFallback:      copygen.DiscordCommandRaidFallback,
-	RaidIn:            copygen.DiscordCommandRaidIn,
-	RaidLate:          copygen.DiscordCommandRaidLate,
-	RaidBench:         copygen.DiscordCommandRaidBench,
-	RaidMaybe:         copygen.DiscordCommandRaidMaybe,
-	RaidOut:           copygen.DiscordCommandRaidOut,
-	RaidUnsigned:      copygen.DiscordCommandRaidUnsigned,
-	RaidInNameless:    copygen.DiscordCommandRaidInNameless,
-	RaidLateNameless:  copygen.DiscordCommandRaidLateNameless,
-	RaidBenchNameless: copygen.DiscordCommandRaidBenchNameless,
-	RaidMaybeNameless: copygen.DiscordCommandRaidMaybeNameless,
-	RaidOutNameless:   copygen.DiscordCommandRaidOutNameless,
+	RaidAnswer:         copygen.DiscordCommandRaidAnswer,
+	RaidAnswerNameless: copygen.DiscordCommandRaidAnswerNameless,
+	RaidUnsigned:       copygen.DiscordCommandRaidUnsigned,
 	HelpTitle:         copygen.DiscordCommandHelpTitle,
 	HelpLine:          copygen.DiscordCommandHelpLine,
 }

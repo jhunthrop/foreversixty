@@ -34,7 +34,9 @@ test.describe('the bar on a desktop', () => {
     const raid = page.getByTestId('topbar-next-raid');
     await expect(raid).toHaveAttribute('href', `${TOPBAR_GUILD.path}/raids/41`);
     await expect(raid).toContainText('Hyjal Summit');
-    await expect(raid).toContainText("You're In");
+    // The shared answer line (shared.raid.answered) names the link; the bar shows the answer word.
+    await expect(raid).toContainText('Going');
+    await expect(raid).toHaveAccessibleName(/^Hyjal Summit: Going, /);
     // Not boosting yet: the control asks (spec 4.3); the tooltip carries the level.
     await expect(page.getByTestId('topbar-boost')).toContainText('Boost');
     const unread = fixtureUnread(new Date());

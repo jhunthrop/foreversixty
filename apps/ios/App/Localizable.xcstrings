@@ -19164,6 +19164,18 @@
         }
       }
     },
+    "shared.raid.answered": {
+      "comment": "Arguments: 1 raid (string), 2 answer (string)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "shared.raid.roleLate": {
       "comment": "Arguments: 1 n (int)",
       "extractionState": "manual",

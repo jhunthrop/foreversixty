@@ -52,9 +52,8 @@ const API_COPY = {
   notAnswered: (n: number) => `${n} not answered`,
   short: (signed: string, hours: string) => `${signed}, ${hours} out.`,
   signedOf: (signed: number, size: number) => `${signed} of ${size} signed`,
-  lateChange: (was: string, hours: string) =>
-    ` changed to Can't come (was ${was}), ${hours} before the start.`,
-  lateAnswer: (hours: string) => ` answered Can't come, ${hours} before the start.`,
+  lateChange: (was: string, hours: string) => ` changed to Can't (was ${was}), ${hours} before the start.`,
+  lateAnswer: (hours: string) => ` answered Can't, ${hours} before the start.`,
   notReadyTitle: (zone: string, n: number) => `${zone}: ${n} not raid-ready`,
   notReadyNamed: 3,
   separator: ' · ',
@@ -118,7 +117,7 @@ function shortRow(world: TopBarWorld, now: Date): RowDraft {
   };
 }
 
-/** raid.late_change: who answered Can't come inside the last 24 hours. */
+/** raid.late_change: who answered Can't inside the last 24 hours. */
 function lateRows(world: TopBarWorld, now: Date): RowDraft[] {
   const start = world.raid.startsAt(now);
   return world.raid.changes.map((change) => {

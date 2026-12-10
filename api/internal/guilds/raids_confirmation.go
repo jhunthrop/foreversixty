@@ -31,7 +31,7 @@ func signupConfirmation(raid RaidView, name, state string, lateMinutes *int16, m
 	loc := textfmt.Location(tz)
 	pull := raid.StartsAt
 	answer := answerWords[state]
-	c := SignupConfirmation{Title: copygen.Fill(copygen.PushEventRaidAnswered, "{raid}", raid.ZoneName, "{answer}", answer)}
+	c := SignupConfirmation{Title: copygen.Fill(copygen.SharedRaidAnswered, "{raid}", raid.ZoneName, "{answer}", answer)}
 	switch {
 	case state == SignupLate && lateMinutes != nil:
 		c.Title = copygen.Fill(copygen.PushEventRaidAnsweredLate, "{raid}", raid.ZoneName, "{answer}", answer,

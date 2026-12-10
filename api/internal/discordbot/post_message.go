@@ -36,6 +36,16 @@ var signUpStates = []struct{ State, Label string }{
 	{guilds.SignupOut, copygen.SharedRaidAnswerCant},
 }
 
+// answerWord is a sign-up state's answer (Going, Late, Bench, Maybe, Can't); false for none.
+func answerWord(state string) (string, bool) {
+	for _, s := range signUpStates {
+		if s.State == state {
+			return s.Label, true
+		}
+	}
+	return "", false
+}
+
 // answerRows are the sign-up answers on one row and the link after them on its own: five
 // answers fill a Discord row.
 func answerRows(answers ActionRow, link Component) []ActionRow {
