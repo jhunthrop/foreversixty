@@ -19,7 +19,7 @@
   justify-content: center;
   gap: 8px;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 6px;
   font-size: 15px;
   line-height: 16px;
   font-weight: 600;
@@ -61,10 +61,12 @@
   }
 }
 /* From 768 an item is as wide as its label (one tab rhythm with ui/TabStrip: 12 px each side,
-   4 px between); phones share the row out evenly. */
+   4 px between); phones share the row out evenly, 6 px each side, so the five raid answers
+   (Going, Late, Bench, Maybe, Can't) fit a 360 row. */
 @media (min-width: 768px) {
   .ui-seg-item {
     flex: 0 0 auto;
+    padding: 0 12px;
   }
 }
 /* Segmented (dark ledger spec 12), the trough group (the faction toggle): one bevelled control,
