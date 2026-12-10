@@ -57,8 +57,7 @@ switch, the repository variable `LAUNCH_MODE`; every check workflow reads `vars.
 While it is `true`:
 
 - What still runs (target 5 to 8 minutes of wall time on a land branch):
-  - web `build`: check, lint, format, the guide prose test
-    (`src/content/guides/_prose.test.ts`) and the fixture build. deploy runs on main as before.
+  - web `build`: check, lint, format and the fixture build. deploy runs on main as before.
   - api `check`: the engine-free `go vet` and `go build ./...` with `GOWORK=off`, and the
     workspace `go vet`. `image` and `deploy` run on main only.
   - sim `test`: gofmt, `go vet`, `go build ./...` and `go test` on every package but
@@ -67,7 +66,7 @@ While it is `true`:
     Lua 5.1 and Data.lua parse checks. logs: gofmt, vet, build. companion: gofmt, vet and the
     headless build (its release on main is unchanged).
 - What is skipped (jobs show as skipped, which `tools/land.sh` counts as green):
-  - the full vitest beyond the prose test;
+  - the full vitest;
   - the e2e shards, real-engine, lhci and lhci-alert;
   - every Go test run and `-race` but the sim unit tests: the api's four test shards, the sim
     suite's `-race` run with spec-breakdown and coverage, and its
@@ -77,9 +76,10 @@ While it is `true`:
   - addon busted, data's pytest and `--check` gates, the tools script tests and coach;
   - the fork suite (engine.yml is not a push check; leave its schedule alone).
 - `smoke.yml` runs on main after every green web or api run (each ends in its deploy):
-  `tools/prod-smoke.sh` fetches the home page, /guides, one guide per class (each must carry
-  its Priority list), /bis/warrior/fury, /tiers, /sim, the API's /health and /go/discord, and
-  fails with a summary naming every URL that answered wrong. Run it by hand with
+  `tools/prod-smoke.sh` fetches the home page, /bis/warrior/fury, /bis/warrior/fury/pre-raid,
+  /tiers, /sim, the API's /health and /go/discord, checks that the old /guides, a guide page,
+  /planner, a shared-build link (/b/...) and the old /bis/.../60/pre-raid answer a single
+  redirect to their raid page, and fails with a summary naming every URL that answered wrong. Run it by hand with
   `gh workflow run smoke` or `bash tools/prod-smoke.sh`.
 - Lanes run no local tests: commit and push straight to `land/<n>`, then
   `tools/land.sh land/<n>`. The smoke gate is the land branch's run and smoke.yml after the
@@ -166,7 +166,7 @@ and prints the matrix (`tools/bis-matrix.sh`: one `rank <class>` leg per class, 
 written rotation); each leg runs `make bis` with `-all -specs <its specs>` from the sha prepare
 pushed and uploads its `<spec>.json` and `.md` as the artifact `bis-picks-<class>`; one `commit`
 job downloads every leg's picks over its checkout, runs the sanity tests, the dps-per-point
-re-measure and the addon data, and pushes the one `chore(bis)` commit, then dispatches web and
+re-measure and the addon data, and pushes the one `chore(bis): nightly raid BiS for <build> @ <sha>` commit, then dispatches web and
 api. The wall clock is the priest leg (Holy and Discipline, about 80 minutes on a fast host, 120
 on a slow one) plus a few minutes at each end. A leg that does not finish green fails the
 commit job by name and nothing lands; the green legs' picks stay 14 days

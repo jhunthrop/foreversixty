@@ -1,6 +1,6 @@
 # Launch-day client move
 
-Forever goes live on 4 November 2026. The live client will be a new build. The client watcher moves the site, the addon and the guides to it without anyone at the keyboard: `.github/workflows/client.yml` at 03:41 UTC, then `tools/activate-build.sh`. This page covers what to watch on the nights of 3 and 4 November, how to finish a move that stopped, how to move by hand when the live client lands somewhere the watcher does not look, and how to roll back.
+Forever goes live on 4 November 2026. The live client will be a new build. The client watcher moves the site, the addon and the raid builds to it without anyone at the keyboard: `.github/workflows/client.yml` at 03:41 UTC, then `tools/activate-build.sh`. This page covers what to watch on the nights of 3 and 4 November, how to finish a move that stopped, how to move by hand when the live client lands somewhere the watcher does not look, and how to roll back.
 
 It is built from the manual checklist in the 2026-10-30 rehearsal (`design/reviews/2026-10-30-launch-rehearsal.md`). Engine follow and pin are covered in `docs/engine-follow.md`.
 
@@ -9,7 +9,7 @@ It is built from the manual checklist in the 2026-10-30 rehearsal (`design/revie
 | UTC | Workflow | What it does |
 |---|---|---|
 | 03:41 | `client` | **watch** asks wago.tools for the newest Forever build (`pipeline client-check`, ruled by `data/curated/client.json`). When it is newer than `web/src/data/active-build.json`, **fetch** runs `data.yml`'s fetch for it and **activate** runs `tools/activate-build.sh`. |
-| (activate) | | Carries the picks forward, then moves the site, the guides and the addon. Runs the `--check` gates, then the **test gate** (`tools/activation-gate.sh`: `npm run check`, `lint`, `format:check`, the real-data `CF_PAGES=1 npm run build` that prerenders every guide, BiS and planner page from the new build, and the whole vitest suite; beside them, the API packages that read the active build). The gate takes about 4 minutes on a laptop. Only then does it commit, push and tag `addon-v<version>`, and dispatch web, api, sim, addon-release and engine. |
+| (activate) | | Carries the picks forward, carries the raid builds onto the new talent trees (`tools/carry-raid-builds.mjs`), then moves the site and the addon. Runs the `--check` gates, then the **test gate** (`tools/activation-gate.sh`: `npm run check`, `lint`, `format:check`, the real-data `CF_PAGES=1 npm run build` that prerenders every BiS page from the new build, and the whole vitest suite; beside them, the API packages that read the active build). The gate takes about 4 minutes on a laptop. Only then does it commit, push and tag `addon-v<version>`, and dispatch web, api, sim, addon-release and engine. |
 | (activate) | | **The ranking is not dispatched** while the pinned engine is stamped for the old build. The summary says `ranking waits for engine follow: …`. This is the normal state on move day. |
 | 05:00 | `addon-data-release` | Nightly addon data. |
 | about 04:00, and 05:07 | `engine` | On a move night the activation dispatches it with force right after the push, so the follow starts at about 04:00; the 05:07 schedule then queues behind it in the `engine` concurrency group, and usually skips. Do not wait for 05:07. It follows the new build in the fork. A clean follow pins. A review or red follow opens `engine: follow client <build>` in the fork, or `engine: pin <sha>` on the site. |
@@ -29,13 +29,13 @@ The same text appears as an error annotation on the run page. Read that block fi
 
 1. **Check that main is green.** `web`, `api` and `data` should all pass on main's head. A red main means the gate goes red on move day for a reason that has nothing to do with the client.
 2. **Check that main is not half-moved.** `data/builds/<newest>/` exists and the active build is one behind; that is fine. Look for open `engine: follow client …` (fork) or `engine: pin …` (site) pull requests. Each one is hand work that will hold the ranking after the move.
-3. **Check that the guides carry.** Run the move locally against the newest fetched build without committing:
+3. **Check that the raid builds carry.** Run the move locally against the newest fetched build without committing:
 
    ```
    tools/activate-build.sh <newest build> --no-commit --no-gate
    ```
 
-   A clean pass means the trees carry. A stop at **re-encoding the guide builds** lists the builds a person has to re-spend; do that tonight, not at 03:41. Undo the local run with the `git restore … && git clean …` line it prints.
+   A clean pass means the trees carry. A stop at **carrying the raid builds onto the new talent trees** lists the specs and talents a person has to re-spend; do that tonight, not at 03:41. Undo the local run with the `git restore … && git clean …` line it prints.
 4. **Run the watcher by hand once:** `gh workflow run client.yml -f inspect=true`. If a newer build is listed, this fetches its tables to main, the same as the nightly. It then stops before the move, after the gate. Read its warnings. `unclaimed newer client builds`, `Forever build numbered below the active one` and `Blizzard shipped a client wago.tools has not exported` each mean the next section applies.
 
 ## Night of 4 November (launch)
@@ -49,7 +49,7 @@ Each morning, open the `client` run and check:
   - check `addon-release` published `addon-v<version>` to CurseForge and Wago;
   - check `web` deployed;
   - watch for the `engine` run. A clean follow and green pin rank the same night. Otherwise work the pull request it opens (`docs/engine-follow.md`), and the ranking follows the pin.
-  - check `bis` ranked (`chore(bis): nightly leveling BiS for <build>`) and re-measured dps-per-point once the pin landed. Until then the carried picks are live. A carried slot whose item the new client lost reads "no known source"; that is the documented gap until the ranking.
+  - check `bis` ranked (`chore(bis): nightly raid BiS for <build>`) and re-measured dps-per-point once the pin landed. Until then the carried picks are live. A carried slot whose item the new client lost reads "no known source"; that is the documented gap until the ranking.
 - **activate red**: read the summary block and follow its command. The common ones are covered below.
 - **fetch red**: the report job names it. The fetch's own log names the gate it tripped. A shrunken catalogue is the usual one: 70685 lost 1.2% of its items, inside the 2% gate. A truncated ItemSparse export is the other.
 - **watch red**: wago.tools or Blizzard did not answer. Nothing moved. The next morning retries, or dispatch `client` once it answers.
@@ -60,12 +60,12 @@ Also check the items shrink after any move. The carry prints `carry-bis: … is 
 
 Every command below is what the summary prints, with `<build>` and `<product>` filled in.
 
-**A guide build does not carry** (step: re-encoding the guide builds). A talent was removed, renamed or re-ranked. In 70685 and 70707 that was Arcane Focus, Improved Fireball, Elemental Precision and Critical Mass. Re-spend each named build in its guide (`web/src/content/guides/<class>/<spec>.md`), codes stamped `FS1:<build>`, and fix the prose that names the talent. Then either:
+**A raid build does not carry** (step: carrying the raid builds onto the new talent trees). A talent was removed, renamed or re-ranked. In 70685 and 70707 that was Arcane Focus, Improved Fireball, Elemental Precision and Critical Mass. `tools/carry-raid-builds.mjs` names each spec and talent it could not place and writes nothing. Re-spend each named build in `data/curated/raid-builds.json` (the spec's `build` and any style's `build`), codes stamped `FS1:<build>`. Then either:
 
-- **Preferred:** from a clean main checkout with the re-spent guides uncommitted, run `tools/activate-build.sh <build>`. It commits the guides with the move and runs the same gate. Then it pushes, tags and dispatches, using your `gh`.
-- Land the re-spent guides on main and dispatch `gh workflow run client.yml -f build=<build> -f product=<product>`. Until the move lands, main's guide tests are red (their codes name a build that is not active), so prefer the first option.
+- **Preferred:** from a clean main checkout with the re-spent `raid-builds.json` uncommitted, run `tools/activate-build.sh <build>`. It commits the raid builds with the move and runs the same gate. Then it pushes, tags and dispatches, using your `gh`.
+- Land the re-spent `raid-builds.json` on main and dispatch `gh workflow run client.yml -f build=<build> -f product=<product>`. Until the move lands, main's raid-build tests are red (their codes name a build that is not active), so prefer the first option.
 
-**The test gate is red** (step: the test gate). Nothing was committed, pushed or tagged. The reason lists each failure as `web <file> > <test>`, `web (npm run <script>) exited <n>` (check, lint, format or the real build, with its log tail) or `api <package> <Test>`. A red `npm run build` is a page that does not prerender from the new build; its log names the page. On 70707 the frost guide's hit-line test fails on purpose: Precision is not in `SCHOOL_HIT_TALENTS`. Add it there, or add the build to `HIT_LINE_FALLBACK_BUILDS` in `web/src/pages/guides/_spec.test.ts`, on main before the move. A test that pins a name the client renamed should read the name from the build's data, the way `web/src/pages/guides/_spec.test.ts`'s hit line does. Land that fix on main, then dispatch client again.
+**The test gate is red** (step: the test gate). Nothing was committed, pushed or tagged. The reason lists each failure as `web <file> > <test>`, `web (npm run <script>) exited <n>` (check, lint, format or the real build, with its log tail) or `api <package> <Test>`. A red `npm run build` is a page that does not prerender from the new build; its log names the page. A test that pins a name the client renamed should read the name from the build's data. Land that fix on main, then dispatch client again.
 
 **Coach rules** (step: the log coach's rule files). A spell the coach rules name is gone from the new tables. Edit `data/curated/coach/<spec>.json` for the new spell, land it, and dispatch again.
 
@@ -108,9 +108,9 @@ Roll back when the new build's data is wrong in a way that cannot be fixed forwa
 tools/activate-build.sh <previous build>
 ```
 
-Run it locally from a clean main. The old build's directory already has its own `bis/` and `dps-per-point.json`, so nothing is carried. The guides re-encode back by talent name. The addon gets a new patch version, so CurseForge and Wago see an upgrade rather than a downgrade, and is tagged and released. The site deploys. The ranking waits until the pinned engine is stamped for the old build again.
+Run it locally from a clean main. The old build's directory already has its own `bis/` and `dps-per-point.json`, so nothing is carried. The raid builds carry back by talent name. The addon gets a new patch version, so CurseForge and Wago see an upgrade rather than a downgrade, and is tagged and released. The site deploys. The ranking waits until the pinned engine is stamped for the old build again.
 
-If the guides were re-spent for talents the old trees do not have, the re-encode stops and names them. Then use the revert below.
+If the raid builds were re-spent for talents the old trees do not have, the carry stops and names them. Then use the revert below.
 
 **Fallback: revert the activation commit.**
 
