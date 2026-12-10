@@ -370,6 +370,10 @@ jobs:
       # `faction_restriction`, which pipeline/simdb/items.py reads into
       # SimItem. Both refresh the same manifest, and the diff step at the
       # end sees the finished directory either way.
+      # The raid tier's drops (1.60.1.71346): wowhead throttles the per-item page crawl,
+      # but its gear-planner payload states each drop's npc and zone. Folded into
+      # item-sources.json only for items no page covers, before `loot` reads it.
+      - run: uv run python -m pipeline planner-sources --build "$BUILD"
       - run: uv run python -m pipeline loot --build "$BUILD" --engine ../.engine $SHRINK
       # The first raid tier's bosses and loot, tied to the client's own Map,
       # DungeonEncounter and Journal rows by name (pipeline/raid_bosses.py). After loot:

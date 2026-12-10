@@ -21,7 +21,7 @@ def test_load_item_sources_on_a_build_with_no_file_returns_empty(tmp_path: Path)
 def test_fetch_missing_from_wowhead_only_fetches_ids_not_already_covered(tmp_path: Path):
     build_dir = tmp_path / "1.60.1.70009"
     # Item 720 is already covered; 721 is not.
-    isrc._write(
+    isrc.write_entries(
         build_dir,
         {
             720: isrc.ItemSourceEntry(
@@ -127,7 +127,7 @@ def test_fetch_missing_from_wowhead_counts_fetched_pages_that_named_any_source(t
 
 def test_fetch_missing_from_wowhead_with_nothing_missing_does_not_touch_the_file(tmp_path: Path):
     build_dir = tmp_path / "1.60.1.70009"
-    isrc._write(
+    isrc.write_entries(
         build_dir,
         {720: isrc.ItemSourceEntry(source="wowhead", fetched_at="x")},
     )

@@ -194,3 +194,17 @@ def test_the_committed_file_is_the_clients_and_covers_every_instance_in_loot_jso
         s["zone_id"] for s in loot["sources"] if s["kind"] in il.INSTANCE_KINDS and s.get("zone_id")
     }
     assert instance_areas - set(levels) - set(il.NO_RANGE) == set()
+
+
+def test_the_first_raid_tier_and_forever_dungeons_of_71346():
+    """1.60.1.71346's own Group Finder rows: the four Forever dungeons the raid
+    unlock's loot reaches. Hyjal Summit (16597) and The Barrow Deeps (16871) have no
+    Group Finder or MapDifficulty row in that client, so they ship without a range."""
+    levels = il.load_instance_levels(Path("curated"))
+    assert levels[16550] == (35, 42)  # The Drowned City
+    assert levels[16842] == (40, 47)  # Krol'dok Stronghold
+    assert levels[16620] == (48, 55)  # Alcaz Prison
+    assert levels[16554] == (55, 60)  # Blackmaw Hold
+    for raid in (16597, 16871):
+        assert raid not in levels
+        assert il.NO_RANGE[raid]

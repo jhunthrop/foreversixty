@@ -56,8 +56,12 @@ INSTANCE_CATEGORIES = frozenset({"Dungeons", "Raids"})
 #: 197, 215, 226).
 CLASSIC_DIFFICULTIES = frozenset({1, 9, 148})
 #: AreaTable id -> why that dungeon or raid ships without a level range.
-#: Empty: every instance on build 1.60.1.70790 has a classic Group Finder row.
-NO_RANGE: dict[int, str] = {}
+NO_RANGE: dict[int, str] = {
+    16597: "Hyjal Summit: 1.60.1.71346 has no GroupFinderActivity or MapDifficulty row "
+    "for its map 2981",
+    16871: "The Barrow Deeps: 1.60.1.71346 has no GroupFinderActivity or MapDifficulty row "
+    "for its map 3052",
+}
 
 OUT_JSON = Path("curated/instance-levels.json")
 

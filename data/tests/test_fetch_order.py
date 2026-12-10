@@ -27,6 +27,8 @@ READS_AFTER = [
     ("loot", "simdb"),
     ("trainables", "spelltips"),
     ("loot", "spelltips"),
+    ("fetch-wowhead", "planner-sources"),  # planner_sources.py reads its payload
+    ("planner-sources", "loot"),  # loot reads the item-sources.json it adds to
 ]
 
 

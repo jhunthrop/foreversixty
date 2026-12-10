@@ -95,7 +95,8 @@ def load_item_sources(build_dir: Path) -> dict[int, ItemSourceEntry]:
     return {int(item_id): ItemSourceEntry(**fields) for item_id, fields in document["items"].items()}  # noqa: E501
 
 
-def _write(build_dir: Path, entries: dict[int, ItemSourceEntry]) -> Path:
+def write_entries(build_dir: Path, entries: dict[int, ItemSourceEntry]) -> Path:
+    """The committed cache, written whole from `entries`."""
     path = raw_path(build_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
     document = {
@@ -104,7 +105,9 @@ def _write(build_dir: Path, entries: dict[int, ItemSourceEntry]) -> Path:
             "wowhead": {
                 "note": "scraped per item id, ONLY for ids the fork database names no "
                 "source for at all; see pipeline.wowhead_item_sources for the URL pattern, "
-                "the four listviews read, and the politeness rules.",
+                "the four listviews read, and the politeness rules. An item no page "
+                "covers yet may instead carry the drop rows wowhead's gear-planner "
+                "payload states for it (pipeline.planner_sources).",
             },
         },
         "items": {str(item_id): entries[item_id].model_dump() for item_id in sorted(entries)},
@@ -186,7 +189,7 @@ def fetch_missing_from_wowhead(
             for item_id, page in result.sources.items()
         },
     }
-    _write(build_dir, merged)
+    write_entries(build_dir, merged)
     still_missing = len(needed) - len(result.sources)
     with_source = sum(1 for page in result.sources.values() if not page.is_empty())
     logger.info(

@@ -149,6 +149,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="how many quest ids to fetch and compare (default 20)",
     )
 
+    pls = sub.add_parser(
+        "planner-sources",
+        help="fold the drop rows wowhead's gear-planner payload states (raw/wowhead-gear-"
+        "planner.js, from fetch-wowhead) into raw/items/item-sources.json for every item it "
+        "does not cover yet, before `loot` reads it; offline (pipeline.planner_sources)",
+    )
+    pls.add_argument("--build", required=True)
+
     ivs = sub.add_parser(
         "item-sources",
         help="THE NIGHTLY STEP (.github/workflows/bis.yml, before `fetch`/`loot`): fetch "
@@ -658,6 +666,14 @@ def main(argv: list[str] | None = None) -> int:
                 f"  mismatch quest {quest_id}: wowhead min={w_min} level={w_level}, "
                 f"classic-db min={c_min} level={c_level}"
             )
+    elif args.command == "planner-sources":
+        from datetime import UTC, datetime
+        from pathlib import Path
+
+        from pipeline.planner_sources import fold_planner_sources
+
+        added = fold_planner_sources(Path("builds") / args.build, datetime.now(UTC).isoformat())
+        print(f"planner-sources: {added} items take their drop rows from the gear planner")
     elif args.command == "item-sources":
         from pathlib import Path
 
