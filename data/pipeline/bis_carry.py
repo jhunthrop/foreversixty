@@ -17,7 +17,7 @@ A new client can also reshape a talent tree: 1.60.1.70755 added two Fury talents
 removed one, so the carried bands' talent strings (one digit per talent, in the tree's tab
 order) read their ranks against the wrong talents and the simulator refused the builds as
 unreachable. The carry re-keys each band's ranks onto the new trees by talent name (the
-guide builds' own rule, web/scripts/reencode-guide-builds.mjs); a ranked talent the new
+raid builds' own rule, tools/carry-raid-builds.mjs); a ranked talent the new
 tree lacks, or a rank past the talent's new maximum, is dropped with a report line and
 `talent_points` counts what was kept. A tree reshaped that far can leave a build a gate
 short (70755's Flurry went from five ranks to three under Bloodthirst); the ranking

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/activate-build.sh <build> [--no-commit [--no-gate] | --no-publish] [--no-ranking]
 #
-# Moves the site, the addon and the guides to a client build that data.yml's fetch job
+# Moves the site, the addon and the raid builds to a client build that data.yml's fetch job
 # has already landed under data/builds/<build>/. This is the scripted form of the
 # 2026-10-14 move to 1.60.1.70374 (design/reviews/2026-10-14-build-70374-move.md) and of
 # step 10 of data/README.md's "New build checklist"; .github/workflows/client.yml runs it
@@ -14,14 +14,13 @@
 #      bis/ and re-measures dps-per-point.json once the pinned engine is stamped for the
 #      new build: dispatched with force at the end when it already is, else by
 #      engine.yml's green pin of the follow (bis.yml itself refuses a mismatched
-#      engine). addon-builds.json is NOT carried: it is rebuilt from the moved guides.
+#      engine).
 #   3. The build's stat-weights copy, addon-data.json and addon/ForeverSixty/Data.lua
 #      are rendered for the new build (the documented exception to "nightly owns
 #      generated data": Data.lua tracks the ACTIVE build).
-#   4. Every guide's FS1 build code is re-stamped (web/scripts/reencode-guide-builds.mjs,
-#      which proves each code legal against the new trees first) and the guides' data
-#      links follow. The planner vectors both mobile apps replay
-#      (apps/shared/fixtures/planner-rules.json) are regenerated over the new trees.
+#   4. Every raid build's FS1 code in data/curated/raid-builds.json is carried onto the
+#      new trees by talent name (tools/carry-raid-builds.mjs, which proves each code legal
+#      against the new trees first and writes nothing when one does not carry).
 #   5. The three addon TOCs take the Interface number the client version implies, the
 #      addon's patch version is bumped with a changelog line, and the tag the push
 #      makes releases it to CurseForge and Wago, so players get a Data.lua and an
@@ -273,7 +272,7 @@ NEW_IFACE=$((10#$MAJOR * 10000 + 10#$MINOR * 100 + 10#$PATCH))
 OLD_IFACE="$(sed -n 's/^## Interface: *\([0-9]*\).*/\1/p' addon/ForeverSixty/ForeverSixty.toc)"
 
 echo "activating $NEW (was $ACTIVE); Interface $OLD_IFACE -> $NEW_IFACE"
-MOVED_PATHS=("$ACTIVE_JSON" "$NEW_DIR" addon/ForeverSixty addon/ForeverSixtyData addon/ForeverSixtyInbox data/curated/coach web/src/content/guides apps/shared/fixtures/planner-rules.json api/internal/bnetbuild/testdata/era-kiloz.fs1 api/internal/guilds/raid_bosses.go api/internal/guilds/raid_bosses_table.go sim/specs/specs.go web/src/lib/sim/specs.ts)
+MOVED_PATHS=("$ACTIVE_JSON" "$NEW_DIR" addon/ForeverSixty addon/ForeverSixtyData addon/ForeverSixtyInbox data/curated/coach data/curated/raid-builds.json api/internal/bnetbuild/testdata/era-kiloz.fs1 api/internal/guilds/raid_bosses.go api/internal/guilds/raid_bosses_table.go sim/specs/specs.go web/src/lib/sim/specs.ts)
 UNDO="git restore --staged --worktree -- ${MOVED_PATHS[*]} && git clean -fd -- $NEW_DIR"
 FIX_THEN_REDO="fix what the reason names on main, then $REDO"
 
@@ -300,26 +299,14 @@ fi
 # 1. The active build.
 printf '{\n  "build": "%s"\n}\n' "$NEW" > "$ACTIVE_JSON"
 
-# 3. The guides: FS1 codes carried onto the new trees by talent name (the script
-#    exits non-zero and writes nothing when a tree changed shape in a way a person
-#    has to resolve, which stops the move before anything is committed), data
-#    links moved.
-step "re-encoding the guide builds onto $NEW's talent trees" \
-  "re-spend the builds named above against $NEW's trees (web/src/content/guides, codes stamped FS1:$NEW), then from main with those edits in the tree run: tools/activate-build.sh $NEW (it commits them with the move, gates, pushes, tags and dispatches); or land them on main and $REDO"
-run node web/scripts/reencode-guide-builds.mjs
-{ grep -rl "foreversixty.gg/data/$ACTIVE/" web/src/content/guides || true; } | while read -r f; do
-  sed -i.bak "s#foreversixty.gg/data/$ACTIVE/#foreversixty.gg/data/$NEW/#g" "$f" && rm -f "$f.bak"
-done
+# 3. The raid builds: FS1 codes carried onto the new trees by talent name (the script
+#    exits non-zero and writes nothing when a tree changed shape in a way a person has to
+#    resolve, which stops the move before anything is committed).
+step "carrying the raid builds onto $NEW's talent trees" \
+  "re-spend the builds named above against $NEW's trees (data/curated/raid-builds.json, codes stamped FS1:$NEW), then from main with those edits in the tree run: tools/activate-build.sh $NEW (it commits them with the move, gates, pushes, tags and dispatches); or land them on main and $REDO"
+run node tools/carry-raid-builds.mjs "$ACTIVE" "$NEW"
 
-# 3b. The planner vectors the iOS and Android apps replay, over the new trees (web's
-#     planner-rules-codegen test fails on a vector file stamped with another build).
-step "the apps' planner vectors (web/scripts/gen-planner-rules.mjs)" "$FIX_THEN_REDO"
-run node web/scripts/gen-planner-rules.mjs
-
-# 4. The addon's default builds, from the guides just moved, then the build's
-#    weights copy, addon-data.json and the addon's Data.lua.
-step "the addon's default builds (sim/cmd/addon-builds)" "$FIX_THEN_REDO"
-run go run ./sim/cmd/addon-builds -repo-root .
+# 4. The build's weights copy, addon-data.json and the addon's Data.lua.
 step "the weights copy, addon-data.json and Data.lua for $NEW" "$FIX_THEN_REDO"
 run in_dir data uv run python -m pipeline weights --build "$NEW"
 run in_dir data uv run python -m pipeline addon-data --build "$NEW"
@@ -406,10 +393,9 @@ chore(client): activate build $NEW
 
 The client watcher (client.yml) found $NEW on Blizzard's version service, newer than the
 active $ACTIVE, and data.yml's fetch landed its tables. This commit moves
-the site, the addon and the guides to it: active-build.json, the build's
-weights copy, every guide's FS1 code carried onto the new trees by talent
-name and its data links, the addon's default builds from those guides,
-addon-data.json and Data.lua, the addon TOCs' Interface ($OLD_IFACE ->
+the site, the addon and the raid builds to it: active-build.json, the
+build's weights copy, every raid build's FS1 code carried onto the new
+trees by talent name, addon-data.json and Data.lua, the addon TOCs' Interface ($OLD_IFACE ->
 $NEW_IFACE), the addon version ($OLD_VER -> $NEW_VER) and the API's import
 fixture stamp. Carried forward from $ACTIVE until the next ranking
 replaces them: ${carried[*]:-nothing}.
