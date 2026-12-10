@@ -19,14 +19,14 @@ var commandCopy = struct {
 	// HelpTitle heads /help; HelpLine is one command's line.
 	HelpTitle, HelpLine string
 }{
-	RaidUnlinked:      copygen.DiscordCommandRaidUnlinked,
-	RaidNone:          copygen.RaidsEmpty,
-	RaidFallback:      copygen.DiscordCommandRaidFallback,
+	RaidUnlinked:       copygen.DiscordCommandRaidUnlinked,
+	RaidNone:           copygen.RaidsEmpty,
+	RaidFallback:       copygen.DiscordCommandRaidFallback,
 	RaidAnswer:         copygen.DiscordCommandRaidAnswer,
 	RaidAnswerNameless: copygen.DiscordCommandRaidAnswerNameless,
 	RaidUnsigned:       copygen.DiscordCommandRaidUnsigned,
-	HelpTitle:         copygen.DiscordCommandHelpTitle,
-	HelpLine:          copygen.DiscordCommandHelpLine,
+	HelpTitle:          copygen.DiscordCommandHelpTitle,
+	HelpLine:           copygen.DiscordCommandHelpLine,
 }
 
 // kindWords are the site's words for a planned night by its zone kind (web raid-copy.ts,
@@ -35,14 +35,6 @@ var kindWords = map[string]string{
 	guilds.ZoneRaid:    copygen.DiscordKindWordsZoneRaid,
 	guilds.ZoneDungeon: copygen.DiscordKindWordsZoneDungeon,
 	guilds.ZoneEvent:   copygen.DiscordKindWordsZoneEvent,
-}
-
-// kindWord is kindWords' word for a zone kind, "raid" for a kind it does not name.
-func kindWord(zoneKind string) string {
-	if word, ok := kindWords[zoneKind]; ok {
-		return word
-	}
-	return kindWords[guilds.ZoneRaid]
 }
 
 // The option descriptions that more than one command shares.

@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/textfmt"
@@ -314,36 +315,36 @@ func signupRefusal(err error) (string, bool) {
 	return "", false
 }
 
-// outcome words what the sign-up now says. The post is not touched: the service's mark
-// brings it up to date through the coalesced edit.
+// outcome states the sign-up in the shared answer line (shared.raid.answered), as /raid, the
+// push confirmation and the web top bar do: "Onyxia's Lair, Sat 12 Dec: Going · Zulmara as DPS",
+// then the count for Going, or the other character moved to Bench. A press of the answer already
+// held repeats the line. The post is not touched: the service's mark brings it up to date through
+// the coalesced edit.
 func (s *Service) outcome(ctx context.Context, a signupAsk, res guilds.SignupResult) Reply {
-	raid := []string{"{Name}", memberText(res.Character.Name), "{Role}", roleWord(res.Character.Role),
-		"{Title}", memberText(res.Raid.Title), "{Date}", raidDay(res.Raid)}
-	change := changeSpecButtons(a.State, res.Raid.ZoneKind, a.RaidID, res.Character)
 	noRoles := res.Raid.ZoneKind == guilds.ZoneEvent
-	if res.Unchanged {
-		return a.reply(alreadySentence(a.State, raid, noRoles), change...)
-	}
-	moved := ""
-	if res.Moved != nil {
-		moved = fill(pressCopy.Moved, "{Other}", memberText(*res.Moved))
+	line := answeredLine(pressRaid(res.Raid.Title, raidDay(res.Raid)), a.State, memberText(res.Character.Name), res.Character.Role, noRoles)
+	change := changeSpecButtons(a.State, res.Raid.ZoneKind, a.RaidID, res.Character)
+	attending := a.State == guilds.SignupIn || a.State == guilds.SignupLate
+	switch {
+	case res.Unchanged:
+	case attending && res.Moved != nil:
+		line += "\n" + fill(pressCopy.Moved, "{Other}", memberText(*res.Moved))
+	case a.State == guilds.SignupIn:
+		line += lineJoin + countClause(res.Raid)
 	}
 	switch a.State {
-	case guilds.SignupIn:
-		lead := fill(roleless(pressCopy.InSaved, noRoles), raid...)
-		if moved != "" {
-			return a.reply(lead+moved, change...)
-		}
-		return a.reply(lead+countClause(res.Raid), change...)
 	case guilds.SignupLate:
-		text := fill(roleless(pressCopy.LateSaved, noRoles), append(raid, "{kind}", kindWord(res.Raid.ZoneKind))...) + moved
-		return a.reply(text, append(change, linkButton(pressCopy.NoteButton, s.noteURL(ctx, a.RaidID)))...)
-	case guilds.SignupBench:
-		return a.reply(fill(pressCopy.BenchSaved, raid...), change...)
-	case guilds.SignupMaybe:
-		return a.reply(fill(pressCopy.MaybeSaved, raid...), change...)
+		return a.reply(line, append(change, linkButton(pressCopy.NoteButton, s.noteURL(ctx, a.RaidID)))...)
+	case guilds.SignupOut:
+		return a.reply(line)
 	}
-	return a.reply(fill(pressCopy.OutSaved, raid...))
+	return a.reply(line, change...)
+}
+
+// pressRaid is the night a press answers, "Onyxia's Lair, Sat 12 Dec": the day lets a guild with
+// two raids of one title a week tell which the press landed on.
+func pressRaid(title, day string) string {
+	return fill(pressCopy.Raid, "{Title}", memberText(title), "{Date}", day)
 }
 
 // raidDay is the raid's day as the outcomes name it, "Thu 10 Dec", in the guild's raid zone
@@ -356,18 +357,19 @@ func raidDay(v guilds.RaidView) string {
 	return textfmt.RaidDay(v.StartsAt, textfmt.Location(zone))
 }
 
-// alreadySentence is a press of the state the character already has; raid is the outcome's
-// marker pairs.
-func alreadySentence(state string, raid []string, noRoles bool) string {
-	switch state {
-	case guilds.SignupBench:
-		return fill(pressCopy.AlreadyBench, raid...)
-	case guilds.SignupMaybe:
-		return fill(pressCopy.AlreadyMaybe, raid...)
-	case guilds.SignupOut:
-		return fill(pressCopy.AlreadyOut, raid...)
+// answeredLine is the shared raid-and-answer line a player's own answer is stated in on every
+// surface, "{raid}: {answer}", then the character and, for Going and Late at a night with roles,
+// its role: "Onyxia's Lair: Going · Zulmara as DPS". An empty name leaves the character out; an
+// answer this build does not know reads as the raw state.
+func answeredLine(raid, state, name, role string, noRoles bool) string {
+	template := commandCopy.RaidAnswerNameless
+	if name != "" {
+		template = commandCopy.RaidAnswer
 	}
-	return fill(roleless(pressCopy.Already, noRoles), append(raid, "{State}", stateWord(state))...)
+	attending := state == guilds.SignupIn || state == guilds.SignupLate
+	answered := fill(copygen.SharedRaidAnswered, "{raid}", raid, "{answer}", stateWord(state))
+	return fill(roleless(template, noRoles || !attending), "{answered}", answered, "{Name}", name,
+		"{Role}", roleWord(role))
 }
 
 // roleAs is the role clause of a sign-up sentence; roleless drops it for a guild event, which
@@ -381,7 +383,7 @@ func roleless(template string, noRoles bool) string {
 	return strings.Replace(template, roleAs, "", 1)
 }
 
-// countClause is " 23 of 40 signed up." (In plus Late), or " 23 signed up." for a raid of
+// countClause is "23 of 40 signed up" (Going plus Late), or "23 signed up" for a raid of
 // unknown size.
 func countClause(v guilds.RaidView) string {
 	signed := strconv.Itoa(v.Counts.In + v.Counts.Late)

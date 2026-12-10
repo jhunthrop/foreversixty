@@ -58,8 +58,8 @@ type guideStrings struct {
 	CardStale   string
 	CardFailure string
 
-	// The spec card, "Which spec tonight?" (spec 2026-10-28 §P.10). SpecKept starts with a space:
-	// it is appended to the outcome sentence (alone, the space is trimmed).
+	// The spec card, "Which spec tonight?" (spec 2026-10-28 §P.10). SpecKept stands on its own
+	// line under the outcome's answer line.
 	SpecTitle       string
 	SpecLead        string
 	SpecLeadChange  string

@@ -219,7 +219,7 @@ Discord strings live in a new copy struct `guideCopy` (`api/internal/discordbot/
 | `spec.lead` | `The pick signs **{Name}** up as {State} for {Title}, {Date}.` |
 | `spec.lead.change` | `The pick changes the spec **{Name}** brings to {Title}, {Date}.` |
 | `spec.placeholder` | `Choose a spec` (shared with `bis.placeholder.spec`) |
-| `spec.kept` | ` {Name} signs up as {Spec} from now on.` (amended 2026-11-05, guild round 3; appended to the outcome sentence; alone, without the leading space) |
+| `spec.kept` | `{Name} signs up as {Spec} from now on.` (amended 2026-11-05, guild round 3; on its own line under the outcome's answer line, amended 2026-12-09, dark ledger final gate) |
 | `spec.change` | `Change spec` |
 | `spec.option` | The option label is the spec's full catalogue name (`Beast Mastery`, `Retribution`); never a short word (§P.9.3) |
 | `spec.stale` | `This card is out of date. Press the button on the raid post again.` |
@@ -470,7 +470,7 @@ Part G's grammar (§G.4.1) applies.
 1. Re-check, in order: the raid's refusals (the bot spec's sentences, in place); the character key is one of the presser's verified characters (else `pressCopy.Failure` in place); the value is one of the class's specs (else `pressCopy.Failure`).
 2. Save `raid_spec`.
 3. Run `signUp` for the state in the id, with the new spec's role.
-4. Answer type 7: the §3.3.2 outcome sentence, then `spec.kept` (`Aurelith is In as Healer for Onyxia's Lair, Thu 10 Dec. 34 of 40 signed up. Aurelith signs up as Holy from now on.`). The outcome's row gains `Change spec` (Secondary) before any `Add a note` link.
+4. Answer type 7: the §3.3.2 outcome sentence, then `spec.kept` (`Onyxia's Lair, Thu 10 Dec: Going · Aurelith as Healer · 34 of 40 signed up`, then on the next line `Aurelith signs up as Holy from now on.`). The outcome's row gains `Change spec` (Secondary) before any `Add a note` link.
 5. The post's next edit draws the line with the new spec.
 
 ### P.10.5 Change spec

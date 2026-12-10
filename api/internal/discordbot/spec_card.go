@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
-	"strings"
 	"unicode/utf8"
 
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
@@ -242,7 +241,7 @@ func classSpec(c guilds.SignupCandidate, value string) (raidspec.Spec, bool) {
 }
 
 // specPicked is the ask's pick: the sign-up with the spec's role, then the spec saved (so a
-// refused sign-up saves nothing), answered by the outcome plus spec.kept, in place.
+// refused sign-up saves nothing), answered by the outcome over spec.kept, in place.
 func (s *Service) specPicked(ctx context.Context, in Interaction, p cardPress) (Reply, error) {
 	seat, refused, ok, err := s.specSeatOf(ctx, in, p)
 	if err != nil || !ok {
@@ -262,7 +261,7 @@ func (s *Service) specPicked(ctx context.Context, in Interaction, p cardPress) (
 		s.log.Error("discordbot", "op", "discord_spec", "outcome", "save_failed", "raid_id", seat.ask.RaidID, "err", err)
 		return rep, nil
 	}
-	rep.Message.Content += fill(guideCopy.SpecKept, "{Spec}", sp.Name, "{Name}", memberText(seat.char.Name))
+	rep.Message.Content += "\n" + fill(guideCopy.SpecKept, "{Spec}", sp.Name, "{Name}", memberText(seat.char.Name))
 	return rep, nil
 }
 
@@ -292,7 +291,7 @@ func (s *Service) specChangeOpened(ctx context.Context, in Interaction, p cardPr
 }
 
 // specChanged is a pick on the Change spec card: the spec saved and the row's role moved,
-// never its state. The answer is the row's Already sentence plus spec.kept, or spec.kept alone
+// never its state. The answer is the row's answer line over spec.kept, or spec.kept alone
 // with no row or an Out row.
 func (s *Service) specChanged(ctx context.Context, in Interaction, p cardPress) (Reply, error) {
 	seat, refused, ok, err := s.specSeatOf(ctx, in, p)
@@ -315,9 +314,10 @@ func (s *Service) specChanged(ctx context.Context, in Interaction, p cardPress) 
 	}
 	kept := fill(guideCopy.SpecKept, "{Spec}", sp.Name, "{Name}", memberText(seat.char.Name))
 	if res.State == "" || res.State == guilds.SignupOut {
-		return seat.ask.reply(strings.TrimPrefix(kept, " ")), nil
+		return seat.ask.reply(kept), nil
 	}
-	pairs := append(s.raidPairs(seat.in), "{Role}", roleWord(sp.Role))
-	return seat.ask.reply(alreadySentence(res.State, pairs, false)+kept,
+	day := textfmt.RaidDay(seat.in.raid.StartsAt, textfmt.Location(seat.in.zone))
+	line := answeredLine(pressRaid(seat.in.raid.Title, day), res.State, memberText(seat.char.Name), sp.Role, false)
+	return seat.ask.reply(line+"\n"+kept,
 		changeSpecButtons(res.State, guilds.ZoneRaid, seat.ask.RaidID, res.Character)...), nil
 }

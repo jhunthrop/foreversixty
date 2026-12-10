@@ -21,7 +21,7 @@ func TestSpecCopyMatchesTheSpec(t *testing.T) {
 			t.Errorf("%s = %q, spec %q", key, want, got)
 		}
 	}
-	if got := guideString(t, "`spec.kept`", 0); strings.TrimSpace(got) != strings.TrimSpace(g.SpecKept) || !strings.HasPrefix(g.SpecKept, " ") {
+	if got := guideString(t, "`spec.kept`", 0); got != g.SpecKept {
 		t.Errorf("spec.kept = %q, spec %q", g.SpecKept, got)
 	}
 	if g.SpecPlaceholder != g.BisPlaceholderSpec {
@@ -119,7 +119,7 @@ func TestOutNeverAsksAndAKnownSpecSignsUpAtOnce(t *testing.T) {
 	}
 	w.exec(t, `update guild_characters set raid_spec = 'paladin-protection' where character_key = $1`, keyZulmara)
 	rep := w.press(t, "in")
-	if !strings.HasPrefix(rep.Message.Content, "Zulmara is going as Tank") {
+	if !strings.Contains(rep.Message.Content, ": Going · Zulmara as Tank") {
 		t.Fatalf("in = %q", rep.Message.Content)
 	}
 }
@@ -139,7 +139,7 @@ func TestTheSpecPickSavesAndSignsUpWithItsRole(t *testing.T) {
 	w := newPressWorld(t)
 	paladin(t, w)
 	rep := w.mustSpecPress(t, specPickID(w, "in", keyZulmara), "paladin-holy")
-	want := "Zulmara is going as Healer for Onyxia's Lair, " + w.day() + ". 1 of 40 signed up. Zulmara signs up as Holy from now on."
+	want := "Onyxia's Lair, " + w.day() + ": Going · Zulmara as Healer · 1 of 40 signed up\nZulmara signs up as Holy from now on."
 	wantReply(t, rep, want, true, changeSpecButton(w, keyZulmara))
 	if w.raidSpecOf(t, keyZulmara) != "paladin-holy" {
 		t.Fatal("raid_spec not saved")
@@ -201,7 +201,7 @@ func TestChangeSpecNeverChangesTheState(t *testing.T) {
 	}
 	setID := sel.CustomID
 	rep := w.mustSpecPress(t, setID, "paladin-retribution")
-	want := "Zulmara is already on the Bench for Onyxia's Lair, " + w.day() + ". Zulmara signs up as Retribution from now on."
+	want := "Onyxia's Lair, " + w.day() + ": Bench · Zulmara\nZulmara signs up as Retribution from now on."
 	wantReply(t, rep, want, true, changeSpecButton(w, keyZulmara))
 	if state, role, spec := w.signupRow(t, keyZulmara); state != "bench" || role != "dps" || spec != "Retribution" {
 		t.Fatalf("row %s %s %s", state, role, spec)
@@ -263,7 +263,7 @@ func TestAFailedSpecSaveStillAnswersTheSignUp(t *testing.T) {
 	paladin(t, w)
 	w.port.saveSpecErr = errors.New("boom")
 	rep := w.mustSpecPress(t, specPickID(w, "in", keyZulmara), "paladin-holy")
-	want := "Zulmara is going as Healer for Onyxia's Lair, " + w.day() + ". 1 of 40 signed up."
+	want := "Onyxia's Lair, " + w.day() + ": Going · Zulmara as Healer · 1 of 40 signed up"
 	wantReply(t, rep, want, true, changeSpecButton(w, keyZulmara))
 	if w.signups(t) != 1 || w.raidSpecOf(t, keyZulmara) != "" || !strings.Contains(w.log.String(), "save_failed") {
 		t.Fatalf("signups %d spec %q log %s", w.signups(t), w.raidSpecOf(t, keyZulmara), w.log.String())

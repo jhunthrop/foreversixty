@@ -261,7 +261,7 @@ const DiscordGuideSpecLead = "The pick signs **{Name}** up as {State} for {Title
 const DiscordGuideSpecLeadChange = "The pick changes the spec **{Name}** brings to {Title}, {Date}."
 
 // DiscordGuideSpecKept is discord.guide.specKept: {Name} signs up as {Spec} from now on.
-const DiscordGuideSpecKept = " {Name} signs up as {Spec} from now on."
+const DiscordGuideSpecKept = "{Name} signs up as {Spec} from now on."
 
 // DiscordGuideSpecStale is discord.guide.specStale: This card is out of date. Press the button on the raid post again.
 const DiscordGuideSpecStale = "This card is out of date. Press the button on the raid post again."
@@ -623,44 +623,20 @@ const DiscordPressOptionMain = " · your main"
 // DiscordPressShowing is discord.press.showing: Showing 25 of {n}. Sign up the others on the raid page.
 const DiscordPressShowing = "Showing 25 of {n}. Sign up the others on the raid page."
 
-// DiscordPressInSaved is discord.press.inSaved: {Name} is going as {Role} for {Title}, {Date}.
-const DiscordPressInSaved = "{Name} is going as {Role} for {Title}, {Date}."
+// DiscordPressRaid is discord.press.raid: {Title}, {Date}
+const DiscordPressRaid = "{Title}, {Date}"
 
-// DiscordPressCount is discord.press.count: {signed} of {size} signed up.
-const DiscordPressCount = " {signed} of {size} signed up."
+// DiscordPressCount is discord.press.count: {signed} of {size} signed up
+const DiscordPressCount = "{signed} of {size} signed up"
 
-// DiscordPressCountOpen is discord.press.countOpen: {n} signed up.
-const DiscordPressCountOpen = " {n} signed up."
-
-// DiscordPressLateSaved is discord.press.lateSaved: {Name} is Late as {Role} for {Title}, {Date}. Add a note for the officers on the {kind} page.
-const DiscordPressLateSaved = "{Name} is Late as {Role} for {Title}, {Date}. Add a note for the officers on the {kind} page."
+// DiscordPressCountOpen is discord.press.countOpen: {n} signed up
+const DiscordPressCountOpen = "{n} signed up"
 
 // DiscordPressNoteButton is discord.press.noteButton: Add a note
 const DiscordPressNoteButton = "Add a note"
 
-// DiscordPressBenchSaved is discord.press.benchSaved: {Name} is on the Bench for {Title}, {Date}.
-const DiscordPressBenchSaved = "{Name} is on the Bench for {Title}, {Date}."
-
-// DiscordPressMaybeSaved is discord.press.maybeSaved: {Name} is a Maybe for {Title}, {Date}.
-const DiscordPressMaybeSaved = "{Name} is a Maybe for {Title}, {Date}."
-
-// DiscordPressOutSaved is discord.press.outSaved: {Name} can't make {Title}, {Date}.
-const DiscordPressOutSaved = "{Name} can't make {Title}, {Date}."
-
 // DiscordPressMoved is discord.press.moved: Your other character {Other} moved to Bench.
-const DiscordPressMoved = " Your other character {Other} moved to Bench."
-
-// DiscordPressAlready is discord.press.already: {Name} is already {State} as {Role} for {Title}, {Date}.
-const DiscordPressAlready = "{Name} is already {State} as {Role} for {Title}, {Date}."
-
-// DiscordPressAlreadyBench is discord.press.alreadyBench: {Name} is already on the Bench for {Title}, {Date}.
-const DiscordPressAlreadyBench = "{Name} is already on the Bench for {Title}, {Date}."
-
-// DiscordPressAlreadyMaybe is discord.press.alreadyMaybe: {Name} is already a Maybe for {Title}, {Date}.
-const DiscordPressAlreadyMaybe = "{Name} is already a Maybe for {Title}, {Date}."
-
-// DiscordPressAlreadyOut is discord.press.alreadyOut: {Name} is already down as Can't for {Title}, {Date}.
-const DiscordPressAlreadyOut = "{Name} is already down as Can't for {Title}, {Date}."
+const DiscordPressMoved = "Your other character {Other} moved to Bench."
 
 // DiscordSourceQuestLevel is discord.source.questLevel: requires level {min_level}
 const DiscordSourceQuestLevel = "requires level {min_level}"

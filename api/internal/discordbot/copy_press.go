@@ -16,12 +16,10 @@ var pressCopy = struct {
 	RateLimited, Failure     string
 	// The character select.
 	SelectPrompt, SelectPlaceholder, OptionDescription, OptionMain, Showing string
-	// Outcomes. InSaved plus Count is the spec's In sentence; CountOpen is the count of a raid
-	// whose size is unknown. {Date} is the raid's day, "Thu 10 Dec", in the guild's raid zone,
-	// so a guild with two raids of one title a week can tell which the press landed on.
-	InSaved, Count, CountOpen, LateSaved, NoteButton, BenchSaved, MaybeSaved, OutSaved, Moved string
-	// Already is for In and Late; AlreadyBench, AlreadyMaybe and AlreadyOut have no role.
-	Already, AlreadyBench, AlreadyMaybe, AlreadyOut string
+	// Outcomes: the shared answer line (answeredLine) names the night as Raid, "{Title}, {Date}",
+	// where {Date} is the raid's day, "Thu 10 Dec", in the guild's raid zone. Count follows a
+	// Going; CountOpen is the count of a raid whose size is unknown.
+	Raid, Count, CountOpen, NoteButton, Moved string
 	// NoRaid answers /signup with nothing planned.
 	NoRaid string
 }{
@@ -41,19 +39,11 @@ var pressCopy = struct {
 	OptionDescription: copygen.DiscordPressOptionDescription,
 	OptionMain:        copygen.DiscordPressOptionMain,
 	Showing:           copygen.DiscordPressShowing,
-	InSaved:           copygen.DiscordPressInSaved,
+	Raid:              copygen.DiscordPressRaid,
 	Count:             copygen.DiscordPressCount,
 	CountOpen:         copygen.DiscordPressCountOpen,
-	LateSaved:         copygen.DiscordPressLateSaved,
 	NoteButton:        copygen.DiscordPressNoteButton,
-	BenchSaved:        copygen.DiscordPressBenchSaved,
-	MaybeSaved:        copygen.DiscordPressMaybeSaved,
-	OutSaved:          copygen.DiscordPressOutSaved,
 	Moved:             copygen.DiscordPressMoved,
-	Already:           copygen.DiscordPressAlready,
-	AlreadyBench:      copygen.DiscordPressAlreadyBench,
-	AlreadyMaybe:      copygen.DiscordPressAlreadyMaybe,
-	AlreadyOut:        copygen.DiscordPressAlreadyOut,
 	NoRaid:            copygen.RaidsEmpty,
 }
 

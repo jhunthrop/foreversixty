@@ -37,7 +37,7 @@ func TestSignupCommand(t *testing.T) {
 		w.addRaid(t, w.gid, time.Now().Add(96*time.Hour))
 		w.addRaid(t, w.gid, time.Now().Add(-5*time.Hour))
 		rep := w.signupCmd(t, opt(optStatus, "in"))
-		if !strings.HasPrefix(rep.Message.Content, "Zulmara is going as DPS for Onyxia's Lair, "+w.day()+".") || !rep.Message.Ephemeral {
+		if !strings.HasPrefix(rep.Message.Content, "Onyxia's Lair, "+w.day()+": Going · Zulmara as DPS · ") || !rep.Message.Ephemeral {
 			t.Fatalf("reply = %+v", rep)
 		}
 		if got := w.signedRaid(t, keyZulmara); got != w.raidID {
@@ -56,8 +56,8 @@ func TestSignupCommand(t *testing.T) {
 	})
 	t.Run("Late names the night's own page", func(t *testing.T) {
 		for _, c := range []struct{ zone, title, want string }{
-			{"raid:onyxias-lair", "Onyxia's Lair", "Zulmara is Late as DPS for Onyxia's Lair, {d}. Add a note for the officers on the raid page."},
-			{"dungeon:ragefire-chasm", "Ragefire Chasm", "Zulmara is Late as DPS for Ragefire Chasm, {d}. Add a note for the officers on the run page."},
+			{"raid:onyxias-lair", "Onyxia's Lair", "Onyxia's Lair, {d}: Late · Zulmara as DPS"},
+			{"dungeon:ragefire-chasm", "Ragefire Chasm", "Ragefire Chasm, {d}: Late · Zulmara as DPS"},
 			{"event:guild", "Guild meeting", "Zulmara is Late for Guild meeting, {d}. Add a note for the officers on the event page."},
 		} {
 			w := newPressWorld(t)
@@ -97,9 +97,9 @@ func TestSignupCommand(t *testing.T) {
 		w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true)
 		w.addChar(t, w.gid, w.uid, keyDusk, "Duskstrider", true)
 		rep := w.signupCmd(t, opt(optStatus, "bench"), opt(optRaid, fmt.Sprint(w.raidID)), opt(optCharacter, keyDusk))
-		wantReply(t, rep, "Duskstrider is on the Bench for Onyxia's Lair, "+w.day()+".", false, changeSpecButton(w, keyDusk))
+		wantReply(t, rep, "Onyxia's Lair, "+w.day()+": Bench · Duskstrider", false, changeSpecButton(w, keyDusk))
 		rep = w.signupCmd(t, opt(optStatus, "out"), opt(optCharacter, "zulmara"))
-		wantReply(t, rep, "Zulmara can't make Onyxia's Lair, "+w.day()+".", false)
+		wantReply(t, rep, "Onyxia's Lair, "+w.day()+": Can't · Zulmara", false)
 	})
 	t.Run("a character not the account's is refused", func(t *testing.T) {
 		w := newPressWorld(t)

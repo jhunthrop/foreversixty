@@ -43,7 +43,7 @@ func TestALoggedSpecIsNotAskedAgain(t *testing.T) {
 		t.Fatal(err)
 	}
 	rep := w.press(t, "in")
-	if len(rep.Message.Embeds) != 0 || !strings.HasPrefix(rep.Message.Content, "Zulmara is going as Healer") {
+	if len(rep.Message.Embeds) != 0 || !strings.Contains(rep.Message.Content, ": Going · Zulmara as Healer") {
 		t.Fatalf("press = %+v", rep.Message)
 	}
 }
@@ -57,7 +57,7 @@ func TestOutTakesTheOneSignedUpCharacter(t *testing.T) {
 		t.Fatalf("in = %+v", rep.Message)
 	}
 	rep := w.press(t, "out")
-	if !strings.HasPrefix(rep.Message.Content, "Zulmara can't make") {
+	if !strings.Contains(rep.Message.Content, ": Can't · Zulmara") {
 		t.Fatalf("out = %+v, want Zulmara out with no select", rep.Message)
 	}
 	// With neither signed up, Out still asks which.

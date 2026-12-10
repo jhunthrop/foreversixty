@@ -79,7 +79,7 @@ func TestSignupByPick(t *testing.T) {
 	wantReply(t, taken, fill(pickCopy.Taken, "{Name}", "Vela Thornbrook"), false)
 	// The picked character is the account's now: a press on the post signs it up with no pick.
 	out := w.pressAs(t, "d-new", w.raidID, "out")
-	if !strings.Contains(out.Message.Content, "Vela Thornbrook can't make") {
+	if !strings.Contains(out.Message.Content, ": Can't · Vela Thornbrook") {
 		t.Fatalf("press = %q", out.Message.Content)
 	}
 }

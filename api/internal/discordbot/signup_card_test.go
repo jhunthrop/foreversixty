@@ -122,7 +122,7 @@ func TestSignupCardPressSignsUp(t *testing.T) {
 	w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true)
 	card := w.bareSignup(t)
 	rep := w.signupCardPress(t, buttonsOf(card.Message)[0].CustomID)
-	if !rep.Update || !strings.HasPrefix(rep.Message.Content, "Zulmara is going as DPS for Onyxia's Lair, "+w.day()+".") {
+	if !rep.Update || !strings.HasPrefix(rep.Message.Content, "Onyxia's Lair, "+w.day()+": Going · Zulmara as DPS · ") {
 		t.Fatalf("reply = %+v", rep)
 	}
 	if w.signups(t) != 1 || w.signedRaid(t, keyZulmara) != w.raidID {

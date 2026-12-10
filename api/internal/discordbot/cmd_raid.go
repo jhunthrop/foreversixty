@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 )
@@ -76,21 +75,16 @@ func ownStateSentence(own *guilds.NextRaidOwn, cands []guilds.SignupCandidate, r
 	if own == nil {
 		return commandCopy.RaidUnsigned
 	}
-	answer, ok := answerWord(own.State)
-	if !ok {
+	if _, ok := answerWord(own.State); !ok {
 		return commandCopy.RaidUnsigned
 	}
-	template := commandCopy.RaidAnswerNameless
 	name := ""
 	for _, c := range cands {
 		if c.CharacterKey == own.CharacterKey {
-			template, name = commandCopy.RaidAnswer, memberText(c.Name)
+			name = memberText(c.Name)
 		}
 	}
-	attending := own.State == guilds.SignupIn || own.State == guilds.SignupLate
-	answered := fill(copygen.SharedRaidAnswered, "{raid}", raid, "{answer}", answer)
-	return fill(roleless(template, noRoles || !attending), "{answered}", answered, "{Name}", name,
-		"{Role}", roleWord(own.Role))
+	return answeredLine(raid, own.State, name, own.Role, noRoles)
 }
 
 // postStateOf is the state the raid's post shows now.

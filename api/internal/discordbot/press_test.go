@@ -298,33 +298,28 @@ func TestPressCopyMatchesTheSpec(t *testing.T) {
 	outcome := func(i int) string { return spec(t, "Press: outcomes", i, nil) }
 	pick := func(i int) string { return spec(t, "Press: select", i, nil) }
 	checks := map[string][2]string{
-		"NotLinked":    {pressCopy.NotLinked, spec(t, "Press: not linked", 0, nil)},
-		"Link":         {linkCopy.LinkButton, spec(t, "Press: not linked", 1, nil)},
-		"Locked":       {pressCopy.Locked, refusal(0)},
-		"Cancelled":    {pressCopy.Cancelled, refusal(1)},
-		"Ended":        {pressCopy.Ended, refusal(2)},
-		"NotMember":    {pressCopy.NotMember, refusal(3)},
-		"Setup":        {pressCopy.SetupButton, refusal(4)},
-		"WaitingOne":   {pressCopy.WaitingOne, refusal(5)},
-		"WaitingMany":  {pressCopy.WaitingMany, refusal(6)},
-		"RateLimited":  {pressCopy.RateLimited, refusal(7)},
-		"Failure":      {pressCopy.Failure, refusal(8)},
-		"Prompt":       {pressCopy.SelectPrompt, pick(0)},
-		"Placeholder":  {pressCopy.SelectPlaceholder, pick(1)},
-		"Option":       {pressCopy.OptionDescription, pick(2)},
-		"Main":         {pressCopy.OptionMain, pick(3)},
-		"Showing":      {pressCopy.Showing, pick(4)},
-		"In":           {pressCopy.InSaved + pressCopy.Count, outcome(0)},
-		"Late":         {pressCopy.LateSaved, outcome(1)},
-		"Note":         {pressCopy.NoteButton, outcome(2)},
-		"Bench":        {pressCopy.BenchSaved, outcome(3)},
-		"Out":          {pressCopy.OutSaved, outcome(4)},
-		"Moved":        {pressCopy.Moved, outcome(5)},
-		"Already":      {pressCopy.Already, outcome(6)},
-		"AlreadyBench": {pressCopy.AlreadyBench, "{Name} " + outcome(7) + " for {Title}, {Date}."},
-		"AlreadyOut":   {pressCopy.AlreadyOut, "{Name} " + outcome(8) + " for {Title}, {Date}."},
-		"NoRaid":       {pressCopy.NoRaid, specString(t, pressHeading, "`/raid`", 5, nil)},
-		"CountOpen":    {pressCopy.CountOpen, " " + specString(t, pressHeading, "Post fields", 12, nil) + "."},
+		"NotLinked":   {pressCopy.NotLinked, spec(t, "Press: not linked", 0, nil)},
+		"Link":        {linkCopy.LinkButton, spec(t, "Press: not linked", 1, nil)},
+		"Locked":      {pressCopy.Locked, refusal(0)},
+		"Cancelled":   {pressCopy.Cancelled, refusal(1)},
+		"Ended":       {pressCopy.Ended, refusal(2)},
+		"NotMember":   {pressCopy.NotMember, refusal(3)},
+		"Setup":       {pressCopy.SetupButton, refusal(4)},
+		"WaitingOne":  {pressCopy.WaitingOne, refusal(5)},
+		"WaitingMany": {pressCopy.WaitingMany, refusal(6)},
+		"RateLimited": {pressCopy.RateLimited, refusal(7)},
+		"Failure":     {pressCopy.Failure, refusal(8)},
+		"Prompt":      {pressCopy.SelectPrompt, pick(0)},
+		"Placeholder": {pressCopy.SelectPlaceholder, pick(1)},
+		"Option":      {pressCopy.OptionDescription, pick(2)},
+		"Main":        {pressCopy.OptionMain, pick(3)},
+		"Showing":     {pressCopy.Showing, pick(4)},
+		"Count":       {lineJoin + pressCopy.Count, outcome(0)[strings.Index(outcome(0), lineJoin+"{signed}"):]},
+		"Note":        {pressCopy.NoteButton, outcome(2)},
+		"Moved":       {pressCopy.Moved, outcome(5)},
+		"Raid":        {pressCopy.Raid, outcome(6)},
+		"NoRaid":      {pressCopy.NoRaid, specString(t, pressHeading, "`/raid`", 5, nil)},
+		"CountOpen":   {pressCopy.CountOpen, " " + specString(t, pressHeading, "Post fields", 12, nil) + "."},
 	}
 	for name, c := range checks {
 		if c[0] != c[1] {
@@ -336,8 +331,13 @@ func TestPressCopyMatchesTheSpec(t *testing.T) {
 func TestPressFlowSentences(t *testing.T) {
 	title := "Onyxia's Lair"
 	zulmara := func(t *testing.T, w *pressWorld) { w.addChar(t, w.gid, w.uid, keyZulmara, "Zulmara", true) }
+	raid := func(w *pressWorld) string { return title + ", " + w.day() }
 	inSentence := func(w *pressWorld, signed string) string {
-		return spec(t, "Press: outcomes", 0, map[string]string{"Name": "Zulmara", "Role": "DPS", "Title": title, "Date": w.day(), "signed": signed, "size": "40"})
+		return spec(t, "Press: outcomes", 0, map[string]string{"Raid": raid(w), "Name": "Zulmara", "Role": "DPS", "signed": signed, "size": "40"})
+	}
+	// inLine is the Going line without its count, as a move or a repeated press reads it.
+	inLine := func(w *pressWorld) string {
+		return strings.TrimSuffix(inSentence(w, "1"), lineJoin+"1 of 40 signed up")
 	}
 	cases := []struct {
 		name    string
@@ -387,7 +387,7 @@ func TestPressFlowSentences(t *testing.T) {
 		{name: "late", setup: zulmara,
 			act: func(t *testing.T, w *pressWorld) Reply { return w.press(t, "late") },
 			want: func(w *pressWorld) string {
-				return spec(t, "Press: outcomes", 1, map[string]string{"Name": "Zulmara", "Role": "DPS", "Title": title, "Date": w.day(), "kind": "raid"})
+				return spec(t, "Press: outcomes", 1, map[string]string{"Raid": raid(w), "Name": "Zulmara", "Role": "DPS"})
 			},
 			buttons: func(w *pressWorld) []wantButton {
 				return []wantButton{changeSpecButton(w, keyZulmara), {label: pressCopy.NoteButton, url: w.raidURL() + "#signup"}}
@@ -395,32 +395,31 @@ func TestPressFlowSentences(t *testing.T) {
 		{name: "bench", setup: zulmara,
 			act: func(t *testing.T, w *pressWorld) Reply { return w.press(t, "bench") },
 			want: func(w *pressWorld) string {
-				return spec(t, "Press: outcomes", 3, map[string]string{"Name": "Zulmara", "Title": title, "Date": w.day()})
+				return spec(t, "Press: outcomes", 3, map[string]string{"Raid": raid(w), "Name": "Zulmara"})
 			},
 			buttons: func(w *pressWorld) []wantButton { return []wantButton{changeSpecButton(w, keyZulmara)} }},
 		{name: "out", setup: zulmara,
 			act: func(t *testing.T, w *pressWorld) Reply { return w.press(t, "out") },
 			want: func(w *pressWorld) string {
-				return spec(t, "Press: outcomes", 4, map[string]string{"Name": "Zulmara", "Title": title, "Date": w.day()})
+				return spec(t, "Press: outcomes", 4, map[string]string{"Raid": raid(w), "Name": "Zulmara"})
 			}},
 		{name: "R3 move", update: true, setup: func(t *testing.T, w *pressWorld) {
 			zulmara(t, w)
 			w.addChar(t, w.gid, w.uid, keyDusk, "Duskstrider", true)
-			if rep := w.pick(t, "in", keyDusk); !strings.Contains(rep.Message.Content, "Duskstrider is going") {
+			if rep := w.pick(t, "in", keyDusk); !strings.Contains(rep.Message.Content, "Going · Duskstrider") {
 				t.Fatalf("first pick = %q", rep.Message.Content)
 			}
 		},
 			act: func(t *testing.T, w *pressWorld) Reply { return w.pick(t, "in", keyZulmara) },
 			want: func(w *pressWorld) string {
-				return strings.TrimSuffix(inSentence(w, "1"), " 1 of 40 signed up.") +
-					spec(t, "Press: outcomes", 5, map[string]string{"Other": "Duskstrider"})
+				return inLine(w) + "\n" + spec(t, "Press: outcomes", 5, map[string]string{"Other": "Duskstrider"})
 			},
 			buttons: func(w *pressWorld) []wantButton { return []wantButton{changeSpecButton(w, keyZulmara)} }},
 		{name: "already", setup: func(t *testing.T, w *pressWorld) {
 			zulmara(t, w)
 			w.press(t, "in")
 		}, want: func(w *pressWorld) string {
-			return spec(t, "Press: outcomes", 6, map[string]string{"Name": "Zulmara", "State": "Going", "Role": "DPS", "Title": title, "Date": w.day()})
+			return inLine(w)
 		}, buttons: func(w *pressWorld) []wantButton { return []wantButton{changeSpecButton(w, keyZulmara)} }},
 		{name: "rate limited", setup: func(t *testing.T, w *pressWorld) {
 			zulmara(t, w)
@@ -552,7 +551,7 @@ func TestAPressReadsCandidatesFresh(t *testing.T) {
 	w.suggest(t, pressDiscord, optCharacter, "") // caches the pending character
 	w.exec(t, `update guild_characters set verified_at = now() where character_key = $1`, keyZulmara)
 	w.recompute(t, w.gid, w.uid)
-	if rep := w.press(t, "in"); !strings.HasPrefix(rep.Message.Content, "Zulmara is going as DPS") {
+	if rep := w.press(t, "in"); !strings.HasPrefix(rep.Message.Content, "Onyxia's Lair, "+w.day()+": Going · Zulmara as DPS") {
 		t.Fatalf("press after approval = %q", rep.Message.Content)
 	}
 }
@@ -649,7 +648,7 @@ func TestPickReplacesTheEphemeral(t *testing.T) {
 		t.Fatalf("signups = %d after another account's character", n)
 	}
 	rep := w.pick(t, "late", keyZulmara)
-	if !rep.Update || !strings.HasPrefix(rep.Message.Content, "Zulmara is Late as DPS") || w.signups(t) != 1 {
+	if !rep.Update || !strings.HasPrefix(rep.Message.Content, "Onyxia's Lair, "+w.day()+": Late · Zulmara as DPS") || w.signups(t) != 1 {
 		t.Fatalf("pick = %+v, signups %d", rep, w.signups(t))
 	}
 
