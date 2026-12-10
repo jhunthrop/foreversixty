@@ -46,7 +46,7 @@ import {
   type TankHeadline,
 } from './tank-view';
 
-/** The two ranker-own `swap_note` templates (`sim/cmd/leveling-bis/report.go`'s own
+/** The two ranker-own `swap_note` templates (`sim/cmd/raid-bis/report.go`'s own
  *  `fmt.Sprintf` calls): "confirmed by the sim against X (id N): kept the pick, A vs B set
  *  DPS" and "beat the scored pick X (id N) in the sim: A vs B set DPS" -- in both, `A` is
  *  this row's own pick's measured DPS and `B` the named alternative's (verified directly

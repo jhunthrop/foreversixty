@@ -1,5 +1,5 @@
 # .github/workflows/bis.yml
-# Nightly: rank leveling BiS for every written spec (sim/cmd/leveling-bis,
+# Nightly: rank leveling BiS for every written spec (sim/cmd/raid-bis,
 # docs/superpowers/specs/2026-09-28-leveling-bis-design.md - "built once
 # per spec and band, never per character") and commit the result to main,
 # the same commit/push-with-skip-when-unchanged pattern data.yml's own
@@ -423,7 +423,7 @@ jobs:
     runs-on: ubuntu-latest
     # The priests, the longest leg, run about 80 minutes on a fast host and 120 on a slow
     # one, plus checkout, embeds and the landing's render. A hung spec is killed by
-    # leveling-bis's own 80-minute per-spec cap, or its step's 100.
+    # raid-bis's own 80-minute per-spec cap, or its step's 100.
     timeout-minutes: 200
     permissions:
       contents: write
@@ -570,7 +570,7 @@ jobs:
       - name: sanity-check tonight's picks
         continue-on-error: true
         working-directory: sim
-        run: FOREVER_BIS_SANITY=1 go test ./cmd/leveling-bis -run 'TestPublishedBISFilesPassSanityChecks|TestKnownGoodItemsAreSeenAndRanked|TestNoBannedItemIsAPublishedBand60Pick|TestTheBand60PicksComeOnlyFromContentOpenAtLaunch' -count=1
+        run: FOREVER_BIS_SANITY=1 go test ./cmd/raid-bis -run 'TestPublishedBISFilesPassSanityChecks|TestKnownGoodItemsAreSeenAndRanked|TestNoBannedItemIsAPublishedBand60Pick|TestTheBand60PicksComeOnlyFromContentOpenAtLaunch' -count=1
       - name: did any leg land
         id: landed
         env: { HEAD_SHA: '${{ needs.prepare.outputs.head }}' }

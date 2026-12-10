@@ -19,7 +19,7 @@ package main
 // in that package's item_sets_pve.go/item_sets_pvp.go (rogue:
 // items_sets_pve.go/items_sets_pvp.go) was matched by name against
 // assets/database/db.json's own items[].setName/setId (the wowhead-
-// scraped fact table sim/cmd/leveling-bis's own candidate data does
+// scraped fact table sim/cmd/raid-bis's own candidate data does
 // NOT carry - see band.go's crossClassSetItem doc for why that data
 // gap is what makes this table necessary rather than reading the
 // field straight off a candidate). No two classes claimed the same set

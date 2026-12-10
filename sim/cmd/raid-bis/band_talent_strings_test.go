@@ -9,7 +9,7 @@ import (
 )
 
 // integrationRepoRoot is the real site repository root, from this
-// package's own directory (sim/cmd/leveling-bis) - the same depth
+// package's own directory (sim/cmd/raid-bis) - the same depth
 // sim/cmd/talent-search's own repoRoot resolves from. The fixture-
 // based tests elsewhere in this package (testdata/reporoot,
 // identityTalentLayout) deliberately avoid the real repo; these two

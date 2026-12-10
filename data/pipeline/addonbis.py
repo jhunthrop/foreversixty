@@ -3,19 +3,19 @@
 Lane bis-hover-addon's own brief (docs/superpowers/specs/2026-09-28-
 rotation-accuracy-program-design.md's sibling wave): "make a hover when
 someone hovers over an item slot to show them what the best in slot items
-are for their band." sim/cmd/leveling-bis writes one
+are for their band." sim/cmd/raid-bis writes one
 data/builds/<build>/bis/<spec>.json per spec, nightly
 (.github/workflows/bis.yml); this module turns that flat per-(band,
 faction) report into the {spec -> band -> faction -> slot} shape
 pipeline.addondata hands the addon, the same way pipeline.addonrotation
 turns a curated APL into the rotation card's table. The bare character's
-bands are `bis`; the bands leveling-bis also ranked under its raid preset
+bands are `bis`; the bands raid-bis also ranked under its raid preset
 are `bisRaid` beside them, with the preset's conditions and each band's
 hit cap (the Gear tab's Conditions row and hit line).
 
 Four decisions are load-bearing:
 
-* IDS ONLY in the pick. leveling-bis's JSON carries the item's name and a
+* IDS ONLY in the pick. raid-bis's JSON carries the item's name and a
   prose swap_note; neither goes into the packed pick string. Task L1.4
   added the name back, once per distinct id, in a side table
   (`bisNames`, with `bisDps` for a weapon's own dps -- build_bis_items),
@@ -29,9 +29,9 @@ Four decisions are load-bearing:
   `client_unconfirmed` is never a pick or an alternative: the client's own
   tables do not name it in classic-db's shape (pipeline.client_evidence), so
   its id may not resolve and the slot falls silent. Since task L1.6
-  leveling-bis drops such items before it ranks, so a regenerated build
+  raid-bis drops such items before it ranks, so a regenerated build
   has nothing to skip; this stays as a safety net. The next confirmed
-  candidate in leveling-bis's own order that the band's pair and
+  candidate in raid-bis's own order that the band's pair and
   two-hand rules allow takes its place, keeping its drop chance; "new at
   <band>" is recomputed from the final picks; the skips are counted per
   build (build_bis_with_skips, unconfirmed_skips_line), and the audit line
@@ -42,7 +42,7 @@ Four decisions are load-bearing:
   raising, unlike pipeline.addonrotation.build_rotations, which refuses a
   curated/apl file it expects to already exist -- the two directories are
   at different points in their rollout and get different rules.
-* A slot entry with no `item_id` (leveling-bis found no eligible item for
+* A slot entry with no `item_id` (raid-bis found no eligible item for
   it at that band -- an off-hand band before the spec's weapon choice
   needs one, say) names no pick and is left out, the same way
   pipeline.addonrotation leaves an unlearned line out of its band rather
@@ -67,7 +67,7 @@ from pipeline.models import (
     AddonHitToCap,
 )
 
-#: The `preset` tag of a band entry measured on the bare character (sim/cmd/leveling-bis/preset.go).
+#: The `preset` tag of a band entry measured on the bare character (sim/cmd/raid-bis/preset.go).
 BARE_PRESET = "bare"
 #: The `preset` tag of a band entry ranked under the raid conditions (`presets.raid`): the Gear
 #: tab's Raid-ready list.
@@ -76,7 +76,7 @@ RAID_PRESET = "raid"
 #: Joins a raid preset group's names for the Conditions hover (AddonBisConditions).
 CONDITIONS_SEPARATOR = ", "
 
-#: The hit caps against a target three levels up, in percent (sim/cmd/leveling-bis/hitcap.go and
+#: The hit caps against a target three levels up, in percent (sim/cmd/raid-bis/hitcap.go and
 #: the engine's hit profile; spec 13 of design/specs/2026-11-13-addon-hub.md): special attacks and
 #: ranged shots, a dual wielder's white swings (19 points more), and spells (17% base miss, 1%
 #: always left). hit_to_cap publishes only the distance, which is 0 at or past the cap, so the cap
@@ -88,13 +88,13 @@ SPELL_HIT_CAP = 16.0
 #: carry float noise such as 6.1000000000000005).
 HIT_CAP_TOLERANCE = 0.05
 
-#: sim/cmd/leveling-bis/main.go's own defaultBandsFlag: 20 through 60 step
+#: sim/cmd/raid-bis/main.go's own defaultBandsFlag: 20 through 60 step
 #: 10 (owner ruling 2026-09-29). Not the rotation ladder's seven rungs
 #: (pipeline.addonrotation.LEVEL_BANDS) -- the two lists are kept
 #: separately on purpose and only happen to share 20/30/40/50/60.
 BIS_LEVEL_BANDS = list(range(20, 61, 10))
 
-#: leveling-bis's closed source_kind vocabulary (sim/cmd/leveling-bis/
+#: raid-bis's closed source_kind vocabulary (sim/cmd/raid-bis/
 #: band.go's sourceKindPriority). pipeline.addonlua encodes a value from
 #: this set down to the mapped single letter to keep Data.lua's bis table
 #: inside its size budget; tests/tooltip_bis_spec.lua decodes the same
@@ -110,7 +110,7 @@ SOURCE_KIND_CODES: dict[str, str] = {
     "raid": "A",
     #: `world_drop` (world-drop-pool lane, 2026-09-29): loot.json's own
     #: generic, bind-on-equip, auction-housable world-drop pool bucket
-    #: (sim/cmd/leveling-bis/band.go's own sourceKindPriority).
+    #: (sim/cmd/raid-bis/band.go's own sourceKindPriority).
     "world_drop": "B",
 }
 
@@ -125,7 +125,7 @@ KNOWN_SLOTS = {
     "main_hand", "off_hand", "ranged",
 }  # fmt: skip
 
-#: sim/cmd/leveling-bis/pick.go's slotOrder: the order a band's slots are
+#: sim/cmd/raid-bis/pick.go's slotOrder: the order a band's slots are
 #: decided in, and the order "new at <band>" lists them.
 SLOT_ORDER = [
     "head", "neck", "shoulder", "back", "chest", "wrist", "hands", "waist",
@@ -133,7 +133,7 @@ SLOT_ORDER = [
     "main_hand", "off_hand", "ranged",
 ]  # fmt: skip
 
-#: sim/cmd/leveling-bis/verify.go's pairSlot: slots that may never hold the
+#: sim/cmd/raid-bis/verify.go's pairSlot: slots that may never hold the
 #: same item as each other.
 PAIR_SLOT = {
     "finger1": "finger2",
@@ -144,7 +144,7 @@ PAIR_SLOT = {
     "off_hand": "main_hand",
 }
 
-#: The two factions leveling-bis reports, also rendered as bare Lua
+#: The two factions raid-bis reports, also rendered as bare Lua
 #: identifiers.
 KNOWN_FACTIONS = {"alliance", "horde"}
 
@@ -176,7 +176,7 @@ FILTER_KIND_OF_SOURCE: dict[str, str] = {
 #: filtered pick reads the first slot's, so the only ones that carry `not_with`.
 PAIR_SECOND = {"finger2", "trinket2", "off_hand"}
 
-#: The reputation standings a gated item can ask, as leveling-bis spells them.
+#: The reputation standings a gated item can ask, as raid-bis spells them.
 STANDINGS = ("neutral", "friendly", "honored", "revered", "exalted")
 
 #: The battleground factions (loot.json's faction_id): The League of Arathor, The Defilers,
@@ -194,7 +194,7 @@ class AddonBisError(SystemExit):
 
 
 def _slot_lookup(slots: list[dict]) -> dict[str, dict]:
-    """slot name -> that slot's row, skipping a row leveling-bis wrote with
+    """slot name -> that slot's row, skipping a row raid-bis wrote with
     no item_id (nothing eligible for it at this band -- see module docstring)."""
     lookup: dict[str, dict] = {}
     for entry in slots:
@@ -205,7 +205,7 @@ def _slot_lookup(slots: list[dict]) -> dict[str, dict]:
 
 
 def _significant_weights(weights: list[dict]) -> dict[str, float]:
-    """leveling-bis's own `weights` list, filtered to the entries it did not
+    """raid-bis's own `weights` list, filtered to the entries it did not
     flag `insignificant`, rounded to three decimals -- 2.0452764470665192
     on 27 specs' worth of bands is exactly the byte-budget problem
     addonbis.py's ids-only rule already solved once for item names; three
@@ -238,7 +238,7 @@ def _to_cap(
 
 
 def _hit_to_cap(path: Path, where: str, raw: dict | None) -> AddonHitToCap | None:
-    """leveling-bis's `hit_to_cap` (web/src/lib/bis/types.ts's BisHitToCap) as the Gear
+    """raid-bis's `hit_to_cap` (web/src/lib/bis/types.ts's BisHitToCap) as the Gear
     tab reads it. None where the band publishes none; a shape the addon cannot word
     refuses rather than shipping a line that says nothing."""
     if raw is None:
@@ -274,7 +274,7 @@ def _hit_to_cap(path: Path, where: str, raw: dict | None) -> AddonHitToCap | Non
 
 
 def _runners_up(path: Path, where: str, entry: dict) -> list[dict]:
-    """The row's own runners-up, best first: leveling-bis's `runners_up`,
+    """The row's own runners-up, best first: raid-bis's `runners_up`,
     or for a bis file written before it emitted them, its `alternatives`
     list (up to three, best first -- runners_up is cut from the same list).
     `alternatives` entries past the runners-up are kept on the end: they are
@@ -320,13 +320,13 @@ def _go_round_half_away(value: float) -> float:
     return math.floor(value + 0.5)
 
 
-#: sim/cmd/leveling-bis/data.go's rareLabelSuffix (task L1.7): the end of a
+#: sim/cmd/raid-bis/data.go's rareLabelSuffix (task L1.7): the end of a
 #: rare spawn's source label.
 RARE_LABEL_SUFFIX = " (rare)"
 
 
 def _shared_trash(source: dict) -> set[int]:
-    """sim/cmd/leveling-bis/data.go's sharedTrashDrops (task L1.7): the
+    """sim/cmd/raid-bis/data.go's sharedTrashDrops (task L1.7): the
     source's own `trash` items more than one of its creatures drops, none
     at a stated rate -- named by the instance alone, with no chance."""
     trash = set(source.get("trash") or [])
@@ -343,8 +343,8 @@ def _shared_trash(source: dict) -> set[int]:
 
 
 def _drop_chances(root: Path, build: str) -> dict[tuple[int, str], float]:
-    """(item id, source label) -> drop chance, built the way leveling-bis
-    builds its loot index (sim/cmd/leveling-bis/data.go's loadLootIndex: a
+    """(item id, source label) -> drop chance, built the way raid-bis
+    builds its loot index (sim/cmd/raid-bis/data.go's loadLootIndex: a
     source's own `items` under its `name`, a boss's under "<name>: <boss>",
     each with its `item_chances` percent; the flat `quest` source is
     skipped; a rare spawn's label ends RARE_LABEL_SUFFIX and a shared trash
@@ -388,7 +388,7 @@ def _drop_chances(root: Path, build: str) -> dict[tuple[int, str], float]:
 def _pvp_gated(root: Path, build: str) -> set[int]:
     """Ids loot.json has a PvP rank give (a `pvp` source) or a battleground faction sell or
     reward (a source whose faction_id is in PVP_FACTION_IDS): whoever buys or earns them
-    needs PvP, whatever kind leveling-bis files them under."""
+    needs PvP, whatever kind raid-bis files them under."""
     path = root / build / "loot.json"
     if not path.exists():
         return set()
@@ -419,7 +419,7 @@ def _candidates(path: Path, where: str, entry: dict) -> list[dict]:
     """The row's pick followed by its runners-up, best first, each carrying
     `chance` (the row's own for the pick; None for a runner-up until it is
     promoted). `chance` and `runners_up` are optional: a bis file
-    leveling-bis wrote before it emitted them loads with no chance, and with
+    raid-bis wrote before it emitted them loads with no chance, and with
     its `alternatives` in place of runners_up."""
     chance = entry.get("chance")
     if chance is not None and not 0 < chance <= 1:
@@ -439,7 +439,7 @@ def _same_item(facts: _ItemFacts, a: int, b: int) -> bool:
 
 
 def _usable(facts: _ItemFacts, final: dict[str, dict], slot: str, item_id: int) -> bool:
-    """sim/cmd/leveling-bis/confirmed.go's usableAlternative, applied to the
+    """sim/cmd/raid-bis/confirmed.go's usableAlternative, applied to the
     band's final picks: never the pair mate's own item (rings, trinkets,
     and the two hands -- verify.go's pairSlot), never an off hand under a
     two-handed main hand, and (fix round 1, item 1) never a two-hander
@@ -472,12 +472,12 @@ def _faction_picks(
     pick or an alternative -- the client's own tables do not name it in
     classic-db's shape, so its id may not resolve and the slot would fall
     silent. A slot whose own pick is confirmed keeps it.
-    Every other slot, in leveling-bis's slot order (pick.go's slotOrder),
+    Every other slot, in raid-bis's slot order (pick.go's slotOrder),
     promotes its first confirmed candidate that _usable allows beside the
     picks already final, so a promotion never breaks the pair or two-hand
-    rules leveling-bis itself enforces -- except that when the only
+    rules raid-bis itself enforces -- except that when the only
     confirmed main hand left is a two-hander, it is adopted and the off hand
-    empties, as leveling-bis's own confirmed.go does (task L1.6). A promoted
+    empties, as raid-bis's own confirmed.go does (task L1.6). A promoted
     pick carries its drop chance at its own source when loot.json states one
     (_drop_chances), and no chance otherwise. The
     alternatives are the next two confirmed candidates. Every unconfirmed
@@ -571,7 +571,7 @@ def _faction_picks(
 
 
 def _standing(value) -> str:
-    """A standing leveling-bis names, or empty; anything else is a generator bug."""
+    """A standing raid-bis names, or empty; anything else is a generator bug."""
     if value is None or value == "":
         return ""
     if value not in STANDINGS:
@@ -581,7 +581,7 @@ def _standing(value) -> str:
 
 def _pick_kinds(entry: dict) -> tuple[list[str], dict[str, str]]:
     """The pick's own filter kinds when they say more than its source_kind's, and the
-    standing each gated kind asks (leveling-bis's `kinds`, `kind_standings`, `standing`;
+    standing each gated kind asks (raid-bis's `kinds`, `kind_standings`, `standing`;
     a file without kind_standings knows only the rep kind's standing, as on the site)."""
     own = FILTER_KIND_OF_SOURCE.get(entry.get("source_kind", ""))
     kinds = [kind for kind in entry.get("kinds") or [] if kind in SOURCE_FILTER_KINDS]
@@ -603,7 +603,7 @@ def _pvp_gate(facts: _ItemFacts, item_id: int, kinds: list[str]) -> bool:
 
 
 def _by_kind(entry: dict, facts: _ItemFacts, second: bool) -> list[AddonBisKindEntry]:
-    """leveling-bis's `by_kind` (the best item of each kind, a chained `next` behind it),
+    """raid-bis's `by_kind` (the best item of each kind, a chained `next` behind it),
     flattened and sorted by its own rank, best first, a tie to the kind the site lists
     first. An entry carries `not_with` only on a pair's second slot, the one slot that
     reads it. A client-unconfirmed id is passed over (the L1.4 safety net)."""
@@ -641,9 +641,9 @@ def _by_kind(entry: dict, facts: _ItemFacts, second: bool) -> list[AddonBisKindE
 def _new_item_ids(picks: dict[str, AddonBisItem], previous: dict[str, int] | None) -> list[int]:
     """The ids newly best at this band (fix round 1, item 2): a slot whose
     final pick differs from the previous band's final pick for the same
-    spec, faction and slot, in slot order -- leveling-bis's own rule
+    spec, faction and slot, in slot order -- raid-bis's own rule
     (report.go), applied to what this module actually packs rather than to
-    leveling-bis's `new_at_band` strings, which name a pick a promotion may
+    raid-bis's `new_at_band` strings, which name a pick a promotion may
     have replaced. With no previous band every pick is new."""
     before = previous or {}
     return [
@@ -698,7 +698,7 @@ def _one_band(
 def _preset_bands(
     path: Path, payload: dict, preset: str, facts: _ItemFacts, skips: list[int]
 ) -> list[AddonBisBand]:
-    """The spec's bands ranked under `preset`, regrouped from leveling-bis's flat list
+    """The spec's bands ranked under `preset`, regrouped from raid-bis's flat list
     of (band, faction) reports into one AddonBisBand per level, both factions inline --
     the shape the addon actually indexes by. Level 60 carries a bare and a raid entry
     per faction; each preset keeps its own, so neither overwrites the other."""
@@ -812,7 +812,7 @@ NAME_SEPARATOR_STAND_IN = "/"
 
 def _class_dps(root: Path, build: str) -> dict[int, float]:
     """Item id -> weapon dps from data/builds/<build>/items/<class>.json, the
-    rows sim/cmd/leveling-bis/data.go reads `candidate.DPS` from
+    rows sim/cmd/raid-bis/data.go reads `candidate.DPS` from
     (pipeline.normalize.gear computes it, two decimals). Every class file
     states the same dps for an id, so the union is taken; 0 (not a weapon)
     is left out."""

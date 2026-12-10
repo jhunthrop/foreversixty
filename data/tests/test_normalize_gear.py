@@ -455,7 +455,7 @@ def test_a_holdable_off_hand_item_with_a_stated_item_delay_gets_no_weapon_damage
     anyway. Before build_class_items gated weapon_fields on is_weapon_row
     (Item.ClassID 2 in a real weapon slot), that stray delay alone was read as a
     2-second swing speed and sent through the curve tables for a real dps: the
-    leveling-bis picker then ranked it as a strong off-hand weapon and equipped
+    raid-bis picker then ranked it as a strong off-hand weapon and equipped
     it, and the engine's own simdb -- which correctly has no weapon damage for a
     non-weapon item -- spun the rotation loop forever on the resulting
     zero-speed swing. This is the regression test for that defect.

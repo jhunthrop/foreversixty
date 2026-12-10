@@ -473,10 +473,10 @@ def test_a_source_missing_from_the_fetch_keeps_its_gate(tmp_path, caplog):
 
 # -- launch: the banned list against the active build -----------------------
 
-BANNED = Path("../sim/cmd/leveling-bis/testdata/launch-banned.json")
+BANNED = Path("../sim/cmd/raid-bis/testdata/launch-banned.json")
 ACTIVE_BUILD = Path("../web/src/data/active-build.json")
 #: The ranker never names a `zone` source as an item's source
-#: (sim/cmd/leveling-bis/band.go's sourceKindPriority), so a zone listing
+#: (sim/cmd/raid-bis/band.go's sourceKindPriority), so a zone listing
 #: alone does not put an item on a list.
 UNPICKABLE_KINDS = frozenset({"quest", "zone"})
 

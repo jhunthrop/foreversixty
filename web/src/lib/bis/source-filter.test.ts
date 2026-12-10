@@ -13,9 +13,9 @@ import {
 import type { BisSlot, SourceFilterKind } from './types';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
-// The ranker's own golden (sim/cmd/leveling-bis/source_filter_golden_test.go): published rows
+// The ranker's own golden (sim/cmd/raid-bis/source_filter_golden_test.go): published rows
 // and what the Go resolver gives under each filter. The two resolvers must agree.
-const GOLDEN = path.join(REPO_ROOT, 'sim/cmd/leveling-bis/testdata/source-filter-band.json');
+const GOLDEN = path.join(REPO_ROOT, 'sim/cmd/raid-bis/testdata/source-filter-band.json');
 
 interface GoldenBand {
   slots: BisSlot[];

@@ -36,7 +36,7 @@ import (
 // runPlainDPS/runWeights directly - a test can then inject a fake that
 // returns canned results instead of spawning the real engine, which
 // for a weights or verify run is the whole reason
-// sim/cmd/leveling-bis's own tests could not exercise runSpec/
+// sim/cmd/raid-bis's own tests could not exercise runSpec/
 // verifyBand/rankTrinketSlot before this type existed. realEngine
 // below is the only production implementation.
 type engineRunner interface {

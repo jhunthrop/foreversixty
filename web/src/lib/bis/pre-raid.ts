@@ -2,7 +2,7 @@
 // The level 60 list's Pre-raid toggle (owner 2026-11-08: "a simple toggle that just sets no raid in
 // the filter"): a preset over the page's source filter (source-filter.ts) with Raid and PvP off
 // (high-rank PvP gear is not pre-raid), the same kinds the ranker measures as `filtered_set_dps`
-// `pre_raid` (sim/cmd/leveling-bis/filtered_sets.go). It needs no code change when raids open: it
+// `pre_raid` (sim/cmd/raid-bis/filtered_sets.go). It needs no code change when raids open: it
 // shows on any level 60 band with a pick had only from a raid or PvP (those slots re-pick from
 // their `by_kind` entries), and its own page, /bis/<class>/<spec>/60/pre-raid, is canonical to /60
 // for as long as the plain list has no such pick.

@@ -49,7 +49,7 @@ func TestSpecsToRankWithoutSpecsIsEveryWrittenSpec(t *testing.T) {
 
 // -specs without -all is a mistake, not a quiet single-spec run.
 func TestSpecsFlagNeedsAll(t *testing.T) {
-	err := run("leveling-bis", []string{"-repo-root", repoRootFixture, "-specs", "hunter-marksmanship"})
+	err := run("raid-bis", []string{"-repo-root", repoRootFixture, "-specs", "hunter-marksmanship"})
 	if err == nil || !strings.Contains(err.Error(), "-all") {
 		t.Errorf("err = %v, want it to ask for -all", err)
 	}

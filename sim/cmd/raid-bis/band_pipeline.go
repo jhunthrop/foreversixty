@@ -56,7 +56,7 @@ type factionRun struct {
 }
 
 func (r bandRanker) logf(format string, args ...any) {
-	log.Printf("leveling-bis: %s band %d "+format, append([]any{r.spec.Spec, r.band}, args...)...)
+	log.Printf("raid-bis: %s band %d "+format, append([]any{r.spec.Spec, r.band}, args...)...)
 }
 
 // rank runs the band's whole pipeline under w for both factions: the

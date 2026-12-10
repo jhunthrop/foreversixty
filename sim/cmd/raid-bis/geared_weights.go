@@ -50,7 +50,7 @@ func measureBandWeights(runner engineRunner, spec specInfo, band, iterations int
 		if retryErr != nil {
 			return bandWeights{}, fmt.Errorf("band %d weights retry run: %w", band, retryErr)
 		}
-		log.Printf("leveling-bis: %s band %d: sweep at %d iterations/direction was not significant (%s); re-ran at %dx", spec.Spec, band, iterations, reason, weightsRetryIterationsFactor)
+		log.Printf("raid-bis: %s band %d: sweep at %d iterations/direction was not significant (%s); re-ran at %dx", spec.Spec, band, iterations, reason, weightsRetryIterationsFactor)
 		result, reference = retryResult, retryReference
 		reason = referenceMeasurementReason(spec.ReferenceStat, result, reference)
 	}
@@ -63,7 +63,7 @@ func measureBandWeights(runner engineRunner, spec specInfo, band, iterations int
 		return bandWeights{}, fmt.Errorf("band %d primary-stat (%s) weights retry: %w", band, anchorStat, err)
 	}
 	if lowConf {
-		log.Printf("leveling-bis: %s band %d: primary stat %s still not significant after a %dx retry; publishing the anchor anyway (weights_low_confidence)", spec.Spec, band, anchorStat, primaryStatRetryIterationsFactor)
+		log.Printf("raid-bis: %s band %d: primary stat %s still not significant after a %dx retry; publishing the anchor anyway (weights_low_confidence)", spec.Spec, band, anchorStat, primaryStatRetryIterationsFactor)
 	}
 	out.result, out.lowConfidence = retried, lowConf
 	return out, nil
@@ -105,7 +105,7 @@ func gearedBandWeights(runner engineRunner, spec specInfo, band, iterations int,
 		return bandWeights{}, err
 	}
 	if worn.reason != "" {
-		log.Printf("leveling-bis: %s band %d: the geared weights sweep was not significant (%s); ranking by the ladder sweep", spec.Spec, band, worn.reason)
+		log.Printf("raid-bis: %s band %d: the geared weights sweep was not significant (%s); ranking by the ladder sweep", spec.Spec, band, worn.reason)
 		return bare, nil
 	}
 	worn.ladder = &bare

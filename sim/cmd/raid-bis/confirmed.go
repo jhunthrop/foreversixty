@@ -95,7 +95,7 @@ func preferConfirmedStats(runner engineRunner, spec specInfo, race, classSlug st
 		}
 		baseDPS, baseErr = altDPS, altErr
 		held[slot] = true
-		log.Printf("leveling-bis: %s: %s keeps %s (stats the client has not confirmed) out: it does not beat the confirmed %s beyond error", spec.Spec, slot, cur.Item.Name, alt.Name)
+		log.Printf("raid-bis: %s: %s keeps %s (stats the client has not confirmed) out: it does not beat the confirmed %s beyond error", spec.Spec, slot, cur.Item.Name, alt.Name)
 	}
 	if len(held) == 0 {
 		vb.errors = append(vb.errors, errs...)

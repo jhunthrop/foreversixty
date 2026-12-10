@@ -158,7 +158,7 @@ def test_the_flat_quest_bucket_source_never_ungates_a_per_quest_entry():
     """Every quest-sourced item also sits in the flat, compatibility
     `LootSource(id="quest")` bucket, which carries no per-quest `opens`
     of its own -- `apply_quest_opens_gate` must skip that kind entirely
-    (same as `sim/cmd/leveling-bis/data.go`'s `loadLootIndex` already
+    (same as `sim/cmd/raid-bis/data.go`'s `loadLootIndex` already
     does) rather than reading its bare `opens=None` as "an ungated way
     exists" and silently defeating the whole mechanism."""
     document = LootFile(

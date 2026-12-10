@@ -207,7 +207,7 @@ func (p enchantPlan) wearWith(class string, gear []api.GearSlot, lookup lookupIt
 			continue
 		}
 		if err := fits(id, g.Slot, item, class); err != nil {
-			panic(fmt.Sprintf("leveling-bis: raid enchant %d on %s item %d: %v", id, g.Slot, g.ItemID, err))
+			panic(fmt.Sprintf("raid-bis: raid enchant %d on %s item %d: %v", id, g.Slot, g.ItemID, err))
 		}
 		out[i].Enchant = id
 	}

@@ -139,7 +139,7 @@ func TestRepositionPutsRankedTalentsOnTheEnginesOwnIndex(t *testing.T) {
 // and Alacrity swapped), now read the site's positional string
 // unchanged, so Reposition is the identity for them. The bypass guard
 // that used to demand a divergence moved to a layout stand-in
-// (cmd/leveling-bis TestBandTalentStringsUsesTheGivenLayoutNotTheSiteOrder);
+// (cmd/raid-bis TestBandTalentStringsUsesTheGivenLayoutNotTheSiteOrder);
 // this test fails if a class drifts again, so the drift is noticed
 // rather than silently absorbed by Reposition.
 func TestSiteAndEngineLayoutsAgreeAfterTheLiveTreeRegeneration(t *testing.T) {

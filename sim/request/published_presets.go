@@ -4,7 +4,7 @@ package request
 // sends, for the /sim page (owner ruling, round 6: below 60 the page's default buffs match
 // the published number at the character's band).
 //
-// The BiS ranker (sim/cmd/leveling-bis) ranks every band bare and adds a raid entry only at
+// The BiS ranker (sim/cmd/raid-bis) ranks every band bare and adds a raid entry only at
 // RaidPresetBand; the BiS page, the tier list and the home card headline the raid entry
 // where a band has one. PublishedPreset states that rule once, the ranker reads it, and
 // `go run ./internal/genraidconsumes` writes it with the bare sets to

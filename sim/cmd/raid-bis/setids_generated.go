@@ -14,7 +14,7 @@ package main
 //
 // The map is rewritten, not edited: TestEngineImplementedSetIDs
 // (setids_test.go) rebuilds it from the engine's registrations and fails
-// when this file differs; FOREVER_UPDATE_SETIDS=1 go test ./cmd/leveling-bis
+// when this file differs; FOREVER_UPDATE_SETIDS=1 go test ./cmd/raid-bis
 // -run TestEngineImplementedSetIDs rewrites it.
 var engineImplementedSetIDs = map[int]bool{
 	1: true, 41: true, 65: true, 81: true, 121: true, 122: true, 123: true, 124: true, 141: true, 142: true,

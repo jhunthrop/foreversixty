@@ -34,7 +34,7 @@ function capLine(cap: string, detail: string | undefined, title: string): GuideH
 // guide names is the two added together; a distance of 0 with a baseline means the character
 // is already past it, so the cap reads "reached" rather than a number the data cannot pin down.
 
-/** What a baseline counts besides talents (`sim/cmd/leveling-bis/hitcap.go`, `expertisecap.go`). */
+/** What a baseline counts besides talents (`sim/cmd/raid-bis/hitcap.go`, `expertisecap.go`). */
 const HIT_GEAR_SOURCES = 'gear and buffs';
 const EXPERTISE_GEAR_SOURCES = 'gear';
 /** Every source at once, for a baseline its talents do not reconcile with (never guessed apart). */

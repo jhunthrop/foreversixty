@@ -8,8 +8,8 @@ import (
 )
 
 // testdata/hunter-marksmanship.json is a real, committed output of this
-// command (go run ./sim/cmd/leveling-bis -spec hunter-marksmanship
-// -bands 20,40,60 -weights-iterations 5 -out sim/cmd/leveling-bis/testdata),
+// command (go run ./sim/cmd/raid-bis -spec hunter-marksmanship
+// -bands 20,40,60 -weights-iterations 5 -out sim/cmd/raid-bis/testdata),
 // kept small (three bands, five weights iterations) on purpose - this
 // lane's brief only asks for a fixture the schema test can round-trip,
 // not a realistic nightly-quality run (that is what `make bis` writes

@@ -13,7 +13,7 @@ import (
 //
 // Raid sources are excluded below level 60 (this lane's brief: "a
 // leveling list is about what a leveling character can get" - the
-// leveling-bis design doc's own words). An item with more than one
+// raid-bis design doc's own words). An item with more than one
 // source (rare in today's data; loot.json's kinds barely overlap)
 // takes the highest-priority one in a fixed kind order, so the choice
 // is deterministic across runs rather than dependent on loot.json's

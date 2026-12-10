@@ -1,4 +1,4 @@
-// Command leveling-bis ranks the best gear a leveling character can
+// Command raid-bis ranks the best gear a leveling character can
 // wear at a handful of level bands, for one spec, from the simulator's
 // own stat weights and Top Gear verification. See
 // docs/superpowers/specs/2026-09-28-leveling-bis-design.md for the

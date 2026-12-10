@@ -18,7 +18,7 @@ nothing, so a neutral requirement adds no source.
 An item another source or a quest already names (a vendor's stock, Creeg
 Bothunk's Darkspear Raiders set) gets its side and no rep source (round 10).
 That source is where the item comes from, and the ranker holds every source
-to the item's own client standing (`sim/cmd/leveling-bis` reputation.go). A
+to the item's own client standing (`sim/cmd/raid-bis` reputation.go). A
 rep source beside it was a second way in that no gate on the vendor closes:
 the gated Undermine traders' Booty Bay, Ratchet, Gadgetzan and Everlook
 stock opened through it.

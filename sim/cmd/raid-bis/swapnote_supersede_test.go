@@ -24,7 +24,7 @@ import (
 // (TestLoadCandidatesExcludesSupersededItems*, above) - confirmed by
 // hand against the live build (data/builds/1.60.1.70009), id 17578 does
 // carry superseded_by: 231584 on both its flat and per-class rows, and
-// re-running sim/cmd/leveling-bis fresh against that exact data, at
+// re-running sim/cmd/raid-bis fresh against that exact data, at
 // both the current HEAD and at the exact commit the stale swap_note
 // was published from (72fc081e), never reproduces it - every fresh run
 // omits the swap_note for that row entirely rather than naming either

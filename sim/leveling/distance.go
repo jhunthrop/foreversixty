@@ -12,7 +12,7 @@ package leveling
 // caster stood in melee range, and Manual Crowd Pummeler won
 // shaman-elemental and druid-balance's level-60 main_hand tournament
 // off free melee DPS a real caster could never generate. Moved here
-// from sim/cmd/leveling-bis so the talent search stands its casters
+// from sim/cmd/raid-bis so the talent search stands its casters
 // exactly where the ranker does.
 var NoMeleeAutoAttackSpecs = map[string]bool{
 	"mage-arcane":         true,

@@ -22,7 +22,7 @@ var simRefFactions = []string{"alliance", "horde"}
 const simRefName = "coach-reference"
 
 // ladderCharacters is the coach-simref job's SimRefCharacters: the BiS ladder's own band
-// character (sim/cmd/leveling-bis bandCharacter): the bare preset's race and talents from
+// character (sim/cmd/raid-bis bandCharacter): the bare preset's race and talents from
 // <dataDir>/<build>/bis/<spec>.json, at the band's level, in the band's picks (sims.BandPicks).
 type ladderCharacters struct{ dataDir string }
 

@@ -1,4 +1,4 @@
-// Command leveling-bis ranks the best leveling gear for a spec, once
+// Command raid-bis ranks the best leveling gear for a spec, once
 // per spec and band, never per character (the design doc's own words:
 // docs/superpowers/specs/2026-09-28-leveling-bis-design.md). For every
 // band and both factions it ranks every eligible item per slot by the
@@ -11,9 +11,9 @@
 //
 // Usage (from the repository root):
 //
-//	go run ./sim/cmd/leveling-bis -spec hunter-marksmanship -bands 20,30,40,60
-//	go run ./sim/cmd/leveling-bis -all
-//	go run ./sim/cmd/leveling-bis -all -specs priest-discipline,priest-holy,priest-shadow
+//	go run ./sim/cmd/raid-bis -spec hunter-marksmanship -bands 20,30,40,60
+//	go run ./sim/cmd/raid-bis -all
+//	go run ./sim/cmd/raid-bis -all -specs priest-discipline,priest-holy,priest-shadow
 //
 // See docs/superpowers/specs/2026-09-28-leveling-bis-design.md for the
 // design this implements and this lane's own brief (repeated in the
@@ -45,11 +45,11 @@ import (
 
 func main() {
 	if err := run(os.Args[0], os.Args[1:]); err != nil {
-		log.Fatalf("leveling-bis: %v", err)
+		log.Fatalf("raid-bis: %v", err)
 	}
 }
 
-// defaultBandsFlag is the leveling-bis band list: 20 through 60, step
+// defaultBandsFlag is the raid-bis band list: 20 through 60, step
 // 10 - "the best you can wear at level L", one list per rung a leveling
 // character actually stops on to gear up. Owner ruling 2026-09-29: five
 // bands, not the earlier 10..60 step 5 (a list every five levels was
@@ -66,7 +66,7 @@ const defaultBandsFlag = "20,30,40,50,60"
 // globals, applied to the one dependency run() has that a fake could
 // not otherwise replace: which binary runAllSpecsIsolated re-execs.
 func run(execPath string, args []string) error {
-	fs := flag.NewFlagSet("leveling-bis", flag.ContinueOnError)
+	fs := flag.NewFlagSet("raid-bis", flag.ContinueOnError)
 	repoRoot := fs.String("repo-root", ".", "the site repository root (data/curated/specs.json must be under it)")
 	spec := fs.String("spec", "hunter-marksmanship", "the spec to rank (data/curated/specs.json's spec slug); ignored when -all is set")
 	style := fs.String("style", "", "with -spec: rank one of the spec's non-default playstyles (specs.json styles, e.g. weave) on its guide build and variant rotation, raid pass only, into <spec>.<style>.json (style.go)")
@@ -198,13 +198,13 @@ func runAllSpecsIsolated(execPath string, timeout time.Duration, repoRoot, activ
 			// the whole run at the end if anything did not make it -
 			// visible in CI, but never at the cost of the specs that
 			// succeeded.
-			log.Printf("leveling-bis: spec %s FAILED, skipping: %v", s, err)
+			log.Printf("raid-bis: spec %s FAILED, skipping: %v", s, err)
 			failed = append(failed, s)
 			continue
 		}
-		log.Printf("leveling-bis: spec %s done in %.1fs", s, time.Since(specStart).Seconds())
+		log.Printf("raid-bis: spec %s done in %.1fs", s, time.Since(specStart).Seconds())
 	}
-	log.Printf("leveling-bis: %d spec(s) attempted, %d failed, total run time %.1fs", len(specs), len(failed), time.Since(overallStart).Seconds())
+	log.Printf("raid-bis: %d spec(s) attempted, %d failed, total run time %.1fs", len(specs), len(failed), time.Since(overallStart).Seconds())
 	if len(failed) > 0 {
 		return fmt.Errorf("%d of %d spec(s) failed: %s", len(failed), len(specs), strings.Join(failed, ", "))
 	}
@@ -384,7 +384,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 		return err
 	}
 	for _, m := range missing {
-		log.Printf("leveling-bis: %s: %s", spec, m)
+		log.Printf("raid-bis: %s: %s", spec, m)
 	}
 	// rating-units lane: items/<class>.json states hit/crit/dodge/
 	// parry/block/defense as the RATING number the client's own
@@ -416,7 +416,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	runner = memo
 	defer func() {
 		hits, misses := memo.stats()
-		log.Printf("leveling-bis: %s: sim memo: %d sims run, %d answered from memory", spec, misses, hits)
+		log.Printf("raid-bis: %s: sim memo: %d sims run, %d answered from memory", spec, misses, hits)
 	}()
 	// itemFactionRestriction: item id -> its own client-stated
 	// faction_restriction, for correctedRepSource's general check
@@ -480,7 +480,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	if err != nil {
 		return fmt.Errorf("loading %s's weapon proficiency: %w", specInfo.ClassSlug, err)
 	}
-	log.Printf("leveling-bis: %s: weapon proficiency source: %s", spec, weaponSubclassesSource)
+	log.Printf("raid-bis: %s: weapon proficiency source: %s", spec, weaponSubclassesSource)
 
 	// The previous published report is read before this run can overwrite it:
 	// a band keeps its published set when the new one does not beat it.
@@ -523,7 +523,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	// fall back to the pre-existing rule".
 	anchorStat, anchorOK := primaryAnchorStat(specInfo)
 	if !anchorOK {
-		log.Printf("leveling-bis: %s: no primary_stat entry for this spec - scale factors fall back to the largest-significant-weight rule", spec)
+		log.Printf("raid-bis: %s: no primary_stat entry for this spec - scale factors fall back to the largest-significant-weight rule", spec)
 		anchorStat = ""
 	}
 
@@ -626,11 +626,11 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 					weights = map[string]float64{}
 					bandReferenceDPSPerPoint = 0
 				}
-				log.Printf("leveling-bis: %s band %d: %s", spec, band, weightsReason)
+				log.Printf("raid-bis: %s band %d: %s", spec, band, weightsReason)
 			} else {
 				lastGood[pass.name] = goodWeights{weights: weights, referenceDPSPerPoint: bandReferenceDPSPerPoint, band: band}
 			}
-			log.Printf("leveling-bis: %s band %d weights (%.1fs): %s", spec, band, weightsSeconds, formatWeights(specInfo.WeightStats, wresult))
+			log.Printf("raid-bis: %s band %d weights (%.1fs): %s", spec, band, weightsSeconds, formatWeights(specInfo.WeightStats, wresult))
 
 			// Round 8: a band ranked by a geared sweep is ranked by the
 			// ladder sweep too, start to finish, and each faction publishes
@@ -662,7 +662,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 			}); err != nil {
 				return err
 			}
-			log.Printf("leveling-bis: %s band %d %s: ranked under %d weight set(s) in %.1fs", spec, band, pass.name, len(variants), time.Since(rankStart).Seconds())
+			log.Printf("raid-bis: %s band %d %s: ranked under %d weight set(s) in %.1fs", spec, band, pass.name, len(variants), time.Since(rankStart).Seconds())
 
 			for _, f := range factions {
 				chosen := 0
@@ -675,7 +675,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 					if chosen, scores, err = chooseRun(runner, specInfo, f.race, band, engineTalents, finals); err != nil {
 						return fmt.Errorf("band %d %s: %w", band, f.name, err)
 					}
-					log.Printf("leveling-bis: %s band %d %s %s: publishing the %s weights' set (geared %.1f, ladder %.1f)", spec, band, f.name, pass.name, variants[chosen].label, scores[0], scores[1])
+					log.Printf("raid-bis: %s band %d %s %s: publishing the %s weights' set (geared %.1f, ladder %.1f)", spec, band, f.name, pass.name, variants[chosen].label, scores[0], scores[1])
 				}
 				run, v := runs[chosen][f.name], variants[chosen]
 				wreq, wresult, bandReferenceDPSPerPoint, weightsReason, weightsLowConfidence := v.request, v.result, v.referenceDPSPerPoint, v.reason, v.lowConfidence
@@ -687,7 +687,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 				if incumbent, ok := incumbentPicks(incumbentGear, verified.picks, pickBySlot); ok {
 					considered = append(considered, consideredSet{Label: consideredIncumbent, Picks: incumbent})
 				} else if len(incumbentGear) > 0 {
-					log.Printf("leveling-bis: %s band %d %s %s: the previous published set is not reproducible on this run's pools; the guard cannot compare it", spec, band, f.name, pass.name)
+					log.Printf("raid-bis: %s band %d %s %s: the previous published set is not reproducible on this run's pools; the guard cannot compare it", spec, band, f.name, pass.name)
 				}
 				var kept *keptAlternative
 				verified, kept, err = keepVerifyBest(runner, specInfo, f.race, specInfo.ClassSlug, band, engineTalents, verified, considered)
@@ -695,7 +695,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 					return fmt.Errorf("band %d %s: %w", band, f.name, err)
 				}
 				if kept != nil {
-					log.Printf("leveling-bis: %s band %d %s %s: kept %s (%.1f +/- %.1f beats the final set's %.1f +/- %.1f; differs in %v)", spec, band, f.name, pass.name, kept.Kept, kept.KeptScore, kept.KeptError, kept.NewScore, kept.NewError, kept.DifferingSlots)
+					log.Printf("raid-bis: %s band %d %s %s: kept %s (%.1f +/- %.1f beats the final set's %.1f +/- %.1f; differs in %v)", spec, band, f.name, pass.name, kept.Kept, kept.KeptScore, kept.KeptError, kept.NewScore, kept.NewError, kept.DifferingSlots)
 				}
 				picks, swaps, verifyErrors := verified.picks, verified.swaps, verified.errors
 				setDPS, setDPSError, err := measureFinalSet(runner, specInfo, f.race, band, engineTalents, picks)
@@ -709,9 +709,9 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 				if err != nil {
 					return fmt.Errorf("band %d %s: %w", band, f.name, err)
 				}
-				log.Printf("leveling-bis: %s band %d %s %s: race sweep: %s", spec, band, f.name, pass.name, formatRaceSweep(sweep))
+				log.Printf("raid-bis: %s band %d %s %s: race sweep: %s", spec, band, f.name, pass.name, formatRaceSweep(sweep))
 				for _, e := range verifyErrors {
-					log.Printf("leveling-bis: %s band %d %s: could not verify %s", spec, band, f.name, e)
+					log.Printf("raid-bis: %s band %d %s: could not verify %s", spec, band, f.name, e)
 				}
 				verifySeconds := run.verifySeconds + time.Since(verifyStart).Seconds()
 
@@ -733,7 +733,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 				filtered, filterNotes := measureFilteredSets(runner, filteredSetInputs{Spec: specInfo, Race: f.race, Band: band, Talents: engineTalents, Picks: picks, PickBySlot: pickBySlot, SetDPS: setDPS, SetDPSError: setDPSError})
 				report.FilteredSetDPS = filtered
 				for _, note := range filterNotes {
-					log.Printf("leveling-bis: %s band %d %s %s: %s", spec, band, f.name, pass.name, note)
+					log.Printf("raid-bis: %s band %d %s %s: %s", spec, band, f.name, pass.name, note)
 				}
 				// "No primary stat ever published as 'not significant'"
 				// (this lane's brief, item 3) - clears Insignificant on
@@ -807,7 +807,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 						continue
 					}
 					notInSimWarned[row.ItemID] = true
-					log.Printf("leveling-bis: %s: WARNING item %d (%s) is not in this build's simdb.bin (simdb.Known false) - stripped by simdb.Attach's UnequipUnknown before every sim, published score-decided with sim_status=not_in_sim", spec, row.ItemID, row.ItemName)
+					log.Printf("raid-bis: %s: WARNING item %d (%s) is not in this build's simdb.bin (simdb.Known false) - stripped by simdb.Attach's UnequipUnknown before every sim, published score-decided with sim_status=not_in_sim", spec, row.ItemID, row.ItemName)
 				}
 
 				// This is the per-spec/band/faction breakdown the controller
@@ -815,14 +815,14 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 				// band, logged above), trinket-rank and verify seconds
 				// separately per faction, so a slow band/spec is visible
 				// without re-deriving it from timestamps.
-				log.Printf("leveling-bis: %s band %d %s: set DPS %.1f, trinket-rank %.1fs, effect-rank+set-completion %.1fs, verify %.1fs, %d no-source, %d cross-class set item(s) excluded, %d weapon candidate(s) with no dps (lane data-weapons' gap), %d rare-spawn drop(s) given way (%s), %d verify errors", spec, band, f.name, setDPS, trinketSeconds, effectSeconds, verifySeconds, len(pool.NoSource), len(pool.CrossClassSet), len(pool.NoDPSWeapon), pool.RareSpawnSkipped, rareSpawnSlotSummary(pool.Coverage), len(verifyErrors))
+				log.Printf("raid-bis: %s band %d %s: set DPS %.1f, trinket-rank %.1fs, effect-rank+set-completion %.1fs, verify %.1fs, %d no-source, %d cross-class set item(s) excluded, %d weapon candidate(s) with no dps (lane data-weapons' gap), %d rare-spawn drop(s) given way (%s), %d verify errors", spec, band, f.name, setDPS, trinketSeconds, effectSeconds, verifySeconds, len(pool.NoSource), len(pool.CrossClassSet), len(pool.NoDPSWeapon), pool.RareSpawnSkipped, rareSpawnSlotSummary(pool.Coverage), len(verifyErrors))
 				// lane rank-guardrails, guardrail A: one line per band+faction
 				// naming how much of the slot table a reader is actually
 				// looking at versus how much the ranker could see at all -
 				// the same coverage the published JSON's own Coverage field
 				// carries (report.go's coverageSummary), so a nightly log
 				// reader sees the honesty gap without opening the JSON.
-				log.Printf("leveling-bis: %s band %d %s: coverage %s", spec, band, f.name, coverageSummary(pool.Coverage))
+				log.Printf("raid-bis: %s band %d %s: coverage %s", spec, band, f.name, coverageSummary(pool.Coverage))
 			}
 		}
 	}
@@ -839,7 +839,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	if err := writeMarkdown(mdPath, specInfo, reports); err != nil {
 		return fmt.Errorf("writing %s: %w", mdPath, err)
 	}
-	log.Printf("leveling-bis: wrote %s and %s (%d client_unconfirmed item(s) excluded before ranking)", jsonPath, mdPath, unconfirmed)
+	log.Printf("raid-bis: wrote %s and %s (%d client_unconfirmed item(s) excluded before ranking)", jsonPath, mdPath, unconfirmed)
 	return nil
 }
 
@@ -925,12 +925,12 @@ func parseBands(s string) ([]int, error) {
 func writeHeapProfile(path string) {
 	f, err := os.Create(path)
 	if err != nil {
-		log.Printf("leveling-bis: -memprofile: creating %s: %v", path, err)
+		log.Printf("raid-bis: -memprofile: creating %s: %v", path, err)
 		return
 	}
 	defer f.Close()
 	runtime.GC()
 	if err := pprof.WriteHeapProfile(f); err != nil {
-		log.Printf("leveling-bis: -memprofile: writing %s: %v", path, err)
+		log.Printf("raid-bis: -memprofile: writing %s: %v", path, err)
 	}
 }

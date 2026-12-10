@@ -98,7 +98,7 @@ const (
 	// damage against a dummy (priest-holy measured 0.32 ± 0.14 at the
 	// damage specs' 500 iterations, 0.31 ± 0.05 at 8x).
 	healIterationScale = 8
-	// defaultBands is leveling-bis's own band list (its defaultBandsFlag).
+	// defaultBands is raid-bis's own band list (its defaultBandsFlag).
 	defaultBands = "20,30,40,50,60"
 	// bandStep is the width of a band: Gear.bandFor reads band N for
 	// levels N through N+9.
@@ -604,7 +604,7 @@ func (e engine) Measure(spec specs.Spec, req api.SimRequest) (measurement, error
 	inproc.Register()
 	if healing(spec) {
 		// A healer is measured over the profile's one stated fight
-		// (leveling-bis's healEngine.forProfile does the same).
+		// (raid-bis's healEngine.forProfile does the same).
 		req.Encounter.DurationSec = e.profile.DurationSec
 		req.Encounter.Variation = 0
 	}

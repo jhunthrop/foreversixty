@@ -50,7 +50,7 @@ const dpsRegressionTolerance = 0.01
 // Talents: truncating a guide's level-60 build to a lower level.
 //
 // Moved to sim/leveling (lane bis-all) so the leveling BiS pipeline
-// (sim/cmd/leveling-bis) can share the exact same rule instead of
+// (sim/cmd/raid-bis) can share the exact same rule instead of
 // approximating its own. talentNode/talentTree/talentsFile/
 // loadTalentTrees/guideBuildTalents/guideTalentTargets/
 // ladderTalentString now live there as leveling.TalentNode/
@@ -350,7 +350,7 @@ func loadRequiredLevelFloors(repoRoot, build string, items []buildItem) (map[int
 		} else if crafted[it.ID] || it.RequiredLevel == 0 {
 			// A recipe's product, or a row with no required level at all
 			// (Forever-new items ship required_level 0 -- a data gap, the
-			// same gate sim/cmd/leveling-bis applies), floors at its item
+			// same gate sim/cmd/raid-bis applies), floors at its item
 			// level's proxy.
 			floors[it.ID] = leveling.ItemLevelProxyRequiredLevel(it.ItemLevel)
 		}

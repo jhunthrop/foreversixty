@@ -520,7 +520,7 @@ list below is what the script does and what to check when it stops.
     the `Item` table (5). A cleared row keeps `stats_source: "classic-db"`: the item is in
     Forever, but its numbers are still 1.12's, and about one in six such rows differs once
     Forever's own numbers are known. So the ranker holds it to the doubt margin
-    (`sim/cmd/leveling-bis/confirmed.go`) and the site keeps its "1.12 stats" tag. See
+    (`sim/cmd/raid-bis/confirmed.go`) and the site keeps its "1.12 stats" tag. See
     `design/reviews/2026-11-05-client-unconfirmed.md`.
   - **Effect text and structured stats come from classic-db's own `spell_template`
     first** (classicdb-fidelity lane, 2026-09-30), not the Forever client's `Spell.csv`:

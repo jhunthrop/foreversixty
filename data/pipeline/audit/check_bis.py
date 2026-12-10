@@ -1,9 +1,9 @@
 """Check F: every band/faction/slot pick in `bis/*.json` against the rules
-`sim/cmd/leveling-bis` itself is supposed to have already enforced --
+`sim/cmd/raid-bis` itself is supposed to have already enforced --
 existence, level, faction, source provenance, two-hand/off-hand and
 uniqueness. Re-checking a generator's own output after the fact is exactly
 what this audit is for: `pipeline.proficiency` (already the ported form of
-`sim/cmd/leveling-bis/eligible.go`'s own armour/weapon tables, per that
+`sim/cmd/raid-bis/eligible.go`'s own armour/weapon tables, per that
 module's own doc) is not re-applied item-by-item here because
 items/<class-slug>.json is itself already filtered through
 `pipeline.proficiency.can_equip` at generation time (`pipeline.normalize.
@@ -27,7 +27,7 @@ PRIMARY_SOURCE = (
     "+ source-name index), leveling.QuestFloor rule (quest level - 3)"
 )
 
-#: `sim/cmd/leveling-bis`'s own leveling.QuestFloor rule, restated here
+#: `sim/cmd/raid-bis`'s own leveling.QuestFloor rule, restated here
 #: (the brief's own instruction) rather than imported -- this is a Go
 #: package the pipeline's Python audit cannot import.
 QUEST_FLOOR_OFFSET = 3
@@ -57,13 +57,13 @@ def _pvp_labels(source: dict) -> list[str]:
 
 def _source_name_index(loot: dict) -> dict[str, set[int]]:
     """Human-readable source name -> item ids it lists, built the same way
-    `leveling-bis`'s own `source` strings are built (`crafted:<profession>`
+    `raid-bis`'s own `source` strings are built (`crafted:<profession>`
     and `rep:*`/`vendor:*` sources by their own `name`; a boss drop by
     `"<instance name>: <boss name>"`) -- what a bis pick's own `source`
     string is checked against.
 
     A raid/dungeon pick's own `source` is not always the full "<instance>:
-    <boss>" form -- `sim/cmd/leveling-bis`'s own report sometimes shortens
+    <boss>" form -- `sim/cmd/raid-bis`'s own report sometimes shortens
     it to just the instance name (observed on the real build: Dark Storm
     Gauntlets, item 21585, source `"Ahn'Qiraj"` alone, even though the
     item is only on one (unnamed) boss's own list). The plain instance name
@@ -79,7 +79,7 @@ def _source_name_index(loot: dict) -> dict[str, set[int]]:
         bucket.update(source.get("trash") or [])
         # bis-ranker-integrity-4, 2026-09-30: a pvp pick's `source` is the
         # ranker's own "PvP rank N · <title> · <Faction>" label
-        # (`pvpSourceLabel`, sim/cmd/leveling-bis/band.go), not the
+        # (`pvpSourceLabel`, sim/cmd/raid-bis/band.go), not the
         # source's bare `name` ("Rank 9 (Alliance)"), so that label keys
         # the same bucket; a vendor row that inherited the rank shows the
         # same label and its item is on the pvp source too.
@@ -90,7 +90,7 @@ def _source_name_index(loot: dict) -> dict[str, set[int]]:
             boss_name = f"{name}: {boss.get('name', '')}"
             index.setdefault(boss_name, set()).update(boss.get("items", []))
     # quest-faction lane, 2026-09-29: a quest pick's `source` is now the
-    # quest's own name (one itemSource per quest in leveling-bis's loader),
+    # quest's own name (one itemSource per quest in raid-bis's loader),
     # not the flat "Quests" bucket, so every quest name maps to the items
     # its records reward.
     for item_id, quests in (loot.get("quests") or {}).items():

@@ -1,7 +1,7 @@
 // Package inproc runs a plain (non-weights, non-bulk) DPS sim in this
 // process, the same pipeline sim/cmd/forever-sim's execute() runs:
 // request.BuildWith, simdb.Attach, the engine's concurrent entry point,
-// simdrain.ToResult, adapter.DPS. sim/cmd/leveling-bis and
+// simdrain.ToResult, adapter.DPS. sim/cmd/raid-bis and
 // sim/cmd/talent-search both need it; this is the one copy.
 package inproc
 

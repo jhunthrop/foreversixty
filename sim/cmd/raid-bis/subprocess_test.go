@@ -9,11 +9,11 @@ import (
 )
 
 // fakeLevelingBisScript writes a tiny shell script standing in for the
-// real leveling-bis binary that runAllSpecsIsolated/runSpecSubprocess
+// real raid-bis binary that runAllSpecsIsolated/runSpecSubprocess
 // would otherwise re-exec (os.Args[0]) - never the real thing: a real
 // -all run takes 13 minutes and a lot of memory, exactly what this
 // lane's brief says never to run from a test. The script ignores its
-// flag arguments (real leveling-bis flags, which a plain shell script
+// flag arguments (real raid-bis flags, which a plain shell script
 // need not parse) and behaves per env var:
 //
 //	LBIS_FAKE_BEHAVIOR=fail  -> prints to stderr, exits 1
@@ -22,11 +22,11 @@ import (
 func fakeLevelingBisScript(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	path := filepath.Join(dir, "fake-leveling-bis.sh")
+	path := filepath.Join(dir, "fake-raid-bis.sh")
 	script := `#!/bin/sh
 case "$LBIS_FAKE_BEHAVIOR" in
   fail)
-    echo "fake leveling-bis: forced failure" >&2
+    echo "fake raid-bis: forced failure" >&2
     exit 1
     ;;
   hang)
@@ -130,7 +130,7 @@ func TestRunAllSpecsIsolatedOneFailureFailsTheRunButNotBeforeTryingEveryOne(t *t
 }
 
 func TestRunUnknownRepoRootErrors(t *testing.T) {
-	err := run("leveling-bis", []string{"-repo-root", t.TempDir()})
+	err := run("raid-bis", []string{"-repo-root", t.TempDir()})
 	if err == nil {
 		t.Fatal("run with a repo-root that has no data/curated/specs.json: want an error, got nil")
 	}
@@ -140,7 +140,7 @@ func TestRunUnknownRepoRootErrors(t *testing.T) {
 }
 
 func TestRunInvalidBandsErrors(t *testing.T) {
-	err := run("leveling-bis", []string{"-repo-root", repoRootFixture, "-bands", "not-a-number"})
+	err := run("raid-bis", []string{"-repo-root", repoRootFixture, "-bands", "not-a-number"})
 	if err == nil {
 		t.Fatal("run with -bands not-a-number: want an error, got nil")
 	}
@@ -156,14 +156,14 @@ func TestRunMissingActiveBuildFileErrors(t *testing.T) {
 	if err := writeFile(t, filepath.Join(dir, "data", "curated", "specs.json"), `[]`); err != nil {
 		t.Fatal(err)
 	}
-	err := run("leveling-bis", []string{"-repo-root", dir})
+	err := run("raid-bis", []string{"-repo-root", dir})
 	if err == nil {
 		t.Fatal("run with no active-build.json and no -build flag: want an error, got nil")
 	}
 }
 
 func TestRunFlagParseErrorIsReturnedNotFatal(t *testing.T) {
-	err := run("leveling-bis", []string{"-not-a-real-flag"})
+	err := run("raid-bis", []string{"-not-a-real-flag"})
 	if err == nil {
 		t.Fatal("run with an unknown flag: want an error, got nil")
 	}

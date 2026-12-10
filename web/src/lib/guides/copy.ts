@@ -102,7 +102,7 @@ export const guidesCopy = {
   /** What the band's best-in-slot set and buffs already give toward a cap (`baseline` less its
    *  talents, which `capFrom` names one by one): "10.2% hit from BiS gear and buffs". Not "built
    *  in": two specs with the same talents differ here because their sets differ. `sources` is
-   *  what the ranker counts besides talents (`sim/cmd/leveling-bis/hitcap.go`, `expertisecap.go`). */
+   *  what the ranker counts besides talents (`sim/cmd/raid-bis/hitcap.go`, `expertisecap.go`). */
   capOnSet: (percent: string, stat: string, sources: string): string =>
     `${percent}% ${stat} from BiS ${sources}`,
   /** The hit that set is still short of the cap. */

@@ -394,7 +394,7 @@ def _bis_weights_lua(bis: dict) -> list[str]:
     only (AddonBisBand.weights' own filter) -- the nightly measured weights
     Tooltip.verdictFor scores a hovered item against, in preference to the
     curated static `weights` table above (lane addon-tooltip-polish item
-    4). A spec/band leveling-bis has not measured yet simply has no key,
+    4). A spec/band raid-bis has not measured yet simply has no key,
     the same "absent, not empty" rule build_bis's own docstring states for
     a spec with no bis/<spec>.json at all."""
     lines = ["\tbis_weights = {"]

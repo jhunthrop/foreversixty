@@ -966,7 +966,7 @@ func weightsOf(res *proto.StatWeightsResult, req api.SimRequest, table func(*pro
 		// must not flip its sign the way dividing the signed weight
 		// above does. sim/core/statweight.go's own calcEpResults
 		// divides its stdev by math.Abs(reference weight) for exactly
-		// this reason; this lane's leveling-bis command published a
+		// this reason; this lane's raid-bis command published a
 		// band-60 warlock-destruction weights_reason with error
 		// -5.7 on spell_power (bis-ranker-integrity-11's own repro)
 		// before this Abs was added, because scale here was negative

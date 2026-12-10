@@ -2246,7 +2246,7 @@ func writeMarkdown(path string, spec specInfo, reports []bandReport) error {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "# Leveling BiS: %s\n\n", spec.Name)
-	fmt.Fprintf(&b, "Prototype output of `sim/cmd/leveling-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.\n\n")
+	fmt.Fprintf(&b, "Prototype output of `sim/cmd/raid-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.\n\n")
 	// Caster sweep, bis-ranker-integrity-4 lane, item 3: this sentence
 	// used to name Earthweave Cloak as one of the two unified-crit
 	// examples, but the build's own item file no longer states that

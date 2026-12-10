@@ -234,7 +234,7 @@ func runRaceSweep(runner engineRunner, cfg raceSweepConfig, resolveLayout talent
 		if err != nil {
 			return fmt.Errorf("band %d %s %s: %w", b.Band, b.Preset, b.Faction, err)
 		}
-		log.Printf("leveling-bis: race sweep %s band %d %s %s: %s", cfg.Spec, b.Band, b.Preset, b.Faction, formatRaceSweep(sweep))
+		log.Printf("raid-bis: race sweep %s band %d %s %s: %s", cfg.Spec, b.Band, b.Preset, b.Faction, formatRaceSweep(sweep))
 		out = append(out, bandRaceSweep{Band: b.Band, Preset: b.Preset, Faction: b.Faction, PublishedRace: b.Race, Sweep: sweep})
 	}
 	raw, err := json.MarshalIndent(out, "", "  ")

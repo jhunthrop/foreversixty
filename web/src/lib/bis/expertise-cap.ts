@@ -13,7 +13,7 @@ export interface ExpertiseCapLine {
 
 /**
  * Whether anything the band's character wears or talents into gives Expertise (`baseline`, from
- * `sim/cmd/leveling-bis/expertisecap.go`: gear and talents). No Forever item carries the stat,
+ * `sim/cmd/raid-bis/expertisecap.go`: gear and talents). No Forever item carries the stat,
  * so for most specs it is 0, and a cap line for a stat the player cannot raise reads as a
  * joke; Combat's Weapon Expertise and a bear's 8% are what make it worth a line.
  */

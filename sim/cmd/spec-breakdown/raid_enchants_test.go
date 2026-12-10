@@ -7,7 +7,7 @@ import (
 )
 
 // The raid pass ranks and measures every published set wearing its
-// permanent enchants (leveling-bis enchants.go), and the entry's slots
+// permanent enchants (raid-bis enchants.go), and the entry's slots
 // carry them as enchant_id. A breakdown that read the items alone simmed a
 // raid caster 8 to 10% under its own published set_dps (2026-11-11), so the
 // request wears what the entry wears.

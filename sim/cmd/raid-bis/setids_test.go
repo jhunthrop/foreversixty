@@ -99,5 +99,5 @@ func TestEngineImplementedSetIDs(t *testing.T) {
 		}
 		return
 	}
-	t.Errorf("%s is stale against the engine's item set registrations; run FOREVER_UPDATE_SETIDS=1 go test ./cmd/leveling-bis -run TestEngineImplementedSetIDs and review the diff", setidsFile)
+	t.Errorf("%s is stale against the engine's item set registrations; run FOREVER_UPDATE_SETIDS=1 go test ./cmd/raid-bis -run TestEngineImplementedSetIDs and review the diff", setidsFile)
 }

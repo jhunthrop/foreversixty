@@ -4,7 +4,7 @@ class can equip at that band's level.
 One rule decides who can use an item, upstream of every surface that proposes one: the
 client's `ItemSparse.AllowableClass` and the class's armour and weapon skills
 (`pipeline.normalize.gear.build_class_items` writes items/<class>.json through it, and
-`sim/cmd/leveling-bis` sources its candidates from that file and gates armour by level).
+`sim/cmd/raid-bis` sources its candidates from that file and gates armour by level).
 The API's Next upgrades, the Discord /char panel and the addon's Data.lua all read the BiS
 files, so holding the files to the rule holds every surface to it.
 

@@ -34,7 +34,7 @@ import (
 )
 
 // publishedRepoRoot is this repository's own real root: three levels
-// up from this package (sim/cmd/leveling-bis -> sim/cmd -> sim ->
+// up from this package (sim/cmd/raid-bis -> sim/cmd -> sim ->
 // repo root).
 const publishedRepoRoot = "../../.."
 
@@ -143,7 +143,7 @@ func checkPublishedSpecFile(t *testing.T, path string) {
 // Ripper 2164, dps 33.89; Ardent Custodian 868, dps 32.86) genuinely
 // out-DPS band 30's (Royal Diplomatic Scepter 9457, dps 23.04;
 // Ironspine's Fist 7687, dps 22.92). Traced with a local, uncommitted
-// `go run ./sim/cmd/leveling-bis -spec rogue-assassination -bands
+// `go run ./sim/cmd/raid-bis -spec rogue-assassination -bands
 // 30,40` against this build's own simdb.bin (copied from the main
 // checkout for the trace only, per this lane's own instructions -
 // never committed): the engine's own log named the cause directly -
@@ -584,7 +584,7 @@ func checkOffHandAlternatives(t testing.TB, slotLabel func(string) string, specS
 
 // publishedCandidates is the item lookup a published file is checked
 // against: every class row, with client_unconfirmed kept only for the
-// active build (the one the nightly re-ranks; leveling-bis never ranks
+// active build (the one the nightly re-ranks; raid-bis never ranks
 // such an item since task L1.6). An older build's files were ranked
 // before that rule and are never re-ranked, so its unconfirmed items are
 // tolerated.
@@ -626,7 +626,7 @@ func unconfirmedError(what string, id int, name string, c candidate) string {
 	if !c.ClientUnconfirmed {
 		return ""
 	}
-	return fmt.Sprintf("%s %d (%s) is client_unconfirmed; leveling-bis never ranks one (task L1.6)", what, id, name)
+	return fmt.Sprintf("%s %d (%s) is client_unconfirmed; raid-bis never ranks one (task L1.6)", what, id, name)
 }
 
 // checkWeightsCoverSpecStats applies check (8): the published weights

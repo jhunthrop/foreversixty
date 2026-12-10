@@ -11,7 +11,7 @@
 // This module never invents a second stat vocabulary or a second significance test:
 // `statLabel` (weights.ts) is the single source for a stat's plain name, and
 // `isSignificant` (also weights.ts) reads whatever `insignificant` flag already rode in on
-// the wire -- for a BiS page's weights this is sim/cmd/leveling-bis/report.go's own,
+// the wire -- for a BiS page's weights this is sim/cmd/raid-bis/report.go's own,
 // stricter-than-the-general-tool call (an error under 25% of the weight's own value; see
 // that file's isWeightSignificant), computed once, in Go, and never recomputed here. This
 // file only adds the two things neither of those owns: a class-aware override for a stat

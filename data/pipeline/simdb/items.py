@@ -58,7 +58,7 @@ ALLOWABLE_ALL_CLASSES = -1
 #: on 2026-09-28 (the night-bis-sources lane, which fixed the PLANNER's own
 #: relic gap): four real client relics (Idol of the Moon 23197, Totem of the
 #: Storm 23199, Totem of Thunder 228176, Howling Idol 272427) were published
-#: leveling-bis picks with no `simitems.json` row at all, so `simdb.Attach`'s
+#: raid-bis picks with no `simitems.json` row at all, so `simdb.Attach`'s
 #: `UnequipUnknown` stripped every one of them the same way a classic-db-only
 #: id used to. `SLOT_BY_INVENTORY_TYPE` files a relic under the ranged slot
 #: (same as a bow or wand, `normalize/gear.py`'s own comment), so this does

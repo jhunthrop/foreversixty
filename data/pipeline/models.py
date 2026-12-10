@@ -310,7 +310,7 @@ class GearItem(BaseModel):
     #: `dagger`) for a `main_hand`/`off_hand` row; `two_hand` above already
     #: carries the one/two-handed distinction, so `axe`/`mace`/`sword` cover
     #: both. `None` for a non-weapon row, or a weapon row whose SubclassID
-    #: this table does not (yet) map -- `sim/cmd/leveling-bis`'s
+    #: this table does not (yet) map -- `sim/cmd/raid-bis`'s
     #: `weapon_requirements.go` (`bis-ranker-integrity-6` lane) gates a
     #: caster's/hunter's ranged slot by this field, treating `None` the same
     #: as "unknown, exclude it" rather than guessing a type.
@@ -321,7 +321,7 @@ class GearItem(BaseModel):
     #: lists side by side with its re-itemised copy in the same source
     #: (the ninth wow-player sweep's Grand Marshal's Stave/High Warlord's
     #: War Staff finding). `None` for every other row, including the
-    #: replacement itself. `sim/cmd/leveling-bis` (Go) is meant to treat a
+    #: replacement itself. `sim/cmd/raid-bis` (Go) is meant to treat a
     #: row with this set as never a pick candidate -- not yet wired there,
     #: see the lane report.
     superseded_by: int | None = None
@@ -340,11 +340,11 @@ class GearItem(BaseModel):
     #: ItemSparse.MinFactionID and MinReputation
     #: (`pipeline.normalize.gear.reputation_for`). `None` for none, and for a
     #: classic-db or wowhead row. The BiS ranker gates every source of the item
-    #: on it (sim/cmd/leveling-bis/reputation.go).
+    #: on it (sim/cmd/raid-bis/reputation.go).
     reputation: ItemReputation | None = None
     #: Round 9 (ranker lane): the client's ItemSparse.LimitCategory, the
     #: "Unique-Equipped: <family> (1)" line. `None` for none. The BiS ranker never
-    #: pairs two items of one category (sim/cmd/leveling-bis/pair.go).
+    #: pairs two items of one category (sim/cmd/raid-bis/pair.go).
     limit_category: int | None = None
     #: The client's own item shape, Item.ClassID, SubclassID and
     #: InventoryType (items.json's same three columns), so a page can apply
@@ -513,7 +513,7 @@ class LootSource(BaseModel):
     #: for a `pvp` kind source only -- fourth wow-player sweep, item 2:
     #: the bare bucket name ("Rank 9 (Alliance)") never named the
     #: quartermaster's own title ("Master Sergeant"), which
-    #: `sim/cmd/leveling-bis` (Go, band.go's pvpSourceLabel) and the
+    #: `sim/cmd/raid-bis` (Go, band.go's pvpSourceLabel) and the
     #: web (`web/src/lib/bis/copy.ts`'s own mirrored table) both need to
     #: publish "PvP rank 9 · Master Sergeant · Alliance" instead. `None`
     #: for every other kind, and for a pvp source whose rank falls
@@ -658,7 +658,7 @@ class QuestSource(BaseModel):
     #: `SrcItemId`/`ReqItemId1-4`, resolved through the quest's
     #: `PrevQuestId` chain -- are themselves only obtainable from a
     #: source `opens` is already set on: a raid boss drop directly, or
-    #: another such quest, recursively. `sim/cmd/leveling-bis/data.go`'s
+    #: another such quest, recursively. `sim/cmd/raid-bis/data.go`'s
     #: `itemSource.Opens` carries this through so the leveling ranker
     #: gates a quest-sourced legendary or raid-chain reward exactly the
     #: way it already gates a direct raid drop.
@@ -919,7 +919,7 @@ class AddonRotationBand(BaseModel):
 
 
 class AddonBisAlternative(BaseModel):
-    """One of a BiS pick's runners-up (leveling-bis's `runners_up`, the next
+    """One of a BiS pick's runners-up (raid-bis's `runners_up`, the next
     two candidates by its own ranking): the item a player who cannot get
     the pick falls back on, in the same ids-only shape as the pick."""
 
@@ -931,16 +931,16 @@ class AddonBisAlternative(BaseModel):
 
 
 class AddonBisKindEntry(BaseModel):
-    """The best item of one source kind for a slot (leveling-bis's `by_kind`, its
+    """The best item of one source kind for a slot (raid-bis's `by_kind`, its
     chained `next` flattened, best rank first): what the slot shows in game when
     the player turned the pick's own kinds off (the addon's source filter, the
     twin of the site's; design/specs/2026-11-13-addon-source-filter.md)."""
 
     item_id: int
     #: One of pipeline.addonbis.SOURCE_KIND_CODES' keys: the entry's own
-    #: `source_kind` when leveling-bis names one, else its by_kind key.
+    #: `source_kind` when raid-bis names one, else its by_kind key.
     source_kind: str
-    #: The short place, as on AddonBisItem.source; empty for none. leveling-bis's
+    #: The short place, as on AddonBisItem.source; empty for none. raid-bis's
     #: dps_delta is not carried: the addon prices the gap from the two items' stats,
     #: as it prices every other gap, which keeps a fifth of the tail out of Data.lua.
     source: str = ""
@@ -953,7 +953,7 @@ class AddonBisKindEntry(BaseModel):
     #: addon's filter holds it to PvP as well (pipeline.addonbis.PVP_GATED_KINDS).
     pvp_gate: bool = False
     #: The ids the pair's first slot must not hold for this entry to be usable
-    #: (leveling-bis's `not_with`, its own id included for a unique item); carried
+    #: (raid-bis's `not_with`, its own id included for a unique item); carried
     #: only on a pair's second slot (finger2, trinket2, off_hand), the one that reads it.
     not_with: list[int] = []
 
@@ -965,30 +965,30 @@ class AddonBisItem(BaseModel):
     rest is prose a player reading a tooltip has no use for)."""
 
     item_id: int
-    #: One of pipeline.addonbis.SOURCE_KIND_CODES' keys (leveling-bis's own
+    #: One of pipeline.addonbis.SOURCE_KIND_CODES' keys (raid-bis's own
     #: sourceKindPriority list: quest, dungeon, crafted, rep, pvp, world,
     #: raid). Kept as the full word here -- render_lua is what encodes it
     #: down to one letter for size; the JSON stays readable.
     source_kind: str
-    #: leveling-bis's own short place: "Wailing Caverns: Mutanus the
+    #: raid-bis's own short place: "Wailing Caverns: Mutanus the
     #: Devourer" (instance: boss), a quest name, or a profession name for a
     #: crafted pick (report.go's own `source` string) -- the tooltip's
     #: muted source line (lane addon-tooltip-polish item 1: no reader-
     #: facing surface may show a bare "Source: Crafted" again). Empty for a
-    #: pick leveling-bis wrote with no `source` at all, which the addon
+    #: pick raid-bis wrote with no `source` at all, which the addon
     #: reads as "show no source line" rather than a placeholder.
     source: str = ""
     #: The pick's drop chance at `source` as a fraction (0.14 is 14 percent),
-    #: from leveling-bis's own `chance` (the loot table's per-item drop rate,
+    #: from raid-bis's own `chance` (the loot table's per-item drop rate,
     #: percent / 100). None when the pick is not a drop or the loot table
-    #: states no rate for it, and for a bis file written before leveling-bis
+    #: states no rate for it, and for a bis file written before raid-bis
     #: emitted the field.
     chance: float | None = None
-    #: Up to two runners-up (leveling-bis's `runners_up`), best first. For a
-    #: bis file written before leveling-bis emitted that field, the first two
+    #: Up to two runners-up (raid-bis's `runners_up`), best first. For a
+    #: bis file written before raid-bis emitted that field, the first two
     #: of the row's own `alternatives` list instead (pipeline.addonbis._pick).
     alternatives: list[AddonBisAlternative] = []
-    #: The source filter's facts about the pick itself (leveling-bis's `kinds`,
+    #: The source filter's facts about the pick itself (raid-bis's `kinds`,
     #: `standing`, `kind_standings`, `two_hand`, `not_with`): every filter kind the
     #: pick can be had from when there is more than its source_kind's own, the
     #: standing each gated kind asks, whether it is a two-hander, and the ids the
@@ -1007,8 +1007,8 @@ class AddonBisItem(BaseModel):
 
 
 class AddonHitToCap(BaseModel):
-    """A band's distance to the hit cap (leveling-bis's `hit_to_cap`, written from the
-    engine's hit profile, sim/cmd/leveling-bis/hitcap.go), as the Gear tab's hit line
+    """A band's distance to the hit cap (raid-bis's `hit_to_cap`, written from the
+    engine's hit profile, sim/cmd/raid-bis/hitcap.go), as the Gear tab's hit line
     reads it: each part is (percent still to gain, the cap it counts toward), one decimal.
     The caps are pipeline.addonbis' SPECIAL_HIT_CAP, WHITE_HIT_CAP and SPELL_HIT_CAP (9%
     for special attacks and ranged shots against a target three levels up, 28% for a dual
@@ -1027,7 +1027,7 @@ class AddonHitToCap(BaseModel):
 
 
 class AddonBisConditions(BaseModel):
-    """What the raid preset's list was ranked under (leveling-bis's `presets.raid`), for
+    """What the raid preset's list was ranked under (raid-bis's `presets.raid`), for
     the Gear tab's Conditions hover: the label and each group's names, joined for display
     in the file's own order, so one string stands for a group every spec shares."""
 
@@ -1039,7 +1039,7 @@ class AddonBisConditions(BaseModel):
 
 class AddonBisBand(BaseModel):
     """One level's leveling BiS, both factions inline (addonbis.py's own
-    regrouping of leveling-bis's flat per-(band, faction) list -- see that
+    regrouping of raid-bis's flat per-(band, faction) list -- see that
     module's docstring). `new_at_band[faction]` is the item ids newly best
     at this band, a subset of that faction's own `factions[faction]`
     values -- the tooltip's "(new at <band>)" tag reads it by id."""
@@ -1049,18 +1049,18 @@ class AddonBisBand(BaseModel):
     factions: dict[str, dict[str, AddonBisItem]]
     #: faction -> item ids newly best at this band.
     new_at_band: dict[str, list[int]] = {}
-    #: This band's own measured stat weights (leveling-bis's own `weights`
+    #: This band's own measured stat weights (raid-bis's own `weights`
     #: list on its flat per-(band, faction) report), significant entries
     #: only, rounded for size (lane addon-tooltip-polish item 4). Weights
     #: do not vary by faction for a given spec/band in practice (race
     #: changes the sim's race, not the stat weights it measures), so
     #: pipeline.addonbis keeps the first faction's own list rather than
-    #: one per faction. Empty when leveling-bis has not measured this
+    #: one per faction. Empty when raid-bis has not measured this
     #: band/spec yet -- the tooltip's verdict falls back to the curated
     #: static table (ns.Data.weights) in that case.
     weights: dict[str, float] = {}
     #: faction -> this band's distance to the hit cap (AddonHitToCap). A faction is
-    #: absent where leveling-bis published no `hit_to_cap` (a healer, a tank, or a file
+    #: absent where raid-bis published no `hit_to_cap` (a healer, a tank, or a file
     #: written before the key); the race can move it (a racial weapon skill), so each
     #: faction keeps its own.
     hit_to_cap: dict[str, AddonHitToCap] = {}
@@ -1189,7 +1189,7 @@ class AddonData(BaseModel):
     #: missing curated/apl entry (the two directories have different
     #: maturity, hence the different rule).
     bis: dict[str, list[AddonBisBand]] = {}
-    #: Keyed by spec, the same shape as `bis`, for the bands leveling-bis also ranked
+    #: Keyed by spec, the same shape as `bis`, for the bands raid-bis also ranked
     #: under its raid preset (level 60 today): the Gear tab's Raid-ready list. Only the
     #: Gear tab reads it; every other surface keeps the bare list.
     bis_raid: dict[str, list[AddonBisBand]] = {}
@@ -1225,7 +1225,7 @@ class AddonData(BaseModel):
     #: fills. Once per id; the packed pick strings are unchanged.
     bis_names: dict[int, str] = {}
     #: The weapons among bis_names -> their own dps at one decimal, from
-    #: items/<class>.json's `dps` (what sim/cmd/leveling-bis ranks on).
+    #: items/<class>.json's `dps` (what sim/cmd/raid-bis ranks on).
     bis_dps: dict[int, float] = {}
     #: Every distinct source place a by_kind entry names, the most used first:
     #: Data.lua's `bisSources` list, which the packed by-kind tail indexes into

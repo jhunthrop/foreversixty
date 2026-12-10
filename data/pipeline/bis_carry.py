@@ -36,7 +36,7 @@ from typing import Any
 #: The `empty_reason` a slot whose carried pick the new client lacks is published with.
 NOT_IN_CLIENT_REASON = "not_in_client"
 
-#: The slot-row lists that hold other candidates (sim/cmd/leveling-bis/report.go).
+#: The slot-row lists that hold other candidates (sim/cmd/raid-bis/report.go).
 CANDIDATE_LISTS = ("alternatives", "runners_up")
 
 

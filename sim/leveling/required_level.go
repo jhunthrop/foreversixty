@@ -1,7 +1,7 @@
 package leveling
 
 // EffectiveRequiredLevel is the level gate a gear candidate really has,
-// shared by the leveling BiS pipeline (sim/cmd/leveling-bis's
+// shared by the leveling BiS pipeline (sim/cmd/raid-bis's
 // eligible.go/data.go) and the rotation ladder (sim/request/ladder.go's
 // pickGearItem) so a level-10 character is never handed a level-60
 // quest reward or crafted item either place.
@@ -65,7 +65,7 @@ func LowestFloor(floors []int) int {
 // crafted item Go itself must estimate a level floor for (loot.json's
 // crafted source carries no recipe skill level today): min(60,
 // item_level-5), floored at 0. Kept as its own named function rather
-// than inlined at each call site so the two Go callers (leveling-bis's
+// than inlined at each call site so the two Go callers (raid-bis's
 // data.go, the ladder's ladder.go) and the Python formula stay
 // visibly, deliberately the same number.
 func ItemLevelProxyRequiredLevel(itemLevel int) int {

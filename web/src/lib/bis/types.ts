@@ -14,13 +14,13 @@ export type RateUnit = 'DPS' | 'HPS';
 export interface BisStatWeight {
   stat: string;
   weight: number;
-  /** The sweep's standard error on `weight` (leveling-bis writes it since 2026-09-28). */
+  /** The sweep's standard error on `weight` (raid-bis writes it since 2026-09-28). */
   error?: number;
   /** `true` when the error is over a quarter of the weight: shown faint, never trusted. */
   insignificant?: boolean;
   /** `'rating'` for a rating-family stat (hit, crit, dodge, parry, block, defense) --
    *  `weight`/`error` above are per RATING POINT (the number on an item's own tooltip,
-   *  e.g. "+14 Crit"), not per percent (`sim/cmd/leveling-bis/report.go`'s own
+   *  e.g. "+14 Crit"), not per percent (`sim/cmd/raid-bis/report.go`'s own
    *  `publishWeightRatingUnits`). Absent for every other stat (Agility, AP, RAP, SP, ...):
    *  today's flat, weight-per-point-of-the-stat-itself semantics, unchanged. */
   unit?: 'rating';
@@ -37,7 +37,7 @@ export interface BisStatWeight {
   weight_per_percent?: number;
   /** `weight` (already per point) divided by this band's `scale_reference_stat`'s own
    *  `weight` -- the SimulationCraft-familiar convention this lane's brief asks for
-   *  (`sim/cmd/leveling-bis/report.go`'s own `normalizeScaleFactors`): the single
+   *  (`sim/cmd/raid-bis/report.go`'s own `normalizeScaleFactors`): the single
    *  highest-weighted PER-POINT stat reads exactly `1`, every other stat a fraction of it.
    *  Absent on a file published before this lane -- `panel-view.ts`'s `scaleRowsFor`
    *  computes it client-side from `weight`/`error`/the band's own `reference_dps_per_point`
@@ -61,7 +61,7 @@ export interface BisStatWeight {
  * file checks for that with `hasKnownSource` (`source-cell.ts`) before trusting `item_id`
  * and friends, the same discipline `sourceBadgeLabel` already applies to `source_kind`.
  */
-/** The set bonus a pick was adopted for (`sim/cmd/leveling-bis/sets.go`'s `setBonusNote`):
+/** The set bonus a pick was adopted for (`sim/cmd/raid-bis/sets.go`'s `setBonusNote`):
  *  the ranker wears this piece to complete `pieces` of `set`, not for its own stats. */
 export interface BisSetBonus {
   set: string;
@@ -99,13 +99,13 @@ export interface BisSlot {
    *  `effect_not_modelled`. */
   empty_reason?: string;
   /** The pick's own proc or use effect is not simulated (`hasImplementedEffect`,
-   *  `sim/cmd/leveling-bis/report.go`) -- the row was ranked on its stats alone, which can
+   *  `sim/cmd/raid-bis/report.go`) -- the row was ranked on its stats alone, which can
    *  let an unmodelled-effect item win by a margin smaller than its own blind spot (fourth
    *  wow-player sweep, day 3: "Serenity Field"). Never conflated with `empty_reason`'s own
    *  `effect_not_modelled` value, which describes an EMPTY slot with no sourced candidate at
    *  all, not a flag on a filled pick. */
   effect_unmodelled?: boolean;
-  /** `"not_in_sim"` (`sim/cmd/leveling-bis/report.go`'s own `notInSimReason`) when this
+  /** `"not_in_sim"` (`sim/cmd/raid-bis/report.go`'s own `notInSimReason`) when this
    *  row's own pick carries an item id this build's embedded item database does not have
    *  -- the pick stays score-decided (never sim-verified), `verified` is forced `false`,
    *  and no `sim_dps`/`dps_delta`/`swap_note` is ever published for it (report.go's own
@@ -116,7 +116,7 @@ export interface BisSlot {
   sim_status?: string;
   swap_note?: string;
   /** This row's own pick's measured DPS advantage over the one comparator a real swap sim
-   *  actually measured it against, in that same run (`sim/cmd/leveling-bis/report.go`'s own
+   *  actually measured it against, in that same run (`sim/cmd/raid-bis/report.go`'s own
    *  `slotRow.DPSDelta`) -- always real and always non-negative, unlike the two absolute
    *  numbers `swap_note` may embed (each a full-set snapshot at the moment ITS OWN slot was
    *  decided, which can silently disagree with the band's own published `set_dps` and with
@@ -126,7 +126,7 @@ export interface BisSlot {
    *  row never compared to anything a sim actually measured, carries no `dps_delta` key at
    *  all. */
   dps_delta?: number | null;
-  /** The next-best sourced candidates after this row's own pick (`sim/cmd/leveling-bis/
+  /** The next-best sourced candidates after this row's own pick (`sim/cmd/raid-bis/
    *  report.go`'s own `slotRow.Alternatives`) -- up to three, ties (identical score to the
    *  pick) ranked first with `dps_delta` 0, then the next-best by score. Optional: a file
    *  published before this field existed carries no `alternatives` key at all;
@@ -134,7 +134,7 @@ export interface BisSlot {
    *  same discipline it already applies to `coverage`/`new_at_band`. A separate lane renders
    *  this list -- this lane only carries the data through. */
   alternatives?: BisAlternative[];
-  /** The source-filter fields (`sim/cmd/leveling-bis/source_filter.go`; `source-filter.ts`
+  /** The source-filter fields (`sim/cmd/raid-bis/source_filter.go`; `source-filter.ts`
    *  resolves them). All optional: a file published before them loads unchanged, and a row
    *  without `by_kind` simply has nothing to fall back to under a filter.
    *  `kinds`: the pick's filter kinds when it has more than one (else its `source_kind`'s). */
@@ -161,7 +161,7 @@ export interface BisSlot {
  *  into `world` (`source-filter.ts`'s `filterKindOfSource`). */
 export type SourceFilterKind = 'dungeon' | 'raid' | 'world' | 'quest' | 'crafted' | 'rep' | 'vendor' | 'pvp';
 
-/** One `BisSlot.by_kind` entry (`sim/cmd/leveling-bis/source_filter.go`'s `byKindRow`). */
+/** One `BisSlot.by_kind` entry (`sim/cmd/raid-bis/source_filter.go`'s `byKindRow`). */
 export interface BisByKindEntry {
   item_id: number;
   /** 1-based position in the slot's ranked pool; the pick ranks ahead of every entry. */
@@ -188,7 +188,7 @@ export interface BisRankingEntry {
   dps_delta: number;
 }
 
-/** The `filtered_set_dps` keys the ranker publishes (sim/cmd/leveling-bis/filtered_sets.go). */
+/** The `filtered_set_dps` keys the ranker publishes (sim/cmd/raid-bis/filtered_sets.go). */
 export type BisFilteredSetKey = 'all' | 'dungeon' | 'leveling_default' | 'pre_raid';
 
 /** One `BisBand.filtered_set_dps` entry. */
@@ -198,7 +198,7 @@ export interface BisFilteredSetDps {
   changed_slots: number;
 }
 
-/** The file's `run` block (`sim/cmd/leveling-bis/run_conditions.go`): what every number was
+/** The file's `run` block (`sim/cmd/raid-bis/run_conditions.go`): what every number was
  *  simmed under. Per-band `target_level` applies `target_level_offset`. */
 export interface BisRunConditions {
   target_type: string;
@@ -226,7 +226,7 @@ export interface BisAlternative {
   source_kind: string;
   source: string;
   /** The row's own DPS gap against the pick, always in real DPS -- the ranker
-   *  (`sim/cmd/leveling-bis/report.go`'s `alternativeRow.DPSDelta`) never publishes a raw
+   *  (`sim/cmd/raid-bis/report.go`'s `alternativeRow.DPSDelta`) never publishes a raw
    *  score-unit figure here (bis-ranker-integrity-3, 2026-09-29: that was this field's
    *  first cut and read as a positive DPS gap when it was really score points). Usually
    *  negative. For the one alternative `verified` is true on, this is instead the real,
@@ -244,7 +244,7 @@ export interface BisAlternative {
   effect_unmodelled?: boolean;
 }
 
-/** One planner slot's coverage: how many items `eligible()` (sim/cmd/leveling-bis/eligible.go)
+/** One planner slot's coverage: how many items `eligible()` (sim/cmd/raid-bis/eligible.go)
  *  passed for this band+faction, and how many of those `sourceFor()` could actually find a
  *  source for. A slot missing from `BisBand.coverage` had zero eligible candidates at all --
  *  not even an unsourced one. */
@@ -279,7 +279,7 @@ export interface BisNearTie {
   error: number;
 }
 
-/** `BisBand.hit_to_cap` for a weapon user (`sim/cmd/leveling-bis/hitcap.go`): the weights
+/** `BisBand.hit_to_cap` for a weapon user (`sim/cmd/raid-bis/hitcap.go`): the weights
  *  character's distance to the hit caps, all in engine percent of hit (10 hit rating = 1%).
  *  Published for a band whose spec swings or shoots; a caster's is `BisSpellHitToCap`. It has
  *  no `kind` key, which is how the two shapes are told apart. */
@@ -320,7 +320,7 @@ export interface BisSpellHitToCap {
 
 export type BisHitToCap = BisMeleeHitToCap | BisSpellHitToCap;
 
-/** `BisBand.expertise_to_cap` (`expertiseToCap` in `sim/cmd/leveling-bis/expertisecap.go`): the
+/** `BisBand.expertise_to_cap` (`expertiseToCap` in `sim/cmd/raid-bis/expertisecap.go`): the
  *  weights character's distance to the boss's dodge and parry chances, in engine percent
  *  (one point of expertise takes one percent off a chance). Published only for a spec that
  *  swings a weapon in melee. */
@@ -492,7 +492,7 @@ export interface BisBand {
   talents: string;
   talent_points: number;
   weights: BisStatWeight[];
-  /** The race sweep (`sim/cmd/leveling-bis`): every playable race's set figure on this band's
+  /** The race sweep (`sim/cmd/raid-bis`): every playable race's set figure on this band's
    *  gear, the best one and its margin over the guide's race. Absent on older files. */
   race_sweep?: BisRaceSweep | null;
   /** See `BisHitToCap`. Absent on a file published before the key, and on a spec with no hit table;
@@ -514,7 +514,7 @@ export interface BisBand {
   /** Slots where a confirmed-stats item kept the pick over one whose stats the client has not confirmed (within sim error). Absent means none. */
   unconfirmed_within_error_held?: number;
   /** Lane `rank-guardrails`' guardrail A: planner slot -> `{ eligible, sourced }`
-   *  (`sim/cmd/leveling-bis/report.go`'s own `Coverage` field). Required here the same way
+   *  (`sim/cmd/raid-bis/report.go`'s own `Coverage` field). Required here the same way
    *  `new_at_band` is: a file the nightly published before this field existed carries no
    *  `coverage` key at all, and `normaliseBisFile` (`load.ts`) defaults that (and a literal
    *  JSON `null`) to `{}`, so every caller can read `band.coverage[slot]` with no existence
@@ -527,7 +527,7 @@ export interface BisBand {
   weights_run_seconds: number;
   verify_run_seconds: number;
   /** The measured, un-normalised DPS this band's weights run found for one point of the
-   *  spec's own reference stat (`sim/cmd/leveling-bis/report.go`'s own
+   *  spec's own reference stat (`sim/cmd/raid-bis/report.go`'s own
    *  `bandReport.ReferenceDPSPerPoint`) -- the raw number every `weights[i].weight` ratio is
    *  normalised against, letting the page turn "Strength 1.99" into "= 1.99 *
    *  reference_dps_per_point DPS per point". Optional and defaults to `null`
@@ -535,7 +535,7 @@ export interface BisBand {
    *  `reference_dps_per_point` key at all. */
   reference_dps_per_point?: number | null;
   /** Set only when this band's whole weights sweep could not be trusted
-   *  (`sim/cmd/leveling-bis/report.go`'s own `bandReport.WeightsReason`,
+   *  (`sim/cmd/raid-bis/report.go`'s own `bandReport.WeightsReason`,
    *  `referenceMeasurementReason`) -- when present, `reference_dps_per_point` is absent and
    *  every entry in `weights` carries `insignificant: true`. Pipeline prose, never rendered
    *  verbatim (tenet 7): `panel-view.ts`'s `bandInfosFor` maps any non-empty value to the
@@ -548,7 +548,7 @@ export interface BisBand {
    *  a sim-decided row carries `sim_dps` instead of a score. */
   score_unit?: string;
   /** `true` when at least one published slot's own pick carries `sim_status ===
-   *  "not_in_sim"` (`sim/cmd/leveling-bis/report.go`'s own `SetDPSPartial` doc) -- that
+   *  "not_in_sim"` (`sim/cmd/raid-bis/report.go`'s own `SetDPSPartial` doc) -- that
    *  item was silently unequipped before every sim this band's own `set_dps` was ever
    *  measured from, so `set_dps` stays a true, honestly-computed number for "this set,
    *  minus that one item," never the full set this band actually publishes. `set_dps`
@@ -559,7 +559,7 @@ export interface BisBand {
   set_dps_partial?: boolean;
   /** The `weights` id every row's `scale_factor` was normalized against (the single
    *  highest-weighted PER-POINT stat -- never a haste stat, see `BisStatWeight.scale_factor`'s
-   *  own doc) -- `sim/cmd/leveling-bis/report.go`'s own `normalizeScaleFactors`. `""`/absent
+   *  own doc) -- `sim/cmd/raid-bis/report.go`'s own `normalizeScaleFactors`. `""`/absent
    *  when no row qualified (every row insignificant, or `weights_reason` is set); optional
    *  and defaults to `null` (`normaliseBisFile`, `load.ts`) the same way `weights_reason`
    *  does, for a file published before this lane. */
@@ -573,7 +573,7 @@ export interface BisBand {
    *  `null` (`normaliseBisFile`, `load.ts`), same pattern as `weights_reason`. */
   haste_scale_factor?: number | null;
   /** Whether any candidate this band's own eligible() pass considered carries a nonzero
-   *  haste stat -- `sim/cmd/leveling-bis/report.go`'s own `bandHasHasteCandidate`. Read
+   *  haste stat -- `sim/cmd/raid-bis/report.go`'s own `bandHasHasteCandidate`. Read
    *  directly (never inferred from a haste `weights` row's own `insignificant` flag, which
    *  answers a different, statistical question -- owner correction, 2026-09-30, after the
    *  caption's own doubled-suffix bug was found on screenshot review) to decide the rail's
@@ -584,7 +584,7 @@ export interface BisBand {
    *  made. */
   haste_on_items?: boolean;
   /** `true` when the band's primary-stat weight did not settle after a retry
-   *  (`sim/cmd/leveling-bis/main.go`): the gear pick and the number are less firm. Absent
+   *  (`sim/cmd/raid-bis/main.go`): the gear pick and the number are less firm. Absent
    *  means settled. */
   weights_low_confidence?: boolean;
 }

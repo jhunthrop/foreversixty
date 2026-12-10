@@ -1,6 +1,6 @@
 package sims
 
-// The band's picks: what the leveling-bis ladder (sim/cmd/leveling-bis) chose for one spec in
+// The band's picks: what the raid-bis ladder (sim/cmd/raid-bis) chose for one spec in
 // one level band, as the data addon ships them (data/pipeline/addonbis.py builds Data.lua's
 // bis table from the same <TreeDataDir>/<build>/bis/<spec>.json). Nothing here ranks an
 // item: the file's order is the ladder's own, and this only reads it through the data
@@ -16,7 +16,7 @@ package sims
 //     alternatives past them) that the band-wide rules allow beside the picks already
 //     fixed. A promoted pick carries its own drop chance at its own source when loot.json
 //     states one (addonbis._drop_chances), else none;
-//   - the band-wide rules (leveling-bis's verify.go pairSlot and confirmed.go
+//   - the band-wide rules (raid-bis's verify.go pairSlot and confirmed.go
 //     usableAlternative): a slot never holds its pair mate's item (finger1/finger2,
 //     trinket1/trinket2, main_hand/off_hand), the same id or the same name, unique or
 //     not; the off-hand has no pick beside a two-handed main-hand pick, and a two-hander
@@ -39,7 +39,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
 )
 
-// BarePreset is leveling-bis's preset for a character with no raid buffs, the one the data
+// BarePreset is raid-bis's preset for a character with no raid buffs, the one the data
 // addon's picks come from.
 const BarePreset = "bare"
 
@@ -51,7 +51,7 @@ var GearSlots = [...]string{
 	"finger1", "finger2", "trinket1", "trinket2", "main_hand", "off_hand", "ranged",
 }
 
-// pairSlot is leveling-bis's verify.go pairSlot: the slots that may never hold the same item
+// pairSlot is raid-bis's verify.go pairSlot: the slots that may never hold the same item
 // as each other.
 var pairSlot = map[string]string{
 	"finger1": "finger2", "finger2": "finger1",
@@ -399,7 +399,7 @@ func (g *gearData) dropChances(build string) (map[lootKey]float64, error) {
 }
 
 // loadDropChances is addonbis._drop_chances: (item id, source label) -> drop chance as a
-// fraction, indexed the way leveling-bis's loadLootIndex labels a source (a source's own
+// fraction, indexed the way raid-bis's loadLootIndex labels a source (a source's own
 // items under its name, a boss's under "<source>: <boss>"; the flat quest source skipped)
 // and converted as its dropChance does (percent to fraction, math.Round(chance*1e4)/1e6; a
 // chance of 0 is none). The larger chance wins when one pair appears twice. A build with no

@@ -8,7 +8,7 @@ import (
 	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
-// simBands are the level bands the BiS ladder ranks (leveling-bis defaultBandsFlag).
+// simBands are the level bands the BiS ladder ranks (raid-bis defaultBandsFlag).
 var simBands = []int{20, 30, 40, 50, 60}
 
 // LevelBand is the highest ladder band at or below level; 0 when none (level unknown or

@@ -165,7 +165,7 @@ function repSourceFor(
 /**
  * Among every `kind`-matching source naming `itemId`, the one whose own drop chance for it
  * is highest -- `findSource`'s plain "first array match" is not the same choice
- * `sim/cmd/leveling-bis/band.go`'s `bestBoss` makes when an item drops from bosses in more
+ * `sim/cmd/raid-bis/band.go`'s `bestBoss` makes when an item drops from bosses in more
  * than one dungeon/raid zone. Mirrors that choice (wowhead-world-drops lane, 2026-09-29) so
  * the row never shows an arbitrary trash-mob source when a higher-chance boss source exists
  * elsewhere in the array (tenet 7). A source with no chance data (`findChance` undefined,
@@ -284,7 +284,7 @@ export function resolveSourceCell(
   if (slot.source_kind === 'vendor') {
     // Fourth wow-player sweep, item 1/2: a rank quartermaster's own vendor row
     // (Captain O'Neal, Sergeant Thunderhorn, ...) duplicates its matching pvp
-    // source's item list verbatim (sim/cmd/leveling-bis/data.go's own
+    // source's item list verbatim (sim/cmd/raid-bis/data.go's own
     // vendorInheritsPvpRankGate does the same inheritance server-side) -- when
     // a pvp source ALSO names this item, the rank/title/faction line ("PvP
     // rank 18 · Grand Marshal · Alliance") is what a player expects, never
