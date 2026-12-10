@@ -199,7 +199,7 @@ func recomputable(s summary.Summary, seeded map[string]bool) summary.Summary {
 	s.Combatants = nil
 	for i := range s.Roster {
 		s.Roster[i].SpecID, s.Roster[i].Spec = 0, ""
-		s.Roster[i].ItemLevel = 0
+		s.Roster[i].ItemLevel, s.Roster[i].ItemLevelSource = 0, ""
 		s.Roster[i].Class, s.Roster[i].ClassSource = "", ""
 	}
 	for i := range s.DamageDone {

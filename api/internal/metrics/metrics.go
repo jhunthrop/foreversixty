@@ -42,6 +42,10 @@ type Row struct {
 	Size        int64   `json:"size"`
 	DurationMS  int64   `json:"duration_ms"`
 	Kill        bool    `json:"kill"`
+	// IlvlSource is where a rebuild's Ilvl came from (summary.ItemLevelFrom*). It is
+	// never on the wire: a sender's word on its own source proves nothing, so Compare
+	// reads it only off the derived row.
+	IlvlSource string `json:"-"`
 }
 
 // Derive projects a rebuilt fight and summary onto the contract's rows,
@@ -51,7 +55,7 @@ func Derive(f fight.Fight, s summary.Summary) []Row {
 	for _, r := range s.Roster {
 		out = append(out, Row{
 			PlayerGUID: r.GUID, Name: r.Name, Class: r.Class, Spec: r.Spec,
-			Role: r.Role, Ilvl: r.ItemLevel,
+			Role: r.Role, Ilvl: r.ItemLevel, IlvlSource: r.ItemLevelSource,
 			MetricDPS: r.DPS, MetricHPS: r.HPS, DamageTaken: r.DamageTaken,
 			ActiveMS: r.ActiveMS, Deaths: r.Deaths,
 			EncounterID: f.EncounterID, Difficulty: f.Difficulty, Size: f.Size,
@@ -92,7 +96,8 @@ func mismatchf(guid, field, format string, args ...any) *Mismatch {
 // they agree. Every error it returns is a *Mismatch. Integers must match exactly and floats must be within
 // Tolerance, except for the three fields a rebuild cannot always see -
 // class, spec, and item level - which are checked only when the rebuild
-// derived one of its own.
+// derived one of its own, and item level only when the rebuild read it off
+// a character sheet.
 func Compare(posted, derived []Row) error {
 	if len(posted) != len(derived) {
 		return &Mismatch{Field: "rows",
@@ -154,14 +159,14 @@ func compareRow(guid string, got, want Row) *Mismatch {
 			return mismatchf(guid, f.name, "%s is %q, the events give %q", f.name, f.got, f.want)
 		}
 	}
-	// Class, spec, and item level come from COMBATANT_INFO, whose payload
-	// the Parquet schema does not carry (see engine.Header), and the
-	// companion's registry has seen the whole log where a rebuild sees
-	// one fight. So they are checked only when both sides name one: an
-	// empty or zero derivation is not evidence of a forgery, and an empty
-	// posted value is no claim at all (the rebuild reads a class and a
-	// spec off the spells cast since lane L.8, which the companion's own
-	// registry does not, so a log without COMBATANT_INFO posts neither).
+	// Class and spec come from COMBATANT_INFO, whose payload the Parquet
+	// schema does not carry (see engine.Header), and the companion's
+	// registry has seen the whole log where a rebuild sees one fight. So
+	// they are checked only when both sides name one: an empty derivation
+	// is not evidence of a forgery, and an empty posted value is no claim
+	// at all (the rebuild reads a class and a spec off the spells cast
+	// since lane L.8, which the companion's own registry does not, so a
+	// log without COMBATANT_INFO posts neither).
 	for _, f := range []struct {
 		name      string
 		got, want string
@@ -173,13 +178,27 @@ func compareRow(guid string, got, want Row) *Mismatch {
 			return mismatchf(guid, f.name, "%s is %q, the events give %q", f.name, f.got, f.want)
 		}
 	}
-	if want.Ilvl != 0 && got.Ilvl != want.Ilvl {
-		return mismatchf(guid, "ilvl", "ilvl is %d, the events give %d", got.Ilvl, want.Ilvl)
+	if m := compareIlvl(guid, got, want); m != nil {
+		return m
 	}
 	if got.Kill != want.Kill {
 		return mismatchf(guid, "kill", "kill is %v, the events give %v", got.Kill, want.Kill)
 	}
 	return nil
+}
+
+// compareIlvl holds a posted item level against a rebuilt one only when the rebuild read
+// its figure off a character sheet. Without the sheet's payload in the Parquet the
+// rebuild falls back to the advanced block's level, a different figure for the same
+// player (55 on the sheet, 60 in the block, on report intw7rravd2v), while a companion
+// that saw the sheet anywhere earlier in the log posts the sheet's. A fallback is not a
+// contradiction of a sheet, and the sender cannot be asked which it used, so a forged
+// item level is the raw-sample job's to catch, which re-reads the log text.
+func compareIlvl(guid string, got, want Row) *Mismatch {
+	if want.IlvlSource != summary.ItemLevelFromCharacterSheet || got.Ilvl == want.Ilvl {
+		return nil
+	}
+	return mismatchf(guid, "ilvl", "ilvl is %d, the events give %d", got.Ilvl, want.Ilvl)
 }
 
 // within reports whether got is within Tolerance of want, relative to

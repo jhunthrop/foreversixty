@@ -7,6 +7,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/engine"
 	"github.com/jhunthrop/foreversixty/logs/engine/parquet"
+	"github.com/jhunthrop/foreversixty/logs/engine/summary"
 )
 
 // fixtureRows is what the ingest derives from the fixture bundle's own
@@ -147,6 +148,42 @@ func TestCompareIgnoresClassSpecAndIlvlTheRebuildCannotSee(t *testing.T) {
 	derived[0].Class = "Mage"
 	if err := Compare(posted, derived); err == nil {
 		t.Fatal("a class the rebuild did derive must be enforced against a claimed one")
+	}
+}
+
+// The rebuild reads item levels off the advanced block, because the fight's Parquet
+// drops the character sheet's payload, while a companion that saw COMBATANT_INFO posts
+// the sheet's figure. Two sources are not two claims about one number, so only a
+// rebuilt figure from the character sheet is held against the posted one.
+func TestCompareChecksItemLevelOnlyAgainstACharacterSheet(t *testing.T) {
+	rows := fixtureRows(t)
+	posted := append([]Row{}, rows...)
+	for i := range posted {
+		posted[i].Ilvl = 55
+	}
+	fallback := append([]Row{}, rows...)
+	for i := range fallback {
+		fallback[i].Ilvl, fallback[i].IlvlSource = 60, summary.ItemLevelFromAdvancedLogging
+	}
+	if err := Compare(posted, fallback); err != nil {
+		t.Fatalf("a sheet's item level must not be rejected against the advanced block's: %v", err)
+	}
+	sheet := append([]Row{}, rows...)
+	for i := range sheet {
+		sheet[i].Ilvl, sheet[i].IlvlSource = 60, summary.ItemLevelFromCharacterSheet
+	}
+	var m *Mismatch
+	if err := Compare(posted, sheet); !errors.As(err, &m) || m.Field != "ilvl" {
+		t.Fatalf("err = %v, want an ilvl mismatch against a rebuilt character sheet", err)
+	}
+}
+
+func TestDeriveCarriesTheItemLevelSource(t *testing.T) {
+	for _, r := range fixtureRows(t) {
+		if r.Ilvl != 0 && r.IlvlSource != summary.ItemLevelFromAdvancedLogging {
+			t.Fatalf("row %s ilvl %d from %q, want the rebuild's advanced-block source",
+				r.PlayerGUID, r.Ilvl, r.IlvlSource)
+		}
 	}
 }
 
