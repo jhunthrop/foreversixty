@@ -34,7 +34,7 @@ func TestEveryRouteNeedsTheDeviceTokenExceptTheClaim(t *testing.T) {
 		t.Errorf("inbox without a token = %d", code)
 	}
 	if code, body := get(t, s.URL+"/v1/addon/inbox", Token); code != http.StatusOK ||
-		!strings.Contains(body, `"builds"`) {
+		!strings.Contains(body, `"messages"`) || strings.Contains(body, `"builds"`) {
 		t.Errorf("inbox = %d %s", code, body)
 	}
 }

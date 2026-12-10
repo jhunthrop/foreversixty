@@ -36,7 +36,7 @@ func (a *App) Handler() http.Handler {
 	inner.HandleFunc("POST /api/connect/cancel", a.handleConnectCancel)
 	inner.HandleFunc("POST /api/connect/reopen", a.handleConnectReopen)
 	inner.HandleFunc("POST /api/open", a.handleOpen)
-	inner.HandleFunc("POST /api/builds/check", a.handleBuildsCheck)
+	inner.HandleFunc("POST /api/check", a.handleCheck)
 	inner.HandleFunc("POST /api/folders/pick", a.handleFolderPick)
 	inner.HandleFunc("POST /api/folders/remove", a.handleFolderRemove)
 	inner.HandleFunc("POST /api/addon/install", a.handleAddonInstall)
@@ -204,10 +204,10 @@ func (a *App) handleOpen(w http.ResponseWriter, r *http.Request) {
 	a.answer(w, nil)
 }
 
-// handleBuildsCheck is the Check for builds now button: one inbox fetch,
-// answered with the snapshot that carries what it found.
-func (a *App) handleBuildsCheck(w http.ResponseWriter, r *http.Request) {
-	a.answer(w, a.CheckBuilds(r.Context()))
+// handleCheck is the Check now button: one inbox fetch, answered with the
+// snapshot that carries when it ran.
+func (a *App) handleCheck(w http.ResponseWriter, r *http.Request) {
+	a.answer(w, a.CheckNow(r.Context()))
 }
 
 func (a *App) handleFolderPick(w http.ResponseWriter, r *http.Request) {

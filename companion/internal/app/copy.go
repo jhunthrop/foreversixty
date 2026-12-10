@@ -12,7 +12,6 @@ package app
 
 import (
 	"fmt"
-	"strconv"
 	"strings"
 	"time"
 
@@ -294,17 +293,3 @@ func CopyInstallAddon(folder string) string {
 // speaks for more than one.
 func CopyForInstall(folder, line string) string { return folder + ": " + line }
 
-// CopyBuildsWaiting is the Addon row's line while a sent build is in (or
-// on its way to) the addon's inbox and the addon has not shown it yet:
-// "A build is waiting for Bow Jackzon. Log out to the character screen
-// and back in." A /reload does not show it, so the line does not offer one.
-func CopyBuildsWaiting(n int, who []string) string {
-	forWho := ""
-	if len(who) > 0 {
-		forWho = copygen.Fill(copygen.AddonBuildsFor, "{who}", strings.Join(who, ", "))
-	}
-	if n == 1 {
-		return copygen.Fill(copygen.AddonBuildWaiting, "{forWho}", forWho)
-	}
-	return copygen.Fill(copygen.AddonBuildsWaiting, "{n}", strconv.Itoa(n), "{forWho}", forWho)
-}

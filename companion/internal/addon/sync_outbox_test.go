@@ -78,7 +78,7 @@ ForeverSixtyDB = {
 }
 
 // inboxV2 is an inbox v2 body whose first message is a sim result.
-const inboxV2 = `{"format":2,"generated_at":"2026-11-04T21:03:00Z","builds":[],"messages":[
+const inboxV2 = `{"format":2,"generated_at":"2026-11-04T21:03:00Z","messages":[
 	{"type":"sim_result","character":"us/normal/obnoxious","spec":"warrior-arms","dps":412.6,"error":3.1,
 	 "generated_at":"2026-11-04T20:55:00Z","slots":[{"slot":"chest","item_id":6627,"delta":4.2}]}
 ]}`
@@ -497,7 +497,7 @@ func TestAnOutboxTooLargeIsDroppedAndTheExportsStillGoUp(t *testing.T) {
 
 func TestASkippedInboxMessageIsLoggedOncePerProcess(t *testing.T) {
 	r := newRig(t, noOutbox)
-	r.srv.SetInbox(`{"format":2,"generated_at":"2026-11-04T21:03:00Z","builds":[],"messages":[
+	r.srv.SetInbox(`{"format":2,"generated_at":"2026-11-04T21:03:00Z","messages":[
 		{"type":"future_nested","character":"us/normal/obnoxious","rows":[1,2]}]}`)
 	for i := range 3 {
 		if err := r.sync.Poll(t.Context(), r.at.Add(time.Duration(i)*addon.InboxEvery)); err != nil {
@@ -522,7 +522,7 @@ func TestAnInboxOfAFormatTheCompanionDoesNotKnowIsNotWritten(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	r.srv.SetInbox(`{"format":3,"generated_at":"2026-11-04T21:03:00Z","builds":[],"messages":[
+	r.srv.SetInbox(`{"format":3,"generated_at":"2026-11-04T21:03:00Z","messages":[
 		{"type":"ack","character":"us/normal/obnoxious","export_seen_at":"2026-11-04T14:03:00Z"}]}`)
 	for i := 1; i <= 2; i++ {
 		if err := r.sync.Poll(t.Context(), r.at.Add(time.Duration(i)*addon.InboxEvery)); err != nil {

@@ -1,7 +1,7 @@
 // companion/internal/addon/contracts_test.go
 // The companion's side of the v2 golden contract tests (docs/contracts/addon-v2.md, contracts 3
 // and 4). It decodes the shared fixture docs/contracts/fixtures/inbox-v2.json with this
-// package's Message and Build, strictly and byte for byte, renders it through RenderInbox, and
+// package's Message, strictly and byte for byte, renders it through RenderInbox, and
 // loads the rendered chunk under Lua 5.1, the interpreter the game runs, asserting on the table
 // it builds. It reads docs/contracts/fixtures/outbox-v1.json back through ScanOutbox from a
 // saved-variables file written the way the game writes one. The addon
@@ -22,9 +22,9 @@ import (
 	"testing"
 )
 
-// contractTypes are contract 3's eight message types, in the fixture's order.
+// contractTypes are contract 3's seven message types, in the fixture's order.
 var contractTypes = []string{
-	MessageBuild, MessageUpgrade, MessageWeights, MessageSimResult,
+	MessageUpgrade, MessageWeights, MessageSimResult,
 	MessageLastRaid, MessageLootValues, MessageGuild, MessageAck,
 }
 
@@ -69,12 +69,11 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 	var inbox struct {
 		Format      int               `json:"format"`
 		GeneratedAt string            `json:"generated_at"`
-		Builds      []json.RawMessage `json:"builds"`
 		Messages    []json.RawMessage `json:"messages"`
 	}
 	contractStrict(t, raw, &inbox)
 	// The body GET /v1/addon/inbox answers: contract 3's envelope, every message addressed by
-	// character key (region/ruleset/name-slug), the form Build.Character has always carried.
+	// character key (region/ruleset/name-slug).
 	if inbox.Format != 2 || inbox.GeneratedAt != "2026-11-04T21:03:00Z" {
 		t.Fatalf("envelope = format %d, generated_at %q", inbox.Format, inbox.GeneratedAt)
 	}
@@ -83,23 +82,11 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 	// home in Message, or DisallowUnknownFields fails the decode.
 	var strict Inbox
 	strict.Format, strict.GeneratedAt = inbox.Format, inbox.GeneratedAt
-	for _, raw := range inbox.Builds {
-		var b Build
-		contractStrict(t, raw, &b)
-		strict.Builds = append(strict.Builds, b)
-	}
 	for _, raw := range inbox.Messages {
 		var m Message
 		contractStrict(t, raw, &m)
 		strict.Messages = append(strict.Messages, m)
 	}
-
-	t.Run("builds round trip through Build", func(t *testing.T) {
-		if len(inbox.Builds) != 1 {
-			t.Fatalf("builds = %d, want 1", len(inbox.Builds))
-		}
-		contractRoundTrip(t, inbox.Builds[0], strict.Builds[0])
-	})
 
 	t.Run("every message type round trips through Message", func(t *testing.T) {
 		var types []string
@@ -134,18 +121,11 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 		if keyOf(root.Fields["format"]) != "2" || root.Get("generated_at") != "2026-12-09T20:00:00Z" {
 			t.Errorf("envelope = %+v", root.Fields)
 		}
-		builds := root.Fields["builds"].(*Table)
-		if len(builds.Items) != 1 {
-			t.Fatalf("builds = %+v", builds)
-		}
-		build := builds.Items[0].(*Table)
-		if build.Get("name") != "Arms raid" || build.Get("character") != contractCharacter ||
-			!strings.HasPrefix(build.Get("code"), "FSB1:") {
-			t.Errorf("build = %+v", build.Fields)
+		if _, ok := root.Fields["builds"]; ok {
+			t.Errorf("the render carries a builds list: %+v", root.Fields["builds"])
 		}
 		messages := root.Fields["messages"].(*Table)
-		// Exactly the API's messages: the companion synthesises no build message of its own
-		// from the builds list.
+		// Exactly the API's messages: the companion synthesises none of its own.
 		if len(messages.Items) != len(contractTypes) {
 			t.Fatalf("rendered %d messages, fixture has %d", len(messages.Items), len(contractTypes))
 		}
@@ -156,9 +136,6 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 				t.Errorf("message %d = %+v, want type %s", i, m.Fields, contractTypes[i])
 			}
 			byType[m.Get("type")] = m
-		}
-		if b := byType[MessageBuild]; b.Get("name") != "Arms raid" || !strings.HasPrefix(b.Get("code"), "FSB1:") {
-			t.Errorf("build message = %+v", b.Fields)
 		}
 		upgrade := byType[MessageUpgrade]
 		if upgrade.Get("slot") != "chest" || keyOf(upgrade.Fields["item_id"]) != "6627" ||
@@ -186,7 +163,7 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 			raid.Get("zone") != "Molten Core" || raid.Get("zone_key") != "Molten Core" ||
 			boss.Get("name") != "Lucifron" || keyOf(boss.Fields["percentile"]) != "71" ||
 			boss.Get("biggest_loss") != "downtime" || keyOf(boss.Fields["loss_seconds"]) != "18" ||
-			keyOf(boss.Fields["deaths"]) != "0" || keyOf(boss.Fields["adherence"]) != "0.82" ||
+			keyOf(boss.Fields["deaths"]) != "0" ||
 			keyOf(boss.Fields["consumables_missed"].(*Table).Items[0]) != "flask" {
 			t.Errorf("last_raid = %+v, boss %+v", raid.Fields, boss.Fields)
 		}
@@ -214,30 +191,29 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 local I = assert(ForeverSixtyInbox, "no ForeverSixtyInbox")
 assert(I.format == 2, "format")
 assert(I.generated_at == "2026-12-09T20:00:00Z", "generated_at")
-assert(#I.builds == 1 and I.builds[1].name == "Arms raid", "builds")
-local want = { "build", "upgrade", "weights", "sim_result", "last_raid", "loot_values", "guild", "ack" }
+assert(I.builds == nil, "builds")
+local want = { "upgrade", "weights", "sim_result", "last_raid", "loot_values", "guild", "ack" }
 assert(#I.messages == #want, "#messages = " .. #I.messages)
 for i, t in ipairs(want) do
 	assert(I.messages[i].type == t, "messages[" .. i .. "].type = " .. tostring(I.messages[i].type))
 	assert(I.messages[i].character == "us/normal/obnoxious", "character " .. i)
 end
 local m = I.messages
-assert(m[1].name == "Arms raid" and m[1].code:sub(1, 5) == "FSB1:", "build")
-assert(m[2].item_id == 6627 and m[2].delta == 4.2 and m[2].unit == "dps", "upgrade")
-assert(#m[3].weights == 3 and m[3].weights[2].stat == "strength" and m[3].weights[2].weight == 2.2, "weights")
-assert(m[3].caps[1] == "hit" and m[3].dps_per_point == 0.42, "caps, dps_per_point")
-assert(m[4].dps == 412.6 and m[4].error == 3.1 and m[4].generated_at == "2026-11-04T20:55:00Z", "sim_result")
-assert(#m[4].slots == 1 and m[4].slots[1].slot == "chest" and m[4].slots[1].item_id == 6627 and m[4].slots[1].delta == 4.2, "slots")
-local boss = m[5].bosses[1]
-assert(m[5].report_id == "r_8f2a1c" and m[5].date == "2026-12-09" and m[5].zone == "Molten Core" and m[5].zone_key == "Molten Core" and #m[5].bosses == 1, "last_raid")
+assert(m[1].item_id == 6627 and m[1].delta == 4.2 and m[1].unit == "dps", "upgrade")
+assert(#m[2].weights == 3 and m[2].weights[2].stat == "strength" and m[2].weights[2].weight == 2.2, "weights")
+assert(m[2].caps[1] == "hit" and m[2].dps_per_point == 0.42, "caps, dps_per_point")
+assert(m[3].dps == 412.6 and m[3].error == 3.1 and m[3].generated_at == "2026-11-04T20:55:00Z", "sim_result")
+assert(#m[3].slots == 1 and m[3].slots[1].slot == "chest" and m[3].slots[1].item_id == 6627 and m[3].slots[1].delta == 4.2, "slots")
+local boss = m[4].bosses[1]
+assert(m[4].report_id == "r_8f2a1c" and m[4].date == "2026-12-09" and m[4].zone == "Molten Core" and m[4].zone_key == "Molten Core" and #m[4].bosses == 1, "last_raid")
 assert(boss.name == "Lucifron" and boss.percentile == 71 and boss.biggest_loss == "downtime", "boss")
-assert(boss.loss_seconds == 18 and boss.deaths == 0 and boss.adherence == 0.82, "boss numbers")
+assert(boss.loss_seconds == 18 and boss.deaths == 0, "boss numbers")
 assert(type(boss.consumables_missed) == "table" and boss.consumables_missed[1] == "flask", "consumables_missed")
-assert(m[6].raid == "Molten Core", "raid")
-assert(type(m[6].items[17076].value) == "number" and m[6].items[17076].value == 6.3, "loot value")
-assert(m[6].items[17076].unit == "dps" and m[6].items[17076].planned == true, "loot unit, planned")
-assert(m[7].guild_name == "OLYMPUS XXVII" and m[7].pending_approvals == 2 and m[7].rank == "officer", "guild")
-assert(m[8].export_seen_at == "2026-11-04T14:03:00Z" and m[8].sim_request_state == "done" and m[8].requested_at == "2026-11-04T14:11:00Z", "ack")
+assert(m[5].raid == "Molten Core", "raid")
+assert(type(m[5].items[17076].value) == "number" and m[5].items[17076].value == 6.3, "loot value")
+assert(m[5].items[17076].unit == "dps" and m[5].items[17076].planned == true, "loot unit, planned")
+assert(m[6].guild_name == "OLYMPUS XXVII" and m[6].pending_approvals == 2 and m[6].rank == "officer", "guild")
+assert(m[7].export_seen_at == "2026-11-04T14:03:00Z" and m[7].sim_request_state == "done" and m[7].requested_at == "2026-11-04T14:11:00Z", "ack")
 `)
 		if ok {
 			t.Logf("Lua 5.1 check ran through %q", ran)
@@ -252,7 +228,7 @@ assert(m[8].export_seen_at == "2026-11-04T14:03:00Z" and m[8].sim_request_state 
 			switch m.Type {
 			case MessageLastRaid:
 				boss := m.Bosses[0]
-				boss.Adherence, boss.BiggestLoss, boss.ConsumablesMissed = nil, "", []string{}
+				boss.BiggestLoss, boss.ConsumablesMissed = "", []string{}
 				m.Bosses = []LastRaidBoss{boss}
 				m.Zone, m.ZoneKey = "", ""
 			case MessageAck:
@@ -267,17 +243,17 @@ assert(m[8].export_seen_at == "2026-11-04T14:03:00Z" and m[8].sim_request_state 
 			bare = append(bare, m)
 		}
 		body := RenderInbox(Inbox{Messages: bare}, t0)
-		for _, absent := range []string{`["adherence"]`, `["biggest_loss"]`, `["zone"]`, `["zone_key"]`, `["sim_request_state"]`, `["requested_at"]`, `["dps_per_point"]`} {
+		for _, absent := range []string{`["biggest_loss"]`, `["zone"]`, `["zone_key"]`, `["sim_request_state"]`, `["requested_at"]`, `["dps_per_point"]`} {
 			if strings.Contains(string(body), absent) {
 				t.Errorf("the render carries %s for a message without it:\n%s", absent, body)
 			}
 		}
 		if _, ok := runLua51(t, body, `
 local m = ForeverSixtyInbox.messages
-assert(m[5].bosses[1].adherence == nil and m[5].bosses[1].biggest_loss == nil, "optional boss fields")
-assert(type(m[5].bosses[1].consumables_missed) == "table" and #m[5].bosses[1].consumables_missed == 0, "empty list")
-assert(type(m[4].slots) == "table" and #m[4].slots == 0, "empty slots")
-assert(m[8].sim_request_state == nil and m[8].requested_at == nil and m[3].dps_per_point == nil and m[2].unit == nil, "absent fields")
+assert(m[4].bosses[1].biggest_loss == nil, "optional boss fields")
+assert(type(m[4].bosses[1].consumables_missed) == "table" and #m[4].bosses[1].consumables_missed == 0, "empty list")
+assert(type(m[3].slots) == "table" and #m[3].slots == 0, "empty slots")
+assert(m[7].sim_request_state == nil and m[7].requested_at == nil and m[2].dps_per_point == nil and m[1].unit == nil, "absent fields")
 `); !ok {
 			t.Log("no Lua 5.1 interpreter: the absent-field check ran through the render text only")
 		}

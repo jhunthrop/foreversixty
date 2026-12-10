@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The inbox the companion writes for the addon carries no builds any more, and the Addon row's "Fetch my builds from the site" button is now "Check now": it pulls the site's messages at once and says when it last looked. The waiting-build line is gone with the builds.
 - The app, tray and installer icons are the site's oxblood seal, and the Mac installer window is in the site's leather and parchment, so nothing shows the old teal seal any more.
 - A report that begins partway through a combat log the game was already writing (the companion started, or the tail moved to this game folder, mid-session) is now parsed with the header the game wrote when logging began: the companion reads the last `COMBAT_LOG_VERSION` line behind the report's start out of the file, instead of leaving the engine to infer the layout from field counts. A night started that way on 12 Nov had a quarter of its lines unreadable.
 - Every call to the site names the companion and its version (`foreversixty-companion/<version>`), so the site's logs can tell a companion's uploads from the browser's.

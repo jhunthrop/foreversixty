@@ -10,7 +10,7 @@ import (
 func TestTheRaidAssignmentFixtureIsCarriedThrough(t *testing.T) {
 	raw := contractFixture(t, "inbox-raid-assignment.json")
 	var in Inbox
-	if err := json.Unmarshal([]byte(`{"format":2,"generated_at":"2026-11-04T21:03:00Z","builds":[],"messages":[`+string(raw)+`]}`), &in); err != nil {
+	if err := json.Unmarshal([]byte(`{"format":2,"generated_at":"2026-11-04T21:03:00Z","messages":[`+string(raw)+`]}`), &in); err != nil {
 		t.Fatal(err)
 	}
 	if len(in.Messages) != 1 || len(in.Skipped) != 0 {

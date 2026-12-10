@@ -138,7 +138,7 @@ func (s *Server) InboxFetches() int {
 }
 
 // EmptyInbox is the inbox v2 body the fake answers before SetInbox.
-const EmptyInbox = `{"format":2,"generated_at":"2026-12-09T20:00:00Z","builds":[],"messages":[]}`
+const EmptyInbox = `{"format":2,"generated_at":"2026-12-09T20:00:00Z","messages":[]}`
 
 // New starts a fake API. Close it with Close.
 func New() *Server {

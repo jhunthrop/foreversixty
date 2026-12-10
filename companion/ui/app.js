@@ -286,15 +286,15 @@ function renderStatus(s) {
     // region only redraws when what it holds changes.
     lastSync: lastSyncRow(s.last_sync),
     fights: p.fights, queued: p.queued, queuedFights: p.queued_fights || 0, open: !!(p.report_key || p.report_id), addon: s.addon_line, stale: s.addon_stale, never: s.addon_never, help: s.addon_help, title: s.addon_seen_title,
-    // The Check for builds now button and the line it leaves. The words are
+    // The Check now button and the line it leaves. The words are
     // computed here, like the Last sync row's, so they move on their own.
     paired: s.paired,
     addon: FORMAT.addonRows(s.addon_update),
     installing: local.installingAddon,
     installError: local.addonError,
-    checked: s.builds_checked ? FORMAT.checkedLine(s.builds_checked, new Date(), COPY.status) : '',
-    checking: checkBuilds.running,
-    canCheck: checkBuilds.canPress(),
+    checked: s.checked ? FORMAT.checkedLine(s.checked, new Date(), COPY.status) : '',
+    checking: checkNow.running,
+    canCheck: checkNow.canPress(),
     checkError: local.checkError,
     failed,
   };
@@ -327,23 +327,22 @@ function renderStatus(s) {
     // What is installed, line by line (one line when all is current), and where it is missing the button that puts it there.
     for (const l of FORMAT.addonSummary(rows.addon.lines, COPY.status.upToDate)) v.append(h('span', { class: 'sub', text: l.text }));
     if (rows.checked) v.append(h('span', { class: 'sub', text: rows.checked }));
-    if (s.builds_waiting) v.append(h('span', { class: 'sub', text: s.builds_waiting }));
     if (rows.installError) v.append(h('span', { class: 'sub warn', text: rows.installError }));
     for (const o of rows.addon.offers) {
       const working = rows.installing === o.path;
-      v.append(h('button', { class: 'btn secondary sm check-builds', type: 'button', 'data-fid': 'install-addon-' + o.path,
+      v.append(h('button', { class: 'btn secondary sm check-now', type: 'button', 'data-fid': 'install-addon-' + o.path,
         disabled: !!rows.installing || rows.failed, onclick: () => onInstallAddon(o.path) },
       working ? h('span', { class: 'spinner small', 'aria-hidden': 'true' }) : null,
       working ? COPY.status.installingAddon : o.label));
     }
     if (rows.checkError) v.append(h('span', { class: 'sub warn', text: rows.checkError }));
-    // Fetch my builds sits under the row's name, in the space the label leaves, not on a line of its own.
+    // Check now sits under the row's name, in the space the label leaves, not on a line of its own.
     const k = h('span', { class: 'k', text: COPY.status.rows.addon });
     if (rows.paired) {
-      k.append(h('button', { class: 'quiet small check-builds', type: 'button', 'data-fid': 'check-builds',
-        disabled: rows.checking || !rows.canCheck || rows.failed, onclick: onCheckBuilds },
+      k.append(h('button', { class: 'quiet small check-now', type: 'button', 'data-fid': 'check-now',
+        disabled: rows.checking || !rows.canCheck || rows.failed, onclick: onCheckNow },
       rows.checking ? h('span', { class: 'spinner small', 'aria-hidden': 'true' }) : null,
-      rows.checking ? COPY.status.checking : COPY.status.checkBuilds));
+      rows.checking ? COPY.status.checking : COPY.status.checkNow));
     }
     el.append(h('div', { class: 'row' }, k, v));
     const ls = rows.lastSync;
@@ -416,11 +415,11 @@ function lastSyncRow(ls) {
   return null;
 }
 
-// checkBuilds is the Check for builds now button's state: one press at a
-// time and one every half minute (FORMAT.checker).
-const checkBuilds = FORMAT.checker(async () => {
+// checkNow is the Check now button's state: one press at a time and one
+// every half minute (FORMAT.checker).
+const checkNow = FORMAT.checker(async () => {
   local.checkError = '';
-  const r = await api('api/builds/check', {});
+  const r = await api('api/check', {});
   if (r.ok) applySnapshot(r.data);
   else local.checkError = r.error.message;
 }, Date.now);
@@ -438,8 +437,8 @@ async function onInstallAddon(path) {
   if (snap) renderStatus(snap);
 }
 
-async function onCheckBuilds() {
-  const pressed = checkBuilds.press();
+async function onCheckNow() {
+  const pressed = checkNow.press();
   if (snap) renderStatus(snap); // "Checking…" now, not when the poll next comes round
   await pressed;
   if (snap) renderStatus(snap);

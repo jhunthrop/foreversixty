@@ -746,12 +746,9 @@ type Snapshot struct {
 	// Credit is who the current report is credited to; none when no
 	// report is open.
 	Credit Credit `json:"credit"`
-	// BuildsChecked is what the last Check for builds now found; absent
-	// until the player has pressed it.
-	BuildsChecked *BuildsChecked `json:"builds_checked,omitempty"`
-	// BuildsWaiting is the Addon row's line while a sent build has not
-	// yet shown in the game; absent otherwise.
-	BuildsWaiting string `json:"builds_waiting,omitempty"`
+	// Checked is when the last Check now ran; absent until the player has
+	// pressed it.
+	Checked *Checked `json:"checked,omitempty"`
 	// KeepAddonUpdated is the Keep the addon up to date switch, and
 	// AddonUpdate the Addon row's version lines and install buttons.
 	KeepAddonUpdated bool            `json:"keep_addon_updated"`
@@ -923,10 +920,7 @@ func (a *App) Snapshot() Snapshot {
 	now := a.now()
 	st := a.sync.Status()
 	if c := st.Checked; !c.At.IsZero() {
-		s.BuildsChecked = &BuildsChecked{At: c.At.In(now.Location()), New: c.New, For: c.For}
-	}
-	if st.Waiting > 0 {
-		s.BuildsWaiting = CopyBuildsWaiting(st.Waiting, st.WaitingFor)
+		s.Checked = &Checked{At: c.At.In(now.Location())}
 	}
 	s.AddonLine = AddonLine(st.SeenAt, st.SimRequestState, now)
 	s.AddonNever = st.SeenAt.IsZero()

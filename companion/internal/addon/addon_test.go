@@ -104,31 +104,25 @@ func TestAMalformedFileIsAnErrorWithALineNumber(t *testing.T) {
 	}
 }
 
-func TestTheInboxRendersLuaThatReadsBack(t *testing.T) {
-	body := RenderInbox(Inbox{Builds: []Build{
-		{ID: "b1", Name: `Holy "Bubble"`, Character: "Morrowlyn", Code: "FSB1:1.15.9.69722:paladin:001:head=12640"},
-	}}, t0)
-	top, err := ParseLua(string(body))
-	if err != nil {
-		t.Fatalf("the rendered inbox does not parse: %v\n%s", err, body)
-	}
-	root, ok := top[InboxGlobal].(*Table)
-	if !ok {
-		t.Fatalf("the inbox does not assign %s: %s", InboxGlobal, body)
-	}
+// Raid first: the written inbox has no builds key, only its messages.
+func TestRenderedInboxHasNoBuildsKey(t *testing.T) {
+	in := Inbox{Messages: []Message{{Type: MessageGuild, Character: "us/hardcore/morrowlyn", GuildName: `Sanguine "Vow"`}}}
+	body := RenderInbox(in, t0)
+	root := parseInbox(t, string(body))
 	if root.Get("generated_at") != "2026-12-09T20:00:00Z" {
 		t.Errorf("generated_at = %q", root.Get("generated_at"))
 	}
-	builds := root.Fields["builds"].(*Table)
-	if len(builds.Items) != 1 {
-		t.Fatalf("builds = %+v", builds)
+	if _, ok := root.Fields["builds"]; ok {
+		t.Fatalf("the inbox still writes a builds key:\n%s", body)
 	}
-	first := builds.Items[0].(*Table)
-	if first.Get("name") != `Holy "Bubble"` || first.Get("code") != "FSB1:1.15.9.69722:paladin:001:head=12640" {
-		t.Errorf("build = %+v", first.Fields)
+	if strings.Contains(string(body), "builds") {
+		t.Fatalf("the inbox still names builds:\n%s", body)
 	}
-	if string(RenderInbox(Inbox{Builds: []Build{{ID: "b1", Name: `Holy "Bubble"`,
-		Character: "Morrowlyn", Code: "FSB1:1.15.9.69722:paladin:001:head=12640"}}}, t0)) != string(body) {
+	msgs := root.Fields["messages"].(*Table).Items
+	if len(msgs) != 1 || msgs[0].(*Table).Get("guild_name") != `Sanguine "Vow"` {
+		t.Fatalf("messages = %+v", msgs)
+	}
+	if string(RenderInbox(in, t0)) != string(body) {
 		t.Error("two renders of the same inbox differ")
 	}
 }
@@ -282,7 +276,7 @@ func TestTheSyncUploadsOnAModificationAndWritesTheInboxOnItsTimer(t *testing.T) 
 	if err := os.Chtimes(path, t0, t0); err != nil {
 		t.Fatal(err)
 	}
-	api := &fakeAPI{inbox: Inbox{Builds: []Build{{ID: "b1", Name: "Holy", Code: "FSB1:x"}}}}
+	api := &fakeAPI{inbox: Inbox{Messages: []Message{{Type: MessageGuild, Character: "us/hardcore/morrowlyn", GuildName: "Sanguine", PendingApprovals: 1}}}}
 	s := New(Options{Paths: func() []string { return []string{path} }, API: api})
 
 	if err := s.Poll(t.Context(), t0); err != nil {
@@ -356,7 +350,7 @@ func TestAMissingSavedVariablesFileIsNotAnError(t *testing.T) {
 	}
 }
 
-func TestTheInboxIsNotRewrittenWhenTheBuildsHaveNotChanged(t *testing.T) {
+func TestTheInboxIsNotRewrittenWhenTheMessagesHaveNotChanged(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "SavedVariables")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
@@ -365,7 +359,12 @@ func TestTheInboxIsNotRewrittenWhenTheBuildsHaveNotChanged(t *testing.T) {
 	if err := os.WriteFile(path, []byte(savedVariables), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	api := &fakeAPI{inbox: Inbox{Builds: []Build{{ID: "b1", Name: "Holy", Code: "FSB1:x"}}}}
+	// The game last wrote the file an hour before the first pass, so the folder is quiet at t0
+	// whatever the clock says today.
+	if err := os.Chtimes(path, t0.Add(-time.Hour), t0.Add(-time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	api := &fakeAPI{inbox: Inbox{Messages: []Message{{Type: MessageGuild, Character: "us/hardcore/morrowlyn", GuildName: "Sanguine", PendingApprovals: 1}}}}
 	s := New(Options{Paths: func() []string { return []string{path} }, API: api})
 	if err := s.Poll(t.Context(), t0); err != nil {
 		t.Fatal(err)
@@ -376,7 +375,7 @@ func TestTheInboxIsNotRewrittenWhenTheBuildsHaveNotChanged(t *testing.T) {
 	}
 
 	// The ten-minute timer comes round and the site has the same
-	// builds: the bytes are identical and the file is left alone.
+	// messages: the bytes are identical and the file is left alone.
 	if err := s.Poll(t.Context(), t0.Add(InboxEvery)); err != nil {
 		t.Fatal(err)
 	}
@@ -385,11 +384,11 @@ func TestTheInboxIsNotRewrittenWhenTheBuildsHaveNotChanged(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !fi.ModTime().Equal(t0) {
-		t.Error("the inbox was rewritten though the builds had not changed")
+		t.Error("the inbox was rewritten though the messages had not changed")
 	}
 
-	// A build the player added on the site does reach the addon.
-	api.inbox = Inbox{Builds: append(api.inbox.Builds, Build{ID: "b2", Name: "Prot", Code: "FSB1:y"})}
+	// A changed message does reach the addon.
+	api.inbox = Inbox{Messages: []Message{{Type: MessageGuild, Character: "us/hardcore/morrowlyn", GuildName: "Sanguine", PendingApprovals: 7}}}
 	if err := s.Poll(t.Context(), t0.Add(2*InboxEvery)); err != nil {
 		t.Fatal(err)
 	}
@@ -398,59 +397,14 @@ func TestTheInboxIsNotRewrittenWhenTheBuildsHaveNotChanged(t *testing.T) {
 		t.Fatal(err)
 	}
 	if fi.ModTime().Equal(t0) {
-		t.Error("a new build never reached the addon")
+		t.Error("a changed message never reached the addon")
 	}
 	body, err := os.ReadFile(inbox)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(body), "FSB1:y") {
-		t.Errorf("the rewritten inbox does not carry the new build:\n%s", body)
-	}
-}
-
-// TestAChangedMessageRewritesTheInboxEvenWithTheSameBuilds proves the
-// deep-equal half of the sync's change check (sync.go, reflect.DeepEqual
-// on Messages) actually does something: the builds slice comparison
-// above (slices.Equal) is unaware of Messages entirely, so a version
-// of this check that only compared builds would pass this test's first
-// half and then silently stop noticing a weights or guild message that
-// changed underneath an unchanged build list.
-func TestAChangedMessageRewritesTheInboxEvenWithTheSameBuilds(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "SavedVariables")
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		t.Fatal(err)
-	}
-	path := filepath.Join(dir, SavedVariablesName+".lua")
-	if err := os.WriteFile(path, []byte(savedVariables), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	same := []Build{{ID: "b1", Name: "Holy", Code: "FSB1:x"}}
-	api := &fakeAPI{inbox: Inbox{Builds: same, Messages: []Message{
-		{Type: MessageGuild, Character: "us/hardcore/morrowlyn", GuildName: "Sanguine", PendingApprovals: 1},
-	}}}
-	s := New(Options{Paths: func() []string { return []string{path} }, API: api})
-	if err := s.Poll(t.Context(), t0); err != nil {
-		t.Fatal(err)
-	}
-	inbox := InboxPath(path)
-	if err := os.Chtimes(inbox, t0, t0); err != nil {
-		t.Fatalf("the inbox was not written: %v", err)
-	}
-
-	// Same builds, a changed message: the inbox must still be rewritten.
-	api.inbox = Inbox{Builds: same, Messages: []Message{
-		{Type: MessageGuild, Character: "us/hardcore/morrowlyn", GuildName: "Sanguine", PendingApprovals: 2},
-	}}
-	if err := s.Poll(t.Context(), t0.Add(InboxEvery)); err != nil {
-		t.Fatal(err)
-	}
-	fi, err := os.Stat(inbox)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if fi.ModTime().Equal(t0) {
-		t.Error("a changed message with unchanged builds never reached the addon")
+	if !strings.Contains(string(body), "= 7,") {
+		t.Errorf("the rewritten inbox does not carry the changed message:\n%s", body)
 	}
 }
 
@@ -602,7 +556,7 @@ func TestNumbersRenderWithNoExponentAndAtMostThreeDecimals(t *testing.T) {
 
 func TestTheInboxDecodesEveryV2TypeAndCarriesOnlyFlatUnknownOnes(t *testing.T) {
 	var in Inbox
-	err := json.Unmarshal([]byte(`{"format":2,"generated_at":"2026-11-04T21:03:00Z","builds":[],"messages":[
+	err := json.Unmarshal([]byte(`{"format":2,"generated_at":"2026-11-04T21:03:00Z","messages":[
 		{"type":"ack","character":"us/normal/obnoxious","export_seen_at":"2026-11-04T14:03:00Z","sim_request_state":"queued","requested_at":"2026-11-04T14:11:00Z"},
 		{"type":"future_flat","character":"us/normal/obnoxious","label":"plain","count":3,"ratio":0.25},
 		{"type":"future_nested","character":"us/normal/obnoxious","rows":[1,2]},
@@ -667,16 +621,14 @@ func TestHostileStringsInEveryFieldLoadUnderLua51(t *testing.T) {
 	h := hostile
 	one := 1.5
 	in := Inbox{
-		Builds: []Build{{ID: h, Name: h, Character: h, Code: h}},
 		Messages: []Message{
-			{Type: MessageBuild, Character: h, Name: h, Code: h},
 			{Type: MessageUpgrade, Character: h, Slot: h, ItemID: 1, ItemName: h, Source: h, Delta: 1, Unit: h},
 			{Type: MessageWeights, Character: h, Spec: h, Weights: []WeightEntry{{Stat: h, Weight: 1}},
 				Caps: []string{h}, DPSPerPoint: &one},
 			{Type: MessageSimResult, Character: h, Spec: h, DPS: &one, Error: &one, GeneratedAt: h,
 				Slots: &[]SimSlot{{Slot: h, ItemID: 1, Delta: 1}}},
 			{Type: MessageLastRaid, Character: h, ReportID: h, Date: h, Zone: h, ZoneKey: h, Bosses: []LastRaidBoss{{
-				Name: h, Percentile: 1, BiggestLoss: h, ConsumablesMissed: []string{h, h}, Adherence: &one}}},
+				Name: h, Percentile: 1, BiggestLoss: h, ConsumablesMissed: []string{h, h}}}},
 			{Type: MessageLootValues, Character: h, Raid: h, Items: map[int]LootItemValue{17076: {Value: 1, Unit: h}}},
 			{Type: MessageGuild, Character: h, GuildName: h, ClaimState: h, Rank: h},
 			{Type: MessageAck, Character: h, ExportSeenAt: h, SimRequestState: h, RequestedAt: h},
@@ -688,10 +640,10 @@ func TestHostileStringsInEveryFieldLoadUnderLua51(t *testing.T) {
 	// The pure-Go reader gets the same strings back.
 	root := parseInbox(t, string(body))
 	msgs := root.Fields["messages"].(*Table).Items
-	if got := msgs[1].(*Table).Get("item_name"); got != h {
+	if got := msgs[0].(*Table).Get("item_name"); got != h {
 		t.Errorf("item_name = %q", got)
 	}
-	if got := msgs[8].(*Table).Get(h); got != h {
+	if got := msgs[7].(*Table).Get(h); got != h {
 		t.Errorf("an unknown type's hostile key and value = %q", got)
 	}
 
@@ -700,23 +652,21 @@ local H = "a]]b]=]c" .. "\n" .. "d" .. string.char(34) .. "e" .. string.char(92)
 assert(#H == 16, "the Lua-side string is wrong: " .. #H)
 local function eq(v, what) assert(v == H, what .. " = " .. string.format("%q", tostring(v))) end
 local I = ForeverSixtyInbox
-local b = I.builds[1]
-eq(b.id, "builds.id"); eq(b.name, "builds.name"); eq(b.character, "builds.character"); eq(b.code, "builds.code")
+assert(I.builds == nil, "the inbox has a builds key")
 local m = I.messages
-assert(#m == 9, "#messages = " .. #m)
-for i = 1, 9 do eq(m[i].character, "character " .. i) end
-eq(m[1].name, "build.name"); eq(m[1].code, "build.code")
-eq(m[2].slot, "upgrade.slot"); eq(m[2].item_name, "upgrade.item_name"); eq(m[2].source, "upgrade.source"); eq(m[2].unit, "upgrade.unit")
-eq(m[3].spec, "weights.spec"); eq(m[3].weights[1].stat, "weights.stat"); eq(m[3].caps[1], "caps")
-eq(m[4].spec, "sim_result.spec"); eq(m[4].generated_at, "sim_result.generated_at"); eq(m[4].slots[1].slot, "slots.slot")
-eq(m[5].report_id, "last_raid.report_id"); eq(m[5].date, "last_raid.date"); eq(m[5].zone, "last_raid.zone"); eq(m[5].zone_key, "last_raid.zone_key")
-local boss = m[5].bosses[1]
+assert(#m == 8, "#messages = " .. #m)
+for i = 1, 8 do eq(m[i].character, "character " .. i) end
+eq(m[1].slot, "upgrade.slot"); eq(m[1].item_name, "upgrade.item_name"); eq(m[1].source, "upgrade.source"); eq(m[1].unit, "upgrade.unit")
+eq(m[2].spec, "weights.spec"); eq(m[2].weights[1].stat, "weights.stat"); eq(m[2].caps[1], "caps")
+eq(m[3].spec, "sim_result.spec"); eq(m[3].generated_at, "sim_result.generated_at"); eq(m[3].slots[1].slot, "slots.slot")
+eq(m[4].report_id, "last_raid.report_id"); eq(m[4].date, "last_raid.date"); eq(m[4].zone, "last_raid.zone"); eq(m[4].zone_key, "last_raid.zone_key")
+local boss = m[4].bosses[1]
 eq(boss.name, "boss.name"); eq(boss.biggest_loss, "boss.biggest_loss")
 eq(boss.consumables_missed[1], "consumables_missed[1]"); eq(boss.consumables_missed[2], "consumables_missed[2]")
-eq(m[6].raid, "loot_values.raid"); eq(m[6].items[17076].unit, "items.unit")
-eq(m[7].guild_name, "guild_name"); eq(m[7].claim_state, "claim_state"); eq(m[7].rank, "rank")
-eq(m[8].export_seen_at, "export_seen_at"); eq(m[8].sim_request_state, "sim_request_state"); eq(m[8].requested_at, "requested_at")
-eq(m[9].type, "unknown type"); eq(m[9][H], "unknown field")
+eq(m[5].raid, "loot_values.raid"); eq(m[5].items[17076].unit, "items.unit")
+eq(m[6].guild_name, "guild_name"); eq(m[6].claim_state, "claim_state"); eq(m[6].rank, "rank")
+eq(m[7].export_seen_at, "export_seen_at"); eq(m[7].sim_request_state, "sim_request_state"); eq(m[7].requested_at, "requested_at")
+eq(m[8].type, "unknown type"); eq(m[8][H], "unknown field")
 `)
 	if ok {
 		t.Logf("Lua 5.1 check ran through %q", ran)
