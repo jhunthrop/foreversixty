@@ -4,9 +4,9 @@ package main
 // one weapon term measured on whatever the band wears cannot price that: an Arms warrior's band
 // character measured 378.4 DPS with High Warlord's Greatsword and 253.3 with Axe of the Deep Woods
 // and Frostbite (+125.1), where the addon's main-hand term said +96.0, and a Fury warrior's off
-// hand, measured at 0.70 DPS per off-hand weapon DPS, counted as nothing. So each band of a melee
-// attack-power spec whose class picks both hand types is measured twice more: on the band
-// character holding the class's own two-hander pick, and holding the class's own pair. Each
+// hand, measured at 0.70 DPS per off-hand weapon DPS, counted as nothing. So a melee
+// attack-power spec whose class picks both hand types is measured twice more at level 60: on its
+// bare character (the raid build in the level 60 bare BiS set) holding the class's own two-hander pick, and holding the class's own pair. Each
 // character's weapon terms price its own hand type, and the gap between the two characters' plain
 // DPS, with the reference weapons beside it, lets the addon price a swap from one type to the other
 // through its own scores (the reference weapons' stats are valued the way it values everything).

@@ -132,27 +132,37 @@ func TestOnlyAMeleeAttackPowerSpecMeasuresItsHands(t *testing.T) {
 	}
 }
 
-func TestABandCarriesBothHandTypesTermsAndTheMeasuredGapBetweenThem(t *testing.T) {
+func TestTheEntryCarriesBothHandTypesTermsAndTheMeasuredGapBetweenThem(t *testing.T) {
 	dir := writeHandsFixture(t)
 	m := handsMeasurer{
 		blackblade: {perPoint: 0.129, main: 2.3399, dps: 316.7},
 		persuader:  {perPoint: 0.1178, main: 1.8271, off: 0.3564, dps: 274.8},
 	}
-	characterFor := func(spec specs.Spec, band int) (api.CharacterSpec, error) {
-		return api.CharacterSpec{Class: spec.ClassSlug, Level: bandLevel(band),
+	characterFor := func(spec specs.Spec) (api.CharacterSpec, error) {
+		return api.CharacterSpec{Class: spec.ClassSlug, Level: level,
 			Gear: []api.GearSlot{{Slot: "head", ItemID: 1}, {Slot: "main_hand", ItemID: blackblade}}}, nil
 	}
-	refsFor := func(spec specs.Spec, band int) (handRefs, bool, error) {
-		return handRefsFor(dir, spec, band)
+	refsFor := func(spec specs.Spec) (handRefs, bool, error) {
+		return handRefsFor(dir, spec, level)
 	}
-	got, skipped := measureBands([]specs.Spec{specs.ByKey["warrior-arms"]}, []int{60}, characterFor,
-		refsFor, m, 100, 7)
+	measuredSpecs := map[string]entry{
+		"warrior-arms": {Reference: "attack_power", DPS: 0.13},
+		"mage-frost":   {Reference: "spell_power", DPS: 0.5},
+	}
+	picked := []specs.Spec{specs.ByKey["warrior-arms"], specs.ByKey["mage-frost"]}
+	got, skipped := addHands(measuredSpecs, picked, characterFor, refsFor, m, 100, 7)
 	if len(skipped) != 0 {
 		t.Fatalf("skipped %v", skipped)
 	}
-	hands := got["warrior-arms"]["60"].Hands
+	if measuredSpecs["warrior-arms"].Hands != nil {
+		t.Fatal("addHands changed its input")
+	}
+	if got["mage-frost"].Hands != nil {
+		t.Fatal("a caster carries hands")
+	}
+	hands := got["warrior-arms"].Hands
 	if hands == nil {
-		t.Fatal("band 60 carries no hands")
+		t.Fatal("warrior-arms carries no hands")
 	}
 	if hands.TwoHand != 2.3399 || hands.MainHand != 1.8271 || hands.OffHand != 0.3564 {
 		t.Fatalf("terms = %+v, want the two-hander's on the two-hand character and the pair's on the pair's", hands)
@@ -176,11 +186,10 @@ func TestTheOffHandIsWeighedOnlyWhenTheCharacterHoldsOne(t *testing.T) {
 func TestWriteRoundsTheHands(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "dps-per-point.json")
 	err := writeMerged(path, map[string]entry{
-		"warrior-arms": {Reference: "attack_power", DPS: 0.13, Bands: map[string]bandEntry{"60": {
-			Level: 60, DPS: 0.129, WeaponDPS: 2.34, Hands: &handsEntry{
-				TwoHand: 2.339912, MainHand: 1.827123, OffHand: 0.356441, Gap: 41.912345, GapError: 0.424264,
-				References: handRefs{TwoHand: handRef{ItemID: blackblade, WeaponDPS: 59.43}},
-			}}}},
+		"warrior-arms": {Reference: "attack_power", DPS: 0.13, WeaponDPS: 2.34, Hands: &handsEntry{
+			TwoHand: 2.339912, MainHand: 1.827123, OffHand: 0.356441, Gap: 41.912345, GapError: 0.424264,
+			References: handRefs{TwoHand: handRef{ItemID: blackblade, WeaponDPS: 59.43}},
+		}},
 	})
 	if err != nil {
 		t.Fatal(err)

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -62,16 +61,16 @@ func TestTheWeightsRequestWeighsOnlyTheReferenceStatAtSixty(t *testing.T) {
 	}
 }
 
-// A band's character is the bare band's (its gear, the class kit, no
+// The hands' character is the bare band's (its gear, the class kit, no
 // preset buffs), so its request must say bare: a level-60 request with no
 // preset takes the raid preset's rank choices (request.PublishedPreset),
-// and band 60 then ran the raid rotation's ranks on bare gear (Elemental
-// went dry and measured about half its bare spell power figure).
-func TestABandIsMeasuredUnderTheBarePresetAndTheRaidUnderTheRaids(t *testing.T) {
+// and then ran the raid rotation's ranks on bare gear (Elemental went dry
+// and measured about half its bare spell power figure).
+func TestTheBareCharacterIsMeasuredUnderTheBarePresetAndTheRaidUnderTheRaids(t *testing.T) {
 	spec := specs.ByKey["shaman-elemental"]
 	ch := api.CharacterSpec{Class: "shaman", Level: 60}
 	if got := weightsRequest(spec, ch, nil, 250, 7).Preset; got != request.BarePreset {
-		t.Errorf("band request preset = %q, want %q", got, request.BarePreset)
+		t.Errorf("bare request preset = %q, want %q", got, request.BarePreset)
 	}
 	if got := weightsRequest(spec, ch, &request.ResolvedPreset{}, 250, 7).Preset; got != request.RaidPreset {
 		t.Errorf("raid request preset = %q, want %q", got, request.RaidPreset)
@@ -151,17 +150,6 @@ func TestWriteMergesIntoTheExistingFileInSpecOrder(t *testing.T) {
 	}
 }
 
-// --- Task L1.5: per band, with a measured weapon term ---
-
-func TestABandIsMeasuredInTheMiddleOfTheLevelsTheAddonReadsItAt(t *testing.T) {
-	// Gear.bandFor rounds a level down to its band: band 20 serves 20-29.
-	for band, want := range map[int]int{20: 25, 30: 35, 40: 45, 50: 55, 60: 60} {
-		if got := bandLevel(band); got != want {
-			t.Errorf("bandLevel(%d) = %d, want %d", band, got, want)
-		}
-	}
-}
-
 func TestTheWeaponTermIsTheWeaponTheReferenceStatSwings(t *testing.T) {
 	cases := map[string]proto.PseudoStat{
 		"warrior-arms":        proto.PseudoStat_PseudoStatMainHandDps,
@@ -177,112 +165,6 @@ func TestTheWeaponTermIsTheWeaponTheReferenceStatSwings(t *testing.T) {
 	}
 }
 
-func TestMeasureBandsKeepsBothTermsAndZeroesAWeaponTermInsideItsError(t *testing.T) {
-	m := fakeMeasurer{
-		"warrior-arms": {0.05, 0.001, 0.7, 0.02},
-		"mage-frost":   {0.11, 0.002, 0, 0},
-		"rogue-combat": {0.06, 0.001, 0.01, 0.05}, // a weapon term inside its error is noise
-	}
-	var picked []specs.Spec
-	for _, key := range []string{"warrior-arms", "mage-frost", "rogue-combat", "warrior-protection"} {
-		picked = append(picked, specs.ByKey[key])
-	}
-	var levels []int
-	characterFor := func(spec specs.Spec, band int) (api.CharacterSpec, error) {
-		levels = append(levels, bandLevel(band))
-		return api.CharacterSpec{Name: "x", Race: "human", Class: spec.ClassSlug, Level: bandLevel(band)}, nil
-	}
-	got, skipped := measureBands(picked, []int{20, 60}, characterFor, nil, m, 100, 7)
-	want := map[string]map[string]bandEntry{
-		"warrior-arms": {
-			"20": {Level: 25, DPS: 0.05, DPSError: 0.001, WeaponDPS: 0.7, WeaponError: 0.02},
-			"60": {Level: 60, DPS: 0.05, DPSError: 0.001, WeaponDPS: 0.7, WeaponError: 0.02},
-		},
-		"mage-frost": {
-			"20": {Level: 25, DPS: 0.11, DPSError: 0.002},
-			"60": {Level: 60, DPS: 0.11, DPSError: 0.002},
-		},
-		"rogue-combat": {
-			"20": {Level: 25, DPS: 0.06, DPSError: 0.001, WeaponError: 0.05},
-			"60": {Level: 60, DPS: 0.06, DPSError: 0.001, WeaponError: 0.05},
-		},
-	}
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("bands =\n%+v\nwant\n%+v", got, want)
-	}
-	if !reflect.DeepEqual(levels, []int{25, 60, 25, 60, 25, 60}) {
-		t.Fatalf("characters built at levels %v", levels)
-	}
-	if len(skipped) != 1 || !strings.Contains(skipped[0], "warrior-protection") {
-		t.Fatalf("skipped = %v", skipped)
-	}
-}
-
-func TestWriteKeepsTheWeaponTermAndTheBands(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "dps-per-point.json")
-	err := writeMerged(path, map[string]entry{
-		"warrior-arms": {
-			Reference: "attack_power", DPS: 0.2342, WeaponDPS: 3.21456,
-			Bands: map[string]bandEntry{"20": {Level: 25, DPS: 0.051234, DPSError: 0.00123, WeaponDPS: 0.712345, WeaponError: 0.0201}},
-		},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	b, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	want := "{\n" +
-		`  "warrior-arms": {"reference":"attack_power","dps":0.2342,"healing":false,"weapon_dps":3.2146,` +
-		`"bands":{"20":{"level":25,"dps":0.0512,"dps_error":0.0012,"weapon_dps":0.7123,"weapon_dps_error":0.0201}}}` + "\n" +
-		"}\n"
-	if string(b) != want {
-		t.Fatalf("file =\n%s\nwant\n%s", b, want)
-	}
-}
-
-func TestAPartialRunMergesBandByBandAndNoBandsKeepsThemAll(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "dps-per-point.json")
-	existing := `{"warrior-arms": {"reference":"attack_power","dps":0.2,"healing":false,"weapon_dps":3,` +
-		`"bands":{"20":{"level":25,"dps":0.0385,"dps_error":0,"weapon_dps":0.5432,"weapon_dps_error":0.0007},` +
-		`"30":{"level":35,"dps":0.0793,"dps_error":0.0001,"weapon_dps":0.9831,"weapon_dps_error":0.0009}}},` +
-		`"mage-frost": {"reference":"spell_power","dps":0.48,"healing":false,"weapon_dps":0,` +
-		`"bands":{"20":{"level":25,"dps":0.1811,"dps_error":0.0003,"weapon_dps":0,"weapon_dps_error":0}}}}`
-	if err := os.WriteFile(path, []byte(existing), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	err := writeMerged(path, map[string]entry{
-		// -bands 30: band 30 is replaced, band 20 is kept.
-		"warrior-arms": {Reference: "attack_power", DPS: 0.2222, WeaponDPS: 3.1536,
-			Bands: map[string]bandEntry{"30": {Level: 35, DPS: 0.08, DPSError: 0.0001, WeaponDPS: 1, WeaponError: 0.001}}},
-		// -bands "": no band measured, none dropped.
-		"mage-frost": {Reference: "spell_power", DPS: 0.4824},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	b, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var got map[string]entry
-	if err := json.Unmarshal(b, &got); err != nil {
-		t.Fatal(err)
-	}
-	arms := got["warrior-arms"]
-	if arms.DPS != 0.2222 || arms.WeaponDPS != 3.1536 {
-		t.Fatalf("warrior-arms spec figures = %v / %v, want the new run's", arms.DPS, arms.WeaponDPS)
-	}
-	if len(arms.Bands) != 2 || arms.Bands["20"].DPS != 0.0385 || arms.Bands["30"].DPS != 0.08 {
-		t.Fatalf("warrior-arms bands = %+v, want 20 kept and 30 replaced", arms.Bands)
-	}
-	frost := got["mage-frost"]
-	if frost.DPS != 0.4824 || len(frost.Bands) != 1 || frost.Bands["20"].DPS != 0.1811 {
-		t.Fatalf("mage-frost = %+v, want the new spec figure and its band 20 kept", frost)
-	}
-}
-
 // Forever's druid deep dive (Blizzard, 2026-09-30): a form's auto attack
 // "is now the same as the DPS of the Druid's equipped weapon", and "abilities
 // that deal weapon damage likewise use these damage values" (Shred, Claw,
@@ -294,13 +176,28 @@ func TestTheCatKeepsItsMeasuredWeaponTerm(t *testing.T) {
 	if got["druid-feral"].WeaponDPS != 1.1 {
 		t.Fatalf("raid entry = %+v, want the measured 1.1 per weapon DPS", got["druid-feral"])
 	}
-	characterFor := func(spec specs.Spec, band int) (api.CharacterSpec, error) {
-		return api.CharacterSpec{Name: "x", Race: "night-elf", Class: spec.ClassSlug, Level: bandLevel(band)}, nil
+}
+
+// Raid-first: the file carries the level 60 figures only. A carried file's
+// leveling bands are dropped on the next write, and -bands is gone.
+func TestOutputHasNoBands(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "dps-per-point.json")
+	carried := `{"warrior-arms": {"reference":"attack_power","dps":0.2,"healing":false,"weapon_dps":3,` +
+		`"bands":{"20":{"level":25,"dps":0.0385,"dps_error":0,"weapon_dps":0.5432,"weapon_dps_error":0.0007}}}}`
+	if err := os.WriteFile(path, []byte(carried), 0o644); err != nil {
+		t.Fatal(err)
 	}
-	bands, _ := measureBands(picked, []int{20, 60}, characterFor, nil, m, 100, 7)
-	for band, figures := range bands["druid-feral"] {
-		if figures.WeaponDPS != 1.1 {
-			t.Fatalf("band %s = %+v, want the measured 1.1 per weapon DPS", band, figures)
-		}
+	if err := writeMerged(path, map[string]entry{"mage-frost": {Reference: "spell_power", DPS: 0.4824}}); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(b), `"bands"`) {
+		t.Fatalf("file still carries bands:\n%s", b)
+	}
+	if err := run([]string{"-bands", "20"}); err == nil || !strings.Contains(err.Error(), "-bands") {
+		t.Fatalf("run(-bands 20) = %v, want the retired flag rejected", err)
 	}
 }
