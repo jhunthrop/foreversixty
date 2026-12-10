@@ -9,7 +9,6 @@ const FULL: MeCharacter = {
   name: 'Elyra Duskvale',
   class: 'hunter',
   race: 'Night Elf',
-  realm: 'Living Flame',
   level: 25,
 };
 
@@ -21,11 +20,11 @@ const BARE: MeCharacter = {
 };
 
 describe('characterDescriptor', () => {
-  it('builds the full "Race Class · Level N · Realm (Ruleset REGION)" line', () => {
-    expect(characterDescriptor(FULL)).toBe('Night Elf Hunter · Level 25 · Living Flame (Hardcore US)');
+  it('builds the full "Race Class · Level N · Ruleset REGION" line', () => {
+    expect(characterDescriptor(FULL)).toBe('Night Elf Hunter · Level 25 · Hardcore US');
   });
 
-  it('falls back to the bare ruleset/region location when race, class, level and realm are all unknown', () => {
+  it('falls back to the bare ruleset/region location when race, class and level are all unknown', () => {
     expect(characterDescriptor(BARE)).toBe('PvP US');
   });
 });

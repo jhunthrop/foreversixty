@@ -106,17 +106,15 @@ func TestBuildFieldsDecodesGearTalentsPointsLevelAndRealm(t *testing.T) {
 	if c.Build.DataBuild != "1.60.1.70009" {
 		t.Fatalf("data_build = %q", c.Build.DataBuild)
 	}
-	// The character row itself gains level, race, faction and realm since Battle.net
-	// never set any of them for this export-only character.
+	// The character row itself gains level, race and faction since Battle.net never set any
+	// of them for this export-only character. The who= realm is never one of them.
 	if c.Level == nil || *c.Level != 24 {
 		t.Fatalf("character level = %v, want 24", c.Level)
 	}
 	if c.Race != "Troll" || c.Faction != "horde" {
 		t.Fatalf("race/faction = %q/%q, want Troll/horde", c.Race, c.Faction)
 	}
-	if c.Realm != "Skyborne" {
-		t.Fatalf("realm = %q, want Skyborne", c.Realm)
-	}
+	assertNoRealm(t, c, "Skyborne")
 	if c.Spec != "Beast Mastery" {
 		t.Fatalf("spec = %q, want Beast Mastery (the only tree with points)", c.Spec)
 	}
@@ -163,9 +161,7 @@ func TestBuildFieldsBattleNetWinsOverTheExport(t *testing.T) {
 	if c.Race != "Orc" || c.Faction != "horde" {
 		t.Fatalf("race/faction = %q/%q, want Battle.net's Orc/horde", c.Race, c.Faction)
 	}
-	if c.Realm != "Faerlina" {
-		t.Fatalf("realm = %q, want Battle.net's Faerlina, not the export's Skyborne", c.Realm)
-	}
+	assertNoRealm(t, c, "Faerlina", "Skyborne")
 	// Build's own fields still come from the export -- the precedence rule is about the
 	// character row's gap-filling fields, not about Build at all.
 	if c.Build == nil || c.Build.Level == nil || *c.Build.Level != 24 {
@@ -247,7 +243,7 @@ func TestBuildFieldsOfAMalformedExportLeavesTheCharacterIntact(t *testing.T) {
 	if c.Build.Gear != nil || c.Build.Talents != nil || c.Build.Level != nil || c.Build.DataBuild != "" {
 		t.Fatalf("build = %+v, want every decoded field omitted", c.Build)
 	}
-	if c.Level != nil || c.Race != "" || c.Faction != "" || c.Realm != "" || c.Spec != "" {
+	if c.Level != nil || c.Race != "" || c.Faction != "" || c.Spec != "" {
 		t.Fatalf("character = %+v, want every gap-filling field left empty", c)
 	}
 }

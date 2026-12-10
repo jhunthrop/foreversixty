@@ -52,7 +52,7 @@ extension AccountCharacter {
     /// The same character at another level (the fixtures' Gorvash is 58; the 60s' lines need a 60).
     func at(level: Int) -> AccountCharacter {
         AccountCharacter(
-            key: key, region: region, ruleset: ruleset, name: name, source: source, className: className, realm: realm,
+            key: key, region: region, ruleset: ruleset, name: name, source: source, className: className,
             level: level, faction: faction, race: race, gender: gender, itemLevel: itemLevel, avatarUrl: avatarUrl,
             renderUrl: renderUrl, spec: spec, build: build, guild: guild
         )

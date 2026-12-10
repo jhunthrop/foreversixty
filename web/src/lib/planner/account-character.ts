@@ -38,7 +38,7 @@ export function exportCodeFromAccount(character: MeCharacter, fallbackBuild: str
     treeRanks: build.talents.trees.map(ranksOfTree),
     gear: (build.gear ?? {}) as Gear,
     level: build.level ?? character.level,
-    character: { name: character.name, realm: character.realm ?? '' },
+    character: { name: character.name, realm: '' },
   });
 }
 

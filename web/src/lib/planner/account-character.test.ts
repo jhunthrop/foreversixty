@@ -8,7 +8,6 @@ const BOW: MeCharacter = {
   region: 'us',
   ruleset: 'pvp',
   name: 'Bow Jackzon',
-  realm: 'Realm',
   class: 'hunter',
   race: 'Dwarf',
   level: 60,
@@ -42,7 +41,7 @@ describe('exportCodeFromAccount', () => {
       raceSlug: 'dwarf',
       dataBuild: '1.60.1.70450',
       level: 60,
-      character: { name: 'Bow Jackzon', realm: 'Realm' },
+      character: { name: 'Bow Jackzon', realm: '' },
     });
     expect(decoded.build.treeRanks).toEqual([[0], [5, 0, 3, 2], [1]]);
     expect(decoded.build.gear.head).toBe(12640);

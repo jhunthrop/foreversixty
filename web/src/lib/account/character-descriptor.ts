@@ -11,7 +11,7 @@ import { rulesetLabel } from '../characters';
 import type { MeCharacter } from './api';
 import { characterListCopy } from './character-list-copy';
 
-/** "Night Elf Beast Mastery Hunter · Level 25 · Living Flame (PvP US)"; every part but the ruleset/
+/** "Night Elf Beast Mastery Hunter · Level 25 · PvP US", never a realm; every part but the ruleset/
  *  region location is omitted when the character has never been through the Battle.net
  *  import. */
 export function characterDescriptor(character: MeCharacter): string {
@@ -25,14 +25,10 @@ export function characterDescriptorSegments(character: MeCharacter): string[] {
   const raceClass = [character.race, characterSpecName(character), className]
     .filter((part): part is string => part !== undefined)
     .join(' ');
-  const location =
-    character.realm === undefined
-      ? locationLabel(character)
-      : `${character.realm} (${locationLabel(character)})`;
   const segments = [
     raceClass,
     character.level === undefined ? '' : characterListCopy.levelPrefix(character.level),
-    location,
+    locationLabel(character),
   ];
   return segments.filter((segment) => segment !== '');
 }

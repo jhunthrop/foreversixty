@@ -151,9 +151,6 @@ export interface CharacterPage extends Partial<ForeverScore> {
     level?: number | null;
     /** The race's display name, "Night Elf". */
     race?: string | null;
-    /** The realm as the client names it ("Classic Beta PvP"), or the logged unit's realm half
-     *  ("ClassicBetaPvP") when that is the only source. */
-    realm?: string | null;
   };
   /** The owning account shows the Supporter mark; absent from an API that predates it. */
   supporter?: boolean;

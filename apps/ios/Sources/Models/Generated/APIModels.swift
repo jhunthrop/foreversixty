@@ -13,8 +13,6 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
     public let source: String
     /// The class slug
     public let className: String?
-    /// Omitted for Forever characters (rulesets replace realms).
-    public let realm: String?
     public let level: Int?
     public let faction: String?
     public let race: String?
@@ -39,7 +37,6 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
         name: String,
         source: String,
         className: String? = nil,
-        realm: String? = nil,
         level: Int? = nil,
         faction: String? = nil,
         race: String? = nil,
@@ -59,7 +56,6 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
         self.name = name
         self.source = source
         self.className = className
-        self.realm = realm
         self.level = level
         self.faction = faction
         self.race = race
@@ -81,7 +77,6 @@ public struct AccountCharacter: Codable, Sendable, Equatable {
         case name
         case source
         case className = "class"
-        case realm
         case level
         case faction
         case race
@@ -1724,7 +1719,6 @@ public struct CharacterProfileHeader: Codable, Sendable, Equatable {
     public let guild: CharacterProfileGuild?
     public let level: Int?
     public let race: String?
-    public let realm: String?
     public let className: String?
     public let avatarUrl: String?
     public let renderUrl: String?
@@ -1737,7 +1731,6 @@ public struct CharacterProfileHeader: Codable, Sendable, Equatable {
         guild: CharacterProfileGuild? = nil,
         level: Int? = nil,
         race: String? = nil,
-        realm: String? = nil,
         className: String? = nil,
         avatarUrl: String? = nil,
         renderUrl: String? = nil
@@ -1749,7 +1742,6 @@ public struct CharacterProfileHeader: Codable, Sendable, Equatable {
         self.guild = guild
         self.level = level
         self.race = race
-        self.realm = realm
         self.className = className
         self.avatarUrl = avatarUrl
         self.renderUrl = renderUrl
@@ -1763,7 +1755,6 @@ public struct CharacterProfileHeader: Codable, Sendable, Equatable {
         case guild
         case level
         case race
-        case realm
         case className = "class"
         case avatarUrl
         case renderUrl

@@ -13,7 +13,6 @@ const GUILDED: MeCharacter = {
   name: 'Elyra Duskvale',
   class: 'priest',
   race: 'Night Elf',
-  realm: 'Whitemane',
   level: 60,
   faction: 'alliance',
   source: 'bnet',
@@ -77,7 +76,7 @@ describe('CharacterList', () => {
     expect(body).toContain('/icons/hd/crests/warrior.webp');
     expect(body).not.toContain('/fixtures/avatar-placeholder.jpg');
     expect(body).not.toContain('data-testid="character-avatar-fallback"');
-    expect(text(body)).toContain('Night Elf Priest · Level 60 · Whitemane (Hardcore US)');
+    expect(text(body)).toContain('Night Elf Priest · Level 60 · Hardcore US');
   });
 
   it("puts a guilded character's guild on the second sub line", () => {

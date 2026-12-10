@@ -626,7 +626,7 @@
       treeRanks: treeRanksFor(store.talentIndex, store.order),
       level: store.level,
       gear: store.gear,
-      character: { name: character.name, realm: character.realm ?? '' },
+      character: { name: character.name, realm: '' },
     });
   });
   // Moving off the character's class is leaving its build behind.

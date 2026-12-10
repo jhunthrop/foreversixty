@@ -63,8 +63,8 @@ export interface MeCharacter {
   /** Where `playstyle` came from; only `saved` is the player's own choice. */
   playstyle_source?: 'saved' | 'inferred' | 'default';
   class?: string;
-  /** Spec 2026-09-22 §6: omitted when the Battle.net import/refresh has not learned it yet. */
-  realm?: string;
+  /** Spec 2026-09-22 §6: omitted when the Battle.net import/refresh has not learned it yet. No
+   *  realm: a Forever character is its name and ruleset, never its realm. */
   level?: number;
   faction?: 'alliance' | 'horde';
   /** "Night Elf"; from the Battle.net import, omitted until it has run. */
