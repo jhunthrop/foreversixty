@@ -22,7 +22,7 @@ import (
 // Version is the engine version. It travels with every summary, every
 // metrics row, and every report, so a report always says which code
 // produced it. Bump it whenever decoded output changes.
-const Version = "0.6.3"
+const Version = "0.6.4"
 
 // Options configures a session.
 type Options struct {
@@ -238,11 +238,12 @@ func (s *Session) handle(ln lexer.Line, res *Result) {
 	e := s.dec.Decode(ln)
 
 	if e.Kind == event.Header && s.headerSeen {
-		// A second header means the logger restarted: a hard boundary.
+		// A second header means the logger restarted: a hard boundary. The players are the
+		// same people after it, so their class and spec tally carries over.
 		s.health.HeaderRestarts++
 		s.closeOpen(res)
 		s.resetFight()
-		s.reg = units.NewRegistry(s.opt.Units)
+		s.reg = s.reg.Restarted()
 		if h, ok := layout.ParseHeader(ln); ok {
 			if l, found := layout.Lookup(h); found {
 				s.setLayout(l)

@@ -61,6 +61,41 @@ function summary(fight_index: number, duration_ms: number, rows: RosterRow[]): S
   };
 }
 
+describe('aggregateNight specs', () => {
+  // Report intw7rravd2v read Joe Frostbolt as Fire on most pulls and Arcane on the last,
+  // and the night table took the last. The night's spec is the one held for the most time.
+  it('files a player under the spec they held for most of the night', () => {
+    const pulls = [
+      fight(1, 'Kryxis', false, 60_000),
+      fight(2, 'Kryxis', false, 60_000),
+      fight(3, 'Kryxis', true, 30_000),
+    ];
+    const as = (spec: string): RosterRow => ({ ...roster('J', 100), class: 'Mage', spec });
+    const night = aggregateNight(
+      pulls,
+      new Map([
+        [1, summary(1, 60_000, [as('Fire')])],
+        [2, summary(2, 60_000, [as('Fire')])],
+        [3, summary(3, 30_000, [as('Arcane')])],
+      ]),
+    );
+    expect(night.players[0].spec).toBe('Fire');
+  });
+
+  it('breaks an even split towards the latest spec', () => {
+    const pulls = [fight(1, 'Kryxis', false, 60_000), fight(2, 'Kryxis', true, 60_000)];
+    const as = (spec: string): RosterRow => ({ ...roster('J', 100), class: 'Mage', spec });
+    const night = aggregateNight(
+      pulls,
+      new Map([
+        [1, summary(1, 60_000, [as('Fire')])],
+        [2, summary(2, 60_000, [as('Arcane')])],
+      ]),
+    );
+    expect(night.players[0].spec).toBe('Arcane');
+  });
+});
+
 describe('nightSummary casts', () => {
   const statue = (guid: string, succeeded: number, sequence: number[]) => ({
     guid,

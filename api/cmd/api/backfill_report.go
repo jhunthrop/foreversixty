@@ -29,13 +29,19 @@ const backfillReportUsage = `usage:
   api backfill-report --report <id>                       # dry run: stream the raw chunks, count the fights, write nothing
   api backfill-report --report <id> --apply               # write the fights, complete the report; never announces
   api backfill-report --report <id> --layout retail-v22   # parse with a named layout instead of the report's (inferred) one
-  api backfill-report --report <id> --refresh 19,28 [--apply]  # derive named fights again and rewrite them, if each still starts where the stored one does`
+  api backfill-report --report <id> --refresh 19,28 [--apply]  # derive named fights again and rewrite them, if each still starts where the stored one does
+  api backfill-report --report <id> --refresh 34,53 --start-tolerance 5ms [--apply]  # also accept a named fight whose stored start is up to 5 ms off (at most 1s)`
+
+// maxStartTolerance is the most --start-tolerance accepts. Two pulls never start within a
+// second of each other, so a fight that close to the stored one's start is that fight.
+const maxStartTolerance = time.Second
 
 // backfillFlags is backfill-report's flag set, parsed in grant.go's style.
 type backfillFlags struct {
 	report, layout string
 	apply          bool
 	refresh        []int
+	startTolerance time.Duration
 }
 
 func parseBackfillFlags(args []string) (backfillFlags, error) {
@@ -64,6 +70,16 @@ func parseBackfillFlags(args []string) (backfillFlags, error) {
 				return backfillFlags{}, err
 			}
 			f.refresh = ids
+		case "--start-tolerance":
+			i++
+			if i >= len(args) {
+				return backfillFlags{}, fmt.Errorf("%s needs a value", arg)
+			}
+			d, err := time.ParseDuration(args[i])
+			if err != nil || d < 0 || d > maxStartTolerance {
+				return backfillFlags{}, fmt.Errorf("--start-tolerance %q: want a duration from 0 to %s, like 5ms", args[i], maxStartTolerance)
+			}
+			f.startTolerance = d
 		case "--apply":
 			f.apply = true
 		default:
@@ -72,6 +88,9 @@ func parseBackfillFlags(args []string) (backfillFlags, error) {
 	}
 	if f.report == "" {
 		return backfillFlags{}, fmt.Errorf("--report is required: one report id, never a sweep")
+	}
+	if f.startTolerance > 0 && len(f.refresh) == 0 {
+		return backfillFlags{}, fmt.Errorf("--start-tolerance applies to --refresh only")
 	}
 	if f.layout != "" {
 		if _, ok := engine.LayoutByName(f.layout); !ok {
@@ -141,9 +160,9 @@ func runBackfillReport(ctx context.Context, log *slog.Logger, args []string) err
 	deps := newBackfillDeps(cfg, pool, client, treeData, log)
 	began := time.Now()
 	log.Info("backfill-report", "report", f.report, "apply", f.apply, "layout", f.layout,
-		"refresh", f.refresh, "operator", operatorTag())
+		"refresh", f.refresh, "start_tolerance", f.startTolerance.String(), "operator", operatorTag())
 	res, err := parse.Backfill(ctx, deps, f.report,
-		parse.BackfillOptions{Apply: f.apply, Layout: f.layout, Refresh: f.refresh})
+		parse.BackfillOptions{Apply: f.apply, Layout: f.layout, Refresh: f.refresh, StartTolerance: f.startTolerance})
 	parse.LogBackfill(log, res)
 	if err != nil {
 		return err

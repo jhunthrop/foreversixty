@@ -122,6 +122,29 @@ function foldBoss(bosses: Map<string, NightBoss>, fight: FightEntry): void {
   bosses.set(fight.name, boss);
 }
 
+/** Adds a pull's time to the spec a player held in it, moving that spec to the latest. */
+function noteSpec(specTime: Map<string, Map<string, number>>, guid: string, spec: string, ms: number): void {
+  const held = specTime.get(guid) ?? new Map<string, number>();
+  const total = (held.get(spec) ?? 0) + ms;
+  held.delete(spec);
+  held.set(spec, total);
+  specTime.set(guid, held);
+}
+
+/**
+ * The night's spec of a player: the one held for the most pull time, so a spec read off a
+ * pull's few casts does not relabel a night of another (the Go port is
+ * api/internal/reports/fold.go nightSpec). An even split goes to the latest spec held.
+ */
+function nightSpec(held: ReadonlyMap<string, number> | undefined): string | undefined {
+  let best: string | undefined;
+  let most = -1;
+  for (const [spec, ms] of held ?? []) {
+    if (ms >= most) [best, most] = [spec, ms];
+  }
+  return best;
+}
+
 /**
  * Folds the loaded summaries of `fights` (every one but a pull still in progress) into the
  * night. `summaries` may be missing fights (one is still loading, one failed); those are
@@ -144,6 +167,7 @@ export function aggregateNight(
   const players = new Map<string, NightPlayer>();
   const bosses = new Map<string, NightBoss>();
   const phases = new Map<number, string>();
+  const specTime = new Map<string, Map<string, number>>();
   let time = 0;
   let deaths = 0;
   let loaded = 0;
@@ -184,9 +208,7 @@ export function aggregateNight(
       player.healing_done += row.healing_done;
       player.damage_taken += row.damage_taken;
       player.deaths += row.deaths;
-      // The latest spec wins: a player who respecced mid-night is filed under what they
-      // finished as, which is what the next raid will see.
-      if (row.spec) player.spec = row.spec;
+      if (row.spec) noteSpec(specTime, row.guid, row.spec, summary.duration_ms);
       if (row.class) player.class = row.class;
       player.by_fight.push({
         index: fight.index,
@@ -205,6 +227,7 @@ export function aggregateNight(
 
   const rows = [...players.values()].map((player) => ({
     ...player,
+    spec: nightSpec(specTime.get(player.guid)) ?? player.spec,
     dps: perSecond(player.damage_done, player.time_ms),
     hps: perSecond(player.healing_done, player.time_ms),
     dtps: perSecond(player.damage_taken, player.time_ms),
