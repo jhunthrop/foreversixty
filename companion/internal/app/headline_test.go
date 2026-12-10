@@ -72,7 +72,7 @@ func TestTheLoggingSubLineFollowsTheCreditState(t *testing.T) {
 		{"credited, stored with the log's hyphen", Credit{Name: "Bow-Jackzon", State: CreditCredited},
 			"Uploading your fights as they end · logging as Bow Jackzon"},
 		{"a name read, not matched", Credit{Name: "Bow Jackzon", State: CreditUnmatched},
-			"Uploading your fights as they end. Log out once in game with the addon loaded and it is credited to you."},
+			"Uploading your fights as they end. Credited to you once a fight with one of your characters uploads."},
 		{"no name read yet", Credit{State: CreditNone}, "Uploading your fights as they end. Your name is read from the first fight."},
 	} {
 		t.Run(c.name, func(t *testing.T) {

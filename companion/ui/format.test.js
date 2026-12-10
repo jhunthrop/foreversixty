@@ -154,9 +154,9 @@ test('the Current report row and the headline agree in each of the three credit 
 
   // Not credited: the card says what to do once, the row keeps its amber phrase and its help line.
   assert.strictEqual(notCredited.headline.sub,
-    'Uploading your fights as they end. Log out once in game with the addon loaded and it is credited to you.');
+    'Uploading your fights as they end. Credited to you once a fight with one of your characters uploads.');
   assert.deepStrictEqual(row(notCredited), { lead: 'In progress', separator: ' · ', credit: 'not credited yet',
-    credited: false, noName: false, help: 'Log out once in game with the addon loaded. The companion credits this report then.' });
+    credited: false, noName: false, help: 'It is credited to you once a fight with one of your characters uploads.' });
   assert.ok(!notCredited.headline.sub.includes(COPY.status.credit.notYetHelp), 'the help sentence is never on screen three times');
   assert.ok(!/matched/.test(notCredited.headline.sub), 'matched is the project\u2019s word');
 
