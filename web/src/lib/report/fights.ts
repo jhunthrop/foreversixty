@@ -54,12 +54,16 @@ export function pullNumbers(fights: readonly FightEntry[]): Map<number, PullNumb
 }
 
 /**
- * The fight a report opens on when the url names none (owner, 2026-11-09): the night's last boss
- * kill, else its last boss attempt, else its first fight. A night's first fight is nearly always a
- * short trash pull, and the last kill is the pull a raider opens a log to read.
+ * The fight a report opens on when the url names none. A night where a boss was pulled more than
+ * once opens on the night itself (raid log spec 2026-12-09 section 1): its pull history is what a
+ * raid leader opens the log to read. Otherwise (owner, 2026-11-09) the night's last boss kill,
+ * else its last boss attempt, else its first fight: a night's first fight is nearly always a short
+ * trash pull.
  */
 export function defaultFightIndex(fights: readonly FightEntry[]): number {
   const bosses = fights.filter((fight) => fight.kind === 'encounter');
+  const names = new Set(bosses.map((fight) => fight.name));
+  if (names.size < bosses.length) return ALL_FIGHTS;
   const chosen = bosses.findLast((fight) => fight.kill) ?? bosses.at(-1) ?? fights[0];
   return chosen?.index ?? 1;
 }

@@ -80,6 +80,15 @@ export function phaseReached(phases: readonly Phase[] | undefined): string {
   return phases === undefined || phases.length === 0 ? '' : phases[phases.length - 1].name;
 }
 
+/** The item levels a pull's players wore: "ilvl 50 to 60", "ilvl 183" when all match; '' with none known. */
+export function itemLevelSpan(rows: readonly { item_level?: number }[]): string {
+  const levels = rows.map((row) => row.item_level ?? 0).filter((level) => level > 0);
+  if (levels.length === 0) return '';
+  const low = Math.min(...levels);
+  const high = Math.max(...levels);
+  return low === high ? `ilvl ${low}` : `ilvl ${low} to ${high}`;
+}
+
 /** Facts joined by " · ", leaving out the empty ones (a trash pull with no kill count). */
 export function joinFacts(...parts: readonly string[]): string {
   return parts.filter((part) => part !== '').join(' · ');

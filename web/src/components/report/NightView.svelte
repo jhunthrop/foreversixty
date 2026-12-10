@@ -1,26 +1,24 @@
 <!-- web/src/components/report/NightView.svelte -->
-<!-- The whole night, the Summary over "All boss pulls" (logs spec 2026-11-07 6.3, round 5
-     design/mocks/directions/report_tail.py b1-report-night): the framed panel Players across every
-     boss pull (one StatTable: the crest, the name, the spec, a damage bar in the class colour,
-     Pulls, Damage and DPS, Healing and HPS, Taken, Active, Deaths), then the panel Bosses (Pulls,
-     Kills, Wipes, Time, Deaths, the best kill or the lowest wipe, each boss's pulls one click away).
-     Trash is left out for the reason the rankings leave it out; a zone's trash entry gets the same
-     view of its own pulls (`trash`), with no boss table. Not reachable on the real log (no boss
-     pull, gap G14). -->
+<!-- The whole night, the Summary over "All boss pulls" (logs spec 2026-11-07 6.3; raid log spec
+     2026-12-09 section 1): the night's story first, each boss's pull history (PullHistory), then
+     the framed panel Players across every boss pull (one StatTable: the crest, the name, the spec,
+     Pulls, Damage and DPS, Healing and HPS, Taken, Active, Deaths). Trash is left out for the reason
+     the rankings leave it out; a zone's trash entry gets the same Players view of its own pulls
+     (`trash`), with no pull history. -->
 <script lang="ts">
   import { unitLabel } from '../../lib/report/names.svelte';
   import { specCell, type UnitClass } from '../../lib/report/roster-class';
   import { classColorVar } from '../../lib/report/format';
   import { formatRate } from '../../lib/report/frame';
-  import type { Night, NightBoss, NightPlayer } from '../../lib/report/night';
+  import type { Night, NightPlayer } from '../../lib/report/night';
   import type { StatFigure } from '../../lib/ui/stat-table';
-  import { clockDuration } from '../../lib/format/duration';
   import { compact, percent } from '../../lib/format/number';
   import Section from '../ui/Section.svelte';
   import StatRow from '../ui/StatRow.svelte';
   import StatTable from '../ui/StatTable.svelte';
   import Crest from '../ui/Crest.svelte';
   import CopyCsv from './CopyCsv.svelte';
+  import PullHistory from './PullHistory.svelte';
 
   let {
     night,
@@ -54,13 +52,6 @@
     { id: 'active', label: 'Active' },
     { id: 'deaths', label: 'Deaths' },
   ];
-  const BOSS_COLUMNS = [
-    { id: 'pulls', label: 'Pulls' },
-    { id: 'kills', label: 'Kills' },
-    { id: 'wipes', label: 'Wipes' },
-    { id: 'time', label: 'Time' },
-    { id: 'deaths', label: 'Deaths' },
-  ];
 
   const meta = $derived(
     [
@@ -90,26 +81,25 @@
       { value: String(player.deaths), muted: player.deaths === 0 },
     ];
   }
-  function bossFigures(boss: NightBoss): StatFigure[] {
-    return [
-      { value: String(boss.pulls) },
-      { value: String(boss.kills), muted: boss.kills === 0 },
-      { value: String(boss.wipes), muted: boss.wipes === 0 },
-      { value: clockDuration(boss.time_ms) },
-      { value: String(boss.deaths), muted: boss.deaths === 0 },
-    ];
-  }
-  function bossSub(boss: NightBoss): string {
-    if (boss.best) return `Best kill ${clockDuration(boss.best.duration_ms)}`;
-    if (boss.lowest_wipe_pct !== undefined) return `Best wipe ${Math.round(boss.lowest_wipe_pct)}%`;
-    return 'No kill';
-  }
 </script>
+
+{#if !trash}
+  <PullHistory histories={night.histories} {onSelect} />
+{/if}
 
 <Section title="Players" {meta} metaTestid="night-summary" testid="night-view" panel flush>
   {#snippet head()}<CopyCsv lines={csvLines} inHead />{/snippet}
-  <div>
-    <StatTable columns={PLAYER_COLUMNS} nameHead="Player" bar={false} label="Players" testid="night-players">
+  <!-- Eight figures beside the name: the name keeps a floor (a raider's full name and spec) and the
+       panel scrolls sideways rather than squeezing it to a letter a line. -->
+  <div class="night-players">
+    <StatTable
+      columns={PLAYER_COLUMNS}
+      nameHead="Player"
+      bar={false}
+      dense
+      label="Players"
+      testid="night-players"
+    >
       {#each players as player (player.guid)}
         {@const display = unitLabel(player.name)}
         {@const cell = specCell(player, unitClasses)}
@@ -135,25 +125,11 @@
   </div>
 </Section>
 
-{#if !trash}
-  <Section title="Bosses" testid="night-bosses" panel flush>
-    <StatTable columns={BOSS_COLUMNS} nameHead="Boss" bar={false} icons={false} label="Bosses">
-      {#each night.bosses as boss (boss.name)}
-        <StatRow
-          bar={false}
-          figures={bossFigures(boss)}
-          phone={bossSub(boss)}
-          testid={`night-boss-${boss.name}`}
-        >
-          {#snippet name()}<b class="text-strong">{boss.name}</b>{/snippet}
-          {#snippet sub()}{bossSub(boss)} · {#each boss.fights as index (index)}<button
-                type="button"
-                class="text-gold mr-2 hover:underline"
-                title="Open this pull"
-                onclick={() => onSelect(index)}>Pull {index}</button
-              >{/each}{/snippet}
-        </StatRow>
-      {/each}
-    </StatTable>
-  </Section>
-{/if}
+<style>
+  .night-players {
+    overflow-x: auto;
+  }
+  .night-players :global(.ui-st) {
+    --st-name: minmax(150px, 2fr);
+  }
+</style>

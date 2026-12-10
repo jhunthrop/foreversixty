@@ -2,19 +2,39 @@
 // A report's title: the uploader's own, else the zone, else the log's date, so an untitled
 // upload of a log with no zone reads "17 Sep 2026 · 42 fights" and not blank, and leads with
 // the logging character when the report is credited ("Bow Jackzon · 17 Sep 2026 · 42 fights").
-import { utcDayMonthYear } from '../dates';
+import { viewerZone, zonedDayMonthYear } from '../dates';
+import { counted } from '../format/number';
 import type { ReportMeta } from './types';
 
 export function reportHeading(
-  meta: Pick<ReportMeta, 'title' | 'zone' | 'created_at'> & { fights: readonly { start: string }[] },
+  meta: Pick<ReportMeta, 'title' | 'zone' | 'created_at'> & {
+    fights: readonly { start: string; kind?: string }[];
+  },
   character?: string,
+  zone: string = viewerZone(),
 ): string {
   if (meta.title !== '') return meta.title;
   if (meta.zone !== '') return meta.zone;
-  const date = utcDayMonthYear(meta.fights[0]?.start ?? meta.created_at) || utcDayMonthYear(meta.created_at);
-  const count = `${meta.fights.length} ${meta.fights.length === 1 ? 'fight' : 'fights'}`;
-  const when = date === '' ? count : `${date} · ${count}`;
+  const date = reportDate(meta, zone);
+  const when = date === '' ? fightCount(meta.fights) : `${date} · ${fightCount(meta.fights)}`;
   return character ? `${character} · ${when}` : when;
+}
+
+/** The night's date on the viewer's calendar: a raid that starts at 7 pm Central on the 9th is the 9th. */
+function reportDate(
+  meta: Pick<ReportMeta, 'created_at'> & { fights: readonly { start: string }[] },
+  zone: string,
+): string {
+  return (
+    zonedDayMonthYear(meta.fights[0]?.start ?? meta.created_at, zone) ||
+    zonedDayMonthYear(meta.created_at, zone)
+  );
+}
+
+/** "26 boss pulls" when the night has any (trash is not an attempt), else "42 fights". */
+function fightCount(fights: readonly { kind?: string }[]): string {
+  const bosses = fights.filter((fight) => fight.kind === 'encounter').length;
+  return bosses > 0 ? counted(bosses, 'boss pull') : counted(fights.length, 'fight');
 }
 
 /**
@@ -30,7 +50,7 @@ export function reportFacts(
   const kills = meta.fights.filter((fight) => fight.kind === 'encounter' && fight.kill).length;
   return {
     zone: meta.zone,
-    date: utcDayMonthYear(meta.fights[0]?.start ?? meta.created_at),
+    date: zonedDayMonthYear(meta.fights[0]?.start ?? meta.created_at),
     fights: `${meta.fights.length} ${meta.fights.length === 1 ? 'fight' : 'fights'}`,
     bosses: kills === 0 ? '' : `${kills} ${kills === 1 ? 'boss' : 'bosses'}`,
   };

@@ -31,7 +31,10 @@ test('the report opens on its last boss kill with the chrome the spec sets', asy
   // One fight select in the control bar (logs spec 6.1, decision R2), on the last boss kill
   // (owner review 2026-11-09): the night's last kill is the pull a raider opens a log for.
   await expect(page.locator(FIGHT_SELECT)).toHaveValue('4');
-  await expect(page.locator(`${FIGHT_SELECT} option[value="3"]`)).toHaveText(/Warden Kelthas #1 · Kill/);
+  // Each pull sits under its boss's group (raid log spec 2026-12-09 section 3).
+  await expect(
+    page.locator(`${FIGHT_SELECT} optgroup[label="Warden Kelthas · 1 kill, 1 pull"] option[value="3"]`),
+  ).toHaveText(/^Pull 1 · Kill/);
   // One tab strip (decision R3): the modes and views of old are tabs, Rankings a link.
   const tabs = page.getByTestId('report-tabs');
   for (const label of [
@@ -52,12 +55,16 @@ test('the report opens on its last boss kill with the chrome the spec sets', asy
   await expect(page.getByTestId('report-rankings-link')).toHaveText('Rankings for Skolex the Insatiable ›');
 });
 
-test('the fight list numbers boss pulls and hides trash that killed nothing', async ({ page }) => {
+test('the fight list groups boss pulls by boss and hides trash that killed nothing', async ({ page }) => {
   await page.goto(REPORT);
   const options = page.locator(`${FIGHT_SELECT} option`);
   await expect(page.locator(`${FIGHT_SELECT} optgroup`).first()).toHaveAttribute('label', 'Boss pulls');
   await expect(options.first()).toHaveText('All boss pulls');
-  await expect(page.locator(`${FIGHT_SELECT} option[value="3"]`)).toHaveText(/^Warden Kelthas #1/);
+  await expect(page.locator(`${FIGHT_SELECT} optgroup`).nth(1)).toHaveAttribute(
+    'label',
+    'Warden Kelthas · 1 kill, 1 pull',
+  );
+  await expect(page.locator(`${FIGHT_SELECT} option[value="3"]`)).toHaveText(/^Pull 1 · Kill/);
 });
 
 test('every control the spec names writes itself into the URL and reads back', async ({ page }) => {

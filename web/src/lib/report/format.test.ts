@@ -15,6 +15,7 @@ import {
   formatAmountLike,
   formatLanded,
   formatShare,
+  itemLevelSpan,
 } from './format';
 import { clockDuration, clockDurationPrecise } from '../format/duration';
 import { compact, ordinal, percent } from '../format/number';
@@ -29,9 +30,19 @@ describe('report formatting', () => {
   });
 
   it('formats wall-clock times from the engine’s ISO strings', () => {
-    expect(logClock('2026-09-26T20:12:00Z')).toBe('8:12:00 pm');
-    expect(logClock('2026-09-26T20:10:04.6Z')).toBe('8:10:04 pm');
+    expect(logClock('2026-09-26T20:12:00Z', 'UTC')).toBe('8:12:00 pm');
+    expect(logClock('2026-09-26T20:10:04.6Z', 'UTC')).toBe('8:10:04 pm');
+    // The viewer's own clock: the first Forever raid pulled at 01:11 UTC, 7:11 pm in Chicago.
+    expect(logClock('2026-12-10T01:11:01.31Z', 'America/Chicago')).toBe('7:11:01 pm');
     expect(logClock('not a time')).toBe('–');
+  });
+
+  it('spans the item levels a pull wore', () => {
+    expect(itemLevelSpan([{ item_level: 55 }, { item_level: 60 }, { item_level: 50 }, {}])).toBe(
+      'ilvl 50 to 60',
+    );
+    expect(itemLevelSpan([{ item_level: 183 }])).toBe('ilvl 183');
+    expect(itemLevelSpan([{}])).toBe('');
   });
 
   it('groups amounts, and abbreviates from a million up', () => {

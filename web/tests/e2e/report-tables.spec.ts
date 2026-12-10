@@ -15,6 +15,9 @@ test('the summary tab lists the roster with specs and deaths', async ({ page }) 
   await expect(page.getByTestId('panel-deaths')).toBeVisible();
   await expect(page.getByTestId('report-this-pull')).not.toContainText('Deaths');
   await expect(page.getByTestId('roster-Player-4184-000000A1')).toContainText('Protection');
+  // At pull folds to one line with the night's item level span (raid log spec 2026-12-09).
+  await expect(page.getByTestId('at-pull-card')).toContainText('ilvl 179 to 183');
+  await page.getByTestId('at-pull-toggle').click();
   await expect(page.getByTestId('at-pull-card')).toContainText('ilvl 183');
 });
 

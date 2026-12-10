@@ -71,6 +71,19 @@ export function fightLabel(fight: FightEntry, attempt?: number): string {
   return joinFacts(`${fight.name} #${attempt ?? 1}`, outcome, pullLength(fight.duration_ms));
 }
 
+/** A boss pull's row under its boss's group: "Pull 4 · Wipe 47% · 2:21". */
+export function pullLabel(fight: FightEntry, attempt?: number): string {
+  const outcome = fight.in_progress ? 'Live' : fight.kill ? 'Kill' : outcomeLabel(fight);
+  return joinFacts(`Pull ${attempt ?? 1}`, outcome, pullLength(fight.duration_ms));
+}
+
+/** A boss's group head in the Fight select: "Old Gloomlurker · 1 kill, 8 pulls". */
+export function bossGroupLabel(bosses: readonly FightEntry[], name: string): string {
+  const own = bosses.filter((fight) => fight.name === name);
+  const kills = own.filter((fight) => fight.kill).length;
+  return `${name} · ${kills > 0 ? `${plural(kills, 'kill')}, ` : ''}${plural(own.length, 'pull')}`;
+}
+
 /** The Fight select's option for "every boss pull" (the night view). */
 export const ALL_BOSS_PULLS = 'All boss pulls';
 export const NO_BOSS_PULLS = 'No boss pulls in this report.';
@@ -88,8 +101,9 @@ export function idleToggleLabel(fights: readonly FightEntry[]): string {
 }
 
 /**
- * The Fight select's rows (decision R2 as ruled): Boss pulls first (the night, then each pull
- * numbered per boss) or one disabled line when there are none; then Trash, each pull that killed
+ * The Fight select's rows (decision R2 as ruled; raid log spec 2026-12-09 section 3): the night
+ * first, then one group per boss with its pulls numbered under it (the closed field still names
+ * the boss), or one disabled line when there are none; then Trash, each pull that killed
  * something, and the idle ones only when `showIdle` (or when one is the selected pull).
  */
 export function fightOptions(
@@ -109,12 +123,19 @@ export function fightOptions(
             description: plural(bosses.length, 'pull'),
             group: BOSS_GROUP,
           },
-          ...bosses.map((fight) => ({
-            value: String(fight.index),
-            label: fightLabel(fight, pulls.get(fight.index)?.pull),
-            description: `${logClock(fight.start)} · ${plural(fight.deaths ?? 0, 'death')}`,
-            group: BOSS_GROUP,
-          })),
+          // Each boss's pulls together, bosses in the order first pulled: a select groups runs.
+          ...[...new Set(bosses.map((fight) => fight.name))]
+            .flatMap((name) => bosses.filter((fight) => fight.name === name))
+            .map((fight) => {
+              const attempt = pulls.get(fight.index)?.pull;
+              return {
+                value: String(fight.index),
+                label: pullLabel(fight, attempt),
+                faceLabel: fightLabel(fight, attempt),
+                description: `${logClock(fight.start)} · ${plural(fight.deaths ?? 0, 'death')}`,
+                group: bossGroupLabel(bosses, fight.name),
+              };
+            }),
         ];
   const trash = fights.filter(
     (fight) => fight.kind !== 'encounter' && (showIdle || fight.mob_deaths !== 0 || fight.index === selected),

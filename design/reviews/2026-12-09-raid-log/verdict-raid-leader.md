@@ -1,0 +1,39 @@
+# Raid leader verdict: report intw7rravd2v (2026-12-09)
+
+Page: https://foreversixty.gg/reports/intw7rravd2v (the page is /reports/<id>, not /logs). Screenshots at 1440 full page in this folder.
+Route: web/src/pages/reports/[id].astro -> web/src/components/report/ReportView.svelte.
+
+**VERDICT: HOLD.** The frame is rich (tabs, deaths with last hits, chart, mechanics). But after a wipe night the page cannot say how far we got on Ancient of Decay, the Damage done panel shows enemy damage, the parse column is wrong or random, and there is no way to see all pulls of a boss side by side.
+
+Already known, not dug: Fury warrior as Protection, "PvP-US" realm leak, fights not listing until next log line, ratings 404 (note: ALL ratings 404 with code "flagged", see 7).
+
+## Data correctness (first)
+
+1. MUST. Ancient of Decay pulls (28-31) have no boss %. List API `boss_health_pct` is null for 28-31, and for the Gloomlurker wipe 19. Header just says "Wipe · 1:41" (f28-summary.png). The raid leader's first question, "how far did we get", is unanswerable. Fights 1/2/11-14/17/18 do have a %, so the encounter-3344 health source is missing (needs data: boss health events or UNIT_HEALTH for that boss). Show "n/a" explicitly rather than nothing. Code: web/src/lib/report/format.ts:93-104, night.ts:116 (they read boss_health_pct); producer is the API/engine pull summary.
+2. MUST. "Damage done by ability" on Summary lists the BOSS's abilities (Melee 392.4k, Writhing Agony, Gruesome Wail on the kill; Melee 120.1k, Spore Explosion 81,030 on wipe 28) and is almost identical to "Damage taken by ability" beside it (overview.png, f28-summary.png). It should be raid abilities (Auto Shot, Bane of Agony, Corruption, Seal of Command...). Scope is probably "everyone", including enemies. Code: web/src/components/report/SummaryPanels.svelte (metric="done") and the scope it is fed in ReportView.svelte.
+3. MUST. Parse column is meaningless on a flagged report: Serf Loktar 100 and Do Ts 0 at 569 vs 508 DPS; Ou Ch (8 DPS) 100; Stormblessed 0 vs Kodana 100 (both healers, ~420-490 HPS); Eyehealu 96 at 322 HPS; many "-". The rating panel says "This report is flagged and not rated" while the table still prints parse numbers (overview.png). Hide parse when flagged, or fix. Code: ActorTable / format.ts TRASH_PARSE area.
+4. MUST. Mycosis deaths blame the victim: "Killed by Joe Frostbolt, Mycosis" (also Iloveshrooms, Mu Shy, Go Hogs, Zex War, Serf Loktar) (f28-deaths.png). The DoT source is the player (self), not the boss/Fungus; 6 of 19 deaths. A leader reads that as players killing themselves. Data: s28.json deaths[].killing_blow.source_name == victim. Attribute DoT to the aura applier; the aura segments carry source_guid.
+5. MUST. Role is inconsistent per pull: Barion Oathbringer (Protection Paladin) is tank on 28 but dps on 20 and 19; his 183 DPS counts as dps in the median. Pak Yakk Druid has no spec label (spec_id 1484 unresolved; "Druid" with a generic icon) in every view. Code: roster role/spec resolution in the engine (needs data fix) and ActorRow.svelte.
+6. SHOULD. Fight 19 (Gloomlurker, 177s, 1 death, not kill, no boss %) sits between the 47.6% wipe and the kill with no explanation; it may be a kill-less reset or a mis-labelled attempt. Fight 12 is a 20s pull (97.9%) and 31 an 8s pull; short pulls count as "attempts" and skew the "31 fights" headline. Header counts trash as fights (31 = 7 boss + 24 trash). Hide or collapse sub-20s resets and trash from the count.
+7. SHOULD. Ratings: not "some fights 404", all of them: /v1/reports/intw7rravd2v/fights/N/ratings returns error code "flagged" ("that report is flagged..."), report flag is `metrics_mismatch`. The Rating tab is therefore dead for the whole night (f28-rating.png, f20-rating.png). The page does say "flagged and not rated" but never says why or what the leader can do.
+8. SHOULD. Report title and zone empty: header becomes "Go Hogs · 10 Dec 2026 · 31 fights" (character name + date). Date is the UTC date: raid started 2026-12-10T01:11Z (evening of Dec 9 US). "Started 2:43:46 am" is also UTC/locale clock for a night raid. Show local raid time and zone (could derive "Gloomlurker, Bandalar, Ancient of Decay" from encounters).
+9. SHOULD. Duration disagrees: list/selector "1:41" (101s from fights list) vs summary and chart axis 1:43 (103,062 ms) for pull 28. Also the default view is kill 20 (an older boss) rather than the latest pull; fresh wipes need the dropdown.
+10. SHOULD. Combatant names carry the realm tail in data ("Pak-Yakk-PvP-US"); the display strips it but names like "Iloveshrooms Forever" and "Venomterry B..." are truncated at table width (overview.png), so a leader cannot tell two similarly named players apart.
+
+## Questions the page cannot answer
+
+11. MUST. Why did we wipe on Ancient of Decay? Mechanics tab does show Spore Explosion (16 players hit, 81,030) and Mycosis (15 hit), and Deaths shows 19 deaths by 1:35 with the first at 0:34 (Cue Bensis, Fungus Spore Explosion). But nothing summarises "first death at 0:34, 5 dead by 0:50, 15 hit by Spore Explosion, Fungus adds"; table_found false in data (mechanics.table_found) means no encounter mechanic table for 3344, so mechanics are raw damage-taken spells, with no "avoidable" mark and no pass/fail per player. Needs data: an Ancient of Decay mechanics table. Exists today: deaths[], damage_taken, auras (Mycosis), dispels (14 Cure Disease on this pull).
+12. MUST. No pull-by-pull view for a boss. The fight selector is a flat dropdown of 31 entries; Compare tab starts empty ("Pick a fight") (f28-compare.png). A leader wants one table: pull #, duration, boss %, deaths, first death, group DPS, with best pull marked (Gloomlurker 12: 97.9% for 20s, 17: 82%, 18: 47.6%, 14: 47.5% best). Data exists in the fights list (boss_health_pct, deaths, duration_ms). Overview page has no night summary of wipes (NightView.svelte exists but is not the landing).
+13. SHOULD. Wipe vs kill: kill 20 group DPS 6,539 vs 5,153 on wipe 28 (and 0 deaths vs 19) but no sentence or delta says why; Compare is blank until picked. Could default-compare wipe to the kill/best pull.
+14. SHOULD. "Who did low DPS/healing, gear or play?": tables show raw DPS/HPS only; rows have no vs-spec-median or ilvl context (At pull rail lists ilvl 50-60 separately). Example: Joe Frostbolt 154 DPS (29% active) on 28; Iloveshrooms 23% active; Zilyan 25%: activity % is there but unflagged. The slipping players (activity under 40%, DPS under half the median) should be marked. Needs spec-median (ratings blocked by the flag).
+15. SHOULD. Discord: only "Copy link" in This pull. No post-to-Discord summary (kills/wipes/first deaths/top deaths). Data exists (fights list, deaths).
+16. SHOULD. Timeline/healing: Healing tab shows overheal and HPS but healers' "Damage" column is a dash and the chart marker rows (many lightning/skull icons) are unlabelled until hover.
+
+## Polish
+
+17. NICE. The cream left nav panel ends at about 900px and the page below is dark (every screenshot), a hard seam on tall pages; "Your reports" is highlighted even for a public report you do not own, while the header says "Sign in".
+18. NICE. "At pull" rail repeats the 20 players already in the table, longer than the table on mobile and desktop; it could be a collapsed gear-check.
+19. NICE. Deaths first-death row is expanded by default with Last 20 s, others collapsed ("Open"); a wipe leader would rather see all with the killing spell icons only, and an "N deaths before 1:00" line.
+
+## Screenshots
+overview.png (kill 20 landing), f28-{summary,damage-done,damage-taken,healing,deaths,mechanics,timeline,compare,rating,coach,buffs,dispels,interrupts,casts,threat,events}.png (Ancient of Decay wipe 28), f20-*.png (Gloomlurker kill), f19-*.png (Gloomlurker fight 19, unexplained), f18-summary.png (Gloomlurker wipe 47.6%).

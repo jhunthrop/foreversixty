@@ -524,6 +524,8 @@ export interface ReportMeta {
   heartbeat_at?: string | null;
   /** The content-phase name the API derives from `fought_at` (e.g. "launch", "raids-1"). */
   phase?: string;
+  /** Why the report is kept off the rankings ("metrics_mismatch"); absent when it is not flagged. */
+  flagged?: string | null;
 }
 
 /**
