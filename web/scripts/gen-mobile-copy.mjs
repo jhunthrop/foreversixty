@@ -492,10 +492,12 @@ export function renderCompanionJs(entries) {
 
 // Addon -------------------------------------------------------------------------------------
 
-/** Where the addon reads its shared words, and which shared.json keys it takes (the raid sign-up
- *  answers: the site, the apps, the bot and the addon say the same five words). */
+/** Where the addon reads its shared words, and which shared.json keys it takes: the raid sign-up
+ *  answers (the site, the apps, the bot and the addon say the same five words), the answer line
+ *  ("{raid}: {answer}") and a role's Late ("{n} late"). A placeholder stays as written; the addon
+ *  fills it (Locale.lua copyFill). */
 export const ADDON_LUA = join(REPO_ROOT, 'addon/ForeverSixty/CopyGen.lua');
-export const ADDON_PREFIXES = ['shared.raid.answer.'];
+export const ADDON_PREFIXES = ['shared.raid.answer.', 'shared.raid.answered', 'shared.raid.roleLate'];
 
 /** The key without "shared.", as a Lua field: "shared.raid.answer.cant" is raidAnswerCant. */
 export const addonName = (key) => camel(key.slice(SHARED_PREFIX.length).replaceAll('.', '_'));

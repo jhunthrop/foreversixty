@@ -35,7 +35,7 @@ local function roster(extra)
 	local message = { type = "raid_roster", raid_id = 42, raid = "Onyxia's Lair", title = "Onyxia",
 		starts_at = START, size = 40, signups = { ["in"] = 11, late = 1, bench = 2, out = 1, none = 16 },
 		roles = { { role = "tank", coming = 2, wanted = 4 }, { role = "healer", coming = 4, wanted = 10 },
-			{ role = "melee", coming = 2, wanted = 12 }, { role = "ranged", coming = 4 } },
+			{ role = "melee", coming = 2, wanted = 12 }, { role = "ranged", coming = 3, late = 1 } },
 		jobs = { held = 1, total = 2 } }
 	for key, value in pairs(extra or {}) do
 		message[key] = value
@@ -146,7 +146,8 @@ describe("GuildRaid, the Guild tab's model", function()
 			model.counts[1].text, model.counts[2].text, model.counts[3].text, model.counts[4].text, model.counts[5].text,
 			model.counts[6].text })
 		assert.are.same({ "Tanks 2 of 4", "warning" }, { model.roles[1].text, model.roles[1].hex })
-		assert.are.same({ "Ranged 4", "muted" }, { model.roles[4].text, model.roles[4].hex })
+		-- A role counts Going only (11 across the four); its Late stand beside it in the shared words.
+		assert.are.same({ "Ranged 3, 1 late", "muted" }, { model.roles[4].text, model.roles[4].hex })
 		local met = GuildRaid.signups(GuildRaid.raids({ messages = { signup(), roster({ roles = {
 			{ role = "tank", coming = 4, wanted = 4 } } }) } }, nil, 0)[1].roster)
 		assert.are.equal("success", met.roles[1].hex)
@@ -330,6 +331,8 @@ describe("the Guild tab in the window", function()
 		assert.is_truthy(text:find(L.guildTonight, 1, true))
 		assert.is_truthy(text:find("Onyxia's Lair", 1, true))
 		assert.is_truthy(text:find(L.guildNotSigned, 1, true))
+		-- The own answer is the shared line ("{raid}: {answer}"), as on the site, Discord and the apps.
+		assert.is_truthy(text:find(L.guildAnswered("Onyxia's Lair", ""), 1, true))
 		assert.is_truthy(text:find("Phase 2 ranged, west side", 1, true))
 		-- The job in the brand's white, never the client yellow (design/specs/2026-11-14-addon-brand.md).
 		local Theme = require("Theme")

@@ -267,13 +267,19 @@ function GuildRaid.signups(roster)
 	local roles = {}
 	for _, role in ipairs(roster.roles) do
 		local word = L.guildRoleGroups[role.role] or role.role
+		local entry
 		if role.wanted ~= nil then
 			-- The web's raid page marks a group short of its target; one at or past it reads as met.
-			roles[#roles + 1] = { text = string.format(L.guildRoleWanted, word, role.coming, role.wanted),
+			entry = { text = string.format(L.guildRoleWanted, word, role.coming, role.wanted),
 				hex = role.coming >= role.wanted and "success" or "warning" }
 		else
-			roles[#roles + 1] = { text = string.format(L.guildRoleComing, word, role.coming), hex = "muted" }
+			entry = { text = string.format(L.guildRoleComing, word, role.coming), hex = "muted" }
 		end
+		-- A group counts Going only; its Late stand beside it, as on the site, Discord and the apps.
+		if (role.late or 0) > 0 then
+			entry.text = string.format(L.guildRoleLateJoin, entry.text, L.guildRoleLate(role.late))
+		end
+		roles[#roles + 1] = entry
 	end
 	return { note = GuildRaid.comingText(roster), counts = counts, roles = #roles > 0 and roles or nil }
 end

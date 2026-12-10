@@ -169,7 +169,7 @@ describe("Codec.raidRosters (contract 3)", function()
 		assert.are.equal(40, roster.size)
 		assert.are.same({ ["in"] = 10, late = 2, bench = 1, maybe = 0, out = 3, none = 16 }, roster.signups)
 		assert.are.equal(12, roster.coming)
-		assert.are.same({ role = "healer", coming = 4, wanted = 8 }, roster.roles[2])
+		assert.are.same({ role = "healer", coming = 3, late = 1, wanted = 8 }, roster.roles[2])
 		assert.are.same({ held = 1, total = 2 }, roster.jobs)
 		assert.are.equal(3, #roster.members)
 		assert.are.same({ name = "Quenna", class = "priest", answer = "none", role = "healer" }, roster.members[3])
@@ -188,6 +188,14 @@ describe("Codec.raidRosters (contract 3)", function()
 		assert.is_nil(roster.assignments)
 		assert.is_nil(roster.roles[1].wanted)
 		assert.are.equal(2, roster.roles[1].coming)
+	end)
+
+	it("reads a role with no late as none late (an older site sends no late)", function()
+		local message = fixture()
+		for _, role in ipairs(message.roles) do
+			role.late = nil
+		end
+		assert.are.equal(0, Codec.raidRosters({ messages = { message } }, KEY)[1].roles[2].late)
 	end)
 
 	it("lists the soonest raid first and leaves out one it cannot read or another character's", function()

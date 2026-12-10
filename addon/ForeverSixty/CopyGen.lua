@@ -8,6 +8,8 @@ local Copy = {
 	raidAnswerBench = "Bench",
 	raidAnswerMaybe = "Maybe",
 	raidAnswerCant = "Can't",
+	raidAnswered = "{raid}: {answer}",
+	raidRoleLate = "{n} late",
 }
 
 ns.Copy = Copy

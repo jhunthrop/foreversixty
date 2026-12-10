@@ -428,8 +428,9 @@ Notes for the reader:
   `raid_signup`; `size` (the zone's, absent when unsourced); `signups` = `{ in, late, bench, out,
   none }`, the answers one per account (the raid page's own counting, an account's best place)
   and `none` the guild's verified accounts with no answer; `roles`, the four roster groups
-  `tank`, `healer`, `melee`, `ranged` in that order, each `{ role, coming, wanted }` with
-  `coming` its In and Late rows (the four add up to in + late) and `wanted` the raid's comp
+  `tank`, `healer`, `melee`, `ranged` in that order, each `{ role, coming, late, wanted }` with
+  `coming` its Going rows (the shared role rule: the four add up to in, never late), `late` its
+  Late rows (shown beside the group as `{n} late`, shared.raid.roleLate) and `wanted` the raid's comp
   target (the officer's own, else the zone default; absent for a zone with none); `jobs` =
   `{ held, total }`, the raid leader's job places held of how many. **Names go to officers
   only**: when the account holds the site's verified officer or leader rank in the guild (the

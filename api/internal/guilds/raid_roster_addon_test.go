@@ -31,8 +31,8 @@ func TestAddonRaidRostersNamesOnlyForOfficers(t *testing.T) {
 		t.Fatalf("a member's row = %+v", r)
 	}
 	// The member's account answered; the officer and the second member have not.
-	if r.Counts.In != 1 || r.Counts.NotSigned != 2 || r.Coming.Tanks != 1 || r.Wanted == nil || r.Wanted.Tanks != 2 {
-		t.Fatalf("counts = %+v coming %+v wanted %+v", r.Counts, r.Coming, r.Wanted)
+	if r.Counts.In != 1 || r.Counts.NotSigned != 2 || r.Going.Tanks != 1 || r.Late != (RoleCounts{}) || r.Wanted == nil || r.Wanted.Tanks != 2 {
+		t.Fatalf("counts = %+v going %+v late %+v wanted %+v", r.Counts, r.Going, r.Late, r.Wanted)
 	}
 	if r.Jobs == 0 || r.JobsFilled != 0 {
 		t.Errorf("jobs %d of %d", r.JobsFilled, r.Jobs)

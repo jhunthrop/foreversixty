@@ -7,6 +7,14 @@ ns = type(ns) == "table" and ns or {}
 --- The words the addon shares with the site and the apps (CopyGen.lua, generated from shared.json).
 local Copy = ns.Copy or require("CopyGen")
 
+--- A shared word with its {name} placeholders filled from `values` (CopyGen keeps them as written).
+local function copyFill(template, values)
+	return (template:gsub("{(%w+)}", function(name)
+		local value = values[name]
+		return value ~= nil and tostring(value) or nil
+	end))
+end
+
 --- The site's address, written once: every line that names the site reads it.
 local SITE = "foreversixty.gg"
 
@@ -1306,7 +1314,10 @@ L.guildWhen = "%s, %s local"
 L.guildInHours = "in %d h %d min"
 L.guildInMinutes = "in %d min"
 L.guildNow = "now"
-L.guildYourSignup = "Your sign-up:"
+--- The answer line every surface shows (shared.raid.answered): "Onyxia's Lair: Going".
+function L.guildAnswered(raid, answer)
+	return copyFill(Copy.raidAnswered, { raid = raid, answer = answer })
+end
 L.guildAnswers = { ["in"] = Copy.raidAnswerGoing, late = Copy.raidAnswerLate, bench = Copy.raidAnswerBench,
 	maybe = Copy.raidAnswerMaybe, out = Copy.raidAnswerCant }
 L.guildNotSigned = "Not signed up"
@@ -1350,6 +1361,11 @@ L.guildCountNone = "%d not signed up"
 L.guildRoleGroups = { tank = "Tanks", healer = "Healers", melee = "Melee", ranged = "Ranged" }
 L.guildRoleWanted = "%s %d of %d"
 L.guildRoleComing = "%s %d"
+--- A role's Late beside its Going count (shared.raid.roleLate): "1 late".
+function L.guildRoleLate(n)
+	return copyFill(Copy.raidRoleLate, { n = n })
+end
+L.guildRoleLateJoin = "%s, %s"
 L.guildNext = "Next raids"
 L.guildYouAre = "you are %s of %d raiders"
 L.guildYouAreAtCap = "you are %s of %d at level 60"

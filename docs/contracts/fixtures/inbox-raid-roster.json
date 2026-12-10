@@ -18,21 +18,25 @@
     {
       "role": "tank",
       "coming": 2,
+      "late": 0,
       "wanted": 2
     },
     {
       "role": "healer",
-      "coming": 4,
+      "coming": 3,
+      "late": 1,
       "wanted": 8
     },
     {
       "role": "melee",
       "coming": 2,
+      "late": 0,
       "wanted": 10
     },
     {
       "role": "ranged",
-      "coming": 4,
+      "coming": 3,
+      "late": 1,
       "wanted": 20
     }
   ],

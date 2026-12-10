@@ -36,9 +36,11 @@ type RosterSignups struct {
 // RosterRole is one roster group's In and Late rows against the raid's comp target; Wanted is
 // absent for a zone with no target.
 type RosterRole struct {
-	Role   string `json:"role"`
-	Coming int    `json:"coming"`
-	Wanted *int   `json:"wanted,omitempty"`
+	Role string `json:"role"`
+	// Coming is the group's Going count (the key predates the shared role rule; Late is apart).
+	Coming int  `json:"coming"`
+	Late   int  `json:"late"`
+	Wanted *int `json:"wanted,omitempty"`
 }
 
 // RosterJobs is how many of the raid leader's job places are held, of how many.
@@ -90,7 +92,7 @@ func raidRosterEntry(r guilds.AddonRaidRoster) MessageEntry {
 		StartsAt: r.StartsAt.UTC().Format(time.RFC3339), Size: r.Size,
 		Signups: &RosterSignups{In: r.Counts.In, Late: r.Counts.Late, Bench: r.Counts.Bench, Maybe: r.Counts.Maybe, Out: r.Counts.Out,
 			NotSigned: r.Counts.NotSigned},
-		Roles: rosterRoles(r.Coming, r.Wanted), Jobs: &jobs,
+		Roles: rosterRoles(r.Going, r.Late, r.Wanted), Jobs: &jobs,
 	}
 	if !r.Officer {
 		return m
@@ -108,8 +110,9 @@ func raidRosterEntry(r guilds.AddonRaidRoster) MessageEntry {
 	return m
 }
 
-// rosterRoles is the four roster groups in the raid page's order: tank, healer, melee, ranged.
-func rosterRoles(coming guilds.RoleCounts, wanted *guilds.RoleCounts) []RosterRole {
+// rosterRoles is the four roster groups in the raid page's order: tank, healer, melee, ranged;
+// each its Going count, its Late and the target.
+func rosterRoles(going, late guilds.RoleCounts, wanted *guilds.RoleCounts) []RosterRole {
 	pick := func(c guilds.RoleCounts, group string) int {
 		switch group {
 		case raidspec.GroupTank:
@@ -125,7 +128,7 @@ func rosterRoles(coming guilds.RoleCounts, wanted *guilds.RoleCounts) []RosterRo
 	groups := []string{raidspec.GroupTank, raidspec.GroupHealer, raidspec.GroupMelee, raidspec.GroupRanged}
 	out := make([]RosterRole, len(groups))
 	for i, g := range groups {
-		out[i] = RosterRole{Role: g, Coming: pick(coming, g)}
+		out[i] = RosterRole{Role: g, Coming: pick(going, g), Late: pick(late, g)}
 		if wanted != nil {
 			n := pick(*wanted, g)
 			out[i].Wanted = &n

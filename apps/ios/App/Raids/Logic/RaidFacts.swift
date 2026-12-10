@@ -120,7 +120,7 @@ struct RaidFacts: Sendable {
         return coming.late > 0 ? parts + [Copy.raidsPartLate(n: coming.late)] : parts
     }
 
-    /// Who is coming (In plus Late): tanks, healers, damage (melee and ranged) and how many are late.
+    /// Who is Going: tanks, healers, damage (melee and ranged), and how many are late beside them.
     private struct Coming {
         let tanks: Int
         let healers: Int
@@ -128,22 +128,18 @@ struct RaidFacts: Sendable {
         let late: Int
     }
 
-    /// Counted from the sign-ups when the raid carries them (owner, 2026-11-10: never `raid.counts.dps`). A list
-    /// row without its sign-ups takes damage as everyone coming less the tanks and healers. Android: `RaidFacts.coming`.
+    /// Counted from the Going sign-ups when the raid carries them (owner, 2026-11-10: never `raid.counts.dps`),
+    /// with `RaidRoleCounts`, the count Home reads. A list row without its sign-ups takes damage as everyone
+    /// Going less the tanks and healers. Android: `RaidFacts.coming`.
     private var coming: Coming {
         let counts = raid.counts
         guard !raid.signups.isEmpty else {
-            return Coming(tanks: counts.tanks, healers: counts.healers, damage: max(0, signedUp - counts.tanks - counts.healers), late: counts.late)
+            return Coming(tanks: counts.tanks, healers: counts.healers, damage: max(0, counts.signedIn - counts.tanks - counts.healers), late: counts.late)
         }
-        let coming = raid.signups.filter { SignupState(rawValue: $0.state)?.isComing == true }
-        let tanks = coming.filter { $0.role == Self.tank }.count
-        let healers = coming.filter { $0.role == Self.healer }.count
+        let going = RaidRoleCounts.of(raid)
         let late = raid.signups.filter { SignupState(rawValue: $0.state) == .late }.count
-        return Coming(tanks: tanks, healers: healers, damage: coming.count - tanks - healers, late: late)
+        return Coming(tanks: going.tanks, healers: going.healers, damage: going.damage, late: late)
     }
-
-    private static let tank = "tank"
-    private static let healer = "healer"
 
     /// `24/40`, beside the roster heading.
     var ratio: String { raid.size.map { "\(signedUp)/\($0)" } ?? "\(signedUp)" }

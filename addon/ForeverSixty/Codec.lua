@@ -1164,7 +1164,7 @@ end
 
 --- A raid_roster message as the tabs read it, or nil when it is not one this build can show:
 --- { raidId, raid, title, startsAt, size, signups = { in, late, bench, maybe, out, none },
----   coming (in + late), roles = { { role, coming, wanted } }, jobs = { held, total },
+---   coming (in + late), roles = { { role, coming (Going only), late, wanted } }, jobs = { held, total },
 ---   members, assignments }. members and assignments are nil unless the site sent them (an
 --- officer's inbox). A role or member entry that is not well formed is left out. Pure.
 function Codec.readRaidRoster(message)
@@ -1187,7 +1187,8 @@ function Codec.readRaidRoster(message)
 	for _, role in ipairs(type(message.roles) == "table" and message.roles or {}) do
 		if type(role) == "table" and type(role.role) == "string" and isCount(role.coming)
 			and (role.wanted == nil or isCount(role.wanted)) then
-			roles[#roles + 1] = { role = role.role, coming = role.coming, wanted = role.wanted }
+			roles[#roles + 1] = { role = role.role, coming = role.coming, wanted = role.wanted,
+				late = isCount(role.late) and role.late or 0 }
 		end
 	end
 	local jobs = message.jobs

@@ -61,7 +61,7 @@ struct RaidFactsTests {
         let facts = RaidFacts(raid: try RaidFixture.raid(), now: RaidTime.now)
         #expect(facts.countLine == "24 of 40 signed up")
         #expect(facts.ratio == "24/40")
-        #expect(facts.breakdown == "3 tanks · 6 healers · 15 DPS · 1 late")
+        #expect(facts.breakdown == "3 tanks · 6 healers · 14 DPS · 1 late") // Going only; the late melee stands beside
         let barrow = try #require(RaidFixture.load(GuildRaids.self, "guild.raids").planned?[1])
         let noSize = RaidFacts(raid: barrow, now: RaidTime.now)
         #expect(noSize.countLine == "11 signed up")
@@ -80,6 +80,19 @@ struct RaidFactsTests {
         struct Envelope: Decodable { let data: RaidView }
         let ony = try WireFormat.decoder().decode(Envelope.self, from: patched).data
         #expect(RaidFacts(raid: ony, now: RaidTime.now).breakdown == "1 tank · 2 healers · 5 DPS")
+    }
+
+    @Test("a list row counts Going only: the late stand beside the roles, never in damage")
+    func listRowGoingOnly() throws {
+        var object = try #require(try JSONSerialization.jsonObject(with: RaidFixture.data("guild.raid")) as? [String: Any])
+        var data = try #require(object["data"] as? [String: Any])
+        data["counts"] = ["in": 8, "late": 2, "bench": 0, "out": 0, "tanks": 1, "healers": 2, "dps": 5, "melee": 3, "ranged": 2]
+        data["signups"] = []
+        object["data"] = data
+        let patched = try JSONSerialization.data(withJSONObject: object)
+        struct Envelope: Decodable { let data: RaidView }
+        let ony = try WireFormat.decoder().decode(Envelope.self, from: patched).data
+        #expect(RaidFacts(raid: ony, now: RaidTime.now).breakdown == "1 tank · 2 healers · 5 DPS · 2 late")
     }
 
     @Test("a raid past its end reads Ended and is no longer signable")
@@ -192,7 +205,7 @@ struct RosterTests {
         let text = RosterCopy.text(raid: try RaidFixture.raid(), clock: RaidTime.clock, now: RaidTime.now)
         let lines = text.components(separatedBy: "\n")
         #expect(lines[0].hasPrefix("Onyxia's Lair · Sat 19 Dec, 7:00 pm CST · <t:"))
-        #expect(lines[1] == "24 of 40: 3 tanks, 6 healers, 15 DPS, 1 late")
+        #expect(lines[1] == "24 of 40: 3 tanks, 6 healers, 14 DPS, 1 late")
         #expect(lines[2] == "Tanks: Ironhide, Kraggor, Bramblehoof")
         #expect(lines.last == "\(Copy.sharedRaidAnswerCant): Wyrmtalon, Snaggle, Felgrin")
     }

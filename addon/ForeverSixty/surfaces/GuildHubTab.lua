@@ -245,7 +245,7 @@ local function drawTonight(view, parent, width, section, y)
 	end
 	y = y + G.raidIcon + G.buttonsGap
 	local answer = section.answer
-	local line = L.guildYourSignup .. " " .. Theme.inlineColor(answer.hex, answer.word)
+	local line = L.guildAnswered(section.raid, Theme.inlineColor(answer.hex, answer.word))
 	if answer.detail ~= nil then
 		line = line .. " " .. Theme.inlineColor("muted", answer.detail)
 	end

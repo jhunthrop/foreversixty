@@ -48,8 +48,10 @@ type AddonRaidRoster struct {
 	Size         *int
 	Officer      bool
 	Counts       AddonRosterCounts
-	// Coming is the In and Late rows by roster group, so the four add up to In + Late.
-	Coming     RoleCounts
+	// Going is the Going rows by roster group, the count every surface puts against the target
+	// (shared role rule); Late is the Late rows by group, shown beside it as "1 late".
+	Going      RoleCounts
+	Late       RoleCounts
 	Wanted     *RoleCounts
 	JobsFilled int
 	Jobs       int
@@ -153,10 +155,8 @@ func addonRoster(v RaidView, target *CompTarget, notSigned int, officer bool) Ad
 		RaidID: v.ID, ZoneName: v.ZoneName, Title: v.Title, StartsAt: v.StartsAt, Size: v.Size, Officer: officer,
 		Counts: AddonRosterCounts{In: v.Counts.In, Late: v.Counts.Late, Bench: v.Counts.Bench, Maybe: v.Counts.Maybe, Out: v.Counts.Out,
 			NotSigned: notSigned},
-		Coming: RoleCounts{
-			Tanks: v.Counts.Tanks + v.Counts.LateGroups.Tanks, Healers: v.Counts.Healers + v.Counts.LateGroups.Healers,
-			Melee: v.Counts.Melee + v.Counts.LateGroups.Melee, Ranged: v.Counts.Ranged + v.Counts.LateGroups.Ranged,
-		},
+		Going: RoleCounts{Tanks: v.Counts.Tanks, Healers: v.Counts.Healers, Melee: v.Counts.Melee, Ranged: v.Counts.Ranged},
+		Late:  v.Counts.LateGroups,
 	}
 	if target != nil {
 		wanted := target.RoleCounts
