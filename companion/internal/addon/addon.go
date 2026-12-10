@@ -126,11 +126,12 @@ type RosterSignups struct {
 	NotSigned int `json:"none"`
 }
 
-// RosterRole is one roster group's In and Late rows against the raid's comp target; Wanted is
-// absent for a zone with none.
+// RosterRole is one roster group's Going rows and, beside them, its Late rows, against the raid's
+// comp target; Wanted is absent for a zone with none.
 type RosterRole struct {
 	Role   string `json:"role"`
 	Coming int    `json:"coming"`
+	Late   int    `json:"late"`
 	Wanted *int   `json:"wanted,omitempty"`
 }
 
@@ -627,7 +628,7 @@ func renderRaidRoster(b *strings.Builder, in string, m Message) {
 		if r.Wanted != nil {
 			wanted = fmt.Sprintf(`, ["wanted"] = %d`, *r.Wanted)
 		}
-		fmt.Fprintf(b, "%s\t{ [\"role\"] = %s, [\"coming\"] = %d%s },\n", in, quote(r.Role), r.Coming, wanted)
+		fmt.Fprintf(b, "%s\t{ [\"role\"] = %s, [\"coming\"] = %d, [\"late\"] = %d%s },\n", in, quote(r.Role), r.Coming, r.Late, wanted)
 	}
 	b.WriteString(in + "},\n")
 	if j := m.Jobs; j != nil {
