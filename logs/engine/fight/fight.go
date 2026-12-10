@@ -308,6 +308,23 @@ func (s *Segmenter) Flush() *Fight {
 	return s.close(s.open.EndLine, s.open.EndOffset)
 }
 
+// Ending reports whether the open fight is an encounter that has logged
+// ENCOUNTER_END and is only waiting out its trailing window.
+func (s *Segmenter) Ending() bool { return s.open != nil && s.ending }
+
+// CloseEnding closes an encounter that has logged ENCOUNTER_END without
+// waiting for the event past its trailing window, which after a wipe can be
+// minutes away. line and offset are those the next line of the stream will
+// carry, so the fight is exactly the one that line would have closed. Nil
+// when no encounter is ending: a pull still running and trash never close
+// here.
+func (s *Segmenter) CloseEnding(line, offset int64) *Fight {
+	if !s.Ending() {
+		return nil
+	}
+	return s.close(line, offset)
+}
+
 func (s *Segmenter) newFight(k Kind, e event.Event) *Fight {
 	return &Fight{
 		Index: s.next, Kind: k,

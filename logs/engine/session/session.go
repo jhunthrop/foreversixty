@@ -338,6 +338,33 @@ func (s *Session) closeOpen(res *Result) {
 	}
 }
 
+// QuietAfterEnd is how long a stream must have had no new bytes, by the
+// caller's clock, before Quiet closes an encounter that has logged
+// ENCOUNTER_END. It sits well past the trailing window (fight.Options
+// Trailing, 2 s) so that the ticks the game writes after the end have
+// landed; past it, the run back after a wipe writes too little to close the
+// fight by itself.
+const QuietAfterEnd = 10 * time.Second
+
+// Quiet tells the session its stream has had no new bytes for idle. An
+// encounter that has logged ENCOUNTER_END closes once idle reaches
+// QuietAfterEnd, exactly as the next line of the stream would close it, so
+// the fight, its summary and the index of the fight after it are the same
+// either way. A pull still running and trash are never closed by time.
+func (s *Session) Quiet(idle time.Duration) Result {
+	var res Result
+	if idle < QuietAfterEnd || !s.seg.Ending() {
+		return res
+	}
+	// The next line starts where the lexer's unconsumed bytes do and takes
+	// the next number, which is what it would carry into the segmenter.
+	next := s.lex.State()
+	if f := s.seg.CloseEnding(next.Number+1, next.Offset); f != nil {
+		s.finish(*f, &res)
+	}
+	return res
+}
+
 // Snapshot is the running summary of the fight in progress. The second
 // return is false when no fight is open.
 func (s *Session) Snapshot() (fight.Fight, summary.Summary, bool) {

@@ -449,6 +449,9 @@ func (p *Pipeline) Tick(now time.Time) error {
 			}
 		}
 	}
+	if err := p.closeQuiet(now); err != nil {
+		return err
+	}
 	if p.cur != nil && now.Sub(p.lastSave) >= p.o.StateEvery {
 		if err := p.save(); err != nil {
 			return err
@@ -494,10 +497,8 @@ func (p *Pipeline) append(e watch.Event, now time.Time) error {
 	p.cur.Offset = p.sess.Offset()
 	p.cur.LastAppend = now
 	p.detect()
-	for _, c := range res.Closed {
-		if err := p.enqueueFight(c); err != nil {
-			return err
-		}
+	if err := p.enqueueFights(res.Closed); err != nil {
+		return err
 	}
 	if err := p.flushRaw(false); err != nil {
 		return err
@@ -507,6 +508,37 @@ func (p *Pipeline) append(e watch.Event, now time.Time) error {
 			return err
 		}
 		p.lastSave = now
+	}
+	return nil
+}
+
+// closeQuiet closes a boss fight that has logged ENCOUNTER_END once the log
+// has written nothing for session.QuietAfterEnd. After a wipe the raid runs
+// back and the log goes nearly silent, so the line that would close the
+// fight can be minutes away, and until it comes the fight is only a live
+// snapshot. The fight closed here is the one that line would have closed,
+// and it is queued and saved the same way.
+func (p *Pipeline) closeQuiet(now time.Time) error {
+	if p.cur == nil || p.sess == nil {
+		return nil
+	}
+	res := p.sess.Quiet(now.Sub(p.cur.LastAppend))
+	if len(res.Closed) == 0 {
+		return nil
+	}
+	if err := p.enqueueFights(res.Closed); err != nil {
+		return err
+	}
+	p.lastSave = now
+	return p.save()
+}
+
+// enqueueFights queues every fight one engine call closed, in order.
+func (p *Pipeline) enqueueFights(closed []session.Closed) error {
+	for _, c := range closed {
+		if err := p.enqueueFight(c); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -632,10 +664,8 @@ func (p *Pipeline) complete(now time.Time) error {
 	if err != nil {
 		return fmt.Errorf("close the session for %s: %w", p.cur.Key, err)
 	}
-	for _, c := range res.Closed {
-		if err := p.enqueueFight(c); err != nil {
-			return err
-		}
+	if err := p.enqueueFights(res.Closed); err != nil {
+		return err
 	}
 	p.cur.Offset = p.sess.Offset()
 	if err := p.flushRaw(true); err != nil {
