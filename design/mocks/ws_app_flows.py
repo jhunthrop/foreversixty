@@ -26,6 +26,14 @@ COUNTS = '23 in, 1 late'
 # The dark-ledger plate's four role meters (approved boards 2026-12-09, design/mocks/apps/dark-ledger): damage splits into
 # melee and ranged, each against the guild's comp target.
 ROLES = [('', 'Tanks', 3, 4), ('', 'Healers', 6, 8), ('', 'Melee', 6, 12), ('', 'Ranged', 8, 16)]
+
+
+def _roles(platform: str) -> list[tuple]:
+    """Round 5 (Android): under each meter its shortfall (`6 short`, wipe red), the target less Going, as iOS draws it. The
+    parity states have no Late answer, so no `1 late` line; iOS keeps ROLES as it is here."""
+    if platform != 'android':
+        return ROLES
+    return [(lead, label, have, want, f'<span class="rs">{want - have} short</span>' if want > have else '') for lead, label, have, want in ROLES]
 # The five answers the apps send (shared copy shared.raid.answer.*): (state, label).
 ANSWERS = [('In', 'Going'), ('Late', 'Late'), ('Bench', 'Bench'), ('Maybe', 'Maybe'), ('Out', 'Can&rsquo;t')]
 DEATHBRINGER = ('Deathbringer', 'inv_axe_09')
@@ -221,7 +229,7 @@ def _raid_card(platform: str, officer: bool = False, answered: str = '', late: b
     ready = Rows([Row('2 things before you pull', 'No flask in your bags; boots not enchanted &middot; from your last log-out, 9 h ago', slim=True)], open_=True)
     # round 5 (HOME_R5_CSS): the card titles the zone and puts the guild before the time
     r5 = f'<h2 class="r5 r5z">{RAID}</h2><p class="r5 r5p">Olympus XXVII &middot; {WHEN}</p>'
-    return r5 + cd + me + _signup_buttons(answered) + how_late + Tally(ROLES) + ready + (_needs_you(platform) if officer else '')
+    return r5 + cd + me + _signup_buttons(answered) + how_late + Tally(_roles(platform)) + ready + (_needs_you(platform) if officer else '')
 
 
 def _needs_you(platform: str) -> str:
@@ -291,10 +299,11 @@ MENU_R5_CSS = """
 /* iOS (lane M5i, m-ios-menu): the band runs under the status bar, You 18 under it; a label row is 44 */
 [data-platform=ios] .r5menu .you{padding-top:calc(var(--status) + 18px)}
 [data-platform=ios] .r5menu .row:not(:has(.s)){min-height:44px}[data-platform=ios] .r5menu .row.ch{padding:6px 0}
-/* Android on the dark ledger (2026-12-09, board android-6-drawer): You on an oxblood card with its left rule, the section
-   titles as spaced caps over a hairline */
+/* Android on the dark ledger (2026-12-09, board android-6-drawer): You on the ledger itself (round 5, as iOS: no oxblood
+   fill), the section titles as spaced caps over a hairline, a row's line under its title in the display face */
 [data-platform=android] .r5menu .you{background:none;border-bottom:0}
-[data-platform=android] .r5menu .yt:not([style]){padding:7px 8px 7px 8px;background:#4a1a14;border-left:4px solid #b0392c}
+[data-platform=android] .r5menu .yt:not([style]){padding:7px 0}
+[data-platform=android] .r5menu .row:has(.s):not(.ch){padding:9px 0}
 [data-platform=android] .r5menu h3{display:flex;align-items:center;gap:12px;padding:12px 0 6px;font:600 12px/16px var(--font-body);
   letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 [data-platform=android] .r5menu .row{align-items:flex-start;text-align:left}[data-platform=android] .r5menu .row.ch{padding:6px 0;align-items:center}
@@ -729,7 +738,7 @@ def _r5_head(platform: str, answer: str, late_min: int | None = None, status: st
     return (f'<div class="blk-r5" data-region="section-next-raid"><div class="pn"><div class="hd"><div class="rl">{icon(ONY, 40)}'
             f'<div class="tx"><b>{RAID}</b><span class="s">8:00 pm CST &middot; pull in 2 h 48 min</span><span class="s">{RAID_INVITES}</span>'
             f'<span class="s">{AS_ME_CAP}</span></div>'
-            f'</div><div class="seg">{seg}</div>{late}{stl}{Tally(ROLES)}{notes}</div></div></div>')
+            f'</div><div class="seg">{seg}</div>{late}{stl}{Tally(_roles(platform))}{notes}</div></div></div>')
 
 
 def _r5_ready(items: list, title: str = 'Before you pull') -> str:

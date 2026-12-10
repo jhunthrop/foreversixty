@@ -9,7 +9,7 @@
     14,
     16,
     384,
-    493
+    545
    ],
    "inventory": {
     "button": 8,
@@ -19,7 +19,7 @@
   "section-who-is-coming": {
    "box": [
     14,
-    529,
+    581,
     384,
     318
    ],
@@ -30,7 +30,7 @@
   "section-before-you-pull": {
    "box": [
     14,
-    867,
+    919,
     384,
     309
    ],
@@ -41,7 +41,7 @@
   "section-olympus-xxvii": {
    "box": [
     14,
-    1196,
+    1248,
     384,
     288
    ],

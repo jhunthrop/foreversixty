@@ -102,7 +102,8 @@ class GearParityTest {
         val composer = GearComposer(ApplicationProvider.getApplicationContext<android.content.Context>().resources)
         val content = composer.content(GearFixtures.list, "alliance", emptyList(), emptyList(), setDps = 1004.2)
         assertEquals("Fury Warrior", content.title)
-        assertEquals("60 raid · Alliance · 1 of 3 slots match the list", content.facts)
+        assertEquals("60 raid · Alliance", content.facts)
+        assertEquals(GearFigure("1 of 3", "slots match the list"), content.matched)
     }
 
     @Test fun theHeaderFigureIsTheBandsSetFigureInTheHouseFormatAndNoneForATank() {

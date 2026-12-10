@@ -47,6 +47,9 @@ data class TallyItem(val label: String, val have: Int, val want: Int?, val late:
         return withLate(res, if (short > 0) res.getString(R.string.raid_tab_tallyShort, of, short) else of)
     }
 
+    /** `6 short`, the target less Going; null without a target or when it is met. */
+    fun shortWords(res: Resources): String? = short.takeIf { it > 0 }?.let { res.getString(R.string.raid_role_shortBy, it) }
+
     /** `1 late`; null when no one in the role is late. */
     fun lateWords(res: Resources): String? = late.takeIf { it > 0 }?.let { res.getString(R.string.shared_raid_roleLate, it) }
 

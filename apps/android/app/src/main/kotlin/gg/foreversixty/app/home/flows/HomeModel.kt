@@ -64,7 +64,7 @@ data class RaidCardModel(
 )
 
 /**
- * The raid-day plate (board android-1, iOS NextRaidCardView): `Olympus XXVII · Horde` over
+ * The raid-day plate (board android-1, iOS NextRaidCardView): `Horde` (its crest) over
  * `Onyxia's Lair tonight`, the big `4 h 12 min` with `to the pull, 7:00 pm CST`, `24 of 40 signed up`,
  * and for an officer how many have not answered.
  */

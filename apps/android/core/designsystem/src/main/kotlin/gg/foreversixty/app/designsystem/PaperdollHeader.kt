@@ -180,14 +180,8 @@ private fun Cell(
         Socket(item ?: slot.coveredBy, covered = item == null, selected = selected, icon = icon)
         Column(Modifier.weight(1f)) {
             if (item != null) {
-                // Round 4: a long name wraps to a second line rather than losing its end; the slot line too.
-                Text(
-                    item.name,
-                    style = FsType.paperdollName,
-                    color = item.quality,
-                    maxLines = CELL_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                // Round 5: a long name wraps as far as it needs, never losing its end; the slot line wraps to two.
+                Text(item.name, style = FsType.paperdollName, color = item.quality)
                 Sub(slot.label, item.detail, item.isGain)
             } else {
                 Sub(slot.label, null, false)
@@ -204,12 +198,14 @@ private fun Cell(
 @Composable
 private fun Sub(label: String, detail: String?, gain: Boolean) {
     val style = FsType.paperdollDetail
+    // The slot's word holds together (`Main hand`), so the line breaks after its separator, never inside it.
+    val word = label.replace(' ', NBSP)
     if (detail == null) {
-        Text(label, style = style, color = FsColor.ledgerInk2, maxLines = CELL_LINES, overflow = TextOverflow.Ellipsis)
+        Text(word, style = style, color = FsColor.ledgerInk2, maxLines = CELL_LINES, overflow = TextOverflow.Ellipsis)
         return
     }
     val line = buildAnnotatedString {
-        append("$label$NBSP·$NBSP")
+        append("$word$NBSP· ")
         withStyle(SpanStyle(color = if (gain) FsColor.gain else FsColor.ledgerInk2, fontWeight = if (gain) FontWeight.Bold else null)) { append(detail) }
     }
     // The separator joins its word and the detail in one node, so TalkBack never reads a lone `·` (N6).
@@ -299,5 +295,5 @@ private const val COVERED_ALPHA = 0.55f
 /** Inside the ornate rim and its rule. */
 private val ORNATE_INSET = 6.dp
 
-/** A cell's name and its slot line each wrap to at most two lines (round 4). */
+/** A cell's slot line wraps to at most two lines (round 4). */
 private const val CELL_LINES = 2

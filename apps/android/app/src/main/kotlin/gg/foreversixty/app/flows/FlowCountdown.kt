@@ -127,9 +127,15 @@ private fun TallyRole(item: TallyItem, modifier: Modifier) {
         val share = if (want > 0) (item.have.toFloat() / want).coerceIn(0f, 1f) else 1f
         // Board android-2: every role's meter is gilt in its sunk well; the count carries the tone.
         Meter(share, Modifier.padding(top = METER_GAP).fillMaxWidth())
-        // The role's Late answers under its meter (web comp grid `1 late`): the meter counts Going only.
-        item.lateWords(LocalResources.current)?.let {
+        // Under the meter, as iOS: the role's Late answers (`1 late`, muted), then its shortfall (`6 short`,
+        // wipe red). The meter counts Going only, so short is the target less Going.
+        val res = LocalResources.current
+        val late = item.lateWords(res)
+        late?.let {
             Text(it, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = METER_GAP), maxLines = 1)
+        }
+        item.shortWords(res)?.let {
+            Text(it, style = FsType.small, color = FsColor.wipe, modifier = Modifier.padding(top = if (late == null) METER_GAP else SHORT_GAP), maxLines = 1)
         }
     }
 }
@@ -140,6 +146,7 @@ private val EYEBROW_GAP = 10.dp
 private val CLOCK_GAP = 14.dp
 private val METER_GAP = 6.dp
 private val COUNT_GAP = 6.dp
+private val SHORT_GAP = 2.dp
 private const val GLOW = 0.1f
 private val GLOW_RADIUS = 300.dp
 private const val STACK_SCALE = 1.3f

@@ -31,7 +31,7 @@ class GearCountsTest {
         val content = GearComposer(res).content(list, "horde", home.upgrades, emptyList(), home)
         val worn = content.slots.count { it.worn }
         assertEquals(home.alreadyBest.size, worn)
-        assertEquals(true, content.facts.endsWith("$worn of ${list.rows.size} slots match the list"))
+        assertEquals(GearFigure("$worn of ${list.rows.size}", "slots match the list"), content.matched)
         assertEquals(home.upgradeCount, content.slots.count { it.gains })
         assertEquals(true, content.header?.text?.contains("from ${home.upgradeCount} upgrades"))
     }

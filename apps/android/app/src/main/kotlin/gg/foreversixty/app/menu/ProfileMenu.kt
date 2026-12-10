@@ -50,7 +50,6 @@ import gg.foreversixty.app.designsystem.FsType
 import gg.foreversixty.app.designsystem.ParityItemKind
 import gg.foreversixty.app.designsystem.ParityRegion
 import gg.foreversixty.app.designsystem.classColor
-import gg.foreversixty.app.designsystem.ownRow
 import gg.foreversixty.app.designsystem.NavSectionHead
 import gg.foreversixty.app.designsystem.parityContent
 import gg.foreversixty.app.designsystem.parityItem
@@ -62,7 +61,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import gg.foreversixty.app.designsystem.FsFont
@@ -159,13 +157,12 @@ private fun Body(content: @Composable () -> Unit) {
 @Composable
 private fun YouHead(you: AccountCharacter, model: MenuModel, refresh: MenuRefresh, onRefresh: () -> Unit) {
     Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.HEAD)) {
-        // The current character is your own row (board android-6): the oxblood tint and its 4 dp mark.
+        // The current character heads the drawer on the ledger itself (round 5, as iOS): no oxblood fill.
         Row(
             Modifier
                 .fillMaxWidth()
                 .parityRegion(ParityRegion.HEAD_TITLE)
-                .ownRow()
-                .padding(start = FsSpace.space3, top = FsSpace.space2, bottom = FsSpace.space2),
+                .padding(top = FsSpace.space2, bottom = FsSpace.space2),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(FsSpace.space4),
         ) {
@@ -331,7 +328,7 @@ private fun ToolRows(tools: List<MenuDestination>, onOpen: (MenuDestination) -> 
     tools.forEach { tool -> MenuRow(labelOf(tool), null, iconOf(tool)) { onOpen(tool) } }
 }
 
-/** A drawer row (board android-6): the kit's glyph in the icon ink, the title in the display face, its line at the end. */
+/** A drawer row (board android-6): the kit's glyph in the icon ink, the title in the display face, its line under it (round 5, as iOS). */
 @Composable
 private fun MenuRow(@StringRes title: Int, line: String?, @DrawableRes icon: Int, onClick: () -> Unit) {
     Row(
@@ -345,8 +342,10 @@ private fun MenuRow(@StringRes title: Int, line: String?, @DrawableRes icon: Int
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space4),
     ) {
         Icon(painterResource(icon), contentDescription = null, tint = FsColor.ledgerInkIcon, modifier = Modifier.size(ROW_ICON))
-        Text(stringResource(title), style = ROW_TITLE, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
-        line?.let { Text(it, style = SUB, color = FsColor.ledgerInk2, textAlign = TextAlign.End, modifier = Modifier.weight(1f, fill = false)) }
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(title), style = ROW_TITLE, color = FsColor.ledgerInk1)
+            line?.let { Text(it, style = SUB, color = FsColor.ledgerInk2) }
+        }
     }
 }
 

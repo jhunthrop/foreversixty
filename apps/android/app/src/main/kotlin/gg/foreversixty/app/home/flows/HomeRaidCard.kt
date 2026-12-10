@@ -77,7 +77,7 @@ fun HomeRaidCard(raid: RaidCardModel, actions: HomeActions) {
     }
 }
 
-/** The plate's head: the guild and its faction crest, the zone tonight, the countdown beside who has signed. */
+/** The plate's head: the faction and its crest (the guild is in Home's head), the zone tonight, the countdown beside who has signed. */
 @Composable
 private fun PlateHead(plate: RaidPlate) {
     FactionText(plate.head, FsType.small, FsColor.ledgerInk2)

@@ -97,7 +97,7 @@ class HomeComposerTest {
     }
 
     @Test fun `under a day to the pull the plate shows even when the section names the line`() {
-        val plate = RaidPlate("Olympus XXVII · Horde", "Onyxia's Lair tonight", "4 h 12 min", "to the pull, 7:00 pm CST", "24 of 40 signed up", 5)
+        val plate = RaidPlate("Horde", "Onyxia's Lair tonight", "4 h 12 min", "to the pull, 7:00 pm CST", "24 of 40 signed up", 5)
         val card = HomeFixtures.raid().copy(plate = plate)
         val blocks = composer.blocks(inputs(listOf(HomeSection("upgrades", limit = 3), HomeSection("next_raid")), card))
         assertTrue(blocks[0] is HomeBlock.NextRaidCard)

@@ -105,7 +105,7 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
             facts = headFacts(raid, zone),
             who = you,
             lateMinutes = minutes,
-            plate = plate(raid, facts, zone, guild, faction, badge),
+            plate = plate(raid, facts, zone, faction, badge),
         )
     }
 
@@ -133,11 +133,11 @@ class RaidCardWords(private val res: Resources, private val clock: RaidClock, pr
     }
 
     /** The raid-day plate's words while the pull is under a day away ([RaidPlate]); null otherwise. */
-    private fun plate(raid: RaidView, facts: RaidFacts, zone: ZoneId, guild: String, faction: String?, badge: RaidBadge?): RaidPlate? {
+    private fun plate(raid: RaidView, facts: RaidFacts, zone: ZoneId, faction: String?, badge: RaidBadge?): RaidPlate? {
         val left = untilPull(facts.startsAt) ?: return null
-        val side = factionWord(faction)
         return RaidPlate(
-            head = listOfNotNull(guild.takeIf { it.isNotBlank() }, side).joinToString(SEPARATOR),
+            // Round 5: Home's head already names the guild, so the plate says it once, through its side.
+            head = factionWord(faction).orEmpty(),
             title = res.getString(R.string.home_raid_plateTitle, raid.zoneName),
             countdown = left,
             toPull = res.getString(R.string.raid_countdown_toPull, clock.guildClock(facts.startsAt, zone)),
