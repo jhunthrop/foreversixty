@@ -200,7 +200,22 @@ func Rebuild(index int, h Header, events []event.Event) (fight.Fight, summary.Su
 	counts.Apply(&f)
 	f.StartOffset, f.EndOffset = events[0].Offset, events[len(events)-1].Offset
 	f.StartLine, f.EndLine = events[0].Line, events[len(events)-1].Line
-	return f, acc.Snapshot(f, Version), nil
+	sum := acc.Snapshot(f, Version)
+	if f.Kind == fight.Encounter {
+		f.BossHealthPct = bossHealthPct(h, sum, f.Kill, events)
+	}
+	return f, sum, nil
+}
+
+// bossHealthPct reads what the fight left the boss at, the way the segmenter does, with
+// the boss named by the header or, when the header names none (a companion's never does),
+// by NameFromEvents.
+func bossHealthPct(h Header, s summary.Summary, kill bool, events []event.Event) float64 {
+	w := fight.NewBossWatch(NameFromEvents(h, s))
+	for _, e := range events {
+		w.Observe(e)
+	}
+	return w.Pct(kill)
 }
 
 // NameFromEvents picks a display name for a rebuilt fight. The

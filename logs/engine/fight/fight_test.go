@@ -379,6 +379,76 @@ func TestAWipeRemembersTheBossHealth(t *testing.T) {
 	}
 }
 
+// bossSwing is the boss's own swing, whose advanced block carries the boss's health.
+func bossSwing(sec float64, boss, name string, hp, maxHP int64) event.Event {
+	return event.Event{Time: at(sec), Kind: event.Damage, Name: "SWING_DAMAGE",
+		Line: int64(sec * 10), Offset: int64(sec * 100),
+		Source: event.Unit{GUID: boss, Name: name, Flags: 0xa48},
+		Dest:   event.Unit{GUID: "Player-1-A", Name: "Mage", Flags: 0x511},
+		Adv:    event.Advanced{OK: true, InfoGUID: boss, CurrentHP: hp, MaxHP: maxHP}}
+}
+
+// A pull the log never wrote ENCOUNTER_END for (the stream stopped, the logger restarted)
+// still says how far the boss got: report intw7rravd2v's Gloomlurker pull 19 had the boss
+// at 43% in its last block and showed no health at all.
+func TestAnEncounterWithNoEndStillRemembersTheBossHealth(t *testing.T) {
+	s := NewSegmenter(Options{Trailing: 0})
+	boss := "Creature-0-1-2-3-250070-0000000001"
+	run(s, []event.Event{
+		{Time: at(1), Kind: event.EncounterStart, Line: 10,
+			Encounter: &event.Encounter{ID: 3338, Name: "Old Gloomlurker", Difficulty: 242, Size: 20}},
+		bossSwing(2, boss, "Old Gloomlurker", 619596, 1428900),
+	})
+	f := s.Flush()
+	if f == nil {
+		t.Fatal("the open encounter should close on Flush")
+	}
+	if got, want := f.BossHealthPct, float64(619596)/1428900*100; got != want {
+		t.Errorf("boss health = %v, want %v", got, want)
+	}
+}
+
+// A restored segmenter keeps the health a wipe ended on even when the boss is not seen
+// again before the fight closes.
+func TestARestoredEndingEncounterKeepsItsBossHealth(t *testing.T) {
+	s := NewSegmenter(Options{Trailing: 2 * time.Second})
+	boss := "Creature-0-1-2-3-250076-0000000001"
+	run(s, []event.Event{
+		{Time: at(1), Kind: event.EncounterStart, Line: 10,
+			Encounter: &event.Encounter{ID: 3344, Name: "Ancient of Decay", Difficulty: 242, Size: 20}},
+		bossSwing(2, boss, "Ancient of Decay", 1446534, 1976588),
+		{Time: at(3), Kind: event.EncounterEnd, Line: 30,
+			Encounter: &event.Encounter{ID: 3344, Name: "Ancient of Decay", Kill: false}},
+	})
+	r := RestoreSegmenter(Options{Trailing: 2 * time.Second}, s.State())
+	closed := r.Feed(playerHit(10)).Closed
+	if closed == nil {
+		t.Fatal("the trailing window should have closed the encounter")
+	}
+	if got, want := closed.BossHealthPct, float64(1446534)/1976588*100; got != want {
+		t.Errorf("boss health = %v, want %v", got, want)
+	}
+}
+
+// BossWatch is the boss reading the segmenter keeps, usable on its own by a caller that
+// rebuilds a fight from its events (api/internal/engine.Rebuild).
+func TestBossWatchReadsTheNamedBossOnly(t *testing.T) {
+	boss := "Creature-0-1-2-3-250076-0000000001"
+	add := "Creature-0-1-2-3-274411-0000000002"
+	w := NewBossWatch("Ancient of Decay")
+	if got := w.Pct(false); got != -1 {
+		t.Errorf("unseen boss = %v, want -1", got)
+	}
+	w.Observe(bossSwing(1, boss, "Ancient of Decay", 500, 1000))
+	w.Observe(bossSwing(2, add, "Fungus", 1, 1000))
+	if got := w.Pct(false); got != 50 {
+		t.Errorf("boss health = %v, want 50 (the add is not the boss)", got)
+	}
+	if got := w.Pct(true); got != 0 {
+		t.Errorf("a kill = %v, want 0", got)
+	}
+}
+
 func TestBossNameMatchesTheUnitLoosely(t *testing.T) {
 	cases := []struct {
 		encounter, unit string
