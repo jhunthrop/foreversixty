@@ -39,11 +39,14 @@ func toPlayerRatingDTO(cr CardRow) playerRatingDTO {
 
 // fightRatingsDTO is the body of GET /v1/reports/{id}/fights/{n}/ratings.
 type fightRatingsDTO struct {
-	FightIndex   int               `json:"fight_index"`
-	Kill         bool              `json:"kill"`
-	KillTimeBand string            `json:"kill_time_band"`
-	ModelVersion string            `json:"model_version"`
-	Players      []playerRatingDTO `json:"players"`
+	FightIndex   int    `json:"fight_index"`
+	Kill         bool   `json:"kill"`
+	KillTimeBand string `json:"kill_time_band"`
+	ModelVersion string `json:"model_version"`
+	// MinSample is the logs of a spec a percentile part waits for (ratingengine.MinSample),
+	// so a fight nobody could be rated on can say what it needs.
+	MinSample int               `json:"min_sample"`
+	Players   []playerRatingDTO `json:"players"`
 }
 
 // trendPointDTO is one point of the character endpoint's trend[].

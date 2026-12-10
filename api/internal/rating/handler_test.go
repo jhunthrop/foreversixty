@@ -14,8 +14,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
+	"github.com/jhunthrop/foreversixty/api/internal/digest"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
+	ratingengine "github.com/jhunthrop/foreversixty/logs/engine/rating"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
 )
 
@@ -91,6 +93,25 @@ func TestFightRatingsServesAPublicReportsRoster(t *testing.T) {
 	}
 	if !env.OK {
 		t.Fatalf("ok = false: %+v", env.Error)
+	}
+	// The page says what a fight nobody could be rated on needs: the sample floor rides along.
+	var body struct {
+		Data struct {
+			MinSample int `json:"min_sample"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	if body.Data.MinSample != ratingengine.MinSample {
+		t.Fatalf("min_sample = %d, want %d", body.Data.MinSample, ratingengine.MinSample)
+	}
+}
+
+// A parse and a rating's percentile wait for the same sample: one floor, two packages.
+func TestTheParseFloorIsTheRatingFloor(t *testing.T) {
+	if digest.MinParseSample != ratingengine.MinSample {
+		t.Fatalf("digest.MinParseSample = %d, ratingengine.MinSample = %d", digest.MinParseSample, ratingengine.MinSample)
 	}
 }
 

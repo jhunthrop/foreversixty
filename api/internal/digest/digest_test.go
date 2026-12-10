@@ -197,3 +197,23 @@ func TestPlacementCountsWhatAParseBeats(t *testing.T) {
 		t.Errorf("a value below the only kill: %v, want 0", got)
 	}
 }
+
+// A new server's first raid fills its brackets one kill at a time, and a placement among
+// two or three kills is 0, 66 or 100 whatever was played: a parse waits for the sample.
+func TestAParseWaitsForTheMinimumSample(t *testing.T) {
+	d := New()
+	for i := range MinParseSample - 1 {
+		d.Add(float64(100 + i))
+	}
+	if _, ok := d.Parse(1000); ok {
+		t.Fatalf("a bracket of %d gave a parse; want none under %d", d.Count(), MinParseSample)
+	}
+	d.Add(50)
+	pct, ok := d.Parse(1000)
+	if !ok || pct != 100 {
+		t.Fatalf("Parse over %d values = %v, %v; want 100, true", d.Count(), pct, ok)
+	}
+	if low, _ := d.Parse(1); low != 0 {
+		t.Fatalf("the lowest value placed at %v, want 0", low)
+	}
+}

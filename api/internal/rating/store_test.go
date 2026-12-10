@@ -7,8 +7,32 @@ import (
 	"testing"
 	"time"
 
+	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
 )
+
+// A fight the server writes again is rated again from the new summary: the role a newer
+// engine reads (Protection is always a tank) replaces the one the first summary carried.
+func TestRateAndRollUpRewritesAFightsRatingsFromTheNewSummary(t *testing.T) {
+	pool := testPool(t)
+	store := &Store{Pool: pool}
+	ctx := context.Background()
+	first := fightFixture("store-test-rerate", true,
+		summary.RosterRow{GUID: "g1", Name: "Barion", Class: "Paladin", Spec: "Protection", Role: "dps"})
+	t.Cleanup(func() { pool.Exec(ctx, `delete from rating_scores where report_id = $1`, first.ReportID) })
+	if err := store.RateFight(ctx, first); err != nil {
+		t.Fatal(err)
+	}
+	again := first
+	again.Summary.Roster = []summary.RosterRow{{GUID: "g1", Name: "Barion", Class: "Paladin", Spec: "Protection", Role: "tank"}}
+	if err := store.RateAndRollUp(ctx, reports.RatedFight(again)); err != nil {
+		t.Fatal(err)
+	}
+	rows, ok, err := store.ReadFightRatings(ctx, first.ReportID, first.FightIndex)
+	if err != nil || !ok || len(rows) != 1 || rows[0].Role != "tank" {
+		t.Fatalf("rows = %+v (%v, %v), want the one player rated as a tank", rows, ok, err)
+	}
+}
 
 func fightFixture(reportID string, kill bool, players ...summary.RosterRow) RatedFight {
 	return RatedFight{

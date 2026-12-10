@@ -10,6 +10,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
+	"github.com/jhunthrop/foreversixty/api/internal/parse"
 	"github.com/jhunthrop/foreversixty/api/internal/rankings"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
@@ -53,5 +54,15 @@ func TestNewParseDepsWiresTheCompletionHook(t *testing.T) {
 	}
 	if w, ok := hooks[1].(*activity.ReportWriter); !ok || w.Store == nil {
 		t.Fatalf("parse.Deps.Completed[1] = %#v, want the feed's report writer", hooks[1])
+	}
+	// Every fight the job or a backfill writes is rated from its new summary; without the
+	// rater a rewritten fight keeps the rating of its first summary.
+	for name, d := range map[string]parse.Deps{
+		"parse":    deps,
+		"backfill": newBackfillDeps(config.Config{}, nil, nil, &trees.Data{}, quiet),
+	} {
+		if d.Rate == nil {
+			t.Errorf("%s: parse.Deps.Rate is nil", name)
+		}
 	}
 }

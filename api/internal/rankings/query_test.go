@@ -10,10 +10,12 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strconv"
 	"testing"
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/character"
+	"github.com/jhunthrop/foreversixty/api/internal/digest"
 	"github.com/jhunthrop/foreversixty/api/internal/engine"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/metrics"
@@ -245,6 +247,7 @@ func TestPercentilePlacesAParse(t *testing.T) {
 		}
 	}
 
+	h.fillBrackets()
 	res := h.get("/v1/rankings/percentile?encounter=9001&difficulty=8&metric=dps&phase=raids-1&value=" +
 		fmtFloat(top*2))
 	var out struct {
@@ -259,6 +262,79 @@ func TestPercentilePlacesAParse(t *testing.T) {
 	res.Body.Close()
 	if res.StatusCode != http.StatusNotFound {
 		t.Fatalf("an empty bracket = %d, want 404", res.StatusCode)
+	}
+}
+
+// fillBrackets pads every stored digest with zeros up to digest.MinParseSample, so a test
+// that seeds one fight can still read a parse out of its bracket.
+func (h *harness) fillBrackets() {
+	h.t.Helper()
+	ctx := context.Background()
+	rows, err := h.pool.Query(ctx, `select encounter_id, difficulty, spec, phase, metric, digest from percentile_digests`)
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	type bracket struct {
+		encounter, difficulty int64
+		spec, phase, metric   string
+		d                     *digest.Digest
+	}
+	var all []bracket
+	for rows.Next() {
+		var b bracket
+		var raw []byte
+		if err := rows.Scan(&b.encounter, &b.difficulty, &b.spec, &b.phase, &b.metric, &raw); err != nil {
+			h.t.Fatal(err)
+		}
+		if b.d, err = digest.Unmarshal(raw); err != nil {
+			h.t.Fatal(err)
+		}
+		all = append(all, b)
+	}
+	rows.Close()
+	for _, b := range all {
+		for b.d.Count() < digest.MinParseSample {
+			b.d.Add(0)
+		}
+		raw, err := b.d.MarshalBinary()
+		if err != nil {
+			h.t.Fatal(err)
+		}
+		if _, err := h.pool.Exec(ctx, `update percentile_digests set digest = $6, n = $7
+			where encounter_id = $1 and difficulty = $2 and spec = $3 and phase = $4 and metric = $5`,
+			b.encounter, b.difficulty, b.spec, b.phase, b.metric, raw, b.d.Count()); err != nil {
+			h.t.Fatal(err)
+		}
+	}
+}
+
+// A bracket of one fight's few kills is no parse: the route says how many it holds and how many it needs,
+// in a 404 an older client reads as "nothing ranked yet".
+func TestPercentileWaitsForTheMinimumSample(t *testing.T) {
+	h := newHarness(t)
+	serve(t, h)
+	h.seedReport("report-one")
+	h.seedFight("report-one", 1, engine.FixtureBase, nil)
+
+	res := h.get("/v1/rankings/percentile?encounter=9001&difficulty=8&metric=dps&phase=raids-1&value=1")
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusNotFound {
+		t.Fatalf("a bracket of one fight = %d, want 404", res.StatusCode)
+	}
+	var env struct {
+		Error struct {
+			Code   string            `json:"code"`
+			Fields map[string]string `json:"fields"`
+		} `json:"error"`
+	}
+	if err := json.NewDecoder(res.Body).Decode(&env); err != nil {
+		t.Fatal(err)
+	}
+	ranked, err := strconv.Atoi(env.Error.Fields["ranked"])
+	if env.Error.Code != "too_few_logs" || err != nil || ranked < 1 || ranked >= digest.MinParseSample ||
+		env.Error.Fields["min_sample"] != fmt.Sprint(digest.MinParseSample) {
+		t.Fatalf("error = %+v, want too_few_logs with the bracket's few kills and min_sample %d",
+			env.Error, digest.MinParseSample)
 	}
 }
 
@@ -450,6 +526,7 @@ func TestRankingsAcceptAnEncounterSlugAsWellAsAnID(t *testing.T) {
 	if len(guilds.Rows) != 1 {
 		t.Fatalf("guild rows = %+v", guilds.Rows)
 	}
+	h.fillBrackets()
 	res = h.get("/v1/rankings/percentile?encounter=warden-kelthas&difficulty=8&value=1")
 	res.Body.Close()
 	if res.StatusCode != http.StatusOK {

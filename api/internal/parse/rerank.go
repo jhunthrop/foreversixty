@@ -2,11 +2,15 @@ package parse
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/engine"
 	"github.com/jhunthrop/foreversixty/api/internal/metrics"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
+	"github.com/jhunthrop/foreversixty/logs/engine/summary"
 )
 
 // RerankResult is what one rerank-report run saw, dry or applied.
@@ -25,6 +29,9 @@ type RerankResult struct {
 // rows again, derived from the fight's stored Parquet exactly as the ingest derived them
 // when the bundle verified (engine.Rebuild, then metrics.Derive). Nothing in the bucket
 // and no fight row is rewritten; only fight_metrics and reports.flagged change.
+//
+// With Deps.Rate set it also rates each fight again from its stored summary.json, the repair
+// for a report whose fights a newer engine rewrote after they were first rated.
 //
 // Its kills are written with Folded set: the tamper path's RemoveReport left them in the
 // percentile digests, so folding them again would count the report twice.
@@ -74,11 +81,45 @@ func Rerank(ctx context.Context, d Deps, reportID string, apply bool) (RerankRes
 		if err := d.Rank.WriteFight(ctx, ranked); err != nil {
 			return res, err
 		}
+		d.rateStored(readCtx, rep, f, ranked.FoughtAt)
 	}
 	if apply && res.Flag != "" {
 		return res, d.Reports.Flag(ctx, reportID, "")
 	}
 	return res, nil
+}
+
+// rateStored rates a fight again from its stored summary.json, the one the page reads: the
+// Parquet rebuild carries no character sheet, so it is not what a rating reads. A summary
+// that cannot be read is logged and leaves the fight's rating as it was.
+func (d Deps) rateStored(ctx context.Context, rep reports.Report, f reports.FightEntry, at time.Time) {
+	if d.Rate == nil {
+		return
+	}
+	sum, err := d.storedSummary(ctx, rep.ID, f.Index)
+	if err != nil {
+		d.logger().Error("parse", "op", "rate", "report", rep.ID, "fight", f.Index, "err", err)
+		return
+	}
+	d.rate(ctx, rep, f.Index, f.EncounterID, at, sum)
+}
+
+// storedSummary reads one fight's summary.json back, bounded like every read on this path.
+func (d Deps) storedSummary(ctx context.Context, reportID string, index int) (summary.Summary, error) {
+	body, err := d.Objects.Get(ctx, reports.Keys(reportID).FightSummary(index))
+	if err != nil {
+		return summary.Summary{}, fmt.Errorf("parse: read summary %s/%d: %w", reportID, index, err)
+	}
+	defer body.Close()
+	b, err := io.ReadAll(io.LimitReader(body, reports.MaxBundleBytes))
+	if err != nil {
+		return summary.Summary{}, fmt.Errorf("parse: read summary %s/%d: %w", reportID, index, err)
+	}
+	var sum summary.Summary
+	if err := json.Unmarshal(b, &sum); err != nil {
+		return summary.Summary{}, fmt.Errorf("parse: decode summary %s/%d: %w", reportID, index, err)
+	}
+	return sum, nil
 }
 
 // rankedFight rebuilds one stored fight and derives its ranking rows, the way the ingest

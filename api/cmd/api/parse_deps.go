@@ -44,5 +44,6 @@ func parseDeps(cfg config.Config, pool *pgxpool.Pool, client parse.Objects, tree
 		Rank: &rankings.Store{Pool: pool, Specs: inferrer(treeData)},
 		Completed: reports.CompletedAll{guildHook, &activity.ReportWriter{
 			Store: &activity.Store{Pool: pool}, RaidZones: curatedOrEmpty(cfg, log).RaidZones, Log: log}},
+		Rate: ratingStoreWithCoach(cfg, pool, log),
 	}
 }

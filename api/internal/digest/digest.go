@@ -200,6 +200,22 @@ func (d *Digest) CDF(x float64) float64 {
 	return 1
 }
 
+// MinParseSample is the fewest values a bracket (encounter, difficulty, spec, phase and
+// metric) holds before a place in it is shown as a parse. A new server's first raid fills
+// its brackets one kill at a time, and a place among two or three kills reads 0, 66 or 100
+// whatever was played. It matches the rating's own floor (logs/engine/rating MinSample; a
+// test in api/internal/rating holds the two together).
+const MinParseSample = 20
+
+// Parse is x's percentile, 0 to 100, and false while the digest holds fewer than
+// MinParseSample values: too few to call a parse.
+func (d *Digest) Parse(x float64) (float64, bool) {
+	if d == nil || d.count < MinParseSample {
+		return 0, false
+	}
+	return d.Placement(x) * 100, true
+}
+
 // Placement is the share of the other values a parse beats, in 0..1: the
 // top of a bracket is 1 and the bottom 0. A bracket of one reads the way
 // a rank of 1 of 1 does everywhere else, 1 for the kill itself and 0 for a

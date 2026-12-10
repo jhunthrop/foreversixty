@@ -16,6 +16,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
+	"github.com/jhunthrop/foreversixty/api/internal/digest"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
 	"github.com/jhunthrop/foreversixty/logs/engine/fight"
@@ -256,7 +257,8 @@ func (s *Service) myFight(ctx context.Context, rep Report, key string, kill Figh
 		if err != nil {
 			return MeFight{}, fmt.Errorf("reports: place %s/%d: %w", rep.ID, kill.Index, err)
 		}
-		if ok {
+		// The same floor the percentile route keeps: a place among a handful of kills is no parse.
+		if ok && ranked >= digest.MinParseSample {
 			p := int(math.Round(pct))
 			f.Percentile, f.Ranked = &p, &ranked
 		}

@@ -11,6 +11,7 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
+	"github.com/jhunthrop/foreversixty/api/internal/digest"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
 )
@@ -266,6 +267,18 @@ func (s *Service) percentile(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		httpx.WriteError(w, r, http.StatusNotFound, "not_found",
 			"nothing has been ranked in that bracket yet", nil)
+		return
+	}
+	// A place among a handful of kills is no parse (0, 66 or 100 whatever was played). A 404,
+	// so a client that predates the floor reads it as nothing ranked; the fields say how far
+	// the bracket has to go.
+	if ranked < digest.MinParseSample {
+		httpx.WriteError(w, r, http.StatusNotFound, "too_few_logs",
+			"too few logs of this spec on this boss to place a parse yet",
+			map[string]string{
+				"ranked":     strconv.FormatInt(ranked, 10),
+				"min_sample": strconv.Itoa(digest.MinParseSample),
+			})
 		return
 	}
 	CacheLive(w)

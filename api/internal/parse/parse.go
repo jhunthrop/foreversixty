@@ -22,6 +22,7 @@ import (
 	"github.com/jhunthrop/foreversixty/logs/engine/fight"
 	"github.com/jhunthrop/foreversixty/logs/engine/session"
 	"github.com/jhunthrop/foreversixty/logs/engine/store"
+	"github.com/jhunthrop/foreversixty/logs/engine/summary"
 )
 
 // chunkSize is how much of the upload is fed to the engine at a time.
@@ -63,6 +64,31 @@ type Deps struct {
 	// Completed, when set, is told of every whole-file upload that
 	// completes, once its zone and guild are recorded.
 	Completed reports.Completed
+	// Rate, when set, rates every boss fight the server writes from the summary it just
+	// wrote. Without it a fight rewritten by a newer engine (a backfill refresh, a rerank)
+	// kept the rating of its first summary: report intw7rravd2v's fight 20 rated a Protection
+	// Paladin as dps after its summary said tank.
+	Rate FightRater
+}
+
+// FightRater rates one fight's players and rolls their scores up, now. *rating.Store does.
+type FightRater interface {
+	RateAndRollUp(ctx context.Context, f reports.RatedFight) error
+}
+
+// rate rates a fight the server just wrote. A failure is logged and never fails the write:
+// the fight and its ranking stand, and the next write or rerank rates it again.
+func (d Deps) rate(ctx context.Context, rep reports.Report, index int, encounterID int64, at time.Time, sum summary.Summary) {
+	if d.Rate == nil {
+		return
+	}
+	f, ok := reports.RatedFightOf(rep, index, encounterID, at, sum)
+	if !ok {
+		return
+	}
+	if err := d.Rate.RateAndRollUp(ctx, f); err != nil {
+		d.logger().Error("parse", "op", "rate", "report", rep.ID, "fight", index, "err", err)
+	}
 }
 
 func (d Deps) logger() *slog.Logger {
@@ -241,6 +267,7 @@ func (d Deps) writeFight(ctx context.Context, rep reports.Report, pub store.Publ
 			return err
 		}
 	}
+	d.rate(ctx, rep, c.Fight.Index, c.Fight.EncounterID, c.Fight.Start, c.Summary)
 	fights, err := d.Reports.Fights(ctx, rep.ID)
 	if err != nil {
 		return err

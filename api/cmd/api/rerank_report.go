@@ -1,8 +1,9 @@
 // api/cmd/api/rerank_report.go
 //
 // rerank-report is the operator's repair for a report the raw-sample check wrongly called
-// tampered: it clears the tampered flag and writes the report's ranking rows again from its
-// stored fights (parse.Rerank). A CLI beside backfill-report, never an HTTP endpoint, run by
+// tampered, or one whose fights a newer engine rewrote: it clears a tampered flag, writes the
+// report's ranking rows again from its stored fights and rates each fight again from its
+// stored summary (parse.Rerank). A CLI beside backfill-report, never an HTTP endpoint, run by
 // hand against a DATABASE_URL (docs/runbooks/report-backfill.md).
 package main
 
@@ -18,7 +19,7 @@ import (
 
 const rerankReportUsage = `usage:
   api rerank-report --report <id>            # dry run: rebuild the ranked fights from storage, count them, write nothing
-  api rerank-report --report <id> --apply    # write the ranking rows again and clear a tampered flag`
+  api rerank-report --report <id> --apply    # write the ranking rows and ratings again and clear a tampered flag`
 
 // rerankFlags is rerank-report's flag set, parsed in grant.go's style.
 type rerankFlags struct {

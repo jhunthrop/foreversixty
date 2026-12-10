@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
+	"github.com/jhunthrop/foreversixty/api/internal/digest"
 	"github.com/jhunthrop/foreversixty/logs/engine/store"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
 )
@@ -185,6 +186,19 @@ func TestMe_NoParseWithoutARankedBracketAndNoBestOnAFirstKill(t *testing.T) {
 	f := got.Characters[0].Fights[0]
 	if f.Percentile != nil || f.Ranked != nil || f.NewBest {
 		t.Errorf("fight = %+v, want no parse and no new best", f)
+	}
+}
+
+// A bracket under the minimum sample places a value, but that place is no parse.
+func TestMe_NoParseFromATooSmallBracket(t *testing.T) {
+	h := newHarness(t)
+	h.asSession()
+	id, placer := h.onyxiaNight(Public)
+	placer.ranked = digest.MinParseSample - 1
+
+	got := decodeData[MeView](t, reportBody(t, h.do(http.MethodGet, "/v1/reports/"+id+"/me", "", nil), http.StatusOK))
+	if f := got.Characters[0].Fights[0]; f.Percentile != nil || f.Ranked != nil {
+		t.Errorf("fight = %+v, want no parse from %d kills", f, placer.ranked)
 	}
 }
 

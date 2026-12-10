@@ -7680,7 +7680,7 @@ paths:
         - { name: id, in: path, required: true, schema: { type: string } }
         - { name: n, in: path, required: true, schema: { type: integer, minimum: 1 } }
       responses:
-        '200': { description: "fight_index, kill, kill_time_band, model_version and players", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
+        '200': { description: "fight_index, kill, kill_time_band, model_version, min_sample (the logs of a spec a percentile part waits for) and players", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
         '400': { description: "n is not a number counted from one", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
         '404': { description: "not_found (no such report, not visible to you, or no ratings for that fight) or flagged (the report is flagged)", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
   /v1/reports/{id}/fights/{n}/live:
@@ -7848,7 +7848,7 @@ paths:
                 allOf:
                   - $ref: '#/components/schemas/Envelope'
                   - { type: object, properties: { data: { $ref: '#/components/schemas/RankingPercentile' } } }
-        '404': { description: "Nothing ranked in that bracket yet", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '404': { description: "not_found: nothing ranked in that bracket yet. too_few_logs: the bracket holds fewer kills than a parse needs (20); error.fields carries ranked and min_sample", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
   /v1/rankings/encounters:
     get:
       operationId: getRankingEncounters

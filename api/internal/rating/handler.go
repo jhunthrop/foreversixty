@@ -17,6 +17,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/rankings"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
+	ratingengine "github.com/jhunthrop/foreversixty/logs/engine/rating"
 )
 
 // cacheSeconds matches rankings' own edge-cache policy (spec §5.3: "ratings are exactly as
@@ -115,7 +116,7 @@ func (s *Service) fightRatings(w http.ResponseWriter, r *http.Request) {
 	}
 	httpx.WriteOK(w, r, http.StatusOK, fightRatingsDTO{
 		FightIndex: n, Kill: rows[0].Kill, KillTimeBand: rows[0].KillTimeBand,
-		ModelVersion: rows[0].ModelVersion, Players: players,
+		ModelVersion: rows[0].ModelVersion, MinSample: ratingengine.MinSample, Players: players,
 	})
 }
 

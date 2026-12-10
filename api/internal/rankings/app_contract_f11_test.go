@@ -44,6 +44,7 @@ func TestAppContractRankingPercentile(t *testing.T) {
 	h := newHarness(t)
 	serveContract(t, h)
 	h.seedRankedFight(t)
+	h.fillBrackets()
 
 	contract.AssertFixture(t, "rankings.percentile",
 		readAll(t, h.get(fmt.Sprintf("/v1/rankings/percentile?encounter=%d&difficulty=8&value=100", executionEncounterID)), http.StatusOK),

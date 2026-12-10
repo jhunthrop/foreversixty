@@ -40,6 +40,7 @@ func TestThePercentileRouteRefusesExecution(t *testing.T) {
 	h := newHarness(t)
 	serve(t, h)
 	h.seedRankedFight(t)
+	h.fillBrackets()
 	res := h.get("/v1/rankings/percentile?encounter=9001&difficulty=8&value=1000&metric=execution")
 	defer res.Body.Close()
 	if res.StatusCode != http.StatusBadRequest {

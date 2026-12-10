@@ -3,6 +3,7 @@ package rating
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"sync"
 
@@ -80,20 +81,24 @@ func (s *Rater) Run(ctx context.Context) {
 	defer close(s.done)
 	work := context.WithoutCancel(ctx)
 	for f := range s.queue {
-		rf := RatedFight{
-			ReportID: f.ReportID, FightIndex: f.FightIndex, Region: f.Region, Ruleset: f.Ruleset,
-			FoughtAt: f.FoughtAt, EncounterID: f.EncounterID, Summary: f.Summary,
-		}
-		if err := s.Deps.Store.RateFight(work, rf); err != nil {
+		if err := s.Deps.Store.RateAndRollUp(work, f); err != nil {
 			s.Deps.logger().Error("rating", "op", "rate", "report", f.ReportID, "fight", f.FightIndex, "err", err)
-			continue
-		}
-		// The fight's own components are on its rows now; roll each player's Forever
-		// Score up onto them (score_v2.go).
-		if err := s.Deps.Store.RollUpScores(work, rf); err != nil {
-			s.Deps.logger().Error("rating", "op", "roll_up", "report", f.ReportID, "fight", f.FightIndex, "err", err)
 		}
 	}
+}
+
+// RateAndRollUp rates one fight's players (a fight rated before is rewritten) and then rolls
+// each player's Forever Score up onto the fight's rows (score_v2.go). The queue above and the
+// server's own parse (parse.Deps.Rate) both rate through it.
+func (s *Store) RateAndRollUp(ctx context.Context, f reports.RatedFight) error {
+	rf := RatedFight(f)
+	if err := s.RateFight(ctx, rf); err != nil {
+		return err
+	}
+	if err := s.RollUpScores(ctx, rf); err != nil {
+		return fmt.Errorf("rating: roll up %s/%d: %w", f.ReportID, f.FightIndex, err)
+	}
+	return nil
 }
 
 // Close stops the rater and waits for the queue to drain (every fight already buffered is

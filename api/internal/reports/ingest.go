@@ -497,14 +497,26 @@ func (i *Ingest) score(ctx context.Context, rep Report, n int, encounterID int64
 // not a rating precondition. Best-effort and returns nothing, for the
 // same reason score is: a rating failure must never fail an upload.
 func (i *Ingest) rate(ctx context.Context, rep Report, n int, encounterID int64, at time.Time, sum summary.Summary) {
-	if i.Rate == nil || encounterID == 0 || !Ranked(rep.Visibility) {
+	if i.Rate == nil {
 		return
 	}
+	if f, ok := RatedFightOf(rep, n, encounterID, at, sum); ok {
+		i.Rate.Schedule(f)
+	}
+}
+
+// RatedFightOf is the fight a rating reads, and false for one that is not rated: trash and a
+// visibility that never ranks. The ingest and the server's own parse (api/internal/parse)
+// both rate through it, so the two never disagree on what gets a rating.
+func RatedFightOf(rep Report, n int, encounterID int64, at time.Time, sum summary.Summary) (RatedFight, bool) {
+	if encounterID == 0 || !Ranked(rep.Visibility) {
+		return RatedFight{}, false
+	}
 	region, ruleset := ReportRealm(rep)
-	i.Rate.Schedule(RatedFight{
+	return RatedFight{
 		ReportID: rep.ID, FightIndex: n, Region: region, Ruleset: ruleset,
 		FoughtAt: at.UTC(), EncounterID: encounterID, Summary: sum,
-	})
+	}, true
 }
 
 // ReportRealm is the region and ruleset a report's players are keyed
