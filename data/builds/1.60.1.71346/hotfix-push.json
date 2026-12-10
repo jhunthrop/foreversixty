@@ -1,7 +1,7 @@
 {
  "build": "1.60.1.71346",
  "search_totals": {
-  "AreaTable": 72,
+  "AreaTable": 78,
   "ArmorLocation": 0,
   "ChrClasses": 0,
   "ChrRaces": 19,
@@ -38,11 +38,11 @@
   "SpellCooldowns": 103,
   "SpellDescriptionVariables": 3,
   "SpellDuration": 4,
-  "SpellEffect": 1764,
+  "SpellEffect": 1765,
   "SpellEquippedItems": 126,
   "SpellItemEnchantment": 10,
   "SpellLevels": 119,
-  "SpellMisc": 2296,
+  "SpellMisc": 2297,
   "SpellName": 1982,
   "SpellPower": 124,
   "SpellRadius": 1,
@@ -354,9 +354,9 @@
   },
   "SpellMisc": {
    "added": 88,
-   "changed": 34,
+   "changed": 35,
    "removed": 0,
-   "sha256": "683940e6da19fd39a9524851edc750cd46ef367a74ec0a7f34a9c0939d33d453",
+   "sha256": "40227d1f601da7b1ec1c9fc70b2d636f96d7c3809c5441d703471e271e031186",
    "withheld": 12
   },
   "SpellName": {

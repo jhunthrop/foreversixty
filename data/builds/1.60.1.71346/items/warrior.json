@@ -293446,7 +293446,7 @@
     {
       "id": 278454,
       "name": "Astralthorn Dagger",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_knife_1h_raidhyjalc60_d_01",
       "slot": "main_hand",
       "quality": 4,
       "required_level": 60,
@@ -293455,7 +293455,9 @@
       "armor": 0,
       "stats": {
         "spell_penetration": 5,
-        "stamina": 6
+        "stamina": 6,
+        "spell_power": 94,
+        "healing": 94
       },
       "damage_min": 37,
       "damage_max": 70,
@@ -293468,7 +293470,7 @@
       "unique": false,
       "client_unconfirmed": false,
       "percent_stats": {},
-      "icon_source": "client",
+      "icon_source": "wowhead",
       "weapon_type": "dagger",
       "superseded_by": null,
       "bonding": "pickup",
@@ -302916,6 +302918,44 @@
       "class_id": 4,
       "subclass_id": 2,
       "inventory_type": 7
+    },
+    {
+      "id": 278459,
+      "name": "Direclaw Greaves",
+      "icon": "inv_boots_plate_06",
+      "slot": "feet",
+      "quality": 4,
+      "required_level": 60,
+      "required_level_source": "client",
+      "item_level": 65,
+      "armor": 507,
+      "stats": {
+        "strength": 24,
+        "intellect": 8,
+        "crit": 14,
+        "holy_power": 20
+      },
+      "damage_min": 0,
+      "damage_max": 0,
+      "speed": 0.0,
+      "dps": 0.0,
+      "two_hand": false,
+      "effect_text": "",
+      "stats_source": null,
+      "set_id": null,
+      "unique": false,
+      "client_unconfirmed": false,
+      "percent_stats": {},
+      "icon_source": "client",
+      "weapon_type": null,
+      "superseded_by": null,
+      "bonding": "pickup",
+      "armor_type": "plate",
+      "reputation": null,
+      "limit_category": null,
+      "class_id": 4,
+      "subclass_id": 4,
+      "inventory_type": 8
     },
     {
       "id": 15258,

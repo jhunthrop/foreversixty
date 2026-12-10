@@ -1,7 +1,7 @@
 {
   "build": "1.60.1.71346",
   "seeded_from": "1.60.1.71346",
-  "live": 12274,
+  "live": 12276,
   "carried": [
     4116,
     23173,
@@ -11195,10 +11195,12 @@
   "278451": {"class": 4, "icon": "inv_helmet_19", "id": 278451, "inventoryType": 1, "itemLevel": 65, "name": "Crown of Vigilance", "quality": 4, "requiredLevel": 60, "stats": {"armor": 599, "int": 27, "reqlevel": 60, "spi": 17, "splheal": 23, "splpwr": 12, "sta": 19}, "subclass": 4, "versionNum": 16001},
   "278452": {"class": 4, "icon": "inv_chest_plate12", "id": 278452, "inventoryType": 5, "itemLevel": 65, "name": "Warplate of Burden", "quality": 4, "requiredLevel": 60, "stats": {"agi": 20, "armor": 738, "critstrkpct": 1, "reqlevel": 60, "spi": 15, "str": 30}, "subclass": 4, "versionNum": 16001},
   "278453": {"class": 4, "icon": "inv_jewelry_necklace_04", "id": 278453, "inventoryType": 2, "itemLevel": 65, "name": "Whisperchain Amulet", "quality": 4, "requiredLevel": 60, "stats": {"critstrkpct": 1, "reqlevel": 60, "shares": 13, "splheal": 13, "splpwr": 7, "sta": 10}, "subclass": -3, "versionNum": 16001},
+  "278454": {"class": 2, "icon": "inv_knife_1h_raidhyjalc60_d_01", "id": 278454, "inventoryType": 21, "itemLevel": 65, "name": "Astralthorn Dagger", "quality": 4, "requiredLevel": 60, "stats": {"damageMaxAll": 70, "damageMinAll": 37, "dmgmax1": 70, "dmgmin1": 37, "dmgrange": 0.6, "dmgtype1": 0, "dps": 31.47, "mledmgmax": 70, "mledmgmin": 37, "mledps": 31.47, "mlespeed": 1.7, "reqlevel": 60, "speed": 1.7, "spldmg": 94, "splheal": 94, "splpen": 5, "sta": 6}, "subclass": 15, "versionNum": 16001},
   "278455": {"class": 4, "icon": "inv_boots_cloth_05", "id": 278455, "inventoryType": 8, "itemLevel": 65, "name": "Footwraps of Serenity", "quality": 4, "requiredLevel": 60, "stats": {"armor": 69, "critstrkpct": 1, "reqlevel": 60, "spi": 17, "splheal": 13, "splpwr": 7, "sta": 21}, "subclass": 1, "versionNum": 16001},
   "278456": {"class": 4, "icon": "inv_boots_cloth_04", "id": 278456, "inventoryType": 8, "itemLevel": 65, "name": "Rootbinder's Boots", "quality": 4, "requiredLevel": 60, "stats": {"armor": 136, "cooldown": 360000, "int": 10, "reqlevel": 60, "spi": 10, "sta": 20}, "subclass": 2, "versionNum": 16001},
   "278457": {"class": 4, "icon": "inv_helmet_55", "id": 278457, "inventoryType": 1, "itemLevel": 65, "name": "Starsong Circlet", "quality": 4, "requiredLevel": 60, "stats": {"armor": 160, "int": 16, "reqlevel": 60, "splpen": 5, "splpwr": 28, "sta": 25}, "subclass": 2, "versionNum": 16001},
   "278458": {"class": 4, "icon": "inv_bracer_16", "id": 278458, "inventoryType": 9, "itemLevel": 65, "name": "Bracers of Natural Order", "quality": 4, "requiredLevel": 60, "stats": {"agi": 8, "armor": 182, "int": 11, "reqlevel": 60, "sta": 12, "str": 15}, "subclass": 3, "versionNum": 16001},
+  "278459": {"class": 4, "icon": "inv_boots_plate_06", "id": 278459, "inventoryType": 8, "itemLevel": 65, "name": "Direclaw Greaves", "quality": 4, "requiredLevel": 60, "stats": {"armor": 507, "critstrkpct": 1, "holsplpwr": 20, "int": 8, "reqlevel": 60, "str": 24}, "subclass": 4, "versionNum": 16001},
   "278460": {"class": 4, "icon": "inv_relics_idolofrejuvenation", "id": 278460, "inventoryType": 28, "itemLevel": 65, "name": "Idol of the Wild Court", "quality": 4, "requiredLevel": 60, "stats": {"reqlevel": 60}, "subclass": 8, "versionNum": 16001},
   "278461": {"class": 2, "icon": "inv_weapon_shortblade_39", "id": 278461, "inventoryType": 13, "itemLevel": 65, "name": "Secare'alas, Edge of Shattering Skies", "quality": 4, "requiredLevel": 60, "stats": {"damageMaxAll": 98, "damageMinAll": 53, "dmgmax1": 98, "dmgmin1": 53, "dmgrange": 0.6, "dmgtype1": 0, "dps": 47.19, "hitpct": 1, "mledmgmax": 98, "mledmgmin": 53, "mledps": 47.19, "mlespeed": 1.6, "reqlevel": 60, "speed": 1.6, "sta": 8}, "subclass": 15, "versionNum": 16001},
   "278463": {"class": 4, "icon": "inv_boots_cloth_10", "id": 278463, "inventoryType": 8, "itemLevel": 65, "name": "Shriekstep Slippers", "quality": 4, "requiredLevel": 60, "stats": {"armor": 69, "hitpct": 1.2, "reqlevel": 60, "shasplpwr": 34, "spi": 18}, "subclass": 1, "versionNum": 16001},

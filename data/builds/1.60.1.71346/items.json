@@ -447334,6 +447334,22 @@
     "superseded_by": null
   },
   {
+    "id": 278459,
+    "name": "Direclaw Greaves",
+    "quality": 4,
+    "item_level": 65,
+    "required_level": 60,
+    "class_id": 4,
+    "subclass_id": 4,
+    "inventory_type": 8,
+    "suffixes": [],
+    "faction_restriction": "",
+    "required_level_source": null,
+    "stats_source": null,
+    "client_unconfirmed": false,
+    "superseded_by": null
+  },
+  {
     "id": 278460,
     "name": "Idol of the Wild Court",
     "quality": 4,

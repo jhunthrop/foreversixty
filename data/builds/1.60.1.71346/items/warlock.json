@@ -129339,7 +129339,7 @@
     {
       "id": 278454,
       "name": "Astralthorn Dagger",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_knife_1h_raidhyjalc60_d_01",
       "slot": "main_hand",
       "quality": 4,
       "required_level": 60,
@@ -129348,7 +129348,9 @@
       "armor": 0,
       "stats": {
         "spell_penetration": 5,
-        "stamina": 6
+        "stamina": 6,
+        "spell_power": 94,
+        "healing": 94
       },
       "damage_min": 37,
       "damage_max": 70,
@@ -129361,7 +129363,7 @@
       "unique": false,
       "client_unconfirmed": false,
       "percent_stats": {},
-      "icon_source": "client",
+      "icon_source": "wowhead",
       "weapon_type": "dagger",
       "superseded_by": null,
       "bonding": "pickup",
