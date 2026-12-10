@@ -171975,7 +171975,7 @@
   "dps_per_point": {
     "druid-balance": {
       "reference": "spell_power",
-      "dps": 0.7049,
+      "dps": 0.7137,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -171991,12 +171991,12 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.5237,
+          "dps": 0.5246,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.5793,
+          "dps": 0.5703,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172008,9 +172008,9 @@
     },
     "druid-feral": {
       "reference": "attack_power",
-      "dps": 0.3073,
+      "dps": 0.3077,
       "healing": false,
-      "weapon_dps": 2.6214,
+      "weapon_dps": 2.6247,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -172029,19 +172029,19 @@
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1484,
-          "weapon_dps": 1.0489
+          "dps": 0.148,
+          "weapon_dps": 1.0474
         },
         "60": {
           "reference": "attack_power",
           "dps": 0.1827,
-          "weapon_dps": 1.2348
+          "weapon_dps": 1.2346
         }
       }
     },
     "druid-restoration": {
       "reference": "healing_power",
-      "dps": 0.3961,
+      "dps": 0.375,
       "healing": true,
       "weapon_dps": 0.0,
       "bands": {
@@ -172057,7 +172057,7 @@
         },
         "40": {
           "reference": "healing_power",
-          "dps": 0.0988,
+          "dps": 0.1078,
           "weapon_dps": 0.0
         },
         "50": {
@@ -172067,7 +172067,7 @@
         },
         "60": {
           "reference": "healing_power",
-          "dps": 0.1645,
+          "dps": 0.1678,
           "weapon_dps": 0.0
         }
       }
@@ -172085,13 +172085,13 @@
         },
         "30": {
           "reference": "ranged_attack_power",
-          "dps": 0.1064,
-          "weapon_dps": 0.9716
+          "dps": 0.1065,
+          "weapon_dps": 0.9726
         },
         "40": {
           "reference": "ranged_attack_power",
-          "dps": 0.1163,
-          "weapon_dps": 1.0627
+          "dps": 0.1162,
+          "weapon_dps": 1.0742
         },
         "50": {
           "reference": "ranged_attack_power",
@@ -172118,13 +172118,13 @@
         },
         "30": {
           "reference": "ranged_attack_power",
-          "dps": 0.1049,
-          "weapon_dps": 0.9557
+          "dps": 0.1045,
+          "weapon_dps": 0.9569
         },
         "40": {
           "reference": "ranged_attack_power",
           "dps": 0.1222,
-          "weapon_dps": 1.132
+          "weapon_dps": 1.1333
         },
         "50": {
           "reference": "ranged_attack_power",
@@ -172147,7 +172147,35 @@
         "20": {
           "reference": "attack_power",
           "dps": 0.0478,
-          "weapon_dps": 0.448
+          "weapon_dps": 0.448,
+          "hands": {
+            "two_hand": 0.5551,
+            "main_hand": 0.448,
+            "off_hand": 0.2218,
+            "gap": -3.787,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 18.96,
+                "stats": {
+                  "agility": 9.0,
+                  "intellect": 5.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 16.18,
+                "stats": {
+                  "agility": 2.0,
+                  "strength": 5.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 15.54,
+                "stats": {
+                  "attack_power": 12.0
+                }
+              }
+            }
+          }
         },
         "30": {
           "reference": "attack_power",
@@ -172156,18 +172184,69 @@
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.082,
-          "weapon_dps": 0.8005
+          "dps": 0.0731,
+          "weapon_dps": 1.0591
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1035,
-          "weapon_dps": 1.0796
+          "dps": 0.1041,
+          "weapon_dps": 1.0836,
+          "hands": {
+            "two_hand": 1.1,
+            "main_hand": 1.0836,
+            "off_hand": 0.423,
+            "gap": -36.988,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 41.83,
+                "stats": {
+                  "agility": 23.0,
+                  "strength": 10.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 37.04,
+                "stats": {
+                  "attack_power": 20.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 36.43,
+                "stats": {
+                  "crit": 14.0
+                }
+              }
+            }
+          }
         },
         "60": {
           "reference": "attack_power",
           "dps": 0.1393,
-          "weapon_dps": 1.4976
+          "weapon_dps": 1.4976,
+          "hands": {
+            "two_hand": 1.4357,
+            "main_hand": 1.4976,
+            "off_hand": 0.5602,
+            "gap": -66.115,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 53.91,
+                "stats": {
+                  "agility": 16.0,
+                  "attack_power": 54.0,
+                  "hit": 10.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 47.24,
+                "stats": {}
+              },
+              "off_hand": {
+                "weapon_dps": 45.59,
+                "stats": {}
+              }
+            }
+          }
         }
       }
     },
@@ -172189,17 +172268,17 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.3342,
+          "dps": 0.3429,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.3633,
+          "dps": 0.3643,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.3917,
+          "dps": 0.3813,
           "weapon_dps": 0.0
         }
       }
@@ -172222,7 +172301,7 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.3981,
+          "dps": 0.4039,
           "weapon_dps": 0.0
         },
         "50": {
@@ -172232,7 +172311,7 @@
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.4067,
+          "dps": 0.4373,
           "weapon_dps": 0.0
         }
       }
@@ -172255,7 +172334,7 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.3487,
+          "dps": 0.3382,
           "weapon_dps": 0.0
         },
         "50": {
@@ -172288,12 +172367,12 @@
         },
         "40": {
           "reference": "healing_power",
-          "dps": 0.1596,
+          "dps": 0.165,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "healing_power",
-          "dps": 0.172,
+          "dps": 0.1617,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172354,12 +172433,12 @@
         },
         "40": {
           "reference": "healing_power",
-          "dps": 0.1281,
+          "dps": 0.125,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "healing_power",
-          "dps": 0.1636,
+          "dps": 0.141,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172387,12 +172466,12 @@
         },
         "40": {
           "reference": "healing_power",
-          "dps": 0.1934,
+          "dps": 0.1756,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "healing_power",
-          "dps": 0.322,
+          "dps": 0.2898,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172420,17 +172499,17 @@
         },
         "40": {
           "reference": "spell_power",
-          "dps": 0.2355,
+          "dps": 0.2316,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.2602,
+          "dps": 0.2599,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.3769,
+          "dps": 0.3771,
           "weapon_dps": 0.0
         }
       }
@@ -172453,26 +172532,26 @@
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.107,
-          "weapon_dps": 0.7165
+          "dps": 0.1073,
+          "weapon_dps": 0.7186
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.122,
-          "weapon_dps": 0.8186
+          "dps": 0.1238,
+          "weapon_dps": 0.8308
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1374,
-          "weapon_dps": 0.924
+          "dps": 0.1403,
+          "weapon_dps": 0.9396
         }
       }
     },
     "rogue-combat": {
       "reference": "attack_power",
-      "dps": 0.3052,
+      "dps": 0.3021,
       "healing": false,
-      "weapon_dps": 2.7918,
+      "weapon_dps": 2.7619,
       "bands": {
         "20": {
           "reference": "attack_power",
@@ -172486,18 +172565,18 @@
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.1114,
-          "weapon_dps": 0.9358
+          "dps": 0.1136,
+          "weapon_dps": 0.9478
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1241,
-          "weapon_dps": 1.0288
+          "dps": 0.1246,
+          "weapon_dps": 1.0322
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1475,
-          "weapon_dps": 1.1776
+          "dps": 0.1466,
+          "weapon_dps": 1.167
         }
       }
     },
@@ -172519,24 +172598,24 @@
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.1343,
-          "weapon_dps": 0.9367
+          "dps": 0.135,
+          "weapon_dps": 0.9414
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1587,
-          "weapon_dps": 1.0623
+          "dps": 0.1593,
+          "weapon_dps": 1.0639
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1986,
-          "weapon_dps": 1.3516
+          "dps": 0.1929,
+          "weapon_dps": 1.3073
         }
       }
     },
     "shaman-elemental": {
       "reference": "spell_power",
-      "dps": 0.6067,
+      "dps": 0.5964,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -172557,7 +172636,7 @@
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.3035,
+          "dps": 0.3017,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172585,8 +172664,8 @@
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.0844,
-          "weapon_dps": 1.2033
+          "dps": 0.0852,
+          "weapon_dps": 1.2145
         },
         "50": {
           "reference": "attack_power",
@@ -172618,12 +172697,12 @@
         },
         "40": {
           "reference": "healing_power",
-          "dps": 0.257,
+          "dps": 0.2814,
           "weapon_dps": 0.0
         },
         "50": {
           "reference": "healing_power",
-          "dps": 0.25,
+          "dps": 0.257,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172656,19 +172735,19 @@
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.4619,
+          "dps": 0.4573,
           "weapon_dps": 0.0
         },
         "60": {
           "reference": "spell_power",
-          "dps": 0.4921,
+          "dps": 0.494,
           "weapon_dps": 0.0
         }
       }
     },
     "warlock-demonology": {
       "reference": "spell_power",
-      "dps": 0.6441,
+      "dps": 0.639,
       "healing": false,
       "weapon_dps": 0.0,
       "bands": {
@@ -172689,7 +172768,7 @@
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.3665,
+          "dps": 0.3653,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172722,7 +172801,7 @@
         },
         "50": {
           "reference": "spell_power",
-          "dps": 0.5037,
+          "dps": 0.5021,
           "weapon_dps": 0.0
         },
         "60": {
@@ -172741,27 +172820,165 @@
         "20": {
           "reference": "attack_power",
           "dps": 0.047,
-          "weapon_dps": 0.6169
+          "weapon_dps": 0.6169,
+          "hands": {
+            "two_hand": 0.6169,
+            "main_hand": 0.5339,
+            "off_hand": 0.1823,
+            "gap": -3.566,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 19.71,
+                "stats": {
+                  "agility": 4.0,
+                  "strength": 11.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 16.18,
+                "stats": {
+                  "agility": 2.0,
+                  "strength": 5.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 16.2,
+                "stats": {
+                  "stamina": 4.0,
+                  "strength": 3.0
+                }
+              }
+            }
+          }
         },
         "30": {
           "reference": "attack_power",
           "dps": 0.0844,
-          "weapon_dps": 1.0504
+          "weapon_dps": 1.0504,
+          "hands": {
+            "two_hand": 1.0504,
+            "main_hand": 0.8824,
+            "off_hand": 0.2063,
+            "gap": 15.2562,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 29.0,
+                "stats": {
+                  "agility": 5.0,
+                  "strength": 16.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 22.92,
+                "stats": {
+                  "spirit": 5.0,
+                  "strength": 5.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 21.88,
+                "stats": {
+                  "attack_power": 12.0
+                }
+              }
+            }
+          }
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.1017,
-          "weapon_dps": 1.7016
+          "dps": 0.1035,
+          "weapon_dps": 1.7388,
+          "hands": {
+            "two_hand": 1.7388,
+            "main_hand": 0.9691,
+            "off_hand": 0.231,
+            "gap": 55.342,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 40.42,
+                "stats": {
+                  "strength": 15.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 33.89,
+                "stats": {}
+              },
+              "off_hand": {
+                "weapon_dps": 30.0,
+                "stats": {
+                  "attack_power": 22.0
+                }
+              }
+            }
+          }
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1122,
-          "weapon_dps": 1.9414
+          "dps": 0.1109,
+          "weapon_dps": 1.9003,
+          "hands": {
+            "two_hand": 1.9003,
+            "main_hand": 1.0989,
+            "off_hand": 0.272,
+            "gap": 50.2024,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 47.36,
+                "stats": {
+                  "healing": 23.0,
+                  "spell_power": 23.0,
+                  "strength": 21.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 38.89,
+                "stats": {
+                  "agility": 5.0,
+                  "hit": 10.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 35.79,
+                "stats": {
+                  "attack_power": 14.0,
+                  "strength": 10.0
+                }
+              }
+            }
+          }
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1291,
-          "weapon_dps": 2.3425
+          "dps": 0.127,
+          "weapon_dps": 2.3111,
+          "hands": {
+            "two_hand": 2.3111,
+            "main_hand": 1.7625,
+            "off_hand": 0.3484,
+            "gap": 39.3873,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 56.53,
+                "stats": {
+                  "crit": 28.0,
+                  "stamina": 17.0,
+                  "strength": 18.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 45.71,
+                "stats": {
+                  "crit": 14.0,
+                  "hit": 10.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 45.59,
+                "stats": {}
+              }
+            }
+          }
         }
       }
     },
@@ -172774,27 +172991,165 @@
         "20": {
           "reference": "attack_power",
           "dps": 0.0551,
-          "weapon_dps": 0.5111
+          "weapon_dps": 0.5111,
+          "hands": {
+            "two_hand": 0.5809,
+            "main_hand": 0.5111,
+            "off_hand": 0.232,
+            "gap": -8.5598,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 19.71,
+                "stats": {
+                  "agility": 4.0,
+                  "strength": 11.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 16.18,
+                "stats": {
+                  "agility": 2.0,
+                  "strength": 5.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 16.2,
+                "stats": {
+                  "stamina": 4.0,
+                  "strength": 3.0
+                }
+              }
+            }
+          }
         },
         "30": {
           "reference": "attack_power",
           "dps": 0.0666,
-          "weapon_dps": 0.6301
+          "weapon_dps": 0.6301,
+          "hands": {
+            "two_hand": 0.6954,
+            "main_hand": 0.6301,
+            "off_hand": 0.3022,
+            "gap": -9.5977,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 29.0,
+                "stats": {
+                  "agility": 5.0,
+                  "strength": 16.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 22.92,
+                "stats": {
+                  "spirit": 5.0,
+                  "strength": 5.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 21.88,
+                "stats": {
+                  "attack_power": 12.0
+                }
+              }
+            }
+          }
         },
         "40": {
           "reference": "attack_power",
-          "dps": 0.1137,
-          "weapon_dps": 0.6654
+          "dps": 0.1165,
+          "weapon_dps": 0.6816,
+          "hands": {
+            "two_hand": 0.9157,
+            "main_hand": 0.6816,
+            "off_hand": 0.4819,
+            "gap": -23.9854,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 40.42,
+                "stats": {
+                  "strength": 15.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 33.89,
+                "stats": {}
+              },
+              "off_hand": {
+                "weapon_dps": 30.0,
+                "stats": {
+                  "attack_power": 22.0
+                }
+              }
+            }
+          }
         },
         "50": {
           "reference": "attack_power",
-          "dps": 0.1271,
-          "weapon_dps": 1.0115
+          "dps": 0.1289,
+          "weapon_dps": 1.0221,
+          "hands": {
+            "two_hand": 1.348,
+            "main_hand": 1.0221,
+            "off_hand": 0.6196,
+            "gap": -48.8247,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 47.36,
+                "stats": {
+                  "healing": 23.0,
+                  "spell_power": 23.0,
+                  "strength": 21.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 38.89,
+                "stats": {
+                  "agility": 5.0,
+                  "hit": 10.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 35.79,
+                "stats": {
+                  "attack_power": 14.0,
+                  "strength": 10.0
+                }
+              }
+            }
+          }
         },
         "60": {
           "reference": "attack_power",
-          "dps": 0.1471,
-          "weapon_dps": 1.4135
+          "dps": 0.146,
+          "weapon_dps": 1.3931,
+          "hands": {
+            "two_hand": 1.5472,
+            "main_hand": 1.3931,
+            "off_hand": 0.7034,
+            "gap": -73.2455,
+            "refs": {
+              "two_hand": {
+                "weapon_dps": 56.53,
+                "stats": {
+                  "crit": 28.0,
+                  "stamina": 17.0,
+                  "strength": 18.0
+                }
+              },
+              "main_hand": {
+                "weapon_dps": 45.71,
+                "stats": {
+                  "crit": 14.0,
+                  "hit": 10.0
+                }
+              },
+              "off_hand": {
+                "weapon_dps": 45.59,
+                "stats": {}
+              }
+            }
+          }
         }
       }
     }
