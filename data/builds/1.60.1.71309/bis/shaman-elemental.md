@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (dwarf, 5300300000000000-000000000000000000-0000000000000000)
 
-Set DPS (verified): 31.5. Weights run: 6.3s. Verify run: 10.7s. 285 eligible items had no known source.
+Set DPS (verified): 31.5. Weights run: 4.8s. Verify run: 8.4s. 285 eligible items had no known source.
 
 Race sweep: dwarf 31.5 ± 0.0 (dps); the guide race dwarf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 285, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (dwarf, 5500331210001000-000000000000000000-0000000000000000)
 
-Set DPS (verified): 62.2. Weights run: 5.8s. Verify run: 10.4s. 475 eligible items had no known source.
+Set DPS (verified): 62.2. Weights run: 4.3s. Verify run: 8.2s. 475 eligible items had no known source.
 
 Race sweep: dwarf 62.2 ± 0.1 (dps); the guide race dwarf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 475, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (dwarf, 5500331220001351-000000000000000000-0000000000000000)
 
-Set DPS (verified): 108.8. Weights run: 7.4s. Verify run: 16.9s. 805 eligible items had no known source.
+Set DPS (verified): 108.8. Weights run: 5.9s. Verify run: 13.2s. 805 eligible items had no known source.
 
 Race sweep: dwarf 108.8 ± 0.2 (dps); the guide race dwarf is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 805, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (dwarf, 5500331220001351-030000000000000000-0520000000000000)
 
-Set DPS (verified): 186.6. Weights run: 6.9s. Verify run: 18.9s. 1057 eligible items had no known source.
+Set DPS (verified): 186.6. Weights run: 5.3s. Verify run: 15.6s. 1057 eligible items had no known source.
 
 Race sweep: dwarf 186.6 ± 0.3 (dps); the guide race dwarf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1057, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (dwarf, 5500331220001351-055000010000000000-0520020000000000)
 
-Set DPS (verified): 312.5. Weights run: 7.0s. Verify run: 59.8s. 2373 eligible items had no known source.
+Set DPS (verified): 312.5. Weights run: 5.7s. Verify run: 47.8s. 2373 eligible items had no known source.
 
 Race sweep: dwarf 312.5 ± 0.6 (dps); the guide race dwarf is best.
 
@@ -168,7 +168,7 @@ No-known-source sample (15 of 2373, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (dwarf, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 783.5. Weights run: 5.2s. Verify run: 53.0s. 2373 eligible items had no known source.
+Set DPS (verified): 783.5. Weights run: 3.9s. Verify run: 43.6s. 2373 eligible items had no known source.
 
 Race sweep: dwarf 783.5 ± 0.6 (dps); the guide race dwarf is best.
 
@@ -202,7 +202,7 @@ No-known-source sample (15 of 2373, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 20 (orc, 5300300000000000-000000000000000000-0000000000000000)
 
-Set DPS (verified): 30.9. Weights run: 6.3s. Verify run: 12.1s. 274 eligible items had no known source.
+Set DPS (verified): 30.9. Weights run: 4.8s. Verify run: 9.3s. 274 eligible items had no known source.
 
 Race sweep: orc 30.9 ± 0.0, troll 30.4 ± 0.0, tauren 29.9 ± 0.0, windshaper-skyborne 28.7 ± 0.0 (dps); the guide race orc is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 274, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (orc, 5500331210001000-000000000000000000-0000000000000000)
 
-Set DPS (verified): 62.1. Weights run: 5.8s. Verify run: 12.7s. 469 eligible items had no known source.
+Set DPS (verified): 62.1. Weights run: 4.3s. Verify run: 9.7s. 469 eligible items had no known source.
 
 Race sweep: orc 62.1 ± 0.1, troll 61.3 ± 0.1, tauren 61.2 ± 0.1, windshaper-skyborne 59.7 ± 0.1 (dps); the guide race orc is best.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 469, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (orc, 5500331220001351-000000000000000000-0000000000000000)
 
-Set DPS (verified): 107.8. Weights run: 7.4s. Verify run: 18.6s. 788 eligible items had no known source.
+Set DPS (verified): 107.8. Weights run: 5.9s. Verify run: 14.2s. 788 eligible items had no known source.
 
 Race sweep: orc 107.8 ± 0.2, troll 107.2 ± 0.2, tauren 106.5 ± 0.2, windshaper-skyborne 103.5 ± 0.2 (dps); the guide race orc is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 788, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (orc, 5500331220001351-030000000000000000-0520000000000000)
 
-Set DPS (verified): 186.6. Weights run: 6.9s. Verify run: 20.4s. 1025 eligible items had no known source.
+Set DPS (verified): 186.6. Weights run: 5.3s. Verify run: 16.7s. 1025 eligible items had no known source.
 
 Race sweep: orc 186.6 ± 0.3, tauren 184.1 ± 0.3, troll 184.0 ± 0.3, windshaper-skyborne 183.9 ± 0.3 (dps); the guide race orc is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 1025, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (orc, 5500331220001351-055000010000000000-0520020000000000)
 
-Set DPS (verified): 315.6. Weights run: 7.0s. Verify run: 64.6s. 2324 eligible items had no known source.
+Set DPS (verified): 315.6. Weights run: 5.7s. Verify run: 51.7s. 2324 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 316.4 ± 0.6, orc 315.6 ± 0.5, tauren 312.5 ± 0.5, troll 312.4 ± 0.5 (dps); windshaper-skyborne beats the guide race orc by 0.8 (0.26%) ± 0.8, beyond error.
 
@@ -362,7 +362,7 @@ No-known-source sample (15 of 2324, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (orc, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 785.9. Weights run: 5.2s. Verify run: 56.6s. 2324 eligible items had no known source.
+Set DPS (verified): 785.9. Weights run: 3.9s. Verify run: 46.8s. 2324 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 787.6 ± 0.6, orc 785.9 ± 0.6, troll 782.1 ± 0.6, tauren 777.3 ± 0.6 (dps); windshaper-skyborne beats the guide race orc by 1.6 (0.21%) ± 0.9, beyond error.
 
