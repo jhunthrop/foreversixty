@@ -352,7 +352,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 			i.fail(w, r, "fight", err, "could not store that fight just now")
 			return
 		}
-		if err := i.Store.Flag(r.Context(), rep.ID, "metrics_mismatch"); err != nil {
+		if err := i.Store.Flag(r.Context(), rep.ID, FlagMetricsMismatch); err != nil {
 			i.fail(w, r, "fight", err, "could not store that fight just now")
 			return
 		}
@@ -391,6 +391,10 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if _, err := i.Store.UpsertFight(r.Context(), record); err != nil {
+		i.fail(w, r, "fight", err, "could not store that fight just now")
+		return
+	}
+	if err := i.Store.ClearMismatchFlag(r.Context(), rep.ID); err != nil {
 		i.fail(w, r, "fight", err, "could not store that fight just now")
 		return
 	}

@@ -257,6 +257,23 @@ func (s *Store) Flag(ctx context.Context, id, reason string) error {
 	return nil
 }
 
+// FlagMetricsMismatch is the flag a fight that does not verify puts on its report.
+const FlagMetricsMismatch = "metrics_mismatch"
+
+// ClearMismatchFlag lifts FlagMetricsMismatch once no fight of the report is unverified:
+// the flag says a fight does not verify, and a corrected send that verifies leaves it
+// saying nothing true. Any other flag stays.
+func (s *Store) ClearMismatchFlag(ctx context.Context, id string) error {
+	if _, err := s.Pool.Exec(ctx,
+		`update reports set flagged = null
+		 where id = $1 and flagged = $2
+		   and not exists (select 1 from fights f where f.report_id = $1 and not f.verified)`,
+		id, FlagMetricsMismatch); err != nil {
+		return fmt.Errorf("reports: clear mismatch flag %s: %w", id, err)
+	}
+	return nil
+}
+
 // UpsertFight writes one fight. It reports created false when the row
 // was already there, which is how a re-sent bundle is recognised.
 func (s *Store) UpsertFight(ctx context.Context, f FightRecord) (bool, error) {

@@ -227,6 +227,9 @@ func (d Deps) writeFight(ctx context.Context, rep reports.Report, pub store.Publ
 	if _, err := d.Reports.UpsertFight(ctx, rec); err != nil {
 		return err
 	}
+	if err := d.Reports.ClearMismatchFlag(ctx, rep.ID); err != nil {
+		return err
+	}
 	if d.Rank != nil && c.Fight.EncounterID != 0 && reports.Ranked(rep.Visibility) {
 		region, ruleset := reports.ReportRealm(rep)
 		if err := d.Rank.WriteFight(ctx, reports.RankedFight{
