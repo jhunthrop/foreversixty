@@ -153,16 +153,11 @@ Two more things change:
    - Pre-raid moves to `/bis/:c/:s/pre-raid`.
    - `/bis/:c/:s/60/pre-raid` and every `/bis/:c/:s/:band` redirect (301) to the matching new URL.
    - Canonicals and the sitemap follow.
-5. **Clients already installed.**
-   - For one release cycle, the inbox keeps answering `builds: []`, and `/app/bis/{spec}/{band}` answers any band with the level 60 data.
-   - The server switches `guides`, `planner` and `talents` turn off. `guide_tiers` stays on, so old apps keep Tiers and What changed.
-   - The minimum app versions are raised once the new apps are live in both stores.
-   - Removed web endpoints answer 410 Gone.
+5. **Clients already installed.** Owner 2026-12-10: there are no users yet, so this is a hard cut with no compatibility layer.
+   - Removed endpoints, payload keys and app switches are deleted outright.
+   - Apps, companion and addon ship their new versions at cutover.
 6. **Below level 60.** The Forever Score and gear upgrades (home, the character page and Discord) apply to level 60 characters only. Below 60, the character page shows gear and the spec's raid BiS, with no score and no upgrade list.
-7. **Saved builds.**
-   - Before the migration drops `builds` and `addon_inbox`, the API exports both tables to the existing Cloud SQL backup bucket as a dated dump, then drops them.
-   - Players are not notified, because the feature is gone everywhere at once.
-   - `bnetimport/keymove.go` stops touching `addon_inbox`.
+7. **Saved builds.** Owner 2026-12-10: no users yet, so the migration drops `builds` and `addon_inbox` outright, with no export and no notice. `bnetimport/keymove.go` stops touching `addon_inbox`.
 8. **Sim inputs.** The "From a build" source, `/sim?code=` and "Open in planner" go. The sim runs on the player's character (talents read from their export) or on the spec's default raid build. FS1 parsing stays, because exports use it.
 9. **Sim guards.**
    - The rotation ladder keeps a level 60 slice as the APL regression guard. Levels 10 to 59 and their goldens go.
