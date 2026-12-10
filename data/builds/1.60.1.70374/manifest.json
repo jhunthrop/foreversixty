@@ -3,7 +3,6 @@
   "product": "wow_classic_beta",
   "fetched_at": "2026-10-14T21:44:43.386626Z",
   "files": {
-    "addon-builds.json": "42abe0e3293e3e148301b47d4b22c6015b7114e9cd22ab8198f20e5be69688f0",
     "addon-data.json": "35b7fe1e3e993edba189e4c2ddb255986a572dd6231c76feadd6b1552cca327d",
     "bis/druid-balance.json": "b4b165bed698b046fe2079b324e9d3621aa75e013ee268d8759165141b0eb501",
     "bis/druid-balance.md": "225a59d3ba9217585a74c711549073425870e7dc02c237096c0dd82aa2f385b8",

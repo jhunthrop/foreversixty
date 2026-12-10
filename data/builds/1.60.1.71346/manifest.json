@@ -3,7 +3,6 @@
   "product": "wowf",
   "fetched_at": "2026-12-10T19:12:22.467276Z",
   "files": {
-    "addon-builds.json": "494b75f3eb5ac3df934959d9a2d9654d1526a2d0a0bf12fb54a4cc02b95e35bc",
     "addon-data.json": "1cf0fe5f1ab02a7a13b656cc5e6079a6827c696ce12bf465b7c58e105db43a4e",
     "bis/druid-balance.inputs": "caf1033f97f7cdce768e37a20ea123ae5e4f8a3d5b4f66cfa0de949464d0a5f8",
     "bis/druid-balance.json": "d750f9b10ef950f9df06f7dd04713ac345aa394c31de4d1c46972960aff12dd1",

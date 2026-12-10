@@ -9,8 +9,7 @@ import (
 )
 
 // repoRoot is the site repository root, from this package's own
-// directory (sim/internal/enginetalents) - the same depth
-// sim/cmd/talent-search's own data_test.go resolves from.
+// directory (sim/internal/enginetalents), three levels up.
 const repoRoot = "../../.."
 
 // engineFieldRank reads one named field off a filled engine talents

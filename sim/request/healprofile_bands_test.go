@@ -148,7 +148,7 @@ func TestHealProfileForLevelIsIdempotent(t *testing.T) {
 }
 
 // Attach and AttachWeights read the healer's own level from the request, so every tool
-// that runs a healer (/sim, the API, the ranker, spec-breakdown, heal-builds,
+// that runs a healer (/sim, the API, the ranker, spec-breakdown,
 // dps-per-point) fights its band's profile without being told.
 func TestHealProfileAttachUsesTheHealersBand(t *testing.T) {
 	profile := mustCuratedHealProfile(t)
