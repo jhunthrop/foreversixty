@@ -53,14 +53,14 @@ describe('ordinal', () => {
   });
 });
 
-describe("the race label (the race is the guide's, not simmed)", () => {
-  it("names the guide's recommended race of the faction, never the best one", () => {
-    expect(raceBasis('horde')).toBe("the guide's recommended Horde race");
+describe("the race label (the race is the raid build's, not simmed)", () => {
+  it("names the raid build's recommended race of the faction, never the best one", () => {
+    expect(raceBasis('horde')).toBe("the raid build's recommended Horde race");
     for (const role of ['dps', 'tank', 'healer'] as const) {
       const text = readColumns({ ...CTX, role, healSeconds: 300, bossSwingSeconds: 2 })
         .map(flat)
         .join(' ');
-      expect(text).toContain("as the guide's recommended Horde race, named under it.");
+      expect(text).toContain("as the raid build's recommended Horde race, named under it.");
       expect(text).not.toMatch(/best (Horde|Alliance) race/);
     }
   });
