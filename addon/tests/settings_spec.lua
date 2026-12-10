@@ -5,7 +5,7 @@
 -- data lines and the title's warning line, Reset's feedback, the page's layout numbers (rows
 -- measured from their hints), the compartment's click, the settings registration and open,
 -- the talent-marks switch, and the hello and snapshot answers
--- that "Share my build with my guild" stops. No frames: the canvas itself is
+-- that "Share my spec and gear with my guild" stops. No frames: the canvas itself is
 -- settings_frame_spec's.
 local helper = require("spec_helper")
 
@@ -87,7 +87,7 @@ describe("SettingsPage, the switches", function()
 			{ "Show the Forever Sixty line", "Shift-drag moves it." },
 			{ "Hide the Forever Sixty line in combat", "When off, it fades to 25% and reads After combat." },
 			{ "Show the minimap button", "Adds a button on the minimap's edge that works like the line." },
-			{ "Share my build with my guild", "Guildmates see your level, spec, build and gear gap." },
+			{ "Share my spec and gear with my guild", "Guildmates see your level, spec and gear gap." },
 			{ "Show my Forever Score to others", "Applies after the companion's next upload." },
 			{ "Save my character for the companion app", "Written at logout for the companion app." },
 			{ "Ask the group about rare drops too", "As master looter, rares as well as epics." },
@@ -860,7 +860,7 @@ describe("TalentMarks, the Marks on the talent window switch", function()
 	end)
 end)
 
-describe("Comms, Share my build with my guild", function()
+describe("Comms, Share my spec and gear with my guild", function()
 	local Comms, Prefs, L
 
 	before_each(function()
@@ -883,7 +883,7 @@ describe("Comms, Share my build with my guild", function()
 
 	-- Fix round 2, item 8: the refusal names the way back.
 	it("words the refusal with the command that turns sharing on", function()
-		assert.are.equal("Not sent: \"Share my build with my guild\" is off. Type /fs options to turn it on.",
+		assert.are.equal("Not sent: \"Share my spec and gear with my guild\" is off. Type /fs options to turn it on.",
 			L.commsSharingOff)
 	end)
 

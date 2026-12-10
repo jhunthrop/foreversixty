@@ -70,11 +70,16 @@ describe("Me's Set up for an undecided warrior (spec 2026-11-13-addon-hub 4.1)",
 		assert.are.equal("builds", first.tab)
 	end)
 
-	it("ticks the step with the build's name once a build is followed", function()
-		require("Follow").chooseDefault(DATA, "warrior-arms", 13, "leveling")
+	it("ticks the step with the spec's name once the talents name one", function()
+		local Context = require("Context")
+		local current = Context.currentSpec
+		Context.currentSpec = function()
+			return "warrior-arms"
+		end
 		local first = Onboarding.steps(Onboarding.inputs(DATA)).rows[1]
+		Context.currentSpec = current
 		assert.is_true(first.done)
-		assert.are.equal("Arms leveling", first.sub)
+		assert.are.equal("Arms", first.sub)
 	end)
 
 	it("opens on Me with the question's step and the Builds link, which opens the Builds tab", function()

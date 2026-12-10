@@ -153,7 +153,7 @@ describe("Officer, the Officer tab's model", function()
 		assert.are.equal(18.6, byName.Dravik.gap)
 	end)
 
-	it("counts tonight's readiness over the members coming: addon, version, build, enchants, attunement, supplies",
+	it("counts tonight's readiness over the members coming: addon, version, enchants, attunement, supplies",
 		function()
 			local rows = Officer.rows(input())
 			local coming = {}
@@ -164,7 +164,6 @@ describe("Officer, the Officer tab's model", function()
 			end
 			local ready = Officer.readiness(coming, { zone = "Onyxia's Lair", data = { encounterNeeds = {
 				[10184] = { consumables = { "fire_protection" } } } }, version = "2.0.45",
-				pushes = { hunter = { name = "Beast Mastery raid build" }, warlock = { name = "Affliction raid" } },
 				roster = { jobs = { held = 1, total = 2 }, assignments = { { label = "Main tank", count = 1,
 					holders = { "Brannoc" } }, { label = "Off tank", count = 1, holders = {} } } } })
 			local byKey = {}
@@ -175,9 +174,7 @@ describe("Officer, the Officer tab's model", function()
 			assert.are.same({ 3, 5 }, { byKey.addon.count, byKey.addon.of })
 			assert.are.same({ "Brannoc", "Ysolde" }, shorts(byKey.addon.names))
 			assert.are.same({ "Dravik" }, shorts(byKey.version.names))
-			-- The hunter follows the pushed build; the warlock is off it.
-			assert.are.same({ 1, 2 }, { byKey.build.count, byKey.build.of })
-			assert.are.same({ "Dravik" }, shorts(byKey.build.names))
+			assert.is_nil(byKey.build)
 			assert.are.equal(1, byKey.enchants.count)
 			assert.are.same({ "Velisandre", "Dravik" }, shorts(byKey.attuned.names))
 			assert.are.equal("No fire prot.", byKey.supplyfire_protection.label)

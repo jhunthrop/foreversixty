@@ -294,8 +294,17 @@ describe("the biggest gap over the slot rows", function()
 	end)
 end)
 
+describe("Progress.weightsFor", function()
+	it("weightsFor takes a spec", function()
+		local data = { weights = { ["warrior-arms"] = { strength = 1 } } }
+		assert.are.same({ strength = 1 }, Progress.weightsFor(data, "warrior-arms"))
+		assert.is_nil(Progress.weightsFor(data, "warrior-fury"))
+		assert.is_nil(Progress.weightsFor(data, nil))
+		assert.is_nil(Progress.weightsFor(nil, "warrior-arms"))
+	end)
+end)
+
 describe("Progress.bagUpgrades", function()
-	local build = { classSlug = "warrior", gear = {} }
 	local equipped = {
 		head = { itemId = 10, link = "|Hitem:10|h[Worn Helm]|h", stats = { strength = 5 } },
 		finger1 = { itemId = 20, link = "|Hitem:20|h[Worn Ring]|h", stats = { strength = 1 } },
@@ -317,7 +326,7 @@ describe("Progress.bagUpgrades", function()
 		assert.are.same({
 			{ link = "|Hitem:22|h[Big Ring]|h", itemId = 22, slot = "finger1", delta = 6, unit = "score" },
 			{ link = "|Hitem:11|h[Better Helm]|h", itemId = 11, slot = "head", delta = 2, unit = "score" },
-		}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped))
+		}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped))
 	end)
 
 	-- Contract 10's rules engine: a warrior wears plate from 40 and never a libram.
@@ -328,19 +337,19 @@ describe("Progress.bagUpgrades", function()
 		libram.itemClass, libram.itemSubClass = 4, 7
 		local mail = bagItem(32, "Mail Chest", "INVTYPE_CHEST", 3)
 		mail.itemClass, mail.itemSubClass = 4, 3
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { plate, libram, mail }, equipped, nil, 20)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { plate, libram, mail }, equipped, nil, 20)
 		assert.are.equal(1, #found)
 		assert.are.equal(32, found[1].itemId)
-		local at40 = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { plate }, equipped, nil, 40)
+		local at40 = Progress.bagUpgrades(DATA, "warrior-arms", { plate }, equipped, nil, 40)
 		assert.are.equal(30, at40[1].itemId)
 	end)
 
 	it("scores by the weights it is handed, the sim's when a weights message is in use (L3.4 fix 6, 11)", function()
 		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
-		assert.are.equal(1, #Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped))
+		assert.are.equal(1, #Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped))
 		-- A sim that weighs only stamina: strength gains nothing, so nothing upgrades.
 		local current = { weights = { stamina = 1 }, tag = "sim" }
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped, nil, nil, current))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, nil, current))
 	end)
 
 	-- L3.4 fix 7, 2: the chip's own wiring (Chip.scoredUpgrades): Gear.currentWeights, the sim's
@@ -353,23 +362,23 @@ describe("Progress.bagUpgrades", function()
 		end
 
 		it("scores by the sim's weights while a weights message is in use", function()
-			local shipped = Chip.scoredUpgrades(DATA, "warrior-arms", nil, nil, KEY, build, ARMS_RANKS, helm(), equipped, 20)
+			local shipped = Chip.scoredUpgrades(DATA, "warrior-arms", nil, nil, KEY, helm(), equipped, 20)
 			assert.are.equal(1, #shipped)
 			local inbox = { messages = { { type = "weights", spec = "warrior-arms",
 				weights = { { stat = "stamina", weight = 1 } } } } }
-			assert.are.same({}, Chip.scoredUpgrades(DATA, "warrior-arms", nil, inbox, KEY, build, ARMS_RANKS, helm(),
+			assert.are.same({}, Chip.scoredUpgrades(DATA, "warrior-arms", nil, inbox, KEY, helm(),
 				equipped, 20))
 		end)
 
 		it("counts in the sim's DPS per point, not the shipped one", function()
 			local inbox = { messages = { { type = "weights", spec = "warrior-arms", dps_per_point = 0.5,
 				weights = { { stat = "strength", weight = 1 } } } } }
-			local found = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, inbox, KEY, build, ARMS_RANKS, helm(),
+			local found = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, inbox, KEY, helm(),
 				equipped, 20)
 			assert.are.equal(1, #found)
 			assert.are.equal("dps", found[1].unit)
 			assert.are.equal(5, found[1].delta)
-			local plain = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, nil, KEY, build, ARMS_RANKS, helm(),
+			local plain = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, nil, KEY, helm(),
 				equipped, 20)
 			assert.are.equal(60, plain[1].delta)
 		end)
@@ -388,7 +397,7 @@ describe("Progress.bagUpgrades", function()
 				itemSubClass = 7, stats = { strength = 5, weapon_dps = 20 } }
 			local function at(level)
 				return Chip.scoredUpgrades(banded, "warrior-arms", Gear.dpsFigure(banded, "warrior-arms", level), nil, KEY,
-					build, ARMS_RANKS, { sword }, worn, level)[1]
+					{ sword }, worn, level)[1]
 			end
 			-- Band 20: 5 Str x 2 = 10 AP x 0.05 = 0.5 DPS, + 10 weapon DPS x 0.5 = 5.0: 5.5 DPS.
 			assert.are.equal("main_hand", at(25).slot)
@@ -402,7 +411,7 @@ describe("Progress.bagUpgrades", function()
 
 	it("never lists an item that is already worn", function()
 		local bag = { bagItem(10, "Worn Helm", "INVTYPE_HEAD", 50) }
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped)
 		for _, upgrade in ipairs(found) do
 			for _, worn in pairs(equipped) do
 				assert.are_not.equal(worn.link, upgrade.link)
@@ -418,7 +427,7 @@ describe("Progress.bagUpgrades", function()
 		shield.itemClass, shield.itemSubClass = 4, 6
 		local dagger = bagItem(52, "Dagger", "INVTYPE_WEAPON", 30)
 		dagger.itemClass, dagger.itemSubClass = 2, 15
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { shield, dagger }, twoHanded, nil, 20)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { shield, dagger }, twoHanded, nil, 20)
 		assert.are.equal(1, #found)
 		assert.are.equal("main_hand", found[1].slot)
 		assert.are.equal(40, found[1].delta)
@@ -431,14 +440,14 @@ describe("Progress.bagUpgrades", function()
 		}
 		local axe = bagItem(62, "Great Axe", "INVTYPE_2HWEAPON", 12)
 		axe.itemClass, axe.itemSubClass = 2, 1
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { axe }, pair, nil, 20)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { axe }, pair, nil, 20)
 		assert.are.equal(1, #found)
 		assert.are.equal(24 - 10 - 6, found[1].delta)
 	end)
 
 	it("does not call a gain under 1 in its unit an upgrade", function()
 		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped, 0.2))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, 0.2))
 	end)
 
 	-- L4.1 fix round 3, 2 (hunter-10): an item that fills an EMPTY slot is always an
@@ -446,23 +455,23 @@ describe("Progress.bagUpgrades", function()
 	it("calls an item that fills an empty slot an upgrade below the floor", function()
 		-- 2 Str x 2 = 4 points x 0.2 = 0.8 DPS into the empty legs slot.
 		local legs = bagItem(13, "Thin Leggings", "INVTYPE_LEGS", 2)
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { legs }, equipped, 0.2)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { legs }, equipped, 0.2)
 		assert.are.equal(1, #found)
 		assert.are.equal("legs", found[1].slot)
 		assert.is_true(math.abs(found[1].delta - 0.8) < 1e-9)
 		-- The same gain over a worn helm is still no upgrade.
 		local helm = bagItem(11, "Slightly Better Helm", "INVTYPE_HEAD", 7)
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, { helm }, equipped, 0.2))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", { helm }, equipped, 0.2))
 	end)
 
 	it("never calls an item that adds nothing to an empty slot an upgrade", function()
 		local legs = bagItem(14, "Plain Leggings", "INVTYPE_LEGS", 0)
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, { legs }, equipped, 0.2))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", { legs }, equipped, 0.2))
 	end)
 
 	it("converts each delta to DPS when a DPS per point is given", function()
 		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped, 0.5)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, 0.5)
 		assert.are.equal(1, found[1].delta)
 		assert.are.equal("dps", found[1].unit)
 	end)

@@ -619,7 +619,6 @@ local function rosterMembers(seen, now, wallNow, classes)
 				level = entry.level or 0,
 				spec = entry.spec or "-",
 				gear_gap = entry.gearGap or 0,
-				build = entry.buildName or "",
 				seen_at = date(Export.SAVED_AT_FORMAT, wallNow - (now - (entry.time or now))),
 				class = (classes or {})[(name:gsub("%-.*$", ""))],
 			}

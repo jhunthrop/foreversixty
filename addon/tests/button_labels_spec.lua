@@ -238,7 +238,11 @@ describe("every visible button draws its label", function()
 				{ name = "Lucifron", percentile = 71, biggest_loss = "downtime", loss_seconds = 18, deaths = 0,
 					consumables_missed = {} } } },
 		} }
-		require("Follow").build = { name = "Arms raid", spec = "warrior-arms", classSlug = "warrior", order = {} }
+		local Context = require("Context")
+		local current = Context.currentSpec
+		Context.currentSpec = function()
+			return "warrior-arms"
+		end
 		local Hub = require("Hub")
 		assert.are.equal("me", Hub.open("me"))
 		mock.renderFrame(state)
@@ -248,7 +252,7 @@ describe("every visible button draws its label", function()
 		assert.is_true(parts.raid.fullLog:IsShown())
 		assert.are.same({}, blankLabels(state))
 		_G.ForeverSixtyInbox = nil
-		require("Follow").build = nil
+		Context.currentSpec = current
 	end)
 
 	it("labels every answer on the Forever Sixty window's Guild tab, drawn twice", function()

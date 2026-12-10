@@ -278,9 +278,6 @@ function OfficerTab.rowHint(row)
 		lines[#lines + 1] = Theme.inlineColor("tooltipText", string.format(L.groupBestParse,
 			Chip.ordinal(row.bestParse.percentile), row.bestParse.boss))
 	end
-	if row.buildName ~= nil then
-		lines[#lines + 1] = Theme.inlineColor("tooltipText", string.format(L.groupBuild, row.buildName))
-	end
 	if type(row.bareSlots) == "table" and #row.bareSlots > 0 then
 		local words = {}
 		for index, slot in ipairs(row.bareSlots) do
@@ -534,8 +531,6 @@ local function readyHint(entry)
 		local line = nameText(row.short, row.classToken)
 		if row.what ~= nil then
 			line = string.format(L.groupMissing, line, table.concat(row.what, ", "))
-		elseif entry.key == "build" and row.buildName ~= nil then
-			line = line .. Theme.inlineColor("tooltipMuted", SEP .. row.buildName)
 		end
 		lines[#lines + 1] = line
 	end

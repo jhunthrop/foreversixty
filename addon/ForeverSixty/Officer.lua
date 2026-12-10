@@ -149,7 +149,6 @@ local function rowOf(entry, input, answers)
 		row.spec = GroupMembers.validSpec(live.spec) or row.spec
 		row.gap = tonumber(live.gearGap)
 		row.unit = row.gap ~= nil and (live.unit or Comms.gapUnit(input.data, row.spec)) or nil
-		row.buildName = type(live.buildName) == "string" and live.buildName ~= "" and live.buildName or nil
 		row.readiness = live.readiness
 	end
 	local inspect = input.inspect(entry.name, short)
@@ -267,11 +266,6 @@ function Officer.olderVersion(a, b)
 	return false
 end
 
---- A class token as the data's class slug ("HUNTER" -> "hunter").
-local function classSlug(token)
-	return type(token) == "string" and token:lower() or nil
-end
-
 --- One readiness row: { key, label, count, of, names = { row }, tail, warn, hint }.
 local function check(key, label, names, extra)
 	local out = { key = key, label = label, names = names }
@@ -336,17 +330,6 @@ function Officer.readiness(coming, ctx)
 	end)
 	if #old > 0 then
 		out[#out + 1] = check("version", L.offReadyVersion, old, { count = #old, warn = true })
-	end
-	local pushes = ctx.pushes or {}
-	local off, read = lacking(live, function(row)
-		local pushed = pushes[classSlug(row.classToken)]
-		if pushed == nil then
-			return nil
-		end
-		return row.buildName == pushed.name
-	end)
-	if read > 0 then
-		out[#out + 1] = check("build", L.offReadyBuild, off, { count = read - #off, of = read, tail = L.offReadyOff })
 	end
 	local enchants, total = {}, 0
 	for _, row in ipairs(coming) do
@@ -610,7 +593,7 @@ end
 
 -- Reading the client --------------------------------------------------------------------------------------------
 
---- The player's own live fields, read on this client: { short, spec, gearGap, unit, buildName, readiness }.
+--- The player's own live fields, read on this client: { short, spec, gearGap, unit, readiness }.
 function Officer.ownLive(data)
 	local name = Compat.playerName()
 	if name == nil or type(data) ~= "table" or type(data.classes) ~= "table" then
@@ -623,7 +606,6 @@ function Officer.ownLive(data)
 	return {
 		short = Officer.shortName(name), spec = spec, gearGap = plan ~= nil and plan.gap or nil,
 		unit = plan ~= nil and plan.unit or nil,
-		buildName = Follow.build ~= nil and Follow.buildName(data, Follow.build) or nil,
 		readiness = Comms.readiness({ addonVersion = fields[1], attuned = fields[2], encounterItems = fields[3],
 			supplies = fields[4] }),
 	}

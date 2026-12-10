@@ -29,8 +29,8 @@ local INBOX_TYPES = { "build", "upgrade", "weights", "sim_result", "last_raid", 
 
 -- Contract 2: every FS1 type with the number of "|"-separated fields after the type.
 local FS1_FIELDS = {
-	["hello"] = 5, ["share"] = 1, ["push"] = 2, ["loot?"] = 2, ["loot!"] = 5,
-	["snapshot?"] = 0, ["snapshot!"] = 5,
+	["hello"] = 4, ["loot?"] = 2, ["loot!"] = 5,
+	["snapshot?"] = 0, ["snapshot!"] = 4,
 }
 --- The fields a type may add inside version 1 (contract 2's optional fields): snapshot! v2 and the
 --- hello's addon version.
@@ -351,16 +351,11 @@ describe("the v2 wire contracts, addon side", function()
 			end
 		end)
 
-		it("carries FSB1 codes in share and push, and a date or a dash in scoreDate", function()
-			local Codec = helper.load("Codec")
+		it("carries a date or a dash in scoreDate", function()
 			for _, line in ipairs(lines) do
 				local fields = split(line)
-				if fields[2] == "share" or fields[2] == "push" then
-					local build, err = Codec.decodeFSB1(fields[3])
-					assert.is_nil(err, line)
-					assert.is_table(build, line)
-				elseif fields[2] == "hello" or fields[2] == "snapshot!" then
-					assert.is_true(fields[7] == "-" or isDate(fields[7]), line)
+				if fields[2] == "hello" or fields[2] == "snapshot!" then
+					assert.is_true(fields[6] == "-" or isDate(fields[6]), line)
 				end
 			end
 		end)
@@ -376,15 +371,15 @@ describe("the v2 wire contracts, addon side", function()
 			end
 		end)
 
-		it("percent-encodes the three reserved characters in a build name", function()
+		it("percent-encodes the three reserved characters in a text field", function()
 			local encoded
 			for _, line in ipairs(lines) do
 				local fields = split(line)
-				if fields[2] == "push" and fields[4]:find("%", 1, true) then
+				if fields[2] == "loot?" and fields[4]:find("%", 1, true) then
 					encoded = fields[4]
 				end
 			end
-			assert.is_truthy(encoded, "a push line with an encoded buildName")
+			assert.is_truthy(encoded, "a loot? line with an encoded lootId")
 			assert.is_nil(encoded:find("[|\n]"))
 			local decoded = encoded:gsub("%%(%x%x)", function(hex)
 				return string.char(tonumber(hex, 16))

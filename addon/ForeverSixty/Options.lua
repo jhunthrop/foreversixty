@@ -161,24 +161,6 @@ function Options.buildCommand(rest)
 	return { L.buildUsage }
 end
 
---- An officer's (or the group leader's) `push` that Comms let through: the build is queued for the
---- build dialog to list, only when this character can load it (L3.7 item 44), and one chat line
---- says it arrived. Nothing is followed, loaded or changed until the player chooses it.
-function Options.onPush(named, sender)
-	local code = named.buildCode
-	local verdict = BuildDialog.evaluate(code, Options.data, BuildDialog.player())
-	if not verdict.ok then
-		return false
-	end
-	local name = type(named.buildName) == "string" and named.buildName ~= "" and named.buildName or nil
-	local from = tostring(sender):match("^(.-)%-") or tostring(sender)
-	Follow.addPushed(code, name, from)
-	BuildDialog.data = Options.data
-	BuildDialog.refreshRows()
-	Theme.say(string.format(L.pushArrived, from, name or Follow.buildName(Options.data, verdict.build)))
-	return true
-end
-
 --- `/fs <tab>` (spec 2026-11-13-addon-hub 10): the window on that tab, printing nothing; a tab that
 --- cannot open now says why in one line ("Officers only."). /fs builds keeps the paste box ready.
 function Options.openTab(id)
@@ -752,10 +734,6 @@ function Options.register()
 	-- The guild tab (L5.1): its button once the guild frame loads, its flyout on the first
 	-- click; it listens for the guild's snapshot! answers. Nothing on the guild frame is hooked.
 	GuildTab.data = Options.data
-	-- A build an officer pushes (L3.7 item 44): queued for the build dialog, never applied.
-	Comms.on("push", function(named, sender)
-		Options.onPush(named, sender)
-	end)
 	-- The Officer tab's models and the ready check read the shipped data; the master loot session
 	-- follows LootCouncil and gives the chip its loot lines.
 	ReadyCheck.data, GroupMembers.data, Officer.data, OfficerLoot.data = Options.data, Options.data, Options.data,

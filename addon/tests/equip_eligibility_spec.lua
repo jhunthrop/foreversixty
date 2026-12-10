@@ -30,8 +30,6 @@ local DATA = {
 	},
 }
 
-local ARMS_RANKS = { [1] = { ["1:1"] = 3 } }
-
 --- The Shaman tier-1 gloves the level-21 warrior was offered in the client: mail, level 60, Shaman only.
 local EARTHFURY = "|cffa335ee|Hitem:16860::::::::21:::::::|h[Earthfury Gauntlets]|h|r"
 local GLOVES = "|cff1eff00|Hitem:9999::::::::21:::::::|h[Gloves of the Fang]|h|r"
@@ -102,7 +100,6 @@ describe("what the character can wear", function()
 		state = nil
 	end)
 
-	local build = { classSlug = "warrior", gear = {} }
 	local function worn(stats)
 		return { hands = { itemId = 9999, link = GLOVES, stats = stats or { strength = 8 } } }
 	end
@@ -178,8 +175,7 @@ describe("what the character can wear", function()
 
 	describe("the line (Progress.bagUpgrades)", function()
 		local function offered(bag, level, classSlug)
-			return Progress.bagUpgrades(DATA, { classSlug = classSlug or "warrior", gear = {} }, ARMS_RANKS, bag,
-				worn(), nil, level)
+			return Progress.bagUpgrades(DATA, (classSlug or "warrior") .. "-arms", bag, worn(), nil, level)
 		end
 
 		it("never offers the Shaman gauntlets to a level-21 warrior", function()
@@ -232,7 +228,7 @@ describe("what the character can wear", function()
 			local dps = 0.4
 			local gain = Progress.slotGain("hands", { itemId = 7001, stats = { strength = 12 },
 				equipLocation = "INVTYPE_HAND" }, equipped, weights, dps)
-			local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { PLAIN }, equipped, dps, 21)
+			local found = Progress.bagUpgrades(DATA, "warrior-arms", { PLAIN }, equipped, dps, 21)
 			assert.are.equal(1, #found)
 			assert.are.equal(gain, found[1].delta)
 			local picked = Progress.pickGain("hands", 7001, { strength = 12 }, equipped,

@@ -24,7 +24,7 @@ local function fixtureLines()
 	error("fixture not found: fs1-messages.txt")
 end
 
-local CODE = "FSB1:1.60.1.70291:warrior:111121:chest=6627:attack_power=30"
+local ITEM = "17076"
 
 -- The live entry for a hovered or grouped player (moved here from PlayerTooltip when the player
 -- tooltip's live line was cut, design/specs/2026-11-08-addon-ux.md section 2.5; the group panel
@@ -70,6 +70,32 @@ describe("Comms, the FS1 protocol", function()
 		assert.are.equal(1, Comms.VERSION)
 	end)
 
+	-- Raid first, ruling 1: no build travels between players; the hello names the spec the
+	-- player's own talents lead.
+	it("hello carries spec, not buildName", function()
+		assert.are.same({ "level", "spec", "gearGap", "scoreDate" }, Comms.FIELDS.hello)
+		assert.are.same(Comms.FIELDS.hello, Comms.FIELDS["snapshot!"])
+		assert.is_nil(Comms.FIELDS.share)
+		assert.is_nil(Comms.FIELDS.push)
+		assert.is_nil(Comms.mayPush)
+		local data = { classes = { hunter = { tabs = { { name = "Beast Mastery" }, { name = "Marksmanship" },
+			{ name = "Survival" } } } } }
+		Comms.data = data
+		local Talents = require("Talents")
+		local slug, read = Talents.playerClassSlug, Talents.readRanks
+		Talents.playerClassSlug = function()
+			return "hunter"
+		end
+		Talents.readRanks = function()
+			return { [1] = { ["1:1"] = 5 } }
+		end
+		local ok, fields = pcall(Comms.helloFields)
+		Talents.playerClassSlug, Talents.readRanks = slug, read
+		assert.is_true(ok, tostring(fields))
+		assert.are.equal(4, #fields)
+		assert.are.equal("hunter-beast-mastery", fields[2])
+	end)
+
 	describe("the golden lines", function()
 		local lines = fixtureLines()
 
@@ -89,51 +115,51 @@ describe("Comms, the FS1 protocol", function()
 		end
 
 		it("reads the hello fields in contract order", function()
-			local message = Comms.decode("1|hello|20|warrior-arms|14|Arms leveling|2026-11-04")
-			assert.are.same({ "20", "warrior-arms", "14", "Arms leveling", "2026-11-04" }, message.fields)
+			local message = Comms.decode("1|hello|20|warrior-arms|14|2026-11-04")
+			assert.are.same({ "20", "warrior-arms", "14", "2026-11-04" }, message.fields)
 		end)
 
-		it("decodes the escaped build name to plain words", function()
-			local message = Comms.decode("1|push|" .. CODE .. "|Arms 100%25 %7C Fury%0Atank")
-			assert.are.same({ CODE, "Arms 100% | Fury\ntank" }, message.fields)
+		it("decodes an escaped text field to plain words", function()
+			local message = Comms.decode("1|loot?|" .. ITEM .. "|Arms 100%25 %7C Fury%0Atank")
+			assert.are.same({ ITEM, "Arms 100% | Fury\ntank" }, message.fields)
 		end)
 	end)
 
 	describe("encode", function()
 		it("builds the contract's hello line from plain values", function()
-			assert.are.equal("1|hello|20|warrior-arms|14|Arms leveling|2026-11-04",
-				Comms.encode("hello", { 20, "warrior-arms", 14, "Arms leveling", "2026-11-04" }))
+			assert.are.equal("1|hello|20|warrior-arms|14|2026-11-04",
+				Comms.encode("hello", { 20, "warrior-arms", 14, "2026-11-04" }))
 		end)
 
 		it("writes numbers without a trailing .0 and floats as they are", function()
 			assert.are.equal("1|loot!|1204|6.3|dps|16696|1", Comms.encode("loot!", { 1204, 6.3, "dps", 16696, 1 }))
-			assert.are.equal("1|hello|20|warrior-arms|14|x|-", Comms.encode("hello", { 20.0, "warrior-arms", 14.0, "x", "-" }))
+			assert.are.equal("1|hello|20|warrior-arms|14|-", Comms.encode("hello", { 20.0, "warrior-arms", 14.0, "-" }))
 		end)
 
 		it("keeps a | inside a field from splitting it", function()
-			local text = Comms.encode("push", { CODE, "Arms | Fury" })
-			assert.are.equal("1|push|" .. CODE .. "|Arms %7C Fury", text)
-			assert.are.same({ CODE, "Arms | Fury" }, Comms.decode(text).fields)
+			local text = Comms.encode("loot?", { ITEM, "Arms | Fury" })
+			assert.are.equal("1|loot?|" .. ITEM .. "|Arms %7C Fury", text)
+			assert.are.same({ ITEM, "Arms | Fury" }, Comms.decode(text).fields)
 		end)
 
 		it("escapes % and newlines too, so they survive the trip", function()
 			local name = "100% %7C\nliteral"
-			local text = Comms.encode("push", { CODE, name })
+			local text = Comms.encode("loot?", { ITEM, name })
 			assert.is_nil(text:find("\n", 1, true))
 			assert.are.equal(name, Comms.decode(text).fields[2])
 		end)
 
 		it("refuses a payload over 255 bytes rather than send it split", function()
-			local text, reason = Comms.encode("push", { CODE, string.rep("x", 300) })
+			local text, reason = Comms.encode("loot?", { ITEM, string.rep("x", 300) })
 			assert.is_nil(text)
 			assert.is_string(reason)
 		end)
 
 		it("counts the escapes toward the 255 bytes", function()
-			local prefix = "1|push|" .. CODE .. "|"
+			local prefix = "1|loot?|" .. ITEM .. "|"
 			local room = 255 - #prefix
-			assert.is_string(Comms.encode("push", { CODE, string.rep("x", room) }))
-			assert.is_nil(Comms.encode("push", { CODE, string.rep("x", room - 2) .. "|" }))
+			assert.is_string(Comms.encode("loot?", { ITEM, string.rep("x", room) }))
+			assert.is_nil(Comms.encode("loot?", { ITEM, string.rep("x", room - 2) .. "|" }))
 		end)
 
 		it("refuses an unknown kind and a short field list", function()
@@ -147,7 +173,7 @@ describe("Comms, the FS1 protocol", function()
 
 		it("refuses a field carrying a carriage return or a NUL, which decode would refuse", function()
 			for _, bad in ipairs({ "Arms\rraid", "Arms\0raid" }) do
-				local text, reason = Comms.encode("push", { CODE, bad })
+				local text, reason = Comms.encode("loot?", { ITEM, bad })
 				assert.is_nil(text)
 				assert.is_string(reason)
 			end
@@ -161,7 +187,7 @@ describe("Comms, the FS1 protocol", function()
 
 	describe("decode", function()
 		it("ignores another version and counts it", function()
-			assert.is_nil(Comms.decode("2|hello|20|warrior-arms|14|Arms leveling|2026-11-04"))
+			assert.is_nil(Comms.decode("2|hello|20|warrior-arms|14|2026-11-04"))
 			assert.are.equal(1, Comms.dropped)
 		end)
 
@@ -170,31 +196,32 @@ describe("Comms, the FS1 protocol", function()
 		end)
 
 		it("keeps fields a later writer added inside version 1", function()
-			local message = Comms.decode("1|share|" .. CODE .. "|later")
-			assert.are.equal(CODE, message.fields[1])
+			local message = Comms.decode("1|loot?|" .. ITEM .. "|1204|later")
+			assert.are.equal(ITEM, message.fields[1])
+			assert.are.equal("later", message.fields[3])
 		end)
 
 		it("refuses a field that is not what its kind carries", function()
-			assert.is_nil(Comms.decode("1|hello|twenty|warrior-arms|14|Arms leveling|2026-11-04"))
-			assert.is_nil(Comms.decode("1|hello|20|warrior-arms|14|Arms leveling|4 Nov"))
+			assert.is_nil(Comms.decode("1|hello|twenty|warrior-arms|14|2026-11-04"))
+			assert.is_nil(Comms.decode("1|hello|20|warrior-arms|14|4 Nov"))
 			assert.is_nil(Comms.decode("1|loot!|1204|6.3|hp|16696|1"))
 			assert.is_nil(Comms.decode("1|loot!|1204|6.3|dps|16696|2"))
-			assert.is_nil(Comms.decode("1|share|FS1:not-a-build-code"))
+			assert.is_nil(Comms.decode("1|loot?|abc|1204"))
 			assert.are.equal(5, Comms.dropped)
 		end)
 
 		it("never raises on malformed input and answers nil for each", function()
 			local fuzz = {
-				"", "|", "||", "1", "1|", "1||", "|1|hello", "x|hello|20|a|1|b|-", "1.0|share|" .. CODE,
-				"01x|share|" .. CODE, "-1|share|" .. CODE, "1|hello", "1|hello|20", "1|hello|20|warrior-arms",
+				"", "|", "||", "1", "1|", "1||", "|1|hello", "x|hello|20|a|1|b|-", "1.0|loot?|" .. ITEM .. "|1",
+				"01x|loot?|" .. ITEM .. "|1", "-1|loot?|" .. ITEM .. "|1", "1|hello", "1|hello|20", "1|hello|20|warrior-arms",
 				"1|hello|20|warrior-arms|14", "1|hello|20|warrior-arms|14|Arms leveling",
 				"1|hello|20|warrior-arms|1.5|Arms leveling|-", "1|hello|20||14|Arms leveling|-",
-				"1|hello|-20|warrior-arms|14|Arms|-", "1|share", "1|share|", "1|push|" .. CODE, "1|push||Arms",
+				"1|hello|-20|warrior-arms|14|Arms|-", "1|share", "1|share|", "1|push|" .. ITEM, "1|push||Arms",
 				"1|loot?", "1|loot?|17076", "1|loot?|abc|1204", "1|loot?|17076|", "1|loot!|1204",
 				"1|loot!|1204|x|dps|16696|1", "1|loot!|1204|6.3|dps|abc|1", "1|loot!||6.3|dps|16696|1",
 				"1|snapshot!|20", "1|snapshot!|20|warrior-arms|14|Arms|2026-13", "1|HELLO|20|a|1|b|-",
-				"99999999999999999999999|hello|20|a|1|b|-", "1|hello|20|a|1|b|-\n", "1|share|" .. CODE .. "\0",
-				string.rep("|", 300), "1|push|" .. CODE .. "|" .. string.rep("x", 300),
+				"99999999999999999999999|hello|20|a|1|b|-", "1|hello|20|a|1|b|-\n", "1|loot?|" .. ITEM .. "|1\0",
+				string.rep("|", 300), "1|loot?|" .. ITEM .. "|" .. string.rep("x", 300),
 				"1|hello|" .. string.rep("9", 400) .. "|a|1|b|-", "%", "%%7C|%7C", "\255\254\253", "1|\n|",
 				"1|snapshot?|" .. string.rep("%", 260),
 				nil, 42, {}, true, function() end,
@@ -220,8 +247,6 @@ describe("Comms, the FS1 protocol", function()
 			dpsPerPoint = { ["hunter-marksmanship"] = { reference = "ranged_attack_power", dps = 0.07, weaponDps = 1.1,
 				[20] = { reference = "ranged_attack_power", dps = 0.1, weaponDps = 1 } } },
 		}
-		local BUILD = { classSlug = "hunter", order = { { tab = 2, tier = 1, column = 1 } },
-			gear = { { slot = "ranged", itemId = 9001, stats = { weapon_dps = 7.5 } } } }
 		local WORN = { ranged = { itemId = 9002, link = "item:9002", stats = { weapon_dps = 4 } } }
 
 		-- L5.1 fix round 3: the gap follows the tooltip's targets (Progress.slotTargets), scored as the
@@ -245,11 +270,10 @@ describe("Comms, the FS1 protocol", function()
 			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 26, "alliance"))
 		end)
 
-		it("measures in the build's spec, and is nil with nothing to score", function()
-			assert.are.equal("hunter-marksmanship", Comms.ownSpec(DATA, BUILD, "hunter", {}))
-			-- No build and no points: nothing to name (Talents.decideTree), so the hello carries no spec.
-			assert.is_nil(Comms.ownSpec(DATA, nil, "hunter", {}))
-			assert.are.equal("hunter-beast-mastery", Comms.ownSpec(DATA, nil, "hunter", { [1] = { ["1:1"] = 2 } }))
+		it("measures in the talents' spec, and is nil with nothing to score", function()
+			-- No points: nothing to name (Talents.decideTree), so the hello carries no spec.
+			assert.is_nil(Comms.ownSpec(DATA, "hunter", {}))
+			assert.are.equal("hunter-beast-mastery", Comms.ownSpec(DATA, "hunter", { [1] = { ["1:1"] = 2 } }))
 			assert.is_nil(Comms.gearGap(DATA, "hunter-beast-mastery", WORN, 26))
 			assert.is_nil(Comms.gearGap(DATA, "hunter-marksmanship", WORN, 26))
 		end)
@@ -333,7 +357,7 @@ describe("Comms, the FS1 protocol", function()
 
 	-- Snapshot v2 (hub L9, contract 2's optional fields): what an officer's readiness reads.
 	describe("the readiness a snapshot! carries", function()
-		local V2 = "1|snapshot!|60|hunter-beast-mastery|14|Beast Mastery raid|2026-12-09|2.0.46|raid:onyxias-lair"
+		local V2 = "1|snapshot!|60|hunter-beast-mastery|14|2026-12-09|2.0.46|raid:onyxias-lair"
 			.. "|15138|flask:2,elixir:6,food:20,fire_protection:5"
 
 		before_each(function()
@@ -351,24 +375,24 @@ describe("Comms, the FS1 protocol", function()
 		end)
 
 		it("has no readiness for a v1 snapshot!, and none for a field the sender could not read", function()
-			local v1 = Comms.decode("1|snapshot!|20|warrior-arms|14|Arms leveling|-")
+			local v1 = Comms.decode("1|snapshot!|20|warrior-arms|14|-")
 			assert.is_nil(Comms.readiness(Comms.named("snapshot!", v1.fields)))
-			local unread = Comms.decode("1|snapshot!|20|warrior-arms|14|Arms|-|-|-|-|-")
+			local unread = Comms.decode("1|snapshot!|20|warrior-arms|14|-|-|-|-|-")
 			local readiness = Comms.readiness(Comms.named("snapshot!", unread.fields))
 			assert.is_nil(readiness.addonVersion)
 			assert.is_nil(readiness.attuned)
 			assert.is_nil(readiness.encounterItems)
 			assert.is_nil(readiness.supplies)
-			local nothing = Comms.decode("1|snapshot!|20|warrior-arms|14|Arms|-|2.0.46|||")
+			local nothing = Comms.decode("1|snapshot!|20|warrior-arms|14|-|2.0.46|||")
 			readiness = Comms.readiness(Comms.named("snapshot!", nothing.fields))
 			assert.are.same({}, readiness.attuned)
 			assert.are.same({}, readiness.supplies)
 		end)
 
 		it("encodes a v1 and a v2 snapshot!, and refuses a v2 field list cut short of the profile", function()
-			assert.are.equal("1|snapshot!|20|warrior-arms|14|Arms leveling|-",
-				Comms.encode("snapshot!", { 20, "warrior-arms", 14, "Arms leveling", "-" }))
-			assert.are.equal(V2, Comms.encode("snapshot!", { 60, "hunter-beast-mastery", 14, "Beast Mastery raid",
+			assert.are.equal("1|snapshot!|20|warrior-arms|14|-",
+				Comms.encode("snapshot!", { 20, "warrior-arms", 14, "-" }))
+			assert.are.equal(V2, Comms.encode("snapshot!", { 60, "hunter-beast-mastery", 14,
 				"2026-12-09", "2.0.46", "raid:onyxias-lair", "15138", "flask:2,elixir:6,food:20,fire_protection:5" }))
 			assert.is_nil(Comms.encode("snapshot!", { 60, "hunter-beast-mastery", 14 }))
 		end)
@@ -410,7 +434,7 @@ describe("Comms, the FS1 protocol", function()
 			Comms.onEvent("FS1", V2, "GUILD", "Other-Yell")
 			local first = Comms.seen["Other-Yell"].readiness
 			assert.are.equal("2.0.46", first.addonVersion)
-			Comms.onEvent("FS1", "1|hello|60|hunter-beast-mastery|14|Beast Mastery raid|2026-12-09", "GUILD", "Other-Yell")
+			Comms.onEvent("FS1", "1|hello|60|hunter-beast-mastery|14|2026-12-09", "GUILD", "Other-Yell")
 			assert.are.equal(first, Comms.seen["Other-Yell"].readiness)
 		end)
 	end)
@@ -436,7 +460,7 @@ describe("Comms, the FS1 protocol", function()
 		end)
 
 		local function hello(version, sender)
-			Comms.onEvent("FS1", "1|hello|60|hunter-beast-mastery|14|Beast Mastery raid|2026-12-09|" .. version,
+			Comms.onEvent("FS1", "1|hello|60|hunter-beast-mastery|14|2026-12-09|" .. version,
 				"GUILD", sender)
 		end
 
@@ -453,9 +477,9 @@ describe("Comms, the FS1 protocol", function()
 		end)
 
 		it("names the hello's version after its profile", function()
-			local named = Comms.named("hello", Comms.decode("1|hello|20|warrior-arms|14|Arms|-|2.0.57").fields)
+			local named = Comms.named("hello", Comms.decode("1|hello|20|warrior-arms|14|-|2.0.57").fields)
 			assert.are.equal("2.0.57", named.addonVersion)
-			assert.is_nil(Comms.named("hello", Comms.decode("1|hello|20|warrior-arms|14|Arms|-").fields).addonVersion)
+			assert.is_nil(Comms.named("hello", Comms.decode("1|hello|20|warrior-arms|14|-").fields).addonVersion)
 		end)
 
 		it("says one line the first time a guildmate is newer, and no more that session", function()
@@ -466,26 +490,26 @@ describe("Comms, the FS1 protocol", function()
 			assert.are.equal(1, #printed)
 			assert.is_truthy(printed[1]:find(string.format(L.commsUpdateAvailable, "2.0.57", "2.0.56"), 1, true))
 			hello("2.0.58", "Newest-Yell")
-			Comms.onEvent("FS1", "1|snapshot!|60|hunter-beast-mastery|14|Beast Mastery raid|2026-12-09|2.0.59|||",
+			Comms.onEvent("FS1", "1|snapshot!|60|hunter-beast-mastery|14|2026-12-09|2.0.59|||",
 				"GUILD", "Other-Yell")
 			assert.are.equal(1, #printed)
 		end)
 
 		it("hears a newer version on a snapshot! too, and stays quiet for a v1 hello", function()
-			Comms.onEvent("FS1", "1|hello|60|hunter-beast-mastery|14|Beast Mastery raid|2026-12-09", "GUILD", "Old-Yell")
+			Comms.onEvent("FS1", "1|hello|60|hunter-beast-mastery|14|2026-12-09", "GUILD", "Old-Yell")
 			assert.are.equal(0, #printed)
-			Comms.onEvent("FS1", "1|snapshot!|60|hunter-beast-mastery|14|Beast Mastery raid|2026-12-09|2.0.57|||",
+			Comms.onEvent("FS1", "1|snapshot!|60|hunter-beast-mastery|14|2026-12-09|2.0.57|||",
 				"GUILD", "Other-Yell")
 			assert.are.equal(1, #printed)
 		end)
 
 		it("sends its own version after the hello's profile", function()
 			Comms.helloFields = function()
-				return { 60, "hunter-beast-mastery", 14, "Beast Mastery raid", "2026-12-09" }
+				return { 60, "hunter-beast-mastery", 14, "2026-12-09" }
 			end
 			local fields = Comms.helloMessageFields()
-			assert.are.equal("2.0.56", fields[6])
-			assert.are.equal("1|hello|60|hunter-beast-mastery|14|Beast Mastery raid|2026-12-09|2.0.56",
+			assert.are.equal("2.0.56", fields[5])
+			assert.are.equal("1|hello|60|hunter-beast-mastery|14|2026-12-09|2.0.56",
 				Comms.encode("hello", fields))
 		end)
 	end)
@@ -493,7 +517,7 @@ describe("Comms, the FS1 protocol", function()
 	-- Another player's message must never become a Lua error here. No client is installed:
 	-- the listeners and the reply are made to fail, and onEvent has to absorb it.
 	describe("a message from another player", function()
-		local HELLO = "1|hello|20|warrior-arms|14|Arms leveling|2026-11-04"
+		local HELLO = "1|hello|20|warrior-arms|14|2026-11-04"
 
 		before_each(function()
 			Comms.reset()
@@ -529,7 +553,7 @@ describe("Comms, the FS1 protocol", function()
 			local built = 0
 			Comms.helloFields = function()
 				built = built + 1
-				return { 20, "warrior-arms", 14, "Arms leveling", "-" }
+				return { 20, "warrior-arms", 14, "-" }
 			end
 			Comms.onEvent("FS1", "1|snapshot?", "GUILD", "Other-Yell")
 			Comms.onEvent("FS1", "1|snapshot?", "GUILD", "Another-Yell")
@@ -537,72 +561,5 @@ describe("Comms, the FS1 protocol", function()
 			assert.are.equal(1, built)
 			assert.stub(send).was.called(1)
 		end)
-	end)
-end)
-
--- A pushed build is heard only from a sender who passes the hub's one officer gate (spec
--- 2026-11-13-addon-hub 3.3, Hub.officerRank: the client's officer-note right, by rank) or leads the group.
-describe("Comms.mayPush, the push gate", function()
-	local mock = require("wow_mock")
-	local Comms, Theme, ranks, leader
-
-	before_each(function()
-		ranks, leader = {}, false
-		mock.install({ class = { name = "Warrior", token = "WARRIOR" }, playerName = "Bob", globals = {
-			C_GuildInfo = {
-				CanEditOfficerNote = function()
-					return false
-				end,
-				GuildControlGetRankFlags = function(rankOrder)
-					return { [12] = rankOrder == 2 }
-				end,
-			},
-		} })
-		Theme = require("Theme")
-		Theme.reset()
-		helper.load("Prefs")
-		helper.load("Widgets")
-		helper.load("Hub")
-		Comms = helper.load("Comms")
-		Theme.guildRankOf = function(sender)
-			return ranks[sender]
-		end
-		Theme.isGroupLeader = function()
-			return leader
-		end
-		Theme.playerGuild = function()
-			return "Thornwake Company", 3
-		end
-	end)
-
-	after_each(function()
-		mock.uninstall()
-	end)
-
-	it("hears the guild master and a rank with officer-note rights, not a rank without or a stranger", function()
-		ranks = { ["Master-Realm"] = 0, ["Officer-Realm"] = 1, ["Raider-Realm"] = 2 }
-		assert.is_true(Comms.mayPush("Master-Realm"))
-		assert.is_true(Comms.mayPush("Officer-Realm"))
-		assert.is_false(Comms.mayPush("Raider-Realm"))
-		assert.is_false(Comms.mayPush("Stranger-Realm"))
-	end)
-
-	it("hears the group's leader whatever the rank", function()
-		leader = true
-		assert.is_true(Comms.mayPush("Stranger-Realm"))
-	end)
-
-	it("drops a push from a sender without the gate before any listener hears it", function()
-		local heard = 0
-		Comms.reset()
-		Comms.on("push", function()
-			heard = heard + 1
-		end)
-		ranks = { ["Raider-Realm"] = 2, ["Officer-Realm"] = 1 }
-		local line = "1|push|FSB1:1.60.1.70291:warrior:111121|Arms"
-		Comms.onEvent("FS1", line, "GUILD", "Raider-Realm")
-		assert.are.equal(0, heard)
-		Comms.onEvent("FS1", line, "GUILD", "Officer-Realm")
-		assert.are.equal(1, heard)
 	end)
 end)

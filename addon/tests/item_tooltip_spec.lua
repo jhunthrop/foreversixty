@@ -1964,8 +1964,6 @@ end)
 describe("one floor for the chip and the tooltip", function()
 	local data = { classes = { warrior = { tabs = { { name = "Arms" } } } },
 		weights = { ["warrior-arms"] = { strength = 1 } } }
-	-- One Arms point in the plan names the spec (Follow.buildSpec); the character has no points of its own.
-	local build = { classSlug = "warrior", order = { { tab = 1, tier = 1, column = 1 } }, gear = {} }
 	local worn = { chest = { itemId = 50, link = "item:50", stats = { strength = 4 } } }
 	local cases = {
 		{ strength = 100, gain = 0.96, upgrade = true },
@@ -1976,7 +1974,7 @@ describe("one floor for the chip and the tooltip", function()
 		it(string.format("agree at %.2f DPS", case.gain), function()
 			local bag = { link = "item:900", itemId = 900, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 				itemSubClass = 3, stats = { strength = case.strength } }
-			local listed = Progress.bagUpgrades(data, build, {}, { bag }, worn, 0.01, 20)
+			local listed = Progress.bagUpgrades(data, "warrior-arms", { bag }, worn, 0.01, 20)
 			local verdict = Progress.itemVerdict("chest", bag, worn, data.weights["warrior-arms"], 0.01)
 			local line = ItemTooltip.verdictLine(verdict, "dps", "Chausses")
 			assert.is_true(math.abs(-verdict.delta - case.gain) < 1e-9)
@@ -2659,13 +2657,11 @@ describe("the hook's width contract and enchant wiring", function()
 		assert.are.same({ strength = 8, attack_power = 4, armor = 16 }, equipped.chest.stats)
 		local data = { classes = { warrior = { tabs = { { name = "Arms" } } } },
 			weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } } }
-		-- One Arms point in the plan names the spec (Follow.buildSpec); the character has no points of its own.
-	local build = { classSlug = "warrior", order = { { tab = 1, tier = 1, column = 1 } }, gear = {} }
 		local bag = { link = "item:900", itemId = 900, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 			itemSubClass = 3, stats = { strength = 9 } }
 		local bare = { chest = { itemId = 51, link = link, stats = { strength = 8 } } }
-		assert.are.equal(1, #Progress.bagUpgrades(data, build, {}, { bag }, bare, nil, 21))
-		assert.are.equal(0, #Progress.bagUpgrades(data, build, {}, { bag }, equipped, nil, 21))
+		assert.are.equal(1, #Progress.bagUpgrades(data, "warrior-arms", { bag }, bare, nil, 21))
+		assert.are.equal(0, #Progress.bagUpgrades(data, "warrior-arms", { bag }, equipped, nil, 21))
 	end)
 
 	-- (c) Reading a worn item through the hidden scan frame must never enter the

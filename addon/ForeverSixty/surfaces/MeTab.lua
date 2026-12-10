@@ -337,12 +337,12 @@ function MeTab.footer(input)
 	return #parts > 0 and join(parts) or nil
 end
 
---- The header's two figures (spec 3.2): the guild, then the build followed, or "no spec chosen" without one
---- (board hub-me-setup.png). Pure.
+--- The header's two figures (spec 3.2): the guild, then the spec the player's talents read (its
+--- name), or "no spec chosen" without one (board hub-me-setup.png). Pure.
 function MeTab.figures(input)
 	local parts = {}
-	local build = type(input.buildName) == "string" and input.buildName ~= "" and input.buildName or L.meNoSpec
-	for _, part in ipairs({ input.guild, build }) do
+	local spec = type(input.specName) == "string" and input.specName ~= "" and input.specName or L.meNoSpec
+	for _, part in ipairs({ input.guild, spec }) do
 		if type(part) == "string" and part ~= "" then
 			parts[#parts + 1] = part
 		end
@@ -568,13 +568,13 @@ function MeTab.entries(Hub)
 	return entries
 end
 
---- The model's inputs from the live modules and the client. `deps`: { Hub, Export, Follow, BuildDialog,
+--- The model's inputs from the live modules and the client. `deps`: { Hub, Export, Context, CopyBox,
 --- data }, passed in so the file loads before the modules it reads.
 function MeTab.inputs(deps)
 	local key = deps.Export.characterKey()
 	local clock = Score.clock()
 	local pack = Score.status()
-	local spec = deps.Follow.buildSpec(deps.data, deps.Follow.build)
+	local spec = deps.Context.currentSpec(deps.data)
 	local ack = message(key, "ack")
 	local loot = message(key, "loot_values")
 	local synced = MeTab.hasCompanion() and deps.CopyBox.parseUtc(inbox().generated_at) or nil
@@ -587,7 +587,7 @@ function MeTab.inputs(deps)
 		sim = message(key, "sim_result"), upgrades = Codec.inboxMessages(inbox(), key, "upgrade"),
 		spec = spec, queued = deps.Export.simRequest ~= nil or (type(ack) == "table" and ack.sim_request_state == "queued"),
 		leads = MeTab.entries(deps.Hub), urgentOrder = deps.Hub.URGENT_ORDER,
-		guild = guild, buildName = type(deps.Follow.build) == "table" and deps.Follow.build.name or nil,
+		guild = guild, specName = spec ~= nil and deps.Context.specName(spec) or nil,
 	}
 	-- The client's own facts only when the site has nothing yet: the gear read is the Gear tab's whole model.
 	input.own = MeTab.isQuiet(input) and MeTab.readOwn(deps.data) or nil

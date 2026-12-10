@@ -317,13 +317,13 @@ end
 --- weights and its DPS per point while a weights message for `spec` is in use, else the shipped
 --- weights and the band's DPS per point (`perPoint`, Gear.dpsFigure's), with the player's own
 --- hands (Hands.playerWeights: a two-hander is no upgrade for a player who fights with a pair).
-function Chip.scoredUpgrades(data, spec, perPoint, inbox, key, build, ranks, bagLinks, equipped, level)
+function Chip.scoredUpgrades(data, spec, perPoint, inbox, key, bagLinks, equipped, level)
 	local current = Hands.playerWeights(data, spec, inbox, key, level)
 	local dps = type(perPoint) == "table" and tonumber(perPoint.dps) or nil
 	if type(current) == "table" and (current.tag == "sim" or current.dpsPerPoint ~= nil) then
 		dps = current.dpsPerPoint
 	end
-	return Progress.bagUpgrades(data, build, ranks, bagLinks, equipped, dps, level, current)
+	return Progress.bagUpgrades(data, spec, bagLinks, equipped, dps, level, current)
 end
 
 -- The launcher (pure) ----------------------------------------------------------------------------

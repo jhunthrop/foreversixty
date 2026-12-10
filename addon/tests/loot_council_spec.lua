@@ -314,6 +314,16 @@ describe("LootCouncil", function()
 			assert.are.equal("nodata", why(nil))
 		end)
 
+		-- Raid first, ruling 1: the player's own talents name the spec, never a followed build.
+		it("scores against own talents' spec at 60", function()
+			start()
+			package.loaded["Follow"].build = { classSlug = "hunter", spec = "hunter-survival", name = "Someone else's" }
+			local who = LootCouncil.ownWho(LootCouncil.data)
+			package.loaded["Follow"].build = nil
+			assert.are.same({ "hunter-marksmanship", 60 }, { who.spec, who.level })
+			assert.are.equal(12, LootCouncil.valueFor(LootCouncil.data, 100, who).value)
+		end)
+
 		it("tells a planned piece from an unplanned one by the band's pick for the slot", function()
 			start()
 			local who = LootCouncil.ownWho(LootCouncil.data)
@@ -606,7 +616,7 @@ describe("LootCouncil", function()
 			assert.are.same({ L.lootNoAddonHint }, entries[3].hint)
 			assert.are.equal("No Forever Sixty addon seen on this member.", L.lootNoAddonHint)
 			-- A hello from Elwen: the addon is there and answered nothing.
-			fromMember("1|hello|60|mage-arcane|14|Arcane leveling|2026-11-04", "Elwen")
+			fromMember("1|hello|60|mage-arcane|14|2026-11-04", "Elwen")
 			entries = OfficerLoot.lootNow()
 			assert.are.equal("can't score", entries[3].value)
 			assert.are.same({ L.lootCantScoreHint }, entries[3].hint)

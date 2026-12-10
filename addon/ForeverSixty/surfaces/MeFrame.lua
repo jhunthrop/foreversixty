@@ -13,7 +13,7 @@ local Tokens = ns.Tokens or require("Tokens")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local Hub = ns.Hub or require("Hub")
 local HubPlates = ns.HubPlates or require("HubPlates")
@@ -763,7 +763,7 @@ MeFrame.setup = nil
 
 --- The live inputs.
 function MeFrame.inputs()
-	return MeTab.inputs({ Hub = Hub, Export = Export, Follow = Follow, CopyBox = CopyBox,
+	return MeTab.inputs({ Hub = Hub, Export = Export, Context = Context, CopyBox = CopyBox,
 		data = MeFrame.data or ns.Data })
 end
 
@@ -799,11 +799,11 @@ function MeFrame.openApp()
 end
 
 --- Sim again (contract 4): the sim request set as Export.outbox's `simRequest` part and written into the
---- outbox at once, for the spec the followed build is for. False when one already waits this session, or
+--- outbox at once, for the spec the player's talents read. False when one already waits this session, or
 --- there is no export or spec to send.
 function MeFrame.simAgain()
 	local data = MeFrame.data or ns.Data
-	local spec = Follow.buildSpec(data, Follow.build)
+	local spec = Context.currentSpec(data)
 	if Export.simRequest ~= nil or spec == nil then
 		return false
 	end
@@ -824,7 +824,8 @@ end
 
 function MeFrame.figures()
 	local guild = Theme.playerGuild()
-	return MeTab.figures({ guild = guild, buildName = type(Follow.build) == "table" and Follow.build.name or nil })
+	local spec = Context.currentSpec(MeFrame.data or ns.Data)
+	return MeTab.figures({ guild = guild, specName = spec ~= nil and Context.specName(spec) or nil })
 end
 
 function MeFrame.waiting()

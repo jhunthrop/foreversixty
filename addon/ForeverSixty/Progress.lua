@@ -14,7 +14,6 @@ local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Compat = ns.Compat or require("Compat")
 local Gear = ns.Gear or require("Gear")
-local Follow = ns.Follow or require("Follow")
 local Style = ns.Style or require("Style")
 local Rules = ns.Rules or require("Rules")
 
@@ -548,14 +547,18 @@ end
 --- tab's targets break an equal gain by it (L4.3 ruling 2, spec section 4.5).
 Progress.slotOrder = slotOrder
 
---- The spec and its weights for a build, or nil for either.
-local function weightsFor(data, build, ranks)
-	if build == nil then
-		return nil, nil
+--- The shipped weights for `spec` (the player's own, Context.currentSpec), or nil.
+function Progress.weightsFor(data, spec)
+	if type(spec) ~= "string" or type(data) ~= "table" or type(data.weights) ~= "table" then
+		return nil
 	end
-	local spec = Follow.buildSpec(data, build) or Gear.specOf(data, build.classSlug, ranks or {})
-	local weights = spec ~= nil and data.weights ~= nil and data.weights[spec] or nil
-	return spec, weights
+	return data.weights[spec]
+end
+
+--- The class token a spec slug names ("warrior-arms" -> "WARRIOR"), or nil.
+local function classTokenOf(spec)
+	local slug = type(spec) == "string" and spec:match("^([^-]+)%-") or nil
+	return slug ~= nil and slug:upper() or nil
 end
 
 --- A bag item as { link, itemId, equipLocation, itemClass, itemSubClass,
@@ -593,8 +596,8 @@ Progress.MIN_GAIN = 1
 --- the bags is scored against the main hand and the off hand together, the
 --- net of the whole swap. A gain under MIN_GAIN in its unit is no upgrade, except
 --- for an item that fills an EMPTY slot: that is one at any gain that shows.
-function Progress.bagUpgrades(data, build, ranks, bagLinks, equipped, dpsPerPoint, level, current)
-	local spec, weights = weightsFor(data, build, ranks)
+function Progress.bagUpgrades(data, spec, bagLinks, equipped, dpsPerPoint, level, current)
+	local weights = Progress.weightsFor(data, spec)
 	level = level or Compat.playerLevel()
 	local weapon = Gear.weaponTerm(Gear.dpsFigure(data, spec, level), dpsPerPoint)
 	-- `current` (Gear.currentWeights, as the tooltip reads it): the sim's weights and weapon term
@@ -608,7 +611,7 @@ function Progress.bagUpgrades(data, build, ranks, bagLinks, equipped, dpsPerPoin
 		return {}
 	end
 	equipped = equipped or {}
-	local classToken = build.classSlug ~= nil and build.classSlug:upper() or nil
+	local classToken = classTokenOf(spec)
 	local wornLinks = {}
 	for _, worn in pairs(equipped) do
 		if worn.link ~= nil then

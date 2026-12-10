@@ -71,18 +71,18 @@ describe("Export.outbox", function()
 		assert.are.same(request, Export.outbox(parts({ simRequest = request })).sim_request)
 	end)
 
-	it("snapshots the guild's members with exactly the six contract fields", function()
+	it("snapshots the guild's members with exactly the five contract fields", function()
 		local snapshot = Export.outbox(parts()).roster_snapshot
 		assert.are.equal("OLYMPUS XXVII", snapshot.guild)
 		assert.are.equal(2, #snapshot.members)
 		for _, member in ipairs(snapshot.members) do
-			assert.are.same({ "build", "gear_gap", "level", "name", "seen_at", "spec" }, sortedKeys(member))
+			assert.are.same({ "gear_gap", "level", "name", "seen_at", "spec" }, sortedKeys(member))
 			assert.is_truthy(member.seen_at:match(DATE))
 		end
-		assert.are.same({ name = "Alice-Yell", level = 60, spec = "priest-holy", gear_gap = 0, build = "",
+		assert.are.same({ name = "Alice-Yell", level = 60, spec = "priest-holy", gear_gap = 0,
 			seen_at = "2026-11-04 13:02" }, snapshot.members[1])
 		assert.are.same({ name = "Bob-Yell", level = 20, spec = "warrior-arms", gear_gap = 14,
-			build = "Arms leveling", seen_at = "2026-11-04 14:01" }, snapshot.members[2])
+			seen_at = "2026-11-04 14:01" }, snapshot.members[2])
 	end)
 
 	it("leaves out a player heard only on the group, not the guild", function()

@@ -172,7 +172,6 @@ describe("SlotMarks", function()
 		Chip = helper.load("Chip")
 		BagAddons = helper.load("BagAddons")
 		SlotMarks = helper.load("SlotMarks")
-		Follow.build = { classSlug = "warrior", gear = {}, order = {} }
 		ItemTooltip.data = DATA
 		SlotMarks.data = DATA
 		return SlotMarks
@@ -301,10 +300,13 @@ describe("SlotMarks", function()
 			assert.is_false(arrowOn(_G.ContainerFrame1Item1))
 		end)
 
-		it("draws no arrow with no build loaded, as the chip offers none", function()
+		-- Raid first, ruling 1: the arrows read the player's own talents, never a followed build.
+		it("arrows show with a read spec and no followed build", function()
 			start({ chest = WORN_CHEST }, { BAG_CHEST })
+			Follow.build = { classSlug = "warrior", spec = "warrior-fury", name = "Someone else's" }
+			assert.is_true(SlotMarks.compute(DATA).arrows.chest)
 			Follow.build = nil
-			assert.are.same({}, SlotMarks.compute(DATA).arrows)
+			assert.is_true(SlotMarks.compute(DATA).arrows.chest)
 		end)
 	end)
 

@@ -248,9 +248,9 @@ local L = {
 	-- L3.7 item 49: the ninth switch, the loot council's quality rule: epics only unless this is on.
 	settingsLootRares = "Ask the group about rare drops too",
 	settingsLootRaresHint = "As master looter, rares as well as epics.",
-	settingsBroadcast = "Share my build with my guild",
+	settingsBroadcast = "Share my spec and gear with my guild",
 	-- One line in player words; the ticked box shows the default (fix round 2, item 2).
-	settingsBroadcastHint = "Guildmates see your level, spec, build and gear gap.",
+	settingsBroadcastHint = "Guildmates see your level, spec and gear gap.",
 	settingsAutoSave = "Save my character for the companion app",
 	-- Claims no upload (spec section 4.10): the addon cannot see the companion send it. It
 	-- says what the save is for (fix round 2, item 9), on one line (fix round 3, item 4).
@@ -547,7 +547,7 @@ local L = {
 	commsSent = "Hello sent to your guild.",
 	-- One line a session when a guildmate's addon is newer (Comms.noticeNewerVersion).
 	commsUpdateAvailable = "%s is out, you have %s. Update through CurseForge or Wago.",
-	commsSharingOff = "Not sent: \"Share my build with my guild\" is off. Type /fs options to turn it on.",
+	commsSharingOff = "Not sent: \"Share my spec and gear with my guild\" is off. Type /fs options to turn it on.",
 	commsUnknownKind = "Forever Sixty has no message of that kind.",
 	commsWrongChannel = "That message cannot go to %s.",
 	commsNoGuild = "You are not in a guild, so there is no one to say hello to.",
@@ -556,9 +556,8 @@ local L = {
 	commsTooLong = "That message is too long to send.",
 	commsNoApi = "This client did not send the message.",
 	commsSeenNone = "No Forever Sixty player has said hello in the last hour.",
-	-- "Obnoxious-Yell: level 20 Warrior Arms, gear gap 14, Arms leveling, as of 4 Nov, 3 min ago"
-	commsSeenLine = "%s: level %d %s, gear gap %d, %s, %s, %d min ago",
-	commsSeenNoBuild = "no build",
+	-- "Obnoxious-Yell: level 60 Arms, gear gap 14, as of 4 Nov, 3 min ago"
+	commsSeenLine = "%s: level %d %s, gear gap %d, %s, %d min ago",
 	commsSeenNoScore = "no Forever Score yet",
 
 	-- Inspect queue (Inspect.lua): /fs inspect.
@@ -820,7 +819,6 @@ L.dialogForCharacter = "For %s"
 -- A build an officer pushed to the guild or group (L3.7 item 44; "%s" the officer), and the
 -- one chat line when it arrives.
 L.dialogFromPush = "pushed by %s"
-L.pushArrived = "%s pushed the build %s. Open /fs to look at it."
 L.dialogInboxMore = "and %d more"
 -- Copy mode. The lead line under the tabs until a real Ctrl+C, then the copy claim.
 -- A.2: one line above the export box saying what it holds ("Level 24 Hunter · 14 items · 3 professions ·
@@ -926,7 +924,6 @@ L.diagGuildTabFailed = "The guild button failed and is off until /reload: %s"
 L.groupSubJoin = " · "
 -- A row's hover: the best parse ("71st percentile on Lucifron"), the build, the bare slots, offline.
 L.groupBestParse = "Best parse: %s percentile on %s"
-L.groupBuild = "Build: %s"
 L.groupBareSlots = "No enchant: %s"
 L.groupOffline = "Offline"
 L.groupCheckStandard = "standard buffs"
@@ -1486,8 +1483,6 @@ L.offOf = "%d of %d"
 L.offReadyAddon = "Addon live"
 L.offReadyWithout = "without"
 L.offReadyVersion = "Old addon"
-L.offReadyBuild = "Raid build"
-L.offReadyOff = "off"
 L.offReadyEnchants = "Enchants"
 L.offReadyAttuned = "Not attuned"
 L.offReadyNo = "No %s"

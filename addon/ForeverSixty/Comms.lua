@@ -7,8 +7,7 @@
 -- send, the rate limits and the receive path are verified in the real client. Every client
 -- call goes through Theme, which degrades rather than raises on a client without it.
 --
--- No message ever acts on the recipient's behalf: `push` is only handed to whoever listens
--- (after the sender's standing is checked), `snapshot?` is answered with the fields a
+-- No message ever acts on the recipient's behalf: `snapshot?` is answered with the fields a
 -- `hello` carries, and nothing is applied automatically.
 local addonName, ns = ...
 ns = type(ns) == "table" and ns or {}
@@ -17,7 +16,6 @@ local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
 local Talents = ns.Talents or require("Talents")
 local Theme = ns.Theme or require("Theme")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Gear = ns.Gear or require("Gear")
 local Progress = ns.Progress or require("Progress")
@@ -45,13 +43,11 @@ Comms.data = ns.Data
 
 --- Every kind version 1 knows, with the names of its fields in wire order.
 Comms.FIELDS = {
-	["hello"] = { "level", "spec", "gearGap", "buildName", "scoreDate" },
-	["share"] = { "buildCode" },
-	["push"] = { "buildCode", "buildName" },
+	["hello"] = { "level", "spec", "gearGap", "scoreDate" },
 	["loot?"] = { "itemId", "lootId" },
 	["loot!"] = { "lootId", "value", "unit", "currentItemId", "planned" },
 	["snapshot?"] = {},
-	["snapshot!"] = { "level", "spec", "gearGap", "buildName", "scoreDate" },
+	["snapshot!"] = { "level", "spec", "gearGap", "scoreDate" },
 }
 
 --- Fields a kind may carry after its own, added inside version 1 (a reader that does not know
@@ -79,11 +75,9 @@ Comms.ATTUNEMENTS = {
 Comms.UNKNOWN = "-"
 
 --- The channels each kind may go out on. snapshot? and snapshot! go on GUILD for the guild
---- tab and on RAID or PARTY for the group panel; a raid leader's push goes on the group.
+--- tab and on RAID or PARTY for the group panel.
 Comms.CHANNELS = {
 	["hello"] = { GUILD = true },
-	["share"] = { GUILD = true },
-	["push"] = { GUILD = true, RAID = true, PARTY = true },
 	["loot?"] = { RAID = true, PARTY = true },
 	["loot!"] = { RAID = true, PARTY = true },
 	["snapshot?"] = { GUILD = true, RAID = true, PARTY = true },
@@ -93,9 +87,7 @@ Comms.CHANNELS = {
 --- Seconds between two sends of a kind on one channel. hello's limit is also the least time
 --- between two hellos taken from one sender. snapshot! is sent automatically in answer to
 --- anyone's snapshot?, so it is held to a pace too, or a question could make it flood.
---- push's is a receive-side limit only: one chat line per sender per code in that many seconds (an
---- officer pushing several builds in a row is not held to it on the way out).
-Comms.LIMITS = { ["hello"] = 60, ["snapshot!"] = 10, ["push"] = 60 }
+Comms.LIMITS = { ["hello"] = 60, ["snapshot!"] = 10 }
 --- How long a loot? stays open for a loot! reply.
 Comms.LOOT_WINDOW = 30
 --- How long a sender stays in Comms.seen after their last hello or snapshot!.
@@ -109,14 +101,6 @@ end
 
 local function nonEmpty(value)
 	return value ~= ""
-end
-
-local function anything()
-	return true
-end
-
-local function buildCode(value)
-	return value:sub(1, 5) == "FSB1:" and #value > 5
 end
 
 local function scoreDate(value)
@@ -140,14 +124,12 @@ local function flag(value)
 	return value == "0" or value == "1"
 end
 
-local PROFILE = { digits, nonEmpty, digits, anything, scoreDate }
+local PROFILE = { digits, nonEmpty, digits, scoreDate }
 
 --- What each field of each kind must look like for the message to be read at all, so a
 --- listener never meets a level of "twenty" or a unit it cannot show.
 local CHECKS = {
 	["hello"] = PROFILE,
-	["share"] = { buildCode },
-	["push"] = { buildCode, anything },
 	["loot?"] = { digits, nonEmpty },
 	["loot!"] = { nonEmpty, number, lootUnit, digits, flag },
 	["snapshot?"] = {},
@@ -442,20 +424,18 @@ end
 
 local lastSent = {}
 local lastHelloFrom = {}
-local lastPushFrom = {}
 local openLoot = {}
 local handlers = {}
 
 --- Forget every timer, listener and sender. Specs only.
 function Comms.reset()
-	lastSent, lastHelloFrom, lastPushFrom, openLoot, handlers = {}, {}, {}, {}, {}
+	lastSent, lastHelloFrom, openLoot, handlers = {}, {}, {}, {}
 	Comms.seen, Comms.dropped, Comms.failed, Comms.failureNoted, Comms.updateNoticed = {}, 0, 0, nil, false
 end
 
 --- Seconds left before `kind` may go out on `channel` again, or nil when it may go now.
 local function waitFor(kind, channel, now)
-	-- push's limit is the receiver's (onEvent): sending several builds in a row is the officer's right.
-	local limit = kind ~= "push" and Comms.LIMITS[kind] or nil
+	local limit = Comms.LIMITS[kind]
 	local last = lastSent[kind .. "@" .. channel]
 	if limit ~= nil and last ~= nil and now - last < limit then
 		return math.ceil(limit - (now - last))
@@ -470,14 +450,14 @@ end
 
 --- Send one message on "GUILD", "RAID" or "PARTY". True when the client took it; otherwise
 --- false and a sentence a player can read: the rate limit, a channel the kind does not go
---- on, a hello or snapshot! while "Share my build with my guild" is off, not in a guild, too
+--- on, a hello or snapshot! while "Share my spec and gear with my guild" is off, not in a guild, too
 --- long, a loot! with no open loot? to answer, or a client that cannot send addon messages.
 function Comms.send(kind, fields, channel)
 	local allowed = Comms.CHANNELS[kind]
 	if allowed == nil then
 		return false, L.commsUnknownKind
 	end
-	-- "Share my build with my guild" off: no hello and no snapshot answer, on any channel.
+	-- "Share my spec and gear with my guild" off: no hello and no snapshot answer, on any channel.
 	if (kind == "hello" or kind == "snapshot!") and not Comms.sharing() then
 		return false, L.commsSharingOff
 	end
@@ -516,12 +496,7 @@ function Comms.on(kind, handler)
 	table.insert(handlers[kind], handler)
 end
 
---- One UTF-8 character off the end: a lead byte goes with its continuation bytes.
-local function shorten(name)
-	return (name:gsub("[%z\1-\127\192-\255][\128-\191]*$", ""))
-end
-
---- The player's hello (and snapshot!) fields: level, spec, gear gap, build name, score date.
+--- The player's hello (and snapshot!) fields: level, spec, gear gap, score date.
 --- The spec is Comms.ownSpec's (the one the guild tab's own row shows) and the gear gap
 --- Comms.gearGap's in it, so a guildmate reads the number the player's own row does. Contract 2
 --- makes the gap an integer, so with nothing to score (no weights, no slot's target the client
@@ -529,43 +504,21 @@ end
 --- digits). The score date is the Forever Score record's as_of, or "-" with none.
 function Comms.helloFields()
 	local data = Comms.data or ns.Data
-	local build = Follow.build
 	local classSlug = Talents.playerClassSlug()
 	local ranks = data ~= nil and Talents.readRanks(data) or {}
-	local spec = data ~= nil and Comms.ownSpec(data, build, classSlug, ranks) or nil
+	local spec = data ~= nil and Comms.ownSpec(data, classSlug, ranks) or nil
 	local gap = Comms.gearGap(data, spec) or 0
 	local record = Score.forCharacter(Compat.playerName() or "")
 	local asOf = record ~= nil and type(record.as_of) == "string" and record.as_of or "-"
-	local fields = { Compat.playerLevel() or 0, spec or "-", gap, build ~= nil and build.name or "", asOf }
-	-- A build name that would take the message past 255 bytes is shortened, never split.
-	while Comms.encode("hello", fields) == nil and fields[4] ~= "" do
-		fields[4] = shorten(fields[4])
-	end
-	return fields
+	return { Compat.playerLevel() or 0, spec or "-", gap, asOf }
 end
 
---- The tree an active build is for, as a spec slug: the build's own `spec` (a data default
---- carries one), else the class tree its plan spends the most points in ("hunter-marksmanship"
---- for a Marksmanship plan, whatever is spent so far); nil when neither says.
-function Comms.buildSpec(data, build)
-	return Follow.buildSpec(data, build)
-end
-
---- The player's spec as the guild sees it: the active build's (Comms.buildSpec), else the
---- talents' leading tree (Gear.specOf, the chip's); nil without either. The hello names it,
---- the gear gap is measured in it, and the guild tab's own row shows it (L5.1 fix round 2: the
---- unit word comes from the spec the row shows).
-function Comms.ownSpec(data, build, classSlug, ranks)
-	local spec = Comms.buildSpec(data, build)
-	if spec ~= nil then
-		return spec
-	end
-	if classSlug == nil or type(data) ~= "table" or type(data.classes) ~= "table"
-		or type(data.classes[classSlug]) ~= "table" then
-		return nil
-	end
-	local ok, talentSpec = pcall(Gear.specOf, data, classSlug, ranks or {})
-	return ok and talentSpec or nil
+--- The player's spec as the guild sees it: the tree the player's own talents lead, else the
+--- spec answered on the chip's question (Context.currentSpec, raid first ruling 1); nil without
+--- either. The hello names it, the gear gap is measured in it, and the guild tab's own row
+--- shows it (L5.1 fix round 2: the unit word comes from the spec the row shows).
+function Comms.ownSpec(data, classSlug, ranks)
+	return Context.currentSpec(data, classSlug, ranks or {})
 end
 
 --- The player's gear gap in `spec` (L5.1 fix round 3: it follows the tooltip's targets). Every
@@ -605,8 +558,8 @@ function Comms.ownPlan(data, spec, equipped, level, faction)
 		return nil
 	end
 	-- The item tooltip reads the same targets (Progress.targetFor) in the talents' spec (Gear.specOf,
-	-- as Chip.scoredUpgrades does); the gap is in Comms.ownSpec's, the build's own, the spec the
-	-- guild row shows and the hello names. The two agree whenever the talents lead in the build's tree.
+	-- as Chip.scoredUpgrades does); the gap is in Comms.ownSpec's, the spec the guild row shows and
+	-- the hello names.
 	local tooltip = ns.ItemTooltip
 	-- The BiS is the shown style's own bands where it has them (Context.bisSpec); the weights stay the spec's.
 	local bisSpec = Context.bisSpec(data, spec, { level = level })
@@ -632,20 +585,15 @@ function Comms.gapUnit(data, spec, level) -- luacheck: ignore 212/level
 	return row.healing == true and "hps" or "dps"
 end
 
---- Whether "Share my build with my guild" is on: off, no hello goes and no snapshot
---- request is answered.
+--- Whether sharing with the guild is on: off, no hello goes and no snapshot request is answered.
 function Comms.sharing()
 	return Prefs.flag("broadcast") ~= false
 end
 
---- The hello as sent: the hello fields, then the addon's version (Comms.OPTIONAL). A build name
---- that would take the message past 255 bytes is shortened, never split.
+--- The hello as sent: the hello fields, then the addon's version (Comms.OPTIONAL).
 function Comms.helloMessageFields()
 	local fields = Comms.helloFields()
 	fields[#fields + 1] = Comms.addonVersion()
-	while Comms.encode("hello", fields) == nil and fields[4] ~= "" do
-		fields[4] = shorten(fields[4])
-	end
 	return fields
 end
 
@@ -723,28 +671,6 @@ local function isSelf(sender)
 	return name == short or name == Compat.playerName()
 end
 
---- The name a unit API takes for a sender: the bare name on the player's own realm.
-local function unitOf(sender)
-	local name, realm = senderParts(sender)
-	local _, ownRealm = Theme.playerNameRealm()
-	if realm == nil or realm == ownRealm then
-		return name
-	end
-	return sender
-end
-
---- Whether a push from `sender` may be heard: an officer of this player's guild (a rank that passes
---- the hub's one officer gate, Hub.officerRank) or the group's leader, as this client sees them.
-function Comms.mayPush(sender)
-	local unit = unitOf(sender)
-	-- The hub loads after this file: reached at call time.
-	local Hub = ns.Hub or require("Hub")
-	if Hub.officerRank(Theme.guildRankOf(sender, unit)) then
-		return true
-	end
-	return Theme.isGroupLeader(unit)
-end
-
 --- Forget senders not heard from for an hour.
 function Comms.prune(now)
 	now = now or Theme.now()
@@ -762,7 +688,7 @@ local function remember(sender, named, channel, now, kind)
 	local readiness = kind == "snapshot!" and Comms.readiness(named) or nil
 	Comms.seen[sender] = {
 		level = tonumber(named.level), spec = named.spec, gearGap = tonumber(named.gearGap),
-		buildName = named.buildName, scoreDate = named.scoreDate, channel = channel, time = now,
+		scoreDate = named.scoreDate, channel = channel, time = now,
 		readiness = readiness or (before ~= nil and before.readiness or nil),
 		readinessTime = readiness ~= nil and now or (before ~= nil and before.readinessTime or nil),
 	}
@@ -783,15 +709,11 @@ local function protect(action, ...)
 	return ok
 end
 
---- The snapshot! fields: the hello's, then the readiness (Comms.readinessFields). A build name
---- that would take the message past 255 bytes is shortened, never split.
+--- The snapshot! fields: the hello's, then the readiness (Comms.readinessFields).
 function Comms.snapshotFields()
 	local fields = Comms.helloFields()
 	for _, value in ipairs(Comms.readinessFields()) do
 		fields[#fields + 1] = value
-	end
-	while Comms.encode("snapshot!", fields) == nil and fields[4] ~= "" do
-		fields[4] = shorten(fields[4])
 	end
 	return fields
 end
@@ -833,19 +755,6 @@ function Comms.onEvent(prefix, text, channel, sender)
 		if Comms.CHANNELS["snapshot!"][channel] and waitFor("snapshot!", channel, now) == nil then
 			protect(answerSnapshot, channel)
 		end
-	elseif kind == "push" then
-		if not Comms.mayPush(sender) then
-			drop()
-			return false
-		end
-		-- One chat line per sender per code: the same push again inside the limit is not heard.
-		local pushKey = sender .. "|" .. tostring(named.buildCode)
-		local lastPush = lastPushFrom[pushKey]
-		if lastPush ~= nil and now - lastPush < Comms.LIMITS.push then
-			drop()
-			return false
-		end
-		lastPushFrom[pushKey] = now
 	elseif kind == "loot?" then
 		openLoot[named.lootId] = now
 	elseif kind == "loot!" then
@@ -881,7 +790,6 @@ function Comms.seenLines()
 		local specName = Talents.titleCase(entry.spec)
 		lines[#lines + 1] = string.format(L.commsSeenLine, sender, entry.level or 0, specName,
 			entry.gearGap or 0,
-			(entry.buildName ~= nil and entry.buildName ~= "") and entry.buildName or L.commsSeenNoBuild,
 			asOf ~= nil and string.format(L.scoreAsOf, asOf) or L.commsSeenNoScore,
 			math.floor((now - entry.time) / 60))
 	end

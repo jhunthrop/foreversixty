@@ -10,7 +10,6 @@ local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local Theme = ns.Theme or require("Theme")
 local Compat = ns.Compat or require("Compat")
-local Follow = ns.Follow or require("Follow")
 local Gear = ns.Gear or require("Gear")
 local Progress = ns.Progress or require("Progress")
 local Sources = ns.Sources or require("Sources")
@@ -186,11 +185,11 @@ function GroupMembers.memberGear(data, spec, level, faction, items)
 	return { gap = plan.gap, unit = plan.unit, cold = plan.cold, weakest = weakestOf(plan, equipped, data) }
 end
 
---- The player's spec as their own row shows it (Comms.ownSpec: the build's, else the talents'
---- leading tree, Gear.specOf); the ready check asks the imbue in it too (fix round 4, A).
+--- The player's spec as their own row shows it (Comms.ownSpec: the talents' leading tree, else
+--- the spec answered on the chip); the ready check asks the imbue in it too (fix round 4, A).
 function GroupMembers.ownSpec(data)
 	local ranks = type(data) == "table" and type(data.classes) == "table" and Talents.readRanks(data) or {}
-	return Comms.ownSpec(data, Follow.build, Talents.playerClassSlug(), ranks)
+	return Comms.ownSpec(data, Talents.playerClassSlug(), ranks)
 end
 
 --- Another member's spec as their row shows it (their addon's, else the
@@ -204,9 +203,8 @@ function GroupMembers.shownSpec(unit, name, realm, ownRealm, now)
 end
 
 --- The player's own row's fields, read on this client (the chip's and the guild row's path:
---- Comms.ownSpec, Comms.ownPlan over what is worn, Follow.buildName): { live, inspect, gear }.
+--- Comms.ownSpec, Comms.ownPlan over what is worn): { live, inspect, gear }.
 local function ownFields(data)
-	local build = Follow.build
 	local spec = GroupMembers.ownSpec(data)
 	local equipped = Gear.readEquipped()
 	local ok, plan = pcall(Comms.ownPlan, data, spec, equipped)
@@ -216,7 +214,6 @@ local function ownFields(data)
 	local live = {
 		spec = spec, gearGap = plan ~= nil and plan.gap or nil, unit = plan ~= nil and plan.unit or nil,
 		cold = plan ~= nil and plan.cold or nil, gapExact = plan ~= nil and plan.exact or nil,
-		buildName = build ~= nil and type(data) == "table" and Follow.buildName(data, build) or nil,
 	}
 	return live, Inspect.readSelf(), gear
 end
@@ -272,7 +269,7 @@ function GroupMembers.inspectAll()
 end
 
 --- The inspects queued and one snapshot? on the group's channel (through Comms, at most once a minute,
---- never while "Share my build with my guild" is off), so members with the addon answer.
+--- never while "Share my spec and gear with my guild" is off), so members with the addon answer.
 function GroupMembers.askLive()
 	GroupMembers.inspectAll()
 	local channel = GroupMembers.channel()

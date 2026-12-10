@@ -170,8 +170,8 @@ describe("Comms.ownSpec and Inspect under the rule", function()
 
 	it("names no spec in the hello for an undecided character", function()
 		local Comms = helper.load("Comms")
-		assert.is_nil(Comms.ownSpec(DATA, nil, "paladin", { [1] = { ["1:1"] = 2 }, [3] = { ["1:2"] = 2 } }))
-		assert.are.equal("paladin-retribution", Comms.ownSpec(DATA, nil, "paladin", { [3] = { ["1:2"] = 2 } }))
+		assert.is_nil(Comms.ownSpec(DATA, "paladin", { [1] = { ["1:1"] = 2 }, [3] = { ["1:2"] = 2 } }))
+		assert.are.equal("paladin-retribution", Comms.ownSpec(DATA, "paladin", { [3] = { ["1:2"] = 2 } }))
 	end)
 
 	it("records no spec for an inspected player whose points split, and the tree when they do not", function()

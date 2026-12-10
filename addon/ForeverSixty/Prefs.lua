@@ -33,8 +33,8 @@ Prefs.DEFAULTS = {
 	-- the item's fact.
 	hub = { point = "", x = 0, y = 0, tab = "", seen = {} },
 	-- Score badges in chat ("Score badges in chat", L4.4, surfaces/ChatBadges.lua), and this
-	-- player's own hello on GUILD and answer to a snapshot request ("Share my build with my
-	-- guild").
+	-- player's own hello on GUILD and answer to a snapshot request ("Share my spec and gear
+	-- with my guild").
 	badges = true,
 	broadcast = true,
 	-- The talent window's marks (spec section 4.2): the ring, the badges and the strip, all
