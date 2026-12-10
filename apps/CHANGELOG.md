@@ -7,6 +7,8 @@ characters; TestFlight's "What to Test" at 4,000.
 
 ## Unreleased
 
+## 0.1.0 (24), 2026-12-10
+
 - The app icon is the Forever Sixty oxblood seal on leather, the same seal the website and the companion wear.
 - The seal inside the app, on the sign-in page and in the notifications, is the new oxblood seal too.
 
