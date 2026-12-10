@@ -44,7 +44,7 @@ fun TalentRankSheet(model: TalentSheetModel, build: String, onDismiss: () -> Uni
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = full),
-        containerColor = FsColor.raised,
+        containerColor = FsColor.ledgerSurfacePanel,
     ) {
         TalentRankContent(model, build)
     }
@@ -56,7 +56,7 @@ fun TalentRankContent(model: TalentSheetModel, build: String) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(FsColor.raised)
+            .background(FsColor.ledgerSurfacePanel)
             .verticalScroll(rememberScrollState())
             .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp)
             .navigationBarsPadding(),
@@ -66,8 +66,8 @@ fun TalentRankContent(model: TalentSheetModel, build: String) {
             val face = if (model.state == TalentCellState.Locked) TalentCellState.Open else model.state
             TalentIconTile(model.talent, face, build, size = 56.dp)
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(model.talent.name, style = ScaledType.name, color = FsColor.strong, modifier = Modifier.semantics { heading() })
-                Text(stringResource(R.string.talents_rank, model.rank, model.talent.maxRank), style = ScaledType.tabularMeta, color = FsColor.muted)
+                Text(model.talent.name, style = ScaledType.name, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+                Text(stringResource(R.string.talents_rank, model.rank, model.talent.maxRank), style = ScaledType.tabularMeta, color = FsColor.ledgerInk2)
             }
         }
         val panel = RoundedCornerShape(FsRadius.legacyControl)
@@ -75,11 +75,11 @@ fun TalentRankContent(model: TalentSheetModel, build: String) {
             Modifier.fillMaxWidth().background(GameColors.tooltipPanel, panel).border(1.dp, GameColors.iconLine, panel).padding(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            model.current?.let { Text(it, style = ScaledType.body, color = FsColor.text) }
+            model.current?.let { Text(it, style = ScaledType.body, color = FsColor.ledgerInk1) }
             model.next?.let { next ->
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Label12(stringResource(R.string.talents_nextRank))
-                    Text(next, style = ScaledType.body, color = FsColor.muted)
+                    Text(next, style = ScaledType.body, color = FsColor.ledgerInk2)
                 }
             }
             model.requirements.forEach { Text(it, style = ScaledType.body, color = FsColor.wipe) }
@@ -88,10 +88,10 @@ fun TalentRankContent(model: TalentSheetModel, build: String) {
             Text(
                 line,
                 style = ScaledType.bodyStrong,
-                color = FsColor.strong,
+                color = FsColor.ledgerInk1,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .dashedBorder(if (model.isOver) FsColor.wipe else FsColor.gold, FsRadius.legacyControl, 1.5.dp)
+                    .dashedBorder(if (model.isOver) FsColor.wipe else FsColor.ledgerMetalGilt, FsRadius.legacyControl, 1.5.dp)
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             )
         }

@@ -358,6 +358,7 @@ fun RaidsRoute(
                     back = { feature.navigator.pop() },
                     requestPermission = requestPermission,
                     toCover = top.toCover,
+                    openNotAnswered = { feature.navigator.push(RaidsDestination.NotAnswered(top.guild, top.raid)) },
                 )
             }
             is RaidsDestination.NotAnswered -> {

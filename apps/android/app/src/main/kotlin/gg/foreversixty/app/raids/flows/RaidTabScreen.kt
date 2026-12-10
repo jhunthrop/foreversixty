@@ -3,6 +3,10 @@ package gg.foreversixty.app.raids.flows
 import gg.foreversixty.app.raids.logic.AssignmentEncounterLine
 import gg.foreversixty.app.raids.logic.RaidJobLine
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -164,7 +168,7 @@ fun RaidTabScreen(
 private fun Lone(title: String, lines: List<String>, button: @Composable () -> Unit) {
     FlowSection(title, top = 0.dp, panel = PanelFrame.None) {
         lines.forEachIndexed { index, line ->
-            FlowNote(line, Modifier.padding(top = FsSpace.space2), color = if (index == 0 && lines.size > 1) FsColor.strong else FsColor.text)
+            FlowNote(line, Modifier.padding(top = FsSpace.space2), color = if (index == 0 && lines.size > 1) FsColor.ledgerInk1 else FsColor.ledgerInk1)
         }
         button()
     }
@@ -179,7 +183,7 @@ private fun NoGuild(view: RaidTabView.NoGuild, actions: RaidTabActions) {
                 FlowRow(guild.name, guild.line, last = index == view.guilds.lastIndex, trail = {
                     val applied = guild.applied
                     if (applied != null) {
-                        FlowNote(applied, color = FsColor.muted)
+                        FlowNote(applied, color = FsColor.ledgerInk2)
                     } else {
                         FlowButton(stringResource(R.string.raid_tab_apply), { actions.onApply(guild) }, RAID_TARGET)
                     }
@@ -197,7 +201,7 @@ private fun NoGuild(view: RaidTabView.NoGuild, actions: RaidTabActions) {
 /** Under 60: one quiet line on the ground, never a block. */
 @Composable
 private fun RaidsOpenLine(text: String) {
-    FlowNote(text, Modifier.fillMaxWidth().testTag("guild-raids-open"), color = FsColor.text)
+    FlowNote(text, Modifier.fillMaxWidth().testTag("guild-raids-open"), color = FsColor.ledgerInk1)
 }
 
 @Composable
@@ -205,8 +209,8 @@ private fun Guild(view: RaidTabView.Guild, actions: RaidTabActions) {
     val live = view.live
     val next = view.next
     val tab = view.tab
-    // Under 60 the guild leads (spec 2.1); at 60 the raid does (2.2).
-    if (tab != null && tab.leveler) GuildHeadBlock(tab.head, tab.spread)
+    // The guild leads the tab at every level (board android-2); its spread only under 60 (spec 2.1).
+    if (tab != null) GuildHeadBlock(tab.head, tab.spread.takeIf { tab.leveler }, tab.officer, actions.guild.onOfficer)
     when {
         live != null -> RaidNightBlock(live, view.roles)
         next != null -> {
@@ -231,7 +235,7 @@ private fun Guild(view: RaidTabView.Guild, actions: RaidTabActions) {
         }
         else -> {
             FlowBlock(ParityRegion.section(NEXT_RAID_REGION), top = 0.dp) {
-                FlowPanel { FlowNote(stringResource(R.string.raid_tab_noRaid), Modifier.padding(vertical = FsSpace.space2), color = FsColor.text) }
+                FlowPanel { FlowNote(stringResource(R.string.raid_tab_noRaid), Modifier.padding(vertical = FsSpace.space2), color = FsColor.ledgerInk1) }
             }
             view.raidsOpen?.let { RaidsOpenLine(it) }
         }
@@ -277,17 +281,24 @@ private fun NeedsSection(view: RaidTabView.Guild, actions: RaidTabActions) {
     }
 }
 
-/** The raid's notes under the head, two lines; the raid page has the rest. */
+/**
+ * The raid's notes under the head, at most three lines; a longer note ends in a quiet `More` that
+ * opens the raid page, where the whole note reads.
+ */
 @Composable
-internal fun RaidNotes(html: String) {
-    Text(
-        NotesText.annotated(html, FsColor.gold),
-        style = SUB,
-        color = FsColor.text,
-        maxLines = NOTES_LINES,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(top = FsSpace.space2),
-    )
+internal fun RaidNotes(html: String, onMore: () -> Unit) {
+    var cut by remember(html) { mutableStateOf(false) }
+    Column(Modifier.padding(top = FsSpace.space2)) {
+        Text(
+            NotesText.annotated(html, FsColor.ledgerMetalGilt),
+            style = SUB,
+            color = FsColor.ledgerInk1,
+            maxLines = NOTES_LINES,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { cut = it.hasVisualOverflow },
+        )
+        if (cut) FlowLink(stringResource(R.string.raids_note_more), Modifier.padding(top = FsSpace.space1), onMore)
+    }
 }
 
 @Composable
@@ -317,11 +328,11 @@ fun ReadyList(items: List<ReadyItem>, stamp: String?, onWhere: (ReadyItem) -> Un
             subLink = where?.takeIf { inlineWhere }?.let { FlowSubLink(it) { onWhere(item) } },
         )
     }
-    stamp?.let { Column(Modifier.padding(top = FsSpace.space2, bottom = FsSpace.space2)) { FlowNote(it, color = FsColor.muted) } }
+    stamp?.let { Column(Modifier.padding(top = FsSpace.space2, bottom = FsSpace.space2)) { FlowNote(it, color = FsColor.ledgerInk2) } }
 }
 
 /** The Raid tab's region for its head: the old Next raid section's name, so every state keeps one. */
 private const val NEXT_RAID_REGION = "Next raid"
 
 /** The notes' lines on the tab (round 2); the raid page shows them whole. */
-private const val NOTES_LINES = 2
+private const val NOTES_LINES = 3

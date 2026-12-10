@@ -28,7 +28,6 @@ import gg.foreversixty.app.navigation.DeepLink
 import gg.foreversixty.app.push.PushNotifier
 import gg.foreversixty.app.raids.push.RaidNotificationActions
 import gg.foreversixty.app.raids.push.RaidPushCategory
-import gg.foreversixty.app.raids.logic.SignupState
 import gg.foreversixty.app.widgets.logic.RaidLiveContent
 import gg.foreversixty.app.widgets.logic.SimLive
 import gg.foreversixty.app.widgets.logic.SimLiveContent
@@ -82,7 +81,7 @@ class LiveNotifier(private val context: Context) {
 
         /**
          * Raid night (spec F2, mock m-android-lock), one body (layout notification_raid_live): the zone with
-         * its icon, `Olympus XXVII · You are In` and the countdown big beside them, red inside 10 minutes;
+         * its icon, `Olympus XXVII · Going` and the countdown big beside them, red inside 10 minutes;
          * expanded, the time and who is coming and In, Late, Bench and Out answering in place through the
          * raids lane's receiver. Cancelled: the zone and `Cancelled`, gone after 5 minutes.
          */
@@ -117,7 +116,7 @@ class LiveNotifier(private val context: Context) {
                 .build()
         }
 
-        /** The raid-night body: the top row always; the line and the four answers (SignupState's order) when [answers] are given. */
+        /** The raid-night body: the top row always; the line and the push's answers (Going, Late, Can't) when [answers] are given. */
         private fun liveBody(context: Context, content: RaidLiveContent, zoneIcon: Bitmap?, countdownMillis: Long, answers: List<NotificationCompat.Action>): RemoteViews =
             RemoteViews(context.packageName, R.layout.notification_raid_live).apply {
                 if (zoneIcon != null) setImageViewBitmap(R.id.live_icon, zoneIcon) else setViewVisibility(R.id.live_icon, View.GONE)
@@ -128,7 +127,9 @@ class LiveNotifier(private val context: Context) {
                 if (countdownMillis < URGENT_MILLIS) setTextColor(R.id.live_countdown, FsColor.wipe.toArgb())
                 if (answers.isEmpty() || content.line == null) setViewVisibility(R.id.live_line, View.GONE) else setTextViewText(R.id.live_line, content.line)
                 if (answers.isEmpty()) setViewVisibility(R.id.live_answers, View.GONE)
-                SignupState.QUICK.zip(ANSWER_VIEWS).zip(answers) { (state, view), action ->
+                // Bench stays on the raid page (board android-7): its pill is never drawn.
+                setViewVisibility(R.id.live_bench, View.GONE)
+                RaidNotificationActions.PUSH_ANSWERS.zip(ANSWER_VIEWS).zip(answers) { (state, view), action ->
                     setTextViewText(view, action.title)
                     setOnClickPendingIntent(view, action.actionIntent)
                     if (state == content.answer) {
@@ -141,11 +142,11 @@ class LiveNotifier(private val context: Context) {
         /** Inside 10 minutes the countdown turns red (the pull is close). */
         private const val URGENT_MILLIS = 10L * 60 * 1000
 
-        /** The answer pills, in SignupState.QUICK's order (In, Late, Bench, Out). */
-        private val ANSWER_VIEWS = listOf(R.id.live_in, R.id.live_late, R.id.live_bench, R.id.live_out)
+        /** The answer pills, in RaidNotificationActions.PUSH_ANSWERS' order (Going, Late, Can't). */
+        private val ANSWER_VIEWS = listOf(R.id.live_in, R.id.live_late, R.id.live_out)
 
         fun simNotification(context: Context, sim: SimLive, content: SimLiveContent): Notification {
-            // The seal's turquoise tints the icon, like every notification; the bar below matches it.
+            // The ledger's gilt tints the icon, like every notification; the bar below matches it.
             val builder = PushNotifier.builder(context, CHANNEL_SIMS)
                 .setContentTitle(content.title)
                 .setContentText(content.text)

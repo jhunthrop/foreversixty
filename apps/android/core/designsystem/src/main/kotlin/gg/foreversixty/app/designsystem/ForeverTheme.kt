@@ -11,33 +11,35 @@ import androidx.compose.ui.unit.TextUnit
 
 /**
  * Material 3 mapped onto the generated tokens (Tokens.kt: FsColor, FsType, FsTextSize, FsRadius,
- * FsSpace, from design/tokens/tokens.json), in round 5's look (design/specs/2026-11-09-directions.md,
- * Mobile): the painted earth ground (Surfaces.kt `screenGround`), brown-black panels, the teal
- * primary and their blue secondary, the nav-bar teal-black behind the navigation bar. The site is dark only, so the app is too. The faces are FsFont's
- * (Open Sans for body, labels and figures; Marcellus for titles), from apps/shared/fonts through
- * the forever.shared-fonts plugin (res/font).
+ * FsSpace, from design/tokens/tokens.json) in the dark ledger (design/mocks/_ledger/ledger.css):
+ * the canvas ground, panel faces, chrome leather behind the bars, oxblood for the one primary
+ * action, bronze for secondary, gilt for selection and accents. Native controls take only the tint;
+ * the ledger materials (leather, plates, enamel buttons) come from Ledger.kt, Surfaces.kt and
+ * BrandButton.kt. The site is dark only, so the app is too. The faces are FsFont's (Open Sans for
+ * body, labels and figures; Marcellus for titles), from apps/shared/fonts through the
+ * forever.shared-fonts plugin (res/font).
  */
 private val ForeverColors = darkColorScheme(
-    primary = FsColor.teal,
-    onPrimary = FsColor.strong,
-    primaryContainer = FsColor.tealEdge,
-    onPrimaryContainer = FsColor.strong,
-    secondary = FsColor.blue,
-    onSecondary = FsColor.strong,
-    secondaryContainer = FsColor.cardTop,
-    onSecondaryContainer = FsColor.gold,
-    tertiary = FsColor.gold,
-    // The deepest well: a screen that paints nothing of its own; the painted ground is
-    // `Modifier.screenGround()`, taken screen by screen as each tab lane restyles it.
-    background = FsColor.bg,
-    onBackground = FsColor.text,
-    surface = FsColor.raised,
-    onSurface = FsColor.text,
-    surfaceVariant = FsColor.cardTop,
-    onSurfaceVariant = FsColor.muted,
-    surfaceContainer = FsColor.navBar,
-    outline = FsColor.line,
-    error = FsColor.wipe,
+    primary = FsColor.ledgerOxblood,
+    onPrimary = FsColor.ledgerRibbonInk,
+    primaryContainer = FsColor.ledgerOxbloodLo,
+    onPrimaryContainer = FsColor.ledgerRibbonInk,
+    secondary = FsColor.ledgerBronzeHi,
+    onSecondary = FsColor.ledgerInk1,
+    secondaryContainer = FsColor.ledgerSurfaceRaised,
+    onSecondaryContainer = FsColor.ledgerMetalGilt,
+    tertiary = FsColor.ledgerMetalGilt,
+    background = FsColor.ledgerSurfaceCanvas,
+    onBackground = FsColor.ledgerInk1,
+    surface = FsColor.ledgerSurfacePanel,
+    onSurface = FsColor.ledgerInk1,
+    surfaceVariant = FsColor.ledgerSurfaceRaised,
+    onSurfaceVariant = FsColor.ledgerInk2,
+    surfaceContainer = FsColor.ledgerSurfaceChrome,
+    surfaceContainerHigh = FsColor.ledgerSurfaceRaised,
+    outline = FsColor.ledgerLineInset,
+    outlineVariant = FsColor.ledgerRuleGiltSoft,
+    error = FsColor.ledgerDangerInk,
 )
 
 private fun styled(family: FontFamily, weight: FontWeight, size: TextUnit) =

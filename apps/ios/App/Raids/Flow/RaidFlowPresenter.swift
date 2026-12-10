@@ -145,10 +145,13 @@ struct RaidFlowPresenter {
             ("dps", Copy.homeRaidDamage, target.map { $0.melee + $0.ranged }),
         ]
         let counts = RaidRoleCounts.of(raid)
+        let late = RaidRoleCounts.late(raid)
         return groups.compactMap { group in
             let people = coming.filter { Self.roleGroup($0.role) == group.wire }
             guard !people.isEmpty || group.want != nil else { return nil }
             var line = Self.roleLine(group.label, people: people.map { ($0.name, $0.className, $0.state, $0.lateMinutes) }, want: group.want)
+            // The figure counts Going (web and Discord rule); the Late stay named and counted beside it.
+            line = line.counting(going: counts.count(group.wire), late: late.count(group.wire))
             // The split is the count model's, so `Damage 15` always reads `7 melee, 8 ranged` (row 1).
             if group.wire == RaidRoleCounts.dps, counts.damage > 0 {
                 line.split = Copy.raidTabDamageSplit(melee: counts.melee, ranged: counts.ranged)

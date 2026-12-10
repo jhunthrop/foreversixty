@@ -56,14 +56,14 @@ import gg.foreversixty.app.planner.logic.PlannerShare
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlannerSheet(onDismiss: () -> Unit, content: @Composable () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = FsColor.raised) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = FsColor.ledgerSurfacePanel) {
         content()
     }
 }
 
 @Composable
 private fun SheetTitle(text: String) {
-    Text(text, style = ScaledType.sec, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+    Text(text, style = ScaledType.sec, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
 }
 
 /** The Race chip's sheet: the class's legal races (combos.json), the current one ticked. */
@@ -78,8 +78,8 @@ fun RaceSheetContent(races: List<RaceInfo>, current: String?, choose: (String) -
                     Modifier.fillMaxWidth().heightIn(min = 52.dp).selectable(selected, role = Role.RadioButton) { choose(race.slug) },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(race.name, style = ScaledType.body, color = if (selected) FsColor.strong else FsColor.text, modifier = Modifier.weight(1f))
-                    if (selected) Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(20.dp))
+                    Text(race.name, style = ScaledType.body, color = if (selected) FsColor.ledgerInk1 else FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+                    if (selected) Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -93,10 +93,10 @@ fun LevelSheetContent(level: Int, minLevel: Int, change: (Int) -> Unit) {
         SheetTitle(stringResource(R.string.plan_levelSheet))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             StepButton(painterResource(R.drawable.ic_minus), stringResource(R.string.plan_level, level - 1), level > minLevel, { change(level - 1) })
-            Text(level.toString(), style = ScaledType.tabularDay, color = FsColor.strong)
+            Text(level.toString(), style = ScaledType.tabularDay, color = FsColor.ledgerInk1)
             StepButton(rememberVectorPainter(Icons.Filled.Add), stringResource(R.string.plan_level, level + 1), level < PlannerEditor.MAX_LEVEL, { change(level + 1) })
         }
-        Text(stringResource(R.string.plan_levelSheetLine, PlannerRules.pointsAvailable(level)), style = ScaledType.meta, color = FsColor.muted)
+        Text(stringResource(R.string.plan_levelSheetLine, PlannerRules.pointsAvailable(level)), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -111,13 +111,13 @@ fun ResetDialog(points: Int, clear: () -> Unit, cancel: () -> Unit) {
         // A stray tap on the scrim never answers the question; Back still cancels.
         properties = DialogProperties(dismissOnClickOutside = false),
     ) {
-        Surface(Modifier.widthIn(min = DIALOG_MIN_WIDTH), shape = RoundedCornerShape(DIALOG_RADIUS), color = FsColor.raised) {
+        Surface(Modifier.widthIn(min = DIALOG_MIN_WIDTH), shape = RoundedCornerShape(DIALOG_RADIUS), color = FsColor.ledgerSurfacePanel) {
             Column(
                 Modifier.width(IntrinsicSize.Max).padding(start = DIALOG_PADDING, end = DIALOG_PADDING, top = DIALOG_PADDING, bottom = 16.dp),
             ) {
-                Text(stringResource(R.string.plan_resetConfirm, points), style = ScaledType.lead, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+                Text(stringResource(R.string.plan_resetConfirm, points), style = ScaledType.lead, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
                 Row(Modifier.fillMaxWidth().padding(top = DIALOG_PADDING - BUTTON_INSET), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                    TextButton(onClick = cancel) { Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.text) }
+                    TextButton(onClick = cancel) { Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1) }
                     TextButton(onClick = clear) { Text(stringResource(R.string.plan_resetProceed), style = ScaledType.bodyStrong, color = FsColor.wipe) }
                 }
             }
@@ -147,7 +147,7 @@ fun ShareSheetContent(state: ShareSheetState, onTitle: (String) -> Unit, proceed
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SheetTitle(stringResource(R.string.plan_shareTitle))
-        Text(stringResource(R.string.plan_shareIntro), style = ScaledType.body, color = FsColor.text)
+        Text(stringResource(R.string.plan_shareIntro), style = ScaledType.body, color = FsColor.ledgerInk1)
         val title = PlannerShare.cleanTitle(state.title)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Bullet(stringResource(R.string.plan_shareFieldClassRace))
@@ -164,27 +164,27 @@ fun ShareSheetContent(state: ShareSheetState, onTitle: (String) -> Unit, proceed
             trailingIcon = {
                 Text(
                     stringResource(R.string.plan_shareTitleCount, state.title.length, PlannerShare.TITLE_MAX),
-                    style = ScaledType.tabularMeta, color = FsColor.muted, modifier = Modifier.padding(end = 12.dp),
+                    style = ScaledType.tabularMeta, color = FsColor.ledgerInk2, modifier = Modifier.padding(end = 12.dp),
                 )
             },
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = FsColor.strong, unfocusedTextColor = FsColor.strong,
-                focusedBorderColor = FsColor.gold, unfocusedBorderColor = FsColor.line, cursorColor = FsColor.gold,
+                focusedTextColor = FsColor.ledgerInk1, unfocusedTextColor = FsColor.ledgerInk1,
+                focusedBorderColor = FsColor.ledgerMetalGilt, unfocusedBorderColor = FsColor.line, cursorColor = FsColor.ledgerMetalGilt,
             ),
             modifier = Modifier.fillMaxWidth(),
         )
         BrandButton(stringResource(R.string.plan_shareProceed), BrandButtonKind.Primary, proceed, busy = state.sharing, height = 48.dp)
         BrandButton(stringResource(R.string.common_cancel), BrandButtonKind.Quiet, cancel, enabled = !state.sharing, height = 48.dp)
-        if (state.signedIn) Text(stringResource(R.string.plan_shareSignedIn), style = ScaledType.meta, color = FsColor.muted)
+        if (state.signedIn) Text(stringResource(R.string.plan_shareSignedIn), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
 @Composable
 private fun Bullet(text: String) {
     Row {
-        Text(BULLET, style = ScaledType.body, color = FsColor.muted)
+        Text(BULLET, style = ScaledType.body, color = FsColor.ledgerInk2)
         Spacer(Modifier.width(6.dp))
-        Text(text, style = ScaledType.body, color = FsColor.text)
+        Text(text, style = ScaledType.body, color = FsColor.ledgerInk1)
     }
 }
 

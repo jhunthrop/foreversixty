@@ -22,7 +22,7 @@ struct IntentQueries: Sendable {
     let answers: IntentAnswers
     let enabled: @Sendable () -> Bool
 
-    /// `Onyxia's Lair, Thursday at 8 pm. You are In. 25 of 40 signed up.`
+    /// `Onyxia's Lair, Thursday at 8 pm. Your answer: Going. 25 of 40 signed up.`
     func nextRaid(character: String?) async -> String {
         await answer { () throws(APIError) -> String in
             let widget = try await calls.widget(character: character)

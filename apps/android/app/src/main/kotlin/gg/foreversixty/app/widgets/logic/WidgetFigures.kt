@@ -42,6 +42,8 @@ data class RaidFigures(
     val inlineAnswer: String? = null,
     val signedUp: String? = null,
     val size: Int? = null,
+    /** Signed up out of the size, 0 to 1, for the card's gilt meter; null without a size. */
+    val filled: Float? = null,
     val stale: String? = null,
     val buttons: Boolean = false,
     /** The answer checked on the 4 x 2 widget: the pending press, else the snapshot's. */
@@ -59,7 +61,7 @@ data class RaidFigures(
     val liveCancelled: Boolean = false,
     /** The ongoing notification's line: `Starts 8:00 pm CST · 18 in, 3 late · 2 tanks, 5 heals`. */
     val liveLine: String? = null,
-    /** The ongoing notification's answer: `Olympus XXVII · You are In`. */
+    /** The ongoing notification's answer: `Olympus XXVII · Going`. */
     val liveAnswer: String? = null,
     /** The zone's icon (`inv_misc_head_dragon_black`), the notification's large icon. */
     val zoneIcon: String? = null,
@@ -86,6 +88,8 @@ data class UpgradeFigures(
     /** The next upgrade's gain, `+14.5 DPS`, and its item with where it comes from (`Lionheart Helm, Blacksmithing`). */
     val gain: String? = null,
     val item: String? = null,
+    /** The next upgrade's slot and where it comes from, `Head · Blacksmithing` (round 2 MUST 8). */
+    val where: String? = null,
 )
 
 /**
@@ -157,6 +161,7 @@ class WidgetFigures(private val res: Resources, private val zone: ZoneId = ZoneI
             time = time, timeShort = timeShort,
             inline = res.getString(R.string.widget_inline, raid.zoneName, timeShort, inlineAnswer), inlineAnswer = inlineAnswer,
             you = res.getString(R.string.widget_you, answer), signedUp = signedUp, size = raid.size,
+            filled = raid.size?.takeIf { it > 0 }?.let { (raid.signedUp.toFloat() / it).coerceIn(0f, 1f) },
             stale = stale, buttons = raid.canSignUp && raid.status == STATUS_OPEN, checked = state,
             notSaved = overlay?.takeIf { it.isFailed(now) }?.signupState, asksSpec = asksSpec,
             liveActive = live != null, liveTitle = live?.first, liveUntil = live?.second,
@@ -194,7 +199,7 @@ class WidgetFigures(private val res: Resources, private val zone: ZoneId = ZoneI
     private fun liveLine(invites: Instant?, start: Instant, coming: String?): String {
         val time = invites?.let { res.getString(R.string.live_invitesAt, clock.guildClock(it, zone)) }
             ?: res.getString(R.string.live_startsAt, clock.guildClock(start, zone))
-        return listOfNotNull(time, coming).joinToString(" · ")
+        return listOfNotNull(time, coming).joinToString(SEPARATOR)
     }
 
     /** `18 in, 3 late · 2 tanks, 5 heals` when the server sent all four counts. */
@@ -262,6 +267,7 @@ class WidgetFigures(private val res: Resources, private val zone: ZoneId = ZoneI
             className = className,
             gain = rows.firstOrNull()?.gain,
             item = first?.let { row -> row.pick.sourceLine?.let { res.getString(R.string.widget_card_item, row.pick.name, it) } ?: row.pick.name },
+            where = first?.let { row -> listOfNotNull(row.slotLabel, row.pick.sourceLine).joinToString(SEPARATOR) },
         )
     }
 
@@ -380,3 +386,6 @@ sealed interface Countdown {
         }
     }
 }
+
+/** Between the parts of a line, `Head · Blacksmithing`. */
+private const val SEPARATOR = " · "

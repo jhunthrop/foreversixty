@@ -3,13 +3,15 @@
 // The sign-up PUT's confirmation: the line the apps post in place of a raid notification after
 // a player answered from it without opening the app (spec 2026-11-08-app-flows F1). It is
 // composed here, after the write, so it can hold what only the answer knows: a Late's minutes
-// and the arrival time in the guild's raid time zone.
+// and the arrival time in the guild's raid time zone. The words are push.event.raid* in
+// apps/shared/copy/server.json, the answer word is shared.raid.answer.* (answerWords).
 package guilds
 
 import (
-	"fmt"
+	"strconv"
 	"time"
 
+	"github.com/jhunthrop/foreversixty/api/internal/copygen"
 	"github.com/jhunthrop/foreversixty/api/internal/textfmt"
 )
 
@@ -17,22 +19,6 @@ import (
 type SignupConfirmation struct {
 	Title string `json:"title"`
 	Body  string `json:"body"`
-}
-
-// confirmationCopy is the words of the confirmation.
-var confirmationCopy = struct {
-	Title, LateTitle, Pull, Arriving, NameOnly, Moved string
-	States                                            map[string]string
-}{
-	Title:     "You're %s for %s",
-	LateTitle: "You're Late (%d min) for %s",
-	Pull:      "%s, pull at %s.",
-	Arriving:  "%s, arriving %s.",
-	NameOnly:  "%s.",
-	Moved:     " %s moved to Bench.",
-	States: map[string]string{
-		SignupIn: "In", SignupLate: "Late", SignupBench: "on the Bench", SignupMaybe: "a Maybe", SignupOut: "Out",
-	},
 }
 
 // signupConfirmation words the answer state (with a Late's minutes) for name on raid; moved
@@ -44,19 +30,21 @@ func signupConfirmation(raid RaidView, name, state string, lateMinutes *int16, m
 	}
 	loc := textfmt.Location(tz)
 	pull := raid.StartsAt
-	c := SignupConfirmation{Title: fmt.Sprintf(confirmationCopy.Title, confirmationCopy.States[state], raid.ZoneName)}
+	answer := answerWords[state]
+	c := SignupConfirmation{Title: copygen.Fill(copygen.PushEventRaidAnswered, "{raid}", raid.ZoneName, "{answer}", answer)}
 	switch {
 	case state == SignupLate && lateMinutes != nil:
-		c.Title = fmt.Sprintf(confirmationCopy.LateTitle, *lateMinutes, raid.ZoneName)
+		c.Title = copygen.Fill(copygen.PushEventRaidAnsweredLate, "{raid}", raid.ZoneName, "{answer}", answer,
+			"{minutes}", strconv.Itoa(int(*lateMinutes)))
 		arrival := pull.Add(time.Duration(*lateMinutes) * time.Minute)
-		c.Body = fmt.Sprintf(confirmationCopy.Arriving, name, textfmt.RaidClock(arrival, loc))
+		c.Body = copygen.Fill(copygen.PushEventRaidArriving, "{name}", name, "{time}", textfmt.RaidClock(arrival, loc))
 	case isAttending(state):
-		c.Body = fmt.Sprintf(confirmationCopy.Pull, name, textfmt.RaidClock(pull, loc))
+		c.Body = copygen.Fill(copygen.PushEventRaidPull, "{name}", name, "{time}", textfmt.RaidClock(pull, loc))
 	default:
-		c.Body = fmt.Sprintf(confirmationCopy.NameOnly, name)
+		c.Body = copygen.Fill(copygen.PushEventRaidName, "{name}", name)
 	}
 	if moved != nil {
-		c.Body += fmt.Sprintf(confirmationCopy.Moved, *moved)
+		c.Body += " " + copygen.Fill(copygen.RaidMoved, "{name}", *moved)
 	}
 	return c
 }

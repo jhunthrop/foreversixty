@@ -46,7 +46,7 @@ struct ItemSheetScreen: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .presentationBackground(FSColor.raised)
+        .presentationBackground(FSColor.ledgerSurfacePanel)
         .task { await load() }
         .task { await loadGuild() }
     }
@@ -105,7 +105,7 @@ struct ItemSheetView: View {
             .padding(.horizontal, FSSpace.gutterPhone)
             .padding(.bottom, FSSpace.space6)
         }
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
     }
 
     /// One line of the sheet's list.
@@ -144,7 +144,7 @@ struct ItemSheetView: View {
                 }
             }
             if content.guild == .loading { FSSkeleton(height: FSSize.row).padding(.vertical, FSSpace.space2) }
-            if let note { Text(note).type(FSType.small).foregroundStyle(FSColor.muted).padding(.vertical, FSSpace.space2) }
+            if let note { Text(note).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).padding(.vertical, FSSpace.space2) }
         }
     }
 
@@ -184,6 +184,6 @@ private struct ItemSheetRowView: View {
     private var titleColor: Color {
         if let quality = row.titleQuality { return ItemQuality(value: quality).text }
         if let className = row.titleClass { return ClassColor.of(className) }
-        return FSColor.strong
+        return FSColor.ledgerInk1
     }
 }

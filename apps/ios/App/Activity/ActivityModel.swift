@@ -100,9 +100,15 @@ struct ActivitySections: Equatable {
         let byDay = Dictionary(grouping: shown) { ActivityDay.of($0.occurredAt, now: now, calendar: calendar) }
         sections = ActivityDay.allCases.compactMap { day in
             guard let rows = byDay[day] else { return nil }
-            return Section(day: day, rows: rows.map { Row(row: $0, when: Self.when($0.occurredAt, day: day, now: now, calendar: calendar, locale: locale)) })
+            return Section(day: day, rows: rows.map { row in
+                let when = Self.when(row.occurredAt, day: day, now: now, calendar: calendar, locale: locale)
+                return Row(row: row, when: row.kind == Self.raidPosted ? Copy.activityPosted(when: when) : when)
+            })
         }
     }
+
+    /// A posted raid's row names its own raid date, so its time says it is when the raid went up (`Posted Thu`).
+    static let raidPosted = "raid.posted"
 
     /// Today `8 h ago`; yesterday the clock, `6:02 pm`; this week the weekday, `Tue`; earlier the date.
     static func when(_ date: Date, day: ActivityDay, now: Date, calendar: Calendar, locale: Locale) -> String {

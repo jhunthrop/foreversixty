@@ -158,7 +158,7 @@ fun GuidesRootLayout(
     Column(Modifier.fillMaxSize().screenGround().verticalScroll(rememberScrollState())) {
         Row(Modifier.fillMaxWidth().surfaceBand().heightIn(min = BAR_HEIGHT), verticalAlignment = Alignment.CenterVertically) {
             if (selector != null) selector() else Spacer(Modifier.width(16.dp))
-            Text(stringResource(R.string.guides_title), style = ScaledType.barTitle, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+            Text(stringResource(R.string.guides_title), style = ScaledType.barTitle, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
         }
         Column(Modifier.screenMargins().padding(vertical = SEGMENT_GAP)) {
             EqualSegments(segments.map { res.getString(it.label) }, segments.indexOf(segment)) { onSegment(segments[it]) }

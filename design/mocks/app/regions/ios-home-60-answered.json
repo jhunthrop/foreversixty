@@ -35,10 +35,22 @@
    ],
    "inventory": {}
   },
-  "section-next-upgrades": {
+  "countdowns": {
    "box": [
     14,
     96,
+    365,
+    324
+   ],
+   "inventory": {
+    "button": 5,
+    "image": 1
+   }
+  },
+  "section-next-upgrades": {
+   "box": [
+    14,
+    440,
     365,
     345
    ],
@@ -47,25 +59,12 @@
     "image": 4
    }
   },
-  "countdowns": {
-   "box": [
-    14,
-    461,
-    365,
-    162
-   ],
-   "inventory": {
-    "row": 2,
-    "button": 4,
-    "image": 1
-   }
-  },
   "section-new-for-you": {
    "box": [
     14,
-    643,
+    805,
     365,
-    283
+    301
    ],
    "inventory": {
     "row": 3,

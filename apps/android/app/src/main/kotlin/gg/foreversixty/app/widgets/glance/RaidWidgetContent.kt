@@ -14,6 +14,7 @@ import androidx.glance.action.actionParametersOf
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.actionRunCallback
+import androidx.glance.appwidget.LinearProgressIndicator
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -22,6 +23,7 @@ import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
@@ -47,8 +49,8 @@ internal fun openApp(context: Context, url: String? = null): Action {
 
 /**
  * Next raid at 2 x 2 ([medium] false) and 4 x 2 (mocks `widgets-guild`, `-noguild`, `-open`): the
- * card's label, big figure, name and line. The 4 x 2 keeps In, Late and Out beside the card, so the
- * answer stays one tap from the home screen (E1). Signed out and with no character it says what to
+ * card's label, big figure, name and line. The 4 x 2 keeps the answers on their own row under the card,
+ * so the answer stays one tap from the home screen (E1) and the date line keeps the full width. Signed out and with no character it says what to
  * do. The card is one TalkBack element; each button its own.
  */
 @Composable
@@ -62,10 +64,18 @@ fun RaidWidgetContent(figures: RaidFigures, medium: Boolean, characterKey: Strin
     ) {
         when {
             card == null -> WordyRaid(figures)
-            medium -> Row(GlanceModifier.fillMaxSize()) {
-                Box(GlanceModifier.defaultWeight().fillMaxHeight()) { CardLines(card, figures, medium = true) }
-                Spacer(GlanceModifier.width(12.dp))
-                CardSide(figures, card, characterKey)
+            medium -> Column(GlanceModifier.fillMaxSize()) {
+                Row(GlanceModifier.fillMaxWidth().defaultWeight()) {
+                    Box(GlanceModifier.defaultWeight().fillMaxHeight()) { CardLines(card, figures, medium = true) }
+                    card.counts?.let {
+                        Spacer(GlanceModifier.width(12.dp))
+                        Text(it, style = widgetStyles().muted, maxLines = 1)
+                    }
+                }
+                if (figures.buttons) {
+                    Spacer(GlanceModifier.height(ANSWERS_GAP))
+                    Answers(figures, characterKey)
+                }
             }
             else -> CardLines(card, figures, medium = false)
         }
@@ -82,12 +92,15 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
     Column(GlanceModifier.fillMaxSize().semantics { contentDescription = figures.description }) {
         Text(card.key, style = styles.cardKey, maxLines = 1)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
-        Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.strong), maxLines = 1)
+        BigFigure(card, medium)
         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
         Text(card.name, style = styles.cardName, maxLines = if (medium) 1 else 2)
+        // Beside the answer pills there is no room for the meter (round 3: it showed as a stray partial rule);
+        // the corner's counts carry the figure there.
+        if (medium && !figures.buttons) MeterRow(figures)
         card.line?.let {
             Spacer(GlanceModifier.height(WidgetDesign.cardGap))
-            Text(it, style = styles.cardLine, maxLines = if (medium) 2 else 3)
+            Text(it, style = styles.cardLine, maxLines = if (medium) 1 else 3)
         }
         figures.stale?.let {
             Spacer(GlanceModifier.defaultWeight())
@@ -96,13 +109,53 @@ private fun CardLines(card: RaidCard, figures: RaidFigures, medium: Boolean) {
     }
 }
 
-/** The 4 x 2's side: who is coming at the top, In, Late and Out at the foot while answers are open. */
+/**
+ * The big countdown with `to the pull, 7:00 pm CST`. On the 4 x 2 the pull sits beside the figure,
+ * so the name keeps its line above the answer pills; the 2 x 2 stacks it under the figure.
+ */
 @Composable
-private fun CardSide(figures: RaidFigures, card: RaidCard, characterKey: String?) {
-    Column(GlanceModifier.fillMaxHeight(), horizontalAlignment = Alignment.End) {
-        card.counts?.let { Text(it, style = widgetStyles().muted, maxLines = 1) }
-        Spacer(GlanceModifier.defaultWeight())
-        if (figures.buttons) Answers(figures, characterKey)
+private fun BigFigure(card: RaidCard, medium: Boolean) {
+    val styles = widgetStyles()
+    val big: @Composable () -> Unit = {
+        Text(card.big, style = styles.cardBig(if (card.cancelled) FsColor.wipe else FsColor.ledgerInk1), maxLines = 1)
+    }
+    val pull = card.pull
+    if (pull == null) {
+        big()
+        return
+    }
+    if (!medium) {
+        big()
+        Text(pull, style = styles.muted, maxLines = 1)
+        return
+    }
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+        big()
+        Spacer(GlanceModifier.width(PULL_GAP))
+        Text(pull, style = styles.muted, maxLines = 1, modifier = GlanceModifier.padding(bottom = PULL_BASELINE))
+    }
+}
+
+/** Space between the countdown and the pull time, and the lift that sets the small text on its baseline. */
+private val PULL_GAP = 8.dp
+private val PULL_BASELINE = 4.dp
+
+/** The board's meter row: a gilt meter of signed up out of the size, `24 of 40` beside it. */
+@Composable
+private fun MeterRow(figures: RaidFigures) {
+    val filled = figures.filled ?: return
+    Spacer(GlanceModifier.height(WidgetDesign.cardGap))
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        LinearProgressIndicator(
+            progress = filled,
+            modifier = GlanceModifier.defaultWeight().height(WidgetDesign.meterHeight),
+            color = WidgetDesign.color(FsColor.ledgerMetalGilt),
+            backgroundColor = WidgetDesign.color(FsColor.ledgerSurfaceInset),
+        )
+        figures.signedUp?.let {
+            Spacer(GlanceModifier.width(6.dp))
+            Text(it, style = widgetStyles().muted, maxLines = 1)
+        }
     }
 }
 
@@ -115,11 +168,11 @@ private fun Label(text: String, modifier: GlanceModifier = GlanceModifier) {
     }
 }
 
-/** In, Late, Bench, Out: 48 dp, the answer checked; a press answers in place, or asks the spec first. */
+/** In, Late, Bench, Out across the row: 48 dp, the answer checked; a press answers in place, or asks the spec first. */
 @Composable
 private fun Answers(figures: RaidFigures, characterKey: String?) {
     val context = LocalContext.current
-    Row {
+    Row(GlanceModifier.fillMaxWidth()) {
         SignupState.QUICK.forEachIndexed { index, state ->
             if (index > 0) Spacer(GlanceModifier.width(6.dp))
             val checked = figures.checked == state
@@ -127,8 +180,8 @@ private fun Answers(figures: RaidFigures, characterKey: String?) {
             val label = if (failed) context.getString(R.string.widget_notSaved) else context.getString(state.label)
             Box(
                 GlanceModifier.height(WidgetDesign.buttonHeight)
-                    // `Not saved` takes the room its words need; the answers keep a 52 dp target.
-                    .let { if (failed) it.padding(horizontal = 14.dp) else it.width(52.dp) }
+                    // Each answer shares the row; `Not saved` takes the room its words need.
+                    .let { if (failed) it.padding(horizontal = 14.dp) else it.defaultWeight() }
                     .background(ImageProvider(if (checked) R.drawable.widget_button_checked else R.drawable.widget_button))
                     .clickable(answerAction(context, figures, characterKey, state))
                     .semantics { contentDescription = label },
@@ -176,3 +229,6 @@ private fun WordyRaid(figures: RaidFigures) {
         }
     }
 }
+
+/** Between the card and its answers row. */
+private val ANSWERS_GAP = 8.dp

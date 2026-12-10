@@ -1,4 +1,5 @@
 import DesignSystem
+import Models
 import SwiftUI
 
 /// The site, for the raid screens' web links.
@@ -38,7 +39,7 @@ struct GameIcon: View {
 /// cream, as the tab roots' sections) with an optional tabular count in the surface's secondary ink.
 struct SectionLabel: View {
     let text: String
-    var color: Color = FSColor.cream
+    var color: Color = FSColor.ledgerInk1
     var trailing: String?
     @Environment(\.subInk) private var subInk
 
@@ -60,10 +61,10 @@ extension TagView {
 
     static func color(for chip: RaidChip) -> Color {
         switch chip {
-        case .planned: FSColor.gold
+        case .planned: FSColor.ledgerMetalGilt
         case .cancelled: FSColor.wipe
         case .done: FSColor.kill
-        case .locked, .ended: FSColor.muted
+        case .locked, .ended: FSColor.ledgerInk2
         }
     }
 }
@@ -78,9 +79,9 @@ struct DateBlock: View {
     var body: some View {
         let parts = clock.dateBlock(date)
         VStack(spacing: 0) {
-            Text(parts.weekday).font(ScaledType.label).foregroundStyle(FSColor.muted)
-            Text(parts.day).font(ScaledType.tabularDay).foregroundStyle(FSColor.strong)
-            Text(parts.month).font(ScaledType.label).foregroundStyle(FSColor.muted)
+            Text(parts.weekday).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
+            Text(parts.day).font(ScaledType.tabularDay).foregroundStyle(FSColor.ledgerInk1)
+            Text(parts.month).font(ScaledType.label).foregroundStyle(FSColor.ledgerInk2)
         }
         // The block keeps its width at every size; its words shrink, never break.
         .lineLimit(1)
@@ -89,8 +90,8 @@ struct DateBlock: View {
         .padding(.horizontal, 2)
         .frame(width: width)
         .frame(minHeight: height)
-        .background(FSColor.bg.opacity(0.5), in: .rect(cornerRadius: FSRadius.legacyControl))
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line))
+        .background(FSColor.ledgerSurfaceCanvas.opacity(0.5), in: .rect(cornerRadius: FSRadius.legacyControl))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
         .accessibilityHidden(true)
     }
 }
@@ -105,7 +106,7 @@ struct FillBar: View {
         Capsule().fill(FSColor.lineSoft)
             .overlay(alignment: .leading) {
                 GeometryReader { proxy in
-                    Capsule().fill(muted ? FSColor.muted : FSColor.gold).frame(width: proxy.size.width * fill)
+                    Capsule().fill(muted ? FSColor.ledgerInk2 : FSColor.ledgerMetalGilt).frame(width: proxy.size.width * fill)
                 }
             }
             .frame(width: width, height: 8)
@@ -125,30 +126,64 @@ struct NameText: View {
     }
 }
 
-/// The count block (spec F4.1): the bar, `24 of 40 signed up`, and the role breakdown.
-struct CountBlock: View {
-    let facts: RaidFacts
-    var muted = false
-    @Environment(\.dynamicTypeSize) private var typeSize
-    /// The breakdown takes the surface's secondary ink: mutedGround on the raid page's ground.
-    @Environment(\.subInk) private var subInk
+/// The raid page's summary (dark ledger ios-3): the five answers as figures in the answers' order,
+/// an officer's unanswered with Ping on Discord, then the officers' note.
+struct RaidSummaryPlate: View {
+    struct Unanswered {
+        let count: Int
+        let open: () -> Void
+    }
+
+    let raid: RaidView
+    let notes: AttributedString?
+    let unanswered: Unanswered?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if typeSize.isAccessibilitySize {
-                // Large text: the count above a full-width bar (spec 10).
-                Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                if let fill = facts.fill { FillBar(fill: fill, width: nil, muted: muted) }
-            } else {
-                HStack(spacing: 12) {
-                    if let fill = facts.fill { FillBar(fill: fill, width: 120, muted: muted) }
-                    Text(facts.countLine).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+        PanelBlock {
+            VStack(alignment: .leading, spacing: FSSpace.space3) {
+                RaidAnswerStrip(counts: raid.counts)
+                if let unanswered {
+                    UnansweredLine(title: Copy.homeOfficerUnanswered(n: unanswered.count), action: unanswered.open)
+                }
+                if let notes {
+                    Text(notes).foregroundStyle(FSColor.ledgerInk1).tint(FSColor.ledgerMetalGilt)
                 }
             }
-            Text(facts.breakdown).font(ScaledType.meta).foregroundStyle(subInk)
+            .padding(.vertical, FSSpace.space1)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Copy.raidsA11yCount(count: facts.countLine, breakdown: facts.breakdown.replacingOccurrences(of: " · ", with: ", ")))
+    }
+}
+
+/// `Going 23 · Late 1 · Bench 1 · Maybe 0 · Can't 3` as five figures under their words, Late's in gold.
+struct RaidAnswerStrip: View {
+    let counts: RaidCounts
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: FSSpace.space2))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
+        layout {
+            ForEach(SignupState.allCases) { state in
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(state.label).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).lineLimit(1)
+                    Text(String(Self.count(state, counts))).type(FSType.figureSm).monospacedDigit()
+                        .foregroundStyle(state == .late ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    static func count(_ state: SignupState, _ counts: RaidCounts) -> Int {
+        switch state {
+        case .signedIn: counts.signedIn
+        case .late: counts.late
+        case .bench: counts.bench ?? 0
+        case .maybe: counts.maybe ?? 0
+        case .out: counts.signedOut ?? 0
+        }
     }
 }
 
@@ -166,7 +201,7 @@ struct GoldLinkStyle: ButtonStyle {
             .font(ScaledType.bodyStrong)
             .lineLimit(1)
             .minimumScaleFactor(0.6)
-            .foregroundStyle(configuration.isPressed ? FSColor.goldHover : FSColor.gold)
+            .foregroundStyle(configuration.isPressed ? FSColor.ledgerMetalGiltHi : FSColor.ledgerMetalGilt)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
     }

@@ -178,7 +178,7 @@ enum RaidFlowTestData {
             eyebrow: "Olympus XXVII · Onyxia's Lair tonight",
             clock: [FSClockPart("00", "hours"), FSClockPart("42", "min")],
             aside: "Wed 6 Jan, 8:00 pm CST · 18 in, 3 late",
-            tag: answered ? "You are In" : "Not signed up", answered: answered,
+            tag: answered ? Copy.raidNightYouAre(state: Copy.sharedRaidAnswerGoing) : Copy.raidChipNotSigned, answered: answered,
             selected: answered ? .signedIn : nil, lateOpen: false,
             roles: [
                 HomeLine(title: "Tanks 2 of 2", sub: "Grunvald, Brakka"),

@@ -104,7 +104,7 @@ fun ActivitySignedOut(bar: @Composable () -> Unit, onSignIn: () -> Unit) {
     FlowBandPage(bar) {
         FlowBlock(ParityRegion.section(stringResource(R.string.activity_title)), top = 0.dp) {
             FlowPanel {
-                FlowNote(stringResource(R.string.activity_out), Modifier.padding(vertical = FsSpace.space2), color = FsColor.text)
+                FlowNote(stringResource(R.string.activity_out), Modifier.padding(vertical = FsSpace.space2), color = FsColor.ledgerInk1)
                 BrandButton(
                     stringResource(R.string.signin_button),
                     BrandButtonKind.Primary,
@@ -137,9 +137,9 @@ fun ActivityScreen(
     val nothingAtAll = state is ActivityState.Loaded && state.rows.isEmpty() && filter == ActivityFilter.All
     FlowBandPage(bar, head = { if (!nothingAtAll) Filters(filter, actions.onFilter) }, page = page) {
         when (state) {
-            ActivityState.Loading -> Box(Modifier.fillMaxWidth().padding(FsSpace.space8), Alignment.Center) { CircularProgressIndicator(color = FsColor.gold) }
+            ActivityState.Loading -> Box(Modifier.fillMaxWidth().padding(FsSpace.space8), Alignment.Center) { CircularProgressIndicator(color = FsColor.ledgerMetalGilt) }
             ActivityState.Failed -> FlowPanel {
-                FlowNote(stringResource(R.string.activity_failed), Modifier.padding(vertical = FsSpace.space2), color = FsColor.text)
+                FlowNote(stringResource(R.string.activity_failed), Modifier.padding(vertical = FsSpace.space2), color = FsColor.ledgerInk1)
                 BrandButton(stringResource(R.string.common_tryAgain), BrandButtonKind.Secondary, actions.onRetry, Modifier.padding(vertical = FsSpace.space3), height = FsTarget.min)
             }
             is ActivityState.Loaded -> Days(state, build, now, zone, actions)
@@ -183,7 +183,7 @@ private fun Days(state: ActivityState.Loaded, build: String?, now: Instant, zone
     val sections = Activity.sections(Activity.items(state.rows), now, zone)
     if (sections.isEmpty()) {
         FlowBlock(EMPTY_REGION, top = 0.dp) {
-            FlowPanel { FlowNote(stringResource(R.string.activity_empty), Modifier.padding(vertical = FsSpace.space2), color = FsColor.text) }
+            FlowPanel { FlowNote(stringResource(R.string.activity_empty), Modifier.padding(vertical = FsSpace.space2), color = FsColor.ledgerInk1) }
         }
         return
     }
@@ -197,7 +197,7 @@ private fun Days(state: ActivityState.Loaded, build: String?, now: Instant, zone
                     line = item.row.body,
                     build = build,
                     last = at == section.items.lastIndex,
-                    meta = ActivityTime.label(LocalResources.current, item.at, section.day, now, zone),
+                    meta = ActivityTime.label(LocalResources.current, item.at, section.day, now, zone, item.row.kind),
                     onClick = { actions.onOpen(item.row) },
                 )
             }

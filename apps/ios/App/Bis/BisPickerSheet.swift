@@ -17,18 +17,18 @@ struct BisChip<Leading: View>: View {
                 leading()
                 Text(label)
                     .font(ScaledType.bodyStrong)
-                    .foregroundStyle(FSColor.strong)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                 Image(systemName: "chevron.down")
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(FSColor.muted)
+                    .foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
             .padding(.leading, Theme.Spacing.sm)
             .padding(.trailing, Theme.Spacing.sm + Theme.Spacing.xs)
             .padding(.vertical, Theme.Spacing.xs)
             .frame(minHeight: Self.height)
-            .chipSurface(fill: GameColors.controlFill, line: isOpen ? FSColor.gold : FSColor.lineCard)
+            .chipSurface(fill: GameColors.controlFill, line: isOpen ? FSColor.ledgerMetalGilt : FSColor.lineSoft)
         }
         .buttonStyle(.plain)
     }
@@ -55,7 +55,7 @@ struct BisPickerSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                SectionTitle(Copy.bisPickerTitle, color: FSColor.strong)
+                SectionTitle(Copy.bisPickerTitle, color: FSColor.ledgerInk1)
                 section(Copy.bisPickerClass) { classGrid }
                 section(Copy.bisPickerSpec) { specs }
                 if showsListChoices {
@@ -91,7 +91,7 @@ struct BisPickerSheet: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 88)
                     .background(isCurrent ? GameColors.pressedWash : .clear, in: .rect(cornerRadius: FSRadius.legacyControl))
-                    .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(isCurrent ? FSColor.gold : .clear))
+                    .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(isCurrent ? FSColor.ledgerMetalGilt : .clear))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(context.className(slug))
@@ -108,14 +108,14 @@ struct BisPickerSheet: View {
                     HStack(spacing: Theme.Spacing.sm + 2) {
                         SpecIcon(icon: spec.icon, build: build ?? "", size: 32)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(spec.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                            Text(BisLabels.role(spec.role)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                            Text(spec.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                            Text(BisLabels.role(spec.role)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                         }
                     }
                     .padding(.horizontal, Theme.Spacing.sm + 2)
                     .frame(minHeight: 48)
                     .background(isCurrent ? GameColors.pressedWash : GameColors.controlFill, in: .rect(cornerRadius: FSRadius.legacyControl))
-                    .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(isCurrent ? FSColor.gold : FSColor.lineCard))
+                    .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(isCurrent ? FSColor.ledgerMetalGilt : FSColor.lineSoft))
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .combine)
@@ -148,13 +148,13 @@ struct BisPickerSheet: View {
                 if let mark { FactionMark(faction: mark, size: 22) }
                 Text(label)
                     .font(isCurrent ? ScaledType.bodyStrong : ScaledType.body)
-                    .foregroundStyle(isCurrent ? FSColor.goldHover : FSColor.text)
+                    .foregroundStyle(isCurrent ? FSColor.ledgerMetalGiltHi : FSColor.ledgerInk1)
             }
             .padding(.horizontal, Theme.Spacing.md)
             .frame(minHeight: 48)
             .chipSurface(
                 fill: isCurrent ? GameColors.pressedWash : GameColors.controlFill,
-                line: isCurrent ? FSColor.gold : FSColor.lineCard
+                line: isCurrent ? FSColor.ledgerMetalGilt : FSColor.lineSoft
             )
         }
         .buttonStyle(.plain)

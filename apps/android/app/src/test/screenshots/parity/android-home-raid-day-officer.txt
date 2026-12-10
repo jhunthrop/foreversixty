@@ -1,44 +1,50 @@
-Open the menu
-Thandrel
-Level 60 Fury Warrior · Olympus XXVII
+Gorvash
+Level 60 Fury Warrior · item level 66
 Onyxia's Lair
-Olympus XXVII · Wed 6 Jan, 8:00 pm CST
-2 hours 48 minutes
-02
+OLYMPUS XXVII · Sat 19 Dec, 7:00 pm CST
+4 hours 12 minutes
+04
 hours
-48
+12
 min
-You have not answered, as Thandrel, Damage
-In
+As Gorvash, Fury
+Going
 Late
 Bench
-Out
+Maybe
+Can't
 Tanks
-2/2
+3/4
+1 short
 Healers
-5/8
-Damage
-11/30
+6/8
+2 short
+Melee
+6/12
+6 short
+Ranged
+8/16
+8 short
 2 things before you pull
-No flask in your bags; boots not enchanted · from your last log-out, 9 h ago
-5 have not answered, 2 of them healers
-Healers short by 3
+No flask in your bags; boots not enchanted · from your last log-out, 2 h ago
+5 have not answered, 1 of them a healer
+Healers short by 2
 Ping on Discord
 1 applicant
 Mirelle, Holy Priest 60, 2 min ago
 Next upgrades
-12 upgrades · +47.5 DPS
+11 upgrades · +44.3 DPS
 Gear ›
-Synced 2 h ago from the addon
+Synced 2 h ago
 Lionheart Helm
-Head · Blacksmithing · replaces Helm of Valor
+Head · Blacksmithing
 +14.5 DPS
 Don Julio's Band
-Finger · Stormpike Guard, needs revered
+Finger · Frostwolf Clan
 +6.8 DPS
-Timbermaw Tunic
-Chest · Leatherworking
-+5.3 DPS
+Ironwood Blade
+Main hand · Blacksmithing
++5.9 DPS
 New for you
 All activity (3) ›
 Unread
@@ -46,12 +52,15 @@ Kaelra passed you in the guild sims
 1,012 DPS, you are #7 of 14
 1 h ago
 Unread
-Sim done: 949 DPS ±6
+Healers short for Onyxia tonight
+2 of 8 missing
+2 h ago
+Unread
+Sim done: 894 DPS ±6
 +21 vs your last
 3 h ago
-Fury Warrior BiS changed
-A new pick for Hands
-6:02 pm
+Open the menu
+Forever Sixty
 Home
 6 new
 Guild

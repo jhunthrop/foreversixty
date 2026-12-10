@@ -98,11 +98,11 @@ enum CalendarPlan {
 
     static func state(of states: [String]) -> String {
         switch best(of: states) {
-        case .signedIn: Copy.calendarEventIn
-        case .late: Copy.calendarEventLate
-        case .bench: Copy.calendarEventBench
-        case .maybe: Copy.raidStateMaybe
-        case .out: Copy.calendarEventOut
+        case .signedIn: Copy.sharedRaidAnswerGoing
+        case .late: Copy.sharedRaidAnswerLate
+        case .bench: Copy.sharedRaidAnswerBench
+        case .maybe: Copy.sharedRaidAnswerMaybe
+        case .out: Copy.sharedRaidAnswerCant
         case nil: Copy.calendarEventNotSigned
         }
     }

@@ -46,7 +46,7 @@ struct RankingsSnapshotTests {
                     .reportsBar(title: back) { EmptyView() }
             }
         }
-        .tint(FSColor.gold)
+        .tint(FSColor.ledgerMetalGilt)
     }
 
     private func loaded(_ page: RankingsPage, offline: Date? = nil) -> BoardPhase {
@@ -159,7 +159,7 @@ struct RankingsSnapshotTests {
         let setup = try setup()
         let sheet = SheetFrame(height: 800, behind: board(loaded(try RankingsTestData.page()))) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(Copy.rankFilterEncounter).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+                Text(Copy.rankFilterEncounter).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
                     .padding(.horizontal, 16).padding(.top, 16)
                 EncounterList(encounters: setup.encounters, selected: "onyxia") { _ in }
             }
@@ -193,7 +193,7 @@ struct RankingsSnapshotTests {
                 .characterBar(title: name, share: ShareText.character(key: ref.key, name: name, spec: nil, className: nil, level: nil), star: star) {}
             }
         }
-        .tint(FSColor.gold)
+        .tint(FSColor.ledgerMetalGilt)
     }
 
     private func profile(_ profile: CharacterProfile) -> CharacterPhase {
@@ -262,9 +262,9 @@ struct RankingsSnapshotTests {
 private struct MenuCaptureLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack {
-            configuration.title.font(ScaledType.body).foregroundStyle(FSColor.strong)
+            configuration.title.font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
             Spacer()
-            configuration.icon.foregroundStyle(FSColor.strong)
+            configuration.icon.foregroundStyle(FSColor.ledgerInk1)
         }
         .padding(.horizontal, 16)
         .frame(minHeight: 44)

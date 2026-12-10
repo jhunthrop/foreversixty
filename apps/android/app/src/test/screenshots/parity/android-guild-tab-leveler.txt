@@ -1,7 +1,5 @@
-Open the menu
-Guild
-Olympus XXVII
-38 members · Alliance · US PvP
+OLYMPUS XXVII
+38 members · � Horde · US PvP
 31
 at 60
 4
@@ -9,22 +7,35 @@ at 60
 36
 your level
 Onyxia's Lair
-8:00 pm CST · pull in 2 h 48 min
-Invites 7:45 pm · 40-man
+Sat 19 Dec, 7:00 pm CST · pull in 4 h 12 min
+Invites 6:45 pm · 40-man
 As Felsnap, Damage
-In
+Going
 Late
 Bench
-Out
+Maybe
+Can't
+Tanks
+3/4
+1 short
+Healers
+6/8
+2 short
+Melee
+6/12
+6 short
+Ranged
+8/16
+8 short
 Bring fire resistance gear and flasks. Whelps go to the left wall, the tanks call the deep breath in voice; consumables check at 7:50 pm.
 Raids open at 60 · you're 36
 Who is coming
-Tanks 2
-Grunvald, Brakka
-Healers 5
-Mirethil, Selka, Hollowmend, Aenwyn, Brightwen (Late · 15 min)
-Damage 11 · 5 melee, 6 ranged
-Thandrel, Kaelra, Thalrin and 8 more
+Tanks 3
+Grunvald, Brakka, Kraggor
+Healers 6
+Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)
+Damage 14 · 6 melee, 8 ranged
+Gorvash, Kaelra, Thalrin and 12 more
 Roster
 31 of 38 at 60
 Roster ›
@@ -57,13 +68,13 @@ Holy Paladin
 Recent logs
 UBRS, Sunday
 Blackrock Spire · 7/8 kills · 1 h 32 min
-Sun 3 Jan
+Sun 13 Dec
 Scholomance, Saturday
 Scholomance · 10/10 kills · 1 h 08 min
-Sat 2 Jan
+Sat 12 Dec
 Onyxia, Wednesday
 Onyxia's Lair · 1/1 kills · 41 min
-Wed 30 Dec
+Wed 16 Dec
 Progression
 Onyxia's Lair
 1 of 1 down · 6 pulls
@@ -72,6 +83,8 @@ Calendar
 Onyxia Wed, Barrow Deeps Sat
 Loot history
 Last raid: 4 pieces
+Open the menu
+Guild
 Home
 Guild
 Gear

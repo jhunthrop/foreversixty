@@ -28,7 +28,7 @@ struct GuidesHomeView: View {
             GuideSectionLabel(text: Copy.guidesClasses)
             ClassGrid(cells: GuidesIndexLogic.cells(home.index), open: openClass)
             Text(home.saved.footer(home.index))
-                .font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 12)
         }
@@ -47,10 +47,10 @@ struct YourGuideCard: View {
             HStack(alignment: .center, spacing: 14) {
                 SpecIcon(icon: spec.icon, build: build, size: GuidesLayout.headIcon)
                 VStack(alignment: .leading, spacing: 4) {
-                    Label12(Copy.guidesYours, color: FSColor.gold)
+                    Label12(Copy.guidesYours, color: FSColor.ledgerMetalGilt)
                     Text(spec.title).font(ScaledType.sec).foregroundStyle(ClassColor.of(spec.classSlug))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(GuideCopy.cardMeta(spec)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    Text(GuideCopy.cardMeta(spec)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                         .fixedSize(horizontal: false, vertical: true)
                     if saved {
                         // The one-line tag while it fits; at the largest sizes it wraps, never widening the page.
@@ -62,7 +62,7 @@ struct YourGuideCard: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
             .padding(GuidesLayout.cardPadding)
@@ -142,7 +142,7 @@ struct GuideClassView: View {
             }
             .padding(.horizontal, GuidesLayout.gutter)
             if offlineSince != nil, specs.contains(where: { !home.saved.isSaved($0.spec) }) {
-                Text(Copy.guidesNotCached).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                Text(Copy.guidesNotCached).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, GuidesLayout.gutter).padding(.top, 12)
             }
@@ -161,14 +161,14 @@ struct GuideSpecRow: View {
         HStack(alignment: .center, spacing: 12) {
             SpecIcon(icon: spec.icon, build: build, size: GuidesLayout.rowIcon)
             VStack(alignment: .leading, spacing: 3) {
-                Text(spec.specName).font(ScaledType.name).foregroundStyle(FSColor.strong)
-                Text(GuideCopy.rowMeta(spec)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(spec.specName).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
+                Text(GuideCopy.rowMeta(spec)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 if typeSize.isAccessibilitySize { savedMark }
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             if !typeSize.isAccessibilitySize { savedMark }
-            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.muted)
+            Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, GuidesLayout.cardPadding)
@@ -187,7 +187,7 @@ struct GuideSpecRow: View {
                 Image(systemName: "icloud.and.arrow.down").font(.system(size: 14)).accessibilityHidden(true)
                 Text(Copy.guidesNotSaved).font(ScaledType.meta)
             }
-            .foregroundStyle(FSColor.muted)
+            .foregroundStyle(FSColor.ledgerInk2)
         }
     }
 }

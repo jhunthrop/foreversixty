@@ -40,10 +40,10 @@ enum class RosterKind(@param:StringRes val label: Int, @param:StringRes val empt
     Tanks(R.string.raid_group_tanks, R.string.raid_emptyRole_tank),
     Healers(R.string.raid_group_healers, R.string.raid_emptyRole_healer),
     Dps(R.string.raid_group_dps, R.string.raid_emptyRole_dps),
-    Late(R.string.raid_group_late, null),
-    Bench(R.string.raid_group_bench, null),
-    Maybe(R.string.raid_group_maybe, null),
-    Out(R.string.raid_group_out, null),
+    Late(R.string.shared_raid_answer_late, null),
+    Bench(R.string.shared_raid_answer_bench, null),
+    Maybe(R.string.shared_raid_answer_maybe, null),
+    Out(R.string.shared_raid_answer_cant, null),
 }
 
 data class RosterGroup(val kind: RosterKind, val rows: List<RosterRow>)

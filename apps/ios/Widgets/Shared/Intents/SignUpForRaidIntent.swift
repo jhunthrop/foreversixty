@@ -9,9 +9,9 @@ enum RaidAnswerState: String, AppEnum {
     // App Intents metadata takes literal keys; each is a key of the copy catalog (Localizable.xcstrings).
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "intent.signup.title")
     static let caseDisplayRepresentations: [RaidAnswerState: DisplayRepresentation] = [
-        .in: DisplayRepresentation(title: "intent.state.in"),
-        .late: DisplayRepresentation(title: "intent.state.late"),
-        .out: DisplayRepresentation(title: "intent.state.out"),
+        .in: DisplayRepresentation(title: "shared.raid.answer.going"),
+        .late: DisplayRepresentation(title: "shared.raid.answer.late"),
+        .out: DisplayRepresentation(title: "shared.raid.answer.cant"),
     ]
 }
 

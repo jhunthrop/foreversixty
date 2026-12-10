@@ -5,8 +5,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +53,11 @@ import gg.foreversixty.app.auth.session.me
 import gg.foreversixty.app.bis.BisModel
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.FsType
+import gg.foreversixty.app.designsystem.LedgerBadge
+import gg.foreversixty.app.designsystem.TornEdge
+import gg.foreversixty.app.designsystem.TornEdgeDepth
+import gg.foreversixty.app.designsystem.enamelPill
+import gg.foreversixty.app.designsystem.tornLeather
 import gg.foreversixty.app.guides.GuidesFeature
 import gg.foreversixty.app.home.HomeDependencies
 import gg.foreversixty.app.home.HomeFlows
@@ -297,7 +303,7 @@ private fun GearTab(bis: BisModel, home: HomeDependencies, account: AccountDeps?
     val waiting = phase == SessionPhase.Importing || (phase is SessionPhase.SignedIn && phase.me == null)
     val deps = remember(home) { GearDeps(home.catalog, home.cache, home.client) }
     val title = stringResource(R.string.tab_gear)
-    GearRoute(bis, deps, GearOwner(character?.key, character?.guild?.id, waiting, character?.avatarUrl), onSearch) { ProfileBar(session, title) }
+    GearRoute(bis, deps, GearOwner(character?.key, character?.guild?.id, waiting), onSearch) { ProfileBar(session, title) }
 }
 
 /** Raid (lane F4) for the session's current character's guild. */
@@ -355,29 +361,28 @@ fun ForeverTabScaffold(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar(containerColor = FsColor.navBar) {
-                ForeverTab.entries.forEach { tab ->
-                    val count = badges.of(tab)
-                    val badge = if (count > 0) stringResource(R.string.tab_badge, count) else null
-                    NavigationBarItem(
-                        selected = tab == selected,
-                        onClick = { onSelect(tab) },
-                        icon = {
-                            BadgedBox(badge = { if (count > 0) TabBadge(count) }) {
-                                Icon(painterResource(tab.icon), contentDescription = null, modifier = Modifier.size(TAB_ICON_SIZE))
-                            }
-                        },
-                        label = { TabLabel(stringResource(tab.label)) },
-                        // Spec "Tab-bar icons": gold #ffd36b when selected, muted white otherwise.
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = FsColor.tabOn,
-                            selectedTextColor = FsColor.tabOn,
-                            unselectedIconColor = FsColor.tabOff,
-                            unselectedTextColor = FsColor.tabOff,
-                            indicatorColor = FsColor.gold.copy(alpha = INDICATOR_ALPHA),
-                        ),
-                        modifier = if (badge != null) Modifier.semantics { contentDescription = badge } else Modifier,
-                    )
+            // Board android-1: leather with its torn head, the active tab's enamel pill in the icon slot.
+            Box(Modifier.tornLeather(TornEdge.Top).padding(top = TornEdgeDepth)) {
+                NavigationBar(containerColor = Color.Transparent, tonalElevation = 0.dp) {
+                    ForeverTab.entries.forEach { tab ->
+                        val count = badges.of(tab)
+                        val badge = if (count > 0) stringResource(R.string.tab_badge, count) else null
+                        val on = tab == selected
+                        NavigationBarItem(
+                            selected = on,
+                            onClick = { onSelect(tab) },
+                            icon = { TabIcon(tab, on, count) },
+                            label = { TabLabel(stringResource(tab.label)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = FsColor.ledgerRibbonInk,
+                                selectedTextColor = TAB_ON,
+                                unselectedIconColor = FsColor.ledgerInkIcon,
+                                unselectedTextColor = FsColor.ledgerInk2,
+                                indicatorColor = Color.Transparent,
+                            ),
+                            modifier = if (badge != null) Modifier.semantics { contentDescription = badge } else Modifier,
+                        )
+                    }
                 }
             }
         },
@@ -392,8 +397,16 @@ private const val SITE = "https://foreversixty.gg"
 /** The largest font scale a tab label grows to; past it the label stays one line (spec §10). */
 private const val TAB_LABEL_MAX_FONT_SCALE = 1.3f
 
-/** The active tab's pill: their gold at 18% (round 5's mock, `.android .tab.on .pill`). */
-private const val INDICATOR_ALPHA = 0.18f
+/** The active tab's label (phone.css `.android .tab-i.on`). */
+private val TAB_ON = FsColor.ledgerRibbonInkHi
+
+/** The enamel pill in the icon slot (phone.css `.android .tab-i .pill`). */
+private val TAB_PILL_WIDTH = 64.dp
+private val TAB_PILL_HEIGHT = 32.dp
+
+/** The count sits over the icon's top right (phone.css `.cnt`). */
+private val TAB_BADGE_SHIFT = 16.dp
+private val TAB_BADGE_LIFT = (-4).dp
 
 /** The owner's tab icons at 24 dp (spec "Tab-bar icons"). */
 private val TAB_ICON_SIZE = 24.dp
@@ -404,11 +417,14 @@ private fun TabLabel(text: String) {
     CappedTabScale { Text(text, style = FsType.tab, maxLines = 1, softWrap = false) }
 }
 
-/** A tab's unread count: capped as the label is, so at large text it never outgrows the icon it sits on. */
+/** A tab's icon: inside the enamel pill when [on], its unread count over the corner, capped as the label is. */
 @Composable
-private fun TabBadge(count: Int) {
-    CappedTabScale {
-        Badge(containerColor = FsColor.wipe, contentColor = FsColor.bg) { Text(count.toString(), style = FsType.tab, maxLines = 1) }
+private fun TabIcon(tab: ForeverTab, on: Boolean, count: Int) {
+    Box(Modifier.size(TAB_PILL_WIDTH, TAB_PILL_HEIGHT).then(if (on) Modifier.enamelPill() else Modifier), contentAlignment = Alignment.Center) {
+        Icon(painterResource(tab.icon), contentDescription = null, modifier = Modifier.size(TAB_ICON_SIZE))
+        if (count > 0) {
+            CappedTabScale { LedgerBadge(count, Modifier.align(Alignment.TopCenter).offset(x = TAB_BADGE_SHIFT, y = TAB_BADGE_LIFT)) }
+        }
     }
 }
 

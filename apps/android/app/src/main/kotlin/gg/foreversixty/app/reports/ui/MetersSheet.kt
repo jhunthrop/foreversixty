@@ -90,7 +90,7 @@ fun MetersSheet(state: MetersSheetState, specs: SpecCatalog, build: String?, act
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MetersDragHandle() {
-    BottomSheetDefaults.DragHandle(color = FsColor.muted.copy(alpha = HANDLE_ALPHA))
+    BottomSheetDefaults.DragHandle(color = FsColor.ledgerInk2.copy(alpha = HANDLE_ALPHA))
 }
 
 private const val HANDLE_ALPHA = 0.6f
@@ -102,7 +102,7 @@ fun MetersSheetContent(state: MetersSheetState, specs: SpecCatalog, build: Strin
     Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                copy.metersTitleFor(state.target, state.metric), style = ScaledType.sec, color = FsColor.strong,
+                copy.metersTitleFor(state.target, state.metric), style = ScaledType.sec, color = FsColor.ledgerInk1,
                 modifier = Modifier.semantics { heading() },
             )
             Head(state.target, copy)
@@ -131,12 +131,12 @@ private fun Head(target: MetersTarget, copy: ReportsCopy) {
     val name = copy.headName(target)
     Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(Modifier.height(firstLine(ScaledType.bodyStrong)), contentAlignment = Alignment.Center) {
-            OutcomeDot(if (fight == null) FsColor.muted else if (fight.kill) FsColor.kill else FsColor.wipe)
+            OutcomeDot(if (fight == null) FsColor.ledgerInk2 else if (fight.kill) FsColor.kill else FsColor.wipe)
         }
         Text(
             buildAnnotatedString {
-                if (name != null) withStyle(SpanStyle(fontWeight = ScaledType.bodyStrong.fontWeight, color = FsColor.strong)) { append("$name  ") }
-                withStyle(SpanStyle(fontSize = ScaledType.meta.fontSize, color = FsColor.muted)) { append(copy.metersHead(target)) }
+                if (name != null) withStyle(SpanStyle(fontWeight = ScaledType.bodyStrong.fontWeight, color = FsColor.ledgerInk1)) { append("$name  ") }
+                withStyle(SpanStyle(fontSize = ScaledType.meta.fontSize, color = FsColor.ledgerInk2)) { append(copy.metersHead(target)) }
             },
             style = ScaledType.bodyStrong,
         )
@@ -156,10 +156,10 @@ private fun Segments(selected: Metric, copy: ReportsCopy, select: (Metric) -> Un
                 icon = {},
                 colors = SegmentedButtonDefaults.colors(
                     activeContainerColor = GameColors.pressedWash,
-                    activeContentColor = FsColor.strong,
+                    activeContentColor = FsColor.ledgerInk1,
                     activeBorderColor = FsColor.line,
                     inactiveContainerColor = GameColors.controlFill,
-                    inactiveContentColor = FsColor.muted,
+                    inactiveContentColor = FsColor.ledgerInk2,
                     inactiveBorderColor = FsColor.line,
                 ),
             ) {
@@ -179,7 +179,7 @@ private fun Rows(rows: List<MeterRow>, state: MetersSheetState, specs: SpecCatal
         if (Meters.hasMore(rows, cut, state.showAll)) {
             HorizontalDivider(color = FsColor.lineSoft)
             Text(
-                stringResource(R.string.meters_showAll, rows.size), style = ScaledType.bodyStrong, color = FsColor.gold,
+                stringResource(R.string.meters_showAll, rows.size), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = actions.showAll).padding(horizontal = 16.dp, vertical = 14.dp),
             )
         }
@@ -194,7 +194,7 @@ private fun MeterRowView(row: MeterRow, metric: Metric, specs: SpecCatalog, buil
     val label = copy.meterLabel(row)
     // Your row: the --row ground and a 3 dp gold left edge.
     val ground = if (player.mine) {
-        Modifier.background(GameColors.rowWash).drawBehind { drawRect(FsColor.gold, size = Size(MeterLayout.goldEdge.toPx(), size.height)) }
+        Modifier.background(GameColors.rowWash).drawBehind { drawRect(FsColor.ledgerMetalGilt, size = Size(MeterLayout.goldEdge.toPx(), size.height)) }
     } else {
         Modifier
     }
@@ -207,7 +207,7 @@ private fun MeterRowView(row: MeterRow, metric: Metric, specs: SpecCatalog, buil
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(row.rank.toString(), style = ScaledType.tabularMeta, color = FsColor.muted, modifier = Modifier.widthIn(min = 20.dp))
+            Text(row.rank.toString(), style = ScaledType.tabularMeta, color = FsColor.ledgerInk2, modifier = Modifier.widthIn(min = 20.dp))
             PlayerMark(player.spec, player.className, specs, build)
             if (stacked) {
                 Column(Modifier.weight(1f)) {
@@ -225,8 +225,8 @@ private fun MeterRowView(row: MeterRow, metric: Metric, specs: SpecCatalog, buil
 @Composable
 private fun Figure(row: MeterRow, metric: Metric, copy: ReportsCopy) {
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(Parses.figure(row.value), style = ScaledType.tabular, color = FsColor.strong)
-        Text(copy.unit(metric.unit), style = FsType.label, color = FsColor.muted, modifier = Modifier.padding(bottom = 2.dp))
+        Text(Parses.figure(row.value), style = ScaledType.tabular, color = FsColor.ledgerInk1)
+        Text(copy.unit(metric.unit), style = FsType.label, color = FsColor.ledgerInk2, modifier = Modifier.padding(bottom = 2.dp))
     }
 }
 
@@ -253,5 +253,5 @@ private fun SkeletonMeterRow() {
 
 @Composable
 private fun Message(text: String) {
-    Text(text, style = ScaledType.body, color = FsColor.text, modifier = Modifier.padding(16.dp))
+    Text(text, style = ScaledType.body, color = FsColor.ledgerInk1, modifier = Modifier.padding(16.dp))
 }

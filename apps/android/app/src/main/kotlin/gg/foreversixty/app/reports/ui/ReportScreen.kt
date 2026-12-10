@@ -78,15 +78,15 @@ fun ReportContent(state: ReportScreenState, now: Instant, actions: ReportActions
             val share = actions.share
             if (message != null && share != null) {
                 IconButton(onClick = { share(message) }) {
-                    Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_action), tint = FsColor.strong)
+                    Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_action), tint = FsColor.ledgerInk1)
                 }
             }
-            IconButton(onClick = openWeb.run) { Icon(openWeb.icon(), contentDescription = openWeb.label, tint = FsColor.strong) }
+            IconButton(onClick = openWeb.run) { Icon(openWeb.icon(), contentDescription = openWeb.label, tint = FsColor.ledgerInk1) }
         }
         when (val phase = state.phase) {
             ReportPhase.Loading -> ReportSkeleton()
             ReportPhase.Failed -> ErrorRegion(stringResource(R.string.report_failed), actions.retry)
-            ReportPhase.NotYours -> Notice(stringResource(R.string.report_notYours_title), stringResource(R.string.report_notYours_body), FsColor.strong)
+            ReportPhase.NotYours -> Notice(stringResource(R.string.report_notYours_title), stringResource(R.string.report_notYours_body), FsColor.ledgerInk1)
             is ReportPhase.Loaded -> {
                 phase.offlineSince?.let { SavedAnswerStrip(OfflineStamp.format(it, now, zone), phase.stale, actions.retry) }
                 Loaded(phase.report, state, now, copy, actions)
@@ -100,14 +100,14 @@ private fun Loaded(report: Report, state: ReportScreenState, now: Instant, copy:
     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Label12(stringResource(R.string.report_tag), color = FsColor.gold)
-                Tag(copy.visibility(report.visibility), FsColor.nav)
+                Label12(stringResource(R.string.report_tag), color = FsColor.ledgerMetalGilt)
+                Tag(copy.visibility(report.visibility), FsColor.ledgerInk1)
             }
-            Text(copy.reportMeta(report), style = ScaledType.meta, color = FsColor.mutedGround)
+            Text(copy.reportMeta(report), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
         when (ReportState.of(report.status)) {
             ReportState.Processing -> {
-                Notice(stringResource(R.string.report_processing_title), stringResource(R.string.report_processing_body), FsColor.strong, inset = false)
+                Notice(stringResource(R.string.report_processing_title), stringResource(R.string.report_processing_body), FsColor.ledgerInk1, inset = false)
                 return@Column
             }
             ReportState.Failed -> {
@@ -123,7 +123,7 @@ private fun Loaded(report: Report, state: ReportScreenState, now: Instant, copy:
         ParsesCard(state.parses, copy, actions.retryParses)
         FightsCard(report, copy, actions.openMeters)
         CoachCard(state.coach, copy, actions.retryCoach)
-        Text(stringResource(R.string.report_footer), style = ScaledType.meta, color = FsColor.mutedGround)
+        Text(stringResource(R.string.report_footer), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -133,7 +133,7 @@ fun Notice(title: String, body: String, color: Color, inset: Boolean = true) {
     val outer = if (inset) Modifier.padding(16.dp) else Modifier
     Column(outer.fillMaxWidth().quietCard().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(title, style = ScaledType.lead, color = color)
-        Text(body, style = ScaledType.meta, color = FsColor.muted)
+        Text(body, style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -142,7 +142,7 @@ private fun ReportSkeleton() {
     Column(Modifier.padding(16.dp).clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SkeletonBar(80.dp, 18.dp)
         SkeletonBar(260.dp, 12.dp)
-        Box(Modifier.fillMaxWidth().height(96.dp).background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyPanel)))
-        Box(Modifier.fillMaxWidth().height(220.dp).background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyPanel)))
+        Box(Modifier.fillMaxWidth().height(96.dp).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyPanel)))
+        Box(Modifier.fillMaxWidth().height(220.dp).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyPanel)))
     }
 }

@@ -1,5 +1,9 @@
 package gg.foreversixty.app.raids.flows
 
+import gg.foreversixty.app.flows.FlowTally
+
+import gg.foreversixty.app.designsystem.OrnatePlate
+import gg.foreversixty.app.designsystem.panel
 import androidx.compose.foundation.background
 import gg.foreversixty.app.designsystem.FsSize
 import androidx.compose.ui.semantics.contentDescription
@@ -78,28 +82,28 @@ import gg.foreversixty.app.reports.ui.Chevron
  */
 @Composable
 internal fun RaidHead(raid: RaidCardModel, actions: HomeActions, notes: String? = null) {
-    FlowPanel {
-        Column(Modifier.padding(vertical = FsSpace.space2)) {
-            Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { actions.onRaid(raid.raidId) }, verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .size(HEAD_ICON)
-                        .parityItem(ParityItemKind.Image)
-                        .clip(RoundedCornerShape(FsRadius.control))
-                        .border(1.dp, FsColor.line, RoundedCornerShape(FsRadius.control)),
-                ) { GameIconImage(raid.icon, LocalRaidIconBuild.current, HEAD_ICON) }
-                Spacer(Modifier.width(FsSpace.space3))
-                Column(Modifier.weight(1f)) {
-                    Text(raid.zone, style = FsType.item, color = FsColor.strong, modifier = Modifier.semantics { heading() })
-                    Text(raid.headLine, style = SUB, color = FsColor.muted)
-                    raid.facts?.let { Text(it, style = SUB, color = FsColor.muted) }
-                    raid.who?.let { Text(it, style = SUB, color = FsColor.muted) }
-                }
+    OrnatePlate {
+        Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { actions.onRaid(raid.raidId) }, verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .size(HEAD_ICON)
+                    .parityItem(ParityItemKind.Image)
+                    .clip(RoundedCornerShape(FsRadius.control))
+                    .border(1.dp, FsColor.line, RoundedCornerShape(FsRadius.control)),
+            ) { GameIconImage(raid.icon, LocalRaidIconBuild.current, HEAD_ICON) }
+            Spacer(Modifier.width(FsSpace.space3))
+            Column(Modifier.weight(1f)) {
+                Text(raid.zone, style = ScaledType.cardHead, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+                Text(raid.headLine, style = SUB, color = FsColor.ledgerInk2)
+                raid.facts?.let { Text(it, style = SUB, color = FsColor.ledgerInk2) }
+                raid.who?.let { Text(it, style = SUB, color = FsColor.ledgerInk2) }
             }
-            RaidAnswers(raid, actions, Modifier.padding(top = FsSpace.space3))
-            // Row 9: the officer notes (`Bring flasks`) close the card, on both apps.
-            notes?.let { RaidNotes(it) }
         }
+        RaidAnswers(raid, actions, Modifier.padding(top = FsSpace.space3))
+        // Round 3 (board android-2): tanks, healers, melee and ranged, Going plus Late, against the comp target.
+        if (raid.tally.any { it.want != null }) FlowTally(raid.tally, Modifier.padding(top = FsSpace.space4))
+        // Row 9: the officer notes (`Bring flasks`) close the card, on both apps.
+        notes?.let { RaidNotes(it) { actions.onRaid(raid.raidId) } }
     }
 }
 
@@ -117,8 +121,8 @@ internal fun RoleRows(
 ) {
     roles.forEachIndexed { index, line ->
         Column(Modifier.fillMaxWidth().parityItem(ParityItemKind.Row).padding(vertical = ROLE_PAD)) {
-            Text(roleTitle(line), style = FsType.item, color = FsColor.strong)
-            Text(roleNames(line), style = SUB, color = FsColor.muted)
+            Text(roleTitle(line), style = FsType.item, color = FsColor.ledgerInk1)
+            Text(roleNames(line), style = SUB, color = FsColor.ledgerInk2)
         }
         if (index < roles.lastIndex || footer.isNotEmpty()) FlowRule()
     }
@@ -127,7 +131,7 @@ internal fun RoleRows(
         when {
             cover != null -> CoverRow(cover, foot.text, onCover)
             foot.onlyKeys.isNotEmpty() -> NotSyncedRow(foot.text) { onRosterOf(foot.onlyKeys) }
-            else -> Text(foot.text, style = SUB, color = FsColor.muted, modifier = Modifier.padding(vertical = FsSpace.space2))
+            else -> Text(foot.text, style = SUB, color = FsColor.ledgerInk2, modifier = Modifier.padding(vertical = FsSpace.space2))
         }
     }
 }
@@ -143,7 +147,7 @@ private fun NotSyncedRow(text: String, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space1),
     ) {
-        Text(text, style = SUB, color = FsColor.text, modifier = Modifier.weight(1f))
+        Text(text, style = SUB, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
         Chevron(FsSize.icon20)
     }
 }
@@ -177,14 +181,14 @@ private fun CoverRow(line: CoverLine, spoken: String, onMore: () -> Unit) {
     ) {
         // Every piece sits on the text baseline, so a name beside its icon lines up with one without.
         val onBaseline = Modifier.alignByBaseline()
-        if (line.missing.isNotEmpty()) Text(stringResource(R.string.raid_tab_coverLabel), onBaseline, style = SUB, color = FsColor.muted, maxLines = 1, softWrap = false)
+        if (line.missing.isNotEmpty()) Text(stringResource(R.string.raid_tab_coverLabel), onBaseline, style = SUB, color = FsColor.ledgerInk2, maxLines = 1, softWrap = false)
         names.forEachIndexed { index, name -> CoverNameView(name, separated = index < names.lastIndex, onBaseline) }
         if (more) {
             Text(
                 res.getString(R.string.raid_tab_andMore, "", line.more).trim(),
                 onBaseline,
                 style = SUB,
-                color = FsColor.gold,
+                color = FsColor.ledgerMetalGilt,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 softWrap = false,
@@ -211,7 +215,7 @@ private fun CoverNameView(name: CoverName, separated: Boolean, modifier: Modifie
         Text(
             buildAnnotatedString {
                 withStyle(SpanStyle(color = FsColor.wipe)) { append(name.text) }
-                if (separated) withStyle(SpanStyle(color = FsColor.muted)) { append(RaidTabFacts.SEPARATOR.trimEnd()) }
+                if (separated) withStyle(SpanStyle(color = FsColor.ledgerInk2)) { append(RaidTabFacts.SEPARATOR.trimEnd()) }
             },
             style = SUB,
             maxLines = 1,
@@ -227,7 +231,7 @@ private fun roleTitle(line: RoleLine): AnnotatedString {
     val split = line.split ?: return title
     return buildAnnotatedString {
         append(title)
-        withStyle(SpanStyle(color = FsColor.muted, fontWeight = FontWeight.Normal)) { append(" · $split") }
+        withStyle(SpanStyle(color = FsColor.ledgerInk2, fontWeight = FontWeight.Normal)) { append(" · $split") }
     }
 }
 
@@ -247,9 +251,9 @@ internal fun RaidNightBlock(live: RaidLiveModel, roles: List<RoleLine>) {
         Row(Modifier.padding(top = FsSpace.space3), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(LIVE_DOT).background(FsColor.kill, CircleShape))
             Spacer(Modifier.width(FsSpace.space2))
-            Text(live.eyebrow, style = FsType.bodyStrong, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+            Text(live.eyebrow, style = FsType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
         }
-        FlowNote(live.line, Modifier.padding(top = FsSpace.space1, bottom = FsSpace.space2), color = FsColor.text)
+        FlowNote(live.line, Modifier.padding(top = FsSpace.space1, bottom = FsSpace.space2), color = FsColor.ledgerInk1)
         if (roles.isNotEmpty()) {
             FlowRule()
             RoleRows(roles)

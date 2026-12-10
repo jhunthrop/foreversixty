@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The window behind Compose, and so the launch splash: the house background (fs_bg, generated
+    <!-- The window behind Compose, and so the launch splash: the ledger canvas (fs_ledger_surface_canvas, generated
          from tokens.json into core/designsystem's colors_gen.xml), so launch shows no white flash. -->
     <style name="Theme.ForeverSixty" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/fs_bg</item>
+        <item name="android:windowBackground">@color/fs_ledger_surface_canvas</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

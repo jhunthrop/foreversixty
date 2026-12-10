@@ -34,7 +34,7 @@ struct RaidLinkButton: View {
     var body: some View {
         Button(title, action: action)
             .font(.custom(FSFont.bodySemibold, size: 15, relativeTo: .body))
-            .foregroundStyle(FSColor.gold)
+            .foregroundStyle(FSColor.ledgerMetalGilt)
             .frame(minHeight: 20)
     }
 }
@@ -70,12 +70,12 @@ struct ReadyMark: View {
     var body: some View {
         let (glyph, color, word): (String, Color, String) = switch mark {
         case .ok: ("checkmark", FSColor.kill, Copy.raidReadyOk)
-        case .warn: ("exclamationmark", FSColor.gold, Copy.raidReadyWarn)
+        case .warn: ("exclamationmark", FSColor.ledgerMetalGilt, Copy.raidReadyWarn)
         case .miss: ("xmark", FSColor.wipe, Copy.raidReadyMiss)
         }
         Image(systemName: glyph)
             .font(.system(size: 11, weight: .heavy))
-            .foregroundStyle(FSColor.bg)
+            .foregroundStyle(FSColor.ledgerSurfaceCanvas)
             .frame(width: Self.size, height: Self.size)
             .background(color, in: .circle)
             .accessibilityLabel(word)
@@ -99,7 +99,7 @@ struct RaidRoleRows: View {
 /// under the clear bar (N3), 16 above the content.
 struct RaidFlowHead<Lead: View>: View {
     let title: String
-    var titleColor: Color = FSColor.strong
+    var titleColor: Color = FSColor.ledgerInk1
     let facts: [String]
     /// How far in from the scroll's gutter the head sits (raid night's `.ph`).
     var inset: CGFloat = 0

@@ -49,17 +49,17 @@ class TalentsModelTest {
     }
 
     @Test
-    fun `the fixture character compares with the 50 to 59 guide build`() {
+    fun `the fixture character at 60 compares with the raid guide build`() {
         val phase = loaded(model())
-        assertEquals(TalentGuideBuild.Build(TalentTestData.BAND_50, 50), phase.presenter.guide)
+        assertEquals(TalentGuideBuild.Build(TalentTestData.BAND_60, 60), phase.presenter.guide)
         assertEquals(listOf(17, 32, 0), phase.presenter.tabs(TalentBuildKind.Yours).map { it.points })
         assertNull(phase.offlineSinceMillis)
     }
 
     @Test
-    fun `at 60 the raid entry is the guide`() {
-        val phase = loaded(model(yell.copy(level = 60)))
-        assertEquals(TalentGuideBuild.Build(TalentTestData.BAND_60, 60), phase.presenter.guide)
+    fun `from 50 to 59 the band's build is the guide`() {
+        val phase = loaded(model(yell.copy(level = 58)))
+        assertEquals(TalentGuideBuild.Build(TalentTestData.BAND_50, 50), phase.presenter.guide)
     }
 
     @Test

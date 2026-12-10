@@ -20,6 +20,8 @@ extension AppTab {
 struct RootView: View {
     let environment: AppEnvironment
     @State var shell = AppShell(selection: .launchTab)
+    /// Pushed screens that put their own bar where the tabs sit (the raid page).
+    @State private var tabBar = LedgerTabBarState()
     /// Lane F4: the Raid tab's stack, which raid links and notifications push onto.
     @State var raidsRouter = RaidsRouter()
     /// Lane F5: Home's Sims stack, which sim links push onto.
@@ -108,12 +110,20 @@ struct RootView: View {
             ForEach(AppTab.allCases) { tab in
                 Tab(tab.title, image: tab.icon, value: tab) {
                     screen(for: tab).environment(\.tabChrome, chrome(for: tab)).tint(Theme.Palette.accent)
+                        // The ledger tab bar below replaces the system's (dark ledger, ios-1..5).
+                        .toolbar(.hidden, for: .tabBar)
                 }
-                .badge(shell.badges[tab] ?? 0)
             }
         }
-        // The selected tab's gold (spec "Tab-bar icons"); the screens keep the accent.
-        .tint(Theme.Palette.tabSelected)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !tabBar.isHidden {
+                LedgerTabBar(tabs: AppTab.allCases.map { LedgerTab($0, title: $0.title, icon: $0.icon, badge: shell.badges[$0] ?? 0) },
+                             selection: $shell.selection)
+            }
+        }
+        .environment(tabBar)
+        .background { LedgerCanvas() }
+        .tint(Theme.Palette.accent)
         .modifier(ProfileDrawer(shell: shell) { menu })
         .environment(environment.session)
         .environment(simsRouter)

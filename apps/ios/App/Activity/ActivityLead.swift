@@ -30,7 +30,8 @@ struct ActivityLead: View {
         if let className = ActivityCrest.className(row, specs: specs) {
             ClassCrest(className: className, size: FSSize.icon40, flat: true)
         } else {
-            ItemIconView(icon: row.icon, quality: nil, build: build, size: FSSize.icon40).parityItem(.image)
+            // An item's row (loot.awarded) rings the icon in the item's quality.
+            ItemIconView(icon: row.icon, quality: ActivityBody.itemQuality(row), build: build, size: FSSize.icon40).parityItem(.image)
         }
     }
 }

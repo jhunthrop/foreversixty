@@ -43,10 +43,11 @@ final class RaidNotificationCenter: NSObject, UNUserNotificationCenterDelegate {
     }
 
     static var categories: Set<UNNotificationCategory> {
-        let signIn = UNNotificationAction(identifier: RaidPushCategory.actionIn, title: Copy.pushActionIn, options: [])
-        let late = UNNotificationAction(identifier: RaidPushCategory.actionLate, title: Copy.pushActionLate, options: [])
-        let bench = UNNotificationAction(identifier: RaidPushCategory.actionBench, title: Copy.pushActionBench, options: [])
-        let out = UNNotificationAction(identifier: RaidPushCategory.actionOut, title: Copy.pushActionOut, options: [])
+        let signIn = UNNotificationAction(identifier: RaidPushCategory.actionIn, title: Copy.sharedRaidAnswerGoing, options: [])
+        let late = UNNotificationAction(identifier: RaidPushCategory.actionLate, title: Copy.sharedRaidAnswerLate, options: [])
+        let bench = UNNotificationAction(identifier: RaidPushCategory.actionBench, title: Copy.sharedRaidAnswerBench, options: [])
+        let maybe = UNNotificationAction(identifier: RaidPushCategory.actionMaybe, title: Copy.sharedRaidAnswerMaybe, options: [])
+        let out = UNNotificationAction(identifier: RaidPushCategory.actionOut, title: Copy.sharedRaidAnswerCant, options: [])
         let askSpec = UNNotificationAction(identifier: RaidPushCategory.actionAskSpec, title: Copy.pushActionAskSpec, options: [.foreground])
         let choose = UNNotificationAction(identifier: RaidPushCategory.actionChoose, title: Copy.pushActionChoose, options: [.foreground])
         let acceptAction = UNNotificationAction(
@@ -61,7 +62,7 @@ final class RaidNotificationCenter: NSObject, UNUserNotificationCenterDelegate {
             identifier: RaidPushCategory.actionMention, title: Copy.pushActionMention, options: [.authenticationRequired]
         )
         return [
-            UNNotificationCategory(identifier: RaidPushCategory.signup, actions: [signIn, late, bench, out], intentIdentifiers: []),
+            UNNotificationCategory(identifier: RaidPushCategory.signup, actions: [signIn, late, bench, maybe, out], intentIdentifiers: []),
             UNNotificationCategory(identifier: RaidPushCategory.askSpec, actions: [askSpec, out], intentIdentifiers: []),
             UNNotificationCategory(identifier: RaidPushCategory.choose, actions: [choose], intentIdentifiers: []),
             UNNotificationCategory(identifier: RaidPushCategory.applicant, actions: [acceptAction, declineAction], intentIdentifiers: []),

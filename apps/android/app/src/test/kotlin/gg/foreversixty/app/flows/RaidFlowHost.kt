@@ -158,7 +158,7 @@ private fun RaidFlowStack(
 ) {
     val content = (flow.tab.state as? RaidsTabState.Loaded)?.content
     when (val top = flow.navigator.stack.lastOrNull()) {
-        null -> Column(Modifier.fillMaxSize().background(FsColor.bg)) {
+        null -> Column(Modifier.fillMaxSize().background(FsColor.ledgerSurfaceCanvas)) {
             val view = RaidTabPresenter(resources(), clock, flow.now()).view(flow.tab.state, flow.next, null, false, RaidTabExtras())
             if (view != null) {
                 RaidTabScreen(view, flow.actions(scope), topBar = { CharacterBar(content?.character, "Raid") }, page = FlowPageState(rootScroll, refresh)) {

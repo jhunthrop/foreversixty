@@ -29,10 +29,11 @@ class ActivityRowTest {
 
     private fun row(kind: String): ActivityRow = requireNotNull(rows.firstOrNull { it.kind == kind }) { "no $kind row in activity.list" }
 
-    @Test fun `loot names the winner in class colour and the item in its quality, and its text is the body`() {
+    @Test fun `your loot names the item in its quality, no winner of its own, and its text is the body`() {
+        // The contract (33a27bc29) words loot to you as `Deathbringer to you, Onyxia's Lair`: no name segment.
         val loot = row("loot.awarded")
         val parts = requireNotNull(ActivityBody.parts(loot))
-        assertTrue(ActivityBody.Part("Gorvash", ActivityBody.Tone.ClassName("warrior")) in parts)
+        assertTrue(parts.none { it.tone is ActivityBody.Tone.ClassName })
         assertTrue(ActivityBody.Part("Deathbringer", ActivityBody.Tone.Quality(4)) in parts)
         assertEquals(loot.body, parts.joinToString("") { it.text })
         assertNull(ActivityBody.figure(loot, "DPS"))
@@ -43,15 +44,15 @@ class ActivityRowTest {
         assertEquals(ActivityBody.Part("12", ActivityBody.Tone.Strong), requireNotNull(ActivityBody.parts(passed)).first { it.tone == ActivityBody.Tone.Strong })
         assertEquals("warrior", Activity.crestClass(passed, SpecCatalog(emptyList())))
         // Row 11: the figure shows once, whole and grouped with its unit (the house format); the body leaves it out.
-        assertEquals("204 DPS", ActivityBody.figure(passed, "DPS"))
-        assertEquals(false, passed.body.contains("203.6"))
+        assertEquals("906 DPS", ActivityBody.figure(passed, "DPS"))
+        assertEquals(false, passed.body.contains("906.4"))
     }
 
     @Test fun `a row without segments keeps its plain body and a sim keeps its figure`() {
         val sim = row("sim.finished")
         assertNull(ActivityBody.parts(sim))
         assertNull(ActivityBody.annotated(sim))
-        assertEquals("190 DPS", ActivityBody.figure(sim, "DPS"))
+        assertEquals("894 DPS", ActivityBody.figure(sim, "DPS"))
     }
 
     @Test fun `the styled body is the body, the age is not appended (row 3)`() {

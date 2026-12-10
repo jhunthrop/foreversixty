@@ -24,12 +24,13 @@ import androidx.glance.semantics.semantics
 import androidx.glance.text.Text
 import gg.foreversixty.app.R
 import gg.foreversixty.app.designsystem.FsColor
+import gg.foreversixty.app.items.ItemQuality
 import gg.foreversixty.app.widgets.logic.UpgradeFigures
 
 /**
- * Next upgrade at 2 x 2 and 4 x 2 (mocks `widgets-guild`, `-noguild`, `-open`): `Upgrades`, the gain
- * in gold and `next upgrade`; the 4 x 2 adds the item and where it comes from, with its icon in its
- * quality frame. The widget shows the next upgrade, never a total (upgrades overlap). Any state but
+ * Next upgrade at 2 x 2 and 4 x 2 (mocks `widgets-guild`, `-noguild`, `-open`, board android-7): `Upgrades`,
+ * the gain in gold, the item in its quality colour and its slot and source (`Head · Blacksmithing`); the
+ * 4 x 2 adds its icon in its quality frame. The widget shows the next upgrade, never a total (upgrades overlap). Any state but
  * ok says its sentence; a tap opens the app. [icons] are the framed item icons by item id.
  */
 @Composable
@@ -50,10 +51,12 @@ fun UpgradeWidgetContent(figures: UpgradeFigures, medium: Boolean, icons: Map<In
                 if (sentence != null || gain == null) {
                     Text(sentence.orEmpty(), style = if (figures.opensApp) styles.link else styles.body, maxLines = 4)
                 } else {
-                    Text(gain, style = styles.cardBig(FsColor.gold), maxLines = 1)
-                    Spacer(GlanceModifier.height(WidgetDesign.cardGap))
-                    Text(context.getString(R.string.widget_card_nextUpgrade), style = styles.cardLine, maxLines = 1)
-                    figures.item?.takeIf { medium }?.let {
+                    Text(gain, style = styles.cardBig(FsColor.ledgerMetalGilt), maxLines = 1)
+                    first?.let { row ->
+                        Spacer(GlanceModifier.height(WidgetDesign.cardGap))
+                        Text(row.name, style = styles.itemName(ItemQuality(row.quality).text), maxLines = 2)
+                    }
+                    figures.where?.let {
                         Spacer(GlanceModifier.height(WidgetDesign.cardGap))
                         Text(it, style = styles.cardLine, maxLines = 2)
                     }

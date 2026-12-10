@@ -137,10 +137,10 @@ private fun SearchField(query: String, actions: SearchActions, focus: Boolean) {
             expanded = true,
             onExpandedChange = {},
             modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
-            placeholder = { Text(stringResource(R.string.search_placeholder), style = ScaledType.lead.copy(fontWeight = FontWeight.Normal), color = FsColor.muted, maxLines = 3) },
+            placeholder = { Text(stringResource(R.string.search_placeholder), style = ScaledType.lead.copy(fontWeight = FontWeight.Normal), color = FsColor.ledgerInk2, maxLines = 3) },
             leadingIcon = {
                 IconButton(onClick = actions.onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.search_cancel), tint = FsColor.strong)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.search_cancel), tint = FsColor.ledgerInk1)
                 }
             },
             trailingIcon = if (query.isEmpty()) {
@@ -148,7 +148,7 @@ private fun SearchField(query: String, actions: SearchActions, focus: Boolean) {
             } else {
                 {
                     IconButton(onClick = { actions.onQuery("") }) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_clear), tint = FsColor.muted)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_clear), tint = FsColor.ledgerInk2)
                     }
                 }
             },
@@ -157,9 +157,9 @@ private fun SearchField(query: String, actions: SearchActions, focus: Boolean) {
                 unfocusedContainerColor = transparent,
                 focusedIndicatorColor = transparent,
                 unfocusedIndicatorColor = transparent,
-                focusedTextColor = FsColor.strong,
-                unfocusedTextColor = FsColor.strong,
-                cursorColor = FsColor.gold,
+                focusedTextColor = FsColor.ledgerInk1,
+                unfocusedTextColor = FsColor.ledgerInk1,
+                cursorColor = FsColor.ledgerMetalGilt,
             ),
         )
     }
@@ -185,10 +185,10 @@ fun ScopeChip(label: String, selected: Boolean, onClick: () -> Unit) {
         Modifier.heightIn(min = 48.dp).selectable(selected = selected, role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        val line = if (selected) FsColor.gold else FsColor.line
+        val line = if (selected) FsColor.ledgerMetalGilt else FsColor.line
         Box(
             Modifier.heightIn(min = 36.dp)
-                .background(if (selected) FsColor.gold.copy(alpha = SELECTED_WASH) else Color.Transparent, RoundedCornerShape(FsRadius.control))
+                .background(if (selected) FsColor.ledgerMetalGilt.copy(alpha = SELECTED_WASH) else Color.Transparent, RoundedCornerShape(FsRadius.control))
                 .border(1.dp, line, RoundedCornerShape(FsRadius.control))
                 .padding(horizontal = CHIP_PADDING, vertical = 6.dp),
             contentAlignment = Alignment.Center,
@@ -196,7 +196,7 @@ fun ScopeChip(label: String, selected: Boolean, onClick: () -> Unit) {
             Text(
                 label,
                 style = ScaledType.body.copy(fontSize = CHIP_TEXT, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal),
-                color = if (selected) FsColor.gold else FsColor.text,
+                color = if (selected) FsColor.ledgerMetalGilt else FsColor.ledgerInk1,
             )
         }
     }
@@ -243,7 +243,7 @@ private fun LazyListScope.emptyState(state: SearchScreenState, copy: SearchCopy,
         item(key = "recent") {
             SectionLabel(stringResource(R.string.search_group_recent)) {
                 TextButton(onClick = actions.onClearRecent, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.search_recent_clear), style = ScaledType.bodyStrong, color = FsColor.gold)
+                    Text(stringResource(R.string.search_recent_clear), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt)
                 }
             }
             RowCard(state.recents.size) { i ->
@@ -306,7 +306,7 @@ private fun ResultRow(target: SearchTarget, copy: SearchCopy, state: SearchScree
 @Composable
 private fun ShowAllRow(total: Int, onClick: () -> Unit) {
     TappableRow(onClick, minHeight = 52.dp) {
-        Text(stringResource(R.string.search_showAll, total), style = ScaledType.bodyStrong, color = FsColor.gold, modifier = Modifier.weight(1f))
+        Text(stringResource(R.string.search_showAll, total), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f))
         Chevron()
     }
 }
@@ -316,7 +316,7 @@ private fun LazyListScope.indexState(phase: IndexPhase, actions: SearchActions) 
     when (phase) {
         IndexPhase.Loading -> item(key = "indexLoading") {
             Text(
-                stringResource(R.string.search_indexLoading), style = ScaledType.body, color = FsColor.muted,
+                stringResource(R.string.search_indexLoading), style = ScaledType.body, color = FsColor.ledgerInk2,
                 modifier = Modifier.padding(horizontal = SearchLayout.margin, vertical = 14.dp),
             )
         }
@@ -336,8 +336,8 @@ private fun NoResults(query: String) {
         Modifier.padding(horizontal = SearchLayout.margin).padding(top = 16.dp).fillMaxWidth().quietCard().padding(SearchLayout.margin),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(stringResource(R.string.search_noResults_title, query), style = ScaledType.lead.copy(fontWeight = FontWeight.Normal), color = FsColor.strong)
-        Text(stringResource(R.string.search_noResults_body), style = ScaledType.body, color = FsColor.muted)
+        Text(stringResource(R.string.search_noResults_title, query), style = ScaledType.lead.copy(fontWeight = FontWeight.Normal), color = FsColor.ledgerInk1)
+        Text(stringResource(R.string.search_noResults_body), style = ScaledType.body, color = FsColor.ledgerInk2)
     }
 }
 

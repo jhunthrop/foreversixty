@@ -36,7 +36,7 @@ fun ApplicantRoute(model: ApplicantModel, clock: RaidClock, guildName: String, n
         FlowBackBar(stringResource(R.string.tab_guild), back)
         when (val phase = model.phase) {
             ApplicantModel.Phase.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = FsColor.gold)
+                CircularProgressIndicator(color = FsColor.ledgerMetalGilt)
             }
             ApplicantModel.Phase.Failed -> FlowPage { FlowNote(stringResource(R.string.raid_applicant_failed)) }
             is ApplicantModel.Phase.Loaded -> ApplicantScreen(

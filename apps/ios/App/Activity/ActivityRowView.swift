@@ -35,6 +35,11 @@ enum ActivityBody {
         }
     }
 
+    /// The quality of the item the row names (its first item segment); nil for a row about no item.
+    static func itemQuality(_ row: ActivityRow) -> Int? {
+        row.segments?.first { $0.style == itemStyle }?.quality
+    }
+
     /// The row's figure (sim DPS, the guild ladder's), shown once and worded as the other figures
     /// (row 11), in the house format (apps/shared/formats.json: grouped and whole from 100): `204 DPS`.
     static func figure(_ row: ActivityRow) -> String? {
@@ -49,7 +54,7 @@ enum ActivityBody {
     private static func styled(_ part: Part) -> Text {
         switch part.tone {
         case .plain: Text(part.text)
-        case .strong: Text(part.text).foregroundColor(FSColor.strong).fontWeight(.semibold)
+        case .strong: Text(part.text).foregroundColor(FSColor.ledgerInk1).fontWeight(.semibold)
         case let .className(slug): Text(part.text).foregroundColor(ClassColor.of(slug))
         case let .quality(value): Text(part.text).foregroundColor(ItemQuality(value: value).text)
         }

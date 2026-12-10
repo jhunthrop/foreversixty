@@ -129,7 +129,8 @@ class RaidTabPresenter(private val res: Resources, private val clock: RaidClock,
             } else {
                 shown?.let { RaidTabFacts(res).foot(it, officer, extras.home?.roster.orEmpty(), now) }.orEmpty()
             },
-            notes = next?.let { shown?.notesHtml?.takeIf { html -> html.isNotBlank() } },
+            // The Raid page's note: the full raid the controller holds, else the list's summary.
+            notes = next?.let { (controller?.raid?.takeIf { it.id == shown?.id } ?: shown)?.notesHtml?.takeIf { html -> html.isNotBlank() } },
             needsFirst = officer,
             ready = ready,
             readyStamp = stamp,
@@ -206,13 +207,13 @@ class RaidRoleLines(private val res: Resources) {
         val counts = ComingCounts.of(raid)
         val coming = raid.signups.filter { SignupState.of(it.state)?.isComing == true }.sortedByDescending { it.own }
         return listOf(
-            Group(ShortRole.TANK, R.string.raid_group_tanks, counts.tanks, target?.tanks),
-            Group(ShortRole.HEALER, R.string.raid_group_healers, counts.healers, target?.healers),
-            Group(ShortRole.DPS, R.string.raid_group_damage, counts.damage, target?.let { it.melee + it.ranged }),
+            Group(ShortRole.TANK, R.string.raid_group_tanks, counts.tanks, target?.tanks, counts.late.tanks),
+            Group(ShortRole.HEALER, R.string.raid_group_healers, counts.healers, target?.healers, counts.late.healers),
+            Group(ShortRole.DPS, R.string.raid_group_damage, counts.damage, target?.let { it.melee + it.ranged }, counts.late.damage),
         ).mapNotNull { group ->
             val people = coming.filter { group(it.role) == group.wire }
-            if (group.have == 0 && group.want == null) return@mapNotNull null
-            val tally = TallyItem(res.getString(group.label), group.have, group.want)
+            if (group.have == 0 && group.late == 0 && group.want == null) return@mapNotNull null
+            val tally = TallyItem(res.getString(group.label), group.have, group.want, group.late)
             val split = if (group.wire == ShortRole.DPS) split(raid) else null
             val hidden = people.size - shown(people.size)
             // `and 8 more` after the names (the names themselves are drawn in class colours).
@@ -238,7 +239,7 @@ class RaidRoleLines(private val res: Resources) {
 
     private fun group(role: String) = ShortRole.group(role)
 
-    private data class Group(val wire: String, @param:StringRes val label: Int, val have: Int, val want: Int?)
+    private data class Group(val wire: String, @param:StringRes val label: Int, val have: Int, val want: Int?, val late: Int)
 
     private companion object {
         const val SHOWN_ALL = 5

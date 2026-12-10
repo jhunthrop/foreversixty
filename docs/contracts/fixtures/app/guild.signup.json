@@ -12,8 +12,8 @@
       "status": "planned",
       "size": 40,
       "guild_timezone": "America/Chicago",
-      "notes_html": "<p>Bring <strong>flasks</strong></p>\n",
-      "notes": "Bring **flasks**",
+      "notes_html": "<p>Bring <strong>fire resistance</strong> gear and flasks. Strats on <a href=\"https://foreversixty.gg/guides/onyxia\">the guide</a>.</p>\n",
+      "notes": "Bring **fire resistance** gear and flasks.",
       "counts": {
         "in": 18,
         "late": 2,
@@ -620,7 +620,7 @@
     },
     "moved": null,
     "confirmation": {
-      "title": "You're In for Onyxia's Lair",
+      "title": "Onyxia's Lair: Going",
       "body": "Gorvash, pull at 7 pm CST."
     }
   },

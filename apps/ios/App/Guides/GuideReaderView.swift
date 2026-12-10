@@ -102,7 +102,7 @@ struct GuideHead: View {
                     .foregroundStyle(ClassColor.of(guide.classSlug))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Text(GuideCopy.headMeta(guide)).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                Text(GuideCopy.headMeta(guide)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -149,14 +149,14 @@ struct GuideSectionStrip: View {
         return Button { select(section) } label: {
             Text(section.title)
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(isCurrent ? FSColor.gold : FSColor.nav)
+                .foregroundStyle(isCurrent ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
                 .lineLimit(1)
                 .fixedSize()
                 .padding(.horizontal, 14)
                 .padding(.vertical, 4)
                 .frame(minHeight: GuidesLayout.chip)
-                .background(isCurrent ? FSColor.gold.opacity(0.12) : GameColors.controlFill, in: shape)
-                .overlay(shape.strokeBorder(isCurrent ? FSColor.gold : FSColor.lineCard, lineWidth: 1))
+                .background(isCurrent ? FSColor.ledgerMetalGilt.opacity(0.12) : GameColors.controlFill, in: shape)
+                .overlay(shape.strokeBorder(isCurrent ? FSColor.ledgerMetalGilt : FSColor.lineSoft, lineWidth: 1))
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
         }

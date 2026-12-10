@@ -7,19 +7,19 @@
   "section-next-raid": {
    "box": [
     14,
-    16,
+    129,
     384,
-    216
+    433
    ],
    "inventory": {
-    "button": 4,
+    "button": 5,
     "image": 1
    }
   },
   "section-your-job": {
    "box": [
     14,
-    252,
+    582,
     384,
     127
    ],
@@ -30,7 +30,7 @@
   "section-who-is-coming": {
    "box": [
     14,
-    399,
+    729,
     384,
     318
    ],
@@ -41,7 +41,7 @@
   "section-before-you-pull": {
    "box": [
     14,
-    738,
+    1067,
     384,
     309
    ],
@@ -52,9 +52,9 @@
   "section-guild": {
    "box": [
     14,
-    1067,
+    1396,
     384,
-    141
+    185
    ],
    "inventory": {
     "image": 1
@@ -63,9 +63,9 @@
   "section-roster": {
    "box": [
     14,
-    1228,
+    1601,
     384,
-    464
+    471
    ],
    "inventory": {
     "row": 6,
@@ -75,7 +75,7 @@
   "section-loot": {
    "box": [
     14,
-    1712,
+    2092,
     384,
     232
    ],
@@ -87,7 +87,7 @@
   "section-recent-logs": {
    "box": [
     14,
-    1964,
+    2344,
     384,
     229
    ],
@@ -98,7 +98,7 @@
   "section-progression": {
    "box": [
     14,
-    2213,
+    2593,
     384,
     109
    ],
@@ -109,7 +109,7 @@
   "section-pages": {
    "box": [
     14,
-    2341,
+    2722,
     384,
     169
    ],

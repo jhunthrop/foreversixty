@@ -67,9 +67,9 @@ fun DeleteAccountScreen(
 ) {
     val canDelete = !deleting && DeletionConfirmation.matches(typed, battleTag)
     AccountPage(stringResource(R.string.shared_account_delete_title), back) {
-        Text(stringResource(R.string.shared_account_delete_intro), style = ScaledType.body, color = FsColor.strong)
+        Text(stringResource(R.string.shared_account_delete_intro), style = ScaledType.body, color = FsColor.ledgerInk1)
         BulletGroup(stringResource(R.string.shared_account_delete_deleted_title), DELETED_ITEMS.map { stringResource(it) }, Icons.Filled.Close)
-        BulletGroup(stringResource(R.string.shared_account_delete_kept_title), KEPT_ITEMS.map { stringResource(it) }, Icons.Filled.Check, FsColor.muted)
+        BulletGroup(stringResource(R.string.shared_account_delete_kept_title), KEPT_ITEMS.map { stringResource(it) }, Icons.Filled.Check, FsColor.ledgerInk2)
         // The confirmation on one Plate: the field, its failure in wipe and the button read on the panel's dark.
         AccountCard {
             Column(Modifier.padding(FsSpace.space4), verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
@@ -78,7 +78,7 @@ fun DeleteAccountScreen(
                 BrandButton(stringResource(R.string.shared_account_delete_button), BrandButtonKind.Destructive, onDelete, busy = deleting, enabled = canDelete)
             }
         }
-        Text(stringResource(R.string.shared_account_delete_email), style = ScaledType.meta, color = FsColor.mutedGround)
+        Text(stringResource(R.string.shared_account_delete_email), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -86,7 +86,7 @@ fun DeleteAccountScreen(
 private fun ConfirmField(battleTag: String?, typed: String, onTyped: (String) -> Unit, enabled: Boolean, mismatch: Boolean) {
     val label = AccountCopy.deletionPrompt(battleTag)
     Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
-        Label12(label, color = FsColor.text)
+        Label12(label, color = FsColor.ledgerInk1)
         OutlinedTextField(
             value = typed,
             onValueChange = onTyped,
@@ -115,7 +115,7 @@ private fun BulletGroup(title: String, lines: List<String>, glyph: ImageVector, 
                 lines.forEach { line ->
                     Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
                         Icon(glyph, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-                        Text(line, style = ScaledType.body, color = FsColor.strong)
+                        Text(line, style = ScaledType.body, color = FsColor.ledgerInk1)
                     }
                 }
             }

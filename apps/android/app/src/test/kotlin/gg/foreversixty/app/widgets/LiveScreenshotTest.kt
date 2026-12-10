@@ -41,6 +41,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.STRICT_SNAPSHOT
 
 /**
@@ -93,16 +94,28 @@ class LiveScreenshotTest {
     }
 
     @Test
-    fun raidCountdown() = raid("and-live-raid", Instant.parse("2026-12-11T01:21:48Z"))
+    fun raidCountdown() = raid("and-live-raid", LIVE_MOMENT)
 
     @Test
-    fun raidCountdownCollapsed() = raid("and-live-raid-collapsed", Instant.parse("2026-12-11T01:21:48Z"), collapsed = true)
+    fun raidCountdownCollapsed() = raid("and-live-raid-collapsed", LIVE_MOMENT, collapsed = true)
 
     @Test
-    fun raidCountdownFiveMinutes() = raid("and-live-raid-5-min", Instant.parse("2026-12-11T01:55:00Z"))
+    fun raidCountdownFiveMinutes() = raid("and-live-raid-5-min", Instant.parse("2026-12-20T00:55:00Z"))
 
     @Test
-    fun raidCancelled() = raid("and-live-raid-cancelled", Instant.parse("2026-12-11T01:21:48Z"), WidgetTestData.cancelled)
+    fun raidCancelled() = raid("and-live-raid-cancelled", LIVE_MOMENT, kotlinx.serialization.json.JsonObject(MOCK_RAID + WidgetTestData.cancelled))
+
+    /**
+     * Board android-7's lock notification on the board day (BoardDay): the raid posted push with its
+     * answers, `24 of 40 signed. Sat 19 Dec, 7 pm CST.` The live card only starts an hour before invites.
+     */
+    @Test
+    fun raidPosted() {
+        val message = requireNotNull(gg.foreversixty.app.push.DebugPush.parse(gg.foreversixty.app.raids.RaidFixture.push("push.raid-posted.fcm")))
+        // Robolectric's template counts its relative stamp from 1970 ("in 57y"); the capture drops the stamp.
+        val built = gg.foreversixty.app.push.PushNotifier.build(context, message).apply { extras.putBoolean(Notification.EXTRA_SHOW_WHEN, false) }
+        notification("and-push-raid-posted", built)
+    }
 
     @Test
     fun simFailed() {
@@ -139,7 +152,7 @@ class LiveScreenshotTest {
         if (large) RuntimeEnvironment.setFontScale(2f)
         compose.setContent {
             ForeverTheme {
-                Box(Modifier.testTag(TAG).fillMaxWidth().background(FsColor.bg).padding(16.dp)) { content() }
+                Box(Modifier.testTag(TAG).fillMaxWidth().background(FsColor.ledgerSurfaceCanvas).padding(16.dp)) { content() }
             }
         }
         compose.onNodeWithTag(TAG).captureRoboImage("src/test/screenshots/widgets/$name.png", roborazziOptions = STRICT_SNAPSHOT)
@@ -169,29 +182,28 @@ private fun TileRender(tile: TileFigures) {
     ) {
         androidx.compose.material3.Icon(
             androidx.compose.ui.res.painterResource(gg.foreversixty.app.R.drawable.ic_tile_raid), contentDescription = null,
-            tint = if (tile.active) FsColor.bg else FsColor.text,
+            tint = if (tile.active) FsColor.ledgerSurfaceCanvas else FsColor.ledgerInk1,
         )
         androidx.compose.foundation.layout.Spacer(Modifier.width(12.dp))
         androidx.compose.foundation.layout.Column {
-            androidx.compose.material3.Text(tile.label, color = if (tile.active) FsColor.bg else FsColor.strong)
-            androidx.compose.material3.Text(tile.subtitle, color = if (tile.active) FsColor.bg else FsColor.muted)
+            androidx.compose.material3.Text(tile.label, color = if (tile.active) FsColor.ledgerSurfaceCanvas else FsColor.ledgerInk1)
+            androidx.compose.material3.Text(tile.subtitle, color = if (tile.active) FsColor.ledgerSurfaceCanvas else FsColor.ledgerInk2)
         }
     }
 }
 
 private fun Modifier.tileGround(active: Boolean) =
-    background(if (active) FsColor.gold else Color(0xFF283041), androidx.compose.foundation.shape.RoundedCornerShape(40.dp))
+    background(if (active) FsColor.ledgerMetalGilt else Color(0xFF283041), androidx.compose.foundation.shape.RoundedCornerShape(40.dp))
 
 private const val TAG = "live"
 
-/** The mock's raid night (m-android-lock): Olympus XXVII, 18 in, 3 late, 2 tanks and 5 healers. */
-private val MOCK_RAID = kotlinx.serialization.json.buildJsonObject {
-    put("guild_name", kotlinx.serialization.json.JsonPrimitive("Olympus XXVII"))
-    put("in", kotlinx.serialization.json.JsonPrimitive(18))
-    put("late", kotlinx.serialization.json.JsonPrimitive(3))
-    put("tanks", kotlinx.serialization.json.JsonPrimitive(2))
-    put("healers", kotlinx.serialization.json.JsonPrimitive(5))
-}
+/** 38 min before the board raid's invites: inside the live card's hour. */
+private val LIVE_MOMENT: Instant = Instant.parse("2026-12-20T00:21:48Z")
+
+/** The board raid the other captures share, its guild in the notification's title case. */
+private val MOCK_RAID = kotlinx.serialization.json.JsonObject(
+    WidgetTestData.boardRaid + ("guild_name" to kotlinx.serialization.json.JsonPrimitive(BoardDay.GUILD)),
+)
 private val SHADE = Color(0xFFDADDE3)
 /** The system template draws dark text: a light shade, as on a light-theme phone. */
 private val CARD = Color(0xFFF3F4F7)

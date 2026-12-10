@@ -168,11 +168,11 @@ struct WidgetSnapshotTests {
         for (minutes, name) in [(38.0 * 60 + 12, "38-min"), (5.0 * 60, "5-min")] {
             let (attributes, state, moment) = try liveRaid(minutes)
             snap(RaidLiveLockView(attributes: attributes, state: state, fixedNow: moment, zone: zone).frame(width: lockSize.width)
-                .background(FSColor.raised, in: .rect(cornerRadius: 22)), "ios-live-raid-\(name)", size: lockSize)
+                .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: 22)), "ios-live-raid-\(name)", size: lockSize)
         }
         let (cancelledAttributes, cancelled, moment) = try liveRaid(20 * 60, status: "cancelled")
         snap(RaidLiveLockView(attributes: cancelledAttributes, state: cancelled, fixedNow: moment, zone: zone).frame(width: lockSize.width)
-            .background(FSColor.raised, in: .rect(cornerRadius: 22)), "ios-live-raid-cancelled", size: lockSize)
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: 22)), "ios-live-raid-cancelled", size: lockSize)
 
         let (attributes, state, at38) = try liveRaid(38 * 60 + 12)
         let island = CGSize(width: 370, height: 170)
@@ -199,7 +199,7 @@ struct WidgetSnapshotTests {
         let size = CGSize(width: 370, height: 170)
         snap(RaidLiveLockView(attributes: attributes, state: state, fixedNow: start.addingTimeInterval(-42 * 60), zone: zone, icons: icons)
             .frame(width: size.width)
-            .background(FSColor.raised, in: .rect(cornerRadius: 22)), "ios-live-raid-night", size: size)
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: 22)), "ios-live-raid-night", size: size)
     }
 
     @Test("the sim Live Activity running, finished and failed")
@@ -213,7 +213,7 @@ struct WidgetSnapshotTests {
         ]
         for (name, state) in states {
             snap(SimLiveLockView(attributes: attributes, state: state).frame(width: size.width)
-                .background(FSColor.raised, in: .rect(cornerRadius: 22)), "ios-live-sim-\(name)", size: size)
+                .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: 22)), "ios-live-sim-\(name)", size: size)
         }
     }
 
@@ -223,7 +223,7 @@ struct WidgetSnapshotTests {
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let view = NavigationStack {
             ScrollView { LiveSurfaceSettingsView(settings: LiveSurfaceSettings(suiteName: suite), showsSim: true) }
-                .background(FSColor.bg)
+                .background(FSColor.ledgerSurfaceCanvas)
                 .navigationTitle(Copy.liveSettings)
                 .navigationBarTitleDisplayMode(.inline)
         }

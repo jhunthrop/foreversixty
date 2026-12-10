@@ -31,6 +31,23 @@ enum MenuDestination: String, Hashable, Identifiable, CaseIterable {
 
     var id: String { rawValue }
 
+    /// The row's glyph in the drawer: the website's UI icon set (Brand.xcassets/Vectors/icon-*).
+    var glyph: String {
+        switch self {
+        case .guides: "icon-guides"
+        case .tiers: "icon-tier-list"
+        case .patchNotes: "icon-envelope"
+        case .sims: "icon-sim"
+        case .reports: "icon-upload"
+        case .planner: "icon-planner"
+        case .rankings: "icon-rankings"
+        case .notifications: "icon-bell"
+        case .devices: "icon-character"
+        case .offlineData: "icon-download"
+        case .settings: "icon-setup"
+        }
+    }
+
     /// The tools a signed-out visitor can use.
     static let signedOutTools: [MenuDestination] = [.guides, .tiers, .patchNotes, .planner, .rankings]
     static let tools: [MenuDestination] = [.guides, .tiers, .patchNotes, .sims, .reports, .planner, .rankings]

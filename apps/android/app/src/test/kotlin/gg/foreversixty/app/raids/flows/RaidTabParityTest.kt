@@ -13,7 +13,6 @@ import gg.foreversixty.app.home.flows.OfficerItems
 import gg.foreversixty.app.home.flows.RaidLiveModel
 import gg.foreversixty.app.menu.LocalOpenMenu
 import gg.foreversixty.app.menu.CharacterBar
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.model.AccountCharacter
 import gg.foreversixty.app.navigation.ForeverTab
@@ -21,6 +20,7 @@ import gg.foreversixty.app.navigation.ForeverTabScaffold
 import gg.foreversixty.app.navigation.TabBadges
 import gg.foreversixty.app.raids.logic.SignupState
 import gg.foreversixty.app.raids.ui.LocalRaidIconBuild
+import gg.foreversixty.app.testing.BoardDay
 import gg.foreversixty.app.testing.PARITY_PIXEL_9
 import gg.foreversixty.app.testing.ParityCheck
 import org.junit.Rule
@@ -68,15 +68,14 @@ class RaidTabParityTest {
                 LocalOpenMenu provides {},
                 LocalRaidIconBuild provides ActivityFixtures.BUILD,
                 LocalItemIconPainter provides gg.foreversixty.app.home.HomeFixtures.repoIcons,
-                LocalPortraitPainter provides MenuFixtures.repoPortraits,
             ) { content() }
         }
     }
 
-    /** The bar's character: none signed out, else Thandrel (the mocks' portraits). */
+    /** The bar's character: none signed out, else Gorvash. */
     private fun barFor(view: RaidTabView): AccountCharacter? = when (view) {
         RaidTabView.SignedOut -> null
-        else -> MenuFixtures.thandrel
+        else -> MenuFixtures.gorvash
     }
 }
 
@@ -94,15 +93,15 @@ object RaidTabFixtures {
         RoleLine(TallyItem(label, have, want), names.split(", ").map { RoleName(it, CLASS) }, more, split)
 
     private val coming = listOf(
-        role("Tanks", 2, 2, "Grunvald, Brakka"),
-        role("Healers", 5, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Brightwen (Late · 15 min)"),
-        role("Damage", 11, 30, "Thandrel, Kaelra, Thalrin", " and 8 more", "5 melee, 6 ranged"),
+        role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
+        role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)"),
+        role("Damage", BoardDay.MELEE + BoardDay.RANGED, BoardDay.MELEE_WANT + BoardDay.RANGED_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 12 more", "${BoardDay.MELEE} melee, ${BoardDay.RANGED} ranged"),
     )
 
     /** The lines under Who is coming: the other answers and what the comp misses; officers also see readiness. */
     // Row 6: the foot's not answered is the same population as Needs you's `5 have not answered`.
     private fun foot(officer: Boolean) = listOfNotNull(
-        RoleFoot("Bench 1 · Out 3 · 5 not answered"),
+        RoleFoot("Bench ${BoardDay.BENCH} · Can't ${BoardDay.CANT} · ${BoardDay.NOT_ANSWERED} not answered"),
         RoleFoot("Missing Fort · WF 1 of 2", cover = COVER),
         RoleFoot(
             "Not synced this week: Kaelra, Thalrin, Brakka, Mirethil",
@@ -129,9 +128,9 @@ object RaidTabFixtures {
 
     fun head(answer: SignupState, lateMinutes: Int? = null, control: AnswerControl = AnswerControl()) =
         HomeFixtures.raid(answer, lateOpen = answer == SignupState.Late).copy(
-            headLine = "8:00 pm CST · pull in 2 h 48 min",
-            facts = "Invites 7:45 pm · 40-man",
-            who = "As Thandrel, Damage",
+            headLine = "${BoardDay.WHEN} · pull in ${BoardDay.TO_PULL}",
+            facts = "Invites 6:45 pm · 40-man",
+            who = BoardDay.WHO,
             lateMinutes = lateMinutes,
             control = control,
         )
@@ -139,7 +138,7 @@ object RaidTabFixtures {
     fun guild(officer: Boolean = false) = RaidTabView.Guild(
         guild = "Olympus XXVII",
         next = head(SignupState.In),
-        needs = if (officer) OfficerItems("5 have not answered, 2 of them healers", "Healers short by 3", "1 applicant", "Mirelle, Holy Priest 60, 2 min ago") else null,
+        needs = if (officer) HomeFixtures.OFFICER else null,
         needsCount = 6,
         live = null,
         roles = coming,
@@ -147,7 +146,7 @@ object RaidTabFixtures {
         notes = NOTES,
         needsFirst = officer,
         ready = ready,
-        readyStamp = "From your last log-out, 9 h ago",
+        readyStamp = "From your last log-out, 2 h ago",
         pages = pages,
     )
 
@@ -158,11 +157,11 @@ object RaidTabFixtures {
         foot = emptyList(),
         notes = null,
         next = null,
-        live = RaidLiveModel(41, "Olympus XXVII · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · 18 in, 3 late · you are In as Thandrel, Damage"),
+        live = RaidLiveModel(41, "${BoardDay.GUILD} · Onyxia's Lair in progress", "Pulled 1 h 12 min ago · ${BoardDay.GOING} in, ${BoardDay.LATE} late · you are In as ${BoardDay.CHARACTER}, ${BoardDay.SPEC}"),
         roles = listOf(
-            role("Tanks", 2, 2, "Grunvald, Brakka"),
-            role("Healers", 5, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Brightwen (Late\u00a0·\u00a015\u00a0min)"),
-            role("Damage", 11, 30, "Thandrel, Kaelra, Thalrin", " and 8 more", "5 melee, 6 ranged"),
+            role("Tanks", 3, 4, "Grunvald, Brakka, Kraggor"),
+            role("Healers", 6, 8, "Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late\u00a0·\u00a015\u00a0min)"),
+            role("Damage", BoardDay.MELEE + BoardDay.RANGED, BoardDay.MELEE_WANT + BoardDay.RANGED_WANT, "${BoardDay.CHARACTER}, Kaelra, Thalrin", " and 12 more", "${BoardDay.MELEE} melee, ${BoardDay.RANGED} ranged"),
         ),
     )
 }

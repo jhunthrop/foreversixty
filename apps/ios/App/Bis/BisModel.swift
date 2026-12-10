@@ -278,7 +278,7 @@ enum BisLabels {
     }
 
     static func faction(_ slug: String) -> String {
-        slug == "horde" ? Copy.bisFactionHorde : Copy.bisFactionAlliance
+        FactionLabel.word(slug)
     }
 
     static func role(_ role: String) -> String {

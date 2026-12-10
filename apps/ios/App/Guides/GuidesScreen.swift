@@ -57,7 +57,7 @@ struct GuidesScreen: View {
                 }
             }
         }
-        .toolbarBackground(FSColor.bg, for: .navigationBar)
+        .toolbarBackground(FSColor.ledgerSurfaceCanvas, for: .navigationBar)
         .navigationDestination(item: $pushed) { route in
             GuidesRouteScreen(route: route, destination: destination)
         }

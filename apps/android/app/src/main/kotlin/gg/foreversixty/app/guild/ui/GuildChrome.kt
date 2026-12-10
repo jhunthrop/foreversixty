@@ -68,7 +68,7 @@ fun Modifier.cardSegment(first: Boolean, last: Boolean): Modifier {
         .padding(horizontal = 16.dp)
         .fillMaxWidth()
         .clip(shape)
-        .background(FsColor.raised)
+        .background(FsColor.ledgerSurfacePanel)
         .drawWithContent {
             drawContent()
             val stroke = 1.dp.toPx()
@@ -108,10 +108,10 @@ fun GuildLinkRow(icon: Painter, title: String, subtitle: String?, onClick: () ->
     ) {
         GoldTile(icon)
         Column(Modifier.weight(1f)) {
-            Text(title, style = ScaledType.bodyStrong, color = FsColor.strong)
-            subtitle?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+            Text(title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            subtitle?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted, modifier = Modifier.clearAndSetSemantics {})
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.clearAndSetSemantics {})
     }
 }
 
@@ -120,6 +120,6 @@ fun GuildLinkRow(icon: Painter, title: String, subtitle: String?, onClick: () ->
 fun GoldTile(icon: Painter) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.size(36.dp).background(FsColor.gold.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
-    ) { Icon(icon, contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(18.dp)) }
+        modifier = Modifier.size(36.dp).background(FsColor.ledgerMetalGilt.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
+    ) { Icon(icon, contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(18.dp)) }
 }

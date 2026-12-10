@@ -39,7 +39,8 @@ class RaidCardsTest {
         assertEquals(
             RaidCard(
                 key = "OLYMPUS XXVII", big = "2d 2h", name = "Onyxia's Lair",
-                line = "Thu 10 Dec, 8:00 pm CST · You are In", lock = "2d 2h · Onyxia's Lair", counts = "24 in, 0 late",
+                line = "Thu 10 Dec, 8:00 pm CST · Your answer: Going", lock = "2d 2h · Onyxia's Lair", counts = "24 Going, 0 Late",
+                pull = "to the pull, 8:00 pm CST",
             ),
             card(WidgetTestData.snapshot()),
         )
@@ -49,7 +50,7 @@ class RaidCardsTest {
     fun `the line says the answer in words, and a pending press stands until the server answers`() {
         assertEquals("Thu 10 Dec, 8:00 pm CST · Not signed up", card(WidgetTestData.snapshot(patch = my(null)))?.line)
         assertEquals("Thu 10 Dec, 8:00 pm CST · Choose a spec", card(WidgetTestData.snapshot(patch = my(null, spec = null)))?.line)
-        assertEquals("Thu 10 Dec, 8:00 pm CST · You are Late", card(WidgetTestData.snapshot(), overlay = SignupOverlay(7, "late"))?.line)
+        assertEquals("Thu 10 Dec, 8:00 pm CST · Your answer: Late", card(WidgetTestData.snapshot(), overlay = SignupOverlay(7, "late"))?.line)
     }
 
     @Test
@@ -58,6 +59,7 @@ class RaidCardsTest {
         assertEquals("Cancelled", cancelled?.big)
         assertEquals("Thu 10 Dec, 8:00 pm CST", cancelled?.line)
         assertTrue(cancelled?.cancelled == true)
+        assertNull(cancelled?.pull)
     }
 
     @Test

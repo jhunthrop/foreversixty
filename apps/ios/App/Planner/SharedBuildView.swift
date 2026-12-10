@@ -47,7 +47,7 @@ struct SharedBuildView: View {
     /// Not found and offline are plain states (muted); only a failed load reads as an error.
     private func message(_ text: String, retry showsRetry: Bool, isError: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(text).font(ScaledType.body).foregroundStyle(isError ? FSColor.wipe : FSColor.muted)
+            Text(text).font(ScaledType.body).foregroundStyle(isError ? FSColor.wipe : FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
             if showsRetry { SecondaryButton(title: Copy.commonTryAgain, systemImage: "arrow.clockwise", action: retry) }
         }
@@ -61,9 +61,9 @@ struct SharedBuildView: View {
             HStack(alignment: .center, spacing: 12) {
                 ClassCrest(className: summary.classSlug, size: 44)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(summary.head).font(ScaledType.name).foregroundStyle(FSColor.strong)
+                    Text(summary.head).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(summary.viewerMeta(timeZone: timeZone)).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                    Text(summary.viewerMeta(timeZone: timeZone)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

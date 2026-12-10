@@ -1,14 +1,12 @@
-Open the menu
-Guild
 Raid night
-Olympus XXVII · Onyxia's Lair in progress
-Pulled 1 h 12 min ago · 18 in, 3 late · you are In as Thandrel, Damage
-Tanks 2 of 2
-Grunvald, Brakka
-Healers 5 of 8 · 3 short
-Mirethil, Selka, Hollowmend, Aenwyn, Brightwen (Late · 15 min)
-Damage 11 of 30 · 19 short · 5 melee, 6 ranged
-Thandrel, Kaelra, Thalrin and 8 more
+OLYMPUS XXVII · Onyxia's Lair in progress
+Pulled 1 h 12 min ago · 23 in, 1 late · you are In as Gorvash, Fury
+Tanks 3 of 4 · 1 short
+Grunvald, Brakka, Kraggor
+Healers 6 of 8 · 2 short
+Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)
+Damage 14 of 28 · 14 short · 6 melee, 8 ranged
+Gorvash, Kaelra, Thalrin and 12 more
 Ready check
 ✓
 Drakefire Amulet
@@ -21,7 +19,7 @@ Flask of the Titans
 None in your bags · Auction house
 !
 Boots not enchanted
-From your last log-out, 9 h ago
+From your last log-out, 2 h ago
 Olympus XXVII
 Roster
 38 members, 31 at 60
@@ -31,6 +29,8 @@ Loot history
 Last raid: 4 pieces
 Guild sims
 #7 of 14 in guild sims
+Open the menu
+Guild
 Home
 Guild
 Gear

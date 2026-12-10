@@ -77,7 +77,7 @@ struct RaidRootView: View {
     @ViewBuilder
     private func noGuild(_ recruiting: RecruitingContent) -> some View {
         if let raidsOpen = recruiting.raidsOpen {
-            Text(raidsOpen).type(RowType.sub).foregroundStyle(FSColor.text).frame(maxWidth: .infinity, alignment: .leading)
+            Text(raidsOpen).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1).frame(maxWidth: .infinity, alignment: .leading)
         }
         if !recruiting.rows.isEmpty {
             PanelSection(recruiting.heading, frame: .plain) {
@@ -86,7 +86,7 @@ struct RaidRootView: View {
                         EmptyView()
                     } trail: {
                         if let applied = row.applied {
-                            Text(applied).type(RowType.sub).foregroundStyle(FSColor.muted)
+                            Text(applied).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
                         } else {
                             Button(Copy.raidTabApply) { actions.apply(row) }.buttonStyle(FSButtonStyle(fullWidth: false))
                         }
@@ -119,11 +119,12 @@ struct RaidGuildView: View {
     var body: some View {
         if let stamp = content.offlineStamp { OfflineStrip(text: Copy.offlineStrip(time: stamp)) }
         if let stale = content.staleStamp { StaleStrip(time: stale, retry: actions.retry) }
-        // Under 60 the guild leads (spec 2.1); at 60 the raid does (2.2).
-        if let tab = content.tab, tab.leveler { GuildHeadBlock(head: tab.head, spread: tab.spread) }
+        // Dark ledger ios-2: the guild's head leads on the canvas, an officer's shortcuts under it, then the raid.
+        if let tab = content.tab {
+            GuildHeadBlock(head: tab.head, spread: tab.spread, officer: tab.officer, open: actions.guild.officer)
+        }
         raid
         if let tab = content.tab {
-            if !tab.leveler { GuildHeadBlock(head: tab.head, spread: tab.spread) }
             GuildRosterSection(content: tab, open: actions.guild.openRoster)
             GuildLootSection(night: tab.lootNight, loot: tab.loot, open: actions.guild.openLoot)
             GuildLogsSection(logs: tab.logs, actions: actions.guild)
@@ -137,9 +138,16 @@ struct RaidGuildView: View {
         if let night = content.night {
             RaidNightBlock(content: night)
         } else if let next = content.next {
-            RaidHeadView(content: next, notes: content.notes, actions: actions.raid).parityRegion(RaidRootView.nextRaidRegion)
-                .environment(\.answersOffline, content.offlineStamp != nil)
-            raidsOpen
+            VStack(alignment: .leading, spacing: FSSpace.space2) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(Copy.raidTabNextRaid).font(ScaledType.sectionTitle).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: FSSpace.space2)
+                    Button("\(Copy.sharedHomeRaidPageLink) ›", action: actions.raid.openRaid).buttonStyle(GoldLinkStyle())
+                }
+                RaidHeadView(content: next, notes: content.notes, actions: actions.raid)
+                    .environment(\.answersOffline, content.offlineStamp != nil)
+            }
+            .parityRegion(RaidRootView.nextRaidRegion)
             // G3: an officer's open items sit directly under the head, the officer's rows with them; then your job.
             needsYou
             officer
@@ -174,16 +182,15 @@ struct RaidGuildView: View {
     @ViewBuilder
     private var raidsOpen: some View {
         if let line = content.raidsOpen {
-            Text(line).type(RowType.sub).foregroundStyle(FSColor.text)
+            Text(line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("guild-raids-open")
         }
     }
 
-    /// An officer's shortcuts and the raid's assignments, read only (spec 2.3, 2.3a).
+    /// The raid's assignments, read only (spec 2.3a); an officer's shortcuts sit under the guild's head.
     @ViewBuilder
     private var officer: some View {
-        if let tab = content.tab { OfficerSection(rows: tab.officer, open: actions.guild.officer) }
         if let assignments = content.assignments { AssignmentsSection(encounters: assignments, openPlanner: actions.guild.openPlanner) }
     }
 
@@ -207,7 +214,7 @@ private struct ComingFoot: View {
     var body: some View {
         if answers != nil || cover != nil || notSynced != nil {
             VStack(alignment: .leading, spacing: FSSpace.space2) {
-                if let answers { Text(answers).type(RowType.sub).foregroundStyle(FSColor.muted) }
+                if let answers { Text(answers).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2) }
                 if let cover {
                     if cover.more > 0 {
                         // The names it leaves out are on the raid page's cover list (round 5, row 4).
@@ -221,9 +228,9 @@ private struct ComingFoot: View {
                 if let notSynced {
                     Button { openUnsynced(notSynced.keys) } label: {
                         HStack(spacing: FSSpace.space1) {
-                            Text(notSynced.line).type(RowType.sub).foregroundStyle(FSColor.text)
+                            Text(notSynced.line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            Image(systemName: "chevron.right").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                            Image(systemName: "chevron.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
                         }
                         .frame(minHeight: FSTarget.min)
                         .contentShape(.rect)
@@ -234,7 +241,7 @@ private struct ComingFoot: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, FSSpace.rowPadY)
-            .overlay(alignment: .top) { Hairline(FSColor.line) }
+            .overlay(alignment: .top) { Hairline(FSColor.ledgerLineInset) }
         }
     }
 }
@@ -251,11 +258,11 @@ private struct CoverLine: View {
     var body: some View {
         WrapLayout(spacing: FSSpace.space1, lineSpacing: FSSpace.space1, centresLines: true) {
             if !content.missing.isEmpty {
-                Text(Copy.raidTabCoverLabel).foregroundStyle(FSColor.muted)
+                Text(Copy.raidTabCoverLabel).foregroundStyle(FSColor.ledgerInk2)
             }
             gaps(content.missing + content.short)
             if content.more > 0 {
-                Text(Copy.raidTabAndMore(names: "", n: content.more).trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.gold)
+                Text(Copy.raidTabAndMore(names: "", n: content.more).trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.ledgerMetalGilt)
             }
         }
         .type(RowType.sub)
@@ -269,11 +276,11 @@ private struct CoverLine: View {
         ForEach(Array(gaps.enumerated()), id: \.offset) { index, gap in
             HStack(spacing: 0) {
                 if index > 0 {
-                    Text(RaidFlowPresenter.separator.trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.muted)
+                    Text(RaidFlowPresenter.separator.trimmingCharacters(in: .whitespaces)).foregroundStyle(FSColor.ledgerInk2)
                         .padding(.trailing, FSSpace.space1)
                 }
                 CoverIcon(icon: gap.icon, build: build ?? "")
-                Text("\(Text(gap.name).foregroundColor(FSColor.wipe))\(Text(count(gap)).foregroundColor(FSColor.muted))")
+                Text("\(Text(gap.name).foregroundColor(FSColor.wipe))\(Text(count(gap)).foregroundColor(FSColor.ledgerInk2))")
             }
             .lineLimit(1)
             .fixedSize()
@@ -314,9 +321,10 @@ private struct CoverIcon: View {
     private var stem: String? { icon.flatMap { $0.isEmpty ? nil : $0 } }
 }
 
-/// The Raid tab's head (spec 4.2, owner 2026-11-09): one compact line, the zone's icon, the raid, its
-/// time and the pull, who the answer is for (E7); the four answers under it are the answer (AS5: no
-/// chip repeats it), with Late the minutes inline, the chosen one selected (F1).
+/// The Guild tab's next-raid plate (dark ledger ios-2), ornate on the cave: the zone in the display
+/// face, its date, invites and size; the countdown with who has signed; the role meters against the
+/// comp; the five answers' counts and the buffs; then the viewer's sign-up (who, the answers, under
+/// 60 when raids open) and for an officer the unanswered with Ping.
 struct RaidHeadView: View {
     let content: NextRaidContent
     /// The officers' notes, two lines under the head.
@@ -324,18 +332,20 @@ struct RaidHeadView: View {
     let actions: NextRaidActions
 
     static let notesLines = 2
-    /// How far the head's line may shrink to stay on one line.
-    static let lineScale: CGFloat = 0.8
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        PanelBlock {
+        LeadPanel {
             VStack(alignment: .leading, spacing: 0) {
-                Button(action: actions.openRaid) { line }.buttonStyle(RowPressStyle())
-                RaidAnswerControl(content: content, actions: actions).padding(.top, FSSpace.space3)
+                Button(action: actions.openRaid) { head }.buttonStyle(RowPressStyle())
+                RaidPullLine(content: content).padding(.top, FSSpace.space3)
+                RaidRoleTally(roles: content.tally).padding(.top, FSSpace.space3)
+                facts
+                GiltRule().padding(.top, FSSpace.space3)
+                signup.padding(.top, FSSpace.space3)
+                if content.unanswered > 0 { ping.padding(.top, FSSpace.space3) }
                 if let notes {
                     Text((try? AttributedString(markdown: notes)) ?? AttributedString(notes))
-                        .type(RowType.sub).foregroundStyle(FSColor.text)
+                        .type(RowType.sub).foregroundStyle(FSColor.ledgerInk1)
                         .lineLimit(Self.notesLines)
                         .padding(.top, FSSpace.space4)
                 }
@@ -344,28 +354,50 @@ struct RaidHeadView: View {
         }
     }
 
-    private var headLineText: some View {
-        Text(content.headLine).type(RowType.sub).foregroundStyle(FSColor.muted)
-    }
-
-    private var line: some View {
-        HStack(spacing: FSSpace.space3) {
+    /// `Onyxia's Lair` over `Sat 19 Dec, 7:00 pm CST · Invites 6:45 pm · 40`.
+    private var head: some View {
+        HStack(alignment: .top, spacing: FSSpace.space3) {
             ZoneIcon(icon: content.icon)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(content.zone).type(FSType.item).foregroundStyle(FSColor.strong).accessibilityAddTraits(.isHeader)
-                // One line, as the mock holds it (shrinking a little); at the accessibility sizes it wraps,
-                // since the time carries meaning and never truncates (spec 3.2).
-                if typeSize.isAccessibilitySize {
-                    headLineText.fixedSize(horizontal: false, vertical: true)
-                } else {
-                    headLineText.lineLimit(1).minimumScaleFactor(Self.lineScale)
-                }
-                if let invites = content.invites { Text(invites).type(RowType.sub).foregroundStyle(FSColor.muted) }
-                if let who = content.who { Text(who).type(RowType.sub).foregroundStyle(FSColor.muted) }
+            VStack(alignment: .leading, spacing: FSSpace.space1) {
+                Text(content.zone).type(FSType.cardTitle).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
+                Text([content.headLine, content.invites].compactMap(\.self).joined(separator: RaidFlowPresenter.separator))
+                    .type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .contentShape(.rect)
+    }
+
+
+    private var facts: some View {
+        ForEach([content.answerTally, content.buffs].compactMap(\.self), id: \.self) { line in
+            Text(line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, FSSpace.space2)
+        }
+    }
+
+    /// The viewer's sign-up: who it is for, the answers, and under 60 when raids open.
+    private var signup: some View {
+        VStack(alignment: .leading, spacing: FSSpace.space2) {
+            if let you = content.you { Text(you).type(FSType.small).foregroundStyle(FSColor.ledgerInk1) }
+            RaidAnswerControl(content: content, actions: actions)
+            if let raidsOpen = content.raidsOpen {
+                Text(raidsOpen).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    .accessibilityIdentifier("guild-raids-open")
+            }
+        }
+    }
+
+    /// An officer's `5 have not answered · Ping on Discord ›` (the ping goes at once), and what it did.
+    private var ping: some View {
+        VStack(alignment: .leading, spacing: FSSpace.space2) {
+            UnansweredLine(title: Copy.homeOfficerUnanswered(n: content.unanswered), action: actions.ping, busy: content.pinging, actionTitle: Copy.raidPingCount(n: content.unanswered))
+            if let status = content.pingStatus {
+                Text(status).type(FSType.small).foregroundStyle(FSColor.ledgerInk2)
+            }
+        }
     }
 }
 
@@ -377,7 +409,7 @@ struct ZoneIcon: View {
     var body: some View {
         ItemIconView(icon: icon, quality: nil, build: build ?? "", size: FSSize.icon40)
             .clipShape(.rect(cornerRadius: FSRadius.control))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.line, lineWidth: FSStroke.hairline))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline))
             .parityItem(.image)
     }
 }
@@ -406,7 +438,7 @@ private struct RoleRow: View {
         }
         .padding(.vertical, FSSpace.rowPadY)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.line) } }
+        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.ledgerLineInset) } }
         .accessibilityElement(children: .combine)
         .parityItem(.row)
     }
@@ -415,24 +447,24 @@ private struct RoleRow: View {
         let tone: Color = switch line.tone {
         case .met: FSColor.kill
         case .short: FSColor.wipe
-        case .plain: FSColor.strong
+        case .plain: FSColor.ledgerInk1
         }
         let tally = Text(line.tally).foregroundColor(tone)
-        let head = Text("\(line.role) \(tally)").foregroundColor(FSColor.strong)
+        let head = Text("\(line.role) \(tally)").foregroundColor(FSColor.ledgerInk1)
         guard let split = line.split else { return head }
         let tail = Text(RaidFlowPresenter.separator + split).font(.custom(FSFont.body, size: FSType.item.size, relativeTo: .body))
-        return Text("\(head)\(tail.foregroundColor(FSColor.muted))")
+        return Text("\(head)\(tail.foregroundColor(FSColor.ledgerInk2))")
     }
 
     /// The names in class colour, `, ` between; past five `and N more`.
     private var names: Text {
-        guard !line.people.isEmpty else { return Text(line.names).foregroundColor(FSColor.muted) }
+        guard !line.people.isEmpty else { return Text(line.names).foregroundColor(FSColor.ledgerInk2) }
         let named = line.people.enumerated().reduce(Text("")) { text, entry in
             let name = Text(entry.element.text).foregroundColor(ClassColor.of(entry.element.className))
-            return entry.offset == 0 ? name : Text("\(text)\(Text(RaidFlowPresenter.nameSeparator).foregroundColor(FSColor.muted))\(name)")
+            return entry.offset == 0 ? name : Text("\(text)\(Text(RaidFlowPresenter.nameSeparator).foregroundColor(FSColor.ledgerInk2))\(name)")
         }
         guard line.more > 0 else { return named }
-        return Text("\(named)\(Text(Copy.raidTabAndMore(names: "", n: line.more)).foregroundColor(FSColor.muted))")
+        return Text("\(named)\(Text(Copy.raidTabAndMore(names: "", n: line.more)).foregroundColor(FSColor.ledgerInk2))")
     }
 }
 
@@ -444,12 +476,12 @@ struct RaidNightBlock: View {
         PanelSection(Copy.raidTabRaidNight, frame: .plain) {
             HStack(spacing: FSSpace.space2) {
                 Circle().fill(FSColor.kill).frame(width: RaidLiveCard.liveDot, height: RaidLiveCard.liveDot).accessibilityHidden(true)
-                Text(content.live.eyebrow).type(FSType.bodyStrong).foregroundStyle(FSColor.strong).accessibilityAddTraits(.isHeader)
+                Text(content.live.eyebrow).type(FSType.bodyStrong).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
             }
             .padding(.top, FSSpace.space3)
             RaidNote(content.live.line).padding(.top, -FSSpace.space1).padding(.bottom, FSSpace.space2)
             if !content.roles.isEmpty {
-                Hairline(FSColor.line)
+                Hairline(FSColor.ledgerLineInset)
                 RoleRowsView(roles: content.roles)
             }
         }
@@ -469,7 +501,7 @@ struct RaidNote: View {
     var body: some View {
         Text(text)
             .type(FSType.small)
-            .foregroundStyle(strong ? FSColor.strong : FSColor.text)
+            .foregroundStyle(strong ? FSColor.ledgerInk1 : FSColor.ledgerInk1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, FSSpace.space2)
     }
@@ -542,7 +574,7 @@ struct ReadyPanelList: View {
             .disabled(row.link == nil)
         }
         if let stamp = content.stamp {
-            Text(stamp).type(FSType.small).foregroundStyle(FSColor.muted).padding(.vertical, FSSpace.space2)
+            Text(stamp).type(FSType.small).foregroundStyle(FSColor.ledgerInk2).padding(.vertical, FSSpace.space2)
         }
     }
 }

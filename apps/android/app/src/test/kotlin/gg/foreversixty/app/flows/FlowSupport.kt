@@ -21,7 +21,6 @@ import gg.foreversixty.app.designsystem.ForeverTheme
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.items.LocalItemIconPainter
 import gg.foreversixty.app.menu.LocalOpenMenu
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.model.GuildRaids
 import gg.foreversixty.app.model.RaidView
@@ -149,7 +148,7 @@ private object NoToken : TokenProvider {
 @Composable
 fun FlowFrame(tab: ForeverTab, content: @Composable () -> Unit) {
     ForeverTheme {
-        Box(Modifier.fillMaxSize().background(FsColor.bg)) {
+        Box(Modifier.fillMaxSize().background(FsColor.ledgerSurfaceCanvas)) {
             ForeverTabScaffold(selected = tab, onSelect = {}) {
                 CompositionLocalProvider(
                     // A ripple fades on the wall clock under Robolectric and lands on a different frame each
@@ -158,7 +157,6 @@ fun FlowFrame(tab: ForeverTab, content: @Composable () -> Unit) {
                     LocalOpenMenu provides {},
                     LocalRaidIconBuild provides ActivityFixtures.BUILD,
                     LocalItemIconPainter provides gg.foreversixty.app.home.HomeFixtures.repoIcons,
-                    LocalPortraitPainter provides MenuFixtures.repoPortraits,
                 ) { content() }
             }
         }

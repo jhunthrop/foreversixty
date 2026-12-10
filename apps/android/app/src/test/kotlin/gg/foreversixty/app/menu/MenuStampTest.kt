@@ -25,7 +25,7 @@ import org.junit.runner.RunWith
 class MenuStampTest {
     @get:Rule val compose = createComposeRule()
 
-    private val model = MenuFixtures.model(listOf(MenuFixtures.thandrel))
+    private val model = MenuFixtures.model(listOf(MenuFixtures.gorvash))
 
     private fun menu(refresh: MenuRefresh = MenuRefresh.Idle, scale: Float = 1f) {
         compose.setContent {

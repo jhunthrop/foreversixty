@@ -48,23 +48,23 @@ fun CompositionBlock(read: CompositionRead, modifier: Modifier = Modifier) {
                     Text(
                         line.name,
                         style = ScaledType.meta,
-                        color = if (line.count == 0) FsColor.muted else classColor(line.className),
+                        color = if (line.count == 0) FsColor.ledgerInk2 else classColor(line.className),
                         maxLines = 1,
                         softWrap = false,
                     )
-                    Text("${line.count}", style = ScaledType.tabularMeta, color = if (line.count == 0) FsColor.muted else FsColor.strong)
+                    Text("${line.count}", style = ScaledType.tabularMeta, color = if (line.count == 0) FsColor.ledgerInk2 else FsColor.ledgerInk1)
                 }
             }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            read.roles.forEach { Text(it, style = ScaledType.bodyStrong, color = FsColor.strong) }
+            read.roles.forEach { Text(it, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1) }
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SectionLabel(stringResource(R.string.raids_comp_buffs))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 read.buffs.forEach { BuffTile(it) }
             }
-            Text(read.buffSummary, style = ScaledType.meta, color = if (read.allCovered) FsColor.kill else FsColor.muted)
+            Text(read.buffSummary, style = ScaledType.meta, color = if (read.allCovered) FsColor.kill else FsColor.ledgerInk2)
         }
     }
 }

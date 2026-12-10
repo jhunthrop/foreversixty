@@ -147,7 +147,7 @@ main{min-height:calc(var(--dev-h) - var(--top) - var(--bottom));flex:1 0 auto}
 .center .eyebrow{margin:0 auto -12px}.center .t-title{text-wrap:balance}
 .seal{display:block;width:84px;height:84px;margin:40px auto 8px}
 .lbl{margin:24px 0 8px;font:700 12px/16px var(--font-body);color:var(--muted)}
-.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.btns .btn{justify-content:center}
+.btns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.btns .btn{justify-content:center}
 .chips{display:flex;gap:8px}.chips .btn{flex:1;justify-content:center}
 .vstack{display:flex;flex-direction:column;gap:12px;margin-top:20px}.vstack .btn{justify-content:center}
 .sticky{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 4px;background:var(--bg);border-top:1px solid var(--line-soft);margin-top:24px}
@@ -215,6 +215,18 @@ main{min-height:calc(var(--dev-h) - var(--top) - var(--bottom));flex:1 0 auto}
 .r5act .note{margin:0;padding:8px 0;font:400 13px/20.57px var(--font-body);color:var(--text)}
 .r5act .wide{display:flex;align-items:center;justify-content:center;height:48px;margin:12px 0;border-radius:4px;background:#0f6064;border:1px solid #408076;
   color:#fff;font:700 15px/20px var(--font-body)}
+/* iOS on the dark ledger: the large title and Mark all read in the content, the chips inset under it, the days as spaced labels */
+[data-platform=ios] .r5act .th{display:flex;align-items:baseline;height:51px;padding:0 2px}
+[data-platform=ios] .r5act .th h1{margin:0;font:400 34px/41px var(--font-title);color:#f3eee2}
+[data-platform=ios] .r5act .th .act{margin-left:auto;font:600 15px/20px var(--font-body);color:var(--gold)}
+[data-platform=ios] .r5act .bandc{padding-left:32px;background:none;border-bottom:0}
+[data-platform=ios] .ap.r5act>.th+*{margin-top:16px}
+[data-platform=ios] .ap.r5act>section{margin-top:20px}[data-platform=ios] .r5act .row{padding:12px 0}
+.ap.r5act:has(>.blk-r5:first-child){display:flow-root}[data-platform=ios] .ap.r5act>.bandc+section{margin-top:14px}
+[data-platform=ios] .r5act .sh{gap:12px}
+[data-platform=ios] .r5act .sh h2{font:600 15px/20px var(--font-body);color:var(--muted)}
+[data-platform=ios] .r5act .sh h2::after{content:none}
+[data-platform=ios] .r5act .sh::after{content:"";flex:1;border-top:1px solid #5c4a2e}
 </style><style>
 /* ---- Page: one column, four layouts ---- */
 .layout-split{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr);align-items:start}
@@ -251,6 +263,9 @@ main{min-height:calc(var(--dev-h) - var(--top) - var(--bottom));flex:1 0 auto}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 16px;min-height:56px;border-bottom:1px solid var(--line-soft);position:relative}
 .row:last-child{border-bottom:0}
 .row.nolead{grid-template-columns:minmax(0,1fr) auto}
+.row.fit{container-type:inline-size;grid-template-columns:auto minmax(10rem,1fr) auto}.row.fit.nolead{grid-template-columns:minmax(10rem,1fr) auto}
+.row.fit .trail{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+@container (max-width:40rem){.row.fit .trail{grid-column:1/-1;justify-self:stretch;margin-top:8px}}
 .row .b{min-width:0}.row .ttl{font:700 15px/20px var(--font-body);color:var(--strong)}
 .row .sub{font-size:13px;line-height:18px;color:var(--muted)}
 .row .trail{display:flex;gap:12px;align-items:center;justify-self:end}
@@ -728,6 +743,10 @@ ul.rows{list-style:none;margin:0;padding:0}ul.rows>li:not(:last-child)>.row{bord
 .rgrp{padding-bottom:4px}.rgrp>h3{display:flex;gap:8px;align-items:baseline;padding:12px 16px 4px;font:700 12px/16px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .rgrp>h3 span{font-variant-numeric:tabular-nums}
 .tally{list-style:none;margin:0;padding:0}.tally .t .note{font-size:12px;line-height:16px;color:var(--muted)}
+/* round 5 (Android app mocks): `6 short` under the role's meter (ws_app_flows ROLES), the build's 13/20 small type, the
+   item's own 6 gap above it */
+[data-platform=android] .tally .t .note{display:block;margin:0;padding:0;font-size:13px;line-height:20px}
+[data-platform=android] .tally .t .note .rs{color:var(--wipe)}
 table.gridm{display:table;width:100%;border-collapse:collapse}table.gridm caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 table.gridm thead th{height:33px;box-sizing:border-box;padding-block:8px}table.gridm th.h{text-align:left}table.gridm th.h.hc{text-align:center}table.gridm th.l{text-align:left;font-weight:400}
 table.gridm .ld{display:flex;gap:8px;align-items:center;min-width:0}table.gridm .ld img{width:24px;height:24px;flex:none}
@@ -924,8 +943,19 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   
   --tree-w: calc(4 * var(--cell) + 3 * var(--cgap) + 2 * var(--grid-pad));
   display: grid;
-  gap: var(--tree-gap);
+  column-gap: var(--tree-gap);
+  row-gap: var(--head-gap);
   grid-template-columns: repeat(var(--n), var(--tree-w));
+  grid-template-rows: auto auto;
+}
+
+.tt-trees[data-size='sm'] .tt-col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.tt-trees[data-size='sm'] .tt {
+  display: contents;
 }
 .tt-trees[data-size='sm'] .tt {
   --tree-align: flex-start;
@@ -934,20 +964,24 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   --points-left: 0;
   gap: 6px;
 }
+
+.tt-trees[data-size='sm'] .tt-h {
+  flex-wrap: wrap;
+  align-content: flex-end;
+  align-self: end;
+  row-gap: 0;
+}
+.tt-trees[data-size='sm'] .tt-g {
+  justify-self: start;
+}
+.tt-trees[data-size='sm'] .tt-h h3 {
+  white-space: normal;
+  min-width: auto;
+}
 @media (max-width: 767px) {
   .tt-trees[data-size='sm'] {
     --cgap: 3px;
     --tree-gap: 10px;
-  }
-  
-  .tt-trees[data-size='sm'] .tt-h {
-    flex-wrap: wrap;
-    align-content: flex-end;
-    row-gap: 0;
-    min-height: 40px;
-  }
-  .tt-trees[data-size='sm'] .tt-h h3 {
-    white-space: normal;
   }
   
   .tt-trees[data-size='sm'] .tt-h img {
@@ -980,7 +1014,7 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   padding: 8px 4px;
   border-left: 1px solid var(--line-soft);
   cursor: pointer;
-  color: var(--nav);
+  color: var(--strong);
   font: 600 12px/16px var(--font-body);
   text-align: center;
 }
@@ -1002,7 +1036,7 @@ table.gridm.edge :is(th,td):last-child{padding-right:20px}
   color: var(--strong);
 }
 .tt-tabs button[aria-selected='true'] {
-  background: var(--selected);
+  background: var(--selected-tint);
   color: var(--strong);
   box-shadow: var(--shadow-selected-underline);
 }

@@ -26,15 +26,12 @@ const calendarRefresh = "PT1H"
 // icsLineOctets is RFC 5545 §3.1's line limit before folding.
 const icsLineOctets = 75
 
-// stateWords are the answers as the event title says them.
-var stateWords = map[string]string{"in": "In", "late": "Late", "bench": "Bench", "maybe": "Maybe", "out": "Out"}
-
 // notSignedUp is the title's answer when none of the player's characters answered.
 const notSignedUp = "Not signed up"
 
 // CalendarEventSummary is the event title: the zone, then the player's answer.
 func CalendarEventSummary(zone, state string) string {
-	word, ok := stateWords[state]
+	word, ok := answerWords[state]
 	if !ok {
 		word = notSignedUp
 	}

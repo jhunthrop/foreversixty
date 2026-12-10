@@ -1,6 +1,7 @@
 package gg.foreversixty.app.activity
 
 import android.content.res.Resources
+import gg.foreversixty.app.R
 import gg.foreversixty.app.auth.session.RelativeAge
 import gg.foreversixty.app.phrase
 import java.time.Instant
@@ -17,13 +18,19 @@ object ActivityTime {
     private val WEEKDAY = DateTimeFormatter.ofPattern("EEE", Locale.UK)
     private val DATE = DateTimeFormatter.ofPattern("d MMM", Locale.UK)
 
-    fun label(res: Resources, at: Instant, now: Instant, zone: ZoneId): String =
-        label(res, at, Activity.dayOf(at.atZone(zone).toLocalDate(), now.atZone(zone).toLocalDate()), now, zone)
+    fun label(res: Resources, at: Instant, now: Instant, zone: ZoneId, kind: String? = null): String =
+        label(res, at, Activity.dayOf(at.atZone(zone).toLocalDate(), now.atZone(zone).toLocalDate()), now, zone, kind)
 
-    fun label(res: Resources, at: Instant, day: ActivityDay, now: Instant, zone: ZoneId): String = when (day) {
-        ActivityDay.Today -> RelativeAge.of(at, now).phrase(res)
-        ActivityDay.Yesterday -> CLOCK.withZone(zone).format(at).lowercase(Locale.UK)
-        ActivityDay.ThisWeek -> WEEKDAY.withZone(zone).format(at)
-        ActivityDay.Earlier -> DATE.withZone(zone).format(at)
+    /** A posted raid's row names its own raid date, so its when says when the raid went up (`Posted Thu`, iOS). */
+    fun label(res: Resources, at: Instant, day: ActivityDay, now: Instant, zone: ZoneId, kind: String? = null): String {
+        val text = when (day) {
+            ActivityDay.Today -> RelativeAge.of(at, now).phrase(res)
+            ActivityDay.Yesterday -> CLOCK.withZone(zone).format(at).lowercase(Locale.UK)
+            ActivityDay.ThisWeek -> WEEKDAY.withZone(zone).format(at)
+            ActivityDay.Earlier -> DATE.withZone(zone).format(at)
+        }
+        return if (kind == RAID_POSTED) res.getString(R.string.activity_posted, text) else text
     }
+
+    private const val RAID_POSTED = "raid.posted"
 }

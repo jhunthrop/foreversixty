@@ -41,7 +41,7 @@ struct LiveCountdown: View {
         }
         .font(font)
         .monospacedDigit()
-        .foregroundStyle(FSColor.gold)
+        .foregroundStyle(FSColor.ledgerMetalGilt)
     }
 
     static func clock(_ seconds: TimeInterval) -> String {
@@ -65,7 +65,7 @@ struct LiveLeadBar: View {
             }
         }
         .progressViewStyle(.linear)
-        .tint(FSColor.gold)
+        .tint(FSColor.ledgerMetalGilt)
         .frame(height: 6)
         .accessibilityHidden(true)
     }
@@ -73,7 +73,7 @@ struct LiveLeadBar: View {
 
 /// Raid night on the lock screen (round 5, m-ios-lock; flows F2): the zone's icon, the raid, the
 /// guild and your answer, the countdown in gold; `Starts 8:00 pm CST · 18 in, 3 late · 2 tanks, 5 heals`;
-/// then In, Late, Bench and Out, the current answer teal, each answering without opening the app.
+/// then the five answers, the current one in the gold selection, each answering without opening the app.
 struct RaidLiveLockView: View {
     let attributes: RaidActivityAttributes
     let state: RaidActivityAttributes.ContentState
@@ -82,7 +82,7 @@ struct RaidLiveLockView: View {
     var icons: WidgetIcons = .shared
 
     static let iconSize: CGFloat = 44
-    static let answers = ["in", "late", "bench", "out"]
+    static let answers = ["in", "late", "bench", "maybe", "out"]
     static let buttonHeight: CGFloat = 36
 
     var body: some View {
@@ -90,10 +90,10 @@ struct RaidLiveLockView: View {
             HStack(spacing: 10) {
                 zoneIcon
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(attributes.zoneName).font(.custom(FSFont.bodyBold, size: 17, relativeTo: .headline))
-                        .foregroundStyle(FSColor.strong).lineLimit(1)
+                    Text(attributes.zoneName).font(.custom(FSFont.title, size: 20, relativeTo: .headline))
+                        .foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
                     Text(Self.answerLine(attributes, state)).font(.custom(FSFont.body, size: 13, relativeTo: .footnote))
-                        .foregroundStyle(FSColor.text).lineLimit(1)
+                        .foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
                 }
                 Spacer(minLength: 8)
                 if state.status == "cancelled" {
@@ -103,16 +103,18 @@ struct RaidLiveLockView: View {
                 }
             }
             Text(Self.factLine(state, zone: zone)).font(.custom(FSFont.body, size: 13, relativeTo: .footnote))
-                .foregroundStyle(FSColor.text).lineLimit(2)
+                .foregroundStyle(FSColor.ledgerInk1).lineLimit(2)
             if state.status != "cancelled" {
                 HStack(spacing: 6) {
                     ForEach(Self.answers, id: \.self) { answer in
                         Button(intent: RaidLiveAnswerIntent(state: answer)) {
                             Text(WidgetFigures.stateWord(answer) ?? answer)
                                 .font(.custom(FSFont.bodyBold, size: 13, relativeTo: .footnote))
-                                .foregroundStyle(FSColor.strong)
+                                .foregroundStyle(answer == state.myState ? FSColor.ledgerMetalGiltHi : FSColor.ledgerInk1)
                                 .frame(maxWidth: .infinity, minHeight: Self.buttonHeight)
-                                .background(answer == state.myState ? FSColor.tealEdge : Color.white.opacity(0.1), in: .capsule)
+                                .background {
+                                    if answer == state.myState { GoldSelection(Capsule()) } else { Capsule().fill(FSColor.ledgerSurfaceInset) }
+                                }
                         }
                         .buttonStyle(.plain)
                     }
@@ -130,14 +132,14 @@ struct RaidLiveLockView: View {
             Image(uiImage: image).resizable().scaledToFill()
                 .frame(width: Self.iconSize, height: Self.iconSize)
                 .clipShape(.rect(cornerRadius: 6))
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(FSColor.line, lineWidth: 1))
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(FSColor.ledgerLineInset, lineWidth: 1))
                 .accessibilityHidden(true)
         } else {
             SealMark().frame(width: Self.iconSize, height: Self.iconSize)
         }
     }
 
-    /// `Olympus XXVII · You are In`.
+    /// `Olympus XXVII · Going`.
     static func answerLine(_ attributes: RaidActivityAttributes, _ state: RaidActivityAttributes.ContentState) -> String {
         Copy.liveAnswer(guild: attributes.guildName, state: WidgetFigures.stateWord(state.myState) ?? Copy.widgetNotSignedUp)
     }
@@ -151,7 +153,7 @@ struct RaidLiveLockView: View {
         return "\(when) · \(Copy.liveCounts(in: inCount, late: late, tanks: tanks, healers: healers))"
     }
 
-    /// `Invites for Onyxia's Lair in 38 minutes. You are In.`; the countdown is not read per tick.
+    /// `Invites for Onyxia's Lair in 38 minutes. Your answer: Going.`; the countdown is not read per tick.
     static func spoken(_ attributes: RaidActivityAttributes, _ state: RaidActivityAttributes.ContentState, now: Date) -> String {
         if state.status == "cancelled" { return "\(attributes.zoneName), \(Copy.widgetCancelled)" }
         let span = Copy.widgetA11yMinutes(n: max(0, Countdown(from: now, to: state.targetDate).totalMinutes))
@@ -161,7 +163,7 @@ struct RaidLiveLockView: View {
             : Copy.liveA11yRaid(zone: attributes.zoneName, span: span, state: word)
     }
 
-    /// `You are In · DPS · Thandrel`: the Island's expanded line.
+    /// `Going · DPS · Thandrel`: the Island's expanded line.
     static func you(_ attributes: RaidActivityAttributes, _ state: RaidActivityAttributes.ContentState) -> String {
         Copy.liveYou(
             state: WidgetFigures.stateWord(state.myState) ?? Copy.widgetNotSignedUp,
@@ -184,14 +186,14 @@ struct RaidIslandExpandedView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         SealMark()
-                        Text(attributes.zoneName).font(ScaledType.name).foregroundStyle(FSColor.strong).lineLimit(1)
+                        Text(attributes.zoneName).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
                     }
-                    Text(figures.liveUntil ?? "").font(ScaledType.meta).foregroundStyle(FSColor.text).lineLimit(1)
+                    Text(figures.liveUntil ?? "").font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
                     if state.status != "cancelled" {
-                        Text(RaidLiveLockView.you(attributes, state)).font(ScaledType.meta).foregroundStyle(FSColor.text).lineLimit(1)
+                        Text(RaidLiveLockView.you(attributes, state)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
                     }
                     if let signed = figures.signedUp {
-                        Text(signed).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                        Text(signed).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
                     }
                 }
                 Spacer()
@@ -207,7 +209,7 @@ struct RaidIslandExpandedView: View {
                         Button(intent: RaidLiveAnswerIntent(state: answer)) {
                             Text(WidgetFigures.stateWord(answer) ?? answer)
                                 .font(ScaledType.button)
-                                .foregroundStyle(FSColor.strong)
+                                .foregroundStyle(FSColor.ledgerInk1)
                                 .frame(maxWidth: .infinity, minHeight: WidgetMetrics.buttonHeight)
                                 .background(Color.white.opacity(0.10), in: .capsule)
                         }
@@ -229,27 +231,27 @@ struct SimLiveLockView: View {
         let figures = SimLiveFigures(title: attributes.title, state: state)
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Image(systemName: "flask").foregroundStyle(FSColor.gold).accessibilityHidden(true)
-                Text(figures.title).font(ScaledType.name).foregroundStyle(FSColor.strong).lineLimit(1)
+                Image(systemName: "flask").foregroundStyle(FSColor.ledgerMetalGilt).accessibilityHidden(true)
+                Text(figures.title).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
                 Spacer()
                 Text(figures.status).font(ScaledType.meta)
-                    .foregroundStyle(figures.finished ? FSColor.kill : (figures.failed ? FSColor.wipe : FSColor.text))
+                    .foregroundStyle(figures.finished ? FSColor.kill : (figures.failed ? FSColor.wipe : FSColor.ledgerInk1))
             }
             if figures.finished, let value = figures.value {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(value).font(ScaledType.stat).foregroundStyle(FSColor.strong)
-                    Text(figures.valueRest ?? "").font(ScaledType.body).foregroundStyle(FSColor.text)
+                    Text(value).font(ScaledType.stat).foregroundStyle(FSColor.ledgerInk1)
+                    Text(figures.valueRest ?? "").font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                 }
             } else {
                 HStack {
                     if let detail = figures.detail {
-                        Text(detail).font(ScaledType.body).foregroundStyle(figures.failed ? FSColor.gold : FSColor.text)
+                        Text(detail).font(ScaledType.body).foregroundStyle(figures.failed ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
                     }
                     Spacer()
-                    if let left = figures.left { Text(left).font(ScaledType.body).foregroundStyle(FSColor.text) }
+                    if let left = figures.left { Text(left).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1) }
                 }
                 if let fraction = figures.fraction {
-                    ProgressView(value: fraction).progressViewStyle(.linear).tint(FSColor.gold).frame(height: 6)
+                    ProgressView(value: fraction).progressViewStyle(.linear).tint(FSColor.ledgerMetalGilt).frame(height: 6)
                 }
             }
         }

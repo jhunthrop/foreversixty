@@ -12,61 +12,64 @@ struct GuildTabActions {
     var officer: (OfficerShortcut.Kind) -> Void = { _ in }
 }
 
-/// The guild head: the crest (the faction mark when the guild has none), the name, members and
-/// faction; below 60 the level spread under it as three figures.
+/// The guild head on the canvas (dark ledger ios-2): the crest (the faction mark when the guild has
+/// none), the name in the display face, members, faction and realm; an officer's shortcuts on the
+/// bronze buttons under it; below 60 the level spread on a plate.
 struct GuildHeadBlock: View {
     let head: GuildTabHead
     let spread: GuildSpread?
+    var officer: [OfficerShortcut] = []
+    var open: (OfficerShortcut.Kind) -> Void = { _ in }
 
     static let crest: CGFloat = 48
 
     var body: some View {
-        PanelBlock {
-            HStack(alignment: .top, spacing: FSSpace.space3) {
+        VStack(alignment: .leading, spacing: FSSpace.space3) {
+            HStack(alignment: .center, spacing: FSSpace.space3) {
                 GuildCrestMark(url: head.crestURL, faction: head.faction, size: Self.crest)
-                VStack(alignment: .leading, spacing: 0) {
-                    PanelTitle(head.name)
-                    Text(head.line).type(RowType.sub).foregroundStyle(FSColor.muted)
+                PageTitle(head.name) {
+                    FactionFactsLine(before: [head.members], faction: head.faction, after: head.realm.map { [$0] } ?? [])
+                        .type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
                 }
-                Spacer(minLength: 0)
             }
-            .padding(.vertical, FSSpace.space2)
-            if let spread { SpreadFigures(spread: spread) }
+            if let spread {
+                Text(spread.line).type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)
+                    .accessibilityIdentifier("guild-spread")
+            }
+            if !officer.isEmpty { OfficerButtons(rows: officer, open: open) }
         }
         .parityRegion(.section(Copy.tabGuild))
     }
 }
 
-/// `31 at 60 · 4 55 to 59 · 36 you`: the guild's level spread, your own level in gold.
-private struct SpreadFigures: View {
-    let spread: GuildSpread
+/// An officer's shortcuts (ios-2): Plan a raid, Applications with the count, Setup with its progress,
+/// as bronze buttons that wrap to a second line when they do not fit.
+struct OfficerButtons: View {
+    let rows: [OfficerShortcut]
+    let open: (OfficerShortcut.Kind) -> Void
+
+    /// How far a label may shrink to keep the three on one row.
+    static let fit: CGFloat = 0.7
+    static let padX: CGFloat = 8
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        // At the accessibility sizes the three figures stack, so no label wraps.
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: FSSpace.space2))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
-        layout {
-            figure(String(spread.atCap), Copy.guildTabAtCap(level: GuildTabPresenter.maxLevel), FSColor.strong)
-            figure(
-                String(spread.close),
-                Copy.guildTabCloseRange(from: GuildTabPresenter.closeFrom, to: GuildTabPresenter.maxLevel - 1),
-                FSColor.strong
-            )
-            figure(String(spread.third), spread.thirdLabel, spread.own ? FSColor.gold : FSColor.strong)
+        // One row (dark ledger ios-2); at the accessibility sizes they stack, so no label shrinks past reading.
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: FSSpace.space2) { buttons(fill: false) }
+        } else {
+            HStack(spacing: FSSpace.space2) { buttons(fill: true) }
         }
-        .padding(.vertical, FSSpace.space2)
-        .overlay(alignment: .top) { Hairline(FSColor.line) }
-        .accessibilityElement(children: .combine)
     }
 
-    private func figure(_ value: String, _ label: String, _ color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(value).type(FSType.itemLg).monospacedDigit().foregroundStyle(color)
-            Text(label).type(FSType.small).foregroundStyle(FSColor.muted)
+    private func buttons(fill: Bool) -> some View {
+        ForEach(rows) { row in
+            Button(row.label) { open(row.kind) }
+                .buttonStyle(LedgerButtonStyle(.secondary, height: FSTarget.min, fullWidth: fill, padX: Self.padX))
+                .lineLimit(1)
+                .minimumScaleFactor(Self.fit)
+                .accessibilityIdentifier("guild-officer-\(row.kind.rawValue)")
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -81,7 +84,7 @@ struct GuildCrestMark: View {
 
     var body: some View {
         ZStack {
-            Circle().fill(FSColor.raised)
+            Circle().fill(FSColor.ledgerSurfacePanel)
             if let url {
                 AsyncImage(url: url) { image in
                     image.resizable().scaledToFill()
@@ -147,7 +150,7 @@ private struct GroupLabel: View {
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(text).type(FSType.small).fontWeight(.semibold).foregroundStyle(FSColor.muted)
+        Text(text).type(FSType.small).fontWeight(.semibold).foregroundStyle(FSColor.ledgerInk2)
             .padding(.top, FSSpace.space2)
             .accessibilityAddTraits(.isHeader)
     }
@@ -173,11 +176,11 @@ private struct MemberRows: View {
 /// A row with a lead, the title and its line, and a short word at the right (`Seen 2 h ago`, `57`, the day).
 struct GuildLineRow<Lead: View>: View {
     let title: String
-    var titleColor: Color = FSColor.strong
+    var titleColor: Color = FSColor.ledgerInk1
     let sub: String
     /// A line in colours (an assignment slot's names) in place of `sub`.
     var styledSub: Text?
-    var subColor: Color = FSColor.muted
+    var subColor: Color = FSColor.ledgerInk2
     let trail: String?
     var trailStrong = false
     let last: Bool
@@ -203,20 +206,20 @@ struct GuildLineRow<Lead: View>: View {
                     .type(trailStrong
                         ? TypeRole(face: FSFont.bodyBold, size: 15, lineHeight: 20, scalesWith: .subheadline, tabular: true)
                         : RowType.sub)
-                    .foregroundStyle(trailStrong ? FSColor.strong : FSColor.muted)
+                    .foregroundStyle(trailStrong ? FSColor.ledgerInk1 : FSColor.ledgerInk2)
                     .multilineTextAlignment(.trailing)
                     .fixedSize()
             }
             if chevron {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(FSColor.muted)
+                    .foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
         }
         .padding(.vertical, FSSpace.rowPadY)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.line) } }
+        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.ledgerLineInset) } }
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .parityItem(.row)
@@ -285,13 +288,13 @@ struct AssignmentsSection: View {
     var body: some View {
         PanelSection(Copy.sharedAssignTitle, action: (Copy.guildTabAssignPlanner, openPlanner)) {
             if encounters.isEmpty {
-                Text(Copy.sharedAssignNothingYet).type(RowType.sub).foregroundStyle(FSColor.text).padding(.vertical, FSSpace.space2)
+                Text(Copy.sharedAssignNothingYet).type(RowType.sub).foregroundStyle(FSColor.ledgerInk1).padding(.vertical, FSSpace.space2)
             }
             ForEach(encounters) { encounter in
                 GroupLabel(encounter.title)
                 ForEach(encounter.slots) { slot in
                     GuildLineRow(
-                        title: slot.label, titleColor: slot.names.isEmpty ? FSColor.muted : FSColor.strong, sub: "",
+                        title: slot.label, titleColor: slot.names.isEmpty ? FSColor.ledgerInk2 : FSColor.ledgerInk1, sub: "",
                         styledSub: slot.names.isEmpty ? nil : AssignedNames.text(slot.names), trail: slot.filled, last: false
                     ) { EmptyView() }
                 }
@@ -308,11 +311,11 @@ enum AssignedNames {
         for (index, name) in names.enumerated() {
             if index > 0 {
                 var comma = AttributedString(", ")
-                comma.foregroundColor = FSColor.muted
+                comma.foregroundColor = FSColor.ledgerInk2
                 line += comma
             }
             var piece = AttributedString(name.name)
-            piece.foregroundColor = name.own ? FSColor.gold : FSColor.muted
+            piece.foregroundColor = name.own ? FSColor.ledgerMetalGilt : FSColor.ledgerInk2
             line += piece
         }
         return Text(line)
@@ -348,30 +351,7 @@ struct GuildLootSection: View {
     }
     static func winner(_ name: String, className: String?, yours: Bool) -> Text {
         var line = AttributedString(name)
-        line.foregroundColor = yours ? FSColor.gold : ClassColor.of(className)
+        line.foregroundColor = yours ? FSColor.ledgerMetalGilt : ClassColor.of(className)
         return Text(line)
-    }
-}
-
-/// Officer (spec 2.3): Plan a raid, Applications with their count, Setup with its progress; one tap each.
-struct OfficerSection: View {
-    let rows: [OfficerShortcut]
-    let open: (OfficerShortcut.Kind) -> Void
-
-    var body: some View {
-        if !rows.isEmpty {
-            PanelSection(Copy.guildTabOfficer) {
-                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                    Button { open(row.kind) } label: {
-                        PanelRow(
-                            row.title, sub: row.line.map { Text($0) }, last: index == rows.count - 1, chevron: true, value: row.count,
-                            lead: { EmptyView() }, trail: { EmptyView() }
-                        )
-                    }
-                    .buttonStyle(RowPressStyle())
-                    .accessibilityIdentifier("guild-officer-\(row.kind.rawValue)")
-                }
-            }
-        }
     }
 }

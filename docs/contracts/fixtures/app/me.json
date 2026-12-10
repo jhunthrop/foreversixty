@@ -7,7 +7,7 @@
         "ruleset": "pvp",
         "name": "Gorvash",
         "class": "warrior",
-        "level": 58,
+        "level": 60,
         "faction": "horde",
         "race": "orc",
         "gender": "male",
@@ -18,7 +18,7 @@
         "spec": "Fury",
         "build": {
           "source": "bnet",
-          "captured_at": "2026-11-10T18:22:41Z",
+          "captured_at": "2026-12-19T20:44:00Z",
           "gear": {
             "head": 12640,
             "neck": 18404,
@@ -37,7 +37,7 @@
               0
             ]
           },
-          "level": 58,
+          "level": 60,
           "data_build": "1.60.1.70658",
           "median_sync_gap_sec": 5400,
           "sync_error": null
@@ -116,7 +116,7 @@
       "anonymize": false
     },
     "main_character_key": "us/pvp/gorvash",
-    "bnet_imported_at": "2026-11-10T18:22:41Z"
+    "bnet_imported_at": "2026-12-19T20:44:00Z"
   },
   "error": null,
   "ok": true,

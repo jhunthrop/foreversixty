@@ -77,13 +77,13 @@ struct ProfileMenuSummary: Equatable {
     private static func tool(_ destination: MenuDestination) -> Row {
         // Tools are labels alone (owner, 2026-11-09).
         let title = switch destination {
-        case .guides: Copy.menuGuides
-        case .tiers: Copy.menuTiers
+        case .guides: Copy.sharedNavGuides
+        case .tiers: Copy.sharedNavTierList
         case .patchNotes: Copy.menuPatchNotes
-        case .sims: Copy.menuSims
-        case .reports: Copy.menuLogs
-        case .planner: Copy.menuPlanner
-        case .rankings: Copy.menuRankings
+        case .sims: Copy.sharedNavSim
+        case .reports: Copy.sharedNavReports
+        case .planner: Copy.sharedNavPlanner
+        case .rankings: Copy.sharedNavRankings
         default: ""
         }
         return Row(destination: destination, title: title, line: "")
@@ -187,6 +187,7 @@ struct ProfileMenuView: View {
     static let youBottom: CGFloat = 12
     static let rowMin: CGFloat = 48
     static let rowPad: CGFloat = 7
+    static let glyph: CGFloat = 22
 
     init(
         summary: ProfileMenuSummary, signingIn: Bool = false, showsLowLevel: Bool = false, refresh: MenuRefresh = .idle,
@@ -219,7 +220,7 @@ struct ProfileMenuView: View {
             MenuStampLine(text: error, color: FSColor.wipe, action: action ?? Copy.commonTryAgain, busy: running, run: runRefresh)
         } else if let stamp = summary.stamp {
             MenuStampLine(
-                text: stamp, color: summary.stale ? FSColor.warn : FSColor.text, action: action ?? Copy.menuRefresh,
+                text: stamp, color: summary.stale ? FSColor.ledgerWarn : FSColor.ledgerInk1, action: action ?? Copy.menuRefresh,
                 busy: running, run: runRefresh
             )
         }
@@ -235,8 +236,7 @@ struct ProfileMenuView: View {
                 .padding(.top, Self.statusBar + Self.youTop)
                 .padding(.bottom, Self.youBottom)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background { BandArt() }
-                .overlay(alignment: .bottom) { Color.black.frame(height: FSStroke.hairline) }
+                .overlay(alignment: .bottom) { GiltRule() }
                 VStack(alignment: .leading, spacing: 0) {
                     if summary.you != nil {
                         switchSection
@@ -251,8 +251,19 @@ struct ProfileMenuView: View {
             }
             .parityContent()
         }
+        // The last rows clear the home indicator rather than sit under it.
+        .contentMargins(.bottom, FSSpace.space6, for: .scrollContent)
         .ignoresSafeArea(edges: .top)
-        .background(FSColor.raised)
+        // Scrolled rows fade out under the status bar (the drawer's own leather shows there), never
+        // under the clock and battery; at rest the head sits below the fade.
+        .mask {
+            VStack(spacing: 0) {
+                Color.clear.frame(height: Self.statusBar)
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: Self.youTop)
+                Color.black
+            }
+            .ignoresSafeArea()
+        }
         .task { devices = await actions.loadDevices() }
         .task { notifications = await actions.loadNotifications() }
     }
@@ -267,7 +278,7 @@ struct ProfileMenuView: View {
                         .foregroundStyle(ClassColor.of(you.className))
                         .accessibilityAddTraits(.isHeader)
                     VStack(alignment: .leading, spacing: FSSpace.space1) {
-                        Text(summary.youLine).type(MenuType.line).foregroundStyle(FSColor.text)
+                        Text(summary.youLine).type(MenuType.line).foregroundStyle(FSColor.ledgerInk1)
                         if summary.isMain { MainTag() }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -287,9 +298,9 @@ struct ProfileMenuView: View {
             VStack(alignment: .leading, spacing: FSSpace.space1) {
                 Text(Copy.appName)
                     .type(FSType.drawerName)
-                    .foregroundStyle(FSColor.cream)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .accessibilityAddTraits(.isHeader)
-                Text(Copy.signinBody).type(MenuType.line).foregroundStyle(FSColor.text)
+                Text(Copy.signinBody).type(MenuType.line).foregroundStyle(FSColor.ledgerInk1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .parityRegion(.headMeta)
             }
@@ -312,7 +323,7 @@ struct ProfileMenuView: View {
                         MenuRow(
                             title: character.name, titleColor: ClassColor.of(character.className), sub: ProfileMenuSummary.switchLine(character),
                             last: index == shown.count - 1 && summary.lowLevel.isEmpty
-                        ) { CharacterPortrait(character, size: Self.rowPortrait, crestFallback: true) }
+                        ) { CharacterPortrait(character, size: Self.rowPortrait) }
                     }
                     .buttonStyle(RowPressStyle())
                 }
@@ -321,7 +332,7 @@ struct ProfileMenuView: View {
                         showsLowLevel.toggle()
                     }
                     .type(FSType.bodyStrong)
-                    .foregroundStyle(FSColor.gold)
+                    .foregroundStyle(FSColor.ledgerMetalGilt)
                     .frame(minHeight: Self.rowMin)
                 }
             }
@@ -352,7 +363,12 @@ struct ProfileMenuView: View {
         MenuSection(title: title) {
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                 Button { actions.open(row.destination) } label: {
-                    MenuRow(title: row.title, sub: lines && !row.line.isEmpty ? row.line : nil, last: index == rows.count - 1) { EmptyView() }
+                    MenuRow(title: row.title, sub: lines && !row.line.isEmpty ? row.line : nil, last: index == rows.count - 1) {
+                        Image(row.destination.glyph, bundle: .main).renderingMode(.template).resizable().scaledToFit()
+                            .frame(width: Self.glyph, height: Self.glyph)
+                            .foregroundStyle(FSColor.ledgerInkIcon)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .buttonStyle(RowPressStyle())
             }
@@ -371,7 +387,7 @@ struct ProfileMenuView: View {
                 Button(Copy.menuPrivacy, action: actions.privacy)
             }
             .font(.custom(FSFont.bodySemibold, size: FSType.small.size, relativeTo: .footnote))
-            .foregroundStyle(FSColor.gold)
+            .foregroundStyle(FSColor.ledgerMetalGilt)
         }
         .padding(.vertical, FSSpace.space6)
     }
@@ -414,7 +430,7 @@ private struct MenuStampLine: View {
         Button(action: run) {
             Text(action)
                 .type(FSType.tag)
-                .foregroundStyle(busy ? FSColor.muted : FSColor.gold)
+                .foregroundStyle(busy ? FSColor.ledgerInk2 : FSColor.ledgerMetalGilt)
                 .frame(minHeight: FSTarget.min)
                 .contentShape(.rect)
         }
@@ -428,10 +444,10 @@ private struct MainTag: View {
     var body: some View {
         Text(Copy.menuMain)
             .type(FSType.tag)
-            .foregroundStyle(FSColor.gold)
+            .foregroundStyle(FSColor.ledgerMetalGilt)
             .padding(.horizontal, FSSpace.space2)
             .padding(.vertical, 1)
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.gold, lineWidth: FSStroke.hairline))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.ledgerMetalGilt, lineWidth: FSStroke.hairline))
             .fixedSize()
     }
 }
@@ -443,12 +459,9 @@ private struct MenuSection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .type(FSType.drawerSection)
-                .foregroundStyle(FSColor.cream)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.top, 14)
-                .padding(.bottom, 6)
+            SectionRule(title)
+            .padding(.top, 18)
+            .padding(.bottom, 6)
             content
         }
         .parityRegion(.section(title))
@@ -459,7 +472,7 @@ private struct MenuSection<Content: View>: View {
 /// it unless it is the last.
 private struct MenuRow<Lead: View>: View {
     let title: String
-    var titleColor: Color = FSColor.strong
+    var titleColor: Color = FSColor.ledgerInk1
     let sub: String?
     let last: Bool
     @ViewBuilder let lead: Lead
@@ -469,13 +482,13 @@ private struct MenuRow<Lead: View>: View {
             lead
             VStack(alignment: .leading, spacing: 0) {
                 Text(title).type(MenuType.title).foregroundStyle(titleColor)
-                if let sub { Text(sub).type(MenuType.sub).foregroundStyle(FSColor.muted) }
+                if let sub { Text(sub).type(MenuType.sub).foregroundStyle(FSColor.ledgerInk2) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, ProfileMenuView.rowPad)
         .frame(minHeight: sub == nil ? FSTarget.min : ProfileMenuView.rowMin)
-        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.line) } }
+        .overlay(alignment: .bottom) { if !last { Hairline(FSColor.ledgerLineInset) } }
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .parityItem(.row)

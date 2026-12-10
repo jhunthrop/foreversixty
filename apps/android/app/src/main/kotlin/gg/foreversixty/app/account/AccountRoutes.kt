@@ -136,7 +136,7 @@ fun AccountRoute(deps: AccountDeps, start: AccountPage, onPickClass: () -> Unit,
     when {
         me != null -> SignedInAccount(deps, start, onBack)
         phase is SessionPhase.SignedIn -> Box(Modifier.fillMaxSize().screenGround(), Alignment.Center) {
-            CircularProgressIndicator(color = FsColor.gold)
+            CircularProgressIndicator(color = FsColor.ledgerMetalGilt)
         }
         else -> SignedOutPanel(deps, onPickClass)
     }

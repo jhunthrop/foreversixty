@@ -46,11 +46,11 @@ class CalendarLogicTest {
 
     @Test
     fun `the title carries your sign-up, best of your characters`() {
-        assertEquals("Onyxia's Lair · In", planner.event(ony, input, CalendarAlert.None).title)
+        assertEquals("Onyxia's Lair · Going", planner.event(ony, input, CalendarAlert.None).title)
         assertEquals("Barrow Deeps · Not signed up", planner.event(barrow, input, CalendarAlert.None).title)
         assertEquals("Onyxia's Lair · Late", planner.event(withState(ony, "late"), input, CalendarAlert.None).title)
         assertEquals("Onyxia's Lair · Bench", planner.event(withState(ony, "bench"), input, CalendarAlert.None).title)
-        assertEquals("Onyxia's Lair · Out", planner.event(withState(ony, "out"), input, CalendarAlert.None).title)
+        assertEquals("Onyxia's Lair · Can't", planner.event(withState(ony, "out"), input, CalendarAlert.None).title)
         val two = ony.copy(
             viewer = ony.viewer.copy(
                 characters = listOf(

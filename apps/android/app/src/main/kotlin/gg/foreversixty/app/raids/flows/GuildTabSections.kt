@@ -64,7 +64,8 @@ data class GuildLootNight(val zone: String, val day: String, val drops: List<Dro
     )
 }
 
-data class GuildTabHead(val name: String, val faction: String?, val crestUrl: String?, val line: String)
+/** [levels] is the muted level split under the line (board android-2, iOS GuildSpread.line): `30 at 60 · 5 at 55 to 59 · 3 below 55`. */
+data class GuildTabHead(val name: String, val faction: String?, val crestUrl: String?, val line: String, val levels: String? = null)
 
 /** `31 at 60 · 3 55 to 59 · 36 your level` under 60, or `24 raiders` at 60; [own] draws the third figure in gold. */
 data class GuildSpread(val atCap: Int, val close: Int, val third: Int, val thirdLabel: String, val own: Boolean)
@@ -79,7 +80,8 @@ data class GuildProgressLine(val title: String, val line: String)
 enum class OfficerKind { Plan, Applications, Setup }
 
 /** One officer shortcut (spec 2.3), one tap from the tab. */
-data class OfficerShortcut(val kind: OfficerKind, val title: String, val line: String?, val count: String?)
+/** An officer's one-tap item; [button] is its label as a bronze button under the guild head (board android-2). */
+data class OfficerShortcut(val kind: OfficerKind, val title: String, val line: String?, val count: String?, val button: String = title)
 
 /** What the Guild tab reads for its own sections; each part is optional and a failed call leaves it out. */
 data class GuildTabInputs(
@@ -111,7 +113,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
         val officerView = home.viewer.officerTools || inputs.badge?.officer == true
         val lootNight = if (leveler) null else inputs.lootNights?.nights?.firstOrNull()?.let { lootNight(it, inputs.yourKeys) }
         return GuildTabSections(
-            head = head(home, guildName),
+            head = head(home, guildName).copy(levels = levelSplit(atCap, close, home.members.size - atCap - close)),
             spread = if (leveler) {
                 GuildSpread(atCap, close, inputs.level ?: 0, res.getString(R.string.guild_tab_you), own = true)
             } else {
@@ -131,6 +133,13 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
             yourAttendance = yourAttendance(home, inputs.characterKey),
         )
     }
+
+    /** `30 at 60 · 5 at 55 to 59 · 3 below 55`: the three buckets sum to the members, the last only when it has any. */
+    private fun levelSplit(atCap: Int, close: Int, below: Int): String = listOfNotNull(
+        "$atCap ${res.getString(R.string.guild_tab_atCap, MAX_LEVEL)}",
+        res.getString(R.string.guild_tab_atRange, close, CLOSE_FROM, MAX_LEVEL - 1),
+        below.takeIf { it > 0 }?.let { res.getString(R.string.guild_tab_below, it, CLOSE_FROM) },
+    ).joinToString(SEPARATOR)
 
     private fun head(home: GuildHome, name: String): GuildTabHead {
         val members = res.getQuantityString(R.plurals.raid_pages_members, home.counts.onRoster, home.counts.onRoster)
@@ -267,6 +276,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
                 OfficerKind.Applications, res.getString(R.string.guild_tab_applications),
                 line ?: res.getString(R.string.guild_tab_noApplications),
                 if (waiting > 0) res.getString(R.string.guild_tab_waiting, waiting) else null,
+                if (waiting > 0) res.getString(R.string.guild_tab_applicationsButton, waiting) else res.getString(R.string.guild_tab_applications),
             ),
         )
         inputs.setup?.takeIf { !it.finished }?.let { setup ->
@@ -275,6 +285,7 @@ class GuildTabPresenter(private val res: Resources, private val clock: RaidClock
                 OfficerKind.Setup, res.getString(R.string.guild_tab_setup),
                 todo.takeIf { it.isNotEmpty() }?.let { res.getString(R.string.guild_tab_setupToGo, list(it)).replaceFirstChar { c -> c.titlecase(Locale.US) } },
                 res.getString(R.string.guild_tab_setupDone, setup.done, setup.total),
+                res.getString(R.string.guild_tab_setupButton, setup.done, setup.total),
             )
         }
         return rows

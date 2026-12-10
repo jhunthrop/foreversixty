@@ -49,7 +49,7 @@ struct SystemSnapshotTests {
 
     private func siri(_ said: String, _ card: IntentAnswerCard) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(said).font(ScaledType.lead).foregroundStyle(FSColor.strong).fixedSize(horizontal: false, vertical: true)
+            Text(said).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
             card
             Spacer(minLength: 0)
         }
@@ -253,13 +253,13 @@ private struct SpotlightPreview: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(Copy.appName).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.appName).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 ForEach(catalog.characters.prefix(3), id: \.id) { entry in
                     row(entry) { ClassCrest(className: entry.classSlug, size: Self.icon) }
                 }
                 ForEach(catalog.guides, id: \.id) { entry in row(entry) { tile("book") } }
                 ForEach(catalog.raids, id: \.id) { entry in row(entry) { tile("calendar") } }
-                Text("Shortcuts").font(ScaledType.meta).foregroundStyle(FSColor.muted).padding(.top, 8)
+                Text("Shortcuts").font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).padding(.top, 8)
                 ForEach(["Sign me up for tonight's raid", "What's my next upgrade"], id: \.self) { phrase in
                     row(SpotlightRow(id: phrase, title: phrase, subtitle: Copy.appName)) { tile("checkmark.circle") }
                 }
@@ -272,17 +272,17 @@ private struct SpotlightPreview: View {
 
     /// A fixed 16 pt glyph in the 40 pt tile, the crests' size, at every text size.
     private func tile(_ symbol: String) -> some View {
-        Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundStyle(FSColor.gold)
+        Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundStyle(FSColor.ledgerMetalGilt)
             .frame(width: Self.icon, height: Self.icon)
-            .background(FSColor.raised, in: .rect(cornerRadius: 8))
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: 8))
     }
 
     private func row(_ entry: SpotlightRow, @ViewBuilder icon: () -> some View) -> some View {
         HStack(alignment: .top, spacing: 12) {
             icon().frame(width: Self.icon, height: Self.icon)
             VStack(alignment: .leading, spacing: 2) {
-                Text(entry.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text(entry.subtitle).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(entry.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(entry.subtitle).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -293,9 +293,9 @@ private struct SpotlightPreview: View {
 private struct ControlPreview: View {
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: "checkmark.circle").font(.system(size: 30)).foregroundStyle(FSColor.gold)
+            Image(systemName: "checkmark.circle").font(.system(size: 30)).foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(width: 72, height: 72).background(Color.white.opacity(0.12), in: .circle)
-            Text(Copy.intentControlTitle).font(ScaledType.meta).foregroundStyle(FSColor.strong)
+            Text(Copy.intentControlTitle).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
@@ -314,17 +314,17 @@ private struct AlertPreview: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Text(message).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong).multilineTextAlignment(.center)
+            Text(message).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
             layout {
                 button(action, color: FSColor.wipe)
-                button(Copy.commonCancel, color: FSColor.gold)
+                button(Copy.commonCancel, color: FSColor.ledgerMetalGilt)
             }
             .font(ScaledType.bodyStrong)
         }
         .padding(20)
-        .background(FSColor.raised, in: .rect(cornerRadius: 28))
+        .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: 28))
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black.opacity(0.6))
@@ -334,7 +334,7 @@ private struct AlertPreview: View {
         Text(title).foregroundStyle(color).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .background(FSColor.line, in: .capsule)
+            .background(FSColor.ledgerLineInset, in: .capsule)
     }
 }
 

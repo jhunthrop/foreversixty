@@ -30,7 +30,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalResources
 import gg.foreversixty.app.designsystem.FsColor
+import gg.foreversixty.app.designsystem.Meter
 import gg.foreversixty.app.designsystem.FsSpace
 import gg.foreversixty.app.designsystem.FsType
 
@@ -48,9 +50,9 @@ fun FlowCountdown(eyebrow: String, clock: List<ClockPart>, clockLabel: String, l
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(FsColor.raised)
+            .background(FsColor.ledgerSurfacePanel)
             .drawBehind {
-                drawRect(Brush.radialGradient(listOf(FsColor.gold.copy(alpha = GLOW), Color.Transparent), center = Offset(size.width, 0f), radius = GLOW_RADIUS.toPx()))
+                drawRect(Brush.radialGradient(listOf(FsColor.ledgerMetalGilt.copy(alpha = GLOW), Color.Transparent), center = Offset(size.width, 0f), radius = GLOW_RADIUS.toPx()))
             }
             .border(1.dp, FsColor.line, shape)
             .padding(horizontal = FsSpace.space6, vertical = FsSpace.space5),
@@ -60,15 +62,15 @@ fun FlowCountdown(eyebrow: String, clock: List<ClockPart>, clockLabel: String, l
                 Box(Modifier.size(LIVE_DOT).background(FsColor.kill, CircleShape))
                 Spacer(Modifier.width(FsSpace.space2))
             }
-            Text(eyebrow, style = EYEBROW, color = FsColor.muted)
+            Text(eyebrow, style = EYEBROW, color = FsColor.ledgerInk2)
         }
         Column(Modifier.padding(top = EYEBROW_GAP)) {
             if (clock.isNotEmpty()) {
                 Row(Modifier.semantics(mergeDescendants = true) {}.clearAndSetSemantics { contentDescription = clockLabel }, horizontalArrangement = Arrangement.spacedBy(CLOCK_GAP)) {
                     clock.forEach { part ->
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(part.value, style = CLOCK, color = FsColor.strong, modifier = Modifier.lineBox(CLOCK.lineHeight))
-                            Text(part.unit, style = UNIT, color = FsColor.muted)
+                            Text(part.value, style = CLOCK, color = FsColor.ledgerInk1, modifier = Modifier.lineBox(CLOCK.lineHeight))
+                            Text(part.unit, style = UNIT, color = FsColor.ledgerInk2)
                         }
                     }
                 }
@@ -90,7 +92,7 @@ fun Modifier.lineBox(lineHeight: TextUnit): Modifier = layout { measurable, cons
 }
 
 /**
- * Who is coming (the mock's Tally): three roles, 16 apart, each its count coloured by how close it is.
+ * Who is coming (the mock's Tally): three roles, 12 apart, each its count coloured by how close it is.
  * At large text the roles go one per line, full width, so no role name is clipped.
  */
 @Composable
@@ -100,8 +102,14 @@ fun FlowTally(items: List<TallyItem>, modifier: Modifier = Modifier) {
             items.forEach { TallyRole(it, Modifier.fillMaxWidth()) }
         }
     } else {
-        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FsSpace.space4)) {
-            items.forEach { TallyRole(it, Modifier.weight(1f)) }
+        // Four roles sit two to a row so every name and count has room; within a row each role's share
+        // follows its words, so `Ranged 8/16` gets the room `Tanks 3/4` does not need.
+        Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
+            items.chunked(if (items.size > ONE_ROW) PER_ROW else ONE_ROW).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FsSpace.space4)) {
+                    row.forEach { TallyRole(it, Modifier.weight(1f)) }
+                }
+            }
         }
     }
 }
@@ -112,12 +120,22 @@ private fun TallyRole(item: TallyItem, modifier: Modifier) {
     val want = item.want ?: item.have
     Column(modifier.semantics(mergeDescendants = true) {}) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(item.label, style = FsType.item, color = FsColor.strong, modifier = Modifier.weight(1f), maxLines = 1)
-            Text("${item.have}/$want", style = FsType.item, color = tone)
+            Text(item.label, style = FsType.item, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f), maxLines = 1)
+            // The count keeps its gap from even the widest role name (round 2: `Damage14/28`).
+            Text(item.ratio, style = FsType.item, color = tone, modifier = Modifier.padding(start = COUNT_GAP), maxLines = 1)
         }
         val share = if (want > 0) (item.have.toFloat() / want).coerceIn(0f, 1f) else 1f
-        Box(Modifier.padding(top = METER_GAP).fillMaxWidth().height(METER).clip(RoundedCornerShape(METER_RADIUS)).background(FsColor.lineSoft)) {
-            Box(Modifier.fillMaxWidth(share).height(METER).clip(RoundedCornerShape(METER_RADIUS)).background(if (item.tone == TallyTone.Met) FsColor.kill else FsColor.gold))
+        // Board android-2: every role's meter is gilt in its sunk well; the count carries the tone.
+        Meter(share, Modifier.padding(top = METER_GAP).fillMaxWidth())
+        // Under the meter, as iOS: the role's Late answers (`1 late`, muted), then its shortfall (`6 short`,
+        // wipe red). The meter counts Going only, so short is the target less Going.
+        val res = LocalResources.current
+        val late = item.lateWords(res)
+        late?.let {
+            Text(it, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = METER_GAP), maxLines = 1)
+        }
+        item.shortWords(res)?.let {
+            Text(it, style = FsType.small, color = FsColor.wipe, modifier = Modifier.padding(top = if (late == null) METER_GAP else SHORT_GAP), maxLines = 1)
         }
     }
 }
@@ -126,12 +144,14 @@ private val PANEL_RADIUS = 8.dp
 private val LIVE_DOT = 8.dp
 private val EYEBROW_GAP = 10.dp
 private val CLOCK_GAP = 14.dp
-private val METER = 8.dp
 private val METER_GAP = 6.dp
-private val METER_RADIUS = 3.dp
+private val COUNT_GAP = 6.dp
+private val SHORT_GAP = 2.dp
 private const val GLOW = 0.1f
 private val GLOW_RADIUS = 300.dp
 private const val STACK_SCALE = 1.3f
+private const val ONE_ROW = 3
+private const val PER_ROW = 2
 private val EYEBROW = FsType.tag
 private val CLOCK = FsType.countdown
 private val UNIT = FsType.figureUnit

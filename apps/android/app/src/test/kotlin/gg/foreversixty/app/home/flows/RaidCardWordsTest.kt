@@ -24,12 +24,12 @@ class RaidCardWordsTest {
 
     @Test fun `one character in the guild - no answer line once answered, the segmented control shows it`() {
         assertEquals(null, card(one, SignupState.In).me)
-        assertEquals(true, card(one, SignupState.In).sub?.endsWith("late"))
+        assertEquals(true, card(one, SignupState.In).sub?.endsWith("Late"))
         assertEquals("You have not answered", card(one, null).me)
     }
 
     @Test fun `two characters in the guild name the one answering`() {
-        assertEquals("As Gorvash, Damage", card(two, SignupState.In).me)
+        assertEquals("As Gorvash, Fury", card(two, SignupState.In).me)
         assertEquals("You have not answered, as Gorvash, Damage", card(two, null).me)
     }
 
@@ -39,9 +39,9 @@ class RaidCardWordsTest {
         assertEquals(true, model.place.startsWith("Olympus XXVII · "))
     }
 
-    @Test fun `the Raid tab head names the character only with two in the guild`() {
-        assertEquals(null, card(one, SignupState.In).who)
-        assertEquals("As Gorvash, Damage", card(two, SignupState.In).who)
+    @Test fun `the Raid tab head names the character and spec, one in the guild or two`() {
+        assertEquals("As Gorvash, Fury", card(one, SignupState.In).who)
+        assertEquals("As Gorvash, Fury", card(two, SignupState.In).who)
     }
 
     @Test fun `a Late answer with minutes carries them, and the word reads them`() {
@@ -68,6 +68,20 @@ class RaidCardWordsTest {
         assertEquals(true, line.endsWith(" · pull in 2 h 48 min"))
         val minutes = RaidCardWords(resources(), clock(), pull.minus(Duration.ofMinutes(12)))
         assertEquals(true, minutes.card(one, "Olympus XXVII", null, null, lateOpen = false, badge = null).headLine.endsWith(" · pull in 12 min"))
+    }
+
+    @Test fun `under a day to the pull the card carries the raid-day plate, a day out it does not`() {
+        val pull = Instant.parse("2026-12-20T01:00:00Z")
+        val soon = RaidCardWords(resources(), clock(), pull.minus(Duration.ofMinutes(252)))
+        val badge = gg.foreversixty.app.model.RaidBadge(count = 6, youUnanswered = false, officer = true, unanswered = 5, applicants = 1)
+        val plate = requireNotNull(soon.card(one, "Olympus XXVII", "us/pvp/gorvash", null, lateOpen = false, badge = badge, faction = "horde").plate)
+        assertEquals("Horde", plate.head)
+        assertEquals("${one.zoneName} tonight", plate.title)
+        assertEquals("4 h 12 min", plate.countdown)
+        assertEquals(true, plate.toPull.startsWith("to the pull, "))
+        assertEquals(one.notSigned.size, plate.unanswered)
+        val far = RaidCardWords(resources(), clock(), pull.minus(Duration.ofDays(2)))
+        assertEquals(null, far.card(one, "Olympus XXVII", "us/pvp/gorvash", null, lateOpen = false, badge = null).plate)
     }
 
     @Test fun `a day or more out the head line gives the date and time`() {

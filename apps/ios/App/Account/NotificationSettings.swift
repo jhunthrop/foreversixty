@@ -289,7 +289,7 @@ struct SwitchRow: View {
         } trail: {
             Toggle(title, isOn: Binding(get: { on }, set: set))
                 .labelsHidden()
-                .tint(FSColor.gold)
+                .tint(FSColor.ledgerMetalGilt)
                 .frame(minHeight: FSTarget.min)
         }
     }
@@ -323,7 +323,7 @@ struct ReminderPicker: View {
             // A link's look, padded to the 44 pt target without taking the room (web ActionLink).
             Text(Copy.notificationsChange)
                 .type(FSType.item)
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .padding(.vertical, ReminderPicker.targetPad)
                 .contentShape(.rect)
                 .padding(.vertical, -ReminderPicker.targetPad)

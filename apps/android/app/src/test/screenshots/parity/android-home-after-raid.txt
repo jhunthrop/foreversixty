@@ -1,6 +1,5 @@
-Open the menu
-Thandrel
-Level 60 Fury Warrior · Olympus XXVII
+Gorvash
+Level 60 Fury Warrior · item level 66
 Last night
 You got Deathbringer
 Onyxia · main hand, +12.6 DPS over your worn Ravencrest's Legacy
@@ -9,18 +8,18 @@ Onyxia's Lair report ready
 Sim again with your new gear
 Your sim is from before last night
 Next upgrades
-12 upgrades · +47.5 DPS
+11 upgrades · +44.3 DPS
 Gear ›
-Synced 2 h ago from the addon
+Synced 2 h ago
 Lionheart Helm
-Head · Blacksmithing · replaces Helm of Valor
+Head · Blacksmithing
 +14.5 DPS
 Don Julio's Band
-Finger · Stormpike Guard, needs revered
+Finger · Frostwolf Clan
 +6.8 DPS
-Timbermaw Tunic
-Chest · Leatherworking
-+5.3 DPS
+Ironwood Blade
+Main hand · Blacksmithing
++5.9 DPS
 Blackcrow
 Best run · Blackrock Spire · 8%
 +1.9 DPS
@@ -36,6 +35,8 @@ Sim done: 949 DPS ±6
 Fury Warrior BiS changed
 A new pick for Hands
 Tue
+Open the menu
+Forever Sixty
 Home
 Guild
 Gear

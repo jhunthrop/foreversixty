@@ -64,7 +64,7 @@ struct SearchRow<Icon: View, Title: View>: View {
                 VStack(alignment: .leading, spacing: 2) {
                     title()
                     if let meta, !meta.isEmpty {
-                        Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -86,7 +86,7 @@ struct SearchRow<Icon: View, Title: View>: View {
 
     private func glyph(_ name: String) -> some View {
         Image(systemName: name).font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(FSColor.muted).accessibilityHidden(true)
+            .foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
     }
 }
 
@@ -94,7 +94,7 @@ struct SearchRow<Icon: View, Title: View>: View {
 /// word wider than the row (a long character name) shrinks to fit rather than break inside it.
 struct SearchRowName: View {
     let text: String
-    var color: Color = FSColor.strong
+    var color: Color = FSColor.ledgerInk1
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -199,7 +199,7 @@ enum SearchRows {
         SearchRowName(text: row.name, color: ClassColor.of(row.className))
     }
 
-    private static var youTag: some View { TagView(text: Copy.searchCharacterYou, color: FSColor.gold) }
+    private static var youTag: some View { TagView(text: Copy.searchCharacterYou, color: FSColor.ledgerMetalGilt) }
 
     static func recent(_ entry: RecentSearch, build: String, action: @escaping () -> Void) -> some View {
         SearchRow(meta: SearchWords.kind(entry.target), trailing: SearchDestination(entry.target).trailing, action: action) {
@@ -223,7 +223,7 @@ enum SearchRows {
         switch entry.target {
         case .item: ItemQuality(value: entry.quality).text
         case .character, .guide: ClassColor.of(entry.className)
-        case .talent: FSColor.strong
+        case .talent: FSColor.ledgerInk1
         }
     }
 
@@ -232,9 +232,9 @@ enum SearchRows {
         SearchRow(meta: nil, trailing: trailing, action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(width: SearchLayout.linkTile, height: SearchLayout.linkTile)
-                .background(FSColor.cardTop, in: .rect(cornerRadius: FSRadius.legacyPill))
+                .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyPill))
                 .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyPill).stroke(FSColor.lineSoft))
                 .accessibilityHidden(true)
         } title: {
@@ -245,7 +245,7 @@ enum SearchRows {
     /// A group's last row when it has more: `Show all {n}` in gold.
     static func showAll(_ total: Int, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(Copy.searchShowAll(n: total)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+            Text(Copy.searchShowAll(n: total)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                 .padding(.horizontal, 14)
                 .frame(maxWidth: .infinity, minHeight: SearchLayout.target, alignment: .leading)
                 .contentShape(.rect)
@@ -286,7 +286,7 @@ struct SearchSection<Content: View>: View {
                 if let trailing {
                     Button(trailing.label, action: trailing.action)
                         .font(ScaledType.bodyStrong)
-                        .foregroundStyle(FSColor.gold)
+                        .foregroundStyle(FSColor.ledgerMetalGilt)
                         .frame(minHeight: SearchLayout.target)
                 }
             }

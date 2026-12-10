@@ -9,7 +9,7 @@
     14,
     16,
     365,
-    141
+    92
    ],
    "inventory": {
     "image": 1
@@ -18,19 +18,19 @@
   "section-next-raid": {
    "box": [
     14,
-    177,
+    128,
     365,
-    220
+    435
    ],
    "inventory": {
-    "button": 4,
+    "button": 5,
     "image": 1
    }
   },
   "section-who-is-coming": {
    "box": [
     14,
-    457,
+    583,
     365,
     247
    ],
@@ -41,7 +41,7 @@
   "section-roster": {
    "box": [
     14,
-    724,
+    850,
     365,
     584
    ],
@@ -53,7 +53,7 @@
   "section-recent-logs": {
    "box": [
     14,
-    1328,
+    1454,
     365,
     229
    ],
@@ -64,7 +64,7 @@
   "section-progression": {
    "box": [
     14,
-    1577,
+    1703,
     365,
     109
    ],
@@ -75,7 +75,7 @@
   "section-pages": {
    "box": [
     14,
-    1706,
+    1831,
     365,
     169
    ],

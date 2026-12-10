@@ -185,11 +185,11 @@ struct WidgetFigures: Equatable, Sendable {
 
     static func stateWord(_ state: String?) -> String? {
         switch state {
-        case "in": Copy.raidStateIn
-        case "late": Copy.raidStateLate
-        case "bench": Copy.raidStateBench
-        case "maybe": Copy.raidStateMaybe
-        case "out": Copy.raidStateOut
+        case "in": Copy.sharedRaidAnswerGoing
+        case "late": Copy.sharedRaidAnswerLate
+        case "bench": Copy.sharedRaidAnswerBench
+        case "maybe": Copy.sharedRaidAnswerMaybe
+        case "out": Copy.sharedRaidAnswerCant
         default: nil
         }
     }
@@ -205,11 +205,11 @@ struct WidgetFigures: Equatable, Sendable {
     /// `In · DPS`; Late, Bench and Out stand alone (spec §5.6).
     private static func tagWord(_ kind: WidgetTagKind, role: String) -> String {
         switch kind {
-        case .in: Copy.widgetAnswer(state: Copy.raidStateIn, role: role)
-        case .late: Copy.raidStateLate
-        case .bench: Copy.raidStateBench
-        case .maybe: Copy.raidStateMaybe
-        case .out: Copy.raidStateOut
+        case .in: Copy.widgetAnswer(state: Copy.sharedRaidAnswerGoing, role: role)
+        case .late: Copy.sharedRaidAnswerLate
+        case .bench: Copy.sharedRaidAnswerBench
+        case .maybe: Copy.sharedRaidAnswerMaybe
+        case .out: Copy.sharedRaidAnswerCant
         case .notSignedUp: Copy.widgetNotSignedUp
         case .chooseSpec: Copy.widgetChooseSpec
         case .locked: Copy.widgetLocked
@@ -219,7 +219,7 @@ struct WidgetFigures: Equatable, Sendable {
 
     /// The inline widget names the answer without the role: `Onyxia's Lair · Thu 8 pm · In`.
     private static func inlineWord(_ kind: WidgetTagKind, role: String) -> String {
-        kind == .in ? Copy.raidStateIn : tagWord(kind, role: role)
+        kind == .in ? Copy.sharedRaidAnswerGoing : tagWord(kind, role: role)
     }
 
     private static func stale(fetchedAt: Date, now: Date) -> String? {
@@ -251,7 +251,7 @@ struct WidgetFigures: Equatable, Sendable {
         }
     }
 
-    /// `Next raid, Onyxia's Lair, Thursday 8 pm, in 2 days 2 hours. You are In as DPS. 24 of 40 signed up.`
+    /// `Next raid, Onyxia's Lair, Thursday 8 pm, in 2 days 2 hours. Your answer: Going, as DPS. 24 of 40 signed up.`
     private static func spoken(_ raid: WidgetNextRaid, kind: WidgetTagKind, role: String, count: Countdown?, clock: WidgetClock) -> String {
         let when = count?.spoken ?? (raid.status == "cancelled" ? Copy.widgetCancelled : Copy.widgetNow)
         var parts = [Copy.widgetA11yRaid(zone: raid.zoneName, when: clock.spokenDayTime(raid.startsAt), countdown: when)]

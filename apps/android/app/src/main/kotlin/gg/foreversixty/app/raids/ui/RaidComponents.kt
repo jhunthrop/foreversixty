@@ -110,7 +110,7 @@ fun GameIcon(
     dimmed: Boolean = false,
 ) {
     val shape = RoundedCornerShape(FsRadius.legacyPill)
-    Box(Modifier.size(size).clip(shape).background(FsColor.cardTop).border(borderWidth, border, shape)) {
+    Box(Modifier.size(size).clip(shape).background(FsColor.ledgerSurfacePanel).border(borderWidth, border, shape)) {
         GameIconImage(stem, LocalRaidIconBuild.current, size, fallback, dimmed)
     }
 }
@@ -120,10 +120,10 @@ fun GameIcon(
  * cream, as the tab roots' sections) with an optional tabular count in mutedGround.
  */
 @Composable
-fun SectionLabel(text: String, color: Color = FsColor.cream, trailing: String? = null) {
+fun SectionLabel(text: String, color: Color = FsColor.ledgerInk1, trailing: String? = null) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         SectionTitle(text, color = color)
-        trailing?.let { Text(it, style = ScaledType.tabular, color = FsColor.mutedGround) }
+        trailing?.let { Text(it, style = ScaledType.tabular, color = FsColor.ledgerInk2) }
     }
 }
 
@@ -131,10 +131,10 @@ fun SectionLabel(text: String, color: Color = FsColor.cream, trailing: String? =
 @Composable
 fun ChipTag(chip: RaidChip) {
     val color = when (chip) {
-        RaidChip.Planned -> FsColor.gold
+        RaidChip.Planned -> FsColor.ledgerMetalGilt
         RaidChip.Cancelled -> FsColor.wipe
         RaidChip.Done -> FsColor.kill
-        RaidChip.Locked, RaidChip.Ended -> FsColor.muted
+        RaidChip.Locked, RaidChip.Ended -> FsColor.ledgerInk2
     }
     Tag(stringResource(chip.label), color)
 }
@@ -149,14 +149,14 @@ fun DateBlock(at: Instant, clock: RaidClock, width: Dp = 52.dp, height: Dp = 56.
         modifier = Modifier
             .widthIn(min = width)
             .heightIn(min = height)
-            .background(FsColor.bg.copy(alpha = 0.5f), RoundedCornerShape(FsRadius.legacyControl))
+            .background(FsColor.ledgerSurfaceCanvas.copy(alpha = 0.5f), RoundedCornerShape(FsRadius.legacyControl))
             .border(1.dp, FsColor.line, RoundedCornerShape(FsRadius.legacyControl))
             .padding(vertical = 4.dp, horizontal = 4.dp)
             .clearAndSetSemantics {},
     ) {
-        Text(weekday, style = FsType.label, color = FsColor.muted)
-        Text(day, style = ScaledType.tabularDay, color = FsColor.strong)
-        Text(month, style = FsType.label, color = FsColor.muted)
+        Text(weekday, style = FsType.label, color = FsColor.ledgerInk2)
+        Text(day, style = ScaledType.tabularDay, color = FsColor.ledgerInk1)
+        Text(month, style = FsType.label, color = FsColor.ledgerInk2)
     }
 }
 
@@ -165,13 +165,13 @@ fun DateBlock(at: Instant, clock: RaidClock, width: Dp = 52.dp, height: Dp = 56.
 fun FillBar(fill: Float, width: Dp?, muted: Boolean = false) {
     val track = if (width == null) Modifier.fillMaxWidth() else Modifier.width(width)
     Box(track.height(8.dp).clip(CircleShape).background(FsColor.lineSoft)) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(fill).clip(CircleShape).background(if (muted) FsColor.muted else FsColor.gold))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(fill).clip(CircleShape).background(if (muted) FsColor.ledgerInk2 else FsColor.ledgerMetalGilt))
     }
 }
 
 /** The count block (spec F4.1): the bar, `24 of 40 signed up`, and the role breakdown. */
 @Composable
-fun CountBlock(facts: RaidFacts, muted: Boolean = false, ink: Color = FsColor.muted) {
+fun CountBlock(facts: RaidFacts, muted: Boolean = false, ink: Color = FsColor.ledgerInk2) {
     val res = androidx.compose.ui.platform.LocalResources.current
     val line = facts.countLine(res)
     val breakdown = facts.breakdown(res)
@@ -179,12 +179,12 @@ fun CountBlock(facts: RaidFacts, muted: Boolean = false, ink: Color = FsColor.mu
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.clearAndSetSemantics { contentDescription = a11y }) {
         if (isLargeText()) {
             // Large text: the count above a full-width bar (spec 10).
-            Text(line, style = ScaledType.bodyStrong, color = FsColor.strong)
+            Text(line, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
             facts.fill?.let { FillBar(it, null, muted) }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 facts.fill?.let { FillBar(it, 120.dp, muted) }
-                Text(line, style = ScaledType.bodyStrong, color = FsColor.strong)
+                Text(line, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
             }
         }
         Text(breakdown, style = ScaledType.meta, color = ink)
@@ -217,7 +217,7 @@ fun GoldLink(text: String, onClick: () -> Unit, trailing: Boolean = false) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.heightIn(min = 48.dp).clickable(onClick = onClick),
     ) {
-        Text(text + if (trailing) " ›" else "", style = ScaledType.bodyStrong, color = FsColor.gold, maxLines = 1, softWrap = false)
+        Text(text + if (trailing) " ›" else "", style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, maxLines = 1, softWrap = false)
     }
 }
 

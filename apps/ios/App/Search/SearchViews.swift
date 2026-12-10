@@ -17,7 +17,7 @@ struct SearchFieldBar: View {
     var body: some View {
         HStack(spacing: 12) {
             HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                Image(systemName: "magnifyingglass").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
                 // The placeholder is drawn under the field so it scales to one line rather than
                 // being cut (spec §9). Vertical, so a long query wraps; Return still searches: a
                 // typed line break is dropped and the keyboard closes.
@@ -25,7 +25,7 @@ struct SearchFieldBar: View {
                     if query.isEmpty {
                         // At accessibility sizes the long placeholder would be cut: `Search`.
                         Text(typeSize.isAccessibilitySize ? Copy.searchButton : Copy.searchPlaceholder)
-                            .font(ScaledType.body).foregroundStyle(FSColor.muted)
+                            .font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2)
                             .lineLimit(1)
                             .minimumScaleFactor(Self.placeholderScale)
                             .accessibilityHidden(true)
@@ -38,7 +38,7 @@ struct SearchFieldBar: View {
                             focused.wrappedValue = false
                         }
                         .font(ScaledType.body)
-                        .foregroundStyle(FSColor.strong)
+                        .foregroundStyle(FSColor.ledgerInk1)
                         .focused(focused)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -46,7 +46,7 @@ struct SearchFieldBar: View {
                 }
                 if !query.isEmpty {
                     Button { query = "" } label: {
-                        Image(systemName: "xmark.circle.fill").foregroundStyle(FSColor.muted)
+                        Image(systemName: "xmark.circle.fill").foregroundStyle(FSColor.ledgerInk2)
                             .frame(width: SearchLayout.target, height: SearchLayout.target)
                     }
                     .accessibilityLabel(Copy.searchClear)
@@ -58,11 +58,11 @@ struct SearchFieldBar: View {
             .frame(minHeight: SearchLayout.fieldHeight)
             // The field's own surface, so it reads as a field wherever the glass material is
             // dropped (spec §7: glass, placeholder muted).
-            .background { RingedCapsule(fill: FSColor.raised, ring: FSColor.lineSoft) }
+            .background { RingedCapsule(fill: FSColor.ledgerSurfacePanel, ring: FSColor.lineSoft) }
             .glassEffect(.regular, in: .capsule)
             Button(Copy.searchCancel, action: cancel)
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(minHeight: SearchLayout.target)
         }
     }
@@ -121,14 +121,14 @@ struct SearchChip: View {
         Button(action: action) {
             Text(title)
                 .font(ScaledType.segment)
-                .foregroundStyle(isOn ? FSColor.gold : FSColor.text)
+                .foregroundStyle(isOn ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
                 .lineLimit(1)
                 .padding(.horizontal, Self.sidePadding)
                 .padding(.vertical, 8)
                 .frame(minHeight: SearchLayout.target)
                 .background {
                     Color.clear
-                        .chipSurface(fill: isOn ? GameColors.pressedWash : GameColors.controlFill, line: isOn ? FSColor.gold : FSColor.line)
+                        .chipSurface(fill: isOn ? GameColors.pressedWash : GameColors.controlFill, line: isOn ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset)
                         .padding(.vertical, (SearchLayout.target - SearchLayout.chipHeight) / 2)
                 }
                 .contentShape(.rect)
@@ -148,7 +148,7 @@ struct RingedCapsule: View {
     var body: some View {
         ZStack {
             Capsule().fill(ring)
-            Capsule().fill(FSColor.bg).padding(1)
+            Capsule().fill(FSColor.ledgerSurfaceCanvas).padding(1)
             Capsule().fill(fill).padding(1)
         }
     }
@@ -298,7 +298,7 @@ struct SearchContentView: View {
     private var indexStatus: some View {
         switch index {
         case .loading:
-            Text(Copy.searchIndexLoading).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+            Text(Copy.searchIndexLoading).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         case .failed:
             LoadError(Copy.searchIndexFailed, retryLabel: Copy.searchTryAgain, retry: actions.retryIndex)
         case .ready:
@@ -337,9 +337,9 @@ struct SearchContentView: View {
     private var noResults: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(Copy.searchNoResultsTitle(query: query.trimmingCharacters(in: .whitespacesAndNewlines)))
-                .font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                .font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(Copy.searchNoResultsBody).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(Copy.searchNoResultsBody).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
@@ -357,10 +357,10 @@ struct SearchOfflineNote: View {
             Text(Copy.searchOffline).font(ScaledType.meta).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .foregroundStyle(FSColor.nav)
+        .foregroundStyle(FSColor.ledgerInk1)
         .padding(12)
         .background(GameColors.offlineGround, in: .rect(cornerRadius: FSRadius.legacyControl))
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
         .accessibilityElement(children: .combine)
         .onAppear { AccessibilityNotification.Announcement(Copy.searchOffline).post() }
     }

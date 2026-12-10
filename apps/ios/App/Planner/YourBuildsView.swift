@@ -50,7 +50,7 @@ struct YourBuildsView: View {
         switch phase {
         case .loading:
             ForEach(0..<3, id: \.self) { _ in
-                RoundedRectangle(cornerRadius: FSRadius.legacyControl).fill(FSColor.cardTop).frame(height: 64)
+                RoundedRectangle(cornerRadius: FSRadius.legacyControl).fill(FSColor.ledgerSurfacePanel).frame(height: 64)
                     .plainRow(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
             }
             .accessibilityHidden(true)
@@ -58,7 +58,7 @@ struct YourBuildsView: View {
             LoadError(Copy.planBuildsFailed, retryLabel: Copy.commonTryAgain, retry: retry)
                 .plainRow(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
         case let .loaded(rows) where rows.isEmpty:
-            Text(Copy.planBuildsEmpty).font(ScaledType.body).foregroundStyle(FSColor.text)
+            Text(Copy.planBuildsEmpty).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
                 .plainRow(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
         case let .loaded(rows):
@@ -79,7 +79,7 @@ struct YourBuildsView: View {
             if let error {
                 Text(error).font(ScaledType.meta).foregroundStyle(FSColor.wipe).fixedSize(horizontal: false, vertical: true)
             }
-            Text(Copy.planBuildsFooter).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+            Text(Copy.planBuildsFooter).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .plainRow(EdgeInsets(top: 12, leading: 16, bottom: 0, trailing: 16))
@@ -88,17 +88,17 @@ struct YourBuildsView: View {
     private func newRow(_ build: PlannerNewBuild) -> some View {
         Button { plan(build) } label: {
             HStack(spacing: 12) {
-                Image(systemName: "plus").font(.system(size: 16, weight: .semibold)).foregroundStyle(FSColor.gold)
+                Image(systemName: "plus").font(.system(size: 16, weight: .semibold)).foregroundStyle(FSColor.ledgerMetalGilt)
                     .frame(width: 36, height: 36).accessibilityHidden(true)
                 Text(Copy.planBuildsNewRow(className: build.className, n: build.level))
-                    .font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                    .font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                Image(systemName: "chevron.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 60)
-            .background(FSColor.raised, in: .rect(cornerRadius: FSRadius.legacyControl))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line, lineWidth: 1))
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyControl))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset, lineWidth: 1))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -108,16 +108,16 @@ struct YourBuildsView: View {
     private var snackbar: some View {
         if removed != nil {
             HStack {
-                Text(Copy.planRemoved).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(Copy.planRemoved).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 Spacer()
                 Button(Copy.planRemovedUndo, action: undo)
-                    .font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                    .font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                     .frame(minHeight: 44)
             }
             .padding(.horizontal, 16)
             .frame(minHeight: 52)
-            .background(FSColor.raised, in: .rect(cornerRadius: FSRadius.legacyControl))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line, lineWidth: 1))
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyControl))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset, lineWidth: 1))
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
         }
@@ -138,15 +138,15 @@ struct YourBuildRow: View {
             HStack(alignment: isLarge ? .top : .center, spacing: 12) {
                 ClassCrest(className: summary.classSlug, size: 36)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(summary.rowTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                    Text(summary.rowTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(summary.rowMeta(timeZone: timeZone)).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                    Text(summary.rowMeta(timeZone: timeZone)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                         .fixedSize(horizontal: false, vertical: true)
                     if isLarge { views }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if !isLarge { views }
-                Image(systemName: "chevron.right").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                Image(systemName: "chevron.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
             }
             .padding(.vertical, 12)
             .frame(minHeight: 64)
@@ -157,7 +157,7 @@ struct YourBuildRow: View {
     }
 
     private var views: some View {
-        Text(Copy.planBuildsViews(n: Int(summary.build.views))).font(ScaledType.tabularMeta).foregroundStyle(FSColor.nav)
+        Text(Copy.planBuildsViews(n: Int(summary.build.views))).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk1)
     }
 }
 

@@ -21,16 +21,16 @@ struct IntentAnswers: Sendable {
         )
     }
 
-    /// `You are In for Onyxia's Lair, Thursday at 8 pm, as DPS on Lightningbolltz. 25 of 40 signed up.`
+    /// `Onyxia's Lair, Thursday at 8 pm: Going, as DPS on Lightningbolltz. 25 of 40 signed up.`
     func signedUp(state: String, raid: RaidView, characterName: String, role: String) -> String {
         Copy.intentSignedUp(
-            state: Self.stateWord(state), zone: raid.zoneName, weekday: clock.weekday(raid.startsAt),
-            time: clock.hourTime(raid.startsAt), role: WidgetFigures.roleWord(role), name: characterName,
+            zone: raid.zoneName, weekday: clock.weekday(raid.startsAt), time: clock.hourTime(raid.startsAt),
+            state: Self.stateWord(state), role: WidgetFigures.roleWord(role), name: characterName,
             n: Self.signedUpCount(raid.counts), size: raid.size ?? Self.signedUpCount(raid.counts)
         )
     }
 
-    /// `Onyxia's Lair, Thursday at 8 pm. You are In. 25 of 40 signed up.`
+    /// `Onyxia's Lair, Thursday at 8 pm. Your answer: Going. 25 of 40 signed up.`
     func nextRaid(_ raid: WidgetNextRaid) -> String {
         if raid.status == "cancelled" {
             return Copy.intentCancelled(zone: raid.zoneName, weekday: clock.weekday(raid.startsAt))
@@ -46,14 +46,15 @@ struct IntentAnswers: Sendable {
         )
     }
 
-    /// `24 of 40 signed up: 3 tanks, 6 healers, 14 DPS, 1 late.` The roles count In; Late is its
-    /// own part and is left out when nobody is late.
+    /// `24 of 40 signed up: 3 tanks, 6 healers, 14 DPS, 1 late.` The roles count Going, as every plate
+    /// does; Late is its own part and is left out when nobody is late.
     func whoIsComing(_ raid: RaidView) -> String {
         let counts = raid.counts
+        let byRole = RaidRoleCounts.of(raid)
         var roles = [
-            Copy.intentRolesTanks(n: counts.tanks),
-            Copy.intentRolesHealers(n: counts.healers),
-            Copy.intentRolesDps(n: counts.dps),
+            Copy.intentRolesTanks(n: byRole.tanks),
+            Copy.intentRolesHealers(n: byRole.healers),
+            Copy.intentRolesDps(n: byRole.damage),
         ]
         if counts.late > 0 { roles.append(Copy.intentRolesLate(n: counts.late)) }
         let signedUp = Self.signedUpCount(counts)

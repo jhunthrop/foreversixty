@@ -60,7 +60,9 @@ struct HomeFlowPresenter {
 
     // MARK: Head
 
-    func head(_ character: HomeCharacter) -> HomeHeadContent {
+    /// The head's facts; at 60 the guild, unless the raid plate below already names it (`guildShown`):
+    /// Home names the guild once.
+    func head(_ character: HomeCharacter, guildShown: Bool = false) -> HomeHeadContent {
         var facts: [String] = []
         if let level = character.level {
             let kind = [character.specName, character.className.map(HomePresenter.words)].compactMap(\.self).joined(separator: " ")
@@ -68,7 +70,7 @@ struct HomeFlowPresenter {
             if level < Self.maxLevel {
                 let band = min(Self.maxLevel, (level / Self.bandStep + 1) * Self.bandStep)
                 facts.append(Copy.homeHeadToBand(n: band - level, band: band))
-            } else if let guild = character.guild {
+            } else if let guild = character.guild, !guildShown {
                 facts.append(guild)
             }
         }
@@ -76,6 +78,16 @@ struct HomeFlowPresenter {
     }
 
     // MARK: Blocks
+
+    /// Whether a raid plate in the blocks names the guild on its place line.
+    static func namesGuild(_ blocks: [HomeBlockContent]) -> Bool {
+        blocks.contains { block in
+            switch block {
+            case let .raidCard(raid), let .raidLine(raid): raid.placeGuild != nil
+            default: false
+            }
+        }
+    }
 
     func blocks(_ blocks: [HomeBlock], _ inputs: HomeFlowInputs) -> [HomeBlockContent] {
         let bestRun = HomeBlock.showsBestRun(blocks)
@@ -213,11 +225,48 @@ struct HomeFlowPresenter {
         )
         content.headLine = headLine(to: raid.startsAt, zone: zone, when: time)
         content.who = named.map { Copy.raidTabAs(name: $0.name, role: role) }
+        content.signed = RaidPushPlateView.signedLine(raid)
+        content.placeGuild = guild.isEmpty ? nil : guild
+        content.placeWhen = time
+        content.faction = inputs.character.faction
+        content.pullTime = clock.guildClock(raid.startsAt, guildZone: zone)
+        content.you = viewer.map { Self.you($0, answered: selected != nil) }
+        content.answerTally = Self.answerTally(raid.counts)
+        content.buffs = Self.buffs(raid.composition?.buffs ?? [])
         content.lateMinutes = minutes
         content.status = inputs.answering.line
         content.busy = inputs.answering.busy
         content.answersEnabled = !inputs.answering.offline
         return content
+    }
+
+    /// The viewer named with the spec they raid as: `As Gorvash, Fury`, or before an answer
+    /// `You have not answered, as Gorvash, Fury`.
+    static func you(_ viewer: RaidViewerCharacter, answered: Bool) -> String {
+        let spec = viewer.specName ?? RaidRole.label(viewer.role)
+        return answered ? Copy.raidTabAs(name: viewer.name, role: spec) : Copy.homeRaidNotAnswered(name: viewer.name, role: spec)
+    }
+
+    /// The five answers with their counts, a count the raid leaves out left out.
+    static func answerTally(_ counts: RaidCounts) -> String? {
+        let parts = SignupState.allCases.compactMap { state -> String? in
+            let n: Int? = switch state {
+            case .signedIn: counts.signedIn
+            case .late: counts.late
+            case .bench: counts.bench
+            case .maybe: counts.maybe
+            case .out: counts.signedOut
+            }
+            return n.map { "\(state.label) \($0)" }
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: partSeparator)
+    }
+
+    /// `Buffs and utility 7 of 9`: the buffs someone signed brings, of those the raid tracks.
+    static func buffs(_ buffs: [RaidBuff]) -> String? {
+        guard !buffs.isEmpty else { return nil }
+        let present = buffs.filter(\.present).count
+        return "\(Copy.raidsCompBuffs) \(Copy.raidTabOfWant(have: present, want: buffs.count))"
     }
 
     /// `In`, or `Late · 30 min` when a Late answer said how late (F1).
@@ -266,17 +315,26 @@ struct HomeFlowPresenter {
         ]
     }
 
-    /// Who is coming by role from the one count model (rows 1 and 2): against the comp target when the
-    /// raid has one (`Healers 5/8 · 3 short`), the plain count without (`Healers 6`).
+    /// Going by role from the one count model (rows 1 and 2): against the comp target the four meters
+    /// (`Melee 6/12`, `1 late` under it, `6 short`), the plain Going count without (`Tanks 3 · Healers 6 · Damage 14`).
     func tally(_ raid: RaidView) -> [RoleLineContent] {
         let counts = RaidRoleCounts.of(raid)
-        let target = raid.compTarget
-        let roles: [(wire: String, label: String, want: Int?)] = [
-            (RaidRoleCounts.tank, Copy.raidGroupTanks, target?.tanks),
-            (RaidRoleCounts.healer, Copy.raidGroupHealers, target?.healers),
-            (RaidRoleCounts.dps, Copy.homeRaidDamage, target.map { $0.melee + $0.ranged }),
-        ]
-        return roles.map { RoleLineContent(role: $0.label, have: counts.count($0.wire), want: $0.want, names: "") }
+        let late = RaidRoleCounts.late(raid)
+        guard let target = raid.compTarget else {
+            return [
+                (Copy.raidGroupTanks, counts.tanks), (Copy.raidGroupHealers, counts.healers), (Copy.homeRaidDamage, counts.damage),
+            ].map { RoleLineContent(role: $0.0, have: $0.1, want: nil, names: "") }
+        }
+        return [
+            (Copy.raidGroupTanks, counts.tanks, target.tanks, late.tanks),
+            (Copy.raidGroupHealers, counts.healers, target.healers, late.healers),
+            (Copy.raidGroupMelee, counts.melee, target.melee, late.melee),
+            (Copy.raidGroupRanged, counts.ranged, target.ranged, late.ranged),
+        ].map { role in
+            var line = RoleLineContent(role: role.0, have: role.1, want: role.2, names: "")
+            line.late = role.3
+            return line
+        }
     }
 
     func ready(_ check: ReadyCheck?) -> HomeLine? {

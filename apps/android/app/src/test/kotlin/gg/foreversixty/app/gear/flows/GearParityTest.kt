@@ -1,6 +1,5 @@
 package gg.foreversixty.app.gear.flows
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,8 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.unit.dp
@@ -41,7 +38,6 @@ import gg.foreversixty.app.items.ItemTooltipModel
 import gg.foreversixty.app.items.LocalItemIconPainter
 import gg.foreversixty.app.menu.LocalOpenMenu
 import gg.foreversixty.app.menu.CharacterBar
-import gg.foreversixty.app.menu.LocalPortraitPainter
 import gg.foreversixty.app.menu.MenuFixtures
 import gg.foreversixty.app.menu.ProfileBar
 import gg.foreversixty.app.model.ItemHolder
@@ -58,7 +54,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 
 /** Gear (design/mocks/ws_app_flows.py `gear`, `item_sheet`; round 5 on Android) inside the tab shell. */
 @RunWith(AndroidJUnit4::class)
@@ -84,7 +79,7 @@ class GearParityTest {
         Icons {
             Column(Modifier.fillMaxSize().parityContent()) {
                 Spacer(Modifier.fillMaxWidth().height(DIM))
-                Column(Modifier.fillMaxWidth().background(FsColor.raised, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
+                Column(Modifier.fillMaxWidth().background(FsColor.ledgerSurfacePanel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
                     Box(Modifier.fillMaxWidth().padding(top = 9.dp, bottom = 9.dp), Alignment.Center) {
                         Box(Modifier.size(36.dp, 5.dp).background(FsColor.line, RoundedCornerShape(3.dp)))
                     }
@@ -107,7 +102,8 @@ class GearParityTest {
         val composer = GearComposer(ApplicationProvider.getApplicationContext<android.content.Context>().resources)
         val content = composer.content(GearFixtures.list, "alliance", emptyList(), emptyList(), setDps = 1004.2)
         assertEquals("Fury Warrior", content.title)
-        assertEquals("60 raid · Alliance · 1 of 3 slots match the list", content.facts)
+        assertEquals("60 raid · Alliance", content.facts)
+        assertEquals(GearFigure("1 of 3", "slots match the list"), content.matched)
     }
 
     @Test fun theHeaderFigureIsTheBandsSetFigureInTheHouseFormatAndNoneForATank() {
@@ -210,13 +206,13 @@ class GearParityTest {
 
     @Composable
     private fun Gear() {
-        GearFlowScreen(GearFixtures.content, BUILD, GearActions(), portrait = portrait, topBar = { CharacterBar(MenuFixtures.thandrel, "Gear") })
+        GearFlowScreen(GearFixtures.content, BUILD, GearActions(), portrait = portrait, topBar = { CharacterBar(MenuFixtures.gorvash, "Gear") })
     }
 
     @Composable
     private fun Tab(content: @Composable () -> Unit) {
         ForeverTabScaffold(selected = ForeverTab.Gear, onSelect = {}, badges = TabBadges(guild = 1, activity = 3)) {
-            CompositionLocalProvider(LocalOpenMenu provides {}, LocalPortraitPainter provides MenuFixtures.repoPortraits) { Icons(content) }
+            CompositionLocalProvider(LocalOpenMenu provides {}) { Icons(content) }
         }
     }
 
@@ -230,17 +226,23 @@ class GearParityTest {
         const val BUILD = "1.60.1.70790"
         val DIM = 120.dp
 
-        /** Thandrel's portrait, the profile button's (design/mocks/data/avatars). */
-        val portrait: Painter? = File(HomeFixtures.repoRoot, "design/mocks/data/avatars/thandrel.jpg")
-            .takeIf { it.exists() }
-            ?.let { BitmapFactory.decodeFile(it.path) }
-            ?.let { BitmapPainter(it.asImageBitmap()) }
+        /** Gorvash has no Battle.net portrait: the header draws his crest. */
+        val portrait: Painter? = null
     }
 }
 
-/** The mock's Thandrel: the Fury Warrior raid list, his upgrades and where they come from. */
+/** The board day's Gorvash (Horde): the Fury Warrior raid list, his upgrades and where they come from. */
 object GearFixtures {
-    private data class Doll(val slot: String, val label: String, val name: String, val icon: String, val quality: Int, val source: String, val gain: String?)
+    private data class Doll(
+        val slot: String,
+        val label: String,
+        val name: String,
+        val icon: String,
+        val quality: Int,
+        val source: String,
+        val gain: String?,
+        val notModelled: Boolean = false,
+    )
 
     // Greenhammer unlocks with the first raids, so the off hand is the Persuader he wears (mock m-android-gear-frame).
     private val doll = listOf(
@@ -249,15 +251,15 @@ object GearFixtures {
         Doll("shoulder", "Shoulder", "Theramore Pauldrons", "inv_shoulder_06", 4, "Theramore Expeditionary Force", null),
         Doll("back", "Back", "Howler's Furs", "inv_misc_cape_10", 3, "Pix Xizzix, vendor", "+2.4"),
         Doll("chest", "Chest", "Timbermaw Tunic", "inv_chest_fur", 4, "Leatherworking", "+5.3"),
-        Doll("wrist", "Wrist", "Forest Stalker's Bracers", "inv_bracer_12", 4, "Silverwing Sentinels", "+0.1"),
+        Doll("wrist", "Wrist", "Forest Stalker's Bracers", "inv_bracer_12", 4, "Warsong Outriders", "+0.1"),
         Doll("hands", "Hands", "Theramore Gauntlets", "inv_gauntlets_29", 4, "Theramore Expeditionary Force", "+1.0"),
         Doll("waist", "Waist", "Valiant's Waistguard", "inv_belt_33", 4, "Pix Xizzix, vendor", null),
-        Doll("legs", "Legs", "Sentinel's Plate Legguards", "inv_pants_plate_20", 4, "Illiyana Moonblaze, vendor", "+4.7"),
+        Doll("legs", "Legs", "Outrider's Plate Legguards", "inv_pants_plate_20", 4, "Kelm Hargunth, vendor", "+4.7"),
         Doll("feet", "Feet", "Scalegut Treaders", "inv_boots_chain_11", 3, "Leatherworking", "+0.9"),
-        Doll("finger1", "Finger 1", "Don Julio's Band", "inv_jewelry_ring_35", 4, "Stormpike Guard", "+6.8"),
+        Doll("finger1", "Finger 1", "Don Julio's Band", "inv_jewelry_ring_35", 4, "Frostwolf Clan", "+6.8"),
         Doll("finger2", "Finger 2", "Cutthroat's Signet", "inv_jewelry_ring_01", 3, "Pix Xizzix, vendor", "+0.8"),
         Doll("trinket1", "Trinket 1", "Hand of Justice", "inv_jewelry_talisman_01", 3, "Blackrock Depths: Emperor Dagran Thaurissan", null),
-        Doll("trinket2", "Trinket 2", "Molten Heart of the Mountain", "inv_misc_gem_ruby_01", 3, "Enchanting", "+3.2"),
+        Doll("trinket2", "Trinket 2", "Molten Heart of the Mountain", "inv_misc_gem_ruby_01", 3, "Enchanting", null, notModelled = true),
         Doll("main_hand", "Main hand", "Ironwood Blade", "inv_sword_07", 4, "Blacksmithing", "+5.9"),
         Doll("off_hand", "Off hand", "Persuader", "inv_hammer_08", 4, "Blacksmithing", null),
         Doll("ranged", "Ranged", "Blackcrow", "inv_weapon_crossbow_04", 3, "Blackrock Spire: Shadow Hunter Vosh'gajin, 8%", "+1.9"),
@@ -268,17 +270,20 @@ object GearFixtures {
     val content = GearContent(
         title = "Fury Warrior",
         figure = "1,004",
-        facts = "60 raid · Alliance · 5 of 17 slots match the list",
+        facts = "60 raid · Horde · 5 of 17 slots match the list",
         where = listOf(
             GearWhereRow("Blackrock Spire", "Blackcrow · Shadow Hunter Vosh'gajin, 8%", ItemLook(1, "Blackcrow", 3, "inv_weapon_crossbow_04"), "1 upgrade · +1.9 DPS"),
             GearWhereRow("Blacksmithing", "Lionheart Helm, Ironwood Blade · ask a blacksmith", ItemLook(2, "Lionheart Helm", 4, "inv_helmet_36"), "2 upgrades · +20.4 DPS"),
-            GearWhereRow("Stormpike Guard", "Don Julio's Band, needs revered", ItemLook(3, "Don Julio's Band", 4, "inv_jewelry_ring_35"), "1 upgrade · +6.8 DPS"),
+            GearWhereRow("Frostwolf Clan", "Don Julio's Band, needs revered", ItemLook(3, "Don Julio's Band", 4, "inv_jewelry_ring_35"), "1 upgrade · +6.8 DPS"),
         ),
         slots = doll.mapIndexed { i, d ->
-            GearSlotRow(d.slot, d.label, look(i, d), "${d.label} · ${d.source}", d.gain, worn = d.gain == null, row = BisRow(d.slot, d.label, null, null))
+            GearSlotRow(
+                d.slot, d.label, look(i, d), "${d.label} · ${d.source}", d.gain,
+                worn = d.gain == null && !d.notModelled, row = BisRow(d.slot, d.label, null, null), notModelled = d.notModelled,
+            )
         },
         unitWord = "DPS",
-        header = GearHeader("+47.5 DPS from 12 upgrades", "synced 2 h ago", syncedStale = false, notModelled = null),
+        header = GearHeader("+44.3 DPS from 11 upgrades", "synced 2 h ago", syncedStale = false, notModelled = " · 1 gain not modelled yet"),
     )
 
     val classes = listOf("warrior", "paladin", "hunter", "rogue", "priest", "shaman", "mage", "warlock", "druid")

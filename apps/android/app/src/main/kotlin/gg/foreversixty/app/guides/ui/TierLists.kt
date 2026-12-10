@@ -101,7 +101,7 @@ fun TierListContent(state: TierListState, now: Instant, actions: TierListActions
             Chips(state.choice, actions.choose, actions.share)
             when (val tiers = state.tiers) {
                 Loadable.Loading -> TierSkeleton()
-                Loadable.NotCached -> Text(stringResource(R.string.guides_listNotCached), style = ScaledType.body, color = FsColor.mutedGround, modifier = Modifier.padding(top = GuideSpace.rowGap))
+                Loadable.NotCached -> Text(stringResource(R.string.guides_listNotCached), style = ScaledType.body, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = GuideSpace.rowGap))
                 Loadable.Failed -> ErrorRegion(stringResource(R.string.tiers_error), actions.retry, inset = false)
                 is Loadable.Loaded -> Loaded(tiers.value, state, actions)
             }
@@ -117,7 +117,7 @@ private fun Loaded(file: TiersFile, state: TierListState, actions: TierListActio
         Tiers.callout(list, state.yourSpec)?.let { Callout(it, file.build) }
         // The web's anatomy: the tier letter once at the head of its group, then rank, crest, name and the figures.
         rows.firstOrNull()?.row?.unit?.takeIf { it.isNotEmpty() }?.let { unit ->
-            Box(Modifier.fillMaxWidth().padding(end = 16.dp), contentAlignment = Alignment.CenterEnd) { Label12(unit, color = FsColor.mutedGround) }
+            Box(Modifier.fillMaxWidth().padding(end = 16.dp), contentAlignment = Alignment.CenterEnd) { Label12(unit, color = FsColor.ledgerInk2) }
         }
         val heads = rows.indices.filter { i -> i == 0 || rows[i - 1].row.tier != rows[i].row.tier }.toSet()
         QuietRows(rows.withIndex().toList()) { (i, row) ->
@@ -139,7 +139,7 @@ private fun Chips(choice: TierChoice, choose: (TierChoice) -> Unit, share: ((Tie
             PillChip(
                 copy.faction(choice.faction), selected = false, onClick = { factionMenu = true },
                 leading = { FactionMark(choice.faction, FACTION_MARK) },
-                trailing = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(18.dp)) },
+                trailing = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(18.dp)) },
             )
             DropdownMenu(expanded = factionMenu, onDismissRequest = { factionMenu = false }) {
                 TierChoice.factions.forEach { faction ->
@@ -152,7 +152,7 @@ private fun Chips(choice: TierChoice, choose: (TierChoice) -> Unit, share: ((Tie
         }
         share?.let {
             IconButton(onClick = { it(choice) }) {
-                Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_action), tint = FsColor.strong)
+                Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_action), tint = FsColor.ledgerInk1)
             }
         }
     }
@@ -169,12 +169,12 @@ private fun Callout(callout: TierCallout, build: String) {
         ) {
             SpecTile(callout.row.icon, callout.row.classSlug, build, CALLOUT_ICON)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Label12(stringResource(R.string.tiers_yours), color = FsColor.gold)
-                Text(callout.row.title, style = ScaledType.bodyStrong, color = FsColor.strong)
-                Text(callout.row.detail, style = ScaledType.meta, color = FsColor.muted)
+                Label12(stringResource(R.string.tiers_yours), color = FsColor.ledgerMetalGilt)
+                Text(callout.row.title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+                Text(callout.row.detail, style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
         }
-        callout.note?.let { Text(it, style = ScaledType.meta, color = FsColor.mutedGround) }
+        callout.note?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
     }
 }
 
@@ -203,17 +203,17 @@ private fun TierRowView(model: TierRowModel, count: Int, build: String, letter: 
     ) {
         if (model.tone != null) {
             Box(Modifier.width(LETTER_WIDTH)) {
-                letter?.let { Text(it, style = LETTER, color = toneColor(model.tone) ?: FsColor.muted) }
+                letter?.let { Text(it, style = LETTER, color = toneColor(model.tone) ?: FsColor.ledgerInk2) }
             }
         }
-        Text(row.rank.toString(), style = ScaledType.tabular, color = FsColor.muted, modifier = Modifier.widthIn(min = RANK_WIDTH))
+        Text(row.rank.toString(), style = ScaledType.tabular, color = FsColor.ledgerInk2, modifier = Modifier.widthIn(min = RANK_WIDTH))
         ClassCrest(row.classSlug, ROW_ICON)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(row.name, style = ScaledType.bodyStrong, color = classColor(row.classSlug), modifier = Modifier.weight(1f, fill = false))
-                if (model.isYours) Tag(stringResource(R.string.tiers_yoursTag), FsColor.gold)
+                if (model.isYours) Tag(stringResource(R.string.tiers_yoursTag), FsColor.ledgerMetalGilt)
             }
-            Text(row.race, style = ScaledType.meta, color = FsColor.muted)
+            Text(row.race, style = ScaledType.meta, color = FsColor.ledgerInk2)
             if (stacked) Figure(model, inline = true)
         }
         if (!stacked) Figure(model, inline = false)
@@ -230,11 +230,11 @@ private fun Figure(model: TierRowModel, inline: Boolean) {
         val row = model.row
         val tone = model.tone
         if (tone != null && row.tier != null) {
-            Text(row.metricText, style = ScaledType.tabular, color = FsColor.strong, textAlign = TextAlign.End)
-            Text(model.gap, style = ScaledType.tabularMeta, color = FsColor.muted, textAlign = TextAlign.End)
+            Text(row.metricText, style = ScaledType.tabular, color = FsColor.ledgerInk1, textAlign = TextAlign.End)
+            Text(model.gap, style = ScaledType.tabularMeta, color = FsColor.ledgerInk2, textAlign = TextAlign.End)
         } else {
-            Text(row.metricText, style = ScaledType.tabular, color = FsColor.text)
-            Text(row.unit, style = ScaledType.meta, color = FsColor.muted)
+            Text(row.metricText, style = ScaledType.tabular, color = FsColor.ledgerInk1)
+            Text(row.unit, style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
     if (inline) {
@@ -253,7 +253,7 @@ private fun SpecTile(icon: String?, classSlug: String, build: String, size: andr
 
 /** Your row: the row ground and a 3 dp gold left edge. */
 private fun Modifier.yoursGround(): Modifier = background(GameColors.rowWash)
-    .drawBehind { drawRect(FsColor.gold, size = Size(GOLD_EDGE.toPx(), size.height)) }
+    .drawBehind { drawRect(FsColor.ledgerMetalGilt, size = Size(GOLD_EDGE.toPx(), size.height)) }
 
 /** The app's rarity tokens, as the web's tier page maps them. */
 private fun toneColor(tone: TierTone?): Color? = when (tone) {
@@ -261,7 +261,7 @@ private fun toneColor(tone: TierTone?): Color? = when (tone) {
     TierTone.Epic -> FsColor.rarityEpicText
     TierTone.Rare -> FsColor.rarityRareText
     TierTone.Uncommon -> FsColor.rarityUncommon
-    TierTone.Muted -> FsColor.muted
+    TierTone.Muted -> FsColor.ledgerInk2
     null -> null
 }
 
@@ -277,7 +277,7 @@ private fun TierSkeleton() {
                 }
             }
         }
-        Text(stringResource(R.string.tiers_loading), style = ScaledType.meta, color = FsColor.muted, modifier = Modifier.cardInside())
+        Text(stringResource(R.string.tiers_loading), style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.cardInside())
     }
 }
 

@@ -1,0 +1,203 @@
+/* Phone frames for the dark-ledger app mocks, 390 pt wide. The ledger materials come from ledger.css;
+   this sheet only draws the platform chrome (status bar, bars, tab bar) and the phone layout of the
+   web's components. iOS and Android share every content rule; only the chrome classes differ. */
+.phone{position:relative;width:390px;height:844px;overflow:hidden;background:
+  radial-gradient(120% 40% at 60% 0%,rgba(60,40,22,.28),transparent 60%),var(--surface-canvas);color:var(--ink-1);font-size:15px}
+.phone.ios{border-radius:46px;box-shadow:0 0 0 10px #050302,0 0 0 11px #2a2320,0 30px 60px rgba(0,0,0,.6)}
+.phone.android{border-radius:30px;box-shadow:0 0 0 8px #050302,0 0 0 9px #2a2320,0 30px 60px rgba(0,0,0,.6)}
+.phone.tall{height:auto;min-height:844px}
+
+/* Status bars: the system's, drawn light on the leather. */
+.sbar{position:absolute;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;font-weight:600;color:#f6ecd8}
+.ios .sbar{height:50px;padding:6px 30px 0 40px;font-size:16px}
+.android .sbar{height:34px;padding:0 20px;font-size:13.5px;font-weight:500}
+.sbar .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.sig{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+.sig i{width:3px;background:currentColor;border-radius:1px}
+.bat{width:24px;height:12px;border:1.5px solid currentColor;border-radius:3.5px;padding:1.5px;opacity:.9}
+.bat i{display:block;height:100%;width:78%;background:currentColor;border-radius:1px}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:41}
+.punch{position:absolute;top:10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000;z-index:41}
+
+/* Top bar: the web's phone bar (leather, torn bottom edge), under the status bar. */
+.phone .bar-wrap.top{height:var(--barh)}
+.ios{--barh:110px} .android{--barh:104px}
+.phone .bar-in{position:absolute;left:0;right:0;bottom:12px;height:50px;padding:0 14px;gap:12px}
+.android .bar-in{height:56px;bottom:10px}
+.bar-in .ttl{font-family:var(--font-display);font-size:21px;color:var(--ink-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ios .bar-in .ttl.center{position:absolute;left:90px;right:90px;text-align:center;font-size:18px;font-family:var(--font-body);font-weight:600}
+.bar-in .brand{font-size:20px;gap:8px}
+.bar-in .brand img{width:30px;height:30px}
+.bar-in .acts{margin-left:auto;display:flex;gap:18px;align-items:center;color:var(--metal-gilt)}
+.back{display:flex;align-items:center;gap:2px;color:var(--metal-gilt);font-size:17px}
+.back .i{--is:22px}
+.android .back .i{--is:24px}
+.pcrest{position:relative}
+.pcrest .badge{position:absolute;right:-4px;bottom:-3px;width:16px;height:16px}
+
+/* Bottom bars: the same leather, the tear on top. */
+.tabs-wrap{position:absolute;left:0;right:0;bottom:0;z-index:30;filter:drop-shadow(0 -2px 1px rgba(0,0,0,.75)) drop-shadow(0 -8px 12px rgba(0,0,0,.4))}
+.ios .tabs-wrap{height:96px} .android .tabs-wrap{height:104px}
+.tabs-wrap .bar,.tabs-wrap .bar-rim{transform:scaleY(-1)}
+.tabs-in{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.ios .tabs-in{top:12px;padding-bottom:34px}
+.android .tabs-in{top:14px;padding-bottom:28px}
+.tab-i{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.tab-i .g{width:28px;height:28px;background:var(--ink-icon);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.tg-home{--ic:url(../../_ledger/img/tab/home.svg)} .tg-guild{--ic:url(../../_ledger/img/tab/guild.svg)}
+.tg-gear{--ic:url(../../_ledger/img/tab/gear.svg)} .tg-activity{--ic:url(../../_ledger/img/tab/activity.svg)}
+.tab-i .cnt{position:absolute;top:-2px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;
+  line-height:18px;text-align:center;color:#fff3dc;background:#9e2a1e;box-shadow:0 0 0 1.5px #1d140d}
+/* iOS: the active tab is the ribbon hanging from the torn edge, as a bookmark. */
+.ios .tab-i{padding-top:6px}
+.ios .tab-i.on{color:#fff1dc}
+.ios .tab-i.on::before{content:"";position:absolute;top:-14px;left:50%;width:56px;margin-left:-28px;height:54px;z-index:-1;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+  background:
+    linear-gradient(90deg,transparent 4px,#e39552 4px 5.5px,transparent 5.5px calc(100% - 5.5px),#c9773f calc(100% - 5.5px) calc(100% - 4px),transparent calc(100% - 4px)),
+    linear-gradient(90deg,#5e160b 0,#8a2616 6%,#b13a24 30%,#a8321f 55%,#962b1a 80%,#56140a 100%);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.ios .tab-i.on .g{background:#fbe3bd}
+.ios .tab-i.on span:last-child{margin-top:4px}
+/* Android: Material's active indicator, in oxblood enamel with the gilt edge. */
+.android .tab-i{gap:5px;font-size:12.5px}
+.android .tab-i .pill{display:grid;place-items:center;width:64px;height:32px;border-radius:16px}
+.android .tab-i.on{color:#fff1dc}
+.android .tab-i.on .pill{background:linear-gradient(180deg,#b13a24,#962b1a 60%,#7e2214);
+  box-shadow:inset 0 1.5px 0 #e39552,inset 0 -1.5px 0 #56140a,0 0 0 1px #2c0500,0 2px 3px rgba(0,0,0,.55)}
+.android .tab-i.on .g{background:#fbe3bd}
+.android .tab-i .g{width:24px;height:24px}
+.home-ind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#f2e6cf;z-index:35}
+.android .home-ind{width:108px;height:4px;margin-left:-54px;bottom:9px;opacity:.8}
+
+/* The scroll area between the bars. */
+.scroll{position:absolute;left:0;right:0;top:calc(var(--barh) - 8px);bottom:84px;overflow:hidden;padding:10px 0 24px}
+.scroll.full{bottom:0}
+.tall .scroll{position:relative;top:auto;bottom:auto;margin-top:calc(var(--barh) - 8px);padding-bottom:110px}
+.lt{padding:6px 16px 2px}
+.lt h1{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.15}
+.lt .meta{color:var(--ink-2);font-size:14px;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.android .lt h1{font-size:28px}
+.sh{display:flex;align-items:baseline;margin:20px 16px 8px}
+.sh h2{font-family:var(--font-display);font-weight:400;font-size:20px}
+.sh .end{margin-left:auto;font-size:14.5px}
+.pl{margin:0 12px}
+.pl.ornate{padding:22px 30px 26px}
+.phone .gc{width:38px;height:38px}
+.lines>*{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-top:1px solid rgba(0,0,0,.55);box-shadow:inset 0 1px 0 rgba(255,220,170,.035)}
+.lines>*:first-child{border-top:0;box-shadow:none}
+.lines .tx{flex:1;min-width:0;line-height:1.25}
+.lines .tx .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lines .tx .s{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.lines .fig{text-align:right;font-size:15px;font-weight:600;white-space:nowrap}
+.lines .fig small{display:block;font-size:12px;font-weight:400;color:var(--ink-2)}
+.lines .chev{color:var(--ink-3)}
+.lines.dense>*{min-height:44px;padding:6px 14px}
+.gain{color:var(--up)}
+.cd b{font-family:var(--font-display);font-weight:400;font-size:30px;color:#fffaf0;line-height:1}
+.figs{display:flex;gap:18px;align-items:flex-end}
+.figs>div{line-height:1.15}
+.figs .v{font-size:22px;font-weight:600;color:#fffaf0}
+.answer{margin-top:10px}
+.seg.full.answer{grid-template-columns:repeat(5,1fr)}
+.answer>.opt{height:48px!important;padding:0 2px!important;font-size:15px!important;white-space:nowrap}
+.hr{height:1px;background:var(--rule-gilt-soft);margin:12px 0}
+.offi{display:flex;align-items:center;gap:10px;font-size:14px}
+.offi .end{margin-left:auto}
+.rolebar{display:grid;grid-template-columns:80px 1fr 64px;gap:10px;align-items:center;font-size:14px;min-height:30px}
+.rolebar .meter{width:100%}
+.rolebar .r{text-align:right;color:var(--ink-2)}
+.buffs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.buffs .item{--s:26px}
+.buffs .item.miss{filter:grayscale(1) brightness(.55);box-shadow:0 0 0 1.5px #ec6a55,0 0 0 2.5px #0c0805}
+.chips{display:flex;gap:8px;padding:6px 16px 2px;overflow:hidden}
+.chip-f{flex:none;height:34px;padding:0 13px;border-radius:17px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;
+  color:#cdb999;background:#1f1612;border:1px solid var(--line-inset)}
+.chip-f.on{color:var(--ink-1);background:linear-gradient(180deg,#4a3521,#3a2a1f);border-color:#7a6450;box-shadow:inset 0 1px 0 rgba(255,225,180,.12)}
+.unread{width:8px;height:8px;border-radius:50%;background:var(--oxblood-hi);flex:none;box-shadow:0 0 0 1.5px var(--metal-gilt)}
+.when{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.grp{font-size:14px;color:var(--ink-2);font-weight:600;display:flex;align-items:center;gap:12px;margin:18px 16px 6px}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(216,178,90,.28),rgba(216,178,90,0))}
+.sticky{position:absolute;left:0;right:0;bottom:0;z-index:30;padding:12px 14px 34px;background:var(--grain),linear-gradient(180deg,#2f2218,#2a1e15);
+  box-shadow:0 -1px 0 #6b5640,0 -10px 18px rgba(0,0,0,.45)}
+.android .sticky{padding-bottom:30px}
+.sticky .label-sm{margin-bottom:8px}
+.seg.full{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+.seg.full>.opt{justify-content:center;height:38px;font-size:15.5px}
+.dimmed>*:not(.drawer):not(.scrim2){filter:brightness(.45)}
+.scrim2{position:absolute;inset:0;background:rgba(10,6,4,.5);z-index:45}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:332px;z-index:50;filter:drop-shadow(2px 0 1px rgba(0,0,0,.8)) drop-shadow(8px 0 14px rgba(0,0,0,.5))}
+.drawer .nav-in{padding:60px 0 0}
+.drawer .door{height:46px;font-size:16.5px}
+.drawer .who{display:flex;gap:12px;align-items:center;padding:0 18px 14px}
+.drawer .who .nm{font-family:var(--font-display);font-size:22px;line-height:1.1}
+.drawer .upd{display:flex;align-items:center;gap:8px;margin:0 18px 6px;font-size:13px;color:var(--ink-2)}
+.drawer .upd .end{margin-left:auto}
+.drawer .alt{display:flex;align-items:center;gap:12px;padding:8px 18px;font-size:15px}
+.drawer .alt .s{font-size:12.5px;color:var(--ink-2)}
+.drawer .alt.cur{background:linear-gradient(90deg,#4a1d14,#42190f 55%,transparent);box-shadow:inset 4px 0 0 #b0402a}
+.drawer .legal{padding:16px 18px 30px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.drawer .door .end{margin-left:auto;font-size:13px;color:var(--ink-3);font-weight:400}
+
+/* Lock screen and widgets. */
+.lock{background:radial-gradient(120% 70% at 50% 20%,#2a3550,#121826 60%,#07090f)}
+.lock::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.35),rgba(10,6,4,.75))}
+.clock{position:relative;text-align:center;color:#f6ecd8;margin-top:70px}
+.clock .d{font-size:18px;font-weight:600}
+.clock .t{font-size:84px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.android .clock{text-align:left;padding-left:26px;margin-top:60px}
+.android .clock .t{font-size:72px;font-weight:400}
+.notif{position:relative;margin:0 10px;border-radius:22px;padding:12px 14px;background:rgba(48,40,36,.78);backdrop-filter:blur(30px);color:#fff;font-size:14.5px}
+.notif .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.7)}
+.notif .hd img{width:20px;height:20px;border-radius:5px}
+.notif .hd .when{margin-left:auto;color:rgba(255,255,255,.6)}
+.notif .b{font-weight:600;margin-top:6px}
+.notif .acts-sys{margin-top:8px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08)}
+.notif .acts-sys div{padding:11px 14px;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
+.notif .acts-sys div:first-child{border-top:0}
+.android .notif{border-radius:24px;background:#241b17;backdrop-filter:none}
+.android .notif .hd{color:var(--metal-gilt)}
+.android .notif .ab{display:flex;gap:6px;margin-top:10px}
+.android .notif .ab span{flex:1;text-align:center;padding:8px 0;border-radius:18px;background:#3a2c22;color:#f3d993;font-weight:600;font-size:13.5px}
+.ext{position:relative;margin:8px 10px 0;border-radius:22px;overflow:hidden}
+.widget{position:relative;border-radius:22px;overflow:hidden;padding:14px 16px;
+  background:radial-gradient(70% 120px at 50% 0,rgba(255,196,120,.08),transparent 70%),var(--grain),var(--surface-panel);
+  box-shadow:inset 0 0 0 1px rgba(216,178,90,.32),inset 0 0 0 5px var(--surface-panel),inset 0 0 0 6px rgba(216,178,90,.16),0 8px 20px rgba(0,0,0,.5)}
+.widget .k{font-size:12px;color:var(--ink-2)}
+.widget .z{font-family:var(--font-display);font-size:19px;line-height:1.15;margin-top:2px}
+.widget .cd{font-size:15px;color:#fffaf0;font-weight:600;margin-top:4px}
+.android .widget{border-radius:26px}
+
+.acts3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;padding:10px 12px 0}
+.acts3 .btn{width:100%}
+.acts3 .btn>.face{padding:0 6px}
+
+.ready{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid rgba(216,178,90,.28);color:var(--ink-2);white-space:nowrap;margin-left:auto}
+.ready.ok{color:#7fd48a;border-color:rgba(127,212,138,.35)}
+.ready.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.notif .ext-in{margin:10px -2px 0;padding:16px 22px;border-radius:16px}
+.lines .fig,.lines .when{text-align:right;margin-left:auto}
+
+/* The web's raid plaque (ui/Frame art="cave"): the cave painting under the hero veil, inside the frame. */
+.pl.has-art{overflow:hidden}
+.pl.has-art>.art{position:absolute;inset:7px;border-radius:4px;z-index:0;
+  background:linear-gradient(90deg,rgba(18,12,8,.94) 0,rgba(18,12,8,.86) 52%,rgba(18,12,8,.62) 100%),url(../../_ledger/img/cave-800.webp) center 40%/cover no-repeat}
+.pl.has-art>*:not(.art):not(.gc){position:relative;z-index:1}
+
+/* Amber warn: the token native-assets.md adds as color.ledger.warn. */
+.ready.warn{color:var(--warn)}
+/* A boss or zone icon: the neutral inset frame, never a quality ring. */
+.item.boss{box-shadow:0 0 0 1px var(--line-inset),0 0 0 2px rgba(0,0,0,.6)}
+/* The answer control: hairline dividers on a raised pill; nothing filled before an answer. */
+.seg.full.answer{background:linear-gradient(180deg,#2a1f17,#1d150f);padding:0}
+.answer>.opt{border-left:1px solid rgba(216,178,90,.22);color:var(--ink-1)!important}
+.answer>.opt:first-child{border-left:0}
+.tally{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+.tally b{color:var(--ink-1);font-weight:600}
+/* Content ends above the tab bar and the sticky answer bar. */
+.scroll{padding-bottom:120px}
+.notif .acts-sys{margin-top:10px}
+.notif .ext-in{padding:12px 16px}
+.lock{background:#0d0907}
+/* A scrolling chip row fades at its right edge. */
+.chips{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}

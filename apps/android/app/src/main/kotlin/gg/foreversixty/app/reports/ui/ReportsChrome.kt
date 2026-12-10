@@ -51,10 +51,10 @@ import gg.foreversixty.app.reports.logic.Visibility
 
 /** A pushed screen's bar: back with its label, the title (a guide's in its class colour), and one trailing action. */
 @Composable
-fun ReportsBar(title: String, backLabel: String, back: () -> Unit, trailing: BarAction? = null, titleColor: Color = FsColor.strong) {
+fun ReportsBar(title: String, backLabel: String, back: () -> Unit, trailing: BarAction? = null, titleColor: Color = FsColor.ledgerInk1) {
     ReportsBar(title, backLabel, back, titleColor) {
         trailing?.let { action ->
-            IconButton(onClick = action.run) { Icon(action.icon(), contentDescription = action.label, tint = FsColor.strong) }
+            IconButton(onClick = action.run) { Icon(action.icon(), contentDescription = action.label, tint = FsColor.ledgerInk1) }
         }
     }
 }
@@ -66,7 +66,7 @@ fun ReportsBar(
     title: String,
     backLabel: String,
     back: () -> Unit,
-    titleColor: Color = FsColor.strong,
+    titleColor: Color = FsColor.ledgerInk1,
     actions: @Composable RowScope.() -> Unit,
 ) {
     FsTopBar(title.ifEmpty { null }, backLabel, back, titleColor, actions = actions)
@@ -106,12 +106,12 @@ const val LARGE_TEXT_SCALE = 1.3f
 
 @Composable
 fun SkeletonBar(width: Dp, height: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.width(width).height(height).background(FsColor.cardTop, RoundedCornerShape(4.dp)))
+    Box(modifier.width(width).height(height).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(4.dp)))
 }
 
 @Composable
 fun SkeletonDot(size: Dp) {
-    Box(Modifier.size(size).background(FsColor.cardTop, CircleShape))
+    Box(Modifier.size(size).background(FsColor.ledgerSurfacePanel, CircleShape))
 }
 
 /** The outcome dot: kill green, wipe red, trash muted. */
@@ -130,7 +130,7 @@ fun VisibilityGlyph(visibility: Visibility, size: Dp = 16.dp) {
         Visibility.Guild -> R.drawable.ic_visibility_guild
         Visibility.Private -> R.drawable.ic_visibility_private
     }
-    Icon(painterResource(icon), contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(size).semantics { contentDescription = word })
+    Icon(painterResource(icon), contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(size).semantics { contentDescription = word })
 }
 
 /** The parse number's colour: the text steps of `--color-parse-*` (spec W3 §4). */

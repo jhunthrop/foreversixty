@@ -154,8 +154,8 @@ struct RaidNightView: View {
             section(Copy.nightCoach) {
                 ForEach(Array(notes.enumerated()), id: \.offset) { index, note in
                     HStack(alignment: .top, spacing: 10) {
-                        Text("\(index + 1)").font(ScaledType.tabular).foregroundStyle(FSColor.gold)
-                        Text(note).font(ScaledType.body).foregroundStyle(FSColor.text)
+                        Text("\(index + 1)").font(ScaledType.tabular).foregroundStyle(FSColor.ledgerMetalGilt)
+                        Text(note).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(14)
@@ -167,7 +167,7 @@ struct RaidNightView: View {
         if let openReport, let reportId = night.reportId {
             Button { openReport(reportId) } label: {
                 HStack {
-                    Text(Copy.nightOpenReport).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                    Text(Copy.nightOpenReport).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                     Spacer()
                     SimChevron()
                 }
@@ -197,7 +197,7 @@ struct RaidNightView: View {
         VStack(alignment: alignment, spacing: 2) {
             NameText(text: night.character.name, font: ScaledType.name, color: ClassColor.of(night.character.className))
             Text(Copy.raidsWho(spec: night.character.specName, role: RaidRole.label(night.character.role)))
-                .font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
     }
 
@@ -205,8 +205,8 @@ struct RaidNightView: View {
     private func figure(_ value: Int, _ words: String) -> some View {
         let word = words.replacingOccurrences(of: "\(value) ", with: "")
         return VStack(alignment: .leading, spacing: 0) {
-            Text("\(value)").font(ScaledType.stat).foregroundStyle(FSColor.strong)
-            Text(word).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text("\(value)").font(ScaledType.stat).foregroundStyle(FSColor.ledgerInk1)
+            Text(word).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(words)
@@ -228,10 +228,10 @@ struct RaidNightView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(loot.name).font(ScaledType.bodyStrong).foregroundStyle(ItemQuality(value: loot.quality).text)
                 Text(Copy.nightLootLine(slot: loot.slot, boss: loot.boss, officer: loot.awardedBy))
-                    .font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 if let replaces = loot.replaces {
                     Text(Copy.homeUpgradesReplaces(item: replaces.name, n: replaces.itemLevel))
-                        .font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
         }
@@ -243,13 +243,13 @@ struct RaidNightView: View {
     private func bestRow(_ best: RaidNightBest) -> some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(best.boss).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text(Copy.nightBestLine(time: Self.killTime(best.killMs))).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(best.boss).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(Copy.nightBestLine(time: Self.killTime(best.killMs))).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 Text(Copy.raidsNightDps(dps: best.dps.formatted(.number.precision(.fractionLength(1)))))
-                    .font(ScaledType.tabular).foregroundStyle(FSColor.strong)
+                    .font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
                 if let percentile = best.percentile {
                     Text(Copy.nightPercentile(ordinal: Self.ordinal(percentile)))
                         .font(ScaledType.meta).foregroundStyle(GameColors.parse(percentile))

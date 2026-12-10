@@ -139,7 +139,7 @@ fun ItemIcon(icon: String?, quality: Int?, build: String, size: Dp, modifier: Mo
             .shadow(6.dp, shape, ambientColor = color.copy(alpha = GLOW), spotColor = color.copy(alpha = GLOW))
             .border(1.5.dp, color, shape)
     }
-    Box(modifier.size(size).then(frame).clip(shape).background(FsColor.cardTop)) {
+    Box(modifier.size(size).then(frame).clip(shape).background(FsColor.ledgerSurfacePanel)) {
         if (icon != null && !dashed) GameIconImage(icon, build, size)
         if (!dashed) {
             Box(Modifier.size(size).padding(1.5.dp).border(1.dp, Color.Black, shape))
@@ -154,7 +154,7 @@ fun ItemIcon(icon: String?, quality: Int?, build: String, size: Dp, modifier: Mo
 @Composable
 fun SpecIcon(icon: String?, build: String, size: Dp, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(FsRadius.legacyPill)
-    Box(modifier.size(size).clip(shape).background(FsColor.cardTop).border(1.dp, GameColors.iconLine, shape)) {
+    Box(modifier.size(size).clip(shape).background(FsColor.ledgerSurfacePanel).border(1.dp, GameColors.iconLine, shape)) {
         GameIconImage(icon, build, size)
     }
 }
@@ -208,7 +208,7 @@ fun GameIconLabel(text: String, dimmed: Boolean) {
     Text(
         text,
         style = FsType.label.copy(fontSize = size),
-        color = if (dimmed) FsColor.muted else FsColor.strong,
+        color = if (dimmed) FsColor.ledgerInk2 else FsColor.ledgerInk1,
         maxLines = 1,
         softWrap = false,
     )

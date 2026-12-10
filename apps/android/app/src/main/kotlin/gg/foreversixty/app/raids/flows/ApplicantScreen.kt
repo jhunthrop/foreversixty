@@ -64,7 +64,7 @@ private fun ColumnScope.Review(content: ApplicantContent) {
     if (content.history.isNotEmpty()) Lines(stringResource(R.string.raid_applicant_history), content.history, slim = false)
     content.note?.let { note ->
         FlowSection(stringResource(R.string.raid_applicant_note)) {
-            Text(note, style = FsType.prose, color = FsColor.text, modifier = Modifier.padding(top = FsSpace.space2))
+            Text(note, style = FsType.prose, color = FsColor.ledgerInk1, modifier = Modifier.padding(top = FsSpace.space2))
         }
     }
 }
@@ -92,7 +92,7 @@ private fun Decision(actions: ApplicantActions, busy: Boolean) {
 /** `Accepted into Olympus XXVII. Invite Mirelle in game:`, the command with Copy, what happens next. */
 @Composable
 private fun Accepted(accepted: AcceptedContent, copy: (String) -> Unit) {
-    Text(accepted.line, style = FsType.lead, color = FsColor.text, modifier = Modifier.padding(top = FsSpace.space3))
+    Text(accepted.line, style = FsType.lead, color = FsColor.ledgerInk1, modifier = Modifier.padding(top = FsSpace.space3))
     val shape = RoundedCornerShape(FsRadius.control)
     Row(
         Modifier
@@ -103,7 +103,7 @@ private fun Accepted(accepted: AcceptedContent, copy: (String) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space2),
     ) {
-        Text(accepted.command, style = CODE, color = FsColor.strong, modifier = Modifier.weight(1f))
+        Text(accepted.command, style = CODE, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
         FlowButton(stringResource(R.string.raid_applicant_copy), { copy(accepted.command) })
     }
     FlowNote(accepted.after, Modifier.padding(top = FsSpace.space3))

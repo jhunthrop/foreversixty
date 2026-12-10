@@ -36,13 +36,13 @@ import androidx.compose.ui.unit.dp
 /** Offline: `#11151f`, the wifi-off glyph, then [text]. Given a [shape] (inside a list) it is a card. */
 @Composable
 fun OfflineStrip(text: String, shape: Shape? = null) {
-    StripRow(GameColors.offlineGround, shape, R.drawable.ic_wifi_off, text, FsColor.nav)
+    StripRow(GameColors.offlineGround, shape, R.drawable.ic_wifi_off, text, FsColor.ledgerInk1)
 }
 
 /** Stale: the offline ground with the cloud glyph, [text] and a trailing gold [action] (`Retry`). */
 @Composable
 fun StaleStrip(text: String, action: String, onAction: () -> Unit, shape: Shape? = null) {
-    StripRow(GameColors.offlineGround, shape, R.drawable.ic_cloud, text, FsColor.nav, StripAction(action, onAction))
+    StripRow(GameColors.offlineGround, shape, R.drawable.ic_cloud, text, FsColor.ledgerInk1, StripAction(action, onAction))
 }
 
 /**
@@ -52,11 +52,11 @@ fun StaleStrip(text: String, action: String, onAction: () -> Unit, shape: Shape?
 @Composable
 fun NewDataStrip(text: String, action: String, onAction: () -> Unit, failed: Boolean = false) {
     StripRow(
-        FsColor.gold.copy(alpha = NEW_DATA_GROUND_ALPHA),
+        FsColor.ledgerMetalGilt.copy(alpha = NEW_DATA_GROUND_ALPHA),
         null,
         R.drawable.ic_download,
         text,
-        if (failed) FsColor.wipe else FsColor.text,
+        if (failed) FsColor.wipe else FsColor.ledgerInk1,
         StripAction(action, onAction),
     )
 }
@@ -83,13 +83,13 @@ private fun StripRow(ground: Color, shape: Shape?, @DrawableRes icon: Int, text:
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space2),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = FsColor.nav, modifier = Modifier.size(16.dp))
+        Icon(painterResource(icon), contentDescription = null, tint = FsColor.ledgerInk1, modifier = Modifier.size(16.dp))
         Text(text, style = ScaledType.meta, color = ink, modifier = Modifier.weight(1f).padding(vertical = FsSpace.space2))
         action?.let {
             Text(
                 it.label,
                 style = ScaledType.bodyStrong,
-                color = FsColor.gold,
+                color = FsColor.ledgerMetalGilt,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = it.onClick)

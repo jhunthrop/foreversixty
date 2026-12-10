@@ -172,12 +172,12 @@ fun HomeRoute(
         if (character != null) {
             val reports = HomeReports(ReportsViewer.of(sessionMe, character.key), signIn, RankingsViewer.of(sessionMe, character.key))
             HomeCharacterScreen(HomeCharacter.from(character), dependencies, openBis, reports, flows) {
-                RootSearchBar(onSearch) { ProfileBar(session) }
+                RootSearchBar(onSearch) { ProfileBar(session, stringResource(R.string.app_name), brand = true) }
             }
             return
         }
     }
-    HomeFromMe(dependencies, openBis, signIn, flows) { RootSearchBar(onSearch) { ProfileBar(session) } }
+    HomeFromMe(dependencies, openBis, signIn, flows) { RootSearchBar(onSearch) { ProfileBar(session, stringResource(R.string.app_name), brand = true) } }
 }
 
 /**
@@ -198,14 +198,14 @@ private fun HomeFromMe(dependencies: HomeDependencies, openBis: () -> Unit, sign
     Column(Modifier.fillMaxSize().screenGround()) {
         topBar()
         when (answer) {
-            null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = FsColor.gold) }
+            null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = FsColor.ledgerMetalGilt) }
             is ApiResult.Failure -> Column(Modifier.padding(16.dp)) {
                 Text(stringResource(R.string.home_answer_failed), style = ScaledType.lead, color = FsColor.wipe)
                 BrandButton(stringResource(R.string.common_tryAgain), BrandButtonKind.Secondary, { attempt++ }, height = 48.dp, fill = false, leadingIcon = Icons.Filled.Refresh)
             }
             is ApiResult.Success -> Column(Modifier.padding(16.dp)) {
-                Text(stringResource(R.string.signin_noChars_title), style = ScaledType.sec, color = FsColor.strong)
-                Text(stringResource(R.string.signin_noChars_body), style = ScaledType.body, color = FsColor.muted)
+                Text(stringResource(R.string.signin_noChars_title), style = ScaledType.sec, color = FsColor.ledgerInk1)
+                Text(stringResource(R.string.signin_noChars_body), style = ScaledType.body, color = FsColor.ledgerInk2)
             }
         }
     }

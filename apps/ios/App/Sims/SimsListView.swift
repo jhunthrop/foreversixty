@@ -60,7 +60,7 @@ struct SimsListView: View {
             if content.serverFailed {
                 errorCard(Copy.simsServerFailed)
             } else if content.serverRows.isEmpty {
-                Text(Copy.simsServerEmpty).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.simsServerEmpty).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(16).frame(maxWidth: .infinity, alignment: .leading).quietCard()
             } else {
@@ -73,7 +73,7 @@ struct SimsListView: View {
                     )
                 } footer: {
                     if visible.hasMore {
-                        Text(Copy.simsOverflow).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(Copy.simsOverflow).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                             .padding(.horizontal, 16).padding(.vertical, 12)
                     }
                 }
@@ -88,7 +88,7 @@ struct SimsListView: View {
             if content.mineFailed {
                 errorCard(Copy.simsFailedLoad)
             } else if content.mine.isEmpty {
-                Text(Copy.simsEmpty).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.simsEmpty).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(16).frame(maxWidth: .infinity, alignment: .leading).quietCard()
             } else {
@@ -104,7 +104,7 @@ struct SimsListView: View {
                         }
                         .padding(16)
                     } else if content.hasMorePages && content.offlineSince == nil {
-                        ProgressView().tint(FSColor.gold).frame(maxWidth: .infinity, minHeight: 56)
+                        ProgressView().tint(FSColor.ledgerMetalGilt).frame(maxWidth: .infinity, minHeight: 56)
                     }
                 }
             }
@@ -159,6 +159,6 @@ struct SimsSkeleton: View {
     }
 
     private func bar(_ width: CGFloat, _ height: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: 4).fill(FSColor.cardTop).frame(width: width, height: height)
+        RoundedRectangle(cornerRadius: 4).fill(FSColor.ledgerSurfacePanel).frame(width: width, height: height)
     }
 }

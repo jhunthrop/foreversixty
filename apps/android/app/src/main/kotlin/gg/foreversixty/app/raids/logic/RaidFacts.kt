@@ -116,20 +116,20 @@ class RaidFacts(val raid: RaidView, val now: Instant) {
     /** `24/40`, beside the roster heading. */
     val ratio: String get() = raid.size?.let { "$signedUp/$it" } ?: "$signedUp"
 
-    /** Who is coming (In plus Late): tanks, healers, damage (melee and ranged) and how many are late. */
+    /** Who is coming: tanks, healers and damage (melee and ranged) answering Going, and how many are late. */
     private data class Coming(val tanks: Int, val healers: Int, val damage: Int, val late: Int)
 
     /**
      * Counted from the sign-ups when the raid carries them (owner, 2026-11-10: never `raid.counts.dps`). A
-     * list row without its sign-ups takes damage as everyone coming less the tanks and healers.
+     * list row without its sign-ups takes damage as everyone Going less the tanks and healers.
      */
     private val coming: Coming
         get() {
             val counts = raid.counts
             if (raid.signups.isEmpty()) {
-                return Coming(counts.tanks, counts.healers, (signedUp - counts.tanks - counts.healers).coerceAtLeast(0), counts.late)
+                return Coming(counts.tanks, counts.healers, (counts.signedIn - counts.tanks - counts.healers).coerceAtLeast(0), counts.late)
             }
-            val roles = raid.signups.filter { SignupState.of(it.state)?.isComing == true }.groupingBy { ShortRole.group(it.role) }.eachCount()
+            val roles = raid.signups.filter { SignupState.of(it.state) == SignupState.In }.groupingBy { ShortRole.group(it.role) }.eachCount()
             return Coming(
                 roles[ShortRole.TANK] ?: 0,
                 roles[ShortRole.HEALER] ?: 0,

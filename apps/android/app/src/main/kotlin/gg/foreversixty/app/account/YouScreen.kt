@@ -109,8 +109,8 @@ fun YouScreen(
         Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3), verticalAlignment = Alignment.CenterVertically) {
             Tile(rememberVectorPainter(Icons.Filled.Person), 44.dp)
             Column(Modifier.weight(1f)) {
-                Text(summary.battletag, style = ScaledType.name, color = FsColor.strong)
-                Text(stringResource(R.string.you_signedInWith), style = ScaledType.meta, color = FsColor.mutedGround)
+                Text(summary.battletag, style = ScaledType.name, color = FsColor.ledgerInk1)
+                Text(stringResource(R.string.you_signedInWith), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
         }
         AccountCard {
@@ -155,7 +155,7 @@ fun YouScreen(
                 Text(stringResource(R.string.shared_account_delete_title), style = ScaledType.bodyStrong, color = FsColor.wipe)
             }
         }
-        Text(summary.version, style = FsType.label, color = FsColor.mutedGround, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Text(summary.version, style = FsType.label, color = FsColor.ledgerInk2, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
     if (confirming) {
         ConfirmDialog(
@@ -180,11 +180,11 @@ private fun CharacterRow(character: CharacterLine) {
     ) {
         ClassCrest(character.className, 32.dp)
         Column {
-            Text(stringResource(R.string.account_you_character), style = ScaledType.bodyStrong, color = FsColor.strong)
+            Text(stringResource(R.string.account_you_character), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
             Text(
                 buildAnnotatedString {
                     withStyle(SpanStyle(color = classColor(character.className))) { append(character.name) }
-                    withStyle(SpanStyle(color = FsColor.muted)) { append(" · ${character.place}") }
+                    withStyle(SpanStyle(color = FsColor.ledgerInk2)) { append(" · ${character.place}") }
                 },
                 style = ScaledType.meta,
             )
@@ -197,9 +197,9 @@ private fun CharacterRow(character: CharacterLine) {
 fun AboutScreen(version: String, back: (() -> Unit)? = null) {
     AccountPage(stringResource(R.string.you_about), back) {
         Seal(64.dp)
-        Text(stringResource(R.string.app_name), style = ScaledType.wordmark, color = FsColor.strong)
-        Text(version, style = ScaledType.body, color = FsColor.strong)
-        Text(stringResource(R.string.about_notAffiliated), style = ScaledType.meta, color = FsColor.mutedGround)
+        Text(stringResource(R.string.app_name), style = ScaledType.wordmark, color = FsColor.ledgerInk1)
+        Text(version, style = ScaledType.body, color = FsColor.ledgerInk1)
+        Text(stringResource(R.string.about_notAffiliated), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -219,7 +219,7 @@ fun AccountPage(title: String, back: (() -> Unit)? = null, content: @Composable 
                 .padding(FsSpace.space4),
             verticalArrangement = Arrangement.spacedBy(FsSpace.space5),
         ) {
-            if (back == null) Text(title, style = ScaledType.title, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+            if (back == null) Text(title, style = ScaledType.title, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
             content()
         }
     }
@@ -231,9 +231,9 @@ fun AccountCard(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun Tile(icon: Painter, size: androidx.compose.ui.unit.Dp, tint: Color = FsColor.gold) {
+private fun Tile(icon: Painter, size: androidx.compose.ui.unit.Dp, tint: Color = FsColor.ledgerMetalGilt) {
     Box(
-        Modifier.size(size).background(FsColor.gold.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyPill)),
+        Modifier.size(size).background(FsColor.ledgerMetalGilt.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyPill)),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp)) }
 }
@@ -249,7 +249,7 @@ fun AccountRow(
     chevron: Boolean = false,
     /** Opens the browser: the external glyph instead of the chevron. */
     external: Boolean = false,
-    tint: Color = FsColor.strong,
+    tint: Color = FsColor.ledgerInk1,
     onClick: (() -> Unit)? = null,
     end: @Composable () -> Unit = {},
 ) {
@@ -262,16 +262,16 @@ fun AccountRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space3),
     ) {
-        Tile(icon, 32.dp, if (tint == FsColor.strong) FsColor.gold else tint)
+        Tile(icon, 32.dp, if (tint == FsColor.ledgerInk1) FsColor.ledgerMetalGilt else tint)
         Column(Modifier.weight(1f)) {
             Text(title, style = ScaledType.bodyStrong, color = tint)
-            subtitle?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+            subtitle?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
         }
-        tag?.let { Tag(it, FsColor.gold) }
-        trailing?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+        tag?.let { Tag(it, FsColor.ledgerMetalGilt) }
+        trailing?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
         end()
-        if (external) Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(18.dp))
-        if (chevron) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted)
+        if (external) Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(18.dp))
+        if (chevron) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2)
     }
 }
 
@@ -280,10 +280,10 @@ fun AccountRow(
 fun ConfirmDialog(title: String, body: String?, action: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = FsColor.raised,
-        title = { Text(title, style = ScaledType.sec, color = FsColor.strong) },
-        text = body?.let { { Text(it, style = ScaledType.body, color = FsColor.text) } },
+        containerColor = FsColor.ledgerSurfacePanel,
+        title = { Text(title, style = ScaledType.sec, color = FsColor.ledgerInk1) },
+        text = body?.let { { Text(it, style = ScaledType.body, color = FsColor.ledgerInk1) } },
         confirmButton = { TextButton(onConfirm) { Text(action, style = ScaledType.bodyStrong, color = FsColor.wipe) } },
-        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.nav) } },
+        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1) } },
     )
 }

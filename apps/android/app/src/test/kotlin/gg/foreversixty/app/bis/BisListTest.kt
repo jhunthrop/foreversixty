@@ -146,7 +146,7 @@ class BisListTest {
     fun `the character's own list is its spec, range and faction`() {
         val catalog = BisTestData.catalog()
         val main = requireNotNull(BisTestData.me().mainCharacter)
-        assertEquals(BisSelection("warrior", "warrior-fury", BisRange(50, "bare"), "horde"), BisSelection.forCharacter(main, catalog))
+        assertEquals(BisSelection("warrior", "warrior-fury", BisRange(60, "raid"), "horde"), BisSelection.forCharacter(main, catalog))
         assertEquals("warrior", BisSelection.signedOutDefault(catalog).classSlug)
         assertEquals(listOf("Elemental", "Enhancement", "Restoration"), catalog.specsOf("shaman").map { it.name })
     }

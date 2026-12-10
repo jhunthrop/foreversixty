@@ -10,12 +10,32 @@
     <color name="fs_kill">#FF7FD48A</color>
     <!-- color.forever.tealEdge: c: the primary button's edge (the site's primary button, exactly). -->
     <color name="fs_teal_edge">#FF408076</color>
-    <!-- color.forever.seal: The flat seal's turquoise (design/assets/brand/seal-flat): Android's notification accent, behind the small icon in FCM's default notification and the app's own builders. -->
-    <color name="fs_seal">#FF2C8A9E</color>
     <!-- color.forever.killWash: The home-screen widget's checked answer: the kill colour as a wash under its kill underline. -->
     <color name="fs_kill_wash">#2E7FD48A</color>
     <!-- color.forever.shadeAnswer: A raid-night answer's pill on the system notification shade: a quiet grey that reads on its light and dark shades alike. -->
     <color name="fs_shade_answer">#26888888</color>
-    <!-- color.forever.sealTrack: The seal turquoise at 30 % for a notification progress bar's track: the fill holds 3:1 or better against the track and against both shades. -->
-    <color name="fs_seal_track">#4D2C8A9E</color>
+    <!-- color.ledger.surfaceCanvas: The canvas under everything: the window ground. -->
+    <color name="fs_ledger_surface_canvas">#FF16110D</color>
+    <!-- color.ledger.surfaceChrome: Chrome leather: the title bar, the top bar, the chip. -->
+    <color name="fs_ledger_surface_chrome">#FF2A1E15</color>
+    <!-- color.ledger.surfacePanel: Panel leather: a plain plate or tray. -->
+    <color name="fs_ledger_surface_panel">#FF241A12</color>
+    <!-- color.ledger.surfaceRaised: A raised row under the cursor or a lifted cell. -->
+    <color name="fs_ledger_surface_raised">#FF2F2117</color>
+    <!-- color.ledger.metalGilt: Gilt: corners, the active underline, links, selection. -->
+    <color name="fs_ledger_metal_gilt">#FFD8B25A</color>
+    <!-- color.ledger.ruleGiltSoft: The hairline between rows. -->
+    <color name="fs_ledger_rule_gilt_soft">#29D8B25A</color>
+    <!-- color.ledger.rimPewter: The pewter rim of a plate or window. -->
+    <color name="fs_ledger_rim_pewter">#FF8A6C52</color>
+    <!-- color.ledger.rimPewterLo: The pewter rim, its shadowed edge. -->
+    <color name="fs_ledger_rim_pewter_lo">#FF4B3423</color>
+    <!-- color.ledger.lineInset: The edge of an inset field. -->
+    <color name="fs_ledger_line_inset">#FF4A3D34</color>
+    <!-- color.ledger.segmentRest: A segment at rest. -->
+    <color name="fs_ledger_segment_rest">#FF1F1612</color>
+    <!-- color.ledger.segmentOnFoot: The chosen segment's face at its foot (gradient.segmentFace's last stop): the widget's checked answer and the live notification's. -->
+    <color name="fs_ledger_segment_on_foot">#FF3A2A1F</color>
+    <!-- color.ledger.trackGilt: A gilt track under a gilt fill: the raid notification's progress track. -->
+    <color name="fs_ledger_track_gilt">#4DD8B25A</color>
 </resources>

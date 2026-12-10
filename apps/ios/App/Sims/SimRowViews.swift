@@ -40,7 +40,7 @@ struct SimSpecMark: View {
         if let icon, let build {
             SpecIcon(icon: icon, build: build, size: size)
         } else {
-            RoundedRectangle(cornerRadius: FSRadius.legacyPill).fill(FSColor.cardTop).frame(width: size, height: size)
+            RoundedRectangle(cornerRadius: FSRadius.legacyPill).fill(FSColor.ledgerSurfacePanel).frame(width: size, height: size)
         }
     }
 }
@@ -52,9 +52,9 @@ struct SimRowTitle: View {
     var body: some View {
         HStack(spacing: 8) {
             if face.isUnseen {
-                Circle().fill(FSColor.gold).frame(width: 8, height: 8).accessibilityHidden(true)
+                Circle().fill(FSColor.ledgerMetalGilt).frame(width: 8, height: 8).accessibilityHidden(true)
             }
-            Text(face.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+            Text(face.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 .lineLimit(SimsLayout.titleLines)
         }
     }
@@ -75,17 +75,17 @@ struct SimStateText: View {
         switch face.state {
         case .queued:
             HStack(spacing: 6) {
-                Circle().fill(FSColor.gold).frame(width: 8, height: 8).accessibilityHidden(true)
-                Text(Copy.simsQueued).foregroundStyle(FSColor.strong)
+                Circle().fill(FSColor.ledgerMetalGilt).frame(width: 8, height: 8).accessibilityHidden(true)
+                Text(Copy.simsQueued).foregroundStyle(FSColor.ledgerInk1)
             }
             .font(ScaledType.meta)
         case .running, .runningOverdue, .runningNoEstimate:
-            let running = Text(Copy.simsRunning).foregroundStyle(FSColor.gold)
-            let suffix = Text(SimsCopy.stateSuffix(face.row, state: face.state, now: now)).foregroundStyle(FSColor.muted)
+            let running = Text(Copy.simsRunning).foregroundStyle(FSColor.ledgerMetalGilt)
+            let suffix = Text(SimsCopy.stateSuffix(face.row, state: face.state, now: now)).foregroundStyle(FSColor.ledgerInk2)
             Text("\(running)\(suffix)").font(ScaledType.meta)
         case .done, .doneUnseen:
             Text(face.headline).font(SimsLayout.isFigure(face.headline) ? ScaledType.tabular : ScaledType.bodyStrong)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
         case .failed:
             Text(SimsCopy.failedLine(face.row)).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
         }
@@ -110,7 +110,7 @@ struct SimStateLine: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let age = Text(SimAge.line(face, now: now)).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+        let age = Text(SimAge.line(face, now: now)).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
             .fixedSize(horizontal: false, vertical: true)
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 2) { SimStateText(face: face, now: now); age }
@@ -133,12 +133,12 @@ struct SimProgressBar: View {
                 GeometryReader { proxy in
                     ZStack(alignment: .leading) {
                         Capsule().fill(FSColor.lineSoft)
-                        Capsule().fill(FSColor.gold).frame(width: proxy.size.width * fraction)
+                        Capsule().fill(FSColor.ledgerMetalGilt).frame(width: proxy.size.width * fraction)
                     }
                 }
                 .frame(height: 8)
                 Text(Copy.simsCombos(done: progress.combosDone, total: progress.combosTotal))
-                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.top, 8)

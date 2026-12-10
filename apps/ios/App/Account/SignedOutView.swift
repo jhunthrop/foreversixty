@@ -45,10 +45,10 @@ struct SignedOutView: View {
             Seal(size: 64)
             Text(Copy.appName)
                 .font(ScaledType.wordmark)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
             Text(heading)
                 .font(ScaledType.title)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .accessibilityAddTraits(.isHeader)
         }
         .padding(.horizontal, FSSpace.space4)
@@ -63,14 +63,14 @@ struct SignedOutView: View {
         VStack(alignment: .leading, spacing: FSSpace.space4) {
             Text(line)
                 .font(ScaledType.body)
-                .foregroundStyle(FSColor.text)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             signInButton
             Button(Copy.signinPickClass, action: onPickClass)
                 .buttonStyle(BrandButtonStyle(.quiet))
             Text(Copy.signinPickClassNote)
                 .font(ScaledType.meta)
-                .foregroundStyle(FSColor.muted)
+                .foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(FSSpace.space4)
@@ -81,7 +81,7 @@ struct SignedOutView: View {
     private var signInButton: some View {
         Button(action: onSignIn) {
             if isSigningIn {
-                ProgressView().tint(FSColor.bg).frame(width: 20, height: 20)
+                ProgressView().tint(FSColor.ledgerSurfaceCanvas).frame(width: 20, height: 20)
             } else {
                 Text(Copy.signinButton)
             }
@@ -115,15 +115,15 @@ struct ImportView: View {
                 Seal(size: 64)
                 Text(Copy.signinImportTitle)
                     .font(ScaledType.h2)
-                    .foregroundStyle(FSColor.strong)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .multilineTextAlignment(.center)
                 Text(Copy.signinImportBody)
                     .font(ScaledType.body)
-                    .foregroundStyle(FSColor.text)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .multilineTextAlignment(.center)
                 ProgressView()
                     .progressViewStyle(.linear)
-                    .tint(FSColor.gold)
+                    .tint(FSColor.ledgerMetalGilt)
                     .frame(width: 160)
                     .accessibilityHidden(true)
             }
@@ -143,7 +143,7 @@ struct NoCharactersView: View {
             VStack(alignment: .leading, spacing: FSSpace.space4) {
                 Text(Copy.signinNoCharsBody)
                     .font(ScaledType.body)
-                    .foregroundStyle(FSColor.text)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                 Button(Copy.sharedCtaGetAddonAndCompanion, action: onGetAddon)
                     .buttonStyle(BrandButtonStyle(.secondary))

@@ -27,7 +27,7 @@ struct TalentRankSheet: View {
         TalentRankContent(model: model, build: build) { contentHeight = $0 }
             .presentationDetents(detents)
             .presentationDragIndicator(.visible)
-            .presentationBackground(FSColor.raised)
+            .presentationBackground(FSColor.ledgerSurfacePanel)
     }
 }
 
@@ -45,12 +45,12 @@ struct TalentRankContent: View {
                 if let guideLine = model.guideLine {
                     Text(guideLine)
                         .font(ScaledType.bodyStrong)
-                        .foregroundStyle(FSColor.strong)
+                        .foregroundStyle(FSColor.ledgerInk1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                         .overlay(
                             RoundedRectangle(cornerRadius: FSRadius.legacyControl)
-                                .stroke(model.isOver ? FSColor.wipe : FSColor.gold, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                                .stroke(model.isOver ? FSColor.wipe : FSColor.ledgerMetalGilt, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
                         )
                 }
             }
@@ -59,7 +59,7 @@ struct TalentRankContent: View {
             .padding(.bottom, 16)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { onHeight($0) }
         }
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
     }
 
     private var header: some View {
@@ -68,10 +68,10 @@ struct TalentRankContent: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(model.talent.name)
                     .font(ScaledType.name)
-                    .foregroundStyle(FSColor.strong)
+                    .foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
-                Text(model.rankLine).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                Text(model.rankLine).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
     }
@@ -79,13 +79,13 @@ struct TalentRankContent: View {
     private var panel: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let current = model.current {
-                Text(current).font(ScaledType.body).foregroundStyle(FSColor.text)
+                Text(current).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let next = model.next {
                 VStack(alignment: .leading, spacing: 4) {
                     Label12(Copy.talentsNextRank)
-                    Text(next).font(ScaledType.body).foregroundStyle(FSColor.muted)
+                    Text(next).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

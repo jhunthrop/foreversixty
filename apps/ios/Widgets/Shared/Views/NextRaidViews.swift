@@ -17,22 +17,22 @@ struct RaidEmptyState: View {
             switch figures.state {
             case .signedOut:
                 WidgetHeader(title: Copy.appName)
-                Text(Copy.widgetSignedOut).font(ScaledType.lead).foregroundStyle(FSColor.strong)
+                Text(Copy.widgetSignedOut).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                 Spacer(minLength: 0)
-                Text(Copy.widgetOpenApp).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                Text(Copy.widgetOpenApp).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
             case .noCharacter:
                 WidgetHeader(title: Copy.widgetNextRaid)
-                Text(Copy.widgetNoCharacter).font(ScaledType.lead).foregroundStyle(FSColor.strong)
+                Text(Copy.widgetNoCharacter).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                 Spacer(minLength: 0)
-                Text(Copy.widgetOpenApp).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                Text(Copy.widgetOpenApp).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
             case .noGuild:
                 WidgetHeader(title: Copy.tabRaids)
-                Text(Copy.widgetNoGuild).font(ScaledType.lead).foregroundStyle(FSColor.strong)
-                Text(Copy.widgetNoGuildSub).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.widgetNoGuild).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
+                Text(Copy.widgetNoGuildSub).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             case .noRaid, .raid:
                 WidgetHeader(title: Copy.widgetNextRaid)
-                Text(Copy.widgetNoRaid).font(ScaledType.lead).foregroundStyle(FSColor.strong)
-                if let lastRaid { Text(lastRaid).font(ScaledType.meta).foregroundStyle(FSColor.muted) }
+                Text(Copy.widgetNoRaid).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
+                if let lastRaid { Text(lastRaid).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2) }
             }
             if let stale = figures.stale { Spacer(minLength: 0); StaleLine(text: stale) }
         }
@@ -46,7 +46,7 @@ struct StaleLine: View {
     let text: String
 
     var body: some View {
-        Text(text).font(ScaledType.meta).foregroundStyle(FSColor.muted).lineLimit(1)
+        Text(text).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).lineLimit(1)
     }
 }
 
@@ -60,14 +60,14 @@ struct RaidHeadline: View {
                 .padding(.bottom, 4)
             Text((figures.zone ?? ""))
                 .font(ScaledType.sec)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
             if let time = figures.time {
-                Text(time).font(ScaledType.meta).foregroundStyle(FSColor.muted).lineLimit(1)
+                Text(time).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).lineLimit(1)
             }
             if let countdown = figures.countdown {
-                Text(countdown).font(ScaledType.tabular).foregroundStyle(FSColor.gold).lineLimit(1).minimumScaleFactor(0.7)
+                Text(countdown).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerMetalGilt).lineLimit(1).minimumScaleFactor(0.7)
             }
         }
     }
@@ -86,7 +86,7 @@ struct RaidFoot: View {
                 WidgetTag(text: tag, kind: kind)
             }
             if figures.tagKind == .locked || figures.tagKind == .cancelled, let you = figures.you {
-                Text(you).font(ScaledType.meta).foregroundStyle(FSColor.text).lineLimit(1).minimumScaleFactor(0.8)
+                Text(you).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1).lineLimit(1).minimumScaleFactor(0.8)
             }
             if let stale = figures.stale { StaleLine(text: stale) }
         }
@@ -137,8 +137,8 @@ struct NextRaidMediumView: View {
                         .accessibilityLabel(figures.accessibility)
                     if let signed = figures.signedUp {
                         VStack(alignment: .trailing, spacing: 0) {
-                            Text(signed).font(ScaledType.tabularDay).foregroundStyle(FSColor.strong).lineLimit(1)
-                            Text(Copy.widgetSignedUpLabel).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                            Text(signed).font(ScaledType.tabularDay).foregroundStyle(FSColor.ledgerInk1).lineLimit(1)
+                            Text(Copy.widgetSignedUpLabel).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                         }
                         .accessibilityElement(children: .combine)
                     }
@@ -190,7 +190,7 @@ struct AnswerButtonLabel: View {
     var body: some View {
         Text(title)
             .font(ScaledType.button)
-            .foregroundStyle(failed ? FSColor.wipe : (checked ? FSColor.strong : FSColor.nav))
+            .foregroundStyle(failed ? FSColor.wipe : (checked ? FSColor.ledgerInk1 : FSColor.ledgerInk1))
             // `Not saved` wraps to two lines rather than cut (spec §9: an answer never collapses).
             .lineLimit(failed ? 2 : 1)
             .multilineTextAlignment(.center)

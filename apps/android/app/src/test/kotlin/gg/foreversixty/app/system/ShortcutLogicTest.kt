@@ -124,7 +124,7 @@ class ShortcutLogicTest {
 
     @Test fun `the toasts use the app's sentences`() {
         val res = resources()
-        assertEquals("You are In for Onyxia's Lair.", SignupShortcutCopy.answer(SignupShortcutResult.Signed("Onyxia's Lair"), res).toast)
+        assertEquals("You are Going to Onyxia's Lair.", SignupShortcutCopy.answer(SignupShortcutResult.Signed("Onyxia's Lair"), res).toast)
         assertEquals("Sign-ups are locked. An officer can still change yours.", SignupShortcutCopy.answer(SignupShortcutResult.Locked, res).toast)
         assertEquals("That did not save. Try again.", SignupShortcutCopy.answer(SignupShortcutResult.Failed, res).toast)
         assertEquals("No raid planned.", SignupShortcutCopy.answer(SignupShortcutResult.NoRaid, res).toast)

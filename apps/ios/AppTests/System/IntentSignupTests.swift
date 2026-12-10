@@ -21,8 +21,8 @@ struct IntentSignupTests {
         let calls = try calls()
         let asker = ScriptedAsker()
         let reply = try await signup(calls).run(state: "in", character: nil, askFirst: true, asker: asker)
-        #expect(asker.questions == ["Sign Lightningbolltz up as In for Onyxia's Lair, Thursday 8 pm?"])
-        #expect(reply == IntentReply(sentence: "You are In for Onyxia's Lair, Thursday at 8 pm, as DPS on Lightningbolltz. 25 of 40 signed up.", saved: true))
+        #expect(asker.questions == ["Sign Lightningbolltz up as Going for Onyxia's Lair, Thursday 8 pm?"])
+        #expect(reply == IntentReply(sentence: "Onyxia's Lair, Thursday at 8 pm: Going, as DPS on Lightningbolltz. 25 of 40 signed up.", saved: true))
         #expect(calls.signups.map(\.request.state) == ["in"])
     }
 
@@ -116,8 +116,8 @@ struct IntentQueriesTests {
     @Test("next raid and who is coming")
     func raidAnswers() async throws {
         let calls = FakeIntentCalls()
-        #expect(await queries(calls).nextRaid(character: nil) == "Onyxia's Lair, Thursday at 8 pm. You are In. 25 of 40 signed up.")
-        #expect(await queries(calls).whoIsComing(character: nil) == "25 of 40 signed up: 3 tanks, 6 healers, 15 DPS, 1 late.")
+        #expect(await queries(calls).nextRaid(character: nil) == "Onyxia's Lair, Thursday at 8 pm. Your answer: Going. 25 of 40 signed up.")
+        #expect(await queries(calls).whoIsComing(character: nil) == "25 of 40 signed up: 3 tanks, 6 healers, 14 DPS, 1 late.")
     }
 
     @Test("next upgrade: the snippet, or a sentence")

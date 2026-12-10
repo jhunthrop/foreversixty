@@ -51,7 +51,7 @@ fun RaidNightPageScreen(content: RaidNightPageContent, build: String?, actions: 
         FlowCountdown(content.eyebrow, content.clock, content.clockLabel, live = content.live) {
             Column(verticalArrangement = Arrangement.spacedBy(TAG_GAP)) {
                 FlowNote(content.aside)
-                Tag(content.tag, if (content.answered) FsColor.kill else FsColor.muted)
+                Tag(content.tag, if (content.answered) FsColor.kill else FsColor.ledgerInk2)
             }
         }
         FlowSection(stringResource(R.string.raid_yourSignup)) {

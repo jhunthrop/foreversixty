@@ -139,10 +139,10 @@ struct TalentTreeView: View {
         Canvas { context, _ in
             for line in connectors {
                 let (path, tip, direction) = TalentGeometry.path(line, width: width, tierPitch: tierPitch)
-                let color = line.met ? FSColor.gold : FSColor.line
+                let color = line.met ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset
                 let head = TalentGeometry.arrowhead(tip: tip, direction: direction)
-                context.stroke(path, with: .color(FSColor.bg), style: StrokeStyle(lineWidth: TalentGeometry.haloWidth, lineCap: .round))
-                context.stroke(head, with: .color(FSColor.bg), style: StrokeStyle(lineWidth: TalentGeometry.haloWidth - 2, lineJoin: .round))
+                context.stroke(path, with: .color(FSColor.ledgerSurfaceCanvas), style: StrokeStyle(lineWidth: TalentGeometry.haloWidth, lineCap: .round))
+                context.stroke(head, with: .color(FSColor.ledgerSurfaceCanvas), style: StrokeStyle(lineWidth: TalentGeometry.haloWidth - 2, lineJoin: .round))
                 context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: TalentGeometry.lineWidth, lineCap: .round))
                 context.fill(head, with: .color(color))
             }
@@ -184,7 +184,7 @@ struct TalentCellView: View {
             .overlay {
                 if isSelected {
                     RoundedRectangle(cornerRadius: FSRadius.legacyControl + 9)
-                        .stroke(FSColor.gold, lineWidth: 2)
+                        .stroke(FSColor.ledgerMetalGilt, lineWidth: 2)
                         .padding(-9)
                 }
             }
@@ -204,7 +204,7 @@ struct TalentCellView: View {
             .accessibilityAction(named: Copy.planRemovePoint, remove)
     }
 
-    private var deltaColor: Color { (cell.delta ?? 0) > 0 ? FSColor.wipe : FSColor.gold }
+    private var deltaColor: Color { (cell.delta ?? 0) > 0 ? FSColor.wipe : FSColor.ledgerMetalGilt }
 
     @ViewBuilder
     private var ring: some View {
@@ -240,7 +240,7 @@ struct TalentBadge: View {
             .foregroundStyle(textColor)
             .padding(.horizontal, 5)
             .padding(.vertical, 1)
-            .background(FSColor.bg, in: .rect(cornerRadius: 6))
+            .background(FSColor.ledgerSurfaceCanvas, in: .rect(cornerRadius: 6))
             .overlay(RoundedRectangle(cornerRadius: 6).stroke(color, lineWidth: 1))
             .fixedSize()
             .accessibilityHidden(true)
@@ -263,7 +263,7 @@ struct TalentIconTile: View {
             .clipShape(.rect(cornerRadius: FSRadius.legacyPill))
             .opacity(state == .locked ? 0.4 : 1)
             .frame(width: size, height: size)
-            .background(FSColor.cardTop, in: .rect(cornerRadius: FSRadius.legacyControl))
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyControl))
             .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(TalentColors.border(state), lineWidth: TalentGeometry.border))
             .accessibilityHidden(true)
     }
@@ -274,8 +274,8 @@ enum TalentColors {
     static func border(_ state: TalentCellState) -> Color {
         switch state {
         case .maxed, .filled: FSColor.kill
-        case .open, .locked: FSColor.line
-        case .available: FSColor.gold
+        case .open, .locked: FSColor.ledgerLineInset
+        case .available: FSColor.ledgerMetalGilt
         }
     }
 
@@ -284,9 +284,9 @@ enum TalentColors {
     static func badgeText(_ state: TalentCellState) -> Color {
         switch state {
         case .maxed: FSColor.kill
-        case .filled: FSColor.text
-        case .available: FSColor.gold
-        case .open, .locked: FSColor.muted
+        case .filled: FSColor.ledgerInk1
+        case .available: FSColor.ledgerMetalGilt
+        case .open, .locked: FSColor.ledgerInk2
         }
     }
 }

@@ -49,7 +49,7 @@ struct FiltersView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(Copy.rankFilters).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+            Text(Copy.rankFilters).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
                 .accessibilityAddTraits(.isHeader)
             section(Copy.rankFilterEncounter) { encounterRow }
             section(Copy.rankFilterMeasure) {
@@ -78,7 +78,7 @@ struct FiltersView: View {
                 }
             }
             Toggle(isOn: Binding(get: { filters.todayOnly }, set: { on in change { $0.todayOnly = on } })) {
-                Text(Copy.rankFilterToday).font(ScaledType.body).foregroundStyle(FSColor.text)
+                Text(Copy.rankFilterToday).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
             }
             .toggleStyle(BrandSwitchStyle())
             .frame(minHeight: 44)
@@ -96,16 +96,16 @@ struct FiltersView: View {
     private var encounterRow: some View {
         Button(action: openEncounters) {
             HStack {
-                Text(setup.encounterName(filters.encounter)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(setup.encounterName(filters.encounter)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()
-                Image(systemName: "chevron.right").font(ScaledType.meta.weight(.semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: "chevron.right").font(ScaledType.meta.weight(.semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 52)
             .background(GameColors.controlFill, in: .rect(cornerRadius: FSRadius.legacyControl))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -119,10 +119,10 @@ struct FiltersView: View {
                 Button { choose(option.id) } label: {
                     Text(option.label)
                         .font(isOn ? ScaledType.bodyStrong : ScaledType.meta)
-                        .foregroundStyle(isOn ? FSColor.gold : FSColor.nav)
+                        .foregroundStyle(isOn ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
                         .padding(.horizontal, 12)
                         .frame(minHeight: 44)
-                        .chipSurface(fill: isOn ? FSColor.gold.opacity(0.12) : .clear, line: isOn ? FSColor.gold : FSColor.line)
+                        .chipSurface(fill: isOn ? FSColor.ledgerMetalGilt.opacity(0.12) : .clear, line: isOn ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isOn ? .isSelected : [])
@@ -150,7 +150,7 @@ struct BrandSwitchStyle: ToggleStyle {
                 configuration.label
                 Spacer(minLength: 12)
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
-                    Capsule().fill(configuration.isOn ? FSColor.gold : FSColor.line)
+                    Capsule().fill(configuration.isOn ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset)
                     Circle().fill(Color.white)
                         .padding(Self.thumbInset)
                         .shadow(color: .black.opacity(0.3), radius: 2, y: 1)
@@ -179,14 +179,14 @@ struct EncounterList: View {
                 Button { choose(encounter.slug) } label: {
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(encounter.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                            Text(encounter.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                                 .fixedSize(horizontal: false, vertical: true)
-                            Text(RankingsCopy.encounterMeta(encounter)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                            Text(RankingsCopy.encounterMeta(encounter)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         if encounter.slug == selected {
-                            Image(systemName: "checkmark").foregroundStyle(FSColor.gold).accessibilityHidden(true)
+                            Image(systemName: "checkmark").foregroundStyle(FSColor.ledgerMetalGilt).accessibilityHidden(true)
                         }
                     }
                     .padding(.horizontal, 16)

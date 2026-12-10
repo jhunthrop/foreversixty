@@ -144,7 +144,7 @@ fun CharacterContent(state: CharacterScreenState, specs: SpecCatalog, now: Insta
         FsTopBar(name.takeIf { loaded == null }, stringResource(R.string.rank_title), actions.back, bottomLine = loaded == null) {
             if (loaded != null) {
                 state.watch?.let { WatchStar(it, name, enabled = offline == null || loaded.stale, actions.toggleWatch) }
-                IconButton(onClick = actions.share) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.char_share), tint = FsColor.strong) }
+                IconButton(onClick = actions.share) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.char_share), tint = FsColor.ledgerInk1) }
             }
         }
         loaded?.let { phase ->
@@ -172,7 +172,7 @@ private fun WatchStar(watch: WatchState, name: String, enabled: Boolean, toggle:
         Icon(
             if (watch.watching) Icons.Filled.Star else StarOutline,
             contentDescription = label,
-            tint = if (watch.watching) FsColor.gold else FsColor.muted,
+            tint = if (watch.watching) FsColor.ledgerMetalGilt else FsColor.ledgerInk2,
         )
     }
 }
@@ -193,8 +193,8 @@ private fun Profile(profile: CharacterProfile, state: CharacterScreenState, spec
             profile.buildsSeen.forEachIndexed { i, b ->
                 Divided(i) {
                     Column(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp)) {
-                        Text(b.talentSplit, style = ScaledType.tabular, color = FsColor.strong)
-                        Text(copy.buildMeta(b.spec, b.firstSeen), style = ScaledType.meta, color = FsColor.muted)
+                        Text(b.talentSplit, style = ScaledType.tabular, color = FsColor.ledgerInk1)
+                        Text(copy.buildMeta(b.spec, b.firstSeen), style = ScaledType.meta, color = FsColor.ledgerInk2)
                     }
                 }
             }
@@ -206,7 +206,7 @@ private fun Profile(profile: CharacterProfile, state: CharacterScreenState, spec
                         Modifier.fillMaxWidth().clickable(role = Role.Button) { open(link) }.heightIn(min = 52.dp).padding(horizontal = 16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(stringResource(R.string.char_openPlanner), style = ScaledType.bodyStrong, color = FsColor.gold, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.char_openPlanner), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f))
                         Chevron(20.dp)
                     }
                 }
@@ -218,8 +218,8 @@ private fun Profile(profile: CharacterProfile, state: CharacterScreenState, spec
             Modifier.fillMaxWidth().quietCard().clickable(role = Role.Button, onClick = actions.openHistory).heightIn(min = 56.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.char_parseHistory), style = ScaledType.bodyStrong, color = FsColor.strong, modifier = Modifier.weight(1f))
-            Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(18.dp))
+            Text(stringResource(R.string.char_parseHistory), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+            Icon(painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -236,12 +236,12 @@ private fun Head(profile: CharacterProfile, state: CharacterScreenState, specNam
                 val tags = CharacterCard.isYours(profile, state.viewer) || profile.supporter
                 if (tags) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (CharacterCard.isYours(profile, state.viewer)) Tag(stringResource(R.string.char_you), FsColor.gold)
+                        if (CharacterCard.isYours(profile, state.viewer)) Tag(stringResource(R.string.char_you), FsColor.ledgerMetalGilt)
                         if (profile.supporter) Tag(stringResource(R.string.shared_premium_supporterChip), FsColor.rarityEpicText)
                     }
                 }
-                Text(copy.descriptor(profile, specName), style = ScaledType.body, color = FsColor.nav)
-                Text(copy.where(profile), style = ScaledType.body, color = FsColor.nav)
+                Text(copy.descriptor(profile, specName), style = ScaledType.body, color = FsColor.ledgerInk1)
+                Text(copy.where(profile), style = ScaledType.body, color = FsColor.ledgerInk1)
             }
         }
         if (state.watch?.failed == true) {
@@ -261,8 +261,8 @@ private fun ScoreCard(profile: CharacterProfile, copy: CharacterCopy, actions: C
     if (score == null) {
         Column(Modifier.fillMaxWidth().quietCard().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             val title = if (CharacterCard.hasFights(profile)) R.string.char_noScoreYet else R.string.char_noLogs
-            Text(stringResource(title), style = ScaledType.lead, color = FsColor.strong)
-            Text(stringResource(R.string.char_noScore, profile.character.name), style = ScaledType.meta, color = FsColor.muted)
+            Text(stringResource(title), style = ScaledType.lead, color = FsColor.ledgerInk1)
+            Text(stringResource(R.string.char_noScore, profile.character.name), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
         return
     }
@@ -276,10 +276,10 @@ private fun ScoreCard(profile: CharacterProfile, copy: CharacterCopy, actions: C
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Label12(stringResource(R.string.char_score))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(copy.score(score), style = ScaledType.tabular.copy(fontSize = CharacterLayout.scoreSize, fontWeight = FontWeight.Bold, letterSpacing = SCORE_TRACKING), color = FsColor.strong)
+                    Text(copy.score(score), style = ScaledType.tabular.copy(fontSize = CharacterLayout.scoreSize, fontWeight = FontWeight.Bold, letterSpacing = SCORE_TRACKING), color = FsColor.ledgerInk1)
                     Tag(copy.tier(profile.tier), ItemQuality(CharacterCard.tierQuality(profile.tier)).text)
                 }
-                copy.asOf(profile.asOf)?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+                copy.asOf(profile.asOf)?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
             }
             if (!isLargeText()) Sparkline(CharacterCard.sparkline(profile.scoreHistory), ItemQuality(CharacterCard.tierQuality(profile.tier)).text)
         }
@@ -287,7 +287,7 @@ private fun ScoreCard(profile: CharacterProfile, copy: CharacterCopy, actions: C
             CharacterCard.bars(profile.components, profile.componentCaps).forEach { ComponentBar(it) }
         }
         Text(
-            stringResource(R.string.char_how), style = ScaledType.bodyStrong, color = FsColor.gold,
+            stringResource(R.string.char_how), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt,
             modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = actions.openHow).wrapContentHeight(Alignment.CenterVertically),
         )
     }
@@ -298,19 +298,19 @@ private fun ComponentBar(bar: ScoreBar) {
     val name = stringResource(bar.component.label)
     val track = @Composable { modifier: Modifier ->
         Box(modifier.height(CharacterLayout.bar).background(FsColor.lineSoft, CircleShape)) {
-            Box(Modifier.fillMaxWidth(bar.fraction).height(CharacterLayout.bar).background(FsColor.goldHover, CircleShape))
+            Box(Modifier.fillMaxWidth(bar.fraction).height(CharacterLayout.bar).background(FsColor.ledgerMetalGiltHi, CircleShape))
         }
     }
     if (isLargeText()) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row { Text(name, style = ScaledType.body, color = FsColor.muted, modifier = Modifier.weight(1f)); Text(bar.value.toString(), style = ScaledType.tabular, color = FsColor.strong) }
+            Row { Text(name, style = ScaledType.body, color = FsColor.ledgerInk2, modifier = Modifier.weight(1f)); Text(bar.value.toString(), style = ScaledType.tabular, color = FsColor.ledgerInk1) }
             track(Modifier.fillMaxWidth())
         }
     } else {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(name, style = ScaledType.body, color = FsColor.muted, modifier = Modifier.width(CharacterLayout.barLabel))
+            Text(name, style = ScaledType.body, color = FsColor.ledgerInk2, modifier = Modifier.width(CharacterLayout.barLabel))
             track(Modifier.weight(1f))
-            Text(bar.value.toString(), style = ScaledType.tabular, color = FsColor.strong, modifier = Modifier.width(36.dp), textAlign = TextAlign.End)
+            Text(bar.value.toString(), style = ScaledType.tabular, color = FsColor.ledgerInk1, modifier = Modifier.width(36.dp), textAlign = TextAlign.End)
         }
     }
 }
@@ -334,8 +334,8 @@ private fun Sparkline(points: List<Float>, color: Color) {
 private fun BestRow(profile: CharacterProfile, fight: CharacterFight, now: Instant, copy: CharacterCopy) {
     Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(fight.encounter, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(copy.bestMeta(profile, fight, now), style = ScaledType.meta, color = FsColor.muted)
+            Text(fight.encounter, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(copy.bestMeta(profile, fight, now), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FigureWithUnit(copy.value(fight), copy.unit(fight.metric))
@@ -343,7 +343,7 @@ private fun BestRow(profile: CharacterProfile, fight: CharacterFight, now: Insta
                 val n = p.roundToInt()
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(gg.foreversixty.app.raids.ui.ordinal(n), style = ScaledType.tabular.copy(fontWeight = FontWeight.Bold), color = parseColor(ParseTier.of(n)))
-                    Text(stringResource(R.string.char_percentile), style = ScaledType.meta, color = FsColor.muted)
+                    Text(stringResource(R.string.char_percentile), style = ScaledType.meta, color = FsColor.ledgerInk2)
                 }
             }
         }
@@ -360,8 +360,8 @@ private fun RecentRow(fight: CharacterFight, now: Instant, copy: CharacterCopy, 
     ) {
         OutcomeDot(if (fight.kill == false) FsColor.wipe else FsColor.kill)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(fight.encounter, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(copy.fightMeta(fight, now), style = ScaledType.meta, color = FsColor.muted)
+            Text(fight.encounter, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(copy.fightMeta(fight, now), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
         FigureWithUnit(copy.value(fight), copy.unit(fight.metric))
         if (reportsOn) Chevron(20.dp)
@@ -371,8 +371,8 @@ private fun RecentRow(fight: CharacterFight, now: Instant, copy: CharacterCopy, 
 @Composable
 private fun FigureWithUnit(value: String, unit: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(value, style = ScaledType.tabular.copy(fontSize = 17.sp), color = FsColor.strong)
-        Text(unit, style = ScaledType.tabularMeta, color = FsColor.muted)
+        Text(value, style = ScaledType.tabular.copy(fontSize = 17.sp), color = FsColor.ledgerInk1)
+        Text(unit, style = ScaledType.tabularMeta, color = FsColor.ledgerInk2)
     }
 }
 
@@ -383,7 +383,7 @@ private fun GearSection(profile: CharacterProfile, state: CharacterScreenState, 
         SectionTitle(stringResource(R.string.char_gear))
         if (profile.gear.isEmpty()) {
             Text(
-                stringResource(R.string.char_noGear, profile.character.name), style = ScaledType.body, color = FsColor.text,
+                stringResource(R.string.char_noGear, profile.character.name), style = ScaledType.body, color = FsColor.ledgerInk1,
                 modifier = Modifier.fillMaxWidth().quietCard().padding(16.dp),
             )
             return@Column
@@ -394,8 +394,8 @@ private fun GearSection(profile: CharacterProfile, state: CharacterScreenState, 
         }
         profile.gearGapTotal?.let { gap ->
             Row(Modifier.fillMaxWidth().quietCard().heightIn(min = 56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.char_gap), style = ScaledType.bodyStrong, color = FsColor.strong, modifier = Modifier.weight(1f))
-                Text(stringResource(R.string.char_gapPoints, ItemNumbers.tenths(gap)), style = ScaledType.tabular, color = FsColor.strong)
+                Text(stringResource(R.string.char_gap), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.char_gapPoints, ItemNumbers.tenths(gap)), style = ScaledType.tabular, color = FsColor.ledgerInk1)
             }
         }
     }
@@ -405,8 +405,8 @@ private fun GearSection(profile: CharacterProfile, state: CharacterScreenState, 
 @Composable
 private fun NotFound(name: String, actions: CharacterActions) {
     Column(Modifier.fillMaxWidth().quietCard().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.char_notFound, name), style = ScaledType.lead, color = FsColor.strong)
-        Text(stringResource(R.string.char_notFoundHelp), style = ScaledType.meta, color = FsColor.muted)
+        Text(stringResource(R.string.char_notFound, name), style = ScaledType.lead, color = FsColor.ledgerInk1)
+        Text(stringResource(R.string.char_notFoundHelp), style = ScaledType.meta, color = FsColor.ledgerInk2)
         BrandButton(stringResource(R.string.char_searchAgain), BrandButtonKind.Secondary, actions.searchAgain, height = 48.dp, fill = false)
     }
 }

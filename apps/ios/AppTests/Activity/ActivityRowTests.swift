@@ -14,11 +14,11 @@ struct ActivityRowTests {
         try #require(try rows().first { $0.kind == kind }, "no \(kind) row in activity.list")
     }
 
-    @Test("loot: the winner's name in class colour, the item in its quality; the text is the body")
+    @Test("loot to you: the item in its quality, then to you and the zone; the text is the body")
     func loot() throws {
         let loot = try row("loot.awarded")
         let parts = try #require(ActivityBody.parts(loot))
-        #expect(parts.contains(.init(text: "Gorvash", tone: .className("warrior"))))
+        #expect(parts.contains(.init(text: " to you, Onyxia's Lair", tone: .plain)))
         #expect(parts.contains(.init(text: "Deathbringer", tone: .quality(4))))
         #expect(parts.map(\.text).joined() == loot.body)
         #expect(ActivityBody.figure(loot) == nil)

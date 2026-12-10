@@ -2,9 +2,8 @@ import SwiftUI
 import UIKit
 
 // One bar system for every pushed screen (spec ruling N3, design/specs/2026-11-07-mobile-redesign.md
-// 0A): the navigation bar is clear and carries no title at rest, over the painted band; the screen's
-// head continues that band from under the status bar and the bar to below the head, with the title
-// in the display face. Once the head scrolls under it, the bar takes the band and its title fades in.
+// 0A), in the dark ledger: the leather bar carries no title at rest; the screen's head sits on the
+// canvas under it with the title in the display face. Once the head scrolls under, the title shows.
 
 /// The band head's measures.
 public enum BandReach {
@@ -19,9 +18,7 @@ public extension View {
     /// band's black bottom edge. Secondary lines on it take `mutedGround`. `bleed`: how far the band
     /// reaches past the head's sides, for a head inside a padded column, so it still meets the edges.
     func bandUnderBars(bleed: CGFloat = 0) -> some View {
-        background(alignment: .bottom) { BandArt().padding(.top, -BandReach.underBars).padding(.horizontal, -bleed) }
-            .overlay(alignment: .bottom) { Color.black.frame(height: FSStroke.hairline).padding(.horizontal, -bleed) }
-            .environment(\.subInk, FSColor.mutedGround)
+        environment(\.subInk, FSColor.ledgerInk2)
     }
 
     /// A pushed screen's bar (N3): `title` names the screen for VoiceOver and the next screen's back
@@ -30,6 +27,48 @@ public extension View {
         navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .background { BandBar(hidesTitleAtRest: true).frame(width: 0, height: 0).accessibilityHidden(true) }
+    }
+
+    /// A tab root's bar (dark ledger ios-2, -4, -5): the same short leather bar as a pushed screen,
+    /// the title on the canvas under it (`PageTitle`), shown in the bar once it scrolls under.
+    func tabRootBar(_ title: String) -> some View {
+        pushedBandBar(title)
+    }
+}
+
+/// A tab root's title on the canvas (ios-2, -4, -5): the display face at the title size, its facts
+/// under it, an optional trailing action (Mark all read) on the title's line.
+public struct PageTitle<Facts: View, Trailing: View>: View {
+    private let title: String
+    private let facts: Facts
+    private let trailing: Trailing
+
+    public init(_ title: String, @ViewBuilder facts: () -> Facts, @ViewBuilder trailing: () -> Trailing) {
+        self.title = title
+        self.facts = facts()
+        self.trailing = trailing()
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: BandHead<EmptyView, EmptyView, EmptyView>.factsGap) {
+            HStack(alignment: .firstTextBaseline, spacing: FSSpace.space3) {
+                Text(title)
+                    .type(FSType.title)
+                    .foregroundStyle(FSColor.ledgerInk1)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                trailing
+            }
+            facts
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+public extension PageTitle where Trailing == EmptyView {
+    init(_ title: String, @ViewBuilder facts: () -> Facts) {
+        self.init(title, facts: facts, trailing: { EmptyView() })
     }
 }
 
@@ -51,7 +90,7 @@ public struct BandHead<Lead: View, Facts: View, Trailing: View>: View {
 
     public init(
         title: String,
-        titleColor: Color = FSColor.strong,
+        titleColor: Color = FSColor.ledgerInk1,
         @ViewBuilder lead: () -> Lead,
         @ViewBuilder facts: () -> Facts,
         @ViewBuilder trailing: () -> Trailing
@@ -86,19 +125,19 @@ public struct BandHead<Lead: View, Facts: View, Trailing: View>: View {
 }
 
 public extension BandHead where Trailing == EmptyView {
-    init(title: String, titleColor: Color = FSColor.strong, @ViewBuilder lead: () -> Lead, @ViewBuilder facts: () -> Facts) {
+    init(title: String, titleColor: Color = FSColor.ledgerInk1, @ViewBuilder lead: () -> Lead, @ViewBuilder facts: () -> Facts) {
         self.init(title: title, titleColor: titleColor, lead: lead, facts: facts, trailing: { EmptyView() })
     }
 }
 
 public extension BandHead where Lead == EmptyView, Trailing == EmptyView {
-    init(title: String, titleColor: Color = FSColor.strong, @ViewBuilder facts: () -> Facts) {
+    init(title: String, titleColor: Color = FSColor.ledgerInk1, @ViewBuilder facts: () -> Facts) {
         self.init(title: title, titleColor: titleColor, lead: { EmptyView() }, facts: facts, trailing: { EmptyView() })
     }
 }
 
 public extension BandHead where Lead == EmptyView, Facts == EmptyView, Trailing == EmptyView {
-    init(title: String, titleColor: Color = FSColor.strong) {
+    init(title: String, titleColor: Color = FSColor.ledgerInk1) {
         self.init(title: title, titleColor: titleColor, lead: { EmptyView() }, facts: { EmptyView() }, trailing: { EmptyView() })
     }
 }
@@ -112,6 +151,6 @@ public struct BandFact: View {
     }
 
     public var body: some View {
-        Text(text).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround).fixedSize(horizontal: false, vertical: true)
+        Text(text).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).fixedSize(horizontal: false, vertical: true)
     }
 }

@@ -56,11 +56,12 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
 
     fun blocks(inputs: HomeInputs): List<HomeBlock> {
         val sections = inputs.sections.ifEmpty { DEFAULT }
-        val hasCard = sections.any { it.type == NEXT_RAID && it.style == CARD } && inputs.raidCard != null
-        return sections.mapNotNull { section ->
+        val hasCard = sections.any { it.type == NEXT_RAID && (it.style == CARD || inputs.raidCard?.plate != null) } && inputs.raidCard != null
+        return raidFirst(sections.mapNotNull { section ->
             when (section.type) {
                 UPGRADES -> upgrades(inputs, section.limit ?: LIMIT, bestRun = !hasCard)
-                NEXT_RAID -> inputs.raidCard?.let { if (section.style == CARD) HomeBlock.NextRaidCard(it) else HomeBlock.NextRaidLine(it) }
+                // Under a day to the pull the raid-day plate shows whatever form the section names (iOS, board android-1).
+                NEXT_RAID -> inputs.raidCard?.let { if (section.style == CARD || it.plate != null) HomeBlock.NextRaidCard(it) else HomeBlock.NextRaidLine(it) }
                 RAID_LIVE -> inputs.raidLive?.let { HomeBlock.RaidLive(it) }
                 RAID_SUMMARY -> lastNight(inputs, sections)
                 ACTIVITY -> activity(inputs, section)
@@ -70,7 +71,13 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
                 NOTICE -> section.text?.let { HomeBlock.Notice(it, section.href) }
                 else -> null
             }
-        }
+        })
+    }
+
+    /** The board's order (dark ledger android-1, iOS `raidFirst`): the next raid leads, the rest keep the sections' order. */
+    private fun raidFirst(blocks: List<HomeBlock>): List<HomeBlock> {
+        val (raid, rest) = blocks.partition { it is HomeBlock.NextRaidCard || it is HomeBlock.NextRaidLine || it is HomeBlock.RaidLive }
+        return raid + rest
     }
 
     private fun upgrades(inputs: HomeInputs, limit: Int, bestRun: Boolean): HomeBlock? {
@@ -82,7 +89,10 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
         return HomeBlock.Upgrades(rows, run, home.dataBuild, upgradesMeta(home, unit), syncedStamp(home), syncAge(home)?.isStale() == true)
     }
 
-    /** One upgrade: `Head · Blacksmithing · 4% · replaces Lionheart Helm` (round 2: the drop chance, the worn item). */
+    /**
+     * One upgrade on one line, slot then source (board android-1): `Head · Onyxia's Lair · 4%`. What it replaces
+     * is the item sheet's to say.
+     */
     private fun upgradeLine(upgrade: HomeUpgrade, unit: String): UpgradeLine {
         val pick = upgrade.pick
         val gain = upgrade.gain?.takeIf { upgrade.modelled }
@@ -90,7 +100,6 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
             upgrade.slotLabel,
             pick.sourceLine,
             pick.dropChance?.let(::percent),
-            upgrade.worn?.takeIf { it.known }?.name?.let { res.getString(R.string.home_upgrades_replacesWorn, it) },
         ).joinToString(SEPARATOR)
         return UpgradeLine(
             look = ItemLook(pick.id, pick.name, pick.quality, pick.icon, pick.itemLevel),
@@ -151,12 +160,12 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
         val rows = Activity.items(inputs.activity)
             .filter { (section.group == null || it.row.group == section.group) && it.row.kind !in excluded }
             .take(section.limit ?: LIMIT)
-            .map { HomeActivityRow(it.row, it.row.body, age(it.at)) }
+            .map { HomeActivityRow(it.row, it.row.body, age(it.at, it.row.kind)) }
         return HomeBlock.Activity(rows, inputs.unread)
     }
 
     /** The when on its own meta line, Activity's buckets (row 3): `3 h ago`, `6:02 pm`, `Sat`, `3 Nov`. */
-    fun age(at: Instant): String = ActivityTime.label(res, at, now, zone)
+    fun age(at: Instant, kind: String? = null): String = ActivityTime.label(res, at, now, zone, kind)
 
     private fun toBand(level: Int): String {
         val next = (level / BisRange.BAND_STEP + 1) * BisRange.BAND_STEP

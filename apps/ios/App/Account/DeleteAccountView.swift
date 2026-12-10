@@ -43,11 +43,11 @@ struct DeleteAccountView: View {
 
     private var form: some View {
         VStack(alignment: .leading, spacing: FSSpace.space4) {
-            Text(Copy.sharedAccountDeleteIntro).font(ScaledType.body).foregroundStyle(FSColor.strong)
+            Text(Copy.sharedAccountDeleteIntro).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
             group(Copy.sharedAccountDeleteDeletedTitle, Self.deletedItems, glyph: "minus")
-            group(Copy.sharedAccountDeleteKeptTitle, Self.keptItems, glyph: "checkmark", tint: FSColor.muted)
+            group(Copy.sharedAccountDeleteKeptTitle, Self.keptItems, glyph: "checkmark", tint: FSColor.ledgerInk2)
             confirmation
-            Text(Copy.sharedAccountDeleteEmail).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+            Text(Copy.sharedAccountDeleteEmail).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
         .padding(FSSpace.space4)
     }
@@ -81,10 +81,10 @@ struct DeleteAccountView: View {
 
     private var confirmField: some View {
         VStack(alignment: .leading, spacing: FSSpace.space2) {
-            Label12(confirmLabel, color: FSColor.text)
+            Label12(confirmLabel, color: FSColor.ledgerInk1)
             TextField("", text: $typed)
                 .font(ScaledType.body)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
@@ -93,7 +93,7 @@ struct DeleteAccountView: View {
                 .frame(minHeight: 48)
                 .background(Color.black.opacity(0.35), in: .rect(cornerRadius: FSRadius.legacyControl))
                 .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(
-                    outcome == .confirmMismatch ? FSColor.wipe : FSColor.lineCard
+                    outcome == .confirmMismatch ? FSColor.wipe : FSColor.lineSoft
                 ))
                 .accessibilityLabel(confirmLabel)
             if outcome == .confirmMismatch {
@@ -109,7 +109,7 @@ struct DeleteAccountView: View {
                 ForEach(lines, id: \.self) { line in
                     HStack(alignment: .firstTextBaseline, spacing: FSSpace.space3) {
                         Image(systemName: glyph).foregroundStyle(tint).accessibilityHidden(true)
-                        Text(line).font(ScaledType.body).foregroundStyle(FSColor.strong)
+                        Text(line).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

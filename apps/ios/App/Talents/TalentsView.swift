@@ -86,7 +86,7 @@ struct TalentsView: View {
                     open: openTalent
                 )
                 .padding(.top, 16)
-                Text(presenter.legend(shown)).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                Text(presenter.legend(shown)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(EdgeInsets(top: 8, leading: 16, bottom: 0, trailing: 16))
             } header: {
@@ -105,7 +105,7 @@ struct TalentsView: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(compareFooter ?? Copy.talentsFooter).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+            Text(compareFooter ?? Copy.talentsFooter).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
             if compareFooter != nil {
                 EmptyView()
@@ -131,7 +131,7 @@ extension TalentsView {
                 Image(systemName: systemImage).font(.system(size: 14)).accessibilityHidden(true)
             }
             .font(ScaledType.bodyStrong)
-            .foregroundStyle(FSColor.gold)
+            .foregroundStyle(FSColor.ledgerMetalGilt)
             .frame(minHeight: 48, alignment: .leading)
         }
         .buttonStyle(.plain)
@@ -168,7 +168,7 @@ struct TalentStatusBlock: View {
                 SecondaryButton(title: Copy.commonTryAgain, systemImage: "arrow.clockwise", action: retry).padding(.top, 4)
             }
             ForEach(notes, id: \.self) { note in
-                Text(note).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                Text(note).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -185,15 +185,15 @@ struct TalentStatusBlock: View {
     private var sentence: some View {
         Text(status.sentence)
             .font(ScaledType.body)
-            .foregroundStyle(status.isError ? FSColor.wipe : FSColor.strong)
+            .foregroundStyle(status.isError ? FSColor.wipe : FSColor.ledgerInk1)
             .fixedSize(horizontal: false, vertical: true)
     }
 
     private var color: Color {
         switch status.tagKind {
         case .matches: FSColor.kill
-        case .differs: FSColor.gold
-        case .muted: FSColor.muted
+        case .differs: FSColor.ledgerMetalGilt
+        case .muted: FSColor.ledgerInk2
         }
     }
 }
@@ -233,9 +233,9 @@ struct TalentCompareBar: View {
             segment(.guide, words?.side ?? Copy.talentsGuide)
             segment(.yours, words?.yours ?? Copy.talentsYours)
         }
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
         .clipShape(.rect(cornerRadius: FSRadius.legacyControl))
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset, lineWidth: 1))
     }
 
     private func segment(_ kind: TalentBuildKind, _ title: String) -> some View {
@@ -243,9 +243,9 @@ struct TalentCompareBar: View {
         return Button { shown = kind } label: {
             Text(title)
                 .font(ScaledType.segment)
-                .foregroundStyle(checked ? FSColor.strong : FSColor.muted)
+                .foregroundStyle(checked ? FSColor.ledgerInk1 : FSColor.ledgerInk2)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(checked ? FSColor.gold.opacity(0.12) : .clear)
+                .background(checked ? FSColor.ledgerMetalGilt.opacity(0.12) : .clear)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -261,7 +261,7 @@ struct TalentCompareBar: View {
                         .fixedSize()
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .overlay(alignment: .bottom) {
-                            if tree == tab.index { FSColor.gold.frame(height: 2) }
+                            if tree == tab.index { FSColor.ledgerMetalGilt.frame(height: 2) }
                         }
                         .contentShape(Rectangle())
                 }
@@ -269,7 +269,7 @@ struct TalentCompareBar: View {
                 .tabAccessibility(tab, selected: tree == tab.index)
             }
         }
-        .overlay(alignment: .bottom) { FSColor.line.frame(height: 1) }
+        .overlay(alignment: .bottom) { FSColor.ledgerLineInset.frame(height: 1) }
     }
 
     /// The least space between two row tabs; with less, the tabs stack (F6 ux re-check).
@@ -284,25 +284,25 @@ struct TalentCompareBar: View {
                 Button { tree = tab.index } label: {
                     HStack {
                         Text(tab.name).font(ScaledType.bodyStrong)
-                            .foregroundStyle(tree == tab.index ? FSColor.strong : FSColor.nav)
+                            .foregroundStyle(tree == tab.index ? FSColor.ledgerInk1 : FSColor.ledgerInk1)
                         Spacer(minLength: 8)
                         Text("\(tab.points)").font(ScaledType.tabular)
-                            .foregroundStyle(tree == tab.index ? FSColor.strong : FSColor.nav)
+                            .foregroundStyle(tree == tab.index ? FSColor.ledgerInk1 : FSColor.ledgerInk1)
                         if tab.differing > 0 { DiffDot() }
                     }
                     .padding(.horizontal, 14)
                     .frame(maxWidth: .infinity, minHeight: stackedRowHeight)
-                    .background(tree == tab.index ? FSColor.gold.opacity(0.12) : .clear)
-                    .overlay(alignment: .leading) { if tree == tab.index { FSColor.gold.frame(width: 3) } }
+                    .background(tree == tab.index ? FSColor.ledgerMetalGilt.opacity(0.12) : .clear)
+                    .overlay(alignment: .leading) { if tree == tab.index { FSColor.ledgerMetalGilt.frame(width: 3) } }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .tabAccessibility(tab, selected: tree == tab.index)
             }
         }
-        .background(FSColor.raised)
+        .background(FSColor.ledgerSurfacePanel)
         .clipShape(.rect(cornerRadius: FSRadius.legacyControl))
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset, lineWidth: 1))
     }
 
     private func tabLabel(_ tab: TalentTabModel) -> some View {
@@ -312,7 +312,7 @@ struct TalentCompareBar: View {
             Text("\(tab.points)").font(ScaledType.tabular)
             if tab.differing > 0 { DiffDot() }
         }
-        .foregroundStyle(selected ? FSColor.strong : FSColor.nav)
+        .foregroundStyle(selected ? FSColor.ledgerInk1 : FSColor.ledgerInk1)
     }
 }
 
@@ -346,19 +346,19 @@ struct TalentsSkeleton: View {
         VStack(alignment: .leading, spacing: 8) {
             bar(72, 22)
             bar(220, 14)
-            RoundedRectangle(cornerRadius: FSRadius.legacyControl).fill(FSColor.cardTop).frame(height: 44).padding(.top, 12)
+            RoundedRectangle(cornerRadius: FSRadius.legacyControl).fill(FSColor.ledgerSurfacePanel).frame(height: 44).padding(.top, 12)
             HStack { bar(100, 14); Spacer(); bar(100, 14); Spacer(); bar(100, 14) }.frame(height: 44)
             GeometryReader { proxy in
                 ForEach(Array(Self.pattern.enumerated()), id: \.offset) { _, cell in
                     let origin = TalentGeometry.origin(cell, width: proxy.size.width + 32)
-                    RoundedRectangle(cornerRadius: FSRadius.legacyControl).fill(FSColor.cardTop)
+                    RoundedRectangle(cornerRadius: FSRadius.legacyControl).fill(FSColor.ledgerSurfacePanel)
                         .frame(width: TalentGeometry.cell, height: TalentGeometry.cell)
                         .offset(x: origin.x - 16, y: origin.y)
                 }
             }
             .frame(height: TalentGeometry.height)
             .padding(.top, 16)
-            Text(Copy.talentsLoading).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+            Text(Copy.talentsLoading).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
         .padding(EdgeInsets(top: 8, leading: 16, bottom: 0, trailing: 16))
         .accessibilityElement(children: .ignore)
@@ -366,6 +366,6 @@ struct TalentsSkeleton: View {
     }
 
     private func bar(_ width: CGFloat, _ height: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: 4).fill(FSColor.cardTop).frame(width: width, height: height)
+        RoundedRectangle(cornerRadius: 4).fill(FSColor.ledgerSurfacePanel).frame(width: width, height: height)
     }
 }

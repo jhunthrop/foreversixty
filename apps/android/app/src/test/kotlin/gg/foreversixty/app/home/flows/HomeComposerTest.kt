@@ -86,7 +86,30 @@ class HomeComposerTest {
         val one = composer.blocks(
             HomeInputs(listOf(HomeSection("upgrades")), home.copy(upgrades = upgrades), null, null, null, emptyList(), 0, null),
         ).first() as HomeBlock.Upgrades
-        assertEquals("Head · Onyxia's Lair · 4% · replaces Crown of Destruction", one.rows.single().source)
+        assertEquals("Head · Onyxia's Lair · 4%", one.rows.single().source)
+    }
+
+    @Test fun `the next raid leads under the head, the other blocks keep the sections' order (board android-1, iOS raidFirst)`() {
+        val card = HomeFixtures.raid()
+        val sections = listOf(HomeSection("upgrades", limit = 3), HomeSection("next_raid"), HomeSection("guild_cta"))
+        val blocks = composer.blocks(inputs(sections, card))
+        assertEquals(listOf(HomeBlock.NextRaidLine::class, HomeBlock.Upgrades::class, HomeBlock.FindGuild::class), blocks.map { it::class })
+    }
+
+    @Test fun `under a day to the pull the plate shows even when the section names the line`() {
+        val plate = RaidPlate("Horde", "Onyxia's Lair tonight", "4 h 12 min", "to the pull, 7:00 pm CST", "24 of 40 signed up", 5)
+        val card = HomeFixtures.raid().copy(plate = plate)
+        val blocks = composer.blocks(inputs(listOf(HomeSection("upgrades", limit = 3), HomeSection("next_raid")), card))
+        assertTrue(blocks[0] is HomeBlock.NextRaidCard)
+        assertNull((blocks[1] as HomeBlock.Upgrades).bestRun)
+    }
+
+    @Test fun `a posted raid's when says when it went up, other rows keep the plain when`() {
+        val zone = ZoneId.of("America/Chicago")
+        val at = Instant.parse("2026-11-03T15:00:00Z")
+        val plain = ActivityTime.label(res, at, now, zone)
+        assertEquals("Posted $plain", ActivityTime.label(res, at, now, zone, "raid.posted"))
+        assertEquals(plain, ActivityTime.label(res, at, now, zone, "loot.awarded"))
     }
 
     @Test fun `the raid day card leaves the Best run line out`() {

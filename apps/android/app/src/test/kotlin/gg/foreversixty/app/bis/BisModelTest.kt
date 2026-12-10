@@ -69,7 +69,7 @@ class BisModelTest {
         model.start()
         val state = model.state.value
         assertTrue(state.context.isYours)
-        assertEquals(BisRange(50, "bare"), state.context.selection.range)
+        assertEquals(BisRange(60, "raid"), state.context.selection.range)
         assertFalse(state.isPickerOpen)
         assertEquals("Dec 9", state.context.raidsOpening?.label)
         val phase = state.phase as BisPhase.Loaded
@@ -95,7 +95,7 @@ class BisModelTest {
     fun `a choice applies at once and Back returns to the character's list`() = runTest {
         val model = model(FakeBisSource(fresh(), main))
         model.start()
-        model.select(model.state.value.context.selection.copy(range = BisRange(60, "raid")))
+        model.select(model.state.value.context.selection.copy(range = BisRange(50, "bare")))
         assertFalse(model.state.value.context.isYours)
         val back = requireNotNull(model.state.value.context.backTarget)
         model.select(back.second)

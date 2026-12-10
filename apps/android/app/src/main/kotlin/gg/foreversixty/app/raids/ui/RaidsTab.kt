@@ -93,9 +93,9 @@ fun RaidsTabContentView(
                             Box(Modifier.weight(1f)) {
                                 WhoLine(state.character.name, state.character.className.orEmpty(), state.character.spec, null, "")
                             }
-                            Tag(stringResource(R.string.raids_waitingTag), FsColor.gold)
+                            Tag(stringResource(R.string.raids_waitingTag), FsColor.ledgerMetalGilt)
                         }
-                        Text(stringResource(R.string.raids_waiting), style = ScaledType.body, color = FsColor.text)
+                        Text(stringResource(R.string.raids_waiting), style = ScaledType.body, color = FsColor.ledgerInk1)
                     }
                 }
                 RaidsTabState.Failed -> ErrorRegion(stringResource(R.string.raids_failed), retry)
@@ -115,11 +115,11 @@ private fun Message(title: String, body: String, note: String?) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 24.dp)) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(44.dp).background(FsColor.gold.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
-        ) { Icon(Icons.Filled.DateRange, contentDescription = null, tint = FsColor.gold) }
-        Text(title, style = ScaledType.h2, color = FsColor.strong, modifier = Modifier.semantics { heading() })
-        Text(body, style = ScaledType.body, color = FsColor.text)
-        note?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+            modifier = Modifier.size(44.dp).background(FsColor.ledgerMetalGilt.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
+        ) { Icon(Icons.Filled.DateRange, contentDescription = null, tint = FsColor.ledgerMetalGilt) }
+        Text(title, style = ScaledType.h2, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+        Text(body, style = ScaledType.body, color = FsColor.ledgerInk1)
+        note?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
     }
 }
 
@@ -140,8 +140,8 @@ private fun Loaded(
         NextRaidCard(nextController, clock, now, content.character.key, requestPermission) { roster -> openRaid(nextController.raid, roster) }
     } else if (next == null) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.raidPrimaryCard()) {
-            Text(stringResource(R.string.raids_empty), style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(stringResource(R.string.raids_emptyNote), style = ScaledType.meta, color = FsColor.muted)
+            Text(stringResource(R.string.raids_empty), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(stringResource(R.string.raids_emptyNote), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
     content.waiting?.let { waiting ->
@@ -152,11 +152,11 @@ private fun Loaded(
         ) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(36.dp).background(FsColor.gold.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
-            ) { Icon(Icons.Filled.Person, contentDescription = null, tint = FsColor.gold) }
+                modifier = Modifier.size(36.dp).background(FsColor.ledgerMetalGilt.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
+            ) { Icon(Icons.Filled.Person, contentDescription = null, tint = FsColor.ledgerMetalGilt) }
             Column {
-                Text(androidx.compose.ui.res.pluralStringResource(R.plurals.raids_pending, waiting, waiting), style = ScaledType.bodyStrong, color = FsColor.strong)
-                Text(stringResource(R.string.raids_pendingLine), style = ScaledType.meta, color = FsColor.muted)
+                Text(androidx.compose.ui.res.pluralStringResource(R.plurals.raids_pending, waiting, waiting), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+                Text(stringResource(R.string.raids_pendingLine), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
         }
     }
@@ -190,7 +190,7 @@ fun GuildHeadView(head: GuildHead) {
     val crest = @Composable {
         // The guild crest; with none, the faction mark (v1 spec 4.3, as the site's GuildCrest falls back).
         if (head.crestUrl != null) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(FsColor.raised).border(1.dp, FsColor.line, CircleShape)) {
+            Box(Modifier.size(40.dp).clip(CircleShape).background(FsColor.ledgerSurfacePanel).border(1.dp, FsColor.line, CircleShape)) {
                 AsyncImage(model = head.crestUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(40.dp))
             }
         } else {
@@ -199,8 +199,8 @@ fun GuildHeadView(head: GuildHead) {
     }
     val text = @Composable {
         Column {
-            Text(head.name, style = ScaledType.cardHead, color = FsColor.strong, modifier = Modifier.semantics { heading() })
-            head.line?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+            Text(head.name, style = ScaledType.cardHead, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+            head.line?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
         }
     }
     if (isLargeText()) {
@@ -230,8 +230,8 @@ fun NextRaidCard(
         Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.clickable { open(false) }) {
             val heading = @Composable {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = a11y }) {
-                    SectionLabel(stringResource(R.string.raids_next), color = FsColor.gold)
-                    Text(raid.title, style = ScaledType.cardHead, color = FsColor.strong)
+                    SectionLabel(stringResource(R.string.raids_next), color = FsColor.ledgerMetalGilt)
+                    Text(raid.title, style = ScaledType.cardHead, color = FsColor.ledgerInk1)
                     TimesLine(facts, clock, showsEnd = false)
                     CountdownLine(facts, clock, now)
                 }
@@ -274,10 +274,10 @@ fun PlannedRow(raid: RaidView, clock: RaidClock, now: Instant, currentKey: Strin
         // The date block keeps its width; the text column takes the rest.
         DateBlock(facts.startsAt, clock, if (large) 56.dp else 48.dp, 52.dp)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.weight(1f)) {
-            Text(raid.title, style = ScaledType.bodyStrong, color = FsColor.strong, maxLines = 2)
-            Text(clock.whenPhrase(facts.startsAt, now), style = ScaledType.meta, color = FsColor.muted)
+            Text(raid.title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, maxLines = 2)
+            Text(clock.whenPhrase(facts.startsAt, now), style = ScaledType.meta, color = FsColor.ledgerInk2)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (raid.size == null) facts.countLine(res) else facts.ratio, style = ScaledType.tabularMeta, color = FsColor.strong)
+                Text(if (raid.size == null) facts.countLine(res) else facts.ratio, style = ScaledType.tabularMeta, color = FsColor.ledgerInk1)
                 if (!large) facts.fill?.let { FillBar(it, 64.dp) }
             }
             // Large text: the chip moves under the title.
@@ -300,7 +300,7 @@ private fun PlannedChip(facts: RaidFacts, currentKey: String?) {
                 },
                 FsColor.kill,
             )
-            RowChip.NotSigned -> Tag(stringResource(R.string.raid_chip_notSigned), FsColor.gold)
+            RowChip.NotSigned -> Tag(stringResource(R.string.raid_chip_notSigned), FsColor.ledgerMetalGilt)
         }
     }
 }
@@ -318,10 +318,10 @@ private fun NightRow(night: RaidNightRow, clock: RaidClock, open: () -> Unit) {
         modifier = Modifier.fillMaxWidth().clickable(onClick = open).heightIn(min = 56.dp).padding(14.dp).semantics(mergeDescendants = true) {},
     ) {
         Column(Modifier.weight(1f)) {
-            Text(night.title, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(meta, style = ScaledType.meta, color = FsColor.muted)
+            Text(night.title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(meta, style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted)
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2)
     }
 }
 

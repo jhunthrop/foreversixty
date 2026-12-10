@@ -87,15 +87,15 @@ fun SimSpecMark(icon: String?, build: String?, size: Dp) {
     if (icon != null && build != null) {
         SpecIcon(icon, build, size)
     } else {
-        Box(Modifier.size(size).background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyPill)))
+        Box(Modifier.size(size).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyPill)))
     }
 }
 
 @Composable
 private fun SimRowTitle(face: SimRowFace) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (face.isUnseen) Box(Modifier.size(8.dp).background(FsColor.gold, CircleShape))
-        Text(face.title, style = ScaledType.bodyStrong, color = FsColor.strong, maxLines = 2)
+        if (face.isUnseen) Box(Modifier.size(8.dp).background(FsColor.ledgerMetalGilt, CircleShape))
+        Text(face.title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, maxLines = 2)
     }
 }
 
@@ -105,18 +105,18 @@ fun SimStateText(face: SimRowFace, copy: SimsCopy, singleLine: Boolean = false, 
     val layout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = { if (it.hasVisualOverflow) onOverflow() }
     when (face.state) {
         ServerRunState.Queued -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(Modifier.size(8.dp).background(FsColor.gold, CircleShape))
-            Text(stringResource(R.string.sims_queued), style = ScaledType.meta, color = FsColor.strong, maxLines = lines, onTextLayout = layout)
+            Box(Modifier.size(8.dp).background(FsColor.ledgerMetalGilt, CircleShape))
+            Text(stringResource(R.string.sims_queued), style = ScaledType.meta, color = FsColor.ledgerInk1, maxLines = lines, onTextLayout = layout)
         }
         ServerRunState.Running, ServerRunState.RunningOverdue, ServerRunState.RunningNoEstimate -> Text(
             buildAnnotatedString {
-                withStyle(SpanStyle(color = FsColor.gold)) { append(stringResource(R.string.sims_running)) }
-                withStyle(SpanStyle(color = FsColor.muted)) { append(copy.stateSuffix(face.row, face.state)) }
+                withStyle(SpanStyle(color = FsColor.ledgerMetalGilt)) { append(stringResource(R.string.sims_running)) }
+                withStyle(SpanStyle(color = FsColor.ledgerInk2)) { append(copy.stateSuffix(face.row, face.state)) }
             },
             style = ScaledType.meta, maxLines = lines, softWrap = !singleLine, onTextLayout = layout,
         )
         ServerRunState.Done, ServerRunState.DoneUnseen ->
-            Text(face.headline, style = if (SimsLayout.isFigure(face.headline)) ScaledType.tabular else ScaledType.bodyStrong, color = FsColor.strong, maxLines = lines, softWrap = !singleLine, onTextLayout = layout)
+            Text(face.headline, style = if (SimsLayout.isFigure(face.headline)) ScaledType.tabular else ScaledType.bodyStrong, color = FsColor.ledgerInk1, maxLines = lines, softWrap = !singleLine, onTextLayout = layout)
         ServerRunState.Failed -> Text(copy.failedLine(face.row), style = ScaledType.meta, color = FsColor.wipe, maxLines = lines, softWrap = !singleLine, onTextLayout = layout)
     }
 }
@@ -124,7 +124,7 @@ fun SimStateText(face: SimRowFace, copy: SimsCopy, singleLine: Boolean = false, 
 /** State left and age right; at large text the age stacks under the state. */
 @Composable
 private fun SimStateLine(face: SimRowFace, copy: SimsCopy, now: Instant) {
-    val age = @Composable { Text(copy.ageLine(face.row, face.state, now), style = ScaledType.tabularMeta, color = FsColor.muted) }
+    val age = @Composable { Text(copy.ageLine(face.row, face.state, now), style = ScaledType.tabularMeta, color = FsColor.ledgerInk2) }
     // The age drops under the state when the two do not fit on one line (spec F5.1 item 3).
     var overflows by remember(face.row, now) { mutableStateOf(false) }
     if (overflows || LocalDensity.current.fontScale >= SimsLayout.STACK_SCALE) {
@@ -147,18 +147,18 @@ private fun SimProgressBar(progress: SimProgress) {
         LinearProgressIndicator(
             progress = { fraction },
             modifier = Modifier.fillMaxWidth().heightIn(min = 8.dp, max = 8.dp),
-            color = FsColor.gold,
+            color = FsColor.ledgerMetalGilt,
             trackColor = FsColor.lineSoft,
             gapSize = 0.dp,
             drawStopIndicator = {},
         )
-        Text(words, style = ScaledType.tabularMeta, color = FsColor.muted)
+        Text(words, style = ScaledType.tabularMeta, color = FsColor.ledgerInk2)
     }
 }
 
 @Composable
 private fun SimChevron() {
-    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(24.dp))
+    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(24.dp))
 }
 
 /** One Server runs row (spec F5.1): done rows open the result; a failed row's one control is Run again. */
@@ -184,7 +184,7 @@ fun ServerRunRowView(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Column(Modifier.semantics(mergeDescendants = true) { contentDescription = label }) {
                 SimRowTitle(face)
-                Text(face.meta, style = ScaledType.meta, color = FsColor.muted)
+                Text(face.meta, style = ScaledType.meta, color = FsColor.ledgerInk2)
                 Box(Modifier.padding(top = 2.dp)) { SimStateLine(face, copy, now) }
             }
             if (progress != null && face.state.isInFlight) SimProgressBar(progress)
@@ -211,7 +211,7 @@ private fun FailedControls(face: SimRowFace, rerun: RerunStatus, offline: Boolea
             enabled = !rerun.isLocked && !offline, height = SimsLayout.runAgainHeight,
         )
         when {
-            offline -> Text(stringResource(R.string.sims_offline), style = ScaledType.meta, color = FsColor.muted)
+            offline -> Text(stringResource(R.string.sims_offline), style = ScaledType.meta, color = FsColor.ledgerInk2)
             rerun == RerunStatus.Failed -> Text(stringResource(R.string.sims_runAgainFailed), style = ScaledType.meta, color = FsColor.wipe)
             rerun == RerunStatus.Capped -> Text(stringResource(R.string.sims_dailyCap), style = ScaledType.meta, color = FsColor.wipe)
         }
@@ -231,7 +231,7 @@ fun MySimRowView(face: SimRowFace, copy: SimsCopy, build: String?, open: (SimRow
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             SimRowTitle(face)
             SimStateText(face, copy)
-            Text(copy.origin(face.row), style = ScaledType.meta, color = FsColor.muted)
+            Text(copy.origin(face.row), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
         if (face.state.isDone) Box(Modifier.heightIn(min = 36.dp), contentAlignment = Alignment.Center) { SimChevron() }
     }

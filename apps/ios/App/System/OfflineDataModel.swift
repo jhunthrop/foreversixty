@@ -89,7 +89,7 @@ final class OfflineDataModel {
         return OfflineDataModel(
             store: store, icons: .live,
             latestBuild: { await store.latestBuild() },
-            settings: OfflineSettings(), connectivity: PathConnectivity.shared, now: { Date() }
+            settings: OfflineSettings(), connectivity: PathConnectivity.shared, now: AppClock.now
         )
     }
 

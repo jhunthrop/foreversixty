@@ -256,8 +256,8 @@
         "status": "planned",
         "size": 40,
         "guild_timezone": "America/Chicago",
-        "notes_html": "<p>Bring <strong>flasks</strong></p>\n",
-        "notes": "Bring **flasks**",
+        "notes_html": "<p>Bring <strong>fire resistance</strong> gear and flasks. Strats on <a href=\"https://foreversixty.gg/guides/onyxia\">the guide</a>.</p>\n",
+        "notes": "Bring **fire resistance** gear and flasks.",
         "counts": {
           "in": 23,
           "late": 1,
@@ -277,6 +277,12 @@
             "mage": 2,
             "warlock": 2,
             "druid": 3
+          },
+          "late_groups": {
+            "tanks": 0,
+            "healers": 0,
+            "melee": 1,
+            "ranged": 0
           }
         },
         "composition": {
@@ -422,6 +428,13 @@
               "count": 4
             }
           ]
+        },
+        "comp_target": {
+          "tanks": 4,
+          "healers": 8,
+          "melee": 12,
+          "ranged": 16,
+          "source": "raid"
         },
         "signups": [
           {
@@ -878,6 +891,28 @@
             "spec_icon": "spell_holy_guardianspirit",
             "group": "healer",
             "spec_key": "priest-holy"
+          },
+          {
+            "character_key": "us/pvp/varok",
+            "name": "Varok",
+            "class": "rogue",
+            "spec": "rogue-combat",
+            "role": "dps",
+            "spec_name": "Combat",
+            "spec_icon": "ability_backstab",
+            "group": "melee",
+            "spec_key": "rogue-combat"
+          },
+          {
+            "character_key": "us/pvp/myrel",
+            "name": "Myrel",
+            "class": "druid",
+            "spec": "druid-restoration",
+            "role": "healer",
+            "spec_name": "Restoration",
+            "spec_icon": "spell_nature_healingtouch",
+            "group": "healer",
+            "spec_key": "druid-restoration"
           }
         ],
         "viewer": {
@@ -1289,8 +1324,8 @@
         "status": "planned",
         "size": null,
         "guild_timezone": "America/Chicago",
-        "notes_html": "<p>Bring <strong>flasks</strong></p>\n",
-        "notes": "Bring **flasks**",
+        "notes_html": "<p>Bring <strong>fire resistance</strong> gear and flasks. Strats on <a href=\"https://foreversixty.gg/guides/onyxia\">the guide</a>.</p>\n",
+        "notes": "Bring **fire resistance** gear and flasks.",
         "counts": {
           "in": 9,
           "late": 2,
@@ -1858,8 +1893,8 @@
         "status": "planned",
         "size": 40,
         "guild_timezone": "America/Chicago",
-        "notes_html": "<p>Bring <strong>flasks</strong></p>\n",
-        "notes": "Bring **flasks**",
+        "notes_html": "<p>Bring <strong>fire resistance</strong> gear and flasks. Strats on <a href=\"https://foreversixty.gg/guides/onyxia\">the guide</a>.</p>\n",
+        "notes": "Bring **fire resistance** gear and flasks.",
         "counts": {
           "in": 17,
           "late": 2,

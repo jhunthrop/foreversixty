@@ -114,7 +114,7 @@ fun ItemPage(
         Box(Modifier.weight(1f)) {
             when (phase) {
                 ItemPagePhase.Unknown -> Text(
-                    stringResource(R.string.itemPage_unknown), style = ScaledType.lead, color = FsColor.strong,
+                    stringResource(R.string.itemPage_unknown), style = ScaledType.lead, color = FsColor.ledgerInk1,
                     modifier = Modifier.padding(SearchLayout.margin),
                 )
                 is ItemPagePhase.Loading -> LoadingBody(phase, build)
@@ -178,11 +178,11 @@ private fun LoadedBody(
                     val stacked = isLargeText()
                     ClassCrest(pick.className, 40.dp)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(pick.title, style = ScaledType.bodyStrong, color = FsColor.strong)
-                        Text(pick.meta, style = ScaledType.body, color = FsColor.muted)
-                        if (stacked) Tag(stringResource(R.string.itemPage_yours), FsColor.gold)
+                        Text(pick.title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+                        Text(pick.meta, style = ScaledType.body, color = FsColor.ledgerInk2)
+                        if (stacked) Tag(stringResource(R.string.itemPage_yours), FsColor.ledgerMetalGilt)
                     }
-                    if (!stacked) Tag(stringResource(R.string.itemPage_yours), FsColor.gold)
+                    if (!stacked) Tag(stringResource(R.string.itemPage_yours), FsColor.ledgerMetalGilt)
                 }
             }
         }
@@ -206,7 +206,7 @@ private val STRIP_HEIGHT = 56.dp
 private fun StripChips(current: ItemSection, onChip: (ItemSection) -> Unit) {
     val labels = listOf(R.string.itemPage_chip_item, R.string.itemPage_chip_source, R.string.itemPage_chip_bisFor)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = STRIP_HEIGHT).background(FsColor.bg).horizontalScroll(rememberScrollState())
+        Modifier.fillMaxWidth().heightIn(min = STRIP_HEIGHT).background(FsColor.ledgerSurfaceCanvas).horizontalScroll(rememberScrollState())
             .padding(horizontal = SearchLayout.margin),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -228,7 +228,7 @@ private fun Head(look: ItemLook, meta: String?, build: String) {
         ItemIcon(look.icon, look.quality, build, 64.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(look.name ?: stringResource(R.string.items_notInData), style = ScaledType.h2, color = ItemQuality(look.quality).text)
-            meta?.let { Text(it, style = ScaledType.body, color = FsColor.muted) }
+            meta?.let { Text(it, style = ScaledType.body, color = FsColor.ledgerInk2) }
         }
     }
 }
@@ -276,7 +276,7 @@ private fun RegionError(text: String, onRetry: () -> Unit) {
 
 @Composable
 private fun Foot(text: String) {
-    Text(text, style = ScaledType.body, color = FsColor.mutedGround, modifier = Modifier.padding(horizontal = SearchLayout.margin, vertical = 12.dp))
+    Text(text, style = ScaledType.body, color = FsColor.ledgerInk2, modifier = Modifier.padding(horizontal = SearchLayout.margin, vertical = 12.dp))
 }
 
 @Composable
@@ -307,14 +307,14 @@ private fun SourceRow(line: ItemSourceLine) {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Box(
-            Modifier.size(SearchLayout.itemIcon).background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyControl)),
+            Modifier.size(SearchLayout.itemIcon).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyControl)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(sourceGlyph(line.kind)), contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(20.dp))
+            Icon(painterResource(sourceGlyph(line.kind)), contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(line.title, style = ScaledType.bodyStrong, color = FsColor.strong)
-            if (line.meta.isNotEmpty()) Text(line.meta, style = ScaledType.body, color = FsColor.muted)
+            Text(line.title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            if (line.meta.isNotEmpty()) Text(line.meta, style = ScaledType.body, color = FsColor.ledgerInk2)
         }
     }
 }
@@ -380,11 +380,11 @@ private fun SpecRow(line: ItemSpecLine, build: String, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         val stacked = isLargeText()
-        val tagColor = if (line.isPick) FsColor.kill else FsColor.muted
+        val tagColor = if (line.isPick) FsColor.kill else FsColor.ledgerInk2
         line.icon?.let { SpecIcon(it, build, SearchLayout.icon) } ?: ClassCrest(line.classSlug, SearchLayout.icon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(line.title, style = ScaledType.bodyStrong, color = classColor(line.classSlug))
-            Text(line.meta, style = ScaledType.body, color = FsColor.muted)
+            Text(line.meta, style = ScaledType.body, color = FsColor.ledgerInk2)
             // At large text the tag goes under the meta so the name keeps the width (§9).
             if (stacked) Tag(line.tag, tagColor)
         }
@@ -398,8 +398,8 @@ private fun MoreSpecs(count: Int, onExpand: () -> Unit) {
     Box(Modifier.padding(top = 10.dp)) {
         RowCard(1) {
             TappableRow(onExpand, minHeight = 56.dp) {
-                Text(pluralStringResource(R.plurals.itemPage_moreSpecs, count, count), style = ScaledType.bodyStrong, color = FsColor.gold, modifier = Modifier.weight(1f))
-                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.muted)
+                Text(pluralStringResource(R.plurals.itemPage_moreSpecs, count, count), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f))
+                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.ledgerInk2)
             }
         }
     }

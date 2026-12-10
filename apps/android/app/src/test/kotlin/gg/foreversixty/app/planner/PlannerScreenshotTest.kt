@@ -135,7 +135,7 @@ class PlannerScreenshotTest {
             planned()
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = SCRIM)))
             Box(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(FsColor.raised, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)),
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(FsColor.ledgerSurfacePanel, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)),
             ) {
                 Box(Modifier.align(Alignment.TopCenter).padding(top = 24.dp)) {
                     ShareSheetContent(ShareSheetState("Elemental raid", sharing = false, signedIn = true), {}, {}, {})

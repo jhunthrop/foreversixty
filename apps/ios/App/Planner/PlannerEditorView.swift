@@ -69,7 +69,7 @@ struct PlannerEditorView: View {
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                PlannerActionBar(reset: actions.reset, share: actions.share, isLarge: true).background(FSColor.bg)
+                PlannerActionBar(reset: actions.reset, share: actions.share, isLarge: true).background(FSColor.ledgerSurfaceCanvas)
             }
         } else {
             ScrollView {
@@ -83,7 +83,7 @@ struct PlannerEditorView: View {
                     strip(state)
                     PlannerActionBar(reset: actions.reset, share: actions.share, isLarge: false)
                 }
-                .background(FSColor.bg)
+                .background(FSColor.ledgerSurfaceCanvas)
             }
         }
     }
@@ -159,7 +159,7 @@ struct PlannerBar: View {
                     Image(systemName: "chevron.left").font(.system(size: 15, weight: .semibold)).accessibilityHidden(true)
                     Text(backTitle).font(ScaledType.bodyStrong)
                 }
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .frame(minHeight: 44)
                 .contentShape(.rect)
             }
@@ -168,7 +168,7 @@ struct PlannerBar: View {
             Button(action: undo) {
                 Image(systemName: "arrow.uturn.backward")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(canUndo ? FSColor.strong : FSColor.mutedGround)
+                    .foregroundStyle(canUndo ? FSColor.ledgerInk1 : FSColor.ledgerInk2)
                     .frame(width: 48, height: 48)
                     .contentShape(.rect)
             }
@@ -230,7 +230,7 @@ struct PlannerChips: View {
     private var points: some View {
         Text(Copy.planLeft(n: left))
             .font(ScaledType.tabularDay)
-            .foregroundStyle(left == 0 ? FSColor.kill : FSColor.gold)
+            .foregroundStyle(left == 0 ? FSColor.kill : FSColor.ledgerMetalGilt)
             .accessibilityLabel(Copy.planA11yLeft(n: left))
     }
 }
@@ -244,14 +244,14 @@ struct PlannerChip: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(FSColor.muted)
+                Text(title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, 12)
             .frame(minHeight: 44)
-            .background(FSColor.raised, in: .rect(cornerRadius: 22))
-            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(FSColor.line, lineWidth: 1))
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: 22))
+            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(FSColor.ledgerLineInset, lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)
@@ -315,17 +315,17 @@ struct PlannerStrip: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .frame(minHeight: Self.minHeight)
-            .background(FSColor.raised)
+            .background(FSColor.ledgerSurfacePanel)
             .overlay(alignment: .top) { FSColor.lineSoft.frame(height: 1) }
         }
     }
 
     private func name(_ talent: Talent) -> some View {
-        Text(talent.name).font(ScaledType.name).foregroundStyle(FSColor.strong).fixedSize(horizontal: false, vertical: true)
+        Text(talent.name).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
     }
 
     private func rankLabel(_ talent: Talent, rank: Int) -> some View {
-        Text(Copy.planRank(n: rank, max: talent.maxRank)).font(ScaledType.tabular).foregroundStyle(FSColor.muted)
+        Text(Copy.planRank(n: rank, max: talent.maxRank)).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk2)
     }
 
     @ViewBuilder
@@ -335,11 +335,11 @@ struct PlannerStrip: View {
             Text(reason).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
                 .lineLimit(isLarge ? nil : Self.refusalLines).truncationMode(.tail).fixedSize(horizontal: false, vertical: true)
         case let .note(note):
-            Text(note).font(ScaledType.meta).foregroundStyle(FSColor.nav)
+            Text(note).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                 .lineLimit(Self.rankTextLines).truncationMode(.tail).fixedSize(horizontal: false, vertical: true)
         case nil:
             if let text = Self.rankText(talent, rank: rank) {
-                Text(text).font(ScaledType.meta).foregroundStyle(FSColor.nav)
+                Text(text).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                     .lineLimit(Self.rankTextLines).truncationMode(.tail).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -355,17 +355,17 @@ struct PlannerStrip: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(enabled ? FSColor.strong : FSColor.muted)
+                .foregroundStyle(enabled ? FSColor.ledgerInk1 : FSColor.ledgerInk2)
                 .frame(width: 48, height: 48)
                 .background(GameColors.controlFill, in: .circle)
-                .overlay(Circle().strokeBorder(FSColor.lineCard, lineWidth: 1))
+                .overlay(Circle().strokeBorder(FSColor.lineSoft, lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
     }
 }
 
-/// Reset (the quiet outline) and Share (primary, the screen's one teal button), 48 pt.
+/// Reset (the quiet outline) and Share (primary, the screen's one oxblood button), 48 pt.
 struct PlannerActionBar: View {
     let reset: () -> Void
     let share: () -> Void

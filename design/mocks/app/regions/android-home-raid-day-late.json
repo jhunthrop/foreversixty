@@ -40,19 +40,19 @@
     14,
     96,
     384,
-    463
+    609
    ],
    "inventory": {
     "row": 1,
-    "button": 7
+    "button": 8
    }
   },
   "section-next-upgrades": {
    "box": [
     14,
-    579,
+    725,
     384,
-    286
+    266
    ],
    "inventory": {
     "row": 3,
@@ -62,7 +62,7 @@
   "section-new-for-you": {
    "box": [
     14,
-    885,
+    1011,
     384,
     283
    ],

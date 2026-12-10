@@ -5,6 +5,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -23,24 +26,19 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.imageResource
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -48,13 +46,12 @@ import kotlin.math.roundToInt
 /** A tag (`ui/Tag`): 22 dp, the 12 sp label in sentence case (N1), tinted ground and border; [checked] leads with a tick. */
 @Composable
 fun Tag(text: String, color: Color, modifier: Modifier = Modifier, checked: Boolean = false) {
-    val shape = RoundedCornerShape(FsRadius.field)
+    val shape = RoundedCornerShape(TAG_RADIUS)
     Row(
         modifier
             .heightIn(min = 22.dp)
-            .background(color.copy(alpha = 0.12f), shape)
-            .border(1.dp, color.copy(alpha = 0.35f), shape)
-            .padding(horizontal = FsSpace.space2, vertical = 4.dp),
+            .border(1.dp, color.copy(alpha = TAG_EDGE_ALPHA), shape)
+            .padding(horizontal = FsSpace.space2, vertical = 3.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -68,194 +65,218 @@ fun Modifier.pillSurface(fill: Color, line: Color, shape: Shape = RoundedCornerS
     background(fill, shape).border(1.dp, line, shape)
 
 /**
- * The round-5 art (apps/shared/brand/art, tools/art/build_art.py), copied to res/drawable-nodpi by
- * the forever.shared-fonts plugin: the ground tile, the band behind the bars, Home's hero and the
- * raid card's cave. Background only, never captioned (owner, 2026-11-09). iOS: `BrandArt`.
+ * The art the design system draws (apps/shared/brand/art and the brand seals, copied to
+ * res/drawable-nodpi by the forever.shared-fonts plugin): the raid card's cave, the LX seal for the
+ * paperdoll medallion, and the site's oxblood seal for the top bar's brand. Background only, never
+ * captioned. iOS: `BrandArt`.
  */
 enum class BrandArt(@DrawableRes val res: Int) {
-    Ground(R.drawable.art_ground),
-    Band(R.drawable.art_band),
-    Hero(R.drawable.art_hero),
     Cave(R.drawable.art_cave),
 
     /** The LX seal v4 (web/public/seal-400.png): the medallion without a portrait. */
     Seal(R.drawable.art_seal),
-}
 
-/** The ground tile's side in dp: the web's `GROUND_TILE_PX`, drawn 1:1. */
-private val GROUND_TILE = 1600.dp
-
-/**
- * The screen ground (spec Mobile, round 5): the painted brown tile at 1:1 over the earth colour,
- * edge to edge. iOS: `screenGround()`.
- */
-fun Modifier.screenGround(): Modifier = composed {
-    val tile = ImageBitmap.imageResource(BrandArt.Ground.res)
-    drawBehind {
-        drawRect(FsColor.ground)
-        val side = GROUND_TILE.toPx()
-        val size = IntSize(side.roundToInt(), side.roundToInt())
-        var y = 0f
-        while (y < this.size.height) {
-            var x = 0f
-            while (x < this.size.width) {
-                drawImage(tile, dstOffset = IntOffset(x.roundToInt(), y.roundToInt()), dstSize = size)
-                x += side
-            }
-            y += side
-        }
-    }
-}
-
-/** Which painting a band shows: the blue band on every tab but Home, the camp-road hero on Home. */
-enum class BandKind(val art: BrandArt, val ground: Color, val veil: Color) {
-    Band(BrandArt.Band, FsColor.band, FsColor.veilBand),
-    Hero(BrandArt.Hero, FsColor.night, FsColor.veilNight),
+    /** The site's oxblood seal (web/public/art/book/seal-256.webp): the brand beside "Forever Sixty". */
+    BrandSeal(R.drawable.art_brand_seal),
 }
 
 /**
- * The painted art behind the bars under its veil, stretched to cover and never tiled (spec round
- * 5), with the black bottom edge when [bottomLine]: the top app bar's ground, Home's hero bands and
- * the signed-out screens' full-bleed ground (without the line). iOS: `surfaceBand` / `BandArt`.
+ * The canvas (dark ledger layer 0): near flat, with the faint warm lamp from the top (the mocks'
+ * `.phone` ground), edge to edge. iOS: `screenGround()`.
  */
-fun Modifier.surfaceBand(bottomLine: Boolean = true, kind: BandKind = BandKind.Band): Modifier = composed {
-    val art = ImageBitmap.imageResource(kind.art.res)
-    drawBehind {
-        drawBand(art, kind, size)
-        if (bottomLine) drawLine(Color.Black, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx())
-    }
+fun Modifier.screenGround(): Modifier = drawBehind {
+    drawRect(FsColor.ledgerSurfaceCanvas)
+    drawLamp()
 }
+
+/** The warm light from the top of a page: `radial-gradient(120% 40% at 60% 0%, rgb(60 40 22 / .28), transparent 60%)`. */
+private fun DrawScope.drawLamp() {
+    if (size.width <= 0f) return
+    drawRect(
+        Brush.radialGradient(
+            0f to LAMP, LAMP_STOP to Color.Transparent,
+            center = Offset(size.width * LAMP_X, 0f),
+            radius = size.width * LAMP_WIDTH,
+        ),
+    )
+}
+
+/** A tab root's head: the same leather bar on every tab (round 5's camp road and blue band are retired). */
+enum class BandKind { Band, Hero }
 
 /**
- * The head fade (web ui/band.css, the page's last band piece): the painted [kind] behind this area,
- * run on [FsSize.bandFade] past its foot and faded there into the screen ground on the token ramp
- * ([FsGradient.bandFade]). No rule at the foot; whatever is laid out below draws over the fade. The
- * tab roots' scaffold (FlowBandPage) wears it. iOS: `FadingBand`.
+ * The top bar's leather (the web's phone bar): the grain over the chrome colour, lit from the top,
+ * its foot torn when [bottomLine] (`--tear-bar`), plain at a strip's foot otherwise (the status
+ * bar's strip while a page scrolls). iOS: `surfaceBand` / `LedgerBar`.
  */
-fun Modifier.fadingBand(kind: BandKind = BandKind.Band): Modifier = composed {
-    val art = ImageBitmap.imageResource(kind.art.res)
-    drawBehind {
-        val area = Size(size.width, size.height + FsSize.bandFade.toPx())
-        drawIntoCanvas { canvas ->
-            canvas.saveLayer(Rect(Offset.Zero, area), Paint())
-            drawBand(art, kind, area)
-            drawRect(fadeMask(foot = size.height, end = area.height), size = area, blendMode = BlendMode.DstIn)
-            canvas.restore()
-        }
-    }
-}
+@Suppress("UNUSED_PARAMETER")
+fun Modifier.surfaceBand(bottomLine: Boolean = true, kind: BandKind = BandKind.Band): Modifier =
+    if (bottomLine) tornLeather(TornEdge.Bottom) else leather()
 
-/** Opaque down to [foot], then the token ramp to clear at [end]: the ramp's positions are its share of the fade. */
-private fun fadeMask(foot: Float, end: Float): Brush {
-    val ramp = FsGradient.bandFade.map { (position, color) -> (foot + position * (end - foot)) / end to color }
-    return Brush.verticalGradient(*(listOf(0f to Color.Black) + ramp).toTypedArray(), startY = 0f, endY = end)
-}
+/** A page head's light: the lamp over the canvas under the bar, as on the web. iOS: `FadingBand`. */
+@Suppress("UNUSED_PARAMETER")
+fun Modifier.fadingBand(kind: BandKind = BandKind.Band): Modifier = drawBehind { drawLamp() }
 
-/** The band's ground colour, its art scaled to cover [area] and its veil. */
-private fun DrawScope.drawBand(art: ImageBitmap, kind: BandKind, area: Size) {
-    drawRect(kind.ground, size = area)
-    drawCover(art, area)
-    drawRect(kind.veil, size = area)
-}
-
-/** [image] scaled to cover [area] from the top left, centred, cropped at its edges. */
-private fun DrawScope.drawCover(image: ImageBitmap, area: Size = size) {
+/** [image] scaled to cover [area] at [topLeft], centred across, a little above centre down (the mocks' `center 40%`). */
+private fun DrawScope.drawCover(image: ImageBitmap, area: Size, topLeft: Offset) {
     val scale = max(area.width / image.width, area.height / image.height)
     val drawn = IntSize((image.width * scale).roundToInt(), (image.height * scale).roundToInt())
-    val offset = IntOffset(((area.width - drawn.width) / 2).roundToInt(), ((area.height - drawn.height) / 2).roundToInt())
-    clipRect(right = area.width, bottom = area.height) { drawImage(image, dstOffset = offset, dstSize = drawn) }
+    val offset = IntOffset(
+        (topLeft.x + (area.width - drawn.width) / 2).roundToInt(),
+        (topLeft.y + (area.height - drawn.height) * CAVE_FOCUS).roundToInt(),
+    )
+    clipRect(topLeft.x, topLeft.y, topLeft.x + area.width, topLeft.y + area.height) { drawImage(image, dstOffset = offset, dstSize = drawn) }
 }
 
 /**
- * A panel's frame (spec round 5, "The frame"): none, the plain 1 dp cream line inset 6 dp, or the
- * lead panel's ornate frame (the line plus the owner's corner filigree). Two or three framed panels
- * a screen, one of them ornate.
+ * A plate's level (ledger.css `.plate`): [None] the plain tray, [Plain] framed (the gilt rule 6 dp
+ * inside), [Ornate] the lead plate (the pewter rim, the lit face, the gilt rule, and the gilt corners
+ * drawn with [GiltCorners]). One ornate plate a screen. The names keep round 5's frames.
  */
 enum class PanelFrame { None, Plain, Ornate }
 
 /**
- * The round-5 panel (`.ui-surface`): their card brown-black, a black hairline inside the warm outer
- * ring, the 10 dp radius; optionally framed, optionally on the cave art ([cave], under its veil).
- * Draw the ornate corners with [FrameCorners] in the panel's Box. iOS: `.panel(frame:art:)`.
+ * The ledger plate: the panel face with the leather grain and a soft light from the top, the dark
+ * rim, the inner highlight and the drop under it; framed or ornate by [frame]; on the raid plaque's
+ * cave under the web's hero veil when [cave]. iOS: `.panel(frame:art:)`.
  */
 fun Modifier.panel(frame: PanelFrame = PanelFrame.None, cave: Boolean = false): Modifier = composed {
     val art = if (cave) ImageBitmap.imageResource(BrandArt.Cave.res) else null
-    val shape = RoundedCornerShape(FsRadius.plate)
+    val grain = rememberLeatherBrush()
+    val ornate = frame == PanelFrame.Ornate
+    val radius = if (ornate) FsRadius.ornate else FsRadius.plate
     this
-        .drawBehind {
-            // The warm ring outside the black hairline (`box-shadow: 0 0 0 1px`).
-            val ring = 1.dp.toPx()
-            drawRoundRect(
-                FsColor.panelEdge,
-                topLeft = Offset(-ring / 2, -ring / 2),
-                size = Size(size.width + ring, size.height + ring),
-                cornerRadius = CornerRadius(FsRadius.plate.toPx() + ring / 2),
-                style = Stroke(ring),
-            )
-        }
-        .clip(shape)
-        .background(FsColor.raised)
-        .drawBehind {
-            if (art != null) {
-                drawCover(art)
-                drawRect(FsColor.veilCave)
-            }
-        }
-        .border(1.dp, Color.Black, shape)
+        .drawBehind { drawPlateDrop(radius, ornate) }
+        .clip(RoundedCornerShape(radius))
+        .drawBehind { drawPlateFace(grain, art, ornate) }
         .drawWithContent {
             drawContent()
-            if (frame != PanelFrame.None) {
-                val inset = FRAME_INSET.toPx()
-                drawRoundRect(
-                    FsColor.frameLine,
-                    topLeft = Offset(inset, inset),
-                    size = Size(size.width - inset * 2, size.height - inset * 2),
-                    cornerRadius = CornerRadius((FsRadius.plate - CORNER_INSET).toPx()),
-                    style = Stroke(1.dp.toPx()),
-                )
-            }
+            drawPlateEdges(radius, frame)
         }
 }
 
-/** The lead card: the plain-framed panel. */
+private fun DrawScope.drawPlateDrop(radius: Dp, ornate: Boolean) {
+    val drop = if (ornate) FsElevation.plateOrnate else FsElevation.plate
+    val r = radius.toPx()
+    for (step in 1..DROP_STEPS) {
+        val grow = drop.blur.toPx() * step / DROP_STEPS / DROP_SPREAD
+        drawRoundRect(
+            drop.color.copy(alpha = drop.color.alpha / DROP_STEPS),
+            topLeft = Offset(-grow, drop.y.toPx() * step / DROP_STEPS - grow / 2),
+            size = Size(size.width + grow * 2, size.height + grow),
+            cornerRadius = CornerRadius(r + grow),
+        )
+    }
+    val ring = 1.dp.toPx()
+    drawRoundRect(PLATE_OUTER, Offset(-ring, -ring), Size(size.width + ring * 2, size.height + ring * 2), CornerRadius(r + ring))
+}
+
+private fun DrawScope.drawPlateFace(grain: Brush, art: ImageBitmap?, ornate: Boolean) {
+    if (ornate) drawRect(verticalBrush(listOf(0f to FsColor.ledgerSurfaceHero, 1f to ORNATE_FOOT), 0f, size.height))
+    else drawRect(FsColor.ledgerSurfacePanel)
+    drawRect(grain, alpha = GRAIN_ALPHA)
+    if (art != null) {
+        val inset = ORNATE_RULE_INSET.toPx()
+        val area = Size(size.width - inset * 2, size.height - inset * 2)
+        drawCover(art, area, Offset(inset, inset))
+        drawRect(
+            Brush.horizontalGradient(*FsGradient.caveVeil.toTypedArray(), startX = inset, endX = size.width - inset),
+            topLeft = Offset(inset, inset),
+            size = area,
+        )
+    }
+    if (size.width > 0f) {
+        drawRect(
+            Brush.radialGradient(
+                0f to GLOW.copy(alpha = if (ornate) GLOW_ORNATE else GLOW_PLAIN), 1f to Color.Transparent,
+                center = Offset(size.width / 2, 0f),
+                radius = size.width * GLOW_REACH,
+            ),
+        )
+    }
+}
+
+private fun DrawScope.drawPlateEdges(radius: Dp, frame: PanelFrame) {
+    val hair = 1.dp.toPx()
+    val r = radius.toPx()
+    if (frame == PanelFrame.Ornate) {
+        val rim = ORNATE_RIM.toPx()
+        drawRoundRect(
+            verticalBrush(FsGradient.ornateRim, 0f, size.height),
+            topLeft = Offset(rim / 2, rim / 2),
+            size = Size(size.width - rim, size.height - rim),
+            cornerRadius = CornerRadius(r - rim / 2),
+            style = Stroke(rim),
+        )
+        drawInsetRule(ORNATE_RULE_INSET.toPx(), ORNATE_RULE, hair)
+        drawInsetRule((ORNATE_RULE_INSET + RULE_GAP).toPx(), ORNATE_RULE_SOFT, hair)
+        return
+    }
+    drawRoundRect(PLATE_BORDER, Offset(hair / 2, hair / 2), Size(size.width - hair, size.height - hair), CornerRadius(r), style = Stroke(hair))
+    drawLine(PLATE_HIGHLIGHT, Offset(r, hair * 1.5f), Offset(size.width - r, hair * 1.5f), hair)
+    if (frame == PanelFrame.Plain) {
+        drawInsetRule(FRAME_INSET.toPx(), FsColor.ledgerRuleGilt, hair)
+        drawInsetRule((FRAME_INSET + RULE_GAP).toPx(), FsColor.ledgerRuleGiltSoft, hair)
+    }
+}
+
+private fun DrawScope.drawInsetRule(inset: Float, color: Color, width: Float) {
+    drawRoundRect(
+        color,
+        topLeft = Offset(inset, inset),
+        size = Size(size.width - inset * 2, size.height - inset * 2),
+        cornerRadius = CornerRadius(RULE_RADIUS.toPx()),
+        style = Stroke(width),
+    )
+}
+
+/** The lead card: the framed plate. */
 fun Modifier.primaryCard(): Modifier = panel(PanelFrame.Plain)
 
-/** A list card: the plain panel. */
+/** A list card: the plain plate. */
 fun Modifier.quietCard(): Modifier = panel()
 
 /**
- * The lead panel's four corner ornaments: the owner's filigree (design/assets/ornaments, the
- * `ic_frame_corner` vector), cream at 80%, mirrored per corner. Place it last in the panel's Box
- * with `Modifier.matchParentSize()`. Decorative only. iOS: `FrameCorners`.
+ * The ornate plate (board `.plate.is-ornate`): the framed face over the cave, the gilt corners last.
+ * The content keeps [ORNATE_SIDE] at the sides and a corner's height at the top and foot, so no
+ * line ever sits under a corner. iOS: `OrnatePlate`.
  */
 @Composable
-fun FrameCorners(modifier: Modifier = Modifier) {
-    Box(modifier.padding(CORNER_INSET)) {
-        val corner = painterResource(R.drawable.ic_frame_corner)
-        val tint = FsColor.cream.copy(alpha = CORNER_ALPHA)
-        listOf(
-            Alignment.TopStart to (1f to 1f),
-            Alignment.TopEnd to (-1f to 1f),
-            Alignment.BottomEnd to (-1f to -1f),
-            Alignment.BottomStart to (1f to -1f),
-        ).forEach { (alignment, flip) ->
-            Icon(
-                corner,
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier
-                    .align(alignment)
-                    .size(CORNER_SIZE)
-                    .graphicsLayer(scaleX = flip.first, scaleY = flip.second),
-            )
-        }
+fun OrnatePlate(modifier: Modifier = Modifier, cave: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+    Box(modifier.fillMaxWidth().panel(PanelFrame.Ornate, cave)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = ORNATE_SIDE, vertical = ORNATE_END), content = content)
+        GiltCorners(Modifier.matchParentSize())
     }
 }
 
 /** A tag's words: the label role at 600 (spec 3.4, Tag). */
 private val TAG = FsType.label.copy(fontWeight = FontWeight.SemiBold)
+private val TAG_RADIUS = 11.dp
+private const val TAG_EDGE_ALPHA = 0.45f
 
 private val FRAME_INSET = 6.dp
-private val CORNER_INSET = 4.dp
-private val CORNER_SIZE = 44.dp
-private const val CORNER_ALPHA = 0.8f
+private val ORNATE_SIDE = 24.dp
+/** A gilt corner reaches this far in; the content starts below it and ends above it. */
+private val ORNATE_END = FsSize.giltCorner - 4.dp
+private val ORNATE_RIM = 3.dp
+private val ORNATE_RULE_INSET = 7.dp
+private val RULE_GAP = 4.dp
+private val RULE_RADIUS = 3.dp
+private val ORNATE_RULE = FsColor.ledgerRuleGiltStrong
+private val ORNATE_RULE_SOFT = FsColor.ledgerRuleGiltMid
+private const val GRAIN_ALPHA = 0.55f
+private const val DROP_STEPS = 3
+private const val DROP_SPREAD = 3f
+private val PLATE_OUTER = FsColor.ledgerPlateOutline
+private val PLATE_BORDER = FsColor.ledgerPlateEdge
+private val PLATE_HIGHLIGHT = FsColor.ledgerPlateInnerLight
+private val ORNATE_FOOT = FsColor.ledgerHeroFoot
+private val GLOW = FsColor.ledgerPlateGlow
+private const val GLOW_PLAIN = 0.06f
+private const val GLOW_ORNATE = 0.12f
+private const val GLOW_REACH = 0.6f
+private const val CAVE_FOCUS = 0.4f
+private val LAMP = FsColor.ledgerCaveLamp
+private const val LAMP_STOP = 0.6f
+private const val LAMP_X = 0.6f
+private const val LAMP_WIDTH = 1.2f

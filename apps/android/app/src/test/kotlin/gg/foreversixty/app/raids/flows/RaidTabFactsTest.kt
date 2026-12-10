@@ -22,7 +22,7 @@ class RaidTabFactsTest {
     @Test fun `the counts line names bench, out and not answered, and drops the empty ones`() {
         val counts = raid.counts.copy(bench = 1, signedOut = 4)
         val line = facts.counts(raid.copy(counts = counts))
-        val parts = listOfNotNull("Bench 1", "Out 4", raid.notSigned.size.takeIf { it > 0 }?.let { "$it not answered" })
+        val parts = listOfNotNull("Bench 1", "Can't 4", raid.notSigned.size.takeIf { it > 0 }?.let { "$it not answered" })
         assertEquals(parts.joinToString(" · "), line)
         assertNull(facts.counts(raid.copy(counts = raid.counts.copy(bench = 0, signedOut = 0), notSigned = emptyList())))
     }

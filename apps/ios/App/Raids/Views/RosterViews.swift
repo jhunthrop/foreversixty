@@ -8,19 +8,21 @@ struct OfficerRow: View {
     let controller: SignupController
     let clock: RaidClock
 
+    /// Compact beside the summary (round 4 gate), still the 44 pt touch floor.
+    static let buttonHeight: CGFloat = 44
+
     var body: some View {
         let facts = controller.facts
         let locked = facts.chip == .locked
         let ended = controller.raid.viewer.toolsEnded == true
         VStack(alignment: .leading, spacing: 10) {
-            SectionLabel(text: Copy.officerLabel)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) { lockButton(locked: locked, ended: ended); copyButton(ended: ended) }
                 VStack(alignment: .leading, spacing: 10) { lockButton(locked: locked, ended: ended); copyButton(ended: ended) }
             }
             // The state notes only; how locking works is not explained.
             if ended || locked {
-                Text(ended ? Copy.officerGate : Copy.officerLockedNote).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                Text(ended ? Copy.officerGate : Copy.officerLockedNote).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             if let error = controller.officerError {
                 Text(error).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
@@ -40,7 +42,7 @@ struct OfficerRow: View {
                 Text(locked ? Copy.officerUnlock : Copy.officerLock)
             }
         }
-        .buttonStyle(BrandButtonStyle(.primary, height: 48, fullWidth: false))
+        .buttonStyle(BrandButtonStyle(.primary, height: Self.buttonHeight, fullWidth: false))
         .disabled(ended || !controller.facts.canLock || controller.offline)
     }
 
@@ -53,7 +55,7 @@ struct OfficerRow: View {
                 Text(controller.copied ? Copy.officerCopied : Copy.officerCopy)
             }
         }
-        .buttonStyle(BrandButtonStyle(.quiet, height: 48, fullWidth: false))
+        .buttonStyle(BrandButtonStyle(.quiet, height: Self.buttonHeight, fullWidth: false))
         .disabled(ended)
     }
 }
@@ -69,22 +71,23 @@ struct RosterView: View {
         let officer = facts.canMove && facts.isSignable
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(Copy.raidSignups).font(ScaledType.h2).foregroundStyle(FSColor.strong)
+                Text(Copy.raidSignups).font(ScaledType.h2).foregroundStyle(FSColor.ledgerInk1)
                     .accessibilityAddTraits(.isHeader)
-                Text(facts.ratio).font(ScaledType.tabular).foregroundStyle(FSColor.mutedGround)
+                Text(facts.ratio).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk2)
             }
-            if let read = CompositionRead(controller.raid.composition) { CompositionView(read: read) }
             ForEach(roster.groups) { group in
                 VStack(alignment: .leading, spacing: 8) {
                     SectionLabel(text: group.kind.label, trailing: "\(group.rows.count)")
                     if group.rows.isEmpty, let empty = group.kind.emptyLine {
-                        Text(empty).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(empty).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                             .padding(14).raidCardBox(0).quietCard()
                     } else {
                         rows(group.rows, officer: officer)
                     }
                 }
             }
+            // The rows first (dark ledger ios-3), the class make-up under them.
+            if let read = CompositionRead(controller.raid.composition) { CompositionView(read: read) }
             if !roster.notSigned.isEmpty {
                 if officer {
                     VStack(alignment: .leading, spacing: 8) {
@@ -138,10 +141,10 @@ struct RosterRowView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     NameText(text: row.name, font: ScaledType.bodyStrong, color: ClassColor.of(row.className))
                     if !row.specName.isEmpty {
-                        Text(row.specName).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                        Text(row.specName).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     }
                     if !row.note.isEmpty {
-                        Text(row.note).font(ScaledType.meta).foregroundStyle(FSColor.text)
+                        Text(row.note).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -189,11 +192,11 @@ struct PlaceMenu: View {
                 Text(place).font(ScaledType.segment)
                 Image(systemName: "chevron.down").font(.system(size: 11, weight: .semibold)).accessibilityHidden(true)
             }
-            .foregroundStyle(FSColor.strong)
+            .foregroundStyle(FSColor.ledgerInk1)
             .padding(.horizontal, 12)
             .frame(minWidth: 56, minHeight: 44)
-            .background(FSColor.bg.opacity(0.4), in: .rect(cornerRadius: FSRadius.legacyControl))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line))
+            .background(FSColor.ledgerSurfaceCanvas.opacity(0.4), in: .rect(cornerRadius: FSRadius.legacyControl))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
         }
         .accessibilityLabel(Copy.raidsA11yPlace(name: row.name, state: place))
     }

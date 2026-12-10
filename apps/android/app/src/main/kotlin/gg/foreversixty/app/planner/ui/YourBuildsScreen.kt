@@ -90,7 +90,7 @@ fun YourBuildsPage(state: BuildsPageState, actions: BuildsActions, snackbar: Sna
 private fun BuildsList(phase: YourBuildsPhase.Loaded, state: BuildsPageState, actions: BuildsActions) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (phase.rows.isEmpty()) {
-            item { Text(stringResource(R.string.plan_builds_empty), style = ScaledType.body, color = FsColor.muted) }
+            item { Text(stringResource(R.string.plan_builds_empty), style = ScaledType.body, color = FsColor.ledgerInk2) }
         }
         items(phase.rows, key = { it.build.id }) { row -> SwipeRow(row, state.zone, actions) }
         phase.problem?.let { problem ->
@@ -103,7 +103,7 @@ private fun BuildsList(phase: YourBuildsPhase.Loaded, state: BuildsPageState, ac
             }
         }
         if (phase.rows.isNotEmpty()) {
-            item { Text(stringResource(R.string.plan_builds_footer), style = ScaledType.meta, color = FsColor.mutedGround, modifier = Modifier.padding(top = 4.dp)) }
+            item { Text(stringResource(R.string.plan_builds_footer), style = ScaledType.meta, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = 4.dp)) }
         }
         state.newBuild?.let { new ->
             item { SectionTitle(stringResource(R.string.plan_builds_newHeader), Modifier.padding(top = 18.dp)) }
@@ -125,7 +125,7 @@ private fun SwipeRow(row: BuildRow, zone: ZoneId, actions: BuildsActions) {
             // Drawn only while a swipe is under way, so nothing shows round a resting card's corners.
             if (swipe.dismissDirection == SwipeToDismissBoxValue.EndToStart) {
                 Box(Modifier.fillMaxSize().background(FsColor.wipe.copy(alpha = REMOVE_ALPHA)).padding(end = 20.dp), contentAlignment = Alignment.CenterEnd) {
-                    Text(removeLabel, style = ScaledType.bodyStrong, color = FsColor.strong)
+                    Text(removeLabel, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
                 }
             }
         },
@@ -158,15 +158,15 @@ private fun BuildRowView(row: BuildRow, zone: ZoneId, open: () -> Unit) {
         ClassCrest(row.classSlug, 36.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             val title = row.build.title
-            if (title != null) Text(title, style = ScaledType.bodyStrong, color = FsColor.strong)
-            else Text(heading, style = ScaledType.bodyStrong, color = FsColor.strong)
+            if (title != null) Text(title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            else Text(heading, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
             // An untitled row's heading already names the race, class and totals: its meta is the date.
             val meta = if (title != null) stringResource(R.string.plan_builds_meta, row.raceName, row.className, totals, date) else date
             // Each `·` keeps to the part after it, so no line ends on a dangling dot.
-            Text(meta.replace(SEPARATOR, SEPARATOR_KEPT), style = ScaledType.meta, color = FsColor.muted)
-            if (large) Text(viewsText, style = ScaledType.tabularMeta, color = FsColor.text)
+            Text(meta.replace(SEPARATOR, SEPARATOR_KEPT), style = ScaledType.meta, color = FsColor.ledgerInk2)
+            if (large) Text(viewsText, style = ScaledType.tabularMeta, color = FsColor.ledgerInk1)
         }
-        if (!large) Text(viewsText, style = ScaledType.tabularMeta, color = FsColor.text)
+        if (!large) Text(viewsText, style = ScaledType.tabularMeta, color = FsColor.ledgerInk1)
         Chevron(20.dp)
     }
 }
@@ -183,8 +183,8 @@ private fun NewBuild(new: NewBuildRow, actions: BuildsActions) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(Icons.Filled.Add, contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(22.dp))
-        Text(stringResource(R.string.plan_builds_newRow, new.className, new.level), style = ScaledType.bodyStrong, color = FsColor.strong, modifier = Modifier.weight(1f))
+        Icon(Icons.Filled.Add, contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(22.dp))
+        Text(stringResource(R.string.plan_builds_newRow, new.className, new.level), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
         Chevron(20.dp)
     }
 }

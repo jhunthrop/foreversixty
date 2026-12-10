@@ -52,19 +52,19 @@ private fun CoachBody(phase: CoachPhase, copy: ReportsCopy, retry: () -> Unit) {
 
 @Composable
 private fun Line(text: String) {
-    Text(text, style = ScaledType.body, color = FsColor.text, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    Text(text, style = ScaledType.body, color = FsColor.ledgerInk1, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
 }
 
 @Composable
 private fun Review(review: CoachReview, copy: ReportsCopy) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            stringResource(R.string.coach_title, review.spec), style = ScaledType.sec, color = FsColor.strong,
+            stringResource(R.string.coach_title, review.spec), style = ScaledType.sec, color = FsColor.ledgerInk1,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
     }
     CoachSection.of(review).forEach { section -> Section(section) }
-    Text(copy.coachFooter(review.reviewedAt, review.basisLabels), style = ScaledType.meta, color = FsColor.muted)
+    Text(copy.coachFooter(review.reviewedAt, review.basisLabels), style = ScaledType.meta, color = FsColor.ledgerInk2)
 }
 
 @Composable
@@ -73,27 +73,27 @@ private fun Section(section: CoachSection) {
         when (section) {
             is CoachSection.FixFirst -> {
                 Label12(stringResource(R.string.coach_fixFirst))
-                Text(section.title, style = ScaledType.bodyStrong, color = FsColor.strong)
-                Text(section.why, style = ScaledType.body, color = FsColor.text)
+                Text(section.title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+                Text(section.why, style = ScaledType.body, color = FsColor.ledgerInk1)
             }
             is CoachSection.Practice -> {
                 Label12(stringResource(R.string.coach_practice))
-                Text(section.text, style = ScaledType.body, color = FsColor.text)
+                Text(section.text, style = ScaledType.body, color = FsColor.ledgerInk1)
             }
             is CoachSection.Then -> {
                 Label12(stringResource(R.string.coach_then))
                 section.items.forEach { (title, why) ->
-                    Text(title, style = ScaledType.bodyStrong, color = FsColor.strong)
-                    Text(why, style = ScaledType.body, color = FsColor.text)
+                    Text(title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+                    Text(why, style = ScaledType.body, color = FsColor.ledgerInk1)
                 }
             }
             is CoachSection.DoingWell -> {
                 Label12(stringResource(R.string.coach_doingWell))
-                section.lines.forEach { Text(it, style = ScaledType.body, color = FsColor.text) }
+                section.lines.forEach { Text(it, style = ScaledType.body, color = FsColor.ledgerInk1) }
             }
             is CoachSection.CouldntCheck -> {
                 Label12(stringResource(R.string.coach_couldntCheck))
-                section.lines.forEach { Text(it, style = ScaledType.body, color = FsColor.muted) }
+                section.lines.forEach { Text(it, style = ScaledType.body, color = FsColor.ledgerInk2) }
             }
         }
     }

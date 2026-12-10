@@ -94,7 +94,7 @@ struct ItemPageView: View {
                     }
                 } else {
                     Text(Copy.itemPageUnknown)
-                        .font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                        .font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 16)
@@ -145,7 +145,7 @@ struct ItemPageView: View {
                     SkeletonBar(width: 200, height: 24)
                 }
                 if let meta = state.meta {
-                    Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround).fixedSize(horizontal: false, vertical: true)
+                    Text(meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).fixedSize(horizontal: false, vertical: true)
                 } else {
                     SkeletonBar(width: 140, height: 12)
                 }
@@ -214,13 +214,13 @@ struct ItemPageView: View {
             case .failed:
                 failure(Copy.itemPageUsesFailed)
             case let .loaded(rows) where rows.isEmpty:
-                Text(Copy.itemPageNoSources).font(ScaledType.body).foregroundStyle(FSColor.mutedGround)
+                Text(Copy.itemPageNoSources).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2)
             case let .loaded(rows):
                 SearchCard {
                     ForEach(rows) { ItemSourceRowView(row: $0) }
                 }
                 if let footnote = ItemPageLogic.chanceFootnote(rows) {
-                    Text(footnote).font(ScaledType.meta).foregroundStyle(FSColor.mutedGround)
+                    Text(footnote).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
         }
@@ -235,7 +235,7 @@ struct ItemPageView: View {
             case .failed:
                 failure(Copy.itemPageBisForFailed)
             case let .loaded(rows) where rows.isEmpty:
-                Text(Copy.itemPageBisForNone).font(ScaledType.body).foregroundStyle(FSColor.mutedGround)
+                Text(Copy.itemPageBisForNone).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2)
             case let .loaded(rows):
                 let shown = ItemPageLogic.visible(rows, expanded: specsExpanded)
                 SearchCard {
@@ -271,9 +271,9 @@ struct ItemPageView: View {
     private func moreSpecs(_ hidden: Int) -> some View {
         Button { specsExpanded = true } label: {
             HStack {
-                Text(Copy.itemPageMoreSpecs(n: hidden)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                Text(Copy.itemPageMoreSpecs(n: hidden)).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                 Spacer()
-                Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, 14)
@@ -314,13 +314,13 @@ struct ItemPickCardView: View {
     }
 
     private var crest: some View { ClassCrest(className: card.className, size: SearchLayout.rowIcon) }
-    private var tag: some View { TagView(text: Copy.itemPageYours, color: FSColor.gold) }
+    private var tag: some View { TagView(text: Copy.itemPageYours, color: FSColor.ledgerMetalGilt) }
 
     private var words: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(card.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+            Text(card.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(card.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(card.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -355,15 +355,15 @@ struct ItemSourceRowView: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             glyph
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(width: SearchLayout.rowIcon, height: SearchLayout.rowIcon)
-                .background(FSColor.cardTop, in: .rect(cornerRadius: FSRadius.legacyPill))
+                .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyPill))
                 .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyPill).stroke(FSColor.lineSoft))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 SearchRowName(text: row.title)
                 if !row.meta.isEmpty {
-                    Text(row.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted).fixedSize(horizontal: false, vertical: true)
+                    Text(row.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 0)
@@ -432,15 +432,15 @@ struct ItemSpecRowView: View {
     private var words: some View {
         VStack(alignment: .leading, spacing: 2) {
             SearchRowName(text: row.title, color: ClassColor.of(row.use.className))
-            Text(row.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(row.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
     }
 
     private var tag: some View {
-        TagView(text: row.tag.text, color: row.tag == .pick ? FSColor.kill : FSColor.muted)
+        TagView(text: row.tag.text, color: row.tag == .pick ? FSColor.kill : FSColor.ledgerInk2)
     }
 
     private var chevron: some View {
-        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.muted)
+        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
     }
 }

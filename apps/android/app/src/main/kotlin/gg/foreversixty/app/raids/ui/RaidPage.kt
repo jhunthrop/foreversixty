@@ -1,11 +1,15 @@
 package gg.foreversixty.app.raids.ui
 
+import gg.foreversixty.app.designsystem.leather
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.zIndex
 import gg.foreversixty.app.raids.flows.AssignmentsSection
 import gg.foreversixty.app.raids.flows.YourJobSection
 import gg.foreversixty.app.raids.logic.RaidAssignmentWords
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.graphics.Color
-import gg.foreversixty.app.designsystem.surfaceBand
 import gg.foreversixty.app.designsystem.FsTopBar
 import gg.foreversixty.app.designsystem.screenGround
 import android.content.Intent
@@ -71,7 +75,6 @@ import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.FsType
 import gg.foreversixty.app.designsystem.FsRadius
 import gg.foreversixty.app.model.RaidView
-import gg.foreversixty.app.raids.logic.NotesText
 import gg.foreversixty.app.raids.logic.RaidChip
 import gg.foreversixty.app.raids.logic.RaidClock
 import gg.foreversixty.app.raids.logic.RaidFacts
@@ -98,26 +101,29 @@ fun RaidPageScreen(
     back: () -> Unit,
     requestPermission: () -> Unit,
     toCover: Boolean = false,
+    /** An officer's `Ping on Discord`: the not-answered list with its mention. */
+    openNotAnswered: (() -> Unit)? = null,
 ) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     LaunchedEffect(model) { model.load() }
     LaunchedEffect(model) { model.stayLive() }
     when (val state = model.state) {
         RaidPageModel.State.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = FsColor.gold)
+            CircularProgressIndicator(color = FsColor.ledgerMetalGilt)
         }
         is RaidPageModel.State.Loaded -> RaidPageContent(
             state.controller, clock, now, currentKey, model.offlineSince, guildName, guildUrl, openNight, back, requestPermission,
             stale = model.stale,
             retry = { scope.launch { model.load() } },
             toCover = toCover,
+            openNotAnswered = openNotAnswered,
         )
         RaidPageModel.State.Failed -> PageMessage(back) {
             ErrorRegion(stringResource(R.string.raid_failed)) { scope.launch { model.load() } }
         }
         RaidPageModel.State.NotAvailable -> PageMessage(back) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.raidQuietCard().padding(16.dp)) {
-                Text(stringResource(R.string.raid_notAvailable), style = ScaledType.body, color = FsColor.text)
+                Text(stringResource(R.string.raid_notAvailable), style = ScaledType.body, color = FsColor.ledgerInk1)
                 RaidSecondaryButton(stringResource(R.string.raid_back), back)
             }
         }
@@ -136,7 +142,7 @@ private fun PageMessage(back: () -> Unit, content: @Composable () -> Unit) {
 @Composable
 private fun BackButton(back: () -> Unit) {
     IconButton(onClick = back) {
-        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.tab_guild), tint = FsColor.strong)
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.tab_guild), tint = FsColor.ledgerInk1)
     }
 }
 
@@ -158,6 +164,8 @@ fun RaidPageContent(
     retry: () -> Unit = {},
     /** Opened from the Raid tab's `and N more`: the composition's cover scrolls into view. */
     toCover: Boolean = false,
+    /** An officer's `Ping on Discord` beside who has not answered. */
+    openNotAnswered: (() -> Unit)? = null,
 ) {
     val raid = controller.raid
     val facts = controller.facts
@@ -170,12 +178,12 @@ fun RaidPageContent(
     val addToCalendar = { context.startActivity(calendarIntent(raid, facts, location, share)) }
     Box(Modifier.fillMaxSize().screenGround()) {
         Column(Modifier.fillMaxSize()) {
-            FsTopBar(raid.title, stringResource(R.string.tab_guild), back, bottomLine = false) {
+            FsTopBar(raid.title, stringResource(R.string.tab_guild), back) {
                     IconButton(onClick = addToCalendar) {
-                        Icon(Icons.Filled.DateRange, contentDescription = stringResource(R.string.raid_menu_calendar), tint = FsColor.strong)
+                        Icon(Icons.Filled.DateRange, contentDescription = stringResource(R.string.raid_menu_calendar), tint = FsColor.ledgerMetalGilt)
                     }
                     Box {
-                        IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.raids_a11y_more), tint = FsColor.strong) }
+                        IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.raids_a11y_more), tint = FsColor.ledgerMetalGilt) }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.raid_menu_calendar)) }, onClick = { menu = false; addToCalendar() })
                             DropdownMenuItem(text = { Text(stringResource(R.string.raid_menu_share)) }, onClick = {
@@ -186,15 +194,25 @@ fun RaidPageContent(
                         }
                     }
             }
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                Box(Modifier.fillMaxWidth().surfaceBand().padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+            // Board android-3: the answer stays at hand in the sticky bar while the page scrolls.
+            val sticky = facts.chip != RaidChip.Cancelled && facts.chip != RaidChip.Done
+            Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
+                Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp)) {
                     RaidHead(raid, facts, clock, now, guildName)
                 }
                 offlineSince?.let { SavedAnswerStrip(clock.stripTime(it, now()), stale, retry) }
-                Column(verticalArrangement = Arrangement.spacedBy(22.dp), modifier = Modifier.padding(16.dp)) {
-                    CountBlock(facts, muted = facts.chip == RaidChip.Cancelled, ink = FsColor.mutedGround)
+                // Round 2: the last row clears the sticky answer bar's shadow with room to spare.
+                val bottom = if (sticky) 16.dp + STICKY_INSET else 16.dp
+                Column(verticalArrangement = Arrangement.spacedBy(22.dp), modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = bottom)) {
+                    // Board android-3: the tally plate leads, then the role groups, then the rest.
+                    TallyPlate(controller, facts, openNotAnswered)
                     if (facts.showsOfficerTools && facts.isSignable) OfficerRow(controller, clock)
-                    SignupCard(controller, facts, clock, currentKey, requestPermission)
+                    if (!sticky) SignupCard(controller, facts, clock, currentKey, requestPermission)
+                    Roster(controller, facts, toCover)
+                    // Round 4: the raid's note closes the roster, so tanks and healers lead the first screen.
+                    RaidNoteCard(controller.raid.notesHtml)
+                    // Round 3: the note sits under the roster, so the roster's first rows clear the sticky bar.
+                    if (sticky && facts.chip != RaidChip.Locked) SignupNotes(controller, facts.viewerCharacters(currentKey))
                     // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): your job, and for an officer the whole
                     // list, read only, with the site's planner one tap away.
                     val res = LocalResources.current
@@ -207,10 +225,9 @@ fun RaidPageContent(
                     raid.match?.reportId?.takeIf { facts.chip == RaidChip.Done }?.let { report ->
                         GoldLink(stringResource(R.string.raid_report), { uri.openUri(RaidLinks.report(report)) })
                     }
-                    Notes(raid)
-                    Roster(controller, facts, toCover)
                 }
             }
+            if (sticky) AnswerBar { SignupCard(controller, facts, clock, currentKey, requestPermission, framed = false) }
         }
         controller.toast?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
     }
@@ -230,31 +247,33 @@ fun RaidHead(raid: RaidView, facts: RaidFacts, clock: RaidClock, now: () -> Inst
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val large = isLargeText()
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.raid_eyebrow), style = FsType.label, color = FsColor.gold, maxLines = 1, softWrap = false)
+            Text(stringResource(R.string.raid_eyebrow), style = FsType.label, color = FsColor.ledgerMetalGilt, maxLines = 1, softWrap = false)
             ChipTag(facts.chip)
-            if (!large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.mutedGround, maxLines = 1) }
+            if (!large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2, maxLines = 1) }
         }
         // Large text: the guild name drops to its own line.
-        if (large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.mutedGround) }
+        if (large) guildName?.takeIf { it.isNotEmpty() }?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
         if (raid.title != raid.zoneName) {
-            Text(stringResource(R.string.raids_zoneSuffix, raid.zoneName).trim(), style = ScaledType.body, color = FsColor.mutedGround)
+            Text(stringResource(R.string.raids_zoneSuffix, raid.zoneName).trim(), style = ScaledType.body, color = FsColor.ledgerInk2)
         }
-        Text(clock.longDate(facts.startsAt), style = ScaledType.body, color = FsColor.strong)
-        TimesLine(facts, clock, showsEnd = true, ink = FsColor.mutedGround)
+        Text(clock.longDate(facts.startsAt), style = ScaledType.body, color = FsColor.ledgerInk1)
+        TimesLine(facts, clock, showsEnd = true, ink = FsColor.ledgerInk2)
         CountdownLine(facts, clock, now)
         val guildZone = runCatching { ZoneId.of(raid.guildTimezone) }.getOrNull()
         if (guildZone != null && clock.offsetDiffers(facts.startsAt, guildZone)) {
-            Text(stringResource(R.string.raid_guildTime, clock.guildClock(facts.startsAt, guildZone)), style = ScaledType.meta, color = FsColor.mutedGround)
+            Text(stringResource(R.string.raid_guildTime, clock.guildClock(facts.startsAt, guildZone)), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
 }
 
-/** `Invites 7:45 pm · Pull 8:00 pm · Ends 11:00 pm`: labels in [ink] (muted on a panel, mutedGround on the band), times tabular. */
+/** `Invites 7:45 pm · Pull 8:00 pm CST · Ends 11:00 pm`: labels in [ink] (muted on a panel, mutedGround on the band), times tabular. */
 @Composable
-fun TimesLine(facts: RaidFacts, clock: RaidClock, showsEnd: Boolean, ink: Color = FsColor.muted) {
+fun TimesLine(facts: RaidFacts, clock: RaidClock, showsEnd: Boolean, ink: Color = FsColor.ledgerInk2) {
     val parts = buildList {
         facts.inviteAt?.let { add(R.string.raid_invites to clock.clock(it)) }
-        add(R.string.raid_pull to clock.clock(facts.startsAt))
+        // Round 4: the pull carries its zone (`Pull 7:00 pm CST`), the time the guild raids by.
+        val guildZone = runCatching { java.time.ZoneId.of(facts.raid.guildTimezone) }.getOrDefault(clock.zone)
+        add(R.string.raid_pull to clock.guildClock(facts.startsAt, guildZone))
         if (showsEnd || facts.inviteAt == null) add(R.string.raid_ends to clock.clock(facts.endsAt))
     }
     val templates = parts.map { (label, time) -> stringResource(label, MARK) to time }
@@ -266,8 +285,8 @@ fun TimesLine(facts: RaidFacts, clock: RaidClock, showsEnd: Boolean, ink: Color 
                 withStyle(androidx.compose.ui.text.SpanStyle(color = ink)) { append(head) }
                 // Only the digits are mono; `pm` stays in the body face (UX should 2).
                 val digits = time.substringBefore(' ')
-                withStyle(ScaledType.tabular.toSpanStyle().copy(color = FsColor.strong)) { append(digits) }
-                withStyle(androidx.compose.ui.text.SpanStyle(color = FsColor.strong)) { append(time.removePrefix(digits)) }
+                withStyle(ScaledType.tabular.toSpanStyle().copy(color = FsColor.ledgerInk1)) { append(digits) }
+                withStyle(androidx.compose.ui.text.SpanStyle(color = FsColor.ledgerInk1)) { append(time.removePrefix(digits)) }
                 withStyle(androidx.compose.ui.text.SpanStyle(color = ink)) { append(tail) }
             }
         },
@@ -294,34 +313,59 @@ fun CountdownLine(facts: RaidFacts, clock: RaidClock, now: () -> Instant) {
     Text(
         buildAnnotatedString {
             append(head)
-            withStyle(ScaledType.bodyStrong.toSpanStyle().copy(color = if (running) FsColor.gold else FsColor.muted)) { append(countdown) }
+            withStyle(ScaledType.bodyStrong.toSpanStyle().copy(color = if (running) FsColor.ledgerMetalGilt else FsColor.ledgerInk2)) { append(countdown) }
             append(tail)
         },
         style = ScaledType.body,
-        color = FsColor.text,
+        color = FsColor.ledgerInk1,
         modifier = Modifier.clearAndSetSemantics { contentDescription = a11y },
     )
 }
 
-/** The sign-up card (spec F4.2 item 5, F4.9 cancelled). */
+/** The sticky answer bar (board android-3, phone.css `.answerbar`): leather with its torn head over the page's foot. */
 @Composable
-fun SignupCard(controller: SignupController, facts: RaidFacts, clock: RaidClock, currentKey: String?, requestPermission: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.raidPrimaryCard()) {
-        Text(stringResource(R.string.raid_yourSignup), style = ScaledType.sec, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+private fun AnswerBar(content: @Composable () -> Unit) {
+    // Full-opacity leather with a 1 dp gilt rule on top and a drop shadow over the scrolling page.
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .zIndex(1f)
+            .shadow(ANSWER_BAR_SHADOW)
+            .leather()
+            .drawBehind { drawRect(FsColor.ledgerRuleGilt, size = Size(size.width, 1.dp.toPx())) }
+            .padding(top = 12.dp, start = 16.dp, end = 16.dp, bottom = 12.dp),
+    ) { content() }
+}
+
+/**
+ * The sign-up card (spec F4.2 item 5, F4.9 cancelled); [framed] false inside the sticky answer bar, where
+ * it is only who answers and the answers (board android-3): the notes stay in the page ([SignupNotes]).
+ */
+@Composable
+fun SignupCard(
+    controller: SignupController,
+    facts: RaidFacts,
+    clock: RaidClock,
+    currentKey: String?,
+    requestPermission: () -> Unit,
+    framed: Boolean = true,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = if (framed) Modifier.raidPrimaryCard() else Modifier.fillMaxWidth()) {
+        if (framed) Text(stringResource(R.string.raid_yourSignup), style = ScaledType.sec, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
         when (facts.chip) {
             RaidChip.Cancelled -> {
-                Text(stringResource(R.string.raid_cancelled), style = ScaledType.body, color = FsColor.text)
+                Text(stringResource(R.string.raid_cancelled), style = ScaledType.body, color = FsColor.ledgerInk1)
                 facts.viewerCharacters(currentKey).firstNotNullOfOrNull { c -> SignupState.of(c.state)?.let { it to c.role } }?.let { (state, role) ->
                     Text(
                         stringResource(R.string.raid_cancelledYou, stringResource(state.label), stringResource(gg.foreversixty.app.raids.logic.roleLabel(role))),
                         style = ScaledType.meta,
-                        color = FsColor.muted,
+                        color = FsColor.ledgerInk2,
                     )
                 }
             }
             RaidChip.Done -> Unit
             else -> {
-                facts.viewerCharacters(currentKey).forEach { SignupBlockView(controller, it) }
+                facts.viewerCharacters(currentKey).forEach { SignupBlockView(controller, it, showsNote = framed, reservesStatus = framed, compact = !framed) }
                 if (controller.showsReminderAsk) {
                     ReminderAsk(
                         turnOn = { controller.dismissReminderAsk(); requestPermission() },
@@ -340,20 +384,8 @@ private fun NightRow(open: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.raidQuietCard().clickable(onClick = open).heightIn(min = 56.dp).padding(horizontal = 16.dp),
     ) {
-        Text(stringResource(R.string.night_title), style = ScaledType.bodyStrong, color = FsColor.strong, modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted)
-    }
-}
-
-@Composable
-private fun Notes(raid: RaidView) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.raid_notes), style = ScaledType.h2, color = FsColor.strong, modifier = Modifier.semantics { heading() })
-        if (raid.notesHtml.isBlank()) {
-            Text(stringResource(R.string.raid_notesEmpty), style = ScaledType.body, color = FsColor.muted)
-        } else {
-            Text(NotesText.annotated(raid.notesHtml, FsColor.gold), style = ScaledType.body, color = FsColor.text)
-        }
+        Text(stringResource(R.string.night_title), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2)
     }
 }
 
@@ -371,9 +403,13 @@ private fun Toast(text: String, modifier: Modifier) {
             .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
     ) {
         Icon(Icons.Filled.Lock, contentDescription = null, tint = FsColor.kill)
-        Text(text, style = ScaledType.body, color = FsColor.strong)
+        Text(text, style = ScaledType.body, color = FsColor.ledgerInk1)
     }
 }
 
 private const val MARK = "\u0000"
+private val ANSWER_BAR_SHADOW = 8.dp
+
+/** Room under the last row above the sticky answer bar: its shadow plus a breath. */
+private val STICKY_INSET = ANSWER_BAR_SHADOW + 16.dp
 private const val MINUTE_MILLIS = 60_000L

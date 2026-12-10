@@ -58,7 +58,7 @@ object ActivityBody {
 
     private fun spanOf(tone: Tone): SpanStyle = when (tone) {
         Tone.Plain -> SpanStyle()
-        Tone.Strong -> SpanStyle(color = FsColor.strong, fontWeight = FontWeight.SemiBold)
+        Tone.Strong -> SpanStyle(color = FsColor.ledgerInk1, fontWeight = FontWeight.SemiBold)
         is Tone.ClassName -> SpanStyle(color = classColor(tone.slug))
         is Tone.Quality -> SpanStyle(color = ItemQuality(tone.value).text)
     }

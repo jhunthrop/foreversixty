@@ -1,10 +1,12 @@
+import Models
+import SwiftUI
 import UIKit
 import UserNotifications
 import UserNotificationsUI
 
-/// The raid notification's content extension (flows spec F1, mock ios-notifications): the system
-/// draws the notification; after Late this adds `How late?` and swaps the buttons for the 15, 30
-/// and 60 min chips. Late is saved the moment it is pressed, so closing without a chip leaves a
+/// The raid notification's content extension (flows spec F1; dark ledger ios-7): over the system's
+/// five answers, the raid's plate with its role meters, read from the raid once the notification
+/// opens; after Late this adds `How late?` and swaps the buttons for the 15, 30 and 60 min chips. Late is saved the moment it is pressed, so closing without a chip leaves a
 /// plain Late; a chip saves its minutes and posts the server's confirmation. In, Bench and Out
 /// go on to the app, which answers in the background.
 final class NotificationViewController: UIViewController, @MainActor UNNotificationContentExtension {
@@ -12,6 +14,7 @@ final class NotificationViewController: UIViewController, @MainActor UNNotificat
     private static let inset: CGFloat = 16
 
     private let question = UILabel()
+    private var plate: UIHostingController<RaidPushPlateView>?
     private var payload: RaidPushPayload?
     private var lateSaved: Task<RaidPushOutcome?, Never>?
 
@@ -33,6 +36,31 @@ final class NotificationViewController: UIViewController, @MainActor UNNotificat
 
     func didReceive(_ notification: UNNotification) {
         payload = RaidPushPayload(userInfo: notification.request.content.userInfo)
+        guard let payload, let calls = LiveIntentCalls.fromBundle() else { return }
+        Task {
+            // The plate is extra: a failed read leaves the system's notification as it is.
+            guard let raid = try? await calls.raid(guild: payload.guild, raid: payload.raid) else { return }
+            showPlate(raid)
+        }
+    }
+
+    /// The raid's plate over the answers, sized to what it draws.
+    private func showPlate(_ raid: RaidView) {
+        let host = UIHostingController(rootView: RaidPushPlateView(raid: raid, now: AppClock.now()))
+        host.view.backgroundColor = .clear
+        host.view.translatesAutoresizingMaskIntoConstraints = false
+        addChild(host)
+        view.addSubview(host.view)
+        NSLayoutConstraint.activate([
+            host.view.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Self.inset),
+            host.view.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Self.inset),
+            host.view.topAnchor.constraint(equalTo: view.topAnchor, constant: Self.inset),
+        ])
+        host.didMove(toParent: self)
+        plate = host
+        let width = view.bounds.width - 2 * Self.inset
+        let height = host.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        preferredContentSize = CGSize(width: view.bounds.width, height: height + 2 * Self.inset)
     }
 
     func didReceive(
@@ -69,6 +97,7 @@ final class NotificationViewController: UIViewController, @MainActor UNNotificat
     }
 
     private func showChips() {
+        plate?.view.isHidden = true
         question.isHidden = false
         preferredContentSize = CGSize(width: view.bounds.width, height: Self.questionHeight)
         extensionContext?.notificationActions = RaidPushCategory.lateMinutes.map { minutes in

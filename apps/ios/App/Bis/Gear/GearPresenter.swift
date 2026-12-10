@@ -35,8 +35,29 @@ struct GearPresenter {
             facts: facts(slots: slots),
             summary: home.flatMap { Self.summary($0, unit: unit, now: now) },
             tonight: tonight.compactMap { placeRow($0, refs: refs, unit: unit) },
-            slots: slots
+            slots: slots,
+            band: Self.band(context.selection.range),
+            faction: context.selection.faction,
+            classSlug: context.selection.classSlug,
+            matched: Self.matched(slots),
+            gain: home.flatMap { Self.gain($0, unit: unit) }
         )
+    }
+
+    /// `3 of 17` over `slots match the list`.
+    static func matched(_ slots: [GearSlotRow]) -> GearFigure? {
+        let picks = slots.compactMap(\.pick)
+        guard !picks.isEmpty else { return nil }
+        let worn = picks.filter { $0.trail == .worn }.count
+        return GearFigure.split(Copy.gearOnList(n: worn, total: picks.count), lead: Copy.raidTabOfWant(have: worn, want: picks.count))
+    }
+
+    /// `+18.0` over `DPS from 13 upgrades`; nil without a gain to add up.
+    static func gain(_ home: CharacterHome, unit: String) -> GearFigure? {
+        guard home.upgradeCount > 0, let total = home.totalGain, total > 0 else { return nil }
+        let figure = ItemNumbers.signedTenths(total)
+        let line = Copy.gearHeaderGain(gain: figure, unit: unit, upgrades: Copy.homeAnswerUpgrades(n: home.upgradeCount))
+        return GearFigure.split(line, lead: figure)
     }
 
     /// The answer's gains hold for the list it was computed on: the character's own.
@@ -95,10 +116,8 @@ struct GearPresenter {
         return summary.line.isEmpty ? nil : summary
     }
 
-    /// `60 raid` for the raid list, the band's words otherwise.
-    static func band(_ range: BisRange) -> String {
-        range.preset == BisRange.raidPreset ? Copy.gearBandRaid(band: BisLabels.band(range)) : BisLabels.band(range)
-    }
+    /// `60 · Phase 1 raid` for the raid list, the band's words otherwise (the list's range words, as Android).
+    static func band(_ range: BisRange) -> String { BisLabels.range(range) }
 
     // MARK: Every slot
 
@@ -166,24 +185,12 @@ struct GearPresenter {
             guard let chance = top.chance else { return Copy.gearWhereBoss(items: names, boss: boss) }
             return Copy.gearWhereDrop(items: names, boss: boss, chance: ItemNumbers.percent(chance))
         case .profession:
-            return Copy.gearWhereAsk(items: names, crafter: crafter(group.place.profession))
+            // The row's title is the profession (`Blacksmithing`); the line names what it makes.
+            return names
         case .reputation:
             guard let standing = group.standing else { return names }
             let word = ItemVocabulary.standingName(standing)?.lowercased() ?? standing
             return Copy.gearWhereRep(items: names, standing: word)
-        }
-    }
-
-    /// Who to ask: `a blacksmith`, `an enchanter`.
-    static func crafter(_ profession: String?) -> String {
-        switch profession {
-        case "alchemy": Copy.gearCrafterAlchemy
-        case "blacksmithing": Copy.gearCrafterBlacksmithing
-        case "enchanting": Copy.gearCrafterEnchanting
-        case "engineering": Copy.gearCrafterEngineering
-        case "leatherworking": Copy.gearCrafterLeatherworking
-        case "tailoring": Copy.gearCrafterTailoring
-        default: Copy.gearCrafterOther
         }
     }
 

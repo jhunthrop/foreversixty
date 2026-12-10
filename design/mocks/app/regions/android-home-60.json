@@ -40,7 +40,7 @@
     14,
     96,
     384,
-    349
+    329
    ],
    "inventory": {
     "row": 4,
@@ -50,20 +50,20 @@
   "countdowns": {
    "box": [
     14,
-    465,
+    445,
     384,
-    172
+    191
    ],
    "inventory": {
     "row": 1,
-    "button": 4,
+    "button": 5,
     "image": 1
    }
   },
   "section-new-for-you": {
    "box": [
     14,
-    657,
+    656,
     384,
     283
    ],

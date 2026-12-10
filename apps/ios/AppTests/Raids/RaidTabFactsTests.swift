@@ -52,31 +52,46 @@ struct RaidTabFactsTests {
         )
         let lines = presenter.coming(raid)
         let damage = try #require(lines.first { $0.role == Copy.homeRaidDamage })
-        let dps = raid.signups.filter { SignupState(rawValue: $0.state)?.isComing == true && RaidFlowPresenter.roleGroup($0.role) == "dps" }
+        // The split counts Going, as the figure does; the Late are named and counted beside it.
+        let dps = raid.signups.filter { $0.state == SignupState.signedIn.rawValue && RaidFlowPresenter.roleGroup($0.role) == "dps" }
         let melee = dps.filter { $0.group == RaidFlowPresenter.meleeGroup }.count
         #expect(damage.split == Copy.raidTabDamageSplit(melee: melee, ranged: dps.count - melee))
         #expect(damage.people.first?.text == Copy.raidTabLateNote(name: "Gorvash", n: 30), "yours first, with its minutes")
         #expect(damage.people.first?.className == "warrior")
     }
 
-    @Test("row 1: one count model, melee + ranged = Damage, and Home's card counts what the Raid tab does")
+    @Test("row 1: a role counts Going only (web and Discord rule), Late beside it; Home counts what the Raid tab does")
     func countModel() throws {
         for name in ["guild.raid", "guild.raid.officer", "guild.raid.two-characters"] {
             let raid = try RaidFixture.load(RaidView.self, name)
             let counts = RaidRoleCounts.of(raid)
             #expect(counts.melee + counts.ranged == counts.damage, "\(name)")
-            let coming = raid.signups.filter { SignupState(rawValue: $0.state)?.isComing == true }
-            #expect(counts.tanks + counts.healers + counts.damage == coming.count, "\(name): every In and Late counted once")
+            let going = raid.signups.filter { $0.state == SignupState.signedIn.rawValue }
+            #expect(counts.tanks + counts.healers + counts.damage == going.count, "\(name): every Going counted once, no Late")
             let raidTab = presenter.coming(raid)
             let home = HomeFlowPresenter(now: RaidTime.now, clock: RaidTime.clock).tally(raid)
-            #expect(home.map(\.role) == raidTab.map(\.role), "\(name)")
-            #expect(home.map(\.have) == raidTab.map(\.have), "\(name): Home equals Raid")
+            if raid.compTarget == nil {
+                #expect(home.map(\.role) == raidTab.map(\.role), "\(name)")
+                #expect(home.map(\.have) == raidTab.map(\.have), "\(name): Home equals Raid")
+            } else {
+                // Against a target Home's meters split Damage into melee and ranged (dark ledger ios-2).
+                #expect(home.map(\.role) == [Copy.raidGroupTanks, Copy.raidGroupHealers, Copy.raidGroupMelee, Copy.raidGroupRanged], "\(name)")
+                #expect(home.map(\.have) == [counts.tanks, counts.healers, counts.melee, counts.ranged], "\(name): Home equals Raid")
+                let late = RaidRoleCounts.late(raid)
+                #expect(home.map(\.late) == [late.tanks, late.healers, late.melee, late.ranged], "\(name): Late from late_groups")
+            }
             let damage = try #require(raidTab.first { $0.role == Copy.homeRaidDamage })
             #expect(damage.have == counts.damage)
             #expect(damage.split == Copy.raidTabDamageSplit(melee: counts.melee, ranged: counts.ranged))
         }
         let raid = try RaidFixture.raid()
-        #expect(RaidRoleCounts.of(raid) == RaidRoleCounts(tanks: 3, healers: 6, melee: 7, ranged: 8), "the Late melee is coming")
+        #expect(RaidRoleCounts.of(raid) == RaidRoleCounts(tanks: 3, healers: 6, melee: 6, ranged: 8), "Going only")
+        #expect(RaidRoleCounts.late(raid) == RaidRoleCounts(tanks: 0, healers: 0, melee: 1, ranged: 0), "the Late melee stands beside it")
+        let melee = try #require(HomeFlowPresenter(now: RaidTime.now, clock: RaidTime.clock).tally(raid).first { $0.role == Copy.raidGroupMelee })
+        let meter = try #require(melee.meter)
+        #expect((meter.have, meter.want) == (6, 12))
+        #expect(meter.short == Copy.raidRoleShortBy(n: 6), "short is the target minus Going")
+        #expect(meter.late == Copy.sharedRaidRoleLate(n: 1))
     }
 
     @Test("row 2: Home's compact tally carries the short count; without a target the plain count")
@@ -210,9 +225,10 @@ struct RaidTabFactsTests {
         let tab = RaidsTabModel(service: try EchoRaidService(), cache: NoRaidCache(), now: { RaidTime.now })
         await tab.load()
         guard case let .loaded(loaded) = tab.state else { Issue.record("not loaded"); return }
-        // Not synced is a 60's line (spec 2026-11-10-guild-tab.md 2.1): the fixture's officer is 58, so the root
-        // is read with them at 60, and at 58 the line stays off the tab for officers too.
+        // Not synced is a 60's line (spec 2026-11-10-guild-tab.md 2.1): read at 60, and at 58 the line stays
+        // off the tab for officers too.
         let sixty = RaidsTabState.loaded(loaded.at(level: RaidFlowPresenter.maxLevel))
+        let leveling = RaidsTabState.loaded(loaded.at(level: RaidFlowPresenter.maxLevel - 2))
         let badge = { (officer: Bool) in RaidBadge(count: 0, youUnanswered: false, officer: officer, unanswered: 0, applicants: 0) }
         let synced = [FlowPlayer.key: false]
         func guild(_ officer: Bool, _ state: RaidsTabState = sixty) -> RaidGuildContent? {
@@ -222,8 +238,8 @@ struct RaidTabFactsTests {
         }
         #expect(guild(true)?.notSynced?.keys == [FlowPlayer.key])
         #expect(guild(false)?.notSynced == nil)
-        #expect(guild(true, tab.state)?.notSynced == nil, "under 60 the line stays on the raid page")
-        #expect(guild(false)?.notes == "Bring **flasks**")
+        #expect(guild(true, leveling)?.notSynced == nil, "under 60 the line stays on the raid page")
+        #expect(guild(false)?.notes == "Bring **fire resistance** gear and flasks.", "the fixture raid note")
         #expect(guild(false)?.next?.invites != nil)
     }
 

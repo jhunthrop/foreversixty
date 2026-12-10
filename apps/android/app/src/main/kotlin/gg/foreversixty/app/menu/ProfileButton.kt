@@ -1,6 +1,9 @@
 package gg.foreversixty.app.menu
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.res.painterResource
+import gg.foreversixty.app.designsystem.BrandArt
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
@@ -35,7 +38,7 @@ val LocalOpenMenu = staticCompositionLocalOf<(() -> Unit)?> { null }
 
 /**
  * The profile button at the top left of a tab root's bar (spec 2026-11-08 section 3): the selected
- * character's Battle.net portrait in its faction ring, the person glyph signed out. It opens the menu,
+ * character's ringed class crest in its faction ring (one crest language), the person glyph signed out. It opens the menu,
  * where characters switch.
  */
 @Composable
@@ -43,7 +46,7 @@ fun ProfileButton(session: SessionManager?, modifier: Modifier = Modifier) {
     CharacterButton(currentCharacter(session), modifier)
 }
 
-/** The profile button for [character]: its portrait, else its class crest, in its faction ring; the glyph signed out. */
+/** The profile button for [character]: its class crest in its faction ring; the glyph signed out. */
 @Composable
 fun CharacterButton(character: AccountCharacter?, modifier: Modifier = Modifier) {
     val open = LocalOpenMenu.current ?: return
@@ -58,7 +61,7 @@ fun CharacterButton(character: AccountCharacter?, modifier: Modifier = Modifier)
     ) {
         // The bar is chrome above the content, as the mocks' nav sits outside `main`: its images never count.
         CompositionLocalProvider(LocalParityRecorder provides null) {
-            CharacterPortrait(character?.avatarUrl, character?.faction, SIZE, Modifier.padding((TOUCH - SIZE) / 2))
+            CharacterPortrait(character?.faction, SIZE, Modifier.padding((TOUCH - SIZE) / 2), className = character?.className)
         }
     }
 }
@@ -78,18 +81,24 @@ private fun currentCharacter(session: SessionManager?): AccountCharacter? {
  * Android: `Raid` in the display face).
  */
 @Composable
-fun ProfileBar(session: SessionManager?, title: String? = null) {
-    CharacterBar(currentCharacter(session), title)
+fun ProfileBar(session: SessionManager?, title: String? = null, brand: Boolean = false) {
+    CharacterBar(currentCharacter(session), title, brand)
 }
 
 /** [ProfileBar] for a known [character] (the shell resolves it from the session; tests pass a fixture). */
 @Composable
-fun CharacterBar(character: AccountCharacter?, title: String? = null) {
+fun CharacterBar(character: AccountCharacter?, title: String? = null, brand: Boolean = false) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         CharacterButton(character)
-        if (title != null) Text(title, style = ScaledType.barTitle, color = FsColor.strong, modifier = Modifier.semantics { heading() })
+        if (brand) {
+            Image(painterResource(BrandArt.BrandSeal.res), contentDescription = null, modifier = Modifier.padding(end = FsSpace.space2).size(BRAND_SEAL))
+        }
+        if (title != null) Text(title, style = ScaledType.barTitle, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
     }
 }
+
+/** The brand's oxblood seal beside "Forever Sixty" on Home's bar (board android-1). */
+private val BRAND_SEAL = 36.dp
 
 
 private val SIZE = 32.dp

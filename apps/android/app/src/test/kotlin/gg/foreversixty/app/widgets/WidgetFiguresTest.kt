@@ -128,7 +128,7 @@ class WidgetFiguresTest {
     fun `the widget reads as one sentence to TalkBack`() {
         val figures = WidgetFigures(resources(), ZoneId.of("America/Chicago")).raid(WidgetTestData.snapshot(), WidgetTestData.boardNow)
         assertEquals(
-            "Next raid, Onyxia's Lair, Thursday 8 pm, in 2 days 2 hours. You are In as DPS. 24 of 40 signed up.",
+            "Next raid, Onyxia's Lair, Thursday 8 pm, in 2 days 2 hours. Your answer: Going, as DPS. 24 of 40 signed up.",
             figures.description,
         )
         assertFalse(figures.asksSpec)

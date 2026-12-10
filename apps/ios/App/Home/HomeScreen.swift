@@ -90,8 +90,8 @@ struct HomeTab: View {
             NavigationStack {
                 VStack(alignment: .leading, spacing: 12) {
                     if me != nil {
-                        Text(Copy.signinNoCharsTitle).font(ScaledType.sec).foregroundStyle(FSColor.strong)
-                        Text(Copy.signinNoCharsBody).font(ScaledType.body).foregroundStyle(FSColor.muted)
+                        Text(Copy.signinNoCharsTitle).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
+                        Text(Copy.signinNoCharsBody).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk2)
                     } else if meFailed {
                         Text(Copy.homeAnswerFailed).font(ScaledType.lead).foregroundStyle(FSColor.wipe)
                         SecondaryButton(title: Copy.commonTryAgain, systemImage: "arrow.clockwise") { Task { await loadMe() } }
@@ -100,7 +100,7 @@ struct HomeTab: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(FSColor.bg)
+                .background(FSColor.ledgerSurfaceCanvas)
             }
             .task { await loadMe() }
         }
@@ -217,15 +217,16 @@ struct HomeCharacterScreen: View {
 
     /// What Home draws: the head always, the blocks once `/v1/home` answers.
     private var flowContent: HomeFlowContent {
-        let presenter = HomeFlowPresenter(now: dependencies.flow?.now() ?? Date())
+        let presenter = HomeFlowPresenter(now: dependencies.flow?.now() ?? AppClock.now())
+        let blocks = flow.map { presenter.blocks($0.blocks, $0.inputs) } ?? []
         let phase: HomeFlowPhase = switch flow?.phase {
-        case .loaded: .loaded(flow.map { presenter.blocks($0.blocks, $0.inputs) } ?? [])
+        case .loaded: .loaded(blocks)
         case .failed: .failed
         case .loading, nil: .loading
         }
         return HomeFlowContent(
-            head: presenter.head(character), phase: phase,
-            staleStamp: store.staleSince.map { HomeTime(now: Date()).stamp($0) }, offlineStamp: offlineStamp
+            head: presenter.head(character, guildShown: HomeFlowPresenter.namesGuild(blocks)), phase: phase,
+            staleStamp: store.staleSince.map { HomeTime(now: AppClock.now()).stamp($0) }, offlineStamp: offlineStamp
         )
     }
 
@@ -269,7 +270,7 @@ struct HomeCharacterScreen: View {
 
     private var offlineStamp: String? {
         guard case let .loaded(_, since?) = store.phase else { return nil }
-        return HomeTime(now: Date()).stamp(since)
+        return HomeTime(now: AppClock.now()).stamp(since)
     }
 
 

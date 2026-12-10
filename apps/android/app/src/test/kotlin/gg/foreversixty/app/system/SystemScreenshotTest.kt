@@ -72,7 +72,6 @@ import gg.foreversixty.app.system.offline.OfflineDataScreen
 import gg.foreversixty.app.system.offline.OfflineDataState
 import gg.foreversixty.app.system.offline.OfflineReport
 import gg.foreversixty.app.network.SavedStaticFile
-import java.io.File
 import java.time.Instant
 import org.junit.Rule
 import org.junit.Test
@@ -85,8 +84,7 @@ import gg.foreversixty.app.testing.STRICT_SNAPSHOT
 /**
  * Lane F15's in-app surfaces on a Pixel 9 (412 x 915 dp) at the default size and font scale 2.0:
  * Offline data (F15.4), the three strip states (F15.5), the Guides root bar's search button and
- * Search with Watching and Rankings. Record: ./gradlew :app:recordRoborazziDebug. Each PNG is also
- * copied to design/reviews/2026-11-01-mobile-integration/build/and for the design review.
+ * Search with Watching and Rankings. Record: ./gradlew :app:recordRoborazziDebug.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -118,7 +116,6 @@ class SystemScreenshotTest {
         val file = "$name${if (large) "-large" else ""}-and"
         val path = "src/test/screenshots/system/$file.png"
         compose.onRoot().captureRoboImage(path, roborazziOptions = STRICT_SNAPSHOT)
-        File(path).takeIf { it.exists() }?.copyTo(File(File(REVIEW_DIR).apply { mkdirs() }, "$file.png"), overwrite = true)
     }
 
     /** The guides Offline data counts: Elemental Shaman and Fury Warrior, 2.4 MB together. */
@@ -183,7 +180,7 @@ class SystemScreenshotTest {
     private fun guidesBar(large: Boolean) = capture("f15-guides-search", large, ForeverTab.Home) {
         val index = GuidesTestData.index()
         GuidesRootLayout(GuidesSegment.visible(tiersOn = true), GuidesSegment.Guides, {}, selector = {
-            RootSearchBar({}) { Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { CharacterPortrait(GuidesTestData.lightningbolltz.avatarUrl, GuidesTestData.lightningbolltz.faction, 36.dp) } }
+            RootSearchBar({}) { Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { CharacterPortrait(GuidesTestData.lightningbolltz.faction, 36.dp, className = GuidesTestData.lightningbolltz.className) } }
         }) {
             GuidesHome(GuidesHomeState(Loadable.Loaded(index, null), savedGuides, Guides.yourGuide(index, GuidesTestData.lightningbolltz)), GuidesHomeActions())
         }
@@ -284,8 +281,6 @@ private const val SAVED_AGO = 3_600L
 private const val ELEMENTAL_BYTES = 1_240_000L
 private const val FURY_BYTES = 1_160_000L
 
-/** From apps/android/app (Gradle's test working directory) to the review folder. */
-private const val REVIEW_DIR = "../../../design/reviews/2026-11-01-mobile-integration/build/and"
 
 /** Pixel 9: 412 x 915 dp at 420 dpi. */
 private const val PIXEL_9 = "w412dp-h915dp-normal-long-notround-any-420dpi-keyshidden-nonav"

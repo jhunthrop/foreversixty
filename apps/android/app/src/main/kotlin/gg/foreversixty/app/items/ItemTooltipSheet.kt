@@ -83,7 +83,7 @@ fun ItemTooltipSheet(request: ItemTooltipRequest, catalog: ItemCatalog, onDismis
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false),
-        containerColor = FsColor.raised,
+        containerColor = FsColor.ledgerSurfacePanel,
     ) {
         val opener = LocalItemPageOpener.current
         val more = opener?.let { open ->
@@ -105,7 +105,7 @@ fun ItemTooltipContent(
     onMore: ((ItemLook) -> Unit)? = null,
 ) {
     Column(
-        Modifier.fillMaxWidth().background(FsColor.raised).verticalScroll(rememberScrollState())
+        Modifier.fillMaxWidth().background(FsColor.ledgerSurfacePanel).verticalScroll(rememberScrollState())
             .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -113,7 +113,7 @@ fun ItemTooltipContent(
         when (phase) {
             ItemTooltipPhase.Loading -> {
                 Header(request.fallback, fallbackMeta, request.build)
-                Text(stringResource(R.string.items_loading), style = ScaledType.meta, color = FsColor.muted)
+                Text(stringResource(R.string.items_loading), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
             ItemTooltipPhase.Failed -> {
                 Header(request.fallback, fallbackMeta, request.build)
@@ -136,7 +136,7 @@ private fun Loaded(model: ItemTooltipModel, build: String) {
     model.source?.let { source ->
         Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Label12(stringResource(R.string.tooltip_source))
-            Text(source, style = ScaledType.body, color = FsColor.strong)
+            Text(source, style = ScaledType.body, color = FsColor.ledgerInk1)
         }
     }
     if (model.pickFooter != null || model.alternatives.isNotEmpty()) {
@@ -144,7 +144,7 @@ private fun Loaded(model: ItemTooltipModel, build: String) {
             Label12(stringResource(R.string.tooltip_nextBest))
             Spacer(Modifier.height(8.dp))
             if (model.alternatives.isEmpty()) {
-                Text(stringResource(R.string.tooltip_nothingElse), style = ScaledType.meta, color = FsColor.muted)
+                Text(stringResource(R.string.tooltip_nothingElse), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
             model.alternatives.forEach { alt ->
                 Row(
@@ -155,15 +155,15 @@ private fun Loaded(model: ItemTooltipModel, build: String) {
                     ItemIcon(alt.look.icon, alt.look.quality, build, 36.dp)
                     Column {
                         Text(alt.look.name ?: stringResource(R.string.items_notInData), style = ScaledType.body, color = ItemQuality(alt.look.quality).text)
-                        Text(alt.meta, style = ScaledType.meta, color = FsColor.muted)
-                        alt.source?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+                        Text(alt.meta, style = ScaledType.meta, color = FsColor.ledgerInk2)
+                        alt.source?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
                     }
                 }
                 HorizontalDivider(color = FsColor.lineSoft)
             }
         }
     }
-    model.pickFooter?.let { Text(it, style = ScaledType.meta, color = FsColor.muted) }
+    model.pickFooter?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2) }
 }
 
 /** `More about this item`: opens the item page (spec §3.1, F12.4). */
@@ -174,8 +174,8 @@ private fun MoreAboutRow(onClick: () -> Unit) {
             .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.itemPage_moreAbout), style = ScaledType.bodyStrong, color = FsColor.gold, modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted)
+        Text(stringResource(R.string.itemPage_moreAbout), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2)
     }
 }
 
@@ -191,7 +191,7 @@ private fun Header(look: ItemLook, meta: String, build: String, showsName: Boole
             if (showsName) {
                 Text(look.name ?: stringResource(R.string.items_notInData), style = ScaledType.sec, color = ItemQuality(look.quality).text)
             }
-            Text(meta, style = ScaledType.meta, color = FsColor.muted)
+            Text(meta, style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
 }
@@ -213,7 +213,7 @@ fun ItemTooltipPanel(model: ItemTooltipModel, modifier: Modifier = Modifier, foo
             style = ScaledType.tooltip.copy(fontWeight = FontWeight.Bold, fontSize = 17.sp),
             color = ItemQuality(model.look.quality).text,
         )
-        if (!model.known) Line(stringResource(R.string.items_notInData), FsColor.muted)
+        if (!model.known) Line(stringResource(R.string.items_notInData), FsColor.ledgerInk2)
         model.binds?.let { Line(it) }
         if (model.unique) Line(stringResource(R.string.tooltip_unique))
         if (model.slotName != null || model.typeName != null) Split(model.slotName.orEmpty(), model.typeName.orEmpty())
@@ -233,7 +233,7 @@ fun ItemTooltipPanel(model: ItemTooltipModel, modifier: Modifier = Modifier, foo
         model.setName?.let {
             Spacer(Modifier.height(4.dp))
             Line(it, FsColor.parseGold)
-            model.setBonuses.forEach { bonus -> Line(bonus, FsColor.muted) }
+            model.setBonuses.forEach { bonus -> Line(bonus, FsColor.ledgerInk2) }
         }
         model.itemLevel?.let { Line(it, FsColor.parseGold) }
         footer?.invoke()
@@ -244,13 +244,13 @@ fun ItemTooltipPanel(model: ItemTooltipModel, modifier: Modifier = Modifier, foo
 @Composable
 private fun Split(left: String, right: String) {
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(left, style = ScaledType.tooltip, color = FsColor.strong)
-        Text(right, style = ScaledType.tooltip, color = FsColor.strong)
+        Text(left, style = ScaledType.tooltip, color = FsColor.ledgerInk1)
+        Text(right, style = ScaledType.tooltip, color = FsColor.ledgerInk1)
     }
 }
 
 @Composable
-private fun Line(text: String, color: Color = FsColor.strong) {
+private fun Line(text: String, color: Color = FsColor.ledgerInk1) {
     Text(text, style = ScaledType.tooltip, color = color)
 }
 

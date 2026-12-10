@@ -104,7 +104,7 @@ private fun LazyListScope.nights(
         Text(
             stringResource(R.string.history_footer),
             style = ScaledType.meta,
-            color = FsColor.muted,
+            color = FsColor.ledgerInk2,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 24.dp),
         )
     }
@@ -117,8 +117,8 @@ fun NightRow(facts: NightFacts, copy: HistoryCopy, clock: RaidClock, open: (Nigh
     val label = copy.a11y(facts)
     val text = @Composable { modifier: Modifier ->
         Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = modifier) {
-            Text(facts.row.zone, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(copy.fights(facts), style = ScaledType.meta, color = FsColor.muted, maxLines = if (large) Int.MAX_VALUE else 1, softWrap = large)
+            Text(facts.row.zone, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(copy.fights(facts), style = ScaledType.meta, color = FsColor.ledgerInk2, maxLines = if (large) Int.MAX_VALUE else 1, softWrap = large)
             SizeLine(facts, copy, large)
             if (facts.wasThere) Box(Modifier.padding(top = 4.dp)) { Tag(stringResource(R.string.history_there), FsColor.kill) }
         }
@@ -152,7 +152,7 @@ fun NightRow(facts: NightFacts, copy: HistoryCopy, clock: RaidClock, open: (Nigh
 
 @Composable
 private fun Chevron() {
-    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted, modifier = Modifier.clearAndSetSemantics {})
+    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.clearAndSetSemantics {})
 }
 
 /** `38 raiders · 1 h 47 m` in the body face with tabular figures; one line at the default sizes. */
@@ -161,12 +161,12 @@ private fun SizeLine(facts: NightFacts, copy: HistoryCopy, large: Boolean) {
     val size = copy.size(facts)
     val count = "${facts.size}"
     val line = buildAnnotatedString {
-        withStyle(SpanStyle(color = FsColor.text)) { append(count) }
+        withStyle(SpanStyle(color = FsColor.ledgerInk1)) { append(count) }
         append(size.removePrefix(count))
         append(HistoryCopy.SEPARATOR)
-        withStyle(SpanStyle(color = FsColor.text)) { append(copy.length(facts)) }
+        withStyle(SpanStyle(color = FsColor.ledgerInk1)) { append(copy.length(facts)) }
     }
-    Text(line, style = ScaledType.meta.copy(fontFeatureSettings = TABULAR), color = FsColor.muted, maxLines = if (large) Int.MAX_VALUE else 1, softWrap = large)
+    Text(line, style = ScaledType.meta.copy(fontFeatureSettings = TABULAR), color = FsColor.ledgerInk2, maxLines = if (large) Int.MAX_VALUE else 1, softWrap = large)
 }
 
 @Composable
@@ -184,8 +184,8 @@ private fun MoreRow(more: MoreState, loadMore: () -> Unit) {
                 .padding(horizontal = 16.dp)
                 .semantics(mergeDescendants = true) { role = Role.Button },
         ) {
-            Text(stringResource(R.string.history_more), style = ScaledType.bodyStrong, color = FsColor.gold)
-            if (more == MoreState.Loading) CircularProgressIndicator(color = FsColor.gold, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            Text(stringResource(R.string.history_more), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt)
+            if (more == MoreState.Loading) CircularProgressIndicator(color = FsColor.ledgerMetalGilt, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
         }
         MoreState.Failed -> Column(
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -203,8 +203,8 @@ private fun Empty() {
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier.padding(16.dp).raidQuietCard().padding(16.dp),
     ) {
-        Text(stringResource(R.string.history_empty_title), style = ScaledType.lead, color = FsColor.strong)
-        Text(stringResource(R.string.history_empty_body), style = ScaledType.meta, color = FsColor.muted)
+        Text(stringResource(R.string.history_empty_title), style = ScaledType.lead, color = FsColor.ledgerInk1)
+        Text(stringResource(R.string.history_empty_body), style = ScaledType.meta, color = FsColor.ledgerInk2)
     }
 }
 

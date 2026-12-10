@@ -39,16 +39,16 @@ struct KeyDateRowView: View {
         HStack(alignment: .top, spacing: 12) {
             Text(row.key)
                 .font(ScaledType.tabularMeta.weight(.semibold))
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.7)
                 .frame(minWidth: GuidesLayout.dateBlock.width, minHeight: GuidesLayout.dateBlock.height)
-                .background(FSColor.cardTop, in: .rect(cornerRadius: FSRadius.legacyControl))
-                .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line))
+                .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyControl))
+                .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
             VStack(alignment: .leading, spacing: 3) {
-                Text(row.label).font(ScaledType.name).foregroundStyle(FSColor.strong)
-                if let note = row.note { Text(note).font(ScaledType.meta).foregroundStyle(FSColor.muted) }
-                if let running = row.running { Text(running).font(ScaledType.meta).foregroundStyle(FSColor.gold) }
+                Text(row.label).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
+                if let note = row.note { Text(note).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2) }
+                if let running = row.running { Text(running).font(ScaledType.meta).foregroundStyle(FSColor.ledgerMetalGilt) }
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,11 +64,11 @@ struct ChangelogRowView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Text(row.date).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted).padding(.top, 2)
-            Text(row.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+            Text(row.date).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2).padding(.top, 2)
+            Text(row.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            TagView(text: row.tag, color: FSColor.muted)
+            TagView(text: row.tag, color: FSColor.ledgerInk2)
         }
         .padding(GuidesLayout.cardPadding)
         .frame(minHeight: 56)
@@ -115,16 +115,16 @@ struct ChangelogBlockView: View {
     var body: some View {
         switch block.kind {
         case Self.heading:
-            Text(block.text).font(ScaledType.sec).foregroundStyle(FSColor.strong).accessibilityAddTraits(.isHeader)
+            Text(block.text).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1).accessibilityAddTraits(.isHeader)
                 .fixedSize(horizontal: false, vertical: true)
         case Self.listItem:
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(Self.bullet).foregroundStyle(FSColor.gold).accessibilityHidden(true)
+                Text(Self.bullet).foregroundStyle(FSColor.ledgerMetalGilt).accessibilityHidden(true)
                 Text(block.text).fixedSize(horizontal: false, vertical: true)
             }
-            .font(ScaledType.body).foregroundStyle(FSColor.text)
+            .font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
         default:
-            Text(block.text).font(ScaledType.body).foregroundStyle(FSColor.text).fixedSize(horizontal: false, vertical: true)
+            Text(block.text).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
         }
     }
 }

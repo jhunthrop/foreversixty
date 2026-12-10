@@ -32,7 +32,7 @@ struct ClassCrest: View {
     var body: some View {
         let color = ClassColor.of(className)
         ZStack {
-            Circle().fill(FSColor.raised)
+            Circle().fill(FSColor.ledgerSurfacePanel)
             if let image = BrandImages.crest(className) {
                 Image(uiImage: image).resizable().scaledToFill()
             }
@@ -64,6 +64,63 @@ struct FactionMark: View {
     }
 }
 
+/// A faction's name with its crest before it (owner 2026-12-08: every Alliance or Horde label shows
+/// its crest). The one faction label: lines that name a faction draw it through `FactionFactsLine`.
+struct FactionLabel: View {
+    let faction: String
+    var size: CGFloat = FactionLabel.mark
+
+    static let mark: CGFloat = 16
+
+    /// `Horde` or `Alliance` for the faction's slug.
+    static func word(_ slug: String) -> String {
+        slug.lowercased() == "horde" ? Copy.bisFactionHorde : Copy.bisFactionAlliance
+    }
+
+    var body: some View {
+        HStack(spacing: FSSpace.space1) {
+            FactionMark(faction: faction, size: size)
+            Text(Self.word(faction))
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A facts line that names a faction, `38 members · [crest] Horde · US PvP`: the parts parted by
+/// ` · `, the faction as its label with the crest; it wraps between parts, never inside one. The
+/// caller sets the type and colour.
+struct FactionFactsLine: View {
+    let before: [String]
+    let faction: String?
+    var after: [String] = []
+
+    static let separator = " · "
+
+    var body: some View {
+        WrapLayout(spacing: 0, lineSpacing: FSSpace.space1, centresLines: true) {
+            ForEach(Array(parts.enumerated()), id: \.offset) { index, part in
+                HStack(spacing: 0) {
+                    if index > 0 { Text(Self.separator) }
+                    switch part {
+                    case let .text(text): Text(text)
+                    case let .faction(slug): FactionLabel(faction: slug)
+                    }
+                }
+                .lineLimit(1)
+                .fixedSize()
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private enum Part { case text(String), faction(String) }
+
+    private var parts: [Part] {
+        before.map(Part.text) + (faction.map { [Part.faction($0)] } ?? []) + after.map(Part.text)
+    }
+}
+
 /// The LX seal.
 struct Seal: View {
     let size: CGFloat
@@ -73,7 +130,7 @@ struct Seal: View {
             if let image = BrandImages.seal {
                 Image(uiImage: image).resizable().scaledToFit()
             } else {
-                Circle().stroke(FSColor.gold, lineWidth: 2)
+                Circle().stroke(FSColor.ledgerMetalGilt, lineWidth: 2)
             }
         }
         .frame(width: size, height: size)

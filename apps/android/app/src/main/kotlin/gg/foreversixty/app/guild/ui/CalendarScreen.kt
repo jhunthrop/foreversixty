@@ -103,7 +103,7 @@ fun CalendarContent(state: CalendarScreenState, actions: CalendarActions, back: 
             Text(
                 stringResource(R.string.calendar_footer),
                 style = ScaledType.meta,
-                color = FsColor.muted,
+                color = FsColor.ledgerInk2,
                 modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
             )
         }
@@ -128,14 +128,14 @@ fun CalendarContent(state: CalendarScreenState, actions: CalendarActions, back: 
 @Composable
 private fun ResetDialog(onReset: () -> Unit, onDismiss: () -> Unit) {
     BasicAlertDialog(onDismissRequest = onDismiss) {
-        Surface(shape = RoundedCornerShape(DIALOG_RADIUS), color = FsColor.raised, tonalElevation = 6.dp) {
+        Surface(shape = RoundedCornerShape(DIALOG_RADIUS), color = FsColor.ledgerSurfacePanel, tonalElevation = 6.dp) {
             Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 8.dp)) {
-                Text(stringResource(R.string.calendar_resetAsk), style = ScaledType.lead, color = FsColor.strong)
+                Text(stringResource(R.string.calendar_resetAsk), style = ScaledType.lead, color = FsColor.ledgerInk1)
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                 ) {
-                    TextButton(onDismiss) { Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.nav) }
+                    TextButton(onDismiss) { Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1) }
                     TextButton(onReset) { Text(stringResource(R.string.calendar_resetConfirm), style = ScaledType.bodyStrong, color = FsColor.wipe) }
                 }
             }
@@ -147,7 +147,7 @@ private fun ResetDialog(onReset: () -> Unit, onDismiss: () -> Unit) {
 private fun AccessOffCard(openSettings: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.raidQuietCard().padding(16.dp)) {
         Text(stringResource(R.string.calendar_off), style = ScaledType.bodyStrong, color = FsColor.wipe)
-        Text(stringResource(R.string.calendar_offBody), style = ScaledType.meta, color = FsColor.muted)
+        Text(stringResource(R.string.calendar_offBody), style = ScaledType.meta, color = FsColor.ledgerInk2)
         RaidSecondaryButton(stringResource(R.string.calendar_openSettings), openSettings)
     }
 }
@@ -163,10 +163,10 @@ private fun SyncCard(state: CalendarScreenState, actions: CalendarActions) {
             modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.calendar_switch), style = ScaledType.body, color = FsColor.strong)
-                Text(stringResource(R.string.calendar_switchNote), style = ScaledType.meta, color = FsColor.muted)
+                Text(stringResource(R.string.calendar_switch), style = ScaledType.body, color = FsColor.ledgerInk1)
+                Text(stringResource(R.string.calendar_switchNote), style = ScaledType.meta, color = FsColor.ledgerInk2)
                 when (state.status) {
-                    CalendarStatus.Removed -> Text(stringResource(R.string.calendar_removed), style = ScaledType.meta, color = FsColor.gold)
+                    CalendarStatus.Removed -> Text(stringResource(R.string.calendar_removed), style = ScaledType.meta, color = FsColor.ledgerMetalGilt)
                     CalendarStatus.Failed -> Text(stringResource(R.string.calendar_syncFailed), style = ScaledType.meta, color = FsColor.wipe)
                     else -> Unit
                 }
@@ -176,15 +176,15 @@ private fun SyncCard(state: CalendarScreenState, actions: CalendarActions) {
                 onCheckedChange = actions.onSwitch,
                 enabled = !accessOff,
                 colors = SwitchDefaults.colors(
-                    checkedTrackColor = FsColor.gold,
-                    checkedThumbColor = FsColor.bg,
-                    checkedBorderColor = FsColor.gold,
-                    uncheckedTrackColor = FsColor.raised,
-                    uncheckedThumbColor = FsColor.muted,
-                    uncheckedBorderColor = FsColor.muted,
-                    disabledUncheckedTrackColor = FsColor.raised,
-                    disabledUncheckedThumbColor = FsColor.muted,
-                    disabledUncheckedBorderColor = FsColor.muted,
+                    checkedTrackColor = FsColor.ledgerMetalGilt,
+                    checkedThumbColor = FsColor.ledgerSurfaceCanvas,
+                    checkedBorderColor = FsColor.ledgerMetalGilt,
+                    uncheckedTrackColor = FsColor.ledgerSurfacePanel,
+                    uncheckedThumbColor = FsColor.ledgerInk2,
+                    uncheckedBorderColor = FsColor.ledgerInk2,
+                    disabledUncheckedTrackColor = FsColor.ledgerSurfacePanel,
+                    disabledUncheckedThumbColor = FsColor.ledgerInk2,
+                    disabledUncheckedBorderColor = FsColor.ledgerInk2,
                 ),
                 modifier = Modifier.alpha(if (accessOff) DISABLED_ALPHA else 1f),
             )
@@ -227,21 +227,21 @@ private fun <T> ValueMenu(label: String, current: T, options: List<T>, word: @Co
         if (large) {
             // Largest text: the value under the label.
             Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = modifier) {
-                Text(label, style = ScaledType.body, color = FsColor.strong)
+                Text(label, style = ScaledType.body, color = FsColor.ledgerInk1)
                 MenuValue(value)
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier) {
-                Text(label, style = ScaledType.body, color = FsColor.strong, modifier = Modifier.weight(1f))
+                Text(label, style = ScaledType.body, color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
                 MenuValue(value)
             }
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = GameColors.sheet) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(word(option), style = ScaledType.body, color = FsColor.strong) },
+                    text = { Text(word(option), style = ScaledType.body, color = FsColor.ledgerInk1) },
                     trailingIcon = if (option == current) {
-                        { Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.gold) }
+                        { Icon(Icons.Filled.Check, contentDescription = null, tint = FsColor.ledgerMetalGilt) }
                     } else {
                         null
                     },
@@ -258,8 +258,8 @@ private fun <T> ValueMenu(label: String, current: T, options: List<T>, word: @Co
 @Composable
 private fun MenuValue(value: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(value, style = ScaledType.body, color = FsColor.muted)
-        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(16.dp))
+        Text(value, style = ScaledType.body, color = FsColor.ledgerInk2)
+        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -271,12 +271,12 @@ private fun LinkCard(state: CalendarScreenState, copy: () -> Unit, askReset: () 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             GoldTile(painterResource(R.drawable.ic_link))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.calendar_link), style = ScaledType.bodyStrong, color = FsColor.strong)
-                Text(stringResource(R.string.calendar_linkNote), style = ScaledType.meta, color = FsColor.muted)
+                Text(stringResource(R.string.calendar_link), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+                Text(stringResource(R.string.calendar_linkNote), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
         }
         if (state.link == CalendarLinkState.Elsewhere) {
-            Text(stringResource(R.string.calendar_linkElsewhere), style = ScaledType.meta, color = FsColor.text)
+            Text(stringResource(R.string.calendar_linkElsewhere), style = ScaledType.meta, color = FsColor.ledgerInk1)
         }
         val buttons = @Composable { modifier: Modifier ->
             if (shown) {

@@ -28,7 +28,7 @@ struct ServerRunRowView: View {
             SimSpecMark(icon: face.icon, build: build, size: SimsLayout.serverIcon)
             VStack(alignment: .leading, spacing: 2) {
                 SimRowTitle(face: face)
-                Text(face.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(face.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
                 SimStateLine(face: face, now: now).padding(.top, 2)
                     .accessibilityElement(children: .combine)
@@ -55,7 +55,7 @@ struct ServerRunRowView: View {
             .accessibilityLabel("\(rerunTitle), \(face.title)")
             .padding(.top, 8)
         if offline {
-            Text(Copy.simsOffline).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(Copy.simsOffline).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         } else if rerun == .failed {
             Text(Copy.simsRunAgainFailed).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
                 .accessibilityAddTraits(.isStaticText)
@@ -96,7 +96,7 @@ struct MySimRowView: View {
             VStack(alignment: .leading, spacing: 2) {
                 SimRowTitle(face: face)
                 SimStateText(face: face, now: now)
-                Text(SimsCopy.origin(face.row)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(SimsCopy.origin(face.row)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if chevron { SimChevron() }
@@ -112,7 +112,7 @@ struct MySimRowView: View {
 struct SimChevron: View {
     var body: some View {
         Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(FSColor.muted).frame(height: 36).accessibilityHidden(true)
+            .foregroundStyle(FSColor.ledgerInk2).frame(height: 36).accessibilityHidden(true)
     }
 }
 

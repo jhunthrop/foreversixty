@@ -151,6 +151,7 @@ struct HomeFlowLogicTests {
             specName: "Fury", level: 60, guild: "Olympus XXVII", faction: "alliance"
         )
         #expect(presenter.head(sixty).facts == ["Level 60 Fury Warrior", "Olympus XXVII"])
+        #expect(presenter.head(sixty, guildShown: true).facts == ["Level 60 Fury Warrior"], "the raid plate names the guild; Home says it once")
         let leveler = HomeCharacter(
             key: "us/normal/felsnap", region: "us", ruleset: "normal", name: "Felsnap", race: "dwarf", className: "hunter",
             specName: "Beast Mastery", level: 34, guild: nil, faction: "alliance"
@@ -216,13 +217,15 @@ struct HomeFlowLogicTests {
     @Test("Next upgrades: the meta counts every upgrade and the total, the stamp says when and from where")
     func upgradesMeta() throws {
         let home = try HomeFixtures.home()
-        let fixed = HomeFlowPresenter(now: HomeFixtures.now, clock: RaidClock(zone: Self.zone))
+        // The app story's clock: the fixture synced at 16:15, so the stamp reads in hours.
+        let storyNow = try Date("2026-12-19T20:48:00Z", strategy: .iso8601)
+        let fixed = HomeFlowPresenter(now: storyNow, clock: RaidClock(zone: Self.zone))
         let content = fixed.upgrades(home, limit: 3, bestRun: nil)
         // Round 7: the house format, whole from 100 (`+158 DPS` for 157.6).
         #expect(content.meta == "12 upgrades · +103 DPS")
         #expect(content.stamp?.hasPrefix("Synced ") == true)
         #expect(content.stamp?.hasSuffix(" from the addon") == true)
-        #expect(content.stamp?.contains("2") == true, "synced two hours before HomeFixtures.now")
+        #expect(content.stamp?.contains("4 h") == true, "synced four hours before the story's clock")
     }
 
     @Test("round 7: Home's gains in the house format: whole from 100, one decimal below")

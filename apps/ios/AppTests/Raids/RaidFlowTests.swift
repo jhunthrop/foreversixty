@@ -182,7 +182,7 @@ struct RaidFlowLogicTests {
         #expect(content.listMeta == "3 of \(raid.signups.count + raid.notSigned.count), healers first")
         #expect(content.bench.map(\.name) == ["Varkas"])
         #expect(content.benchTitle == "Healers on the bench")
-        #expect(content.benchNote == "If Mira and Varkas are In, healers are full.")
+        #expect(content.benchNote == "If Mira and Varkas are \(Copy.sharedRaidAnswerGoing), healers are full.")
     }
 
     @Test("a mark stays on its row with Undo and moves the counts; the mention then names everyone left")
@@ -192,7 +192,7 @@ struct RaidFlowLogicTests {
         let content = presenter.content(filter: .notAnswered)
         #expect(content.rows.first?.marked == .signedIn)
         #expect(content.chips.first?.title == "Not answered 2")
-        #expect(content.chips[1].title == "In \(raid.signups.filter { $0.state == "in" }.count + 1)")
+        #expect(content.chips[1].title == "\(Copy.sharedRaidAnswerGoing) \(raid.signups.filter { $0.state == "in" }.count + 1)")
         #expect(presenter.shortRole?.missing == 1)
         #expect(content.mention?.role == nil)
         #expect(content.mention?.preview.hasPrefix("@Zulmara @Brokk: ") == true)
@@ -210,7 +210,7 @@ struct RaidFlowLogicTests {
 
     @Test("last week's answer in words")
     func lastWeek() {
-        #expect(NotAnsweredPresenter.lastWeek("in") == "was In last week")
+        #expect(NotAnsweredPresenter.lastWeek("in") == "was \(Copy.sharedRaidAnswerGoing) last week")
         #expect(NotAnsweredPresenter.lastWeek("missed") == "missed last week")
         #expect(NotAnsweredPresenter.lastWeek(nil) == "new this week")
     }
@@ -265,15 +265,18 @@ struct RaidFlowLogicTests {
         #expect(composer.content(.signedOut, extras: RaidRootExtras()) == .signedOut)
     }
 
+    static let levelingMember = 58
+
     @Test("the root: a guild member under 60 sees the guild's raid, not the leveler")
     func guildMemberUnder60() async throws {
         let tab = RaidsTabModel(service: FakeRaidService(), cache: NoRaidCache(), now: { RaidTime.now })
         await tab.load()
         guard case let .loaded(content) = tab.state else { Issue.record("not loaded"); return }
-        #expect((content.character.level ?? RaidFlowPresenter.maxLevel) < RaidFlowPresenter.maxLevel)
+        // The fixture's raider is 60; the member here is read at 58.
+        let member = RaidsTabState.loaded(content.at(level: Self.levelingMember))
         var extras = RaidRootExtras()
         extras.ready = try RaidFixture.load(ReadyCheck.self, "character.ready")
-        guard case let .guild(guild) = RaidRootComposer(presenter: presenter).content(tab.state, extras: extras) else {
+        guard case let .guild(guild) = RaidRootComposer(presenter: presenter).content(member, extras: extras) else {
             Issue.record("expected the guild's raid")
             return
         }

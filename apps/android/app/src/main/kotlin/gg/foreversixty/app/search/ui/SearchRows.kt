@@ -99,7 +99,7 @@ fun titleColor(target: SearchTarget): Color = when (target) {
     is SearchTarget.Item -> ItemQuality(target.item.quality).text
     is SearchTarget.Character -> classColor(target.character.className)
     is SearchTarget.Guide -> classColor(target.guide.className)
-    is SearchTarget.Talent -> FsColor.strong
+    is SearchTarget.Talent -> FsColor.ledgerInk1
 }
 
 /** The row's leading art: item icon 40, ringed crest 36, spec icon 36 or talent icon 36. */
@@ -117,7 +117,7 @@ fun TargetIcon(target: SearchTarget, build: String) {
 @Composable
 fun TalentIcon(icon: String, name: String, build: String, size: Dp) {
     val shape = RoundedCornerShape(FsRadius.legacyPill)
-    Box(Modifier.size(size).clip(shape).background(FsColor.cardTop).border(1.dp, GameColors.iconLine, shape)) {
+    Box(Modifier.size(size).clip(shape).background(FsColor.ledgerSurfacePanel).border(1.dp, GameColors.iconLine, shape)) {
         GameIconImage(icon, build, size, fallback = name.take(2))
     }
 }
@@ -139,9 +139,9 @@ fun TargetRow(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.Center) {
                 Text(title, style = ScaledType.lead.copy(fontWeight = FontWeight.Medium), color = titleColor)
-                youTag?.let { Tag(it, FsColor.gold, Modifier.align(Alignment.CenterVertically)) }
+                youTag?.let { Tag(it, FsColor.ledgerMetalGilt, Modifier.align(Alignment.CenterVertically)) }
             }
-            Text(meta, style = ScaledType.body, color = FsColor.muted)
+            Text(meta, style = ScaledType.body, color = FsColor.ledgerInk2)
         }
         Trailing(trailing)
     }
@@ -152,12 +152,12 @@ fun TargetRow(
 fun LinkRow(@DrawableRes icon: Int, label: String, trailing: RowTrailing = RowTrailing.Chevron, onClick: () -> Unit) {
     TappableRow(onClick, minHeight = SearchLayout.linkRowHeight) {
         Box(
-            Modifier.size(SearchLayout.tile).background(FsColor.cardTop, RoundedCornerShape(FsRadius.legacyControl)),
+            Modifier.size(SearchLayout.tile).background(FsColor.ledgerSurfacePanel, RoundedCornerShape(FsRadius.legacyControl)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(icon), contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(18.dp))
+            Icon(painterResource(icon), contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(18.dp))
         }
-        Text(label, style = ScaledType.lead.copy(fontWeight = FontWeight.Medium), color = FsColor.strong, modifier = Modifier.weight(1f))
+        Text(label, style = ScaledType.lead.copy(fontWeight = FontWeight.Medium), color = FsColor.ledgerInk1, modifier = Modifier.weight(1f))
         Trailing(trailing)
     }
 }
@@ -180,12 +180,12 @@ fun Trailing(trailing: RowTrailing) {
         RowTrailing.None -> Unit
         RowTrailing.Chevron -> Chevron()
         RowTrailing.External -> Icon(
-            painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.muted, modifier = Modifier.size(18.dp),
+            painterResource(R.drawable.ic_open_external), contentDescription = null, tint = FsColor.ledgerInk2, modifier = Modifier.size(18.dp),
         )
     }
 }
 
 @Composable
 fun Chevron() {
-    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.muted)
+    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = FsColor.ledgerInk2)
 }

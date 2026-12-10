@@ -38,8 +38,8 @@ struct NotAnsweredView: View {
             list
             if let benchTitle = content.benchTitle { bench(benchTitle) }
             if content.actionable {
-                let link = Text(Copy.raidNaSiteLink).foregroundStyle(FSColor.gold).font(.custom(FSFont.bodySemibold, size: 13))
-                Text("\(Text(Copy.raidNaSite).foregroundStyle(FSColor.muted)) \(link)")
+                let link = Text(Copy.raidNaSiteLink).foregroundStyle(FSColor.ledgerMetalGilt).font(.custom(FSFont.bodySemibold, size: 13))
+                Text("\(Text(Copy.raidNaSite).foregroundStyle(FSColor.ledgerInk2)) \(link)")
                     .type(FSType.small)
                     .onTapGesture(perform: actions.editOnSite)
                     .accessibilityAddTraits(.isLink)
@@ -78,12 +78,12 @@ struct NotAnsweredView: View {
             if let status { SmallText(status).padding(.top, RaidFlowSpacing.line) }
             Text(mention.preview)
                 .type(TypeRole(face: FSFont.body, size: 14, lineHeight: 20, scalesWith: .subheadline))
-                .foregroundStyle(FSColor.text)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.vertical, 10)
                 .padding(.horizontal, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .overlay(alignment: .leading) { Rectangle().fill(FSColor.line).frame(width: Self.previewRule) }
+                .overlay(alignment: .leading) { Rectangle().fill(FSColor.ledgerLineInset).frame(width: Self.previewRule) }
                 .padding(.top, Self.previewTop)
         }
     }
@@ -119,7 +119,7 @@ struct NotAnsweredView: View {
                     SmallText(Copy.raidNaMarked(state: marked.label) + " · ")
                     Button(Copy.raidNaUndo) { actions.undo(row) }
                         .font(.custom(FSFont.bodySemibold, size: 13, relativeTo: .footnote))
-                        .foregroundStyle(FSColor.gold)
+                        .foregroundStyle(FSColor.ledgerMetalGilt)
                 }
             } else {
                 switch rowActions {

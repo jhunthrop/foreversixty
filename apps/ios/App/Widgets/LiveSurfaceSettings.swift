@@ -53,11 +53,11 @@ struct LiveSurfaceSettingsView: View {
                 }
             }
             .font(ScaledType.body)
-            .foregroundStyle(FSColor.text)
+            .foregroundStyle(FSColor.ledgerInk1)
             .tint(FSColor.kill)
             .padding(.horizontal, 16)
-            .background(FSColor.raised, in: .rect(cornerRadius: FSRadius.legacyControl))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.line))
+            .background(FSColor.ledgerSurfacePanel, in: .rect(cornerRadius: FSRadius.legacyControl))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(FSColor.ledgerLineInset))
             .padding(.horizontal, 16)
             .padding(.top, 22)
         }

@@ -44,7 +44,7 @@ struct ApplicantView: View {
         }
         if let note = content.note {
             FSSection(Copy.raidApplicantNote) {
-                Text(note).type(FSType.prose).foregroundStyle(FSColor.text)
+                Text(note).type(FSType.prose).foregroundStyle(FSColor.ledgerInk1)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, RaidFlowSpacing.line)
             }
@@ -79,13 +79,13 @@ struct ApplicantView: View {
 
     @ViewBuilder
     private func acceptedBody(_ accepted: String) -> some View {
-        Text(accepted).type(FSType.lead).foregroundStyle(FSColor.strong)
+        Text(accepted).type(FSType.lead).foregroundStyle(FSColor.ledgerInk1)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, FSSpace.space3)
         HStack(spacing: FSSpace.space2) {
             Text(content.invite)
                 .font(.system(size: 14, weight: .medium, design: .monospaced))
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .textSelection(.enabled)
             Button(Copy.raidApplicantCopy) { actions.copy(content.invite) }
@@ -93,7 +93,7 @@ struct ApplicantView: View {
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 12)
-        .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.line, lineWidth: FSStroke.hairline))
+        .overlay(RoundedRectangle(cornerRadius: FSRadius.control).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline))
         .padding(.top, FSSpace.space2)
         SmallText(content.after).padding(.top, FSSpace.space3)
     }
@@ -124,11 +124,11 @@ struct ApplicantFigures: View {
             // The figures sit on the painted ground: the label and unit in mutedGround (Android FlowFigures).
             Text(figure.label)
                 .type(FSType.label)
-                .foregroundStyle(FSColor.mutedGround)
+                .foregroundStyle(FSColor.ledgerInk2)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(figure.value).type(FSType.figure).foregroundStyle(FSColor.strong).frame(height: figureLine)
+                Text(figure.value).type(FSType.figure).foregroundStyle(FSColor.ledgerInk1).frame(height: figureLine)
                 if let unit = figure.unit {
-                    Text(unit).font(.custom(FSFont.bodySemibold, size: 13, relativeTo: .footnote)).foregroundStyle(FSColor.mutedGround)
+                    Text(unit).font(.custom(FSFont.bodySemibold, size: 13, relativeTo: .footnote)).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
         }

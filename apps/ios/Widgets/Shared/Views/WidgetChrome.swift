@@ -9,8 +9,8 @@ import WidgetKit
 struct WidgetCard: View {
     var body: some View {
         ZStack {
-            LinearGradient(colors: [FSColor.cardTop, FSColor.raised], startPoint: .top, endPoint: .bottom)
-            RoundedRectangle(cornerRadius: WidgetMetrics.radius).strokeBorder(FSColor.lineCard, lineWidth: 1)
+            LinearGradient(colors: [FSColor.ledgerSurfacePanel, FSColor.ledgerSurfacePanel], startPoint: .top, endPoint: .bottom)
+            RoundedRectangle(cornerRadius: WidgetMetrics.radius).strokeBorder(FSColor.lineSoft, lineWidth: 1)
         }
     }
 }
@@ -59,7 +59,7 @@ struct WidgetFrame<Content: View>: View {
 /// The seal and the gold micro label a widget opens with: `Next raid`.
 struct WidgetHeader: View {
     let title: String
-    var color: Color = FSColor.gold
+    var color: Color = FSColor.ledgerMetalGilt
 
     var body: some View {
         HStack(spacing: 6) {
@@ -83,9 +83,9 @@ struct WidgetTag: View {
     static func color(_ kind: WidgetTagKind) -> Color {
         switch kind {
         case .in: FSColor.kill
-        case .notSignedUp, .chooseSpec: FSColor.gold
+        case .notSignedUp, .chooseSpec: FSColor.ledgerMetalGilt
         case .cancelled: FSColor.wipe
-        case .late, .bench, .maybe, .out, .locked: FSColor.muted
+        case .late, .bench, .maybe, .out, .locked: FSColor.ledgerInk2
         }
     }
 }
@@ -113,7 +113,7 @@ struct WidgetItemIcon: View {
         let tinted = renderingMode == .accented
         let color = tinted ? Color.white.opacity(0.8) : ItemQuality(value: quality).border
         ZStack {
-            RoundedRectangle(cornerRadius: 6).fill(FSColor.cardTop)
+            RoundedRectangle(cornerRadius: 6).fill(FSColor.ledgerSurfacePanel)
             if let image = icons.image(icon) {
                 // Tinted home screens: the art stays visible, desaturated, instead of a flat tint.
                 Image(uiImage: image).resizable().widgetAccentedRenderingMode(.desaturated).scaledToFill()

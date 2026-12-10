@@ -47,7 +47,7 @@ struct NotAnsweredScreen: View {
                 )
                     .overlay(alignment: .bottom) {
                         if let error = model.error {
-                            SmallText(error, color: FSColor.wipe).padding(FSSpace.space3).background(FSColor.raised)
+                            SmallText(error, color: FSColor.wipe).padding(FSSpace.space3).background(FSColor.ledgerSurfacePanel)
                         }
                     }
             } else {

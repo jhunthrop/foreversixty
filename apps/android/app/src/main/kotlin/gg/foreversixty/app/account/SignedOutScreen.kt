@@ -65,11 +65,11 @@ fun SignedOutScreen(
                 verticalArrangement = Arrangement.spacedBy(FsSpace.space4),
             ) {
                 Seal(64.dp)
-                Text(stringResource(R.string.app_name), style = ScaledType.wordmark, color = FsColor.strong)
+                Text(stringResource(R.string.app_name), style = ScaledType.wordmark, color = FsColor.ledgerInk1)
                 Text(
                     stringResource(heading),
                     style = ScaledType.title,
-                    color = FsColor.strong,
+                    color = FsColor.ledgerInk1,
                     modifier = Modifier.semantics { this.heading() },
                 )
             }
@@ -77,10 +77,10 @@ fun SignedOutScreen(
                 Modifier.padding(FsSpace.space4).fillMaxWidth().panel().padding(FsSpace.space4),
                 verticalArrangement = Arrangement.spacedBy(FsSpace.space4),
             ) {
-                Text(stringResource(line), style = ScaledType.body, color = FsColor.text)
+                Text(stringResource(line), style = ScaledType.body, color = FsColor.ledgerInk1)
                 BrandButton(stringResource(R.string.signin_button), BrandButtonKind.Primary, onSignIn, busy = signingIn)
                 BrandButton(stringResource(R.string.signin_pickClass), BrandButtonKind.Quiet, onPickClass)
-                Text(stringResource(R.string.signin_pickClassNote), style = ScaledType.meta, color = FsColor.muted)
+                Text(stringResource(R.string.signin_pickClassNote), style = ScaledType.meta, color = FsColor.ledgerInk2)
             }
         }
         if (notice != null) {
@@ -98,9 +98,9 @@ fun ImportScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Seal(64.dp)
-        Text(stringResource(R.string.signin_importTitle), style = ScaledType.h2, color = FsColor.strong, textAlign = TextAlign.Center)
-        Text(stringResource(R.string.signin_importBody), style = ScaledType.body, color = FsColor.text, textAlign = TextAlign.Center)
-        LinearProgressIndicator(Modifier.width(160.dp).height(8.dp), color = FsColor.gold, trackColor = FsColor.lineSoft)
+        Text(stringResource(R.string.signin_importTitle), style = ScaledType.h2, color = FsColor.ledgerInk1, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.signin_importBody), style = ScaledType.body, color = FsColor.ledgerInk1, textAlign = TextAlign.Center)
+        LinearProgressIndicator(Modifier.width(160.dp).height(8.dp), color = FsColor.ledgerMetalGilt, trackColor = FsColor.lineSoft)
     }
 }
 
@@ -114,10 +114,10 @@ fun NoCharactersScreen(onGetAddon: () -> Unit) {
         Text(
             stringResource(R.string.signin_noChars_title),
             style = ScaledType.h2,
-            color = FsColor.strong,
+            color = FsColor.ledgerInk1,
             modifier = Modifier.semantics { heading() },
         )
-        Text(stringResource(R.string.signin_noChars_body), style = ScaledType.body, color = FsColor.text)
+        Text(stringResource(R.string.signin_noChars_body), style = ScaledType.body, color = FsColor.ledgerInk1)
         BrandButton(stringResource(R.string.shared_cta_getAddonAndCompanion), BrandButtonKind.Secondary, onGetAddon, Modifier.fillMaxWidth())
     }
 }

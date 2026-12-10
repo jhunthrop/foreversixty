@@ -42,7 +42,7 @@ struct PickMainView: View {
             .padding(.bottom, FSSpace.space6)
             .parityContent()
         }
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
     }
 
     private var chosen: AccountCharacter? { characters.first { $0.key == selection } }
@@ -106,7 +106,7 @@ struct FirstPermissionView: View {
             .padding(.horizontal, FSSpace.gutterPhone)
             .parityContent()
         }
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
     }
 }
 
@@ -149,7 +149,7 @@ struct FirstRunHost: ViewModifier {
                         )
                     }
                 }
-                .tint(FSColor.gold)
+                .tint(FSColor.ledgerMetalGilt)
             }
             .onChange(of: session.phase.me, initial: true) { _, me in model.update(me: me) }
     }

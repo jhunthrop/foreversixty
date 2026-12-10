@@ -4,18 +4,16 @@ import UIKit
 // The flat system's primitives (mobile redesign spec 3.4), named after the web's `ui/*` so a grep
 // finds all three. Each reads tokens only and reports its parity region or item.
 
-/// `ui/Button` (round 5, web lib/ui/button.ts): 44 pt, 13/16 700 in sentence case, the 6 pt control
-/// radius; primary their teal with the teal edge, secondary their blue, quiet the rule outline (the
-/// action beside a primary, as Android's), ghost the gold text, danger the wipe outline. One primary
-/// per screen.
+/// `ui/Button` in the dark ledger (ledger.css `.btn`): the chamfered metal, 42 pt inside the 44 pt
+/// target, 15 pt 600 in sentence case; primary the oxblood enamel, secondary and the quiet action
+/// beside a primary bronze, danger blackened iron, ghost the gilt text link. One primary per screen.
 public struct FSButtonStyle: ButtonStyle {
     public enum Kind: Sendable { case primary, secondary, quiet, danger, ghost }
 
     public static let padX: CGFloat = 18
     /// The side padding of a button in a row of equal buttons.
     public static let padXTight: CGFloat = 4
-    private static let labelSize: CGFloat = 13
-    private static let labelTracking: CGFloat = 0.01
+    private static let labelSize: CGFloat = 15
 
     private let kind: Kind
     private let fullWidth: Bool
@@ -37,45 +35,29 @@ public struct FSButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.custom(FSFont.bodyBold, size: Self.labelSize, relativeTo: .subheadline))
-            .tracking(Self.labelTracking * Self.labelSize)
+            .font(.custom(FSFont.bodySemibold, size: Self.labelSize, relativeTo: .subheadline))
             .multilineTextAlignment(.center)
-            .foregroundStyle(foreground.opacity(isEnabled ? 1 : 0.5))
-            .padding(.horizontal, padX)
-            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: small ? Self.smallHeight : FSTarget.min)
-            .background(background(pressed: configuration.isPressed), in: .rect(cornerRadius: Theme.Radius.control))
-            .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).strokeBorder(border, lineWidth: FSStroke.hairline))
+            .padding(.horizontal, ledgerKind == .quiet ? 0 : padX)
+            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: small ? Self.smallHeight : Self.height)
+            .ledgerButtonFace(ledgerKind, pressed: configuration.isPressed, enabled: isEnabled)
+            .frame(minHeight: FSTarget.min)
             .contentShape(.rect)
             .parityItem(.button)
     }
 
-    private var foreground: Color {
+    /// The ledger metal each kind takes: the outline action beside a primary is bronze, the gold
+    /// text the gilt link.
+    private var ledgerKind: LedgerButtonKind {
         switch kind {
-        case .primary, .secondary: FSColor.strong
-        case .quiet: FSColor.cream
-        case .danger: FSColor.wipe
-        case .ghost: FSColor.gold
+        case .primary: .primary
+        case .secondary, .quiet: .secondary
+        case .danger: .danger
+        case .ghost: .quiet
         }
     }
 
-    private func background(pressed: Bool) -> Color {
-        switch kind {
-        case .primary: pressed ? FSColor.tealEdge : FSColor.teal
-        case .secondary: pressed ? FSColor.blueEdge : FSColor.blue
-        case .quiet, .danger, .ghost: pressed ? FSColor.pressed : .clear
-        }
-    }
-
-    private var border: Color {
-        switch kind {
-        case .primary: FSColor.tealEdge
-        case .secondary: FSColor.blueEdge
-        // The cream frame line: the rule's slate disappears on the painted ground.
-        case .quiet: FSColor.frameLine
-        case .danger: FSColor.wipe.opacity(0.4)
-        case .ghost: .clear
-        }
-    }
+    /// A full-size ledger button (`.btn`): 42 pt inside its 44 pt target.
+    static let height: CGFloat = 42
 }
 
 /// `ui/Button` as a view.
@@ -189,7 +171,7 @@ public extension PageHeader where Lead == EmptyView, Meta == EmptyView {
 /// painted ground (`screenGround()`) provides `mutedGround`, AA there, and a panel restores `muted`.
 /// Android: `LocalSubInk`.
 private struct SubInkKey: EnvironmentKey {
-    static let defaultValue = FSColor.muted
+    static let defaultValue = FSColor.ledgerInk2
 }
 
 public extension EnvironmentValues {
@@ -290,7 +272,7 @@ public struct FSRow<Lead: View, Trail: View>: View {
 
     public init(
         title: String,
-        titleColor: Color = FSColor.strong,
+        titleColor: Color = FSColor.ledgerInk1,
         sub: String? = nil,
         detail: String? = nil,
         selected: Bool = false,
@@ -335,9 +317,9 @@ public struct FSRow<Lead: View, Trail: View>: View {
         // The web's border-box: the minimum includes the hairline, which takes its own point.
         .frame(minHeight: (density == .slim ? FSSize.rowSlim : FSSize.row) - FSStroke.hairline)
         .padding(.bottom, FSStroke.hairline)
-        .background(selected ? FSColor.selected : .clear)
+        .background(selected ? FSColor.ledgerMetalGilt.opacity(0.12) : .clear)
         .overlay(alignment: .leading) {
-            if selected { Rectangle().fill(FSColor.gold).frame(width: FSStroke.selection) }
+            if selected { Rectangle().fill(FSColor.ledgerMetalGilt).frame(width: FSStroke.selection) }
         }
         .overlay(alignment: .bottom) { Hairline() }
         .contentShape(.rect)
@@ -349,7 +331,7 @@ public struct FSRow<Lead: View, Trail: View>: View {
 
 public extension FSRow where Trail == EmptyView {
     init(
-        title: String, titleColor: Color = FSColor.strong, sub: String? = nil, detail: String? = nil, selected: Bool = false,
+        title: String, titleColor: Color = FSColor.ledgerInk1, sub: String? = nil, detail: String? = nil, selected: Bool = false,
         density: Density = .regular, inset: CGFloat = FSSpace.rowPadX, @ViewBuilder lead: () -> Lead
     ) {
         self.init(
@@ -383,19 +365,19 @@ public struct FSTag: View {
 
     private var color: Color {
         switch tone {
-        case .gold: FSColor.gold
+        case .gold: FSColor.ledgerMetalGilt
         case .kill: FSColor.kill
         case .wipe: FSColor.wipe
-        case .muted: FSColor.muted
+        case .muted: FSColor.ledgerInk2
         }
     }
 
     private var border: Color {
         switch tone {
-        case .gold: FSColor.gold
+        case .gold: FSColor.ledgerMetalGilt
         case .kill: FSColor.kill.opacity(0.4)
         case .wipe: FSColor.wipe.opacity(0.4)
-        case .muted: FSColor.line
+        case .muted: FSColor.ledgerLineInset
         }
     }
 }

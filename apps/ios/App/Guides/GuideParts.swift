@@ -54,13 +54,13 @@ struct StatChipView: View {
         HStack(spacing: 8) {
             Text("\(chip.number)")
                 .font(Font.custom(FSFont.bodySemibold, size: number).monospacedDigit())
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .frame(width: disc, height: disc)
-                .background(FSColor.cardTop, in: .circle)
-                .overlay(Circle().stroke(FSColor.line))
+                .background(FSColor.ledgerSurfacePanel, in: .circle)
+                .overlay(Circle().stroke(FSColor.ledgerLineInset))
             Text(chip.stat)
                 .font(ScaledType.bodyStrong)
-                .foregroundStyle(FSColor.text)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.leading, 7)
@@ -99,10 +99,10 @@ struct GuideLines: View {
                 Label12(title).accessibilityAddTraits(.isHeader)
                 ForEach(lines, id: \.self) { line in
                     HStack(alignment: .firstTextBaseline, spacing: FSSpace.space2) {
-                        Circle().fill(FSColor.muted).frame(width: Self.dot, height: Self.dot)
+                        Circle().fill(FSColor.ledgerInk2).frame(width: Self.dot, height: Self.dot)
                             .alignmentGuide(.firstTextBaseline) { $0[.bottom] + Self.dot }
                             .accessibilityHidden(true)
-                        Text(line).font(ScaledType.body).foregroundStyle(FSColor.text)
+                        Text(line).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -120,10 +120,10 @@ struct GuideLinkRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                Text(text).font(ScaledType.bodyStrong).foregroundStyle(FSColor.gold)
+                Text(text).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: systemImage).font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: systemImage).font(.system(size: 13, weight: .semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, GuidesLayout.cardPadding)
@@ -151,9 +151,9 @@ struct GuideSources: View {
                     }
                 }
             } label: {
-                Text(Copy.guidesSources).font(ScaledType.bodyStrong).foregroundStyle(FSColor.nav)
+                Text(Copy.guidesSources).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
             }
-            .tint(FSColor.muted)
+            .tint(FSColor.ledgerInk2)
             .padding(GuidesLayout.cardPadding)
             .quietCard()
         }
@@ -166,9 +166,9 @@ struct GuidesNotCached: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "icloud.and.arrow.down").font(.system(size: GuidesLayout.glyph)).foregroundStyle(FSColor.muted)
+            Image(systemName: "icloud.and.arrow.down").font(.system(size: GuidesLayout.glyph)).foregroundStyle(FSColor.ledgerInk2)
                 .accessibilityHidden(true)
-            Text(text).font(ScaledType.lead).foregroundStyle(FSColor.text).fixedSize(horizontal: false, vertical: true)
+            Text(text).font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)

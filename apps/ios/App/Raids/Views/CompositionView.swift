@@ -25,9 +25,9 @@ struct CompositionView: View {
                 HStack(spacing: 8) {
                     ClassCrest(className: line.className, size: 24)
                     Text(line.name).font(ScaledType.meta).lineLimit(1).minimumScaleFactor(0.7)
-                        .foregroundStyle(line.count == 0 ? FSColor.muted : ClassColor.of(line.className))
+                        .foregroundStyle(line.count == 0 ? FSColor.ledgerInk2 : ClassColor.of(line.className))
                     Text("\(line.count)").font(ScaledType.tabularMeta)
-                        .foregroundStyle(line.count == 0 ? FSColor.muted : FSColor.strong)
+                        .foregroundStyle(line.count == 0 ? FSColor.ledgerInk2 : FSColor.ledgerInk1)
                 }
             }
         }
@@ -44,7 +44,7 @@ struct CompositionView: View {
 
     private var roleTexts: some View {
         ForEach(read.roles, id: \.self) { role in
-            Text(role).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+            Text(role).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
         }
     }
 
@@ -55,7 +55,7 @@ struct CompositionView: View {
                 ForEach(read.buffs) { BuffTile(buff: $0) }
             }
             Text(read.buffSummary).font(ScaledType.meta)
-                .foregroundStyle(read.buffs.allSatisfy(\.present) ? FSColor.kill : FSColor.muted)
+                .foregroundStyle(read.buffs.allSatisfy(\.present) ? FSColor.kill : FSColor.ledgerInk2)
         }
     }
 }
@@ -69,7 +69,7 @@ struct BuffTile: View {
     var body: some View {
         VStack(spacing: 3) {
             GameIcon(
-                stem: buff.icon, size: 36, border: buff.present ? FSColor.kill.opacity(0.6) : FSColor.line,
+                stem: buff.icon, size: 36, border: buff.present ? FSColor.kill.opacity(0.6) : FSColor.ledgerLineInset,
                 dimmed: !buff.present
             )
             GameIconLabel(text: buff.label, dimmed: !buff.present).fixedSize()

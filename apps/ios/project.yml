@@ -239,15 +239,27 @@ targets:
       - path: Widgets/Shared/AppGroupClient.swift
       - path: Widgets/Shared/Intents/IntentCalls.swift
       - path: Widgets/Shared/Push/RaidPushAnswer.swift
+      - path: Widgets/Shared/Views/RaidPushPlateView.swift
+      - path: Widgets/Shared/RaidRoleCounts.swift
+      - path: Widgets/Shared/AppClock.swift
+      - path: Widgets/Shared/RaidSpan.swift
+      - path: Widgets/Shared/RaidClock.swift
       - path: App/Generated/Copy.swift
       - path: App/Localizable.xcstrings
       - path: ../../docs/contracts/fixtures/app
         name: Fixtures
         type: folder
         buildPhase: resources
+      # The plate's faces and the ledger's leather and gilt (dark ledger ios-7).
+      - path: ../shared/fonts
+        name: Fonts
+        buildPhase: resources
+        excludes: ["*.txt", "Barlow*.ttf", "Cinzel-*.ttf"]
+      - path: ../shared/brand/ios/Brand.xcassets
+        buildPhase: resources
     dependencies:
       - package: ForeverKit
-        products: [Models, Networking, Auth, Routing]
+        products: [Models, Networking, Auth, DesignSystem, Routing]
       - sdk: UserNotificationsUI.framework
     entitlements:
       path: NotificationContent/ForeverSixtyNotificationContent.entitlements
@@ -271,6 +283,12 @@ targets:
             UNNotificationExtensionUserInteractionEnabled: false
         FSAPIBaseURL: $(API_BASE_URL)
         FSAPIMode: $(API_MODE)
+        UIAppFonts:
+          - OpenSans-Regular.ttf
+          - OpenSans-SemiBold.ttf
+          - OpenSans-Bold.ttf
+          - ArchivoSemiBold-SemiBold.ttf
+          - Marcellus-Regular.ttf
     settings:
       base:
         PRODUCT_NAME: ForeverSixtyNotificationContent

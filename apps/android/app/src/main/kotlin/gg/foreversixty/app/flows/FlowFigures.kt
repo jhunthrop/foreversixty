@@ -34,14 +34,14 @@ fun FlowFigures(figures: List<FlowFigure>, modifier: Modifier = Modifier) {
 @Composable
 private fun Figure(figure: FlowFigure, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(LABEL_GAP)) {
-        Text(figure.label, style = LABEL, color = FsColor.mutedGround)
+        Text(figure.label, style = LABEL, color = FsColor.ledgerInk2)
         Text(
             buildAnnotatedString {
                 append(figure.value)
-                figure.unit?.let { withStyle(FsType.figureUnit.toSpanStyle().copy(color = FsColor.mutedGround)) { append(" $it") } }
+                figure.unit?.let { withStyle(FsType.figureUnit.toSpanStyle().copy(color = FsColor.ledgerInk2)) { append(" $it") } }
             },
             style = FsType.figure,
-            color = FsColor.strong,
+            color = FsColor.ledgerInk1,
         )
     }
 }

@@ -64,6 +64,18 @@ data class GearHeader(val gain: String?, val synced: String?, val syncedStale: B
 }
 
 /**
+ * A figure Gear leads with (round 5, as iOS ios-4): the big [value] over the words that finish its
+ * sentence, `3 of 17` over `slots match the list`, `+18.0` over `DPS from 13 upgrades`.
+ */
+data class GearFigure(val value: String, val label: String, val isGain: Boolean = false) {
+    companion object {
+        /** Splits a sentence that starts with its figure; one that does not stays whole under it. */
+        fun split(sentence: String, lead: String): GearFigure =
+            if (sentence.startsWith(lead)) GearFigure(lead, sentence.removePrefix(lead).trim()) else GearFigure(lead, sentence)
+    }
+}
+
+/**
  * Gear's answer (spec 2026-11-08 4.3, round 5 mock `m-android-gear-frame`): the paperdoll strip (the
  * spec's list and its set figure), the line naming the list, every slot, then where to go tonight.
  */
@@ -72,13 +84,17 @@ data class GearContent(
     val title: String,
     /** The set's figure in the house format, `1,004`, in [unitWord]; null for a tank list. */
     val figure: String?,
-    /** `60 raid · Alliance · 4 of 17 slots on the list`. */
+    /** `60 raid · Alliance`: the band and the faction. */
     val facts: String,
     val where: List<GearWhereRow>,
     val slots: List<GearSlotRow>,
     val unitWord: String,
     /** `+157.6 DPS from 13 upgrades · synced 2 h ago · 2 gains not modelled yet`, under the band line. */
     val header: GearHeader? = null,
+    /** `3 of 17` over `slots match the list`. */
+    val matched: GearFigure? = null,
+    /** `+18.0` over `DPS from 13 upgrades`; null without a gain to add up. */
+    val gain: GearFigure? = null,
 )
 
 /**
@@ -115,16 +131,20 @@ class GearComposer(private val res: Resources, private val now: Instant = Instan
         // cells, the header's upgrade count and the gain cells read the same figures.
         val best = home?.alreadyBest?.associateBy { it.slot }
         val slots = list.rows.map { row -> slotRow(row, bySlot[row.slot], best) }
-        val onList = res.getString(R.string.gear_onList, slots.count { it.worn }, list.rows.size)
+        val worn = slots.count { it.worn }
+        val onList = res.getString(R.string.gear_onList, worn, list.rows.size)
+        val header = home?.let { header(it, res.getString(list.unit.word)) }
         return GearContent(
             title = list.specLabel,
             // A tank band's set_dps is not its score: no figure, as the BiS list has none.
             figure = setDps?.takeIf { list.unit != BisUnit.Score }?.let(HouseFigure::of),
-            facts = facts(list.rangeLabel, faction, onList),
+            facts = facts(list.rangeLabel, faction),
             where = where(picks, list),
             slots = slots,
             unitWord = res.getString(list.unit.word),
-            header = home?.let { header(it, res.getString(list.unit.word)) },
+            header = header,
+            matched = GearFigure.split(onList, res.getString(R.string.raid_tab_ofWant, worn, list.rows.size)).takeIf { list.rows.isNotEmpty() },
+            gain = header?.gain?.let { line -> GearFigure.split(line, "+" + HouseFigure.of(home.totalGain ?: 0.0)).copy(isGain = true) },
         )
     }
 

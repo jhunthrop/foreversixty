@@ -56,6 +56,9 @@ class SharedFontsConventionPlugin : Plugin<Project> {
         val art = tasks.register("copySharedArt", CopySharedArt::class.java) {
             sourceDir.set(shared.dir("brand/art"))
             seal.set(rootProject.layout.projectDirectory.file("$REPO_ROOT/web/public/seal-400.png"))
+            ledgerDir.set(shared.dir("brand/ledger"))
+            boostDir.set(rootProject.layout.projectDirectory.dir("$REPO_ROOT/design/assets/brand/boost-v2"))
+            brandSeal.set(rootProject.layout.projectDirectory.file("$REPO_ROOT/web/public/art/book/seal-256.webp"))
             outputDir.set(layout.buildDirectory.dir("generated/sharedArt"))
         }
         extensions.getByType(AndroidComponentsExtension::class.java).onVariants { variant ->
@@ -114,6 +117,21 @@ abstract class CopySharedArt @Inject constructor(
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val seal: RegularFileProperty
 
+    /** apps/shared/brand/ledger: the dark ledger's leather tile. */
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val ledgerDir: DirectoryProperty
+
+    /** design/assets/brand/boost-v2: the wax seals, one per Boost level, at 256 px. */
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val boostDir: DirectoryProperty
+
+    /** The site's oxblood seal (web/public/art/book/seal-256.webp): the brand mark in the top bar. */
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val brandSeal: RegularFileProperty
+
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
@@ -125,6 +143,15 @@ abstract class CopySharedArt @Inject constructor(
                 rename { "art_$it" }
             }
             from(seal) { rename { "art_seal.png" } }
+            from(ledgerDir) {
+                include("leather-tile.png")
+                rename { "ledger_leather.png" }
+            }
+            from(boostDir) {
+                include("boost-1-256.webp", "boost-2-256.webp", "boost-3-256.webp")
+                rename { "seal_${it.removeSuffix("-256.webp").replace('-', '_')}.webp" }
+            }
+            from(brandSeal) { rename { "art_brand_seal.webp" } }
             into(outputDir.dir("drawable-nodpi"))
         }
     }

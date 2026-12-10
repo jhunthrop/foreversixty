@@ -9,7 +9,7 @@ import java.util.Locale
 
 /**
  * The ongoing raid notification's words (spec F2, mock m-android-lock), all from [RaidFigures]: never a
- * second source. The zone is the title, [text] the guild and your answer (`Olympus XXVII · You are In`),
+ * second source. The zone is the title, [text] the guild and your answer (`Olympus XXVII · Going`),
  * [line] the time and who is coming; the chronometer counts down to [countdownTo]. [cancelled] replaces
  * the answer with `Cancelled` for 5 minutes.
  */

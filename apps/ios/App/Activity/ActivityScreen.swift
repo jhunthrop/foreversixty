@@ -34,7 +34,7 @@ struct ActivityScreen: View {
                     }
                 } else {
                     ActivityView(
-                        phase: model.phase, sections: ActivitySections(model.rows, filter: model.filter, now: Date()),
+                        phase: model.phase, sections: ActivitySections(model.rows, filter: model.filter, now: AppClock.now()),
                         filter: model.filter, build: build, older: model.hasOlder ? (model.loadingMore ? .loading : .ready) : nil,
                         actions: ActivityActions(
                             select: { model.filter = $0 },
@@ -48,12 +48,11 @@ struct ActivityScreen: View {
                         )
                     )
                     .refreshable { await model.load() }
-                    .bandBar()
                 }
             }
-            // Round 5 on iOS (m-ios-activity): the tab's large title on the band, the chips under it.
-            .navigationTitle(AppTab.activity.title)
-            .toolbarTitleDisplayMode(.large)
+            // Dark ledger ios-5: the short bar, the title and Mark all read on the canvas, the chips under it.
+            .tabRootBar(AppTab.activity.title)
+            .searchButton()
             .tabRootChrome()
         }
         .task {
@@ -89,8 +88,21 @@ struct ActivityView: View {
     var body: some View {
         ScrollView {
             BandPage {
-                // Nothing to filter with no rows at all: no chips under the bar.
-                if !isEmpty { ActivityFilterChips(filter: filter, select: actions.select) }
+                VStack(alignment: .leading, spacing: FSSpace.space3) {
+                    PageTitle(AppTab.activity.title) {
+                        EmptyView()
+                    } trailing: {
+                        if hasUnread {
+                            Button(Copy.activityMarkAllRead, action: actions.markAllRead).buttonStyle(GoldLinkStyle())
+                        }
+                    }
+                    // The chips scroll to the edge; the title's line keeps the side margin for Mark all read.
+                    .padding(.trailing, FSSpace.space4)
+                    // Nothing to filter with no rows at all: no chips under the title.
+                    if !isEmpty { ActivityFilterChips(filter: filter, select: actions.select) }
+                }
+                .padding(.leading, FSSpace.space4)
+                .padding(.top, FSSpace.space2)
             } content: {
                 switch phase {
                 case .loading:
@@ -109,7 +121,7 @@ struct ActivityView: View {
                         // The same words as Android, left-aligned under the list as the web's pager link
                         // (round 4, row 7), a 44 pt target; disabled while the page loads.
                         Button(action: actions.more) {
-                            Text(Copy.activityMore).type(FSType.bodyStrong).foregroundStyle(FSColor.gold)
+                            Text(Copy.activityMore).type(FSType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
                                 .frame(minHeight: FSTarget.min)
                                 .contentShape(.rect)
                         }
@@ -130,21 +142,29 @@ struct ActivityView: View {
         return false
     }
 
+    private var hasUnread: Bool {
+        sections.sections.contains { $0.rows.contains { !$0.row.read } }
+    }
+
+    /// A day's group (ios-5): the muted label on its gilt rule, the rows on one plate.
     private func daySection(_ section: ActivitySections.Section, first: Bool) -> some View {
-        let markAll = first && section.rows.contains { !$0.row.read }
-        return PanelSection(section.day.title, action: markAll ? (Copy.activityMarkAllRead, actions.markAllRead) : nil) {
-            ForEach(Array(section.rows.enumerated()), id: \.element.id) { index, item in
-                Button { actions.open(item.row) } label: {
-                    ActivityRowView(row: item.row, line: item.row.body, meta: item.when, build: build, last: index == section.rows.count - 1)
+        VStack(alignment: .leading, spacing: FSSpace.space2) {
+            GroupRule(section.day.title).padding(.horizontal, FSSpace.space1)
+            PanelBlock {
+                ForEach(Array(section.rows.enumerated()), id: \.element.id) { index, item in
+                    Button { actions.open(item.row) } label: {
+                        ActivityRowView(row: item.row, line: item.row.body, meta: item.when, build: build, last: index == section.rows.count - 1)
+                    }
+                    .buttonStyle(RowPressStyle())
                 }
-                .buttonStyle(RowPressStyle())
             }
         }
+        .parityRegion(.section(section.day.title))
     }
 }
 
 /// Activity's group chips on the band (round 5): 36 pt faces in 44 pt targets, the selected one in
-/// `teal` with a `tealEdge` hairline as the Segmented (round 4, row 9), scrolling sideways under a
+/// the gold selection as the Segmented, scrolling sideways under a
 /// trailing fade.
 struct ActivityFilterChips: View {
     let filter: ActivityFilter
@@ -184,12 +204,12 @@ struct ActivityFilterChips: View {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .type(FSType.chip)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(on ? FSColor.ledgerMetalGiltHi : FSColor.ledgerInk1)
                 .padding(.horizontal, FSSpace.space4)
                 .frame(height: ActivityFilterChips.face)
-                .background(on ? FSColor.teal : .clear, in: .rect(cornerRadius: ActivityFilterChips.radius))
-                .overlay { if configuration.isPressed { TealPress.veil.clipShape(.rect(cornerRadius: ActivityFilterChips.radius)) } }
-                .overlay(RoundedRectangle(cornerRadius: ActivityFilterChips.radius).strokeBorder(on ? FSColor.tealEdge : FSColor.rule, lineWidth: FSStroke.hairline))
+                .background { if on { GoldSelection(RoundedRectangle(cornerRadius: ActivityFilterChips.radius)) } }
+                .overlay { if configuration.isPressed { LedgerPress.veil.clipShape(.rect(cornerRadius: ActivityFilterChips.radius)) } }
+                .overlay { if !on { RoundedRectangle(cornerRadius: ActivityFilterChips.radius).strokeBorder(FSColor.ledgerLineInset, lineWidth: FSStroke.hairline) } }
                 // The 36 pt face in its 44 pt target.
                 .padding(.vertical, (FSTarget.min - ActivityFilterChips.face) / 2)
                 .contentShape(.rect)
@@ -204,7 +224,7 @@ struct ActivityNote: View {
 
     var body: some View {
         PanelBlock {
-            Text(text).type(FSType.small).foregroundStyle(FSColor.text).padding(.vertical, FSSpace.space2)
+            Text(text).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.vertical, FSSpace.space2)
         }
     }
 }
@@ -220,7 +240,7 @@ struct ActivitySignedOutView: View {
                 EmptyView()
             } content: {
                 PanelBlock {
-                    Text(Copy.activityOut).type(FSType.small).foregroundStyle(FSColor.text).padding(.vertical, FSSpace.space2)
+                    Text(Copy.activityOut).type(FSType.small).foregroundStyle(FSColor.ledgerInk1).padding(.vertical, FSSpace.space2)
                     FSButton(Copy.signinButton, kind: .primary, action: signIn)
                         .disabled(signingIn)
                         .padding(.vertical, FSSpace.space3)

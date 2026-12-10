@@ -56,7 +56,7 @@ enum GearTestData {
         summary: GearSummary(figures: "+47.5 DPS from 12 upgrades", synced: "synced 2 h ago"),
         tonight: [
             place("Blackrock Spire", "Blackcrow · Shadow Hunter Vosh’gajin, 8%", "inv_weapon_crossbow_04", 3, "1 upgrade · +1.9 DPS"),
-            place("Blacksmithing", "Lionheart Helm, Ironwood Blade · ask a blacksmith", "inv_helmet_36", 4, "2 upgrades · +20.4 DPS"),
+            place("Blacksmithing", "Lionheart Helm, Ironwood Blade", "inv_helmet_36", 4, "2 upgrades · +20.4 DPS"),
             place("Stormpike Guard", "Don Julio’s Band, needs revered", "inv_jewelry_ring_35", 4, "1 upgrade · +6.8 DPS"),
         ],
         slots: slots
@@ -124,12 +124,15 @@ struct ItemSheetNextRaidTests {
 @Suite("Gear parity")
 struct GearParityTests {
     static let device = CGSize(width: 393, height: 852)
+    /// The device's width at the height the mock draws: Every slot sits under Where to go since the dark ledger, and the
+    /// paperdoll's grid reports only the cells a window holds.
+    static let tall = CGSize(width: 393, height: 1300)
 
     @Test("ios-gear")
     func gear() async throws {
         let view = GearListView(content: GearTestData.content, build: GearTestData.build, portrait: GearTestData.portrait)
             .environment(\.itemIconSource, RepoItemIconSource())
-        try await ParityCheck.assert(view, screen: "gear", size: Self.device)
+        try await ParityCheck.assert(view, screen: "gear", size: Self.tall)
     }
 
     @Test("ios-gear-out")
@@ -146,7 +149,7 @@ struct GearParityTests {
             ItemSheetView(content: GearTestData.sheet, build: GearTestData.build)
                 .clipShape(.rect(topLeadingRadius: 16, topTrailingRadius: 16))
         }
-        .background(FSColor.bg)
+        .background(FSColor.ledgerSurfaceCanvas)
         .parityContent()
         .environment(\.itemIconSource, RepoItemIconSource())
         try await ParityCheck.assert(view, screen: "item-sheet", size: Self.device)
@@ -274,7 +277,7 @@ struct GearLogicTests {
         let words = places.tonight.map { GearPresenter.placeSub($0, names: $0.entries.map(\.name).joined(separator: ", ")) }
         #expect(words == [
             "Blackcrow · Shadow Hunter Vosh'gajin, 8%",
-            "Lionheart Helm, Ironwood Blade · ask a blacksmith",
+            "Lionheart Helm, Ironwood Blade",
             "Don Julio's Band, needs exalted",
         ])
     }
@@ -384,9 +387,9 @@ struct GearLogicTests {
         #expect(Copy.gearOnList(n: 0, total: 17) == "0 of 17 slots match the list")
     }
 
-    @Test("the summary names the band: 60 raid, or the band's range")
+    @Test("the summary names the band: 60 · Phase 1 raid, or the band's range")
     func band() {
-        #expect(GearPresenter.band(BisRange(band: 60, preset: "raid")) == "60 raid")
+        #expect(GearPresenter.band(BisRange(band: 60, preset: "raid")) == "60 · Phase 1 raid")
         #expect(GearPresenter.band(BisRange(band: 30, preset: "bare")) == "30 to 39")
     }
 

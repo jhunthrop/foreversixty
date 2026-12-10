@@ -17,6 +17,30 @@ const SharedRaidAnswerMaybe = "Maybe"
 // SharedRaidAnswerCant is shared.raid.answer.cant: Can't
 const SharedRaidAnswerCant = "Can't"
 
+// SharedRaidRoleLate is shared.raid.roleLate: {n} late
+const SharedRaidRoleLate = "{n} late"
+
+// SharedNavGuides is shared.nav.guides: Guides
+const SharedNavGuides = "Guides"
+
+// SharedNavTierList is shared.nav.tierList: Tier list
+const SharedNavTierList = "Tier list"
+
+// SharedNavSim is shared.nav.sim: Sim
+const SharedNavSim = "Sim"
+
+// SharedNavPlanner is shared.nav.planner: Planner
+const SharedNavPlanner = "Planner"
+
+// SharedNavUploadLog is shared.nav.uploadLog: Upload a log
+const SharedNavUploadLog = "Upload a log"
+
+// SharedNavReports is shared.nav.reports: Your reports
+const SharedNavReports = "Your reports"
+
+// SharedNavRankings is shared.nav.rankings: Rankings
+const SharedNavRankings = "Rankings"
+
 // SharedCtaGetAddonAndCompanion is shared.cta.getAddonAndCompanion: Get the addon and companion
 const SharedCtaGetAddonAndCompanion = "Get the addon and companion"
 

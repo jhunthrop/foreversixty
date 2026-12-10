@@ -128,7 +128,7 @@ private fun EditorBar(canUndo: Boolean, actions: EditorActions) {
             // An empty history is visibly off: the glyph at 40%.
             Icon(
                 painterResource(R.drawable.ic_undo), contentDescription = stringResource(R.string.plan_undo),
-                tint = FsColor.strong, modifier = Modifier.alpha(if (canUndo) 1f else DISABLED_ALPHA),
+                tint = FsColor.ledgerInk1, modifier = Modifier.alpha(if (canUndo) 1f else DISABLED_ALPHA),
             )
         }
     }
@@ -228,7 +228,7 @@ private fun PointsLeft(left: Int) {
     Text(
         stringResource(R.string.plan_left, left),
         style = ScaledType.tabularDay,
-        color = if (left == 0) FsColor.kill else FsColor.gold,
+        color = if (left == 0) FsColor.kill else FsColor.ledgerMetalGilt,
         modifier = Modifier.clearAndSetSemantics {
             contentDescription = spoken
             liveRegion = LiveRegionMode.Polite
@@ -258,9 +258,9 @@ private fun StepperStrip(strip: StripModel, build: String, copy: PlannerCopy, ac
                     buildAnnotatedString {
                         append(talent.name)
                         append(NBSP)
-                        withStyle(SpanStyle(fontFamily = ScaledType.tabular.fontFamily, fontFeatureSettings = ScaledType.tabular.fontFeatureSettings, color = FsColor.text)) { append(rank) }
+                        withStyle(SpanStyle(fontFamily = ScaledType.tabular.fontFamily, fontFeatureSettings = ScaledType.tabular.fontFeatureSettings, color = FsColor.ledgerInk1)) { append(rank) }
                     },
-                    style = ScaledType.bodyStrong, color = FsColor.strong,
+                    style = ScaledType.bodyStrong, color = FsColor.ledgerInk1,
                 )
                 if (refusal != null) {
                     Text(
@@ -269,7 +269,7 @@ private fun StepperStrip(strip: StripModel, build: String, copy: PlannerCopy, ac
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 } else {
-                    strip.text?.let { Text(it, style = ScaledType.meta, color = FsColor.muted, maxLines = TEXT_LINES, overflow = TextOverflow.Ellipsis) }
+                    strip.text?.let { Text(it, style = ScaledType.meta, color = FsColor.ledgerInk2, maxLines = TEXT_LINES, overflow = TextOverflow.Ellipsis) }
                 }
             }
         }
@@ -282,7 +282,7 @@ private fun StepperStrip(strip: StripModel, build: String, copy: PlannerCopy, ac
     val frame = Modifier
         .fillMaxWidth()
         .heightIn(min = STRIP_MIN_HEIGHT)
-        .background(FsColor.raised)
+        .background(FsColor.ledgerSurfacePanel)
         .drawBehind { drawLine(FsColor.line, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }
         .padding(horizontal = 16.dp, vertical = 10.dp)
     if (large) {
@@ -302,7 +302,7 @@ private fun StepperStrip(strip: StripModel, build: String, copy: PlannerCopy, ac
 @Composable
 private fun ActionBar(spent: Int, actions: EditorActions) {
     Row(
-        Modifier.fillMaxWidth().background(FsColor.raised).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp),
+        Modifier.fillMaxWidth().background(FsColor.ledgerSurfacePanel).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         BrandButton(stringResource(R.string.plan_reset), BrandButtonKind.Quiet, actions.reset, Modifier.weight(RESET_WEIGHT), enabled = spent > 0, height = 48.dp)

@@ -108,7 +108,7 @@ struct ItemIconView: View {
             .frame(width: size, height: size)
             .clipShape(shape)
             .overlay(shape.inset(by: 1.5).stroke(Color.black, lineWidth: 1))
-            .overlay(dashed ? AnyView(shape.stroke(FSColor.line, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
+            .overlay(dashed ? AnyView(shape.stroke(FSColor.ledgerLineInset, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
                 : AnyView(shape.stroke(color, lineWidth: 1.5)))
             .shadow(color: dashed ? .clear : color.opacity(0.22), radius: 5)
             .accessibilityHidden(true)
@@ -145,7 +145,7 @@ struct GameIconLabel: View {
     var body: some View {
         Text(text)
             .font(.system(size: Self.size, weight: .bold))
-            .foregroundStyle(dimmed ? FSColor.muted : FSColor.strong)
+            .foregroundStyle(dimmed ? FSColor.ledgerInk2 : FSColor.ledgerInk1)
             .lineLimit(1)
     }
 }
@@ -166,7 +166,7 @@ struct GameIconImage: View {
 
     var body: some View {
         ZStack {
-            FSColor.cardTop
+            FSColor.ledgerSurfacePanel
             if let shown {
                 Image(uiImage: shown).resizable().scaledToFill().transition(.opacity)
                     .saturation(dimmed ? 0 : 1)

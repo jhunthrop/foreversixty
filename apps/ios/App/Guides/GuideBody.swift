@@ -56,7 +56,7 @@ struct GuideGlance: View {
         VStack(alignment: .leading, spacing: 8) {
             Label12(Copy.guidesRole)
             Text(guide.roleLine ?? GuideRole.label(guide.role))
-                .font(ScaledType.lead).foregroundStyle(FSColor.strong)
+                .font(ScaledType.lead).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             Label12(Copy.guidesStatPriority).padding(.top, 6)
             StatChips(chips: GuideCopy.statChips(guide))
@@ -74,7 +74,7 @@ struct GuideOverviewCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(guide.summary).font(ScaledType.body).foregroundStyle(FSColor.text)
+            Text(guide.summary).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                 .fixedSize(horizontal: false, vertical: true)
             GuideLines(title: Copy.guidesStrengths, lines: guide.overview.strengths)
             GuideLines(title: Copy.guidesWeaknesses, lines: guide.overview.weaknesses)
@@ -104,7 +104,7 @@ struct GuideTalentsSection: View {
                         Image(systemName: "chevron.right").font(.system(size: 14)).accessibilityHidden(true)
                     }
                     .font(ScaledType.bodyStrong)
-                    .foregroundStyle(FSColor.gold)
+                    .foregroundStyle(FSColor.ledgerMetalGilt)
                     .frame(minHeight: 48, alignment: .leading)
                 }
                 .buttonStyle(.plain)
@@ -131,10 +131,10 @@ struct GuideTalentRow: View {
                     VStack(alignment: .leading, spacing: 2) { name; ranks }
                 }
                 if let text = talent.text {
-                    Text(text).font(ScaledType.meta).foregroundStyle(FSColor.nav).fixedSize(horizontal: false, vertical: true)
+                    Text(text).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
                 }
                 if let why = talent.why {
-                    Text(why).font(ScaledType.meta).foregroundStyle(FSColor.text).fixedSize(horizontal: false, vertical: true)
+                    Text(why).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -144,13 +144,13 @@ struct GuideTalentRow: View {
     }
 
     private var name: some View {
-        Text(talent.name).font(ScaledType.name).foregroundStyle(FSColor.strong).fixedSize(horizontal: false, vertical: true)
+        Text(talent.name).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder
     private var ranks: some View {
         if let ranks = GuideCopy.ranks(talent) {
-            Text(ranks).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+            Text(ranks).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
         }
     }
 }
@@ -161,11 +161,11 @@ struct GuideBuildRowView: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(row.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text(Copy.guidesBuildLevel).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(row.title).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(Copy.guidesBuildLevel).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Text(row.totals).font(ScaledType.tabular).foregroundStyle(FSColor.text)
+            Text(row.totals).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
         }
         .padding(GuidesLayout.cardPadding)
         .frame(minHeight: 56)
@@ -182,7 +182,7 @@ struct GuideRotationSection: View {
         VStack(alignment: .leading, spacing: 12) {
             ForEach(RotationRows.groups(rotation)) { group in
                 VStack(alignment: .leading, spacing: 8) {
-                    Label12(group.title, color: FSColor.mutedGround).accessibilityAddTraits(.isHeader)
+                    Label12(group.title, color: FSColor.ledgerInk2).accessibilityAddTraits(.isHeader)
                     GuideCardRows(items: group.rows) { GuideRotationRow(row: $0, build: build) }
                 }
             }
@@ -196,7 +196,7 @@ struct GuideRotationRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Text("\(row.number)").font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+            Text("\(row.number)").font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
                 .frame(minWidth: 16, alignment: .leading)
                 .padding(.top, 11)
             if row.hasTile { SpecIcon(icon: row.spell.icon, build: build, size: GuidesLayout.rowIcon) }
@@ -205,7 +205,7 @@ struct GuideRotationRow: View {
                     HStack(alignment: .firstTextBaseline, spacing: 8) { name; rank }
                     VStack(alignment: .leading, spacing: 2) { name; rank }
                 }
-                Text(row.spell.clause).font(ScaledType.meta).foregroundStyle(FSColor.nav).fixedSize(horizontal: false, vertical: true)
+                Text(row.spell.clause).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -214,12 +214,12 @@ struct GuideRotationRow: View {
     }
 
     private var name: some View {
-        Text(row.spell.name).font(ScaledType.name).foregroundStyle(FSColor.strong).fixedSize(horizontal: false, vertical: true)
+        Text(row.spell.name).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1).fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder
     private var rank: some View {
-        if let rank = row.rankText { Text(rank).font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted) }
+        if let rank = row.rankText { Text(rank).font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2) }
     }
 }
 
@@ -231,7 +231,7 @@ struct GuideStatsCard: View {
         VStack(alignment: .leading, spacing: 12) {
             StatChips(chips: GuideCopy.statChips(guide))
             if let hitCap = guide.hitCap {
-                Text(hitCap).font(ScaledType.bodyStrong).foregroundStyle(FSColor.text)
+                Text(hitCap).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
             }
         }
         .padding(GuidesLayout.cardPadding)
@@ -273,12 +273,12 @@ struct GuideRaceRowView: View {
             FactionMark(faction: race.faction, size: GuidesLayout.factionMark)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
-                    Text(race.name).font(ScaledType.name).foregroundStyle(FSColor.strong)
+                    Text(race.name).font(ScaledType.name).foregroundStyle(FSColor.ledgerInk1)
                     if race.recommended { TagView(text: Copy.guidesRecommended, color: FSColor.kill) }
                 }
                 ForEach(race.racials, id: \.name) { racial in
-                    Text("\(Text(racial.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.text)): \(racial.effect)")
-                        .font(ScaledType.meta).foregroundStyle(FSColor.nav)
+                    Text("\(Text(racial.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)): \(racial.effect)")
+                        .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk1)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

@@ -155,7 +155,7 @@ struct RaidLiveActivity: SwiftUI.Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RaidActivityAttributes.self) { context in
             RaidLiveLockView(attributes: context.attributes, state: context.state)
-                .activityBackgroundTint(FSColor.raised)
+                .activityBackgroundTint(FSColor.ledgerSurfacePanel)
                 .widgetURL(DeepLink.raid(guild: Int64(context.attributes.guildID) ?? 0, raid: Int64(context.attributes.raidID) ?? 0).url)
         } dynamicIsland: { context in
             DynamicIsland {
@@ -178,7 +178,7 @@ struct SimLiveActivity: SwiftUI.Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SimActivityAttributes.self) { context in
             SimLiveLockView(attributes: context.attributes, state: context.state)
-                .activityBackgroundTint(FSColor.raised)
+                .activityBackgroundTint(FSColor.ledgerSurfacePanel)
                 .widgetURL(DeepLink.sim(id: context.attributes.simID).url)
         } dynamicIsland: { context in
             DynamicIsland {
@@ -186,12 +186,12 @@ struct SimLiveActivity: SwiftUI.Widget {
                     SimLiveLockView(attributes: context.attributes, state: context.state)
                 }
             } compactLeading: {
-                Image(systemName: "flask").foregroundStyle(FSColor.gold)
+                Image(systemName: "flask").foregroundStyle(FSColor.ledgerMetalGilt)
             } compactTrailing: {
                 Text(SimLiveFigures(title: context.attributes.title, state: context.state).status)
                     .font(.caption2).lineLimit(1)
             } minimal: {
-                Image(systemName: "flask").foregroundStyle(FSColor.gold)
+                Image(systemName: "flask").foregroundStyle(FSColor.ledgerMetalGilt)
             }
         }
     }

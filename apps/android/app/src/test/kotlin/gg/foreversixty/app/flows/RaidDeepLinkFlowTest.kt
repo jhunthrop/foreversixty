@@ -211,7 +211,7 @@ class RaidDeepLinkFlowTest {
     }
 
     @Test
-    fun `the raid push opens its raid page and carries the four answers`() {
+    fun `the raid push opens its raid page and carries Going, Late and Can't`() {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         val message = requireNotNull(PushMessage.parse(raidPush(RaidPushCategory.SIGNUP), null, null, collapse = null))
         PushNotifier.show(app, message)
@@ -219,8 +219,8 @@ class RaidDeepLinkFlowTest {
         val posted = postedNotification()
         assertEquals(DeepLink.Raid(FlowPlayer.GUILD, FlowPlayer.RAID).url(), opened(posted.contentIntent).dataString)
         val actions = posted.actions.map { savedIntent(it.actionIntent).getStringExtra(RaidActionReceiver.EXTRA_ACTION) }
-        assertEquals(listOf("signup_in", "signup_late", "signup_bench", "signup_out"), actions)
-        assertEquals(listOf("In", "Late", "Bench", "Out"), posted.actions.map { it.title.toString() })
+        assertEquals(listOf("signup_in", "signup_late", "signup_out"), actions)
+        assertEquals(listOf("Going", "Late", "Can't"), posted.actions.map { it.title.toString() })
     }
 
     @Test
@@ -241,7 +241,7 @@ class RaidDeepLinkFlowTest {
     @Test
     fun `the ongoing raid notification opens the raid and answers through the receiver`() {
         val content = RaidLiveContent(
-            title = "Onyxia's Lair", text = "OLYMPUS XXVII · You are In", line = null, zoneIcon = null,
+            title = "Onyxia's Lair", text = "OLYMPUS XXVII · Going", line = null, zoneIcon = null,
             countdownTo = FlowTime.now.plusSeconds(LIVE_LEAD_SECONDS), guildId = FlowPlayer.GUILD, raidId = FlowPlayer.RAID,
             description = "Onyxia's Lair", answer = SignupState.In,
         )
@@ -251,7 +251,7 @@ class RaidDeepLinkFlowTest {
         val data = mapOf("guild_id" to FlowPlayer.GUILD.toString(), "raid_id" to FlowPlayer.RAID.toString())
         val pills = RaidNotificationActions.actions(app, RaidPushCategory.LIVE, data, LiveNotifier.RAID_TAG, 1)
         val intents = pills.map { savedIntent(it.actionIntent) }
-        assertEquals(listOf("signup_in", "signup_late", "signup_bench", "signup_out"), intents.map { it.getStringExtra(RaidActionReceiver.EXTRA_ACTION) })
+        assertEquals(listOf("signup_in", "signup_late", "signup_out"), intents.map { it.getStringExtra(RaidActionReceiver.EXTRA_ACTION) })
         intents.forEach {
             val bundle = requireNotNull(it.getBundleExtra(RaidActionReceiver.EXTRA_DATA))
             assertEquals(FlowPlayer.RAID.toString(), bundle.getString("raid_id"))

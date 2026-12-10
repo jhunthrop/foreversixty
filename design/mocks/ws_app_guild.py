@@ -48,13 +48,22 @@ LOOT = [('Eskhandar&rsquo;s Collar', 'inv_jewelry_necklace_07', 4, 'Kraggor', 'w
 SETUP_DONE, SETUP_TOTAL, APPLICANTS = 4, 8, 1
 
 GUILD_CSS = '''
-.r5raid .gh{display:flex;align-items:flex-start;gap:12px;padding:8px 0}
+.r5raid .gh{display:flex;align-items:center;gap:12px}
 .r5raid .gh .crest{flex:none}
-.r5raid .gh h1{margin:0;font:400 21px/26px var(--font-title);color:#f3eee2}
+.r5raid .gh h1{margin:0;font:400 30px/44px var(--font-title);color:#f3eee2}
 .r5raid .gh .s{white-space:normal}
-.r5raid .spread{display:flex;gap:0;margin:4px 0 8px;border-top:1px solid var(--line);padding-top:10px}
+.r5raid .ghd .gt{margin:0;font:400 34px/41px var(--font-title);color:#f3eee2}
+.r5raid .ghd .gl{display:flex;align-items:center;gap:8px;margin-top:4px}
+.r5raid .ghd .gl .crest{flex:none}
+.r5raid .ghd .sl{margin:12px 0 0;font:400 13px/18px var(--font-body);color:var(--muted)}
+.r5raid .ghd .ob{display:flex;gap:8px;margin-top:16px}
+.r5raid .ghd .ob span{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid #8a5a2b;border-radius:4px;
+  background:linear-gradient(#8a5a2b,#5e3a1a);color:#f3eee2;font:600 14px/18px var(--font-body)}
+[data-platform=ios] .r5raid .ghd .ob{margin-top:12px}
+[data-platform=ios] .r5raid .ghd .ob span{flex:1;justify-content:center;height:44px;padding:0 8px}
+.r5raid .spread{display:flex;gap:0;margin:16px 0 0;padding:19px 16px}
 .r5raid .spread>div{flex:1;min-width:0}
-.r5raid .spread b{font:700 18px/22px var(--font-body);font-variant-numeric:tabular-nums}
+.r5raid .spread b{display:block;font:700 18px/22px var(--font-body);font-variant-numeric:tabular-nums}
 .r5raid .spread .s{font-size:12px;line-height:16px}
 .r5raid .spread .you b{color:var(--gold)}
 .r5raid .gate{margin:0;font:400 13px/20px var(--font-body);color:var(--text)}
@@ -71,6 +80,8 @@ GUILD_CSS = '''
 [data-region^=section-guilds-recruiting] .sh{height:auto;min-height:26px}
 .r5raid .row .tr .when{font:400 13px/18.29px var(--font-body);color:var(--muted)}
 .r5raid .row .t.vacant{color:var(--muted)}
+[data-platform=android] .r5raid [data-region=section-roster] .row .crest{width:40px!important;height:40px!important}
+[data-platform=android] .r5raid [data-region=section-assignments] .pn>.grp:first-child{padding-top:13px}
 '''
 
 CHEVRON = '<span class="chev">&rsaquo;</span>'
@@ -88,16 +99,40 @@ def _line_row(title: str, sub: str, trail: str = '', lead: str = '', title_style
     return f'<div class="row"><div class="in">{lead}<div><span class="t"{style}>{title}</span>{s}</div>{trail}</div></div>'
 
 
-def _head(leveler: bool) -> str:
-    """The guild head: the guild's crest in its ring (the faction mark, it has none), the name, members, faction and realm;
-    the spread under it at every level: at 60, 55 to 59, then your level under 60 or the raiders at 60."""
+OFFICER_BUTTONS = ('Plan a raid', 'Applications', 'Setup')
+
+
+def _guild_facts() -> str:
+    return f'{MEMBERS} members &middot; Horde &middot; US PvP'
+
+
+def _officer_buttons() -> str:
+    """An officer's shortcuts as bronze buttons under the guild head (boards android-2, ios-2); one tap each."""
+    return '<div class="ob">' + ''.join(f'<span>{label}</span>' for label in OFFICER_BUTTONS) + '</div>'
+
+
+def _spread_plate(leveler: bool) -> str:
+    """Android's level spread on a plate: at 60, 55 to 59, then your level under 60 or the raiders at 60."""
     third = (f'<div class="you"><b>{LEVELER_LEVEL}</b><span class="s">your level</span></div>' if leveler
              else f'<div><b>{RAIDERS}</b><span class="s">raiders</span></div>')
-    head = (f'<div class="gh">{Emblem("alliance", 48)}<div><h1>{GUILD}</h1>'
-            f'<span class="s">{MEMBERS} members &middot; Alliance &middot; US PvP</span></div></div>'
-            f'<div class="spread"><div><b>{AT_CAP}</b><span class="s">at 60</span></div>'
+    return (f'<div class="pn spread"><div><b>{AT_CAP}</b><span class="s">at 60</span></div>'
             f'<div><b>{CLOSE}</b><span class="s">55 to 59</span></div>{third}</div>')
-    return f'<div class="blk-r5" data-region="section-guild"><div class="pn">{head}</div></div>'
+
+
+def _head(platform: str, leveler: bool, officer: bool = False, spread: bool = True, region: bool = True) -> str:
+    """The guild head on the canvas. Android (board android-2): the name as the page title, the crest in its ring with
+    members, faction and realm, an officer's shortcuts, the spread plate. iOS (board ios-2): the crest beside the name and
+    its line, the spread as one line, an officer's shortcuts."""
+    tag = ' data-region="section-guild"' if region else ''
+    buttons = _officer_buttons() if officer else ''
+    if platform == 'ios':
+        below = MEMBERS - AT_CAP - CLOSE
+        body = (f'<div class="gh">{Emblem("horde", 48)}<div><h1>{GUILD}</h1><span class="s">{_guild_facts()}</span></div></div>'
+                f'<p class="sl">{AT_CAP} at 60 &middot; {CLOSE} at 55 to 59 &middot; {below} below 55</p>{buttons}')
+    else:
+        body = (f'<h1 class="gt">{GUILD}</h1><div class="gl">{Emblem("horde", 48)}<span class="s">{_guild_facts()}</span></div>'
+                + buttons + (_spread_plate(leveler) if spread else ''))
+    return f'<div class="blk-r5 ghd"{tag}>{body}</div>'
 
 
 def _coming(platform: str, officer: bool = False, foot: bool = True, targets: bool = True) -> str:
@@ -109,7 +144,8 @@ def _raid_view(platform: str) -> str:
     """The next raid below 60 (coordinator ruling 2026-11-10: they sign up): the raid head as at 60, one quiet line under it,
     then Who is coming."""
     head = F._r5_head(platform, 'In').replace('Thandrel, Damage', 'Felsnap, Damage')
-    gate = f'<p class="gate">Raids open at 60 &middot; you&rsquo;re {LEVELER_LEVEL}</p>'
+    # iOS draws no gate line under the plate (the build's raidsOpen sits in the plate's sign-up, empty on this board).
+    gate = '' if platform == 'ios' else f'<p class="gate">Raids open at 60 &middot; you&rsquo;re {LEVELER_LEVEL}</p>'
     # Under 60 Who is coming keeps its roles; the 60s' lines (answers, cover, not synced) stay on the raid page.
     coming = _coming(platform, foot=False, targets=False)
     return head + gate + coming
@@ -159,7 +195,7 @@ def _officer() -> str:
         return _line_row(title, sub, c + CHEVRON)
     rows = (row('Plan a raid', 'Onyxia Wed, Barrow Deeps Sat')
             + row('Applications', 'Mirelle, Holy Priest 60', f'{APPLICANTS} waiting')
-            + row('Setup', 'Discord bot, raid schedule and addon sync to go', f'{SETUP_DONE} of {SETUP_TOTAL} done'))
+            + row('Setup', 'Discord bot and 3 more to go', f'{SETUP_DONE} of {SETUP_TOTAL} done'))
     return F._r5_section('Officer', rows)
 
 
@@ -209,20 +245,24 @@ def _assignments() -> str:
 
 
 def _body(state: str, platform: str) -> str:
+    """The guild leads the tab at every level; at 60 Android repeats the head with its spread above the roster."""
     if state == 'leveler':
-        return _head(True) + _raid_view(platform) + _roster(True) + _logs() + _progression() + _pages(True)
+        return _head(platform, True) + _raid_view(platform) + _roster(True) + _logs() + _progression() + _pages(True)
     if state == 'none':
         return _none(False)
     if state == 'none-leveler':
         return _none(True)
     officer = state == 'officer'
-    head = F._r5_head(platform, 'In')
-    needs = (F._r5_section('Needs you', F._r5_row('5 have not answered, 2 of them healers', 'Healers short by 3',
-                                                  trail='<a class="btn" href="#">Ping on Discord</a>')
-                           + F._r5_row('1 applicant', 'Mirelle, Holy Priest 60, 2 min ago'), meta='6 open') if officer else '')
-    return (head + needs + (_officer() + _assignments() if officer else '') + _your_job() + _coming(platform, officer=officer)
+    ios = platform == 'ios'
+    lead = _head(platform, False, officer=officer, spread=False, region=ios)
+    needs = (F._r5_section('Needs you', F._unanswered_item(platform) + F._r5_row('1 applicant', 'Mirelle, Holy Priest 60, 2 min ago'),
+                           meta='6 open') if officer else '')
+    # iOS's officer shortcuts are the head's buttons only; Android keeps the Officer rows too.
+    officer_rows = (('' if ios else _officer()) + _assignments()) if officer else ''
+    tail_head = '' if ios else _head(platform, False)
+    return (lead + F._r5_head(platform, 'In') + needs + officer_rows + _your_job() + _coming(platform, officer=officer)
             + F._r5_ready(F.R5_READY)
-            + _head(False) + _roster(False, officer) + _loot() + _logs() + _progression() + _pages(False))
+            + tail_head + _roster(False, officer) + _loot() + _logs() + _progression() + _pages(False))
 
 
 def guild(state: str):

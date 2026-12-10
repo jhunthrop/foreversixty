@@ -72,9 +72,9 @@ struct RosterContentView: View {
         Button(action: toggleSearch) {
             Image(systemName: query.searching ? "xmark" : "magnifyingglass")
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .frame(width: 44, height: 44)
-                .guildPill(fill: GameColors.controlFill, line: FSColor.line)
+                .guildPill(fill: GameColors.controlFill, line: FSColor.ledgerLineInset)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(query.searching ? Copy.commonCancel : Copy.rosterSearch)
@@ -82,10 +82,10 @@ struct RosterContentView: View {
 
     private var searchField: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+            Image(systemName: "magnifyingglass").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
             TextField(Copy.rosterSearch, text: $query.search)
                 .font(ScaledType.body)
-                .foregroundStyle(FSColor.strong)
+                .foregroundStyle(FSColor.ledgerInk1)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .focused($searchFocused)
@@ -93,7 +93,7 @@ struct RosterContentView: View {
         }
         .padding(.horizontal, 14)
         .frame(minHeight: 44)
-        .guildPill(fill: GameColors.controlFill, line: searchFocused ? FSColor.gold : FSColor.line)
+        .guildPill(fill: GameColors.controlFill, line: searchFocused ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset)
         .onAppear { searchFocused = query.search.isEmpty }
     }
 }
@@ -129,8 +129,8 @@ struct RosterCountsCard: View {
 
     private func figure(_ value: String, _ caption: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(ScaledType.stat).foregroundStyle(FSColor.strong)
-            Text(caption).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(value).font(ScaledType.stat).foregroundStyle(FSColor.ledgerInk1)
+            Text(caption).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
         .frame(maxWidth: typeSize.isAccessibilitySize ? nil : .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
@@ -155,10 +155,10 @@ struct RosterChips: View {
                     if role == .all { query.only = nil }
                 } label: {
                     Text(role.label).font(ScaledType.meta.weight(.semibold))
-                        .foregroundStyle(selected ? FSColor.gold : FSColor.text)
+                        .foregroundStyle(selected ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
                         .padding(.horizontal, 14)
                         .frame(minHeight: 36)
-                        .chipSurface(fill: selected ? GameColors.pressedWash : GameColors.controlFill, line: selected ? FSColor.gold : FSColor.line)
+                        .chipSurface(fill: selected ? GameColors.pressedWash : GameColors.controlFill, line: selected ? FSColor.ledgerMetalGilt : FSColor.ledgerLineInset)
                         .padding(.vertical, 4)
                         .contentShape(.rect)
                 }
@@ -174,10 +174,10 @@ struct RosterChips: View {
                     Text(Copy.rosterSort(by: query.sort.label)).font(ScaledType.meta.weight(.semibold))
                     Image(systemName: "chevron.down").font(.system(size: 10, weight: .bold)).accessibilityHidden(true)
                 }
-                .foregroundStyle(FSColor.muted)
+                .foregroundStyle(FSColor.ledgerInk2)
                 .padding(.horizontal, 14)
                 .frame(minHeight: 36)
-                .chipSurface(fill: GameColors.controlFill, line: FSColor.line)
+                .chipSurface(fill: GameColors.controlFill, line: FSColor.ledgerLineInset)
                 .padding(.vertical, 4)
                 .contentShape(.rect)
             }
@@ -203,9 +203,9 @@ struct RosterFilterChip: View {
             .buttonStyle(.plain)
             .accessibilityLabel(Copy.rosterChipClear)
         }
-        .foregroundStyle(FSColor.gold)
+        .foregroundStyle(FSColor.ledgerMetalGilt)
         .frame(minHeight: FSButtonStyle.smallHeight)
-        .guildPill(fill: GameColors.pressedWash, line: FSColor.gold)
+        .guildPill(fill: GameColors.pressedWash, line: FSColor.ledgerMetalGilt)
         .padding(.vertical, (FSTarget.min - FSButtonStyle.smallHeight) / 2)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isSelected)
@@ -242,14 +242,14 @@ struct GuildRosterRowView: View {
                 } else {
                     nameLine
                 }
-                Text(entry.meta).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(entry.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                     .fixedSize(horizontal: false, vertical: true)
                 if large { standing(showsBar: false).padding(.top, 4) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if !large { standing(showsBar: showsBar).fixedSize() }
             if chevron {
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.muted)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(FSColor.ledgerInk2)
                     .accessibilityHidden(true)
             }
         }
@@ -271,7 +271,7 @@ struct GuildRosterRowView: View {
             Text(entry.name).font(ScaledType.name).foregroundStyle(ClassColor.of(entry.className))
                 .lineLimit(1).minimumScaleFactor(0.6)
             if entry.supporter {
-                Image(systemName: "crown.fill").font(.system(size: 10, weight: .bold)).foregroundStyle(FSColor.gold)
+                Image(systemName: "crown.fill").font(.system(size: 10, weight: .bold)).foregroundStyle(FSColor.ledgerMetalGilt)
                     .accessibilityLabel(Copy.sharedPremiumSupporterChip)
             }
         }
@@ -284,15 +284,15 @@ struct GuildRosterRowView: View {
             VStack(alignment: .trailing, spacing: 4) {
                 if showsBar, let bar = entry.bar { AttendanceBarView(bar: bar) }
                 if let caption = entry.attendanceCaption {
-                    Text(caption).font(ScaledType.meta.monospacedDigit()).foregroundStyle(FSColor.muted)
+                    Text(caption).font(ScaledType.meta.monospacedDigit()).foregroundStyle(FSColor.ledgerInk2)
                 }
             }
         case .noNights:
-            Text(Copy.rosterNoNights).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+            Text(Copy.rosterNoNights).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         case .waiting:
-            TagView(text: Copy.rosterWaitingTag, color: FSColor.gold)
+            TagView(text: Copy.rosterWaitingTag, color: FSColor.ledgerMetalGilt)
         case .noAccount:
-            TagView(text: Copy.rosterNoAccountTag, color: FSColor.muted)
+            TagView(text: Copy.rosterNoAccountTag, color: FSColor.ledgerInk2)
         case .unknown:
             EmptyView()
         }
@@ -308,7 +308,7 @@ struct AttendanceBarView: View {
         HStack(spacing: 2) {
             ForEach(0..<bar.segments, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 1.5)
-                    .fill(index < bar.filled ? FSColor.kill : FSColor.line)
+                    .fill(index < bar.filled ? FSColor.kill : FSColor.ledgerLineInset)
                     .frame(width: 7, height: 12)
             }
         }

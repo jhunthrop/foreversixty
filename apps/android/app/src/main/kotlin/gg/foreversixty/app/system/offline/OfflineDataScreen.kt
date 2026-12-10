@@ -128,7 +128,7 @@ fun OfflineDataScreen(state: OfflineDataState, now: Instant, actions: OfflineDat
             }
             Updates(state, actions)
             UpdateButtons(state, report?.isEmpty != false, actions)
-            Text(copy.footer(state.checkedAt, now), style = ScaledType.meta, color = FsColor.mutedGround)
+            Text(copy.footer(state.checkedAt, now), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
     if (state.confirmingRemove) RemoveDialog(actions)
@@ -148,15 +148,15 @@ private fun RemoveDialog(actions: OfflineDataActions) {
     }
     val cancel = @Composable { modifier: Modifier ->
         TextButton(actions.cancelRemove, modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.nav, textAlign = TextAlign.Center)
+            Text(stringResource(R.string.common_cancel), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1, textAlign = TextAlign.Center)
         }
     }
     AlertDialog(
         onDismissRequest = actions.cancelRemove,
         properties = DialogProperties(usePlatformDefaultWidth = false),
         modifier = Modifier.padding(horizontal = FsSpace.space6),
-        containerColor = FsColor.raised,
-        text = { Text(stringResource(R.string.offlineData_removeConfirm), style = ScaledType.body, color = FsColor.strong) },
+        containerColor = FsColor.ledgerSurfacePanel,
+        text = { Text(stringResource(R.string.offlineData_removeConfirm), style = ScaledType.body, color = FsColor.ledgerInk1) },
         confirmButton = {
             if (large) {
                 Column(Modifier.fillMaxWidth()) {
@@ -192,8 +192,8 @@ private fun Saved(report: OfflineReport, copy: OfflineDataCopy, now: Instant) {
 private fun EmptyCard() {
     Card {
         Column(Modifier.padding(FsSpace.space4), verticalArrangement = Arrangement.spacedBy(FsSpace.space1)) {
-            Text(stringResource(R.string.offlineData_empty), style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(stringResource(R.string.offlineData_emptySub), style = ScaledType.meta, color = FsColor.muted)
+            Text(stringResource(R.string.offlineData_empty), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(stringResource(R.string.offlineData_emptySub), style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
 }
@@ -226,7 +226,7 @@ private fun UpdateButtons(state: OfflineDataState, empty: Boolean, actions: Offl
         }
         reason?.let {
             Text(
-                it, style = ScaledType.meta, color = if (state.note == UpdateNote.Failed) FsColor.wipe else FsColor.muted,
+                it, style = ScaledType.meta, color = if (state.note == UpdateNote.Failed) FsColor.wipe else FsColor.ledgerInk2,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
@@ -248,12 +248,12 @@ private fun DataRow(@DrawableRes icon: Int, title: String, meta: String) {
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space3),
     ) {
         Box(
-            Modifier.size(32.dp).background(FsColor.gold.copy(alpha = TILE_ALPHA), RoundedCornerShape(FsRadius.legacyPill)),
+            Modifier.size(32.dp).background(FsColor.ledgerMetalGilt.copy(alpha = TILE_ALPHA), RoundedCornerShape(FsRadius.legacyPill)),
             contentAlignment = Alignment.Center,
-        ) { Icon(painterResource(icon), contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(18.dp)) }
+        ) { Icon(painterResource(icon), contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(18.dp)) }
         Column(Modifier.weight(1f)) {
-            Text(title, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(meta, style = ScaledType.meta, color = FsColor.muted)
+            Text(title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(meta, style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
     }
 }
@@ -268,10 +268,10 @@ private fun SwitchRow(title: String, note: String, checked: Boolean, onChange: (
         horizontalArrangement = Arrangement.spacedBy(FsSpace.space3),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(note, style = ScaledType.meta, color = FsColor.muted)
+            Text(title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(note, style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
-        Switch(checked = checked, onCheckedChange = null, colors = SwitchDefaults.colors(checkedTrackColor = FsColor.gold, checkedThumbColor = FsColor.bg))
+        Switch(checked = checked, onCheckedChange = null, colors = SwitchDefaults.colors(checkedTrackColor = FsColor.ledgerMetalGilt, checkedThumbColor = FsColor.ledgerSurfaceCanvas))
     }
 }
 

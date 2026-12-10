@@ -108,7 +108,7 @@ var nightCopy = struct {
 // outcomeWords are the attendance outcomes in G2's words (never "no-show").
 var outcomeWords = map[string]string{
 	"present": copygen.DiscordOutcomeWordsPresent,
-	"late":    copygen.IntentStateLate,
+	"late":    copygen.SharedRaidAnswerLate,
 	"no_show": copygen.DiscordOutcomeWordsNoShow,
 }
 

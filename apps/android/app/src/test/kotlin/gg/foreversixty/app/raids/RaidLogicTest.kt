@@ -1,5 +1,6 @@
 package gg.foreversixty.app.raids
 
+import gg.foreversixty.app.R
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import gg.foreversixty.app.model.GuildRaids
 import gg.foreversixty.app.model.Me
@@ -98,11 +99,11 @@ class RaidLogicTest {
     // Raid facts
 
     @Test
-    fun `the count is In plus Late, with the bar only when the size is known`() {
+    fun `the count is In plus Late, the roles Going only, with the bar only when the size is known`() {
         val facts = RaidFacts(RaidFixture.raid(), RaidTime.now)
         assertEquals("24 of 40 signed up", facts.countLine(resources()))
         assertEquals("24/40", facts.ratio)
-        assertEquals("3 tanks · 6 healers · 15 DPS · 1 late", facts.breakdown(resources()))
+        assertEquals("3 tanks · 6 healers · 14 DPS · 1 late", facts.breakdown(resources()))
         val barrow = RaidFixture.load(GuildRaids.serializer(), "guild.raids").planned.orEmpty()[1]
         assertEquals("11 signed up", RaidFacts(barrow, RaidTime.now).countLine(resources()))
         assertNull(RaidFacts(barrow, RaidTime.now).fill)
@@ -157,10 +158,11 @@ class RaidLogicTest {
     @Test
     fun `groups in order, class order, then name`() {
         val roster = RosterGroups(RaidFixture.raid())
-        assertEquals(RosterKind.entries.toList(), roster.groups.map { it.kind })
+        // The fixture has no Maybe, and an empty Late, Bench, Maybe or Can't is left out.
+        assertEquals(RosterKind.entries.filter { it != RosterKind.Maybe }, roster.groups.map { it.kind })
         assertEquals(listOf("Ironhide", "Kraggor", "Bramblehoof"), roster.groups[0].rows.map { it.name })
         assertEquals("Draknar", roster.groups[2].rows.first().name)
-        assertEquals(listOf("Brokk", "Zulmara", "Sennah"), roster.notSigned.map { it.name })
+        assertEquals(listOf("Brokk", "Zulmara", "Varok", "Sennah", "Myrel"), roster.notSigned.map { it.name })
     }
 
     @Test
@@ -203,9 +205,9 @@ class RaidLogicTest {
     fun `Copy the list - header, count, then each group's names`() {
         val lines = RosterCopy.text(RaidFixture.raid(), clock(), resources(), RaidTime.now).lines()
         assertTrue(lines[0], lines[0].startsWith("Onyxia's Lair · Sat 19 Dec, 7:00 pm CST · <t:"))
-        assertEquals("24 of 40: 3 tanks, 6 healers, 15 DPS, 1 late", lines[1])
+        assertEquals("24 of 40: 3 tanks, 6 healers, 14 DPS, 1 late", lines[1])
         assertEquals("Tanks: Ironhide, Kraggor, Bramblehoof", lines[2])
-        assertEquals("Out: Wyrmtalon, Snaggle, Felgrin", lines.last())
+        assertEquals("${resources().getString(R.string.shared_raid_answer_cant)}: Wyrmtalon, Snaggle, Felgrin", lines.last())
     }
 
     @Test
@@ -396,7 +398,7 @@ class RaidLogicTest {
         val controller = makeController(RaidFixture.raid("guild.raid.officer"), service)
         controller.toggleLock()
         assertEquals(listOf("lock"), service.locks)
-        assertEquals("Sign-ups locked. 23 In and 1 on the Bench were told.", controller.toast)
+        assertEquals("Sign-ups locked. 23 ${resources().getString(R.string.shared_raid_answer_going)} and 1 on the Bench were told.", controller.toast)
     }
 
     // Raids tab
@@ -481,7 +483,7 @@ class RaidLogicTest {
         assertEquals("in", service.signups.first().second.state)
         // The server's confirmation names the character and the pull time.
         assertEquals(
-            RaidPushPayload.Answer("You're In for Onyxia's Lair", "Gorvash, pull at 7 pm CST."),
+            RaidPushPayload.Answer("Onyxia's Lair: Going", "Gorvash, pull at 7 pm CST."),
             (outcome as RaidPushOutcome.Answered).answer,
         )
     }

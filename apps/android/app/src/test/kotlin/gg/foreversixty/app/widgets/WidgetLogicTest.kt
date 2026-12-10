@@ -1,5 +1,6 @@
 package gg.foreversixty.app.widgets
 
+import gg.foreversixty.app.R
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import gg.foreversixty.app.model.LiveActivityRegistered
@@ -153,8 +154,8 @@ class WidgetLogicTest {
         val inWindow = figures.raid(snapshot, Instant.parse("2026-12-11T01:21:48Z"))
         val content = requireNotNull(RaidLiveContent.of(inWindow, resources()))
         assertEquals("Onyxia's Lair", content.title)
-        assertEquals("OLYMPUS XXVII · You are In", content.text)
-        assertEquals("Starts 8:00 pm CST · 24 in, 0 late · 2 tanks, 5 heals", content.line)
+        assertEquals("OLYMPUS XXVII · ${resources().getString(R.string.shared_raid_answer_going)}", content.text)
+        assertEquals("Starts 8:00 pm CST · 24 Going, 0 Late · 2 tanks, 5 heals", content.line)
         assertEquals("inv_misc_head_dragon_black", content.zoneIcon)
         assertEquals(Instant.parse("2026-12-11T02:00:00Z"), content.countdownTo)
         val cancelled = WidgetTestData.snapshot(patch = WidgetTestData.cancelled)

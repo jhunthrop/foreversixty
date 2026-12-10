@@ -1,6 +1,8 @@
 package gg.foreversixty.app.gear.flows
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -36,8 +38,9 @@ import gg.foreversixty.app.flows.FlowPage
 import gg.foreversixty.app.flows.FlowRow
 import gg.foreversixty.app.flows.FlowSection
 import gg.foreversixty.app.flows.FlowSkeleton
-import gg.foreversixty.app.flows.FlowSubLink
-import gg.foreversixty.app.flows.FlowLinkLine
+import gg.foreversixty.app.common.FactionText
+import gg.foreversixty.app.designsystem.BrandButton
+import gg.foreversixty.app.designsystem.BrandButtonKind
 import gg.foreversixty.app.items.ItemIcon
 import gg.foreversixty.app.items.ItemQuality
 
@@ -66,7 +69,7 @@ fun GearFlowScreen(content: GearContent, build: String, actions: GearActions, po
             slots = content.slots.map { it.listSlot(words) },
             unit = content.unitWord,
             onSelect = { id -> content.slots.firstOrNull { it.slot == id }?.let(actions.onSlot) },
-            lead = { Lead(content.facts, content.header, actions.onChange) },
+            lead = { Lead(content.facts, content.header, actions.onChange, listOfNotNull(content.matched, content.gain)) },
         ) { item ->
             val look = looks[item.id]
             ItemIcon(look?.icon, look?.quality, build, SOCKET_ICON, Modifier.parityItem(ParityItemKind.Image))
@@ -110,14 +113,32 @@ fun GearNoticeScreen(notice: GearNotice, actions: GearActions, topBar: @Composab
 }
 
 /**
- * The line that names the list, `60 raid · Alliance · 4 of 17 slots match the list · Change`, and under
- * it the measured [header] (`+157.6 DPS from 13 upgrades · synced 2 h ago`).
+ * The line that names the list, `60 raid · Horde`, then Gear's [figures] as iOS leads with them (round 5:
+ * `3 of 17` over `slots match the list`, `+18.0` over `DPS from 13 upgrades`), the rest of the measured
+ * [header] (`synced 2 h ago`), then Change as its own button (board android-4).
  */
 @Composable
-private fun Lead(facts: String, header: GearHeader?, onChange: () -> Unit) {
+private fun Lead(facts: String, header: GearHeader?, onChange: () -> Unit, figures: List<GearFigure> = emptyList()) {
     Column(Modifier.fillMaxWidth().parityRegion(ParityRegion.CONTROLS)) {
-        FlowLinkLine(facts, FlowSubLink(stringResource(R.string.gear_change), onChange), LEAD, FsColor.text, Modifier.fillMaxWidth())
-        header?.let { HeaderLine(it) }
+        FactionText(facts, LEAD, FsColor.ledgerInk1, Modifier.fillMaxWidth())
+        if (figures.isNotEmpty()) LeadFigures(figures)
+        // The gain leads as a figure, so the line keeps the stamp and what is not modelled.
+        val rest = if (figures.isNotEmpty()) header?.copy(gain = null) else header
+        rest?.takeIf { it.text.isNotBlank() }?.let { HeaderLine(it) }
+        BrandButton(stringResource(R.string.gear_change), BrandButtonKind.Secondary, onChange, Modifier.padding(top = FsSpace.space3), fill = false)
+    }
+}
+
+/** Gear's figures side by side: the value large (the gain in the gain green) over its words. */
+@Composable
+private fun LeadFigures(figures: List<GearFigure>) {
+    Row(Modifier.fillMaxWidth().padding(top = FsSpace.space3), horizontalArrangement = Arrangement.spacedBy(FsSpace.space6)) {
+        figures.forEach { figure ->
+            Column(Modifier.weight(1f)) {
+                Text(figure.value, style = FsType.figure, color = if (figure.isGain) FsColor.gain else FsColor.ledgerInk1, maxLines = 1)
+                Text(figure.label, style = FsType.small, color = FsColor.ledgerInk2)
+            }
+        }
     }
 }
 
@@ -125,9 +146,9 @@ private fun Lead(facts: String, header: GearHeader?, onChange: () -> Unit) {
 @Composable
 private fun HeaderLine(header: GearHeader) {
     val line = buildAnnotatedString {
-        header.parts().forEach { (text, stale) -> if (stale) withStyle(SpanStyle(color = FsColor.warn)) { append(text) } else append(text) }
+        header.parts().forEach { (text, stale) -> if (stale) withStyle(SpanStyle(color = FsColor.ledgerWarn)) { append(text) } else append(text) }
     }
-    Text(line, style = FsType.small, color = FsColor.muted, modifier = Modifier.padding(top = FsSpace.space1))
+    Text(line, style = FsType.small, color = FsColor.ledgerInk2, modifier = Modifier.padding(top = FsSpace.space1))
 }
 
 /** The words a slot's second line can take: Equipped, Not modelled, and the gain's unit. */

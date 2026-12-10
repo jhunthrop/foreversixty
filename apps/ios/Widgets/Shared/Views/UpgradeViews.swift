@@ -21,7 +21,7 @@ struct UpgradeSmallView: View {
                     .foregroundStyle(ItemQuality(value: row.quality).text)
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
-                Text(row.gain).font(ScaledType.tabular).foregroundStyle(FSColor.strong)
+                Text(row.gain).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1)
             } else {
                 UpgradeSentence(figures: figures)
             }
@@ -54,14 +54,14 @@ struct UpgradeMediumView: View {
                             .foregroundStyle(ItemQuality(value: row.quality).text)
                             .lineLimit(1)
                         Spacer(minLength: 4)
-                        Text(row.gain).font(ScaledType.tabular).foregroundStyle(FSColor.strong).lineLimit(1).fixedSize()
+                        Text(row.gain).font(ScaledType.tabular).foregroundStyle(FSColor.ledgerInk1).lineLimit(1).fixedSize()
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Copy.widgetA11yUpgrade(slot: row.slot, item: row.name, gain: row.gain))
                 }
                 Spacer(minLength: 0)
                 if let footer = figures.footer {
-                    Text(footer).font(ScaledType.meta).foregroundStyle(FSColor.muted).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(footer).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).lineLimit(1).minimumScaleFactor(0.8)
                 }
             }
         }
@@ -97,7 +97,7 @@ struct UpgradeHeader: View {
     var body: some View {
         HStack(spacing: 6) {
             ClassCrest(className: className, size: 16).accessibilityHidden(true)
-            Label12(title, color: FSColor.gold).lineLimit(1)
+            Label12(title, color: FSColor.ledgerMetalGilt).lineLimit(1)
         }
     }
 }
@@ -108,7 +108,7 @@ struct UpgradeSentence: View {
     var body: some View {
         Text(figures.sentence ?? "")
             .font(ScaledType.body)
-            .foregroundStyle(figures.opensApp ? FSColor.gold : FSColor.text)
+            .foregroundStyle(figures.opensApp ? FSColor.ledgerMetalGilt : FSColor.ledgerInk1)
             .lineLimit(3)
     }
 }

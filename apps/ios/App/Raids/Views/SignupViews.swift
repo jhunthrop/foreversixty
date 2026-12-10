@@ -46,7 +46,7 @@ struct StatusLineView: View {
         switch status {
         case .saved: FSColor.kill
         case .error: FSColor.wipe
-        case .info, nil: FSColor.muted
+        case .info, nil: FSColor.ledgerInk2
         }
     }
 }
@@ -85,10 +85,24 @@ struct WhoLine: View {
             HStack(spacing: 6) {
                 GameIcon(stem: specIcon, size: 18)
                 Text(specName.map { Copy.raidsWho(spec: $0, role: RaidRole.label(role)) } ?? RaidRole.label(role))
-                    .font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                    .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Change spec in the link gold, for a character whose raid spec can still change.
+struct SpecChangeLink: View {
+    let controller: SignupController
+    let key: String
+
+    static func shows(_ character: RaidViewerCharacter, controller: SignupController) -> Bool {
+        character.raidSpec != nil && controller.segmentsEnabled(character.characterKey)
+    }
+
+    var body: some View {
+        Button(Copy.specChange) { controller.changeSpec(key) }.buttonStyle(GoldLinkStyle()).font(ScaledType.meta)
     }
 }
 
@@ -99,31 +113,49 @@ struct SignupBlockView: View {
     var showsNote = true
     /// The raid page reserves the status line; the next raid card draws it only with text.
     var reservesStatus = true
+    /// False for the character the raid page's sticky bar answers for: the bar names them, holds
+    /// Change spec and the answer, so each shows once; the card keeps their note.
+    var showsAnswer = true
     @FocusState private var noteFocused: Bool
 
     var body: some View {
         let key = character.characterKey
         let block = controller.block(key)
         VStack(alignment: .leading, spacing: 8) {
-            WhoLine(
-                name: character.name, className: character.className,
-                specName: character.specName, specIcon: character.specIcon, role: character.role,
-                trailing: character.raidSpec != nil && controller.segmentsEnabled(key)
-                    ? AnyView(Button(Copy.specChange) { controller.changeSpec(key) }.buttonStyle(GoldLinkStyle()).font(ScaledType.meta))
-                    : nil
-            )
+            if showsAnswer {
+                WhoLine(
+                    name: character.name, className: character.className,
+                    specName: character.specName, specIcon: character.specIcon, role: character.role,
+                    trailing: SpecChangeLink.shows(character, controller: controller)
+                        ? AnyView(SpecChangeLink(controller: controller, key: key))
+                        : nil
+                )
+            } else {
+                answered(block)
+            }
             if character.verified {
-                SegmentsView(characterName: character.name, block: block, enabled: controller.segmentsEnabled(key)) { state in
-                    Task { await controller.press(key, state) }
+                if showsAnswer {
+                    SegmentsView(characterName: character.name, block: block, enabled: controller.segmentsEnabled(key)) { state in
+                        Task { await controller.press(key, state) }
+                    }
                 }
                 StatusLineView(status: controller.restingStatus(key), reserves: reservesStatus)
                 if showsNote, block.shown != nil {
                     noteField(key, block: block)
                 }
             } else {
-                Text(Copy.raidWaitingCharacter).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.raidWaitingCharacter).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
+    }
+
+    /// `Going · As Gorvash, Fury`: the answer in gilt, then who it is for; before an answer, the not-answered line.
+    private func answered(_ block: SignupBlock) -> some View {
+        let you = HomeFlowPresenter.you(character, answered: block.shown != nil)
+        let answer = block.shown.map { Text($0.label).foregroundColor(FSColor.ledgerMetalGilt).font(ScaledType.bodyStrong) }
+        let line = answer.map { Text("\($0)\(Text(RaidFlowPresenter.separator + you).foregroundColor(FSColor.ledgerInk1))") }
+            ?? Text(you).foregroundColor(FSColor.ledgerInk1)
+        return line.font(ScaledType.body).frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func noteField(_ key: String, block: SignupBlock) -> some View {
@@ -134,7 +166,7 @@ struct SignupBlockView: View {
                 text: Binding(get: { controller.notes[key] ?? "" }, set: { controller.editNote(key, $0) })
             )
             .font(ScaledType.body)
-            .foregroundStyle(FSColor.text)
+            .foregroundStyle(FSColor.ledgerInk1)
             .focused($noteFocused)
             .submitLabel(.done)
             .onSubmit { Task { await controller.saveNote(key) } }
@@ -145,16 +177,16 @@ struct SignupBlockView: View {
             .frame(minHeight: 48)
             .background(Color.black.opacity(0.35), in: .rect(cornerRadius: FSRadius.legacyControl))
             .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyControl).stroke(
-                block.noteFailed ? FSColor.wipe : noteFocused ? FSColor.gold : FSColor.lineCard
+                block.noteFailed ? FSColor.wipe : noteFocused ? FSColor.ledgerMetalGilt : FSColor.lineSoft
             ))
             .disabled(!controller.segmentsEnabled(key))
             if block.noteBusy {
-                Text(Copy.raidsNoteSaving).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.raidsNoteSaving).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             } else if block.noteFailed {
                 Text(Copy.raidNoteFailed).font(ScaledType.meta).foregroundStyle(FSColor.wipe)
             } else if text.count >= SignupController.noteCounterFrom {
                 Text(Copy.raidNoteLeft(n: SignupController.noteLimit - text.count))
-                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.muted)
+                    .font(ScaledType.tabularMeta).foregroundStyle(FSColor.ledgerInk2)
             }
         }
     }
@@ -167,17 +199,17 @@ struct ReminderAskView: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "bell")
-                .foregroundStyle(FSColor.gold)
+                .foregroundStyle(FSColor.ledgerMetalGilt)
                 .frame(width: 32, height: 32)
-                .background(FSColor.gold.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyControl))
+                .background(FSColor.ledgerMetalGilt.opacity(0.12), in: .rect(cornerRadius: FSRadius.legacyControl))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 8) {
-                Text(Copy.askRaidTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text(Copy.askRaidBody).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(Copy.askRaidTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(Copy.askRaidBody).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
                 HStack(spacing: 12) {
                     Button(Copy.askTurnOnRaid) { answer(true) }.buttonStyle(BrandButtonStyle(.accent, height: 48, fullWidth: false))
                     Button(Copy.askNotNow) { answer(false) }
-                        .font(ScaledType.button).foregroundStyle(FSColor.nav)
+                        .font(ScaledType.button).foregroundStyle(FSColor.ledgerInk1)
                         .frame(minHeight: 44)
                 }
             }
@@ -199,8 +231,8 @@ struct SpecSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 // The sheet's title row, as the BiS picker's.
-                SectionTitle(Copy.specTitle, color: FSColor.strong)
-                Text(lead).font(ScaledType.body).foregroundStyle(FSColor.text)
+                SectionTitle(Copy.specTitle, color: FSColor.ledgerInk1)
+                Text(lead).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                 VStack(spacing: 0) {
                     ForEach(character.specOptions ?? [], id: \.spec) { option in
                         Button { pick(option) } label: { row(option) }
@@ -225,7 +257,7 @@ struct SpecSheet: View {
         var text = AttributedString(sentence)
         if let range = text.range(of: character.name) {
             text[range].font = ScaledType.bodyStrong
-            text[range].foregroundColor = FSColor.strong
+            text[range].foregroundColor = FSColor.ledgerInk1
         }
         return text
     }
@@ -235,12 +267,12 @@ struct SpecSheet: View {
         return HStack(spacing: 12) {
             GameIcon(stem: option.icon, size: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text(option.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
-                Text(RaidRole.label(option.role)).font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                Text(option.name).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
+                Text(RaidRole.label(option.role)).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
             }
             Spacer()
             Image(systemName: checked ? "checkmark" : "chevron.right")
-                .foregroundStyle(checked ? FSColor.kill : FSColor.muted)
+                .foregroundStyle(checked ? FSColor.kill : FSColor.ledgerInk2)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, 14)

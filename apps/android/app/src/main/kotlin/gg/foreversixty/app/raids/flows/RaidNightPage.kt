@@ -23,7 +23,7 @@ data class RaidNightPageContent(
     /** The green dot: the raid is on or starts within the hour (`raid.starting`). */
     val live: Boolean,
     val aside: String,
-    /** `You are In` (kill green) or `Not signed up` (muted). */
+    /** `Your answer: Going` (kill green) or `Not signed up` (muted). */
     val tag: String,
     val answered: Boolean,
     val selected: SignupState?,
@@ -71,12 +71,19 @@ class RaidNightPagePresenter(private val res: Resources, private val clock: Raid
         )
     }
 
-    /** `Healers 5 of 8`, `Mirethil, Selka, Hollowmend, Aenwyn, Brightwen · 3 short`; past four names, `and 8 more`. */
+    /**
+     * `Healers 5 of 8`, `Mirethil, Selka, Hollowmend, Aenwyn, Brightwen · 3 short · 1 late`; past four names,
+     * `and 8 more`. The count and short read Going only (the web comp grid and Discord roster rule); the
+     * role's Late answers stand beside them.
+     */
     private fun role(label: String, people: List<RaidNightPerson>, want: Int?, short: Boolean): Pair<String, String> {
         val names = people.map { it.name }
+        val going = people.count { it.state == SignupState.In.wire }
+        val late = people.count { it.state == SignupState.Late.wire }
         var line = if (names.size > NAMED) res.getString(R.string.raid_night_more, names.take(NAMED_WHEN_LONG).joinToString(", "), names.size - NAMED_WHEN_LONG) else names.joinToString(", ")
-        if (short && want != null && want > people.size) line = res.getString(R.string.raid_night_short, line, want - people.size)
-        val title = want?.let { res.getString(R.string.raid_tab_roleLine, label, people.size, it) } ?: label
+        if (short && want != null && want > going) line = res.getString(R.string.raid_night_short, line, want - going)
+        if (late > 0) line = listOf(line, res.getString(R.string.shared_raid_roleLate, late)).joinToString(LATE_SEPARATOR)
+        val title = want?.let { res.getString(R.string.raid_tab_roleLine, label, going, it) } ?: label
         return title to line
     }
 
@@ -84,6 +91,7 @@ class RaidNightPagePresenter(private val res: Resources, private val clock: Raid
         const val LIVE = "live"
         const val NAMED = 5
         const val NAMED_WHEN_LONG = 3
+        const val LATE_SEPARATOR = " · "
         val STARTING: java.time.Duration = java.time.Duration.ofHours(1)
     }
 }

@@ -57,7 +57,7 @@ object ReportCardLayout {
 fun ParsesCard(phase: ParsesPhase, copy: ReportsCopy, retry: () -> Unit) {
     if (phase == ParsesPhase.Hidden) return
     Column(Modifier.fillMaxWidth().primaryCard().padding(vertical = 14.dp)) {
-        Label12(stringResource(R.string.report_yourParses), Modifier.padding(horizontal = 16.dp), color = FsColor.gold)
+        Label12(stringResource(R.string.report_yourParses), Modifier.padding(horizontal = 16.dp), color = FsColor.ledgerMetalGilt)
         when (phase) {
             ParsesPhase.Hidden -> Unit
             ParsesPhase.Loading -> Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -68,7 +68,7 @@ fun ParsesCard(phase: ParsesPhase, copy: ReportsCopy, retry: () -> Unit) {
             is ParsesPhase.Loaded -> {
                 val rows = Parses.rows(phase.me)
                 if (rows.isEmpty()) {
-                    Text(stringResource(R.string.report_noKills), style = ScaledType.body, color = FsColor.text, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
+                    Text(stringResource(R.string.report_noKills), style = ScaledType.body, color = FsColor.ledgerInk1, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
                 }
                 rows.forEachIndexed { index, row ->
                     if (index > 0) HorizontalDivider(color = FsColor.lineSoft)
@@ -91,9 +91,9 @@ private fun ParseRowView(row: ParseRow, copy: ReportsCopy) {
     ) {
         ClassCrest(row.className, scaledSize(ReportCardLayout.crest, ReportCardLayout.crestCap))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(row.fight.encounter, style = ScaledType.bodyStrong.copy(fontWeight = FontWeight.Bold), color = FsColor.strong)
-            Text(copy.parseMeta(row), style = ScaledType.meta, color = FsColor.muted)
-            if (row.fight.newBest) Row(Modifier.padding(top = 4.dp)) { Tag(stringResource(R.string.report_newBest), FsColor.gold) }
+            Text(row.fight.encounter, style = ScaledType.bodyStrong.copy(fontWeight = FontWeight.Bold), color = FsColor.ledgerInk1)
+            Text(copy.parseMeta(row), style = ScaledType.meta, color = FsColor.ledgerInk2)
+            if (row.fight.newBest) Row(Modifier.padding(top = 4.dp)) { Tag(stringResource(R.string.report_newBest), FsColor.ledgerMetalGilt) }
             if (stacked) Figure(row, copy, Alignment.Start)
         }
         if (!stacked) Figure(row, copy, Alignment.End)
@@ -108,9 +108,9 @@ private fun Figure(row: ParseRow, copy: ReportsCopy, alignment: Alignment.Horizo
         Text(
             buildAnnotatedString {
                 append(Parses.figure(fight.value))
-                withStyle(SpanStyle(fontSize = ScaledType.meta.fontSize, color = FsColor.muted)) { append(" " + copy.unit(fight.unit)) }
+                withStyle(SpanStyle(fontSize = ScaledType.meta.fontSize, color = FsColor.ledgerInk2)) { append(" " + copy.unit(fight.unit)) }
             },
-            style = ScaledType.tabular.copy(fontSize = ReportCardLayout.figureSize), color = FsColor.strong,
+            style = ScaledType.tabular.copy(fontSize = ReportCardLayout.figureSize), color = FsColor.ledgerInk1,
         )
         fight.percentile?.let { percentile ->
             Text(
@@ -120,7 +120,7 @@ private fun Figure(row: ParseRow, copy: ReportsCopy, alignment: Alignment.Horizo
                     }
                     append(" " + stringResource(R.string.report_percentile))
                 },
-                style = ScaledType.meta, color = FsColor.muted,
+                style = ScaledType.meta, color = FsColor.ledgerInk2,
             )
         }
     }
@@ -136,7 +136,7 @@ fun FightsCard(report: Report, copy: ReportsCopy, open: (MetersTarget) -> Unit) 
         if (isLargeText()) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Label12(stringResource(R.string.report_fights))
-                Text(count, style = FsType.label, color = FsColor.muted, maxLines = 1, softWrap = false)
+                Text(count, style = FsType.label, color = FsColor.ledgerInk2, maxLines = 1, softWrap = false)
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -154,9 +154,9 @@ fun FightsCard(report: Report, copy: ReportsCopy, open: (MetersTarget) -> Unit) 
                         if (row.inProgress) null else { { open(MetersTarget.Pull(row.fight, row.pull)) } },
                     )
                     is FightRow.Trash -> FightRowView(
-                        copy.trashTitle(row.group.zone), copy.trashMeta(row), FsColor.muted, copy.trashLabel(row),
+                        copy.trashTitle(row.group.zone), copy.trashMeta(row), FsColor.ledgerInk2, copy.trashLabel(row),
                     ) { open(MetersTarget.Trash(row.group)) }
-                    is FightRow.LoosePull -> FightRowView(copy.looseTitle(), copy.looseMeta(row), FsColor.muted, null) { open(MetersTarget.Pull(row.fight)) }
+                    is FightRow.LoosePull -> FightRowView(copy.looseTitle(), copy.looseMeta(row), FsColor.ledgerInk2, null) { open(MetersTarget.Pull(row.fight)) }
                 }
             }
         }
@@ -182,8 +182,8 @@ private fun FightRowView(title: String, meta: String, dot: Color, label: String?
         val line = if (large) Modifier.height(firstLine(ScaledType.bodyStrong)) else Modifier
         Box(line, contentAlignment = Alignment.Center) { OutcomeDot(dot) }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(meta, style = ScaledType.meta, color = FsColor.muted)
+            Text(title, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(meta, style = ScaledType.meta, color = FsColor.ledgerInk2)
         }
         if (open != null) Box(line, contentAlignment = Alignment.Center) { Chevron(scaledSize(24.dp, ReportsLayout.glyphCap)) }
     }

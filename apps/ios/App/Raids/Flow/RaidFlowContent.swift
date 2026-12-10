@@ -93,8 +93,17 @@ struct RoleLineContent: Equatable, Identifiable {
     var more = 0
     /// Damage: `5 melee, 6 ranged`.
     var split: String?
+    /// Who in the role is Late, beside the Going count (`1 late`).
+    var late = 0
 
     var id: String { role }
+
+    /// The same line with its figure set to the Going count and its Late beside it.
+    func counting(going: Int, late: Int) -> RoleLineContent {
+        var line = RoleLineContent(role: role, have: going, want: want, names: names, people: people, more: more, split: split)
+        line.late = late
+        return line
+    }
 
     /// How many the target still wants; nil with no target or none short.
     var short: Int? { want.flatMap { $0 > have ? $0 - have : nil } }
@@ -121,7 +130,11 @@ struct RoleLineContent: Equatable, Identifiable {
     }
 
     /// The card's meter, only against a target.
-    var meter: FSTally.Item? { want.map { FSTally.Item(label: role, have: have, want: $0) } }
+    var meter: FSTally.Item? {
+        want.map {
+            FSTally.Item(label: role, have: have, want: $0, short: short.map(Copy.raidRoleShortBy(n:)), late: RaidRoleCounts.lateNote(late))
+        }
+    }
 
     /// The line without its target, `Healers 5`: under 60 the Guild tab shows who is coming, not what the raid
     /// still needs (spec 2026-11-10-guild-tab.md 2.1).
@@ -350,7 +363,7 @@ struct RaidNightPageContent: Equatable {
     let clock: [FSClockPart]
     /// `Wed 6 Jan, 8:00 pm CST · 18 in, 3 late`.
     let aside: String
-    /// `You are In`, or `Not signed up`.
+    /// `Your answer: Going` (raid.night.youAre), or `Not signed up`.
     let tag: String
     let answered: Bool
     let selected: SignupState?

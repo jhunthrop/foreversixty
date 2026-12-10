@@ -15,12 +15,14 @@ struct RaidPageScreen: View {
     let openNight: (Int64) -> Void
     let back: () -> Void
     let scrollToRoster: Bool
+    /// An officer's Not answered screen, where Ping on Discord mentions them; nil hides the line.
+    let openUnanswered: (() -> Void)?
 
     /// The model is made once per pushed page; a redraw of the stack keeps it.
     init(
         model: @autoclosure () -> RaidPageModel, clock: RaidClock, now: @escaping () -> Date, currentKey: String?,
         guildName: String, guildURL: URL?, openNight: @escaping (Int64) -> Void, back: @escaping () -> Void,
-        scrollToRoster: Bool
+        scrollToRoster: Bool, openUnanswered: (() -> Void)? = nil
     ) {
         _model = State(wrappedValue: model())
         self.clock = clock
@@ -31,6 +33,7 @@ struct RaidPageScreen: View {
         self.openNight = openNight
         self.back = back
         self.scrollToRoster = scrollToRoster
+        self.openUnanswered = openUnanswered
     }
 
     var body: some View {
@@ -42,7 +45,7 @@ struct RaidPageScreen: View {
                 RaidPageContent(
                     controller: controller, clock: clock, now: now, currentKey: currentKey,
                     offlineSince: model.offlineSince, guildName: guildName, guildURL: guildURL, openNight: openNight, scrollToRoster: scrollToRoster,
-                    staleSince: model.staleSince, retry: { Task { await model.load() } }
+                    staleSince: model.staleSince, retry: { Task { await model.load() } }, openUnanswered: openUnanswered
                 )
                 .refreshable { await model.load() }
             case .failed:
@@ -50,7 +53,7 @@ struct RaidPageScreen: View {
             case .notAvailable:
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(Copy.raidNotAvailable).font(ScaledType.body).foregroundStyle(FSColor.text)
+                        Text(Copy.raidNotAvailable).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
                         Button(Copy.raidBack, action: back).buttonStyle(BrandButtonStyle(.secondary, height: 48, fullWidth: false))
                     }
                     .raidCardBox(16).quietCard()
@@ -83,6 +86,7 @@ struct RaidPageContent: View {
     /// Lane F15: the stale strip's time and its Retry.
     var staleSince: Date?
     var retry: () -> Void = {}
+    var openUnanswered: (() -> Void)?
     @State private var showsCalendar = false
     @Environment(\.openURL) private var openURL
 
@@ -94,7 +98,7 @@ struct RaidPageContent: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     // The head continues the band from under the clear bar, as the web's page head (N3).
-                    RaidHead(raid: raid, facts: facts, clock: clock, now: now, guildName: guildName)
+                    RaidHead(raid: raid, facts: facts, clock: clock, guildName: guildName)
                         .padding(.horizontal, RaidPageLayout.gutter)
                         .padding(.top, FSSpace.space2)
                         .padding(.bottom, RaidPageLayout.gutter)
@@ -106,31 +110,37 @@ struct RaidPageContent: View {
                     if let staleSince {
                         StaleStrip(time: clock.stripTime(staleSince, now: now()), retry: retry)
                     }
+                    // Dark ledger ios-3: the five answers with the unanswered and the note on one plate,
+                    // your job, then the roster above the fold; the officer's tools and your note after it.
                     VStack(alignment: .leading, spacing: 22) {
-                        CountBlock(facts: facts, muted: facts.chip == .cancelled)
+                        RaidSummaryPlate(raid: raid, notes: notesText, unanswered: summaryUnanswered(facts))
+                        // An officer's Lock sign-ups and Copy the list, one compact row above the roster.
                         if facts.showsOfficerTools, facts.isSignable {
                             OfficerRow(controller: controller, clock: clock)
                         }
-                        SignupCard(controller: controller, facts: facts, clock: clock, currentKey: currentKey)
-                        // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): your job, and for an
-                        // officer the whole list, read only, with the site's planner one tap away.
                         YourJobSection(jobs: RaidAssignmentWords.jobs(raid))
+                        if raid.viewer.raidNight == true { nightRow }
+                        if let report = raid.match?.reportId, facts.chip == .done { reportRow(report) }
+                        RosterView(controller: controller, facts: facts).id("roster")
+                        // Raid assignments (spec 2026-11-10-guild-tab.md 2.3a): for an officer the whole
+                        // list, read only, with the site's planner one tap away.
                         if facts.showsOfficerTools, raid.assignments != nil {
                             AssignmentsSection(encounters: RaidAssignmentWords.encounters(raid)) {
                                 if let guildURL { openURL(GuildWeb.raid(guildURL, raid: raid.id)) }
                             }
                         }
-                        if raid.viewer.raidNight == true { nightRow }
-                        if let report = raid.match?.reportId, facts.chip == .done { reportRow(report) }
-                        notes
-                        RosterView(controller: controller, facts: facts).id("roster")
+                        SignupCard(controller: controller, facts: facts, clock: clock, currentKey: currentKey)
                     }
                     .padding(RaidPageLayout.gutter)
                 }
             }
+            // The last roster row scrolls clear of the sticky bar's torn edge.
+            .contentMargins(.bottom, FSSpace.space6, for: .scrollContent)
             .onAppear { if scrollToRoster { proxy.scrollTo("roster", anchor: .top) } }
         }
         .screenGround()
+        .safeAreaInset(edge: .bottom, spacing: 0) { StickyAnswerBar(controller: controller, facts: facts, currentKey: currentKey) }
+        .hidesLedgerTabBar(StickyAnswerBar.id)
         .overlay(alignment: .bottom) { toast }
         .pushedBandBar(raid.title)
         .toolbar { toolbar }
@@ -169,9 +179,9 @@ struct RaidPageContent: View {
     private var nightRow: some View {
         Button { openNight(raid.id) } label: {
             HStack {
-                Text(Copy.nightTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.strong)
+                Text(Copy.nightTitle).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
                 Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(FSColor.muted).accessibilityHidden(true)
+                Image(systemName: "chevron.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
             }
             .padding(.horizontal, 16)
             .frame(minHeight: 56)
@@ -185,20 +195,16 @@ struct RaidPageContent: View {
         Button(Copy.raidReport) { openURL(RaidLinks.report(report)) }.buttonStyle(GoldLinkStyle())
     }
 
-    @ViewBuilder
-    private var notes: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(Copy.raidNotes).font(ScaledType.h2).foregroundStyle(FSColor.strong)
-                .accessibilityAddTraits(.isHeader)
-            if raid.notesHtml.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Text(Copy.raidNotesEmpty).font(ScaledType.body).foregroundStyle(FSColor.mutedGround)
-            } else {
-                Text(NotesText.attributed(raid.notesHtml, base: ScaledType.body, bold: ScaledType.bodyStrong, link: FSColor.gold))
-                    .foregroundStyle(FSColor.text)
-                    .lineSpacing(7)
-                    .tint(FSColor.gold)
-            }
-        }
+    /// The officers' note for the summary plate; nil when the raid has none.
+    private var notesText: AttributedString? {
+        guard !raid.notesHtml.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return NotesText.attributed(raid.notesHtml, base: ScaledType.body, bold: ScaledType.bodyStrong, link: FSColor.ledgerMetalGilt)
+    }
+
+    /// An officer's `5 have not answered · Ping on Discord ›` while the raid takes answers.
+    private func summaryUnanswered(_ facts: RaidFacts) -> RaidSummaryPlate.Unanswered? {
+        guard facts.showsOfficerTools, facts.isSignable, let openUnanswered, raid.notAnsweredCount > 0 else { return nil }
+        return RaidSummaryPlate.Unanswered(count: raid.notAnsweredCount, open: openUnanswered)
     }
 
     @ViewBuilder
@@ -206,12 +212,12 @@ struct RaidPageContent: View {
         if let text = controller.toast {
             HStack(spacing: 10) {
                 Image(systemName: "lock").foregroundStyle(FSColor.kill).accessibilityHidden(true)
-                Text(text).font(ScaledType.body).foregroundStyle(FSColor.strong)
+                Text(text).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(GameColors.sheet, in: .rect(cornerRadius: FSRadius.legacyPanel))
-            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyPanel).stroke(FSColor.line))
+            .overlay(RoundedRectangle(cornerRadius: FSRadius.legacyPanel).stroke(FSColor.ledgerLineInset))
             .padding(16)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .onAppear { AccessibilityNotification.Announcement(text).post() }
@@ -225,97 +231,35 @@ struct RaidHead: View {
     let raid: RaidView
     let facts: RaidFacts
     let clock: RaidClock
-    let now: () -> Date
     var guildName: String?
-    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.subInk) private var subInk
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                Text(Copy.raidEyebrow).font(ScaledType.label)
-                    .tracking(typeSize.isAccessibilitySize ? 0 : 1.5).lineLimit(1).minimumScaleFactor(0.5).foregroundStyle(FSColor.gold)
-                TagView(chip: facts.chip)
-                if let guildName, !typeSize.isAccessibilitySize {
-                    Text(guildName).font(ScaledType.meta).foregroundStyle(subInk).lineLimit(1)
+            // A planned raid reads as the board's head; any other state keeps its chip and the guild.
+            if facts.chip != .planned {
+                HStack(spacing: 8) {
+                    TagView(chip: facts.chip)
+                    if let guildName { Text(guildName).font(ScaledType.meta).foregroundStyle(subInk).lineLimit(1) }
                 }
             }
-            if let guildName, typeSize.isAccessibilitySize {
-                // Large text: the guild name drops to its own line.
-                Text(guildName).font(ScaledType.meta).foregroundStyle(subInk)
-            }
             HStack(alignment: .firstTextBaseline, spacing: 0) {
-                Text(raid.title).font(ScaledType.title).foregroundStyle(facts.chip == .cancelled ? FSColor.muted : FSColor.strong)
+                Text(raid.title).font(ScaledType.title).foregroundStyle(facts.chip == .cancelled ? FSColor.ledgerInk2 : FSColor.ledgerInk1)
                     .accessibilityAddTraits(.isHeader)
                 if raid.title != raid.zoneName {
                     Text(Copy.raidsZoneSuffix(zone: raid.zoneName)).font(ScaledType.body).foregroundStyle(subInk)
                 }
             }
-            Text(clock.longDate(raid.startsAt)).font(ScaledType.body).foregroundStyle(FSColor.strong)
-            TimesLine(raid: raid, clock: clock, showsEnd: true)
-            CountdownLine(raid: raid, facts: facts, clock: clock, now: now)
-            if let zone = TimeZone(identifier: raid.guildTimezone), clock.offsetDiffers(at: raid.startsAt, guildZone: zone) {
-                Text(Copy.raidGuildTime(clock: clock.guildClock(raid.startsAt, guildZone: zone)))
-                    .font(ScaledType.meta).foregroundStyle(subInk)
-            }
+            Text(Self.line(raid, clock: clock)).font(ScaledType.body).foregroundStyle(subInk)
         }
     }
-}
 
-/// `Invites 7:45 pm · Pull 8:00 pm · Ends 11:00 pm`: labels in the surface's secondary ink (muted on
-/// a panel, mutedGround on the band), times tabular.
-struct TimesLine: View {
-    let raid: RaidView
-    let clock: RaidClock
-    let showsEnd: Bool
-    @Environment(\.subInk) private var subInk
-
-    var body: some View {
-        let end = raid.startsAt.addingTimeInterval(TimeInterval(raid.durationMinutes * 60))
-        var parts: [(String, String)] = []
-        if let invite = raid.inviteAt { parts.append((Copy.raidInvites(clock: "{}"), clock.clock(invite))) }
-        parts.append((Copy.raidPull(clock: "{}"), clock.clock(raid.startsAt)))
-        if showsEnd || raid.inviteAt == nil { parts.append((Copy.raidEnds(clock: "{}"), clock.clock(end))) }
-        return parts.enumerated().reduce(Text("")) { line, item in
-            let (label, time) = item.element
-            let pieces = label.components(separatedBy: "{}")
-            let separator = item.offset == 0 ? Text("") : Text(" · ").foregroundStyle(subInk)
-            let head = Text(pieces.first ?? "").foregroundStyle(subInk)
-            // Only the digits are mono; `pm` stays in the body face (UX should 2).
-            let digits = time.split(separator: " ", maxSplits: 1).map(String.init)
-            let figure = Text(digits.first ?? time).font(ScaledType.tabular).foregroundStyle(FSColor.strong)
-            let unit = Text(digits.count > 1 ? " " + digits[1] : "").foregroundStyle(FSColor.strong)
-            let tail = Text(pieces.dropFirst().joined()).foregroundStyle(subInk)
-            return Text("\(line)\(separator)\(head)\(figure)\(unit)\(tail)")
-        }
-        .font(ScaledType.body)
-        .fixedSize(horizontal: false, vertical: true)
-    }
-}
-
-/// `Invites in 2 days 2 h` (or `Starts …`), the countdown in mono gold, ticking each minute.
-struct CountdownLine: View {
-    let raid: RaidView
-    let facts: RaidFacts
-    let clock: RaidClock
-    let now: () -> Date
-
-    var body: some View {
-        TimelineView(.everyMinute) { _ in
-            let current = now()
-            let target = facts.countdownTarget
-            let countdown = clock.countdown(to: target, end: facts.endsAt, now: current)
-            let template = raid.inviteAt != nil ? Copy.raidCountdownInvites(countdown: "{}") : Copy.raidCountdownStarts(countdown: "{}")
-            let pieces = template.components(separatedBy: "{}")
-            let live = facts.chip == .planned || facts.chip == .locked
-            let running = live && target > current
-            let head = Text(pieces.first ?? "").foregroundStyle(FSColor.text)
-            let figure = Text(countdown).font(ScaledType.bodyStrong).foregroundStyle(running ? FSColor.gold : FSColor.muted)
-            let tail = Text(pieces.dropFirst().joined()).foregroundStyle(FSColor.text)
-            Text("\(head)\(figure)\(tail)")
-                .font(ScaledType.body)
-                .accessibilityLabel(Copy.raidA11yCountdown(span: RaidClock.spanWords(target.timeIntervalSince(current))))
-        }
+    /// `Sat 19 Dec · pull 7:00 pm CST · 40-man` in the guild's zone (dark ledger ios-3).
+    static func line(_ raid: RaidView, clock: RaidClock) -> String {
+        let zone = TimeZone(identifier: raid.guildTimezone) ?? clock.zone
+        let parts = [clock.shortDate(raid.startsAt), Copy.raidHeadPull(clock: clock.guildClock(raid.startsAt, guildZone: zone))]
+            + (raid.size.map { [Copy.raidHeadSize(n: $0)] } ?? [])
+        return parts.joined(separator: RaidFlowPresenter.separator)
     }
 }
 
@@ -328,15 +272,16 @@ struct SignupCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(Copy.raidYourSignup).font(ScaledType.sec).foregroundStyle(FSColor.strong)
+            Text(Copy.raidYourSignup).font(ScaledType.sec).foregroundStyle(FSColor.ledgerInk1)
                 .accessibilityAddTraits(.isHeader)
             if facts.chip == .cancelled {
                 cancelled
             } else if facts.chip == .done {
                 EmptyView()
             } else {
+                let sticky = StickyAnswerBar.character(facts: facts, currentKey: currentKey)?.characterKey
                 ForEach(facts.viewerCharacters(currentKey: currentKey), id: \.characterKey) { character in
-                    SignupBlockView(controller: controller, character: character)
+                    SignupBlockView(controller: controller, character: character, showsAnswer: character.characterKey != sticky)
                 }
                 if controller.showsReminderAsk {
                     ReminderAskView { turnOn in Task { await controller.answerReminderAsk(turnOn: turnOn) } }
@@ -349,11 +294,11 @@ struct SignupCard: View {
 
     @ViewBuilder
     private var cancelled: some View {
-        Text(Copy.raidCancelled).font(ScaledType.body).foregroundStyle(FSColor.text)
+        Text(Copy.raidCancelled).font(ScaledType.body).foregroundStyle(FSColor.ledgerInk1)
         if let own = facts.viewerCharacters(currentKey: currentKey).first(where: { $0.state != nil }),
            let state = own.state.flatMap(SignupState.init) {
             Text(Copy.raidCancelledYou(state: state.label, role: RaidRole.label(own.role)))
-                .font(ScaledType.meta).foregroundStyle(FSColor.muted)
+                .font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
         }
     }
 }

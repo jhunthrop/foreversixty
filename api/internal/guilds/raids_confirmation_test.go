@@ -28,12 +28,13 @@ func TestSignupConfirmation(t *testing.T) {
 		moved       *string
 		title, body string
 	}{
-		{"in", SignupIn, nil, nil, "You're In for Onyxia's Lair", "Kraggor, pull at 8 pm CST."},
-		{"late with minutes", SignupLate, minutes(30), nil, "You're Late (30 min) for Onyxia's Lair", "Kraggor, arriving 8:30 pm CST."},
-		{"late", SignupLate, nil, nil, "You're Late for Onyxia's Lair", "Kraggor, pull at 8 pm CST."},
-		{"bench", SignupBench, nil, nil, "You're on the Bench for Onyxia's Lair", "Kraggor."},
-		{"out", SignupOut, nil, nil, "You're Out for Onyxia's Lair", "Kraggor."},
-		{"moved", SignupIn, nil, &moved, "You're In for Onyxia's Lair", "Kraggor, pull at 8 pm CST. Sunderfel moved to Bench."},
+		{"in", SignupIn, nil, nil, "Onyxia's Lair: Going", "Kraggor, pull at 8 pm CST."},
+		{"late with minutes", SignupLate, minutes(30), nil, "Onyxia's Lair: Late, 30 min", "Kraggor, arriving 8:30 pm CST."},
+		{"late", SignupLate, nil, nil, "Onyxia's Lair: Late", "Kraggor, pull at 8 pm CST."},
+		{"bench", SignupBench, nil, nil, "Onyxia's Lair: Bench", "Kraggor."},
+		{"maybe", SignupMaybe, nil, nil, "Onyxia's Lair: Maybe", "Kraggor."},
+		{"out", SignupOut, nil, nil, "Onyxia's Lair: Can't", "Kraggor."},
+		{"moved", SignupIn, nil, &moved, "Onyxia's Lair: Going", "Kraggor, pull at 8 pm CST. Sunderfel moved to Bench."},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -78,7 +79,7 @@ func TestSignupAnswerCarriesTheConfirmation(t *testing.T) {
 		t.Fatal(err)
 	}
 	c := env.Data.Confirmation
-	if c.Title != "You're Late (60 min) for Onyxia's Lair" || !strings.HasPrefix(c.Body, "Kraggor, arriving ") {
+	if c.Title != "Onyxia's Lair: Late, 60 min" || !strings.HasPrefix(c.Body, "Kraggor, arriving ") {
 		t.Fatalf("confirmation = %+v", c)
 	}
 }

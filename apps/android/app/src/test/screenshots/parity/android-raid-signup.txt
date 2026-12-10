@@ -1,29 +1,40 @@
-Open the menu
-Guild
 Onyxia's Lair
-8:00 pm CST · pull in 2 h 48 min
-Invites 7:45 pm · 40-man
-As Thandrel, Damage
-In
+Sat 19 Dec, 7:00 pm CST · pull in 4 h 12 min
+Invites 6:45 pm · 40-man
+As Gorvash, Fury
+Going
 Late
 Bench
-Out
+Maybe
+Can't
 How late?
 How late
 15 min
 30 min
 60 min
 Saved.
+Tanks
+3/4
+1 short
+Healers
+6/8
+2 short
+Melee
+6/12
+6 short
+Ranged
+8/16
+8 short
 Bring fire resistance gear and flasks. Whelps go to the left wall, the tanks call the deep breath in voice; consumables check at 7:50 pm.
 Who is coming
 Roster ›
-Tanks 2 of 2
-Grunvald, Brakka
-Healers 5 of 8 · 3 short
-Mirethil, Selka, Hollowmend, Aenwyn, Brightwen (Late · 15 min)
-Damage 11 of 30 · 19 short · 5 melee, 6 ranged
-Thandrel, Kaelra, Thalrin and 8 more
-Bench 1 · Out 3 · 5 not answered
+Tanks 3 of 4 · 1 short
+Grunvald, Brakka, Kraggor
+Healers 6 of 8 · 2 short
+Mirethil, Selka, Hollowmend, Aenwyn, Ironbark, Brightwen (Late · 15 min)
+Damage 14 of 28 · 14 short · 6 melee, 8 ranged
+Gorvash, Kaelra, Thalrin and 12 more
+Bench 1 · Can't 3 · 5 not answered
 Missing Fort · WF 1 of 2
 Missing
 Fort ·
@@ -40,7 +51,7 @@ Flask of the Titans
 None in your bags · Auction house
 !
 Boots not enchanted
-From your last log-out, 9 h ago
+From your last log-out, 2 h ago
 Olympus XXVII
 Roster
 38 members, 31 at 60
@@ -50,6 +61,8 @@ Loot history
 Last raid: 4 pieces
 Guild sims
 #7 of 14 in guild sims
+Open the menu
+Guild
 Home
 Guild
 Gear

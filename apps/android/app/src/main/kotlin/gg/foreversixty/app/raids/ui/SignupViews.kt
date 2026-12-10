@@ -1,5 +1,7 @@
 package gg.foreversixty.app.raids.ui
 
+import gg.foreversixty.app.flows.chosenFace
+import gg.foreversixty.app.flows.ChoiceColors
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import gg.foreversixty.app.common.ClassCrest
@@ -94,24 +96,26 @@ private const val GRID_FONT_SCALE = 1.5f
 fun Segments(characterName: String, block: SignupBlock, enabled: Boolean, press: (SignupState) -> Unit) {
     val grid = LocalDensity.current.fontScale >= GRID_FONT_SCALE
     val label = stringResource(R.string.raids_a11y_segments, characterName)
-    val shape = if (grid) RoundedCornerShape(FsRadius.field) else RoundedCornerShape(percent = 50)
+    // The ledger's answer control (FlowSegmented): one tray, gilt hairlines, the chosen face gold-edged.
+    val colors = ChoiceColors.of(true)
+    val shape = RoundedCornerShape(TRAY_RADIUS)
     Column(
         Modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.5f)
             .clip(shape)
-            .background(FsColor.raised)
-            .border(1.dp, FsColor.rule, shape)
+            .background(colors.trayBrush)
+            .border(1.dp, colors.edge, shape)
             .semantics { contentDescription = label }
             .selectableGroup(),
     ) {
         val rows = if (grid) SignupState.entries.chunked(2) else listOf(SignupState.entries)
         rows.forEachIndexed { index, row ->
-            if (index > 0) HorizontalDivider(color = FsColor.rule)
+            if (index > 0) HorizontalDivider(color = colors.divider)
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                 row.forEachIndexed { i, state ->
-                    if (i > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(FsColor.rule))
-                    Segment(state, block, enabled, press)
+                    if (i > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(colors.divider))
+                    Segment(state, block, enabled, colors, press)
                 }
             }
         }
@@ -119,18 +123,17 @@ fun Segments(characterName: String, block: SignupBlock, enabled: Boolean, press:
 }
 
 @Composable
-private fun RowScope.Segment(state: SignupState, block: SignupBlock, enabled: Boolean, press: (SignupState) -> Unit) {
+private fun RowScope.Segment(state: SignupState, block: SignupBlock, enabled: Boolean, colors: ChoiceColors, press: (SignupState) -> Unit) {
     val checked = block.shown == state
     val pending = block.pending == state
     val saving = stringResource(R.string.raids_a11y_saving)
     val pendingText = stringResource(R.string.raids_a11y_pending)
-    val ground = if (checked) FsColor.tealEdge else FsColor.raised
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .weight(1f)
             .heightIn(min = 48.dp)
-            .background(ground)
+            .then(if (checked) Modifier.chosenFace(colors) else Modifier)
             .selectable(selected = checked, enabled = enabled, role = Role.RadioButton) { press(state) }
             .semantics {
                 when {
@@ -142,7 +145,7 @@ private fun RowScope.Segment(state: SignupState, block: SignupBlock, enabled: Bo
                 if (pending) {
                     val inset = 4.dp.toPx()
                     drawRoundRect(
-                        color = FsColor.gold,
+                        color = FsColor.ledgerMetalGilt,
                         topLeft = androidx.compose.ui.geometry.Offset(inset, inset),
                         size = androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2),
                         cornerRadius = CornerRadius(6.dp.toPx()),
@@ -151,7 +154,7 @@ private fun RowScope.Segment(state: SignupState, block: SignupBlock, enabled: Bo
                 }
             },
     ) {
-        Text(stringResource(state.label), style = ScaledType.segment, color = if (checked) FsColor.strong else FsColor.text, maxLines = 1, softWrap = false)
+        Text(stringResource(state.label), style = ScaledType.segment, color = if (checked) colors.selectedText else colors.text, maxLines = 1, softWrap = false)
     }
 }
 
@@ -165,7 +168,7 @@ fun StatusLineText(status: StatusLine?, reserves: Boolean = true) {
     val color = when (status) {
         is StatusLine.Saved -> FsColor.kill
         is StatusLine.Error -> FsColor.wipe
-        is StatusLine.Info, null -> FsColor.muted
+        is StatusLine.Info, null -> FsColor.ledgerInk2
     }
     Text(
         status?.text ?: " ",
@@ -194,7 +197,7 @@ fun WhoLine(
                 Text(
                     specName?.let { stringResource(R.string.raids_who, it, roleText) } ?: roleText,
                     style = ScaledType.meta,
-                    color = FsColor.muted,
+                    color = FsColor.ledgerInk2,
                 )
             }
         }
@@ -223,23 +226,30 @@ fun SignupBlockView(
     showsNote: Boolean = true,
     /** The raid page reserves the status line; the next raid card draws it only with text. */
     reservesStatus: Boolean = true,
+    /** The sticky answer bar: who answers on one line, so the roster above it keeps its rows. */
+    compact: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     val key = character.characterKey
     val block = controller.block(key)
+    val change: (@Composable () -> Unit)? = if (character.raidSpec != null && controller.segmentsEnabled(key)) {
+        { GoldLink(stringResource(R.string.spec_change), { controller.changeSpec(key) }) }
+    } else {
+        null
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        WhoLine(
-            name = character.name,
-            className = character.className,
-            specName = character.specName,
-            specIcon = character.specIcon,
-            role = character.role,
-            trailing = if (character.raidSpec != null && controller.segmentsEnabled(key)) {
-                { GoldLink(stringResource(R.string.spec_change), { controller.changeSpec(key) }) }
-            } else {
-                null
-            },
-        )
+        if (compact) {
+            CompactWho(character, change)
+        } else {
+            WhoLine(
+                name = character.name,
+                className = character.className,
+                specName = character.specName,
+                specIcon = character.specIcon,
+                role = character.role,
+                trailing = change,
+            )
+        }
         if (character.verified) {
             Segments(character.name, block, controller.segmentsEnabled(key)) { state ->
                 scope.launch { controller.press(key, state) }
@@ -247,7 +257,39 @@ fun SignupBlockView(
             StatusLineText(controller.restingStatus(key), reservesStatus)
             if (showsNote && block.shown != null) NoteField(controller, key, block)
         } else {
-            Text(stringResource(R.string.raid_waitingCharacter), style = ScaledType.meta, color = FsColor.muted)
+            Text(stringResource(R.string.raid_waitingCharacter), style = ScaledType.meta, color = FsColor.ledgerInk2)
+        }
+    }
+}
+
+/** `Gorvash · Fury` and Change spec on one line: the sticky bar's who (board android-3 `Your answer, as`). */
+@Composable
+private fun CompactWho(character: RaidViewerCharacter, trailing: (@Composable () -> Unit)?) {
+    val spec = character.specName ?: character.role.takeIf { it.isNotEmpty() }?.let { stringResource(roleLabel(it)) }
+    val line = spec?.let { stringResource(R.string.raids_who, character.name, it) } ?: character.name
+    // The name leads the line in its class colour; the spec after it in the quiet ink.
+    val text = androidx.compose.ui.text.buildAnnotatedString {
+        append(line)
+        addStyle(androidx.compose.ui.text.SpanStyle(color = classColor(character.className), fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), 0, character.name.length)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, style = ScaledType.body, color = FsColor.ledgerInk2, maxLines = 1, modifier = Modifier.weight(1f))
+        trailing?.invoke()
+    }
+}
+
+/**
+ * The notes for the officers, one per answered character, in the page while the answers ride in the
+ * sticky bar (round 2: the bar holds only who answers and the answers, so it never covers the roster).
+ */
+@Composable
+fun SignupNotes(controller: SignupController, characters: List<RaidViewerCharacter>) {
+    val answered = characters.filter { it.verified && controller.block(it.characterKey).shown != null }
+    if (answered.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.raidPrimaryCard()) {
+        answered.forEach { character ->
+            if (answered.size > 1) Text(character.name, style = ScaledType.meta, color = FsColor.ledgerInk2)
+            NoteField(controller, character.characterKey, controller.block(character.characterKey))
         }
     }
 }
@@ -260,7 +302,7 @@ private fun NoteField(controller: SignupController, key: String, block: SignupBl
     val enabled = controller.segmentsEnabled(key)
     val borderColor = when {
         block.noteFailed -> FsColor.wipe
-        focused -> FsColor.gold
+        focused -> FsColor.ledgerMetalGilt
         else -> FsColor.lineCard
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -269,8 +311,8 @@ private fun NoteField(controller: SignupController, key: String, block: SignupBl
             onValueChange = { controller.editNote(key, it) },
             enabled = enabled,
             singleLine = true,
-            textStyle = ScaledType.body.copy(color = FsColor.text),
-            cursorBrush = SolidColor(FsColor.gold),
+            textStyle = ScaledType.body.copy(color = FsColor.ledgerInk1),
+            cursorBrush = SolidColor(FsColor.ledgerMetalGilt),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { scope.launch { controller.saveNote(key) } }),
             modifier = Modifier
@@ -289,18 +331,18 @@ private fun NoteField(controller: SignupController, key: String, block: SignupBl
                         .border(1.dp, borderColor, RoundedCornerShape(FsRadius.legacyControl))
                         .padding(horizontal = 14.dp),
                 ) {
-                    if (text.isEmpty()) Text(stringResource(R.string.raid_note_placeholder), style = ScaledType.body, color = FsColor.muted)
+                    if (text.isEmpty()) Text(stringResource(R.string.raid_note_placeholder), style = ScaledType.body, color = FsColor.ledgerInk2)
                     inner()
                 }
             },
         )
         when {
-            block.noteBusy -> Text(stringResource(R.string.raids_note_saving), style = ScaledType.meta, color = FsColor.muted)
+            block.noteBusy -> Text(stringResource(R.string.raids_note_saving), style = ScaledType.meta, color = FsColor.ledgerInk2)
             block.noteFailed -> Text(stringResource(R.string.raid_note_failed), style = ScaledType.meta, color = FsColor.wipe)
             text.length >= SignupController.NOTE_COUNTER_FROM -> Text(
                 stringResource(R.string.raid_note_left, SignupController.NOTE_LIMIT - text.length),
                 style = ScaledType.tabularMeta,
-                color = FsColor.muted,
+                color = FsColor.ledgerInk2,
             )
         }
     }
@@ -312,19 +354,19 @@ fun ReminderAsk(turnOn: () -> Unit, notNow: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.raidQuietCard().padding(14.dp)) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(32.dp).background(FsColor.gold.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
+            modifier = Modifier.size(32.dp).background(FsColor.ledgerMetalGilt.copy(alpha = 0.12f), RoundedCornerShape(FsRadius.legacyControl)),
         ) {
-            Icon(Icons.Filled.Notifications, contentDescription = null, tint = FsColor.gold, modifier = Modifier.size(18.dp))
+            Icon(Icons.Filled.Notifications, contentDescription = null, tint = FsColor.ledgerMetalGilt, modifier = Modifier.size(18.dp))
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.ask_raid_title), style = ScaledType.bodyStrong, color = FsColor.strong)
-            Text(stringResource(R.string.ask_raid_body), style = ScaledType.meta, color = FsColor.muted)
+            Text(stringResource(R.string.ask_raid_title), style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+            Text(stringResource(R.string.ask_raid_body), style = ScaledType.meta, color = FsColor.ledgerInk2)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 RaidSecondaryButton(stringResource(R.string.ask_turnOn_raid), turnOn, kind = BrandButtonKind.Accent)
                 Text(
                     stringResource(R.string.ask_notNow),
                     style = ScaledType.button,
-                    color = FsColor.nav,
+                    color = FsColor.ledgerInk1,
                     modifier = Modifier.heightIn(min = 48.dp).clickable(onClick = notNow).padding(vertical = 15.dp),
                 )
             }
@@ -371,13 +413,13 @@ fun SpecSheetContent(ask: SpecAsk, character: RaidViewerCharacter, raidTitle: St
             append(sentence)
         } else {
             append(sentence.substring(0, at))
-            withStyle(SpanStyle(color = FsColor.strong, fontWeight = ScaledType.bodyStrong.fontWeight)) { append(character.name) }
+            withStyle(SpanStyle(color = FsColor.ledgerInk1, fontWeight = ScaledType.bodyStrong.fontWeight)) { append(character.name) }
             append(sentence.substring(at + character.name.length))
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.padding(16.dp)) {
-        Text(stringResource(R.string.spec_title), style = ScaledType.sec, color = FsColor.strong, modifier = Modifier.semantics { heading() })
-        Text(lead, style = ScaledType.body, color = FsColor.text)
+        Text(stringResource(R.string.spec_title), style = ScaledType.sec, color = FsColor.ledgerInk1, modifier = Modifier.semantics { heading() })
+        Text(lead, style = ScaledType.body, color = FsColor.ledgerInk1)
         Column(Modifier.raidQuietCard()) {
             val options = character.specOptions.orEmpty()
             options.forEachIndexed { index, option ->
@@ -394,13 +436,13 @@ fun SpecSheetContent(ask: SpecAsk, character: RaidViewerCharacter, raidTitle: St
                 ) {
                     GameIcon(option.icon, 40.dp)
                     Column(Modifier.weight(1f)) {
-                        Text(option.name, style = ScaledType.bodyStrong, color = FsColor.strong)
-                        Text(stringResource(roleLabel(option.role)), style = ScaledType.meta, color = FsColor.muted)
+                        Text(option.name, style = ScaledType.bodyStrong, color = FsColor.ledgerInk1)
+                        Text(stringResource(roleLabel(option.role)), style = ScaledType.meta, color = FsColor.ledgerInk2)
                     }
                     Icon(
                         if (checked) Icons.Filled.Check else Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
-                        tint = if (checked) FsColor.kill else FsColor.muted,
+                        tint = if (checked) FsColor.kill else FsColor.ledgerInk2,
                     )
                 }
             }
@@ -408,3 +450,5 @@ fun SpecSheetContent(ask: SpecAsk, character: RaidViewerCharacter, raidTitle: St
         Spacer(Modifier.height(8.dp))
     }
 }
+
+private val TRAY_RADIUS = 8.dp

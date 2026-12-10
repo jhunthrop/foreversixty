@@ -105,12 +105,12 @@ fun GuideReader(state: GuideReaderState, now: Instant, actions: GuideReaderActio
             title.takeUnless { named || it.isEmpty() }, stringResource(R.string.guides_title), actions.back,
             classColor(guide?.classSlug ?: state.classSlug), bottomLine = !named,
         ) {
-            share?.let { action -> IconButton(onClick = action.run) { Icon(action.icon(), contentDescription = action.label, tint = FsColor.strong) } }
+            share?.let { action -> IconButton(onClick = action.run) { Icon(action.icon(), contentDescription = action.label, tint = FsColor.ledgerInk1) } }
         }
         state.newData?.let { NewDataStrip(stringResource(if (it.failed) R.string.offline_updateFailed else R.string.offline_newData), stringResource(R.string.offline_update), actions.update, it.failed) }
         when (val phase = state.phase) {
             Loadable.Loading -> ReaderSkeleton()
-            Loadable.NotCached -> Text(stringResource(R.string.guides_notCached), style = ScaledType.body, color = FsColor.mutedGround, modifier = Modifier.padding(GuideSpace.margin))
+            Loadable.NotCached -> Text(stringResource(R.string.guides_notCached), style = ScaledType.body, color = FsColor.ledgerInk2, modifier = Modifier.padding(GuideSpace.margin))
             Loadable.Failed -> ErrorRegion(stringResource(R.string.guides_error), actions.retry)
             is Loadable.Loaded -> {
                 phase.offlineSince?.let { OfflineStrip(stringResource(R.string.offline_strip, OfflineStamp.format(it, now))) }
@@ -168,7 +168,7 @@ private fun Head(guide: GuideFile) {
         SpecIcon(guide.icon, guide.build, scaledSize(HEAD_ICON, HEAD_ICON_CAP))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(specTitle(guide.specName, guide.className), style = ScaledType.h2, color = classColor(guide.classSlug), modifier = Modifier.semantics { heading() })
-            Text(copy.headMeta(guide), style = ScaledType.meta, color = FsColor.nav)
+            Text(copy.headMeta(guide), style = ScaledType.meta, color = FsColor.ledgerInk1)
         }
     }
 }
@@ -181,7 +181,7 @@ private fun SectionStrip(sections: List<GuideSection>, current: Int, list: LazyL
     val strip = rememberLazyListState()
     LaunchedEffect(current) { strip.animateScrollToItem(current) }
     LazyRow(
-        Modifier.fillMaxWidth().heightIn(min = STRIP_HEIGHT).background(FsColor.bg),
+        Modifier.fillMaxWidth().heightIn(min = STRIP_HEIGHT).background(FsColor.ledgerSurfaceCanvas),
         state = strip,
         contentPadding = PaddingValues(horizontal = GuideSpace.margin, vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -205,7 +205,7 @@ private fun Glance(guide: GuideFile) {
     ) {
         guide.roleLine?.let { line ->
             Label12(stringResource(R.string.guides_role))
-            Text(line, style = ScaledType.lead.copy(fontWeight = ScaledType.body.fontWeight), color = FsColor.strong)
+            Text(line, style = ScaledType.lead.copy(fontWeight = ScaledType.body.fontWeight), color = FsColor.ledgerInk1)
         }
         if (guide.statPriority.isNotEmpty()) {
             Label12(stringResource(R.string.guides_statPriority), Modifier.padding(top = 6.dp))
