@@ -19,7 +19,10 @@ Journal. 1.60.1.70790 does not (wago answers 400 for all three Journal tables), 
 with no journal loot takes the drops of the build's own `loot.json` raid source of the
 raid's client name (loot.json names a raid after its AreaTable zone; classic-db's creature
 loot, already filtered to this client) when that source names a boss with the
-encounter's exact name; `loot_source` says which. Every item must be
+encounter's exact name; `loot_source` says which. Where the client's encounter name is
+not a loot NPC's name (Hyjal Summit's "Council of Thorns" is three NPCs), the curated zone's
+`encounter_npcs` links the encounter id to its loot NPCs by npc id, each link with the
+source that ties them, and the boss takes every linked NPC's drops. Every item must be
 in the build's `items.json`; the ones that are not are counted under `dropped_items`.
 
 **Sources** (all from wago.tools for the build; `fetch` writes them to `raw/`): `Map`,
@@ -147,6 +150,48 @@ def _loot_boss_items(loot: dict, raid_name: str, boss_name: str) -> tuple[list[i
     return None
 
 
+def _encounter_npc_links(zone: dict) -> dict[int, list[int]]:
+    """The curated zone's `encounter_npcs`: encounter id to its loot NPC ids. Each link must
+    carry an integer encounter id, a non-empty list of integer npc ids and its source."""
+    links: dict[int, list[int]] = {}
+    for link in zone.get("encounter_npcs", []):
+        encounter_id = link.get("encounter_id")
+        npc_ids = link.get("npc_ids")
+        valid = (
+            isinstance(encounter_id, int)
+            and isinstance(npc_ids, list)
+            and npc_ids
+            and all(isinstance(n, int) for n in npc_ids)
+            and link.get("source")
+        )
+        if not valid:
+            raise RaidBossesError(
+                f"{zone['key']} encounter_npcs needs encounter_id, npc_ids (integers) and "
+                f"source: {link!r}"
+            )
+        links[encounter_id] = npc_ids
+    return links
+
+
+def _loot_npc_items(loot: dict, raid_name: str, npc_ids: list[int]) -> tuple[list[int], str] | None:
+    """The drops loot.json's raid source `raid_name` names for the NPCs `npc_ids`."""
+    for source in loot.get("sources", []):
+        if source.get("kind") != "raid" or source.get("name") != raid_name:
+            continue
+        found = [b for b in source.get("bosses", []) if b.get("npc_id") in npc_ids]
+        missing = sorted(set(npc_ids) - {b.get("npc_id") for b in found})
+        if missing:
+            logger.warning("%s: loot.json names no boss with npc %s", raid_name, missing)
+        if not found:
+            return None
+        items = sorted({i for b in found for i in b.get("items", [])})
+        npcs = ", ".join(str(n) for n in sorted(b["npc_id"] for b in found))
+        origin = source.get("source_origin", "unknown")
+        label = f"loot.json {source['id']} npcs {npcs} ({origin}; first-tier.json encounter_npcs)"
+        return items, label
+    return None
+
+
 def _loot_rows(item_ids: list[int], items: dict[int, dict]) -> tuple[list[dict], list[int]]:
     kept = [
         {"item_id": i, **{f: items[i].get(f) for f in ITEM_FIELDS}} for i in item_ids if i in items
@@ -163,6 +208,7 @@ def _boss(
     instance_ids: set[int],
     items: dict[int, dict],
     loot: dict,
+    npc_links: dict[int, list[int]],
 ) -> dict:
     encounter_id = _int(encounter, "ID")
     name = encounter.get("Name_lang", "")
@@ -177,6 +223,8 @@ def _boss(
             loot_source = f"JournalEncounterItem (JournalEncounterID {_int(journal, 'ID')})"
     if not item_ids:
         found = _loot_boss_items(loot, raid_name, name)
+        if not found and encounter_id in npc_links:
+            found = _loot_npc_items(loot, raid_name, npc_links[encounter_id])
         if found:
             item_ids, loot_source = found
     kept, dropped = _loot_rows(item_ids, items)
@@ -208,8 +256,9 @@ def _raid(zone: dict, tables: ClientTables, build: str, items: dict, loot: dict)
         for r in difficulties
     ]
     encounters = tables.encounters_on(map_ids)
+    npc_links = _encounter_npc_links(zone)
     bosses = [
-        _boss(tables, e, i + 1, client_name, instance_ids, items, loot)
+        _boss(tables, e, i + 1, client_name, instance_ids, items, loot, npc_links)
         for i, e in enumerate(encounters)
     ]
     in_client = bool(maps or instances)

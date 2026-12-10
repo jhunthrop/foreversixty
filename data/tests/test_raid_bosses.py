@@ -256,6 +256,96 @@ def test_journal_loot_wins_when_the_client_ships_the_journal(tmp_path):
     assert [i["item_id"] for i in onyxia["loot"]] == [17064]
 
 
+def _council_layout(tmp_path: Path, encounter_npcs: list) -> Path:
+    """Hyjal Summit with one client encounter whose name no loot.json boss carries: the
+    client's "Council of Thorns" fight drops what three loot NPCs drop."""
+    maps = [*MAPS, {"ID": 3400, "MapName_lang": "Hyjal Summit"}]
+    root = _layout(tmp_path, maps=maps)
+    zones = [
+        {**z, "encounter_npcs": encounter_npcs} if z["key"] == "raid:hyjal-summit" else z
+        for z in ZONES
+    ]
+    (root / "curated" / "raids" / "first-tier.json").write_text(
+        json.dumps({"zones": zones}), encoding="utf-8"
+    )
+    council = [
+        {"id": f"raid:hyjal-summit:{npc}", "name": name, "npc_id": npc, "items": items}
+        for npc, name, items in (
+            (249787, "Anara Chillwind", [50001, 99999]),
+            (250082, "Elder Sendariel", [17064]),
+            (253861, "Elder Minderel", [50001]),
+        )
+    ]
+    loot = {
+        "sources": [
+            *LOOT["sources"],
+            {
+                "id": "raid:hyjal-summit",
+                "kind": "raid",
+                "name": "Hyjal Summit",
+                "source_origin": "wowhead",
+                "bosses": council,
+            },
+        ]
+    }
+    (root / "builds" / BUILD / "loot.json").write_text(json.dumps(loot), encoding="utf-8")
+    _write_csv(
+        root / "builds" / BUILD / "raw" / "DungeonEncounter.csv",
+        [
+            *ENCOUNTERS,
+            {"ID": 3347, "Name_lang": "Council of Thorns", "MapID": 3400, "OrderIndex": 0},
+        ],
+    )
+    return root
+
+
+COUNCIL_NPCS = {
+    "encounter_id": 3347,
+    "npc_ids": [249787, 250082, 253861],
+    "source": "https://example.test/council",
+}
+
+
+def test_a_curated_encounter_npc_link_takes_every_linked_npcs_drops(tmp_path):
+    """A client encounter whose name no loot.json boss carries takes the drops of the NPCs
+    first-tier.json links it to, by npc id; the label names every NPC it read."""
+    [council] = _raid(_doc(_council_layout(tmp_path, [COUNCIL_NPCS])), "raid:hyjal-summit")[
+        "bosses"
+    ]
+    assert [i["item_id"] for i in council["loot"]] == [17064, 50001]
+    assert council["dropped_items"] == [99999]
+    assert council["loot_source"] == (
+        "loot.json raid:hyjal-summit npcs 249787, 250082, 253861 (wowhead; "
+        "first-tier.json encounter_npcs)"
+    )
+
+
+def test_an_unlinked_encounter_with_no_name_match_has_no_loot(tmp_path):
+    [council] = _raid(_doc(_council_layout(tmp_path, [])), "raid:hyjal-summit")["bosses"]
+    assert council["loot"] == [] and council["loot_source"] is None
+
+
+def test_a_linked_npc_loot_json_lacks_is_left_out_of_the_label(tmp_path):
+    link = {**COUNCIL_NPCS, "npc_ids": [249787, 1]}
+    [council] = _raid(_doc(_council_layout(tmp_path, [link])), "raid:hyjal-summit")["bosses"]
+    assert [i["item_id"] for i in council["loot"]] == [50001]
+    assert "npcs 249787 (" in council["loot_source"]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"npc_ids": [1], "source": "s"},
+        {"encounter_id": 3347, "npc_ids": [], "source": "s"},
+        {"encounter_id": 3347, "npc_ids": ["1"], "source": "s"},
+        {"encounter_id": 3347, "npc_ids": [1]},
+    ],
+)
+def test_a_malformed_encounter_npc_link_fails_fast(tmp_path, bad):
+    with pytest.raises(RaidBossesError, match="encounter_npcs"):
+        _doc(_council_layout(tmp_path, [bad]))
+
+
 def test_bosses_follow_the_clients_order_index(tmp_path):
     root = _layout(tmp_path)
     _write_csv(
