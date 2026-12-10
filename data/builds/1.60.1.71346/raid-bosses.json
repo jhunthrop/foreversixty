@@ -186,6 +186,26 @@
               "inventory_type": 20
             },
             {
+              "item_id": 278663,
+              "name": "Cabochon-Stitched Leggings",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 7
+            },
+            {
+              "item_id": 278914,
+              "name": "Crystalheart Skullcap",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 1
+            },
+            {
               "item_id": 278918,
               "name": "Gemcutter's Grips",
               "quality": 4,
@@ -214,6 +234,16 @@
               "class_id": 4,
               "subclass_id": 0,
               "inventory_type": 11
+            },
+            {
+              "item_id": 279494,
+              "name": "Vambraces of Echoing Stone",
+              "quality": 4,
+              "item_level": 75,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 9
             }
           ],
           "dropped_items": []
@@ -848,6 +878,16 @@
               "inventory_type": 5
             },
             {
+              "item_id": 278277,
+              "name": "Huntmaster's Gauntlets",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 10
+            },
+            {
               "item_id": 278278,
               "name": "Libram of the Wild Sky",
               "quality": 4,
@@ -878,6 +918,26 @@
               "inventory_type": 7
             },
             {
+              "item_id": 278295,
+              "name": "Girdle of Soothing Winds",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 6
+            },
+            {
+              "item_id": 278296,
+              "name": "Aerieguard Breastplate",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 5
+            },
+            {
               "item_id": 278546,
               "name": "Shockseed Amulet",
               "quality": 4,
@@ -886,6 +946,16 @@
               "class_id": 4,
               "subclass_id": 0,
               "inventory_type": 2
+            },
+            {
+              "item_id": 278547,
+              "name": "Nighthunt Signet",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 11
             }
           ],
           "dropped_items": []
@@ -1124,6 +1194,16 @@
           ],
           "loot_source": "loot.json raid:hyjal-summit:250076 (npc 250076, wowhead)",
           "loot": [
+            {
+              "item_id": 278216,
+              "name": "Bulwark of Lost Seasons",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 6,
+              "inventory_type": 14
+            },
             {
               "item_id": 278217,
               "name": "Wyr'raendor, the Rotcleaver",
@@ -1517,6 +1597,16 @@
               "class_id": 4,
               "subclass_id": 0,
               "inventory_type": 2
+            },
+            {
+              "item_id": 278474,
+              "name": "Legplates of Mourning",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 7
             }
           ],
           "dropped_items": []

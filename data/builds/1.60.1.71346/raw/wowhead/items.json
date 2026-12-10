@@ -1,7 +1,7 @@
 {
   "build": "1.60.1.71346",
   "seeded_from": "1.60.1.71346",
-  "live": 12276,
+  "live": 12278,
   "carried": [
     4116,
     23173,
@@ -11224,6 +11224,7 @@
   "278499": {"class": 4, "icon": "inv_bracer_mail_raidshamanhyjalc60_d_01", "id": 278499, "inventoryType": 9, "itemLevel": 75, "name": "Kindred Bands", "quality": 4, "requiredLevel": 60, "stats": {"agi": 19, "armor": 208, "int": 16, "reqlevel": 60, "sta": 12}, "subclass": 3, "versionNum": 16001},
   "278500": {"class": 4, "icon": "inv_chest_plate10", "id": 278500, "inventoryType": 5, "itemLevel": 75, "name": "Convergence Plate", "quality": 4, "requiredLevel": 60, "stats": {"agi": 12, "armor": 846, "holsplpwr": 24, "int": 16, "reqlevel": 60, "sta": 23, "str": 26}, "subclass": 4, "versionNum": 16001},
   "278501": {"class": 4, "icon": "inv_boots_cloth_11", "id": 278501, "inventoryType": 8, "itemLevel": 75, "name": "Blackthorne Boots", "quality": 4, "requiredLevel": 60, "stats": {"armor": 79, "int": 12, "reqlevel": 60, "spi": 11, "splheal": 25, "splpwr": 12, "sta": 12}, "subclass": 1, "versionNum": 16001},
+  "278502": {"class": 4, "icon": "inv_bracer_13", "id": 278502, "inventoryType": 9, "itemLevel": 75, "name": "Stillwind's Bindings", "quality": 4, "requiredLevel": 60, "stats": {"agi": 13, "armor": 97, "hitpct": 1, "reqlevel": 60, "sta": 14}, "subclass": 2, "versionNum": 16001},
   "278503": {"class": 4, "icon": "inv_boots_cloth_15", "id": 278503, "inventoryType": 8, "itemLevel": 75, "name": "Boots of Hidden Tracks", "quality": 4, "requiredLevel": 60, "stats": {"agi": 20, "armor": 153, "reqlevel": 60, "sta": 26}, "subclass": 2, "versionNum": 16001},
   "278504": {"class": 4, "icon": "spell_shadow_evileye", "id": 278504, "inventoryType": 2, "itemLevel": 75, "name": "Gharalis' Nightmare", "quality": 4, "requiredLevel": 60, "stats": {"atkpwrvsundead": 42, "reqlevel": 60, "spldmgvsundead": 23}, "subclass": -3, "versionNum": 16001},
   "278505": {"class": 4, "icon": "inv_bracer_11", "id": 278505, "inventoryType": 9, "itemLevel": 75, "name": "Shackles of Lost Sisters", "quality": 4, "requiredLevel": 60, "stats": {"armor": 50, "reqlevel": 60, "spi": 13, "splheal": 28, "splpwr": 14, "sta": 15}, "subclass": 1, "versionNum": 16001},
@@ -11354,6 +11355,7 @@
   "279473": {"class": 4, "icon": "inv_misc_clothscrap_02", "id": 279473, "inventoryType": 6, "itemLevel": 55, "name": "Makeshift Belt", "quality": 2, "requiredLevel": 1, "stats": {"armor": 40, "int": 12, "reqlevel": 1, "spi": 10, "splpwr": 6}, "subclass": 1, "versionNum": 16001},
   "279474": {"class": 2, "icon": "inv_sword_13", "id": 279474, "inventoryType": 13, "itemLevel": 55, "name": "Dustwallow Dirk", "quality": 3, "requiredLevel": 1, "stats": {"agi": 6, "damageMaxAll": 81, "damageMinAll": 43, "dmgmax1": 81, "dmgmin1": 43, "dmgrange": 0.6, "dmgtype1": 0, "dps": 36.47, "mledmgmax": 81, "mledmgmin": 43, "mledps": 36.47, "mlespeed": 1.7, "reqlevel": 1, "speed": 1.7, "sta": 10}, "subclass": 15, "versionNum": 16001},
   "279480": {"class": 2, "icon": "inv_mace_04", "id": 279480, "inventoryType": 17, "itemLevel": 47, "name": "Bigger Rock on Bigger Stick", "quality": 3, "requiredLevel": 1, "stats": {"damageMaxAll": 168, "damageMinAll": 112, "dmgmax1": 168, "dmgmin1": 112, "dmgrange": 0.4, "dmgtype1": 0, "dps": 41.18, "mledmgmax": 168, "mledmgmin": 112, "mledps": 41.18, "mlespeed": 3.4, "reqlevel": 1, "speed": 3.4, "str": 14}, "subclass": 5, "versionNum": 16001},
+  "279482": {"class": 4, "icon": "inv_shoulder_04", "id": 279482, "inventoryType": 3, "itemLevel": 65, "name": "Mantle of Malignant Ascension", "quality": 4, "requiredLevel": 60, "stats": {"armor": 148, "critstrkpct": 1, "int": 11, "reqlevel": 60, "splpwr": 25, "sta": 15}, "subclass": 2, "versionNum": 16001},
   "279484": {"class": 4, "icon": "inv_helmet_38", "id": 279484, "inventoryType": 1, "itemLevel": 65, "name": "Shawl of the Seventh Vision", "quality": 4, "requiredLevel": 60, "stats": {"armor": 81, "hitpct": 1, "reqlevel": 60, "shasplpwr": 37, "spi": 15, "sta": 26}, "subclass": 1, "versionNum": 16001},
   "279485": {"class": 4, "icon": "inv_gauntlets_70", "id": 279485, "inventoryType": 10, "itemLevel": 65, "name": "Gloves of Unbound Thought", "quality": 4, "requiredLevel": 60, "stats": {"armor": 123, "critstrkpct": 0.5, "int": 26, "reqlevel": 60, "splpwr": 12, "sta": 14}, "subclass": 2, "versionNum": 16001},
   "279486": {"class": 4, "icon": "inv_chest_plate13", "id": 279486, "inventoryType": 5, "itemLevel": 65, "name": "Dynastic Breastplate", "quality": 4, "requiredLevel": 60, "stats": {"armor": 738, "critstrkpct": 1.5, "reqlevel": 60, "sta": 27, "str": 24}, "subclass": 4, "versionNum": 16001},

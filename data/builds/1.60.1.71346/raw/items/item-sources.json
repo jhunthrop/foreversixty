@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T20:21:52.370618+00:00",
+ "generated_at": "2026-12-10T22:45:19.149313+00:00",
  "source": {
   "wowhead": {
    "note": "scraped per item id, ONLY for ids the fork database names no source for at all; see pipeline.wowhead_item_sources for the URL pattern, the four listviews read, and the politeness rules. An item no page covers yet may instead carry the drop rows wowhead's gear-planner payload states for it (pipeline.planner_sources)."
@@ -810506,6 +810506,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278216": {
+   "dropped_by": [
+    {
+     "npc_id": 250076,
+     "name": "Ancient of Decay",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
   "278217": {
    "dropped_by": [
     {
@@ -811219,6 +811242,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278277": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
   "278278": {
    "dropped_by": [
     {
@@ -811287,6 +811333,52 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278295": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
+  "278296": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
   },
   "278299": {
    "dropped_by": [
@@ -812504,6 +812596,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278474": {
+   "dropped_by": [
+    {
+     "npc_id": 250077,
+     "name": "Kathris",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
   "278475": {
    "dropped_by": [
     {
@@ -812849,6 +812964,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278539": {
+   "dropped_by": [
+    {
+     "npc_id": 250081,
+     "name": "Vaelorian",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
   "278541": {
    "dropped_by": [
     {
@@ -812940,6 +813078,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278547": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
   },
   "278555": {
    "dropped_by": [
@@ -813250,6 +813411,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278663": {
+   "dropped_by": [
+    {
+     "npc_id": 259907,
+     "name": "Amethrax",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
   "278664": {
    "dropped_by": [
     {
@@ -813342,6 +813526,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278914": {
+   "dropped_by": [
+    {
+     "npc_id": 259907,
+     "name": "Amethrax",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
   "278918": {
    "dropped_by": [
     {
@@ -813410,6 +813617,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278927": {
+   "dropped_by": [
+    {
+     "npc_id": 259866,
+     "name": "Well of Sorrow",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
   },
   "278931": {
    "dropped_by": [
@@ -813709,6 +813939,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278991": {
+   "dropped_by": [
+    {
+     "npc_id": 271413,
+     "name": "Enslaved Felhunter",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
   },
   "279246": {
    "dropped_by": [],
@@ -814159,6 +814412,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "279488": {
+   "dropped_by": [
+    {
+     "npc_id": 250083,
+     "name": "Lady Starsong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
   "279489": {
    "dropped_by": [
     {
@@ -814250,6 +814526,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "279494": {
+   "dropped_by": [
+    {
+     "npc_id": 259907,
+     "name": "Amethrax",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-10T22:45:18.445589+00:00"
   },
   "279496": {
    "dropped_by": [

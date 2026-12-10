@@ -31,7 +31,7 @@
   "SkillLineAbility": 90,
   "SkillLineXTraitTree": 0,
   "SkillRaceClassInfo": 1,
-  "Spell": 1982,
+  "Spell": 1983,
   "SpellAuraOptions": 241,
   "SpellCastTimes": 0,
   "SpellClassOptions": 119,
@@ -43,7 +43,7 @@
   "SpellItemEnchantment": 10,
   "SpellLevels": 119,
   "SpellMisc": 2297,
-  "SpellName": 1982,
+  "SpellName": 1983,
   "SpellPower": 124,
   "SpellRadius": 1,
   "SpellRange": 0,
@@ -326,9 +326,9 @@
   },
   "SpellEffect": {
    "added": 136,
-   "changed": 126,
+   "changed": 127,
    "removed": 1,
-   "sha256": "2398c070c8d928d9ed271c3bfd2ac1b8ad7ff23e2cc6ce386fee2b7d55a0c78e",
+   "sha256": "c37c58929af6e5a7de5e0efb5045e2baceb30ffb4fd2a05b83b38fbd286907d2",
    "withheld": 15
   },
   "SpellEquippedItems": {

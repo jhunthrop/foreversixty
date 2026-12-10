@@ -2282,6 +2282,7 @@
           "name": "Ancient of Decay",
           "npc_id": 250076,
           "items": [
+            278216,
             278217,
             278236,
             278237,
@@ -2301,6 +2302,7 @@
             279486
           ],
           "item_source_origin": {
+            "278216": "wowhead",
             "278217": "wowhead",
             "278236": "wowhead",
             "278237": "wowhead",
@@ -2329,14 +2331,16 @@
             278445,
             278449,
             278450,
-            278453
+            278453,
+            278474
           ],
           "item_source_origin": {
             "278229": "wowhead",
             "278445": "wowhead",
             "278449": "wowhead",
             "278450": "wowhead",
-            "278453": "wowhead"
+            "278453": "wowhead",
+            "278474": "wowhead"
           }
         },
         {
@@ -2374,6 +2378,7 @@
             278267,
             278269,
             278526,
+            278539,
             279489
           ],
           "item_source_origin": {
@@ -2386,6 +2391,7 @@
             "278267": "wowhead",
             "278269": "wowhead",
             "278526": "wowhead",
+            "278539": "wowhead",
             "279489": "wowhead"
           }
         },
@@ -2400,6 +2406,17 @@
           "item_source_origin": {
             "278443": "wowhead",
             "278456": "wowhead"
+          }
+        },
+        {
+          "id": "raid:hyjal-summit:250083",
+          "name": "Lady Starsong",
+          "npc_id": 250083,
+          "items": [
+            279488
+          ],
+          "item_source_origin": {
+            "279488": "wowhead"
           }
         },
         {
@@ -2452,10 +2469,14 @@
             278272,
             278273,
             278275,
+            278277,
             278278,
             278280,
             278294,
-            278546
+            278295,
+            278296,
+            278546,
+            278547
           ],
           "item_source_origin": {
             "278219": "wowhead",
@@ -2463,10 +2484,14 @@
             "278272": "wowhead",
             "278273": "wowhead",
             "278275": "wowhead",
+            "278277": "wowhead",
             "278278": "wowhead",
             "278280": "wowhead",
             "278294": "wowhead",
-            "278546": "wowhead"
+            "278295": "wowhead",
+            "278296": "wowhead",
+            "278546": "wowhead",
+            "278547": "wowhead"
           }
         }
       ],
@@ -7291,11 +7316,13 @@
           "npc_id": 259866,
           "items": [
             278661,
+            278927,
             278931,
             278933
           ],
           "item_source_origin": {
             "278661": "wowhead",
+            "278927": "wowhead",
             "278931": "wowhead",
             "278933": "wowhead"
           }
@@ -7391,17 +7418,34 @@
             278614,
             278658,
             278662,
+            278663,
+            278914,
             278918,
             278919,
-            278921
+            278921,
+            279494
           ],
           "item_source_origin": {
             "278614": "wowhead",
             "278658": "wowhead",
             "278662": "wowhead",
+            "278663": "wowhead",
+            "278914": "wowhead",
             "278918": "wowhead",
             "278919": "wowhead",
-            "278921": "wowhead"
+            "278921": "wowhead",
+            "279494": "wowhead"
+          }
+        },
+        {
+          "id": "raid:the-barrow-deeps:271413",
+          "name": "Enslaved Felhunter",
+          "npc_id": 271413,
+          "items": [
+            278991
+          ],
+          "item_source_origin": {
+            "278991": "wowhead"
           }
         }
       ],
