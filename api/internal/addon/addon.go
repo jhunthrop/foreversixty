@@ -17,7 +17,6 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/builds"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/events"
 	"github.com/jhunthrop/foreversixty/api/internal/fs1"
@@ -25,7 +24,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/api/internal/synclog"
-	"github.com/jhunthrop/foreversixty/api/internal/trees"
 )
 
 // ErrCharacterClaimed is returned by PutExports when a character_key
@@ -36,16 +34,12 @@ import (
 var ErrCharacterClaimed = errors.New("addon: character already claimed by another account")
 
 const (
-	// maxBody is the ceiling on an export or inbox body.
+	// maxBody is the ceiling on an export body.
 	maxBody = 1 << 20
 	// MaxExportLen bounds one character's export string.
 	MaxExportLen = 4096
 	// MaxExports is how many characters one sync may carry.
 	MaxExports = 200
-	// InboxLimit is how many builds the addon's inbox file holds. The
-	// store also prunes to this many rows per user on every write, so
-	// the table itself never grows past what a read can ever return.
-	InboxLimit = 50
 	// maxRankIndex is a WoW guild's highest real rank index (10 ranks, 0-9).
 	maxRankIndex = 9
 	// myExportsPerHour is POST /v1/me/exports's per-IP rate limit (spec
@@ -64,23 +58,7 @@ type Export struct {
 	Export  string `json:"export"`
 }
 
-// InboxEntry is one build waiting to be read in game: everything the
-// companion needs to write the inbox file without asking again.
-type InboxEntry struct {
-	ID        string `json:"id"`
-	Name      string `json:"name"`
-	Character string `json:"character,omitempty"`
-	Code      string `json:"code"`
-}
-
-// queued is one inbox row as it is stored.
-type queued struct {
-	BuildID      string
-	CharacterKey string
-	CreatedAt    time.Time
-}
-
-// Store is the addon's two tables.
+// Store reads and writes the addon exports.
 type Store struct {
 	Pool *pgxpool.Pool
 	// Log is used only for warning about a malformed guild= section
@@ -447,69 +425,9 @@ func (s *Store) Exports(ctx context.Context, userID int64) ([]Export, error) {
 	return out, rows.Err()
 }
 
-// AddInbox queues a build for the addon to read in game, then prunes the
-// user's inbox back to the newest InboxLimit rows.
-//
-// The write is reachable by any signed-in session for its own account
-// only - userID always comes from the actor the session middleware
-// resolved, never from the request body, so one user can never fill
-// another's inbox. That still leaves a single account able to queue
-// build ids all day; without a bound the table would grow without
-// limit while Inbox only ever returns the newest InboxLimit anyway, so
-// every write trims back to that many rows for the user.
-func (s *Store) AddInbox(ctx context.Context, userID int64, characterKey, buildID string) error {
-	if _, err := s.Pool.Exec(ctx,
-		`insert into addon_inbox (user_id, character_key, build_id) values ($1, $2, $3)
-		 on conflict (user_id, character_key, build_id) do update set created_at = now()`,
-		userID, characterKey, buildID); err != nil {
-		return fmt.Errorf("addon: queue build %s: %w", buildID, err)
-	}
-	if _, err := s.Pool.Exec(ctx,
-		`delete from addon_inbox where user_id = $1 and id not in (
-		   select id from addon_inbox where user_id = $1 order by created_at desc limit $2)`,
-		userID, InboxLimit); err != nil {
-		return fmt.Errorf("addon: prune inbox for %d: %w", userID, err)
-	}
-	return nil
-}
-
-// Inbox lists the rows waiting for a user, newest first. The service
-// turns them into entries; the store does not know what a build is.
-func (s *Store) Inbox(ctx context.Context, userID int64) ([]queued, error) {
-	rows, err := s.Pool.Query(ctx,
-		`select build_id, character_key, created_at from addon_inbox
-		 where user_id = $1 order by created_at desc limit $2`, userID, InboxLimit)
-	if err != nil {
-		return nil, fmt.Errorf("addon: read inbox: %w", err)
-	}
-	defer rows.Close()
-	out := []queued{}
-	for rows.Next() {
-		var q queued
-		if err := rows.Scan(&q.BuildID, &q.CharacterKey, &q.CreatedAt); err != nil {
-			return nil, fmt.Errorf("addon: read inbox: %w", err)
-		}
-		out = append(out, q)
-	}
-	return out, rows.Err()
-}
-
-// BuildSource reads the builds an inbox names. builds.Store satisfies
-// it; the service holds it as an interface so the addon tests need no
-// planner data of their own.
-type BuildSource interface {
-	GetMany(ctx context.Context, ids []string) (map[string]builds.Build, error)
-}
-
 // Service serves the addon routes.
 type Service struct {
 	Store *Store
-	// Builds and Data render each queued build's addon code. With
-	// either missing the inbox still answers, carrying the build ids
-	// and no codes, because a companion that cannot write gear data is
-	// better than one that cannot start.
-	Builds BuildSource
-	Data   *trees.Data
 	// Accounts answers POST /v1/me/exports's response body. Nil is safe
 	// (the response carries an empty characters list) for a test
 	// harness that does not exercise it.
@@ -517,10 +435,9 @@ type Service struct {
 	// Guilds and Sims produce the Wave C typed inbox messages
 	// (messages.go): guild state per character, and the account's
 	// upgrade/weights messages from its saved sims. Either or both nil
-	// is safe — the inbox still answers with builds and whatever
-	// messages the ones that are wired can produce, never an error, the
-	// same "degrade, don't fail the sync" rule Builds/Data already
-	// follow for a build's code.
+	// is safe: the inbox still answers with whatever messages the ones
+	// that are wired can produce, never an error ("degrade, don't fail
+	// the sync").
 	Guilds GuildSource
 	Sims   SimSource
 	// Assignments produces the raid_assignment messages (raid_assignments.go): each
@@ -562,12 +479,11 @@ type SimRequester interface {
 }
 
 // Mount registers the addon routes. The companion reads and writes with
-// its device token; the site queues a build, and a signed-in paste
-// stores its own exports, with a session.
+// its device token; a signed-in paste stores its own exports with a
+// session.
 func Mount(mux *http.ServeMux, s *Service, trustedProxyHops int) {
 	mux.HandleFunc("POST /v1/addon/exports", auth.RequireDevice(s.putExports))
 	mux.HandleFunc("GET /v1/addon/inbox", auth.RequireDevice(s.inbox))
-	mux.HandleFunc("POST /v1/addon/inbox", auth.RequireSession(s.queueBuild))
 	myExports := httpx.RateLimitPer(myExportsPerHour, time.Hour, trustedProxyHops)
 	mux.Handle("POST /v1/me/exports", myExports(auth.RequireSession(s.putMyExports)))
 }
@@ -768,146 +684,14 @@ func (s *Service) writtenCharacters(ctx context.Context, exports []Export) ([]au
 
 func (s *Service) inbox(w http.ResponseWriter, r *http.Request) {
 	userID := auth.ActorFrom(r.Context()).UserID
-	rows, err := s.Store.Inbox(r.Context(), userID)
-	if err != nil {
-		s.fail(w, r, "inbox", err, "could not read the inbox just now")
-		return
-	}
-	entries, err := s.entries(r.Context(), rows)
-	if err != nil {
-		s.fail(w, r, "inbox", err, "could not read the inbox just now")
-		return
-	}
-	// Contract 3's envelope (docs/contracts/addon-v2.md): builds stays as
-	// it always was for one release, and each build is repeated as a build
-	// message ahead of the typed messages.
 	now := time.Now().UTC()
-	messages := append(buildMessages(entries), s.messages(r.Context(), userID, now)...)
+	messages := s.messages(r.Context(), userID, now)
 	if messages == nil {
 		messages = []MessageEntry{}
 	}
 	httpx.WriteOK(w, r, http.StatusOK, InboxResponse{
-		Format: InboxFormat, GeneratedAt: now.Format(time.RFC3339), Builds: entries, Messages: messages,
+		Format: InboxFormat, GeneratedAt: now.Format(time.RFC3339), Messages: messages,
 	})
-}
-
-// entries turns stored rows into what the companion writes into the
-// game: the build's id, its name, the character it was sent to, and the
-// addon code. A build that has since been deleted, or one whose code
-// cannot be rendered, is carried without a code rather than dropped -
-// the companion writes what it has and the addon ignores the rest.
-func (s *Service) entries(ctx context.Context, rows []queued) ([]InboxEntry, error) {
-	out := make([]InboxEntry, 0, len(rows))
-	var records map[string]builds.Build
-	if s.Builds != nil {
-		ids := make([]string, 0, len(rows))
-		for _, q := range rows {
-			ids = append(ids, q.BuildID)
-		}
-		var err error
-		if records, err = s.Builds.GetMany(ctx, ids); err != nil {
-			return nil, err
-		}
-	}
-	for _, q := range rows {
-		e := InboxEntry{ID: q.BuildID, Character: q.CharacterKey}
-		if b, ok := records[q.BuildID]; ok {
-			// Only a name the player gave. Describe's race-and-class
-			// fallback is for the site's pages; left empty, the addon names
-			// the build from its trees ("Beast Mastery build").
-			e.Name = b.Title
-			if code, err := builds.AddonCode(s.Data, b); err == nil {
-				e.Code = code
-			} else {
-				s.logger().Warn("addon", "op", "inbox", "build", q.BuildID, "err", err)
-			}
-		}
-		out = append(out, e)
-	}
-	return out, nil
-}
-
-// unsendable says why a saved build cannot be queued, or "" when it can.
-// A build with no talent points would reach the addon as an empty code
-// it has nothing to follow, and one whose code cannot be rendered would
-// be dropped silently, so both are refused here rather than queued to
-// vanish. A build id the store does not have is not refused: a deleted
-// build is queued and carried without a code, as entries documents. With
-// no build source or tree data wired in there is nothing to check.
-func (s *Service) unsendable(ctx context.Context, id string) string {
-	if s.Builds == nil || s.Data == nil {
-		return ""
-	}
-	records, err := s.Builds.GetMany(ctx, []string{id})
-	if err != nil {
-		// A read failure is not the build's fault; queue it and let the
-		// inbox read report on it.
-		s.logger().Warn("addon", "op", "queue", "build", id, "err", err)
-		return ""
-	}
-	b, ok := records[id]
-	if !ok {
-		return ""
-	}
-	if len(b.PointOrder) == 0 {
-		return "that build has no talent points"
-	}
-	if _, err := builds.AddonCode(s.Data, b); err != nil {
-		s.logger().Warn("addon", "op", "queue", "build", id, "err", err)
-		return "that build cannot be sent to the game"
-	}
-	return ""
-}
-
-// QueueInput is the body of POST /v1/addon/inbox.
-type QueueInput struct {
-	BuildID      string `json:"build_id"`
-	CharacterKey string `json:"character_key"`
-}
-
-// queueBuild is the site's half of the inbox: the contract names only
-// the device's read, but a store with no writer would always be empty,
-// and "builds chosen on the site appear in-game" is what the inbox is
-// for. The build lands only in the caller's own inbox: userID comes
-// from the session actor, never from the request, so this can never
-// write into an account the caller does not already own.
-//
-// Both fields are checked for shape before they are stored, because
-// GET /v1/addon/inbox hands them straight back and the companion
-// writes them into ForeverSixtyInbox.lua - a Lua source file the addon
-// loads. Escaping that file is the companion's job and stays its job;
-// this route's part of the bargain is that what it stores is a build
-// id and a character key and can be nothing else. See the route's
-// description in openapi.yaml.
-func (s *Service) queueBuild(w http.ResponseWriter, r *http.Request) {
-	var in QueueInput
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBody)).Decode(&in); err != nil {
-		httpx.WriteError(w, r, http.StatusBadRequest, "invalid", "body must be JSON with a build_id", nil)
-		return
-	}
-	if !builds.ValidID(in.BuildID) {
-		httpx.WriteError(w, r, http.StatusBadRequest, "invalid", "that is not a build",
-			map[string]string{"build_id": "the id of a saved build"})
-		return
-	}
-	// An empty key is the whole point of the column's default: a build
-	// can be sent to the account rather than to one character.
-	if in.CharacterKey != "" && !character.ValidKey(in.CharacterKey) {
-		httpx.WriteError(w, r, http.StatusBadRequest, "invalid", "that is not a character",
-			map[string]string{"character_key": "<region>/<ruleset>/<name-slug>, or omitted"})
-		return
-	}
-	if msg := s.unsendable(r.Context(), in.BuildID); msg != "" {
-		httpx.WriteError(w, r, http.StatusUnprocessableEntity, "invalid", msg,
-			map[string]string{"build_id": "a build with talent points the addon can read"})
-		return
-	}
-	if err := s.Store.AddInbox(r.Context(), auth.ActorFrom(r.Context()).UserID,
-		in.CharacterKey, in.BuildID); err != nil {
-		s.fail(w, r, "inbox", err, "could not queue that build just now")
-		return
-	}
-	httpx.WriteOK(w, r, http.StatusCreated, map[string]string{"build_id": in.BuildID})
 }
 
 // olderSaveOnFile reports whether export is an old save of a character whose row on file is

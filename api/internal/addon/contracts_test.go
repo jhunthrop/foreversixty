@@ -11,13 +11,12 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
 )
 
-// contractTypes are contract 3's eight message types, every one of which MessageEntry decodes.
+// contractTypes are contract 3's seven message types, every one of which MessageEntry decodes.
 var contractTypes = []string{
-	messageBuild, messageUpgrade, messageWeights, messageSimResult,
+	messageUpgrade, messageWeights, messageSimResult,
 	messageLastRaid, messageLootValues, messageGuild, messageAck,
 }
 
@@ -83,15 +82,11 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 		if body.Format != InboxFormat || body.GeneratedAt != "2026-11-04T21:03:00Z" {
 			t.Errorf("envelope = format %d, generated_at %q", body.Format, body.GeneratedAt)
 		}
-		if len(body.Builds) != 1 || body.Builds[0].Character != contractCharacter {
-			t.Errorf("builds = %+v", body.Builds)
-		}
 	})
 
 	var envelope struct {
 		Format      int               `json:"format"`
 		GeneratedAt string            `json:"generated_at"`
-		Builds      []json.RawMessage `json:"builds"`
 		Messages    []json.RawMessage `json:"messages"`
 	}
 	contractStrict(t, raw, &envelope)
@@ -156,9 +151,6 @@ func TestInboxV2FixtureGolden(t *testing.T) {
 		if a := byType[messageAck]; a.ExportSeenAt != "2026-11-04T14:03:00Z" || a.SimRequestState != "done" ||
 			a.RequestedAt != "2026-11-04T14:11:00Z" {
 			t.Errorf("ack = %+v", a)
-		}
-		if b := byType[messageBuild]; b.Name != "Arms raid" || !strings.HasPrefix(b.Code, "FSB1:") {
-			t.Errorf("build = %+v", b)
 		}
 	})
 

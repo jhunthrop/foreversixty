@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -18,18 +17,14 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
-	"github.com/jhunthrop/foreversixty/api/internal/builds"
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
-	"github.com/jhunthrop/foreversixty/api/internal/trees"
 )
 
 type harness struct {
 	t      *testing.T
 	store  *Store
-	builds *builds.Store
-	trees  *trees.Data
 	pool   *pgxpool.Pool
 	server *httptest.Server
 	actor  auth.Actor
@@ -50,22 +45,17 @@ func newHarness(t *testing.T) *harness {
 		t.Fatal(err)
 	}
 	t.Cleanup(pool.Close)
-	if _, err := pool.Exec(context.Background(), `truncate users, builds cascade`); err != nil {
+	if _, err := pool.Exec(context.Background(), `truncate users cascade`); err != nil {
 		t.Fatal(err)
 	}
 	owner, err := (&auth.Store{Pool: pool}).UpsertEmailUser(context.Background(), "raider@example.com")
 	if err != nil {
 		t.Fatal(err)
 	}
-	data, err := trees.LoadFixture()
-	if err != nil {
-		t.Fatal(err)
-	}
-	h := &harness{t: t, pool: pool, store: &Store{Pool: pool}, owner: owner.ID,
-		builds: &builds.Store{Pool: pool}, trees: data}
+	h := &harness{t: t, pool: pool, store: &Store{Pool: pool}, owner: owner.ID}
 	h.actor = auth.Actor{UserID: owner.ID, Role: "user", Method: "device", DeviceID: "device-1"}
 	mux := http.NewServeMux()
-	Mount(mux, &Service{Store: h.store, Builds: h.builds, Data: data, Accounts: &auth.Store{Pool: pool},
+	Mount(mux, &Service{Store: h.store, Accounts: &auth.Store{Pool: pool},
 		Log: slog.New(slog.NewTextHandler(io.Discard, nil))}, 0)
 	h.server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		mux.ServeHTTP(w, r.WithContext(auth.WithActor(r.Context(), h.actor)))
@@ -371,23 +361,6 @@ func TestExportsRefuseStealingAnAlreadyClaimedCharacter(t *testing.T) {
 	}
 }
 
-// seedBuild stores a build the inbox can name and encode.
-func (h *harness) seedBuild() string {
-	h.t.Helper()
-	b, err := builds.New(builds.Input{
-		ClassID: 1, RaceID: 1, TreeVersion: "test-1",
-		PointOrder: []int{101, 101, 102}, Gear: map[string]int{"head": 12640},
-		Title: "Arms leveling",
-	})
-	if err != nil {
-		h.t.Fatal(err)
-	}
-	if _, _, err := h.builds.Save(context.Background(), b, nil); err != nil {
-		h.t.Fatal(err)
-	}
-	return b.ID
-}
-
 func TestAnUnrecognisedRulesetIsNormalisedRatherThanRefused(t *testing.T) {
 	h := newHarness(t)
 	res := h.do(http.MethodPost, "/v1/addon/exports",
@@ -405,152 +378,6 @@ func TestAnUnrecognisedRulesetIsNormalisedRatherThanRefused(t *testing.T) {
 	}
 }
 
-func TestTheInboxIsQueuedOnTheSiteAndReadByTheDevice(t *testing.T) {
-	h := newHarness(t)
-	buildID := h.seedBuild()
-	// The companion's read comes first and is empty.
-	var empty struct {
-		Builds []InboxEntry `json:"builds"`
-	}
-	h.data(h.do(http.MethodGet, "/v1/addon/inbox", ""), &empty)
-	if len(empty.Builds) != 0 {
-		t.Fatalf("inbox = %+v, want empty", empty.Builds)
-	}
-
-	// The site queues a build with a session.
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	res := h.do(http.MethodPost, "/v1/addon/inbox",
-		`{"build_id":"`+buildID+`","character_key":"us/hardcore/baelgrim"}`)
-	if res.StatusCode != http.StatusCreated {
-		t.Fatalf("status = %d, want 201", res.StatusCode)
-	}
-	res.Body.Close()
-
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "device", DeviceID: "device-1"}
-	var out struct {
-		Builds []InboxEntry `json:"builds"`
-	}
-	h.data(h.do(http.MethodGet, "/v1/addon/inbox", ""), &out)
-	if len(out.Builds) != 1 || out.Builds[0].ID != buildID {
-		t.Fatalf("inbox = %+v", out.Builds)
-	}
-	entry := out.Builds[0]
-	if entry.Character != "us/hardcore/baelgrim" {
-		t.Fatalf("character = %q", entry.Character)
-	}
-	if entry.Name != "Arms leveling" {
-		t.Fatalf("name = %q, want the build's title", entry.Name)
-	}
-	if !strings.HasPrefix(entry.Code, "FSB1:test-1:warrior:") {
-		t.Fatalf("code = %q, want the addon code", entry.Code)
-	}
-}
-
-func TestAQueuedBuildThatNoLongerExistsStillAppears(t *testing.T) {
-	h := newHarness(t)
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	res := h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"k7x2qm4a"}`)
-	res.Body.Close()
-
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "device", DeviceID: "device-1"}
-	var out struct {
-		Builds []InboxEntry `json:"builds"`
-	}
-	h.data(h.do(http.MethodGet, "/v1/addon/inbox", ""), &out)
-	if len(out.Builds) != 1 || out.Builds[0].ID != "k7x2qm4a" {
-		t.Fatalf("inbox = %+v", out.Builds)
-	}
-	if out.Builds[0].Code != "" || out.Builds[0].Name != "" {
-		t.Fatalf("a build that is gone should carry no code: %+v", out.Builds[0])
-	}
-}
-
-func TestQueueingTheSameBuildTwiceIsHarmless(t *testing.T) {
-	h := newHarness(t)
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	for range 2 {
-		res := h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"k7x2qm4a"}`)
-		res.Body.Close()
-		if res.StatusCode != http.StatusCreated {
-			t.Fatalf("status = %d", res.StatusCode)
-		}
-	}
-	rows, err := h.store.Inbox(t.Context(), h.owner)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(rows) != 1 {
-		t.Fatalf("inbox = %+v, want one row", rows)
-	}
-}
-
-// TestTheInboxIsBoundedAgainstASpammyAccount pins the write-side prune
-// added beyond the brief: nothing stops one signed-in session from
-// queueing build ids all day, and Inbox only ever answers the newest
-// InboxLimit rows anyway, so the table itself must not grow past that
-// per user.
-func TestTheInboxIsBoundedAgainstASpammyAccount(t *testing.T) {
-	h := newHarness(t)
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	for i := 0; i < InboxLimit+5; i++ {
-		// Eight lowercase base32 characters, as builds.ID produces.
-		id := fmt.Sprintf("k7x2qm%c%c", 'a'+i%26, 'a'+(i/26)%26)
-		res := h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"`+id+`"}`)
-		res.Body.Close()
-		if res.StatusCode != http.StatusCreated {
-			t.Fatalf("queueing %s = %d, want 201", id, res.StatusCode)
-		}
-	}
-	var count int
-	if err := h.pool.QueryRow(context.Background(),
-		`select count(*) from addon_inbox where user_id = $1`, h.owner).Scan(&count); err != nil {
-		t.Fatal(err)
-	}
-	if count != InboxLimit {
-		t.Fatalf("stored rows = %d, want the table pruned to InboxLimit (%d)", count, InboxLimit)
-	}
-}
-
-// Both fields go back out of GET /v1/addon/inbox verbatim and into a
-// Lua file the addon loads, so neither may be arbitrary free text.
-func TestQueueingRefusesNonsense(t *testing.T) {
-	h := newHarness(t)
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	for name, body := range map[string]string{
-		"not json":             `{`,
-		"no build":             `{"build_id":""}`,
-		"build id too long":    `{"build_id":"k7x2qm4ab"}`,
-		"build id not base32":  `{"build_id":"k7x2qm41"}`,
-		"build id with quotes": `{"build_id":"k7x2qm"a"}`,
-		"key with a quote":     `{"build_id":"k7x2qm4a","character_key":"us/normal/bael"grim"}`,
-		"key with a backslash": `{"build_id":"k7x2qm4a","character_key":"us/normal/bael\grim"}`,
-		"key with a newline": `{"build_id":"k7x2qm4a","character_key":"us/normal/bael
-grim"}`,
-		"key with a bad region": `{"build_id":"k7x2qm4a","character_key":"mars/normal/baelgrim"}`,
-		"key that is not a key": `{"build_id":"k7x2qm4a","character_key":"baelgrim"}`,
-		"key that is a novel": `{"build_id":"k7x2qm4a","character_key":"us/normal/` +
-			strings.Repeat("a", 200) + `"}`,
-	} {
-		res := h.do(http.MethodPost, "/v1/addon/inbox", body)
-		res.Body.Close()
-		if res.StatusCode != http.StatusBadRequest {
-			t.Errorf("%s = %d, want 400", name, res.StatusCode)
-		}
-	}
-}
-
-// A build sent to the account rather than to one character carries no
-// key at all, which the column's default allows.
-func TestQueueingWithNoCharacterKeyIsAllowed(t *testing.T) {
-	h := newHarness(t)
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	res := h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"k7x2qm4a"}`)
-	res.Body.Close()
-	if res.StatusCode != http.StatusCreated {
-		t.Fatalf("status = %d, want 201", res.StatusCode)
-	}
-}
-
 func TestTheRoutesNeedTheRightIdentity(t *testing.T) {
 	h := newHarness(t)
 	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
@@ -558,12 +385,6 @@ func TestTheRoutesNeedTheRightIdentity(t *testing.T) {
 	res.Body.Close()
 	if res.StatusCode != http.StatusUnauthorized {
 		t.Fatalf("the inbox read from a browser = %d, want 401", res.StatusCode)
-	}
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "device", DeviceID: "d"}
-	res = h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"k7x2qm4a"}`)
-	res.Body.Close()
-	if res.StatusCode != http.StatusUnauthorized {
-		t.Fatalf("queueing from a device = %d, want 401", res.StatusCode)
 	}
 }
 
@@ -575,17 +396,6 @@ func TestEveryRouteAnswers500WhenTheDatabaseIsGone(t *testing.T) {
 	res.Body.Close()
 	if res.StatusCode != http.StatusInternalServerError {
 		t.Errorf("exports = %d, want 500", res.StatusCode)
-	}
-	res = h.do(http.MethodGet, "/v1/addon/inbox", "")
-	res.Body.Close()
-	if res.StatusCode != http.StatusInternalServerError {
-		t.Errorf("inbox = %d, want 500", res.StatusCode)
-	}
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	res = h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"k7x2qm4a"}`)
-	res.Body.Close()
-	if res.StatusCode != http.StatusInternalServerError {
-		t.Errorf("queue = %d, want 500", res.StatusCode)
 	}
 }
 
@@ -1207,81 +1017,5 @@ func TestPutExportsLeavesAnotherAccountsOneWordRowAlone(t *testing.T) {
 	}
 	if c, x := h.aliasCount("us/normal/booty"); c != 1 || x != 1 {
 		t.Fatalf("characters=%d exports=%d, want another account's row kept", c, x)
-	}
-}
-
-// seedBuildWith stores a warrior build with the given title and spend
-// order, for the inbox's naming and refusal rules.
-func (h *harness) seedBuildWith(title string, order []int) string {
-	h.t.Helper()
-	b, err := builds.New(builds.Input{
-		ClassID: 1, RaceID: 1, TreeVersion: "test-1",
-		PointOrder: order, Gear: map[string]int{"head": 12640}, Title: title,
-	})
-	if err != nil {
-		h.t.Fatal(err)
-	}
-	if _, _, err := h.builds.Save(context.Background(), b, nil); err != nil {
-		h.t.Fatal(err)
-	}
-	return b.ID
-}
-
-// An untitled build is sent with an empty name, so the addon names it
-// from the trees instead of showing the site's race-and-class heading.
-func TestAnUntitledBuildIsQueuedWithNoName(t *testing.T) {
-	h := newHarness(t)
-	buildID := h.seedBuildWith("", []int{101, 101, 102})
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	res := h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"`+buildID+`"}`)
-	res.Body.Close()
-	if res.StatusCode != http.StatusCreated {
-		t.Fatalf("status = %d, want 201", res.StatusCode)
-	}
-
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "device", DeviceID: "device-1"}
-	var out struct {
-		Builds []InboxEntry `json:"builds"`
-	}
-	h.data(h.do(http.MethodGet, "/v1/addon/inbox", ""), &out)
-	if len(out.Builds) != 1 {
-		t.Fatalf("inbox = %+v", out.Builds)
-	}
-	if out.Builds[0].Name != "" {
-		t.Fatalf("name = %q, want empty for an untitled build", out.Builds[0].Name)
-	}
-	if want := "FSB1:test-1:warrior:111111112:"; !strings.HasPrefix(out.Builds[0].Code, want) {
-		t.Fatalf("code = %q, want it to start %q", out.Builds[0].Code, want)
-	}
-}
-
-// A build with no talent points would reach the addon with nothing to
-// follow, so the route refuses it and stores nothing.
-func TestQueueingABuildWithNoTalentPointsIsRefused(t *testing.T) {
-	h := newHarness(t)
-	buildID := h.seedBuildWith("Empty", nil)
-	h.actor = auth.Actor{UserID: h.owner, Role: "user", Method: "session"}
-	res := h.do(http.MethodPost, "/v1/addon/inbox", `{"build_id":"`+buildID+`"}`)
-	defer res.Body.Close()
-	if res.StatusCode != http.StatusUnprocessableEntity {
-		t.Fatalf("status = %d, want 422", res.StatusCode)
-	}
-	var env struct {
-		Error struct {
-			Message string `json:"message"`
-		} `json:"error"`
-	}
-	if err := json.NewDecoder(res.Body).Decode(&env); err != nil {
-		t.Fatal(err)
-	}
-	if env.Error.Message != "that build has no talent points" {
-		t.Fatalf("message = %q", env.Error.Message)
-	}
-	rows, err := h.store.Inbox(t.Context(), h.owner)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(rows) != 0 {
-		t.Fatalf("inbox = %+v, want nothing queued", rows)
 	}
 }

@@ -18,7 +18,6 @@ github.com/jhunthrop/foreversixty/api/internal/rating 27
 github.com/jhunthrop/foreversixty/api/internal/entitlements 26
 github.com/jhunthrop/foreversixty/api/internal/db 24
 github.com/jhunthrop/foreversixty/api/internal/sheet 19
-github.com/jhunthrop/foreversixty/api/internal/builds 17
 github.com/jhunthrop/foreversixty/api/internal/seats 15
 github.com/jhunthrop/foreversixty/api/internal/bnetimport 13
 github.com/jhunthrop/foreversixty/api/internal/dataaddon 13
@@ -34,5 +33,4 @@ github.com/jhunthrop/foreversixty/api/internal/rating/presence 3
 github.com/jhunthrop/foreversixty/api/internal/server 3
 github.com/jhunthrop/foreversixty/api/internal/engine 2
 github.com/jhunthrop/foreversixty/api/internal/metrics 2
-github.com/jhunthrop/foreversixty/api/internal/site 2
 github.com/jhunthrop/foreversixty/api/internal/synclog 2

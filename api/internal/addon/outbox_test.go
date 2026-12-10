@@ -67,7 +67,7 @@ func newOutboxHarnessOn(t *testing.T, allowed bool, engineVersion string) *outbo
 		EngineVersion: engineVersion,
 	}
 	mux := http.NewServeMux()
-	Mount(mux, &Service{Store: h.store, Builds: h.builds, Data: h.trees, Accounts: &auth.Store{Pool: h.pool},
+	Mount(mux, &Service{Store: h.store, Accounts: &auth.Store{Pool: h.pool},
 		SimRequests: simSvc, Log: slog.New(slog.NewTextHandler(io.Discard, nil))}, 0)
 	h.server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		mux.ServeHTTP(w, r.WithContext(auth.WithActor(r.Context(), h.actor)))

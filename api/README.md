@@ -209,29 +209,11 @@ answers `304 Not Modified` with an empty body and the same `ETag`/`Cache-Control
 would have carried — the cheap revalidation path a client can use once it already holds a
 cached answer, regardless of which class that route is in.
 
-## Build endpoints
-
-| Route | Notes |
-|---|---|
-| `POST /v1/builds` | Saves a build. 201 with `{id, url}`, or 200 with the same body when that id already exists (ids are content hashes). Body max 8 KB, 20 saves per IP per hour. 400 carries `error.fields` keyed `class_id`, `race_id`, `tree_version`, `title`, `point_order`, `point_order[i]`, `gear.<slot>`. |
-| `GET /v1/builds/{id}` | The record, cached a day. 404 in the envelope. |
-| `GET /v1/builds?mine=1` | The signed-in player's own saved builds, newest first. A build saved anonymously has no owner; a later signed-in save of the same build (ids are content hashes) claims it if nobody owns it yet. |
-| `GET /b/{id}` | The server-rendered build page, with the site's chrome, Open Graph tags, and the record inlined for the planner island. A missing or unloadable build gets an HTML message page (404 or 500) linking to the planner instead. |
-| `GET /b/{id}/card.png` | 1200×630 preview PNG, cached a week. A build whose own card cannot be drawn falls back to the static card, cached five minutes. |
-
-Both `GET /b/...` routes are exempt from the router-wide per-IP rate limit: they reach this service
-through the site's Cloudflare Worker, whose egress IP would otherwise collapse every visitor into one
-bucket, and they are read-only and cached.
-
 The router-wide limit keeps two buckets by credential kind: a request with a device bearer
 (`Authorization: Bearer fsd_...`) is counted against that token's own 120-per-minute bucket (keyed by
 the token's hash), never against the per-IP bucket, so a companion cannot starve a browser on the
 same address; a token the API has answered 401 is cut to 10 per minute. Requests without a device
 bearer stay in the 120-per-minute per-IP bucket.
-
-Builds are validated against the tree data for their `tree_version` before they are stored; the rules
-are in `internal/builds/validate.go` and come from the Phase 1 interface contract, which has the web
-planner mirror them in `web/src/lib/planner/rules.ts`.
 
 ## Simulator and phase endpoints
 
@@ -250,19 +232,6 @@ The simulator's full surface (`POST /v1/sims`, `POST /v1/sims/run`, `GET /v1/sim
 | `GET /v1/notifications/discord/connect` | Premium, session cookie. Sets the `fs_discord_state` cookie (httpOnly, `SameSite=Lax`, path `/v1/notifications/discord/callback`, 10 minutes) and answers 302 to Discord's `oauth2/authorize` with `scope=webhook.incoming`. 302 to `/account?discord=failed#discord` without the entitlement; 404 when connect is off. |
 | `GET /v1/notifications/discord/callback` | Session cookie. Clears the state cookie, then 302 to `/account?discord=` `connected`, `denied` (no `code`, or `error=access_denied`) or `failed` (bad state, failed exchange, unusable webhook, store error) `#discord`. A connect stores the sealed webhook with `source = connected` (no name), keeps an existing webhook's events (defaults sim on, log on, private off), and removes the replaced connected webhook from Discord. The code, token and URL never reach a header or log. |
 | `GET /v1/phases` | The content phase boundaries, cached an hour. The table is compiled in; `api/internal/phase/boundaries_test.go` holds it to `data/curated/phases.json`. |
-
-## Keeping the page chrome in step with the site
-
-`GET /b/{id}` renders the site's header and footer from `internal/site/chrome.html`, a copy of the
-markup the Astro site emits. `internal/site/testdata/chrome.html` is the recorded site output.
-`TestChromeTemplateMatchesTheSnapshot` always runs and compares the two;
-`TestChromeSnapshotMatchesTheBuiltSite` compares the recording to `web/dist/about.html` and skips when
-the site has not been built, so the api suite never depends on the web build. After changing
-`web/src/components/{Header,Footer}.astro`, refresh both files:
-
-```bash
-(cd ../web && npm run build) && go test ./internal/site -run TestChromeSnapshot -update
-```
 
 ## The logs product
 

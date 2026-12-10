@@ -30,7 +30,6 @@ func TestOpenAPIListsEveryRoute(t *testing.T) {
 		"/health", "/version",
 		"/v1/subscribe", "/v1/subscribe/confirm", "/v1/subscribe/unsubscribe",
 		"/v1/feed", "/v1/home",
-		"/v1/builds", "/v1/builds/{id}", "/b/{id}", "/b/{id}/card.png",
 		"/v1/auth/battlenet/start", "/v1/auth/battlenet/callback",
 		"/v1/auth/app/start", "/v1/auth/app/continue", "/v1/auth/app/exchange", "/v1/auth/app/logout",
 		"/v1/auth/email", "/v1/auth/email/callback", "/v1/auth/logout", "/v1/sessions", "/v1/me",
@@ -65,6 +64,13 @@ func TestOpenAPIListsEveryRoute(t *testing.T) {
 			t.Errorf("openapi.yaml missing path %s", p)
 		}
 	}
+	// Removed by the raid-first cut: saved and shared builds, and the guide files.
+	for _, p := range []string{"/v1/builds", "/v1/builds/{id}", "/b/{id}", "/b/{id}/card.png",
+		"/data/{build}/guides/index.json", "/data/{build}/guides/{spec}.json"} {
+		if _, ok := paths[p]; ok {
+			t.Errorf("openapi.yaml still documents removed path %s", p)
+		}
+	}
 
 	components, ok := doc["components"].(map[string]any)
 	if !ok {
@@ -74,10 +80,15 @@ func TestOpenAPIListsEveryRoute(t *testing.T) {
 	if !ok {
 		t.Fatal("openapi.yaml missing 'components.schemas'")
 	}
-	for _, s := range []string{"Envelope", "Build", "BuildInput", "Report", "FightEntry",
+	for _, s := range []string{"Envelope", "Report", "FightEntry",
 		"MetricsRow", "RankingRow", "SimResult", "SimRequest", "SimRow", "SpecFidelity", "User"} {
 		if _, ok := schemas[s]; !ok {
 			t.Errorf("openapi.yaml missing schema %s", s)
+		}
+	}
+	for _, s := range []string{"Build", "BuildInput", "BuildList", "BuildSaved", "SearchGuide", "SearchTalent", "HomeTalents"} {
+		if _, ok := schemas[s]; ok {
+			t.Errorf("openapi.yaml still has removed schema %s", s)
 		}
 	}
 }

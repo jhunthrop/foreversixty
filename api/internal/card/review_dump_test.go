@@ -10,7 +10,7 @@ import (
 )
 
 // TestDumpReviewCards writes the link previews for the round-5 review boards into
-// $REVIEW_CARDS_DIR: a build, a raid report, a long report and the brand fallback.
+// $REVIEW_CARDS_DIR: a raid report, a long report and the brand fallback.
 func TestDumpReviewCards(t *testing.T) {
 	dir := os.Getenv("REVIEW_CARDS_DIR")
 	if dir == "" {
@@ -24,7 +24,6 @@ func TestDumpReviewCards(t *testing.T) {
 		wipe("Majordomo Executus"), kill("Majordomo Executus", 181), wipe("Ragnaros"), wipe("Ragnaros"),
 	}
 	cards := map[string]func() ([]byte, error){
-		"card-build": func() ([]byte, error) { return Render(sample()) },
 		"card-report": func() ([]byte, error) {
 			return RenderReport(ReportInput{Title: "Thursday Onyxia", Zone: "Onyxia's Lair",
 				// The night /report and the report post show: 3 wipes, a 1:42 kill, 2 h 41 min, 14 deaths.

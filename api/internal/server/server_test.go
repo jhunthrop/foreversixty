@@ -1,22 +1,17 @@
 package server
 
 import (
-	"context"
 	"encoding/json"
-	"io"
-	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/account"
-	"github.com/jhunthrop/foreversixty/api/internal/builds"
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
-	"github.com/jhunthrop/foreversixty/api/internal/site"
-	"github.com/jhunthrop/foreversixty/api/internal/trees"
 )
 
 func TestHealthAndVersion(t *testing.T) {
@@ -80,77 +75,26 @@ func TestUnknownRouteReturnsEnvelope(t *testing.T) {
 	}
 }
 
-func TestRouterWithoutBuildsOrSiteStillServesHealth(t *testing.T) {
+// The raid-first cut removed saved and shared builds: none of their routes is registered.
+func TestRemovedRoutesAreNotRegistered(t *testing.T) {
 	h := NewRouter(Deps{Version: "test-1"})
-	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/b/znorjmts", nil))
-	if rec.Code != http.StatusNotFound {
-		t.Fatalf("code = %d, want the catch-all 404 when the page is not mounted", rec.Code)
-	}
-	rec = httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/health", nil))
-	if rec.Code != http.StatusOK {
-		t.Fatalf("health code = %d", rec.Code)
-	}
-}
-
-// oneBuildGetter is a site.BuildGetter that always returns the same record,
-// so the shared build page renders without a database.
-type oneBuildGetter struct{ b builds.Build }
-
-func (g oneBuildGetter) Get(context.Context, string) (builds.Build, error) { return g.b, nil }
-
-func TestSharedBuildPageStaysServedAfterTheRouterWideBudgetIsSpent(t *testing.T) {
-	data, err := trees.LoadFixture()
-	if err != nil {
-		t.Fatal(err)
-	}
-	b, err := builds.New(builds.Input{ClassID: 1, RaceID: 1, TreeVersion: "test-1", PointOrder: []int{101}})
-	if err != nil {
-		t.Fatal(err)
-	}
-	quiet := slog.New(slog.NewTextHandler(io.Discard, nil))
-	h := NewRouter(Deps{
-		Version: "test-1",
-		Log:     quiet,
-		Site: &site.Deps{
-			Store:         oneBuildGetter{b: b},
-			Data:          data,
-			PublicBaseURL: "https://foreversixty.gg",
-			Log:           quiet,
-		},
-		TrustedProxyHops: 1,
-	})
-	// Freeze the limiter's clock: with real time, a slow runner refills part of
-	// the bucket during the loop below and the request past the budget is let
-	// through, which CI observed. The budget itself, not the refill, is under test.
-	frozen := time.Date(2026, time.September, 14, 0, 0, 0, 0, time.UTC)
-	httpx.Now = func() time.Time { return frozen }
-	t.Cleanup(func() { httpx.Now = time.Now })
-
-	get := func(path string) int {
+	for _, tc := range []struct{ method, path string }{
+		{http.MethodPost, "/v1/builds"},
+		{http.MethodGet, "/v1/builds"},
+		{http.MethodGet, "/b/x"},
+		{http.MethodGet, "/b/x/card.png"},
+	} {
 		rec := httptest.NewRecorder()
-		req := httptest.NewRequest(http.MethodGet, path, nil)
-		req.RemoteAddr = "198.51.100.7:4321"
-		h.ServeHTTP(rec, req)
-		return rec.Code
-	}
-
-	// Spend the whole router-wide per-minute budget from one address.
-	for i := 0; i < routerRequestsPerMinute; i++ {
-		if code := get("/version"); code != http.StatusOK {
-			t.Fatalf("/version request %d code = %d, want 200", i+1, code)
+		h.ServeHTTP(rec, httptest.NewRequest(tc.method, tc.path, strings.NewReader("{}")))
+		if rec.Code != http.StatusNotFound || !strings.Contains(rec.Body.String(), `"not_found"`) {
+			t.Errorf("%s %s: code = %d body = %s, want the catch-all 404", tc.method, tc.path, rec.Code, rec.Body.String())
 		}
 	}
-	if code := get("/b/" + b.ID); code != http.StatusOK {
-		t.Fatalf("/b/{id} past the budget code = %d, want 200 (the page must be exempt)", code)
-	}
-	if code := get("/b/" + b.ID + "/card.png"); code != http.StatusOK {
-		t.Fatalf("/b/{id}/card.png past the budget code = %d, want 200 (the card must be exempt)", code)
-	}
-	// ...and the limiter is still armed for everything else.
-	if code := get("/version"); code != http.StatusTooManyRequests {
-		t.Fatalf("/version past the budget code = %d, want 429", code)
+	deps := reflect.TypeOf(Deps{})
+	for _, field := range []string{"Builds", "Site"} {
+		if _, ok := deps.FieldByName(field); ok {
+			t.Errorf("Deps still has a %s field", field)
+		}
 	}
 }
 

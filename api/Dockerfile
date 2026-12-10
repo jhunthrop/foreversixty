@@ -1,7 +1,7 @@
 # api/Dockerfile
 # The build context is the REPOSITORY ROOT, not api/:
 #   docker build --build-arg VERSION=$(git rev-parse --short HEAD) -f api/Dockerfile -t foreversixty-api:local .
-# The API serves the planner's talent data out of the image, and it
+# The API serves the client build's talent and item data out of the image, and it
 # builds against the engine in logs/ through the replace in api/go.mod,
 # so the context has to include data/builds, logs/ and sim/.
 #

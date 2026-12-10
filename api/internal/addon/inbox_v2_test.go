@@ -542,8 +542,8 @@ func TestTheInboxAnswersFormatTwo(t *testing.T) {
 	if err != nil || at.Location() != time.UTC || time.Since(at) > time.Minute {
 		t.Fatalf("generated_at = %q, want an RFC 3339 UTC time of now", generated)
 	}
-	if string(body["builds"]) != "[]" || string(body["messages"]) != "[]" {
-		t.Fatalf("builds = %s, messages = %s, want two empty lists", body["builds"], body["messages"])
+	if _, ok := body["builds"]; ok || string(body["messages"]) != "[]" {
+		t.Fatalf("builds = %s, messages = %s, want no builds key and an empty message list", body["builds"], body["messages"])
 	}
 }
 

@@ -13,7 +13,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/apptesters"
 	"github.com/jhunthrop/foreversixty/api/internal/auth"
 	"github.com/jhunthrop/foreversixty/api/internal/bnetimport"
-	"github.com/jhunthrop/foreversixty/api/internal/builds"
 	"github.com/jhunthrop/foreversixty/api/internal/coach"
 	"github.com/jhunthrop/foreversixty/api/internal/creators"
 	"github.com/jhunthrop/foreversixty/api/internal/directory"
@@ -33,7 +32,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
-	"github.com/jhunthrop/foreversixty/api/internal/site"
 	"github.com/jhunthrop/foreversixty/api/internal/subscribe"
 	"github.com/jhunthrop/foreversixty/api/internal/support"
 )
@@ -57,8 +55,6 @@ type Deps struct {
 	Log           *slog.Logger
 	AllowedOrigin string
 	Subscribe     *subscribe.Service
-	Builds        *builds.Service
-	Site          *site.Deps
 	// Auth resolves the request's identity and enforces CSRF. Without
 	// it none of the Phase 3 routes are mounted, because every one of
 	// them is about who is asking.
@@ -141,12 +137,6 @@ func NewRouter(d Deps) http.Handler {
 	})
 	if d.Subscribe != nil {
 		subscribe.Mount(mux, d.Subscribe, d.Log, d.TrustedProxyHops)
-	}
-	if d.Builds != nil {
-		builds.Mount(mux, d.Builds, d.TrustedProxyHops)
-	}
-	if d.Site != nil {
-		site.Mount(mux, *d.Site)
 	}
 	if d.Accounts != nil {
 		auth.Mount(mux, d.Accounts, d.TrustedProxyHops)
@@ -272,33 +262,14 @@ func routerLimitSkip(botMounted, tilesMounted, linksMounted bool) func(*http.Req
 	}
 }
 
-// sharedRead reports whether r is a read of the shared, cached surface -
-// GET (or HEAD, which net/http serves from the same handlers) under /b/,
-// i.e. the build page and its preview card. Those two routes, and only
-// those, skip the router-wide per-IP limiter.
-//
-// Why: foreversixty.gg/b/* is proxied here by the site's Cloudflare Worker,
-// so with TRUSTED_PROXY_HOPS=1 the address this service resolves as the
-// client is the Worker's egress IP, not the visitor's. Every visitor coming
-// through one Cloudflare colo would otherwise share a single
-// routerRequestsPerMinute bucket - roughly two requests a second for the
-// whole shared-build surface, which is the traffic the feature exists to
-// serve. Both routes are read-only, content-hash-addressed and CDN-cached,
-// so the limiter buys little there.
-//
-// What it costs: the build pages and cards become an unauthenticated read
-// surface with no per-IP ceiling and so can be scraped, bounded only by
-// Cloud Run's max instance count. That is an accepted trade. Writes are
-// untouched: the planner calls POST /v1/builds directly against this
-// service rather than through the Worker, and that route keeps both this
-// limiter and its own 20-saves-per-IP-per-hour one.
-//
-// Phase 3 adds the report card under /reports/ on the same terms: it is
-// fetched by unfurlers, not by people, it is a rendered image with no
-// private content, and it is cached for five minutes.
+// sharedRead reports whether r is a read of the shared, cached surface: GET (or
+// HEAD, which net/http serves from the same handlers) under /reports/, the report
+// card. It skips the router-wide per-IP limiter because unfurlers fetch it, not
+// people, from a few egress addresses; it is a rendered image with no private
+// content, and it is cached for five minutes.
 func sharedRead(r *http.Request) bool {
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		return false
 	}
-	return strings.HasPrefix(r.URL.Path, "/b/") || strings.HasPrefix(r.URL.Path, "/reports/")
+	return strings.HasPrefix(r.URL.Path, "/reports/")
 }

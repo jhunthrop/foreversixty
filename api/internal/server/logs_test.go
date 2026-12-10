@@ -213,9 +213,9 @@ func TestRouterDegradesHonestlyWithoutR2OrBattleNet(t *testing.T) {
 	}
 }
 
-func TestTheCardAndBuildSurfacesSkipTheRouterLimiter(t *testing.T) {
+func TestTheReportCardSkipsTheRouterLimiter(t *testing.T) {
 	for path, want := range map[string]bool{
-		"/b/abc": true, "/b/abc/card.png": true, "/reports/abc/card.png": true,
+		"/b/abc": false, "/b/abc/card.png": false, "/reports/abc/card.png": true,
 		"/v1/reports/abc": false, "/health": false,
 	} {
 		r := httptest.NewRequest(http.MethodGet, path, nil)
