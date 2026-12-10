@@ -24,7 +24,7 @@ type guideStrings struct {
 	BisPlaceholderSpec        string
 	BisPlaceholderRange       string
 	// BisRangeDesc is one line per phaseChoices entry, in order.
-	BisRangeDesc [6]string
+	BisRangeDesc [2]string
 	// BisRole is DPS, Tank, Healer.
 	BisRole    [3]string
 	BisShow    string
@@ -88,14 +88,11 @@ var guideCopy = guideStrings{
 	BisPlaceholderSpecLocked:  copygen.DiscordGuideBisPlaceholderSpecLocked,
 	BisPlaceholderSpec:        copygen.WidgetChooseSpec,
 	BisPlaceholderRange:       copygen.DiscordGuideBisPlaceholderRange,
-	BisRangeDesc: [6]string{
-		copygen.DiscordGuideBisRangeDesc1, copygen.DiscordGuideBisRangeDesc2, copygen.DiscordGuideBisRangeDesc3, copygen.DiscordGuideBisRangeDesc4,
-		copygen.DiscordGuideBisRangeDesc5, copygen.DiscordGuideBisRangeDesc6,
-	},
-	BisRole:    [3]string{copygen.GuidesRoleDps, copygen.RaidRoleTank, copygen.RaidRoleHealer},
-	BisShow:    copygen.DiscordGuideBisShow,
-	BisUseMain: copygen.DiscordGuideBisUseMain,
-	BisChange:  copygen.DiscordGuideBisChange,
+	BisRangeDesc:              [2]string{copygen.DiscordGuideBisRangeDescRaid, copygen.DiscordGuideBisRangeDescPreRaid},
+	BisRole:                   [3]string{copygen.GuidesRoleDps, copygen.RaidRoleTank, copygen.RaidRoleHealer},
+	BisShow:                   copygen.DiscordGuideBisShow,
+	BisUseMain:                copygen.DiscordGuideBisUseMain,
+	BisChange:                 copygen.DiscordGuideBisChange,
 
 	CharLeadUnlinked: copygen.DiscordGuideCharLeadUnlinked,
 	CharLeadNone:     copygen.DiscordGuideCharLeadNone,

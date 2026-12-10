@@ -84,7 +84,7 @@ Layout, top to bottom, one message:
 1. Embed. Author `Best in slot`. Title: `Choose a class` (no class); `{Class} · choose a spec` (class, no spec); `{Spec} {Class} · {band label}` (class and spec; `{band label}` from `bandLabels`). No title link: the result links. Colour and thumbnail per §G.4.1. Description: the lead line (§G.7 keys `bis.lead.*`), or the nudge, or a failure line. Footer `Forever Sixty` and the timestamp.
 2. Row 1, the class select. Placeholder `Choose a class`. Nine options in the game's order (`classChoices`): label the class, description its specs joined by `, ` in catalogue order (`Balance, Feral, Feral Bear, Restoration`, 38 characters, the longest). Value the class slug.
 3. Row 2, the spec select. With no class: disabled, placeholder `Choose a class first`. With a class: placeholder `Choose a spec`; the class's specs from `specs.All` in catalogue order (two to four; Druid has four); label the spec name, description its role word (`DPS`, `Tank`, `Healer`). Value the spec slug.
-4. Row 3, the range select. Placeholder `Choose a range`. Six options in this order, label then description: `Level 20` `Levels 20 to 29`; `Level 30` `Levels 30 to 39`; `Level 40` `Levels 40 to 49`; `Level 50` `Levels 50 to 59`; `Level 60` `Level 60, no buffs or consumables`; `Phase 1 raid` `Level 60, raid buffs and consumables`. Values are `phaseChoices`' (`20` to `60`, `p1`). Always pre-chosen: the typed `phase`; else the main's band when the class is the main's (`phaseOfBand`); else `Phase 1 raid`.
+4. Row 3, the range select. Placeholder `Choose a range`. Two options in this order, label then description: `Phase 1 raid` `Level 60, raid buffs and consumables`; `Pre-raid` `Level 60, gear from outside raids`. Values are `phaseChoices`' (`p1`, `pre`). Always pre-chosen: the typed `phase`, else `Phase 1 raid` (amended 2026-12-10, raid first: the level bands and the main's band default are gone).
 5. Row 4, the buttons, in order: `Show BiS` (Success, always live); `Use {Name}` (Secondary; only for a linked viewer with a main, and only when any pick differs from the main's class, spec and band); `Link Discord` (Link; only for a viewer who is not linked).
 
 Picks:
@@ -190,7 +190,7 @@ Discord strings live in a new copy struct `guideCopy` (`api/internal/discordbot/
 | `bis.placeholder.specLocked` | `Choose a class first` |
 | `bis.placeholder.spec` | `Choose a spec` |
 | `bis.placeholder.range` | `Choose a range` |
-| `bis.range.desc` | `Levels 20 to 29`, `Levels 30 to 39`, `Levels 40 to 49`, `Levels 50 to 59`, `Level 60, no buffs or consumables`, `Level 60, raid buffs and consumables` (labels are `phaseChoices`' names) |
+| `bis.range.desc` | `Level 60, raid buffs and consumables`, `Level 60, gear from outside raids` (labels are `phaseChoices`' names) |
 | `bis.role` | `DPS`, `Tank`, `Healer` |
 | `bis.show` | `Show BiS` |
 | `bis.useMain` | `Use {Name}` |

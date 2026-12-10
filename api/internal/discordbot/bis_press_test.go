@@ -61,8 +61,8 @@ func TestBisCardPicks(t *testing.T) {
 		}
 	})
 	t.Run("a range pick lets the nudge give way", func(t *testing.T) {
-		m := w.pressBis(t, "d-stranger", "gbis:1:r:hunter::p1:", "50").Message
-		if leadOf(m) != "Now choose a Hunter spec." || defaultOf(m.Components[2][0]) != "50" {
+		m := w.pressBis(t, "d-stranger", "gbis:1:r:hunter::p1:", "pre").Message
+		if leadOf(m) != "Now choose a Hunter spec." || defaultOf(m.Components[2][0]) != "pre" {
 			t.Fatalf("card = %+v", headOf(t, m))
 		}
 	})
@@ -151,7 +151,7 @@ func TestUseMainOnlyWhenAPickDiffers(t *testing.T) {
 	if got := buttonLabels(m.Components[3]); !slices.Equal(got, []string{"Show BiS"}) {
 		t.Fatalf("at main picks = %v", got)
 	}
-	m = w.pressBis(t, pressDiscord, "gbis:1:r:hunter:beast-mastery:p1:", "50").Message
+	m = w.pressBis(t, pressDiscord, "gbis:1:r:hunter:beast-mastery:p1:", "pre").Message
 	if got := buttonLabels(m.Components[3]); !slices.Equal(got, []string{"Show BiS", "Use Zulmara"}) {
 		t.Fatalf("range changed = %v", got)
 	}

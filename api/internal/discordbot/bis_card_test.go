@@ -57,7 +57,8 @@ func TestBareBisUnlinked(t *testing.T) {
 		t.Fatalf("spec select = %+v", spec)
 	}
 	rng := m.Components[2][0]
-	if defaultOf(rng) != "p1" || rng.Options[5].Label != "Phase 1 raid" || rng.Options[5].Description != "Level 60, raid buffs and consumables" {
+	if defaultOf(rng) != "p1" || len(rng.Options) != 2 || rng.Options[0].Label != "Phase 1 raid" ||
+		rng.Options[0].Description != "Level 60, raid buffs and consumables" || rng.Options[1].Label != "Pre-raid" {
 		t.Fatalf("range select = %+v", rng)
 	}
 	class := m.Components[0][0]
@@ -93,11 +94,11 @@ func TestBareBisLinkedWithAMain(t *testing.T) {
 func TestBisCardOffersTheMainWhenAPickDiffers(t *testing.T) {
 	w := newBisWorld(t)
 	linkMain(w)
-	m := w.bisCardOf(t, pressDiscord, map[string]string{"phase": "40"})
+	m := w.bisCardOf(t, pressDiscord, map[string]string{"phase": "pre"})
 	if got := buttonLabels(m.Components[3]); !slices.Equal(got, []string{"Show BiS", "Use Zulmara"}) {
 		t.Fatalf("buttons = %v", got)
 	}
-	if m.Components[3][1].Style != StyleSecondary || m.Components[3][1].CustomID != "gbis:1:me:hunter:beast-mastery:40:" {
+	if m.Components[3][1].Style != StyleSecondary || m.Components[3][1].CustomID != "gbis:1:me:hunter:beast-mastery:pre:" {
 		t.Fatalf("use button = %+v", m.Components[3][1])
 	}
 }
@@ -124,8 +125,8 @@ func TestBisPartials(t *testing.T) {
 		}
 	})
 	t.Run("phase only", func(t *testing.T) {
-		m := w.bisCardOf(t, "d-stranger", map[string]string{"phase": "40"})
-		if defaultOf(m.Components[2][0]) != "40" {
+		m := w.bisCardOf(t, "d-stranger", map[string]string{"phase": "pre"})
+		if defaultOf(m.Components[2][0]) != "pre" {
 			t.Fatalf("range = %+v", m.Components[2][0])
 		}
 	})
@@ -166,8 +167,8 @@ func TestBisPicksIgnoreForgedFields(t *testing.T) {
 	if got := bisPicksOf(nil); got != (bisPicks{Range: "p1"}) {
 		t.Fatalf("nil picks = %+v", got)
 	}
-	got = bisPicksOf([]string{"warrior", "fury", "40", "head"})
-	if got != (bisPicks{"warrior", "fury", "40", "head"}) {
+	got = bisPicksOf([]string{"warrior", "fury", "pre", "head"})
+	if got != (bisPicks{"warrior", "fury", "pre", "head"}) {
 		t.Fatalf("valid picks = %+v", got)
 	}
 	if key, ok := got.specKey(); !ok || key != "warrior-fury" {

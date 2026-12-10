@@ -309,7 +309,7 @@ func TestEveryRealBandHoldsTheBudget(t *testing.T) {
 			}
 			bands++
 			d := bisData{spec: sp, label: bandLabels["p1"], level: b.Band, phase: phaseRaid, faction: b.Faction, build: build,
-				page: s.bisPageURL(sp, b.Faction, b.Band, b.Preset), band: band, bySlot: band.BySlot()}
+				page: s.bisPageURL(sp, phaseRaid), band: band, bySlot: band.BySlot()}
 			for _, page := range []int{firstPage, lastPage} {
 				m := withShare(decorateOwn("bis", map[string]string{optSpec: sp.Spec, optPhase: phaseRaid}, s.bisPagePanel(ctx, d, page)),
 					shareButton(strings.Repeat("t", 43), false))

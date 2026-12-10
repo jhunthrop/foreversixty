@@ -198,7 +198,7 @@ func (s *Service) scoreUpgrades(card rankings.Character, spec specs.Spec, factio
 	level, ok := upgrades.RaidBand(card.Character.Level)
 	kinds := map[int]string{}
 	if ok {
-		list.band = bandLabels[fmt.Sprint(level)]
+		// Every list is level 60 now, so the score list carries no band label.
 		if band, found := s.loadBand(spec, level, faction, bis.BarePreset); found {
 			kinds = sourceKinds(band)
 		}

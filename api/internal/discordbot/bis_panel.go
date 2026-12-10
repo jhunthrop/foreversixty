@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/jhunthrop/foreversixty/api/internal/bis"
+	"github.com/jhunthrop/foreversixty/api/internal/upgrades"
 	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
@@ -63,14 +64,14 @@ func (s *Service) loadBis(ctx context.Context, guildID int64, opts map[string]st
 	if faction == "" {
 		faction = defaultFaction
 	}
-	level, preset := phaseBand(opts[optPhase])
+	level := upgrades.RaidLevel
 	build, _ := s.d.Guilds.ActiveBuild()
-	band, found, err := bis.LoadPresetBand(s.d.Guilds.BisDataDir(), s.d.Guilds.BisBuild(), sp.Spec, level, faction, preset)
+	band, found, err := bis.LoadPresetBand(s.d.Guilds.BisDataDir(), s.d.Guilds.BisBuild(), sp.Spec, level, faction, bis.RaidPreset)
 	if err != nil || !found {
 		return bisData{}, false, err
 	}
 	return bisData{spec: sp, label: label, level: level, phase: opts[optPhase], faction: faction, build: build,
-		page: s.bisPageURL(sp, faction, level, preset), band: band, bySlot: band.BySlot()}, true, nil
+		page: s.bisPageURL(sp, opts[optPhase]), band: band, bySlot: band.BySlot()}, true, nil
 }
 
 // answerBis is the /bis answer for resolved options: the slot panel with a slot, else the page

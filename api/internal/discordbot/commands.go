@@ -15,14 +15,12 @@ import (
 const optionString = 3
 
 // classChoices are the nine classes; slotChoices the 17 gear slots, valued by the BiS data's
-// own slot keys (bis.Slot.Slot); phaseChoices the level bands and the Phase 1 raid.
+// own slot keys (bis.Slot.Slot); phaseChoices the Phase 1 raid and pre-raid lists (raid first:
+// no level bands).
 var (
-	classChoices = choicesOf("Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior")
-	slotChoices  = slotChoicesOf(upgrades.Slots)
-	phaseChoices = []Choice{
-		{copygen.DiscordCommandsPhaseLevel20, "20"}, {copygen.DiscordCommandsPhaseLevel30, "30"}, {copygen.DiscordCommandsPhaseLevel40, "40"}, {copygen.DiscordCommandsPhaseLevel50, "50"},
-		{copygen.DiscordCommandsPhaseLevel60, "60"}, {copygen.DiscordCommandsPhaseRaid, "p1"},
-	}
+	classChoices  = choicesOf("Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior")
+	slotChoices   = slotChoicesOf(upgrades.Slots)
+	phaseChoices  = []Choice{{copygen.DiscordCommandsPhaseRaid, phaseRaid}, {copygen.DiscordCommandsPhasePreRaid, phasePreRaid}}
 	statusChoices = statusChoicesOf()
 )
 

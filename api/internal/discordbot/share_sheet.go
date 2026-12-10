@@ -2,7 +2,6 @@ package discordbot
 
 import (
 	"context"
-	"strconv"
 	"strings"
 	"time"
 
@@ -223,16 +222,12 @@ func (s *Service) sheetCell(build, class, slot string, id int, name string) shee
 	return cell
 }
 
-// sheetRange is the /bis sheet's range line: the Phase 1 raid, level 60 bare, or a lower
-// band's levels.
+// sheetRange is the /bis sheet's range line: the Phase 1 raid or the pre-raid list.
 func sheetRange(d bisData) string {
-	switch {
-	case d.phase == phaseRaid:
-		return panelCopy.SheetRangeRaid
-	case d.level == upgrades.RaidLevel:
-		return panelCopy.SheetRangeBare
+	if d.phase == phasePreRaid {
+		return panelCopy.SheetRangePreRaid
 	}
-	return fill(panelCopy.SheetRangeLevels, "{n}", strconv.Itoa(d.level), "{n+9}", strconv.Itoa(d.level+9))
+	return panelCopy.SheetRangeRaid
 }
 
 // sheetDate is template with its date ("29 Oct 2026") from an RFC 3339 stamp; "" when the

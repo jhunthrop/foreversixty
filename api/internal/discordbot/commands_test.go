@@ -83,7 +83,7 @@ func checkChoices(t *testing.T, cmds []Command) {
 	if n := len(byName["bis.class"].Choices); n != 9 {
 		t.Errorf("class choices = %d", n)
 	}
-	if n := len(byName["bis.phase"].Choices); n != 6 {
+	if n := len(byName["bis.phase"].Choices); n != 2 {
 		t.Errorf("phase choices = %d", n)
 	}
 	for _, o := range cmds[1].Options {

@@ -7,7 +7,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/bis"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
-	"github.com/jhunthrop/foreversixty/api/internal/upgrades"
 	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
@@ -19,8 +18,13 @@ const (
 	optPhase = "phase"
 )
 
-// phaseRaid is the Phase 1 raid choice: level 60 with the raid-ready preset.
-const phaseRaid = "p1"
+// The phase choices: the Phase 1 raid list and the pre-raid list, both level 60 under the
+// raid-ready preset. Pre-raid reads the same band and links the site's pre-raid page, which
+// turns raid and PvP sources off.
+const (
+	phaseRaid    = "p1"
+	phasePreRaid = "pre"
+)
 
 // defaultFaction is the faction a guild with none resolved reads, the site's own default.
 const defaultFaction = guilds.FactionAlliance
@@ -117,21 +121,14 @@ func resolveSpec(class, text string) (specs.Spec, bool) {
 	return found[0], true
 }
 
-// phaseBand is a phase choice's level band and preset: the Phase 1 raid is level 60
-// raid-ready; the bare levels the bare preset.
-func phaseBand(phase string) (int, string) {
-	if phase == phaseRaid {
-		return upgrades.RaidLevel, bis.RaidPreset
+// bisPageURL is the spec's canonical BiS page for the phase: /bis/<class>/<spec>, or its
+// /pre-raid page.
+func (s *Service) bisPageURL(sp specs.Spec, phase string) string {
+	page := fmt.Sprintf("%s/bis/%s/%s", s.d.PublicBaseURL, sp.ClassSlug, sp.SpecSlug)
+	if phase == phasePreRaid {
+		page += "/pre-raid"
 	}
-	var band int
-	_, _ = fmt.Sscan(phase, &band)
-	return band, bis.BarePreset
-}
-
-// bisPageURL is the spec's BiS page at the band, faction and preset.
-func (s *Service) bisPageURL(sp specs.Spec, faction string, band int, preset string) string {
-	return fmt.Sprintf("%s/bis/%s/%s?faction=%s&preset=%s#band-%s-%d",
-		s.d.PublicBaseURL, sp.ClassSlug, sp.SpecSlug, faction, preset, faction, band)
+	return page
 }
 
 // autocompleteChar suggests the guild's public characters for /char's name.
