@@ -1125,6 +1125,15 @@ class AddonDpsPerPointBand(BaseModel):
     #: The band's hands, or None (most specs).
     hands: AddonHands | None = None
 
+    @model_serializer(mode="wrap")
+    def _without_absent_hands(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """A band with no hands writes no `hands` key, so addon-data.json keeps its shape
+        for every spec that carries none."""
+        out = handler(self)
+        if out.get("hands") is None:
+            out.pop("hands", None)
+        return out
+
 
 class AddonDpsPerPoint(BaseModel):
     """What one point of a spec's reference stat is worth (docs/contracts/

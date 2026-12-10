@@ -761,6 +761,15 @@ def test_dps_per_point_bands_render_beside_the_spec_figure():
     ) in render_lua(data)
 
 
+def test_a_band_without_hands_writes_no_hands_key():
+    """addon-data.json keeps its shape for the bands that carry no hands (every spec but the
+    few whose class picks both hand types): no `"hands": null` on each of them."""
+    from pipeline.models import AddonDpsPerPointBand
+
+    band = AddonDpsPerPointBand(reference="spell_power", dps=0.3, weapon_dps=0)
+    assert band.model_dump() == {"reference": "spell_power", "dps": 0.3, "weapon_dps": 0}
+
+
 def test_a_bands_hands_render_with_their_reference_weapons(tmp_path):
     """The hands (sim/cmd/dps-per-point/hands.go): both hand types' terms, the measured gap and
     the reference weapons, read from dps-per-point.json and written under the band."""
