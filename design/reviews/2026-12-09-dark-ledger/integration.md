@@ -59,3 +59,37 @@ Every 44 px, `bg-primary`, `#you`, guild landing, Remove border, two `page-title
 ## Captures
 
 Every capture page at 1440 and 360 (first screen and full page), and /tiers, Home and BiS at 2576, in `integration/` (frame.json for 1440 and 360, frame-2576.json for 2576). Contact sheet: `~/Desktop/dark-ledger/site/index.html`.
+
+## Round 2 (2026-12-10)
+
+### Merges, in order
+
+1. `worktree-agent-a598b45bcafe96398` (companion): clean.
+2. `worktree-agent-afd329fb4856d8297` (addon), a7b9d7174: `color.ledger` rebuilt as one group (below).
+3. `worktree-agent-a6443672c4c1e41e6` (Discord and API), c4d8e0a7a: kept the merged tokens.json, regenerated.
+4. `worktree-agent-a8fe7f95dd28527bc` (apps): not merged yet, still in its last round.
+
+### Decisions
+
+- **One `color.ledger` group.** The addon's 31 tokens plus Discord's `chromeRim` and `embedMuted`; the companion's css names kept on `surfaceCanvas`, `surfaceChrome` and `ink1`. The three lanes agreed on every shared value. The companion's group-level `native: false` is dropped, so the apps and the Go brand packages get the whole group. `node design/tokens/build.mjs` regenerated every output.
+- **Companion danger button is the web's iron** (d27d99438). The iron and danger-ink colours are new `color.ledger` tokens (`--iron-*`, `--danger-ink*`). The web's `--btn-iron-*` and the companion's `.btn.danger` both read them, so there is one source and no hex in the companion's styles.
+- **Companion served-assets test** (b54250797) asks for the art where the ledger rebuild put it (`/art/book/*.webp`, `/art/ledger/frame-ornate.svg`).
+- **Addon texture manifest: checked, not regenerated.** `generator.sha256` matches `shasum` of `gen-addon-icons.mjs`, and `--check` passes. A render on the Linux box reproduces 9 of the 12 ledger TGAs byte for byte. `buttons`, `controls` and `emblems` differ by rasterisation (no fonts are involved), so the lane's committed render stays. The laptop cannot render (its Chromium build is gone).
+- **brand-consistency-reviewer.md is tracked** (479d6a96d), copied from the main checkout.
+- **Raid answers** (ef4e919fd). The copy generator (`gen-mobile-copy.mjs`) left no diff. The web still hand-wrote In and Out; segments, roster heads, figures, comp columns, the band line (`you are Going as DPS`, `you answered Can't`) and the night sentences (`Answered Going as DPS.`) now read `shared.raid.answer.*`. The specs' copy tables are amended to match. The API's push, calendar and confirmation words and the apps' strings still say In/Out on this branch; the apps lane already moves them onto `server.json` and the shared answers, so they are left for its merge. A phone's segments now pad 6 px a side so the five answers fit 360 (755acccc4).
+- **Discord attendance test** (e18e82a54) sets its guild's Chicago zone. The lane's `officerGuilds.GuildRaidTimezone` returns empty (UTC), which moved the dates a day.
+
+### Results
+
+| Gate | Where | Exit | Result |
+|---|---|---|---|
+| vitest (`npm test`) at ef4e919fd | box | 1 | 9,662 passed, 1 timeout (`_spec-fold`, 120 s with e2e and Go on the box at once); that file alone on the laptop: 0, 7 passed |
+| astro check | laptop | 0 | 0 errors, 0 warnings |
+| fixture build with budgets | laptop | 0 | BiS closure 93,665 (budget 94,200) |
+| tokens test, rebuild | laptop | 0, 0 | 28 passed; rebuild leaves no diff |
+| copy generator | laptop | 0 | no diff |
+| busted, TZ=UTC | box | 0 | 2,332 passed |
+| luacheck ForeverSixty tests (CI scope) | box | 0 | 0 warnings |
+| Go, the 14 API packages the lanes touched | box | 1 | `TestAttendanceRules` (fixed in e18e82a54, package green on the laptop), `TestBudget` p95 under load (green alone on the box) |
+| Go companion `-tags nogui` | laptop | 1 | the 4 failures that also fail on origin/main (two inbox tests, the swap wait, tray icons) |
+| full Playwright, 12 workers, at ef4e919fd | box | 1 | 18 failed, 3,143 passed: the 11 pre-existing from round 1, 2 item-tooltip flakes, 4 that pass on a re-run (admin-links, sim-landing, header-account, guild-landing), and `guild-raid-spec-ask` 360 overflow from the answer words, fixed in 755acccc4 |
