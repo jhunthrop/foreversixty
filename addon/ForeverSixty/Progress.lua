@@ -380,6 +380,19 @@ function Progress.slotVerdict(slot, plan, worn, weights, dpsPerPoint, weapon)
 end
 
 local TWO_HANDED = "INVTYPE_2HWEAPON"
+local ONE_HAND_WEAPONS = { INVTYPE_WEAPON = true, INVTYPE_WEAPONOFFHAND = true }
+
+--- Verdict states that hold an item out of a hand, with no delta: "blocked" the off hand under a
+--- worn two-hander, "hands" a two-hander for a player whose hands are a pair (Hands).
+Progress.HELD_OUT = { blocked = true, hands = true }
+
+--- Whether the player fights with a pair (`weapon.hands`, Hands' answer on the weapon term) and
+--- the off hand holds a one-hand weapon now: a two-hander is then no upgrade at any score, as the
+--- off hand's own DPS has no measured term to set against it.
+local function handsHoldPair(wornOff, weapon)
+	return type(weapon) == "table" and weapon.hands == Rules.HANDS.DUAL
+		and wornOff ~= nil and ONE_HAND_WEAPONS[wornOff.equipLoc] == true
+end
 
 --- One hand slot's verdict, with the two hands as one pair: the rule the
 --- chip's bag upgrades and the item tooltip share. `hovered` is the candidate
@@ -388,6 +401,8 @@ local TWO_HANDED = "INVTYPE_2HWEAPON"
 ---
 --- - the off hand under a worn two-hander is "blocked" (no delta): nothing
 ---   goes there until the two-hander comes off;
+--- - a two-hander for the main hand is "hands" (no delta) when the player fights with a pair
+---   (`weapon.hands`, Hands) and the off hand holds a one-hand weapon;
 --- - a two-hander for the main hand is scored against both hands together,
 ---   the net of the whole swap (delta is both worn minus the two-hander);
 --- - everything else is Progress.slotVerdict against that hand.
@@ -399,6 +414,14 @@ function Progress.weaponVerdict(slot, hovered, wornMain, wornOff, weights, dpsPe
 		return {
 			slot = slot, state = "blocked",
 			plannedItemId = hovered ~= nil and hovered.itemId or nil, equippedItemId = wornMain.itemId,
+			unit = dpsPerPoint ~= nil and "dps" or "score",
+		}
+	end
+	if slot == "main_hand" and hovered ~= nil and hovered.equipLocation == TWO_HANDED
+		and handsHoldPair(wornOff, weapon) then
+		return {
+			slot = slot, state = "hands",
+			plannedItemId = hovered.itemId, equippedItemId = wornMain ~= nil and wornMain.itemId or wornOff.itemId,
 			unit = dpsPerPoint ~= nil and "dps" or "score",
 		}
 	end
@@ -560,9 +583,9 @@ function Progress.bagUpgrades(data, build, ranks, bagLinks, equipped, dpsPerPoin
 				if wearable then
 					delta, verdict = Progress.slotGain(slot, candidate, equipped, weights, dpsPerPoint, weapon)
 				end
-				-- A "match" is the item scored against its own copy; "blocked" a
-				-- hand the worn two-hander holds.
-				if delta ~= nil and verdict.state ~= "match" and verdict.state ~= "blocked" then
+				-- A "match" is the item scored against its own copy; Progress.HELD_OUT a
+				-- hand the item cannot take (the worn two-hander's, a pair's).
+				if delta ~= nil and verdict.state ~= "match" and not Progress.HELD_OUT[verdict.state] then
 					if bestDelta == nil or delta > bestDelta then
 						bestSlot, bestDelta, bestState = slot, delta, verdict.state
 					end

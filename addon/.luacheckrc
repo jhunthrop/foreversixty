@@ -19,7 +19,7 @@ exclude_files = { "ForeverSixty/Data.lua", "tests/fixtures/data_addon_sample.lua
 read_globals = {
 	-- Talents: the classic window, and the 1.60 client's trait system
 	"GetNumTalentTabs", "GetNumTalents", "GetTalentInfo", "GetTalentTabInfo",
-	"C_Traits", "C_ClassTalents",
+	"C_Traits", "C_ClassTalents", "C_SpecializationInfo", "GetNumSpecGroups",
 	-- Items
 	"GetInventoryItemLink", "GetContainerItemLink", "GetContainerNumSlots",
 	"GetItemStats", "GetItemInfo", "GetItemInfoInstant", "RequestLoadItemDataByID",
@@ -90,7 +90,7 @@ files["tests/"] = {
 	globals = {
 		"_G",
 		"GetNumTalentTabs", "GetNumTalents", "GetTalentInfo", "GetTalentTabInfo",
-		"C_Traits", "C_ClassTalents",
+		"C_Traits", "C_ClassTalents", "C_SpecializationInfo", "GetNumSpecGroups",
 		"GetInventoryItemLink", "GetContainerItemLink", "GetContainerNumSlots",
 		"GetItemStats", "GetItemInfo", "GetItemInfoInstant", "C_Container",
 		"RequestLoadItemDataByID",

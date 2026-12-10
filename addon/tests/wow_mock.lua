@@ -219,20 +219,51 @@ function mock.install(state)
 	end
 
 	if state.traits then
+		-- Dual spec (the client's spec groups, Blizzard_ClassTalentsFrame's Camelot tabs): with
+		-- `traits.groups` ({ [group] = { configID, ranks } }) and `traits.activeGroup` each group is
+		-- its own trait config and the active one is what GetActiveConfigID answers; without them
+		-- the one config `traits.configID` / `traits.ranks`, a character with one spec.
+		local function activeTraits()
+			local groups = state.traits.groups
+			return groups and groups[state.traits.activeGroup or 1] or state.traits
+		end
+		local function traitsFor(configID)
+			for _, group in pairs(state.traits.groups or { state.traits }) do
+				if configID ~= nil and group.configID == configID then
+					return group
+				end
+			end
+			return nil
+		end
 		_G.C_ClassTalents = {
 			GetActiveConfigID = function()
-				return state.traits.configID
+				return activeTraits().configID
 			end,
 		}
 		_G.C_Traits = {
 			GetNodeInfo = function(configID, node)
-				if configID ~= state.traits.configID then
+				local traits = traitsFor(configID)
+				if traits == nil then
 					return nil
 				end
-				local rank = state.traits.ranks[node]
+				local rank = traits.ranks[node]
 				return rank and { activeRank = rank, ranksPurchased = rank } or nil
 			end,
 		}
+		if state.traits.groups then
+			_G.C_SpecializationInfo = {
+				GetActiveSpecGroup = function()
+					return state.traits.activeGroup or 1
+				end,
+				GetCombatConfigIDForSpecGroup = function(group)
+					local entry = state.traits.groups[group]
+					return entry and entry.configID or nil
+				end,
+			}
+			_G.GetNumSpecGroups = function()
+				return #state.traits.groups
+			end
+		end
 	end
 
 	-- The classic window, only when the spec did not ask for the trait
@@ -706,7 +737,8 @@ end
 function mock.uninstall()
 	for _, name in ipairs({
 		"GetNumTalentTabs", "GetTalentTabInfo", "GetNumTalents", "GetTalentInfo",
-		"C_Traits", "C_ClassTalents", "GetInventoryItemLink", "GetContainerNumSlots",
+		"C_Traits", "C_ClassTalents", "C_SpecializationInfo", "GetNumSpecGroups",
+		"GetInventoryItemLink", "GetContainerNumSlots",
 		"GetContainerItemLink", "C_Container", "GetItemStats", "GetItemInfoInstant",
 		"GetItemInfo", "GetItemIcon", "UnitClass", "UnitRace", "UnitLevel", "UnitName",
 		"UnitFullName", "GetNormalizedRealmName", "GetRealmName", "GetCurrentRegion",

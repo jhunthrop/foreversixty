@@ -22,7 +22,8 @@ describe("the TOC", function()
 		"Sources.lua",
 		-- An on-equip spell's literal percent (Trueaim Gauntlets' 3% hit): Gear.statsOf reads it.
 		"EquipPercent.lua", "Gear.lua",
-		"Progress.lua", "Rotation.lua",
+		-- The hands the player fights with (Hands): reads Gear, Follow and Talents; the player's verdicts read it.
+		"Progress.lua", "Hands.lua", "Rotation.lua",
 		-- The raid jobs (guild assignments): read Codec, Theme and the inbox; /fs job prints them.
 		"RaidAssign.lua",
 		-- Comms reads Progress, Score, Gear and Theme, so it loads after Score.

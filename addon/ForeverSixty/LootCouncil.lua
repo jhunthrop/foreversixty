@@ -35,6 +35,7 @@ local Rules = ns.Rules or require("Rules")
 local Talents = ns.Talents or require("Talents")
 local Comms = ns.Comms or require("Comms")
 local Prefs = ns.Prefs or require("Prefs")
+local Hands = ns.Hands or require("Hands")
 
 local LootCouncil = {}
 
@@ -339,7 +340,7 @@ function LootCouncil.ownWho(data)
 		spec = Comms.ownSpec(data, Follow.build, Talents.playerClassSlug(), ranks)
 	end
 	local level = Compat.playerLevel()
-	local current = spec ~= nil and Gear.currentWeights(data, spec, ForeverSixtyInbox, Export.characterKey(), level)
+	local current = spec ~= nil and Hands.playerWeights(data, spec, ForeverSixtyInbox, Export.characterKey(), level)
 		or nil
 	local tooltip = ns.ItemTooltip
 	return {

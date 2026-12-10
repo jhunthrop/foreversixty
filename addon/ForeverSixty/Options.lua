@@ -15,7 +15,6 @@ local Data = ns.Data or require("Data")
 local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
-local Gear = ns.Gear or require("Gear")
 local Inspect = ns.Inspect or require("Inspect")
 local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 local PlayerTooltip = ns.PlayerTooltip or require("PlayerTooltip")
@@ -48,6 +47,7 @@ local SiteStatus = ns.SiteStatus or require("SiteStatus")
 local Support = ns.Support or require("Support")
 local Sources = ns.Sources or require("Sources")
 local Onboarding = ns.Onboarding or require("Onboarding")
+local Hands = ns.Hands or require("Hands")
 
 local Options = {}
 Options.data = Data
@@ -85,7 +85,7 @@ end
 --- level-up; a message for a spec the character is not playing never
 --- supplies this spec's weights or caps.
 function Options.refreshWeightsMessage(level)
-	ItemTooltip.current = Gear.currentWeights(Options.data, currentSpec(Options.data), ForeverSixtyInbox,
+	ItemTooltip.current = Hands.playerWeights(Options.data, currentSpec(Options.data), ForeverSixtyInbox,
 		Export.characterKey(), type(level) == "number" and level or Compat.playerLevel())
 	ItemTooltip.resetCache()
 	return ItemTooltip.current
@@ -276,6 +276,8 @@ function Options.handle(input)
 		end
 		-- The build in force first (L3.8): default, saved, or none and why.
 		local surfaces = { Follow.diagLine(Options.data) }
+		-- Dual spec: both talent window tabs and the spec each names; nothing with one spec.
+		surfaces[#surfaces + 1] = Follow.specGroupsLine(Options.data)
 		surfaces[#surfaces + 1] = Chip.diagLine()
 		surfaces[#surfaces + 1] = TalentMarks.diagLine()
 		-- A bag addon whose buttons the bag hook has not reached (L4.1 ruling 3).
@@ -443,6 +445,8 @@ end
 Options.EVENTS = {
 	"PLAYER_LOGIN", "PLAYER_LOGOUT", "PLAYER_ENTERING_WORLD",
 	"PLAYER_TALENT_UPDATE", "TRAIT_CONFIG_UPDATED", "PLAYER_LEVEL_UP",
+	-- Dual spec: the Primary and Secondary tabs are the client's two spec groups; a switch lands here.
+	"ACTIVE_TALENT_GROUP_CHANGED",
 	"PLAYER_REGEN_ENABLED", "ADDON_LOADED", "GET_ITEM_INFO_RECEIVED",
 	"CHAT_MSG_ADDON", "INSPECT_READY", "GROUP_ROSTER_UPDATE", "PLAYER_REGEN_DISABLED",
 	-- The chip and the Gear tab: bags for the bag upgrade; the zone; the ready check (L5.2: the
@@ -487,9 +491,25 @@ function Options.keepExport(event)
 		Export.refreshSoon(Options.data)
 	elseif event == "PLAYER_GUILD_UPDATE" then
 		Export.onGuildUpdate(Options.data)
-	elseif event == "PLAYER_LEVEL_UP" or event == "PLAYER_TALENT_UPDATE" or event == "TRAIT_CONFIG_UPDATED" then
+	elseif event == "PLAYER_LEVEL_UP" or event == "PLAYER_TALENT_UPDATE" or event == "TRAIT_CONFIG_UPDATED"
+		or event == "ACTIVE_TALENT_GROUP_CHANGED" then
 		Export.refresh(Options.data)
 	end
+end
+
+--- A dual spec switch (ACTIVE_TALENT_GROUP_CHANGED): the spec group now active follows its own
+--- build (its saved one, else the default its points or its picked spec name), so the BiS, the
+--- weights and every suggestion follow it; the export (keepExport, before this) already carries
+--- it. The new group's talents may answer only at the next TRAIT_CONFIG_UPDATED: the default is
+--- read again then, as at login.
+function Options.onSpecSwitch()
+	Follow.build = nil
+	Follow.restore(Options.data)
+	Follow.ensureDefault(Options.data, Chip.chosenPath())
+	Options.defaultPending = true
+	Options.refreshWeightsMessage()
+	ItemTooltip.resetCache()
+	Options.sayHello()
 end
 
 function Options.onEvent(_, event, ...)
@@ -502,6 +522,9 @@ function Options.onEvent(_, event, ...)
 		Hub.afterEnteringWorld(...)
 		-- Guild support: this character's one thank-you line in guild chat per new support.
 		Support.afterEnteringWorld()
+	end
+	if event == "ACTIVE_TALENT_GROUP_CHANGED" then
+		Options.onSpecSwitch()
 	end
 	if Options.REWARD_EVENTS[event] then
 		RewardMarks.onEvent(event, ...)

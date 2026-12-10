@@ -173,6 +173,9 @@ local L = {
 	slotRaid = "Raid",
 	slotLeveling = "Leveling",
 	slotPvp = "PvP",
+	-- The talent window's dual spec tabs, where the client has no DUAL_SPEC_PRIMARY/SECONDARY.
+	specGroupPrimary = "Primary",
+	specGroupSecondary = "Secondary",
 
 	-- The diff summary under the title: how this compares to what is
 	-- already loaded in the active slot.
@@ -411,6 +414,7 @@ local L = {
 	tooltipNotUntil = "%s at level %d",
 	tooltipNotFor = "Not for %s",
 	tooltipTwoHander = "Not with your two-hander",
+	tooltipDualWield = "Not for dual wield",
 	tooltipNotForBuild = "Not for your build",
 	tooltipNoPick = "No pick for this slot yet",
 	-- The reason under Shift: "Rogues cannot use two-handed swords",
@@ -615,6 +619,11 @@ local L = {
 	diagBuildRefused = "the default build for %s does not load",
 	diagBuildUndecided = "spec undecided: %s Nothing loads until the player picks one.",
 	diagBuildSavedRefused = "the saved build does not load",
+	-- /fs diag with dual spec (Follow.specGroupsLine): each talent window tab and the spec its points name.
+	diagSpecGroups = "Dual spec: %s",
+	diagSpecGroup = "%s %s",
+	diagSpecGroupActive = "%s %s (active)",
+	diagSpecGroupUndecided = "undecided",
 	-- A talent the data has no name for, never its cell ("3:2").
 	chipNextTalent = "the next talent",
 	-- The card's heading is the spec question (L.pathAsk); its foot the points split (L.pathSplit).

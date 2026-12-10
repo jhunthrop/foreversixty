@@ -24,6 +24,7 @@ local Sources = ns.Sources or require("Sources")
 local Score = ns.Score or require("Score")
 local Prefs = ns.Prefs or require("Prefs")
 local RaidPrep = ns.RaidPrep or require("RaidPrep")
+local Hands = ns.Hands or require("Hands")
 
 local Comms = {}
 
@@ -598,7 +599,7 @@ function Comms.ownPlan(data, spec, equipped, level, faction)
 		return nil
 	end
 	level = level or Compat.playerLevel()
-	local current = Gear.currentWeights(data, spec, ForeverSixtyInbox, Export.characterKey(), level)
+	local current = Hands.playerWeights(data, spec, ForeverSixtyInbox, Export.characterKey(), level)
 	if type(current) ~= "table" or type(current.weights) ~= "table" then
 		return nil
 	end

@@ -34,6 +34,7 @@ Sources.lua
 EquipPercent.lua
 Gear.lua
 Progress.lua
+Hands.lua
 Rotation.lua
 RaidAssign.lua
 Score.lua

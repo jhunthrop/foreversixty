@@ -65,6 +65,21 @@ Rules.WEAPONS = {
 	WARLOCK = { sword1 = true, dagger = true, staff = true, dualWield = false },
 }
 
+--- The talents that say which hands a dual-wield class fights with, by Data.lua talent name
+--- (Forever 1.60.1.71346's trees): `dual` the ranks that only pay off with two one-handers
+--- (Fury's Dual Wield Specialization, +25% off-hand damage, and Furious Precision, +10% off-hand
+--- hit), `two` the ranks that only pay off with a two-hander (Arms' Two-Handed Weapon
+--- Specialization). A class with no row has no hand talents; Hands reads its BiS instead.
+--- The two answers Hands gives (and Progress.weaponVerdict reads off the weapon term).
+Rules.HANDS = { DUAL = "dual", TWO = "two" }
+
+Rules.HAND_TALENTS = {
+	WARRIOR = {
+		dual = { "Dual Wield Specialization", "Furious Precision" },
+		two = { "Two-Handed Weapon Specialization" },
+	},
+}
+
 --- Ranged weapons per class, kept apart from WEAPONS because they take the
 --- ranged slot, never a hand.
 Rules.RANGED = {

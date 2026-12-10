@@ -354,6 +354,29 @@ function Export.adoptKey(db, key)
 	return db
 end
 
+--- The client's own names for the talent window's dual spec tabs, by spec group.
+local GROUP_NAME_GLOBALS = { "DUAL_SPEC_PRIMARY", "DUAL_SPEC_SECONDARY" }
+local GROUP_NAME_KEYS = { "specGroupPrimary", "specGroupSecondary" }
+
+--- Both spec groups' talents as FS1 named loadouts ({ name, treeRanks }), in group order, named
+--- as the talent window's tabs are ("Primary", "Secondary"); empty with one spec. A group with no
+--- trait config yet (a second spec never set up) is left out, so the list is never two copies of
+--- the active spec.
+function Export.specLoadouts(data, classSlug)
+	local groups = Talents.specGroups()
+	local loadouts = {}
+	if groups.count < 2 then
+		return loadouts
+	end
+	for group = 1, groups.count do
+		if Talents.configFor(group) ~= nil then
+			local name = _G[GROUP_NAME_GLOBALS[group] or ""] or L[GROUP_NAME_KEYS[group] or ""] or tostring(group)
+			loadouts[#loadouts + 1] = { name = name, treeRanks = Talents.treeRanks(data, classSlug, group) }
+		end
+	end
+	return #loadouts > 1 and loadouts or {}
+end
+
 --- The export string, or nil and the reason. `fallbackGuild` ({ name, rankIndex }) stands in
 --- when the client answers no guild (X.2: it does not at logout).
 function Export.string(data, fallbackGuild)
@@ -384,6 +407,8 @@ function Export.string(data, fallbackGuild)
 		-- default (state.level or 60) keeps every existing test double answering too.
 		level = UnitLevel("player"),
 		treeRanks = treeRanks,
+		-- Dual spec: the head is the active spec group; both groups ride along as loadouts.
+		loadouts = Export.specLoadouts(data, classSlug),
 		gearSlots = Export.equippedSlots(),
 		bags = Export.itemsInBags(Export.CARRIED_BAGS),
 		bank = Export.itemsInBags(Export.BANK_BAGS),

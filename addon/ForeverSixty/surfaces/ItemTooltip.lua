@@ -29,6 +29,7 @@ local Prefs = ns.Prefs or require("Prefs")
 local Rules = ns.Rules or require("Rules")
 local Follow = ns.Follow or require("Follow")
 local Progress = ns.Progress or require("Progress")
+local Hands = ns.Hands or require("Hands")
 
 local ItemTooltip = {}
 
@@ -106,13 +107,16 @@ end
 --- An upgrade (or any gain into an empty slot) is the green arrow and its figure, in green; a
 --- loss from the floor is its figure, "−1.3 DPS", and anything between "Sidegrade" (its size kept
 --- as `sideFigure` for Shift), both grey. `match` says nothing (the client's compare tooltip
---- says Equipped); `blocked` reads "Not with your two-hander".
+--- says Equipped); `blocked` reads "Not with your two-hander", `hands` "Not for dual wield".
 function ItemTooltip.verdictLine(verdict, unit, wornName, opts)
 	if verdict == nil or verdict.state == "match" then
 		return nil
 	end
 	if verdict.state == "blocked" then
 		return { text = L.tooltipTwoHander, color = "muted" }
+	end
+	if verdict.state == "hands" then
+		return { text = L.tooltipDualWield, color = "muted" }
 	end
 	if verdict.delta == nil or verdict.state == "noplan" then
 		return nil
@@ -1024,13 +1028,14 @@ local reachablePick = Progress.reachablePick
 --- reward labels and the roll line all read, so they can never disagree. `ctx` is
 --- ItemTooltip.section's; `pending` (optional) gathers the worn item whose name the client has
 --- not sent. Answers { gear, slots, wornSlot, wearable, usable, refusal, reason, blocked,
---- heldByTwoHander, slot, verdict, primary, unit, pairLine }:
+--- heldOut, slot, verdict, primary, unit, pairLine }:
 ---
 --- - `gear`: the item goes in a slot the plan covers (none: nothing else is set);
 --- - `wearable`: the slots Rules.canEquip allows now (none: `refusal`, "Not for you until
 ---   level 40", is the primary line, grey, its `reason` "Mail armor at 40" for Shift);
---- - `heldByTwoHander`: every allowed slot is a hand the worn two-hander holds ("Not with your
----   two-hander");
+--- - `heldOut`: every allowed slot is a hand the item cannot take (Progress.HELD_OUT): one the
+---   worn two-hander holds ("Not with your two-hander"), or a two-hander for a player who fights
+---   with a pair ("Not for dual wield");
 --- - `slot` the slot it is judged in, `verdict` Progress.itemVerdict's answer there (on an item
 ---   not worn, with weights), and `primary` the verdict line (ItemTooltip.verdictLine: the 1.0
 ---   floor, the empty-slot fill, "over <worn>" where two slots take it, the required level);
@@ -1076,19 +1081,19 @@ function ItemTooltip.judge(ctx, pending)
 	local usable, blocked = {}, nil
 	for _, slot in ipairs(wearable) do
 		local verdict = Progress.itemVerdict(slot, hovered, equipped, weights, perPoint, weapon)
-		if verdict ~= nil and verdict.state == "blocked" then
+		if verdict ~= nil and Progress.HELD_OUT[verdict.state] then
 			blocked = verdict
 		else
 			usable[#usable + 1] = slot
 		end
 	end
-	local heldByTwoHander = #wearable > 0 and #usable == 0
+	local heldOut = #wearable > 0 and #usable == 0
 	local slot = wornSlot or chooseSlot(#usable > 0 and usable or slots, equipped, weights, weapon)
 
 	local primary, verdict
 	if #wearable == 0 then
 		primary = refusal ~= nil and { kind = "refusal", text = refusal, color = "muted", reason = reason } or nil
-	elseif heldByTwoHander then
+	elseif heldOut then
 		primary = ItemTooltip.verdictLine(blocked, unit, nil)
 	elseif wornSlot == nil and weights ~= nil then
 		verdict = Progress.itemVerdict(slot, hovered, equipped, weights, perPoint, weapon)
@@ -1147,7 +1152,7 @@ function ItemTooltip.judge(ctx, pending)
 	end
 	return {
 		gear = true, slots = slots, wornSlot = wornSlot, wearable = wearable, usable = usable,
-		refusal = refusal, reason = reason, blocked = blocked, heldByTwoHander = heldByTwoHander, slot = slot,
+		refusal = refusal, reason = reason, blocked = blocked, heldOut = heldOut, slot = slot,
 		verdict = verdict, primary = primary, unit = unit, pairLine = pairLine,
 	}
 end
@@ -1218,7 +1223,7 @@ function ItemTooltip.section(ctx)
 
 	local judged = ItemTooltip.judge(ctx, pending)
 	local wornSlot, usable, slot = judged.wornSlot, judged.usable, judged.slot
-	local heldByTwoHander = judged.heldByTwoHander
+	local heldOut = judged.heldOut
 	--- The ranged type's word ("(gun)", "(thrown)") for an item named in the ranged slot whose
 	--- type differs from the worn ranged weapon's (ItemTooltip.typeTag), else nil.
 	local function typeTagOf(itemId)
@@ -1231,8 +1236,8 @@ function ItemTooltip.section(ctx)
 	local head = { specWord = specWord, tag = current ~= nil and current.tag or nil,
 		equipped = wornSlot ~= nil, slot = wornSlot }
 	local verdict = judged.pairLine or judged.primary
-	-- A hand the worn two-hander holds says only that (case 6).
-	if heldByTwoHander then
+	-- A hand the item cannot take says only that (case 6, and a two-hander for a pair).
+	if heldOut then
 		return { as("verdict", verdict) }, nil, pending, head
 	end
 
@@ -1745,7 +1750,7 @@ function ItemTooltip.baseContext(data)
 	local spec, classSlug = currentSpec(data)
 	local current = ItemTooltip.current
 	if current == nil and spec ~= nil then
-		current = Gear.currentWeights(data, spec, ForeverSixtyInbox, Export.characterKey(), Compat.playerLevel())
+		current = Hands.playerWeights(data, spec, ForeverSixtyInbox, Export.characterKey(), Compat.playerLevel())
 	end
 	return {
 		data = data, spec = spec, current = current,

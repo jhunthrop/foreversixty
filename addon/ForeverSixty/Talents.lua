@@ -43,6 +43,42 @@ local function hasTraitApi()
 		and type(C_ClassTalents.GetActiveConfigID) == "function"
 end
 
+--- Dual spec. Forever's talent window has a Primary and a Secondary tab: the client's two spec
+--- groups (Blizzard_PlayerSpells/Camelot/ClassTalents), each its own trait config
+--- (C_SpecializationInfo.GetCombatConfigIDForSpecGroup), the second unlocked at the class trainer
+--- (GetNumSpecGroups() > 1). C_SpecializationInfo.SetActiveSpecGroup switches; the client says so
+--- with ACTIVE_TALENT_GROUP_CHANGED(current, previous). A client without spec groups is one group.
+local function specInfo()
+	return type(C_SpecializationInfo) == "table" and C_SpecializationInfo or nil
+end
+
+--- { count, active }: how many spec groups the character has and which one is active.
+function Talents.specGroups()
+	local info = specInfo()
+	local active = info ~= nil and type(info.GetActiveSpecGroup) == "function" and info.GetActiveSpecGroup() or 1
+	local count = type(GetNumSpecGroups) == "function" and GetNumSpecGroups() or 1
+	return { count = math.max(tonumber(count) or 1, 1), active = tonumber(active) or 1 }
+end
+
+--- The trait config a spec group's talents live in (nil: the active group's). The group's own
+--- config where the client says it, else the active config for the active group; nil for a
+--- group with no config yet (a second spec never set up, a character below the talent level).
+function Talents.configFor(group)
+	local active = Talents.specGroups().active
+	group = group or active
+	local info = specInfo()
+	if info ~= nil and type(info.GetCombatConfigIDForSpecGroup) == "function" then
+		local configID = info.GetCombatConfigIDForSpecGroup(group)
+		if configID ~= nil then
+			return configID
+		end
+	end
+	if group == active and type(C_ClassTalents) == "table" and type(C_ClassTalents.GetActiveConfigID) == "function" then
+		return C_ClassTalents.GetActiveConfigID()
+	end
+	return nil
+end
+
 --- A node's committed rank and its rank with any staged (clicked, not yet
 --- applied) changes, from C_Traits.GetNodeInfo's answer. Pure. The
 --- committed rank is activeRank (ranksPurchased on a client without it);
@@ -90,7 +126,7 @@ end
 --- node -> entry -> definition -> spell -> texture. Raises on any client
 --- function that is missing; iconFor turns that into nil.
 local function traitIcon(node)
-	local configID = C_ClassTalents.GetActiveConfigID()
+	local configID = Talents.configFor()
 	local info = C_Traits.GetNodeInfo(configID, node)
 	local entryID = info.activeEntry and info.activeEntry.entryID or info.entryIDs[1]
 	local entry = C_Traits.GetEntryInfo(configID, entryID)
@@ -122,12 +158,12 @@ function Talents.iconFor(talent)
 	return nil
 end
 
-local function traitRanks(data, staged)
+local function traitRanks(data, staged, group)
 	local class = data and data.classes and data.classes[Talents.playerClassSlug()]
 	if class == nil then
 		return {}, false
 	end
-	local configID = C_ClassTalents.GetActiveConfigID()
+	local configID = Talents.configFor(group)
 	local byTab = {}
 	local differs = false
 	for tabIndex, tab in ipairs(class.tabs) do
@@ -171,11 +207,15 @@ end
 
 --- Every rank the client reports, keyed by tab then "<tier>:<column>".
 --- `data` is Data.lua (or a spec's stand-in); the trait path needs its
---- node ids, the classic path ignores it. A client with neither talent
---- API reports no ranks rather than raising.
-function Talents.readRanks(data)
+--- node ids, the classic path ignores it. `group` is a spec group (nil: the
+--- active one); a group with no config reads no ranks. A client with neither
+--- talent API reports no ranks rather than raising.
+function Talents.readRanks(data, group)
 	if hasTraitApi() then
-		return (traitRanks(data, false))
+		return (traitRanks(data, false, group))
+	end
+	if group ~= nil and group ~= Talents.specGroups().active then
+		return {}
 	end
 	if type(GetNumTalentTabs) == "function" then
 		return classicRanks()
@@ -197,12 +237,12 @@ end
 --- A talent the client reported no cell for is 0, never nil: a nil in the
 --- middle of the array would truncate the encoded tree and shift every rank
 --- after it.
-function Talents.treeRanks(data, classSlug)
+function Talents.treeRanks(data, classSlug, group)
 	local class = data and data.classes and data.classes[classSlug]
 	if class == nil then
 		return nil
 	end
-	local fromClient = Talents.readRanks(data)
+	local fromClient = Talents.readRanks(data, group)
 	local trees = {}
 	for tabIndex, tab in ipairs(class.tabs) do
 		local ranks = fromClient[tabIndex] or {}

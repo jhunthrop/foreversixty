@@ -72,16 +72,39 @@ local function savedSlots(entry)
 	end
 end
 
---- The current character's slotted entry, read from (and, on first touch,
+--- The current character's record, slotted, read from (and, on first touch,
 --- written back into) ForeverSixtyDB.follows -- so a caller that only
 --- reads (Follow.slotsFor) never needs to know about the pre-slot shape.
-local function currentEntry()
+local function characterRecord()
 	ForeverSixtyDB = ForeverSixtyDB or {}
 	ForeverSixtyDB.follows = ForeverSixtyDB.follows or {}
 	local key = Export.characterKey()
 	local entry = slotted(ForeverSixtyDB.follows[key])
 	ForeverSixtyDB.follows[key] = entry
 	return entry
+end
+
+--- The spec group the client has active (Talents.specGroups): each group follows its own builds.
+local function activeGroup()
+	return Talents.specGroups().active
+end
+
+--- A spec group's slotted entry inside a character's record: the first group is the record itself
+--- (the shape every save before dual spec has), another lives in record.groups[group], made on
+--- first touch.
+local function groupEntry(record, group)
+	if group == nil or group <= 1 then
+		return record
+	end
+	record.groups = type(record.groups) == "table" and record.groups or {}
+	local entry = slotted(record.groups[group])
+	record.groups[group] = entry
+	return entry
+end
+
+--- The active spec group's slotted entry for the current character.
+local function currentEntry()
+	return groupEntry(characterRecord(), activeGroup())
 end
 
 --- Load a build from a code into `slot` (the entry's active slot when
@@ -164,6 +187,7 @@ function Follow.restore(data)
 	local entry = slotted(saved)
 	ForeverSixtyDB.follows = ForeverSixtyDB.follows or {}
 	ForeverSixtyDB.follows[key] = entry
+	entry = groupEntry(entry, activeGroup())
 	local active = entry.slots[entry.active]
 	if hasCode(active) then
 		local build = Follow.load(active.code, data, active.name, entry.active)
@@ -206,7 +230,12 @@ end
 local function hasSavedBuild()
 	local follows = type(ForeverSixtyDB) == "table" and ForeverSixtyDB.follows or nil
 	local saved = type(follows) == "table" and follows[Export.characterKey()] or nil
-	return savedSlots(slotted(saved))() ~= nil
+	local record = slotted(saved)
+	local group = activeGroup()
+	if group > 1 then
+		record = slotted(type(record.groups) == "table" and record.groups[group] or nil)
+	end
+	return savedSlots(record)() ~= nil
 end
 
 --- An FSB1 code for a default build's order (contract 1's {tab, tier, column} triples), or
@@ -282,6 +311,35 @@ function Follow.currentSpec(data, classSlug, ranks)
 	end
 	local ok, talentSpec = pcall(gearModule().specOf, data, classSlug, ranks or Talents.readRanks(data))
 	return ok and talentSpec or nil
+end
+
+--- Each spec group's spec (Gear.specOf over that group's own ranks), in group order:
+--- { group, active, spec }, spec nil for a group whose points name no tree or that has no
+--- talents yet. /fs diag prints it.
+function Follow.groupSpecs(data, classSlug)
+	local groups = Talents.specGroups()
+	local out = {}
+	for group = 1, groups.count do
+		local ok, spec = pcall(gearModule().specOf, data, classSlug, Talents.readRanks(data, group))
+		out[group] = { group = group, active = group == groups.active, spec = ok and spec or nil }
+	end
+	return out
+end
+
+--- /fs diag's dual spec line: each talent window tab, the spec its points name and which is
+--- active ("Dual spec: Primary Fury (active), Secondary Protection"); nil with one spec.
+function Follow.specGroupsLine(data, classSlug)
+	if Talents.specGroups().count < 2 then
+		return nil
+	end
+	local specs = Follow.groupSpecs(data, classSlug or Talents.playerClassSlug())
+	local parts = {}
+	for index, entry in ipairs(specs) do
+		local tab = index == 1 and L.specGroupPrimary or L.specGroupSecondary
+		local name = entry.spec ~= nil and Follow.specName(entry.spec) or L.diagSpecGroupUndecided
+		parts[index] = string.format(entry.active and L.diagSpecGroupActive or L.diagSpecGroup, tab, name)
+	end
+	return string.format(L.diagSpecGroups, table.concat(parts, ", "))
 end
 
 --- The spec question, when the character's points do not name a tree (Talents.decideTree):
@@ -622,14 +680,20 @@ end
 --- slots) already expects from Follow.forget().
 function Follow.forget(slot)
 	local key = Export.characterKey()
-	local entry = currentEntry()
+	local record, group = characterRecord(), activeGroup()
+	local entry = groupEntry(record, group)
 	slot = slot or entry.active
 	entry.slots[slot] = nil
 	if slot == entry.active then
 		Follow.build = nil
 	end
 	if next(entry.slots) == nil then
-		ForeverSixtyDB.follows[key] = nil
+		if group > 1 then
+			-- The other spec group's builds stay; only this group's empty entry goes.
+			record.groups[group] = nil
+		elseif type(record.groups) ~= "table" or next(record.groups) == nil then
+			ForeverSixtyDB.follows[key] = nil
+		end
 	end
 	return nil
 end
@@ -641,7 +705,7 @@ function Follow.dismissInbox(id)
 	if id == nil then
 		return nil
 	end
-	local entry = currentEntry()
+	local entry = characterRecord()
 	entry.dismissed = entry.dismissed or {}
 	entry.dismissed[id] = true
 	return entry.dismissed
@@ -650,7 +714,7 @@ end
 --- The inbox ids and codes the current character has used or dismissed (Follow.dismissInbox),
 --- as a set. The build dialog's "from the site" rows leave these out.
 function Follow.dismissedSet()
-	return currentEntry().dismissed or {}
+	return characterRecord().dismissed or {}
 end
 
 --- Whether `a` and `b` name the same character, the addon's own key (region/realm/Display Name)

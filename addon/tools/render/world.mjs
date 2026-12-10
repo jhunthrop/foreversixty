@@ -25,6 +25,7 @@ for (const file of readdirSync(join(dir, 'items'))) {
       level: item.item_level,
       minLevel: item.required_level,
       armor: item.armor,
+      dps: item.dps,
       stats: item.stats,
       armorType: item.armor_type,
       bind: item.bonding,

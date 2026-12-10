@@ -24,10 +24,10 @@ local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
 local Style = ns.Style or require("Style")
-local Gear = ns.Gear or require("Gear")
 local Progress = ns.Progress or require("Progress")
 local TalentClick = ns.TalentClick or require("TalentClick")
 local TalentGlow = ns.TalentGlow or require("TalentGlow")
+local Hands = ns.Hands or require("Hands")
 
 local Chip = {}
 
@@ -249,12 +249,35 @@ local function characterPrefs(create)
 	return Prefs.chipCharacter(Export.characterKey(), Follow.sameCharacter, create)
 end
 
+--- Where the spec answer is kept for the active spec group (Talents.specGroups): the character's
+--- own prefs for the first group (the shape before dual spec), `groupPaths[group]` inside them for
+--- another, so each spec of a dual spec remembers its own answer. nil when `create` is false and
+--- nothing is kept yet.
+local function pathPrefs(create)
+	local mine = characterPrefs(create)
+	local group = Talents.specGroups().active
+	if mine == nil or group <= 1 then
+		return mine
+	end
+	if type(mine.groupPaths) ~= "table" then
+		if not create then
+			return nil
+		end
+		mine.groupPaths = {}
+	end
+	if mine.groupPaths[group] == nil and create then
+		mine.groupPaths[group] = {}
+	end
+	return mine.groupPaths[group]
+end
+
 --- What Follow.ensureDefault takes at login for a character that picked a spec: { spec = slug, kind },
 --- or nil to let the points decide (kind nil: the level decides). The pref is account-wide, so it
---- counts only for the character that chose it, and only for its class.
+--- counts only for the character that chose it, and only for its class; with dual spec, only for
+--- the spec group it was chosen in.
 function Chip.chosenPath()
 	local classSlug = Talents.playerClassSlug()
-	local mine = characterPrefs(false)
+	local mine = pathPrefs(false)
 	local slug = mine ~= nil and mine.pathChosen or nil
 	if type(slug) ~= "string" or slug == "" then
 		return nil
@@ -274,7 +297,7 @@ function Chip.choosePath(slug, kind)
 	local data = Chip.data or ns.Data
 	local build = Follow.chooseDefault(data, slug, nil, kind)
 	Follow.rememberStyle(data, build)
-	local mine = characterPrefs(true)
+	local mine = pathPrefs(true)
 	if mine ~= nil then
 		-- The kind only when the player picked one (the Builds tab's rows); else the level decides.
 		mine.pathChosen, mine.pathKind = slug, kind
@@ -289,9 +312,10 @@ end
 
 --- The bag upgrades scored as the tooltip scores them (Gear.currentWeights at `level`): the sim's
 --- weights and its DPS per point while a weights message for `spec` is in use, else the shipped
---- weights and the band's DPS per point (`perPoint`, Gear.dpsFigure's). Pure over its arguments.
+--- weights and the band's DPS per point (`perPoint`, Gear.dpsFigure's), with the player's own
+--- hands (Hands.playerWeights: a two-hander is no upgrade for a player who fights with a pair).
 function Chip.scoredUpgrades(data, spec, perPoint, inbox, key, build, ranks, bagLinks, equipped, level)
-	local current = Gear.currentWeights(data, spec, inbox, key, level)
+	local current = Hands.playerWeights(data, spec, inbox, key, level)
 	local dps = type(perPoint) == "table" and tonumber(perPoint.dps) or nil
 	if type(current) == "table" and (current.tag == "sim" or current.dpsPerPoint ~= nil) then
 		dps = current.dpsPerPoint

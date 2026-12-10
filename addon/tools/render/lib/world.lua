@@ -22,6 +22,19 @@ World.EQUIP_LOC = {
 	ranged = "INVTYPE_RANGED", held_in_off_hand = "INVTYPE_HOLDABLE", shield = "INVTYPE_SHIELD",
 }
 
+--- The equip location of a hand item by its inventory type: the data's `slot` names every weapon
+--- "main_hand", where the client tells a one-hander, a main-hand-only weapon, a two-hander, an
+--- off-hand weapon, a shield and a held item apart.
+World.INVENTORY_TYPE_LOC = {
+	[13] = "INVTYPE_WEAPON", [14] = "INVTYPE_SHIELD", [17] = "INVTYPE_2HWEAPON", [21] = "INVTYPE_WEAPONMAINHAND",
+	[22] = "INVTYPE_WEAPONOFFHAND", [23] = "INVTYPE_HOLDABLE",
+}
+
+--- A record's equip location (GetItemInfo's ninth value).
+function World.equipLoc(record)
+	return World.INVENTORY_TYPE_LOC[record.inventoryType] or World.EQUIP_LOC[record.slot] or ""
+end
+
 --- The class colours the client's RAID_CLASS_COLORS holds.
 World.CLASS_COLORS = {
 	WARRIOR = { 0.78, 0.61, 0.43 }, PALADIN = { 0.96, 0.55, 0.73 }, HUNTER = { 0.67, 0.83, 0.45 },
@@ -73,7 +86,7 @@ function World.itemInfo(item)
 	end
 	local bind = record.bind == "pickup" and 1 or record.bind == "equip" and 2 or 0
 	return record.name, World.link(id), record.quality, record.level, record.minLevel or 0, "Armor",
-		record.armorType or "Miscellaneous", 1, World.EQUIP_LOC[record.slot] or "", iconPath(record.icon), 0,
+		record.armorType or "Miscellaneous", 1, World.equipLoc(record), iconPath(record.icon), 0,
 		record.classId, record.subclassId, bind
 end
 
@@ -98,6 +111,9 @@ function World.itemStats(link, keys)
 	if (record.armor or 0) > 0 then
 		stats.RESISTANCE0_NAME = record.armor
 	end
+	if (record.dps or 0) > 0 then
+		stats.ITEM_MOD_DAMAGE_PER_SECOND_SHORT = record.dps
+	end
 	return stats
 end
 
@@ -112,7 +128,7 @@ function World.globals(clock, statKeys)
 				if record == nil then
 					return nil
 				end
-				return id, "Armor", record.armorType, World.EQUIP_LOC[record.slot] or "", iconPath(record.icon),
+				return id, "Armor", record.armorType, World.equipLoc(record), iconPath(record.icon),
 					record.classId, record.subclassId
 			end,
 			GetItemIconByID = function(item)
