@@ -226,7 +226,7 @@ end
 --- cvar "test"; the beta realms are one world, hosted in the US, and the
 --- site refuses a record with no region at all. Keys saved before this
 --- carried "" there; Export.migrateRegions moves them, and an empty region
---- still matches any region in Follow.sameCharacter.
+--- still matches any region in Codec.sameCharacter.
 function Export.regionSegment(regionName, regionIndex)
 	if type(regionName) == "string" and regionName ~= "" then
 		return regionName:lower()
@@ -329,7 +329,7 @@ function Export.characterKey()
 	return characterKeyOf(characterParts())
 end
 
---- Move a character's records saved under a key Follow.sameCharacter
+--- Move a character's records saved under a key Codec.sameCharacter
 --- matches but that is not `key` itself (the old empty-region key) to `key`,
 --- in ForeverSixtyDB.characters and .follows, at login before anything
 --- reads them. A record already under `key` is kept; another character's
@@ -338,12 +338,11 @@ function Export.adoptKey(db, key)
 	if type(db) ~= "table" or key == nil then
 		return db
 	end
-	local Follow = ns.Follow or require("Follow")
 	for _, field in ipairs({ "characters", "follows" }) do
 		local records = db[field]
 		if type(records) == "table" and records[key] == nil then
 			for oldKey, record in pairs(records) do
-				if oldKey ~= key and Follow.sameCharacter(oldKey, key) then
+				if oldKey ~= key and Codec.sameCharacter(oldKey, key) then
 					records[key] = record
 					records[oldKey] = nil
 					break

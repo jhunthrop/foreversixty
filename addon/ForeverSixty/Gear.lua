@@ -14,7 +14,7 @@ local Export = ns.Export or require("Export")
 local Talents = ns.Talents or require("Talents")
 local Compat = ns.Compat or require("Compat")
 local Rules = ns.Rules or require("Rules")
-local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Sources = ns.Sources or require("Sources")
 local EquipPercent = ns.EquipPercent or require("EquipPercent")
 
@@ -706,7 +706,7 @@ function Gear.currentWeights(data, spec, inbox, characterKey, level)
 	local perPoint, band = Gear.dpsFigure(data, spec, level)
 	local weaponDps = perPoint ~= nil and tonumber(perPoint.weaponDps) or nil
 	local message
-	for _, candidate in ipairs(Follow.messages(inbox, characterKey, "weights")) do
+	for _, candidate in ipairs(Context.messages(inbox, characterKey, "weights")) do
 		if candidate.spec == spec then
 			message = candidate
 			break

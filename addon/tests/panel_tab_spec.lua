@@ -139,7 +139,7 @@ describe("PanelTab", function()
 					{ name = "A", tier = 1, column = 1, rank = 2, maxRank = 5 },
 					{ name = "B", tier = 1, column = 2, rank = 1, maxRank = 1 },
 				} },
-				{ name = "Fury", talents = { { name = "C", tier = 1, column = 1, rank = 1, maxRank = 5 } } },
+				{ name = "Fury", talents = { { name = "C", tier = 1, column = 1, rank = 0, maxRank = 5 } } },
 				{ name = "Protection", talents = {} },
 			},
 			globals = {

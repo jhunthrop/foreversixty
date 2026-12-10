@@ -20,6 +20,7 @@ local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Gear = ns.Gear or require("Gear")
 local LastRaid = ns.LastRaid or require("LastRaid")
 local Rotation = ns.Rotation or require("Rotation")
@@ -109,7 +110,7 @@ function RotationTab.model(input)
 	local stops = RotationTab.stops(input.data, input.spec, input.level)
 	local shown = input.shown or input.level or stops[1]
 	return {
-		spec = input.spec, specName = Follow.specName(input.spec), followed = input.followed,
+		spec = input.spec, specName = Context.specName(input.spec), followed = input.followed,
 		buildName = input.buildName, companion = input.companion, stops = stops, shown = shown,
 		previous = RotationTab.step(stops, shown, -1), next = RotationTab.step(stops, shown, 1),
 		lines = RotationTab.priority(input.data, input.spec, shown, input.level, input.measure, input.width),

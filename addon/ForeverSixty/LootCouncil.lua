@@ -28,6 +28,7 @@ local Theme = ns.Theme or require("Theme")
 local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Gear = ns.Gear or require("Gear")
 local Progress = ns.Progress or require("Progress")
 local Sources = ns.Sources or require("Sources")
@@ -353,7 +354,7 @@ end
 --- character first): { value, unit, planned, site = true } or nil. The worn item is named from what
 --- the player wears in the item's slot.
 function LootCouncil.siteValue(itemId)
-	for _, message in ipairs(Follow.messages(ForeverSixtyInbox, Export.characterKey(), "loot_values")) do
+	for _, message in ipairs(Context.messages(ForeverSixtyInbox, Export.characterKey(), "loot_values")) do
 		local items = type(message.items) == "table" and message.items or {}
 		local entry = items[itemId] or items[tostring(itemId)]
 		if type(entry) == "table" and type(entry.value) == "number" then

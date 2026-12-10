@@ -15,6 +15,7 @@ local Data = ns.Data or require("Data")
 local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Inspect = ns.Inspect or require("Inspect")
 local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 local PlayerTooltip = ns.PlayerTooltip or require("PlayerTooltip")
@@ -61,7 +62,7 @@ local function currentSpec(data)
 	if classSlug == nil or data == nil or data.classes == nil then
 		return nil
 	end
-	return Follow.currentSpec(data, classSlug)
+	return Context.currentSpec(data, classSlug)
 end
 
 --- Whether the client answered at least one talent rank (Talents.readRanks): before the
@@ -277,7 +278,7 @@ function Options.handle(input)
 		-- The build in force first (L3.8): default, saved, or none and why.
 		local surfaces = { Follow.diagLine(Options.data) }
 		-- Dual spec: both talent window tabs and the spec each names; nothing with one spec.
-		surfaces[#surfaces + 1] = Follow.specGroupsLine(Options.data)
+		surfaces[#surfaces + 1] = Context.specGroupsLine(Options.data)
 		surfaces[#surfaces + 1] = Chip.diagLine()
 		surfaces[#surfaces + 1] = TalentMarks.diagLine()
 		-- A bag addon whose buttons the bag hook has not reached (L4.1 ruling 3).

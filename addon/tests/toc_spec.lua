@@ -17,7 +17,9 @@ describe("the TOC", function()
 		-- The raid-prep reads (D14): Export writes them into the code.
 		"RaidPrep.lua",
 		-- What dropped in a raid (guild slice 7): Export writes it into the code as drops=.
-		"RaidDrops.lua", "Export.lua", "Follow.lua",
+		"RaidDrops.lua", "Export.lua",
+		-- Who the player is (raid first, ruling 1): spec, style, BiS key and messages; reads Codec, Talents, Style.
+		"Context.lua", "Follow.lua",
 		-- The gear source filter: reads Prefs, Export and Follow; Gear.pick resolves through it.
 		"Sources.lua",
 		-- An on-equip spell's literal percent (Trueaim Gauntlets' 3% hit): Gear.statsOf reads it.

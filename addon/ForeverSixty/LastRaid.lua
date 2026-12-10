@@ -8,7 +8,7 @@ ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Compat = ns.Compat or require("Compat")
 local Codec = ns.Codec or require("Codec")
-local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Score = ns.Score or require("Score")
 
 local LastRaid = {}
@@ -21,7 +21,7 @@ local PERCENT = 100
 
 --- The newest last_raid message for character `key` in `inbox`, or nil.
 function LastRaid.newest(inbox, key)
-	return Follow.messages(inbox, key, "last_raid")[1]
+	return Context.messages(inbox, key, "last_raid")[1]
 end
 
 --- The day of a YYYY-MM-DD date by name ("Tuesday"), or nil.

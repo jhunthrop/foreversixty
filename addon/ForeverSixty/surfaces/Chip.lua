@@ -23,6 +23,7 @@ local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Style = ns.Style or require("Style")
 local Progress = ns.Progress or require("Progress")
 local TalentClick = ns.TalentClick or require("TalentClick")
@@ -246,7 +247,7 @@ end
 --- This character's saved choices (Prefs.chipCharacter: a key saved under the old empty region still
 --- counts), or nil; `create` makes it.
 local function characterPrefs(create)
-	return Prefs.chipCharacter(Export.characterKey(), Follow.sameCharacter, create)
+	return Prefs.chipCharacter(Export.characterKey(), Context.sameCharacter, create)
 end
 
 --- Where the spec answer is kept for the active spec group (Talents.specGroups): the character's
@@ -291,12 +292,14 @@ end
 
 --- The player's answer to the spec question: follow the default build for `slug` (Follow.chooseDefault,
 --- over a saved build too) and remember the choice for this character, and its playstyle while the
---- spec shows more than one (Follow.rememberStyle). `slug` may be a style's key ("hunter-survival:weave",
+--- spec shows more than one (Context.rememberStyle). `slug` may be a style's key ("hunter-survival:weave",
 --- the Builds window's style rows). The build followed.
 function Chip.choosePath(slug, kind)
 	local data = Chip.data or ns.Data
 	local build = Follow.chooseDefault(data, slug, nil, kind)
-	Follow.rememberStyle(data, build)
+	if type(build) == "table" then
+		Context.rememberStyle(data, build.spec, build.style)
+	end
 	local mine = pathPrefs(true)
 	if mine ~= nil then
 		-- The kind only when the player picked one (the Builds tab's rows); else the level decides.

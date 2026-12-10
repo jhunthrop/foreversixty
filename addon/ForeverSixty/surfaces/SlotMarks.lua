@@ -35,6 +35,7 @@ local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Gear = ns.Gear or require("Gear")
 local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 local Chip = ns.Chip or require("Chip")
@@ -186,7 +187,7 @@ local function readClient(data)
 	local level = Chip.level()
 	local ranks = Talents.readRanks(data)
 	local classSlug = Talents.playerClassSlug()
-	local spec = classSlug ~= nil and Follow.currentSpec(data, classSlug, ranks) or nil
+	local spec = classSlug ~= nil and Context.currentSpec(data, classSlug, ranks) or nil
 	local bagLinks = Gear.bagLinks()
 	local upgrades = {}
 	local build = Follow.build

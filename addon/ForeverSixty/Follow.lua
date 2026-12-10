@@ -16,6 +16,7 @@ local Style = ns.Style or require("Style")
 local Export = ns.Export or require("Export")
 local Compat = ns.Compat or require("Compat")
 local Theme = ns.Theme or require("Theme")
+local Context = ns.Context or require("Context")
 
 local Follow = {}
 
@@ -257,13 +258,6 @@ local function defaultCode(data, classSlug, order)
 	return Codec.encodeFSB1({ dataBuild = data.build, classSlug = classSlug, order = points })
 end
 
---- A spec slug as a player reads it, its class left off: "hunter-beast-mastery" ->
---- "Beast Mastery", "druid-feral-bear" -> "Feral Bear".
-function Follow.specName(spec)
-	local tree = type(spec) == "string" and (spec:match("^[^-]+%-(.+)$") or spec) or "?"
-	return Talents.titleCase(tree)
-end
-
 --- The tree an active build is for, as a spec slug: the build's own `spec` (a data default
 --- carries one), else the class tree its plan spends the most points in ("hunter-marksmanship"
 --- for a Marksmanship plan, whatever is spent so far); nil when neither says. Comms.buildSpec.
@@ -291,101 +285,6 @@ function Follow.buildSpec(data, build)
 		end
 	end
 	return bestTab ~= nil and build.classSlug .. "-" .. Export.slugify(class.tabs[bestTab].name) or nil
-end
-
---- Hotfix 2.0.2: the spec every surface displays and scores in. Whenever a build is followed it is
---- the build's (Follow.buildSpec), so a level-6 paladin on the Retribution path card reads
---- Retribution though no talent point is spent; the talents' leading tree (Gear.specOf over the
---- real ranks, a tie or none spent the first tree) is the fallback only with no build. `classSlug`
---- and `ranks` default to the client's. nil with neither a build nor a resolvable class. Other
---- players' specs (Inspect) stay on their talents.
-function Follow.currentSpec(data, classSlug, ranks)
-	local spec = Follow.buildSpec(data, Follow.build)
-	if spec ~= nil then
-		return spec
-	end
-	classSlug = classSlug or Talents.playerClassSlug()
-	if classSlug == nil or type(data) ~= "table" or type(data.classes) ~= "table"
-		or type(data.classes[classSlug]) ~= "table" then
-		return nil
-	end
-	local ok, talentSpec = pcall(gearModule().specOf, data, classSlug, ranks or Talents.readRanks(data))
-	return ok and talentSpec or nil
-end
-
---- Each spec group's spec (Gear.specOf over that group's own ranks), in group order:
---- { group, active, spec }, spec nil for a group whose points name no tree or that has no
---- talents yet. /fs diag prints it.
-function Follow.groupSpecs(data, classSlug)
-	local groups = Talents.specGroups()
-	local out = {}
-	for group = 1, groups.count do
-		local ok, spec = pcall(gearModule().specOf, data, classSlug, Talents.readRanks(data, group))
-		out[group] = { group = group, active = group == groups.active, spec = ok and spec or nil }
-	end
-	return out
-end
-
---- /fs diag's dual spec line: each talent window tab, the spec its points name and which is
---- active ("Dual spec: Primary Fury (active), Secondary Protection"); nil with one spec.
-function Follow.specGroupsLine(data, classSlug)
-	if Talents.specGroups().count < 2 then
-		return nil
-	end
-	local specs = Follow.groupSpecs(data, classSlug or Talents.playerClassSlug())
-	local parts = {}
-	for index, entry in ipairs(specs) do
-		local tab = index == 1 and L.specGroupPrimary or L.specGroupSecondary
-		local name = entry.spec ~= nil and Follow.specName(entry.spec) or L.diagSpecGroupUndecided
-		parts[index] = string.format(entry.active and L.diagSpecGroupActive or L.diagSpecGroup, tab, name)
-	end
-	return string.format(L.diagSpecGroups, table.concat(parts, ", "))
-end
-
---- The spec question, when the character's points do not name a tree (Talents.decideTree):
---- "Are you Holy or Retribution?" over the trees that hold points when two or more do, else over
---- every tree of the class; nil when the points decide. `ranks` defaults to the client's. Pure
---- on its arguments. The tour's last page, the panel and the chip's path card all ask it.
-function Follow.specQuestion(data, classSlug, ranks)
-	local class = type(data) == "table" and type(data.classes) == "table" and data.classes[classSlug] or nil
-	if type(class) ~= "table" or type(class.tabs) ~= "table" then
-		return nil
-	end
-	local tab, trees = Talents.decideTree(Talents.tabPoints(ranks or Talents.readRanks(data)))
-	if tab ~= nil then
-		return nil
-	end
-	if #trees < 2 then
-		trees = {}
-		for index = 1, #class.tabs do
-			trees[index] = index
-		end
-	end
-	local names = {}
-	for index, tree in ipairs(trees) do
-		names[index] = type(class.tabs[tree]) == "table" and class.tabs[tree].name or "?"
-	end
-	local last = table.remove(names)
-	local list = #names > 0 and (table.concat(names, L.pathAskComma) .. L.pathAskOr .. last) or last
-	return string.format(L.pathAsk, list)
-end
-
---- The character's points by tree, as the question shows them beside itself (spec 6.2, round 2):
---- "2 Holy · 2 Retribution", the trees that hold points in tab order; nil with none. Pure on its
---- arguments; `ranks` defaults to the client's.
-function Follow.specSplit(data, classSlug, ranks)
-	local class = type(data) == "table" and type(data.classes) == "table" and data.classes[classSlug] or nil
-	if type(class) ~= "table" or type(class.tabs) ~= "table" then
-		return nil
-	end
-	local points = Talents.tabPoints(ranks or Talents.readRanks(data))
-	local parts = {}
-	for tab = 1, #class.tabs do
-		if (points[tab] or 0) > 0 and type(class.tabs[tab]) == "table" then
-			parts[#parts + 1] = string.format(L.pathSplit, points[tab], class.tabs[tab].name)
-		end
-	end
-	return #parts > 0 and table.concat(parts, L.exportTreeSeparator) or nil
 end
 
 --- The kind of default build to follow: `kind` when the player chose one ("leveling" or "raid":
@@ -468,7 +367,7 @@ function Follow.ensureDefault(data, character)
 	local level = character.level or Compat.playerLevel()
 	local spec = character.spec
 	if spec ~= nil and spec:sub(1, #classSlug + 1) ~= classSlug .. "-" then
-		Follow.noBuildReason = string.format(L.diagBuildNoSpec, Follow.specName(spec))
+		Follow.noBuildReason = string.format(L.diagBuildNoSpec, Context.specName(spec))
 		return nil
 	end
 	if spec == nil then
@@ -477,7 +376,7 @@ function Follow.ensureDefault(data, character)
 	if spec == nil then
 		-- The points do not name a tree (Talents.decideTree): nothing is followed until the
 		-- player answers the spec question (Chip.choosePath remembers the answer).
-		Follow.noBuildReason = string.format(L.diagBuildUndecided, Follow.specQuestion(data, classSlug,
+		Follow.noBuildReason = string.format(L.diagBuildUndecided, Context.specQuestion(data, classSlug,
 			character.ranks or Talents.readRanks(data)) or "")
 		return nil
 	end
@@ -487,7 +386,7 @@ function Follow.ensureDefault(data, character)
 	local kind = Follow.defaultKind(level, character.kind)
 	local default = type(builds) == "table" and builds[kind] or nil
 	if type(default) ~= "table" then
-		Follow.noBuildReason = string.format(L.diagBuildNoSpec, Follow.specName(spec))
+		Follow.noBuildReason = string.format(L.diagBuildNoSpec, Context.specName(spec))
 		return nil
 	end
 	local current = Follow.build
@@ -498,7 +397,7 @@ function Follow.ensureDefault(data, character)
 	local code = defaultCode(data, classSlug, default.order)
 	local build = code ~= nil and Codec.loadBuild(code, data) or nil
 	if build == nil then
-		Follow.noBuildReason = string.format(L.diagBuildRefused, Follow.specName(spec))
+		Follow.noBuildReason = string.format(L.diagBuildRefused, Context.specName(spec))
 		return nil
 	end
 	build.default = true
@@ -537,52 +436,6 @@ function Follow.defaultStem(data, build)
 	return string.format(L.styleStem, stem, label:lower())
 end
 
---- ForeverSixtyDB, where the style choice is saved (Style.saved, Style.save), made on first use.
-function Follow.styleDb()
-	ForeverSixtyDB = ForeverSixtyDB or {}
-	return ForeverSixtyDB
-end
-
---- Following a spec's default (a build that carries its spec) saves its style while the spec shows
---- another style's builds (Style.shown): the default's too, so going back to melee sticks (spec 4.7).
---- Nothing is saved while every other style is switched off. True when saved.
-function Follow.rememberStyle(data, build)
-	if type(build) ~= "table" or type(build.spec) ~= "string"
-		or #Style.shown(data, build.spec, nil, "defaultBuilds") == 0 then
-		return false
-	end
-	return Style.save(Follow.styleDb(), data, build.spec, build.style or Style.default(data, build.spec))
-end
-
---- The style the addon shows for `spec` (Style.resolve): the followed default's own, else the saved
---- choice, else the detect rule over the ranks, else the default. nil for a spec without styles.
---- `opts` { ranks, level, db } defaults to the client's and ForeverSixtyDB.
-function Follow.currentStyle(data, spec, opts)
-	if spec == nil or Style.list(data, spec) == nil then
-		return nil
-	end
-	opts = opts or {}
-	local build, followed = Follow.build, nil
-	if type(build) == "table" and build.spec == spec then
-		followed = build.style or Style.default(data, spec)
-	end
-	local db = opts.db
-	if db == nil then
-		db = ForeverSixtyDB
-	end
-	return Style.resolve(data, spec, { followed = followed, saved = Style.saved(db, spec),
-		ranks = opts.ranks or Talents.readRanks(data), level = opts.level or Compat.playerLevel() }).style
-end
-
---- The key the player's BiS is read at for `spec`: the shown style's own bands when it has them
---- (Style.dataKey over data.bis), else the spec. The BiS gap and the tooltips' picks read it.
-function Follow.bisSpec(data, spec, opts)
-	if spec == nil then
-		return nil
-	end
-	return Style.dataKey(data, spec, Follow.currentStyle(data, spec, opts), "bis")
-end
-
 --- The player's answer to the spec question (the tour's tiles, the panel's Pick, the chip's
 --- card, the Builds dialog's rows; spec section 6.4): follow `spec`'s default for the character's
 --- level. With no saved build it is Follow.ensureDefault (default = true, so a data update
@@ -601,14 +454,14 @@ function Follow.chooseDefault(data, spec, level, kind)
 	kind = Follow.defaultKind(level, kind)
 	local default = type(builds) == "table" and builds[kind] or nil
 	if classSlug == nil or type(default) ~= "table" then
-		Follow.noBuildReason = string.format(L.diagBuildNoSpec, Follow.specName(spec))
+		Follow.noBuildReason = string.format(L.diagBuildNoSpec, Context.specName(spec))
 		return nil
 	end
 	local code = defaultCode(data, classSlug, default.order)
 	local name = Follow.buildName(data, { name = default.name, default = true, kind = kind, spec = spec, style = style })
 	local build = code ~= nil and Follow.load(code, data, name) or nil
 	if build == nil then
-		Follow.noBuildReason = string.format(L.diagBuildRefused, Follow.specName(spec))
+		Follow.noBuildReason = string.format(L.diagBuildRefused, Context.specName(spec))
 		return nil
 	end
 	build.spec, build.style, build.kind = spec, style, kind
@@ -717,19 +570,12 @@ function Follow.dismissedSet()
 	return characterRecord().dismissed or {}
 end
 
---- Whether `a` and `b` name the same character, the addon's own key (region/realm/Display Name)
---- or the site's (region/ruleset/name-slug) in either position: Codec.sameCharacter, the one
---- matcher, which also reads a realm name ("Classic Beta PvP") as the ruleset it spells ("pvp").
-function Follow.sameCharacter(a, b)
-	return Codec.sameCharacter(a, b)
-end
-
 --- Whether a build addressed to `addressed` is offered to the character at `key`: the same character
---- (Follow.sameCharacter) and, where both keys name their realm, the same realm (Codec.sameRealmLabel:
+--- (Context.sameCharacter) and, where both keys name their realm, the same realm (Codec.sameRealmLabel:
 --- a same-named character on another realm of the ruleset is not offered it; X.5). The inbox carries
 --- the ruleset only today ("us/pvp/bow-jackzon"), so the realm check holds once a key names a realm.
 function Follow.offeredTo(addressed, key)
-	return Follow.sameCharacter(addressed, key) and Codec.sameRealmLabel(addressed, key)
+	return Context.sameCharacter(addressed, key) and Codec.sameRealmLabel(addressed, key)
 end
 
 --- The companion's builds usable by the character at `key`, in the order
@@ -738,7 +584,7 @@ end
 --- hand-edited file, not something the companion produces, and is
 --- skipped rather than counted. An entry with no `character` is
 --- site-wide and always kept; one addressed to another character
---- (Follow.sameCharacter says no) is dropped rather than offered.
+--- (Context.sameCharacter says no) is dropped rather than offered.
 function Follow.inbox(inbox, key)
 	local usable = {}
 	if type(inbox) ~= "table" or type(inbox.builds) ~= "table" then
@@ -791,8 +637,21 @@ function Follow.addPushed(code, name, from)
 	return list[1]
 end
 
+--- The site's `build` messages for the character at `key`, newest first (Codec.inboxMessages,
+--- Codec.newestFirst), held to the player's realm (Codec.sameRealmLabel). Context.messages never
+--- returns builds; this follower reads them until it goes (raid first, task A2).
+local function buildMessages(inbox, key)
+	local offered = {}
+	for _, message in ipairs(Codec.inboxMessages(inbox, key, "build")) do
+		if message.character == nil or Codec.sameRealmLabel(message.character, key) then
+			offered[#offered + 1] = message
+		end
+	end
+	return Codec.newestFirst(offered)
+end
+
 --- Every build the site sent the character at `key`, once per code: contract 3's `build`
---- messages first (newest first, Follow.messages), then the older top-level `builds` list
+--- messages first (newest first, buildMessages), then the older top-level `builds` list
 --- the companion still writes beside them (Follow.inbox). Each is { id, name, code }; the id
 --- is the `builds` entry's own when the same code is there (so a build dismissed before
 --- stays dismissed), else the code itself, since a `build` message carries no id. Pure.
@@ -817,34 +676,13 @@ function Follow.inboxBuilds(inbox, key)
 	for _, pushed in ipairs(Follow.pushedBuilds(key)) do
 		add(pushed.code, pushed.name, pushed.from, key)
 	end
-	for _, message in ipairs(Follow.messages(inbox, key, "build")) do
+	for _, message in ipairs(buildMessages(inbox, key)) do
 		add(message.code, message.name, nil, message.character)
 	end
 	for _, build in ipairs(legacy) do
 		add(build.code, build.name, nil, build.character)
 	end
 	return builds
-end
-
---- Messages of `kind` addressed to `key`, or to no one, newest first --
---- Codec.inboxMessages' own character/kind filter, reordered by
---- Codec.newestFirst (Wave C's messages carry no per-message timestamp,
---- so the companion's own append order is the only signal "newest" can
---- mean). Follow.inbox's own contract for builds, extended to the typed
---- inbox messages Codec.inboxMessages reads beside them. A `build` is also held to the player's
---- realm (Follow.offeredTo).
-function Follow.messages(inbox, key, kind)
-	local found = Codec.inboxMessages(inbox, key, kind)
-	if kind == "build" then
-		local offered = {}
-		for _, message in ipairs(found) do
-			if message.character == nil or Codec.sameRealmLabel(message.character, key) then
-				offered[#offered + 1] = message
-			end
-		end
-		found = offered
-	end
-	return Codec.newestFirst(found)
 end
 
 local function cellKey(point)
@@ -923,7 +761,7 @@ function Follow.diagLine(data)
 		return string.format(L.diagBuildNone, Follow.noBuildReason or L.diagBuildNotYet)
 	end
 	if build.default then
-		return string.format(L.diagBuildDefault, Follow.buildName(data, build), Follow.specName(build.spec))
+		return string.format(L.diagBuildDefault, Follow.buildName(data, build), Context.specName(build.spec))
 	end
 	return string.format(L.diagBuildSaved, Follow.buildName(data, build))
 end

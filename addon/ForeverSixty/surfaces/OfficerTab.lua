@@ -16,6 +16,7 @@ local Theme = ns.Theme or require("Theme")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Score = ns.Score or require("Score")
 local LootCouncil = ns.LootCouncil or require("LootCouncil")
 local RaidDrops = ns.RaidDrops or require("RaidDrops")
@@ -266,7 +267,7 @@ end
 --- bare slots, the last report's age, offline.
 function OfficerTab.rowHint(row)
 	local lines = { nameText(row.name, row.classToken) }
-	local spec = row.spec ~= nil and Follow.specName(row.spec) or ""
+	local spec = row.spec ~= nil and Context.specName(row.spec) or ""
 	if type(row.level) == "number" then
 		lines[#lines + 1] = Theme.inlineColor("tooltipMuted", (string.format(L.offLevel, row.level, spec):gsub("%s+$", "")))
 	end

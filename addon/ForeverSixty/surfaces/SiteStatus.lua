@@ -13,6 +13,7 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Codec = ns.Codec or require("Codec")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Export = ns.Export or require("Export")
 local Compat = ns.Compat or require("Compat")
 local BuildDialog = ns.BuildDialog or require("BuildDialog")
@@ -32,7 +33,7 @@ end
 
 --- The newest ack for this character (the inbox is append-ordered), or nil.
 local function ack()
-	local ok, found = pcall(Follow.messages, ForeverSixtyInbox, Export.characterKey(), "ack")
+	local ok, found = pcall(Context.messages, ForeverSixtyInbox, Export.characterKey(), "ack")
 	return ok and type(found) == "table" and found[1] or nil
 end
 

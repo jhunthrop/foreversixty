@@ -204,7 +204,7 @@ function BuildsPane.flatten(blocks)
 end
 
 --- The line over the build list while the points name no tree: the spec question, the points split
---- muted after it (Follow.specQuestion, Follow.specSplit); nil once a tree leads. Pure.
+--- muted after it (Context.specQuestion, Context.specSplit); nil once a tree leads. Pure.
 function BuildsPane.question(question, split)
 	if question == nil then
 		return nil

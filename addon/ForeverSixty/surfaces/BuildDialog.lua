@@ -24,6 +24,7 @@ local Codec = ns.Codec or require("Codec")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Progress = ns.Progress or require("Progress")
 local Gear = ns.Gear or require("Gear")
 local Chip = ns.Chip or require("Chip")
@@ -1288,7 +1289,7 @@ end
 --- Whether the newest sim result for this character says it failed (L3.7 item 30: the API sends
 --- `failed`), so the copy tab can say to ask again.
 local function simFailed()
-	local ok, found = pcall(Follow.messages, ForeverSixtyInbox, Export.characterKey(), "sim_result")
+	local ok, found = pcall(Context.messages, ForeverSixtyInbox, Export.characterKey(), "sim_result")
 	local newest = ok and type(found) == "table" and found[1] or nil
 	return type(newest) == "table" and newest.failed ~= nil and newest.failed ~= false
 end
@@ -1301,7 +1302,7 @@ local function chipLine()
 end
 
 local function currentAck()
-	return Follow.messages(ForeverSixtyInbox, Export.characterKey(), "ack")[1]
+	return Context.messages(ForeverSixtyInbox, Export.characterKey(), "ack")[1]
 end
 
 local function currentRows()
@@ -1321,8 +1322,8 @@ local function currentOwnView()
 		return nil
 	end
 	local level, ranks = liveLevel(), liveRanks(data)
-	local ok, question = pcall(Follow.specQuestion, data, player.classSlug, ranks)
-	local has, split = pcall(Follow.specSplit, data, player.classSlug, ranks)
+	local ok, question = pcall(Context.specQuestion, data, player.classSlug, ranks)
+	local has, split = pcall(Context.specSplit, data, player.classSlug, ranks)
 	question, split = ok and question or nil, has and split or nil
 	-- PanelTab loads after this file: reached at call time, as the panel's own hover names them.
 	local PanelTab = ns.PanelTab or require("PanelTab")
@@ -2414,7 +2415,7 @@ function BuildDialog.waiting()
 	end
 	local items = {}
 	local level, ranks = liveLevel(), liveRanks(data)
-	local asked, question = pcall(Follow.specQuestion, data, player.classSlug, ranks)
+	local asked, question = pcall(Context.specQuestion, data, player.classSlug, ranks)
 	if Follow.build == nil and asked and question ~= nil then
 		items[#items + 1] = { key = "spec", line = L.hubPickSpec, fact = player.classSlug }
 	end

@@ -522,7 +522,7 @@ describe("Options", function()
 			},
 		}
 		Options.readInbox()
-		-- Follow.messages reverses the companion's append order, so the
+		-- require("Context").messages reverses the companion's append order, so the
 		-- second entry written is the newest -- and both are Holy here,
 		-- so ties within the same spec still resolve to the newest.
 		local current = require("ItemTooltip").current

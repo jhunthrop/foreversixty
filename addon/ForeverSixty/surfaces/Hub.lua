@@ -45,7 +45,7 @@ local Prefs = ns.Prefs or require("Prefs")
 local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Style = ns.Style or require("Style")
-local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local HubPlates = ns.HubPlates or require("HubPlates")
 
@@ -651,7 +651,7 @@ function Hub.styleMarker(data, spec, style)
 	return unchecked ~= nil and string.format(L.styleMarker, unchecked.label) or nil
 end
 
---- Draws the marker for the style the addon shows for the character's spec (Follow.currentStyle), or
+--- Draws the marker for the style the addon shows for the character's spec (Context.currentStyle), or
 --- hides it. The text drawn, or nil.
 function Hub.drawMarker()
 	local footer = Hub.footer
@@ -659,8 +659,8 @@ function Hub.drawMarker()
 		return nil
 	end
 	local data = Hub.data or ns.Data
-	local spec = type(data) == "table" and Follow.currentSpec(data) or nil
-	local text = Hub.styleMarker(data, spec, Follow.currentStyle(data, spec))
+	local spec = type(data) == "table" and Context.currentSpec(data) or nil
+	local text = Hub.styleMarker(data, spec, Context.currentStyle(data, spec))
 	footer.marker:SetText(text or "")
 	Theme.setShown({ footer.marker }, text ~= nil)
 	return text
