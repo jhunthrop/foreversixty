@@ -98,9 +98,14 @@ func TestEveryFixturesMobDeathsMatchTheText(t *testing.T) {
 
 // The v16 fixture's Hollow Sentinel dies on a UNIT_DIED and a PARTY_KILL.
 // Engine 0.5 counted it twice; it is one death, and it is the group's.
+// It dies in a one-second trash segment, shorter than MinTrash, which only
+// survived while a fight's end was padded to the next ENCOUNTER_START; with
+// MinTrash off the segment is kept and its deaths can be counted.
 func TestTheFixtureCountsEachMobDeathOnce(t *testing.T) {
 	src := fixture(t)
-	got, _ := feed(t, opts(), src, 512)
+	o := opts()
+	o.Fight.MinTrash = 0
+	got, _ := feed(t, o, src, 512)
 	sawSentinel := false
 	for _, c := range got.Closed {
 		f := c.Fight

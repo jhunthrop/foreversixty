@@ -22,7 +22,7 @@ import (
 // Version is the engine version. It travels with every summary, every
 // metrics row, and every report, so a report always says which code
 // produced it. Bump it whenever decoded output changes.
-const Version = "0.6.0"
+const Version = "0.6.1"
 
 // Options configures a session.
 type Options struct {
@@ -240,7 +240,7 @@ func (s *Session) handle(ln lexer.Line, res *Result) {
 	if e.Kind == event.Header && s.headerSeen {
 		// A second header means the logger restarted: a hard boundary.
 		s.health.HeaderRestarts++
-		s.closeOpen(e.Time, res)
+		s.closeOpen(res)
 		s.resetFight()
 		s.reg = units.NewRegistry(s.opt.Units)
 		if h, ok := layout.ParseHeader(ln); ok {
@@ -330,8 +330,8 @@ func (s *Session) resetFight() {
 	s.acc, s.kept, s.open = nil, nil, nil
 }
 
-func (s *Session) closeOpen(at time.Time, res *Result) {
-	if f := s.seg.Flush(at); f != nil {
+func (s *Session) closeOpen(res *Result) {
+	if f := s.seg.Flush(); f != nil {
 		s.finish(*f, res)
 	} else {
 		s.resetFight()
@@ -360,7 +360,7 @@ func (s *Session) Close() (Result, error) {
 	if s.inferring {
 		s.flushInference(&res)
 	}
-	s.closeOpen(s.dec.Time(), &res)
+	s.closeOpen(&res)
 	s.health.DroppedLines = s.lex.Dropped()
 	return res, nil
 }

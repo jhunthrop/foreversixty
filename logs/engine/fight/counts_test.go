@@ -46,7 +46,7 @@ func closeOne(t *testing.T, evs []event.Event, end float64) *Fight {
 	if closed := run(s, evs); len(closed) != 0 {
 		t.Fatalf("%d fights closed early, want one fight", len(closed))
 	}
-	f := s.Flush(at(end))
+	f := s.Flush()
 	if f == nil {
 		t.Fatal("no fight")
 	}
@@ -222,7 +222,7 @@ func TestACorpseRunKeepsEveryDeath(t *testing.T) {
 	s := NewSegmenter(Options{MinTrash: 0, Trailing: 0})
 	run(s, append([]event.Event{{Time: at(0), Kind: event.EncounterStart,
 		Encounter: &event.Encounter{ID: 2422, Name: "General Kaal"}}}, evs...))
-	f := s.Flush(at(140))
+	f := s.Flush()
 	if f == nil {
 		t.Fatal("no fight")
 	}
@@ -297,7 +297,7 @@ func TestTheGroupIsWhoWasInItDuringEachFight(t *testing.T) {
 		hit(60, logger, mob2, flagMine, flagHostile),
 		hit(61, mage, mob2, flagOutsider, flagHostile),
 	})
-	second := s.Flush(at(62))
+	second := s.Flush()
 	if len(closed) != 1 || second == nil {
 		t.Fatalf("closed %d fights then %v, want two fights", len(closed), second)
 	}
