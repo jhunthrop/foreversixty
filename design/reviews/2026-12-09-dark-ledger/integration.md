@@ -67,7 +67,7 @@ Every capture page at 1440 and 360 (first screen and full page), and /tiers, Hom
 1. `worktree-agent-a598b45bcafe96398` (companion): clean.
 2. `worktree-agent-afd329fb4856d8297` (addon), a7b9d7174: `color.ledger` rebuilt as one group (below).
 3. `worktree-agent-a6443672c4c1e41e6` (Discord and API), c4d8e0a7a: kept the merged tokens.json, regenerated.
-4. `worktree-agent-a8fe7f95dd28527bc` (apps): not merged yet, still in its last round.
+4. `worktree-agent-a8fe7f95dd28527bc` (apps, round 6 SHIP), a9e8de65e. tokens.json was merged path by path against the merge base, because the textual merge repeated the `ledger` key. The lane's ledger extras, gradients, sizes, tier metals and removals were all taken. Only description wording conflicted, and the integrated wording was kept. `post_message.go` keeps the answer-only sign-up states, since nothing reads the lane's `Word`.
 
 ### Decisions
 
@@ -78,18 +78,24 @@ Every capture page at 1440 and 360 (first screen and full page), and /tiers, Hom
 - **brand-consistency-reviewer.md is tracked** (479d6a96d), copied from the main checkout.
 - **Raid answers** (ef4e919fd). The copy generator (`gen-mobile-copy.mjs`) left no diff. The web still hand-wrote In and Out; segments, roster heads, figures, comp columns, the band line (`you are Going as DPS`, `you answered Can't`) and the night sentences (`Answered Going as DPS.`) now read `shared.raid.answer.*`. The specs' copy tables are amended to match. The API's push, calendar and confirmation words and the apps' strings still say In/Out on this branch; the apps lane already moves them onto `server.json` and the shared answers, so they are left for its merge. A phone's segments now pad 6 px a side so the five answers fit 360 (755acccc4).
 - **Discord attendance test** (e18e82a54) sets its guild's Chicago zone. The lane's `officerGuilds.GuildRaidTimezone` returns empty (UTC), which moved the dates a day.
+- **Role rule** (b4e356599). A role counts Going only, and its Late appear beside the count as `shared.raid.roleLate` ("1 late"). The web's comp grids (week board, Wednesday panel, Overview) and the Discord post's role headings ("Ranged · 2 · 1 late") now read that one key, the same one the apps read.
+- **One answer line** (e1178647a). The new key `shared.raid.answered` is `{raid}: {answer}`. Discord's /raid now writes "Onyxia's Lair: Going · Zulmara as DPS", and its ten sentences became two templates; the spec row is amended. The push confirmation uses this key instead of its own copy of the line. The web top bar shows Going or Can't (it used to show "You're In" and "Can't come"), and its link is named with the line. The top bar fixtures now use the server's late-change words.
+- **Icon generator vs apps vectors** (033f30e8f). `gen-ui-icons.mjs` owns `Brand.xcassets/Vectors` and wipes it on every run. The apps lane's hand-made `icon-*` and `gilt-corner` sets moved to `Brand.xcassets/Ledger`; the catalog has no namespaces, so their names do not change. `frame-corner`, which `gilt-corner` replaced, left the generator, along with its Android drawable and the lint waiver that only it used.
+- **Android region files** were rendered on a Mac. The Linux parity job may need them rendered again there.
+- Prettier on the companion lane's `gen-ui-icons.mjs` (e1657a5e7).
 
 ### Results
 
+Final code head 033f30e8f (the apps merge and everything after it).
+
 | Gate | Where | Exit | Result |
 |---|---|---|---|
-| vitest (`npm test`) at ef4e919fd | box | 1 | 9,662 passed, 1 timeout (`_spec-fold`, 120 s with e2e and Go on the box at once); that file alone on the laptop: 0, 7 passed |
-| astro check | laptop | 0 | 0 errors, 0 warnings |
-| fixture build with budgets | laptop | 0 | BiS closure 93,665 (budget 94,200) |
-| tokens test, rebuild | laptop | 0, 0 | 28 passed; rebuild leaves no diff |
-| copy generator | laptop | 0 | no diff |
-| busted, TZ=UTC | box | 0 | 2,332 passed |
-| luacheck ForeverSixty tests (CI scope) | box | 0 | 0 warnings |
-| Go, the 14 API packages the lanes touched | box | 1 | `TestAttendanceRules` (fixed in e18e82a54, package green on the laptop), `TestBudget` p95 under load (green alone on the box) |
-| Go companion `-tags nogui` | laptop | 1 | the 4 failures that also fail on origin/main (two inbox tests, the swap wait, tray icons) |
-| full Playwright, 12 workers, at ef4e919fd | box | 1 | 18 failed, 3,143 passed: the 11 pre-existing from round 1, 2 item-tooltip flakes, 4 that pass on a re-run (admin-links, sim-landing, header-account, guild-landing), and `guild-raid-spec-ask` 360 overflow from the answer words, fixed in 755acccc4 |
+| vitest (`npm test`) | box | 0 | 846 files, 9,665 tests |
+| astro check, lint, format:check | laptop | 0, 0, 0 | format after e1657a5e7 |
+| fixture build with budgets | laptop | 0 | BiS closure 93,666 (budget 94,200) |
+| tokens test; rebuild; copy generator | laptop | 0 | 28 passed; no diff; no diff |
+| busted TZ=UTC + luacheck ForeverSixty tests | box | 0 | 2,332 passed, 0 warnings |
+| Go, 16 API packages | box | 1 at e1178647a | only discordbot failed, on the spec segment fixed in 033f30e8f; re-run below |
+| Go discordbot, guilds, notify at 033f30e8f | box | 0 | all three pass |
+| Go companion `-tags nogui` | laptop | 1 | the same 4 failures as origin/main |
+| full Playwright, 12 workers, at e1178647a | box | 1 | 16 failed, 3,145 passed. 10 also fail on main (round 1 list). The other 6 (topbar bell count, planner race, onboarding clock, guild-landing, item-tooltip x2) passed on a re-run at 033f30e8f: 80 passed, exit 0 |
