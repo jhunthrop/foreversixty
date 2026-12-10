@@ -1,12 +1,12 @@
 ---
 // web/src/components/bis/ClassSpecPicker.astro
-// The class and spec picker /guides and /bis share (the lib/class-picker.ts model) (directions mocks b2-guides and the BiS
-// landing, round 5): one panel per class, three across from 1024 and two from 768, each with the
+// The BiS landing's class and spec picker (the lib/class-picker.ts model; directions mock of the
+// BiS landing, round 5): one panel per class, three across from 1024 and two from 768, each with the
 // class crest and name in the class colour, then its specs in tree order as slim link rows
-// (GuideSpecRow: the spec icon and name, and the hidden "Your spec" Tag the page's answer shows).
+// (SpecRow: the spec icon and name, and the hidden "Your spec" Tag the page's answer shows).
 // The class and spec colours sit on the panel, where they clear contrast.
 import Crest from '../ui/Crest.astro';
-import GuideSpecRow from '../guides/GuideSpecRow.astro';
+import SpecRow from './SpecRow.astro';
 import Plate from '../ui/Plate.svelte';
 import Row from '../ui/Row.svelte';
 import type { PickerClass } from '../../lib/class-picker';
@@ -16,14 +16,14 @@ interface Props {
   /** The picker's accessible name. */
   label: string;
   testid: string;
-  /** Each class panel's testid before its slug (`guides-class-`). */
+  /** Each class panel's testid before its slug (`bis-class-`). */
   classTestidPrefix: string;
   /** The class row's link testid before its slug, when the class links to its page. */
   classLinkTestidPrefix?: string;
   /** Each spec row's testid before its key; the page's answer marks rows by it. */
-  rowTestidPrefix?: string;
+  rowTestidPrefix: string;
   /** The hidden tag the answer shows on the header character's spec. */
-  yoursLabel?: string;
+  yoursLabel: string;
 }
 const { classes, label, testid, classTestidPrefix, classLinkTestidPrefix, rowTestidPrefix, yoursLabel } =
   Astro.props;
@@ -47,7 +47,7 @@ const { classes, label, testid, classTestidPrefix, classLinkTestidPrefix, rowTes
         </Row>
         <div class="class-spec-picker-specs">
           {group.specs.map((spec) => (
-            <GuideSpecRow
+            <SpecRow
               specKey={spec.key}
               name={spec.name}
               href={spec.href}

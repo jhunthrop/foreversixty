@@ -203,7 +203,6 @@
                       {/if}
                     </span>
                     <span class="text-small flex shrink-0 gap-1 md:gap-3">
-                      <a class={SECONDARY_LINK} href={spec.guideHref}>{copy.bisSet.guide}</a>
                       <a class={SECONDARY_LINK} href={spec.bisHref}>{copy.bisSet.bis}</a>
                     </span>
                   </span>

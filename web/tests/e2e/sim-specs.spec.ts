@@ -109,16 +109,16 @@ test.describe('/sim/specs', () => {
 
     const protectionWarrior = page.getByTestId('spec-unsimulated-warrior-protection');
     await expect(protectionWarrior).toContainText('Protection Warrior');
-    await expect(page.getByTestId('spec-guide-warrior-protection')).toHaveAttribute(
+    await expect(page.getByTestId('spec-bis-warrior-protection')).toHaveAttribute(
       'href',
-      '/guides/warrior/protection',
+      '/bis/warrior/protection',
     );
 
     const restorationDruid = page.getByTestId('spec-unsimulated-druid-restoration');
     await expect(restorationDruid).toContainText('Restoration Druid');
-    await expect(page.getByTestId('spec-guide-druid-restoration')).toHaveAttribute(
+    await expect(page.getByTestId('spec-bis-druid-restoration')).toHaveAttribute(
       'href',
-      '/guides/druid/restoration',
+      '/bis/druid/restoration',
     );
 
     // No fidelity pill, no engine stamp, no "Not yet" badge link -- SpecCard's own testids

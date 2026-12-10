@@ -22,7 +22,7 @@ EPSILON = 1.2            # contour simplification, in source pixels
 MARGIN = 0.06            # empty border around each glyph, as a share of its box
 
 SHEET_ORDER = [
-    "home", "bis", "guides", None, None,
+    "home", "bis", None, None, None,  # the third glyph was the retired guides door
     None, "logs", None, None, "search",
     None,                                   # the stray mountain in row 3
     "account", "premium", "setup", "character", None,

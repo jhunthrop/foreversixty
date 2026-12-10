@@ -1,21 +1,16 @@
 // web/src/lib/character-answer/answer-mount.ts
-// Paints the signed-in answer (ui/CharacterAnswer's markup, via GuideAnswer.astro) after load,
-// only when a session is hinted, and again on every change of the header selector's character;
-// only the newest read paints. Plain DOM: the guide pages carry no island above the fold.
-import { fetchMeOnce } from '../account/api';
-import { onCurrentCharacterChange, readCurrent } from '../current-character';
+// Paints the signed-in answer into ui/CharacterAnswer's markup (the 404 mounts it), and marks
+// the header character's spec row on /bis. Plain DOM: no island above the fold.
 import { ANSWER_CREST_PX, paintCrest } from '../class-crest';
 import { classColorVar } from '../report/format';
-import { afterLoad, hasSessionHint } from '../page-load';
-import { answerDetail, guideAnswerFrom, type GuideAnswer, type GuideAnswerPage } from './answer';
-import { publishGuideCharacter } from './character-bus';
+import { answerDetail, type CharacterAnswer } from './answer';
 
-type Field = 'crest' | 'name' | 'detail' | 'who' | 'next' | 'links' | 'message' | 'action';
+type Field = 'crest' | 'name' | 'detail' | 'who' | 'links' | 'message' | 'action';
 
 function fieldOf(root: HTMLElement): (name: Field) => HTMLElement {
   return (name) => {
     const node = root.querySelector<HTMLElement>(`[data-field="${name}"]`);
-    if (node === null) throw new Error(`guide answer: no [data-field="${name}"]`);
+    if (node === null) throw new Error(`character answer: no [data-field="${name}"]`);
     return node;
   };
 }
@@ -25,7 +20,7 @@ function linkNode(label: string, href: string, testid: string): HTMLAnchorElemen
   link.href = href;
   link.textContent = label;
   link.dataset.testid = testid;
-  link.className = 'guide-answer-link';
+  link.className = 'character-answer-link';
   return link;
 }
 
@@ -37,7 +32,7 @@ function openCharacterSelector(): void {
 }
 
 /** Paints one answer into `root`; returns what the action button should do. */
-export function paintGuideAnswer(root: HTMLElement, answer: GuideAnswer, retry: () => void): void {
+export function paintCharacterAnswer(root: HTMLElement, answer: CharacterAnswer, retry: () => void): void {
   const field = fieldOf(root);
   root.dataset.state = answer.state;
   root.hidden = answer.state === 'hidden';
@@ -48,7 +43,6 @@ export function paintGuideAnswer(root: HTMLElement, answer: GuideAnswer, retry: 
   const ready = answer.state === 'ready';
   field('who').hidden = !ready;
   field('links').hidden = !(ready || answer.state === 'none');
-  field('next').hidden = !(ready && answer.next !== undefined);
   field('message').hidden = ready || answer.state === 'hidden';
   field('action').hidden = !(answer.state === 'unknown' || answer.state === 'error');
   field('links').replaceChildren();
@@ -58,13 +52,12 @@ export function paintGuideAnswer(root: HTMLElement, answer: GuideAnswer, retry: 
     field('name').textContent = character.name;
     field('name').style.color = classColorVar(character.className);
     field('detail').textContent = answerDetail(character.level, character.identity, character.className);
-    field('next').textContent = answer.next ?? '';
     field('links').append(
-      ...answer.links.map((link, i) => linkNode(link.label, link.href, `guide-answer-link-${i}`)),
+      ...answer.links.map((link, i) => linkNode(link.label, link.href, `character-answer-link-${i}`)),
     );
   } else if (answer.state === 'none') {
     field('message').textContent = answer.message;
-    field('links').append(linkNode(`${answer.link.label} ›`, answer.link.href, 'guide-answer-link-0'));
+    field('links').append(linkNode(`${answer.link.label} ›`, answer.link.href, 'character-answer-link-0'));
   } else if (answer.state === 'unknown') {
     field('message').textContent = answer.message;
     field('action').textContent = `${answer.linkLabel} ›`;
@@ -78,12 +71,10 @@ export function paintGuideAnswer(root: HTMLElement, answer: GuideAnswer, retry: 
   else field('message').removeAttribute('role');
 }
 
-const SPEC_ROW = 'guide-spec-row-';
-
-/** Marks the header character's spec row on /guides, a class landing and /bis (gold ground, bar,
- *  "Your spec" or "Yours"); every other row is unmarked. `prefix` is the rows' testid before the
- *  `<class>/<spec>` key (components/guides/GuideSpecRow.astro). */
-export function markSpecRows(scope: ParentNode, key: string | undefined, prefix: string = SPEC_ROW): void {
+/** Marks the header character's spec row on /bis (gold ground, bar, "Yours"); every other row
+ *  is unmarked. `prefix` is the rows' testid before the `<class>/<spec>` key
+ *  (components/bis/SpecRow.astro). */
+export function markSpecRows(scope: ParentNode, key: string | undefined, prefix: string): void {
   for (const row of scope.querySelectorAll<HTMLElement>(`[data-testid^="${prefix}"]`)) {
     const mine = key !== undefined && row.dataset.testid === `${prefix}${key}`;
     if (mine) row.setAttribute('aria-current', 'true');
@@ -91,37 +82,4 @@ export function markSpecRows(scope: ParentNode, key: string | undefined, prefix:
     const tag = row.querySelector<HTMLElement>('[data-your-spec]');
     if (tag !== null) tag.hidden = !mine;
   }
-}
-
-/** Boots the answer in `#guide-answer`: the page's facts come from its `data-page` JSON. */
-export function mountGuideAnswer(): void {
-  const root = document.getElementById('guide-answer');
-  if (root === null) return;
-  const page = JSON.parse(root.dataset.page ?? '{}') as GuideAnswerPage;
-  if (!hasSessionHint()) {
-    root.dataset.state = 'hidden';
-    publishGuideCharacter(null);
-    return;
-  }
-  let latest = 0;
-  const answer = async (): Promise<void> => {
-    const asked = ++latest;
-    let found: GuideAnswer;
-    try {
-      found = guideAnswerFrom(await fetchMeOnce(), readCurrent(), page);
-    } catch {
-      found = guideAnswerFrom(null, null, page, true);
-    }
-    if (asked !== latest) return;
-    paintGuideAnswer(root, found, () => void answer());
-    markSpecRows(
-      document,
-      found.state === 'ready' ? `${found.character.classSlug}/${found.character.specSlug}` : undefined,
-    );
-    publishGuideCharacter(found.state === 'ready' ? found.character : null);
-  };
-  afterLoad(() => {
-    void answer();
-    onCurrentCharacterChange(() => void answer());
-  });
 }

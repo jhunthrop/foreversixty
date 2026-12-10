@@ -70,8 +70,6 @@ const RULES: readonly Rule[] = [
         // A sim action is a spell or an item: one keyboard stop opens whichever tooltip it is.
         'components/sim/ActionMark.svelte',
         'components/sim/ActionStatRow.svelte',
-        // A guide consumable row's title (a static page, no quality to colour it by).
-        'components/guides/GuideExtrasLane.astro',
       ].includes(file),
     scans: MARKUP,
   },

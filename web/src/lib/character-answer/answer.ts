@@ -1,10 +1,7 @@
 // web/src/lib/character-answer/answer.ts
-// The signed-in answer on /guides, a class landing and a spec guide (guides spec 2026-11-08
-// §4.4): the header selector's character (`selectedCharacter`, never the account's first,
-// bug B1) and its next link. On the guide of its own spec below 60 the next step is the
-// talents at its level, the ladder's next point and its best in slot; at 60 its best in slot
-// and the sim; anywhere else "<Spec> <Class> ›". Pure: the mount feeds it the
-// account read, the pointer and the page.
+// The signed-in answer (pages spec 2026-11-08 §4.4): the header selector's character
+// (`selectedCharacter`, never the account's first, bug B1) and its best in slot, the level 60
+// raid page. Pure: the mount feeds it the account read and the pointer.
 import type { Me, MeCharacter } from '../account/api';
 import { answerCopy } from '../account/answer-copy';
 import { addonCopy } from '../addon/copy';
@@ -13,20 +10,7 @@ import type { CurrentCharacter } from '../current-character';
 import { withRuleSpec } from '../character-spec';
 import { descriptorLines } from '../character-header/descriptor';
 import { classSlugFromName } from '../report/format';
-import { guidesCopy } from '../guides/copy';
-import { MAX_LEVEL } from '../bis/band-levels';
-import { bandForLevel } from './character-bus';
 import { classDisplayName } from '../sim/spec-label';
-
-/** What the page tells the answer about itself. */
-export interface GuideAnswerPage {
-  /** The class a landing or a spec guide is about; absent on /guides. */
-  classSlug?: string;
-  /** The spec a guide is about. */
-  specSlug?: string;
-  /** The guide's ladder (`guideLadderSteps`, level and talent name): the next point's line. */
-  ladder?: readonly { level: number; name: string | null }[];
-}
 
 export interface AnswerLink {
   label: string;
@@ -34,7 +18,7 @@ export interface AnswerLink {
 }
 
 /** The character the answer names, and what it means for the page under it. */
-export interface GuideCharacter {
+export interface AnswerCharacter {
   name: string;
   classSlug: string;
   specSlug: string;
@@ -48,7 +32,7 @@ export interface GuideCharacter {
   identity: string;
 }
 
-export type GuideAnswer =
+export type CharacterAnswer =
   /** Signed out, or a pointer that names no account character: no answer at all. */
   | { state: 'hidden' }
   | { state: 'none'; message: string; link: AnswerLink }
@@ -56,16 +40,14 @@ export type GuideAnswer =
   | { state: 'error'; message: string; retry: string }
   | {
       state: 'ready';
-      character: GuideCharacter;
-      /** The ladder's next point ("Next point at 35: Expose Prey"), on its own spec below 60. */
-      next?: string;
+      character: AnswerCharacter;
       links: AnswerLink[];
     };
 
 const SETUP_HREF = '/setup';
 
 /** The answer's character, or undefined while its class or spec is not known. */
-export function guideCharacterOf(raw: MeCharacter): GuideCharacter | undefined {
+export function answerCharacterOf(raw: MeCharacter): AnswerCharacter | undefined {
   const character = withRuleSpec(raw);
   if (character.class === undefined || character.spec === undefined) return undefined;
   const lines = descriptorLines(character);
@@ -91,57 +73,31 @@ export function answerDetail(level: number | undefined, identity: string, classN
   return [level === undefined ? undefined : String(level), who].filter(Boolean).join(' ');
 }
 
-function linksFor(character: GuideCharacter, page: GuideAnswerPage): { links: AnswerLink[]; next?: string } {
-  const own = page.classSlug === character.classSlug && page.specSlug === character.specSlug;
-  const guideHref = `/guides/${character.classSlug}/${character.specSlug}`;
-  const bisHref = `/bis/${character.classSlug}/${character.specSlug}`;
-  if (!own) {
-    return {
-      links: [
-        { label: guidesCopy.signedInCallout(character.specName, character.className), href: guideHref },
-      ],
-    };
-  }
-  const level = character.level ?? MAX_LEVEL;
-  if (level >= MAX_LEVEL) {
-    return {
-      links: [
-        { label: `${answerCopy.bis} ›`, href: bisHref },
-        { label: `${answerCopy.sim} ›`, href: '/sim' },
-      ],
-    };
-  }
-  const point = page.ladder?.find((step) => step.level > level && step.name !== null);
-  return {
-    links: [
-      { label: `${guidesCopy.talentsAtLevel(level)} ›`, href: '#leveling' },
-      { label: `${answerCopy.bis} ›`, href: `${bisHref}?band=${bandForLevel(level)}` },
-    ],
-    ...(point?.name ? { next: guidesCopy.nextPointAt(point.level, point.name) } : {}),
-  };
+/** The character's best in slot: the level 60 raid page of its spec. */
+function bisLink(character: AnswerCharacter): AnswerLink {
+  return { label: `${answerCopy.bis} ›`, href: `/bis/${character.classSlug}/${character.specSlug}` };
 }
 
 /** The answer for one read: `me` null is signed out; `failed` a read that threw. */
-export function guideAnswerFrom(
+export function characterAnswerFrom(
   me: Pick<Me, 'characters' | 'main_character_key'> | null,
   current: CurrentCharacter | null,
-  page: GuideAnswerPage,
   failed = false,
-): GuideAnswer {
+): CharacterAnswer {
   if (failed) return { state: 'error', message: answerCopy.error, retry: answerCopy.retry };
   if (me === null) return { state: 'hidden' };
   if (me.characters.length === 0) {
     return {
       state: 'none',
-      message: guidesCopy.noCharacter,
+      message: answerCopy.noCharacter,
       link: { label: addonCopy.setupPageTitle, href: SETUP_HREF },
     };
   }
   const raw = selectedCharacter(current, me);
   if (raw === null) return { state: 'hidden' };
-  const character = guideCharacterOf(raw);
+  const character = answerCharacterOf(raw);
   if (character === undefined) {
     return { state: 'unknown', message: answerCopy.unknown(raw.name), linkLabel: answerCopy.unknownLink };
   }
-  return { state: 'ready', character, ...linksFor(character, page) };
+  return { state: 'ready', character, links: [bisLink(character)] };
 }

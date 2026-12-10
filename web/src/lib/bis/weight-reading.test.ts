@@ -1,6 +1,5 @@
 // web/src/lib/bis/weight-reading.test.ts
 import { describe, expect, it } from 'vitest';
-import { readingOf as railReadingOf } from './rail-stats';
 import { bandReadingOf, isRanked, perPercentOf, readingOf } from './weight-reading';
 
 describe('readingOf', () => {
@@ -17,10 +16,6 @@ describe('readingOf', () => {
 
   it('reads a positive weight beyond its error as a value', () => {
     expect(readingOf({ stat: 'agility', weight: 2, error: 0.1 })).toBe('value');
-  });
-
-  it('is the one rule the guide stat table uses too', () => {
-    expect(railReadingOf).toBe(readingOf);
   });
 });
 

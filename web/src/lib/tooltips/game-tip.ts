@@ -1,8 +1,7 @@
 // web/src/lib/tooltips/game-tip.ts
 // The game's own spell and talent tooltip, as data: name and rank on the first line, the cost
 // beside the range, the cast time beside the cooldown, then the description in the client's
-// gold. Browser safe: the guide pages build these at build time (lib/guides/guide-tips.ts) and
-// the shared tooltip host (components/BisTooltipHost.svelte) renders them in GameTooltip.svelte.
+// gold. Browser safe: the shared tooltip host (components/BisTooltipHost.svelte) renders them in GameTooltip.svelte.
 import type { ItemTooltipModel } from '../items/tooltip';
 
 /** One spell's client rows, as `data/builds/<build>/spelltips/*.json` carries them. */

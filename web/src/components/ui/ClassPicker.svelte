@@ -1,7 +1,7 @@
 <!-- web/src/components/ui/ClassPicker.svelte -->
 <!-- The class picker (component audit 2026-11-10 cluster 26; home spec 2026-11-06 H8, pages spec
      2026-11-08 §4.4): nine Rows in three columns from 1024, the ringed crest, the class name in its
-     colour and its specs. Each row links its class guide; with `specLinks` the class name and each
+     colour and its specs. Each row links its class best in slot; with `specLinks` the class name and each
      spec are their own links instead. The caller frames it (a Plate or a Section). -->
 <script lang="ts">
   import { pickerClasses, specSummary, treeSpecs, type PickerClass } from '../../lib/class-picker';

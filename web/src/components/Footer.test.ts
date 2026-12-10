@@ -59,4 +59,9 @@ describe('Footer', () => {
       else expect(routeExists(href), `${label} -> ${href}`).toBe(true);
     }
   });
+
+  it('names no guide or planner door in the page directory (raid first)', () => {
+    const hrefs = FOOTER_COLUMNS.flatMap((column) => column.links.map((link) => link.href));
+    expect(hrefs.filter((href) => /^\/(guides|planner)\b/.test(href))).toEqual([]);
+  });
 });

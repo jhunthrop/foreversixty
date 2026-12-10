@@ -1,0 +1,44 @@
+---
+// web/src/components/bis/SpecRow.astro
+// One spec as a slim link Row in the BiS class and spec picker (ClassSpecPicker): the spec icon
+// and the name, the whole row the link. The header character's spec is marked by the row's
+// accent rule (lib/character-answer/answer-mount.ts sets `aria-current`) and a screen reader's
+// "Your spec": no pill beside the rule (h-audit 2026-11-09).
+import SpellIcon from '../ui/SpellIcon.astro';
+import Row from '../ui/Row.svelte';
+
+interface Props {
+  /** `<class>/<spec>`: what the answer matches (the row's testid ends in it). */
+  specKey: string;
+  name: string;
+  href: string;
+  icon: string;
+  iconSize: 28 | 40;
+  /** The row's testid before `specKey` (/bis: `bis-spec-row-`); the answer marks rows by it. */
+  testidPrefix: string;
+  /** The hidden tag the answer shows on the header character's spec. */
+  yoursLabel: string;
+}
+const { specKey, name, href, icon, iconSize, testidPrefix, yoursLabel } = Astro.props;
+const testid = `${testidPrefix}${specKey}`;
+---
+
+<Row title={name} {href} density="slim" {testid}>
+  <SpellIcon slot="lead" url={icon} size={iconSize} />
+  <span slot="titleContent">
+    {name}
+    <span class="sr-only" data-your-spec hidden>
+      {yoursLabel}
+    </span>
+  </span>
+</Row>
+
+<style>
+  :global(.ui-row[aria-current='true']:has([data-your-spec])) {
+    background: var(--color-you-tint);
+    box-shadow: var(--shadow-you-bar);
+  }
+  [data-your-spec][hidden] {
+    display: none;
+  }
+</style>

@@ -48,9 +48,7 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     heading: 'Play',
     links: [
       { label: 'Get set up', href: '/setup' },
-      { label: 'Guides', href: '/guides' },
       { label: 'Best in slot', href: '/bis' },
-      { label: 'Talent planner', href: '/planner' },
       { label: 'Simulator', href: '/sim' },
       { label: 'Tier list', href: '/tiers' },
     ],

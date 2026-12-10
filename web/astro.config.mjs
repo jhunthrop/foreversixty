@@ -145,18 +145,6 @@ const contentLastmod = (() => {
       record(`${prefix}/${file.slice(0, -3)}`, readFileSync(join(root, dir, file), 'utf8'));
     }
   }
-  // guides/ is one directory per class (src/content/guides/<class>/{index,<spec>}.md):
-  // index.md is the class landing page at /guides/<class>, every other file is a spec guide
-  // at /guides/<class>/<spec>.
-  for (const classSlug of readdirSync(join(root, 'guides'), { withFileTypes: true })) {
-    if (!classSlug.isDirectory()) continue;
-    for (const file of readdirSync(join(root, 'guides', classSlug.name))) {
-      if (!file.endsWith('.md')) continue;
-      const stem = file.slice(0, -3);
-      const routePath = stem === 'index' ? `/guides/${classSlug.name}` : `/guides/${classSlug.name}/${stem}`;
-      record(routePath, readFileSync(join(root, 'guides', classSlug.name, file), 'utf8'));
-    }
-  }
   for (const file of readdirSync(join(root, 'changelog'))) {
     const match = readFileSync(join(root, 'changelog', file), 'utf8').match(
       /^updated:\s*'?(\d{4}-\d{2}-\d{2})/m,
@@ -174,7 +162,7 @@ export default defineConfig({
   // Inlined on purpose. Tried 2026-11-13 ('auto', the shared ~165 KB stylesheet as a cached file):
   // the HTML fell by 30 to 40 KB compressed per page, but the render-blocking request doubled a
   // first visit's LCP on a throttled phone (Lighthouse, devtools throttling: about 1.0 s to 2.1 s
-  // on home, tiers, a BiS page and a guide). First visits are most of the traffic, so it stays.
+  // on home, tiers and a BiS page). First visits are most of the traffic, so it stays.
   build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [
     svelte(),

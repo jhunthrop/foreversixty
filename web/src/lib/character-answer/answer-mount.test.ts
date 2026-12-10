@@ -1,39 +1,29 @@
 // web/src/lib/character-answer/answer-mount.test.ts
 // @vitest-environment jsdom
-// Paints the answer into ui/CharacterAnswer's own markup as the guides render it (read from the
-// file, so a renamed field fails this test), marks the header character's spec row, and boots from the page's facts:
-// the header selector's character, only the newest read painted.
+// Paints the answer into ui/CharacterAnswer's own markup (read from the file, so a renamed field
+// fails this test) and marks the header character's spec row.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Me, MeCharacter } from '../account/api';
-import { pointerForCharacter } from '../account/main-character';
-import { CURRENT_CHARACTER_CHANGED, writeCurrent } from '../current-character';
-import type { GuideAnswer as Answer, GuideCharacter } from './answer';
-import { onGuideCharacter, resetGuideCharacter } from './character-bus';
-import { markSpecRows, mountGuideAnswer, paintGuideAnswer } from './answer-mount';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { CharacterAnswer as Answer, AnswerCharacter } from './answer';
+import { markSpecRows, paintCharacterAnswer } from './answer-mount';
 
-let session: Me | null = null;
-vi.mock('../account/api', () => ({ fetchMeOnce: () => Promise.resolve(session) }));
-
-/** ui/CharacterAnswer's markup with GuideAnswer.astro's props filled in: this environment compiles
- *  Svelte for the client, which svelte/server cannot render (pages-primitives.test.ts pins the
- *  server render); vitest runs from web/. */
-const PAGE = { classSlug: 'hunter', specSlug: 'survival', ladder: [{ level: 36, name: 'Expose Prey' }] };
+/** ui/CharacterAnswer's markup with its props filled in: this environment compiles Svelte for the
+ *  client, which svelte/server cannot render (pages-primitives.test.ts pins the server render);
+ *  vitest runs from web/. */
 const markup = readFileSync(path.resolve('src/components/ui/CharacterAnswer.svelte'), 'utf8')
   .split('</script>')[1]!
   .split('<style>')[0]!
-  .replace('{id}', 'id="guide-answer"')
+  .replace('{id}', 'id="nf-answer"')
   .replace('{label}', 'Your character')
-  .replace(/data-page=\{[^}]*\}/, `data-page='${JSON.stringify(PAGE)}'`)
   .replace('data-crest={crest}', 'data-crest="end"')
   .replace(/data-figure=\{[^}]*\}/, '')
   .replace(/\{#if figure\}[\s\S]*?\{\/if\}/g, '')
-  .replace('data-testid={testid}', 'data-testid="guide-answer"')
-  .replace(/data-testid=\{sub\('([a-z]+)'\)\}/g, 'data-testid="guide-answer-$1"')
+  .replace('data-testid={testid}', 'data-testid="nf-answer"')
+  .replace(/data-testid=\{sub\('([a-z]+)'\)\}/g, 'data-testid="nf-answer-$1"')
   .replace('class={LINK}', '');
 
-const BOW: GuideCharacter = {
+const BOW: AnswerCharacter = {
   name: 'Bow',
   classSlug: 'hunter',
   specSlug: 'survival',
@@ -47,7 +37,7 @@ const BOW: GuideCharacter = {
 
 function mountMarkup(): HTMLElement {
   document.body.innerHTML = markup;
-  return document.getElementById('guide-answer')!;
+  return document.getElementById('nf-answer')!;
 }
 
 const field = (root: HTMLElement, name: string): HTMLElement =>
@@ -57,23 +47,22 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-describe('paintGuideAnswer', () => {
+describe('paintCharacterAnswer', () => {
   it('paints markup with every expression filled', () => {
-    expect(markup.replace(/data-page='[^']*'/, '')).not.toMatch(/[{}]/);
+    expect(markup).not.toMatch(/[{}]/);
   });
 
-  it('paints a ready answer: crest, name in the class colour, the detail line, next and links', () => {
+  it('paints a ready answer: crest, name in the class colour, the detail line and links', () => {
     const root = mountMarkup();
     const answer: Answer = {
       state: 'ready',
       character: BOW,
-      next: 'Next point at 36: Expose Prey',
       links: [
-        { label: 'Talents at level 34 ›', href: '#leveling' },
-        { label: 'Your best in slot ›', href: '/bis/hunter/survival?band=30' },
+        { label: 'Your best in slot ›', href: '/bis/hunter/survival' },
+        { label: 'Your character ›', href: '/character/us/normal/bow' },
       ],
     };
-    paintGuideAnswer(root, answer, () => undefined);
+    paintCharacterAnswer(root, answer, () => undefined);
     expect(root.dataset.state).toBe('ready');
     expect(root.hidden).toBe(false);
     expect(root.querySelector<HTMLElement>('[data-answer-skeleton]')!.hidden).toBe(true);
@@ -84,33 +73,26 @@ describe('paintGuideAnswer', () => {
     expect(field(root, 'name').textContent).toBe('Bow');
     expect(field(root, 'name').style.color).toContain('--color-class-hunter');
     expect(field(root, 'detail').textContent).toBe('34 Dwarf Survival');
-    expect(field(root, 'next').hidden).toBe(false);
-    expect(field(root, 'next').textContent).toBe('Next point at 36: Expose Prey');
     const links = [...field(root, 'links').querySelectorAll('a')];
     expect(links.map((link) => [link.textContent, link.getAttribute('href'), link.dataset.testid])).toEqual([
-      ['Talents at level 34 ›', '#leveling', 'guide-answer-link-0'],
-      ['Your best in slot ›', '/bis/hunter/survival?band=30', 'guide-answer-link-1'],
+      ['Your best in slot ›', '/bis/hunter/survival', 'character-answer-link-0'],
+      ['Your character ›', '/character/us/normal/bow', 'character-answer-link-1'],
     ]);
     expect(field(root, 'message').hidden).toBe(true);
     expect(field(root, 'action').hidden).toBe(true);
   });
 
-  it('replaces the links on a repaint and hides next when the answer has none', () => {
+  it('replaces the links on a repaint', () => {
     const root = mountMarkup();
-    const links = [{ label: 'Survival Hunter ›', href: '/guides/hunter/survival' }];
-    paintGuideAnswer(
-      root,
-      { state: 'ready', character: BOW, next: 'x', links: [...links, ...links] },
-      () => undefined,
-    );
-    paintGuideAnswer(root, { state: 'ready', character: BOW, links }, () => undefined);
+    const links = [{ label: 'Your best in slot ›', href: '/bis/hunter/survival' }];
+    paintCharacterAnswer(root, { state: 'ready', character: BOW, links: [...links, ...links] }, () => undefined);
+    paintCharacterAnswer(root, { state: 'ready', character: BOW, links }, () => undefined);
     expect(field(root, 'links').querySelectorAll('a')).toHaveLength(1);
-    expect(field(root, 'next').hidden).toBe(true);
   });
 
   it('paints no character: the message and the setup link, no who', () => {
     const root = mountMarkup();
-    paintGuideAnswer(
+    paintCharacterAnswer(
       root,
       {
         state: 'none',
@@ -129,7 +111,7 @@ describe('paintGuideAnswer', () => {
   it('paints an error as an alert whose action retries', () => {
     const root = mountMarkup();
     const retry = vi.fn();
-    paintGuideAnswer(
+    paintCharacterAnswer(
       root,
       { state: 'error', message: 'We could not load your character.', retry: 'Try again' },
       retry,
@@ -143,8 +125,8 @@ describe('paintGuideAnswer', () => {
 
   it('paints an unknown spec with the selector action, and drops the alert role', () => {
     const root = mountMarkup();
-    paintGuideAnswer(root, { state: 'error', message: 'x', retry: 'Try again' }, () => undefined);
-    paintGuideAnswer(
+    paintCharacterAnswer(root, { state: 'error', message: 'x', retry: 'Try again' }, () => undefined);
+    paintCharacterAnswer(
       root,
       { state: 'unknown', message: "Bow's spec is not known yet.", linkLabel: 'Choose a character' },
       () => undefined,
@@ -156,14 +138,14 @@ describe('paintGuideAnswer', () => {
 
   it('hides the whole answer when hidden', () => {
     const root = mountMarkup();
-    paintGuideAnswer(root, { state: 'hidden' }, () => undefined);
+    paintCharacterAnswer(root, { state: 'hidden' }, () => undefined);
     expect(root.hidden).toBe(true);
     expect(root.dataset.state).toBe('hidden');
   });
 
   it('throws on markup missing a field, naming it', () => {
     const root = document.createElement('div');
-    expect(() => paintGuideAnswer(root, { state: 'hidden' }, () => undefined)).toThrow('[data-field="who"]');
+    expect(() => paintCharacterAnswer(root, { state: 'hidden' }, () => undefined)).toThrow('[data-field="who"]');
   });
 });
 
@@ -171,16 +153,16 @@ describe('markSpecRows', () => {
   function rows(): HTMLElement {
     const scope = document.createElement('div');
     scope.innerHTML = ['hunter/survival', 'hunter/marksmanship']
-      .map((key) => `<a data-testid="guide-spec-row-${key}"><span data-your-spec hidden>Your spec</span></a>`)
+      .map((key) => `<a data-testid="bis-spec-row-${key}"><span data-your-spec hidden>Your spec</span></a>`)
       .join('');
     return scope;
   }
   const row = (scope: HTMLElement, key: string): HTMLElement =>
-    scope.querySelector<HTMLElement>(`[data-testid="guide-spec-row-${key}"]`)!;
+    scope.querySelector<HTMLElement>(`[data-testid="bis-spec-row-${key}"]`)!;
 
   it('marks the character’s spec row current with its tag shown, and no other', () => {
     const scope = rows();
-    markSpecRows(scope, 'hunter/survival');
+    markSpecRows(scope, 'hunter/survival', 'bis-spec-row-');
     expect(row(scope, 'hunter/survival').getAttribute('aria-current')).toBe('true');
     expect(row(scope, 'hunter/survival').querySelector<HTMLElement>('[data-your-spec]')!.hidden).toBe(false);
     expect(row(scope, 'hunter/marksmanship').hasAttribute('aria-current')).toBe(false);
@@ -191,70 +173,11 @@ describe('markSpecRows', () => {
 
   it('unmarks every row when the answer names nobody', () => {
     const scope = rows();
-    markSpecRows(scope, 'hunter/survival');
-    markSpecRows(scope, undefined);
+    markSpecRows(scope, 'hunter/survival', 'bis-spec-row-');
+    markSpecRows(scope, undefined, 'bis-spec-row-');
     expect(scope.querySelectorAll('[aria-current]')).toHaveLength(0);
     expect([...scope.querySelectorAll<HTMLElement>('[data-your-spec]')].every((tag) => tag.hidden)).toBe(
       true,
     );
-  });
-});
-
-describe('mountGuideAnswer', () => {
-  function character(name: string, className: string, spec: string, level: number): MeCharacter {
-    return {
-      key: `us/normal/${name.toLowerCase()}`,
-      region: 'us',
-      ruleset: 'normal',
-      name,
-      class: className,
-      spec,
-      level,
-    };
-  }
-  const armsy = character('Armsy', 'Warrior', 'Arms', 60);
-  const bow = character('Bow', 'Hunter', 'Survival', 34);
-  const seen: (GuideCharacter | null)[] = [];
-
-  beforeEach(() => {
-    vi.useFakeTimers();
-    localStorage.clear();
-    seen.length = 0;
-    session = {
-      user: { id: 1, battletag: null, email: null, role: 'user', anonymize: false },
-      characters: [armsy, bow],
-      guilds: [],
-    } as Me;
-    onGuideCharacter((found) => seen.push(found));
-  });
-  afterEach(() => {
-    delete document.documentElement.dataset.session;
-    resetGuideCharacter();
-    vi.useRealTimers();
-  });
-
-  it('stays hidden and publishes nobody with no session hint', () => {
-    const root = mountMarkup();
-    mountGuideAnswer();
-    expect(root.dataset.state).toBe('hidden');
-    expect(seen).toEqual([null]);
-  });
-
-  it('answers for the header selector’s character and follows its changes (bug B1)', async () => {
-    document.documentElement.dataset.session = '1';
-    writeCurrent(pointerForCharacter(bow));
-    const root = mountMarkup();
-    mountGuideAnswer();
-    await vi.advanceTimersByTimeAsync(5);
-    expect(field(root, 'name').textContent).toBe('Bow');
-    expect(field(root, 'next').textContent).toBe('Next point at 36: Expose Prey');
-    expect(seen.at(-1)?.name).toBe('Bow');
-
-    writeCurrent(pointerForCharacter(armsy));
-    window.dispatchEvent(new Event(CURRENT_CHARACTER_CHANGED));
-    await vi.advanceTimersByTimeAsync(5);
-    expect(field(root, 'name').textContent).toBe('Armsy');
-    expect(field(root, 'links').textContent).toContain('Arms Warrior ›');
-    expect(seen.at(-1)?.name).toBe('Armsy');
   });
 });

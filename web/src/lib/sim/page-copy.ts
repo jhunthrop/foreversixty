@@ -28,7 +28,6 @@ export const simPageCopy = {
   },
   bisSet: {
     dps: (figure: string): string => `${figure} DPS`,
-    guide: 'Guide',
     bis: 'BiS',
     /** The panel's head link: every stat's weight for one spec. */
     weights: 'All stat weights',

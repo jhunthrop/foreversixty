@@ -1,12 +1,11 @@
 // web/src/lib/search/read-build.ts
 // Build-time reads for the W3-C8 static files (`pages/data/[build]/…`): the active build's class
-// items and talent files, straight off data/builds/<build>/ the way `lib/bis/load.ts` reads the
+// items, straight off data/builds/<build>/ the way `lib/bis/load.ts` reads the
 // BiS inputs. A build with no data yields empty lists, so a fixture checkout emits no files.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import activeBuild from '../../data/active-build.json';
-import type { TalentFile } from '../game/types';
 import { loadBisFile, loadLootFile, readSpecCatalog } from '../bis/load';
 import type { ClassItemsInput } from './search-index';
 import type { BisFile } from '../bis/types';
@@ -42,11 +41,6 @@ export function readClassItems(build: string): ClassItemsInput[] {
     const file = readJson<{ class_slug: string; items: ClassItemsInput['items'] }>(path.join(dir, name));
     return { classSlug: file.class_slug, items: file.items };
   });
-}
-
-export function readTalentFiles(build: string): TalentFile[] {
-  const dir = path.join(buildDir(build), 'talents');
-  return jsonFiles(dir).map((name) => readJson<TalentFile>(path.join(dir, name)));
 }
 
 export function readBisFiles(build: string): BisFile[] {

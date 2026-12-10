@@ -1,6 +1,6 @@
 // web/src/lib/not-found/answer.test.ts
-// The 404's signed-in answer (pages spec 2026-11-08 §4.4, ruling Q6): your guide, your best in
-// slot at your level band, then the smaller Your character; every other state the guides'.
+// The 404's signed-in answer (pages spec 2026-11-08 §4.4, ruling Q6): your best in slot (the
+// level 60 raid page), then the smaller Your character; every other state the shared answer's.
 import { describe, expect, it } from 'vitest';
 import type { MeCharacter } from '../account/api';
 import { answerCopy } from '../account/answer-copy';
@@ -19,19 +19,18 @@ const felsnap: MeCharacter = {
 };
 
 describe('the 404 answer', () => {
-  it('links your guide, your best in slot at your band, then your character', () => {
+  it('links your raid best in slot, then your character, and no guide (raid first)', () => {
     const answer = notFoundAnswerFrom({ characters: [felsnap], main_character_key: felsnap.key }, null);
     expect(answer.state).toBe('ready');
     if (answer.state !== 'ready') return;
     expect(answer.links).toEqual([
-      { label: 'Beast Mastery Hunter ›', href: '/guides/hunter/beast-mastery' },
-      { label: `${answerCopy.bis} ›`, href: '/bis/hunter/beast-mastery?band=30' },
+      { label: `${answerCopy.bis} ›`, href: '/bis/hunter/beast-mastery' },
       { label: 'Your character ›', href: '/character/us/normal/felsnap' },
     ]);
     expect(answer.links[CHARACTER_LINK_INDEX]?.label).toBe('Your character ›');
   });
 
-  it('keeps the guides answer for every other state', () => {
+  it('keeps the shared answer for every other state', () => {
     expect(notFoundAnswerFrom(null, null)).toEqual({ state: 'hidden' });
     expect(notFoundAnswerFrom(null, null, true).state).toBe('error');
     expect(notFoundAnswerFrom({ characters: [] }, null).state).toBe('none');

@@ -21,7 +21,7 @@ import { specKeyFor, type LandingConfig } from './landing-config';
 
 export const BAND_PARAM = 'band';
 const BAND_STORAGE_KEY = 'fs.bisBand';
-/** The spec rows' testid prefix: `bis-spec-row-<class>/<spec>` (components/guides/GuideSpecRow.astro). */
+/** The spec rows' testid prefix: `bis-spec-row-<class>/<spec>` (components/bis/SpecRow.astro). */
 export const SPEC_ROW_PREFIX = 'bis-spec-row-';
 
 function readStoredBand(): number | null {

@@ -41,9 +41,9 @@ describe('SideNav', () => {
   });
 
   it('marks the current door with aria-current', async () => {
-    const doc = await renderDoc('/guides/mage/fire');
+    const doc = await renderDoc('/bis/mage/fire');
     const current = [...doc.querySelectorAll('[aria-current="page"]')].map((a) => text(a));
-    expect(current).toEqual(['Guides']);
+    expect(current).toEqual(['Best in slot']);
   });
 
   it('leaves the lookup, the account control and the footer to the top bar (spec 2026-12-07 2)', async () => {
@@ -54,7 +54,7 @@ describe('SideNav', () => {
   });
 
   it("writes on the book's paper: group heads are .grp-h, nothing paints an inline ground", async () => {
-    const doc = await renderDoc('/guides');
+    const doc = await renderDoc('/bis');
     expect([...doc.querySelectorAll('h2')].every((h) => h.classList.contains('grp-h'))).toBe(true);
     const inline = [...doc.querySelectorAll('[style]')].filter((el) =>
       /background/i.test(el.getAttribute('style') ?? ''),

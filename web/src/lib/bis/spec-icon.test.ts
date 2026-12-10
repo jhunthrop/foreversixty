@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import activeBuild from '../../data/active-build.json';
-import { appGuideIndex, appGuides, appTiers } from '../app-data/app-files';
+import { appTiers } from '../app-data/app-files';
 import { specIconSrc } from '../guild/raid-spec';
 import { dataUrl } from '../game/load';
 import { SPEC_BY_KEY, SPEC_ICON_BUILD, SPECS } from '../sim/specs';
@@ -81,7 +81,7 @@ describe('the spec-icon map', () => {
 });
 
 describe('every surface resolves through the map', () => {
-  it('the spec catalogue the pages read (BiS, guides, tiers, header, search, og)', () => {
+  it('the spec catalogue the pages read (BiS, tiers, header, search, og)', () => {
     for (const entry of readSpecCatalog()) expect(entry.icon, entry.spec).toBe(SPEC_BY_KEY[entry.spec].icon);
   });
 
@@ -101,13 +101,7 @@ describe('every surface resolves through the map', () => {
     }
   });
 
-  it.skipIf(!hasBuild)("the apps' guide, guide index and tier files", () => {
-    for (const guide of appGuides(activeBuild.build))
-      expect(guide.icon, guide.spec).toBe(SPEC_BY_KEY[guide.spec].icon);
-    const index = appGuideIndex(activeBuild.build);
-    for (const row of index.classes.flatMap((c) => c.specs)) {
-      expect(row.icon, row.spec).toBe(SPEC_BY_KEY[row.spec].icon);
-    }
+  it.skipIf(!hasBuild)("the apps' tier file", () => {
     const tiers = appTiers(activeBuild.build);
     for (const roles of Object.values(tiers.factions)) {
       for (const list of Object.values(roles)) {

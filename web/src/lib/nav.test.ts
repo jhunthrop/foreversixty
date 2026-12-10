@@ -16,10 +16,8 @@ describe('side nav model', () => {
     expect(pairs(tools.doors)).toEqual([
       ['Home', '/'],
       ['Best in slot', '/bis'],
-      ['Guides', '/guides'],
       ['Tier list', '/tiers'],
       ['Sim', '/sim'],
-      ['Planner', '/planner'],
     ]);
     expect(pairs(logs.doors)).toEqual([
       ['Upload a log', '/logs'],
@@ -46,10 +44,10 @@ describe('side nav model', () => {
   });
 
   it('marks a sub-path current for its door and Home only on /', () => {
-    const guides = NAV_SECTIONS[0].doors[2];
+    const bis = NAV_SECTIONS[0].doors[1];
     const home = NAV_SECTIONS[0].doors[0];
-    expect(isCurrent(guides, '/guides/mage/fire')).toBe(true);
-    expect(isCurrent(guides, '/guidesx')).toBe(false);
+    expect(isCurrent(bis, '/bis/mage/fire')).toBe(true);
+    expect(isCurrent(bis, '/bisx')).toBe(false);
     expect(isCurrent(home, '/')).toBe(true);
     expect(isCurrent(home, '/bis')).toBe(false);
   });

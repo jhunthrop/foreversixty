@@ -10,7 +10,6 @@ import { openBis } from './bis-page';
 import { openBisLanding } from './bis-landing-page';
 import { openCharacter, type CharacterState } from './character-page';
 import { openConnectState } from './connect-page';
-import { openGuidesState } from './guides-page';
 import { openGuildState } from './guild-parity';
 import { openHome } from './home-page';
 import { openLogsState } from './logs-parity';
@@ -52,9 +51,6 @@ export const FRAME_PAGES: readonly FramePage[] = [
   { id: 'home', open: (page) => openHome(page, {}) },
   { id: 'bis-landing', open: (page) => openBisLanding(page, '/bis', 'out') },
   { id: 'bis', open: (page) => openBis(page, '/bis/hunter/marksmanship/60') },
-  { id: 'guides', open: (page) => openGuidesState(page, '/guides', 'out') },
-  { id: 'guides-class', open: (page) => openGuidesState(page, '/guides/hunter', 'out') },
-  { id: 'guides-spec', open: (page) => openGuidesState(page, '/guides/hunter/survival', 'out') },
   { id: 'tiers', open: (page) => openTiersState(page, 'dps') },
   { id: 'sim', open: (page) => openSimState(page, 'landing-out') },
   { id: 'sim-result', open: (page) => openSimState(page, 'result') },

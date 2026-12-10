@@ -92,20 +92,20 @@ describe('the shells', () => {
   });
 
   // SEO lane 2026-11-15: the rail's spec lines carry the set's DPS, its top stats and the spec's
-  // guide and BiS links in the server HTML, from the build's own BiS files.
-  it('sim.astro server-renders every spec line with its DPS, stats, guide and BiS link', async () => {
+  // BiS links in the server HTML, from the build's own BiS files.
+  it('sim.astro server-renders every spec line with its DPS, stats and BiS link, and no guide link', async () => {
     const html = await container.renderToString(Sim);
     const rail = loadBisSetRail(activeBuild.build);
     const specs = rail.flatMap((klass) => klass.specs);
     expect(specs.length).toBeGreaterThan(0);
     expect(html.match(/data-testid="sim-bis-spec"/g)?.length).toBe(specs.length);
     for (const spec of specs) {
-      expect(html, spec.guideHref).toContain(`href="${spec.guideHref}"`);
       expect(html, spec.bisHref).toContain(`href="${spec.bisHref}"`);
       if (spec.dps !== null) expect(html, spec.name).toContain(`${spec.dps} DPS`);
       for (const stat of spec.stats) expect(html, stat.label).toContain(stat.label);
     }
     expect(html).toContain('href="/sim/weights"');
+    expect(html).not.toContain('href="/guides');
   });
 
   // The page is the tool head and the grid's mount on the flat primitives (b6ab00174): no view-gap
