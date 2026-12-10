@@ -31,7 +31,7 @@ enum MenuDestination: String, Hashable, Identifiable, CaseIterable {
 
     var id: String { rawValue }
 
-    /// The row's glyph in the drawer: the website's UI icon set (Brand.xcassets/Vectors/icon-*).
+    /// The row's glyph in the drawer: the website's UI icon set (Brand.xcassets/Ledger/icon-*).
     var glyph: String {
         switch self {
         case .guides: "icon-guides"
