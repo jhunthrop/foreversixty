@@ -103,7 +103,12 @@ type Summary struct {
 	// know whether to exclude Output. Nothing else in this package reads
 	// them; they are carried through from Snapshot's own f fight.Fight.
 	EncounterID int64 `json:"encounter_id,omitempty"`
-	Difficulty  int64 `json:"difficulty,omitempty"`
+	// EncounterName is the name ENCOUNTER_START gave the encounter. A fight's events do not
+	// carry it (the Parquet schema has no column for the payload), so this is how a live
+	// bundle tells the ingest what the pull was called; a client's encounter table lacks
+	// new raids' bosses, and the boss unit's name is not always the encounter's.
+	EncounterName string `json:"encounter_name,omitempty"`
+	Difficulty    int64  `json:"difficulty,omitempty"`
 	// Kill is omitempty: absent means not a kill, the same assumption
 	// every existing consumer of a Summary already makes (fight.Fight's
 	// own Kill has no such convention to inherit, since Fight is never
@@ -168,11 +173,14 @@ type Accumulator struct {
 	// creatureCasts is the creature that last cast each spell name, so a boss debuff the
 	// game writes as its carrier's own aura can be laid at the caster's door (blame.go).
 	creatureCasts map[string]string
-	casts         map[castKey]*castRow
-	pending       map[castKey]time.Time
-	exchanges     map[exchangeKey]*ExchangeRow
-	resources     map[resourceKey]*resourceTrack
-	threat        map[string]float64
+	// playerCasts is the spell names each player cast, so a sourceless backlash of their
+	// own spell (Shadow Word: Death) reads as theirs (blame.go).
+	playerCasts map[string]map[string]bool
+	casts       map[castKey]*castRow
+	pending     map[castKey]time.Time
+	exchanges   map[exchangeKey]*ExchangeRow
+	resources   map[resourceKey]*resourceTrack
+	threat      map[string]float64
 	// threatBy is per-target threat: player guid -> enemy guid -> the pair.
 	threatBy map[string]map[string]*threatPair
 	// engaged is the last instant each hostile unit dealt or took damage,
@@ -216,6 +224,7 @@ func New(o Options) *Accumulator {
 		auras:           map[auraKey]*auraTrack{},
 		spellNames:      map[int64]string{},
 		creatureCasts:   map[string]string{},
+		playerCasts:     map[string]map[string]bool{},
 		casts:           map[castKey]*castRow{},
 		pending:         map[castKey]time.Time{},
 		exchanges:       map[exchangeKey]*ExchangeRow{},
@@ -466,6 +475,9 @@ func (a *Accumulator) Snapshot(f fight.Fight, engineVersion string) Summary {
 	s.Mechanics = a.mechanicsBlock(s.Deaths)
 	s.Phases = a.phaseRows(s.DurationMS)
 	s.Roster = a.rosterRows(f, s)
+	if f.Kind == fight.Encounter {
+		s.EncounterName = f.Name
+	}
 	return s
 }
 

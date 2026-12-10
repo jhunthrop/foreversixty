@@ -4,7 +4,48 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/logs/engine/event"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
+
+// Shadow Word: Death's backlash is written with no source at all, so report intw7rravd2v's
+// Gloomlurker pull 4 read Cue Bensis's death as "(Environment)". A sourceless spell hit
+// named for a spell the victim cast in the fight is the victim's own; a sourceless hit of
+// a spell they never cast, and a real ENVIRONMENTAL_DAMAGE line, keep no source.
+func TestASourcelessBacklashOfTheVictimsOwnSpellIsTheirs(t *testing.T) {
+	o, reg := opts(t)
+	a := New(o)
+	a.Start(at(0))
+	sourceless := func(sec float64, victim string, id int64, name string, amount, overkill int64) event.Event {
+		e := dmg(sec, units.NoGUID, victim, id, name, amount, overkill)
+		e.Dest.Flags = 0x512
+		return e
+	}
+	fall := sourceless(5, hunter, event.EnvironmentalSpellID, "Falling", 900, 100)
+	fall.Name = "ENVIRONMENTAL_DAMAGE"
+	for _, e := range []event.Event{
+		cast(1, mage, boss, 1309636, "Shadow Word: Death"),
+		sourceless(2, mage, 1309598, "Shadow Word: Death", 4732, 968),
+		{Time: at(2), Kind: event.Death, Name: "UNIT_DIED", Dest: event.Unit{GUID: mage, Flags: 0x512}},
+		sourceless(3, hunter, 1309598, "Shadow Word: Death", 500, 0),
+		fall,
+		{Time: at(5), Kind: event.Death, Name: "UNIT_DIED", Dest: event.Unit{GUID: hunter, Flags: 0x512}},
+	} {
+		reg.Observe(e)
+		a.Add(e)
+	}
+	s := a.Snapshot(fixtureFight(), "test")
+	if len(s.Deaths) != 2 {
+		t.Fatalf("deaths = %d, want 2", len(s.Deaths))
+	}
+	if kb := s.Deaths[0].KillingBlow; kb == nil || kb.SourceGUID != mage || kb.SpellName != "Shadow Word: Death" {
+		t.Errorf("killing blow = %+v, want the priest's own Shadow Word: Death", kb)
+	}
+	for _, hit := range s.Deaths[1].Last {
+		if hit.SourceGUID != units.NoGUID {
+			t.Errorf("hit %+v on a player who never cast it, want no source", hit)
+		}
+	}
+}
 
 // The game writes some boss debuffs as the carrier's own aura: Ancient of Decay casts
 // Mycosis (1258747) and every tick of the Mycosis debuff (1258971) names the player who
