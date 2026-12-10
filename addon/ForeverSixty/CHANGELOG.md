@@ -1,5 +1,9 @@
 # Forever Sixty
 
+## 2.0.63
+
+Data for client build 1.60.1.71346: the item, talent and spell tables the addon ships were regenerated for the new client by the client watcher. Nothing else changed.
+
 ## 2.0.62
 
 A new look: every window is rebuilt in the dark leather and gilt of the website. Raid role lines count who is Going, with the Late in brackets beside them, and the raid answers read as they do on the site and in Discord.

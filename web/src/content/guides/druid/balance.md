@@ -3,9 +3,9 @@ title: Balance Druid in Forever
 classSlug: druid
 spec: balance
 role: dps
-build: 'FS1:1.60.1.71309:druid:night-elf:5532220115101301/0/555301:'
+build: 'FS1:1.60.1.71346:druid:night-elf:5532220115101301/0/555301:'
 buildWhy: 'Heart of the Wild and Reflection keep your mana up for questing'
-raidBuild: 'FS1:1.60.1.71309:druid:night-elf:5532220115001351/0/525003:'
+raidBuild: 'FS1:1.60.1.71346:druid:night-elf:5532220115001351/0/525003:'
 raidBuildWhy: 'Trades Reflection and most of Heart of the Wild for Dreamstate'
 recommendedRaces: [night-elf, tauren]
 statPriority:

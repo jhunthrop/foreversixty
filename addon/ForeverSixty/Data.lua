@@ -1307,7 +1307,7 @@ local hitCaps = {
 }
 
 ns.Data = {
-	build = "1.60.1.71309",
+	build = "1.60.1.71346",
 	classes = {
 		["druid"] = {
 			tabs = {

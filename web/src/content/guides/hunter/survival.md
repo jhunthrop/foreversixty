@@ -3,12 +3,12 @@ title: Survival Hunter in Forever
 classSlug: hunter
 spec: survival
 role: dps
-build: 'FS1:1.60.1.71309:hunter:night-elf:5/005005201/500230230050222151:'
+build: 'FS1:1.60.1.71346:hunter:night-elf:5/005005201/500230230050222151:'
 buildWhy: "Melee hunter: Lone Wolf, Predator's Edge and Lightning Reflexes"
 recommendedRaces: [night-elf, orc]
 styles:
   weave:
-    build: 'FS1:1.60.1.71309:hunter:night-elf:0/00530501114/500230230050221051:'
+    build: 'FS1:1.60.1.71346:hunter:night-elf:0/00530501114/500230230050221051:'
     buildWhy: 'Weave: 0/20/31, no Strider Kick'
     statPriority: [Hit, Critical strike, Attack speed, Agility, Strength, Attack power, Intellect]
     priority:
@@ -46,10 +46,10 @@ sources:
     url: https://foreversixty.gg/planner?class=hunter
     kind: datamined
   - label: 'Forever Sixty, spell values'
-    url: https://foreversixty.gg/data/1.60.1.71309/spellconst/hunter.json
+    url: https://foreversixty.gg/data/1.60.1.71346/spellconst/hunter.json
     kind: datamined
   - label: 'Forever Sixty, racial abilities'
-    url: https://foreversixty.gg/data/1.60.1.71309/races.json
+    url: https://foreversixty.gg/data/1.60.1.71346/races.json
     kind: datamined
   - label: 'Forever Sixty, stat weights'
     url: https://foreversixty.gg/sim/weights
