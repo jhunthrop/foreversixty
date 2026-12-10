@@ -111969,14 +111969,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 6461,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Mutanus the Devourer"
+                },
+                {
                   "item_id": 7712,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery: Arcanist Doan"
-                },
-                {
-                  "item_id": 13115,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -111992,9 +111992,9 @@
                   "source": "Tailoring"
                 },
                 {
-                  "item_id": 6901,
-                  "source_kind": "dungeon",
-                  "source": "Blackfathom Deeps: Old Serra'kis"
+                  "item_id": 271922,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
                 }
               ]
             },
@@ -112005,14 +112005,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 274611,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Primeval Elemental"
+                },
+                {
                   "item_id": 7054,
                   "source_kind": "crafted",
                   "source": "Tailoring"
-                },
-                {
-                  "item_id": 1716,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -112023,14 +112023,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 1974,
+                  "source_kind": "dungeon",
+                  "source": "Shadowfang Keep"
+                },
+                {
                   "item_id": 9448,
                   "source_kind": "dungeon",
                   "source": "Gnomeregan: Electrocutioner 6000"
-                },
-                {
-                  "item_id": 13119,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -112041,14 +112041,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10019,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
                   "item_id": 10765,
                   "source_kind": "dungeon",
                   "source": "Razorfen Downs: Amnennar the Coldbringer"
+                },
+                {
+                  "item_id": 10019,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 }
               ]
             },
@@ -112077,14 +112077,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 6910,
+                  "source_kind": "dungeon",
+                  "source": "Blackfathom Deeps: Aku'mai"
+                },
+                {
                   "item_id": 7760,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery"
-                },
-                {
-                  "item_id": 9407,
-                  "source_kind": "dungeon",
-                  "source": "Uldaman: Ironaya"
                 }
               ]
             },
@@ -112113,14 +112113,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 271915,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
+                },
+                {
                   "item_id": 273030,
                   "source_kind": "dungeon",
                   "source": "Excavation Site: Wetlands: Relic Guardian"
-                },
-                {
-                  "item_id": 273031,
-                  "source_kind": "world",
-                  "source": "Arcane Anomaly"
                 }
               ]
             },
@@ -112131,14 +112131,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 273031,
-                  "source_kind": "world",
-                  "source": "Arcane Anomaly"
-                },
-                {
                   "item_id": 273030,
                   "source_kind": "dungeon",
                   "source": "Excavation Site: Wetlands: Relic Guardian"
+                },
+                {
+                  "item_id": 271915,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
                 }
               ]
             },
@@ -112162,12 +112162,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 7713,
+                  "item_id": 274606,
                   "source_kind": "dungeon",
-                  "source": "Scarlet Monastery: Arcanist Doan"
+                  "source": "The Drowned City: Deathless Marrow"
                 },
                 {
-                  "item_id": 7714,
+                  "item_id": 7713,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery: Arcanist Doan"
                 }
@@ -112218,14 +112218,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 6461,
+                  "source_kind": "dungeon",
+                  "source": "Wailing Caverns: Mutanus the Devourer"
+                },
+                {
                   "item_id": 7712,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery: Arcanist Doan"
-                },
-                {
-                  "item_id": 13115,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -112236,14 +112236,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 4327,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
                   "item_id": 6832,
                   "source_kind": "quest",
                   "source": "Nothing But The Truth"
+                },
+                {
+                  "item_id": 272077,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -112254,14 +112254,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 274611,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Primeval Elemental"
+                },
+                {
                   "item_id": 7054,
                   "source_kind": "crafted",
                   "source": "Tailoring"
-                },
-                {
-                  "item_id": 1716,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -112272,14 +112272,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 1974,
+                  "source_kind": "dungeon",
+                  "source": "Shadowfang Keep"
+                },
+                {
                   "item_id": 9448,
                   "source_kind": "dungeon",
                   "source": "Gnomeregan: Electrocutioner 6000"
-                },
-                {
-                  "item_id": 13119,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -112290,14 +112290,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10019,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
                   "item_id": 10765,
                   "source_kind": "dungeon",
                   "source": "Razorfen Downs: Amnennar the Coldbringer"
+                },
+                {
+                  "item_id": 10019,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 }
               ]
             },
@@ -112326,14 +112326,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 6910,
+                  "source_kind": "dungeon",
+                  "source": "Blackfathom Deeps: Aku'mai"
+                },
+                {
                   "item_id": 7760,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery"
-                },
-                {
-                  "item_id": 9407,
-                  "source_kind": "dungeon",
-                  "source": "Uldaman: Ironaya"
                 }
               ]
             },
@@ -112362,14 +112362,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 272070,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
+                },
+                {
                   "item_id": 273030,
                   "source_kind": "dungeon",
                   "source": "Excavation Site: Wetlands: Relic Guardian"
-                },
-                {
-                  "item_id": 273031,
-                  "source_kind": "world",
-                  "source": "Arcane Anomaly"
                 }
               ]
             },
@@ -112380,14 +112380,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 273031,
-                  "source_kind": "world",
-                  "source": "Arcane Anomaly"
-                },
-                {
                   "item_id": 273030,
                   "source_kind": "dungeon",
                   "source": "Excavation Site: Wetlands: Relic Guardian"
+                },
+                {
+                  "item_id": 272070,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -112411,12 +112411,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 7713,
+                  "item_id": 274606,
                   "source_kind": "dungeon",
-                  "source": "Scarlet Monastery: Arcanist Doan"
+                  "source": "The Drowned City: Deathless Marrow"
                 },
                 {
-                  "item_id": 7714,
+                  "item_id": 7713,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery: Arcanist Doan"
                 }
@@ -112460,13 +112460,13 @@
         },
         "weights": {
           "spell_power": 1.0,
-          "intellect": 0.893,
-          "crit": 0.191,
-          "hit": 0.352,
-          "spell_haste": -3.192,
+          "intellect": 0.94,
+          "crit": 0.202,
+          "hit": 0.359,
+          "spell_haste": -2.729,
           "nature_power": 0.885,
-          "spirit": 1.202,
-          "mp5": 3.094
+          "spirit": 1.197,
+          "mp5": 8.449
         },
         "hit_to_cap": {
           "alliance": {
@@ -112554,14 +112554,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 274613,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Var'Taka"
+                },
+                {
                   "item_id": 271921,
                   "source_kind": "rep",
                   "source": "Theramore Expeditionary Force"
-                },
-                {
-                  "item_id": 13860,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
                 }
               ]
             },
@@ -112728,9 +112728,9 @@
               ]
             },
             "trinket2": {
-              "item_id": 744,
-              "source_kind": "quest",
-              "source": "Sweet Amber",
+              "item_id": 276744,
+              "source_kind": "dungeon",
+              "source": "Alcaz Prison: Blazeroar",
               "chance": null,
               "alternatives": [
                 {
@@ -112739,9 +112739,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 18951,
+                  "source_kind": "quest",
+                  "source": "Look at the Size of It!"
                 }
               ]
             },
@@ -112757,9 +112757,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 11750,
+                  "item_id": 287025,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Pyromancer Loregrain"
+                  "source": "Alcaz Prison: Strashaz Enchantress"
                 }
               ]
             },
@@ -112849,9 +112849,9 @@
                   "source": "Wanted: Vile Priestess Hexx and Her Minions"
                 },
                 {
-                  "item_id": 272076,
-                  "source_kind": "vendor",
-                  "source": "Creeg Bothunk"
+                  "item_id": 274613,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Var'Taka"
                 }
               ]
             },
@@ -112898,12 +112898,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 252550,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 11665,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ok'thor the Breaker"
                 },
                 {
-                  "item_id": 252585,
+                  "item_id": 252550,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 }
@@ -112970,32 +112970,32 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19519,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
-                },
-                {
                   "item_id": 17768,
                   "source_kind": "quest",
                   "source": "Vyletongue Corruption"
+                },
+                {
+                  "item_id": 10634,
+                  "source_kind": "dungeon",
+                  "source": "Sunken Temple: Atal'ai Warrior"
                 }
               ]
             },
             "finger2": {
-              "item_id": 11824,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ok'thor the Breaker",
-              "chance": 0.15,
+              "item_id": 19519,
+              "source_kind": "rep",
+              "source": "Warsong Outriders",
+              "chance": null,
               "alternatives": [
-                {
-                  "item_id": 19519,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
-                },
                 {
                   "item_id": 17768,
                   "source_kind": "quest",
                   "source": "Vyletongue Corruption"
+                },
+                {
+                  "item_id": 10634,
+                  "source_kind": "dungeon",
+                  "source": "Sunken Temple: Atal'ai Warrior"
                 }
               ]
             },
@@ -113011,27 +113011,27 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 18951,
+                  "item_id": 20503,
                   "source_kind": "quest",
-                  "source": "Look at the Size of It!"
+                  "source": "Da Voodoo"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 20503,
-              "source_kind": "quest",
-              "source": "Da Voodoo",
+              "item_id": 276744,
+              "source_kind": "dungeon",
+              "source": "Alcaz Prison: Blazeroar",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 18951,
-                  "source_kind": "quest",
-                  "source": "Look at the Size of It!"
-                },
-                {
-                  "item_id": 11302,
+                  "item_id": 1713,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 20503,
+                  "source_kind": "quest",
+                  "source": "Da Voodoo"
                 }
               ]
             },
@@ -113047,9 +113047,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 20556,
-                  "source_kind": "quest",
-                  "source": "Da Voodoo"
+                  "item_id": 287025,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Strashaz Enchantress"
                 }
               ]
             },
@@ -113087,7 +113087,7 @@
             6440,
             19523,
             271903,
-            744,
+            276744,
             17780,
             17718
           ],
@@ -113102,9 +113102,9 @@
             220847,
             22240,
             6440,
-            11824,
+            19519,
             272061,
-            20503,
+            276744,
             17780,
             17718
           ]
@@ -113330,9 +113330,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12543,
-                  "source_kind": "quest",
-                  "source": "The Princess's Surprise"
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 },
                 {
                   "item_id": 13001,
@@ -113348,14 +113348,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
+                },
+                {
                   "item_id": 12543,
                   "source_kind": "quest",
                   "source": "The Princess's Surprise"
-                },
-                {
-                  "item_id": 13001,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -113366,12 +113366,12 @@
               "chance": 0.17,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 272438,
+                  "item_id": 272439,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
                 }
@@ -113384,12 +113384,12 @@
               "chance": 0.08,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 272438,
+                  "item_id": 272439,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
                 }
@@ -113537,9 +113537,9 @@
               ]
             },
             "wrist": {
-              "item_id": 227001,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
+              "item_id": 19595,
+              "source_kind": "rep",
+              "source": "Warsong Outriders",
               "chance": null,
               "alternatives": [
                 {
@@ -113548,9 +113548,9 @@
                   "source": "The Love Potion"
                 },
                 {
-                  "item_id": 19596,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 12626,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
                 }
               ]
             },
@@ -113573,20 +113573,20 @@
               ]
             },
             "waist": {
-              "item_id": 272399,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 227008,
+              "source_kind": "quest",
+              "source": "Just Compensation",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 12606,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Solakar Flamewreath"
+                },
                 {
                   "item_id": 16685,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Smolderthorn Mystic"
-                },
-                {
-                  "item_id": 18676,
-                  "source_kind": "world",
-                  "source": "The Windreaver"
                 }
               ]
             },
@@ -113602,9 +113602,9 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 22747,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 12756,
+                  "source_kind": "quest",
+                  "source": "Leggings of Arcana"
                 }
               ]
             },
@@ -113633,9 +113633,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12545,
-                  "source_kind": "quest",
-                  "source": "The Princess Saved?"
+                  "item_id": 13345,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Baron Rivendare"
                 },
                 {
                   "item_id": 13001,
@@ -113645,20 +113645,20 @@
               ]
             },
             "finger2": {
-              "item_id": 13345,
+              "item_id": 276073,
               "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
+              "source": "Scholomance: Vectus",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 13345,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Baron Rivendare"
+                },
                 {
                   "item_id": 12545,
                   "source_kind": "quest",
                   "source": "The Princess Saved?"
-                },
-                {
-                  "item_id": 13001,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -113669,12 +113669,12 @@
               "chance": 0.17,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 272438,
+                  "item_id": 272439,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
                 }
@@ -113773,13 +113773,13 @@
             14558,
             272411,
             15066,
-            227001,
+            19595,
             227006,
-            272399,
+            227008,
             252486,
             18102,
             272406,
-            13345,
+            276073,
             11832,
             11819,
             13205,
@@ -114948,14 +114948,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19507,
-                  "source_kind": "dungeon",
-                  "source": "Scarlet Monastery: High Inquisitor Fairbanks"
-                },
-                {
                   "item_id": 14432,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 19507,
+                  "source_kind": "dungeon",
+                  "source": "Scarlet Monastery: High Inquisitor Fairbanks"
                 }
               ]
             },
@@ -114971,9 +114971,9 @@
                   "source": "Theramore Expeditionary Force"
                 },
                 {
-                  "item_id": 6424,
+                  "item_id": 274613,
                   "source_kind": "dungeon",
-                  "source": "Uldaman: Ancient Treasure"
+                  "source": "The Drowned City: Var'Taka"
                 }
               ]
             },
@@ -114996,18 +114996,18 @@
               ]
             },
             "wrist": {
-              "item_id": 14429,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 274599,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: Zul'Alai",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13106,
+                  "item_id": 14429,
                   "source_kind": "world_drop",
                   "source": "World drop"
                 },
                 {
-                  "item_id": 14600,
+                  "item_id": 13106,
                   "source_kind": "world_drop",
                   "source": "World drop"
                 }
@@ -115020,12 +115020,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 8204,
+                  "item_id": 10011,
                   "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "source": "Tailoring"
                 },
                 {
-                  "item_id": 10011,
+                  "item_id": 10018,
                   "source_kind": "crafted",
                   "source": "Tailoring"
                 }
@@ -115038,14 +115038,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 286658,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Umbra"
+                },
+                {
                   "item_id": 20104,
                   "source_kind": "rep",
                   "source": "The League of Arathor"
-                },
-                {
-                  "item_id": 20119,
-                  "source_kind": "vendor",
-                  "source": "Samuel Hawke"
                 }
               ]
             },
@@ -115086,20 +115086,20 @@
               ]
             },
             "finger1": {
-              "item_id": 19515,
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
+              "item_id": 286651,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: \"Pyromancer\" Braxton",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 19515,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
+                },
                 {
                   "item_id": 2933,
                   "source_kind": "quest",
                   "source": "An Audience with the King"
-                },
-                {
-                  "item_id": 6750,
-                  "source_kind": "quest",
-                  "source": "Willix the Importer"
                 }
               ]
             },
@@ -115110,18 +115110,25 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 19515,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
+                },
+                {
                   "item_id": 2933,
                   "source_kind": "quest",
                   "source": "An Audience with the King"
-                },
-                {
-                  "item_id": 6750,
-                  "source_kind": "quest",
-                  "source": "Willix the Importer"
                 }
               ]
             },
             "trinket1": {
+              "item_id": 286646,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: Gill",
+              "chance": null,
+              "alternatives": []
+            },
+            "trinket2": {
               "item_id": 1713,
               "source_kind": "world_drop",
               "source": "World drop",
@@ -115203,9 +115210,9 @@
               ]
             },
             "back": {
-              "item_id": 272077,
-              "source_kind": "vendor",
-              "source": "Creeg Bothunk",
+              "item_id": 274613,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: Var'Taka",
               "chance": null,
               "alternatives": [
                 {
@@ -115214,9 +115221,9 @@
                   "source": "Uldaman: Ancient Treasure"
                 },
                 {
-                  "item_id": 4732,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 272078,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -115281,12 +115288,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20173,
-                  "source_kind": "rep",
-                  "source": "The Defilers"
+                  "item_id": 286658,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Umbra"
                 },
                 {
-                  "item_id": 20198,
+                  "item_id": 20173,
                   "source_kind": "rep",
                   "source": "The Defilers"
                 }
@@ -115329,42 +115336,49 @@
               ]
             },
             "finger1": {
+              "item_id": 286651,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: \"Pyromancer\" Braxton",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 281635,
+                  "source_kind": "quest",
+                  "source": "Greater Friend of the Library"
+                },
+                {
+                  "item_id": 1993,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 19512,
               "source_kind": "rep",
               "source": "Warsong Outriders",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 1993,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 281635,
+                  "source_kind": "quest",
+                  "source": "Greater Friend of the Library"
                 },
-                {
-                  "item_id": 1996,
-                  "source_kind": "world",
-                  "source": "Bloodscalp Witch Doctor"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 281635,
-              "source_kind": "quest",
-              "source": "Greater Friend of the Library",
-              "chance": null,
-              "alternatives": [
                 {
                   "item_id": 1993,
                   "source_kind": "world_drop",
                   "source": "World drop"
-                },
-                {
-                  "item_id": 1996,
-                  "source_kind": "world",
-                  "source": "Bloodscalp Witch Doctor"
                 }
               ]
             },
             "trinket1": {
+              "item_id": 286646,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: Gill",
+              "chance": null,
+              "alternatives": []
+            },
+            "trinket2": {
               "item_id": 1713,
               "source_kind": "world_drop",
               "source": "World drop",
@@ -115398,12 +115412,13 @@
             13115,
             16336,
             1981,
-            14429,
+            274599,
             867,
             10771,
             252465,
-            19515,
+            286651,
             281635,
+            286646,
             1713,
             870
           ],
@@ -115411,13 +115426,14 @@
             10574,
             10769,
             13115,
-            272077,
+            274613,
             14429,
             867,
             10771,
             252465,
+            286651,
             19512,
-            281635,
+            286646,
             1713,
             870
           ]
@@ -115425,22 +115441,22 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 2.0,
-          "agility": 1.453,
-          "crit": 1.677,
-          "hit": 3.11,
-          "melee_haste": 7.48,
-          "intellect": 3.256,
-          "spell_power": 1.11
+          "agility": 1.46,
+          "crit": 1.699,
+          "hit": 3.067,
+          "melee_haste": 7.993,
+          "intellect": 3.359,
+          "spell_power": 1.116
         },
         "hit_to_cap": {
           "alliance": {
             "hit": [
-              7.0,
+              6.1,
               9.0
             ],
             "white": null,
             "spell": [
-              14.0,
+              13.1,
               16.0
             ],
             "school": null
@@ -115488,14 +115504,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 276740,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Katerina the Cleaner"
+                },
+                {
                   "item_id": 17707,
                   "source_kind": "dungeon",
                   "source": "Maraudon: Princess Theradras"
-                },
-                {
-                  "item_id": 10769,
-                  "source_kind": "dungeon",
-                  "source": "Razorfen Downs: Mordresh Fire Eye"
                 }
               ]
             },
@@ -115686,9 +115702,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 276744,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Blazeroar"
+                },
+                {
+                  "item_id": 275009,
+                  "source_kind": "dungeon",
+                  "source": "Krol'dok Stronghold: Overlord Mugg"
                 }
               ]
             },
@@ -115699,9 +115720,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 275009,
+                  "source_kind": "dungeon",
+                  "source": "Krol'dok Stronghold: Overlord Mugg"
+                },
+                {
+                  "item_id": 276744,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Blazeroar"
                 }
               ]
             },
@@ -115717,9 +115743,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 2915,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 250613,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             }
@@ -115732,14 +115758,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 10630,
+                  "source_kind": "dungeon",
+                  "source": "Sunken Temple: Atal'ai Warrior"
+                },
+                {
                   "item_id": 12549,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths"
-                },
-                {
-                  "item_id": 17715,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
                 }
               ]
             },
@@ -115768,14 +115794,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17732,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Rotgrip"
-                },
-                {
                   "item_id": 11722,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Grizzle"
+                },
+                {
+                  "item_id": 17732,
+                  "source_kind": "dungeon",
+                  "source": "Maraudon: Rotgrip"
                 }
               ]
             },
@@ -115804,12 +115830,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 220844,
+                  "item_id": 220826,
                   "source_kind": "vendor",
                   "source": "PvP rank 6 · Stone Guard · Horde"
                 },
                 {
-                  "item_id": 220826,
+                  "item_id": 220844,
                   "source_kind": "vendor",
                   "source": "PvP rank 6 · Stone Guard · Horde"
                 }
@@ -115822,14 +115848,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 15092,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                },
-                {
                   "item_id": 9433,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 11917,
+                  "source_kind": "quest",
+                  "source": "Shizzle's Flyer"
                 }
               ]
             },
@@ -115845,9 +115871,9 @@
                   "source": "Maraudon: Landslide"
                 },
                 {
-                  "item_id": 20369,
-                  "source_kind": "quest",
-                  "source": "Da Voodoo"
+                  "item_id": 252547,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
@@ -115863,9 +115889,9 @@
                   "source": "Blackrock Depths: Ok'thor the Breaker"
                 },
                 {
-                  "item_id": 20174,
-                  "source_kind": "rep",
-                  "source": "The Defilers"
+                  "item_id": 13144,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
@@ -115899,9 +115925,9 @@
                   "source": "Avatar of Hakkar"
                 },
                 {
-                  "item_id": 252471,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 18697,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Old Treasure Chest"
                 }
               ]
             },
@@ -115912,9 +115938,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17713,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
+                  "item_id": 17768,
+                  "source_kind": "quest",
+                  "source": "Vyletongue Corruption"
                 },
                 {
                   "item_id": 11824,
@@ -115930,9 +115956,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17713,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
+                  "item_id": 17768,
+                  "source_kind": "quest",
+                  "source": "Vyletongue Corruption"
                 },
                 {
                   "item_id": 11824,
@@ -115948,9 +115974,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 275009,
+                  "source_kind": "dungeon",
+                  "source": "Krol'dok Stronghold: Overlord Mugg"
+                },
+                {
+                  "item_id": 286646,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Gill"
                 }
               ]
             },
@@ -115961,9 +115992,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 275009,
+                  "source_kind": "dungeon",
+                  "source": "Krol'dok Stronghold: Overlord Mugg"
+                },
+                {
+                  "item_id": 286646,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Gill"
                 }
               ]
             },
@@ -115979,9 +116015,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 2915,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 250613,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             }
@@ -116088,14 +116124,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 12103,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
+                },
+                {
                   "item_id": 22403,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Cannon Master Willey"
-                },
-                {
-                  "item_id": 1443,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -116106,12 +116142,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 271953,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
+                  "item_id": 13374,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Ramstein the Gorger"
                 },
                 {
-                  "item_id": 271954,
+                  "item_id": 271953,
                   "source_kind": "rep",
                   "source": "Theramore Expeditionary Force"
                 }
@@ -116142,14 +116178,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 252483,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
+                },
+                {
                   "item_id": 16688,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: General Drakkisath"
-                },
-                {
-                  "item_id": 15048,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
                 }
               ]
             },
@@ -116160,14 +116196,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13107,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 11962,
                   "source_kind": "quest",
                   "source": "The Love Potion"
-                },
-                {
-                  "item_id": 12546,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths"
                 }
               ]
             },
@@ -116178,14 +116214,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13255,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
+                },
+                {
                   "item_id": 271950,
                   "source_kind": "rep",
                   "source": "Theramore Expeditionary Force"
-                },
-                {
-                  "item_id": 14615,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance"
                 }
               ]
             },
@@ -116196,14 +116232,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13956,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Kirtonos the Herald"
+                },
+                {
                   "item_id": 20044,
                   "source_kind": "vendor",
                   "source": "Samuel Hawke"
-                },
-                {
-                  "item_id": 20046,
-                  "source_kind": "rep",
-                  "source": "The League of Arathor"
                 }
               ]
             },
@@ -116214,14 +116250,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 237819,
+                  "source_kind": "vendor",
+                  "source": "Illiyana Moonblaze"
+                },
+                {
                   "item_id": 252603,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
-                },
-                {
-                  "item_id": 237815,
-                  "source_kind": "vendor",
-                  "source": "Illiyana Moonblaze"
                 }
               ]
             },
@@ -116327,7 +116363,7 @@
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 },
                 {
-                  "item_id": 234568,
+                  "item_id": 234567,
                   "source_kind": "pvp",
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 }
@@ -116338,13 +116374,7 @@
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Magmus",
               "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 23199,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                }
-              ]
+              "alternatives": []
             }
           },
           "horde": {
@@ -117789,9 +117819,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 7720,
+                  "item_id": 9429,
                   "source_kind": "dungeon",
-                  "source": "Scarlet Monastery: High Inquisitor Whitemane"
+                  "source": "Uldaman"
                 }
               ]
             },
@@ -117802,14 +117832,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 1714,
+                  "source_kind": "dungeon",
+                  "source": "Zul'Farrak: Witch Doctor's Chest"
+                },
+                {
                   "item_id": 7722,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery: High Inquisitor Whitemane"
-                },
-                {
-                  "item_id": 10824,
-                  "source_kind": "quest",
-                  "source": "Bring the Light"
                 }
               ]
             },
@@ -117832,9 +117862,9 @@
               ]
             },
             "back": {
-              "item_id": 19532,
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
+              "item_id": 274613,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: Var'Taka",
               "chance": null,
               "alternatives": [
                 {
@@ -117843,9 +117873,9 @@
                   "source": "Theramore Expeditionary Force"
                 },
                 {
-                  "item_id": 6901,
-                  "source_kind": "dungeon",
-                  "source": "Blackfathom Deeps: Old Serra'kis"
+                  "item_id": 19533,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
                 }
               ]
             },
@@ -117910,14 +117940,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250559,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
-                },
-                {
                   "item_id": 252523,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
+                },
+                {
+                  "item_id": 250559,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -117958,6 +117988,24 @@
               ]
             },
             "finger1": {
+              "item_id": 286428,
+              "source_kind": "dungeon",
+              "source": "Krol'dok Stronghold: Bossman Toof",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 19524,
+                  "source_kind": "rep",
+                  "source": "Silverwing Sentinels"
+                },
+                {
+                  "item_id": 281635,
+                  "source_kind": "quest",
+                  "source": "Greater Friend of the Library"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 273031,
               "source_kind": "world",
               "source": "Arcane Anomaly",
@@ -117972,24 +118020,6 @@
                   "item_id": 9447,
                   "source_kind": "dungeon",
                   "source": "Gnomeregan: Electrocutioner 6000"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 19524,
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 9447,
-                  "source_kind": "dungeon",
-                  "source": "Gnomeregan: Electrocutioner 6000"
-                },
-                {
-                  "item_id": 281635,
-                  "source_kind": "quest",
-                  "source": "Greater Friend of the Library"
                 }
               ]
             },
@@ -118014,14 +118044,14 @@
               "chance": 0.2,
               "alternatives": [
                 {
+                  "item_id": 274606,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Deathless Marrow"
+                },
+                {
                   "item_id": 2816,
                   "source_kind": "dungeon",
                   "source": "Razorfen Kraul: Death Speaker Jargba"
-                },
-                {
-                  "item_id": 3415,
-                  "source_kind": "dungeon",
-                  "source": "Blackfathom Deeps"
                 }
               ]
             },
@@ -118057,9 +118087,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 7720,
+                  "item_id": 9429,
                   "source_kind": "dungeon",
-                  "source": "Scarlet Monastery: High Inquisitor Whitemane"
+                  "source": "Uldaman"
                 }
               ]
             },
@@ -118070,14 +118100,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 1714,
+                  "source_kind": "dungeon",
+                  "source": "Zul'Farrak: Witch Doctor's Chest"
+                },
+                {
                   "item_id": 7722,
                   "source_kind": "dungeon",
                   "source": "Scarlet Monastery: High Inquisitor Whitemane"
-                },
-                {
-                  "item_id": 10824,
-                  "source_kind": "quest",
-                  "source": "Bring the End"
                 }
               ]
             },
@@ -118100,9 +118130,9 @@
               ]
             },
             "back": {
-              "item_id": 19528,
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
+              "item_id": 274613,
+              "source_kind": "dungeon",
+              "source": "The Drowned City: Var'Taka",
               "chance": null,
               "alternatives": [
                 {
@@ -118111,9 +118141,9 @@
                   "source": "Creeg Bothunk"
                 },
                 {
-                  "item_id": 6901,
-                  "source_kind": "dungeon",
-                  "source": "Blackfathom Deeps: Old Serra'kis"
+                  "item_id": 19529,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
                 }
               ]
             },
@@ -118178,14 +118208,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 250559,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
-                },
-                {
                   "item_id": 252523,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
+                },
+                {
+                  "item_id": 250559,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -118226,6 +118256,24 @@
               ]
             },
             "finger1": {
+              "item_id": 286428,
+              "source_kind": "dungeon",
+              "source": "Krol'dok Stronghold: Bossman Toof",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 19520,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
+                },
+                {
+                  "item_id": 281635,
+                  "source_kind": "quest",
+                  "source": "Greater Friend of the Library"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 273031,
               "source_kind": "world",
               "source": "Arcane Anomaly",
@@ -118240,24 +118288,6 @@
                   "item_id": 279845,
                   "source_kind": "quest",
                   "source": "Opportunistic Education"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 19520,
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 279845,
-                  "source_kind": "quest",
-                  "source": "Opportunistic Education"
-                },
-                {
-                  "item_id": 9447,
-                  "source_kind": "dungeon",
-                  "source": "Gnomeregan: Electrocutioner 6000"
                 }
               ]
             },
@@ -118282,14 +118312,14 @@
               "chance": 0.2,
               "alternatives": [
                 {
+                  "item_id": 274606,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Deathless Marrow"
+                },
+                {
                   "item_id": 2816,
                   "source_kind": "dungeon",
                   "source": "Razorfen Kraul: Death Speaker Jargba"
-                },
-                {
-                  "item_id": 3415,
-                  "source_kind": "dungeon",
-                  "source": "Blackfathom Deeps"
                 }
               ]
             },
@@ -118318,13 +118348,14 @@
             9431,
             10769,
             19507,
-            19532,
+            274613,
             10020,
             252530,
             254037,
             7760,
             252533,
-            19524,
+            286428,
+            273031,
             1713,
             271905,
             7721,
@@ -118334,13 +118365,14 @@
             9431,
             10769,
             19507,
-            19528,
+            274613,
             10020,
             252530,
             254037,
             7760,
             252533,
-            19520,
+            286428,
+            273031,
             1713,
             272059,
             7721,
@@ -118415,20 +118447,20 @@
               ]
             },
             "back": {
-              "item_id": 11623,
+              "item_id": 274613,
               "source_kind": "dungeon",
-              "source": "Blackrock Depths: High Interrogator Gerstahn ",
+              "source": "The Drowned City: Var'Taka",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 271921,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
-                },
                 {
                   "item_id": 19531,
                   "source_kind": "rep",
                   "source": "Silverwing Sentinels"
+                },
+                {
+                  "item_id": 11623,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: High Interrogator Gerstahn "
                 }
               ]
             },
@@ -118451,9 +118483,9 @@
               ]
             },
             "wrist": {
-              "item_id": 254061,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 12546,
+              "source_kind": "dungeon",
+              "source": "Blackrock Depths",
               "chance": null,
               "alternatives": [
                 {
@@ -118511,14 +118543,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10807,
-                  "source_kind": "dungeon",
-                  "source": "Sunken Temple: Jammal'an the Prophet"
-                },
-                {
                   "item_id": 9474,
                   "source_kind": "dungeon",
                   "source": "Zul'Farrak: Shadowpriest Sezz'ziz"
+                },
+                {
+                  "item_id": 10807,
+                  "source_kind": "dungeon",
+                  "source": "Sunken Temple: Jammal'an the Prophet"
                 }
               ]
             },
@@ -118547,22 +118579,22 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 11824,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ok'thor the Breaker"
+                },
+                {
                   "item_id": 273031,
                   "source_kind": "world",
                   "source": "Arcane Anomaly"
-                },
-                {
-                  "item_id": 17768,
-                  "source_kind": "quest",
-                  "source": "Vyletongue Corruption"
                 }
               ]
             },
             "finger2": {
-              "item_id": 11824,
+              "item_id": 286428,
               "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ok'thor the Breaker",
-              "chance": 0.15,
+              "source": "Krol'dok Stronghold: Bossman Toof",
+              "chance": null,
               "alternatives": [
                 {
                   "item_id": 273031,
@@ -118570,9 +118602,9 @@
                   "source": "Arcane Anomaly"
                 },
                 {
-                  "item_id": 17768,
-                  "source_kind": "quest",
-                  "source": "Vyletongue Corruption"
+                  "item_id": 11824,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ok'thor the Breaker"
                 }
               ]
             },
@@ -118601,14 +118633,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 271903,
                   "source_kind": "rep",
                   "source": "Theramore Expeditionary Force"
+                },
+                {
+                  "item_id": 276744,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Blazeroar"
                 }
               ]
             },
@@ -118619,14 +118651,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17710,
-                  "source_kind": "dungeon",
-                  "source": "Maraudon: Princess Theradras"
-                },
-                {
                   "item_id": 17743,
                   "source_kind": "quest",
                   "source": "Corruption of Earth and Seed"
+                },
+                {
+                  "item_id": 17710,
+                  "source_kind": "dungeon",
+                  "source": "Maraudon: Princess Theradras"
                 }
               ]
             }
@@ -118687,20 +118719,20 @@
               ]
             },
             "back": {
-              "item_id": 11623,
+              "item_id": 274613,
               "source_kind": "dungeon",
-              "source": "Blackrock Depths: High Interrogator Gerstahn ",
+              "source": "The Drowned City: Var'Taka",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272076,
-                  "source_kind": "vendor",
-                  "source": "Creeg Bothunk"
+                  "item_id": 11623,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: High Interrogator Gerstahn "
                 },
                 {
-                  "item_id": 19121,
-                  "source_kind": "quest",
-                  "source": "Wanted: Vile Priestess Hexx and Her Minions"
+                  "item_id": 19527,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
                 }
               ]
             },
@@ -118729,12 +118761,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 254061,
+                  "item_id": 252543,
                   "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "source": "Leatherworking"
                 },
                 {
-                  "item_id": 252543,
+                  "item_id": 252573,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 }
@@ -118765,14 +118797,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12466,
-                  "source_kind": "dungeon",
-                  "source": "Sunken Temple: Morphaz"
-                },
-                {
                   "item_id": 252591,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
+                },
+                {
+                  "item_id": 12466,
+                  "source_kind": "dungeon",
+                  "source": "Sunken Temple: Morphaz"
                 }
               ]
             },
@@ -118824,16 +118856,16 @@
                   "source": "Blackrock Depths: Ok'thor the Breaker"
                 },
                 {
-                  "item_id": 17768,
-                  "source_kind": "quest",
-                  "source": "Vyletongue Corruption"
+                  "item_id": 273031,
+                  "source_kind": "world",
+                  "source": "Arcane Anomaly"
                 }
               ]
             },
             "finger2": {
-              "item_id": 273031,
-              "source_kind": "world",
-              "source": "Arcane Anomaly",
+              "item_id": 286428,
+              "source_kind": "dungeon",
+              "source": "Krol'dok Stronghold: Bossman Toof",
               "chance": null,
               "alternatives": [
                 {
@@ -118842,9 +118874,9 @@
                   "source": "Blackrock Depths: Ok'thor the Breaker"
                 },
                 {
-                  "item_id": 17768,
-                  "source_kind": "quest",
-                  "source": "Vyletongue Corruption"
+                  "item_id": 273031,
+                  "source_kind": "world",
+                  "source": "Arcane Anomaly"
                 }
               ]
             },
@@ -118860,9 +118892,9 @@
                   "source": "World drop"
                 },
                 {
-                  "item_id": 20503,
-                  "source_kind": "quest",
-                  "source": "Da Voodoo"
+                  "item_id": 272061,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -118873,14 +118905,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 272061,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 },
                 {
-                  "item_id": 20503,
-                  "source_kind": "quest",
-                  "source": "Da Voodoo"
+                  "item_id": 276744,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Blazeroar"
                 }
               ]
             },
@@ -118908,23 +118940,6 @@
           "alliance": [
             10630,
             22234,
-            11623,
-            940,
-            254061,
-            252551,
-            252477,
-            11841,
-            252472,
-            6440,
-            11824,
-            249473,
-            1713,
-            812
-          ],
-          "horde": [
-            10630,
-            22234,
-            11623,
             940,
             12546,
             252551,
@@ -118932,7 +118947,22 @@
             11841,
             252472,
             6440,
-            273031,
+            286428,
+            249473,
+            1713,
+            812
+          ],
+          "horde": [
+            10630,
+            22234,
+            940,
+            12546,
+            252551,
+            252477,
+            11841,
+            252472,
+            6440,
+            286428,
             249473,
             1713,
             812
@@ -118940,10 +118970,10 @@
         },
         "weights": {
           "healing_power": 1.0,
-          "intellect": 1.928,
-          "spirit": 0.854,
-          "mp5": 2.982,
-          "crit": 0.489
+          "intellect": 1.566,
+          "spirit": 0.702,
+          "mp5": 2.453,
+          "crit": 0.342
         },
         "hit_to_cap": {}
       },
@@ -119012,14 +119042,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 274613,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Var'Taka"
+                },
+                {
                   "item_id": 15421,
                   "source_kind": "quest",
                   "source": "In Dreams"
-                },
-                {
-                  "item_id": 18743,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Ghostly Citizen"
                 }
               ]
             },
@@ -119143,9 +119173,9 @@
                   "source": "Blackrock Spire: Urok Doomhowl"
                 },
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 }
               ]
             },
@@ -119161,9 +119191,9 @@
                   "source": "Blackrock Spire: Urok Doomhowl"
                 },
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 }
               ]
             },
@@ -119297,14 +119327,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 274613,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Var'Taka"
+                },
+                {
                   "item_id": 15421,
                   "source_kind": "quest",
                   "source": "In Dreams"
-                },
-                {
-                  "item_id": 18743,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Ghostly Citizen"
                 }
               ]
             },
@@ -119428,9 +119458,9 @@
                   "source": "Blackrock Spire: Urok Doomhowl"
                 },
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 }
               ]
             },
@@ -119446,9 +119476,9 @@
                   "source": "Blackrock Spire: Urok Doomhowl"
                 },
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 }
               ]
             },
@@ -151206,20 +151236,20 @@
               ]
             },
             "chest": {
-              "item_id": 22409,
+              "item_id": 280057,
               "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
+              "source": "Blackmaw Hold: Impaan the Imprisoner",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13314,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Ras Frostwhisper"
+                  "item_id": 15786,
+                  "source_kind": "quest",
+                  "source": "High Chief Winterfall"
                 },
                 {
-                  "item_id": 16666,
+                  "item_id": 22409,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
+                  "source": "Stratholme: Baron Rivendare"
                 }
               ]
             },
@@ -151248,14 +151278,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 867,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 17721,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
-                },
-                {
-                  "item_id": 12632,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -151266,14 +151296,14 @@
               "chance": 0.25,
               "alternatives": [
                 {
-                  "item_id": 11662,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Ok'thor the Breaker"
-                },
-                {
                   "item_id": 20047,
                   "source_kind": "rep",
                   "source": "The League of Arathor"
+                },
+                {
+                  "item_id": 18721,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Cannon Master Willey"
                 }
               ]
             },
@@ -151296,18 +151326,18 @@
               ]
             },
             "feet": {
-              "item_id": 22240,
+              "item_id": 11822,
               "source_kind": "dungeon",
-              "source": "Blackrock Depths: High Interrogator Gerstahn ",
+              "source": "Blackrock Depths: Golem Lord Argelmach",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11822,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Golem Lord Argelmach"
+                  "item_id": 10039,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 },
                 {
-                  "item_id": 10039,
+                  "item_id": 275606,
                   "source_kind": "crafted",
                   "source": "Tailoring"
                 }
@@ -151350,38 +151380,38 @@
               ]
             },
             "trinket1": {
-              "item_id": 13213,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Mother Smolderweb",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 249469,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
-                },
-                {
-                  "item_id": 13382,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
-                }
-              ]
-            },
-            "trinket2": {
               "item_id": 272438,
               "source_kind": "vendor",
               "source": "Pix Xizzix",
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
+                },
+                {
                   "item_id": 249469,
                   "source_kind": "crafted",
                   "source": "Enchanting"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 276744,
+              "source_kind": "dungeon",
+              "source": "Alcaz Prison: Blazeroar",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 13968,
-                  "source_kind": "quest",
-                  "source": "General Drakkisath's Demise"
+                  "item_id": 249469,
+                  "source_kind": "crafted",
+                  "source": "Enchanting"
                 }
               ]
             },
@@ -151533,14 +151563,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17721,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
-                },
-                {
                   "item_id": 231660,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 17721,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
                 }
               ]
             },
@@ -151569,14 +151599,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231664,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
                   "item_id": 252606,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
+                },
+                {
+                  "item_id": 231664,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
                 }
               ]
             },
@@ -151623,14 +151653,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 19325,
+                  "source_kind": "rep",
+                  "source": "Frostwolf Clan"
+                },
+                {
                   "item_id": 22433,
                   "source_kind": "dungeon",
                   "source": "Scholomance: Darkmaster Gandling"
-                },
-                {
-                  "item_id": 13001,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             },
@@ -151646,9 +151676,9 @@
                   "source": "Enchanting"
                 },
                 {
-                  "item_id": 19120,
-                  "source_kind": "quest",
-                  "source": "Job Opening: Guard Captain of Revantusk Village"
+                  "item_id": 276744,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Blazeroar"
                 }
               ]
             },
@@ -151664,9 +151694,9 @@
                   "source": "Enchanting"
                 },
                 {
-                  "item_id": 13968,
-                  "source_kind": "quest",
-                  "source": "For The Horde!"
+                  "item_id": 276744,
+                  "source_kind": "dungeon",
+                  "source": "Alcaz Prison: Blazeroar"
                 }
               ]
             },
@@ -151693,13 +151723,7 @@
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 228176,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
+              "alternatives": []
             }
           }
         },
@@ -151709,16 +151733,16 @@
             22403,
             19050,
             272411,
-            22409,
+            280057,
             19595,
             13255,
             18676,
             237815,
-            22240,
+            11822,
             22339,
             272406,
-            13213,
             272438,
+            276744,
             20069,
             23199
           ],
@@ -151743,10 +151767,10 @@
         },
         "weights": {
           "spell_power": 1.0,
-          "intellect": 0.198,
-          "crit": 0.717,
-          "hit": 1.255,
-          "spell_haste": 10.248,
+          "intellect": 0.207,
+          "crit": 0.724,
+          "hit": 1.265,
+          "spell_haste": 10.341,
           "nature_power": 0.879
         },
         "hit_to_cap": {
@@ -151754,7 +151778,7 @@
             "hit": null,
             "white": null,
             "spell": [
-              0.0,
+              0.2,
               16.0
             ],
             "school": null
@@ -151860,9 +151884,9 @@
                   "source": "Blackrock Depths: Gorosh the Dervish"
                 },
                 {
-                  "item_id": 12757,
-                  "source_kind": "quest",
-                  "source": "Breastplate of Bloodthirst"
+                  "item_id": 13944,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Darkmaster Gandling"
                 }
               ]
             },
@@ -151950,9 +151974,9 @@
                   "source": "Leatherworking"
                 },
                 {
-                  "item_id": 252468,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
+                  "item_id": 280078,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Gortek the Apprentice"
                 }
               ]
             },
@@ -151999,14 +152023,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 280060,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
                 },
                 {
-                  "item_id": 272439,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 280065,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
@@ -152017,14 +152041,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 280060,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
                 },
                 {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 280065,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
@@ -152155,11 +152179,6 @@
                   "item_id": 19582,
                   "source_kind": "rep",
                   "source": "Warsong Outriders"
-                },
-                {
-                  "item_id": 252539,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
                 }
               ]
             },
@@ -152278,14 +152297,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 280060,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
                 },
                 {
-                  "item_id": 11815,
+                  "item_id": 280065,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
+                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
@@ -152296,14 +152315,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11815,
+                  "item_id": 280060,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
+                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
                 },
                 {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 280065,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
@@ -152375,11 +152394,11 @@
         "weights": {
           "attack_power": 1.0,
           "strength": 2.2,
-          "agility": 1.456,
-          "crit": 2.397,
-          "melee_haste": 20.244,
-          "intellect": 1.653,
-          "spell_power": 0.886
+          "agility": 1.412,
+          "crit": 2.377,
+          "melee_haste": 20.899,
+          "intellect": 1.694,
+          "spell_power": 0.891
         },
         "hit_to_cap": {
           "alliance": {
@@ -152421,14 +152440,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 252605,
+                  "source_kind": "crafted",
+                  "source": "Leatherworking"
+                },
+                {
                   "item_id": 16693,
                   "source_kind": "dungeon",
                   "source": "Scholomance: Darkmaster Gandling"
-                },
-                {
-                  "item_id": 13390,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Postmaster Malown"
                 }
               ]
             },
@@ -152475,14 +152494,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13376,
+                  "item_id": 274613,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Magistrate Barthilas"
+                  "source": "The Drowned City: Var'Taka"
                 },
                 {
-                  "item_id": 271907,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
+                  "item_id": 15421,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
                 }
               ]
             },
@@ -152493,14 +152512,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 14138,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                },
+                {
                   "item_id": 12462,
                   "source_kind": "world",
                   "source": "Avatar of Hakkar"
-                },
-                {
-                  "item_id": 13346,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
                 }
               ]
             },
@@ -152511,14 +152530,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 12626,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
+                },
+                {
                   "item_id": 13208,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Gizrul the Slavener"
-                },
-                {
-                  "item_id": 19595,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
                 }
               ]
             },
@@ -152547,14 +152566,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272399,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
                   "item_id": 19047,
                   "source_kind": "crafted",
                   "source": "Tailoring"
+                },
+                {
+                  "item_id": 272399,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -152601,14 +152620,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
+                },
+                {
                   "item_id": 13345,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Baron Rivendare"
-                },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -152619,14 +152638,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 },
                 {
-                  "item_id": 13178,
+                  "item_id": 13345,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
+                  "source": "Stratholme: Baron Rivendare"
                 }
               ]
             },
@@ -152655,14 +152674,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 11302,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 11819,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Golem Lord Argelmach"
-                },
-                {
-                  "item_id": 11832,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Ambassador Flamelash"
                 }
               ]
             },
@@ -152673,14 +152692,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 18717,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Balnazzar"
-                },
-                {
                   "item_id": 13249,
                   "source_kind": "quest",
                   "source": "The Argent Hold"
+                },
+                {
+                  "item_id": 18717,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
                 }
               ]
             },
@@ -152689,13 +152708,7 @@
               "source_kind": "vendor",
               "source": "Pix Xizzix",
               "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 23200,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance"
-                }
-              ]
+              "alternatives": []
             }
           },
           "horde": {
@@ -152711,9 +152724,9 @@
                   "source": "PvP rank 13 · Warlord · Horde"
                 },
                 {
-                  "item_id": 227002,
-                  "source_kind": "quest",
-                  "source": "Saving the Best for Last"
+                  "item_id": 227168,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 10 · Champion · Horde"
                 }
               ]
             },
@@ -152724,9 +152737,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 14558,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 18723,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Ramstein the Gorger"
                 },
                 {
                   "item_id": 13141,
@@ -152747,8 +152760,8 @@
                   "source": "PvP rank 10 · Champion · Horde"
                 },
                 {
-                  "item_id": 231665,
-                  "source_kind": "vendor",
+                  "item_id": 231659,
+                  "source_kind": "pvp",
                   "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
@@ -152760,14 +152773,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13376,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Magistrate Barthilas"
+                  "item_id": 19526,
+                  "source_kind": "rep",
+                  "source": "Warsong Outriders"
                 },
                 {
-                  "item_id": 272063,
-                  "source_kind": "vendor",
-                  "source": "Creeg Bothunk"
+                  "item_id": 274613,
+                  "source_kind": "dungeon",
+                  "source": "The Drowned City: Var'Taka"
                 }
               ]
             },
@@ -152778,14 +152791,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13346,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Baron Rivendare"
+                },
+                {
                   "item_id": 227171,
                   "source_kind": "vendor",
                   "source": "PvP rank 8 · Legionnaire · Horde"
-                },
-                {
-                  "item_id": 231668,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
             },
@@ -152796,14 +152809,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13208,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Gizrul the Slavener"
-                },
-                {
                   "item_id": 19595,
                   "source_kind": "rep",
                   "source": "Warsong Outriders"
+                },
+                {
+                  "item_id": 13208,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Gizrul the Slavener"
                 }
               ]
             },
@@ -152832,14 +152845,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 19047,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                },
+                {
                   "item_id": 272399,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
-                },
-                {
-                  "item_id": 16696,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Blackhand Summoner"
                 }
               ]
             },
@@ -152855,9 +152868,9 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 231664,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 227167,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 8 · Legionnaire · Horde"
                 }
               ]
             },
@@ -152886,9 +152899,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13345,
+                  "item_id": 13178,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "source": "Blackrock Spire: Urok Doomhowl"
                 },
                 {
                   "item_id": 272407,
@@ -152904,14 +152917,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
                   "item_id": 13178,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Urok Doomhowl"
+                },
+                {
+                  "item_id": 272407,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -152958,14 +152971,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 18717,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Balnazzar"
-                },
-                {
                   "item_id": 13249,
                   "source_kind": "quest",
                   "source": "The Argent Hold"
+                },
+                {
+                  "item_id": 18717,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
                 }
               ]
             },
@@ -152974,13 +152987,7 @@
               "source_kind": "vendor",
               "source": "Pix Xizzix",
               "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 23200,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance"
-                }
-              ]
+              "alternatives": []
             }
           }
         },
@@ -174041,7 +174048,6 @@
     "4039": "Nightsky Cowl",
     "4042": "Aurora Gloves",
     "4044": "Aurora Pants",
-    "4045": "Mistscape Bracers",
     "4055": "Insignia Boots",
     "4061": "Imperial Leather Bracers",
     "4062": "Imperial Leather Pants",
@@ -174118,7 +174124,6 @@
     "4718": "Nightsky Mantle",
     "4720": "Nightsky Sash",
     "4724": "Humbert's Helm",
-    "4732": "Glyphed Cloak",
     "4734": "Mistscape Mantle",
     "4736": "Mistscape Sash",
     "4738": "Imperial Leather Belt",
@@ -174717,6 +174722,7 @@
     "11750": "Kindling Stave",
     "11755": "Verek's Collar",
     "11782": "Boreal Mantle",
+    "11783": "Chillsteel Girdle",
     "11810": "Force of Will",
     "11815": "Hand of Justice",
     "11819": "Second Wind",
@@ -175394,6 +175400,7 @@
     "18676": "Sash of the Windreaver",
     "18680": "Ancient Bone Bow",
     "18681": "Burial Shawl",
+    "18682": "Ghoul Skin Leggings",
     "18686": "Bone Golem Shoulders",
     "18691": "Dark Advisor's Pendant",
     "18692": "Death Knight Sabatons",
@@ -175408,6 +175415,7 @@
     "18716": "Ash Covered Boots",
     "18717": "Hammer of the Grand Crusader",
     "18720": "Shroud of the Nathrezim",
+    "18721": "Barrage Girdle",
     "18722": "Death Grips",
     "18723": "Animated Chain Necklace",
     "18725": "Peacemaker",
@@ -175597,7 +175605,6 @@
     "20171": "Defiler's Lizardhide Girdle",
     "20172": "Defiler's Lizardhide Girdle",
     "20173": "Defiler's Lizardhide Girdle",
-    "20174": "Defiler's Lizardhide Girdle",
     "20175": "Defiler's Lizardhide Shoulders",
     "20176": "Defiler's Epaulets",
     "20177": "Defiler's Lamellar Girdle",
@@ -175958,6 +175965,8 @@
     "227160": "Champion's Mail Spaulders",
     "227165": "Legionnaire's Mail Breastplate",
     "227166": "Champion's Mail Epaulets",
+    "227167": "Legionnaire's Mail Pants",
+    "227168": "Champion's Mail Skullcap",
     "227171": "Legionnaire's Mail Chestguard",
     "227177": "Legionnaire's Dragonhide Leggings",
     "227178": "Knight-Captain's Dragonhide Leggings",
@@ -176668,6 +176677,7 @@
     "274599": "Oathbound Bracers",
     "274602": "Brinebelly Leggings",
     "274606": "Bloodspine Staff",
+    "274611": "Robe of the Drowned",
     "274612": "Waterlogged Burial Shroud",
     "274613": "Priestess Cloak",
     "274995": "Slavecrusher Scepter",
