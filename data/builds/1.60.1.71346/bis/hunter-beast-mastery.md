@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (night-elf, 5320000100000000-0000000000000000-000000000000000000)
 
-Set DPS (verified): 87.8. Weights run: 5.6s. Verify run: 8.0s. 298 eligible items had no known source.
+Set DPS (verified): 87.8. Weights run: 5.5s. Verify run: 8.0s. 298 eligible items had no known source.
 
 Race sweep: night-elf 87.8 ± 0.1, high-order-skyborne 86.6 ± 0.1, human 86.1 ± 0.1, dwarf 84.0 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 298, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (night-elf, 5320000505000100-0000000000000000-000000000000000000)
 
-Set DPS (verified): 135.7. Weights run: 5.4s. Verify run: 12.2s. 493 eligible items had no known source.
+Set DPS (verified): 135.7. Weights run: 5.5s. Verify run: 12.7s. 493 eligible items had no known source.
 
 Race sweep: night-elf 135.7 ± 0.1, human 134.6 ± 0.1, high-order-skyborne 134.3 ± 0.1, dwarf 131.2 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -62,7 +62,7 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | finger2 | Protector's Band (19517) | Silverwing Sentinels [rep] | 18.5 ranged_attack_power points (1.85 DPS) | yes | Lavishly Jeweled Ring (1156, -0.15 DPS) [dungeon]; Seal of Wrynn (2933, -0.20 DPS) [quest]; Monkey Ring (6748, -0.31 DPS) [quest] |
 | trinket1 | - | - |  |  |  |
 | trinket2 | - | - |  |  |  |
-| main_hand | Vendetta (776) | Razorfen Kraul [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Kam's Walking Stick (2280, +0.00 DPS) [dungeon]; Impaling Harpoon (5200, +0.00 DPS) [dungeon]; Felbough Arm (273037, -1.02 DPS, sim-verified) [world] |
+| main_hand | Vendetta (776) | Razorfen Kraul [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Jade Serpentblade (3850, -0.52 DPS) [crafted]; Daring Dirk (12248, -0.62 DPS) [vendor]; Felbough Arm (273037, -1.02 DPS, sim-verified) [world] |
 | off_hand | Sentinel's Blade (212583) | Illiyana Moonblaze [vendor] | 18.5 ranged_attack_power points (1.85 DPS) | yes | Jade Serpentblade (3850, +0.00 DPS) [crafted] |
 | ranged | Golemsight Long Gun (273029) | Excavation Site: Wetlands: Relic Guardian [dungeon] | 250.9 ranged_attack_power points (25.09 DPS) | yes | Crystalpine Stinger (13037, -0.88 DPS) [world_drop]; Ironweaver (13137, -1.47 DPS, sim-verified) [world_drop]; Harpyclaw Short Bow (13019, -1.81 DPS) [world_drop] |
 
@@ -72,39 +72,39 @@ No-known-source sample (15 of 493, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (night-elf, 5420001505001251-0000000000000000-000000000000000000)
 
-Set DPS (verified): 215.8. Weights run: 5.6s. Verify run: 16.0s. 828 eligible items had no known source.
+Set DPS (verified): 218.3. Weights run: 5.7s. Verify run: 20.9s. 793 eligible items had no known source.
 
-Race sweep: night-elf 215.8 ± 0.1, human 214.7 ± 0.1, high-order-skyborne 214.0 ± 0.1, dwarf 211.5 ± 0.1 (dps); the guide race night-elf is best.
+Race sweep: night-elf 218.3 ± 0.1, human 217.4 ± 0.1, high-order-skyborne 216.6 ± 0.1, dwarf 214.1 ± 0.1 (dps); the guide race night-elf is best.
 
-Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.001, agility=3.225 ± 0.034, crit=1.574 ± 0.053 per rating point (14 rating = 1%, 22.040 per %), hit=2.116 ± 0.093 per rating point (10 rating = 1%, 21.162 per %), melee_haste=6.876 ± 1.036, intellect=1.905 ± 0.033, spell_power=not significant (0.000 ± 0.000)
+Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.001, agility=2.857 ± 0.028, crit=0.833 ± 0.044 per rating point (14 rating = 1%, 11.668 per %), hit=1.697 ± 0.076 per rating point (10 rating = 1%, 16.966 per %), melee_haste=9.530 ± 0.823, intellect=1.403 ± 0.035, spell_power=not significant (0.000 ± 0.000)
 
 | Slot | Item | Source | Score (ranged_attack_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Corpseshroud (10574) | Razorfen Downs [dungeon] | 52.3 ranged_attack_power points (5.75 DPS) | yes | Warden's Wizard Hat (14604, -0.51 DPS) [world_drop]; Nightscape Headband (8176, -1.50 DPS) [crafted]; Guard's Chain Helm (250499, -1.50 DPS) [crafted] |
-| neck | Sentinel's Medallion (19540) | Silverwing Sentinels [rep] | 35.5 ranged_attack_power points (3.90 DPS) | yes | Archmagister's Faceted Pendant (273049, -1.32 DPS) [world]; Kaleidoscope Chain (13084, -1.64 DPS) [world_drop]; Glowing Eye of Mordresh (10769, -2.23 DPS) [dungeon] |
-| shoulder | Nightscape Shoulders (8192) (or Forest Tracker Epaulets (2278)) | Leatherworking [crafted] | 35.5 ranged_attack_power points (3.90 DPS) | yes | Forest Tracker Epaulets (2278, +0.00 DPS) [world_drop]; Windchaser Amice (14432, -0.11 DPS) [world_drop]; Flintrock Shoulders (7755, -0.35 DPS) [dungeon] |
-| back | Sergeant Major's Cape (16336) | PvP rank 5 · Sergeant Major · Alliance [pvp] | sim-decided (no score - a real sim tournament chose this pick) | yes | Imperial Cloak (6432, -0.55 DPS) [dungeon]; Tigerstrike Mantle (13108, -0.55 DPS) [world_drop]; Parachute Cloak (10518, -1.17 DPS, sim-verified) [crafted] |
-| chest | Icemail Jerkin (1981) | World drop [world_drop] | 98.6 ranged_attack_power points (10.84 DPS) | yes | Quillward Harness (10583, -4.10 DPS) [dungeon]; Garb of Florid Feathers (273026, -4.50 DPS) [dungeon]; Tough Scorpid Breastplate (8203, -4.92 DPS, sim-verified) [crafted] |
-| wrist | Tough Scorpid Bracers (8205) | Leatherworking [crafted] | 34.0 ranged_attack_power points (3.74 DPS) | yes | Green Leather Bracers (4259, -0.56 DPS) [crafted]; Imperial Leather Bracers (4061, -0.90 DPS) [dungeon]; Dusky Bracers (7378, -0.90 DPS) [crafted] |
-| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Dragonscale Gauntlets (8347, +0.00 DPS) [crafted]; Stalker's Leather Gloves (252526, +0.00 DPS) [crafted]; Tough Scorpid Gloves (8204, -3.05 DPS, sim-verified) [crafted] |
-| waist | Stalker's Leather Belt (252521) | Leatherworking [crafted] | 40.5 ranged_attack_power points (4.45 DPS) | yes | Green Leather Belt (4257, -1.06 DPS) [crafted]; Highlander's Chain Girdle (20089, -1.15 DPS) [rep]; Scorpashi Sash (14652, -1.39 DPS, sim-verified) [world_drop] |
-| legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 67.7 ranged_attack_power points (7.45 DPS) | yes | Triprunner Dungarees (9624, -1.29 DPS, sim-verified) [quest]; Ferine Leggings (6690, -2.07 DPS) [dungeon]; Hawkeye's Breeches (14595, -2.48 DPS) [world_drop] |
-| feet | Stalker's Mail Boots (252562) | Leatherworking [crafted] | 48.8 ranged_attack_power points (5.37 DPS) | yes | Swampwalker Boots (2276, -0.76 DPS) [world_drop]; Worn Running Boots (9398, -1.15 DPS, sim-verified) [dungeon]; Imperial Leather Boots (6431, -1.47 DPS) [dungeon] |
-| finger1 | Ring of the Underwood (2951) | World drop [world_drop] | 32.2 ranged_attack_power points (3.55 DPS) | yes | Protector's Band (19515, -0.71 DPS) [rep]; Disengagement Ring (276202, -0.71 DPS) [vendor]; Field Researcher's Loop (281634, -1.06 DPS) [quest] |
-| finger2 | Falcon's Hook (7552) | Uldaman: Ancient Treasure [dungeon] | 29.0 ranged_attack_power points (3.19 DPS) | yes | Protector's Band (19515, -0.35 DPS) [rep]; Disengagement Ring (276202, -0.35 DPS) [vendor]; Field Researcher's Loop (281634, -0.71 DPS) [quest] |
-| trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
-| trinket2 | - | - |  |  |  |
-| main_hand | Staff of Jordan (873) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Felbough Arm (273037, -1.81 DPS) [world]; Steel Spear (250605, -1.97 DPS) [crafted]; Claw of the Shadowmancer (2912, -6.49 DPS, sim-verified) [world_drop] |
+| head | War Handler's Gaze (275002) | Krol'dok Stronghold: War Handler Ashka [dungeon] | 45.5 ranged_attack_power points (4.50 DPS) | yes | Corpseshroud (10574, -0.45 DPS) [dungeon]; Warden's Wizard Hat (14604, -0.70 DPS, sim-verified) [world_drop]; Nightscape Headband (8176, -1.11 DPS) [crafted] |
+| neck | Sentinel's Medallion (19540) | Silverwing Sentinels [rep] | 31.4 ranged_attack_power points (3.11 DPS) | yes | Archmagister's Faceted Pendant (273049, -1.09 DPS) [world]; Kaleidoscope Chain (13084, -1.42 DPS) [world_drop]; Zealous Shadowshard Pendant (17772, -1.73 DPS) [quest] |
+| shoulder | Nightscape Shoulders (8192) (or Forest Tracker Epaulets (2278)) | Leatherworking [crafted] | 31.4 ranged_attack_power points (3.11 DPS) | yes | Forest Tracker Epaulets (2278, +0.00 DPS) [world_drop]; Flintrock Shoulders (7755, -0.28 DPS) [dungeon]; Resistance Breaker Spaulder (274996, -0.28 DPS) [dungeon] |
+| back | Sergeant Major's Cape (16336) | PvP rank 5 · Sergeant Major · Alliance [pvp] | sim-decided (no score - a real sim tournament chose this pick) | yes | Imperial Cloak (6432, -0.27 DPS) [dungeon]; Tigerstrike Mantle (13108, -0.27 DPS) [world_drop]; Parachute Cloak (10518, -1.75 DPS, sim-verified) [crafted] |
+| chest | Icemail Jerkin (1981) | World drop [world_drop] | 85.5 ranged_attack_power points (8.47 DPS) | yes | Tough Scorpid Breastplate (8203, -3.25 DPS) [crafted]; Quillward Harness (10583, -3.64 DPS, sim-verified) [dungeon]; Wolffear Harness (13110, -3.66 DPS) [world_drop] |
+| wrist | Oathbound Bracers (274599) | The Drowned City: Zul'Alai [dungeon] | 32.4 ranged_attack_power points (3.21 DPS) | yes | Tough Scorpid Bracers (8205, -0.40 DPS) [crafted]; Green Leather Bracers (4259, -0.82 DPS) [crafted]; Dusky Bracers (7378, -0.95 DPS) [crafted] |
+| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Stalker's Leather Gloves (252526, +0.00 DPS) [crafted]; Outrider's Gloves (287010, +0.00 DPS) [dungeon]; Tough Scorpid Gloves (8204, -1.97 DPS, sim-verified) [crafted] |
+| waist | Stalker's Leather Belt (252521) | Leatherworking [crafted] | 34.1 ranged_attack_power points (3.38 DPS) | yes | Highlander's Leather Girdle (20116, -0.41 DPS) [rep]; Scorpashi Sash (14652, -0.55 DPS) [world_drop]; Umbral Scaled Belt (286658, -0.62 DPS, sim-verified) [dungeon] |
+| legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 60.0 ranged_attack_power points (5.94 DPS) | yes | Triprunner Dungarees (9624, -1.38 DPS, sim-verified) [quest]; Brinebelly Leggings (274602, -1.70 DPS) [dungeon]; Ferine Leggings (6690, -1.70 DPS) [dungeon] |
+| feet | Stalker's Mail Boots (252562) | Leatherworking [crafted] | 41.2 ranged_attack_power points (4.08 DPS) | yes | Swampwalker Boots (2276, -0.41 DPS) [world_drop]; Imperial Leather Boots (6431, -0.97 DPS) [dungeon]; Worn Running Boots (9398, -2.31 DPS, sim-verified) [dungeon] |
+| finger1 | Ring of the Underwood (2951) | World drop [world_drop] | 28.6 ranged_attack_power points (2.83 DPS) | yes | Protector's Band (19515, -0.57 DPS) [rep]; Field Researcher's Loop (281634, -0.85 DPS) [quest]; Falcon's Hook (7552, -3.60 DPS, sim-verified) [dungeon] |
+| finger2 | Disengagement Ring (276202) | Friz Frazzlespark [vendor] | sim-verified (+0.2 DPS vs the runner-up, not corroborated against the finished set) | yes | Protector's Band (19515, +0.00 DPS) [rep]; Falcon's Hook (7552, -0.23 DPS, sim-verified) [dungeon]; Field Researcher's Loop (281634, -0.28 DPS) [quest] |
+| trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-verified (+1.7 DPS vs the runner-up, not corroborated against the finished set) | yes | - |
+| trinket2 | Gill's Gills (286646) | The Drowned City: Gill [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
+| main_hand | Staff of Jordan (873) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Steel Spear (250605, -0.63 DPS) [crafted]; Felbough Arm (273037, -0.79 DPS) [world]; Claw of the Shadowmancer (2912, -6.49 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
-| ranged | Bow of Searing Arrows (2825) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Swiftwind (13038, -3.29 DPS) [world_drop]; Shadowforge Bushmaster (9422, -3.45 DPS) [dungeon]; The Silencer (13138, -4.08 DPS, sim-verified) [world_drop] |
+| ranged | Bow of Searing Arrows (2825) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shadowforge Bushmaster (9422, -3.11 DPS) [dungeon]; Swiftwind (13038, -3.22 DPS) [world_drop]; The Silencer (13138, -4.92 DPS, sim-verified) [world_drop] |
 
-**New at 40:** head: Corpseshroud; neck: Sentinel's Medallion; shoulder: Nightscape Shoulders; back: Sergeant Major's Cape; chest: Icemail Jerkin; wrist: Tough Scorpid Bracers; hands: Gloves of Holy Might; legs: Basilisk Hide Pants; feet: Stalker's Mail Boots; finger1: Ring of the Underwood; finger2: Falcon's Hook; trinket1: Ankh of Life; main_hand: Staff of Jordan; ranged: Bow of Searing Arrows
+**New at 40:** head: War Handler's Gaze; neck: Sentinel's Medallion; shoulder: Nightscape Shoulders; back: Sergeant Major's Cape; chest: Icemail Jerkin; wrist: Oathbound Bracers; hands: Gloves of Holy Might; legs: Basilisk Hide Pants; feet: Stalker's Mail Boots; finger1: Ring of the Underwood; finger2: Disengagement Ring; trinket1: Ankh of Life; trinket2: Gill's Gills; main_hand: Staff of Jordan; ranged: Bow of Searing Arrows
 
-No-known-source sample (15 of 828, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 793, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 50 (night-elf, 5420001505001251-0050500000000000-000000000000000000)
 
-Set DPS (verified): 303.1. Weights run: 5.5s. Verify run: 22.3s. 1068 eligible items had no known source.
+Set DPS (verified): 303.1. Weights run: 5.4s. Verify run: 25.0s. 1010 eligible items had no known source.
 
 Race sweep: night-elf 303.1 ± 0.2, human 301.3 ± 0.2, high-order-skyborne 301.1 ± 0.2, dwarf 298.5 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -117,26 +117,26 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | shoulder | Tough Scorpid Shoulders (8207) | Leatherworking [crafted] | 45.6 ranged_attack_power points (4.91 DPS) | yes | Knight-Lieutenant's Chain Epaulets (220825, +0.00 DPS) [vendor]; Phytoskin Spaulders (17749, -0.04 DPS) [dungeon]; Stalker's Mail Shoulders (252566, -0.17 DPS) [crafted] |
 | back | Dark Phantom Cape (13122) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blackveil Cape (11626, -0.32 DPS) [dungeon]; Blackmetal Cape (9512, -0.97 DPS) [dungeon]; Blisterbane Wrap (12552, -1.17 DPS, sim-verified) [dungeon] |
 | chest | Icemail Jerkin (1981) | World drop [world_drop] | 93.8 ranged_attack_power points (10.10 DPS) | yes | Blazewind Breastplate (11193, -2.63 DPS) [quest]; Knight's Chain Armor (220828, -3.05 DPS, sim-verified) [vendor]; Quillward Harness (10583, -3.93 DPS) [dungeon] |
-| wrist | Deepfury Bracers (13120) | World drop [world_drop] | 45.3 ranged_attack_power points (4.87 DPS) | yes | Stalker's Mail Bracers (252570, -0.95 DPS) [crafted]; Bracers of the Stone Princess (17714, -1.03 DPS) [dungeon]; Bloodlust Bracelets (14807, -1.30 DPS) [world_drop] |
+| wrist | Deepfury Bracers (13120) | World drop [world_drop] | 45.3 ranged_attack_power points (4.87 DPS) | yes | Stalker's Mail Bracers (252570, -0.95 DPS) [crafted]; Bracers of the Stone Princess (17714, -1.03 DPS) [dungeon]; Oathbound Bracers (274599, -1.53 DPS, sim-verified) [dungeon] |
 | hands | Stalker's Mail Gauntlets (252584) | Leatherworking [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Hibernal Gloves (8110, -1.13 DPS) [world_drop]; Rockgrip Gauntlets (17736, -1.20 DPS) [dungeon]; Sergeant Major's Chain Gauntlets (220829, -2.21 DPS, sim-verified) [vendor] |
 | waist | Stalker's Mail Belt (252588) | Leatherworking [crafted] | 57.7 ranged_attack_power points (6.21 DPS) | yes | Sagebrush Girdle (17778, -1.17 DPS, sim-verified) [quest]; Skulker's Leather Waistguard (252474, -1.66 DPS) [crafted]; Highlander's Chain Girdle (20088, -1.70 DPS) [rep] |
-| legs | Infernal Trickster Leggings (17754) | Maraudon: Lord Vyletongue [dungeon] | 94.1 ranged_attack_power points (10.13 DPS) | yes | Imperial Red Pants (8251, -2.76 DPS) [world_drop]; Tough Scorpid Leggings (8206, -2.95 DPS) [crafted]; Knight's Chain Legplates (220832, -6.80 DPS, sim-verified) [vendor] |
+| legs | Infernal Trickster Leggings (17754) | Maraudon: Lord Vyletongue [dungeon] | 94.1 ranged_attack_power points (10.13 DPS) | yes | Knight's Chain Legplates (220832, -1.56 DPS) [vendor]; Imperial Red Pants (8251, -2.76 DPS) [world_drop]; Defias Enforcer's Legguards (276746, -6.61 DPS, sim-verified) [dungeon] |
 | feet | Fleetfoot Greaves (11627) | Blackrock Depths: Houndmaster Grebmar [dungeon] | 66.6 ranged_attack_power points (7.17 DPS) | yes | Albino Crocscale Boots (17728, -1.25 DPS, sim-verified) [dungeon]; Elven Chain Boots (13125, -1.32 DPS) [world_drop]; Stalker's Mail Sabatons (252576, -1.45 DPS) [crafted] |
-| finger1 | Masons Fraternity Ring (9533) | Divino-matic Rod [quest] | 42.2 ranged_attack_power points (4.55 DPS) | yes | Ring of the Underwood (2951, -1.30 DPS) [world_drop]; Mindseye Circle (10634, -1.40 DPS) [dungeon]; Falcon's Hook (7552, -1.62 DPS) [dungeon] |
-| finger2 | Blackstone Ring (17713) | Maraudon: Princess Theradras [dungeon] | 41.4 ranged_attack_power points (4.46 DPS) | yes | Mindseye Circle (10634, -1.31 DPS) [dungeon]; Falcon's Hook (7552, -1.53 DPS) [dungeon]; Ring of the Underwood (2951, -3.33 DPS, sim-verified) [world_drop] |
-| trinket1 | Thunderbrew's Boot Flask (744) | Sweet Amber [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Devilsaur Eye (19991, +0.00 DPS) [quest]; Frozen Heart of the Mountain (249469, -1.44 DPS, sim-verified) [crafted] |
-| trinket2 | Devilsaur Tooth (19992) | The Green Drake [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -0.20 DPS) [crafted]; Devilsaur Eye (19991, -0.55 DPS) [quest] |
+| finger1 | Masons Fraternity Ring (9533) | Divino-matic Rod [quest] | 42.2 ranged_attack_power points (4.55 DPS) | yes | Wrex's Pinky Ring (276734, -0.97 DPS) [dungeon]; Ring of the Underwood (2951, -1.30 DPS) [world_drop]; Mindseye Circle (10634, -1.40 DPS) [dungeon] |
+| finger2 | Blackstone Ring (17713) | Maraudon: Princess Theradras [dungeon] | 41.4 ranged_attack_power points (4.46 DPS) | yes | Ring of the Underwood (2951, -1.21 DPS) [world_drop]; Mindseye Circle (10634, -1.31 DPS) [dungeon]; Wrex's Pinky Ring (276734, -2.94 DPS, sim-verified) [dungeon] |
+| trinket1 | Thunderbrew's Boot Flask (744) | Sweet Amber [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Devilsaur Eye (19991, +0.00 DPS) [quest]; Emblem of Slamming (275009, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, -1.44 DPS, sim-verified) [crafted] |
+| trinket2 | Devilsaur Tooth (19992) | The Green Drake [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -0.20 DPS) [crafted]; Devilsaur Eye (19991, -0.55 DPS) [quest]; Emblem of Slamming (275009, -0.77 DPS) [dungeon] |
 | main_hand | Eyegouger (9480) | Zul'Farrak [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warmonger (13052, -0.56 DPS) [world_drop]; Staff of Jordan (873, -0.70 DPS) [world_drop]; Shadowblade (2163, -1.61 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
 | ranged | Precisely Calibrated Boomstick (2100) | World drop [world_drop] | sim-verified (+1.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Gryphonwing Long Bow (13022, -0.02 DPS) [dungeon]; Hurricane (2824, -1.43 DPS, sim-verified) [world_drop]; Houndmaster's Rifle (11629, -1.77 DPS) [dungeon] |
 
 **New at 50:** head: Helm of Exile; neck: Skibi's Pendant; shoulder: Tough Scorpid Shoulders; back: Dark Phantom Cape; wrist: Deepfury Bracers; hands: Stalker's Mail Gauntlets; waist: Stalker's Mail Belt; legs: Infernal Trickster Leggings; feet: Fleetfoot Greaves; finger1: Masons Fraternity Ring; finger2: Blackstone Ring; trinket1: Thunderbrew's Boot Flask; trinket2: Devilsaur Tooth; main_hand: Eyegouger; ranged: Precisely Calibrated Boomstick
 
-No-known-source sample (15 of 1068, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 1010, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60 (night-elf, 5420001505001251-0050550001000000-400000000000000000)
 
-Set DPS (verified): 467.3. Weights run: 5.4s. Verify run: 60.2s. 2303 eligible items had no known source.
+Set DPS (verified): 467.3. Weights run: 5.8s. Verify run: 67.8s. 2429 eligible items had no known source.
 
 Race sweep: night-elf 467.3 ± 0.2, high-order-skyborne 466.1 ± 0.3, human 465.2 ± 0.2, dwarf 462.9 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -156,21 +156,21 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | feet | Windreaver Greaves (13967) | Scholomance: Kirtonos the Herald [dungeon] | 101.2 ranged_attack_power points (13.90 DPS) | yes | Marshal's Chain Boots (16462, +0.00 DPS) [vendor]; Marshal's Chain Greaves (231579, +0.00 DPS) [vendor]; Shadowcraft Boots (16711, -4.42 DPS, sim-verified) [dungeon] |
 | finger1 | Cutthroat's Signet (272408) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -3.20 DPS) [vendor]; Blackstone Ring (17713, -3.23 DPS) [dungeon]; Naglering (11669, -10.29 DPS, sim-verified) [dungeon] |
 | finger2 | Don Julio's Band (19325) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -1.32 DPS, sim-verified) [vendor]; Blackstone Ring (17713, -3.15 DPS) [dungeon]; Innervating Band (18701, -4.08 DPS) [dungeon] |
-| trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted]; Second Wind (11819, -3.33 DPS, sim-verified) [dungeon] |
-| trinket2 | Blackhand's Breadth (13965) | General Drakkisath's Demise [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted]; Heart of Wyrmthalak (22321, -4.34 DPS, sim-verified) [dungeon] |
+| trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Behemoth Bones (280065, +0.00 DPS) [dungeon]; Second Wind (11819, -3.33 DPS, sim-verified) [dungeon] |
+| trinket2 | Blackhand's Breadth (13965) | General Drakkisath's Demise [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted]; Behemoth Bones (280065, -1.64 DPS, sim-verified) [dungeon] |
 | main_hand | Legionite Glaive (250619) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Polearm (234570, +0.00 DPS) [vendor]; Warmonger (13052, -5.09 DPS) [world_drop]; Shadowblade (2163, -7.01 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
 | ranged | Eaglehorn Long Bow (13023) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Bullseye (234585, +0.00 DPS) [pvp]; Grand Marshal's Repeater (234586, +0.00 DPS) [pvp]; Bloodseeker (19107, -4.44 DPS, sim-verified) [quest] |
 
 **New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Theramore Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Beastmaster's Bindings; hands: Theramore Gloves; waist: Ranger's Belt; legs: Sentinel's Chain Leggings; feet: Windreaver Greaves; finger1: Cutthroat's Signet; finger2: Don Julio's Band; trinket1: Burst of Knowledge; trinket2: Blackhand's Breadth; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2429, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (night-elf, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 950.6. Weights run: 5.7s. Verify run: 60.0s. 2303 eligible items had no known source.
+Set DPS (verified): 955.5. Weights run: 5.9s. Verify run: 65.9s. 2429 eligible items had no known source.
 
-Race sweep: night-elf 950.6 ± 0.5, high-order-skyborne 948.0 ± 0.5, human 945.6 ± 0.5, dwarf 933.5 ± 0.5 (dps); the guide race night-elf is best.
+Race sweep: night-elf 955.5 ± 0.5, high-order-skyborne 953.5 ± 0.5, human 950.4 ± 0.5, dwarf 938.4 ± 0.5 (dps); the guide race night-elf is best.
 
 Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.001, agility=3.603 ± 0.053, crit=3.573 ± 0.115 per rating point (14 rating = 1%, 50.016 per %), hit=5.063 ± 0.235 per rating point (10 rating = 1%, 50.628 per %), melee_haste=not significant (4.415 ± 2.990), intellect=1.710 ± 0.033, spell_power=not significant (0.000 ± 0.000)
 
@@ -188,21 +188,21 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | feet | Windreaver Greaves (13967) | Scholomance: Kirtonos the Herald [dungeon] | 129.5 ranged_attack_power points (21.45 DPS) | yes | Marshal's Chain Boots (16462, +0.00 DPS) [vendor]; Marshal's Chain Greaves (231579, +0.00 DPS) [vendor]; Bloodmail Boots (14616, -7.98 DPS, sim-verified) [dungeon] |
 | finger1 | Don Julio's Band (19325) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -6.64 DPS) [vendor]; Blackstone Ring (17713, -7.29 DPS) [dungeon]; Naglering (11669, -19.27 DPS, sim-verified) [dungeon] |
 | finger2 | Cutthroat's Signet (272408) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blackstone Ring (17713, -5.04 DPS) [dungeon]; Painweaver Band (13098, -6.47 DPS) [dungeon]; Channeler's Ring (272406, -7.24 DPS, sim-verified) [vendor] |
-| trinket1 | Blackhand's Breadth (13965) | General Drakkisath's Demise [quest] | sim-verified (+13.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Cannonball Runner (13382, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted] |
-| trinket2 | Heart of Wyrmthalak (22321) | Blackrock Spire: Overlord Wyrmthalak [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Thunderbrew's Boot Flask (744, +0.00 DPS) [quest]; Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted] |
+| trinket1 | Blackhand's Breadth (13965) | General Drakkisath's Demise [quest] | sim-verified (+6.0 DPS vs the runner-up, not corroborated against the finished set) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Cannonball Runner (13382, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted] |
+| trinket2 | Behemoth Bones (280065) | Blackmaw Hold: Blackmaw Behemoth [dungeon] | sim-verified (+4.3 DPS vs the runner-up, not corroborated against the finished set) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted]; Heart of Wyrmthalak (22321, -4.27 DPS, sim-verified) [dungeon] |
 | main_hand | Legionite Glaive (250619) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Polearm (234570, +0.00 DPS) [vendor]; Warmonger (13052, -1.72 DPS) [world_drop]; Shadowblade (2163, -10.06 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
 | ranged | Eaglehorn Long Bow (13023) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Bullseye (234585, +0.00 DPS) [pvp]; Grand Marshal's Repeater (234586, +0.00 DPS) [pvp]; Blackcrow (12651, -23.84 DPS, sim-verified) [dungeon] |
 
-**New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Theramore Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Slashclaw Bracers; hands: Gloves of Holy Might; waist: Marksman's Girdle; legs: Sentinel's Chain Leggings; feet: Windreaver Greaves; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Blackhand's Breadth; trinket2: Heart of Wyrmthalak; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
+**New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Theramore Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Slashclaw Bracers; hands: Gloves of Holy Might; waist: Marksman's Girdle; legs: Sentinel's Chain Leggings; feet: Windreaver Greaves; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Blackhand's Breadth; trinket2: Behemoth Bones; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2303, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2429, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ## Horde
 
 ### Band 20 (orc, 5320000100000000-0000000000000000-000000000000000000)
 
-Set DPS (verified): 85.2. Weights run: 5.6s. Verify run: 7.9s. 294 eligible items had no known source.
+Set DPS (verified): 85.2. Weights run: 5.5s. Verify run: 8.0s. 294 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 86.2 ± 0.1, orc 85.2 ± 0.1, troll 85.0 ± 0.1, tauren 82.8 ± 0.0 (dps); windshaper-skyborne beats the guide race orc by 1.0 (1.12%) ± 0.1, beyond error.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 294, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (orc, 5320000505000100-0000000000000000-000000000000000000)
 
-Set DPS (verified): 133.8. Weights run: 5.4s. Verify run: 12.2s. 492 eligible items had no known source.
+Set DPS (verified): 133.8. Weights run: 5.5s. Verify run: 12.5s. 492 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 134.0 ± 0.1, orc 133.8 ± 0.1, troll 133.2 ± 0.1, tauren 130.1 ± 0.1 (dps); windshaper-skyborne beats the guide race orc by 0.3 (0.19%) ± 0.1, beyond error.
 
@@ -256,7 +256,7 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | finger2 | Legionnaire's Band (19513) | Warsong Outriders [rep] | 18.5 ranged_attack_power points (1.85 DPS) | yes | Lavishly Jeweled Ring (1156, -0.15 DPS) [dungeon]; Monkey Ring (6748, -0.31 DPS) [quest]; Band of the Fist (17694, -0.62 DPS) [quest] |
 | trinket1 | - | - |  |  |  |
 | trinket2 | - | - |  |  |  |
-| main_hand | Vendetta (776) | Razorfen Kraul [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Kam's Walking Stick (2280, +0.00 DPS) [dungeon]; Impaling Harpoon (5200, +0.00 DPS) [dungeon]; Felbough Arm (273037, -0.77 DPS, sim-verified) [world] |
+| main_hand | Vendetta (776) | Razorfen Kraul [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Scout's Blade (212587, -0.31 DPS) [vendor]; Outlaw Sabre (16886, -0.55 DPS) [quest]; Felbough Arm (273037, -0.77 DPS, sim-verified) [world] |
 | off_hand | Jade Serpentblade (3850) | Blacksmithing [crafted] | 16.3 ranged_attack_power points (1.63 DPS) | yes | Outlaw Sabre (16886, +0.00 DPS) [quest] |
 | ranged | Golemsight Long Gun (273029) | Excavation Site: Wetlands: Relic Guardian [dungeon] | 250.9 ranged_attack_power points (25.09 DPS) | yes | Crystalpine Stinger (13037, -0.88 DPS) [world_drop]; Ironweaver (13137, -1.34 DPS, sim-verified) [world_drop]; Harpyclaw Short Bow (13019, -1.81 DPS) [world_drop] |
 
@@ -266,39 +266,39 @@ No-known-source sample (15 of 492, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (orc, 5420001505001251-0000000000000000-000000000000000000)
 
-Set DPS (verified): 213.4. Weights run: 5.6s. Verify run: 15.9s. 818 eligible items had no known source.
+Set DPS (verified): 215.2. Weights run: 5.7s. Verify run: 20.1s. 783 eligible items had no known source.
 
-Race sweep: orc 213.4 ± 0.1, windshaper-skyborne 213.3 ± 0.1, troll 211.4 ± 0.1, tauren 207.8 ± 0.1 (dps); the guide race orc is best.
+Race sweep: orc 215.2 ± 0.1, windshaper-skyborne 215.1 ± 0.1, troll 213.5 ± 0.1, tauren 209.6 ± 0.1 (dps); the guide race orc is best.
 
-Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.001, agility=3.225 ± 0.034, crit=1.574 ± 0.053 per rating point (14 rating = 1%, 22.040 per %), hit=2.116 ± 0.093 per rating point (10 rating = 1%, 21.162 per %), melee_haste=6.876 ± 1.036, intellect=1.905 ± 0.033, spell_power=not significant (0.000 ± 0.000)
+Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.001, agility=3.221 ± 0.030, crit=1.513 ± 0.049 per rating point (14 rating = 1%, 21.185 per %), hit=2.093 ± 0.052 per rating point (10 rating = 1%, 20.928 per %), melee_haste=8.137 ± 0.974, intellect=1.983 ± 0.031, spell_power=not significant (0.000 ± 0.000)
 
 | Slot | Item | Source | Score (ranged_attack_power points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Corpseshroud (10574) | Razorfen Downs [dungeon] | 52.3 ranged_attack_power points (5.75 DPS) | yes | Warden's Wizard Hat (14604, -0.97 DPS, sim-verified) [world_drop]; Nightscape Headband (8176, -1.50 DPS) [crafted]; Guard's Chain Helm (250499, -1.50 DPS) [crafted] |
-| neck | Scout's Medallion (19536) | Warsong Outriders [rep] | 35.5 ranged_attack_power points (3.90 DPS) | yes | Archmagister's Faceted Pendant (273049, -1.32 DPS) [world]; Kaleidoscope Chain (13084, -1.64 DPS) [world_drop]; Glowing Eye of Mordresh (10769, -2.23 DPS) [dungeon] |
-| shoulder | Nightscape Shoulders (8192) (or Forest Tracker Epaulets (2278)) | Leatherworking [crafted] | 35.5 ranged_attack_power points (3.90 DPS) | yes | Forest Tracker Epaulets (2278, +0.00 DPS) [world_drop]; Windchaser Amice (14432, -0.11 DPS) [world_drop]; Flintrock Shoulders (7755, -0.35 DPS) [dungeon] |
-| back | Parachute Cloak (10518) | Engineering [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Imperial Cloak (6432, +0.00 DPS) [dungeon]; Tigerstrike Mantle (13108, +0.00 DPS) [world_drop]; Hawkeye's Cloak (14593, -0.35 DPS) [world_drop] |
-| chest | Icemail Jerkin (1981) | World drop [world_drop] | 98.6 ranged_attack_power points (10.84 DPS) | yes | Tough Scorpid Breastplate (8203, -3.93 DPS, sim-verified) [crafted]; Quillward Harness (10583, -4.10 DPS) [dungeon]; Garb of Florid Feathers (273026, -4.50 DPS) [dungeon] |
-| wrist | Tough Scorpid Bracers (8205) | Leatherworking [crafted] | 34.0 ranged_attack_power points (3.74 DPS) | yes | Green Leather Bracers (4259, -0.56 DPS) [crafted]; Imperial Leather Bracers (4061, -0.90 DPS) [dungeon]; Dusky Bracers (7378, -0.90 DPS) [crafted] |
-| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Dragonscale Gauntlets (8347, +0.00 DPS) [crafted]; Stalker's Leather Gloves (252526, +0.00 DPS) [crafted]; Tough Scorpid Gloves (8204, -2.43 DPS, sim-verified) [crafted] |
-| waist | Stalker's Leather Belt (252521) | Leatherworking [crafted] | 40.5 ranged_attack_power points (4.45 DPS) | yes | Green Leather Belt (4257, -1.06 DPS) [crafted]; Defiler's Chain Girdle (20153, -1.15 DPS) [rep]; Scorpashi Sash (14652, -1.41 DPS, sim-verified) [world_drop] |
-| legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 67.7 ranged_attack_power points (7.45 DPS) | yes | Triprunner Dungarees (9624, -1.04 DPS, sim-verified) [quest]; Ferine Leggings (6690, -2.07 DPS) [dungeon]; Hawkeye's Breeches (14595, -2.48 DPS) [world_drop] |
-| feet | Stalker's Mail Boots (252562) | Leatherworking [crafted] | 48.8 ranged_attack_power points (5.37 DPS) | yes | Swampwalker Boots (2276, -0.76 DPS) [world_drop]; Imperial Leather Boots (6431, -1.47 DPS) [dungeon]; Worn Running Boots (9398, -1.82 DPS, sim-verified) [dungeon] |
-| finger1 | Ring of the Underwood (2951) | World drop [world_drop] | 32.2 ranged_attack_power points (3.55 DPS) | yes | Legionnaire's Band (19512, -0.71 DPS) [rep]; Field Researcher's Loop (281634, -1.06 DPS) [quest]; Falcon's Hook (7552, -3.21 DPS, sim-verified) [dungeon] |
-| finger2 | Disengagement Ring (276202) | Friz Frazzlespark [vendor] | sim-verified (+0.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Legionnaire's Band (19512, +0.00 DPS) [rep]; Field Researcher's Loop (281634, -0.35 DPS) [quest]; Falcon's Hook (7552, -0.36 DPS, sim-verified) [dungeon] |
-| trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
-| trinket2 | - | - |  |  |  |
-| main_hand | Staff of Jordan (873) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Felbough Arm (273037, -1.81 DPS) [world]; Steel Spear (250605, -1.97 DPS) [crafted]; Claw of the Shadowmancer (2912, -7.28 DPS, sim-verified) [world_drop] |
+| head | War Handler's Gaze (275002) | Krol'dok Stronghold: War Handler Ashka [dungeon] | 55.3 ranged_attack_power points (6.13 DPS) | yes | Warden's Wizard Hat (14604, -0.82 DPS) [world_drop]; Corpseshroud (10574, -0.90 DPS, sim-verified) [dungeon]; Nightscape Headband (8176, -1.84 DPS) [crafted] |
+| neck | Scout's Medallion (19536) | Warsong Outriders [rep] | 35.4 ranged_attack_power points (3.93 DPS) | yes | Archmagister's Faceted Pendant (273049, -1.28 DPS) [world]; Kaleidoscope Chain (13084, -1.62 DPS) [world_drop]; Glowing Eye of Mordresh (10769, -2.17 DPS) [dungeon] |
+| shoulder | Windchaser Amice (14432) | World drop [world_drop] | 35.4 ranged_attack_power points (3.93 DPS) | yes | Forest Tracker Epaulets (2278, -0.00 DPS) [world_drop]; Resistance Breaker Spaulder (274996, -0.36 DPS) [dungeon]; Nightscape Shoulders (8192, -1.08 DPS, sim-verified) [crafted] |
+| back | Parachute Cloak (10518) | Engineering [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Imperial Cloak (6432, +0.00 DPS) [dungeon]; Tigerstrike Mantle (13108, +0.00 DPS) [world_drop]; Waterlogged Burial Shroud (274612, -0.35 DPS) [dungeon] |
+| chest | Icemail Jerkin (1981) | World drop [world_drop] | 98.2 ranged_attack_power points (10.90 DPS) | yes | Quillward Harness (10583, -4.11 DPS) [dungeon]; Tough Scorpid Breastplate (8203, -4.35 DPS, sim-verified) [crafted]; Garb of Florid Feathers (273026, -4.38 DPS) [dungeon] |
+| wrist | Oathbound Bracers (274599) | The Drowned City: Zul'Alai [dungeon] | 38.2 ranged_attack_power points (4.23 DPS) | yes | Tough Scorpid Bracers (8205, -0.78 DPS, sim-verified) [crafted]; Green Leather Bracers (4259, -0.99 DPS) [crafted]; Dusky Bracers (7378, -1.37 DPS) [crafted] |
+| hands | Gloves of Holy Might (867) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Stalker's Leather Gloves (252526, +0.00 DPS) [crafted]; Outrider's Gloves (287010, +0.00 DPS) [dungeon]; Tough Scorpid Gloves (8204, -3.42 DPS, sim-verified) [crafted] |
+| waist | Stalker's Leather Belt (252521) | Leatherworking [crafted] | 40.9 ranged_attack_power points (4.54 DPS) | yes | Scorpashi Sash (14652, -0.96 DPS) [world_drop]; Umbral Scaled Belt (286658, -1.01 DPS, sim-verified) [dungeon]; Green Leather Belt (4257, -1.07 DPS) [crafted] |
+| legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 67.6 ranged_attack_power points (7.50 DPS) | yes | Triprunner Dungarees (9624, -1.52 DPS, sim-verified) [quest]; Ferine Leggings (6690, -1.98 DPS) [dungeon]; Brinebelly Leggings (274602, -2.14 DPS) [dungeon] |
+| feet | Stalker's Mail Boots (252562) | Leatherworking [crafted] | 49.3 ranged_attack_power points (5.47 DPS) | yes | Swampwalker Boots (2276, -0.82 DPS) [world_drop]; Imperial Leather Boots (6431, -1.54 DPS) [dungeon]; Worn Running Boots (9398, -1.80 DPS, sim-verified) [dungeon] |
+| finger1 | Ring of the Underwood (2951) | World drop [world_drop] | 32.2 ranged_attack_power points (3.57 DPS) | yes | Legionnaire's Band (19512, -0.71 DPS) [rep]; Field Researcher's Loop (281634, -1.07 DPS) [quest]; Falcon's Hook (7552, -3.61 DPS, sim-verified) [dungeon] |
+| finger2 | Disengagement Ring (276202) | Friz Frazzlespark [vendor] | sim-verified (+0.3 DPS vs the runner-up, not corroborated against the finished set) | yes | Legionnaire's Band (19512, +0.00 DPS) [rep]; Falcon's Hook (7552, -0.34 DPS, sim-verified) [dungeon]; Field Researcher's Loop (281634, -0.36 DPS) [quest] |
+| trinket1 | Ankh of Life (1713) | World drop [world_drop] | sim-verified (+2.1 DPS vs the runner-up, not corroborated against the finished set) | yes | - |
+| trinket2 | Gill's Gills (286646) | The Drowned City: Gill [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
+| main_hand | Staff of Jordan (873) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Felbough Arm (273037, -1.99 DPS) [world]; Steel Spear (250605, -2.13 DPS) [crafted]; Gut Ripper (2164, -7.58 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
-| ranged | Bow of Searing Arrows (2825) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Swiftwind (13038, -3.29 DPS) [world_drop]; Shadowforge Bushmaster (9422, -3.45 DPS) [dungeon]; The Silencer (13138, -4.53 DPS, sim-verified) [world_drop] |
+| ranged | Bow of Searing Arrows (2825) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Swiftwind (13038, -3.32 DPS) [world_drop]; Shadowforge Bushmaster (9422, -3.48 DPS) [dungeon]; The Silencer (13138, -4.98 DPS, sim-verified) [world_drop] |
 
-**New at 40:** head: Corpseshroud; neck: Scout's Medallion; shoulder: Nightscape Shoulders; back: Parachute Cloak; chest: Icemail Jerkin; wrist: Tough Scorpid Bracers; hands: Gloves of Holy Might; legs: Basilisk Hide Pants; feet: Stalker's Mail Boots; finger1: Ring of the Underwood; finger2: Disengagement Ring; trinket1: Ankh of Life; main_hand: Staff of Jordan; ranged: Bow of Searing Arrows
+**New at 40:** head: War Handler's Gaze; neck: Scout's Medallion; shoulder: Windchaser Amice; back: Parachute Cloak; chest: Icemail Jerkin; wrist: Oathbound Bracers; hands: Gloves of Holy Might; legs: Basilisk Hide Pants; feet: Stalker's Mail Boots; finger1: Ring of the Underwood; finger2: Disengagement Ring; trinket1: Ankh of Life; trinket2: Gill's Gills; main_hand: Staff of Jordan; ranged: Bow of Searing Arrows
 
-No-known-source sample (15 of 818, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 783, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
 ### Band 50 (orc, 5420001505001251-0050500000000000-000000000000000000)
 
-Set DPS (verified): 303.6. Weights run: 5.5s. Verify run: 22.5s. 1059 eligible items had no known source.
+Set DPS (verified): 303.6. Weights run: 5.4s. Verify run: 25.0s. 1001 eligible items had no known source.
 
 Race sweep: orc 303.6 ± 0.2, windshaper-skyborne 302.5 ± 0.2, troll 300.3 ± 0.2, tauren 296.0 ± 0.2 (dps); the guide race orc is best.
 
@@ -311,26 +311,26 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | shoulder | Tough Scorpid Shoulders (8207) | Leatherworking [crafted] | 45.6 ranged_attack_power points (4.91 DPS) | yes | Blood Guard's Chain Epaulets (220824, +0.00 DPS) [vendor]; Phytoskin Spaulders (17749, -0.04 DPS) [dungeon]; Stalker's Mail Shoulders (252566, -0.17 DPS) [crafted] |
 | back | Dark Phantom Cape (13122) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blisterbane Wrap (12552, +0.00 DPS) [dungeon]; Blackveil Cape (11626, -0.32 DPS) [dungeon]; Blackmetal Cape (9512, -0.97 DPS) [dungeon] |
 | chest | Icemail Jerkin (1981) | World drop [world_drop] | 93.8 ranged_attack_power points (10.10 DPS) | yes | Stone Guard's Chain Armor (220827, -1.20 DPS, sim-verified) [vendor]; Blazewind Breastplate (11193, -2.63 DPS) [quest]; Quillward Harness (10583, -3.93 DPS) [dungeon] |
-| wrist | Deepfury Bracers (13120) | World drop [world_drop] | 45.3 ranged_attack_power points (4.87 DPS) | yes | Stalker's Mail Bracers (252570, -0.95 DPS) [crafted]; Bracers of the Stone Princess (17714, -1.03 DPS) [dungeon]; Bloodlust Bracelets (14807, -1.30 DPS) [world_drop] |
+| wrist | Deepfury Bracers (13120) | World drop [world_drop] | 45.3 ranged_attack_power points (4.87 DPS) | yes | Stalker's Mail Bracers (252570, -0.95 DPS) [crafted]; Oathbound Bracers (274599, -1.02 DPS, sim-verified) [dungeon]; Bracers of the Stone Princess (17714, -1.03 DPS) [dungeon] |
 | hands | Stalker's Mail Gauntlets (252584) | Leatherworking [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Gloves of Holy Might (867, +0.00 DPS) [world_drop]; First Sergeant's Chain Gauntlets (220830, -0.84 DPS) [vendor]; Hibernal Gloves (8110, -1.13 DPS) [world_drop] |
 | waist | Stalker's Mail Belt (252588) | Leatherworking [crafted] | 57.7 ranged_attack_power points (6.21 DPS) | yes | Sagebrush Girdle (17778, -1.26 DPS, sim-verified) [quest]; Skulker's Leather Waistguard (252474, -1.66 DPS) [crafted]; Defiler's Chain Girdle (20151, -1.70 DPS) [rep] |
-| legs | Infernal Trickster Leggings (17754) | Maraudon: Lord Vyletongue [dungeon] | 94.1 ranged_attack_power points (10.13 DPS) | yes | Imperial Red Pants (8251, -2.76 DPS) [world_drop]; Tough Scorpid Leggings (8206, -2.95 DPS) [crafted]; Stone Guard's Chain Legplates (220833, -5.80 DPS, sim-verified) [vendor] |
+| legs | Infernal Trickster Leggings (17754) | Maraudon: Lord Vyletongue [dungeon] | 94.1 ranged_attack_power points (10.13 DPS) | yes | Stone Guard's Chain Legplates (220833, -1.56 DPS) [vendor]; Imperial Red Pants (8251, -2.76 DPS) [world_drop]; Defias Enforcer's Legguards (276746, -4.93 DPS, sim-verified) [dungeon] |
 | feet | Fleetfoot Greaves (11627) | Blackrock Depths: Houndmaster Grebmar [dungeon] | 66.6 ranged_attack_power points (7.17 DPS) | yes | Albino Crocscale Boots (17728, -0.67 DPS) [dungeon]; Elven Chain Boots (13125, -1.32 DPS) [world_drop]; Stalker's Mail Sabatons (252576, -1.45 DPS) [crafted] |
-| finger1 | Masons Fraternity Ring (9533) | Divino-matic Rod [quest] | 42.2 ranged_attack_power points (4.55 DPS) | yes | Ring of the Underwood (2951, -1.30 DPS) [world_drop]; Mindseye Circle (10634, -1.40 DPS) [dungeon]; Falcon's Hook (7552, -1.62 DPS) [dungeon] |
-| finger2 | Blackstone Ring (17713) | Maraudon: Princess Theradras [dungeon] | 41.4 ranged_attack_power points (4.46 DPS) | yes | Mindseye Circle (10634, -1.31 DPS) [dungeon]; Falcon's Hook (7552, -1.53 DPS) [dungeon]; Ring of the Underwood (2951, -1.64 DPS, sim-verified) [world_drop] |
-| trinket1 | Rune of the Guard Captain (19120) | Job Opening: Guard Captain of Revantusk Village [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -1.20 DPS, sim-verified) [crafted]; Devilsaur Eye (19991, -1.40 DPS) [quest] |
-| trinket2 | Devilsaur Tooth (19992) | The Green Drake [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -0.20 DPS) [crafted]; Devilsaur Eye (19991, -0.55 DPS) [quest] |
+| finger1 | Masons Fraternity Ring (9533) | Divino-matic Rod [quest] | 42.2 ranged_attack_power points (4.55 DPS) | yes | Wrex's Pinky Ring (276734, -0.97 DPS) [dungeon]; Ring of the Underwood (2951, -1.30 DPS) [world_drop]; Mindseye Circle (10634, -1.40 DPS) [dungeon] |
+| finger2 | Blackstone Ring (17713) | Maraudon: Princess Theradras [dungeon] | 41.4 ranged_attack_power points (4.46 DPS) | yes | Ring of the Underwood (2951, -1.21 DPS) [world_drop]; Wrex's Pinky Ring (276734, -1.22 DPS, sim-verified) [dungeon]; Mindseye Circle (10634, -1.31 DPS) [dungeon] |
+| trinket1 | Rune of the Guard Captain (19120) | Job Opening: Guard Captain of Revantusk Village [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -1.20 DPS, sim-verified) [crafted]; Devilsaur Eye (19991, -1.40 DPS) [quest]; Emblem of Slamming (275009, -1.61 DPS) [dungeon] |
+| trinket2 | Devilsaur Tooth (19992) | The Green Drake [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frozen Heart of the Mountain (249469, -0.20 DPS) [crafted]; Devilsaur Eye (19991, -0.55 DPS) [quest]; Emblem of Slamming (275009, -0.77 DPS) [dungeon] |
 | main_hand | Eyegouger (9480) | Zul'Farrak [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Shadowblade (2163, -0.44 DPS, sim-verified) [world_drop]; Warmonger (13052, -0.56 DPS) [world_drop]; Staff of Jordan (873, -0.70 DPS) [world_drop] |
 | off_hand | - | - |  |  |  |
 | ranged | Precisely Calibrated Boomstick (2100) | World drop [world_drop] | sim-verified (+1.3 DPS vs the runner-up, not corroborated against the finished set) | yes | Gryphonwing Long Bow (13022, -0.02 DPS) [dungeon]; Hurricane (2824, -1.31 DPS, sim-verified) [world_drop]; Houndmaster's Rifle (11629, -1.77 DPS) [dungeon] |
 
 **New at 50:** head: Helm of Exile; neck: Skibi's Pendant; shoulder: Tough Scorpid Shoulders; back: Dark Phantom Cape; wrist: Deepfury Bracers; hands: Stalker's Mail Gauntlets; waist: Stalker's Mail Belt; legs: Infernal Trickster Leggings; feet: Fleetfoot Greaves; finger1: Masons Fraternity Ring; finger2: Blackstone Ring; trinket1: Rune of the Guard Captain; trinket2: Devilsaur Tooth; main_hand: Eyegouger; ranged: Precisely Calibrated Boomstick
 
-No-known-source sample (15 of 1059, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 1001, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
 ### Band 60 (orc, 5420001505001251-0050550001000000-400000000000000000)
 
-Set DPS (verified): 464.1. Weights run: 5.4s. Verify run: 60.6s. 2302 eligible items had no known source.
+Set DPS (verified): 464.1. Weights run: 5.8s. Verify run: 67.1s. 2428 eligible items had no known source.
 
 Race sweep: orc 464.1 ± 0.3, windshaper-skyborne 461.6 ± 0.3, troll 459.2 ± 0.2, tauren 452.8 ± 0.2 (dps); the guide race orc is best.
 
@@ -350,21 +350,21 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | feet | Windreaver Greaves (13967) | Scholomance: Kirtonos the Herald [dungeon] | 101.2 ranged_attack_power points (13.90 DPS) | yes | General's Chain Sabatons (231564, +0.00 DPS) [pvp]; General's Chain Greaves (231570, +0.00 DPS) [vendor]; Shadowcraft Boots (16711, -4.75 DPS, sim-verified) [dungeon] |
 | finger1 | Cutthroat's Signet (272408) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -3.20 DPS) [vendor]; Blackstone Ring (17713, -3.23 DPS) [dungeon]; Naglering (11669, -10.71 DPS, sim-verified) [dungeon] |
 | finger2 | Don Julio's Band (19325) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -1.43 DPS, sim-verified) [vendor]; Blackstone Ring (17713, -3.15 DPS) [dungeon]; Innervating Band (18701, -4.08 DPS) [dungeon] |
-| trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Second Wind (11819, -3.82 DPS, sim-verified) [dungeon] |
-| trinket2 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Devilsaur Tooth (19992, -3.93 DPS, sim-verified) [quest] |
+| trinket1 | Burst of Knowledge (11832) | Blackrock Depths: Ambassador Flamelash [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Behemoth Bones (280065, +0.00 DPS) [dungeon]; Second Wind (11819, -3.82 DPS, sim-verified) [dungeon] |
+| trinket2 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Behemoth Bones (280065, -2.17 DPS, sim-verified) [dungeon] |
 | main_hand | Legionite Glaive (250619) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pig Poker (234548, +0.00 DPS) [vendor]; Warmonger (13052, -5.09 DPS) [world_drop]; Shadowblade (2163, -6.44 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
 | ranged | Eaglehorn Long Bow (13023) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Recurve (234559, +0.00 DPS) [pvp]; High Warlord's Crossbow (234560, +0.00 DPS) [pvp]; Bloodseeker (19107, -3.72 DPS, sim-verified) [quest] |
 
 **New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Beastmaster's Bindings; hands: Raider Gloves; waist: Ranger's Belt; legs: Outrider's Chain Leggings; feet: Windreaver Greaves; finger1: Cutthroat's Signet; finger2: Don Julio's Band; trinket1: Burst of Knowledge; trinket2: Blackhand's Breadth; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2302, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2428, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
 ### Band 60, raid preset (orc, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 946.2. Weights run: 5.7s. Verify run: 60.8s. 2302 eligible items had no known source.
+Set DPS (verified): 948.6. Weights run: 5.9s. Verify run: 66.9s. 2428 eligible items had no known source.
 
-Race sweep: orc 946.2 ± 0.5, windshaper-skyborne 942.3 ± 0.5, troll 938.5 ± 0.5, tauren 926.3 ± 0.5 (dps); the guide race orc is best.
+Race sweep: orc 948.6 ± 0.5, windshaper-skyborne 944.7 ± 0.5, troll 941.2 ± 0.5, tauren 928.7 ± 0.5 (dps); the guide race orc is best.
 
 Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.001, agility=3.603 ± 0.053, crit=3.573 ± 0.115 per rating point (14 rating = 1%, 50.016 per %), hit=5.063 ± 0.235 per rating point (10 rating = 1%, 50.628 per %), melee_haste=not significant (4.415 ± 2.990), intellect=1.710 ± 0.033, spell_power=not significant (0.000 ± 0.000)
 
@@ -382,13 +382,13 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | feet | Windreaver Greaves (13967) | Scholomance: Kirtonos the Herald [dungeon] | 129.5 ranged_attack_power points (21.45 DPS) | yes | General's Chain Sabatons (231564, +0.00 DPS) [pvp]; General's Chain Greaves (231570, +0.00 DPS) [vendor]; Bloodmail Boots (14616, -7.33 DPS, sim-verified) [dungeon] |
 | finger1 | Don Julio's Band (19325) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Channeler's Ring (272406, -6.64 DPS) [vendor]; Blackstone Ring (17713, -7.29 DPS) [dungeon]; Naglering (11669, -11.48 DPS, sim-verified) [dungeon] |
 | finger2 | Cutthroat's Signet (272408) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blackstone Ring (17713, -5.04 DPS) [dungeon]; Channeler's Ring (272406, -6.44 DPS, sim-verified) [vendor]; Painweaver Band (13098, -6.47 DPS) [dungeon] |
-| trinket1 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-verified (+8.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted] |
-| trinket2 | Devilsaur Tooth (19992) | The Green Drake [quest] | sim-verified (+2.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Heart of Wyrmthalak (22321, -2.39 DPS, sim-verified) [dungeon] |
+| trinket1 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-verified (+5.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted] |
+| trinket2 | Behemoth Bones (280065) | Blackmaw Hold: Blackmaw Behemoth [dungeon] | sim-verified (+4.9 DPS vs the runner-up, not corroborated against the finished set) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Heart of Wyrmthalak (22321, -4.86 DPS, sim-verified) [dungeon] |
 | main_hand | Legionite Glaive (250619) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pig Poker (234548, +0.00 DPS) [vendor]; Warmonger (13052, -1.72 DPS) [world_drop]; Shadowblade (2163, -9.47 DPS, sim-verified) [world_drop] |
 | off_hand | - | - |  |  |  |
 | ranged | Eaglehorn Long Bow (13023) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Recurve (234559, +0.00 DPS) [pvp]; High Warlord's Crossbow (234560, +0.00 DPS) [pvp]; Blackcrow (12651, -24.29 DPS, sim-verified) [dungeon] |
 
-**New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Beastmaster's Bindings; hands: Gloves of Holy Might; waist: Marksman's Girdle; legs: Outrider's Chain Leggings; feet: Windreaver Greaves; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Blackhand's Breadth; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
+**New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Beastmaster's Bindings; hands: Gloves of Holy Might; waist: Marksman's Girdle; legs: Outrider's Chain Leggings; feet: Windreaver Greaves; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Blackhand's Breadth; trinket2: Behemoth Bones; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2302, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2428, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
