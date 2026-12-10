@@ -465,7 +465,7 @@ type Service struct {
 	// ImportSims queues the auto-sim of each synced character whose gear changed
 	// (sims.Service; it dedupes per gear itself); nil queues none.
 	ImportSims ImportSimmer
-	// Events publishes character.linked and band.entered after a sync; nil publishes nothing.
+	// Events publishes character.linked after a sync; nil publishes nothing.
 	Events events.Publisher
 	// PublicBaseURL is the site origin the notifications link to.
 	PublicBaseURL string

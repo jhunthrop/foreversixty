@@ -125,6 +125,7 @@
     "discord.panel.levelOnList": "On the BiS list",
     "discord.panel.allUpgrades": "All {n} upgrades",
     "discord.panel.upgradesNone": "Every slot already wears the guide's pick for {band label}.",
+    "discord.panel.upgradesBelow60": "Upgrades start at level 60.",
     "discord.panel.tileAlt": "{Item name}, {Quality} {slot} item",
     "discord.panel.tileAltNoQuality": "{Item name}, {slot} item",
     "discord.panel.crestAlt": "{Class} crest",

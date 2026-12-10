@@ -62,8 +62,8 @@ func TestLoopPassOverTheRepositoryData(t *testing.T) {
 		t.Fatal(err)
 	}
 	var graded int
-	if err := s.Pool.QueryRow(context.Background(), `select count(*) from tier_grade_weeks where grade is not null and band = 20`).Scan(&graded); err != nil || graded < 10 {
-		t.Fatalf("graded %d specs at 20: %v", graded, err)
+	if err := s.Pool.QueryRow(context.Background(), `select count(*) from tier_grade_weeks where grade is not null and band = 60`).Scan(&graded); err != nil || graded < 10 {
+		t.Fatalf("graded %d specs at 60: %v", graded, err)
 	}
 }
 

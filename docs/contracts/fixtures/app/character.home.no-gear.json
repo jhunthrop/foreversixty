@@ -12,11 +12,6 @@
     "state": "no_gear",
     "synced_at": null,
     "synced_from": null,
-    "talents": {
-      "band_points": null,
-      "points_differ": null,
-      "state": "no_export"
-    },
     "total_gain": null,
     "unit": "dps",
     "unit_word": "DPS",

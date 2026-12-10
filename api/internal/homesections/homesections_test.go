@@ -31,7 +31,7 @@ var (
 func at(t time.Time) *time.Time { return &t }
 
 func TestMoments(t *testing.T) {
-	guild := View{Level: 60, InGuild: true, Zone: chicago}
+	guild := View{InGuild: true, Zone: chicago}
 	with := func(now time.Time, next, last *time.Time) View {
 		v := guild
 		v.Now, v.NextRaid, v.LastRaid = now, next, last
@@ -50,9 +50,8 @@ func TestMoments(t *testing.T) {
 		{"two days later", with(raid8pm.Add(42*time.Hour), nil, at(raid8pm)), MomentGuild},
 		{"a raid tomorrow is not raid day", with(wed3pm.Add(-24*time.Hour), at(raid8pm), nil), MomentGuild},
 		{"8 pm Chicago is 2 am UTC the next day; raid day follows the guild's zone", with(wed3pm, at(raid8pm), nil), MomentRaidDay},
-		{"under 60 with no raid", View{Level: 34, InGuild: true, Now: wed3pm}, MomentLeveling},
-		{"under 60 on raid day still answers the raid", View{Level: 34, InGuild: true, Now: wed3pm, Zone: chicago, NextRaid: at(raid8pm)}, MomentRaidDay},
-		{"no guild at 60", View{Level: 60, Now: wed3pm}, MomentNoGuild},
+		{"no raid in a guild", View{InGuild: true, Now: wed3pm}, MomentGuild},
+		{"no guild at 60", View{Now: wed3pm}, MomentNoGuild},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -70,20 +69,19 @@ func TestSignedInOrders(t *testing.T) {
 		o    Override
 		want string
 	}{
-		{"raid day: the next raid leads", View{Level: 60, InGuild: true, Now: wed3pm, Zone: chicago, NextRaid: at(raid8pm)}, Override{},
+		{"raid day: the next raid leads", View{InGuild: true, Now: wed3pm, Zone: chicago, NextRaid: at(raid8pm)}, Override{},
 			"head next_raid:card upgrades activity"},
-		{"raid live: the raid and the raid activity", View{Level: 60, InGuild: true, Now: raid8pm.Add(time.Hour), Zone: chicago, NextRaid: at(raid8pm)}, Override{},
+		{"raid live: the raid and the raid activity", View{InGuild: true, Now: raid8pm.Add(time.Hour), Zone: chicago, NextRaid: at(raid8pm)}, Override{},
 			"head raid_live activity"},
-		{"the day after: the summary", View{Level: 60, InGuild: true, Now: raid8pm.Add(18 * time.Hour), Zone: chicago, LastRaid: at(raid8pm)}, Override{},
+		{"the day after: the summary", View{InGuild: true, Now: raid8pm.Add(18 * time.Hour), Zone: chicago, LastRaid: at(raid8pm)}, Override{},
 			"head raid_summary upgrades activity"},
-		{"any other day in a guild", View{Level: 60, InGuild: true, Now: wed3pm}, Override{},
+		{"any other day in a guild", View{InGuild: true, Now: wed3pm}, Override{},
 			"head upgrades next_raid:line activity"},
-		{"no guild at 60: find one", View{Level: 60, Now: wed3pm}, Override{}, "head upgrades activity guild_cta"},
-		{"leveling", View{Level: 34, Now: wed3pm}, Override{}, "head upgrades activity"},
-		{"find_a_guild switched off", View{Level: 60, Now: wed3pm}, Override{Rules: map[string]bool{RuleFindAGuild: false}}, "head upgrades activity"},
-		{"raid moments switched off", View{Level: 60, InGuild: true, Now: wed3pm, Zone: chicago, NextRaid: at(raid8pm)},
+		{"no guild at 60: find one", View{Now: wed3pm}, Override{}, "head upgrades activity guild_cta"},
+		{"find_a_guild switched off", View{Now: wed3pm}, Override{Rules: map[string]bool{RuleFindAGuild: false}}, "head upgrades activity"},
+		{"raid moments switched off", View{InGuild: true, Now: wed3pm, Zone: chicago, NextRaid: at(raid8pm)},
 			Override{Rules: map[string]bool{RuleRaidMoments: false}}, "head upgrades next_raid:line activity"},
-		{"off, order and a notice", View{Level: 60, InGuild: true, Now: wed3pm},
+		{"off, order and a notice", View{InGuild: true, Now: wed3pm},
 			Override{Off: []string{Activity}, Order: []string{NextRaid}, Notice: &NoticeOverride{Text: "Servers restart at 10."}},
 			"next_raid:line head notice upgrades"},
 	}
@@ -97,14 +95,14 @@ func TestSignedInOrders(t *testing.T) {
 }
 
 func TestRaidLivePreviewsTheRaidActivity(t *testing.T) {
-	out := SignedIn(View{Level: 60, InGuild: true, Now: raid8pm.Add(time.Hour), NextRaid: at(raid8pm)}, Override{})
+	out := SignedIn(View{InGuild: true, Now: raid8pm.Add(time.Hour), NextRaid: at(raid8pm)}, Override{})
 	if out[2].Type != Activity || out[2].Group != "raids" || out[2].Limit != 3 {
 		t.Errorf("activity = %+v", out[2])
 	}
 }
 
 func TestDayAfterPreviewLeavesOutWhatLastNightShows(t *testing.T) {
-	out := SignedIn(View{Level: 60, InGuild: true, Now: raid8pm.Add(18 * time.Hour), Zone: chicago, LastRaid: at(raid8pm)}, Override{})
+	out := SignedIn(View{InGuild: true, Now: raid8pm.Add(18 * time.Hour), Zone: chicago, LastRaid: at(raid8pm)}, Override{})
 	got := out[len(out)-1]
 	want := []string{"loot.awarded", "report.ready", "coach.ready", "ranking.best"}
 	if got.Type != Activity || !reflect.DeepEqual(got.ExcludeKinds, want) {
@@ -117,10 +115,11 @@ func TestParseOverride(t *testing.T) {
 		t.Fatalf("empty = %+v, %v", o, err)
 	}
 	o, err := ParseOverride(`{"rules":{"raid_moments":false},"off":["activity"],"notice":{"text":"Hi","href":"/guild"}}`)
-	if err != nil || o.ruleOn(RuleRaidMoments) || !o.ruleOn(RuleLeveling) {
+	if err != nil || o.ruleOn(RuleRaidMoments) || !o.ruleOn(RuleFindAGuild) {
 		t.Fatalf("parsed %+v, %v", o, err)
 	}
 	for _, bad := range []string{
+		`{"rules":{"leveling":false}}`,
 		`[]`, `{"colour":1}`, `{"rules":{"nope":true}}`, `{"off":["hero"]}`, `{"order":["head_out"]}`,
 		`{"notice":{"text":""}}`, `{"notice":{"text":"x","href":"https://evil"}}`, `{"signed_out":[{"type":""}]}`,
 	} {

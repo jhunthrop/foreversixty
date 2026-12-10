@@ -229,7 +229,7 @@ func sheetRange(d bisData) string {
 	switch {
 	case d.phase == phaseRaid:
 		return panelCopy.SheetRangeRaid
-	case d.level == upgrades.TopBand:
+	case d.level == upgrades.RaidLevel:
 		return panelCopy.SheetRangeBare
 	}
 	return fill(panelCopy.SheetRangeLevels, "{n}", strconv.Itoa(d.level), "{n+9}", strconv.Itoa(d.level+9))

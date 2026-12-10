@@ -15,7 +15,6 @@ type Kind string
 const (
 	CharacterLinked Kind = "character.linked"
 	GuildApproved   Kind = "guild.approved"
-	BandEntered     Kind = "band.entered"
 	BisChanged      Kind = "bis.changed"
 	RaidPosted      Kind = "raid.posted"
 	RaidSignupNudge Kind = "raid.signup_nudge"
@@ -97,7 +96,6 @@ type Spec struct {
 var Catalogue = []Spec{
 	{Kind: CharacterLinked, Who: WhoPlayer, DefaultOn: true},
 	{Kind: GuildApproved, Who: WhoPlayer, DefaultOn: true},
-	{Kind: BandEntered, Who: WhoPlayer, DefaultOn: true},
 	{Kind: BisChanged, Who: WhoPlayer, DefaultOn: false},
 	{Kind: RaidPosted, Who: WhoMembers, DefaultOn: true},
 	{Kind: RaidSignupNudge, Who: WhoMembers, DefaultOn: true},

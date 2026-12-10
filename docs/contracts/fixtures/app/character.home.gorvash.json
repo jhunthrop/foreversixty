@@ -273,12 +273,7 @@
           "item_level": 76
         }
       }
-    ],
-    "talents": {
-      "state": "optimized",
-      "points_differ": 0,
-      "band_points": 49
-    }
+    ]
   },
   "error": null,
   "request_id": "req_fixture"

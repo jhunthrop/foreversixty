@@ -114,6 +114,40 @@ func TestRaidFirstRewritesGoLinks(t *testing.T) {
 	}
 }
 
+// The retired band.entered event leaves no switch and no inbox row behind.
+func TestRaidFirstDropsBandEnteredRows(t *testing.T) {
+	url, pool := raidFirstPool(t)
+	ctx := context.Background()
+	migrateTo(t, url, raidFirstVersion-1)
+	var uid int64
+	if err := pool.QueryRow(ctx,
+		`insert into users (email) values ('raid-first-band@example.com') returning id`).Scan(&uid); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _, _ = pool.Exec(context.Background(), `delete from users where id = $1`, uid) })
+	for _, kind := range []string{"band.entered", "raid.posted"} {
+		if _, err := pool.Exec(ctx, `insert into notification_prefs (user_id, kind, channel, enabled) values ($1, $2, 'push', false)`,
+			uid, kind); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := pool.Exec(ctx, `insert into user_activity (user_id, kind, dedupe_key) values ($1, $2, $2)`,
+			uid, kind); err != nil {
+			t.Fatal(err)
+		}
+	}
+	migrateTo(t, url, raidFirstVersion)
+	for _, table := range []string{"notification_prefs", "user_activity"} {
+		var kinds []string
+		if err := pool.QueryRow(ctx, `select coalesce(array_agg(kind order by kind), '{}') from `+table+` where user_id = $1`,
+			uid).Scan(&kinds); err != nil {
+			t.Fatal(err)
+		}
+		if len(kinds) != 1 || kinds[0] != "raid.posted" {
+			t.Errorf("%s kinds = %v, want only raid.posted", table, kinds)
+		}
+	}
+}
+
 // Down then up is clean, twice over.
 func TestRaidFirstDownUp(t *testing.T) {
 	url, pool := raidFirstPool(t)

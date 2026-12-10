@@ -16,11 +16,11 @@ import (
 // by its pick's whole item level), then the list's other picks in frame order. ok is false when the band is
 // unknown or every slot wears its pick.
 func (s *Service) levelUpgrades(card rankings.Character, spec specs.Spec, faction string) (upgradeList, bool) {
-	level, ok := upgrades.LevelBand(card.Character.Level)
+	level, ok := upgrades.RaidBand(card.Character.Level)
 	if !ok {
 		return upgradeList{}, false
 	}
-	band, found := s.loadBand(spec, level, faction, upgrades.PresetFor(level))
+	band, found := s.loadBand(spec, level, faction, bis.RaidPreset)
 	if !found {
 		return upgradeList{}, false
 	}
@@ -47,7 +47,7 @@ func (s *Service) levelUpgrades(card rankings.Character, spec specs.Spec, factio
 	if len(items) == 0 {
 		return upgradeList{}, false
 	}
-	return upgradeList{items: ordered(items), rank: rankLevel, band: bandLabels[phaseOfBand(level)]}, true
+	return upgradeList{items: ordered(items), rank: rankLevel, band: bandLabels[phaseRaid]}, true
 }
 
 // levelUpgrade is one slot's pick over w (nil: the slot is empty) in item levels; ok is false

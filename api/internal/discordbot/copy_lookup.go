@@ -58,6 +58,7 @@ var panelCopy = struct {
 	UpgradesByLevel, LevelGain, LevelGainOne, LevelEmpty, LevelOnList string
 	// AllUpgrades labels the character page link when the panel shows only some of them.
 	AllUpgrades, UpgradesNone           string
+	UpgradesBelow60                     string
 	TileAlt, TileAltNoQuality, CrestAlt string
 	// SheetRange is the /bis sheet's range under its level: the Phase 1 raid, level 60 bare,
 	// and the levels of a lower band.
@@ -88,6 +89,7 @@ var panelCopy = struct {
 	LevelOnList:       copygen.DiscordPanelLevelOnList,
 	AllUpgrades:       copygen.DiscordPanelAllUpgrades,
 	UpgradesNone:      copygen.DiscordPanelUpgradesNone,
+	UpgradesBelow60:   copygen.DiscordPanelUpgradesBelow60,
 	TileAlt:           copygen.DiscordPanelTileAlt,
 	TileAltNoQuality:  copygen.DiscordPanelTileAltNoQuality,
 	CrestAlt:          copygen.DiscordPanelCrestAlt,

@@ -45,16 +45,14 @@ const (
 const FilterAll = "all"
 
 // The rules HOME_SECTIONS can switch off, by key (design/specs/2026-11-08-app-flows.md section 4):
-// the three raid moments (raid day, raid live, the day after), the leveling order under 60, and
-// the Find a guild block for a player at 60 with no guild.
+// the three raid moments (raid day, raid live, the day after) and the Find a guild block for a
+// player with no guild.
 const (
 	RuleRaidMoments = "raid_moments"
-	RuleLeveling    = "leveling"
 	RuleFindAGuild  = "find_a_guild"
 )
 
 const (
-	maxLevel        = 60
 	upgradesShown   = 3
 	activityShown   = 3
 	maxNoticeLength = 280
@@ -62,7 +60,7 @@ const (
 
 var signedInTypes = []string{Head, Upgrades, NextRaid, RaidLive, RaidSummary, Activity, GuildCTA, Notice}
 
-var rules = []string{RuleRaidMoments, RuleLeveling, RuleFindAGuild}
+var rules = []string{RuleRaidMoments, RuleFindAGuild}
 
 //go:embed signed_out.json
 var signedOutJSON []byte

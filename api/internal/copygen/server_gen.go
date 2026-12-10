@@ -374,6 +374,9 @@ const DiscordPanelAllUpgrades = "All {n} upgrades"
 // DiscordPanelUpgradesNone is discord.panel.upgradesNone: Every slot already wears the guide's pick for {band label}.
 const DiscordPanelUpgradesNone = "Every slot already wears the guide's pick for {band label}."
 
+// DiscordPanelUpgradesBelow60 is discord.panel.upgradesBelow60: Upgrades start at level 60.
+const DiscordPanelUpgradesBelow60 = "Upgrades start at level 60."
+
 // DiscordPanelTileAlt is discord.panel.tileAlt: {Item name}, {Quality} {slot} item
 const DiscordPanelTileAlt = "{Item name}, {Quality} {slot} item"
 

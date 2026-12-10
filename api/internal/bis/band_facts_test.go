@@ -28,7 +28,7 @@ func TestABandCarriesItsPresetRoleTalentsAndWeights(t *testing.T) {
 	if err != nil || !found {
 		t.Fatalf("found %v err %v", found, err)
 	}
-	if band.Band != 60 || band.Preset != RaidPreset || band.Role != "tank" || band.Talents != "05-31-0" || band.TalentPoints != 9 {
+	if band.Band != 60 || band.Preset != RaidPreset || band.Role != "tank" {
 		t.Fatalf("band = %+v", band)
 	}
 	if w := band.WeightsByStat(); len(w) != 2 || w["agility"] != 2.5 || w["armor"] != 0.1 {

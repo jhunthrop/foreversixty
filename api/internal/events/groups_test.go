@@ -38,7 +38,7 @@ func TestOfficerKindsAreTheOfficerGroup(t *testing.T) {
 func TestGroupsMatchTheAppsSettings(t *testing.T) {
 	cases := map[Group][]Kind{
 		GroupRaids:    {RaidPosted, RaidSignupNudge, RaidChanged, RaidRosterSet, RaidRosterMoved, RaidStarting},
-		GroupGear:     {BandEntered, BisChanged, LootAwarded, SimFinished, GameMilestone},
+		GroupGear:     {BisChanged, LootAwarded, SimFinished, GameMilestone},
 		GroupLogs:     {ReportReady, RaidSummary, CoachReady, RankingBest},
 		GroupLadder:   {GuildSimPassed},
 		GroupTiers:    {TierMoved},

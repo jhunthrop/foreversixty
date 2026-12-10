@@ -40,10 +40,7 @@ func (s *Service) cmdBis(ctx context.Context, in Interaction) (Reply, error) {
 	if specText == "" {
 		return s.bisCardReply(ctx, in, guildID, viewer, false)
 	}
-	opts, ok, err := s.resolveBis(ctx, in, guildID, viewer)
-	if err != nil {
-		return Reply{}, err
-	}
+	opts, ok := resolveBis(in)
 	if !ok {
 		return s.bisCardReply(ctx, in, guildID, viewer, true)
 	}
@@ -58,45 +55,28 @@ func (s *Service) bisCardReply(ctx context.Context, in Interaction, guildID int6
 
 // mainFacts is what /bis defaults from: the viewer's main character in the guild.
 type mainFacts struct {
-	name  string
-	spec  specs.Spec
-	level *int
+	name string
+	spec specs.Spec
 }
 
-// resolveBis turns the options into a spec key, a phase and the slot. ok is false when no
-// spec can be named.
-func (s *Service) resolveBis(ctx context.Context, in Interaction, guildID int64, viewer *int64) (map[string]string, bool, error) {
+// resolveBis turns the options into a spec key, a phase (the raid unless one is chosen) and
+// the slot. ok is false when no spec can be named.
+func resolveBis(in Interaction) (map[string]string, bool) {
 	class, _ := in.Option(optClass)
 	specText, _ := in.Option(optSpec)
 	slot, _ := in.Option(optSlot)
 	phase, _ := in.Option(optPhase)
-	main, hasMain, err := s.mainOf(ctx, guildID, viewer)
-	if err != nil {
-		return nil, false, err
-	}
 	chosen, ok := resolveSpec(class, specText)
 	if !ok {
-		return nil, false, nil
+		return nil, false
 	}
 	if _, valid := bandLabels[phase]; !valid {
 		phase = phaseRaid
-		if band, known := upgrades.LevelBand(main.level); hasMain && known && main.spec.ClassSlug == chosen.ClassSlug {
-			phase = phaseOfBand(band)
-		}
 	}
-	return map[string]string{optSpec: chosen.Spec, optPhase: phase, optSlot: slot}, true, nil
+	return map[string]string{optSpec: chosen.Spec, optPhase: phase, optSlot: slot}, true
 }
 
-// phaseOfBand is a level band's phase choice; level 60 reads the Phase 1 raid (the site's
-// default preset at 60 is raid-ready).
-func phaseOfBand(band int) string {
-	if band == upgrades.TopBand {
-		return phaseRaid
-	}
-	return fmt.Sprint(band)
-}
-
-// mainOf is the viewer's main character in the guild (else its first), with its spec and level.
+// mainOf is the viewer's main character in the guild (else its first), with its spec.
 func (s *Service) mainOf(ctx context.Context, guildID int64, viewer *int64) (mainFacts, bool, error) {
 	if viewer == nil {
 		return mainFacts{}, false, nil
@@ -115,17 +95,7 @@ func (s *Service) mainOf(ctx context.Context, guildID int64, viewer *int64) (mai
 		return mainFacts{}, false, nil
 	}
 	sp, _ := specByKey(key)
-	out := mainFacts{spec: sp, name: main.Name}
-	if parts := strings.SplitN(main.CharacterKey, "/", 3); len(parts) == 3 && s.d.Characters != nil {
-		card, found, err := s.d.Characters.CharacterCard(ctx, parts[0], parts[1], parts[2])
-		if err != nil {
-			return mainFacts{}, false, fmt.Errorf("discordbot: bis main level: %w", err)
-		}
-		if found {
-			out.level = card.Character.Level
-		}
-	}
-	return out, true, nil
+	return mainFacts{spec: sp, name: main.Name}, true, nil
 }
 
 // resolveSpec reads the spec option: a spec key from the autocomplete ("warrior-fury"), or a
@@ -151,7 +121,7 @@ func resolveSpec(class, text string) (specs.Spec, bool) {
 // raid-ready; the bare levels the bare preset.
 func phaseBand(phase string) (int, string) {
 	if phase == phaseRaid {
-		return upgrades.TopBand, bis.RaidPreset
+		return upgrades.RaidLevel, bis.RaidPreset
 	}
 	var band int
 	_, _ = fmt.Sscan(phase, &band)

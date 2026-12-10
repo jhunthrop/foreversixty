@@ -2103,15 +2103,16 @@ components:
       description: >-
         GET /v1/characters/{region}/{ruleset}/{name}/home (lane A3): the home answer, computed in
         Go by api/internal/upgrades. Show the rows in the server's order; never re-rank them.
-        Any state but ok has upgrades and already_best empty and total_gain null.
-      required: [character, state, spec, band, band_label, preset, unit, unit_word, data_build, upgrade_count, total_gain, not_sim_checked_count, not_modelled_count, synced_at, synced_from, upgrades, already_best, talents]
+        Any state but ok has upgrades and already_best empty and total_gain null. Upgrades are
+        for level 60 only: below it the state is below_60 and band, band_label and preset are null.
+      required: [character, state, spec, band, band_label, preset, unit, unit_word, data_build, upgrade_count, total_gain, not_sim_checked_count, not_modelled_count, synced_at, synced_from, upgrades, already_best]
       properties:
         character: { type: string, description: The character key. }
-        state: { type: string, enum: [ok, no_gear, under_20, no_spec, no_list] }
+        state: { type: string, enum: [ok, no_gear, below_60, no_spec, no_list] }
         spec: { type: [string, "null"] }
         band: { type: [integer, "null"] }
         band_label: { type: [string, "null"] }
-        preset: { type: [string, "null"], enum: [raid, bare, null] }
+        preset: { type: [string, "null"], enum: [raid, null] }
         unit: { type: [string, "null"], enum: [dps, hps, tank_score, null] }
         unit_word: { type: [string, "null"] }
         data_build: { type: string }
@@ -2174,14 +2175,6 @@ components:
               slot: { type: string }
               slot_label: { type: string }
               item: { $ref: '#/components/schemas/HomeItem' }
-        talents:
-          type: object
-          title: HomeTalents
-          required: [state, points_differ, band_points]
-          properties:
-            state: { type: string, enum: [optimized, differs, no_export, no_build] }
-            points_differ: { type: [integer, "null"] }
-            band_points: { type: [integer, "null"] }
     HomeItem:
       type: object
       description: An item read from the build's table; every field but id is null when the table lacks it.
@@ -4323,8 +4316,8 @@ components:
         ago) head, raid_live, activity (the raids group); raid day (a guild raid later today in the
         guild's raid time zone) head, next_raid card, upgrades, activity; the day after a raid head,
         raid_summary, upgrades, activity; any other day in a guild head, upgrades, next_raid line,
-        activity; under 60 head, upgrades, activity; no guild at 60 head, upgrades, activity,
-        guild_cta. HOME_SECTIONS switches the rules (raid_moments, leveling, find_a_guild), turns
+        activity; no guild head, upgrades, activity, guild_cta. Every level reads the same
+        moments. HOME_SECTIONS switches the rules (raid_moments, find_a_guild), turns
         blocks off, reorders them and adds a notice. The web keeps its own composition.
       required: [sections, import_sim, spec_week, movers, guild_sims]
       properties:
@@ -5436,7 +5429,7 @@ components:
         Any state but ok has no rows and a sentence the widget shows as is.
       required: [state, sentence, count, total_gain, unit, rows]
       properties:
-        state: { type: string, enum: [ok, no_gear, under_20, no_spec, no_list] }
+        state: { type: string, enum: [ok, no_gear, below_60, no_spec, no_list] }
         sentence: { type: [string, "null"] }
         count: { type: integer }
         total_gain: { type: [number, "null"] }

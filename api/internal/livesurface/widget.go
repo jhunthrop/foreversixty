@@ -41,7 +41,7 @@ type WidgetCharacter struct {
 }
 
 // WidgetUpgrades is the Home answer's top rows. State is the Home answer's state (ok,
-// no_gear, under_20, no_spec, no_list); Sentence is its words for any state but ok, null
+// no_gear, below_60, no_spec, no_list); Sentence is its words for any state but ok, null
 // otherwise. Rows are the first three in the Home answer's order and Count and TotalGain are
 // the whole list's, so the medium widget's footer matches Home.
 type WidgetUpgrades struct {

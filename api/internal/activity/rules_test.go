@@ -63,7 +63,7 @@ func parseFloat(t *testing.T, s string) float64 {
 
 func TestGradeRowsRankEachRoleOnItsOwnFigure(t *testing.T) {
 	band := func(spec string, set float64, role string, dtps float64) bisFile {
-		b := bisBand{Band: 20, Faction: "horde", Role: role, SetDPS: set}
+		b := bisBand{Band: 60, Faction: "horde", Role: role, SetDPS: set}
 		if dtps > 0 {
 			b.Metrics = &struct {
 				DTPS float64 `json:"dtps"`
@@ -87,6 +87,16 @@ func TestGradeRowsRankEachRoleOnItsOwnFigure(t *testing.T) {
 	}
 	if got["paladin-protection"].place != 1 || got["warrior-protection"].grade != nil {
 		t.Fatalf("tanks sort on damage taken, with no letter: %+v %+v", got["paladin-protection"], got["warrior-protection"])
+	}
+}
+
+// Raid first: only level 60 is graded; a leveling band reads nothing.
+func TestTierGradesAre60Only(t *testing.T) {
+	rows := gradeRows([]bisFile{{Spec: "warrior-fury", Bands: []bisBand{
+		{Band: 20, Faction: "horde", SetDPS: 100}, {Band: 60, Faction: "horde", SetDPS: 900},
+	}}})
+	if len(rows) != 1 || rows[0].band != 60 {
+		t.Fatalf("rows = %+v, want one level 60 row", rows)
 	}
 }
 

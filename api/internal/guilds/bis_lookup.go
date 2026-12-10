@@ -6,7 +6,6 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/bis"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
-	"github.com/jhunthrop/foreversixty/api/internal/upgrades"
 )
 
 // BisBuild is the client build every BiS read of this service uses (the guild control
@@ -53,18 +52,12 @@ func (s *Service) BisBuild() string { return s.Store.BisBuild() }
 // characters read it for readiness; one under 60 is not graded (computeReadiness).
 const bisBandLevel = raidLevel
 
-// loadBandFor is FileSlugFor+LoadPresetBand under the preset the site and /char read at the band
-// (upgrades.PresetFor: raid at 60), folded into "do we have a band for this character at
-// all" - any failure (unknown spec, missing file, read/parse error) reads as false, never an
-// error: a BiS data gap must never fail the roster, standing, readiness or loot endpoints,
-// the same "a data gap is an honest null, not a 500" rule fs1.Decode's own package comment
-// states.
+// loadBandFor is FileSlugFor+LoadPresetBand at the raid band under the raid preset, as the
+// site and /char read it, folded into "do we have a band for this character at all": any
+// failure (unknown spec, missing file, read/parse error) reads as false, never an error. A
+// BiS data gap must never fail the roster, standing, readiness or loot endpoints, the same "a
+// data gap is an honest null, not a 500" rule fs1.Decode's own package comment states.
 func (s *Store) loadBandFor(classSlug, specName, faction string) (bis.Band, bool) {
-	return s.loadBandAt(classSlug, specName, faction, bisBandLevel)
-}
-
-// loadBandAt is loadBandFor at level band (20, 30, ... 60), under that band's preset.
-func (s *Store) loadBandAt(classSlug, specName, faction string, level int) (bis.Band, bool) {
 	if specName == "" || faction == "" {
 		return bis.Band{}, false
 	}
@@ -72,7 +65,7 @@ func (s *Store) loadBandAt(classSlug, specName, faction string, level int) (bis.
 	if !ok {
 		return bis.Band{}, false
 	}
-	band, ok, err := bis.LoadPresetBand(s.DataDir, s.BisBuild(), fileSlug, level, faction, upgrades.PresetFor(level))
+	band, ok, err := bis.LoadPresetBand(s.DataDir, s.BisBuild(), fileSlug, bisBandLevel, faction, bis.RaidPreset)
 	if err != nil || !ok {
 		return bis.Band{}, false
 	}

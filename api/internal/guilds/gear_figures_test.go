@@ -6,11 +6,10 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/bis"
 	"github.com/jhunthrop/foreversixty/api/internal/fs1"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
-	"github.com/jhunthrop/foreversixty/api/internal/upgrades"
 )
 
 // The readiness board, the roster and /char read one band at 60: the raid preset the site and
-// /char use (upgrades.PresetFor), never the file's first entry. Round 3: a Fire Mage in the bare
+// /char use (the raid preset), never the file's first entry. Round 3: a Fire Mage in the bare
 // picks read "No upgrades" on the board while /char listed raid upgrades.
 func TestReadinessMeasuresAgainstTheSitesBand(t *testing.T) {
 	s := realTreesStore(t)
@@ -18,7 +17,7 @@ func TestReadinessMeasuresAgainstTheSitesBand(t *testing.T) {
 	if !ok {
 		t.Fatal("no Fire Mage band at 60")
 	}
-	if want := upgrades.PresetFor(bisBandLevel); band.Preset != want {
+	if want := bis.RaidPreset; band.Preset != want {
 		t.Fatalf("band preset = %q, want %q", band.Preset, want)
 	}
 	bare, ok, err := bis.LoadPresetBand(s.DataDir, s.BisBuild(), "mage-fire", bisBandLevel, "alliance", bis.BarePreset)

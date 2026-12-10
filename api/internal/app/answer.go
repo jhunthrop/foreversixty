@@ -16,21 +16,18 @@ type homeInput struct {
 	level *int
 	spec  string
 	// band is the character's band, found false when none applies or none is published.
-	band  bis.Band
-	found bool
-	// talents are the export's tree rank strings; hasExport is false with no decodable export.
-	talents   []string
-	hasExport bool
-	synced    *time.Time
-	source    string
-	build     string
-	items     upgrades.Items
+	band   bis.Band
+	found  bool
+	synced *time.Time
+	source string
+	build  string
+	items  upgrades.Items
 }
 
 // answer is the home answer over in.
 func answer(in homeInput) Home {
 	h := Home{Character: in.card.Character.Key, DataBuild: in.build, Upgrades: []Upgrade{}, AlreadyBest: []Best{},
-		Spec: optional(in.spec), SyncedAt: in.synced, SyncedFrom: optional(in.source), Talents: talentsOf(in)}
+		Spec: optional(in.spec), SyncedAt: in.synced, SyncedFrom: optional(in.source)}
 	if in.found {
 		unit := upgrades.UnitOf(in.band)
 		h.Band, h.BandLabel, h.Preset = &in.band.Band, ptrTo(bandLabel(in.band.Band)), &in.band.Preset
@@ -60,8 +57,8 @@ func answer(in homeInput) Home {
 // stateOf is why there is no comparison, or StateOK.
 func stateOf(in homeInput) string {
 	switch {
-	case in.level != nil && *in.level < upgrades.LevelBands[0]:
-		return StateUnder20
+	case in.level != nil && *in.level < upgrades.RaidLevel:
+		return StateBelow60
 	case len(in.card.Gear) == 0:
 		return StateNoGear
 	case in.spec == "":
@@ -70,22 +67,6 @@ func stateOf(in homeInput) string {
 		return StateNoList
 	}
 	return StateOK
-}
-
-// talentsOf is the worn talents against the band's build.
-func talentsOf(in homeInput) Talents {
-	switch {
-	case !in.hasExport:
-		return Talents{State: TalentsNoExport}
-	case !in.found || in.band.Talents == "":
-		return Talents{State: TalentsNoBuild}
-	}
-	differ := upgrades.UnmatchedPoints(in.talents, in.band.Talents)
-	state := TalentsDiffer
-	if differ == 0 {
-		state = TalentsOptimized
-	}
-	return Talents{State: state, PointsDiffer: &differ, BandPoints: &in.band.TalentPoints}
 }
 
 // upgrade is one comparison row as the apps draw it.
@@ -143,14 +124,8 @@ func wornGear(gear []rankings.GearSlot) map[string]int {
 	return out
 }
 
-// bandLabel is a band's range as the site writes it (web/src/lib/planner/band-title.ts):
-// "20 to 29", or "60" for the last band.
-func bandLabel(band int) string {
-	if band == upgrades.TopBand {
-		return strconv.Itoa(band)
-	}
-	return strconv.Itoa(band) + " to " + strconv.Itoa(band+9)
-}
+// bandLabel is the band's words: its level, "60" (raid first: the only band).
+func bandLabel(band int) string { return strconv.Itoa(band) }
 
 func oneDecimal(v float64) float64 { return math.Round(v*10) / 10 }
 

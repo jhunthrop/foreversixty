@@ -149,7 +149,7 @@ func (h *Home) sections(ctx context.Context, c homeCharacter, now time.Time) ([]
 	if err != nil {
 		return nil, err
 	}
-	v.Level, v.Now = c.level, now
+	v.Now = now
 	return homesections.SignedIn(v, h.Sections), nil
 }
 
