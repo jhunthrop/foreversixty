@@ -24,10 +24,10 @@
     <string name="common_age_hours" tools:ignore="PluralsCandidate">%1$d h ago</string>
     <string name="common_age_days" tools:ignore="PluralsCandidate">%1$d d ago</string>
     <string name="signin_line">Pick your spec</string>
-    <string name="signin_body">Sign in and your characters arrive with their gear, talents and guild.</string>
+    <string name="signin_body">Sign in and your characters arrive with their gear and guild.</string>
     <string name="signin_button">Sign in with Battle.net</string>
     <string name="signin_pickClass">Pick your class</string>
-    <string name="signin_pickClassNote">Best in slot, talents and sims for any spec, no account needed.</string>
+    <string name="signin_pickClassNote">Best in slot and sims for any spec, no account needed.</string>
     <string name="signin_importTitle">Bringing in your characters</string>
     <string name="signin_importBody">Reading Battle.net. This takes a few seconds.</string>
     <string name="signin_error_bnet">Battle.net could not confirm that sign-in. Try again.</string>
@@ -43,7 +43,7 @@
     <string name="switcher_noGuild">No guild</string>
     <string name="switcher_footer">A character shows here after it logs in on Forever, or after the addon syncs it.</string>
     <string name="selector_a11y">Character, %1$s, %2$s %3$s, level %4$d</string>
-    <string name="home_answer_label">Upgrades for your level range</string>
+    <string name="home_answer_label">Your upgrades</string>
     <plurals name="home_answer_upgrades">
         <item quantity="one">1 upgrade</item>
         <item quantity="other">%1$d upgrades</item>
@@ -55,12 +55,12 @@
     <string name="home_answer_synced_addon">Synced %1$s from the addon</string>
     <string name="home_answer_noGear">Add the addon to see which slots you can upgrade.</string>
     <string name="home_answer_listButton">%1$s %2$s list</string>
-    <string name="home_answer_under20">Best in slot starts at 20.</string>
-    <string name="home_answer_pickSpec">Set a spec in the planner to see this.</string>
-    <string name="home_answer_noList">No best in slot list published yet for this spec and level range.</string>
+    <string name="home_answer_pickSpec">Pick a spec to see this.</string>
+    <string name="home_answer_noList">No best in slot list published yet for this spec.</string>
     <string name="home_answer_allMatch">Every slot matches the %1$s list.</string>
     <string name="home_answer_failed">Your upgrades did not load.</string>
     <string name="home_answer_loading">Loading your upgrades…</string>
+    <string name="home_answer_below60">Upgrades start at level 60.</string>
     <string name="home_upgrades_title">Your upgrades</string>
     <string name="home_upgrades_replaces">Replaces %1$s, ilvl %2$d</string>
     <string name="home_upgrades_empty">Empty slot</string>
@@ -72,12 +72,8 @@
     <string name="home_upgrades_allSlots">All 17 slots</string>
     <string name="home_upgrades_already">Already best in slot: %1$s.</string>
     <string name="home_next_title">Next for %1$s</string>
-    <string name="home_next_talents">Talents</string>
     <string name="home_next_matches">Matches</string>
     <string name="home_next_differs">Differs</string>
-    <string name="home_next_talentsMatch">Your build is the %1$s %2$s guide build</string>
-    <string name="home_next_talentsDiffer" tools:ignore="PluralsCandidate">%1$d of your %2$d points differ from the %3$s guide build</string>
-    <string name="home_next_talentsNone">No talent export for this character yet. Open the addon once to send it.</string>
     <string name="home_next_sims">Sims</string>
     <string name="home_next_simFinished">Your %1$s sim finished: %2$s DPS</string>
     <string name="home_next_noSim">No sim yet.</string>
@@ -108,9 +104,6 @@
     <string name="tooltip_nothingElse">Nothing else ranked</string>
     <string name="tooltip_pickOf">Best in slot for %1$s · %2$s %3$s</string>
     <string name="tooltip_a11yTile">%1$s, %2$s %3$s item</string>
-    <string name="home_answer_under20Button">%1$s gear for 20 to 29</string>
-    <string name="home_answer_openPlanner">Open the planner</string>
-    <string name="home_next_talentsNoBuild">No guide build for this level range yet.</string>
     <string name="home_hero_level">Level %1$d</string>
     <string name="home_upgrades_bandRaid">%1$s · raid</string>
     <string name="items_quality_poor">Poor</string>
@@ -217,7 +210,7 @@
     <string name="bis_picker_title">Choose a list</string>
     <string name="bis_picker_class">Class</string>
     <string name="bis_picker_spec">Spec</string>
-    <string name="bis_picker_range">Level range</string>
+    <string name="bis_picker_range">List</string>
     <string name="bis_picker_faction">Faction</string>
     <string name="bis_picker_back">Back to %1$s\'s list</string>
     <string name="bis_range_p1">60 · Phase 1 raid</string>
@@ -515,7 +508,6 @@
     <string name="sims_error">± %1$s · %2$s iterations</string>
     <string name="sims_kind_run">Sim</string>
     <string name="sims_kind_gear">Top Gear</string>
-    <string name="sims_kind_talents">Talent compare</string>
     <string name="sims_kind_drops">Droptimizer</string>
     <string name="sims_kind_weights">Stat weights</string>
     <string name="sims_started">Started %1$s</string>
@@ -534,48 +526,6 @@
     <string name="sims_changed">Gold corner: the slot this result changes</string>
     <string name="sims_changedLabel">Changed by this result</string>
     <string name="sims_level" tools:ignore="PluralsCandidate">level %1$d</string>
-    <string name="talents_title">Talents</string>
-    <string name="talents_matches">Matches</string>
-    <string name="talents_differs">Differs</string>
-    <string name="talents_match">Your build is the %1$s %2$s guide build.</string>
-    <string name="talents_matchBeyond">Your build has every point of the %1$s %2$s guide build.</string>
-    <string name="talents_differ" tools:ignore="PluralsCandidate">%1$d of your %2$d points differ from the %3$s guide build.</string>
-    <plurals name="talents_unspent">
-        <item quantity="one">1 point unspent.</item>
-        <item quantity="other">%1$d points unspent.</item>
-    </plurals>
-    <string name="talents_guide">Guide build</string>
-    <string name="talents_yours">Your build</string>
-    <string name="talents_legend">Dashed: your rank differs from the guide. +n is points over it, −n points under it.</string>
-    <string name="talents_rank">Rank %1$d/%2$d</string>
-    <string name="talents_nextRank">Next rank</string>
-    <string name="talents_footer">Change talents in the game; the addon sends them on your next logout.</string>
-    <string name="talents_noList">No talent build published yet for this spec and level range.</string>
-    <string name="talents_tapHint">Tap a talent for its rank text.</string>
-    <string name="talents_toTake" tools:ignore="PluralsCandidate">%1$d of the %2$s guide build\'s points still to take.</string>
-    <plurals name="talents_missing">
-        <item quantity="one">The guide build takes 1 point you have not.</item>
-        <item quantity="other">The guide build takes %1$d points you have not.</item>
-    </plurals>
-    <string name="talents_beyond" tools:ignore="PluralsCandidate">+%1$d beyond the guide</string>
-    <string name="talents_requiresTree" tools:ignore="PluralsCandidate">Requires %1$d points in %2$s Talents</string>
-    <string name="talents_requiresTalent" tools:ignore="PluralsCandidate">Requires %1$d points in %2$s</string>
-    <string name="talents_requiresTalentOne">Requires 1 point in %1$s</string>
-    <string name="talents_a11yTabDiffers" tools:ignore="PluralsCandidate">%1$d points. Talents that differ from the guide: %2$d.</string>
-    <string name="talents_guideRank" tools:ignore="PluralsCandidate">Guide build: rank %1$d/%2$d</string>
-    <string name="talents_planLink">Plan a build on foreversixty.gg/planner</string>
-    <string name="talents_staleExport">Your talent export is from an older game build. Open the addon once to send it again.</string>
-    <string name="talents_pickSpec">No spec for this character yet, so no guide build to compare. Open the addon once to send it.</string>
-    <string name="talents_loading">Loading talents…</string>
-    <string name="talents_failed">Your talents did not load.</string>
-    <string name="talents_guideFailed">The guide build did not load.</string>
-    <plurals name="talents_points">
-        <item quantity="one">1 point</item>
-        <item quantity="other">%1$d points</item>
-    </plurals>
-    <string name="talents_a11yCell" tools:ignore="PluralsCandidate">%1$s, rank %2$d of %3$d</string>
-    <string name="talents_a11yCellGuide" tools:ignore="PluralsCandidate">%1$s, rank %2$d of %3$d, guide rank %4$d</string>
-    <string name="talents_a11yHint">Shows the talent</string>
     <string name="notif_title">Notifications</string>
     <string name="notif_section_raids">Raids</string>
     <string name="notif_section_after">After the raid</string>
@@ -596,7 +546,6 @@
     <string name="notif_event_lootAwarded">Loot, as it is awarded</string>
     <string name="notif_event_characterLinked">First sync</string>
     <string name="notif_event_guildApproved">Approved to a guild roster</string>
-    <string name="notif_event_bandEntered">New level range</string>
     <string name="notif_event_bisChanged">Best in slot changes</string>
     <string name="notif_event_bisChangedNote">One digest a week</string>
     <string name="notif_event_simFinished">Server run finished</string>
@@ -724,7 +673,7 @@
     <string name="gear_crafter_alchemy">alchemist</string>
     <string name="gear_crafter_enchanting">enchanter</string>
     <string name="gear_out_title">Best in slot for your class</string>
-    <string name="gear_out_meta">Pick a class, then a spec and a level range.</string>
+    <string name="gear_out_meta">Pick a class, then a spec.</string>
     <string name="gear_out_classes">Classes</string>
     <string name="gear_sheet_overWorn">over your worn</string>
     <string name="gear_sheet_where">Where to get it</string>
@@ -801,27 +750,20 @@
     <string name="account_ruleset_hardcore">Hardcore</string>
     <string name="account_version_noData">Version %1$s (%2$s)</string>
     <string name="search_button">Search</string>
-    <string name="search_placeholder">Search items, characters, guides</string>
+    <string name="search_placeholder">Search items and characters</string>
     <string name="search_cancel">Cancel</string>
     <string name="search_clear">Clear the search</string>
     <string name="search_scope_all">All</string>
     <string name="search_scope_items">Items</string>
     <string name="search_scope_characters">Characters</string>
-    <string name="search_scope_guides">Guides</string>
-    <string name="search_scope_talents">Talents</string>
     <string name="search_group_forCharacter">For %1$s</string>
     <string name="search_forCharacter_bis">Best in slot for %1$s</string>
-    <string name="search_forCharacter_guide">%1$s %2$s guide</string>
     <string name="search_forCharacter_rankings">Rankings</string>
     <string name="search_group_watching">Watching</string>
     <string name="search_group_recent">Recent</string>
     <string name="search_recent_clear">Clear</string>
     <string name="search_recent_item">Item</string>
     <string name="search_recent_character">Character</string>
-    <string name="search_recent_guide">Guide</string>
-    <string name="search_recent_talent">Talent</string>
-    <string name="search_group_guides">Guides</string>
-    <string name="search_group_talents">Talents</string>
     <string name="search_group_items">Items</string>
     <string name="search_group_characters">Characters</string>
     <string name="search_showAll" tools:ignore="PluralsCandidate">Show all %1$d</string>
@@ -830,21 +772,13 @@
     <string name="search_character_meta" tools:ignore="PluralsCandidate">%1$s · Level %2$d · %3$s %4$s</string>
     <string name="search_character_metaNoLevel">%1$s · %2$s %3$s</string>
     <string name="search_character_you">You</string>
-    <string name="search_guide_meta">Guide · %1$s</string>
-    <plurals name="search_talent_ranks">
-        <item quantity="one">1 rank</item>
-        <item quantity="other">%1$d ranks</item>
-    </plurals>
-    <string name="search_talent_meta">%1$s %2$s · %3$s · %4$s</string>
     <string name="search_noResults_title">Nothing matches “%1$s”.</string>
     <string name="search_noResults_body">Check the spelling. Characters need at least two letters and a connection.</string>
-    <string name="search_offline">Offline. Items, guides and talents still search; characters need a connection.</string>
+    <string name="search_offline">Offline. Items still search; characters need a connection.</string>
     <string name="search_charactersFailed">Characters did not load.</string>
     <string name="search_indexLoading">Loading the search…</string>
     <string name="search_indexFailed">Search did not load.</string>
     <string name="search_tryAgain">Try again</string>
-    <string name="search_talent_openPlanner">Open in planner</string>
-    <string name="search_talent_rank" tools:ignore="PluralsCandidate">Rank %1$d/%2$d</string>
     <string name="itemPage_back">Search</string>
     <string name="itemPage_meta" tools:ignore="PluralsCandidate">%1$s · %2$s · item level %3$d</string>
     <string name="itemPage_pick">Your %1$s pick</string>
@@ -978,7 +912,6 @@
     <string name="char_recent">Recent fights</string>
     <string name="char_gear">Gear</string>
     <string name="char_gap">Gear gap</string>
-    <string name="char_builds">Builds seen</string>
     <string name="char_noLogs">No logs yet.</string>
     <string name="char_noScoreYet">No Forever Score yet.</string>
     <string name="char_noScore">%1$s has no rated fight in a public report, so there is no score to show.</string>
@@ -1015,8 +948,6 @@
     <string name="char_percentile">percentile</string>
     <string name="char_goldDot">Gold dot: the BiS list has a better item for this slot.</string>
     <string name="char_gapPoints">%1$s points</string>
-    <string name="char_buildMeta">%1$s · first seen %2$s</string>
-    <string name="char_openPlanner">Open in planner</string>
     <string name="char_parseHistory">Parse history</string>
     <string name="char_a11y_score">Forever Score %1$s, %2$s.</string>
     <string name="char_a11y_component" tools:ignore="PluralsCandidate">%1$s %2$d of %3$d.</string>
@@ -1243,58 +1174,12 @@
     <string name="widget_card_nextUpgrade">next upgrade</string>
     <string name="widget_card_item">%1$s, %2$s</string>
     <string name="widget_card_lock">%1$s · %2$s</string>
-    <string name="tab_guides">Guides</string>
-    <string name="guides_title">Guides</string>
-    <string name="guides_segment_guides">Guides</string>
-    <string name="guides_segment_tiers">Tier lists</string>
-    <string name="guides_segment_changes">What changed</string>
-    <string name="guides_yours">Your guide</string>
-    <string name="guides_saved">Saved on this phone</string>
-    <string name="guides_savedShort">Saved</string>
-    <string name="guides_notSaved">Not saved</string>
-    <string name="guides_classes">All classes</string>
-    <string name="guides_footer">Saved on this phone: %1$s · %2$s</string>
-    <string name="guides_footerNone">Nothing is saved on this phone yet. Open a guide once and it stays.</string>
-    <string name="guides_notCached">This guide is not on your phone yet. Connect once to save it.</string>
-    <string name="guides_listNotCached">This list is not on your phone yet. Connect once to save it.</string>
-    <string name="guides_error">This guide did not load.</string>
-    <string name="guides_loading">Loading the guides…</string>
-    <string name="guides_sources">Sources</string>
-    <string name="guides_share">Share</string>
-    <string name="guides_cardMeta">%1$s · Updated %2$s</string>
-    <string name="guides_headMeta">Updated %1$s · Recommended races: %2$s</string>
-    <string name="guides_headMetaNoRaces">Updated %1$s</string>
-    <string name="guides_role_dps">DPS</string>
-    <string name="guides_role_healer">Healer</string>
-    <string name="guides_role_tank">Tank</string>
-    <string name="guides_section_overview">Overview</string>
-    <string name="guides_section_talents">Talents</string>
-    <string name="guides_section_rotation">Rotation</string>
-    <string name="guides_section_stats">Stats</string>
-    <string name="guides_section_gear">Gear</string>
-    <string name="guides_section_races">Races</string>
-    <string name="guides_a11y_section" tools:ignore="PluralsCandidate">%1$s, section %2$d of %3$d</string>
-    <string name="guides_a11y_stat" tools:ignore="PluralsCandidate">Priority %1$d, %2$s</string>
-    <string name="guides_glance">Summary</string>
-    <string name="guides_role">Role</string>
-    <string name="guides_statPriority">Stat priority</string>
-    <string name="guides_strengths">Strengths</string>
-    <string name="guides_weaknesses">Weaknesses</string>
-    <string name="guides_inRaid">In a raid</string>
-    <plurals name="guides_ranks">
-        <item quantity="one">1 rank</item>
-        <item quantity="other">%1$d ranks</item>
-    </plurals>
-    <string name="guides_rank" tools:ignore="PluralsCandidate">Rank %1$d</string>
-    <string name="guides_raidBuild">Raid build</string>
-    <string name="guides_levelingBuild">Leveling build</string>
-    <string name="guides_buildLevel">Level 60</string>
-    <string name="guides_opener">Opener</string>
-    <string name="guides_priority">Priority</string>
-    <string name="guides_cooldowns">Cooldowns</string>
-    <string name="guides_rotationFooter">Ranks are the ones you have at 60.</string>
-    <string name="guides_gearRow">Best in slot for %1$s · 60 · %2$s</string>
-    <string name="guides_recommended">Recommended</string>
+    <string name="tiers_segment">Tier lists</string>
+    <string name="changes_segment">What changed</string>
+    <string name="tiers_listNotCached">This list is not on your phone yet. Connect once to save it.</string>
+    <string name="tiers_role_dps">DPS</string>
+    <string name="tiers_role_healer">Healer</string>
+    <string name="tiers_role_tank">Tank</string>
     <string name="tiers_yours">Your spec</string>
     <string name="tiers_yoursTag">Yours</string>
     <string name="tiers_top">Top</string>
@@ -1308,7 +1193,7 @@
     <string name="tiers_a11y_tier">"tier %1$s, "</string>
     <string name="tiers_a11y_gap">%1$s percent</string>
     <string name="tiers_a11y_tie">Within 1 percent of the next spec</string>
-    <string name="tiers_a11y_opens">Opens the guide</string>
+    <string name="tiers_a11y_opens">Opens the best in slot list</string>
     <string name="changes_dates">Key dates</string>
     <string name="changes_list">What changed</string>
     <string name="changes_error">What changed did not load.</string>
@@ -1436,99 +1321,14 @@
     <string name="calendar_event_location">%1$s · %2$s</string>
     <string name="calendar_event_notes" tools:ignore="PluralsCandidate">Pull %1$s. %2$d of %3$d signed up.</string>
     <string name="calendar_event_notesNoSize" tools:ignore="PluralsCandidate">Pull %1$s. %2$d signed up.</string>
-    <string name="plan_title">Plan a build</string>
-    <string name="plan_left" tools:ignore="PluralsCandidate">%1$d left</string>
-    <string name="plan_level" tools:ignore="PluralsCandidate">Level %1$d</string>
-    <string name="plan_levelSheet">Level</string>
-    <string name="plan_levelSheetLine" tools:ignore="PluralsCandidate">%1$d talent points at this level.</string>
-    <string name="plan_raceSheet">Race</string>
-    <string name="plan_tab" tools:ignore="PluralsCandidate">%1$s %2$d</string>
-    <string name="plan_rank" tools:ignore="PluralsCandidate">%1$d/%2$d</string>
-    <string name="plan_share">Share</string>
-    <string name="plan_reset">Reset</string>
-    <string name="plan_undo">Undo</string>
-    <string name="plan_addPoint">Add a point</string>
-    <string name="plan_removePoint">Remove a point</string>
-    <string name="plan_a11yCell" tools:ignore="PluralsCandidate">%1$s, rank %2$d of %3$d</string>
-    <string name="plan_a11yLeft" tools:ignore="PluralsCandidate">%1$d points left</string>
-    <string name="plan_resetConfirm" tools:ignore="PluralsCandidate">Clear all %1$d points?</string>
-    <string name="plan_resetProceed">Clear</string>
-    <string name="plan_refuse_tierLocked" tools:ignore="PluralsCandidate">Needs %1$d points in %2$s. You have %3$d.</string>
-    <string name="plan_refuse_prereqOne">%1$s needs 1 point in %2$s first</string>
-    <string name="plan_refuse_prereq" tools:ignore="PluralsCandidate">%1$s needs %2$d points in %3$s first</string>
-    <string name="plan_refuse_maxRank" tools:ignore="PluralsCandidate">%1$s is already at %2$d of %2$d points</string>
-    <string name="plan_refuse_cap" tools:ignore="PluralsCandidate">A build spends at most %1$d points</string>
-    <string name="plan_refuse_noPoints">%1$s has no points to remove</string>
-    <string name="plan_refuse_unknownTalent">Talent %1$s is not in this class</string>
-    <string name="plan_refuse_noneLeft">No points left. Take one off first.</string>
-    <string name="plan_shareTitle">Share this build</string>
-    <string name="plan_shareIntro">Sharing posts the following to a link anyone can open. Once created, that link cannot be edited:</string>
-    <string name="plan_shareFieldClassRace">Class and race</string>
-    <string name="plan_shareFieldTalents">Talent order</string>
-    <string name="plan_shareFieldTitle">Title: “%1$s”</string>
-    <string name="plan_shareTitleField">Title (optional)</string>
-    <string name="plan_shareTitleCount" tools:ignore="PluralsCandidate">%1$d/%2$d</string>
-    <string name="plan_shareProceed">Share anyway</string>
-    <string name="plan_shareSignedIn">Signed in, it also appears in Your builds.</string>
-    <string name="plan_shareText">%1$s %2$s · %3$s</string>
-    <string name="plan_rateLimited">You have shared a lot of builds. Try again in an hour.</string>
-    <string name="plan_offline">Sharing needs a connection. Your build stays here.</string>
-    <string name="plan_shareFailed">That build did not share. Try again.</string>
-    <string name="plan_planBuild">Plan a build</string>
-    <string name="plan_yourBuilds">Your builds</string>
-    <string name="plan_openInPlanner">Open this build in the planner</string>
-    <string name="plan_loadedNote">Loaded the %1$s build. The order shown is one way to level into it: the main tree first, each talent as soon as its row opens.</string>
-    <string name="plan_shared_title">Shared build</string>
-    <string name="plan_shared_head">%1$s %2$s %3$s</string>
-    <string name="plan_shared_meta" tools:ignore="PluralsCandidate">%1$s · Saved %2$s · %3$d views</string>
-    <string name="plan_shared_metaNoTitle" tools:ignore="PluralsCandidate">Saved %1$s · %2$d views</string>
-    <string name="plan_edit">Edit a copy</string>
-    <string name="plan_compare">Compare with mine</string>
-    <string name="plan_shared_notFound">This build does not exist.</string>
-    <string name="plan_shared_offline">This build is not on your phone yet. Connect once to open it.</string>
-    <string name="plan_shared_failed">This build did not load.</string>
-    <string name="plan_builds_title">Your builds</string>
-    <string name="plan_builds_rowTitle">%1$s %2$s %3$s</string>
-    <string name="plan_builds_meta">%1$s %2$s · %3$s · %4$s</string>
-    <plurals name="plan_builds_views">
-        <item quantity="one">1 view</item>
-        <item quantity="other">%1$d views</item>
-    </plurals>
-    <string name="plan_builds_newHeader">Plan a new build</string>
-    <string name="plan_builds_newRow" tools:ignore="PluralsCandidate">%1$s, level %2$d</string>
-    <string name="plan_builds_footer">Remove only takes a build off your list. The link keeps working for anyone who has it.</string>
-    <string name="plan_builds_empty">No builds yet. Share one and it shows here.</string>
-    <string name="plan_builds_failed">Your builds did not load.</string>
-    <string name="plan_builds_remove">Remove</string>
-    <string name="plan_removed">Removed.</string>
-    <string name="plan_removedUndo">Undo</string>
-    <string name="plan_removeFailed">That build was not removed. Try again.</string>
-    <string name="plan_cmp_title">Compare with mine</string>
-    <string name="plan_cmp_side">Shared build</string>
-    <string name="plan_cmp_yours">Your build</string>
-    <string name="plan_cmp_match">Your build is this shared build.</string>
-    <string name="plan_cmp_matchBeyond">Your build has every point of this shared build.</string>
-    <string name="plan_cmp_differ" tools:ignore="PluralsCandidate">%1$d of your %2$d points differ from the shared build.</string>
-    <string name="plan_cmp_toTake" tools:ignore="PluralsCandidate">%1$d of the shared build\'s points still to take.</string>
-    <plurals name="plan_cmp_missing">
-        <item quantity="one">The shared build takes 1 point you have not.</item>
-        <item quantity="other">The shared build takes %1$d points you have not.</item>
-    </plurals>
-    <string name="plan_cmp_beyond" tools:ignore="PluralsCandidate">+%1$d beyond the shared build</string>
-    <string name="plan_cmp_legend">Dashed: your rank differs from the shared build. +n is points over it, −n points under it.</string>
-    <string name="plan_cmp_rank" tools:ignore="PluralsCandidate">Shared build: rank %1$d/%2$d</string>
-    <string name="plan_cmp_a11yTab" tools:ignore="PluralsCandidate">%1$d points. Talents that differ from the shared build: %2$d.</string>
-    <string name="plan_cmp_a11yCell" tools:ignore="PluralsCandidate">%1$s, rank %2$d of %3$d, shared build rank %4$d</string>
-    <string name="plan_cmp_on">%1$s\'s talents against this build. Change talents in the game; the addon sends them on your next logout.</string>
     <string name="offline_stale">Forever Sixty did not answer. Showing what you had at %1$s.</string>
     <string name="offline_retry">Retry</string>
     <string name="offline_needsConnection">%1$s needs a connection.</string>
     <string name="offlineData_title">Offline data</string>
-    <string name="offlineData_youRow_sub">Guides, lists and talents on this phone</string>
+    <string name="offlineData_youRow_sub">Lists, tiers and the search index on this phone</string>
     <string name="offlineData_section">On this phone, %1$s</string>
-    <string name="offlineData_guides">Guides</string>
     <string name="offlineData_bis">Best in slot lists</string>
-    <string name="offlineData_talents">Talents</string>
+    <string name="offlineData_tiersChanges">Tiers and changes</string>
     <string name="offlineData_search">Search index</string>
     <string name="offlineData_icons">Item icons</string>
     <string name="offlineData_rowMeta">%1$s · %2$s · Updated %3$s</string>
@@ -1536,17 +1336,17 @@
     <string name="offlineData_today">today</string>
     <string name="offlineData_yesterday">yesterday</string>
     <string name="offlineData_empty">Nothing is saved on this phone yet.</string>
-    <string name="offlineData_emptySub">Guides and lists save here the first time you open them.</string>
+    <string name="offlineData_emptySub">Lists save here the first time you open them.</string>
     <string name="offlineData_updates">Updates</string>
     <string name="offlineData_keep">Keep my classes ready</string>
-    <string name="offlineData_keepNote">Saves the guide, lists and talents for every class you have a character in.</string>
+    <string name="offlineData_keepNote">Saves the lists for every class you have a character in.</string>
     <string name="offlineData_wifi">Download on Wi-Fi only</string>
-    <string name="offlineData_wifiNote">Icons and new guides wait for Wi-Fi.</string>
+    <string name="offlineData_wifiNote">Icons wait for Wi-Fi.</string>
     <string name="offlineData_updateNow">Update now</string>
     <string name="offlineData_updating">Updating</string>
     <string name="offlineData_upToDate">Everything on this phone is up to date.</string>
     <string name="offlineData_remove">Remove downloaded data</string>
-    <string name="offlineData_removeConfirm">Remove downloaded data? It downloads again when you open a guide or list.</string>
+    <string name="offlineData_removeConfirm">Remove downloaded data? It downloads again when you open a list.</string>
     <string name="offlineData_removeAction">Remove</string>
     <string name="offlineData_footer">Checked %1$s. Your characters, sign-ups and sims are not stored here; they load when you are online.</string>
     <string name="offlineData_footerNever">Not checked yet. Your characters, sign-ups and sims are not stored here; they load when you are online.</string>
@@ -1599,11 +1399,9 @@
     <string name="shortcut_disabled">Open Forever Sixty to use this shortcut.</string>
     <string name="spotlight_characterSub">%1$s %2$s · %3$s · %4$s</string>
     <string name="spotlight_characterSubNoGuild">%1$s %2$s · %3$s</string>
-    <string name="spotlight_guideSub">Guide · Updated %1$s</string>
     <string name="spotlight_raidTitle">%1$s · %2$s %3$s</string>
     <string name="spotlight_raidSub">Raid · %1$s</string>
     <string name="share_character" tools:ignore="PluralsCandidate">%1$s, %2$s %3$s, level %4$d</string>
-    <string name="share_guide">%1$s %2$s guide</string>
     <string name="share_tiers">%1$s tier list</string>
     <string name="share_report">%1$s · %2$s</string>
     <string name="share_action">Share</string>
@@ -1619,8 +1417,6 @@
     <string name="guild_tab_below" tools:ignore="PluralsCandidate">%1$d below %2$d</string>
     <string name="guild_tab_atRange" tools:ignore="PluralsCandidate">%1$d at %2$d to %3$d</string>
     <string name="home_head_level">Level %1$d %2$s</string>
-    <string name="home_head_toBand" tools:ignore="PluralsCandidate">%1$d levels to the %2$d list</string>
-    <string name="home_head_toBandOne" tools:ignore="PluralsCandidate">1 level to the %1$d list</string>
     <string name="home_upgrades_next">Next upgrades</string>
     <string name="home_upgrades_gear">Gear ›</string>
     <string name="home_bestRun">Best run: %1$s, %2$s %3$s</string>
@@ -1948,7 +1744,6 @@
         <item quantity="one">1 upgrade</item>
         <item quantity="other">%1$d upgrades</item>
     </plurals>
-    <string name="shared_home_toBand" tools:ignore="PluralsCandidate">To band %1$d</string>
     <string name="shared_home_levels">levels</string>
     <string name="shared_home_onBis">On best in slot</string>
     <string name="shared_home_ofSlots" tools:ignore="PluralsCandidate">%1$d of %2$d</string>

@@ -33,12 +33,9 @@ describe('mobile deep-link codegen', () => {
     const paths = appLinkPaths(model) as string[];
     expect(paths).toContain('/app/auth');
     expect(paths).toContain('/app/raid/*/*');
-    expect(paths).toContain('/app/planner/*');
+    expect(paths).toContain('/app/bis/*');
     expect(sitePagePaths(model)).toEqual([
-      '/b/*',
       '/bis/*/*',
-      '/guides/*',
-      '/guides/*/*',
       '/sim/*',
       '/reports/*',
       '/character/*/*/*',
@@ -47,6 +44,22 @@ describe('mobile deep-link codegen', () => {
     ]);
     const outside = paths.filter((p) => !p.startsWith('/app/'));
     expect(outside).toEqual(sitePagePaths(model));
+  });
+
+  it('links.json keeps /sim/talents excluded', () => {
+    const model = buildRoutes(
+      readFileSync(new URL('../../../../apps/shared/links.json', import.meta.url), 'utf8'),
+    );
+    expect(excludedPaths(model)).toContain('/sim/talents');
+  });
+
+  it('no guide, planner or build routes', () => {
+    const model = buildRoutes(
+      readFileSync(new URL('../../../../apps/shared/links.json', import.meta.url), 'utf8'),
+    );
+    const paths = appLinkPaths(model) as string[];
+    for (const path of paths) expect(path).not.toMatch(/^\/(app\/)?(guides|planner|builds|b)(\/|$)/);
+    expect(paths).not.toContain('/app/bis/*/*');
   });
 
   it('refuses a path outside /app/, a duplicate screen and two routes for one link', () => {
@@ -85,15 +98,15 @@ describe('mobile deep-link codegen', () => {
     expect(codeName('class')).toBe('className');
     expect(codeName('spec')).toBe('spec');
     const model = buildRoutes(
-      table([{ path: '/app/guides/{class}/{spec}', screen: 'guide', example: '/app/guides/a/b' }]),
+      table([{ path: '/app/roster/{class}/{spec}', screen: 'roster', example: '/app/roster/a/b' }]),
     );
     const kotlin = renderKotlin(model, '') as string;
     const swift = renderSwift(model, '') as string;
-    expect(kotlin).toContain('data class Guide(val className: String, val spec: String)');
-    expect(kotlin).toContain('link("/app/guides/${enc(className)}/${enc(spec)}")');
+    expect(kotlin).toContain('data class Roster(val className: String, val spec: String)');
+    expect(kotlin).toContain('link("/app/roster/${enc(className)}/${enc(spec)}")');
     expect(kotlin).not.toMatch(/val class:/);
-    expect(swift).toContain('case guide(className: String, spec: String)');
-    expect(swift).toContain('Self.link("/app/guides/\\(className)/\\(spec)", [])');
-    expect(appLinkPaths(model)).toEqual(['/app/guides/*/*']);
+    expect(swift).toContain('case roster(className: String, spec: String)');
+    expect(swift).toContain('Self.link("/app/roster/\\(className)/\\(spec)", [])');
+    expect(appLinkPaths(model)).toEqual(['/app/roster/*/*']);
   });
 });

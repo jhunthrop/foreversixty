@@ -68,8 +68,8 @@ const CommonAgeDays = "{n} d ago"
 // SigninLine is signin.line: Pick your spec
 const SigninLine = "Pick your spec"
 
-// SigninBody is signin.body: Sign in and your characters arrive with their gear, talents and guild.
-const SigninBody = "Sign in and your characters arrive with their gear, talents and guild."
+// SigninBody is signin.body: Sign in and your characters arrive with their gear and guild.
+const SigninBody = "Sign in and your characters arrive with their gear and guild."
 
 // SigninButton is signin.button: Sign in with Battle.net
 const SigninButton = "Sign in with Battle.net"
@@ -77,8 +77,8 @@ const SigninButton = "Sign in with Battle.net"
 // SigninPickClass is signin.pickClass: Pick your class
 const SigninPickClass = "Pick your class"
 
-// SigninPickClassNote is signin.pickClassNote: Best in slot, talents and sims for any spec, no account needed.
-const SigninPickClassNote = "Best in slot, talents and sims for any spec, no account needed."
+// SigninPickClassNote is signin.pickClassNote: Best in slot and sims for any spec, no account needed.
+const SigninPickClassNote = "Best in slot and sims for any spec, no account needed."
 
 // SigninImportTitle is signin.importTitle: Bringing in your characters
 const SigninImportTitle = "Bringing in your characters"
@@ -125,8 +125,8 @@ const SwitcherFooter = "A character shows here after it logs in on Forever, or a
 // SelectorA11y is selector.a11y: Character, {name}, {spec} {class}, level {n}
 const SelectorA11y = "Character, {name}, {spec} {class}, level {n}"
 
-// HomeAnswerLabel is home.answer.label: Upgrades for your level range
-const HomeAnswerLabel = "Upgrades for your level range"
+// HomeAnswerLabel is home.answer.label: Your upgrades
+const HomeAnswerLabel = "Your upgrades"
 
 // HomeAnswerUpgrades is home.answer.upgrades: {n} upgrades
 var HomeAnswerUpgrades = Plural{Count: "n", One: "1 upgrade", Other: "{n} upgrades"}
@@ -143,14 +143,11 @@ const HomeAnswerNoGear = "Add the addon to see which slots you can upgrade."
 // HomeAnswerListButton is home.answer.listButton: {spec} {band} list
 const HomeAnswerListButton = "{spec} {band} list"
 
-// HomeAnswerUnder20 is home.answer.under20: Best in slot starts at 20.
-const HomeAnswerUnder20 = "Best in slot starts at 20."
+// HomeAnswerPickSpec is home.answer.pickSpec: Pick a spec to see this.
+const HomeAnswerPickSpec = "Pick a spec to see this."
 
-// HomeAnswerPickSpec is home.answer.pickSpec: Set a spec in the planner to see this.
-const HomeAnswerPickSpec = "Set a spec in the planner to see this."
-
-// HomeAnswerNoList is home.answer.noList: No best in slot list published yet for this spec and level range.
-const HomeAnswerNoList = "No best in slot list published yet for this spec and level range."
+// HomeAnswerNoList is home.answer.noList: No best in slot list published yet for this spec.
+const HomeAnswerNoList = "No best in slot list published yet for this spec."
 
 // HomeAnswerAllMatch is home.answer.allMatch: Every slot matches the {band} list.
 const HomeAnswerAllMatch = "Every slot matches the {band} list."
@@ -160,6 +157,9 @@ const HomeAnswerFailed = "Your upgrades did not load."
 
 // HomeAnswerLoading is home.answer.loading: Loading your upgrades…
 const HomeAnswerLoading = "Loading your upgrades…"
+
+// HomeAnswerBelow60 is home.answer.below60: Upgrades start at level 60.
+const HomeAnswerBelow60 = "Upgrades start at level 60."
 
 // HomeUpgradesTitle is home.upgrades.title: Your upgrades
 const HomeUpgradesTitle = "Your upgrades"
@@ -185,23 +185,11 @@ const HomeUpgradesAlready = "Already best in slot: {slots}."
 // HomeNextTitle is home.next.title: Next for {name}
 const HomeNextTitle = "Next for {name}"
 
-// HomeNextTalents is home.next.talents: Talents
-const HomeNextTalents = "Talents"
-
 // HomeNextMatches is home.next.matches: Matches
 const HomeNextMatches = "Matches"
 
 // HomeNextDiffers is home.next.differs: Differs
 const HomeNextDiffers = "Differs"
-
-// HomeNextTalentsMatch is home.next.talentsMatch: Your build is the {spec} {band} guide build
-const HomeNextTalentsMatch = "Your build is the {spec} {band} guide build"
-
-// HomeNextTalentsDiffer is home.next.talentsDiffer: {n} of your {m} points differ from the {band} guide build
-const HomeNextTalentsDiffer = "{n} of your {m} points differ from the {band} guide build"
-
-// HomeNextTalentsNone is home.next.talentsNone: No talent export for this character yet. Open the addon once to send it.
-const HomeNextTalentsNone = "No talent export for this character yet. Open the addon once to send it."
 
 // HomeNextSims is home.next.sims: Sims
 const HomeNextSims = "Sims"
@@ -292,15 +280,6 @@ const TooltipPickOf = "Best in slot for {slot} · {spec} {band}"
 
 // TooltipA11yTile is tooltip.a11yTile: {item}, {quality} {slot} item
 const TooltipA11yTile = "{item}, {quality} {slot} item"
-
-// HomeAnswerUnder20Button is home.answer.under20Button: {spec} gear for 20 to 29
-const HomeAnswerUnder20Button = "{spec} gear for 20 to 29"
-
-// HomeAnswerOpenPlanner is home.answer.openPlanner: Open the planner
-const HomeAnswerOpenPlanner = "Open the planner"
-
-// HomeNextTalentsNoBuild is home.next.talentsNoBuild: No guide build for this level range yet.
-const HomeNextTalentsNoBuild = "No guide build for this level range yet."
 
 // HomeHeroLevel is home.hero.level: Level {n}
 const HomeHeroLevel = "Level {n}"
@@ -620,8 +599,8 @@ const BisPickerClass = "Class"
 // BisPickerSpec is bis.picker.spec: Spec
 const BisPickerSpec = "Spec"
 
-// BisPickerRange is bis.picker.range: Level range
-const BisPickerRange = "Level range"
+// BisPickerRange is bis.picker.range: List
+const BisPickerRange = "List"
 
 // BisPickerFaction is bis.picker.faction: Faction
 const BisPickerFaction = "Faction"
@@ -1388,9 +1367,6 @@ const SimsKindRun = "Sim"
 // SimsKindGear is sims.kind.gear: Top Gear
 const SimsKindGear = "Top Gear"
 
-// SimsKindTalents is sims.kind.talents: Talent compare
-const SimsKindTalents = "Talent compare"
-
 // SimsKindDrops is sims.kind.drops: Droptimizer
 const SimsKindDrops = "Droptimizer"
 
@@ -1444,105 +1420,6 @@ const SimsChangedLabel = "Changed by this result"
 
 // SimsLevel is sims.level: level {n}
 const SimsLevel = "level {n}"
-
-// TalentsTitle is talents.title: Talents
-const TalentsTitle = "Talents"
-
-// TalentsMatches is talents.matches: Matches
-const TalentsMatches = "Matches"
-
-// TalentsDiffers is talents.differs: Differs
-const TalentsDiffers = "Differs"
-
-// TalentsMatch is talents.match: Your build is the {spec} {band} guide build.
-const TalentsMatch = "Your build is the {spec} {band} guide build."
-
-// TalentsMatchBeyond is talents.matchBeyond: Your build has every point of the {spec} {band} guide build.
-const TalentsMatchBeyond = "Your build has every point of the {spec} {band} guide build."
-
-// TalentsDiffer is talents.differ: {n} of your {m} points differ from the {band} guide build.
-const TalentsDiffer = "{n} of your {m} points differ from the {band} guide build."
-
-// TalentsUnspent is talents.unspent: {n} points unspent.
-var TalentsUnspent = Plural{Count: "n", One: "1 point unspent.", Other: "{n} points unspent."}
-
-// TalentsGuide is talents.guide: Guide build
-const TalentsGuide = "Guide build"
-
-// TalentsYours is talents.yours: Your build
-const TalentsYours = "Your build"
-
-// TalentsLegend is talents.legend: Dashed: your rank differs from the guide. +n is points over it, −n points under it.
-const TalentsLegend = "Dashed: your rank differs from the guide. +n is points over it, −n points under it."
-
-// TalentsRank is talents.rank: Rank {n}/{max}
-const TalentsRank = "Rank {n}/{max}"
-
-// TalentsNextRank is talents.nextRank: Next rank
-const TalentsNextRank = "Next rank"
-
-// TalentsFooter is talents.footer: Change talents in the game; the addon sends them on your next logout.
-const TalentsFooter = "Change talents in the game; the addon sends them on your next logout."
-
-// TalentsNoList is talents.noList: No talent build published yet for this spec and level range.
-const TalentsNoList = "No talent build published yet for this spec and level range."
-
-// TalentsTapHint is talents.tapHint: Tap a talent for its rank text.
-const TalentsTapHint = "Tap a talent for its rank text."
-
-// TalentsToTake is talents.toTake: {n} of the {band} guide build's points still to take.
-const TalentsToTake = "{n} of the {band} guide build's points still to take."
-
-// TalentsMissing is talents.missing: The guide build takes {n} points you have not.
-var TalentsMissing = Plural{Count: "n", One: "The guide build takes 1 point you have not.", Other: "The guide build takes {n} points you have not."}
-
-// TalentsBeyond is talents.beyond: +{n} beyond the guide
-const TalentsBeyond = "+{n} beyond the guide"
-
-// TalentsRequiresTree is talents.requiresTree: Requires {n} points in {tree} Talents
-const TalentsRequiresTree = "Requires {n} points in {tree} Talents"
-
-// TalentsRequiresTalent is talents.requiresTalent: Requires {n} points in {talent}
-const TalentsRequiresTalent = "Requires {n} points in {talent}"
-
-// TalentsRequiresTalentOne is talents.requiresTalentOne: Requires 1 point in {talent}
-const TalentsRequiresTalentOne = "Requires 1 point in {talent}"
-
-// TalentsA11yTabDiffers is talents.a11yTabDiffers: {n} points. Talents that differ from the guide: {k}.
-const TalentsA11yTabDiffers = "{n} points. Talents that differ from the guide: {k}."
-
-// TalentsGuideRank is talents.guideRank: Guide build: rank {g}/{max}
-const TalentsGuideRank = "Guide build: rank {g}/{max}"
-
-// TalentsPlanLink is talents.planLink: Plan a build on foreversixty.gg/planner
-const TalentsPlanLink = "Plan a build on foreversixty.gg/planner"
-
-// TalentsStaleExport is talents.staleExport: Your talent export is from an older game build. Open the addon once to send it again.
-const TalentsStaleExport = "Your talent export is from an older game build. Open the addon once to send it again."
-
-// TalentsPickSpec is talents.pickSpec: No spec for this character yet, so no guide build to compare. Open the addon once to send it.
-const TalentsPickSpec = "No spec for this character yet, so no guide build to compare. Open the addon once to send it."
-
-// TalentsLoading is talents.loading: Loading talents…
-const TalentsLoading = "Loading talents…"
-
-// TalentsFailed is talents.failed: Your talents did not load.
-const TalentsFailed = "Your talents did not load."
-
-// TalentsGuideFailed is talents.guideFailed: The guide build did not load.
-const TalentsGuideFailed = "The guide build did not load."
-
-// TalentsPoints is talents.points: {n} points
-var TalentsPoints = Plural{Count: "n", One: "1 point", Other: "{n} points"}
-
-// TalentsA11yCell is talents.a11yCell: {name}, rank {n} of {max}
-const TalentsA11yCell = "{name}, rank {n} of {max}"
-
-// TalentsA11yCellGuide is talents.a11yCellGuide: {name}, rank {n} of {max}, guide rank {g}
-const TalentsA11yCellGuide = "{name}, rank {n} of {max}, guide rank {g}"
-
-// TalentsA11yHint is talents.a11yHint: Shows the talent
-const TalentsA11yHint = "Shows the talent"
 
 // NotifTitle is notif.title: Notifications
 const NotifTitle = "Notifications"
@@ -1603,9 +1480,6 @@ const NotifEventCharacterLinked = "First sync"
 
 // NotifEventGuildApproved is notif.event.guildApproved: Approved to a guild roster
 const NotifEventGuildApproved = "Approved to a guild roster"
-
-// NotifEventBandEntered is notif.event.bandEntered: New level range
-const NotifEventBandEntered = "New level range"
 
 // NotifEventBisChanged is notif.event.bisChanged: Best in slot changes
 const NotifEventBisChanged = "Best in slot changes"
@@ -1985,8 +1859,8 @@ const GearCrafterEnchanting = "enchanter"
 // GearOutTitle is gear.out.title: Best in slot for your class
 const GearOutTitle = "Best in slot for your class"
 
-// GearOutMeta is gear.out.meta: Pick a class, then a spec and a level range.
-const GearOutMeta = "Pick a class, then a spec and a level range."
+// GearOutMeta is gear.out.meta: Pick a class, then a spec.
+const GearOutMeta = "Pick a class, then a spec."
 
 // GearOutClasses is gear.out.classes: Classes
 const GearOutClasses = "Classes"
@@ -2189,8 +2063,8 @@ const AccountVersionNoData = "Version {version} ({build})"
 // SearchButton is search.button: Search
 const SearchButton = "Search"
 
-// SearchPlaceholder is search.placeholder: Search items, characters, guides
-const SearchPlaceholder = "Search items, characters, guides"
+// SearchPlaceholder is search.placeholder: Search items and characters
+const SearchPlaceholder = "Search items and characters"
 
 // SearchCancel is search.cancel: Cancel
 const SearchCancel = "Cancel"
@@ -2207,20 +2081,11 @@ const SearchScopeItems = "Items"
 // SearchScopeCharacters is search.scope.characters: Characters
 const SearchScopeCharacters = "Characters"
 
-// SearchScopeGuides is search.scope.guides: Guides
-const SearchScopeGuides = "Guides"
-
-// SearchScopeTalents is search.scope.talents: Talents
-const SearchScopeTalents = "Talents"
-
 // SearchGroupForCharacter is search.group.forCharacter: For {name}
 const SearchGroupForCharacter = "For {name}"
 
 // SearchForCharacterBis is search.forCharacter.bis: Best in slot for {name}
 const SearchForCharacterBis = "Best in slot for {name}"
-
-// SearchForCharacterGuide is search.forCharacter.guide: {spec} {className} guide
-const SearchForCharacterGuide = "{spec} {className} guide"
 
 // SearchForCharacterRankings is search.forCharacter.rankings: Rankings
 const SearchForCharacterRankings = "Rankings"
@@ -2239,18 +2104,6 @@ const SearchRecentItem = "Item"
 
 // SearchRecentCharacter is search.recent.character: Character
 const SearchRecentCharacter = "Character"
-
-// SearchRecentGuide is search.recent.guide: Guide
-const SearchRecentGuide = "Guide"
-
-// SearchRecentTalent is search.recent.talent: Talent
-const SearchRecentTalent = "Talent"
-
-// SearchGroupGuides is search.group.guides: Guides
-const SearchGroupGuides = "Guides"
-
-// SearchGroupTalents is search.group.talents: Talents
-const SearchGroupTalents = "Talents"
 
 // SearchGroupItems is search.group.items: Items
 const SearchGroupItems = "Items"
@@ -2276,23 +2129,14 @@ const SearchCharacterMetaNoLevel = "{className} · {region} {ruleset}"
 // SearchCharacterYou is search.character.you: You
 const SearchCharacterYou = "You"
 
-// SearchGuideMeta is search.guide.meta: Guide · {role}
-const SearchGuideMeta = "Guide · {role}"
-
-// SearchTalentRanks is search.talent.ranks: {n} ranks
-var SearchTalentRanks = Plural{Count: "n", One: "1 rank", Other: "{n} ranks"}
-
-// SearchTalentMeta is search.talent.meta: {spec} {className} · {tree} · {ranks}
-const SearchTalentMeta = "{spec} {className} · {tree} · {ranks}"
-
 // SearchNoResultsTitle is search.noResults.title: Nothing matches “{query}”.
 const SearchNoResultsTitle = "Nothing matches “{query}”."
 
 // SearchNoResultsBody is search.noResults.body: Check the spelling. Characters need at least two letters and a connection.
 const SearchNoResultsBody = "Check the spelling. Characters need at least two letters and a connection."
 
-// SearchOffline is search.offline: Offline. Items, guides and talents still search; characters need a connection.
-const SearchOffline = "Offline. Items, guides and talents still search; characters need a connection."
+// SearchOffline is search.offline: Offline. Items still search; characters need a connection.
+const SearchOffline = "Offline. Items still search; characters need a connection."
 
 // SearchCharactersFailed is search.charactersFailed: Characters did not load.
 const SearchCharactersFailed = "Characters did not load."
@@ -2305,12 +2149,6 @@ const SearchIndexFailed = "Search did not load."
 
 // SearchTryAgain is search.tryAgain: Try again
 const SearchTryAgain = "Try again"
-
-// SearchTalentOpenPlanner is search.talent.openPlanner: Open in planner
-const SearchTalentOpenPlanner = "Open in planner"
-
-// SearchTalentRank is search.talent.rank: Rank {rank}/{max}
-const SearchTalentRank = "Rank {rank}/{max}"
 
 // ItemPageBack is itemPage.back: Search
 const ItemPageBack = "Search"
@@ -2693,9 +2531,6 @@ const CharGear = "Gear"
 // CharGap is char.gap: Gear gap
 const CharGap = "Gear gap"
 
-// CharBuilds is char.builds: Builds seen
-const CharBuilds = "Builds seen"
-
 // CharNoLogs is char.noLogs: No logs yet.
 const CharNoLogs = "No logs yet."
 
@@ -2803,12 +2638,6 @@ const CharGoldDot = "Gold dot: the BiS list has a better item for this slot."
 
 // CharGapPoints is char.gapPoints: {points} points
 const CharGapPoints = "{points} points"
-
-// CharBuildMeta is char.buildMeta: {spec} · first seen {date}
-const CharBuildMeta = "{spec} · first seen {date}"
-
-// CharOpenPlanner is char.openPlanner: Open in planner
-const CharOpenPlanner = "Open in planner"
 
 // CharParseHistory is char.parseHistory: Parse history
 const CharParseHistory = "Parse history"
@@ -3389,152 +3218,23 @@ const WidgetCardItem = "{item}, {source}"
 // WidgetCardLock is widget.card.lock: {big} · {name}
 const WidgetCardLock = "{big} · {name}"
 
-// TabGuides is tab.guides: Guides
-const TabGuides = "Guides"
+// TiersSegment is tiers.segment: Tier lists
+const TiersSegment = "Tier lists"
 
-// GuidesTitle is guides.title: Guides
-const GuidesTitle = "Guides"
+// ChangesSegment is changes.segment: What changed
+const ChangesSegment = "What changed"
 
-// GuidesSegmentGuides is guides.segment.guides: Guides
-const GuidesSegmentGuides = "Guides"
+// TiersListNotCached is tiers.listNotCached: This list is not on your phone yet. Connect once to save it.
+const TiersListNotCached = "This list is not on your phone yet. Connect once to save it."
 
-// GuidesSegmentTiers is guides.segment.tiers: Tier lists
-const GuidesSegmentTiers = "Tier lists"
+// TiersRoleDps is tiers.role.dps: DPS
+const TiersRoleDps = "DPS"
 
-// GuidesSegmentChanges is guides.segment.changes: What changed
-const GuidesSegmentChanges = "What changed"
+// TiersRoleHealer is tiers.role.healer: Healer
+const TiersRoleHealer = "Healer"
 
-// GuidesYours is guides.yours: Your guide
-const GuidesYours = "Your guide"
-
-// GuidesSaved is guides.saved: Saved on this phone
-const GuidesSaved = "Saved on this phone"
-
-// GuidesSavedShort is guides.savedShort: Saved
-const GuidesSavedShort = "Saved"
-
-// GuidesNotSaved is guides.notSaved: Not saved
-const GuidesNotSaved = "Not saved"
-
-// GuidesClasses is guides.classes: All classes
-const GuidesClasses = "All classes"
-
-// GuidesFooter is guides.footer: Saved on this phone: {classes} · {size}
-const GuidesFooter = "Saved on this phone: {classes} · {size}"
-
-// GuidesFooterNone is guides.footerNone: Nothing is saved on this phone yet. Open a guide once and it stays.
-const GuidesFooterNone = "Nothing is saved on this phone yet. Open a guide once and it stays."
-
-// GuidesNotCached is guides.notCached: This guide is not on your phone yet. Connect once to save it.
-const GuidesNotCached = "This guide is not on your phone yet. Connect once to save it."
-
-// GuidesListNotCached is guides.listNotCached: This list is not on your phone yet. Connect once to save it.
-const GuidesListNotCached = "This list is not on your phone yet. Connect once to save it."
-
-// GuidesError is guides.error: This guide did not load.
-const GuidesError = "This guide did not load."
-
-// GuidesLoading is guides.loading: Loading the guides…
-const GuidesLoading = "Loading the guides…"
-
-// GuidesSources is guides.sources: Sources
-const GuidesSources = "Sources"
-
-// GuidesShare is guides.share: Share
-const GuidesShare = "Share"
-
-// GuidesCardMeta is guides.cardMeta: {role} · Updated {date}
-const GuidesCardMeta = "{role} · Updated {date}"
-
-// GuidesHeadMeta is guides.headMeta: Updated {date} · Recommended races: {races}
-const GuidesHeadMeta = "Updated {date} · Recommended races: {races}"
-
-// GuidesHeadMetaNoRaces is guides.headMetaNoRaces: Updated {date}
-const GuidesHeadMetaNoRaces = "Updated {date}"
-
-// GuidesRoleDps is guides.role.dps: DPS
-const GuidesRoleDps = "DPS"
-
-// GuidesRoleHealer is guides.role.healer: Healer
-const GuidesRoleHealer = "Healer"
-
-// GuidesRoleTank is guides.role.tank: Tank
-const GuidesRoleTank = "Tank"
-
-// GuidesSectionOverview is guides.section.overview: Overview
-const GuidesSectionOverview = "Overview"
-
-// GuidesSectionTalents is guides.section.talents: Talents
-const GuidesSectionTalents = "Talents"
-
-// GuidesSectionRotation is guides.section.rotation: Rotation
-const GuidesSectionRotation = "Rotation"
-
-// GuidesSectionStats is guides.section.stats: Stats
-const GuidesSectionStats = "Stats"
-
-// GuidesSectionGear is guides.section.gear: Gear
-const GuidesSectionGear = "Gear"
-
-// GuidesSectionRaces is guides.section.races: Races
-const GuidesSectionRaces = "Races"
-
-// GuidesA11ySection is guides.a11y.section: {name}, section {n} of {total}
-const GuidesA11ySection = "{name}, section {n} of {total}"
-
-// GuidesA11yStat is guides.a11y.stat: Priority {n}, {stat}
-const GuidesA11yStat = "Priority {n}, {stat}"
-
-// GuidesGlance is guides.glance: Summary
-const GuidesGlance = "Summary"
-
-// GuidesRole is guides.role: Role
-const GuidesRole = "Role"
-
-// GuidesStatPriority is guides.statPriority: Stat priority
-const GuidesStatPriority = "Stat priority"
-
-// GuidesStrengths is guides.strengths: Strengths
-const GuidesStrengths = "Strengths"
-
-// GuidesWeaknesses is guides.weaknesses: Weaknesses
-const GuidesWeaknesses = "Weaknesses"
-
-// GuidesInRaid is guides.inRaid: In a raid
-const GuidesInRaid = "In a raid"
-
-// GuidesRanks is guides.ranks: {n} ranks
-var GuidesRanks = Plural{Count: "n", One: "1 rank", Other: "{n} ranks"}
-
-// GuidesRank is guides.rank: Rank {n}
-const GuidesRank = "Rank {n}"
-
-// GuidesRaidBuild is guides.raidBuild: Raid build
-const GuidesRaidBuild = "Raid build"
-
-// GuidesLevelingBuild is guides.levelingBuild: Leveling build
-const GuidesLevelingBuild = "Leveling build"
-
-// GuidesBuildLevel is guides.buildLevel: Level 60
-const GuidesBuildLevel = "Level 60"
-
-// GuidesOpener is guides.opener: Opener
-const GuidesOpener = "Opener"
-
-// GuidesPriority is guides.priority: Priority
-const GuidesPriority = "Priority"
-
-// GuidesCooldowns is guides.cooldowns: Cooldowns
-const GuidesCooldowns = "Cooldowns"
-
-// GuidesRotationFooter is guides.rotationFooter: Ranks are the ones you have at 60.
-const GuidesRotationFooter = "Ranks are the ones you have at 60."
-
-// GuidesGearRow is guides.gearRow: Best in slot for {spec} · 60 · {preset}
-const GuidesGearRow = "Best in slot for {spec} · 60 · {preset}"
-
-// GuidesRecommended is guides.recommended: Recommended
-const GuidesRecommended = "Recommended"
+// TiersRoleTank is tiers.role.tank: Tank
+const TiersRoleTank = "Tank"
 
 // TiersYours is tiers.yours: Your spec
 const TiersYours = "Your spec"
@@ -3575,8 +3275,8 @@ const TiersA11yGap = "{n} percent"
 // TiersA11yTie is tiers.a11y.tie: Within 1 percent of the next spec
 const TiersA11yTie = "Within 1 percent of the next spec"
 
-// TiersA11yOpens is tiers.a11y.opens: Opens the guide
-const TiersA11yOpens = "Opens the guide"
+// TiersA11yOpens is tiers.a11y.opens: Opens the best in slot list
+const TiersA11yOpens = "Opens the best in slot list"
 
 // ChangesDates is changes.dates: Key dates
 const ChangesDates = "Key dates"
@@ -3887,240 +3587,6 @@ const CalendarEventNotes = "Pull {time}. {n} of {size} signed up."
 // CalendarEventNotesNoSize is calendar.event.notesNoSize: Pull {time}. {n} signed up.
 const CalendarEventNotesNoSize = "Pull {time}. {n} signed up."
 
-// PlanTitle is plan.title: Plan a build
-const PlanTitle = "Plan a build"
-
-// PlanLeft is plan.left: {n} left
-const PlanLeft = "{n} left"
-
-// PlanLevel is plan.level: Level {n}
-const PlanLevel = "Level {n}"
-
-// PlanLevelSheet is plan.levelSheet: Level
-const PlanLevelSheet = "Level"
-
-// PlanLevelSheetLine is plan.levelSheetLine: {n} talent points at this level.
-const PlanLevelSheetLine = "{n} talent points at this level."
-
-// PlanRaceSheet is plan.raceSheet: Race
-const PlanRaceSheet = "Race"
-
-// PlanTab is plan.tab: {tree} {n}
-const PlanTab = "{tree} {n}"
-
-// PlanRank is plan.rank: {n}/{max}
-const PlanRank = "{n}/{max}"
-
-// PlanShare is plan.share: Share
-const PlanShare = "Share"
-
-// PlanReset is plan.reset: Reset
-const PlanReset = "Reset"
-
-// PlanUndo is plan.undo: Undo
-const PlanUndo = "Undo"
-
-// PlanAddPoint is plan.addPoint: Add a point
-const PlanAddPoint = "Add a point"
-
-// PlanRemovePoint is plan.removePoint: Remove a point
-const PlanRemovePoint = "Remove a point"
-
-// PlanA11yCell is plan.a11yCell: {name}, rank {n} of {max}
-const PlanA11yCell = "{name}, rank {n} of {max}"
-
-// PlanA11yLeft is plan.a11yLeft: {n} points left
-const PlanA11yLeft = "{n} points left"
-
-// PlanResetConfirm is plan.resetConfirm: Clear all {n} points?
-const PlanResetConfirm = "Clear all {n} points?"
-
-// PlanResetProceed is plan.resetProceed: Clear
-const PlanResetProceed = "Clear"
-
-// PlanRefuseTierLocked is plan.refuse.tierLocked: Needs {n} points in {tree}. You have {m}.
-const PlanRefuseTierLocked = "Needs {n} points in {tree}. You have {m}."
-
-// PlanRefusePrereqOne is plan.refuse.prereqOne: {talent} needs 1 point in {prereq} first
-const PlanRefusePrereqOne = "{talent} needs 1 point in {prereq} first"
-
-// PlanRefusePrereq is plan.refuse.prereq: {talent} needs {n} points in {prereq} first
-const PlanRefusePrereq = "{talent} needs {n} points in {prereq} first"
-
-// PlanRefuseMaxRank is plan.refuse.maxRank: {talent} is already at {max} of {max} points
-const PlanRefuseMaxRank = "{talent} is already at {max} of {max} points"
-
-// PlanRefuseCap is plan.refuse.cap: A build spends at most {n} points
-const PlanRefuseCap = "A build spends at most {n} points"
-
-// PlanRefuseNoPoints is plan.refuse.noPoints: {talent} has no points to remove
-const PlanRefuseNoPoints = "{talent} has no points to remove"
-
-// PlanRefuseUnknownTalent is plan.refuse.unknownTalent: Talent {id} is not in this class
-const PlanRefuseUnknownTalent = "Talent {id} is not in this class"
-
-// PlanRefuseNoneLeft is plan.refuse.noneLeft: No points left. Take one off first.
-const PlanRefuseNoneLeft = "No points left. Take one off first."
-
-// PlanShareTitle is plan.shareTitle: Share this build
-const PlanShareTitle = "Share this build"
-
-// PlanShareIntro is plan.shareIntro: Sharing posts the following to a link anyone can open. Once created, that link cannot be edited:
-const PlanShareIntro = "Sharing posts the following to a link anyone can open. Once created, that link cannot be edited:"
-
-// PlanShareFieldClassRace is plan.shareFieldClassRace: Class and race
-const PlanShareFieldClassRace = "Class and race"
-
-// PlanShareFieldTalents is plan.shareFieldTalents: Talent order
-const PlanShareFieldTalents = "Talent order"
-
-// PlanShareFieldTitle is plan.shareFieldTitle: Title: “{title}”
-const PlanShareFieldTitle = "Title: “{title}”"
-
-// PlanShareTitleField is plan.shareTitleField: Title (optional)
-const PlanShareTitleField = "Title (optional)"
-
-// PlanShareTitleCount is plan.shareTitleCount: {n}/{max}
-const PlanShareTitleCount = "{n}/{max}"
-
-// PlanShareProceed is plan.shareProceed: Share anyway
-const PlanShareProceed = "Share anyway"
-
-// PlanShareSignedIn is plan.shareSignedIn: Signed in, it also appears in Your builds.
-const PlanShareSignedIn = "Signed in, it also appears in Your builds."
-
-// PlanShareText is plan.shareText: {race} {className} · {trees}
-const PlanShareText = "{race} {className} · {trees}"
-
-// PlanRateLimited is plan.rateLimited: You have shared a lot of builds. Try again in an hour.
-const PlanRateLimited = "You have shared a lot of builds. Try again in an hour."
-
-// PlanOffline is plan.offline: Sharing needs a connection. Your build stays here.
-const PlanOffline = "Sharing needs a connection. Your build stays here."
-
-// PlanShareFailed is plan.shareFailed: That build did not share. Try again.
-const PlanShareFailed = "That build did not share. Try again."
-
-// PlanPlanBuild is plan.planBuild: Plan a build
-const PlanPlanBuild = "Plan a build"
-
-// PlanYourBuilds is plan.yourBuilds: Your builds
-const PlanYourBuilds = "Your builds"
-
-// PlanOpenInPlanner is plan.openInPlanner: Open this build in the planner
-const PlanOpenInPlanner = "Open this build in the planner"
-
-// PlanLoadedNote is plan.loadedNote: Loaded the {band} build. The order shown is one way to level into it: the main tree first, each talent as soon as its row opens.
-const PlanLoadedNote = "Loaded the {band} build. The order shown is one way to level into it: the main tree first, each talent as soon as its row opens."
-
-// PlanSharedTitle is plan.shared.title: Shared build
-const PlanSharedTitle = "Shared build"
-
-// PlanSharedHead is plan.shared.head: {race} {className} {totals}
-const PlanSharedHead = "{race} {className} {totals}"
-
-// PlanSharedMeta is plan.shared.meta: {title} · Saved {date} · {n} views
-const PlanSharedMeta = "{title} · Saved {date} · {n} views"
-
-// PlanSharedMetaNoTitle is plan.shared.metaNoTitle: Saved {date} · {n} views
-const PlanSharedMetaNoTitle = "Saved {date} · {n} views"
-
-// PlanEdit is plan.edit: Edit a copy
-const PlanEdit = "Edit a copy"
-
-// PlanCompare is plan.compare: Compare with mine
-const PlanCompare = "Compare with mine"
-
-// PlanSharedNotFound is plan.shared.notFound: This build does not exist.
-const PlanSharedNotFound = "This build does not exist."
-
-// PlanSharedOffline is plan.shared.offline: This build is not on your phone yet. Connect once to open it.
-const PlanSharedOffline = "This build is not on your phone yet. Connect once to open it."
-
-// PlanSharedFailed is plan.shared.failed: This build did not load.
-const PlanSharedFailed = "This build did not load."
-
-// PlanBuildsTitle is plan.builds.title: Your builds
-const PlanBuildsTitle = "Your builds"
-
-// PlanBuildsRowTitle is plan.builds.rowTitle: {race} {className} {totals}
-const PlanBuildsRowTitle = "{race} {className} {totals}"
-
-// PlanBuildsMeta is plan.builds.meta: {race} {className} · {totals} · {date}
-const PlanBuildsMeta = "{race} {className} · {totals} · {date}"
-
-// PlanBuildsViews is plan.builds.views: {n} views
-var PlanBuildsViews = Plural{Count: "n", One: "1 view", Other: "{n} views"}
-
-// PlanBuildsNewHeader is plan.builds.newHeader: Plan a new build
-const PlanBuildsNewHeader = "Plan a new build"
-
-// PlanBuildsNewRow is plan.builds.newRow: {className}, level {n}
-const PlanBuildsNewRow = "{className}, level {n}"
-
-// PlanBuildsFooter is plan.builds.footer: Remove only takes a build off your list. The link keeps working for anyone who has it.
-const PlanBuildsFooter = "Remove only takes a build off your list. The link keeps working for anyone who has it."
-
-// PlanBuildsEmpty is plan.builds.empty: No builds yet. Share one and it shows here.
-const PlanBuildsEmpty = "No builds yet. Share one and it shows here."
-
-// PlanBuildsFailed is plan.builds.failed: Your builds did not load.
-const PlanBuildsFailed = "Your builds did not load."
-
-// PlanBuildsRemove is plan.builds.remove: Remove
-const PlanBuildsRemove = "Remove"
-
-// PlanRemoved is plan.removed: Removed.
-const PlanRemoved = "Removed."
-
-// PlanRemovedUndo is plan.removedUndo: Undo
-const PlanRemovedUndo = "Undo"
-
-// PlanRemoveFailed is plan.removeFailed: That build was not removed. Try again.
-const PlanRemoveFailed = "That build was not removed. Try again."
-
-// PlanCmpTitle is plan.cmp.title: Compare with mine
-const PlanCmpTitle = "Compare with mine"
-
-// PlanCmpSide is plan.cmp.side: Shared build
-const PlanCmpSide = "Shared build"
-
-// PlanCmpYours is plan.cmp.yours: Your build
-const PlanCmpYours = "Your build"
-
-// PlanCmpMatch is plan.cmp.match: Your build is this shared build.
-const PlanCmpMatch = "Your build is this shared build."
-
-// PlanCmpMatchBeyond is plan.cmp.matchBeyond: Your build has every point of this shared build.
-const PlanCmpMatchBeyond = "Your build has every point of this shared build."
-
-// PlanCmpDiffer is plan.cmp.differ: {n} of your {m} points differ from the shared build.
-const PlanCmpDiffer = "{n} of your {m} points differ from the shared build."
-
-// PlanCmpToTake is plan.cmp.toTake: {n} of the shared build's points still to take.
-const PlanCmpToTake = "{n} of the shared build's points still to take."
-
-// PlanCmpMissing is plan.cmp.missing: The shared build takes {n} points you have not.
-var PlanCmpMissing = Plural{Count: "n", One: "The shared build takes 1 point you have not.", Other: "The shared build takes {n} points you have not."}
-
-// PlanCmpBeyond is plan.cmp.beyond: +{n} beyond the shared build
-const PlanCmpBeyond = "+{n} beyond the shared build"
-
-// PlanCmpLegend is plan.cmp.legend: Dashed: your rank differs from the shared build. +n is points over it, −n points under it.
-const PlanCmpLegend = "Dashed: your rank differs from the shared build. +n is points over it, −n points under it."
-
-// PlanCmpRank is plan.cmp.rank: Shared build: rank {g}/{max}
-const PlanCmpRank = "Shared build: rank {g}/{max}"
-
-// PlanCmpA11yTab is plan.cmp.a11yTab: {n} points. Talents that differ from the shared build: {k}.
-const PlanCmpA11yTab = "{n} points. Talents that differ from the shared build: {k}."
-
-// PlanCmpA11yCell is plan.cmp.a11yCell: {name}, rank {n} of {max}, shared build rank {g}
-const PlanCmpA11yCell = "{name}, rank {n} of {max}, shared build rank {g}"
-
-// PlanCmpOn is plan.cmp.on: {name}'s talents against this build. Change talents in the game; the addon sends them on your next logout.
-const PlanCmpOn = "{name}'s talents against this build. Change talents in the game; the addon sends them on your next logout."
-
 // OfflineStale is offline.stale: Forever Sixty did not answer. Showing what you had at {time}.
 const OfflineStale = "Forever Sixty did not answer. Showing what you had at {time}."
 
@@ -4133,20 +3599,17 @@ const OfflineNeedsConnection = "{thing} needs a connection."
 // OfflineDataTitle is offlineData.title: Offline data
 const OfflineDataTitle = "Offline data"
 
-// OfflineDataYouRowSub is offlineData.youRow.sub: Guides, lists and talents on this phone
-const OfflineDataYouRowSub = "Guides, lists and talents on this phone"
+// OfflineDataYouRowSub is offlineData.youRow.sub: Lists, tiers and the search index on this phone
+const OfflineDataYouRowSub = "Lists, tiers and the search index on this phone"
 
 // OfflineDataSection is offlineData.section: On this phone, {size}
 const OfflineDataSection = "On this phone, {size}"
 
-// OfflineDataGuides is offlineData.guides: Guides
-const OfflineDataGuides = "Guides"
-
 // OfflineDataBis is offlineData.bis: Best in slot lists
 const OfflineDataBis = "Best in slot lists"
 
-// OfflineDataTalents is offlineData.talents: Talents
-const OfflineDataTalents = "Talents"
+// OfflineDataTiersChanges is offlineData.tiersChanges: Tiers and changes
+const OfflineDataTiersChanges = "Tiers and changes"
 
 // OfflineDataSearch is offlineData.search: Search index
 const OfflineDataSearch = "Search index"
@@ -4169,8 +3632,8 @@ const OfflineDataYesterday = "yesterday"
 // OfflineDataEmpty is offlineData.empty: Nothing is saved on this phone yet.
 const OfflineDataEmpty = "Nothing is saved on this phone yet."
 
-// OfflineDataEmptySub is offlineData.emptySub: Guides and lists save here the first time you open them.
-const OfflineDataEmptySub = "Guides and lists save here the first time you open them."
+// OfflineDataEmptySub is offlineData.emptySub: Lists save here the first time you open them.
+const OfflineDataEmptySub = "Lists save here the first time you open them."
 
 // OfflineDataUpdates is offlineData.updates: Updates
 const OfflineDataUpdates = "Updates"
@@ -4178,14 +3641,14 @@ const OfflineDataUpdates = "Updates"
 // OfflineDataKeep is offlineData.keep: Keep my classes ready
 const OfflineDataKeep = "Keep my classes ready"
 
-// OfflineDataKeepNote is offlineData.keepNote: Saves the guide, lists and talents for every class you have a character in.
-const OfflineDataKeepNote = "Saves the guide, lists and talents for every class you have a character in."
+// OfflineDataKeepNote is offlineData.keepNote: Saves the lists for every class you have a character in.
+const OfflineDataKeepNote = "Saves the lists for every class you have a character in."
 
 // OfflineDataWifi is offlineData.wifi: Download on Wi-Fi only
 const OfflineDataWifi = "Download on Wi-Fi only"
 
-// OfflineDataWifiNote is offlineData.wifiNote: Icons and new guides wait for Wi-Fi.
-const OfflineDataWifiNote = "Icons and new guides wait for Wi-Fi."
+// OfflineDataWifiNote is offlineData.wifiNote: Icons wait for Wi-Fi.
+const OfflineDataWifiNote = "Icons wait for Wi-Fi."
 
 // OfflineDataUpdateNow is offlineData.updateNow: Update now
 const OfflineDataUpdateNow = "Update now"
@@ -4199,8 +3662,8 @@ const OfflineDataUpToDate = "Everything on this phone is up to date."
 // OfflineDataRemove is offlineData.remove: Remove downloaded data
 const OfflineDataRemove = "Remove downloaded data"
 
-// OfflineDataRemoveConfirm is offlineData.removeConfirm: Remove downloaded data? It downloads again when you open a guide or list.
-const OfflineDataRemoveConfirm = "Remove downloaded data? It downloads again when you open a guide or list."
+// OfflineDataRemoveConfirm is offlineData.removeConfirm: Remove downloaded data? It downloads again when you open a list.
+const OfflineDataRemoveConfirm = "Remove downloaded data? It downloads again when you open a list."
 
 // OfflineDataRemoveAction is offlineData.removeAction: Remove
 const OfflineDataRemoveAction = "Remove"
@@ -4340,9 +3803,6 @@ const SpotlightCharacterSub = "{spec} {class} · {level} · {guild}"
 // SpotlightCharacterSubNoGuild is spotlight.characterSubNoGuild: {spec} {class} · {level}
 const SpotlightCharacterSubNoGuild = "{spec} {class} · {level}"
 
-// SpotlightGuideSub is spotlight.guideSub: Guide · Updated {date}
-const SpotlightGuideSub = "Guide · Updated {date}"
-
 // SpotlightRaidTitle is spotlight.raidTitle: {zone} · {weekday} {time}
 const SpotlightRaidTitle = "{zone} · {weekday} {time}"
 
@@ -4351,9 +3811,6 @@ const SpotlightRaidSub = "Raid · {date}"
 
 // ShareCharacter is share.character: {name}, {spec} {class}, level {n}
 const ShareCharacter = "{name}, {spec} {class}, level {n}"
-
-// ShareGuide is share.guide: {spec} {class} guide
-const ShareGuide = "{spec} {class} guide"
 
 // ShareTiers is share.tiers: {role} tier list
 const ShareTiers = "{role} tier list"
@@ -4399,12 +3856,6 @@ const GuildTabAtRange = "{n} at {from} to {to}"
 
 // HomeHeadLevel is home.head.level: Level {n} {who}
 const HomeHeadLevel = "Level {n} {who}"
-
-// HomeHeadToBand is home.head.toBand: {n} levels to the {band} list
-const HomeHeadToBand = "{n} levels to the {band} list"
-
-// HomeHeadToBandOne is home.head.toBandOne: 1 level to the {band} list
-const HomeHeadToBandOne = "1 level to the {band} list"
 
 // HomeUpgradesNext is home.upgrades.next: Next upgrades
 const HomeUpgradesNext = "Next upgrades"

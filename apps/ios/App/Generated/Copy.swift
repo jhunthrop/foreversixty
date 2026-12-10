@@ -83,7 +83,7 @@ enum Copy {
     /// Pick your spec
     static var signinLine: String { text("signin.line") }
 
-    /// Sign in and your characters arrive with their gear, talents and guild.
+    /// Sign in and your characters arrive with their gear and guild.
     static var signinBody: String { text("signin.body") }
 
     /// Sign in with Battle.net
@@ -92,7 +92,7 @@ enum Copy {
     /// Pick your class
     static var signinPickClass: String { text("signin.pickClass") }
 
-    /// Best in slot, talents and sims for any spec, no account needed.
+    /// Best in slot and sims for any spec, no account needed.
     static var signinPickClassNote: String { text("signin.pickClassNote") }
 
     /// Bringing in your characters
@@ -144,7 +144,7 @@ enum Copy {
         format("selector.a11y", name, spec, className, n)
     }
 
-    /// Upgrades for your level range
+    /// Your upgrades
     static var homeAnswerLabel: String { text("home.answer.label") }
 
     /// {n} upgrades
@@ -170,13 +170,10 @@ enum Copy {
         format("home.answer.listButton", spec, band)
     }
 
-    /// Best in slot starts at 20.
-    static var homeAnswerUnder20: String { text("home.answer.under20") }
-
-    /// Set a spec in the planner to see this.
+    /// Pick a spec to see this.
     static var homeAnswerPickSpec: String { text("home.answer.pickSpec") }
 
-    /// No best in slot list published yet for this spec and level range.
+    /// No best in slot list published yet for this spec.
     static var homeAnswerNoList: String { text("home.answer.noList") }
 
     /// Every slot matches the {band} list.
@@ -189,6 +186,9 @@ enum Copy {
 
     /// Loading your upgrades…
     static var homeAnswerLoading: String { text("home.answer.loading") }
+
+    /// Upgrades start at level 60.
+    static var homeAnswerBelow60: String { text("home.answer.below60") }
 
     /// Your upgrades
     static var homeUpgradesTitle: String { text("home.upgrades.title") }
@@ -222,27 +222,11 @@ enum Copy {
         format("home.next.title", name)
     }
 
-    /// Talents
-    static var homeNextTalents: String { text("home.next.talents") }
-
     /// Matches
     static var homeNextMatches: String { text("home.next.matches") }
 
     /// Differs
     static var homeNextDiffers: String { text("home.next.differs") }
-
-    /// Your build is the {spec} {band} guide build
-    static func homeNextTalentsMatch(spec: String, band: String) -> String {
-        format("home.next.talentsMatch", spec, band)
-    }
-
-    /// {n} of your {m} points differ from the {band} guide build
-    static func homeNextTalentsDiffer(n: Int, m: Int, band: String) -> String {
-        format("home.next.talentsDiffer", n, m, band)
-    }
-
-    /// No talent export for this character yet. Open the addon once to send it.
-    static var homeNextTalentsNone: String { text("home.next.talentsNone") }
 
     /// Sims
     static var homeNextSims: String { text("home.next.sims") }
@@ -355,17 +339,6 @@ enum Copy {
     static func tooltipA11yTile(item: String, quality: String, slot: String) -> String {
         format("tooltip.a11yTile", item, quality, slot)
     }
-
-    /// {spec} gear for 20 to 29
-    static func homeAnswerUnder20Button(spec: String) -> String {
-        format("home.answer.under20Button", spec)
-    }
-
-    /// Open the planner
-    static var homeAnswerOpenPlanner: String { text("home.answer.openPlanner") }
-
-    /// No guide build for this level range yet.
-    static var homeNextTalentsNoBuild: String { text("home.next.talentsNoBuild") }
 
     /// Level {n}
     static func homeHeroLevel(n: Int) -> String {
@@ -717,7 +690,7 @@ enum Copy {
     /// Spec
     static var bisPickerSpec: String { text("bis.picker.spec") }
 
-    /// Level range
+    /// List
     static var bisPickerRange: String { text("bis.picker.range") }
 
     /// Faction
@@ -1689,9 +1662,6 @@ enum Copy {
     /// Top Gear
     static var simsKindGear: String { text("sims.kind.gear") }
 
-    /// Talent compare
-    static var simsKindTalents: String { text("sims.kind.talents") }
-
     /// Droptimizer
     static var simsKindDrops: String { text("sims.kind.drops") }
 
@@ -1758,137 +1728,6 @@ enum Copy {
         format("sims.level", n)
     }
 
-    /// Talents
-    static var talentsTitle: String { text("talents.title") }
-
-    /// Matches
-    static var talentsMatches: String { text("talents.matches") }
-
-    /// Differs
-    static var talentsDiffers: String { text("talents.differs") }
-
-    /// Your build is the {spec} {band} guide build.
-    static func talentsMatch(spec: String, band: String) -> String {
-        format("talents.match", spec, band)
-    }
-
-    /// Your build has every point of the {spec} {band} guide build.
-    static func talentsMatchBeyond(spec: String, band: String) -> String {
-        format("talents.matchBeyond", spec, band)
-    }
-
-    /// {n} of your {m} points differ from the {band} guide build.
-    static func talentsDiffer(n: Int, m: Int, band: String) -> String {
-        format("talents.differ", n, m, band)
-    }
-
-    /// {n} points unspent.
-    static func talentsUnspent(n: Int) -> String {
-        format("talents.unspent", n)
-    }
-
-    /// Guide build
-    static var talentsGuide: String { text("talents.guide") }
-
-    /// Your build
-    static var talentsYours: String { text("talents.yours") }
-
-    /// Dashed: your rank differs from the guide. +n is points over it, −n points under it.
-    static var talentsLegend: String { text("talents.legend") }
-
-    /// Rank {n}/{max}
-    static func talentsRank(n: Int, max: Int) -> String {
-        format("talents.rank", n, max)
-    }
-
-    /// Next rank
-    static var talentsNextRank: String { text("talents.nextRank") }
-
-    /// Change talents in the game; the addon sends them on your next logout.
-    static var talentsFooter: String { text("talents.footer") }
-
-    /// No talent build published yet for this spec and level range.
-    static var talentsNoList: String { text("talents.noList") }
-
-    /// Tap a talent for its rank text.
-    static var talentsTapHint: String { text("talents.tapHint") }
-
-    /// {n} of the {band} guide build's points still to take.
-    static func talentsToTake(n: Int, band: String) -> String {
-        format("talents.toTake", n, band)
-    }
-
-    /// The guide build takes {n} points you have not.
-    static func talentsMissing(n: Int) -> String {
-        format("talents.missing", n)
-    }
-
-    /// +{n} beyond the guide
-    static func talentsBeyond(n: Int) -> String {
-        format("talents.beyond", n)
-    }
-
-    /// Requires {n} points in {tree} Talents
-    static func talentsRequiresTree(n: Int, tree: String) -> String {
-        format("talents.requiresTree", n, tree)
-    }
-
-    /// Requires {n} points in {talent}
-    static func talentsRequiresTalent(n: Int, talent: String) -> String {
-        format("talents.requiresTalent", n, talent)
-    }
-
-    /// Requires 1 point in {talent}
-    static func talentsRequiresTalentOne(talent: String) -> String {
-        format("talents.requiresTalentOne", talent)
-    }
-
-    /// {n} points. Talents that differ from the guide: {k}.
-    static func talentsA11yTabDiffers(n: Int, k: Int) -> String {
-        format("talents.a11yTabDiffers", n, k)
-    }
-
-    /// Guide build: rank {g}/{max}
-    static func talentsGuideRank(g: Int, max: Int) -> String {
-        format("talents.guideRank", g, max)
-    }
-
-    /// Plan a build on foreversixty.gg/planner
-    static var talentsPlanLink: String { text("talents.planLink") }
-
-    /// Your talent export is from an older game build. Open the addon once to send it again.
-    static var talentsStaleExport: String { text("talents.staleExport") }
-
-    /// No spec for this character yet, so no guide build to compare. Open the addon once to send it.
-    static var talentsPickSpec: String { text("talents.pickSpec") }
-
-    /// Loading talents…
-    static var talentsLoading: String { text("talents.loading") }
-
-    /// Your talents did not load.
-    static var talentsFailed: String { text("talents.failed") }
-
-    /// The guide build did not load.
-    static var talentsGuideFailed: String { text("talents.guideFailed") }
-
-    /// {n} points
-    static func talentsPoints(n: Int) -> String {
-        format("talents.points", n)
-    }
-
-    /// {name}, rank {n} of {max}
-    static func talentsA11yCell(name: String, n: Int, max: Int) -> String {
-        format("talents.a11yCell", name, n, max)
-    }
-
-    /// {name}, rank {n} of {max}, guide rank {g}
-    static func talentsA11yCellGuide(name: String, n: Int, max: Int, g: Int) -> String {
-        format("talents.a11yCellGuide", name, n, max, g)
-    }
-
-    /// Shows the talent
-    static var talentsA11yHint: String { text("talents.a11yHint") }
-
     /// Notifications
     static var notifTitle: String { text("notif.title") }
 
@@ -1950,9 +1789,6 @@ enum Copy {
 
     /// Approved to a guild roster
     static var notifEventGuildApproved: String { text("notif.event.guildApproved") }
-
-    /// New level range
-    static var notifEventBandEntered: String { text("notif.event.bandEntered") }
 
     /// Best in slot changes
     static var notifEventBisChanged: String { text("notif.event.bisChanged") }
@@ -2387,7 +2223,7 @@ enum Copy {
     /// Best in slot for your class
     static var gearOutTitle: String { text("gear.out.title") }
 
-    /// Pick a class, then a spec and a level range.
+    /// Pick a class, then a spec.
     static var gearOutMeta: String { text("gear.out.meta") }
 
     /// Classes
@@ -2642,7 +2478,7 @@ enum Copy {
     /// Search
     static var searchButton: String { text("search.button") }
 
-    /// Search items, characters, guides
+    /// Search items and characters
     static var searchPlaceholder: String { text("search.placeholder") }
 
     /// Cancel
@@ -2660,12 +2496,6 @@ enum Copy {
     /// Characters
     static var searchScopeCharacters: String { text("search.scope.characters") }
 
-    /// Guides
-    static var searchScopeGuides: String { text("search.scope.guides") }
-
-    /// Talents
-    static var searchScopeTalents: String { text("search.scope.talents") }
-
     /// For {name}
     static func searchGroupForCharacter(name: String) -> String {
         format("search.group.forCharacter", name)
@@ -2674,11 +2504,6 @@ enum Copy {
     /// Best in slot for {name}
     static func searchForCharacterBis(name: String) -> String {
         format("search.forCharacter.bis", name)
-    }
-
-    /// {spec} {className} guide
-    static func searchForCharacterGuide(spec: String, className: String) -> String {
-        format("search.forCharacter.guide", spec, className)
     }
 
     /// Rankings
@@ -2698,18 +2523,6 @@ enum Copy {
 
     /// Character
     static var searchRecentCharacter: String { text("search.recent.character") }
-
-    /// Guide
-    static var searchRecentGuide: String { text("search.recent.guide") }
-
-    /// Talent
-    static var searchRecentTalent: String { text("search.recent.talent") }
-
-    /// Guides
-    static var searchGroupGuides: String { text("search.group.guides") }
-
-    /// Talents
-    static var searchGroupTalents: String { text("search.group.talents") }
 
     /// Items
     static var searchGroupItems: String { text("search.group.items") }
@@ -2745,21 +2558,6 @@ enum Copy {
     /// You
     static var searchCharacterYou: String { text("search.character.you") }
 
-    /// Guide · {role}
-    static func searchGuideMeta(role: String) -> String {
-        format("search.guide.meta", role)
-    }
-
-    /// {n} ranks
-    static func searchTalentRanks(n: Int) -> String {
-        format("search.talent.ranks", n)
-    }
-
-    /// {spec} {className} · {tree} · {ranks}
-    static func searchTalentMeta(spec: String, className: String, tree: String, ranks: String) -> String {
-        format("search.talent.meta", spec, className, tree, ranks)
-    }
-
     /// Nothing matches “{query}”.
     static func searchNoResultsTitle(query: String) -> String {
         format("search.noResults.title", query)
@@ -2768,7 +2566,7 @@ enum Copy {
     /// Check the spelling. Characters need at least two letters and a connection.
     static var searchNoResultsBody: String { text("search.noResults.body") }
 
-    /// Offline. Items, guides and talents still search; characters need a connection.
+    /// Offline. Items still search; characters need a connection.
     static var searchOffline: String { text("search.offline") }
 
     /// Characters did not load.
@@ -2782,14 +2580,6 @@ enum Copy {
 
     /// Try again
     static var searchTryAgain: String { text("search.tryAgain") }
-
-    /// Open in planner
-    static var searchTalentOpenPlanner: String { text("search.talent.openPlanner") }
-
-    /// Rank {rank}/{max}
-    static func searchTalentRank(rank: Int, max: Int) -> String {
-        format("search.talent.rank", rank, max)
-    }
 
     /// Search
     static var itemPageBack: String { text("itemPage.back") }
@@ -3254,9 +3044,6 @@ enum Copy {
     /// Gear gap
     static var charGap: String { text("char.gap") }
 
-    /// Builds seen
-    static var charBuilds: String { text("char.builds") }
-
     /// No logs yet.
     static var charNoLogs: String { text("char.noLogs") }
 
@@ -3390,14 +3177,6 @@ enum Copy {
     static func charGapPoints(points: String) -> String {
         format("char.gapPoints", points)
     }
-
-    /// {spec} · first seen {date}
-    static func charBuildMeta(spec: String, date: String) -> String {
-        format("char.buildMeta", spec, date)
-    }
-
-    /// Open in planner
-    static var charOpenPlanner: String { text("char.openPlanner") }
 
     /// Parse history
     static var charParseHistory: String { text("char.parseHistory") }
@@ -4162,170 +3941,23 @@ enum Copy {
         format("widget.card.lock", big, name)
     }
 
-    /// Guides
-    static var tabGuides: String { text("tab.guides") }
-
-    /// Guides
-    static var guidesTitle: String { text("guides.title") }
-
-    /// Guides
-    static var guidesSegmentGuides: String { text("guides.segment.guides") }
-
     /// Tier lists
-    static var guidesSegmentTiers: String { text("guides.segment.tiers") }
+    static var tiersSegment: String { text("tiers.segment") }
 
     /// What changed
-    static var guidesSegmentChanges: String { text("guides.segment.changes") }
-
-    /// Your guide
-    static var guidesYours: String { text("guides.yours") }
-
-    /// Saved on this phone
-    static var guidesSaved: String { text("guides.saved") }
-
-    /// Saved
-    static var guidesSavedShort: String { text("guides.savedShort") }
-
-    /// Not saved
-    static var guidesNotSaved: String { text("guides.notSaved") }
-
-    /// All classes
-    static var guidesClasses: String { text("guides.classes") }
-
-    /// Saved on this phone: {classes} · {size}
-    static func guidesFooter(classes: String, size: String) -> String {
-        format("guides.footer", classes, size)
-    }
-
-    /// Nothing is saved on this phone yet. Open a guide once and it stays.
-    static var guidesFooterNone: String { text("guides.footerNone") }
-
-    /// This guide is not on your phone yet. Connect once to save it.
-    static var guidesNotCached: String { text("guides.notCached") }
+    static var changesSegment: String { text("changes.segment") }
 
     /// This list is not on your phone yet. Connect once to save it.
-    static var guidesListNotCached: String { text("guides.listNotCached") }
-
-    /// This guide did not load.
-    static var guidesError: String { text("guides.error") }
-
-    /// Loading the guides…
-    static var guidesLoading: String { text("guides.loading") }
-
-    /// Sources
-    static var guidesSources: String { text("guides.sources") }
-
-    /// Share
-    static var guidesShare: String { text("guides.share") }
-
-    /// {role} · Updated {date}
-    static func guidesCardMeta(role: String, date: String) -> String {
-        format("guides.cardMeta", role, date)
-    }
-
-    /// Updated {date} · Recommended races: {races}
-    static func guidesHeadMeta(date: String, races: String) -> String {
-        format("guides.headMeta", date, races)
-    }
-
-    /// Updated {date}
-    static func guidesHeadMetaNoRaces(date: String) -> String {
-        format("guides.headMetaNoRaces", date)
-    }
+    static var tiersListNotCached: String { text("tiers.listNotCached") }
 
     /// DPS
-    static var guidesRoleDps: String { text("guides.role.dps") }
+    static var tiersRoleDps: String { text("tiers.role.dps") }
 
     /// Healer
-    static var guidesRoleHealer: String { text("guides.role.healer") }
+    static var tiersRoleHealer: String { text("tiers.role.healer") }
 
     /// Tank
-    static var guidesRoleTank: String { text("guides.role.tank") }
-
-    /// Overview
-    static var guidesSectionOverview: String { text("guides.section.overview") }
-
-    /// Talents
-    static var guidesSectionTalents: String { text("guides.section.talents") }
-
-    /// Rotation
-    static var guidesSectionRotation: String { text("guides.section.rotation") }
-
-    /// Stats
-    static var guidesSectionStats: String { text("guides.section.stats") }
-
-    /// Gear
-    static var guidesSectionGear: String { text("guides.section.gear") }
-
-    /// Races
-    static var guidesSectionRaces: String { text("guides.section.races") }
-
-    /// {name}, section {n} of {total}
-    static func guidesA11ySection(name: String, n: Int, total: Int) -> String {
-        format("guides.a11y.section", name, n, total)
-    }
-
-    /// Priority {n}, {stat}
-    static func guidesA11yStat(n: Int, stat: String) -> String {
-        format("guides.a11y.stat", n, stat)
-    }
-
-    /// Summary
-    static var guidesGlance: String { text("guides.glance") }
-
-    /// Role
-    static var guidesRole: String { text("guides.role") }
-
-    /// Stat priority
-    static var guidesStatPriority: String { text("guides.statPriority") }
-
-    /// Strengths
-    static var guidesStrengths: String { text("guides.strengths") }
-
-    /// Weaknesses
-    static var guidesWeaknesses: String { text("guides.weaknesses") }
-
-    /// In a raid
-    static var guidesInRaid: String { text("guides.inRaid") }
-
-    /// {n} ranks
-    static func guidesRanks(n: Int) -> String {
-        format("guides.ranks", n)
-    }
-
-    /// Rank {n}
-    static func guidesRank(n: Int) -> String {
-        format("guides.rank", n)
-    }
-
-    /// Raid build
-    static var guidesRaidBuild: String { text("guides.raidBuild") }
-
-    /// Leveling build
-    static var guidesLevelingBuild: String { text("guides.levelingBuild") }
-
-    /// Level 60
-    static var guidesBuildLevel: String { text("guides.buildLevel") }
-
-    /// Opener
-    static var guidesOpener: String { text("guides.opener") }
-
-    /// Priority
-    static var guidesPriority: String { text("guides.priority") }
-
-    /// Cooldowns
-    static var guidesCooldowns: String { text("guides.cooldowns") }
-
-    /// Ranks are the ones you have at 60.
-    static var guidesRotationFooter: String { text("guides.rotationFooter") }
-
-    /// Best in slot for {spec} · 60 · {preset}
-    static func guidesGearRow(spec: String, preset: String) -> String {
-        format("guides.gearRow", spec, preset)
-    }
-
-    /// Recommended
-    static var guidesRecommended: String { text("guides.recommended") }
+    static var tiersRoleTank: String { text("tiers.role.tank") }
 
     /// Your spec
     static var tiersYours: String { text("tiers.yours") }
@@ -4374,7 +4006,7 @@ enum Copy {
     /// Within 1 percent of the next spec
     static var tiersA11yTie: String { text("tiers.a11y.tie") }
 
-    /// Opens the guide
+    /// Opens the best in slot list
     static var tiersA11yOpens: String { text("tiers.a11y.opens") }
 
     /// Key dates
@@ -4730,308 +4362,6 @@ enum Copy {
         format("calendar.event.notesNoSize", time, n)
     }
 
-    /// Plan a build
-    static var planTitle: String { text("plan.title") }
-
-    /// {n} left
-    static func planLeft(n: Int) -> String {
-        format("plan.left", n)
-    }
-
-    /// Level {n}
-    static func planLevel(n: Int) -> String {
-        format("plan.level", n)
-    }
-
-    /// Level
-    static var planLevelSheet: String { text("plan.levelSheet") }
-
-    /// {n} talent points at this level.
-    static func planLevelSheetLine(n: Int) -> String {
-        format("plan.levelSheetLine", n)
-    }
-
-    /// Race
-    static var planRaceSheet: String { text("plan.raceSheet") }
-
-    /// {tree} {n}
-    static func planTab(tree: String, n: Int) -> String {
-        format("plan.tab", tree, n)
-    }
-
-    /// {n}/{max}
-    static func planRank(n: Int, max: Int) -> String {
-        format("plan.rank", n, max)
-    }
-
-    /// Share
-    static var planShare: String { text("plan.share") }
-
-    /// Reset
-    static var planReset: String { text("plan.reset") }
-
-    /// Undo
-    static var planUndo: String { text("plan.undo") }
-
-    /// Add a point
-    static var planAddPoint: String { text("plan.addPoint") }
-
-    /// Remove a point
-    static var planRemovePoint: String { text("plan.removePoint") }
-
-    /// {name}, rank {n} of {max}
-    static func planA11yCell(name: String, n: Int, max: Int) -> String {
-        format("plan.a11yCell", name, n, max)
-    }
-
-    /// {n} points left
-    static func planA11yLeft(n: Int) -> String {
-        format("plan.a11yLeft", n)
-    }
-
-    /// Clear all {n} points?
-    static func planResetConfirm(n: Int) -> String {
-        format("plan.resetConfirm", n)
-    }
-
-    /// Clear
-    static var planResetProceed: String { text("plan.resetProceed") }
-
-    /// Needs {n} points in {tree}. You have {m}.
-    static func planRefuseTierLocked(n: Int, tree: String, m: Int) -> String {
-        format("plan.refuse.tierLocked", n, tree, m)
-    }
-
-    /// {talent} needs 1 point in {prereq} first
-    static func planRefusePrereqOne(talent: String, prereq: String) -> String {
-        format("plan.refuse.prereqOne", talent, prereq)
-    }
-
-    /// {talent} needs {n} points in {prereq} first
-    static func planRefusePrereq(talent: String, n: Int, prereq: String) -> String {
-        format("plan.refuse.prereq", talent, n, prereq)
-    }
-
-    /// {talent} is already at {max} of {max} points
-    static func planRefuseMaxRank(talent: String, max: Int) -> String {
-        format("plan.refuse.maxRank", talent, max)
-    }
-
-    /// A build spends at most {n} points
-    static func planRefuseCap(n: Int) -> String {
-        format("plan.refuse.cap", n)
-    }
-
-    /// {talent} has no points to remove
-    static func planRefuseNoPoints(talent: String) -> String {
-        format("plan.refuse.noPoints", talent)
-    }
-
-    /// Talent {id} is not in this class
-    static func planRefuseUnknownTalent(id: String) -> String {
-        format("plan.refuse.unknownTalent", id)
-    }
-
-    /// No points left. Take one off first.
-    static var planRefuseNoneLeft: String { text("plan.refuse.noneLeft") }
-
-    /// Share this build
-    static var planShareTitle: String { text("plan.shareTitle") }
-
-    /// Sharing posts the following to a link anyone can open. Once created, that link cannot be edited:
-    static var planShareIntro: String { text("plan.shareIntro") }
-
-    /// Class and race
-    static var planShareFieldClassRace: String { text("plan.shareFieldClassRace") }
-
-    /// Talent order
-    static var planShareFieldTalents: String { text("plan.shareFieldTalents") }
-
-    /// Title: “{title}”
-    static func planShareFieldTitle(title: String) -> String {
-        format("plan.shareFieldTitle", title)
-    }
-
-    /// Title (optional)
-    static var planShareTitleField: String { text("plan.shareTitleField") }
-
-    /// {n}/{max}
-    static func planShareTitleCount(n: Int, max: Int) -> String {
-        format("plan.shareTitleCount", n, max)
-    }
-
-    /// Share anyway
-    static var planShareProceed: String { text("plan.shareProceed") }
-
-    /// Signed in, it also appears in Your builds.
-    static var planShareSignedIn: String { text("plan.shareSignedIn") }
-
-    /// {race} {className} · {trees}
-    static func planShareText(race: String, className: String, trees: String) -> String {
-        format("plan.shareText", race, className, trees)
-    }
-
-    /// You have shared a lot of builds. Try again in an hour.
-    static var planRateLimited: String { text("plan.rateLimited") }
-
-    /// Sharing needs a connection. Your build stays here.
-    static var planOffline: String { text("plan.offline") }
-
-    /// That build did not share. Try again.
-    static var planShareFailed: String { text("plan.shareFailed") }
-
-    /// Plan a build
-    static var planPlanBuild: String { text("plan.planBuild") }
-
-    /// Your builds
-    static var planYourBuilds: String { text("plan.yourBuilds") }
-
-    /// Open this build in the planner
-    static var planOpenInPlanner: String { text("plan.openInPlanner") }
-
-    /// Loaded the {band} build. The order shown is one way to level into it: the main tree first, each talent as soon as its row opens.
-    static func planLoadedNote(band: String) -> String {
-        format("plan.loadedNote", band)
-    }
-
-    /// Shared build
-    static var planSharedTitle: String { text("plan.shared.title") }
-
-    /// {race} {className} {totals}
-    static func planSharedHead(race: String, className: String, totals: String) -> String {
-        format("plan.shared.head", race, className, totals)
-    }
-
-    /// {title} · Saved {date} · {n} views
-    static func planSharedMeta(title: String, date: String, n: Int) -> String {
-        format("plan.shared.meta", title, date, n)
-    }
-
-    /// Saved {date} · {n} views
-    static func planSharedMetaNoTitle(date: String, n: Int) -> String {
-        format("plan.shared.metaNoTitle", date, n)
-    }
-
-    /// Edit a copy
-    static var planEdit: String { text("plan.edit") }
-
-    /// Compare with mine
-    static var planCompare: String { text("plan.compare") }
-
-    /// This build does not exist.
-    static var planSharedNotFound: String { text("plan.shared.notFound") }
-
-    /// This build is not on your phone yet. Connect once to open it.
-    static var planSharedOffline: String { text("plan.shared.offline") }
-
-    /// This build did not load.
-    static var planSharedFailed: String { text("plan.shared.failed") }
-
-    /// Your builds
-    static var planBuildsTitle: String { text("plan.builds.title") }
-
-    /// {race} {className} {totals}
-    static func planBuildsRowTitle(race: String, className: String, totals: String) -> String {
-        format("plan.builds.rowTitle", race, className, totals)
-    }
-
-    /// {race} {className} · {totals} · {date}
-    static func planBuildsMeta(race: String, className: String, totals: String, date: String) -> String {
-        format("plan.builds.meta", race, className, totals, date)
-    }
-
-    /// {n} views
-    static func planBuildsViews(n: Int) -> String {
-        format("plan.builds.views", n)
-    }
-
-    /// Plan a new build
-    static var planBuildsNewHeader: String { text("plan.builds.newHeader") }
-
-    /// {className}, level {n}
-    static func planBuildsNewRow(className: String, n: Int) -> String {
-        format("plan.builds.newRow", className, n)
-    }
-
-    /// Remove only takes a build off your list. The link keeps working for anyone who has it.
-    static var planBuildsFooter: String { text("plan.builds.footer") }
-
-    /// No builds yet. Share one and it shows here.
-    static var planBuildsEmpty: String { text("plan.builds.empty") }
-
-    /// Your builds did not load.
-    static var planBuildsFailed: String { text("plan.builds.failed") }
-
-    /// Remove
-    static var planBuildsRemove: String { text("plan.builds.remove") }
-
-    /// Removed.
-    static var planRemoved: String { text("plan.removed") }
-
-    /// Undo
-    static var planRemovedUndo: String { text("plan.removedUndo") }
-
-    /// That build was not removed. Try again.
-    static var planRemoveFailed: String { text("plan.removeFailed") }
-
-    /// Compare with mine
-    static var planCmpTitle: String { text("plan.cmp.title") }
-
-    /// Shared build
-    static var planCmpSide: String { text("plan.cmp.side") }
-
-    /// Your build
-    static var planCmpYours: String { text("plan.cmp.yours") }
-
-    /// Your build is this shared build.
-    static var planCmpMatch: String { text("plan.cmp.match") }
-
-    /// Your build has every point of this shared build.
-    static var planCmpMatchBeyond: String { text("plan.cmp.matchBeyond") }
-
-    /// {n} of your {m} points differ from the shared build.
-    static func planCmpDiffer(n: Int, m: Int) -> String {
-        format("plan.cmp.differ", n, m)
-    }
-
-    /// {n} of the shared build's points still to take.
-    static func planCmpToTake(n: Int) -> String {
-        format("plan.cmp.toTake", n)
-    }
-
-    /// The shared build takes {n} points you have not.
-    static func planCmpMissing(n: Int) -> String {
-        format("plan.cmp.missing", n)
-    }
-
-    /// +{n} beyond the shared build
-    static func planCmpBeyond(n: Int) -> String {
-        format("plan.cmp.beyond", n)
-    }
-
-    /// Dashed: your rank differs from the shared build. +n is points over it, −n points under it.
-    static var planCmpLegend: String { text("plan.cmp.legend") }
-
-    /// Shared build: rank {g}/{max}
-    static func planCmpRank(g: Int, max: Int) -> String {
-        format("plan.cmp.rank", g, max)
-    }
-
-    /// {n} points. Talents that differ from the shared build: {k}.
-    static func planCmpA11yTab(n: Int, k: Int) -> String {
-        format("plan.cmp.a11yTab", n, k)
-    }
-
-    /// {name}, rank {n} of {max}, shared build rank {g}
-    static func planCmpA11yCell(name: String, n: Int, max: Int, g: Int) -> String {
-        format("plan.cmp.a11yCell", name, n, max, g)
-    }
-
-    /// {name}'s talents against this build. Change talents in the game; the addon sends them on your next logout.
-    static func planCmpOn(name: String) -> String {
-        format("plan.cmp.on", name)
-    }
-
     /// Forever Sixty did not answer. Showing what you had at {time}.
     static func offlineStale(time: String) -> String {
         format("offline.stale", time)
@@ -5048,7 +4378,7 @@ enum Copy {
     /// Offline data
     static var offlineDataTitle: String { text("offlineData.title") }
 
-    /// Guides, lists and talents on this phone
+    /// Lists, tiers and the search index on this phone
     static var offlineDataYouRowSub: String { text("offlineData.youRow.sub") }
 
     /// On this phone, {size}
@@ -5056,14 +4386,11 @@ enum Copy {
         format("offlineData.section", size)
     }
 
-    /// Guides
-    static var offlineDataGuides: String { text("offlineData.guides") }
-
     /// Best in slot lists
     static var offlineDataBis: String { text("offlineData.bis") }
 
-    /// Talents
-    static var offlineDataTalents: String { text("offlineData.talents") }
+    /// Tiers and changes
+    static var offlineDataTiersChanges: String { text("offlineData.tiersChanges") }
 
     /// Search index
     static var offlineDataSearch: String { text("offlineData.search") }
@@ -5090,7 +4417,7 @@ enum Copy {
     /// Nothing is saved on this phone yet.
     static var offlineDataEmpty: String { text("offlineData.empty") }
 
-    /// Guides and lists save here the first time you open them.
+    /// Lists save here the first time you open them.
     static var offlineDataEmptySub: String { text("offlineData.emptySub") }
 
     /// Updates
@@ -5099,13 +4426,13 @@ enum Copy {
     /// Keep my classes ready
     static var offlineDataKeep: String { text("offlineData.keep") }
 
-    /// Saves the guide, lists and talents for every class you have a character in.
+    /// Saves the lists for every class you have a character in.
     static var offlineDataKeepNote: String { text("offlineData.keepNote") }
 
     /// Download on Wi-Fi only
     static var offlineDataWifi: String { text("offlineData.wifi") }
 
-    /// Icons and new guides wait for Wi-Fi.
+    /// Icons wait for Wi-Fi.
     static var offlineDataWifiNote: String { text("offlineData.wifiNote") }
 
     /// Update now
@@ -5120,7 +4447,7 @@ enum Copy {
     /// Remove downloaded data
     static var offlineDataRemove: String { text("offlineData.remove") }
 
-    /// Remove downloaded data? It downloads again when you open a guide or list.
+    /// Remove downloaded data? It downloads again when you open a list.
     static var offlineDataRemoveConfirm: String { text("offlineData.removeConfirm") }
 
     /// Remove
@@ -5307,11 +4634,6 @@ enum Copy {
         format("spotlight.characterSubNoGuild", spec, className, level)
     }
 
-    /// Guide · Updated {date}
-    static func spotlightGuideSub(date: String) -> String {
-        format("spotlight.guideSub", date)
-    }
-
     /// {zone} · {weekday} {time}
     static func spotlightRaidTitle(zone: String, weekday: String, time: String) -> String {
         format("spotlight.raidTitle", zone, weekday, time)
@@ -5325,11 +4647,6 @@ enum Copy {
     /// {name}, {spec} {class}, level {n}
     static func shareCharacter(name: String, spec: String, className: String, n: Int) -> String {
         format("share.character", name, spec, className, n)
-    }
-
-    /// {spec} {class} guide
-    static func shareGuide(spec: String, className: String) -> String {
-        format("share.guide", spec, className)
     }
 
     /// {role} tier list
@@ -5397,16 +4714,6 @@ enum Copy {
     /// Level {n} {who}
     static func homeHeadLevel(n: Int, who: String) -> String {
         format("home.head.level", n, who)
-    }
-
-    /// {n} levels to the {band} list
-    static func homeHeadToBand(n: Int, band: Int) -> String {
-        format("home.head.toBand", n, band)
-    }
-
-    /// 1 level to the {band} list
-    static func homeHeadToBandOne(band: Int) -> String {
-        format("home.head.toBandOne", band)
     }
 
     /// Next upgrades
@@ -6581,11 +5888,6 @@ enum Copy {
     /// {n} upgrades
     static func sharedHomeUpgradesCount(n: Int) -> String {
         format("shared.home.upgradesCount", n)
-    }
-
-    /// To band {band}
-    static func sharedHomeToBand(band: Int) -> String {
-        format("shared.home.toBand", band)
     }
 
     /// levels
