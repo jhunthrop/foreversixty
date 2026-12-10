@@ -393,6 +393,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 		i.fail(w, r, "fight", err, "could not store that fight just now")
 		return
 	}
+	rep = i.creditFromRoster(r.Context(), rep, derived)
 	if err := i.rank(r.Context(), rep, f.EncounterID, n, f.Start, derived, rebuilt.Combatants); err != nil {
 		i.fail(w, r, "fight", err, "could not store that fight just now")
 		return
