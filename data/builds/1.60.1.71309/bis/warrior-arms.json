@@ -2,7 +2,7 @@
   "spec": "warrior-arms",
   "build": "1.60.1.71309",
   "engine_version": "7a9be1db7",
-  "generated_at": "2026-12-09T21:41:36Z",
+  "generated_at": "2026-12-10T15:57:56Z",
   "bands": [
     {
       "spec": "warrior-arms",
@@ -1146,8 +1146,8 @@
         "main_hand: Smite's Mighty Hammer",
         "ranged: Cracked Blacksmith Hammer"
       ],
-      "weights_run_seconds": 4.590044905,
-      "verify_run_seconds": 13.231612392,
+      "weights_run_seconds": 3.056605057,
+      "verify_run_seconds": 9.099582547,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2400,8 +2400,8 @@
         "main_hand: Forsaken Greataxe",
         "ranged: Cracked Blacksmith Hammer"
       ],
-      "weights_run_seconds": 4.590044905,
-      "verify_run_seconds": 15.317126082,
+      "weights_run_seconds": 3.056605057,
+      "verify_run_seconds": 10.133310053,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3721,8 +3721,8 @@
         "main_hand: Manual Crowd Pummeler",
         "ranged: Double-barreled Shotgun"
       ],
-      "weights_run_seconds": 5.277392585,
-      "verify_run_seconds": 23.570350069999996,
+      "weights_run_seconds": 3.595377927,
+      "verify_run_seconds": 15.76325438,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5046,8 +5046,8 @@
         "main_hand: Manual Crowd Pummeler",
         "ranged: Double-barreled Shotgun"
       ],
-      "weights_run_seconds": 5.277392585,
-      "verify_run_seconds": 22.393422054,
+      "weights_run_seconds": 3.595377927,
+      "verify_run_seconds": 15.199246481,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6401,8 +6401,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Monolithic Bow"
       ],
-      "weights_run_seconds": 5.257545617,
-      "verify_run_seconds": 16.283353374,
+      "weights_run_seconds": 3.533656693,
+      "verify_run_seconds": 10.254173278,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7740,8 +7740,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Monolithic Bow"
       ],
-      "weights_run_seconds": 5.257545617,
-      "verify_run_seconds": 17.143478522,
+      "weights_run_seconds": 3.533656693,
+      "verify_run_seconds": 11.041408872,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9182,8 +9182,8 @@
         "main_hand: Thorium Greatmace",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.56726574,
-      "verify_run_seconds": 27.923624551,
+      "weights_run_seconds": 3.719887653,
+      "verify_run_seconds": 18.943920679999998,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10731,8 +10731,8 @@
         "main_hand: Thorium Greatmace",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.56726574,
-      "verify_run_seconds": 20.783052512999998,
+      "weights_run_seconds": 3.719887653,
+      "verify_run_seconds": 13.546355448,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12398,8 +12398,8 @@
         "main_hand: Blackblade of Shahram",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 5.051103829,
-      "verify_run_seconds": 112.150039547,
+      "weights_run_seconds": 3.557523593,
+      "verify_run_seconds": 73.819636445,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -14087,8 +14087,8 @@
         "trinket2: Hand of Justice",
         "main_hand: Blackblade of Shahram"
       ],
-      "weights_run_seconds": 5.051103829,
-      "verify_run_seconds": 112.074040012,
+      "weights_run_seconds": 3.557523593,
+      "verify_run_seconds": 73.74424052600001,
       "coverage": {
         "back": {
           "eligible": 473,
@@ -15676,8 +15676,8 @@
         "main_hand: Blackblade of Shahram",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 4.5502492,
-      "verify_run_seconds": 103.961101134,
+      "weights_run_seconds": 3.041018513,
+      "verify_run_seconds": 68.90902126,
       "coverage": {
         "back": {
           "eligible": 467,
@@ -17247,8 +17247,8 @@
         "trinket2: Blackhand's Breadth",
         "main_hand: Blackblade of Shahram"
       ],
-      "weights_run_seconds": 4.5502492,
-      "verify_run_seconds": 110.446433876,
+      "weights_run_seconds": 3.041018513,
+      "verify_run_seconds": 73.768958048,
       "coverage": {
         "back": {
           "eligible": 473,
