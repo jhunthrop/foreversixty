@@ -9,7 +9,7 @@
 // makes the browser revalidate instead of serving its own copy, while summary.json and
 // events.parquet are immutable and take the default.
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { SAMPLE_META_URL, isSampleReport } from './sample';
 import { asArray, type ReportFile, type ReportMeta, type ReportStatus, type Summary } from './types';
 

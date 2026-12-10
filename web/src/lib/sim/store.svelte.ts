@@ -13,10 +13,10 @@
 //     player asks for a number. `init.pool` exists for tests and for the planner, which
 //     brings its own.
 import { loadPresetSets } from './preset-sets';
-import { ITEM_SUPERSETS } from '../planner/item-supersets';
-import { loadItemsWithCurrentFallback, loadReference, loadTalents, playableRaces } from '../planner/load';
-import type { Item, RaceRow, TalentFile } from '../planner/types';
-import { indexTalents } from '../planner/rules';
+import { ITEM_SUPERSETS } from '../game/item-supersets';
+import { loadItemsWithCurrentFallback, loadReference, loadTalents, playableRaces } from '../game/load';
+import type { Item, RaceRow, TalentFile } from '../game/types';
+import { indexTalents } from '../game/rules';
 import { saveSim } from './api';
 import { needsRace, toCharacterSpec, type SimCharacter } from './character';
 import { loadActionNames, type ActionNames } from './action-names';

@@ -2,7 +2,7 @@
 // The officers' Analytics tab (plan 2026-12-06-guild-analytics-and-previews, task 2): the read of
 // GET /v1/guilds/{id}/analytics and the words and bars the tab draws from it. Pure apart from the
 // fetch, so GuildAnalytics.svelte only lays it out.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { query } from '../data/query';
 import { grouped } from '../format/number';
 import { classDisplayName, specLabel } from '../sim/spec-label';

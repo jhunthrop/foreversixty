@@ -7,7 +7,7 @@
 import type { MeCharacter } from '../account/api';
 import { itemsFor } from '../home/upgrades-loader';
 import { upgradesFor } from '../home/upgrades';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import { classSlugFromName } from '../report/tree-sizes';
 import type { DollCharacter } from './doll-view';
 import { fetchBisFile } from './hover';

@@ -3,8 +3,8 @@
 // `viewTrees`): the class's own layout, art and arrows at the build's ranks. Build time only (the
 // talent file is read from disk). The cells carry no tooltip text: each names its tooltip by key
 // and the guide's tooltip host serves it from the page's bundle on first open.
-import { viewTrees } from '../planner/editor-trees';
-import { indexTalents } from '../planner/rules';
+import { viewTrees } from '../talents/view-trees';
+import { indexTalents } from '../game/rules';
 import type { TalentTreeView } from '../ui/talent-tree';
 import { loadTalentFile, type DecodedTreeView } from './build-tree';
 

@@ -1,4 +1,4 @@
-// web/src/lib/planner/items.test.ts
+// web/src/lib/game/items.test.ts
 import { describe, expect, it } from 'vitest';
 import fixtureItems from '../../fixtures/planner/items/warrior.json';
 import { itemsForSlot, rarityBorderColorFor, rarityClassFor, searchItems, wornItemLabel } from './items';

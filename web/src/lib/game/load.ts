@@ -1,10 +1,9 @@
-// web/src/lib/planner/load.ts
+// web/src/lib/game/load.ts
 // Every planner fetch. The files live under /data/<build>/ so the browser caches them
 // per build id and a data swap never serves stale trees.
 import type { WeightsFile } from '../addon/score';
 import { query } from '../data/query';
-import type { ReferenceData } from './store.svelte';
-import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, TalentFile } from './types';
+import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, ReferenceData, TalentFile } from './types';
 
 /** Which older builds' item files the active build's file covers (item-supersets.ts reads the
  *  sync's table; callers pass it in so this module never imports generated data). */

@@ -6,7 +6,7 @@ import fixtureCombos from '../../fixtures/planner/combos.json';
 import fixtureRaces from '../../fixtures/planner/races.json';
 import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
 import { createPlannerStore } from '../../lib/planner/store.svelte';
-import type { ClassRow, Combo, RaceRow, TalentFile } from '../../lib/planner/types';
+import type { ClassRow, Combo, RaceRow, TalentFile } from '../../lib/game/types';
 import SharePanel from './SharePanel.svelte';
 
 // Same loading sequence store.test.ts's own `loaded()` uses.

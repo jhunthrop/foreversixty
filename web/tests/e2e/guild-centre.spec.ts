@@ -42,7 +42,7 @@ test.beforeEach(({ page }) =>
 );
 
 // Not imported from lib/report/shell-paths.ts: that module reaches lib/rankings/api.ts,
-// which reads `import.meta.env.PUBLIC_API_BASE_URL` (lib/planner/config.ts) -- fine for
+// which reads `import.meta.env.PUBLIC_API_BASE_URL` (lib/config.ts) -- fine for
 // every in-app import (Vite supplies it), but Playwright's own Node runtime has no
 // `import.meta.env` and throws on load (the same class of import sim-tabs.spec.ts's own
 // header comment avoids). Both literals must match src/lib/report/shell-paths.ts exactly.

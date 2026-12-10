@@ -7,7 +7,7 @@
 // web/scripts/spell-icons-publish.mjs); then its school's base spell; then a plain rune (never the attack icon on a spell).
 import fallbacks from '../../data/spell-icon-fallbacks.json';
 import { isRealIcon } from '../icons/placeholder';
-import { dataUrl, loadOptional } from '../planner/load';
+import { dataUrl, loadOptional } from '../game/load';
 import { iconUrl } from '../ui/assets';
 
 /** A spell's icon url: by id, then by name and school when the caller has them. */

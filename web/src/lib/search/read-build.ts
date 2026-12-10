@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import activeBuild from '../../data/active-build.json';
-import type { TalentFile } from '../planner/types';
+import type { TalentFile } from '../game/types';
 import { loadBisFile, loadLootFile, readSpecCatalog } from '../bis/load';
 import type { ClassItemsInput } from './search-index';
 import type { BisFile } from '../bis/types';

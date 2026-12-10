@@ -1,7 +1,7 @@
 // web/src/lib/report/tree-sizes.test.ts
 import { describe, expect, it, vi } from 'vitest';
-import { DataLoadError } from '../planner/load';
-import type { TalentFile } from '../planner/types';
+import { DataLoadError } from '../game/load';
+import type { TalentFile } from '../game/types';
 import { classSlugFromName, resolveTreeSizes } from './tree-sizes';
 
 function talentFile(sizes: number[]): TalentFile {

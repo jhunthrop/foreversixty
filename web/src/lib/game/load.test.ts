@@ -10,7 +10,7 @@ import {
   loadTalents,
   playableRaces,
 } from './load';
-import type { ReferenceData } from './store.svelte';
+import type { ReferenceData } from './types';
 
 function stubFetch(map: Record<string, unknown>, status = 200): void {
   vi.stubGlobal(

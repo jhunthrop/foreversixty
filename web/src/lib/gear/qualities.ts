@@ -6,9 +6,9 @@
 // loadItems). One read per class while it succeeds; a failed read is not remembered, so the next
 // open of the page retries it (ruling 2). Until the read settles the section draws no names, so
 // nothing is ever painted white and recoloured.
-import { loadItems } from '../planner/load';
-import type { Item } from '../planner/types';
-import { rarityClassFor } from '../planner/items';
+import { loadItems } from '../game/load';
+import type { Item } from '../game/types';
+import { rarityClassFor } from '../game/items';
 import { isRealIcon } from '../icons/placeholder';
 
 export interface GearItemFacts {

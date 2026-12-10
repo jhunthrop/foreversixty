@@ -17,7 +17,7 @@
 // loadOptional): a build the data lane has not regenerated this file for ships none, and
 // an absent file means "nothing is known to filter against" rather than "everything is
 // unknown" -- see knownItemIds below.
-import { dataUrl, loadOptional } from '../planner/load';
+import { dataUrl, loadOptional } from '../game/load';
 
 export interface SimItemsFile {
   build: string;

@@ -4,7 +4,7 @@
 // ('omit'): it is not tied to who asks, and a request with no session is outside the API's
 // double-submit CSRF check by construction (there is no ambient credential to ride on).
 import { requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import type { Platform } from './platform';
 
 export const APP_TESTERS_PATH = '/v1/app-testers';

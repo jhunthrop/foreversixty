@@ -8,7 +8,7 @@
 <script lang="ts">
   import { iconUrl } from '../../lib/ui/assets';
   import { onMount } from 'svelte';
-  import { rarityBorderColorFor } from '../../lib/planner/items';
+  import { rarityBorderColorFor } from '../../lib/game/items';
   import { itemIconFace } from '../../lib/ui/item-icon';
   import Icon from './Icon.svelte';
   import { ICON_CHECK, ICON_UPGRADE } from '../../lib/ui/ui-icons';

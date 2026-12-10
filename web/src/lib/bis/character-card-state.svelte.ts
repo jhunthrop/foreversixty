@@ -9,7 +9,7 @@ import { fetchMeOnce, type Me, type MeCharacter } from '../account/api';
 import { createQueryState } from '../data/query.svelte';
 import { onCurrentCharacterChange, readCurrent } from '../current-character';
 import { selectedCharacter } from '../account/hero-character';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 export interface CharacterCardState {
   readonly status: 'idle' | 'loading' | 'ready' | 'failed';

@@ -13,7 +13,7 @@ import { expect, test } from './support/test';
 import { collectPageErrors } from './support/console';
 import { ACTIVE_BUILD } from './support/active-build';
 import { chooseClass, expectClass, pointsSpent, spentIs, shareBuild } from './support/planner';
-import { POINTS_PER_TIER } from '../../src/lib/planner/types';
+import { POINTS_PER_TIER } from '../../src/lib/game/types';
 
 const WEB_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -70,7 +70,7 @@ async function openPlanner(page: Page): Promise<string> {
 
 /**
  * The prerequisite links a tree draws (TalentEditor), one per prerequisite, sorted by the
- * prerequisite's id then the talent's (lib/planner/connectors.ts) -- they carry no id of their own.
+ * prerequisite's id then the talent's (lib/talents/connectors.ts) -- they carry no id of their own.
  */
 function treeLinks(page: Page, treeId: number): Locator {
   return page.getByTestId(`tree-${treeId}`).locator('path[data-met]');

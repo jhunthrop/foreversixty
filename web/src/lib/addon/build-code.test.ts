@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { addonCodeFor, buildCodeFor } from './build-code';
 import { decodeFSB1 } from './fsb1';
-import { indexTalents } from '../planner/rules';
-import type { Item, TalentFile } from '../planner/types';
+import { indexTalents } from '../game/rules';
+import type { Item, TalentFile } from '../game/types';
 import type { GearSlot } from '../sim/types';
 
 const talents: TalentFile = {

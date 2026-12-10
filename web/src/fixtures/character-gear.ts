@@ -21,7 +21,7 @@
 // build's (data/builds/1.60.1.70291/items/priest.json); the picks and sources are a stub.
 import type { BisBand, BisFile, BisSlot } from '../lib/bis/types';
 import type { CharacterGear, CharacterGearSlot } from '../lib/gear/types';
-import type { Item } from '../lib/planner/types';
+import type { Item } from '../lib/game/types';
 
 export const GEAR_FIXTURE: CharacterGearSlot[] = [
   {

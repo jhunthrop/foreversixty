@@ -1,8 +1,8 @@
-// web/src/lib/planner/grid.test.ts
+// web/src/lib/talents/grid.test.ts
 import { describe, expect, it } from 'vitest';
 import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
 import { gridCells, gridSize } from './grid';
-import type { TalentFile } from './types';
+import type { TalentFile } from '../game/types';
 
 const arms = (fixtureTalents as TalentFile).trees[0];
 const cells = gridCells(arms);

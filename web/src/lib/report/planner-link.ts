@@ -3,7 +3,7 @@
 //
 // The link is one parameter carrying the addon's own FS1 export string:
 //   /planner?code=FS1:<data-build>:<class-slug>:<race-slug>:<t1>/<t2>/<t3>:<slot>=<id>,...
-// so the planner already reads it (src/lib/planner/fs1.ts), the addon writes the same
+// so the planner already reads it (src/lib/fs1/fs1.ts), the addon writes the same
 // thing, and a player can paste one from either side.
 //
 // Two limits are the log's, not this module's, and the link's own label states them:
@@ -14,8 +14,8 @@
 //                 per talent in tab order, which can. The link carries talents only when
 //                 the array's length matches the class's talent count.
 import type { PaperdollSlotKey } from '../gear/paperdoll';
-import { encodeFS1 } from '../planner/fs1';
-import type { Gear, Slot } from '../planner/types';
+import { encodeFS1 } from '../fs1/fs1';
+import type { Gear, Slot } from '../game/types';
 import type { CombatantRow, GearItem } from './types';
 import { classSlugFromName } from './format';
 import { isClassSlug, type ClassSlug } from '../ui/primitives';

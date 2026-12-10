@@ -21,7 +21,7 @@
   import { mainCharacter } from '../../lib/account/main-character';
   import { createQueryState } from '../../lib/data/query.svelte';
   import { clearCurrent, onCurrentCharacterChange, readCurrent } from '../../lib/current-character';
-  import { API_BASE_URL, DEFAULT_CLASS_SLUG } from '../../lib/planner/config';
+  import { API_BASE_URL, DEFAULT_CLASS_SLUG } from '../../lib/config';
   import type { BandDiffView } from '../../lib/planner/band-compare';
   import { bandTitleForDraft, loadFromBand } from '../../lib/planner/band-compare';
   import {
@@ -33,33 +33,34 @@
   import { bandForLevel } from '../../lib/bis/hover';
   import { plannerCopy } from '../../lib/planner/copy';
   import { uiCopy } from '../../lib/ui/copy';
-  import { levelReached, ranksByTalent } from '../../lib/planner/derive';
+  import { levelReached, ranksByTalent } from '../../lib/game/derive';
   import {
     decodeFS1,
     encodeFS1,
     encodeFS1V2,
     orderFromRanks,
     remapTreeRanksByTalentId,
-  } from '../../lib/planner/fs1';
+  } from '../../lib/fs1/fs1';
   import { createLiveDps } from '../../lib/planner/live-dps.svelte';
   import { isConstrainedDevice, liveGate } from '../../lib/planner/live-gate';
-  import { DATA_LOAD_FAILED, DataLoadError, loadReference, loadTalents } from '../../lib/planner/load';
-  import { indexTalents, type TalentIndex } from '../../lib/planner/rules';
+  import { DATA_LOAD_FAILED, DataLoadError, loadReference, loadTalents } from '../../lib/game/load';
+  import { indexTalents, type TalentIndex } from '../../lib/game/rules';
   import { createPlannerStore, READ_ONLY_REASON } from '../../lib/planner/store.svelte';
   import { yieldToMain } from '../../lib/yield';
   import { treeSourceNotice } from '../../lib/planner/tree-source';
   import { plannerSearchFor } from '../../lib/planner/url';
-  import type { BuildRecord, Gear, TalentFile } from '../../lib/planner/types';
+  import type { BuildRecord, Gear, TalentFile } from '../../lib/game/types';
   import { characterFromPlanner, specOf } from '../../lib/sim/character';
   import { classDisplayName, specDisplayName, specLabel, specRow } from '../../lib/sim/spec-label';
   import { defaultSimState, simSearch, withSimState } from '../../lib/sim/url';
   import { importFromAddon, type ImportOutcome } from '../../lib/addon/import';
   import type { BisBand } from '../../lib/bis/types';
   import { bandCompareCopy, plannerCharacterCardCopy, plannerHeaderCopy } from '../../lib/planner/copy';
-  import { editorTrees, GAME_TIERS, treeIconSrc } from '../../lib/planner/editor-trees';
+  import { editorTrees } from '../../lib/planner/editor-trees';
+  import { GAME_TIERS, treeIconSrc } from '../../lib/talents/view-trees';
   import { bandCodeGear, earnedOrder, estimateCharacter } from '../../lib/planner/estimate';
   import type { LadderOrderFor, LadderOrderForRanks } from '../../lib/planner/ladder-load';
-  import { dataUrl } from '../../lib/planner/load';
+  import { dataUrl } from '../../lib/game/load';
   import SpellIcon from '../ui/SpellIcon.svelte';
   import { classTone, LINK, type ControlGroup } from '../../lib/ui/primitives';
   import { REGION } from '../../lib/ui/regions';

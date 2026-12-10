@@ -289,7 +289,7 @@ export function createSimApi(): SimApiStub {
             }),
     },
     // fromPlannerBuild and fromAddonExport (Task 7) both read /data/<build>/… files with
-    // lib/planner/load.ts's own loaders. Last and broadest on purpose: its capture is the
+    // lib/game/load.ts's own loaders. Last and broadest on purpose: its capture is the
     // whole remaining path, so talents/warrior.json and classes.json are both served by
     // this one route rather than by two that could disagree, and it must stay ordered
     // after every /v1/… route above or it would swallow them too.

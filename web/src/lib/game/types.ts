@@ -1,4 +1,4 @@
-// web/src/lib/planner/types.ts
+// web/src/lib/game/types.ts
 // Shapes are copied verbatim from docs/superpowers/specs/2026-09-13-phase-1-interfaces.md.
 // The API validates the same rules server-side; anything renamed here has to be renamed there.
 import type { SourceKind } from '../sources';
@@ -271,6 +271,13 @@ export interface Combo {
   race_id: number;
   class_id: number;
   new_in_forever: boolean;
+}
+
+/** The class, race and combo tables every class-and-race picker reads. */
+export interface ReferenceData {
+  classes: ClassRow[];
+  races: RaceRow[];
+  combos: Combo[];
 }
 
 export type Gear = Partial<Record<Slot, number>>;

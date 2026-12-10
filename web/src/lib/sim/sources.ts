@@ -18,10 +18,10 @@
 //
 // Each returns a result rather than throwing: every one of these is something a player
 // typed or pasted, and the page shows the reason inline beside the field.
-import { API_BASE_URL } from '../planner/config';
-import { FS1_PREFIX, decodeFS1 } from '../planner/fs1';
-import { DataLoadError, loadReference, loadTalents } from '../planner/load';
-import type { BuildRecord, TalentFile } from '../planner/types';
+import { API_BASE_URL } from '../config';
+import { FS1_PREFIX, decodeFS1 } from '../fs1/fs1';
+import { DataLoadError, loadReference, loadTalents } from '../game/load';
+import type { BuildRecord, TalentFile } from '../game/types';
 import { fetchReportMeta, fetchSummary } from '../report/load';
 import { gearFromCombatant, treeRanksFromTalents } from '../report/planner-link';
 import { classSlugFromName } from '../report/tree-sizes';

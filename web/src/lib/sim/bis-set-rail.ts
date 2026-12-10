@@ -16,7 +16,7 @@ import { bandEntry, loadBisFile, readSpecCatalog } from '../bis/load';
 import type { ScaleRow } from '../bis/scale-view';
 import type { BisBand, BisFile, SpecCatalogEntry } from '../bis/types';
 import { oneDecimal } from '../format/number';
-import { classRows } from '../planner/reference';
+import { classRows } from '../game/reference';
 import { tierRankingSimHref } from '../tiers/tier-load';
 import { statLabelForSpec } from './weights-display';
 

@@ -1,4 +1,4 @@
-// web/src/lib/planner/config.ts
+// web/src/lib/config.ts
 // Build-time constants for the planner. PUBLIC_API_BASE_URL is inlined by Vite into both
 // the Astro build and the standalone island bundle, so the island works identically when
 // the API serves it from /b/:id.

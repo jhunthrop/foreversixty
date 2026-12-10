@@ -3,7 +3,7 @@
 // about its items, reputation folded to one row per faction, PvP cut to the character's own side,
 // and a gated kind's sources named in one line instead of one line each.
 import type { Faction } from '../bis/types';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import { isKnownItem } from './sim-items';
 import type { LootSource } from './loot';
 

@@ -15,8 +15,8 @@
 // for node:fs throws on the first property read, so every sim and planner island crashed
 // on `npm run dev` the moment ItemHover loaded (21 Oct 2026). The split keeps node:fs out
 // of anything the browser can reach.
-import { loadItems, loadSets } from '../planner/load';
-import type { Item } from '../planner/types';
+import { loadItems, loadSets } from '../game/load';
+import type { Item } from '../game/types';
 import { loadLoot } from '../sim/loot';
 import { itemTooltipModel, type ItemTooltipModel, type ItemTooltipSources } from './tooltip';
 

@@ -3,7 +3,7 @@
 // 3.12): the key and value rows with their small lines, and the
 // buff, debuff and consumable chips with the rule that files a buff under "No effect on your
 // damage". Pure, so the figures are pinned by a test.
-import { raceRows } from '../planner/reference';
+import { raceRows } from '../game/reference';
 import { hasNoDamageEffect, type BuffEffectRow, type SpecWeights } from './buff-effect';
 import { IMPROVED_SUFFIX } from './buff-id';
 import { CATALOGUE } from './buffs';

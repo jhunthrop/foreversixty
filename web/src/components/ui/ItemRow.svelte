@@ -10,7 +10,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { sharedPaperdollNothingBetter } from '../../lib/copy/shared/paperdoll.generated';
-  import { rarityClassFor } from '../../lib/planner/items';
+  import { rarityClassFor } from '../../lib/game/items';
   import type { GainFigure, ItemRef } from '../../lib/ui/primitives';
   import Figure from './Figure.svelte';
   import ItemIcon from './ItemIcon.svelte';

@@ -4,7 +4,7 @@
 // quiet filter. Types follow api/openapi.yaml (/v1/feed); written by hand like every web client.
 import { requestEnvelope } from '../account/api';
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import {
   sharedFeedFailed,
   sharedFeedLogsEmpty,

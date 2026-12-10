@@ -1,4 +1,4 @@
-// web/src/lib/planner/fs1-drops.ts
+// web/src/lib/fs1/fs1-drops.ts
 // The FS1 export's drops= section (guild slice 7), written by the addon's RaidDrops.lua through
 // Codec.encodeDropCorpse and read by the API's api/internal/fs1/drops.go: each boss corpse the
 // character's loot window read in a raid, `;`-joined:

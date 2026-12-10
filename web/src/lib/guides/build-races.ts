@@ -4,7 +4,7 @@
 // the same three files, but from src/data/generated/, which FOREVER_DATA=fixture swaps for
 // the two-tree warrior fixture (four classic mage races, no racial sentences); a guide shows
 // the build's races whatever the planner tests run against, so it never reads them there.
-import type { ClassRow, Combo, RaceRow } from '../planner/types';
+import type { ClassRow, Combo, RaceRow } from '../game/types';
 import { buildIconExists } from '../data/build-files';
 import { readBuildJson, requireBuildJson } from './build-files';
 import { catalogueIconUrl } from '../ui/assets';

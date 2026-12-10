@@ -25,7 +25,7 @@ import {
   type Substitution,
   type WeightsRequest,
 } from '../../lib/sim/bulk-types';
-import type { Item } from '../../lib/planner/types';
+import type { Item } from '../../lib/game/types';
 import fixtureItemsJson from '../planner/items/warrior.json';
 import fixtureResultJson from './result.json';
 import sampleJson from './sample.json';

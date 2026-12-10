@@ -51,7 +51,7 @@ function stripPreloadHelperPlugin(): Plugin {
 export function islandConfig(name: 'planner-island' | 'report-island' | 'sim-island' | 'sim-tools-island') {
   return {
     // Astro exposes PUBLIC_*; plain Vite exposes VITE_* only, so PUBLIC_API_BASE_URL has to be
-    // allow-listed or lib/planner/config.ts would silently fall back to the default origin.
+    // allow-listed or lib/config.ts would silently fall back to the default origin.
     envPrefix: ['VITE_', 'PUBLIC_'],
     plugins: [svelte(), tailwindcss(), stripPreloadHelperPlugin()],
     build: {

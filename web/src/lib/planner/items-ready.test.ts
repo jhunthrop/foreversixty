@@ -3,7 +3,7 @@ import fixtureClasses from '../../fixtures/planner/classes.json';
 import fixtureItems from '../../fixtures/planner/items/warrior.json';
 import { ensureItems } from './items-ready';
 import { createPlannerStore } from './store.svelte';
-import type { ClassRow, ItemFile } from './types';
+import type { ClassRow, ItemFile } from '../game/types';
 
 function store() {
   const s = createPlannerStore({

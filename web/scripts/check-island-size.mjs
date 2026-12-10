@@ -74,7 +74,11 @@ const BUDGETS = [
   // 86 KB since the redesign batch of 2026-11-09 (ship-fast mode): the planner's density pass
   // and the shared corner frame; the fixture build read 85,274 bytes against 84,992. Debt as above.
   // Closure 108,347 -> 111,000, batch L (2026-11-11): the shared Crest, CharacterName and crest.css (lane D) and the shared states, copy and retry (lane E) ride in every island's startup closure; measured on the box's fixture and real-data builds of the merged tree, which read the same, with the usual ~2% slack. Planner read 109,083.
-  { file: 'dist/planner-island.js', limitBytes: 86 * 1024, closureLimitBytes: 111000 },
+  // 90 KB since the raid-first Phase 0 move (2026-12-10): the shared planner modules moved to
+  // lib/game, lib/fs1 and lib/talents, and the bundler now inlines three shared chunks (specs,
+  // reference data, config and query) into the entry; the startup closure is unchanged (102,949
+  // -> 103,031 bytes on the real-data build), entry 85,837 -> 89,932. The planner goes in Task W2.
+  { file: 'dist/planner-island.js', limitBytes: 90 * 1024, closureLimitBytes: 111000 },
   // Closure 165,000 since batch L lane E (2026-11-11): the report's empties, errors and filter
   // popover moved onto the shared EmptyState, LoadError (the busy Button with its spinner) and
   // FilterPopover; the fixture build read 163,673 against 161,872. One copy of each, site-wide.

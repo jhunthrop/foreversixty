@@ -6,15 +6,15 @@ import {
   VISITOR_DEFAULT_BAND,
   bandDiffStatus,
   bandForPanel,
-  bandTreeRanksFrom,
   diffAgainstBand,
   loadFromBand,
   loadFromBandAtLevel,
 } from './band-compare';
+import { bandTreeRanksFrom } from '../talents/tree-ranks';
 import { bandCompareCopy } from './copy';
 import { ladderPrefixFor } from './ladder-load';
-import { indexTalents } from './rules';
-import type { TalentFile } from './types';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 
 const index = indexTalents(talents as TalentFile);
 
@@ -38,16 +38,6 @@ function ranksOf(talentIndex: typeof warrior, build: string): Map<number, number
     ),
   );
 }
-
-describe('bandTreeRanksFrom', () => {
-  it('splits a band talents string into one base-36 digit array per tree', () => {
-    expect(bandTreeRanksFrom('503200000-0-0')).toEqual([[5, 0, 3, 2, 0, 0, 0, 0, 0], [0], [0]]);
-  });
-
-  it('reads base 36, so a rank above nine is a letter', () => {
-    expect(bandTreeRanksFrom('c-0-0')).toEqual([[12], [0], [0]]);
-  });
-});
 
 describe('diffAgainstBand', () => {
   it('reports no diff and no ids against an empty build and an all-zero band', () => {

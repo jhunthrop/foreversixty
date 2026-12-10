@@ -8,7 +8,7 @@
   import { safeNextPath } from '../../lib/account/safe-next';
   import { accountSignInCopy } from '../../lib/account/signin-copy';
   import { createQueryState } from '../../lib/data/query.svelte';
-  import { API_BASE_URL } from '../../lib/planner/config';
+  import { API_BASE_URL } from '../../lib/config';
   import { myReportsCopy } from '../../lib/reports/my-reports-copy';
   import Button from '../ui/Button.svelte';
 

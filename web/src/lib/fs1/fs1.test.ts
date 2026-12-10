@@ -1,11 +1,11 @@
-// web/src/lib/planner/fs1.test.ts
+// web/src/lib/fs1/fs1.test.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import talents from '../../fixtures/planner/talents/warrior.json';
 import { repoRoot } from '../data/build-files';
-import { indexTalents } from './rules';
-import type { Talent, TalentFile } from './types';
+import { indexTalents } from '../game/rules';
+import type { Talent, TalentFile } from '../game/types';
 import {
   decodeFS1,
   encodeFS1,

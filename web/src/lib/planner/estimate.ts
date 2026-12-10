@@ -7,10 +7,10 @@
 import type { BisBand } from '../bis/types';
 import { MAX_LEVEL, specOf, talentLevel, type SimCharacter } from '../sim/character';
 import type { GearSlot } from '../sim/types';
-import type { FS1GearSlot } from './fs1';
-import { pointsAvailableAt } from './derive';
-import type { TalentIndex } from './rules';
-import { SLOTS, type Gear, type Slot } from './types';
+import type { FS1GearSlot } from '../fs1/fs1';
+import { pointsAvailableAt } from '../game/derive';
+import type { TalentIndex } from '../game/rules';
+import { SLOTS, type Gear, type Slot } from '../game/types';
 
 const isSlot = (slot: string): slot is Slot => (SLOTS as readonly string[]).includes(slot);
 

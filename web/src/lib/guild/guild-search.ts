@@ -4,7 +4,7 @@
 // no guilds of their own and may find the guild on no board, so this is the source that reaches
 // them. Rows that do not carry the three names are dropped; the link is built from them
 // (`guildHref`), never taken from the row's `path`.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { call } from './api';
 import type { GuildCandidate } from './guild-suggest';
 

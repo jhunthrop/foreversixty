@@ -11,8 +11,8 @@
 import { AccountError, invalidateMe, requestEnvelope } from '../account/api';
 import type { CharacterPath } from '../characters';
 import { invalidate, query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
-import type { BuildRecord } from '../planner/types';
+import { API_BASE_URL } from '../config';
+import type { BuildRecord } from '../game/types';
 import type { CrashReport } from './crash-report';
 import { bulkCopy, simCopy } from './copy';
 import { landingCopy } from './landing-copy';

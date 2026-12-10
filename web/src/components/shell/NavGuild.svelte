@@ -12,7 +12,7 @@
   import { ME_QUERY_VERSION, ME_TTL_MS, fetchMeOnce, meKey, type Me } from '../../lib/account/api';
   import { createQueryState } from '../../lib/data/query.svelte';
   import { onCurrentCharacterChange, readCurrent, type CurrentCharacter } from '../../lib/current-character';
-  import { API_BASE_URL } from '../../lib/planner/config';
+  import { API_BASE_URL } from '../../lib/config';
   import { navGuildOf, type NavGuildView } from '../../lib/shell/nav-guild';
   import NavGuildPages from './NavGuildPages.svelte';
   import SupportProgress from '../support/SupportProgress.svelte';

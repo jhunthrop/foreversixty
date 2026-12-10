@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { resetQueryCache, setQueryData, subscribe } from '../data/query';
 import { meKey, type Me } from './api';
 import { discordLinkStartUrl, unlinkDiscord } from './discord-link-api';

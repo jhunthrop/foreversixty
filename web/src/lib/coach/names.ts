@@ -2,7 +2,7 @@
 // The build's name tables the coach panel reads: spell and item names per class (the sim's name
 // files) and the spell icon stems. All three are static, cacheable build files; a missing file
 // leaves the panel with plain text and no icons rather than failing it.
-import { dataUrl, fetchJson } from '../planner/load';
+import { dataUrl, fetchJson } from '../game/load';
 import { buildDictionary, type NameDictionary } from './name-tokens';
 import type { CoachAnchor } from './types';
 import { iconUrl } from '../ui/assets';

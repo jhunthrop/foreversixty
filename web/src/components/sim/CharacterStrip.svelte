@@ -1,7 +1,7 @@
 <!-- web/src/components/sim/CharacterStrip.svelte -->
 <!-- Who is being simulated. Read-only by design: gear is changed in the planner, which the
      "Open in planner" link goes to, and a second editor here would be a second set of rules
-     to keep in step with lib/planner/rules.ts.
+     to keep in step with lib/game/rules.ts.
      An open section headed "Character" with "Change source": the identity line (crest, name,
      descriptor, item level, source), then the worn set as the shared paperdoll's list form in
      `worn` mode (web layout spec 2026-11-05 §4.2; inputs only, no gains), then the race
@@ -22,9 +22,9 @@
   import { gearCopy } from '../../lib/gear/copy';
   import { averageItemLevel } from '../../lib/gear/paperdoll';
   import { slotsFromWorn } from '../../lib/gear/paperdoll-slots';
-  import { loadItemNames, loadTalents } from '../../lib/planner/load';
-  import { indexTalents, type TalentIndex } from '../../lib/planner/rules';
-  import { SLOTS, type Item, type RaceRow, type Slot, type TalentFile } from '../../lib/planner/types';
+  import { loadItemNames, loadTalents } from '../../lib/game/load';
+  import { indexTalents, type TalentIndex } from '../../lib/game/rules';
+  import { SLOTS, type Item, type RaceRow, type Slot, type TalentFile } from '../../lib/game/types';
   import type { ItemsStatus } from '../../lib/sim/store.svelte';
   import type { SimCharacter } from '../../lib/sim/character';
   import { needsRace, plannerHrefFor } from '../../lib/sim/character';

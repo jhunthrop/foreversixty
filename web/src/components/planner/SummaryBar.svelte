@@ -5,7 +5,7 @@
 <script lang="ts">
   import type { LiveDps } from '../../lib/planner/live-dps.svelte';
   import type { PlannerStore } from '../../lib/planner/store.svelte';
-  import { MAX_POINTS } from '../../lib/planner/types';
+  import { MAX_POINTS } from '../../lib/game/types';
   import PlannerDps from './PlannerDps.svelte';
   import { scoreUnitForBuild } from '../../lib/planner/score-unit';
   import type { LiveGate } from '../../lib/planner/live-gate';

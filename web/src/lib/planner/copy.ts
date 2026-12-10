@@ -2,7 +2,6 @@
 // Planner-specific copy. The planner's other components read addonCopy/simCopy for their
 // strings; this is the first module that is genuinely the planner's own -- the confirm step
 // Share opens into before it writes a build to a public link (one-product spec section 1).
-import { itemNotInDataLine } from '../items/unknown-item-copy';
 import { ctaCopy } from '../addon/cta-copy';
 
 import { grouped } from '../format/number';
@@ -19,7 +18,6 @@ export const plannerCopy = {
   /** A slot an import names with an item this build's data does not carry; see
    *  simCopy.unknownItem, the same line on the simulator's strip. */
   itemNotSimmed: (name: string): string => `${name} · not simmed`,
-  unknownItem: itemNotInDataLine,
   shareTitle: 'Share this build',
   pointOrderTitle: 'Point order',
   /** The point-order card's meta: "0 spent". */

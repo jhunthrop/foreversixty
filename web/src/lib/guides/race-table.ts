@@ -6,7 +6,7 @@
 // FOREVER_DATA; the one editorial input is which racial matters to which kind of spec, kept
 // here as a small table that a test holds to the race data, so a renamed racial fails a test
 // instead of the page.
-import type { RaceRow } from '../planner/types';
+import type { RaceRow } from '../game/types';
 import { buildIconExists } from '../data/build-files';
 import { buildRace, buildRacesForClass } from './build-races';
 import { readBuildJson } from './build-files';

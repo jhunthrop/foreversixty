@@ -1,7 +1,7 @@
 // tools/gen-codec-vectors.mjs
 // The shared codec fixture vectors, written to both lanes at once.
 //
-// The FS1 vectors are produced by the site's own decoder -- web/src/lib/planner/fs1.ts,
+// The FS1 vectors are produced by the site's own decoder -- web/src/lib/fs1/fs1.ts,
 // which has shipped and is tested -- so the addon's Lua codec is held to the
 // implementation the planner already trusts rather than to a second reading of the
 // grammar. The FSB1 vectors are hand-written here because no implementation of that
@@ -9,7 +9,7 @@
 //
 // Run: node tools/gen-codec-vectors.mjs
 import { writeFileSync } from 'node:fs';
-import { decodeFS1 } from '../web/src/lib/planner/fs1.ts';
+import { decodeFS1 } from '../web/src/lib/fs1/fs1.ts';
 
 const FS1_CODES = [
   ['version 1, one tree, two slots', 'FS1:1.60.1.69893:paladin:human:503200000/0/0:head=12640,chest=11726'],

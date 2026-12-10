@@ -15,8 +15,8 @@
   import EmptyState from '../ui/EmptyState.svelte';
   import activeBuild from '../../data/active-build.json';
   import { gearCopy } from '../../lib/gear/copy';
-  import { loadItems, loadSets } from '../../lib/planner/load';
-  import type { Item, ItemSet } from '../../lib/planner/types';
+  import { loadItems, loadSets } from '../../lib/game/load';
+  import type { Item, ItemSet } from '../../lib/game/types';
   import { loadEnchants } from '../../lib/sim/enchants';
   import { classSpecPath, enchantNames, gearSlots, setLines, statsBlock } from '../../lib/sim/gear-card';
   import { gearCardCopy as copy } from '../../lib/sim/input-cards-copy';

@@ -8,7 +8,7 @@
 // A percentile that does not arrive leaves its row without one. It is a nice-to-have
 // beside a number that is already correct, and a failed ranking service must never be the
 // reason a table does not render.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import type { StatFigure } from '../ui/stat-table';
 import { parseLabel, parseText, percentileToken } from './format';
 

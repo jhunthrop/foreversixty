@@ -8,7 +8,7 @@
      loot.json here. -->
 <script lang="ts">
   import { humaniseKey } from '../../../lib/sim/humanise';
-  import type { Item } from '../../../lib/planner/types';
+  import type { Item } from '../../../lib/game/types';
   import type { BulkResult, Combo } from '../../../lib/sim/bulk-types';
   import {
     comboKey,

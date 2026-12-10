@@ -1,4 +1,4 @@
-// web/src/lib/planner/derive.ts
+// web/src/lib/game/derive.ts
 // The values the planner shows but never stores: the tree split, the level a point was
 // spent at, gear stat totals, and which set bonuses are active. The API's card renderer
 // computes the same numbers from the same record, so the shapes here stay simple.

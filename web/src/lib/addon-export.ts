@@ -4,7 +4,7 @@
 // makes the same read-only call the sim's own signed-in landing state makes
 // (fetchSimInput, lib/sim/api.ts) and applies the same check fromStoredCharacter does
 // (lib/sim/sources.ts) -- never a guess, never a second copy of that logic.
-import { FS1_PREFIX, decodeFS1 } from './planner/fs1';
+import { FS1_PREFIX, decodeFS1 } from './fs1/fs1';
 import type { CharacterPath } from './characters';
 import { fetchSimInput } from './sim/api';
 

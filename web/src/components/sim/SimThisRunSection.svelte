@@ -11,9 +11,9 @@
   import activeBuild from '../../data/active-build.json';
   import { addonCopy } from '../../lib/addon/copy';
   import { copyForGameLabel, createCopyForGame, type CopyForGameState } from '../../lib/addon/copy-for-game';
-  import { loadItems, loadTalents, loadWeights } from '../../lib/planner/load';
-  import { indexTalents, type TalentIndex } from '../../lib/planner/rules';
-  import type { Item } from '../../lib/planner/types';
+  import { loadItems, loadTalents, loadWeights } from '../../lib/game/load';
+  import { indexTalents, type TalentIndex } from '../../lib/game/rules';
+  import type { Item } from '../../lib/game/types';
   import { damageSchools, type SpecWeights } from '../../lib/sim/buff-effect';
   import { loadBuffNames } from '../../lib/sim/buff-names';
   import { gameCodeForSimResult } from '../../lib/sim/game-code';

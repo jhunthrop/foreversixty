@@ -1,7 +1,7 @@
-// web/src/lib/planner/connectors.test.ts
+// web/src/lib/talents/connectors.test.ts
 import { describe, expect, it } from 'vitest';
 import { cellCentre, connectorPath, connectorsFor, gridViewBox, PITCH_PX } from './connectors';
-import type { Talent, TalentTree } from './types';
+import type { Talent, TalentTree } from '../game/types';
 
 function talent(overrides: Partial<Talent> & Pick<Talent, 'id' | 'tier' | 'column'>): Talent {
   return {

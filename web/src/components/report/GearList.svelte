@@ -14,8 +14,8 @@
   import WornList from '../character/WornList.svelte';
   import { gearCopy } from '../../lib/gear/copy';
   import { slotsFromWorn } from '../../lib/gear/paperdoll-slots';
-  import { loadItems } from '../../lib/planner/load';
-  import type { Item } from '../../lib/planner/types';
+  import { loadItems } from '../../lib/game/load';
+  import type { Item } from '../../lib/game/types';
   import { classSlugOf, wornAtPull } from '../../lib/report/planner-link';
   import type { GearItem } from '../../lib/report/types';
 

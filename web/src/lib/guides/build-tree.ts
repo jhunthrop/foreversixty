@@ -11,9 +11,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bandTreeRanksFrom } from '../planner/band-compare';
-import { decodeFS1 } from '../planner/fs1';
-import type { Talent, TalentFile } from '../planner/types';
+import { bandTreeRanksFrom } from '../talents/tree-ranks';
+import { decodeFS1 } from '../fs1/fs1';
+import type { Talent, TalentFile } from '../game/types';
 
 function repoRoot(): string {
   return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');

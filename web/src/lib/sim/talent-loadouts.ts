@@ -5,11 +5,11 @@
 import { bandForLevel } from '../bis/hover';
 import { selectBand } from '../bis/presets';
 import type { BisFile } from '../bis/types';
-import { decodeFS1 } from '../planner/fs1';
+import { decodeFS1 } from '../fs1/fs1';
 import { factionOfRace } from '../race-faction';
 import { talentSplit } from './result-band';
 import { ranksFromTalentsString } from './character';
-import type { TalentIndex } from '../planner/rules';
+import type { TalentIndex } from '../game/rules';
 import { bulkCopy } from './copy';
 import { poolQualityCopy } from './pool-quality-copy';
 import type { TalentLoadout } from './types';

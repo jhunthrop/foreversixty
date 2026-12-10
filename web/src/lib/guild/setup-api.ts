@@ -2,7 +2,7 @@
 // The guild setup checklist's routes (design/specs/2026-11-09-guild-onboarding.md §4): the
 // checklist read, a step's mark and its undo, and the bot's recruiting channel. Same transport
 // and error class as api.ts; every write drops the guild's cached reads.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { call, invalidateGuild, normalizeGuildDiscord, type GuildSettingsDiscord } from './api';
 
 export type SetupStepKey =

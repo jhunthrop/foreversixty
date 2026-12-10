@@ -2,7 +2,7 @@
 // The flat system's shared types and pure rules (web layout spec 2026-11-05 section 3A): the
 // props the ui/ primitives take and the colour rules they apply, so a page passes a class, a
 // faction or an item quality and never a colour (3A.2 "applied by the primitive from a prop").
-// Item quality colours stay in lib/planner/items.ts (rarityClassFor, rarityBorderColorFor).
+// Item quality colours stay in lib/game/items.ts (rarityClassFor, rarityBorderColorFor).
 import type { Faction } from '../faction-mark';
 
 /** A playable class's slug, as the --color-class-* tokens name it. */

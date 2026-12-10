@@ -4,7 +4,7 @@
 // export/loot.csv|json). A drop is keyed by night ("raid:<id>", "report:<id>", "live") and item.
 // Same transport, cache and error class as api.ts; every write drops the guild's cached reads.
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { GUILD_TTL_MS, call, invalidateGuild, type GuildRosterAttendance } from './api';
 
 export type MsOs = 'ms' | 'os';

@@ -4,7 +4,7 @@
 // `GuildApiError` carrying the API's `code` (`raid_locked`, `raid_cancelled`, `raid_cap`,
 // `forbidden`) and every write drops the guild's cached reads through `invalidateGuild`.
 import { invalidate, query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import {
   GUILD_TTL_MS,
   call,

@@ -5,7 +5,7 @@
 // every written guide. Pure: the endpoint (`pages/data/[build]/search.json.ts`) reads the
 // build's files and hands them here.
 import { gzipSync } from 'node:zlib';
-import type { Item, TalentFile } from '../planner/types';
+import type { Item, TalentFile } from '../game/types';
 import type { SpecCatalogEntry } from '../bis/types';
 
 /** How many `item-uses/{shard}.json` files the build splits its item uses into; an item's

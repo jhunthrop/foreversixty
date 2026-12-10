@@ -8,7 +8,7 @@ import { ctaCopy } from '../addon/cta-copy';
 import { bisHref } from '../character-profile';
 import { guildHref, guildRaidHref } from '../characters';
 import type { SlotUpgrade } from './upgrades';
-import { SLOT_LABELS } from '../planner/types';
+import { SLOT_LABELS } from '../game/types';
 import {
   sharedHomeCheckAgain,
   sharedHomeCheckAgainSub,

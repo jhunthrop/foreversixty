@@ -13,10 +13,10 @@ import {
   unsavedPlannerHref,
   type PlannerLoadDecision,
 } from './current-character-planner';
-import { decodeFS1, orderFromRanks } from './fs1';
-import { indexTalents } from './rules';
+import { decodeFS1, orderFromRanks } from '../fs1/fs1';
+import { indexTalents } from '../game/rules';
 import { createPlannerStore, type PlannerStore } from './store.svelte';
-import type { ClassRow, Combo, RaceRow, TalentFile } from './types';
+import type { ClassRow, Combo, RaceRow, TalentFile } from '../game/types';
 
 const BUILD = '1.15.9.69722';
 

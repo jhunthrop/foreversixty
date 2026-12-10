@@ -31,12 +31,12 @@
   import type { Snippet } from 'svelte';
   import { medallionSrc, type FrameFigure } from '../../lib/ui/paperdoll-frame';
   import type { DollCell } from '../../lib/ui/paperdoll';
-  import { rarityBorderColorFor, rarityClassFor } from '../../lib/planner/items';
+  import { rarityBorderColorFor, rarityClassFor } from '../../lib/game/items';
   import { FACT_SEPARATOR, type ItemRef } from '../../lib/ui/primitives';
   import { REGION } from '../../lib/ui/regions';
   import { SLOT_DISPLAY_LABELS } from '../../lib/bis/slot-display-labels';
   import { gearCopy } from '../../lib/gear/copy';
-  import type { Slot } from '../../lib/planner/types';
+  import type { Slot } from '../../lib/game/types';
   import Plate from './Plate.svelte';
   import Crest from './Crest.svelte';
   import Figure from './Figure.svelte';

@@ -48,7 +48,7 @@
   import { createQueryState } from '../../lib/data/query.svelte';
   import { hasSessionHint } from '../../lib/page-load';
   import { leaveGuild, updateConsent, type GuildConsent } from '../../lib/guild/api';
-  import { API_BASE_URL } from '../../lib/planner/config';
+  import { API_BASE_URL } from '../../lib/config';
   import { createPairingPoll, type PairingPoll } from '../../lib/reports/pairing-poll';
   import LoadError from '../ui/LoadError.svelte';
   import Notice from '../ui/Notice.svelte';

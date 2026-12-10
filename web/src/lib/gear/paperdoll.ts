@@ -6,7 +6,7 @@
 // (paperdoll-slots.ts); doll-cells.ts turns those into the shared doll's cells.
 import { wearsListedBest } from '../bis/best-in-slot';
 import { itemIdLabel } from '../items/unknown-item-copy';
-import type { Slot } from '../planner/types';
+import type { Slot } from '../game/types';
 import { slotLabelForClass } from '../bis/slot-display-labels';
 import type { SlotScoreUnit } from '../bis/tank-view';
 import { gearCopy } from './copy';

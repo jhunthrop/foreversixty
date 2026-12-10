@@ -9,9 +9,9 @@
 import type { OrderSlot } from '../ui/point-order';
 import { talentTipModel } from '../tooltips/game-tip';
 import { plannerCopy } from './copy';
-import { levelForIndex, pointsAvailableAt } from './derive';
-import { canAddPoint, type TalentIndex } from './rules';
-import { FIRST_POINT_LEVEL, MAX_POINTS } from './types';
+import { levelForIndex, pointsAvailableAt } from '../game/derive';
+import { canAddPoint, type TalentIndex } from '../game/rules';
+import { FIRST_POINT_LEVEL, MAX_POINTS } from '../game/types';
 
 export type PointOrderSlot = OrderSlot;
 

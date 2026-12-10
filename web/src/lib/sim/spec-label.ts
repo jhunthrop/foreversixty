@@ -6,9 +6,9 @@
 // second one anywhere. Its `name` is the bare spec -- "Fury", "Frost", "Beast Mastery" --
 // because that is what a talent tree is called in the client. A sentence needs the class
 // too, and the class's display name is already on classRows (data/builds/<build>/
-// classes.json, which lib/planner/reference.ts imports for the planner), so this joins the
+// classes.json, which lib/game/reference.ts imports for the planner), so this joins the
 // two rather than carrying yet another hardcoded table of class names.
-import { classRows } from '../planner/reference';
+import { classRows } from '../game/reference';
 import { SPECS, type Spec } from './specs';
 import { isSimulatedSpec, specLabel, specRow } from './spec-row';
 

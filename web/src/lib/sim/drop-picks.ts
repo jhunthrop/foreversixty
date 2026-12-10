@@ -11,7 +11,7 @@ import type { LootFile, LootSource } from './loot';
 import type { PhaseRow } from './phase';
 import { isKnownItem } from './sim-items';
 import type { Combo } from './types';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 
 /** The kinds a freshly loaded build's sources open with: every kind but the off-by-default ones. */
 export function initialShownKinds(loot: LootFile): string[] {

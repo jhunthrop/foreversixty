@@ -6,8 +6,8 @@
 // SubstitutionChips.test.ts uses for a component whose whole surface is a few props.
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
-import { decodeFS1 } from '../../../lib/planner/fs1';
-import type { Item } from '../../../lib/planner/types';
+import { decodeFS1 } from '../../../lib/fs1/fs1';
+import type { Item } from '../../../lib/game/types';
 import type { BulkResult, Combo } from '../../../lib/sim/bulk-types';
 import { bulkCopy } from '../../../lib/sim/copy';
 import { handoffCopy } from '../../../lib/sim/handoff-copy';

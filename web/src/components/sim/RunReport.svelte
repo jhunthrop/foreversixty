@@ -14,8 +14,8 @@
   import { iconUrl } from '../../lib/ui/assets';
   import { onMount, type Snippet } from 'svelte';
   import activeBuild from '../../data/active-build.json';
-  import { loadItems } from '../../lib/planner/load';
-  import type { Item } from '../../lib/planner/types';
+  import { loadItems } from '../../lib/game/load';
+  import type { Item } from '../../lib/game/types';
   import { abilityTable, type AbilityRow } from '../../lib/report/ability-table';
   import { createLazyComponent } from '../../lib/report/lazy-component.svelte';
   import {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MeCharacter } from '../account/api';
-import { decodeFS1 } from './fs1';
+import { decodeFS1 } from '../fs1/fs1';
 import { exportCodeFromAccount, raceSlugOf } from './account-character';
 
 const BOW: MeCharacter = {

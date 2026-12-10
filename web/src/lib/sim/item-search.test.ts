@@ -13,7 +13,7 @@ import {
   type SearchContext,
 } from './item-search';
 import { sourcesByItem, type LootFile } from './loot';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 
 const items = itemsJson.items as unknown as Item[];
 const ctx: SearchContext = {

@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { levelColorClass } from '../lib/levels';
-import { rarityClassFor } from '../lib/planner/items';
+import { rarityClassFor } from '../lib/game/items';
 
 const TOKENS_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'tokens.css');
 

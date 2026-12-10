@@ -10,9 +10,9 @@
 // contract 3), and the addon's build dialog accepts exactly what `decodeFSB1` accepts.
 import { CONTRACT_STAT_NAMES } from './score';
 import { encodeFSB1, type FSB1GearSlot, type FSB1Point } from './fsb1';
-import { orderFromRanks } from '../planner/fs1';
-import type { TalentIndex } from '../planner/rules';
-import { SLOTS, type Gear, type Item, type Slot } from '../planner/types';
+import { orderFromRanks } from '../fs1/fs1';
+import type { TalentIndex } from '../game/rules';
+import { SLOTS, type Gear, type Item, type Slot } from '../game/types';
 import { ranksFromTalentsString } from '../sim/character';
 import type { GearSlot } from '../sim/types';
 

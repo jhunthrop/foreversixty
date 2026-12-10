@@ -171,7 +171,7 @@
     type Placement,
   } from '../../lib/report/percentile';
   import activeBuild from '../../data/active-build.json';
-  import { loadTalents } from '../../lib/planner/load';
+  import { loadTalents } from '../../lib/game/load';
   import { encounterSlug as slugFor } from '../../lib/rankings/api';
   import { phaseAt } from '../../lib/rankings/phases';
   import { inSource, scopeSource } from '../../lib/report/source';

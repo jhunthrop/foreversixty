@@ -11,18 +11,13 @@
 //    marker `ui/TalentButton` needs (spec §4.E.4).
 //  - `loadFromBand` reconstructs a legal point order for a band's own ranks with
 //    `orderFromRanks` (fs1.ts), the exact same reconstruction an addon import already runs.
-import type { TalentIndex } from './rules';
+import type { TalentIndex } from '../game/rules';
 import { specKeyFor } from '../addon/score';
 import { specDisplayName, specRow } from '../sim/spec-label';
 import { bandBuildTitle } from './band-title';
-import { orderFromRanks } from './fs1';
+import { orderFromRanks } from '../fs1/fs1';
 import { unmatchedBandPoints } from '../home/talent-delta';
-
-/** One base-36 digit per talent, tab order -- the convention every tree-rank string on the
- *  site already shares (FS1, `MeCharacter.build.talents.trees`, a BiS band's `talents`). */
-export function bandTreeRanksFrom(bandTalents: string): number[][] {
-  return bandTalents.split('-').map((tree) => [...tree].map((digit) => Number.parseInt(digit, 36) || 0));
-}
+import { bandTreeRanksFrom } from '../talents/tree-ranks';
 
 export interface BandDiff {
   /** The build's stray points that differ, counted only up to the band's own total:

@@ -1,4 +1,4 @@
-// web/src/lib/planner/connectors.ts
+// web/src/lib/talents/connectors.ts
 // Where the game draws a line from a prerequisite to the talent that needs it, as
 // a path in the tree grid's own pixel space. Pure and unit-tested: ui/TalentTree puts
 // these in an SVG overlay sized to the grid, so nothing here measures the DOM.
@@ -10,7 +10,7 @@
 //
 // Every line starts and ends at a cell's edge rather than its centre, so no line
 // crosses an icon.
-import type { TalentTree } from './types';
+import type { TalentTree } from '../game/types';
 
 /** The viewBox unit: a 44 px cell (ui/TalentTree stretches it to every size token). */
 const CELL_PX = 44;

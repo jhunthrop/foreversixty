@@ -1,4 +1,4 @@
-// web/src/lib/planner/fs1-prep.ts
+// web/src/lib/fs1/fs1-prep.ts
 // The FS1 export's raid-prep sections (owner decision D14), written by the addon's
 // RaidPrep.lua through Codec.encodeFS1 and read by the API's api/internal/fs1/prep.go:
 //

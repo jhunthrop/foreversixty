@@ -3,8 +3,8 @@ import { displayDescription } from '../tooltips/game-tip';
 import { describe, expect, it } from 'vitest';
 import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
 import { aheadOf, pointOrderRows } from './point-order';
-import { indexTalents } from './rules';
-import type { TalentFile } from './types';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 
 const index = indexTalents(fixtureTalents as TalentFile);
 const icon = (name: string) => `/i/${name}`;

@@ -1,8 +1,8 @@
 // web/src/lib/planner/ladder-load.ts
 // The spec ladder orders (/data/leveling-plans.json) and the prefix check that spends a band in
 // one, loaded on demand: only a band load needs them, so they stay out of planner-island.js.
-import { bandTreeRanksFrom } from './band-compare';
-import { validateOrder, type TalentIndex } from './rules';
+import { bandTreeRanksFrom } from '../talents/tree-ranks';
+import { validateOrder, type TalentIndex } from '../game/rules';
 import { loadLevelingPlans } from '../leveling/plans-file';
 
 /** The ladder order for `spec`'s band `bandTalents`, or undefined to reconstruct one. */

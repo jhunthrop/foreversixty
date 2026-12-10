@@ -1,4 +1,4 @@
-// web/src/lib/planner/fs1.blizzard.test.ts
+// web/src/lib/fs1/fs1.blizzard.test.ts
 // Spec 2026-09-22 §3.5: the API lane's bnetbuild encoder writes
 // api/internal/bnetbuild/testdata/era-kiloz.fs1, a checked-in FS1 string encoded from the
 // Era Kiloz fixture profile (api/internal/bnetapi/testdata/era-kiloz/). This decodes it

@@ -5,8 +5,8 @@
 // lifecycle_function_unavailable) -- the same reason planner-link.ts exists as a plain
 // module. ReportView.svelte's effect is a thin wrapper: gather the classes the fight's
 // roster names, call this, merge the answer into its treeSizes cache.
-import { DataLoadError } from '../planner/load';
-import type { TalentFile } from '../planner/types';
+import { DataLoadError } from '../game/load';
+import type { TalentFile } from '../game/types';
 
 import { classSlugFromName } from './format';
 

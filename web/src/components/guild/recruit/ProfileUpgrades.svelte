@@ -10,7 +10,7 @@
   import activeBuild from '../../../data/active-build.json';
   import type { UpgradeRowModel } from '../../../lib/guild/profile-view';
   import { fetchItemRow, fetchItemTooltipModel } from '../../../lib/items/lookup';
-  import type { Item } from '../../../lib/planner/types';
+  import type { Item } from '../../../lib/game/types';
   import type { ItemTooltipModel } from '../../../lib/items/tooltip';
   import { profileCopy as copy } from '../../../lib/guild/recruit-copy';
   import BisTooltipHost from '../../BisTooltipHost.svelte';

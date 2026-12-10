@@ -4,7 +4,7 @@
 // Shield). The Buffs and Debuffs tabs resolve such names through the build's shared spell names
 // (`simnames/_shared.json`, the table the simulator already reads), as the cast and damage rows
 // read named spells.
-import { dataUrl, loadOptional } from '../planner/load';
+import { dataUrl, loadOptional } from '../game/load';
 import type { AuraTrack } from './types';
 
 const UNNAMED = /^Spell #\d+$/;

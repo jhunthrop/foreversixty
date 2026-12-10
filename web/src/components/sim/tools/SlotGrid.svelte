@@ -4,7 +4,7 @@
      saying otherwise would be a promise the engine does not keep. -->
 <script lang="ts">
   import EmptyState from '../../ui/EmptyState.svelte';
-  import { SLOTS, type Slot } from '../../../lib/planner/types';
+  import { SLOTS, type Slot } from '../../../lib/game/types';
   import { slotLabelForClass } from '../../../lib/bis/slot-display-labels';
   import type { CandidateRow } from '../../../lib/sim/candidates';
   import { bulkCopy } from '../../../lib/sim/copy';

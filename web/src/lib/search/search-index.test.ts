@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ITEM_USES_SHARDS, buildSearchIndex, encodeSearchIndex } from './search-index';
-import type { TalentFile } from '../planner/types';
+import type { TalentFile } from '../game/types';
 import type { SpecCatalogEntry } from '../bis/types';
 
 const cape = {

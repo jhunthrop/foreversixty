@@ -5,7 +5,7 @@
 // and the page draws no box for it (spec 15, R1). Every file is optional: a build without one
 // gives plain names, never a broken row.
 import activeBuild from '../../data/active-build.json';
-import { dataUrl, loadItems, loadOptional, loadTalents } from '../planner/load';
+import { dataUrl, loadItems, loadOptional, loadTalents } from '../game/load';
 import { parseActionKey, resolveActionName, type ActionNames } from './action-names';
 import { spellTipKey } from '../tooltips/game-tip';
 import type { SimResult } from './types';

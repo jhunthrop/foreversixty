@@ -35,11 +35,11 @@ import {
   type ComboRow,
 } from './combos';
 import { bulkCopy } from './copy';
-import { decodeFS1 } from '../planner/fs1';
+import { decodeFS1 } from '../fs1/fs1';
 import type { BulkResult, Combo } from './bulk-types';
 import type { Estimate, GearSlot } from './types';
-import { indexTalents } from '../planner/rules';
-import type { Item, ItemSet, TalentFile } from '../planner/types';
+import { indexTalents } from '../game/rules';
+import type { Item, ItemSet, TalentFile } from '../game/types';
 
 const result = bulkResultJson as unknown as BulkResult;
 const items = new Map((itemsJson.items as unknown as Item[]).map((item) => [item.id, item]));

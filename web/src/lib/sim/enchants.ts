@@ -34,8 +34,8 @@
 // These are the browser UI's copy only. The planner inside the wasm does not read them:
 // contract A9 embeds the same rows in `sim/internal/simdb`, so `Expand` needs no file at
 // runtime and the two can never disagree about what fits where.
-import { dataUrl, loadOptional } from '../planner/load';
-import type { Item, StatKey } from '../planner/types';
+import { dataUrl, loadOptional } from '../game/load';
+import type { Item, StatKey } from '../game/types';
 import { enchantFits, enchantRuleOf, enchantTargetOf, type EnchantRule } from '../gear/enchant-fit';
 
 /**

@@ -6,7 +6,7 @@
 import { readItemTooltipModel } from '../items/lookup-node';
 import type { ItemTooltipModel } from '../items/tooltip';
 import { readBuildJson } from '../guides/build-files';
-import type { TalentIndex } from '../planner/rules';
+import type { TalentIndex } from '../game/rules';
 import { bandLevels, instanceLevels, itemDetails, loadLootFile } from './load';
 import {
   bandModelFor,

@@ -11,7 +11,7 @@
 <script lang="ts">
   import { iconUrl } from '../../lib/ui/assets';
   import SpellIcon from '../ui/SpellIcon.svelte';
-  import { ranksByTalent } from '../../lib/planner/derive';
+  import { ranksByTalent } from '../../lib/game/derive';
   import {
     deltaText,
     guideBuildRows,

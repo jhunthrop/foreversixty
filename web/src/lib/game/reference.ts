@@ -1,4 +1,4 @@
-// web/src/lib/planner/reference.ts
+// web/src/lib/game/reference.ts
 // Typed access to the three files scripts/sync-data.mjs copies into src/data/generated/.
 // The planner island fetches the same data from /data/<build>/ at runtime; the classes page
 // imports it at build time, because it is a static page and the data never changes between

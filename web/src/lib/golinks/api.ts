@@ -2,7 +2,7 @@
 // The owner's /admin/links calls: every link with its funnel, and a new link. Both go through
 // the account module's requestEnvelope (session cookie, CSRF header, the envelope's errors).
 import { AccountError, requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 export interface GoLinkInput {
   slug: string;

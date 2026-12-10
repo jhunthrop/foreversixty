@@ -1,4 +1,4 @@
-// web/src/lib/planner/fs1-drops.test.ts
+// web/src/lib/fs1/fs1-drops.test.ts
 import { describe, expect, it } from 'vitest';
 import { decodeFS1 } from './fs1';
 

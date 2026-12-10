@@ -13,7 +13,7 @@
     type EnchantRow,
   } from '../../../lib/sim/enchants';
   import { bulkCopy } from '../../../lib/sim/copy';
-  import type { Item } from '../../../lib/planner/types';
+  import type { Item } from '../../../lib/game/types';
 
   let {
     rows,

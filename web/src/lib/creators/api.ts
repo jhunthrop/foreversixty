@@ -2,7 +2,7 @@
 // The creator program's calls (api/openapi.yaml, /v1/admin/creators and /v1/creators). All go
 // through the account module's requestEnvelope (session cookie, CSRF header, the envelope's errors).
 import { AccountError, requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import type {
   ApplicationInput,
   ApplicationStatus,

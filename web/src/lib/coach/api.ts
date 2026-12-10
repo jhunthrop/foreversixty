@@ -4,7 +4,7 @@
 // `CoachApiError` carrying the HTTP status and the API's own `error.code`. Answers are
 // normalised, so an older API shape never throws here.
 import { AccountError, requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { normalizeFightCoach, normalizeHistory, normalizeNightLine, normalizeRecent } from './normalize';
 import type { CoachFull, CoachHistoryPage, CoachRecent, CoachTeaser, NightLine } from './types';
 

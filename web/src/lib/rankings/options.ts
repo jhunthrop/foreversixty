@@ -2,7 +2,7 @@
 // The choices each rankings filter offers, built once so the page and its tests agree. The first
 // option of an optional filter is its "all" (empty value), named in the page's own words.
 import { REGIONS, RULESETS } from '../characters';
-import { classRows } from '../planner/reference';
+import { classRows } from '../game/reference';
 import { titleize } from '../report/og-meta';
 import { specIconSrc } from '../guild/raid-spec';
 import { SPECS } from '../sim/specs';

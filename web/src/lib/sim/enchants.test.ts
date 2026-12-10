@@ -13,7 +13,7 @@ import {
   type EnchantStatKey,
   type SuffixRow,
 } from './enchants';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 
 /**
  * Every `EnchantStatKey` member, as a compile-time-checked object: adding a member to the

@@ -1,4 +1,4 @@
-// web/src/lib/planner/reference.test.ts
+// web/src/lib/game/reference.test.ts
 import { describe, expect, it } from 'vitest';
 import { classRows, comboFor, comboRows, plannerHref, raceRows, racesForClass } from './reference';
 

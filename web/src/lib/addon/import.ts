@@ -7,9 +7,9 @@
 // the planner and the API both accept by construction, and the box says the order is
 // approximated rather than implying the addon knew it.
 import { addonCopy } from './copy';
-import { decodeFS1, orderFromRanks } from '../planner/fs1';
-import type { TalentIndex } from '../planner/rules';
-import type { Gear } from '../planner/types';
+import { decodeFS1, orderFromRanks } from '../fs1/fs1';
+import type { TalentIndex } from '../game/rules';
+import type { Gear } from '../game/types';
 
 export type ImportOutcome =
   | {

@@ -2,7 +2,7 @@
 // The owner's activity figures (GET /v1/admin/engagement, api/internal/engagement): daily and
 // weekly active accounts, new against returning, the surface split and retention by signup week.
 import { requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 export const ADMIN_ENGAGEMENT_PATH = '/v1/admin/engagement';
 

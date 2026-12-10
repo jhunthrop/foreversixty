@@ -6,9 +6,9 @@ import fixtureItems from '../../fixtures/planner/items/warrior.json';
 import fixtureRaces from '../../fixtures/planner/races.json';
 import fixtureSets from '../../fixtures/planner/sets.json';
 import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
-import { messages } from './rules';
+import { messages } from '../game/rules';
 import { createPlannerStore, READ_ONLY_REASON } from './store.svelte';
-import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, TalentFile } from './types';
+import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, TalentFile } from '../game/types';
 
 const BUILD = '1.15.9.69722';
 

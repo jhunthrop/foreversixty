@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MeCharacter } from '../account/api';
 import type { BisBand, BisSlot } from '../bis/types';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import { upgradesFor, weightsRecordFor } from './upgrades';
 
 function item(id: number, name: string, stats: Partial<Record<string, number>>): Item {

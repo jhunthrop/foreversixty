@@ -62,9 +62,9 @@ import {
 } from './drop-picks';
 import { loadLoot, sourcesByItem, type LootFile } from './loot';
 import { BUILT_IN_PHASES, fetchPhases, type PhaseRow } from './phase';
-import { loadItems, loadSets, loadTalents } from '../planner/load';
+import { loadItems, loadSets, loadTalents } from '../game/load';
 import { isKnownItem, knownItemIds, loadSimItems } from './sim-items';
-import { SLOTS, type Item, type ItemSet, type Slot, type TalentFile } from '../planner/types';
+import { SLOTS, type Item, type ItemSet, type Slot, type TalentFile } from '../game/types';
 import { defaultSettings, withSpecForPreset, type SimSettings } from './settings';
 import { loadSimBuffs, type SimBuffFile } from './sim-buffs';
 import {

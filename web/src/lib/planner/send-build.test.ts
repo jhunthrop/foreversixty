@@ -4,7 +4,7 @@ import { AccountError, type MeCharacter } from '../account/api';
 import { sendActionFor, sendBuildToAddon, type SendDeps } from './send-build';
 import { plannerCharacterCardCopy } from './copy';
 import { characterPointsSpent } from './send-state';
-import type { BuildDraft } from './types';
+import type { BuildDraft } from '../game/types';
 import { ctaCopy } from '../addon/cta-copy';
 
 const DRAFT = { class_id: 1, race_id: 1, tree_version: 'b', point_order: [1], gear: {} } as BuildDraft;

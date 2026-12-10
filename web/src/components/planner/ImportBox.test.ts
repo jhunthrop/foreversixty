@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest';
 // one, whose content is whatever npm run sync last pruned it to.
 import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
 import { addonCopy } from '../../lib/addon/copy';
-import { indexTalents } from '../../lib/planner/rules';
-import type { TalentFile } from '../../lib/planner/types';
+import { indexTalents } from '../../lib/game/rules';
+import type { TalentFile } from '../../lib/game/types';
 import ImportBox from './ImportBox.svelte';
 
 const talents = indexTalents(fixtureTalents as TalentFile);

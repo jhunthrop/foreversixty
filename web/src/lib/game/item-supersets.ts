@@ -1,4 +1,4 @@
-// web/src/lib/planner/item-supersets.ts
+// web/src/lib/game/item-supersets.ts
 // Which older builds' item files the active build's file covers id for id, per class
 // (src/data/generated/item-supersets.json, written by scripts/sync-data.mjs from the published
 // files). A character stamped with such a build (an export saved before the last client move)

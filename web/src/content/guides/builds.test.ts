@@ -32,8 +32,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { decodeFS1 } from '../../lib/planner/fs1';
-import { comboIsLegal } from '../../lib/planner/rules';
+import { decodeFS1 } from '../../lib/fs1/fs1';
+import { comboIsLegal } from '../../lib/game/rules';
 import {
   MAX_POINTS,
   POINTS_PER_TIER,
@@ -41,7 +41,7 @@ import {
   type Combo,
   type RaceRow,
   type TalentFile,
-} from '../../lib/planner/types';
+} from '../../lib/game/types';
 
 const guidesRoot = dirname(fileURLToPath(import.meta.url));
 // guidesRoot: <repo>/web/src/content/guides -- four levels up is <repo>, which holds both

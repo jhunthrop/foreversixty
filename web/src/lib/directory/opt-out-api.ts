@@ -1,7 +1,7 @@
 // web/src/lib/directory/opt-out-api.ts
 // The "Remove my character" page's three calls (api/internal/directory/optout_handler.go).
 import { requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 export type OptOutRegion = 'us' | 'eu';
 export type OptOutState = 'removed' | 'waiting' | 'none';

@@ -4,7 +4,7 @@
 // The pure half (`sendActionFor`) turns where the send stands into the card's one action.
 import { AccountError, queueBuildToAddon, refreshDevices } from '../account/api';
 import { saveBuild } from './share';
-import type { BuildDraft } from './types';
+import type { BuildDraft } from '../game/types';
 
 export type SendOutcome =
   | { kind: 'sent'; buildId: string }

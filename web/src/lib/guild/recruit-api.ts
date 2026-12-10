@@ -3,7 +3,7 @@
 // 2026-11-05 §7.2, api/openapi.yaml /recruit, /applications, /members/{account}/profile|notes).
 // Same transport, cache and error class as api.ts; every write drops the guild's cached reads.
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import {
   GUILD_TTL_MS,
   call,

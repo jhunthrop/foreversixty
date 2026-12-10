@@ -5,8 +5,8 @@
 // (`ItemSearch.svelte`), so it does one linear pass per call rather than building or
 // maintaining a persistent index: the class item lists are a few hundred rows at most, and
 // there is nothing here worth caching across calls.
-import { slotsForItem } from '../planner/rules';
-import { SLOTS, type Item, type Slot } from '../planner/types';
+import { slotsForItem } from '../game/rules';
+import { SLOTS, type Item, type Slot } from '../game/types';
 import { slotLabelForClass } from '../bis/slot-display-labels';
 
 export interface ItemQuery {

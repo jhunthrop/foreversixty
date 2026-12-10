@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { decodeFS1, orderFromRanks } from '../planner/fs1';
+import { decodeFS1, orderFromRanks } from '../fs1/fs1';
 import { createPlannerStore } from '../planner/store.svelte';
-import { indexTalents, validateOrder } from '../planner/rules';
-import type { ClassRow, Combo, RaceRow, TalentFile } from '../planner/types';
+import { indexTalents, validateOrder } from '../game/rules';
+import type { ClassRow, Combo, RaceRow, TalentFile } from '../game/types';
 import { simCopy } from './copy';
 import { presetConsumables, RAID_BUFFS } from './settings';
 import raidConsumes from '../../data/generated/raid-consumes.json';

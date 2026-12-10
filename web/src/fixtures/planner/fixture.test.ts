@@ -9,7 +9,7 @@ import items from './items/warrior.json';
 import races from './races.json';
 import sets from './sets.json';
 import talents from './talents/warrior.json';
-import { MAX_POINTS, SLOTS } from '../../lib/planner/types';
+import { MAX_POINTS, SLOTS } from '../../lib/game/types';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const iconFiles = new Set(readdirSync(path.join(HERE, 'icons')));

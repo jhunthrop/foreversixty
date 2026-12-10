@@ -5,7 +5,7 @@
 // paint's critical path.
 import activeBuild from '../../data/active-build.json';
 import { loadTalentFile } from '../guides/build-tree';
-import { indexTalents } from '../planner/rules';
+import { indexTalents } from '../game/rules';
 import { loadBisFile } from './load';
 import { buildBisPageData, type BisServerPage } from './page-data';
 import type { ItemTooltipModel } from '../items/tooltip';

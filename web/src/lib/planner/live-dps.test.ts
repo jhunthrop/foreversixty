@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { beforeAll, afterEach, describe, expect, it, vi } from 'vitest';
 import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
-import { indexTalents, type TalentIndex } from './rules';
-import type { TalentFile } from './types';
+import { indexTalents, type TalentIndex } from '../game/rules';
+import type { TalentFile } from '../game/types';
 import { createFakeEngine } from '../../fixtures/sim/engine-fake';
 import { createBrokenWorker, createFakeWorker } from '../../test-support/fake-worker';
 import { createPool, type PoolWorker } from '../sim/worker';

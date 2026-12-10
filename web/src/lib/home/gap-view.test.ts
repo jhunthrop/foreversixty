@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BisSlot } from '../bis/types';
-import type { Item, Slot } from '../planner/types';
-import { SLOTS } from '../planner/types';
+import type { Item, Slot } from '../game/types';
+import { SLOTS } from '../game/types';
 import { gapView } from './gap-view';
 import type { SlotUpgrade, UpgradesResult } from './upgrades';
 import type { CachedUpgrades } from './upgrades-loader';

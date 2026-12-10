@@ -4,7 +4,7 @@ import { pickedWithNothingTried, rowsFromPicks, sourceGroupVisibility, triedCoun
 import type { LootFile, LootSource } from './loot';
 import type { PhaseRow } from './phase';
 import type { Combo, Substitution } from './types';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 
 /** A minimal Combo, for `pickedWithNothingTried` -- only `substitutions` matters to it. */
 function combo(substitutions: Substitution[]): Combo {

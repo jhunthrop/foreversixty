@@ -9,7 +9,7 @@
   import type { Snippet } from 'svelte';
   import Page from '../../ui/Page.svelte';
   import type { Me } from '../../../lib/account/api';
-  import type { Slot } from '../../../lib/planner/types';
+  import type { Slot } from '../../../lib/game/types';
   import type { BulkResult } from '../../../lib/sim/bulk-types';
   import type { BulkStore } from '../../../lib/sim/bulk-store.svelte';
   import { MAX_LEVEL } from '../../../lib/sim/character';

@@ -5,7 +5,7 @@
 // The engine's ids are snake case and legible on their own -- "flask_of_supreme_power" --
 // so a missing row is a de-underscored id rather than a blank, and a build that ships no
 // file loses the icons and nothing else.
-import { dataUrl, loadOptional } from '../planner/load';
+import { dataUrl, loadOptional } from '../game/load';
 import type { BuffEffectRow } from './buff-effect';
 
 /** The effect fields are absent from a file the data lane has not regenerated. */

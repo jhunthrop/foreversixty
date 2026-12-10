@@ -16,7 +16,7 @@ import { resolveSourceCell } from '../bis/source-cell';
 import { fullSourceLine, type InstanceLevels } from '../bis/source-line';
 import type { BisFile, Faction, LootQuestsFile, SpecCatalogEntry } from '../bis/types';
 import type { LootFile } from '../sim/loot';
-import { SLOT_LABELS, type Slot } from '../planner/types';
+import { SLOT_LABELS, type Slot } from '../game/types';
 import { TIER_FACTION_ORDER } from '../tiers/tier-controls';
 import { formatMetric, specFullName } from '../tiers/tier-copy';
 import { TIER_ROLES, type TierRow } from '../tiers/tier-list';

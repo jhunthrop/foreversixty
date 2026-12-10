@@ -16,7 +16,7 @@ import {
   splitListedGear,
   statTotals as deriveStatTotals,
   type ActiveSet,
-} from './derive';
+} from '../game/derive';
 import {
   canAddPoint,
   canEquip,
@@ -28,7 +28,7 @@ import {
   withPoint,
   withoutLastPoint,
   type TalentIndex,
-} from './rules';
+} from '../game/rules';
 import type {
   BuildDraft,
   ClassRow,
@@ -38,11 +38,12 @@ import type {
   ItemFile,
   ItemSet,
   RaceRow,
+  ReferenceData,
   Slot,
   StatKey,
   TalentFile,
-} from './types';
-import { MAX_POINTS } from './types';
+} from '../game/types';
+import { MAX_POINTS } from '../game/types';
 
 /** Shown when someone tries to edit a build opened from a share link. */
 export const READ_ONLY_REASON = 'This build was opened from a share link; edit a copy to change it';
@@ -58,12 +59,6 @@ export interface PlannerInit {
   title?: string;
   sourceId?: string | null;
   readOnly?: boolean;
-}
-
-export interface ReferenceData {
-  classes: ClassRow[];
-  races: RaceRow[];
-  combos: Combo[];
 }
 
 export function createPlannerStore(init: PlannerInit) {

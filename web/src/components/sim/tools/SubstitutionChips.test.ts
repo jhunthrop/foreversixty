@@ -6,7 +6,7 @@
 // never reaches the page as a literal item name.
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
-import type { Item } from '../../../lib/planner/types';
+import type { Item } from '../../../lib/game/types';
 import type { Substitution } from '../../../lib/sim/bulk-types';
 import { bulkCopy } from '../../../lib/sim/copy';
 import SubstitutionChips from './SubstitutionChips.svelte';

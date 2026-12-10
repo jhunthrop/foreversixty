@@ -8,7 +8,7 @@
 // a rating stat is read as percent first (RATING_PER_PERCENT) before its weight.
 import ratingFixture from '../../../../docs/contracts/fixtures/rating-per-percent.json';
 import { SPECS } from '../sim/specs';
-import type { Item, StatKey } from '../planner/types';
+import type { Item, StatKey } from '../game/types';
 
 /** Contract 10.8 stat names to weights. */
 export type SpecWeights = Readonly<Record<string, number>>;

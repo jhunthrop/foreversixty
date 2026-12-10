@@ -16,9 +16,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import activeBuild from '../../data/active-build.json';
-  import { loadItems, loadTalents } from '../../lib/planner/load';
-  import { indexTalents, type TalentIndex } from '../../lib/planner/rules';
-  import type { Item } from '../../lib/planner/types';
+  import { loadItems, loadTalents } from '../../lib/game/load';
+  import { indexTalents, type TalentIndex } from '../../lib/game/rules';
+  import type { Item } from '../../lib/game/types';
   import { createLazyComponent, type LazyLoadState } from '../../lib/report/lazy-component.svelte';
   import { fetchSpecs } from '../../lib/sim/api';
   import { requestKind, type BulkResult, type WeightsResult } from '../../lib/sim/bulk-types';

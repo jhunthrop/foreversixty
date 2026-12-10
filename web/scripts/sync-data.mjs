@@ -663,7 +663,7 @@ async function pruneUnpublished({ webRoot, published }) {
   return removed;
 }
 
-/** src/data/generated/item-supersets.json, read by lib/planner/item-supersets.ts. */
+/** src/data/generated/item-supersets.json, read by lib/game/item-supersets.ts. */
 export const ITEM_SUPERSETS_FILE = 'item-supersets.json';
 
 /**

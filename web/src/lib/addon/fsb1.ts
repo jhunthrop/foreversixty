@@ -20,7 +20,7 @@
 // addon/ForeverSixty/Codec.lua implements the same grammar against the same fixture
 // vectors (web/src/fixtures/addon/codec-vectors.json), so neither side may drift.
 import { addonCopy } from './copy';
-import { SLOTS, type Slot } from '../planner/types';
+import { SLOTS, type Slot } from '../game/types';
 
 export const FSB1_PREFIX = 'FSB1';
 /** The same bound `fs1.ts` uses; checked before any splitting. */

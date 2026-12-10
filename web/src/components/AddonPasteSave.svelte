@@ -15,7 +15,7 @@
   import { addonCopy } from '../lib/addon/copy';
   import { missingPasteSaveField, type PasteSaveField } from '../lib/addon/paste-save';
   import { REGIONS, RULESETS, rulesetFromRealm } from '../lib/characters';
-  import type { FS1Build } from '../lib/planner/fs1';
+  import type { FS1Build } from '../lib/fs1/fs1';
   import { busyCopy } from '../lib/ui/copy';
   import Button from './ui/Button.svelte';
   import Field from './ui/Field.svelte';

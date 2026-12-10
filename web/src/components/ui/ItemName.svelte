@@ -6,7 +6,7 @@
      already sits inside a link or another tab stop (a feed row), which would nest them. Inside an
      ItemHover, which owns its own tooltip, the name takes no `id`. -->
 <script lang="ts">
-  import { rarityClassFor } from '../../lib/planner/items';
+  import { rarityClassFor } from '../../lib/game/items';
 
   let {
     name,

@@ -22,7 +22,7 @@
     type SavedBuild,
   } from '../../lib/planner/share';
   import { MAX_TITLE_LENGTH, type PlannerStore } from '../../lib/planner/store.svelte';
-  import type { BuildDraft } from '../../lib/planner/types';
+  import type { BuildDraft } from '../../lib/game/types';
   import { saveSim } from '../../lib/sim/api';
   import { characterFromPlanner, toCharacterSpec } from '../../lib/sim/character';
   import { plannerSimCopy as simCopy } from '../../lib/sim/planner-copy';

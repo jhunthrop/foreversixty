@@ -7,7 +7,7 @@ import { plannerHrefForSpec } from './character';
 import { bulkCopy } from './copy';
 import { confidenceBand, formatMargin } from './estimate';
 import type { CharacterSpec, Estimate, GearSlot } from './types';
-import type { Item, ItemSet } from '../planner/types';
+import type { Item, ItemSet } from '../game/types';
 
 import { grouped } from '../format/number';
 export interface ComboRow {

@@ -2,7 +2,7 @@
 // The browser-side half of the "Best in slot"/"Talents"/"Your upgrades" comparison: finds a
 // character's spec key, fetches its BiS file and item table (both already-published, already
 // runtime-fetchable assets -- `lib/bis/hover.ts`'s own `fetchBisFile` for the planner's hover
-// popover, `lib/planner/load.ts`'s `loadItems` for the planner island itself), and resolves
+// popover, `lib/game/load.ts`'s `loadItems` for the planner island itself), and resolves
 // the one band entry that applies to this character's level and faction. `lib/home/
 // upgrades.ts` and `lib/home/talent-delta.ts` stay pure and synchronous; every network/async
 // concern lives here instead, once, so `HomeHeroCards.svelte` and `HomeUpgradesPanel.svelte`
@@ -13,8 +13,8 @@ import { bandEntryFor, bandForLevel, fetchBisFile } from '../bis/hover';
 import { withRuleSpec } from '../character-spec';
 import type { BisBand, BisFile } from '../bis/types';
 import { query } from '../data/query';
-import { loadItems } from '../planner/load';
-import type { Item } from '../planner/types';
+import { loadItems } from '../game/load';
+import type { Item } from '../game/types';
 import { upgradesFor, type UpgradesResult } from './upgrades';
 import { classSlugFromName } from '../report/tree-sizes';
 import { SPECS } from '../sim/specs';

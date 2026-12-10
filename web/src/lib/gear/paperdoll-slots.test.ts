@@ -1,6 +1,6 @@
 // web/src/lib/gear/paperdoll-slots.test.ts
 import { describe, expect, it } from 'vitest';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import type { GearItemTable } from './qualities';
 import type { CharacterGearSlot } from './types';
 import type { GainPricer } from './paperdoll';

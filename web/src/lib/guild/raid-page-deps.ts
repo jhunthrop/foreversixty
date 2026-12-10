@@ -2,7 +2,7 @@
 // The raid page controller's live wiring: the site's own reads and writes, the document's
 // visibility and the browser's storage. Kept apart so the controller's tests never load them.
 import { fetchMeFresh } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { fetchGuild } from '../rankings/api';
 import {
   clearAttendanceOverride,

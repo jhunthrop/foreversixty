@@ -14,7 +14,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SLOTS, type Slot } from '../planner/types';
+import { SLOTS, type Slot } from '../game/types';
 import { LOOT_KINDS, SOURCE_KIND_LABELS, type LootFile, type LootKind } from '../sim/loot';
 import { SPECS, SPEC_BY_KEY } from '../sim/specs';
 import { bisSourceBuild } from '../../../scripts/bis-source-build.mjs';

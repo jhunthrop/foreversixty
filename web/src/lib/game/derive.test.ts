@@ -1,4 +1,4 @@
-// web/src/lib/planner/derive.test.ts
+// web/src/lib/game/derive.test.ts
 import { describe, expect, it } from 'vitest';
 import fixtureItems from '../../fixtures/planner/items/warrior.json';
 import fixtureSets from '../../fixtures/planner/sets.json';

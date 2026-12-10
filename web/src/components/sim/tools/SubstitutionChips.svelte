@@ -31,8 +31,8 @@
 <script lang="ts">
   import ItemName from '../../ui/ItemName.svelte';
   import ItemHover from '../../ItemHover.svelte';
-  import { rarityClassFor } from '../../../lib/planner/items';
-  import type { Item } from '../../../lib/planner/types';
+  import { rarityClassFor } from '../../../lib/game/items';
+  import type { Item } from '../../../lib/game/types';
   import type { Substitution } from '../../../lib/sim/bulk-types';
   import { isEmptiedOffHand, substitutionChipLabel } from '../../../lib/sim/combos';
   import { bulkCopy } from '../../../lib/sim/copy';

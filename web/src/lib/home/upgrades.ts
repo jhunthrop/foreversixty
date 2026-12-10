@@ -18,7 +18,7 @@ import { scoreItem, type SpecWeights } from '../addon/score';
 import { hasKnownSource } from '../bis/source-cell';
 import { slotScoreUnitFor, type SlotScoreUnit } from '../bis/tank-view';
 import type { BisBand, BisSlot, BisStatWeight } from '../bis/types';
-import { SLOTS, type Item, type Slot } from '../planner/types';
+import { SLOTS, type Item, type Slot } from '../game/types';
 import { WEAPON_SLOTS } from '../gear/slots';
 
 /** The slots a weapon can occupy -- `scoreItem` only sums `item.stats`, so it cannot

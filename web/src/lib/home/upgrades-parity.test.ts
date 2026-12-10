@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { MeCharacter } from '../account/api';
 import type { BisBand } from '../bis/types';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import { upgradesFor, type UpgradesResult } from './upgrades';
 
 const PARITY_DIR = fileURLToPath(

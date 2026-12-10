@@ -6,10 +6,10 @@
      not fit today's trees keeps its split and says why nothing is drawn. -->
 <script lang="ts">
   import activeBuild from '../../data/active-build.json';
-  import { viewTrees } from '../../lib/planner/editor-trees';
-  import { loadOptional, dataUrl, loadTalents } from '../../lib/planner/load';
-  import { indexTalents } from '../../lib/planner/rules';
-  import type { TalentFile } from '../../lib/planner/types';
+  import { viewTrees } from '../../lib/talents/view-trees';
+  import { loadOptional, dataUrl, loadTalents } from '../../lib/game/load';
+  import { indexTalents } from '../../lib/game/rules';
+  import type { TalentFile } from '../../lib/game/types';
   import { plannerHrefForSpec } from '../../lib/sim/character';
   import { talentsCardCopy as copy } from '../../lib/sim/input-cards-copy';
   import { talentRanks } from '../../lib/sim/talent-loadouts';

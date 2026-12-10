@@ -1,6 +1,6 @@
 // web/src/lib/sim/source-rows.test.ts
 import { describe, expect, it } from 'vitest';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import type { LootSource } from './loot';
 import {
   gatedLine,

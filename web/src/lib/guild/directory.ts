@@ -6,7 +6,7 @@
 // every read as `tz`, so raid days and hours come back in the viewer's own clock.
 import type { PanelFrame } from '../ui/primitives';
 import type { BoostLevel } from '../ui/assets';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { isRegion, isRuleset } from '../characters';
 import { viewerLocale, viewerZone, wallClockRange, wallClock } from '../dates';
 import { classDisplayName } from '../sim/spec-label';

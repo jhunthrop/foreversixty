@@ -5,7 +5,7 @@
 // URL shape, lib/guild/directory.ts) without loot rules; the viewer's zone rides every read, so
 // availability comes back in the viewer's own clock. Values mirror api/internal/lfg.
 import { rulesetLabel } from './characters';
-import { API_BASE_URL } from './planner/config';
+import { API_BASE_URL } from './config';
 import { clock, viewerZone } from './dates';
 import { call } from './guild/api';
 import { outputFigure, outputUnit } from './guild/output-figure';

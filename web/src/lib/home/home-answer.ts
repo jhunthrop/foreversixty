@@ -4,7 +4,7 @@
 // Types follow api/openapi.yaml; a block the API has nothing true for is null.
 import { requestEnvelope } from '../account/api';
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 export type TierGrade = 'S' | 'A' | 'B' | 'C' | 'D';
 

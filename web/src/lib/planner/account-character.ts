@@ -5,8 +5,8 @@
 // loads a build from -- so a character opens through exactly the path a `?code=` takes.
 import { parseCharacterPath } from '../characters';
 import type { MeCharacter } from '../account/api';
-import { FS1_PREFIX, encodeFS1V2 } from './fs1';
-import type { Gear } from './types';
+import { FS1_PREFIX, encodeFS1V2 } from '../fs1/fs1';
+import type { Gear } from '../game/types';
 
 /** "Night Elf" -> "night-elf": the planner's race slug for the account's race name. */
 export function raceSlugOf(race: string | undefined): string {

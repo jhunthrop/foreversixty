@@ -1,4 +1,4 @@
-// web/src/lib/planner/items.ts
+// web/src/lib/game/items.ts
 // Item list helpers for the gear panel. design/DESIGN-SYSTEM.md: item-rarity colours are
 // the WoW standard and are never repurposed, so they come from the rarity tokens in
 // styles/tokens.css rather than from a hex in a component.

@@ -1,4 +1,4 @@
-// web/src/lib/planner/fs1.ts
+// web/src/lib/fs1/fs1.ts
 // The addon's export string, both directions.
 //
 //   FS1:<data-build>:<class-slug>:<race-slug>:<t1>/<t2>/<t3>:<slot>=<item-id>,...
@@ -19,8 +19,8 @@
 // instead of a bare id; a bare id is still legal everywhere one was legal before, which is
 // what keeps a version 1 string readable by this decoder and a version 2 string's plain
 // entries readable by a version 1 one.
-import { canAddPoint, withPoint, type TalentIndex } from './rules';
-import { SLOTS, type Gear, type Slot } from './types';
+import { canAddPoint, withPoint, type TalentIndex } from '../game/rules';
+import { SLOTS, type Gear, type Slot } from '../game/types';
 import { decodeDrops, type FS1DropCorpse } from './fs1-drops';
 import { decodePrepSection, isPrepSection, type FS1Prep } from './fs1-prep';
 

@@ -45,7 +45,7 @@ test('Level climbs with the points spent in a build opened from an addon code', 
 test('a prerequisite link is drawn and turns gold when the rank is met', async ({ page }) => {
   await page.goto('/planner');
   // Tactical Mastery (1004) needs Deflection (1002) at rank 2. Arms draws two links, sorted by
-  // their prerequisite's id (lib/planner/connectors.ts): 1002 -> 1004 first, 1003 -> 1005 second.
+  // their prerequisite's id (lib/talents/connectors.ts): 1002 -> 1004 first, 1003 -> 1005 second.
   const link = page.getByTestId('tree-161').locator('path[data-met]').first();
   await expect(link).toHaveAttribute('data-met', 'false');
   await expect(page.getByTestId('talent-1004')).toHaveAttribute('data-state', 'lock');

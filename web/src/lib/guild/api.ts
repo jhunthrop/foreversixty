@@ -13,7 +13,7 @@ import type {
 import type { GuildRaidAssignments } from './assignments-api';
 import { AccountError, invalidateMe, requestEnvelope, type EnvelopeResult } from '../account/api';
 import { invalidate, query, refetch, setQueryData } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import type {
   AttendanceSource,
   RaidAttendanceFields,
