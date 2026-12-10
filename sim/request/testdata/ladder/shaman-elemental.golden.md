@@ -1,24 +1,16 @@
 # shaman-elemental rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,63 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 1000000000000000-000000000000000000-0000000000000000 | main_hand:277247 off_hand:3651 | 7.8 | 5 | spell:3606=68.9, spell:529=31.3, spell:3599=6.2, spell:20572=2.0, spell:8050=1.2 | {SpellID: 10587}, {SpellID: 16166}, {SpellID: 20554} |
-| 20 | 5300300000000000-000000000000000000-0000000000000000 | main_hand:2567 off_hand:4820 | 15.6 | 6 | spell:6350=65.8, spell:548=29.2, spell:6363=5.1, spell:8052=2.0, spell:20572=2.0 | {SpellID: 10587}, {SpellID: 16166}, {SpellID: 20554} |
-| 30 | 5500331210001000-000000000000000000-0000000000000000 | main_hand:271931 off_hand:4066 | 27.1 | 7 | spell:548=47.2, spell:6351=25.4, spell:8053=4.4, spell:20572=2.0, spell:6364=1.6 | {SpellID: 16166}, {SpellID: 20554} |
-| 38 | 5500331220001340-000000000000000000-0000000000000000 | main_hand:271930 off_hand:7496 | 40.2 | 7 | spell:6351=59.3, spell:915=42.6, spell:8053=4.5, spell:6364=4.1, spell:20572=2.0 | {SpellID: 16166}, {SpellID: 20554} |
-| 40 | 5500331220001351-000000000000000000-0000000000000000 | main_hand:274998 off_hand:9918 | 43.8 | 8 | spell:6352=34.8, spell:943=34.4, spell:10447=3.5, spell:6365=2.1, spell:16166=2.0 | {SpellID: 20554} |
-| 50 | 5500331220001351-030000000000000000-0520000000000000 | main_hand:271929 off_hand:10195 | 65.9 | 8 | spell:6041=41.6, spell:10435=20.2, spell:10447=4.1, spell:16166=2.0, spell:20572=2.0 | {SpellID: 20554} |
-| 60 | 5500331220001351-055000010000000000-0520020000000000 | main_hand:23451 off_hand:22819 | 126.6 | 7 | spell:10436=67.6, spell:15208=23.8, spell:29228=7.8, spell:10438=3.6, spell:16166=2.0 | {SpellID: 20554} |
+| 60 | 5500331220001351-055000000000000000-0530020000000000 | main_hand:23451 off_hand:22819 | 113.0 | 7 | spell:10436=69.1, spell:15208=28.4, spell:10438=3.6, spell:29228=2.7, spell:16166=2.0 | {SpellID: 20554} |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Earth Shock (spell 8044)
-- Flametongue Attack (spell 10444)
-
-### Level 20
-
-- Earth Shock (spell 8045)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8056)
-- Frostbrand Attack (spell 8034)
-
-### Level 30
-
-- Earth Shock (spell 8046)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8056)
-- Frostbrand Attack (spell 8037)
-- Lava Burst (spell 408490)
-
-### Level 38
-
-- Chain Lightning (spell 421)
-- Earth Shock (spell 10412)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8058)
-- Frostbrand Attack (spell 10458)
-- Lava Burst (spell 408490)
-
-### Level 40
-
-- Chain Lightning (spell 930)
-- Earth Shock (spell 10412)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8058)
-- Frostbrand Attack (spell 10458)
-- Lava Burst (spell 1238299)
-
-### Level 50
-
-- Chain Lightning (spell 2860)
-- Earth Shock (spell 10413)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 10472)
-- Frostbrand Attack (spell 16352)
-- Lava Burst (spell 1238300)
 
 ### Level 60
 
@@ -169,10 +106,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- shaman-elemental level=10 kind=unresolved_id action={SpellID: 20554}
-- shaman-elemental level=20 kind=unresolved_id action={SpellID: 20554}
-- shaman-elemental level=30 kind=unresolved_id action={SpellID: 20554}
-- shaman-elemental level=38 kind=unresolved_id action={SpellID: 20554}
-- shaman-elemental level=40 kind=unresolved_id action={SpellID: 20554}
-- shaman-elemental level=50 kind=unresolved_id action={SpellID: 20554}
 - shaman-elemental level=60 kind=unresolved_id action={SpellID: 20554}

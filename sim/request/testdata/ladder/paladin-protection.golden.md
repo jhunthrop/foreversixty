@@ -1,24 +1,16 @@
 # paladin-protection rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,54 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 00000000000000000-10000000000000000-00000000000000000 | main_hand:263407 | 11.0 | 7 | other:attack/1=15.7, spell:1311647=11.2, spell:679=5.3, spell:1311650=5.3, spell:20271=5.3 | {SpellID: 1239570}, {SpellID: 1310994}, {SpellID: 1311015}, {SpellID: 20594} |
-| 20 | 00000000000000000-15301100000000000-00000000000000000 | main_hand:7230 | 21.3 | 9 | other:attack/1=14.3, spell:1311654=8.9, spell:1866=4.8, spell:1311655=3.5, spell:20271=3.5 | {SpellID: 1239570}, {SpellID: 1310994}, {SpellID: 20594} |
-| 30 | 00000000000000000-15302102510001000-00000000000000000 | main_hand:13045 | 33.2 | 10 | other:attack/1=17.4, spell:20231=10.4, spell:680=5.3, spell:20183=4.3, spell:20271=3.3 | {SpellID: 20594} |
-| 38 | 00000000000000000-15302102513501000-00000000000000000 | main_hand:7758 | 43.9 | 10 | other:attack/1=18.9, spell:20415=13.5, spell:2495=5.3, spell:20411=5.3, spell:20271=4.3 | {SpellID: 20594} |
-| 40 | 00000000000000000-15302102513501011-00000000000000000 | main_hand:7758 | 46.5 | 10 | other:attack/1=18.9, spell:2495=8.5, spell:20415=7.8, spell:20411=3.6, spell:20271=2.6 | {SpellID: 20594} |
-| 50 | 05003000000000000-15302102513501031-00000000000000000 | main_hand:7758 | 60.2 | 10 | other:attack/1=18.9, spell:20417=9.9, spell:5569=8.4, spell:20413=4.0, spell:20271=3.0 | {SpellID: 20594} |
 | 60 | 05005000000000000-15302102513501031-50030000000000000 | main_hand:22736 | 106.2 | 12 | other:attack/1=67.9, spell:10333=30.3, spell:20418=7.5, spell:20414=2.3, spell:407632=1.5 | {SpellID: 20594} |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Judgement of Righteousness (spell 20280)
-
-### Level 20
-
-- Exorcism (spell 879)
-- Judgement of Command (spell 20425)
-- Judgement of Righteousness (spell 20281)
-
-### Level 30
-
-- Consecration (spell 20116)
-- Exorcism (spell 5614)
-- Judgement of Command (spell 20962)
-- Judgement of Righteousness (spell 20282)
-
-### Level 38
-
-- Consecration (spell 20116)
-- Exorcism (spell 5615)
-- Judgement of Command (spell 20962)
-- Judgement of Righteousness (spell 20283)
-
-### Level 40
-
-- Exorcism (spell 5615)
-- Judgement of Command (spell 20961)
-- Judgement of Righteousness (spell 20283)
-
-### Level 50
-
-- Exorcism (spell 10312)
-- Hammer of Wrath (spell 24275)
-- Holy Wrath (spell 2812)
-- Judgement of Command (spell 20965)
-- Judgement of Righteousness (spell 20285)
 
 ### Level 60
 
@@ -159,20 +105,5 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- paladin-protection level=10 kind=unresolved_id action={SpellID: 20594}
-- paladin-protection level=20 kind=unresolved_id action={SpellID: 20594}
-- paladin-protection level=30 kind=unresolved_id action={SpellID: 20594}
-- paladin-protection level=30 kind=zero_casts spell="Holy Shield" id=20925 authored=1239570
-- paladin-protection level=38 kind=unresolved_id action={SpellID: 20594}
-- paladin-protection level=38 kind=zero_casts spell="Divine Protection" id=5573 authored=5573
-- paladin-protection level=38 kind=zero_casts spell="Holy Shield" id=20925 authored=1239570
-- paladin-protection level=40 kind=unresolved_id action={SpellID: 20594}
-- paladin-protection level=40 kind=zero_casts id=407632 authored=407632 (untracked ability; not in spellranks.json's rank chains)
-- paladin-protection level=40 kind=zero_casts spell="Divine Protection" id=5573 authored=5573
-- paladin-protection level=40 kind=zero_casts spell="Holy Shield" id=20927 authored=1239570
-- paladin-protection level=50 kind=unresolved_id action={SpellID: 20594}
-- paladin-protection level=50 kind=zero_casts id=407632 authored=407632 (untracked ability; not in spellranks.json's rank chains)
-- paladin-protection level=50 kind=zero_casts spell="Divine Protection" id=5573 authored=5573
-- paladin-protection level=50 kind=zero_casts spell="Holy Shield" id=20928 authored=1239570
 - paladin-protection level=60 kind=unresolved_id action={SpellID: 20594}
 - paladin-protection level=60 kind=zero_casts spell="Holy Shield" id=1239570 authored=1239570

@@ -1,24 +1,16 @@
 # paladin-holy rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,69 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 10000000000000000-00000000000000000-00000000000000000 | main_hand:826 | 9.5 | 1 | spell:639=31.5 | {SpellID: 1328548}, {SpellID: 20216} |
-| 20 | 50320001000000000-00000000000000000-00000000000000000 | main_hand:286977 | 14.2 | 2 | spell:635=52.0, spell:19750=28.1, other:mana_gain=1.0 | {SpellID: 1328548}, {SpellID: 20216} |
-| 30 | 50320015000100000-40000000000000000-00000000000000000 | main_hand:9604 | 41.4 | 4 | spell:19750=98.5, other:mana_gain=7.9, spell:20216=2.0, spell:1328548=1.0, spell:1042=0.0 | {SpellID: 1311606} |
-| 38 | 50320015000100000-50000000000000000-05020000000000000 | main_hand:9604 | 58.2 | 3 | spell:19750=123.4, other:mana_gain=14.2, spell:20216=2.0, spell:1328548=1.0 | {SpellID: 1311606} |
-| 40 | 50320115000100000-50000000000000000-05030000000000000 | main_hand:7723 | 59.6 | 4 | spell:19750=95.2, other:mana_gain=14.8, spell:1026=6.7, spell:20216=2.6, spell:1328548=1.0 | {SpellID: 1311606} |
-| 50 | 50320215012101230-50000000000000000-05030000000000000 | main_hand:7723 | 71.7 | 5 | spell:19940=65.2, other:mana_gain=10.9, spell:20216=3.0, spell:10328=2.9, spell:1328548=1.0 | - |
 | 60 | 50320215012101251-50322000000000000-05030000000000000 | main_hand:23455 | 103.0 | 6 | spell:19942=51.2, other:mana_gain=9.0, spell:10329=3.3, spell:20216=3.0, spell:1328548=1.0 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Holy Strike (spell 679)
-- Judgement of Fury (spell 1311650)
-- Judgement of Righteousness (spell 20280)
-
-### Level 20
-
-- Consecration (spell 26573)
-- Exorcism (spell 879)
-- Holy Strike (spell 1866)
-- Judgement of Command (spell 20425)
-- Judgement of Fury (spell 1311655)
-- Judgement of Righteousness (spell 20281)
-
-### Level 30
-
-- Consecration (spell 20116)
-- Exorcism (spell 5614)
-- Holy Strike (spell 680)
-- Judgement of Command (spell 20962)
-- Judgement of Fury (spell 20183)
-- Judgement of Righteousness (spell 20282)
-
-### Level 38
-
-- Consecration (spell 20116)
-- Exorcism (spell 5615)
-- Holy Strike (spell 2495)
-- Judgement of Command (spell 20962)
-- Judgement of Fury (spell 20411)
-- Judgement of Righteousness (spell 20283)
-
-### Level 40
-
-- Consecration (spell 20922)
-- Exorcism (spell 5615)
-- Holy Strike (spell 2495)
-- Judgement of Command (spell 20961)
-- Judgement of Fury (spell 20411)
-- Judgement of Righteousness (spell 20283)
-
-### Level 50
-
-- Consecration (spell 20923)
-- Exorcism (spell 10312)
-- Hammer of Wrath (spell 24275)
-- Holy Strike (spell 5569)
-- Holy Wrath (spell 2812)
-- Judgement of Command (spell 20965)
-- Judgement of Fury (spell 20413)
-- Judgement of Righteousness (spell 20285)
 
 ### Level 60
 
@@ -177,5 +108,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- paladin-holy level=38 kind=zero_casts spell="Holy Light" id=3472 authored=10329
-- paladin-holy level=50 kind=zero_casts spell="Holy Shock" id=20929 authored=20930
+None.

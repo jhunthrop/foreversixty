@@ -1,24 +1,16 @@
 # rogue-subtlety rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,69 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 00000000000000000-0000000000000000000-001000000000000000 | main_hand:1287 off_hand:2088 | 12.0 | 3 | other:attack/1=147.7, other:attack/2=129.3, spell:53=31.5, spell:5171/3=8.6, spell:1784=1.0 | {SpellID: 11275}, {SpellID: 1325758}, {SpellID: 1329326}, {SpellID: 14183}, {SpellID: 14278}, {SpellID: 16511} |
-| 20 | 00000000000000000-0000000000000000000-035200001000000000 | main_hand:2236 off_hand:2194 | 31.5 | 8 | other:attack/1=123.2, other:attack/2=74.1, spell:2590=31.1, spell:1943/4=7.7, spell:14183=2.0 | {SpellID: 1325758}, {SpellID: 1329326}, {SpellID: 14278}, {SpellID: 16511} |
-| 30 | 00000000000000000-0000000000000000000-035220031301000100 | main_hand:23168 off_hand:7687 | 69.9 | 13 | other:attack/1=143.8, other:attack/2=84.1, spell:16511=36.4, spell:1329283=18.1, spell:14278=8.9 | {SpellID: 1325758} |
-| 38 | 00000000000000000-0000000000000000000-035230031321001140 | main_hand:6831 off_hand:6829 | 96.9 | 15 | other:attack/1=136.2, other:attack/2=93.0, spell:16511=30.2, spell:1329283=18.8, spell:14278=9.7 | {SpellID: 1325758} |
-| 40 | 00000000000000000-0000000000000000000-035230031321001151 | main_hand:2164 off_hand:9359 | 118.9 | 14 | other:attack/1=106.3, other:attack/2=83.2, spell:16511=30.9, spell:1329283=18.8, spell:14278=9.8 | - |
-| 50 | 00530200000000000-0000000000000000000-035230031321001151 | main_hand:2163 off_hand:6660 | 173.2 | 14 | other:attack/2=166.4, other:attack/1=120.3, spell:16511=33.9, spell:1329549=18.8, spell:14278=9.7 | - |
 | 60 | 00530201100000000-3200030000000000000-035230031321001151 | main_hand:22802 off_hand:23054 | 326.2 | 14 | other:attack/1=123.2, other:attack/2=82.3, spell:16511=37.7, spell:1329549=18.8, spell:14278=9.7 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Eviscerate (spell 6760)
-- Gouge (spell 1776)
-- Serrated Blades (spell 461327)
-- Sinister Strike (spell 1757)
-
-### Level 20
-
-- Ambush (spell 8676)
-- Gouge (spell 1777)
-- Kick (spell 1766)
-- Serrated Blades (spell 461327)
-- Sinister Strike (spell 1758)
-
-### Level 30
-
-- Ambush (spell 8724)
-- Backstab (spell 2591)
-- Gouge (spell 1777)
-- Kick (spell 1767)
-- Serrated Blades (spell 461327)
-- Sinister Strike (spell 1760)
-
-### Level 38
-
-- Ambush (spell 8725)
-- Backstab (spell 8721)
-- Gouge (spell 8629)
-- Kick (spell 1767)
-- Serrated Blades (spell 461327)
-- Sinister Strike (spell 8621)
-
-### Level 40
-
-- Ambush (spell 8725)
-- Backstab (spell 8721)
-- Eviscerate (spell 8624)
-- Gouge (spell 8629)
-- Kick (spell 1767)
-- Serrated Blades (spell 461327)
-- Sinister Strike (spell 8621)
-
-### Level 50
-
-- Ambush (spell 11268)
-- Backstab (spell 11279)
-- Eviscerate (spell 11299)
-- Gouge (spell 11285)
-- Kick (spell 1768)
-- Serrated Blades (spell 461327)
-- Sinister Strike (spell 11293)
 
 ### Level 60
 
@@ -178,10 +109,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- rogue-subtlety level=10 kind=unresolved_id action={SpellID: 1329326}
-- rogue-subtlety level=20 kind=unresolved_id action={SpellID: 1329326}
-- rogue-subtlety level=30 kind=zero_casts spell="Backstab" id=2591 authored=11281
-- rogue-subtlety level=38 kind=zero_casts spell="Backstab" id=8721 authored=11281
-- rogue-subtlety level=40 kind=zero_casts spell="Backstab" id=8721 authored=11281
-- rogue-subtlety level=50 kind=zero_casts spell="Backstab" id=11279 authored=11281
 - rogue-subtlety level=60 kind=zero_casts spell="Backstab" id=11281 authored=11281

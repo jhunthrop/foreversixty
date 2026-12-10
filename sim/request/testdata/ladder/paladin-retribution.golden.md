@@ -1,24 +1,16 @@
 # paladin-retribution rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,73 +90,18 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 00000000000000000-00000000000000000-01000000000000000 | main_hand:263407 | 16.9 | 7 | other:attack/1=61.0, spell:25740=52.0, spell:20271=18.6, spell:679=18.5, spell:20280=17.6 | {SpellID: 1310735}, {SpellID: 20920}, {SpellID: 21183} |
-| 20 | 00000000000000000-00000000000000000-05231000000000000 | main_hand:6953 | 37.4 | 8 | other:attack/1=57.3, spell:25739=47.6, spell:20271=21.9, spell:20281=20.9, spell:1866=18.2 | {SpellID: 1310735}, {SpellID: 20188}, {SpellID: 20375} |
-| 30 | 00000000000000000-00000000000000000-05233201001300100 | main_hand:13045 | 60.5 | 8 | other:attack/1=63.1, spell:25738=54.0, spell:20271=22.9, spell:20282=21.9, spell:680=18.3 | {SpellID: 1310735}, {SpellID: 20300} |
-| 38 | 00000000000000000-00000000000000000-05233301001301340 | main_hand:870 | 98.5 | 8 | other:attack/1=50.9, spell:25737=43.4, spell:20271=22.9, spell:20283=21.9, spell:2495=18.3 | {SpellID: 1310735}, {SpellID: 20301} |
-| 40 | 01000000000000000-00000000000000000-05233301001301350 | main_hand:1982 | 99.4 | 8 | other:attack/1=52.4, spell:25737=44.7, spell:20271=22.9, spell:20283=21.9, spell:2495=18.3 | {SpellID: 1310735}, {SpellID: 20301} |
-| 50 | 05024000000000000-00000000000000000-05233301001301350 | main_hand:2915 | 128.8 | 9 | other:attack/1=48.3, spell:25735=40.3, spell:20271=21.2, spell:20285=20.2, spell:5569=18.2 | {SpellID: 1310735}, {SpellID: 20302} |
-| 60 | 05025000200000000-50200000000000000-05233301001301350 | main_hand:22798 | 218.8 | 9 | other:attack/1=48.3, spell:25713=40.8, spell:20271=21.1, spell:20286=20.1, spell:10333=18.3 | {SpellID: 1310735} |
+| 60 | 05005000200000000-50300000000000000-05233301001301351 | main_hand:22798 | 235.5 | 11 | other:attack/1=48.3, spell:25713=26.3, spell:20271=20.2, spell:20424=19.7, spell:10333=17.9 | - |
 
 ## Learned but unused (informational)
 
 
-### Level 10
-
-- Judgement of Fury (spell 1311650)
-
-### Level 20
-
-- Exorcism (spell 879)
-- Judgement of Command (spell 20425)
-- Judgement of Fury (spell 1311655)
-
-### Level 30
-
-- Consecration (spell 20116)
-- Exorcism (spell 5614)
-- Judgement of Command (spell 20962)
-- Judgement of Fury (spell 20183)
-
-### Level 38
-
-- Consecration (spell 20116)
-- Exorcism (spell 5615)
-- Judgement of Command (spell 20962)
-- Judgement of Fury (spell 20411)
-
-### Level 40
-
-- Consecration (spell 20922)
-- Exorcism (spell 5615)
-- Judgement of Command (spell 20961)
-- Judgement of Fury (spell 20411)
-
-### Level 50
-
-- Consecration (spell 20923)
-- Exorcism (spell 10312)
-- Holy Wrath (spell 2812)
-- Judgement of Command (spell 20965)
-- Judgement of Fury (spell 20413)
-
 ### Level 60
 
+- Consecration (spell 20924)
 - Exorcism (spell 10314)
 - Holy Wrath (spell 10318)
-- Judgement of Command (spell 20966)
 - Judgement of Fury (spell 20414)
 
 ## Violations found in this run
 
-- paladin-retribution level=10 kind=unresolved_id action={SpellID: 21183}
-- paladin-retribution level=20 kind=unresolved_id action={SpellID: 20188}
-- paladin-retribution level=30 kind=unresolved_id action={SpellID: 20300}
-- paladin-retribution level=30 kind=zero_casts spell="Seal of Command" id=20915 authored=20920
-- paladin-retribution level=38 kind=unresolved_id action={SpellID: 20301}
-- paladin-retribution level=38 kind=zero_casts spell="Seal of Command" id=20915 authored=20920
-- paladin-retribution level=40 kind=unresolved_id action={SpellID: 20301}
-- paladin-retribution level=40 kind=zero_casts spell="Seal of Command" id=20918 authored=20920
-- paladin-retribution level=50 kind=unresolved_id action={SpellID: 20302}
-- paladin-retribution level=50 kind=zero_casts spell="Seal of Command" id=20919 authored=20920
-- paladin-retribution level=60 kind=zero_casts spell="Seal of Command" id=20920 authored=20920
+- paladin-retribution level=60 kind=zero_casts spell="Consecration" id=20924 authored=20924

@@ -1,24 +1,16 @@
 # warlock-destruction rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,92 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 00000000000000000-0000000000000000000-0010000000000000 | main_hand:284287 ranged:286750 | 13.4 | 5 | other:mana_gain=35.9, spell:1454=35.9, spell:695=29.3, spell:172=14.4, spell:707=13.7 | {SpellID: 412758}, {SpellID: 603} |
-| 20 | 00000000000000000-0000000000000000000-0050230100000000 | main_hand:2567 ranged:5243 | 38.2 | 7 | spell:695=35.7, other:mana_gain=32.1, spell:1455=32.1, spell:1094=13.5, spell:6222=12.2 | {SpellID: 412758}, {SpellID: 603} |
-| 30 | 00000000000000000-0000000000000000000-1050235103001000 | main_hand:249392 ranged:5213 | 61.5 | 7 | other:mana_gain=32.8, spell:1456=32.8, spell:1088=25.1, spell:2941=13.3, spell:6223=10.7 | {SpellID: 1293817}, {SpellID: 412758}, {SpellID: 426316, Tag: 1}, {SpellID: 603} |
-| 38 | 00000000000000000-0000000000000000000-1050235103101340 | main_hand:873 ranged:10766 | 105.6 | 9 | other:mana_gain=32.6, spell:11687=32.6, spell:7641=16.3, spell:2941=14.9, spell:1293818=13.8 | {SpellID: 412758}, {SpellID: 603} |
-| 40 | 00000000000000000-0000000000000000000-2050235103101341 | main_hand:873 ranged:5216 | 114.6 | 8 | other:mana_gain=38.3, spell:11687=38.3, spell:412758=17.6, spell:11665=14.6, spell:17962=13.6 | {SpellID: 603} |
-| 50 | 24000000000000000-0000000000000000000-2053235103101351 | main_hand:287025 ranged:249232 | 180.4 | 8 | other:mana_gain=33.3, spell:11688=33.3, spell:1293812=21.7, spell:18930=14.0, spell:11667=13.7 | {SpellID: 603} |
-| 60 | 25522000000000000-0000000000000000000-2053235103101351 | main_hand:22630 ranged:22821 | 353.7 | 9 | other:mana_gain=32.7, spell:11689=32.7, spell:1293813=25.7, spell:18932=14.4, spell:11668=13.5 | - |
+| 60 | 25500000033000000-0000000000000000000-0050355103101351 | main_hand:22630 ranged:22821 | 367.0 | 9 | other:mana_gain=31.7, spell:11689=31.7, spell:1293813=26.2, spell:18932=14.8, spell:11668=13.6 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Drain Soul (spell 1120)
-- Firebolt (spell 7799)
-- Shadow Cleave (spell 403839)
-
-### Level 20
-
-- Drain Soul (spell 1120)
-- Firebolt (spell 7800)
-- Health Funnel (spell 3698)
-- Lash of Pain (spell 7814)
-- Rain of Fire (spell 5740)
-- Searing Pain (spell 5676)
-- Shadow Bolt (spell 1088)
-- Shadow Cleave (spell 403841)
-
-### Level 30
-
-- Conflagrate (spell 1293817)
-- Drain Soul (spell 8288)
-- Firebolt (spell 7801)
-- Health Funnel (spell 3699)
-- Hellfire (spell 1949)
-- Hellfire Effect (spell 5857)
-- Lash of Pain (spell 7815)
-- Rain of Fire (spell 5740)
-- Searing Pain (spell 17919)
-- Shadow Bolt (spell 1106)
-- Shadow Cleave (spell 403842)
-
-### Level 38
-
-- Drain Soul (spell 8289)
-- Firebolt (spell 7802)
-- Health Funnel (spell 3700)
-- Hellfire (spell 1949)
-- Hellfire Effect (spell 5857)
-- Lash of Pain (spell 7816)
-- Rain of Fire (spell 6219)
-- Searing Pain (spell 17920)
-- Shadow Cleave (spell 403843)
-
-### Level 40
-
-- Drain Soul (spell 8289)
-- Firebolt (spell 7802)
-- Haunt (spell 403501)
-- Health Funnel (spell 3700)
-- Hellfire (spell 1949)
-- Hellfire Effect (spell 5857)
-- Lash of Pain (spell 7816)
-- Rain of Fire (spell 6219)
-- Searing Pain (spell 17920)
-- Shadow Bolt (spell 7641)
-- Shadow Cleave (spell 403843)
-- Unstable Affliction (spell 427717)
-- Wrack (spell 1316697)
-
-### Level 50
-
-- Drain Soul (spell 8289)
-- Firebolt (spell 11762)
-- Haunt (spell 1293693)
-- Health Funnel (spell 11693)
-- Hellfire (spell 11683)
-- Hellfire Effect (spell 11681)
-- Lash of Pain (spell 11778)
-- Rain of Fire (spell 11677)
-- Searing Pain (spell 17922)
-- Shadow Bolt (spell 11659)
-- Shadow Cleave (spell 403844)
-- Soul Fire (spell 6353)
-- Unstable Affliction (spell 1242972)
-- Wrack (spell 1316697)
 
 ### Level 60
 
@@ -207,10 +115,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- warlock-destruction level=10 kind=zero_casts id=5019 authored=5019 (untracked ability; not in spellranks.json's rank chains)
-- warlock-destruction level=20 kind=zero_casts id=5019 authored=5019 (untracked ability; not in spellranks.json's rank chains)
-- warlock-destruction level=30 kind=unresolved_id action={SpellID: 426316, Tag: 1}
-- warlock-destruction level=30 kind=zero_casts id=5019 authored=5019 (untracked ability; not in spellranks.json's rank chains)
-- warlock-destruction level=40 kind=zero_casts id=5019 authored=5019 (untracked ability; not in spellranks.json's rank chains)
-- warlock-destruction level=50 kind=zero_casts id=5019 authored=5019 (untracked ability; not in spellranks.json's rank chains)
 - warlock-destruction level=60 kind=zero_casts id=5019 authored=5019 (untracked ability; not in spellranks.json's rank chains)

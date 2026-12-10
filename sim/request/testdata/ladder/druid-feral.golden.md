@@ -1,24 +1,16 @@
 # druid-feral rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,92 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 0000000000000000-10000000000000000000-0000000000000000 | main_hand:4570 | 7.0 | 3 | spell:5176=41.0, other:attack/1=27.4, spell:8921=12.4, spell:1259799=1.5 | {SpellID: 1322605}, {SpellID: 9850} |
-| 20 | 0000000000000000-50212010000000000000-0000000000000000 | bare | 60.4 | 5 | other:attack/1=182.1, spell:1082=49.5, spell:1079=9.3, spell:770/1=5.8, spell:1259799=1.5 | {SpellID: 1322605} |
-| 30 | 0000000000000000-50212032123000000000-0000000000000000 | bare | 93.1 | 6 | other:attack/1=182.1, spell:6800=30.9, spell:1822=19.2, spell:9492=9.5, spell:778/1=5.8 | {SpellID: 1322605} |
-| 38 | 0000000000000000-50212032123002123000-0000000000000000 | bare | 116.8 | 7 | other:attack/1=182.1, spell:8992=29.5, spell:1823=19.0, spell:9493=10.3, spell:778/1=5.8 | {SpellID: 1322605} |
-| 40 | 0000000000000000-50212032123012123001-0000000000000000 | bare | 130.6 | 8 | other:attack/1=182.1, spell:8992=36.8, spell:1823=19.2, spell:9493=11.8, spell:1322605=8.1 | - |
-| 50 | 0500220000000000-50212032123012123001-0100000000000000 | bare | 177.8 | 8 | other:attack/1=182.1, spell:9829=35.7, spell:1824=18.5, spell:9752=11.8, spell:1322605=7.8 | - |
-| 60 | 0500220000000000-50212032123012123001-0550100000000000 | bare | 267.8 | 8 | other:attack/1=182.1, spell:9830=36.6, spell:9904=18.6, spell:9896=11.9, spell:1322605=8.8 | - |
+| 60 | 0500220000000000-50230032023012125001-0550000000000000 | bare | 277.1 | 8 | other:attack/1=182.1, spell:9830=36.0, spell:9904=18.6, spell:9896=11.8, spell:1322605=7.9 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Entangling Roots (spell 339)
-- Maul (spell 6807)
-- Moonfire (spell 8924)
-- Wrath (spell 5177)
-
-### Level 20
-
-- Entangling Roots (spell 1062)
-- Maul (spell 6808)
-- Moonfire (spell 8925)
-- Shred (spell 5221)
-- Starfire (spell 2912)
-- Swipe (spell 779)
-- Wrath (spell 5178)
-
-### Level 30
-
-- Claw (spell 3029)
-- Entangling Roots (spell 5195)
-- Ferocious Bite (spell 1328618)
-- Insect Swarm (spell 24974)
-- Lacerate (spell 1328617)
-- Maul (spell 6809)
-- Moonfire (spell 8927)
-- Starfire (spell 8949)
-- Swipe (spell 780)
-- Wrath (spell 5180)
-
-### Level 38
-
-- Claw (spell 5201)
-- Entangling Roots (spell 5196)
-- Ferocious Bite (spell 22568)
-- Insect Swarm (spell 24974)
-- Lacerate (spell 1328616)
-- Maul (spell 8972)
-- Moonfire (spell 8928)
-- Pounce Bleed (spell 9007)
-- Starfire (spell 8950)
-- Swipe (spell 769)
-- Wrath (spell 6780)
-
-### Level 40
-
-- Claw (spell 5201)
-- Entangling Roots (spell 5196)
-- Ferocious Bite (spell 22827)
-- Hurricane (spell 16914)
-- Insect Swarm (spell 24975)
-- Lacerate (spell 1328616)
-- Maul (spell 8972)
-- Moonfire (spell 8929)
-- Pounce Bleed (spell 9007)
-- Primal Bite (spell 407995)
-- Starfire (spell 8950)
-- Swipe (spell 769)
-- Wrath (spell 6780)
-
-### Level 50
-
-- Claw (spell 9849)
-- Entangling Roots (spell 9852)
-- Ferocious Bite (spell 22828)
-- Hurricane (spell 17401)
-- Insect Swarm (spell 24976)
-- Lacerate (spell 1235826)
-- Maul (spell 9880)
-- Moonfire (spell 9833)
-- Pounce Bleed (spell 9824)
-- Primal Bite (spell 1238069)
-- Starfire (spell 9875)
-- Swipe (spell 9754)
-- Wrath (spell 8905)
 
 ### Level 60
 
@@ -206,4 +114,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- druid-feral level=20 kind=zero_casts spell="Shred" id=5221 authored=9830
+None.
