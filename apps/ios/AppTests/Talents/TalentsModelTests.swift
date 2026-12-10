@@ -77,9 +77,9 @@ struct TalentsModelTests {
         )
     }
 
-    @Test("The fixture character compares with the 50 to 59 guide build")
+    @Test("The fixture character at 58 compares with the 50 to 59 guide build")
     func loadsTheBand() async throws {
-        let model = model()
+        let model = model(with(yell, level: 58))
         await model.load()
         let (presenter, since) = try presenter(model)
         #expect(presenter.status.sentence == "Your build has every point of the Fury 50 to 59 guide build.")

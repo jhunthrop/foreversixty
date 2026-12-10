@@ -134,7 +134,7 @@ struct BisListTests {
         let catalog = try BisTestData.catalog()
         let main = try #require(me.mainCharacter)
         let own = try #require(BisSelection.forCharacter(main, catalog: catalog))
-        #expect(own == BisSelection(classSlug: "warrior", spec: "warrior-fury", range: BisRange(band: 50, preset: "bare"), faction: "horde"))
+        #expect(own == BisSelection(classSlug: "warrior", spec: "warrior-fury", range: BisRange(band: 60, preset: "raid"), faction: "horde"))
         #expect(BisSelection.signedOutDefault(catalog).classSlug == "warrior")
         #expect(catalog.specs(of: "shaman").map(\.name) == ["Elemental", "Enhancement", "Restoration"])
     }

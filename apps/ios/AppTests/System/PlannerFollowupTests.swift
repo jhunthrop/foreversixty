@@ -53,7 +53,7 @@ struct PlannerFollowupTests {
         )
         #expect(presenter.status.tag == "Differs")
         #expect(presenter.status.sentence == "3 of your 49 points differ from the shared build.")
-        #expect(presenter.notes == ["The shared build takes 5 points you have not."])
+        #expect(presenter.notes == ["2 points unspent.", "The shared build takes 5 points you have not."])
         #expect(presenter.tabs(.yours).map(\.points) == [17, 32, 0])
         #expect(presenter.tabs(.yours).map { $0.differing > 0 } == [true, true, false])
         #expect(presenter.openingTree == 1)

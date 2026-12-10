@@ -75,7 +75,7 @@ struct BisModelTests {
         let model = BisModel(source: source, catalog: catalog, preferences: MemoryPreferences())
         await model.start()
         #expect(model.context.isYours)
-        #expect(model.context.selection.range == BisRange(band: 50, preset: "bare"))
+        #expect(model.context.selection.range == BisRange(band: 60, preset: "raid"))
         #expect(model.isPickerPresented == false)
         #expect(model.context.raidsOpening?.label == "Dec 9")
         guard case let .loaded(list, offlineSince) = model.phase else { Issue.record("not loaded"); return }
@@ -102,7 +102,7 @@ struct BisModelTests {
         let model = BisModel(source: source, catalog: catalog, preferences: MemoryPreferences())
         await model.start()
         let inputs = try #require(model.gearInputs)
-        #expect(inputs.band.band == 50)
+        #expect(inputs.band.band == 60)
         #expect(inputs.loot != nil)
         #expect(inputs.level == main.level)
     }
@@ -112,7 +112,7 @@ struct BisModelTests {
         let source = try FakeBisSource(.init(bis: fresh(), character: main))
         let model = BisModel(source: source, catalog: catalog, preferences: MemoryPreferences())
         await model.start()
-        await model.select(model.context.selection.withRange(BisRange(band: 60, preset: "raid")))
+        await model.select(model.context.selection.withRange(BisRange(band: 50, preset: "bare")))
         #expect(model.context.isYours == false)
         let back = try #require(model.context.backTarget)
         await model.select(back.selection)

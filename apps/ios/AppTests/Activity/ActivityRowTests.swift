@@ -31,15 +31,15 @@ struct ActivityRowTests {
         #expect(parts.contains(.init(text: "12", tone: .strong)))
         #expect(ActivityCrest.className(passed, specs: .main) == "warrior")
         // Row 11: the figure once, worded as the others; the body no longer repeats it.
-        #expect(ActivityBody.figure(passed) == "204 DPS")
-        #expect(!passed.body.contains("203.6"))
+        #expect(ActivityBody.figure(passed) == "906 DPS")
+        #expect(!passed.body.contains("906.4"))
     }
 
     @Test("a row without segments keeps its plain body; a sim keeps its figure")
     func plain() throws {
         let sim = try row("sim.finished")
         #expect(ActivityBody.parts(sim) == nil)
-        #expect(ActivityBody.figure(sim) == "190 DPS")
+        #expect(ActivityBody.figure(sim) == "894 DPS")
     }
 
     @Test("Mark all read keeps a row's segments, crest and figure")
